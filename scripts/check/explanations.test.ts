@@ -130,39 +130,34 @@ describe("explanationReport", () => {
     ["indonesia/snbt/literacy-in-english", "evidence" as const],
   ]);
 
-  it.effect(
-    "fails a changed answer that shows too little and only counts an untouched one",
-    () =>
-      Effect.gen(function* () {
-        const root = yield* makeRepository();
-        const files = {
-          [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: CHART,
-          [`${PHYSICS}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
-          [`${PHYSICS}/set-1/question-3/answer.en.mdx`]: TEXT_ONLY,
-          [`${PHYSICS}/set-1/question-3/question.en.mdx`]: TEXT_ONLY,
-          [`${READING}/set-1/question-1/answer.en.mdx`]: TABLE,
-          [`${READING}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
-        };
-        yield* writeFiles(root, files);
-        const listed = Rec.keys(files);
+  it.effect("fails every answer that shows less than its section asks", () =>
+    Effect.gen(function* () {
+      const root = yield* makeRepository();
+      const files = {
+        [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: CHART,
+        [`${PHYSICS}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
+        [`${PHYSICS}/set-1/question-3/answer.en.mdx`]: TEXT_ONLY,
+        [`${PHYSICS}/set-1/question-3/question.en.mdx`]: TEXT_ONLY,
+        [`${READING}/set-1/question-1/answer.en.mdx`]: TABLE,
+        [`${READING}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
+      };
+      yield* writeFiles(root, files);
+      const listed = Rec.keys(files);
 
-        expect(
-          yield* inDirectory(
-            root,
-            failedFiles(explanationReport(listed, [listed[0] ?? ""], kinds))
-          )
-        ).toEqual([]);
-        expect(
-          yield* inDirectory(
-            root,
-            failedFiles(explanationReport(listed, listed, kinds))
-          )
-        ).toEqual([
-          `${PHYSICS}/set-1/question-2/answer.en.mdx`,
-          `${PHYSICS}/set-1/question-3/answer.en.mdx`,
-          `${READING}/set-1/question-2/answer.en.mdx`,
-        ]);
-      }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
+      expect(
+        yield* inDirectory(
+          root,
+          failedFiles(explanationReport(listed.slice(0, 1), kinds))
+        )
+      ).toEqual([]);
+      expect(
+        yield* inDirectory(root, failedFiles(explanationReport(listed, kinds)))
+      ).toEqual([
+        `${PHYSICS}/set-1/question-2/answer.en.mdx`,
+        `${PHYSICS}/set-1/question-3/answer.en.mdx`,
+        `${READING}/set-1/question-2/answer.en.mdx`,
+      ]);
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
   );
 
   it.effect("refuses an answer in a section no try-out declares", () =>
@@ -174,7 +169,7 @@ describe("explanationReport", () => {
 
       const error = yield* inDirectory(
         root,
-        explanationReport([file], [], kinds)
+        explanationReport([file], kinds)
       ).pipe(Effect.flip);
       expect(error).toMatchObject({ _tag: "ExplanationSectionError", file });
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
@@ -182,11 +177,11 @@ describe("explanationReport", () => {
 });
 
 describe("checkExplanations", () => {
-  it.effect("holds the answers a change adds to their section's kind", () =>
+  it.effect("holds every answer to its section's kind", () =>
     Effect.gen(function* () {
       const root = yield* makeRepository();
       yield* writeFiles(root, {
-        [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: TEXT_ONLY,
+        [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: CHART,
       });
       yield* gitIn(root, ["add", "--", "."]);
       yield* gitIn(root, ["commit", "--quiet", "-m", "base"]);
@@ -205,36 +200,12 @@ describe("checkExplanations", () => {
       expect(
         yield* inDirectory(root, failedFiles(checkExplanations("base")))
       ).toEqual([`${PHYSICS}/set-1/question-3/answer.en.mdx`]);
+
+      yield* gitIn(root, ["add", "--", "."]);
+      yield* gitIn(root, ["commit", "--quiet", "-m", "short answer"]);
+      expect(
+        yield* inDirectory(root, failedFiles(checkExplanations("HEAD")))
+      ).toEqual([`${PHYSICS}/set-1/question-3/answer.en.mdx`]);
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
-  );
-
-  it.effect(
-    "skips diff-scoped editorial checks for a legacy answer that only wraps BlockMath in MathContainer",
-    () =>
-      Effect.gen(function* () {
-        const root = yield* makeRepository();
-        const legacy = `${PHYSICS}/set-1/question-1/answer.en.mdx`;
-        const note = `${PHYSICS}/set-1/question-1/question.en.mdx`;
-        const baseText =
-          '# Old\n\n<BlockMath math="x=1" />\n\n<BlockMath math="y=2" />\n';
-        const wrapped =
-          '# Old\n\n<MathContainer>\n<BlockMath math="x=1" />\n<BlockMath math="y=2" />\n</MathContainer>\n';
-        yield* writeFiles(root, { [legacy]: baseText, [note]: "Prompt.\n" });
-        yield* gitIn(root, ["add", "--", "."]);
-        yield* gitIn(root, ["commit", "--quiet", "-m", "base"]);
-        yield* gitIn(root, ["branch", "base"]);
-        yield* writeFiles(root, { [legacy]: wrapped, [note]: "Prompt 2.\n" });
-
-        expect(
-          yield* inDirectory(root, failedFiles(checkExplanations("base")))
-        ).toEqual([]);
-
-        yield* writeFiles(root, {
-          [legacy]: `${wrapped}\nExtra text.\n`,
-        });
-        expect(
-          yield* inDirectory(root, failedFiles(checkExplanations("base")))
-        ).toEqual([legacy]);
-      }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
   );
 });
