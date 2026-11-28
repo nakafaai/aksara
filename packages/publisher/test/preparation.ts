@@ -26,7 +26,7 @@ type PrepareTestRelease = (
 ) => ReturnType<typeof prepareContentRelease<never, never>>;
 
 /** Inherited structured sources for retained-base preparation assertions. */
-export const inheritedSnapshots = {
+const inheritedSnapshots = {
   previousSnapshots: inheritContentSnapshots(null),
   snapshotManifests: Stream.empty,
   snapshotRows: Stream.empty,

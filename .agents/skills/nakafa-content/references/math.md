@@ -147,7 +147,11 @@ strings with their own [math syntax](questions.md#response-items).
   The `unwrapped-math-stack` gate checks rendered MDX sibling order, including
   transparent fragments and comment-only gaps, uniformly across questions,
   answers, articles, and lessons (both in `test:lesson-voice` and on changed
-  try-out answers in `bun run explanations`). A prose paragraph, heading,
+  try-out answers in `bun run explanations`), and the compiler refuses two
+  bare formulas side by side at any level of a question, reading, option, or
+  answer (`stack`), so Nakafa never groups formulas itself. Keep a list item's
+  closing formula inside that item, in its `MathContainer`, rather than as a
+  bare formula after the list. A prose paragraph, heading,
   distinct list item, or different visual separates the blocks and stays valid.
   Code examples are not rendered math. JSX inside expression-valued props still
   requires manual composition review.

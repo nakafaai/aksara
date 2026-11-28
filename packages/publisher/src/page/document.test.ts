@@ -1,6 +1,5 @@
 import { NodeServices } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
-import { inspectHistoricalContentSource } from "@nakafa/aksara-compiler/inspect";
 import { decodePageRegistry } from "@nakafa/aksara-corpus/pages/registry";
 import { Array as Arr, Effect, Option, Path } from "effect";
 import {
@@ -10,7 +9,7 @@ import {
   makePageProjectionFromSource,
 } from "#publisher/page/document";
 import { testFileLayer } from "#test/files";
-import { authoredCheckoutRoot, metadataExport } from "#test/metadata";
+import { authoredCheckoutRoot, inspectMetadata } from "#test/metadata";
 import {
   fixedPageEntry,
   fixedPageSource,
@@ -133,10 +132,7 @@ layer(NodeServices.layer)("authored page metadata", (it) => {
           (entry) =>
             Effect.gen(function* () {
               const source = yield* loadPageDocument(checkoutRoot, entry);
-              const { metadata } = yield* inspectHistoricalContentSource({
-                contentKey: source.route.contentKey,
-                rawMdx: metadataExport(source.rawMdx),
-              });
+              const { metadata } = yield* inspectMetadata(source);
               return yield* makePageProjectionFromSource(source, metadata).pipe(
                 Effect.as(Option.none<string>()),
                 Effect.catchTag("PageMetadataError", ({ sourcePath }) =>

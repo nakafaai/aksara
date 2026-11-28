@@ -48,7 +48,7 @@ type TextMdxNode = MdxNode & {
  * Where one learner-visible text sits: Markdown prose, JSX text inside an
  * expression, or a string that JSX cannot enter without becoming a fragment.
  */
-export type VisibleTextKind = "jsx" | "markdown" | "string";
+type VisibleTextKind = "jsx" | "markdown" | "string";
 
 /** One learner-visible text range and the syntax that holds it. */
 export interface VisibleTextRange {

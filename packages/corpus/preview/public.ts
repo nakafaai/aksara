@@ -108,18 +108,6 @@ const selectArticleEntry = Effect.fn("AksaraCorpus.selectPreviewArticleEntry")(
   }
 );
 
-/** Builds a public article batch with one concurrent-safe dependency cache. */
-export const selectArticleEntries = Effect.fn(
-  "AksaraCorpus.selectPreviewArticleEntries"
-)(function* (corpusRoot: string, entries: readonly ArticleEntry[]) {
-  const dependenciesFor = yield* makeRestartDependencyLookup(corpusRoot);
-  return yield* Effect.forEach(
-    entries,
-    (entry) => buildArticleEntry(entry, dependenciesFor),
-    { concurrency: 8 }
-  );
-});
-
 /** Selects one public article directly from its canonical source registry. */
 export const selectArticle = Effect.fn("AksaraCorpus.selectPreviewArticle")(
   function* (corpusRoot: string, sourcePath: CorpusSourcePath) {

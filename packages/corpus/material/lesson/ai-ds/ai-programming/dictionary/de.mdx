@@ -77,7 +77,6 @@ Ein Dictionary ist ein Container, weil es eine Sammlung anderer Objekte enthält
         B["phone['bob']"] --> V2["991"]
         C["phone['cat']"] --> V3["112"]
   `}
-  footer="Jeder Schlüssel verweist direkt auf seinen Wert ohne numerischen Index."
 />
 
 Listen und Tupel ordnen Elemente nach Position, Dictionaries dagegen nach Schlüsseln. Dieser Unterschied bestimmt, wie du ihre Inhalte liest, aktualisierst und durchläufst.
@@ -116,7 +115,6 @@ Schlüssel in einem Dictionary sind immer eindeutig. In `d = {'a': 1, 'b': 2, 'a
     { name: "'b'", value: 2 },
   ]}
   chartConfig={{ value: { label: "Wert", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
-  footer="Das zweite 'a' ersetzt 1 durch 3, sodass nur zwei Einträge übrig bleiben."
 />
 
 Dieses automatische Überschreiben hält das Dictionary bei zwei Einträgen und verhindert doppelte Schlüssel zuverlässig.
@@ -165,7 +163,6 @@ Für `phone = {'ann': 110, 'bob': 991, 'cat': 112, 'dan': 999}` liefern `phone['
     { name: "'eve'", value: 0 },
   ]}
   chartConfig={{ value: { label: "Ergebnis von get", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
-  footer="get() liefert Werte für 'ann' und 'bob' und fällt bei 'eve' auf 0 zurück."
 />
 
 Durch den Ersatzwert `0` laufen Abfragen nach fehlenden Schlüsseln weiter, ohne einen `KeyError` auszulösen.
@@ -175,7 +172,6 @@ Verschachtelte Dictionaries eignen sich auch gut für Routennetze und gewichtete
 <RouteNetworkLab
   title={<>Routenkarte als verschachteltes Dictionary</>}
   description={<>Wähle eine Route von A nach E oder wechsle zu Knotengraden, um die Nachbarschaft jedes äußeren Schlüssels zu untersuchen.</>}
-  footer="Ein verschachteltes Dictionary ordnet jeden Knoten seinen Nachbarn und Gewichten zu."
   towns={[
     { id: "A", name: "Knoten A" },
     { id: "B", name: "Knoten B" },
@@ -378,7 +374,6 @@ Zähl die Buchstaben in `"banana"` mit `counts[ch] = counts.get(ch, 0) + 1`. Tau
     "bar-a": "'a': 3",
     "bar-n": "'n': 2",
   }}
-  footer="Die Häufigkeiten der Buchstaben in 'banana' stehen kompakt in einem Dictionary."
 />
 
 Das Muster `counts[ch] = counts.get(ch, 0) + 1` ist ein Klassiker der Text- und Datenverarbeitung, weil es neue Schlüssel anlegt und Zähler in einer Zeile aktualisiert.

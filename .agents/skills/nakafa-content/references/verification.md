@@ -234,8 +234,8 @@ three findings, the thresholds, and the one scoped skip live in
 [computed and exact visuals](visuals.md#computed-and-exact-visuals).
 
 It also holds every lesson folder that the change touched (or every lesson
-under `--all`) to the [scene bar](visuals.md#interactive-visual-in-every-lesson),
-global custom visual uniqueness (Rule 18), and banned plain-text card footers:
+under `--all`) to the [scene bar](visuals.md#interactive-visual-in-every-lesson)
+and global custom visual uniqueness (Rule 18):
 
 - `[custom-scenes]`: counts distinct custom scenes across all sections of the
   lesson, in the locale with the fewest. Fewer than three blocks; three or four
@@ -246,9 +246,6 @@ global custom visual uniqueness (Rule 18), and banned plain-text card footers:
   reuses a custom visual component already owned by another lesson folder.
 - `[repeated-scene-in-lesson]`: blocks any changed or new lesson that renders
   the same custom visual component more than once in the same locale as filler.
-- `[banned-visual-footer]`: blocks any changed or new lesson or article whose
-  visual card (`FIGURE_NAMES`) passes a plain-text `footer` prop. A `VisualCard`
-  holds at most one structured key-value footer band owned by the component.
 
 A lesson or file the change never touched keeps its state until a revision
 touches it; `--all` audits every lesson and visual across the whole corpus. A
@@ -256,7 +253,7 @@ change that only corrects figures (rule D26) does not revise a lesson either:
 when every touched file of a lesson is modified in place and reads the same
 once each `MathVisual`'s `scene` attribute is left out, and the lesson keeps
 every custom scene, the bar does not hold it. Any change to text, a title, a
-description, a footer, a label, a section, or the outline holds the lesson to
+description, a label, a section, or the outline holds the lesson to
 every rule.
 
 ```sh

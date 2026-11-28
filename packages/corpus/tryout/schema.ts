@@ -49,8 +49,8 @@ const ExamTranslationMapSchema = localizedSourceMapSchema(
  * `figure` section, mathematics or science, teaches each answer with at least
  * one visual: a MathVisual, a chart, a diagram, a lab, or a three-dimensional
  * model. An `evidence` section, reading or language, may show a table or a
- * highlighted quotation instead. `bun run explanations` holds every changed
- * answer to its section's kind.
+ * highlighted quotation instead. `bun run explanations` holds every answer
+ * to its section's kind.
  */
 export const ExplanationKindSchema = Schema.Literals(["figure", "evidence"]);
 export type ExplanationKind = typeof ExplanationKindSchema.Type;

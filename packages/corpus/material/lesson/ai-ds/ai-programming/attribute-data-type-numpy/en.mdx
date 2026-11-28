@@ -136,7 +136,6 @@ The number in a `dtype` name is the bits per element, and `itemsize` divides it 
     { name: "complex128", value: 128 / 8 },
   ]}
   chartConfig={{ value: { label: "Bytes per element", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
-  footer="Memory per element doubles each time the bit width doubles across dtypes."
 />
 
 Choosing `float32` over `float64` immediately halves memory per element, while `complex128` requires twice the space of `float64`.
@@ -241,7 +240,6 @@ Rotate this grid of points, which stands for `np.zeros((2, 3, 4))`. It has two l
     "axis-one": "axis 1",
     "axis-two": "axis 2",
   }}
-  footer="Shape (2, 3, 4) arranges 2 layers, 3 rows, and 4 columns into 24 elements."
 />
 
 The order of numbers in `shape` maps directly from the outermost layer `axis 0` down to columns `axis 2`, so `size` always equals the product of every dimension in `shape`.
@@ -390,7 +388,6 @@ for name, arr in arrays.items():
     "int-1": <code>0</code>,
     "int-2": <code>2</code>,
   }}
-  footer="astype(int) drops fractional digits and pulls every value toward zero."
 />
 
 Because truncation toward zero differs from rounding, call `np.round()` or `np.floor()` before `astype(int)` whenever you want nearest-integer or downward rounding.

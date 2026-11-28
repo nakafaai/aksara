@@ -219,9 +219,9 @@ paragraph does.
   (`explanation` in its track source): `figure` for mathematics and science,
   where every answer holds at least one catalog figure, and `evidence` for
   reading and language, where a compact table or a highlighted quotation also
-  serves. `bun run explanations` fails any answer a change adds or edits that
-  shows less than its section asks, and counts the untouched answers still to
-  lift. The gate runs in the policies part of every pull request.
+  serves. `bun run explanations` fails any answer in the bank that shows less
+  than its section asks. The gate runs in the policies part of every pull
+  request.
 - A case analysis may use a compact table, and a route, dependency, or
   multi-stage process a diagram. Every representation earns its place by
   making the reasoning easier to reconstruct.

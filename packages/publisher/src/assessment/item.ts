@@ -128,7 +128,7 @@ const assembleTask = Effect.fn("AksaraPublisher.assembleTask")(function* (
 });
 
 /** The records that one authored question becomes. */
-export const AssembledItemSchema = Schema.Struct({
+const AssembledItemSchema = Schema.Struct({
   explanations: Schema.Array(ItemExplanationSchema),
   family: ItemFamilySchema,
   keys: Schema.Array(ItemKeySchema),
@@ -152,7 +152,7 @@ const AssembleItemInputSchema = Schema.Struct({
  * One authored question and the reading of its set, as its assembly takes
  * them: the reading carries its version in each language.
  */
-export type AssembleItemInput = typeof AssembleItemInputSchema.Type;
+type AssembleItemInput = typeof AssembleItemInputSchema.Type;
 
 /** Every failure of assembling one question. */
 export type AssembleItemError =

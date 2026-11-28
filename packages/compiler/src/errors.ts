@@ -272,7 +272,7 @@ export class ContentTreeEvaluationError extends Schema.TaggedError<
 }) {}
 
 /** Rejected reasons for one value that cannot be signed as content tree data. */
-export const ContentTreePolicyReasonSchema = Schema.Literals([
+const ContentTreePolicyReasonSchema = Schema.Literals([
   "non-finite-number",
   "not-json",
   "reserved-key",
@@ -298,7 +298,7 @@ export class ContentTreePolicyError extends Schema.TaggedError<
  * that is not in the catalog, and `props` gives a component props that its
  * catalog schema refuses.
  */
-export const VisualPropsReasonSchema = Schema.Literals(["props", "unknown"]);
+const VisualPropsReasonSchema = Schema.Literals(["props", "unknown"]);
 
 /** A component of a content tree is not in the Visual Catalog, or its props fail its schema. */
 export class VisualPropsError extends Schema.TaggedError<

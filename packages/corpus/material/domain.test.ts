@@ -1,5 +1,4 @@
 import { describe, expect, it } from "@effect/vitest";
-import { ActiveAppLocaleSchema } from "@nakafa/aksara-contracts/locale";
 import { MaterialDomainSchema } from "@nakafa/aksara-contracts/material/domain";
 import { Array as Arr, Effect } from "effect";
 
@@ -8,7 +7,6 @@ import {
   MaterialDomainCatalogError,
   MaterialDomainConflictError,
   MaterialDomainMissingError,
-  materialDomainRoute,
   requireMaterialDomain,
 } from "#corpus/material/domain";
 
@@ -76,9 +74,6 @@ describe("material domain registry", () => {
       );
 
       expect(descriptor.rendererDomain).toBe("physics");
-      expect(
-        materialDomainRoute(descriptor, ActiveAppLocaleSchema.make("id"))
-      ).toBe("ilmu-bumi");
     })
   );
 

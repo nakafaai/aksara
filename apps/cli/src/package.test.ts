@@ -5,17 +5,23 @@ import {
   Array as Arr,
   Effect,
   FileSystem,
+  Order,
   Path,
   Result,
   Schema,
   Stream,
 } from "effect";
 import { ChildProcess } from "effect/process";
-import {
-  isAllowedPackedFile,
-  REQUIRED_PACKED_FILES,
-  readPackageVersion,
-} from "#cli/package";
+import { readPackageVersion } from "#cli/package";
+
+/** The npm tarball holds the runtime distribution and nothing else, in name order. */
+const PACKED_FILES = [
+  "LICENSE",
+  "NOTICE",
+  "README.md",
+  "dist/main.js",
+  "package.json",
+];
 
 /** An isolated npm smoke command returned a non-zero exit status. */
 class CliTestCommandError extends Schema.TaggedError<
@@ -78,14 +84,6 @@ const runCommand = Effect.fn("AksaraCliTest.runCommand")(function* (
 });
 
 describe("Aksara CLI package", () => {
-  it("allows only the runtime distribution files", () => {
-    for (const file of REQUIRED_PACKED_FILES) {
-      expect(isAllowedPackedFile(file)).toBe(true);
-    }
-    expect(isAllowedPackedFile("src/main.ts")).toBe(false);
-    expect(isAllowedPackedFile("vitest.config.ts")).toBe(false);
-  });
-
   it.effect("reads valid package metadata and reports typed failures", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
@@ -210,10 +208,7 @@ describe("Aksara CLI package", () => {
         const help = yield* runCommand(binary, ["--help"], directory);
         const version = yield* runCommand(binary, ["--version"], directory);
 
-        expect(
-          Arr.every(REQUIRED_PACKED_FILES, (file) => Arr.contains(files, file))
-        ).toBe(true);
-        expect(Arr.every(files, isAllowedPackedFile)).toBe(true);
+        expect(Arr.sort(files, Order.String)).toEqual(PACKED_FILES);
         expect(yield* Schema.decodeEffect(JsonTextSchema)(delegated)).toEqual({
           args: ["sentinel"],
           cwd: realNested,

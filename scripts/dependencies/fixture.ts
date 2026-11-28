@@ -29,7 +29,7 @@ export const reviewedHoldReleases: Readonly<Record<string, readonly string[]>> =
   );
 
 /** The releases that Bun lists for every routine declaration in the approved manifest. */
-export const reviewedReleases: Readonly<Record<string, readonly string[]>> = {
+const reviewedReleases: Readonly<Record<string, readonly string[]>> = {
   esbuild: ["0.28.2"],
   "source-map-js": ["1.2.2"],
   yaml: ["2.9.1"],

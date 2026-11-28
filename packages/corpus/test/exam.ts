@@ -24,7 +24,7 @@ export function described(description: string) {
 }
 
 /** One route slug in every app locale. */
-export function slugged(slug: string) {
+function slugged(slug: string) {
   return { de: slug, en: slug, id: slug, ms: slug };
 }
 

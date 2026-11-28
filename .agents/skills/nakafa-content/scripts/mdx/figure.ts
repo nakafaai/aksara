@@ -4,7 +4,7 @@ import { visitMdxNodes } from "#nakafa-content/mdx/parse";
 import { expectShape } from "#nakafa-content/mdx/shape";
 
 /** One version of a document: its source and the tree parsed from it. */
-export interface DocumentVersion {
+interface DocumentVersion {
   readonly source: string;
   readonly tree: MdxNode;
 }

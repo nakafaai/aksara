@@ -29,7 +29,7 @@ function parse(...blocks: readonly string[]) {
   return inspectDocument(parseLessonMdx(lesson(...blocks)));
 }
 
-/** Writes one self-closing catalog element, without a banned plain-text footer prop. */
+/** Writes one self-closing catalog element. */
 const element = (name: string) =>
   `<${name} title="${name}" description="A ${name}." />`;
 

@@ -17,7 +17,7 @@ export const ANSWER_HEADINGS: Readonly<
 };
 
 /** The localized word opening each top heading of a multi-part try-out answer. */
-export const ANSWER_PART_WORDS: Readonly<Record<LessonVoiceLocale, string>> = {
+const ANSWER_PART_WORDS: Readonly<Record<LessonVoiceLocale, string>> = {
   de: "Teil",
   en: "Part",
   id: "Bagian",

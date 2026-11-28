@@ -117,7 +117,6 @@ The chart below compares the return value of `f.write()` for each of those three
 <BarChart
   title={<>Return values of <code>f.write()</code> for three strings</>}
   description={<>Each bar is the number that <code>f.write()</code> returns for the string below it. Every <code>\n</code> adds one character.</>}
-  footer={<>Every visible character and every <code>\n</code> adds one to the returned count.</>}
   yAxisLabel="Characters written"
   data={[
     { name: "'Hello\\n'", value: 6 },
@@ -136,7 +135,6 @@ Python provides various **modes for opening files** according to the needs of th
 <Mermaid
   title={<>Choose the Mode Before Touching a File</>}
   description={<>Compare read, write, append, and binary modes so file operations do not accidentally destroy existing content.</>}
-  footer={<>Add the b suffix to work directly with raw bytes instead of decoded text.</>}
   chart={`
     flowchart LR
         A[File Modes] --> B[Text Mode]
@@ -187,7 +185,6 @@ Start from a file holding `'abc\n'`, four characters. Opening with `'r'` and rea
 <BarChart
   title={<>File size after each mode</>}
   description={<>Each bar is the number of characters in the file after opening it with the mode below it and, for <code>'w'</code> and <code>'a'</code>, writing <code>'xy'</code>. Every mode starts again from the four-character file.</>}
-  footer={<>Mode w erases existing text, while mode a appends new text at the end.</>}
   yAxisLabel="Characters in file"
   data={[
     { name: "start", value: 4 },
@@ -264,7 +261,6 @@ An open file tracks a cursor position that moves forward with every read. On `"H
 <MathVisual
   title={<>The file position while reading</>}
   description={<>Each character of the file is one point, and ↵ is a newline. The segments show the position after each call.</>}
-  footer={<>Each read call moves the cursor forward until it reaches the end of the file.</>}
   scene={{
     space: "plane",
     frame: { kind: "cartesian", x: { min: -1, max: 11 }, y: { min: -2.4, max: 0.6 } },

@@ -179,11 +179,12 @@ A `VisualCard` holds at most one optional footer band owned by the component
 itself: either structured key-value readouts (`VisualCardFooter` with
 `VisualCardFacts` / `VisualFact`, or `MathVisual` `readouts`) or a full-width
 `VisualCardTable`. Never stack two footer bands and never pass a plain-text
-`footer={<>...</>}` prop on any Visual Catalog figure (`FIGURE_NAMES`). The
-[points gate](verification.md#points-gate) blocks any changed or new page whose
-visual card passes a `footer` prop (`banned-visual-footer`). Put what to look
-for in the card's `description` and surrounding lesson prose, and keep every
-footer strictly key-value or tabular.
+`footer={<>...</>}` prop on any Visual Catalog figure (`FIGURE_NAMES`): Nakafa
+renders none. The [lesson voice gate](verification.md#lesson-voice-gate)
+blocks every lesson, article, question, and answer whose visual card passes a
+`footer` prop (`banned-visual-footer`). Put what to look for in the card's
+`description` and surrounding prose, and keep every footer band strictly
+key-value or tabular.
 
 Every `MathVisual` slider declared in `scene.parameters` must visibly drive at
 least one object in `scene.objects` (a dynamic `function`, `parametric`,

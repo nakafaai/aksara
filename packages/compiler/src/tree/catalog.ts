@@ -57,7 +57,7 @@ export const TreeRichSchema: RichSlot = Schema.Unknown.pipe(
 );
 
 /** The Visual Catalog of a content tree: its rich text is read from elements. */
-export const treeVisuals: VisualCatalog = visualCatalog(TreeRichSchema);
+const treeVisuals: VisualCatalog = visualCatalog(TreeRichSchema);
 
 /** Formats a schema failure for the author, path by path. */
 const formatIssue = SchemaIssue.makeFormatterDefault();

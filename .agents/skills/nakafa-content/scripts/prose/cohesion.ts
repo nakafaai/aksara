@@ -16,9 +16,9 @@ import { maskBalancedQuotations } from "#nakafa-content/voice/text";
 import type { LessonVoiceLocale } from "#nakafa-content/voice/types";
 
 /** Paragraphs above this visible word count ask for a readability review. */
-export const REVIEW_PARAGRAPH_WORDS = 60;
+const REVIEW_PARAGRAPH_WORDS = 60;
 /** Paragraphs above this visible word count block as walls of text. */
-export const BLOCK_PARAGRAPH_WORDS = 85;
+const BLOCK_PARAGRAPH_WORDS = 85;
 
 const WORD_PATTERN = /[\p{L}\p{N}]+/gu;
 const VISUAL_TEXT_PROPS = HashSet.make("description", "footer", "title");

@@ -29,8 +29,7 @@ articles do (`unwrapped-math-stack` and `math-stack-content` apply uniformly
 across lessons, articles, questions, and answers). Keep visuals and prose
 outside `<MathContainer>`; a standalone `<BlockMath />` or `<MathContainer>`
 followed by a visual stays spaced apart rather than fused. Only `AgentContext`
-(agent-only metadata) and legacy `FunctionAndNonFunctionDiagram` stay outside
-assessments (use `FunctionAndNonFunctionRelationVisualizer` instead). A figure
+(agent-only metadata) stays outside assessments. A figure
 says in words what it shows: its `description` is its text alternative, and an
 `alt` prop replaces it when the figure needs a fuller description, such as the
 letters of a pattern that the description must not give away. Draw a bar chart,

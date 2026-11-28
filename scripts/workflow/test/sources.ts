@@ -30,12 +30,6 @@ export const workflowSourcesLayer = Layer.effect(
   readWorkflowSources
 ).pipe(Layer.provide(NodeServices.layer));
 
-/** Declares one policy test on a layered test API that reads the shared workflow sources. */
-export function sourceTestsOf(it: Vitest.MethodsNonLive<WorkflowSourceSet>) {
-  return (name: string, check: (sources: WorkflowSources) => void) =>
-    it.effect(name, () => WorkflowSourceSet.pipe(Effect.map(check)));
-}
-
 /** Declares one policy test whose check is an Effect, such as a verifier that reads hashes. */
 export function sourceEffectTestsOf(
   it: Vitest.MethodsNonLive<WorkflowSourceSet>
