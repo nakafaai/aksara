@@ -117,8 +117,8 @@ const inspectAnswer = Effect.fn("AksaraPolicy.inspectAnswer")(function* (
 /**
  * Holds every changed or new try-out worked answer to the four-heading
  * structure, zero heading symbols, required blockquote, clean InlineMath vs
- * BlockMath split, and mobile paragraph readability rules. Untouched legacy
- * answers stay outside this diff-scoped gate until revised.
+ * BlockMath split, and mobile paragraph readability rules. An answer the
+ * change leaves untouched keeps its findings until a revision touches it.
  */
 export const answerStandardsReport = Effect.fn(
   "AksaraPolicy.answerStandardsReport"
