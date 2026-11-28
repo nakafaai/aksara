@@ -193,7 +193,7 @@ layer(NodeServices.layer)("authored material metadata", (it) => {
           (entry) =>
             Effect.gen(function* () {
               const source = yield* loadMaterialDocument(checkoutRoot, entry);
-              const metadata = yield* inspectMetadata(source);
+              const { metadata } = yield* inspectMetadata(source);
               return yield* makeMaterialProjection(source, metadata).pipe(
                 Effect.as(Option.none<string>()),
                 Effect.catchTag("MaterialMetadataError", ({ sourcePath }) =>

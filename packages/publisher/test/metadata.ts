@@ -1,3 +1,7 @@
+import type {
+  ContentSourceInspection,
+  ContentSourceInspectionError,
+} from "@nakafa/aksara-compiler/inspect";
 import { inspectContentSource } from "@nakafa/aksara-compiler/inspect";
 import type { CompileDocumentSource } from "@nakafa/aksara-contracts/content";
 import { RENDERER_DOMAINS } from "@nakafa/aksara-contracts/renderer/domain";
@@ -18,9 +22,14 @@ function metadataExport(rawMdx: string) {
   return end === -1 ? rawMdx : rawMdx.slice(0, end + 4);
 }
 
+/** Why one document's metadata could not be inspected. */
+type MetadataInspectionError =
+  | ContentSourceInspectionError
+  | Effect.Error<ReturnType<typeof createRendererManifest>>;
+
 /**
- * Reads one authored document's metadata through the compiler's inspection of
- * its metadata export alone. That export renders no component, so a minimal
+ * Inspects one authored document's metadata export alone, as the compiler
+ * inspects a source before publication, to read its metadata. That export renders no component, so a minimal
  * renderer manifest admits it in every domain.
  */
 export const inspectMetadata = Effect.fn("PublisherTest.inspectMetadata")(
@@ -29,21 +38,23 @@ export const inspectMetadata = Effect.fn("PublisherTest.inspectMetadata")(
       CompileDocumentSource,
       "rawMdx" | "rendererDomain" | "sourcePath"
     > & {
-      readonly route: Pick<CompileDocumentSource, "artifactLocale" | "contentKey">;
+      readonly route: Pick<
+        CompileDocumentSource,
+        "artifactLocale" | "contentKey"
+      >;
     }
-  ) {
+  ): Effect.fn.Return<ContentSourceInspection, MetadataInspectionError> {
     const rendererManifest = yield* createRendererManifest({
       base: ["BlockMath"],
       domains: testRendererDomains({}),
       publishedDomains: RENDERER_DOMAINS,
     });
-    const { metadata } = yield* inspectContentSource({
+    return yield* inspectContentSource({
       ...makeCompileSource(
         { ...source, rawMdx: metadataExport(source.rawMdx) },
         source.route
       ),
       rendererManifest,
     });
-    return metadata;
   }
 );

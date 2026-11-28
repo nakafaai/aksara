@@ -156,7 +156,7 @@ layer(NodeServices.layer)("authored article metadata", (it) => {
           (entry) =>
             Effect.gen(function* () {
               const source = yield* loadArticleDocument(checkoutRoot, entry);
-              const metadata = yield* inspectMetadata(source);
+              const { metadata } = yield* inspectMetadata(source);
               return yield* makeArticleProjectionFromSource(
                 source,
                 metadata

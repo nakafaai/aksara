@@ -132,7 +132,7 @@ layer(NodeServices.layer)("authored page metadata", (it) => {
           (entry) =>
             Effect.gen(function* () {
               const source = yield* loadPageDocument(checkoutRoot, entry);
-              const metadata = yield* inspectMetadata(source);
+              const { metadata } = yield* inspectMetadata(source);
               return yield* makePageProjectionFromSource(source, metadata).pipe(
                 Effect.as(Option.none<string>()),
                 Effect.catchTag("PageMetadataError", ({ sourcePath }) =>
