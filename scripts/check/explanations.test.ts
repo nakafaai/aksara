@@ -147,7 +147,7 @@ describe("explanationReport", () => {
       expect(
         yield* inDirectory(
           root,
-          failedFiles(explanationReport(listed.slice(0, 1), kinds))
+          failedFiles(explanationReport(Arr.take(listed, 1), kinds))
         )
       ).toEqual([]);
       expect(
