@@ -7,7 +7,7 @@ import {
   decodeArticlePreviewEntries,
   decodeArticlePreviewEntry,
 } from "#corpus/articles/preview";
-import { selectArticleEntries } from "#corpus/preview/public";
+import { selectArticle } from "#corpus/preview/public";
 import { articleSource } from "#corpus/test/article";
 import { corpusRoot } from "#corpus/test/root";
 
@@ -59,24 +59,12 @@ layer(NodeServices.layer)("article preview projection", (it) => {
           return;
         }
 
-        const root = yield* corpusRoot;
-        const [selection, repeated] = yield* selectArticleEntries(root, [
-          selected,
-          selected,
-        ]);
-        expect(selection).toBeDefined();
-        expect(repeated).toBeDefined();
-        if (!(selection && repeated)) {
-          return;
-        }
+        const selection = yield* selectArticle(yield* corpusRoot, germanPath);
 
         expect(selected.sourcePath).toBe(germanPath);
         expect(empty).toEqual([]);
         expect(selection.source.dependencies).toContainEqual(
           "packages/corpus/articles/politics/dynastic-politics/asian-values/source.ts"
-        );
-        expect(repeated.source.dependencies).toEqual(
-          selection.source.dependencies
         );
       })
   );

@@ -131,7 +131,7 @@ export function replaceQuranSyncSource(
   return HashMap.set(sources, url, bytes);
 }
 
-export interface QuranSyncTestOptions {
+interface QuranSyncTestOptions {
   /** Overrides one filesystem operation for typed failure coverage. */
   readonly configureFileSystem?: (
     fileSystem: FileSystem.FileSystem

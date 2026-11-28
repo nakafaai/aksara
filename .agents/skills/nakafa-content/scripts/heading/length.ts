@@ -3,11 +3,11 @@ import type { HeadingFinding } from "#nakafa-content/heading/finding";
 import type { MdxNode } from "#nakafa-content/mdx/parse";
 
 /** A leaf section above this many visible words with nothing but text asks for a review. */
-export const MOST_SECTION_WORDS = 300;
+const MOST_SECTION_WORDS = 300;
 /** A page above this many visible words usually answers two questions. */
-export const MOST_PAGE_WORDS = 1400;
+const MOST_PAGE_WORDS = 1400;
 /** Above this many H2 and H3 per thousand visible words, headings mark paragraphs. */
-export const MOST_HEADINGS_PER_THOUSAND = 15;
+const MOST_HEADINGS_PER_THOUSAND = 15;
 
 const WORD = /[\p{L}\p{N}]+/gu;
 

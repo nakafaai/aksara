@@ -196,7 +196,9 @@ describe("lesson layout and emphasis", () => {
           "stack"
         );
         assert.strictEqual(
-          yield* reason('<BlockMath math="x=1" />\n\n<>\n<BlockMath math="y=2" />\n</>'),
+          yield* reason(
+            '<BlockMath math="x=1" />\n\n<>\n<BlockMath math="y=2" />\n</>'
+          ),
           "stack"
         );
         assert.deepStrictEqual(

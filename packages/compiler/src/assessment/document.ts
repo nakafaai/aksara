@@ -23,7 +23,7 @@ import { evaluateContentTree } from "#compiler/tree/evaluate";
  * the Visual Catalog. Every other element is Markdown, so one authored
  * document has one form, and the document holds exactly what its source says.
  */
-export const ASSESSMENT_COMPONENTS = [
+const ASSESSMENT_COMPONENTS = [
   "BlockMath",
   "ContentBlock",
   "ContentGrid",
@@ -41,7 +41,7 @@ export const ASSESSMENT_COMPONENTS = [
 const PROMPT_COMPONENTS = [...ASSESSMENT_COMPONENTS, FIELD_COMPONENT];
 
 /** One authored assessment source: a prompt, a shared reading, or an explanation. */
-export const AssessmentSourceSchema = Schema.Struct({
+const AssessmentSourceSchema = Schema.Struct({
   ...AssessmentSiteSchema.fields,
   rawMdx: Schema.String,
 });

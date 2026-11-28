@@ -30,7 +30,7 @@ import {
  * and default-exports that constant. The compiler checks the literal against
  * its type as it is written, and the corpus reads it without evaluating code.
  */
-export const ConstantModuleSchema = Schema.Struct({
+const ConstantModuleSchema = Schema.Struct({
   binding: Schema.String,
   typeModule: Schema.String,
   typeName: Schema.String,
