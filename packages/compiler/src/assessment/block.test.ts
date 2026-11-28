@@ -161,7 +161,7 @@ describe("lesson layout and emphasis", () => {
   );
 
   it.effect(
-    "refuses empty groups, invalid MathContainer children, highlight tones, and bare pre blocks",
+    "refuses empty groups, invalid MathContainer children, bare formula stacks, highlight tones, and bare pre blocks",
     () =>
       Effect.gen(function* () {
         assert.strictEqual(
@@ -185,6 +185,26 @@ describe("lesson layout and emphasis", () => {
           "placement"
         );
         assert.strictEqual(yield* reason("<pre>plain text</pre>"), "placement");
+        assert.strictEqual(
+          yield* reason('<BlockMath math="x=1" />\n\n<BlockMath math="y=2" />'),
+          "stack"
+        );
+        assert.strictEqual(
+          yield* reason(
+            '- Step.\n\n  <BlockMath math="x=1" />\n  <BlockMath math="y=2" />'
+          ),
+          "stack"
+        );
+        assert.strictEqual(
+          yield* reason('<BlockMath math="x=1" />\n\n<>\n<BlockMath math="y=2" />\n</>'),
+          "stack"
+        );
+        assert.deepStrictEqual(
+          yield* blocks(
+            '<BlockMath math="x=1" />\n\nThen.\n\n<BlockMath math="y=2" />\n\n<MathContainer>\n<BlockMath math="a=1" />\n<BlockMath math="b=2" />\n</MathContainer>'
+          ).pipe(Effect.map(Arr.map(({ type }) => type))),
+          ["mathBlock", "paragraph", "mathBlock", "mathContainer"]
+        );
         assert.deepStrictEqual(
           yield* blocks('<pre><code className="other">plain</code></pre>'),
           [

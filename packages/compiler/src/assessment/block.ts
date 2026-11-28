@@ -101,14 +101,29 @@ function blocksOfRun(
   return blockElement(first, site);
 }
 
-/** Converts the children of an element into the blocks of a document. */
+/** Tells whether two bare formulas sit side by side instead of in one MathContainer. */
+function stacksBareMath(blocks: readonly BlockNode[]) {
+  return Arr.some(
+    Arr.zip(blocks, Arr.drop(blocks, 1)),
+    ([left, right]) => left.type === "mathBlock" && right.type === "mathBlock"
+  );
+}
+
+/**
+ * Converts the children of an element into the blocks of a document, refusing
+ * two bare formulas side by side: a stack of formulas is one MathContainer, so
+ * a renderer never has to group them.
+ */
 export function blockChildren(
   children: readonly ContentTreeChild[],
   site: BlockSite
 ): Effect.Effect<readonly BlockNode[], BlockError> {
-  return Effect.map(
-    Effect.forEach(runsOf(children), (run) => blocksOfRun(run, site)),
-    Arr.flatten
+  return Effect.forEach(runsOf(children), (run) => blocksOfRun(run, site)).pipe(
+    Effect.map(Arr.flatten),
+    Effect.filterOrFail(
+      (blocks) => !stacksBareMath(blocks),
+      () => sourceError(site, "BlockMath", "stack")
+    )
   );
 }
 

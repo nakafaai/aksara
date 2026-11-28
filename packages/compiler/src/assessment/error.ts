@@ -12,8 +12,9 @@ import { Schema } from "effect";
  * absolute HTTPS address, `math` an empty formula, `props` the props of a
  * figure that its catalog schema refuses, `answer` a figure that shows answer
  * state where a learner reads before answering, `placement` a block where only
- * text may sit or text where only blocks may sit, and `document` a document
- * that its contract refuses as a whole.
+ * text may sit or text where only blocks may sit, `stack` a bare formula
+ * directly after another instead of both inside one MathContainer, and
+ * `document` a document that its contract refuses as a whole.
  */
 export const AssessmentSourceReasonSchema = Schema.Literals([
   "answer",
@@ -24,6 +25,7 @@ export const AssessmentSourceReasonSchema = Schema.Literals([
   "math",
   "placement",
   "props",
+  "stack",
 ]);
 export type AssessmentSourceReason = typeof AssessmentSourceReasonSchema.Type;
 
