@@ -91,28 +91,12 @@ describe("MathVisual authored syntax", () => {
     "cameraFov",
     "rendererOnly",
     "data-test",
+    "footer",
   ])("rejects the unexpected %s component prop", (name) =>
     Effect.gen(function* () {
       const error = yield* rejectMathVisual(
         `<MathVisual ${name} scene={${planeScene()}} />`
       );
-      assert.ok(
-        Arr.some(
-          error.violations,
-          (violation) => violation.reason === "attribute-unexpected"
-        )
-      );
-    })
-  );
-
-  it.effect("rejects a footer, which no card shows", () =>
-    Effect.gen(function* () {
-      const error = yield* rejectMathVisual(`<MathVisual
-      title={<>A diagonal</>}
-      description={<>A segment from corner to corner.</>}
-      footer={<>It rises one unit for each unit to the right.</>}
-      scene={${planeScene()}}
-    />`);
       assert.ok(
         Arr.some(
           error.violations,
