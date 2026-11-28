@@ -8,7 +8,6 @@ import { answerState, assessmentVisuals } from "#contracts/visual/catalog";
 
 const card = {
   description: [text("Explore 3D linear transformations and subspaces.")],
-  footer: [text("Track how basis vectors and variance axes align in 3D.")],
   title: [text("Linear methods lab")],
 };
 

@@ -8,7 +8,6 @@ import { answerState, assessmentVisuals } from "#contracts/visual/catalog";
 
 const card = {
   description: [text("Inspect 3D vector products, projections, and volumes.")],
-  footer: [text("Rotate the scene to confirm orthogonality and volume.")],
   title: [text("3D vector lab")],
 };
 

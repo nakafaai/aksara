@@ -8,9 +8,6 @@ import { answerState, assessmentVisuals } from "#contracts/visual/catalog";
 
 const card = {
   description: [text("Inspect instantaneous rate of change in 3D.")],
-  footer: [
-    text("Compare secant slopes, tangent lines, and stationary points."),
-  ],
   title: [text("Derivative lab")],
 };
 

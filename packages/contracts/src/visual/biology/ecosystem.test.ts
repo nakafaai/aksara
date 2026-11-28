@@ -8,7 +8,6 @@ import { answerState, assessmentVisuals } from "#contracts/visual/catalog";
 
 const card = {
   description: [text("Explore ecosystem dynamics in 3D.")],
-  footer: [text("Observe how populations shift across trophic tiers.")],
   title: [text("Ecosystem lab")],
 };
 

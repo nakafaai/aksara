@@ -8,7 +8,6 @@ import { answerState, assessmentVisuals } from "#contracts/visual/catalog";
 
 const card = {
   description: [text("Visualize definite integrals and volumes in 3D.")],
-  footer: [text("Watch sums and revolved slices converge to exact values.")],
   title: [text("Integral lab")],
 };
 

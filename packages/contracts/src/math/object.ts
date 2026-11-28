@@ -19,7 +19,6 @@ export const MathObjectFields = {
  * `2x + 5y < 10`. A line without a stroke is solid.
  */
 export const MathStrokeSchema = Schema.Literals(["dashed"]);
-export type MathStroke = typeof MathStrokeSchema.Type;
 
 /** Fields of an object drawn as one stroke: a line, ray, segment, polyline or graph. */
 export const MathStrokeFields = {
