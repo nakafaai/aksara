@@ -391,7 +391,6 @@ Because a function is an object, you can hand it to another function like any va
     { name: "4", value: 4 ** 2 },
   ]}
   chartConfig={{ value: { label: "Result of square", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
-  footer="map receives the function object square and runs it on each element."
 />
 
 Each bar climbs quadratically from `1` to `16` because `map` takes the `square` function object directly and invokes it for every element without a manual loop.
@@ -495,7 +494,6 @@ One class `Point` can create many instances, and every instance keeps its own at
     "first": <code>p1 = Point(1, 2)</code>,
     "second": <code>p2 = Point(4, 1)</code>,
   }}
-  footer="p1 and p2 keep separate coordinates while sharing the distance method."
 />
 
 Both points sit at distinct positions on the plane because each instance stores its own `self.x` and `self.y`, while the connecting distance segment comes from one shared `distance` method on `Point`.
@@ -586,7 +584,6 @@ Suppose a `Vector` class has a special method `__add__` that adds the components
     "w": "w = Vector(1, 2)",
     "sum": "v + w = Vector(3, 3)",
   }}
-  footer="v + w invokes v.__add__(w) and returns a brand-new Vector object."
 />
 
 Placing `w` at the tip of `v` lands cleanly on `(3, 3)`, so the magenta segment `v + w` depicts the component-wise sum returned by `__add__` while leaving `v` and `w` intact.

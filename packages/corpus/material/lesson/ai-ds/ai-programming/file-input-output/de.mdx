@@ -117,7 +117,6 @@ Das Balkendiagramm vergleicht den Rückgabewert von `f.write()` für diese drei 
 <BarChart
   title={<>Rückgabewerte von <code>f.write()</code> für drei Strings</>}
   description={<>Jeder Balken ist die Zahl, die <code>f.write()</code> für den String darunter zurückgibt. Jedes <code>\n</code> fügt ein Zeichen hinzu.</>}
-  footer={<>Jedes sichtbare Zeichen und jedes <code>\n</code> erhöht den Rückgabewert um eins.</>}
   yAxisLabel="Geschriebene Zeichen"
   data={[
     { name: "'Hello\\n'", value: 6 },
@@ -136,7 +135,6 @@ Python bietet verschiedene **Modi zum Öffnen** von Dateien entsprechend den Anf
 <Mermaid
   title={<>Wähle den Modus vor dem Öffnen</>}
   description={<>Vergleiche Lese-, Schreib-, Anhänge- und Binärmodi, damit eine Datei nicht versehentlich ihren Inhalt verliert.</>}
-  footer={<>Hänge ein b an, um direkt mit rohen Bytes statt mit dekodiertem Text zu arbeiten.</>}
   chart={`
     flowchart LR
         A[Dateimodi] --> B[Textmodus]
@@ -187,7 +185,6 @@ Starte mit einer Datei, die `'abc\n'` enthält, also vier Zeichen. Öffnen mit `
 <BarChart
   title={<>Dateigröße nach jedem Modus</>}
   description={<>Jeder Balken ist die Anzahl der Zeichen in der Datei, nachdem sie mit dem Modus darunter geöffnet und bei <code>'w'</code> und <code>'a'</code> <code>'xy'</code> geschrieben wurde. Jeder Modus beginnt wieder mit der Datei aus vier Zeichen.</>}
-  footer={<>Modus w löscht vorhandenen Inhalt, während Modus a neuen Text hinten anhängt.</>}
   yAxisLabel="Zeichen in der Datei"
   data={[
     { name: "Start", value: 4 },
@@ -264,7 +261,6 @@ Eine geöffnete Datei hat eine Leseposition, die sich bei jedem Aufruf weiterbew
 <MathVisual
   title={<>Die Dateiposition beim Lesen</>}
   description={<>Jedes Zeichen der Datei ist ein Punkt, und ↵ ist ein Zeilenumbruch. Die Strecken zeigen die Position nach jedem Aufruf.</>}
-  footer={<>Jeder Leseaufruf schiebt den Zeiger weiter vor, bis das Dateiende erreicht ist.</>}
   scene={{
     space: "plane",
     frame: { kind: "cartesian", x: { min: -1, max: 11 }, y: { min: -2.4, max: 0.6 } },
