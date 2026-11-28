@@ -26,7 +26,6 @@ export const EDGE_CONTRACT_EXPORTS = [
   "graph/family",
   "release/canonical",
   "release/snapshot/data",
-  "renderer/compatibility",
   "renderer/manifest",
   "transport/request",
   "transport/response",
