@@ -2,7 +2,6 @@ import { Array as Arr, Predicate, Record as Rec, Schema } from "effect";
 
 import type { RichText } from "#contracts/assessment/inline";
 import { PlainTextSchema } from "#contracts/assessment/scalar";
-import { atMostVisible } from "#contracts/visual/length";
 
 /**
  * The schema of rich text in one document kind. Every kind decodes rich text

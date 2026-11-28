@@ -9,8 +9,8 @@ import {
   Path,
   Result,
   Schema,
-  Stream,
   String as Str,
+  Stream,
 } from "effect";
 import { ChildProcess } from "effect/process";
 import { readPackageVersion } from "#cli/package";

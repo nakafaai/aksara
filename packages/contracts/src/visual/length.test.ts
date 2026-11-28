@@ -2,11 +2,7 @@ import { assert, describe, it } from "@effect/vitest";
 import { Schema } from "effect";
 
 import { RichTextSchema } from "#contracts/assessment/inline";
-import {
-  atMostVisible,
-  latexGlyphs,
-  visibleLength,
-} from "#contracts/visual/length";
+import { latexGlyphs, visibleLength } from "#contracts/visual/length";
 
 describe("latexGlyphs", () => {
   it("counts the glyphs a formula draws, not its source", () => {
@@ -25,13 +21,5 @@ describe("visibleLength", () => {
       { attrs: { latex: "y = 2x" }, type: "mathInline" },
     ]);
     assert.strictEqual(visibleLength(text), 9);
-  });
-});
-
-describe("atMostVisible", () => {
-  it("accepts a rich text up to its limit and refuses a longer one", () => {
-    const schema = RichTextSchema.check(atMostVisible(4, "too long"));
-    assert.isTrue(Schema.is(schema)([{ text: "four", type: "text" }]));
-    assert.isFalse(Schema.is(schema)([{ text: "fives", type: "text" }]));
   });
 });
