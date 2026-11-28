@@ -3,14 +3,16 @@ import type { LessonVoiceIssue } from "#nakafa-content/voice/types";
 /**
  * Release-gate blocking voice rules.
  *
- * Keeps objective structural, address, spelling/EYD, math, emphasis, link,
- * blockquote, and anti-AI-artifact guardrails strictly blocking, while keeping
- * one-off single-lesson legacy patches at review tier so natural teacher voice
- * is never broken by brittle literal sentence bans.
+ * Objective structural, address, spelling/EYD, math, emphasis, link,
+ * blockquote, and anti-AI-artifact guardrails block. Every other rule reports
+ * a candidate at review tier, because it needs the complete paragraph to judge.
+ * The tier only filters a focused CLI run: the corpus suites hold every tier at
+ * zero findings, so no tier exempts a document from the gate.
  */
 const BLOCKING_RULES = new Set([
   "abstract-concept-asks-question",
   "abstract-concept-question-personification",
+  "banned-visual-footer",
   "bare-look-pointer",
   "blockquote-editorial-label",
   "chatbot-artifact",

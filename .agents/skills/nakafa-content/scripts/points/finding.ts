@@ -1,7 +1,6 @@
 import { issueAtOffset } from "#nakafa-content/math/finding";
 
 type PointsRule =
-  | "banned-visual-footer"
   | "interactive-visuals-fell"
   | "literal-points"
   | "long-decimal";

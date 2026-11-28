@@ -10,8 +10,6 @@ import {
   Option,
   Path,
 } from "effect";
-import { correctsFiguresOnly } from "#nakafa-content/mdx/figure";
-import type { MdxNode } from "#nakafa-content/mdx/parse";
 import { parseLessonMdx } from "#nakafa-content/mdx/parse";
 import {
   changedFiles,
@@ -25,7 +23,6 @@ import { PointsCheckError, unreadable } from "#nakafa-content/points/error";
 import { figureCorrections, keptScenes } from "#nakafa-content/points/figure";
 import { collectFiles } from "#nakafa-content/points/files";
 import type { PointsFinding } from "#nakafa-content/points/finding";
-import { findBannedFooters } from "#nakafa-content/points/footer";
 import { findLiteralPoints } from "#nakafa-content/points/literal";
 import type { CheckOptions } from "#nakafa-content/points/options";
 import { parseOptions } from "#nakafa-content/points/options";
@@ -55,10 +52,7 @@ const parseDocument = Effect.fn("PointsCheck.parseDocument")(
           detail: `Cannot parse ${label}: ${String(cause)}`,
           reason: "unparseable-document",
         }),
-      try: () => {
-        const tree: MdxNode = parseLessonMdx(source, label);
-        return { document: inspectDocument(tree), tree };
-      },
+      try: () => inspectDocument(parseLessonMdx(source, label)),
     })
 );
 
@@ -72,8 +66,8 @@ const loadDocument = Effect.fn("PointsCheck.loadDocument")(function* (
   const source = yield* fileSystem
     .readFileString(path.join(root, file))
     .pipe(Effect.mapError(unreadable(file)));
-  const { document, tree } = yield* parseDocument(file, source);
-  return { document, source, tree };
+  const document = yield* parseDocument(file, source);
+  return { document, source };
 });
 
 /** The lesson folders that the touched files belong to. */
@@ -139,36 +133,25 @@ const checkPoints = Effect.fn("PointsCheck.checkPoints")(function* (
   );
   const changed = yield* changedFiles(root, base, targets);
   const touched = yield* touchedFiles(root, base, targets);
-  const touchedSet = HashSet.fromIterable(touched);
   const findings: FileFinding[] = [];
   const documents: [string, DocumentParts][] = [];
   let compared = 0;
   for (const file of files) {
-    const { document, source, tree } = yield* loadDocument(root, file);
+    const { document, source } = yield* loadDocument(root, file);
     documents.push([file, document]);
     const found = findLiteralPoints(source, document);
     const baseFile = changed.get(file);
-    let figureOnly = false;
     if (baseFile !== undefined) {
       compared += 1;
       const baseSource = yield* readBase(root, base, baseFile);
-      const { document: baseDocument, tree: baseTree } = yield* parseDocument(
+      const baseDocument = yield* parseDocument(
         `${baseFile} at ${shortRevision(base)}`,
         baseSource
       );
-      figureOnly =
-        baseFile === file &&
-        correctsFiguresOnly(
-          { source: baseSource, tree: baseTree },
-          { source, tree }
-        );
       const loss = findVisualLoss(baseDocument, document);
       if (loss) {
         found.push(loss);
       }
-    }
-    if (options.all || (HashSet.has(touchedSet, file) && !figureOnly)) {
-      found.push(...findBannedFooters(tree));
     }
     findings.push(
       ...found.sort(byPosition).map((entry) => ({ ...entry, file }))

@@ -18,11 +18,9 @@ function parse(...blocks: readonly string[]) {
   return inspectDocument(parseLessonMdx(lesson(...blocks)));
 }
 
-/** Writes one self-closing catalog element, with an optional banned footer prop. */
-const element = (name: string, withFooter = false) =>
-  withFooter
-    ? `<${name} title="${name}" description="A ${name}." footer={<>Notice the main detail in ${name}.</>} />`
-    : `<${name} title="${name}" description="A ${name}." />`;
+/** Writes one self-closing catalog element. */
+const element = (name: string) =>
+  `<${name} title="${name}" description="A ${name}." />`;
 
 const ROOT = "packages/corpus/material/lesson/biology/cells";
 const OTHER_ROOT = "packages/corpus/material/lesson/biology/viruses";
@@ -109,16 +107,16 @@ describe("sceneUniquenessFindings", () => {
 vi.setConfig({ testTimeout: GIT_TIMEOUT });
 
 layer(NodeServices.layer, { excludeTestServices: true })(
-  "custom visual uniqueness and footer gate",
+  "custom visual uniqueness gate",
   (gate) => {
     gate.effect(
-      "blocks cross-lesson reuse, within-lesson repetition, and banned footers on changed lessons and --all audits",
+      "blocks cross-lesson reuse and within-lesson repetition on changed lessons and --all audits",
       () =>
         Effect.gen(function* () {
           const root = yield* commitBase({
             [OTHER_FILE]: lesson(
-              element("VirusStructureLab", true),
-              element("HeartCycleLab", false),
+              element("VirusStructureLab"),
+              element("HeartCycleLab"),
               element("SynapseLab")
             ),
           });
@@ -127,18 +125,13 @@ layer(NodeServices.layer, { excludeTestServices: true })(
               element("VirusStructureLab"),
               element("CellCutawayLab"),
               element("VirusReplicationLab"),
-              element("CellCutawayLab", true)
+              element("CellCutawayLab")
             ),
           });
           const focused = yield* capture(
             runMain([ROOT, "--base", "HEAD"], root)
           );
           assert.strictEqual(focused.code, 1);
-          assert.isTrue(
-            focused.error.some((line) =>
-              line.includes("[banned-visual-footer]")
-            )
-          );
           assert.isTrue(
             focused.error.some((line) =>
               line.includes("[duplicate-scene-across-lessons]")
@@ -157,8 +150,8 @@ layer(NodeServices.layer, { excludeTestServices: true })(
           assert.isTrue(
             auditAll.error.some(
               (line) =>
-                line.includes(`${OTHER_FILE}:`) &&
-                line.includes("[banned-visual-footer]")
+                line.startsWith(`${OTHER_ROOT} `) &&
+                line.includes("[duplicate-scene-across-lessons]")
             )
           );
         })

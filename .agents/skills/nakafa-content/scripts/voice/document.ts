@@ -21,6 +21,7 @@ import { findPlainMathText } from "#nakafa-content/math/plain";
 import { findMathStackIssues } from "#nakafa-content/math/stack";
 import type { MdxNode } from "#nakafa-content/mdx/parse";
 import { findDroppedSpaceIssues } from "#nakafa-content/space/check";
+import { findVisualFooters } from "#nakafa-content/voice/footer";
 import { findMathBlockFragmentIssues } from "#nakafa-content/voice/fragment";
 import { findForbiddenControlCharacterIssue } from "#nakafa-content/voice/heading";
 import { documentProfile } from "#nakafa-content/voice/profile";
@@ -32,9 +33,9 @@ import { findStringVisualText } from "#nakafa-content/voice/visual";
 /**
  * Applies structural checks to assessed prompts and authored voice to
  * explanations. Every document except a public page shares the same math and
- * formula-stack contract: every quantity is written as math, and consecutive
- * BlockMath rows belong inside MathContainer across lessons, articles,
- * questions, and answers alike.
+ * formula-stack contract: every quantity is written as math, consecutive
+ * BlockMath rows belong inside MathContainer, and no catalog visual passes a
+ * plain-text footer, across lessons, articles, questions, and answers alike.
  */
 export function findDocumentIssues(
   file: string,
@@ -56,6 +57,7 @@ export function findDocumentIssues(
     ...findPlainNumbers(source, tree),
     ...findPlainMathText(source, tree),
     ...findStringVisualText(source, tree),
+    ...findVisualFooters(source, tree),
     ...findDollarMathIssues(source, tree),
     ...findClockMathIssues(locale, source, tree),
   ];
