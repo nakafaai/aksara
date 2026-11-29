@@ -9,12 +9,13 @@ import {
   Path,
   Result,
   Schema,
+  String as Str,
   Stream,
 } from "effect";
 import { ChildProcess } from "effect/process";
 import { readPackageVersion } from "#cli/package";
 
-/** The npm tarball holds the runtime distribution and nothing else, in name order. */
+/** The package tarball holds the runtime distribution and nothing else, in name order. */
 const PACKED_FILES = [
   "LICENSE",
   "NOTICE",
@@ -23,7 +24,10 @@ const PACKED_FILES = [
   "package.json",
 ];
 
-/** An isolated npm smoke command returned a non-zero exit status. */
+/** The folder every entry of a package tarball sits under. */
+const PACKED_ROOT = "package/";
+
+/** An isolated smoke command returned a non-zero exit status. */
 class CliTestCommandError extends Schema.TaggedError<
   CliTestCommandError,
   { readonly brand: unique symbol }
@@ -35,14 +39,6 @@ class CliTestCommandError extends Schema.TaggedError<
 
 const packageRoot = `${import.meta.dirname}/..`;
 const distributionRoot = `${packageRoot}/dist/package`;
-const PackResultSchema = Schema.fromJsonString(
-  Schema.NonEmptyArray(
-    Schema.Struct({
-      filename: Schema.String,
-      files: Schema.Array(Schema.Struct({ path: Schema.String })),
-    })
-  )
-);
 
 /** Collects one isolated command without leaking a child process. */
 const readCommand = Effect.fn("AksaraCliTest.readCommand")(function* (
@@ -134,35 +130,36 @@ describe("Aksara CLI package", () => {
           new URL(import.meta.resolve("effect/package.json"))
         );
         yield* runCommand("bun", ["run", "build"], packageRoot);
-        const packOutput = yield* runCommand(
-          "npm",
+        const tarballPath = (yield* runCommand(
+          "bun",
           [
+            "pm",
             "pack",
             "--ignore-scripts",
-            "--json",
-            "--pack-destination",
+            "--quiet",
+            "--destination",
             directory,
           ],
           distributionRoot
+        )).trim();
+        const entries = yield* runCommand(
+          "tar",
+          ["-tzf", tarballPath],
+          directory
         );
-        const [pack] = yield* Schema.decodeEffect(PackResultSchema)(packOutput);
-        const files = Arr.map(pack.files, ({ path: file }) => file);
-        const tarballPath = path.join(directory, pack.filename);
+        const files = Arr.flatMap(Str.split("\n")(entries), (entry) =>
+          Str.startsWith(PACKED_ROOT)(entry)
+            ? [entry.slice(PACKED_ROOT.length)]
+            : []
+        );
 
         yield* fileSystem.writeFileString(
           path.join(directory, "package.json"),
           '{"name":"aksara-cli-smoke","private":true}'
         );
         yield* runCommand(
-          "npm",
-          [
-            "install",
-            "--ignore-scripts",
-            "--no-audit",
-            "--no-fund",
-            "--package-lock=false",
-            tarballPath,
-          ],
+          "bun",
+          ["add", "--ignore-scripts", "--no-save", tarballPath],
           directory
         );
 

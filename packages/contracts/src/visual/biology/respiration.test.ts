@@ -8,7 +8,6 @@ import { answerState, assessmentVisuals } from "#contracts/visual/catalog";
 
 const card = {
   description: [text("Inspect human gas exchange and ventilation mechanics.")],
-  footer: [text("Compare partial pressure gradients and thoracic volume.")],
   title: [text("Respiratory lab")],
 };
 

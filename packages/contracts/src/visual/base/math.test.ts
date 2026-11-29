@@ -74,15 +74,10 @@ describe("MathVisual props", () => {
     ).toBe(false);
   });
 
-  it("takes a footer of at most 90 visible characters", () => {
-    for (const [footer, fails] of [
-      [[text("a".repeat(90))], false],
-      [[text("a".repeat(91))], true],
-    ] as const) {
-      expect(failsStrict(MathVisualSchema, { ...tankProps, footer })).toBe(
-        fails
-      );
-    }
+  it("refuses a footer", () => {
+    expect(
+      failsStrict(MathVisualSchema, { ...tankProps, footer: [text("Note")] })
+    ).toBe(true);
   });
 
   it("reuses the strict scene contract", () => {

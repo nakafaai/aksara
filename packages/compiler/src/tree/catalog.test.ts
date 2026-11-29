@@ -103,18 +103,14 @@ describe("MathVisual footer", () => {
       title: "A diagonal",
     });
 
-  it.effect("accepts a footer and holds it to a card footer's length", () =>
+  it.effect("refuses a footer, which no card shows", () =>
     Effect.gen(function* () {
-      yield* checkTreeVisuals(
+      const refused = yield* checkTreeVisuals(
         visual("It rises one unit for each unit to the right."),
         site
-      );
-      const long = yield* checkTreeVisuals(visual("x".repeat(91)), site).pipe(
-        Effect.flip
-      );
+      ).pipe(Effect.flip);
 
-      assert.strictEqual(long.reason, "props");
-      assert.include(long.issue ?? "", "card footer of at most 90");
+      assert.strictEqual(refused.reason, "props");
     })
   );
 });

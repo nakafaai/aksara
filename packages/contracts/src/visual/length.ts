@@ -1,4 +1,4 @@
-import { Array as Arr, Schema } from "effect";
+import { Array as Arr } from "effect";
 
 import type { RichText } from "#contracts/assessment/inline";
 
@@ -45,11 +45,4 @@ export function visibleLength(text: RichText) {
         ? Array.from(node.text).length
         : latexGlyphs(node.attrs.latex))
   );
-}
-
-/** Keeps a rich text to at most `limit` visible characters (`visibleLength`). */
-export function atMostVisible(limit: number, message: string) {
-  return Schema.makeFilter((text: RichText) => visibleLength(text) <= limit, {
-    message,
-  });
 }

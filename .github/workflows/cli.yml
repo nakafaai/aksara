@@ -82,11 +82,11 @@ jobs:
           ARCHIVE_ROOT: ${{ runner.temp }}/cli-package
         run: |
           mkdir -p "$ARCHIVE_ROOT"
-          pack=$(npm pack apps/cli/dist/package --ignore-scripts --json \
-            --pack-destination "$ARCHIVE_ROOT")
-          archive=$(jq -r '.[0].filename' <<< "$pack")
-          if [[ -z "$archive" || "$archive" == "null" ]]; then
-            echo "npm did not report the CLI archive name." >&2
+          tarball=$(cd apps/cli/dist/package && bun pm pack --ignore-scripts --quiet \
+            --destination "$ARCHIVE_ROOT")
+          archive=$(basename "$tarball")
+          if [[ -z "$archive" || ! -f "$ARCHIVE_ROOT/$archive" ]]; then
+            echo "Bun did not report the CLI archive." >&2
             exit 1
           fi
           {

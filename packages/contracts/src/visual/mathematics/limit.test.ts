@@ -8,7 +8,6 @@ import { answerState, assessmentVisuals } from "#contracts/visual/catalog";
 
 const card = {
   description: [text("Explore limit definitions, asymptotes, and squeezing.")],
-  footer: [text("Shrink tolerances and probes to inspect limiting behavior.")],
   title: [text("Limit lab")],
 };
 
