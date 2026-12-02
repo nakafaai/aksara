@@ -119,12 +119,52 @@ layer(NodeServices.layer)("material source", (it) => {
           )
         ).toBe(true);
 
+        const evidenceByContentKey = HashMap.fromIterable(
+          Arr.flatMap(sources, ({ assetRoot, sections }) =>
+            Arr.map(
+              sections,
+              ({
+                evidenceUrls,
+                slug,
+              }): readonly [string, readonly string[] | undefined] => [
+                `${assetRoot}/${slug}`,
+                evidenceUrls,
+              ]
+            )
+          )
+        );
         const entries = yield* decodeMaterialRegistry({
           checkoutRoot: CHECKOUT_ROOT,
         });
         expect(Arr.some(entries, (entry) => "evidenceUrls" in entry)).toBe(
           false
         );
+        const citedEntries = Arr.filter(
+          entries,
+          ({ route }) => route.evidenceUrls !== undefined
+        );
+        const uncitedEntries = Arr.filter(
+          entries,
+          ({ route }) => !("evidenceUrls" in route)
+        );
+        expect(citedEntries.length).toBeGreaterThan(0);
+        expect(uncitedEntries.length).toBeGreaterThan(0);
+        expect(citedEntries.length + uncitedEntries.length).toBe(
+          entries.length
+        );
+        expect(
+          Arr.every(entries, ({ route }) => {
+            const expected = Option.getOrUndefined(
+              HashMap.get(evidenceByContentKey, route.contentKey)
+            );
+            return expected === undefined
+              ? !("evidenceUrls" in route)
+              : Arr.every(
+                  expected,
+                  (url, index) => route.evidenceUrls?.[index] === url
+                ) && route.evidenceUrls?.length === expected.length;
+          })
+        ).toBe(true);
       })
   );
 

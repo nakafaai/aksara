@@ -5,7 +5,25 @@ import { CountryCodeSchema } from "#contracts/country";
 import { DateOnlySchema } from "#contracts/date";
 import { APP_LOCALE_CODES, AppLocaleSchema } from "#contracts/locale";
 import { encodeJsonText } from "#contracts/text/json";
-import { isHttpsUrl, isLowerKebab } from "#contracts/text/syntax";
+import {
+  isHttpsUrl,
+  isLowerKebab,
+  SINGLE_SPACED_LINE_PATTERN,
+} from "#contracts/text/syntax";
+
+const PROGRAM_DESCRIPTION_MAX_LENGTH = 220;
+
+/**
+ * Readable localized description for a learning program or curriculum hub route.
+ * It is one trimmed line of single spaces and at most 220 characters.
+ */
+export const ProgramDescriptionSchema = Schema.Trimmed.check(
+  Schema.isNonEmpty(),
+  Schema.isMaxLength(PROGRAM_DESCRIPTION_MAX_LENGTH),
+  Schema.isPattern(SINGLE_SPACED_LINE_PATTERN, {
+    message: "Expected one line of words separated by single spaces.",
+  })
+);
 
 /** Canonical language-neutral identity for one learning program. */
 export const LearningProgramKeySchema = Schema.String.pipe(
@@ -116,9 +134,10 @@ export const ProgramSourceKindSchema = Schema.Literals([
 const ProgramSlugSchema = Schema.String.pipe(
   Schema.check(Schema.makeFilter(isLowerKebab))
 );
-/** One localized title and public slug owned by a learning program. */
+/** One localized title, public slug, and optional description owned by a learning program. */
 export const ProgramTranslationSchema = Schema.Struct({
   appLocale: AppLocaleSchema,
+  description: Schema.optionalKey(ProgramDescriptionSchema),
   publicSlug: ProgramSlugSchema,
   title: Schema.Trimmed.check(Schema.isNonEmpty()),
 });
@@ -226,6 +245,9 @@ export function canonicalizeLearningProgram(program: LearningProgram) {
     })),
     translations: Arr.map(program.translations, (translation) => ({
       appLocale: translation.appLocale,
+      ...(translation.description === undefined
+        ? {}
+        : { description: translation.description }),
       publicSlug: translation.publicSlug,
       title: translation.title,
     })),

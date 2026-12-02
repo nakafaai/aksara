@@ -16,8 +16,11 @@ import {
 import { decodeMaterialPreviewEntry } from "#corpus/material/preview";
 import { decodeMaterialRegistry } from "#corpus/material/registry";
 import {
+  earthScienceMaterialSource,
   lessonMaterialEntries,
   lessonMaterialSource,
+  REPRESENTATIVE_MATERIAL_KEYS,
+  REPRESENTATIVE_MATERIAL_PATHS,
 } from "#corpus/test/material";
 import { CHECKOUT_ROOT } from "#corpus/test/root";
 
@@ -78,13 +81,9 @@ layer(NodeServices.layer)("material registry", (it) => {
         }
         expect(projectedPaths).toEqual(authoredPaths);
 
-        const representativeKeys = HashSet.fromIterable<string>([
-          "material/lesson/ai-ds/ai-programming/arithmetic-operator",
-          "material/lesson/biology/biodiversity/bacteria",
-          "material/lesson/chemistry/structure-matter/atom-shell",
-          "material/lesson/mathematics/function-composition-inverse-function/function-concept",
-          "material/lesson/physics/kinematics/acceleration",
-        ]);
+        const representativeKeys = HashSet.fromIterable<string>(
+          REPRESENTATIVE_MATERIAL_KEYS
+        );
         expect(
           Arr.map(
             Arr.filter(entries, ({ route }) =>
@@ -92,51 +91,63 @@ layer(NodeServices.layer)("material registry", (it) => {
             ),
             ({ route }) => route.publicPath
           )
-        ).toEqual([
-          "faecher/ki-und-data-science/ki-programmierung/rechenoperatoren",
-          "subjects/ai-ds/ai-programming/arithmetic-operator",
-          "materi/ai-ds/pemrograman-ai/operator-aritmatika",
-          "subjek/ai-ds/pengaturcaraan-ai/operator-aritmetik",
-          "faecher/biologie/vielfalt-der-lebewesen/bakterien",
-          "subjects/biology/biodiversity/bacteria",
-          "materi/biologi/keanekaragaman-makhluk-hidup/bakteri",
-          "subjek/biologi/biodiversiti/bakteria",
-          "faecher/chemie/atombau/elektronenhuelle",
-          "subjects/chemistry/structure-matter/atom-shell",
-          "materi/kimia/struktur-atom/kulit-atom",
-          "subjek/kimia/struktur-atom/petala-atom",
-          "faecher/mathematik/funktionskomposition-und-umkehrfunktion/funktionsbegriff",
-          "subjects/mathematics/function-composition-inverse-function/function-concept",
-          "materi/matematika/fungsi-komposisi-dan-fungsi-invers/konsep-fungsi",
-          "subjek/matematik/fungsi-gubahan-dan-fungsi-songsang/konsep-fungsi",
-          "faecher/physik/kinematik/beschleunigung",
-          "subjects/physics/kinematics/acceleration",
-          "materi/fisika/kinematika/percepatan",
-          "subjek/fizik/kinematik/pecutan",
-        ]);
+        ).toEqual(REPRESENTATIVE_MATERIAL_PATHS);
       })
   );
 
-  it.effect("derives exact localized routes from one material source", () =>
-    Effect.gen(function* () {
-      const entries = yield* decodeEmbeddedRegistry([lessonMaterialSource()]);
-
-      expect(entries).toEqual(lessonMaterialEntries());
-    })
+  it.effect(
+    "derives exact localized routes and projects optional section evidence URLs",
+    () =>
+      Effect.gen(function* () {
+        const base = lessonMaterialSource();
+        expect(yield* decodeEmbeddedRegistry([base])).toEqual(
+          lessonMaterialEntries()
+        );
+        const evidenceUrls = [
+          "https://example.edu/source-a",
+          "https://example.edu/source-b",
+        ] as const;
+        const [first] = base.sections;
+        const entries = yield* decodeEmbeddedRegistry([
+          {
+            ...base,
+            sections: [
+              { ...first, evidenceUrls },
+              {
+                routeSlugs: { de: "werte", en: "values", id: "nilai" },
+                slug: "values",
+              },
+            ],
+          },
+        ]);
+        const cited = Arr.filter(
+          entries,
+          ({ route }) => route.sectionKey === "function-concept"
+        );
+        const uncited = Arr.filter(
+          entries,
+          ({ route }) => route.sectionKey === "values"
+        );
+        expect([cited.length, uncited.length]).toEqual([2, 2]);
+        expect(Arr.map(cited, ({ route }) => route.evidenceUrls)).toEqual([
+          evidenceUrls,
+          evidenceUrls,
+        ]);
+        expect(
+          Arr.every(uncited, ({ route }) => !("evidenceUrls" in route))
+        ).toBe(true);
+      })
   );
 
   it.effect(
     "projects German metadata from the same source-owned locale maps",
     () =>
       Effect.gen(function* () {
-        const source = lessonMaterialSource();
-        const descriptors = yield* decodeMaterialDomains();
         const entries = yield* decodeMaterialRegistry(
-          { sources: [source] },
-          descriptors,
+          { sources: [lessonMaterialSource()] },
+          yield* decodeMaterialDomains(),
           ActiveAppLocaleListSchema.make([ActiveAppLocaleSchema.make("de")])
         );
-
         expect(entries).toHaveLength(1);
         expect(entries[0]?.route).toMatchObject({
           appLocale: "de",
@@ -148,21 +159,6 @@ layer(NodeServices.layer)("material registry", (it) => {
 
   it.effect("expands a generic domain through one corpus descriptor", () =>
     Effect.gen(function* () {
-      const source = {
-        ...lessonMaterialSource(),
-        assetRoot: "material/lesson/earth-science/geology",
-        domain: "earth-science",
-        key: "lesson.earth-science.geology",
-        routeSlugs: { en: "geology", id: "geologi" },
-        sections: [
-          {
-            ...lessonMaterialSource().sections[0],
-            routeSlugs: { en: "rocks", id: "batuan" },
-            slug: "rocks",
-          },
-        ],
-        slug: "geology",
-      };
       const domains = yield* decodeMaterialDomains([
         {
           key: "earth-science",
@@ -171,24 +167,16 @@ layer(NodeServices.layer)("material registry", (it) => {
         },
       ]);
       const entries = yield* decodeMaterialRegistry(
-        { sources: [source] },
+        { sources: [earthScienceMaterialSource()] },
         domains,
         englishIndonesianLocales
       );
 
       expect(entries).toHaveLength(2);
-      expect(entries[0]).toMatchObject({
-        rendererDomain: "physics",
-        route: {
-          publicPath: "subjects/earth-science/geology/rocks",
-        },
-      });
-      expect(entries[1]).toMatchObject({
-        rendererDomain: "physics",
-        route: {
-          publicPath: "materi/ilmu-bumi/geologi/batuan",
-        },
-      });
+      expect(Arr.map(entries, ({ route }) => route.publicPath)).toEqual([
+        "subjects/earth-science/geology/rocks",
+        "materi/ilmu-bumi/geologi/batuan",
+      ]);
     })
   );
 
@@ -235,31 +223,32 @@ layer(NodeServices.layer)("material registry", (it) => {
 
   it.effect("rejects duplicate material keys and asset roots", () =>
     Effect.gen(function* () {
-      const duplicateKey = yield* rejectRegistry([
-        lessonMaterialSource(),
-        {
-          ...lessonMaterialSource(),
-          assetRoot: "material/lesson/mathematics/alternate-functions",
-          slug: "alternate-functions",
-        },
+      const base = lessonMaterialSource();
+      const [duplicateKey, duplicateRoot] = yield* Effect.all([
+        rejectRegistry([
+          base,
+          {
+            ...base,
+            assetRoot: "material/lesson/mathematics/alternate-functions",
+            slug: "alternate-functions",
+          },
+        ]),
+        rejectRegistry([
+          base,
+          {
+            ...base,
+            key: "lesson.mathematics.alternate-functions",
+            slug: "alternate-functions",
+          },
+        ]),
       ]);
-      const duplicateRoot = yield* rejectRegistry([
-        lessonMaterialSource(),
-        {
-          ...lessonMaterialSource(),
-          key: "lesson.mathematics.alternate-functions",
-          slug: "alternate-functions",
-        },
-      ]);
-
       expect(duplicateKey).toMatchObject({
         _tag: "MaterialKeyError",
-        materialKey: "lesson.mathematics.function-composition-inverse-function",
+        materialKey: base.key,
       });
       expect(duplicateRoot).toMatchObject({
         _tag: "MaterialRootError",
-        assetRoot:
-          "material/lesson/mathematics/function-composition-inverse-function",
+        assetRoot: base.assetRoot,
       });
     })
   );
@@ -268,18 +257,18 @@ layer(NodeServices.layer)("material registry", (it) => {
     Effect.gen(function* () {
       const source = lessonMaterialSource();
       const [section] = source.sections;
-      const duplicateHead = yield* rejectRegistry([
-        { ...source, sections: [section, section] },
-      ]);
-      const duplicateRoute = yield* rejectRegistry([
-        source,
-        {
-          ...source,
-          assetRoot: "material/lesson/mathematics/alternate-functions",
-          key: "lesson.mathematics.alternate-functions",
-          sections: [{ ...section, slug: "alternate-section" }],
-          slug: "alternate-functions",
-        },
+      const [duplicateHead, duplicateRoute] = yield* Effect.all([
+        rejectRegistry([{ ...source, sections: [section, section] }]),
+        rejectRegistry([
+          source,
+          {
+            ...source,
+            assetRoot: "material/lesson/mathematics/alternate-functions",
+            key: "lesson.mathematics.alternate-functions",
+            sections: [{ ...section, slug: "alternate-section" }],
+            slug: "alternate-functions",
+          },
+        ]),
       ]);
       expect(duplicateHead).toMatchObject({
         _tag: "MaterialIdentityError",

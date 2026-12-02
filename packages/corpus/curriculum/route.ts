@@ -103,6 +103,9 @@ const projectCurriculumRoots = Effect.fn("AksaraCorpus.projectCurriculumRoots")(
           routes,
           CurriculumRouteDraftSchema.make({
             appLocale,
+            ...(translation.description === undefined
+              ? {}
+              : { description: translation.description }),
             iconKey: program.iconKey,
             kind: "curriculum-context",
             level: "track",
