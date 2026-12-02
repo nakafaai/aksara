@@ -12,13 +12,15 @@ export const metadata = {
 Untuk <InlineMath math="A\in\mathbb{R}^{n\times n}" />, pernyataan berikut ekuivalen:
 
 1. Ada basis ortonormal dari <InlineMath math="\mathbb{R}^n" /> yang terdiri atas vektor eigen <InlineMath math="A" />.
-2. Matriks tersebut normal dan polinomial karakteristiknya <InlineMath math="\chi_A(t)" /> terurai sepenuhnya menjadi faktor linear di <InlineMath math="\mathbb{R}" />.
+2. Matriks ini normal dan polinomial karakteristiknya <InlineMath math="\chi_A(t)" /> terurai sepenuhnya menjadi faktor linear di <InlineMath math="\mathbb{R}" />.
 3. Ada matriks ortogonal real <InlineMath math="Q" /> dan matriks diagonal real <InlineMath math="\Lambda" /> sehingga <InlineMath math="A=Q\Lambda Q^T" />.
-4. Matriks tersebut simetris: <InlineMath math="A^T=A" />.
+4. Matriks ini simetris: <InlineMath math="A^T=A" />.
 
 Ekuivalensi ini menjelaskan syarat tambahan dibandingkan dengan [matriks normal kompleks](/id/materi/ai-ds/metode-linear-ai/teorema-spektral-untuk-matriks-kompleks). Matriks normal kompleks selalu memiliki basis eigen uniter, tetapi <Highlight>basis dan nilai eigennya belum tentu real</Highlight>.
 
 Buktinya menghubungkan keempat pernyataan secara langsung. Basis eigen ortonormal menjadi kolom-kolom <InlineMath math="Q" />. Dari <InlineMath math="A=Q\Lambda Q^T" /> dengan <InlineMath math="\Lambda" /> diagonal real, kita memperoleh <InlineMath math="A^T=A" />. Sebaliknya, teorema spektral real mendiagonalisasi setiap matriks simetris real secara ortogonal. Terakhir, jika matriks normal real hanya memiliki nilai eigen real, diagonalisasi uniternya di bilangan kompleks memenuhi <InlineMath math="A^H=A" />. Karena <InlineMath math="A" /> real, persamaan ini sama dengan <InlineMath math="A^T=A" />.
+
+> Di bilangan real, sifat normal saja belum cukup untuk menjamin sumbu eigen yang saling tegak lurus: rotasi bersifat normal tetapi memutar setiap vektor tak nol keluar dari garisnya. Simetri real adalah syarat yang menjaga nilai eigen sekaligus basis eigen ortogonal tetap berada di <InlineMath math="\mathbb{R}^n" />.
 
 | Kelas matriks | Medan | Bentuk spektral yang dijamin |
 | --- | --- | --- |
@@ -27,7 +29,11 @@ Buktinya menghubungkan keempat pernyataan secara langsung. Basis eigen ortonorma
 | Simetris real | <InlineMath math="\mathbb{R}" /> | Diagonalisasi ortogonal dengan nilai eigen real |
 | Ortogonal real | <InlineMath math="\mathbb{R}" /> | Umumnya berbentuk blok rotasi real. Bentuk diagonal real hanya jika semua nilai eigen real |
 
-Matriks simetris <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> normal, dengan nilai eigen real <InlineMath math="3" /> dan <InlineMath math="-1" /> serta vektor eigen ortonormal <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. Matriks itu memetakan lingkaran satuan ke elips yang sumbunya terletak sepanjang kedua vektor eigen tersebut.
+Ambil satu matriks simetris real dengan entri luar diagonal tak nol:
+
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+
+Karena simetris, matriks <InlineMath math="A" /> bersifat normal, memiliki nilai eigen real <InlineMath math="3" /> dan <InlineMath math="-1" />, serta vektor eigen ortonormal <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. Matriks itu memetakan lingkaran satuan ke elips yang sumbunya terletak sepanjang kedua vektor eigen ini.
 
 <MathVisual
   title={<><InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> memetakan lingkaran satuan ke elips</>}
@@ -45,13 +51,19 @@ Matriks simetris <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> no
   }}
 />
 
+Perhatikan sudut siku-siku tempat ruas hijau toska dan ruas oranye berpotongan. Pasangan sumbu yang tegak lurus ini adalah ciri geometri simetri real: lingkaran satuan diregangkan sebesar <InlineMath math="|3|=3" /> di sepanjang satu sumbu eigen dan dicerminkan dengan faktor <InlineMath math="|-1|=1" /> di sumbu tegak lurusnya.
+
 ## Matriks Normal tanpa Basis Eigen Real
 
 Perhatikan rotasi sebesar sudut <InlineMath math="\alpha" /> yang bukan kelipatan bulat dari <InlineMath math="\pi" />:
 
 <BlockMath math="R_\alpha=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}" />
 
-Matriks ini ortogonal, sehingga <InlineMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" /> dan matriksnya normal. Polinomial karakteristiknya adalah
+Matriks ini ortogonal, sehingga komutatif dengan transposenya dan bersifat normal:
+
+<BlockMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" />
+
+Polinomial karakteristiknya adalah
 
 <MathContainer>
 <BlockMath math="\chi_{R_\alpha}(t)=(t-\cos\alpha)^2+\sin^2\alpha" />
@@ -97,6 +109,8 @@ Saat <InlineMath math="\alpha=\pi/2" />, vektor hijau toska <InlineMath math="v=
   }}
 />
 
+Saat kamu menggeser <InlineMath math="\alpha" />, vektor oranye berputar mulus mengelilingi lingkaran abu-abu tanpa mengubah panjangnya. Vektor itu hanya sejajar kembali dengan garis hijau toska milik <InlineMath math="v" /> pada <InlineMath math="\alpha=0" /> dan <InlineMath math="\alpha=\pi" />, menegaskan bahwa semua sudut lain tidak meninggalkan arah invarian real.
+
 ## Matriks Diagonalisabel yang Tidak Normal
 
 Matriks berikut dapat didiagonalisasi di <InlineMath math="\mathbb{R}" />, tetapi bukan matriks normal:
@@ -128,9 +142,16 @@ Perkalian langsung juga menunjukkan bahwa <InlineMath math="A" /> tidak normal:
 <BlockMath math="A^TA=\begin{pmatrix}1&3\\3&13\end{pmatrix}" />
 </MathContainer>
 
-Contoh ini memisahkan kedua gagasan tersebut. Diagonalisasi biasa mengizinkan sembarang matriks vektor eigen <InlineMath math="S" /> yang invertibel, sedangkan <Highlight>diagonalisasi ortogonal memerlukan basis eigen ortonormal</Highlight> dan karena itu memerlukan matriks simetris real.
+Contoh ini memisahkan kedua gagasan ini. Diagonalisasi biasa mengizinkan sembarang matriks vektor eigen <InlineMath math="S" /> yang invertibel, sedangkan <Highlight>diagonalisasi ortogonal memerlukan basis eigen ortonormal</Highlight> dan karena itu memerlukan matriks simetris real.
 
-Matriks <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> punya nilai eigen berbeda <InlineMath math="1" /> dan <InlineMath math="2" />, jadi dapat didiagonalisasi dengan vektor eigen <InlineMath math="(1,0)" /> dan <InlineMath math="(1,1)" />. Keduanya bertemu pada <InlineMath math="45^\circ" />, bukan <InlineMath math="90^\circ" />: <InlineMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix}" /> berbeda dari <InlineMath math="AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />, jadi <InlineMath math="A" /> tidak normal dan tidak punya basis eigen ortonormal.
+Perhatikan matriks segitiga atas lain dengan nilai eigen berbeda <InlineMath math="1" /> dan <InlineMath math="2" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" />
+<BlockMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix},\qquad AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />
+</MathContainer>
+
+Vektor eigennya <InlineMath math="(1,0)" /> dan <InlineMath math="(1,1)" /> menjamin diagonalisasi bagi <InlineMath math="A" />, tetapi keduanya bertemu pada <InlineMath math="45^\circ" />, bukan <InlineMath math="90^\circ" />. Karena <InlineMath math="A^TA \neq AA^T" />, matriks <InlineMath math="A" /> tidak normal dan tidak memiliki basis eigen ortonormal.
 
 <MathVisual
   title={<>Vektor eigen <InlineMath math="\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> pada <InlineMath math="45^\circ" /></>}
@@ -148,3 +169,5 @@ Matriks <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> punya nilai
     ],
   }}
 />
+
+Amati busur kuning <InlineMath math="45^\circ" /> di antara garis eigen hijau toska dan oranye. Diagonalisasi biasa hanya menuntut cukup banyak garis invarian bebas linear untuk merentang bidang, sedangkan simetri real memaksa garis-garis eigen itu berdiri saling tegak lurus.

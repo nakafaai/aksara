@@ -13,7 +13,7 @@ Untuk matriks simetri nyata <InlineMath math="A\in\mathbb{R}^{n\times n}" />, pe
 
 <BlockMath math="q(x)=x^TAx" />
 
-Versi kompleksnya menggunakan matriks Hermitian dan <InlineMath math="q(x)=x^HAx" />. Tanda bagi skalar ini menentukan kelas matriks tersebut:
+Versi kompleksnya menggunakan matriks Hermitian dan <InlineMath math="q(x)=x^HAx" />. Tanda bagi skalar ini menentukan kelas matriks itu:
 
 | Kelas | Syarat tanda |
 | --- | --- |
@@ -31,7 +31,11 @@ Untuk empat kelas tentu atau separa tentu, ketaksamaan itu mesti benar untuk **s
 
 Identiti ini menunjukkan bahawa bentuk kuadratik hanya bergantung pada bahagian simetri bagi <InlineMath math="A" />.
 
-Bentuk kuadratik <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> sepadan dengan <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" />, yang nilai eigennya <InlineMath math="1\pm b" />. Bentuk ini tentu positif tepat apabila <InlineMath math="|b|<1" />, dan ketika itu set aras <InlineMath math="q=1" /> ialah elips. Pada <InlineMath math="|b|=1" />, set aras itu merosot menjadi dua garis, dan melepasi nilai itu, set aras itu terbuka menjadi hiperbola.
+Pertimbangkan keluarga dua pemboleh ubah yang dikawal oleh parameter luar pepenjuru <InlineMath math="b" />:
+
+<BlockMath math="A = \begin{pmatrix} 1 & b \\ b & 1 \end{pmatrix}, \qquad q(x) = x_1^2 + 2bx_1x_2 + x_2^2" />
+
+Nilai eigennya ialah <InlineMath math="1\pm b" />, jadi bentuk ini tentu positif tepat apabila <InlineMath math="|b|<1" /> dan set aras <InlineMath math="q=1" /> membentuk elips. Pada <InlineMath math="|b|=1" /> set aras itu merosot menjadi dua garis, dan melepasi nilai itu set aras terbuka menjadi hiperbola.
 
 <MathVisual
   title={<>Set aras <InlineMath math="q(x)=1" /> untuk <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" /></>}
@@ -56,13 +60,15 @@ Bentuk kuadratik <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> sepadan dengan 
   }}
 />
 
+Seret <InlineMath math="b" /> melepasi <InlineMath math="1" /> atau <InlineMath math="-1" /> dan lihat bacaan penentu melintasi sifar tepat ketika elips ungu tertutup terbuka menjadi hiperbola. Perubahan bentuk itulah sempadan hilangnya sifat tentu positif.
+
 ## Kriteria Spektrum
 
 Teorem spektrum menulis matriks simetri nyata sebagai
 
 <BlockMath math="A=Q\Lambda Q^T" />
 
-Dalam penguraian ini, <InlineMath math="Q" /> ialah matriks ortogon dan <InlineMath math="\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)" /> ialah matriks pepenjuru nyata. Gantikan <InlineMath math="y=Q^Tx" />, dan kita dapat
+Dalam penguraian ini, <InlineMath math="Q" /> ialah matriks ortogon dan <InlineMath math="\Lambda" /> menempatkan nilai eigen nyata <InlineMath math="\lambda_1,\ldots,\lambda_n" /> pada pepenjurunya. Gantikan <InlineMath math="y=Q^Tx" />, dan kita dapat
 
 <BlockMath math="x^TAx=\sum_{i=1}^n\lambda_i y_i^2" />
 
@@ -78,7 +84,9 @@ Setiap unsur pepenjuru bagi matriks tentu positif bernilai positif kerana
 
 Matriks boleh mempunyai unsur pepenjuru yang positif tetapi masih tidak tentu positif, kerana **sebutan silang** juga mempengaruhi <InlineMath math="x^TAx" />.
 
-## Geometri Elipsoid
+> Apabila setiap nilai eigen melebihi sifar, permukaan kuadratik melengkung ke atas ke semua arah. Namun satu sebutan silang yang terlalu besar sudah cukup untuk memutarnya menjadi bentuk pelana yang tak tentu, jadi semak semua nilai eigen, minor utama pendahulu atau kejayaan Cholesky.
+
+### Geometri Elipsoid
 
 Jika <InlineMath math="A" /> tentu positif, maka
 
@@ -91,9 +99,12 @@ Set <InlineMath math="E" /> ialah elipsoid yang berpusat di asalan. Dalam koordi
 Persamaan ini menunjukkan bahawa **paksi utama** elipsoid mengikut arah vektor eigen bagi <InlineMath math="A" />. Separuh paksi ke-<InlineMath math="i" /> mempunyai panjang <InlineMath math="1/\sqrt{\lambda_i}" />. Nilai eigen yang kecil menghasilkan separuh paksi yang lebih panjang, manakala nilai eigen yang besar menghasilkan separuh paksi yang lebih pendek.
 
 
-Untuk <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" />, tiga nilai eigen ini memberikan panjang separuh paksi <InlineMath math="1,2,3" />. Putar model ini untuk membandingkan tiga arah itu. Lengkung yang kelihatan ialah keratan rentas bagi elipsoid yang sama, bukan permukaan yang berbeza.
+Ambil matriks pepenjuru berikut yang tiga nilai eigennya memberikan panjang separuh paksi <InlineMath math="1,2,3" />. Putar model ini untuk membandingkan ketiga-tiga arah pada elipsoid yang sama:
 
+<MathContainer>
+<BlockMath math="A = \operatorname{diag}\!\left(1, \frac{1}{4}, \frac{1}{9}\right)" />
 <BlockMath math="x^2+\frac{y^2}{4}+\frac{z^2}{9}=1" />
+</MathContainer>
 
 <MathVisual
   title={<>Elipsoid <InlineMath math="x^2+\tfrac{y^2}4+\tfrac{z^2}9=1" /></>}
@@ -111,7 +122,9 @@ Untuk <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" />, tiga nilai eigen i
   }}
 />
 
-## Ujian Minor Utama
+Putar permukaan 3D ini untuk membandingkan separuh paksi ungu, oren dan magenta sepanjang <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="3" />. Oleh sebab setiap panjang sama dengan <InlineMath math="1/\sqrt{\lambda_i}" />, nilai eigen terkecil <InlineMath math="\tfrac19" /> menghasilkan paksi paling panjang.
+
+### Ujian Minor Utama
 
 Katakan <InlineMath math="A_k" /> ialah blok <InlineMath math="k\times k" /> di penjuru kiri atas bagi matriks simetri nyata atau matriks Hermitian kompleks. Kriteria Sylvester menyatakan
 
@@ -121,7 +134,7 @@ Katakan <InlineMath math="A_k" /> ialah blok <InlineMath math="k\times k" /> di 
 
 Ujian minor utama pendahulu ini tidak boleh dilanjutkan dengan sekadar menggantikan <InlineMath math=">" /> dengan <InlineMath math="\ge" />. Untuk separa tentu positif, **setiap minor utama** mesti bukan negatif. Menyemak minor utama pendahulu sahaja tidak mencukupi.
 
-## Semakan Lengkap untuk Matriks Dua Kali Dua
+### Semakan Lengkap untuk Matriks Dua Kali Dua
 
 Pertimbangkan
 
@@ -160,7 +173,7 @@ Dalam pemfaktoran ini, <InlineMath math="L" /> ialah matriks segi tiga bawah den
 
 Sebaliknya, untuk setiap matriks tentu positif, algoritma Cholesky selesai tanpa menemui pangsi yang bukan positif. Untuk input simetri dalam aritmetik tepat, sama ada algoritma ini selesai atau tidak menjadi ujian sifat tentu positif. Sebaik sahaja <InlineMath math="A=LL^T" /> diperoleh, selesaikan <InlineMath math="Ly=b" /> dan kemudian <InlineMath math="L^Tx=y" />.
 
-## Hasil Darab dengan Baris dan Lajur yang Ditukar
+### Hasil Darab dengan Baris dan Lajur yang Ditukar
 
 Untuk setiap matriks nyata <InlineMath math="M\in\mathbb{R}^{m\times n}" />,
 
@@ -172,9 +185,9 @@ Persamaan ini menunjukkan bahawa <InlineMath math="M^TM" /> sentiasa separa tent
 
 Pangkat lajur penuh secara automatik membawa maksud <InlineMath math="m\ge n" />. Syarat ini tidak perlu diandaikan sebelum pernyataan separa tentu tadi.
 
-Secara lebih umum, matriks Gram <InlineMath math="G_{ij}=\langle v_i,v_j\rangle" /> sentiasa separa tentu positif dan menjadi tentu positif tepat apabila vektor <InlineMath math="v_i" /> **tak bersandar linear**.
+Secara lebih umum, matriks Gram <InlineMath math="G" /> dengan unsur <InlineMath math="\langle v_i,v_j\rangle" /> sentiasa separa tentu positif dan menjadi tentu positif tepat apabila vektor <InlineMath math="v_i" /> **tak bersandar linear**.
 
-## Peminimum Unik bagi Fungsi Objektif Kuadratik
+### Peminimum Unik bagi Fungsi Objektif Kuadratik
 
 Pertimbangkan fungsi objektif kuadratik
 
@@ -197,7 +210,14 @@ Kesukaran berangka juga bergantung pada nombor syarat, iaitu nisbah nilai eigen 
 
 Nombor syarat yang besar menghasilkan kontur yang memanjang. Algoritma berangka mungkin berjalan perlahan atau menjadi sensitif terhadap ralat pembundaran.
 
-Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dan <InlineMath math="b=(1,1)" />, fungsi objektif <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx=x_1^2+x_1x_2+x_2^2-x_1-x_2" /> mempunyai peminimum unik <InlineMath math="x^*=A^{-1}b=(\tfrac13,\tfrac13)" />, dengan <InlineMath math="f(x^*)=-\tfrac13" />. Setiap set aras di sekelilingnya ialah elips tertutup kerana <InlineMath math="A" /> tentu positif.
+Ambil <InlineMath math="b=(1,1)" /> dan matriks tentu positif <InlineMath math="A" /> berikut bersama fungsi objektif kuadratik dan peminimum uniknya:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad f(x) = x_1^2 + x_1x_2 + x_2^2 - x_1 - x_2" />
+<BlockMath math="x^* = A^{-1}b = \left(\frac{1}{3}, \frac{1}{3}\right), \qquad f(x^*) = -\frac{1}{3}" />
+</MathContainer>
+
+Setiap set aras di sekeliling <InlineMath math="x^*" /> ialah elips tertutup kerana <InlineMath math="A" /> tentu positif.
 
 <MathVisual
   title={<>Set aras bagi <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx" /></>}
@@ -220,6 +240,8 @@ Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dan <InlineMa
     "minimum": <InlineMath math="x^*" />,
   }}
 />
+
+Lihat bagaimana elips hijau kebiruan, ungu dan oren bersarang rapat mengelilingi titik magenta <InlineMath math="x^*" /> tanpa terbuka ke infiniti. Mangkuk kontur tertutup ini menjelaskan secara visual mengapa Hessian tentu positif menjamin satu minimum global yang unik.
 
 ## Anjakan Spektrum dan Songsangan
 

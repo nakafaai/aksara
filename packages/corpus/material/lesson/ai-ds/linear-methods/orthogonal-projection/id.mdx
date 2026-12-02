@@ -38,6 +38,8 @@ Misalkan <InlineMath math="g=P_Sf" /> dan pilih sembarang <InlineMath math="\var
 
 Kesamaan hanya terjadi ketika <InlineMath math="\varphi=g" />. Karena itu, <InlineMath math="g=P_Sf" /> adalah satu-satunya elemen di <InlineMath math="S" /> yang meminimalkan jarak ke <InlineMath math="f" />.
 
+> Menarik garis tegak lurus dari <InlineMath math="f" /> ke <InlineMath math="S" /> selalu menghasilkan titik terdekat yang tunggal di dalam <InlineMath math="S" />. Kandidat lain di <InlineMath math="S" /> pasti menambah kuadrat jarak di sepanjang subruang sehingga tidak pernah bisa mengalahkan proyeksi ortogonal.
+
 ## Rumus untuk Basis Ortonormal
 
 Jika <InlineMath math="\varphi_1,\ldots,\varphi_n" /> adalah basis ortonormal dari <InlineMath math="S" />, maka
@@ -55,7 +57,7 @@ Untuk matriks real <InlineMath math="Q\in\mathbb{R}^{m\times n}" /> dengan kolom
 
 Matriks <InlineMath math="P" /> memproyeksikan vektor di <InlineMath math="\mathbb{R}^m" /> pada <InlineMath math="\operatorname{col}(Q)" />.
 
-## Memproyeksikan Vektor pada Subruang Satu Dimensi
+### Memproyeksikan Vektor pada Subruang Satu Dimensi
 
 Dua vektor yang akan dipakai adalah
 
@@ -110,7 +112,9 @@ Karena itu,
   }}
 />
 
-## Konstruksi dari Basis Sembarang
+Geser <InlineMath math="s" /> menuju <InlineMath math="1" /> dan lihat ruas magenta memendek sampai menyentuh garis abu-abu secara tegak lurus di titik oranye <InlineMath math="g" />. Tepat di situ, nilai kuadrat jarak menyentuh titik terendahnya <InlineMath math="5" />.
+
+### Konstruksi dari Basis Sembarang
 
 Misalkan <InlineMath math="\psi_1,\ldots,\psi_n" /> adalah sembarang basis dari <InlineMath math="S" /> dan tulis
 
@@ -123,19 +127,23 @@ Syarat ortogonalitas memberikan **sistem Gram**
 <BlockMath math="G\alpha=c" />
 </MathContainer>
 
-Dalam sistem ini, <InlineMath math="G_{ki}=\langle\psi_i,\psi_k\rangle" /> dan <InlineMath math="c_k=\langle f,\psi_k\rangle" />. Karena vektor basis saling bebas linear,
+Entri matriks Gram dan sisi kanannya adalah
+
+<BlockMath math="G_{ki} = \langle \psi_i, \psi_k \rangle, \qquad c_k = \langle f, \psi_k \rangle" />
+
+Karena vektor basis saling bebas linear,
 
 <BlockMath math="\begin{aligned} &amp;z^TGz=\left\|\sum_{i=1}^nz_i\psi_i\right\|^2>0 \\ &amp;\text{untuk }z\ne0 \end{aligned}" />
 
 Ketaksamaan di atas menunjukkan bahwa <InlineMath math="G" /> simetris positif definit, sehingga koefisien proyeksi bersifat unik.
 
-Jika vektor-vektor basis tersebut menjadi kolom matriks <InlineMath math="A" /> dan <InlineMath math="A" /> memiliki peringkat kolom penuh, maka
+Jika vektor-vektor basis ini menjadi kolom matriks <InlineMath math="A" /> dan <InlineMath math="A" /> memiliki peringkat kolom penuh, maka
 
 <BlockMath math="P=A(A^TA)^{-1}A^T" />
 
 Matriks <InlineMath math="P" /> adalah proyektor ortogonal yang sama. Rumus ini memberikan bentuk aljabar proyektor. Dalam komputasi numerik, hitung proyeksi dengan <InlineMath math="\mathrm{QR}" /> atau <InlineMath math="\mathrm{SVD}" /> karena pembentukan <InlineMath math="A^TA" /> menguadratkan bilangan kondisi.
 
-## Contoh Ruang Fungsi
+### Contoh Ruang Fungsi
 
 Proyeksikan <InlineMath math="f(x)=x^2" /> pada <InlineMath math="S=\operatorname{span}\{1,x\}" /> menggunakan
 
@@ -148,16 +156,16 @@ Fungsi <InlineMath math="1" /> dan <InlineMath math="x" /> saling ortogonal. Koe
 <BlockMath math="c_1=\frac{\langle x^2,x\rangle}{\langle x,x\rangle}=0" />
 </MathContainer>
 
-Dengan demikian,
+Hasil perhitungannya adalah
 
 <MathContainer>
 <BlockMath math="P_Sf(x)=\frac13" />
 <BlockMath math="\begin{aligned} \|f-P_Sf\|_2^2 &amp;=\int_{-1}^{1}\left(x^2-\frac13\right)^2dx \\ &amp;=\int_{-1}^1\left(x^4-\frac23x^2+\frac19\right)dx\\&amp;=\frac25-\frac49+\frac29=\frac{8}{45} \end{aligned}" />
 </MathContainer>
 
-Suku linear hilang karena <InlineMath math="x^3" /> merupakan **fungsi ganjil pada interval simetris**.
+Suku linear hilang karena <InlineMath math="x^3" /> adalah **fungsi ganjil pada interval simetris**.
 
-Daerah berarsir memperlihatkan galat yang ditinggalkan proyeksi. Kuadrat normanya, <InlineMath math="\int_{-1}^1\bigl(x^2-\tfrac13\bigr)^2dx=\tfrac8{45}" />, adalah yang terkecil di antara semua fungsi <InlineMath math="c_0+c_1x" />.
+Daerah berarsir memperlihatkan galat yang ditinggalkan proyeksi. Kuadrat normanya, <InlineMath math="\tfrac{8}{45}" />, adalah yang terkecil di antara semua fungsi linear <InlineMath math="c_0+c_1x" />.
 
 <MathVisual
   title={<><InlineMath math="x^2" /> dan proyeksinya <InlineMath math="\tfrac13" /> ke <InlineMath math="\operatorname{span}\{1,x\}" /></>}
@@ -175,6 +183,8 @@ Daerah berarsir memperlihatkan galat yang ditinggalkan proyeksi. Kuadrat normany
   }}
 />
 
+Amati daerah magenta yang berada di atas garis oranye <InlineMath math="\tfrac13" /> dekat ujung interval dan di bawahnya sekitar <InlineMath math="0" />. Memiringkan garis dengan kemiringan tak nol justru merusak keseimbangan ini dan menaikkan total kuadrat galat.
+
 ## Sifat Proyektor Ortogonal
 
 | Sifat | Makna |
@@ -186,7 +196,11 @@ Daerah berarsir memperlihatkan galat yang ditinggalkan proyeksi. Kuadrat normany
 
 Proyektor miring juga dapat memenuhi <InlineMath math="P^2=P" />. Karena proyektor itu belum tentu simetris, syarat <InlineMath math="P^T=P" /> <Highlight>membedakan proyektor ortogonal Euklides</Highlight>.
 
-Untuk <InlineMath math="u=(2,1)" />, proyektornya adalah <InlineMath math="P=\tfrac{uu^T}{u^Tu}=\tfrac15\begin{pmatrix}4&2\\2&1\end{pmatrix}" />. Maka <InlineMath math="Pf=(2,1)" /> terletak di <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> terletak di <InlineMath math="S^\perp" />, dan <InlineMath math="P(Pf)=Pf" />, karena vektor yang sudah berada di <InlineMath math="S" /> tidak bergerak.
+Untuk <InlineMath math="u=(2,1)" />, proyektor ortogonal berpangkat satunya adalah
+
+<BlockMath math="P = \frac{uu^T}{u^Tu} = \frac{1}{5}\begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}" />
+
+Maka <InlineMath math="Pf=(2,1)" /> terletak di <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> terletak di <InlineMath math="S^\perp" />, dan <InlineMath math="P(Pf)=Pf" />, karena vektor yang sudah berada di <InlineMath math="S" /> tidak bergerak.
 
 <MathVisual
   title={<><InlineMath math="P" /> dan <InlineMath math="I-P" /> membelah <InlineMath math="f=(1,3)" /></>}
@@ -214,3 +228,5 @@ Untuk <InlineMath math="u=(2,1)" />, proyektornya adalah <InlineMath math="P=\tf
     "qf": <InlineMath math="(I-P)f" />,
   }}
 />
+
+Perhatikan bahwa komponen oranye <InlineMath math="Pf" /> sepanjang <InlineMath math="S" /> dan komponen magenta <InlineMath math="(I-P)f" /> sepanjang <InlineMath math="S^\perp" /> bertemu secara tegak lurus. Menjumlahkan keduanya langsung menyusun kembali vektor abu-abu <InlineMath math="f" /> semula.

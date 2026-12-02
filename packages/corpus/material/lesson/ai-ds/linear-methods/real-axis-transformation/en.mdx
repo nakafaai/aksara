@@ -15,17 +15,23 @@ A quadratic equation with a <Highlight>cross term</Highlight> does not state its
 <BlockMath math="A = \begin{pmatrix} a & b/2 \\ b/2 & c \end{pmatrix}" />
 </MathContainer>
 
-Because <InlineMath math="A" /> is real and symmetric, it has real eigenvalues <InlineMath math="\lambda_1,\lambda_2" /> and an orthonormal eigenbasis <InlineMath math="v_1,v_2" />. Put those eigenvectors into <InlineMath math="S=(v_1\quad v_2)" />. Then <InlineMath math="S^TS=I" /> and <InlineMath math="S^TAS=\operatorname{diag}(\lambda_1,\lambda_2)" />.
+Because <InlineMath math="A" /> is real and symmetric, it has real eigenvalues <InlineMath math="\lambda_1,\lambda_2" /> and an orthonormal eigenbasis <InlineMath math="v_1,v_2" />. Collecting those eigenvectors into <InlineMath math="S=(v_1\quad v_2)" /> gives
 
-For the equation <InlineMath math="x^TAx+p^Tx+f=0" />, use the rotated coordinates <InlineMath math="\xi=S^Tx" /> and the rotated linear coefficient <InlineMath math="(\delta,\epsilon)^T=S^Tp" />. The cross term disappears:
+<BlockMath math="S^T S = I, \qquad S^T A S = \operatorname{diag}(\lambda_1, \lambda_2)" />
+
+Now take the general conic with rotated coordinates <InlineMath math="\xi=S^Tx" /> and rotated linear coefficients <InlineMath math="(\delta,\epsilon)^T=S^Tp" />:
+
+<BlockMath math="x^T A x + p^T x + f = 0" />
+
+Substituting <InlineMath math="x = S\xi" /> removes the cross term completely:
 
 <MathContainer>
 <BlockMath math="\lambda_1 \xi_1^2 + \lambda_2 \xi_2^2 + \delta \xi_1 + \epsilon \xi_2 + f = 0" />
 </MathContainer>
 
-## Completing the Square
+## Centering the Quadratic Form
 
-For both variables with <InlineMath math="\lambda_1, \lambda_2 \neq 0" />, the completing the square process is performed separately:
+For both variables with <InlineMath math="\lambda_1, \lambda_2 \neq 0" />, we complete the square separately for each coordinate.
 
 Name the completed-square brackets to keep both **added and subtracted terms** visible:
 
@@ -58,6 +64,8 @@ Then
 
 The signs of <InlineMath math="\lambda_1" />, <InlineMath math="\lambda_2" />, and <InlineMath math="\gamma" /> determine whether the real solution set is an ellipse, a hyperbola, a parabola, a degenerate conic, or empty. The next two cases assume <InlineMath math="\gamma>0" />.
 
+> Every tilted conic hides only a rotation and a shift. Diagonalizing <InlineMath math="A" /> with its orthonormal eigenvectors eliminates the cross term, and completing the square moves the center to the origin so the eigenvalue signs name the curve at a glance.
+
 ## Curve Classification
 
 With **positive translated constant** <InlineMath math="\gamma" />, two nonzero eigenvalues of the same positive sign give an ellipse, while opposite signs give a hyperbola. A zero eigenvalue requires checking the remaining linear term: it yields a parabola only when that term is nonzero.
@@ -70,7 +78,9 @@ If <InlineMath math="\lambda_1 > 0" /> and <InlineMath math="\lambda_2 > 0" />, 
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} + \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-With semi-axis lengths <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> in the direction of <InlineMath math="v_1" /> and <InlineMath math="r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" /> in the direction of <InlineMath math="v_2" />.
+The semi-axis lengths along <InlineMath math="v_1" /> and <InlineMath math="v_2" /> are
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" />
 
 <MathVisual
   title={<>Ellipse Visualization in Coordinates <InlineMath math="\xi_1, \xi_2" /></>}
@@ -98,6 +108,8 @@ With semi-axis lengths <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" 
   }}
 />
 
+Notice that the ellipse sits upright along the rotated axes <InlineMath math="\xi_1" /> and <InlineMath math="\xi_2" /> around its center <InlineMath math="(m_1, m_2)" />. Eliminating the cross term aligns the longest and shortest diameters directly with the eigenvector directions.
+
 ### Eigenvalues with Opposite Signs
 
 When <InlineMath math="\lambda_1 > 0" /> and <InlineMath math="\lambda_2 < 0" />, the conic section formed is a **hyperbola**:
@@ -106,7 +118,9 @@ When <InlineMath math="\lambda_1 > 0" /> and <InlineMath math="\lambda_2 < 0" />
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} - \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-With semi-axis lengths <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> in the direction of <InlineMath math="v_1" /> and <InlineMath math="r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" /> in the direction of <InlineMath math="v_2" />.
+Here the semi-axis lengths along <InlineMath math="v_1" /> and <InlineMath math="v_2" /> are
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" />
 
 <MathVisual
   title={<>Hyperbola Visualization in Coordinates <InlineMath math="\xi_1, \xi_2" /></>}
@@ -137,6 +151,8 @@ With semi-axis lengths <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" 
     ],
   }}
 />
+
+Observe how the two orange branches open symmetrically across <InlineMath math="\xi_1" /> between the two violet asymptotes. That open two-branch geometry comes directly from <InlineMath math="\lambda_1" /> and <InlineMath math="\lambda_2" /> having opposite signs.
 
 ### One Zero Eigenvalue
 
@@ -185,6 +201,8 @@ Solving for <InlineMath math="\xi_2" /> shows the **parabola directly**:
   }}
 />
 
+Notice how the single curve opens steadily along the zero-eigenvalue axis <InlineMath math="\xi_2" /> while curving quadratically in <InlineMath math="\xi_1" />. Without a second quadratic term, the curve never closes into an ellipse or splits into two branches.
+
 ## Rotating and Translating a Two Dimensional Conic
 
 Consider
@@ -201,7 +219,11 @@ The eigenpairs are
 <BlockMath math="S=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix},\qquad \xi=S^Tx" />
 </MathContainer>
 
-The **center in the original coordinates** is <InlineMath math="h=(1,-1)^T" /> because <InlineMath math="2Ah+p=0" />. In rotated coordinates, <InlineMath math="m=S^Th=(1/\sqrt5,-3/\sqrt5)^T" />. With <InlineMath math="\eta=\xi-m" />, the equation becomes
+The **center in the original coordinates** is <InlineMath math="h=(1,-1)^T" /> because <InlineMath math="2Ah+p=0" />. Rotating that center gives
+
+<BlockMath math="m = S^T h = \left(\frac{1}{\sqrt{5}}, -\frac{3}{\sqrt{5}}\right)^T" />
+
+With <InlineMath math="\eta=\xi-m" />, the equation becomes
 
 <MathContainer>
 <BlockMath math="6\eta_1^2+\eta_2^2=12" />
@@ -222,7 +244,12 @@ Writing the same equation entry by entry gives:
 
 <BlockMath math="\sum_{j=1}^n\sum_{k=1}^n x_ja_{jk}x_k +\sum_{j=1}^n b_jx_j+c=0" />
 
-If <InlineMath math="A \in \mathbb{R}^{n \times n}" /> is symmetric and <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" /> is an orthonormal basis of eigenvectors with <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" />, then the orthonormal matrix <InlineMath math="S = (v_1 \quad \ldots \quad v_n)" /> enables diagonalization <InlineMath math="A \cdot S = S \cdot \Lambda" /> or <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />.
+Let <InlineMath math="A \in \mathbb{R}^{n \times n}" /> be symmetric with an orthonormal eigenbasis <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" />. Stacking these eigenvectors as the columns of an orthogonal matrix <InlineMath math="S" /> diagonalizes <InlineMath math="A" />:
+
+<MathContainer>
+<BlockMath math="A \cdot v_i = \lambda_i \cdot v_i, \qquad S = (v_1 \quad \ldots \quad v_n)" />
+<BlockMath math="A \cdot S = S \cdot \Lambda, \qquad \Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />
+</MathContainer>
 
 In the rotated coordinates <InlineMath math="\xi=S^Tx" />, write <InlineMath math="\mu=S^Tb" />. The coordinates <InlineMath math="\xi\in\mathbb R^n" /> of points on <InlineMath math="Q" /> satisfy:
 

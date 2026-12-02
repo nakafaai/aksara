@@ -31,7 +31,11 @@ Bei den vier definiten oder semidefiniten Klassen muss die Ungleichung für **je
 
 Diese Identität zeigt, dass die quadratische Form nur vom symmetrischen Anteil von <InlineMath math="A" /> abhängt.
 
-Die quadratische Form <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> gehört zu <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" /> mit den Eigenwerten <InlineMath math="1\pm b" />. Sie ist genau für <InlineMath math="|b|<1" /> positiv definit, und dann ist ihre Niveaumenge <InlineMath math="q=1" /> eine Ellipse. Bei <InlineMath math="|b|=1" /> entartet sie zu zwei Geraden, danach öffnet sie sich zu einer Hyperbel.
+Betrachte die Familie mit zwei Variablen, die vom Nebendiagonalparameter <InlineMath math="b" /> gesteuert wird:
+
+<BlockMath math="A = \begin{pmatrix} 1 & b \\ b & 1 \end{pmatrix}, \qquad q(x) = x_1^2 + 2bx_1x_2 + x_2^2" />
+
+Ihre Eigenwerte lauten <InlineMath math="1\pm b" />, sodass sie genau für <InlineMath math="|b|<1" /> positiv definit ist und ihre Niveaumenge <InlineMath math="q=1" /> eine Ellipse bildet. Bei <InlineMath math="|b|=1" /> entartet sie zu zwei Geraden, danach öffnet sie sich zu einer Hyperbel.
 
 <MathVisual
   title={<>Die Niveaumenge <InlineMath math="q(x)=1" /> für <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" /></>}
@@ -56,13 +60,15 @@ Die quadratische Form <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> gehört zu
   }}
 />
 
+Ziehe <InlineMath math="b" /> über <InlineMath math="1" /> oder <InlineMath math="-1" /> hinaus und beobachte, wie die Determinante genau dann null durchschreitet, wenn die geschlossene violette Ellipse zu einer Hyperbel aufbricht. Dieser Formenwechsel zeigt den Verlust der positiven Definitheit.
+
 ## Spektralkriterium
 
 Nach dem Spektralsatz lässt sich eine reelle symmetrische Matrix schreiben als
 
 <BlockMath math="A=Q\Lambda Q^T" />
 
-In dieser Zerlegung ist <InlineMath math="Q" /> orthogonal und <InlineMath math="\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)" /> eine reelle Diagonalmatrix. Die Substitution <InlineMath math="y=Q^Tx" /> ergibt
+In dieser Zerlegung ist <InlineMath math="Q" /> orthogonal und <InlineMath math="\Lambda" /> trägt die reellen Eigenwerte <InlineMath math="\lambda_1,\ldots,\lambda_n" /> auf der Diagonalen. Die Substitution <InlineMath math="y=Q^Tx" /> ergibt
 
 <BlockMath math="x^TAx=\sum_{i=1}^n\lambda_i y_i^2" />
 
@@ -78,7 +84,9 @@ Jeder Diagonaleintrag einer positiv definiten Matrix ist positiv, denn
 
 Eine Matrix kann positive Diagonaleinträge besitzen und trotzdem nicht positiv definit sein, weil auch die **gemischten Terme** <InlineMath math="x^TAx" /> beeinflussen.
 
-## Ellipsoidgeometrie
+> Positive Diagonaleinträge allein garantieren niemals positive Definitheit. Große Nebendiagonaleinträge können <InlineMath math="x^TAx" /> dennoch unter null drücken, prüfe also immer alle Eigenwerte, führende Hauptminoren oder die Cholesky-Zerlegung.
+
+### Ellipsoidgeometrie
 
 Ist <InlineMath math="A" /> positiv definit, dann ist
 
@@ -91,9 +99,12 @@ Die Menge <InlineMath math="E" /> ist ein Ellipsoid mit Mittelpunkt im Ursprung.
 Diese Gleichung zeigt, dass die **Hauptachsen des Ellipsoids** den Eigenvektoren von <InlineMath math="A" /> folgen. Die Halbachse mit dem Index <InlineMath math="i" /> hat die Länge <InlineMath math="1/\sqrt{\lambda_i}" />. Kleine Eigenwerte ergeben längere Halbachsen, große Eigenwerte kürzere Halbachsen.
 
 
-Für <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" /> ergeben sich die Halbachsenlängen <InlineMath math="1,2,3" />. Drehe das Modell und vergleiche die drei Richtungen. Die Kurven sind Schnitte desselben Ellipsoids.
+Betrachte die folgende Diagonalmatrix, deren Eigenwerte die Halbachsenlängen <InlineMath math="1,2,3" /> liefern. Drehe das Modell und vergleiche alle drei Richtungen desselben Ellipsoids:
 
+<MathContainer>
+<BlockMath math="A = \operatorname{diag}\!\left(1, \frac{1}{4}, \frac{1}{9}\right)" />
 <BlockMath math="x^2+\frac{y^2}{4}+\frac{z^2}{9}=1" />
+</MathContainer>
 
 <MathVisual
   title={<>Das Ellipsoid <InlineMath math="x^2+\tfrac{y^2}4+\tfrac{z^2}9=1" /></>}
@@ -111,7 +122,9 @@ Für <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" /> ergeben sich die Hal
   }}
 />
 
-## Hauptminorentests
+Drehe die 3D-Fläche, um die violette, orange und magentafarbene Halbachse der Längen <InlineMath math="1" />, <InlineMath math="2" /> und <InlineMath math="3" /> zu vergleichen. Da jede Länge gleich <InlineMath math="1/\sqrt{\lambda_i}" /> ist, erzeugt der kleinste Eigenwert <InlineMath math="\tfrac19" /> die längste Achse.
+
+### Hauptminorentests
 
 Sei <InlineMath math="A_k" /> der linke obere <InlineMath math="k\times k" />-Block einer reellen symmetrischen oder komplexen hermiteschen Matrix. Das Sylvester-Kriterium lautet
 
@@ -121,7 +134,7 @@ Sei <InlineMath math="A_k" /> der linke obere <InlineMath math="k\times k" />-Bl
 
 Dieser Test der führenden Hauptminoren lässt sich nicht durch bloßes Ersetzen von <InlineMath math=">" /> durch <InlineMath math="\ge" /> erweitern. Bei positiver Semidefinitheit müssen **alle Hauptminoren** nichtnegativ sein. Die führenden Hauptminoren allein reichen dafür nicht aus.
 
-## Prüfungen für Matrizen der Größe zwei mal zwei
+### Prüfungen für Matrizen der Größe zwei mal zwei
 
 Betrachte
 
@@ -160,7 +173,7 @@ In dieser Faktorisierung ist <InlineMath math="L" /> eine untere Dreiecksmatrix 
 
 Umgekehrt läuft der Cholesky-Algorithmus für jede positiv definite Matrix ohne nichtpositiven Pivot vollständig durch. Bei einer symmetrischen Eingabe prüft dieser erfolgreiche Ablauf in exakter Arithmetik die positive Definitheit. Nach <InlineMath math="A=LL^T" /> löst du zuerst <InlineMath math="Ly=b" /> und danach <InlineMath math="L^Tx=y" />.
 
-## Produkte mit vertauschten Zeilen und Spalten
+### Produkte mit vertauschten Zeilen und Spalten
 
 Für jede reelle Matrix <InlineMath math="M\in\mathbb{R}^{m\times n}" /> gilt
 
@@ -172,9 +185,9 @@ Diese Gleichung zeigt, dass <InlineMath math="M^TM" /> immer positiv semidefinit
 
 Voller Spaltenrang impliziert automatisch <InlineMath math="m\ge n" />. Dies muss für die Aussage über Semidefinitheit nicht vorab angenommen werden.
 
-Allgemeiner ist eine Gram-Matrix <InlineMath math="G_{ij}=\langle v_i,v_j\rangle" /> positiv semidefinit. Sie ist genau dann positiv definit, wenn die Vektoren <InlineMath math="v_i" /> **linear unabhängig** sind.
+Allgemeiner ist eine Gram-Matrix <InlineMath math="G" /> mit Einträgen <InlineMath math="\langle v_i,v_j\rangle" /> positiv semidefinit. Sie ist genau dann positiv definit, wenn die Vektoren <InlineMath math="v_i" /> **linear unabhängig** sind.
 
-## Eindeutiger Minimierer einer quadratischen Zielfunktion
+### Eindeutiger Minimierer einer quadratischen Zielfunktion
 
 Betrachte die quadratische Zielfunktion
 
@@ -197,7 +210,14 @@ Der numerische Aufwand hängt außerdem von der Konditionszahl ab. Sie ist das V
 
 Eine große Konditionszahl führt zu langgestreckten Konturen. Numerische Algorithmen können dann langsam oder empfindlich gegenüber Rundungsfehlern werden.
 
-Für <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> und <InlineMath math="b=(1,1)" /> hat die Zielfunktion <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx=x_1^2+x_1x_2+x_2^2-x_1-x_2" /> den eindeutigen Minimierer <InlineMath math="x^*=A^{-1}b=(\tfrac13,\tfrac13)" /> mit <InlineMath math="f(x^*)=-\tfrac13" />. Jede Niveaumenge um ihn herum ist eine geschlossene Ellipse, weil <InlineMath math="A" /> positiv definit ist.
+Nimm <InlineMath math="b=(1,1)" /> und die folgende positiv definite Matrix <InlineMath math="A" /> mit ihrer quadratischen Zielfunktion und ihrem eindeutigen Minimierer:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad f(x) = x_1^2 + x_1x_2 + x_2^2 - x_1 - x_2" />
+<BlockMath math="x^* = A^{-1}b = \left(\frac{1}{3}, \frac{1}{3}\right), \qquad f(x^*) = -\frac{1}{3}" />
+</MathContainer>
+
+Jede Niveaumenge um <InlineMath math="x^*" /> ist eine geschlossene Ellipse, weil <InlineMath math="A" /> positiv definit ist.
 
 <MathVisual
   title={<>Niveaumengen von <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx" /></>}
@@ -220,6 +240,8 @@ Für <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> und <InlineMat
     "minimum": <InlineMath math="x^*" />,
   }}
 />
+
+Sieh dir an, wie die türkise, violette und orange Ellipse eng um den magentafarbenen Punkt <InlineMath math="x^*" /> geschachtelt sind, statt ins Unendliche auszubrechen. Diese geschlossenen Höhenlinien zeigen anschaulich, warum eine positiv definite Hesse-Matrix ein eindeutiges globales Minimum sichert.
 
 ## Spektralverschiebungen und Inversen
 

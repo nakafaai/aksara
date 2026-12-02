@@ -19,7 +19,7 @@ Peminimum sentiasa wujud, walaupun persamaan <InlineMath math="Ax=b" /> tidak ko
 
 ## Masalah Tikhonov
 
-Regularisasi Tikhonov mengimbangkan **kesuaian data** dengan satu gambaran yang kita pilih tentang parameter yang munasabah:
+Regularisasi Tikhonov mengimbangkan **kesuaian data** dengan satu gambaran yang kita pilih tentang parameter yang munasabah.
 
 Bagi <InlineMath math="\alpha>0" />, minimumkan:
 
@@ -33,7 +33,9 @@ Di sini <InlineMath math="x_0" /> ialah anggaran rujukan, <InlineMath math="L" /
 
 Penalti ini menambah satu andaian pemodelan yang jelas tentang penyelesaian dan boleh memperbaik kesyaratan berangka (conditioning) masalah pengoptimuman. Cerapan itu sendiri masih mengandungi maklumat yang sama.
 
-## Bentuk Imbuhan Kuasa Dua Terkecil
+> Regularisasi tidak mencipta data cerapan baharu. Ia menukar sedikit tarikan terkawal ke arah rujukan <InlineMath math="x_0" /> demi pengurangan besar kepekaan terhadap nilai singular kecil yang mudah terjejas oleh hingar.
+
+### Bentuk Imbuhan Kuasa Dua Terkecil
 
 Masalah yang diregularisasi boleh ditulis sebagai masalah kuasa dua terkecil berikut:
 
@@ -49,7 +51,7 @@ Persamaan normal ini mempunyai **penyelesaian unik** tepat apabila syarat beriku
 
 Bagi regularisasi ridge piawai dengan <InlineMath math="L=I" />, syarat ini dipenuhi untuk setiap <InlineMath math="\alpha>0" /> kerana <InlineMath math="A^TA+\alpha^2I" /> ialah matriks tentu positif.
 
-## Penapisan Spektrum
+### Penapisan Spektrum
 
 Bagi <InlineMath math="L=I" /> dan <InlineMath math="x_0=0" />, tulis <InlineMath math="A=U\Sigma V^T" />. Maka
 
@@ -76,7 +78,9 @@ Faktor <InlineMath math="\phi_i(\alpha)" /> menentukan berapa banyak komponen <I
   chartConfig={{ value: { label: "Faktor penapis", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-## Contoh Lengkap Kepekaan
+Perhatikan kejatuhan ketara bar sebaik sahaja <InlineMath math="\alpha" /> melepasi <InlineMath math="\sigma_2 = 0.1" />. Pada <InlineMath math="\alpha = 0.01" /> hampir seluruh komponen lemah melepasi penapis, manakala pada <InlineMath math="\alpha = 0.5" /> hampir kesemuanya diredamkan.
+
+### Contoh Lengkap Kepekaan
 
 Perhatikan
 
@@ -105,7 +109,13 @@ Bandingkan parameter kedua sebelum dan selepas perubahan data yang sama. Paramet
 
 <BlockMath math="\Delta x_2=\frac{(1/10)(1/100)}{(1/10)^2+(1/5)^2}=\frac{1/1000}{1/20}=\frac1{50}" />
 
-Dalam contoh ini, setiap komponen mengecut secara berasingan: <InlineMath math="x_{\alpha,1}=\frac{1}{1+\alpha^2}" /> dan <InlineMath math="x_{\alpha,2}=\frac{0.02}{0.01+\alpha^2}" />. Ikut titik magenta ke bawah dari <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" />: sebaik sahaja <InlineMath math="\alpha" /> mencapai <InlineMath math="0.1" />, komponen kedua sudah jatuh separuh, sedangkan komponen pertama hampir tidak bergerak. Hal ini berlaku kerana <InlineMath math="\sigma_2=0.1" /> kecil, jadi arah yang tidak stabil ditarik dahulu ke arah rujukan <InlineMath math="x_0=0" />. Bulatan ambar mempunyai jejari sepanjang <InlineMath math="x_{0.2}=(25/26,0.4)^T" />, dan ini menunjukkan sejauh mana penalti sudah memendekkan penyelesaian.
+Dalam contoh ini, setiap komponen mengecut secara berasingan mengikut
+
+<BlockMath math="x_{\alpha,1} = \frac{1}{1 + \alpha^2}, \qquad x_{\alpha,2} = \frac{0.02}{0.01 + \alpha^2}" />
+
+Ikut titik magenta ke bawah dari <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" />. Sebaik sahaja <InlineMath math="\alpha" /> mencapai <InlineMath math="0.1" />, komponen kedua yang rapuh sudah jatuh separuh manakala komponen pertama hampir tidak berganjak.
+
+Bulatan ambar menandakan panjang <InlineMath math="x_{0.2}=(25/26,0.4)^T" />, menunjukkan sejauh mana penalti sudah memendekkan penyelesaian ke arah <InlineMath math="x_0 = 0" />.
 
 <MathVisual
   title={<>Penyelesaian Tikhonov <InlineMath math="x_\alpha" /> bagi beberapa nilai <InlineMath math="\alpha" /></>}
@@ -144,6 +154,8 @@ Dalam contoh ini, setiap komponen mengecut secara berasingan: <InlineMath math="
   }}
 />
 
+Jejak titik magenta dari <InlineMath math="x_{\mathrm{LS}}" /> menuju <InlineMath math="x_0" />. Koordinat menegak yang rapuh menjunam dahulu, manakala koordinat mendatar yang kukuh kekal hampir kepada <InlineMath math="1" /> sehingga <InlineMath math="\alpha" /> menjadi jauh lebih besar.
+
 ## Memilih Parameter Regularisasi
 
 **Tiada nilai terbaik sejagat** bagi <InlineMath math="\alpha" />. Nilainya bergantung pada aras hingar, penskalaan parameter, penalti dan tujuan model.
@@ -157,7 +169,11 @@ Dalam contoh ini, setiap komponen mengecut secara berasingan: <InlineMath math="
 
 Nilai <InlineMath math="\alpha" /> yang kecil mengutamakan kesuaian data, jadi hingar masih boleh dibesarkan. Nilai <InlineMath math="\alpha" /> yang besar mengutamakan penalti, dan ini boleh menjadikan penyelesaian terlalu licin atau mengecutkannya terlalu kuat. Skalakan lajur parameter dan baris penalti secara konsisten supaya nilai berangka <InlineMath math="\alpha" /> mempunyai makna yang jelas.
 
-Bagi <InlineMath math="A=\operatorname{diag}(1,0.1)" /> dan <InlineMath math="b=(1,0.2)" />, penyelesaiannya ialah <InlineMath math="x_\alpha=\bigl(\tfrac1{1+\alpha^2},\tfrac{0.02}{0.01+\alpha^2}\bigr)" />. Apabila <InlineMath math="\alpha" /> bertambah, <InlineMath math="x_\alpha" /> mengecut dan reja meningkat, jadi setiap pilihan ialah tukar ganti antara kedua-duanya.
+Bagi sistem pepenjuru yang sama dengan <InlineMath math="b=(1,0.2)" />, keluarga penyelesaiannya ialah
+
+<BlockMath math="A = \operatorname{diag}(1, 0.1), \qquad x_\alpha = \left(\frac{1}{1+\alpha^2}, \frac{0.02}{0.01+\alpha^2}\right)" />
+
+Apabila <InlineMath math="\alpha" /> bertambah, <InlineMath math="x_\alpha" /> mengecut dan reja meningkat, jadi setiap pilihan ialah tukar ganti antara kedua-duanya.
 
 <ScatterDiagram
   title={<>Reja melawan saiz penyelesaian</>}
@@ -180,16 +196,20 @@ Bagi <InlineMath math="A=\operatorname{diag}(1,0.1)" /> dan <InlineMath math="b=
   ]}
 />
 
+Imbas lengkung dari kiri atas ke kanan bawah. Pada selekoh sekitar <InlineMath math="\alpha = 0.2" />, kenaikan reja yang kecil sudah menurunkan saiz penyelesaian secara mendadak sebelum penalti yang lebih berat mula menjejaskan kesuaian data.
+
 ## Pemberat dan Kekangan Am
 
-Matriks pepenjuru <InlineMath math="L=\operatorname{diag}(\omega_1,\ldots,\omega_n)" /> memberikan penalti khusus bagi setiap parameter:
+Matriks pemberat pepenjuru <InlineMath math="L" /> dengan unsur <InlineMath math="\omega_1,\ldots,\omega_n" /> memberikan penalti khusus bagi setiap parameter:
 
 <BlockMath math="\|L(x-x_0)\|_2^2=\sum_{i=1}^n\omega_i^2(x_i-x_{0i})^2" />
 
 Nilai <InlineMath math="\omega_i" /> yang lebih besar bermaksud pengecutan yang lebih kuat ke arah <InlineMath math="x_{0i}" />. Pilih pemberat berdasarkan unit dan pengetahuan awal, contohnya skala munasabah setiap parameter atau perubahan licin yang dijangka antara parameter yang bersebelahan. Kesukaran menganggar sesuatu pekali tidak cukup untuk menentukan pemberatnya.
 
-Kesamaan seperti <InlineMath math="x_i=c" /> patut dimodelkan sebagai **kekangan kesamaan yang eksplisit** apabila kesamaan itu mesti dipenuhi dengan tepat. Batas seperti <InlineMath math="l_i\le x_i\le u_i" /> memerlukan kuasa dua terkecil berkekangan. Penalti yang sangat besar boleh menghampiri kesamaan, tetapi penalti itu bukan pengganti kekangan yang tepat dan boleh memburukkan penskalaan berangka.
+Kesamaan seperti <InlineMath math="x_i=c" /> patut dimodelkan sebagai **kekangan kesamaan yang eksplisit** apabila kesamaan itu mesti dipenuhi dengan tepat. Batas dua sisi antara <InlineMath math="l_i" /> dengan <InlineMath math="u_i" /> memerlukan kuasa dua terkecil berkekangan. Penalti yang sangat besar boleh menghampiri kesamaan, tetapi penalti itu bukan pengganti kekangan yang tepat dan boleh memburukkan penskalaan berangka.
 
 ## Menyelesaikan Sistem Lanjutan dengan Stabil
 
-Gunakan persamaan normal untuk menerbitkan penganggar yang diregularisasi dan untuk melihat cara <InlineMath math="\alpha" /> dan <InlineMath math="L" /> mengubahnya. Untuk pengiraan berangka, elakkan membentuk <InlineMath math="A^TA" /> kerana langkah itu menjadikan nombor syaratnya kuasa dua nombor syarat asal. Sebaliknya, selesaikan **sistem kuasa dua terkecil imbuhan** dengan <InlineMath math="\mathrm{QR}" /> atau <InlineMath math="\mathrm{SVD}" />. Laporkan <InlineMath math="\alpha" />, <InlineMath math="L" />, penskalaan parameter, norma reja dan norma penalti supaya pembaca lain boleh mengulang pengiraan dan meneliti tukar ganti antara kesuaian data dengan penalti.
+Gunakan persamaan normal untuk menerbitkan penganggar yang diregularisasi dan melihat cara <InlineMath math="\alpha" /> serta <InlineMath math="L" /> mengubahnya. Untuk pengiraan berangka, elakkan membentuk <InlineMath math="A^TA" /> kerana langkah itu menguasaduakan nombor syarat asal, sebaliknya selesaikan **sistem kuasa dua terkecil imbuhan** dengan <InlineMath math="\mathrm{QR}" /> atau <InlineMath math="\mathrm{SVD}" />.
+
+Laporkan <InlineMath math="\alpha" />, <InlineMath math="L" />, penskalaan parameter, norma reja dan norma penalti supaya pembaca lain boleh mengulang pengiraan dan meneliti tukar ganti antara kesuaian data dengan penalti.

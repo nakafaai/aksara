@@ -9,9 +9,9 @@ export const metadata = {
 
 ## When a Real Normal Matrix Has a Real Eigenbasis
 
-For <InlineMath math="A\in\mathbb{R}^{n\times n}" />, the following statements are equivalent:
+For any real square matrix <InlineMath math="A\in\mathbb{R}^{n\times n}" />, these four conditions describe the exact same class:
 
-1. There is an orthonormal basis of <InlineMath math="\mathbb{R}^n" /> consisting of eigenvectors of <InlineMath math="A" />.
+1. The space <InlineMath math="\mathbb{R}^n" /> admits an orthonormal basis made purely of real eigenvectors of <InlineMath math="A" />.
 2. The matrix is normal and its characteristic polynomial <InlineMath math="\chi_A(t)" /> splits completely into linear factors over <InlineMath math="\mathbb{R}" />.
 3. There are a real orthogonal matrix <InlineMath math="Q" /> and a real diagonal matrix <InlineMath math="\Lambda" /> such that <InlineMath math="A=Q\Lambda Q^T" />.
 4. The matrix is symmetric: <InlineMath math="A^T=A" />.
@@ -20,6 +20,8 @@ The equivalence explains the extra condition compared with [complex normal matri
 
 The proof links the four statements directly. An orthonormal eigenbasis gives the columns of <InlineMath math="Q" />. From <InlineMath math="A=Q\Lambda Q^T" /> with real diagonal <InlineMath math="\Lambda" />, we obtain <InlineMath math="A^T=A" />. Conversely, the real spectral theorem orthogonally diagonalizes every real symmetric matrix. Finally, if a real normal matrix has only real eigenvalues, its complex unitary diagonalization satisfies <InlineMath math="A^H=A" />. Because <InlineMath math="A" /> is real, this is exactly <InlineMath math="A^T=A" />.
 
+> Over the real numbers, normality alone is not enough to build perpendicular eigenaxes: a rotation is normal yet twists every nonzero vector off its line. Real symmetry is what locks both the eigenvalues and the orthogonal eigenbasis inside <InlineMath math="\mathbb{R}^n" />.
+
 | Matrix class | Field | Guaranteed spectral form |
 | --- | --- | --- |
 | Complex normal | <InlineMath math="\mathbb{C}" /> | Unitary diagonalization. Eigenvalues may be complex |
@@ -27,7 +29,11 @@ The proof links the four statements directly. An orthonormal eigenbasis gives th
 | Real symmetric | <InlineMath math="\mathbb{R}" /> | Orthogonal diagonalization with real eigenvalues |
 | Real orthogonal | <InlineMath math="\mathbb{R}" /> | In general, the spectral form contains real rotation blocks. A real diagonal form exists only when all eigenvalues are real |
 
-The symmetric matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> is normal, with real eigenvalues <InlineMath math="3" /> and <InlineMath math="-1" /> and the orthonormal eigenvectors <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> and <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. It maps the unit circle to an ellipse whose axes lie along those eigenvectors.
+Take a real symmetric matrix with nonzero off-diagonal entries:
+
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+
+Because <InlineMath math="A" /> is symmetric, it is normal, with real eigenvalues <InlineMath math="3" /> and <InlineMath math="-1" /> and orthonormal eigenvectors <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> and <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. It maps the unit circle to an ellipse whose axes lie along those eigenvectors.
 
 <MathVisual
   title={<><InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> maps the unit circle to an ellipse</>}
@@ -45,13 +51,19 @@ The symmetric matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /
   }}
 />
 
+Look at the right angle where the teal and orange axes cross. That perpendicular pair is the geometric signature of real symmetry: the unit circle stretches by <InlineMath math="|3|=3" /> along one eigenaxis and reflects with factor <InlineMath math="|-1|=1" /> along the perpendicular axis.
+
 ## A Normal Matrix without a Real Eigenbasis
 
 Consider the rotation through an angle <InlineMath math="\alpha" /> that is not an integer multiple of <InlineMath math="\pi" />:
 
 <BlockMath math="R_\alpha=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}" />
 
-The matrix is orthogonal, so <InlineMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" /> and it is normal. Its characteristic polynomial is
+The matrix is orthogonal, so it commutes with its transpose and is normal:
+
+<BlockMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" />
+
+Its characteristic polynomial is
 
 <MathContainer>
 <BlockMath math="\chi_{R_\alpha}(t)=(t-\cos\alpha)^2+\sin^2\alpha" />
@@ -97,6 +109,8 @@ At <InlineMath math="\alpha=\pi/2" />, the teal vector <InlineMath math="v=(1,1)
   }}
 />
 
+As you drag <InlineMath math="\alpha" />, the orange vector sweeps steadily around the gray circle while keeping its exact length. It only aligns with the teal line of <InlineMath math="v" /> at <InlineMath math="\alpha=0" /> and <InlineMath math="\alpha=\pi" />, confirming that every intermediate angle leaves no real invariant direction.
+
 ## A Diagonalizable Matrix That Is Not Normal
 
 Consider the following matrix over <InlineMath math="\mathbb{R}" />:
@@ -130,7 +144,14 @@ Direct multiplication also shows that <InlineMath math="A" /> is not normal:
 
 This example separates the two ideas: ordinary diagonalization permits any invertible eigenvector matrix <InlineMath math="S" />, while <Highlight>orthogonal diagonalization requires an orthonormal eigenbasis</Highlight> and therefore a real symmetric matrix.
 
-The matrix <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> has the distinct eigenvalues <InlineMath math="1" /> and <InlineMath math="2" />, so it is diagonalizable, with eigenvectors <InlineMath math="(1,0)" /> and <InlineMath math="(1,1)" />. They meet at <InlineMath math="45^\circ" />, not <InlineMath math="90^\circ" />: <InlineMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix}" /> differs from <InlineMath math="AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />, so <InlineMath math="A" /> is not normal and has no orthonormal eigenbasis.
+Consider another upper-triangular matrix with distinct eigenvalues <InlineMath math="1" /> and <InlineMath math="2" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" />
+<BlockMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix},\qquad AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />
+</MathContainer>
+
+Its eigenvectors <InlineMath math="(1,0)" /> and <InlineMath math="(1,1)" /> make <InlineMath math="A" /> diagonalizable, yet they meet at <InlineMath math="45^\circ" /> instead of <InlineMath math="90^\circ" />. Because <InlineMath math="A^TA \neq AA^T" />, <InlineMath math="A" /> is not normal and has no orthonormal eigenbasis.
 
 <MathVisual
   title={<>Eigenvectors of <InlineMath math="\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> at <InlineMath math="45^\circ" /></>}
@@ -148,3 +169,5 @@ The matrix <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> has the 
     ],
   }}
 />
+
+Notice the amber <InlineMath math="45^\circ" /> arc between the teal and orange eigenlines. Ordinary diagonalizability only requires enough independent invariant lines to span the plane, whereas real symmetry forces those lines to stand perpendicular to each other.

@@ -45,6 +45,8 @@ All their singular values equal <InlineMath math="1" />, so
 
 Multiplication by such a matrix does not amplify relative errors in the Euclidean norm. This is why <InlineMath math="\mathrm{QR}" /> factorizations rely on Householder reflectors and Givens rotations.
 
+> Orthogonal and unitary maps act like rigid motions in vector space. They rotate or reflect vectors without stretching them, locking the condition number at <InlineMath math="1" /> and keeping rounding error under control.
+
 ## Determinants and Orientation
 
 For a unitary matrix,
@@ -103,7 +105,9 @@ Plot the eigenvalues of the two examples below as complex numbers. The rotation 
   }}
 />
 
-## Rotation Example
+Every plotted eigenvalue rests directly on the gray unit circle. The magenta pair for <InlineMath math="R(60^\circ)" /> mirrors across the real axis at angle <InlineMath math="60^\circ" />, while the teal eigenvalues of <InlineMath math="H" /> land cleanly at <InlineMath math="1" /> and <InlineMath math="-1" />.
+
+### Rotation Example
 
 A counterclockwise planar rotation by <InlineMath math="\alpha" /> is
 
@@ -158,7 +162,9 @@ Turn the scene and check what the rotation keeps. The tips of <InlineMath math="
   }}
 />
 
-## Reflection Example
+Compare the original right-angle pair <InlineMath math="(x, y)" /> with its rotated image <InlineMath math="(R(\alpha)x, R(\alpha)y)" />. Every endpoint stays glued to the circle of radius <InlineMath math="\sqrt5" />, and the perpendicular frame turns rigidly without any distortion.
+
+### Reflection Example
 
 For a unit vector <InlineMath math="u\in\mathbb{R}^n" />, the Householder matrix
 
@@ -173,7 +179,11 @@ The matrix <InlineMath math="H" /> reflects a vector across the **hyperplane per
 
 The two identities above give <InlineMath math="H^TH=I" />. Its eigenvalue in the direction <InlineMath math="u" /> is <InlineMath math="-1" />, while every vector perpendicular to <InlineMath math="u" /> has eigenvalue <InlineMath math="1" />. Therefore <InlineMath math="\det H=-1" />.
 
-In the plane, take <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Then <InlineMath math="uu^T=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}" />, so <InlineMath math="H=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}" /> sends <InlineMath math="(x,y)" /> to <InlineMath math="(-y,-x)" />. The mirror line <InlineMath math="y=-x" /> is perpendicular to <InlineMath math="u" />, and the triangle comes back with its orientation reversed.
+In the plane, take <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Its outer product and Householder matrix are
+
+<BlockMath math="uu^T = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad H = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}" />
+
+Thus <InlineMath math="H" /> sends <InlineMath math="(x,y)" /> to <InlineMath math="(-y,-x)" /> across the mirror line <InlineMath math="y=-x" /> perpendicular to <InlineMath math="u" />, and the triangle returns with reversed orientation.
 
 <MathVisual
   title={<>The Householder reflection for <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" /></>}
@@ -199,6 +209,8 @@ In the plane, take <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Then <InlineMat
     "flipped": <InlineMath math="Hu=-u" />,
   }}
 />
+
+Watch how the teal normal <InlineMath math="u" /> flips straight across the gray line <InlineMath math="y = -x" /> into the orange vector <InlineMath math="Hu = -u" />. Every side length of the violet triangle survives intact in the magenta image, while its handedness reverses.
 
 ## Equivalent Checks and Consequences
 
