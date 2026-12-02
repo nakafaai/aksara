@@ -21,7 +21,11 @@ Ein Minimierer erfüllt das folgende lineare Gleichungssystem:
 
 Diese Gleichung heißt **Normalgleichung**, weil das Residuum am Minimum <Highlight>normal, also senkrecht, zum Spaltenraum</Highlight> von <InlineMath math="A" /> steht.
 
-Für das Beispiel am Ende dieser Lektion gilt <InlineMath math="\|Ax-b\|_2^2=(x-2)^2+(2x-1)^2=5x^2-8x+5" />. Das Minimum liegt dort, wo die Ableitung <InlineMath math="10x-8" /> verschwindet, und das ist genau die Normalgleichung <InlineMath math="A^TAx=A^Tb" />, hier <InlineMath math="5x=4" />.
+Für das Beispiel am Ende dieser Lektion lässt sich das quadrierte Residuum als quadratische Funktion in <InlineMath math="x" /> schreiben:
+
+<BlockMath math="\|Ax - b\|_2^2 = (x - 2)^2 + (2x - 1)^2 = 5x^2 - 8x + 5" />
+
+Das Minimum liegt dort, wo die Ableitung <InlineMath math="10x-8" /> verschwindet, passend zur Normalgleichung <InlineMath math="A^TAx=A^Tb" />, hier <InlineMath math="5x=4" />.
 
 <MathVisual
   title={<>Die Zielfunktion <InlineMath math="5x^2-8x+5" /> und ihr Minimum</>}
@@ -43,11 +47,13 @@ Für das Beispiel am Ende dieser Lektion gilt <InlineMath math="\|Ax-b\|_2^2=(x-
   }}
 />
 
+Achte auf den magentafarbenen Scheitelpunkt am tiefsten Punkt der violetten Parabel. Jede Verschiebung links oder rechts von <InlineMath math="x = \tfrac45" /> führt sofort nach oben, sodass die Normalgleichung genau das globale Minimum <InlineMath math="\tfrac95" /> trifft.
+
 ## Kleinste Quadrate und die Normalgleichung
 
 Ein Vektor <InlineMath math="\hat{x} \in \mathbb{R}^n" /> minimiert <InlineMath math="\|A \cdot x - b\|_2^2" /> genau dann, wenn er <InlineMath math="A^T A \cdot \hat{x} = A^T b" /> erfüllt. Das Optimierungsproblem und die Normalgleichung haben daher **dieselbe Lösungsmenge**. Genau diese Äquivalenz macht aus einem Minimierungsproblem ein lineares Gleichungssystem, das du mit Elimination oder einer Faktorisierung lösen kannst.
 
-## Das Residuum steht senkrecht zum Spaltenraum
+### Das Residuum steht senkrecht zum Spaltenraum
 
 Wenn <InlineMath math="\hat{x}" /> den Ausdruck <InlineMath math="\|A\hat{x} - b\|_2^2" /> minimiert, steht der Residualvektor <InlineMath math="A\hat{x} - b" /> **senkrecht auf jedem Vektor** im Spaltenraum von <InlineMath math="A" />.
 
@@ -67,7 +73,9 @@ Da diese Gleichheit für jeden Vektor <InlineMath math="x" /> gilt, muss der Vek
 
 Nach dem Umstellen folgt <InlineMath math="A^TA\hat{x}=A^Tb" />, die Normalgleichung.
 
-## Beweis mit dem Satz des Pythagoras
+> Die beste Anpassung ist nicht der Punkt ohne jeden Fehler, weil überbestimmte Daten selten genau im Spaltenraum liegen. Es ist der Punkt, an dem der Restfehler im rechten Winkel auf jeder möglichen Vorhersage steht.
+
+### Beweis mit dem Satz des Pythagoras
 
 Wir können dieses Ergebnis auch auf andere Weise überprüfen. Sei <InlineMath math="\hat{x}" /> die Lösung des Normalgleichungssystems und <InlineMath math="x" /> ein beliebiger Vektor in <InlineMath math="\mathbb{R}^n" />.
 
@@ -105,7 +113,11 @@ Ist <InlineMath math="A" /> rangdefizient, besitzt die Normalgleichung weiterhin
 
 Alle diese Parametervektoren erzeugen denselben angepassten Vektor <InlineMath math="A\hat{x}" />.
 
-Hat <InlineMath math="A" /> keinen vollen Spaltenrang, ist der Minimierer nicht eindeutig. Für <InlineMath math="A=\begin{pmatrix}1&2\\2&4\end{pmatrix}" /> und <InlineMath math="b=(1,2)" /> löst jedes <InlineMath math="x" /> mit <InlineMath math="x_1+2x_2=1" /> die Gleichung <InlineMath math="Ax=b" /> exakt. Unter ihnen hat <InlineMath math="(\tfrac15,\tfrac25)" /> die kleinste Norm, weil dieser Vektor senkrecht auf der Geraden steht.
+Hat <InlineMath math="A" /> keinen vollen Spaltenrang, ist der Minimierer nicht eindeutig. Betrachte das Rang-eins-System
+
+<BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}, \qquad b = \begin{pmatrix} 1 \\ 2 \end{pmatrix}" />
+
+Jedes <InlineMath math="x" /> mit <InlineMath math="x_1+2x_2=1" /> löst <InlineMath math="Ax=b" /> exakt. Unter ihnen hat <InlineMath math="(\tfrac15,\tfrac25)" /> die kleinste Norm, weil dieser Vektor senkrecht auf der Lösungsgeraden steht.
 
 <MathVisual
   title={<>Eine ganze Gerade von Minimierern</>}
@@ -128,7 +140,9 @@ Hat <InlineMath math="A" /> keinen vollen Spaltenrang, ist der Minimierer nicht 
   }}
 />
 
-## Beweis über Nullraum und Definitheit
+Jeder Punkt entlang der türkisen Geraden liefert exakt dieselbe Vorhersage <InlineMath math="b" />. Die orange Strecke trifft die Gerade bei <InlineMath math="(\tfrac15,\tfrac25)" /> im rechten Winkel und wählt damit die eindeutige Lösung minimaler Norm aus unendlich vielen Minimierern.
+
+### Beweis über Nullraum und Definitheit
 
 Für jedes <InlineMath math="z\in\mathbb{R}^n" /> gilt
 
@@ -144,15 +158,7 @@ Daher ist
 
 Die **Gleichheit der Nullräume** zeigt, dass <InlineMath math="A^{\mathsf T}A" /> genau dann positiv definit ist, wenn <InlineMath math="A" /> vollen Spaltenrang hat.
 
-## Numerischer Hinweis
-
-Positive Definitheit liefert Eindeutigkeit und erlaubt ein Cholesky-Verfahren, **garantiert aber keine gute Kondition**. Für eine Matrix mit vollem Spaltenrang gilt
-
-<BlockMath math="\kappa_2(A^{\mathsf T}A)=\kappa_2(A)^2" />
-
-Das explizite Bilden von <InlineMath math="A^{\mathsf T}A" /> kann daher Empfindlichkeit und Rundungseffekte verstärken. Die Inversenformel ist eine algebraische Identität und keine Anweisung, in Software eine Inverse zu bilden. Für ein gut bestimmtes Ausgleichsproblem mit vollem Rang verwendet man <InlineMath math="\mathrm{QR}" />, bei Rangmangel oder starker Fehlkonditionierung eine <InlineMath math="\mathrm{SVD}" />.
-
-## Ein Beispiel mit zwei Beobachtungen
+### Ein Beispiel mit zwei Beobachtungen
 
 Seien <InlineMath math="A=(1,2)^T" /> und <InlineMath math="b=(2,1)^T" />. Ein skalarer Parameter kann nicht beide Beobachtungen erfüllen. Die erste Gleichung verlangt <InlineMath math="x=2" />, die zweite <InlineMath math="x=1/2" />. Die Ausgleichslösung minimiert die Summe der **quadrierten Residuen**.
 
@@ -197,3 +203,13 @@ Das Residuum steht senkrecht auf der Geraden aller möglichen Vorhersagen. Eine 
     "distance": <InlineMath math="\|Ax-b\|_2^2" />,
   }}
 />
+
+Ziehe den Schieberegler Richtung <InlineMath math="x = 0{,}8" /> und beobachte, wie das magentafarbene Residuum bei <InlineMath math="A\hat x" /> senkrecht auf der türkisen Geraden steht. Genau dort fällt die Anzeige des quadrierten Abstands auf ihr Minimum <InlineMath math="\tfrac95" />.
+
+## Numerischer Hinweis
+
+Positive Definitheit liefert Eindeutigkeit und erlaubt ein Cholesky-Verfahren, **garantiert aber keine gute Kondition**. Für eine Matrix mit vollem Spaltenrang gilt
+
+<BlockMath math="\kappa_2(A^{\mathsf T}A)=\kappa_2(A)^2" />
+
+Das explizite Bilden von <InlineMath math="A^{\mathsf T}A" /> kann daher Empfindlichkeit und Rundungseffekte verstärken. Die Inversenformel ist eine algebraische Identität und keine Anweisung, in Software eine Inverse zu bilden. Für ein gut bestimmtes Ausgleichsproblem mit vollem Rang verwendet man <InlineMath math="\mathrm{QR}" />, bei Rangmangel oder starker Fehlkonditionierung eine <InlineMath math="\mathrm{SVD}" />.

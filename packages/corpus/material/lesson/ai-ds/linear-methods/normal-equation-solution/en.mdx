@@ -25,7 +25,9 @@ When <InlineMath math="A" /> is rank deficient, the fitted vector <InlineMath ma
 
 <BlockMath math="\hat{x}+\ker(A)" />
 
-The column space of <InlineMath math="A" /> is a finite-dimensional closed subspace of <InlineMath math="\mathbb{R}^m" />. Therefore, <InlineMath math="b" /> has a **unique orthogonal projection** onto it. Any <InlineMath math="\hat{x}" /> satisfying <InlineMath math="A\hat{x}=\operatorname{proj}_{\operatorname{col}(A)}b" /> is a least-squares solution.
+The column space of <InlineMath math="A" /> is a finite-dimensional closed subspace of <InlineMath math="\mathbb{R}^m" />. Therefore, <InlineMath math="b" /> has a **unique orthogonal projection** onto it, and every least-squares solution <InlineMath math="\hat{x}" /> satisfies
+
+<BlockMath math="A\hat{x} = \operatorname{proj}_{\operatorname{col}(A)} b" />
 
 The normal equation expresses the same geometry because
 
@@ -60,7 +62,11 @@ The pseudoinverse is uniquely characterized by the four Penrose identities:
 <BlockMath math="(A^{\dagger}A)^T=A^{\dagger}A" />
 </MathContainer>
 
-Take <InlineMath math="\Sigma=\operatorname{diag}(2,\,0.5,\,0)" />. The pseudoinverse inverts each positive singular value and keeps the zero: <InlineMath math="\Sigma^\dagger=\operatorname{diag}(0.5,\,2,\,0)" />. A small singular value becomes a large entry, which is why near-zero singular values make <InlineMath math="x^\dagger" /> sensitive.
+Consider a diagonal singular-value matrix and its pseudoinverse:
+
+<BlockMath math="\Sigma = \operatorname{diag}(2,\, 0.5,\, 0), \qquad \Sigma^\dagger = \operatorname{diag}(0.5,\, 2,\, 0)" />
+
+The pseudoinverse inverts each positive singular value and keeps the zero untouched. A small singular value becomes a large entry, which is why near-zero singular values make <InlineMath math="x^\dagger" /> sensitive.
 
 <ScatterDiagram
   title={<><InlineMath math="\Sigma" /> and <InlineMath math="\Sigma^\dagger" /> entry by entry</>}
@@ -89,7 +95,13 @@ Take <InlineMath math="\Sigma=\operatorname{diag}(2,\,0.5,\,0)" />. The pseudoin
   ]}
 />
 
-## Direct Solution with QR Decomposition
+Compare the pairs at indices <InlineMath math="2" /> and <InlineMath math="3" />. The small positive value <InlineMath math="0.5" /> jumps up to <InlineMath math="2" /> when inverted, while the exact zero stays pinned at <InlineMath math="0" /> so the pseudoinverse never blows up.
+
+## QR Factorization for Least Squares
+
+Instead of squaring the matrix into <InlineMath math="A^TA" />, **orthogonal factorization** rotates the residual space without distorting lengths or angles. That geometric invariance preserves numerical accuracy on ill-conditioned data and reduces both the general derivation and concrete polynomial fits to a clean upper-triangular solve.
+
+### Direct Solution with QR Decomposition
 
 For a full-column-rank matrix with <InlineMath math="m\ge n" />, use the thin <InlineMath math="\mathrm{QR}" /> decomposition
 
@@ -105,11 +117,17 @@ The second term does not depend on <InlineMath math="x" />. Therefore, the minim
 
 This route solves the original least-squares problem directly. It does not form <InlineMath math="A^TA" /> and then solve the normal equation.
 
-## Worked Polynomial Fit Example
+> Solving with <InlineMath math="\mathrm{QR}" /> reaches the exact same least-squares minimum without squaring the condition number. That single change preserves roughly twice as many accurate digits on ill-conditioned data as forming <InlineMath math="A^TA" />.
+
+### Worked Polynomial Fit Example
 
 The numerical factors and coefficients below are **rounded to five decimal places**. The exact matrix equalities hold before rounding.
 
-Fit <InlineMath math="y=at^2+bt+c" /> to seven observations. The design matrix and observation vector are
+We fit seven observations with the quadratic model
+
+<BlockMath math="y = at^2 + bt + c" />
+
+The design matrix and observation vector are
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}9&-3&1\\4&-2&1\\1&-1&1\\0&0&1\\1&1&1\\4&2&1\\9&3&1\end{pmatrix}" />
@@ -165,6 +183,8 @@ The calculation gives:
   }}
 />
 
+Look closely at how the teal curve threads right through the seven orange measurements. Small gaps sit both above and below the parabola, keeping the overall residual norm down to <InlineMath math="0.41861" />.
+
 ## Choosing a Numerical Method
 
 | Method | Approximate dense cost for <InlineMath math="m\ge n" /> | Main strength | Main limitation |
@@ -209,3 +229,5 @@ Forming <InlineMath math="A^TA" /> squares the condition number, <InlineMath mat
     },
   ]}
 />
+
+Notice the steeper slope of the normal-equations series. Every extra factor of ten in <InlineMath math="\kappa(A)" /> puts one digit at risk with <InlineMath math="\mathrm{QR}" /> but two digits at risk when you form <InlineMath math="A^TA" />, rapidly eating through double precision.

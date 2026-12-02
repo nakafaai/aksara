@@ -38,6 +38,8 @@ Katakan <InlineMath math="g=P_Sf" />, kemudian pilih sebarang <InlineMath math="
 
 Kesamaan berlaku hanya apabila <InlineMath math="\varphi=g" />. Inilah yang membuktikan keoptimuman dan keunikan sekali gus.
 
+> Menjatuhkan garis berserenjang daripada <InlineMath math="f" /> ke <InlineMath math="S" /> sentiasa menghasilkan titik terdekat yang unik dalam <InlineMath math="S" />. Sebarang calon lain dalam <InlineMath math="S" /> menambah jarak kuasa dua tambahan sepanjang subruang dan tidak pernah dapat mengatasi unjuran ortogon.
+
 ## Rumus untuk Asas Ortonormal
 
 Jika <InlineMath math="\varphi_1,\ldots,\varphi_n" /> ialah asas ortonormal bagi <InlineMath math="S" />, maka
@@ -55,7 +57,7 @@ Bagi matriks nyata <InlineMath math="Q\in\mathbb{R}^{m\times n}" /> dengan lajur
 
 Matriks <InlineMath math="P" /> mengunjurkan vektor dalam <InlineMath math="\mathbb{R}^m" /> ke atas <InlineMath math="\operatorname{col}(Q)" />.
 
-## Mengunjurkan Vektor ke atas Subruang Satu Dimensi
+### Mengunjurkan Vektor ke atas Subruang Satu Dimensi
 
 Dua vektor dalam contoh ini ialah
 
@@ -110,7 +112,9 @@ Pengiraan ini memberi:
   }}
 />
 
-## Pembinaan daripada Sebarang Asas
+Seret <InlineMath math="s" /> ke arah <InlineMath math="1" /> dan lihat segmen magenta memendek sehingga bertemu garis kelabu pada sudut tepat di titik jingga <InlineMath math="g" />. Tepat pada kedudukan itu, bacaan jarak kuasa dua mencecah nilai minimum <InlineMath math="5" />.
+
+### Pembinaan daripada Sebarang Asas
 
 Katakan <InlineMath math="\psi_1,\ldots,\psi_n" /> ialah sebarang asas bagi <InlineMath math="S" />, dan tulis
 
@@ -123,7 +127,11 @@ Syarat keortogonan memberi **sistem Gram**
 <BlockMath math="G\alpha=c" />
 </MathContainer>
 
-Dalam sistem ini, <InlineMath math="G_{ki}=\langle\psi_i,\psi_k\rangle" /> dan <InlineMath math="c_k=\langle f,\psi_k\rangle" />. Oleh sebab vektor asas itu tak bersandar linear,
+Unsur matriks Gram dan sebelah kanannya ialah
+
+<BlockMath math="G_{ki} = \langle \psi_i, \psi_k \rangle, \qquad c_k = \langle f, \psi_k \rangle" />
+
+Oleh sebab vektor asas itu tak bersandar linear,
 
 <BlockMath math="\begin{aligned} &amp;z^TGz=\left\|\sum_{i=1}^nz_i\psi_i\right\|^2>0 \\ &amp;\text{untuk }z\ne0 \end{aligned}" />
 
@@ -135,7 +143,7 @@ Jika vektor asas itu disusun sebagai lajur bagi matriks <InlineMath math="A" /> 
 
 Matriks <InlineMath math="P" /> ialah pengunjur ortogon (orthogonal projector) yang sama. Rumus ini memberi bentuk algebra bagi pengunjur itu. Untuk pengiraan berangka, dapatkan unjuran melalui <InlineMath math="\mathrm{QR}" /> atau <InlineMath math="\mathrm{SVD}" />, kerana apabila kamu membentuk <InlineMath math="A^TA" />, nombor syaratnya menjadi kuasa dua nombor syarat asal.
 
-## Contoh dalam Ruang Fungsi
+### Contoh dalam Ruang Fungsi
 
 Kita unjurkan <InlineMath math="f(x)=x^2" /> ke atas <InlineMath math="S=\operatorname{span}\{1,x\}" /> menggunakan hasil darab dalam
 
@@ -157,7 +165,7 @@ Pengiraan ini memberi:
 
 Sebutan linear menjadi sifar kerana <InlineMath math="x^3" /> **ganjil pada selang simetri**.
 
-Kawasan berlorek menunjukkan ralat yang ditinggalkan oleh unjuran. Kuasa dua normanya, <InlineMath math="\int_{-1}^1\bigl(x^2-\tfrac13\bigr)^2dx=\tfrac8{45}" />, ialah nilai terkecil antara semua fungsi <InlineMath math="c_0+c_1x" />.
+Kawasan berlorek menunjukkan ralat yang ditinggalkan oleh unjuran. Kuasa dua normanya, <InlineMath math="\tfrac{8}{45}" />, ialah nilai terkecil antara semua fungsi linear <InlineMath math="c_0+c_1x" />.
 
 <MathVisual
   title={<><InlineMath math="x^2" /> dan unjurannya <InlineMath math="\tfrac13" /> ke atas <InlineMath math="\operatorname{span}\{1,x\}" /></>}
@@ -175,6 +183,8 @@ Kawasan berlorek menunjukkan ralat yang ditinggalkan oleh unjuran. Kuasa dua nor
   }}
 />
 
+Lihat bagaimana kawasan magenta berada di atas garis jingga <InlineMath math="\tfrac13" /> berhampiran hujung selang dan di bawahnya sekitar <InlineMath math="0" />. Mencondongkan garis dengan kecerunan bukan sifar akan memecahkan simetri itu dan menaikkan jumlah ralat kuasa dua.
+
 ## Sifat Pengunjur Ortogon
 
 | Sifat | Maksud |
@@ -186,7 +196,11 @@ Kawasan berlorek menunjukkan ralat yang ditinggalkan oleh unjuran. Kuasa dua nor
 
 Sifat idempoten sahaja belum cukup. Pengunjur serong juga memenuhi <InlineMath math="P^2=P" />, tetapi pengunjur itu boleh jadi tidak simetri. <Highlight>Kesimetrianlah yang membezakan pengunjur ortogon Euclidean</Highlight> daripada pengunjur serong.
 
-Untuk <InlineMath math="u=(2,1)" />, pengunjurnya ialah <InlineMath math="P=\tfrac{uu^T}{u^Tu}=\tfrac15\begin{pmatrix}4&2\\2&1\end{pmatrix}" />. Maka <InlineMath math="Pf=(2,1)" /> terletak pada <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> terletak pada <InlineMath math="S^\perp" />, dan <InlineMath math="P(Pf)=Pf" /> kerana vektor yang sudah berada dalam <InlineMath math="S" /> tidak berganjak.
+Untuk <InlineMath math="u=(2,1)" />, pengunjur ortogon berpangkat satunya ialah
+
+<BlockMath math="P = \frac{uu^T}{u^Tu} = \frac{1}{5}\begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}" />
+
+Maka <InlineMath math="Pf=(2,1)" /> terletak pada <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> terletak pada <InlineMath math="S^\perp" />, dan <InlineMath math="P(Pf)=Pf" /> kerana vektor yang sudah berada dalam <InlineMath math="S" /> tidak berganjak.
 
 <MathVisual
   title={<><InlineMath math="P" /> dan <InlineMath math="I-P" /> memecahkan <InlineMath math="f=(1,3)" /></>}
@@ -214,3 +228,5 @@ Untuk <InlineMath math="u=(2,1)" />, pengunjurnya ialah <InlineMath math="P=\tfr
     "qf": <InlineMath math="(I-P)f" />,
   }}
 />
+
+Perhatikan komponen jingga <InlineMath math="Pf" /> di sepanjang <InlineMath math="S" /> dan komponen magenta <InlineMath math="(I-P)f" /> di sepanjang <InlineMath math="S^\perp" /> bertemu pada sudut tepat. Hasil tambah kedua-duanya membina semula vektor kelabu <InlineMath math="f" /> yang asal dengan tepat.

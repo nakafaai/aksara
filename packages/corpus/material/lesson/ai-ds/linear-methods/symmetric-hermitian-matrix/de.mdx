@@ -31,7 +31,7 @@ Eintragsweise bedeutet die hermitesche Bedingung <InlineMath math="h_{ji}=\overl
 
 Auf der Diagonalen liefert die hermitesche Bedingung <InlineMath math="h_{ii}=\overline{h_{ii}}" />. Daher ist jeder Diagonaleintrag reell.
 
-## Reelle und komplexe Skalarprodukte
+### Reelle und komplexe Skalarprodukte
 
 Transponieren und konjugiertes Transponieren dürfen nicht verwechselt werden. Für <InlineMath math="x\in\mathbb{R}^n" /> gilt
 
@@ -43,7 +43,7 @@ Für <InlineMath math="x\in\mathbb{C}^n" /> verwendet man **die konjugierte Tran
 
 Im jeweiligen Körper ist der passende Ausdruck genau dann null, wenn <InlineMath math="x=0" /> ist. Für einen komplexen Vektor muss <InlineMath math="x^Tx" /> nicht einmal reell sein. Deshalb verwendet die komplexe Geometrie <InlineMath math="x^Hx" />.
 
-## Quadratische und hermitesche Formen
+### Quadratische und hermitesche Formen
 
 Eine reelle symmetrische Matrix definiert die quadratische Form
 
@@ -94,7 +94,14 @@ Seien <InlineMath math="Hv=\lambda v" /> und <InlineMath math="Hw=\mu w" /> mit 
 
 Daher gilt <InlineMath math="(\lambda-\mu)w^Hv=0" /> und somit <InlineMath math="w^Hv=0" />. Bei einem mehrfachen Eigenwert müssen beliebige Eigenvektoren innerhalb desselben Eigenraums nicht orthogonal sein. Mit Gram-Schmidt lässt sich dort jedoch eine Orthonormalbasis wählen.
 
-Für die symmetrische Matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> haben die Eigenwerte <InlineMath math="3" /> und <InlineMath math="-1" /> die Eigenvektoren <InlineMath math="v_1=(1,1)" /> und <InlineMath math="v_2=(1,-1)" />. Ihr Skalarprodukt ist <InlineMath math="1-1=0" />, genau das garantiert <InlineMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" /> mit <InlineMath math="\lambda_1\neq\lambda_2" />.
+Betrachte die folgende reelle symmetrische Matrix mit den Eigenwerten <InlineMath math="3" /> und <InlineMath math="-1" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+<BlockMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" />
+</MathContainer>
+
+Ihre Eigenvektoren <InlineMath math="v_1=(1,1)" /> und <InlineMath math="v_2=(1,-1)" /> erfüllen <InlineMath math="1-1=0" />, genau wie es die Orthogonalitätsbeziehung für <InlineMath math="\lambda_1\neq\lambda_2" /> garantiert.
 
 <MathVisual
   title={<>Die Eigenvektoren zu <InlineMath math="3" /> und <InlineMath math="-1" /> stehen senkrecht aufeinander</>}
@@ -122,7 +129,13 @@ Für die symmetrische Matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pma
   }}
 />
 
-## Spektralzerlegung und Geometrie quadratischer Formen
+Auch nachdem <InlineMath math="A" /> den Vektor <InlineMath math="v_1" /> verdreifacht und das Vorzeichen von <InlineMath math="v_2" /> umkehrt, bleiben beide Bildvektoren exakt auf demselben senkrechten Achsenkreuz. Symmetrie verhindert, dass verschiedene Eigenwirkungen eine Achse zur anderen kippen.
+
+## Orthonormale Diagonalisierung
+
+Reelle Eigenwerte und paarweise orthogonale Eigenräume fügen sich zu einer **orthonormalen Eigenbasis** zusammen, die die gesamte lineare Abbildung entkoppelt. In diesen gedrehten Koordinaten vereinfachen sich quadratische Formen zu reinen Quadratsummen, und konkrete hermitesche Matrizen lassen sich unitär sauber diagonalisieren.
+
+### Spektralzerlegung und Geometrie quadratischer Formen
 
 Der Spektralsatz fasst diese Tatsachen zu einer vollständigen Zerlegung zusammen:
 
@@ -139,7 +152,11 @@ Die Spalten von <InlineMath math="Q" /> oder <InlineMath math="U" /> bilden eine
 
 Diese Formel zeigt unmittelbar, dass <InlineMath math="H" /> genau dann positiv definit ist, wenn alle Eigenwerte positiv sind.
 
-Nimm die reelle symmetrische Matrix <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> mit den Eigenwerten <InlineMath math="3" /> und <InlineMath math="1" /> und schneide die quadratische Form <InlineMath math="q(x)=x^TAx" /> entlang jedes Einheitseigenvektors. Entlang <InlineMath math="v_1=(1,1)^T/\sqrt2" /> ist der Schnitt die magentafarbene Parabel <InlineMath math="3s^2" />. Entlang <InlineMath math="v_2=(1,-1)^T/\sqrt2" /> ist der Schnitt die türkise Parabel <InlineMath math="s^2" />. Die Krümmung entlang jeder Hauptachse ist also ihr Eigenwert, und weil <InlineMath math="A" /> symmetrisch ist, stehen die beiden Achsen senkrecht aufeinander.
+Betrachte diese reelle symmetrische Matrix mit den Eigenwerten <InlineMath math="3" /> und <InlineMath math="1" />:
+
+<BlockMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+Schneide die quadratische Form <InlineMath math="q(x)=x^TAx" /> entlang jedes Einheitseigenvektors. Entlang <InlineMath math="v_1=(1,1)^T/\sqrt2" /> ist der Schnitt die magentafarbene Parabel <InlineMath math="3s^2" />. Entlang <InlineMath math="v_2=(1,-1)^T/\sqrt2" /> ist der Schnitt die türkise Parabel <InlineMath math="s^2" />. Die Krümmung entlang jeder Hauptachse ist also ihr Eigenwert, und weil <InlineMath math="A" /> symmetrisch ist, stehen die beiden Achsen senkrecht aufeinander.
 
 <MathVisual
   title={<>Schnitte der quadratischen Form <InlineMath math="q(x)=x^TAx" /> entlang der Eigenvektoren</>}
@@ -163,7 +180,9 @@ Nimm die reelle symmetrische Matrix <InlineMath math="A=\begin{pmatrix}2&1\\1&2\
   }}
 />
 
-## Vollständig gerechnete hermitesche Diagonalisierung
+Vergleich die steile magentafarbene Parabel mit der flacheren türkisen Parabel: Das Verhältnis ihrer Krümmungen entspricht genau dem Eigenwertverhältnis <InlineMath math="3:1" />, und beide Kurven bleiben oberhalb von null, weil beide Eigenwerte positiv sind.
+
+### Vollständig gerechnete hermitesche Diagonalisierung
 
 Für die zuvor betrachtete Matrix
 
@@ -191,7 +210,14 @@ Prüfe die Orthogonalität und den ersten Eigenvektor direkt. Der Normierungsfak
 <BlockMath math="Hu_1=\frac1{\sqrt3}\begin{pmatrix}-2(1+i)+(1+i)\\-(1-i)(1+i)+3\end{pmatrix}=\frac1{\sqrt3}\begin{pmatrix}-(1+i)\\1\end{pmatrix}=u_1" />
 </MathContainer>
 
-Prüfe <InlineMath math="u_1^Hu_2" /> Summand für Summand. Die ersten Einträge liefern <InlineMath math="\overline{-(1+i)}\,(1+i)/\sqrt{18}=-(1-i)(1+i)/\sqrt{18}=-2/\sqrt{18}" />, die zweiten Einträge <InlineMath math="1\cdot2/\sqrt{18}=2/\sqrt{18}" />. Beide Summanden heben sich auf, also gilt <InlineMath math="u_1^Hu_2=0" />.
+Prüfe <InlineMath math="u_1^Hu_2" /> Summand für Summand, um zu sehen, wie die Konjugation Orthogonalität erzwingt:
+
+<MathContainer>
+<BlockMath math="\bar u_{11}u_{21}=\frac{\overline{-(1+i)}\,(1+i)}{\sqrt{18}}=-\frac{(1-i)(1+i)}{\sqrt{18}}=-\frac{2}{\sqrt{18}}" />
+<BlockMath math="\bar u_{12}u_{22}=\frac{1\cdot2}{\sqrt{18}}=\frac{2}{\sqrt{18}}" />
+</MathContainer>
+
+Beide Summanden heben sich vollständig auf und bestätigen <InlineMath math="u_1^Hu_2=0" />.
 
 <BarChart
   title={<>Die beiden Summanden von <InlineMath math="u_1^Hu_2" /> heben sich auf</>}
@@ -203,3 +229,5 @@ Prüfe <InlineMath math="u_1^Hu_2" /> Summand für Summand. Die ersten Einträge
   ]}
   chartConfig={{ value: { label: "Summand des Skalarprodukts", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+Die zwei gleich langen Balken mit entgegengesetztem Vorzeichen zeigen direkt, warum komplexe Skalarprodukte den ersten Faktor konjugieren: Erst durch das Konjugieren von <InlineMath math="u_{11}" /> entsteht ein reeller negativer Beitrag, der den positiven zweiten Beitrag exakt auf null ausgleicht.
