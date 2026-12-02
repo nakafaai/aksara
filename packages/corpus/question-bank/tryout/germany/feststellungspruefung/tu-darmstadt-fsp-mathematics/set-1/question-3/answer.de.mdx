@@ -1,36 +1,76 @@
-# Teil a: Quadrat und Grundebene aufbauen
+# Teil a
 
-Stell dir drei Ecken eines gekippten Tisches im Raum vor: Die vierte Ecke schließt den Rahmen zum Parallelogramm, aber erst **gleiche Seitenlängen und ein rechter Winkel** machen daraus ein Quadrat.
+## Gegeben
 
-<BlockMath math="\begin{aligned}
-\overrightarrow{AB}=\begin{pmatrix}4\\4\\-2\end{pmatrix},\qquad \overrightarrow{BC}=\begin{pmatrix}2\\-4\\-4\end{pmatrix}\\
-\overrightarrow{OD}=\overrightarrow{OA}+\overrightarrow{BC}=\begin{pmatrix}-2\\1\\7\end{pmatrix}+\begin{pmatrix}2\\-4\\-4\end{pmatrix}=\begin{pmatrix}0\\-3\\3\end{pmatrix}
-\end{aligned}" />
+Gegeben sind **drei Punkte im Raum**: <InlineMath math="A(-2\mid 1\mid 7)" />, <InlineMath math="B(2\mid 5\mid 5)" /> und <InlineMath math="C(4\mid 1\mid 1)" />.
 
-Beide Nachbarseiten haben die Länge <InlineMath math="\sqrt{36}=6" />, und <InlineMath math="\overrightarrow{AB}\cdot\overrightarrow{BC}=8-16+8=0" /> zeigt den rechten Winkel bei <InlineMath math="B" />. Damit ist **<InlineMath math="ABCD" /> ein Quadrat mit <InlineMath math="D(0\mid-3\mid3)" />**. Für die Ebene bildet das Kreuzprodukt den Normalenvektor:
+## Gesucht
 
-<BlockMath math="\begin{aligned}
-\overrightarrow{AB}\times\overrightarrow{BC}=\begin{pmatrix}-24\\12\\-24\end{pmatrix}=-12\cdot\begin{pmatrix}2\\-1\\2\end{pmatrix}\\
-2(-2)-1+2\cdot7=9\implies E:\ 2x-y+2z=9
-\end{aligned}" />
+Gesucht sind der vierte Eckpunkt <InlineMath math="D" /> des Parallelogramms <InlineMath math="ABCD" />, der Nachweis eines Quadrats sowie eine Koordinatengleichung der Grundebene <InlineMath math="E" />.
 
-# Teil b: Umkugel und Auswahl der Spitze
+## Lösung
 
-Aus Symmetriegründen liegen sowohl die Spitze <InlineMath math="S_h" /> als auch der Mittelpunkt <InlineMath math="K" /> der Umkugel auf dem Lot durch den Quadratmittelpunkt <InlineMath math="M(1\mid1\mid4)" />. Der Einheitsnormalenvektor in den Halbraum <InlineMath math="2x-y+2z>9" /> ist <InlineMath math="\vec n_0=\tfrac13(2,-1,2)^T" />, und die halbe Diagonale hat die Länge <InlineMath math="|\overrightarrow{MA}|=\sqrt{9+0+9}=3\sqrt2" />.
-
-Liegt <InlineMath math="K" /> in der vorzeichenbehafteten Höhe <InlineMath math="z_K" /> über <InlineMath math="M" />, dann müssen **sowohl der Abstand zu <InlineMath math="A" /> als auch der Abstand zu <InlineMath math="S_h" /> gleich <InlineMath math="R=4{,}5" /> sein**:
+Stell dir drei Ecken eines gekippten Tisches im Raum vor. Die vierte Ecke schließt den Rahmen zum Parallelogramm, aber erst **gleiche Seitenlängen und ein rechter Winkel** machen daraus ein Quadrat:
 
 <BlockMath math="\begin{aligned}
-z_K^2+18=\left(\tfrac92\right)^2=\tfrac{81}{4}\implies z_K^2=\tfrac94\implies z_K=\pm\tfrac32\\
-|h-z_K|=\tfrac92\ \text{mit }h>0\implies h=z_K+\tfrac92\in\{3,\,6\}
+\overrightarrow{AB} &= \begin{pmatrix}4\\4\\-2\end{pmatrix},\qquad \overrightarrow{BC}=\begin{pmatrix}2\\-4\\-4\end{pmatrix} \\
+\overrightarrow{OD} &= \overrightarrow{OA}+\overrightarrow{BC}=\begin{pmatrix}-2\\1\\7\end{pmatrix}+\begin{pmatrix}2\\-4\\-4\end{pmatrix}=\begin{pmatrix}0\\-3\\3\end{pmatrix}
 \end{aligned}" />
 
-Hier steckt die Falle: Beide Höhen <InlineMath math="h=3" /> und <InlineMath math="h=6" /> liefern exakt den Radius <InlineMath math="4{,}5" />. Für <InlineMath math="h=3" /> sitzt der Kugelmittelpunkt aber bei <InlineMath math="z_K=-1{,}5<0" /> unterhalb der Grundebene <InlineMath math="E" />, also außerhalb der Pyramide. Erst für <InlineMath math="h=6" /> gilt <InlineMath math="0<z_K=1{,}5<6" />, sodass <InlineMath math="K" /> auf der Strecke <InlineMath math="MS" /> im Inneren liegt.
+Prüfe nun Seitenlängen und Winkel bei <InlineMath math="B" />:
+
+<BlockMath math="\begin{aligned}
+\left|\overrightarrow{AB}\right| &= \sqrt{16+16+4}=6,\qquad \left|\overrightarrow{BC}\right|=\sqrt{4+16+16}=6 \\
+\overrightarrow{AB}\cdot\overrightarrow{BC} &= 8-16+8=0
+\end{aligned}" />
+
+Da beide Nachbarseiten gleich lang sind und senkrecht aufeinanderstehen, ist <InlineMath math="ABCD" /> ein Quadrat. Für die Grundebene <InlineMath math="E" /> liefert das Kreuzprodukt den Normalenvektor:
+
+<BlockMath math="\begin{aligned}
+\overrightarrow{AB}\times\overrightarrow{BC} &= \begin{pmatrix}-24\\12\\-24\end{pmatrix}=-12\begin{pmatrix}2\\-1\\2\end{pmatrix} \\
+2(-2)-1+2\cdot 7 &= 9 \implies E:\ 2x-y+2z=9
+\end{aligned}" />
+
+## Antwort
+
+Der vierte Eckpunkt ist **<InlineMath math="D(0\mid -3\mid 3)" />**, das Viereck <InlineMath math="ABCD" /> ist ein Quadrat mit Seitenlänge <InlineMath math="6" />, und seine Grundebene lautet:
+
+<BlockMath math="E:\ 2x-y+2z=9" />
+
+# Teil b
+
+## Gegeben
+
+Über dem Quadrat <InlineMath math="ABCD" /> steht eine **gerade Pyramide** mit Spitze <InlineMath math="S_h" /> senkrecht über dem Quadratmittelpunkt <InlineMath math="M(1\mid 1\mid 4)" /> in der Höhe <InlineMath math="h>0" /> auf der positiven Halbraumseite von <InlineMath math="E" /> und Umkugelradius <InlineMath math="R=4{,}5" />:
+
+<BlockMath math="2x-y+2z>9" />
+
+## Gesucht
+
+Gesucht sind alle Höhen <InlineMath math="h>0" /> mit Umkugelradius <InlineMath math="R=4{,}5" />, der Nachweis der eindeutigen Innenlage des Kugelmittelpunkts <InlineMath math="K" /> sowie die Koordinaten von <InlineMath math="S" /> und <InlineMath math="K" />.
+
+## Lösung
+
+Aus Symmetriegründen liegen sowohl <InlineMath math="S_h" /> als auch <InlineMath math="K" /> auf dem Lot durch <InlineMath math="M(1\mid 1\mid 4)" /> entlang des Einheitsnormalenvektors <InlineMath math="\vec{n}_0" />:
+
+<BlockMath math="\vec{n}_0=\tfrac{1}{3}\begin{pmatrix}2\\-1\\2\end{pmatrix},\qquad \left|\overrightarrow{MA}\right|=\sqrt{(-3)^2+0^2+3^2}=3\sqrt{2}" />
+
+Sitzt <InlineMath math="K" /> in der vorzeichenbehafteten Höhe <InlineMath math="z_K" /> über <InlineMath math="M" />, müssen **sowohl der Abstand zu <InlineMath math="A" /> als auch der Abstand zu <InlineMath math="S_h" /> gleich <InlineMath math="R=4{,}5" /> sein**:
+
+<BlockMath math="\begin{aligned}
+z_K^2+18 &= \left(\tfrac{9}{2}\right)^2=\tfrac{81}{4} \implies z_K^2=\tfrac{9}{4} \implies z_K=\pm\tfrac{3}{2} \\
+\left|h-z_K\right| &= \tfrac{9}{2}\ \text{mit }h>0 \implies h=z_K+\tfrac{9}{2}\in\{3,\,6\}
+\end{aligned}" />
+
+> Eine Umkugel mit vorgegebenem Radius darf ihren Mittelpunkt auch unterhalb der Grundfläche haben, deshalb liefert dieselbe Basis oft zwei verschiedene Pyramidenhöhen.
+
+Hier steckt die Falle. Für <InlineMath math="h=3" /> sitzt der Kugelmittelpunkt bei <InlineMath math="z_K=-1{,}5" /> unterhalb der Grundebene <InlineMath math="E" /> und damit außerhalb der Pyramide.
+
+Erst für <InlineMath math="h=6" /> liegt <InlineMath math="z_K=1{,}5" /> streng zwischen <InlineMath math="0" /> und <InlineMath math="6" />, sodass <InlineMath math="K" /> im Inneren auf der Strecke <InlineMath math="MS" /> sitzt.
 
 <MathVisual
   title={<>Zwei Umkugelmittelpunkte auf der Lotgeraden</>}
   description={<>Nur für <InlineMath math="h=6" /> liegt der Mittelpunkt <InlineMath math="K(2\mid0{,}5\mid5)" /> zwischen <InlineMath math="M" /> und <InlineMath math="S" /> im Inneren der Pyramide. Für <InlineMath math="h=3" /> sitzt der Mittelpunkt <InlineMath math="K_3(0\mid1{,}5\mid3)" /> unterhalb der Grundebene <InlineMath math="E" />.</>}
-  footer={<>Beide Höhen geben <InlineMath math="R=4{,}5" />, aber nur <InlineMath math="K" /> liegt im Inneren, <InlineMath math="K_3" /> liegt unter der Basis.</>}
   labels={{
     s: <><InlineMath math="S" /></>,
     m: <><InlineMath math="M" /></>,
@@ -64,27 +104,49 @@ Hier steckt die Falle: Beide Höhen <InlineMath math="h=3" /> und <InlineMath ma
   }}
 />
 
-Entlang von <InlineMath math="\vec n_0" /> bekommst du **<InlineMath math="S=M+6\vec n_0=(5\mid-1\mid8)" />** und **<InlineMath math="K=M+1{,}5\vec n_0=(2\mid0{,}5\mid5)" />**.
+Gehe nun entlang von <InlineMath math="\vec{n}_0" /> um <InlineMath math="h=6" /> beziehungsweise <InlineMath math="z_K=1{,}5" /> von <InlineMath math="M" /> aus nach oben:
 
-# Teil c: Innenwinkel zweier benachbarter Seitenflächen
+<BlockMath math="S=M+6\vec{n}_0=(5\mid -1\mid 8),\qquad K=M+1{,}5\vec{n}_0=(2\mid 0{,}5\mid 5)" />
 
-Klappst du zwei benachbarte Dachflächen einer flachen Pyramide auf, stehen sie fast in einer Ebene bei <InlineMath math="180^\circ" />, bei einer sehr hohen Pyramide nähern sie sich <InlineMath math="90^\circ" /> an. **Der Innenwinkel zwischen zwei benachbarten Seitenflächen einer geraden quadratischen Pyramide ist also immer stumpf**. Bestimme zuerst beide Normalenvektoren:
+## Antwort
+
+Die möglichen Höhen sind **<InlineMath math="h=3" /> und <InlineMath math="h=6" />**. Nur für **<InlineMath math="h=6" />** liegt <InlineMath math="K" /> im Inneren, mit **<InlineMath math="S(5\mid -1\mid 8)" />** und **<InlineMath math="K(2\mid 0{,}5\mid 5)" />**.
+
+# Teil c
+
+## Gegeben
+
+Betrachtet wird die **Pyramide <InlineMath math="ABCDS" />** mit Spitze <InlineMath math="S(5\mid -1\mid 8)" /> und den benachbarten Seitenflächen <InlineMath math="ABS" /> sowie <InlineMath math="BCS" />.
+
+## Gesucht
+
+Gesucht ist der Innenwinkel <InlineMath math="\gamma" /> zwischen <InlineMath math="ABS" /> und <InlineMath math="BCS" />, gerundet auf eine Nachkommastelle.
+
+## Lösung
+
+Klappst du zwei benachbarte Dachflächen einer flachen Pyramide auf, stehen sie fast bei <InlineMath math="180^\circ" />. Bei einer sehr hohen Pyramide nähern sie sich <InlineMath math="90^\circ" /> an, **der Innenwinkel ist also immer stumpf**.
+
+Bestimme zuerst beide Normalenvektoren über das Kreuzprodukt:
 
 <BlockMath math="\overrightarrow{AB}\times\overrightarrow{AS}=\begin{pmatrix}0\\-18\\-36\end{pmatrix},\qquad \overrightarrow{BC}\times\overrightarrow{BS}=\begin{pmatrix}-36\\-18\\0\end{pmatrix}" />
 
-Kürze und richte beide nach außen aus, indem du mit <InlineMath math="\overrightarrow{AM}" /> und <InlineMath math="\overrightarrow{BM}" /> prüfst: <InlineMath math="\vec u_1=(0,1,2)^T" /> erfüllt <InlineMath math="\vec u_1\cdot\overrightarrow{AM}=-6<0" />, und <InlineMath math="\vec u_2=(2,1,0)^T" /> erfüllt <InlineMath math="\vec u_2\cdot\overrightarrow{BM}=-6<0" />. Beide zeigen also aus der Pyramide heraus.
+Kürze und richte beide Normalen nach außen aus, indem du das Skalarprodukt mit den nach innen zeigenden Vektoren <InlineMath math="\overrightarrow{AM}" /> und <InlineMath math="\overrightarrow{BM}" /> prüfst:
 
 <BlockMath math="\begin{aligned}
-\cos\varphi=\frac{\vec u_1\cdot\vec u_2}{|\vec u_1|\,|\vec u_2|}=\frac{1}{5}\implies \varphi\approx78{,}46^\circ\\
-\gamma=180^\circ-\varphi\approx101{,}54^\circ
+\vec{u}_1 &= \begin{pmatrix}0\\1\\2\end{pmatrix},\qquad \vec{u}_1\cdot\overrightarrow{AM}=-6<0 \\
+\vec{u}_2 &= \begin{pmatrix}2\\1\\0\end{pmatrix},\qquad \vec{u}_2\cdot\overrightarrow{BM}=-6<0
 \end{aligned}" />
 
-Die Szene zeigt, warum sich die beiden äußeren Normalen zum spitzen Winkel <InlineMath math="78{,}5^\circ" /> treffen, während die Flächen innen stumpf aneinanderstoßen.
+Da beide Normalen nach außen zeigen, ist der Innenwinkel <InlineMath math="\gamma" /> das Supplement ihres Zwischenwinkels <InlineMath math="\varphi" />:
+
+<BlockMath math="\begin{aligned}
+\cos\varphi &= \frac{\vec{u}_1\cdot\vec{u}_2}{\left|\vec{u}_1\right|\,\left|\vec{u}_2\right|}=\frac{1}{5} \implies \varphi\approx 78{,}46^\circ \\
+\gamma &= 180^\circ-\varphi\approx 101{,}54^\circ
+\end{aligned}" />
 
 <MathVisual
   title={<>Nachbarflächen und ihre äußeren Normalen</>}
   description={<>Die Flächen <InlineMath math="ABS" /> und <InlineMath math="BCS" /> treffen sich längs <InlineMath math="BS" />. Ihre nach außen gerichteten Normalen <InlineMath math="\vec u_1=(0,1,2)" /> und <InlineMath math="\vec u_2=(2,1,0)" /> schließen den spitzen Winkel <InlineMath math="78{,}5^\circ" /> ein, also beträgt der Innenwinkel <InlineMath math="101{,}5^\circ" />.</>}
-  footer={<>Die äußeren Normalen bilden <InlineMath math="78{,}5^\circ" />, der Innenwinkel der Pyramide ergänzt auf <InlineMath math="180^\circ" />.</>}
   labels={{
     u1: <><InlineMath math="\vec u_1" /></>,
     u2: <><InlineMath math="\vec u_2" /></>,
@@ -114,22 +176,52 @@ Die Szene zeigt, warum sich die beiden äußeren Normalen zum spitzen Winkel <In
   }}
 />
 
-Wer blind den spitzen Normalenwinkel nimmt, tappt in die Falle <InlineMath math="78{,}5^\circ" />. **Der gesuchte Innenwinkel beträgt gerundet <InlineMath math="101{,}5^\circ" />**.
+Wer blind den spitzen Normalenwinkel nimmt, tappt in die Falle <InlineMath math="78{,}5^\circ" />. Im 3D-Modell siehst du direkt, dass sich die beiden äußeren Normalen spitz treffen, während die Flächen innen stumpf aneinanderstoßen.
 
-# Teil d: Windschiefe Geraden und kleinstes Dreieck
+## Antwort
 
-Die Richtungsvektoren <InlineMath math="\overrightarrow{AS}=(7,-2,1)^T" /> und <InlineMath math="\overrightarrow{BD}=(-2,-8,-2)^T" /> sind keine Vielfachen voneinander. Setzt du <InlineMath math="A+\lambda\overrightarrow{AS}=B+\mu\overrightarrow{BD}" /> an, liefern <InlineMath math="x" />- und <InlineMath math="z" />-Zeile <InlineMath math="\lambda=1" /> und <InlineMath math="\mu=-\tfrac32" />, aber die <InlineMath math="y" />-Zeile ergibt <InlineMath math="-1\neq17" />. **Beide Geraden sind also windschief**.
+Der Innenwinkel zwischen den Seitenflächen <InlineMath math="ABS" /> und <InlineMath math="BCS" /> beträgt gerundet **<InlineMath math="\gamma\approx 101{,}5^\circ" />**.
 
-Das Dreieck <InlineMath math="BDT" /> hat die feste Grundseite <InlineMath math="|\overrightarrow{BD}|=\sqrt{72}=6\sqrt2" />, seine Fläche wird also kleinstmöglich, wenn <InlineMath math="T" /> der Geraden <InlineMath math="BD" /> am nächsten kommt. Auf <InlineMath math="BD" /> liegt der Mittelpunkt <InlineMath math="M(1\mid1\mid4)" />. Suche <InlineMath math="T=A+\lambda\overrightarrow{AS}" /> so, dass <InlineMath math="\overrightarrow{MT}" /> auf <InlineMath math="\overrightarrow{AS}" /> senkrecht steht:
+# Teil d
 
-<BlockMath math="\left(\begin{pmatrix}-3\\0\\3\end{pmatrix}+\lambda\begin{pmatrix}7\\-2\\1\end{pmatrix}\right)\cdot\begin{pmatrix}7\\-2\\1\end{pmatrix}=-18+54\lambda=0\implies \lambda=\tfrac13" />
+## Gegeben
 
-Damit ist <InlineMath math="T_0(\tfrac13\mid\tfrac13\mid\tfrac{22}{3})" /> und <InlineMath math="\overrightarrow{MT_0}=\tfrac13(-2,-2,10)^T" />. Die Probe <InlineMath math="\overrightarrow{MT_0}\cdot\overrightarrow{BD}=\tfrac13(4+16-20)=0" /> bestätigt, dass <InlineMath math="MT_0" /> das gemeinsame Lot beider Geraden ist. **Entscheidend ist der Kantentest**: Wegen <InlineMath math="0\le\tfrac13\le1" /> liegt <InlineMath math="T_0" /> tatsächlich auf der Kante <InlineMath math="AS" />.
+Ein **Punkt <InlineMath math="T" /> auf der Seitenkante <InlineMath math="AS" />** der Pyramide <InlineMath math="ABCDS" /> bildet mit der Grunddiagonale <InlineMath math="BD" /> das Dreieck <InlineMath math="BDT" />.
+
+## Gesucht
+
+Zeige, dass die Geraden <InlineMath math="AS" /> und <InlineMath math="BD" /> windschief sind, bestimme den Punkt <InlineMath math="T_0" /> auf <InlineMath math="AS" /> mit minimalem Flächeninhalt von <InlineMath math="BDT" /> und berechne diesen minimalen Inhalt exakt.
+
+## Lösung
+
+Vergleiche zuerst die Richtungsvektoren <InlineMath math="\overrightarrow{AS}" /> und <InlineMath math="\overrightarrow{BD}" />:
+
+<BlockMath math="\overrightarrow{AS}=\begin{pmatrix}7\\-2\\1\end{pmatrix},\qquad \overrightarrow{BD}=\begin{pmatrix}-2\\-8\\-2\end{pmatrix}" />
+
+Beide Richtungsvektoren sind keine Vielfachen voneinander. Der Schnittansatz liefert aus der <InlineMath math="x" />- und <InlineMath math="z" />-Zeile <InlineMath math="\lambda=1" /> und <InlineMath math="\mu=-\tfrac{3}{2}" />, widerspricht aber in der <InlineMath math="y" />-Zeile mit <InlineMath math="-1\neq 17" />:
+
+<BlockMath math="A+\lambda\overrightarrow{AS}=B+\mu\overrightarrow{BD}" />
+
+**Beide Geraden sind also windschief**.
+
+Das Dreieck <InlineMath math="BDT" /> hat die feste Grundseite <InlineMath math="6\sqrt{2}" /> entlang <InlineMath math="BD" />. Sein Inhalt wird am kleinsten, wenn <InlineMath math="T" /> der Geraden <InlineMath math="BD" /> am nächsten liegt.
+
+Auf <InlineMath math="BD" /> liegt der Mittelpunkt <InlineMath math="M(1\mid 1\mid 4)" />. Verlange <InlineMath math="\overrightarrow{MT}\perp\overrightarrow{AS}" /> für einen Punkt <InlineMath math="T" /> der Kante <InlineMath math="AS" />:
+
+<BlockMath math="\left(\begin{pmatrix}-3\\0\\3\end{pmatrix}+\lambda\begin{pmatrix}7\\-2\\1\end{pmatrix}\right)\cdot\begin{pmatrix}7\\-2\\1\end{pmatrix}=-18+54\lambda=0 \implies \lambda=\tfrac{1}{3}" />
+
+Daraus folgen der Fußpunkt <InlineMath math="T_0" /> und der Lotvektor <InlineMath math="\overrightarrow{MT_0}" />:
+
+<BlockMath math="\begin{aligned}
+T_0 &= \left(\tfrac{1}{3}\,\middle|\,\tfrac{1}{3}\,\middle|\,\tfrac{22}{3}\right),\qquad \overrightarrow{MT_0}=\tfrac{1}{3}\begin{pmatrix}-2\\-2\\10\end{pmatrix} \\
+\overrightarrow{MT_0}\cdot\overrightarrow{BD} &= \tfrac{1}{3}(4+16-20)=0
+\end{aligned}" />
+
+Damit steht <InlineMath math="MT_0" /> auf beiden Geraden senkrecht. **Entscheidend ist der Kantentest**: Wegen <InlineMath math="0\le\tfrac{1}{3}\le 1" /> liegt <InlineMath math="T_0" /> tatsächlich auf der endlichen Kante <InlineMath math="AS" />.
 
 <MathVisual
   title={<>Gemeinsames Lot und kleinstes Dreieck <InlineMath math="BDT_0" /></>}
   description={<>Die Strecke von <InlineMath math="M(1\mid1\mid4)" /> nach <InlineMath math="T_0(\tfrac13\mid\tfrac13\mid\tfrac{22}{3})" /> steht auf <InlineMath math="AS" /> und <InlineMath math="BD" /> senkrecht und hat die Länge <InlineMath math="2\sqrt3" />. Weil <InlineMath math="T_0" /> auf der Kante liegt, entsteht das kleinste Dreieck mit dem Inhalt <InlineMath math="6\sqrt6" />.</>}
-  footer={<>Das gemeinsame Lot <InlineMath math="MT_0" /> liegt auf der Kante <InlineMath math="AS" /> und liefert die kleinste Dreieckshöhe.</>}
   labels={{
     t: <><InlineMath math="T_0" /></>,
     m: <><InlineMath math="M" /></>,
@@ -162,32 +254,53 @@ Damit ist <InlineMath math="T_0(\tfrac13\mid\tfrac13\mid\tfrac{22}{3})" /> und <
   }}
 />
 
-Mit der Höhe <InlineMath math="|\overrightarrow{MT_0}|=\sqrt{12}=2\sqrt3" /> ergibt sich **<InlineMath math="F_{\min}=\tfrac12\cdot6\sqrt2\cdot2\sqrt3=6\sqrt6" />**.
+Mit der kleinsten Dreieckshöhe <InlineMath math="2\sqrt{3}" /> ergibt sich der minimale Flächeninhalt:
 
-# Teil e: Lichtparameter für den Schatten auf der Kante
+<BlockMath math="F_{\min}=\tfrac{1}{2}\cdot 6\sqrt{2}\cdot 2\sqrt{3}=6\sqrt{6}" />
 
-Verfolge den Lichtstrahl von <InlineMath math="S" /> aus bis zur Ebene <InlineMath math="E" />. **Weil das Licht von oberhalb der Ebene kommt, muss der Strahl in positiver Richtung <InlineMath math="\mu>0" /> nach unten auf <InlineMath math="E" /> treffen**:
+## Antwort
 
-<BlockMath math="2(5-\mu)-(-1+2\mu)+2(8+\mu t)=9\implies 27+\mu(2t-4)=9\implies \mu=\frac{9}{2-t}\quad(t<2)" />
+Die Geraden <InlineMath math="AS" /> und <InlineMath math="BD" /> sind **windschief**, und das kleinste Dreieck entsteht bei:
 
-Für <InlineMath math="t=2" /> läuft der Strahl parallel zu <InlineMath math="E" />, und für <InlineMath math="t>2" /> käme das Licht von unten. Vergleiche nun den Schattenpunkt <InlineMath math="S'(5-\mu\mid-1+2\mu\mid8+\mu t)" /> mit einem Punkt <InlineMath math="B+\sigma\overrightarrow{BC}=(2+2\sigma\mid5-4\sigma\mid5-4\sigma)" /> der Geraden <InlineMath math="BC" />:
+<BlockMath math="T_0\left(\tfrac{1}{3}\,\middle|\,\tfrac{1}{3}\,\middle|\,\tfrac{22}{3}\right),\qquad F_{\min}=6\sqrt{6}" />
+
+# Teil e
+
+## Gegeben
+
+**Paralleles Licht** fällt von oberhalb der Ebene <InlineMath math="E" /> in Richtung des Vektors
+
+<BlockMath math="\vec{r}_t=\begin{pmatrix}-1\\2\\t\end{pmatrix},\quad t\in\mathbb{R}" />
+
+auf die Pyramide <InlineMath math="ABCDS" />.
+
+## Gesucht
+
+Gesucht sind alle Werte von <InlineMath math="t" />, für die der Schatten <InlineMath math="S'" /> der Spitze <InlineMath math="S" /> auf der Grundkante <InlineMath math="BC" /> liegt, sowie die Begründung, warum der Gesamtschatten der Pyramide im Quadrat <InlineMath math="ABCD" /> bleibt.
+
+## Lösung
+
+Verfolge den Lichtstrahl von <InlineMath math="S" /> aus bis zur Ebene <InlineMath math="E" />. **Weil das Licht von oberhalb der Ebene kommt, muss der Strahl in positiver Richtung <InlineMath math="\mu>0" /> auf <InlineMath math="E" /> treffen**:
+
+<BlockMath math="2(5-\mu)-(-1+2\mu)+2(8+\mu t)=9 \implies 27+\mu(2t-4)=9 \implies \mu=\frac{9}{2-t}\quad(t<2)" />
+
+Für <InlineMath math="t=2" /> läuft der Strahl parallel zu <InlineMath math="E" />, und für <InlineMath math="t>2" /> käme das Licht von unten. Vergleiche nun den Schattenpunkt <InlineMath math="S'" /> mit einem Punkt <InlineMath math="B+\sigma\overrightarrow{BC}" /> auf der Geraden <InlineMath math="BC" />:
 
 <BlockMath math="\begin{aligned}
-x:&\quad 5-\mu=2+2\sigma\implies \mu=3-2\sigma\\
-y:&\quad -1+2(3-2\sigma)=5-4\sigma\quad\text{immer erfüllt}\\
-z:&\quad 8+(3-2\sigma)t=5-4\sigma\implies \sigma=\frac{-3(1+t)}{2(2-t)}
+x: &\quad 5-\mu=2+2\sigma \implies \mu=3-2\sigma \\
+y: &\quad -1+2(3-2\sigma)=5-4\sigma\quad\text{immer erfüllt} \\
+z: &\quad 8+(3-2\sigma)t=5-4\sigma \implies \sigma=\frac{-3(1+t)}{2(2-t)}
 \end{aligned}" />
 
-Der Schatten von <InlineMath math="S" /> liegt also für jedes <InlineMath math="t<2" /> auf der Geraden <InlineMath math="BC" />. Auf der Kante liegt er genau für <InlineMath math="0\le\sigma\le1" />, und da <InlineMath math="2-t>0" /> gilt, löst du direkt:
+Der Schatten von <InlineMath math="S" /> liegt also für jedes <InlineMath math="t<2" /> auf der Geraden <InlineMath math="BC" />. Auf der Kante liegt er genau für <InlineMath math="0\le\sigma\le 1" />, und mit <InlineMath math="2-t>0" /> folgt:
 
-<BlockMath math="\sigma\ge0\iff 1+t\le0\iff t\le-1,\qquad \sigma\le1\iff -3-3t\le4-2t\iff t\ge-7" />
+<BlockMath math="\sigma\ge 0 \iff 1+t\le 0 \iff t\le -1,\qquad \sigma\le 1 \iff -3-3t\le 4-2t \iff t\ge -7" />
 
 Das Bild zeigt beide Randstrahlen zu <InlineMath math="B" /> (<InlineMath math="t=-1" />) und <InlineMath math="C" /> (<InlineMath math="t=-7" />).
 
 <MathVisual
   title={<>Lichtstrahlen von der Spitze zur Grundkante</>}
   description={<>Für <InlineMath math="t=-1" /> trifft der Strahl von <InlineMath math="S" /> die Ecke <InlineMath math="B" />, für <InlineMath math="t=-7" /> die Ecke <InlineMath math="C" />. Für jedes <InlineMath math="t" /> dazwischen landet der Schatten der Spitze auf der Kante <InlineMath math="BC" /> und der ganze Pyramidenschatten bleibt im Quadrat.</>}
-  footer={<>Zwischen <InlineMath math="t=-1" /> und <InlineMath math="t=-7" /> wandert der Schatten längs <InlineMath math="BC" /> und verlässt das Quadrat nie.</>}
   labels={{
     s: <><InlineMath math="S" /></>,
     b: <><InlineMath math="B" /></>,
@@ -220,25 +333,44 @@ Das Bild zeigt beide Randstrahlen zu <InlineMath math="B" /> (<InlineMath math="
   }}
 />
 
-Der Schatten der gesamten Pyramide entsteht aus der Grundfläche und den Schatten der vier Seitenkanten, also den Strecken von <InlineMath math="S'" /> zu <InlineMath math="A,B,C,D" />. Weil das Quadrat konvex ist und <InlineMath math="S'" /> auf seiner Kante <InlineMath math="BC" /> liegt, bleiben alle vier Strecken im Quadrat. **Gesucht ist genau <InlineMath math="-7\le t\le-1" />**.
+Der Schatten der gesamten Pyramide besteht aus der Grundfläche und den vier Strecken von <InlineMath math="S'" /> zu <InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" /> und <InlineMath math="D" />. Da das Quadrat konvex ist und <InlineMath math="S'" /> auf seiner Randkante <InlineMath math="BC" /> liegt, verlassen diese Strecken das Quadrat nicht.
 
-# Teil f: Radius der Inkugel
+## Antwort
 
-Die Inkugel liegt symmetrisch im Inneren der Pyramide, also sitzt ihr Mittelpunkt <InlineMath math="I" /> auf der Achse <InlineMath math="MS" /> im Abstand <InlineMath math="r" /> über <InlineMath math="M" />: <InlineMath math="I=M+\tfrac{r}{3}(2,-1,2)^T" /> mit <InlineMath math="0<r<6" />. Sie berührt die Grundfläche automatisch im Abstand <InlineMath math="r" />, und **ihr Abstand zur Seitenfläche <InlineMath math="BCS" /> muss ebenfalls genau <InlineMath math="r" /> sein**.
+Der Schatten der Spitze liegt genau für alle **<InlineMath math="t" /> von <InlineMath math="-7" /> bis <InlineMath math="-1" />** auf der Kante <InlineMath math="BC" />, und wegen der Konvexität des Quadrats wirft die gesamte Pyramide keinen Schatten außerhalb ihrer Grundfläche:
 
-Aus Teil c kennst du den Normalenvektor <InlineMath math="(2,1,0)^T" /> von <InlineMath math="BCS" />. Punkt <InlineMath math="B(2\mid5\mid5)" /> einsetzen gibt die handliche Ebenengleichung <InlineMath math="2x+y=9" />. Im Inneren der Pyramide (Probe mit <InlineMath math="M(1\mid1\mid4)" />: <InlineMath math="3<9" />) gilt <InlineMath math="2x+y<9" />, sodass du den Betrag sauber auflösen kannst:
+<BlockMath math="-7\le t\le -1" />
+
+# Teil f
+
+## Gegeben
+
+Im Inneren der Pyramide <InlineMath math="ABCDS" /> liegt eine **Inkugel mit Radius <InlineMath math="r" />**, die die Grundfläche <InlineMath math="ABCD" /> und alle vier Seitenflächen von innen berührt.
+
+## Gesucht
+
+Gesucht ist der exakte Radius <InlineMath math="r" /> dieser Inkugel.
+
+## Lösung
+
+Aus Symmetriegründen liegt der Inkugelmittelpunkt <InlineMath math="I" /> auf der Achse <InlineMath math="MS" /> im Abstand <InlineMath math="r" /> über <InlineMath math="M" /> mit <InlineMath math="0<r<6" />:
+
+<BlockMath math="I=M+r\vec{n}_0=\begin{pmatrix}1+\tfrac{2r}{3}\\1-\tfrac{r}{3}\\4+\tfrac{2r}{3}\end{pmatrix}" />
+
+Damit berührt die Kugel automatisch die Grundfläche im Abstand <InlineMath math="r" />, und **ihr Abstand zur Seitenfläche <InlineMath math="BCS" /> muss ebenfalls gleich <InlineMath math="r" /> sein**.
+
+Aus Teil c kennst du den Normalenvektor <InlineMath math="(2,1,0)^T" /> von <InlineMath math="BCS" />. Mit <InlineMath math="B(2\mid 5\mid 5)" /> lautet die Ebenengleichung <InlineMath math="2x+y=9" />. Im Inneren der Pyramide gilt <InlineMath math="2x+y<9" /> (Probe mit <InlineMath math="M" /> gibt <InlineMath math="3<9" />):
 
 <BlockMath math="\begin{aligned}
-d(I,BCS)=\frac{\left|2\left(1+\tfrac{2r}{3}\right)+\left(1-\tfrac{r}{3}\right)-9\right|}{\sqrt5}=\frac{|r-6|}{\sqrt5}=r\\
-0<r<6\implies 6-r=r\sqrt5\implies r=\frac{6}{\sqrt5+1}=\frac{3\left(\sqrt5-1\right)}{2}
+d(I,BCS) &= \frac{\left|2\left(1+\tfrac{2r}{3}\right)+\left(1-\tfrac{r}{3}\right)-9\right|}{\sqrt{5}}=\frac{\left|r-6\right|}{\sqrt{5}}=r \\
+0<r<6 &\implies 6-r=r\sqrt{5} \implies r=\frac{6}{\sqrt{5}+1}=\frac{3\left(\sqrt{5}-1\right)}{2}
 \end{aligned}" />
 
-Die zweite Möglichkeit unterhalb der Grundebene (<InlineMath math="z_I=-r" />) würde die äußere Ankugel mit <InlineMath math="r=\tfrac{3(\sqrt5+1)}{2}\approx4{,}85" /> liefern. Das 3D-Modell zeigt die innere Kugel mit beiden gleichen Radien <InlineMath math="IM" /> und <InlineMath math="IQ" />.
+Die zweite Lösung unterhalb der Grundebene ergäbe die äußere Ankugel mit größerem Radius. Das 3D-Modell zeigt die innere Kugel mit beiden gleichen Radien <InlineMath math="IM" /> und <InlineMath math="IQ" />.
 
 <MathVisual
   title={<>Inkugelmittelpunkt und Berührpunkt auf der Seitenfläche</>}
   description={<>Der Mittelpunkt <InlineMath math="I" /> der Inkugel liegt auf der Achse <InlineMath math="MS" /> im Abstand <InlineMath math="r=\tfrac{3(\sqrt5-1)}{2}" /> über <InlineMath math="M" />. Der gleiche Abstand führt senkrecht zum Berührpunkt <InlineMath math="Q" /> auf der Seitenfläche <InlineMath math="BCS" />.</>}
-  footer={<>Beide Radien <InlineMath math="IM" /> und <InlineMath math="IQ" /> sind genau <InlineMath math="\tfrac{3(\sqrt5-1)}{2}\approx1{,}85" /> lang.</>}
   labels={{
     i: <><InlineMath math="I" /></>,
     m: <><InlineMath math="M" /></>,
@@ -271,4 +403,12 @@ Die zweite Möglichkeit unterhalb der Grundebene (<InlineMath math="z_I=-r" />) 
   }}
 />
 
-Als rasche Probe über Volumen und Oberfläche: <InlineMath math="V=72" />, <InlineMath math="O=36+4\cdot\tfrac12\cdot6\cdot3\sqrt5=36(1+\sqrt5)" /> und <InlineMath math="\tfrac{3V}{O}=\tfrac{6}{1+\sqrt5}=\tfrac{3(\sqrt5-1)}{2}" />. **Der exakte Inkugelradius beträgt <InlineMath math="r=\tfrac{3(\sqrt5-1)}{2}" />**.
+Die rasche Probe über Volumen <InlineMath math="V=72" /> und Oberfläche <InlineMath math="O" /> bestätigt das Ergebnis unabhängig:
+
+<BlockMath math="O=36+4\cdot\tfrac{1}{2}\cdot 6\cdot 3\sqrt{5}=36(1+\sqrt{5}),\qquad r=\frac{3V}{O}=\frac{6}{1+\sqrt{5}}=\frac{3(\sqrt{5}-1)}{2}" />
+
+## Antwort
+
+Der exakte Radius der Inkugel beträgt ungefähr **<InlineMath math="1{,}85" />**:
+
+<BlockMath math="r=\frac{3\left(\sqrt{5}-1\right)}{2}" />

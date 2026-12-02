@@ -1,32 +1,72 @@
-# Teil a: Die einzige Lösung für <InlineMath math="k=0" />
+# Teil a
 
-Bevor du ein Logarithmusgesetz anwendest, sicherst du den Definitionsbereich, genau wie ein Türsteher die Gästeliste prüft, bevor jemand hineindarf. **Für <InlineMath math="\ln(x-1)" /> muss <InlineMath math="x>1" /> gelten**, und für <InlineMath math="\ln(4x+k)" /> muss <InlineMath math="4x+k>0" /> gelten.
+## Gegeben
 
-Erst unter <InlineMath math="x>1" /> darfst du <InlineMath math="2\ln(x-1)=\ln\!\left((x-1)^2\right)" /> schreiben, denn <InlineMath math="(x-1)^2" /> wäre auch für <InlineMath math="x<1" /> positiv und würde sonst Scheinlösungen einschleusen. Mit <InlineMath math="k=0" /> entsteht eine quadratische Gleichung:
+Für den **Parameterwert <InlineMath math="k=0" />** betrachten wir die Logarithmusgleichung
+
+<BlockMath math="\ln(4x)=2\ln(x-1),\quad x\in\mathbb{R}." />
+
+## Gesucht
+
+Gesucht ist der exakte Wert der einzigen reellen Lösung <InlineMath math="x" />.
+
+## Lösung
+
+Bevor du ein Logarithmusgesetz anwendest, sicherst du den Definitionsbereich, genau wie ein Türsteher die Gästeliste prüft, bevor jemand hineindarf. **Für <InlineMath math="\ln(x-1)" /> muss <InlineMath math="x>1" /> gelten**, und für <InlineMath math="\ln(4x)" /> braucht es <InlineMath math="4x>0" />.
+
+> Das Potenzgesetz darf einen Logarithmus erst zusammenziehen, nachdem der Definitionsbereich gesichert ist, denn Quadrieren versteckt negative Argumente.
+
+Unter <InlineMath math="x>1" /> darf der Faktor vor dem Logarithmus in die Potenz wandern:
 
 <BlockMath math="\begin{aligned}
-4x=(x-1)^2&\iff x^2-6x+1=0\\
-x_{1,2}&=3\pm\sqrt{9-1}=3\pm2\sqrt2
+2\ln(x-1) &= \ln\!\left((x-1)^2\right) \\
+4x=(x-1)^2 &\iff x^2-6x+1=0 \\
+x_{1,2} &= 3\pm\sqrt{9-1}=3\pm 2\sqrt{2}
 \end{aligned}" />
 
-Prüfe beide Kandidaten gegen <InlineMath math="x>1" />. Weil <InlineMath math="2\sqrt2=\sqrt8>2" /> gilt, ist <InlineMath math="x_1=3-2\sqrt2\approx0{,}17<1" />. Obwohl <InlineMath math="4x_1>0" /> stimmt, scheitert <InlineMath math="x_1" /> an <InlineMath math="\ln(x-1)" />. **Damit bleibt nur <InlineMath math="x=3+2\sqrt2\approx5{,}83" />**.
+Prüfe jetzt beide Kandidaten gegen <InlineMath math="x>1" />. Da <InlineMath math="2\sqrt{2}" /> größer als <InlineMath math="2" /> ist, liegt <InlineMath math="x_1\approx 0{,}17" /> unterhalb von <InlineMath math="1" /> und scheitert an <InlineMath math="\ln(x-1)" />.
 
-# Teil b: Alle <InlineMath math="k" /> mit genau einer Lösung
+## Antwort
 
-Stelle <InlineMath math="k" /> auf die andere Seite, dann vergleicht die Gleichung für <InlineMath math="x>1" /> einfach die Parabel <InlineMath math="y=x^2-6x+1" /> mit der waagrechten Linie <InlineMath math="y=k" />. Weil <InlineMath math="4x+k=(x-1)^2>0" /> für jedes <InlineMath math="x>1" /> automatisch erfüllt ist, **entscheidet allein die Bedingung <InlineMath math="x>1" />**, welche Wurzeln überleben.
+Für <InlineMath math="k=0" /> besitzt die Gleichung genau eine reelle Lösung (ungefähr <InlineMath math="5{,}83" />):
 
-<BlockMath math="x^2-6x+(1-k)=0&\iff x_{1,2}=3\pm\sqrt{8+k}" />
+<BlockMath math="x=3+2\sqrt{2}" />
 
-Eine typische Falle ist es, nur die Diskriminante null zu setzen. Das liefert zwar den ersten Fall **<InlineMath math="k=-8" />** mit der doppelten Wurzel <InlineMath math="x=3>1" />, übersieht aber einen ganzen zweiten Bereich: Sobald <InlineMath math="k>-8" /> ist, liegt die größere Wurzel <InlineMath math="x_2=3+\sqrt{8+k}>3>1" /> immer im Definitionsbereich, während die kleinere Wurzel <InlineMath math="x_1=3-\sqrt{8+k}" /> an der Mauer <InlineMath math="x=1" /> hinausfallen kann:
+# Teil b
 
-<BlockMath math="3-\sqrt{8+k}\le1\iff \sqrt{8+k}\ge2\iff 8+k\ge4\iff k\ge-4" />
+## Gegeben
 
-Beachte besonders die Grenze <InlineMath math="k=-4" />: Dort sind die Wurzeln <InlineMath math="x_1=1" /> und <InlineMath math="x_2=5" />, und <InlineMath math="x_1=1" /> ist wegen <InlineMath math="\ln(0)" /> nicht erlaubt. Das Bild zeigt beide Bereiche auf einen Blick.
+Für einen **reellen Parameter <InlineMath math="k\in\mathbb{R}" />** liegt die Logarithmusgleichung
+
+<BlockMath math="\ln(4x+k)=2\ln(x-1),\quad x\in\mathbb{R}" />
+
+vor.
+
+## Gesucht
+
+Gesucht sind alle reellen Werte von <InlineMath math="k" />, für die die Gleichung genau eine reelle Lösung besitzt, jeweils mit Begründung.
+
+## Lösung
+
+Stelle <InlineMath math="k" /> allein auf eine Seite. Auf dem Bereich <InlineMath math="x>1" /> schneidet die Gleichung die nach oben geöffnete Parabel mit der waagrechten Geraden <InlineMath math="y=k" />:
+
+<BlockMath math="y=x^2-6x+1,\qquad 4x+k=(x-1)^2>0" />
+
+Weil der Ausdruck <InlineMath math="4x+k" /> für jedes <InlineMath math="x>1" /> automatisch positiv bleibt, **entscheidet allein die Bedingung <InlineMath math="x>1" />**, welche algebraischen Wurzeln überleben:
+
+<BlockMath math="x^2-6x+(1-k)=0 \iff x_{1,2}=3\pm\sqrt{8+k}" />
+
+Eine typische Falle ist es, nur die Diskriminante null zu setzen. Das liefert zwar den ersten Fall **<InlineMath math="k=-8" />** mit der doppelten Wurzel <InlineMath math="x=3" />, übersieht aber einen ganzen zweiten Bereich.
+
+Sobald <InlineMath math="k>-8" /> ist, bleibt die größere Wurzel <InlineMath math="x_2>3" /> immer im Definitionsbereich. Die kleinere Wurzel <InlineMath math="x_1" /> fällt dagegen aus dem Definitionsbereich, sobald sie an oder links von <InlineMath math="1" /> landet:
+
+<BlockMath math="3-\sqrt{8+k}\le 1 \iff \sqrt{8+k}\ge 2 \iff 8+k\ge 4 \iff k\ge -4" />
+
+Beachte besonders die Grenze <InlineMath math="k=-4" />. Dort sind die algebraischen Wurzeln <InlineMath math="x_1=1" /> und <InlineMath math="x_2=5" />, und <InlineMath math="x_1=1" /> fällt wegen <InlineMath math="\ln(0)" /> weg.
 
 <MathVisual
   title={<>Welche Treffer der Kurve wirklich erlaubt sind</>}
   description={<>Die Parabel <InlineMath math="y=x^2-6x+1" /> zählt nur rechts von <InlineMath math="x=1" />. Die Linie <InlineMath math="y=-8" /> berührt im Scheitel <InlineMath math="(3\mid-8)" />, ab <InlineMath math="y=-4" /> rutscht der linke Schnittpunkt über die Grenze <InlineMath math="x=1" /> hinaus, sodass wieder nur ein Treffer bleibt.</>}
-  footer={<>Links von <InlineMath math="x=1" /> ist <InlineMath math="\ln(x-1)" /> undefiniert, deshalb zählt ab <InlineMath math="k=-4" /> nur der rechte Ast.</>}
   labels={{
     wall: <><InlineMath math="x=1" /></>,
     v: <><InlineMath math="(3\mid-8)" /></>,
@@ -58,27 +98,42 @@ Beachte besonders die Grenze <InlineMath math="k=-4" />: Dort sind die Wurzeln <
   }}
 />
 
-Zwischen <InlineMath math="-8" /> und <InlineMath math="-4" /> trifft die Linie <InlineMath math="y=k" /> den gültigen Ast zweimal, ab <InlineMath math="k=-4" /> aufwärts nur noch einmal. **Die Gleichung hat genau für <InlineMath math="k=-8" /> oder <InlineMath math="k\ge-4" /> genau eine reelle Lösung**.
+Zwischen <InlineMath math="-8" /> und <InlineMath math="-4" /> trifft die Gerade <InlineMath math="y=k" /> den gültigen Ast zweimal. Ab <InlineMath math="k=-4" /> aufwärts bleibt wegen der Grenze <InlineMath math="x=1" /> wieder genau ein Schnittpunkt übrig.
 
-# Teil c: Zwei Lösungen mit <InlineMath math="x_2=x_1^2" />
+## Antwort
 
-Nach dem Satz von Vieta ist die Summe der beiden Wurzeln von <InlineMath math="x^2-6x+(1-k)=0" /> unabhängig von <InlineMath math="k" /> immer <InlineMath math="x_1+x_2=6" />. **Setze <InlineMath math="x_2=x_1^2" /> ein**, und du bekommst die möglichen Paare direkt, noch bevor du <InlineMath math="k" /> kennst:
+Die Gleichung hat genau eine reelle Lösung genau dann, wenn **<InlineMath math="k=-8" /> oder <InlineMath math="k\ge -4" />** gilt.
+
+# Teil c
+
+## Gegeben
+
+Gesucht ist ein Parameter <InlineMath math="k\in\mathbb{R}" />, sodass die Gleichung aus Teil b **zwei verschiedene reelle Lösungen <InlineMath math="x_1<x_2" />** im Definitionsbereich <InlineMath math="x>1" /> mit der Zusatzbedingung <InlineMath math="x_2=x_1^2" /> besitzt.
+
+## Gesucht
+
+Gesucht ist der exakte Wert von <InlineMath math="k" />.
+
+## Lösung
+
+Nach dem Satz von Vieta ist die Summe der beiden Wurzeln unserer quadratischen Gleichung unabhängig von <InlineMath math="k" /> immer gleich <InlineMath math="6" />. **Setze <InlineMath math="x_2=x_1^2" /> ein**, dann findest du alle möglichen Wurzelpaare noch vor dem Wert von <InlineMath math="k" />:
 
 <BlockMath math="\begin{aligned}
-x_1+x_1^2=6\iff x_1^2+x_1-6=(x_1+3)(x_1-2)=0\\
-(x_1,x_2)=(-3,9)\ \text{oder}\ (x_1,x_2)=(2,4)
+x_1+x_1^2=6 &\iff x_1^2+x_1-6=(x_1+3)(x_1-2)=0 \\
+(x_1,x_2) &= (-3,9)\ \text{oder}\ (x_1,x_2)=(2,4)
 \end{aligned}" />
 
-Jetzt greift wieder die Grenze <InlineMath math="x>1" />. Das Paar <InlineMath math="(-3,9)" /> gehört zu <InlineMath math="1-k=-27" />, also <InlineMath math="k=28" />, erfüllt sogar <InlineMath math="4\cdot(-3)+28=16>0" />, scheitert aber an <InlineMath math="x_1=-3<1" />. Nur <InlineMath math="x_1=2" /> und <InlineMath math="x_2=4" /> liegen beide rechts von <InlineMath math="1" />:
+Jetzt greift wieder die Grenze <InlineMath math="x>1" />. Das Paar <InlineMath math="(-3,9)" /> liefert zwar <InlineMath math="k=28" />, scheitert aber sofort daran, dass <InlineMath math="x_1=-3" /> kleiner als <InlineMath math="1" /> ist.
 
-<BlockMath math="1-k=x_1\cdot x_2=2\cdot4=8\implies k=-7" />
+Nur <InlineMath math="x_1=2" /> und <InlineMath math="x_2=4" /> liegen beide rechts von <InlineMath math="1" />. Über das Wurzelprodukt nach Vieta folgt der Parameter:
+
+<BlockMath math="1-k=x_1\cdot x_2=2\cdot 4=8 \implies k=-7" />
 
 Das Bild zeigt, wie die Linie <InlineMath math="k=-7" /> den gültigen Ast genau in diesen beiden Punkten schneidet.
 
 <MathVisual
   title={<>Das einzige erlaubte Paar mit <InlineMath math="x_2=x_1^2" /></>}
   description={<>Auf der Höhe <InlineMath math="k=-7" /> trifft die Linie den erlaubten Ast genau bei <InlineMath math="x_1=2" /> und <InlineMath math="x_2=4" />. Beide liegen rechts von <InlineMath math="x=1" />, während das zweite rechnerische Paar <InlineMath math="-3" /> und <InlineMath math="9" /> an der Grenze <InlineMath math="x=1" /> scheitert.</>}
-  footer={<>Nur <InlineMath math="k=-7" /> hält beide Lösungen <InlineMath math="2" /> und <InlineMath math="4" /> im erlaubten Bereich <InlineMath math="x>1" />.</>}
   labels={{
     p1: <><InlineMath math="x_1=2" /></>,
     p2: <><InlineMath math="x_2=4" /></>,
@@ -107,4 +162,10 @@ Das Bild zeigt, wie die Linie <InlineMath math="k=-7" /> den gültigen Ast genau
   }}
 />
 
-Die Probe stimmt: <InlineMath math="-8<-7<-4" />, <InlineMath math="\ln(8-7)=0=2\ln(1)" /> und <InlineMath math="\ln(16-7)=\ln(9)=2\ln(3)" />. **Gesucht ist <InlineMath math="k=-7" />**.
+Die Probe bestätigt beide Treffer zwischen <InlineMath math="-8" /> und <InlineMath math="-4" />:
+
+<BlockMath math="\ln(8-7)=0=2\ln(1),\qquad \ln(16-7)=\ln(9)=2\ln(3)" />
+
+## Antwort
+
+Der gesuchte Parameterwert ist **<InlineMath math="k=-7" />**, mit dem einzigen erlaubten Lösungspaar <InlineMath math="x_1=2" /> und <InlineMath math="x_2=4" />.

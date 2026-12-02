@@ -1,32 +1,70 @@
-# Bagian a: Satu-satunya penyelesaian untuk <InlineMath math="k=0" />
+# Bagian a
 
-Sebelum memakai sifat logaritma, kunci dulu daerah asalnya, seperti memeriksa daftar tamu sebelum pintu dibuka. **Untuk <InlineMath math="\ln(x-1)" /> harus berlaku <InlineMath math="x>1" />**, dan untuk <InlineMath math="\ln(4x+k)" /> harus berlaku <InlineMath math="4x+k>0" />.
+## Diketahui
 
-Baru pada <InlineMath math="x>1" /> kamu boleh menulis <InlineMath math="2\ln(x-1)=\ln\!\left((x-1)^2\right)" />, sebab <InlineMath math="(x-1)^2" /> juga positif saat <InlineMath math="x<1" /> dan bisa menyelundupkan akar palsu. Dengan <InlineMath math="k=0" /> muncul persamaan kuadrat:
+Dengan **nilai parameter <InlineMath math="k=0" />**, kita menelaah persamaan logaritma
+
+<BlockMath math="\ln(4x)=2\ln(x-1),\quad x\in\mathbb{R}." />
+
+## Ditanyakan
+
+Tentukan nilai eksak dari satu-satunya penyelesaian real <InlineMath math="x" />.
+
+## Penyelesaian
+
+Sebelum memakai sifat logaritma, kunci dulu daerah asalnya (_Definitionsbereich_), seperti memeriksa daftar tamu sebelum pintu dibuka. **Untuk <InlineMath math="\ln(x-1)" /> harus berlaku <InlineMath math="x>1" />**, dan untuk <InlineMath math="\ln(4x)" /> harus berlaku <InlineMath math="4x>0" />.
+
+> Sifat pangkat logaritma hanya boleh dipakai sesudah daerah asal dikunci, sebab pengkuadratan menutupi argumen negatif dan menyelundupkan akar palsu.
+
+Baru pada <InlineMath math="x>1" /> faktor <InlineMath math="2" /> boleh masuk ke pangkat sehingga kedua argumen positif dapat disamakan:
 
 <BlockMath math="\begin{aligned}
-4x=(x-1)^2&\iff x^2-6x+1=0\\
-x_{1,2}&=3\pm\sqrt{9-1}=3\pm2\sqrt2
+2\ln(x-1) &= \ln\!\left((x-1)^2\right) \\
+4x=(x-1)^2 &\iff x^2-6x+1=0 \\
+x_{1,2} &= 3\pm\sqrt{9-1}=3\pm 2\sqrt{2}
 \end{aligned}" />
 
-Uji kedua akar terhadap <InlineMath math="x>1" />. Karena <InlineMath math="2\sqrt2=\sqrt8>2" />, nilai <InlineMath math="x_1=3-2\sqrt2\approx0{,}17<1" />. Meski <InlineMath math="4x_1>0" /> benar, <InlineMath math="x_1" /> gugur pada <InlineMath math="\ln(x-1)" />. **Jadi hanya <InlineMath math="x=3+2\sqrt2\approx5{,}83" /> yang sah**.
+Uji kedua calon akar terhadap syarat <InlineMath math="x>1" />. Karena <InlineMath math="2\sqrt{2}" /> lebih besar daripada <InlineMath math="2" />, nilai <InlineMath math="x_1\approx 0{,}17" /> berada di bawah <InlineMath math="1" /> sehingga gugur pada <InlineMath math="\ln(x-1)" />.
 
-# Bagian b: Semua <InlineMath math="k" /> dengan tepat satu penyelesaian
+## Jawaban
 
-Pindahkan <InlineMath math="k" /> ke satu ruas, maka untuk <InlineMath math="x>1" /> persamaan ini cukup memotongkan parabola <InlineMath math="y=x^2-6x+1" /> dengan garis mendatar <InlineMath math="y=k" />. Karena <InlineMath math="4x+k=(x-1)^2>0" /> otomatis terpenuhi bagi setiap <InlineMath math="x>1" />, **hanya syarat <InlineMath math="x>1" /> yang menentukan** akar mana yang bertahan.
+Untuk <InlineMath math="k=0" />, satu-satunya penyelesaian real (sekitar <InlineMath math="5{,}83" />) adalah:
 
-<BlockMath math="x^2-6x+(1-k)=0&\iff x_{1,2}=3\pm\sqrt{8+k}" />
+<BlockMath math="x=3+2\sqrt{2}" />
 
-Jebakan klasiknya adalah membuat diskriminan sama dengan nol saja. Itu memang memberi kasus pertama **<InlineMath math="k=-8" />** dengan akar ganda <InlineMath math="x=3>1" />, tetapi melewatkan seluruh wilayah kedua: begitu <InlineMath math="k>-8" />, akar yang lebih besar <InlineMath math="x_2=3+\sqrt{8+k}>3>1" /> selalu sah, sementara akar yang lebih kecil <InlineMath math="x_1=3-\sqrt{8+k}" /> bisa jatuh ke luar batas <InlineMath math="x=1" />:
+# Bagian b
 
-<BlockMath math="3-\sqrt{8+k}\le1\iff \sqrt{8+k}\ge2\iff 8+k\ge4\iff k\ge-4" />
+## Diketahui
 
-Perhatikan batas <InlineMath math="k=-4" />: akar aljabarnya <InlineMath math="x_1=1" /> dan <InlineMath math="x_2=5" />, dan <InlineMath math="x_1=1" /> dilarang karena <InlineMath math="\ln(0)" /> tak terdefinisi. Gambar di bawah memperlihatkan kedua wilayah itu sekaligus.
+Untuk suatu **parameter real <InlineMath math="k\in\mathbb{R}" />**, diberikan persamaan logaritma
+
+<BlockMath math="\ln(4x+k)=2\ln(x-1),\quad x\in\mathbb{R}." />
+
+## Ditanyakan
+
+Tentukan semua nilai real <InlineMath math="k" /> agar persamaan memiliki tepat satu penyelesaian real beserta alasannya.
+
+## Penyelesaian
+
+Pindahkan <InlineMath math="k" /> ke satu ruas. Pada wilayah sah <InlineMath math="x>1" />, persamaan ini memotongkan parabola terbuka ke atas dengan garis mendatar <InlineMath math="y=k" />:
+
+<BlockMath math="y=x^2-6x+1,\qquad 4x+k=(x-1)^2>0" />
+
+Karena bentuk <InlineMath math="4x+k" /> otomatis positif bagi setiap <InlineMath math="x>1" />, **hanya ketaksamaan <InlineMath math="x>1" /> yang menentukan** akar aljabar mana yang bertahan:
+
+<BlockMath math="x^2-6x+(1-k)=0 \iff x_{1,2}=3\pm\sqrt{8+k}" />
+
+Jebakan klasiknya adalah membuat diskriminan sama dengan nol saja. Cara itu menangkap titik singgung puncak **<InlineMath math="k=-8" />** dengan akar ganda <InlineMath math="x=3" />, tetapi melewatkan seluruh wilayah kedua.
+
+Begitu <InlineMath math="k>-8" />, akar yang lebih besar <InlineMath math="x_2>3" /> selalu sah. Sementara itu, akar yang lebih kecil <InlineMath math="x_1" /> gugur keluar daerah asal tepat ketika ia menyentuh atau melewati batas <InlineMath math="1" />:
+
+<BlockMath math="3-\sqrt{8+k}\le 1 \iff \sqrt{8+k}\ge 2 \iff 8+k\ge 4 \iff k\ge -4" />
+
+Perhatikan batas <InlineMath math="k=-4" /> dengan cermat. Akar aljabarnya adalah <InlineMath math="x_1=1" /> dan <InlineMath math="x_2=5" />, dan <InlineMath math="x_1=1" /> ditolak karena <InlineMath math="\ln(0)" /> tidak terdefinisi.
 
 <MathVisual
   title={<>Titik potong kurva mana yang benar-benar sah</>}
   description={<>Parabola <InlineMath math="y=x^2-6x+1" /> hanya berlaku di kanan <InlineMath math="x=1" />. Garis <InlineMath math="y=-8" /> menyinggung puncak <InlineMath math="(3\mid-8)" />, dan mulai <InlineMath math="y=-4" /> titik potong kiri keluar melewati batas <InlineMath math="x=1" /> sehingga tinggal satu titik sah.</>}
-  footer={<>Di kiri <InlineMath math="x=1" /> nilai <InlineMath math="\ln(x-1)" /> tak terdefinisi, jadi mulai <InlineMath math="k=-4" /> tersisa cabang kanan.</>}
   labels={{
     wall: <><InlineMath math="x=1" /></>,
     v: <><InlineMath math="(3\mid-8)" /></>,
@@ -58,27 +96,42 @@ Perhatikan batas <InlineMath math="k=-4" />: akar aljabarnya <InlineMath math="x
   }}
 />
 
-Di antara <InlineMath math="-8" /> dan <InlineMath math="-4" /> garis <InlineMath math="y=k" /> memotong cabang sah dua kali, lalu mulai <InlineMath math="k=-4" /> ke atas hanya sekali. **Persamaan punya tepat satu penyelesaian real persis ketika <InlineMath math="k=-8" /> atau <InlineMath math="k\ge-4" />**.
+Di antara <InlineMath math="-8" /> dan <InlineMath math="-4" />, garis mendatar <InlineMath math="y=k" /> memotong cabang sah dua kali. Mulai <InlineMath math="k=-4" /> ke atas, dinding batas <InlineMath math="x=1" /> menggugurkan cabang kiri sehingga tinggal satu titik potong sah.
 
-# Bagian c: Dua penyelesaian dengan <InlineMath math="x_2=x_1^2" />
+## Jawaban
 
-Menurut rumus Vieta, jumlah kedua akar <InlineMath math="x^2-6x+(1-k)=0" /> selalu <InlineMath math="x_1+x_2=6" />, berapa pun <InlineMath math="k" />. **Masukkan <InlineMath math="x_2=x_1^2" />** agar kamu langsung mendapat semua pasangan calon sebelum menghitung <InlineMath math="k" />:
+Persamaan memiliki tepat satu penyelesaian real persis ketika **<InlineMath math="k=-8" /> atau <InlineMath math="k\ge -4" />**.
+
+# Bagian c
+
+## Diketahui
+
+Diperlukan parameter real <InlineMath math="k\in\mathbb{R}" /> agar persamaan pada bagian b memiliki **dua penyelesaian real berbeda <InlineMath math="x_1<x_2" />** di dalam <InlineMath math="x>1" /> yang memenuhi <InlineMath math="x_2=x_1^2" />.
+
+## Ditanyakan
+
+Tentukan nilai eksak parameter <InlineMath math="k" />.
+
+## Penyelesaian
+
+Menurut rumus Vieta, jumlah kedua akar persamaan kuadrat kita selalu sama dengan <InlineMath math="6" />, berapa pun nilai <InlineMath math="k" />. **Masukkan <InlineMath math="x_2=x_1^2" />** agar kamu langsung memperoleh semua pasangan calon sebelum menyentuh <InlineMath math="k" />:
 
 <BlockMath math="\begin{aligned}
-x_1+x_1^2=6\iff x_1^2+x_1-6=(x_1+3)(x_1-2)=0\\
-(x_1,x_2)=(-3,9)\ \text{atau}\ (x_1,x_2)=(2,4)
+x_1+x_1^2=6 &\iff x_1^2+x_1-6=(x_1+3)(x_1-2)=0 \\
+(x_1,x_2) &= (-3,9)\ \text{atau}\ (x_1,x_2)=(2,4)
 \end{aligned}" />
 
-Di sini batas <InlineMath math="x>1" /> bekerja lagi. Pasangan <InlineMath math="(-3,9)" /> memberi <InlineMath math="1-k=-27" /> atau <InlineMath math="k=28" /> dan bahkan memenuhi <InlineMath math="4\cdot(-3)+28=16>0" />, tetapi gagal karena <InlineMath math="x_1=-3<1" />. Hanya <InlineMath math="x_1=2" /> dan <InlineMath math="x_2=4" /> yang keduanya berada di kanan <InlineMath math="1" />:
+Sekarang batas daerah asal <InlineMath math="x>1" /> menyaring pasangan palsunya. Meski <InlineMath math="(-3,9)" /> memberi <InlineMath math="k=28" />, pasangan ini langsung gugur karena <InlineMath math="x_1=-3" /> berada di bawah <InlineMath math="1" />.
 
-<BlockMath math="1-k=x_1\cdot x_2=2\cdot4=8\implies k=-7" />
+Hanya <InlineMath math="x_1=2" /> dan <InlineMath math="x_2=4" /> yang keduanya berada di kanan <InlineMath math="1" />. Pakai hasil kali akar Vieta untuk memperoleh <InlineMath math="k" />:
+
+<BlockMath math="1-k=x_1\cdot x_2=2\cdot 4=8 \implies k=-7" />
 
 Grafiknya memperlihatkan bagaimana garis <InlineMath math="k=-7" /> memotong cabang sah tepat di kedua titik itu.
 
 <MathVisual
   title={<>Satu-satunya pasangan sah dengan <InlineMath math="x_2=x_1^2" /></>}
   description={<>Pada tinggi <InlineMath math="k=-7" /> garisnya memotong cabang sah di <InlineMath math="x_1=2" /> dan <InlineMath math="x_2=4" />. Keduanya berada di kanan <InlineMath math="x=1" />, sedangkan pasangan aljabar kedua <InlineMath math="-3" /> dan <InlineMath math="9" /> gugur di batas <InlineMath math="x=1" />.</>}
-  footer={<>Hanya <InlineMath math="k=-7" /> yang menjaga kedua akar <InlineMath math="2" /> dan <InlineMath math="4" /> tetap berada di <InlineMath math="x>1" />.</>}
   labels={{
     p1: <><InlineMath math="x_1=2" /></>,
     p2: <><InlineMath math="x_2=4" /></>,
@@ -107,4 +160,10 @@ Grafiknya memperlihatkan bagaimana garis <InlineMath math="k=-7" /> memotong cab
   }}
 />
 
-Cek cepat membenarkan keduanya: <InlineMath math="-8<-7<-4" />, <InlineMath math="\ln(8-7)=0=2\ln(1)" /> dan <InlineMath math="\ln(16-7)=\ln(9)=2\ln(3)" />. **Nilai yang dicari adalah <InlineMath math="k=-7" />**.
+Substitusi balik membenarkan kedua akar pada rentang antara <InlineMath math="-8" /> dan <InlineMath math="-4" />:
+
+<BlockMath math="\ln(8-7)=0=2\ln(1),\qquad \ln(16-7)=\ln(9)=2\ln(3)" />
+
+## Jawaban
+
+Nilai parameter yang dicari adalah **<InlineMath math="k=-7" />**, dengan satu-satunya pasangan akar sah <InlineMath math="x_1=2" /> dan <InlineMath math="x_2=4" />.
