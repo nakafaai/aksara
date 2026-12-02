@@ -93,6 +93,36 @@ describe("findFinalAnswerQualityFindings", () => {
       "vague-final-answer block 3",
       "answer-missing-highlight block 3",
     ]);
+
+    const pointerCases: readonly (readonly [LessonVoiceLocale, string])[] = [
+      [
+        "id",
+        "# Jawaban\n\n**Ringkasan penilaian untuk setiap pernyataan tercantum pada tabel berikut**.",
+      ],
+      [
+        "id",
+        '# Jawaban\n\nJadi, **jawaban yang benar** dinyatakan oleh bentuk berikut.\n\n<BlockMath math="x^2+y^2=9" />',
+      ],
+      [
+        "en",
+        "# Answer\n\n**The table below summarizes the verdict for each statement**.",
+      ],
+      [
+        "de",
+        "# Antwort\n\n**Die folgende Tabelle fasst die Bewertung jeder Aussage zusammen**.",
+      ],
+      [
+        "ms",
+        "# Jawapan\n\n**Ringkasan penilaian bagi setiap pernyataan tercatat dalam jadual berikut**.",
+      ],
+    ];
+    for (const [locale, source] of pointerCases) {
+      assert.deepStrictEqual(
+        finalFindings(source, locale),
+        ["pointer-only-final-answer block 1"],
+        locale
+      );
+    }
   });
 
   it("handles synthetic trees, inline JSX display math, and heading resets cleanly", () => {

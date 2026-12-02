@@ -20,6 +20,20 @@ const VAGUE_FINAL_ANSWER_PATTERNS: Readonly<Record<LessonVoiceLocale, RegExp>> =
     ms: /\b(?:hasil\s+akhir\s+yang\s+sesuai\s+dengan\s+soalan|jawapan\s+akhir\s+seperti\s+di\s+atas|menggabungkan\s+semua\s+langkah\s+di\s+atas)\b/iu,
   };
 
+/**
+ * Copy-paste pointer sentences inside `# Jawaban` / `# Answer` / `# Antwort` /
+ * `# Jawapan` that merely gesture at a table or expression below instead of
+ * stating the concrete answer in personalized words for that item.
+ */
+const POINTER_FINAL_ANSWER_PATTERNS: Readonly<
+  Record<LessonVoiceLocale, RegExp>
+> = {
+  de: /\b(?:Die\s+folgende\s+Tabelle\s+fasst\s+die\s+Bewertung\s+jeder\s+Aussage\s+zusammen|Daher\s+lautet\s+die\s+richtige\s+Antwort\s+wie\s+folgt)\b/iu,
+  en: /\b(?:The\s+table\s+below\s+summarizes\s+the\s+verdict\s+for\s+each\s+statement|Therefore,\s+the\s+correct\s+answer\s+is\s+given\s+below)\b/iu,
+  id: /\b(?:Ringkasan\s+penilaian\s+untuk\s+setiap\s+pernyataan\s+tercantum\s+pada\s+tabel\s+berikut|jawaban\s+yang\s+benar\s+dinyatakan\s+oleh\s+bentuk\s+berikut)\b/iu,
+  ms: /\b(?:Ringkasan\s+penilaian\s+bagi\s+setiap\s+pernyataan\s+tercatat\s+dalam\s+jadual\s+berikut|jawapan\s+yang\s+betul\s+dinyatakan\s+oleh\s+bentuk\s+berikut)\b/iu,
+};
+
 /** Checks whether one node subtree contains bold emphasis or display math. */
 function nodeHasHighlight(node: MdxNode): boolean {
   let highlighted = false;
@@ -91,6 +105,7 @@ export function findFinalAnswerQualityFindings(
 ): HeadingFinding[] {
   const sections = collectFinalAnswerSections(locale, tree, isParts);
   const vaguePattern = VAGUE_FINAL_ANSWER_PATTERNS[locale];
+  const pointerPattern = POINTER_FINAL_ANSWER_PATTERNS[locale];
   const findings: HeadingFinding[] = [];
 
   for (const { body, line } of sections) {
@@ -102,6 +117,15 @@ export function findFinalAnswerQualityFindings(
         line,
         message: `Final answer section uses vague boilerplate '${vagueMatch[0]}'. State the exact concrete answer (value, equation, option, or truth values) and highlight it.`,
         rule: "vague-final-answer",
+      });
+    }
+    const pointerMatch = pointerPattern.exec(prose);
+    if (pointerMatch !== null) {
+      findings.push({
+        blocking: true,
+        line,
+        message: `Final answer section uses template pointer '${pointerMatch[0]}'. Name the exact quantity, statement verdicts, or equation directly in personalized words.`,
+        rule: "pointer-only-final-answer",
       });
     }
     if (!hasFinalAnswerHighlight(body)) {

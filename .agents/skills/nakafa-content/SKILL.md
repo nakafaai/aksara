@@ -84,14 +84,19 @@ Read only what the task needs. Each reference owns one concern.
 
 ## Content invariants
 
-- **Priority #1 is pedagogical depth and genuine student understanding.** Never
-  write shallow summaries or shortcut explanations. Speak like a warm,
-  knowledgeable teacher guiding one learner one-on-one in `id`, `en`, `ms`, and
-  `de`. Apply the Feynman clarity test even to advanced topics: build a vivid,
-  concrete everyday picture first so even a five-year-old grasps the core idea,
-  then bridge step by step into full rigorous symbols, formulas, applicability
-  conditions, result verification, and distractor analysis without ever dumbing
-  down the academic depth.
+- **Priority #1 is pedagogical depth, personalized teaching, and genuine student
+  understanding.** Never write shallow summaries, shortcut explanations, or
+  reusable copy-paste templates across lessons, questions, or worked answers.
+  Speak like a warm, knowledgeable teacher guiding one learner one-on-one in
+  `id`, `en`, `ms`, and `de`, writing every transition, intuition, distractor
+  check, blockquote, and final answer specifically for that exact topic or
+  problem (never copy-paste stock distractor intros, pointer-only `# Jawaban`
+  lines, or blockquotes that echo the adjacent paragraph). Apply the Feynman
+  clarity test even to advanced topics: build a vivid, concrete everyday picture
+  first so even a five-year-old grasps the core idea, then bridge step by step
+  into full rigorous symbols, formulas, applicability conditions, result
+  verification, and distractor analysis without ever dumbing down the academic
+  depth.
 - **People-First SEO and AEO (Google Search Central).** Answer the core question
   within the first 100 words, cover the learner's natural follow-up questions
   (Query Fan-Out), keep full parity between mobile and desktop content, and
