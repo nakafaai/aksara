@@ -9,7 +9,9 @@ export const metadata = {
 
 ## A Graph Shows Connections between Objects
 
-A **graph** is made of **vertices** that stand for objects and **edges** that stand for connections between them. Vertices might be towns and edges roads, or vertices might be students and edges friendships. The **degree** of a vertex is the number of edges that meet at it. The sum of the degrees of all vertices is always twice the number of edges, because every edge has two ends. In the models here, you read a weighted graph, compare a tree with a complete graph and find the shortest path.
+A **graph** is made of **vertices** that stand for objects and **edges** that stand for connections between them. Vertices might be towns and edges roads, or vertices might be students and edges friendships.
+
+The **degree** of a vertex is the number of edges that meet at it, and the sum of all degrees is always twice the number of edges because every edge has two ends. In the models here, you read a weighted graph, compare a tree with a complete graph and find the shortest path.
 
 ## Degrees of Vertices in a Graph
 
@@ -93,6 +95,10 @@ This chart shows the degree of each vertex. Vertex <InlineMath math="B" /> conne
   chartConfig={{ value: { label: "Degree", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Vertex <InlineMath math="B" /> stands out as the central hub with four links, while outer towns <InlineMath math="A" /> and <InlineMath math="C" /> have only two each, and the five bars add up to the even total <InlineMath math="14" />.
+
+> Because every edge contributes one to each of its two endpoints, an odd total degree sum is impossible, and vertices with odd degree must always occur in pairs.
+
 ### Example Sum of Degrees
 
 Check **the link between degrees and edges** for the five-town graph.
@@ -156,28 +162,32 @@ Vertex <InlineMath math="P" /> has an out-degree of <InlineMath math="2" />, to 
 
 ## Subgraphs and Trees
 
-A **subgraph** is a graph whose vertices and edges are all taken from the original graph. A **tree** is a connected graph with no cycles. A tree with <InlineMath math="n" /> vertices always has exactly <InlineMath math="n - 1" /> edges. In contrast, a **complete graph**, where every pair of vertices is joined, has <InlineMath math="\dfrac{n(n - 1)}{2}" /> edges. Change the number of vertices and compare the two.
+A **subgraph** is a graph whose vertices and edges are all taken from the original graph. A **tree** is a connected graph with no cycles, whereas a **complete graph** joins every pair of vertices directly:
+
+<BlockMath math="E_{\text{tree}} = n - 1, \qquad E_{\text{complete}} = \frac{n(n - 1)}{2}" />
+
+Change the number of vertices <InlineMath math="n" /> and compare how quickly the two edge counts grow.
 
 <MathVisual
   title={<>Edges of a Tree and a Complete Graph</>}
   description={
     <>
-      Number of edges in units of <InlineMath math="5" /> against the number of
-      vertices <InlineMath math="n" />: <InlineMath math="n - 1" /> for a tree
-      and <InlineMath math="\dfrac{n(n - 1)}{2}" /> for a complete graph.
+      Number of edges against the number of vertices <InlineMath math="n" />:{" "}
+      <InlineMath math="n - 1" /> for a tree and{" "}
+      <InlineMath math="n(n - 1)/2" /> for a complete graph.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 9.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 48 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "n", min: 2, max: 10, value: 5, step: 1, label: "n" },
     ],
     objects: [
-      { id: "tree", kind: "function", appearance: "primary", formula: "(x - 1)/5", domain: { min: 1, max: 10 } },
-      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/10", domain: { min: 1, max: 10 } },
-      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/10", appearance: "warning" },
+      { id: "tree", kind: "function", appearance: "primary", formula: "x - 1", domain: { min: 1, max: 10 } },
+      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/2", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/2", appearance: "warning" },
     ],
     readouts: [
       { key: "tree", formula: "n - 1" },
@@ -220,6 +230,8 @@ For a small graph, **list every path** that doesn't repeat a vertex and compare 
   chartConfig={{ value: { label: "Distance", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+The shortest bar belongs to **A-D-E** at <InlineMath math="9\text{ km}" />, beating both the alternate two-road route **A-B-E** (<InlineMath math="10\text{ km}" />) and all longer multi-stop paths.
+
 ### Example Finding the Shortest Path
 
 Find **the shortest path** from town <InlineMath math="A" /> to town <InlineMath math="E" />.
@@ -230,7 +242,7 @@ Find **the shortest path** from town <InlineMath math="A" /> to town <InlineMath
 <BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
 </MathContainer>
 
-The shortest path is <InlineMath math="A \to D \to E" />, with a distance of <InlineMath math="9\text{ km}" />. This model highlights that path on the graph.
+The shortest route passes through **A, D, and E** with a total distance of <InlineMath math="9\text{ km}" />. This model highlights that path on the graph.
 
 <MathVisual
   title={<>Shortest Path from A to E</>}
@@ -274,7 +286,7 @@ The shortest path is <InlineMath math="A \to D \to E" />, with a distance of <In
   }}
 />
 
-Check: the next nearest path, <InlineMath math="A \to B \to E" />, is <InlineMath math="10\text{ km}" />, so <InlineMath math="9\text{ km}" /> really is the smallest in the chart.
+Check: the next nearest route through **A, B, and E** is <InlineMath math="10\text{ km}" />, so <InlineMath math="9\text{ km}" /> really is the smallest in the chart.
 
 ## Common Mistakes about Networks
 
@@ -315,4 +327,13 @@ Check: there are two vertices with an odd degree, an even number, as expected.
 
 Check with the model: at <InlineMath math="n = 7" />, it shows <InlineMath math="21" /> edges for the complete graph.
 
-**Solution 4**: Without edge <InlineMath math="DE" />, the remaining paths are <InlineMath math="A \to B \to E = 10" />, <InlineMath math="A \to B \to C \to E = 11" />, <InlineMath math="A \to D \to B \to E = 11" /> and <InlineMath math="A \to D \to B \to C \to E = 12" />. **The new shortest path** is <InlineMath math="A \to B \to E" />, at <InlineMath math="10\text{ km}" />.
+**Solution 4**: Without edge <InlineMath math="DE" />, compare the remaining simple routes:
+
+<MathContainer>
+<BlockMath math="A \to B \to E: \; 4 + 6 = 10" />
+<BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
+<BlockMath math="A \to D \to B \to E: \; 2 + 3 + 6 = 11" />
+<BlockMath math="A \to D \to B \to C \to E: \; 2 + 3 + 5 + 2 = 12" />
+</MathContainer>
+
+**The new shortest path** runs through **A, B, and E**, at <InlineMath math="10\text{ km}" />.

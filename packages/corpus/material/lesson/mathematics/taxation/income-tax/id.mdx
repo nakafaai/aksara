@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Matematika Keuangan Perpajakan",
   description:
-    "Kenali jenis pajak, hitung penghasilan kena pajak, pajak penghasilan progresif, dan tarif pajak rata-rata lewat model interaktif, contoh soal, dan latihan.",
+    "Kenali jenis pajak, hitung penghasilan kena pajak, pajak penghasilan progresif, dan tarif pajak rerata lewat model interaktif, contoh soal, dan latihan.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-11-17",
   subject: "Matematika Keuangan: Perpajakan",
@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Pajak Membiayai Layanan Publik
 
-**Pajak** adalah pembayaran wajib kepada pemerintah untuk membiayai layanan publik seperti sekolah, rumah sakit, dan jalan. **Pajak penghasilan** dikenakan pada **penghasilan kena pajak**, yaitu penghasilan tahunan setelah dikurangi pengecualian dan keringanan. Pajak penghasilan bersifat **progresif**: setiap lapisan penghasilan dikenai tarif yang lebih tinggi daripada lapisan sebelumnya. Dalam model di sini, kamu menghitung pajak untuk setiap penghasilan, melihat pembagian pajak menurut lapisan, dan membandingkan tarif pajak rata-rata.
+**Pajak** adalah pembayaran wajib kepada pemerintah untuk membiayai layanan publik seperti sekolah, rumah sakit, dan jalan. **Pajak penghasilan** dikenakan pada **penghasilan kena pajak**, yaitu penghasilan tahunan setelah dikurangi pengecualian dan keringanan.
+
+Pajak penghasilan bersifat **progresif**: setiap lapisan penghasilan dikenai tarif yang lebih tinggi daripada lapisan sebelumnya. Dalam model di sini, kamu menghitung pajak untuk setiap penghasilan, melihat pembagian pajak menurut lapisan, dan membandingkan tarif pajak rata-rata.
 
 ## Jenis Pajak
 
@@ -50,7 +52,11 @@ Keringanan mencakup keringanan pribadi, iuran dana tabungan, dan pengeluaran ter
   chartConfig={{ value: { label: "Jumlah", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Penghasilan kena pajak Bu Aini adalah <InlineMath math="72{.}000 - 9{.}000 - 4{.}000 - 3{.}000 = \text{RM}\,56{.}000" />.
+Penghasilan kena pajak Bu Aini dihitung dengan mengurangkan ketiga keringanan dari penghasilan tahunannya:
+
+<BlockMath math="72{.}000 - 9{.}000 - 4{.}000 - 3{.}000 = 56{.}000" />
+
+Tersisa <InlineMath math="\text{RM}\,56{.}000" /> yang dikenakan pajak penghasilan.
 
 ## Pajak Penghasilan Progresif
 
@@ -67,36 +73,40 @@ Contoh di sini memakai **tabel tarif progresif** berikut untuk latihan. Tarif se
 
 Tarif yang lebih tinggi hanya dikenakan pada bagian penghasilan dalam lapisan itu, bukan pada seluruh penghasilan. Geser penghasilan kena pajak dalam model ini dan baca pajak serta tarif pajak rata-ratanya.
 
+> Masuk ke lapisan pajak lebih tinggi tidak pernah mengurangi penghasilan bersihmu, karena persentase lebih besar itu hanya berlaku pada tambahan ringgit di atas batas lapisan baru itu.
+
 <MathVisual
   title={<>Pajak Penghasilan Menurut Penghasilan Kena Pajak</>}
   description={
     <>
-      Pajak dalam ratusan ringgit terhadap penghasilan kena pajak dalam ribuan
+      Pajak penghasilan dalam ringgit terhadap penghasilan kena pajak dalam
       ringgit, menurut tabel contoh. Kurvanya makin curam di setiap lapisan.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 95 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 100000 }, y: { min: 0, max: 9500 } },
     view: { kind: "fit", padding: 0.04 },
     parameters: [
-      { name: "p", min: 1, max: 100, value: 56, step: 1, label: "p" },
+      { name: "p", min: 1000, max: 100000, value: 56000, step: 1000, label: "p" },
     ],
     objects: [
-      { id: "tax", kind: "function", appearance: "primary", formula: "10(0.01min(max(x - 5, 0), 15) + 0.03min(max(x - 20, 0), 15) + 0.06min(max(x - 35, 0), 15) + 0.11min(max(x - 50, 0), 20) + 0.19max(x - 70, 0))", domain: { min: 0, max: 100 } },
-      { id: "now", kind: "marker", x: "p", y: "10(0.01min(max(p - 5, 0), 15) + 0.03min(max(p - 20, 0), 15) + 0.06min(max(p - 35, 0), 15) + 0.11min(max(p - 50, 0), 20) + 0.19max(p - 70, 0))", appearance: "warning" },
+      { id: "tax", kind: "function", appearance: "primary", formula: "0.01min(max(x - 5000, 0), 15000) + 0.03min(max(x - 20000, 0), 15000) + 0.06min(max(x - 35000, 0), 15000) + 0.11min(max(x - 50000, 0), 20000) + 0.19max(x - 70000, 0)", domain: { min: 0, max: 100000 } },
+      { id: "now", kind: "marker", x: "p", y: "0.01min(max(p - 5000, 0), 15000) + 0.03min(max(p - 20000, 0), 15000) + 0.06min(max(p - 35000, 0), 15000) + 0.11min(max(p - 50000, 0), 20000) + 0.19max(p - 70000, 0)", appearance: "warning" },
     ],
     readouts: [
-      { key: "tax", formula: "1000(0.01min(max(p - 5, 0), 15) + 0.03min(max(p - 20, 0), 15) + 0.06min(max(p - 35, 0), 15) + 0.11min(max(p - 50, 0), 20) + 0.19max(p - 70, 0))" },
-      { key: "average", formula: "100(0.01min(max(p - 5, 0), 15) + 0.03min(max(p - 20, 0), 15) + 0.06min(max(p - 35, 0), 15) + 0.11min(max(p - 50, 0), 20) + 0.19max(p - 70, 0))/p" },
+      { key: "tax", formula: "0.01min(max(p - 5000, 0), 15000) + 0.03min(max(p - 20000, 0), 15000) + 0.06min(max(p - 35000, 0), 15000) + 0.11min(max(p - 50000, 0), 20000) + 0.19max(p - 70000, 0)" },
+      { key: "average", formula: "100(0.01min(max(p - 5000, 0), 15000) + 0.03min(max(p - 20000, 0), 15000) + 0.06min(max(p - 35000, 0), 15000) + 0.11min(max(p - 50000, 0), 20000) + 0.19max(p - 70000, 0))/p" },
     ],
   }}
   labels={{
-    p: <>Penghasilan kena pajak <InlineMath math="p" /> dalam ribuan ringgit</>,
+    p: <>Penghasilan kena pajak <InlineMath math="p" /> dalam ringgit</>,
     tax: <>Pajak dalam ringgit</>,
     average: <>Tarif pajak rata-rata dalam persen</>,
   }}
 />
+
+Amati lekukan di <InlineMath math="\text{RM}\,20{.}000" />, <InlineMath math="\text{RM}\,35{.}000" />, <InlineMath math="\text{RM}\,50{.}000" />, dan <InlineMath math="\text{RM}\,70{.}000" />: kurvanya tetap mulus tanpa lonjakan mendadak, hanya kemiringannya bertambah curam pada setiap batas lapisan.
 
 ### Contoh Menghitung Pajak Penghasilan
 
@@ -111,7 +121,11 @@ Hitung **pajak penghasilan** Bu Aini untuk penghasilan kena pajak <InlineMath ma
 <BlockMath math="\text{Total pajak} = 0 + 150 + 450 + 900 + 660 = 2{.}160" />
 </MathContainer>
 
-Cek bahwa bagian-bagiannya berjumlah <InlineMath math="5{.}000 + 15{.}000 \times 3 + 6{.}000 = 56{.}000" />. Cek dengan model: pada <InlineMath math="p = 56" />, pajaknya terbaca <InlineMath math="2{.}160" />. Grafik ini menunjukkan pajak dari setiap lapisan.
+Pastikan jumlah seluruh bagian cocok dengan penghasilan kena pajaknya:
+
+<BlockMath math="5{.}000 + 15{.}000 \times 3 + 6{.}000 = 56{.}000" />
+
+Cek dengan model: pada <InlineMath math="p = 56{.}000" />, pajaknya terbaca <InlineMath math="2{.}160" />. Grafik ini menunjukkan pajak dari setiap lapisan.
 
 <BarChart
   title={<>Pajak dari Setiap Lapisan untuk <InlineMath math="\text{RM}\,56{.}000" /></>}
@@ -133,6 +147,8 @@ Cek bahwa bagian-bagiannya berjumlah <InlineMath math="5{.}000 + 15{.}000 \times
   chartConfig={{ value: { label: "Pajak", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Meski tarif tertingginya <InlineMath math="11\%" />, lapisan <InlineMath math="6\%" /> menghasilkan batang tertinggi (<InlineMath math="\text{RM}\,900" />) karena memajaki irisan penuh <InlineMath math="\text{RM}\,15{.}000" /> alih-alih hanya <InlineMath math="\text{RM}\,6{.}000" />.
+
 ### Tarif Pajak Rata-Rata
 
 **Tarif pajak rata-rata** adalah total pajak dibagi penghasilan kena pajak. Untuk Bu Aini:
@@ -146,29 +162,31 @@ Tarif rata-rata ini jauh lebih rendah dari tarif lapisan tertingginya, <InlineMa
   description={
     <>
       Tarif pajak rata-rata dalam persen terhadap penghasilan kena pajak dalam
-      puluhan ribu ringgit, menurut tabel contoh.
+      ringgit, menurut tabel contoh.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 10 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 100000 }, y: { min: 0, max: 10 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "q", min: 0.5, max: 10, value: 5.6, step: 0.1, label: "q" },
+      { name: "q", min: 5000, max: 100000, value: 56000, step: 1000, label: "q" },
     ],
     objects: [
-      { id: "average", kind: "function", appearance: "primary", formula: "100(0.01min(max(10x - 5, 0), 15) + 0.03min(max(10x - 20, 0), 15) + 0.06min(max(10x - 35, 0), 15) + 0.11min(max(10x - 50, 0), 20) + 0.19max(10x - 70, 0))/(10x)", domain: { min: 0.5, max: 10 } },
-      { id: "now", kind: "marker", x: "q", y: "100(0.01min(max(10q - 5, 0), 15) + 0.03min(max(10q - 20, 0), 15) + 0.06min(max(10q - 35, 0), 15) + 0.11min(max(10q - 50, 0), 20) + 0.19max(10q - 70, 0))/(10q)", appearance: "warning" },
+      { id: "average", kind: "function", appearance: "primary", formula: "100(0.01min(max(x - 5000, 0), 15000) + 0.03min(max(x - 20000, 0), 15000) + 0.06min(max(x - 35000, 0), 15000) + 0.11min(max(x - 50000, 0), 20000) + 0.19max(x - 70000, 0))/x", domain: { min: 5000, max: 100000 } },
+      { id: "now", kind: "marker", x: "q", y: "100(0.01min(max(q - 5000, 0), 15000) + 0.03min(max(q - 20000, 0), 15000) + 0.06min(max(q - 35000, 0), 15000) + 0.11min(max(q - 50000, 0), 20000) + 0.19max(q - 70000, 0))/q", appearance: "warning" },
     ],
     readouts: [
-      { key: "average", formula: "100(0.01min(max(10q - 5, 0), 15) + 0.03min(max(10q - 20, 0), 15) + 0.06min(max(10q - 35, 0), 15) + 0.11min(max(10q - 50, 0), 20) + 0.19max(10q - 70, 0))/(10q)" },
+      { key: "average", formula: "100(0.01min(max(q - 5000, 0), 15000) + 0.03min(max(q - 20000, 0), 15000) + 0.06min(max(q - 35000, 0), 15000) + 0.11min(max(q - 50000, 0), 20000) + 0.19max(q - 70000, 0))/q" },
     ],
   }}
   labels={{
-    q: <>Penghasilan kena pajak <InlineMath math="q" /> dalam puluhan ribu ringgit</>,
+    q: <>Penghasilan kena pajak <InlineMath math="q" /> dalam ringgit</>,
     average: <>Tarif pajak rata-rata dalam persen</>,
   }}
 />
+
+Bahkan pada <InlineMath math="q = 100{.}000" />, tarif pajak rata-rata baru mencapai <InlineMath math="9{,}4\%" />, kurang dari setengah tarif puncak <InlineMath math="19\%" />, sebab semua lapisan di bawahnya tetap memakai tarif lebih kecil.
 
 ## Pajak Penjualan dan Layanan
 
@@ -180,34 +198,37 @@ Model ini membandingkan harga dengan jumlah yang dibayar setelah pajak. Ubah tar
   title={<>Jumlah Dibayar setelah Pajak Layanan</>}
   description={
     <>
-      Jumlah dibayar dalam puluhan ringgit, <InlineMath math="h\left(1 + \dfrac{r}{100}\right)" />, terhadap harga dalam puluhan ringgit. Garis acuan adalah harga tanpa pajak.
+      Jumlah dibayar dalam ringgit, <InlineMath math="h\left(1 + \dfrac{r}{100}\right)" />,
+      terhadap harga dalam ringgit. Garis acuan adalah harga tanpa pajak.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 11 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 0, max: 10, value: 8, step: 1, label: "r" },
-      { name: "h", min: 1, max: 10, value: 8, step: 0.5, label: "h" },
+      { name: "h", min: 10, max: 100, value: 80, step: 5, label: "h" },
     ],
     objects: [
-      { id: "total", kind: "function", appearance: "primary", formula: "x(1 + r/100)", domain: { min: 0, max: 10 } },
-      { id: "price", kind: "function", appearance: "reference", formula: "x", domain: { min: 0, max: 10 } },
+      { id: "total", kind: "function", appearance: "primary", formula: "x(1 + r/100)", domain: { min: 0, max: 100 } },
+      { id: "price", kind: "function", appearance: "reference", formula: "x", domain: { min: 0, max: 100 } },
       { id: "now", kind: "marker", x: "h", y: "h(1 + r/100)", appearance: "warning" },
     ],
     readouts: [
-      { key: "total", formula: "10h(1 + r/100)" },
-      { key: "tax", formula: "10h r/100" },
+      { key: "total", formula: "h(1 + r/100)" },
+      { key: "tax", formula: "h r/100" },
     ],
   }}
   labels={{
     r: <>Tarif pajak <InlineMath math="r" /> dalam persen</>,
-    h: <>Harga <InlineMath math="h" /> dalam puluhan ringgit</>,
+    h: <>Harga <InlineMath math="h" /> dalam ringgit</>,
     total: <>Jumlah dibayar dalam ringgit</>,
     tax: <>Pajak dalam ringgit</>,
   }}
 />
+
+Jarak tegak antara kedua garis menunjukkan besar pajak layanan secara langsung dan melebar sebanding dengan harga sebelum pajak <InlineMath math="h" />.
 
 ## Kesalahan Umum tentang Perpajakan
 
@@ -244,16 +265,17 @@ Penghasilan kena pajaknya <InlineMath math="\text{RM}\,34{.}000" />.
 
 <BlockMath math="0 + 15{.}000 \times 1\% + 14{.}000 \times 3\% = 150 + 420 = 570" />
 
-Cek dengan model: pada <InlineMath math="p = 34" />, terbaca <InlineMath math="570" />.
+Cek dengan model: pada <InlineMath math="p = 34{.}000" />, terbaca <InlineMath math="570" />.
 
-**Pembahasan 3**: Lapisan sampai <InlineMath math="\text{RM}\,70{.}000" /> memberi <InlineMath math="150 + 450 + 900 + 2{.}200 = 3{.}700" />, ditambah bagian dalam lapisan <InlineMath math="19\%" />:
+**Pembahasan 3**: Jumlahkan lapisan sampai <InlineMath math="\text{RM}\,70{.}000" />, lalu tambahkan bagian pada lapisan <InlineMath math="19\%" />:
 
 <MathContainer>
+<BlockMath math="150 + 450 + 900 + 2{.}200 = 3{.}700" />
 <BlockMath math="3{.}700 + 10{.}000 \times 19\% = 3{.}700 + 1{.}900 = 5{.}600" />
 <BlockMath math="\frac{5{.}600}{80{.}000} \times 100\% = 7\%" />
 </MathContainer>
 
-Cek dengan model: pada <InlineMath math="p = 80" />, pajaknya terbaca <InlineMath math="5{.}600" /> dan tarif rata-ratanya <InlineMath math="7" />.
+Cek dengan model: pada <InlineMath math="p = 80{.}000" />, pajaknya terbaca <InlineMath math="5{.}600" /> dan tarif rata-ratanya <InlineMath math="7" />.
 
 **Pembahasan 4**: Bagi dengan <InlineMath math="1{,}08" />:
 

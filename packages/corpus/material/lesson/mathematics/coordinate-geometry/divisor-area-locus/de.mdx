@@ -11,7 +11,7 @@ export const metadata = {
 
 Koordinatengeometrie löst Aufgaben über Figuren mit Zahlen. Dieses Kapitel gibt dir vier Werkzeuge:
 
-1. **Teilungspunkt**: Der Punkt, der die Strecke <InlineMath math="AB" /> im Verhältnis <InlineMath math="m : n" /> teilt, ist <InlineMath math="\left(\dfrac{nx_1 + mx_2}{m + n}, \dfrac{ny_1 + my_2}{m + n}\right)" />.
+1. **Teilungspunkt**: Bestimme den Punkt, der die Strecke <InlineMath math="AB" /> im Verhältnis <InlineMath math="m : n" /> teilt, als über Kreuz gewichteten Mittelwert beider Endpunkte.
 2. **Parallele und senkrechte Geraden**: Parallele Geraden haben gleiche Steigungen, <InlineMath math="m_1 = m_2" />, senkrechte Geraden erfüllen <InlineMath math="m_1 m_2 = -1" />.
 3. **Fläche eines Vielecks**: Ordne die Eckpunkte der Reihe nach und nutze die Gaußsche Trapezformel.
 4. **Ortslinie**: Schreib die Regel, der der bewegte Punkt <InlineMath math="P(x, y)" /> folgt, mit Abständen und vereinfache sie zu einer Gleichung.
@@ -67,7 +67,13 @@ Prüfe den Startwert mit der Formel, <InlineMath math="m = 3" /> und <InlineMath
 
 <BlockMath math="P = \left(\frac{1 \cdot (-2) + 3 \cdot 6}{3 + 1}, \frac{1 \cdot 1 + 3 \cdot 5}{3 + 1}\right) = \left(\frac{16}{4}, \frac{16}{4}\right) = (4, 4)" />
 
-Bei <InlineMath math="m = n" /> wird die Formel zum Mittelpunkt <InlineMath math="\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)" />. Für diese Strecke ist der Mittelpunkt <InlineMath math="(2, 3)" />.
+Bei <InlineMath math="m = n" /> vereinfacht sich die Formel zum Mittelpunkt:
+
+<BlockMath math="M = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)" />
+
+Für diese Strecke ist der Mittelpunkt <InlineMath math="(2, 3)" />.
+
+> Ordne jeden Teil des Verhältnisses immer dem gegenüberliegenden Endpunkt zu: Ein größerer erster Teil <InlineMath math="m" /> rückt den Teilungspunkt näher an <InlineMath math="B" />, nicht näher an <InlineMath math="A" />.
 
 ## Parallele und senkrechte Geraden
 
@@ -105,14 +111,19 @@ Zwei Geraden sind **parallel**, wenn ihre Steigungen gleich sind. Zwei Geraden s
   }}
 />
 
-Bestimme die Gleichung der Geraden durch <InlineMath math="(4, 4)" />, die senkrecht auf <InlineMath math="y = 2x + 1" /> steht. Ihre Steigung ist <InlineMath math="-\dfrac{1}{2}" />, denn <InlineMath math="2 \cdot \left(-\dfrac{1}{2}\right) = -1" />:
+Bestimme die Gleichung der Geraden durch <InlineMath math="(4, 4)" />, die senkrecht auf <InlineMath math="y = 2x + 1" /> steht. Ihre Steigung ist der negative Kehrwert <InlineMath math="-\dfrac{1}{2}" />:
 
 <MathContainer>
+<BlockMath math="2 \cdot \left(-\frac{1}{2}\right) = -1" />
 <BlockMath math="y - 4 = -\frac{1}{2}(x - 4)" />
 <BlockMath math="y = -\frac{1}{2}x + 6" />
 </MathContainer>
 
-Probe: Bei <InlineMath math="x = 4" /> ist <InlineMath math="y = -2 + 6 = 4" />, die Gerade geht also durch den gegebenen Punkt.
+Probe bei <InlineMath math="x = 4" />:
+
+<BlockMath math="y = -\frac{1}{2}(4) + 6 = -2 + 6 = 4" />
+
+Die Gerade geht also durch den gegebenen Punkt.
 
 ## Die Fläche eines Vielecks
 
@@ -170,7 +181,9 @@ Stehen die Eckpunkte nicht der Reihe nach, zum Beispiel mit vertauschtem dritten
 
 ## Die Gleichung einer Ortslinie
 
-Eine **Ortslinie** ist die Bahn eines Punkts <InlineMath math="P(x, y)" />, der sich nach einer Regel bewegt. Um ihre Gleichung zu finden, schreibst du die Regel mit der Abstandsformel <InlineMath math="\sqrt{(x - x_1)^2 + (y - y_1)^2}" />, quadrierst, um die Wurzeln loszuwerden, und vereinfachst.
+Eine **Ortslinie** ist die Bahn eines Punkts <InlineMath math="P(x, y)" />, der sich nach einer Regel bewegt. Um ihre Gleichung zu finden, schreibst du die Regel mit der Abstandsformel, quadrierst, um die Wurzeln loszuwerden, und vereinfachst:
+
+<BlockMath math="d = \sqrt{(x - x_1)^2 + (y - y_1)^2}" />
 
 ### Gleicher Abstand von zwei Punkten
 
@@ -221,6 +234,8 @@ Diese Ortslinie ist die **Mittelsenkrechte** von <InlineMath math="AB" />. Schie
     "to-second": <>Abstand <InlineMath math="PB" /></>,
   }}
 />
+
+Beobachte, wie beide Abstandswerte beim Verschieben von <InlineMath math="p" /> stets gleich bleiben und genau am Mittelpunkt <InlineMath math="(3, 4)" /> ihren kleinsten Wert annehmen.
 
 ### Ein festes Abstandsverhältnis
 
@@ -313,7 +328,9 @@ Probe: <InlineMath math="R" /> liegt näher an <InlineMath math="C" />, denn <In
 <BlockMath math="m_1 m_2 = \frac{3}{2} \cdot \left(-\frac{2}{3}\right) = -1" />
 </MathContainer>
 
-Die Geraden stehen also senkrecht aufeinander. Die parallele Gerade hat die Steigung <InlineMath math="\dfrac{3}{2}" /> und den <InlineMath math="y" />-Achsenabschnitt <InlineMath math="5" />, ihre Gleichung ist also <InlineMath math="y = \dfrac{3}{2}x + 5" />.
+Die Geraden stehen also senkrecht aufeinander. Die parallele Gerade hat die Steigung <InlineMath math="\dfrac{3}{2}" /> und den <InlineMath math="y" />-Achsenabschnitt <InlineMath math="5" />, also lautet ihre Gleichung:
+
+<BlockMath math="y = \frac{3}{2}x + 5" />
 
 **Lösung 3**: Nutze die Trapezformel:
 
@@ -331,4 +348,6 @@ Die Geraden stehen also senkrecht aufeinander. Die parallele Gerade hat die Stei
 <BlockMath math="x^2 + y^2 - 4x - 6y - 12 = 0" />
 </MathContainer>
 
-Diese Ortslinie ist **ein Kreis** mit dem Mittelpunkt <InlineMath math="(2, 3)" /> und dem Radius <InlineMath math="5" />. Probe mit dem Punkt <InlineMath math="(7, 3)" />: <InlineMath math="49 + 9 - 28 - 18 - 12 = 0" />.
+Diese Ortslinie ist **ein Kreis** mit dem Mittelpunkt <InlineMath math="(2, 3)" /> und dem Radius <InlineMath math="5" />. Probe mit dem Punkt <InlineMath math="(7, 3)" />:
+
+<BlockMath math="49 + 9 - 28 - 18 - 12 = 0" />

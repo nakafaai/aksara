@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Mengenoperationen und Mengendiagramme",
   description:
-    "Bestimme Schnittmenge, Vereinigungsmenge und Komplement, verknüpfe Operationen und löse Aufgaben mit Venn-Diagrammen mit Modellen, Beispielen und Übungen.",
+    "Bestimme Schnittmenge, Vereinigungsmenge und Komplement, verknüpfe Operationen und löse Aufgaben mit Venn Diagrammen mit Modellen, Beispielen und Übungen.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-11-17",
   subject: "Mengenoperationen",
@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Mengenoperationen verbinden oder wählen Elemente aus
 
-Die **Schnittmenge** <InlineMath math="A \cap B" /> ist die Menge der Elemente, die in <InlineMath math="A" /> und in <InlineMath math="B" /> liegen. Die **Vereinigungsmenge** <InlineMath math="A \cup B" /> ist die Menge der Elemente, die in <InlineMath math="A" />, in <InlineMath math="B" /> oder in beiden liegen. Das **Komplement** <InlineMath math="A'" /> ist die Menge der Elemente der Grundmenge <InlineMath math="G" />, die nicht in <InlineMath math="A" /> liegen. Ein Venn-Diagramm zeigt diese Operationen als Flächen. In den Modellen hier verschiebst du eine Menge, um die Schnittmenge zu sehen, zählst Elemente mit dem Prinzip von Inklusion und Exklusion und löst Umfrageaufgaben.
+Die **Schnittmenge** <InlineMath math="A \cap B" /> enthält die Elemente, die in <InlineMath math="A" /> und in <InlineMath math="B" /> liegen, während die **Vereinigungsmenge** <InlineMath math="A \cup B" /> alle Elemente aus <InlineMath math="A" />, <InlineMath math="B" /> oder beiden fasst. Das **Komplement** <InlineMath math="A'" /> besteht aus allen Elementen der Grundmenge <InlineMath math="G" /> außerhalb von <InlineMath math="A" />.
+
+Ein Venn-Diagramm zeigt diese Operationen als Flächen. In den Modellen hier verschiebst du eine Menge, um die Schnittmenge zu sehen, zählst Elemente mit dem Prinzip von Inklusion und Exklusion und löst Umfrageaufgaben.
 
 ## Schnittmenge und Vereinigungsmenge
 
@@ -122,6 +124,8 @@ Dieses Modell zeichnet <InlineMath math="n(A \cup B)" /> für jeden Wert von <In
   }}
 />
 
+Da die Gerade die Steigung <InlineMath math="-1" /> hat, verringert jedes zusätzliche gemeinsame Element die Größe der Vereinigung um genau eins und verhindert Doppelzählungen.
+
 ### Beispiel Eine Umfrageaufgabe
 
 In einer Klasse mit <InlineMath math="35" /> Schülern mögen <InlineMath math="18" /> Fußball, <InlineMath math="15" /> Badminton und <InlineMath math="6" /> beides. Bestimme **die Zahl der Schüler, die keine der beiden Sportarten mögen**.
@@ -151,13 +155,19 @@ Prüfe mit dem Modell: Bei <InlineMath math="a = 18" />, <InlineMath math="b = 1
   chartConfig={{ value: { label: "Anzahl der Schüler", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Prüfe: <InlineMath math="12 + 6 + 9 + 8 = 35" />. Fülle zuerst die Schnittfläche und dann die übrigen Flächen, damit kein Schüler doppelt gezählt wird.
+Prüfe, dass alle vier disjunkten Flächen die Klassengröße ergeben:
+
+<BlockMath math="12 + 6 + 9 + 8 = 35" />
+
+Fülle zuerst die Schnittfläche und dann die übrigen Flächen, damit kein Schüler doppelt gezählt wird.
 
 ## Drei Mengen
 
 Dasselbe Prinzip lässt sich auf **drei Mengen** erweitern, nur gibt es jetzt mehr überlappende Flächen zu beachten. Jede Schnittmenge zweier Mengen wird einmal abgezogen, und die mittlere Fläche wird wieder addiert, weil sie zu oft abgezogen wurde:
 
 <BlockMath math="n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) + n(A \cap B \cap C)" />
+
+> Achte auf die wechselnden Vorzeichen: Einzelmengen addieren jedes Element, paarweise Schnitte ziehen Doppelzählungen ab, und der dreifache Kern stellt die Elemente wieder her, die dreimal addiert und dreimal abgezogen wurden.
 
 ### Die acht Flächen dreier Mengen
 
@@ -203,6 +213,8 @@ Drei überlappende Mengen bilden acht Flächen. **Beginne mit der mittleren Flä
   }}
 />
 
+Ziehe <InlineMath math="k" /> nach oben, um alle drei Kreise in einer gemeinsamen Mitte zu überlagern, und schiebe ihn dann nach unten, bis der dreifache Kern vollständig verschwindet.
+
 ### Beispiel Eine Aufgabe mit drei Mengen
 
 <InlineMath math="50" /> Schüler werden nach AGs gefragt. <InlineMath math="20" /> sind in der Naturwissenschafts-AG, <InlineMath math="18" /> in der Mathe-AG und <InlineMath math="15" /> in der Kunst-AG. <InlineMath math="7" /> sind in Naturwissenschaft und Mathe, <InlineMath math="5" /> in Naturwissenschaft und Kunst, <InlineMath math="4" /> in Mathe und Kunst, und <InlineMath math="2" /> sind in allen drei. Bestimme **die Zahl der Schüler in keiner AG**.
@@ -232,7 +244,9 @@ Also sind <InlineMath math="50 - 39 = 11" /> Schüler in keiner AG. Dieses Diagr
   chartConfig={{ value: { label: "Anzahl der Schüler", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-Prüfe: <InlineMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />.
+Die Summe aller acht nicht überlappenden Flächen bestätigt die Gesamtzahl:
+
+<BlockMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />
 
 ## Häufige Fehler bei Mengenoperationen
 
@@ -249,7 +263,7 @@ Der erste Fehler kommt in Umfrageaufgaben am häufigsten vor. **Ziehe die Schnit
 
 Diese Aufgaben führen von Elementlisten zu Aufgaben mit drei Mengen. **Prüfe jede Antwort mit der Summe aller Flächen**.
 
-1. Gegeben ist <InlineMath math="G = \{x : 1 \le x \le 12\}" />, <InlineMath math="P" /> ist die Menge der Vielfachen von <InlineMath math="3" />, <InlineMath math="Q" /> die Menge der geraden Zahlen. Gib <InlineMath math="P \cap Q" /> und <InlineMath math="(P \cup Q)'" /> an.
+1. Gegeben ist die Grundmenge ganzer Zahlen <InlineMath math="G = \{1, 2, \ldots, 12\}" />, <InlineMath math="P" /> ist die Menge der Vielfachen von <InlineMath math="3" />, <InlineMath math="Q" /> die Menge der geraden Zahlen. Gib <InlineMath math="P \cap Q" /> und <InlineMath math="(P \cup Q)'" /> an.
 
 2. Gegeben sind <InlineMath math="n(A) = 25" />, <InlineMath math="n(B) = 30" /> und <InlineMath math="n(A \cup B) = 45" />. Bestimme <InlineMath math="n(A \cap B)" />.
 
@@ -261,16 +275,22 @@ Diese Aufgaben führen von Elementlisten zu Aufgaben mit drei Mengen. **Prüfe j
 
 **Lösung 1**: <InlineMath math="P = \{3, 6, 9, 12\}" /> und <InlineMath math="Q = \{2, 4, 6, 8, 10, 12\}" />, also <InlineMath math="P \cap Q = \{6, 12\}" />. **Die Vereinigung** ist <InlineMath math="\{2, 3, 4, 6, 8, 9, 10, 12\}" />, also <InlineMath math="(P \cup Q)' = \{1, 5, 7, 11\}" />.
 
-**Lösung 2**: Stelle das Prinzip von Inklusion und Exklusion um:
+**Lösung 2**: Stelle das Prinzip von Inklusion und Exklusion um und prüfe:
 
+<MathContainer>
 <BlockMath math="n(A \cap B) = 25 + 30 - 45 = 10" />
-
-Prüfe: <InlineMath math="25 + 30 - 10 = 45" />.
+<BlockMath math="25 + 30 - 10 = 45" />
+</MathContainer>
 
 **Lösung 3**: <InlineMath math="40 - 5 = 35" /> Personen trinken mindestens eines der Getränke:
 
+<MathContainer>
 <BlockMath math="n(K \cap T) = 22 + 19 - 35 = 6" />
+<BlockMath math="16 + 6 + 13 + 5 = 40" />
+</MathContainer>
 
-Prüfe: <InlineMath math="16 + 6 + 13 + 5 = 40" />.
+**Lösung 4**: <InlineMath math="A \cap B = \{6\}" />, also enthält <InlineMath math="(A \cap B)'" /> alle Elemente außer <InlineMath math="6" />. **Die Vereinigung der Komplemente** ergibt genau dasselbe:
 
-**Lösung 4**: <InlineMath math="A \cap B = \{6\}" />, also enthält <InlineMath math="(A \cap B)'" /> alle Elemente außer <InlineMath math="6" />. **Die Vereinigung der Komplemente** <InlineMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" /> enthält ebenfalls alle Elemente außer <InlineMath math="6" />, also sind beide Mengen gleich.
+<BlockMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" />
+
+Beide Mengen enthalten alle Elemente außer <InlineMath math="6" />, also sind sie gleich.

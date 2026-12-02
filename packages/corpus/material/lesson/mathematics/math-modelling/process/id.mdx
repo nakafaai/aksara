@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Pemodelan Matematika Mengubah Masalah Menjadi Persamaan
 
-**Pemodelan matematika** adalah proses memakai matematika untuk mewakili dan menyelesaikan masalah seperti tarif taksi, rancangan taman, dan pertumbuhan bakteri. Model adalah persamaan atau fungsi yang menghubungkan variabel dalam masalah itu. Prosesnya berulang: setelah model diuji dengan data, model **diperbaiki** jika prediksinya kurang tepat. Bentuk yang umum adalah **linear** untuk laju perubahan tetap, **kuadrat** untuk masalah optimasi, dan **eksponensial** untuk pertumbuhan dengan persentase tetap. Dalam model di sini, kamu mencocokkan garis dengan data tarif taksi, mencari luas terbesar sebuah taman, dan menyetel model eksponensial dengan data bakteri.
+**Pemodelan matematika** adalah proses memakai matematika untuk mewakili dan menyelesaikan masalah seperti tarif taksi, rancangan taman, dan pertumbuhan bakteri. Model adalah persamaan atau fungsi yang menghubungkan variabel dalam masalah itu, lalu **diperbaiki** bila pengujian terhadap data menunjukkan prediksinya kurang tepat.
+
+Bentuk yang umum adalah **linear** untuk laju perubahan tetap, **kuadrat** untuk masalah optimasi, dan **eksponensial** untuk pertumbuhan dengan persentase tetap. Dalam model di sini, kamu mencocokkan garis dengan data tarif taksi, mencari luas terbesar sebuah taman, dan menyetel model eksponensial dengan data bakteri.
 
 ## Proses Pemodelan
 
@@ -31,6 +33,8 @@ Proses pemodelan punya enam langkah yang membentuk satu siklus.
 />
 
 Asumsi menyederhanakan masalah. Misalnya, kita bisa menganggap harga bahan bakar tetap atau tidak ada kemacetan. Asumsi yang terlalu sederhana menghasilkan model yang kurang tepat, jadi **setiap asumsi harus dinyatakan**.
+
+> Model matematika belum selesai saat persamaannya terbentuk, karena nilainya baru teruji ketika prediksi dibandingkan dengan data dan kita tahu di mana asumsi penyederhanaan mulai meleset.
 
 ## Model Linear
 
@@ -62,6 +66,8 @@ Model linear <InlineMath math="y = mx + c" /> cocok saat variabel berubah dengan
   ]}
 />
 
+Setiap tambahan <InlineMath math="2\text{ km}" /> menambah tarif tepat <InlineMath math="\text{RM}\,2{,}40" />, sehingga kelima titik perjalanan terletak lurus pada garis regresi dengan tarif awal positif di <InlineMath math="x = 0" />.
+
 ### Contoh Menyusun dan Memakai Model Linear
 
 Dari data, tarif naik <InlineMath math="\text{RM}\,2{,}40" /> untuk setiap <InlineMath math="2\text{ km}" />. Susun **model tarif** dan prediksi tarif untuk perjalanan <InlineMath math="15\text{ km}" />.
@@ -86,21 +92,20 @@ Seorang tukang kebun punya <InlineMath math="40\text{ m}" /> pagar untuk memagar
   title={<>Luas Taman Menurut Lebar</>}
   description={
     <>
-      Luas dalam satuan <InlineMath math="10\text{ m}^2" />,{" "}
-      <InlineMath math="\dfrac{x(40 - 2x)}{10}" />, terhadap lebar{" "}
-      <InlineMath math="x" /> dalam meter.
+      Luas dalam meter persegi, <InlineMath math="x(40 - 2x)" />, terhadap
+      lebar <InlineMath math="x" /> dalam meter.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 21 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 210 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "w", min: 0, max: 20, value: 6, step: 0.5, label: "w" },
     ],
     objects: [
-      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)/10", domain: { min: 0, max: 20 } },
-      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)/10", appearance: "warning" },
+      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)", appearance: "warning" },
     ],
     readouts: [
       { key: "length", formula: "40 - 2w" },
@@ -113,6 +118,8 @@ Seorang tukang kebun punya <InlineMath math="40\text{ m}" /> pagar untuk memagar
     area: <>Luas dalam meter persegi</>,
   }}
 />
+
+Parabola yang simetris ini naik rapi ke satu puncak di <InlineMath math="w = 10\text{ m}" />, saat kedua sisi lebar memakai separuh pagar dan menyisakan <InlineMath math="20\text{ m}" /> sejajar tembok.
 
 ### Contoh Luas Terbesar
 
@@ -137,25 +144,25 @@ Model eksponensial <InlineMath math="y = ab^t" /> cocok saat besaran bertambah d
   title={<>Model Eksponensial untuk Jumlah Bakteri</>}
   description={
     <>
-      Jumlah bakteri dalam ratusan terhadap waktu dalam jam. Titik adalah data,
-      dan kurva adalah model <InlineMath math="2b^t" />.
+      Jumlah bakteri terhadap waktu dalam jam. Titik adalah data, dan kurva
+      adalah model <InlineMath math="200b^t" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 10.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 1050 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "b", min: 1.1, max: 1.5, value: 1.2, step: 0.01, label: "b" },
     ],
     objects: [
-      { id: "model", kind: "function", appearance: "primary", formula: "2b^x", domain: { min: 0, max: 6.5 } },
-      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 2 } },
-      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 2.6 } },
-      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 3.38 } },
-      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 4.39 } },
-      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 5.71 } },
-      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 7.43 } },
+      { id: "model", kind: "function", appearance: "primary", formula: "200b^x", domain: { min: 0, max: 6.5 } },
+      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 200 } },
+      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 260 } },
+      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 338 } },
+      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 439 } },
+      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 571 } },
+      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 743 } },
     ],
     readouts: [
       { key: "prediction", formula: "200b^6" },
@@ -167,11 +174,16 @@ Model eksponensial <InlineMath math="y = ab^t" /> cocok saat besaran bertambah d
   }}
 />
 
+Lihat betapa pekanya kurva terhadap <InlineMath math="b" /> setelah jam ketiga: menggeser <InlineMath math="b" /> dari <InlineMath math="1{,}2" /> ke <InlineMath math="1{,}3" /> langsung mengangkat kurva tepat melewati semua titik pengamatan.
+
 ### Contoh Menguji Model Eksponensial
 
-Jumlah awalnya <InlineMath math="200" />, dan rasio dua hitungan berturut-turut adalah <InlineMath math="\dfrac{260}{200} = 1{,}3" />. Susun **modelnya** dan bandingkan prediksinya dengan data.
+Jumlah awalnya <InlineMath math="200" />, dan rasio dua hitungan pertama memberi faktor pertumbuhannya. Susun **modelnya** dan bandingkan prediksinya dengan data.
 
+<MathContainer>
+<BlockMath math="b = \frac{260}{200} = 1{,}3" />
 <BlockMath math="N = 200(1{,}3)^t, \qquad N(5) = 200(1{,}3)^5 = 742{,}6" />
+</MathContainer>
 
 Data sebenarnya pada jam kelima adalah <InlineMath math="743" />, jadi model ini memadai. Cek dengan model: pada <InlineMath math="b = 1{,}3" />, kurvanya melewati semua titik dan prediksi jam keenam adalah <InlineMath math="965" />. Grafik ini membandingkan prediksi model dengan hitungan sebenarnya.
 
@@ -194,6 +206,8 @@ Data sebenarnya pada jam kelima adalah <InlineMath math="743" />, jadi model ini
   ]}
   chartConfig={{ value: { label: "Jumlah", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
+
+Setiap pasangan batang nyaris sama tinggi dan hanya berselisih kurang dari setengah bakteri sampai jam kelima, menandakan model rasio tetap sangat pas pada rentang data ini.
 
 ### Asumsi Model Bakteri
 
@@ -236,9 +250,12 @@ Soal-soal ini bergerak dari model linear ke model eksponensial. **Sebutkan satu 
 
 Luas terbesarnya <InlineMath math="225\text{ cm}^2" /> saat <InlineMath math="x = 15\text{ cm}" />, yaitu persegi. **Asumsi**: kawat tidak tumpang tindih di sudut.
 
-**Pembahasan 3**: Selisihnya <InlineMath math="500" /> dan <InlineMath math="525" />, tidak tetap, tetapi rasionya <InlineMath math="\dfrac{10{.}500}{10{.}000} = 1{,}05" /> dan <InlineMath math="\dfrac{11{.}025}{10{.}500} = 1{,}05" />, tetap. Jadi model eksponensial lebih cocok:
+**Pembahasan 3**: Selisihnya <InlineMath math="500" /> dan <InlineMath math="525" />, tidak tetap, sedangkan rasio antartahunnya sama, sehingga model eksponensial lebih cocok:
 
+<MathContainer>
+<BlockMath math="\frac{10{.}500}{10{.}000} = 1{,}05, \qquad \frac{11{.}025}{10{.}500} = 1{,}05" />
 <BlockMath math="P = 10{.}000(1{,}05)^t" />
+</MathContainer>
 
 **Asumsi**: laju pertumbuhan tetap <InlineMath math="5\%" /> per tahun.
 

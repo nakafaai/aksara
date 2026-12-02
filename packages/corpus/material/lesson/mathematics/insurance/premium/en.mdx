@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Insurance Moves the Risk of Loss to an Insurer
 
-**Risk** is the chance that a loss happens, such as an accident, a fire or a death. **Insurance** moves that risk to an insurance company. The policyholder pays a **premium** regularly, and the insurer pays **compensation** when a covered loss happens. The amount of cover in the policy is called the **face value** or sum insured. In the models here, you calculate premiums from a rate table, see the effect of a deductible and work out compensation with a coinsurance clause.
+**Risk** is the chance that a loss happens, such as an accident, a fire or a death. **Insurance** moves that risk to an insurance company.
+
+The policyholder pays a **premium** regularly, and the insurer pays **compensation** when a covered loss happens. The amount of cover in the policy is called the **face value** or sum insured. In the models here, you calculate premiums from a rate table, see the effect of a deductible and work out compensation with a coinsurance clause.
 
 ## Types of Insurance
 
@@ -48,6 +50,8 @@ A life insurance premium depends on age, sex, health and face value. Insurers pu
   chartConfig={{ value: { label: "Premium", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Notice how the rate climbs gradually through the twenties and thirties, then accelerates sharply past age <InlineMath math="40" /> as health risk rises.
+
 ### The Annual Premium Rule
 
 The annual premium is worked out with **the rule**:
@@ -60,33 +64,34 @@ This model draws the annual premium for face values up to <InlineMath math="\tex
   title={<>Annual Premium by Face Value</>}
   description={
     <>
-      Premium in hundreds of ringgit against face value in tens of thousands of
-      ringgit, for a premium rate <InlineMath math="r" /> per{" "}
-      <InlineMath math="\text{RM}\,1{,}000" />.
+      Annual premium in ringgit against face value in ringgit, for a premium
+      rate <InlineMath math="r" /> per <InlineMath math="\text{RM}\,1{,}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 30 }, y: { min: 0, max: 26 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 300000 }, y: { min: 0, max: 2600 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 1.8, max: 8.4, value: 2.6, step: 0.1, label: "r" },
-      { name: "f", min: 1, max: 30, value: 15, step: 1, label: "f" },
+      { name: "f", min: 10000, max: 300000, value: 150000, step: 10000, label: "f" },
     ],
     objects: [
-      { id: "premium", kind: "function", appearance: "primary", formula: "r x/10", domain: { min: 0, max: 30 } },
-      { id: "now", kind: "marker", x: "f", y: "r f/10", appearance: "warning" },
+      { id: "premium", kind: "function", appearance: "primary", formula: "r x/1000", domain: { min: 0, max: 300000 } },
+      { id: "now", kind: "marker", x: "f", y: "r f/1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "premium", formula: "10r f" },
+      { key: "premium", formula: "r f/1000" },
     ],
   }}
   labels={{
     r: <>Premium rate <InlineMath math="r" /></>,
-    f: <>Face value <InlineMath math="f" /> in tens of thousands of ringgit</>,
+    f: <>Face value <InlineMath math="f" /> in ringgit</>,
     premium: <>Annual premium in ringgit</>,
   }}
 />
+
+Because the line passes through the origin, doubling the face value always doubles the annual premium, while raising the age rate <InlineMath math="r" /> tilts the entire line steeper.
 
 ### Example Working Out a Life Insurance Premium
 
@@ -94,7 +99,7 @@ Mr Hafiz is <InlineMath math="30" /> years old and wants a term life policy with
 
 <BlockMath math="\frac{150{,}000}{1{,}000} \times 2.60 = 150 \times 2.60 = 390" />
 
-His annual premium is <InlineMath math="\text{RM}\,390" />. Check with the model: at <InlineMath math="r = 2.6" /> and <InlineMath math="f = 15" />, it reads <InlineMath math="390" />. If he bought the same policy at age <InlineMath math="45" />, the premium would be <InlineMath math="150 \times 6.00 = \text{RM}\,900" />.
+His annual premium is <InlineMath math="\text{RM}\,390" />. Check with the model: at <InlineMath math="r = 2.6" /> and <InlineMath math="f = 150{,}000" />, it reads <InlineMath math="390" />. If he bought the same policy at age <InlineMath math="45" />, the premium would be <InlineMath math="150 \times 6.00 = \text{RM}\,900" />.
 
 ## Deductibles
 
@@ -104,41 +109,43 @@ In general insurance, a **deductible** is the part of a loss the policyholder pa
   title={<>Compensation after a Deductible</>}
   description={
     <>
-      Compensation in thousands of ringgit, <InlineMath math="\max(0, k - d)" />,
-      against loss <InlineMath math="k" /> in thousands of ringgit, for a
-      deductible <InlineMath math="d" />.
+      Compensation in ringgit, <InlineMath math="\max(0, k - d)" />, against
+      loss <InlineMath math="k" /> in ringgit, for a deductible{" "}
+      <InlineMath math="d" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 20 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20000 }, y: { min: 0, max: 20000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "d", min: 0, max: 5, value: 1, step: 0.5, label: "d" },
-      { name: "k", min: 0, max: 20, value: 8, step: 0.5, label: "k" },
+      { name: "d", min: 0, max: 5000, value: 1000, step: 500, label: "d" },
+      { name: "k", min: 0, max: 20000, value: 8000, step: 500, label: "k" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20 } },
+      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20000 } },
       { id: "now", kind: "marker", x: "k", y: "max(0, k - d)", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000max(0, k - d)" },
+      { key: "payout", formula: "max(0, k - d)" },
     ],
   }}
   labels={{
-    d: <>Deductible <InlineMath math="d" /> in thousands of ringgit</>,
-    k: <>Loss <InlineMath math="k" /> in thousands of ringgit</>,
+    d: <>Deductible <InlineMath math="d" /> in ringgit</>,
+    k: <>Loss <InlineMath math="k" /> in ringgit</>,
     payout: <>Compensation in ringgit</>,
   }}
 />
 
-With a deductible of <InlineMath math="\text{RM}\,1{,}000" /> and a loss of <InlineMath math="\text{RM}\,8{,}000" />, the compensation is <InlineMath math="8{,}000 - 1{,}000 = \text{RM}\,7{,}000" />. Check with the model: at <InlineMath math="d = 1" /> and <InlineMath math="k = 8" />, it reads <InlineMath math="7{,}000" />.
+With a deductible of <InlineMath math="\text{RM}\,1{,}000" /> and a loss of <InlineMath math="\text{RM}\,8{,}000" />, the compensation is <InlineMath math="8{,}000 - 1{,}000 = \text{RM}\,7{,}000" />. Check with the model: at <InlineMath math="d = 1{,}000" /> and <InlineMath math="k = 8{,}000" />, it reads <InlineMath math="7{,}000" />.
 
 ## The Coinsurance Clause in Property Insurance
 
 A property policy usually has a **coinsurance clause**: the owner must insure at least a set percentage of the property's value, for example <InlineMath math="80\%" />. If the sum insured is less than the required amount, compensation is reduced in proportion:
 
 <BlockMath math="\text{Compensation} = \frac{\text{sum insured}}{\text{required insurance}} \times \text{loss} - \text{deductible}" />
+
+> Insuring below the coinsurance target makes you share every partial loss in the same ratio as your shortfall, even when the damage is far smaller than your sum insured.
 
 ### The Effect of the Sum Insured
 
@@ -148,32 +155,34 @@ A property policy usually has a **coinsurance clause**: the owner must insure at
   title={<>Compensation by Sum Insured</>}
   description={
     <>
-      Compensation in thousands of ringgit against the sum insured in tens of
-      thousands of ringgit. The required amount is <InlineMath math="80\%" /> of{" "}
+      Compensation in ringgit against the sum insured in ringgit. The required
+      amount is <InlineMath math="80\%" /> of{" "}
       <InlineMath math="\text{RM}\,400{,}000" />, which is{" "}
       <InlineMath math="\text{RM}\,320{,}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 62 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 400000 }, y: { min: 0, max: 62000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "i", min: 4, max: 40, value: 24, step: 1, label: "i" },
+      { name: "i", min: 40000, max: 400000, value: 240000, step: 10000, label: "i" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "60min(x/32, 1) - 1", domain: { min: 1, max: 40 } },
-      { id: "now", kind: "marker", x: "i", y: "60min(i/32, 1) - 1", appearance: "warning" },
+      { id: "payout", kind: "function", appearance: "primary", formula: "60000min(x/320000, 1) - 1000", domain: { min: 10000, max: 400000 } },
+      { id: "now", kind: "marker", x: "i", y: "60000min(i/320000, 1) - 1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000(60min(i/32, 1) - 1)" },
+      { key: "payout", formula: "60000min(i/320000, 1) - 1000" },
     ],
   }}
   labels={{
-    i: <>Sum insured <InlineMath math="i" /> in tens of thousands of ringgit</>,
+    i: <>Sum insured <InlineMath math="i" /> in ringgit</>,
     payout: <>Compensation in ringgit</>,
   }}
 />
+
+Watch the sharp corner at <InlineMath math="i = 320{,}000" />: below that required sum the payout drops linearly, while above it the curve levels off at <InlineMath math="\text{RM}\,59{,}000" /> because only the deductible is subtracted.
 
 ### Example Compensation with Coinsurance
 
@@ -185,7 +194,7 @@ Mrs Lim's house is worth <InlineMath math="\text{RM}\,400{,}000" /> and insured 
 <BlockMath math="\text{Borne by the owner} = 60{,}000 - 44{,}000 = 16{,}000" />
 </MathContainer>
 
-Check with the model: at <InlineMath math="i = 24" />, it reads <InlineMath math="44{,}000" />. If Mrs Lim insured at least <InlineMath math="\text{RM}\,320{,}000" />, the compensation would rise to <InlineMath math="60{,}000 - 1{,}000 = \text{RM}\,59{,}000" />. This chart compares the two cases.
+Check with the model: at <InlineMath math="i = 240{,}000" />, it reads <InlineMath math="44{,}000" />. If Mrs Lim insured at least <InlineMath math="\text{RM}\,320{,}000" />, the compensation would rise to <InlineMath math="60{,}000 - 1{,}000 = \text{RM}\,59{,}000" />. This chart compares the two cases.
 
 <BarChart
   title={<>How a Loss Is Split between the Insurer and the Owner</>}
@@ -206,6 +215,8 @@ Check with the model: at <InlineMath math="i = 24" />, it reads <InlineMath math
   ]}
   chartConfig={{ value: { label: "Amount", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Meeting the <InlineMath math="\text{RM}\,320{,}000" /> requirement shrinks the owner's out-of-pocket burden from <InlineMath math="\text{RM}\,16{,}000" /> down to just the <InlineMath math="\text{RM}\,1{,}000" /> deductible.
 
 ## Common Mistakes about Insurance
 
@@ -236,7 +247,7 @@ These questions move from premiums to compensation. **State the amount the owner
 
 <BlockMath math="\frac{200{,}000}{1{,}000} \times 4.40 = 200 \times 4.40 = 880" />
 
-The annual premium is <InlineMath math="\text{RM}\,880" />. Check with the model: at <InlineMath math="r = 4.4" /> and <InlineMath math="f = 20" />, it reads <InlineMath math="880" />.
+The annual premium is <InlineMath math="\text{RM}\,880" />. Check with the model: at <InlineMath math="r = 4.4" /> and <InlineMath math="f = 200{,}000" />, it reads <InlineMath math="880" />.
 
 **Solution 2**: Subtract the deductible from the loss:
 
@@ -253,4 +264,8 @@ The compensation is <InlineMath math="\text{RM}\,3{,}000" />, and the owner **be
 
 The compensation is <InlineMath math="\text{RM}\,28{,}000" />, and the owner bears <InlineMath math="40{,}000 - 28{,}000 = \text{RM}\,12{,}000" />.
 
-**Solution 4**: The minimum is **the required amount**, <InlineMath math="80\% \times 250{,}000 = \text{RM}\,200{,}000" />. At that amount, the coinsurance fraction becomes <InlineMath math="1" /> and only the deductible is subtracted.
+**Solution 4**: The minimum is **the required amount**:
+
+<BlockMath math="80\% \times 250{,}000 = 200{,}000" />
+
+At <InlineMath math="\text{RM}\,200{,}000" />, the coinsurance fraction becomes <InlineMath math="1" /> and only the deductible is subtracted.

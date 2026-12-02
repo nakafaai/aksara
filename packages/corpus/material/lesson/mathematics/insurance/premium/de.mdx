@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Eine Versicherung überträgt das Schadensrisiko auf den Versicherer
 
-**Risiko** ist die Möglichkeit, dass ein Schaden eintritt, etwa ein Unfall, ein Brand oder ein Todesfall. Eine **Versicherung** überträgt dieses Risiko auf ein Versicherungsunternehmen. Der Versicherungsnehmer zahlt regelmäßig eine **Prämie**, und der Versicherer zahlt eine **Entschädigung**, wenn ein versicherter Schaden eintritt. Der Betrag des Schutzes im Vertrag heißt **Versicherungssumme**. In den Modellen hier berechnest du Prämien aus einer Tariftabelle, siehst die Wirkung eines Selbstbehalts und bestimmst Entschädigungen mit einer Unterversicherungsklausel.
+**Risiko** ist die Möglichkeit, dass ein Schaden eintritt, etwa ein Unfall, ein Brand oder ein Todesfall. Eine **Versicherung** überträgt dieses Risiko auf ein Versicherungsunternehmen.
+
+Der Versicherungsnehmer zahlt regelmäßig eine **Prämie**, und der Versicherer zahlt eine **Entschädigung**, wenn ein versicherter Schaden eintritt. Der Betrag des Schutzes im Vertrag heißt **Versicherungssumme**. In den Modellen hier berechnest du Prämien aus einer Tariftabelle, siehst die Wirkung eines Selbstbehalts und bestimmst Entschädigungen mit einer Unterversicherungsklausel.
 
 ## Arten von Versicherungen
 
@@ -48,6 +50,8 @@ Die Prämie einer Lebensversicherung hängt von Alter, Geschlecht, Gesundheit un
   chartConfig={{ value: { label: "Prämie", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Man sieht deutlich, dass der Tarif in den Zwanzigern und Dreißigern langsam steigt und ab <InlineMath math="40" /> Jahren sprunghaft anzieht, weil das Gesundheitsrisiko wächst.
+
 ### Die Regel für die Jahresprämie
 
 Die Jahresprämie berechnet sich nach **der Regel**:
@@ -60,33 +64,34 @@ Dieses Modell zeichnet die Jahresprämie für Versicherungssummen bis <InlineMat
   title={<>Jahresprämie nach Versicherungssumme</>}
   description={
     <>
-      Prämie in hundert Ringgit gegen die Versicherungssumme in zehntausend
-      Ringgit, für einen Tarif <InlineMath math="r" /> je{" "}
-      <InlineMath math="\text{RM}\,1{.}000" />.
+      Jahresprämie in Ringgit gegen die Versicherungssumme in Ringgit, für einen
+      Tarif <InlineMath math="r" /> je <InlineMath math="\text{RM}\,1{.}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 30 }, y: { min: 0, max: 26 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 300000 }, y: { min: 0, max: 2600 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "r", min: 1.8, max: 8.4, value: 2.6, step: 0.1, label: "r" },
-      { name: "f", min: 1, max: 30, value: 15, step: 1, label: "f" },
+      { name: "f", min: 10000, max: 300000, value: 150000, step: 10000, label: "f" },
     ],
     objects: [
-      { id: "premium", kind: "function", appearance: "primary", formula: "r x/10", domain: { min: 0, max: 30 } },
-      { id: "now", kind: "marker", x: "f", y: "r f/10", appearance: "warning" },
+      { id: "premium", kind: "function", appearance: "primary", formula: "r x/1000", domain: { min: 0, max: 300000 } },
+      { id: "now", kind: "marker", x: "f", y: "r f/1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "premium", formula: "10r f" },
+      { key: "premium", formula: "r f/1000" },
     ],
   }}
   labels={{
     r: <>Tarif <InlineMath math="r" /></>,
-    f: <>Versicherungssumme <InlineMath math="f" /> in zehntausend Ringgit</>,
+    f: <>Versicherungssumme <InlineMath math="f" /> in Ringgit</>,
     premium: <>Jahresprämie in Ringgit</>,
   }}
 />
+
+Da die Gerade durch den Ursprung verläuft, verdoppelt eine doppelte Versicherungssumme auch die Jahresprämie, während ein höherer Alterstarif <InlineMath math="r" /> die gesamte Gerade steiler macht.
 
 ### Beispiel Eine Lebensversicherungsprämie berechnen
 
@@ -94,7 +99,7 @@ Herr Hafiz ist <InlineMath math="30" /> Jahre alt und möchte eine Risikolebensv
 
 <BlockMath math="\frac{150{.}000}{1{.}000} \times 2{,}60 = 150 \times 2{,}60 = 390" />
 
-Seine Jahresprämie beträgt <InlineMath math="\text{RM}\,390" />. Prüfe mit dem Modell: Bei <InlineMath math="r = 2{,}6" /> und <InlineMath math="f = 15" /> zeigt es <InlineMath math="390" />. Mit <InlineMath math="45" /> Jahren würde dieselbe Versicherung <InlineMath math="150 \times 6{,}00 = \text{RM}\,900" /> kosten.
+Seine Jahresprämie beträgt <InlineMath math="\text{RM}\,390" />. Prüfe mit dem Modell: Bei <InlineMath math="r = 2{,}6" /> und <InlineMath math="f = 150{.}000" /> zeigt es <InlineMath math="390" />. Mit <InlineMath math="45" /> Jahren würde dieselbe Versicherung <InlineMath math="150 \times 6{,}00 = \text{RM}\,900" /> kosten.
 
 ## Der Selbstbehalt
 
@@ -104,41 +109,43 @@ Bei Schadenversicherungen ist der **Selbstbehalt** der Teil eines Schadens, den 
   title={<>Entschädigung nach Abzug des Selbstbehalts</>}
   description={
     <>
-      Entschädigung in tausend Ringgit, <InlineMath math="\max(0, k - d)" />,
-      gegen den Schaden <InlineMath math="k" /> in tausend Ringgit, für einen
-      Selbstbehalt <InlineMath math="d" />.
+      Entschädigung in Ringgit, <InlineMath math="\max(0, k - d)" />, gegen den
+      Schaden <InlineMath math="k" /> in Ringgit, für einen Selbstbehalt{" "}
+      <InlineMath math="d" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 20 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20000 }, y: { min: 0, max: 20000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "d", min: 0, max: 5, value: 1, step: 0.5, label: "d" },
-      { name: "k", min: 0, max: 20, value: 8, step: 0.5, label: "k" },
+      { name: "d", min: 0, max: 5000, value: 1000, step: 500, label: "d" },
+      { name: "k", min: 0, max: 20000, value: 8000, step: 500, label: "k" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20 } },
+      { id: "payout", kind: "function", appearance: "primary", formula: "max(0, x - d)", domain: { min: 0, max: 20000 } },
       { id: "now", kind: "marker", x: "k", y: "max(0, k - d)", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000max(0, k - d)" },
+      { key: "payout", formula: "max(0, k - d)" },
     ],
   }}
   labels={{
-    d: <>Selbstbehalt <InlineMath math="d" /> in tausend Ringgit</>,
-    k: <>Schaden <InlineMath math="k" /> in tausend Ringgit</>,
+    d: <>Selbstbehalt <InlineMath math="d" /> in Ringgit</>,
+    k: <>Schaden <InlineMath math="k" /> in Ringgit</>,
     payout: <>Entschädigung in Ringgit</>,
   }}
 />
 
-Bei einem Selbstbehalt von <InlineMath math="\text{RM}\,1{.}000" /> und einem Schaden von <InlineMath math="\text{RM}\,8{.}000" /> beträgt die Entschädigung <InlineMath math="8{.}000 - 1{.}000 = \text{RM}\,7{.}000" />. Prüfe mit dem Modell: Bei <InlineMath math="d = 1" /> und <InlineMath math="k = 8" /> zeigt es <InlineMath math="7{.}000" />.
+Bei einem Selbstbehalt von <InlineMath math="\text{RM}\,1{.}000" /> und einem Schaden von <InlineMath math="\text{RM}\,8{.}000" /> beträgt die Entschädigung <InlineMath math="8{.}000 - 1{.}000 = \text{RM}\,7{.}000" />. Prüfe mit dem Modell: Bei <InlineMath math="d = 1{.}000" /> und <InlineMath math="k = 8{.}000" /> zeigt es <InlineMath math="7{.}000" />.
 
 ## Die Unterversicherungsklausel in der Sachversicherung
 
 Eine Sachversicherung enthält meist eine **Unterversicherungsklausel**: Der Eigentümer muss mindestens einen festen Prozentsatz des Werts versichern, zum Beispiel <InlineMath math="80\%" />. Ist die Versicherungssumme kleiner als der geforderte Betrag, wird die Entschädigung anteilig gekürzt:
 
 <BlockMath math="\text{Entschädigung} = \frac{\text{Versicherungssumme}}{\text{geforderte Summe}} \times \text{Schaden} - \text{Selbstbehalt}" />
+
+> Wer unterhalb der geforderten Mindestdeckung versichert, trägt selbst bei kleinen Teilschäden genau den fehlenden Anteil mit, obwohl der Schaden weit unter der Versicherungssumme liegt.
 
 ### Die Wirkung der Versicherungssumme
 
@@ -148,32 +155,34 @@ Eine Sachversicherung enthält meist eine **Unterversicherungsklausel**: Der Eig
   title={<>Entschädigung nach Versicherungssumme</>}
   description={
     <>
-      Entschädigung in tausend Ringgit gegen die Versicherungssumme in
-      zehntausend Ringgit. Gefordert sind <InlineMath math="80\%" /> von{" "}
+      Entschädigung in Ringgit gegen die Versicherungssumme in Ringgit.
+      Gefordert sind <InlineMath math="80\%" /> von{" "}
       <InlineMath math="\text{RM}\,400{.}000" />, also{" "}
       <InlineMath math="\text{RM}\,320{.}000" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 62 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 400000 }, y: { min: 0, max: 62000 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
-      { name: "i", min: 4, max: 40, value: 24, step: 1, label: "i" },
+      { name: "i", min: 40000, max: 400000, value: 240000, step: 10000, label: "i" },
     ],
     objects: [
-      { id: "payout", kind: "function", appearance: "primary", formula: "60min(x/32, 1) - 1", domain: { min: 1, max: 40 } },
-      { id: "now", kind: "marker", x: "i", y: "60min(i/32, 1) - 1", appearance: "warning" },
+      { id: "payout", kind: "function", appearance: "primary", formula: "60000min(x/320000, 1) - 1000", domain: { min: 10000, max: 400000 } },
+      { id: "now", kind: "marker", x: "i", y: "60000min(i/320000, 1) - 1000", appearance: "warning" },
     ],
     readouts: [
-      { key: "payout", formula: "1000(60min(i/32, 1) - 1)" },
+      { key: "payout", formula: "60000min(i/320000, 1) - 1000" },
     ],
   }}
   labels={{
-    i: <>Versicherungssumme <InlineMath math="i" /> in zehntausend Ringgit</>,
+    i: <>Versicherungssumme <InlineMath math="i" /> in Ringgit</>,
     payout: <>Entschädigung in Ringgit</>,
   }}
 />
+
+Achte auf den Knick bei <InlineMath math="i = 320{.}000" />: Darunter sinkt die Auszahlung linear, darüber bleibt sie waagerecht bei <InlineMath math="\text{RM}\,59{.}000" />, weil nur noch der Selbstbehalt abgezogen wird.
 
 ### Beispiel Entschädigung bei Unterversicherung
 
@@ -185,7 +194,7 @@ Das Haus von Frau Lim ist <InlineMath math="\text{RM}\,400{.}000" /> wert und mi
 <BlockMath math="\text{Eigenanteil} = 60{.}000 - 44{.}000 = 16{.}000" />
 </MathContainer>
 
-Prüfe mit dem Modell: Bei <InlineMath math="i = 24" /> zeigt es <InlineMath math="44{.}000" />. Hätte Frau Lim mindestens <InlineMath math="\text{RM}\,320{.}000" /> versichert, stiege die Entschädigung auf <InlineMath math="60{.}000 - 1{.}000 = \text{RM}\,59{.}000" />. Dieses Diagramm vergleicht beide Fälle.
+Prüfe mit dem Modell: Bei <InlineMath math="i = 240{.}000" /> zeigt es <InlineMath math="44{.}000" />. Hätte Frau Lim mindestens <InlineMath math="\text{RM}\,320{.}000" /> versichert, stiege die Entschädigung auf <InlineMath math="60{.}000 - 1{.}000 = \text{RM}\,59{.}000" />. Dieses Diagramm vergleicht beide Fälle.
 
 <BarChart
   title={<>Aufteilung des Schadens zwischen Versicherer und Eigentümer</>}
@@ -206,6 +215,8 @@ Prüfe mit dem Modell: Bei <InlineMath math="i = 24" /> zeigt es <InlineMath mat
   ]}
   chartConfig={{ value: { label: "Betrag", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Mit der vollen Mindestdeckung von <InlineMath math="\text{RM}\,320{.}000" /> schrumpft der Eigenanteil der Eigentümerin von <InlineMath math="\text{RM}\,16{.}000" /> auf den reinen Selbstbehalt von <InlineMath math="\text{RM}\,1{.}000" />.
 
 ## Häufige Fehler bei Versicherungen
 
@@ -236,7 +247,7 @@ Diese Aufgaben führen von Prämien zu Entschädigungen. **Gib bei jeder Entsch�
 
 <BlockMath math="\frac{200{.}000}{1{.}000} \times 4{,}40 = 200 \times 4{,}40 = 880" />
 
-Die Jahresprämie beträgt <InlineMath math="\text{RM}\,880" />. Prüfe mit dem Modell: Bei <InlineMath math="r = 4{,}4" /> und <InlineMath math="f = 20" /> zeigt es <InlineMath math="880" />.
+Die Jahresprämie beträgt <InlineMath math="\text{RM}\,880" />. Prüfe mit dem Modell: Bei <InlineMath math="r = 4{,}4" /> und <InlineMath math="f = 200{.}000" /> zeigt es <InlineMath math="880" />.
 
 **Lösung 2**: Ziehe den Selbstbehalt vom Schaden ab:
 
@@ -253,4 +264,8 @@ Die Entschädigung beträgt <InlineMath math="\text{RM}\,3{.}000" />, der Eigent
 
 Die Entschädigung beträgt <InlineMath math="\text{RM}\,28{.}000" />, der Eigentümer trägt <InlineMath math="40{.}000 - 28{.}000 = \text{RM}\,12{.}000" />.
 
-**Lösung 4**: Der Mindestbetrag ist **die geforderte Summe**, <InlineMath math="80\% \times 250{.}000 = \text{RM}\,200{.}000" />. Bei diesem Betrag wird der Bruch <InlineMath math="1" />, und nur der Selbstbehalt wird abgezogen.
+**Lösung 4**: Der Mindestbetrag ist **die geforderte Summe**:
+
+<BlockMath math="80\% \times 250{.}000 = 200{.}000" />
+
+Bei <InlineMath math="\text{RM}\,200{.}000" /> wird der Bruch <InlineMath math="1" />, und nur der Selbstbehalt wird abgezogen.

@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Operasi Himpunan Menggabungkan atau Memilih Anggota
 
-**Irisan** <InlineMath math="A \cap B" /> adalah himpunan anggota yang berada di <InlineMath math="A" /> dan di <InlineMath math="B" />. **Gabungan** <InlineMath math="A \cup B" /> adalah himpunan anggota yang berada di <InlineMath math="A" />, di <InlineMath math="B" />, atau di keduanya. **Komplemen** <InlineMath math="A'" /> adalah himpunan anggota semesta <InlineMath math="S" /> yang tidak berada di <InlineMath math="A" />. Diagram Venn menunjukkan operasi ini sebagai daerah. Dalam model di sini, kamu menggeser himpunan untuk melihat irisan, menghitung anggota dengan prinsip inklusi dan eksklusi, dan menyelesaikan masalah survei.
+**Irisan** <InlineMath math="A \cap B" /> adalah himpunan anggota yang berada di <InlineMath math="A" /> dan di <InlineMath math="B" />, sedangkan **gabungan** <InlineMath math="A \cup B" /> memuat anggota di <InlineMath math="A" />, di <InlineMath math="B" />, atau di keduanya. **Komplemen** <InlineMath math="A'" /> adalah himpunan anggota semesta <InlineMath math="S" /> di luar <InlineMath math="A" />.
+
+Diagram Venn menunjukkan operasi ini sebagai daerah. Dalam model di sini, kamu menggeser himpunan untuk melihat irisan, menghitung anggota dengan prinsip inklusi dan eksklusi, dan menyelesaikan masalah survei.
 
 ## Irisan dan Gabungan
 
@@ -121,6 +123,8 @@ Model ini menggambar <InlineMath math="n(A \cup B)" /> untuk setiap nilai <Inlin
   }}
 />
 
+Karena garisnya bergradien <InlineMath math="-1" />, setiap tambahan satu anggota bersama langsung mengurangi ukuran gabungan sebesar satu agar tidak ada penghitungan ganda.
+
 ### Contoh Masalah Survei
 
 Di sebuah kelas berisi <InlineMath math="35" /> siswa, <InlineMath math="18" /> siswa suka sepak bola, <InlineMath math="15" /> siswa suka bulu tangkis, dan <InlineMath math="6" /> siswa suka keduanya. Tentukan **banyak siswa yang tidak suka keduanya**.
@@ -150,13 +154,19 @@ Cek dengan model: pada <InlineMath math="a = 18" />, <InlineMath math="b = 15" /
   chartConfig={{ value: { label: "Banyak siswa", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Cek: <InlineMath math="12 + 6 + 9 + 8 = 35" />. Isi daerah irisan lebih dulu, lalu daerah hanya, agar tidak ada siswa yang terhitung dua kali.
+Pastikan keempat daerah yang saling lepas berjumlah sama dengan banyak siswa di kelas:
+
+<BlockMath math="12 + 6 + 9 + 8 = 35" />
+
+Isi daerah irisan lebih dulu, lalu daerah hanya, agar tidak ada siswa yang terhitung dua kali.
 
 ## Tiga Himpunan
 
 Prinsip yang sama diperluas ke **tiga himpunan**, tetapi kini ada lebih banyak daerah tumpang tindih yang harus diperhitungkan. Setiap irisan dua himpunan dikurangkan sekali, dan daerah tengah ditambahkan kembali karena sudah terkurangi terlalu banyak:
 
 <BlockMath math="n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) + n(A \cap B \cap C)" />
+
+> Perhatikan tanda yang bergantian: himpunan tunggal menjumlahkan semua anggota, irisan dua himpunan menghapus hitungan ganda, dan irisan tiga mengembalikan anggota tengah yang sempat dihitung tiga kali lalu dikurangkan tiga kali.
 
 ### Delapan Daerah Tiga Himpunan
 
@@ -202,6 +212,8 @@ Tiga himpunan yang tumpang tindih membentuk delapan daerah. **Mulai dari daerah 
   }}
 />
 
+Geser <InlineMath math="k" /> ke atas untuk melihat ketiga lingkaran bertemu di satu irisan tengah, lalu turunkan hingga daerah irisan tiga itu menghilang sepenuhnya.
+
 ### Contoh Masalah Tiga Himpunan
 
 Sebanyak <InlineMath math="50" /> siswa ditanya tentang ekstrakurikuler. <InlineMath math="20" /> siswa ikut klub sains, <InlineMath math="18" /> klub matematika, dan <InlineMath math="15" /> klub seni. <InlineMath math="7" /> siswa ikut sains dan matematika, <InlineMath math="5" /> sains dan seni, <InlineMath math="4" /> matematika dan seni, dan <InlineMath math="2" /> siswa ikut ketiganya. Tentukan **banyak siswa yang tidak ikut klub mana pun**.
@@ -231,7 +243,9 @@ Jadi <InlineMath math="50 - 39 = 11" /> siswa tidak ikut klub mana pun. Grafik i
   chartConfig={{ value: { label: "Banyak siswa", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-Cek: <InlineMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />.
+Jumlah kedelapan daerah yang tidak tumpang tindih kembali tepat ke total siswa:
+
+<BlockMath math="2 + 5 + 3 + 2 + 10 + 9 + 8 + 11 = 50" />
 
 ## Kesalahan Umum tentang Operasi Himpunan
 
@@ -248,7 +262,7 @@ Kesalahan pertama paling sering muncul dalam soal survei. **Kurangkan irisan sek
 
 Soal-soal ini bergerak dari daftar anggota sampai masalah tiga himpunan. **Cek setiap jawaban dengan jumlah semua daerah**.
 
-1. Diketahui <InlineMath math="S = \{x : 1 \le x \le 12\}" />, <InlineMath math="P" /> adalah himpunan kelipatan <InlineMath math="3" />, dan <InlineMath math="Q" /> adalah himpunan bilangan genap. Daftarkan <InlineMath math="P \cap Q" /> dan <InlineMath math="(P \cup Q)'" />.
+1. Diketahui himpunan semesta bilangan bulat <InlineMath math="S = \{1, 2, \ldots, 12\}" />, <InlineMath math="P" /> adalah himpunan kelipatan <InlineMath math="3" />, dan <InlineMath math="Q" /> adalah himpunan bilangan genap. Daftarkan <InlineMath math="P \cap Q" /> dan <InlineMath math="(P \cup Q)'" />.
 
 2. Diketahui <InlineMath math="n(A) = 25" />, <InlineMath math="n(B) = 30" />, dan <InlineMath math="n(A \cup B) = 45" />. Tentukan <InlineMath math="n(A \cap B)" />.
 
@@ -260,16 +274,22 @@ Soal-soal ini bergerak dari daftar anggota sampai masalah tiga himpunan. **Cek s
 
 **Pembahasan 1**: <InlineMath math="P = \{3, 6, 9, 12\}" /> dan <InlineMath math="Q = \{2, 4, 6, 8, 10, 12\}" />, jadi <InlineMath math="P \cap Q = \{6, 12\}" />. **Gabungannya** adalah <InlineMath math="\{2, 3, 4, 6, 8, 9, 10, 12\}" />, jadi <InlineMath math="(P \cup Q)' = \{1, 5, 7, 11\}" />.
 
-**Pembahasan 2**: Susun ulang prinsip inklusi dan eksklusi:
+**Pembahasan 2**: Susun ulang prinsip inklusi dan eksklusi lalu cek hasilnya:
 
+<MathContainer>
 <BlockMath math="n(A \cap B) = 25 + 30 - 45 = 10" />
-
-Cek: <InlineMath math="25 + 30 - 10 = 45" />.
+<BlockMath math="25 + 30 - 10 = 45" />
+</MathContainer>
 
 **Pembahasan 3**: Sebanyak <InlineMath math="40 - 5 = 35" /> orang minum paling sedikit satu minuman:
 
+<MathContainer>
 <BlockMath math="n(K \cap T) = 22 + 19 - 35 = 6" />
+<BlockMath math="16 + 6 + 13 + 5 = 40" />
+</MathContainer>
 
-Cek: <InlineMath math="16 + 6 + 13 + 5 = 40" />.
+**Pembahasan 4**: <InlineMath math="A \cap B = \{6\}" />, jadi <InlineMath math="(A \cap B)'" /> berisi semua anggota kecuali <InlineMath math="6" />. **Gabungan komplemen** memberi hasil yang sama:
 
-**Pembahasan 4**: <InlineMath math="A \cap B = \{6\}" />, jadi <InlineMath math="(A \cap B)'" /> berisi semua anggota kecuali <InlineMath math="6" />. **Gabungan komplemen** <InlineMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" /> juga berisi semua anggota kecuali <InlineMath math="6" />, jadi kedua himpunan sama.
+<BlockMath math="A' \cup B' = \{1, 2, 3, 4, 5, 7, 8, 9, 10\}" />
+
+Kedua himpunan memuat semua anggota kecuali <InlineMath math="6" />, sehingga keduanya sama.
