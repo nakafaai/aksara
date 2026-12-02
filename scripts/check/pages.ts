@@ -27,7 +27,7 @@ const PagePlaceSchema = Schema.Struct({
   kind: Schema.Literals(["article", "lesson"]),
   locale: AppLocaleCodeSchema,
 });
-export type PagePlace = typeof PagePlaceSchema.Type;
+type PagePlace = typeof PagePlaceSchema.Type;
 
 /** Names the kind and the locale of a lesson or article page path. */
 export function pageKind(file: string): Option.Option<PagePlace> {

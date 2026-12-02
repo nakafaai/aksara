@@ -89,8 +89,11 @@ export const validateAssessmentReadinessEntries = Effect.fn(
       MutableHashMap.remove(available, identity);
     }
   }
-  const orphan = Option.getOrUndefined(
-    Arr.head(Arr.fromIterable(MutableHashMap.values(available)))
+  const orphan = available.pipe(
+    MutableHashMap.values,
+    Arr.fromIterable,
+    Arr.head,
+    Option.getOrUndefined
   );
   if (orphan !== undefined) {
     return yield* new AssessmentReadinessRegistryError({

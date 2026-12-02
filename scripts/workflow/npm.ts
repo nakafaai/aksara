@@ -31,7 +31,7 @@ const DOLLAR = "$";
 const DOWNLOAD_ACTION =
   "actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333";
 const SETUP_NODE_ACTION =
-  "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1";
+  "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce";
 const UPLOAD_ACTION =
   "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9";
 const JsonTextSchema = Schema.fromJsonString(Schema.Unknown);
@@ -239,7 +239,7 @@ export const verifyNpmWorkflow = Effect.fn("AksaraScripts.verifyNpmWorkflow")(
         Arr.findFirst(job.steps, ({ uses }) => uses === SETUP_NODE_ACTION)
       );
       yield* ensure(
-        setup?.with?.["node-version"] === "26.13.1",
+        setup?.with?.["node-version"] === "26.14.0",
         `npm ${owner} must use the repository Node runtime`
       );
       yield* ensure(

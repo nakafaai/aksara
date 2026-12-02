@@ -46,7 +46,7 @@ const HeadingOptionsSchema = Schema.Struct({
   base: Schema.String,
   strictReview: Schema.Boolean,
 });
-export type HeadingOptions = typeof HeadingOptionsSchema.Type;
+type HeadingOptions = typeof HeadingOptionsSchema.Type;
 
 /** Reads `--all`, `--strict-review`, and `--base <ref>` from the arguments. */
 export function headingOptions(args: readonly string[]): HeadingOptions {

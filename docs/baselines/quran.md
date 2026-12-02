@@ -29,15 +29,17 @@ download links. Al-Mukhtasar came from the documented official endpoint
 `/api/v1/translation/sura/indonesian_mokhtasar/{sura}` for surahs 1 through
 114. No intermediary repository is part of the new lineage.
 
-The Al-Mukhtasar digest starts SHA-256 with
-`aksara.quranenc.api-bundle.v1\n`. For each numeric file from 1 through 114 it
-adds `<name>\n<byte-count>\n`, the exact response bytes, and `\n`.
+The Al-Mukhtasar digest and the bundle digests below were computed with the
+bundle construction in force at that review: SHA-256 over a domain line, then
+`<name>\n<byte-count>\n`, the exact bytes, and `\n` for each file in order, the
+numeric response files from 1 through 114 for Al-Mukhtasar.
+`packages/corpus/quran/source/bundle.ts` owns the current construction and
+`packages/corpus/quran/source/policy.ts` the current pinned digests.
 
 The 2026-07-25 baseline data bundle contains 118 files and 11,506,941 bytes. Its SHA-256
 is `73e50fb15aac4cd95c86151cc43f002b5c76986584846e16d171bd0be99f58d7`.
-That digest starts with `aksara.quran.source-bundle.v2\n`, then adds each
-stable acquisition name, byte count, exact bytes, and newline in manifest
-order. Provider-owned source folders are only repository organization; they do
+It covers each stable acquisition name, byte count, and exact bytes in
+manifest order. Provider-owned source folders are only repository organization; they do
 not rewrite the pinned acquisition names or bytes.
 
 ## Pinned legal evidence

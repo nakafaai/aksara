@@ -120,7 +120,7 @@ function inspectProgram(
   });
   const { globalScope } = scopeManager;
   if (!globalScope) {
-    return Arr.fromIterable(MutableHashMap.values(found));
+    return found.pipe(MutableHashMap.values, Arr.fromIterable);
   }
   for (const reference of globalScope.through) {
     const identifier = reference.identifier.name;
@@ -157,7 +157,7 @@ function inspectProgram(
     add({ identifier, rule: "unknown-free-global" });
   }
 
-  return Arr.fromIterable(MutableHashMap.values(found));
+  return found.pipe(MutableHashMap.values, Arr.fromIterable);
 }
 
 /** Appends violations from an ESTree program attached to a unified node. */

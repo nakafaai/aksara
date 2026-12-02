@@ -14,12 +14,12 @@ const REPOSITORY_URL = "https://github.com/nakafaai/nakafa.com.git";
  * the nakafa.com main commit whose `scripts/osv` downloads with the job's token,
  * retries an outage for three minutes, and caches its checksummed scanner
  * (nakafa.com#2351), whose check leaves path names to the repository it judges
- * (nakafa.com#2354), whose compiler is @effect/tsgo 0.73.2 on tsrs
- * 7.1.0-beta.tsrs3 with its five new rules decided (nakafa.com#2763), and whose
- * Biome 2.6.8 and Ultracite 8.3.1 write mixed imports as separate type imports
- * (nakafa.com#2767), and whose Effect cohort is 4.1.5 (nakafa.com#2798).
+ * (nakafa.com#2354), whose Biome 2.6.8 and Ultracite 8.3.2 write mixed imports
+ * as separate type imports (nakafa.com#2767), and whose Effect cohort is 4.2.0
+ * with @effect/tsgo 0.74.1 on tsrs 7.1.0-beta.tsrs5 and
+ * sqlTaggedRowTypeToSqlSchema enabled (nakafa.com#2982).
  */
-export const NAKAFA_COMMIT = "dc6ef8f82e5cffbc6d5539b761006a2920b20c16";
+export const NAKAFA_COMMIT = "8d2123674497a0e54b5ac1f66726c85994377218";
 
 /** The steps of the native check, in the order they run. */
 const NativeStepSchema = Schema.Literals(["clone", "install", "check"]);

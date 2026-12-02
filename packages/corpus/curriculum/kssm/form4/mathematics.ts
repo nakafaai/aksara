@@ -1,4 +1,5 @@
 import { mathematicsStandards } from "#corpus/curriculum/kssm/documents";
+import { kssmForm4MathematicsFoundationNodes } from "#corpus/curriculum/kssm/form4/mathematics/foundations";
 import {
   kssmForm4CombinedProbabilityUnit,
   kssmForm4UngroupedDispersionUnit,
@@ -7,144 +8,7 @@ import { materialNode, unitNode } from "#corpus/curriculum/schema";
 
 /** The KSSM Form 4 Mathematics chapters, in the order of their DSKP. */
 export const kssmForm4MathematicsTopicNodes = [
-  unitNode({
-    children: [
-      materialNode({
-        key: "form-4-mathematics-quadratic-functions-and-equations-in-one-variable-quadratic-function",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.quadratic-function"],
-        order: 10,
-        outcomes: [
-          {
-            code: "Tingkatan 4, Standard Kandungan 1.1, Standard Pembelajaran 1.1.1 hingga 1.1.8",
-            ...mathematicsStandards,
-          },
-        ],
-      }),
-    ],
-    key: "form-4-mathematics-quadratic-functions-and-equations-in-one-variable",
-    materialCard: {
-      de: {
-        description: "Zeichne Parabeln und löse quadratische Gleichungen.",
-        title: "Quadratische Funktionen und Gleichungen in einer Variablen",
-      },
-      en: {
-        description: "Sketch parabolas and solve quadratic equations.",
-        title: "Quadratic Functions and Equations in One Variable",
-      },
-      id: {
-        description: "Gambar parabola dan selesaikan persamaan kuadrat.",
-        title: "Fungsi dan Persamaan Kuadrat Satu Variabel",
-      },
-      ms: {
-        description: "Lakar parabola dan selesaikan persamaan kuadratik.",
-        title: "Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah",
-      },
-    },
-    order: 10,
-    translations: {
-      de: {
-        routeSlug: "quadratische-funktionen-und-gleichungen-in-einer-variablen",
-        title: "Quadratische Funktionen und Gleichungen in einer Variablen",
-      },
-      en: {
-        routeSlug: "quadratic-functions-and-equations-in-one-variable",
-        title: "Quadratic Functions and Equations in One Variable",
-      },
-      id: {
-        routeSlug: "fungsi-dan-persamaan-kuadrat-satu-variabel",
-        title: "Fungsi dan Persamaan Kuadrat Satu Variabel",
-      },
-      ms: {
-        routeSlug: "fungsi-dan-persamaan-kuadratik-dalam-satu-pemboleh-ubah",
-        title: "Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah",
-      },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "form-4-mathematics-number-bases-number-base",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.number-base"],
-        order: 10,
-        outcomes: [
-          {
-            code: "Tingkatan 4, Standard Kandungan 2.1",
-            ...mathematicsStandards,
-          },
-        ],
-      }),
-    ],
-    key: "form-4-mathematics-number-bases",
-    materialCard: {
-      de: {
-        description: "Lies Stellenwerte, rechne um, addiere und subtrahiere.",
-        title: "Zahlensysteme",
-      },
-      en: {
-        description: "Read place value, convert bases, add and subtract.",
-        title: "Number Bases",
-      },
-      id: {
-        description: "Baca nilai tempat, ubah basis, jumlahkan, dan kurangkan.",
-        title: "Basis Bilangan",
-      },
-      ms: {
-        description: "Baca nilai tempat, tukar asas, tambah dan tolak.",
-        title: "Asas Nombor",
-      },
-    },
-    order: 20,
-    translations: {
-      de: { routeSlug: "zahlensysteme", title: "Zahlensysteme" },
-      en: { routeSlug: "number-bases", title: "Number Bases" },
-      id: { routeSlug: "basis-bilangan", title: "Basis Bilangan" },
-      ms: { routeSlug: "asas-nombor", title: "Asas Nombor" },
-    },
-  }),
-  unitNode({
-    key: "form-4-mathematics-logical-reasoning",
-    order: 30,
-    translations: {
-      de: { routeSlug: "logisches-schliessen", title: "Logisches Schließen" },
-      en: { routeSlug: "logical-reasoning", title: "Logical Reasoning" },
-      id: { routeSlug: "penalaran-logis", title: "Penalaran Logis" },
-      ms: { routeSlug: "penaakulan-logik", title: "Penaakulan Logik" },
-    },
-  }),
-  unitNode({
-    key: "form-4-mathematics-operations-on-sets",
-    order: 40,
-    translations: {
-      de: { routeSlug: "mengenoperationen", title: "Mengenoperationen" },
-      en: { routeSlug: "operations-on-sets", title: "Operations on Sets" },
-      id: { routeSlug: "operasi-himpunan", title: "Operasi Himpunan" },
-      ms: { routeSlug: "operasi-set", title: "Operasi Set" },
-    },
-  }),
-  unitNode({
-    key: "form-4-mathematics-network-in-graph-theory",
-    order: 50,
-    translations: {
-      de: {
-        routeSlug: "netzwerke-in-der-graphentheorie",
-        title: "Netzwerke in der Graphentheorie",
-      },
-      en: {
-        routeSlug: "network-in-graph-theory",
-        title: "Network in Graph Theory",
-      },
-      id: {
-        routeSlug: "jaringan-dalam-teori-graf",
-        title: "Jaringan dalam Teori Graf",
-      },
-      ms: {
-        routeSlug: "rangkaian-dalam-teori-graf",
-        title: "Rangkaian dalam Teori Graf",
-      },
-    },
-  }),
+  ...kssmForm4MathematicsFoundationNodes,
   unitNode({
     children: [
       materialNode({
@@ -200,7 +64,39 @@ export const kssmForm4MathematicsTopicNodes = [
     },
   }),
   unitNode({
+    children: [
+      materialNode({
+        key: "form-4-mathematics-graphs-of-motion-motion-graph",
+        level: "lesson",
+        materialKeys: ["lesson.mathematics.motion-graph"],
+        order: 10,
+        outcomes: [
+          {
+            code: "Tingkatan 4, Standard Kandungan 7.1 hingga 7.2",
+            ...mathematicsStandards,
+          },
+        ],
+      }),
+    ],
     key: "form-4-mathematics-graphs-of-motion",
+    materialCard: {
+      de: {
+        description: "Lies Geschwindigkeit und Weg aus Diagrammen ab.",
+        title: "Bewegungsdiagramme",
+      },
+      en: {
+        description: "Read speed and distance from motion graphs.",
+        title: "Graphs of Motion",
+      },
+      id: {
+        description: "Baca kelajuan dan jarak dari grafik gerak.",
+        title: "Grafik Gerak",
+      },
+      ms: {
+        description: "Baca laju dan jarak daripada graf gerakan.",
+        title: "Graf Gerakan",
+      },
+    },
     order: 70,
     translations: {
       de: { routeSlug: "bewegungsdiagramme", title: "Bewegungsdiagramme" },
@@ -212,7 +108,39 @@ export const kssmForm4MathematicsTopicNodes = [
   kssmForm4UngroupedDispersionUnit,
   kssmForm4CombinedProbabilityUnit,
   unitNode({
+    children: [
+      materialNode({
+        key: "form-4-mathematics-consumer-mathematics-financial-management-financial-planning",
+        level: "lesson",
+        materialKeys: ["lesson.mathematics.financial-planning"],
+        order: 10,
+        outcomes: [
+          {
+            code: "Tingkatan 4, Standard Kandungan 10.1",
+            ...mathematicsStandards,
+          },
+        ],
+      }),
+    ],
     key: "form-4-mathematics-consumer-mathematics-financial-management",
+    materialCard: {
+      de: {
+        description: "Stelle ein Budget auf und plane ein Sparziel.",
+        title: "Finanzplanung",
+      },
+      en: {
+        description: "Build a budget and plan a savings goal.",
+        title: "Financial Management",
+      },
+      id: {
+        description: "Susun anggaran dan rencanakan target tabungan.",
+        title: "Pengelolaan Keuangan",
+      },
+      ms: {
+        description: "Bina belanjawan dan rancang sasaran simpanan.",
+        title: "Pengurusan Kewangan",
+      },
+    },
     order: 100,
     translations: {
       de: {

@@ -76,8 +76,9 @@ const items = makeItems(
   ])
 );
 
-const itemSummary = await Effect.runPromise(
-  digestItems(Stream.fromIterable(items))
+const itemSummary = await Stream.fromIterable(items).pipe(
+  digestItems,
+  Effect.runPromise
 );
 
 /** Current release manifest used by publication signer tests. */

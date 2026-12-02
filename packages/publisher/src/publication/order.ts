@@ -34,7 +34,7 @@ interface HeadOrderFailures<
  * Proves one head follows the previous head in canonical order, then advances
  * the stream state to this head.
  */
-export function advanceHeadOrder<Head extends ContentHead, Duplicate, Order>(
+function advanceHeadOrder<Head extends ContentHead, Duplicate, Order>(
   state: HeadOrderState,
   head: Head,
   failures: HeadSequenceFailures<Head, Duplicate, Order>
@@ -100,6 +100,8 @@ export function orderPublishedHeads<Head extends ContentHead, E, R, Failure>(
 export function withTrailingAbsence<A, E, R>(stream: Stream.Stream<A, E, R>) {
   return stream.pipe(
     Stream.map(Option.some),
-    Stream.concat(Stream.fromEffectRepeat(Effect.succeed(Option.none<A>())))
+    Stream.concat(
+      Option.none<A>().pipe(Effect.succeed, Stream.fromEffectRepeat)
+    )
   );
 }

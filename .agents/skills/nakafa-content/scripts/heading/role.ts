@@ -7,7 +7,7 @@ import type { LessonVoiceLocale } from "#nakafa-content/voice/types";
  * scaffold: the same mistakes, examples, practice, solutions, and summary
  * sections that a template adds to every lesson whatever its topic.
  */
-export type SectionRole =
+type SectionRole =
   | "examples"
   | "mistakes"
   | "practice"
@@ -99,7 +99,7 @@ export function sectionRole(
 }
 
 /** One H2 section of a page's scaffold tail, with the role its heading announces. */
-export interface TailSection {
+interface TailSection {
   readonly heading: OutlineHeading;
   readonly role: SectionRole;
 }

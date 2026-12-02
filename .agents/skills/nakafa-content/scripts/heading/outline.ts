@@ -76,7 +76,7 @@ function issueAt(heading: OutlineHeading, rule: string): LessonVoiceIssue {
  * section the second subsection it lacks. No heading is exempt, including
  * worked-solution subsections in any locale.
  */
-export function findLoneSubsections(
+function findLoneSubsections(
   headings: readonly OutlineHeading[]
 ): LessonVoiceIssue[] {
   const issues: LessonVoiceIssue[] = [];

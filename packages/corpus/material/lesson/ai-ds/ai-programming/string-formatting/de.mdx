@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Formatierung von Strings",
-    description: "Formatiere Python-Ausgaben mit str.format(), F-Strings, Feldbreite, Ausrichtung, Genauigkeit und Vorzeichen.",
+    description: "Formatiere Python Ausgaben mit str.format, F-Strings, Feldbreite, Ausrichtung, Genauigkeit und Vorzeichen.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2026-08-22",
     dateModified: "2026-09-19",
@@ -64,6 +64,8 @@ Das Diagramm vergleicht denselben Text **links, rechts und mittig** in einer fes
   `}
 />
 
+Die Tabelle fasst diese drei Ausrichtungssymbole samt ihrem Standardverhalten zusammen:
+
 | Symbol | Name | Verhalten | Standard für |
 |--------|------|----------|-------------|
 | `<` | Links | Text links, Abstand rechts | Strings |
@@ -117,6 +119,8 @@ Eine Breite von <InlineMath math="15" /> lässt <InlineMath math="15-3=12" /> Sp
     ],
   }}
 />
+
+Alle drei Zeilen bleiben genau fünfzehn Spalten breit, und nur die Aufteilung der zwölf Füllspalten rund um den Text verschiebt sich.
 
 ## Argumentreferenzmethoden
 
@@ -193,6 +197,8 @@ Die Bedeutung der Präzision hängt vom Darstellungstyp ab. Bei `f` und `e` best
 | `g/G` | Signifikante Ziffern | `{:.3g}` <InlineMath math="\rightarrow" /> `124` |
 
 ### Vorzeichenoptionen
+
+Neben der Nachkommastellenzahl lässt sich das Vorzeichen vor jeder Zahl festlegen, damit Spalten mit positiven und negativen Werten sauber untereinander stehen.
 
 <Mermaid
   title={<>Wie Zeichen in Zahlen erscheinen</>}
@@ -295,6 +301,8 @@ Jede zusätzliche Stelle Genauigkeit verkleinert den Rundungsfehler ungefähr um
   chartConfig={{ value: { label: "Rundungsfehler", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Wähle gerade so viele Nachkommastellen, dass Tabellen gut lesbar bleiben, ohne für die Analyse wichtige Genauigkeit abzuschneiden.
+
 ## Formatierte Strings und dynamische Vorlagen
 
 F-Strings gibt es seit Python 3.6. Sie werten **Ausdrücke innerhalb der Ersetzungsfelder** aus, sobald die Codezeile ausgeführt wird. Bei `f"Alter im nächsten Jahr: {age + 1}"` berechnet Python zuerst `age + 1` und setzt dann die Summe in den Text ein.
@@ -335,6 +343,8 @@ print(f'Fläche: {math.pi * radius**2:.2f} cm²') # Ausgabe: Fläche: 102.07 cm�
 
 ### Eine Formatspezifikation lesen
 
+Alle Formatierungsoptionen stehen nach dem Doppelpunkt in einer festen Reihenfolge, damit Python auch komplexe Angaben eindeutig liest.
+
 <Mermaid
   title={<>Reihenfolge innerhalb eines Formatbezeichners</>}
   description={<>Folge der Reihenfolge vom Füllzeichen bis zum Darstellungstyp.</>}
@@ -358,3 +368,5 @@ print(f'Fläche: {math.pi * radius**2:.2f} cm²') # Ausgabe: Fläche: 102.07 cm�
 Probiere `"{value:*^+10.2f}".format(value=12.3)` aus. Die Ausgabe lautet `**+12.30**`. Der Typ `f` mit Präzision `2` erzeugt `12.30`, das Pluszeichen ergänzt ein Zeichen, und vier Füllzeichen vervollständigen die **Mindestbreite von zehn Zeichen**. Die Ausrichtung `^` verteilt diese vier Füllzeichen gleichmäßig: zwei links und zwei rechts.
 
 Die Formatierung erzeugt ein neues [Stringobjekt](/de/faecher/ki-und-data-science/ki-programmierung/strings-als-objekte). Die Zahl `12.3` bleibt unverändert. Du kannst sie weiterhin für eine andere Berechnung verwenden.
+
+> Eine Formatspezifikation ändert nur die Textdarstellung und rundet oder verändert niemals den gespeicherten Zahlenwert im Speicher. Trenne Rechengenauigkeit stets von der Anzeigeformatierung.

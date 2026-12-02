@@ -35,7 +35,7 @@ function abortProgram(client: HttpClient.HttpClient) {
   return runAbortCommand({ command: "abort", releaseId }).pipe(
     Effect.provideService(
       ConfigProvider.ConfigProvider,
-      ConfigProvider.fromUnknown(Rec.fromEntries(abortValues))
+      abortValues.pipe(Rec.fromEntries, ConfigProvider.fromUnknown)
     ),
     Effect.provideService(HttpClient.HttpClient, client)
   );

@@ -16,9 +16,9 @@ import { maskBalancedQuotations } from "#nakafa-content/voice/text";
 import type { LessonVoiceLocale } from "#nakafa-content/voice/types";
 
 /** Paragraphs above this visible word count ask for a readability review. */
-export const REVIEW_PARAGRAPH_WORDS = 85;
+const REVIEW_PARAGRAPH_WORDS = 60;
 /** Paragraphs above this visible word count block as walls of text. */
-export const BLOCK_PARAGRAPH_WORDS = 120;
+const BLOCK_PARAGRAPH_WORDS = 85;
 
 const WORD_PATTERN = /[\p{L}\p{N}]+/gu;
 const VISUAL_TEXT_PROPS = HashSet.make("description", "footer", "title");
@@ -45,6 +45,28 @@ const STIFF_FORMAL_PATTERNS: Record<LessonVoiceLocale, RegExp> = {
   ms: /\b(?:tersebut|merupakan|yakni|adapun|oleh\s+yang\s+demikian|oleh\s+kerana\s+itu|sehubungan\s+dengan\s+itu|berdasarkan\s+perkara\s+tersebut|dapat\s+dirumuskan\s+bahawa|perlu\s+diingat\s+bahawa)\b/iu,
 };
 
+/**
+ * Copy-paste generic visual takeaway filler that fails to tell the learner what
+ * to actually observe in a visual.
+ */
+const GENERIC_TAKEAWAY_PATTERNS: Record<LessonVoiceLocale, RegExp> = {
+  de: /\b(?:Die\s+Darstellung\s+oben\s+bestätigt\s+den\s+zentralen\s+Zusammenhang|Das\s+Diagramm\s+oben\s+bestätigt\s+den\s+Zusammenhang)\b/iu,
+  en: /\b(?:The\s+visual\s+above\s+confirms\s+the\s+core\s+relationship|The\s+diagram\s+above\s+confirms\s+the\s+main\s+relationship)\b/iu,
+  id: /\b(?:Visual\s+di\s+atas\s+menegaskan\s+hubungan\s+utama|Visual\s+di\s+atas\s+menunjukkan\s+hubungan\s+utama)\b/iu,
+  ms: /\b(?:Visual\s+di\s+atas\s+mengesahkan\s+hubungan\s+utama|Rajah\s+di\s+atas\s+menunjukkan\s+hubungan\s+utama)\b/iu,
+};
+
+/**
+ * Copy-paste stock transition sentences that turn lessons or try-out solutions
+ * into mechanical templates instead of personalized teaching.
+ */
+const STOCK_TEMPLATE_PATTERNS: Record<LessonVoiceLocale, RegExp> = {
+  de: /^(?:Schauen\s+wir\s+uns\s+an,\s+warum\s+diese\s+typischen\s+Fehlerquellen\s+nicht\s+stimmen|Warum\s+die\s+anderen\s+Optionen\s+falsch\s+sind|Die\s+anderen\s+Optionen\s+sind\s+falsch)\.?$/iu,
+  en: /^(?:Let\s+us\s+check\s+why\s+these\s+common\s+trap\s+choices\s+miss\s+the\s+mark|Why\s+the\s+other\s+options\s+fail|Let\s+us\s+examine\s+why\s+the\s+other\s+options\s+are\s+incorrect|The\s+other\s+options\s+are\s+wrong)\.?$/iu,
+  id: /^(?:Mari\s+kita\s+periksa\s+mengapa\s+pilihan\s+pengecoh\s+berikut\s+kurang\s+tepat|Pilihan\s+lain\s+keliru|Mengapa\s+pilihan\s+lain\s+(?:keliru|salah)|Mari\s+kita\s+(?:uji|bedah)\s+setiap\s+pilihan\s+pengecoh)\.?$/iu,
+  ms: /^(?:Mari\s+kita\s+semak\s+mengapa\s+pilihan\s+pengalih\s+berikut\s+kurang\s+tepat|Pilihan\s+lain\s+(?:salah|keliru)|Mengapa\s+pilihan\s+lain\s+(?:salah|keliru))\.?$/iu,
+};
+
 /** Counts visible authored words in one text fragment. */
 function countWords(text: string): number {
   return text.match(WORD_PATTERN)?.length ?? 0;
@@ -68,12 +90,14 @@ function visualAttributeText(attribute: MdxAttribute): string {
   return text;
 }
 
-/** Checks word density, unit-scaling workarounds, and stiff phrasing in one paragraph. */
+/** Checks word density, unit-scaling workarounds, stiff phrasing, generic takeaways, and stock templates in one paragraph. */
 function paragraphFindings(
   node: MdxNode,
   line: number,
   scalePattern: RegExp,
-  formalPattern: RegExp
+  formalPattern: RegExp,
+  genericTakeawayPattern: RegExp,
+  stockTemplatePattern: RegExp
 ): HeadingFinding[] {
   const findings: HeadingFinding[] = [];
   const unquoted = maskBalancedQuotations(visibleProse(node));
@@ -109,6 +133,24 @@ function paragraphFindings(
       line,
       message: `Replace stiff textbook wording '${formalMatch[0]}' with direct teacher voice.`,
       rule: "stiff-formal-prose",
+    });
+  }
+  const takeawayMatch = genericTakeawayPattern.exec(unquoted);
+  if (takeawayMatch !== null) {
+    findings.push({
+      blocking: true,
+      line,
+      message: `Replace generic visual takeaway filler '${takeawayMatch[0]}' with a specific observation about what this visual shows.`,
+      rule: "generic-visual-takeaway",
+    });
+  }
+  const templateMatch = stockTemplatePattern.exec(unquoted.trim());
+  if (templateMatch !== null) {
+    findings.push({
+      blocking: true,
+      line,
+      message: `Replace copy-paste template transition '${templateMatch[0]}' with personalized phrasing tied to the exact misconception or concept in this problem.`,
+      rule: "stock-template-prose",
     });
   }
   return findings;
@@ -156,12 +198,21 @@ function findProseCohesionFindings(
   const findings: HeadingFinding[] = [];
   const scalePattern = UNIT_SCALING_PATTERNS[locale];
   const formalPattern = STIFF_FORMAL_PATTERNS[locale];
+  const genericTakeawayPattern = GENERIC_TAKEAWAY_PATTERNS[locale];
+  const stockTemplatePattern = STOCK_TEMPLATE_PATTERNS[locale];
 
   visitMdxNodes(tree, (node) => {
     const line = node.position?.start?.line ?? 1;
     if (node.type === "paragraph") {
       findings.push(
-        ...paragraphFindings(node, line, scalePattern, formalPattern)
+        ...paragraphFindings(
+          node,
+          line,
+          scalePattern,
+          formalPattern,
+          genericTakeawayPattern,
+          stockTemplatePattern
+        )
       );
       return;
     }
@@ -180,7 +231,7 @@ function findProseCohesionFindings(
  * - No dangling colons followed by another plain paragraph.
  * - No axis-scaling workaround hacks in prose or visual text.
  * - No stiff textbook connectors (`tersebut`, `merupakan`, `yakni`, `adapun`, etc.).
- * - No dense walls of text (> 85 words review, > 120 words blocking).
+ * - No dense walls of text (> 60 words review, > 85 words blocking).
  */
 export function findCohesionFindings(
   locale: LessonVoiceLocale,

@@ -12,7 +12,7 @@ import type { DocumentParts } from "#nakafa-content/points/document";
  * 20 November 2026). Tables are HTML and layout components are markup, so
  * neither is a catalog figure to begin with.
  */
-export const STANDARD_VISUALS = HashSet.make(
+const STANDARD_VISUALS = HashSet.make(
   "BarChart",
   "Chart",
   "FunctionChart",

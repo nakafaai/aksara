@@ -17,6 +17,30 @@ export const kssmForm5BiologyEcologyNodes = [
           },
         ],
       }),
+      materialNode({
+        key: "form-5-biology-biodiversity-classification-system",
+        level: "lesson",
+        materialKeys: ["lesson.biology.classification-system"],
+        order: 20,
+        outcomes: [
+          {
+            code: "Form 5, Content Standard 23.1",
+            ...biologyStandards,
+          },
+        ],
+      }),
+      materialNode({
+        key: "form-5-biology-biodiversity-virus-role",
+        level: "lesson",
+        materialKeys: ["lesson.biology.virus-role"],
+        order: 30,
+        outcomes: [
+          {
+            code: "Form 5, Content Standard 23.3",
+            ...biologyStandards,
+          },
+        ],
+      }),
     ],
     key: "form-5-biology-biodiversity",
     materialCard: {
@@ -49,7 +73,39 @@ export const kssmForm5BiologyEcologyNodes = [
     },
   }),
   unitNode({
+    children: [
+      materialNode({
+        key: "form-5-biology-ecosystem-ecosystem",
+        level: "lesson",
+        materialKeys: ["lesson.biology.ecosystem"],
+        order: 10,
+        outcomes: [
+          {
+            code: "Form 5, Content Standards 24.1 to 24.2",
+            ...biologyStandards,
+          },
+        ],
+      }),
+    ],
     key: "form-5-biology-ecosystem",
+    materialCard: {
+      de: {
+        description: "Berechne Energieflüsse und schätze Populationen.",
+        title: "Ökosystem",
+      },
+      en: {
+        description: "Calculate energy flow and estimate populations.",
+        title: "Ecosystem",
+      },
+      id: {
+        description: "Hitung aliran energi dan taksir ukuran populasi.",
+        title: "Ekosistem",
+      },
+      ms: {
+        description: "Kira aliran tenaga dan anggar saiz populasi.",
+        title: "Ekosistem",
+      },
+    },
     order: 90,
     translations: {
       de: { routeSlug: "oekosystem", title: "Ökosystem" },
@@ -72,23 +128,35 @@ export const kssmForm5BiologyEcologyNodes = [
           },
         ],
       }),
+      materialNode({
+        key: "form-5-biology-environmental-sustainability-environmental-sustainability",
+        level: "lesson",
+        materialKeys: ["lesson.biology.environmental-sustainability"],
+        order: 20,
+        outcomes: [
+          {
+            code: "Form 5, Content Standards 25.1 to 25.4",
+            ...biologyStandards,
+          },
+        ],
+      }),
     ],
     key: "form-5-biology-environmental-sustainability",
     materialCard: {
       de: {
-        description: "Versteh, wie der Klimawandel unsere Zukunft prägt.",
+        description: "Miss Verschmutzung, schütz Natur, versteh Klimawandel.",
         title: "Ökologische Nachhaltigkeit",
       },
       en: {
-        description: "See how climate change shapes a sustainable future.",
+        description: "Measure pollution, protect nature, see climate change.",
         title: "Environmental Sustainability",
       },
       id: {
-        description: "Pahami cara perubahan iklim memengaruhi masa depan.",
+        description: "Ukur pencemaran, lindungi alam, pahami perubahan iklim.",
         title: "Kelestarian Lingkungan",
       },
       ms: {
-        description: "Fahami cara perubahan iklim membentuk masa depan.",
+        description: "Ukur pencemaran, lindungi alam, fahami perubahan iklim.",
         title: "Kelestarian Alam Sekitar",
       },
     },

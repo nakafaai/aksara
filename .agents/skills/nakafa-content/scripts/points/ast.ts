@@ -5,7 +5,7 @@ export type ArrayExpressionNode = EstreeNode & {
   type: "ArrayExpression";
 };
 
-export type CallExpressionNode = EstreeNode & {
+type CallExpressionNode = EstreeNode & {
   arguments: unknown[];
   type: "CallExpression";
 };

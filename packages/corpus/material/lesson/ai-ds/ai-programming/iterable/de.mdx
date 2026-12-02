@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Iterables",
-    description: "Nutze Python-Iterables in Schleifen, für Mitgliedschafts- und Wahrheitsprüfungen sowie zum Entpacken nach Position.",
+    description: "Nutze Python Iterables in Schleifen, für Mitgliedschaftsprüfungen, Wahrheitsprüfungen sowie zum Entpacken nach Position.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2026-08-22",
     dateModified: "2026-09-07",
@@ -96,6 +96,8 @@ Jede Runde von `for item in [3, 8, 1, 6]` ruft einmal `next()` auf und liefert e
   ]}
   chartConfig={{ value: { label: "Laufende Summe", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+Eine `for`-Schleife liest nicht die gesamte Sequenz auf einmal ein, sondern holt pro Schritt genau ein Element über `next()`, bis die Quelle erschöpft ist.
 
 ## Mitgliedschaftsoperatoren
 
@@ -275,13 +277,15 @@ Prüf die Liste `[3, 8, 1, 6]` gegen die Bedingung `v > 5`. Die zwei magentafarb
     ],
   }}
   labels={{
-    "limit": "v > 5",
+    limit: <InlineMath math="v > 5" />,
     "value-a": "3",
     "value-b": "8",
     "value-c": "1",
     "value-d": "6",
   }}
 />
+
+Sobald `any()` den Wert `8` erreicht, endet die Prüfung mit `True`, während `all()` bereits beim ersten Wert `3` mit `False` abbricht.
 
 ## Entpackoperator
 
@@ -433,3 +437,7 @@ Ein Name mit Stern nimmt jedes Element, das kein anderer Name nimmt, und ist imm
     "tail": <code>last</code>,
   }}
 />
+
+Ziele mit Stern halten das Entpacken bei wechselnder Länge flexibel, weil feste Namen ihren Platz sichern und der Stern den gesamten Rest als Liste einsammelt.
+
+> Das Iterable-Protokoll verbindet `for`-Schleifen, `any()` und `all()` sowie das Entpacken mit Stern. Sobald ein Objekt Iteration unterstützt, funktionieren all diese Python-Werkzeuge sofort darauf.

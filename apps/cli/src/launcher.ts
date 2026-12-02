@@ -119,7 +119,7 @@ const reportLauncherError = (
   error: CliLaunchError | CliPackageError | InfoArgumentsError
 ) =>
   Match.valueTags(error, {
-    CliLaunchError: (launch) => Console.error(launcherMessage(launch)),
+    CliLaunchError: (launch) => launch.pipe(launcherMessage, Console.error),
     CliPackageError: () =>
       Console.error(
         "The installed Aksara CLI package metadata is unavailable or invalid. Reinstall @nakafa/aksara-cli."

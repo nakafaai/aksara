@@ -59,10 +59,10 @@ export function countVisuals(
 
 /** Sums the counts of every component name. */
 function total(counts: HashMap.HashMap<string, number>): number {
-  return Arr.reduce(
-    Arr.fromIterable(HashMap.values(counts)),
-    0,
-    (sum, count) => sum + count
+  return counts.pipe(
+    HashMap.values,
+    Arr.fromIterable,
+    Arr.reduce(0, (sum, count) => sum + count)
   );
 }
 

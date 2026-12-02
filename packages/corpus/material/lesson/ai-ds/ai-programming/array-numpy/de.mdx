@@ -13,6 +13,8 @@ NumPy hilft Python, numerische Daten effizient zu verarbeiten. Python-Listen kö
 
 Das zentrale [Objekt `ndarray`](https://numpy.org/doc/stable/) ist ein n-dimensionaler Behälter fester Größe, dessen Elemente einen gemeinsamen Datentyp besitzen. Dadurch kann ein einziger Ausdruck dieselbe Operation auf das gesamte Array anwenden.
 
+> Stell dir ein NumPy-Array wie einen Eierkarton mit identischen Fächern vor. Da jedes Fach denselben Datentyp in einem kompakten Block speichert, kann der Rechner tausende Zahlen gleichzeitig verarbeiten, ohne jeden Eintrag einzeln zu prüfen.
+
 NumPy-Arrays bieten die folgenden Vorteile für die wissenschaftliche Programmierung:
 
 1. **Effiziente numerische Schleifen** in kompiliertem Maschinencode
@@ -194,6 +196,8 @@ Eine verschachtelte Liste wird zu einem zweidimensionalen Array. `np.array([[1, 
   }}
 />
 
+Das Tupel `(2, 3)` nennt die Größe jeder Achse der Reihe nach: zwei Schritte entlang `axis 0` und drei Schritte entlang `axis 1`, also sechs Elemente im Raster.
+
 ## Funktionen zum Erstellen von Arrays
 
 Jedes Element von Hand zu schreiben lohnt sich nur für sehr kleine Beispiele. NumPy bringt deshalb eigene Erzeugungsfunktionen mit, die ein **Array aus einer Regel** statt aus einer literalen Liste aufbauen, wodurch der Code kurz bleibt und die Form ausdrücklich dasteht. Die folgenden Funktionen bilden drei Gruppen: Arrays mit einem konstanten Wert, Arrays mit Zufallszahlen und Arrays nach einem mathematischen Muster.
@@ -310,7 +314,7 @@ print(a)
   ]}
 />
 
-### Mathematische Funktionen
+### Koordinatenregeln für Arrays
 
 `np.fromfunction` übergibt **Arrays mit Indexkoordinaten** an deine Funktion. Hier erhält `f(i, j)` die Zeilenindizes in `i` und die Spaltenindizes in `j`. Die Addition `i + j` erfolgt elementweise: An Position `[1, 2]` steht deshalb `3`.
 
@@ -421,6 +425,8 @@ Vergleich die zwei Punktreihen unten. `np.linspace(0, 10, 5)` teilt das Interval
     "ar-row": "np.arange(0, 10, 2.5)",
   }}
 />
+
+Wähle `np.linspace`, wenn Punktzahl und beide Intervallenden exakt feststehen, und greife zu `np.arange`, wenn eine feste Schrittweite entscheidend ist.
 
 ## Arrays aus Sequenzen
 
@@ -616,3 +622,27 @@ Arithmetik auf einem Array wirkt auf jedes Element zugleich, ohne Schleife. Für
     },
   ]}
 />
+
+Jede Operation greift nur auf die Zahl am selben Index zu, sodass sofort sichtbar wird, wie stark das Quadrieren über Addition und Verdopplung hinauswächst.
+
+In Data-Science-Experimenten liefert jeder Sensor ein NumPy-Array wiederholter Messwerte, deren Mittelwert, Spannweite und Abweichung vom Sollwert sich direkt zusammenfassen lassen:
+
+<ReadingSpreadLab
+  title={<>Streuung der Messwert-Arrays dreier Sensoren</>}
+  description={<>Vergleiche drei Arrays aus Sensormessungen mit dem Sollwert <InlineMath math="10" />, um Genauigkeit und Streuung zu erkennen.</>}
+  actual={10}
+  students={[
+    { name: "Sensor A", readings: [9.9, 10.0, 10.1, 10.0] },
+    { name: "Sensor B", readings: [9.4, 9.5, 9.5, 9.6] },
+    { name: "Sensor C", readings: [9.2, 10.1, 10.7, 9.8] },
+  ]}
+  labels={{
+    mean: <>Array-Mittelwert</>,
+    offset: <>Abweichung vom Sollwert</>,
+    range: <>Spannweite</>,
+    student: "Sensor-Array wählen",
+    viewLabel: "Streuungsskala der Messwert-Arrays dreier Sensoren im Vergleich zum Sollwert",
+  }}
+/>
+
+Wechsle oben zwischen den Sensoren, um die Arrays zu vergleichen: Sensor A liegt eng am Sollwert, Sensor B streut kaum aber verschiebt sich systematisch, und Sensor C streut breit mit großer Spannweite.

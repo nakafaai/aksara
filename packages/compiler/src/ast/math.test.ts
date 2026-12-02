@@ -91,6 +91,7 @@ describe("MathVisual authored syntax", () => {
     "cameraFov",
     "rendererOnly",
     "data-test",
+    "footer",
   ])("rejects the unexpected %s component prop", (name) =>
     Effect.gen(function* () {
       const error = yield* rejectMathVisual(
@@ -105,16 +106,7 @@ describe("MathVisual authored syntax", () => {
     })
   );
 
-  it.effect("accepts a footer its author wrote under the visual", () =>
-    validateMathSource(`<MathVisual
-      title={<>A diagonal</>}
-      description={<>A segment from corner to corner.</>}
-      footer={<>It rises one unit for each unit to the right.</>}
-      scene={${planeScene()}}
-    />`)
-  );
-
-  it.effect.each(["title", "description", "footer"])(
+  it.effect.each(["title", "description"])(
     "rejects a duplicate %s component prop",
     (name) =>
       Effect.gen(function* () {

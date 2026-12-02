@@ -195,9 +195,11 @@ function join(segments: readonly Segment[]) {
     let key = from;
     let next = Option.none<Segment>();
     do {
-      next = Arr.findFirst(
-        Arr.flatten(Option.toArray(MutableHashMap.get(byKey, key))),
-        (segment) => !MutableHashSet.has(used, segment.index)
+      next = byKey.pipe(
+        MutableHashMap.get(key),
+        Option.toArray,
+        Arr.flatten,
+        Arr.findFirst((segment) => !MutableHashSet.has(used, segment.index))
       );
       if (Option.isSome(next)) {
         const segment = next.value;

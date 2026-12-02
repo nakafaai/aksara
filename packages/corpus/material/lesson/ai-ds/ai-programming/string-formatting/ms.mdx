@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Pemformatan Rentetan",
-    description: "Gunakan format(), f-string, lebar lajur, penjajaran, kepersisan nombor, tanda dan pengendalian ralat untuk membentuk output teks Python.",
+    description: "Gunakan kaedah format, f-string, lebar lajur, penjajaran, kepersisan nombor, tanda dan pengendalian ralat untuk membentuk output teks Python.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2025-09-18",
     dateModified: "2026-09-19",
@@ -64,6 +64,8 @@ Rajah ini membandingkan teks yang sama yang diletakkan **di kiri, di kanan dan d
   `}
 />
 
+Jadual ini meringkaskan ketiga-tiga simbol penjajaran bersama jenis data lalainya:
+
 | Simbol | Nama | Tingkah Laku | Lalai untuk |
 |--------|------|----------|-------------|
 | `<` | Kiri | Teks di kiri, isian di kanan | Rentetan |
@@ -117,6 +119,8 @@ Lebar <InlineMath math="15" /> meninggalkan <InlineMath math="15-3=12" /> lajur 
     ],
   }}
 />
+
+Jumlah lebar ketiga-tiga baris kekal tepat lima belas lajur, dan hanya agihan dua belas lajur pengisi di sekeliling teks yang berubah.
 
 ## Kaedah Merujuk Argumen
 
@@ -193,6 +197,8 @@ Kepersisan membawa maksud yang berbeza bagi setiap jenis persembahan. Bagi `f` d
 | `g/G` | Angka bererti | `{:.3g}` <InlineMath math="\rightarrow" /> `124` |
 
 ### Pilihan Tanda
+
+Selain bilangan tempat perpuluhan, kamu boleh mengawal kemunculan tanda di hadapan nombor supaya lajur nilai positif dan negatif kekal sejajar.
 
 <Mermaid
   title={<>Cara Tanda Muncul pada Nombor</>}
@@ -295,6 +301,8 @@ Setiap digit kepersisan tambahan mengurangkan ralat pembundaran kira-kira sepulu
   chartConfig={{ value: { label: "Ralat pembundaran", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Pilih bilangan tempat perpuluhan yang mencukupi supaya jadual kekal ringkas tanpa kehilangan ketepatan yang diperlukan oleh analisis kamu.
+
 ## F String dan Templat Dinamik
 
 F-string tersedia sejak Python 3.6. F-string menilai **ungkapan di dalam medan gantian** semasa baris itu dijalankan. Dalam `f"Umur tahun depan: {age + 1}"`, Python mengira `age + 1` dahulu, kemudian memasukkan hasil tambah itu ke dalam teks.
@@ -335,6 +343,8 @@ print(f'Luas: {math.pi * radius**2:.2f} cm²') # Output: Luas: 102.07 cm²`
 
 ### Membaca Spesifikasi Format
 
+Semua pilihan pemformatan ditulis selepas tanda titik bertindih mengikut urutan yang ketat supaya Python dapat menghurainya tanpa kekaburan.
+
 <Mermaid
   title={<>Urutan di Dalam Penentu Format</>}
   description={<>Ikuti urutan komponen daripada aksara pengisi hingga jenis persembahan.</>}
@@ -358,3 +368,5 @@ print(f'Luas: {math.pi * radius**2:.2f} cm²') # Output: Luas: 102.07 cm²`
 Cuba `"{value:*^+10.2f}".format(value=12.3)`. Outputnya ialah `**+12.30**`. Jenis `f` dengan kepersisan `2` menghasilkan `12.30`, tanda `+` menambah satu aksara, dan empat aksara pengisi melengkapkan **lebar minimum sepuluh**. Penjajaran `^` membahagikan empat aksara pengisi itu kepada dua di kiri dan dua di kanan.
 
 Pemformatan menghasilkan [objek rentetan](/ms/subjek/ai-ds/pengaturcaraan-ai/objek-rentetan) yang baharu. Nombor `12.3` kekal tidak berubah, jadi kamu masih boleh menggunakannya dalam pengiraan lain.
+
+> Penentu format hanya mengubah rupa teks yang dipaparkan dan tidak pernah membundarkan atau mengubah nombor asal dalam memori. Asingkan sentiasa ketepatan pengiraan daripada format paparan.

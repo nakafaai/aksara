@@ -210,7 +210,7 @@ function itemMatches(
 /** One passage shared inside a set, with the questions that share it. */
 const PassageSchema = Schema.Struct({
   locale: Schema.String,
-  members: Schema.mutable(Schema.Array(Schema.String)),
+  members: Schema.String.pipe(Schema.Array, Schema.mutable),
   print: PrintSchema,
   set: Schema.String,
 });

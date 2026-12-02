@@ -116,7 +116,11 @@ Langkah negatif membalikkan arah pemilihan. Bentuk `s[::-1]` meninggalkan kedua-
 
 Hirisan ditulis sebagai `start:stop:step`. Indeks mula termasuk, **indeks henti tidak termasuk**, dan langkah negatif melalui jujukan dari kanan ke kiri. Bila kamu ragu, semak tiga peraturan ini satu per satu sebelum menjalankan kod.
 
-Katakan <InlineMath math="n" /> ialah panjang `s`. Untuk kes mudah <InlineMath math="0 \le i \le j \le n" /> dengan langkah positif lalai, panjang `s[i:j]` ialah <InlineMath math="j-i" />. Hirisan umum mungkin ada had yang ditinggalkan, negatif, atau di luar julat, serta langkah yang berbeza. Python terlebih dahulu **menormalkan had itu berdasarkan panjang jujukan**. Bilangan tepatnya ialah `len(range(*slice(i, j, step).indices(len(s))))`.
+Katakan <InlineMath math="n" /> ialah panjang `s`. Untuk kes mudah dengan langkah positif lalai dan had tersusun:
+
+<BlockMath math="0 \le i \le j \le n" />
+
+Panjang `s[i:j]` ialah <InlineMath math="j-i" />. Hirisan umum mungkin ada had yang ditinggalkan, negatif, atau di luar julat, serta langkah yang berbeza. Python terlebih dahulu **menormalkan had itu berdasarkan panjang jujukan**. Bilangan tepatnya ialah `len(range(*slice(i, j, step).indices(len(s))))`.
 
 <CodeBlock
   data={[
@@ -220,6 +224,8 @@ Setiap aksara dalam `s = "Python"` ada dua alamat: indeks positif dari kiri dan 
   }}
 />
 
+Peraturan separuh terbuka ini konsisten di seluruh Python: kerana indeks henti dikecualikan, bilangan unsur yang dipilih sentiasa sama dengan `stop - start`.
+
 ## Indeks yang Dipilih oleh Hirisan
 
 Gelung di bawah membina semula hirisan dengan `range(start, stop, step)`, **satu indeks pada satu masa**.
@@ -302,6 +308,8 @@ Hirisan memilih indeks daripada `range(start, stop, step)`. Untuk `s = 'Python'`
   }}
 />
 
+Dengan langkah negatif dalam `s[5:0:-2]`, indeks `0` menjadi had henti eksklusif supaya `'P'` tidak termasuk, sama tepat seperti `range(5, 0, -2)`.
+
 ## Bentuk Ringkas Hirisan
 
 Had yang ditinggalkan mengikut **arah langkah**. Langkah positif secara lalai bermula di awal dan berhenti selepas unsur terakhir. Langkah negatif secara lalai bermula pada unsur terakhir dan berhenti selepas melepasi unsur pertama.
@@ -382,6 +390,8 @@ Indeks pemisah yang sama memotong rentetan tanpa jurang dan tanpa pertindihan. U
   }}
 />
 
+Pembahagian kemas ini terpakai bagi sebarang indeks pemisah `i`, jadi bahagian kiri dan kanan sentiasa bercantum semula membentuk jujukan asal.
+
 ## Bekerja dengan Bahagian Rentetan dan Senarai
 
 Contoh di bawah menggunakan pengindeksan dan penghirisan untuk membalikkan rentetan, memformat nombor telefon, membina huruf awal nama, dan menyemak palindrom. Contoh sambungan fail menggunakan `Path.suffix` kerana panjang sambungan fail tidak tetap.
@@ -435,3 +445,5 @@ Gunakan indeks untuk memilih satu item pada kedudukan yang diketahui. Gunakan hi
 <Highlight>Had hirisan dipangkas mengikut panjang jujukan</Highlight>, jadi `s[10:]` pada rentetan yang lebih pendek memulangkan `""`. Pengindeksan terus seperti `s[10]` tetap menimbulkan `IndexError`. Gunakan hirisan hanya apabila hasil kosong boleh diterima.
 
 Indeks negatif mengira dari hujung. Gunakan `s[-1]` untuk unsur terakhir atau `s[-3:]` untuk tiga unsur terakhir. Bentuk ini memilih kedudukan berhampiran hujung semasa memproses fail, menghurai teks, atau mengendalikan set data.
+
+> Ingat perbezaan utama antara kedua-duanya. Pengindeksan menuntut kedudukan sah dan menimbulkan `IndexError` jika terkeluar had, manakala penghirisan memangkas had secara selamat mengikut panjang jujukan.

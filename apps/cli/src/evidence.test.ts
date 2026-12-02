@@ -23,9 +23,9 @@ const EvidenceResultSchema = Schema.Struct({
 });
 
 const EvidenceOverridesSchema = Schema.Struct({
-  failure: Schema.optionalKey(Schema.instanceOf(ExactProcessError)),
+  failure: ExactProcessError.pipe(Schema.instanceOf, Schema.optionalKey),
   sha: Schema.optionalKey(EvidenceResultSchema),
-  shas: Schema.optionalKey(Schema.Array(EvidenceResultSchema)),
+  shas: EvidenceResultSchema.pipe(Schema.Array, Schema.optionalKey),
   status: Schema.optionalKey(EvidenceResultSchema),
 });
 

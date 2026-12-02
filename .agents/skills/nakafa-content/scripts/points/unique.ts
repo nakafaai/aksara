@@ -73,15 +73,17 @@ function crossLessonFindings(
   owners: HashMap.HashMap<string, HashSet.HashSet<string>>
 ): SceneUniquenessFinding[] {
   const used = HashSet.fromIterable(
-    Arr.flatMap(Arr.fromIterable(HashMap.values(locales)), (perScene) =>
-      Arr.fromIterable(HashMap.keys(perScene))
+    Arr.flatMap(locales.pipe(HashMap.values, Arr.fromIterable), (perScene) =>
+      perScene.pipe(HashMap.keys, Arr.fromIterable)
     )
   );
   const sortedScenes = Arr.sort(Arr.fromIterable(used), Order.String);
   return Arr.flatMap(sortedScenes, (scene): SceneUniquenessFinding[] => {
-    const others = Arr.filter(
-      Arr.fromIterable(Option.getOrThrow(HashMap.get(owners, scene))),
-      (owner) => owner !== lesson
+    const others = owners.pipe(
+      HashMap.get(scene),
+      Option.getOrThrow,
+      Arr.fromIterable,
+      Arr.filter((owner) => owner !== lesson)
     );
     return others.length === 0
       ? []
@@ -102,13 +104,13 @@ function repeatedSceneFindings(
   locales: LocaleSceneCounts
 ): SceneUniquenessFinding[] {
   const sortedLocales = Arr.sortWith(
-    Arr.fromIterable(HashMap.entries(locales)),
+    locales.pipe(HashMap.entries, Arr.fromIterable),
     (entry) => entry[0],
     Order.String
   );
   return Arr.flatMap(sortedLocales, ([locale, perScene]) => {
     const sortedScenes = Arr.sortWith(
-      Arr.fromIterable(HashMap.entries(perScene)),
+      perScene.pipe(HashMap.entries, Arr.fromIterable),
       (entry) => entry[0],
       Order.String
     );
@@ -143,9 +145,10 @@ export function sceneUniquenessFindings(
   checked: HashSet.HashSet<string>
 ): readonly SceneUniquenessFinding[] {
   const { counts, owners } = indexScenes(documents);
-  const filteredLessons = Arr.filter(
-    Arr.fromIterable(HashMap.entries(counts)),
-    (entry) => HashSet.has(checked, entry[0])
+  const filteredLessons = counts.pipe(
+    HashMap.entries,
+    Arr.fromIterable,
+    Arr.filter((entry) => HashSet.has(checked, entry[0]))
   );
   const targetLessons = Arr.sortWith(
     filteredLessons,

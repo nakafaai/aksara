@@ -81,14 +81,10 @@ export type CurriculumMaterialInput =
 type CurriculumTreeInput = CurriculumMaterialInput | CurriculumStructureInput;
 
 const CurriculumStructureNodeSchema = Schema.Struct({
-  children: Schema.optional(
-    Schema.Array(
-      Schema.suspend(
-        (): Schema.Codec<CurriculumTreeNode, CurriculumTreeInput> =>
-          CurriculumTreeNodeSchema
-      )
-    )
-  ),
+  children: Schema.suspend(
+    (): Schema.Codec<CurriculumTreeNode, CurriculumTreeInput> =>
+      CurriculumTreeNodeSchema
+  ).pipe(Schema.Array, Schema.optional),
   displayGroup: Schema.optional(CurriculumDisplayGroupMapSchema),
   displayGroupIconKey: Schema.optional(ProgramNavigationIconKeySchema),
   iconKey: Schema.optional(ProgramNavigationIconKeySchema),

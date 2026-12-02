@@ -1,0 +1,341 @@
+export const metadata = {
+  title: "Adaptations of Plants in Different Habitats",
+  description:
+    "Classify mesophytes, hydrophytes, halophytes, and xerophytes by how each group manages water, gas exchange, support, and photosynthesis.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Adaptations of Plants in Different Habitats",
+};
+
+## Four Habitat Plant Groups
+
+Imagine trying to sip water through a straw in a dry desert, underwater in a muddy pond, and on a salty beach. Plants cannot walk away to find easier ground, so they reshape their leaves, stems, and roots to match **how much water and salt their habitat holds**.
+
+**Mesophytes** grow in moist soil with moderate water, **hydrophytes** live in or on water, **halophytes** thrive in salty tidal mud such as mangrove swamps, and **xerophytes** survive dry deserts. Every group solves the same four daily needs: **water and mineral uptake, gas exchange, physical support, and photosynthesis**.
+
+> Every plant body is a living toolkit shaped by its habitat, solving water supply, gas exchange, support, and sunlight in one design.
+
+| Group | Habitat | Main challenge | Examples |
+| :--- | :--- | :--- | :--- |
+| Mesophyte | Moist soil, moderate water | Balancing transpiration with water uptake | Hibiscus, rambutan tree |
+| Hydrophyte | Ponds, lakes, rivers | Excess water, scarce oxygen and dim light | Water lily, water hyacinth, Hydrilla |
+| Halophyte | Mangrove swamps, muddy shores | Salty water, oxygen-free mud, soft ground | Rhizophora, Avicennia |
+| Xerophyte | Deserts, dry land | Extreme drought and scorching heat | Cactus, aloe vera |
+
+Explore the models below to measure water uptake in a leafy shoot, track oxygen bubbles from Hydrilla, compare cactus stem geometry, soak plant tissue in concentrated solutions, and rotate mangrove roots in three dimensions.
+
+## Mesophytes and Stomata
+
+Mesophytes serve as our baseline because they have enough water without being flooded. Their leaves are broad and thin to capture light, with a thin to moderate waxy cuticle and widely branching roots for soil absorption.
+
+Most **stomata sit in the lower epidermis**, shaded from direct sun so less water evaporates while pores stay open for gas exchange. In a bubble potometer, petroleum jelly seals stomata on any leaf face it coats. Pick each shoot below to compare bubble travel over <InlineMath math="10" /> minutes.
+
+<PotometerLab
+  title={<>Mesophyte Stomata on the Upper and Lower Surfaces</>}
+  description={
+    <>
+      Four matching shoots in a potometer with a bore of{" "}
+      <InlineMath math="0.5\text{ mm}" />. Petroleum jelly covers no surface,
+      the upper surface, the lower surface, or both surfaces of the leaves.
+    </>
+  }
+  minutes={10}
+  radius={0.5}
+  shoots={[
+    { coat: "none", name: "No jelly", rate: 1.2 },
+    { coat: "upper", name: "Upper surface", rate: 1.0 },
+    { coat: "lower", name: "Lower surface", rate: 0.3 },
+    { coat: "both", name: "Both surfaces", rate: 0.1 },
+  ]}
+  labels={{
+    distance: <>Bubble distance</>,
+    rate: <>Rate of water uptake</>,
+    shoot: "Shoot",
+    time: "Time",
+    view: "Bubble potometer with a leafy shoot",
+    volume: <>Volume of water taken up</>,
+  }}
+/>
+
+Sealing the underside nearly halts water uptake, confirming that most mesophyte stomata face downward away from direct heat.
+
+### Potometer Reading
+
+In the uncoated shoot, the air bubble travels <InlineMath math="25.5\text{ cm}" /> in <InlineMath math="10" /> minutes through a capillary of bore radius <InlineMath math="0.05\text{ cm}" />. Because the water forms a cylinder of length <InlineMath math="l" />, **its volume equals cross-sectional area times bubble distance**:
+
+<MathContainer>
+<BlockMath math="V = \pi r^2 l = \pi (0.05)^2 (25.5) = 0.200\text{ cm}^3" />
+<BlockMath math="\text{Rate} = \frac{0.200\text{ cm}^3}{10\text{ min}} = 0.020\text{ cm}^3\text{ min}^{-1}" />
+</MathContainer>
+
+Multiplying by <InlineMath math="60" /> gives <InlineMath math="1.2\text{ cm}^3" /> an hour, matching the uncoated shoot in the potometer above. Notice how the units multiply cleanly: <InlineMath math="\text{cm}^2 \times \text{cm} = \text{cm}^3" />.
+
+### Lower Surface Loss
+
+Using the four hourly rates in <InlineMath math="\text{cm}^3" />, let <InlineMath math="B" /> be loss from lower faces, <InlineMath math="A" /> from upper faces, and <InlineMath math="S" /> from the stem. Sealing both leaf faces leaves only stem loss (<InlineMath math="S = 0.1" />), while sealing upper faces leaves lower faces plus stem:
+
+<MathContainer>
+<BlockMath math="B = 1.0 - S = 1.0 - 0.1 = 0.9" />
+<BlockMath math="A = 0.3 - S = 0.3 - 0.1 = 0.2" />
+<BlockMath math="B + A + S = 0.9 + 0.2 + 0.1 = 1.2" />
+<BlockMath math="\frac{B}{1.2} \times 100\% = \frac{0.9}{1.2} \times 100\% = 75\%" />
+</MathContainer>
+
+The three pathways sum back to <InlineMath math="1.2\text{ cm}^3" /> an hour, proving that **three quarters of the transpired water escapes through the lower leaf surface**.
+
+## Hydrophytes in Water
+
+A hydrophyte never runs dry. Instead, its twin hurdles are that **oxygen and carbon dioxide diffuse very slowly in water** and sunlight fades rapidly with depth. Hydrophytes split into floating plants and fully submerged plants, each wired differently for air and light.
+
+### Floating Leaves
+
+**Floating plants** such as water lilies and water hyacinths spread broad leaves right across the surface. A common misconception puts their stomata underneath like land plants, yet **stomata sit in the upper epidermis** because the underside lies submerged in water.
+
+> Stomata only work on a surface that touches open air, so floating leaves place them on top while fully submerged leaves drop them completely.
+
+A thick waxy upper cuticle sheds rainwater so pores stay clear. Swollen leaf stalks and stems pack **aerenchyma**, spongy air-filled tissue that gives buoyancy to keep leaves sunlit and stores air for cellular respiration. If you spot a plant with broad floating leaves, upper-epidermis stomata, and air-filled stalks, classify it right away as a **floating hydrophyte**.
+
+### Submerged Leaves
+
+**Submerged plants** such as Hydrilla have no stomata and almost no cuticle, because open air never touches their leaves. Thin, small leaves let water, mineral salts, and dissolved carbon dioxide diffuse directly across the whole surface.
+
+Their roots are small anchors rather than major absorbers, xylem stays poorly developed, and soft flexible stems rely on **buoyant surrounding water for support**. Aerenchyma traps photosynthetic oxygen and respiratory carbon dioxide internally for reuse.
+
+In the bench-lamp experiment below, oxygen bubbles stream from a cut Hydrilla stem. Pick each reading to compare how lamp distance and added bicarbonate affect photosynthesis.
+
+<PhotosynthesisLab
+  title={<>Hydrilla Exchanges Gas Directly with the Water</>}
+  description={
+    <>
+      The lamp stands <InlineMath math="10" /> to{" "}
+      <InlineMath math="40\text{ cm}" /> away. One reading at{" "}
+      <InlineMath math="20\text{ cm}" /> adds sodium hydrogen carbonate to
+      supply extra dissolved carbon dioxide.
+    </>
+  }
+  readings={[
+    { distance: 10, bubbles: 40 },
+    { distance: 20, bubbles: 22 },
+    { distance: 20, bubbles: 34, bicarbonate: true },
+    { distance: 30, bubbles: 11 },
+    { distance: 40, bubbles: 6 },
+  ]}
+  labels={{
+    bubbles: <>Bubbles a minute</>,
+    carbon: <>Extra carbon dioxide</>,
+    carbonSources: { added: <>Sodium hydrogen carbonate</>, none: <>None</> },
+    distance: <>Lamp distance</>,
+    intensity: <>Relative light intensity</>,
+    reading: "Reading",
+    view: "Hydrilla in a boiling tube inside a water bath with a lamp",
+  }}
+/>
+
+At <InlineMath math="20\text{ cm}" />, adding bicarbonate boosts oxygen bubbles from <InlineMath math="22" /> to <InlineMath math="34" /> a minute, proving **dissolved carbon dioxide limits submerged photosynthesis** and explaining why cuticle-free thin leaves matter.
+
+Sunlight also dims with water depth. When each metre absorbs a fixed fraction of light, the percentage reaching depth <InlineMath math="x" /> metres follows <InlineMath math="100e^{-kx}" />, where <InlineMath math="k" /> rises in murky water. Slide murkiness and depth below.
+
+<MathVisual
+  title={<>Light Fades with Water Depth</>}
+  description={
+    <>
+      Percentage of surface light, <InlineMath math="100e^{-kx}" />, against
+      depth <InlineMath math="x" /> in metres. The marker tracks a leaf at depth{" "}
+      <InlineMath math="d" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 105 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 0.1, max: 1.5, value: 0.5, step: 0.05, label: "k" },
+      { name: "d", min: 0, max: 10, value: 2, step: 0.1, label: "d" },
+    ],
+    objects: [
+      { id: "light", kind: "function", appearance: "primary", formula: "100exp(-k x)", domain: { min: 0, max: 10 } },
+      { id: "leaf", kind: "marker", x: "d", y: "100exp(-k d)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100exp(-k d)" },
+    ],
+  }}
+  labels={{
+    k: <>Murkiness of the water <InlineMath math="k" /></>,
+    d: <>Leaf depth <InlineMath math="d" /> in metres</>,
+    percent: <>Light at the leaf in <InlineMath math="\%" /></>,
+  }}
+/>
+
+At <InlineMath math="2" /> metres down in clearer water (<InlineMath math="k = 0.5" />), a leaf receives roughly <InlineMath math="37\%" /> of surface sunlight. In murky water (<InlineMath math="k = 0.8" />), that share drops nearly in half:
+
+<BlockMath math="100e^{-0.8 \times 2} = 100e^{-1.6} = 20.2\%" />
+
+That rapid light loss explains why submerged leaves pack chloroplasts even into epidermal cells and stay restricted to clear, shallow water.
+
+## Xerophytes Save Water
+
+A xerophyte confronts the exact opposite extreme: desert air is parched and scorching heat drives rapid evaporation. Think of a cactus as a sealed green water canteen built to capture sudden rain and guard every drop.
+
+- **Water uptake**: a deep taproot taps underground moisture, while wide shallow fibrous roots drink brief desert showers before they evaporate.
+- **Gas exchange**: leaves shrink into sharp spines to slash evaporating area, while sparse stomata sit **sunken in humid pits** and **open only at cool night** to bank carbon dioxide for daytime use.
+- **Support**: large parenchyma cells inside the thick fleshy stem swell with stored water, keeping the column firm.
+- **Photosynthesis**: do not assume a leafless cactus cannot make food, because its **green, chloroplast-rich stem** runs photosynthesis beneath a heavy waxy cuticle.
+
+Shaping the stem like a fat cylinder minimises exposed skin per unit of stored volume. For radius <InlineMath math="r" /> and height <InlineMath math="h" />, the surface area to volume ratio is:
+
+<BlockMath math="\frac{A}{V} = \frac{2\pi r h + 2\pi r^2}{\pi r^2 h} = \frac{2}{r} + \frac{2}{h}" />
+
+Fixing stem height at <InlineMath math="20\text{ cm}" />, slide the radius below to watch the ratio plunge as the stem thickens.
+
+<MathVisual
+  title={<>A Fat Stem Has a Small Surface Area to Volume Ratio</>}
+  description={
+    <>
+      The curve <InlineMath math="A/V = 2/r + 2/20" /> in{" "}
+      <InlineMath math="\text{cm}^{-1}" /> against stem radius{" "}
+      <InlineMath math="r" /> in cm, for a stem{" "}
+      <InlineMath math="20\text{ cm}" /> tall.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 0.5, max: 10, value: 5, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "ratio", kind: "function", appearance: "primary", formula: "2/x + 2/20", domain: { min: 0.5, max: 10 } },
+      { id: "stem", kind: "marker", x: "r", y: "2/r + 2/20", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "value", formula: "2/r + 2/20" },
+    ],
+  }}
+  labels={{
+    r: <>Stem radius <InlineMath math="r" /> in cm</>,
+    value: <>Ratio <InlineMath math="A/V" /> in <InlineMath math="\text{cm}^{-1}" /></>,
+  }}
+/>
+
+Now compare a cactus stem of radius <InlineMath math="5\text{ cm}" /> and height <InlineMath math="20\text{ cm}" /> against a flat mesophyte leaf <InlineMath math="0.05\text{ cm}" /> thick (where <InlineMath math="A/V \approx 2/t" />):
+
+<MathContainer>
+<BlockMath math="\left(\frac{A}{V}\right)_{\text{cactus}} = \frac{2}{5} + \frac{2}{20} = 0.5\text{ cm}^{-1}" />
+<BlockMath math="\left(\frac{A}{V}\right)_{\text{leaf}} = \frac{2}{0.05} = 40\text{ cm}^{-1}" />
+<BlockMath math="\frac{40}{0.5} = 80" />
+</MathContainer>
+
+Every cubic centimetre of flat leaf exposes <InlineMath math="80" /> times more evaporating skin than a <InlineMath math="5\text{ cm}" /> cactus stem. Sliding the cactus radius to <InlineMath math="5\text{ cm}" /> confirms the compact <InlineMath math="0.5\text{ cm}^{-1}" /> ratio that protects desert water reserves.
+
+## Mangrove Halophytes
+
+Mangrove trees stand in tidal mud flooded twice daily by seawater. They must survive three hazards simultaneously: **seawater is more concentrated than ordinary plant cell sap**, waterlogged mud holds virtually no oxygen, and soft silt shifts beneath every wave.
+
+A common mistake is assuming mangrove roots absorb seawater simply because water surrounds them. Watch what happens to ordinary potato strips soaked in increasingly concentrated sucrose up to <InlineMath math="1.0\text{ mol dm}^{-3}" /> below.
+
+<OsmosisLab
+  title={<>Ordinary Plant Tissue in Stronger and Stronger Solutions</>}
+  description={
+    <>
+      Six tubes from <InlineMath math="0" /> to{" "}
+      <InlineMath math="1.0\text{ mol dm}^{-3}" /> sucrose. Water leaves the
+      cells when the solution is more concentrated than the cell sap.
+    </>
+  }
+  strips={[
+    { concentration: 0, change: 20 },
+    { concentration: 0.2, change: 5 },
+    { concentration: 0.4, change: -6 },
+    { concentration: 0.6, change: -14 },
+    { concentration: 0.8, change: -19 },
+    { concentration: 1.0, change: -22 },
+  ]}
+  mass={4}
+  labels={{
+    change: <>Change in mass</>,
+    concentration: "Sucrose concentration",
+    isotonic: <>Isotonic solution</>,
+    mass: <>Strip mass</>,
+    none: <>None</>,
+    solution: <>Solution</>,
+    tonicities: {
+      hypertonic: <>hypertonic</>,
+      hypotonic: <>hypotonic</>,
+      isotonic: <>isotonic</>,
+    },
+    view: "Potato strips in tubes of sucrose solution",
+  }}
+/>
+
+Above roughly <InlineMath math="0.3\text{ mol dm}^{-3}" />, hypertonic solution draws water out by osmosis. For example, a <InlineMath math="4.00\text{ g}" /> strip in <InlineMath math="0.8\text{ mol dm}^{-3}" /> sucrose loses <InlineMath math="19\%" /> of its mass:
+
+<BlockMath math="4.00 \times (1 - 0.19) = 4.00 \times 0.81 = 3.24\text{ g}" />
+
+Mangrove roots avoid shrinking by keeping **root cell sap more concentrated than seawater**, turning seawater into a hypotonic source so water still enters by osmosis. Rhizophora roots filter out most salt at their surface, while Avicennia excretes excess salt through **leaf salt glands** or sheds salt-loaded older leaves.
+
+Rotate the three-dimensional mangrove model below to inspect how two root systems rise above the mud line and meet the tide.
+
+<MathVisual
+  title={<>Prop Roots and Pneumatophores in a Mangrove Swamp</>}
+  description={
+    <>
+      Left: a Rhizophora tree whose prop roots arch from the trunk into the mud.
+      Right: an Avicennia tree whose pneumatophores rise vertically from buried
+      cable roots. One grid step represents about <InlineMath math="1\text{ m}" />.
+    </>
+  }
+  scene={{
+    space: "space",
+    frame: { kind: "cartesian", x: { min: -3, max: 9 }, y: { min: -1, max: 3.5 }, z: { min: -3, max: 3 } },
+    view: { kind: "camera", position: { x: 4, y: 6, z: 12 }, target: { x: 3, y: 1, z: 0 } },
+    objects: [
+      { id: "mud", kind: "polygon", appearance: "construction", vertices: [{ x: -3, y: 0, z: -3 }, { x: 9, y: 0, z: -3 }, { x: 9, y: 0, z: 3 }, { x: -3, y: 0, z: 3 }] },
+      { id: "tide", kind: "polygon", appearance: "reference", vertices: [{ x: -3, y: 1.2, z: -3 }, { x: 9, y: 1.2, z: -3 }, { x: 9, y: 1.2, z: 3 }, { x: -3, y: 1.2, z: 3 }] },
+      { id: "mangrove-trunk", kind: "segment", appearance: "secondary", from: { x: 0, y: 1.8, z: 0 }, to: { x: 0, y: 3.4, z: 0 } },
+      { id: "prop-east", kind: "polyline", appearance: "primary", vertices: [{ x: 0, y: 1.8, z: 0 }, { x: 0.9, y: 1.3, z: 0 }, { x: 1.5, y: 0, z: 0 }] },
+      { id: "prop-west", kind: "polyline", appearance: "primary", vertices: [{ x: 0, y: 1.8, z: 0 }, { x: -0.9, y: 1.3, z: 0 }, { x: -1.5, y: 0, z: 0 }] },
+      { id: "prop-south", kind: "polyline", appearance: "primary", vertices: [{ x: 0, y: 1.8, z: 0 }, { x: 0, y: 1.3, z: 0.9 }, { x: 0, y: 0, z: 1.5 }] },
+      { id: "prop-north", kind: "polyline", appearance: "primary", vertices: [{ x: 0, y: 1.8, z: 0 }, { x: 0, y: 1.3, z: -0.9 }, { x: 0, y: 0, z: -1.5 }] },
+      { id: "api-trunk", kind: "segment", appearance: "secondary", from: { x: 6, y: -0.4, z: 0 }, to: { x: 6, y: 3.4, z: 0 } },
+      { id: "cable-east", kind: "segment", appearance: "highlight", from: { x: 6, y: -0.4, z: 0 }, to: { x: 8, y: -0.4, z: 0 } },
+      { id: "cable-west", kind: "segment", appearance: "highlight", from: { x: 6, y: -0.4, z: 0 }, to: { x: 4, y: -0.4, z: 0 } },
+      { id: "pneumatophore-1", kind: "segment", appearance: "warning", from: { x: 7, y: -0.4, z: 0 }, to: { x: 7, y: 0.5, z: 0 } },
+      { id: "pneumatophore-2", kind: "segment", appearance: "warning", from: { x: 8, y: -0.4, z: 0 }, to: { x: 8, y: 0.5, z: 0 } },
+      { id: "pneumatophore-3", kind: "segment", appearance: "warning", from: { x: 5, y: -0.4, z: 0 }, to: { x: 5, y: 0.5, z: 0 } },
+      { id: "pneumatophore-4", kind: "segment", appearance: "warning", from: { x: 4, y: -0.4, z: 0 }, to: { x: 4, y: 0.5, z: 0 } },
+    ],
+    labels: [
+      { key: "prop", objectId: "prop-east", at: { x: 0.9, y: 1.3, z: 0 }, placement: "right" },
+      { key: "pneumatophore", objectId: "pneumatophore-1", at: { x: 7, y: 0.5, z: 0 }, placement: "above" },
+      { key: "cable", objectId: "cable-east", at: { x: 8, y: -0.4, z: 0 }, placement: "right" },
+      { key: "tide", objectId: "tide", at: { x: -3, y: 1.2, z: 3 }, placement: "left" },
+      { key: "mud", objectId: "mud", at: { x: -3, y: 0, z: 3 }, placement: "left" },
+    ],
+  }}
+  labels={{
+    prop: <>Prop root</>,
+    pneumatophore: <>Pneumatophore</>,
+    cable: <>Root under the mud</>,
+    tide: <>High-tide level</>,
+    mud: <>Mud surface</>,
+  }}
+/>
+
+Do not confuse pneumatophores with water-absorbing roots: they act as snorkels packed with **lenticels** that take in oxygen at low tide and pipe it through aerenchyma to buried roots in oxygen-free mud. Meanwhile, arching prop roots **grip the soft mud** against waves, and thick fleshy leaves conserve fresh water.
+
+Mangrove seeds even germinate while still attached to the parent branch, an adaptation called **vivipary**. When the heavy pointed seedling drops, it spears straight into soft silt or floats on the tide until it lodges ashore.
+
+## Habitat Strategy Summary
+
+Read each row across the three extreme habitats below: **the same biological need produces opposite structures** whenever water is excessive, salty, or scarce.
+
+| Need | Hydrophyte | Halophyte | Xerophyte |
+| :--- | :--- | :--- | :--- |
+| Water and mineral salts | Absorbed straight across thin submerged leaf surfaces | Root cell sap more concentrated than seawater, salt filtered or excreted | Deep taproot and wide shallow fibrous roots, water stored in stem |
+| Gas exchange | Upper-epidermis stomata on floating leaves, aerenchyma stores air | Pneumatophores and prop roots lined with lenticels | Sparse sunken stomata opening at cool night |
+| Support | Surrounding water and buoyant aerenchyma | Arching prop roots gripping soft tidal mud | Thick fleshy stem stiffened by stored water |
+| Photosynthesis | Broad floating leaves, epidermal chloroplasts in submerged leaves | Thick fleshy leaves with heavy waxy cuticle | Green photosynthetic stem replacing spine leaves |
+
+Whenever you face an unfamiliar plant structure, trace it straight back to the limiting factor of its habitat: water supply, oxygen in the ground, or sunlight reaching the cells.

@@ -32,8 +32,10 @@ const AcceptancePublicationCallsSchema = Schema.Struct({
   recoveryId: Schema.mutableKey(Schema.String),
   snapshotAttempts: Schema.mutableKey(Schema.Finite),
   snapshotFailures: Schema.mutableKey(Schema.Finite),
-  snapshotInputs: Schema.mutableKey(
-    Schema.mutable(Schema.Array(Schema.String))
+  snapshotInputs: Schema.String.pipe(
+    Schema.Array,
+    Schema.mutable,
+    Schema.mutableKey
   ),
   sourceRoot: Schema.mutableKey(Schema.String),
   target: Schema.mutableKey(Schema.Literals(["empty", "active", "candidate"])),
@@ -119,8 +121,9 @@ export function acceptancePublicationMock(calls: AcceptancePublicationCalls) {
         );
         calls.keyMatches =
           resolved ===
-          (yield* ed25519PublicKeyPem(
-            Redacted.value(signingKey.privateKeyPem)
+          (yield* signingKey.privateKeyPem.pipe(
+            Redacted.value,
+            ed25519PublicKeyPem
           ));
         const frozen = yield* gitBundle(prepared.manifest.releaseId);
         const snapshot = yield* prepareProgramSnapshot({

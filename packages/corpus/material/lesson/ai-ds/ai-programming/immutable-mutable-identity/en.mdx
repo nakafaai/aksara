@@ -31,7 +31,7 @@ print(list2)  # ['a', [0, [3, 4, 5], 2], True]`
   ]}
 />
 
-Notice how changes to `list1` also affect `list2`. This happens because `list2` doesn't store a copy of `list1`, but rather a reference to the same list object in memory.
+Changes to `list1` also affect `list2`. This happens because `list2` does not store a copy of `list1`, it holds a reference to the same list object in memory.
 
 A full slice creates a **new outer list** containing references to the same elements. This is a shallow copy. Replacing an outer element leaves the original list unchanged, while a nested mutable element remains shared.
 
@@ -89,6 +89,8 @@ A list can change in place. Starting from `nums = [1, 2, 3]`, `nums[0] = 10` rep
   }}
 />
 
+Both index assignment and `append` mutate the same `nums` container, so any reference pointing at `nums` sees the updated contents immediately.
+
 ## Object Identity Type and Value
 
 Every Python object has three characteristics: **identity, type, and value**.
@@ -107,6 +109,8 @@ Every Python object has three characteristics: **identity, type, and value**.
         D --> D1[Stored data]
   `}
 />
+
+Keeping these three properties separate makes debugging clearer: values can change on mutable types, while an object's identity and type stay fixed for its entire lifetime.
 
 ### Object Identity
 
@@ -187,6 +191,8 @@ Run `a = [1, 2]`, `b = a`, `c = a.copy()`, then `b.append(3)`. This picture show
     "copy": "[1, 2]",
   }}
 />
+
+Making an explicit copy with `a.copy()` breaks the shared link, so mutations made through `b` never leak into `c`.
 
 ## Mutable and Immutable Objects
 
@@ -330,3 +336,7 @@ Compare `a = 5; b = a; a += 1` with `x = [5]; y = x; x[0] += 1`. Integers are im
   ]}
   chartConfig={{ value: { label: "Value", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+The same `+=` operator behaves differently depending on mutability: integers move the variable label onto a new object, while list elements update inside the shared container.
+
+> A Python variable is not a box holding data, it is a label attached to an object in memory. Separating reassignment from mutation prevents hidden side effects whenever data is shared.

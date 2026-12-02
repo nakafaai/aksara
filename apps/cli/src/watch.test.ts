@@ -130,7 +130,9 @@ layer(NodeServices.layer)("selected document watch", (it) => {
         );
         const events = Stream.concat(
           Stream.make(event),
-          Stream.fromEffect(Deferred.await(firstStarted)).pipe(
+          firstStarted.pipe(
+            Deferred.await,
+            Stream.fromEffect,
             Stream.flatMap(() => burst)
           )
         );

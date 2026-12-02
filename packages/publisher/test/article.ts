@@ -22,8 +22,9 @@ import { testRendererDomains } from "#test/renderer";
 const ArticlePublicationInputSchema = Schema.Struct({
   heads: Schema.Array(ArticleHeadSchema),
   renderer: Schema.optionalKey(Schema.Unknown),
-  sources: Schema.optionalKey(
-    Schema.Array(Schema.Tuple([Schema.String, Schema.String]))
+  sources: Schema.Tuple([Schema.String, Schema.String]).pipe(
+    Schema.Array,
+    Schema.optionalKey
   ),
 });
 

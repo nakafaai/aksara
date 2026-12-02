@@ -1,0 +1,310 @@
+export const metadata = {
+  title: "Rekayasa Genetika dan Bioteknologi",
+  description:
+    "Insulin manusia rekombinan dari plasmid bakteri, tanaman hasil modifikasi genetik, penggandaan DNA lewat PCR, dan pemisahan pita pada gel.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Teknologi Genetika",
+};
+
+## Alat Rekayasa Genetika
+
+Bayangkan kamu menggunting satu resep dari buku masak raksasa lalu menempelkannya ke buku saku kecil yang disalin koki cekatan sepanjang hari. **Rekayasa genetika** bekerja serupa dengan memindahkan satu gen berguna dari satu makhluk hidup ke makhluk hidup lain.
+
+Makhluk hidup yang DNA-nya diubah dengan cara ini disebut **organisme hasil rekayasa genetika (GMO)**, dan DNA gabungan dari dua sumber disebut **DNA rekombinan**. **Bioteknologi** adalah bidang lebih luas yang memakai makhluk hidup atau bagiannya untuk menghasilkan obat, pangan, atau bahan alami.
+
+Memindahkan gen memakai tiga alat utama. **Enzim restriksi** berperan seperti gunting molekuler yang memotong DNA di satu urutan basa tertentu. **DNA ligase** berperan seperti lem molekuler yang menyambung dua potongan. Jangan pernah tertukar: enzim restriksi memotong, sedangkan ligase menyambung.
+
+> Memotong gen sasaran dan plasmid memakai enzim restriksi yang sama menghasilkan ujung lengket yang saling cocok sebelum DNA ligase merekatkannya.
+
+Alat ketiganya adalah **vektor** pembawa gen masuk ke sel inang. Vektor paling umum adalah **plasmid**, cincin DNA kecil terpisah di dalam bakteri. [Bakteri](/id/materi/biologi/keanekaragaman-makhluk-hidup/bakteri) cocok jadi inang karena menyalin plasmid tiap membelah dan membaca gen manusia memakai kode genetik yang sama. Buka sel bakteri di bawah dan temukan plasmid di samping nukleoid kusut.
+
+<BacteriaStructureLab
+  title={<>Isi Sel Bakteri yang Menjadi Inang Gen Baru</>}
+  description={
+    <>
+      Sel bakteri berbentuk batang seperti Escherichia coli yang dibelah.
+      Nukleoid yang kusut menyimpan DNA utamanya, dan cincin kecil di
+      sampingnya adalah plasmid.
+    </>
+  }
+  labels={{
+    chooseMode: "Pilih tampilan",
+    focusLabel: "Perhatikan",
+    takeawayLabel: "Kenapa penting",
+    viewLabel: "Model sel bakteri dengan nukleoid dan plasmidnya",
+    items: [
+      {
+        tab: "Bentuk",
+        scene: { kind: "shape", bacillusLabel: "Basil" },
+        caption: <>Escherichia coli berbentuk basil, yaitu batang sepanjang sekitar <InlineMath math="2\ \mu\text{m}" />.</>,
+        focus: <>Satu bakteri hanyalah satu sel, jadi satu sel yang menerima gen baru bisa tumbuh menjadi satu koloni.</>,
+        takeaway: <>Setiap sel anak dari sel itu juga membawa gen baru tadi.</>,
+      },
+      {
+        tab: "Isi sel",
+        scene: { kind: "structure", nucleoidDnaLabel: "DNA nukleoid" },
+        caption: <>Nukleoid menyimpan kromosom utama. Cincin kecil di sampingnya adalah plasmid, dan butiran kecil itu ribosom.</>,
+        focus: <>Plasmid kecil dan terpisah, jadi gen bisa disisipkan ke dalamnya lalu cincin itu dimasukkan kembali ke sel.</>,
+        takeaway: <>Ribosom membaca gen pada plasmid dan membuat proteinnya.</>,
+      },
+    ],
+  }}
+/>
+
+Karena plasmid terpisah dari kromosom utama, ilmuwan bisa menyisipkan gen baru ke cincin itu tanpa mengganggu gen bertahan hidup bakteri. Begitu masuk ke sel, ribosom bakteri langsung membaca resep baru itu dan merakit proteinnya.
+
+## Membuat Insulin dari Bakteri
+
+Sebagian penderita diabetes tidak bisa membuat cukup **insulin**, hormon penurun kadar glukosa darah. Dahulu insulin harus diambil dari pankreas babi dan sapi. Kini **insulin manusia rekombinan** buatan bakteri punya urutan asam amino yang persis sama dengan insulin manusia.
+
+Merakit pabrik insulin mengikuti tiga alat tadi secara berurutan:
+
+1. Potong **gen insulin manusia** dari DNA manusia dengan enzim restriksi.
+2. Buka plasmid bakteri dengan **enzim restriksi yang sama** supaya kedua potongan menyisakan ujung lengket yang cocok.
+3. Campur gen dan plasmid agar ujung lengketnya berpasangan, lalu rekatkan sambungannya dengan **DNA ligase**.
+4. Masukkan plasmid rekombinan ke bakteri dan pilih sel yang benar-benar menerimanya.
+5. Tumbuhkan bakteri terpilih di fermentor besar, lalu ekstrak dan murnikan insulin manusia yang dihasilkan.
+
+Kalau seseorang memotong gen dengan satu enzim dan plasmid dengan enzim lain, ujung lengketnya tidak akan cocok sehingga gen gagal masuk ke cincin. Telusuri alur satu enzim di bawah.
+
+<Mermaid
+  title={<>Dari Gen Manusia sampai Insulin dalam Botol</>}
+  description={<>Urutan langkah yang mengubah satu gen manusia menjadi insulin buatan bakteri.</>}
+  chart={`flowchart TD
+    A["Gen insulin dipotong dari DNA manusia"] --> C["Gen disambung ke plasmid oleh ligase"]
+    B["Plasmid dipotong enzim yang sama"] --> C
+    C --> D["Plasmid rekombinan masuk ke bakteri"]
+    D --> E["Bakteri berkembang biak di fermentor"]
+    E --> F["Insulin diekstraksi dan dimurnikan"]`}
+/>
+
+Lima langkah itu menghasilkan pasokan melimpah karena bakteri membelah sangat cepat. Satu sel Escherichia coli membelah menjadi dua sekitar tiap <InlineMath math="20" /> menit pada <InlineMath math="37^\circ\text{C}" />, dan **setiap sel anak mewarisi salinan plasmid**. Geser penggeser waktu di bawah untuk melihat satu sel tumbuh menjadi koloni.
+
+<BinaryFissionLab
+  title={<>Satu Bakteri Rekombinan Menjadi Koloni</>}
+  description={
+    <>
+      Satu sel Escherichia coli di atas agar membelah kira-kira setiap{" "}
+      <InlineMath math="20" /> menit. Setiap sel baru membawa plasmid berisi
+      gen insulin.
+    </>
+  }
+  labels={{
+    cells: <>Sel</>,
+    generations: <>Generasi</>,
+    minutes: "Menit",
+    viewLabel: "Koloni Escherichia coli yang tumbuh lewat pembelahan biner",
+  }}
+/>
+
+Hitung jumlah sel dari satu bakteri rekombinan yang berlipat dua tiap <InlineMath math="20" /> menit setelah <InlineMath math="2" /> jam dan <InlineMath math="10" /> jam:
+
+<MathContainer>
+<BlockMath math="n = \frac{120\text{ menit}}{20\text{ menit}} = 6, \qquad N = 2^6 = 64" />
+<BlockMath math="n = \frac{600\text{ menit}}{20\text{ menit}} = 30, \qquad N = 2^{30} = 1{.}073{.}741{.}824 \approx 1{,}07 \times 10^9" />
+</MathContainer>
+
+Pada menit ke-<InlineMath math="120" />, model koloni memastikan tepat <InlineMath math="6" /> generasi dan <InlineMath math="64" /> sel. Dalam <InlineMath math="10" /> jam, satu sel berkembang menjadi lebih dari satu miliar pabrik mikroskopis. Jika fermentor dimulai dengan <InlineMath math="100" /> bakteri yang berlipat dua tiap <InlineMath math="30" /> menit, maka <InlineMath math="3" /> jam memberi <InlineMath math="6" /> kali lipat ganda dan <InlineMath math="100 \times 2^6 = 6{.}400" /> sel.
+
+## GMO dan Bioteknologi
+
+Rekayasa genetika bekerja jauh melampaui botol insulin. Penerapannya mencakup tanaman pangan, gizi, enzim industri, pembersihan lingkungan, dan terapi medis, sehingga **aturan biokeselamatan menimbang manfaat dan risikonya satu per satu**.
+
+### Tanaman dan Pangan GMO
+
+Saat suatu organisme diberi gen sifat baru, ia menjadi GMO, dan makanan darinya disebut **pangan hasil rekayasa genetika (GMF)**. GMO bukan hanya tanaman: bakteri, hewan, dan tumbuhan semuanya bisa direkayasa genetikanya.
+
+| GMO | Gen yang dimasukkan | Sifat baru |
+| :--- | :--- | :--- |
+| Jagung Bt dan kapas Bt | Gen racun dari Bacillus thuringiensis | Membunuh ulat pemakan tanaman sehingga semprotan insektisida berkurang |
+| Golden rice | Gen pembuat beta-karoten di bulir beras | Memasok vitamin A yang tidak ada pada beras biasa |
+| Kedelai tahan herbisida | Gen tahan satu jenis herbisida | Petani membasmi gulma tanpa merusak tanaman utama |
+| Salmon cepat tumbuh | Gen hormon pertumbuhan dari spesies salmon lain | Lebih cepat mencapai ukuran jual |
+| Bakteri penghasil insulin | Gen insulin manusia | Membuat insulin manusia di dalam fermentor |
+
+Manfaatnya meliputi **panen lebih tinggi, pestisida lebih sedikit, gizi lebih baik, dan obat lebih terjangkau**. Namun tiap kasus tetap wajib diuji cermat. Serbuk sari bisa membawa gen ke kerabat liar, hama bisa kebal terhadap racun Bt, dan protein baru harus diuji alergi sebelum dilepas lewat aturan seperti **Biosafety Act 2007**.
+
+### Bidang dan Terapi Gen
+
+Bioteknologi jauh lebih tua daripada rekayasa genetika. Membuat tempe memakai jamur atau yoghurt memakai bakteri sudah menggerakkan mikroba hidup, sementara rekayasa genetika adalah cabang modern yang lebih dulu mengubah DNA-nya.
+
+| Bidang | Contoh | Peran makhluk hidup |
+| :--- | :--- | :--- |
+| Kedokteran | Insulin dan vaksin hepatitis B | Bakteri atau ragi merakit protein manusia atau protein virus |
+| Pertanian | Tanaman GM dan kultur jaringan sawit | Tanaman membawa sifat baru atau diklon menjadi ribuan |
+| Industri | Enzim dalam deterjen | Mikroba membuat enzim pengurai noda protein dan lemak |
+| Lingkungan | Pembersihan tumpahan minyak | Bakteri mengurai minyak menjadi zat tidak berbahaya |
+| Forensik | Sidik DNA | DNA mengenali seseorang dari jejak darah atau rambut |
+
+Di bidang medis, **terapi gen** menyasar akar penyakit genetik dengan mengantar salinan gen sehat ke sel pasien, sering memakai virus jinak sebagai vektor. Karena gen yang dilepas ke alam tidak bisa ditarik balik dan profil DNA menyimpan rahasia keluarga, setiap penerapan harus dinilai berdasarkan bukti dan pengawasan ketat.
+
+## Menggandakan DNA lewat PCR
+
+Sehelai rambut atau setetes darah kering berisi DNA yang terlalu sedikit untuk langsung diuji. Bayangkan **reaksi berantai polimerase (PCR)** sebagai mesin fotokopi molekuler yang mengubah satu lembar samar menjadi jutaan salinan jelas dalam beberapa jam.
+
+Tiap siklus PCR mengulang tiga suhu. Pemanasan sekitar <InlineMath math="95^\circ\text{C}" /> memisahkan dua untai DNA. Pendinginan membuat primer pendek menempel di awal ruas sasaran. Suhu sekitar <InlineMath math="72^\circ\text{C}" /> memungkinkan DNA polimerase tahan panas menyusun untai pasangan. Geser penggeser di bawah untuk melihat satu putaran penyalinan.
+
+<DnaHelixLab
+  title={<>Satu Siklus PCR Menyalin Kedua Untai</>}
+  description={
+    <>
+      Ruas DNA sepanjang <InlineMath math="20" /> pasang basa terbuka dari
+      satu ujung, dan nukleotida baru berpasangan dengan setiap untai lama:
+      A dengan T, serta C dengan G.
+    </>
+  }
+  sequence="GATTACACGTGCATGCAATG"
+  copy
+  labels={{
+    copy: "Penyalinan",
+    copied: <>Pasang basa yang tersalin</>,
+    length: <>Pasang basa</>,
+    span: <>Panjang</>,
+    turns: <>Putaran</>,
+    viewLabel: "Heliks ganda DNA yang disalin untai demi untai",
+  }}
+/>
+
+Karena tiap untai lama mencetak pasangan komplementernya (A dengan T, dan C dengan G), satu heliks ganda menjadi dua salinan identik tiap siklus. Jangan terjebak penjumlahan tetap: PCR **menggandakan seluruh jumlah yang ada**, menghasilkan <InlineMath math="2^n" /> salinan dari satu ruas awal setelah <InlineMath math="n" /> siklus.
+
+<FunctionChart
+  a={2}
+  p={1}
+  mode="discrete"
+  n={11}
+  title={<>Salinan Satu Ruas DNA setelah Setiap Siklus PCR</>}
+  description={
+    <>
+      Model <InlineMath math="f(x) = 1 \cdot 2^x" />, dengan{" "}
+      <InlineMath math="x" /> adalah banyaknya siklus. Setelah{" "}
+      <InlineMath math="10" /> siklus, satu salinan menjadi{" "}
+      <InlineMath math="1{.}024" />.
+    </>
+  }
+/>
+
+Menambah <InlineMath math="2" /> tiap siklus hanya memberi <InlineMath math="21" /> salinan dalam sepuluh putaran, jauh di bawah <InlineMath math="1{.}024" />. Jika satu usapan berisi <InlineMath math="10" /> salinan lalu menjalani <InlineMath math="25" /> siklus, hitungannya:
+
+<MathContainer>
+<BlockMath math="N = 10 \times 2^{25} = 10 \times 33{.}554{.}432 = 335{.}544{.}320 \approx 3{,}4 \times 10^8" />
+<BlockMath math="2^{25} = 2^5 \times 2^{10} \times 2^{10} \approx 32 \times 10^6" />
+</MathContainer>
+
+Mengalikan taksiran cepat itu dengan <InlineMath math="10" /> memberi sekitar <InlineMath math="3{,}2 \times 10^8" />, dekat dengan hasil tepatnya. Untuk mengubah satu salinan awal menjadi lebih dari satu juta salinan perlu <InlineMath math="20" /> siklus, karena <InlineMath math="2^{19} = 524{.}288" /> masih kurang sedangkan <InlineMath math="2^{20} = 1{.}048{.}576" /> sudah melampauinya.
+
+## Membandingkan Pita DNA
+
+Sekitar <InlineMath math="99{,}9\%" /> DNA manusia sama pada setiap orang, jadi **sidik DNA** menyoroti bagian berulang pendek yang panjangnya berbeda antarindividu. Hanya kembar identik yang punya pola persis sama, yang dipisahkan laboratorium dengan menarik potongan DNA lewat gel berpori.
+
+### Panjang dan Jarak Pita
+
+Bayangkan hutan lebat penuh sulur yang rapat. Pelari mungil mudah menyelinap lewat celah sempit, sedangkan raksasa tinggi sering tersangkut dan bergerak lambat. Dalam elektroforesis gel, medan listrik menarik DNA bermuatan negatif ke kutub positif, jadi **potongan lebih pendek bergerak lebih jauh**.
+
+Dalam model gel kita, jarak tempuh <InlineMath math="d" /> dalam sentimeter untuk potongan sepanjang <InlineMath math="L" /> pasang basa selama <InlineMath math="h" /> jam mengikuti rumus logaritmik:
+
+<BlockMath math="d = h(7 - 2\log L)" />
+
+Geser panjang potongan <InlineMath math="L" /> di bawah dan amati jarak tempuh mengecil mulus saat potongan DNA makin panjang.
+
+<MathVisual
+  title={<>Pengaruh Panjang Potongan pada Jarak Gel</>}
+  description={
+    <>
+      Jarak <InlineMath math="7 - 2\log L" /> dalam cm setelah{" "}
+      <InlineMath math="1" /> jam untuk potongan <InlineMath math="100" />{" "}
+      hingga <InlineMath math="600" /> pasang basa.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 80, max: 620 }, y: { min: 0, max: 3.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 100, max: 600, value: 250, step: 50, label: "b" },
+    ],
+    objects: [
+      { id: "gel-curve", kind: "function", appearance: "primary", formula: "7 - 2 log(x)", domain: { min: 100, max: 600 } },
+      { id: "frag-dot", kind: "marker", x: "b", y: "7 - 2 log(b)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "one-hour", formula: "7 - 2 log(b)" },
+      { key: "two-hour", formula: "2(7 - 2 log(b))" },
+    ],
+  }}
+  labels={{
+    b: <>Panjang potongan <InlineMath math="L" /> (bp)</>,
+    "one-hour": <>Jarak <InlineMath math="1" /> jam (cm)</>,
+    "two-hour": <>Jarak <InlineMath math="2" /> jam (cm)</>,
+  }}
+/>
+
+Bandingkan pita <InlineMath math="250" /> pasang basa dan pita <InlineMath math="500" /> pasang basa setelah <InlineMath math="1" /> jam:
+
+<MathContainer>
+<BlockMath math="d_{250} = 7 - 2\log 250 = 2{,}204\text{ cm}" />
+<BlockMath math="d_{500} = 7 - 2\log 500 = 1{,}602\text{ cm}" />
+<BlockMath math="d_{250} - d_{500} = 2\log 2 = 0{,}602\text{ cm}" />
+</MathContainer>
+
+Potongan <InlineMath math="250" /> pasang basa turun sekitar <InlineMath math="0{,}60\text{ cm}" /> lebih jauh, menegaskan aturan bahwa **potongan terkecil selalu berhenti paling jauh dari sumur**.
+
+### Cocokkan Pita Sampel
+
+Sekarang terapkan pemisahan gel yang sama pada tiga lajur berdampingan: sampel tempat kejadian (<InlineMath math="150" /> dan <InlineMath math="320" /> pasang basa), Tersangka P (<InlineMath math="150" /> dan <InlineMath math="320" />), serta Tersangka Q (<InlineMath math="210" /> dan <InlineMath math="400" />). Ubah lama elektroforesis <InlineMath math="h" /> di bawah dan perhatikan pita yang selalu sejajar.
+
+<MathVisual
+  title={<>Gel Memisahkan Potongan DNA Menurut Panjangnya</>}
+  description={
+    <>
+      Tiga lajur: DNA dari tempat kejadian perkara dan dari dua tersangka.
+      Setiap pita turun sejauh <InlineMath math="d = h(7 - 2\log L)" /> cm,
+      jadi pita <InlineMath math="150" /> pasang basa turun paling jauh.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: -6, max: 1 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "h", min: 0.5, max: 2, value: 1.5, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "well-scene", kind: "segment", appearance: "reference", from: { x: 0.6, y: 0 }, to: { x: 1.4, y: 0 } },
+      { id: "well-p", kind: "segment", appearance: "reference", from: { x: 1.6, y: 0 }, to: { x: 2.4, y: 0 } },
+      { id: "well-q", kind: "segment", appearance: "reference", from: { x: 2.6, y: 0 }, to: { x: 3.4, y: 0 } },
+      { id: "scene-150", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(150))" }, { x: "1.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "scene-320", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(320))" }, { x: "1.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "p-150", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(150))" }, { x: "2.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "p-320", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(320))" }, { x: "2.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "q-210", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(210))" }, { x: "3.4", y: "-h(7 - 2 log(210))" }] },
+      { id: "q-400", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(400))" }, { x: "3.4", y: "-h(7 - 2 log(400))" }] },
+    ],
+    labels: [
+      { key: "scene", objectId: "well-scene", at: { x: 1, y: 0 }, placement: "above" },
+      { key: "suspect-p", objectId: "well-p", at: { x: 2, y: 0 }, placement: "above" },
+      { key: "suspect-q", objectId: "well-q", at: { x: 3, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "short", formula: "h(7 - 2 log(150))" },
+      { key: "long", formula: "h(7 - 2 log(400))" },
+    ],
+  }}
+  labels={{
+    h: <>Lama gel <InlineMath math="h" /> (jam)</>,
+    scene: <>Tempat kejadian</>,
+    "suspect-p": <>Tersangka P</>,
+    "suspect-q": <>Tersangka Q</>,
+    short: <>Jarak pita <InlineMath math="150" /> bp (cm)</>,
+    long: <>Jarak pita <InlineMath math="400" /> bp (cm)</>,
+  }}
+/>
+
+Cek posisi persisnya setelah <InlineMath math="1{,}5" /> jam:
+
+<MathContainer>
+<BlockMath math="d_{150} = 1{,}5(7 - 2\log 150) = 3{,}97\text{ cm}, \qquad d_{320} = 1{,}5(7 - 2\log 320) = 2{,}98\text{ cm}" />
+<BlockMath math="d_{210} = 3{,}53\text{ cm}, \qquad d_{400} = 2{,}69\text{ cm}" />
+</MathContainer>
+
+Pita Tersangka P berada pada <InlineMath math="3{,}97\text{ cm}" /> dan <InlineMath math="2{,}98\text{ cm}" />, sejajar persis dengan sampel tempat kejadian, jadi **Tersangka P cocok** sedangkan Tersangka Q tersingkir. Laboratorium nyata membandingkan banyak bagian berulang sekaligus sehingga kecocokan kebetulan hampir mustahil.

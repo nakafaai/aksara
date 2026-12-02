@@ -62,11 +62,6 @@ Watch that constant ratio in action on the cylinder below, where the gas is firs
       <InlineMath math="177^\circ\text{C}" />.
     </>
   }
-  footer={
-    <>
-      The pressure climbs twice: first the gas gets denser, then its particles get faster.
-    </>
-  }
   labels={{
     pressure: <>Pressure</>,
     stage: "Step",
@@ -92,13 +87,19 @@ Say the gas in the lab starts at <InlineMath math="6\text{ L}" />. How many mole
 <BlockMath math="nR = \frac{pV}{T} = \frac{600\text{ J}}{300\text{ K}} = 2\text{ J/K}" />
 </MathContainer>
 
-That's <InlineMath math="(0.241)(6.02 \times 10^{23}) = 1.45 \times 10^{23}" /> particles. After squeezing, the volume is <InlineMath math="(0.4)(6\text{ L}) = 2.4\text{ L}" />, and after heating the temperature is <InlineMath math="177 + 273 = 450\text{ K}" />. With the same <InlineMath math="nR" />:
+The number of particles is:
+
+<BlockMath math="(0.241)(6.02 \times 10^{23}) = 1.45 \times 10^{23}" />
+
+After squeezing, the volume is <InlineMath math="(0.4)(6\text{ L}) = 2.4\text{ L}" />, and after heating the temperature is <InlineMath math="177 + 273 = 450\text{ K}" />. With the same <InlineMath math="nR" />:
 
 <BlockMath math="p = \frac{nRT}{V} = \frac{(2\text{ J/K})(450\text{ K})}{2.4 \times 10^{-3}\text{ m}^3} = 3.75 \times 10^5\text{ Pa} = 375\text{ kPa}" />
 
 Check it in the lab: at the last step the gauge reads <InlineMath math="375\text{ kPa}" />. Then check <InlineMath math="pV/T" /> at each step, using the fact that kPa times litres gives joules: <InlineMath math="(250)(2.4)/300 = 2" /> and <InlineMath math="(375)(2.4)/450 = 2" />. It stays at <InlineMath math="2\text{ J/K}" /> because the amount of gas never changes.
 
-Try one yourself: a rigid <InlineMath math="4\text{ L}" /> tank holds <InlineMath math="0.2" /> mol of oxygen at <InlineMath math="47^\circ\text{C}" />. The temperature is <InlineMath math="320\text{ K}" />, so <InlineMath math="p = (0.2)(8.314)(320)/(4 \times 10^{-3}) = 1.33 \times 10^5\text{ Pa}" />, about <InlineMath math="133\text{ kPa}" />.
+Try one yourself: a rigid <InlineMath math="4\text{ L}" /> tank holds <InlineMath math="0.2" /> mol of oxygen at <InlineMath math="47^\circ\text{C}" />. The temperature is <InlineMath math="320\text{ K}" />, so the pressure comes to about <InlineMath math="133\text{ kPa}" />:
+
+<BlockMath math="p = (0.2)(8.314)(320)/(4 \times 10^{-3}) = 1.33 \times 10^5\text{ Pa}" />
 
 ### Real Gases Drift Away
 
@@ -115,12 +116,6 @@ For carbon dioxide, <InlineMath math="a = 3.59\text{ L}^2\,\text{atm mol}^{-2}" 
       Across is how packed the gas is, in moles per litre. Up is the real
       pressure divided by the ideal pressure. Move the temperature and the
       packing.
-    </>
-  }
-  footer={
-    <>
-      Low packing and high temperature pull carbon dioxide right back onto the
-      ideal line.
     </>
   }
   scene={{
@@ -163,13 +158,27 @@ The kinetic theory equation for pressure and the ideal gas law describe the same
 
 ### Average Kinetic Energy
 
-Write the ideal gas law for <InlineMath math="N" /> particles: <InlineMath math="pV = NkT" />, where <InlineMath math="k = R/N_A = 1.38 \times 10^{-23}\text{ J/K}" /> is the Boltzmann constant. Kinetic theory gives <InlineMath math="pV = \tfrac{2}{3}N\bar{E}_k" />. Set the two equal:
+Write the ideal gas law for <InlineMath math="N" /> particles: <InlineMath math="pV = NkT" />, with the Boltzmann constant:
+
+<BlockMath math="k = R/N_A = 1.38 \times 10^{-23}\text{ J/K}" />
+
+Kinetic theory gives <InlineMath math="pV = \tfrac{2}{3}N\bar{E}_k" />. Set the two equal:
 
 <BlockMath math="\tfrac{2}{3}N\bar{E}_k = NkT \quad\Longrightarrow\quad \bar{E}_k = \tfrac{3}{2}kT" />
 
-So the absolute temperature is **proportional to the average kinetic energy** of one particle, whatever the gas. The gas in the lab at <InlineMath math="300\text{ K}" /> has <InlineMath math="\bar{E}_k = \tfrac{3}{2}(1.38 \times 10^{-23})(300) = 6.21 \times 10^{-21}\text{ J}" />, and at <InlineMath math="450\text{ K}" /> it has <InlineMath math="9.32 \times 10^{-21}\text{ J}" />. That's <InlineMath math="1.5" /> times as much, the same factor by which the pressure rose from <InlineMath math="250" /> to <InlineMath math="375\text{ kPa}" /> during heating.
+So the absolute temperature is **proportional to the average kinetic energy** of one particle, whatever the gas. For the gas in the lab at <InlineMath math="300\text{ K}" />:
 
-How fast are the particles going? Since <InlineMath math="\bar{E}_k = \tfrac{1}{2}mv_{\text{rms}}^2" />, the root mean square speed is <InlineMath math="v_{\text{rms}} = \sqrt{3kT/m}" />. A helium atom has a mass of <InlineMath math="6.65 \times 10^{-27}\text{ kg}" />, so at <InlineMath math="300\text{ K}" />:
+<BlockMath math="\bar{E}_k = \tfrac{3}{2}(1.38 \times 10^{-23})(300) = 6.21 \times 10^{-21}\text{ J}" />
+
+At <InlineMath math="450\text{ K}" /> it has <InlineMath math="9.32 \times 10^{-21}\text{ J}" />. That's <InlineMath math="1.5" /> times as much, the same factor by which the pressure rose from <InlineMath math="250" /> to <InlineMath math="375\text{ kPa}" /> during heating.
+
+> Absolute temperature measures the average kinetic energy of one particle, so doubling the temperature in kelvin doubles that energy.
+
+How fast are the particles going? Since <InlineMath math="\bar{E}_k = \tfrac{1}{2}mv_{\text{rms}}^2" />, the root mean square speed is:
+
+<BlockMath math="v_{\text{rms}} = \sqrt{3kT/m}" />
+
+A helium atom has a mass of <InlineMath math="6.65 \times 10^{-27}\text{ kg}" />, so at <InlineMath math="300\text{ K}" />:
 
 <BlockMath math="v_{\text{rms}} = \sqrt{\frac{3(1.38 \times 10^{-23})(300)}{6.65 \times 10^{-27}}} = 1.37 \times 10^3\text{ m/s}" />
 

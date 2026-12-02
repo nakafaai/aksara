@@ -21,7 +21,7 @@ import {
 } from "#contracts/assessment/graphic";
 
 /**
- * Every interaction of Assessment v2, aligned with QTI 3.0.1. An interaction
+ * Every assessment interaction, aligned with QTI 3.0.1. An interaction
  * holds what the learner sees and does, and never an answer key: the key is a
  * separate record (`assessment/key`). Upload and audio are planned and are not
  * part of this contract.

@@ -234,8 +234,8 @@ three findings, the thresholds, and the one scoped skip live in
 [computed and exact visuals](visuals.md#computed-and-exact-visuals).
 
 It also holds every lesson folder that the change touched (or every lesson
-under `--all`) to the [scene bar](visuals.md#interactive-visual-in-every-lesson),
-global custom visual uniqueness (Rule 18), and required card footers (D3):
+under `--all`) to the [scene bar](visuals.md#interactive-visual-in-every-lesson)
+and global custom visual uniqueness (Rule 18):
 
 - `[custom-scenes]`: counts distinct custom scenes across all sections of the
   lesson, in the locale with the fewest. Fewer than three blocks; three or four
@@ -246,9 +246,6 @@ global custom visual uniqueness (Rule 18), and required card footers (D3):
   reuses a custom visual component already owned by another lesson folder.
 - `[repeated-scene-in-lesson]`: blocks any changed or new lesson that renders
   the same custom visual component more than once in the same locale as filler.
-- `[missing-visual-footer]`: blocks any changed or new lesson or article whose
-  visual card (`FIGURE_NAMES` except `Youtube`) omits an authored `footer`
-  prop.
 
 A lesson or file the change never touched keeps its state until a revision
 touches it; `--all` audits every lesson and visual across the whole corpus. A
@@ -256,7 +253,7 @@ change that only corrects figures (rule D26) does not revise a lesson either:
 when every touched file of a lesson is modified in place and reads the same
 once each `MathVisual`'s `scene` attribute is left out, and the lesson keeps
 every custom scene, the bar does not hold it. Any change to text, a title, a
-description, a footer, a label, a section, or the outline holds the lesson to
+description, a label, a section, or the outline holds the lesson to
 every rule.
 
 ```sh
@@ -325,7 +322,11 @@ bun run headings --all
 | `dangling-colon`                   | block                                   | prose paragraph ending in `:` followed by another plain paragraph                                                                 |
 | `unit-scaling-hack`                | block                                   | axis-scaling workaround text in prose or visual text across all four locales                                                      |
 | `stiff-formal-prose`               | block                                   | stiff textbook connectors (`tersebut`, `merupakan`, `yakni`, `adapun`, etc.) across all four locales                              |
-| `wall-of-text`                     | block above 120 words, review above 85  | dense single prose paragraph                                                                                                      |
+| `wall-of-text`                     | block above 85 words, review above 60   | dense single prose paragraph (lessons via `bun run headings` and try-out answers via `bun run explanations`)                      |
+| `missing-blockquote`               | block                                   | lesson or try-out worked answer with zero authored blockquotes (`> ...`)                                                          |
+| `bloated-inline-math`              | block                                   | equations, derivations, complex fractions, or long expressions inside `<InlineMath />` in prose                                   |
+| `answer-heading-structure`         | block                                   | changed try-out answers via `bun run explanations`: exact four standard headings in order (`#` single, `##` under `# Bagian a`)   |
+| `answer-heading-depth`             | block                                   | changed try-out answers via `bun run explanations`: sub-steps only inside `# Penyelesaian` / `## Penyelesaian`                    |
 | `heading-title`                    | block when equal, review when contained | a heading that repeats the page title                                                                                             |
 | `generic-heading`                  | block                                   | a scaffold label alone, or a section about the visual                                                                             |
 | `title-unique`                     | block                                   | the page title, per locale                                                                                                        |

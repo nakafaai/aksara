@@ -101,11 +101,15 @@ export const changedMaterialSources = Effect.fn(
 )((fixture: MaterialTestFixtures["Service"], sourcePath: string) =>
   Effect.gen(function* () {
     const sources = MutableHashMap.fromIterable(fixture.sources);
-    const absolutePath = yield* Effect.fromNullishOr(
-      Option.getOrUndefined(HashMap.get(fixture.absolutePaths, sourcePath))
+    const absolutePath = yield* fixture.absolutePaths.pipe(
+      HashMap.get(sourcePath),
+      Option.getOrUndefined,
+      Effect.fromNullishOr
     );
-    const body = yield* Effect.fromNullishOr(
-      Option.getOrUndefined(MutableHashMap.get(sources, absolutePath))
+    const body = yield* sources.pipe(
+      MutableHashMap.get(absolutePath),
+      Option.getOrUndefined,
+      Effect.fromNullishOr
     );
     MutableHashMap.set(sources, absolutePath, `${body}\n`);
     return Arr.fromIterable(sources);

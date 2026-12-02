@@ -58,19 +58,19 @@ function itemRows(item: AssembledItem): readonly AssessmentRow[] {
 }
 
 /** The checkout and the loaded try-out content that one snapshot publishes. */
-export interface AssessmentSnapshotInput {
+interface AssessmentSnapshotInput {
   readonly checkoutRoot: string;
   readonly content: TryoutContent;
 }
 
 /** One prepared assessment snapshot: its manifest and its replayable rows. */
-export interface PreparedAssessmentSnapshot {
+interface PreparedAssessmentSnapshot {
   readonly manifest: Extract<ContentSnapshotManifest, { family: "assessment" }>;
   readonly rows: Stream.Stream<ContentSnapshotRow>;
 }
 
 /** Every failure of preparing the assessment snapshot. */
-export type PrepareAssessmentSnapshotError =
+type PrepareAssessmentSnapshotError =
   | PartsReleaseError
   | AssembleItemError
   | Schema.SchemaError
