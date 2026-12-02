@@ -3,6 +3,7 @@ import { CurriculumNodeKeySchema } from "@nakafa/aksara-contracts/program/curric
 import type { ProgramNavigationLevel } from "@nakafa/aksara-contracts/program/spec";
 import {
   LearningProgramKeySchema,
+  ProgramDescriptionSchema,
   ProgramNavigationIconKeySchema,
   ProgramNavigationLevelSchema,
 } from "@nakafa/aksara-contracts/program/spec";
@@ -13,8 +14,9 @@ import { localizedSourceMapSchema } from "#corpus/locale/source";
 import { MaterialCardDescriptionSchema } from "#corpus/material/description";
 import { PublicRouteSegmentSchema } from "#corpus/route/schema";
 
-/** Localized title and route segment owned by one curriculum node. */
+/** Localized title, route segment, and optional description owned by one curriculum node. */
 const CurriculumNodeTranslationSchema = Schema.Struct({
+  description: Schema.optionalKey(ProgramDescriptionSchema),
   routeSlug: PublicRouteSegmentSchema,
   title: Schema.String,
 });

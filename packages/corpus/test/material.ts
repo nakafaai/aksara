@@ -149,3 +149,36 @@ export function findMaterial(
     Arr.findFirst(materials, (material) => material.key === key)
   );
 }
+
+/** Representative content keys checked across every active locale route. */
+export const REPRESENTATIVE_MATERIAL_KEYS = [
+  "material/lesson/ai-ds/ai-programming/arithmetic-operator",
+  "material/lesson/biology/biodiversity/bacteria",
+  "material/lesson/chemistry/structure-matter/atom-shell",
+  "material/lesson/mathematics/function-composition-inverse-function/function-concept",
+  "material/lesson/physics/kinematics/acceleration",
+] as const;
+
+/** Expected localized public paths for the representative material keys. */
+export const REPRESENTATIVE_MATERIAL_PATHS = [
+  "faecher/ki-und-data-science/ki-programmierung/rechenoperatoren",
+  "subjects/ai-ds/ai-programming/arithmetic-operator",
+  "materi/ai-ds/pemrograman-ai/operator-aritmatika",
+  "subjek/ai-ds/pengaturcaraan-ai/operator-aritmetik",
+  "faecher/biologie/vielfalt-der-lebewesen/bakterien",
+  "subjects/biology/biodiversity/bacteria",
+  "materi/biologi/keanekaragaman-makhluk-hidup/bakteri",
+  "subjek/biologi/biodiversiti/bakteria",
+  "faecher/chemie/atombau/elektronenhuelle",
+  "subjects/chemistry/structure-matter/atom-shell",
+  "materi/kimia/struktur-atom/kulit-atom",
+  "subjek/kimia/struktur-atom/petala-atom",
+  "faecher/mathematik/funktionskomposition-und-umkehrfunktion/funktionsbegriff",
+  "subjects/mathematics/function-composition-inverse-function/function-concept",
+  "materi/matematika/fungsi-komposisi-dan-fungsi-invers/konsep-fungsi",
+  "subjek/matematik/fungsi-gubahan-dan-fungsi-songsang/konsep-fungsi",
+  "faecher/physik/kinematik/beschleunigung",
+  "subjects/physics/kinematics/acceleration",
+  "materi/fisika/kinematika/percepatan",
+  "subjek/fizik/kinematik/pecutan",
+] as const;

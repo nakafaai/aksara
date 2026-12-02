@@ -1,4 +1,4 @@
-import { Schema } from "effect";
+import { Array as Arr, Schema } from "effect";
 import { GitCommitShaSchema, Sha256HashSchema } from "#contracts/ids";
 import { PreviewArtifactSchema } from "#contracts/preview/artifact";
 import type {
@@ -44,6 +44,20 @@ function matchesArticleDocument(
   );
 }
 
+/** Checks whether two optional evidence URL lists match in exact order. */
+function sameEvidenceUrls(
+  left: readonly string[] | undefined,
+  right: readonly string[] | undefined
+) {
+  if (left === undefined || right === undefined) {
+    return left === right;
+  }
+  return (
+    left.length === right.length &&
+    Arr.every(left, (url, index) => url === right[index])
+  );
+}
+
 /** Checks one material projection against its selected registry route. */
 function matchesMaterialDocument(
   document: MaterialPreviewDocument,
@@ -54,6 +68,7 @@ function matchesMaterialDocument(
     projection.contentKey === document.route.contentKey &&
     projection.appLocale === document.route.appLocale &&
     projection.artifactLocale === document.route.artifactLocale &&
+    sameEvidenceUrls(projection.evidenceUrls, document.route.evidenceUrls) &&
     projection.materialKey === document.route.materialKey &&
     projection.order === document.route.order &&
     projection.publicPath === document.route.publicPath &&

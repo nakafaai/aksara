@@ -6,6 +6,7 @@ import { AppLocaleSchema } from "#contracts/locale";
 import { MaterialDomainSchema } from "#contracts/material/domain";
 import {
   LearningProgramKeySchema,
+  ProgramDescriptionSchema,
   ProgramNavigationIconKeySchema,
   ProgramNavigationLevelSchema,
 } from "#contracts/program/spec";
@@ -76,6 +77,7 @@ const CurriculumRouteNodeKeySchema = Schema.String.pipe(
 const CurriculumRouteFields = {
   appLocale: AppLocaleSchema,
   canonicalPath: Schema.optional(PublicPathSchema),
+  description: Schema.optionalKey(ProgramDescriptionSchema),
   displayGroupIconKey: Schema.optional(ProgramNavigationIconKeySchema),
   displayGroupTitle: Schema.optional(Schema.String),
   iconKey: ProgramNavigationIconKeySchema,
@@ -221,6 +223,9 @@ export function canonicalizeCurriculumRoute(route: CurriculumRoute) {
     ...(route.canonicalPath === undefined
       ? {}
       : { canonicalPath: route.canonicalPath }),
+    ...(route.description === undefined
+      ? {}
+      : { description: route.description }),
     ...(route.displayGroupIconKey === undefined
       ? {}
       : { displayGroupIconKey: route.displayGroupIconKey }),

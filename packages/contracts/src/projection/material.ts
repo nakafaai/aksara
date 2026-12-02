@@ -1,4 +1,4 @@
-import { Array as Arr, Schema } from "effect";
+import { Array as Arr, HashSet, Schema } from "effect";
 import { ContentAuthorSchema } from "#contracts/content";
 import { withPublicationDates } from "#contracts/date";
 import type { LearningGraphIdentity } from "#contracts/graph/spec";
@@ -10,13 +10,12 @@ import { ContentKeySchema, PublicPathSchema } from "#contracts/ids";
 import type { AppLocale, AppLocaleCode } from "#contracts/locale";
 import { AppLocaleSchema, ArtifactLocaleSchema } from "#contracts/locale";
 import { encodeJsonText } from "#contracts/text/json";
+import { isHttpsUrl, SINGLE_SPACED_LINE_PATTERN } from "#contracts/text/syntax";
 
 const MATERIAL_KEY_PATTERN =
   /^lesson\.[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const SECTION_KEY_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u;
 const SEARCH_TITLE_MAX_LENGTH = 70;
-const SINGLE_SPACED_LINE_PATTERN =
-  /^[^\p{Cc}\p{Cf}\s]+(?: [^\p{Cc}\p{Cf}\s]+)*$/u;
 
 const MaterialPublicPathSchema = PublicPathSchema.pipe(
   Schema.check(
@@ -107,11 +106,39 @@ const MaterialProjectionMetadataSchema = withPublicationDates(
   MaterialMetadataFields
 );
 
+const MaterialEvidenceUrlSchema = Schema.String.pipe(
+  Schema.check(
+    Schema.makeFilter(isHttpsUrl, {
+      description:
+        "HTTPS claim-matched evidence URL reviewed for one lesson section.",
+      identifier: "MaterialEvidenceUrl",
+      message: "Invalid lesson evidence URL.",
+    })
+  )
+);
+
+/** Non-empty unique HTTPS evidence URLs reviewed for one lesson section. */
+export const MaterialEvidenceUrlsSchema = Schema.NonEmptyArray(
+  MaterialEvidenceUrlSchema
+).pipe(
+  Schema.check(
+    Schema.makeFilter(
+      (urls) => HashSet.size(HashSet.fromIterable(urls)) === urls.length,
+      {
+        description: "Unique evidence URLs reviewed for one lesson section.",
+        identifier: "MaterialEvidenceUrls",
+        message: "Duplicate lesson evidence URL.",
+      }
+    )
+  )
+);
+
 /** Stable route fields shared by material routes and published projections. */
 const MaterialLessonRouteFields = {
   appLocale: AppLocaleSchema,
   artifactLocale: ArtifactLocaleSchema,
   contentKey: ContentKeySchema,
+  evidenceUrls: Schema.optionalKey(MaterialEvidenceUrlsSchema),
   graph: LearningGraphIdentitySchema,
   materialKey: MaterialKeySchema,
   order: Schema.Finite.pipe(
@@ -281,6 +308,9 @@ export function canonicalizeMaterialProjection(
     appLocale: projection.appLocale,
     artifactLocale: projection.artifactLocale,
     contentKey: projection.contentKey,
+    ...(projection.evidenceUrls === undefined
+      ? {}
+      : { evidenceUrls: projection.evidenceUrls }),
     graph: canonicalizeLearningGraphIdentity(projection.graph),
     kind: projection.kind,
     materialKey: projection.materialKey,

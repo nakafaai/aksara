@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Exit, Schema } from "effect";
+import { Array as Arr, Exit, Schema } from "effect";
 
 import { AppLocaleSchema } from "#contracts/locale";
 import {
@@ -13,22 +13,9 @@ import {
   goldenMaterial,
   goldenMixed,
   goldenRoot,
+  INVALID_PROGRAM_DESCRIPTIONS,
+  merdekaRoute,
 } from "#contracts/test/curriculum";
-
-const merdekaRoute = {
-  appLocale: "en",
-  iconKey: "mathematics",
-  kind: "curriculum-context",
-  level: "subject",
-  nodeKey: "class-10-mathematics",
-  order: 10,
-  parentPath: "curriculum/merdeka/class-10",
-  programKey: "merdeka",
-  publicPath: "curriculum/merdeka/class-10/mathematics",
-  sitemap: true,
-  sourcePath: "packages/corpus/curriculum/merdeka",
-  title: "Mathematics",
-} as const;
 
 /** Formats one expected strict schema failure for message assertions. */
 function formatFailure(result: Exit.Exit<unknown, Schema.SchemaError>) {
@@ -39,22 +26,24 @@ function formatFailure(result: Exit.Exit<unknown, Schema.SchemaError>) {
 }
 
 describe("curriculum route golden canonical bytes", () => {
-  it("pins the canonical bytes of a localized root without optional fields", () => {
-    expect(canonicalizeCurriculumRoute(goldenRoot)).toBe(
-      '{"appLocale":"en","iconKey":"mathematics","kind":"curriculum-context","level":"track","nodeKey":"matematika-dasar:root","order":3,"programKey":"matematika-dasar","publicPath":"curriculum/basic-mathematics","sitemap":true,"sourcePath":"packages/corpus/curriculum/matematika-dasar","title":"Basic Mathematics é"}'
-    );
-  });
-
-  it("pins the canonical bytes of a material route with every optional field", () => {
-    expect(canonicalizeCurriculumRoute(goldenMaterial)).toBe(
-      '{"appLocale":"de","canonicalPath":"lehrplaene/grundlagen-mathematik/bab-1","displayGroupIconKey":"grade-10","displayGroupTitle":"Gruppe é","iconKey":"mathematics","kind":"curriculum-context","level":"subject","materialCardDescription":"Beschreibung é","materialCardTitle":"Kartentitel","materialContextNodeKey":"bab-1","materialContextParentPath":"lehrplaene/grundlagen-mathematik","materialContextPublicPath":"lehrplaene/grundlagen-mathematik/bab-1","materialDomain":"algebra","materialKey":"lesson.grundlagen-mathematik.persamaan-linear","nodeKey":"bab-1","order":1,"parentPath":"lehrplaene/grundlagen-mathematik","programKey":"matematika-dasar","publicPath":"lehrplaene/grundlagen-mathematik/bab-1","sitemap":true,"sourcePath":"packages/corpus/curriculum/matematika-dasar","title":"Bab 1 é"}'
-    );
-  });
-
-  it("pins the canonical bytes of a child route with mixed optional fields", () => {
-    expect(canonicalizeCurriculumRoute(goldenMixed)).toBe(
-      '{"appLocale":"en","displayGroupTitle":"Group é","iconKey":"grade-7","kind":"curriculum-context","level":"class","materialCardTitle":"Card title","nodeKey":"kelas-7","order":2,"parentPath":"curriculum/basic-mathematics","programKey":"matematika-dasar","publicPath":"curriculum/basic-mathematics/kelas-7","sitemap":false,"sourcePath":"packages/corpus/curriculum/matematika-dasar","title":"Kelas 7"}'
-    );
+  it.each([
+    [
+      "a localized root without optional fields",
+      goldenRoot,
+      '{"appLocale":"en","iconKey":"mathematics","kind":"curriculum-context","level":"track","nodeKey":"matematika-dasar:root","order":3,"programKey":"matematika-dasar","publicPath":"curriculum/basic-mathematics","sitemap":true,"sourcePath":"packages/corpus/curriculum/matematika-dasar","title":"Basic Mathematics é"}',
+    ],
+    [
+      "a material route with every optional field",
+      goldenMaterial,
+      '{"appLocale":"de","canonicalPath":"lehrplaene/grundlagen-mathematik/bab-1","displayGroupIconKey":"grade-10","displayGroupTitle":"Gruppe é","iconKey":"mathematics","kind":"curriculum-context","level":"subject","materialCardDescription":"Beschreibung é","materialCardTitle":"Kartentitel","materialContextNodeKey":"bab-1","materialContextParentPath":"lehrplaene/grundlagen-mathematik","materialContextPublicPath":"lehrplaene/grundlagen-mathematik/bab-1","materialDomain":"algebra","materialKey":"lesson.grundlagen-mathematik.persamaan-linear","nodeKey":"bab-1","order":1,"parentPath":"lehrplaene/grundlagen-mathematik","programKey":"matematika-dasar","publicPath":"lehrplaene/grundlagen-mathematik/bab-1","sitemap":true,"sourcePath":"packages/corpus/curriculum/matematika-dasar","title":"Bab 1 é"}',
+    ],
+    [
+      "a child route with mixed optional fields",
+      goldenMixed,
+      '{"appLocale":"en","displayGroupTitle":"Group é","iconKey":"grade-7","kind":"curriculum-context","level":"class","materialCardTitle":"Card title","nodeKey":"kelas-7","order":2,"parentPath":"curriculum/basic-mathematics","programKey":"matematika-dasar","publicPath":"curriculum/basic-mathematics/kelas-7","sitemap":false,"sourcePath":"packages/corpus/curriculum/matematika-dasar","title":"Kelas 7"}',
+    ],
+  ])("pins the canonical bytes of %s", (_label, route, expected) => {
+    expect(canonicalizeCurriculumRoute(route)).toBe(expected);
   });
 });
 
@@ -262,5 +251,33 @@ describe("curriculum route contract", () => {
     expect(formatFailure(nodeFailure)).toContain(
       "Invalid curriculum node key."
     );
+  });
+
+  it("carries optional hub descriptions in canonical bytes and rejects invalid ones", () => {
+    const description =
+      "Grade 10 Kurikulum Merdeka mathematics topics, lessons, and practice.";
+    const described = Schema.decodeSync(CurriculumRouteSchema)({
+      ...merdekaRoute,
+      description,
+    });
+    const canonical = canonicalizeCurriculumRoute(described);
+    const decode = Schema.decodeUnknownExit(CurriculumRouteSchema);
+    expect(canonical).toContain(
+      `"appLocale":"en","description":"${description}","iconKey":"mathematics"`
+    );
+    expect(
+      Schema.decodeSync(Schema.fromJsonString(CurriculumRouteSchema))(canonical)
+    ).toEqual(described);
+    expect(canonicalizeCurriculumRoute(goldenRoot)).not.toContain(
+      "description"
+    );
+    expect(
+      "description" in Schema.decodeSync(CurriculumRouteSchema)(merdekaRoute)
+    ).toBe(false);
+    expect(
+      Arr.every(INVALID_PROGRAM_DESCRIPTIONS, (value) =>
+        Exit.isFailure(decode({ ...merdekaRoute, description: value }))
+      )
+    ).toBe(true);
   });
 });
