@@ -4,7 +4,7 @@ import { findIdentityFindings } from "#nakafa-content/heading/identity";
 import { findPageFindings } from "#nakafa-content/heading/page";
 import { isHeadingOnlyChange } from "#nakafa-content/heading/relabel";
 import { findSkeletonFindings } from "#nakafa-content/heading/skeleton";
-import { correctsFiguresOnly } from "#nakafa-content/mdx/figure";
+import { isNonRevisionEdit } from "#nakafa-content/mdx/figure";
 import { findRepeatFindings } from "#nakafa-content/prose/repeat";
 import { trackedFiles } from "#scripts/check/files";
 import { corpusPages, parsePage, sourceAt } from "#scripts/check/pages";
@@ -164,7 +164,7 @@ export const revisedPages = Effect.fn("AksaraOutline.revisedPages")(function* (
           { kind: head.page.kind, locale: head.page.locale },
           baseSource.value
         );
-        return correctsFiguresOnly(
+        return isNonRevisionEdit(
           { source: basePage.source, tree: basePage.page.tree },
           { source: head.source, tree: head.page.tree }
         )

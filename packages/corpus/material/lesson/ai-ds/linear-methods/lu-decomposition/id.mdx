@@ -1,19 +1,19 @@
 export const metadata = {
   title: "Dekomposisi LU dengan Pivoting Parsial",
-  description: "Faktorkan matriks persegi sebagai PA = LU, ikuti contoh eliminasi lengkap, selesaikan sistem linear berulang, dan implementasikan algoritma NumPy yang aman.",
+  description: "Faktorkan matriks persegi dengan pivoting parsial, ikuti contoh eliminasi lengkap, selesaikan sistem linear berulang, dan tulis kode NumPy yang aman.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-07-13",
   dateModified: "2026-09-12",
   subject: "Metode Linear AI",
 };
 
-## Faktorisasi
+## Faktor dengan Pivoting
 
-Dekomposisi <InlineMath math="\mathrm{LU}" /> menyimpan eliminasi Gauss dalam dua matriks segitiga. Dengan pivoting parsial, matriks persegi nonsingular <InlineMath math="A \in \mathbb{R}^{n\times n}" /> difaktorkan sebagai
+Dekomposisi <InlineMath math="\mathrm{LU}" /> menyimpan eliminasi Gauss dalam dua matriks segitiga. Dengan pivoting parsial, matriks persegi nonsingular <InlineMath math="A \in \mathbb{R}^{n\times n}" /> terurai menjadi tiga faktor.
 
 <BlockMath math="PA=LU" />
 
-Ketiga faktor memiliki peran berikut:
+Setiap matriks memegang peran khusus dalam faktorisasi ini.
 
 - <InlineMath math="P" /> adalah matriks permutasi yang mencatat pertukaran baris
 - <InlineMath math="L" /> adalah matriks segitiga bawah dengan diagonal satu
@@ -21,21 +21,23 @@ Ketiga faktor memiliki peran berikut:
 
 Pada langkah eliminasi <InlineMath math="k" />, pivoting parsial memilih entri dengan nilai mutlak terbesar pada kolom <InlineMath math="k" /> yang berada pada atau di bawah diagonal. Langkah ini <Highlight>mencegah pembagian dengan pivot nol</Highlight> dan biasanya membatasi pertumbuhan galat numerik.
 
-Untuk matriks permutasi, berlaku <InlineMath math="P^{-1}=P^{\mathsf T}" />. Kesamaan <InlineMath math="P^{-1}=P" /> hanya berlaku pada permutasi khusus, misalnya satu pertukaran baris, dan tidak benar untuk setiap permutasi gabungan.
+Untuk setiap matriks permutasi, berlaku <InlineMath math="P^{-1}=P^{\mathsf T}" />. Kesamaan lebih sederhana <InlineMath math="P^{-1}=P" /> hanya berlaku pada permutasi khusus, misalnya satu pertukaran baris, dan bisa gagal pada permutasi gabungan.
 
-## Cara eliminasi membentuk faktor
-
-Setelah memilih pivot pada kolom <InlineMath math="k" />, hilangkan setiap entri di bawahnya dengan pengali
+Setelah memilih pivot pada kolom <InlineMath math="k" />, kamu menghilangkan setiap entri di bawahnya memakai pengali kolom.
 
 <BlockMath math="\ell_{ik}=\frac{u_{ik}}{u_{kk}},\qquad i=k+1,\ldots,n" />
 
-Kemudian terapkan pembaruan baris berikut.
+Kemudian terapkan pembaruan baris pada kolom yang tersisa.
 
 <BlockMath math="\begin{aligned} &amp;u_{ij}\leftarrow u_{ij}-\ell_{ik}u_{kj}, \\ &amp;j=k,\ldots,n \end{aligned}" />
 
-Pengali disimpan di bawah diagonal <InlineMath math="L" />. Jika dua baris ditukar setelah beberapa langkah eliminasi, **kolom <InlineMath math="L" /> yang sudah terisi** juga harus ditukar. Jika tidak, kesamaan <InlineMath math="PA=LU" /> tidak lagi terpenuhi.
+Semua pengali tersimpan di bawah diagonal <InlineMath math="L" />. Jika dua baris ditukar setelah beberapa langkah eliminasi, **kolom <InlineMath math="L" /> yang sudah terisi** ikut ditukar agar kesamaan <InlineMath math="PA=LU" /> tetap terpenuhi.
 
-Ambil sistem <InlineMath math="2x+y=3" /> dan <InlineMath math="4x+5y=9" />. Langkah <InlineMath math="R_2\leftarrow R_2-2R_1" /> menyimpan pengali <InlineMath math="\ell_{21}=2" /> di <InlineMath math="L" /> dan menyisakan <InlineMath math="3y=3" /> untuk <InlineMath math="U" />, jadi <InlineMath math="L=\begin{pmatrix}1&0\\2&1\end{pmatrix}" /> dan <InlineMath math="U=\begin{pmatrix}2&1\\0&3\end{pmatrix}" />. Garis kedua berputar menjadi garis mendatar, tetapi tetap melewati solusi yang sama.
+Ambil sistem <InlineMath math="2x+y=3" /> dan <InlineMath math="4x+5y=9" />. Mengurangi baris kedua dengan dua kali baris pertama menyimpan pengali <InlineMath math="\ell_{21}=2" /> di <InlineMath math="L" /> dan menyisakan <InlineMath math="3y=3" /> di <InlineMath math="U" />, sehingga terbentuk dua faktor segitiga.
+
+<BlockMath math="L=\begin{pmatrix}1&0\\2&1\end{pmatrix},\qquad U=\begin{pmatrix}2&1\\0&3\end{pmatrix}" />
+
+Secara geometris, eliminasi memutar garis kedua menjadi garis mendatar sambil menjaga titik potongnya tetap di tempat yang sama.
 
 <MathVisual
   title={<>Eliminasi memutar garis kedua di sekitar solusi</>}
@@ -59,28 +61,26 @@ Ambil sistem <InlineMath math="2x+y=3" /> dan <InlineMath math="4x+5y=9" />. Lan
   }}
 />
 
-## Memfaktorkan Matriks dengan Pivoting Parsial
+Eliminasi meratakan kemiringan persamaan kedua tanpa menggeser titik potong magenta. Setiap operasi baris menjaga himpunan solusi sambil membawa matriks ke bentuk segitiga.
 
-Kita akan mencatat **kedua pertukaran baris** agar permutasi akhir sesuai dengan faktor.
+## Contoh Pivoting Parsial
+
+Catat **kedua pertukaran baris** pada sistem ini supaya matriks permutasi akhir cocok dengan pengali yang tersimpan.
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}0&2&1\\1&1&0\\2&1&1\end{pmatrix}" />
 <BlockMath math="b=\begin{pmatrix}7\\3\\7\end{pmatrix}" />
 </MathContainer>
 
-### Pivot pertama
-
-Entri terbesar pada kolom pertama memiliki magnitudo <InlineMath math="2" />. **Tukar baris pertama dan ketiga**, lalu hilangkan entri baris kedua dengan pengali <InlineMath math="\ell_{21}=1/2" />. Baris ketiga sudah diawali nol.
+Pada kolom pertama, entri terbesar bernilai mutlak <InlineMath math="2" /> di baris ketiga. **Tukar baris pertama dan ketiga**, lalu hilangkan entri baris kedua memakai pengali <InlineMath math="\ell_{21}=1/2" /> karena baris ketiga sudah diawali nol.
 
 <BlockMath math="\begin{pmatrix}2&amp;1&amp;1\\1&amp;1&amp;0\\0&amp;2&amp;1\end{pmatrix}\longrightarrow\begin{pmatrix}2&amp;1&amp;1\\0&amp;1/2&amp;-1/2\\0&amp;2&amp;1\end{pmatrix}" />
 
-### Pivot kedua
+Pada kolom kedua, pivot terbesar bernilai mutlak <InlineMath math="2" /> di baris ketiga, jadi **tukar baris kedua dan ketiga** beserta pengali kolom pertama yang tersimpan pada <InlineMath math="L" />. Menghitung pengali terakhir dan pivot sudut kanan bawah menuntaskan matriks segitiga atas.
 
-Pivot berikutnya memiliki magnitudo <InlineMath math="2" /> di baris ketiga, sehingga **tukar baris kedua dan ketiga**. Tukar juga pengali kolom pertama yang sudah disimpan pada <InlineMath math="L" />. Pengali untuk baris terakhir kemudian menjadi <InlineMath math="\ell_{32}=(1/2)/2=1/4" />.
+<BlockMath math="\ell_{32}=\frac{1/2}{2}=\frac{1}{4},\qquad u_{33}=-\frac12-\frac14\cdot1=-\frac34" />
 
-<BlockMath math="u_{33}=-\frac12-\frac14\cdot1=-\frac34" />
-
-Faktor yang dihasilkan adalah
+Menggabungkan catatan pertukaran baris, pengali, dan baris akhir menghasilkan ketiga faktor.
 
 <MathContainer>
 <BlockMath math="P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}" />
@@ -88,46 +88,48 @@ Faktor yang dihasilkan adalah
 <BlockMath math="U=\begin{pmatrix}2&1&1\\0&2&1\\0&0&-\frac34\end{pmatrix}" />
 </MathContainer>
 
-Perkalian kedua faktor memverifikasi dekomposisi:
+Perkalian kedua faktor segitiga mengonfirmasi bahwa keduanya tepat membentuk ulang matriks yang sudah dipermutasi.
 
 <BlockMath math="LU=\begin{pmatrix}2&1&1\\0&2&1\\1&1&0\end{pmatrix}=PA" />
 
-## Menyelesaikan sistem linear
+## Solusi Sistem Segitiga
 
-Dari <InlineMath math="PA=LU" />, persamaan <InlineMath math="Ax=b" /> berubah menjadi
+Substitusi <InlineMath math="PA=LU" /> ke dalam sistem <InlineMath math="Ax=b" /> mengubah persamaan ke bentuk terfaktor.
 
 <BlockMath math="LUx=Pb" />
 
-Kita menyelesaikan sistem ini dalam **dua tahap** menggunakan matriks segitiga.
+Alih-alih mencari invers matriks asal, kamu menyelesaikan persamaan terfaktor ini dalam **dua tahap segitiga**. Pertama kamu menyapu turun lewat faktor bawah untuk memperoleh vektor antara, lalu menyapu naik lewat faktor atas untuk menemukan semua koordinat yang dicari.
 
-### Substitusi maju
+### Substitusi Maju
 
-Pertama, selesaikan <InlineMath math="Ly=Pb" />. Pada contoh ini,
+Pertama, selesaikan <InlineMath math="Ly=Pb" /> dengan mempermutasi ruas kanan lalu bergerak turun baris demi baris.
 
 <MathContainer>
 <BlockMath math="Pb=\begin{pmatrix}7\\7\\3\end{pmatrix}" />
 <BlockMath math="y=\begin{pmatrix}7\\7\\-\frac94\end{pmatrix}" />
 </MathContainer>
 
-Untuk matriks segitiga bawah umum,
+Untuk matriks segitiga bawah umum, setiap koordinat dihitung berurutan dari entri yang sudah ditemukan.
 
 <BlockMath math="\begin{aligned} &amp;y_i=\frac{1}{\ell_{ii}}\left(c_i-\sum_{j=1}^{i-1}\ell_{ij}y_j\right), \\ &amp;c=Pb \end{aligned}" />
 
-**Entri diagonal** <InlineMath math="L" /> pada dekomposisi ini semuanya satu.
+Karena semua **entri diagonal** <InlineMath math="L" /> bernilai satu, sapuan maju ini tidak memerlukan pembagian.
 
-### Substitusi mundur
+### Substitusi Mundur
 
-Kemudian selesaikan <InlineMath math="Ux=y" /> dari **baris terakhir ke atas**:
+Kemudian selesaikan <InlineMath math="Ux=y" /> dari **baris terakhir ke atas** sambil memasukkan tiap koordinat yang baru ditemukan ke baris di atasnya.
 
 <BlockMath math="x_i=\frac{1}{u_{ii}}\left(y_i-\sum_{j=i+1}^{n}u_{ij}x_j\right)" />
 
-Untuk contoh tersebut,
+Sapuan naik pada contoh ini menghasilkan vektor solusi berikut.
 
 <BlockMath math="x=\begin{pmatrix}1\\2\\3\end{pmatrix}" />
 
 Substitusi langsung mengonfirmasi <InlineMath math="Ax=b" />.
 
-Putar ketiga bidang dari sistem segitiga atas <InlineMath math="Ux=y" /> di bawah. Persamaan terakhir hanya memuat <InlineMath math="x_3" />, jadi bidang ungunya datar di ketinggian <InlineMath math="x_3=3" />. Persamaan kedua tidak memuat <InlineMath math="x_1" />, sehingga bidang hijau toska sejajar sumbu <InlineMath math="x_1" />. Substitusi mundur mengikuti urutan itu: tinggi dulu, lalu <InlineMath math="x_2=2" />, lalu <InlineMath math="x_1=1" /> dari bidang kuning. Ketiganya bertemu tepat di titik magenta <InlineMath math="x=(1,2,3)^T" />.
+Putar ketiga bidang dari sistem segitiga atas <InlineMath math="Ux=y" /> untuk mengamati geometrinya. Persamaan terakhir hanya memuat <InlineMath math="x_3" /> sehingga bidang ungunya datar di ketinggian <InlineMath math="x_3=3" />, sedangkan bidang hijau toska tidak memuat <InlineMath math="x_1" /> dan sejajar sumbu itu.
+
+Substitusi mundur mengikuti urutan geometris yang sama. Pertama bidang datar menetapkan ketinggian, lalu bidang hijau toska mengunci <InlineMath math="x_2=2" />, dan akhirnya bidang kuning menentukan <InlineMath math="x_1=1" /> tepat di titik potong <InlineMath math="x=(1,2,3)^T" />.
 
 <MathVisual
   title={<>Tiga bidang dari <InlineMath math="Ux=y" /> bertemu di <InlineMath math="x=(1,2,3)^T" /></>}
@@ -157,15 +159,17 @@ Putar ketiga bidang dari sistem segitiga atas <InlineMath math="Ux=y" /> di bawa
   }}
 />
 
-## Biaya dan penggunaan ulang
+Setiap persamaan segitiga menghapus satu variabel dari sisa sistem, sehingga perpotongan tiga dimensi yang terikat berubah menjadi tiga pembacaan langsung menuju titik magenta.
 
-Faktorisasi <InlineMath math="\mathrm{LU}" /> padat membutuhkan sekitar
+## Biaya dan Pemakaian Ulang
+
+Faktorisasi <InlineMath math="\mathrm{LU}" /> padat memiliki biaya utama yang tumbuh kubik terhadap ukuran matriks.
 
 <BlockMath math="\frac{2}{3}n^3+O(n^2)" />
 
-Jumlah tersebut menyatakan operasi titik mengambang ketika perkalian dan pengurangan dihitung secara terpisah. Setelah faktor tersedia, setiap ruas kanan baru hanya membutuhkan <InlineMath math="O(n^2)" /> kerja untuk dua substitusi. **Pemakaian ulang** faktor <InlineMath math="\mathrm{LU}" /> menghindari faktorisasi <InlineMath math="O(n^3)" /> untuk setiap ruas kanan.
+Hitungan ini menyatakan jumlah operasi titik mengambang saat perkalian dan pengurangan dihitung terpisah. Setelah faktor tersedia, setiap ruas kanan baru hanya perlu kerja <InlineMath math="O(n^2)" /> untuk dua substitusi, sehingga **pemakaian ulang** faktor <InlineMath math="\mathrm{LU}" /> menghindari eliminasi kubik berulang.
 
-Determinan juga dapat diperoleh dari faktor:
+Determinan juga langsung diperoleh dari pivot diagonal dan tanda pertukaran baris.
 
 <BlockMath math="\det(A)=\det(P)\prod_{i=1}^{n}u_{ii}" />
 
@@ -204,7 +208,13 @@ Untuk <InlineMath math="n=100" />, faktorisasi butuh sekitar <InlineMath math="\
   ]}
 />
 
-## Implementasi NumPy dengan Pemeriksaan Pivot
+Pada enam ruas kanan, memakai ulang faktor tetap di bawah satu juta operasi, sementara memfaktorkan ulang tiap kali melonjak melewati empat juta. Selisih yang makin lebar ini menjelaskan mengapa pustaka numerik memisahkan tahap faktorisasi dan penyelesaian.
+
+> Faktorkan matriks sekali saja dan simpan kedua matriks segitiganya setiap kali hanya vektor ruas kanan yang berubah di banyak kueri.
+
+## Kode NumPy dan Batasnya
+
+Skrip berikut menerapkan pivoting parsial lengkap dengan validasi masukan, ambang pivot relatif, dan asersi pada contoh yang sudah dihitung.
 
 <CodeBlock data={[{
   language: "python",
@@ -292,10 +302,10 @@ assert np.allclose(A @ x, b)
 assert np.allclose(x, np.array([1, 2, 3], dtype=float))`
 }]} />
 
-Pemeriksaan tersebut menjadi bagian dari contoh karena **urutan faktor** dan pencatatan pertukaran baris merupakan sumber kesalahan implementasi yang umum.
+Asersi di akhir memverifikasi **urutan faktor** dan pencatatan pertukaran baris, dua sumber galat paling sering saat menulis eliminasi sendiri.
 
-Toleransi pivot dihitung relatif terhadap norma tak hingga matriks. Karena itu, penskalaan seragam pada sistem berkondisi baik tidak menyebabkan kegagalan hanya karena semua entri kecil. Ambang ini merupakan keputusan numerik, bukan bukti singularitas eksak.
+Toleransi pivot dihitung relatif terhadap norma tak hingga matriks, sehingga penskalaan seragam pada sistem berkondisi baik tidak memicu kegagalan palsu saat entri bernilai kecil. Ambang ini adalah keputusan numerik, bukan bukti singularitas eksak.
 
-## Batas penggunaan metode
+Penyelesai ini hanya menangani **matriks persegi yang dapat dibalik** dan memperlakukan pivot numerik nol sebagai kegagalan. Gunakan <InlineMath math="\mathrm{QR}" /> untuk masalah kuadrat terkecil persegi panjang, lalu pilih <InlineMath math="\mathrm{QR}" /> dengan pivot kolom atau <InlineMath math="\mathrm{SVD}" /> untuk sistem berperingkat kurang.
 
-Implementasi ini hanya menyelesaikan sistem dengan **matriks persegi yang dapat dibalik**. Program menganggap pivot numerik nol sebagai kegagalan. Gunakan <InlineMath math="\mathrm{QR}" /> untuk masalah kuadrat terkecil dengan matriks persegi panjang. Untuk matriks yang tidak berperingkat penuh, gunakan <InlineMath math="\mathrm{QR}" /> dengan pivot kolom atau <InlineMath math="\mathrm{SVD}" />. Faktorisasi <InlineMath math="\mathrm{PLU}" /> masih dapat dibuat untuk matriks persegi singular, tetapi program ini tidak dapat memakainya untuk memperoleh satu solusi unik.
+Faktorisasi <InlineMath math="\mathrm{PLU}" /> tetap bisa ada pada matriks persegi singular, tetapi substitusi mundur tidak bisa menghasilkan satu solusi unik darinya.

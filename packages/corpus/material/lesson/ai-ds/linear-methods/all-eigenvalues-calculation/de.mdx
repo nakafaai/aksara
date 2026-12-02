@@ -7,13 +7,17 @@ export const metadata = {
     subject: "Lineare Methoden der KI",
 };
 
-## Eigenwerte durch wiederholte Basiswechsel bestimmen
+## Basiswechsel im QR Verfahren
 
-Der <InlineMath math="\mathrm{QR}" />-Algorithmus berechnet alle Eigenwerte einer quadratischen Matrix durch wiederholte Basiswechsel. Jeder Schritt erzeugt eine <Highlight>ähnliche Matrix</Highlight>, sodass die Eigenwerte gleich bleiben. Ziel der Iteration ist eine Diagonalform oder Schurform. Für die Konvergenz braucht man geeignete Verschiebungs- und Deflationsstrategien. Aus deren Diagonaleinträgen oder kleinen Diagonalblöcken lassen sich die Eigenwerte bestimmen.
+Der <InlineMath math="\mathrm{QR}" />-Algorithmus berechnet alle Eigenwerte einer quadratischen Matrix durch wiederholte Basiswechsel. Jeder Schritt erzeugt eine <Highlight>ähnliche Matrix</Highlight>, sodass die Eigenwerte unverändert bleiben. Ziel der Iteration ist eine Diagonalform oder Schurform, aus deren Diagonaleinträgen oder kleinen Diagonalblöcken du die Eigenwerte direkt abliest.
 
-Die folgende Variante ist die unverschobene <InlineMath math="\mathrm{QR}" />-Iteration. Praktische Eigenwertlöser verwenden zusätzlich Verschiebungen, reduzieren die Matrix auf Hessenbergform und trennen konvergierte Blöcke ab. Diese Schritte verbessern Geschwindigkeit und numerische Zuverlässigkeit.
+Die folgende Variante ist die unverschobene <InlineMath math="\mathrm{QR}" />-Iteration. Praktische Eigenwertlöser kombinieren sie mit Verschiebungen, reduzieren die Matrix auf Hessenbergform und trennen konvergierte Blöcke ab, um Geschwindigkeit und numerische Zuverlässigkeit deutlich zu steigern.
 
-## Eine Iteration mit QR
+## Ablauf und Spektraltreue
+
+Jeder Schritt des Verfahrens zerlegt die aktuelle Matrix und setzt beide Faktoren umgekehrt wieder zusammen. Genau diese Vertauschung bewirkt einen **unitären Basiswechsel**, der alle Eigenwerte festhält und die Nebendiagonale schrittweise abträgt.
+
+### Ein QR Schritt
 
 Reduziere die Matrix für den folgenden Deflationstest zunächst durch unitäre Ähnlichkeit auf **obere Hessenbergform**. Alle Einträge unterhalb der ersten Nebendiagonalen sind dann null. Beginne mit dieser Matrix. Das folgende Beispiel der Größe <InlineMath math="2\times2" /> erfüllt die Bedingung bereits.
 
@@ -33,9 +37,9 @@ Reduziere die Matrix für den folgenden Deflationstest zunächst durch unitäre 
 
 Dabei ist <InlineMath math="\tau" /> eine Toleranz, die zur numerischen Genauigkeit und zur Skalierung des Problems passt. Kleine Änderungen der Diagonale allein sind kein ausreichendes Abbruchkriterium, denn unterhalb der Diagonale können noch wesentliche Einträge stehen.
 
-## Warum die Eigenwerte gleich bleiben
+### Gleiche Eigenwerte
 
-Da <InlineMath math="Q_k" /> unitär ist, gilt <InlineMath math="Q_k^{*}Q_k=I" />. Setzen wir <InlineMath math="R_k=Q_k^{*}A_k" /> in das umgekehrte Produkt ein, erhalten wir
+Da <InlineMath math="Q_k" /> unitär ist, gilt <InlineMath math="Q_k^{*}Q_k=I" />. Setzt du <InlineMath math="R_k=Q_k^{*}A_k" /> in das umgekehrte Produkt ein, erhältst du
 
 <MathContainer>
 <BlockMath math="A_{k+1}=R_kQ_k" />
@@ -44,7 +48,13 @@ Da <InlineMath math="Q_k" /> unitär ist, gilt <InlineMath math="Q_k^{*}Q_k=I" /
 
 Damit ist <InlineMath math="A_{k+1}" /> unitär ähnlich zu <InlineMath math="A_k" />. <Highlight>Ähnliche Matrizen besitzen dasselbe charakteristische Polynom</Highlight> und somit dieselben Eigenwerte. Jeder <InlineMath math="\mathrm{QR}" />-Schritt stellt dieselbe lineare Abbildung in neuen Koordinaten dar.
 
-Für die symmetrische Matrix <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> aus dem Rechenbeispiel weiter unten sind die Diagonaleinträge von <InlineMath math="A_k" /> gleich <InlineMath math="3-\tfrac2{9^k+1}" /> und <InlineMath math="1+\tfrac2{9^k+1}" />. Sie bewegen sich bei jedem Schritt, doch ihre Summe bleibt <InlineMath math="\operatorname{tr}A_k=4" />, weil jedes <InlineMath math="A_k" /> zu <InlineMath math="A_0" /> ähnlich ist.
+> Das Vertauschen von <InlineMath math="Q_kR_k" /> zu <InlineMath math="R_kQ_k" /> dreht nur das Koordinatensystem, verzerrt aber keine Längen oder Eigenrichtungen. Das gesamte Spektrum bleibt exakt verankert, während die Kopplungen abseits der Diagonale abklingen.
+
+Betrachte die symmetrische Startmatrix aus dem Rechenbeispiel weiter unten:
+
+<BlockMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+Ihre Diagonaleinträge in Schritt <InlineMath math="k" /> lauten <InlineMath math="3-\tfrac2{9^k+1}" /> und <InlineMath math="1+\tfrac2{9^k+1}" />. Beide Einträge bewegen sich von Schritt zu Schritt, doch ihre Summe bleibt <InlineMath math="\operatorname{tr}A_k=4" />, weil jedes <InlineMath math="A_k" /> zu <InlineMath math="A_0" /> ähnlich ist.
 
 <ScatterDiagram
   title={<>Die Diagonaleinträge von <InlineMath math="A_k" /> streben gegen <InlineMath math="3" /> und <InlineMath math="1" /></>}
@@ -81,7 +91,9 @@ Für die symmetrische Matrix <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{p
   ]}
 />
 
-## Die entstehende Form
+Die beiden Punktreihen starten bei <InlineMath math="2" /> und entfernen sich spiegelbildlich voneinander: Schon bei <InlineMath math="k=1" /> stehen sie bei <InlineMath math="2{,}8" /> und <InlineMath math="1{,}2" />, und bei <InlineMath math="k=3" /> weichen sie weniger als <InlineMath math="0{,}003" /> von <InlineMath math="3" /> und <InlineMath math="1" /> ab. Weil die obere Reihe genau so stark steigt, wie die untere fällt, bleibt ihre Summe in jedem Schritt exakt <InlineMath math="4" />.
+
+## Grenzformen der QR Iteration
 
 Die Grenzform hängt von der Matrix und dem **verwendeten Zahlkörper** ab.
 
@@ -117,7 +129,9 @@ Im Rechenbeispiel weiter unten hat der Nebendiagonaleintrag von <InlineMath math
   chartConfig={{ value: { label: "Betrag des Nebendiagonaleintrags", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
-## Durchgerechnetes symmetrisches Beispiel
+Jeder Balken fällt auf etwa ein Drittel des vorherigen Werts, von <InlineMath math="1" /> bei <InlineMath math="k=0" /> über <InlineMath math="3/5" /> bei <InlineMath math="k=1" /> bis unter <InlineMath math="0{,}003" /> bei <InlineMath math="k=6" />. Je deutlicher sich die Beträge der Eigenwerte unterscheiden, desto schneller verschwinden die Einträge abseits der Diagonale.
+
+## Symmetrische Matrix iterieren
 
 Betrachten wir die symmetrische Matrix
 
@@ -136,7 +150,9 @@ Der **Betrag der Nebendiagonaleinträge** ist bereits von <InlineMath math="1" /
 
 Die Grenzdiagonale enthält die Eigenwerte <InlineMath math="3" /> und <InlineMath math="1" />. Da jede Iterierte zu <InlineMath math="A_0" /> ähnlich ist, sind dies die Eigenwerte der ursprünglichen Matrix und keine durch eine veränderte Aufgabe erzeugten Näherungen.
 
-Für diese Matrix zeigt der Eigenvektor von <InlineMath math="A_k" /> zum Eigenwert <InlineMath math="3" /> in Richtung <InlineMath math="(3^k,1)^T" />, und der zum Eigenwert <InlineMath math="1" /> steht senkrecht darauf. Zoom in die Szene unten: Die Eigenrichtungen von <InlineMath math="A_0" /> sind um <InlineMath math="45^\circ" /> geneigt, dann drehen <InlineMath math="A_1" /> und <InlineMath math="A_2" /> sie näher an die Achsen, bis der Grenzwert <InlineMath math="\operatorname{diag}(3,1)" /> sie genau auf die Achsen legt. Die Eigenwerte ändern sich nie, weil jeder Schritt eine Ähnlichkeit <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" /> ist. Nur die Richtungen drehen sich, und der Eintrag neben der Diagonale <InlineMath math="2\cdot3^k/(9^k+1)" /> schrumpft von <InlineMath math="1" /> auf <InlineMath math="3/5" /> und dann auf <InlineMath math="9/41" />.
+Für diese Matrix zeigt der Eigenvektor von <InlineMath math="A_k" /> zum Eigenwert <InlineMath math="3" /> in Richtung <InlineMath math="(3^k,1)^T" />, und der zum Eigenwert <InlineMath math="1" /> steht senkrecht darauf. Da jeder Schritt eine Ähnlichkeit <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" /> ausführt, bleiben die Eigenwerte unverändert, während sich die Eigenrichtungen drehen.
+
+Zoome in die Szene unten: Die Eigenrichtungen von <InlineMath math="A_0" /> liegen noch bei <InlineMath math="45^\circ" />, bevor <InlineMath math="A_1" /> und <InlineMath math="A_2" /> sie immer dichter an die Koordinatenachsen ziehen. Gleichzeitig schrumpft der Nebendiagonaleintrag <InlineMath math="2\cdot3^k/(9^k+1)" /> von <InlineMath math="1" /> auf <InlineMath math="3/5" /> und weiter auf <InlineMath math="9/41" />.
 
 <MathVisual
   title={<>Die <InlineMath math="\mathrm{QR}" />-Iteration dreht die Eigenrichtungen auf die Achsen</>}
@@ -170,3 +186,5 @@ Für diese Matrix zeigt der Eigenvektor von <InlineMath math="A_k" /> zum Eigenw
     "limit": <InlineMath math="A_\infty" />,
   }}
 />
+
+Alle farbigen Streckenpaare bewahren ihren rechten Winkel von <InlineMath math="90^\circ" />, während sie sich von der <InlineMath math="45^\circ" />-Diagonale bei <InlineMath math="A_0" /> über <InlineMath math="A_1" /> und <InlineMath math="A_2" /> genau auf die waagerechte und senkrechte Achse bei <InlineMath math="A_\infty" /> drehen. Geometrisch richtet die <InlineMath math="\mathrm{QR}" />-Iteration also die Koordinatenbasis an den Eigenvektoren aus, ohne die Streckfaktoren jemals zu verändern.

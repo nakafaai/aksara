@@ -7,31 +7,37 @@ export const metadata = {
   subject: "Linear Methods of AI",
 };
 
-## From an inconsistent system to a best fit
+## Residual Least Squares
 
-Let <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="x \in \mathbb{R}^n" />, and <InlineMath math="b \in \mathbb{R}^m" />. Consider the following system.
+Let <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="x \in \mathbb{R}^n" />, and <InlineMath math="b \in \mathbb{R}^m" /> represent a linear system:
 
 <BlockMath math="Ax=b" />
 
-If <InlineMath math="b" /> does not belong to the column space of <InlineMath math="A" />, this system has no exact solution. This commonly happens when a model is fitted to <Highlight>noisy measurements</Highlight> or when an overdetermined system contains more equations than unknowns and those equations are inconsistent.
+When <InlineMath math="b" /> lies outside the column space of <InlineMath math="A" />, the system has no exact solution. This commonly happens when fitting a model to <Highlight>noisy measurements</Highlight> or when an overdetermined system carries more equations than unknowns and those equations conflict.
 
-If no vector <InlineMath math="x" /> satisfies <InlineMath math="Ax=b" /> exactly, define the residual
+Without an exact vector <InlineMath math="x" />, measure the mismatch through the residual:
 
 <BlockMath math="e(x)=Ax-b" />
 
-We seek the vector <InlineMath math="x" /> that produces the smallest residual. The standard linear least-squares problem is written as follows.
+The standard linear least-squares problem picks the vector <InlineMath math="x" /> whose residual has the smallest squared Euclidean norm:
 
 <BlockMath math="\hat{x}\in\operatorname*{arg\,min}_{x\in\mathbb{R}^n}\|Ax-b\|_2^2" />
 
-Because the residual has <InlineMath math="m" /> components, the objective expands to
+Because the residual has <InlineMath math="m" /> components, this objective expands into a sum of squares:
 
 <BlockMath math="\|Ax-b\|_2^2=\sum_{i=1}^{m}(Ax-b)_i^2" />
 
-Squaring makes every contribution nonnegative and penalizes a large residual component more strongly than a small one.
+Squaring keeps every term nonnegative and penalizes a large residual component far more heavily than a small one.
 
-## The geometric condition
+> Whenever data contain noise or more equations than unknowns, least squares replaces an unsolvable exact system with the closest point in the column space.
 
-The vector <InlineMath math="A\hat{x}" /> is the point in <InlineMath math="\operatorname{col}(A)" /> closest to <InlineMath math="b" /> in Euclidean distance. At the optimum, <Highlight>the residual is orthogonal to every column</Highlight> of <InlineMath math="A" />:
+## Column Space Projection
+
+Minimizing the Euclidean residual has a sharp geometric meaning: the optimal prediction <InlineMath math="A\hat{x}" /> lands at the unique point in the column space nearest to <InlineMath math="b" />. That **orthogonality condition** turns optimization into a linear system and immediately explains why fitting a constant yields the arithmetic mean.
+
+### Orthogonality Condition
+
+At the optimum, <Highlight>the residual is orthogonal to every column</Highlight> of <InlineMath math="A" />:
 
 <MathContainer>
 <BlockMath math="A^{\mathsf T}(A\hat{x}-b)=0" />
@@ -66,35 +72,36 @@ The second equation is called the **[normal equation](/en/subjects/ai-ds/linear-
   }}
 />
 
-The diagram labels the target vector <InlineMath math="b" />, the projected point <InlineMath math="A\hat{x}" />, and the residual <InlineMath math="A\hat{x}-b" /> between them. The teal vector <InlineMath math="A\hat{x}" /> lies in the column space. The orthogonality condition above proves that it is the nearest point of that space to <InlineMath math="b" />.
+The diagram shows the target vector <InlineMath math="b" />, its projected point <InlineMath math="A\hat{x}" /> along the gray column space, and the magenta residual <InlineMath math="A\hat{x}-b" /> meeting that line at a right angle. That perpendicular link proves <InlineMath math="A\hat{x}" /> is the nearest point to <InlineMath math="b" />.
 
-## Fitting One Constant to Three Observations
+### Constant Fit Example
 
-Suppose one constant <InlineMath math="x" /> must fit the three observations <InlineMath math="1" />, <InlineMath math="2" />, and <InlineMath math="6" />. Use the following matrix and vector.
+Suppose one constant <InlineMath math="x" /> must summarize the three observations <InlineMath math="1" />, <InlineMath math="2" />, and <InlineMath math="6" />. Write the system using a single column of ones:
 
 <BlockMath math="A=\begin{pmatrix}1\\1\\1\end{pmatrix},\qquad b=\begin{pmatrix}1\\2\\6\end{pmatrix}" />
 
-The objective function for this example is
+The squared residual objective and its derivative are:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} F(x) &amp;=(x-1)^2+(x-2)^2 \\ &amp;\quad{}+(x-6)^2 \end{aligned}" />
 <BlockMath math="\begin{aligned} F'(x) &amp;=2(x-1)+2(x-2) \\ &amp;\quad+2(x-6) \\ &amp;=6x-18 \end{aligned}" />
 </MathContainer>
 
-Setting the **derivative to zero** gives <InlineMath math="\hat{x}=3" />. The fitted vector and residual are
+Setting the **derivative to zero** gives <InlineMath math="\hat{x}=3" />, the arithmetic mean of the observations. The fitted vector and residual are:
 
 <MathContainer>
 <BlockMath math="A\hat{x}=\begin{pmatrix}3\\3\\3\end{pmatrix}" />
 <BlockMath math="A\hat{x}-b=\begin{pmatrix}2\\1\\-3\end{pmatrix}" />
 </MathContainer>
 
-The residual components sum to zero, so
+The signed residual components cancel to zero, satisfying the normal equation and attaining the minimum squared error:
 
+<MathContainer>
 <BlockMath math="A^{\mathsf T}(A\hat{x}-b)=2+1-3=0" />
+<BlockMath math="F(3)=4+1+9=14" />
+</MathContainer>
 
-The zero result satisfies the normal equation.
-
-Fitting one constant <InlineMath math="x" /> to the observations <InlineMath math="1" />, <InlineMath math="2" />, and <InlineMath math="6" /> means minimizing <InlineMath math="(x-1)^2+(x-2)^2+(x-6)^2" />. The derivative vanishes when <InlineMath math="3x=9" />, so the best constant is the mean <InlineMath math="x=3" />, with squared residual <InlineMath math="4+1+9=14" />.
+Move the horizontal line <InlineMath math="x" /> in the interactive plot below to watch the vertical gaps and total squared residual respond in real time.
 
 <MathVisual
   title={<>The best constant for <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="6" /></>}
@@ -125,9 +132,11 @@ Fitting one constant <InlineMath math="x" /> to the observations <InlineMath mat
   }}
 />
 
-## Other residual norms
+Drag <InlineMath math="x" /> below or above <InlineMath math="3" /> and watch the readout rise above <InlineMath math="14" /> in both directions. The mean sits at the exact balance point where the magenta gaps above and below the teal line sum to zero.
 
-The norm determines what **kind of error** the fit prioritizes.
+## Alternative Residual Norms
+
+The norm determines what **kind of error** the fit prioritizes:
 
 | Objective | What it controls |
 | --- | --- |
@@ -135,9 +144,9 @@ The norm determines what **kind of error** the fit prioritizes.
 | <InlineMath math="\displaystyle\min_x\|Ax-b\|_1=\min_x\sum_{i=1}^{m}\lvert(Ax-b)_i\rvert" /> | Uses a linear penalty, so an occasional large residual has less influence than under squared loss. |
 | <InlineMath math="\displaystyle\min_x\|Ax-b\|_\infty=\min_x\max_{1\le i\le m}\lvert(Ax-b)_i\rvert" /> | Minimizes the worst absolute residual. |
 
-The <InlineMath math="\ell_1" /> and <InlineMath math="\ell_\infty" /> formulations can be rewritten as linear programs. Their suitability still depends on the data-generating process and the error criterion that matters for the application.
+Both <InlineMath math="\ell_1" /> and <InlineMath math="\ell_\infty" /> formulations can be rewritten as linear programs. Which norm fits best depends on how the data arise and what error criterion matters most.
 
-For the same observations <InlineMath math="1" />, <InlineMath math="2" />, and <InlineMath math="6" />, the norm changes the fitted constant. Least squares chooses the mean, absolute loss chooses the median, and the smallest maximum error balances distances to the two extremes.
+On the same observations <InlineMath math="1" />, <InlineMath math="2" />, and <InlineMath math="6" />, changing the norm changes the winning constant. Least squares chooses the mean, absolute loss chooses the median, and minimax loss balances distances to the two extremes:
 
 | Criterion | Optimal constant | Minimum objective |
 |---|---|---|
@@ -145,7 +154,7 @@ For the same observations <InlineMath math="1" />, <InlineMath math="2" />, and 
 | <InlineMath math="\ell_1" /> | <InlineMath math="2" /> | <InlineMath math="1+0+4=5" /> |
 | <InlineMath math="\ell_\infty" /> | <InlineMath math="(1+6)/2=7/2" /> | <InlineMath math="\max(5/2,3/2,5/2)=5/2" /> |
 
-Other norms pick other constants for the same data. The sum of absolute residuals is smallest at the median <InlineMath math="2" />, the Euclidean norm at the mean <InlineMath math="3" />, and the largest residual at the midrange <InlineMath math="\tfrac{1+6}2=3.5" />.
+Compare the three objective curves directly: the sum of absolute residuals hits its minimum at the median <InlineMath math="2" />, the Euclidean norm at the mean <InlineMath math="3" />, and the worst-case residual at the midrange <InlineMath math="3.5" />.
 
 <MathVisual
   title={<>Three norms of the residual <InlineMath math="x\mathbf 1-b" /></>}
@@ -165,20 +174,22 @@ Other norms pick other constants for the same data. The sum of absolute residual
   }}
 />
 
-## Choosing a Stable Numerical Method
+Notice the sharp corners on the violet <InlineMath math="\ell_1" /> curve and orange <InlineMath math="\ell_\infty" /> curve compared with the smooth teal <InlineMath math="\ell_2" /> bowl. Because <InlineMath math="6" /> sits far from <InlineMath math="1" /> and <InlineMath math="2" />, heavier tail penalties pull the magenta minimum steadily to the right, from <InlineMath math="2" /> to <InlineMath math="3" /> and <InlineMath math="3.5" />.
 
-If <InlineMath math="A" /> has **full column rank**, the least-squares minimizer is unique. The normal equation then implies
+## Stable Solvers and Noise
+
+If <InlineMath math="A" /> has **full column rank**, the least-squares minimizer is unique and satisfies:
 
 <BlockMath math="\hat{x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}b" />
 
-This identity characterizes the unique minimizer when <InlineMath math="A" /> has full column rank. Do not compute it by explicitly forming the inverse. Choose the numerical method from the rank and conditioning:
+Do not evaluate this formula by inverting <InlineMath math="A^{\mathsf T}A" /> explicitly, because forming <InlineMath math="A^{\mathsf T}A" /> squares the condition number. Instead, choose the numerical solver from the rank and conditioning:
 
-- use a <InlineMath math="\mathrm{QR}" /> factorization for a stable full-rank least-squares solve
-- use an <InlineMath math="\mathrm{SVD}" /> when rank deficiency or ill-conditioning matters
-- use the pseudoinverse to select the minimum-norm solution when minimizers are not unique
+- Use a <InlineMath math="\mathrm{QR}" /> factorization for a stable full-rank least-squares solve.
+- Use an <InlineMath math="\mathrm{SVD}" /> when rank deficiency or ill-conditioning matters.
+- Use the pseudoinverse to pick the minimum-norm solution when minimizers are not unique.
 
-There is also a precise statistical interpretation. Consider the following model.
+Least squares also carries a crisp statistical interpretation under an additive Gaussian noise model:
 
 <BlockMath math="b=Ax_*+\varepsilon,\qquad \varepsilon\sim\mathcal{N}(0,\sigma^2I),\quad \sigma^2>0" />
 
-If <InlineMath math="A" /> is fixed and the Gaussian errors are independent with common variance, least squares gives the maximum-likelihood estimator of <InlineMath math="x_*" />. Correlated errors or errors with unequal variance require weights that reflect the error covariance.
+When <InlineMath math="A" /> is fixed and the Gaussian errors are independent with equal variance, least squares produces the maximum-likelihood estimator of <InlineMath math="x_*" />. Correlated errors or unequal variances require weights matching the error covariance.

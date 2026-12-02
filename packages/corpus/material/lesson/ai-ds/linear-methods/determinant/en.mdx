@@ -7,7 +7,7 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## How a Matrix Changes Volume and Orientation
+## Volume and Orientation
 
 The determinant of a square matrix measures the <Highlight>oriented volume scaling</Highlight> of its linear transformation. Its absolute value gives the volume factor, while its sign records whether orientation is preserved or reversed.
 
@@ -47,11 +47,11 @@ The teal unit cube becomes the orange parallelepiped under the following matrix.
 The base length becomes <InlineMath math="2" />, while both perpendicular heights remain <InlineMath math="1" />. The volume therefore changes from <InlineMath math="1" /> to <InlineMath math="2" />. The sloping edge length is not a perpendicular height.
 
 
-## Three Determining Properties of Determinant
+## Three Defining Axioms
 
 Only one determinant function satisfies the following **three properties**. Each property fixes one behavior of that function: how it reacts to a row operation, what happens when two rows coincide, and which value the identity matrix must return. Together they determine the determinant completely.
 
-### Linear Property on Each Row
+### Multilinearity
 
 The determinant is **linear in each row while the other rows are fixed**. This property is called multilinearity.
 
@@ -66,7 +66,7 @@ When we multiply one row by a scalar:
 <BlockMath math="= \lambda \cdot \det \begin{pmatrix} a_1 \\ \vdots \\ a_i \\ \vdots \\ a_n \end{pmatrix}" />
 </MathContainer>
 
-### Alternating Property
+### Alternating Sign
 
 The determinant is **alternating**: if two rows are identical, its value is zero.
 
@@ -74,7 +74,7 @@ The determinant is **alternating**: if two rows are identical, its value is zero
 
 Equivalently, swapping two rows reverses the sign of the determinant. Identical rows would be unchanged by the swap but would also have to change sign, so the only possible value is zero.
 
-### Normalization Property
+### Identity Normalization
 
 Determinant is **normalized** so that the determinant of the identity matrix is always <InlineMath math="1" />:
 
@@ -82,7 +82,7 @@ Determinant is **normalized** so that the determinant of the identity matrix is 
 
 Here <InlineMath math="I" /> is the identity matrix of the relevant size. Multilinearity, alternation, and this normalization <Highlight>determine the determinant uniquely</Highlight>.
 
-## Matrix Operations and Determinant
+## Row Operations on Volume
 
 If we multiply the **entire matrix** by a scalar <InlineMath math="\lambda" />, the determinant gains one factor from each row:
 
@@ -101,7 +101,11 @@ Adding a multiple of one row to a different row does not change the determinant:
 <BlockMath math="= \det \begin{pmatrix} \vdots \\ a_j \\ \vdots \\ a_i \\ \vdots \end{pmatrix}" />
 </MathContainer>
 
-In two dimensions, <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. Take <InlineMath math="A=I" />: scaling both rows by <InlineMath math="\lambda" /> turns the unit square into a square of side <InlineMath math="\lambda" />, whose area is <InlineMath math="\lambda^2" />, one factor of <InlineMath math="\lambda" /> for each row.
+In two dimensions, scaling the whole matrix squares the factor:
+
+<BlockMath math="\det(\lambda A) = \lambda^2 \det A" />
+
+Take <InlineMath math="A=I" />: scaling both rows by <InlineMath math="\lambda" /> turns the unit square into a square of side <InlineMath math="\lambda" />, whose area is <InlineMath math="\lambda^2" />, one factor of <InlineMath math="\lambda" /> for each row.
 
 <MathVisual
   title={<><InlineMath math="\det(\lambda I)=\lambda^2" /> in the plane</>}
@@ -127,7 +131,9 @@ In two dimensions, <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. Take <
   }}
 />
 
-## Relationship with Matrix Invertibility
+Slide <InlineMath math="\lambda" /> up to <InlineMath math="2" /> and watch the violet square grow to four times the area of the gray unit square, while sliding <InlineMath math="\lambda" /> down to <InlineMath math="0.5" /> shrinks the area to <InlineMath math="0.25" />. Because every row contributes its own factor of <InlineMath math="\lambda" />, area scales quadratically in the plane.
+
+## Zero Determinant and Rank
 
 The determinant decides whether a square matrix <InlineMath math="A" /> is invertible. The following conditions are equivalent:
 
@@ -143,7 +149,11 @@ The determinant decides whether a square matrix <InlineMath math="A" /> is inver
 
 If the rows are linearly dependent, one row is a linear combination of the others. Multilinearity expands the determinant into terms with repeated rows, and every such term is zero by the alternating property.
 
-For <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" />, the columns <InlineMath math="(1,2)" /> and <InlineMath math="(k,4)" /> span a parallelogram of area <InlineMath math="|4-2k|" />. At <InlineMath math="k=2" /> the columns point the same way, the area is <InlineMath math="0" />, and <InlineMath math="A" /> has no inverse.
+Test this collapse with a parametric <InlineMath math="2 \times 2" /> matrix:
+
+<BlockMath math="A = \begin{pmatrix} 1 & k \\ 2 & 4 \end{pmatrix}" />
+
+Its columns <InlineMath math="(1,2)" /> and <InlineMath math="(k,4)" /> span a parallelogram of area <InlineMath math="|4-2k|" />. At <InlineMath math="k=2" />, both columns point along the same line, the area drops to <InlineMath math="0" />, and <InlineMath math="A" /> has no inverse.
 
 <MathVisual
   title={<>The columns of <InlineMath math="\begin{pmatrix}1&k\\2&4\end{pmatrix}" /> collapse at <InlineMath math="k=2" /></>}
@@ -170,7 +180,9 @@ For <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" />, the columns <I
   }}
 />
 
-## Multiplication Properties and Similar Matrices
+Drag <InlineMath math="k" /> smoothly through <InlineMath math="2" />: the violet parallelogram flattens completely into a line segment right when the determinant hits <InlineMath math="0" />. Moving past <InlineMath math="k=2" /> opens the parallelogram back up with reversed orientation, turning the determinant negative.
+
+## Products and Similarity
 
 The determinant of a matrix product equals the product of the two determinants:
 
@@ -198,7 +210,7 @@ If Gaussian elimination uses only row additions and <InlineMath math="p" /> row 
 
 If a row is also scaled, that scale factor must be tracked separately. With the allowed operations stated explicitly, triangularization provides a practical determinant algorithm.
 
-## Common Mistakes About Determinant
+## Why Sums Do Not Split
 
 The determinant is **not additive in general**. The following example disproves an addition rule.
 

@@ -1,27 +1,21 @@
 export const metadata = {
     title: "Laplacescher Entwicklungssatz",
-   description: "Berechne Determinanten mit dem Laplaceschen Entwicklungssatz aus Minoren und Kofaktoren und vergleiche eine Matrix der Ordnung drei mit der Regel von Sarrus.",
+    description: "Berechne Determinanten mit dem Laplaceschen Entwicklungssatz aus Minoren und Kofaktoren und vergleiche das Ergebnis im dreidimensionalen Fall mit Sarrus.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2026-08-22",
     dateModified: "2026-09-19",
     subject: "Lineare Methoden der KI",
 };
 
-## Eine Determinante nach einer Zeile oder Spalte entwickeln
+## Kofaktoren und Entwicklung
 
-Die Laplace-Entwicklung schreibt eine Determinante als Summe von Einträgen multipliziert mit ihren Kofaktoren <Highlight>entlang einer beliebigen Zeile oder Spalte</Highlight>. Jeder Kofaktor enthält die Determinante einer um eins kleineren Matrix.
+Die Laplace-Entwicklung schreibt eine Determinante als Summe von Einträgen multipliziert mit ihren Kofaktoren <Highlight>entlang einer beliebigen Zeile oder Spalte</Highlight>. Jeder Kofaktor enthält die Determinante einer um eins kleineren Matrix, sodass eine Zeile oder Spalte mit vielen Nullen fast die gesamte Arbeit erspart.
 
-Wähle eine Zeile oder Spalte mit vielen Nulleinträgen. Die entsprechenden Terme entfallen, sodass weniger kleinere Determinanten berechnet werden müssen.
-
-## Determinante entlang einer Zeile oder Spalte entwickeln
-
-Für die Matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" /> kann die Determinante auf zwei Arten berechnet werden:
-
-Dabei bezeichnet <InlineMath math="A_{ij}" /> die <InlineMath math="(n-1) \times (n-1)" />-Matrix, die entsteht, wenn man aus <InlineMath math="A" /> die Zeile <InlineMath math="i" /> und die Spalte <InlineMath math="j" /> streicht. Die Minordeterminante mit ihrem **wechselnden Vorzeichen** ist der Kofaktor
+Bei einer quadratischen Matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" /> bezeichnet <InlineMath math="A_{ij}" /> die quadratische Untermatrix der Größe <InlineMath math="n - 1" />, die entsteht, wenn du Zeile <InlineMath math="i" /> und Spalte <InlineMath math="j" /> streichst. Zusammen mit dem **wechselnden Vorzeichen** bildet ihre Determinante den Kofaktor:
 
 <BlockMath math="C_{ij}=(-1)^{i+j}\det A_{ij}" />
 
-Dieses Vorzeichenmuster für drei Zeilen und Spalten zeigt: Jeder Schritt nach rechts oder unten kehrt das Vorzeichen um.
+Dieses Schachbrettmuster für drei Zeilen und drei Spalten zeigt, dass jeder Schritt nach rechts oder unten das Vorzeichen umkehrt.
 
 | | <InlineMath math="j=1" /> | <InlineMath math="j=2" /> | <InlineMath math="j=3" /> |
 |---|---|---|---|
@@ -29,15 +23,13 @@ Dieses Vorzeichenmuster für drei Zeilen und Spalten zeigt: Jeder Schritt nach r
 | <InlineMath math="i=2" /> | <InlineMath math="-" /> | <InlineMath math="+" /> | <InlineMath math="-" /> |
 | <InlineMath math="i=3" /> | <InlineMath math="+" /> | <InlineMath math="-" /> | <InlineMath math="+" /> |
 
-Die Entwicklung nach einer beliebigen Spalte <InlineMath math="j" /> ergibt
+Die Entwicklung nach einer beliebigen Spalte <InlineMath math="j" /> ergibt:
 
 <MathContainer>
 <BlockMath math="\det A = \sum_{i=1}^{n} (-1)^{i+j} \cdot a_{ij} \cdot \det A_{ij}" />
 </MathContainer>
 
-Die Formel zur Spaltenentwicklung gilt für jedes <InlineMath math="j \in \{1, 2, \ldots, n\}" />.
-
-Die Determinante kann auch anhand der Zeile <InlineMath math="i" /> berechnet werden:
+Die Formel zur Spaltenentwicklung gilt für jedes <InlineMath math="j \in \{1, 2, \ldots, n\}" />. Genauso kannst du entlang jeder Zeile <InlineMath math="i" /> entwickeln:
 
 <MathContainer>
 <BlockMath math="\det A = \sum_{j=1}^{n} (-1)^{i+j} \cdot a_{ij} \cdot \det A_{ij}" />
@@ -45,54 +37,59 @@ Die Determinante kann auch anhand der Zeile <InlineMath math="i" /> berechnet we
 
 Die Formel zur Zeilenentwicklung gilt für jedes <InlineMath math="i \in \{1, 2, \ldots, n\}" />.
 
-## Kofaktorentwicklung nach Matrixgröße
+> Du kannst eine Determinante entlang jener Zeile oder Spalte entwickeln, die die meisten Nullen enthält, und der Endwert bleibt stets gleich.
 
-Die Entwicklungsregel funktioniert bei jeder Größe gleich, aber die **Anzahl der Terme wächst schnell**, deshalb zeigen die folgenden Fälle, wie sich die Arbeit mit größer werdender Matrix ändert.
+## Entwicklung nach Größe
 
-### Matrix der Größe zwei mal zwei
+Die Kofaktorregel funktioniert bei jeder Matrixgröße gleich, doch die **Anzahl der Terme wächst schnell** mit der Dimension. Der Vergleich von zwei und drei Dimensionen zeigt, wie sich die verschachtelten Minoren Schritt für Schritt entfalten.
+
+### Zweireihige Matrix
 
 Für eine Matrix der Größe <InlineMath math="n = 2" />:
 
 <BlockMath math="A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}" />
 
-**Entwicklung nach der ersten Zeile**:
+**Entwicklung nach der ersten Zeile** reduziert sich sofort auf zwei Produkte:
 
 <MathContainer>
 <BlockMath math="\det A = a_{11} \cdot \det(a_{22}) - a_{12} \cdot \det(a_{21})" />
 <BlockMath math="= a_{11} \cdot a_{22} - a_{12} \cdot a_{21}" />
 </MathContainer>
 
-### Matrix der Größe drei mal drei
+### Dreireihige Matrix
 
 Für eine Matrix der Größe <InlineMath math="n = 3" />:
 
 <BlockMath math="A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}" />
 
-**Entwicklung nach der ersten Zeile**:
+**Entwicklung nach der ersten Zeile** liefert drei vorzeichenbehaftete zweireihige Minoren:
 
 <BlockMath math="\begin{aligned} \det A &amp;= a_{11} \cdot \det \begin{pmatrix} a_{22} &amp; a_{23} \\ a_{32} &amp; a_{33} \end{pmatrix} \\ &amp;\quad{}- a_{12} \cdot \det \begin{pmatrix} a_{21} &amp; a_{23} \\ a_{31} &amp; a_{33} \end{pmatrix} \\ &amp;\quad{}+ a_{13} \cdot \det \begin{pmatrix} a_{21} &amp; a_{22} \\ a_{31} &amp; a_{32} \end{pmatrix} \end{aligned}" />
 
-Nach der Berechnung der <InlineMath math="2 \times 2" /> Determinanten:
+Nach dem Auswerten jeder <InlineMath math="2 \times 2" />-Determinante entsteht:
 
 <BlockMath math="\begin{aligned}  &amp;= a_{11} \cdot (a_{22} \cdot a_{33} - a_{23} \cdot a_{32}) \\ &amp;\quad{}- a_{12} \cdot (a_{21} \cdot a_{33} - a_{23} \cdot a_{31}) \\ &amp;\quad{}+ a_{13} \cdot (a_{21} \cdot a_{32} - a_{22} \cdot a_{31}) \end{aligned}" />
 
-Wenn wir es vollständig erweitern:
+Ausmultiplizieren aller Klammern ergibt alle sechs vorzeichenbehafteten Dreierprodukte:
 
 <BlockMath math="\begin{aligned}  &amp;= a_{11} \cdot a_{22} \cdot a_{33} - a_{11} \cdot a_{23} \cdot a_{32} \\ &amp;\quad{}- a_{12} \cdot a_{21} \cdot a_{33} + a_{12} \cdot a_{23} \cdot a_{31} \\ &amp;\quad{}+ a_{13} \cdot a_{21} \cdot a_{32} - a_{13} \cdot a_{22} \cdot a_{31} \end{aligned}" />
 
 ## Regel von Sarrus
 
-Die Entwicklung oben ergibt denselben Ausdruck wie die **Sarrus-Regel**. Bei einer <InlineMath math="3 \times 3" />-Matrix addiert die Regel die Produkte entlang der drei fallenden Diagonalen und subtrahiert die Produkte entlang der drei steigenden Diagonalen.
-
-Sarrus-Formel für <InlineMath math="3 \times 3" />-Matrizen:
+Die voll entwickelte Summe deckt sich mit der **Sarrus-Regel**. Bei einer <InlineMath math="3 \times 3" />-Matrix addierst du die Produkte entlang der drei fallenden Diagonalen und subtrahierst die Produkte entlang der drei steigenden Diagonalen:
 
 <BlockMath math="\begin{aligned} \det A &amp;= a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31} \\ &amp;\quad{}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31} \\ &amp;\quad{}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33} \end{aligned}" />
 
-Die Sarrus-Regel verwendet diagonale Muster, um zu bestimmen, welche Terme addiert und welche subtrahiert werden.
+Diese Diagonalabkürzung gilt ausschließlich für <InlineMath math="3 \times 3" />-Matrizen. Überträgst du das Muster auf <InlineMath math="4 \times 4" /> oder größer, fehlen gültige Permutationen und das Ergebnis wird falsch, sodass du dort Kofaktorentwicklung oder Elimination nutzt.
 
-Die Regel von Sarrus gilt ausschließlich für <InlineMath math="3 \times 3" />-Matrizen. Bei größeren Matrizen verwendet man die Kofaktorentwicklung oder ein faktorisierungsbasiertes Verfahren, weil das Diagonalmuster dort nicht mehr greift.
+Wende die Regel von Sarrus auf eine konkrete dreireihige Matrix an:
 
-Für <InlineMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" /> liefert die Regel von Sarrus <InlineMath math="2\cdot2\cdot2+1\cdot1\cdot1+0\cdot0\cdot0-(0\cdot2\cdot1+2\cdot1\cdot0+1\cdot0\cdot2)=9" />. Dieser Wert ist das Volumen des Parallelepipeds, das die Spalten <InlineMath math="a=(2,0,1)" />, <InlineMath math="b=(1,2,0)" /> und <InlineMath math="c=(0,1,2)" /> aufspannen.
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" />
+<BlockMath math="\det A = (2\cdot 2\cdot 2 + 1\cdot 1\cdot 1 + 0\cdot 0\cdot 0) - (0\cdot 2\cdot 1 + 2\cdot 1\cdot 0 + 1\cdot 0\cdot 2) = 9" />
+</MathContainer>
+
+Dieser Wert ist das Volumen des Parallelepipeds, das die Spalten <InlineMath math="a=(2,0,1)" />, <InlineMath math="b=(1,2,0)" /> und <InlineMath math="c=(0,1,2)" /> aufspannen.
 
 <MathVisual
   title={<>Ein Parallelepiped mit dem Volumen <InlineMath math="\det A=9" /></>}
@@ -122,18 +119,20 @@ Für <InlineMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" /> lie
   }}
 />
 
-## Rechenaufwand
+Drehe den Körper, um zu sehen, wie die drei leicht gekippten Spaltenvektoren einen sauberen räumlichen Quader mit dem Volumen <InlineMath math="9" /> aufspannen. Kofaktorentwicklung und Sarrus-Regel messen beide genau dieses vorzeichenbehaftete Volumen aus den Einträgen von <InlineMath math="A" />.
 
-Bei einer dichten <InlineMath math="n \times n" />-Matrix berechnet eine direkte rekursive Implementierung auf jeder Stufe <InlineMath math="n" /> Determinanten der Größe <InlineMath math="n-1" />. Der Aufwand erfüllt daher die Rekursion
+## Faktorieller Rechenaufwand
+
+Bei einer dichten <InlineMath math="n \times n" />-Matrix berechnet eine direkte rekursive Implementierung auf jeder Stufe <InlineMath math="n" /> Determinanten der Größe <InlineMath math="n-1" />, sodass der Aufwand die Rekursion erfüllt:
 
 <MathContainer>
 <BlockMath math="T(n)=nT(n-1)+O(n)" />
 <BlockMath math="T(n)=\Theta(n!)" />
 </MathContainer>
 
-Das **faktorielle Wachstum** macht die rekursive Laplace-Entwicklung für große dichte Matrizen unpraktisch. Mit dem Gauß-Verfahren oder einer <InlineMath math="\mathrm{LU}" />-Zerlegung lässt sich eine Determinante in <InlineMath math="O(n^3)" /> Rechenoperationen bestimmen.
+Das **faktorielle Wachstum** macht die rekursive Laplace-Entwicklung für große dichte Matrizen unpraktisch. Mit dem Gauß-Verfahren oder einer <InlineMath math="\mathrm{LU}" />-Zerlegung berechnest du exakt dieselbe Determinante in <InlineMath math="O(n^3)" /> Rechenoperationen.
 
-Die vollständige Entwicklung erzeugt <InlineMath math="n!" /> Produkte, die Elimination braucht dagegen etwa <InlineMath math="\tfrac23n^3" /> Operationen. Selbst wenn jedes Produkt nur als ein Schritt zählt, überholt <InlineMath math="n!" /> ab <InlineMath math="n=5" /> den Wert <InlineMath math="\tfrac23n^3" />, mit <InlineMath math="120" /> gegen etwa <InlineMath math="83" />.
+Die vollständige Entwicklung erzeugt <InlineMath math="n!" /> Produkte, die Elimination braucht dagegen ungefähr <InlineMath math="\tfrac23n^3" /> Operationen. Selbst wenn jedes Produkt nur als ein Schritt zählt, überholt <InlineMath math="n!" /> ab <InlineMath math="n=5" /> den Wert <InlineMath math="\tfrac23n^3" />, mit <InlineMath math="120" /> gegen etwa <InlineMath math="83" />.
 
 <ScatterDiagram
   title={<><InlineMath math="n!" /> gegen <InlineMath math="\tfrac23n^3" /></>}
@@ -170,19 +169,21 @@ Die vollständige Entwicklung erzeugt <InlineMath math="n!" /> Produkte, die Eli
   ]}
 />
 
+Sieh dir den senkrechten Abstand bei <InlineMath math="n=7" /> an, wo <InlineMath math="5040" /> den Wert <InlineMath math="229" /> weit überragt. Dieses explosive Wachstum erklärt, warum die Laplace-Entwicklung für Beweise und kleine dünn besetzte Matrizen glänzt, während dichte Numerik immer zur Elimination greift.
+
 ## Nulleinträge nutzen
 
-Enthält eine Matrix viele Nulleinträge, wählt man eine Zeile oder Spalte mit **möglichst vielen Nullen**. Jeder Term verschwindet, dessen ausgewählter Koeffizient <InlineMath math="a_{ij}" /> null ist, sodass sein Minor nicht berechnet werden muss.
+Enthält eine Matrix viele Nulleinträge, wähle eine Zeile oder Spalte mit **möglichst vielen Nullen**. Jeder Term mit Koeffizient <InlineMath math="a_{ij}=0" /> verschwindet, sodass du seinen Minor nicht berechnen musst.
 
-Angenommen, wir haben eine Matrix:
+Teste diese Strategie an einer Matrix mit einer Null in der ersten Zeile:
 
 <BlockMath math="A = \begin{pmatrix} 0 & 3 & 3 \\ 2 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix}" />
 
-**Entwicklung nach der ersten Zeile**:
+**Entwicklung nach der ersten Zeile** lässt den ersten Minor direkt entfallen:
 
 <BlockMath math="\begin{aligned} \det A &amp;= 0 \cdot \det(\ldots) - 3 \cdot \det \begin{pmatrix} 2 &amp; 0 \\ 1 &amp; 1 \end{pmatrix} \\ &amp;\quad{}+ 3 \cdot \det \begin{pmatrix} 2 &amp; 2 \\ 1 &amp; 0 \end{pmatrix} \end{aligned}" />
 
-Da das **erste Element Null** ist, lautet die Berechnung:
+Da das **erste Element null** ist, bleiben nur zwei Minoren übrig:
 
 <MathContainer>
 <BlockMath math="\begin{aligned}  &amp;= -3 \cdot (2 \cdot 1 - 0 \cdot 1) \\ &amp;\quad{}+ 3 \cdot (2 \cdot 0 - 2 \cdot 1) \end{aligned}" />
@@ -190,9 +191,11 @@ Da das **erste Element Null** ist, lautet die Berechnung:
 <BlockMath math="= -6 - 6 = -12" />
 </MathContainer>
 
-Durch die Auswahl von Zeilen oder Spalten mit vielen Nullen können wir Berechnungen einsparen.
+Entwickelst du dieselbe Matrix nach der ersten Spalte, erhältst du die Kofaktoren <InlineMath math="C_{11}=2" />, <InlineMath math="C_{21}=-3" /> und <InlineMath math="C_{31}=-6" /> sowie exakt denselben Wert:
 
-Entwickelst du dieselbe Matrix nach der ersten Spalte, bekommst du die Kofaktoren <InlineMath math="C_{11}=2" />, <InlineMath math="C_{21}=-3" /> und <InlineMath math="C_{31}=-6" />, also <InlineMath math="\det A=0\cdot2+2\cdot(-3)+1\cdot(-6)=-12" />. In der Szene zeigt jede Gerade die Determinante, wenn du einen Eintrag der ersten Spalte durch einen Wert <InlineMath math="v" /> ersetzt und den Rest behältst. Alle drei Geraden gehen durch einen magentafarbenen Punkt bei <InlineMath math="\det A=-12" />, und jede Steigung ist genau der Kofaktor ihres Eintrags. Die grauen Punkte bei <InlineMath math="v=6" />, <InlineMath math="v=-2" /> und <InlineMath math="v=-1" /> markieren die Werte, bei denen die Matrix singulär wird.
+<BlockMath math="\det A = 0\cdot 2 + 2\cdot(-3) + 1\cdot(-6) = -12" />
+
+In der Grafik unten zeigt jede Gerade <InlineMath math="\det A" />, wenn du einen Eintrag der ersten Spalte durch eine Variable <InlineMath math="v" /> ersetzt und den Rest festhältst. Jede Gerade trifft die magentafarbene Höhe <InlineMath math="\det A=-12" /> beim ursprünglichen Eintrag und schneidet null an den grauen singulären Punkten <InlineMath math="v=6" />, <InlineMath math="v=-2" /> und <InlineMath math="v=-1" />.
 
 <MathVisual
   title={<>Die Determinante ist linear in jedem Eintrag der ersten Spalte</>}
@@ -225,17 +228,18 @@ Entwickelst du dieselbe Matrix nach der ersten Spalte, bekommst du die Kofaktore
   }}
 />
 
-## Determinante der transponierten Matrix
+Achte darauf, dass jede Linie eine gerade Linie ist und ihre Steigung exakt dem Kofaktor ihres Eintrags entspricht (<InlineMath math="2" />, <InlineMath math="-3" /> und <InlineMath math="-6" />). Die Kofaktorentwicklung beschreibt die Determinante also als lineare Funktion jedes einzelnen Eintrags, mit dem Kofaktor als genauer Änderungsrate.
 
-Aus der Laplace-Entwicklung folgt außerdem:
+## Regel für Transponierte
+
+Weil Zeilen- und Spaltenentwicklung stets übereinstimmen, liefert die Laplace-Entwicklung unmittelbar:
 
 <BlockMath math="\det A^T = \det A" />
 
-Das bedeutet, dass die Determinante einer Matrix gleich der **Determinante ihrer Transponierten** ist.
+Die Determinante einer Matrix ist also gleich der **Determinante ihrer Transponierten**.
 
-Aufgrund dieser **Transpositionseigenschaft** gelten alle Determinanteneigenschaften, die für Zeilen der Matrix <InlineMath math="A" /> gelten, auch für Spalten der Matrix <InlineMath math="A" />.
+Wegen dieser **Transpositionseigenschaft** gilt jede Determinantenregel für Zeilen von <InlineMath math="A" /> genauso für Spalten:
 
-Zum Beispiel:
-- Wenn zwei Zeilen identisch sind, ist die Determinante Null, ebenso wenn zwei Spalten identisch sind
-- Das Vertauschen zweier Zeilen ändert das Vorzeichen der Determinante, ebenso das Vertauschen zweier Spalten
-- Entsprechende elementare Zeilen- und Spaltenoperationen folgen analogen Determinantenregeln
+- Sind zwei Zeilen identisch, ist die Determinante null, und dasselbe gilt für zwei identische Spalten.
+- Das Vertauschen zweier Zeilen kehrt das Vorzeichen der Determinante um, und das Vertauschen zweier Spalten tut dasselbe.
+- Elementare Zeilen- und Spaltenoperationen gehorchen exakt denselben Skalierungs- und Invarianzregeln.

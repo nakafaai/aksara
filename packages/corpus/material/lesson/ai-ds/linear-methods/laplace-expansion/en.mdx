@@ -7,21 +7,15 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Cofactors and the Two Expansion Formulas
+## Cofactors and Expansion
 
-Laplace expansion writes a determinant as a sum of entries multiplied by their cofactors <Highlight>along any one row or column</Highlight>. Each cofactor contains the determinant of a matrix that is one size smaller.
+Laplace expansion writes a determinant as a sum of entries multiplied by their cofactors <Highlight>along any one row or column</Highlight>. Each cofactor contains the determinant of a matrix that is one size smaller, so picking a row or column packed with zeros skips most of the work.
 
-Choose a row or column with many zero entries. Its zero terms vanish, so fewer smaller determinants need to be calculated.
-
-## Expanding a Determinant Along a Row or Column
-
-For matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" />, the determinant can be calculated in two ways:
-
-Let <InlineMath math="A_{ij}" /> be the <InlineMath math="(n-1) \times (n-1)" /> matrix obtained by deleting row <InlineMath math="i" /> and column <InlineMath math="j" /> from <InlineMath math="A" />. The minor determinant with its **alternating sign** is the cofactor
+For a square matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" />, let <InlineMath math="A_{ij}" /> be the square submatrix of size <InlineMath math="n - 1" /> obtained by deleting row <InlineMath math="i" /> and column <InlineMath math="j" />. Pairing its minor determinant with an **alternating sign** gives the cofactor:
 
 <BlockMath math="C_{ij}=(-1)^{i+j}\det A_{ij}" />
 
-This sign pattern for three rows and columns shows that each step right or down reverses the sign.
+This sign checkerboard for three rows and three columns shows that every step right or down flips the sign.
 
 | | <InlineMath math="j=1" /> | <InlineMath math="j=2" /> | <InlineMath math="j=3" /> |
 |---|---|---|---|
@@ -29,15 +23,13 @@ This sign pattern for three rows and columns shows that each step right or down 
 | <InlineMath math="i=2" /> | <InlineMath math="-" /> | <InlineMath math="+" /> | <InlineMath math="-" /> |
 | <InlineMath math="i=3" /> | <InlineMath math="+" /> | <InlineMath math="-" /> | <InlineMath math="+" /> |
 
-Expanding along any chosen column <InlineMath math="j" /> gives
+Expanding along any chosen column <InlineMath math="j" /> gives:
 
 <MathContainer>
 <BlockMath math="\det A = \sum_{i=1}^{n} (-1)^{i+j} \cdot a_{ij} \cdot \det A_{ij}" />
 </MathContainer>
 
-The column-expansion formula holds for every <InlineMath math="j \in \{1, 2, \ldots, n\}" />.
-
-The determinant can also be calculated based on row <InlineMath math="i" />:
+The column-expansion formula holds for every <InlineMath math="j \in \{1, 2, \ldots, n\}" />. You can equally expand along any row <InlineMath math="i" />:
 
 <MathContainer>
 <BlockMath math="\det A = \sum_{j=1}^{n} (-1)^{i+j} \cdot a_{ij} \cdot \det A_{ij}" />
@@ -45,9 +37,11 @@ The determinant can also be calculated based on row <InlineMath math="i" />:
 
 The row-expansion formula holds for every <InlineMath math="i \in \{1, 2, \ldots, n\}" />.
 
-## Cofactor Expansion by Matrix Size
+> You can expand a determinant along whichever row or column contains the most zeros, and the final value never changes.
 
-The expansion rule works the same way at every size, but the **number of terms grows quickly**, so the cases below show how the work changes as the matrix gets larger.
+## Expansion by Matrix Size
+
+The cofactor rule applies uniformly at every matrix size, yet the **number of terms grows quickly** as dimensions rise. Comparing the two-by-two and three-by-three cases shows how nested minors unfold step by step.
 
 ### Two by Two Matrix
 
@@ -55,7 +49,7 @@ For a matrix of size <InlineMath math="n = 2" />:
 
 <BlockMath math="A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}" />
 
-**Expansion based on the first row**:
+**Expansion along the first row** reduces directly to two products:
 
 <MathContainer>
 <BlockMath math="\det A = a_{11} \cdot \det(a_{22}) - a_{12} \cdot \det(a_{21})" />
@@ -68,31 +62,34 @@ For a matrix of size <InlineMath math="n = 3" />:
 
 <BlockMath math="A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}" />
 
-**Expansion based on the first row**:
+**Expansion along the first row** produces three signed two-by-two minors:
 
 <BlockMath math="\begin{aligned} \det A &amp;= a_{11} \cdot \det \begin{pmatrix} a_{22} &amp; a_{23} \\ a_{32} &amp; a_{33} \end{pmatrix} \\ &amp;\quad{}- a_{12} \cdot \det \begin{pmatrix} a_{21} &amp; a_{23} \\ a_{31} &amp; a_{33} \end{pmatrix} \\ &amp;\quad{}+ a_{13} \cdot \det \begin{pmatrix} a_{21} &amp; a_{22} \\ a_{31} &amp; a_{32} \end{pmatrix} \end{aligned}" />
 
-After calculating the <InlineMath math="2 \times 2" /> determinants:
+Evaluating each <InlineMath math="2 \times 2" /> determinant gives:
 
 <BlockMath math="\begin{aligned}  &amp;= a_{11} \cdot (a_{22} \cdot a_{33} - a_{23} \cdot a_{32}) \\ &amp;\quad{}- a_{12} \cdot (a_{21} \cdot a_{33} - a_{23} \cdot a_{31}) \\ &amp;\quad{}+ a_{13} \cdot (a_{21} \cdot a_{32} - a_{22} \cdot a_{31}) \end{aligned}" />
 
-If we expand it fully:
+Distributing every factor produces all six signed triple products:
 
 <BlockMath math="\begin{aligned}  &amp;= a_{11} \cdot a_{22} \cdot a_{33} - a_{11} \cdot a_{23} \cdot a_{32} \\ &amp;\quad{}- a_{12} \cdot a_{21} \cdot a_{33} + a_{12} \cdot a_{23} \cdot a_{31} \\ &amp;\quad{}+ a_{13} \cdot a_{21} \cdot a_{32} - a_{13} \cdot a_{22} \cdot a_{31} \end{aligned}" />
 
 ## Sarrus Rule
 
-The expansion above gives the same expression as **Sarrus Rule**. For a <InlineMath math="3 \times 3" /> matrix, the rule adds the products along three downward diagonals and subtracts the products along three upward diagonals.
-
-Sarrus formula for <InlineMath math="3 \times 3" /> matrices:
+The expanded sum matches **Sarrus Rule**. For a <InlineMath math="3 \times 3" /> matrix, Sarrus Rule adds the products along three downward diagonals and subtracts the products along three upward diagonals:
 
 <BlockMath math="\begin{aligned} \det A &amp;= a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31} \\ &amp;\quad{}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31} \\ &amp;\quad{}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33} \end{aligned}" />
 
-Sarrus rule uses diagonal patterns to determine which terms are added and which are subtracted.
+This diagonal shortcut works strictly for <InlineMath math="3 \times 3" /> matrices. Extending the diagonal pattern to <InlineMath math="4 \times 4" /> or larger matrices drops valid permutations and yields a wrong answer, so use cofactor expansion or elimination instead.
 
-Sarrus rule applies only to <InlineMath math="3 \times 3" /> matrices. For larger matrices, use cofactor expansion or a factorization-based method. Extending the diagonal pattern gives an invalid rule.
+Apply Sarrus Rule to a concrete three-by-three matrix:
 
-For <InlineMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" />, Sarrus' rule gives <InlineMath math="2\cdot2\cdot2+1\cdot1\cdot1+0\cdot0\cdot0-(0\cdot2\cdot1+2\cdot1\cdot0+1\cdot0\cdot2)=9" />. That value is the volume of the parallelepiped spanned by the columns <InlineMath math="a=(2,0,1)" />, <InlineMath math="b=(1,2,0)" />, and <InlineMath math="c=(0,1,2)" />.
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" />
+<BlockMath math="\det A = (2\cdot 2\cdot 2 + 1\cdot 1\cdot 1 + 0\cdot 0\cdot 0) - (0\cdot 2\cdot 1 + 2\cdot 1\cdot 0 + 1\cdot 0\cdot 2) = 9" />
+</MathContainer>
+
+That value equals the volume of the parallelepiped spanned by the columns <InlineMath math="a=(2,0,1)" />, <InlineMath math="b=(1,2,0)" />, and <InlineMath math="c=(0,1,2)" />.
 
 <MathVisual
   title={<>A parallelepiped of volume <InlineMath math="\det A=9" /></>}
@@ -122,18 +119,20 @@ For <InlineMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" />, Sar
   }}
 />
 
-## Computational Complexity
+Rotate the solid to see how the three slightly tilted column vectors carve out a clean three-dimensional box of volume <InlineMath math="9" />. Cofactor expansion and Sarrus Rule both measure this same signed volume from the algebraic entries of <InlineMath math="A" />.
 
-For a dense <InlineMath math="n \times n" /> matrix, a direct recursive implementation evaluates <InlineMath math="n" /> determinants of size <InlineMath math="n-1" /> at each level. Its work therefore follows the recurrence
+## Factorial Expansion Cost
+
+For a dense <InlineMath math="n \times n" /> matrix, a direct recursive implementation evaluates <InlineMath math="n" /> determinants of size <InlineMath math="n-1" /> at each level, giving the recurrence:
 
 <MathContainer>
 <BlockMath math="T(n)=nT(n-1)+O(n)" />
 <BlockMath math="T(n)=\Theta(n!)" />
 </MathContainer>
 
-The **factorial growth** makes recursive Laplace expansion impractical for large dense matrices. Gaussian elimination or an <InlineMath math="\mathrm{LU}" /> factorization computes a determinant in <InlineMath math="O(n^3)" /> arithmetic operations.
+The **factorial growth** makes recursive Laplace expansion impractical for large dense matrices. Gaussian elimination or an <InlineMath math="\mathrm{LU}" /> factorization computes the exact same determinant in <InlineMath math="O(n^3)" /> arithmetic operations.
 
-The full expansion produces <InlineMath math="n!" /> products, while elimination needs about <InlineMath math="\tfrac23n^3" /> operations. Even if each product counts as a single step, <InlineMath math="n!" /> passes <InlineMath math="\tfrac23n^3" /> from <InlineMath math="n=5" /> on, with <InlineMath math="120" /> against about <InlineMath math="83" />.
+The full expansion produces <InlineMath math="n!" /> products, while elimination needs roughly <InlineMath math="\tfrac23n^3" /> operations. Even counting each product as a single step, <InlineMath math="n!" /> overtakes <InlineMath math="\tfrac23n^3" /> at <InlineMath math="n=5" />, with <InlineMath math="120" /> against about <InlineMath math="83" />.
 
 <ScatterDiagram
   title={<><InlineMath math="n!" /> against <InlineMath math="\tfrac23n^3" /></>}
@@ -170,19 +169,21 @@ The full expansion produces <InlineMath math="n!" /> products, while elimination
   ]}
 />
 
+Look at the vertical gap by <InlineMath math="n=7" />, where <InlineMath math="5040" /> dwarfs <InlineMath math="229" />. That explosion explains why Laplace expansion excels for proofs and sparse small matrices, whereas dense numerical computation always turns to elimination.
+
 ## Using Zero Entries
 
-When a matrix has many zero entries, choose a row or column containing **as many zeros as possible**. Every term whose selected coefficient <InlineMath math="a_{ij}" /> is zero vanishes, so its minor never needs to be evaluated.
+When a matrix has many zero entries, choose a row or column containing **as many zeros as possible**. Every term whose selected coefficient <InlineMath math="a_{ij}" /> is zero vanishes, so its minor never needs evaluation.
 
-Suppose we have a matrix:
+Test this strategy on a matrix with one zero in its first row:
 
 <BlockMath math="A = \begin{pmatrix} 0 & 3 & 3 \\ 2 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix}" />
 
-**Expansion based on the first row**:
+**Expansion along the first row** drops the first minor immediately:
 
 <BlockMath math="\begin{aligned} \det A &amp;= 0 \cdot \det(\ldots) - 3 \cdot \det \begin{pmatrix} 2 &amp; 0 \\ 1 &amp; 1 \end{pmatrix} \\ &amp;\quad{}+ 3 \cdot \det \begin{pmatrix} 2 &amp; 2 \\ 1 &amp; 0 \end{pmatrix} \end{aligned}" />
 
-Since the **first element is zero**, the calculation becomes:
+Since the **first element is zero**, only two minors remain:
 
 <MathContainer>
 <BlockMath math="\begin{aligned}  &amp;= -3 \cdot (2 \cdot 1 - 0 \cdot 1) \\ &amp;\quad{}+ 3 \cdot (2 \cdot 0 - 2 \cdot 1) \end{aligned}" />
@@ -190,9 +191,11 @@ Since the **first element is zero**, the calculation becomes:
 <BlockMath math="= -6 - 6 = -12" />
 </MathContainer>
 
-By choosing rows or columns that have many zeros, we can save calculations.
+Expanding the same matrix along its first column produces the cofactors <InlineMath math="C_{11}=2" />, <InlineMath math="C_{21}=-3" />, and <InlineMath math="C_{31}=-6" />, giving the identical determinant:
 
-Expanding the same matrix along the first column gives the cofactors <InlineMath math="C_{11}=2" />, <InlineMath math="C_{21}=-3" />, and <InlineMath math="C_{31}=-6" />, so <InlineMath math="\det A=0\cdot2+2\cdot(-3)+1\cdot(-6)=-12" />. In the scene, each line shows the determinant when you replace one first-column entry by a value <InlineMath math="v" /> and keep the rest. All three lines pass through a magenta point at <InlineMath math="\det A=-12" />, and each slope equals that entry's cofactor. The gray points at <InlineMath math="v=6" />, <InlineMath math="v=-2" />, and <InlineMath math="v=-1" /> mark the values that make the matrix singular.
+<BlockMath math="\det A = 0\cdot 2 + 2\cdot(-3) + 1\cdot(-6) = -12" />
+
+In the plot below, each line tracks <InlineMath math="\det A" /> as you replace one first-column entry with a variable <InlineMath math="v" /> while freezing the rest. Every line crosses the magenta level <InlineMath math="\det A=-12" /> at the matrix's actual entry, and hits zero at the gray singular points <InlineMath math="v=6" />, <InlineMath math="v=-2" />, and <InlineMath math="v=-1" />.
 
 <MathVisual
   title={<>The determinant is linear in each entry of the first column</>}
@@ -225,17 +228,18 @@ Expanding the same matrix along the first column gives the cofactors <InlineMath
   }}
 />
 
-## Determinant of the Transpose
+Notice that each line is completely straight and its slope equals its entry's cofactor (<InlineMath math="2" />, <InlineMath math="-3" />, and <InlineMath math="-6" />). Cofactor expansion therefore expresses the determinant as a linear function of any single entry, with the cofactor serving as its exact sensitivity.
 
-Laplace expansion also gives the following property:
+## Transpose Determinant Rule
+
+Because row expansion and column expansion always match, Laplace expansion directly yields:
 
 <BlockMath math="\det A^T = \det A" />
 
-This means the determinant of a matrix equals the **determinant of its transpose**.
+The determinant of a matrix equals the **determinant of its transpose**.
 
-Due to this **transpose property**, all determinant properties that apply to rows of matrix <InlineMath math="A" /> also apply to columns of matrix <InlineMath math="A" />.
+Because of this **transpose property**, every determinant rule that holds for rows of <InlineMath math="A" /> applies identically to its columns:
 
-For example:
-- If two rows are identical then the determinant is zero, likewise if two columns are identical
-- Swapping two rows changes the sign of the determinant, so does swapping two columns
-- The corresponding elementary row and column operations obey analogous determinant rules
+- If two rows are identical then the determinant is zero, and the same holds if two columns are identical.
+- Swapping two rows reverses the sign of the determinant, and swapping two columns reverses it as well.
+- Elementary row and column operations follow the exact same determinant scaling and invariance rules.
