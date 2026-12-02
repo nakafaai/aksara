@@ -181,54 +181,55 @@ export function redundantTitleFindings(
     const effectiveNorm = normalizeCopy(effective);
     const titleNorm = normalizeCopy(doc.title);
     const descNorm = normalizeCopy(doc.description ?? "");
-    const findings: SeoFinding[] = [];
-    if (doc.kind === "lesson" && effectiveNorm.length > 0) {
-      const matched = Arr.findFirst(
-        Arr.getSomes([
-          Option.fromNullishOr(doc.subject),
-          Option.fromNullishOr(doc.topicTitle),
-        ]),
-        (parent) => normalizeCopy(parent) === effectiveNorm
-      );
-      if (Option.isSome(matched)) {
-        findings.push(
-          makeFinding(
-            doc,
-            "redundant-title",
-            `Lesson title "${effective}" duplicates its parent subject/topic "${matched.value}" verbatim.`
+    const parentFinding =
+      doc.kind === "lesson" && effectiveNorm.length > 0
+        ? Option.map(
+            Arr.findFirst(
+              Arr.getSomes([
+                Option.fromNullishOr(doc.subject),
+                Option.fromNullishOr(doc.topicTitle),
+              ]),
+              (parent) => normalizeCopy(parent) === effectiveNorm
+            ),
+            (matched) =>
+              makeFinding(
+                doc,
+                "redundant-title",
+                `Lesson title "${effective}" duplicates its parent subject/topic "${matched}" verbatim.`
+              )
           )
-        );
-      }
-    }
+        : Option.none<SeoFinding>();
     const match = PREFIX_SEPARATOR_PATTERN.exec(effective);
-    if (match !== null) {
+    const prefixFinding = (() => {
+      if (match === null) {
+        return Option.none<SeoFinding>();
+      }
       const first = normalizeCopy(effective.slice(0, match.index));
       const second = normalizeCopy(
         effective.slice(match.index + match[0].length)
       );
-      if (first.length > 0 && first === second) {
-        findings.push(
-          makeFinding(
-            doc,
-            "redundant-title",
-            `Title "${effective}" repeats its own prefix.`
+      return first.length > 0 && first === second
+        ? Option.some(
+            makeFinding(
+              doc,
+              "redundant-title",
+              `Title "${effective}" repeats its own prefix.`
+            )
           )
-        );
-      }
-    }
-    if (
+        : Option.none<SeoFinding>();
+    })();
+    const descFinding =
       descNorm.length > 0 &&
       (descNorm === titleNorm || descNorm === effectiveNorm)
-    ) {
-      findings.push(
-        makeFinding(
-          doc,
-          "redundant-title",
-          `Description repeats title "${effective}" verbatim.`
-        )
-      );
-    }
-    return findings;
+        ? Option.some(
+            makeFinding(
+              doc,
+              "redundant-title",
+              `Description repeats title "${effective}" verbatim.`
+            )
+          )
+        : Option.none<SeoFinding>();
+    return Arr.getSomes([parentFinding, prefixFinding, descFinding]);
   });
 }
 
