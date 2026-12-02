@@ -30,7 +30,7 @@ In diesen Notizen änderst du die Winkel eines Dreiecks und beobachtest dabei di
 
 ## Der Sinussatz
 
-Der **Sinussatz** besagt, dass das Verhältnis jeder Seite zum Sinus ihres Gegenwinkels gleich ist. Das Dreieck unten hat die Seite <InlineMath math="c = AB = 10\text{ cm}" />. Ändere die Winkel <InlineMath math="A" /> und <InlineMath math="B" />: Die Seiten <InlineMath math="a" /> und <InlineMath math="b" /> ändern sich, die drei Verhältnisse bleiben gleich.
+Der **Sinussatz** besagt, dass das Verhältnis jeder Seite zum Sinus ihres Gegenwinkels gleich ist. Das Dreieck unten hat die Grundseite <InlineMath math="AB" /> mit der Länge <InlineMath math="c = 10\text{ cm}" />. Ändere die Winkel <InlineMath math="A" /> und <InlineMath math="B" />: Die Seiten <InlineMath math="a" /> und <InlineMath math="b" /> ändern sich, die drei Verhältnisse bleiben gleich.
 
 <MathVisual
   title={<>Ein Dreieck mit fester Seite <InlineMath math="AB" /></>}
@@ -73,9 +73,10 @@ Der **Sinussatz** besagt, dass das Verhältnis jeder Seite zum Sinus ihres Gegen
   }}
 />
 
-Prüfe den Startwert algebraisch. Der dritte Winkel ist <InlineMath math="C = 180^\circ - 40^\circ - 65^\circ = 75^\circ" />:
+Prüfe den Startwert algebraisch, beginnend mit dem dritten Winkel <InlineMath math="C" />:
 
 <MathContainer>
+<BlockMath math="C = 180^\circ - 40^\circ - 65^\circ = 75^\circ" />
 <BlockMath math="a = \frac{c\sin A}{\sin C} = \frac{10\sin 40^\circ}{\sin 75^\circ} = 6{,}65\text{ cm}" />
 <BlockMath math="b = \frac{c\sin B}{\sin C} = \frac{10\sin 65^\circ}{\sin 75^\circ} = 9{,}38\text{ cm}" />
 </MathContainer>
@@ -84,7 +85,9 @@ Die längste Seite liegt immer dem größten Winkel gegenüber. Hier liegt <Inli
 
 ## Der mehrdeutige Fall
 
-Sind zwei Seiten und ein Winkel gegeben, der **nicht** zwischen ihnen liegt, können diese Angaben manchmal zwei verschiedene Dreiecke ergeben. Nimm <InlineMath math="A = 30^\circ" />, <InlineMath math="c = AB = 8" /> und eine veränderbare Seite <InlineMath math="a = BC" />. Der Punkt <InlineMath math="C" /> muss auf dem Strahl von <InlineMath math="A" /> und zugleich auf dem Kreis um <InlineMath math="B" /> mit dem Radius <InlineMath math="a" /> liegen.
+Sind zwei Seiten und ein Winkel gegeben, der **nicht** zwischen ihnen liegt, können diese Angaben manchmal zwei verschiedene Dreiecke ergeben. Nimm <InlineMath math="A = 30^\circ" />, die Grundseite <InlineMath math="AB" /> der Länge <InlineMath math="c = 8" /> und eine veränderbare Seite <InlineMath math="a = BC" />. Der Punkt <InlineMath math="C" /> muss auf dem Strahl von <InlineMath math="A" /> und zugleich auf dem Kreis um <InlineMath math="B" /> mit dem Radius <InlineMath math="a" /> liegen.
+
+> Zwei Dreiecke entstehen immer dann, wenn die Gegenseite <InlineMath math="a" /> länger ist als das Lot <InlineMath math="c\sin A" />, aber kürzer als die anliegende Seite <InlineMath math="c" />, denn ein Kreis mit Radius <InlineMath math="a" /> schneidet den gegenüberliegenden Strahl dann genau zweimal.
 
 <MathVisual
   title={<>Gleiche Angaben, zwei Dreiecke</>}
@@ -131,9 +134,10 @@ Rechne es für <InlineMath math="a = 5" /> durch. Der Sinussatz liefert <InlineM
 <MathContainer>
 <BlockMath math="\sin C = \frac{c\sin A}{a} = \frac{8\sin 30^\circ}{5} = 0{,}8" />
 <BlockMath math="C = 53{,}13^\circ \quad \text{oder} \quad C = 180^\circ - 53{,}13^\circ = 126{,}87^\circ" />
+<BlockMath math="30^\circ + 126{,}87^\circ = 156{,}87^\circ < 180^\circ" />
 </MathContainer>
 
-Beide Werte sind gültig, denn <InlineMath math="30^\circ + 126{,}87^\circ < 180^\circ" />. Also ist <InlineMath math="B = 96{,}87^\circ" /> mit <InlineMath math="b = 9{,}93" /> oder <InlineMath math="B = 23{,}13^\circ" /> mit <InlineMath math="b = 3{,}93" />, genau die beiden Werte in der Grafik. Ist <InlineMath math="a < 4" />, erreicht der Kreis den Strahl nicht, und es entsteht kein Dreieck.
+Beide Werte sind gültig und ergeben <InlineMath math="B = 96{,}87^\circ" /> mit <InlineMath math="b = 9{,}93" /> oder <InlineMath math="B = 23{,}13^\circ" /> mit <InlineMath math="b = 3{,}93" />, genau wie in der Grafik. Ist <InlineMath math="a < 4" />, erreicht der Kreis den Strahl nicht, und es entsteht kein Dreieck.
 
 ## Der Kosinussatz
 
@@ -178,7 +182,14 @@ Bei <InlineMath math="A = 90^\circ" /> ist <InlineMath math="\cos A = 0" />, und
   }}
 />
 
-Prüfe den Startwert: <InlineMath math="a^2 = 25 + 49 - 2 \cdot 5 \cdot 7 \cdot \cos 60^\circ = 74 - 35 = 39" />, also <InlineMath math="a = \sqrt{39} = 6{,}24\text{ cm}" />. Bei <InlineMath math="A = 90^\circ" /> wird der Wert von <InlineMath math="a^2" /> zu <InlineMath math="74 = 5^2 + 7^2" />.
+Prüfe den Startwert bei <InlineMath math="A = 60^\circ" />:
+
+<MathContainer>
+<BlockMath math="a^2 = 25 + 49 - 2 \cdot 5 \cdot 7 \cdot \cos 60^\circ = 74 - 35 = 39" />
+<BlockMath math="a = \sqrt{39} = 6{,}24\text{ cm}" />
+</MathContainer>
+
+Bei <InlineMath math="A = 90^\circ" /> wird der Wert von <InlineMath math="a^2" /> zu <InlineMath math="74 = 5^2 + 7^2" />.
 
 Der Kosinussatz liefert auch einen Winkel aus drei Seiten. Im Dreieck mit <InlineMath math="a = 7" />, <InlineMath math="b = 8" /> und <InlineMath math="c = 9" /> liegt der größte Winkel der längsten Seite gegenüber:
 
@@ -186,7 +197,11 @@ Der Kosinussatz liefert auch einen Winkel aus drei Seiten. Im Dreieck mit <Inlin
 
 ## Die Fläche eines Dreiecks
 
-Die Fläche eines Dreiecks ist das halbe Produkt zweier Seiten mal dem Sinus des eingeschlossenen Winkels, <InlineMath math="\text{Fläche} = \dfrac{1}{2}bc\sin A" />. Für <InlineMath math="b = 5" /> und <InlineMath math="c = 7" /> beträgt die Fläche <InlineMath math="17{,}5\sin A" />. Verschiebe den Winkel <InlineMath math="A" /> und suche die größte Fläche.
+Die Fläche eines Dreiecks ist das halbe Produkt zweier Seiten mal dem Sinus des eingeschlossenen Winkels:
+
+<BlockMath math="\text{Fläche} = \frac{1}{2}bc\sin A" />
+
+Für <InlineMath math="b = 5" /> und <InlineMath math="c = 7" /> beträgt die Fläche <InlineMath math="17{,}5\sin A" />. Verschiebe den Winkel <InlineMath math="A" /> und suche die größte Fläche.
 
 <MathVisual
   title={<>Fläche in Abhängigkeit vom eingeschlossenen Winkel</>}
@@ -220,11 +235,16 @@ Die Fläche eines Dreiecks ist das halbe Produkt zweier Seiten mal dem Sinus des
   }}
 />
 
-Kennst du nur die drei Seiten, nutzt du die **Heronsche Formel**. Mit dem halben Umfang <InlineMath math="s = \dfrac{a + b + c}{2}" />:
+Kennst du nur die drei Seiten, nutzt du die **Heronsche Formel** mit dem halben Umfang <InlineMath math="s" />:
 
+<MathContainer>
+<BlockMath math="s = \frac{a + b + c}{2}" />
 <BlockMath math="\text{Fläche} = \sqrt{s(s - a)(s - b)(s - c)}" />
+</MathContainer>
 
-Für das Dreieck mit den Seiten <InlineMath math="7" />, <InlineMath math="8" /> und <InlineMath math="9" /> ist <InlineMath math="s = 12" />, und die Fläche beträgt <InlineMath math="\sqrt{12 \cdot 5 \cdot 4 \cdot 3} = \sqrt{720} = 26{,}83" /> Flächeneinheiten.
+Für das Dreieck mit den Seiten <InlineMath math="7" />, <InlineMath math="8" /> und <InlineMath math="9" /> gilt <InlineMath math="s = 12" />, und die Fläche beträgt:
+
+<BlockMath math="\text{Fläche} = \sqrt{12 \cdot 5 \cdot 4 \cdot 3} = \sqrt{720} = 26{,}83 \text{ FE}" />
 
 ## Ein Dreieck mit veränderlicher dritter Seite
 
@@ -264,7 +284,11 @@ Stell dir zwei Holzstäbe von <InlineMath math="5\text{ m}" /> und <InlineMath m
   }}
 />
 
-Die größte Fläche ist <InlineMath math="\dfrac{1}{2} \cdot 5 \cdot 6 \cdot \sin 90^\circ = 15\text{ m}^2" />, genau der Gipfel des Graphen. Ein zu kurzes oder zu langes Seil macht das Dreieck flach, und seine Fläche geht gegen null.
+Die größte Fläche entsteht bei <InlineMath math="90^\circ" />, genau am Gipfel des Graphen:
+
+<BlockMath math="\text{Fläche}_{\max} = \frac{1}{2} \cdot 5 \cdot 6 \cdot \sin 90^\circ = 15\text{ m}^2" />
+
+Ein zu kurzes oder zu langes Seil macht das Dreieck flach, und seine Fläche geht gegen null.
 
 ## Häufige Fehler bei der Dreiecksberechnung
 
@@ -292,9 +316,12 @@ Skizziere das Dreieck und markiere die gegebenen Größen, damit **der passende 
 
 ### Lösungen
 
-**Lösung 1**: Die Seite <InlineMath math="QR" /> liegt <InlineMath math="\angle P" /> gegenüber, die Seite <InlineMath math="PQ" /> dem Winkel <InlineMath math="\angle R = 180^\circ - 50^\circ - 70^\circ = 60^\circ" />:
+**Lösung 1**: Die Seite <InlineMath math="QR" /> liegt <InlineMath math="\angle P" /> gegenüber, und <InlineMath math="PQ" /> liegt gegenüber <InlineMath math="\angle R" />:
 
+<MathContainer>
+<BlockMath math="\angle R = 180^\circ - 50^\circ - 70^\circ = 60^\circ" />
 <BlockMath math="QR = \frac{12\sin 50^\circ}{\sin 60^\circ} = 10{,}61\text{ cm}" />
+</MathContainer>
 
 **Lösung 2**: Nutze den Kosinussatz und dann die Flächenformel:
 
@@ -306,17 +333,23 @@ Skizziere das Dreieck und markiere die gegebenen Größen, damit **der passende 
 
 Probe: Die Seite von <InlineMath math="13{,}08\text{ cm}" /> liegt dem stumpfen Winkel gegenüber und ist damit tatsächlich die längste.
 
-**Lösung 3**: Bestimme <InlineMath math="\sin C" /> mit dem Sinussatz:
+**Lösung 3**: Bestimme <InlineMath math="\sin C" /> mit dem Sinussatz und prüfe die Winkelsumme beim stumpfen Winkel:
 
 <MathContainer>
 <BlockMath math="\sin C = \frac{10\sin 40^\circ}{7} = 0{,}9183" />
 <BlockMath math="C = 66{,}67^\circ \quad \text{oder} \quad C = 113{,}33^\circ" />
+<BlockMath math="40^\circ + 113{,}33^\circ = 153{,}33^\circ < 180^\circ" />
 </MathContainer>
 
-Beide sind gültig, denn <InlineMath math="40^\circ + 113{,}33^\circ = 153{,}33^\circ < 180^\circ" />. Es sind also zwei Dreiecke möglich.
+Beide Winkelsummen bleiben unter <InlineMath math="180^\circ" />, es sind also zwei Dreiecke möglich.
 
-**Lösung 4**: Der halbe Umfang ist <InlineMath math="s = \dfrac{5 + 12 + 13}{2} = 15" />:
+**Lösung 4**: Berechne den halben Umfang <InlineMath math="s" /> und setze in die Heronsche Formel ein:
 
+<MathContainer>
+<BlockMath math="s = \frac{5 + 12 + 13}{2} = 15" />
 <BlockMath math="\text{Fläche} = \sqrt{15 \cdot 10 \cdot 3 \cdot 2} = \sqrt{900} = 30\text{ cm}^2" />
+</MathContainer>
 
-Probe: <InlineMath math="5^2 + 12^2 = 13^2" />, das Dreieck ist also **rechtwinklig**, und seine Fläche beträgt <InlineMath math="\dfrac{1}{2} \cdot 5 \cdot 12 = 30\text{ cm}^2" />.
+Probe: <InlineMath math="5^2 + 12^2 = 13^2" />, das Dreieck ist also **rechtwinklig**, was die Flächenformel für rechtwinklige Dreiecke bestätigt:
+
+<BlockMath math="\text{Fläche} = \frac{1}{2} \cdot 5 \cdot 12 = 30\text{ cm}^2" />

@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Pemodelan Matematik Menukar Masalah Sebenar kepada Persamaan
 
-**Pemodelan matematik** ialah proses menggunakan matematik untuk mewakili dan menyelesaikan masalah seperti tambang teksi, reka bentuk taman dan pertumbuhan bakteria. Model ialah persamaan atau fungsi yang menghubungkan pemboleh ubah dalam masalah itu. Proses ini berulang: selepas model diuji dengan data, model **diperhalusi** jika ramalannya tidak cukup tepat. Bentuk model yang biasa ialah **linear** bagi kadar perubahan tetap, **kuadratik** bagi masalah pengoptimuman, dan **eksponen** bagi pertumbuhan dengan peratus tetap. Dalam model di sini, kamu memadankan garis dengan data tambang teksi, mencari luas maksimum taman dan menyesuaikan model eksponen dengan data bakteria.
+**Pemodelan matematik** ialah proses menggunakan matematik untuk mewakili dan menyelesaikan masalah seperti tambang teksi, reka bentuk taman dan pertumbuhan bakteria. Model ialah persamaan atau fungsi yang menghubungkan pemboleh ubah dalam masalah itu, lalu **diperhalusi** apabila ujian terhadap data menunjukkan ramalannya tidak cukup tepat.
+
+Bentuk model yang biasa ialah **linear** bagi kadar perubahan tetap, **kuadratik** bagi masalah pengoptimuman, dan **eksponen** bagi pertumbuhan dengan peratus tetap. Dalam model di sini, kamu memadankan garis dengan data tambang teksi, mencari luas maksimum taman dan menyesuaikan model eksponen dengan data bakteria.
 
 ## Proses Pemodelan
 
@@ -31,6 +33,8 @@ Proses pemodelan mempunyai enam langkah yang membentuk satu kitaran.
 />
 
 Andaian memudahkan masalah. Contohnya, kita mungkin menganggap harga bahan api tetap atau tiada kesesakan lalu lintas. Andaian yang terlalu mudah menghasilkan model yang kurang tepat, jadi **setiap andaian mesti dinyatakan**.
+
+> Model matematik belum selesai apabila persamaannya ditulis, kerana nilainya hanya terbukti apabila ramalan disemak terhadap data dan kita mengenal pasti batas andaian penyederhanaan itu.
 
 ## Model Linear
 
@@ -62,6 +66,8 @@ Model linear <InlineMath math="y = mx + c" /> sesuai apabila pemboleh ubah berub
   ]}
 />
 
+Setiap tambahan <InlineMath math="2\text{ km}" /> menambah tambang tepat <InlineMath math="\text{RM}\,2.40" />, jadi kelima-lima perjalanan terletak lurus pada garis penyuaian terbaik dengan pintasan positif pada <InlineMath math="x = 0" />.
+
 ### Contoh Membina dan Menggunakan Model Linear
 
 Daripada data, tambang naik <InlineMath math="\text{RM}\,2.40" /> bagi setiap <InlineMath math="2\text{ km}" />. Bina **model tambang** dan ramalkan tambang bagi perjalanan <InlineMath math="15\text{ km}" />.
@@ -86,21 +92,20 @@ Seorang pekebun mempunyai <InlineMath math="40\text{ m}" /> pagar untuk memagar 
   title={<>Luas Taman Mengikut Lebar</>}
   description={
     <>
-      Luas dalam unit <InlineMath math="10\text{ m}^2" />,{" "}
-      <InlineMath math="\dfrac{x(40 - 2x)}{10}" />, terhadap lebar{" "}
-      <InlineMath math="x" /> dalam meter.
+      Luas dalam meter persegi, <InlineMath math="x(40 - 2x)" />, terhadap
+      lebar <InlineMath math="x" /> dalam meter.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 21 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 210 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "w", min: 0, max: 20, value: 6, step: 0.5, label: "w" },
     ],
     objects: [
-      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)/10", domain: { min: 0, max: 20 } },
-      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)/10", appearance: "warning" },
+      { id: "area", kind: "function", appearance: "primary", formula: "x(40 - 2x)", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "w", y: "w(40 - 2w)", appearance: "warning" },
     ],
     readouts: [
       { key: "length", formula: "40 - 2w" },
@@ -113,6 +118,8 @@ Seorang pekebun mempunyai <InlineMath math="40\text{ m}" /> pagar untuk memagar 
     area: <>Luas dalam meter persegi</>,
   }}
 />
+
+Parabola yang simetri ini naik kemas ke satu puncak pada <InlineMath math="w = 10\text{ m}" />, ketika kedua-dua sisi lebar memakai separuh pagar dan meninggalkan <InlineMath math="20\text{ m}" /> sepanjang dinding.
 
 ### Contoh Luas Maksimum
 
@@ -137,25 +144,25 @@ Model eksponen <InlineMath math="y = ab^t" /> sesuai apabila kuantiti bertambah 
   title={<>Model Eksponen untuk Bilangan Bakteria</>}
   description={
     <>
-      Bilangan bakteria dalam ratus terhadap masa dalam jam. Titik ialah data,
-      dan lengkung ialah model <InlineMath math="2b^t" />.
+      Bilangan bakteria terhadap masa dalam jam. Titik ialah data, dan lengkung
+      ialah model <InlineMath math="200b^t" />.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 10.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 1050 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "b", min: 1.1, max: 1.5, value: 1.2, step: 0.01, label: "b" },
     ],
     objects: [
-      { id: "model", kind: "function", appearance: "primary", formula: "2b^x", domain: { min: 0, max: 6.5 } },
-      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 2 } },
-      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 2.6 } },
-      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 3.38 } },
-      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 4.39 } },
-      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 5.71 } },
-      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 7.43 } },
+      { id: "model", kind: "function", appearance: "primary", formula: "200b^x", domain: { min: 0, max: 6.5 } },
+      { id: "d0", kind: "point", appearance: "answer", at: { x: 0, y: 200 } },
+      { id: "d1", kind: "point", appearance: "answer", at: { x: 1, y: 260 } },
+      { id: "d2", kind: "point", appearance: "answer", at: { x: 2, y: 338 } },
+      { id: "d3", kind: "point", appearance: "answer", at: { x: 3, y: 439 } },
+      { id: "d4", kind: "point", appearance: "answer", at: { x: 4, y: 571 } },
+      { id: "d5", kind: "point", appearance: "answer", at: { x: 5, y: 743 } },
     ],
     readouts: [
       { key: "prediction", formula: "200b^6" },
@@ -167,11 +174,16 @@ Model eksponen <InlineMath math="y = ab^t" /> sesuai apabila kuantiti bertambah 
   }}
 />
 
+Lihat betapa pekanya lengkung terhadap <InlineMath math="b" /> selepas jam ketiga: menaikkan <InlineMath math="b" /> daripada <InlineMath math="1.2" /> kepada <InlineMath math="1.3" /> terus meletakkan lengkung tepat melalui semua titik data.
+
 ### Contoh Mengesahkan Model Eksponen
 
-Bilangan awal ialah <InlineMath math="200" />, dan nisbah antara dua kiraan berturut-turut ialah <InlineMath math="\dfrac{260}{200} = 1.3" />. Bina **model** dan bandingkan ramalannya dengan data.
+Bilangan awal ialah <InlineMath math="200" />, dan nisbah antara dua kiraan pertama memberi faktor pertumbuhannya. Bina **model** dan bandingkan ramalannya dengan data.
 
+<MathContainer>
+<BlockMath math="b = \frac{260}{200} = 1.3" />
 <BlockMath math="N = 200(1.3)^t, \qquad N(5) = 200(1.3)^5 = 742.6" />
+</MathContainer>
 
 Data sebenar pada jam kelima ialah <InlineMath math="743" />, jadi model ini memadai. Semak dengan model: pada <InlineMath math="b = 1.3" />, lengkung melalui semua titik dan ramalan jam keenam ialah <InlineMath math="965" />. Carta ini membandingkan ramalan model dengan kiraan sebenar.
 
@@ -194,6 +206,8 @@ Data sebenar pada jam kelima ialah <InlineMath math="743" />, jadi model ini mem
   ]}
   chartConfig={{ value: { label: "Bilangan", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
+
+Setiap pasangan palang hampir sama tinggi dengan beza kurang daripada separuh bakteria hingga jam kelima, mengesahkan bahawa model nisbah tetap sepadan rapat dengan julat data ini.
 
 ### Andaian Model Bakteria
 
@@ -236,9 +250,12 @@ Soalan ini bergerak dari model linear ke model eksponen. **Nyatakan satu andaian
 
 Luas maksimum <InlineMath math="225\text{ cm}^2" /> apabila <InlineMath math="x = 15\text{ cm}" />, iaitu sebuah segi empat sama. **Andaian**: dawai tidak bertindih di bucu.
 
-**Penyelesaian 3**: Beza ialah <InlineMath math="500" /> dan <InlineMath math="525" />, tidak tetap, tetapi nisbah ialah <InlineMath math="\dfrac{10{,}500}{10{,}000} = 1.05" /> dan <InlineMath math="\dfrac{11{,}025}{10{,}500} = 1.05" />, tetap. Jadi model eksponen lebih sesuai:
+**Penyelesaian 3**: Beza ialah <InlineMath math="500" /> dan <InlineMath math="525" />, tidak tetap, manakala nisbah berturut-turut adalah sama, jadi model eksponen lebih sesuai:
 
+<MathContainer>
+<BlockMath math="\frac{10{,}500}{10{,}000} = 1.05, \qquad \frac{11{,}025}{10{,}500} = 1.05" />
 <BlockMath math="P = 10{,}000(1.05)^t" />
+</MathContainer>
 
 **Andaian**: kadar pertumbuhan kekal <InlineMath math="5\%" /> setahun.
 

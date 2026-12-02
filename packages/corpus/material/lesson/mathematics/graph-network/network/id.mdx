@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Graf Menunjukkan Hubungan antar Objek
 
-**Graf** terdiri dari **simpul** yang mewakili objek dan **sisi** yang mewakili hubungan antar objek. Simpul bisa mewakili kota dan sisi mewakili jalan, atau simpul mewakili siswa dan sisi mewakili pertemanan. **Derajat** suatu simpul adalah banyak sisi yang bertemu di simpul itu. Jumlah derajat semua simpul selalu dua kali banyak sisi, karena setiap sisi punya dua ujung. Dalam model di sini, kamu membaca graf berbobot, membandingkan pohon dengan graf lengkap, dan mencari lintasan terpendek.
+**Graf** terdiri dari **simpul** yang mewakili objek dan **sisi** yang mewakili hubungan antar objek. Simpul bisa mewakili kota dan sisi mewakili jalan, atau simpul mewakili siswa dan sisi mewakili pertemanan.
+
+**Derajat** suatu simpul adalah banyak sisi yang bertemu di simpul itu, dan jumlah derajat semua simpul selalu dua kali banyak sisi karena setiap sisi punya dua ujung. Dalam model di sini, kamu membaca graf berbobot, membandingkan pohon dengan graf lengkap, dan mencari lintasan terpendek.
 
 ## Derajat Simpul dalam Graf
 
@@ -93,6 +95,10 @@ Grafik ini menunjukkan derajat setiap simpul. Simpul <InlineMath math="B" /> ter
   chartConfig={{ value: { label: "Derajat", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Simpul <InlineMath math="B" /> menonjol sebagai pusat jaringan dengan empat hubungan, sedangkan kota tepi <InlineMath math="A" /> dan <InlineMath math="C" /> masing-masing hanya punya dua sisi, dan kelima batang berjumlah genap <InlineMath math="14" />.
+
+> Karena setiap sisi menyumbang satu pada kedua simpul ujungnya, jumlah derajat tidak pernah ganjil, sehingga simpul berderajat ganjil selalu muncul berpasangan.
+
 ### Contoh Jumlah Derajat
 
 Cek **hubungan antara derajat dan sisi** pada graf lima kota.
@@ -156,28 +162,32 @@ Simpul <InlineMath math="P" /> punya derajat keluar <InlineMath math="2" />, ke 
 
 ## Subgraf dan Pohon
 
-**Subgraf** adalah graf yang semua simpul dan sisinya diambil dari graf asal. **Pohon** adalah graf terhubung yang tidak punya sirkuit. Pohon dengan <InlineMath math="n" /> simpul selalu punya tepat <InlineMath math="n - 1" /> sisi. Sebaliknya, **graf lengkap** yang setiap pasang simpulnya terhubung punya <InlineMath math="\dfrac{n(n - 1)}{2}" /> sisi. Ubah banyak simpul dan bandingkan keduanya.
+**Subgraf** adalah graf yang semua simpul dan sisinya diambil dari graf asal. **Pohon** adalah graf terhubung tanpa sirkuit, sedangkan **graf lengkap** menghubungkan setiap pasang simpul secara langsung:
+
+<BlockMath math="E_{\text{pohon}} = n - 1, \qquad E_{\text{lengkap}} = \frac{n(n - 1)}{2}" />
+
+Ubah banyak simpul <InlineMath math="n" /> dan bandingkan seberapa cepat kedua jumlah sisi bertambah.
 
 <MathVisual
   title={<>Sisi pada Pohon dan Graf Lengkap</>}
   description={
     <>
-      Banyak sisi dalam satuan <InlineMath math="5" /> terhadap banyak simpul{" "}
-      <InlineMath math="n" />: <InlineMath math="n - 1" /> untuk pohon dan{" "}
-      <InlineMath math="\dfrac{n(n - 1)}{2}" /> untuk graf lengkap.
+      Banyak sisi terhadap banyak simpul <InlineMath math="n" />:{" "}
+      <InlineMath math="n - 1" /> untuk pohon dan{" "}
+      <InlineMath math="n(n - 1)/2" /> untuk graf lengkap.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 9.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 48 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "n", min: 2, max: 10, value: 5, step: 1, label: "n" },
     ],
     objects: [
-      { id: "tree", kind: "function", appearance: "primary", formula: "(x - 1)/5", domain: { min: 1, max: 10 } },
-      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/10", domain: { min: 1, max: 10 } },
-      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/10", appearance: "warning" },
+      { id: "tree", kind: "function", appearance: "primary", formula: "x - 1", domain: { min: 1, max: 10 } },
+      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/2", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/2", appearance: "warning" },
     ],
     readouts: [
       { key: "tree", formula: "n - 1" },
@@ -220,6 +230,8 @@ Untuk graf kecil, **daftarkan setiap lintasan** yang tidak mengulang simpul dan 
   chartConfig={{ value: { label: "Jarak", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Batang terpendek adalah **A-D-E** sejauh <InlineMath math="9\text{ km}" />, mengungguli rute dua sisi lainnya **A-B-E** (<InlineMath math="10\text{ km}" />) maupun rute dengan lebih banyak persinggahan.
+
 ### Contoh Mencari Lintasan Terpendek
 
 Tentukan **lintasan terpendek** dari kota <InlineMath math="A" /> ke kota <InlineMath math="E" />.
@@ -230,7 +242,7 @@ Tentukan **lintasan terpendek** dari kota <InlineMath math="A" /> ke kota <Inlin
 <BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
 </MathContainer>
 
-Lintasan terpendek adalah <InlineMath math="A \to D \to E" /> dengan jarak <InlineMath math="9\text{ km}" />. Model ini menyorot lintasan itu pada graf.
+Lintasan terpendek melewati **A, D, dan E** dengan total jarak <InlineMath math="9\text{ km}" />. Model ini menyorot lintasan itu pada graf.
 
 <MathVisual
   title={<>Lintasan Terpendek dari A ke E</>}
@@ -274,7 +286,7 @@ Lintasan terpendek adalah <InlineMath math="A \to D \to E" /> dengan jarak <Inli
   }}
 />
 
-Cek: lintasan terdekat berikutnya, <InlineMath math="A \to B \to E" />, sejauh <InlineMath math="10\text{ km}" />, jadi <InlineMath math="9\text{ km}" /> memang yang terkecil pada grafik.
+Cek: lintasan terdekat berikutnya melewati **A, B, dan E** sejauh <InlineMath math="10\text{ km}" />, jadi <InlineMath math="9\text{ km}" /> memang yang terkecil pada grafik.
 
 ## Kesalahan Umum tentang Jaringan
 
@@ -315,4 +327,13 @@ Cek: ada dua simpul berderajat ganjil, bilangan genap, sesuai harapan.
 
 Cek dengan model: pada <InlineMath math="n = 7" />, graf lengkap terbaca <InlineMath math="21" />.
 
-**Pembahasan 4**: Tanpa sisi <InlineMath math="DE" />, lintasan yang tersisa adalah <InlineMath math="A \to B \to E = 10" />, <InlineMath math="A \to B \to C \to E = 11" />, <InlineMath math="A \to D \to B \to E = 11" />, dan <InlineMath math="A \to D \to B \to C \to E = 12" />. **Lintasan terpendek yang baru** adalah <InlineMath math="A \to B \to E" /> sejauh <InlineMath math="10\text{ km}" />.
+**Pembahasan 4**: Tanpa sisi <InlineMath math="DE" />, bandingkan seluruh lintasan sederhana yang tersisa:
+
+<MathContainer>
+<BlockMath math="A \to B \to E: \; 4 + 6 = 10" />
+<BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
+<BlockMath math="A \to D \to B \to E: \; 2 + 3 + 6 = 11" />
+<BlockMath math="A \to D \to B \to C \to E: \; 2 + 3 + 5 + 2 = 12" />
+</MathContainer>
+
+**Lintasan terpendek yang baru** melewati **A, B, dan E** sejauh <InlineMath math="10\text{ km}" />.

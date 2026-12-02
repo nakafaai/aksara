@@ -9,7 +9,9 @@ export const metadata = {
 
 ## Graf Mewakili Hubungan antara Objek
 
-**Graf** terdiri daripada **bucu** yang mewakili objek dan **tepi** yang mewakili hubungan antara objek. Bucu boleh mewakili bandar dan tepi pula jalan raya, atau bucu mewakili murid dan tepi mewakili persahabatan. **Darjah** sesuatu bucu ialah bilangan tepi yang bertemu pada bucu itu. Jumlah darjah semua bucu sentiasa dua kali bilangan tepi, kerana setiap tepi mempunyai dua hujung. Dalam model di sini, kamu membaca graf berpemberat, membandingkan pokok dengan graf lengkap dan mencari laluan terpendek.
+**Graf** terdiri daripada **bucu** yang mewakili objek dan **tepi** yang mewakili hubungan antara objek. Bucu boleh mewakili bandar dan tepi pula jalan raya, atau bucu mewakili murid dan tepi mewakili persahabatan.
+
+**Darjah** sesuatu bucu ialah bilangan tepi yang bertemu pada bucu itu, dan jumlah darjah semua bucu sentiasa dua kali bilangan tepi kerana setiap tepi mempunyai dua hujung. Dalam model di sini, kamu membaca graf berpemberat, membandingkan pokok dengan graf lengkap dan mencari laluan terpendek.
 
 ## Darjah Bucu dalam Graf
 
@@ -93,6 +95,10 @@ Carta ini menunjukkan darjah setiap bucu. Bucu <InlineMath math="B" /> bersambun
   chartConfig={{ value: { label: "Darjah", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
+Bucu <InlineMath math="B" /> menonjol sebagai pusat rangkaian dengan empat sambungan, manakala pekan pinggir <InlineMath math="A" /> dan <InlineMath math="C" /> masing-masing hanya ada dua tepi, dan kelima-lima palang berjumlah genap <InlineMath math="14" />.
+
+> Oleh sebab setiap tepi menyumbang satu kepada kedua-dua bucu hujungnya, jumlah darjah tidak mungkin ganjil, dan bucu berdarjah ganjil sentiasa wujud secara berpasangan.
+
 ### Contoh Jumlah Darjah
 
 Semak **hubungan antara darjah dan tepi** bagi graf lima pekan.
@@ -156,28 +162,32 @@ Bucu <InlineMath math="P" /> mempunyai darjah keluar <InlineMath math="2" />, ke
 
 ## Subgraf dan Pokok
 
-**Subgraf** ialah graf yang semua bucu dan tepinya diambil daripada graf asal. **Pokok** ialah graf terkait yang tiada kitaran. Pokok dengan <InlineMath math="n" /> bucu sentiasa mempunyai tepat <InlineMath math="n - 1" /> tepi. Sebaliknya, **graf lengkap** yang setiap pasang bucunya bersambung mempunyai <InlineMath math="\dfrac{n(n - 1)}{2}" /> tepi. Ubah bilangan bucu dan bandingkan kedua-duanya.
+**Subgraf** ialah graf yang semua bucu dan tepinya diambil daripada graf asal. **Pokok** ialah graf terkait tanpa kitaran, manakala **graf lengkap** menyambungkan setiap pasang bucu secara langsung:
+
+<BlockMath math="E_{\text{pokok}} = n - 1, \qquad E_{\text{lengkap}} = \frac{n(n - 1)}{2}" />
+
+Ubah bilangan bucu <InlineMath math="n" /> dan bandingkan kepantasan pertambahan kedua-dua bilangan tepi.
 
 <MathVisual
   title={<>Tepi bagi Pokok dan Graf Lengkap</>}
   description={
     <>
-      Bilangan tepi dalam unit <InlineMath math="5" /> terhadap bilangan bucu{" "}
-      <InlineMath math="n" />: <InlineMath math="n - 1" /> bagi pokok dan{" "}
-      <InlineMath math="\dfrac{n(n - 1)}{2}" /> bagi graf lengkap.
+      Bilangan tepi terhadap bilangan bucu <InlineMath math="n" />:{" "}
+      <InlineMath math="n - 1" /> bagi pokok dan{" "}
+      <InlineMath math="n(n - 1)/2" /> bagi graf lengkap.
     </>
   }
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 9.5 } },
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 48 } },
     view: { kind: "fit", padding: 0.06 },
     parameters: [
       { name: "n", min: 2, max: 10, value: 5, step: 1, label: "n" },
     ],
     objects: [
-      { id: "tree", kind: "function", appearance: "primary", formula: "(x - 1)/5", domain: { min: 1, max: 10 } },
-      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/10", domain: { min: 1, max: 10 } },
-      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/10", appearance: "warning" },
+      { id: "tree", kind: "function", appearance: "primary", formula: "x - 1", domain: { min: 1, max: 10 } },
+      { id: "complete", kind: "function", appearance: "secondary", formula: "x(x - 1)/2", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "n", y: "n(n - 1)/2", appearance: "warning" },
     ],
     readouts: [
       { key: "tree", formula: "n - 1" },
@@ -220,6 +230,8 @@ Untuk graf kecil, **senaraikan setiap laluan** yang tidak mengulang bucu dan ban
   chartConfig={{ value: { label: "Jarak", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Palang paling pendek ialah **A-D-E** sejauh <InlineMath math="9\text{ km}" />, mengatasi laluan dua tepi lain **A-B-E** (<InlineMath math="10\text{ km}" />) dan semua laluan dengan lebih banyak hentian.
+
 ### Contoh Mencari Laluan Terpendek
 
 Cari **laluan terpendek** dari pekan <InlineMath math="A" /> ke pekan <InlineMath math="E" />.
@@ -230,7 +242,7 @@ Cari **laluan terpendek** dari pekan <InlineMath math="A" /> ke pekan <InlineMat
 <BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
 </MathContainer>
 
-Laluan terpendek ialah <InlineMath math="A \to D \to E" /> dengan jarak <InlineMath math="9\text{ km}" />. Model ini menyerlahkan laluan itu pada graf.
+Laluan terpendek melalui **A, D, dan E** dengan jumlah jarak <InlineMath math="9\text{ km}" />. Model ini menyerlahkan laluan itu pada graf.
 
 <MathVisual
   title={<>Laluan Terpendek dari A ke E</>}
@@ -274,7 +286,7 @@ Laluan terpendek ialah <InlineMath math="A \to D \to E" /> dengan jarak <InlineM
   }}
 />
 
-Semak: laluan terdekat seterusnya, <InlineMath math="A \to B \to E" />, ialah <InlineMath math="10\text{ km}" />, jadi <InlineMath math="9\text{ km}" /> memang paling kecil dalam carta.
+Semak: laluan terdekat seterusnya melalui **A, B, dan E** ialah <InlineMath math="10\text{ km}" />, jadi <InlineMath math="9\text{ km}" /> memang paling kecil dalam carta.
 
 ## Kesilapan Lazim tentang Rangkaian
 
@@ -315,4 +327,13 @@ Semak: terdapat dua bucu berdarjah ganjil, iaitu nombor genap, seperti yang dija
 
 Semak dengan model: pada <InlineMath math="n = 7" />, bacaan graf lengkap ialah <InlineMath math="21" />.
 
-**Penyelesaian 4**: Tanpa tepi <InlineMath math="DE" />, laluan yang tinggal ialah <InlineMath math="A \to B \to E = 10" />, <InlineMath math="A \to B \to C \to E = 11" />, <InlineMath math="A \to D \to B \to E = 11" /> dan <InlineMath math="A \to D \to B \to C \to E = 12" />. **Laluan terpendek baharu** ialah <InlineMath math="A \to B \to E" /> sejauh <InlineMath math="10\text{ km}" />.
+**Penyelesaian 4**: Tanpa tepi <InlineMath math="DE" />, bandingkan semua laluan ringkas yang tinggal:
+
+<MathContainer>
+<BlockMath math="A \to B \to E: \; 4 + 6 = 10" />
+<BlockMath math="A \to B \to C \to E: \; 4 + 5 + 2 = 11" />
+<BlockMath math="A \to D \to B \to E: \; 2 + 3 + 6 = 11" />
+<BlockMath math="A \to D \to B \to C \to E: \; 2 + 3 + 5 + 2 = 12" />
+</MathContainer>
+
+**Laluan terpendek baharu** melalui **A, B, dan E** sejauh <InlineMath math="10\text{ km}" />.

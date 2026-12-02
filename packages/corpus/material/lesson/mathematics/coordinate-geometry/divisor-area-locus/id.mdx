@@ -11,7 +11,7 @@ export const metadata = {
 
 Geometri koordinat menyelesaikan soal bangun dengan angka. Bab ini memberi kamu empat alat:
 
-1. **Titik pembagi**: titik yang membagi ruas <InlineMath math="AB" /> dengan perbandingan <InlineMath math="m : n" /> adalah <InlineMath math="\left(\dfrac{nx_1 + mx_2}{m + n}, \dfrac{ny_1 + my_2}{m + n}\right)" />.
+1. **Titik pembagi**: cari titik yang membagi ruas <InlineMath math="AB" /> dengan perbandingan <InlineMath math="m : n" /> melalui rata-rata berbobot silang dari kedua ujungnya.
 2. **Garis sejajar dan tegak lurus**: garis sejajar punya gradien yang sama, <InlineMath math="m_1 = m_2" />, dan garis tegak lurus memenuhi <InlineMath math="m_1 m_2 = -1" />.
 3. **Luas poligon**: urutkan titik sudut, lalu pakai rumus tali sepatu.
 4. **Lokus**: tulis aturan gerak titik <InlineMath math="P(x, y)" /> dalam bentuk jarak, lalu sederhanakan menjadi persamaan.
@@ -67,7 +67,13 @@ Cek bacaan awal dengan rumus, <InlineMath math="m = 3" /> dan <InlineMath math="
 
 <BlockMath math="P = \left(\frac{1(-2) + 3(6)}{3 + 1}, \frac{1(1) + 3(5)}{3 + 1}\right) = \left(\frac{16}{4}, \frac{16}{4}\right) = (4, 4)" />
 
-Saat <InlineMath math="m = n" />, rumusnya menjadi titik tengah <InlineMath math="\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)" />. Untuk ruas ini, titik tengahnya <InlineMath math="(2, 3)" />.
+Saat <InlineMath math="m = n" />, rumusnya menyederhana menjadi titik tengah:
+
+<BlockMath math="M = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)" />
+
+Untuk ruas ini, titik tengahnya <InlineMath math="(2, 3)" />.
+
+> Pasangkan setiap bagian perbandingan dengan titik ujung yang berseberangan: nilai <InlineMath math="m" /> yang lebih besar menggeser titik pembagi mendekati <InlineMath math="B" />, bukan mendekati <InlineMath math="A" />.
 
 ## Garis Sejajar dan Garis Tegak Lurus
 
@@ -105,14 +111,19 @@ Dua garis **sejajar** jika gradiennya sama. Dua garis **tegak lurus** jika hasil
   }}
 />
 
-Cari persamaan garis yang melalui <InlineMath math="(4, 4)" /> dan tegak lurus dengan <InlineMath math="y = 2x + 1" />. Gradiennya <InlineMath math="-\dfrac{1}{2}" />, karena <InlineMath math="2 \times \left(-\dfrac{1}{2}\right) = -1" />:
+Cari persamaan garis yang melalui <InlineMath math="(4, 4)" /> dan tegak lurus dengan <InlineMath math="y = 2x + 1" />. Gradiennya adalah kebalikan negatif <InlineMath math="-\dfrac{1}{2}" />:
 
 <MathContainer>
+<BlockMath math="2 \times \left(-\frac{1}{2}\right) = -1" />
 <BlockMath math="y - 4 = -\frac{1}{2}(x - 4)" />
 <BlockMath math="y = -\frac{1}{2}x + 6" />
 </MathContainer>
 
-Cek: di <InlineMath math="x = 4" />, <InlineMath math="y = -2 + 6 = 4" />, jadi garis melalui titik yang diberikan.
+Cek pada <InlineMath math="x = 4" />:
+
+<BlockMath math="y = -\frac{1}{2}(4) + 6 = -2 + 6 = 4" />
+
+Jadi garis benar-benar melalui titik yang diberikan.
 
 ## Luas Poligon
 
@@ -170,7 +181,9 @@ Kalau titik sudutnya tidak berurutan, misalnya titik ketiga dan keempat ditukar,
 
 ## Persamaan Lokus
 
-**Lokus** adalah lintasan titik <InlineMath math="P(x, y)" /> yang bergerak menurut satu aturan. Untuk mencari persamaannya, tulis aturan itu dengan rumus jarak <InlineMath math="\sqrt{(x - x_1)^2 + (y - y_1)^2}" />, kuadratkan untuk menghilangkan akar, lalu sederhanakan.
+**Lokus** adalah lintasan titik <InlineMath math="P(x, y)" /> yang bergerak menurut satu aturan. Untuk mencari persamaannya, tulis aturan itu dengan rumus jarak, kuadratkan untuk menghilangkan akar, lalu sederhanakan:
+
+<BlockMath math="d = \sqrt{(x - x_1)^2 + (y - y_1)^2}" />
 
 ### Titik yang Berjarak Sama dari Dua Titik
 
@@ -220,6 +233,8 @@ Lokus ini adalah **garis sumbu** ruas <InlineMath math="AB" />. Geser <InlineMat
     "to-second": <>Jarak <InlineMath math="PB" /></>,
   }}
 />
+
+Amati bahwa kedua bacaan jarak selalu sama saat kamu menggeser <InlineMath math="p" />, lalu mencapai nilai terpendek tepat ketika <InlineMath math="P" /> melintasi titik tengah <InlineMath math="(3, 4)" />.
 
 ### Titik dengan Perbandingan Jarak Tetap
 
@@ -312,7 +327,9 @@ Cek: <InlineMath math="R" /> lebih dekat ke <InlineMath math="C" />, karena <Inl
 <BlockMath math="m_1 m_2 = \frac{3}{2} \times \left(-\frac{2}{3}\right) = -1" />
 </MathContainer>
 
-Jadi kedua garis tegak lurus. Garis yang sejajar punya gradien <InlineMath math="\dfrac{3}{2}" /> dan titik potong sumbu-<InlineMath math="y" /> <InlineMath math="5" />, jadi persamaannya <InlineMath math="y = \dfrac{3}{2}x + 5" />.
+Jadi kedua garis tegak lurus. Garis yang sejajar punya gradien <InlineMath math="\dfrac{3}{2}" /> dan titik potong sumbu-<InlineMath math="y" /> <InlineMath math="5" />, sehingga persamaannya:
+
+<BlockMath math="y = \frac{3}{2}x + 5" />
 
 **Pembahasan 3**: Pakai rumus tali sepatu:
 
@@ -330,4 +347,6 @@ Jadi kedua garis tegak lurus. Garis yang sejajar punya gradien <InlineMath math=
 <BlockMath math="x^2 + y^2 - 4x - 6y - 12 = 0" />
 </MathContainer>
 
-Lokus ini adalah **lingkaran** berpusat <InlineMath math="(2, 3)" /> dengan jari-jari <InlineMath math="5" />. Cek dengan titik <InlineMath math="(7, 3)" />: <InlineMath math="49 + 9 - 28 - 18 - 12 = 0" />.
+Lokus ini adalah **lingkaran** berpusat <InlineMath math="(2, 3)" /> dengan jari-jari <InlineMath math="5" />. Cek dengan titik <InlineMath math="(7, 3)" />:
+
+<BlockMath math="49 + 9 - 28 - 18 - 12 = 0" />

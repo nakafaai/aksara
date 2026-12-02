@@ -11,7 +11,7 @@ export const metadata = {
 
 Coordinate geometry solves problems about shapes with numbers. This chapter gives you four tools:
 
-1. **Divisor of a line segment**: the point that divides <InlineMath math="AB" /> in the ratio <InlineMath math="m : n" /> is <InlineMath math="\left(\dfrac{nx_1 + mx_2}{m + n}, \dfrac{ny_1 + my_2}{m + n}\right)" />.
+1. **Divisor of a line segment**: find the point dividing <InlineMath math="AB" /> in the ratio <InlineMath math="m : n" /> by taking a cross-weighted average of both endpoints.
 2. **Parallel and perpendicular lines**: parallel lines have equal gradients, <InlineMath math="m_1 = m_2" />, and perpendicular lines satisfy <InlineMath math="m_1 m_2 = -1" />.
 3. **Area of a polygon**: list the vertices in order, then use the shoelace formula.
 4. **Locus**: write the rule that the moving point <InlineMath math="P(x, y)" /> obeys as distances, then simplify it into an equation.
@@ -67,7 +67,13 @@ Check the starting reading with the formula, <InlineMath math="m = 3" /> and <In
 
 <BlockMath math="P = \left(\frac{1(-2) + 3(6)}{3 + 1}, \frac{1(1) + 3(5)}{3 + 1}\right) = \left(\frac{16}{4}, \frac{16}{4}\right) = (4, 4)" />
 
-When <InlineMath math="m = n" />, the formula becomes the midpoint <InlineMath math="\left(\dfrac{x_1 + x_2}{2}, \dfrac{y_1 + y_2}{2}\right)" />. For this segment, the midpoint is <InlineMath math="(2, 3)" />.
+When <InlineMath math="m = n" />, the formula reduces to the midpoint:
+
+<BlockMath math="M = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)" />
+
+For this segment, the midpoint is <InlineMath math="(2, 3)" />.
+
+> Always pair each ratio part with the opposite endpoint: a larger first part <InlineMath math="m" /> moves the divider closer to <InlineMath math="B" />, not closer to <InlineMath math="A" />.
 
 ## Parallel and Perpendicular Lines
 
@@ -105,14 +111,19 @@ Two lines are **parallel** if their gradients are equal. Two lines are **perpend
   }}
 />
 
-Find the equation of the line through <InlineMath math="(4, 4)" /> that is perpendicular to <InlineMath math="y = 2x + 1" />. Its gradient is <InlineMath math="-\dfrac{1}{2}" />, because <InlineMath math="2 \times \left(-\dfrac{1}{2}\right) = -1" />:
+Find the equation of the line through <InlineMath math="(4, 4)" /> that is perpendicular to <InlineMath math="y = 2x + 1" />. Its gradient is the negative reciprocal <InlineMath math="-\dfrac{1}{2}" />:
 
 <MathContainer>
+<BlockMath math="2 \times \left(-\frac{1}{2}\right) = -1" />
 <BlockMath math="y - 4 = -\frac{1}{2}(x - 4)" />
 <BlockMath math="y = -\frac{1}{2}x + 6" />
 </MathContainer>
 
-Check: at <InlineMath math="x = 4" />, <InlineMath math="y = -2 + 6 = 4" />, so the line passes through the given point.
+Verify at <InlineMath math="x = 4" />:
+
+<BlockMath math="y = -\frac{1}{2}(4) + 6 = -2 + 6 = 4" />
+
+So the line passes through the given point.
 
 ## Area of a Polygon
 
@@ -170,7 +181,9 @@ If the vertices are not in order, for example with the third and fourth swapped,
 
 ## The Equation of a Locus
 
-A **locus** is the path of a point <InlineMath math="P(x, y)" /> that moves by one rule. To find its equation, write the rule with the distance formula <InlineMath math="\sqrt{(x - x_1)^2 + (y - y_1)^2}" />, square to remove the square roots, then simplify.
+A **locus** is the path of a point <InlineMath math="P(x, y)" /> that moves by one rule. To find its equation, write the rule with the distance formula, square to remove the square roots, then simplify:
+
+<BlockMath math="d = \sqrt{(x - x_1)^2 + (y - y_1)^2}" />
 
 ### A Point Equidistant from Two Points
 
@@ -220,6 +233,8 @@ This locus is the **perpendicular bisector** of <InlineMath math="AB" />. Move <
     "to-second": <>Distance <InlineMath math="PB" /></>,
   }}
 />
+
+Watch both distance readouts stay locked together as you drag <InlineMath math="p" />, reaching their shortest value right as <InlineMath math="P" /> crosses the midpoint <InlineMath math="(3, 4)" />.
 
 ### A Point with a Fixed Ratio of Distances
 
@@ -312,7 +327,9 @@ Check: <InlineMath math="R" /> is nearer <InlineMath math="C" />, because <Inlin
 <BlockMath math="m_1 m_2 = \frac{3}{2} \times \left(-\frac{2}{3}\right) = -1" />
 </MathContainer>
 
-So the two lines are perpendicular. The parallel line has gradient <InlineMath math="\dfrac{3}{2}" /> and <InlineMath math="y" />-intercept <InlineMath math="5" />, so its equation is <InlineMath math="y = \dfrac{3}{2}x + 5" />.
+So the two lines are perpendicular. The parallel line has gradient <InlineMath math="\dfrac{3}{2}" /> and <InlineMath math="y" />-intercept <InlineMath math="5" />, giving:
+
+<BlockMath math="y = \frac{3}{2}x + 5" />
 
 **Solution 3**: Use the shoelace formula:
 
@@ -330,4 +347,6 @@ So the two lines are perpendicular. The parallel line has gradient <InlineMath m
 <BlockMath math="x^2 + y^2 - 4x - 6y - 12 = 0" />
 </MathContainer>
 
-This locus is **a circle** with centre <InlineMath math="(2, 3)" /> and radius <InlineMath math="5" />. Check with the point <InlineMath math="(7, 3)" />: <InlineMath math="49 + 9 - 28 - 18 - 12 = 0" />.
+This locus is **a circle** with centre <InlineMath math="(2, 3)" /> and radius <InlineMath math="5" />. Check with the point <InlineMath math="(7, 3)" />:
+
+<BlockMath math="49 + 9 - 28 - 18 - 12 = 0" />
