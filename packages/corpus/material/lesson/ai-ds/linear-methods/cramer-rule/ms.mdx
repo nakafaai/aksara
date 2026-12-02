@@ -13,7 +13,11 @@ Petua Cramer menyelesaikan sistem linear terus daripada penentu apabila matriks 
 
 Petua ini menulis setiap komponen penyelesaian sebagai <Highlight>nisbah dua penentu</Highlight>. Untuk sistem yang besar, penghapusan Gauss memerlukan pengiraan yang jauh lebih sedikit.
 
-## Matriks Adjugat
+## Adjugat dan Songsangan
+
+**Matriks adjugat** menghimpunkan semua kofaktor dalam susunan transpos supaya pendarabannya dengan matriks asal sentiasa menghasilkan gandaan matriks identiti. Hubungan asas ini terus memberikan rumus tertutup bagi matriks songsang dan menjadi jambatan kepada petua Cramer.
+
+### Matriks Adjugat
 
 **Matriks adjugat** menghubungkan penentu dengan rumus songsangan dan juga dengan petua Cramer.
 
@@ -43,7 +47,15 @@ Tulis setiap penentu minor sebagai <InlineMath math="c_{ij}" />. Tanda yang bers
 
 Setiap unsur dikira dengan mengambil penentu submatriks yang sepadan, kemudian diberi tanda mengikut corak papan dam <InlineMath math="(-1)^{i+j}" />.
 
-Ambil <InlineMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />. Adjugatnya ialah <InlineMath math="\tilde A=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}" />, dan <InlineMath math="\det A=3\cdot2-1\cdot1=5" />. Setiap baris <InlineMath math="\tilde A" /> berserenjang dengan lajur <InlineMath math="A" /> yang satu lagi, sebab itulah hasil darab <InlineMath math="\tilde AA" /> bernilai sifar di luar pepenjuru.
+Ambil contoh matriks <InlineMath math="2 \times 2" /> ini bersama adjugat dan penentunya:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />
+<BlockMath math="\tilde A=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}" />
+<BlockMath math="\det A = 3\cdot2 - 1\cdot1 = 5" />
+</MathContainer>
+
+Setiap baris <InlineMath math="\tilde A" /> berserenjang dengan lajur <InlineMath math="A" /> yang satu lagi, sebab itulah hasil darab <InlineMath math="\tilde AA" /> bernilai sifar di luar pepenjuru.
 
 <MathVisual
   title={<>Baris <InlineMath math="\tilde A" /> berbanding lajur <InlineMath math="A" /></>}
@@ -73,7 +85,9 @@ Ambil <InlineMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />. Adjugatnya i
   }}
 />
 
-## Identiti Matriks Adjugat
+Lihat dua sudut tegak pada satah itu: baris magenta <InlineMath math="r_1" /> berserenjang dengan lajur hijau kebiruan <InlineMath math="a_2" />, manakala baris jingga <InlineMath math="r_2" /> berserenjang dengan lajur ungu <InlineMath math="a_1" />. Kerana hasil darab titik silang menjadi sifar dan kedua-dua padanan sepadan bernilai <InlineMath math="5" />, hasil darab <InlineMath math="\tilde A A" /> menyamai <InlineMath math="5I" />.
+
+### Identiti Adjugat
 
 Adjugat memenuhi **identiti berikut** bersama matriks asalnya:
 
@@ -87,7 +101,7 @@ Dengan kata lain:
 
 Unsur pepenjuru bagi hasil darab ini ialah **kembangan Laplace di sepanjang baris yang sama**, jadi nilainya sama dengan penentu. Unsur luar pepenjuru pula menggunakan baris yang berbeza. Kembangan itu ialah penentu bagi matriks yang mempunyai dua baris yang sama, jadi nilainya sifar.
 
-## Rumus Songsangan Matriks
+### Rumus Songsangan
 
 Daripada identiti ini, kita boleh menerbitkan **rumus songsangan matriks** menggunakan matriks adjugat.
 
@@ -126,11 +140,13 @@ Kira setiap unsur **matriks pengangka**:
   <BlockMath math="= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I" />
 </MathContainer>
 
-## Menyelesaikan Sistem Linear dengan Penentu
+## Rumus Penggantian Lajur
 
-Katakan <InlineMath math="A \in \mathbb{R}^{n \times n}" /> ialah matriks yang boleh disongsangkan dan <InlineMath math="a^1, a^2, \ldots, a^n \in \mathbb{R}^n" /> ialah lajur-lajur bagi <InlineMath math="A" />. Untuk vektor <InlineMath math="b \in \mathbb{R}^n" />, penyelesaian <InlineMath math="x \in \mathbb{R}^n" /> bagi sistem persamaan linear <InlineMath math="A \cdot x = b" /> diberikan oleh:
+Menukar satu lajur matriks pekali dengan vektor sebelah kanan terus mengasingkan **satu pemboleh ubah penyelesaian** sebagai nisbah dua penentu. Seterusnya kamu akan melihat rumus penggantian lajur bersama tafsiran luasnya, kemudian buktinya melalui kembangan Laplace.
 
-Tulis <InlineMath math="A_j(b)" /> untuk matriks yang lajur <InlineMath math="j" />-nya diganti dengan <InlineMath math="b" />:
+### Nisbah Penentu
+
+Katakan <InlineMath math="A \in \mathbb{R}^{n \times n}" /> ialah matriks yang boleh disongsangkan dengan lajur-lajur <InlineMath math="a^1, a^2, \ldots, a^n \in \mathbb{R}^n" />. Bagi vektor <InlineMath math="b \in \mathbb{R}^n" />, tulis <InlineMath math="A_j(b)" /> untuk matriks yang lajur ke-<InlineMath math="j" />-nya diganti dengan <InlineMath math="b" />:
 
 <MathContainer>
   <BlockMath math="A_j(b)=(a^1\;\ldots\;a^{j-1}\;b\;a^{j+1}\;\ldots\;a^n)" />
@@ -138,11 +154,20 @@ Tulis <InlineMath math="A_j(b)" /> untuk matriks yang lajur <InlineMath math="j"
   <BlockMath math="x_j=\frac{\det A_j(b)}{\det A}" />
 </MathContainer>
 
+> Mengganti lajur ke-<InlineMath math="j" /> dengan vektor sebelah kanan mericihkan paralelepiped asas di sepanjang lajur lain, jadi nisbah isi padu bertanda terus mengasingkan nilai <InlineMath math="x_j" />.
+
 Rumus Cramer ini berlaku untuk <InlineMath math="j = 1, 2, \ldots, n" />.
 
-Untuk mengira komponen ke-<InlineMath math="j" /> bagi penyelesaian <InlineMath math="x" />, kita **gantikan** lajur ke-<InlineMath math="j" /> matriks <InlineMath math="A" /> dengan vektor <InlineMath math="b" />, kemudian kira penentu matriks yang sudah diubah ini dan bahagikannya dengan penentu matriks asal <InlineMath math="A" />.
+Untuk mengira komponen ke-<InlineMath math="j" /> bagi penyelesaian <InlineMath math="x" />, **gantikan lajur** ke-<InlineMath math="j" /> matriks <InlineMath math="A" /> dengan vektor <InlineMath math="b" />, kira penentu matriks yang diubah itu, kemudian bahagikan dengan <InlineMath math="\det A" />.
 
-Inilah ideanya pada satah, untuk sistem <InlineMath math="2x_1+x_2=5" /> dan <InlineMath math="x_1+3x_2=5" />. Lajurnya ialah <InlineMath math="a^1=(2,1)^T" /> dan <InlineMath math="a^2=(1,3)^T" />, dengan <InlineMath math="b=(5,5)^T" />, jadi <InlineMath math="x_1=\det A_1(b)/\det A=10/5=2" /> dan <InlineMath math="x_2=\det A_2(b)/\det A=5/5=1" />. Dalam rajah, segi empat selari kelabu yang direntang oleh <InlineMath math="a^1" /> dan <InlineMath math="a^2" /> mempunyai luas <InlineMath math="5" />. Apabila <InlineMath math="a^1" /> diganti dengan <InlineMath math="b" />, kita dapat segi empat selari magenta dengan luas <InlineMath math="10" />. Segi empat selari ambar yang direntang oleh <InlineMath math="2a^1" /> dan <InlineMath math="a^2" /> mempunyai tapak <InlineMath math="a^2" /> yang sama dan tinggi yang sama, jadi luasnya juga <InlineMath math="10" />, dan faktor <InlineMath math="2" /> itu tepat sama dengan <InlineMath math="x_1" />.
+Lihat geometrinya pada satah untuk sistem <InlineMath math="2x_1+x_2=5" /> dan <InlineMath math="x_1+3x_2=5" /> dengan lajur <InlineMath math="a^1=(2,1)^T" />, <InlineMath math="a^2=(1,3)^T" /> dan <InlineMath math="b=(5,5)^T" />:
+
+<MathContainer>
+<BlockMath math="x_1 = \frac{\det A_1(b)}{\det A} = \frac{10}{5} = 2" />
+<BlockMath math="x_2 = \frac{\det A_2(b)}{\det A} = \frac{5}{5} = 1" />
+</MathContainer>
+
+Dalam rajah di bawah, segi empat selari kelabu yang direntang oleh <InlineMath math="a^1" /> dan <InlineMath math="a^2" /> mempunyai luas <InlineMath math="5" />. Mengganti <InlineMath math="a^1" /> dengan <InlineMath math="b" /> membentuk segi empat selari magenta berluas <InlineMath math="10" />, tepat menyamai segi empat selari ambar daripada <InlineMath math="2a^1" /> dan <InlineMath math="a^2" />.
 
 <MathVisual
   title={<>Petua Cramer sebagai nisbah luas</>}
@@ -176,7 +201,9 @@ Inilah ideanya pada satah, untuk sistem <InlineMath math="2x_1+x_2=5" /> dan <In
   }}
 />
 
-## Membuktikan Rumus Penyelesaian
+Kerana segi empat selari magenta dan ambar berkongsi tapak <InlineMath math="a^2" /> dan tinggi serenjang yang sama, mericihkan <InlineMath math="2a^1" /> selari dengan <InlineMath math="a^2" /> ke <InlineMath math="b" /> mengekalkan luasnya pada <InlineMath math="10" />. Membahagi dengan luas asas kelabu <InlineMath math="5" /> terus memulihkan faktor <InlineMath math="x_1 = 2" />.
+
+### Bukti Kembangan Laplace
 
 Bukti petua Cramer menggunakan **[kembangan Laplace](/ms/subjek/ai-ds/kaedah-linear-ai/kembangan-laplace)** dan identiti adjugat.
 
@@ -193,7 +220,7 @@ Untuk <InlineMath math="j = 1, \ldots, n" />:
 
 Kesamaan yang terakhir itu terhasil daripada kembangan Laplace di sepanjang lajur ke-<InlineMath math="j" />.
 
-## Menyelesaikan Sistem Tiga Pemboleh Ubah dengan Penentu
+## Contoh Tiga Pemboleh Ubah
 
 Selesaikan sistem berikut dengan menggantikan **satu lajur** <InlineMath math="A" /> pada satu masa:
 
@@ -228,7 +255,7 @@ Semak ketiga-tiga penentu pengangka dengan mengembangkan baris pertama masing-ma
 <BlockMath math="A\begin{pmatrix}30\\25\\35\end{pmatrix}=\begin{pmatrix}30+25-35\\30-25+35\\-30+25+35\end{pmatrix}=\begin{pmatrix}20\\40\\30\end{pmatrix}=b" />
 </MathContainer>
 
-Setiap persamaan dalam sistem ini ialah satu satah dalam ruang. Oleh sebab <InlineMath math="\det A=-4\neq0" />, ketiga-tiga satah itu bertemu pada tepat satu titik, dan petua Cramer meletakkan titik itu pada <InlineMath math="x_1=-120/(-4)=30" />, <InlineMath math="x_2=-100/(-4)=25" /> dan <InlineMath math="x_3=-140/(-4)=35" />.
+Setiap persamaan dalam sistem ini membentuk satu satah dalam ruang. Oleh sebab <InlineMath math="\det A=-4" /> bukan sifar, ketiga-tiga satah bertemu pada tepat satu titik, dan petua Cramer meletakkannya pada <InlineMath math="x_1=30" />, <InlineMath math="x_2=25" /> dan <InlineMath math="x_3=35" />.
 
 <MathVisual
   title={<>Tiga satah bertemu di <InlineMath math="(30,25,35)" /></>}
@@ -252,7 +279,9 @@ Setiap persamaan dalam sistem ini ialah satu satah dalam ruang. Oleh sebab <Inli
   }}
 />
 
-## Sifat Penyelesaian untuk Matriks Integer
+Ketiga-tiga satah berwarna bersilang kemas pada satu titik magenta <InlineMath math="(30,25,35)" /> tanpa selari atau bertindih sepanjang garis. Secara geometri, penentu bukan sifar memastikan ketiga-tiga satah menetapkan satu persilangan unik dalam ruang.
+
+## Penyelesaian Matriks Integer
 
 Jika <InlineMath math="A \in \mathbb{Z}^{n \times n}" /> boleh disongsangkan dan <InlineMath math="b \in \mathbb{Z}^n" />, maka unsur-unsur <InlineMath math="A^{-1}" /> dan penyelesaian <InlineMath math="x" /> bagi <InlineMath math="A \cdot x = b" /> **ialah nombor nisbah**. Sebelum diringkaskan, semuanya boleh ditulis dengan penyebut sepunya <InlineMath math="|\det A|" />. Oleh itu, setiap penyebut selepas diringkaskan membahagi <InlineMath math="|\det A|" />.
 

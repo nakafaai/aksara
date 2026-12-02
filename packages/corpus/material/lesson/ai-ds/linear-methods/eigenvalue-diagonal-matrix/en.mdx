@@ -7,11 +7,11 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Diagonal Matrices and Their Special Properties
+## Reading the Main Diagonal
 
-For diagonal and triangular matrices, every eigenvalue can be <Highlight>read directly from the main diagonal</Highlight>, with algebraic multiplicity. The matrix may have one of these forms:
+For diagonal and triangular matrices, every eigenvalue can be <Highlight>read directly from the main diagonal</Highlight>, together with its algebraic multiplicity.
 
-The three forms below represent a diagonal, upper triangular, and lower triangular matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" />.
+The three forms below represent a diagonal, upper triangular, and lower triangular matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" />:
 
 <MathContainer>
 <BlockMath math="A = \begin{pmatrix} a_{11} & 0 & \cdots & 0 \\ 0 & a_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & a_{nn} \end{pmatrix}" />
@@ -23,11 +23,17 @@ For all three forms, the eigenvalues are the main diagonal entries:
 
 <BlockMath math="\lambda_1 = a_{11}, \ldots, \lambda_n = a_{nn}" />
 
-Why is this true? Since <InlineMath math="\chi_A(t) = \det(A - t \cdot I) = (a_{11} - t) \cdots (a_{nn} - t)" /> with roots <InlineMath math="a_{11}, \ldots, a_{nn}" />.
+Why does this hold? The characteristic polynomial factors immediately into diagonal terms:
 
-No full determinant expansion or root-finding procedure is needed for a triangular matrix.
+<BlockMath math="\chi_A(t) = \det(A - t \cdot I) = (a_{11} - t) \cdots (a_{nn} - t)" />
 
-A diagonal matrix scales each coordinate axis by its own diagonal entry. For <InlineMath math="D=\operatorname{diag}(2,\tfrac12)" />, the vectors <InlineMath math="e_1" /> and <InlineMath math="e_2" /> are eigenvectors with eigenvalues <InlineMath math="2" /> and <InlineMath math="\tfrac12" />, while a mixed vector such as <InlineMath math="(1,1)" /> changes direction.
+Its roots are directly <InlineMath math="a_{11}, \ldots, a_{nn}" />, so a triangular matrix needs no full determinant expansion or root-finding procedure.
+
+A diagonal matrix scales each coordinate axis by its own diagonal entry. Consider the scaling matrix:
+
+<BlockMath math="D = \operatorname{diag}\!\left(2, \tfrac{1}{2}\right)" />
+
+Here <InlineMath math="e_1" /> and <InlineMath math="e_2" /> are eigenvectors with eigenvalues <InlineMath math="2" /> and <InlineMath math="\tfrac{1}{2}" />, while a mixed vector such as <InlineMath math="(1,1)" /> changes direction.
 
 <MathVisual
   title={<><InlineMath math="D=\operatorname{diag}(2,\tfrac12)" /> stretches the axes</>}
@@ -45,19 +51,21 @@ A diagonal matrix scales each coordinate axis by its own diagonal entry. For <In
   }}
 />
 
-## Upper and Lower Triangular Matrices
+Watch how the gray unit square stretches into the violet rectangle strictly along the axes, while the teal diagonal <InlineMath math="(1,1)" /> tilts downward onto the magenta arrow. Only directions aligned with the axes keep their span when diagonal entries differ.
 
-Triangular matrices have the same property as diagonal matrices. For both upper and lower triangular matrices, the eigenvalues are still the main diagonal entries.
+## Triangular Eigenvalue Rule
 
-This happens because when we calculate <InlineMath math="\det(A - tI)" />, the entries above or below the main diagonal don't affect the determinant calculation. The triangular structure allows the determinant to be computed as the **product of diagonal entries**.
+Triangular matrices share this exact shortcut with diagonal matrices. Whether a matrix is upper triangular or lower triangular, its eigenvalues remain the entries on its main diagonal.
 
-For example, off-diagonal entries can change while the **same eigenvalues** remain:
+When you compute <InlineMath math="\det(A - tI)" />, entries strictly above or below the diagonal never enter the determinant product. That triangular pattern turns the determinant straight into the **product of diagonal entries**.
+
+For example, off-diagonal entries can change freely while the **same eigenvalues** remain:
 
 <BlockMath math="T=\begin{pmatrix}2&4&1\\0&2&3\\0&0&-1\end{pmatrix},\qquad \chi_T(t)=(2-t)^2(-1-t)" />
 
-Thus <InlineMath math="2" /> occurs twice and <InlineMath math="-1" /> once. This gives the eigenvalues, but does not by itself prove diagonalizability.
+Here <InlineMath math="2" /> has algebraic multiplicity two and <InlineMath math="-1" /> has multiplicity one. Reading those diagonal entries gives the eigenvalues, though it does not by itself prove diagonalizability.
 
-For <InlineMath math="T" /> above, the eigenvalues <InlineMath math="2" /> and <InlineMath math="-1" /> can be read straight from the diagonal. Rotate this three-dimensional scene: the vector <InlineMath math="e_1" /> is only stretched by two along its own axis, because the first column of <InlineMath math="T" /> is <InlineMath math="(2,0,0)^T" />. The vector <InlineMath math="v=(1,-1,1)^T" /> satisfies <InlineMath math="Tv=-v" />, so its image points exactly the other way. The entries <InlineMath math="4" />, <InlineMath math="1" />, and <InlineMath math="3" /> above the diagonal change the eigenvectors, but they never change the eigenvalues.
+For <InlineMath math="T" /> above, rotate this three-dimensional scene to compare the eigendirections. The vector <InlineMath math="e_1" /> doubles along its own axis because the first column of <InlineMath math="T" /> is <InlineMath math="(2,0,0)^T" />, while <InlineMath math="v=(1,-1,1)^T" /> satisfies <InlineMath math="Tv=-v" /> and flips straight opposite.
 
 <MathVisual
   title={<>Eigendirections of the triangular matrix <InlineMath math="T" /></>}
@@ -87,17 +95,19 @@ For <InlineMath math="T" /> above, the eigenvalues <InlineMath math="2" /> and <
   }}
 />
 
-## Computing Eigenvalues of Nontriangular Matrices
+Notice that the nonzero entries <InlineMath math="4" />, <InlineMath math="1" />, and <InlineMath math="3" /> above the diagonal tilt the eigenvector <InlineMath math="v" /> away from the coordinate axes, yet the scaling factors <InlineMath math="2" /> and <InlineMath math="-1" /> stay locked to the diagonal.
 
-The diagonal rule is special to triangular matrices. Once a matrix is no longer triangular, the eigenvalues stay hidden in the characteristic polynomial, so the work moves from reading diagonal entries to **solving for roots**.
+## Nontriangular Matrix Roots
+
+The diagonal rule belongs exclusively to triangular matrices. Once entries appear on both sides of the diagonal, the eigenvalues stay hidden inside the characteristic polynomial, so the work shifts from reading diagonal entries to **solving for roots**.
 
 ### Complex Eigenvalues
 
-Consider the matrix:
+Consider the rotation-scaling matrix:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
 
-Its characteristic polynomial is:
+Its characteristic polynomial expands as:
 
 <MathContainer>
 <BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -1 \\ 1 & 1-t \end{pmatrix}" />
@@ -106,24 +116,11 @@ Its characteristic polynomial is:
 
 <BlockMath math="t^2-2t+2=0\iff(t-1)^2=-1\iff t=1\pm i" />
 
-**The roots of this characteristic polynomial** are <InlineMath math="\lambda_1 = 1 + i" /> and <InlineMath math="\lambda_2 = 1 - i" />.
+**The roots of this characteristic polynomial** are <InlineMath math="\lambda_1 = 1 + i" /> and <InlineMath math="\lambda_2 = 1 - i" />. Writing them in polar form reveals the geometry:
 
-### Zero Eigenvalues
+<BlockMath math="1 \pm i = \sqrt{2}\,e^{\pm i\pi/4}" />
 
-Consider the matrix:
-
-<BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
-
-Its characteristic polynomial is:
-
-<MathContainer>
-<BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -i \\ i & 1-t \end{pmatrix}" />
-<BlockMath math="\begin{aligned}  &amp;= (1-t) \cdot (1-t) - i \cdot (-i) \\ &amp;= t^2 - 2t \end{aligned}" />
-</MathContainer>
-
-**The roots of this characteristic polynomial** are <InlineMath math="\lambda_1 = 2" /> and <InlineMath math="\lambda_2 = 0" />.
-
-The eigenvalues <InlineMath math="1\pm i=\sqrt2\,e^{\pm i\pi/4}" /> have modulus <InlineMath math="\sqrt2" /> and angle <InlineMath math="45^\circ" />. Apply <InlineMath math="A" /> to <InlineMath math="e_1" /> again and again, and every step rotates the vector by that angle and stretches it by that modulus.
+Their modulus is <InlineMath math="\sqrt{2}" /> and their angle is <InlineMath math="45^\circ" />. Apply <InlineMath math="A" /> to <InlineMath math="e_1" /> repeatedly, and every step rotates the vector by that angle while stretching its length by that modulus.
 
 <MathVisual
   title={<>Powers of <InlineMath math="A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}" /> turn and stretch</>}
@@ -148,7 +145,24 @@ The eigenvalues <InlineMath math="1\pm i=\sqrt2\,e^{\pm i\pi/4}" /> have modulus
   }}
 />
 
-## Characteristic Polynomial Factorization
+Follow the magenta spiral from <InlineMath math="e_1" /> to <InlineMath math="A^4e_1 = (-4,0)" />. Four <InlineMath math="45^\circ" /> turns flip the vector to the negative horizontal axis, confirming visually why a complex conjugate pair leaves no real line invariant.
+
+### Zero Eigenvalues
+
+For a complex Hermitian matrix, an eigenvalue can also drop to zero:
+
+<BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
+
+Its characteristic polynomial expands as:
+
+<MathContainer>
+<BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -i \\ i & 1-t \end{pmatrix}" />
+<BlockMath math="\begin{aligned}  &amp;= (1-t) \cdot (1-t) - i \cdot (-i) \\ &amp;= t^2 - 2t \end{aligned}" />
+</MathContainer>
+
+**The roots of this characteristic polynomial** are <InlineMath math="\lambda_1 = 2" /> and <InlineMath math="\lambda_2 = 0" />. Because zero appears as an eigenvalue, <InlineMath math="A" /> sends a whole nonzero direction straight to zero.
+
+## Spectrum Factorization
 
 When <InlineMath math="A \in \mathbb{C}^{n \times n}" /> has eigenvalues <InlineMath math="\lambda_1, \ldots, \lambda_n" /> **counted with algebraic multiplicity**, its characteristic polynomial factors as:
 
@@ -158,15 +172,15 @@ Let <InlineMath math="\sigma(A)" /> denote the finite set of distinct eigenvalue
 
 <BlockMath math="\sum_{\lambda \in \sigma(A)} \mu_A(\lambda) = n" />
 
-In a more compact form:
+Grouping repeated roots yields the compact form:
 
 <BlockMath math="\chi_A(t) = \prod_{\lambda \in \sigma(A)} (\lambda - t)^{\mu_A(\lambda)}" />
 
-This property holds naturally for complex eigenvalues of matrices with real entries. Eigenvalues can be real numbers or complex conjugate pairs.
+This factorization holds naturally for real matrices as well once you allow complex numbers, where nonreal eigenvalues always arrive in complex conjugate pairs.
 
-## Relationship Between Determinant and Trace
+## Determinant Trace Checks
 
-If the characteristic polynomial <InlineMath math="\chi_A(t)" /> splits into linear factors over <InlineMath math="\mathbb{K}" />, the matrix <InlineMath math="A" /> has <InlineMath math="n" /> eigenvalues <InlineMath math="\lambda_1, \ldots, \lambda_n" /> there, counted with multiplicity. Their sum and product satisfy:
+When the characteristic polynomial <InlineMath math="\chi_A(t)" /> splits into linear factors over <InlineMath math="\mathbb{K}" />, matrix <InlineMath math="A" /> has <InlineMath math="n" /> eigenvalues <InlineMath math="\lambda_1, \ldots, \lambda_n" /> counted with multiplicity. Their product and sum satisfy:
 
 <MathContainer>
 <BlockMath math="\det A = \prod_{i=1}^n \lambda_i" />
@@ -175,31 +189,31 @@ If the characteristic polynomial <InlineMath math="\chi_A(t)" /> splits into lin
 
 **The determinant is the product** of all eigenvalues, and **the trace is the sum** of all eigenvalues.
 
-Verify with our previous examples:
-
-For the following matrix with eigenvalues <InlineMath math="\lambda_1 = 1 + i" /> and <InlineMath math="\lambda_2 = 1 - i" />:
+Verify both identities on our earlier examples. First, take the matrix with eigenvalues <InlineMath math="\lambda_1 = 1 + i" /> and <InlineMath math="\lambda_2 = 1 - i" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
 
-We can check the eigenvalues using the determinant and trace:
+Comparing determinant and trace against those roots gives:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \det A &amp;= 1 \cdot 1 - 1 \cdot (-1) \\ &amp;= 2 \\ &amp;= \lambda_1 \cdot \lambda_2 \end{aligned}" />
 <BlockMath math="\text{tr } A = 1 + 1 = 2 = \lambda_1 + \lambda_2" />
 </MathContainer>
 
-For the following matrix with eigenvalues <InlineMath math="\lambda_1 = 2" /> and <InlineMath math="\lambda_2 = 0" />:
+Next, check the matrix with eigenvalues <InlineMath math="\lambda_1 = 2" /> and <InlineMath math="\lambda_2 = 0" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
 
-We can check the eigenvalues using the determinant and trace:
+Both invariants match once again:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \det A &amp;= 1 \cdot 1 - i \cdot (-i) \\ &amp;= 0 \\ &amp;= \lambda_1 \cdot \lambda_2 \end{aligned}" />
 <BlockMath math="\text{tr } A = 1 + 1 = 2 = \lambda_1 + \lambda_2" />
 </MathContainer>
 
-These identities are useful checks, but they do not determine every eigenvalue of a general matrix when <InlineMath math="n > 2" />. One immediate consequence is:
+> Any valid list of eigenvalues sums to the trace and multiplies to the determinant. A mismatch exposes a root-finding mistake immediately.
+
+These identities act as fast sanity checks, though they do not determine every eigenvalue of a general matrix when <InlineMath math="n > 2" />. One immediate consequence links invertibility directly to the spectrum:
 
 <BlockMath math="\det A = 0 \quad \Longleftrightarrow \quad 0 \in \sigma(A)" />
 

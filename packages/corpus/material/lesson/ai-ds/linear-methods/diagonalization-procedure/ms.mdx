@@ -1,19 +1,23 @@
 export const metadata = {
 title: "Prosedur Asas Pempenjuruan",
-description: "Pepenjurukan matriks dalam tiga langkah: kira nilai eigennya, cari ruang eigennya, dan semak sama ada vektor eigennya cukup.",
+description: "Pepenjurukan matriks dalam tiga langkah dengan mengira nilai eigen, mencari ruang eigen, dan menyemak sama ada vektor eigennya cukup.",
 authors: [{ name: "Nabil Akbarazzima Fatih" }],
 datePublished: "2025-07-16",
 dateModified: "2026-09-19",
 subject: "Kaedah Linear AI",
 };
 
-## Bertukar kepada Asas Vektor Eigen
+## Menukar Asas Koordinat
 
 Pempenjuruan tidak mengubah <Highlight>transformasi linear itu sendiri</Highlight>. Yang berubah ialah asas koordinat, supaya transformasi itu bertindak secara berasingan di sepanjang arah setiap vektor eigen. Dalam perwakilan pepenjuru, pendaraban matriks menjadi sekadar penskalaan setiap koordinat vektor eigen.
 
-Untuk mempepenjurukan matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" />, kira nilai eigen dan ruang eigennya. Jika terdapat <InlineMath math="n" /> vektor eigen yang tak bersandar linear, letakkan vektor-vektor itu dalam matriks perubahan asas.
+Untuk mempepenjurukan matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" />, kira nilai eigen dan ruang eigennya. Jika kamu menemui <InlineMath math="n" /> vektor eigen yang tak bersandar linear, susun vektor-vektor itu sebagai lajur dalam matriks perubahan asas.
 
-Dalam asas vektor eigen, matriks yang boleh dipepenjurukan hanya menskalakan koordinat. Untuk matriks dalam contoh di bawah, tulis <InlineMath math="w=(2,3,3)" /> sebagai <InlineMath math="v_1+v_3" /> dengan <InlineMath math="v_1=(1,0,1)" /> dalam satah <InlineMath math="E_A(1)" /> dan <InlineMath math="v_3=(1,3,2)" /> dalam <InlineMath math="E_A(-1)" />. Maka <InlineMath math="Aw=v_1-v_3=(0,-3,-1)" />: bahagian dalam satah kekal, dan bahagian <InlineMath math="v_3" /> bertukar arah.
+Dalam asas vektor eigen, matriks yang boleh dipepenjurukan hanya menskalakan koordinat. Untuk matriks dalam contoh di bawah, tulis <InlineMath math="w=(2,3,3)" /> sebagai <InlineMath math="v_1+v_3" /> dengan <InlineMath math="v_1=(1,0,1)" /> dalam satah <InlineMath math="E_A(1)" /> dan <InlineMath math="v_3=(1,3,2)" /> dalam <InlineMath math="E_A(-1)" />. Apabila kamu mengenakan <InlineMath math="A" />, hasilnya ialah:
+
+<BlockMath math="Aw = v_1 - v_3 = (0, -3, -1)" />
+
+Bahagian dalam satah kekal tidak berubah, manakala bahagian <InlineMath math="v_3" /> menterbalikkan arahnya.
 
 <MathVisual
   title={<><InlineMath math="Aw=v_1-v_3" /> dalam asas vektor eigen</>}
@@ -40,9 +44,11 @@ Dalam asas vektor eigen, matriks yang boleh dipepenjurukan hanya menskalakan koo
   }}
 />
 
+Bandingkan segmen kelabu <InlineMath math="w" /> dengan imej magenta <InlineMath math="Aw" /> merentasi satah hijau kebiruan. Memecahkan <InlineMath math="w" /> mengikut arah vektor eigen menukarkan seluruh pemetaan linear kepada dua pendarab skalar mudah, iaitu <InlineMath math="1" /> dan <InlineMath math="-1" />.
+
 ## Langkah Pempenjuruan
 
-Prosedur pempenjuruan terdiri daripada tiga langkah utama yang mesti dibuat mengikut urutan:
+Prosedur pempenjuruan terdiri daripada tiga langkah utama yang dibuat mengikut urutan:
 
 1. **Kira polinomial ciri** untuk mencari semua nilai eigen <InlineMath math="\lambda_1, \ldots, \lambda_k \in \mathbb{K}" /> bersama kegandaan algebranya <InlineMath math="\mu_A(\lambda_1), \ldots, \mu_A(\lambda_k)" />.
 
@@ -53,7 +59,7 @@ Prosedur pempenjuruan terdiri daripada tiga langkah utama yang mesti dibuat meng
    <BlockMath math="\sum_{i=1}^k \mu_A(\lambda_i) = n" />
    </MathContainer>
 
-   Jika polinomial itu tidak terfaktor sepenuhnya, matriks itu tidak boleh dipepenjurukan atas medan tersebut.
+   Jika polinomial itu tidak terfaktor sepenuhnya, matriks ini tidak boleh dipepenjurukan atas medan itu.
 
 2. **Kira ruang eigen** bagi setiap nilai eigen dengan menyelesaikan sistem linear homogen:
 
@@ -61,13 +67,21 @@ Prosedur pempenjuruan terdiri daripada tiga langkah utama yang mesti dibuat meng
 
    Di sini kita mencari setiap vektor yang dipetakan oleh matriks <InlineMath math="A" /> kepada gandaan skalar dirinya sendiri. Faktornya ialah nilai eigen <InlineMath math="\lambda_i" />. Faktor negatif menterbalikkan arah vektor itu, tetapi vektor itu kekal pada garis yang sama.
 
-3. **Semak syarat pempenjuruan** dengan memastikan kegandaan algebra sama dengan kegandaan geometri bagi semua nilai eigen. Secara matematik, untuk semua <InlineMath math="i = 1, \ldots, k" /> kita mesti ada <InlineMath math="\mu_A(\lambda_i) = \dim E_A(\lambda_i)" />.
+3. **Semak syarat pempenjuruan** dengan memastikan kegandaan algebra sama dengan kegandaan geometri bagi semua nilai eigen <InlineMath math="i = 1, \ldots, k" />:
 
-   Syarat ini memastikan kita ada <Highlight>vektor eigen tak bersandar yang cukup untuk membentuk asas yang lengkap</Highlight>. Jika syarat ini dipenuhi, vektor asas daripada semua ruang eigen membentuk lajur matriks transformasi <InlineMath math="S" />, dan kita dapat:
+   <BlockMath math="\mu_A(\lambda_i) = \dim E_A(\lambda_i)" />
+
+   Syarat ini memastikan kamu ada <Highlight>vektor eigen tak bersandar yang cukup untuk membentuk asas yang lengkap</Highlight>. Jika syarat ini dipenuhi, susun vektor asas daripada semua ruang eigen sebagai lajur matriks <InlineMath math="S" /> supaya kita dapat:
 
    <BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
 
-Langkah pertama memfaktorkan polinomial ciri. Untuk contoh di bawah, <InlineMath math="\chi_A(t)=(1-t)^2(-1-t)" /> memotong paksi di <InlineMath math="t=-1" /> dan hanya menyentuh paksi di <InlineMath math="t=1" />, jadi <InlineMath math="\mu_A(-1)=1" /> dan <InlineMath math="\mu_A(1)=2" />. Oleh itu, prosedur ini memerlukan dua vektor eigen tak bersandar untuk <InlineMath math="1" /> dan satu untuk <InlineMath math="-1" />.
+> Matriks segi empat sama boleh dipepenjurukan atas sesuatu medan hanya apabila setiap punca berulang membekalkan vektor eigen tak bersandar sebanyak kuasa faktornya.
+
+Langkah pertama memfaktorkan polinomial ciri. Untuk matriks contoh di bawah, bentuk terfaktornya ialah:
+
+<BlockMath math="\chi_A(t) = (1 - t)^2(-1 - t)" />
+
+Grafnya memotong paksi mendatar pada <InlineMath math="t=-1" /> dan hanya menyentuh paksi pada <InlineMath math="t=1" />, jadi <InlineMath math="\mu_A(-1)=1" /> dan <InlineMath math="\mu_A(1)=2" />.
 
 <MathVisual
   title={<><InlineMath math="\chi_A(t)=(1-t)^2(-1-t)" /> untuk matriks contoh</>}
@@ -92,15 +106,17 @@ Langkah pertama memfaktorkan polinomial ciri. Untuk contoh di bawah, <InlineMath
   }}
 />
 
-## Contoh Penggunaan Prosedur
+Perhatikan sentuhan tangen pada punca oren <InlineMath math="1" /> berbanding potongan jelas pada punca magenta <InlineMath math="-1" />. Punca berganda ini menetapkan sasaran yang tepat: langkah seterusnya mesti menghasilkan dua vektor eigen tak bersandar untuk <InlineMath math="1" /> dan satu untuk <InlineMath math="-1" />.
 
-Pertimbangkan matriks:
+## Contoh Pempenjuruan Matriks
+
+Sekarang gunakan **kaedah pempenjuruan tiga langkah** pada satu matriks tiga kali tiga yang konkrit. Kamu mulakan dengan memfaktorkan polinomial ciri, kemudian menyelesaikan setiap sistem homogen bagi ruang eigennya, dan akhirnya membandingkan dimensi sebelum menyusun matriks perubahan asas:
 
 <BlockMath math="A = \begin{pmatrix} 0 & -1 & 1 \\ -3 & -2 & 3 \\ -2 & -2 & 3 \end{pmatrix}" />
 
-Gunakan prosedur pempenjuruan pada contoh ini:
+### Punca dan Ruang Eigen
 
-1. Kita kira polinomial ciri dan faktorkannya:
+1. Kira polinomial ciri melalui pengembangan penentunya:
 
    <BlockMath math="\begin{aligned} \chi_A(t) &amp;= \det(A - t \cdot I) \\ &amp;= -t^3 + t^2 + t - 1 \end{aligned}" />
 
@@ -108,9 +124,9 @@ Gunakan prosedur pempenjuruan pada contoh ini:
 
    <BlockMath math="\chi_A(t) = (1 - t)^2 \cdot (-1 - t)" />
 
-   Faktor-faktor itu memberi nilai eigen <InlineMath math="\lambda_1 = 1" /> dengan kegandaan algebra <InlineMath math="\mu_A(1) = 2" /> dan <InlineMath math="\lambda_2 = -1" /> dengan kegandaan algebra <InlineMath math="\mu_A(-1) = 1" />. Jumlah kegandaannya ialah <InlineMath math="2 + 1 = 3" />, sama dengan dimensi matriks.
+   Faktor-faktor ini memberi nilai eigen <InlineMath math="\lambda_1 = 1" /> dengan kegandaan algebra <InlineMath math="\mu_A(1) = 2" /> dan <InlineMath math="\lambda_2 = -1" /> dengan kegandaan algebra <InlineMath math="\mu_A(-1) = 1" />. Jumlah kegandaannya ialah <InlineMath math="2 + 1 = 3" />, sama dengan dimensi matriks.
 
-2. Kita tentukan ruang eigen bagi setiap nilai eigen:
+2. Tentukan ruang eigen bagi setiap nilai eigen melalui sistem homogennya:
 
    <MathContainer>
    <BlockMath math="\begin{aligned} E_A(1) &amp;= \ker(A - I) \\ &amp;= \operatorname{span}\left\{\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\right\} \end{aligned}" />
@@ -121,28 +137,33 @@ Gunakan prosedur pempenjuruan pada contoh ini:
 
    <BlockMath math="\begin{aligned}x-y+z&=0\Rightarrow y=x+z\\-3x-y+3z&=0\Rightarrow -4x+2z=0\\z&=2x,\qquad y=3x\end{aligned}" />
 
-   Di sini, ruang nol (kernel) mengandungi setiap vektor yang dipetakan oleh matriks kepada vektor sifar, manakala rentang bagi sekumpulan vektor mengandungi semua gabungan linear vektor-vektor itu.
+   Ruang nol (kernel) mengandungi setiap vektor yang dipetakan oleh matriks kepada vektor sifar, manakala rentang mengumpul semua gabungan linear bagi vektor asas yang dipilih.
 
-3. Kita semak sama ada syarat pempenjuruan dipenuhi. Untuk nilai eigen <InlineMath math="\lambda_1 = 1" />, kegandaan algebranya ialah <InlineMath math="2" /> dan ruang eigennya berdimensi <InlineMath math="2" /> (dua vektor asas yang tak bersandar). Untuk nilai eigen <InlineMath math="\lambda_2 = -1" />, kegandaan algebranya ialah <InlineMath math="1" /> dan ruang eigennya berdimensi <InlineMath math="1" />.
+### Semakan Kegandaan
 
-   Oleh sebab <InlineMath math="\mu_A(1) = 2 = \dim E_A(1)" /> dan <InlineMath math="\mu_A(-1) = 1 = \dim E_A(-1)" />, syarat pempenjuruan dipenuhi.
+Bandingkan setiap kegandaan algebra dengan **dimensi ruang eigennya**. Nilai eigen <InlineMath math="\lambda_1 = 1" /> mempunyai kegandaan algebra <InlineMath math="2" /> dan dua vektor asas yang tak bersandar, manakala <InlineMath math="\lambda_2 = -1" /> mempunyai kegandaan algebra <InlineMath math="1" /> dan satu vektor asas:
 
-Sekarang kita boleh bentuk matriks transformasi <InlineMath math="S" /> dengan menyusun semua vektor eigen sebagai lajur, dan matriks pepenjuru <InlineMath math="\Lambda" /> dengan nilai eigen pada pepenjuru utama:
+<MathContainer>
+<BlockMath math="\mu_A(1) = 2 = \dim E_A(1)" />
+<BlockMath math="\mu_A(-1) = 1 = \dim E_A(-1)" />
+</MathContainer>
+
+Kedua-dua dimensi sepadan, jadi <InlineMath math="A" /> boleh dipepenjurukan. Susun ketiga-tiga vektor eigen sebagai lajur <InlineMath math="S" /> dan tuliskan nilai eigen padanannya di sepanjang pepenjuru utama <InlineMath math="\Lambda" />:
 
 <MathContainer>
 <BlockMath math="S = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 3 \\ 1 & 1 & 2 \end{pmatrix}" />
 <BlockMath math="\Lambda = \begin{pmatrix} 1 & & \\ & 1 & \\ & & -1 \end{pmatrix}" />
 </MathContainer>
 
-Lajur-lajur <InlineMath math="S" /> dan unsur pepenjuru <InlineMath math="\Lambda" /> yang sepadan mesti kekal dalam **urutan yang sama**. Di sini, pembinaan ini sah kerana:
+## Pengesahan dan Geometri
+
+Lajur <InlineMath math="S" /> dan unsur pepenjuru <InlineMath math="\Lambda" /> yang sepadan mesti kekal dalam **urutan yang sama**. Kamu boleh mengesahkan pembinaan ini secara terus:
 
 <BlockMath math="\det S = -2 \neq 0, \qquad S^{-1}AS = \Lambda" />
 
-Matriks <InlineMath math="A" /> berjaya dipepenjurukan kepada <InlineMath math="\Lambda" /> melalui transformasi <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />.
+Oleh sebab <InlineMath math="S" /> boleh disongsangkan, ketiga-tiga vektor eigen membentuk asas bagi <InlineMath math="\mathbb{R}^3" />, dan perwakilan matriks <InlineMath math="A" /> dalam asas baharu ini ialah matriks pepenjuru <InlineMath math="\Lambda" />.
 
-Jadi, prosedur ini membuktikan kedua-dua perkara yang diperlukan: vektor eigen membentuk asas, dan perwakilan matriks dalam asas itu ialah pepenjuru.
-
-Putarkan model untuk memisahkan **dua ruang eigen** itu. Setiap titik pada satah hijau kebiruan <InlineMath math="z=x+y" /> kekal di tempatnya kerana nilai eigennya ialah <InlineMath math="1" />. Vektor oren <InlineMath math="v_3" /> terletak di luar satah itu dan dipetakan kepada vektor magenta <InlineMath math="Av_3=-v_3" />. Bersama-sama, arah-arah ini merentang seluruh ruang.
+Putarkan model untuk memisahkan **dua ruang eigen** itu. Setiap titik pada satah hijau kebiruan <InlineMath math="z=x+y" /> kekal di tempatnya kerana nilai eigennya ialah <InlineMath math="1" />, manakala vektor oren <InlineMath math="v_3" /> terletak di luar satah itu dan dipetakan kepada vektor magenta <InlineMath math="Av_3=-v_3" />.
 
 <MathVisual
   title={<>Ruang eigen <InlineMath math="A" /> dalam ruang tiga dimensi</>}
@@ -166,3 +187,5 @@ Putarkan model untuk memisahkan **dua ruang eigen** itu. Setiap titik pada satah
     "av3": <InlineMath math="Av_3=-v_3" />,
   }}
 />
+
+Bersama-sama, satah hijau kebiruan yang tetap dan garis oren yang terbalik arah merentang seluruh <InlineMath math="\mathbb{R}^3" /> tanpa satu pun arah yang hilang. Secara geometri, <InlineMath math="A" /> bertindak sebagai pantulan serong merentasi <InlineMath math="E_A(1)" /> mengikut arah <InlineMath math="v_3" />, dan itulah sebabnya pempenjuruan mempermudah tindakannya dengan ketara.

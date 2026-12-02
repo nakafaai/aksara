@@ -1,13 +1,13 @@
 export const metadata = {
     title: "Definisi Determinan",
-   description: "Jelaskan hubungan determinan dengan faktor volume berorientasi, turunkan sifat yang menentukan determinan, lalu gunakan determinan nol untuk memeriksa peringkat dan apakah matriks dapat dibalik.",
+    description: "Hubungkan determinan dengan faktor volume berorientasi, turunkan sifat utamanya, dan gunakan nilai nolnya untuk menguji peringkat serta invers matriks.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2025-07-10",
     dateModified: "2026-09-19",
     subject: "Metode Linear AI",
 };
 
-## Makna Geometris Determinan
+## Volume dan Orientasi
 
 Determinan matriks persegi mengukur <Highlight>faktor perubahan volume berorientasi</Highlight> dari transformasi linearnya. Nilai mutlaknya memberi faktor volume, sedangkan tandanya menunjukkan apakah orientasi dipertahankan atau dibalik.
 
@@ -47,11 +47,11 @@ Kubus satuan berwarna hijau kebiruan berubah menjadi bangun jingga melalui matri
 Panjang alas berubah menjadi <InlineMath math="2" />, sedangkan kedua tinggi tetap <InlineMath math="1" />. Jadi, volumenya berubah dari <InlineMath math="1" /> menjadi <InlineMath math="2" />. Panjang sisi miring bukan tinggi tegak lurus.
 
 
-## Tiga Sifat Penentu Determinan
+## Tiga Aksioma Determinan
 
 Hanya ada satu fungsi determinan yang memenuhi **tiga sifat berikut**. Setiap sifat menetapkan satu perilaku fungsi itu: reaksinya terhadap operasi baris, hasilnya ketika dua baris sama, dan nilai yang harus dikembalikan matriks identitas. Ketiganya bersama-sama menentukan determinan secara lengkap.
 
-### Sifat Linear pada Setiap Baris
+### Multilinearitas
 
 Determinan bersifat **linear pada setiap baris ketika baris lain tetap**. Sifat ini disebut multilinearitas.
 
@@ -74,7 +74,7 @@ Determinan bersifat **berselang-seling**: jika dua baris sama, nilainya nol.
 
 Secara ekuivalen, pertukaran dua baris membalik tanda determinan. Dua baris yang sama tidak berubah ketika ditukar, tetapi determinannya juga harus berganti tanda, sehingga satu-satunya nilai yang mungkin adalah nol.
 
-### Sifat Normalisasi
+### Normalisasi Identitas
 
 Determinan **dinormalisasi** sehingga determinan matriks identitas selalu bernilai <InlineMath math="1" />:
 
@@ -82,7 +82,7 @@ Determinan **dinormalisasi** sehingga determinan matriks identitas selalu bernil
 
 Di sini <InlineMath math="I" /> adalah matriks identitas dengan ukuran yang sesuai. Multilinearitas, sifat berselang-seling, dan normalisasi ini <Highlight>menentukan determinan secara tunggal</Highlight>.
 
-## Operasi Matriks dan Determinan
+## Pengaruh Operasi Baris
 
 Jika **seluruh matriks** dikalikan dengan skalar <InlineMath math="\lambda" />, determinannya menjadi <InlineMath math="\lambda^n" /> kali determinan semula.
 
@@ -101,7 +101,11 @@ Penambahan kelipatan satu baris ke baris lain yang berbeda tidak mengubah determ
 <BlockMath math="= \det \begin{pmatrix} \vdots \\ a_j \\ \vdots \\ a_i \\ \vdots \end{pmatrix}" />
 </MathContainer>
 
-Di dua dimensi, <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. Ambil <InlineMath math="A=I" />: mengalikan kedua baris dengan <InlineMath math="\lambda" /> mengubah persegi satuan menjadi persegi bersisi <InlineMath math="\lambda" />, yang luasnya <InlineMath math="\lambda^2" />, satu faktor <InlineMath math="\lambda" /> untuk setiap baris.
+Di dua dimensi, mengalikan seluruh matriks menguadratkan faktor skalanya:
+
+<BlockMath math="\det(\lambda A) = \lambda^2 \det A" />
+
+Ambil <InlineMath math="A=I" />: mengalikan kedua baris dengan <InlineMath math="\lambda" /> mengubah persegi satuan menjadi persegi bersisi <InlineMath math="\lambda" />, yang luasnya <InlineMath math="\lambda^2" />, satu faktor <InlineMath math="\lambda" /> untuk setiap baris.
 
 <MathVisual
   title={<><InlineMath math="\det(\lambda I)=\lambda^2" /> di bidang</>}
@@ -127,7 +131,9 @@ Di dua dimensi, <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. Ambil <In
   }}
 />
 
-## Syarat Matriks Dapat Dibalik
+Geser <InlineMath math="\lambda" /> hingga <InlineMath math="2" /> dan lihat luas persegi ungu membesar empat kali lipat dibanding persegi satuan abu-abu, sementara menggeser ke <InlineMath math="0{,}5" /> menyusutkan luasnya menjadi <InlineMath math="0{,}25" />. Karena setiap baris menyumbang satu faktor <InlineMath math="\lambda" />, luas pada bidang berubah secara kuadratik.
+
+## Determinan Nol dan Peringkat
 
 Determinan menentukan apakah matriks persegi <InlineMath math="A" /> dapat dibalik. Kondisi berikut ekuivalen:
 
@@ -141,9 +147,13 @@ Determinan menentukan apakah matriks persegi <InlineMath math="A" /> dapat dibal
 
 > Jika determinan nol, transformasi memetakan ruang ke himpunan berdimensi lebih rendah, sehingga transformasi tidak dapat dibalik.
 
-Jika baris-barisnya bergantung linear, satu baris merupakan kombinasi linear baris lain. Multilinearitas menguraikan determinan menjadi suku-suku dengan baris berulang, dan setiap suku tersebut nol karena sifat berselang-seling.
+Jika baris-barisnya bergantung linear, satu baris adalah kombinasi linear baris lain. Multilinearitas menguraikan determinan menjadi suku-suku dengan baris berulang, dan setiap suku itu nol karena sifat berselang-seling.
 
-Untuk <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" />, kolom <InlineMath math="(1,2)" /> dan <InlineMath math="(k,4)" /> membentuk jajar genjang dengan luas <InlineMath math="|4-2k|" />. Pada <InlineMath math="k=2" /> kedua kolom searah, luasnya <InlineMath math="0" />, dan <InlineMath math="A" /> tidak punya invers.
+Uji runtuhnya luas ini pada matriks <InlineMath math="2 \times 2" /> berparameter:
+
+<BlockMath math="A = \begin{pmatrix} 1 & k \\ 2 & 4 \end{pmatrix}" />
+
+Kolom <InlineMath math="(1,2)" /> dan <InlineMath math="(k,4)" /> membentuk jajar genjang dengan luas <InlineMath math="|4-2k|" />. Pada <InlineMath math="k=2" />, kedua kolom sejajar, luasnya menjadi <InlineMath math="0" />, dan <InlineMath math="A" /> tidak punya invers.
 
 <MathVisual
   title={<>Kolom <InlineMath math="\begin{pmatrix}1&k\\2&4\end{pmatrix}" /> berimpit pada <InlineMath math="k=2" /></>}
@@ -170,7 +180,9 @@ Untuk <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" />, kolom <Inlin
   }}
 />
 
-## Sifat Perkalian dan Matriks Serupa
+Geser <InlineMath math="k" /> melewati <InlineMath math="2" />: jajar genjang ungu memipih sempurna menjadi satu ruas garis tepat ketika determinannya menyentuh <InlineMath math="0" />. Begitu melewati <InlineMath math="k=2" />, jajar genjang membuka lagi dengan orientasi terbalik sehingga determinannya bernilai negatif.
+
+## Hasil Kali dan Keserupaan
 
 Determinan hasil kali dua matriks sama dengan hasil kali determinan masing-masing matriks:
 
@@ -198,7 +210,7 @@ Jika eliminasi Gauss hanya memakai penambahan baris dan <InlineMath math="p" /> 
 
 Jika suatu baris juga diskalakan, faktor skalanya harus dicatat terpisah. Dengan jenis operasi yang dinyatakan secara jelas, proses membentuk matriks segitiga memberikan algoritma determinan yang praktis.
 
-## Kesalahan Umum tentang Determinan
+## Determinan Tidak Aditif
 
 Determinan **tidak aditif secara umum**. Identitas penjumlahan determinan gagal pada contoh berikut.
 

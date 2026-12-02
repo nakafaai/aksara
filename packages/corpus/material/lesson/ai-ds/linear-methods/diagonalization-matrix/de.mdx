@@ -7,27 +7,40 @@ export const metadata = {
    subject: "Lineare Methoden der KI",
 };
 
-## Eine Basis aus Eigenvektoren wählen
+## Entkoppelte Koordinaten
 
 Die Diagonalisierung schreibt eine lineare Transformation in einer <Highlight>Basis aus Eigenvektoren</Highlight>. In dieser Basis wird jede Koordinate mit ihrem Eigenwert multipliziert, ohne sich mit den anderen Koordinaten zu vermischen.
 
-Das Hauptziel besteht darin, eine Basis zu finden, in der die lineare Transformation <InlineMath math="y = A \cdot x" /> durch die Diagonalmatrix <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" /> dargestellt wird. Lässt sich die Eigenbasis orthonormal wählen, dann gilt <InlineMath math="S^{-1} = S^T" /> im reellen und <InlineMath math="S^{-1} = S^H" /> im komplexen Fall.
-
-## Definition der Diagonalisierung
-
-Eine Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> heißt **diagonalisierbar**, wenn sie einer Diagonalmatrix <InlineMath math="\Lambda \in \mathbb{K}^{n \times n}" /> ähnlich ist, das heißt, wenn es eine invertierbare Matrix <InlineMath math="S \in \mathbb{K}^{n \times n}" /> gibt, so dass:
+Das Hauptziel ist eine Basis, in der die lineare Abbildung <InlineMath math="y = Ax" /> diagonal wirkt:
 
 <BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
 
-Äquivalent dazu gilt <InlineMath math="A = S\Lambda S^{-1}" />. Wiederholte Anwendungen haben dann die Form:
+Lässt sich die Eigenbasis orthonormal wählen, vereinfacht sich die Inverse zu <InlineMath math="S^{-1} = S^T" /> im reellen und <InlineMath math="S^{-1} = S^H" /> im komplexen Fall.
 
-Für jede nichtnegative ganze Zahl <InlineMath math="m" />:
+## Ähnlichkeit zur Diagonalen
+
+Eine diagonalisierbare Matrix wirkt wie reine **Koordinatenskalierung**, sobald du in ihre Eigenbasis wechselst. Der Vergleich zwischen der Ähnlichkeitsdefinition und den spaltenweisen Eigenwertgleichungen zeigt, warum die Invertierbarkeit der Basiswechselmatrix <InlineMath math="S" /> entscheidend ist.
+
+### Definition Ähnlichkeit
+
+Eine Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> heißt **diagonalisierbar**, wenn sie einer Diagonalmatrix <InlineMath math="\Lambda \in \mathbb{K}^{n \times n}" /> ähnlich ist, es also eine invertierbare Matrix <InlineMath math="S \in \mathbb{K}^{n \times n}" /> gibt mit:
+
+<BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
+
+Äquivalent dazu gilt <InlineMath math="A = S\Lambda S^{-1}" />. Für jede nichtnegative ganze Zahl <InlineMath math="m" /> heben sich beim Potenzieren alle inneren Paare <InlineMath math="S^{-1}S" /> auf:
 
 <BlockMath math="A^m = S\Lambda^m S^{-1}" />
 
 Da <InlineMath math="\Lambda^m" /> entsteht, indem jeder Diagonaleintrag mit <InlineMath math="m" /> potenziert wird, führt die Diagonalisierung ein Matrixpotenzproblem auf Skalarrechnung zurück.
 
-Für <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> werden die Eigenvektoren <InlineMath math="v_1=(1,1)" /> und <InlineMath math="v_2=(-1,1)" /> zu den Spalten von <InlineMath math="S=\begin{pmatrix}1&-1\\1&1\end{pmatrix}" />, und die Eigenwerte füllen <InlineMath math="D=\operatorname{diag}(3,1)" />. In der Basis <InlineMath math="v_1,v_2" /> streckt die Matrix nur die Richtung <InlineMath math="v_1" /> um das Dreifache, genau das sagt <InlineMath math="A=SDS^{-1}" />.
+Schau dir eine symmetrische <InlineMath math="2 \times 2" />-Matrix mit den Eigenvektoren <InlineMath math="v_1=(1,1)" /> und <InlineMath math="v_2=(-1,1)" /> an:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad S = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
+<BlockMath math="D = \operatorname{diag}(3, 1), \qquad A = SDS^{-1}" />
+</MathContainer>
+
+In der Basis <InlineMath math="v_1, v_2" /> streckt die Matrix die Richtung <InlineMath math="v_1" /> um den Faktor drei, während <InlineMath math="v_2" /> unverändert bleibt.
 
 <MathVisual
   title={<><InlineMath math="A=SDS^{-1}" /> streckt die Zelle der Eigenbasis</>}
@@ -56,23 +69,25 @@ Für <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> werden die Eig
   }}
 />
 
-## Bedingungen für die Diagonalisierung
+Die graue Zelle der Eigenbasis geht in das violette Parallelogramm über, indem sie entlang der türkisen Richtung <InlineMath math="v_1" /> dreifach gestreckt wird, während die orange Kante <InlineMath math="v_2" /> unverändert bleibt. Zwischen beiden Basisrichtungen gibt es weder Drehung noch Mischung.
 
-Eine Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> ist genau dann diagonalisierbar, wenn sich eine Basis von <InlineMath math="\mathbb{K}^n" /> aus Eigenvektoren <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> von <InlineMath math="A" /> mit zugehörigen Eigenwerten <InlineMath math="\lambda_1, \ldots, \lambda_n \in \mathbb{K}" /> finden lässt.
+### Eigenbasis Kriterium
 
-Die Diagonalmatrix <InlineMath math="\Lambda" /> ist:
+Eine Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> ist genau dann diagonalisierbar, wenn du eine Basis von <InlineMath math="\mathbb{K}^n" /> aus Eigenvektoren <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> von <InlineMath math="A" /> mit zugehörigen Eigenwerten <InlineMath math="\lambda_1, \ldots, \lambda_n \in \mathbb{K}" /> findest.
 
-<BlockMath math="\begin{aligned} \Lambda &amp;= \begin{pmatrix} \lambda_1 &amp; &amp; \\ &amp; \ddots &amp; \\ &amp; &amp; \lambda_n \end{pmatrix} \\ &amp;= \text{diag}(\lambda_1, \ldots, \lambda_n) \end{aligned}" />
+Die Diagonalmatrix <InlineMath math="\Lambda" /> sammelt die Eigenwerte, und <InlineMath math="S" /> enthält die Eigenvektoren als Spalten:
 
-Die Matrix <InlineMath math="S" /> enthält die Eigenvektoren als Spalten:
-
+<MathContainer>
+<BlockMath math="\Lambda = \begin{pmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{pmatrix} = \text{diag}(\lambda_1, \ldots, \lambda_n)" />
 <BlockMath math="S = (v_1 \quad \ldots \quad v_n)" />
+<BlockMath math="\Lambda = S^{-1}AS \iff AS = S\Lambda \iff Av_i = \lambda_i v_i \quad (i = 1, \ldots, n)" />
+</MathContainer>
 
-Wenn <InlineMath math="A" /> diagonalisierbar ist, dann bilden die Spalten <InlineMath math="v_1, \ldots, v_n" /> von <InlineMath math="S" /> eine **Basis von Eigenvektoren**. Aus <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" /> erhalten wir <InlineMath math="A \cdot S = S \cdot \Lambda" /> und somit <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" /> für <InlineMath math="i = 1, \ldots, n" />.
+Ist <InlineMath math="A" /> diagonalisierbar, bilden die Spalten der invertierbaren Matrix <InlineMath math="S" /> eine **Basis von Eigenvektoren**, weil Multiplikation von links mit <InlineMath math="S" /> jede Spalte von <InlineMath math="AS" /> mit <InlineMath math="\lambda_i v_i" /> gleichsetzt.
 
-Wenn umgekehrt <InlineMath math="v_1, \ldots, v_n" /> eine Basis von Eigenvektoren ist, dann ist <InlineMath math="S" /> invertierbar und aus <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" /> für <InlineMath math="i = 1, \ldots, n" /> erhalten wir <InlineMath math="A \cdot S = S \cdot \Lambda" /> und damit <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />.
+Umgekehrt macht jede Eigenbasis die Spaltenmatrix <InlineMath math="S" /> invertierbar, sodass Linksmultiplikation von <InlineMath math="AS = S\Lambda" /> mit <InlineMath math="S^{-1}" /> direkt die Diagonalmatrix <InlineMath math="\Lambda" /> liefert.
 
-## Nichtdiagonalisierbare Matrix
+## Defekte Scherungsmatrix
 
 Betrachten wir die Matrix:
 
@@ -93,7 +108,11 @@ Die oben angegebene lineare Hülle enthält alle skalaren Vielfachen des dargest
 | Einheitsmatrix <InlineMath math="I_2" /> | <InlineMath math="2" /> | <InlineMath math="2" /> | Ja |
 | Matrix <InlineMath math="A" /> oben | <InlineMath math="2" /> | <InlineMath math="1" /> | Nein |
 
-Versuch, in dieser Szene eine zweite Richtung zu finden, die bleibt. Das graue Einheitsquadrat wird seitlich zum magentafarbenen Parallelogramm geschoben: Seine untere Kante entlang <InlineMath math="e_1" /> bleibt an Ort und Stelle, aber jeder andere Vektor kippt zur <InlineMath math="x" />-Achse, so wie <InlineMath math="e_2" />, das zu <InlineMath math="Ae_2=(2,1)^T" /> wird. Die einzige Eigenrichtung ist <InlineMath math="E_A(1)=\operatorname{span}\{e_1\}" />, und das reicht nicht für eine Basis der Ebene.
+Versuch, in der Ebene eine zweite feste Richtung zu finden. Das graue Einheitsquadrat kippt seitlich zum magentafarbenen Parallelogramm: Die untere Kante entlang <InlineMath math="e_1" /> bleibt fest, während <InlineMath math="e_2" /> auf <InlineMath math="Ae_2=(2,1)^T" /> ausweicht und nur ein eindimensionaler Eigenraum bleibt:
+
+<BlockMath math="E_A(1) = \operatorname{span}\{e_1\}" />
+
+Eine einzige Gerade spannt <InlineMath math="\mathbb{R}^2" /> nicht auf, also gibt es keine invertierbare Eigenbasismatrix.
 
 <MathVisual
   title={<>Die Scherung <InlineMath math="A=\begin{pmatrix}1&2\\0&1\end{pmatrix}" /> lässt nur eine Eigenrichtung übrig</>}
@@ -124,7 +143,9 @@ Versuch, in dieser Szene eine zweite Richtung zu finden, die bleibt. Das graue E
   }}
 />
 
-## Voraussetzungen für die Matrixdiagonalisierung
+Jeder senkrechte Strahl neigt sich nach rechts zur waagrechten Achse, sodass nur das violette <InlineMath math="e_1" /> auf seiner eigenen Geraden bleibt. Weil die Scherung zwei algebraische Kopien von Eigenwert <InlineMath math="1" /> in einer einzigen geometrischen Geraden zusammenzieht, lässt sie sich nicht diagonalisieren.
+
+## Zerfall und Vielfachheiten
 
 Wenn eine Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> diagonalisierbar ist, dann faktorisiert das charakteristische Polynom <InlineMath math="\chi_A(t)" /> von <InlineMath math="A" /> über <InlineMath math="\mathbb{K}" /> in lineare Faktoren:
 
@@ -146,7 +167,9 @@ Wiederholte Eigenwerte erfordern eine zusätzliche Prüfung. Jeder Eigenwert hat
 
 <BlockMath math="\dim E_A(\lambda_i) \leq \mu_A(\lambda_i)" />
 
-## Charakterisierungssatz
+> Die Diagonalisierung scheitert sofort, sobald auch nur ein mehrfacher Eigenwert weniger unabhängige Eigenvektoren liefert als seine algebraische Vielfachheit verlangt.
+
+## Kriterium für Eigenbasen
 
 Für eine Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> sind die folgenden Aussagen äquivalent:
 
@@ -172,7 +195,14 @@ Für jedes <InlineMath math="i = 1, \ldots, k" /> sei <InlineMath math="v_1^{(i)
 
 Diese Vektoren bilden eine Basis von <InlineMath math="\mathbb{K}^n" /> aus Eigenvektoren von <InlineMath math="A" />. Daher ist <InlineMath math="A" /> diagonalisierbar.
 
-Nimm <InlineMath math="A=\begin{pmatrix}2&0&-1\\0&2&-1\\0&0&1\end{pmatrix}" /> mit <InlineMath math="\chi_A(t)=(2-t)^2(1-t)" />. Der Eigenraum <InlineMath math="E_A(2)" /> ist die Ebene <InlineMath math="z=0" /> der Dimension <InlineMath math="2" />, gleich seiner algebraischen Vielfachheit, und <InlineMath math="E_A(1)" /> ist die Gerade durch <InlineMath math="(1,1,1)" />. Die Dimensionen <InlineMath math="2+1=3" /> füllen den ganzen Raum, also ist <InlineMath math="A" /> diagonalisierbar.
+Prüfe eine <InlineMath math="3 \times 3" />-Matrix, deren doppelter Eigenwert <InlineMath math="2" /> eine volle zweidimensionale Eigenebene aufspannt:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 0 & -1 \\ 0 & 2 & -1 \\ 0 & 0 & 1 \end{pmatrix}" />
+<BlockMath math="\chi_A(t) = (2-t)^2(1-t)" />
+</MathContainer>
+
+Hier ist <InlineMath math="E_A(2)" /> die waagrechte Ebene <InlineMath math="z=0" /> der Dimension <InlineMath math="2" />, genau gleich seiner algebraischen Vielfachheit, und <InlineMath math="E_A(1)" /> die Gerade durch <InlineMath math="(1,1,1)" />. Wegen <InlineMath math="2+1=3" /> füllen die Eigenräume ganz <InlineMath math="\mathbb{R}^3" />, also ist <InlineMath math="A" /> diagonalisierbar.
 
 <MathVisual
   title={<>Eigenräume, die <InlineMath math="\mathbb R^3" /> füllen</>}
@@ -199,3 +229,5 @@ Nimm <InlineMath math="A=\begin{pmatrix}2&0&-1\\0&2&-1\\0&0&1\end{pmatrix}" /> m
     "image": <InlineMath math="Aw" />,
   }}
 />
+
+Jeder Vektor <InlineMath math="w" /> zerlegt sich eindeutig in einen Anteil in der violetten Ebene <InlineMath math="E_A(2)" />, der verdoppelt wird, und einen Anteil auf der türkisen Geraden <InlineMath math="E_A(1)" />, der unverändert bleibt, und landet direkt auf dem orangen Bild <InlineMath math="Aw=(3,1,1)" />. Weil Ebene und Gerade zusammen alle drei Dimensionen aufspannen, ist <InlineMath math="A" /> vollständig diagonalisierbar.

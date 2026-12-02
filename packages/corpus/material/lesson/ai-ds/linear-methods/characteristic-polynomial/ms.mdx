@@ -7,41 +7,46 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Menerbitkan Polinomial daripada Persamaan Matriks
+## Daripada Nilai Eigen ke Punca
 
 Nilai eigen <InlineMath math="\lambda" /> bagi matriks segi empat sama <InlineMath math="A" /> mempunyai vektor eigen bukan sifar <InlineMath math="v" /> yang memenuhi
 
 <BlockMath math="Av=\lambda v" />
 
-Susun semula persamaan ini dan kamu dapat <InlineMath math="(A-\lambda I)v=0" />. Penyelesaian bukan sifar wujud tepat apabila <InlineMath math="A-\lambda I" /> singular, jadi <Highlight>penentunya mesti sifar</Highlight>. Polinomial ciri merekodkan syarat ini untuk setiap skalar yang mungkin, sekali gus.
+Susun semula persamaan ini kepada <InlineMath math="(A-\lambda I)v=0" />. Penyelesaian bukan sifar wujud tepat apabila <InlineMath math="A-\lambda I" /> singular, jadi <Highlight>penentunya mesti sifar</Highlight>, dan setiap nilai eigen <InlineMath math="\lambda\in\mathbb{K}" /> menyelesaikan **persamaan ciri**:
 
-Katakan <InlineMath math="A \in \mathbb{K}^{n \times n}" />. Kita boleh membina satu fungsi khas:
+<BlockMath math="\det(A - \lambda \cdot I) = 0" />
+
+Untuk merekodkan syarat ini bagi semua skalar <InlineMath math="t\in\mathbb{K}" /> sekali gus, takrifkan **polinomial ciri** berdarjah <InlineMath math="n" /> bagi <InlineMath math="A \in \mathbb{K}^{n \times n}" />:
 
 <MathContainer>
 <BlockMath math="\chi_A(t) = \det(A - t \cdot I)" />
 <BlockMath math="\begin{aligned} \chi_A(t) &amp;= a_n \cdot t^n + a_{n-1} \cdot t^{n-1} \\ &amp;\quad{}+ \cdots + a_1 t + a_0 \end{aligned}" />
 </MathContainer>
 
-Polinomial berdarjah <InlineMath math="n" /> dalam <InlineMath math="t" /> ini, dengan pekali <InlineMath math="a_0,\ldots,a_n\in\mathbb{K}" />, ialah **polinomial ciri** bagi <InlineMath math="A" />. Di sini, <InlineMath math="\chi_A(t)" /> menggunakan konvensyen <InlineMath math="\det(A-tI)" />. Konvensyen lain yang juga lazim, <InlineMath math="\det(tI-A)" />, berbeza dengan faktor <InlineMath math="(-1)^n" />, tetapi puncanya tetap sama.
+Nilai eigen bagi <InlineMath math="A" /> ialah punca kepada <InlineMath math="\chi_A(t)" />. Di sini kita memakai konvensyen <InlineMath math="\det(A-tI)" />. Konvensyen lain <InlineMath math="\det(tI-A)" /> hanya berbeza dengan faktor <InlineMath math="(-1)^n" /> dan mempunyai punca yang sama.
 
-## Surih Matriks dan Pekali Polinomial
+## Surih dan Pekali Polinomial
 
 Katakan <InlineMath math="A \in \mathbb{K}^{n \times n}" /> ialah matriks segi empat sama. **Surih** bagi <InlineMath math="A" /> ialah hasil tambah unsur pepenjurunya:
 
 <BlockMath math="\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}" />
 
-Surih matriks berkait rapat dengan pekali polinomial ciri.
-
-Dalam polinomial ciri <InlineMath math="\chi_A(t)" /> bagi <InlineMath math="A" />, pekalinya membawa makna khas:
+Dalam polinomial ciri <InlineMath math="\chi_A(t)" />, pekali tertinggi, kedua tertinggi dan sebutan pemalar menyimpan tak varian tetap matriks:
 
 <BlockMath math="\begin{aligned} &amp;a_n = (-1)^n, \\ &amp;a_{n-1} = (-1)^{n-1}\operatorname{tr}(A), \\ &amp;a_0 = \det A \end{aligned}" />
 
 Maksudnya:
 - Pekali tertinggi sentiasa <InlineMath math="(-1)^n" />
-- Pekali kedua tertinggi berkait dengan surih matriks
+- Pekali kedua tertinggi membawa surih matriks
 - **Sebutan pemalar** ialah penentu matriks itu
 
-Untuk matriks <InlineMath math="2\times2" />, <InlineMath math="\chi_A(t)=t^2-(\operatorname{tr}A)\,t+\det A" />. Dengan <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, surihnya <InlineMath math="4" /> dan penentunya <InlineMath math="3" />, jadi <InlineMath math="\chi_A(t)=t^2-4t+3=(t-1)(t-3)" />.
+Untuk sebarang matriks <InlineMath math="2\times2" />, kamu boleh membaca surih dan penentu terus daripada kuadratiknya. Bagi matriks bersurih <InlineMath math="4" /> dan penentu <InlineMath math="3" /> di bawah, kita peroleh:
+
+<MathContainer>
+<BlockMath math="\chi_A(t)=t^2-(\operatorname{tr}A)\,t+\det A" />
+<BlockMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad \chi_A(t)=t^2-4t+3=(t-1)(t-3)" />
+</MathContainer>
 
 <MathVisual
   title={<>Parabola <InlineMath math="\chi_A(t)=t^2-4t+3" /></>}
@@ -68,27 +73,25 @@ Untuk matriks <InlineMath math="2\times2" />, <InlineMath math="\chi_A(t)=t^2-(\
   }}
 />
 
-## Nilai Eigen sebagai Punca Polinomial
+Parabola ini menghimpunkan ketiga-tiga tak varian dalam satu graf: pintasan menegak ambar membaca <InlineMath math="\det A=3" />, titik pusingan kelabu duduk tepat di tengah-tengah antara punca pada separuh surih <InlineMath math="t=2" />, dan dua pintasan magenta menetapkan nilai eigen <InlineMath math="1" /> serta <InlineMath math="3" />.
 
-Nilai <InlineMath math="\lambda \in \mathbb{K}" /> ialah nilai eigen bagi <InlineMath math="A" /> jika dan hanya jika <InlineMath math="\det(A - \lambda \cdot I) = 0" />.
+## Kegandaan Nilai Eigen
 
-Jadi, nilai eigen ialah **punca polinomial ciri**.
+Apabila suatu nilai eigen <InlineMath math="\lambda" /> berulang sebagai punca <InlineMath math="\chi_A(t)" />, **kegandaan algebra** <InlineMath math="\mu_A(\lambda)" /> mengira berapa kali faktor <InlineMath math="(t-\lambda)" /> membahagi polinomial itu.
 
-Untuk <InlineMath math="t \in \mathbb{K}" />, lihat persamaan berikut.
+Kegandaan geometri <InlineMath math="\dim\operatorname{Eig}_A(\lambda)" /> pula mengira bilangan vektor eigen tak bersandar dalam ruang eigen. Kedua-dua nombor ini sentiasa mematuhi batas
 
-<BlockMath math="\det(A - t \cdot I) = 0" />
+<BlockMath math="1 \leq \dim \operatorname{Eig}_A(\lambda) \leq \mu_A(\lambda) \leq n" />
 
-Persamaan ini ialah **persamaan ciri** bagi <InlineMath math="A" />.
+> Kegandaan geometri setiap nilai eigen sentiasa kurang daripada atau sama dengan kegandaan algebranya.
 
-## Kegandaan Algebra
+Dalam bentuk Jordan, setiap vektor eigen tak bersandar memerlukan sekurang-kurangnya satu blok Jordan, jadi kiraan geometri tidak pernah melebihi kegandaan algebra puncanya.
 
-Sekarang, apa yang berlaku jika satu nilai eigen muncul beberapa kali sebagai punca polinomial ciri? Katakan <InlineMath math="A \in \mathbb{K}^{n \times n}" /> dan <InlineMath math="\lambda \in \mathbb{K}" />. Kegandaan punca <InlineMath math="t = \lambda" /> bagi polinomial ciri <InlineMath math="\chi_A(t)" /> dipanggil **kegandaan algebra** <InlineMath math="\mu_A(\lambda)" /> bagi nilai eigen <InlineMath math="\lambda" /> untuk <InlineMath math="A" />. Kita katakan <InlineMath math="\lambda" /> ialah nilai eigen berkegandaan <InlineMath math="\mu_A(\lambda)" /> bagi <InlineMath math="A" />.
+Tiga matriks <InlineMath math="2\times2" /> bersurih <InlineMath math="4" /> dengan penentu <InlineMath math="3" />, <InlineMath math="4" /> dan <InlineMath math="5" /> menunjukkan tiga jenis punca yang mungkin:
 
-Untuk setiap nilai eigen <InlineMath math="\lambda" />, **kegandaan algebranya memenuhi**
+<BlockMath math="A_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A_2=\begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad A_3=\begin{pmatrix}2&-1\\1&2\end{pmatrix}" />
 
-<BlockMath math="1 \leq \mu_A(\lambda) \leq n" />
-
-Tiga matriks <InlineMath math="2\times2" /> dengan surih <InlineMath math="4" /> tetapi penentu <InlineMath math="3" />, <InlineMath math="4" /> dan <InlineMath math="5" /> memberi tiga jenis punca. <InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> mempunyai dua punca tunggal, <InlineMath math="\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> mempunyai punca <InlineMath math="2" /> dengan kegandaan algebra <InlineMath math="2" />, dan <InlineMath math="\begin{pmatrix}2&-1\\1&2\end{pmatrix}" /> mempunyai punca kompleks <InlineMath math="2\pm i" />.
+Di sini <InlineMath math="A_1" /> mempunyai dua punca nyata tunggal, <InlineMath math="A_2" /> mempunyai punca berganda <InlineMath math="2" /> dengan <InlineMath math="\mu_{A_2}(2)=2" />, dan <InlineMath math="A_3" /> mempunyai pasangan konjugat kompleks <InlineMath math="2\pm i" />.
 
 <MathVisual
   title={<>Punca tunggal, punca berganda dua dan tiada punca nyata</>}
@@ -112,21 +115,11 @@ Tiga matriks <InlineMath math="2\times2" /> dengan surih <InlineMath math="4" />
   }}
 />
 
-## Kaitan antara Kegandaan Geometri dan Kegandaan Algebra
+Menaikkan <InlineMath math="\det A" /> daripada <InlineMath math="3" /> kepada <InlineMath math="4" /> dan <InlineMath math="5" /> menganjak seluruh parabola lurus ke atas tanpa menggerakkan paksi simetrinya pada <InlineMath math="t=2" />. Sebaik sahaja titik pusingan menyentuh paksi (<InlineMath math="\det A=4" />), kedua-dua punca bergabung menjadi punca berganda, dan menolaknya lebih tinggi menukar kedua-dua nilai eigen kepada nombor kompleks.
 
-Kegandaan geometri dan kegandaan algebra memenuhi batas berikut.
+## Mengira Polinomial Matriks
 
-Untuk nilai eigen <InlineMath math="\lambda" /> bagi <InlineMath math="A \in \mathbb{K}^{n \times n}" />, kegandaan geometri dan kegandaan algebranya memenuhi
-
-<BlockMath math="1 \leq \dim \operatorname{Eig}_A(\lambda) \leq \mu_A(\lambda) \leq n" />
-
-> Kegandaan geometri setiap nilai eigen sentiasa kurang daripada atau sama dengan kegandaan algebranya.
-
-Kegandaan geometri **mengira vektor eigen yang tak bersandar** dalam ruang eigen, manakala kegandaan algebra mengira berapa kali punca itu muncul dalam polinomial ciri. Bentuk Jordan menunjukkan bahawa setiap vektor eigen yang tak bersandar memerlukan sekurang-kurangnya satu blok Jordan, jadi kiraan geometri tidak boleh melebihi kiraan algebra.
-
-## Mengira Polinomial Ciri
-
-Sekarang kita gunakan definisi ini pada matriks yang konkrit, dan **identiti pekali** menjadi semakan untuk kembangan itu. Ikuti setiap penentu langkah demi langkah, kemudian bandingkan punca dengan surih dan penentu untuk memastikan polinomial itu betul.
+Sekarang gunakan definisi ini pada matriks konkrit dan jadikan **identiti pekali** sebagai semakan kiraan. Ikuti kembangan penentu langkah demi langkah, kemudian bandingkan puncanya dengan surih dan penentu.
 
 ### Matriks Peringkat Tiga
 
@@ -143,9 +136,9 @@ Polinomial cirinya ialah:
 <BlockMath math="= -t^3 + 4t^2 - 4t - 26" />
 </MathContainer>
 
-Untuk <InlineMath math="\mathbb{K} = \mathbb{R}" />, <InlineMath math="\chi_A(t)" /> hanya mempunyai punca <InlineMath math="\lambda_1 \approx -1.8003" /> dengan kegandaan algebra <InlineMath math="\mu_A(\lambda_1) = 1" />.
+Dalam <InlineMath math="\mathbb{R}" />, <InlineMath math="\chi_A(t)" /> hanya mempunyai satu punca nyata <InlineMath math="\lambda_1 \approx -1.8003" /> dengan <InlineMath math="\mu_A(\lambda_1) = 1" />. Dalam <InlineMath math="\mathbb{C}" />, polinomial ini terfaktor penuh kepada tiga punca berlainan yang masing-masing berkegandaan algebra <InlineMath math="1" />:
 
-Untuk <InlineMath math="\mathbb{K} = \mathbb{C}" />, <InlineMath math="\chi_A(t)" /> mempunyai punca <InlineMath math="\lambda_1 \approx -1.8003" />, <InlineMath math="\lambda_2 \approx 2.9001 + 2.4559i" /> dan <InlineMath math="\lambda_3 \approx 2.9001 - 2.4559i" />, dengan kegandaan algebra masing-masing <InlineMath math="\mu_A(\lambda_1) = \mu_A(\lambda_2) = \mu_A(\lambda_3) = 1" />.
+<BlockMath math="\lambda_1 \approx -1.8003,\qquad \lambda_2 \approx 2.9001 + 2.4559i,\qquad \lambda_3 \approx 2.9001 - 2.4559i" />
 
 Punca-punca ini lulus dua semakan yang berguna: hasil tambahnya ialah surih, dan hasil darabnya ialah penentu.
 
@@ -154,9 +147,9 @@ Punca-punca ini lulus dua semakan yang berguna: hasil tambahnya ialah surih, dan
 <BlockMath math="\lambda_1\lambda_2\lambda_3=-26=\det(A)" />
 </MathContainer>
 
-### Nilai Eigen Berulang dalam Matriks Segi Tiga Atas
+### Punca Pepenjuru Sama
 
-Matriks ini mempunyai **unsur pepenjuru yang sama sebanyak dua kali**, iaitu <InlineMath math="1" />:
+Matriks segi tiga atas ini mempunyai **unsur pepenjuru yang sama sebanyak dua kali**, iaitu <InlineMath math="1" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}" />
 
@@ -168,65 +161,28 @@ Polinomial cirinya ialah:
 <BlockMath math="= t^2 - 2 \cdot t + 1" />
 </MathContainer>
 
-Matriks ini mempunyai punca <InlineMath math="\lambda = 1" /> dengan kegandaan algebra <InlineMath math="\mu_A(1) = 2" />. <InlineMath math="\lambda = 1" /> ialah satu-satunya nilai eigen bagi <InlineMath math="A" />.
+Matriks ini hanya mempunyai satu punca <InlineMath math="\lambda = 1" /> dengan kegandaan algebra <InlineMath math="\mu_A(1) = 2" />.
 
 <BlockMath math="(A-I)\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2y\\0\end{pmatrix}=0\iff y=0,\qquad E_A(1)=\operatorname{span}\left\{\begin{pmatrix}1\\0\end{pmatrix}\right\}" />
 
 Ruang eigen ini **berdimensi <InlineMath math="1" />**, walaupun punca polinomial itu muncul dua kali.
 
-## Polinomial Ciri bagi Transformasi Geometri
+## Polinomial Pemetaan Satah
 
-Sekarang pengiraan ini dijalankan pada pemetaan <InlineMath math="\mathbb{R}^2" /> yang sudah kamu kenal, jadi hasil algebra dan **makna geometrinya** muncul bersama. Putaran, pantulan, penskalaan dan ricihan masing-masing menghasilkan polinomial yang puncanya menerangkan kesan pemetaan itu terhadap arah.
+Bandingkan empat pemetaan linear biasa dalam <InlineMath math="\mathbb{R}^2" /> secara bersebelahan supaya rumus algebra dan **makna geometrinya** kekal bertaut.
 
-### Putaran
+| Transformasi | Matriks <InlineMath math="A" /> | Polinomial ciri <InlineMath math="\chi_A(t)" /> | Nilai eigen dan kegandaan |
+|---|---|---|---|
+| Putaran sudut <InlineMath math="\alpha" /> | <InlineMath math="\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}" /> | <InlineMath math="t^2-2\cos(\alpha)\,t+1" /> | Nyata hanya bila <InlineMath math="\sin\alpha=0" /> (<InlineMath math="\lambda=\pm 1" />) |
+| Pantulan pada paksi-<InlineMath math="x" /> | <InlineMath math="\begin{pmatrix}1&0\\0&-1\end{pmatrix}" /> | <InlineMath math="t^2-1" /> | <InlineMath math="\lambda_1=1" />, <InlineMath math="\lambda_2=-1" />, masing-masing berkegandaan <InlineMath math="1" /> |
+| Penskalaan faktor <InlineMath math="s" /> | <InlineMath math="\begin{pmatrix}s&0\\0&s\end{pmatrix}" /> | <InlineMath math="(s-t)^2=t^2-2st+s^2" /> | <InlineMath math="\lambda=s" /> dengan <InlineMath math="\mu_A(s)=2" /> |
+| Ricihan (<InlineMath math="s\neq 0" />) | <InlineMath math="\begin{pmatrix}1&s\\0&1\end{pmatrix}" /> | <InlineMath math="(1-t)^2=t^2-2t+1" /> | <InlineMath math="\lambda=1" /> dengan <InlineMath math="\mu_A(1)=2" /> |
 
-Putaran diwakili oleh matriks:
+Bagi putaran, pembezalayan <InlineMath math="-4\sin^2(\alpha)" /> menjelaskan sebab hampir tiada arah nyata yang kekal. Titik terendah setiap parabola putaran terletak pada <InlineMath math="t=\cos\alpha" /> dengan ketinggian
 
-<BlockMath math="A = \begin{pmatrix} \cos(\alpha) & -\sin(\alpha) \\ \sin(\alpha) & \cos(\alpha) \end{pmatrix}" />
+<BlockMath math="\chi_A(\cos\alpha)=1-\cos^2\alpha=\sin^2\alpha" />
 
-Polinomial cirinya ialah:
-
-<BlockMath math="\begin{aligned} \chi_A(t) &amp;= (\cos(\alpha) - t)^2 + \sin(\alpha)^2 \\ &amp;= t^2 - 2 \cdot \cos(\alpha) \cdot t + 1 \end{aligned}" />
-
-**Pembezalayannya** ialah <InlineMath math="-4\sin^2(\alpha)" />. Punca-puncanya nyata tepat apabila <InlineMath math="\sin(\alpha)=0" />, jadi, modulo satu pusingan penuh, <InlineMath math="\alpha\equiv0" /> atau <InlineMath math="\alpha\equiv\pi\pmod{2\pi}" />.
-
-### Pantulan
-
-**Pantulan pada** paksi-<InlineMath math="x" /> mempunyai matriks:
-
-<BlockMath math="A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}" />
-
-Polinomial cirinya ialah:
-
-<BlockMath math="\chi_A(t) = (1-t) \cdot (-1-t) = t^2 - 1" />
-
-Nilai eigennya ialah <InlineMath math="\lambda_1 = 1" /> dan <InlineMath math="\lambda_2 = -1" /> dengan <InlineMath math="\mu_A(1) = \mu_A(-1) = 1" />.
-
-### Penskalaan
-
-**Penskalaan mempunyai** matriks:
-
-<BlockMath math="A = \begin{pmatrix} s & 0 \\ 0 & s \end{pmatrix}" />
-
-Polinomial cirinya ialah:
-
-<BlockMath math="\chi_A(t) = (s-t)^2 = t^2 - 2 \cdot s \cdot t + s^2" />
-
-Nilai eigennya ialah <InlineMath math="\lambda = s" /> dengan <InlineMath math="\mu_A(s) = 2" />.
-
-### Ricihan
-
-**Untuk ricihan** dengan <InlineMath math="s \neq 0" />, matriksnya ialah:
-
-<BlockMath math="A = \begin{pmatrix} 1 & s \\ 0 & 1 \end{pmatrix}" />
-
-Polinomial cirinya ialah:
-
-<BlockMath math="\chi_A(t) = (1-t)^2 = t^2 - 2 \cdot t + 1" />
-
-Nilai eigennya ialah <InlineMath math="\lambda = 1" /> dengan <InlineMath math="\mu_A(1) = 2" />.
-
-Bandingkan lima parabola di bawah, satu untuk setiap sudut putaran. Titik terendah setiap parabola terletak pada <InlineMath math="t=\cos\alpha" /> dengan nilai <InlineMath math="1-\cos^2\alpha=\sin^2\alpha" />. Hanya untuk <InlineMath math="\alpha=0" /> dan <InlineMath math="\alpha=\pi" /> nilai itu sifar, jadi parabola menyentuh paksi-<InlineMath math="t" /> pada <InlineMath math="t=1" /> atau <InlineMath math="t=-1" />. Untuk setiap sudut lain, parabola terapung di atas paksi, puncanya kompleks dan putaran itu tidak mengekalkan sebarang arah langsung.
+Bandingkan lima parabola di bawah, satu untuk setiap sudut putaran. Hanya pada <InlineMath math="\alpha=0" /> dan <InlineMath math="\alpha=\pi" /> nilai <InlineMath math="\sin^2\alpha" /> menjadi sifar supaya lengkung menyentuh paksi-<InlineMath math="t" /> pada <InlineMath math="t=1" /> atau <InlineMath math="t=-1" />.
 
 <MathVisual
   title={<>Polinomial ciri bagi putaran <InlineMath math="t^2-2t\cos\alpha+1" /></>}
@@ -265,11 +221,17 @@ Bandingkan lima parabola di bawah, satu untuk setiap sudut putaran. Titik terend
   }}
 />
 
-## Sifat Matriks Serupa
+Hanya dua parabola paling luar (<InlineMath math="\alpha=0" /> pada <InlineMath math="t=1" /> dan <InlineMath math="\alpha=\pi" /> pada <InlineMath math="t=-1" />) menyentuh paksi mengufuk, sepadan dengan dua putaran satah yang mengekalkan arah nyata. Bagi <InlineMath math="\alpha=\pi/3" />, <InlineMath math="\pi/2" /> dan <InlineMath math="2\pi/3" />, titik pusingannya kekal tergantung di atas sifar pada tinggi <InlineMath math="\sin^2\alpha" />, mengesahkan secara geometri bahawa putaran itu tiada vektor eigen nyata.
+
+## Ketakvarianan Matriks Serupa
 
 Matriks serupa menerangkan **transformasi linear yang sama** dalam asas yang berbeza. Oleh itu, matriks-matriks ini mempunyai polinomial ciri, nilai eigen, surih dan penentu yang sama.
 
-Katakan <InlineMath math="S \in \mathbb{K}^{n \times n}" /> boleh disongsangkan dan <InlineMath math="B = S^{-1} \cdot A \cdot S" />. Maka:
+Katakan <InlineMath math="S \in \mathbb{K}^{n \times n}" /> boleh disongsangkan dan takrifkan matriks serupa:
+
+<BlockMath math="B = S^{-1} \cdot A \cdot S" />
+
+Kamu kemudian boleh menurunkan polinomial ciri bagi <InlineMath math="B" /> terus kembali kepada <InlineMath math="A" />:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\chi_B(t) \\ &amp;= \det(B - t \cdot I) \\ &amp;= \det(S^{-1} \cdot A \cdot S - t \cdot S^{-1} \cdot I \cdot S) \end{aligned}" />

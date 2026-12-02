@@ -7,13 +7,13 @@ export const metadata = {
     subject: "Lineare Methoden der KI",
 };
 
-## Identifizierbarkeit in einem linearen Modell
+## Parameter identifizieren
 
-Ein Parameter ist identifizierbar, wenn die verfügbaren Daten ihn **eindeutig bestimmen**. Seien <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="b \in \mathbb{R}^m" /> und <InlineMath math="m \geq n" /> gegeben. Das lineare Ausgleichsproblem lautet
+Ein Parameter ist identifizierbar, wenn die verfügbaren Daten ihn **eindeutig bestimmen**. Seien <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="b \in \mathbb{R}^m" /> und <InlineMath math="m \geq n" /> gegeben. Das lineare Ausgleichsproblem lautet:
 
 <BlockMath math="\min_{x \in \mathbb{R}^n} \|Ax-b\|_2^2" />
 
-Die zugehörigen Normalgleichungen sind
+Seine Normalgleichungen lauten:
 
 <BlockMath math="A^T A x = A^T b" />
 
@@ -24,13 +24,13 @@ Der Parametervektor <InlineMath math="x" /> ist genau dann eindeutig identifizie
 <BlockMath math="\ker(A)=\{0\}" />
 </MathContainer>
 
-Diese Aussagen sind äquivalent. Gibt es ein <InlineMath math="z \in \ker(A)" /> ungleich null, dann gilt
+Diese Aussagen sind äquivalent. Gibt es ein <InlineMath math="z \in \ker(A)" /> ungleich null, dann gilt:
 
 <BlockMath math="A(x+z)=Ax" />
 
-Diese Gleichheit zeigt, dass die Daten <InlineMath math="x" /> nicht von <InlineMath math="x+z" /> unterscheiden können. Gilt <InlineMath math="\ker(A)=\{0\}" />, dann ist <InlineMath math="A^TA" /> positiv definit und das Ausgleichsproblem besitzt genau einen Minimierer.
+Diese Gleichheit zeigt, dass die Daten <InlineMath math="x" /> nicht von <InlineMath math="x+z" /> unterscheiden können. Gilt <InlineMath math="\ker(A)=\{0\}" />, ist <InlineMath math="A^TA" /> positiv definit und das Ausgleichsproblem besitzt genau einen Minimierer.
 
-Bei der folgenden Matrix sind beide Spalten identisch. Nur die Summe der Parameter beeinflusst die Vorhersage.
+Bei der Matrix unten sind beide Spalten identisch, sodass nur die Summe der Parameter die Vorhersage bestimmt:
 
 <BlockMath math="A=\begin{pmatrix}1&amp;1\\2&amp;2\end{pmatrix},\qquad Ax=\begin{pmatrix}x_1+x_2\\2(x_1+x_2)\end{pmatrix}" />
 
@@ -40,9 +40,20 @@ Bei der folgenden Matrix sind beide Spalten identisch. Nur die Summe der Paramet
 | <InlineMath math="(0,1)^T" /> | <InlineMath math="(1,2)^T" /> |
 | <InlineMath math="(1/2,1/2)^T" /> | <InlineMath math="(1,2)^T" /> |
 
+Jedes Vielfache der Kernrichtung verändert die Vorhersage überhaupt nicht:
+
 <BlockMath math="A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}" />
 
-Nimm <InlineMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}" /> und <InlineMath math="b=(2,2)^T" />. Die zweite Spalte ist das Doppelte der ersten, also legen die Daten nur die Kombination <InlineMath math="x_1+2x_2" /> fest. Die Funktion <InlineMath math="\|Ax-b\|^2=2(x_1+2x_2-2)^2" /> ist auf der ganzen magentafarbenen Geraden <InlineMath math="x_1+2x_2=2" /> null, zum Beispiel im türkisen Punkt <InlineMath math="(2,0)^T" />, also passt jeder Punkt dieser Geraden gleich gut, und <InlineMath math="x" /> ist nicht identifizierbar. Die orange Strecke vom Ursprung trifft die Gerade im rechten Winkel bei <InlineMath math="x^+=(2/5,4/5)^T" />, deshalb ist das die Wahl kleinster Norm.
+Für ein anschauliches Beispiel wähle eine Entwurfsmatrix mit Rang eins samt Zielvektor:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}, \qquad b=\begin{pmatrix}2\\2\end{pmatrix}" />
+<BlockMath math="\|Ax-b\|_2^2=2(x_1+2x_2-2)^2" />
+</MathContainer>
+
+Weil die zweite Spalte das Doppelte der ersten ist, legen die Daten nur <InlineMath math="x_1+2x_2" /> fest. Das Residuum verschwindet auf der ganzen magentafarbenen Geraden <InlineMath math="x_1+2x_2=2" />, auch im türkisen Punkt <InlineMath math="(2,0)^T" />, weshalb <InlineMath math="x" /> nicht identifizierbar ist.
+
+Die orange Strecke vom Ursprung trifft diese Gerade im rechten Winkel bei <InlineMath math="x^+=(2/5,4/5)^T" /> und wählt so die Lösung kleinster Norm.
 
 <MathVisual
   title={<>Die Gerade der Minimierer und die Lösung kleinster Norm</>}
@@ -70,9 +81,11 @@ Nimm <InlineMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}" /> und <InlineMat
   }}
 />
 
-## Eindeutigkeit der Lösung und numerische Stabilität
+Jeder Punkt auf der magentafarbenen Geraden liefert das Residuum null und zeigt geometrisch, wie ein Rangdefizit eine einzelne Schätzung zu einer ganzen Geraden gleich guter Lösungen aufweitet. Erst die zusätzliche Forderung nach minimaler Norm greift den violetten Lotfußpunkt <InlineMath math="x^+" /> heraus.
 
-Voller Spaltenrang <Highlight>garantiert einen eindeutigen Ausgleichsminimierer</Highlight>, aber noch keine numerisch verlässliche. Ein sehr kleiner positiver Singulärwert kann die Schätzung gegenüber kleinen Datenänderungen äußerst empfindlich machen.
+## Eindeutigkeit und Stabilität
+
+Voller Spaltenrang <Highlight>garantiert einen eindeutigen Ausgleichsminimierer</Highlight>, aber noch keine numerisch verlässliche Lösung. Ein sehr kleiner positiver Singulärwert kann die Schätzung gegenüber winzigen Datenänderungen äußerst empfindlich machen.
 
 | Frage | Diagnose | Bedeutung |
 | --- | --- | --- |
@@ -82,24 +95,24 @@ Voller Spaltenrang <Highlight>garantiert einen eindeutigen Ausgleichsminimierer<
 
 Strukturelle Identifizierbarkeit ist eine exakte algebraische Eigenschaft. Praktische Identifizierbarkeit hängt zusätzlich von Skalierung, Rauschen und numerischer Toleranz ab.
 
-## Faktorisierungen zur Rangbestimmung
+> Voller Spaltenrang sichert in exakter Arithmetik einen eindeutigen Parameter, doch ein winziger kleinster Singulärwert kann diese Schätzung trotzdem im Messrauschen begraben.
 
-Mit zwei verbreiteten **Faktorisierungen lässt sich der Rang bestimmen**, ohne Determinanten zu berechnen, die empfindlich auf numerische Fehler reagieren:
+## Faktorisierungen zur Rangsuche
+
+Zwei verbreitete **Faktorisierungen bestimmen den Matrixrang** zuverlässig, ohne Determinanten zu nutzen, die stark auf Rundungsfehler reagieren. Während eine gewöhnliche <InlineMath math="\mathrm{LU}" />-Zerlegung für quadratische Systeme gedacht ist, arbeiten rechteckige Entwurfsmatrizen mit pivotisiertem <InlineMath math="\mathrm{QR}" /> oder der Singulärwertzerlegung:
 
 | Methode | Stärke | Typischer Einsatz |
 | --- | --- | --- |
 | <InlineMath math="\mathrm{QR}" />-Zerlegung mit Spaltenpivotisierung | Meist günstiger als eine vollständige <InlineMath math="\mathrm{SVD}" /> | Schnelle Ausgleichsrechnung und praktische Rangbestimmung |
 | Singulärwertzerlegung | Trennt die unabhängigen Richtungen und die Skala jeder Richtung | Erkennt kleine Singulärwerte, die auf ein beinahe vorhandenes Rangdefizit hinweisen |
 
-Die gewöhnliche <InlineMath math="\mathrm{LU}" />-Zerlegung ist vor allem für quadratische Systeme bestimmt. Bei einer rechteckigen Entwurfsmatrix wird der Rang meist mit pivotisiertem <InlineMath math="\mathrm{QR}" /> oder einer <InlineMath math="\mathrm{SVD}" /> bestimmt.
+### Rang über Singulärwerte
 
-## Singulärwertzerlegung
-
-Sei <InlineMath math="q=\min(m,n)" />. Jede Matrix <InlineMath math="A \in \mathbb{R}^{m \times n}" /> besitzt eine Singulärwertzerlegung
+Sei <InlineMath math="q=\min(m,n)" />. Jede Matrix <InlineMath math="A \in \mathbb{R}^{m \times n}" /> besitzt eine Singulärwertzerlegung:
 
 <BlockMath math="A=U\Sigma V^T" />
 
-In dieser Zerlegung sind <InlineMath math="U \in \mathbb{R}^{m \times m}" /> und <InlineMath math="V \in \mathbb{R}^{n \times n}" /> orthogonal. Die Matrix <InlineMath math="\Sigma \in \mathbb{R}^{m \times n}" /> hat nichtnegative Diagonaleinträge mit
+Hier sind <InlineMath math="U \in \mathbb{R}^{m \times m}" /> und <InlineMath math="V \in \mathbb{R}^{n \times n}" /> orthogonal, während <InlineMath math="\Sigma \in \mathbb{R}^{m \times n}" /> nichtnegative Diagonaleinträge trägt:
 
 <BlockMath math="\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_q \geq 0" />
 
@@ -107,9 +120,16 @@ Der exakte Rang ist die **Anzahl der positiven Singulärwerte**:
 
 <BlockMath math="\operatorname{rank}(A)=\#\{i:\sigma_i>0\}" />
 
-Für <InlineMath math="m \geq n" /> ist voller Spaltenrang daher äquivalent zu <InlineMath math="\sigma_n>0" />. Die aus den Daten nicht identifizierbaren Parameterrichtungen werden von den rechten Singulärvektoren zu Singulärwert null aufgespannt. Diese Vektoren bilden eine Basis von <InlineMath math="\ker(A)" />.
+Für <InlineMath math="m \geq n" /> ist voller Spaltenrang äquivalent zu <InlineMath math="\sigma_n>0" />. Parameterrichtungen, die die Daten nicht unterscheiden können, werden von den rechten Singulärvektoren zu Singulärwert null aufgespannt und bilden eine Basis von <InlineMath math="\ker(A)" />.
 
-Für <InlineMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}" /> geht der rechte Singulärvektor <InlineMath math="v_1=\tfrac1{\sqrt2}(1,1)" /> nach <InlineMath math="Av_1=(2\sqrt2,\sqrt2)" /> mit der Länge <InlineMath math="\sigma_1=\sqrt{10}" />, während <InlineMath math="v_2=\tfrac1{\sqrt2}(1,-1)" /> nach <InlineMath math="0" /> geht, also <InlineMath math="\sigma_2=0" />. Nur ein Singulärwert ist positiv, also gilt <InlineMath math="\operatorname{rank}A=1" />.
+Prüfe das an einer Matrix mit Rang eins und ihren rechten Singulärvektoren:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}, \qquad v_1=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}, \qquad v_2=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix}" />
+<BlockMath math="Av_1=\begin{pmatrix}2\sqrt{2}\\\sqrt{2}\end{pmatrix}, \quad \sigma_1=\sqrt{10}, \qquad Av_2=0, \quad \sigma_2=0" />
+</MathContainer>
+
+Nur <InlineMath math="\sigma_1" /> ist positiv, während <InlineMath math="\sigma_2=0" /> gilt, also ist <InlineMath math="\operatorname{rank}(A)=1" />.
 
 <MathVisual
   title={<>Ein positiver Singulärwert bedeutet Rang <InlineMath math="1" /></>}
@@ -139,9 +159,11 @@ Für <InlineMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}" /> geht der recht
   }}
 />
 
-## Exakter und numerischer Rang
+Sieh, wie <InlineMath math="A" /> den orangen Einheitsvektor <InlineMath math="v_2" /> komplett auf den Ursprung zusammendrückt und gleichzeitig <InlineMath math="v_1" /> auf die graue Gerade durch <InlineMath math="(2,1)" /> dehnt. Weil eine orthogonale Eingangsrichtung verschwindet, schrumpft der Spaltenraum auf eine Gerade vom Rang <InlineMath math="1" />.
 
-Ist der exakte Rang <InlineMath math="r" /> mit <InlineMath math="0<r<q" />, dann gilt
+### Numerische Rangschwelle
+
+Ist der exakte Rang <InlineMath math="r" /> mit <InlineMath math="0<r<q" />, dann verschwinden die hinteren Singulärwerte:
 
 <BlockMath math="\sigma_r>0=\sigma_{r+1}=\cdots=\sigma_q" />
 
@@ -152,11 +174,20 @@ Gleitkommadaten enthalten nur selten exakte Nullen. Ein numerischer Rang zählt 
 <BlockMath math="\operatorname{rank}_{\tau}(A)=\#\{i:\sigma_i>\tau\}" />
 </MathContainer>
 
-Der Faktor <InlineMath math="c" /> richtet sich nach Anwendung und Rauschmodell. Deshalb gibt es keinen universellen Dezimalgrenzwert. Ist <InlineMath math="A" /> rangdefizient, existiert das Minimum des Ausgleichsproblems weiterhin, aber der minimierende Parametervektor ist nicht eindeutig. Die Moore-Penrose-Pseudoinverse wählt die Lösung mit minimaler Norm:
+Der Faktor <InlineMath math="c" /> richtet sich nach Anwendung und Rauschniveau, sodass kein universeller Dezimalgrenzwert zu jedem Datensatz passt.
+
+Ist <InlineMath math="A" /> rangdefizient, existiert das Minimum des Ausgleichsproblems weiterhin, aber mehrere Parametervektoren erreichen es. Die Moore-Penrose-Pseudoinverse wählt die eindeutige Lösung mit minimaler Norm:
 
 <BlockMath math="x^{\dagger}=V\Sigma^{\dagger}U^T b" />
 
-Ändere einen Eintrag zu <InlineMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+\varepsilon\end{pmatrix}" /> mit <InlineMath math="\varepsilon=10^{-6}" />. Exakt gilt <InlineMath math="\det A_\varepsilon=2\varepsilon\neq0" />, also ist der Rang <InlineMath math="2" />, aber <InlineMath math="\sigma_2=2\varepsilon/\sigma_1\approx6\cdot10^{-7}" />. Mit einer Messtoleranz von <InlineMath math="10^{-4}" /> zählt nur <InlineMath math="\sigma_1" />, also ist der numerische Rang <InlineMath math="1" />.
+Störe einen einzigen Eintrag des Rang-eins-Beispiels um <InlineMath math="\varepsilon=10^{-6}" />:
+
+<MathContainer>
+<BlockMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+\varepsilon\end{pmatrix}, \qquad \varepsilon=10^{-6}" />
+<BlockMath math="\det A_\varepsilon=2\varepsilon\neq0, \qquad \sigma_2=\frac{2\varepsilon}{\sigma_1}\approx 6\cdot 10^{-7}" />
+</MathContainer>
+
+Exakte Arithmetik liefert Rang <InlineMath math="2" />, aber bei einer Messtoleranz von <InlineMath math="10^{-4}" /> überschreitet nur <InlineMath math="\sigma_1" /> die Schwelle, sodass der numerische Rang auf <InlineMath math="1" /> fällt.
 
 <BarChart
   title={<>Singulärwerte von <InlineMath math="A_\varepsilon" /> für <InlineMath math="\varepsilon=10^{-6}" /></>}
@@ -169,14 +200,16 @@ Der Faktor <InlineMath math="c" /> richtet sich nach Anwendung und Rauschmodell.
   chartConfig={{ value: { label: "Singulärwert", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
-## Numerische Verfahren zur Bestimmung des Matrixrangs
+Achte darauf, dass der zweite Balken neben dem führenden Singulärwert <InlineMath math="\sigma_1" /> völlig verschwindet. Obwohl <InlineMath math="A_\varepsilon" /> formal invertierbar ist, trägt die zweite Richtung praktisch kein Signal über dem Rauschen und verhält sich in der Praxis wie Rang eins.
 
-Die Identität
+## Normalgleichungen meiden
+
+Setzt du die Singulärwertzerlegung in die Gram-Matrix ein, erhältst du:
 
 <BlockMath math="A^TA=V(\Sigma^T\Sigma)V^T" />
 
-Diese Identität zeigt, warum die quadrierten Singulärwerte Eigenwerte von <InlineMath math="A^TA" /> sind. Bei numerischen Berechnungen mit vollem Spaltenrang **quadriert das explizite Bilden** von <InlineMath math="A^TA" /> die Konditionszahl:
+Diese Identität zeigt, warum die quadrierten Singulärwerte Eigenwerte von <InlineMath math="A^TA" /> werden. Bei Gleitkommaberechnungen mit vollem Spaltenrang **quadriert das explizite Bilden** von <InlineMath math="A^TA" /> die Konditionszahl:
 
 <BlockMath math="\kappa_2(A^TA)=\kappa_2(A)^2" />
 
-Numerische Software verwendet deshalb meist <InlineMath math="\mathrm{SVD}" /> oder rangoffenlegendes <InlineMath math="\mathrm{QR}" />, um den Matrixrang zu schätzen. Beide Verfahren arbeiten direkt mit <InlineMath math="A" /> und quadrieren daher die Konditionszahl nicht wie beim Bilden von <InlineMath math="A^TA" />.
+Numerische Software wendet deshalb <InlineMath math="\mathrm{SVD}" /> oder rangaufdeckendes <InlineMath math="\mathrm{QR}" /> direkt auf <InlineMath math="A" /> an. Ohne den Umweg über <InlineMath math="A^TA" /> bleiben kleine Singulärwerte erhalten, statt die halbe Rechengenauigkeit zu verlieren.

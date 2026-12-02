@@ -7,31 +7,37 @@ export const metadata = {
   subject: "Kaedah Linear AI",
 };
 
-## Daripada Sistem Tak Konsisten kepada Padanan Terbaik
+## Reja dan Kuasa Dua Terkecil
 
-Katakan <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="x \in \mathbb{R}^n" /> dan <InlineMath math="b \in \mathbb{R}^m" />. Lihat sistem berikut.
+Katakan <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="x \in \mathbb{R}^n" /> dan <InlineMath math="b \in \mathbb{R}^m" /> membentuk satu sistem linear:
 
 <BlockMath math="Ax=b" />
 
-Jika <InlineMath math="b" /> tidak terletak dalam ruang lajur <InlineMath math="A" />, sistem ini tiada penyelesaian tepat. Keadaan ini selalu berlaku apabila model dipadankan pada <Highlight>ukuran yang mengandungi hingar</Highlight>, atau apabila sistem terlebih tentu mempunyai lebih banyak persamaan daripada pemboleh ubah yang tidak diketahui dan persamaan itu tidak konsisten.
+Apabila <InlineMath math="b" /> terletak di luar ruang lajur <InlineMath math="A" />, sistem ini tiada penyelesaian tepat. Keadaan ini selalu berlaku apabila model dipadankan pada <Highlight>ukuran yang mengandungi hingar</Highlight>, atau apabila sistem terlebih tentu mempunyai lebih banyak persamaan daripada pemboleh ubah dan persamaannya bercanggah.
 
-Jika tiada vektor <InlineMath math="x" /> yang memenuhi <InlineMath math="Ax=b" /> dengan tepat, takrifkan reja
+Tanpa vektor tepat <InlineMath math="x" />, ukur sisihannya melalui reja:
 
 <BlockMath math="e(x)=Ax-b" />
 
-Kita mencari vektor <InlineMath math="x" /> yang menghasilkan reja paling kecil. Masalah kuasa dua terkecil linear yang piawai ditulis seperti berikut.
+Masalah kuasa dua terkecil linear memilih vektor <InlineMath math="x" /> yang menghasilkan kuasa dua norma Euclidean reja paling kecil:
 
 <BlockMath math="\hat{x}\in\operatorname*{arg\,min}_{x\in\mathbb{R}^n}\|Ax-b\|_2^2" />
 
-Oleh sebab reja mempunyai <InlineMath math="m" /> komponen, fungsi objektif itu dikembangkan menjadi
+Oleh sebab reja mempunyai <InlineMath math="m" /> komponen, fungsi objektifnya berkembang menjadi hasil tambah kuasa dua:
 
 <BlockMath math="\|Ax-b\|_2^2=\sum_{i=1}^{m}(Ax-b)_i^2" />
 
-Apabila dikuasaduakan, setiap sumbangan menjadi tidak negatif, dan komponen reja yang besar dikenakan penalti yang lebih berat daripada komponen yang kecil.
+Penguasaaduaan memastikan setiap sumbangan tidak negatif dan mengenakan penalti yang jauh lebih berat kepada komponen reja besar berbanding yang kecil.
 
-## Syarat Geometri
+> Apabila data mengandungi hingar atau bilangan persamaan melebihi pemboleh ubah, kuasa dua terkecil menggantikan sistem tak konsisten dengan titik terdekat dalam ruang lajur.
 
-Vektor <InlineMath math="A\hat{x}" /> ialah titik dalam <InlineMath math="\operatorname{col}(A)" /> yang paling hampir dengan <InlineMath math="b" /> dari segi jarak Euclidean. Pada titik optimum, <Highlight>reja ortogon kepada setiap lajur</Highlight> bagi <InlineMath math="A" />:
+## Unjuran Ruang Lajur
+
+Meminimumkan reja Euclidean membawa makna geometri yang tepat: ramalan optimum <InlineMath math="A\hat{x}" /> mendarat pada titik unik dalam ruang lajur yang paling hampir dengan <InlineMath math="b" />. **Syarat keortogonan** ini menukarkan pengoptimuman kepada sistem linear dan segera menerangkan sebab padanan satu pemalar menghasilkan min.
+
+### Syarat Keortogonan
+
+Pada titik optimum, <Highlight>reja ortogon kepada setiap lajur</Highlight> bagi <InlineMath math="A" />:
 
 <MathContainer>
 <BlockMath math="A^{\mathsf T}(A\hat{x}-b)=0" />
@@ -66,35 +72,36 @@ Persamaan kedua dipanggil **[persamaan normal](/ms/subjek/ai-ds/kaedah-linear-ai
   }}
 />
 
-Rajah ini melabelkan vektor sasaran <InlineMath math="b" />, titik unjuran <InlineMath math="A\hat{x}" /> dan reja <InlineMath math="A\hat{x}-b" /> di antara kedua-duanya. Vektor hijau kebiruan <InlineMath math="A\hat{x}" /> terletak dalam ruang lajur. Syarat keortogonan di atas membuktikan bahawa vektor itu ialah titik dalam ruang tersebut yang paling hampir dengan <InlineMath math="b" />.
+Rajah ini menunjukkan vektor sasaran <InlineMath math="b" />, titik unjurannya <InlineMath math="A\hat{x}" /> pada ruang lajur kelabu, dan reja magenta <InlineMath math="A\hat{x}-b" /> yang bertemu garis itu pada sudut tegak. Hubungan berserenjang ini membuktikan bahawa <InlineMath math="A\hat{x}" /> ialah titik paling hampir dengan <InlineMath math="b" />.
 
-## Memadankan Satu Pemalar kepada Tiga Cerapan
+### Contoh Satu Pemalar
 
-Katakan satu pemalar <InlineMath math="x" /> mesti dipadankan dengan tiga cerapan <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="6" />. Gunakan matriks dan vektor berikut.
+Katakan satu pemalar <InlineMath math="x" /> mesti merumuskan tiga cerapan <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="6" />. Tulis sistemnya dengan satu lajur yang berisi nombor satu:
 
 <BlockMath math="A=\begin{pmatrix}1\\1\\1\end{pmatrix},\qquad b=\begin{pmatrix}1\\2\\6\end{pmatrix}" />
 
-Fungsi objektif bagi contoh ini ialah
+Fungsi objektif kuasa dua reja dan terbitannya ialah:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} F(x) &amp;=(x-1)^2+(x-2)^2 \\ &amp;\quad{}+(x-6)^2 \end{aligned}" />
 <BlockMath math="\begin{aligned} F'(x) &amp;=2(x-1)+2(x-2) \\ &amp;\quad+2(x-6) \\ &amp;=6x-18 \end{aligned}" />
 </MathContainer>
 
-Apabila kita samakan **terbitan dengan sifar**, kita dapat <InlineMath math="\hat{x}=3" />. Vektor padanan dan rejanya ialah
+Menyamakan **terbitannya dengan sifar** memberi <InlineMath math="\hat{x}=3" />, iaitu min aritmetik cerapan. Vektor padanan dan rejanya ialah:
 
 <MathContainer>
 <BlockMath math="A\hat{x}=\begin{pmatrix}3\\3\\3\end{pmatrix}" />
 <BlockMath math="A\hat{x}-b=\begin{pmatrix}2\\1\\-3\end{pmatrix}" />
 </MathContainer>
 
-Komponen reja berjumlah sifar, jadi
+Komponen reja bertanda saling meniadakan kepada sifar, memenuhi persamaan normal dan mencapai jumlah kuasa dua ralat terkecil:
 
+<MathContainer>
 <BlockMath math="A^{\mathsf T}(A\hat{x}-b)=2+1-3=0" />
+<BlockMath math="F(3)=4+1+9=14" />
+</MathContainer>
 
-Hasil sifar ini memenuhi persamaan normal.
-
-Memadankan satu pemalar <InlineMath math="x" /> kepada cerapan <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="6" /> bermakna kita meminimumkan <InlineMath math="(x-1)^2+(x-2)^2+(x-6)^2" />. Terbitannya menjadi sifar apabila <InlineMath math="3x=9" />, jadi pemalar terbaik ialah min <InlineMath math="x=3" />, dengan jumlah reja kuasa dua <InlineMath math="4+1+9=14" />.
+Gerakkan garis mendatar <InlineMath math="x" /> pada plot interaktif di bawah untuk melihat jarak tegak dan jumlah kuasa dua reja berubah secara langsung.
 
 <MathVisual
   title={<>Pemalar terbaik bagi <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="6" /></>}
@@ -125,9 +132,11 @@ Memadankan satu pemalar <InlineMath math="x" /> kepada cerapan <InlineMath math=
   }}
 />
 
+Seret <InlineMath math="x" /> ke bawah atau ke atas <InlineMath math="3" /> dan lihat bacaannya meningkat melepasi <InlineMath math="14" /> pada kedua-dua arah. Min terletak tepat pada titik keseimbangan apabila jurang magenta di atas dan di bawah garis hijau kebiruan berjumlah sifar.
+
 ## Norma Reja yang Lain
 
-Norma menentukan **jenis ralat** yang diutamakan oleh padanan.
+Norma menentukan **jenis ralat** yang diutamakan oleh padanan:
 
 | Objektif | Apa yang dikawalnya |
 | --- | --- |
@@ -135,9 +144,9 @@ Norma menentukan **jenis ralat** yang diutamakan oleh padanan.
 | <InlineMath math="\displaystyle\min_x\|Ax-b\|_1=\min_x\sum_{i=1}^{m}\lvert(Ax-b)_i\rvert" /> | Menggunakan penalti linear, jadi reja besar yang sesekali muncul kurang berpengaruh berbanding dengan kehilangan kuasa dua (squared loss). |
 | <InlineMath math="\displaystyle\min_x\|Ax-b\|_\infty=\min_x\max_{1\le i\le m}\lvert(Ax-b)_i\rvert" /> | Meminimumkan reja mutlak yang paling teruk. |
 
-Rumusan <InlineMath math="\ell_1" /> dan <InlineMath math="\ell_\infty" /> boleh ditulis semula sebagai masalah pengaturcaraan linear. Namun, kesesuaiannya tetap bergantung pada proses yang menjana data dan kriteria ralat yang penting bagi aplikasi tersebut.
+Kedua-dua rumusan <InlineMath math="\ell_1" /> dan <InlineMath math="\ell_\infty" /> boleh ditulis semula sebagai pengaturcaraan linear. Norma mana yang paling sesuai bergantung pada proses yang menjana data dan kriteria ralat terpenting bagi kegunaan ini.
 
-Bagi cerapan yang sama, iaitu <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="6" />, norma yang dipilih mengubah pemalar padanan. Kuasa dua terkecil memilih min, kehilangan mutlak memilih median, dan ralat maksimum yang terkecil mengimbangkan jarak ke dua nilai ekstrem.
+Bagi cerapan yang sama, iaitu <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="6" />, menukar norma mengubah pemalar terbaiknya. Kuasa dua terkecil memilih min, kehilangan mutlak memilih median, dan ralat maksimum terkecil mengimbangkan jarak ke dua nilai ekstrem:
 
 | Kriteria | Pemalar optimum | Objektif minimum |
 |---|---|---|
@@ -145,7 +154,7 @@ Bagi cerapan yang sama, iaitu <InlineMath math="1" />, <InlineMath math="2" /> d
 | <InlineMath math="\ell_1" /> | <InlineMath math="2" /> | <InlineMath math="1+0+4=5" /> |
 | <InlineMath math="\ell_\infty" /> | <InlineMath math="(1+6)/2=7/2" /> | <InlineMath math="\max(5/2,3/2,5/2)=5/2" /> |
 
-Norma lain memilih pemalar lain bagi data yang sama. Hasil tambah reja mutlak paling kecil pada median <InlineMath math="2" />, norma Euclidean paling kecil pada min <InlineMath math="3" />, dan reja terbesar paling kecil pada titik tengah julat <InlineMath math="\tfrac{1+6}2=3.5" />.
+Bandingkan ketiga-tiga lengkung objektif secara terus: hasil tambah reja mutlak paling kecil pada median <InlineMath math="2" />, norma Euclidean pada min <InlineMath math="3" />, dan reja terbesar pada titik tengah julat <InlineMath math="3.5" />.
 
 <MathVisual
   title={<>Tiga norma bagi reja <InlineMath math="x\mathbf 1-b" /></>}
@@ -165,20 +174,22 @@ Norma lain memilih pemalar lain bagi data yang sama. Hasil tambah reja mutlak pa
   }}
 />
 
-## Memilih Kaedah Berangka yang Stabil
+Perhatikan bucu tajam pada lengkung ungu <InlineMath math="\ell_1" /> dan lengkung oren <InlineMath math="\ell_\infty" /> berbanding lengkuk licin hijau kebiruan <InlineMath math="\ell_2" />. Oleh sebab <InlineMath math="6" /> terletak jauh daripada <InlineMath math="1" /> dan <InlineMath math="2" />, penalti lebih berat terhadap nilai terpencil menarik minimum magenta beransur-ansur ke kanan, daripada <InlineMath math="2" /> kepada <InlineMath math="3" /> dan <InlineMath math="3.5" />.
 
-Jika <InlineMath math="A" /> mempunyai **pangkat lajur penuh**, peminimum kuasa dua terkecil adalah unik. Persamaan normal kemudian memberikan
+## Kaedah Stabil dan Statistik
+
+Jika <InlineMath math="A" /> mempunyai **pangkat lajur penuh**, peminimum kuasa dua terkecil adalah unik dan memenuhi:
 
 <BlockMath math="\hat{x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}b" />
 
-Identiti ini mencirikan peminimum yang unik apabila <InlineMath math="A" /> mempunyai pangkat lajur penuh. Jangan kira peminimum itu dengan membentuk songsangan secara eksplisit. Pilih kaedah berangka berdasarkan pangkat dan nombor syarat matriks:
+Jangan nilai rumus ini dengan menyongsangkan <InlineMath math="A^{\mathsf T}A" /> secara eksplisit, kerana membentuk <InlineMath math="A^{\mathsf T}A" /> menguasaduakan nombor syarat. Sebaliknya, pilih kaedah berangka mengikut pangkat dan nombor syarat matriks:
 
-- gunakan pemfaktoran <InlineMath math="\mathrm{QR}" /> untuk menyelesaikan masalah kuasa dua terkecil berpangkat penuh dengan stabil
-- gunakan <InlineMath math="\mathrm{SVD}" /> apabila kekurangan pangkat atau nombor syarat yang besar (ill-conditioning) menjadi isu
-- gunakan songsangan pseudo untuk memilih penyelesaian dengan norma minimum apabila peminimum tidak unik
+- Gunakan pemfaktoran <InlineMath math="\mathrm{QR}" /> untuk penyelesaian kuasa dua terkecil berpangkat penuh yang stabil.
+- Gunakan <InlineMath math="\mathrm{SVD}" /> apabila kekurangan pangkat atau nombor syarat besar menjadi isu.
+- Gunakan songsangan pseudo untuk memilih penyelesaian norma minimum apabila peminimum tidak unik.
 
-Ada juga tafsiran statistik yang tepat. Lihat model berikut.
+Kuasa dua terkecil juga membawa tafsiran statistik yang jelas di bawah model hingar Gauss tambahan:
 
 <BlockMath math="b=Ax_*+\varepsilon,\qquad \varepsilon\sim\mathcal{N}(0,\sigma^2I),\quad \sigma^2>0" />
 
-Jika <InlineMath math="A" /> tetap dan ralat Gauss tak bersandar dengan varians yang sama, kuasa dua terkecil memberikan penganggar kebolehjadian maksimum bagi <InlineMath math="x_*" />. Ralat yang berkorelasi, atau ralat dengan varians yang tidak sama, memerlukan pemberat yang mencerminkan kovarians ralat.
+Jika <InlineMath math="A" /> tetap dan ralat Gauss tak bersandar dengan varians sama, kuasa dua terkecil memberikan penganggar kebolehjadian maksimum bagi <InlineMath math="x_*" />. Ralat yang berkorelasi atau mempunyai varians berbeza memerlukan pemberat yang mencerminkan kovarians ralat.
