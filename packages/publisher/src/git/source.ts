@@ -50,9 +50,10 @@ const loadBatch = Effect.fn("AksaraPublisher.loadGitSourceBatch")(function* (
       )
     );
   return yield* Effect.forEach(changes, (change) =>
-    Effect.fromNullishOr(
-      Option.getOrUndefined(MutableHashMap.get(blobs, change.sourcePath))
-    ).pipe(
+    blobs.pipe(
+      MutableHashMap.get(change.sourcePath),
+      Option.getOrUndefined,
+      Effect.fromNullishOr,
       Effect.orDie,
       Effect.map((rawMdx) =>
         CompileDocumentSourceSchema.make({

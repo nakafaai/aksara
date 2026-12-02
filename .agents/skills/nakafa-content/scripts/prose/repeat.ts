@@ -168,21 +168,21 @@ function closestParagraph(
       }
     }
   }
-  const scored = Arr.getSomes(
-    Arr.map(
-      Arr.fromIterable(MutableHashMap.values(shared)),
-      ([other, count]) => {
-        if (other.file === block.file) {
-          return Option.none();
-        }
-        const union =
-          HashSet.size(block.shingles) + HashSet.size(other.shingles) - count;
-        const share = count / union;
-        return share >= SHARED_WORDING
-          ? Option.some([other, share] as const)
-          : Option.none();
+  const scored = shared.pipe(
+    MutableHashMap.values,
+    Arr.fromIterable,
+    Arr.map(([other, count]) => {
+      if (other.file === block.file) {
+        return Option.none();
       }
-    )
+      const union =
+        HashSet.size(block.shingles) + HashSet.size(other.shingles) - count;
+      const share = count / union;
+      return share >= SHARED_WORDING
+        ? Option.some([other, share] as const)
+        : Option.none();
+    }),
+    Arr.getSomes
   );
   return Arr.head(
     Arr.sort(

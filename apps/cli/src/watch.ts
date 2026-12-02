@@ -128,9 +128,10 @@ export const openSelectedWatcher = Effect.fn("AksaraCli.openSelectedWatcher")(
       )
     );
     const streams = Arr.map([...directories], ([directory, watched]) =>
-      Stream.fromPull(
-        Stream.toPull(fileSystem.watch(directory)).pipe(Effect.tap(markReady))
-      ).pipe(
+      fileSystem.watch(directory).pipe(
+        Stream.toPull,
+        Effect.tap(markReady),
+        Stream.fromPull,
         Stream.mapEffect((event) =>
           prepareWatchEvent(watched, event, path, invalidate)
         ),

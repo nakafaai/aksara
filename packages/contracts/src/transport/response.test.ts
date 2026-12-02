@@ -22,14 +22,10 @@ describe("publication responses", () => {
       for (const response of successes) {
         expect(accepts(response), response.operation).toBe(true);
       }
-      const decoded = yield* decodePublicationResponse(
-        Option.getOrUndefined(
-          Arr.findFirst(
-            successes,
-            ({ operation }) => operation === "stageSnapshot"
-          )
-        )
-      );
+      const decoded = yield* Arr.findFirst(
+        successes,
+        ({ operation }) => operation === "stageSnapshot"
+      ).pipe(Option.getOrUndefined, decodePublicationResponse);
       expect(decoded).toMatchObject({ ok: true, operation: "stageSnapshot" });
     })
   );

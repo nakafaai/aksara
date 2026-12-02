@@ -73,8 +73,8 @@ function denatureLab<E>(rich: RichSlot<E>) {
         time: TextSchema,
         view: TextSchema,
       }),
-      ph: Schema.optionalKey(sliderOf(PhSchema)),
-      temperature: Schema.optionalKey(sliderOf(TemperatureSchema)),
+      ph: PhSchema.pipe(sliderOf, Schema.optionalKey),
+      temperature: TemperatureSchema.pipe(sliderOf, Schema.optionalKey),
     }).check(
       Schema.makeFilter(
         ({ enzymes, labels, ph, temperature }) =>

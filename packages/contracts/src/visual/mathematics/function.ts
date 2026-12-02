@@ -24,9 +24,9 @@ function relationVisualizer<E>(rich: RichSlot<E>) {
   return figure(
     Schema.Struct({
       accessibilityLabel: TextSchema,
-      codomain: Schema.Array(relationElement(rich)),
+      codomain: rich.pipe(relationElement, Schema.Array),
       codomainLabel: rich,
-      domain: Schema.Array(relationElement(rich)),
+      domain: rich.pipe(relationElement, Schema.Array),
       domainLabel: rich,
       mappings: Schema.Array(
         Schema.Struct({ from: TextSchema, to: TextSchema })

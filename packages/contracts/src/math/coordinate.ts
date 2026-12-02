@@ -19,9 +19,10 @@ import {
 } from "#contracts/math/rational";
 import type { SpaceMathFrame } from "#contracts/math/space";
 
-export const ScenePathSchema = Schema.mutable(
-  Schema.Array(Schema.Union([Schema.Finite, Schema.String]))
-);
+export const ScenePathSchema = Schema.Union([
+  Schema.Finite,
+  Schema.String,
+]).pipe(Schema.Array, Schema.mutable);
 export type ScenePath = typeof ScenePathSchema.Type;
 
 /** One ordered exact coordinate projected from a complete visual scene. */

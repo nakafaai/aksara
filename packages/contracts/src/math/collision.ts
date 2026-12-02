@@ -20,7 +20,7 @@ function uniquePaths(paths: readonly ScenePath[]) {
   for (const path of paths) {
     MutableHashMap.set(byText, encodeJsonText(path), path);
   }
-  return Arr.fromIterable(MutableHashMap.values(byText));
+  return byText.pipe(MutableHashMap.values, Arr.fromIterable);
 }
 
 /** Finds reportable scene coordinates that collapse on the same axis. */

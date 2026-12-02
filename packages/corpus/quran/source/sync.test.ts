@@ -152,9 +152,11 @@ layer(quranSyncFixtureLayer)("German Quran source sync", (it) => {
           }),
           prior,
         });
-        const failure = yield* Effect.fromOption(
-          Result.getFailure(result.outcome)
-        ).pipe(Effect.orDie);
+        const failure = yield* result.outcome.pipe(
+          Result.getFailure,
+          Effect.fromOption,
+          Effect.orDie
+        );
 
         expect(failure).toMatchObject({
           phase: "write",
@@ -183,9 +185,11 @@ layer(quranSyncFixtureLayer)("German Quran source sync", (it) => {
                 : fileSystem.rename(source, target),
           }),
         });
-        const failure = yield* Effect.fromOption(
-          Result.getFailure(result.outcome)
-        ).pipe(Effect.orDie);
+        const failure = yield* result.outcome.pipe(
+          Result.getFailure,
+          Effect.fromOption,
+          Effect.orDie
+        );
 
         expect(failure).toMatchObject({
           phase: "write",

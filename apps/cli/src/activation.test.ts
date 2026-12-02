@@ -12,8 +12,9 @@ import { gitBundle } from "#test/target";
 const ActivationCallsSchema = Schema.Struct({
   endpoint: Schema.mutableKey(Schema.String),
   fetches: Schema.mutableKey(Schema.Finite),
-  renderer: Schema.mutableKey(
-    Schema.UndefinedOr(RendererManifestEnvelopeSchema)
+  renderer: RendererManifestEnvelopeSchema.pipe(
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
   token: Schema.mutableKey(Schema.String),
 });

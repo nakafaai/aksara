@@ -11,7 +11,7 @@ export const MESH_CELLS = 96;
  */
 export const SampleGridSchema = Schema.Struct({
   columns: Schema.Int,
-  points: Schema.Array(Schema.Option(SamplePointSchema)),
+  points: SamplePointSchema.pipe(Schema.Option, Schema.Array),
   rows: Schema.Int,
 });
 export type SampleGrid = typeof SampleGridSchema.Type;
