@@ -99,9 +99,9 @@ export const DEPENDENCY_HOLDS: readonly DependencyHold[] = [
     cohort: "TypeScript",
     dependency: "tsrs",
     reason:
-      "tsrs is the Rust port of the TypeScript 7.1 compiler: every typecheck, package build, language server, and AST reader runs it, pinned to 7.1.0-beta.tsrs5, the newest release that @effect/tsgo 0.74.1 patches. 7.1.0-beta.tsrs7 is the latest release and waits for @effect/tsgo 0.74.3 (or newer) on npm, because every typecheck runs the patched compiler.",
+      "tsrs is the Rust port of the TypeScript 7.1 compiler: every typecheck, package build, language server, and AST reader runs it, pinned to 7.1.0-beta.tsrs5, the newest release that @effect/tsgo 0.74.1 patches. 7.1.0-beta.tsrs8 is the latest release and waits for a newer @effect/tsgo release on npm, because every typecheck runs the patched compiler.",
     registry: "tsrs@latest",
-    reviewedLatest: "7.1.0-beta.tsrs7",
+    reviewedLatest: "7.1.0-beta.tsrs8",
     source: "catalog",
   },
   {
