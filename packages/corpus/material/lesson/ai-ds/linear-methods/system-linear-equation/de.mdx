@@ -13,6 +13,8 @@ Angenommen, wir möchten eine Kurve an Messdaten anpassen. Häufig gibt es mehr 
 
 Ein System heißt überbestimmt, wenn die Anzahl <InlineMath math="m" /> der Gleichungen größer als die Anzahl <InlineMath math="n" /> der Unbekannten ist, also <InlineMath math="m > n" /> gilt. Ein solches System kann eine exakte Lösung besitzen. Messdaten liegen meist nicht genau auf dem gewählten Modell.
 
+> Mehr Gleichungen als Unbekannte bedeuten nicht automatisch, dass ein System unbrauchbar ist. Sobald Messrauschen <InlineMath math="b" /> leicht aus dem Spaltenraum von <InlineMath math="A" /> drückt, scheitert exakte Interpolation und die Methode der kleinsten Quadrate projiziert <InlineMath math="b" /> auf das nächstgelegene Modell.
+
 ## Quadratische Anpassung an sieben Messwerte
 
 Betrachten wir <InlineMath math="7" /> Datenpunkte, an die ein **quadratisches Polynom** angepasst werden soll.
@@ -30,7 +32,7 @@ Gesucht ist eine Parabel der Form:
 
 Unbekannt sind die <InlineMath math="3" /> Parameter <InlineMath math="a_2" /> (quadratischer Koeffizient), <InlineMath math="a_1" /> (linearer Koeffizient) und <InlineMath math="a_0" /> (konstanter Term).
 
-## Aufstellen des Gleichungssystems
+### Aufstellen des Gleichungssystems
 
 Setzen wir jedes Paar <InlineMath math="(t_i,y_i)" /> in das Polynom ein, entsteht **jeweils eine Gleichung**. Die <InlineMath math="7" /> Beobachtungen liefern somit <InlineMath math="7" /> Gleichungen für nur <InlineMath math="3" /> unbekannte Koeffizienten.
 
@@ -56,7 +58,7 @@ Nach dem Auswerten der Potenzen von <InlineMath math="t_i" /> ergibt sich:
 <BlockMath math="9a_2 + 3a_1 + a_0 = 15{,}8" />
 </MathContainer>
 
-## Matrixform
+### Matrixform
 
 Das obige Gleichungssystem kann in der **Matrixform** <InlineMath math="A \cdot x = b" /> geschrieben werden.
 
@@ -70,7 +72,9 @@ Für ein quadratisches Modell mit <InlineMath math="m" /> Datenpunkten hat diese
 
 In diesem Beispiel hat die Matrix <InlineMath math="A" /> die Größe <InlineMath math="7 \times 3" />, der Koeffizientenvektor <InlineMath math="x" /> die Größe <InlineMath math="3 \times 1" />. Es gibt also <InlineMath math="7" /> Gleichungen für <InlineMath math="3" /> Unbekannte.
 
-Eine exakte Lösung existiert genau dann, wenn <InlineMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" /> gilt. Die Matrixgrößen allein entscheiden das nicht.
+Die Matrixgrößen allein entscheiden noch nicht, ob eine exakte Lösung existiert. Lösbarkeit verlangt denselben Rang für Koeffizientenmatrix und erweiterte Matrix:
+
+<BlockMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" />
 
 Die drei Spalten von <InlineMath math="A" /> sind linear unabhängig. Ein Polynom <InlineMath math="c_2t^2+c_1t+c_0" /> vom Grad höchstens <InlineMath math="2" />, das an allen sieben verschiedenen Werten <InlineMath math="t_i" /> verschwindet, muss nämlich das Nullpolynom sein. Daher gilt <InlineMath math="\operatorname{rank}(A)=3" />.
 
@@ -78,11 +82,17 @@ Durch das Anfügen von <InlineMath math="b" /> entsteht die erweiterte Matrix <I
 
 <BlockMath math="\det\begin{pmatrix}9&-3&1&-2{,}2\\4&-2&1&-4{,}2\\1&-1&1&-4{,}2\\0&0&1&-1{,}8\end{pmatrix}=-\frac45" />
 
-Dieser von null verschiedene Minor zeigt, dass <InlineMath math="\operatorname{rank}(A\mid b)=4" /> gilt.
+Dieser von null verschiedene Minor erhöht den Rang der erweiterten Matrix auf <InlineMath math="4" />, was streng über dem Rang von <InlineMath math="A" /> liegt:
 
-Da <InlineMath math="\operatorname{rank}(A) \ne \operatorname{rank}(A\mid b)" /> gilt, **hat das System keine exakte Lösung**. Kein einziges quadratisches Polynom verläuft durch alle <InlineMath math="7" /> Beobachtungen.
+<BlockMath math="\operatorname{rank}(A)=3 \neq 4=\operatorname{rank}(A\mid b)" />
 
-Eine Parabel durch drei der Punkte kann andere trotzdem verfehlen. Die Parabel durch <InlineMath math="t=-3" />, <InlineMath math="-2" /> und <InlineMath math="-1" /> ist <InlineMath math="y=t^2+3t-2{,}2" />, und sie geht zufällig auch durch <InlineMath math="t=1" /> und <InlineMath math="t=3" />. Bei <InlineMath math="t=0" /> liefert sie <InlineMath math="-2{,}2" /> statt <InlineMath math="-1{,}8" /> und bei <InlineMath math="t=2" /> den Wert <InlineMath math="7{,}8" /> statt <InlineMath math="8{,}2" />, also passt keine einzelne Parabel zu allen sieben Punkten.
+Da die beiden Ränge nicht übereinstimmen, **hat das System keine exakte Lösung**. Kein einziges quadratisches Polynom verläuft durch alle <InlineMath math="7" /> Beobachtungen.
+
+Eine Parabel durch drei der Punkte kann andere trotzdem verfehlen. Die drei Punkte bei <InlineMath math="t=-3" />, <InlineMath math="-2" /> und <InlineMath math="-1" /> legen genau eine Parabel fest:
+
+<BlockMath math="y=t^2+3t-2{,}2" />
+
+Diese Kurve trifft zufällig auch <InlineMath math="t=1" /> und <InlineMath math="t=3" />. Bei <InlineMath math="t=0" /> liefert sie jedoch <InlineMath math="-2{,}2" /> statt <InlineMath math="-1{,}8" /> und bei <InlineMath math="t=2" /> den Wert <InlineMath math="7{,}8" /> statt <InlineMath math="8{,}2" />, sodass keine einzelne Parabel zu allen sieben Punkten passt.
 
 <MathVisual
   title={<>Die Parabel <InlineMath math="y=t^2+3t-2{,}2" /> verfehlt zwei Beobachtungen</>}
@@ -104,11 +114,17 @@ Eine Parabel durch drei der Punkte kann andere trotzdem verfehlen. Die Parabel d
   }}
 />
 
+Achte auf die beiden magentafarbenen Punkte, die bei <InlineMath math="t=0" /> und <InlineMath math="t=2" /> um <InlineMath math="0{,}4" /> über der violetten Kurve liegen. Weil bereits drei Punkte eine Parabel eindeutig festlegen, erzwingt der exakte Verlauf durch die fünf grauen Punkte unvermeidliche Abweichungen bei den übrigen beiden.
+
 ## Lösung mit kleinsten Quadraten
 
 Besitzt ein überbestimmtes System keine exakte Lösung, bestimmen wir das Polynom, das den Beobachtungen im Sinne der **kleinsten Quadrate** am nächsten liegt.
 
-Für die Beobachtung <InlineMath math="i" /> ist das vertikale Residuum <InlineMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />. Die Methode der kleinsten Quadrate wählt die Koeffizienten so, dass <Highlight>die Summe der quadrierten Residuen minimal wird</Highlight>:
+Für jede Beobachtung <InlineMath math="i" /> misst das vertikale Residuum <InlineMath math="r_i" /> den Abstand zwischen Messwert und Parabel:
+
+<BlockMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />
+
+Die Methode der kleinsten Quadrate wählt die Koeffizienten so, dass <Highlight>die Summe der quadrierten Residuen minimal wird</Highlight>:
 
 <BlockMath math="\min_{a_2,a_1,a_0}\sum_{i=1}^{7}\left[y_i-(a_2t_i^2+a_1t_i+a_0)\right]^2" />
 
@@ -202,3 +218,5 @@ Die Residuen der Ausgleichsrechnung sind klein und wechseln das Vorzeichen: <Inl
     },
   ]}
 />
+
+Alle sieben Residuenpunkte bleiben eng innerhalb von <InlineMath math="\pm 0{,}23" /> um die Nulllinie und wechseln ihr Vorzeichen ohne verbleibenden Trend. Diese ausgewogene Streuung bestätigt, dass das quadratische Modell die Krümmung der Daten erfasst und nur kleine, sich aufhebende Fehler übrig lässt.

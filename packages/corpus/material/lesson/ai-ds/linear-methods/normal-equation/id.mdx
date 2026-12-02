@@ -21,7 +21,11 @@ Peminimumnya memenuhi sistem linear berikut:
 
 Persamaan ini disebut **persamaan normal** karena residual pada titik minimum <Highlight>bersifat normal, atau tegak lurus, terhadap ruang kolom</Highlight> <InlineMath math="A" />.
 
-Untuk contoh di akhir pelajaran ini, <InlineMath math="\|Ax-b\|_2^2=(x-2)^2+(2x-1)^2=5x^2-8x+5" />. Minimumnya berada saat turunan <InlineMath math="10x-8" /> bernilai nol, dan itu persis persamaan normal <InlineMath math="A^TAx=A^Tb" />, di sini <InlineMath math="5x=4" />.
+Untuk contoh di akhir pelajaran ini, kuadrat residualnya membentuk fungsi kuadrat dalam <InlineMath math="x" />:
+
+<BlockMath math="\|Ax - b\|_2^2 = (x - 2)^2 + (2x - 1)^2 = 5x^2 - 8x + 5" />
+
+Minimumnya berada saat turunan <InlineMath math="10x-8" /> bernilai nol, sesuai dengan persamaan normal <InlineMath math="A^TAx=A^Tb" />, di sini <InlineMath math="5x=4" />.
 
 <MathVisual
   title={<>Fungsi objektif <InlineMath math="5x^2-8x+5" /> dan minimumnya</>}
@@ -43,11 +47,13 @@ Untuk contoh di akhir pelajaran ini, <InlineMath math="\|Ax-b\|_2^2=(x-2)^2+(2x-
   }}
 />
 
+Perhatikan titik puncak magenta di dasar kurva ungu. Bergeser sedikit ke kiri atau kanan dari <InlineMath math="x = \tfrac45" /> langsung menaikkan nilai kurva, sehingga syarat kemiringan nol dari persamaan normal mengunci minimum global <InlineMath math="\tfrac95" />.
+
 ## Kuadrat Terkecil dan Persamaan Normal
 
 Vektor <InlineMath math="\hat{x} \in \mathbb{R}^n" /> meminimumkan <InlineMath math="\|A \cdot x - b\|_2^2" /> jika dan hanya jika memenuhi <InlineMath math="A^T A \cdot \hat{x} = A^T b" />. Jadi, masalah optimasi dan persamaan normal memiliki **himpunan solusi yang sama**. Kesetaraan itulah yang mengubah masalah minimisasi menjadi sistem linear yang dapat diselesaikan dengan eliminasi atau faktorisasi.
 
-## Residual Tegak Lurus terhadap Ruang Kolom
+### Residual Tegak Lurus terhadap Ruang Kolom
 
 Ketika <InlineMath math="\hat{x}" /> meminimumkan <InlineMath math="\|A\hat{x} - b\|_2^2" />, vektor residual <InlineMath math="A\hat{x} - b" /> **tegak lurus terhadap setiap vektor** dalam ruang kolom <InlineMath math="A" />.
 
@@ -67,7 +73,9 @@ Karena kesamaan ini berlaku untuk setiap vektor <InlineMath math="x" />, vektor 
 
 Dengan memindahkan suku, kita memperoleh <InlineMath math="A^TA\hat{x}=A^Tb" />, yaitu persamaan normal.
 
-## Pembuktian Menggunakan Teorema Pythagoras
+> Pencocokan terbaik bukanlah titik tanpa galat sama sekali, karena data yang berlebih jarang berada tepat di dalam ruang kolom. Titik terbaiknya adalah saat vektor galat yang tersisa bertemu setiap prediksi yang mungkin secara tegak lurus.
+
+### Pembuktian Menggunakan Teorema Pythagoras
 
 Kita juga bisa memverifikasi hasil ini dengan cara yang berbeda. Misalkan <InlineMath math="\hat{x}" /> adalah solusi sistem persamaan normal dan <InlineMath math="x" /> adalah sembarang vektor di <InlineMath math="\mathbb{R}^n" />.
 
@@ -95,7 +103,7 @@ Persamaan normal konsisten untuk setiap matriks <InlineMath math="A \in \mathbb{
 
 <BlockMath math="\operatorname{rank}(A)=n" />
 
-Dalam kondisi tersebut, <InlineMath math="A^{\mathsf T}A" /> dapat diinverskan dan
+Dalam kondisi itu, <InlineMath math="A^{\mathsf T}A" /> dapat diinverskan dan
 
 <BlockMath math="\hat{x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}b" />
 
@@ -103,9 +111,13 @@ Jika <InlineMath math="A" /> tidak berperingkat penuh, persamaan normal tetap me
 
 <BlockMath math="\hat{x}+\ker(A)" />
 
-Semua vektor parameter tersebut menghasilkan vektor hasil pencocokan <InlineMath math="A\hat{x}" /> yang sama.
+Semua vektor parameter ini menghasilkan vektor hasil pencocokan <InlineMath math="A\hat{x}" /> yang sama.
 
-Saat <InlineMath math="A" /> tidak berperingkat kolom penuh, peminimumnya tidak tunggal. Untuk <InlineMath math="A=\begin{pmatrix}1&2\\2&4\end{pmatrix}" /> dan <InlineMath math="b=(1,2)" />, setiap <InlineMath math="x" /> dengan <InlineMath math="x_1+2x_2=1" /> menyelesaikan <InlineMath math="Ax=b" /> secara eksak. Di antara semuanya, <InlineMath math="(\tfrac15,\tfrac25)" /> punya norma terkecil, karena vektor itu tegak lurus dengan garisnya.
+Saat <InlineMath math="A" /> tidak berperingkat kolom penuh, peminimumnya tidak tunggal. Perhatikan sistem berperingkat satu berikut:
+
+<BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}, \qquad b = \begin{pmatrix} 1 \\ 2 \end{pmatrix}" />
+
+Setiap <InlineMath math="x" /> dengan <InlineMath math="x_1+2x_2=1" /> menyelesaikan <InlineMath math="Ax=b" /> secara eksak. Di antara semuanya, <InlineMath math="(\tfrac15,\tfrac25)" /> punya norma terkecil karena vektor ini tegak lurus terhadap garis solusi.
 
 <MathVisual
   title={<>Satu garis penuh berisi peminimum</>}
@@ -128,7 +140,9 @@ Saat <InlineMath math="A" /> tidak berperingkat kolom penuh, peminimumnya tidak 
   }}
 />
 
-## Pembuktian Ruang Nol dan Sifat Definit
+Setiap titik di sepanjang garis hijau toska memberi hasil prediksi <InlineMath math="b" /> yang sama persis. Ruas oranye menyentuh garis secara tegak lurus di <InlineMath math="(\tfrac15,\tfrac25)" />, memilih satu solusi bernorma terkecil dari tak hingga banyak peminimum.
+
+### Pembuktian Ruang Nol dan Sifat Definit
 
 Untuk setiap <InlineMath math="z\in\mathbb{R}^n" />,
 
@@ -144,15 +158,7 @@ Jadi,
 
 **Kesamaan ruang nol** ini menunjukkan bahwa <InlineMath math="A^{\mathsf T}A" /> positif definit tepat ketika <InlineMath math="A" /> memiliki peringkat kolom penuh.
 
-## Peringatan numerik
-
-Sifat positif definit memberikan keunikan dan memungkinkan penyelesaian Cholesky, tetapi **tidak menjamin kondisi numerik yang baik**. Untuk matriks berperingkat kolom penuh,
-
-<BlockMath math="\kappa_2(A^{\mathsf T}A)=\kappa_2(A)^2" />
-
-Pembentukan <InlineMath math="A^{\mathsf T}A" /> secara langsung dapat memperbesar kepekaan dan efek pembulatan. Rumus invers membuktikan sebuah identitas aljabar. Dalam perangkat lunak, gunakan <InlineMath math="\mathrm{QR}" /> untuk kuadrat terkecil berperingkat penuh dan <InlineMath math="\mathrm{SVD}" /> ketika matriks kekurangan peringkat atau memiliki kondisi yang sangat buruk.
-
-## Contoh Dua Pengamatan
+### Contoh Dua Pengamatan
 
 Misalkan <InlineMath math="A=(1,2)^T" /> dan <InlineMath math="b=(2,1)^T" />. Satu parameter skalar tidak dapat memenuhi kedua pengamatan. Persamaan pertama meminta <InlineMath math="x=2" />, sedangkan persamaan kedua meminta <InlineMath math="x=1/2" />. Solusi kuadrat terkecil meminimumkan jumlah **kuadrat residual** kedua pengamatan.
 
@@ -197,3 +203,13 @@ Residual tegak lurus terhadap garis yang memuat semua prediksi. Perpindahan di s
     "distance": <InlineMath math="\|Ax-b\|_2^2" />,
   }}
 />
+
+Geser slider mendekati <InlineMath math="x = 0{,}8" /> dan amati ruas residual magenta berputar hingga tegak lurus terhadap garis hijau toska di <InlineMath math="A\hat x" />. Tepat di posisi itu, nilai kuadrat jarak menyentuh titik terendahnya <InlineMath math="\tfrac95" />.
+
+## Peringatan numerik
+
+Sifat positif definit memberikan keunikan dan memungkinkan penyelesaian Cholesky, tetapi **tidak menjamin kondisi numerik yang baik**. Untuk matriks berperingkat kolom penuh,
+
+<BlockMath math="\kappa_2(A^{\mathsf T}A)=\kappa_2(A)^2" />
+
+Pembentukan <InlineMath math="A^{\mathsf T}A" /> secara langsung dapat memperbesar kepekaan dan efek pembulatan. Rumus invers membuktikan sebuah identitas aljabar. Dalam perangkat lunak, gunakan <InlineMath math="\mathrm{QR}" /> untuk kuadrat terkecil berperingkat penuh dan <InlineMath math="\mathrm{SVD}" /> ketika matriks kekurangan peringkat atau memiliki kondisi yang sangat buruk.

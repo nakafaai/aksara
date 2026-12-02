@@ -15,17 +15,23 @@ Eine quadratische Gleichung mit einem <Highlight>gemischten Term</Highlight> nen
 <BlockMath math="A = \begin{pmatrix} a & b/2 \\ b/2 & c \end{pmatrix}" />
 </MathContainer>
 
-Da <InlineMath math="A" /> reell und symmetrisch ist, besitzt die Matrix reelle Eigenwerte <InlineMath math="\lambda_1,\lambda_2" /> und eine Orthonormalbasis aus Eigenvektoren <InlineMath math="v_1,v_2" />. Wir setzen <InlineMath math="S=(v_1\quad v_2)" />. Dann gelten <InlineMath math="S^TS=I" /> und <InlineMath math="S^TAS=\operatorname{diag}(\lambda_1,\lambda_2)" />.
+Da <InlineMath math="A" /> reell und symmetrisch ist, besitzt die Matrix reelle Eigenwerte <InlineMath math="\lambda_1,\lambda_2" /> und eine Orthonormalbasis aus Eigenvektoren <InlineMath math="v_1,v_2" />. Fasst du diese Eigenvektoren in <InlineMath math="S=(v_1\quad v_2)" /> zusammen, gilt
 
-Für die Gleichung <InlineMath math="x^TAx+p^Tx+f=0" /> verwenden wir die gedrehten Koordinaten <InlineMath math="\xi=S^Tx" /> und den gedrehten linearen Koeffizienten <InlineMath math="(\delta,\epsilon)^T=S^Tp" />. Dadurch verschwindet der gemischte Term:
+<BlockMath math="S^T S = I, \qquad S^T A S = \operatorname{diag}(\lambda_1, \lambda_2)" />
+
+Betrachte nun den allgemeinen Kegelschnitt mit den gedrehten Koordinaten <InlineMath math="\xi=S^Tx" /> und dem gedrehten linearen Koeffizienten <InlineMath math="(\delta,\epsilon)^T=S^Tp" />:
+
+<BlockMath math="x^T A x + p^T x + f = 0" />
+
+Durch <InlineMath math="x = S\xi" /> verschwindet der gemischte Term vollständig:
 
 <MathContainer>
 <BlockMath math="\lambda_1 \xi_1^2 + \lambda_2 \xi_2^2 + \delta \xi_1 + \epsilon \xi_2 + f = 0" />
 </MathContainer>
 
-## Quadratische Ergänzung
+## Quadratische Form zentrieren
 
-Für beide Variablen mit <InlineMath math="\lambda_1, \lambda_2 \neq 0" /> wird die Vervollständigung des Quadratprozesses separat durchgeführt:
+Für beide Variablen mit <InlineMath math="\lambda_1, \lambda_2 \neq 0" /> führen wir die quadratische Ergänzung getrennt durch.
 
 Benenne die Klammern der quadratischen Ergänzung, damit die **addierten und subtrahierten Terme** sichtbar bleiben:
 
@@ -58,6 +64,8 @@ Damit gilt
 
 Die Vorzeichen von <InlineMath math="\lambda_1" />, <InlineMath math="\lambda_2" /> und <InlineMath math="\gamma" /> entscheiden, ob die reelle Lösungsmenge eine Ellipse, Hyperbel, Parabel, ein entarteter Kegelschnitt oder leer ist. Die nächsten beiden Fälle setzen <InlineMath math="\gamma>0" /> voraus.
 
+> Hinter jedem gedrehten Kegelschnitt stecken nur eine Drehung und eine Verschiebung. Die Diagonalisierung von <InlineMath math="A" /> streicht den gemischten Term, und die quadratische Ergänzung verschiebt das Zentrum in den Ursprung, sodass die Vorzeichen der Eigenwerte den Typ sofort verraten.
+
 ## Kurvenklassifizierung
 
 Bei **positiver verschobener Konstante** <InlineMath math="\gamma" /> ergeben zwei positive Eigenwerte eine Ellipse, Eigenwerte mit entgegengesetzten Vorzeichen eine Hyperbel. Bei einem Eigenwert null muss der verbleibende lineare Term geprüft werden: Nur mit einem Koeffizienten ungleich null entsteht eine Parabel.
@@ -70,7 +78,9 @@ Wenn <InlineMath math="\lambda_1 > 0" /> und <InlineMath math="\lambda_2 > 0" />
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} + \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-Mit Halbachsenlängen <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> in Richtung <InlineMath math="v_1" /> und <InlineMath math="r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" /> in Richtung <InlineMath math="v_2" />.
+Die Halbachsenlängen entlang <InlineMath math="v_1" /> und <InlineMath math="v_2" /> lauten
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" />
 
 <MathVisual
   title={<>Ellipse in den Koordinaten <InlineMath math="\xi_1,\xi_2" /></>}
@@ -98,6 +108,8 @@ Mit Halbachsenlängen <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /
   }}
 />
 
+Sieh dir an, wie die Ellipse gerade auf den gedrehten Achsen <InlineMath math="\xi_1" /> und <InlineMath math="\xi_2" /> um ihr Zentrum <InlineMath math="(m_1, m_2)" /> liegt. Ohne den gemischten Term fallen längster und kürzester Durchmesser exakt mit den Eigenvektorrichtungen zusammen.
+
 ### Eigenwerte mit entgegengesetzten Vorzeichen
 
 Wenn <InlineMath math="\lambda_1 > 0" /> und <InlineMath math="\lambda_2 < 0" />, ist der gebildete Kegelschnitt eine **Hyperbel**:
@@ -106,7 +118,9 @@ Wenn <InlineMath math="\lambda_1 > 0" /> und <InlineMath math="\lambda_2 < 0" />
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} - \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-Mit Halbachsenlängen <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> in Richtung <InlineMath math="v_1" /> und <InlineMath math="r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" /> in Richtung <InlineMath math="v_2" />.
+Hier lauten die Halbachsenlängen entlang <InlineMath math="v_1" /> und <InlineMath math="v_2" />
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" />
 
 <MathVisual
   title={<>Hyperbel in den Koordinaten <InlineMath math="\xi_1,\xi_2" /></>}
@@ -137,6 +151,8 @@ Mit Halbachsenlängen <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /
     ],
   }}
 />
+
+Die beiden orangen Äste öffnen sich symmetrisch über <InlineMath math="\xi_1" /> zwischen den beiden violetten Asymptoten. Diese offene zweigeteilte Form entsteht unmittelbar aus den entgegengesetzten Vorzeichen von <InlineMath math="\lambda_1" /> und <InlineMath math="\lambda_2" />.
 
 ### Ein Eigenwert Null
 
@@ -185,6 +201,8 @@ Nach dem Auflösen nach <InlineMath math="\xi_2" /> ist die **Parabelform** unmi
   }}
 />
 
+Die Kurve öffnet sich entlang der Richtung <InlineMath math="\xi_2" /> zum Eigenwert null und krümmt sich quadratisch in <InlineMath math="\xi_1" />. Ohne zweiten quadratischen Term schließt sich die Kurve weder zu einer Ellipse noch spaltet sie sich in zwei Äste.
+
 ## Einen zweidimensionalen Kegelschnitt drehen und verschieben
 
 Wir betrachten die Gleichung
@@ -201,7 +219,11 @@ Die Eigenpaare lauten
 <BlockMath math="S=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix},\qquad \xi=S^Tx" />
 </MathContainer>
 
-Der **Mittelpunkt in den ursprünglichen Koordinaten** ist <InlineMath math="h=(1,-1)^T" />, denn <InlineMath math="2Ah+p=0" />. In den gedrehten Koordinaten gilt <InlineMath math="m=S^Th=(1/\sqrt5,-3/\sqrt5)^T" />. Mit <InlineMath math="\eta=\xi-m" /> wird die Gleichung zu
+Der **Mittelpunkt in den ursprünglichen Koordinaten** ist <InlineMath math="h=(1,-1)^T" />, denn <InlineMath math="2Ah+p=0" />. In den gedrehten Koordinaten liegt das Zentrum bei
+
+<BlockMath math="m = S^T h = \left(\frac{1}{\sqrt{5}}, -\frac{3}{\sqrt{5}}\right)^T" />
+
+Mit <InlineMath math="\eta=\xi-m" /> wird die Gleichung zu
 
 <MathContainer>
 <BlockMath math="6\eta_1^2+\eta_2^2=12" />
@@ -222,7 +244,12 @@ Schreibt man dieselbe Gleichung eintragsweise aus, erhält man:
 
 <BlockMath math="\sum_{j=1}^n\sum_{k=1}^n x_ja_{jk}x_k +\sum_{j=1}^n b_jx_j+c=0" />
 
-Wenn <InlineMath math="A \in \mathbb{R}^{n \times n}" /> symmetrisch und <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" /> eine Orthonormalbasis von Eigenvektoren mit <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" /> ist, dann ermöglicht die Orthonormalmatrix <InlineMath math="S = (v_1 \quad \ldots \quad v_n)" /> die Diagonalisierung <InlineMath math="A \cdot S = S \cdot \Lambda" /> oder <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />.
+Sei <InlineMath math="A \in \mathbb{R}^{n \times n}" /> symmetrisch mit einer Orthonormalbasis von Eigenvektoren <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" />. Fasst du diese Eigenvektoren als Spalten der orthogonalen Matrix <InlineMath math="S" /> zusammen, diagonalisiert sie <InlineMath math="A" />:
+
+<MathContainer>
+<BlockMath math="A \cdot v_i = \lambda_i \cdot v_i, \qquad S = (v_1 \quad \ldots \quad v_n)" />
+<BlockMath math="A \cdot S = S \cdot \Lambda, \qquad \Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />
+</MathContainer>
 
 Verwende die gedrehten Koordinaten <InlineMath math="\xi=S^Tx" /> und setze <InlineMath math="\mu=S^Tb" />. Die Koordinaten <InlineMath math="\xi\in\mathbb R^n" /> der Punkte auf <InlineMath math="Q" /> erfüllen:
 

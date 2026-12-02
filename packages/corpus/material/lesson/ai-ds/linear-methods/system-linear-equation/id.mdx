@@ -13,6 +13,8 @@ Misalkan kita ingin mencocokkan kurva dengan data hasil pengukuran. Sering kali 
 
 Sebuah sistem disebut berlebih ketika jumlah persamaan <InlineMath math="m" /> lebih besar daripada jumlah variabel <InlineMath math="n" />, sehingga <InlineMath math="m > n" />. Sistem seperti ini masih dapat memiliki solusi eksak. Pada data pengukuran, titik-titiknya biasanya tidak persis mengikuti model yang dipilih.
 
+> Jumlah persamaan yang lebih banyak daripada variabel tidak berarti sistemnya rusak. Ketika derau pengukuran mendorong <InlineMath math="b" /> sedikit keluar dari ruang kolom <InlineMath math="A" />, interpolasi eksak gagal dan kuadrat terkecil mengambil alih dengan memproyeksikan <InlineMath math="b" /> ke model terdekat yang dapat dicapai.
+
 ## Pencocokan Kuadrat untuk Tujuh Pengamatan
 
 Perhatikan <InlineMath math="7" /> titik data yang akan dicocokkan dengan sebuah **polinom kuadrat**.
@@ -30,7 +32,7 @@ Kita mencari parabola berbentuk:
 
 Parameter yang belum diketahui berjumlah <InlineMath math="3" />, yaitu <InlineMath math="a_2" /> (koefisien kuadrat), <InlineMath math="a_1" /> (koefisien linear), dan <InlineMath math="a_0" /> (suku konstanta).
 
-## Menyusun Sistem Persamaan
+### Menyusun Sistem Persamaan
 
 Substitusi setiap pasangan <InlineMath math="(t_i,y_i)" /> ke dalam polinom menghasilkan satu persamaan. Jadi, <InlineMath math="7" /> pengamatan memberikan <InlineMath math="7" /> persamaan untuk hanya <InlineMath math="3" /> **koefisien yang belum diketahui**.
 
@@ -56,7 +58,7 @@ Setelah menghitung pangkat setiap <InlineMath math="t_i" />, sistemnya menjadi:
 <BlockMath math="9a_2 + 3a_1 + a_0 = 15{,}8" />
 </MathContainer>
 
-## Bentuk Matriks
+### Bentuk Matriks
 
 Sistem persamaan di atas bisa ditulis dalam **bentuk matriks** <InlineMath math="A \cdot x = b" />.
 
@@ -70,19 +72,27 @@ Untuk model kuadrat dengan <InlineMath math="m" /> titik data, susunan yang sama
 
 Dalam contoh ini, matriks <InlineMath math="A" /> berukuran <InlineMath math="7 \times 3" /> dan vektor koefisien <InlineMath math="x" /> berukuran <InlineMath math="3 \times 1" />. Jadi, ada <InlineMath math="7" /> persamaan untuk <InlineMath math="3" /> variabel.
 
-Solusi eksak ada tepat ketika <InlineMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" />. Ukuran matriks saja belum menentukan hal itu.
+Ukuran matriks saja belum menentukan apakah solusi eksak ada. Syarat keberadaan solusi eksak mengharuskan matriks koefisien dan matriks diperluas memiliki rank yang sama:
 
-Ketiga kolom <InlineMath math="A" /> bebas linear. Alasannya, polinom <InlineMath math="c_2t^2+c_1t+c_0" /> berderajat paling tinggi <InlineMath math="2" /> yang bernilai nol pada ketujuh nilai <InlineMath math="t_i" /> yang berbeda harus merupakan polinom nol. Jadi <InlineMath math="\operatorname{rank}(A)=3" />.
+<BlockMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" />
+
+Ketiga kolom <InlineMath math="A" /> bebas linear. Alasannya, polinom <InlineMath math="c_2t^2+c_1t+c_0" /> berderajat paling tinggi <InlineMath math="2" /> yang bernilai nol pada ketujuh nilai <InlineMath math="t_i" /> yang berbeda pasti adalah polinom nol. Jadi <InlineMath math="\operatorname{rank}(A)=3" />.
 
 Setelah vektor <InlineMath math="b" /> ditambahkan, terbentuk matriks diperluas <InlineMath math="(A\mid b)" />. Empat baris pertama saja sudah menghasilkan minor tak nol
 
 <BlockMath math="\det\begin{pmatrix}9&-3&1&-2{,}2\\4&-2&1&-4{,}2\\1&-1&1&-4{,}2\\0&0&1&-1{,}8\end{pmatrix}=-\frac45" />
 
-Minor tak nol ini menunjukkan bahwa <InlineMath math="\operatorname{rank}(A\mid b)=4" />.
+Minor tak nol ini menaikkan rank matriks diperluas menjadi <InlineMath math="4" />, yang lebih besar daripada rank <InlineMath math="A" />:
 
-Karena <InlineMath math="\operatorname{rank}(A) \ne \operatorname{rank}(A\mid b)" />, sistem ini **tidak memiliki solusi eksak**. Tidak ada satu polinom kuadrat yang melewati seluruh <InlineMath math="7" /> pengamatan.
+<BlockMath math="\operatorname{rank}(A)=3 \neq 4=\operatorname{rank}(A\mid b)" />
 
-Parabola yang melewati tiga titik masih bisa meleset dari titik lain. Parabola yang melewati <InlineMath math="t=-3" />, <InlineMath math="-2" />, dan <InlineMath math="-1" /> adalah <InlineMath math="y=t^2+3t-2{,}2" />, dan kebetulan juga melewati <InlineMath math="t=1" /> dan <InlineMath math="t=3" />. Di <InlineMath math="t=0" /> nilainya <InlineMath math="-2{,}2" />, bukan <InlineMath math="-1{,}8" />, dan di <InlineMath math="t=2" /> nilainya <InlineMath math="7{,}8" />, bukan <InlineMath math="8{,}2" />, jadi tidak ada satu parabola yang cocok dengan ketujuh titik.
+Karena kedua rank tidak sama, sistem ini **tidak memiliki solusi eksak**. Tidak ada satu polinom kuadrat yang melewati seluruh <InlineMath math="7" /> pengamatan.
+
+Parabola yang melewati tiga titik masih bisa meleset dari titik lain. Tiga titik di <InlineMath math="t=-3" />, <InlineMath math="-2" />, dan <InlineMath math="-1" /> sudah mengunci satu parabola eksak:
+
+<BlockMath math="y=t^2+3t-2{,}2" />
+
+Kurva itu kebetulan juga melewati <InlineMath math="t=1" /> dan <InlineMath math="t=3" />. Namun di <InlineMath math="t=0" /> nilainya <InlineMath math="-2{,}2" /> bukan <InlineMath math="-1{,}8" />, dan di <InlineMath math="t=2" /> nilainya <InlineMath math="7{,}8" /> bukan <InlineMath math="8{,}2" />, sehingga tidak ada satu parabola pun yang tepat mengenai ketujuh titik.
 
 <MathVisual
   title={<>Parabola <InlineMath math="y=t^2+3t-2{,}2" /> meleset dari dua pengamatan</>}
@@ -104,11 +114,17 @@ Parabola yang melewati tiga titik masih bisa meleset dari titik lain. Parabola y
   }}
 />
 
+Amati kedua titik magenta yang melayang <InlineMath math="0{,}4" /> satuan di atas kurva ungu pada <InlineMath math="t=0" /> dan <InlineMath math="t=2" />. Karena tiga titik sudah menentukan bentuk parabola secara tunggal, memaksa kurva melewati lima titik abu-abu membuat celah pada dua titik sisanya tidak terelakkan.
+
 ## Solusi dengan Kuadrat Terkecil
 
 Jika sistem berlebih tidak memiliki solusi eksak, kita dapat mencari polinom yang paling dekat dengan semua pengamatan menurut kriteria **kuadrat terkecil**.
 
-Untuk pengamatan ke-<InlineMath math="i" />, residual vertikalnya adalah <InlineMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />. Metode kuadrat terkecil memilih koefisien yang <Highlight>meminimalkan jumlah kuadrat residual</Highlight>:
+Untuk setiap pengamatan ke-<InlineMath math="i" />, ukur selisih vertikal antara data dan kurva kuadrat dengan residual <InlineMath math="r_i" />:
+
+<BlockMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />
+
+Metode kuadrat terkecil memilih koefisien yang <Highlight>meminimalkan jumlah kuadrat residual</Highlight>:
 
 <BlockMath math="\min_{a_2,a_1,a_0}\sum_{i=1}^{7}\left[y_i-(a_2t_i^2+a_1t_i+a_0)\right]^2" />
 
@@ -146,11 +162,11 @@ Vektor residual <InlineMath math="r" /> memenuhi
 <BlockMath math="\lVert r\rVert_2^2=\frac{92}{525}\approx0{,}17524" />
 </MathContainer>
 
-Persamaan <InlineMath math="A^Tr=0" /> berarti galat yang tersisa ortogonal terhadap setiap kolom <InlineMath math="A" />. Secara geometri, <InlineMath math="A\hat x" /> merupakan proyeksi ortogonal <InlineMath math="b" /> ke ruang kolom <InlineMath math="A" />.
+Persamaan <InlineMath math="A^Tr=0" /> berarti galat yang tersisa ortogonal terhadap setiap kolom <InlineMath math="A" />. Secara geometri, <InlineMath math="A\hat x" /> adalah proyeksi ortogonal <InlineMath math="b" /> ke ruang kolom <InlineMath math="A" />.
 
 Sistem berlebih banyak muncul dalam rekayasa dan sains karena eksperimen biasanya menghasilkan banyak pengukuran untuk model dengan sedikit parameter. Kuadrat terkecil memanfaatkan seluruh pengukuran tanpa menganggap data yang berisik cocok sempurna dengan model.
 
-Kurva memperlihatkan hasil pencocokan, sedangkan titik menandai pengamatan. Bandingkan setiap titik dengan kurva: selisih vertikalnya merupakan residual pada nilai waktu yang sama.
+Kurva memperlihatkan hasil pencocokan, sedangkan titik menandai pengamatan. Bandingkan setiap titik dengan kurva: selisih vertikalnya adalah residual pada nilai waktu yang sama.
 
 <MathVisual
   title={<>Parabola kuadrat terkecil dan residualnya</>}
@@ -202,3 +218,5 @@ Residual hasil kuadrat terkecil kecil dan berganti tanda: <InlineMath math="\tfr
     },
   ]}
 />
+
+Perhatikan bahwa ketujuh titik residual terkumpul rapat di rentang <InlineMath math="\pm 0{,}23" /> di sekitar nol dan bergantian tanda tanpa pola kemiringan tersisa. Sebaran seimbang ini menegaskan bahwa model kuadrat sudah menangkap kelengkungan data dan hanya menyisakan galat kecil berjumlah nol.

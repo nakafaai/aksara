@@ -25,7 +25,9 @@ Ketika <InlineMath math="A" /> kekurangan rank, vektor hasil fitting <InlineMath
 
 <BlockMath math="\hat{x}+\ker(A)" />
 
-Ruang kolom <InlineMath math="A" /> adalah subruang tertutup berdimensi hingga dari <InlineMath math="\mathbb{R}^m" />. Karena itu, <InlineMath math="b" /> memiliki **proyeksi ortogonal yang unik** ke ruang tersebut. Setiap <InlineMath math="\hat{x}" /> yang memenuhi <InlineMath math="A\hat{x}=\operatorname{proj}_{\operatorname{col}(A)}b" /> merupakan solusi kuadrat terkecil.
+Ruang kolom <InlineMath math="A" /> adalah subruang tertutup berdimensi hingga dari <InlineMath math="\mathbb{R}^m" />. Karena itu, <InlineMath math="b" /> memiliki **proyeksi ortogonal yang unik** ke ruang itu, dan setiap solusi kuadrat terkecil <InlineMath math="\hat{x}" /> memenuhi
+
+<BlockMath math="A\hat{x} = \operatorname{proj}_{\operatorname{col}(A)} b" />
 
 Persamaan normal menyatakan geometri yang sama karena
 
@@ -39,7 +41,7 @@ Pseudoinvers Moore-Penrose didefinisikan untuk setiap matriks real, termasuk mat
 
 <BlockMath math="A=U\Sigma V^T" />
 
-Persamaan di atas merupakan dekomposisi nilai singular. Untuk membentuk pseudoinvers, ganti setiap nilai singular tak nol <InlineMath math="\sigma_i" /> dengan <InlineMath math="1/\sigma_i" /> dan biarkan setiap nilai singular nol tetap nol. Hasilnya adalah
+Persamaan di atas adalah dekomposisi nilai singular. Untuk membentuk pseudoinvers, ganti setiap nilai singular tak nol <InlineMath math="\sigma_i" /> dengan <InlineMath math="1/\sigma_i" /> dan biarkan setiap nilai singular nol tetap nol. Hasilnya adalah
 
 <MathContainer>
 <BlockMath math="\Sigma^{\dagger}_{ii}=\begin{cases}1/\sigma_i,&\sigma_i>0,\\0,&\sigma_i=0,\end{cases}" />
@@ -47,7 +49,7 @@ Persamaan di atas merupakan dekomposisi nilai singular. Untuk membentuk pseudoin
 <BlockMath math="x^{\dagger}=A^{\dagger}b" />
 </MathContainer>
 
-Vektor <InlineMath math="x^{\dagger}" /> adalah <Highlight>solusi kuadrat terkecil unik dengan norma Euklides minimum</Highlight>. Ketika <InlineMath math="A" /> memiliki rank kolom penuh, definisi umum tersebut menyederhana menjadi
+Vektor <InlineMath math="x^{\dagger}" /> adalah <Highlight>solusi kuadrat terkecil unik dengan norma Euklides minimum</Highlight>. Ketika <InlineMath math="A" /> memiliki rank kolom penuh, definisi umum ini menyederhana menjadi
 
 <BlockMath math="A^{\dagger}=(A^T A)^{-1}A^T" />
 
@@ -60,7 +62,11 @@ Pseudoinvers ditentukan secara unik oleh empat identitas Penrose:
 <BlockMath math="(A^{\dagger}A)^T=A^{\dagger}A" />
 </MathContainer>
 
-Ambil <InlineMath math="\Sigma=\operatorname{diag}(2,\,0{,}5,\,0)" />. Pseudoinvers membalik setiap nilai singular positif dan membiarkan nol tetap nol: <InlineMath math="\Sigma^\dagger=\operatorname{diag}(0{,}5,\,2,\,0)" />. Nilai singular kecil menjadi entri besar, itulah sebabnya nilai singular yang hampir nol membuat <InlineMath math="x^\dagger" /> peka.
+Perhatikan matriks nilai singular diagonal dan pseudoinversnya:
+
+<BlockMath math="\Sigma = \operatorname{diag}(2,\, 0{,}5,\, 0), \qquad \Sigma^\dagger = \operatorname{diag}(0{,}5,\, 2,\, 0)" />
+
+Pseudoinvers membalik setiap nilai singular positif dan membiarkan nol tetap utuh. Nilai singular kecil menjadi entri besar, itulah sebabnya nilai singular yang hampir nol membuat <InlineMath math="x^\dagger" /> peka.
 
 <ScatterDiagram
   title={<><InlineMath math="\Sigma" /> dan <InlineMath math="\Sigma^\dagger" /> entri demi entri</>}
@@ -89,7 +95,13 @@ Ambil <InlineMath math="\Sigma=\operatorname{diag}(2,\,0{,}5,\,0)" />. Pseudoinv
   ]}
 />
 
-## Penyelesaian Langsung dengan Dekomposisi QR
+Bandingkan pasangan titik pada indeks <InlineMath math="2" /> dan <InlineMath math="3" />. Nilai positif kecil <InlineMath math="0{,}5" /> melonjak menjadi <InlineMath math="2" /> saat dibalik, sedangkan nilai tepat nol tetap dikunci pada <InlineMath math="0" /> agar pseudoinvers tidak meledak.
+
+## Faktorisasi QR untuk Kuadrat Terkecil
+
+Alih-alih menguadratkan matriks menjadi <InlineMath math="A^TA" />, **faktorisasi ortogonal** merotasi ruang residu tanpa mengubah panjang maupun sudut vektor. Sifat invarian ini menjaga ketelitian numerik pada data berkondisi buruk dan menyederhanakan penurunan umum maupun contoh pencocokan polinomial menjadi sistem segitiga atas.
+
+### Penyelesaian Langsung dengan Dekomposisi QR
 
 Untuk matriks dengan rank kolom penuh dan <InlineMath math="m\ge n" />, gunakan dekomposisi <InlineMath math="\mathrm{QR}" /> tipis
 
@@ -105,11 +117,17 @@ Suku kedua tidak bergantung pada <InlineMath math="x" />. Karena itu, peminimum 
 
 Jalur ini menyelesaikan masalah kuadrat terkecil semula secara langsung. Kita tidak membentuk <InlineMath math="A^TA" /> lalu menyelesaikan persamaan normal.
 
-## Contoh Fitting Polinomial
+> Menyelesaikan dengan <InlineMath math="\mathrm{QR}" /> mencapai titik minimum kuadrat terkecil yang persis sama tanpa mengkuadratkan bilangan kondisi. Satu pilihan ini mempertahankan sekitar dua kali lebih banyak digit akurat pada data berkondisi buruk dibanding membentuk <InlineMath math="A^TA" />.
+
+### Contoh Fitting Polinomial
 
 Faktor numerik dan koefisien berikut **dibulatkan menjadi lima angka di belakang koma**. Kesamaan matriks eksak berlaku sebelum pembulatan.
 
-Cocokkan <InlineMath math="y=at^2+bt+c" /> ke tujuh pengamatan. Matriks desain dan vektor pengamatannya adalah
+Kita cocokkan tujuh pengamatan memakai model kuadrat
+
+<BlockMath math="y = at^2 + bt + c" />
+
+Matriks desain dan vektor pengamatannya adalah
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}9&-3&1\\4&-2&1\\1&-1&1\\0&0&1\\1&1&1\\4&2&1\\9&3&1\end{pmatrix}" />
@@ -137,7 +155,7 @@ Kemudian gunakan **substitusi mundur**:
 <BlockMath math="\begin{aligned} &amp;-14x_1-2x_3=-9{,}71429 \\ &amp;\Longrightarrow \\ &amp;x_1=0{,}98095 \end{aligned}" />
 </MathContainer>
 
-Dengan demikian,
+Dari langkah substitusi mundur ini, kita peroleh
 
 <MathContainer>
 <BlockMath math="\hat{x}=\begin{pmatrix}0{,}98095\\3{,}02857\\-2{,}00952\end{pmatrix}" />
@@ -164,6 +182,8 @@ Dengan demikian,
     ],
   }}
 />
+
+Amati bagaimana kurva hijau toska melintas rapat di antara tujuh titik oranye. Selisih kecil tersebar seimbang di atas dan di bawah parabola sehingga total norma residualnya hanya <InlineMath math="0{,}41861" />.
 
 ## Memilih Metode Numerik
 
@@ -209,3 +229,5 @@ Membentuk <InlineMath math="A^TA" /> mengkuadratkan bilangan kondisi, <InlineMat
     },
   ]}
 />
+
+Perhatikan kemiringan seri persamaan normal yang dua kali lebih curam. Setiap kelipatan sepuluh tambahan pada <InlineMath math="\kappa(A)" /> mengancam satu digit lewat <InlineMath math="\mathrm{QR}" />, tetapi langsung mengancam dua digit saat membentuk <InlineMath math="A^TA" /> sehingga cepat menguras presisi ganda.

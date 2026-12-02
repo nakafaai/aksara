@@ -31,7 +31,7 @@ Unsur demi unsur, syarat Hermitian bermaksud <InlineMath math="h_{ji}=\overline{
 
 Pada pepenjuru, syarat Hermitian memberikan <InlineMath math="h_{ii}=\overline{h_{ii}}" />, jadi setiap unsur pepenjuru ialah nombor nyata.
 
-## Hasil Darab Dalam Nyata dan Kompleks
+### Hasil Darab Dalam Nyata dan Kompleks
 
 Transpos dan transpos konjugat tidak boleh dicampuradukkan. Bagi <InlineMath math="x\in\mathbb{R}^n" />,
 
@@ -43,7 +43,7 @@ Bagi <InlineMath math="x\in\mathbb{C}^n" />, **gunakan transpos konjugat**:
 
 Dalam kedua-dua medan, ungkapan yang berkaitan sama dengan sifar tepat apabila <InlineMath math="x=0" />. Bagi vektor kompleks, <InlineMath math="x^Tx" /> belum tentu nyata pun. Sebab itulah geometri kompleks menggunakan <InlineMath math="x^Hx" />.
 
-## Bentuk Kuadratik dan Bentuk Hermitian
+### Bentuk Kuadratik dan Bentuk Hermitian
 
 Matriks simetri nyata mentakrifkan bentuk kuadratik
 
@@ -92,9 +92,16 @@ Katakan <InlineMath math="Hv=\lambda v" /> dan <InlineMath math="Hw=\mu w" /> de
 <BlockMath math="=w^HH^Hv=(Hw)^Hv=\mu w^Hv" />
 </MathContainer>
 
-Maka <InlineMath math="(\lambda-\mu)w^Hv=0" />, jadi <InlineMath math="w^Hv=0" />. Jika ada nilai eigen yang berulang, vektor eigen sebarang dalam ruang eigen yang sama mungkin tidak ortogon. Proses Gram-Schmidt boleh menghasilkan asas ortonormal dalam ruang eigen tersebut.
+Maka <InlineMath math="(\lambda-\mu)w^Hv=0" />, jadi <InlineMath math="w^Hv=0" />. Jika ada nilai eigen yang berulang, vektor eigen sebarang dalam ruang eigen yang sama mungkin tidak ortogon. Proses Gram-Schmidt boleh menghasilkan asas ortonormal dalam ruang eigen itu.
 
-Bagi matriks simetri <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />, nilai eigen <InlineMath math="3" /> dan <InlineMath math="-1" /> mempunyai vektor eigen <InlineMath math="v_1=(1,1)" /> dan <InlineMath math="v_2=(1,-1)" />. Hasil darab dalamnya ialah <InlineMath math="1-1=0" />, tepat seperti yang dijamin oleh <InlineMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" /> dengan <InlineMath math="\lambda_1\neq\lambda_2" />.
+Lihat matriks simetri nyata berikut dengan nilai eigen <InlineMath math="3" /> dan <InlineMath math="-1" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+<BlockMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" />
+</MathContainer>
+
+Vektor eigennya <InlineMath math="v_1=(1,1)" /> dan <InlineMath math="v_2=(1,-1)" /> memenuhi <InlineMath math="1-1=0" />, tepat seperti keortogonan yang dijamin apabila <InlineMath math="\lambda_1\neq\lambda_2" />.
 
 <MathVisual
   title={<>Vektor eigen bagi <InlineMath math="3" /> dan <InlineMath math="-1" /> saling berserenjang</>}
@@ -122,7 +129,13 @@ Bagi matriks simetri <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /
   }}
 />
 
-## Penguraian Spektrum dan Geometri Kuadratik
+Walaupun <InlineMath math="A" /> memanjangkan <InlineMath math="v_1" /> sebanyak tiga kali ganda dan membalikkan tanda <InlineMath math="v_2" />, kedua-dua vektor imej kekal terkunci pada silang berserenjang yang sama. Simetri memastikan tindakan eigen berbeza tidak pernah menyengetkan satu paksi ke arah paksi satu lagi.
+
+## Pempenjuruan Ortonormal
+
+Nilai eigen nyata dan ruang eigen yang saling ortogon bergabung membentuk satu **asas eigen ortonormal** yang memisahkan keseluruhan tindakan pemetaan linear. Dalam koordinat terputar itu, bentuk kuadratik menjadi hasil tambah kuasa dua tulen dan matriks Hermitian konkrit dapat dipepenjurukan secara kemas melalui konjugatan uniter.
+
+### Penguraian Spektrum dan Geometri Kuadratik
 
 Teorem spektrum menghimpunkan fakta-fakta ini menjadi satu penguraian yang lengkap:
 
@@ -139,7 +152,11 @@ Lajur-lajur <InlineMath math="Q" /> atau <InlineMath math="U" /> membentuk **asa
 
 Rumus ini terus menunjukkan bahawa <InlineMath math="H" /> tentu positif tepat apabila setiap nilai eigennya positif.
 
-Ambil matriks simetri nyata <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dengan nilai eigen <InlineMath math="3" /> dan <InlineMath math="1" />, kemudian potong bentuk kuadratik <InlineMath math="q(x)=x^TAx" /> di sepanjang setiap vektor eigen unit. Di sepanjang <InlineMath math="v_1=(1,1)^T/\sqrt2" />, keratannya ialah parabola magenta <InlineMath math="3s^2" />. Di sepanjang <InlineMath math="v_2=(1,-1)^T/\sqrt2" />, keratannya ialah parabola hijau kebiruan <InlineMath math="s^2" />. Jadi, kelengkungan di sepanjang setiap paksi utama sama dengan nilai eigennya, dan kerana <InlineMath math="A" /> simetri, kedua-dua paksi itu berserenjang.
+Ambil matriks simetri nyata berikut dengan nilai eigen <InlineMath math="3" /> dan <InlineMath math="1" />:
+
+<BlockMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+Potong bentuk kuadratik <InlineMath math="q(x)=x^TAx" /> di sepanjang setiap vektor eigen unit. Di sepanjang <InlineMath math="v_1=(1,1)^T/\sqrt2" />, keratannya ialah parabola magenta <InlineMath math="3s^2" />. Di sepanjang <InlineMath math="v_2=(1,-1)^T/\sqrt2" />, keratannya ialah parabola hijau kebiruan <InlineMath math="s^2" />. Jadi, kelengkungan di sepanjang setiap paksi utama sama dengan nilai eigennya, dan kerana <InlineMath math="A" /> simetri, kedua-dua paksi itu berserenjang.
 
 <MathVisual
   title={<>Keratan bentuk kuadratik <InlineMath math="q(x)=x^TAx" /> di sepanjang vektor eigen</>}
@@ -163,7 +180,9 @@ Ambil matriks simetri nyata <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmat
   }}
 />
 
-## Contoh Lengkap Pempenjuruan Hermitian
+Bandingkan lengkung magenta yang lebih curam dengan lengkung hijau kebiruan yang lebih landai: nisbah kelengkungan kedua-duanya menyamai nisbah nilai eigen <InlineMath math="3:1" />, dan kedua-duanya kekal tak negatif kerana kedua-dua nilai eigen bernilai positif.
+
+### Contoh Lengkap Pempenjuruan Hermitian
 
 Ambil semula matriks tadi
 
@@ -191,7 +210,14 @@ Semak keortogonan dan vektor eigen pertama secara langsung. Faktor penormalan ke
 <BlockMath math="Hu_1=\frac1{\sqrt3}\begin{pmatrix}-2(1+i)+(1+i)\\-(1-i)(1+i)+3\end{pmatrix}=\frac1{\sqrt3}\begin{pmatrix}-(1+i)\\1\end{pmatrix}=u_1" />
 </MathContainer>
 
-Semak <InlineMath math="u_1^Hu_2" /> sebutan demi sebutan. Unsur pertama memberikan <InlineMath math="\overline{-(1+i)}\,(1+i)/\sqrt{18}=-(1-i)(1+i)/\sqrt{18}=-2/\sqrt{18}" />, dan unsur kedua memberikan <InlineMath math="1\cdot2/\sqrt{18}=2/\sqrt{18}" />. Kedua-dua sebutan itu saling membatalkan, jadi <InlineMath math="u_1^Hu_2=0" />.
+Semak <InlineMath math="u_1^Hu_2" /> sebutan demi sebutan untuk melihat bagaimana konjugatan memastikan keortogonan:
+
+<MathContainer>
+<BlockMath math="\bar u_{11}u_{21}=\frac{\overline{-(1+i)}\,(1+i)}{\sqrt{18}}=-\frac{(1-i)(1+i)}{\sqrt{18}}=-\frac{2}{\sqrt{18}}" />
+<BlockMath math="\bar u_{12}u_{22}=\frac{1\cdot2}{\sqrt{18}}=\frac{2}{\sqrt{18}}" />
+</MathContainer>
+
+Kedua-dua sebutan itu saling membatalkan sepenuhnya, mengesahkan <InlineMath math="u_1^Hu_2=0" />.
 
 <BarChart
   title={<>Dua sebutan <InlineMath math="u_1^Hu_2" /> saling membatalkan</>}
@@ -203,3 +229,5 @@ Semak <InlineMath math="u_1^Hu_2" /> sebutan demi sebutan. Unsur pertama memberi
   ]}
   chartConfig={{ value: { label: "Sebutan hasil darab dalam", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+Dua bar sama tinggi dengan tanda bertentangan ini menunjukkan secara visual sebab hasil darab dalam kompleks mengkonjugatkan faktor pertama: pengkonjugatan pada <InlineMath math="u_{11}" /> menghasilkan sumbangan nyata negatif yang tepat membatalkan sumbangan positif daripada sebutan kedua kepada sifar.

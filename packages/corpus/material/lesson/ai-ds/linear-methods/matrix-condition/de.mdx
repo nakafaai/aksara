@@ -48,7 +48,15 @@ Ist <InlineMath math="A" /> reell symmetrisch, so sind ihre Singulärwerte die B
 
 Bei einer allgemeinen nichtnormalen Matrix müssen Spektralradius und Spektralnorm **nicht übereinstimmen**.
 
-Die Scherung <InlineMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> hat den einzigen Eigenwert <InlineMath math="1" />, also <InlineMath math="\rho(A)=1" />. Die Matrix <InlineMath math="A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}" /> hat den größten Eigenwert <InlineMath math="\tfrac{3+\sqrt5}2=\varphi^2" />, also <InlineMath math="\|A\|_2=\varphi\approx1.618" />. Eine nicht normale Matrix kann einen Vektor stärker strecken, als ihre Eigenwerte zeigen.
+Die Scherungsmatrix und ihre Gram-Matrix machen diesen Unterschied direkt sichtbar:
+
+<BlockMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}" />
+
+Hier besitzt <InlineMath math="A" /> nur den Eigenwert <InlineMath math="1" />, also <InlineMath math="\rho(A)=1" />. Dagegen hat <InlineMath math="A^{\mathsf T}A" /> den größten Eigenwert <InlineMath math="\varphi^2" />, sodass die Spektralnorm gleich dem Goldenen Schnitt ist:
+
+<BlockMath math="\|A\|_2 = \varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}618" />
+
+Eine nicht normale Matrix kann einen Vektor stärker strecken, als ihre Eigenwerte zeigen.
 
 <MathVisual
   title={<><InlineMath math="\rho(A)=1" />, aber <InlineMath math="\|A\|_2=\varphi" /></>}
@@ -77,7 +85,11 @@ Die Scherung <InlineMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> hat de
   }}
 />
 
+Sieh dir an, wie <InlineMath math="e_1" /> auf dem grauen Einheitskreis bleibt, während <InlineMath math="Av_1" /> bis zum gelben Kreis mit Radius <InlineMath math="\varphi" /> hinausreicht. Genau diese Lücke zeigt, warum Singulärwerte die maximale Streckung besser erfassen als Eigenwerte allein.
+
 ## Konditionszahl eines linearen Gleichungssystems
+
+> Eine große Konditionszahl warnt davor, dass bereits die Mathematik selbst winziges Messrauschen verstärkt, noch bevor irgendein Algorithmus rundet.
 
 Für eine invertierbare quadratische Matrix und eine induzierte Norm definieren wir
 
@@ -99,7 +111,7 @@ Im Nenner steht der Eigenwert mit dem **kleinsten Betrag**. Sein Vorzeichen ents
 | Groß | Bestimmte Eingaberichtungen können viel größere relative Änderungen der Lösung erzeugen. |
 | Unendlich | Die Matrix ist singulär, daher ist das inverse Problem nicht eindeutig lösbar. |
 
-## Empfindlichkeit eines zweidimensionalen Diagonalsystems
+### Empfindlichkeit eines zweidimensionalen Diagonalsystems
 
 Betrachten wir
 
@@ -127,7 +139,11 @@ Setze <InlineMath math="\varepsilon=1/1000" /> und vergleiche zwei rechte Seiten
 <BlockMath math="\kappa_2(A)=\frac1{1/1000}=1000" />
 </MathContainer>
 
-Damit du die Verstärkung siehst, nimm <InlineMath math="\varepsilon=1/3" />, sodass das Bild passt. Jede Störung <InlineMath math="\Delta b" /> mit Komponenten vom Betrag höchstens <InlineMath math="1" /> liegt im grauen Quadrat, und ihre Wirkung <InlineMath math="\Delta x=A^{-1}\Delta b" /> liegt im magentafarbenen Rechteck. Dreh oder zoom die Szene: Die zweite Richtung wird dreifach gestreckt und die erste gar nicht, so wie die Ecke <InlineMath math="\Delta b=(1,1)^T" />, die zu <InlineMath math="\Delta x=(1,3)^T" /> wird. Dieses Verhältnis <InlineMath math="3" /> ist <InlineMath math="\kappa_2(A)=1/\varepsilon" />. Für <InlineMath math="\varepsilon=1/1000" /> wäre dasselbe Rechteck tausendmal höher als breit.
+Damit du die Verstärkung siehst, nimm <InlineMath math="\varepsilon=1/3" />, sodass das Bild passt. Jede Störung <InlineMath math="\Delta b" /> mit Komponenten vom Betrag höchstens <InlineMath math="1" /> liegt im grauen Quadrat, und ihre Lösungsverschiebung landet im magentafarbenen Rechteck:
+
+<BlockMath math="\Delta x=A^{-1}\Delta b" />
+
+Dreh oder zoom die Szene: Die zweite Richtung wird dreifach gestreckt und die erste gar nicht, sodass die Ecke <InlineMath math="(1,1)^T" /> auf <InlineMath math="(1,3)^T" /> wandert. Dieses Streckverhältnis von drei entspricht genau <InlineMath math="\kappa_2(A)" />. Für <InlineMath math="\varepsilon=1/1000" /> wäre dasselbe Rechteck tausendmal höher als breit.
 
 <MathVisual
   title={<>Eine Störung <InlineMath math="\Delta b" /> wird von <InlineMath math="A^{-1}" /> gestreckt</>}
@@ -157,7 +173,9 @@ Damit du die Verstärkung siehst, nimm <InlineMath math="\varepsilon=1/3" />, so
   }}
 />
 
-## Störungsabschätzung
+Im Vergleich beider Flächen bleibt die waagerechte Breite bei <InlineMath math="2" />, während sich die senkrechte Ausdehnung von <InlineMath math="2" /> auf <InlineMath math="6" /> verdreifacht.
+
+### Störungsabschätzung
 
 Seien <InlineMath math="A" /> invertierbar und <InlineMath math="b\ne0" />, damit die relativen Fehler unten **Nenner ungleich null** besitzen. Wir betrachten das Ausgangssystem <InlineMath math="Ax=b" /> und das folgende gestörte System.
 
@@ -184,7 +202,11 @@ Ein stabiles Verfahren kann die bereits vorhandene Empfindlichkeit eines schlech
 
 In numerischen Berechnungen sollte man die reziproke Konditionszahl aus einer zuverlässigen Faktorisierung schätzen. Man bildet <InlineMath math="A^{-1}" /> nicht eigens explizit, nur um <InlineMath math="\kappa(A)" /> auszuwerten.
 
-Im System mit <InlineMath math="A=\begin{pmatrix}1&1\\1&1{,}01\end{pmatrix}" /> zeigen beide Zeilen fast in dieselbe Richtung. Eine Änderung um <InlineMath math="0{,}01" /> in einem Eintrag von <InlineMath math="b" /> verschiebt die Lösung um <InlineMath math="\sqrt2" />. Das ist eine Eigenschaft des Problems, also kann kein stabiler Algorithmus sie beseitigen. Ein stabiler Algorithmus fügt nur keinen viel größeren Fehler hinzu.
+Betrachte die beinahe singuläre Koeffizientenmatrix unten, deren beide Zeilen fast in dieselbe Richtung zeigen:
+
+<BlockMath math="A=\begin{pmatrix}1&1\\1&1{,}01\end{pmatrix}" />
+
+Eine Änderung um <InlineMath math="0{,}01" /> in einem Eintrag von <InlineMath math="b" /> verschiebt die exakte Lösung bereits um <InlineMath math="\sqrt2" />. Weil dieser Sprung zur Geometrie des Problems gehört, kann kein stabiles Verfahren ihn entfernen. Stabilität begrenzt lediglich den zusätzlichen Rundungsfehler.
 
 <MathVisual
   title={<>Fast parallele Geraden machen das Lösen empfindlich</>}
@@ -202,3 +224,5 @@ Im System mit <InlineMath math="A=\begin{pmatrix}1&1\\1&1{,}01\end{pmatrix}" /> 
     ],
   }}
 />
+
+Achte darauf, wie winzig der Abstand zwischen der türkisen und der orangen Geraden wirkt, während ihr Schnittpunkt quer durch das Feld von <InlineMath math="(1,1)" /> nach <InlineMath math="(0,2)" /> rutscht. Fast parallele Gleichungen machen kleine Datenänderungen zu großen Lösungssprüngen.
