@@ -48,106 +48,60 @@ describe("findCohesionFindings", () => {
   });
 
   it("blocks visuals missing intro prose, missing takeaway prose, and back-to-back visuals", () => {
-    const noIntro = [
-      "## Shell",
-      "",
-      LAB_A,
-      "",
-      "The capsid protects genetic material.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(noIntro), ["visual-missing-intro block 3"]);
-
-    const noTakeaway = [
-      "## Shell",
-      "",
-      "Watch how the coat folds around the RNA.",
-      "",
-      LAB_A,
-      "",
-      "## Next idea",
-      "",
-      "Cells copy DNA before splitting.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(noTakeaway), [
-      "visual-missing-takeaway block 5",
-    ]);
-
-    const backToBack = [
-      "## Compare structures",
-      "",
-      "Let's look at the two models together.",
-      "",
-      LAB_A,
-      "",
-      LAB_B,
-      "",
-      "Both structures control what enters and leaves.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(backToBack), [
-      "back-to-back-visuals block 7",
-    ]);
-
-    const atEnd = [
-      "## Shell",
-      "",
-      "Look closely at the spike tips.",
-      "",
-      "<ContentBlock>",
-      LAB_A,
-      "</ContentBlock>",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(atEnd), [
-      "visual-missing-takeaway block 6",
-    ]);
+    assert.deepStrictEqual(
+      cohesion(`## Shell\n\n${LAB_A}\n\nThe capsid protects genetic material.`),
+      ["visual-missing-intro block 3"]
+    );
+    assert.deepStrictEqual(
+      cohesion(
+        `## Shell\n\nWatch how the coat folds.\n\n${LAB_A}\n\n## Next idea\n\nCells copy DNA before splitting.`
+      ),
+      ["visual-missing-takeaway block 5"]
+    );
+    assert.deepStrictEqual(
+      cohesion(
+        `## Compare\n\nLook at both models.\n\n${LAB_A}\n\n${LAB_B}\n\nBoth control entry.`
+      ),
+      ["back-to-back-visuals block 7"]
+    );
+    assert.deepStrictEqual(
+      cohesion(
+        `## Shell\n\nLook closely at the spike tips.\n\n<ContentBlock>\n${LAB_A}\n</ContentBlock>`
+      ),
+      ["visual-missing-takeaway block 6"]
+    );
   });
 
   it("blocks formulas dumped directly under a heading without plain intuition", () => {
-    const source = [
-      "## Frequency response",
-      "",
-      '<BlockMath math="|H(i\\omega)| = \\frac{1}{\\sqrt{1 + \\omega^2}}" />',
-      "",
-      "This ratio compares output amplitude to input amplitude.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(source), ["formula-without-intro block 3"]);
-
-    const containerMath = [
-      "## Frequency response",
-      "",
-      "<MathContainer>",
-      '<BlockMath math="y = x^2" />',
-      "</MathContainer>",
-      "",
-      "This curve bends upward.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(containerMath), [
-      "formula-without-intro block 3",
-    ]);
+    assert.deepStrictEqual(
+      cohesion(
+        '## Frequency response\n\n<BlockMath math="|H(i\\omega)| = \\frac{1}{\\sqrt{1 + \\omega^2}}" />\n\nThis ratio compares output to input.'
+      ),
+      ["formula-without-intro block 3"]
+    );
+    assert.deepStrictEqual(
+      cohesion(
+        '## Frequency response\n\n<MathContainer>\n<BlockMath math="y = x^2" />\n</MathContainer>\n\nThis curve bends upward.'
+      ),
+      ["formula-without-intro block 3"]
+    );
   });
 
   it("blocks dangling colons followed by plain prose, but allows colons before lists, formulas, or visuals", () => {
-    const dangling = [
-      "## Limit in economics",
-      "",
-      "Untuk memahami batas atas biaya, perhatikan pola berikut:",
-      "",
-      "Saat produksi naik terus, biaya rata-rata mendekati angka tetap.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(dangling, "id"), [
-      "dangling-colon block 3",
-    ]);
-
-    const beforeList = [
-      "## Limit in economics",
-      "",
-      "Plain lead paragraph.",
-      "",
-      "Dua aturan ini selalu berlaku:",
-      "",
-      "- Biaya tetap tidak berubah.",
-      "- Biaya satuan turun saat volume naik.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(beforeList, "id"), []);
+    assert.deepStrictEqual(
+      cohesion(
+        "## Limit in economics\n\nUntuk memahami batas atas biaya, perhatikan pola berikut:\n\nSaat produksi naik terus, biaya rata-rata mendekati angka tetap.",
+        "id"
+      ),
+      ["dangling-colon block 3"]
+    );
+    assert.deepStrictEqual(
+      cohesion(
+        "## Limit in economics\n\nPlain lead paragraph.\n\nDua aturan ini selalu berlaku:\n\n- Biaya tetap tidak berubah.\n- Biaya satuan turun saat volume naik.",
+        "id"
+      ),
+      []
+    );
   });
 
   it("blocks unit-scaling workaround hacks across all four locales in prose and visual text", () => {
@@ -268,30 +222,52 @@ describe("findCohesionFindings", () => {
   });
 
   it("blocks generic copy-paste visual takeaway filler across locales", () => {
-    const idGeneric = [
-      "## Grafik",
-      "",
-      "Amati hubungan antara kedua variabel berikut.",
-      "",
-      LAB_A,
-      "",
-      "Visual di atas menegaskan hubungan utama yang digunakan dalam langkah perhitungan ini.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(idGeneric, "id"), [
-      "generic-visual-takeaway block 7",
-    ]);
+    assert.deepStrictEqual(
+      cohesion(
+        `## Grafik\n\nAmati hubungan kedua variabel.\n\n${LAB_A}\n\nVisual di atas menegaskan hubungan utama yang digunakan dalam langkah perhitungan ini.`,
+        "id"
+      ),
+      ["generic-visual-takeaway block 7"]
+    );
+    assert.deepStrictEqual(
+      cohesion(
+        `## Graph\n\nWatch how the two curves meet.\n\n${LAB_A}\n\nThe visual above confirms the core relationship used in this solution step.`,
+        "en"
+      ),
+      ["generic-visual-takeaway block 7"]
+    );
+  });
 
-    const enGeneric = [
-      "## Graph",
-      "",
-      "Watch how the two curves meet below.",
-      "",
-      LAB_A,
-      "",
-      "The visual above confirms the core relationship used in this solution step.",
-    ].join("\n");
-    assert.deepStrictEqual(cohesion(enGeneric, "en"), [
-      "generic-visual-takeaway block 7",
-    ]);
+  it("blocks stock copy-paste distractor template transitions across all four locales while allowing personalized phrasing", () => {
+    const cases: readonly (readonly [LessonVoiceLocale, string])[] = [
+      [
+        "id",
+        "## Pengecoh\n\nMari kita periksa mengapa **pilihan pengecoh** berikut kurang tepat.",
+      ],
+      ["id", "## Pengecoh\n\nPilihan lain keliru."],
+      [
+        "en",
+        "## Distractors\n\nLet us check why these **common trap choices** miss the mark.",
+      ],
+      [
+        "de",
+        "## Fehlerquellen\n\nSchauen wir uns an, warum diese **typischen Fehlerquellen** nicht stimmen.",
+      ],
+      [
+        "ms",
+        "## Pengalih\n\nMari kita semak mengapa **pilihan pengalih** berikut kurang tepat.",
+      ],
+    ];
+    for (const [locale, source] of cases) {
+      assert.deepStrictEqual(
+        cohesion(source, locale),
+        ["stock-template-prose block 3"],
+        locale
+      );
+    }
+
+    const personalized =
+      "## Uji pilihan\n\nPilihan A keliru karena memakai jari-jari 5, bukan kuadratnya.";
+    assert.deepStrictEqual(cohesion(personalized, "id"), []);
   });
 });

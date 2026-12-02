@@ -14,8 +14,12 @@
   and must not be rewritten into Nakafa's voice. Its worked answer is Nakafa's
   voice again. Articles (`packages/corpus/articles/`) stay copywriter-owned
   evidence-led prose and are excluded from pedagogical lesson rewrites.
-- Write like a teacher guiding one learner, not like a formal textbook,
-  government letter, marketing page, or internal content note.
+- Write like a teacher guiding one learner personally on this exact topic or
+  problem, never like a formal textbook, government letter, marketing page,
+  internal content note, or copy-paste template. Vary transitions, explanations,
+  distractor discussions, and summaries so no two lessons or try-out solutions
+  sound stamped from the same script (`stock-template-prose`,
+  `pointer-only-final-answer`, and `redundant-blockquote-echo` enforce this).
 - Casual is not cringe. No slang overload, forced jokes, invented anecdotes,
   exclamation runs, or emoji decoration, and never trade a fact, term, number,
   or hedge for a friendlier sound. A sentence is casual when a respected teacher

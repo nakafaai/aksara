@@ -56,6 +56,17 @@ const GENERIC_TAKEAWAY_PATTERNS: Record<LessonVoiceLocale, RegExp> = {
   ms: /\b(?:Visual\s+di\s+atas\s+mengesahkan\s+hubungan\s+utama|Rajah\s+di\s+atas\s+menunjukkan\s+hubungan\s+utama)\b/iu,
 };
 
+/**
+ * Copy-paste stock transition sentences that turn lessons or try-out solutions
+ * into mechanical templates instead of personalized teaching.
+ */
+const STOCK_TEMPLATE_PATTERNS: Record<LessonVoiceLocale, RegExp> = {
+  de: /^(?:Schauen\s+wir\s+uns\s+an,\s+warum\s+diese\s+typischen\s+Fehlerquellen\s+nicht\s+stimmen|Warum\s+die\s+anderen\s+Optionen\s+falsch\s+sind|Die\s+anderen\s+Optionen\s+sind\s+falsch)\.?$/iu,
+  en: /^(?:Let\s+us\s+check\s+why\s+these\s+common\s+trap\s+choices\s+miss\s+the\s+mark|Why\s+the\s+other\s+options\s+fail|Let\s+us\s+examine\s+why\s+the\s+other\s+options\s+are\s+incorrect|The\s+other\s+options\s+are\s+wrong)\.?$/iu,
+  id: /^(?:Mari\s+kita\s+periksa\s+mengapa\s+pilihan\s+pengecoh\s+berikut\s+kurang\s+tepat|Pilihan\s+lain\s+keliru|Mengapa\s+pilihan\s+lain\s+(?:keliru|salah)|Mari\s+kita\s+(?:uji|bedah)\s+setiap\s+pilihan\s+pengecoh)\.?$/iu,
+  ms: /^(?:Mari\s+kita\s+semak\s+mengapa\s+pilihan\s+pengalih\s+berikut\s+kurang\s+tepat|Pilihan\s+lain\s+(?:salah|keliru)|Mengapa\s+pilihan\s+lain\s+(?:salah|keliru))\.?$/iu,
+};
+
 /** Counts visible authored words in one text fragment. */
 function countWords(text: string): number {
   return text.match(WORD_PATTERN)?.length ?? 0;
@@ -79,13 +90,14 @@ function visualAttributeText(attribute: MdxAttribute): string {
   return text;
 }
 
-/** Checks word density, unit-scaling workarounds, stiff phrasing, and generic takeaways in one paragraph. */
+/** Checks word density, unit-scaling workarounds, stiff phrasing, generic takeaways, and stock templates in one paragraph. */
 function paragraphFindings(
   node: MdxNode,
   line: number,
   scalePattern: RegExp,
   formalPattern: RegExp,
-  genericTakeawayPattern: RegExp
+  genericTakeawayPattern: RegExp,
+  stockTemplatePattern: RegExp
 ): HeadingFinding[] {
   const findings: HeadingFinding[] = [];
   const unquoted = maskBalancedQuotations(visibleProse(node));
@@ -130,6 +142,15 @@ function paragraphFindings(
       line,
       message: `Replace generic visual takeaway filler '${takeawayMatch[0]}' with a specific observation about what this visual shows.`,
       rule: "generic-visual-takeaway",
+    });
+  }
+  const templateMatch = stockTemplatePattern.exec(unquoted.trim());
+  if (templateMatch !== null) {
+    findings.push({
+      blocking: true,
+      line,
+      message: `Replace copy-paste template transition '${templateMatch[0]}' with personalized phrasing tied to the exact misconception or concept in this problem.`,
+      rule: "stock-template-prose",
     });
   }
   return findings;
@@ -178,6 +199,7 @@ function findProseCohesionFindings(
   const scalePattern = UNIT_SCALING_PATTERNS[locale];
   const formalPattern = STIFF_FORMAL_PATTERNS[locale];
   const genericTakeawayPattern = GENERIC_TAKEAWAY_PATTERNS[locale];
+  const stockTemplatePattern = STOCK_TEMPLATE_PATTERNS[locale];
 
   visitMdxNodes(tree, (node) => {
     const line = node.position?.start?.line ?? 1;
@@ -188,7 +210,8 @@ function findProseCohesionFindings(
           line,
           scalePattern,
           formalPattern,
-          genericTakeawayPattern
+          genericTakeawayPattern,
+          stockTemplatePattern
         )
       );
       return;

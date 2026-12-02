@@ -97,8 +97,30 @@ mean deleting them.
 
 ### Answer (`Jawaban` / `Answer` / `Jawapan` / `Antwort`)
 
-State the final result in the terms and units of the question. Do not reference
-an option letter alone.
+State the concrete final result personally in the terms and units of this exact
+question, highlighted with bold emphasis (`**...**`) or a display `<BlockMath />`.
+Do not reference an option letter alone, never use vague boilerplate
+(`vague-final-answer`), and never write sterile pointer-only sentences such as
+`Ringkasan penilaian untuk setiap pernyataan tercantum pada tabel berikut` or
+`jawaban yang benar dinyatakan oleh bentuk berikut` (`pointer-only-final-answer`):
+name the exact quantity, statement verdicts, or equation directly.
+
+## Personalized writing (zero templates)
+
+Every worked explanation must read as if a teacher wrote it specifically for
+this one problem, while strictly preserving the mandatory four-heading structure
+and required core blockquote above:
+
+- Never paste stock distractor transitions (`stock-template-prose`), such as
+  `Mari kita periksa mengapa pilihan pengecoh berikut kurang tepat.`,
+  `Pilihan lain keliru.`, `Let us check why these common trap choices miss the
+  mark.`, or `Schauen wir uns an, warum diese typischen Fehlerquellen nicht
+  stimmen.`. Introduce the distractor check with the concrete mistake learners
+  make on this exact question.
+- Never let a blockquote repeat the immediately adjacent paragraph
+  (`redundant-blockquote-echo`). The blockquote holds the distinct rule,
+  warning, or mental model to keep; the surrounding prose carries the step
+  itself.
 
 ## Lesson versus answer explanation
 
