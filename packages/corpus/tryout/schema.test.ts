@@ -194,7 +194,7 @@ describe("exam source", () => {
     Effect.gen(function* () {
       const files = yield* importCorpusModules("tryout/**/source.ts");
 
-      expect(files).toHaveLength(4);
+      expect(files).toHaveLength(5);
     }).pipe(Effect.provide(NodeServices.layer))
   );
 });
