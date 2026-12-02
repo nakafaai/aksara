@@ -16,12 +16,8 @@ export class MdxShapeError extends Schema.TaggedError<
  */
 export function expectShape(condition: unknown): asserts condition {
   if (!condition) {
-    Effect.runSync(
-      Effect.fail(
-        new MdxShapeError({
-          message: "The parsed tree lacks a shape its parser always produces.",
-        })
-      )
-    );
+    new MdxShapeError({
+      message: "The parsed tree lacks a shape its parser always produces.",
+    }).pipe(Effect.fail, Effect.runSync);
   }
 }

@@ -45,7 +45,7 @@ layer(quranTestSourcesLayer)("Quran projection", (it) => {
     () =>
       Effect.gen(function* () {
         const source = yield* testQuranRegistry;
-        const rows = yield* Stream.runCollect(streamQuranRows(source));
+        const rows = yield* source.pipe(streamQuranRows, Stream.runCollect);
         const surahs = Arr.filter(rows, ({ kind }) => kind === "quran-surah");
         const attributions = Arr.filter(
           rows,

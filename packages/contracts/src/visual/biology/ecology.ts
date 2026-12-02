@@ -51,8 +51,9 @@ function epidemicSpreadLab<E>(rich: RichSlot<E>) {
       measures: Schema.Array(
         Schema.Literals(["masks", "washing", "vaccinated", "distancing"])
       ),
-      routes: Schema.optionalKey(
-        Schema.Array(Schema.Literals(["air", "touch"]))
+      routes: Schema.Literals(["air", "touch"]).pipe(
+        Schema.Array,
+        Schema.optionalKey
       ),
     })
   );

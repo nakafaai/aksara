@@ -51,8 +51,8 @@ const readCommand = Effect.fn("AksaraCliTest.readCommand")(function* (
       const childProcess = yield* ChildProcess.make(command, args, { cwd });
       const [stdout, stderr, exitCode] = yield* Effect.all(
         [
-          Stream.mkString(Stream.decodeText(childProcess.stdout)),
-          Stream.mkString(Stream.decodeText(childProcess.stderr)),
+          childProcess.stdout.pipe(Stream.decodeText, Stream.mkString),
+          childProcess.stderr.pipe(Stream.decodeText, Stream.mkString),
           childProcess.exitCode,
         ],
         { concurrency: 3 }

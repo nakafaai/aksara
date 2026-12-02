@@ -13,7 +13,7 @@ const configuration = (variables: Record<string, string>) =>
 const NAMES_SCRIPT =
   "process.stdin.resume(); process.stdin.on('end', () => process.stdout.write(JSON.stringify(Object.keys(process.env).sort())));";
 
-const NameListSchema = Schema.fromJsonString(Schema.Array(Schema.String));
+const NameListSchema = Schema.String.pipe(Schema.Array, Schema.fromJsonString);
 
 /** Lists the sorted names of the variables that one consumer command's child process receives. */
 const childEnvironmentNames = (environment: NodeJS.ProcessEnv) =>

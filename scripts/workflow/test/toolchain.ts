@@ -6,7 +6,7 @@ import {
 
 /** The Node.js setup step that toolchain tests append to or replace in the checked-in workflow. */
 export const NODE_SETUP_STEP = `      - name: Setup Node.js
-        uses: ${NODE_SETUP_ACTION} # v7.1.0
+        uses: ${NODE_SETUP_ACTION} # v7.2.0
         with:
           node-version-file: package.json`;
 

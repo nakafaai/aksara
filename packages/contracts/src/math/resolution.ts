@@ -63,7 +63,7 @@ function uniqueIssues(issues: readonly ResolutionIssue[]) {
   for (const candidate of issues) {
     MutableHashMap.set(byPath, encodeJsonText(candidate.path), candidate);
   }
-  return Arr.fromIterable(MutableHashMap.values(byPath));
+  return byPath.pipe(MutableHashMap.values, Arr.fromIterable);
 }
 
 /** Reports one non-zero authored measure below the scene threshold. */

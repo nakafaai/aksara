@@ -39,7 +39,7 @@ function droneDisplacementLab<E>(rich: RichSlot<E>) {
   return figure(
     Schema.Struct({
       ...cardFields(rich),
-      factors: Schema.optionalKey(Schema.Array(Schema.Finite)),
+      factors: Schema.Finite.pipe(Schema.Array, Schema.optionalKey),
       hops: Schema.NonEmptyArray(
         Schema.Struct({
           east: Schema.Finite,
@@ -78,8 +78,9 @@ function orienteeringMapVectorLab<E>(rich: RichSlot<E>) {
         views: byIds(["forward", "back", "copy", "difference"], rich),
       }),
       marks: Schema.Struct({ a: MARK, b: MARK, c: MARK }),
-      views: Schema.optionalKey(
-        Schema.Array(Schema.Literals(["forward", "back", "copy", "difference"]))
+      views: Schema.Literals(["forward", "back", "copy", "difference"]).pipe(
+        Schema.Array,
+        Schema.optionalKey
       ),
     })
   );

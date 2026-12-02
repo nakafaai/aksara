@@ -150,7 +150,7 @@ function journeyGraphLab<E>(rich: RichSlot<E>) {
       second: Schema.optionalKey(SecondSchema),
       showMeeting: Schema.optionalKey(Schema.Boolean),
       showSpeeds: Schema.optionalKey(Schema.Boolean),
-      stops: Schema.optionalKey(Schema.Array(StopSchema)),
+      stops: StopSchema.pipe(Schema.Array, Schema.optionalKey),
     }).check(
       Schema.makeFilter(
         ({ bus, labels, second, stops = [] }) =>

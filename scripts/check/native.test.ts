@@ -42,9 +42,11 @@ function completed(exitCode: number, stderr = "") {
     stderr.length === 0
       ? Stream.empty
       : Stream.make(new TextEncoder().encode(stderr));
+  const code = ChildProcessSpawner.ExitCode(exitCode);
   return ChildProcessSpawner.makeHandle({
     all: errorOutput,
-    exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(exitCode)),
+    exitCode: Effect.succeed(code),
+    exitStatus: Effect.succeed({ _tag: "Exited", code }),
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
     isRunning: Effect.succeed(false),

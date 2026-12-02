@@ -73,7 +73,10 @@ export function isNewerRelease(candidate: string, reviewed: string): boolean {
   return ReleaseOrder(candidate, reviewed) > 0;
 }
 
-const ReleaseVersionsText = Schema.fromJsonString(Schema.Array(Schema.String));
+const ReleaseVersionsText = Schema.String.pipe(
+  Schema.Array,
+  Schema.fromJsonString
+);
 
 /** Every published version of one package, as Bun lists them. */
 type ReleaseVersions = typeof ReleaseVersionsText.Type;

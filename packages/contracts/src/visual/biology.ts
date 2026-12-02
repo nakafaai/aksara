@@ -67,8 +67,9 @@ const REPLICATION_MODES = ["both", "lytic", "lysogenic"] as const;
 /** The fields every item of a biology lab may carry. */
 function itemFields<E>(rich: RichSlot<E>) {
   return {
-    callouts: Schema.optionalKey(
-      Schema.Array(Schema.Struct({ id: TextSchema, label: rich }))
+    callouts: Schema.Struct({ id: TextSchema, label: rich }).pipe(
+      Schema.Array,
+      Schema.optionalKey
     ),
     caption: Schema.optionalKey(rich),
     focus: Schema.optionalKey(rich),
@@ -104,7 +105,9 @@ function biologyFields<Item extends Schema.Top, E>(
 
 /** Props of a biology lab whose items need nothing but their words. */
 function biologyLab<E>(rich: RichSlot<E>) {
-  return Schema.Struct(biologyFields(Schema.Struct(itemFields(rich)), rich));
+  return Schema.Struct(
+    biologyFields(rich.pipe(itemFields, Schema.Struct), rich)
+  );
 }
 
 /** The scene of one bacteria item: shapes, inner structure, or the Gram wall. */
@@ -140,7 +143,7 @@ function bacteriaStructureLab<E>(rich: RichSlot<E>) {
 /** Props of `VirusReplicationLab`: the lytic and the lysogenic cycle. */
 function virusReplicationLab<E>(rich: RichSlot<E>) {
   return Schema.Struct({
-    ...biologyFields(Schema.Struct(itemFields(rich)), rich),
+    ...biologyFields(rich.pipe(itemFields, Schema.Struct), rich),
     mode: Schema.optionalKey(Schema.Literals(REPLICATION_MODES)),
   });
 }

@@ -93,11 +93,13 @@ function seaLevelRiseLab<E>(rich: RichSlot<E>) {
         year: Schema.optionalKey(TextSchema),
       }),
       mode: Schema.Literals(["adapt", "flood", "record", "scenario"]),
-      scenarios: Schema.optionalKey(
-        Schema.Array(
-          Schema.Literals(["ssp119", "ssp126", "ssp245", "ssp370", "ssp585"])
-        )
-      ),
+      scenarios: Schema.Literals([
+        "ssp119",
+        "ssp126",
+        "ssp245",
+        "ssp370",
+        "ssp585",
+      ]).pipe(Schema.Array, Schema.optionalKey),
     })
   );
 }

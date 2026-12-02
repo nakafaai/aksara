@@ -35,27 +35,24 @@ const MATERIAL_HEAD = MaterialHeadSchema.make({
 });
 const TargetCallsSchema = Schema.Struct({
   catalogCalls: Schema.mutableKey(Schema.Finite),
-  catalogRebuild: Schema.mutableKey(Schema.UndefinedOr(Schema.Boolean)),
-  checkoutRoot: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
+  catalogRebuild: Schema.Boolean.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  checkoutRoot: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
   cleanReads: Schema.mutableKey(Schema.Finite),
   current: Schema.mutableKey(ContentReleaseCurrentSchema),
   derivedPublicKeyPem: Schema.mutableKey(Schema.String),
   environmentKeyId: Schema.String,
-  finalSha: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
-  headManifestHash: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
-  headReleaseId: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
-  publicationConfig: Schema.mutableKey(
-    Schema.UndefinedOr(
-      Schema.Struct({
-        allowInsecureLoopback: Schema.Boolean,
-        endpoint: Schema.String,
-        timeout: Schema.String,
-      })
-    )
-  ),
+  finalSha: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  headManifestHash: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  headReleaseId: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  publicationConfig: Schema.Struct({
+    allowInsecureLoopback: Schema.Boolean,
+    endpoint: Schema.String,
+    timeout: Schema.String,
+  }).pipe(Schema.UndefinedOr, Schema.mutableKey),
   rendererCalls: Schema.mutableKey(Schema.Finite),
-  rendererManifestOverride: Schema.mutableKey(
-    Schema.UndefinedOr(RendererManifestEnvelopeSchema)
+  rendererManifestOverride: RendererManifestEnvelopeSchema.pipe(
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
   rootReads: Schema.mutableKey(Schema.Finite),
   signingSecretReads: Schema.mutableKey(Schema.Finite),
@@ -69,35 +66,47 @@ type TargetCalls = typeof TargetCallsSchema.Type;
 
 const ProductionCallsSchema = Schema.Struct({
   ...TargetCallsSchema.fields,
-  baseManifestHash: Schema.mutableKey(
-    Schema.UndefinedOr(Schema.NullOr(Schema.String))
+  baseManifestHash: Schema.String.pipe(
+    Schema.NullOr,
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
-  baseReleaseId: Schema.mutableKey(
-    Schema.UndefinedOr(Schema.NullOr(Schema.String))
+  baseReleaseId: Schema.String.pipe(
+    Schema.NullOr,
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
-  baseResultCount: Schema.mutableKey(Schema.UndefinedOr(Schema.Finite)),
-  baseResultDigest: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
+  baseResultCount: Schema.Finite.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  baseResultDigest: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
   bundleVerifyCalls: Schema.mutableKey(Schema.Finite),
-  keyId: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
+  keyId: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
   manifestMismatch: Schema.mutableKey(Schema.Boolean),
   privateKeyMatches: Schema.mutableKey(Schema.Boolean),
-  publicationRetention: Schema.mutableKey(
-    Schema.UndefinedOr(PublicationRetentionSchema)
+  publicationRetention: PublicationRetentionSchema.pipe(
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
   publishCalls: Schema.mutableKey(Schema.Finite),
-  publishKind: Schema.mutableKey(Schema.UndefinedOr(Schema.Literal("git"))),
-  releaseId: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
-  resumeBundle: Schema.mutableKey(
-    Schema.UndefinedOr(ContentReleaseBundleSchema)
+  publishKind: Schema.Literal("git").pipe(
+    Schema.UndefinedOr,
+    Schema.mutableKey
+  ),
+  releaseId: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  resumeBundle: ContentReleaseBundleSchema.pipe(
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
   resumeCalls: Schema.mutableKey(Schema.Finite),
-  sha: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
-  storedRelease: Schema.mutableKey(
-    Schema.UndefinedOr(Schema.NullOr(ContentReleaseBundleSchema.fields.release))
+  sha: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  storedRelease: ContentReleaseBundleSchema.fields.release.pipe(
+    Schema.NullOr,
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
   targetServiceReads: Schema.mutableKey(Schema.Finite),
-  verifiedBundle: Schema.mutableKey(
-    Schema.UndefinedOr(ContentReleaseBundleSchema)
+  verifiedBundle: ContentReleaseBundleSchema.pipe(
+    Schema.UndefinedOr,
+    Schema.mutableKey
   ),
 });
 

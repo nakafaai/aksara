@@ -34,8 +34,11 @@ type RankedRatios = typeof RankedRatiosSchema.Type;
 
 const RatioTreeSchema = Schema.Struct({
   base: Schema.Finite,
-  values: Schema.mutableKey(
-    Schema.mutable(Schema.Array(Schema.UndefinedOr(ExactRatioSchema)))
+  values: ExactRatioSchema.pipe(
+    Schema.UndefinedOr,
+    Schema.Array,
+    Schema.mutable,
+    Schema.mutableKey
   ),
 });
 type RatioTree = typeof RatioTreeSchema.Type;

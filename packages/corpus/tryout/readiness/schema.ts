@@ -27,7 +27,7 @@ const AssessmentReadinessFieldsSchema = Schema.Struct({
   countryKey: KebabKeySchema,
   evidence: Schema.NonEmptyArray(ReadinessEvidenceSchema),
   examKey: KebabKeySchema,
-  excluded: Schema.optionalKey(Schema.NonEmptyArray(ExcludedPartSchema)),
+  excluded: ExcludedPartSchema.pipe(Schema.NonEmptyArray, Schema.optionalKey),
   sections: Schema.NonEmptyArray(ReadinessSectionSchema),
   sourceRevision: CatalogRevisionSchema,
   trackKey: KebabKeySchema,

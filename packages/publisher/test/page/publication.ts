@@ -21,8 +21,9 @@ const PagePublicationInputSchema = Schema.Struct({
   rebuild: Schema.optional(Schema.Boolean),
   renderer: Schema.optionalKey(Schema.Unknown),
   scope: Schema.optional(PublicationScopeSchema),
-  sources: Schema.optionalKey(
-    Schema.Array(Schema.Tuple([Schema.String, Schema.String]))
+  sources: Schema.Tuple([Schema.String, Schema.String]).pipe(
+    Schema.Array,
+    Schema.optionalKey
   ),
 });
 

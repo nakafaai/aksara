@@ -17,7 +17,10 @@ function synapseLab<E>(rich: RichSlot<E>) {
   return figure(
     Schema.Struct({
       ...cardFields(rich),
-      drugs: Schema.optionalKey(Schema.NonEmptyArray(Schema.Literals(DRUGS))),
+      drugs: Schema.Literals(DRUGS).pipe(
+        Schema.NonEmptyArray,
+        Schema.optionalKey
+      ),
       labels: Schema.Struct({
         drug: TextSchema,
         drugs: Schema.optionalKey(byIds(DRUGS, TextSchema)),
