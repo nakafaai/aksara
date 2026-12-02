@@ -17,9 +17,10 @@ const REPOSITORY_URL = "https://github.com/nakafaai/nakafa.com.git";
  * (nakafa.com#2354), whose Biome 2.6.8 and Ultracite 8.3.2 write mixed imports
  * as separate type imports (nakafa.com#2767), and whose Effect cohort is 4.2.0
  * with @effect/tsgo 0.74.1 on tsrs 7.1.0-beta.tsrs5 and
- * sqlTaggedRowTypeToSqlSchema enabled (nakafa.com#2982).
+ * sqlTaggedRowTypeToSqlSchema enabled (nakafa.com#2982), and whose check also
+ * leaves module-length limits to the repository it judges (nakafa.com#2985).
  */
-export const NAKAFA_COMMIT = "8d2123674497a0e54b5ac1f66726c85994377218";
+export const NAKAFA_COMMIT = "ded6bb528f015178917be5c859312170a5017f89";
 
 /** The steps of the native check, in the order they run. */
 const NativeStepSchema = Schema.Literals(["clone", "install", "check"]);
