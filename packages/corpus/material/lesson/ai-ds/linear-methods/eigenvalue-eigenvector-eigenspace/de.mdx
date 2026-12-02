@@ -93,7 +93,7 @@ Beobachte, wie eine dreidimensionale lineare Abbildung das Einheitsgitter verfor
 
 Der allgemeine Testvektor dreht sich aus seinem Startstrahl heraus, sobald Scherung oder ungleiche Achsenskalierung wirken, während jeder Eigenvektor auf seiner Geraden bleibt und sich nur streckt, staucht oder spiegelt. Das Produkt der drei Eigenwerte ergibt genau die Determinante als orientiertes Volumenverhältnis.
 
-## Grundlegende Eigenschaften von Eigenvektoren
+## Skalare Vielfache
 
 **Skalare Multiplikation**: Seien <InlineMath math="A \in \mathbb{K}^{n \times n}" /> und <InlineMath math="v \in \mathbb{K}^n" /> mit <InlineMath math="v \neq 0" /> ein Eigenvektor von <InlineMath math="A" /> für den Eigenwert <InlineMath math="\lambda \in \mathbb{K}" />. Dann sind alle Vielfachen <InlineMath math="t \cdot v" /> mit <InlineMath math="t \neq 0" /> auch Eigenvektoren von <InlineMath math="A" /> für denselben Eigenwert <InlineMath math="\lambda" />.
 
@@ -103,7 +103,7 @@ Das folgt direkt aus der Linearität:
 
 Wegen <InlineMath math="t\neq0" /> ist <InlineMath math="tv" /> weiterhin ungleich null und erfüllt die Eigenvektordefinition für denselben Eigenwert.
 
-## Beispiele für Eigenvektorberechnungen
+## Eigenvektoren prüfen
 
 Die Beispiele hier **prüfen die Eigenwertgleichung** direkt, einmal mit einer diagonalen und einmal mit einer symmetrischen Matrix. Beide Rechnungen zeigen, woher der Eigenwert kommt und wie der Eigenvektor gefunden wird, und genau dieses Vorgehen brauchst du auch bei einer Matrix, die weder diagonal noch symmetrisch ist.
 
@@ -151,7 +151,7 @@ Der folgende Vektor <InlineMath math="v_2" /> ist ein Eigenvektor zum Eigenwert 
 <BlockMath math="A \cdot v_2 = \begin{pmatrix} 4 \\ 4 \end{pmatrix} = 4 \cdot v_2" />
 </MathContainer>
 
-Dreh oder zoom diese Szene und vergleich jede Strecke mit seinem Bild unter der symmetrischen Matrix oben. Die violetten Einheitsvektoren <InlineMath math="v_1" /> und <InlineMath math="v_2" /> werden nur länger: Die orangen Bilder bleiben auf derselben Geraden, gestreckt um <InlineMath math="\lambda_1=2" /> und <InlineMath math="\lambda_2=4" />. Der Vektor <InlineMath math="e_1" /> dreht sich dagegen von der <InlineMath math="x" />-Achse weg, weil sein Bild <InlineMath math="(3,1)^T" /> ist.
+Dreh oder zoom diese Szene und vergleich jede Strecke mit ihrem Bild unter der symmetrischen Matrix oben. Die violetten Einheitsvektoren <InlineMath math="v_1" /> und <InlineMath math="v_2" /> werden nur länger: Die orangen Bilder bleiben auf derselben Geraden, gestreckt um <InlineMath math="\lambda_1=2" /> und <InlineMath math="\lambda_2=4" />. Der Vektor <InlineMath math="e_1" /> dreht sich dagegen von der <InlineMath math="x" />-Achse weg, weil sein Bild <InlineMath math="(3,1)^T" /> ist.
 
 <MathVisual
   title={<>Eigenvektoren bleiben auf ihrer Geraden</>}
@@ -192,13 +192,13 @@ Dreh oder zoom diese Szene und vergleich jede Strecke mit seinem Bild unter der 
 
 Nur die beiden senkrechten Eigenrichtungen bleiben zu ihren Bildern parallel, und die Länge jeder orangen Strecke zeigt direkt den zugehörigen Eigenwert.
 
-## Lineare Unabhängigkeit von Eigenvektoren
+## Unabhängige Eigenvektoren
 
 Seien <InlineMath math="A \in \mathbb{K}^{n \times n}" /> und <InlineMath math="\lambda_1, \ldots, \lambda_k \in \mathbb{K}" /> **paarweise verschiedene Eigenwerte** von <InlineMath math="A" />, sodass <InlineMath math="\lambda_i \neq \lambda_j" /> gilt, sobald <InlineMath math="i \neq j" /> ist. Dann sind die zugehörigen Eigenvektoren <InlineMath math="v_1, \ldots, v_k \in \mathbb{K}^n" /> linear unabhängig.
 
 Durch mathematische Induktion folgt aus diesem Satz, dass eine <InlineMath math="n \times n" />-Matrix höchstens <InlineMath math="n" /> verschiedene Eigenwerte hat.
 
-## Eigenräume und geometrische Multiplizität
+## Eigenräume und Dimension
 
 Für jeden Eigenwert definieren wir einen Vektorraum mit allen Lösungen der Eigenwertgleichung, einschließlich des Nullvektors.
 
@@ -262,7 +262,7 @@ Jeder Vektor der Form <InlineMath math="(a,b,0)" /> erfüllt <InlineMath math="A
 
 Jede Richtung in der waagrechten Ebene wird um den Faktor <InlineMath math="2" /> gestreckt, ohne die Ebene zu verlassen, was die geometrische Multiplizität <InlineMath math="2" /> sichtbar macht.
 
-## Zusammenhang mit Invertibilität
+## Eigenwert null und Inverse
 
 Eine Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> ist genau dann invertierbar, wenn **null keiner ihrer Eigenwerte** ist.
 
@@ -274,7 +274,7 @@ Die Multiplikation beider Seiten der Eigenwertgleichung mit <InlineMath math="A^
 
 <BlockMath math="v = \lambda A^{-1}v \quad \Longrightarrow \quad A^{-1}v = \frac{1}{\lambda}v" />
 
-Prüfe diese Eigenschaft an einer singulären Zweikreuzzwei-Matrix mit dem Eigenvektor <InlineMath math="v=(2,-1)" />:
+Prüfe diese Eigenschaft an einer singulären <InlineMath math="2 \times 2" />-Matrix mit dem Eigenvektor <InlineMath math="v=(2,-1)" />:
 
 <MathContainer>
 <BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}" />

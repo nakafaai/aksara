@@ -7,31 +7,39 @@ export const metadata = {
   subject: "Metode Linear AI",
 };
 
-## Ketika diagonalisasi tidak dapat dilakukan
+## Batas Diagonalisasi
 
-Diagonalisasi membutuhkan basis yang seluruhnya terdiri dari vektor eigen. Basis seperti ini tidak selalu ada. Namun, masih tersedia hasil yang lebih lemah: jika polinomial karakteristik <InlineMath math="A \in \mathbb{K}^{n \times n}" /> terurai menjadi faktor-faktor linear atas <InlineMath math="\mathbb{K}" />, matriks yang dapat diinverskan <InlineMath math="S" /> akan mengubah <InlineMath math="A" /> menjadi matriks segitiga atas.
+Diagonalisasi membutuhkan basis yang seluruhnya terdiri dari vektor eigen, padahal basis seperti itu tidak selalu ada. Hasil yang lebih lemah tetap berlaku: saat polinomial karakteristik <InlineMath math="A \in \mathbb{K}^{n \times n}" /> terurai menjadi faktor-faktor linear atas <InlineMath math="\mathbb{K}" />, ada matriks dapat balik <InlineMath math="S" /> yang mengubah <InlineMath math="A" /> menjadi matriks segitiga atas:
 
 <MathContainer>
 <BlockMath math="R=S^{-1}AS" />
 <BlockMath math="R=\begin{pmatrix}\lambda_1&*&\cdots&*\\0&\lambda_2&\cdots&*\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&\lambda_n\end{pmatrix}" />
 </MathContainer>
 
-Entri diagonalnya adalah nilai-nilai eigen, yang diulang menurut multiplisitas aljabarnya. Atas <InlineMath math="\mathbb{C}" />, setiap polinomial karakteristik dapat terurai. Atas <InlineMath math="\mathbb{R}" />, syarat ini dapat gagal ketika terdapat nilai eigen nonreal.
+Entri diagonalnya adalah nilai-nilai eigen, diulang menurut multiplisitas aljabarnya. Atas <InlineMath math="\mathbb{C}" />, setiap polinomial karakteristik terurai penuh, sedangkan atas <InlineMath math="\mathbb{R}" /> syarat ini dapat gagal saat muncul nilai eigen nonreal.
 
-Bentuk normal Jordan mempertajam deskripsi segitiga ini. Bentuk ini mencatat nilai eigen dan menunjukkan dengan tepat berapa banyak <Highlight>vektor eigen yang masih kurang</Highlight> untuk membentuk sebuah basis.
+Bentuk normal Jordan mempertajam deskripsi segitiga ini. Bentuk ini mencatat nilai eigen dan menunjukkan tepat berapa banyak <Highlight>vektor eigen yang masih kurang</Highlight> untuk membentuk sebuah basis.
 
-## Satu blok Jordan
+## Blok dan Rantai Jordan
 
-Blok Jordan berukuran <InlineMath math="s" /> untuk nilai eigen <InlineMath math="\lambda" /> adalah
+Ketika sebuah nilai eigen tidak menyediakan cukup banyak vektor eigen bebas, bentuk normal Jordan mengganti entri segitiga atas yang sembarang dengan **struktur superdiagonal minimal**. Setiap vektor eigen yang kurang memperpanjang satu vektor eigen biasa menjadi rantai vektor tergeneralisasi yang perilakunya terukur saat dikalikan matriks.
+
+### Satu Blok Jordan
+
+Blok Jordan berukuran <InlineMath math="s" /> untuk nilai eigen <InlineMath math="\lambda" /> berbentuk:
 
 <MathContainer>
 <BlockMath math="J_s(\lambda)=\begin{pmatrix}\lambda&1&0&\cdots&0\\0&\lambda&1&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&\lambda&1\\0&\cdots&\cdots&0&\lambda\end{pmatrix}" />
 <BlockMath math="J_s(\lambda)=\lambda I_s+N_s,\qquad N_s^s=0" />
 </MathContainer>
 
-**Matriks nilpoten** <InlineMath math="N_s" /> memiliki angka satu pada superdiagonal dan nol di tempat lain. Blok berukuran <InlineMath math="1" /> hanyalah <InlineMath math="(\lambda)" />. Blok yang lebih besar menandakan bahwa satu vektor eigen harus diperluas dengan vektor-vektor eigen tergeneralisasi.
+**Matriks nilpoten** <InlineMath math="N_s" /> punya angka satu pada superdiagonal dan nol di tempat lain. Blok berukuran <InlineMath math="1" /> hanyalah <InlineMath math="(\lambda)" />, sedangkan blok lebih besar menandakan satu vektor eigen harus diperluas dengan vektor eigen tergeneralisasi.
 
-Blok <InlineMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> punya satu nilai eigen <InlineMath math="2" />, tetapi hanya satu arah eigen. Vektor <InlineMath math="e_2" /> tidak dipetakan ke <InlineMath math="2e_2" />, melainkan ke <InlineMath math="2e_2+e_1" />, jadi <InlineMath math="(J-2I)e_2=e_1" /> dan <InlineMath math="e_2" /> adalah vektor eigen tergeneralisasi.
+Ambil blok Jordan dua kali dua untuk nilai eigen <InlineMath math="2" />:
+
+<BlockMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" />
+
+Matriks ini punya satu nilai eigen <InlineMath math="2" />, tetapi hanya satu arah eigen. Alih-alih membawa <InlineMath math="e_2" /> ke <InlineMath math="2e_2" />, blok ini memetakan <InlineMath math="e_2" /> ke <InlineMath math="2e_2+e_1" />, jadi <InlineMath math="(J-2I)e_2=e_1" /> dan <InlineMath math="e_2" /> menjadi vektor eigen tergeneralisasi.
 
 <MathVisual
   title={<>Satu blok Jordan <InlineMath math="J_2(2)" /> menambahkan <InlineMath math="e_1" /></>}
@@ -62,24 +70,26 @@ Blok <InlineMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> punya satu nil
   }}
 />
 
-## Rantai vektor eigen tergeneralisasi
+Amati ruas mendatar abu-abu yang memisahkan <InlineMath math="2e_2" /> dari bayangan magenta <InlineMath math="Je_2" />. Dorongan menyamping sepanjang vektor eigen asli <InlineMath math="e_1" /> itulah wujud geometris angka <InlineMath math="1" /> di superdiagonal.
 
-Vektor <InlineMath math="v_1,\ldots,v_s" /> membentuk rantai Jordan untuk <InlineMath math="\lambda" /> jika
+### Rantai Tergeneralisasi
+
+Vektor <InlineMath math="v_1,\ldots,v_s" /> membentuk rantai Jordan untuk <InlineMath math="\lambda" /> apabila memenuhi:
 
 <MathContainer>
 <BlockMath math="(A-\lambda I)v_1=0" />
 <BlockMath math="\begin{aligned} &amp;(A-\lambda I)v_{j+1}=v_j, \\ &amp;j=1,\ldots,s-1 \end{aligned}" />
 </MathContainer>
 
-**Vektor pertama** adalah vektor eigen biasa. Kita mensyaratkan <InlineMath math="v_1\neq0" />. Relasi rantai kemudian menjamin bahwa semua vektor rantai bebas linear. Setelah dikenai <InlineMath math="A-\lambda I" />, setiap vektor berikutnya dipetakan ke vektor sebelumnya. Dalam basis terurut <InlineMath math="(v_1,\ldots,v_s)" />, pembatasan <InlineMath math="A" /> pada rantai ini direpresentasikan oleh <InlineMath math="J_s(\lambda)" />.
+**Vektor pertama** adalah vektor eigen biasa dengan <InlineMath math="v_1\neq0" />, lalu relasi rantai memastikan semua vektor dalam rantai bebas linear. Setiap penerapan <InlineMath math="A-\lambda I" /> menggeser satu vektor mundur satu langkah, sehingga pada basis terurut <InlineMath math="(v_1,\ldots,v_s)" />, pembatasan <InlineMath math="A" /> bekerja tepat sebagai <InlineMath math="J_s(\lambda)" />.
 
-## Bentuk Jordan lengkap
+## Bentuk Jordan Lengkap
 
-Misalkan polinomial karakteristik <InlineMath math="A" /> memiliki bentuk berikut.
+Misalkan polinomial karakteristik <InlineMath math="A" /> terurai menjadi faktor linear:
 
 <BlockMath math="\chi_A(t)=\prod_{i=1}^{k}(\lambda_i-t)^{a_i}" />
 
-Jika polinomial ini terurai atas <InlineMath math="\mathbb{K}" /> dengan nilai eigen berbeda <InlineMath math="\lambda_1,\ldots,\lambda_k" />, terdapat matriks yang dapat diinverskan <InlineMath math="S" /> yang menghasilkan bentuk diagonal blok berikut. Kelompokkan blok yang memiliki nilai eigen sama:
+Dengan nilai eigen berbeda <InlineMath math="\lambda_1,\ldots,\lambda_k" /> atas <InlineMath math="\mathbb{K}" />, ada matriks dapat balik <InlineMath math="S" /> yang menyusun <InlineMath math="A" /> ke bentuk diagonal blok sambil mengelompokkan blok yang berbagi nilai eigen sama:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} &amp;D_i=\operatorname{diag}\bigl(J_{s_{i1}}(\lambda_i), \\ &amp;\ldots,J_{s_{iq_i}}(\lambda_i)\bigr) \\ &amp;i=1,\ldots,k \end{aligned}" />
@@ -87,11 +97,11 @@ Jika polinomial ini terurai atas <InlineMath math="\mathbb{K}" /> dengan nilai e
   <BlockMath math="\begin{aligned} &amp;S^{-1}AS=J \\ &amp;=\operatorname{diag}(D_1,\ldots,D_k) \end{aligned}" />
 </MathContainer>
 
-Untuk setiap nilai eigen, ukuran blok memenuhi
+Untuk setiap nilai eigen, ukuran bloknya berjumlah sama dengan multiplisitas aljabarnya:
 
 <BlockMath math="s_{i1}+\cdots+s_{iq_i}=a_i" />
 
-**Jumlah blok** untuk <InlineMath math="\lambda_i" /> sama dengan multiplisitas geometris <InlineMath math="\dim\ker(A-\lambda_iI)" />. Ukuran blok ditentukan secara unik oleh <InlineMath math="A" />, meskipun urutannya pada diagonal tidak unik.
+**Jumlah blok** untuk <InlineMath math="\lambda_i" /> sama dengan multiplisitas geometris <InlineMath math="\dim\ker(A-\lambda_iI)" />. Ukuran blok ditentukan unik oleh <InlineMath math="A" />, meski urutannya di diagonal boleh ditukar.
 
 | Pertanyaan | Informasi dari blok Jordan |
 | --- | --- |
@@ -99,30 +109,32 @@ Untuk setiap nilai eigen, ukuran blok memenuhi
 | Berapa banyak vektor eigen bebas linear untuk <InlineMath math="\lambda_i" />? | Satu untuk setiap blok Jordan yang terkait dengan <InlineMath math="\lambda_i" />. |
 | Mengapa nilai eigen berulang belum menentukan diagonalisabilitas? | Multiplisitas aljabar yang sama dapat terbagi menjadi blok-blok dengan ukuran berbeda. |
 
-## Membaca Blok Jordan dari Matriks
+> Setiap blok Jordan berukuran lebih dari satu menandai vektor eigen yang hilang. Banyaknya blok pada suatu nilai eigen memberi multiplisitas geometrisnya, sedangkan jumlah semua ukurannya memberi multiplisitas aljabarnya.
 
-Perhatikan
+## Membaca Ukuran Blok
+
+Mulai dari sebuah matriks segitiga atas yang blok-blok Jordannya sudah tersusun langsung di diagonal:
 
 <BlockMath math="A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}=J_2(1)\oplus J_1(2)" />
 
-Polinomial karakteristiknya adalah
+Polinomial karakteristiknya adalah:
 
 <BlockMath math="\chi_A(t)=(1-t)^2(2-t)" />
 
-Untuk <InlineMath math="\lambda=1" />,
+Menguji <InlineMath math="\lambda=1" /> menghasilkan ruang eigen berdimensi satu:
 
 <MathContainer>
 <BlockMath math="A-I=\begin{pmatrix}0&1&0\\0&0&0\\0&0&1\end{pmatrix}" />
 <BlockMath math="\ker(A-I)=\operatorname{span}\left\{\begin{pmatrix}1\\0\\0\end{pmatrix}\right\}" />
 </MathContainer>
 
-Nilai eigen <InlineMath math="1" /> memiliki multiplisitas aljabar <InlineMath math="2" />, tetapi hanya **satu vektor eigen bebas linear**. Jadi, <InlineMath math="A" /> tidak dapat didiagonalisasi. Perhatikan dua vektor berikut.
+Nilai eigen <InlineMath math="1" /> punya multiplisitas aljabar <InlineMath math="2" />, tetapi hanya **satu vektor eigen bebas linear**, jadi <InlineMath math="A" /> tidak dapat didiagonalisasi. Pasangkan vektor eigen ini dengan vektor eigen tergeneralisasi:
 
 <BlockMath math="v_1=\begin{pmatrix}1\\0\\0\end{pmatrix},\qquad v_2=\begin{pmatrix}0\\1\\0\end{pmatrix}" />
 
-Kedua vektor membentuk rantai Jordan karena <InlineMath math="(A-I)v_1=0" /> dan <InlineMath math="(A-I)v_2=v_1" />. Nilai eigen <InlineMath math="2" /> menghasilkan blok terpisah <InlineMath math="J_1(2)" />.
+Kedua vektor membentuk rantai Jordan karena <InlineMath math="(A-I)v_1=0" /> dan <InlineMath math="(A-I)v_2=v_1" />, sementara nilai eigen <InlineMath math="2" /> menyumbang blok terpisah <InlineMath math="J_1(2)" />.
 
-Misalkan nilai eigen <InlineMath math="\lambda" /> punya blok Jordan berukuran <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap blok berukuran <InlineMath math="s" /> menambah <InlineMath math="\min(k,s)" /> pada <InlineMath math="\dim\ker(A-\lambda I)^k" />, jadi barisan dimensinya <InlineMath math="2,3,4,4" />. Lompatan pertama sama dengan banyak blok, dan barisan berhenti naik di <InlineMath math="4=\mu_A(\lambda)" />.
+Secara umum, misalkan nilai eigen <InlineMath math="\lambda" /> punya blok Jordan berukuran <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap blok berukuran <InlineMath math="s" /> menambah <InlineMath math="\min(k,s)" /> pada <InlineMath math="\dim\ker(A-\lambda I)^k" />, menghasilkan barisan <InlineMath math="2,3,4,4" />.
 
 <BarChart
   title={<><InlineMath math="\dim\ker(A-\lambda I)^k" /> untuk blok berukuran <InlineMath math="3" /> dan <InlineMath math="1" /></>}
@@ -137,23 +149,27 @@ Misalkan nilai eigen <InlineMath math="\lambda" /> punya blok Jordan berukuran <
   chartConfig={{ value: { label: "Dimensi kernel", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
 
-## Pangkat Matriks dari Blok Jordan
+Baca lompatan dari satu batang ke batang berikutnya: ada <InlineMath math="2" /> blok mulai di <InlineMath math="k=1" />, tinggal <InlineMath math="1" /> blok yang terus tumbuh di <InlineMath math="k=2" /> dan <InlineMath math="k=3" />, lalu pertumbuhan berhenti begitu total mencapai <InlineMath math="4=\mu_A(\lambda)" />. Selisih lompatan ini memulihkan setiap ukuran blok secara unik.
 
-Untuk <InlineMath math="J_s(\lambda)=\lambda I+N" /> dengan <InlineMath math="N^s=0" />, teorema binomial memberikan rumus pangkat yang eksplisit:
+## Pangkat Blok Jordan
 
-Untuk bilangan bulat <InlineMath math="m\ge0" /> dan <InlineMath math="\lambda\neq0" />:
+Menulis <InlineMath math="J_s(\lambda)=\lambda I+N" /> dengan <InlineMath math="N^s=0" /> memberi ekspansi binomial eksplisit untuk setiap bilangan bulat <InlineMath math="m\ge0" /> dan <InlineMath math="\lambda\neq0" />:
 
 <BlockMath math="J_s(\lambda)^m=\sum_{j=0}^{\min(m,s-1)}\binom{m}{j}\lambda^{m-j}N^j" />
 
-Ketika <InlineMath math="\lambda=0" />, gunakan langsung <InlineMath math="J_s(0)^m=N^m" />, dengan <InlineMath math="N^0=I" />. Sebagai contoh, entri superdiagonal bertambah pada setiap perkalian:
+Ketika <InlineMath math="\lambda=0" />, pakai langsung <InlineMath math="J_s(0)^m=N^m" /> dengan <InlineMath math="N^0=I" />. Pada blok dua kali dua dengan <InlineMath math="\lambda=1" />, entri superdiagonal bertambah di setiap pangkat:
 
 <BlockMath math="\begin{pmatrix}1&1\\0&1\end{pmatrix}^2=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad \begin{pmatrix}1&1\\0&1\end{pmatrix}^3=\begin{pmatrix}1&3\\0&1\end{pmatrix}" />
 
-Rumus ini menjelaskan mengapa pangkat matriks yang tidak dapat didiagonalisasi mengandung **faktor polinomial** dalam <InlineMath math="m" />, selain pangkat nilai eigennya. Rumus tersebut memberikan pangkat matriks eksak yang digunakan untuk menganalisis relasi rekurensi dan persamaan diferensial.
+Rumus ini menjelaskan mengapa pangkat matriks yang tak dapat didiagonalisasi membawa **faktor polinomial** dalam <InlineMath math="m" /> di samping pangkat nilai eigennya, yang menentukan solusi eksak rekurensi dan persamaan diferensial.
 
-Bentuk Jordan terutama digunakan untuk klasifikasi aljabar eksak. Bentuk ini sangat peka terhadap gangguan numerik kecil. Karena itu, perangkat lunak numerik biasanya memakai dekomposisi Schur, yang lebih stabil terhadap pembulatan dan perubahan kecil pada entri matriks.
+Bentuk Jordan terutama dipakai untuk klasifikasi aljabar eksak. Karena gangguan pembulatan tipis dapat memecah satu blok Jordan menjadi nilai eigen berbeda, perangkat lunak numerik mengandalkan dekomposisi Schur agar tetap stabil.
 
-Ikuti titik magenta di bawah dari <InlineMath math="x_0=e_2" />. Dengan <InlineMath math="J_2(0{,}8)^m=\begin{pmatrix}0{,}8^m&m\cdot0.8^{m-1}\\0&0{,}8^m\end{pmatrix}" />, kedua nilai eigen sama dengan <InlineMath math="0{,}8<1" />, jadi semuanya akhirnya meluruh ke nol. Tapi komponen pertama naik dulu sampai <InlineMath math="2{,}048" /> di <InlineMath math="m=4" /> dan <InlineMath math="m=5" />, karena faktor <InlineMath math="m" /> dari blok Jordan. Matriks diagonal <InlineMath math="0{,}8I" /> hanya menyusutkan <InlineMath math="e_2" /> lurus ke bawah, seperti titik abu-abu.
+Untuk melihat faktor polinomial ini beraksi, ikuti iterasi magenta dari <InlineMath math="x_0=e_2" /> di bawah pangkat blok Jordan yang menyusut:
+
+<BlockMath math="J_2(0{,}8)^m=\begin{pmatrix}0{,}8^m & m\cdot 0{,}8^{m-1} \\ 0 & 0{,}8^m\end{pmatrix}" />
+
+Kedua nilai eigen bernilai <InlineMath math="0{,}8<1" />, jadi barisannya pada akhirnya meluruh ke nol. Namun faktor linear <InlineMath math="m" /> lebih dulu mendorong koordinat mendatar naik sampai <InlineMath math="2{,}048" /> di <InlineMath math="m=4" /> dan <InlineMath math="m=5" />, sedangkan matriks diagonal <InlineMath math="0{,}8I" /> hanya menyusutkan <InlineMath math="e_2" /> lurus ke bawah mengikuti titik abu-abu.
 
 <MathVisual
   title={<>Iterasi <InlineMath math="x_m=J_2(0{,}8)^me_2" /> naik dulu sebelum meluruh</>}
@@ -199,3 +215,5 @@ Ikuti titik magenta di bawah dari <InlineMath math="x_0=e_2" />. Dengan <InlineM
     "plain-6": <InlineMath math="(0{,}8I)^me_2" />,
   }}
 />
+
+Bandingkan lengkungan lebar magenta dengan penurunan lurus abu-abu. Sekalipun setiap nilai eigen berada ketat di dalam lingkaran satuan, blok Jordan nondiagonal memicu lonjakan sementara yang nyata sebelum peluruhan eksponensial mengambil alih.

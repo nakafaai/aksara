@@ -7,13 +7,15 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Shifted Inverse Iteration
+## Single Vector Eigen Methods
 
-Shifted inverse iteration <Highlight>targets the eigenvalue nearest a chosen shift</Highlight> <InlineMath math="\mu" />. We first study a real symmetric matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" />. All its eigenvalues are real, and its eigenvectors can be chosen as an orthonormal basis.
+Start with a real symmetric matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" />. All of its eigenvalues are real, and its eigenvectors form an orthonormal basis. Rather than computing the full spectrum, single-vector iterations isolate one **targeted eigenpair** at a time, updating a unit vector and estimating its eigenvalue with the Rayleigh quotient.
 
-Choose <InlineMath math="\mu" /> that is not itself an eigenvalue and a unit starting vector <InlineMath math="q_0" /> with a nonzero component in the desired eigenvector direction. Factor <InlineMath math="A-\mu I" /> once, then reuse that factorization.
+### Targeting Near a Shift
 
-Assume the targeted eigenvalue is **uniquely closest to the shift**. Equally close eigenvalues do not produce a unique dominant transformed magnitude. Convergence means convergence of the eigendirection. A negative transformed eigenvalue can alternate the vector sign.
+Shifted inverse iteration <Highlight>targets the eigenvalue nearest a chosen shift</Highlight> <InlineMath math="\mu" />. Choose <InlineMath math="\mu" /> that is not itself an eigenvalue and a unit starting vector <InlineMath math="q_0" /> with a nonzero component in the desired eigenvector direction. Factor <InlineMath math="A-\mu I" /> once, then reuse that factorization on every step.
+
+Assume the targeted eigenvalue is **uniquely closest to the shift**. Equally close eigenvalues do not produce a unique dominant transformed magnitude. Convergence means convergence of the eigendirection, since a negative transformed eigenvalue can alternate the vector sign.
 
 For <InlineMath math="k=0,1,2,\ldots" />, perform:
 
@@ -28,13 +30,15 @@ The Rayleigh quotient <InlineMath math="\rho_{k+1}" /> estimates the eigenvalue.
 
 <BlockMath math="\|r_{k+1}\|_2 \leq \tau\bigl(\|A\|_2+|\rho_{k+1}|\bigr)" />
 
-For an eigenpair satisfying <InlineMath math="Av_i=\lambda_i v_i" />, the shifted inverse acts as follows.
+For an eigenpair satisfying <InlineMath math="Av_i=\lambda_i v_i" />, the shifted inverse acts as:
 
 <BlockMath math="(A-\mu I)^{-1}v_i=\frac{1}{\lambda_i-\mu}v_i" />
 
-This relation shows that the eigenvalue closest to <InlineMath math="\mu" /> produces the largest transformed magnitude. In implementation, we solve the linear system without forming <InlineMath math="(A-\mu I)^{-1}" /> explicitly.
+Because the denominator shrinks when <InlineMath math="\lambda_i" /> sits near <InlineMath math="\mu" />, the closest eigenvalue produces the largest transformed magnitude. In practice, solve each linear system using the cached factorization instead of forming <InlineMath math="(A-\mu I)^{-1}" /> explicitly.
 
-## Power Iteration
+> Picking a shift near your target eigenvalue magnifies that direction in the shifted inverse, so you isolate an interior eigenpair without computing the entire spectrum.
+
+### Dominant Power Sweep
 
 Power iteration targets the eigenvalue of **largest magnitude**. Starting from a unit vector <InlineMath math="q_0" />, repeat:
 
@@ -45,15 +49,15 @@ Power iteration targets the eigenvalue of **largest magnitude**. Starting from a
 <BlockMath math="r_{k+1}=Aq_{k+1}-\rho_{k+1}q_{k+1}" />
 </MathContainer>
 
-For a symmetric matrix, convergence to the dominant eigenvector requires the following spectral gap.
+For a symmetric matrix, convergence to the dominant eigenvector requires a strict spectral gap:
 
 <BlockMath math="|\lambda_1|>|\lambda_2|" />
 
-The starting vector must also have a nonzero component in the direction of the eigenvector for <InlineMath math="\lambda_1" />. The asymptotic convergence factor is approximately <InlineMath math="|\lambda_2/\lambda_1|" />. Equal or tightly clustered dominant magnitudes can slow or prevent single-vector convergence.
+The starting vector must also contain a nonzero component along the eigenvector for <InlineMath math="\lambda_1" />. The asymptotic convergence factor is approximately <InlineMath math="|\lambda_2/\lambda_1|" />, so equal or tightly clustered dominant magnitudes slow or prevent single-vector convergence.
 
-## The Eigenvalue Each Method Finds
+## Targets of Each Method
 
-The word “smallest” is ambiguous, so the target should always be stated precisely.
+The word "smallest" is ambiguous, so state the exact target before choosing an iteration.
 
 | Method | Target |
 | --- | --- |
@@ -62,9 +66,9 @@ The word “smallest” is ambiguous, so the target should always be stated prec
 | Shifted inverse iteration | Eigenvalue closest to <InlineMath math="\mu" /> |
 | Inverse iteration on a positive-definite matrix | Smallest algebraic eigenvalue, which is also smallest in absolute value |
 
-For an indefinite matrix, the eigenvalue with **smallest absolute value need not** be the most negative eigenvalue. This distinction prevents a common interpretation error.
+For an indefinite matrix, the eigenvalue with **smallest absolute value need not** be the most negative eigenvalue. Keeping these targets distinct prevents a common interpretation error.
 
-For <InlineMath math="A=\operatorname{diag}(2,5)" /> from the example below, power iteration multiplies the component along <InlineMath math="\lambda_i" /> by <InlineMath math="\lambda_i" />, while inverse iteration with shift <InlineMath math="\mu=1" /> multiplies it by <InlineMath math="1/(\lambda_i-1)" />. The largest factor wins, so the first method heads to <InlineMath math="5" /> and the second to <InlineMath math="2" />.
+For <InlineMath math="A=\operatorname{diag}(2,5)" /> from the example below, power iteration multiplies the component along <InlineMath math="\lambda_i" /> by <InlineMath math="\lambda_i" />, while inverse iteration with shift <InlineMath math="\mu=1" /> multiplies it by <InlineMath math="1/(\lambda_i-1)" />.
 
 <ScatterDiagram
   title={<>The factor per step for each eigenvalue</>}
@@ -91,16 +95,18 @@ For <InlineMath math="A=\operatorname{diag}(2,5)" /> from the example below, pow
   ]}
 />
 
-## Worked Shifted Inverse Example
+Compare the heights of the two point sets at <InlineMath math="2" /> and <InlineMath math="5" />. Power iteration gives <InlineMath math="5" /> the stronger factor (<InlineMath math="5" /> against <InlineMath math="2" />), whereas shifting by <InlineMath math="1" /> flips dominance to <InlineMath math="2" /> (<InlineMath math="1" /> against <InlineMath math="1/4" />), so the larger per-step factor picks the winning eigenpair.
 
-Consider
+## Worked Shift Example
+
+Start with a diagonal matrix, a shift near two, and a balanced unit starting vector:
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}2&0\\0&5\end{pmatrix}" />
 <BlockMath math="\mu=1,\qquad q_0=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}" />
 </MathContainer>
 
-The shifted system for the first iteration gives
+Solving the shifted system for the first iteration gives:
 
 <MathContainer>
 <BlockMath math="y_1=(A-I)^{-1}q_0=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1/4\end{pmatrix}" />
@@ -108,13 +114,15 @@ The shifted system for the first iteration gives
 <BlockMath math="\rho_1=q_1^TAq_1=\frac{37}{17}\approx2.176" />
 </MathContainer>
 
-Because <InlineMath math="2" /> is closer to the shift <InlineMath math="1" /> than <InlineMath math="5" />, further iterations drive the **second component toward zero** and <InlineMath math="\rho_k" /> toward <InlineMath math="2" />.
+Because <InlineMath math="2" /> sits closer to the shift <InlineMath math="1" /> than <InlineMath math="5" /> does, later iterations drive the **second component toward zero** and pull <InlineMath math="\rho_k" /> toward <InlineMath math="2" />.
 
-Check the first residual as well. The estimate is improving but has not converged:
+Checking the first residual confirms that the estimate is improving, though not yet converged:
 
 <BlockMath math="r_1=\frac1{17\sqrt{17}}\begin{pmatrix}-12\\48\end{pmatrix},\qquad \|r_1\|_2=\frac{12}{17}" />
 
-Both methods below start from the same violet vector <InlineMath math="q_0" />. Inverse iteration with shift <InlineMath math="\mu=1" /> multiplies the second component by <InlineMath math="1/4" /> at every step, so the teal segments <InlineMath math="q_k\propto(1,4^{-k})^T" /> fall onto the first axis, the eigenvector for <InlineMath math="2" />. Plain power iteration uses <InlineMath math="A" /> itself, so the orange segments <InlineMath math="p_k\propto(2^k,5^k)^T" /> climb toward the eigenvector for <InlineMath math="5" />. The shift decides which eigenvalue you get.
+Both trajectories below start from the same violet vector <InlineMath math="q_0" />. Shifted inverse iteration with <InlineMath math="\mu=1" /> scales the second component by <InlineMath math="1/4" /> at every step, pulling the teal segments <InlineMath math="q_k\propto(1,4^{-k})^T" /> down to the horizontal axis.
+
+Plain power iteration applies <InlineMath math="A" /> directly, driving the orange segments <InlineMath math="p_k\propto(2^k,5^k)^T" /> upward toward the vertical axis.
 
 <MathVisual
   title={<>Shifted inverse iteration and power iteration head in different directions</>}
@@ -148,16 +156,25 @@ Both methods below start from the same violet vector <InlineMath math="q_0" />. 
   }}
 />
 
-## Practical Checks
+Notice how rapidly the two paths separate along the unit circle from the exact same violet starting vector <InlineMath math="q_0" />. The teal iterates collapse toward the eigenvector for <InlineMath math="2" />, while the orange iterates climb toward the eigenvector for <InlineMath math="5" />, proving that your shift selects the target.
 
-These checks decide whether a computed eigenvalue and eigenvector pair is correct without repeating the whole determinant. Work through them in order for the pair you obtained.
+## Residual Stopping Checks
 
-1. Factor the shifted matrix with a stable method and pivoting where appropriate. If the shift lands exactly on an eigenvalue, the shifted matrix is singular and the solve must be handled or the shift adjusted.
-2. Stop using a **residual norm**. A small change in consecutive eigenvalue estimates alone does not prove that the eigenpair is accurate.
+These checks verify a computed eigenvalue and eigenvector pair without expanding the full determinant. Work through them in order for each pair you compute:
+
+1. Factor the shifted matrix with a stable method and pivoting where appropriate. If the shift lands directly on an eigenvalue, the shifted matrix becomes singular, so handle the solve carefully or adjust the shift.
+2. Stop using a **residual norm**. A small change between consecutive eigenvalue estimates alone does not prove that the eigenpair is accurate.
 3. Eigenvector sign is arbitrary: <InlineMath math="q" /> and <InlineMath math="-q" /> represent the same eigendirection.
-4. For clustered eigenvalues or general nonnormal matrices, use algorithms designed for multiple vectors or Schur form, using Lanczos for symmetric problems and Arnoldi or <InlineMath math="\mathrm{QR}" />-based eigensolvers.
+4. For clustered eigenvalues or general nonnormal matrices, switch to subspace or Schur-form solvers, using Lanczos for symmetric problems and Arnoldi or <InlineMath math="\mathrm{QR}" />-based eigensolvers.
 
-In the example above, <InlineMath math="q_k\propto(4^k,1)" /> gives <InlineMath math="\rho_k=\tfrac{2\cdot16^k+5}{16^k+1}" /> and the residual <InlineMath math="\|r_k\|_2=\tfrac{3\cdot4^k}{16^k+1}" />. For <InlineMath math="k=1" /> that is <InlineMath math="12/17" />, the value computed above, and every step divides it by about <InlineMath math="4" />.
+For the diagonal example above, <InlineMath math="q_k\propto(4^k,1)" /> gives the Rayleigh quotient and residual norm in closed form:
+
+<MathContainer>
+<BlockMath math="\rho_k = \frac{2\cdot 16^k + 5}{16^k + 1}" />
+<BlockMath math="\|r_k\|_2 = \frac{3\cdot 4^k}{16^k + 1}" />
+</MathContainer>
+
+At <InlineMath math="k=1" />, this reproduces <InlineMath math="12/17" />, and each new step divides the residual by roughly <InlineMath math="4" />.
 
 <BarChart
   title={<>The residual norm <InlineMath math="\|r_k\|_2" /> shrinks about fourfold per step</>}
@@ -172,3 +189,5 @@ In the example above, <InlineMath math="q_k\propto(4^k,1)" /> gives <InlineMath 
   ]}
   chartConfig={{ value: { label: "Residual norm", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Watch each bar fall to roughly one quarter of the bar before it, matching the contraction ratio <InlineMath math="1/4" /> between the transformed eigenvalues. Monitoring <InlineMath math="\|r_k\|_2" /> directly tells you when the pair has truly settled to your tolerance.

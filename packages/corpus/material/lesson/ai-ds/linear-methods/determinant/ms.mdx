@@ -7,7 +7,7 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Cara Matriks Mengubah Isi Padu dan Orientasi
+## Isi Padu dan Orientasi
 
 Penentu bagi matriks segi empat sama mengukur <Highlight>penskalaan isi padu berorientasi</Highlight> oleh transformasi linearnya. Nilai mutlaknya memberikan faktor isi padu, manakala tandanya merekodkan sama ada orientasi dikekalkan atau diterbalikkan.
 
@@ -47,11 +47,11 @@ Kubus unit hijau kebiruan menjadi paralelepiped jingga di bawah matriks berikut.
 Panjang tapak menjadi <InlineMath math="2" />, manakala kedua-dua tinggi serenjang kekal <InlineMath math="1" />. Oleh itu, isi padu berubah daripada <InlineMath math="1" /> kepada <InlineMath math="2" />. Panjang tepi yang condong itu bukan tinggi serenjang.
 
 
-## Tiga Sifat yang Menentukan Penentu
+## Tiga Aksiom Penentu
 
 Hanya satu fungsi penentu yang memenuhi **tiga sifat** berikut. Setiap sifat menetapkan satu kelakuan fungsi itu: cara fungsi itu bertindak balas terhadap operasi baris, apa yang berlaku apabila dua baris sama, dan nilai yang mesti dipulangkan untuk matriks identiti. Bersama-sama, ketiga-tiganya menentukan penentu sepenuhnya.
 
-### Sifat Linear pada Setiap Baris
+### Kemultilinearan
 
 Penentu bersifat **linear pada setiap baris apabila baris-baris lain ditetapkan**. Sifat ini dinamakan kemultilinearan.
 
@@ -74,7 +74,7 @@ Penentu bersifat **berselang-seli**: jika ada dua baris yang sama, nilainya sifa
 
 Secara setara, menukar dua baris menterbalikkan tanda penentu. Baris yang sama tidak berubah apabila ditukar, tetapi tandanya juga mesti berubah, jadi satu-satunya nilai yang mungkin ialah sifar.
 
-### Sifat Penormalan
+### Penormalan Identiti
 
 Penentu **dinormalkan** supaya penentu matriks identiti sentiasa <InlineMath math="1" />:
 
@@ -82,7 +82,7 @@ Penentu **dinormalkan** supaya penentu matriks identiti sentiasa <InlineMath mat
 
 Di sini, <InlineMath math="I" /> ialah matriks identiti yang saiznya sepadan. Kemultilinearan, sifat berselang-seli dan penormalan ini <Highlight>menentukan penentu secara unik</Highlight>.
 
-## Operasi Matriks dan Penentu
+## Kesan Operasi Baris
 
 Jika kita darab **seluruh matriks** dengan skalar <InlineMath math="\lambda" />, penentu menerima satu faktor daripada setiap baris:
 
@@ -101,7 +101,11 @@ Menambah gandaan satu baris kepada baris yang lain tidak mengubah penentu:
 <BlockMath math="= \det \begin{pmatrix} \vdots \\ a_j \\ \vdots \\ a_i \\ \vdots \end{pmatrix}" />
 </MathContainer>
 
-Dalam dua dimensi, <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. Ambil <InlineMath math="A=I" />: apabila kedua-dua baris diskalakan dengan <InlineMath math="\lambda" />, segi empat sama unit menjadi segi empat sama bersisi <InlineMath math="\lambda" />, dan luasnya ialah <InlineMath math="\lambda^2" />, iaitu satu faktor <InlineMath math="\lambda" /> bagi setiap baris.
+Dalam dua dimensi, menskalakan seluruh matriks mengkuasaduakan faktor skalanya:
+
+<BlockMath math="\det(\lambda A) = \lambda^2 \det A" />
+
+Ambil <InlineMath math="A=I" />: apabila kedua-dua baris diskalakan dengan <InlineMath math="\lambda" />, segi empat sama unit menjadi segi empat sama bersisi <InlineMath math="\lambda" />, dan luasnya ialah <InlineMath math="\lambda^2" />, iaitu satu faktor <InlineMath math="\lambda" /> bagi setiap baris.
 
 <MathVisual
   title={<><InlineMath math="\det(\lambda I)=\lambda^2" /> pada satah</>}
@@ -127,7 +131,9 @@ Dalam dua dimensi, <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. Ambil 
   }}
 />
 
-## Hubungan dengan Kebolehsongsangan Matriks
+Gerakkan <InlineMath math="\lambda" /> hingga <InlineMath math="2" /> dan lihat luas segi empat sama ungu membesar empat kali ganda berbanding segi empat sama unit kelabu, manakala <InlineMath math="\lambda=0.5" /> mengecilkan luas kepada <InlineMath math="0.25" />. Kerana setiap baris menyumbang satu faktor <InlineMath math="\lambda" />, luas pada satah berubah secara kuadratik.
+
+## Penentu Sifar dan Pangkat
 
 Penentu menentukan sama ada matriks segi empat sama <InlineMath math="A" /> boleh disongsangkan. Syarat-syarat berikut setara:
 
@@ -143,7 +149,11 @@ Penentu menentukan sama ada matriks segi empat sama <InlineMath math="A" /> bole
 
 Jika baris-baris bersandar linear, satu baris ialah gabungan linear baris-baris yang lain. Kemultilinearan mengembangkan penentu kepada sebutan yang mempunyai baris berulang, dan setiap sebutan itu bernilai sifar disebabkan sifat berselang-seli.
 
-Untuk <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" />, lajur <InlineMath math="(1,2)" /> dan <InlineMath math="(k,4)" /> merentang segi empat selari dengan luas <InlineMath math="|4-2k|" />. Apabila <InlineMath math="k=2" />, kedua-dua lajur menghala ke arah yang sama, luasnya menjadi <InlineMath math="0" />, dan <InlineMath math="A" /> tiada songsangan.
+Uji keruntuhan luas ini pada matriks <InlineMath math="2 \times 2" /> berparameter:
+
+<BlockMath math="A = \begin{pmatrix} 1 & k \\ 2 & 4 \end{pmatrix}" />
+
+Lajur <InlineMath math="(1,2)" /> dan <InlineMath math="(k,4)" /> merentang segi empat selari dengan luas <InlineMath math="|4-2k|" />. Apabila <InlineMath math="k=2" />, kedua-dua lajur menghala ke arah yang sama, luasnya menjadi <InlineMath math="0" />, dan <InlineMath math="A" /> tiada songsangan.
 
 <MathVisual
   title={<>Lajur bagi <InlineMath math="\begin{pmatrix}1&k\\2&4\end{pmatrix}" /> runtuh pada <InlineMath math="k=2" /></>}
@@ -170,7 +180,9 @@ Untuk <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" />, lajur <Inlin
   }}
 />
 
-## Sifat Pendaraban dan Matriks Serupa
+Gerakkan <InlineMath math="k" /> melepasi <InlineMath math="2" />: segi empat selari ungu menjadi leper sepenuhnya menjadi satu tembereng garis tepat ketika penentunya mencecah <InlineMath math="0" />. Melepasi <InlineMath math="k=2" />, segi empat selari terbuka semula dengan orientasi terbalik sehingga penentunya menjadi negatif.
+
+## Hasil Darab dan Keserupaan
 
 Penentu bagi hasil darab matriks sama dengan hasil darab kedua-dua penentu:
 
@@ -198,7 +210,7 @@ Jika penghapusan Gauss hanya menggunakan penambahan baris dan <InlineMath math="
 
 Jika ada baris yang turut diskalakan, faktor skala itu mesti dijejak secara berasingan. Apabila operasi yang dibenarkan dinyatakan dengan jelas, penyegitigaan memberikan algoritma penentu yang praktikal.
 
-## Kesilapan Lazim tentang Penentu
+## Penentu Tidak Aditif
 
 Penentu **secara amnya tidak aditif**. Contoh berikut menyangkal petua penambahan.
 

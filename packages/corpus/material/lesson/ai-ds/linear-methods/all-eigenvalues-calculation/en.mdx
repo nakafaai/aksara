@@ -7,13 +7,17 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Repeated Basis Changes Preserve the Eigenvalues
+## QR Basis Changes
 
-The <InlineMath math="\mathrm{QR}" /> algorithm computes all eigenvalues of a square matrix through repeated changes of basis. Each step produces a <Highlight>similar matrix</Highlight>, so the eigenvalues stay the same. The iteration aims for a diagonal or Schur form, where eigenvalues are read from diagonal entries or small diagonal blocks. Convergence requires suitable shift and deflation strategies.
+The <InlineMath math="\mathrm{QR}" /> algorithm computes all eigenvalues of a square matrix through repeated changes of basis. Each step produces a <Highlight>similar matrix</Highlight>, so the eigenvalues stay fixed while the matrix moves toward a diagonal or Schur form whose diagonal entries or small blocks reveal them.
 
-The version below is the unshifted <InlineMath math="\mathrm{QR}" /> iteration. Production eigensolvers also use shifts, reduce the matrix to Hessenberg form, and deflate converged blocks to improve speed and numerical reliability.
+The version below is the unshifted <InlineMath math="\mathrm{QR}" /> iteration. Production eigensolvers add shifts, reduce the matrix to Hessenberg form, and deflate converged blocks to gain both speed and numerical reliability.
 
-## One QR Iteration
+## Step Mechanics and Invariance
+
+Each iteration splits the matrix into two factors and multiplies them in reverse order. That simple swap performs a **unitary change of basis** that locks every eigenvalue in place while draining off-diagonal entries toward zero.
+
+### One QR Step
 
 For the deflation test below, first reduce the matrix by unitary similarity to **upper Hessenberg form**, whose entries below the first subdiagonal are zero. Start the iteration with that matrix. In the <InlineMath math="2\times2" /> example below, this condition already holds.
 
@@ -33,7 +37,7 @@ For the deflation test below, first reduce the matrix by unitary similarity to *
 
 Here <InlineMath math="\tau" /> is a tolerance chosen for the numerical precision and scale of the problem. Merely observing small changes in the diagonal is not a sufficient stopping test because the matrix can still have significant entries below the diagonal.
 
-## Why the Eigenvalues Stay the Same
+### Invariant Spectrum
 
 Because <InlineMath math="Q_k" /> is unitary, <InlineMath math="Q_k^{*}Q_k=I" />. Substituting <InlineMath math="R_k=Q_k^{*}A_k" /> into the reverse product gives
 
@@ -44,7 +48,13 @@ Because <InlineMath math="Q_k" /> is unitary, <InlineMath math="Q_k^{*}Q_k=I" />
 
 <InlineMath math="A_{k+1}" /> is unitarily similar to <InlineMath math="A_k" />. <Highlight>Similar matrices have the same characteristic polynomial</Highlight> and therefore the same eigenvalues. Each <InlineMath math="\mathrm{QR}" /> step expresses the same linear transformation in new coordinates.
 
-For the symmetric matrix <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> from the worked example below, the diagonal entries of <InlineMath math="A_k" /> are <InlineMath math="3-\tfrac2{9^k+1}" /> and <InlineMath math="1+\tfrac2{9^k+1}" />. They move at every step, yet their sum stays <InlineMath math="\operatorname{tr}A_k=4" />, because each <InlineMath math="A_k" /> is similar to <InlineMath math="A_0" />.
+> Swapping <InlineMath math="Q_kR_k" /> into <InlineMath math="R_kQ_k" /> only rotates the coordinate frame without distorting lengths or eigendirections. The entire spectrum stays anchored while off-diagonal couplings fade out.
+
+Take the symmetric starting matrix from the worked example below:
+
+<BlockMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+At step <InlineMath math="k" />, its diagonal entries are <InlineMath math="3-\tfrac2{9^k+1}" /> and <InlineMath math="1+\tfrac2{9^k+1}" />. Both values shift at every iteration, yet their sum stays <InlineMath math="\operatorname{tr}A_k=4" /> because each <InlineMath math="A_k" /> is similar to <InlineMath math="A_0" />.
 
 <ScatterDiagram
   title={<>The diagonal entries of <InlineMath math="A_k" /> head to <InlineMath math="3" /> and <InlineMath math="1" /></>}
@@ -81,7 +91,9 @@ For the symmetric matrix <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatr
   ]}
 />
 
-## What the Iteration Converges To
+Both series start at <InlineMath math="2" /> and separate symmetrically: by <InlineMath math="k=1" /> they already reach <InlineMath math="2.8" /> and <InlineMath math="1.2" />, and by <InlineMath math="k=3" /> both sit within <InlineMath math="0.003" /> of <InlineMath math="3" /> and <InlineMath math="1" />. Because every upward step in the top curve matches an equal downward step in the bottom curve, their sum stays locked at <InlineMath math="4" />.
+
+## Converged Schur Forms
 
 The final form depends on the matrix and the **number system** used.
 
@@ -117,7 +129,9 @@ In the worked example below, the off-diagonal entry of <InlineMath math="A_k" />
   chartConfig={{ value: { label: "Off-diagonal magnitude", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
-## Worked Symmetric Example
+Each bar drops to about a third of the bar before it, falling from <InlineMath math="1" /> at <InlineMath math="k=0" /> to <InlineMath math="3/5" /> at <InlineMath math="k=1" /> and below <InlineMath math="0.003" /> by <InlineMath math="k=6" />. The wider the ratio between eigenvalue magnitudes, the faster those off-diagonal entries disappear.
+
+## Tracing a Symmetric Matrix
 
 Consider the symmetric matrix
 
@@ -136,7 +150,9 @@ The **off-diagonal magnitude** has already fallen from <InlineMath math="1" /> t
 
 The limiting diagonal contains the eigenvalues <InlineMath math="3" /> and <InlineMath math="1" />. Every iterate is similar to <InlineMath math="A_0" />, so these values belong to the original matrix.
 
-For this matrix, the eigenvector of <InlineMath math="A_k" /> for the eigenvalue <InlineMath math="3" /> points along <InlineMath math="(3^k,1)^T" />, and the one for <InlineMath math="1" /> is perpendicular to it. Zoom into the scene below: the eigendirections of <InlineMath math="A_0" /> are tilted by <InlineMath math="45^\circ" />, then <InlineMath math="A_1" /> and <InlineMath math="A_2" /> turn them closer to the axes, until the limit <InlineMath math="\operatorname{diag}(3,1)" /> has them exactly on the axes. The eigenvalues never change, because every step is a similarity <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" />. Only the directions turn, and the off-diagonal entry <InlineMath math="2\cdot3^k/(9^k+1)" /> shrinks from <InlineMath math="1" /> to <InlineMath math="3/5" /> and then <InlineMath math="9/41" />.
+For this matrix, the eigenvector of <InlineMath math="A_k" /> for <InlineMath math="3" /> points along <InlineMath math="(3^k,1)^T" />, and the one for <InlineMath math="1" /> is perpendicular to it. Because every step is a similarity <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" />, the eigenvalues stay fixed while the eigendirections rotate.
+
+Zoom into the scene below: the eigendirections of <InlineMath math="A_0" /> start tilted at <InlineMath math="45^\circ" />, then <InlineMath math="A_1" /> and <InlineMath math="A_2" /> turn them closer to the coordinate axes. At the same time, the off-diagonal entry <InlineMath math="2\cdot3^k/(9^k+1)" /> shrinks from <InlineMath math="1" /> to <InlineMath math="3/5" /> and then to <InlineMath math="9/41" />.
 
 <MathVisual
   title={<><InlineMath math="\mathrm{QR}" /> iteration turns the eigendirections onto the axes</>}
@@ -170,3 +186,5 @@ For this matrix, the eigenvector of <InlineMath math="A_k" /> for the eigenvalue
     "limit": <InlineMath math="A_\infty" />,
   }}
 />
+
+Every colored pair of perpendicular segments holds its <InlineMath math="90^\circ" /> angle as it rotates from the <InlineMath math="45^\circ" /> diagonal at <InlineMath math="A_0" /> through <InlineMath math="A_1" /> and <InlineMath math="A_2" /> right onto the horizontal and vertical axes at <InlineMath math="A_\infty" />. Geometrically, <InlineMath math="\mathrm{QR}" /> iteration aligns the coordinate axes with the eigenvectors without ever altering the scaling factors.

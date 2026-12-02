@@ -7,13 +7,15 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Lelaran Songsang Beranjak
+## Kaedah Satu Vektor Eigen
 
-Lelaran songsang beranjak <Highlight>menyasarkan nilai eigen yang paling hampir dengan anjakan yang dipilih</Highlight> <InlineMath math="\mu" />. Mula-mula, kita kaji matriks simetri nyata <InlineMath math="A \in \mathbb{R}^{n \times n}" />. Semua nilai eigennya nyata, dan vektor eigennya boleh dipilih sebagai asas ortonormal.
+Kita mulakan dengan matriks simetri nyata <InlineMath math="A \in \mathbb{R}^{n \times n}" />. Semua nilai eigennya nyata dan vektor eigennya membentuk asas ortonormal. Daripada mengira keseluruhan spektrum, lelaran satu vektor mengasingkan satu **pasangan eigen sasaran** pada satu masa, mengemas kini vektor unit lalu menganggar nilai eigennya dengan hasil bahagi Rayleigh.
 
-Pilih <InlineMath math="\mu" /> yang bukan nilai eigen dan vektor permulaan unit <InlineMath math="q_0" /> yang mempunyai komponen bukan sifar pada arah vektor eigen yang dikehendaki. Faktorkan <InlineMath math="A-\mu I" /> sekali sahaja, kemudian guna semula pemfaktoran itu.
+### Sasaran Dekat Anjakan
 
-Andaikan nilai eigen sasaran ialah **satu-satunya nilai yang paling hampir dengan anjakan**. Nilai eigen yang sama jauh dari anjakan tidak menghasilkan magnitud terjelma dominan yang unik. Penumpuan di sini bermakna penumpuan arah eigen. Nilai eigen terjelma yang negatif boleh membuatkan tanda vektor berselang-seli.
+Lelaran songsang beranjak <Highlight>menyasarkan nilai eigen yang paling hampir dengan anjakan yang dipilih</Highlight> <InlineMath math="\mu" />. Pilih <InlineMath math="\mu" /> yang bukan nilai eigen dan vektor permulaan unit <InlineMath math="q_0" /> yang mempunyai komponen bukan sifar pada arah vektor eigen yang dikehendaki. Faktorkan <InlineMath math="A-\mu I" /> sekali sahaja, kemudian guna semula pemfaktoran itu pada setiap langkah.
+
+Andaikan nilai eigen sasaran ialah **satu-satunya nilai yang paling hampir dengan anjakan**. Nilai eigen yang sama jauh dari anjakan tidak menghasilkan magnitud terjelma dominan yang unik. Penumpuan di sini bermakna penumpuan arah eigen, kerana nilai eigen terjelma yang negatif boleh membuatkan tanda vektor berselang-seli.
 
 Untuk <InlineMath math="k=0,1,2,\ldots" />, laksanakan:
 
@@ -28,13 +30,15 @@ Hasil bahagi Rayleigh <InlineMath math="\rho_{k+1}" /> menganggarkan nilai eigen
 
 <BlockMath math="\|r_{k+1}\|_2 \leq \tau\bigl(\|A\|_2+|\rho_{k+1}|\bigr)" />
 
-Bagi pasangan eigen yang memenuhi <InlineMath math="Av_i=\lambda_i v_i" />, songsangan beranjak bertindak seperti berikut.
+Bagi pasangan eigen yang memenuhi <InlineMath math="Av_i=\lambda_i v_i" />, songsangan beranjak bertindak seperti berikut:
 
 <BlockMath math="(A-\mu I)^{-1}v_i=\frac{1}{\lambda_i-\mu}v_i" />
 
-Hubungan ini menunjukkan bahawa nilai eigen yang paling hampir dengan <InlineMath math="\mu" /> menghasilkan magnitud terjelma yang terbesar. Dalam pelaksanaan, kita selesaikan sistem linear itu tanpa membentuk <InlineMath math="(A-\mu I)^{-1}" /> secara eksplisit.
+Oleh sebab penyebutnya mengecil apabila <InlineMath math="\lambda_i" /> hampir dengan <InlineMath math="\mu" />, nilai eigen terdekat menghasilkan magnitud terjelma yang terbesar. Dalam amalan, selesaikan setiap sistem linear menggunakan pemfaktoran tersimpan tanpa membentuk <InlineMath math="(A-\mu I)^{-1}" /> secara eksplisit.
 
-## Lelaran Kuasa
+> Memilih anjakan hampir dengan nilai eigen sasaran membesarkan arah itu dalam songsangan beranjak, supaya kamu dapat mengasingkan pasangan eigen dalaman tanpa mengira keseluruhan spektrum.
+
+### Sapuan Kuasa Dominan
 
 Lelaran kuasa menyasarkan nilai eigen yang mempunyai **magnitud terbesar**. Bermula daripada vektor unit <InlineMath math="q_0" />, ulang:
 
@@ -45,15 +49,15 @@ Lelaran kuasa menyasarkan nilai eigen yang mempunyai **magnitud terbesar**. Berm
 <BlockMath math="r_{k+1}=Aq_{k+1}-\rho_{k+1}q_{k+1}" />
 </MathContainer>
 
-Bagi matriks simetri, penumpuan kepada vektor eigen dominan memerlukan jurang spektrum berikut.
+Bagi matriks simetri, penumpuan kepada vektor eigen dominan memerlukan jurang spektrum yang ketat:
 
 <BlockMath math="|\lambda_1|>|\lambda_2|" />
 
-Vektor permulaan juga mesti mempunyai komponen bukan sifar pada arah vektor eigen bagi <InlineMath math="\lambda_1" />. Faktor penumpuan asimptotnya lebih kurang <InlineMath math="|\lambda_2/\lambda_1|" />. Magnitud dominan yang sama atau berkelompok rapat boleh melambatkan atau menghalang penumpuan satu vektor.
+Vektor permulaan juga mesti mempunyai komponen bukan sifar pada arah vektor eigen bagi <InlineMath math="\lambda_1" />. Faktor penumpuan asimptotnya lebih kurang <InlineMath math="|\lambda_2/\lambda_1|" />, jadi magnitud dominan yang sama atau berkelompok rapat boleh melambatkan atau menghalang penumpuan satu vektor.
 
-## Nilai Eigen yang Ditemukan oleh Setiap Kaedah
+## Sasaran Setiap Kaedah
 
-Perkataan “terkecil” itu taksa, jadi sasarannya mesti sentiasa dinyatakan dengan tepat.
+Perkataan "terkecil" itu taksa, jadi nyatakan sasarannya dengan tepat sebelum memilih kaedah lelaran.
 
 | Kaedah | Sasaran |
 | --- | --- |
@@ -64,7 +68,7 @@ Perkataan “terkecil” itu taksa, jadi sasarannya mesti sentiasa dinyatakan de
 
 Bagi matriks tak tentu, nilai eigen dengan **nilai mutlak terkecil tidak semestinya** nilai eigen yang paling negatif. Perbezaan ini mengelakkan satu kesilapan tafsiran yang lazim.
 
-Untuk <InlineMath math="A=\operatorname{diag}(2,5)" /> daripada contoh di bawah, lelaran kuasa mendarab komponen pada arah <InlineMath math="\lambda_i" /> dengan <InlineMath math="\lambda_i" />, manakala lelaran songsang dengan anjakan <InlineMath math="\mu=1" /> mendarabnya dengan <InlineMath math="1/(\lambda_i-1)" />. Faktor yang terbesar menang, jadi kaedah pertama menuju ke <InlineMath math="5" /> dan kaedah kedua menuju ke <InlineMath math="2" />.
+Untuk <InlineMath math="A=\operatorname{diag}(2,5)" /> daripada contoh di bawah, lelaran kuasa mendarab komponen pada arah <InlineMath math="\lambda_i" /> dengan <InlineMath math="\lambda_i" />, manakala lelaran songsang dengan anjakan <InlineMath math="\mu=1" /> mendarabnya dengan <InlineMath math="1/(\lambda_i-1)" />.
 
 <ScatterDiagram
   title={<>Faktor bagi setiap langkah untuk setiap nilai eigen</>}
@@ -91,16 +95,18 @@ Untuk <InlineMath math="A=\operatorname{diag}(2,5)" /> daripada contoh di bawah,
   ]}
 />
 
-## Contoh Lengkap Lelaran Songsang Beranjak
+Bandingkan ketinggian kedua-dua set titik pada <InlineMath math="2" /> dan <InlineMath math="5" />. Lelaran kuasa memberi kelebihan kepada <InlineMath math="5" /> (<InlineMath math="5" /> berbanding <InlineMath math="2" />), manakala anjakan <InlineMath math="1" /> membalikkan dominasi kepada <InlineMath math="2" /> (<InlineMath math="1" /> berbanding <InlineMath math="1/4" />), jadi faktor langkah terbesar menentukan pasangan eigen yang menang.
 
-Pertimbangkan
+## Contoh Lelaran Beranjak
+
+Mulakan dengan satu matriks pepenjuru, satu anjakan hampir dengan dua, dan vektor permulaan unit yang seimbang:
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}2&0\\0&5\end{pmatrix}" />
 <BlockMath math="\mu=1,\qquad q_0=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}" />
 </MathContainer>
 
-Sistem beranjak untuk lelaran pertama memberikan
+Menyelesaikan sistem beranjak untuk lelaran pertama memberikan:
 
 <MathContainer>
 <BlockMath math="y_1=(A-I)^{-1}q_0=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1/4\end{pmatrix}" />
@@ -108,13 +114,15 @@ Sistem beranjak untuk lelaran pertama memberikan
 <BlockMath math="\rho_1=q_1^TAq_1=\frac{37}{17}\approx2.176" />
 </MathContainer>
 
-Oleh sebab <InlineMath math="2" /> lebih hampir dengan anjakan <InlineMath math="1" /> berbanding <InlineMath math="5" />, lelaran seterusnya menolak **komponen kedua ke arah sifar** dan <InlineMath math="\rho_k" /> ke arah <InlineMath math="2" />.
+Oleh sebab <InlineMath math="2" /> lebih hampir dengan anjakan <InlineMath math="1" /> berbanding <InlineMath math="5" />, lelaran seterusnya menolak **komponen kedua ke arah sifar** dan menarik <InlineMath math="\rho_k" /> ke arah <InlineMath math="2" />.
 
-Semak juga reja yang pertama. Anggaran itu semakin baik tetapi belum menumpu:
+Menyemak reja pertama mengesahkan bahawa anggaran semakin baik, namun belum menumpu:
 
 <BlockMath math="r_1=\frac1{17\sqrt{17}}\begin{pmatrix}-12\\48\end{pmatrix},\qquad \|r_1\|_2=\frac{12}{17}" />
 
-Kedua-dua kaedah di bawah bermula daripada vektor ungu yang sama, <InlineMath math="q_0" />. Lelaran songsang dengan anjakan <InlineMath math="\mu=1" /> mendarab komponen kedua dengan <InlineMath math="1/4" /> pada setiap langkah, jadi tembereng garis hijau kebiruan <InlineMath math="q_k\propto(1,4^{-k})^T" /> rebah ke paksi pertama, iaitu vektor eigen bagi <InlineMath math="2" />. Lelaran kuasa biasa menggunakan <InlineMath math="A" /> itu sendiri, jadi tembereng garis jingga <InlineMath math="p_k\propto(2^k,5^k)^T" /> naik ke arah vektor eigen bagi <InlineMath math="5" />. Anjakan itulah yang menentukan nilai eigen yang kamu dapat.
+Kedua-dua lintasan di bawah bermula daripada vektor ungu <InlineMath math="q_0" /> yang sama. Lelaran songsang dengan anjakan <InlineMath math="\mu=1" /> mendarab komponen kedua dengan <InlineMath math="1/4" /> pada setiap langkah, menarik tembereng garis hijau kebiruan <InlineMath math="q_k\propto(1,4^{-k})^T" /> turun ke paksi mendatar.
+
+Lelaran kuasa biasa mengenakan <InlineMath math="A" /> secara langsung, menolak tembereng garis jingga <InlineMath math="p_k\propto(2^k,5^k)^T" /> naik ke arah paksi menegak.
 
 <MathVisual
   title={<>Lelaran songsang beranjak dan lelaran kuasa menuju ke arah yang berbeza</>}
@@ -148,16 +156,25 @@ Kedua-dua kaedah di bawah bermula daripada vektor ungu yang sama, <InlineMath ma
   }}
 />
 
-## Semakan Praktikal
+Perhatikan betapa cepat kedua-dua laluan berpisah pada bulatan unit daripada vektor permulaan ungu <InlineMath math="q_0" /> yang sama. Lelaran hijau kebiruan rebah ke arah vektor eigen bagi <InlineMath math="2" />, manakala lelaran jingga naik ke arah vektor eigen bagi <InlineMath math="5" />, membuktikan bahawa anjakan kamu yang memilih sasaran.
 
-Semakan ini menentukan sama ada pasangan nilai eigen dan vektor eigen yang dikira itu betul tanpa mengulang keseluruhan penentu. Lalui semakan ini mengikut urutan untuk pasangan yang kamu peroleh.
+## Semakan Reja Henti
 
-1. Faktorkan matriks beranjak dengan kaedah yang stabil dan pemangsian jika sesuai. Jika anjakan jatuh tepat pada nilai eigen, matriks beranjak itu singular, jadi penyelesaian itu mesti dikendalikan atau anjakan itu dilaraskan.
+Semakan ini menentukan sama ada pasangan nilai eigen dan vektor eigen yang dikira itu betul tanpa mengulang keseluruhan penentu. Lalui semakan ini mengikut urutan untuk pasangan yang kamu peroleh:
+
+1. Faktorkan matriks beranjak dengan kaedah yang stabil dan pemangsian jika sesuai. Jika anjakan jatuh tepat pada nilai eigen, matriks beranjak itu menjadi singular, jadi kendalikan penyelesaian dengan berhati-hati atau laraskan anjakan itu.
 2. Berhenti berdasarkan **norma reja**. Perubahan kecil antara anggaran nilai eigen berturutan sahaja tidak membuktikan bahawa pasangan eigen itu tepat.
 3. Tanda vektor eigen boleh dipilih sesuka hati: <InlineMath math="q" /> dan <InlineMath math="-q" /> mewakili arah eigen yang sama.
-4. Bagi nilai eigen yang berkelompok atau matriks tak normal yang umum, guna algoritma yang direka untuk berbilang vektor atau bentuk Schur, iaitu Lanczos untuk masalah simetri, dan Arnoldi atau penyelesai eigen berasaskan <InlineMath math="\mathrm{QR}" />.
+4. Bagi nilai eigen yang berkelompok atau matriks tak normal yang umum, beralih kepada penyelesai subruang atau bentuk Schur, iaitu Lanczos untuk masalah simetri, dan Arnoldi atau penyelesai eigen berasaskan <InlineMath math="\mathrm{QR}" />.
 
-Dalam contoh di atas, <InlineMath math="q_k\propto(4^k,1)" /> memberikan <InlineMath math="\rho_k=\tfrac{2\cdot16^k+5}{16^k+1}" /> dan reja <InlineMath math="\|r_k\|_2=\tfrac{3\cdot4^k}{16^k+1}" />. Untuk <InlineMath math="k=1" />, nilai ini ialah <InlineMath math="12/17" />, iaitu nilai yang dikira di atas, dan setiap langkah membahaginya dengan lebih kurang <InlineMath math="4" />.
+Bagi contoh pepenjuru tadi, <InlineMath math="q_k\propto(4^k,1)" /> memberikan hasil bahagi Rayleigh dan norma reja dalam bentuk tertutup:
+
+<MathContainer>
+<BlockMath math="\rho_k = \frac{2\cdot 16^k + 5}{16^k + 1}" />
+<BlockMath math="\|r_k\|_2 = \frac{3\cdot 4^k}{16^k + 1}" />
+</MathContainer>
+
+Pada <InlineMath math="k=1" />, rumus ini menghasilkan semula <InlineMath math="12/17" />, dan setiap langkah baharu membahagi reja dengan lebih kurang <InlineMath math="4" />.
 
 <BarChart
   title={<>Norma reja <InlineMath math="\|r_k\|_2" /> mengecil kira-kira empat kali ganda setiap langkah</>}
@@ -172,3 +189,5 @@ Dalam contoh di atas, <InlineMath math="q_k\propto(4^k,1)" /> memberikan <Inline
   ]}
   chartConfig={{ value: { label: "Norma reja", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Lihat setiap bar jatuh kepada lebih kurang satu perempat daripada bar sebelumnya, sepadan dengan nisbah pengecutan <InlineMath math="1/4" /> antara nilai eigen terjelma. Memantau <InlineMath math="\|r_k\|_2" /> secara terus memberitahu kamu bila pasangan eigen itu benar-benar menepati toleransi.
