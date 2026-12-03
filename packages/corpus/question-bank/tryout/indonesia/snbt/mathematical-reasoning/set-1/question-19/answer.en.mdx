@@ -1,8 +1,27 @@
+# Given
+
+Bu Ratna (a new customer) budgets **<InlineMath math="\text{Rp}300{,}000.00" />** across **<InlineMath math="28" /> consecutive days starting Monday** (containing <InlineMath math="4" /> Wednesdays) and chooses which days to order. Coffee costs <InlineMath math="\text{Rp}20{,}000.00" /> (<InlineMath math="1" /> stamp) normally and <InlineMath math="\text{Rp}15{,}000.00" /> (<InlineMath math="2" /> stamps) on Wednesdays, with a free cup after <InlineMath math="10" /> stamps.
+
+# Asked
+
+The maximum number of cups Bu Ratna can enjoy during those <InlineMath math="28" /> days.
+
+# Solution
+
+> To maximize total cups, pay on all four Wednesdays to capture both the discount and double stamps, then time the other orders so neither free cup lands on a Wednesday.
+
 You're looking for the largest number of cups that <InlineMath math="\text{Rp}300{,}000" /> can buy in <InlineMath math="28" /> days. The plan: first find an upper limit from the money and the stamps, then show **a schedule that really reaches it**.
 
-# The limit from money and stamps
+## The limit from money and stamps
 
-Say Bu Ratna pays for <InlineMath math="w" /> cups on Wednesdays and <InlineMath math="n" /> cups on other days. There are only <InlineMath math="4" /> Wednesdays in <InlineMath math="28" /> days, so <InlineMath math="w\le4" />. The money gives <InlineMath math="15w+20n\le300" /> in thousands of rupiah. The paid cups earn <InlineMath math="2w+n" /> stamps, and **every free cup uses up <InlineMath math="10" /> stamps**.
+Say Bu Ratna pays for <InlineMath math="w" /> cups on Wednesdays and <InlineMath math="n" /> cups on other days. There are only <InlineMath math="4" /> Wednesdays in <InlineMath math="28" /> days, so <InlineMath math="w\le4" />. The <InlineMath math="\text{Rp}300{,}000" /> budget gives the inequality below.
+
+<BlockMath math="\begin{aligned}
+15{,}000w+20{,}000n &\le 300{,}000\\
+3w+4n &\le 60
+\end{aligned}" />
+
+The paid cups earn <InlineMath math="2w+n" /> stamps, and **every free cup uses up <InlineMath math="10" /> stamps**.
 
 | <InlineMath math="w" /> | Largest <InlineMath math="n" /> | Stamps | Most free cups | Cups in total |
 | :---: | :---: | :---: | :---: | :---: |
@@ -16,7 +35,7 @@ Only the first row reaches <InlineMath math="18" /> cups. It uses all four Wedne
 
 <BlockMath math="4\cdot15{,}000+12\cdot20{,}000=300{,}000" />
 
-# A schedule that reaches eighteen cups
+## A schedule that reaches eighteen cups
 
 The limit is only reached if **all four Wednesdays are paid**, so no free cup may fall on a Wednesday. Bu Ratna can order on the Wednesdays of day <InlineMath math="3" /> and day <InlineMath math="10" />, then every day from day <InlineMath math="13" />.
 
@@ -41,8 +60,14 @@ The chart below follows Bu Ratna's card with that schedule. A day with no bar is
   valueLabel="Stamps"
 />
 
-# The tempting wrong answers
+Both peaks of <InlineMath math="10" /> stamps cash out on non-Wednesdays, day <InlineMath math="18" /> (Thursday) and day <InlineMath math="28" /> (Sunday), proving the <InlineMath math="18" />-cup ceiling is achievable.
 
-The answer <InlineMath math="16" /> comes from spending all the money at the regular price, which gives <InlineMath math="15" /> cups and <InlineMath math="1" /> free cup. The answer <InlineMath math="20" /> comes from pricing every cup at the Wednesday price, although **there are only four Wednesdays**. Ordering every day from day <InlineMath math="1" /> also loses out, because the first free cup then falls on the Wednesday of day <InlineMath math="10" />.
+## The tempting wrong answers
 
-So Bu Ratna can enjoy at most <InlineMath math="18" /> cups.
+The answer <InlineMath math="16" /> comes from spending all the money at the regular price, which gives <InlineMath math="15" /> cups and <InlineMath math="1" /> free cup. The answer <InlineMath math="20" /> comes from pricing every cup at the Wednesday price, although **there are only four Wednesdays**.
+
+Ordering every day from day <InlineMath math="1" /> also loses out, because the first free cup then falls on the Wednesday of day <InlineMath math="10" />.
+
+# Answer
+
+**Bu Ratna can enjoy at most <InlineMath math="18" /> cups of coffee over the <InlineMath math="28" /> days**.

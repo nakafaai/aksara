@@ -1,18 +1,35 @@
+# Gegeben
+
+- Ein dreistöckiges Haus hat vertikale Abstände von **<InlineMath math="288\text{ cm}" /> vom Erd- zum Mittelgeschoss** und **<InlineMath math="272\text{ cm}" /> vom Mittel- zum Obergeschoss**.
+- Beide geraden Treppen nutzen **identische Stufenmaße** (gleiches <InlineMath math="R" /> und gleiches <InlineMath math="T" />), wobei jede oberste Stufe ohne Auftritt am Boden endet.
+- Beide Treppen müssen die **Steigungsregel <InlineMath math="15\text{ cm}\le R\le18\text{ cm}" />** und die **Schrittregel <InlineMath math="62\text{ cm}\le 2R+T\le66\text{ cm}" />** erfüllen.
+
+# Gesucht
+
+Wie groß ist die kürzestmögliche horizontale Gesamtlänge beider Treppen?
+
+# Lösung
+
+> Gleiche Stufenhöhen zwingen das Verhältnis der Stufenzahlen an das Verhältnis der Geschosshöhen und legen die Stufenhöhe eindeutig fest.
+
 Beide Treppen müssen genau dieselben Stufen haben. Der Plan ist also: **Finde zuerst eine Höhe <InlineMath math="R" />, die zu beiden Abständen gleichzeitig passt**, wähle dann den schmalsten erlaubten Auftritt und zähle zum Schluss die Auftritte.
 
-# Die gemeinsame Stufenhöhe
+## Die gemeinsame Stufenhöhe
 
-Die untere Treppe hat <InlineMath math="n_1" /> Stufen, die obere <InlineMath math="n_2" />. Weil die Höhen gleich sind, gilt <InlineMath math="R=\tfrac{288}{n_1}=\tfrac{272}{n_2}" />.
+Die untere Treppe hat <InlineMath math="n_1" /> Stufen, die obere <InlineMath math="n_2" />. Weil beide Treppen dieselbe Höhe nutzen, folgt das Verhältnis der Stufenzahlen den beiden Geschosshöhen.
 
 <BlockMath math="\begin{aligned}
+R &= \frac{288}{n_1} = \frac{272}{n_2} \\
 \frac{n_2}{n_1} &= \frac{272}{288} = \frac{17}{18} \\
 n_1 = 18k,\ n_2 &= 17k \\
 R &= \frac{288}{18k} = \frac{16}{k}
 \end{aligned}" />
 
-Die zweite Zeile gilt, weil <InlineMath math="17" /> und <InlineMath math="18" /> keinen gemeinsamen Teiler außer <InlineMath math="1" /> haben, also muss <InlineMath math="n_1" /> ein Vielfaches von <InlineMath math="18" /> sein. Dabei ist <InlineMath math="k" /> eine positive ganze Zahl. Die Steigungsregel verlangt <InlineMath math="15\le R\le18" />. Für <InlineMath math="k=1" /> passt <InlineMath math="R=16" />, während <InlineMath math="k=2" /> schon <InlineMath math="R=8" /> ergibt, also zu niedrig. **Die einzige Höhe, die zu beiden Treppen passt, ist also <InlineMath math="16\text{ cm}" />**, mit <InlineMath math="n_1=18" /> und <InlineMath math="n_2=17" />.
+Der Zusammenhang <InlineMath math="n_1=18k" /> und <InlineMath math="n_2=17k" /> gilt, weil <InlineMath math="17" /> und <InlineMath math="18" /> keinen gemeinsamen Teiler außer <InlineMath math="1" /> haben, sodass <InlineMath math="n_1" /> ein Vielfaches von <InlineMath math="18" /> mit positiver ganzer Zahl <InlineMath math="k" /> sein muss.
 
-# Der schmalste Auftritt
+Die Steigungsregel verlangt <InlineMath math="15\le R\le18" />. Für <InlineMath math="k=1" /> passt <InlineMath math="R=16" />, während <InlineMath math="k=2" /> schon <InlineMath math="R=8" /> ergibt, also zu niedrig. **Die einzige Höhe, die zu beiden Treppen passt, ist also <InlineMath math="16\text{ cm}" />**, mit <InlineMath math="n_1=18" /> und <InlineMath math="n_2=17" />.
+
+## Der schmalste Auftritt
 
 Die kürzesten Treppen haben die schmalsten Auftritte. Die Schrittregel mit <InlineMath math="R=16" /> liefert eine Untergrenze für <InlineMath math="T" />.
 
@@ -53,7 +70,9 @@ Die Abbildung setzt beide Treppen mit <InlineMath math="R=16" /> und <InlineMath
   }}
 />
 
-# Auftritte und Gesamtlänge
+Die Zeichnung zeigt, dass die untere Treppe <InlineMath math="510\text{ cm}" /> und die obere <InlineMath math="480\text{ cm}" /> beiträgt, sodass die Gesamtlänge genau <InlineMath math="990\text{ cm}" /> erreicht.
+
+## Auftritte und Gesamtlänge
 
 Die oberste Stufe jeder Treppe hat keinen Auftritt, weil **das obere Stockwerk nicht als Auftritt zählt**. Jede Treppe hat also einen Auftritt weniger als Stufen.
 
@@ -64,7 +83,7 @@ Die oberste Stufe jeder Treppe hat keinen Auftritt, weil **das obere Stockwerk n
 
 Prüf die Maße. Die Höhen <InlineMath math="18\cdot16=288" /> und <InlineMath math="17\cdot16=272" /> passen zu beiden Abständen, und <InlineMath math="2\cdot16+30=62" /> liegt genau auf der Untergrenze der Schrittregel.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 Jede andere Antwort **vergisst die Bedingung gleicher Stufen oder zählt die Auftritte falsch**.
 
@@ -73,4 +92,6 @@ Jede andere Antwort **vergisst die Bedingung gleicher Stufen oder zählt die Auf
 - <InlineMath math="1{.}020\text{ cm}" /> entsteht, wenn das obere Stockwerk einer Treppe als Auftritt mitgezählt wird, also <InlineMath math="34" /> Auftritte.
 - <InlineMath math="1{.}050\text{ cm}" /> entsteht, wenn die Zahl der Auftritte gleich der Zahl der Stufen gesetzt wird, also <InlineMath math="35" />.
 
-Die kürzeste horizontale Gesamtlänge beider Treppen beträgt also <InlineMath math="990\text{ cm}" />.
+# Antwort
+
+**Die kürzeste horizontale Gesamtlänge beider Treppen beträgt <InlineMath math="990\text{ cm}" />**.

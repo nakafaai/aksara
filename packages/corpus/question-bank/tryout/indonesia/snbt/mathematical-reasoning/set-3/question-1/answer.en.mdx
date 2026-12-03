@@ -1,6 +1,20 @@
-You're looking for the latest exit time whose fee is still at most <InlineMath math="\text{Rp}30{,}000" />. The plan: work out the fee for the part before 00.00, add the overnight fee, then see how many hours **the money left over after 00.00** can still pay for.
+# Given
 
-# The part before midnight
+- **Rina's entry and budget**: enters at 21.30 and can pay at most <InlineMath math="\text{Rp}30{,}000.00" /> including any overnight fee.
+- **Per-part fee rules**: <InlineMath math="\text{Rp}6{,}000.00" /> for the first hour, <InlineMath math="\text{Rp}4{,}000.00" /> for each next hour, capped at <InlineMath math="\text{Rp}30{,}000.00" /> per part, with every started hour billed in full.
+- **Midnight and overnight rules**: 00.00 splits the stay into a new part and adds an uncapped <InlineMath math="\text{Rp}10{,}000.00" /> overnight fee.
+
+# Asked
+
+By what latest time must Rina's car leave the parking building so her budget covers the fee?
+
+# Solution
+
+> Once a car crosses 00.00, both the overnight surcharge and a fresh first-hour rate cut into the budget immediately, so every minute past midnight starts on a new clock.
+
+Work out the fee for the part before 00.00, add the overnight fee, then see how many hours **the money left over after 00.00** can still pay for.
+
+## The part before midnight
 
 From 21.30 to 00.00 there are <InlineMath math="2\text{ h }30\text{ min}" />. The started-hour rule counts **every hour that has started as one full hour**, so this part counts as <InlineMath math="3\text{ h}" />.
 
@@ -11,7 +25,7 @@ From 21.30 to 00.00 there are <InlineMath math="2\text{ h }30\text{ min}" />. Th
 
 If Rina left before 00.00, she'd pay at most <InlineMath math="\text{Rp}14{,}000" />, so she'd still have money left. That means the latest exit time has to be after 00.00.
 
-# The overnight fee and the money left
+## The overnight fee and the money left
 
 A car that's still in the building at 00.00 pays an overnight fee of <InlineMath math="\text{Rp}10{,}000" />. The overnight rule says this fee **isn't covered by the daily cap**, so it's always added in full. Now work out how much money is left for the part after 00.00.
 
@@ -20,7 +34,7 @@ A car that's still in the building at 00.00 pays an overnight fee of <InlineMath
 &= 6{,}000\text{ rupiah}
 \end{aligned}" />
 
-# The part after midnight
+## The part after midnight
 
 The midnight rule cuts the stay at 00.00, so the part after it **is charged like a new stay that starts at 00.00**. Its first hour costs <InlineMath math="\text{Rp}6{,}000" /> again, not <InlineMath math="\text{Rp}4{,}000" />.
 
@@ -49,7 +63,9 @@ The chart below works out the total fee for several exit times. **The fee jumps 
   valueLabel="Fee (rupiah)"
 />
 
-# Why the other options are wrong
+The bar at 01.00 is the final point sitting flush with her budget line, while every later bar jumps straight to <InlineMath math="\text{Rp}34{,}000" />.
+
+## Why the other options are wrong
 
 Each other option comes from **skipping one rule**.
 
@@ -58,4 +74,6 @@ Each other option comes from **skipping one rule**.
 - 03.00 comes from forgetting the overnight fee. The money left becomes <InlineMath math="\text{Rp}16{,}000" />, which pays for <InlineMath math="3\text{ h}" /> at <InlineMath math="\text{Rp}14{,}000" />.
 - 04.30 comes from ignoring both the cut at midnight and the overnight fee. The rule <InlineMath math="6{,}000+4{,}000(n-1)\le30{,}000" /> gives <InlineMath math="n=7" /> hours from 21.30.
 
-So Rina's car has to leave the building by 01.00 the next morning at the latest.
+# Answer
+
+**To stay within her budget, Rina's car must leave the building by 01.00 the next morning at the latest**.

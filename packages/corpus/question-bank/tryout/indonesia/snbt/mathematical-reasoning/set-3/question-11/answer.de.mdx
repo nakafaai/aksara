@@ -1,12 +1,26 @@
-Du suchst die kleinste Anfangspopulation, die nie erlischt. Die erste Ernte zu überstehen reicht nicht: **Die Population muss auch jede spätere Ernte überstehen**. Der Plan: Stell die Regel für einen Zyklus von <InlineMath math="3" /> Stunden auf und finde dann heraus, wann die Population von Zyklus zu Zyklus wächst.
+# Gegeben
 
-# Die Regel für einen Zyklus
+- **Die Anfangspopulation** ist eine ganze Zahl in Millionen Zellen und verdoppelt sich stündlich bis zur Behältergrenze von <InlineMath math="960" /> Millionen Zellen.
+- **Ernte alle <InlineMath math="3" /> Stunden**: Bei <InlineMath math="t=3, 6, 9, \ldots" /> werden direkt nach der Verdopplung <InlineMath math="200" /> Millionen Zellen entnommen.
+- **Auslöschungsregel**: Sind bei der Ernte höchstens <InlineMath math="200" /> Millionen Zellen vorhanden, wird alles entnommen und die Kultur endet.
+
+# Gesucht
+
+Wie viele Millionen Zellen muss die kleinste ganzzahlige Anfangspopulation betragen, damit die Kultur nie erlischt?
+
+# Lösung
+
+> Damit die Kultur nie erlischt, muss die Population nach einem Dreistundenzyklus größer sein als am Start und nicht nur die erste Ernte überleben.
+
+Die erste Ernte zu überstehen reicht nicht: **Die Population muss auch jede spätere Ernte überstehen**. Stell die Regel für einen Zyklus von <InlineMath math="3" /> Stunden auf und finde dann heraus, wann die Population von Zyklus zu Zyklus wächst.
+
+## Die Regel für einen Zyklus
 
 Solange der Behälter nicht voll ist, verdoppelt sich die Population <InlineMath math="P" /> vor der Ernte <InlineMath math="3" />-mal und wird zu <InlineMath math="8P" />. Ist <InlineMath math="8P>200" />, **nimmt die Ernte genau <InlineMath math="200" /> und lässt den Rest übrig**.
 
 <BlockMath math="P_{\text{neu}} = 8P-200" />
 
-# Wann die Population wächst
+## Wann die Population wächst
 
 Die Population wächst von Zyklus zu Zyklus, wenn <InlineMath math="P_{\text{neu}}>P" /> gilt. **Das ist die entscheidende Bedingung**, denn eine Population, die schrumpft, schrumpft immer weiter, bis sie erlischt.
 
@@ -18,7 +32,7 @@ P &> \tfrac{200}{7}
 
 Der Wert <InlineMath math="\tfrac{200}{7}" /> liegt zwischen <InlineMath math="28" /> und <InlineMath math="29" />, die kleinste passende ganze Zahl ist also <InlineMath math="29" />.
 
-# Beide Seiten der Grenze prüfen
+## Beide Seiten der Grenze prüfen
 
 Probier <InlineMath math="28" />, knapp unter der Grenze.
 
@@ -52,8 +66,12 @@ Das Diagramm verfolgt die Population nach jeder Ernte für beide Anfangspopulati
   valueLabel="Bakterien (Millionen Zellen)"
 />
 
-# Die Falle der ersten Ernte
+Ein Unterschied von nur einer Million Zellen am Start trennt zwei gegensätzliche Verläufe: Erlöschen im zweiten Zyklus oder stabiles Wachstum bis zum Gleichgewicht bei <InlineMath math="760" /> Millionen Zellen.
+
+## Die Falle der ersten Ernte
 
 Prüfst du nur, dass die erste Ernte die Kultur nicht auslöscht, lautet die Bedingung <InlineMath math="8P>200" />, also <InlineMath math="P\ge26" />. Aber <InlineMath math="26" /> lässt <InlineMath math="8" /> übrig, dann <InlineMath math="64" />, und **erlischt bei der zweiten Ernte**. Auch <InlineMath math="25" /> ist falsch, denn genau <InlineMath math="200" /> werden bei der ersten Ernte komplett genommen.
 
-Die kleinste Anfangspopulation, bei der die Kultur nie erlischt, beträgt also <InlineMath math="29" /> Millionen Zellen.
+# Antwort
+
+**Die kleinste Anfangspopulation, bei der die Kultur im Behälter nie erlischt, beträgt <InlineMath math="29" /> Millionen Zellen**.

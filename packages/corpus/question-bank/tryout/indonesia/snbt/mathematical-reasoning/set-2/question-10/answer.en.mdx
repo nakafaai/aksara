@@ -1,6 +1,20 @@
-You're looking for the most money Pak Joni can receive when the loan is paid out. That money is the principal minus the admin fee. For each plan, find the largest principal that keeps every instalment within the limit, subtract that plan's admin fee, and then **compare the net money from the two plans**.
+# Given
 
-# The largest principal under Rencana Tetap
+- **Pak Joni's instalment cap**: every monthly instalment must stay at or below <InlineMath math="\text{Rp}1{,}000{,}000.00" /> over <InlineMath math="12" /> months with no early payoff, and the principal must be a multiple of <InlineMath math="\text{Rp}600{,}000.00" />.
+- **Rencana Tetap** charges <InlineMath math="1\%" /> of the initial principal each month plus a <InlineMath math="2\%" /> upfront admin fee.
+- **Rencana Menurun** charges <InlineMath math="2\%" /> of the remaining principal each month plus a flat <InlineMath math="\text{Rp}100{,}000.00" /> admin fee deducted at payout.
+
+# Asked
+
+What is the largest net payout in rupiah that Pak Joni can receive when the loan is disbursed?
+
+# Solution
+
+> Because the principal must be a multiple of six hundred thousand and no instalment may pass one million, each plan's heaviest month caps its principal before the admin fee is deducted.
+
+The payout is the principal minus the admin fee. For each plan, find the largest principal that keeps every instalment within the limit, subtract that plan's admin fee, and then **compare the net money from the two plans**.
+
+## The largest principal under Rencana Tetap
 
 Under Rencana Tetap the interest is the same every month, so **every instalment is the same size**. For a principal <InlineMath math="P" />, the instalment is <InlineMath math="\tfrac{P}{12}+1\%\cdot P" />. Each million rupiah of principal costs about <InlineMath math="93{,}333" /> rupiah a month, so the right principal is near <InlineMath math="10.7" /> million. Test the two multiples of <InlineMath math="600{,}000" /> around it.
 
@@ -13,7 +27,7 @@ A principal of <InlineMath math="10{,}800{,}000" /> already breaks the limit, so
 
 <BlockMath math="10{,}200{,}000-2\%\cdot 10{,}200{,}000=10{,}200{,}000-204{,}000=9{,}996{,}000" />
 
-# The largest principal under Rencana Menurun
+## The largest principal under Rencana Menurun
 
 Under Rencana Menurun the interest falls every month because the remaining principal shrinks. So **the biggest instalment is the first one**, when interest is charged on the whole principal. It's enough to test month one: <InlineMath math="\tfrac{P}{12}+2\%\cdot P" />.
 
@@ -22,7 +36,9 @@ Under Rencana Menurun the interest falls every month because the remaining princ
 \tfrac{10{,}200{,}000}{12}+2\%\cdot 10{,}200{,}000&=850{,}000+204{,}000=1{,}054{,}000
 \end{aligned}" />
 
-The largest principal is <InlineMath math="9{,}600{,}000" />, and the money received is <InlineMath math="9{,}600{,}000-100{,}000=9{,}500{,}000" />.
+The largest principal is <InlineMath math="9{,}600{,}000" /> rupiah, so subtracting the admin fee gives the payout below.
+
+<BlockMath math="9{,}600{,}000-100{,}000=9{,}500{,}000" />
 
 The chart below draws every month's instalment for the largest principal under each plan. **Rencana Menurun only comes close to the limit in month one**, and then its instalment falls a long way, while Rencana Tetap stays flat all year.
 
@@ -38,10 +54,16 @@ The chart below draws every month's instalment for the largest principal under e
   valueLabel="Instalment (rupiah)"
 />
 
-# Comparing the two plans
+That single spike in month one is enough to keep Rencana Menurun one step below Rencana Tetap's principal despite having eleven lighter months afterward.
+
+## Comparing the two plans
 
 Rencana Tetap gives <InlineMath math="9{,}996{,}000" /> rupiah and Rencana Menurun gives <InlineMath math="9{,}500{,}000" /> rupiah. **Rencana Tetap pays out more** even though its admin fee is higher, because Rencana Menurun's first instalment is so much heavier.
 
-As a check, every Rencana Tetap instalment is <InlineMath math="952{,}000" /> rupiah, within one million, and the next principal already fails. The answer <InlineMath math="10{,}200{,}000" /> comes from forgetting to subtract the admin fee, and <InlineMath math="11{,}300{,}000" /> comes from testing Rencana Menurun with its last instalment, which is actually the smallest.
+As a check, every Rencana Tetap instalment is <InlineMath math="952{,}000" /> rupiah, within one million, and the next principal already fails.
 
-So the most money Pak Joni can receive is <InlineMath math="\text{Rp}9{,}996{,}000.00" />.
+The answer <InlineMath math="10{,}200{,}000" /> comes from forgetting to subtract the admin fee, and <InlineMath math="11{,}300{,}000" /> comes from testing Rencana Menurun with its last instalment, which is actually the smallest.
+
+# Answer
+
+**The largest net payout Pak Joni can receive when the loan is disbursed is <InlineMath math="\text{Rp}9{,}996{,}000.00" />**.

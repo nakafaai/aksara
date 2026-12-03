@@ -1,10 +1,26 @@
+# Gegeben
+
+- **Anfangsbestand von <InlineMath math="120" /> Säcken**, **Bestellmenge von <InlineMath math="150" /> Säcken**, **<InlineMath math="3" /> Tage Lieferzeit** und die <InlineMath math="12" />-Tages-Nachfrage bleiben unverändert.
+- Der Laden ändert nur den **Meldebestand** von <InlineMath math="60" /> Säcken auf eine neue Schwelle.
+- Der neue Meldebestand muss **null entgangene Verkäufe** über alle <InlineMath math="12" /> Tage sichern.
+
+# Gesucht
+
+Wie groß ist der kleinste Meldebestand, bei dem in diesen <InlineMath math="12" /> Tagen kein Verkauf verloren geht?
+
+# Lösung
+
+> Den ersten Engpass an Tag <InlineMath math="5" /> zu verhindern liefert sofort eine Untergrenze für den Meldebestand, und die Simulation der restlichen Tage prüft, ob sie bis Tag zwölf reicht.
+
 Gesucht ist der kleinste Meldebestand, bei dem jede Nachfrage bedient wird. Der Plan: Finde zuerst **den Tag, bis zu dem die erste Bestellung raus sein muss**, damit Tag <InlineMath math="5" /> sicher ist, und prüfe dann, ob dieser Meldebestand auch die folgenden Tage rettet.
 
-# Die erste Bestellung muss früher raus
+## Die erste Bestellung muss früher raus
 
-Nach den gegebenen Regeln beträgt der Bestand am Ende der Tage <InlineMath math="1" /> bis <InlineMath math="4" /> der Reihe nach <InlineMath math="100" />, <InlineMath math="75" />, <InlineMath math="45" /> und <InlineMath math="25" />. Tag <InlineMath math="5" /> verlangt nach <InlineMath math="35" /> Säcken, also muss die Ware am Morgen von Tag <InlineMath math="5" /> da sein. Das heißt, **die Bestellung muss spätestens am Ende von Tag <InlineMath math="2" /> raus**, wenn der Bestand <InlineMath math="75" /> Säcke beträgt. Bestellt wird erst, wenn der Bestand höchstens so groß ist wie der Meldebestand, also ist der Meldebestand mindestens <InlineMath math="75" />.
+Nach den gegebenen Regeln beträgt der Bestand am Ende der Tage <InlineMath math="1" /> bis <InlineMath math="4" /> der Reihe nach <InlineMath math="100" />, <InlineMath math="75" />, <InlineMath math="45" /> und <InlineMath math="25" />. Tag <InlineMath math="5" /> verlangt nach <InlineMath math="35" /> Säcken, also muss die Ware am Morgen von Tag <InlineMath math="5" /> da sein.
 
-# Die folgenden Tage prüfen
+Das heißt, **die Bestellung muss spätestens am Ende von Tag <InlineMath math="2" /> raus**, wenn der Bestand <InlineMath math="75" /> Säcke beträgt. Bestellt wird erst, wenn der Bestand höchstens so groß ist wie der Meldebestand, also ist der Meldebestand mindestens <InlineMath math="75" />.
+
+## Die folgenden Tage prüfen
 
 Mit dem Meldebestand <InlineMath math="75" /> kommt die erste Bestellung an Tag <InlineMath math="5" /> an.
 
@@ -28,7 +44,9 @@ Das Diagramm verfolgt den Bestand am Tagesende mit einem Meldebestand von <Inlin
   valueLabel="Bestand (Säcke)"
 />
 
-# Die verlockenden falschen Optionen
+Das Diagramm bestätigt, dass bei einem Meldebestand von <InlineMath math="75" /> Säcken kein Tag zu knapp wird, weil der Stand null am Ende von Tag <InlineMath math="9" /> erst nach vollständiger Bedienung entsteht.
+
+## Die verlockenden falschen Optionen
 
 Auch jede andere Option bedient jede Nachfrage, **ist aber nicht die kleinste**, denn sie entsteht aus einer falschen Schätzung.
 
@@ -37,4 +55,6 @@ Auch jede andere Option bedient jede Nachfrage, **ist aber nicht die kleinste**,
 - <InlineMath math="120" /> Säcke sind die Nachfrage der Tage <InlineMath math="8" /> bis <InlineMath math="10" />, also <InlineMath math="25+45+50" />.
 - <InlineMath math="125" /> Säcke sind die größte Nachfrage dreier Tage in Folge, also <InlineMath math="45+50+30" />.
 
-Der kleinste Meldebestand ohne entgangenen Verkauf ist also <InlineMath math="75" /> Säcke.
+# Antwort
+
+**Der kleinste Meldebestand ohne entgangenen Verkauf beträgt <InlineMath math="75" /> Säcke**.

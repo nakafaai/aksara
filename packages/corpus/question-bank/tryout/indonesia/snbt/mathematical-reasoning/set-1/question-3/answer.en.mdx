@@ -1,16 +1,28 @@
+# Given
+
+Mr Hadi replaces his <InlineMath math="6\text{ kWh}" /> battery with a larger one while keeping the **<InlineMath math="1\text{ kWh}" /> reserve**, the **<InlineMath math="1\text{ kWh}" /> starting level at 07.00**, the hourly panel and demand data, the <InlineMath math="11\text{ kWh}" /> evening load, and the PLN tariffs of <InlineMath math="\text{Rp}1{,}000.00" /> and <InlineMath math="\text{Rp}2{,}500.00" /> unchanged.
+
+# Asked
+
+The largest daily PLN cost saving achievable by upgrading the battery and the smallest battery capacity that reaches it.
+
+# Solution
+
+> A bigger battery can only capture daytime solar surplus that used to spill over, and it can never erase a grid purchase occurring before any surplus arrives.
+
 You're after two things: the largest saving a bigger battery can give, and the smallest capacity that already reaches it. The key is to **separate the purchases a battery can remove from the ones it can't**.
 
-# The cost with the old battery
+## The cost with the old battery
 
 With the <InlineMath math="6\text{ kWh}" /> battery, the family buys <InlineMath math="1\text{ kWh}" /> at 07.00-08.00 and <InlineMath math="8\text{ kWh}" /> in the evening. At 17.00 the battery holds only <InlineMath math="4\text{ kWh}" /> because **the midday surplus was wasted once the battery was full**.
 
 <BlockMath math="\text{old cost}=1\cdot\text{Rp}1{,}000+8\cdot\text{Rp}2{,}500=\text{Rp}21{,}000" />
 
-# The morning purchase can't be removed
+## The morning purchase cannot be removed
 
 At 07.00 the battery is already at its reserve, and the first hour is short by <InlineMath math="1\text{ kWh}" />. At that moment there's no panel surplus to store yet. So **no capacity, however large, helps the first hour**, and the <InlineMath math="\text{Rp}1{,}000" /> is still paid.
 
-# The largest saving
+## The largest saving
 
 Only the evening purchase of <InlineMath math="8\text{ kWh}" /> can go, worth <InlineMath math="8\cdot\text{Rp}2{,}500=\text{Rp}20{,}000" />. Check that a battery with no capacity limit really removes all of it. Every hour from 08.00 to 15.00 has a surplus, and the last two hours are each <InlineMath math="1\text{ kWh}" /> short.
 
@@ -22,7 +34,7 @@ Only the evening purchase of <InlineMath math="8\text{ kWh}" /> can go, worth <I
 
 The stored energy covers the whole evening, so **the largest saving is** <InlineMath math="\text{Rp}20{,}000" />.
 
-# The smallest capacity
+## The smallest capacity
 
 From 08.00 to 15.00 the battery only rises, so a battery with capacity <InlineMath math="C\le16" /> is surely full at 15.00. After that it drops by <InlineMath math="2\text{ kWh}" />. For the evening to need no purchase, **the energy above the reserve has to be at least** <InlineMath math="11\text{ kWh}" />.
 
@@ -42,14 +54,20 @@ The chart below shows the evening purchase for every capacity from <InlineMath m
   valueLabel="Energy (kWh)"
 />
 
-# Checking two capacities
+Seeing the bars hit zero at <InlineMath math="C=14" /> confirms that stepping up to <InlineMath math="15\text{ kWh}" /> or <InlineMath math="16\text{ kWh}" /> reduces the PLN bill no further.
 
-With <InlineMath math="C=14" />, the battery goes <InlineMath math="1,2,4,7,10,12,14,14,13,12" />. The part above the reserve is exactly <InlineMath math="11\text{ kWh}" />, so nothing is bought in the evening. With <InlineMath math="C=13" />, the level at the end of the afternoon is only <InlineMath math="11\text{ kWh}" /> and the usable part is <InlineMath math="10\text{ kWh}" />, so **there's still a purchase of** <InlineMath math="1\text{ kWh}" /> and the saving is only <InlineMath math="\text{Rp}17{,}500" />.
+## Checking two capacities
 
-# The wrong options
+With <InlineMath math="C=14" />, the battery goes <InlineMath math="1,2,4,7,10,12,14,14,13,12" />. The part above the reserve is exactly <InlineMath math="11\text{ kWh}" />, so nothing is bought in the evening.
+
+With <InlineMath math="C=13" />, the level at the end of the afternoon is only <InlineMath math="11\text{ kWh}" /> and the usable part is <InlineMath math="10\text{ kWh}" />, so **there's still a purchase of** <InlineMath math="1\text{ kWh}" /> and the saving is only <InlineMath math="\text{Rp}17{,}500" />.
+
+## The wrong options
 
 - A capacity of <InlineMath math="16\text{ kWh}" /> with a saving of <InlineMath math="\text{Rp}20{,}000.00" /> assumes no energy may be wasted. In fact **wasted energy does no harm** as long as the evening is covered.
 - A saving of <InlineMath math="\text{Rp}21{,}000.00" />, with <InlineMath math="14" /> or <InlineMath math="16\text{ kWh}" />, assumes the morning purchase disappears too, but that shortfall happens before there's any panel surplus.
 - A saving of <InlineMath math="\text{Rp}25{,}000.00" /> prices all <InlineMath math="10\text{ kWh}" /> of wasted energy at the evening tariff, but only the <InlineMath math="8\text{ kWh}" /> evening purchase can be replaced.
 
-So the largest saving is <InlineMath math="\text{Rp}20{,}000.00" /> per day, and the smallest capacity that gives it is <InlineMath math="14\text{ kWh}" />.
+# Answer
+
+**The largest PLN cost saving is <InlineMath math="\text{Rp}20{,}000.00" /> with a smallest required capacity of <InlineMath math="14\text{ kWh}" />**.

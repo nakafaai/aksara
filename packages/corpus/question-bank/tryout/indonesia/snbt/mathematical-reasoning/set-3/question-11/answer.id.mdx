@@ -1,12 +1,26 @@
-Kamu mencari populasi awal terkecil yang tidak pernah habis. Lolos dari panen pertama saja belum cukup: **populasi harus tetap bertahan di setiap panen berikutnya**. Rencananya, cari rumus satu siklus <InlineMath math="3" /> jam, lalu cari kapan populasi naik dari siklus ke siklus.
+# Diketahui
 
-# Rumus satu siklus
+- **Populasi awal** dipilih berupa bilangan bulat dalam juta sel, dan bakteri mengganda <InlineMath math="2" /> kali lipat setiap jam dengan batas kapasitas <InlineMath math="960" /> juta sel.
+- **Panen setiap <InlineMath math="3" /> jam** mengambil <InlineMath math="200" /> juta sel tepat setelah penggandaan pada <InlineMath math="t=3, 6, 9, \ldots" />.
+- **Kultur habis** apabila saat panen banyak bakteri paling banyak <InlineMath math="200" /> juta sel, lalu kultur tidak tumbuh lagi.
+
+# Ditanyakan
+
+Berapa juta sel populasi awal bilangan bulat paling sedikit agar kultur bakteri di tabung tidak pernah habis?
+
+# Penyelesaian
+
+> Agar kultur tidak pernah habis, sisa sesudah satu siklus tiga jam harus lebih besar daripada populasi awalnya, bukan sekadar positif pada panen pertama.
+
+Lolos dari panen pertama saja belum cukup: **populasi harus tetap bertahan di setiap panen berikutnya**. Cari rumus satu siklus <InlineMath math="3" /> jam, lalu cari kapan populasi naik dari siklus ke siklus.
+
+## Rumus satu siklus
 
 Selama tabung belum penuh, populasi <InlineMath math="P" /> berlipat <InlineMath math="2" /> kali sebanyak <InlineMath math="3" /> kali sebelum panen, jadi menjadi <InlineMath math="8P" />. Kalau <InlineMath math="8P>200" />, panen **mengambil tepat <InlineMath math="200" /> dan menyisakan sisanya**.
 
 <BlockMath math="P_{\text{baru}} = 8P-200" />
 
-# Kapan populasi naik
+## Kapan populasi naik
 
 Populasi naik dari siklus ke siklus jika <InlineMath math="P_{\text{baru}}>P" />. **Inilah syarat yang menentukan**, karena populasi yang turun akan terus turun sampai habis.
 
@@ -18,7 +32,7 @@ P &> \tfrac{200}{7}
 
 Nilai <InlineMath math="\tfrac{200}{7}" /> ada di antara <InlineMath math="28" /> dan <InlineMath math="29" />, jadi bilangan bulat terkecil yang memenuhi adalah <InlineMath math="29" />.
 
-# Cek kedua sisi batas
+## Cek kedua sisi batas
 
 Coba <InlineMath math="28" />, yang ada tepat di bawah batas.
 
@@ -52,8 +66,12 @@ Grafik berikut mengikuti populasi sesudah setiap panen untuk kedua populasi awal
   valueLabel="Bakteri (juta sel)"
 />
 
-# Jebakan panen pertama
+Selisih hanya satu juta sel di awal memisahkan dua nasib yang bertolak belakang: punah di siklus kedua atau naik stabil ke keseimbangan <InlineMath math="760" /> juta sel.
+
+## Jebakan panen pertama
 
 Kalau kamu hanya memastikan panen pertama tidak menghabiskan kultur, syaratnya <InlineMath math="8P>200" />, yaitu <InlineMath math="P\ge26" />. Padahal <InlineMath math="26" /> menyisakan <InlineMath math="8" /> lalu <InlineMath math="64" />, dan **habis pada panen kedua**. Jawaban <InlineMath math="25" /> juga keliru, karena tepat <InlineMath math="200" /> pada panen pertama ikut diambil semuanya.
 
-Jadi, populasi awal paling sedikit agar kultur tidak pernah habis adalah <InlineMath math="29" /> juta sel.
+# Jawaban
+
+**Populasi awal paling sedikit agar kultur di tabung tidak pernah habis adalah <InlineMath math="29" /> juta sel**.
