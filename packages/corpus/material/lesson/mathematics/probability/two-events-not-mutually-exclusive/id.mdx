@@ -1,19 +1,19 @@
 export const metadata = {
   title: "Peluang Kejadian Tidak Saling Lepas",
-  description: "Jika A dan B bisa terjadi bersamaan, P(A ∪ B) = P(A) + P(B) − P(A ∩ B). Pahami alasan pengurangannya lewat diagram Venn, contoh, dan latihan.",
+  description: "Saat dua kejadian dapat terjadi bersamaan, peluang irisannya dikurangi satu kali agar tidak terhitung ganda. Pahami alasannya lewat diagram Venn dan contoh.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-21",
   dateModified: "2026-11-08",
   subject: "Peluang",
 };
 
-## Peluang A atau B saat Keduanya Bisa Terjadi Bersamaan
+## Rumus Gabungan Beririsan
 
 Dua kejadian **tidak saling lepas** jika keduanya bisa terjadi pada hasil yang sama, yaitu irisannya tidak kosong, <InlineMath math="A \cap B \ne \varnothing" />. Untuk dua kejadian <InlineMath math="A" /> dan <InlineMath math="B" />, peluang <InlineMath math="A" /> atau <InlineMath math="B" /> diberikan oleh [aturan penjumlahan](/id/materi/matematika/peluang/aturan-penjumlahan):
 
 <BlockMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" />
 
-Irisan dikurangi **satu kali** karena hasil di irisan sudah terhitung di <InlineMath math="P(A)" /> dan terhitung lagi di <InlineMath math="P(B)" />.
+Irisan dikurangi **satu kali** karena hasil di irisan sudah terhitung di <InlineMath math="P(A)" /> dan terhitung lagi di <InlineMath math="P(B)" />. Diagram Venn berikut memetakan pelemparan satu dadu dengan dua lingkaran yang saling bertumpuk.
 
 <MathVisual
   title={<>Diagram Venn pelemparan satu dadu</>}
@@ -58,9 +58,17 @@ Irisan dikurangi **satu kali** karena hasil di irisan sudah terhitung di <Inline
   }}
 />
 
-Pada dadu, <InlineMath math="A = \{2, 4, 6\}" /> dan <InlineMath math="B = \{4, 5, 6\}" />, jadi <InlineMath math="A \cap B = \{4, 6\}" />. Rumusnya memberi <InlineMath math="\frac{3}{6} + \frac{3}{6} - \frac{2}{6} = \frac{4}{6} = \frac{2}{3}" />. Periksa dengan mendaftar: <InlineMath math="A \cup B = \{2, 4, 5, 6\}" /> memuat <InlineMath math="4" /> dari <InlineMath math="6" /> hasil.
+Pada dadu, <InlineMath math="A = \{2, 4, 6\}" /> dan <InlineMath math="B = \{4, 5, 6\}" />, sehingga irisannya adalah <InlineMath math="A \cap B = \{4, 6\}" />. Mengurangi irisan satu kali memberi peluang gabungan:
 
-## Mengenali Kejadian yang Beririsan
+<BlockMath math="P(A \cup B) = \frac{3}{6} + \frac{3}{6} - \frac{2}{6} = \frac{4}{6} = \frac{2}{3}" />
+
+Daftarkan seluruh titik dalam kedua lingkaran: himpunan <InlineMath math="A \cup B = \{2, 4, 5, 6\}" /> berisi tepat <InlineMath math="4" /> dari <InlineMath math="6" /> sisi dadu.
+
+## Mengenal dan Mengurangi Irisan
+
+Setiap kali dua syarat dapat terpenuhi sekaligus, kamu perlu **mengidentifikasi hasil bersama** terlebih dahulu sebelum menghitung peluang gabungan. Langkah berikut membedakan kejadian beririsan dan membuktikan mengapa pengurangannya tepat satu kali.
+
+### Ciri Kejadian Beririsan
 
 Kamu bisa memeriksa irisan dengan mencatat **hasil yang memenuhi kedua syarat sekaligus**. Jika ada minimal satu hasil seperti itu, kedua kejadian tidak saling lepas.
 
@@ -70,15 +78,23 @@ Kamu bisa memeriksa irisan dengan mencatat **hasil yang memenuhi kedua syarat se
 | Lempar satu dadu | <InlineMath math="\{2,4,6\}" /> | <InlineMath math="\{4,5,6\}" /> | <InlineMath math="\{4,6\}" /> |
 | Pilih satu siswa | Suka matematika | Suka fisika | Suka keduanya |
 
-Kebalikannya adalah [kejadian saling lepas](/id/materi/matematika/peluang/dua-kejadian-a-dan-b-saling-lepas), yang irisannya kosong sehingga <InlineMath math="P(A \cap B) = 0" />. Rumus <InlineMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" /> tetap berlaku untuk kejadian saling lepas, karena suku irisannya bernilai nol.
+Kebalikannya adalah [kejadian saling lepas](/id/materi/matematika/peluang/dua-kejadian-a-dan-b-saling-lepas), yang irisannya kosong sehingga <InlineMath math="P(A \cap B) = 0" />. Rumus penjumlahan umum di atas tetap berlaku untuk kejadian saling lepas karena suku irisannya langsung bernilai nol.
 
-## Mengapa Irisan Dikurangi Satu Kali
+### Sebab Irisan Dikurangi
 
 Hitung dulu banyak anggotanya. Jika <InlineMath math="n(A)" /> dan <InlineMath math="n(B)" /> dijumlahkan, setiap anggota irisan masuk ke kedua hitungan, jadi terhitung **dua kali**. Kurangi irisannya sekali agar setiap anggota tercatat tepat satu kali:
 
 <BlockMath math="n(A \cup B) = n(A) + n(B) - n(A \cap B)" />
 
-Bagi setiap suku dengan <InlineMath math="n(S)" /> untuk ruang sampel yang setiap hasilnya sama mungkin, maka diperoleh rumus peluangnya. Rumus peluang itu sendiri berlaku untuk ruang sampel apa pun, hanya pembagian dengan <InlineMath math="n(S)" /> yang memerlukan syarat sama mungkin. Untuk dadu, <InlineMath math="3 + 3 - 2 = 4" /> anggota, sama dengan daftar <InlineMath math="\{2, 4, 5, 6\}" />. Tanpa pengurangan, nilainya <InlineMath math="\frac{6}{6} = 1" />, seolah setiap lemparan pasti masuk <InlineMath math="A" /> atau <InlineMath math="B" />, padahal mata <InlineMath math="1" /> dan <InlineMath math="3" /> tidak masuk <InlineMath math="A" /> maupun <InlineMath math="B" />.
+> Setiap hasil yang masuk di kedua lingkaran terhitung dua kali saat kamu menjumlahkan peluang masing-masing. Pengurangan satu kali tepat menghapus salinan gandanya, tidak lebih dan tidak kurang.
+
+Bagi setiap suku dengan <InlineMath math="n(S)" /> pada ruang sampel yang sama mungkin untuk memperoleh rumus peluangnya. Rumus peluang itu sendiri berlaku untuk ruang sampel apa pun, sedangkan pembagian dengan <InlineMath math="n(S)" /> khusus berlaku bila semua hasil dasar sama mungkin.
+
+Pada dadu tadi, hitungan anggota gabungannya adalah:
+
+<BlockMath math="n(A \cup B) = 3 + 3 - 2 = 4" />
+
+Angka itu cocok dengan daftar <InlineMath math="\{2, 4, 5, 6\}" />. Tanpa pengurangan, kamu mendapat <InlineMath math="\frac{6}{6}" /> alias <InlineMath math="1" />, seolah setiap lemparan pasti masuk <InlineMath math="A" /> atau <InlineMath math="B" />, padahal mata <InlineMath math="1" /> dan <InlineMath math="3" /> berada di luar keduanya. Diagram alur berikut merangkum alur pemilihan rumusnya.
 
 <Mermaid
   title={<>Memilih rumus peluang A atau B</>}
@@ -91,13 +107,21 @@ Bagi setiap suku dengan <InlineMath math="n(S)" /> untuk ruang sampel yang setia
   D --> E`}
 />
 
-## Contoh Kartu Hati atau King
+Cabang keputusan itu bertumpu pada satu pengujian di kotak belah ketupat: periksa apakah irisan kosong sebelum menjumlahkan. Setelah memilih jalur yang tepat, akhiri dengan mendaftar gabungan untuk memastikan tidak ada hasil yang terhitung dua kali.
 
-Satu kartu diambil dari <InlineMath math="52" /> kartu remi. Berapa peluang terambil kartu hati atau kartu king?
+## Penerapan Kartu dan Survei
+
+Menerapkan rumus ini pada **dua konteks berbeda** memperlihatkan cara mengolah irisan tunggal pada kartu remi sekaligus menggabungkan aturan penjumlahan dengan komplemen pada data survei kelas.
+
+### Kartu Hati atau King
+
+Bayangkan kamu menarik satu kartu secara acak dari setumpuk lengkap berisi <InlineMath math="52" /> kartu remi. Berapa peluang terambil kartu hati atau kartu king?
 
 Ada <InlineMath math="13" /> kartu hati, <InlineMath math="4" /> kartu king, dan **<InlineMath math="1" /> kartu yang termasuk keduanya**, yaitu king hati:
 
 <BlockMath math="P(A \cup B) = \frac{13}{52} + \frac{4}{52} - \frac{1}{52} = \frac{16}{52} = \frac{4}{13}" />
+
+Diagram Venn berikut menempatkan jumlah kartu di setiap daerah terpisah.
 
 <MathVisual
   title={<>Banyak kartu di setiap daerah diagram Venn</>}
@@ -134,20 +158,24 @@ Ada <InlineMath math="13" /> kartu hati, <InlineMath math="4" /> kartu king, dan
   }}
 />
 
-Periksa dengan menghitung setiap daerah: <InlineMath math="12" /> kartu hati selain king, <InlineMath math="1" /> king hati, dan <InlineMath math="3" /> king lainnya, jadi <InlineMath math="12 + 1 + 3 = 16" /> kartu. Sisanya <InlineMath math="52 - 16 = 36" /> kartu tidak termasuk keduanya.
+Jumlahkan setiap daerah diagram: <InlineMath math="12" /> kartu hati selain king, <InlineMath math="1" /> king hati, dan <InlineMath math="3" /> king lainnya menghasilkan:
 
-## Contoh dengan Data Survei
+<BlockMath math="12 + 1 + 3 = 16" />
 
-Dari <InlineMath math="40" /> siswa, <InlineMath math="25" /> suka matematika, <InlineMath math="18" /> suka fisika, dan <InlineMath math="10" /> suka keduanya. Satu siswa dipilih acak. Misalkan <InlineMath math="M" /> adalah kejadian siswa suka matematika dan <InlineMath math="F" /> kejadian siswa suka fisika. Tentukan peluang siswa itu suka matematika atau fisika, dan peluang siswa itu tidak suka keduanya.
+Sisanya, <InlineMath math="52 - 16 = 36" /> kartu, berada di luar kedua lingkaran karena bukan kartu hati maupun kartu king.
+
+### Data Survei Siswa
+
+Dari <InlineMath math="40" /> siswa, <InlineMath math="25" /> suka matematika, <InlineMath math="18" /> suka fisika, dan <InlineMath math="10" /> suka keduanya. Satu siswa dipilih acak, dengan <InlineMath math="M" /> menyatakan kejadian siswa suka matematika dan <InlineMath math="F" /> kejadian siswa suka fisika.
+
+Hitung peluang siswa itu suka matematika atau fisika, lalu gunakan **komplemen** untuk peluang tidak suka keduanya:
 
 <MathContainer>
   <BlockMath math="P(M \cup F) = \frac{25}{40} + \frac{18}{40} - \frac{10}{40} = \frac{33}{40}" />
   <BlockMath math="P(\text{tidak keduanya}) = 1 - \frac{33}{40} = \frac{7}{40}" />
 </MathContainer>
 
-Peluang kedua memakai **komplemen**: siswa yang tidak suka keduanya adalah semua siswa di luar <InlineMath math="M \cup F" />. Periksa dengan daerah Venn: <InlineMath math="25 - 10 = 15" /> hanya matematika, <InlineMath math="18 - 10 = 8" /> hanya fisika, dan <InlineMath math="10" /> keduanya. Jumlahnya <InlineMath math="33" />, dan <InlineMath math="40 - 33 = 7" /> siswa tidak suka keduanya.
-
-Isi diagram Venn dari dalam ke luar: <InlineMath math="10" /> siswa menyukai keduanya, jadi <InlineMath math="25 - 10 = 15" /> hanya menyukai matematika dan <InlineMath math="18 - 10 = 8" /> hanya fisika. Bersama-sama <InlineMath math="15 + 10 + 8 = 33" />, dan <InlineMath math="7" /> sisanya tidak menyukai keduanya.
+Isi diagram Venn dari dalam ke luar: taruh <InlineMath math="10" /> siswa di irisan tengah, lalu kurangi untuk mendapat <InlineMath math="25 - 10 = 15" /> siswa yang hanya suka matematika dan <InlineMath math="18 - 10 = 8" /> siswa yang hanya suka fisika.
 
 <MathVisual
   title={<>Survei dalam diagram Venn</>}
@@ -184,7 +212,15 @@ Isi diagram Venn dari dalam ke luar: <InlineMath math="10" /> siswa menyukai ked
   }}
 />
 
-## Kesalahan yang Sering Terjadi
+Menjumlahkan ketiga daerah dalam lingkaran mengonfirmasi total gabungan:
+
+<BlockMath math="15 + 10 + 8 = 33" />
+
+Sisa <InlineMath math="40 - 33 = 7" /> siswa menempati area luar persegi panjang, tepat sesuai dengan peluang komplemen <InlineMath math="\frac{7}{40}" />.
+
+## Mengecek Jebakan Irisan
+
+Sebagian besar kekeliruan pada kejadian beririsan muncul karena lupa memeriksa anggota bersama atau salah membedakan irisan dengan sifat saling bebas. Gunakan daftar cek berikut sebelum mengunci jawabanmu:
 
 | Kesalahan | Mengapa salah | Cara memeriksa |
 | --- | --- | --- |
@@ -196,40 +232,38 @@ Isi diagram Venn dari dalam ke luar: <InlineMath math="10" /> siswa menyukai ked
 
 Pemeriksaan paling mudah adalah **menghitung setiap daerah diagram Venn** lalu menjumlahkannya. Hasilnya harus sama dengan rumus.
 
-## Latihan Soal
+## Menguji Berbagai Kasus Irisan
 
-Tulis isi irisan dulu, lalu **periksa jawabanmu dengan mendaftar atau menghitung daerah Venn**.
+Uji rumus pada empat kasus beririsan berikut. Tulis isi irisannya dulu, lalu **periksa jawabanmu dengan mendaftar atau menghitung daerah Venn**.
 
 1. Sebuah dadu dilempar sekali. <InlineMath math="A" /> adalah kejadian muncul bilangan prima dan <InlineMath math="B" /> adalah kejadian muncul bilangan ganjil. Tentukan <InlineMath math="P(A \cup B)" />.
-
-2. Satu kartu diambil dari <InlineMath math="52" /> kartu remi. Tentukan peluang terambil kartu merah atau kartu as.
-
+2. Sebuah kartu ditarik secara acak dari satu set <InlineMath math="52" /> kartu remi. Tentukan peluang terambil kartu merah atau kartu as.
 3. Diketahui <InlineMath math="P(A) = 0{,}5" />, <InlineMath math="P(B) = 0{,}4" />, dan <InlineMath math="P(A \cup B) = 0{,}7" />. Tentukan <InlineMath math="P(A \cap B)" />, lalu tentukan apakah <InlineMath math="A" /> dan <InlineMath math="B" /> saling lepas.
-
 4. Satu bilangan dipilih acak dari <InlineMath math="1" /> sampai <InlineMath math="30" />. Tentukan peluang bilangan itu habis dibagi <InlineMath math="3" /> atau habis dibagi <InlineMath math="5" />.
 
-### Pembahasan
-
-**Soal 1**. <InlineMath math="A = \{2, 3, 5\}" />, <InlineMath math="B = \{1, 3, 5\}" />, dan <InlineMath math="A \cap B = \{3, 5\}" />:
+**Soal 1**. Himpunan prima adalah <InlineMath math="A = \{2, 3, 5\}" />, himpunan ganjil <InlineMath math="B = \{1, 3, 5\}" />, dan irisannya <InlineMath math="A \cap B = \{3, 5\}" />:
 
 <BlockMath math="P(A \cup B) = \frac{3}{6} + \frac{3}{6} - \frac{2}{6} = \frac{4}{6} = \frac{2}{3}" />
 
-Periksa: <InlineMath math="A \cup B = \{1, 2, 3, 5\}" /> memuat <InlineMath math="4" /> dari <InlineMath math="6" /> hasil.
+Cek anggotanya: gabungan <InlineMath math="A \cup B = \{1, 2, 3, 5\}" /> memuat <InlineMath math="4" /> dari <InlineMath math="6" /> sisi dadu.
 
 **Soal 2**. Ada <InlineMath math="26" /> kartu merah, <InlineMath math="4" /> kartu as, dan <InlineMath math="2" /> as merah (as hati dan as wajik):
 
 <BlockMath math="P = \frac{26}{52} + \frac{4}{52} - \frac{2}{52} = \frac{28}{52} = \frac{7}{13}" />
 
-Periksa: <InlineMath math="26" /> kartu merah ditambah <InlineMath math="2" /> as hitam memberi <InlineMath math="28" /> kartu.
+Verifikasi langsung: <InlineMath math="26" /> kartu merah ditambah <InlineMath math="2" /> as hitam memberi <InlineMath math="28" /> kartu.
 
-**Soal 3**. Susun ulang rumusnya:
+**Soal 3**. Susun ulang rumusnya untuk mencari irisan, lalu periksa kembali nilai gabungannya:
 
-<BlockMath math="P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2" />
+<MathContainer>
+  <BlockMath math="P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2" />
+  <BlockMath math="0{,}5 + 0{,}4 - 0{,}2 = 0{,}7" />
+</MathContainer>
 
-Karena <InlineMath math="P(A \cap B) = 0{,}2 \ne 0" />, kedua kejadian **tidak saling lepas**. Periksa: <InlineMath math="0{,}5 + 0{,}4 - 0{,}2 = 0{,}7" />, sama dengan peluang gabungan yang diketahui.
+Karena <InlineMath math="P(A \cap B) = 0{,}2" /> tidak sama dengan nol, kedua kejadian **tidak saling lepas**.
 
 **Soal 4**. Bilangan kelipatan <InlineMath math="3" /> ada <InlineMath math="10" />, kelipatan <InlineMath math="5" /> ada <InlineMath math="6" />, dan kelipatan keduanya, yaitu kelipatan <InlineMath math="15" />, ada <InlineMath math="2" /> (<InlineMath math="15" /> dan <InlineMath math="30" />):
 
 <BlockMath math="P = \frac{10}{30} + \frac{6}{30} - \frac{2}{30} = \frac{14}{30} = \frac{7}{15}" />
 
-Periksa dengan mendaftar: <InlineMath math="3" />, <InlineMath math="5" />, <InlineMath math="6" />, <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, <InlineMath math="15" />, <InlineMath math="18" />, <InlineMath math="20" />, <InlineMath math="21" />, <InlineMath math="24" />, <InlineMath math="25" />, <InlineMath math="27" />, <InlineMath math="30" />, yaitu <InlineMath math="14" /> bilangan.
+Daftarkan semuanya untuk memastikan: <InlineMath math="3" />, <InlineMath math="5" />, <InlineMath math="6" />, <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, <InlineMath math="15" />, <InlineMath math="18" />, <InlineMath math="20" />, <InlineMath math="21" />, <InlineMath math="24" />, <InlineMath math="25" />, <InlineMath math="27" />, dan <InlineMath math="30" />, tepat <InlineMath math="14" /> bilangan.

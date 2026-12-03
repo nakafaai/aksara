@@ -9,41 +9,47 @@ export const metadata = {
 
 ## Identische Integrationsgrenzen
 
-Ein bestimmtes Integral ist null, wenn **Obergrenze und Untergrenze übereinstimmen**. Die Regel gilt für eine Funktion, die auf dem betrachteten Intervall integrierbar ist.
+Ein bestimmtes Integral ist null, wenn **Obergrenze und Untergrenze übereinstimmen**. Die Regel gilt für jede Funktion, die auf dem betrachteten Intervall integrierbar ist.
 
 <BlockMath math="\int_{a}^{a} f(x) \, dx = 0" />
 
-Ein bestimmtes Integral akkumuliert eine Größe über ein orientiertes Intervall. Von <InlineMath math="a" /> zurück zum selben Punkt <InlineMath math="a" /> hat das Intervall keine Breite. Deshalb ist die Akkumulation unabhängig vom Integranden null.
+Ein bestimmtes Integral akkumuliert eine Größe über ein orientiertes Intervall. Von <InlineMath math="a" /> zurück zum selben Punkt <InlineMath math="a" /> hat das Intervall keine Breite, weshalb die Akkumulation unabhängig vom Integranden null bleibt.
 
-Zum Beispiel hat <InlineMath math="f(x)=x" /> an der Stelle <InlineMath math="x=3" /> den Wert <InlineMath math="3" />. Das Intervall von <InlineMath math="3" /> bis <InlineMath math="3" /> hat jedoch die **Breite null**. Deshalb ist das Integral trotzdem null:
+Zum Beispiel hat <InlineMath math="f(x)=x" /> an der Stelle <InlineMath math="x=3" /> den Wert <InlineMath math="3" />. Das Intervall von <InlineMath math="3" /> bis <InlineMath math="3" /> hat jedoch die **Breite null**, sodass das Integral null ergibt:
 
 <BlockMath math="\int_3^3 x\,dx=\left[\frac{x^2}{2}\right]_3^3=\frac92-\frac92=0" />
 
-## Umkehren der Integrationsgrenzen
+## Integrationsgrenzen umkehren
 
-Wenn wir die untere und obere Grenze eines Integrals vertauschen, ist das Ergebnis das Negative des ursprünglichen Integralwerts.
+Wenn du untere und obere Grenze eines Integrals vertauschst, entsteht genau das Negative des ursprünglichen Integralwerts.
 
 <BlockMath math="\int_{a}^{b} f(x) \, dx = - \int_{b}^{a} f(x) \, dx" />
 
-Die untere und obere Grenze bestimmen die Orientierung des Integrationsintervalls. Werden die Grenzen vertauscht, kehrt sich die Orientierung um und <Highlight>jeder Beitrag zur Akkumulation wechselt das Vorzeichen</Highlight>. Deshalb ist der neue Integralwert das Negative des ursprünglichen Werts.
+Die untere und obere Grenze legen die Orientierung des Integrationsintervalls fest. Werden die Grenzen vertauscht, kehrt sich diese Orientierung um und <Highlight>jeder Beitrag zur Akkumulation wechselt das Vorzeichen</Highlight>.
+
+> Ein bestimmtes Integral misst vorzeichenbehaftete Akkumulation auf einem gerichteten Intervall, weshalb vertauschte Grenzen das Vorzeichen des ganzen Ergebnisses umkehren.
 
 Eine Stammfunktion von <InlineMath math="f(x)=x" /> ist <InlineMath math="x^2/2" />. In beiden Richtungen ergibt sich der **gleiche Betrag mit umgekehrtem Vorzeichen**:
 
 <BlockMath math="\begin{aligned}\int_0^2 x\,dx&=\frac{2^2}{2}-\frac{0^2}{2}=2\\\int_2^0 x\,dx&=\frac{0^2}{2}-\frac{2^2}{2}=-2\end{aligned}" />
 
-## Regel für konstante Vielfache
+## Linearität am Intervall
 
-Genau wie bei unbestimmten Integralen kann eine Konstante aus dem Integral herausgerechnet werden, um die Berechnung zu vereinfachen.
+Bei bestimmten Integralen lässt die **Linearität** die Grenzen unverändert. Zieh konstante Faktoren vor das Integralzeichen und integriere bei einer Summe oder Differenz jeden Term einzeln.
+
+### Faktorregel bei Flächen
+
+Genau wie bei unbestimmten Integralen darf eine Konstante <InlineMath math="k" /> vor das Integral gezogen werden, um die Rechnung zu vereinfachen.
 
 <BlockMath math="\int_{a}^{b} kf(x) \, dx = k \int_{a}^{b} f(x) \, dx" />
 
-Werden alle Funktionswerte mit einer Konstanten <InlineMath math="k" /> multipliziert, wird auch das Integral mit diesem Faktor multipliziert. Deshalb können wir zuerst <InlineMath math="\int_a^b f(x)\,dx" /> bestimmen und das Ergebnis anschließend mit <InlineMath math="k" /> multiplizieren.
+Werden alle Höhen einer Funktion mit einer Konstanten <InlineMath math="k" /> multipliziert, skaliert auch das Integral um genau diesen Faktor. Du kannst das Integral von <InlineMath math="f(x)" /> zwischen <InlineMath math="a" /> und <InlineMath math="b" /> zuerst bestimmen und anschließend mit <InlineMath math="k" /> multiplizieren.
 
-Für <InlineMath math="k=3" /> wird jeder Beitrag **dreimal so groß**. Die Integrationsgrenzen bleiben unverändert, wenn du die Konstante vor das Integral ziehst:
+Für <InlineMath math="k=3" /> wird jeder Beitrag **dreimal so groß**, während die Integrationsgrenzen unverändert bleiben:
 
 <BlockMath math="\int_0^2 3x\,dx=3\int_0^2 x\,dx=3(2)=6" />
 
-Verdoppelst du die Funktion, verdoppelt sich jede Höhe, also auch die Fläche. Auf <InlineMath math="[0, 2]" /> ist die Fläche unter <InlineMath math="y = x + 1" /> gleich <InlineMath math="4" />, die Fläche unter <InlineMath math="y = 2(x + 1)" /> gleich <InlineMath math="8 = 2 \cdot 4" />.
+Verdoppelst du die Funktion, verdoppelt sich jede Höhe und damit auch die Fläche. Auf <InlineMath math="[0, 2]" /> beträgt die Fläche unter <InlineMath math="y = x + 1" /> gleich <InlineMath math="4" />, unter <InlineMath math="y = 2(x + 1)" /> dagegen <InlineMath math="8 = 2 \cdot 4" />.
 
 <MathVisual
   title={<>Ein konstanter Faktor skaliert die Fläche</>}
@@ -69,22 +75,24 @@ Verdoppelst du die Funktion, verdoppelt sich jede Höhe, also auch die Fläche. 
   }}
 />
 
-## Summenregel und Differenzenregel
+Das violette Trapez streckt sich an jeder Stelle <InlineMath math="x" /> über derselben Grundlinie <InlineMath math="[0, 2]" /> auf die doppelte Höhe und vergrößert den Inhalt von <InlineMath math="4" /> auf <InlineMath math="8" />. Einen Faktor vorzuziehen heißt also, erst die Grundfläche zu bestimmen und sie einmal zu skalieren.
 
-Das Integral einer Summe oder Differenz zweier Funktionen ist gleich der Summe oder Differenz ihrer einzelnen Integrale.
+### Integrandensummen teilen
+
+Das Integral einer Summe oder Differenz zweier Funktionen gleicht der Summe oder Differenz ihrer einzelnen Integrale über denselben Grenzen.
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \int_{a}^{b} [f(x) + g(x)] \, dx &amp;= \int_{a}^{b} f(x) \, dx \\ &amp;\quad{}+ \int_{a}^{b} g(x) \, dx \end{aligned}" />
 <BlockMath math="\begin{aligned} \int_{a}^{b} [f(x) - g(x)] \, dx &amp;= \int_{a}^{b} f(x) \, dx \\ &amp;\quad{}- \int_{a}^{b} g(x) \, dx \end{aligned}" />
 </MathContainer>
 
-Mit dieser Linearität lässt sich ein komplizierter Integrand in einfachere Teile zerlegen. Wir integrieren <InlineMath math="f(x)" /> und <InlineMath math="g(x)" /> getrennt und verbinden die vorzeichenbehafteten Akkumulationen mit derselben Rechenoperation.
+Diese Regel zerlegt einen zusammengesetzten Integranden in einfachere Teile. Du integrierst <InlineMath math="f(x)" /> und <InlineMath math="g(x)" /> getrennt und verbindest ihre Akkumulationen mit derselben Rechenoperation.
 
-Beim Integranden <InlineMath math="x+1" /> berechnest du die Beiträge von <InlineMath math="x" /> und der Konstanten <InlineMath math="1" /> getrennt. Beim Zusammenführen bleibt die **Addition erhalten**:
+Beim Integranden <InlineMath math="x+1" /> berechnest du die Beiträge von <InlineMath math="x" /> und der Konstanten <InlineMath math="1" /> getrennt, sodass die **Addition erhalten** bleibt:
 
 <BlockMath math="\begin{aligned}\int_0^2(x+1)\,dx&=\int_0^2x\,dx+\int_0^2 1\,dx\\&=2+[x]_0^2\\&=2+(2-0)=4\end{aligned}" />
 
-Stapel die beiden Teile. Unter <InlineMath math="y = x + 1" /> von <InlineMath math="0" /> bis <InlineMath math="2" /> ist das violette Rechteck <InlineMath math="\int_0^2 1\,dx = 2" /> und das orange Dreieck darauf <InlineMath math="\int_0^2 x\,dx = 2" />. Zusammen füllen sie die ganze Fläche, also <InlineMath math="\int_0^2 (x + 1)\,dx = 2 + 2 = 4" />.
+In der Grafik unten setzt sich die Fläche unter <InlineMath math="y = x + 1" /> von <InlineMath math="0" /> bis <InlineMath math="2" /> aus dem violetten Rechteck unter <InlineMath math="y = 1" /> und dem orangen Dreieck für <InlineMath math="y = x" /> zusammen.
 
 <MathVisual
   title={<>Die Fläche unter <InlineMath math="x + 1" /> zerfällt in zwei Teile</>}
@@ -111,24 +119,30 @@ Stapel die beiden Teile. Unter <InlineMath math="y = x + 1" /> von <InlineMath m
   }}
 />
 
+Rechteck mit Inhalt <InlineMath math="2" /> und Dreieck mit Inhalt <InlineMath math="2" /> füllen zusammen genau das Trapez unter <InlineMath math="y = x + 1" /> mit Gesamtfläche <InlineMath math="4" />. Das Zerlegen einer Summe im Integral liefert für jeden Summanden seine eigene Schicht.
+
 ## Intervalladditionseigenschaft
 
-Ein Integrationsintervall kann an einem Zwischenpunkt geteilt werden. Die vorzeichenbehaftete Akkumulation über das gesamte Intervall ist die Summe der beiden Teilintegrale.
+Ein Integrationsintervall lässt sich an einem Zwischenpunkt <InlineMath math="b" /> teilen. Die vorzeichenbehaftete Akkumulation über das gesamte Intervall gleicht der Summe der beiden Teilintegrale.
 
 <BlockMath math="\begin{aligned} \int_{a}^{c} f(x) \, dx &amp;= \int_{a}^{b} f(x) \, dx \\ &amp;\quad{}+ \int_{b}^{c} f(x) \, dx \end{aligned}" />
 
-Die Identität gilt für jede Reihenfolge von <InlineMath math="a" />, <InlineMath math="b" /> und <InlineMath math="c" />, sofern die Funktion auf dem benötigten Intervall integrierbar ist. In Worten: Die Akkumulation von <InlineMath math="a" /> bis <InlineMath math="c" /> ist gleich der Akkumulation von <InlineMath math="a" /> bis <InlineMath math="b" /> plus der Akkumulation von <InlineMath math="b" /> bis <InlineMath math="c" />. Bei abschnittsweise definierten Funktionen kann dadurch jede Formel genau dort integriert werden, wo sie gilt.
+Die Identität gilt für jede Reihenfolge von <InlineMath math="a" />, <InlineMath math="b" /> und <InlineMath math="c" />, sofern die Funktion auf dem benötigten Intervall integrierbar ist. Bei abschnittsweise definierten Funktionen teilst du das Integral genau am Formelwechsel und integrierst jeden Ausdruck auf seinem Abschnitt.
 
-Teile das Intervall <InlineMath math="[0,2]" /> an der Stelle <InlineMath math="x=1" />. Die Tabelle vergleicht beide Teilintegrale:
+Teile das Intervall <InlineMath math="[0,2]" /> an der Stelle <InlineMath math="x=1" /> für <InlineMath math="f(x)=x" />. Die Tabelle vergleicht beide Teilintegrale:
 
 | Intervall | Rechnung | Wert |
 | --- | --- | --- |
 | <InlineMath math="[0,1]" /> | <InlineMath math="\frac{1^2}{2}-\frac{0^2}{2}" /> | <InlineMath math="\frac12" /> |
 | <InlineMath math="[1,2]" /> | <InlineMath math="\frac{2^2}{2}-\frac{1^2}{2}" /> | <InlineMath math="\frac32" /> |
 
-Beide Teile ergeben zusammen <InlineMath math="\frac12+\frac32=2" />, genau wie <InlineMath math="\int_0^2 x\,dx" />. **Derselbe Teilungspunkt** ist die Obergrenze des ersten und die Untergrenze des zweiten Integrals. So wird kein Teil des Intervalls ausgelassen.
+Die Summe beider Teilwerte ergibt direkt wieder das Gesamtintegral über <InlineMath math="[0, 2]" />:
 
-Teil das Intervall, und die Flächen addieren sich. Unter <InlineMath math="y = x + 1" /> hat der Bereich von <InlineMath math="0" /> bis <InlineMath math="2" /> die Fläche <InlineMath math="4" /> und der Bereich von <InlineMath math="2" /> bis <InlineMath math="4" /> die Fläche <InlineMath math="8" />. Zusammen ergeben sie die ganze Fläche <InlineMath math="\int_0^4 (x + 1)\,dx = 12" />.
+<BlockMath math="\int_{0}^{1} x \, dx + \int_{1}^{2} x \, dx = \frac{1}{2} + \frac{3}{2} = 2 = \int_{0}^{2} x \, dx" />
+
+**Derselbe Teilungspunkt** ist die Obergrenze des ersten und die Untergrenze des zweiten Integrals, sodass kein Stück des Intervalls verloren geht.
+
+Unter <InlineMath math="y = x + 1" /> zerlegt der Schnitt bei <InlineMath math="x = 2" /> das Trapez über <InlineMath math="[0, 4]" /> in ein linkes Teilstück mit Fläche <InlineMath math="4" /> und ein rechtes Teilstück mit Fläche <InlineMath math="8" />.
 
 <MathVisual
   title={<>Flächen addieren sich, wenn das Intervall geteilt wird</>}
@@ -154,3 +168,5 @@ Teil das Intervall, und die Flächen addieren sich. Unter <InlineMath math="y = 
     ],
   }}
 />
+
+Beide Trapeze stoßen an der senkrechten Linie <InlineMath math="x = 2" /> nahtlos ohne Überlappung und ohne Lücke aneinander, weshalb <InlineMath math="4 + 8 = 12" /> exakt dem Gesamtintegral von <InlineMath math="0" /> bis <InlineMath math="4" /> entspricht.

@@ -1,37 +1,26 @@
 export const metadata = {
    title: "Rechenregeln für Grenzwerte",
-   description: "Komplizierte Grenzwerte mit Summen-, Produkt-, Quotienten-, Potenz- und Wurzelregeln in überschaubare Schritte zerlegen.",
+   description: "Zerlege komplexe Grenzwerte mit Regeln für Summe, Produkt, Quotient, Potenz und Wurzel in klare Schritte.",
    authors: [{ name: "Nabil Akbarazzima Fatih" }],
    datePublished: "2026-08-22",
    dateModified: "2026-11-08",
    subject: "Grenzwerte",
 };
 
-## Teilgrenzwerte vor dem Rechnen prüfen
+## Bedingungen und Grundregeln
 
-Die **Grenzwertregeln** berechnen den Grenzwert einer Summe, Differenz, eines Produkts oder Quotienten aus den Grenzwerten der einzelnen Teile. Alle Teilgrenzwerte müssen existieren. Bei einem Quotienten muss <Highlight>der Grenzwert des Nenners außerdem ungleich null</Highlight> sein.
+Die **Grenzwertregeln** berechnen den Grenzwert einer Summe, Differenz, eines Produkts oder Quotienten direkt aus den Grenzwerten der einzelnen Teile. Vor dem Zerlegen prüfst du, dass alle Teilgrenzwerte existieren. Bei einem Quotienten muss <Highlight>der Grenzwert des Nenners außerdem ungleich null</Highlight> sein.
 
-## Zwei grundlegende Regeln
+Jede weitere Regel baut auf zwei einfachsten Grundfällen auf, dem Grenzwert einer **konstanten Funktion** und dem der **Identitätsfunktion**. Für jede Konstante <InlineMath math="k" /> lassen sich beide direkt am Graphen ablesen.
 
-Zwei Regeln decken die einfachsten Fälle ab, den **Grenzwert** einer konstanten Funktion und den Grenzwert der Identitätsfunktion. Beide lassen sich direkt aus dem Graphen ablesen, und jede weitere Regel baut auf ihnen auf.
-
-### Konstantenregel
-
-Ist <InlineMath math="k" /> eine Konstante, bleibt ihr Wert unverändert:
-
+<MathContainer>
 <BlockMath math="\lim_{x \to c} k = k" />
-
-Der Grenzwert einer **Konstante** ist also die **Konstante selbst**, denn ihr Wert hängt nicht von <InlineMath math="x" /> ab.
-
-### Identitätsregel
-
-Für die Identitätsfunktion gilt:
-
 <BlockMath math="\lim_{x \to c} x = c" />
+</MathContainer>
 
-Nähert sich <InlineMath math="x" /> dem Wert <InlineMath math="c" />, dann nähert sich auch <InlineMath math="f(x) = x" /> dem Wert <InlineMath math="c" />.
+Eine Konstante ändert sich nicht, wenn <InlineMath math="x" /> gegen <InlineMath math="c" /> läuft, also bleibt ihr Grenzwert <InlineMath math="k" />. Bei <InlineMath math="f(x) = x" /> entspricht die Ausgabe stets der Eingabe, sodass der Grenzwert unmittelbar gegen <InlineMath math="c" /> geht.
 
-Vergleiche die konstante Funktion <InlineMath math="y=3" /> mit der Identitätsfunktion <InlineMath math="y=x" />, wenn <InlineMath math="x" /> gegen <InlineMath math="2" /> geht. Bei der konstanten Funktion bleibt die **Ausgabe unverändert**. Bei der Identitätsfunktion **folgt die Ausgabe der Eingabe**.
+Vergleiche die konstante Funktion <InlineMath math="y = 3" /> mit der Identitätsfunktion <InlineMath math="y = x" />, wenn <InlineMath math="x" /> gegen <InlineMath math="2" /> geht. Bei der konstanten Funktion bleibt die **Ausgabe unverändert**, während bei der Identitätsfunktion die **Ausgabe der Eingabe folgt**.
 
 | Eingabe | Konstante Funktion | Identitätsfunktion |
 | --- | --- | --- |
@@ -40,26 +29,30 @@ Vergleiche die konstante Funktion <InlineMath math="y=3" /> mit der Identitätsf
 | <InlineMath math="2{,}01" /> | <InlineMath math="3" /> | <InlineMath math="2{,}01" /> |
 | <InlineMath math="2{,}1" /> | <InlineMath math="3" /> | <InlineMath math="2{,}1" /> |
 
-## Rechenregeln für Verknüpfungen
+## Arithmetische Grenzwertregeln
 
-Es gelte <InlineMath math="\lim_{x \to c} f(x) = L" /> und <InlineMath math="\lim_{x \to c} g(x) = M" />, wobei <InlineMath math="L" /> und <InlineMath math="M" /> reelle Zahlen sind. Die Regeln schieben den **Grenzwert** dann durch eine Summe, ein Produkt, einen konstanten Faktor und einen Quotienten, solange der Nenner nicht gegen null läuft.
+Haben zwei Funktionen die endlichen Grenzwerte <InlineMath math="L" /> und <InlineMath math="M" />, kannst du diese Werte nach den **Rechenregeln** kombinieren. Beim Teilen muss der Grenzwert des Nenners ungleich null sein.
 
-### Summenregel und Differenzregel
+<BlockMath math="\lim_{x \to c} f(x) = L, \quad \lim_{x \to c} g(x) = M" />
 
-Bei einer **Summe** oder **Differenz** dürfen wir die Grenzwerte der einzelnen Funktionen getrennt berechnen:
+### Summe und Differenz
+
+Bei einer **Summe** oder **Differenz** zweier Funktionen berechnest du die **Grenzwerte beider Teile** getrennt und addierst oder subtrahierst sie.
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) + g(x)] \\ &amp;= \lim_{x \to c} f(x) + \lim_{x \to c} g(x) \\ &amp;= L + M \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) - g(x)] \\ &amp;= \lim_{x \to c} f(x) - \lim_{x \to c} g(x) \\ &amp;= L - M \end{aligned}" />
 </MathContainer>
 
-> Genau darin liegt der Nutzen: Ein zusammengesetzter Grenzwert wird zu mehreren einfachen Teilaufgaben.
+> Ein zusammengesetzter Grenzwert zerfällt in mehrere kleine Teilaufgaben, die du einzeln lösen kannst.
 
-Wenn <InlineMath math="x\to2" /> geht, haben <InlineMath math="x" /> und <InlineMath math="x+1" /> die Grenzwerte <InlineMath math="2" /> und <InlineMath math="3" />. Mit der Regel erhalten wir:
+Für <InlineMath math="x \to 2" /> hat <InlineMath math="x" /> den Grenzwert <InlineMath math="2" /> und <InlineMath math="x + 1" /> den Grenzwert <InlineMath math="3" />. Das Zerlegen liefert Summe und Differenz sofort.
 
 <BlockMath math="\begin{aligned}\lim_{x\to2}[x+(x+1)]&=2+3=5\\\lim_{x\to2}[x-(x+1)]&=2-3=-1\end{aligned}" />
 
-Schau dir die Summenregel an zwei Geraden an. Für <InlineMath math="x \to 2" /> geht <InlineMath math="f(x) = \tfrac{x}{2} + 1" /> gegen <InlineMath math="2" /> und <InlineMath math="g(x) = 3 - x" /> gegen <InlineMath math="1" />. Ihre Summe <InlineMath math="f(x) + g(x) = 4 - \tfrac{x}{2}" /> geht gegen <InlineMath math="3 = 2 + 1" />, genau die Summe der beiden Grenzwerte.
+Im Graphen unten strebt <InlineMath math="f" /> gegen <InlineMath math="2" /> und <InlineMath math="g" /> gegen <InlineMath math="1" />, wenn <InlineMath math="x \to 2" /> läuft. Ihre Summengerade entsteht direkt durch Addieren der beiden Gleichungen.
+
+<BlockMath math="f(x) = \frac{x}{2} + 1, \quad g(x) = 3 - x, \quad f(x) + g(x) = 4 - \frac{x}{2}" />
 
 <MathVisual
   title={<>Der Grenzwert einer Summe ist die Summe der Grenzwerte</>}
@@ -95,17 +88,21 @@ Schau dir die Summenregel an zwei Geraden an. Für <InlineMath math="x \to 2" />
   }}
 />
 
-### Produktregel
+Genau bei <InlineMath math="x = 2" /> stapeln sich die Höhe <InlineMath math="2" /> von <InlineMath math="f" /> und die Höhe <InlineMath math="1" /> von <InlineMath math="g" /> senkrecht zum Punkt <InlineMath math="3" /> auf <InlineMath math="f + g" />. Deshalb darfst du jede Gerade getrennt auswerten und die Ergebnisse addieren.
 
-Beim **Produkt** zweier Funktionen werden die beiden Grenzwerte miteinander multipliziert:
+### Produkt und Faktor
+
+Beim **Produkt** zweier Funktionen multiplizierst du einfach die **Grenzwerte der einzelnen Faktoren**.
 
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) \cdot g(x)] \\ &amp;= \lim_{x \to c} f(x) \cdot \lim_{x \to c} g(x) \\ &amp;= L \cdot M \end{aligned}" />
 
-Wenn <InlineMath math="x\to2" /> geht, haben <InlineMath math="x" /> und <InlineMath math="x+1" /> die Grenzwerte <InlineMath math="2" /> und <InlineMath math="3" />. Mit der Regel erhalten wir:
+Für <InlineMath math="x \to 2" /> haben <InlineMath math="x" /> und <InlineMath math="x + 1" /> die Grenzwerte <InlineMath math="2" /> und <InlineMath math="3" />, deren Produkt unmittelbar folgt.
 
 <BlockMath math="\lim_{x\to2}x(x+1)=2\cdot3=6" />
 
-Die Produktregel funktioniert genauso. Die Kurve <InlineMath math="f(x)g(x) = (\tfrac{x}{2} + 1)(3 - x)" /> geht durch <InlineMath math="(2, 2)" />, weil sich die Grenzwerte multiplizieren: <InlineMath math="2 \cdot 1 = 2" />. Die Produktkurve ist keine Gerade mehr, ihr Grenzwert kommt aber trotzdem direkt aus den beiden Faktoren.
+Multiplizierst du die beiden Geraden von oben, entsteht eine Parabel, deren Grenzwert bei <InlineMath math="x = 2" /> dennoch genau dem Produkt <InlineMath math="2 \cdot 1 = 2" /> entspricht.
+
+<BlockMath math="f(x)g(x) = \left(\frac{x}{2} + 1\right)(3 - x)" />
 
 <MathVisual
   title={<>Der Grenzwert eines Produkts ist das Produkt der Grenzwerte</>}
@@ -135,17 +132,17 @@ Die Produktregel funktioniert genauso. Die Kurve <InlineMath math="f(x)g(x) = (\
   }}
 />
 
-### Konstanter Faktor
+Obwohl aus zwei Geraden eine Parabel wird, verläuft <InlineMath math="fg" /> exakt durch <InlineMath math="(2, 2)" />. Du musst ein Produkt also nicht ausmultiplizieren, wenn die Grenzwerte beider Faktoren schon bekannt sind.
 
-Einen **konstanten Faktor** dürfen wir vor das Grenzwertzeichen ziehen:
+Ist ein Faktor eine **Konstante** <InlineMath math="k" />, vereinfacht sich die Regel zum **konstanten Faktor**, den du vor das Grenzwertzeichen ziehst.
 
 <BlockMath math="\lim_{x \to c} [k \cdot f(x)] = k \cdot \lim_{x \to c} f(x) = k \cdot L" />
 
-Mit dem konstanten Faktor <InlineMath math="5" /> und <InlineMath math="x\to2" /> ergibt sich:
+Mit dem konstanten Faktor <InlineMath math="5" /> für <InlineMath math="x \to 2" /> multiplizierst du einfach den Grenzwert von <InlineMath math="x" /> mit <InlineMath math="5" />.
 
 <BlockMath math="\lim_{x\to2}5x=5\lim_{x\to2}x=5\cdot2=10" />
 
-Der konstante Faktor streckt jede Höhe um denselben Faktor. Nahe <InlineMath math="x = 2" /> nähert sich die violette Gerade <InlineMath math="y = x" /> dem Wert <InlineMath math="2" /> und die orange Gerade <InlineMath math="y = 5x" /> dem Wert <InlineMath math="5 \cdot 2 = 10" />, an jeder Stelle fünfmal so hoch.
+Ein konstanter Faktor streckt jede Höhe im gleichen Verhältnis. Nahe <InlineMath math="x = 2" /> strebt <InlineMath math="y = x" /> gegen <InlineMath math="2" />, während <InlineMath math="y = 5x" /> gegen <InlineMath math="5 \cdot 2 = 10" /> läuft.
 
 <MathVisual
   title={<>Ein konstanter Faktor skaliert den Grenzwert</>}
@@ -176,161 +173,103 @@ Der konstante Faktor streckt jede Höhe um denselben Faktor. Nahe <InlineMath ma
   }}
 />
 
-### Quotientenregel
+Die senkrechte Hilfsstrecke bei <InlineMath math="x = 2" /> zeigt den Sprung von <InlineMath math="2" /> auf <InlineMath math="10" />, genau fünfmal so hoch. Einen Koeffizienten vorzuziehen heißt also, die Streckung erst nach dem Grundgrenzwert anzuwenden.
 
-Beim **Quotienten** teilen wir die Grenzwerte, sofern der Grenzwert des Nenners **nicht null** ist:
+### Quotient von Grenzwerten
+
+Beim **Quotienten** zweier Funktionen teilst du die **Grenzwerte beider Teile**, sofern der Grenzwert des Nenners **nicht null** ist.
 
 <BlockMath math="\lim_{x \to c} \frac{f(x)}{g(x)} = \frac{\lim_{x \to c} f(x)}{\lim_{x \to c} g(x)} = \frac{L}{M}" />
 
-Die entscheidende Bedingung lautet <InlineMath math="M \neq 0" />.
-
-Wenn <InlineMath math="x\to2" /> geht, haben <InlineMath math="x" /> und <InlineMath math="x+1" /> die Grenzwerte <InlineMath math="2" /> und <InlineMath math="3" />. Mit der Regel erhalten wir:
+Die entscheidende Bedingung lautet <InlineMath math="M \neq 0" />. Da der Nenner <InlineMath math="x + 1" /> für <InlineMath math="x \to 2" /> gegen <InlineMath math="3" /> läuft, dürfen wir direkt teilen.
 
 <BlockMath math="\lim_{x\to2}\frac{x}{x+1}=\frac23" />
 
-## Potenzregeln und Wurzelregeln
+## Potenzen und Wurzeln
 
-Eine Potenz oder Wurzel darf den **Grenzwert** durchlaufen, solange das Ergebnis im Definitionsbereich bleibt. Diese Bedingung hält die Wurzel definiert, sodass ein negativer Wert unter einer geraden Wurzel die Regel außer Kraft setzt.
-
-### Potenzregel
-
-Bei einer **Potenz** darf der Grenzwert zuerst gebildet und anschließend potenziert werden:
+Eine Potenz oder Wurzel darf das Grenzwertzeichen passieren, solange das Ergebnis im Definitionsbereich bleibt. Für einen positiven ganzzahligen Exponenten <InlineMath math="n" /> bestimmt die **Potenzregel** zuerst den inneren Grenzwert und potenziert anschließend mit <InlineMath math="n" />.
 
 <BlockMath math="\lim_{x \to c} [f(x)]^n = \left[\lim_{x \to c} f(x)\right]^n = L^n" />
 
-In dieser Regel ist <InlineMath math="n" /> eine positive ganze Zahl.
-
-Für den positiven ganzzahligen Exponenten <InlineMath math="3" /> berechnen wir den Grenzwert aus dem inneren Grenzwert:
+Für die dritte Potenz bei <InlineMath math="x \to 2" /> berechnen wir zuerst den Grenzwert von <InlineMath math="x + 1" /> und potenzieren danach.
 
 <BlockMath math="\lim_{x\to2}(x+1)^3=(2+1)^3=27" />
 
-### Wurzelregel
-
-Bei einer **Wurzel** darf der Grenzwert unter den Wurzelausdruck gezogen werden:
+Genauso zieht die **Wurzelregel** das Grenzwertzeichen unter die Wurzel.
 
 <BlockMath math="\lim_{x \to c} \sqrt[n]{f(x)} = \sqrt[n]{\lim_{x \to c} f(x)} = \sqrt[n]{L}" />
 
-**Definitionsbedingung**: Die Wurzelfunktion muss für Eingaben in der Nähe der betrachteten Stelle definiert sein.
-- Ist <InlineMath math="n" /> ungerade, ist die reelle Wurzel für jeden reellen Wert von <InlineMath math="L" /> definiert
-- Ist <InlineMath math="n" /> gerade, muss der Ausdruck unter der Wurzel in der Umgebung nichtnegativ bleiben und <InlineMath math="L \geq 0" /> gelten
+Prüfe vor dem Anwenden der Wurzelregel die **Definitionsbedingung** rund um die Zielstelle:
 
-Zum Vergleich: Eine Kubikwurzel erlaubt negative reelle Eingaben, eine reelle Quadratwurzel dagegen nicht:
+- Ist <InlineMath math="n" /> ungerade, ist die reelle Wurzel für jeden reellen Wert von <InlineMath math="L" /> definiert.
+- Ist <InlineMath math="n" /> gerade, muss der Ausdruck unter der Wurzel in der Umgebung nichtnegativ bleiben und <InlineMath math="L \geq 0" /> gelten.
+
+Eine Kubikwurzel verarbeitet deshalb auch negative reelle Eingaben, während eine reelle Quadratwurzel negative Werte ausschließt.
 
 <BlockMath math="\lim_{x\to-8}\sqrt[3]{x}=\sqrt[3]{-8}=-2" />
 
-## Grenzwertregeln anwenden
+## Von Polynomen bis Wurzeln
 
-Jedes Beispiel wendet jeweils **eine Regel** an und nennt sie, sodass du bei einem ähnlichen Ausdruck dieselbe Reihenfolge verwenden kannst. Das letzte Beispiel zeigt, was sich ändert, wenn eine Wurzel im Spiel ist.
+Jedes Beispiel wendet genau **eine Regel pro Schritt** an und benennt sie, sodass du dieselbe Reihenfolge bei Polynomen, Brüchen und Wurzeln wiederverwenden kannst.
 
-### Grenzwert einer Polynomfunktion
-
-Berechne <InlineMath math="\lim_{x \to 2} (3x^2 + 5x - 1)" />.
-
-**Lösung**:
-
-Wir zerlegen den Ausdruck mithilfe der Grenzwertregeln:
+Bei einer **Polynomfunktion** für <InlineMath math="x \to 2" /> zerlegst du zuerst mit Summen- und Differenzregel, ziehst Koeffizienten als konstante Faktoren vor und setzt ein.
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to 2} (3x^2 + 5x - 1) \\ &amp;= \lim_{x \to 2} 3x^2 \\ &amp;\quad{}+ \lim_{x \to 2} 5x - \lim_{x \to 2} 1 \end{aligned}" />
 <BlockMath math="= 3 \lim_{x \to 2} x^2 + 5 \lim_{x \to 2} x - 1" />
-<BlockMath math="\begin{aligned}  &amp;= 3(2)^2 + 5(2) - 1 \\ &amp;= 12 + 10 - 1 \\ &amp;= 21 \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;= 3(2)^2 + 5(2) - 1 \\ &amp;= 12 + 10 - 1 \\ &amp;= 21 \end{aligned}" />
 </MathContainer>
 
-### Grenzwert einer gebrochenrationalen Funktion
-
-Berechne <InlineMath math="\lim_{x \to 4} \frac{x\sqrt{x}}{x^2 + 3}" />.
-
-**Lösung**:
-
-Wir verwenden Produkt- und Quotientenregel:
+Bei einer **gebrochenrationalen Funktion** für <InlineMath math="x \to 4" /> prüfst du zuerst, dass der Nennergrenzwert nicht null wird, und trennst Zähler und Nenner vor dem Einsetzen von <InlineMath math="x = 4" />.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 4} \frac{x\sqrt{x}}{x^2 + 3} = \frac{\lim_{x \to 4} x\sqrt{x}}{\lim_{x \to 4} (x^2 + 3)}" />
 <BlockMath math="= \frac{\lim_{x \to 4} x \cdot \lim_{x \to 4} \sqrt{x}}{\lim_{x \to 4} x^2 + \lim_{x \to 4} 3}" />
+<BlockMath math="= \frac{4 \cdot \sqrt{4}}{4^2 + 3} = \frac{4 \cdot 2}{16 + 3} = \frac{8}{19} \approx 0{,}421" />
 </MathContainer>
 
-Nun setzen wir <InlineMath math="x = 4" /> ein:
+Bei einer **Wurzelfunktion** mit geradem Wurzelexponenten <InlineMath math="n = 2" /> für <InlineMath math="x \to 0" /> bestimmst du zuerst den Grenzwert unter der Wurzel, um sicherzustellen, dass er nicht negativ ist.
 
 <MathContainer>
-<BlockMath math="\lim_{x\to4}\frac{x\sqrt{x}}{x^2+3}= \frac{4 \cdot \sqrt{4}}{4^2 + 3} = \frac{4 \cdot 2}{16 + 3} = \frac{8}{19}" />
+<BlockMath math="\lim_{x \to 0} (x^2 - 3x + 2) = 0^2 - 3(0) + 2 = 2" />
+<BlockMath math="\lim_{x \to 0} \sqrt{x^2 - 3x + 2} = \sqrt{\lim_{x \to 0} (x^2 - 3x + 2)} = \sqrt{2} \approx 1{,}414" />
 </MathContainer>
 
-In **Dezimalform**: <InlineMath math="\frac{8}{19} \approx 0{,}421" />
+Da <InlineMath math="2 > 0" /> gilt, ist die Bedingung für gerade Wurzeln erfüllt und der Grenzwert darf unter die Quadratwurzel gezogen werden.
 
-### Grenzwert einer Wurzelfunktion
+## Gemischte Grenzwerte prüfen
 
-Berechne <InlineMath math="\lim_{x \to 0} \sqrt{x^2 - 3x + 2}" />.
+Rechne die fünf Ausdrücke durch, benenne bei jedem Umformungsschritt die **Grenzwertregel** und vergleiche deine Lösung mit den Schritten direkt darunter.
 
-**Lösung**:
-
-Wir verwenden die Wurzelregel. Weil <InlineMath math="n = 2" /> gerade ist, muss der Ausdruck unter der Wurzel in der betrachteten Umgebung nichtnegativ sein:
+**Aufgabe 1**. Zerlege das quadratische Polynom für <InlineMath math="x \to 3" /> mit Summenregel, Differenzregel und konstanten Faktoren.
 
 <MathContainer>
-<BlockMath math="\begin{aligned} &amp;\lim_{x \to 0} \sqrt{x^2 - 3x + 2} \\ &amp;= \sqrt{\lim_{x \to 0} (x^2 - 3x + 2)} \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;\lim_{x \to 3} (2x^2 - 4x + 1) \\ &amp;= 2\lim_{x \to 3} x^2 - 4\lim_{x \to 3} x + \lim_{x \to 3} 1 \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;= 2(3)^2 - 4(3) + 1 \\ &amp;= 18 - 12 + 1 = 7 \end{aligned}" />
 </MathContainer>
 
-Zuerst berechnen wir den Grenzwert unter der Wurzel:
-
-<MathContainer>
-<BlockMath math="\begin{aligned} \lim_{x \to 0} (x^2 - 3x + 2) &amp;= 0^2 - 3(0) + 2 \\ &amp;= 0 - 0 + 2 \\ &amp;= 2 \end{aligned}" />
-</MathContainer>
-
-Da <InlineMath math="2 > 0" /> gilt, können wir die Wurzelregel verwenden:
-
-<BlockMath math="\lim_{x\to0}\sqrt{x^2-3x+2}= \sqrt{2} \approx 1{,}414" />
-
-## Übungen
-
-Jede Aufgabe verlangt einen **Grenzwert**, der eine oder mehrere der Regeln oben nutzt. Notiere bei jedem Schritt die verwendete Regel.
-
-1. Berechne <InlineMath math="\lim_{x \to 3} (2x^2 - 4x + 1)" />
-
-2. Berechne <InlineMath math="\lim_{x \to 1} \frac{3x + 2}{x^2 + 1}" />
-
-3. Berechne <InlineMath math="\lim_{x \to 4} \sqrt{x + 5}" />
-
-4. Berechne <InlineMath math="\lim_{x \to 2} (x + 1)^3" />
-
-5. Berechne <InlineMath math="\lim_{x \to 0} \frac{5x^2 + 3x}{2x + 1}" />
-
-### Lösungen
-
-**Aufgabe 1**. Wir verwenden **Summenregel** und konstante Faktoren:
-
-<MathContainer>
-<BlockMath math="\begin{aligned} &amp;\lim_{x \to 3} (2x^2 - 4x + 1) \\ &amp;= 2\lim_{x \to 3} x^2 \\ &amp;\quad{}- 4\lim_{x \to 3} x + \lim_{x \to 3} 1 \end{aligned}" />
-</MathContainer>
-
-Nun setzen wir <InlineMath math="x = 3" /> ein:
-
-<MathContainer>
-<BlockMath math="\begin{aligned}  &amp;= 2(3)^2 - 4(3) + 1 \\ &amp;= 2(9) - 12 + 1 \\ &amp;= 18 - 12 + 1 \\ &amp;= 7 \end{aligned}" />
-</MathContainer>
-
-**Aufgabe 2**. Wir verwenden die Quotientenregel:
+**Aufgabe 2**. Wende für <InlineMath math="x \to 1" /> die Quotientenregel an, weil der Nenner gegen <InlineMath math="2" /> und nicht gegen null strebt.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 1} \frac{3x + 2}{x^2 + 1} = \frac{\lim_{x \to 1} (3x + 2)}{\lim_{x \to 1} (x^2 + 1)}" />
-<BlockMath math="= \frac{3(1) + 2}{1^2 + 1} = \frac{5}{2}" />
+<BlockMath math="= \frac{3(1) + 2}{1^2 + 1} = \frac{5}{2} = 2{,}5" />
 </MathContainer>
 
-In **Dezimalform**: <InlineMath math="\frac{5}{2} = 2{,}5" />
-
-**Aufgabe 3**. Wir verwenden die **Wurzelregel**:
+**Aufgabe 3**. Nutze für <InlineMath math="x \to 4" /> die Wurzelregel, nachdem du geprüft hast, dass der Ausdruck unter der Wurzel gegen den positiven Wert <InlineMath math="9" /> geht.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 4} \sqrt{x + 5} = \sqrt{\lim_{x \to 4} (x + 5)}" />
 <BlockMath math="= \sqrt{4 + 5} = \sqrt{9} = 3" />
 </MathContainer>
 
-**Aufgabe 4**. Wir verwenden die **Potenzregel**:
+**Aufgabe 4**. Ziehe für <InlineMath math="x \to 2" /> die dritte Potenz mithilfe der Potenzregel aus dem Grenzwert heraus.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 2} (x + 1)^3 = \left[\lim_{x \to 2} (x + 1)\right]^3" />
 <BlockMath math="= (2 + 1)^3 = 3^3 = 27" />
 </MathContainer>
 
-**Aufgabe 5**. Wir verwenden die **Quotientenregel**:
+**Aufgabe 5**. Wende für <InlineMath math="x \to 0" /> die Quotientenregel an. Der Zähler geht gegen <InlineMath math="0" />, doch der Nenner geht gegen <InlineMath math="1" />, sodass der Bruch definiert bleibt.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 0} \frac{5x^2 + 3x}{2x + 1} = \frac{\lim_{x \to 0} (5x^2 + 3x)}{\lim_{x \to 0} (2x + 1)}" />

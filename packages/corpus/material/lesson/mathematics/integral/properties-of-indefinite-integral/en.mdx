@@ -7,26 +7,26 @@ export const metadata = {
     subject: "Integrals",
 };
 
-## Power Rule
+## Antiderivative Power Rule
 
-For a power of the integration variable, use:
+To integrate any power of the variable, use the power rule below:
 
 <BlockMath math="\begin{aligned} &amp;\int x^n \, dx = \frac{1}{n+1}x^{n+1} + C, \\ &amp;\text{where } n \neq -1 \end{aligned}" />
 
-Increase the exponent by one, then divide by the **new exponent**. Apply the formula on an interval where the integrand is defined. For an arbitrary real exponent, we can use an interval with <InlineMath math="x>0" />.
+Increase the exponent by one, then divide by the **new exponent**. Apply this formula on an interval where the integrand is defined, such as <InlineMath math="x > 0" /> for an arbitrary real exponent.
 
-The value <InlineMath math="n=-1" /> is excluded because it would make the denominator zero. That case follows [the logarithmic rule](/en/subjects/mathematics/exponential-logarithm/logarithm-definition) <InlineMath math="\int x^{-1}\,dx=\ln|x|+C" />.
+The value <InlineMath math="n=-1" /> is excluded because it would make the denominator zero. That special case follows [the logarithmic rule](/en/subjects/mathematics/exponential-logarithm/logarithm-definition):
 
-For example, evaluate <InlineMath math="\int x^5 \, dx" />.
+<BlockMath math="\int x^{-1} \, dx = \ln|x| + C" />
 
-Here, <InlineMath math="n=5" />, so:
+For example, to integrate <InlineMath math="x^5" />, plug <InlineMath math="n=5" /> straight into the rule:
 
 <MathContainer>
 <BlockMath math="\int x^5 \, dx = \frac{1}{5+1}x^{5+1} + C" />
 <BlockMath math="= \frac{1}{6}x^6 + C" />
 </MathContainer>
 
-Every antiderivative of <InlineMath math="2x" /> has the form <InlineMath math="x^2 + C" />, and the constant only slides the parabola up or down. At <InlineMath math="x = 1" /> all three tangents are parallel with slope <InlineMath math="2" />, because each curve has the same derivative <InlineMath math="2x" />.
+Every antiderivative of <InlineMath math="2x" /> has the form <InlineMath math="x^2 + C" />, and the constant only slides the parabola up or down. At <InlineMath math="x = 1" />, all three tangents stay parallel with slope <InlineMath math="2" />.
 
 <MathVisual
   title={<>The family x squared plus C</>}
@@ -59,21 +59,25 @@ Every antiderivative of <InlineMath math="2x" /> has the form <InlineMath math="
   }}
 />
 
-## Constant Multiple Rule
+Those three parallel tangent segments at <InlineMath math="x = 1" /> show that the power rule always produces an entire curve family rather than one single graph, which is why <InlineMath math="+ C" /> stays essential.
 
-A constant factor <Highlight>can be moved outside an integral</Highlight>:
+## Indefinite Integral Linearity
 
-If <InlineMath math="F'(x)=f(x)" />, multiplying an antiderivative by a constant gives:
+**Linearity** works for indefinite integrals just as it does for derivatives and limits. Pull constant factors outside the integral, integrate sums and differences term by term, and add one <InlineMath math="C" /> at the end.
+
+### Factoring Constants Out
+
+If <InlineMath math="F'(x)=f(x)" />, multiplying the integrand by a **constant** <InlineMath math="a" /> scales its antiderivative by the same factor:
 
 <BlockMath math="\int a f(x)\,dx=aF(x)+C" />
 
-Keep the constant of integration, including when <InlineMath math="a=0" />. For example, the factor <InlineMath math="-3" /> in <InlineMath math="-3x^2" /> remains after integration:
+Keep the constant of integration, including when <InlineMath math="a=0" />. The factor <InlineMath math="-3" /> in <InlineMath math="-3x^2" /> pulls straight outside before applying the power rule:
 
 <BlockMath math="\int -3x^2\,dx=-3\frac{x^3}{3}+C=-x^3+C" />
 
 > The rule requires <InlineMath math="a" /> to be constant with respect to the integration variable.
 
-A constant factor passes straight through the integral. Since <InlineMath math="\int 2x\,dx = x^2 + C" />, the integral of three times that function is three times the antiderivative: <InlineMath math="\int 6x\,dx = 3x^2 + C" />. The violet parabola is the orange one stretched by <InlineMath math="3" />.
+Because the antiderivative of <InlineMath math="2x" /> is <InlineMath math="x^2 + C" />, tripling the integrand to <InlineMath math="6x" /> triples the antiderivative straight to <InlineMath math="3x^2 + C" />.
 
 <MathVisual
   title={<>Three times the function, three times the antiderivative</>}
@@ -98,13 +102,15 @@ A constant factor passes straight through the integral. Since <InlineMath math="
   }}
 />
 
-## Sum and Difference Rule
+The vertical segment at <InlineMath math="x = 1" /> shows the violet parabola reaching height <InlineMath math="3" />, exactly three times the height <InlineMath math="1" /> of the orange curve. Pulling a coefficient outside simply postpones that vertical scaling until the final step.
 
-A sum or difference can be integrated **term by term**.
+### Integrating Each Term
+
+A sum or difference of two functions can be integrated **term by term**:
 
 <BlockMath math="\begin{aligned} &amp;\int [f(x) \pm g(x)] \, dx = \int f(x) \, dx \\ &amp;\pm \int g(x) \, dx \end{aligned}" />
 
-For example, to solve <InlineMath math="\int (x^4 - x^3) \, dx" />, we first separate them:
+For the difference <InlineMath math="x^4 - x^3" />, separate the two terms first and apply the power rule to each one:
 
 <MathContainer>
 <BlockMath math="\int (x^4 - x^3) \, dx = \int x^4 \, dx - \int x^3 \, dx" />
@@ -112,9 +118,9 @@ For example, to solve <InlineMath math="\int (x^4 - x^3) \, dx" />, we first sep
 <BlockMath math="= \frac{1}{5}x^5 - \frac{1}{4}x^4 + C" />
 </MathContainer>
 
-Write one constant <InlineMath math="C" /> at the end. Formally, we could use separate constants <InlineMath math="C_1" /> and <InlineMath math="C_2" /> for the two antiderivatives, but their sum or difference is again an arbitrary constant. A single <InlineMath math="C" /> therefore covers every possible value of that constant.
+You only need one constant <InlineMath math="C" /> at the end. Even if each piece starts with its own constant <InlineMath math="C_1" /> and <InlineMath math="C_2" />, their sum or difference collapses into a single arbitrary constant.
 
-Integrate term by term on a simpler sum, <InlineMath math="\int (2x + 1)\,dx" />. The antiderivative of <InlineMath math="2x" /> is <InlineMath math="x^2" /> and the antiderivative of <InlineMath math="1" /> is <InlineMath math="x" />, so the result is <InlineMath math="x^2 + x + C" />. With <InlineMath math="C = 0" />, the teal curve <InlineMath math="x^2 + x" /> is the orange curve <InlineMath math="x^2" /> plus the violet line <InlineMath math="x" /> at every input, for example <InlineMath math="2.25 + 1.5 = 3.75" /> at <InlineMath math="x = 1.5" />.
+For <InlineMath math="2x + 1" />, the antiderivative of <InlineMath math="2x" /> is <InlineMath math="x^2" /> and the antiderivative of <InlineMath math="1" /> is <InlineMath math="x" />. Setting <InlineMath math="C = 0" />, the height of <InlineMath math="x^2 + x" /> adds both curves at every input, such as <InlineMath math="2.25 + 1.5 = 3.75" /> at <InlineMath math="x = 1.5" />.
 
 <MathVisual
   title={<>One antiderivative of <InlineMath math="2x + 1" /> as a sum</>}
@@ -144,80 +150,44 @@ Integrate term by term on a simpler sum, <InlineMath math="\int (2x + 1)\,dx" />
   }}
 />
 
-## Substitution Rule
+At every <InlineMath math="x" />, the teal curve sits at the exact vertical sum of the orange parabola and the violet line. That pointwise stacking is why you can integrate any polynomial one term at a time.
+
+## Variable Substitution Rule
 
 When an integrand contains a [composite expression](/en/subjects/mathematics/function-composition-inverse-function/function-composition) together with its derivative or a constant multiple of it, set the inner expression equal to a new variable, usually <InlineMath math="u=g(x)" />. Then <InlineMath math="du=g'(x)\,dx" /> replaces the matching derivative factor.
 
 <BlockMath math="\int f(g(x)) \cdot g'(x) \, dx = \int f(u) \, du" />
 
-This change of variable is called **u-substitution**. It turns the nested integrand into <InlineMath math="f(u)" /> when the matching derivative factor is present.
+This change of variable is called **u-substitution**. Whenever the matching derivative factor is present, the nested integrand simplifies cleanly into <InlineMath math="f(u)" /> ready for basic rules.
 
-## Exercises
+## Testing Antiderivative Rules
 
-The first two problems use **linearity of integration** and the power rule. In the third, the expression <InlineMath math="x^2+3" /> appears alongside its derivative <InlineMath math="2x" />, suggesting substitution.
+The first two problems combine **linearity of integration** with the power rule, while the third shows how spotting <InlineMath math="x^2 + 3" /> alongside its derivative <InlineMath math="2x" /> unlocks substitution.
 
-1.  Find the result of <InlineMath math="\int 6x^2 \, dx" />!
-2.  Find the result of <InlineMath math="\int (3x^2 + 2x - 5) \, dx" />!
-3.  Solve the integral <InlineMath math="\int 2x(x^2 + 3)^4 \, dx" /> using the substitution rule!
-
-### Worked Solutions
-
-**Problem 1**. To solve <InlineMath math="\int 6x^2 \, dx" />, we can use the **Constant Multiple Rule** and the **Power Rule**.
-
-**Step 1**: Pull the constant <InlineMath math="6" /> out of the integral.
-
-<BlockMath math="\int 6x^2 \, dx = 6 \int x^2 \, dx" />
-
-**Step 2**: Use the power rule on <InlineMath math="\int x^2 \, dx" />, where <InlineMath math="n=2" />.
+**Problem 1**. For the integrand <InlineMath math="6x^2" />, pull the constant <InlineMath math="6" /> outside first and then apply the power rule with <InlineMath math="n = 2" />.
 
 <MathContainer>
-<BlockMath math="\int 6x^2\,dx=6\left(\frac{x^{2+1}}{2+1}\right)+C" />
-<BlockMath math="= 6 \left( \frac{1}{3}x^3 \right) + C" />
+<BlockMath math="\int 6x^2 \, dx = 6 \int x^2 \, dx" />
+<BlockMath math="= 6 \left(\frac{x^{2+1}}{2+1}\right) + C = 6 \left(\frac{1}{3}x^3\right) + C" />
+<BlockMath math="= 2x^3 + C" />
 </MathContainer>
 
-**Step 3**: Multiply the constants to get the final result.
-
-<BlockMath math="\int 6x^2\,dx=2x^3+C" />
-
-**Problem 2**. For the integral <InlineMath math="\int (3x^2 + 2x - 5) \, dx" />, we use the **Sum and Difference Rule** to break it down into three separate integrals.
-
-**Step 1**: Separate each term into its own integral.
-
-<BlockMath math="\int(3x^2+2x-5)\,dx=\int3x^2\,dx+\int2x\,dx-\int5\,dx" />
-
-**Step 2**: Solve each integral one by one using the power and constant rules.
+**Problem 2**. For the polynomial <InlineMath math="3x^2 + 2x - 5" />, split all three terms and integrate each one with the power and constant rules.
 
 <MathContainer>
-<BlockMath math="\int(3x^2+2x-5)\,dx=3\left(\frac{x^3}{3}\right)+2\left(\frac{x^2}{2}\right)-5x+C" />
+<BlockMath math="\int(3x^2+2x-5)\,dx=\int3x^2\,dx+\int2x\,dx-\int5\,dx" />
+<BlockMath math="= 3\left(\frac{x^3}{3}\right)+2\left(\frac{x^2}{2}\right)-5x+C" />
 <BlockMath math="= x^3 + x^2 - 5x + C" />
 </MathContainer>
 
-So, the answer is <InlineMath math="x^3 + x^2 - 5x + C" />.
+**Problem 3**. In the integrand <InlineMath math="2x(x^2 + 3)^4" />, the factor <InlineMath math="2x" /> matches the derivative of the expression inside parentheses. Set <InlineMath math="u = x^2 + 3" /> so that <InlineMath math="du = 2x \, dx" />, integrate in <InlineMath math="u" />, and substitute <InlineMath math="x" /> back.
 
-**Problem 3**. The integral <InlineMath math="\int 2x(x^2 + 3)^4 \, dx" /> allows **substitution** because the factor <InlineMath math="2x" /> is the derivative of the expression in parentheses.
+<MathContainer>
+<BlockMath math="\frac{du}{dx} = 2x \implies du = 2x \, dx" />
+<BlockMath math="\int (x^2 + 3)^4 (2x \, dx) = \int u^4 \, du = \frac{1}{5}u^5 + C" />
+<BlockMath math="\int 2x(x^2 + 3)^4 \, dx = \frac{1}{5}(x^2 + 3)^5 + C" />
+</MathContainer>
 
-**Step 1**: Choose a part of the function to be <InlineMath math="u" />. A good choice is the part inside the parentheses.
-
-Let: <InlineMath math="u = x^2 + 3" />.
-
-**Step 2**: Find the derivative of <InlineMath math="u" /> with respect to <InlineMath math="x" />, which is <InlineMath math="du/dx" />.
-
-<BlockMath math="\frac{du}{dx} = 2x" />
-
-From this, we can write <InlineMath math="du = 2x \, dx" />.
-
-**Step 3**: Perform the substitution. Replace <InlineMath math="x^2+3" /> with <InlineMath math="u" /> and <InlineMath math="2x \, dx" /> with <InlineMath math="du" />.
-
-<BlockMath math="\int (x^2 + 3)^4 (2x \, dx) = \int u^4 \, du" />
-
-**Step 4**: Solve the simplified integral using the power rule.
-
-<BlockMath math="\int u^4 \, du = \frac{1}{5}u^5 + C" />
-
-**Step 5**: Substitute <InlineMath math="u" /> back to its original form.
-
-<BlockMath math="\int2x(x^2+3)^4\,dx=\frac15(x^2+3)^5+C" />
-
-Check the answer by **differentiating it**. The chain rule returns the original integrand:
+Check the result by **differentiating it back**. The chain rule returns the original integrand cleanly:
 
 <BlockMath math="\frac{d}{dx}\left[\frac15(x^2+3)^5+C\right]=\frac15\cdot5(x^2+3)^4\cdot2x=2x(x^2+3)^4" />

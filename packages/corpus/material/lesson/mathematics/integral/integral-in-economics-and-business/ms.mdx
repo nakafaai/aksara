@@ -7,13 +7,11 @@ export const metadata = {
    subject: "Pengamiran",
 };
 
-## Mengumpulkan Jualan dan Kos daripada Kadarnya
+## Unit Kamiran dalam Ekonomi
 
-Data ekonomi selalunya menerangkan suatu kadar, seperti bilangan unit yang dijual sebulan atau kos tambahan bagi setiap unit yang dihasilkan. <Highlight>Kamiran menjumlahkan perubahan ini sepanjang suatu tempoh</Highlight> masa atau suatu julat pengeluaran.
+Data ekonomi kerap menyatakan suatu kadar, seperti bilangan unit yang dijual sebulan atau kos tambahan bagi setiap unit pengeluaran. <Highlight>Kamiran menjumlahkan seluruh perubahan ini sepanjang tempoh masa</Highlight> atau julat pengeluaran tertentu, jadi mengamirkan kadar jualan bulanan selama tiga bulan memberi jumlah unit yang terjual.
 
-Sebagai contoh, apabila kita kamirkan kadar jualan sepanjang tiga bulan, kita mendapat jumlah unit yang dijual dalam tiga bulan itu.
-
-Paksi mengufuk mengikut pemboleh ubah pengamiran: masa bagi kadar jualan, atau kuantiti pengeluaran bagi kos marginal. **Unit kamiran** ialah hasil darab unit pada kedua-dua paksi.
+Paksi mengufuk mengikut pemboleh ubah pengamiran, seperti masa bagi kadar jualan atau kuantiti output bagi kos marginal. **Unit hasil kamiran** ialah hasil darab unit pada kedua-dua paksi.
 
 | Kuantiti yang dikamirkan | Pemboleh ubah pengamiran | Hasil kamiran |
 | --- | --- | --- |
@@ -21,32 +19,35 @@ Paksi mengufuk mengikut pemboleh ubah pengamiran: masa bagi kadar jualan, atau k
 | Ribu rupiah seunit | Unit yang dihasilkan | Ribu rupiah |
 | Ribu rupiah sebulan | Bulan | Ribu rupiah |
 
-## Analisis Jualan Menggunakan Kamiran
+## Jualan dan Pertumbuhan Hasil
 
-Katakan sebuah syarikat teknologi melancarkan telefon pintar baharu. Kadar jualan bulanannya dimodelkan oleh <InlineMath math="f(t) = 2000\sqrt{t + 1} + 800 \text{ unit}" /> sebulan, dengan <InlineMath math="t" /> ialah masa dalam bulan selepas pelancaran.
+Kamirkan kadar jualan atau kadar pertumbuhan hasil untuk mendapat **perubahan keseluruhan** dalam tempoh beberapa bulan. Untuk jualan, hasilnya bilangan barang, manakala untuk pertumbuhan hasil, hasilnya nilai wang.
 
-Untuk mencari **jumlah jualan** dalam <InlineMath math="3 \text{ bulan}" /> pertama, kamirkan fungsi kadar jualan:
+### Jumlah Jualan Bulanan
 
-<BlockMath math="S = \int_{0}^{3} (2000\sqrt{t + 1} + 800) \, dt" />
+Sebuah syarikat teknologi melancarkan telefon pintar baharu yang kadar jualan bulanannya dalam unit sebulan mengikut rumus berikut, dengan <InlineMath math="t" /> ialah masa dalam bulan selepas pelancaran.
 
-Selesaikannya dengan memisahkan kamiran itu dahulu:
+<BlockMath math="f(t) = 2000\sqrt{t + 1} + 800" />
+
+Untuk mencari **jumlah jualan** dalam <InlineMath math="3 \text{ bulan}" /> pertama, kamirkan kadar jualan dari <InlineMath math="t = 0" /> hingga <InlineMath math="t = 3" /> lalu pisahkan kedua-dua sebutannya:
 
 <MathContainer>
+<BlockMath math="S = \int_{0}^{3} (2000\sqrt{t + 1} + 800) \, dt" />
 <BlockMath math="S = \int_{0}^{3} 2000\sqrt{t + 1} \, dt + \int_{0}^{3} 800 \, dt" />
 <BlockMath math="S = 2000 \int_{0}^{3} (t + 1)^{1/2} \, dt + 800t \Big|_{0}^{3}" />
 </MathContainer>
 
-Bagi kamiran yang mengandungi punca kuasa dua, kita boleh gunakan kaedah penggantian. Katakan <InlineMath math="u = t + 1" />, maka <InlineMath math="du = dt" />. Jangan lupa tukar had kamiran juga!
+Bagi sebutan punca kuasa dua, gunakan penggantian <InlineMath math="u = t + 1" /> supaya <InlineMath math="du = dt" />, kemudian tukar hadnya daripada <InlineMath math="0" /> dan <InlineMath math="3" /> kepada <InlineMath math="1" /> dan <InlineMath math="4" />:
 
 <MathContainer>
 <BlockMath math="S = 2000 \int_{1}^{4} u^{1/2} \, du + 2400" />
 <BlockMath math="S = 2000 \left[\frac{2}{3}u^{3/2}\right]_{1}^{4} + 2400" />
-<BlockMath math="\begin{aligned} S &amp;= \frac{4000}{3}(8 - 1) + 2400 \\ &amp;= \frac{28000}{3} + \frac{7200}{3} \\ &amp;= \frac{35200}{3} \end{aligned}" />
+<BlockMath math="\begin{aligned} S &amp;= \frac{4000}{3}(8 - 1) + 2400 \\ &amp;= \frac{28000}{3} + \frac{7200}{3} \\ &amp;= \frac{35200}{3} \approx 11733.33 \end{aligned}" />
 </MathContainer>
 
-Model selanjar ini meramalkan <InlineMath math="S = \frac{35200}{3} \approx 11733.33" /> unit telefon pintar dalam <InlineMath math="3 \text{ bulan}" /> pertama. Jika ditafsirkan sebagai bilangan peranti yang lengkap, nilai itu ialah lebih kurang <InlineMath math="11733" /> buah telefon pintar.
+Model selanjar ini meramalkan lebih kurang <InlineMath math="11{,}733" /> buah telefon pintar terjual dalam <InlineMath math="3 \text{ bulan}" /> pertama.
 
-Kamiran menjumlahkan suatu kadar. Dengan kadar jualan <InlineMath math="2000\sqrt{t + 1} + 800" /> unit sebulan, palang menunjukkan jumlah yang dijual selepas <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="3" /> bulan, setiap satu dikira sebagai <InlineMath math="\int_0^t (2000\sqrt{u + 1} + 800)\,du" />. Palang terakhir ialah lebih kurang <InlineMath math="11733" /> unit, sama dengan jawapan di atas.
+Carta palang di bawah menjejak jumlah jualan terkumpul selepas <InlineMath math="1" />, <InlineMath math="2" /> dan <InlineMath math="3" /> bulan hasil pengamiran kadar bulanan bermula dari <InlineMath math="t = 0" />.
 
 <BarChart
   title={<>Jumlah jualan yang terkumpul daripada suatu kadar</>}
@@ -56,13 +57,13 @@ Kamiran menjumlahkan suatu kadar. Dengan kadar jualan <InlineMath math="2000\sqr
   chartConfig={{ value: { label: "Unit yang dijual", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Analisis Pertumbuhan Hasil
+Kenaikan tinggi palang bertambah besar setiap bulan kerana kadar jualan meningkat mengikut masa, hingga mencecah lebih kurang <InlineMath math="11{,}733" /> unit pada bulan ketiga, sepadan dengan kamiran di atas.
+
+### Pertumbuhan Hasil Jualan
 
 Model kedua memberikan kadar pertumbuhan hasil sebuah syarikat pemula teknologi sebagai <InlineMath math="R'(t) = 5000e^{0.1t}" /> ribu rupiah sebulan, dengan <InlineMath math="t" /> diukur dalam bulan.
 
-Untuk mengira **jumlah peningkatan hasil** dalam <InlineMath math="6 \text{ bulan}" /> pertama, kita kamirkan fungsi kadar pertumbuhan:
-
-Tulis peningkatan itu sebagai <InlineMath math="\Delta R=R(6)-R(0)" />. Hasil awal tidak diperlukan untuk mengira **perubahannya**.
+Tulis **jumlah peningkatan hasil** dalam <InlineMath math="6 \text{ bulan}" /> pertama sebagai <InlineMath math="\Delta R = R(6) - R(0)" />. Kamu tidak memerlukan nilai hasil awal untuk mengira perubahannya:
 
 <MathContainer>
 <BlockMath math="\Delta R = \int_{0}^{6} 5000e^{0.1t} \, dt" />
@@ -71,28 +72,27 @@ Tulis peningkatan itu sebagai <InlineMath math="\Delta R=R(6)-R(0)" />. Hasil aw
 <BlockMath math="\Delta R = 50000(e^{0.6} - 1)" />
 </MathContainer>
 
-Dengan <InlineMath math="e^{0.6} \approx 1.822" />, jumlah peningkatan hasil ialah lebih kurang <InlineMath math="50000 \times 0.822 = 41100" /> ribu rupiah atau <InlineMath math="41.1 \text{ juta}" /> rupiah.
+Dengan <InlineMath math="e^{0.6} \approx 1.822" />, jumlah peningkatan hasilnya ialah lebih kurang <InlineMath math="50000 \times 0.822 = 41100" /> ribu rupiah, atau <InlineMath math="41.1 \text{ juta}" /> rupiah.
 
-## Jumlah Kos Pengeluaran
+## Kos Berubah dari Marginal
 
-Dalam perniagaan, syarikat selalu perlu menganggarkan kos pengeluaran. Katakan kos marginal untuk menghasilkan suatu barang ialah <InlineMath math="MC(x) = 0.3x^2 - 12x + 200" /> ribu rupiah seunit, dengan <InlineMath math="x" /> ialah bilangan unit yang dihasilkan.
+Syarikat sering menganggarkan kos pengeluaran daripada **kos marginal** dalam ribu rupiah seunit, dengan <InlineMath math="x" /> ialah bilangan unit yang dihasilkan.
 
-Sekarang, jika syarikat itu mahu tahu **jumlah kos berubah** untuk menghasilkan <InlineMath math="20 \text{ unit}" /> pertama, syarikat itu hanya perlu mengamirkan fungsi kos marginal:
+<BlockMath math="MC(x) = 0.3x^2 - 12x + 200" />
 
-<BlockMath math="VC = \int_{0}^{20} (0.3x^2 - 12x + 200) \, dx" />
-
-Selepas kita kamirkan dan nilaikan, kita peroleh:
+Untuk mengetahui **jumlah kos berubah** bagi menghasilkan <InlineMath math="20 \text{ unit}" /> pertama, kamirkan fungsi kos marginal dari <InlineMath math="0" /> hingga <InlineMath math="20" />:
 
 <MathContainer>
+<BlockMath math="VC = \int_{0}^{20} (0.3x^2 - 12x + 200) \, dx" />
 <BlockMath math="VC = \left[0.1x^3 - 6x^2 + 200x\right]_{0}^{20}" />
 <BlockMath math="VC = 800 - 2400 + 4000 = 2400" />
 </MathContainer>
 
-Dengan andaian <InlineMath math="VC(0)=0" />, jumlah kos berubah untuk menghasilkan <InlineMath math="20 \text{ unit}" /> ialah <InlineMath math="2.4 \text{ juta}" /> rupiah. Sebarang kos tetap diasingkan dan tidak termasuk dalam kamiran ini.
+Dengan andaian <InlineMath math="VC(0)=0" />, jumlah kos berubah untuk <InlineMath math="20 \text{ unit}" /> ialah <InlineMath math="2.4 \text{ juta}" /> rupiah. Sebarang kos tetap diasingkan dan tidak termasuk dalam kamiran ini.
 
 > Dalam aplikasi ekonomi, kamiran menukar kuantiti marginal atau kadar perubahan kepada jumlah terkumpul. Sebagai contoh, mengamirkan kos marginal memberikan perubahan dalam jumlah kos.
 
-Perhatikan bagaimana kos berubah itu terkumpul. Nilai <InlineMath math="VC(x) = 0.1x^3 - 6x^2 + 200x" /> selepas <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" /> dan <InlineMath math="20" /> unit ialah <InlineMath math="862.5" />, <InlineMath math="1500" />, <InlineMath math="1987.5" /> dan <InlineMath math="2400" /> ribu rupiah. Setiap blok <InlineMath math="5" /> unit menambah kurang daripada blok sebelumnya, iaitu <InlineMath math="862.5" />, <InlineMath math="637.5" />, <InlineMath math="487.5" /> dan <InlineMath math="412.5" />, kerana kos marginal menurun ke arah nilai minimumnya pada <InlineMath math="x = 20" />.
+Carta palang berikut memantau pengumpulan <InlineMath math="VC(x)" /> selepas <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" /> dan <InlineMath math="20" /> unit, masing-masing <InlineMath math="862.5" />, <InlineMath math="1500" />, <InlineMath math="1987.5" /> dan <InlineMath math="2400" /> ribu rupiah.
 
 <BarChart
   title={<>Kos berubah yang terkumpul bagi <InlineMath math="20" /> unit pertama</>}
@@ -102,30 +102,25 @@ Perhatikan bagaimana kos berubah itu terkumpul. Nilai <InlineMath math="VC(x) = 
   chartConfig={{ value: { label: "Kos berubah (ribu rupiah)", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Analisis Lebihan Pengguna
+Setiap blok <InlineMath math="5" /> unit tambahan menambah kos lebih sedikit daripada blok sebelumnya, menyusut daripada <InlineMath math="862.5" /> kepada <InlineMath math="637.5" />, <InlineMath math="487.5" /> lalu <InlineMath math="412.5" /> ribu rupiah kerana kos marginal menurun ke arah minimumnya pada <InlineMath math="x = 20" />.
 
-Lebihan pengguna juga boleh dikira dengan kamiran. Perhatikan suatu pasaran dengan fungsi permintaan <InlineMath math="P = 100 - 0.5Q" /> dan harga keseimbangan <InlineMath math="60 \text{ rupiah seunit}" />. Kuantiti keseimbangan pada keluk permintaan ini diperoleh daripada:
+## Lebihan Pengguna di Pasaran
+
+Lebihan pengguna juga dikira dengan kamiran. Perhatikan pasaran dengan keluk permintaan <InlineMath math="P = 100 - 0.5Q" /> dan harga keseimbangan <InlineMath math="60 \text{ rupiah seunit}" />. Kuantiti keseimbangannya diperoleh daripada:
 
 <BlockMath math="\begin{aligned} &amp;60=100-0.5Q \\ &amp;\Longrightarrow \\ &amp;Q=80 \end{aligned}" />
 
-Lebihan pengguna menjumlahkan, merentasi <InlineMath math="80" /> unit yang didagangkan, beza antara kesanggupan pembeli untuk membayar, yang diberikan oleh keluk permintaan, dengan harga pasaran yang sebenarnya mereka bayar:
-
-<BlockMath math="\begin{aligned} CS &amp;= \int_{0}^{80} (100 - 0.5Q - 60) \, dQ \\ &amp;= \int_{0}^{80} (40 - 0.5Q) \, dQ \end{aligned}" />
-
-Selepas dinilai:
+Lebihan pengguna menjumlahkan jurang antara kesanggupan pembeli untuk membayar dengan harga pasaran merentas semua <InlineMath math="80" /> unit yang didagangkan:
 
 <MathContainer>
+<BlockMath math="\begin{aligned} CS &amp;= \int_{0}^{80} (100 - 0.5Q - 60) \, dQ \\ &amp;= \int_{0}^{80} (40 - 0.5Q) \, dQ \end{aligned}" />
 <BlockMath math="CS = \left[40Q - 0.25Q^2\right]_{0}^{80}" />
 <BlockMath math="CS = 3200 - 1600 = 1600" />
 </MathContainer>
 
-Lebihan pengguna sebanyak <InlineMath math="1600 \text{ rupiah}" /> mengukur jumlah manfaat kewangan yang diterima oleh pengguna melebihi harga keseimbangan.
+Lebihan pengguna sebanyak <InlineMath math="1600 \text{ rupiah}" /> mengukur jumlah manfaat kewangan pembeli melebihi harga keseimbangan. Oleh sebab beza harga itu membentuk sebuah **segi tiga** bertapak <InlineMath math="80" /> dan tinggi <InlineMath math="40" />, kamu boleh menyemak kamiran itu dengan luas segi tiga:
 
-Beza harga itu membentuk sebuah **segi tiga**: tingginya <InlineMath math="40" /> rupiah seunit pada <InlineMath math="Q=0" /> dan menurun kepada sifar pada <InlineMath math="Q=80" />. Semak kamiran itu menggunakan luas segi tiga:
-
-<BlockMath math="CS=\frac12(80)(100-60)=1600" />
-
-Lebihan pengguna ialah luas sebuah segi tiga. Pembeli sanggup membayar sehingga garis permintaan <InlineMath math="P = 100 - 0.5Q" />, tetapi semua orang membayar harga pasaran <InlineMath math="60" />. Jurang antara kedua-duanya bagi <InlineMath math="80" /> unit pertama ialah segi tiga dengan tapak <InlineMath math="80" /> dan tinggi <InlineMath math="40" />: <InlineMath math="\tfrac12 \cdot 80 \cdot 40 = 1600" />, sama dengan nilai kamiran.
+<BlockMath math="CS = \frac{1}{2}(80)(100 - 60) = 1600" />
 
 <MathVisual
   title={<>Lebihan pengguna sebagai segi tiga</>}
@@ -153,55 +148,38 @@ Lebihan pengguna ialah luas sebuah segi tiga. Pembeli sanggup membayar sehingga 
   }}
 />
 
-## Latihan
+Segi tiga berlorek terletak kemas antara garis permintaan dengan garis harga pasaran mendatar hingga titik keseimbangan <InlineMath math="(80, 60)" />. Luas <InlineMath math="1600" /> memaparkan seluruh penjimatan pembeli di bawah harga maksimum yang sanggup dibayar.
 
-Setiap soalan memberikan suatu kadar seperti kos marginal atau hasil marginal dan meminta jumlah terkumpulnya. Jadi, **kamirkan kadar itu** sepanjang selang yang dinyatakan, kemudian baca jawapannya dalam unit asal.
+## Uji Kadar Model Perniagaan
 
-1. Sebuah syarikat mempunyai kadar jualan <InlineMath math="f(t) = 1000 + 500t \text{ unit}" /> sebulan. Kira jumlah jualan dalam <InlineMath math="6 \text{ bulan}" /> pertama.
+Tiga situasi berikut memberikan suatu kadar ekonomi dan meminta jumlah terkumpulnya. Kamirkan setiap kadar sepanjang selang yang dinyatakan lalu baca jawapannya dalam **unit asal**.
 
-2. Jika kos marginal suatu produk ialah <InlineMath math="MC(x) = 2x + 50" /> ribu rupiah seunit, berapakah jumlah kos berubah untuk menghasilkan <InlineMath math="25 \text{ unit}" />?
-
-3. Fungsi kadar pertumbuhan pelaburan ialah <InlineMath math="I'(t) = 2000e^{0.05t}\text{ juta}" /> rupiah setahun. Kira jumlah pertumbuhan pelaburan dalam <InlineMath math="4 \text{ tahun}" />.
-
-### Jalan Kerja
-
-**Soalan 1**. Kamirkan **fungsi kadar jualan** dari bulan sifar hingga bulan keenam. Apabila kadar dalam unit sebulan didarab dengan selang masa dalam bulan, kita mendapat bilangan unit yang dijual.
-
-<BlockMath math="S = \int_{0}^{6} (1000 + 500t) \, dt" />
-
-Kita peroleh:
+**Soalan 1**. Sebuah syarikat mempunyai kadar jualan <InlineMath math="f(t) = 1000 + 500t" /> unit sebulan. Kamirkan dari bulan <InlineMath math="0" /> hingga bulan <InlineMath math="6" /> untuk mencari jumlah jualan dalam <InlineMath math="6 \text{ bulan}" /> pertama:
 
 <MathContainer>
+<BlockMath math="S = \int_{0}^{6} (1000 + 500t) \, dt" />
 <BlockMath math="S = \left[1000t + 250t^2\right]_{0}^{6}" />
 <BlockMath math="S = 6000 + 9000 = 15000" />
 </MathContainer>
 
-Jumlah jualan dalam <InlineMath math="6 \text{ bulan}" /> ialah <InlineMath math="15{,}000 \text{ unit}" />.
+Jumlah jualan dalam <InlineMath math="6 \text{ bulan}" /> mencapai <InlineMath math="15{,}000 \text{ unit}" />.
 
-**Soalan 2**. Kamirkan **fungsi kos marginal** dari sifar hingga <InlineMath math="25" /> unit output. Oleh sebab kos marginal diukur dalam ribu rupiah seunit, kamiran itu diukur dalam ribu rupiah.
-
-<BlockMath math="VC = \int_{0}^{25} (2x + 50) \, dx" />
-
-Selepas dinilai:
+**Soalan 2**. Kos marginal suatu produk ialah <InlineMath math="MC(x) = 2x + 50" /> ribu rupiah seunit. Kamirkan dari <InlineMath math="0" /> hingga <InlineMath math="25 \text{ unit}" /> untuk mendapatkan jumlah kos berubahnya:
 
 <MathContainer>
+<BlockMath math="VC = \int_{0}^{25} (2x + 50) \, dx" />
 <BlockMath math="VC = \left[x^2 + 50x\right]_{0}^{25}" />
 <BlockMath math="VC = 625 + 1250 = 1875" />
 </MathContainer>
 
-Jumlah kos berubah ialah <InlineMath math="1{,}875" /> ribu rupiah atau <InlineMath math="1.875 \text{ juta}" /> rupiah.
+Dengan <InlineMath math="VC(0)=0" />, jumlah kos berubah ialah <InlineMath math="1{,}875" /> ribu rupiah, atau <InlineMath math="1.875 \text{ juta}" /> rupiah. Tambahkan sebarang kos tetap secara berasingan.
 
-Dengan <InlineMath math="VC(0)=0" />, jawapan ini ialah kos berubah. Tambahkan sebarang kos tetap secara berasingan.
-
-**Soalan 3**. Kumpulkan kadar pelaburan sepanjang empat tahun. Antiterbitan fungsi eksponen ini memerlukan pembahagian dengan pekali masa, iaitu <InlineMath math="0.05" />.
-
-<BlockMath math="\Delta I = \int_{0}^{4} 2000e^{0.05t} \, dt" />
-
-Kita peroleh:
+**Soalan 3**. Kadar pertumbuhan pelaburan mengikut <InlineMath math="I'(t) = 2000e^{0.05t}" /> juta rupiah setahun. Kumpulkan kadar ini sepanjang <InlineMath math="4 \text{ tahun}" /> dengan membahagikan antiterbitan eksponennya dengan pekali <InlineMath math="0.05" />:
 
 <MathContainer>
+<BlockMath math="\Delta I = \int_{0}^{4} 2000e^{0.05t} \, dt" />
 <BlockMath math="\Delta I = 2000 \left[\frac{e^{0.05t}}{0.05}\right]_{0}^{4}" />
 <BlockMath math="\begin{aligned} \Delta I &amp;= 40000(e^{0.2} - 1) \\ &amp;\approx 40000(0.2214) \\ &amp;\approx 8856 \end{aligned}" />
 </MathContainer>
 
-Jumlah **pertumbuhan pelaburan** dalam <InlineMath math="4 \text{ tahun}" /> ialah lebih kurang <InlineMath math="8.86 \text{ bilion rupiah}" />.
+Jumlah **pertumbuhan pelaburan** sepanjang <InlineMath math="4 \text{ tahun}" /> ialah lebih kurang <InlineMath math="8.86 \text{ bilion rupiah}" />.
