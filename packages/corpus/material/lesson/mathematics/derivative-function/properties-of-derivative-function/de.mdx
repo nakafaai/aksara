@@ -1,23 +1,25 @@
 export const metadata = {
   title: "Ableitungsregeln",
-  description: "Konstanten-, Potenz-, Summen-, Produkt-, Quotienten- und Kettenregel verstehen und in vollständigen Ableitungen verbinden.",
+  description: "Konstantenregel, Potenzregel, Summenregel, Produktregel, Quotientenregel und Kettenregel in vollständigen Ableitungen verbinden.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-11-08",
   subject: "Ableitungsfunktionen",
 };
 
-## Von der Grenzwertdefinition zu praktischen Regeln
+## Vom Grenzwert zu Regeln
 
 Die Grenzwertdefinition erklärt <Highlight>die Bedeutung einer Ableitung</Highlight>. Wird die vollständige Grenzwertrechnung auf mehrere Funktionen angewendet, wiederholen sich bestimmte algebraische Schritte. Ableitungsregeln fassen die Ergebnisse dieser Rechnungen zusammen, ohne die Grundidee der momentanen Änderungsrate zu verändern.
 
 Bestimme bei jeder Funktion zuerst ihren Aufbau. Wähle dann die passende Ableitungsregel und notiere jeden algebraischen Schritt nachvollziehbar.
 
-## Regeln für Konstanten Potenzen und Linearität
+> Leite ein Produkt oder einen Quotienten niemals ab, indem du die einzelnen Ableitungen einfach multiplizierst oder dividierst. Erkenne zuerst die äußere Rechenoperation, damit dich die richtige Regel leitet.
+
+## Grundregeln für Summen
 
 Aus der Definition der Ableitung entstehen wenige Regeln, die sich schneller anwenden lassen. Alle drei Regeln setzen voraus, dass die **Ableitung an der betrachteten Stelle existiert**.
 
-### Konstanten und Potenzfunktionen
+### Konstanten und Potenz
 
 1. **Konstantenregel**: Der Graph einer konstanten Funktion ist waagerecht. Seine Steigung ist daher an jeder Stelle null.
 
@@ -76,17 +78,19 @@ Steigungen addieren sich wie die Funktionen. Bei <InlineMath math="x = 1" /> hat
   }}
 />
 
-## Produktregel Quotientenregel und Kettenregel
+Achte darauf, wie die türkise Tangente an <InlineMath math="x^2 + x" /> um genau <InlineMath math="1" /> Steigungseinheit steiler liegt als die Tangente an <InlineMath math="x^2" />. Beim Addieren zweier Funktionen addieren sich ihre Steigungen an jeder Stelle direkt.
 
-Manche Terme lassen sich nicht gliedweise ableiten. Diese Regeln sind nötig, weil die Ableitung einer Verknüpfung nicht die Verknüpfung der Ableitungen ist. Beim Produkt leitest du **jeweils einen Faktor** ab, während der andere stehen bleibt, und addierst beide Ergebnisse. Beim Quotienten tritt ein Nenner auf, und bei einer Verkettung multipliziert die innere Ableitung die äußere.
+## Produkte und Quotienten
 
-### Produktregel
+Manche Terme lassen sich nicht gliedweise ableiten. Diese Regeln sind nötig, weil die Ableitung einer Verknüpfung nicht die Verknüpfung der Ableitungen ist. Beim Produkt leitest du **jeweils einen Faktor** ab, während der andere stehen bleibt, und addierst beide Ergebnisse, während beim Quotienten zusätzlich das Quadrat des Nenners erscheint.
+
+### Produkte ableiten
 
 Bei einem Produkt genügt es nicht, beide Faktoren abzuleiten und die Ergebnisse zu multiplizieren. Leite jeweils einen Faktor ab, während der andere unverändert bleibt, und addiere anschließend beide Terme.
 
 <BlockMath math="\begin{aligned} f(x) &amp;=u(x)v(x) \\ f'(x)&amp;=u'(x)v(x)+u(x)v'(x) \end{aligned}" />
 
-Setze <InlineMath math="u(x)=x^2" /> und <InlineMath math="v(x)=x+1" />. Wir brauchen **zwei Produktterme**, weil sich beide Faktoren mit <InlineMath math="x" /> ändern:
+Setze <InlineMath math="u(x) = x^2" /> und <InlineMath math="v(x) = x + 1" />. Weil sich beide Faktoren mit <InlineMath math="x" /> ändern, entstehen **zwei Produktterme**.
 
 <BlockMath math="\begin{aligned}f'(x)&=(2x)(x+1)+x^2(1)\\&=2x^2+2x+x^2\\&=3x^2+2x\end{aligned}" />
 
@@ -122,19 +126,25 @@ Hier kommt die Produktregel her. Ein Rechteck mit den Seiten <InlineMath math="u
   }}
 />
 
-### Quotientenregel
+Die beiden farbigen Streifen entsprechen genau den zwei Summanden der Produktregel. Je kleiner der Schritt wird, desto schneller schrumpft die kleine Ecke im Vergleich zu beiden Streifen, sodass nur <InlineMath math="u'v + uv'" /> übrig bleibt.
+
+### Quotienten ableiten
 
 Bei einem Quotienten ist <Highlight>die Reihenfolge der Terme im Zähler</Highlight> wichtig. Der Nenner <InlineMath math="v(x)" /> muss außerdem überall dort ungleich null sein, wo die ursprüngliche Funktion definiert ist.
 
 <BlockMath math="\begin{aligned}f(x) &= \frac{u(x)}{v(x)} \\ f'(x)&= \frac{u'(x)v(x)-u(x)v'(x)}{[v(x)]^2}\end{aligned}" />
 
-Wähle für <InlineMath math="f(x)=\frac{x+1}{x-1}" /> die Funktionen <InlineMath math="u=x+1" /> und <InlineMath math="v=x-1" />. Beide Ableitungen sind <InlineMath math="1" />. Behalte die **Reihenfolge der Subtraktion** im Zähler bei:
+Wende diese Regel auf eine gebrochenrationale Funktion mit linearem Zähler und Nenner an.
+
+<BlockMath math="f(x) = \frac{x + 1}{x - 1}" />
+
+Wähle <InlineMath math="u = x + 1" /> und <InlineMath math="v = x - 1" />, die beide die Ableitung <InlineMath math="1" /> haben. Behalte beim Einsetzen die **Reihenfolge der Subtraktion** im Zähler bei.
 
 <BlockMath math="\begin{aligned}f'(x)&=\frac{1(x-1)-(x+1)1}{(x-1)^2}\\&=\frac{x-1-x-1}{(x-1)^2}\\&=\frac{-2}{(x-1)^2}\end{aligned}" />
 
-Die Einschränkung <InlineMath math="x\ne1" /> gilt sowohl für die Funktion als auch für ihre Ableitung. Wenn du die beiden Zählerterme vertauschst, erhältst du das falsche Vorzeichen.
+Die Einschränkung <InlineMath math="x \ne 1" /> gilt sowohl für die Funktion als auch für ihre Ableitung. Ein Vertauschen der beiden Zählerterme würde jedes Vorzeichen umdrehen.
 
-Prüf das Vorzeichen von <InlineMath math="f'(x) = \frac{-2}{(x-1)^2}" /> auf beiden Seiten der ausgeschlossenen Stelle <InlineMath math="1" />. Jeder Balken ist negativ, also fällt <InlineMath math="f" /> auf beiden Seiten. Die Balken sind symmetrisch, weil <InlineMath math="(x-1)^2" /> bei <InlineMath math="0" /> und <InlineMath math="2" />, bei <InlineMath math="-1" /> und <InlineMath math="3" /> sowie bei <InlineMath math="-2" /> und <InlineMath math="4" /> denselben Wert hat.
+Prüfe das Vorzeichen von <InlineMath math="f'(x)" /> auf beiden Seiten der ausgeschlossenen Stelle <InlineMath math="x = 1" />. Jeder Balken liegt im negativen Bereich, sodass <InlineMath math="f" /> auf beiden Ästen fällt, und die Balken sind symmetrisch, weil <InlineMath math="(x - 1)^2" /> im gleichen Abstand zu <InlineMath math="1" /> denselben Wert annimmt.
 
 <BarChart
   title={<>Steigungen von <InlineMath math="f(x) = \frac{x+1}{x-1}" /> um <InlineMath math="x = 1" /></>}
@@ -144,7 +154,9 @@ Prüf das Vorzeichen von <InlineMath math="f'(x) = \frac{-2}{(x-1)^2}" /> auf be
   chartConfig={{ value: { label: "Steigung", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-### Kettenregel
+Da der quadrierte Nenner stets positiv ist und der Zähler bei <InlineMath math="-2" /> bleibt, fällt die Kurve dicht neben <InlineMath math="x = 1" /> am steilsten ab und flacht nach beiden Seiten wieder ab.
+
+## Verkettungen ableiten
 
 Eine [verkettete Funktion](/de/faecher/mathematik/funktionskomposition-und-umkehrfunktion/funktionskomposition) setzt eine Funktion in eine andere ein. Leite zunächst die äußere Funktion am **unveränderten inneren Ausdruck** ab und multipliziere danach mit der Ableitung der inneren Funktion.
 
@@ -153,33 +165,21 @@ Eine [verkettete Funktion](/de/faecher/mathematik/funktionskomposition-und-umkeh
   <BlockMath math="\begin{aligned} f(x) &amp;=[u(x)]^n \\ f'(x)&amp;=n[u(x)]^{n-1}u'(x) \end{aligned}" />
 </MathContainer>
 
-## Die Kettenregel auf eine verkettete Funktion anwenden
-
-Bestimme die Ableitung von <InlineMath math="f(x)=(x^2+1)^3" />.
-
-Die äußere Funktion erhebt ihren Eingang zur dritten Potenz. Die innere Funktion lautet <InlineMath math="u(x)=x^2+1" />. Wir wenden außen die Potenzregel an und multiplizieren anschließend mit der **Ableitung der inneren Funktion**.
+Wende dieses Muster auf <InlineMath math="f(x) = (x^2 + 1)^3" /> an. Die äußere Funktion erhebt ihren Eingang in die dritte Potenz, während die innere Funktion <InlineMath math="u(x) = x^2 + 1" /> lautet. Leite außen mit der Potenzregel ab und multipliziere anschließend mit der **Ableitung der inneren Funktion**.
 
 <MathContainer>
-  <BlockMath math="u'(x)=2x" />
-  <BlockMath math="f'(x)=3[u(x)]^2u'(x)" />
-  <BlockMath math="f'(x)=6x(x^2+1)^2" />
+  <BlockMath math="u'(x) = 2x" />
+  <BlockMath math="f'(x) = 3[u(x)]^2u'(x)" />
+  <BlockMath math="f'(x) = 6x(x^2 + 1)^2" />
 </MathContainer>
 
-Der Faktor <InlineMath math="2x" /> ist unverzichtbar. Ohne ihn hätten wir nur die äußere Funktion abgeleitet und die Kettenregel nicht vollständig angewendet.
+Der Faktor <InlineMath math="2x" /> ist unverzichtbar. Ohne ihn leitest du nur die äußere Potenz ab und verlierst die Änderungsrate des inneren Ausdrucks.
 
-## Übung
-
-Jede Aufgabe braucht eine oder mehrere **kombinierte Ableitungsregeln**. Entscheide dich vor dem Ableiten für die Regel. Schreibe die gewählte Regel neben die erste Zeile, damit eine falsche Regel erkennbar wird, bevor die Rechnung lang wird.
-
-1. Bestimme die Ableitung von <InlineMath math="h(x)=(2x-1)^4" />.
-
-### Ausführliche Lösung
-
-Die **äußere Funktion** ist eine vierte Potenz. Die innere Funktion ist <InlineMath math="u(x)=2x-1" /> mit der Ableitung <InlineMath math="u'(x)=2" />.
+Prüfe dein Verständnis an <InlineMath math="h(x) = (2x - 1)^4" />, indem du die Regel vor dem Rechnen festlegst. Die **äußere Funktion** ist eine vierte Potenz, und die innere Funktion lautet <InlineMath math="u(x) = 2x - 1" /> mit der Ableitung <InlineMath math="u'(x) = 2" />.
 
 <MathContainer>
-  <BlockMath math="h'(x)=4[u(x)]^3u'(x)" />
-  <BlockMath math="h'(x)=8(2x-1)^3" />
+  <BlockMath math="h'(x) = 4[u(x)]^3u'(x)" />
+  <BlockMath math="h'(x) = 8(2x - 1)^3" />
 </MathContainer>
 
-Das Ergebnis enthält beide Teile der Verkettung: die Ableitung der vierten Potenz und die Ableitung der linearen inneren Funktion.
+Beide Faktoren stehen im Endergebnis: die <InlineMath math="4" /> aus der vierten Potenz und die <InlineMath math="2" /> aus dem linearen Ausdruck im Inneren.

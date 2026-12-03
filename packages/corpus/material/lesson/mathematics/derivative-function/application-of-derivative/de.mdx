@@ -7,28 +7,40 @@ export const metadata = {
   subject: "Ableitungsfunktionen",
 };
 
-## Bewegung mithilfe von Ableitungen
+## Bewegung als Änderungsrate
 
 Eine Ableitung beschreibt die <Highlight>Änderungsrate einer Größe</Highlight> bezüglich ihrer Bezugsvariablen. Aus dem Ort als Funktion der Zeit ergeben sich durch aufeinanderfolgendes Ableiten die Momentangeschwindigkeit und die Beschleunigung. Die Geschwindigkeit misst die Ortsänderung pro Zeiteinheit. Die Beschleunigung misst die Geschwindigkeitsänderung pro Zeiteinheit.
 
-## Momentangeschwindigkeit aus der Ortsfunktion
+## Momentangeschwindigkeit
 
 Während ein Auto fährt, ändert sich sein Ort mit der Zeit. Die **Geschwindigkeit** ist die Änderungsrate dieses Ortes. Beschreibt <InlineMath math="s(t)" /> den Ort, dann ist die Momentangeschwindigkeit <InlineMath math="v(t)" /> zur Zeit <InlineMath math="t" /> die erste Ableitung der Ortsfunktion.
 
 <BlockMath math="v(t) = s'(t) = \frac{ds}{dt}" />
 
-Zu jeder Zeit, an der <InlineMath math="s" /> differenzierbar ist, liefert diese Ableitung die Momentangeschwindigkeit. Der Durchschnitt über ein Zeitintervall beschreibt dagegen die mittlere Geschwindigkeit.
+Zu jeder Zeit, an der <InlineMath math="s" /> differenzierbar ist, liefert diese Ableitung die Momentangeschwindigkeit, während der Durchschnitt über ein Zeitintervall nur die mittlere Geschwindigkeit beschreibt.
 
-Die Bewegung eines Teilchens sei durch <InlineMath math="s(t) = t^3 - 6t^2 + 9t" /> beschrieben. Dabei wird <InlineMath math="s" /> in Metern und <InlineMath math="t" /> in Sekunden gemessen. Für die Geschwindigkeitsfunktion leiten wir <InlineMath math="s(t)" /> nach <InlineMath math="t" /> ab.
+### Ortsfunktion ableiten
+
+Betrachte ein Teilchen, dessen Ort <InlineMath math="s(t)" /> in Metern nach <InlineMath math="t" /> Sekunden einer **kubischen Ortsfunktion** folgt.
+
+<BlockMath math="s(t) = t^3 - 6t^2 + 9t" />
+
+Für die Geschwindigkeitsfunktion leitest du <InlineMath math="s(t)" /> nach <InlineMath math="t" /> ab.
 
 <MathContainer>
   <BlockMath math="v(t) = \frac{d}{dt}(t^3 - 6t^2 + 9t)" />
   <BlockMath math="v(t) = 3t^2 - 12t + 9" />
 </MathContainer>
 
-Für <InlineMath math="t = 1 \text{ Sekunde}" /> gilt <InlineMath math="v(1) = 3(1)^2 - 12(1) + 9 = 0 \text{ m/s}" />. Die Geschwindigkeit null bedeutet, dass das Teilchen momentan ruht. Sie beweist für sich allein jedoch noch keinen Richtungswechsel. Wir faktorisieren die Geschwindigkeitsfunktion und prüfen ihr Vorzeichen auf beiden Seiten von <InlineMath math="t=1" />:
+### Richtungswechsel
 
-<BlockMath math="v(t)=3(t-1)(t-3)" />
+Setze <InlineMath math="t = 1" /> Sekunde in die Geschwindigkeit ein, um zu prüfen, ob das Teilchen anhält.
+
+<BlockMath math="v(1) = 3(1)^2 - 12(1) + 9 = 0 \text{ m/s}" />
+
+Die Geschwindigkeit null bedeutet, dass das Teilchen momentan ruht, beweist für sich allein jedoch noch keinen Richtungswechsel. Faktorisiere die Geschwindigkeitsfunktion und prüfe ihr Vorzeichen auf beiden Seiten von <InlineMath math="t = 1" />.
+
+<BlockMath math="v(t) = 3(t - 1)(t - 3)" />
 
 Für <InlineMath math="0<t<1" /> sind beide Faktoren negativ, also gilt <InlineMath math="v(t)>0" />. Für <InlineMath math="1<t<3" /> haben die Faktoren verschiedene Vorzeichen, also gilt <InlineMath math="v(t)<0" />. Damit wechselt die Geschwindigkeit bei <InlineMath math="t=1" /> ihr Vorzeichen. Das Teilchen kehrt dort nachweislich seine Bewegungsrichtung um.
 
@@ -60,7 +72,7 @@ Der Geschwindigkeitsgraph zeigt einen **Richtungswechsel**, wenn er die Zeitachs
   }}
 />
 
-Die Position <InlineMath math="s(t) = t^3 - 6t^2 + 9t" /> steigt bei <InlineMath math="t = 1" /> auf <InlineMath math="4\text{ m}" />, fällt bei <InlineMath math="t = 3" /> auf <InlineMath math="0" /> zurück und steigt dann wieder. Die Umkehrpunkte liegen genau dort, wo die Geschwindigkeit das Vorzeichen wechselt.
+Die Position <InlineMath math="s(t)" /> steigt bei <InlineMath math="t = 1" /> auf <InlineMath math="4\text{ m}" />, fällt bei <InlineMath math="t = 3" /> auf <InlineMath math="0" /> zurück und steigt dann wieder. Die Umkehrpunkte liegen genau dort, wo die Geschwindigkeit das Vorzeichen wechselt.
 
 <MathVisual
   title={<>Position gegen die Zeit</>}
@@ -85,34 +97,37 @@ Die Position <InlineMath math="s(t) = t^3 - 6t^2 + 9t" /> steigt bei <InlineMath
   }}
 />
 
-## Beschleunigung aus der Geschwindigkeit
+Im direkten Vergleich beider Graphen erkennst du den Zusammenhang sofort. Solange <InlineMath math="v(t)" /> über der Zeitachse liegt, steigt <InlineMath math="s(t)" />, und sobald <InlineMath math="v(t)" /> zwischen <InlineMath math="t = 1" /> und <InlineMath math="t = 3" /> negativ wird, sinkt der Ort von <InlineMath math="(1, 4)" /> auf <InlineMath math="(3, 0)" />.
+
+## Beschleunigung im Verlauf
 
 Auch die Geschwindigkeit kann sich ändern, etwa beim Beschleunigen oder Bremsen eines Autos. Diese Änderung heißt **Beschleunigung**. Die Funktion <InlineMath math="a(t)" /> <Highlight>ist die erste Ableitung der Geschwindigkeit</Highlight> und damit zugleich die zweite Ableitung des Ortes.
 
 <BlockMath math="a(t) = v'(t) = s''(t) = \frac{dv}{dt} = \frac{d^2s}{dt^2}" />
 
-Im vorherigen Beispiel lautet die Geschwindigkeitsfunktion <InlineMath math="v(t) = 3t^2 - 12t + 9" />. Durch **erneutes Ableiten** von <InlineMath math="v(t)" /> erhalten wir die Beschleunigungsfunktion.
+Im vorherigen Beispiel kennen wir bereits die Geschwindigkeitsfunktion <InlineMath math="v(t)" />. Durch **erneutes Ableiten** von <InlineMath math="v(t)" /> erhältst du die Beschleunigungsfunktion.
 
 <MathContainer>
   <BlockMath math="a(t) = \frac{d}{dt}(3t^2 - 12t + 9)" />
   <BlockMath math="a(t) = 6t - 12" />
 </MathContainer>
 
-Für <InlineMath math="t = 3 \text{ Sekunden}" /> beträgt die Beschleunigung beispielsweise <InlineMath math="a(3) = 6(3) - 12 = 6 \text{ m/s}^2" />.
+Damit kannst du die Beschleunigung zu jedem Zeitpunkt berechnen. Nach <InlineMath math="t = 3" /> Sekunden ergibt sich der folgende Wert.
 
-## Maximale Höhe bei einer senkrechten Bewegung
+<BlockMath math="a(3) = 6(3) - 12 = 6 \text{ m/s}^2" />
 
-Ein Ball wird direkt nach oben geworfen. Seine Höhe, <InlineMath math="h(t)" /> in Metern, nach <InlineMath math="t \text{ Sekunden}" /> wird durch die Gleichung <InlineMath math="h(t) = 50t - 5t^2" /> angegeben.
+## Höhe beim senkrechten Wurf
 
-Zuerst bestimmen wir die Geschwindigkeits- und die Beschleunigungsfunktion.
+Ein Ball wird direkt nach oben geworfen. Seine Höhe <InlineMath math="h(t)" /> in Metern nach <InlineMath math="t" /> Sekunden folgt einer quadratischen Gleichung.
 
-Geschwindigkeitsfunktion:
+<BlockMath math="h(t) = 50t - 5t^2" />
 
-<BlockMath math="v(t) = h'(t) = 50 - 10t" />
+Leite <InlineMath math="h(t)" /> einmal ab für die Geschwindigkeitsfunktion und ein zweites Mal für die Beschleunigung.
 
-Beschleunigungsfunktion:
-
-<BlockMath math="a(t) = v'(t) = -10" />
+<MathContainer>
+  <BlockMath math="v(t) = h'(t) = 50 - 10t" />
+  <BlockMath math="a(t) = v'(t) = -10" />
+</MathContainer>
 
 > In diesem vereinfachten Modell ist die Richtung nach oben positiv und der Luftwiderstand wird vernachlässigt. Die Erdbeschleunigung nahe der Erdoberfläche wird von <InlineMath math="-9{,}8 \text{ m/s}^2" /> auf <InlineMath math="-10 \text{ m/s}^2" /> gerundet. Das negative Vorzeichen zeigt, dass die Beschleunigung nach unten gerichtet ist.
 
@@ -144,3 +159,5 @@ Die Höhen zu vollen Sekunden sind symmetrisch zu <InlineMath math="t = 5" />: <
   data={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((x) => ({ name: String(x), value: 50 * x - 5 * x ** 2 }))}
   chartConfig={{ value: { label: "Höhe (m)", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Die Balken spiegeln sich symmetrisch um <InlineMath math="t = 5" />, weil die konstante Fallbeschleunigung den Aufstieg genauso stark bremst, wie sie den Fall beschleunigt. Beim höchsten Balken von <InlineMath math="125 \text{ m}" /> hält der Ball kurz an, bevor er gleichmäßig zum Boden zurückkehrt.
