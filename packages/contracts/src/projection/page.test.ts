@@ -131,6 +131,80 @@ describe("public page projection", () => {
       "dateModified"
     );
   });
+
+  it("validates and canonically serializes marketing page metadata with at least 5 FAQs", () => {
+    const faqs = [
+      { answer: "Yes, all core lessons are free.", question: "Is it free?" },
+      { answer: "Four languages are supported.", question: "Which languages?" },
+      { answer: "Runs in any modern browser.", question: "Do I need an app?" },
+      {
+        answer: "You get 10 free daily credits.",
+        question: "How does Nina work?",
+      },
+      {
+        answer: "You can delete data anytime.",
+        question: "Is my data private?",
+      },
+    ];
+    const marketingMetadata = Schema.decodeSync(PageMetadataSchema)({
+      audience: "consumer",
+      datePublished: "2026-12-03",
+      description: "Explore interactive 3D STEM labs across four languages.",
+      faqTitle: "Questions about 3D STEM labs",
+      faqs,
+      presentation: "marketing",
+      title: "Interactive 3D STEM Labs",
+    });
+    const projection = makePublicPageProjection({
+      metadata: marketingMetadata,
+      route: Schema.decodeSync(PublicPageRouteSchema)({
+        appLocale: "en",
+        artifactLocale: "en",
+        contentKey: "pages/features-3d-labs",
+        pageKey: "features-3d-labs",
+        publicPath: "features/3d-labs",
+      }),
+      sourcePath: CorpusSourcePathSchema.make(
+        "packages/corpus/pages/features-3d-labs/en.mdx"
+      ),
+    });
+
+    const canonical = canonicalizePublicPageProjection(projection);
+    expect(
+      Schema.decodeSync(Schema.fromJsonString(PublicPageProjectionSchema))(
+        canonical
+      )
+    ).toEqual(projection);
+    expect(canonical).toContain('"audience":"consumer"');
+    expect(canonical).toContain('"presentation":"marketing"');
+    expect(
+      Arr.every(
+        [
+          { ...marketingMetadata, faqs: Arr.take(faqs, 4) },
+          {
+            datePublished: "2026-12-03",
+            description: "Missing marketing fields.",
+            presentation: "marketing",
+            title: "Incomplete Marketing Page",
+          },
+          {
+            audience: "consumer",
+            datePublished: "2026-12-03",
+            description: "Legal page carrying audience.",
+            presentation: "legal",
+            title: "Invalid Legal Page",
+          },
+          {
+            audience: "school",
+            datePublished: "2026-12-03",
+            description: "Implicit legal page carrying audience.",
+            title: "Invalid Implicit Legal Page",
+          },
+        ],
+        (candidate) => !accepts(PageMetadataSchema, candidate)
+      )
+    ).toBe(true);
+  });
 });
 
 describe("pinned public page canonical bytes", () => {
