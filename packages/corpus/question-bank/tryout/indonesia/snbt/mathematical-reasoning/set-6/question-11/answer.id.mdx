@@ -1,6 +1,20 @@
-Kamu perlu memeriksa setiap keberangkatan bus A, bukan hanya satu contoh, lalu menghitung yang waktu tunggunya memenuhi syarat transfer gratis. Ada tiga aturan yang menentukan: **jalan kaki paling sedikit <InlineMath math="4\text{ menit}" />**, **transfer gratis jika waktu tunggu paling lama <InlineMath math="15\text{ menit}" />**, dan bus B terakhir pukul 23.52.
+# Diketahui
 
-# Banyak keberangkatan bus A
+- Bus A berangkat dari pukul 21.00 sampai 23.42 setiap <InlineMath math="18\text{ menit}" /> (waktu tempuh <InlineMath math="25\text{ menit}" /> ke Halte Pasar).
+- Bus B berangkat dari pukul 21.22 sampai 23.52 setiap <InlineMath math="30\text{ menit}" /> dari Halte Pasar ke Halte Kampus.
+- Pindah ke bus B butuh **jalan kaki minimal <InlineMath math="4\text{ menit}" />**, dan **transfer gratis berlaku jika waktu tunggu paling lama <InlineMath math="15\text{ menit}" />**.
+
+# Ditanyakan
+
+Banyak keberangkatan bus A malam itu yang penumpangnya memperoleh transfer gratis saat langsung pindah ke bus B paling awal.
+
+# Penyelesaian
+
+> Hitung seluruh jadwal bus A dari awal hingga akhir malam, tentukan bus B pertama yang memenuhi jeda jalan kaki empat menit, lalu hitung yang menunggu paling lama lima belas menit.
+
+Kita wajib mengecek seluruh keberangkatan bus A malam itu tanpa mengandalkan satu contoh saja. Kunci penilaiannya ada pada **syarat jalan kaki minimal <InlineMath math="4\text{ menit}" />, batas tunggu maksimal <InlineMath math="15\text{ menit}" />, dan jadwal bus B terakhir pukul 23.52**.
+
+## Banyak keberangkatan bus A
 
 Bus A berangkat dari pukul 21.00 sampai 23.42 setiap <InlineMath math="18\text{ menit}" />. Dari 21.00 ke 23.42 ada <InlineMath math="162\text{ menit}" />.
 
@@ -8,7 +22,7 @@ Bus A berangkat dari pukul 21.00 sampai 23.42 setiap <InlineMath math="18\text{ 
 
 Jadi ada **sepuluh keberangkatan yang semuanya harus diperiksa**.
 
-# Waktu tunggu setiap keberangkatan
+## Waktu tunggu setiap keberangkatan
 
 Bus A tiba di Halte Pasar <InlineMath math="25\text{ menit}" /> setelah berangkat. Penumpang naik bus B pertama yang berangkat paling sedikit <InlineMath math="4\text{ menit}" /> setelah bus A tiba. Waktu tunggu dihitung **dari saat bus A tiba sampai bus B berangkat**.
 
@@ -25,7 +39,7 @@ Bus A tiba di Halte Pasar <InlineMath math="25\text{ menit}" /> setelah berangka
 | 23.24 | 23.49 | tidak ada | tidak ada | tidak |
 | 23.42 | 00.07 | tidak ada | tidak ada | tidak |
 
-# Tiga kasus batas
+## Tiga kasus batas
 
 Ada tiga baris yang mudah salah dibaca.
 
@@ -50,11 +64,15 @@ Grafik berikut mewarnai setiap keberangkatan menurut transfer gratisnya. **Hanya
   valueLabel="Waktu tunggu (menit)"
 />
 
-# Pemeriksaan dengan pola berulang
+Grafik memastikan hanya **tiga keberangkatan (21.18, 22.12, dan 22.48)** yang bertahan pada atau di bawah garis <InlineMath math="15\text{ menit}" />, karena keberangkatan 23.42 tidak lagi memiliki bus B lanjutan.
 
-Bus A berulang setiap <InlineMath math="18\text{ menit}" /> dan bus B setiap <InlineMath math="30\text{ menit}" />, jadi pola waktu tunggu berulang setiap <InlineMath math="90\text{ menit}" />, kelipatan persekutuan terkecil keduanya. Dalam <InlineMath math="90\text{ menit}" /> pertama ada **dua transfer gratis**, yaitu 21.18 dan 22.12. Dalam <InlineMath math="90\text{ menit}" /> berikutnya pola itu akan memberi 22.48 dan 23.42. Namun bus A pukul 23.42 tidak mendapat bus B karena bus B sudah berhenti, jadi hanya 22.48 yang tersisa. Hasilnya tetap <InlineMath math="2+1=3" />.
+## Pemeriksaan dengan pola berulang
 
-# Jebakan yang perlu dihindari
+Bus A berulang setiap <InlineMath math="18\text{ menit}" /> dan bus B setiap <InlineMath math="30\text{ menit}" />, jadi pola waktu tunggu berulang setiap <InlineMath math="90\text{ menit}" />, kelipatan persekutuan terkecil keduanya. Dalam <InlineMath math="90\text{ menit}" /> pertama ada **dua transfer gratis**, yaitu 21.18 dan 22.12.
+
+Dalam <InlineMath math="90\text{ menit}" /> berikutnya pola itu akan memberi 22.48 dan 23.42. Namun bus A pukul 23.42 tidak mendapat bus B karena bus B sudah berhenti, jadi hanya 22.48 yang tersisa sehingga jumlahnya tetap <InlineMath math="2+1=3" />.
+
+## Jebakan yang perlu dihindari
 
 Setiap jawaban lain berasal dari **satu aturan yang dilanggar**.
 
@@ -62,4 +80,6 @@ Setiap jawaban lain berasal dari **satu aturan yang dilanggar**.
 - Jawaban <InlineMath math="4" /> muncul jika pola <InlineMath math="90\text{ menit}" /> diteruskan tanpa memeriksa bus B terakhir.
 - Jawaban <InlineMath math="5" /> muncul jika waktu jalan kaki diabaikan, sehingga bus A pukul 21.54 dan 23.24 dianggap sempat naik bus B dengan waktu tunggu <InlineMath math="3\text{ menit}" />.
 
-Jadi, ada <InlineMath math="3" /> keberangkatan bus A yang penumpangnya memperoleh transfer gratis.
+# Jawaban
+
+Terdapat **<InlineMath math="3" /> keberangkatan** bus A malam itu yang penumpangnya memperoleh transfer gratis.

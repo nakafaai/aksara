@@ -1,6 +1,18 @@
-Gesucht ist die kleinste Bewertung der dritten Interviewerin oder des dritten Interviewers, mit der Gita die Bedingungen erfüllt. Der Plan: Bestimme zuerst das nötige <InlineMath math="W" />, kläre dann, **welche Bewertungen wirklich zählen**, und suche erst danach eine dritte Bewertung, die reicht.
+# Gegeben
 
-# Die nötige Interviewnote
+Gita hat **<InlineMath math="T=74" />**, **<InlineMath math="R=88" />** und **<InlineMath math="P=90" />** sowie die ersten beiden Interviewbewertungen <InlineMath math="58" /> und <InlineMath math="84" />. Die Interviewnote <InlineMath math="W" /> ist der Mittelwert der **zwei höchsten Bewertungen**, und für die Zulassung gelten **<InlineMath math="N\ge80" />** sowie mindestens <InlineMath math="65" /> in jeder Komponente bei den Gewichten <InlineMath math="40\%" />, <InlineMath math="25\%" />, <InlineMath math="20\%" /> und <InlineMath math="15\%" />.
+
+# Gesucht
+
+Die kleinste ganzzahlige Bewertung der dritten Interviewperson, mit der Gita alle Bedingungen erfüllt.
+
+# Lösung
+
+> Bestimme zuerst aus den drei festen Komponenten den nötigen Mindestwert für das Interview und prüfe danach, welches Wertepaar diesen Schnitt überhaupt erreichen kann.
+
+Berechne zunächst das erforderliche <InlineMath math="W" />, kläre, **welche Bewertungen wirklich gezählt werden**, und finde dann die kleinste ganze Zahl für den dritten Wert.
+
+## Die nötige Interviewnote
 
 Drei Komponenten von Gita sind bekannt. Addiere zuerst ihren Beitrag zur Endnote:
 
@@ -16,11 +28,15 @@ W &\ge 77{,}2
 
 Diese Grenze erfüllt schon **die Komponentenbedingung** <InlineMath math="W\ge65" />, also entscheidet <InlineMath math="W\ge77{,}2" />.
 
-# Welche Bewertungen zählen
+## Welche Bewertungen zählen
 
 Nenne die dritte Bewertung <InlineMath math="t" />. Für <InlineMath math="W" /> zählen nur **die zwei höchsten Bewertungen**, also gibt es zwei Fälle.
 
-Für <InlineMath math="t\le58" /> sind die zwei höchsten Bewertungen <InlineMath math="84" /> und <InlineMath math="58" />, also <InlineMath math="W=\tfrac{84+58}{2}=71" />. Das liegt unter <InlineMath math="77{,}2" />, dieser Fall scheitert also.
+Für <InlineMath math="t\le58" /> sind die zwei höchsten Bewertungen <InlineMath math="84" /> und <InlineMath math="58" />:
+
+<BlockMath math="W=\frac{84+58}{2}=71" />
+
+Das liegt unter <InlineMath math="77{,}2" />, dieser Fall scheitert also.
 
 Für <InlineMath math="t>58" /> fällt die <InlineMath math="58" /> weg, und die zwei höchsten Bewertungen sind <InlineMath math="84" /> und <InlineMath math="t" />:
 
@@ -47,7 +63,9 @@ Das Diagramm berechnet Gitas Endnote für eine Note des dritten Interviewers von
   valueLabel="Endnote"
 />
 
-# Die Grenze prüfen
+Im Diagramm bleibt der Balken bei <InlineMath math="t=70" /> mit <InlineMath math="79{,}95" /> knapp unter der Grenzlinie, während <InlineMath math="t=71" /> mit <InlineMath math="80{,}075" /> als Erster über <InlineMath math="80" /> liegt.
+
+## Die Grenze prüfen
 
 Prüfe <InlineMath math="t=71" /> und <InlineMath math="t=70" />:
 
@@ -60,4 +78,6 @@ Mit <InlineMath math="71" /> erfüllt Gita die Bedingungen, mit <InlineMath math
 
 Typische Fehler: Wer den Mittelwert aller drei Bewertungen nimmt, erhält <InlineMath math="90" />, wer die dritte Bewertung mit <InlineMath math="58" /> statt mit <InlineMath math="84" /> paart, erhält <InlineMath math="97" />, und wer <InlineMath math="70{,}4" /> abrundet, erhält <InlineMath math="70" />, was nicht reicht.
 
-Die dritte Bewertung für Gita muss also mindestens <InlineMath math="71" /> betragen.
+# Antwort
+
+Die dritte Bewertung für Gita muss mindestens **<InlineMath math="71" />** betragen.

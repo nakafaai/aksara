@@ -1,6 +1,18 @@
-Du kennst den Rechnungsbetrag und musst rückwärts auf die Gesamtstrecke schließen. Der Plan: Suche für jedes Paket die Strecke, die genau <InlineMath math="\text{Rp}1{.}850{.}000" /> ergibt. Danach **streichst du jeden Kandidaten, der nicht das günstigste Paket** für seine Strecke ist, denn Herr Bima hat das günstigste gewählt.
+# Gegeben
 
-# Der Tagesanteil nach dem Rabatt
+Herr Bima mietet ein Auto für **<InlineMath math="5" /> Tage** und bezahlt **<InlineMath math="\text{Rp}1{.}850{.}000" />**, nachdem er das günstigste Paket für seine ganzzahlige Gesamtstrecke gewählt hat. Ab <InlineMath math="5" /> Tagen gilt der **Rabatt von <InlineMath math="20\%" /> ausschließlich auf den Tagestarif**, während alle Streckenkosten voll anfallen.
+
+# Gesucht
+
+Die Gesamtstrecke in Kilometern, die Herr Bima gefahren ist.
+
+# Lösung
+
+> Den Rechnungsbetrag zu treffen reicht allein nicht aus, denn jeder Streckenkandidat muss zusätzlich beweisen, dass kein anderes Paket dort billiger ist.
+
+Arbeite vom Endbetrag rückwärts: Bestimme pro Paket die Strecke für <InlineMath math="\text{Rp}1{.}850{.}000" /> und **verwirf jeden Kandidaten, den ein anderes Paket unterbietet**.
+
+## Der Tagesanteil nach dem Rabatt
 
 Eine Miete über <InlineMath math="5" /> Tage bekommt den Rabatt von <InlineMath math="20\%" />, aber **der Rabatt gilt nur für den Tagestarif**. Der Tagesanteil jedes Pakets beträgt:
 
@@ -12,7 +24,7 @@ Eine Miete über <InlineMath math="5" /> Tage bekommt den Rabatt von <InlineMath
 
 Paket C kostet immer <InlineMath math="\text{Rp}2{.}000{.}000" />, kann also nicht <InlineMath math="\text{Rp}1{.}850{.}000" /> ergeben.
 
-# Kandidaten für Paket A und Paket B
+## Kandidaten für Paket A und Paket B
 
 Bei Paket A ist alles, was nach dem Tagesanteil übrig bleibt, Streckenkosten zu <InlineMath math="\text{Rp}1{.}500" /> pro Kilometer:
 
@@ -32,7 +44,7 @@ x &= 750+150=900
 
 Es bleiben zwei Kandidaten: <InlineMath math="700\text{ km}" /> mit Paket A oder <InlineMath math="900\text{ km}" /> mit Paket B.
 
-# Den Kandidaten streichen, der nicht am günstigsten ist
+## Den teureren Kandidaten streichen
 
 Prüfe <InlineMath math="700\text{ km}" />. Diese Strecke liegt noch im Kontingent von Paket B, also würde Paket B nur <InlineMath math="\text{Rp}1{.}400{.}000" /> kosten. Das ist **günstiger als Paket A**, also kann Herr Bima für diese Strecke nicht Paket A gewählt haben.
 
@@ -61,13 +73,22 @@ Das Diagramm zeichnet die Kosten aller drei Pakete für eine Miete von <InlineMa
   valueLabel="Kosten (Rupiah)"
 />
 
-# Warum die anderen Antworten falsch sind
+Im Diagramm schneidet die Rechnungslinie von <InlineMath math="\text{Rp}1{.}850{.}000" /> zwar Paket A bei <InlineMath math="700\text{ km}" />, doch liegt Paket B dort mit <InlineMath math="\text{Rp}1{.}400{.}000" /> deutlich darunter. Erst bei <InlineMath math="900\text{ km}" /> ist der Schnittpunkt auf Paket B die tiefste aller drei Linien.
+
+## Warum die anderen Antworten falsch sind
 
 Jede falsche Antwort entsteht aus **einem übersprungenen Schritt** in der Kette oben.
 
 - <InlineMath math="150\text{ km}" /> entsteht, wenn du die Mehrstrecke ab null zählst, <InlineMath math="450{.}000\div3{.}000=150" />, ohne die <InlineMath math="750\text{ km}" /> Kontingent zu addieren.
 - <InlineMath math="700\text{ km}" /> ist der Kandidat von Paket A, der nie geprüft wurde. Für diese Strecke ist Paket B günstiger.
-- <InlineMath math="875\text{ km}" /> entsteht, wenn du den Rabatt auf die ganze Rechnung von Paket A anwendest: <InlineMath math="0{,}8(1{.}000{.}000+1{.}500x)=1{.}850{.}000" />.
-- <InlineMath math="1{.}050\text{ km}" /> entsteht, wenn du die Mehrstrecke von Paket B mit <InlineMath math="\text{Rp}1{.}500" /> pro Kilometer berechnest: <InlineMath math="750+450{.}000\div1{.}500=1{.}050" />.
+- <InlineMath math="875\text{ km}" /> entsteht, wenn du den Rabatt fälschlich auf die gesamte Rechnung von Paket A anwendest:
 
-Herr Bima ist also insgesamt <InlineMath math="900\text{ km}" /> mit Paket B gefahren.
+  <BlockMath math="0{,}8(1{.}000{.}000+1{.}500x)=1{.}850{.}000" />
+
+- <InlineMath math="1{.}050\text{ km}" /> entsteht, wenn du die Mehrstrecke von Paket B mit <InlineMath math="\text{Rp}1{.}500" /> statt <InlineMath math="\text{Rp}3{.}000" /> pro Kilometer berechnest:
+
+  <BlockMath math="750+450{.}000\div1{.}500=1{.}050" />
+
+# Antwort
+
+Herr Bima ist insgesamt **<InlineMath math="900\text{ km}" /> mit Paket B** gefahren.

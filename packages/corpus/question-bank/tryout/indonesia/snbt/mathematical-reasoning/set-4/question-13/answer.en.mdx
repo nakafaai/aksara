@@ -1,15 +1,27 @@
-You're looking for the cheapest price that still brings in at least <InlineMath math="\text{Rp}6{,}000{,}000" /> from tickets, because a cheaper price means more viewers. The plan: write the number of viewers and the revenue as formulas in the price, solve the inequality, and then **keep only prices that are multiples of** <InlineMath math="\text{Rp}5{,}000" />.
+# Given
 
-# Formulas for viewers and revenue
+A cinema studio holds **<InlineMath math="200" /> seats**, and ticket prices must be multiples of **<InlineMath math="\text{Rp}5{,}000" />**. At <InlineMath math="\text{Rp}50{,}000" />, <InlineMath math="120" /> tickets sell, and every <InlineMath math="\text{Rp}5{,}000" /> drop adds <InlineMath math="16" /> viewers (and vice versa). The manager wants **at least <InlineMath math="\text{Rp}6{,}000{,}000" /> in ticket revenue** while attracting the largest possible audience.
 
-Write the price <InlineMath math="p" /> in thousands of rupiah. Every <InlineMath math="5\text{ thousand}" /> down adds <InlineMath math="16" /> viewers, so **every thousand down adds** <InlineMath math="3.2" /> viewers:
+# Asked
+
+The number of viewers at the ticket price chosen by the manager.
+
+# Solution
+
+> Lower ticket prices always bring more viewers, so solve the ticket-revenue inequality first and then pick the lowest multiple of five thousand that still clears the target.
+
+Write viewers and ticket revenue as formulas in price, solve the inequality, and **filter for multiples of <InlineMath math="\text{Rp}5{,}000" />** before choosing the lowest qualifying price.
+
+## Formulas for viewers and revenue
+
+Express the price <InlineMath math="p" /> using thousand-rupiah units. Every <InlineMath math="5\text{ thousand}" /> down adds <InlineMath math="16" /> viewers, so **every thousand down adds** <InlineMath math="3.2" /> viewers:
 
 <BlockMath math="\begin{aligned}
 n &= 120+3.2(50-p)=280-3.2p\\
 \text{revenue} &= p\,n=p(280-3.2p)\text{ thousand rupiah}
 \end{aligned}" />
 
-# Prices that reach the revenue target
+## Prices that reach the revenue target
 
 The target of <InlineMath math="\text{Rp}6{,}000{,}000" /> is <InlineMath math="6{,}000\text{ thousand}" />:
 
@@ -37,7 +49,9 @@ The chart below works out the ticket revenue for prices in multiples of <InlineM
   valueLabel="Revenue (thousand rupiah)"
 />
 
-# Picking the most viewers
+The bars for <InlineMath math="40" /> thousand (<InlineMath math="\text{Rp}6{,}080{,}000" />), <InlineMath math="45" /> thousand (<InlineMath math="\text{Rp}6{,}120{,}000" />), and <InlineMath math="50" /> thousand (<InlineMath math="\text{Rp}6{,}000{,}000" />) stay on or above the target line, while <InlineMath math="35" /> thousand drops below it, leaving <InlineMath math="\text{Rp}40{,}000" /> as the cheapest valid price.
+
+## Picking the most viewers
 
 The most viewers come from the cheapest of those prices, <InlineMath math="\text{Rp}40{,}000" />:
 
@@ -46,9 +60,11 @@ n &= 280-3.2\times40=152\\
 \text{revenue} &= 40\times152=6{,}080\text{ thousand}\ge6{,}000\text{ thousand}
 \end{aligned}" />
 
-Check one step cheaper: at <InlineMath math="\text{Rp}35{,}000" /> there are <InlineMath math="168" /> viewers, but the revenue is <InlineMath math="35\times168=5{,}880\text{ thousand}" />, **below the target**.
+Check one step cheaper: at <InlineMath math="\text{Rp}35{,}000" /> there are <InlineMath math="168" /> viewers, but ticket revenue falls **below the target**:
 
-# Why the other options are wrong
+<BlockMath math="35\times168=5{,}880\text{ thousand}<6{,}000\text{ thousand}" />
+
+## Why the other options are wrong
 
 Each wrong option comes from **a wrong boundary or a wrong condition**.
 
@@ -57,4 +73,6 @@ Each wrong option comes from **a wrong boundary or a wrong condition**.
 - <InlineMath math="168" /> viewers comes from rounding the boundary <InlineMath math="37.5" /> down to <InlineMath math="\text{Rp}35{,}000" />, whose revenue misses the target.
 - <InlineMath math="200" /> viewers comes from counting the snack gain as ticket revenue. The condition becomes <InlineMath math="(p+10)\,n\ge6{,}000" />, which is already met at <InlineMath math="\text{Rp}20{,}000" /> with a full house, <InlineMath math="30\times200=6{,}000" />.
 
-So at the chosen price there are <InlineMath math="152" /> viewers.
+# Answer
+
+At the chosen ticket price of <InlineMath math="\text{Rp}40{,}000" />, the show draws **<InlineMath math="152" /> viewers**.

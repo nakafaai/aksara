@@ -1,6 +1,20 @@
-You're looking for the first date when the family downloads with no main quota left. The plan: add up only the downloads that **use up main quota**, day by day, until the total reaches <InlineMath math="100\text{ GB}" />, then check what happens right at that limit.
+# Given
 
-# Downloads that use the quota
+- The Kilat plan starts with a full <InlineMath math="100\text{ GB}" /> main quota on Tuesday, date <InlineMath math="1" />, with no Booster.
+- Every day Pak Dedi's family downloads <InlineMath math="3\text{ GB}" /> during night hours (which uses no main quota).
+- Outside night hours they download **<InlineMath math="4\text{ GB}" /> per weekday and <InlineMath math="12\text{ GB}" /> per weekend day**, and speed drops to <InlineMath math="8\text{ Mbps}" /> once the main quota is gone.
+
+# Asked
+
+The first date on which Pak Dedi's family downloads at <InlineMath math="8\text{ Mbps}" />.
+
+# Solution
+
+> Sum only daytime usage across full seven-day cycles, then inspect the exact boundary where cumulative usage hits one hundred gigabytes.
+
+We tally only the daytime downloads that actually **consume main quota**, setting aside the exempt night traffic. Once we have the weekly total, we step day by day past the <InlineMath math="100\text{ GB}" /> mark.
+
+## Downloads that use the quota
 
 Night downloads don't use main quota, so the <InlineMath math="3\text{ GB}" /> each night **isn't added in**. Only the <InlineMath math="4\text{ GB}" /> on weekdays and the <InlineMath math="12\text{ GB}" /> on weekend days count. Since date <InlineMath math="1" /> is a Tuesday, the first week runs from Tuesday to Monday:
 
@@ -13,7 +27,7 @@ Night downloads don't use main quota, so the <InlineMath math="3\text{ GB}" /> e
 
 Every <InlineMath math="7" /> days the quota used grows by <InlineMath math="44\text{ GB}" />, so at the end of date <InlineMath math="14" /> the total is <InlineMath math="88\text{ GB}" />.
 
-# The date the quota runs out
+## The date the quota runs out
 
 Carry on from date <InlineMath math="15" />, which is a Tuesday:
 
@@ -39,16 +53,24 @@ The chart below stacks up the main quota used by the end of each date. **The bar
   valueLabel="Quota used (GB)"
 />
 
-# The first slow download
+The cumulative bars confirm that **the main quota empties only at the close of date <InlineMath math="17" />**, pushing the first throttled download onto the following day.
+
+## The first slow download
 
 Date <InlineMath math="18" /> is a Friday. Its night download (00.00 to 06.00) still runs at <InlineMath math="40\text{ Mbps}" />. Its daytime download starts with no main quota left, so **that's the first download at <InlineMath math="8\text{ Mbps}" />**.
 
-# Answers that often come up
+## Answers that often come up
 
 Some other answers come from **adding things up the wrong way**:
 
 - Date <InlineMath math="17" /> comes from treating the day the quota runs out as already slow, even though the quota runs out right at the end of that day's download.
 - Date <InlineMath math="12" /> comes from adding in the night downloads: <InlineMath math="7\text{ GB}" /> per weekday and <InlineMath math="15\text{ GB}" /> per weekend day.
-- Date <InlineMath math="16" /> comes from using the average of <InlineMath math="\tfrac{44}{7}\text{ GB}" /> a day: <InlineMath math="100 \div \tfrac{44}{7} \approx 15.9" />, rounded up. The average ignores the order of weekdays and weekend days.
+- Date <InlineMath math="16" /> comes from dividing by the average of <InlineMath math="\tfrac{44}{7}\text{ GB}" /> a day and rounding up:
 
-So Pak Dedi's family first downloads at <InlineMath math="8\text{ Mbps}" /> on date <InlineMath math="18" />.
+  <BlockMath math="100 \div \frac{44}{7} \approx 15.9" />
+
+  That average ignores the real order of lighter weekdays and heavier weekend days.
+
+# Answer
+
+Pak Dedi's family first downloads at <InlineMath math="8\text{ Mbps}" /> on **date <InlineMath math="18" />**.

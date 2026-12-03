@@ -1,6 +1,20 @@
-Each statement is tested on its own. A statement with "always" or "never" falls to **one example that breaks it**, and a statement about a specific case is worked out directly. The two rules that decide things most often are rounding down to a multiple of <InlineMath math="0.5\text{ kg}" /> and the <InlineMath math="\text{Rp}6{,}000" /> fee cap per deposit.
+# Given
 
-# Cans deposited separately
+- Recycling bank prices: aluminum cans <InlineMath math="\text{Rp}12{,}000/\text{kg}" />, plastic bottles <InlineMath math="\text{Rp}4{,}000/\text{kg}" />, and cardboard <InlineMath math="\text{Rp}2{,}500/\text{kg}" />.
+- Wet cardboard takes a <InlineMath math="20\%" /> water cut first, then every item rounds down to a multiple of <InlineMath math="0.5\text{ kg}" />.
+- The handling fee is **<InlineMath math="10\%" /> capped at <InlineMath math="\text{Rp}6{,}000" /> per deposit**, and the rest goes to the balance.
+
+# Asked
+
+Whether each of the four statements about deposit values, handling fees, and balance additions is true or false.
+
+# Solution
+
+> Disprove universal claims with a single concrete counterexample, and compute the specific deposit split step by step.
+
+We evaluate all four statements independently. Any universal claim with "always" or "never" breaks under **one counterexample**, while the specific comparison of splitting versus combining cans follows directly from the rounding and fee rules.
+
+## Cans deposited separately
 
 Because **rounding happens on every deposit**, small deposits can lose more weight.
 
@@ -12,11 +26,13 @@ Because **rounding happens on every deposit**, small deposits can lose more weig
 
 The separate deposits add <InlineMath math="\text{Rp}21{,}600" />, less than <InlineMath math="\text{Rp}27{,}000" />. This statement is true.
 
-# The fee for a combined deposit
+## The fee for a combined deposit
 
-Take <InlineMath math="4.2\text{ kg}" /> of cans brought in <InlineMath math="2" /> separate deposits. Each one rounds to <InlineMath math="4.0\text{ kg}" /> worth <InlineMath math="48{,}000" />, so each fee is <InlineMath math="4{,}800" />, and together they're <InlineMath math="9{,}600" />. Combined into <InlineMath math="8.4\text{ kg}" />, the weight rounds to <InlineMath math="8.0\text{ kg}" /> worth <InlineMath math="96{,}000" />. A <InlineMath math="10\%" /> fee would be <InlineMath math="9{,}600" />, but **the <InlineMath math="\text{Rp}6{,}000" /> cap applies to each deposit**, so the fee is only <InlineMath math="6{,}000" />. The fees differ, so this statement is false.
+Take <InlineMath math="4.2\text{ kg}" /> of cans brought in <InlineMath math="2" /> separate deposits. Each one rounds to <InlineMath math="4.0\text{ kg}" /> worth <InlineMath math="48{,}000" />, so each fee is <InlineMath math="4{,}800" />, making <InlineMath math="9{,}600" /> in total.
 
-# Wet and dry cardboard
+Combined into <InlineMath math="8.4\text{ kg}" />, the weight rounds to <InlineMath math="8.0\text{ kg}" /> worth <InlineMath math="96{,}000" />. A <InlineMath math="10\%" /> fee would be <InlineMath math="9{,}600" />, but **the <InlineMath math="\text{Rp}6{,}000" /> cap applies to each deposit**, so the fee is only <InlineMath math="6{,}000" />. The fees differ, so this statement is false.
+
+## Wet and dry cardboard
 
 Take <InlineMath math="6\text{ kg}" /> of cardboard. Because **rounding happens after the water cut**, the result isn't exactly <InlineMath math="80\%" /> anymore:
 
@@ -25,9 +41,13 @@ Take <InlineMath math="6\text{ kg}" /> of cardboard. Because **rounding happens 
 \text{dry} &: 6\text{ kg} \to 6 \cdot 2{,}500 = 15{,}000
 \end{aligned}" />
 
-The wet value is only <InlineMath math="\tfrac{11{,}250}{15{,}000}=75\%" /> of the dry value. This statement is false.
+Divide the wet value by the dry value to check the share:
 
-# The share of the value that reaches the balance
+<BlockMath math="\frac{11{,}250}{15{,}000} = 75\%" />
+
+The wet value is only <InlineMath math="75\%" /> of the dry value, not <InlineMath math="80\%" />. This statement is false.
+
+## The share of the value that reaches the balance
 
 The <InlineMath math="10\%" /> fee only applies in full up to a deposit value of <InlineMath math="\text{Rp}60{,}000" />. Above that **the fee stays at <InlineMath math="\text{Rp}6{,}000" />**, so the share that reaches the balance is more than <InlineMath math="90\%" />. For example, <InlineMath math="7\text{ kg}" /> of cans:
 
@@ -54,4 +74,8 @@ The chart below works out the share of the deposit value that reaches the balanc
   valueLabel="Share (%)"
 />
 
-So the first statement is true, and the second, third, and fourth statements are false.
+The rising bars show that **past <InlineMath math="\text{Rp}60{,}000" />, the saved share always climbs above <InlineMath math="90\%" />**, because the handling fee stops growing once it hits the <InlineMath math="\text{Rp}6{,}000" /> ceiling.
+
+# Answer
+
+The verdicts for the four statements in order are **True, False, False, False**.

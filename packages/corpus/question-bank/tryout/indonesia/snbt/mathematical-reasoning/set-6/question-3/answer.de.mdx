@@ -1,14 +1,30 @@
-Hahn K kann nur Wasser abgeben, das auch da ist. Deshalb **bestimmst du zuerst, wann der Tank leer ist**, und zählst dann, wie viele Minuten Hahn K wirklich <InlineMath math="50\text{ Liter}" /> pro Minute liefert. Dafür brauchst du den Füllstand beim Abschalten der letzten Pumpe, und dieser Füllstand ist durch die Kapazität von <InlineMath math="6{.}000\text{ Liter}" /> begrenzt.
+# Gegeben
 
-# Der Füllstand beim Abschalten der letzten Pumpe
+- Der Tank mit <InlineMath math="6{.}000\text{ Litern}" /> Fassungsvermögen startet um 05:00 Uhr mit <InlineMath math="1{.}000\text{ Litern}" />, hat ein Überlaufrohr und **bei leerem Tank gibt Hahn K nur zufließendes Wasser ab**.
+- Pumpe P liefert <InlineMath math="60\text{ Liter/min}" /> (05:00 bis 07:00 Uhr) und Pumpe Q liefert <InlineMath math="80\text{ Liter/min}" /> (05:40 bis 06:40 Uhr).
+- Hahn K bleibt von 05:20 bis 10:00 Uhr bei einem Abfluss von <InlineMath math="50\text{ Liter/min}" /> geöffnet.
+
+# Gesucht
+
+Die tatsächliche Wassermenge in Litern, die von 05:20 bis 10:00 Uhr durch Hahn K abfließt.
+
+# Lösung
+
+> Bestimme zuerst, wann der Tank nach dem Abschalten der letzten Pumpe leer läuft, und multipliziere die Abflussrate nur mit den aktiven Minuten.
+
+Ein offener Hahn fördert nichts mehr, sobald der Tank leer ist und keine Pumpe läuft. Wir **ermitteln deshalb zuerst den Leerlaufzeitpunkt** unter Beachtung der <InlineMath math="6{.}000\text{-Liter-Grenze}" /> und zählen danach die wirksamen Minuten von Hahn K.
+
+## Der Füllstand beim Abschalten der letzten Pumpe
 
 Der Füllstand ändert sich um den Zufluss minus den Abfluss, den Nettozufluss. Rechne abschnittsweise, denn **der Nettozufluss wechselt jedes Mal, wenn ein Gerät startet oder stoppt**.
 
 <BlockMath math="\begin{aligned} \text{05:00 bis 05:20 Uhr: } 1{.}000+60\cdot 20 &= 2{.}200 \\ \text{05:20 bis 05:40 Uhr: } 2{.}200+(60-50)\cdot 20 &= 2{.}400 \\ \text{05:40 bis 06:40 Uhr: } 2{.}400+(60+80-50)\cdot 60 &= 7{.}800 \end{aligned}" />
 
-Die Zahl <InlineMath math="7{.}800" /> ist größer als die Kapazität. Der Tank war also schon vor 06:40 Uhr voll, und der Überschuss ist durch das Überlaufrohr abgeflossen. Der echte Füllstand um 06:40 Uhr beträgt <InlineMath math="6{.}000\text{ Liter}" />. Von 06:40 bis 07:00 Uhr ist der Nettozufluss <InlineMath math="60-50=10\text{ Liter/min}" />, weiter positiv, also bleibt der Tank voll. Um 07:00 Uhr, wenn Pumpe P ausgeht, **enthält der Tank genau <InlineMath math="6{.}000\text{ Liter}" />**.
+Die Zahl <InlineMath math="7{.}800" /> ist größer als die Kapazität. Der Tank war also schon vor 06:40 Uhr voll, und der Überschuss ist durch das Überlaufrohr abgeflossen. Der echte Füllstand um 06:40 Uhr beträgt <InlineMath math="6{.}000\text{ Liter}" />.
 
-# Wann der Tank leer ist
+Von 06:40 bis 07:00 Uhr ist der Nettozufluss <InlineMath math="60-50=10\text{ Liter/min}" />, weiter positiv, also bleibt der Tank voll. Um 07:00 Uhr, wenn Pumpe P ausgeht, **enthält der Tank genau <InlineMath math="6{.}000\text{ Liter}" />**.
+
+## Wann der Tank leer ist
 
 Nach 07:00 Uhr fließt kein Wasser mehr hinein, und Hahn K gibt <InlineMath math="50\text{ Liter}" /> pro Minute ab.
 
@@ -26,25 +42,35 @@ Das Diagramm summiert das Wasser, das durch Hahn K fließt. **Die Linie hört ge
   valueLabel="Ausgeflossenes Wasser (Liter)"
 />
 
-# Das Wasser aus dem Hahn
+Der waagerechte Verlauf ab 09.00 Uhr zeigt, dass **in der letzten Stunde kein einziger Liter mehr austritt**, da der Tank leer ist und beide Pumpen stillstehen.
+
+## Das Wasser aus dem Hahn
 
 Hahn K **liefert wirklich Wasser von 05:20 bis 09:00 Uhr**, also <InlineMath math="220\text{ Minuten}" /> lang.
 
 <BlockMath math="50\cdot 220=11{.}000" />
 
-# Kontrolle mit einer Wasserbilanz
+## Kontrolle mit einer Wasserbilanz
 
-Jeder Liter, der je im Tank war, landet an genau einer Stelle: durch Hahn K hinaus, durch das Überlaufrohr verloren oder noch im Tank. Beide Seiten dieser Bilanz **müssen gleich groß sein**. Vorhanden war der Anfangsbestand plus das Wasser beider Pumpen, <InlineMath math="1{.}000+60\cdot 120+80\cdot 60=13{.}000\text{ Liter}" />. Verloren gingen <InlineMath math="7{.}800-6{.}000=1{.}800\text{ Liter}" /> bis 06:40 Uhr und <InlineMath math="10\cdot 20=200\text{ Liter}" /> bis 07:00 Uhr, zusammen <InlineMath math="2{.}000\text{ Liter}" />. Um 10:00 Uhr ist der Tank leer.
+Jeder Liter, der je im Tank war, landet an genau einer Stelle: durch Hahn K hinaus, durch das Überlaufrohr verloren oder noch im Tank. Beide Seiten dieser Bilanz **müssen gleich groß sein**.
 
-<BlockMath math="11{.}000+2{.}000+0=13{.}000" />
+Vergleiche das gesamte verfügbare Wasser aus Anfangsbestand und beiden Pumpen mit Abfluss und Überlauf bis 10:00 Uhr:
 
-Die Bilanz geht auf.
+<BlockMath math="\begin{aligned}
+\text{verfügbares Wasser} &= 1{.}000 + 60 \cdot 120 + 80 \cdot 60 = 13{.}000\text{ Liter} \\
+\text{Überlaufverlust} &= (7{.}800 - 6{.}000) + 10 \cdot 20 = 2{.}000\text{ Liter} \\
+\text{Bilanz um 10:00 Uhr} &: 11{.}000 + 2{.}000 + 0 = 13{.}000\text{ Liter}
+\end{aligned}" />
 
-# Fallen, die du vermeiden solltest
+Um 10:00 Uhr ist der Tank leer, und beide Seiten der Bilanz stimmen exakt überein.
+
+## Typische Fallen
 
 Es gibt **zwei Grenzen, die man leicht vergisst**: die Kapazität und den leeren Tank.
 
 - Lässt du Hahn K die vollen <InlineMath math="280\text{ Minuten}" /> von 05:20 bis 10:00 Uhr laufen, erhältst du <InlineMath math="14{.}000\text{ Liter}" />. Dabei fehlt, dass der Tank um 09:00 Uhr leer ist.
 - Lässt du das Überlaufwasser im Tank, liegt der Füllstand um 07:00 Uhr bei <InlineMath math="8{.}000\text{ Liter}" />, der Tank ist erst um 09:40 Uhr leer, und du erhältst <InlineMath math="50\cdot 260=13{.}000\text{ Liter}" />. Dabei fehlt das Überlaufrohr.
 
-Durch Hahn K fließen an diesem Tag also wirklich <InlineMath math="11{.}000\text{ Liter}" /> Wasser.
+# Antwort
+
+Durch Hahn K fließen an diesem Tag wirklich **<InlineMath math="11{.}000\text{ Liter}" />** Wasser ab (als Zahl **<InlineMath math="11000" />**).
