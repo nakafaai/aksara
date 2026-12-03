@@ -28,9 +28,9 @@ it("reads the outline budget, the title, the scaffold labels, and the width of a
   ]);
 });
 
-it("runs clean description and cohesion rules on lessons and descriptions on articles", () => {
+it("runs clean description, neutral title, and cohesion rules on lessons and descriptions on articles", () => {
   const source = [
-    'export const metadata = { title: "Respirasi", description: "Form 4 Biology Chapter 7: ATP." };',
+    'export const metadata = { title: "Catatan Respirasi Tingkatan Empat", description: "Form 4 Biology Chapter 7: ATP." };',
     "",
     "## Glikolisis",
     "",
@@ -41,10 +41,11 @@ it("runs clean description and cohesion rules on lessons and descriptions on art
     headings: outlineHeadings(source, tree),
     kind: "lesson",
     locale: "id",
-    title: "Respirasi",
+    title: "Catatan Respirasi Tingkatan Empat",
     tree,
   }).map(({ rule }) => rule);
 
+  assert.include(lessonFindings, "metadata-title-prefix");
   assert.include(lessonFindings, "metadata-description-prefix");
   assert.include(lessonFindings, "metadata-description-punctuation");
   assert.include(lessonFindings, "stiff-formal-prose");
@@ -55,9 +56,10 @@ it("runs clean description and cohesion rules on lessons and descriptions on art
     headings: outlineHeadings(source, tree),
     kind: "article",
     locale: "id",
-    title: "Respirasi",
+    title: "Catatan Respirasi Tingkatan Empat",
     tree,
   }).map(({ rule }) => rule);
+  assert.notInclude(articleFindings, "metadata-title-prefix");
   assert.include(articleFindings, "metadata-description-prefix");
   assert.include(articleFindings, "metadata-description-punctuation");
   assert.notInclude(articleFindings, "stiff-formal-prose");
