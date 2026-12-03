@@ -7,41 +7,37 @@ export const metadata = {
     subject: "Pengamiran",
 };
 
-## Bagaimana Terbitan dan Kamiran Saling Berkait
+## Kaitan Terbitan dan Kamiran
 
-Teorem Asas Kalkulus menghubungkan **terbitan** dan **kamiran**. Teorem ini menerangkan mengapa pembezaan fungsi pengumpulan memberikan semula kadarnya, dan mengapa antiterbitan boleh menilai kamiran tentu tanpa perlu mengira semula [had hasil tambah Riemann](/ms/subjek/matematik/pengamiran/hasil-tambah-riemann).
+Teorem Asas Kalkulus menghubungkan **terbitan** dan **kamiran**. Teorem ini menerangkan mengapa pembezaan fungsi pengumpulan mengembalikan kadarnya dan mengapa antiterbitan menilai kamiran tentu tanpa mengira semula [had hasil tambah Riemann](/ms/subjek/matematik/pengamiran/hasil-tambah-riemann).
 
-Andaikan <InlineMath math="f" /> selanjar pada selang yang sedang dikaji. Bahagian Pertama membezakan kamiran yang had atasnya berubah. Bahagian Kedua menilai kamiran yang hadnya tetap dengan menggunakan mana-mana antiterbitan bagi kamiranan. Keselanjaran ialah **hipotesis yang mencukupi** untuk menjamin bahawa kedua-dua pernyataan itu berlaku di sini.
+Andaikan <InlineMath math="f" /> selanjar pada selang yang dikaji. Bahagian Pertama membezakan kamiran yang had atasnya berubah, manakala Bahagian Kedua menilai kamiran berhad tetap dengan mana-mana antiterbitan bagi kamiranannya. Keselanjaran ialah **syarat mencukupi** untuk menjamin kedua-dua pernyataan itu berlaku di sini.
 
-## Membezakan Fungsi Kamiran
+## Terbitan Fungsi Pengumpulan
 
-Bahagian Pertama menyatakan bahawa jika kita mengumpulkan suatu kadar yang selanjar, kemudian <Highlight>membezakannya, kita mendapat semula kadar asal</Highlight>:
+Bahagian Pertama menyatakan bahawa apabila kamu mengumpulkan kadar yang selanjar lalu <Highlight>membezakannya semula, hasilnya mengembalikan kadar asal</Highlight>. Prinsip **fungsi pengumpulan** ini juga meliputi had atas berbentuk fungsi lain melalui petua rantai.
 
 <BlockMath math="\begin{aligned} F(x) &amp;= \int_{a}^{x} f(t) \, dt \\ F'(x)&amp;= f(x) \end{aligned}" />
 
-Ini bermaksud terbitan bagi fungsi yang ditakrifkan sebagai kamiran ialah fungsi di dalam kamiran itu sendiri.
-
 > Jika <InlineMath math="f(t)" /> ialah kadar aliran masuk pada masa <InlineMath math="t" />, maka <InlineMath math="F(x)" /> ialah isi padu yang ditambah antara masa mula dengan masa <InlineMath math="x" />. Kadar perubahan seketikanya, <InlineMath math="F'(x)" />, sama dengan kadar aliran masuk <InlineMath math="f(x)" />.
 
-**Contoh**:
+### Had Atas Berubah
 
-Cari terbitan bagi <InlineMath math="F(x) = \int_{1}^{x} \sqrt{2+t} \, dt" />.
-
-**Penyelesaian**:
-
-Menurut Teorem Asas Kalkulus Bahagian Pertama, terbitan itu diperoleh dengan menilai kamiranan pada had atas yang berubah: gantikan <InlineMath math="t" /> dengan <InlineMath math="x" />.
+Untuk membezakan fungsi pengumpulan berkamiranan <InlineMath math="\sqrt{2+t}" /> dari had bawah <InlineMath math="1" /> hingga had atas <InlineMath math="x" />, Bahagian Pertama terus menggantikan pemboleh ubah <InlineMath math="t" /> dengan <InlineMath math="x" />.
 
 <BlockMath math="\frac{d}{dx} \left( \int_{1}^{x} \sqrt{2+t} \, dt \right) = \sqrt{2+x}" />
 
-Kamiranan punca kuasa dua ini tertakrif untuk <InlineMath math="t\ge-2" /> dan selanjar di situ. Rumus terbitan ini berlaku di **bahagian dalam domain**, iaitu apabila <InlineMath math="x>-2" />.
+Kamiranan punca kuasa dua ini tertakrif dan selanjar untuk <InlineMath math="t \ge -2" />. Rumus terbitan ini berlaku di **bahagian dalam domain**, iaitu apabila <InlineMath math="x > -2" />.
 
-Jika had atasnya ialah <InlineMath math="x^2" />, kadar perubahan had itu juga mempengaruhi terbitan. Gunakan **petua rantai** selepas menilai kamiranan pada had atas:
+### Petua Rantai pada Had
+
+Jika had atasnya ialah <InlineMath math="x^2" /> dan bukan <InlineMath math="x" />, kadar pergerakan had atas turut menskalakan terbitannya. Gunakan **petua rantai** sejurus selepas menggantikan <InlineMath math="t" /> dengan <InlineMath math="x^2" />.
 
 <BlockMath math="\begin{aligned}G(x)&=\int_1^{x^2}\sqrt{2+t}\,dt\\G'(x)&=\sqrt{2+x^2}\cdot\frac{d}{dx}(x^2)\\&=2x\sqrt{2+x^2}\end{aligned}" />
 
-Faktor <InlineMath math="2x" /> ialah terbitan bagi had atas <InlineMath math="x^2" />. Pada <InlineMath math="x=0" />, kadar perubahan had atas itu ialah sifar, jadi terbitan fungsi pengumpulan itu juga sifar walaupun kamiranannya positif.
+Faktor <InlineMath math="2x" /> datang daripada terbitan had atas <InlineMath math="x^2" />. Pada <InlineMath math="x=0" />, had atas berhenti bergerak seketika, jadi <InlineMath math="G'(0)=0" /> walaupun kamiranannya positif.
 
-Nilaikan <InlineMath math="G'(x) = 2x\sqrt{2 + x^2}" /> pada lima input dari <InlineMath math="0" /> hingga <InlineMath math="2" /> dengan pertambahan <InlineMath math="0.5" />. Palang pertama ialah <InlineMath math="0" /> kerana had atas <InlineMath math="x^2" /> tidak bergerak pada <InlineMath math="x = 0" />. Selepas itu, faktor <InlineMath math="2x" /> dan punca kuasa dua itu sama-sama bertambah, jadi kadarnya naik dengan cepat hingga <InlineMath math="4\sqrt6 \approx 9.8" /> pada <InlineMath math="x = 2" />.
+Carta palang berikut menilai <InlineMath math="G'(x)" /> pada lima input dari <InlineMath math="0" /> hingga <InlineMath math="2" /> dengan langkah <InlineMath math="0.5" />, naik daripada <InlineMath math="0" /> hingga <InlineMath math="4\sqrt6" />, iaitu lebih kurang <InlineMath math="9.8" />.
 
 <BarChart
   title={<>Kadar <InlineMath math="G'(x)" /> pada lima input</>}
@@ -51,50 +47,38 @@ Nilaikan <InlineMath math="G'(x) = 2x\sqrt{2 + x^2}" /> pada lima input dari <In
   chartConfig={{ value: { label: "Kadar", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Menilai Kamiran dengan Antiterbitan
+Palang pertama berada pada sifar kerana faktor petua rantai <InlineMath math="2x" /> tidak bergerak pada <InlineMath math="x = 0" />, kemudian palang melonjak pantas apabila kedua-dua <InlineMath math="2x" /> dan <InlineMath math="\sqrt{2 + x^2}" /> meningkat serentak.
 
-Jika <InlineMath math="F'(x)=f(x)" />, Bahagian Kedua Teorem Asas Kalkulus menilai kamiran tentu dengan menolak nilai <InlineMath math="F" /> pada kedua-dua titik hujung:
+## Penilaian dengan Antiterbitan
+
+Jika <InlineMath math="F'(x)=f(x)" />, Bahagian Kedua Teorem Asas Kalkulus menilai kamiran tentu dengan menolak nilai <InlineMath math="F" /> pada kedua-dua titik hujung.
 
 <BlockMath math="\int_{a}^{b} f(x) \, dx = F(b) - F(a)" />
 
-Di sini, <InlineMath math="F(x)" /> ialah satu **antiterbitan** bagi <InlineMath math="f(x)" />. Beza nilainya pada kedua-dua titik hujung memberikan pengumpulan bertanda bagi <InlineMath math="f(x)" /> dari <InlineMath math="a" /> hingga <InlineMath math="b" />. Bagi kamiranan yang tidak negatif, nilai itu juga ialah luas geometri.
+Di sini, <InlineMath math="F(x)" /> ialah mana-mana **antiterbitan** bagi <InlineMath math="f(x)" />, dan bezanya lazim ditulis dengan tatatanda kurungan <InlineMath math="[F(x)]_{a}^{b}" />. Bagi kamiranan tidak negatif, pengumpulan bertanda ini sama dengan luas geometri di bawah lengkung.
 
-Beza itu selalu ditulis dengan tatatanda kurungan <InlineMath math="[F(x)]_{a}^{b}" />, yang bermaksud <InlineMath math="F(b) - F(a)" />.
+**Contoh 1**. Untuk menilai kamiran tentu bagi <InlineMath math="x^2" /> dari <InlineMath math="1" /> hingga <InlineMath math="3" />, cari antiterbitannya iaitu <InlineMath math="\frac{1}{3}x^3" /> lalu tolak nilainya pada kedua-dua had.
 
-**Contoh** <InlineMath math="1" />:
+<MathContainer>
+<BlockMath math="\int_{1}^{3} x^2 \, dx = \left[ \frac{1}{3}x^3 \right]_{1}^{3}" />
+<BlockMath math="= \left( \frac{1}{3}(3)^3 \right) - \left( \frac{1}{3}(1)^3 \right)" />
+<BlockMath math="= \frac{27}{3} - \frac{1}{3} = \frac{26}{3}" />
+</MathContainer>
 
-Cari nilai <InlineMath math="\int_{1}^{3} x^2 \, dx" />.
+**Contoh 2**. Bagi kamiranan linear <InlineMath math="2x - 1" /> dari <InlineMath math="1" /> hingga <InlineMath math="5" />, gunakan antiterbitan <InlineMath math="F(x) = x^2 - x" /> lalu kira <InlineMath math="F(5) - F(1)" />.
 
-**Penyelesaian**:
+<MathContainer>
+<BlockMath math="\int_{1}^{5} (2x-1) \, dx = \left[ x^2 - x \right]_{1}^{5}" />
+<BlockMath math="= (5^2 - 5) - (1^2 - 1)" />
+<BlockMath math="= (25 - 5) - (1 - 1)" />
+<BlockMath math="= 20 - 0 = 20" />
+</MathContainer>
 
-1.  **Cari antiterbitan**: Antiterbitan bagi <InlineMath math="f(x) = x^2" /> ialah <InlineMath math="F(x) = \frac{1}{3}x^3" />.
-2.  **Nilaikan pada had kamiran**: Kira <InlineMath math="F(3) - F(1)" />.
+## Semakan Luas pada Graf
 
-    <MathContainer>
-    <BlockMath math="\int_{1}^{3} x^2 \, dx = \left[ \frac{1}{3}x^3 \right]_{1}^{3}" />
-    <BlockMath math="= \left( \frac{1}{3}(3)^3 \right) - \left( \frac{1}{3}(1)^3 \right)" />
-    <BlockMath math="= \frac{27}{3} - \frac{1}{3} = \frac{26}{3}" />
-    </MathContainer>
+Kamu boleh menyemak kedua-dua jawapan antiterbitan tadi terus dengan luas geometri. Di bawah garis <InlineMath math="y = 2x - 1" /> dari <InlineMath math="1" /> hingga <InlineMath math="5" /> terbentuk sebuah **trapezium** dengan sisi selari <InlineMath math="1" /> dan <InlineMath math="9" /> serta lebar <InlineMath math="4" />.
 
-**Contoh** <InlineMath math="2" />:
-
-Cari nilai <InlineMath math="\int_{1}^{5} (2x-1) \, dx" />.
-
-**Penyelesaian**:
-
-1.  **Cari antiterbitan**: Antiterbitan bagi <InlineMath math="f(x) = 2x - 1" /> ialah <InlineMath math="F(x) = x^2 - x" />.
-2.  **Nilaikan pada had kamiran**: Kira <InlineMath math="F(5) - F(1)" />.
-
-    <MathContainer>
-    <BlockMath math="\int_{1}^{5} (2x-1) \, dx = \left[ x^2 - x \right]_{1}^{5}" />
-    <BlockMath math="= (5^2 - 5) - (1^2 - 1)" />
-    <BlockMath math="= (25 - 5) - (1 - 1)" />
-    <BlockMath math="= 20 - 0 = 20" />
-    </MathContainer>
-
-Teorem Asas Kalkulus mengira kamiran tentu daripada antiterbitan. Cari antiterbitan, kemudian tolak nilainya pada had bawah daripada nilainya pada had atas.
-
-Semak contoh kedua dengan bentuk yang boleh kamu ukur. Di bawah <InlineMath math="y = 2x - 1" /> dari <InlineMath math="1" /> hingga <InlineMath math="5" />, terdapat sebuah trapezium dengan sisi selari <InlineMath math="1" /> dan <InlineMath math="9" /> serta lebar <InlineMath math="4" />: luasnya <InlineMath math="\tfrac{1 + 9}{2} \cdot 4 = 20" />. Antiterbitan memberikan nombor yang sama, iaitu <InlineMath math="F(5) - F(1) = 20 - 0 = 20" /> dengan <InlineMath math="F(x) = x^2 - x" />.
+<BlockMath math="\text{Luas} = \frac{1 + 9}{2} \cdot 4 = 20 = F(5) - F(1)" />
 
 <MathVisual
   title={<><InlineMath math="F(5)" /> tolak <InlineMath math="F(1)" /> ialah luas trapezium</>}
@@ -118,7 +102,11 @@ Semak contoh kedua dengan bentuk yang boleh kamu ukur. Di bawah <InlineMath math
   }}
 />
 
-Contoh pertama berfungsi dengan cara yang sama di bawah lengkung. Rantau di bawah <InlineMath math="y = x^2" /> antara <InlineMath math="x = 1" /> dengan <InlineMath math="x = 3" /> mempunyai luas <InlineMath math="\left[\tfrac13 x^3\right]_1^3 = 9 - \tfrac13 = \tfrac{26}{3}" />. Kamu tidak perlukan segi empat tepat lagi apabila kamu sudah tahu satu antiterbitan.
+Luas trapezium yang diukur sebanyak <InlineMath math="20" /> sepadan tepat dengan beza antiterbitan <InlineMath math="F(5) - F(1)" />. Padanan ini mengesahkan bahawa menolak antiterbitan pada kedua-dua titik hujung menangkap jumlah pengumpulan sepanjang selang.
+
+Kelebihan sebenar teorem ini terserlah pada rantau berlengkung yang tiada rumus luas ringkas, seperti parabola <InlineMath math="y = x^2" /> antara <InlineMath math="x = 1" /> dengan <InlineMath math="x = 3" />.
+
+<BlockMath math="\left[\frac{1}{3} x^3\right]_1^3 = 9 - \frac{1}{3} = \frac{26}{3}" />
 
 <MathVisual
   title={<>Luas di bawah x kuasa dua dari <InlineMath math="1" /> hingga <InlineMath math="3" /></>}
@@ -144,3 +132,5 @@ Contoh pertama berfungsi dengan cara yang sama di bawah lengkung. Rantau di bawa
     ],
   }}
 />
+
+Sebaik sahaja antiterbitan <InlineMath math="\frac{1}{3}x^3" /> diketahui, rantau melengkung pada <InlineMath math="[1, 3]" /> terus memberi luas tepat <InlineMath math="\frac{26}{3}" /> tanpa perlu memotongnya kepada segi empat tepat Riemann.

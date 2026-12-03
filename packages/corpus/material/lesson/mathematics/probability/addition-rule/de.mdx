@@ -7,83 +7,71 @@ export const metadata = {
   subject: "Wahrscheinlichkeit",
 };
 
-## Die Wahrscheinlichkeit für mindestens eines von zwei Ereignissen
+## Bedeutung von Oder im Versuch
 
-Angenommen, wir fragen eine Schulklasse, wie jeder Schüler zur Schule gekommen ist. Anschließend wählen wir einen Schüler zufällig aus und suchen die Wahrscheinlichkeit, dass er mit dem **Fahrrad ODER Motorrad** gekommen ist.
+Die Additionsregel berechnet die Wahrscheinlichkeit dafür, dass mindestens eines von zwei Ereignissen in einem Versuch eintritt. Stell dir vor, du fragst eine Klasse nach dem Schulweg, wählst eine Person zufällig aus und suchst die Wahrscheinlichkeit für **Fahrrad oder Motorrad**.
 
-Das Wort **„ODER“** verbindet die beiden Ereignisse. Mit der Additionsregel berechnen wir die Wahrscheinlichkeit, dass Ereignis <InlineMath math="A" /> eintritt, Ereignis <InlineMath math="B" /> eintritt oder beide eintreten, sofern eine Überschneidung möglich ist.
+Das Wort **„oder“** vereinigt beide Ereignisse zu einer gemeinsamen Ergebnismenge. Mit der Additionsregel bestimmst du die Wahrscheinlichkeit, dass Ereignis <InlineMath math="A" /> eintritt, Ereignis <InlineMath math="B" /> eintritt oder beide gemeinsam auftreten.
 
-Zwei Fälle bestimmen, welche Formel gilt:
+Zwei Fälle legen fest, welche Formel du brauchst:
 
-1.  Die Ereignisse können nicht im selben Versuch auftreten. Sie sind **gegenseitig ausschließend**.
-2.  Die Ereignisse können im selben Versuch auftreten. Sie sind **nicht gegenseitig ausschließend**.
+1.  Die Ereignisse können nicht im selben Versuch auftreten. Sie heißen **gegenseitig ausschließend**.
+2.  Die Ereignisse können im selben Versuch auftreten. Sie heißen **nicht gegenseitig ausschließend**.
 
-Der entscheidende Unterschied ist also, ob sich die beiden Ereignismengen überschneiden.
+Entscheidend ist allein, ob beide Ereignismengen ein gemeinsames Ergebnis teilen.
 
-## Gegenseitig ausschließende Ereignisse
+## Zwei Fälle beim Addieren
 
-Gegenseitig ausschließende Ereignisse, auch _disjunkte_ Ereignisse genannt, können **nicht gemeinsam** in einem Versuch auftreten.
+Bei einer **leeren Schnittmenge** kannst du beide Wahrscheinlichkeiten direkt addieren. Gehört ein Ergebnis zu beiden Ereignissen, steckt seine Wahrscheinlichkeit in beiden Summanden und muss einmal abgezogen werden.
 
-Tritt Ereignis <InlineMath math="A" /> ein, tritt Ereignis <InlineMath math="B" /> nicht ein, und umgekehrt.
+### Ohne Schnittmenge
 
-**Beispiele**:
+Gegenseitig ausschließende Ereignisse, auch _disjunkte_ Ereignisse genannt, können **nicht gemeinsam** in einem Versuch auftreten. Tritt Ereignis <InlineMath math="A" /> ein, bleibt Ereignis <InlineMath math="B" /> ausgeschlossen, und umgekehrt.
+
+Diese Trennung begegnet dir in zwei einfachen Alltagsversuchen:
 
 1.  Ein Münzwurf ergibt entweder „Kopf“ oder „Zahl“, aber nie beides zugleich.
-2.  Zain ist mit dem Motorrad **ODER** mit dem Fahrrad zur Schule gekommen, sofern jeder Schüler nur ein Verkehrsmittel genutzt hat.
+2.  Zain kommt mit dem Motorrad oder mit dem Fahrrad zur Schule, sofern jede Person genau ein Verkehrsmittel nutzt.
 
-Beim Werfen zweier Würfel: das Ereignis „Die Summe ist <InlineMath math="7" />“ **ODER** das Ereignis „Pasch, also gleiche Augenzahl auf beiden Würfeln“.
+Wirf nun zwei Würfel und vergleiche das Ereignis „Die Summe ist <InlineMath math="7" />“ mit dem Ereignis „Pasch, also gleiche Augenzahl auf beiden Würfeln“.
 
 | Ereignis | Ergebnispaare |
 | --- | --- |
 | Die Summe ist <InlineMath math="7" /> | <InlineMath math="(1,6)" />, <InlineMath math="(2,5)" />, <InlineMath math="(3,4)" />, <InlineMath math="(4,3)" />, <InlineMath math="(5,2)" />, <InlineMath math="(6,1)" /> |
 | Pasche | <InlineMath math="(1,1)" />, <InlineMath math="(2,2)" />, <InlineMath math="(3,3)" />, <InlineMath math="(4,4)" />, <InlineMath math="(5,5)" />, <InlineMath math="(6,6)" /> |
 
-Kein geordnetes Paar gehört zu beiden Gruppen. Die Ereignisse sind daher gegenseitig ausschließend.
-
-Sind die Ereignisse <InlineMath math="A" /> und <InlineMath math="B" /> gegenseitig ausschließend, ist ihre Schnittmenge leer. Für „A ODER B“ werden deshalb nur die beiden Einzelwahrscheinlichkeiten addiert.
+Kein geordnetes Paar gehört zu beiden Gruppen, also sind die Ereignisse disjunkt. Weil ihre Schnittmenge leer ist, addierst du für „<InlineMath math="A" /> oder <InlineMath math="B" />“ einfach die beiden Einzelwahrscheinlichkeiten:
 
 <BlockMath math="P(A \text{ oder } B) = P(A) + P(B)" />
 
-**Rechenbeispiel**:
+Rechne das Ergebnis für den Versuch mit zwei Würfeln aus:
 
-Für den Versuch mit zwei Würfeln:
+- Für die Summe <InlineMath math="7" /> umfasst <InlineMath math="P(S=7)" /> genau <InlineMath math="6" /> Paare von insgesamt <InlineMath math="36" />, also <InlineMath math="\frac{6}{36}" />.
+- Für einen Pasch umfasst <InlineMath math="P(\text{Pasch})" /> ebenfalls <InlineMath math="6" /> Paare von <InlineMath math="36" />, also <InlineMath math="\frac{6}{36}" />.
 
-- Wahrscheinlichkeit, dass die Summe <InlineMath math="7" /> (<InlineMath math="P(S=7)" />) ist: Es gibt <InlineMath math="6" /> Paare aus der Gesamtmenge von <InlineMath math="36" />, daher ist die Wahrscheinlichkeit <InlineMath math="6/36" />
-- Wahrscheinlichkeit für einen Pasch (<InlineMath math="P(\text{Pasch})" />): Es gibt <InlineMath math="6" /> Paare unter insgesamt <InlineMath math="36" />, also beträgt die Wahrscheinlichkeit <InlineMath math="6/36" />
-
-Damit beträgt die Wahrscheinlichkeit für die Summe <InlineMath math="7" /> ODER einen Pasch:
+Addiere beide Werte direkt, um die Wahrscheinlichkeit für Summe <InlineMath math="7" /> oder Pasch zu erhalten:
 
 <BlockMath math="\begin{aligned}P(S=7\text{ oder Pasch}) &= P(S=7)+P(\text{Pasch}) \\ &= \frac{6}{36}+\frac{6}{36} \\ &= \frac{12}{36}=\frac{1}{3}\end{aligned}" />
 
-## Nicht gegenseitig ausschließende Ereignisse
+### Schnitt doppelt gezählt
 
-Nicht gegenseitig ausschließende Ereignisse **können gemeinsam** in einem Versuch auftreten. Ihre Ergebnismengen haben also eine Schnittmenge.
+Nicht gegenseitig ausschließende Ereignisse **können gemeinsam** in einem Versuch auftreten, sodass ihre Ergebnismengen eine Schnittmenge besitzen. Ziehst du eine Karte aus einem Standardkartenspiel, überschneiden sich „ein Ass ziehen“ und „eine Herzkarte ziehen (<InlineMath math="\heartsuit" />)“ genau beim Herz-Ass (<InlineMath math="A\heartsuit" />).
 
-**Beispiele**:
-
-1.  Beim Ziehen einer Karte aus einem Standardkartenspiel überschneiden sich die Ereignisse „ein Ass ziehen“ und „eine Herzkarte ziehen (<InlineMath math="\heartsuit" />)“ beim Herz-Ass (<InlineMath math="A\heartsuit" />).
-
-Beim Werfen zweier Würfel: das Ereignis „Die Summe ist <InlineMath math="8" />“ **ODER** das Ereignis „einen Pasch würfeln“.
+Ändere beim Wurf zweier Würfel das erste Ereignis auf „Die Summe ist <InlineMath math="8" />“ und vergleiche es wieder mit einem Pasch.
 
 | Ereignis | Ergebnispaare |
 | --- | --- |
 | Die Summe ist <InlineMath math="8" /> | <InlineMath math="(2,6)" />, <InlineMath math="(3,5)" />, <InlineMath math="(4,4)" />, <InlineMath math="(5,3)" />, <InlineMath math="(6,2)" /> |
 | Pasche | <InlineMath math="(1,1)" />, <InlineMath math="(2,2)" />, <InlineMath math="(3,3)" />, <InlineMath math="(4,4)" />, <InlineMath math="(5,5)" />, <InlineMath math="(6,6)" /> |
 
-Das Paar <InlineMath math="(4,4)" /> gehört zu beiden Gruppen. Die Ereignisse sind daher **nicht gegenseitig ausschließend**.
+Das Paar <InlineMath math="(4,4)" /> liegt in beiden Gruppen, daher sind die Ereignisse **nicht gegenseitig ausschließend**. Addierst du einfach <InlineMath math="P(A) + P(B)" />, zählt die Schnittmenge doppelt: einmal in <InlineMath math="A" /> und einmal in <InlineMath math="B" />.
 
-Warum reicht einfaches Addieren nicht aus?
+Prüfe die einzelnen Anzahlen für „Summe <InlineMath math="8" /> oder Pasch“:
 
-Bei <InlineMath math="P(A) + P(B)" /> wird die Schnittmenge doppelt gezählt: einmal als Teil von <InlineMath math="A" /> und einmal als Teil von <InlineMath math="B" />.
+- Für die Summe <InlineMath math="8" /> gibt es <InlineMath math="5" /> Paare, also hat <InlineMath math="P(S=8)" /> den Wert <InlineMath math="\frac{5}{36}" />.
+- Für einen Pasch gibt es <InlineMath math="6" /> Paare, also hat <InlineMath math="P(\text{Pasch})" /> den Wert <InlineMath math="\frac{6}{36}" />.
 
-Im Beispiel „Summe <InlineMath math="8" /> ODER Pasch“ gilt:
-
-- <InlineMath math="P(S=8)" />: Es gibt <InlineMath math="5" /> Paare, daher beträgt die Wahrscheinlichkeit <InlineMath math="5/36" />
-- <InlineMath math="P(\text{Pasch})" /> sind <InlineMath math="6" /> Paare, nämlich <InlineMath math="6/36" />
-
-Direktes Addieren ergibt <InlineMath math="5/36 + 6/36 = 11/36" />. Das Paar <InlineMath math="(4,4)" /> liegt jedoch in beiden Gruppen. Seine Wahrscheinlichkeit muss einmal abgezogen werden, damit es insgesamt nur einmal zählt.
-
-Im Raster zweier Würfel liegen die Pasche auf einer Diagonale und die Summen <InlineMath math="8" /> auf einer anderen. Sie kreuzen sich bei <InlineMath math="(4, 4)" />, einem Pasch mit Summe <InlineMath math="8" />. Zählst du beide Listen, zählst du diesen Punkt doppelt, also <InlineMath math="P = \frac{6}{36} + \frac{5}{36} - \frac{1}{36} = \frac{10}{36}" />.
+Direktes Addieren liefert <InlineMath math="\frac{11}{36}" />, doch <InlineMath math="(4,4)" /> wurde zweimal gezählt. Im Raster zweier Würfel unten liegen die Pasche auf einer Diagonale und die Summen <InlineMath math="8" /> auf der anderen, bis sie sich bei <InlineMath math="(4, 4)" /> kreuzen.
 
 <MathVisual
   title={<>Pasche und Summe acht teilen ein Ergebnis</>}
@@ -139,7 +127,7 @@ Im Raster zweier Würfel liegen die Pasche auf einer Diagonale und die Summen <I
   }}
 />
 
-Dieselbe Zählung als Diagramm: <InlineMath math="5" /> Pasche, die keine Summe <InlineMath math="8" /> haben, <InlineMath math="4" /> Summen <InlineMath math="8" />, die keine Pasche sind, und <InlineMath math="1" /> Ergebnis in beiden. Die Vereinigung enthält <InlineMath math="5 + 1 + 4 = 10" /> Ergebnisse, genau wie die Formel.
+Der Schnittpunkt <InlineMath math="(4, 4)" /> zeigt dir sofort, dass im Raster genau <InlineMath math="10" /> markierte Punkte liegen, nicht <InlineMath math="11" />. Sieh dir dieselbe Zählung im Kreisdiagramm an, das <InlineMath math="5" /> reine Pasche, <InlineMath math="4" /> reine Summen <InlineMath math="8" /> und <InlineMath math="1" /> gemeinsames Ergebnis trennt.
 
 <MathVisual
   title={<>Die Schnittmenge einmal gezählt</>}
@@ -169,31 +157,35 @@ Dieselbe Zählung als Diagramm: <InlineMath math="5" /> Pasche, die keine Summe 
   }}
 />
 
-## Formel für sich nicht gegenseitig ausschließende Ereignisse
+Addierst du die drei getrennten Teilbereiche, erhältst du exakt <InlineMath math="10" /> verschiedene Ergebnisse:
 
-Für Ereignisse <InlineMath math="A" /> und <InlineMath math="B" />, die sich nicht gegenseitig ausschließen, wird die Wahrscheinlichkeit von „A ODER B“ wie folgt berechnet:
+<BlockMath math="5 + 1 + 4 = 10" />
+
+Das Diagramm verdeutlicht, warum du den Mittelbereich einmal wieder abziehst, nachdem du beide vollen Kreise zusammengezählt hast.
+
+### Schnitt einmal abziehen
+
+Für Ereignisse <InlineMath math="A" /> und <InlineMath math="B" />, die gemeinsam auftreten können, berechnest du die Wahrscheinlichkeit von „<InlineMath math="A" /> oder <InlineMath math="B" />“ mit einer Korrektur:
 
 <BlockMath math="P(A \text{ oder } B) = P(A) + P(B) - P(A \text{ und } B)" />
 
-Der Term <InlineMath math="P(A \text{ und } B)" /> ist die Wahrscheinlichkeit der Schnittmenge, in der <InlineMath math="A" /> und <InlineMath math="B" /> gemeinsam auftreten. Durch einmaliges Subtrahieren wird <Highlight>die Paschzählung korrigiert</Highlight>.
+Der Term <InlineMath math="P(A \text{ und } B)" /> gibt die Wahrscheinlichkeit der Schnittmenge an, in der <InlineMath math="A" /> und <InlineMath math="B" /> zugleich eintreten. Durch einmaliges Subtrahieren wird <Highlight>die Doppelzählung korrigiert</Highlight>.
 
-**Rechenbeispiel**:
+> Zähle kein Ergebnis desselben Versuchs zweimal. Sobald ein Paar beide Bedingungen gleichzeitig erfüllt, ziehst du seine Schnittwahrscheinlichkeit einmal ab, damit jedes Mitglied der Vereinigung genau einfach zählt.
 
-Wir verwenden erneut das Beispiel „Summe <InlineMath math="8" /> ODER Pasch“:
+Setze die Werte aus dem Beispiel „Summe <InlineMath math="8" /> oder Pasch“ ein:
 
-- <InlineMath math="P(S=8) = 5/36" />
-- <InlineMath math="P(\text{Pasch}) = 6/36" />
-- Das Ereignis „Summe <InlineMath math="8" /> UND Pasch“ (<InlineMath math="P(S=8 \text{ und Pasch})" />) enthält genau ein Ergebnis: das Paar <InlineMath math="(4, 4)" />. Seine Wahrscheinlichkeit beträgt <InlineMath math="1/36" />.
+- Für die Summe <InlineMath math="8" /> gilt <InlineMath math="P(S=8)" /> gleich <InlineMath math="\frac{5}{36}" />.
+- Für einen Pasch gilt <InlineMath math="P(\text{Pasch})" /> gleich <InlineMath math="\frac{6}{36}" />.
+- Die Schnittmenge „Summe <InlineMath math="8" /> und Pasch“ enthält nur das Paar <InlineMath math="(4, 4)" />, sodass <InlineMath math="P(S=8 \text{ und Pasch})" /> gleich <InlineMath math="\frac{1}{36}" /> ist.
 
-Damit beträgt die Wahrscheinlichkeit für die Summe <InlineMath math="8" /> ODER einen Pasch:
+Fasse alle drei Brüche mit der allgemeinen Additionsregel zusammen:
 
 <BlockMath math="\begin{aligned}P(S=8\text{ oder Pasch}) &= P(S=8)+P(\text{Pasch}) \\ &\quad-P(S=8\text{ und Pasch}) \\ &= \frac{5}{36}+\frac{6}{36}-\frac{1}{36} \\ &= \frac{10}{36}=\frac{5}{18}\end{aligned}" />
 
-**Die Bedeutung von „ODER“ in der Mathematik**
+In der Mathematik umfasst „<InlineMath math="A" /> oder <InlineMath math="B" />“ drei Möglichkeiten: nur <InlineMath math="A" />, nur <InlineMath math="B" /> oder beide, wenn eine Schnittmenge existiert. Dieses „oder“ ist **inklusiv**, anders als im Alltag, wo „oder“ oft genau eine Wahl verlangt.
 
-In der Mathematik umfasst „<InlineMath math="A" /> oder <InlineMath math="B" />“ drei Möglichkeiten: nur <InlineMath math="A" />, nur <InlineMath math="B" /> oder beide, wenn eine Schnittmenge existiert. Dieses „oder“ ist **inklusiv**. Im Alltag kann „oder“ dagegen manchmal genau eine von zwei Möglichkeiten meinen.
-
-## Auswahl der passenden Formel
+## Passende Formel auswählen
 
 Die beiden Formeln unterscheiden sich in einer Frage, nämlich ob die Ereignisse **im selben Versuch** auftreten können. Die Tabelle ordnet jede Antwort der passenden Formel zu.
 
@@ -202,9 +194,13 @@ Die beiden Formeln unterscheiden sich in einer Frage, nämlich ob die Ereignisse
 | Nein, die Ereignisse überschneiden sich nicht | <InlineMath math="P(A \text{ oder } B) = P(A) + P(B)" /> |
 | Ja, die Ereignisse überschneiden sich | <InlineMath math="P(A \text{ oder } B) = P(A) + P(B) - P(A \text{ und } B)" /> |
 
-Die zweite Formel zieht die Überschneidung ab, weil die Ergebnisse, die zu beiden Ereignissen gehören, doppelt gezählt wurden, einmal für <InlineMath math="A" /> und einmal für <InlineMath math="B" />.
+Die zweite Formel zieht die Überschneidung ab, weil gemeinsame Ergebnisse sowohl in <InlineMath math="A" /> als auch in <InlineMath math="B" /> gezählt werden. Sobald eine Schnittmenge existiert, lassen sich die Balken nicht mehr einfach übereinanderstapeln.
 
-Mit einer Überschneidung stapeln sich die Balken nicht mehr. Pasche haben <InlineMath math="\frac{6}{36}" />, Summen <InlineMath math="8" /> haben <InlineMath math="\frac{5}{36}" />, aber <InlineMath math="(4, 4)" /> gehört zu beiden, also hat eines von beiden <InlineMath math="\frac{6}{36} + \frac{5}{36} - \frac{1}{36} = \frac{10}{36}" />.
+Beim Würfelbeispiel haben Pasche die Wahrscheinlichkeit <InlineMath math="\frac{6}{36}" /> und Summen <InlineMath math="8" /> die Wahrscheinlichkeit <InlineMath math="\frac{5}{36}" />, während <InlineMath math="(4, 4)" /> zu beiden gehört:
+
+<BlockMath math="P(S=8 \text{ oder Pasch}) = \frac{6}{36} + \frac{5}{36} - \frac{1}{36} = \frac{10}{36}" />
+
+Vergleiche die vier Balkenhöhen im Diagramm unten.
 
 <BarChart
   title={<>Zwei sich überschneidende Ereignisse addieren</>}
@@ -214,26 +210,30 @@ Mit einer Überschneidung stapeln sich die Balken nicht mehr. Pasche haben <Inli
   chartConfig={{ value: { label: "Wahrscheinlichkeit", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Übung
+Der Balken „eines von beiden“ endet bei <InlineMath math="\frac{10}{36}" /> und ist genau um die Höhe des Balkens „beides“ (<InlineMath math="\frac{1}{36}" />) kürzer als die bloße Summe der ersten beiden Balken (<InlineMath math="\frac{11}{36}" />). Genau dieser kleine Höhenunterschied entspricht dem Abzug der Schnittmenge.
 
-In einer Klasse mit <InlineMath math="30" /> Schülerinnen und Schülern gehören <InlineMath math="18" /> zur Mathematik-AG, <InlineMath math="14" /> zur Naturwissenschafts-AG und <InlineMath math="8" /> zu beiden Arbeitsgemeinschaften. Eine Person wird zufällig ausgewählt.
+## Anwendung auf Schulgruppen
+
+Prüfe die Regel an dieser Klassenbefragung. In einer Klasse mit <InlineMath math="30" /> Schülerinnen und Schülern gehören <InlineMath math="18" /> zur Mathematik-AG, <InlineMath math="14" /> zur Naturwissenschafts-AG und <InlineMath math="8" /> zu beiden Arbeitsgemeinschaften. Eine Person wird zufällig ausgewählt.
 
 1.  Wie groß ist die Wahrscheinlichkeit, dass die ausgewählte Person zur Mathematik-AG **oder** zur Naturwissenschafts-AG gehört?
 2.  Wie groß ist die Wahrscheinlichkeit, dass sie keiner der beiden Arbeitsgemeinschaften angehört?
 
-### Ausführliche Lösung
-
-**Aufgabe 1**. Sei <InlineMath math="M" /> das Ereignis „gehört zur Mathematik-AG“ und <InlineMath math="S" /> das Ereignis „gehört zur Naturwissenschafts-AG“. Die <InlineMath math="8" /> Personen in beiden Arbeitsgemeinschaften sind in beiden Anzahlen enthalten. Bei <InlineMath math="18+14" /> würden sie deshalb doppelt gezählt. Die allgemeine Additionsregel korrigiert diese Doppelzählung:
+**Aufgabe 1**. Sei <InlineMath math="M" /> das Ereignis „gehört zur Mathematik-AG“ und <InlineMath math="S" /> das Ereignis „gehört zur Naturwissenschafts-AG“. Die <InlineMath math="8" /> Personen in beiden Arbeitsgemeinschaften stehen in beiden Anzahlen, sodass <InlineMath math="18+14" /> sie doppelt zählt. Die allgemeine Additionsregel korrigiert diese Doppelzählung:
 
 <MathContainer>
   <BlockMath math="n(M \cup S)=n(M)+n(S)-n(M \cap S)=18+14-8=24" />
   <BlockMath math="P(M \cup S)=\frac{24}{30}=\frac{4}{5}" />
 </MathContainer>
 
-**Aufgabe 2**. Außerhalb beider Arbeitsgemeinschaften bleiben <InlineMath math="30-24=6" /> Personen. Somit gilt:
+**Aufgabe 2**. Außerhalb beider Arbeitsgemeinschaften bleiben <InlineMath math="30-24=6" /> Personen, sodass du folgende Gegenwahrscheinlichkeit erhältst:
 
 <BlockMath math="P(\text{keine der beiden AGs})=\frac{6}{30}=\frac{1}{5}" />
 
-Die beiden Wahrscheinlichkeiten ergeben <InlineMath math="4/5+1/5=1" />. Damit ist geprüft, dass die Klasse vollständig in zwei komplementäre Gruppen zerlegt wurde: Personen in mindestens einer Arbeitsgemeinschaft und Personen in keiner der beiden.
+Die beiden Wahrscheinlichkeiten ergeben zusammen eins:
 
-Die **Schnittmenge muss genau einmal abgezogen werden**, weil sie bereits in _beiden ursprünglichen Anzahlen_ enthalten ist. Diese **Komplementkontrolle** deckt eine ausgelassene oder doppelt gezählte Gruppe auf, _bevor das Ergebnis übernommen wird_.
+<BlockMath math="\frac{4}{5}+\frac{1}{5}=1" />
+
+Damit prüfst du, dass die Klasse lückenlos in zwei komplementäre Gruppen zerlegt ist: Personen in mindestens einer Arbeitsgemeinschaft und Personen in keiner der beiden.
+
+Die **Schnittmenge muss genau einmal abgezogen werden**, weil sie bereits in _beiden ursprünglichen Anzahlen_ enthalten ist. Diese **Komplementkontrolle** deckt eine ausgelassene oder doppelt gezählte Gruppe auf, _bevor du das Ergebnis übernimmst_.
