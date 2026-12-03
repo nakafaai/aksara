@@ -1,6 +1,18 @@
-You're looking for the least stock A that brings a full tank into the suitable range. Here's the plan: turn concentration into an amount of stock A, find the stock already in the tank, find the stock needed for **the lower end of the range**, then subtract.
+# Given
 
-# Turning ppm into an amount of stock
+The lettuce is in week five with a **target of <InlineMath math="1{,}200\text{ ppm}" /> (suitable range <InlineMath math="1{,}150" /> to <InlineMath math="1{,}250\text{ ppm}" />, bounds included)**. The <InlineMath math="200" />-litre tank currently holds <InlineMath math="120" /> litres at <InlineMath math="700\text{ ppm}" />.
+
+Pak Darto tops the tank up to full with clean water and then adds equal volumes of stock A and stock B, where <InlineMath math="1\text{ ml}" /> of stock A per litre yields <InlineMath math="200\text{ ppm}" />.
+
+# Asked
+
+What is the least amount of stock A in millilitres that must be added so the full tank becomes suitable for week five?
+
+# Solution
+
+> Convert the starting concentration into stock A already inside the tank, compute the stock A needed for the lower bound at full volume, and take the difference.
+
+## Turning ppm into an amount of stock
 
 By rule one, <InlineMath math="1\text{ ml}" /> of stock A in every litre gives <InlineMath math="200\text{ ppm}" />. So **the stock A per litre equals the concentration divided by** <InlineMath math="200" />, and the stock A in the whole tank is that value times the volume.
 
@@ -8,7 +20,7 @@ By rule one, <InlineMath math="1\text{ ml}" /> of stock A in every litre gives <
 \text{stock A already there} &= \frac{700}{200}\cdot120=3.5\cdot120=420\text{ ml}
 \end{aligned}" />
 
-# The lower bound for week five
+## The lower bound for week five
 
 The week-five target is <InlineMath math="1{,}200\text{ ppm}" />, so the solution is suitable from <InlineMath math="1{,}150\text{ ppm}" /> to <InlineMath math="1{,}250\text{ ppm}" />. The question asks for the **least** stock, so reaching the lower bound of <InlineMath math="1{,}150\text{ ppm}" /> is enough, because that bound counts. After adding water, the volume is <InlineMath math="200" /> litres.
 
@@ -17,7 +29,7 @@ The week-five target is <InlineMath math="1{,}200\text{ ppm}" />, so the solutio
 \text{stock A to add} &= 1{,}150-420=730\text{ ml}
 \end{aligned}" />
 
-The chart below works out the full tank's concentration for several amounts of added stock A. **The <InlineMath math="729\text{ ml}" /> bar is still just under the suitable band**, and the <InlineMath math="730\text{ ml}" /> bar touches its lower bound exactly.
+The chart below compares the full tank's concentration for several amounts of added stock A against the suitable band.
 
 <Chart
   title={<>Concentration of the <InlineMath math="200" />-litre tank by stock A added</>}
@@ -33,11 +45,20 @@ The chart below works out the full tank's concentration for several amounts of a
   valueLabel="Concentration (ppm)"
 />
 
-# Checking
+The bars show that **<InlineMath math="729\text{ ml}" /> still sits just shy of the <InlineMath math="1{,}150\text{ ppm}" /> line**, whereas <InlineMath math="730\text{ ml}" /> lands squarely on the lower boundary of the suitable band.
 
-After the top-up, the tank holds <InlineMath math="420+730=1{,}150\text{ ml}" /> of stock A in <InlineMath math="200" /> litres, so the concentration is <InlineMath math="\tfrac{1{,}150}{200}\cdot200=1{,}150\text{ ppm}" />. That's **right on the lower bound and still suitable**. With only <InlineMath math="729\text{ ml}" />, the concentration would be <InlineMath math="1{,}149\text{ ppm}" />, already outside the range.
+## Checking
 
-# The wrong options
+Adding <InlineMath math="730\text{ ml}" /> gives <InlineMath math="1{,}150\text{ ml}" /> of stock A across the full <InlineMath math="200" /> litres, yielding the final concentration below.
+
+<BlockMath math="\begin{aligned}
+\text{total stock A} &= 420+730=1{,}150\text{ ml}\\
+\text{final concentration} &= \frac{1{,}150}{200}\cdot200=1{,}150\text{ ppm}
+\end{aligned}" />
+
+That's **right on the lower bound and still suitable**. With only <InlineMath math="729\text{ ml}" />, the concentration would be <InlineMath math="1{,}149\text{ ppm}" />, already outside the range.
+
+## The wrong options
 
 Each wrong option **picks the wrong target or miscounts the stock**.
 
@@ -46,4 +67,6 @@ Each wrong option **picks the wrong target or miscounts the stock**.
 - <InlineMath math="460\text{ ml}" /> only counts stock for the <InlineMath math="80" /> litres of new water, <InlineMath math="\tfrac{1{,}150}{200}\cdot80" />, as if the old solution were already at <InlineMath math="1{,}150\text{ ppm}" />.
 - <InlineMath math="450\text{ ml}" /> raises <InlineMath math="700" /> to <InlineMath math="1{,}150\text{ ppm}" /> for <InlineMath math="200" /> litres, as if the <InlineMath math="80" /> litres of new water were already at <InlineMath math="700\text{ ppm}" />.
 
-So Pak Darto has to add at least <InlineMath math="730\text{ ml}" /> of stock A (and <InlineMath math="730\text{ ml}" /> of stock B).
+# Answer
+
+**Pak Darto must add at least <InlineMath math="730\text{ ml}" /> of stock A**.

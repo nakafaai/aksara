@@ -1,6 +1,16 @@
-Gesucht ist die längste Unterrichtsstunde, bei der jeder Tag von Montag bis Donnerstag spätestens um 15.00 Uhr endet. Der Plan: Bestimme für jede Art von Tag die Zeit, die für Unterrichtsstunden bleibt, teile durch <InlineMath math="10" />, nimm dann **die strengste Grenze** und runde ab.
+# Gegeben
 
-# Die Zeit für Unterrichtsstunden
+Der Unterricht startet um 07.00 Uhr und muss spätestens um **15.00 Uhr** (<InlineMath math="480" /> Minuten) enden. Montag bis Donnerstag wachsen auf **<InlineMath math="10" /> gleich lange ganzzahlige Stunden**, während Tagesbeginn und Pausen unverändert bleiben: Montag <InlineMath math="40" /> Minuten Fahnenappell, Dienstag bis Donnerstag <InlineMath math="15" /> Minuten Lesen sowie täglich <InlineMath math="15" /> und <InlineMath math="30" /> Minuten Pause.
+
+# Gesucht
+
+Wie viele Minuten darf eine Unterrichtsstunde von Montag bis Donnerstag höchstens dauern, damit die Schule jeden Tag bis 15.00 Uhr endet?
+
+# Lösung
+
+> Ziehe Tagesbeginn und beide Pausen an jeder Tagesart von <InlineMath math="480" /> Minuten ab und runde vom strengeren Limit des Montags auf die nächste ganze Minute ab.
+
+## Die Zeit für Unterrichtsstunden
 
 Von 07.00 Uhr bis 15.00 Uhr sind es <InlineMath math="480" /> Minuten. **Der Tagesbeginn und die Pausen zählen nicht als Unterrichtszeit**, also ziehst du sie ab. Montag bis Donnerstag behalten zwei Pausen nach denselben Stunden wie bisher, und beide liegen noch vor der Stunde <InlineMath math="10" />.
 
@@ -9,7 +19,7 @@ Von 07.00 Uhr bis 15.00 Uhr sind es <InlineMath math="480" /> Minuten. **Der Tag
 \text{Dienstag bis Donnerstag} &: 480-15-15-30=420\text{ min}
 \end{aligned}" />
 
-# Die Grenze für eine Stunde
+## Die Grenze für eine Stunde
 
 Zehn gleich lange Stunden müssen in diese Zeit passen.
 
@@ -36,12 +46,23 @@ Das Diagramm berechnet, wann die Schule endet, in Minuten nach 07.00 Uhr, für m
   valueLabel="Minuten nach 07.00 Uhr"
 />
 
-# Probe
+Der Montagsbalken überschreitet die 15.00-Uhr-Linie genau beim Schritt von <InlineMath math="39" /> Minuten (<InlineMath math="475" /> Minuten) auf <InlineMath math="40" /> Minuten (<InlineMath math="485" /> Minuten), weshalb allein der Montag die Obergrenze setzt.
 
-Mit Stunden von <InlineMath math="39" /> Minuten endet der Montag <InlineMath math="40+390+45=475" /> Minuten nach 07.00 Uhr, also um 14.55 Uhr. Mit Stunden von <InlineMath math="40" /> Minuten endet er <InlineMath math="40+400+45=485" /> Minuten nach 07.00 Uhr, also um 15.05 Uhr, **<InlineMath math="5" /> Minuten zu spät**. Dienstag bis Donnerstag enden mit <InlineMath math="39" /> Minuten um 14.30 Uhr, das passt.
+## Probe
 
-# Typische Fehler
+Vergleiche die gesamte Montagszeit bei <InlineMath math="39" /> und <InlineMath math="40" /> Minuten pro Stunde.
+
+<BlockMath math="\begin{aligned}
+t=39 &: 40+390+45=475\text{ min (14.55 Uhr)} \\
+t=40 &: 40+400+45=485\text{ min (15.05 Uhr)}
+\end{aligned}" />
+
+Bei <InlineMath math="40" /> Minuten endet der Montag **<InlineMath math="5" /> Minuten zu spät**, während Dienstag bis Donnerstag bei <InlineMath math="39" /> Minuten bereits um 14.30 Uhr schließen.
+
+## Typische Fehler
 
 Wenn du **nur die Zeile für Dienstag bis Donnerstag nimmst**, kommst du auf <InlineMath math="42" /> Minuten, aber der Montag würde mit <InlineMath math="42" /> Minuten erst um 15.25 Uhr enden. Rundest du <InlineMath math="39{,}5" /> auf, bekommst du <InlineMath math="40" /> Minuten, und der Montag wird zu lang.
 
-Eine Unterrichtsstunde darf also höchstens <InlineMath math="39" /> Minuten dauern.
+# Antwort
+
+Eine Unterrichtsstunde von Montag bis Donnerstag darf höchstens **<InlineMath math="39" /> Minuten** dauern.

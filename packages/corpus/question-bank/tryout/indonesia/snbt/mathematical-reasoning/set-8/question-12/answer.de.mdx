@@ -1,17 +1,27 @@
-Du zählst alle Baumzahlen, deren Gewinn <InlineMath math="\text{Rp}30{.}720{.}000" /> erreicht. Entscheidend ist, dass **der Gewinn zwei Formeln hat**: eine für höchstens <InlineMath math="40" /> Bäume und eine für mindestens <InlineMath math="40" /> Bäume. So gehst du vor: Stelle beide Formeln auf, löse die Bedingung in jedem Bereich und füge die Ergebnisse zusammen.
+# Gegeben
 
-# Zwei Gewinnformeln
+Pak Darmo kann eine ganze Baumzahl <InlineMath math="n" /> von <InlineMath math="1" /> bis <InlineMath math="70" /> pflanzen. **Der Ertrag pro Baum** beträgt bis <InlineMath math="40" /> Bäume <InlineMath math="120\text{ kg}" /> und sinkt über <InlineMath math="40" /> Bäumen um <InlineMath math="2\text{ kg}" /> pro zusätzlichem Baum. Verkaufspreis ist <InlineMath math="\text{Rp}8{.}000" /> pro Kilogramm, Pflege <InlineMath math="\text{Rp}96{.}000" /> pro Baum, Zielgewinn mindestens <InlineMath math="\text{Rp}30{.}720{.}000" />.
 
-Für <InlineMath math="n" /> höchstens <InlineMath math="40" /> trägt jeder Baum <InlineMath math="120\text{ kg}" />, bringt also <InlineMath math="120\cdot8{.}000-96{.}000=864{.}000" /> Rupiah ein. Für <InlineMath math="n" /> mindestens <InlineMath math="40" /> trägt jeder Baum <InlineMath math="200-2n" /> Kilogramm:
+# Gesucht
+
+Wie viele mögliche Baumzahlen bringen in einer Saison mindestens <InlineMath math="\text{Rp}30{.}720{.}000" /> Gewinn?
+
+# Lösung
+
+> Trenne die Gewinnformel in die Bereiche bis vierzig Bäume und ab vierzig Bäumen, löse die Ungleichung in jedem Bereich einzeln und verbinde beide Bereiche ohne doppeltes Zählen der Grenze vierzig.
+
+## Zwei Gewinnformeln
+
+Für <InlineMath math="n" /> höchstens <InlineMath math="40" /> trägt jeder Baum <InlineMath math="120\text{ kg}" /> und bringt netto <InlineMath math="864{.}000" /> Rupiah pro Baum ein. Für <InlineMath math="n" /> mindestens <InlineMath math="40" /> trägt jeder Baum <InlineMath math="200-2n" /> Kilogramm:
 
 <BlockMath math="\begin{aligned}
-n\le40: \ \text{Gewinn}&=864{.}000n\\
+n\le40: \ \text{Gewinn}&=(120\cdot8{.}000-96{.}000)n=864{.}000n\\
 n\ge40: \ \text{Gewinn}&=8{.}000n(200-2n)-96{.}000n=16{.}000n(94-n)
 \end{aligned}" />
 
 Beide Formeln liefern bei <InlineMath math="n=40" /> denselben Wert, nämlich <InlineMath math="34{.}560{.}000" />, **sie passen also zusammen**.
 
-# Der Bereich über vierzig Bäumen
+## Der Bereich über vierzig Bäumen
 
 Für <InlineMath math="n" /> mindestens <InlineMath math="40" /> teilst du beide Seiten durch <InlineMath math="16{.}000" />:
 
@@ -24,7 +34,7 @@ n^2-94n+1{.}920&\le0\\
 
 Das gilt für <InlineMath math="n" /> von <InlineMath math="30" /> bis <InlineMath math="64" />. Aber **diese Formel gilt nur für mindestens vierzig Bäume**, du behältst also nur <InlineMath math="n" /> von <InlineMath math="40" /> bis <InlineMath math="64" />. Die obere Grenze <InlineMath math="64" /> liegt noch unter der Kapazität des Gartens von <InlineMath math="70" />.
 
-# Der Bereich bis vierzig Bäume
+## Der Bereich bis vierzig Bäume
 
 Für <InlineMath math="n" /> höchstens <InlineMath math="40" /> nimmst du die erste Formel:
 
@@ -49,12 +59,27 @@ Das Diagramm zeigt den Gewinn für jede gerade Baumzahl von <InlineMath math="30
   valueLabel="Gewinn (Rupiah)"
 />
 
-# Beide Bereiche zusammen
+Der lineare Anstieg bis <InlineMath math="40" /> Bäume und der anschließende Bogen zeigen klar, warum der gültige Bereich erst bei <InlineMath math="36" /> und nicht bei <InlineMath math="30" /> Bäumen beginnt.
 
-Zusammen ergeben beide Bereiche <InlineMath math="n" /> von <InlineMath math="36" /> bis <InlineMath math="64" />, wobei <InlineMath math="40" /> **nur einmal zählt**. Das sind <InlineMath math="64-36+1=29" /> Möglichkeiten.
+## Beide Bereiche zusammen
 
-Prüfe alle vier Ränder. <InlineMath math="864{.}000\cdot35=30{.}240{.}000" /> reicht nicht, <InlineMath math="864{.}000\cdot36=31{.}104{.}000" /> reicht. <InlineMath math="16{.}000\cdot64\cdot30=30{.}720{.}000" /> erfüllt die Bedingung genau, <InlineMath math="16{.}000\cdot65\cdot29=30{.}160{.}000" /> reicht nicht.
+Zusammen ergeben beide Bereiche <InlineMath math="n" /> von <InlineMath math="36" /> bis <InlineMath math="64" />, wobei <InlineMath math="40" /> **nur einmal zählt**:
+
+<BlockMath math="64-36+1=29" />
+
+Prüfe alle vier Ränder zur Kontrolle:
+
+<BlockMath math="\begin{aligned}
+n=35: \quad 864{.}000\cdot35&=30{.}240{.}000\\
+n=36: \quad 864{.}000\cdot36&=31{.}104{.}000\\
+n=64: \quad 16{.}000\cdot64\cdot30&=30{.}720{.}000\\
+n=65: \quad 16{.}000\cdot65\cdot29&=30{.}160{.}000
+\end{aligned}" />
+
+Bei <InlineMath math="35" /> und <InlineMath math="65" /> Bäumen reicht der Gewinn nicht aus, während <InlineMath math="36" /> Bäume über der Grenze liegen und <InlineMath math="64" /> Bäume sie genau erreichen.
 
 Wer die quadratische Formel für alle Baumzahlen nutzt, kommt auf <InlineMath math="35" /> Möglichkeiten, von <InlineMath math="30" /> bis <InlineMath math="64" />. Wer <InlineMath math="64" /> Bäume weglässt, weil der Gewinn dort nur gleich der Grenze ist, kommt auf <InlineMath math="28" />, obwohl mindestens die Gleichheit einschließt.
 
-Es gibt also <InlineMath math="29" /> mögliche Baumzahlen mit einem Gewinn von mindestens <InlineMath math="\text{Rp}30{.}720{.}000" />.
+# Antwort
+
+**Es gibt <InlineMath math="29" /> mögliche Baumzahlen mit einem Gewinn von mindestens <InlineMath math="\text{Rp}30{.}720{.}000" /> in einer Saison**.

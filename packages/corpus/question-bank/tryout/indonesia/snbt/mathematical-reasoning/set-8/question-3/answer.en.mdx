@@ -1,15 +1,26 @@
-All four statements depend on one thing: **how many days one cylinder actually lasts**. A cylinder is only swapped in the morning, so that number is always whole, and gas that isn't enough for a full day is lost. So first work out how long each cylinder lasts, then test each statement.
+# Given
 
-# How long a cylinder lasts at the current use
+Under normal operation, the big stove runs <InlineMath math="3\text{ hours}" /> (<InlineMath math="0.3\text{ kg}" /> per hour) and the small stove <InlineMath math="7\text{ hours}" /> (<InlineMath math="0.1\text{ kg}" /> per hour). Starting <InlineMath math="16" /> July, the **<InlineMath math="5.5\text{ kg}" /> cylinder** rises from <InlineMath math="\text{Rp}87{,}000" /> to <InlineMath math="\text{Rp}93{,}000" />, while the **<InlineMath math="12\text{ kg}" /> cylinder** rises from <InlineMath math="\text{Rp}196{,}000" /> to <InlineMath math="\text{Rp}224{,}000" />.
 
-The daily use is <InlineMath math="0.3\cdot3+0.1\cdot7=1.6\text{ kg}" />. A cylinder stays as long as its gas covers a full day, so **the number of days is the quotient rounded down**:
+# Asked
+
+Determine whether each of the four statements about daily costs and lost gas for both cylinder sizes is true or false.
+
+# Solution
+
+> Round down the usable days of each cylinder because partial-day remainders are lost at swaps, then compare the true daily costs and exact leftover amounts side by side.
+
+## How long a cylinder lasts at the current use
+
+A cylinder stays as long as its gas covers a full day, so **the number of days is the quotient rounded down**. Compute daily burn first, then find each cylinder's lifespan.
 
 <BlockMath math="\begin{aligned}
-5.5\text{ kg}: 3\cdot1.6&=4.8\le5.5 < 4\cdot1.6=6.4 \text{, so } 3\text{ days, } 0.7\text{ kg left}\\
-12\text{ kg}: 7\cdot1.6&=11.2\le12 < 8\cdot1.6=12.8 \text{, so } 7\text{ days, } 0.8\text{ kg left}
+\text{daily use} &: 0.3\cdot3+0.1\cdot7=1.6\text{ kg} \\
+5.5\text{ kg} &: 3\cdot1.6=4.8\le5.5 < 4\cdot1.6=6.4 \text{, so } 3\text{ days, } 0.7\text{ kg left} \\
+12\text{ kg} &: 7\cdot1.6=11.2\le12 < 8\cdot1.6=12.8 \text{, so } 7\text{ days, } 0.8\text{ kg left}
 \end{aligned}" />
 
-# Costs before and after the price rise
+## Costs before and after the price rise
 
 The cost per day is the price of a cylinder divided by the days it lasts:
 
@@ -37,7 +48,9 @@ The chart below compares both cylinders' cost per day before and after the price
   valueLabel="Cost per day (rupiah)"
 />
 
-# A slightly larger daily use
+The steeper jump of the <InlineMath math="12\text{ kg}" /> bar from <InlineMath math="\text{Rp}28{,}000" /> to <InlineMath math="\text{Rp}32{,}000" /> flips the ranking so that from <InlineMath math="16" /> July the <InlineMath math="5.5\text{ kg}" /> cylinder saves <InlineMath math="\text{Rp}1{,}000" /> per day.
+
+## A slightly larger daily use
 
 If the small stove runs for <InlineMath math="8\text{ hours}" />, the daily use becomes <InlineMath math="0.9+0.8=1.7\text{ kg}" />. Check how long the <InlineMath math="12\text{ kg}" /> cylinder lasts:
 
@@ -45,8 +58,10 @@ If the small stove runs for <InlineMath math="8\text{ hours}" />, the daily use 
 
 The cylinder still lasts <InlineMath math="7" /> days, so the cost stays <InlineMath math="\tfrac{196{,}000}{7}=28{,}000" /> rupiah a day. The third statement is true. The extra use **only shrinks the lost gas**, from <InlineMath math="0.8\text{ kg}" /> to <InlineMath math="0.1\text{ kg}" />, without changing the number of days.
 
-# Gas lost at each swap
+## Gas lost at each swap
 
 From the first step, the <InlineMath math="12\text{ kg}" /> cylinder leaves <InlineMath math="0.8\text{ kg}" />, while the <InlineMath math="5.5\text{ kg}" /> cylinder leaves <InlineMath math="0.7\text{ kg}" />. So **the big cylinder actually loses more gas** at each swap, and the fourth statement is false. The big cylinder does lose a smaller share of what it holds, but the statement compares amounts of gas, not shares.
 
-So the first statement is true, the second is false, the third is true, and the fourth is false.
+# Answer
+
+The verdicts for the four statements in order are **true, false, true, and false**.

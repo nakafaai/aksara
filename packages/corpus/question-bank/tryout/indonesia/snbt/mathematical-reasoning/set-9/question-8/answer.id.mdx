@@ -1,14 +1,33 @@
-Jumlah anggota keenam tim adalah <InlineMath math="9+10+12+12+13+14=70" /> orang, tetapi menghitung kursi saja tidak cukup. **Satu tim tidak boleh dipecah**, dan batas pukul 08.30 membatasi banyak perjalanan. Rencananya: cari batas perjalanan, cari berapa tim yang muat dalam satu perjalanan, lalu coba rencana dari yang termurah.
+# Diketahui
 
-# Batas perjalanan sampai pukul delapan tiga puluh
+Enam tim lomba menunggu di stasiun pukul 07.00 dengan anggota <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, <InlineMath math="12" />, <InlineMath math="13" />, dan <InlineMath math="14" /> orang (total <InlineMath math="70" /> orang). **Satu tim tidak boleh dipecah**, boleh digabung dengan tim lain dalam satu perjalanan, dan semua tim harus tiba paling lambat pukul 08.30.
+
+Armada terdiri atas <InlineMath math="1" /> bus (<InlineMath math="30" /> kursi, <InlineMath math="25" /> menit, <InlineMath math="\text{Rp}150{.}000{,}00" />) dan <InlineMath math="2" /> minibus (<InlineMath math="14" /> kursi, <InlineMath math="20" /> menit, <InlineMath math="\text{Rp}65{.}000{,}00" />).
+
+# Ditanyakan
+
+Berapa biaya antar-jemput paling murah agar keenam tim tiba di gedung paling lambat pukul 08.30 tanpa memecah tim?
+
+# Penyelesaian
+
+> Tentukan dulu batas banyak perjalanan hingga pukul 08.30 dan kapasitas maksimum dalam jumlah tim per kendaraan, lalu uji kombinasi perjalanan yang mengangkut keenam tim untuk mencari biaya terkecil.
+
+## Batas perjalanan sampai pukul delapan tiga puluh
 
 Bus berangkat pukul 07.00 dan 07.50, lalu tiba pukul 07.25 dan 08.15. Keberangkatan berikutnya pukul 08.40 sudah terlambat. Setiap minibus berangkat pukul 07.00 dan 07.40, sedangkan keberangkatan pukul 08.20 baru tiba pukul 08.40. Jadi **paling banyak ada dua perjalanan bus dan empat perjalanan minibus**.
 
-# Banyak tim dalam satu perjalanan
+## Banyak tim dalam satu perjalanan
 
 Dua tim terkecil saja sudah <InlineMath math="9+10=19" /> orang, lebih dari <InlineMath math="14" /> kursi minibus. Jadi **satu perjalanan minibus hanya bisa membawa satu tim**.
 
-Tiga tim terkecil sudah <InlineMath math="9+10+12=31" /> orang, lebih dari <InlineMath math="30" /> kursi bus. Jadi satu perjalanan bus paling banyak membawa dua tim. Dua tim mana pun muat di bus, karena dua tim terbesar hanya <InlineMath math="13+14=27" /> orang.
+Untuk bus berkapasitas <InlineMath math="30" /> kursi, periksa tiga tim terkecil dan dua tim terbesar:
+
+<BlockMath math="\begin{aligned}
+\text{tiga tim terkecil} &: 9+10+12=31>30 \\
+\text{dua tim terbesar} &: 13+14=27\le30
+\end{aligned}" />
+
+Jadi satu perjalanan bus paling banyak membawa dua tim, dan dua tim mana pun pasti muat di bus.
 
 Grafik berikut menaruh setiap tim di samping kapasitas minibus. **Setiap batang muat sendirian, tetapi dua batang terkecil saja sudah <InlineMath math="19" /> orang**, jadi satu minibus hanya bisa membawa satu tim.
 
@@ -24,7 +43,9 @@ Grafik berikut menaruh setiap tim di samping kapasitas minibus. **Setiap batang 
   valueLabel="Banyak orang"
 />
 
-# Rencana termurah
+Karena setiap tim berada di atas setengah kapasitas minibus, masalah kursi berubah langsung menjadi masalah banyak tim per perjalanan.
+
+## Rencana termurah
 
 Misalkan ada <InlineMath math="b" /> perjalanan bus dan <InlineMath math="m" /> perjalanan minibus. Keenam tim harus terangkut, jadi <InlineMath math="2b+m\ge6" />, dengan <InlineMath math="b\le2" /> dan <InlineMath math="m\le4" />. Coba setiap nilai <InlineMath math="b" />.
 
@@ -34,9 +55,11 @@ b=1 &: m\ge4, \quad \text{biaya }150{.}000+4\times65{.}000=410{.}000 \\
 b=2 &: m\ge2, \quad \text{biaya }2\times150{.}000+2\times65{.}000=430{.}000
 \end{aligned}" />
 
-Jadi **satu perjalanan bus dan empat perjalanan minibus** memberi biaya terkecil, yaitu <InlineMath math="\text{Rp}410{.}000{,}00" />. Contoh pengaturannya: bus membawa tim <InlineMath math="13" /> dan <InlineMath math="14" /> orang (<InlineMath math="27" /> orang), lalu empat perjalanan minibus membawa tim <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, dan <InlineMath math="12" /> orang. Cek waktunya: bus tiba pukul 07.25, dan minibus tiba pukul 07.20 dan 08.00. Semuanya tepat waktu.
+Jadi **satu perjalanan bus dan empat perjalanan minibus** memberi biaya terkecil, yaitu <InlineMath math="\text{Rp}410{.}000{,}00" />.
 
-# Pilihan yang keliru
+Contoh pengaturannya: bus membawa tim <InlineMath math="13" /> dan <InlineMath math="14" /> orang (<InlineMath math="27" /> orang), lalu empat perjalanan minibus membawa tim <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, dan <InlineMath math="12" /> orang. Bus tiba pukul 07.25 dan minibus tiba pukul 07.20 serta 08.00, semuanya tepat waktu.
+
+## Pilihan yang keliru
 
 Pilihan yang lebih murah **hanya menghitung kursi** atau melupakan batas waktu.
 
@@ -45,4 +68,6 @@ Pilihan yang lebih murah **hanya menghitung kursi** atau melupakan batas waktu.
 - <InlineMath math="\text{Rp}365{.}000{,}00" /> memakai <InlineMath math="2" /> bus dan <InlineMath math="1" /> minibus (<InlineMath math="74" /> kursi), padahal lima tim di dua bus membuat salah satu bus membawa tiga tim.
 - <InlineMath math="\text{Rp}390{.}000{,}00" /> memakai <InlineMath math="6" /> minibus, satu tim per perjalanan, padahal minibus hanya sempat <InlineMath math="4" /> perjalanan sebelum pukul 08.30.
 
-Jadi, biaya antar-jemput paling murah untuk keenam tim itu adalah <InlineMath math="\text{Rp}410{.}000{,}00" />.
+# Jawaban
+
+**Biaya antar-jemput paling murah untuk keenam tim itu adalah <InlineMath math="\text{Rp}410{.}000{,}00" />**.

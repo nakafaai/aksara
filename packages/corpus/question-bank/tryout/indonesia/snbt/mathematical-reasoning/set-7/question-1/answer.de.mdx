@@ -1,12 +1,22 @@
-Gesucht ist die Reihenfolge der drei Tätigkeiten, bei der der Akku um 16.30 Uhr so voll wie möglich ist. Der Plan: Erst klärst du, **wann die Nutzung am wenigsten kostet und wann das Laden am schnellsten geht**. Dann rechnest du die beste Reihenfolge aus und vergleichst sie mit allen anderen.
+# Gegeben
 
-# Warum die Reihenfolge zählt
+Um 13.00 Uhr steht Naras Akku bei **<InlineMath math="22\%" />**. Bis 16.30 Uhr spielt sie <InlineMath math="1" /> Stunde (volle Rate <InlineMath math="30\%" /> pro Stunde), liest <InlineMath math="1" /> Stunde (volle Rate <InlineMath math="10\%" /> pro Stunde) und lädt <InlineMath math="1{,}5" /> Stunden im Standby (<InlineMath math="4\%" /> Verbrauch, <InlineMath math="40\%" /> Ladung pro Stunde unter <InlineMath math="80\%" />). **Der Energiesparmodus halbiert Spiel- und Leseverbrauch** bei höchstens <InlineMath math="20\%" />.
+
+# Gesucht
+
+Wie hoch kann Naras Akkustand um 16.30 Uhr bei optimaler Reihenfolge dieser drei Zeitblöcke höchstens sein?
+
+# Lösung
+
+> Lege die verbrauchenden Tätigkeiten vor das Laden, damit Spielen und Lesen möglichst lange im Sparmodus unter <InlineMath math="20\%" /> laufen, ohne dass der Akku leer wird.
+
+## Warum die Reihenfolge zählt
 
 Zwei Regeln machen die Reihenfolge wichtig. Erstens **halbiert der Energiesparmodus den Verbrauch beim Spielen und Lesen**, aber nur, solange der Akku bei <InlineMath math="20\%" /> oder darunter liegt. Spielen und Lesen sind also billiger, wenn der Akku schon leer ist. Zweitens lädt das Ladegerät <InlineMath math="40\%" /> pro Stunde nur, solange der Akku unter <InlineMath math="80\%" /> liegt. Laden geht also am schnellsten, wenn der Akku niedrig ist.
 
 Beide Regeln zeigen in dieselbe Richtung: **erst den Akku leeren, zuletzt laden**. Du musst trotzdem prüfen, dass das Handy unterwegs nicht ausgeht.
 
-# Zuerst spielen und lesen
+## Zuerst spielen und lesen
 
 Fang mit dem Spielen an. Der Akku fällt von <InlineMath math="22\%" /> auf <InlineMath math="20\%" /> mit der vollen Rate von <InlineMath math="30\%" /> pro Stunde. Sobald er bei <InlineMath math="20\%" /> ist, **schaltet sich der Energiesparmodus ein, und Spielen kostet nur noch <InlineMath math="15\%" /> pro Stunde**. Sei <InlineMath math="t" /> die Zeit, bis der Akku <InlineMath math="20\%" /> erreicht.
 
@@ -17,7 +27,7 @@ t &= \frac{22-20}{30}\text{ h}=\frac{1}{15}\text{ h}=4\text{ min} \\
 
 Das Lesen läuft danach ganz im Energiesparmodus mit <InlineMath math="5\%" /> pro Stunde, der Akku sinkt also von <InlineMath math="6\%" /> auf <InlineMath math="1\%" />. Das Handy geht nicht aus. Liest du vor dem Spielen, landest du ebenfalls bei <InlineMath math="1\%" />: Das Lesen bringt den Akku auf <InlineMath math="16\%" />, danach bringt ihn das Spielen mit der Sparrate von <InlineMath math="15\%" /> pro Stunde auf <InlineMath math="1\%" />.
 
-# Zuletzt laden
+## Zuletzt laden
 
 Beim Laden ohne Nutzung ist das Handy im Standby. Deshalb **steigt der Akku um <InlineMath math="40\%-4\%=36\%" /> pro Stunde**. Der Energiesparmodus ändert die Standby-Rate nicht.
 
@@ -25,7 +35,7 @@ Beim Laden ohne Nutzung ist das Handy im Standby. Deshalb **steigt der Akku um <
 
 Der Akku bleibt die ganze Zeit unter <InlineMath math="80\%" />, also gilt die Rate von <InlineMath math="40\%" /> pro Stunde für alle <InlineMath math="1{,}5" /> Stunden.
 
-# Alle Reihenfolgen im Vergleich
+## Alle Reihenfolgen im Vergleich
 
 Das Laden über <InlineMath math="1{,}5" /> Stunden bringt immer <InlineMath math="54\%" />, weil der Akku in keiner Reihenfolge beim Laden <InlineMath math="80\%" /> erreicht. **Der einzige Unterschied ist, wie viel vom Spielen und Lesen im Energiesparmodus passiert**.
 
@@ -50,11 +60,15 @@ Das Diagramm fasst die Tabelle zusammen. **Die zwei höchsten Balken legen das L
   valueLabel="Akku (%)"
 />
 
-# Die falschen Antworten
+Die Balken zeigen einen Vorsprung von <InlineMath math="19\%" /> zwischen dem späten Laden (<InlineMath math="55\%" />) und dem frühen Laden (<InlineMath math="36\%" />), allein weil beide Aktivitäten unter der <InlineMath math="20\%" />-Grenze ablaufen.
+
+## Die falschen Antworten
 
 - <InlineMath math="36\%" /> entsteht, wenn du **zuerst lädst**. Du bekommst den Wert auch, wenn du den Energiesparmodus übersiehst: Spielen und Lesen mit voller Rate verbrauchen <InlineMath math="40\%" />, mehr als <InlineMath math="22\%" />, und die beste Reihenfolge scheint das Handy auszuschalten.
 - <InlineMath math="40\%" /> ist das Ergebnis von Lesen, Laden und dann Spielen.
 - <InlineMath math="50\%" /> ist das Ergebnis von Spielen, Laden und dann Lesen.
 - <InlineMath math="61\%" /> entsteht, wenn du vergisst, dass das Handy im Standby auch beim Laden <InlineMath math="4\%" /> pro Stunde verbraucht. Dann zählst du <InlineMath math="40\%\cdot1{,}5=60\%" /> dazu.
 
-Der Akku kann um 16.30 Uhr also höchstens bei <InlineMath math="55\%" /> stehen, wenn Nara zuerst spielt und liest und zuletzt lädt.
+# Antwort
+
+Naras Akku erreicht um 16.30 Uhr höchstens **<InlineMath math="55\%" />**, wenn Spielen und Lesen vor dem Laden stattfinden.

@@ -1,6 +1,16 @@
-You're looking for the time Dimas's phone dies. The plan: follow the battery stage by stage from 19.00, and every time it passes <InlineMath math="20\%" />, **check whether power saving mode switches on or off**, because that changes the rate.
+# Given
 
-# Video then gaming until saving mode
+At 19.00 Dimas's battery is **<InlineMath math="70\%" />**. He watches video (<InlineMath math="20\%" /> per hour) until 20.30, then games continuously (<InlineMath math="30\%" /> per hour, or <InlineMath math="15\%" /> per hour in saving mode at <InlineMath math="20\%" /> or below). From **21.30 to 22.00** the charger (<InlineMath math="40\%" /> per hour below <InlineMath math="80\%" />) stays plugged in while he keeps gaming.
+
+# Asked
+
+At what time does Dimas's phone run out of battery and shut off?
+
+# Solution
+
+> Track the battery stage by stage and mark every crossing of the <InlineMath math="20\%" /> boundary, because power saving mode flips on or off immediately at that level.
+
+## Video then gaming until saving mode
 
 An hour and a half of video uses <InlineMath math="20\%\cdot1.5=30\%" />, so at 20.30 the battery is at <InlineMath math="40\%" />. Gaming at the full <InlineMath math="30\%" /> per hour takes it to <InlineMath math="20\%" /> in <InlineMath math="\frac{20}{30}" /> of an hour, which is <InlineMath math="40" /> minutes, so at 21.10. After that, **power saving mode turns on and gaming uses only <InlineMath math="15\%" /> per hour**.
 
@@ -8,7 +18,7 @@ An hour and a half of video uses <InlineMath math="20\%\cdot1.5=30\%" />, so at 
 
 At 21.30, when the charger goes in, the battery is at <InlineMath math="15\%" />.
 
-# Charging while gaming
+## Charging while gaming
 
 While the battery is at <InlineMath math="20\%" /> or less, it changes by <InlineMath math="40\%-15\%=25\%" /> per hour. Rising from <InlineMath math="15\%" /> to <InlineMath math="20\%" /> takes <InlineMath math="\frac{5}{25}" /> of an hour, which is <InlineMath math="12" /> minutes, so it's done at 21.42.
 
@@ -18,15 +28,17 @@ Above <InlineMath math="20\%" />, **saving mode switches off, so gaming is back 
 
 At 22.00, when the charger comes out, the battery is at <InlineMath math="23\%" />.
 
-# Gaming until the phone dies
+## Gaming until the phone dies
 
 From <InlineMath math="23\%" /> to <InlineMath math="20\%" />, gaming uses the full rate, so it takes <InlineMath math="\frac{3}{30}" /> of an hour, which is <InlineMath math="6" /> minutes, until 22.06. Then **saving mode turns on again**, and the last <InlineMath math="20\%" /> runs out at <InlineMath math="15\%" /> per hour.
 
 <BlockMath math="\frac{20}{15}\text{ h}=1\text{ h }20\text{ min}" />
 
-The phone dies at 22.06 plus <InlineMath math="1" /> hour <InlineMath math="20" /> minutes, which is 23.26.
+The phone dies at 22.06 plus <InlineMath math="1" /> hour <InlineMath math="20" /> minutes, which is 23.26. As a check, add up every stage in minutes.
 
-As a check, add up all the stages: <InlineMath math="90+40+20+12+18+6+80=266" /> minutes, and 19.00 plus <InlineMath math="266" /> minutes is indeed 23.26.
+<BlockMath math="90+40+20+12+18+6+80=266\text{ min}" />
+
+Adding <InlineMath math="266" /> minutes to 19.00 indeed lands at 23.26.
 
 The chart below follows Dimas's battery every <InlineMath math="15" /> minutes. **The line crosses the <InlineMath math="20\%" /> limit three times**, and each crossing changes its slope, until the phone dies between 23.15 and 23.30.
 
@@ -41,11 +53,15 @@ The chart below follows Dimas's battery every <InlineMath math="15" /> minutes. 
   valueLabel="Battery (%)"
 />
 
-# The wrong options
+Each time the battery curve crosses the flat <InlineMath math="20\%" /> reference line, its slope visibly shifts before reaching zero between 23.15 and 23.30.
+
+## The wrong options
 
 - 22.30 comes from **ignoring power saving mode completely**: the battery at 22.00 is taken as <InlineMath math="15\%" /> and runs out in <InlineMath math="30" /> minutes.
 - 22.46 comes from forgetting that saving mode turns on again after 22.00, so the <InlineMath math="23\%" /> is used up at <InlineMath math="30\%" /> per hour.
 - 23.35 comes from keeping saving mode on for the whole charging time, so the battery at 22.00 is taken as <InlineMath math="27.5\%" />.
 - 23.50 comes from forgetting to subtract the gaming drain while charging, so the battery seems to rise <InlineMath math="40\%" /> per hour.
 
-So Dimas's phone dies at 23.26.
+# Answer
+
+Dimas's phone runs out of battery at **23.26**.

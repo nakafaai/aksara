@@ -1,6 +1,16 @@
-All four notes need the full picture of the water level from 06.00 to 14.00. The plan: pair each gauge hour with the rain that arrives <InlineMath math="2" /> hours later, subtract <InlineMath math="30\text{ cm}" /> **while the floodgate is open**, then judge each note with that table.
+# Given
 
-# The water level through the day
+At 06.00 the river starts at **<InlineMath math="140\text{ cm}" />**, with upstream hourly rainfall from 04.00 to 12.00 of <InlineMath math="30" />, <InlineMath math="25" />, <InlineMath math="40" />, <InlineMath math="55" />, <InlineMath math="35" />, <InlineMath math="20" />, <InlineMath math="15" />, and <InlineMath math="5\text{ mm}" /> arriving <InlineMath math="2" /> hours later. Hourly change is <InlineMath math="(2p-20)\text{ cm}" />, and **the floodgate subtracts <InlineMath math="30\text{ cm}" /> per hour** whenever the level is <InlineMath math="250\text{ cm}" /> or higher.
+
+# Asked
+
+Determine whether each of the officer's four notes about the peak level, rainfall during falling water, the no-gate case, and when Siaga status begins is true or false.
+
+# Solution
+
+> Build the complete hourly water-level table from 06.00 to 14.00 alongside the no-floodgate path so every note can be verified straight from one consistent timeline.
+
+## The water level through the day
 
 **Each hour's change uses the rain from two hours earlier**, and from 08.40 on the level never drops below <InlineMath math="250\text{ cm}" />, so the floodgate stays open until 14.00. Between 08.00 and 09.00, the water rises <InlineMath math="60\text{ cm}" /> per hour until it reaches <InlineMath math="250\text{ cm}" /> at 08.40, then <InlineMath math="30\text{ cm}" /> per hour.
 
@@ -29,15 +39,21 @@ The chart below draws the water level from that table alongside the level there 
   valueLabel="Water level (cm)"
 />
 
-# The note about the highest level
+Comparing the two curves highlights that the floodgate shaves <InlineMath math="100\text{ cm}" /> off the peak (from <InlineMath math="440\text{ cm}" /> down to <InlineMath math="340\text{ cm}" />) and brings the crest two hours earlier.
+
+## The note about the highest level
 
 The water rises until 11.00 and falls after that, so **the peak is <InlineMath math="340\text{ cm}" /> at 11.00**. The first note is **true**.
 
-# The note about rain and falling water
+## The note about rain and falling water
 
-From 11.00 to 12.00, <InlineMath math="20\text{ mm}" /> of rain still arrives, but the change is <InlineMath math="2\cdot20-20-30=-10\text{ cm}" />. **The open floodgate makes the water fall even while rain is still arriving**. The same happens in the next two hours. The second note is **false**.
+From 11.00 to 12.00, <InlineMath math="20\text{ mm}" /> of rain still arrives, yet the open floodgate makes the net hourly change negative.
 
-# The note about a river without a floodgate
+<BlockMath math="2\cdot20-20-30=-10\text{ cm}" />
+
+**The open floodgate makes the water fall even while rain is still arriving**. The same happens in the next two hours. The second note is **false**.
+
+## The note about a river without a floodgate
 
 Without the floodgate, the hourly changes are <InlineMath math="+40" />, <InlineMath math="+30" />, <InlineMath math="+60" />, <InlineMath math="+90" />, <InlineMath math="+50" />, <InlineMath math="+20" />, <InlineMath math="+10" />, and <InlineMath math="-10" />.
 
@@ -45,8 +61,10 @@ Without the floodgate, the hourly changes are <InlineMath math="+40" />, <Inline
 
 **The peak is <InlineMath math="440\text{ cm}" /> at 13.00**, before it drops to <InlineMath math="430\text{ cm}" /> at 14.00. Since <InlineMath math="440>400" />, the third note is **true**.
 
-# The note about the heaviest rain
+## The note about the heaviest rain
 
 The heaviest rain, <InlineMath math="55\text{ mm}" />, falls from 07.00 to 08.00, so it stops at 08.00. The Siaga status, at <InlineMath math="250\text{ cm}" />, first starts at 08.40. **Rainwater takes two hours to arrive**, so the biggest rise only comes after the rain itself has stopped. The fourth note is **true**.
 
-So the first note is true, the second is false, the third is true, and the fourth is true.
+# Answer
+
+The verdicts for the officer's four notes in order are **true, false, true, and true**.

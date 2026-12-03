@@ -1,6 +1,18 @@
-This question gives a condition first: the bag **is certain to suit a patient** with <InlineMath math="\mathrm{B}^+" /> blood. So the sample space is no longer all <InlineMath math="40" /> bags, only the bags that suit. Here's the plan: find the suitable donors using both rules, count them, then count how many of them are rhesus negative.
+# Given
 
-# Donors who suit that patient
+There are <InlineMath math="40" /> blood bags from <InlineMath math="40" /> donors: rhesus positive has <InlineMath math="9" /> A, <InlineMath math="8" /> B, <InlineMath math="3" /> AB, and <InlineMath math="14" /> O donors, while rhesus negative has <InlineMath math="1" /> A, <InlineMath math="2" /> B, <InlineMath math="1" /> AB, and <InlineMath math="2" /> O donors.
+
+One bag is drawn at random and is known to be **compatible with a <InlineMath math="\mathrm{B}^+" /> patient** under both ABO and rhesus rules.
+
+# Asked
+
+What is the probability that the drawn bag came from a rhesus negative donor?
+
+# Solution
+
+> Because the bag is guaranteed to fit a B positive patient, restrict the sample space to donors who satisfy both ABO and rhesus rules, then take the fraction of rhesus negative bags inside that group.
+
+## Donors who suit that patient
 
 By the ABO rule, a group B patient can take blood from B donors and O donors. By the rhesus rule, a rhesus positive patient can take blood from rhesus positive donors and **from rhesus negative donors too**. So the suitable donors are <InlineMath math="\mathrm{B}^+" />, <InlineMath math="\mathrm{B}^-" />, <InlineMath math="\mathrm{O}^+" /> and <InlineMath math="\mathrm{O}^-" />.
 
@@ -20,7 +32,9 @@ The chart below draws the bags that suit that patient. **Of the <InlineMath math
   valueLabel="Bags"
 />
 
-# The conditional probability
+These four bars make up the entire conditional sample space of <InlineMath math="26" /> bags, with the two negative bars contributing only <InlineMath math="4" /> bags together.
+
+## The conditional probability
 
 Among the <InlineMath math="26" /> suitable bags, the rhesus negative ones are <InlineMath math="\mathrm{B}^-" /> and <InlineMath math="\mathrm{O}^-" />, a total of <InlineMath math="2+2=4" />. Every suitable bag is equally likely, so **you divide by the number of suitable bags**:
 
@@ -28,7 +42,7 @@ Among the <InlineMath math="26" /> suitable bags, the rhesus negative ones are <
 
 Check the size. <InlineMath math="\tfrac{2}{13}\approx0.15" /> lies between <InlineMath math="0" /> and <InlineMath math="1" />, and it's close to the share of rhesus negative donors in the whole table, <InlineMath math="\tfrac{6}{40}=0.15" />. That makes sense, because a rhesus positive patient doesn't filter donors by rhesus.
 
-# The wrong options
+## The wrong options
 
 Each other option picks **the wrong top or bottom of the fraction**.
 
@@ -37,4 +51,6 @@ Each other option picks **the wrong top or bottom of the fraction**.
 - <InlineMath math="\tfrac{3}{13}" /> is <InlineMath math="\tfrac{6}{26}" />, which counts every rhesus negative donor, including <InlineMath math="\mathrm{A}^-" /> and <InlineMath math="\mathrm{AB}^-" />, who don't suit.
 - <InlineMath math="\tfrac{2}{3}" /> is <InlineMath math="\tfrac{4}{6}" />, which flips the condition: the chance of suiting given a rhesus negative donor.
 
-So the probability that the bag came from a rhesus negative donor is <InlineMath math="\tfrac{2}{13}" />.
+# Answer
+
+**The probability that the bag came from a rhesus negative donor is <InlineMath math="\tfrac{2}{13}" />**.

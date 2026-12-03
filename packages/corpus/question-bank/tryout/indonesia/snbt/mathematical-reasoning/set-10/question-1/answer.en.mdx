@@ -1,6 +1,18 @@
-You're looking for the fare income from the second trip. Here's the plan: load the vehicles one by one in queue order, **check both limits every time** (lane length and mass) before a vehicle boards, then add up the fares of the vehicles on the second trip.
+# Given
 
-# The first trip
+The ferry Lestari has **a <InlineMath math="40\text{ m}" /> lane limit and a <InlineMath math="30\text{ tonne}" /> mass limit**, and a load equal to either limit is still allowed. Vehicle specs and fares are cars (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ tonnes}" />, <InlineMath math="\text{Rp}200{,}000.00" />), pickups (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ tonnes}" />, <InlineMath math="\text{Rp}250{,}000.00" />), trucks (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ tonnes}" />, <InlineMath math="\text{Rp}850{,}000.00" />), and buses (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ tonnes}" />, <InlineMath math="\text{Rp}750{,}000.00" />).
+
+The morning queue holds <InlineMath math="11" /> vehicles in strict boarding order, namely trucks (<InlineMath math="1" /> and <InlineMath math="2" />), cars (<InlineMath math="3" /> and <InlineMath math="4" />), pickup (<InlineMath math="5" />), cars (<InlineMath math="6" />, <InlineMath math="7" />, and <InlineMath math="8" />), truck (<InlineMath math="9" />), and buses (<InlineMath math="10" /> and <InlineMath math="11" />).
+
+# Asked
+
+What is the ferry's fare income from the second trip under the queue rule?
+
+# Solution
+
+> Board the queue from the front while verifying both lane length and deck mass before each vehicle enters so the split between trips one and two stays exact.
+
+## The first trip
 
 The truck in place <InlineMath math="1" /> boards. The truck in place <InlineMath math="2" /> brings the mass to exactly <InlineMath math="30\text{ tonnes}" />. The stimulus says that **a load exactly equal to the limit is still allowed**, so the second truck boards too.
 
@@ -11,7 +23,7 @@ The truck in place <InlineMath math="1" /> boards. The truck in place <InlineMat
 
 The car in place <InlineMath math="3" /> doesn't fit, so the ferry leaves with just the two trucks. That car becomes the first vehicle of the second trip.
 
-# The second trip
+## The second trip
 
 The vehicles in places <InlineMath math="3" /> to <InlineMath math="8" /> are five cars and one pickup. They all fit, because together they take <InlineMath math="31\text{ m}" /> and weigh <InlineMath math="13\text{ tonnes}" />. Next comes the truck in place <InlineMath math="9" />.
 
@@ -29,7 +41,7 @@ The mass would still be fine, but **the lane length runs out**. One failed limit
 &= 1{,}250{,}000
 \end{aligned}" />
 
-The chart below compares the second trip's load without and with the truck in place <InlineMath math="9" />. **The mass bar is still under its line, but the length bar passes <InlineMath math="40\text{ m}" />**, so that truck is held back.
+The chart below compares the second trip's load without and with the truck in place <InlineMath math="9" /> against both deck limits.
 
 <Chart
   title={<>Lane length and mass of the second trip without and with truck <InlineMath math="9" /></>}
@@ -45,7 +57,9 @@ The chart below compares the second trip's load without and with the truck in pl
   valueLabel="Value"
 />
 
-# Checking with all the fares
+In the chart, **the mass bar stays under <InlineMath math="30\text{ tonnes}" />, while the length bar pushes past <InlineMath math="40\text{ m}" />**. That lane overflow holds truck <InlineMath math="9" /> back and fixes the second trip to six small vehicles.
+
+## Checking with all the fares
 
 Keep loading. The truck in place <InlineMath math="9" /> and the next bus weigh <InlineMath math="15+16=31\text{ tonnes}" />, so the truck leaves alone. Two buses weigh <InlineMath math="16+16=32\text{ tonnes}" />, so **each bus leaves alone**. The queue is cleared in <InlineMath math="5" /> trips, and every vehicle travels exactly once.
 
@@ -58,11 +72,13 @@ Keep loading. The truck in place <InlineMath math="9" /> and the next bus weigh 
 
 The two totals match, so the way the vehicles were split into trips is consistent.
 
-# The wrong options
+## The wrong options
 
 - <InlineMath math="\text{Rp}1{,}700{,}000.00" /> is the income of **the first trip**, the two trucks.
 - <InlineMath math="\text{Rp}1{,}900{,}000.00" /> comes from treating the limit as "less than <InlineMath math="30\text{ tonnes}" />". Then the first trip carries only one truck, and the second trip carries a truck, four cars, and the pickup.
 - <InlineMath math="\text{Rp}2{,}100{,}000.00" /> checks only the mass, so the truck in place <InlineMath math="9" /> boards even though the length becomes <InlineMath math="41\text{ m}" />.
-- <InlineMath math="\text{Rp}2{,}200{,}000.00" /> checks only the length. The second trip then holds three cars, a truck, and a bus with a mass of <InlineMath math="6+15+16=37\text{ tonnes}" />.
+- <InlineMath math="\text{Rp}2{,}200{,}000.00" /> checks only the length. The second trip then holds three cars, a truck, and a bus with a combined mass of <InlineMath math="37\text{ tonnes}" />.
 
-So the ferry's fare income from the second trip is <InlineMath math="\text{Rp}1{,}250{,}000.00" />.
+# Answer
+
+**The ferry's fare income from the second trip is <InlineMath math="\text{Rp}1{,}250{,}000.00" />**.

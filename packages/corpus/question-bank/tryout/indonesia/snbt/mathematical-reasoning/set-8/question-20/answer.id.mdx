@@ -1,6 +1,16 @@
-Kamu mencari banyak pasien terbesar yang bisa dilayani. Setiap pasien yang dilayani memakai satu kantong berbeda, jadi **banyak pasien yang dilayani tidak mungkin melebihi banyak kantong yang benar-benar berguna**. Rencananya: cari kantong mana yang berguna, hitung batas atasnya, lalu tunjukkan pembagian yang mencapai batas itu.
+# Diketahui
 
-# Kantong yang cocok untuk setiap pasien
+Seluruh <InlineMath math="40" /> kantong darah dikirim ke rumah sakit dengan **aturan satu kantong untuk satu pasien**. Pasien yang menunggu berjumlah <InlineMath math="35" /> orang: <InlineMath math="3" /> pasien <InlineMath math="\mathrm{O}^-" />, <InlineMath math="3" /> pasien <InlineMath math="\mathrm{A}^-" />, <InlineMath math="1" /> pasien <InlineMath math="\mathrm{B}^-" />, <InlineMath math="16" /> pasien <InlineMath math="\mathrm{O}^+" />, dan <InlineMath math="12" /> pasien <InlineMath math="\mathrm{A}^+" />.
+
+# Ditanyakan
+
+Paling banyak berapa pasien yang dapat menerima darah yang cocok?
+
+# Penyelesaian
+
+> Tentukan dulu kantong mana saja yang benar-benar bisa terpakai untuk memperoleh batas atas, lalu tunjukkan satu susunan pembagian konkret yang mencapai batas itu.
+
+## Kantong yang cocok untuk setiap pasien
 
 Gabungkan syarat ABO dan syarat rhesus untuk setiap golongan pasien yang menunggu:
 
@@ -14,7 +24,7 @@ Gabungkan syarat ABO dan syarat rhesus untuk setiap golongan pasien yang menungg
 
 Kantong O dibutuhkan oleh banyak golongan sekaligus. Karena itu, **satu kantong O tidak boleh dihitung dua kali** untuk dua golongan pasien yang berbeda.
 
-# Batas atas dari kantong yang berguna
+## Batas atas dari kantong yang berguna
 
 Tidak ada pasien B positif atau AB, jadi kantong <InlineMath math="\mathrm{B}^+" />, <InlineMath math="\mathrm{AB}^+" />, dan <InlineMath math="\mathrm{AB}^-" /> tidak berguna. Kantong <InlineMath math="\mathrm{B}^-" /> hanya cocok untuk pasien <InlineMath math="\mathrm{B}^-" />, dan pasien itu hanya satu orang, jadi **paling banyak satu dari dua kantong** <InlineMath math="\mathrm{B}^-" /> terpakai. Kantong yang mungkin terpakai:
 
@@ -22,7 +32,7 @@ Tidak ada pasien B positif atau AB, jadi kantong <InlineMath math="\mathrm{B}^+"
 
 Jadi paling banyak <InlineMath math="27" /> pasien yang dapat dilayani.
 
-# Pembagian yang mencapai batas
+## Pembagian yang mencapai batas
 
 Sekarang tunjukkan bahwa <InlineMath math="27" /> memang bisa dicapai:
 
@@ -32,7 +42,11 @@ Sekarang tunjukkan bahwa <InlineMath math="27" /> memang bisa dicapai:
 - Empat belas kantong <InlineMath math="\mathrm{O}^+" /> untuk empat belas pasien <InlineMath math="\mathrm{O}^+" />.
 - Sembilan kantong <InlineMath math="\mathrm{A}^+" /> untuk sembilan pasien <InlineMath math="\mathrm{A}^+" />.
 
-**Semua pemberian ini cocok**, dan jumlahnya <InlineMath math="2+1+1+14+9=27" /> pasien. Coba cek dari sisi pasien: yang belum dilayani adalah satu pasien <InlineMath math="\mathrm{O}^-" />, dua pasien <InlineMath math="\mathrm{A}^-" />, dua pasien <InlineMath math="\mathrm{O}^+" />, dan tiga pasien <InlineMath math="\mathrm{A}^+" />, yaitu <InlineMath math="8" /> orang. Dari <InlineMath math="35" /> pasien, yang dilayani <InlineMath math="35-8=27" />, cocok.
+**Semua pemberian ini cocok**, dengan total pasien terlayani:
+
+<BlockMath math="2+1+1+14+9=27" />
+
+Coba cek dari sisi pasien: yang belum dilayani adalah satu pasien <InlineMath math="\mathrm{O}^-" />, dua pasien <InlineMath math="\mathrm{A}^-" />, dua pasien <InlineMath math="\mathrm{O}^+" />, dan tiga pasien <InlineMath math="\mathrm{A}^+" />, yaitu <InlineMath math="8" /> orang. Dari <InlineMath math="35" /> pasien, yang dilayani <InlineMath math="35-8=27" />, cocok.
 
 Grafik berikut membandingkan pasien yang menunggu dengan pasien yang dilayani pada pembagian itu. **Setiap golongan dilayani sebanyak kantong golongannya sendiri**, kecuali <InlineMath math="\mathrm{O}^-" />, yang memakai kedua kantong <InlineMath math="\mathrm{O}^-" />.
 
@@ -48,8 +62,16 @@ Grafik berikut membandingkan pasien yang menunggu dengan pasien yang dilayani pa
   valueLabel="Banyak pasien"
 />
 
-# Jawaban yang sering keliru
+Sisa celah di tiap pasangan batang berjumlah tepat <InlineMath math="8" /> pasien yang tidak bisa dilayani lagi karena semua kantong berguna sudah habis terpakai.
 
-Kalau setiap golongan pasien dihitung terpisah, misalnya pasien <InlineMath math="\mathrm{O}^+" /> dianggap bisa memakai semua <InlineMath math="16" /> kantong O dan pasien <InlineMath math="\mathrm{A}^+" /> juga memakai kantong O yang sama, hasilnya <InlineMath math="2+3+1+16+12=34" />. Angka itu terlalu besar karena **kantong O dipakai berkali-kali**. Jawaban <InlineMath math="35" /> menganggap semua pasien terlayani, padahal kantong yang berguna hanya <InlineMath math="27" />.
+## Jawaban yang sering keliru
 
-Jadi, paling banyak <InlineMath math="27" /> pasien dapat menerima darah yang cocok.
+Kalau setiap golongan pasien dihitung terpisah, misalnya pasien <InlineMath math="\mathrm{O}^+" /> dianggap bisa memakai semua <InlineMath math="16" /> kantong O dan pasien <InlineMath math="\mathrm{A}^+" /> juga memakai kantong O yang sama, jumlahnya menjadi:
+
+<BlockMath math="2+3+1+16+12=34" />
+
+Angka itu terlalu besar karena **kantong O dipakai berkali-kali**. Jawaban <InlineMath math="35" /> menganggap semua pasien terlayani, padahal kantong yang berguna hanya <InlineMath math="27" />.
+
+# Jawaban
+
+**Paling banyak <InlineMath math="27" /> pasien yang dapat menerima darah yang cocok**.
