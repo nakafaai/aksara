@@ -1,29 +1,25 @@
 export const metadata = {
   title: "Scalar Multiplication of Vectors",
-  description: "Describe how scalar multiplication changes a vector's magnitude and direction, then apply it in calculations, physics, and geometry.",
+  description:
+    "Describe how scalar multiplication changes a vector's magnitude and direction, then apply it in calculations, physics, and geometry.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
-  dateModified: "2026-11-08",
+  dateModified: "2026-12-03",
   subject: "Vector and Operations",
 };
 
-## How a Real Multiplier Changes a Vector
+## Scaling Length and Direction
 
-Scalar multiplication gives a new vector. Its magnitude is the original magnitude multiplied by **the scalar's absolute value**. For a nonzero original vector, the sign determines whether the direction stays the same or reverses.
+Multiplying a vector by a real number produces a new vector along the exact same line. Its length equals the original length multiplied by **the scalar's absolute value**, while the scalar's sign decides whether a nonzero vector keeps its direction or flips around.
 
-If <InlineMath math="k" /> is a real number (scalar) and <InlineMath math="\vec{v}" /> is a vector, then the scalar multiplication of a vector is denoted as <InlineMath math="k \cdot \vec{v}" />.
+For a real scalar <InlineMath math="k" /> and vector <InlineMath math="\vec{v}" />, we write the product as <InlineMath math="k \cdot \vec{v}" />, governed by four rules:
 
-## Properties of Scalar Multiplication of Vectors
+1. When <InlineMath math="k > 0" /> on a nonzero vector, the arrow keeps its direction.
+2. When <InlineMath math="k < 0" /> on a nonzero vector, the arrow points the opposite way.
+3. When <InlineMath math="k = 0" />, the product becomes the zero vector.
+4. The scaled length always equals the original length times <InlineMath math="|k|" />.
 
-Scalar multiplication changes a vector according to the following rules:
-
-1. If <InlineMath math="k > 0" /> and the original vector is nonzero, the resulting vector has the same direction.
-2. If <InlineMath math="k < 0" /> and the original vector is nonzero, the resulting vector points in the opposite direction.
-3. If <InlineMath math="k = 0" />, then the resulting vector is a zero vector.
-4. The resulting magnitude is the original magnitude multiplied by the factor <InlineMath math="|k|" />.
-
-
-The diagram uses <InlineMath math="\vec v=(2,1)" />. **Subtracting each arrow's starting coordinates** from its endpoint gives <InlineMath math="(2,1)" />, <InlineMath math="(4,2)" />, and <InlineMath math="(-2,-1)" />.
+The diagram starts with <InlineMath math="\vec v=(2,1)" />. **Subtracting tail from tip** for the three arrows gives <InlineMath math="(2,1)" />, <InlineMath math="(4,2)" />, and <InlineMath math="(-2,-1)" />.
 
 <ContentBlock>
   <MathVisual
@@ -55,22 +51,28 @@ The diagram uses <InlineMath math="\vec v=(2,1)" />. **Subtracting each arrow's 
   />
 </ContentBlock>
 
-## Representation of Scalar Multiplication of Vectors
+All three arrows share the exact same slope: <InlineMath math="2\vec v" /> stretches twice as far in the direction of <InlineMath math="\vec v" />, while <InlineMath math="-\vec v" /> preserves the original length and reverses direction.
 
-The **absolute value of the scalar** determines the resulting length, while its sign determines whether the direction stays the same or reverses. Multiplication by zero produces the zero vector, which has no direction.
+> A scalar's absolute value controls stretching or shrinking, while its plus or minus sign only decides whether the arrow keeps pointing forward or reverses.
 
-### Magnitude and Direction of a Scaled Vector
+## Geometric and Component Rules
 
-Geometrically, scalar multiplication changes a vector's magnitude by the factor <InlineMath math="|k|" />. For a nonzero vector, its direction depends on the **sign** of <InlineMath math="k" />:
+You can read scalar multiplication from two viewpoints: how the **factor's size and sign** act geometrically on the arrow, and how the same factor multiplies every coordinate entry.
 
-- If <InlineMath math="k > 0" />, the direction of the vector remains unchanged
-- If <InlineMath math="k < 0" />, the direction of the vector is opposite to the original vector
+### Factor Size and Sign
 
-In both cases, and also when <InlineMath math="k=0" />, the magnitude satisfies:
+Geometrically, multiplying by <InlineMath math="k" /> scales length by <InlineMath math="|k|" />. For any nonzero vector, the **sign of <InlineMath math="k" />** keeps the arrow pointing forward when <InlineMath math="k > 0" /> and flips it backward when <InlineMath math="k < 0" />.
+
+Across every real number <InlineMath math="k" />, including <InlineMath math="k = 0" />, the resulting magnitude follows:
 
 <BlockMath math="|k \cdot \vec{v}| = |k| \cdot |\vec{v}|" />
 
-The absolute value of the factor sets the length. <InlineMath math="\vec v = (4, 2)" /> has length <InlineMath math="2\sqrt5" />. Both <InlineMath math="\tfrac12\vec v = (2, 1)" /> and <InlineMath math="-\tfrac12\vec v = (-2, -1)" /> have length <InlineMath math="\tfrac12 \cdot 2\sqrt5 = \sqrt5" />, and the negative sign only reverses the direction.
+Check this on <InlineMath math="\vec v = (4, 2)" />, whose length is <InlineMath math="2\sqrt{5}" />. Cutting the factor to one half produces two arrows of equal length pointing opposite ways:
+
+<MathContainer>
+  <BlockMath math="\frac{1}{2}\vec{v} = (2, 1), \qquad -\frac{1}{2}\vec{v} = (-2, -1)" />
+  <BlockMath math="\left|\pm\frac{1}{2}\vec{v}\right| = \frac{1}{2} \cdot 2\sqrt{5} = \sqrt{5}" />
+</MathContainer>
 
 <MathVisual
   title={<>Half of <InlineMath math="\vec v" /> in both directions</>}
@@ -100,45 +102,40 @@ The absolute value of the factor sets the length. <InlineMath math="\vec v = (4,
   }}
 />
 
-### Scaling a Vector by Components
+Both half-sized arrows measure exactly half the length of <InlineMath math="\vec v" />, showing directly that the minus sign only flips the arrow around without altering its size.
 
-Apply the **same factor to every component**. Keep the component order aligned with the coordinate axes.
+### Componentwise Scaling
 
-If <InlineMath math="\vec{v} = (v_1, v_2, v_3)" /> is a vector in <InlineMath math="3" />-dimensional space, then:
+Algebraically, you apply the **exact same scalar factor to every component** while keeping axis order intact. For a three-dimensional vector <InlineMath math="\vec{v} = (v_1, v_2, v_3)" />:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} k \cdot \vec{v} &amp;= k(v_1, v_2, v_3) \\ &amp;= (k \cdot v_1, k \cdot v_2, k \cdot v_3) \end{aligned}" />
 </MathContainer>
 
-In unit vector notation:
+In Cartesian unit-vector form, the scalar distributes across all three terms identically:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} k \cdot \vec{v} &amp;= k(v_1\vec{i} + v_2\vec{j} + v_3\vec{k}) \\ &amp;= k \cdot v_1\vec{i} + k \cdot v_2\vec{j} + k \cdot v_3\vec{k} \end{aligned}" />
 </MathContainer>
 
-## Multiplying Vectors by Positive and Negative Scalars
+## Positive and Negative Factors
 
-A factor greater than one stretches the vector, a factor between zero and one shrinks it, and a <Highlight>negative factor also reverses the direction</Highlight>. These direction statements apply to a **nonzero original vector**. The zero vector remains zero after multiplication by any scalar and has no defined direction.
+A factor above one stretches the vector, a factor between zero and one shrinks it, and a <Highlight>negative factor also reverses direction</Highlight>. These direction statements hold for a **nonzero vector**, because the zero vector stays zero under any scalar and has no direction.
 
-### Multiplying by a Positive Scalar
+First, multiply the spatial vector <InlineMath math="\vec{a}" /> below by the positive scalar <InlineMath math="2" />:
 
-Given the vector <InlineMath math="\vec{a} = 2\vec{i} + 3\vec{j} + 5\vec{k}" />. Determine the result of multiplication <InlineMath math="2\vec{a}" />.
+<MathContainer>
+  <BlockMath math="\vec{a} = 2\vec{i} + 3\vec{j} + 5\vec{k}" />
+  <BlockMath math="\begin{aligned} 2\vec{a} &amp;= 2(2\vec{i} + 3\vec{j} + 5\vec{k}) \\ &amp;= 4\vec{i} + 6\vec{j} + 10\vec{k} \end{aligned}" />
+</MathContainer>
 
-**Solution**:
+Every coordinate doubles while keeping all three signs unchanged.
 
-<BlockMath math="\begin{aligned} 2\vec{a} &amp;= 2(2\vec{i} + 3\vec{j} + 5\vec{k}) \\ &amp;= 4\vec{i} + 6\vec{j} + 10\vec{k} \end{aligned}" />
-
-### Multiplying by a Negative Scalar
-
-Given the vector <InlineMath math="\vec{v} = (4, -2, 3)" />. Determine the result of <InlineMath math="-3\vec{v}" />.
-
-**Solution**:
+Second, multiply <InlineMath math="\vec{v} = (4, -2, 3)" /> by the negative scalar <InlineMath math="-3" />:
 
 <BlockMath math="\begin{aligned} -3\vec{v} &amp;= -3(4, -2, 3) \\ &amp;= (-12, 6, -9) \end{aligned}" />
 
-The resulting vector points in the opposite direction because the scalar is negative.
-
-In space the same rule holds. <InlineMath math="-3\vec{v} = (-12, 6, -9)" /> points exactly opposite to <InlineMath math="\vec{v} = (4, -2, 3)" /> and is <InlineMath math="3" /> times as long.
+All three signs flip at once, so <InlineMath math="-3\vec{v}" /> points directly opposite <InlineMath math="\vec{v}" /> and stretches <InlineMath math="3" /> times as long in space.
 
 <MathVisual
   title={<><InlineMath math="\vec v" /> and <InlineMath math="-3\vec v" /> in space</>}
@@ -164,91 +161,76 @@ In space the same rule holds. <InlineMath math="-3\vec{v} = (-12, 6, -9)" /> poi
   }}
 />
 
-## Applications of Scalar Multiplication of Vectors
+Rotate the 3D scene to confirm that both arrows sit on the same straight line through the origin, shooting outward in opposite directions with a one-to-three length ratio.
 
-Scalar multiplication of vectors has many applications in physics and mathematics, such as:
+## Force Motion and Graphics
 
-1. **Force and Acceleration**: If an object with mass <InlineMath math="m" /> experiences acceleration <InlineMath math="\vec{a}" />, then the force acting on the object is <InlineMath math="\vec{F} = m\vec{a}" />.
+Scalar multiplication appears directly across physics laws and geometric transformations:
 
-2. **Velocity**: If an object moves with constant velocity <InlineMath math="\vec{v}" /> for a time <InlineMath math="t" />, then its displacement is <InlineMath math="\vec{s} = t\vec{v}" />.
+1. **Force and Acceleration**: an object of positive mass <InlineMath math="m" /> under acceleration <InlineMath math="\vec{a}" /> feels net force <InlineMath math="\vec{F} = m\vec{a}" /> in the same direction as <InlineMath math="\vec{a}" />.
+2. **Constant Velocity**: moving at constant velocity <InlineMath math="\vec{v}" /> over time <InlineMath math="t" /> produces displacement <InlineMath math="\vec{s} = t\vec{v}" />.
+3. **Computer Graphics Scaling**: multiplying position vectors by <InlineMath math="k" /> resizes a model about the origin. To scale around another center <InlineMath math="\vec{c}" />, shift each point <InlineMath math="\vec{p}" />, scale, and shift back:
 
-3. **Scaling in Computer Graphics**: Multiplying every position vector by <InlineMath math="k" /> scales an object about the coordinate origin. To scale about another center <InlineMath math="\vec{c}" />, each point <InlineMath math="\vec{p}" /> must be translated, scaled, and translated back according to <InlineMath math="\vec{p}'=\vec{c}+k(\vec{p}-\vec{c})" />.
+<BlockMath math="\vec{p}' = \vec{c} + k(\vec{p} - \vec{c})" />
 
-## Practice Problems
+This centered scaling formula keeps <InlineMath math="\vec{c}" /> anchored in place while every surrounding point expands or shrinks evenly.
 
-Each problem multiplies a vector by one or two scalars. Multiply **every component by the same factor**, then combine the results where two scalars appear.
+## Combinations and Collinearity
 
-1. Given the vector <InlineMath math="\vec{a} = 3\vec{i} - 4\vec{j} + 2\vec{k}" />. Determine the result of <InlineMath math="-2\vec{a}" />.
+In vector problems, scalar scaling regularly combines with addition, **length rules**, and collinear point proofs. The two sets of worked cases below cover five essential problem types.
 
-2. Vectors <InlineMath math="\vec{u} = (2, -5, 1)" /> and <InlineMath math="\vec{v} = (-4, 3, 6)" />. Determine the vector <InlineMath math="2\vec{u} - 3\vec{v}" />.
+### Scaling and Lengths
 
-3. Given <InlineMath math="|\overrightarrow{BR}| = 3.4 \text{ cm}" />. If <InlineMath math="\overrightarrow{BU} = 0.65 \cdot \overrightarrow{BR}" /> and <InlineMath math="\overrightarrow{UR} = 0.35 \cdot \overrightarrow{BR}" />, prove that all three vectors have the same direction.
+These three cases practice sign flips, linear combinations of two vectors, and **magnitude scaling**.
 
-4. Vector <InlineMath math="\vec{p}" /> has a length of <InlineMath math="5 \text{ units}" /> and vector <InlineMath math="\vec{q} = 3\vec{p}" />. Determine the length of vector <InlineMath math="\vec{q}" />.
-
-5. Given points <InlineMath math="A(2, 3, -1)" />, <InlineMath math="B(5, -2, 4)" />, and <InlineMath math="C" /> lies on the line passing through <InlineMath math="A" /> and <InlineMath math="B" /> such that <InlineMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" />. Determine the coordinates of point <InlineMath math="C" />.
-
-### Answer Key
-
-Each solution multiplies **every component by the same factor**, then combines components on matching axes. A negative factor times a negative component produces a positive component. To recover a point, add its displacement vector to the starting position.
-
-**Problem 1**. The given vector is <InlineMath math="\vec{a} = 3\vec{i} - 4\vec{j} + 2\vec{k}" />. To obtain <InlineMath math="-2\vec{a}" />, multiply every component by the same negative scalar.
-
-<BlockMath math="\begin{aligned} -2\vec{a} &amp;= -2(3\vec{i} - 4\vec{j} + 2\vec{k}) \\ &amp;= -6\vec{i} + 8\vec{j} - 4\vec{k} \end{aligned}" />
-
-The result of <InlineMath math="-2\vec{a}" /> is <InlineMath math="-6\vec{i} + 8\vec{j} - 4\vec{k}" />.
-
-**Problem 2**. The given vectors are <InlineMath math="\vec{u} = (2, -5, 1)" /> and <InlineMath math="\vec{v} = (-4, 3, 6)" />. To obtain <InlineMath math="2\vec{u} - 3\vec{v}" />, calculate both scalar multiples, then subtract **matching components**.
-
-<BlockMath math="\begin{aligned} 2\vec{u} &amp;= 2(2, -5, 1) = (4, -10, 2) \\ 3\vec{v} &amp;= 3(-4, 3, 6) = (-12, 9, 18) \\ 2\vec{u} - 3\vec{v} &amp;= (4, -10, 2) - (-12, 9, 18) \\ &amp;= (4 - (-12), -10 - 9, 2 - 18) \\ &amp;= (4 + 12, -10 - 9, 2 - 18) \\ &amp;= (16, -19, -16) \end{aligned}" />
-
-The vector <InlineMath math="2\vec{u} - 3\vec{v}" /> is <InlineMath math="(16, -19, -16)" /> or <InlineMath math="16\vec{i} - 19\vec{j} - 16\vec{k}" />.
-
-**Problem 3**. Given <InlineMath math="|\overrightarrow{BR}| = 3.4 \text{ cm}" />. If <InlineMath math="\overrightarrow{BU} = 0.65 \cdot \overrightarrow{BR}" /> and <InlineMath math="\overrightarrow{UR} = 0.35 \cdot \overrightarrow{BR}" />, prove that all three vectors have the same direction.
-
-To prove that all three vectors have the same direction, we need to show that they are **positive scalar multiples** of the same vector.
-
-We know:
-
-- <InlineMath math="\overrightarrow{BU} = 0.65 \cdot \overrightarrow{BR}" />
-- <InlineMath math="\overrightarrow{UR} = 0.35 \cdot \overrightarrow{BR}" />
-
-Check if <InlineMath math="\overrightarrow{BU} + \overrightarrow{UR} = \overrightarrow{BR}" />:
-
-<BlockMath math="\begin{aligned} \overrightarrow{BU} + \overrightarrow{UR} &amp;= 0.65 \cdot \overrightarrow{BR} + 0.35 \cdot \overrightarrow{BR} \\ &amp;= (0.65 + 0.35) \cdot \overrightarrow{BR} \\ &amp;= 1 \cdot \overrightarrow{BR} \\ &amp;= \overrightarrow{BR} \end{aligned}" />
-
-The equality <InlineMath math="\overrightarrow{BU} + \overrightarrow{UR} = \overrightarrow{BR}" /> is the vector addition law for the collinear points <InlineMath math="B" />, <InlineMath math="U" />, and <InlineMath math="R" />.
-
-Since <InlineMath math="\overrightarrow{BU} = 0.65 \cdot \overrightarrow{BR}" /> and <InlineMath math="\overrightarrow{UR} = 0.35 \cdot \overrightarrow{BR}" />, where the scalar factors are positive (<InlineMath math="0.65" /> and <InlineMath math="0.35" />), all three vectors have the same direction. Positive scalar factors mean that these vectors point in the same direction as the reference vector <InlineMath math="\overrightarrow{BR}" />.
-
-**Problem 4**. Vector <InlineMath math="\vec{p}" /> has a length of <InlineMath math="5 \text{ units}" /> and vector <InlineMath math="\vec{q} = 3\vec{p}" />. Find the length of <InlineMath math="\vec{q}" /> by multiplying the original length by the **absolute value of the scalar**.
-
-Given <InlineMath math="|\vec{p}| = 5 \text{ units}" /> and <InlineMath math="\vec{q} = 3\vec{p}" />.
-
-To determine the length of vector <InlineMath math="\vec{q}" />, we use the property of scalar multiplication:
-
-<BlockMath math="\begin{aligned} |\vec{q}| &amp;= |3\vec{p}| \\ &amp;= |3| \cdot |\vec{p}| \\ &amp;= 3 \cdot 5 \\ &amp;= 15 \end{aligned}" />
-
-The length of vector <InlineMath math="\vec{q}" /> is <InlineMath math="15 \text{ units}" />.
-
-**Problem 5**. Given points <InlineMath math="A(2, 3, -1)" />, <InlineMath math="B(5, -2, 4)" />, and <InlineMath math="C" /> lies on the line passing through <InlineMath math="A" /> and <InlineMath math="B" /> such that <InlineMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" />. Determine the coordinates of point <InlineMath math="C" />.
-
-To find the **displacement from the starting point**, calculate the vector <InlineMath math="\overrightarrow{AB}" />:
-
-<BlockMath math="\begin{aligned} \overrightarrow{AB} &amp;= B - A \\ &amp;= (5, -2, 4) - (2, 3, -1) \\ &amp;= (5-2, -2-3, 4-(-1)) \\ &amp;= (3, -5, 5) \end{aligned}" />
-
-Then, we use the relationship <InlineMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" /> to determine the vector <InlineMath math="\overrightarrow{AC}" />:
-
-<BlockMath math="\begin{aligned} \overrightarrow{AC} &amp;= 2\overrightarrow{AB} \\ &amp;= 2(3, -5, 5) \\ &amp;= (6, -10, 10) \end{aligned}" />
-
-Next, we determine the coordinates of point <InlineMath math="C" />:
+1. Given a spatial vector <InlineMath math="\vec{a}" />, compute <InlineMath math="-2\vec{a}" /> by multiplying each entry by <InlineMath math="-2" />:
 
 <MathContainer>
-  <BlockMath math="\overrightarrow{AC} = C - A" />
-  <BlockMath math="(6, -10, 10) = C - (2, 3, -1)" />
-  <BlockMath math="C = (6, -10, 10) + (2, 3, -1)" />
-  <BlockMath math="C = (6+2, -10+3, 10+(-1))" />
-  <BlockMath math="C = (8, -7, 9)" />
+  <BlockMath math="\vec{a} = 3\vec{i} - 4\vec{j} + 2\vec{k}" />
+  <BlockMath math="\begin{aligned} -2\vec{a} &amp;= -2(3\vec{i} - 4\vec{j} + 2\vec{k}) \\ &amp;= -6\vec{i} + 8\vec{j} - 4\vec{k} \end{aligned}" />
 </MathContainer>
 
-The coordinates of point <InlineMath math="C" /> are <InlineMath math="C(8, -7, 9)" />.
+The middle entry turns positive because multiplying two negative numbers yields a positive value.
+
+2. For <InlineMath math="\vec{u} = (2, -5, 1)" /> and <InlineMath math="\vec{v} = (-4, 3, 6)" />, find <InlineMath math="2\vec{u} - 3\vec{v}" /> by scaling each vector first, then subtracting matching coordinates:
+
+<BlockMath math="\begin{aligned} 2\vec{u} &amp;= 2(2, -5, 1) = (4, -10, 2) \\ 3\vec{v} &amp;= 3(-4, 3, 6) = (-12, 9, 18) \\ 2\vec{u} - 3\vec{v} &amp;= (4 - (-12), -10 - 9, 2 - 18) \\ &amp;= (16, -19, -16) \end{aligned}" />
+
+The result is <InlineMath math="(16, -19, -16)" />, or in unit-vector notation <InlineMath math="16\vec{i} - 19\vec{j} - 16\vec{k}" />.
+
+3. If <InlineMath math="\vec{p}" /> has length <InlineMath math="5 \text{ units}" /> and <InlineMath math="\vec{q} = 3\vec{p}" />, you find the length of <InlineMath math="\vec{q}" /> directly without needing its components:
+
+<BlockMath math="\begin{aligned} |\vec{q}| &amp;= |3\vec{p}| \\ &amp;= |3| \cdot |\vec{p}| \\ &amp;= 3 \cdot 5 = 15 \end{aligned}" />
+
+Thus <InlineMath math="\vec{q}" /> has length <InlineMath math="15 \text{ units}" />.
+
+### Collinear Point Ratios
+
+The next two cases use **positive scalar multiples** to prove matching directions and locate a new point along the same line.
+
+1. Suppose <InlineMath math="\overrightarrow{BR}" /> has length <InlineMath math="3.4 \text{ cm}" /> and two sub-vectors satisfy these relations:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{BU} = 0.65 \cdot \overrightarrow{BR}" />
+  <BlockMath math="\overrightarrow{UR} = 0.35 \cdot \overrightarrow{BR}" />
+</MathContainer>
+
+Add them to verify the alignment of points <InlineMath math="B" />, <InlineMath math="U" />, and <InlineMath math="R" />:
+
+<BlockMath math="\begin{aligned} \overrightarrow{BU} + \overrightarrow{UR} &amp;= (0.65 + 0.35) \cdot \overrightarrow{BR} \\ &amp;= 1 \cdot \overrightarrow{BR} = \overrightarrow{BR} \end{aligned}" />
+
+Because both scalar factors (<InlineMath math="0.65" /> and <InlineMath math="0.35" />) are positive, <InlineMath math="\overrightarrow{BU}" /> and <InlineMath math="\overrightarrow{UR}" /> both point in the exact direction of <InlineMath math="\overrightarrow{BR}" />.
+
+2. Given points <InlineMath math="A(2, 3, -1)" /> and <InlineMath math="B(5, -2, 4)" />, find point <InlineMath math="C" /> on the same line satisfying:
+
+<BlockMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" />
+
+Compute the displacement <InlineMath math="\overrightarrow{AB}" /> first, double it, and add that scaled shift back to <InlineMath math="A" />:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{AB} = B - A = (5-2, -2-3, 4-(-1)) = (3, -5, 5)" />
+  <BlockMath math="\overrightarrow{AC} = 2(3, -5, 5) = (6, -10, 10)" />
+  <BlockMath math="C = A + \overrightarrow{AC} = (2+6, 3-10, -1+10) = (8, -7, 9)" />
+</MathContainer>
+
+That gives <InlineMath math="C(8, -7, 9)" />, sitting exactly twice as far from <InlineMath math="A" /> as <InlineMath math="B" /> in the same direction.

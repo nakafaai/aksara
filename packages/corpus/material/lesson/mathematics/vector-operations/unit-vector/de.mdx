@@ -1,27 +1,20 @@
-
-
 export const metadata = {
   title: "Einheitsvektor zu einem Vektor",
-  description: "Normiere einen Vektor ungleich null zum Einheitsvektor und verbinde den Betrag 1 mit Richtung und den kartesischen Standardeinheitsvektoren.",
+  description:
+    "Normiere einen Vektor ungleich null zum Einheitsvektor und verbinde den Betrag 1 mit Richtung und den kartesischen Standardeinheitsvektoren.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
-  dateModified: "2026-09-12",
+  dateModified: "2026-12-03",
   subject: "Vektoren und ihre Operationen",
 };
 
-## Einen Vektor bei gleicher Richtung auf Länge eins bringen
+## Formel für den Einheitsvektor
 
-Ein Einheitsvektor hat den Betrag <InlineMath math="1 \text{ Einheit}" />. Er beschreibt eine Richtung, ohne den ursprünglichen Betrag mitzunehmen. Aus jedem Vektor ungleich null erhalten wir einen Einheitsvektor in derselben Richtung, <Highlight>indem wir den Vektor durch seinen Betrag teilen</Highlight>.
-
-## Formel und Richtung eines Einheitsvektors
-
-Betrachten wir den Vektor <InlineMath math="\overrightarrow{PQ}" /> in einem kartesischen Koordinatensystem. Sein Einheitsvektor entsteht, indem wir <InlineMath math="\overrightarrow{PQ}" /> durch den Betrag von <InlineMath math="\overrightarrow{PQ}" /> teilen.
+Ein Einheitsvektor besitzt immer die Länge <InlineMath math="1 \text{ Einheit}" /> und trägt damit die reine Richtung ohne den ursprünglichen Betrag. Zu jedem Vektor <InlineMath math="\overrightarrow{PQ}" /> ungleich null erhältst du seinen Einheitsvektor, <Highlight>indem du ihn durch seinen eigenen Betrag teilst</Highlight>:
 
 <BlockMath math="\mathbf{u}_{PQ} = \frac{\overrightarrow{PQ}}{|\overrightarrow{PQ}|}" />
 
-Der Nenner <InlineMath math="|\overrightarrow{PQ}|" /> ist der Betrag von <InlineMath math="\overrightarrow{PQ}" /> und muss **größer als null** sein. Zum Nullvektor gibt es keinen zugehörigen Einheitsvektor, weil die Division durch null nicht definiert ist.
-
-Der Einheitsvektor zeigt in dieselbe Richtung wie der ursprüngliche Vektor, hat aber den normierten Betrag <InlineMath math="1 \text{ Einheit}" />.
+Der Nenner <InlineMath math="|\overrightarrow{PQ}|" /> muss **echt größer als null** sein. Zum Nullvektor existiert kein Einheitsvektor, weil Division durch null nicht erlaubt ist, während jeder Vektor ungleich null sauber auf Länge eins skaliert.
 
 <MathVisual
   title={<>Vektor und Einheitsvektor</>}
@@ -45,27 +38,28 @@ Der Einheitsvektor zeigt in dieselbe Richtung wie der ursprüngliche Vektor, hat
   }}
 />
 
-## Berechnung eines Einheitsvektors
+Der orangefarbene Pfeil <InlineMath math="\hat{v}" /> liegt exakt auf der Linie von <InlineMath math="v" /> zwischen <InlineMath math="(0, 0)" /> und <InlineMath math="(3, 4)" /> und endet bei <InlineMath math="(0{,}6, 0{,}8)" />, genau nach einer Längeneinheit.
 
-Teilst du einen Vektor ungleich null durch seinen Betrag, bleibt **seine Richtung** erhalten und der Betrag wird eins. Ein ursprünglich längerer Vektor wird verkürzt. Ein Vektor mit einem Betrag kleiner als eins wird vergrößert.
+> Beim Normieren dreht sich der Pfeil kein Stück. Pfeile länger als eins werden verkürzt und Pfeile kürzer als eins verlängert, bis die Länge genau eins beträgt.
 
-1. Bestimme den ursprünglichen Vektor
-2. Berechne seinen Betrag
-3. Teile den Vektor durch seinen Betrag
+## Berechnung im Raum
 
-Gegeben ist der Vektor <InlineMath math="\vec{v} = (3, 6, 4)" />.
+Wenn du einen Vektor ungleich null durch seinen Betrag teilst, bleibt **seine Richtung** erhalten und seine Länge wird exakt eins. Arbeite dabei in drei klaren Schritten:
 
-Zuerst berechnen wir seinen Betrag:
+1. Schreibe die Komponenten des Ausgangsvektors auf.
+2. Berechne seinen Betrag als Wurzel aus der Quadratsumme.
+3. Teile jede einzelne Komponente durch diesen Betrag.
+
+Wende das Verfahren auf den Raumvektor <InlineMath math="\vec{v} = (3, 6, 4)" /> an. Berechne zuerst seinen Betrag:
 
 <BlockMath math="\begin{aligned} |\vec{v}| &amp;= \sqrt{3^2 + 6^2 + 4^2} \\ &amp;= \sqrt{9 + 36 + 16} \\ &amp;= \sqrt{61} \end{aligned}" />
 
-Anschließend **teilen wir den Vektor durch diesen Betrag**:
+Teile danach **jede Komponente durch diese Wurzel**:
 
-<BlockMath math="\hat{v} = \frac{\vec{v}}{|\vec{v}|} = \frac{(3, 6, 4)}{\sqrt{61}}" />
-
-Damit erhalten wir:
-
-<BlockMath math="\hat{v} = \left(\frac{3}{\sqrt{61}}, \frac{6}{\sqrt{61}}, \frac{4}{\sqrt{61}}\right)" />
+<MathContainer>
+  <BlockMath math="\hat{v} = \frac{\vec{v}}{|\vec{v}|} = \frac{(3, 6, 4)}{\sqrt{61}}" />
+  <BlockMath math="\hat{v} = \left(\frac{3}{\sqrt{61}}, \frac{6}{\sqrt{61}}, \frac{4}{\sqrt{61}}\right)" />
+</MathContainer>
 
 <ContentBlock>
   <MathVisual
@@ -96,31 +90,35 @@ Damit erhalten wir:
   />
 </ContentBlock>
 
-## Länge und Komponenten eines Einheitsvektors
+Im dreidimensionalen Raum bleibt der kurze Pfeil <InlineMath math="\hat{v}" /> exakt deckungsgleich auf der Geraden von <InlineMath math="v" />, wobei seine Länge genau durch <InlineMath math="\sqrt{61}" /> geteilt wird.
 
-Das Kennzeichen eines Einheitsvektors ist seine Länge eins, und diese Länge bindet seine Komponenten aneinander. Die **Summe der Komponentenquadrate** ergibt eins, und diese Gleichung bestimmt den Schritt von einem Vektor ungleich null zu seinem Einheitsvektor.
+## Betragsprobe und Achsenbasis
 
-### Betrag eines Einheitsvektors
+Die feste Länge eins knüpft eine strenge Bedingung an alle Einträge eines Einheitsvektors. Die **Summe der Komponentenquadrate** ergibt immer eins, und genau diese Normierung definiert auch die drei Standardvektoren entlang der Raumachsen.
 
-Ein Einheitsvektor hat den Betrag <InlineMath math="1" />. Addiere im Beispiel zuerst die Quadrate der drei Koordinaten. Ein Betrag ist nicht negativ. Zum Schluss nimmst du daher die **positive Quadratwurzel**.
+### Prüfung auf Länge eins
+
+Um <InlineMath math="\hat{v}" /> zu prüfen, addierst du zuerst die Quadrate aller drei Koordinaten und ziehst am Ende die **positive Quadratwurzel**, weil Beträge niemals negativ sind:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} &amp;|\hat{v}|^2 \\ &amp;=\left(\frac{3}{\sqrt{61}}\right)^2+\left(\frac{6}{\sqrt{61}}\right)^2 \\ &amp;\quad+\left(\frac{4}{\sqrt{61}}\right)^2 \\ &amp;=\frac{9+36+16}{61} \\ &amp;=\frac{61}{61} \\ &amp;=1 \end{aligned}" />
   <BlockMath math="|\hat{v}|=\sqrt{1}=1" />
 </MathContainer>
 
-### Einheitsvektoren auf Koordinatenachsen
+Diese kurze Gegenprobe deckt Rechenfehler sofort auf, bevor du mit dem normierten Vektor weiterrechnest.
 
-Im dreidimensionalen Koordinatensystem gibt es drei Standardeinheitsvektoren, die jeweils in die **positive Richtung einer Koordinatenachse** zeigen:
+### Basis entlang Achsen
 
-- <InlineMath math="\hat{\imath}" /> ist der Einheitsvektor in positiver <InlineMath math="x" />-Richtung
-- <InlineMath math="\hat{\jmath}" /> ist der Einheitsvektor in positiver <InlineMath math="y" />-Richtung
-- <InlineMath math="\hat{k}" /> ist der Einheitsvektor in positiver <InlineMath math="z" />-Richtung
+Im dreidimensionalen Koordinatensystem zeigen drei Standardeinheitsvektoren entlang der **positiven Koordinatenachsen**:
 
-Jeder Vektor in <InlineMath math="\mathbb{R}^3" /> kann als lineare Kombination dieser drei Einheitsvektoren ausgedrückt werden.
+- <InlineMath math="\hat{\imath}" /> weist in positive <InlineMath math="x" />-Richtung.
+- <InlineMath math="\hat{\jmath}" /> weist in positive <InlineMath math="y" />-Richtung.
+- <InlineMath math="\hat{k}" /> weist in positive <InlineMath math="z" />-Richtung.
+
+Jeder Vektor im <InlineMath math="\mathbb{R}^3" /> lässt sich eindeutig als Linearkombination dieser drei Basisvektoren darstellen.
 
 <MathVisual
-  title={<>Standard-Einheitsvektoren</>}
+  title={<>Standardeinheitsvektoren</>}
   description={<>Standardeinheitsvektoren auf den Koordinatenachsen.</>}
   labels={{
     "l1": <InlineMath math="\hat{\imath}" />,
@@ -144,17 +142,13 @@ Jeder Vektor in <InlineMath math="\mathbb{R}^3" /> kann als lineare Kombination 
   }}
 />
 
-## Eine Richtung mit einem Einheitsvektor angeben
+Alle drei Pfeile treffen im Ursprung im rechten Winkel von <InlineMath math="90^\circ" /> aufeinander, tragen jeweils die Länge eins und spannen das Bezugssystem für den ganzen Raum auf.
 
-Ein Einheitsvektor **trennt die Richtung vom Betrag**, sodass sich die Richtung allein angeben lässt. Zwei Vektoren mit derselben Richtung teilen sich einen Einheitsvektor, und damit ist der Einheitsvektor eine kurze Schreibweise für diese Richtung.
+## Richtung einer Kraft trennen
 
-### Eine Richtung angeben
+Ein Einheitsvektor **trennt Richtung und Betrag** in physikalischen Aufgaben, sodass du die Richtung einer Kraft, Geschwindigkeit oder Beschleunigung für sich allein angeben kannst. Angenommen, eine Kraft wirkt mit <InlineMath math="3\text{ N}" /> in positiver <InlineMath math="x" />-Richtung und mit <InlineMath math="-4\text{ N}" /> entlang der <InlineMath math="y" />-Achse, wobei das Minuszeichen die Gegenrichtung der Achse angibt.
 
-Einheitsvektoren beschreiben eine Richtung unabhängig vom Betrag. In der Physik geben sie zum Beispiel die Richtung einer Kraft, Geschwindigkeit oder Beschleunigung an. Der Betrag bleibt dabei als **eigener Faktor** stehen, sodass du Richtung und Länge getrennt behandeln kannst.
-
-### Physikalische Berechnungen
-
-Eine Kraft habe eine Komponente von <InlineMath math="3\text{ N}" /> in positiver <InlineMath math="x" />-Richtung und eine Komponente von <InlineMath math="-4\text{ N}" /> entlang der <InlineMath math="y" />-Achse. Das Minuszeichen gibt die Richtung entgegen der positiven Achse an. Den **Betrag der Kraft** berechnen wir aus beiden Komponenten:
+Berechne zuerst den Kraftbetrag und teile dann für den reinen Richtungsvektor:
 
 <MathContainer>
   <BlockMath math="\vec F=(3\hat\imath-4\hat\jmath)\text{ N}" />
@@ -162,6 +156,6 @@ Eine Kraft habe eine Komponente von <InlineMath math="3\text{ N}" /> in positive
   <BlockMath math="\hat F=\frac{\vec F}{|\vec F|}=\frac35\hat\imath-\frac45\hat\jmath" />
 </MathContainer>
 
-Der Einheitsvektor trägt keine Einheit Newton, weil sich die Einheiten im Zähler und Nenner kürzen. Multiplizierst du die Richtung mit dem Kraftbetrag, erhältst du die ursprünglichen Komponenten zurück:
+Der Einheitsvektor <InlineMath math="\hat F" /> trägt keine Einheit Newton, weil sich die Einheiten in Zähler und Nenner gegenseitig kürzen. Multiplizierst du diese Richtung wieder mit <InlineMath math="5\text{ N}" />, erhältst du exakt die ursprüngliche Kraft zurück:
 
 <BlockMath math="5\text{ N}\left(\frac35\hat\imath-\frac45\hat\jmath\right)=(3\hat\imath-4\hat\jmath)\text{ N}" />

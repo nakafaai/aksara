@@ -2,7 +2,7 @@
 
 export const metadata = {
   title: "Vectors and Coordinate System",
-    description: "Locate points in two and three dimensions, then relate their position and displacement vectors to coordinates on a map.",
+  description: "Locate points in two and three dimensions, then relate their position and displacement vectors to coordinates on a map.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-09",
   dateModified: "2026-09-13",
@@ -15,7 +15,7 @@ To specify the position of an object, such as an aircraft in flight, we first ne
 
 The Cartesian Coordinate System uses perpendicular axes to determine the location of a point.
 
-### A two dimensional plane
+### Two Dimensional Plane
 
 In **two dimensions**, we use the <InlineMath math="x" /> axis (horizontal) and <InlineMath math="y" /> axis (vertical). A point's position is expressed as an ordered pair <InlineMath math="(x, y)" />, for example, point <InlineMath math="P(3, 4)" />.
 
@@ -50,7 +50,9 @@ This means that point <InlineMath math="P" /> is located <InlineMath math="3 \te
   }}
 />
 
-### Three dimensional space
+The directed segment <InlineMath math="OP" /> connects the origin straight to <InlineMath math="P(3, 4)" />, so the tip's two coordinates immediately give the displacement components from the origin.
+
+### Three Dimensional Space
 
 In **three dimensions**, we add a <InlineMath math="z" /> axis that is perpendicular to the <InlineMath math="xy" /> plane. The coordinates <InlineMath math="(x, y, z)" /> give a point's position along all three axes. For example, they can specify an aircraft's position in three-dimensional space.
 
@@ -84,23 +86,19 @@ In one common spatial model, <InlineMath math="x" />, <InlineMath math="y" />, a
   }}
 />
 
-## Difference Between Vectors and Coordinates
+Adding the third coordinate <InlineMath math="z = 5" /> lifts the arrow tip <InlineMath math="5 \text{ units}" /> above the <InlineMath math="xy" /> plane, pinning <InlineMath math="P(3, 4, 5)" /> to one exact spot in space.
+
+## Coordinates and Displacement
 
 Coordinates identify the _position_ of a point relative to a coordinate system. A **nonzero vector**, by contrast, has both **magnitude** and **direction**. Imagine a fly traveling from point <InlineMath math="P(3, 4)" /> to point <InlineMath math="Q(-2, -8)" />. Its displacement can be represented by a vector.
 
-### Position Vector
+> Coordinates mark one fixed address on the grid, while a displacement vector records the signed change from a starting address to a destination.
 
-A vector **starting from the origin** <InlineMath math="O(0, 0)" /> to a point <InlineMath math="P(x, y)" />. The position vector of <InlineMath math="P" /> is written as <InlineMath math="\overrightarrow{OP}" />.
-
-Example: <InlineMath math="\overrightarrow{OP} = (3, 4)" />.
+When an arrow **starts from the origin** <InlineMath math="O(0, 0)" /> and reaches <InlineMath math="P(x, y)" />, we get the position vector <InlineMath math="\overrightarrow{OP}" />. For <InlineMath math="P(3, 4)" />, its components match the point's coordinates directly:
 
 <BlockMath math="\overrightarrow{OP}=P-O=(3-0,4-0)=(3,4)" />
 
-### Displacement Vector
-
-A vector connecting any two points, for example, from point <InlineMath math="P(x_P, y_P)" /> to point <InlineMath math="Q(x_Q, y_Q)" />. This vector is written as <InlineMath math="\overrightarrow{PQ}" /> and does not have to start at the origin.
-
-Example: displacement vectors from <InlineMath math="P(3, 4)" /> to <InlineMath math="Q(-2, -8)" /> or from <InlineMath math="Q(-2, -8)" /> to <InlineMath math="R(1, 3)" />.
+By contrast, a displacement vector connects any two points, such as <InlineMath math="P(x_P, y_P)" /> to <InlineMath math="Q(x_Q, y_Q)" />, and does not need to begin at the origin. Compare the two displacement arrows from <InlineMath math="P(3, 4)" /> to <InlineMath math="Q(-2, -8)" /> and from <InlineMath math="Q(-2, -8)" /> to <InlineMath math="R(1, 3)" /> below.
 
 <MathVisual
   title={<>Displacement Vectors</>}
@@ -141,25 +139,19 @@ Calculate displacement as **final coordinates minus initial coordinates**. For t
 
 The first arrow moves <InlineMath math="5" /> units left and <InlineMath math="12" /> down. The second moves <InlineMath math="3" /> units right and <InlineMath math="11" /> up. The component signs describe the direction along each axis.
 
-## Vector Notation
+## Coordinate Writing Formats
 
-The **horizontal or vertical arrangement** distinguishes row and column vectors. Bracket shape does not determine the difference. We can also write components as multiples of unit vectors.
+The **horizontal or vertical arrangement** distinguishes row and column vectors rather than the bracket shape. We can also write components as multiples of unit vectors.
 
-**Row Vector**: Components are arranged in one row.
+**Row Vector**: Components sit across one horizontal row, such as <InlineMath math="\overrightarrow{OP} = (3, 4)" />.
 
-Example: <InlineMath math="\overrightarrow{OP} = (3, 4)" />.
-
-**Column Vector**: Components are arranged in one column.
-
-For example:
+**Column Vector**: Components stack vertically in one column, as written below:
 
 <BlockMath math="\overrightarrow{OP} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}" />
 
-**Unit Vector Notation for Three Dimensions**: Using a combination of unit vectors <InlineMath math="\mathbf{i}" />, <InlineMath math="\mathbf{j}" />, and <InlineMath math="\mathbf{k}" /> which are aligned with the <InlineMath math="x" />, <InlineMath math="y" />, and <InlineMath math="z" /> axes.
+**Unit Vector Notation for Three Dimensions**: Combines the unit vectors <InlineMath math="\mathbf{i}" />, <InlineMath math="\mathbf{j}" />, and <InlineMath math="\mathbf{k}" /> aligned with the <InlineMath math="x" />, <InlineMath math="y" />, and <InlineMath math="z" /> axes. For instance, writing <InlineMath math="\overrightarrow{AB}" /> as <InlineMath math="\mathbf{i} - 3\mathbf{j} - 4\mathbf{k}" /> states that its components are <InlineMath math="1" /> along <InlineMath math="x" />, <InlineMath math="-3" /> along <InlineMath math="y" />, and <InlineMath math="-4" /> along <InlineMath math="z" />.
 
-Example: a vector <InlineMath math="\overrightarrow{AB}" /> can be written as <InlineMath math="\mathbf{i} - 3\mathbf{j} - 4\mathbf{k}" />, meaning vector <InlineMath math="\overrightarrow{AB}" /> has a component of <InlineMath math="1" /> in the <InlineMath math="x" /> direction, <InlineMath math="-3" /> in the <InlineMath math="y" /> direction, and <InlineMath math="-4" /> in the <InlineMath math="z" /> direction.
-
-## Coordinate Systems in Navigation
+## Navigation with Coordinates
 
 Imagine a map application on your phone. It uses a coordinate system to:
 
