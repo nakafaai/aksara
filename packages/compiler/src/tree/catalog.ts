@@ -77,7 +77,7 @@ export function decodeTreeProps(
 }
 
 /** Lists one element and every element nested in its children and its props. */
-function elementsOf(
+export function elementsOf(
   element: ContentTreeElement
 ): readonly ContentTreeElement[] {
   return [

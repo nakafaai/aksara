@@ -20,18 +20,24 @@ const MARKUP = [
   "AgentContext",
   "BlockMath",
   "CodeBlock",
+  "ComparisonTable",
   "ContentBlock",
   "ContentGrid",
   "ContentStack",
+  "FitVerdict",
   "FunctionAndNonFunctionDiagram",
   "Highlight",
   "InlineMath",
+  "MarketingCta",
+  "MarketingHero",
+  "MarketingSection",
   "MathContainer",
+  "ProductShowcase",
 ] as const;
 
 describe("visual catalog", () => {
   it("names every component of Nakafa's renderer once, in code-unit order", () => {
-    expect(VISUAL_NAMES).toHaveLength(366);
+    expect(VISUAL_NAMES).toHaveLength(372);
     expect(VISUAL_NAMES).toEqual(
       Arr.sort(Arr.dedupe(VISUAL_NAMES), Order.String)
     );
