@@ -1,38 +1,35 @@
 export const metadata = {
   title: "Injective Surjective and Bijective Functions",
-  description: "Distinguish one-to-one, onto, and bijective functions, then state when an inverse function exists.",
+  description:
+    "Distinguish one-to-one, onto, and bijective functions, then state when an inverse function exists.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-09-01",
   subject: "Function Composition and Inverse Function",
 };
 
-## Types of Function Mappings
+## Three Mapping Properties
 
-A function gives every domain member **exactly one output** in the codomain. We can check whether outputs are reused and whether the whole codomain is reached. These checks distinguish injective, surjective, and bijective functions.
+A function gives every domain member **exactly one output** in the codomain. Beyond that baseline rule, we can ask two sharper questions about any mapping <InlineMath math="f: X \to Y" />: whether outputs are ever reused by different inputs, and whether every member of the codomain actually gets reached.
 
-Assume we have a function <InlineMath math="f: X \to Y" />.
+Answering those two questions sorts functions into three core categories. Checking uniqueness of inputs tests injectivity, checking full coverage of the codomain tests surjectivity, and passing both tests at once yields a bijection.
 
-## Injective or One to One Function
+## Injective Functions
 
-A function is called **injective** or **one-to-one** if every distinct element in the domain <InlineMath math="X" /> maps to a distinct element in the codomain <InlineMath math="Y" />. In other words, no two different domain elements can have the same image (output) in the codomain.
+A function is **injective** (or **one-to-one**) when distinct elements in the domain <InlineMath math="X" /> always map to distinct elements in the codomain <InlineMath math="Y" />. No two different inputs may share the same output.
 
-**Formal Definition**:
+Formally, <InlineMath math="f: X \to Y" /> is injective if for every <InlineMath math="x_1, x_2 \in X" />, matching outputs force matching inputs.
 
-A function <InlineMath math="f: X \to Y" /> is injective if for every <InlineMath math="x_1, x_2 \in X" />, the following holds:
+<MathContainer>
+  <BlockMath math="f(x_1) = f(x_2) \implies x_1 = x_2" />
+  <BlockMath math="x_1 \neq x_2 \implies f(x_1) \neq f(x_2)" />
+</MathContainer>
 
-<BlockMath math="f(x_1) = f(x_2) \implies x_1 = x_2" />
+Picture a school where every student receives a unique student ID number. Because no two students share an ID, the mapping from students to ID numbers is injective even if extra unused ID numbers remain available.
 
-Or, equivalently (using the contrapositive):
+On the real numbers, <InlineMath math="f(x) = 2x" /> is injective because doubling two distinct inputs produces two distinct outputs. In contrast, <InlineMath math="g(x) = x^2" /> fails injectivity since both <InlineMath math="2" /> and <InlineMath math="-2" /> map to <InlineMath math="4" />.
 
-<BlockMath math="x_1 \neq x_2 \implies f(x_1) \neq f(x_2)" />
-
-Imagine every student in one school (domain) must have a unique student ID number (codomain). No two students can have the same ID number. The mapping function from students to ID numbers is an injective function.
-
-**Examples**:
-
-- The function <InlineMath math="f(x) = 2x" /> for <InlineMath math="x \in \mathbb{R}" /> is injective, because every distinct value of <InlineMath math="x" /> will produce a distinct <InlineMath math="2x" />.
-- The function <InlineMath math="g(x) = x^2" /> for <InlineMath math="x \in \mathbb{R}" /> is **not** injective, because <InlineMath math="g(2) = 4" /> and <InlineMath math="g(-2) = 4" />. There are two different inputs (<InlineMath math="2" /> and <InlineMath math="-2" />) that produce the same output (<InlineMath math="4" />).
+In the diagram below, two inputs land on two separate outputs while one target value stays unused.
 
 <FunctionAndNonFunctionDiagram
   title={<>Injective but Not Surjective</>}
@@ -48,27 +45,23 @@ Imagine every student in one school (domain) must have a unique student ID numbe
   />
 </FunctionAndNonFunctionDiagram>
 
-We can prove the linear example directly from the injective definition:
+Leaving <InlineMath math="3" /> untouched never breaks injectivity, and algebraic verification for <InlineMath math="f(x) = 2x" /> finishes in one direct chain.
 
 <BlockMath math="f(x_1)=f(x_2)\implies2x_1=2x_2\implies x_1=x_2" />
 
-## Surjective or Onto Function
+## Surjective Functions
 
-A function is called **surjective** or **onto** if every element in the codomain <InlineMath math="Y" /> is the image of **at least one** element in the domain <InlineMath math="X" />. In other words, there are no "unreachable" elements in the codomain that don't have a corresponding element in the domain. The range of a surjective function is equal to its codomain.
+A function is **surjective** (or **onto**) when every element in the codomain <InlineMath math="Y" /> is the image of **at least one** element in the domain <InlineMath math="X" />. Nothing in the codomain goes unreached, so the range equals the entire codomain.
 
-**Formal Definition**:
-
-A function <InlineMath math="f: X \to Y" /> is surjective if for every <InlineMath math="y \in Y" />, there exists **at least one** <InlineMath math="x \in X" /> such that:
+Formally, <InlineMath math="f: X \to Y" /> is surjective if for every <InlineMath math="y \in Y" />, at least one <InlineMath math="x \in X" /> satisfies the output equation below.
 
 <BlockMath math="f(x) = y" />
 
-Imagine each student is assigned to one class. Several students may share a class. The student-to-class mapping is **surjective** if every class in the codomain has at least one student.
+Think of assigning students to classrooms. Several students can sit in the same room, and the assignment is **surjective** as long as every listed classroom holds at least one student.
 
-**Examples**:
+Over all real numbers, <InlineMath math="f(x) = x^3" /> is surjective because every real target <InlineMath math="y" /> has a real cube root <InlineMath math="\sqrt[3]{y}" />. Meanwhile, <InlineMath math="g(x) = x^2" /> from <InlineMath math="\mathbb{R}" /> to <InlineMath math="\mathbb{R}" /> is not surjective because negative outputs like <InlineMath math="-1" /> are never hit, though shrinking its codomain to <InlineMath math="[0, \infty)" /> makes it surjective.
 
-- The function <InlineMath math="f(x) = x^3" /> from <InlineMath math="\mathbb{R} \to \mathbb{R}" /> is surjective, because every real number <InlineMath math="y" /> in the codomain is the cube of some real number <InlineMath math="x" /> (specifically, <InlineMath math="x = \sqrt[3]{y}" />).
-- The function <InlineMath math="g(x) = x^2" /> from <InlineMath math="\mathbb{R} \to \mathbb{R}" /> is **not** surjective, because there is no real number <InlineMath math="x" /> that yields <InlineMath math="g(x) = -1" /> (or any other negative number). Negative elements in the codomain have no corresponding element in the domain.
-- However, if we restrict the codomain to <InlineMath math="g(x) = x^2" /> from <InlineMath math="\mathbb{R} \to [0, \infty)" /> (non-negative real numbers), then this function becomes surjective.
+The next diagram covers every member of the codomain even though two inputs collide at the same output.
 
 <FunctionAndNonFunctionDiagram
   title={<>Surjective but Not Injective</>}
@@ -84,35 +77,21 @@ Imagine each student is assigned to one class. Several students may share a clas
   />
 </FunctionAndNonFunctionDiagram>
 
+Both <InlineMath math="1" /> and <InlineMath math="2" /> receive arrows, confirming surjectivity, while inputs <InlineMath math="a" /> and <InlineMath math="b" /> sharing output <InlineMath math="1" /> shows why injectivity fails here.
+
 ## Bijective Functions
 
-A function is called **bijective** if it is both **injective and surjective**. This means that every element in the domain maps to a unique element in the codomain, and every element in the codomain <Highlight>has exactly one corresponding element in the domain</Highlight>.
+A function is **bijective** when it is simultaneously **injective and surjective**. Every domain member picks a unique target, and every target member <Highlight>has exactly one partner in the domain</Highlight>, establishing a complete one-to-one match between both sets.
 
-A bijective function creates a perfect one-to-one correspondence between the elements of the domain and the codomain.
+> Changing a function's domain or codomain can turn a mapping into a bijection without altering a single symbol of its algebraic formula.
 
-**Formal Definition**:
+### Reversible Pairing
 
-A function <InlineMath math="f: X \to Y" /> is bijective if for every <InlineMath math="y \in Y" />, there exists **exactly one** <InlineMath math="x \in X" /> such that:
+Formally, <InlineMath math="f: X \to Y" /> is bijective if for every <InlineMath math="y \in Y" />, there exists **exactly one** <InlineMath math="x \in X" /> with <InlineMath math="f(x) = y" />. Picture two groups of equal size where every person pairs with one unique partner in the other group and nobody is left out.
 
-<BlockMath math="f(x) = y" />
+Because every output traces back to a single unambiguous input, a function <InlineMath math="f: X \to Y" /> possesses a two-sided inverse <InlineMath math="f^{-1}: Y \to X" /> **if and only if** it is bijective. An injective function that misses part of its codomain can still be inverted once you shrink the codomain down to its actual range.
 
-Imagine two groups with the same number of members. Each member of the first group is paired with exactly one member of the second group, and each member of the second group also has exactly one partner. A mapping like this is bijective.
-
-A function <InlineMath math="f:X\to Y" /> has a two-sided inverse <InlineMath math="f^{-1}:Y\to X" /> exactly when it is **bijective**. An injective function can still be inverted on its actual range after that range is chosen as the codomain.
-
-| Mapping from real numbers to real numbers | Injective | Surjective | Main reason |
-| --- | --- | --- | --- |
-| <InlineMath math="2x" /> | Yes | Yes | Each output has one input equal to half its value. |
-| <InlineMath math="x^3" /> | Yes | Yes | Each output has exactly one real cube root. |
-| <InlineMath math="x^2" /> | No | No | Opposite inputs repeat, negative outputs are not reached. |
-| <InlineMath math="e^x" /> | Yes | No | Outputs are positive, although distinct inputs give distinct outputs. |
-| <InlineMath math="x^3-x" /> | No | Yes | Every real value is reached, but zero has several inputs. |
-
-For <InlineMath math="k(x)=x^3-x" />, **three inputs produce zero**, so the function is not injective:
-
-<BlockMath math="k(-1)=k(0)=k(1)=0" />
-
-This polynomial is continuous, tends to <InlineMath math="-\infty" /> as <InlineMath math="x\to-\infty" />, and tends to <InlineMath math="+\infty" /> as <InlineMath math="x\to+\infty" />. The intermediate value theorem ensures that every real output is reached, so it is surjective.
+In the diagram below, both inputs pair cleanly with both outputs, leaving no collisions and no empty targets.
 
 <FunctionAndNonFunctionDiagram
   title={<>Both Injective and Surjective</>}
@@ -128,18 +107,44 @@ This polynomial is continuous, tends to <InlineMath math="-\infty" /> as <Inline
   />
 </FunctionAndNonFunctionDiagram>
 
-## Check Your Understanding
+Reversing every arrow in that figure immediately produces another valid function from <InlineMath math="Y" /> back to <InlineMath math="X" />.
 
-All three mappings use <InlineMath math="q(x)=x^2" />. The **codomain changes** from the first to the second item, then the **domain is restricted** in the third. Classify each mapping as injective, surjective, bijective, or neither.
+### Comparing Five Rules
 
-1. <InlineMath math="q:\mathbb{R}\to\mathbb{R}" />
-2. <InlineMath math="q:\mathbb{R}\to[0,\infty)" />
-3. <InlineMath math="q:[0,\infty)\to[0,\infty)" />
+Testing five familiar real-valued rules from <InlineMath math="\mathbb{R}" /> to <InlineMath math="\mathbb{R}" /> shows that **all four combinations** of injectivity and surjectivity occur in practice.
 
-### Solution
+| Real rule | Injective | Surjective | Main reason |
+| --- | --- | --- | --- |
+| <InlineMath math="2x" /> | Yes | Yes | Each output has one input equal to half its value. |
+| <InlineMath math="x^3" /> | Yes | Yes | Each output has exactly one real cube root. |
+| <InlineMath math="x^2" /> | No | No | Opposite inputs repeat, and negative outputs stay unreached. |
+| <InlineMath math="e^x" /> | Yes | No | Outputs stay positive even though distinct inputs stay separate. |
+| <InlineMath math="x^3 - x" /> | No | Yes | Every real value is reached, yet zero has three inputs. |
 
-1. It is neither injective nor surjective. It is not injective because <InlineMath math="q(2)=q(-2)=4" />, and it is not surjective because no negative real number is reached.
-2. It is surjective but not injective. Every <InlineMath math="y\ge0" /> is reached by choosing <InlineMath math="x=\sqrt{y}" />, but opposite inputs still have the same square.
-3. It is bijective. The **restricted domain** removes the duplicate negative input, and every value in <InlineMath math="[0,\infty)" /> is reached exactly once. Its inverse is <InlineMath math="q^{-1}(x)=\sqrt{x}" />.
+For the cubic rule <InlineMath math="k(x) = x^3 - x" />, **three distinct inputs** all land on zero, ruling out injectivity.
 
-The formula did not change. The classification changed because the domain and codomain changed.
+<BlockMath math="k(-1) = k(0) = k(1) = 0" />
+
+Because this polynomial is continuous and grows without bound from <InlineMath math="-\infty" /> to <InlineMath math="+\infty" />, the intermediate value theorem guarantees that every real number is reached, making <InlineMath math="k" /> surjective.
+
+## Classifying One Formula
+
+Keeping the exact formula <InlineMath math="q(x) = x^2" /> while adjusting its domain and codomain demonstrates how strongly those two sets govern **bijectivity**. Compare three versions of the squaring rule.
+
+<MathContainer>
+  <BlockMath math="q_1: \mathbb{R} \to \mathbb{R}" />
+  <BlockMath math="q_2: \mathbb{R} \to [0, \infty)" />
+  <BlockMath math="q_3: [0, \infty) \to [0, \infty)" />
+</MathContainer>
+
+First, <InlineMath math="q_1" /> is **neither injective nor surjective**. Equal squares of opposite inputs break injectivity, and no real input yields a negative output.
+
+<BlockMath math="q_1(2) = q_1(-2) = 4" />
+
+Second, shrinking the codomain to <InlineMath math="[0, \infty)" /> makes <InlineMath math="q_2" /> **surjective but still not injective**. Every target <InlineMath math="y \ge 0" /> is reached by <InlineMath math="\sqrt{y}" />, yet positive and negative opposites still share squares.
+
+Third, restricting the domain to <InlineMath math="[0, \infty)" /> removes duplicate negative inputs so <InlineMath math="q_3" /> becomes **bijective**. Every nonnegative target now comes from one unique input, giving a clean two-sided inverse.
+
+<BlockMath math="q_3^{-1}(x) = \sqrt{x}" />
+
+Not a single term of the formula <InlineMath math="x^2" /> changed across the three versions. Choosing the right domain and codomain transformed an uninvertible rule into a bijection.

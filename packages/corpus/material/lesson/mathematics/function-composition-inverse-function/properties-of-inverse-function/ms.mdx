@@ -1,40 +1,31 @@
 export const metadata = {
   title: "Sifat Fungsi Songsang",
-  description: "Gunakan identiti gubahan, songsangan dua kali, dan pertukaran domain dengan julat untuk menyemak fungsi songsang.",
+  description:
+    "Gunakan identiti gubahan, songsangan dua kali, dan pertukaran domain dengan julat untuk menyemak fungsi songsang.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Fungsi Gubahan dan Fungsi Songsang",
 };
 
-## Sifat Gubahan dengan Fungsi Songsang
+## Identiti Pembatalan
 
-Fungsi dan songsangannya <Highlight>membatalkan satu sama lain</Highlight>. Tertib gubahan menentukan set tempat identiti itu berlaku: <InlineMath math="f\circ f^{-1}" /> ialah fungsi identiti pada julat <InlineMath math="f" />, manakala <InlineMath math="f^{-1}\circ f" /> ialah fungsi identiti pada domain <InlineMath math="f" />.
-
-**Langkah 1**. Gubahan <InlineMath math="f" /> dengan <InlineMath math="f^{-1}" />.
-
-<BlockMath math="(f \circ f^{-1})(x) = f(f^{-1}(x)) = x" />
-
-Persamaan ini benar untuk semua <InlineMath math="x" /> dalam domain <InlineMath math="f^{-1}" /> (iaitu julat <InlineMath math="f" />).
-
-**Langkah 2**. Gubahan <InlineMath math="f^{-1}" /> dengan <InlineMath math="f" />.
-
-<BlockMath math="(f^{-1} \circ f)(x) = f^{-1}(f(x)) = x" />
-
-Persamaan ini benar untuk semua <InlineMath math="x" /> dalam domain <InlineMath math="f" />.
-
-**Contoh**:
-
-Kita tahu bahawa jika <InlineMath math="f(x) = 2x + 3" />, songsangannya ialah <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" />. Sahkan sifat gubahan itu:
+Sesuatu fungsi dan songsangannya <Highlight>saling membatalkan</Highlight> sepenuhnya. Tertib gubahan menentukan set tempat identiti itu berlaku: <InlineMath math="f \circ f^{-1}" /> mengembalikan setiap nilai dalam julat <InlineMath math="f" />, manakala <InlineMath math="f^{-1} \circ f" /> mengembalikan setiap nilai dalam domain <InlineMath math="f" />.
 
 <MathContainer>
-<BlockMath math="\begin{aligned}f(f^{-1}(x)) &= f\left(\frac{x - 3}{2}\right) \\ &= 2\left(\frac{x - 3}{2}\right) + 3 \\ &= (x - 3) + 3 \\ &= x\end{aligned}" />
-<BlockMath math="\begin{aligned}f^{-1}(f(x)) &= f^{-1}(2x + 3) \\ &= \frac{(2x + 3) - 3}{2} \\ &= \frac{2x}{2} \\ &= x\end{aligned}" />
+  <BlockMath math="(f \circ f^{-1})(x) = f(f^{-1}(x)) = x \quad \text{bagi } x \in D_{f^{-1}}" />
+  <BlockMath math="(f^{-1} \circ f)(x) = f^{-1}(f(x)) = x \quad \text{bagi } x \in D_f" />
 </MathContainer>
 
-Kedua-dua gubahan memberikan semula input asal, <InlineMath math="x" />.
+Sahkan kedua-dua identiti itu pada pasangan linear di bawah.
 
-Ikut input melalui <InlineMath math="f^{-1}(x) = \tfrac{x - 3}{2}" /> dan kemudian <InlineMath math="f(x) = 2x + 3" />. Input <InlineMath math="5" /> pergi ke <InlineMath math="1" /> dan kembali ke <InlineMath math="5" />, dan setiap laluan lain juga kembali ke tempat ia bermula. Itulah maksud <InlineMath math="(f \circ f^{-1})(x) = x" />.
+<MathContainer>
+  <BlockMath math="f(x) = 2x + 3, \quad f^{-1}(x) = \frac{x - 3}{2}" />
+  <BlockMath math="f(f^{-1}(x)) = 2\left(\frac{x - 3}{2}\right) + 3 = (x - 3) + 3 = x" />
+  <BlockMath math="f^{-1}(f(x)) = \frac{(2x + 3) - 3}{2} = \frac{2x}{2} = x" />
+</MathContainer>
+
+Menghantar input melalui <InlineMath math="f^{-1}" /> dahulu lalu melalui <InlineMath math="f" /> melengkapkan perjalanan pergi dan balik. Contohnya, input <InlineMath math="5" /> pergi ke <InlineMath math="1" /> dan pulang tepat ke <InlineMath math="5" />.
 
 <MathVisual
   title={<>f membatalkan songsangannya</>}
@@ -81,26 +72,26 @@ Ikut input melalui <InlineMath math="f^{-1}(x) = \tfrac{x - 3}{2}" /> dan kemudi
   }}
 />
 
-## Sifat Songsangan bagi Fungsi Songsang
+Setiap laluan berakhir pada ketinggian yang sama tepat seperti tempat permulaannya di paksi kiri, memberi semakan visual terus bagi identiti pembatalan. Menyemak kedua-dua tertib penting apabila domain dan julat berbeza, kerana setiap gubahan bertindak ke atas set permulaan yang berlainan.
 
-Jika kita cari songsangan bagi fungsi songsang, kita akan dapat semula fungsi asal.
+## Songsangan bagi Songsangan
+
+Mengambil songsangan bagi suatu fungsi songsang mengembalikan fungsi asal tanpa perubahan. Satu songsangan menukar tempat input dan output, maka **dua pertukaran** memulihkan susunan asal.
 
 <BlockMath math="(f^{-1})^{-1}(x) = f(x)" />
 
-Mengambil songsangan menukar tempat input dan output bagi setiap pasangan. Menukar tempat kedua-duanya sekali lagi akan mengembalikan fungsi asal.
+Menjejak dua pasangan bertertib daripada <InlineMath math="f(x) = 2x + 3" /> mengesahkan pemulihan ini serta-merta.
 
-Input dan output melalui **dua kali pertukaran**. Untuk fungsi di atas, ikut pasangan bertertib dalam jadual ini.
-
-| Fungsi asal | Songsangan | Songsangan bagi songsangan |
+| Fungsi asal <InlineMath math="f" /> | Songsangan <InlineMath math="f^{-1}" /> | Songsangan kedua |
 | --- | --- | --- |
-| <InlineMath math="(0,3)" /> | <InlineMath math="(3,0)" /> | <InlineMath math="(0,3)" /> |
-| <InlineMath math="(2,7)" /> | <InlineMath math="(7,2)" /> | <InlineMath math="(2,7)" /> |
+| <InlineMath math="(0, 3)" /> | <InlineMath math="(3, 0)" /> | <InlineMath math="(0, 3)" /> |
+| <InlineMath math="(2, 7)" /> | <InlineMath math="(7, 2)" /> | <InlineMath math="(2, 7)" /> |
 
-Graf <InlineMath math="f^{-1}" /> ialah imej cermin <InlineMath math="f" /> pada garis <InlineMath math="y = x" />. Untuk <InlineMath math="f(x) = 2x + 3" />, titik <InlineMath math="(1, 5)" /> pada <InlineMath math="f" /> dipantulkan kepada <InlineMath math="(5, 1)" /> pada <InlineMath math="f^{-1}(x) = \tfrac{x - 3}{2}" />. Pantulkan sekali lagi dan kamu kembali pada <InlineMath math="f" />, sebab itulah <InlineMath math="(f^{-1})^{-1} = f" />.
+Secara geometri, memantulkan garis pada <InlineMath math="y = x" /> sekali membawa <InlineMath math="(1, 5)" /> ke <InlineMath math="(5, 1)" />, dan pantulan kali kedua membawanya kembali terus ke <InlineMath math="(1, 5)" />.
 
 <MathVisual
   title={<>f dan songsangannya ialah imej cermin antara satu sama lain</>}
-  description={<>Garis <InlineMath math="f(x) = 2x + 3" /> dan <InlineMath math="f^{-1}(x) = \tfrac{x-3}{2}" />, imej cermin antara satu sama lain pada <InlineMath math="y = x" />, dengan titik yang dipantulkan <InlineMath math="(1, 5)" /> dan <InlineMath math="(5, 1)" />.</>}
+  description={<>Garis <InlineMath math="f" /> dan <InlineMath math="f^{-1}" />, imej cermin antara satu sama lain pada <InlineMath math="y = x" />, dengan pasangan terpantul <InlineMath math="(1, 5)" /> dan <InlineMath math="(5, 1)" />.</>}
   labels={{
     f: <InlineMath math="f" />,
     inv: <InlineMath math="f^{-1}" />,
@@ -128,40 +119,25 @@ Graf <InlineMath math="f^{-1}" /> ialah imej cermin <InlineMath math="f" /> pada
   }}
 />
 
-## Sifat Songsangan bagi Fungsi Gubahan
+Oleh sebab dua pantulan pada garis cermin yang sama selalu memulangkan kedudukan asal, <InlineMath math="f" /> dan <InlineMath math="f^{-1}" /> saling menjadi songsangan. Kedua-dua graf menyimpan pasangan koordinat yang sama dengan tertib terbalik.
 
-Jika kita ada gubahan dua fungsi yang boleh disongsangkan, dengan domain dan kodomain yang serasi, songsangan bagi gubahan itu ialah gubahan bagi songsangan kedua-dua fungsi, tetapi dalam **tertib terbalik**.
+## Songsangan Suatu Gubahan
 
-Katakan <InlineMath math="f" /> dan <InlineMath math="g" /> ialah dua fungsi dengan songsangan <InlineMath math="f^{-1}" /> dan <InlineMath math="g^{-1}" />. Maka songsangan bagi gubahan <InlineMath math="f \circ g" /> ialah:
+Apabila dua fungsi boleh songsang digubah dengan domain dan kodomain yang serasi, songsangan bagi gubahannya ialah gubahan bagi songsangan masing-masing dalam **tertib terbalik**.
 
 <BlockMath math="(f \circ g)^{-1}(x) = (g^{-1} \circ f^{-1})(x)" />
 
-Baca gubahan ini dari kanan ke kiri: <InlineMath math="f^{-1}" /> dikenakan dahulu, kemudian <InlineMath math="g^{-1}" />.
+> Untuk membatalkan satu rantaian langkah, sentiasa batalkan operasi terakhir dahulu sebelum undur ke langkah permulaan.
 
-**Contoh**:
-
-Katakan <InlineMath math="f(x) = x + 1" /> (songsangannya ialah <InlineMath math="f^{-1}(x) = x - 1" />) dan <InlineMath math="g(x) = 3x" /> (songsangannya ialah <InlineMath math="g^{-1}(x) = \frac{x}{3}" />).
-
-**Langkah 1**. Cari <InlineMath math="(f \circ g)(x)" />.
-
-<BlockMath math="\begin{aligned} (f \circ g)(x) &amp;= f(g(x)) \\ &amp;= f(3x) \\ &amp;= 3x + 1 \end{aligned}" />
-
-**Langkah 2**. Cari songsangan bagi <InlineMath math="(f \circ g)(x)" />.
-
-Katakan <InlineMath math="y = 3x + 1" />. Tukar tempat <InlineMath math="x" /> dan <InlineMath math="y" />: <InlineMath math="x = 3y + 1" />.
-
-Selesaikan untuk <InlineMath math="y" />: <InlineMath math="x - 1 = 3y \implies y = \frac{x - 1}{3}" />.
-
-Jadi, <InlineMath math="(f \circ g)^{-1}(x) = \frac{x - 1}{3}" />.
-
-**Langkah 3**. Cari <InlineMath math="(g^{-1} \circ f^{-1})(x)" />.
+Uji pembalikan tertib ini pada <InlineMath math="f(x) = x + 1" /> dan <InlineMath math="g(x) = 3x" />, yang songsangan masing-masingnya menolak <InlineMath math="1" /> dan membahagi dengan <InlineMath math="3" />.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} (g^{-1} \circ f^{-1})(x) &amp;= g^{-1}(f^{-1}(x)) \\ &amp;= g^{-1}(x - 1) \end{aligned}" />
-  <BlockMath math="g^{-1}(x - 1) = \frac{x - 1}{3}" />
+  <BlockMath math="f^{-1}(x) = x - 1, \quad g^{-1}(x) = \frac{x}{3}" />
+  <BlockMath math="(f \circ g)(x) = 3x + 1 \implies (f \circ g)^{-1}(x) = \frac{x - 1}{3}" />
+  <BlockMath math="(g^{-1} \circ f^{-1})(x) = g^{-1}(x - 1) = \frac{x - 1}{3}" />
 </MathContainer>
 
-Oleh sebab hasil daripada langkah 2 dan 3 sama, terbuktilah bahawa <InlineMath math="(f \circ g)^{-1}(x) = (g^{-1} \circ f^{-1})(x)" />.
+Kedua-dua cara memberi pecahan yang sama tepat. Menjejak input <InlineMath math="2" /> ke hadapan dan ke belakang menunjukkan mengapa kedua-dua operasi bertukar tertib semasa berpatah balik.
 
 <Mermaid
   title={<>Menterbalikkan operasi</>}
@@ -172,35 +148,40 @@ Oleh sebab hasil daripada langkah 2 dan 3 sama, terbuktilah bahawa <InlineMath m
   `}
 />
 
-## Hubungan Domain dan Julat
+Oleh sebab penambahan <InlineMath math="1" /> berlaku paling akhir dalam perjalanan dari <InlineMath math="2" /> ke <InlineMath math="7" />, penolakan <InlineMath math="1" /> mesti berlaku dahulu semasa pulang sebelum membahagi dengan <InlineMath math="3" />. Tertib terbalik ini sama seperti membuka kasut dahulu sebelum menanggalkan stokin.
 
-Domain bagi fungsi asal <InlineMath math="f" /> menjadi julat bagi fungsi songsangnya <InlineMath math="f^{-1}" />, dan julat bagi fungsi asal <InlineMath math="f" /> menjadi domain bagi fungsi songsangnya <InlineMath math="f^{-1}" />.
+## Pertukaran Domain dan Julat
+
+Mengambil songsangan **menukar peranan domain dan julat** sepenuhnya. Setiap output yang dicapai oleh <InlineMath math="f" /> menjadi input sah bagi <InlineMath math="f^{-1}" />, dan setiap input <InlineMath math="f" /> menjadi output <InlineMath math="f^{-1}" />.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} &amp;\text{Domain}(f) = \text{Julat}(f^{-1}) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;\text{Julat}(f) = \text{Domain}(f^{-1}) \end{aligned}" />
+  <BlockMath math="\text{Domain}(f) = \text{Julat}(f^{-1}), \quad \text{Julat}(f) = \text{Domain}(f^{-1})" />
 </MathContainer>
 
-**Domain dan julat bertukar peranan** apabila kita mengambil songsangan. Ambil fungsi kuadratik yang dihadkan berikut.
+### Kuadratik yang Dihadkan
+
+Teliti petua kuasa dua teranjak yang dihadkan kepada **input bukan negatif** supaya menjadi bijektif.
 
 <MathContainer>
-  <BlockMath math="q:[0,\infty)\to[1,\infty),\quad q(x)=x^2+1" />
-  <BlockMath math="q^{-1}:[1,\infty)\to[0,\infty),\quad q^{-1}(x)=\sqrt{x-1}" />
+  <BlockMath math="q: [0, \infty) \to [1, \infty), \quad q(x) = x^2 + 1" />
+  <BlockMath math="q^{-1}: [1, \infty) \to [0, \infty), \quad q^{-1}(x) = \sqrt{x - 1}" />
 </MathContainer>
 
 | Fungsi | Domain | Julat |
 | --- | --- | --- |
-| <InlineMath math="q" /> | <InlineMath math="[0,\infty)" /> | <InlineMath math="[1,\infty)" /> |
-| <InlineMath math="q^{-1}" /> | <InlineMath math="[1,\infty)" /> | <InlineMath math="[0,\infty)" /> |
+| <InlineMath math="q" /> | <InlineMath math="[0, \infty)" /> | <InlineMath math="[1, \infty)" /> |
+| <InlineMath math="q^{-1}" /> | <InlineMath math="[1, \infty)" /> | <InlineMath math="[0, \infty)" /> |
 
-Punca kuasa dua mengembalikan input asal kerana fungsi kuadratik ini ada domain bukan negatif. Tanpa sekatan ini, punca kuasa dua bagi kuasa dua sesuatu nombor negatif memberikan nilai mutlak nombor itu.
+Kerana <InlineMath math="x \ge 0" /> dipenuhi pada domain <InlineMath math="q" />, punca kuasa dua memulangkan <InlineMath math="x" /> secara terus bukannya nilai mutlaknya, mengesahkan kedua-dua identiti pada selang masing-masing.
 
 <MathContainer>
-  <BlockMath math="q^{-1}(q(x))=\sqrt{x^2}=x,\quad x\geq0" />
-  <BlockMath math="q(q^{-1}(y))=(\sqrt{y-1})^2+1=y,\quad y\geq1" />
+  <BlockMath math="q^{-1}(q(x)) = \sqrt{x^2} = x, \quad x \ge 0" />
+  <BlockMath math="q(q^{-1}(y)) = (\sqrt{y - 1})^2 + 1 = y, \quad y \ge 1" />
 </MathContainer>
 
-Songsangan menukar tempat input dan output. Titik-titik <InlineMath math="f(x) = 2x + 3" /> untuk <InlineMath math="x = 0, 1, 2, 3" /> ialah <InlineMath math="(0, 3)" /> hingga <InlineMath math="(3, 9)" />, dan titik-titik <InlineMath math="f^{-1}" /> ialah pasangan yang sama tetapi diterbalikkan, <InlineMath math="(3, 0)" /> hingga <InlineMath math="(9, 3)" />. Jadi domain <InlineMath math="f^{-1}" /> ialah julat <InlineMath math="f" />, dan julatnya ialah domain <InlineMath math="f" />.
+### Pasangan Titik Terbalik
+
+Memplot empat titik diskret <InlineMath math="f(x) = 2x + 3" /> bagi input <InlineMath math="0" /> hingga <InlineMath math="3" /> bersama **pasangan terpantulnya** memperlihatkan domain dan julat bertukar paksi secara langsung.
 
 <MathVisual
   title={<>Input dan output bertukar tempat</>}
@@ -234,3 +215,5 @@ Songsangan menukar tempat input dan output. Titik-titik <InlineMath math="f(x) =
     ],
   }}
 />
+
+Setiap koordinat menegak dari <InlineMath math="3" /> hingga <InlineMath math="9" /> pada <InlineMath math="f" /> bertukar menjadi koordinat mengufuk pada <InlineMath math="f^{-1}" />, menjadikan julat <InlineMath math="f" /> terus sebagai domain <InlineMath math="f^{-1}" />. Pertukaran paksi ini juga memastikan setiap had domain asal muncul semula sebagai had julat bagi songsangannya.

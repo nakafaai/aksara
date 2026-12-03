@@ -1,38 +1,25 @@
 export const metadata = {
   title: "Komposisi Fungsi",
-  description: "Susun dua fungsi secara berurutan dan bandingkan output komposisi ketika urutan fungsi dibalik.",
+  description:
+    "Susun dua fungsi secara berurutan dan bandingkan output komposisi ketika urutan fungsi dibalik.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Fungsi Komposisi dan Fungsi Invers",
 };
 
-## Hasil Satu Fungsi sebagai Masukan Fungsi Lain
+## Menyusun Fungsi Berurutan
 
-Sebuah toko menerapkan diskon dan potongan harga tetap dalam dua urutan yang berbeda:
+Komposisi fungsi adalah <Highlight>penggabungan dua fungsi atau lebih secara berurutan</Highlight> untuk membentuk satu fungsi baru. Jika ada <InlineMath math="g: A \to B" /> dan <InlineMath math="f: B \to C" />, komposisinya <InlineMath math="f \circ g" /> memetakan masukan langsung dari <InlineMath math="A" /> ke <InlineMath math="C" /> dengan menjalankan <InlineMath math="g" /> lebih dulu lalu memasukkan hasilnya ke <InlineMath math="f" />.
 
-1.  **Promo A**: Diskon <InlineMath math="20\%" />, lalu dipotong lagi <InlineMath math="\text{Rp}25{.}000{,}00" />.
-2.  **Promo B**: Potongan harga <InlineMath math="\text{Rp}25{.}000{,}00" />, lalu didiskon <InlineMath math="20\%" />.
+<MathContainer>
+  <BlockMath math="(f \circ g)(x) = f(g(x))" />
+  <BlockMath math="D_{f \circ g} = \{x \in D_g \mid g(x) \in D_f\}" />
+</MathContainer>
 
-Apakah kedua promo menghasilkan harga akhir yang sama? Untuk menjawab pertanyaan ini, tulis setiap operasi sebagai fungsi, lalu susun kedua fungsi sesuai urutan promo.
+> Baca notasi komposisi dari kanan ke kiri: fungsi di dalam memproses masukan lebih dulu, baru fungsi di luar mengolah hasil antaranya.
 
-### Definisi Komposisi Fungsi
-
-Komposisi fungsi adalah <Highlight>penggabungan dua fungsi atau lebih secara berurutan</Highlight> sehingga menghasilkan fungsi baru.
-
-Jika kita punya fungsi <InlineMath math="g: A \to B" /> dan fungsi <InlineMath math="f: B \to C" />, maka komposisi keduanya, yang ditulis sebagai <InlineMath math="(f \circ g)(x)" />, adalah fungsi baru yang memetakan langsung dari domain <InlineMath math="A" /> ke kodomain <InlineMath math="C" />.
-
-Artinya, kita menerapkan fungsi <InlineMath math="g" /> terlebih dahulu, lalu hasilnya kita masukkan ke fungsi <InlineMath math="f" />.
-
-Secara matematis, ini ditulis sebagai:
-
-<BlockMath math="(f \circ g)(x) = f(g(x))" />
-
-Komposisi hanya terdefinisi untuk input <InlineMath math="x" /> dalam domain <InlineMath math="g" /> yang hasilnya, <InlineMath math="g(x)" />, berada dalam domain <InlineMath math="f" />:
-
-<BlockMath math="D_{f\circ g}=\{x\in D_g\mid g(x)\in D_f\}" />
-
-Ikuti setiap masukan melewati mesinnya: pertama <InlineMath math="g(x) = x^2 - 3" />, lalu <InlineMath math="f(u) = 2u + 1" />. Masukan <InlineMath math="2" /> menuju <InlineMath math="1" /> lalu ke <InlineMath math="3" />. Masukan <InlineMath math="-1" /> dan <InlineMath math="1" /> sama-sama mencapai <InlineMath math="-2" /> setelah <InlineMath math="g" />, jadi keduanya berakhir di keluaran yang sama, <InlineMath math="-3" />.
+Telusuri empat masukan melewati <InlineMath math="g(x) = x^2 - 3" /> lebih dulu lalu masuk ke <InlineMath math="f(u) = 2u + 1" />. Masukan <InlineMath math="2" /> berpindah ke <InlineMath math="1" /> lalu berakhir di <InlineMath math="3" />, sementara <InlineMath math="-1" /> dan <InlineMath math="1" /> sama-sama tiba di <InlineMath math="-2" /> sebelum berakhir bersama di <InlineMath math="-3" />.
 
 <MathVisual
   title={<>Menelusuri masukan melewati g lalu f</>}
@@ -79,40 +66,25 @@ Ikuti setiap masukan melewati mesinnya: pertama <InlineMath math="g(x) = x^2 - 3
   }}
 />
 
-### Perhitungan Promo
+Setiap jalur patah melintasi sumbu tengah untuk menunjukkan bahwa **nilai antara** keluaran <InlineMath math="g" /> langsung menjadi masukan persis bagi <InlineMath math="f" />.
 
-Hitung hasil akhir untuk barang seharga <InlineMath math="\text{Rp}200{.}000{,}00" />. Contoh sederhana ini mengabaikan pajak, syarat pembelian minimum, dan batas harga terendah agar hanya urutan kedua operasi yang berubah.
+## Membandingkan Urutan Promo
 
-Misalkan <InlineMath math="x" /> adalah harga awal barang.
+Misalkan sebuah toko menggabungkan diskon <InlineMath math="20\%" /> dan potongan tetap <InlineMath math="\text{Rp}25{.}000" /> pada barang seharga <InlineMath math="\text{Rp}200{.}000" />, tanpa pajak maupun syarat minimum. Tulis tiap potongan sebagai fungsi harga awal <InlineMath math="x" />.
 
-- **Fungsi diskon <InlineMath math="20\%" />**: <InlineMath math="d(x) = x - 0{,}20x = 0{,}80x" />
-- **Fungsi potongan <InlineMath math="\text{Rp}25{.}000{,}00" />**: <InlineMath math="p(x) = x - 25000" />
+<MathContainer>
+  <BlockMath math="d(x) = x - 0{,}20x = 0{,}80x" />
+  <BlockMath math="p(x) = x - 25000" />
+</MathContainer>
 
-Sekarang kita komposisikan kedua fungsi sesuai urutan promo:
+Menerapkan diskon lebih dulu (**Promo A**) menghitung <InlineMath math="p \circ d" />, sedangkan memotong harga lebih dulu (**Promo B**) menghitung <InlineMath math="d \circ p" />.
 
-**Promo A (Diskon dulu, baru potong harga)**: Kita mencari <InlineMath math="(p \circ d)(x)" />
+<MathContainer>
+  <BlockMath math="(p \circ d)(x) = 0{,}80x - 25000 \implies (p \circ d)(200000) = 135000" />
+  <BlockMath math="(d \circ p)(x) = 0{,}80(x - 25000) = 0{,}80x - 20000 \implies (d \circ p)(200000) = 140000" />
+</MathContainer>
 
-<BlockMath math="\begin{aligned} (p \circ d)(x) &amp;= p(d(x)) \\ &amp;= p(0{,}80x) \\ &amp;= 0{,}80x - 25000 \end{aligned}" />
-
-Untuk <InlineMath math="x = 200000" />:
-
-<BlockMath math="\begin{aligned} &amp;(p \circ d)(200000) \\ &amp;= 0{,}80(200000) - 25000 \\ &amp;= 160000 - 25000 \\ &amp;= 135000 \end{aligned}" />
-
-Jadi, harga akhir dengan Promo A adalah <InlineMath math="\text{Rp}135{.}000{,}00" />.
-
-**Promo B (Potong harga dulu, baru diskon)**: Kita mencari <InlineMath math="(d \circ p)(x)" />
-
-<BlockMath math="\begin{aligned}(d \circ p)(x) &= d(p(x)) \\ &= d(x - 25000) \\ &= 0{,}80(x - 25000) \\ &= 0{,}80x - 20000\end{aligned}" />
-
-Untuk <InlineMath math="x = 200000" />:
-
-<BlockMath math="\begin{aligned} &amp;(d \circ p)(200000) \\ &amp;= 0{,}80(200000) - 20000 \\ &amp;= 160000 - 20000 \\ &amp;= 140000 \end{aligned}" />
-
-Jadi, harga akhir dengan Promo B adalah <InlineMath math="\text{Rp}140{.}000{,}00" />.
-
-Untuk barang ini, Promo A (<InlineMath math="p \circ d" />) menghasilkan harga akhir <InlineMath math="\text{Rp}135{.}000{,}00" />, sedangkan Promo B (<InlineMath math="d \circ p" />) menghasilkan <InlineMath math="\text{Rp}140{.}000{,}00" />. Perubahan urutan mengubah harga akhir, sehingga secara umum <InlineMath math="(f \circ g)(x) \neq (g \circ f)(x)" />.
-
-Ikuti **harga antara** setelah operasi pertama. Pada Promo B, diskon juga mengurangi nilai potongan tetap, sehingga potongan efektifnya lebih kecil.
+Ikuti **harga antara** setelah tahap pertama. Pada Promo B, diskon persentase ikut mengecilkan nilai potongan tetap sebesar <InlineMath math="20\%" />, sehingga potongan efektifnya hanya <InlineMath math="\text{Rp}20{.}000" /> alih-alih <InlineMath math="\text{Rp}25{.}000" />.
 
 <Mermaid
   title={<>Dua Urutan Promo</>}
@@ -124,7 +96,7 @@ Ikuti **harga antara** setelah operasi pertama. Pada Promo B, diskon juga mengur
   B1 -->|"Diskon 20%"| B2["Rp140000"]`}
 />
 
-Ini kedua harga akhir berdampingan. Mengambil diskon <InlineMath math="20\%" /> lebih dulu lalu mengurangkan potongan tetap berakhir di <InlineMath math="\text{Rp}135.000" />, sedangkan urutan lainnya berakhir di <InlineMath math="\text{Rp}140.000" />. Dua fungsi yang sama dengan urutan berbeda memberi hasil yang berbeda.
+Membandingkan kedua hasil akhir berdampingan menegaskan bahwa mengambil diskon persentase lebih dulu menghemat <InlineMath math="\text{Rp}5{.}000" /> tambahan.
 
 <BarChart
   title={<>Harga akhir untuk setiap urutan promo</>}
@@ -134,42 +106,24 @@ Ini kedua harga akhir berdampingan. Mengambil diskon <InlineMath math="20\%" /> 
   chartConfig={{ value: { label: "Harga akhir (Rp)", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Membandingkan Dua Urutan Komposisi
+Selisih tinggi kedua batang langsung memperlihatkan mengapa membalik urutan dua fungsi umumnya melahirkan hasil akhir berbeda.
 
-Misalkan kita punya dua fungsi:
+## Membalik Urutan Aljabar
+
+Menguji dua rumus sederhana membuktikan secara aljabar bahwa komposisi fungsi bersifat **tidak komutatif**. Mulai dari aturan linear dan kuadrat berikut.
 
 <MathContainer>
-  <BlockMath math="f(x) = 2x + 1" />
-  <BlockMath math="g(x) = x^2 - 3" />
+  <BlockMath math="f(x) = 2x + 1, \quad g(x) = x^2 - 3" />
 </MathContainer>
 
-Tentukan <InlineMath math="(f \circ g)(x)" /> dan <InlineMath math="(g \circ f)(x)" />.
+Substitusikan <InlineMath math="g(x)" /> ke <InlineMath math="f" /> untuk memperoleh <InlineMath math="f \circ g" />, lalu substitusikan <InlineMath math="f(x)" /> ke <InlineMath math="g" /> untuk memperoleh <InlineMath math="g \circ f" />.
 
-**Penyelesaian**:
+<MathContainer>
+  <BlockMath math="(f \circ g)(x) = 2(x^2 - 3) + 1 = 2x^2 - 5" />
+  <BlockMath math="(g \circ f)(x) = (2x + 1)^2 - 3 = 4x^2 + 4x - 2" />
+</MathContainer>
 
-**Mencari <InlineMath math="(f \circ g)(x)" />**:
-
-<BlockMath math="(f \circ g)(x) = f(g(x)) = f(x^2 - 3)" />
-
-Gantikan <InlineMath math="x" /> dalam <InlineMath math="f(x)" /> dengan <InlineMath math="g(x)" />:
-
-<BlockMath math="\begin{aligned} f(x^2 - 3) &amp;= 2(x^2 - 3) + 1 \\ &amp;= 2x^2 - 6 + 1 \\ &amp;= 2x^2 - 5 \end{aligned}" />
-
-Jadi, <InlineMath math="(f \circ g)(x) = 2x^2 - 5" />.
-
-**Mencari <InlineMath math="(g \circ f)(x)" />**:
-
-<BlockMath math="(g \circ f)(x) = g(f(x)) = g(2x + 1)" />
-
-Gantikan <InlineMath math="x" /> dalam <InlineMath math="g(x)" /> dengan <InlineMath math="f(x)" />:
-
-<BlockMath math="\begin{aligned} g(2x + 1) &amp;= (2x + 1)^2 - 3 \\ &amp;= (4x^2 + 4x + 1) - 3 \\ &amp;= 4x^2 + 4x - 2 \end{aligned}" />
-
-Jadi, <InlineMath math="(g \circ f)(x) = 4x^2 + 4x - 2" />.
-
-Perhatikan bahwa <InlineMath math="(f \circ g)(x) \neq (g \circ f)(x)" />, sesuai dengan sifat tidak komutatif.
-
-Kedua urutan dalam bentuk grafik: <InlineMath math="(f \circ g)(x) = 2(x^2 - 3) + 1 = 2x^2 - 5" /> dan <InlineMath math="(g \circ f)(x) = (2x + 1)^2 - 3 = 4x^2 + 4x - 2" />. Keduanya parabola yang berbeda. Di <InlineMath math="x = 1" />, yang pertama memberi <InlineMath math="-3" /> dan yang kedua memberi <InlineMath math="6" />, jadi menukar urutan mengubah fungsinya.
+Kedua rumus itu membentuk dua parabola yang jauh berbeda. Menggambar keduanya pada satu bidang koordinat menampakkan selisih nilainya di <InlineMath math="x = 1" />.
 
 <MathVisual
   title={<>Kedua urutan komposisi memberi parabola yang berbeda</>}
@@ -199,30 +153,31 @@ Kedua urutan dalam bentuk grafik: <InlineMath math="(f \circ g)(x) = 2(x^2 - 3) 
   }}
 />
 
-## Domain Harus Mengikuti Urutan
+Di <InlineMath math="x = 1" />, komposisi <InlineMath math="f \circ g" /> menghasilkan <InlineMath math="-3" /> sedangkan <InlineMath math="g \circ f" /> menghasilkan <InlineMath math="6" />, menegaskan bahwa urutan langsung mengubah fungsinya. Satu titik uji yang memberi dua ketinggian berbeda sudah cukup mematahkan dugaan bahwa kedua urutan itu sama.
 
-Komposisi tidak sama dengan perkalian dua fungsi, dan domainnya tidak dapat ditentukan hanya dengan melihat **rumus akhir**. Misalkan
+## Domain Fungsi Komposisi
 
-<MathContainer>
-  <BlockMath math="f(u)=\sqrt{u-1}" />
-  <BlockMath math="g(x)=x^2" />
-</MathContainer>
+Komposisi berbeda dari perkalian titik demi titik, dan domainnya tidak boleh dibaca dari bentuk sederhana saja. Setiap masukan sah harus lolos **aturan dalam dan aturan luar** secara berurutan. Jika satu tahap saja gagal menghasilkan nilai real, masukan itu langsung gugur dari domain komposisi.
 
-Maka
+### Memeriksa Dua Tahap
 
-<BlockMath math="(f\circ g)(x)=\sqrt{x^2-1}" />
-
-Input harus memenuhi <InlineMath math="x\in D_g=\mathbb{R}" /> dan <InlineMath math="g(x)=x^2\in D_f=[1,\infty)" />. Karena itu,
+Amati akar kuadrat di luar yang menerima keluaran fungsi kuadrat di dalam. Nilai kuadrat antara wajib tetap berada di **domain luar** <InlineMath math="[1, \infty)" />.
 
 <MathContainer>
-  <BlockMath math="x^2\ge 1" />
-  <BlockMath math="D_{f\circ g}=(-\infty,-1]\cup[1,\infty)" />
+  <BlockMath math="f(u) = \sqrt{u - 1}, \quad g(x) = x^2" />
+  <BlockMath math="(f \circ g)(x) = \sqrt{x^2 - 1}" />
+  <BlockMath math="x^2 \ge 1 \implies D_{f \circ g} = (-\infty, -1] \cup [1, \infty)" />
 </MathContainer>
 
-Pemeriksaan ini menjelaskan mengapa nilai di antara <InlineMath math="-1" /> dan <InlineMath math="1" /> dikeluarkan: nilai tersebut membuat bentuk di dalam akar bernilai negatif.
+Setiap masukan di antara <InlineMath math="-1" /> dan <InlineMath math="1" /> menghasilkan kuadrat kurang dari <InlineMath math="1" />, sehingga bilangan dalam akar menjadi negatif dan harus dikeluarkan.
 
-Batas domain harus **dipertahankan setelah penyederhanaan**. Ambil <InlineMath math="a(u)=1/u" /> dan <InlineMath math="b(x)=1/x" />, keduanya dengan domain real tanpa nol:
+### Menjaga Batas Awal
 
-<BlockMath math="(a\circ b)(x)=\frac1{1/x}=x,\qquad D_{a\circ b}=\mathbb{R}\setminus\{0\}" />
+Selalu **pertahankan batasan domain dalam** walau penyederhanaan aljabar membuatnya tampak hilang. Susun dua fungsi pecahan yang sama-sama terdefinisi pada bilangan real selain nol.
 
-Rumus akhirnya tampak seperti fungsi identitas, tetapi <InlineMath math="x=0" /> tetap dilarang karena operasi pertama <InlineMath math="b(0)" /> tidak terdefinisi.
+<MathContainer>
+  <BlockMath math="a(u) = \frac{1}{u}, \quad b(x) = \frac{1}{x}" />
+  <BlockMath math="(a \circ b)(x) = \frac{1}{1/x} = x, \quad D_{a \circ b} = \mathbb{R} \setminus \{0\}" />
+</MathContainer>
+
+Walau rumus akhirnya tampak seperti fungsi identitas <InlineMath math="x" />, masukan <InlineMath math="x = 0" /> tetap terlarang karena tahap awal <InlineMath math="b(0)" /> sudah takterdefinisi sejak mula. Mencatat syarat domain tiap tahap sebelum menyederhanakan menjaga domain komposisi tetap akurat.

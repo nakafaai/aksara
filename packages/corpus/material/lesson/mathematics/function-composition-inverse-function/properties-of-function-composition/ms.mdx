@@ -1,57 +1,37 @@
 export const metadata = {
   title: "Sifat Fungsi Gubahan",
-  description: "Tunjukkan bahawa gubahan fungsi biasanya bergantung pada tertib, kemudian buktikan sifat kalis sekutuan dan sifat identitinya.",
+  description:
+    "Tunjukkan bahawa gubahan fungsi biasanya bergantung pada tertib, kemudian buktikan sifat kalis sekutuan dan sifat identitinya.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Fungsi Gubahan dan Fungsi Songsang",
 };
 
-## Menukar Tertib dan Pengumpulan Fungsi
+## Tiga Fungsi Contoh
 
-Gubahan mengenakan fungsi satu demi satu mengikut **tertib yang ditetapkan**. Gunakan tiga petua fungsi di bawah untuk membandingkan apa yang berlaku apabila tertib ditukar dengan apa yang berlaku apabila pengumpulan ditukar:
-
-<MathContainer>
-  <BlockMath math="f(x) = 2x + 1" />
-  <BlockMath math="g(x) = x^2 + 4" />
-  <BlockMath math="h(x) = \frac{1}{x+1}" />
-</MathContainer>
-
-Domain bagi ketiga-tiga fungsi itu ialah:
-
-<BlockMath math="D_f=D_g=\mathbb{R}\qquad D_h=\mathbb{R}\setminus\{-1\}" />
-
-## Gubahan Tidak Kalis Tukar Tertib
-
-Dalam gubahan, setiap fungsi menerima output daripada fungsi di sebelah kanannya. Jadi, menterbalikkan tertib biasanya menghasilkan fungsi gubahan yang berbeza.
-
-Secara umumnya, <InlineMath math="(f \circ g)(x)" /> **tidak sama dengan** <InlineMath math="(g \circ f)(x)" />.
-
-**Contoh**:
-
-Bandingkan <InlineMath math="(g \circ f)(x)" /> dan <InlineMath math="(f \circ g)(x)" />.
-
-**Mengira <InlineMath math="(g \circ f)(x)" />**:
+Gubahan mengenakan fungsi mengikut **tertib yang ditetapkan** dari kanan ke kiri. Simpan tiga petua fungsi di bawah supaya kita dapat membandingkan pertukaran tertib dengan pertukaran pengumpulan ke atas rumus yang sama.
 
 <MathContainer>
-  <BlockMath math="(g \circ f)(x) = g(f(x)) = g(2x+1)" />
-  <BlockMath math="\begin{aligned} g(2x+1) &amp;= (2x+1)^2 + 4 \\ &amp;= (4x^2 + 4x + 1) + 4 \\ &amp;= 4x^2 + 4x + 5 \end{aligned}" />
+  <BlockMath math="f(x) = 2x + 1, \quad g(x) = x^2 + 4, \quad h(x) = \frac{1}{x + 1}" />
+  <BlockMath math="D_f = D_g = \mathbb{R}, \quad D_h = \mathbb{R} \setminus \{-1\}" />
 </MathContainer>
 
-**Mengira <InlineMath math="(f \circ g)(x)" />**:
+Merekodkan domain ketiga-tiga fungsi sejak awal memastikan setiap perbandingan yang dibuat kekal sah di tempat ungkapan tertakrif. Bagi fungsi pecahan <InlineMath math="h" />, nilai <InlineMath math="-1" /> mesti sentiasa dikecualikan daripada setiap gubahan yang melibatkannya.
+
+## Gubahan Tidak Kalis Tukar
+
+Dalam gubahan, setiap fungsi memproses output daripada fungsi di sebelah kanannya, jadi menukar tertib biasanya menghasilkan fungsi baharu yang berbeza. Kira <InlineMath math="g \circ f" /> dan <InlineMath math="f \circ g" /> menggunakan dua fungsi pertama kita.
 
 <MathContainer>
-  <BlockMath math="(f \circ g)(x) = f(g(x)) = f(x^2+4)" />
-  <BlockMath math="\begin{aligned} f(x^2+4) &amp;= 2(x^2+4) + 1 \\ &amp;= (2x^2 + 8) + 1 \\ &amp;= 2x^2 + 9 \end{aligned}" />
+  <BlockMath math="(g \circ f)(x) = g(2x + 1) = (2x + 1)^2 + 4 = 4x^2 + 4x + 5" />
+  <BlockMath math="(f \circ g)(x) = f(x^2 + 4) = 2(x^2 + 4) + 1 = 2x^2 + 9" />
+  <BlockMath math="(g \circ f)(0) = 5 \neq 9 = (f \circ g)(0)" />
 </MathContainer>
 
-Kedua-dua ungkapan polinomial itu ada pekali yang berbeza, jadi kedua-duanya bukan fungsi yang sama. Satu input sahaja juga sudah memberikan contoh penyangkal secara terus:
+Satu contoh penyangkal pada <InlineMath math="x = 0" /> sudah cukup membuktikan bahawa <InlineMath math="g \circ f" /> dan <InlineMath math="f \circ g" /> berlainan. <Highlight>Gubahan secara umumnya tidak kalis tukar tertib</Highlight>, jadi setiap pasangan fungsi mengekalkan tertibnya sendiri.
 
-<BlockMath math="(g\circ f)(0)=5\neq9=(f\circ g)(0)" />
-
-Contoh penyangkal ini membuktikan bahawa <InlineMath math="g\circ f\neq f\circ g" /> sebagai fungsi. Pasangan fungsi yang lain mesti disemak dengan cara yang sama. <Highlight>Gubahan secara umumnya tidak kalis tukar tertib</Highlight>.
-
-Hantar <InlineMath math="x = 1" /> melalui kedua-dua tertib. Melalui <InlineMath math="g" /> dahulu: <InlineMath math="g(1) = 5" />, kemudian <InlineMath math="f(5) = 11" />. Melalui <InlineMath math="f" /> dahulu: <InlineMath math="f(1) = 3" />, kemudian <InlineMath math="g(3) = 13" />. Kedua-dua laluan bermula bersama tetapi berakhir di tempat yang berbeza, jadi <InlineMath math="f \circ g \ne g \circ f" />.
+Menghantar <InlineMath math="x = 1" /> melalui kedua-dua tertib menunjukkan pemisahan secara langsung: melalui <InlineMath math="g" /> dahulu menuju <InlineMath math="5" /> lalu <InlineMath math="11" />, manakala melalui <InlineMath math="f" /> dahulu menuju <InlineMath math="3" /> lalu <InlineMath math="13" />.
 
 <MathVisual
   title={<>Dua tertib, dua output yang berbeza</>}
@@ -88,50 +68,34 @@ Hantar <InlineMath math="x = 1" /> melalui kedua-dua tertib. Melalui <InlineMath
   }}
 />
 
-## Sifat Kalis Sekutuan
+Kedua-dua laluan bertolak dari titik permulaan <InlineMath math="1" /> yang sama lalu tiba pada ketinggian berbeza di paksi akhir, mengesahkan secara visual bahawa menukar tertib mengubah pemetaan.
 
-Jika tiga fungsi ada domain dan kodomain yang serasi, menukar pengumpulan sahaja tidak mengubah hasilnya. Tertib **fungsi** itu mesti kekal sama, dan kedua-dua belah dibandingkan pada input yang menjadikan gubahan itu tertakrif.
+## Sifat Sekutuan Gubahan
 
-Secara matematik, bagi fungsi <InlineMath math="f" />, <InlineMath math="g" /> dan <InlineMath math="h" />, persamaan berikut benar:
+Apabila tiga fungsi mempunyai domain dan kodomain yang serasi, menukar kurungan sahaja tidak mengubah petua akhirnya. Mengekalkan urutan **ketiga-tiga fungsi** melahirkan gubahan yang sama tepat di semua input yang tertakrif.
 
 <BlockMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />
 
-Kita boleh membentuk <InlineMath math="f\circ g" /> dahulu, kemudian menggubah fungsi itu dengan <InlineMath math="h" />, atau membentuk <InlineMath math="g\circ h" /> dahulu, kemudian menggubah <InlineMath math="f" /> dengan hasilnya. Pada sebarang input yang menjadikan kedua-dua belah tertakrif, kedua-dua ungkapan mengenakan <InlineMath math="h" />, kemudian <InlineMath math="g" />, kemudian <InlineMath math="f" />.
+> Kurungan pengumpulan hanya menentukan pasangan bersebelahan mana yang diringkaskan dahulu, bukannya tertib kanan ke kiri semasa input melalui setiap fungsi.
 
-**Contoh**:
+### Menyemak Dua Kumpulan
 
-Semak sama ada <InlineMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />.
+Sahkan sifat kalis sekutuan pada tiga fungsi contoh kita bagi semua <InlineMath math="x \neq -1" />. Mula-mula gantikan <InlineMath math="h(x)" /> ke dalam petua <InlineMath math="f \circ g" /> yang telah dikira.
 
-**Mengira <InlineMath math="((f \circ g) \circ h)(x)" />**:
+<BlockMath math="((f \circ g) \circ h)(x) = 2\left(\frac{1}{x + 1}\right)^2 + 9 = \frac{2}{(x + 1)^2} + 9" />
 
-Kita sudah tahu <InlineMath math="(f \circ g)(x) = 2x^2 + 9" />.
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} ((f \circ g) \circ h)(x) &amp;= (f \circ g)(h(x)) \\ &amp;= (f \circ g)(\frac{1}{x+1}) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;(f \circ g)(\frac{1}{x+1}) \\ &amp;= 2\left(\frac{1}{x+1}\right)^2 + 9 \\ &amp;= \frac{2}{(x+1)^2} + 9 \end{aligned}" />
-</MathContainer>
-
-**Mengira <InlineMath math="(f \circ (g \circ h))(x)" />**:
-
-Pertama, cari <InlineMath math="(g \circ h)(x)" />:
+Seterusnya kira **pasangan dalaman** <InlineMath math="g \circ h" /> dahulu lalu salurkan hasilnya ke dalam <InlineMath math="f" />.
 
 <MathContainer>
-  <BlockMath math="(g \circ h)(x) = g(h(x)) = g(\frac{1}{x+1})" />
-  <BlockMath math="\begin{aligned} g(\frac{1}{x+1}) &amp;= \left(\frac{1}{x+1}\right)^2 + 4 \\ &amp;= \frac{1}{(x+1)^2} + 4 \end{aligned}" />
+  <BlockMath math="(g \circ h)(x) = \left(\frac{1}{x + 1}\right)^2 + 4 = \frac{1}{(x + 1)^2} + 4" />
+  <BlockMath math="(f \circ (g \circ h))(x) = 2\left(\frac{1}{(x + 1)^2} + 4\right) + 1 = \frac{2}{(x + 1)^2} + 9" />
 </MathContainer>
 
-Sekarang, gubah <InlineMath math="f" /> dengan hasil ini:
+Kedua-dua pengumpulan menghasilkan ungkapan nisbah yang sama tepat pada domain sepunya <InlineMath math="\mathbb{R} \setminus \{-1\}" />, dan prinsip yang sama berlaku bagi susunan tiga fungsi lain.
 
-<MathContainer>
-  <BlockMath math="\begin{aligned} &amp;(f \circ (g \circ h))(x) \\ &amp;= f((g \circ h)(x)) \\ &amp;= f\left(\frac{1}{(x+1)^2} + 4\right) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;f\left(\frac{1}{(x+1)^2} + 4\right) \\ &amp;= 2\left(\frac{1}{(x+1)^2} + 4\right) + 1 \\ &amp;= \frac{2}{(x+1)^2} + 8 + 1 \\ &amp;= \frac{2}{(x+1)^2} + 9 \end{aligned}" />
-</MathContainer>
+### Menjejak Tiga Langkah
 
-Oleh sebab kedua-dua hasil itu sama (<InlineMath math="\frac{2}{(x+1)^2} + 9" />) untuk <InlineMath math="x\neq-1" />, sifat kalis sekutuan berlaku pada domain sepunya kedua-duanya: <InlineMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />.
-
-Sifat kalis sekutuan ini juga berlaku untuk gabungan tertib fungsi yang lain, seperti <InlineMath math="((h \circ f) \circ g)(x) = (h \circ (f \circ g))(x)" /> dan <InlineMath math="((g \circ f) \circ h)(x) = (g \circ (f \circ h))(x)" />.
-
-Pada <InlineMath math="x=0" />, kedua-dua cara pengumpulan mengikut **laluan pengiraan yang sama**. Mengumpulkan dua petua tidak mengubah tertib petua-petua itu dikenakan:
+Pada <InlineMath math="x = 0" />, kedua-dua pengumpulan mengikuti **rantaian tiga peringkat yang sama tepat** dari input ke output.
 
 <Mermaid
   title={<>Tertib Tetap dalam Gubahan Kalis Sekutuan</>}
@@ -142,7 +106,9 @@ Pada <InlineMath math="x=0" />, kedua-dua cara pengumpulan mengikut **laluan pen
     G -->|"f"| F["11"]`}
 />
 
-Ikut <InlineMath math="x = 1" /> melalui <InlineMath math="h(x) = \frac{1}{x + 1}" />, kemudian <InlineMath math="g(x) = x^2 + 4" />, kemudian <InlineMath math="f(x) = 2x + 1" />: <InlineMath math="1 \to \frac12 \to \frac{17}{4} \to \frac{19}{2}" />. Sama ada kamu kumpulkan <InlineMath math="(f \circ g) \circ h" /> atau <InlineMath math="f \circ (g \circ h)" />, input itu melalui tiga langkah yang sama, jadi kedua-duanya memberikan <InlineMath math="\frac{19}{2}" />.
+Menguji <InlineMath math="x = 1" /> turut melintasi tiga langkah berurutan melalui <InlineMath math="h" />, kemudian <InlineMath math="g" />, kemudian <InlineMath math="f" /> tidak kira di mana kurungan diletakkan.
+
+<BlockMath math="1 \xrightarrow{h} \frac{1}{2} \xrightarrow{g} \frac{17}{4} \xrightarrow{f} \frac{19}{2}" />
 
 <MathVisual
   title={<>Satu input melalui tiga fungsi</>}
@@ -179,27 +145,25 @@ Ikut <InlineMath math="x = 1" /> melalui <InlineMath math="h(x) = \frac{1}{x + 1
   }}
 />
 
-## Unsur Identiti
+Oleh sebab satu laluan tunggal melawat empat titik yang sama tepat bagi kedua-dua pengumpulan, kita boleh menggugurkan kurungan dan menulis <InlineMath math="f \circ g \circ h" />.
 
-**Fungsi identiti** memetakan setiap unsur sesuatu set kepada dirinya sendiri. Untuk <InlineMath math="f:A\to B" />, katakan <InlineMath math="I_A" /> ialah fungsi identiti pada <InlineMath math="A" /> dan <InlineMath math="I_B" /> ialah fungsi identiti pada <InlineMath math="B" />.
+## Fungsi Identiti
 
-Menggubah dengan fungsi identiti bagi set yang sepadan tidak mengubah <InlineMath math="f" />:
+**Fungsi identiti** memetakan setiap unsur sesuatu set terus kembali kepada dirinya sendiri. Bagi pemetaan <InlineMath math="f: A \to B" />, menggubah di sebelah kanan dengan <InlineMath math="I_A" /> atau di sebelah kiri dengan <InlineMath math="I_B" /> membiarkan <InlineMath math="f" /> tidak berubah sama sekali.
 
 <MathContainer>
-  <BlockMath math="(f\circ I_A)(x)=f(I_A(x))=f(x)" />
-  <BlockMath math="(I_B\circ f)(x)=I_B(f(x))=f(x)" />
+  <BlockMath math="(f \circ I_A)(x) = f(I_A(x)) = f(x)" />
+  <BlockMath math="(I_B \circ f)(x) = I_B(f(x)) = f(x)" />
 </MathContainer>
 
-**Contoh**:
+Menguji <InlineMath math="f(x) = 2x + 1" /> pada nombor nyata mengesahkan bahawa gubahan dengan <InlineMath math="I(x) = x" /> dari mana-mana sisi mengembalikan petua linear yang sama.
 
-Dengan <InlineMath math="f:\mathbb{R}\to\mathbb{R}" /> dan <InlineMath math="f(x) = 2x + 1" />:
+<MathContainer>
+  <BlockMath math="(f \circ I_{\mathbb{R}})(x) = f(I_{\mathbb{R}}(x)) = 2x + 1" />
+  <BlockMath math="(I_{\mathbb{R}} \circ f)(x) = I_{\mathbb{R}}(f(x)) = 2x + 1" />
+</MathContainer>
 
-- <InlineMath math="(f\circ I_{\mathbb{R}})(x)=f(I_{\mathbb{R}}(x))=2x+1" />
-- <InlineMath math="(I_{\mathbb{R}}\circ f)(x)=I_{\mathbb{R}}(f(x))=2x+1" />
-
-Kedua-duanya menghasilkan fungsi <InlineMath math="f(x)" /> semula.
-
-Fungsi identiti <InlineMath math="I(x) = x" /> tidak mengubah apa-apa, jadi menggubah dengannya membiarkan <InlineMath math="f" /> seperti asal. Garis <InlineMath math="f(x) = 2x + 1" /> dan garis <InlineMath math="(f \circ I)(x) = f(x)" /> ialah garis yang sama, manakala <InlineMath math="I" /> sendiri ialah garis pepenjuru <InlineMath math="y = x" />.
+Secara grafik, fungsi identiti membentuk garis pepenjuru <InlineMath math="y = x" />, manakala <InlineMath math="f" /> dan <InlineMath math="f \circ I" /> bertindih tepat pada garis yang sama.
 
 <MathVisual
   title={<>Menggubah dengan fungsi identiti tidak mengubah apa-apa</>}
@@ -222,3 +186,5 @@ Fungsi identiti <InlineMath math="I(x) = x" /> tidak mengubah apa-apa, jadi meng
     ],
   }}
 />
+
+Sama seperti pendaraban dengan satu membiarkan nombor kekal, gubahan dengan <InlineMath math="I" /> bertindak sebagai unsur neutral bagi gubahan fungsi.

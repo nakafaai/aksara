@@ -8,15 +8,17 @@ export const metadata = {
   subject: "Fungsi Komposisi dan Fungsi Invers",
 };
 
-## Apa yang Membuat Suatu Relasi Menjadi Fungsi
+## Satu Keluaran Tiap Masukan
 
-Fungsi memasangkan **tepat satu keluaran** dengan setiap masukan dalam domainnya. Jika <InlineMath math="f" /> memetakan himpunan <InlineMath math="A" /> ke himpunan <InlineMath math="B" />, kita menulis:
+Fungsi memasangkan **tepat satu keluaran** dengan setiap masukan dalam domainnya. Jika <InlineMath math="f" /> memetakan himpunan <InlineMath math="A" /> ke himpunan <InlineMath math="B" />, tulis pemetaannya seperti berikut.
 
 <BlockMath math="f:A\to B" />
 
-Untuk setiap <InlineMath math="x\in A" />, harus ada satu nilai <InlineMath math="y\in B" /> dengan <InlineMath math="y=f(x)" />. Dua masukan yang berbeda boleh memiliki keluaran yang sama. Yang tidak boleh adalah <Highlight>satu masukan memiliki dua keluaran yang berbeda</Highlight>.
+Untuk setiap <InlineMath math="x\in A" />, harus ada satu nilai <InlineMath math="y\in B" /> dengan <InlineMath math="y=f(x)" />. Dua masukan yang berbeda boleh memiliki keluaran yang sama, sedangkan <Highlight>satu masukan memiliki dua keluaran yang berbeda</Highlight> melanggar definisi fungsi.
 
-Sebagai contoh, aturan <InlineMath math="f(x)=x+2" /> memberikan satu nilai untuk setiap masukan real:
+> Setiap masukan yang sah wajib menunjuk ke tepat satu keluaran. Keluaran yang sama boleh dipakai beberapa masukan berbeda, tetapi satu masukan tidak pernah boleh bercabang ke dua keluaran.
+
+Sebagai contoh, aturan <InlineMath math="f(x)=x+2" /> memberikan satu nilai untuk setiap masukan real.
 
 | Masukan <InlineMath math="x" /> | Keluaran <InlineMath math="f(x)" /> |
 | -------------------------------- | ---------------------------------- |
@@ -28,7 +30,7 @@ Informasi yang sama dapat ditulis sebagai pasangan berurutan:
 
 <BlockMath math="\{(3,5),(-1,1),(0,2)\}" />
 
-Setiap koordinat pertama hanya muncul dengan satu koordinat kedua. Jadi, pasangan tersebut menyatakan fungsi pada masukan yang ditampilkan.
+Setiap koordinat pertama hanya muncul dengan satu koordinat kedua. Jadi, himpunan pasangan ini menyatakan fungsi pada masukan yang ditampilkan.
 
 Setiap input <InlineMath math="f(x) = x + 2" /> mendapat tepat satu output, jadi pasangan <InlineMath math="(3, 5)" />, <InlineMath math="(-1, 1)" />, dan <InlineMath math="(0, 2)" /> semuanya terletak pada satu garis, satu titik di atas setiap input.
 
@@ -60,26 +62,31 @@ Setiap input <InlineMath math="f(x) = x + 2" /> mendapat tepat satu output, jadi
   }}
 />
 
-## Membaca Notasi Fungsi
+Setiap titik berada sendirian tepat di atas koordinat mendatarnya pada garis menaik <InlineMath math="y = x + 2" />, membuktikan secara visual bahwa tidak ada masukan yang memunculkan dua ketinggian berbeda.
 
-Dalam persamaan <InlineMath math="f(x)=y" />:
+## Notasi dan Mesin Fungsi
+
+Notasi fungsi meringkas **nama fungsi, masukan, dan aturan hitung** dalam satu bentuk singkat. Begitu kamu membaca simbolnya dengan tepat, kamu bisa melacak sembarang masukan melalui aturan itu layaknya mesin hitung bertahap.
+
+### Membaca Notasi
+
+Dalam persamaan <InlineMath math="f(x)=y" />, setiap simbol memegang satu peran khusus.
 
 - <InlineMath math="f" /> adalah nama fungsi.
 - <InlineMath math="x" /> adalah masukan dari domain.
 - <InlineMath math="f(x)" /> adalah keluaran setelah aturan diterapkan pada <InlineMath math="x" />.
-- <InlineMath math="y" /> adalah nama lain untuk keluaran tersebut.
+- <InlineMath math="y" /> adalah nama lain untuk keluaran itu.
 
-Notasi <InlineMath math="f(3)" /> **bukan perkalian** <InlineMath math="f\cdot3" />. Notasi itu berarti “hitung nilai <InlineMath math="f" /> pada masukan <InlineMath math="3" />.” Untuk <InlineMath math="f(x)=x+2" />:
+Notasi <InlineMath math="f(3)" /> **bukan perkalian** <InlineMath math="f\cdot3" />. Notasi ini berarti “hitung nilai <InlineMath math="f" /> pada masukan <InlineMath math="3" />.” Menerapkan <InlineMath math="f(x) = x + 2" /> dan <InlineMath math="g(x) = 3x - 2" /> pada beberapa angka menunjukkan substitusi langsung aturannya.
 
 <MathContainer>
-  <BlockMath math="f(3)=3+2=5" />
-  <BlockMath math="f(-1)=-1+2=1" />
-  <BlockMath math="f(0)=0+2=2" />
+  <BlockMath math="f(3) = 3 + 2 = 5, \quad f(-1) = 1, \quad f(0) = 2" />
+  <BlockMath math="g(0) = 3(0) - 2 = -2, \quad g(2) = 4, \quad g(-3) = -11" />
 </MathContainer>
 
-## Menyelidiki Satu Aturan
+### Cara Kerja Mesin
 
-Mesin fungsi interaktif memakai <InlineMath math="f(x)=2x+1" />. Ubah masukannya, perkirakan keluarannya, lalu bandingkan perkiraanmu dengan hasil yang ditampilkan.
+**Mesin fungsi interaktif** memakai aturan <InlineMath math="f(x)=2x+1" />. Ubah masukannya, perkirakan keluarannya, lalu bandingkan perkiraanmu dengan hasil yang ditampilkan.
 
 <FunctionMachine
   title={<>Mesin Fungsi</>}
@@ -87,13 +94,13 @@ Mesin fungsi interaktif memakai <InlineMath math="f(x)=2x+1" />. Ubah masukannya
   inputLabel="Masukan fungsi"
 />
 
-Aturannya selalu menjalankan **urutan dua operasi yang sama**: kalikan masukan dengan <InlineMath math="2" />, lalu tambahkan <InlineMath math="1" />. Sebagai contoh:
+Aturannya selalu menjalankan **urutan dua operasi yang sama**: kalikan masukan dengan <InlineMath math="2" />, lalu tambahkan <InlineMath math="1" />. Masukan negatif pun mengikuti urutan yang sama persis.
 
 <BlockMath math="\begin{aligned} f(-4) &amp;=2(-4)+1 \\ &amp;=-8+1 \\ &amp;=-7 \end{aligned}" />
 
-## Fungsi atau Bukan Fungsi
+## Menguji Pasangan Berurutan
 
-Bandingkan dua relasi berikut:
+Bandingkan dua himpunan pasangan berurutan berikut untuk melihat syarat keluaran tunggal secara langsung.
 
 <MathContainer>
   <BlockMath math="R=\{(1,4),(2,4),(3,7)\}" />
@@ -102,7 +109,7 @@ Bandingkan dua relasi berikut:
 
 Relasi <InlineMath math="R" /> adalah fungsi. Masukan <InlineMath math="1" /> dan <InlineMath math="2" /> memiliki **keluaran yang sama**, yaitu <InlineMath math="4" />, dan hal itu diperbolehkan. Relasi <InlineMath math="S" /> bukan fungsi karena masukan <InlineMath math="1" /> memiliki **dua keluaran berbeda**, <InlineMath math="4" /> dan <InlineMath math="6" />.
 
-Gambar <InlineMath math="S" />: input <InlineMath math="1" /> memiliki dua titik di atasnya, <InlineMath math="(1, 4)" /> dan <InlineMath math="(1, 6)" />, jadi garis tegak <InlineMath math="x = 1" /> memotong grafik dua kali. Itulah sebabnya <InlineMath math="S" /> bukan fungsi, sedangkan pada <InlineMath math="R" /> setiap input memiliki satu titik.
+Memplot <InlineMath math="S" /> menempatkan dua titik tepat di atas <InlineMath math="x = 1" />, yaitu <InlineMath math="(1, 4)" /> dan <InlineMath math="(1, 6)" />, sehingga garis tegak <InlineMath math="x = 1" /> memotong grafik dua kali. Perpotongan ganda itulah yang menggagalkan <InlineMath math="S" />, sedangkan pada <InlineMath math="R" /> setiap masukan hanya punya satu titik.
 
 <MathVisual
   title={<>Uji garis tegak pada <InlineMath math="S" /></>}
@@ -132,23 +139,15 @@ Gambar <InlineMath math="S" />: input <InlineMath math="1" /> memiliki dua titik
   }}
 />
 
-## Periksa Pemahamanmu
+Setiap kali garis tegak menyentuh dua titik atau lebih sekaligus, satu masukan mendatar mengirim lebih dari satu nilai tegak sehingga relasinya pasti bukan fungsi.
 
-Setiap pertanyaan memeriksa satu definisi, jadi jawablah dengan menyebutkan masukannya, aturannya, dan satu **keluaran** yang dihasilkan aturan itu. Pada soal kedua, periksa dulu apakah setiap masukan hanya punya satu keluaran sebelum menyimpulkan bahwa relasinya sebuah fungsi.
+## Mengenali Relasi Bukan Fungsi
 
-1. Diberikan <InlineMath math="g(x)=3x-2" />. Tentukan <InlineMath math="g(0)" />, <InlineMath math="g(2)" />, dan <InlineMath math="g(-3)" />.
-2. Apakah <InlineMath math="T=\{(-2,5),(0,1),(4,5)\}" /> menyatakan fungsi pada masukan yang ditampilkan? Jelaskan.
-3. Apakah <InlineMath math="U=\{(-2,5),(0,1),(-2,7)\}" /> menyatakan fungsi pada masukan yang ditampilkan? Jelaskan.
+Terapkan pemeriksaan koordinat pertama yang sama pada dua himpunan pasangan berikutnya untuk memastikan mana yang membentuk **fungsi sah**.
 
-### Pembahasan
+<MathContainer>
+  <BlockMath math="T = \{(-2, 5), (0, 1), (4, 5)\}" />
+  <BlockMath math="U = \{(-2, 5), (0, 1), (-2, 7)\}" />
+</MathContainer>
 
-1. Substitusikan setiap masukan ke aturan yang sama:
-
-   <MathContainer>
-     <BlockMath math="g(0)=3(0)-2=-2" />
-     <BlockMath math="g(2)=3(2)-2=4" />
-     <BlockMath math="g(-3)=3(-3)-2=-11" />
-   </MathContainer>
-
-2. Ya. Setiap koordinat pertama dalam <InlineMath math="T" /> memiliki tepat satu koordinat kedua. Keluaran <InlineMath math="5" /> boleh dipakai oleh lebih dari **satu masukan**.
-3. Tidak. Masukan <InlineMath math="-2" /> dipasangkan dengan dua keluaran yang berbeda, yaitu <InlineMath math="5" /> dan <InlineMath math="7" />.
+Himpunan <InlineMath math="T" /> menyatakan fungsi pada masukan yang ditampilkan karena tiap koordinat pertama muncul sekali, dan masukan <InlineMath math="-2" /> serta <InlineMath math="4" /> boleh berbagi keluaran <InlineMath math="5" />. Himpunan <InlineMath math="U" /> gagal karena masukan <InlineMath math="-2" /> dipasangkan dengan **dua keluaran berbeda**, yaitu <InlineMath math="5" /> dan <InlineMath math="7" />.

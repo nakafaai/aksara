@@ -1,23 +1,28 @@
 export const metadata = {
   title: "Addition und Subtraktion von Funktionen",
-  description: "Addiere und subtrahiere Funktionen und bestimme den gemeinsamen Definitionsbereich anhand nachvollziehbarer Beispiele.",
+  description:
+    "Addiere und subtrahiere Funktionen und bestimme den gemeinsamen Definitionsbereich anhand nachvollziehbarer Beispiele.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-11-08",
   subject: "Funktionszusammensetzung und Umkehrfunktion",
 };
 
-## Funktionen kombinieren
+## Zwei Funktionen verknüpfen
 
-Zwei Funktionen können an derselben Eingabe miteinander verknüpft werden. Für ein <InlineMath math="x" /> werden <InlineMath math="f(x)" /> und <InlineMath math="g(x)" /> berechnet und anschließend addiert oder subtrahiert. Die Eingabe muss <Highlight>in beiden Definitionsbereichen</Highlight> <InlineMath math="D_f" /> und <InlineMath math="D_g" /> liegen.
+Zwei Funktionen lassen sich punktweise an jeder gemeinsamen Eingabe verbinden. Für ein <InlineMath math="x" /> berechnet man <InlineMath math="f(x)" /> und <InlineMath math="g(x)" /> und addiert oder subtrahiert beide Ausgaben. Die Eingabe muss <Highlight>in beiden Definitionsbereichen</Highlight> <InlineMath math="D_f" /> und <InlineMath math="D_g" /> liegen.
+
+> Summe und Differenz zweier Funktionen besitzen immer genau denselben Definitionsbereich, nämlich die Schnittmenge der beiden ursprünglichen Definitionsbereiche.
+
+Addiert man eine konstante Funktion, verschiebt sich der gesamte Graph an jeder Stelle senkrecht um genau diesen Betrag.
 
 <MathVisual
   title={<><InlineMath math="f(x) = x" />, <InlineMath math="g(x) = 2" /> und <InlineMath math="(f + g)(x) = x + 2" /></>}
-  description={<>Die Gerade <InlineMath math="f + g" /> liegt an jeder Stelle <InlineMath math="2" /> Einheiten über <InlineMath math="f" />, weil <InlineMath math="g" /> zu jedem Wert <InlineMath math="2" /> addiert. Bei <InlineMath math="x = 1" />: <InlineMath math="1 + 2 = 3" />.</>}
+  description={<>Die Gerade <InlineMath math="f + g" /> liegt an jeder Stelle <InlineMath math="2" /> Einheiten über <InlineMath math="f" />, weil <InlineMath math="g" /> zu jedem Wert <InlineMath math="2" /> addiert.</>}
   labels={{
     f: <InlineMath math="f(x) = x" />,
     g: <InlineMath math="g(x) = 2" />,
-    sum: <InlineMath math="(f + g)(x) = x + 2" />,
+    sum: <InlineMath math="f + g" />,
   }}
   scene={{
     space: "plane",
@@ -39,81 +44,62 @@ Zwei Funktionen können an derselben Eingabe miteinander verknüpft werden. Für
   }}
 />
 
-## Addition zweier Funktionen
+Bei <InlineMath math="x = 1" /> wandert der ursprüngliche Punkt <InlineMath math="(1, 1)" /> genau <InlineMath math="2" /> Einheiten nach oben zum Punkt <InlineMath math="(1, 3)" /> auf der verschobenen Geraden.
 
-Die Summenfunktion addiert **beide Funktionswerte an derselben Eingabe**:
+## Punktweise Addition
 
-<BlockMath math="(f+g)(x) = f(x) + g(x)" />
-
-Die Summe <InlineMath math="(f+g)" /> ist nur dort definiert, wo beide Ausgangsfunktionen definiert sind. Ihr Definitionsbereich ist deshalb <Highlight>die Schnittmenge beider Definitionsbereiche</Highlight>:
-
-<BlockMath math="D_{f+g} = D_f \cap D_g" />
-
-Das bedeutet, dass <InlineMath math="x" /> Element von <InlineMath math="D_f" /> **UND** auch Element von <InlineMath math="D_g" /> sein muss.
-
-Angenommen, wir haben zwei Funktionen:
-
-1.  <InlineMath math="f(x) = x^2" />, mit Definitionsbereich <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" /> (alle
-    reellen Zahlen).
-2.  <InlineMath math="g(x) = \sqrt{x+2}" />, mit Definitionsbereich <InlineMath math="D_g = \{x | x \ge -2, x \in \mathbb{R}\}" /> (alle
-    reellen Zahlen größer oder gleich <InlineMath math="-2" />, weil der Ausdruck unter der Quadratwurzel,
-    <InlineMath math="x+2" />, **mindestens null** sein muss).
-
-**Schritt 1**: Bestimme die resultierende Funktion aus der Addition
-
-<BlockMath math="\begin{aligned} (f+g)(x) &amp;= f(x) + g(x) \\ &amp;= x^2 + \sqrt{x+2} \end{aligned}" />
-
-**Schritt 2**: Bestimme den Definitionsbereich der resultierenden Funktion
-
-Wir finden die **Schnittmenge** von <InlineMath math="D_f" /> und <InlineMath math="D_g" />:
+Die Summenfunktion addiert **zwei Ausgaben an derselben Eingabe**, und ihr Definitionsbereich umfasst nur Eingaben, die beide Ausgangsregeln zulassen.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} &amp;D_{f+g} = D_f \cap D_g \\ &amp;= \{x | x \in \mathbb{R}\} \cap \{x | x \ge -2, x \in \mathbb{R}\} \end{aligned}" />
-  <BlockMath math="D_{f+g} = \{x | x \ge -2, x \in \mathbb{R}\}" />
+  <BlockMath math="(f + g)(x) = f(x) + g(x)" />
+  <BlockMath math="D_{f + g} = D_f \cap D_g" />
 </MathContainer>
 
-Die Summe ist also <InlineMath math="(f+g)(x) = x^2 + \sqrt{x+2}" /> mit dem Definitionsbereich <InlineMath math="\{x | x \ge -2, x \in \mathbb{R}\}" />.
+Betrachte ein Polynom zusammen mit einer verschobenen Quadratwurzel, bei der der Radikand <InlineMath math="x + 2" /> **mindestens null** sein muss.
 
-## Subtraktion zweier Funktionen
+<MathContainer>
+  <BlockMath math="f(x) = x^2, \quad D_f = \{x \mid x \in \mathbb{R}\}" />
+  <BlockMath math="g(x) = \sqrt{x + 2}, \quad D_g = \{x \mid x \ge -2,\; x \in \mathbb{R}\}" />
+</MathContainer>
 
-Um die Funktion <InlineMath math="g" /> von der Funktion <InlineMath math="f" /> abzuziehen, ziehen wir für dieselbe Eingabe den Funktionswert <InlineMath math="g(x)" /> von <InlineMath math="f(x)" /> ab. Diese Eingabe bezeichnen wir mit <InlineMath math="x" />. Das Ergebnis ist die neue Funktion <InlineMath math="(f-g)" />.
+Das Addieren beider Terme liefert sofort die Summenregel, und der Schnitt beider Mengen lässt nur Eingaben mit <InlineMath math="x \ge -2" /> übrig.
 
-<BlockMath math="(f-g)(x) = f(x) - g(x)" />
+<MathContainer>
+  <BlockMath math="(f + g)(x) = x^2 + \sqrt{x + 2}" />
+  <BlockMath math="D_{f + g} = D_f \cap D_g = \{x \mid x \ge -2,\; x \in \mathbb{R}\}" />
+</MathContainer>
 
-Auch hier ist der **Definitionsbereich** die Schnittmenge der Definitionsbereiche von <InlineMath math="f" /> und <InlineMath math="g" />. Schließlich muss <InlineMath math="x" /> in beiden Definitionsbereichen liegen.
+Obwohl <InlineMath math="f" /> auch Zahlen unter <InlineMath math="-2" /> verarbeitet, schränkt die Wurzel in <InlineMath math="g" /> die gemeinsame Summe <InlineMath math="f + g" /> auf alle Eingaben ab <InlineMath math="-2" /> ein.
 
-<BlockMath math="D_{f-g} = D_f \cap D_g" />
+## Punktweise Subtraktion
 
-Wir verwenden die gleichen Funktionen wie im Additionsbeispiel:
+Zieht man <InlineMath math="g" /> von <InlineMath math="f" /> ab, bildet man die Differenz beider Ausgaben an derselben Eingabe <InlineMath math="x" /> nach genau derselben **Schnittregel für den Definitionsbereich**.
 
-1.  <InlineMath math="f(x) = x^2" />, <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" />
-2.  <InlineMath math="g(x) = \sqrt{x+2}" />, <InlineMath math="D_g = \{x | x \ge -2, x \in \mathbb{R}\}" />
+<MathContainer>
+  <BlockMath math="(f - g)(x) = f(x) - g(x)" />
+  <BlockMath math="D_{f - g} = D_f \cap D_g" />
+</MathContainer>
 
-**Schritt 1**: Bestimme die resultierende Funktion aus der Subtraktion
+Für dasselbe Paar <InlineMath math="f" /> und <InlineMath math="g" /> wechselt lediglich das Zeichen zwischen beiden Termen, während der gemeinsame Definitionsbereich <InlineMath math="x \ge -2" /> erhalten bleibt.
 
-<BlockMath math="\begin{aligned} (f-g)(x) &amp;= f(x) - g(x) \\ &amp;= x^2 - \sqrt{x+2} \end{aligned}" />
+<MathContainer>
+  <BlockMath math="(f - g)(x) = x^2 - \sqrt{x + 2}" />
+  <BlockMath math="D_{f - g} = \{x \mid x \ge -2,\; x \in \mathbb{R}\}" />
+</MathContainer>
 
-**Schritt 2**: Bestimme den Definitionsbereich der resultierenden Funktion
+Anders als bei der Addition dreht das **Vertauschen der Subtraktion** das Vorzeichen jeder Ausgabe um. Drei Testwerte zeigen, wie <InlineMath math="g(x)" /> die Punkte symmetrisch über und unter <InlineMath math="f(x)" /> legt.
 
-Sein Definitionsbereich ist derselbe wie der Definitionsbereich des Additionsergebnisses, da die Schnittregel dieselbe ist:
-
-<BlockMath math="\begin{aligned} &amp;D_{f-g} = D_f \cap D_g \\ &amp;= \{x | x \ge -2, x \in \mathbb{R}\} \end{aligned}" />
-
-Die Differenz ist also <InlineMath math="(f-g)(x) = x^2 - \sqrt{x+2}" /> mit dem Definitionsbereich <InlineMath math="\{x | x \ge -2, x \in \mathbb{R}\}" />.
-
-Vergleiche für dieselbe Eingabe die Summen und Differenzen in der Tabelle. Wenn du **die Subtraktion umkehrst**, ändert sich das Vorzeichen des Ergebnisses.
-
-| <InlineMath math="x" /> | <InlineMath math="f(x)" /> | <InlineMath math="g(x)" /> | <InlineMath math="(f+g)(x)" /> | <InlineMath math="(f-g)(x)" /> |
+| <InlineMath math="x" /> | <InlineMath math="f(x)" /> | <InlineMath math="g(x)" /> | <InlineMath math="(f + g)(x)" /> | <InlineMath math="(f - g)(x)" /> |
 | --- | --- | --- | --- | --- |
 | <InlineMath math="-2" /> | <InlineMath math="4" /> | <InlineMath math="0" /> | <InlineMath math="4" /> | <InlineMath math="4" /> |
 | <InlineMath math="-1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="0" /> |
 | <InlineMath math="2" /> | <InlineMath math="4" /> | <InlineMath math="2" /> | <InlineMath math="6" /> | <InlineMath math="2" /> |
 
-Trag die Tabellenwerte neben <InlineMath math="f(x) = x^2" /> ein. Bei <InlineMath math="x = -2" /> ist <InlineMath math="g" /> gleich <InlineMath math="0" />, also sind <InlineMath math="f + g" /> und <InlineMath math="f - g" /> beide <InlineMath math="4" />. Bei <InlineMath math="x = -1" /> und <InlineMath math="x = 2" /> liegt die Summe <InlineMath math="g(x)" /> über der Parabel und die Differenz <InlineMath math="g(x)" /> darunter: <InlineMath math="2" /> und <InlineMath math="0" /> bei <InlineMath math="x = -1" />, <InlineMath math="6" /> und <InlineMath math="2" /> bei <InlineMath math="x = 2" />.
+Zeichnet man diese Werte neben die Parabel <InlineMath math="f(x) = x^2" />, wird die Geometrie beider Operationen sofort klar. Bei <InlineMath math="x = -2" /> ist <InlineMath math="g" /> gleich <InlineMath math="0" />, sodass Summe und Differenz gemeinsam auf <InlineMath math="4" /> treffen.
 
 <MathVisual
   title={<>Summe und Differenz aus der Tabelle</>}
-  description={<>Die Parabel <InlineMath math="f(x) = x^2" /> mit den Werten von <InlineMath math="f + g" /> und <InlineMath math="f - g" /> bei <InlineMath math="x = -2, -1, 2" />.</>}
+  description={<>Die Parabel <InlineMath math="f(x) = x^2" /> mit den Werten von <InlineMath math="f + g" /> und <InlineMath math="f - g" /> bei <InlineMath math="-2" />, <InlineMath math="-1" /> und <InlineMath math="2" />.</>}
   labels={{
     f: <InlineMath math="f(x) = x^2" />,
     both: <InlineMath math="4" />,
@@ -143,75 +129,42 @@ Trag die Tabellenwerte neben <InlineMath math="f(x) = x^2" /> ein. Bei <InlineMa
   }}
 />
 
-## Übungsaufgaben
+Bei <InlineMath math="x = -1" /> und <InlineMath math="x = 2" /> liegt der Summenpunkt jeweils exakt <InlineMath math="g(x)" /> Einheiten über der Parabel, während der Differenzpunkt denselben Abstand nach unten hat.
 
-Gegeben seien die Funktionen <InlineMath math="f(x) = 2x - 1" /> mit <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" /> und die Funktion <InlineMath math="g(x) = x^2 + 3" /> mit <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" />.
+## Polynompaar im Vergleich
 
-1.  Bestimme <InlineMath math="(f+g)(x)" /> und seinen **Definitionsbereich** <InlineMath math="D_{f+g}" />.
-2.  Bestimme <InlineMath math="(f-g)(x)" /> und seinen Definitionsbereich <InlineMath math="D_{f-g}" />.
-3.  Berechne den Wert von <InlineMath math="(f+g)(2)" />.
-4.  Berechne den Wert von <InlineMath math="(f-g)(-1)" />.
-
-### Lösungen
-
-**Aufgabe 1**. Addiere die beiden Funktionswerte an derselben Stelle und fasse gleichartige Terme zusammen.
+Die Verknüpfung einer linearen und einer quadratischen Regel zeigt das Zusammenfassen gleichartiger Terme und das korrekte Auflösen von Minusklammern. Wenn du den zweiten Term vor dem Subtrahieren vollständig einklammerst, vermeidest du Vorzeichenfehler bei jedem einzelnen Glied. Beide Regeln unten akzeptieren **alle reellen Zahlen**.
 
 <MathContainer>
-  <BlockMath math="(f+g)(x) = f(x) + g(x)" />
-  <BlockMath math="(f+g)(x) = (2x - 1) + (x^2 + 3)" />
-  <BlockMath math="(f+g)(x) = x^2 + 2x + 2" />
+  <BlockMath math="f(x) = 2x - 1, \quad g(x) = x^2 + 3" />
 </MathContainer>
 
-Definitionsbereich <InlineMath math="D_{f+g}" />:
+### Beide Terme bilden
+
+Für die Summe fasst man gleichartige Terme beider Polynome zusammen. Für die Differenz wirkt das **Minuszeichen** auf jeden Term in der zweiten Klammer.
 
 <MathContainer>
-  <BlockMath math="D_{f+g} = D_f \cap D_g" />
-  <BlockMath math="D_{f+g} = \{x | x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f+g} = \{x | x \in \mathbb{R}\}" />
+  <BlockMath math="(f + g)(x) = (2x - 1) + (x^2 + 3) = x^2 + 2x + 2" />
+  <BlockMath math="(f - g)(x) = (2x - 1) - (x^2 + 3) = -x^2 + 2x - 4" />
+  <BlockMath math="D_{f + g} = D_{f - g} = \mathbb{R} \cap \mathbb{R} = \mathbb{R}" />
 </MathContainer>
 
-Damit gilt <InlineMath math="(f+g)(x) = x^2 + 2x + 2" /> für **alle reellen Zahlen**.
+Weil beide Ausgangsfunktionen überall definierte Polynome sind, gelten sowohl Summe als auch Differenz für sämtliche reellen Zahlen.
 
-**Aufgabe 2**. Ziehe den gesamten zweiten Funktionswert vom ersten ab. Das Minuszeichen gilt für jeden Term in der Klammer.
+### Zwei Werte prüfen
+
+Setze nun <InlineMath math="2" /> in <InlineMath math="f + g" /> und <InlineMath math="-1" /> in <InlineMath math="f - g" /> mithilfe der **vereinfachten Polynomterme** ein.
 
 <MathContainer>
-  <BlockMath math="(f-g)(x) = f(x) - g(x)" />
-  <BlockMath math="(f-g)(x) = (2x - 1) - (x^2 + 3)" />
-  <BlockMath math="(f-g)(x) = 2x - 1 - x^2 - 3" />
-  <BlockMath math="(f-g)(x) = -x^2 + 2x - 4" />
+  <BlockMath math="(f + g)(2) = (2)^2 + 2(2) + 2 = 4 + 4 + 2 = 10" />
+  <BlockMath math="(f - g)(-1) = -(-1)^2 + 2(-1) - 4 = -1 - 2 - 4 = -7" />
 </MathContainer>
 
-Definitionsbereich <InlineMath math="D_{f-g}" />:
-
-<MathContainer>
-  <BlockMath math="D_{f-g} = D_f \cap D_g" />
-  <BlockMath math="D_{f-g} = \{x | x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f-g} = \{x | x \in \mathbb{R}\}" />
-</MathContainer>
-
-Damit gilt <InlineMath math="(f-g)(x) = -x^2 + 2x - 4" /> für **alle reellen Zahlen**.
-
-**Aufgabe 3**. Setze die verlangte Eingabe in die **berechnete Summenfunktion** ein: <InlineMath math="(f+g)(x) = x^2 + 2x + 2" />
-
-<MathContainer>
-  <BlockMath math="(f+g)(2) = (2)^2 + 2(2) + 2" />
-  <BlockMath math="(f+g)(2) = 4 + 4 + 2" />
-  <BlockMath math="(f+g)(2) = 10" />
-</MathContainer>
-
-**Aufgabe 4**. Setze die verlangte Eingabe in die **berechnete Differenzfunktion** ein: <InlineMath math="(f-g)(x) = -x^2 + 2x - 4" />
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} &amp;(f-g)(-1) \\ &amp;= -(-1)^2 + 2(-1) - 4 \end{aligned}" />
-  <BlockMath math="(f-g)(-1) = -(1) - 2 - 4" />
-  <BlockMath math="(f-g)(-1) = -7" />
-</MathContainer>
-
-Die Aufgaben 3 und 4 lassen sich an diesen Graphen ablesen: <InlineMath math="(f + g)(x) = x^2 + 2x + 2" /> geht durch <InlineMath math="(2, 10)" />, und <InlineMath math="(f - g)(x) = -x^2 + 2x - 4" /> geht durch <InlineMath math="(-1, -7)" />.
+Die beiden entstehenden Parabeln bestätigen beide Rechenergebnisse unmittelbar im Koordinatensystem und verbinden die algebraische Umformung direkt mit den genauen Höhen beider Graphen.
 
 <MathVisual
   title={<><InlineMath math="f + g" /> und <InlineMath math="f - g" /> für <InlineMath math="f(x) = 2x - 1" />, <InlineMath math="g(x) = x^2 + 3" /></>}
-  description={<>Die Parabeln <InlineMath math="y = x^2 + 2x + 2" /> durch <InlineMath math="(2, 10)" /> und <InlineMath math="y = -x^2 + 2x - 4" /> durch <InlineMath math="(-1, -7)" />.</>}
+  description={<>Die Summenparabel durch <InlineMath math="(2, 10)" /> und die Differenzparabel durch <InlineMath math="(-1, -7)" />.</>}
   labels={{
     sum: <InlineMath math="f + g" />,
     diff: <InlineMath math="f - g" />,
@@ -236,3 +189,5 @@ Die Aufgaben 3 und 4 lassen sich an diesen Graphen ablesen: <InlineMath math="(f
     ],
   }}
 />
+
+Die nach oben geöffnete Parabel für <InlineMath math="f + g" /> läuft genau durch <InlineMath math="(2, 10)" />, während die nach unten geöffnete Parabel für <InlineMath math="f - g" /> exakt <InlineMath math="(-1, -7)" /> trifft.

@@ -1,57 +1,37 @@
 export const metadata = {
   title: "Properties of Function Composition",
-  description: "Show that function composition generally depends on order, then prove its associative and identity properties.",
+  description:
+    "Show that function composition generally depends on order, then prove its associative and identity properties.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Function Composition and Inverse Function",
 };
 
-## Changing the Order and Grouping of Functions
+## Three Sample Functions
 
-Composition applies functions in a **specified order**. Use these three rules to compare a change of order with a change of grouping:
-
-<MathContainer>
-  <BlockMath math="f(x) = 2x + 1" />
-  <BlockMath math="g(x) = x^2 + 4" />
-  <BlockMath math="h(x) = \frac{1}{x+1}" />
-</MathContainer>
-
-Their domains are:
-
-<BlockMath math="D_f=D_g=\mathbb{R}\qquad D_h=\mathbb{R}\setminus\{-1\}" />
-
-## Composition Is Not Commutative
-
-In a composition, each function receives the output of the function to its right. Reversing the order therefore usually produces a different composite function.
-
-In general, <InlineMath math="(f \circ g)(x)" /> is **not equal to** <InlineMath math="(g \circ f)(x)" />.
-
-**Example**:
-
-Compare <InlineMath math="(g \circ f)(x)" /> and <InlineMath math="(f \circ g)(x)" />.
-
-**Calculating <InlineMath math="(g \circ f)(x)" />**:
+Composition applies functions in a **specified order** from right to left. Keep the three test functions below on hand so we can contrast reversing order against regrouping parentheses on the exact same rules.
 
 <MathContainer>
-  <BlockMath math="(g \circ f)(x) = g(f(x)) = g(2x+1)" />
-  <BlockMath math="\begin{aligned} g(2x+1) &amp;= (2x+1)^2 + 4 \\ &amp;= (4x^2 + 4x + 1) + 4 \\ &amp;= 4x^2 + 4x + 5 \end{aligned}" />
+  <BlockMath math="f(x) = 2x + 1, \quad g(x) = x^2 + 4, \quad h(x) = \frac{1}{x + 1}" />
+  <BlockMath math="D_f = D_g = \mathbb{R}, \quad D_h = \mathbb{R} \setminus \{-1\}" />
 </MathContainer>
 
-**Calculating <InlineMath math="(f \circ g)(x)" />**:
+Tracking their domains up front guarantees that every comparison we make later stays valid wherever the formulas are defined.
+
+## Order Matters in Composition
+
+In a composition, each function processes the output handed to it by the function on its right, so swapping their order typically produces a different rule. Compute <InlineMath math="g \circ f" /> and <InlineMath math="f \circ g" /> using our first two sample functions.
 
 <MathContainer>
-  <BlockMath math="(f \circ g)(x) = f(g(x)) = f(x^2+4)" />
-  <BlockMath math="\begin{aligned} f(x^2+4) &amp;= 2(x^2+4) + 1 \\ &amp;= (2x^2 + 8) + 1 \\ &amp;= 2x^2 + 9 \end{aligned}" />
+  <BlockMath math="(g \circ f)(x) = g(2x + 1) = (2x + 1)^2 + 4 = 4x^2 + 4x + 5" />
+  <BlockMath math="(f \circ g)(x) = f(x^2 + 4) = 2(x^2 + 4) + 1 = 2x^2 + 9" />
+  <BlockMath math="(g \circ f)(0) = 5 \neq 9 = (f \circ g)(0)" />
 </MathContainer>
 
-The two polynomial expressions have different coefficients, so they are not the same function. A single input also gives a direct counterexample:
+Even a single counterexample at <InlineMath math="x = 0" /> proves that <InlineMath math="g \circ f" /> and <InlineMath math="f \circ g" /> differ. <Highlight>Composition is not commutative in general</Highlight>, so every pair of functions keeps its own order.
 
-<BlockMath math="(g\circ f)(0)=5\neq9=(f\circ g)(0)" />
-
-The counterexample proves that <InlineMath math="g\circ f\neq f\circ g" /> as functions. Other pairs must be checked in the same way. <Highlight>Composition is not commutative in general</Highlight>.
-
-Send <InlineMath math="x = 1" /> through both orders. Through <InlineMath math="g" /> first: <InlineMath math="g(1) = 5" />, then <InlineMath math="f(5) = 11" />. Through <InlineMath math="f" /> first: <InlineMath math="f(1) = 3" />, then <InlineMath math="g(3) = 13" />. The two paths start together and end apart, so <InlineMath math="f \circ g \ne g \circ f" />.
+Sending <InlineMath math="x = 1" /> through both sequences illustrates the split directly: going through <InlineMath math="g" /> first lands at <InlineMath math="5" /> then <InlineMath math="11" />, whereas going through <InlineMath math="f" /> first lands at <InlineMath math="3" /> then <InlineMath math="13" />.
 
 <MathVisual
   title={<>Two orders, two different outputs</>}
@@ -88,50 +68,34 @@ Send <InlineMath math="x = 1" /> through both orders. Through <InlineMath math="
   }}
 />
 
-## Associative Property
+Both routes depart from the same starting point <InlineMath math="1" /> and arrive at different heights on the final axis, confirming visually that reversing order changes the mapping.
 
-If three functions have compatible domains and codomains, changing only the grouping does not change the result. The order of the **functions** must remain the same, and both sides are compared on inputs for which the compositions are defined.
+## Associative Grouping
 
-Mathematically, for functions <InlineMath math="f" />, <InlineMath math="g" />, and <InlineMath math="h" />, the following holds:
+When three functions have compatible domains and codomains, changing only the parentheses never alters the final rule. Keeping the exact sequence of **functions** intact preserves the same composition everywhere both sides are defined.
 
 <BlockMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />
 
-We may first form <InlineMath math="f\circ g" /> and then compose that function with <InlineMath math="h" />, or first form <InlineMath math="g\circ h" /> and then compose <InlineMath math="f" /> with the result. On any input for which both sides are defined, both expressions apply <InlineMath math="h" />, then <InlineMath math="g" />, then <InlineMath math="f" />.
+> Grouping parentheses only decides which adjacent pair you simplify first, never the right-to-left sequence in which the input meets each function.
 
-**Example**:
+### Checking Both Groupings
 
-Check if <InlineMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />.
+Verify associativity on our three sample rules for all <InlineMath math="x \neq -1" />. First plug <InlineMath math="h(x)" /> into the already computed rule for <InlineMath math="f \circ g" />.
 
-**Calculating <InlineMath math="((f \circ g) \circ h)(x)" />**:
+<BlockMath math="((f \circ g) \circ h)(x) = 2\left(\frac{1}{x + 1}\right)^2 + 9 = \frac{2}{(x + 1)^2} + 9" />
 
-We already know <InlineMath math="(f \circ g)(x) = 2x^2 + 9" />.
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} ((f \circ g) \circ h)(x) &amp;= (f \circ g)(h(x)) \\ &amp;= (f \circ g)(\frac{1}{x+1}) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;(f \circ g)(\frac{1}{x+1}) \\ &amp;= 2\left(\frac{1}{x+1}\right)^2 + 9 \\ &amp;= \frac{2}{(x+1)^2} + 9 \end{aligned}" />
-</MathContainer>
-
-**Calculating <InlineMath math="(f \circ (g \circ h))(x)" />**:
-
-First, find <InlineMath math="(g \circ h)(x)" />:
+Next compute **the inner pair** <InlineMath math="g \circ h" /> first and feed its output into <InlineMath math="f" />.
 
 <MathContainer>
-  <BlockMath math="(g \circ h)(x) = g(h(x)) = g(\frac{1}{x+1})" />
-  <BlockMath math="\begin{aligned} g(\frac{1}{x+1}) &amp;= \left(\frac{1}{x+1}\right)^2 + 4 \\ &amp;= \frac{1}{(x+1)^2} + 4 \end{aligned}" />
+  <BlockMath math="(g \circ h)(x) = \left(\frac{1}{x + 1}\right)^2 + 4 = \frac{1}{(x + 1)^2} + 4" />
+  <BlockMath math="(f \circ (g \circ h))(x) = 2\left(\frac{1}{(x + 1)^2} + 4\right) + 1 = \frac{2}{(x + 1)^2} + 9" />
 </MathContainer>
 
-Now, compose <InlineMath math="f" /> with this result:
+Both groupings collapse to the exact same rational expression across their common domain <InlineMath math="\mathbb{R} \setminus \{-1\}" />, and the same principle holds for every other ordering of three composable functions.
 
-<MathContainer>
-  <BlockMath math="\begin{aligned} &amp;(f \circ (g \circ h))(x) \\ &amp;= f((g \circ h)(x)) \\ &amp;= f\left(\frac{1}{(x+1)^2} + 4\right) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;f\left(\frac{1}{(x+1)^2} + 4\right) \\ &amp;= 2\left(\frac{1}{(x+1)^2} + 4\right) + 1 \\ &amp;= \frac{2}{(x+1)^2} + 8 + 1 \\ &amp;= \frac{2}{(x+1)^2} + 9 \end{aligned}" />
-</MathContainer>
+### Tracing Three Steps
 
-Since both results are the same (<InlineMath math="\frac{2}{(x+1)^2} + 9" />) for <InlineMath math="x\neq-1" />, the associative property holds on their common domain: <InlineMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />.
-
-This associative property also applies to other combinations of function order, such as <InlineMath math="((h \circ f) \circ g)(x) = (h \circ (f \circ g))(x)" /> and <InlineMath math="((g \circ f) \circ h)(x) = (g \circ (f \circ h))(x)" />.
-
-At <InlineMath math="x=0" />, both groupings follow the **same calculation path**. Grouping two rules does not change their order of application:
+At <InlineMath math="x = 0" />, both groupings follow the **exact same three-stage chain** from input to output.
 
 <Mermaid
   title={<>The Fixed Order in Associative Composition</>}
@@ -142,7 +106,9 @@ At <InlineMath math="x=0" />, both groupings follow the **same calculation path*
     G -->|"f"| F["11"]`}
 />
 
-Follow <InlineMath math="x = 1" /> through <InlineMath math="h(x) = \frac{1}{x + 1}" />, then <InlineMath math="g(x) = x^2 + 4" />, then <InlineMath math="f(x) = 2x + 1" />: <InlineMath math="1 \to \frac12 \to \frac{17}{4} \to \frac{19}{2}" />. Whether you group <InlineMath math="(f \circ g) \circ h" /> or <InlineMath math="f \circ (g \circ h)" />, the input walks the same three steps, so both give <InlineMath math="\frac{19}{2}" />.
+Testing <InlineMath math="x = 1" /> traces a matching three-stage path through <InlineMath math="h" />, then <InlineMath math="g" />, then <InlineMath math="f" /> regardless of where parentheses sit.
+
+<BlockMath math="1 \xrightarrow{h} \frac{1}{2} \xrightarrow{g} \frac{17}{4} \xrightarrow{f} \frac{19}{2}" />
 
 <MathVisual
   title={<>One input through three functions</>}
@@ -179,27 +145,25 @@ Follow <InlineMath math="x = 1" /> through <InlineMath math="h(x) = \frac{1}{x +
   }}
 />
 
-## Identity Element
+Because the single broken path visits the exact same four points under either grouping, we can safely drop the parentheses and write <InlineMath math="f \circ g \circ h" />.
 
-An **identity function** maps every element of a set to itself. For <InlineMath math="f:A\to B" />, let <InlineMath math="I_A" /> be the identity on <InlineMath math="A" /> and <InlineMath math="I_B" /> the identity on <InlineMath math="B" />.
+## Identity Function
 
-Composing with the identity for the matching set leaves <InlineMath math="f" /> unchanged:
+An **identity function** sends every element of a set straight back to itself. For any mapping <InlineMath math="f: A \to B" />, composing on the right with <InlineMath math="I_A" /> or on the left with <InlineMath math="I_B" /> leaves <InlineMath math="f" /> completely unchanged.
 
 <MathContainer>
-  <BlockMath math="(f\circ I_A)(x)=f(I_A(x))=f(x)" />
-  <BlockMath math="(I_B\circ f)(x)=I_B(f(x))=f(x)" />
+  <BlockMath math="(f \circ I_A)(x) = f(I_A(x)) = f(x)" />
+  <BlockMath math="(I_B \circ f)(x) = I_B(f(x)) = f(x)" />
 </MathContainer>
 
-**Example**:
+Testing <InlineMath math="f(x) = 2x + 1" /> on the real numbers confirms that composing with <InlineMath math="I(x) = x" /> on either side gives back the exact same linear rule.
 
-With <InlineMath math="f:\mathbb{R}\to\mathbb{R}" /> and <InlineMath math="f(x) = 2x + 1" />:
+<MathContainer>
+  <BlockMath math="(f \circ I_{\mathbb{R}})(x) = f(I_{\mathbb{R}}(x)) = 2x + 1" />
+  <BlockMath math="(I_{\mathbb{R}} \circ f)(x) = I_{\mathbb{R}}(f(x)) = 2x + 1" />
+</MathContainer>
 
-- <InlineMath math="(f\circ I_{\mathbb{R}})(x)=f(I_{\mathbb{R}}(x))=2x+1" />
-- <InlineMath math="(I_{\mathbb{R}}\circ f)(x)=I_{\mathbb{R}}(f(x))=2x+1" />
-
-Both result in the function <InlineMath math="f(x)" /> again.
-
-The identity function <InlineMath math="I(x) = x" /> changes nothing, so composing with it leaves <InlineMath math="f" /> alone. The line <InlineMath math="f(x) = 2x + 1" /> and the line of <InlineMath math="(f \circ I)(x) = f(x)" /> are the same line, while <InlineMath math="I" /> itself is the diagonal <InlineMath math="y = x" />.
+Graphically, the identity function forms the diagonal line <InlineMath math="y = x" />, while <InlineMath math="f" /> and <InlineMath math="f \circ I" /> trace the exact same line.
 
 <MathVisual
   title={<>Composing with the identity changes nothing</>}
@@ -222,3 +186,5 @@ The identity function <InlineMath math="I(x) = x" /> changes nothing, so composi
     ],
   }}
 />
+
+Just as multiplying by one leaves any number untouched, composing with <InlineMath math="I" /> acts as the neutral element for function composition.
