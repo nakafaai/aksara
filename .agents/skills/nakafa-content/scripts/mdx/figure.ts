@@ -57,8 +57,9 @@ export function withoutMetadataExport({
   source,
   tree,
 }: DocumentVersion): string {
+  expectShape(tree.children);
   const ranges = Arr.getSomes(
-    Arr.map(tree.children ?? [], (child) => {
+    Arr.map(tree.children, (child) => {
       if (child.type !== "mdxjsEsm") {
         return Option.none<readonly [start: number, end: number]>();
       }
