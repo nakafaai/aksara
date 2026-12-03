@@ -1,19 +1,19 @@
 export const metadata = {
     title: "Ableitungen trigonometrischer Funktionen",
-    description: "Die sechs grundlegenden trigonometrischen Funktionen im Bogenmaß ableiten und Summen-, Produkt- sowie Quotientenregel in Beispielen anwenden.",
+    description: "Die sechs grundlegenden trigonometrischen Funktionen im Bogenmaß ableiten und Summenregel, Produktregel sowie Quotientenregel anwenden.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2026-08-22",
     dateModified: "2026-11-08",
     subject: "Ableitungsfunktionen",
 };
 
-## Warum die Ableitungsformeln das Bogenmaß voraussetzen
+## Warum das Bogenmaß gilt
 
 Für trigonometrische Funktionen gelten dieselben [Summen-, Produkt-, Quotienten- und Kettenregeln](/de/faecher/mathematik/ableitungen/ableitungsregeln) wie für algebraische Funktionen. Neu sind lediglich die grundlegenden Ableitungen, von denen wir ausgehen.
 
-Alle folgenden Formeln setzen voraus, dass Winkel im **Bogenmaß** angegeben sind. Im Gradmaß liefert die Kettenregel den zusätzlichen Faktor <InlineMath math="\pi/180" />.
+Alle folgenden Formeln setzen voraus, dass Winkel im **Bogenmaß** angegeben sind. Im Bogenmaß entspricht der Winkel exakt der Bogenlänge am Einheitskreis, sodass sehr kleine Winkel fast genau ihrem Sinus gleichen und die Sinusableitung sauber <InlineMath math="\cos x" /> bleibt. Im Gradmaß liefert die Kettenregel dagegen bei jedem Ableiten den zusätzlichen Faktor <InlineMath math="\pi/180" />.
 
-## Grundlegende trigonometrische Ableitungen
+## Sechs Grundableitungen
 
 Die Formeln für Sinus und Kosinus <Highlight>folgen direkt aus [der Grenzwertdefinition der Ableitung](/de/faecher/mathematik/ableitungen/begriff-der-ableitungsfunktion)</Highlight>. Die übrigen vier lassen sich anschließend mit trigonometrischen Identitäten sowie der Produkt- oder Quotientenregel herleiten.
 
@@ -28,7 +28,11 @@ Die Tabelle ordnet jeder Funktion ihre Ableitung und die Bedingung für ihren De
 | <InlineMath math="\sec x" /> | <InlineMath math="\sec x\tan x" /> | <InlineMath math="\cos x\ne0" /> |
 | <InlineMath math="\csc x" /> | <InlineMath math="-\csc x\cot x" /> | <InlineMath math="\sin x\ne0" /> |
 
-## Sinus und seine Steigung verbinden
+Tangens und Sekans teilen dieselbe Einschränkung <InlineMath math="\cos x \ne 0" />, während Kotangens und Kosekans überall dort wegbrechen, wo <InlineMath math="\sin x = 0" /> gilt. Prüfe diese senkrechten Asymptoten vor dem Ableiten, damit du keine ausgeschlossenen Winkel in vereinfachte Ergebnisse einsetzt.
+
+> Jede Ko-Funktion in dieser Tabelle erhält beim Ableiten ein Minuszeichen. Kosinus, Kotangens und Kosekans tragen vorn ein negatives Vorzeichen, während Sinus, Tangens und Sekans positiv bleiben.
+
+## Sinus und seine Steigung
 
 Für <InlineMath math="f(x)=\sin x" /> beschreibt die Ableitung <InlineMath math="f'(x)=\cos x" /> die **Steigung der Sinuskurve**. Bei <InlineMath math="x=0" /> beträgt die Sinussteigung <InlineMath math="1" />. Am Hochpunkt bei <InlineMath math="x=\pi/2" /> wird die Steigung <InlineMath math="0" />.
 
@@ -40,9 +44,9 @@ Für <InlineMath math="f(x)=\sin x" /> beschreibt die Ableitung <InlineMath math
   chartConfig={{ value: { label: "Steigung von sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Auf <InlineMath math="-\pi/2<x<\pi/2" /> ist der Kosinus positiv, also steigt der Sinus. Auf <InlineMath math="\pi/2<x<\pi" /> ist der Kosinus negativ, also fällt der Sinus. Eine **Ableitung von null** am Hochpunkt bedeutet eine waagerechte Tangente.
+Zwischen <InlineMath math="-\pi/2" /> und <InlineMath math="\pi/2" /> ist der Kosinus positiv, sodass der Sinus steigt. Zwischen <InlineMath math="\pi/2" /> und <InlineMath math="\pi" /> wird der Kosinus negativ, sodass der Sinus fällt. Eine **Ableitung von null** am Hochpunkt bedeutet eine waagerechte Tangente.
 
-Jetzt die Höhen von <InlineMath math="\sin x" /> bei denselben Winkeln: <InlineMath math="0" />, <InlineMath math="\tfrac12" />, etwa <InlineMath math="0{,}866" />, <InlineMath math="1" /> und dann wieder abwärts. Die Balken steigen genau dort, wo die Kosinusbalken positiv sind, und fallen, wo sie negativ sind.
+Jetzt siehst du die Höhen von <InlineMath math="\sin x" /> bei denselben Winkeln: <InlineMath math="0" />, <InlineMath math="\tfrac12" />, etwa <InlineMath math="0{,}866" />, <InlineMath math="1" /> und dann wieder abwärts. Die Balken steigen genau dort, wo die Kosinusbalken positiv sind, und fallen, wo sie negativ sind.
 
 <BarChart
   title={<>Höhen von <InlineMath math="\sin x" /> von <InlineMath math="0" /> bis <InlineMath math="\pi" /></>}
@@ -52,128 +56,46 @@ Jetzt die Höhen von <InlineMath math="\sin x" /> bei denselben Winkeln: <Inline
   chartConfig={{ value: { label: "sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Anwenden der Regeln auf trigonometrische Funktionen
+Beide Diagramme greifen auf dem gesamten Intervall direkt ineinander. Bei <InlineMath math="x = \pi/2" /> erreicht der Sinusbalken seinen Gipfel von <InlineMath math="1" /> genau an der Stelle, an der der Kosinusbalken auf null schrumpft.
+
+## Regeln für Winkelfunktionen
 
 Die folgenden Beispiele verbinden diese Formeln mit den bekannten Ableitungsregeln. Bestimme zuerst die äußere Regel, **leite dann den Winkel ab** und multipliziere, denn die Ableitung von <InlineMath math="\sin u" /> ist gleich <InlineMath math="\cos u" /> mal der Ableitung von <InlineMath math="u" />.
 
-### Kombination aus Algebra und Trigonometrie
+### Summe mit Algebra
 
-Bestimme die Ableitung von <InlineMath math="y = 2 \sin x + 5x" />.
-
-**Lösung**:
-
-Mithilfe der Summenregel können wir diese Funktion Term für Term differenzieren.
+Beginne mit <InlineMath math="y = 2 \sin x + 5x" />. Mit der **Summenregel** leitest du jeden Term einzeln ab.
 
 <MathContainer>
-    <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
-    <BlockMath math="y' = 2(\cos x) + 5(1)" />
-    <BlockMath math="y' = 2 \cos x + 5" />
+  <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
+  <BlockMath math="y' = 2(\cos x) + 5(1)" />
+  <BlockMath math="y' = 2 \cos x + 5" />
 </MathContainer>
 
-### Verwendung der Produktregel
-
-Bestimme die Ableitung von <InlineMath math="y = 2 \sin x \tan x" />.
-
-**Lösung**:
-
-Verwende die Produktregel <InlineMath math="y' = u'v + uv'" />.
-
-Seien <InlineMath math="u = 2 \sin x" /> und <InlineMath math="v = \tan x" />.
-
-Dann <InlineMath math="u' = 2 \cos x" /> und <InlineMath math="v' = \sec^2 x" />.
+Dasselbe Vorgehen gilt bei Differenzen wie <InlineMath math="f(x) = 4x^3 - 5 \cos x" />. Achte beim Ableiten von <InlineMath math="-5 \cos x" /> auf das doppelte Minuszeichen.
 
 <MathContainer>
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
+  <BlockMath math="f'(x) = \frac{d}{dx}(4x^3) - 5\frac{d}{dx}(\cos x)" />
+  <BlockMath math="f'(x) = 12x^2 - 5(-\sin x) = 12x^2 + 5 \sin x" />
 </MathContainer>
 
-### Verwendung der Quotientenregel
+### Produkt mit Sinus
 
-Bestimme auf dem Definitionsbereich <InlineMath math="\sin x \ne 0" /> die Ableitung von <InlineMath math="y = \frac{1 + \cos x}{\sin x}" />.
-
-**Lösung**:
-
-Verwende die Quotientenregel <InlineMath math="y' = \frac{u'v - uv'}{v^2}" />.
-
-Seien <InlineMath math="u = 1 + \cos x" /> und <InlineMath math="v = \sin x" />.
-
-Dann <InlineMath math="u' = -\sin x" /> und <InlineMath math="v' = \cos x" />.
-
-Berechne zuerst den Zähler:
+Leite nun <InlineMath math="y = 2 \sin x \tan x" /> mit der **Produktregel** <InlineMath math="y' = u'v + uv'" /> ab. Setze <InlineMath math="u = 2 \sin x" /> und <InlineMath math="v = \tan x" />, sodass <InlineMath math="u' = 2 \cos x" /> und <InlineMath math="v' = \sec^2 x" /> gelten.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
-
-  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
-  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
-  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
 </MathContainer>
-    Verwende die pythagoräische Identität:
 
-<BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
-    Faktorisiere den Ausdruck:
+Wende dieselbe Produktregel auf <InlineMath math="f(x) = \sin x \cos x" /> an, mit <InlineMath math="u = \sin x" /> und <InlineMath math="v = \cos x" /> sowie <InlineMath math="u' = \cos x" /> und <InlineMath math="v' = -\sin x" />.
 
 <MathContainer>
-  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
-  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+  <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) + (\sin x)(-\sin x) \\ &amp;= \cos^2 x - \sin^2 x \\ &amp;= \cos(2x) \end{aligned}" />
 </MathContainer>
 
-Die vereinfachte Formel gilt weiterhin nur auf dem ursprünglichen Definitionsbereich. Werte mit <InlineMath math="\sin x=0" /> bleiben ausgeschlossen, auch wenn der letzte Ausdruck dort definiert zu sein scheint.
-
-## Übungen
-
-Jede Aufgabe verlangt die erste Ableitung eines trigonometrischen Terms, **die zweite ist ein Produkt**. Wähle die Regel, die zur Struktur passt.
-
-1. Bestimme die erste Ableitung von <InlineMath math="f(x) = 4x^3 - 5 \cos x" />.
-2. Bestimme die erste Ableitung von <InlineMath math="f(x) = \sin x \cos x" />.
-
-### Ausführliche Lösungen
-
-1.  **Lösung**:
-
-    Verwende die Differenzregel und leite beide Terme einzeln ab.
-
-    **Schritt 1**: Ersten Term ableiten
-
-    Die Ableitung von <InlineMath math="4x^3" /> nach der Potenzregel ist <InlineMath math="3 \cdot 4x^{3-1} = 12x^2" />.
-
-    **Schritt 2**: Zweiten Term ableiten
-
-    Die Ableitung von <InlineMath math="-5 \cos x" /> ist <InlineMath math="-5(-\sin x) = 5 \sin x" />.
-
-    **Schritt 3**: Ergebnisse zusammenführen
-
-    <BlockMath math="f'(x) = 12x^2 + 5 \sin x" />
-
-    Die Ableitung der Funktion ist also <InlineMath math="12x^2 + 5 \sin x" />.
-
-2.  **Lösung**:
-
-    Verwende die Produktregel <InlineMath math="f'(x) = u'v + uv'" />.
-
-    **Schritt 1**: <InlineMath math="u" />, <InlineMath math="v" />, <InlineMath math="u'" /> und <InlineMath math="v'" /> bestimmen
-
-    Seien <InlineMath math="u = \sin x" /> und <InlineMath math="v = \cos x" />.
-
-    Dann <InlineMath math="u' = \cos x" /> und <InlineMath math="v' = -\sin x" />.
-
-    **Schritt 2**: Produktregel anwenden
-
-    <MathContainer>
-        <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) \\ &amp;\quad{}+ (\sin x)(-\sin x) \end{aligned}" />
-        <BlockMath math="f'(x) = \cos^2 x - \sin^2 x" />
-    </MathContainer>
-
-    **Schritt 3**: Eine trigonometrische Identität verwenden (optional)
-
-    Das Ergebnis kann auch mit der doppelten Winkelidentität <InlineMath math="\cos(2x) = \cos^2 x - \sin^2 x" /> vereinfacht werden.
-
-    <BlockMath math="f'(x) = \cos(2x)" />
-
-    Die Ableitung der Funktion ist also <InlineMath math="\cos(2x)" />.
-
-Übung 2 als Diagramm: Die Ableitung <InlineMath math="\cos 2x" /> von <InlineMath math="\sin x \cos x = \tfrac12 \sin 2x" /> ist bis <InlineMath math="x = \tfrac{\pi}{4}" /> positiv und danach negativ, also erreicht <InlineMath math="\sin x \cos x" /> bei <InlineMath math="\tfrac{\pi}{4}" /> seinen größten Wert <InlineMath math="\tfrac12" />.
+Die Doppelwinkelidentität vereinfacht das Ergebnis zu <InlineMath math="\cos(2x)" />. Die Balken von <InlineMath math="0" /> bis <InlineMath math="\pi/2" /> zeigen, wo <InlineMath math="\sin x \cos x" /> steigt und fällt.
 
 <BarChart
   title={<>Werte von <InlineMath math="\cos 2x" /></>}
@@ -182,3 +104,30 @@ Jede Aufgabe verlangt die erste Ableitung eines trigonometrischen Terms, **die z
   data={[["0", 0], ["π/8", 1 / 8], ["π/4", 1 / 4], ["3π/8", 3 / 8], ["π/2", 1 / 2]].map(([name, k]) => ({ name, value: Math.round(1000 * Math.cos(2 * k * Math.PI)) / 1000 }))}
   chartConfig={{ value: { label: "cos 2x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Die Ableitungsbalken bleiben bis <InlineMath math="x = \pi/4" /> positiv und kippen direkt danach ins Negative, was bestätigt, dass <InlineMath math="\sin x \cos x" /> seinen Maximalwert <InlineMath math="\tfrac12" /> bei <InlineMath math="x = \pi/4" /> erreicht.
+
+### Quotient mit Sinus
+
+Leite auf dem Definitionsbereich <InlineMath math="\sin x \ne 0" /> den folgenden **trigonometrischen Quotienten** ab.
+
+<BlockMath math="y = \frac{1 + \cos x}{\sin x}" />
+
+Wende die Quotientenregel mit <InlineMath math="u = 1 + \cos x" /> und <InlineMath math="v = \sin x" /> an, sodass <InlineMath math="u' = -\sin x" /> und <InlineMath math="v' = \cos x" /> folgen.
+
+<MathContainer>
+  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
+  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
+  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
+  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+</MathContainer>
+
+Ersetze <InlineMath math="\sin^2 x + \cos^2 x" /> durch <InlineMath math="1" /> und forme den Nenner mit der pythagoräischen Identität um, bevor du faktorisierst und <InlineMath math="1 + \cos x" /> kürzt.
+
+<MathContainer>
+  <BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
+  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
+  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+</MathContainer>
+
+Die vereinfachte Formel gilt weiterhin nur auf dem ursprünglichen Definitionsbereich. Werte mit <InlineMath math="\sin x = 0" /> bleiben ausgeschlossen, auch wenn der gekürzte Ausdruck dort definiert wirkt.
