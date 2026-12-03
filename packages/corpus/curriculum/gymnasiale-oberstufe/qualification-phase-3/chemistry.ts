@@ -4,6 +4,66 @@ import {
 } from "#corpus/curriculum/gymnasiale-oberstufe/documents";
 import { materialNode, unitNode } from "#corpus/curriculum/schema";
 
+/** Q3 Chemie: Chemische Gleichgewichte und ihre Einstellung. */
+const qualificationPhase3ChemistryUnit0 = unitNode({
+  children: [
+    materialNode({
+      key: "qualification-phase-3-chemistry-equilibrium-chemical-equilibrium",
+      level: "lesson",
+      materialKeys: ["lesson.chemistry.chemical-equilibrium"],
+      order: 10,
+      outcomes: [
+        {
+          code: "Chemie Q3.1 Chemische Gleichgewichte und ihre Einstellung",
+          ...chemistryCoreCurriculum,
+        },
+        {
+          code: "Inhaltsbereich 2.6.2 Chemische Reaktionen (Gleichgewichtsreaktionen)",
+          ...chemistryEducationStandards,
+        },
+      ],
+    }),
+  ],
+  key: "qualification-phase-3-chemistry-equilibrium",
+  materialCard: {
+    de: {
+      description: "Nutze das Massenwirkungsgesetz und Le Chatelier.",
+      title: "Chemische Gleichgewichte und ihre Einstellung",
+    },
+    en: {
+      description: "Use equilibrium constants and Le Chatelier shifts.",
+      title: "Chemical equilibria and how they settle",
+    },
+    id: {
+      description: "Pakai tetapan kesetimbangan dan asas Le Chatelier.",
+      title: "Kesetimbangan kimia dan pembentukannya",
+    },
+    ms: {
+      description: "Guna pemalar keseimbangan dan prinsip Le Chatelier.",
+      title: "Keseimbangan kimia dan pembentukannya",
+    },
+  },
+  order: 5,
+  translations: {
+    de: {
+      routeSlug: "chemische-gleichgewichte",
+      title: "Chemische Gleichgewichte und ihre Einstellung",
+    },
+    en: {
+      routeSlug: "chemical-equilibria",
+      title: "Chemical equilibria and how they settle",
+    },
+    id: {
+      routeSlug: "kesetimbangan-kimia",
+      title: "Kesetimbangan kimia dan pembentukannya",
+    },
+    ms: {
+      routeSlug: "keseimbangan-kimia",
+      title: "Keseimbangan kimia dan pembentukannya",
+    },
+  },
+});
+
 /** Q3 Chemie: Redoxgleichgewichte. */
 const qualificationPhase3ChemistryUnit1 = unitNode({
   children: [
@@ -108,6 +168,7 @@ const qualificationPhase3ChemistryUnit2 = unitNode({
 
 /** Q3 Chemie: the Themenfelder of the Hessen Kerncurriculum Chemie that a lesson teaches, in its order */
 export const qualificationPhase3ChemistryUnitNodes = [
+  qualificationPhase3ChemistryUnit0,
   qualificationPhase3ChemistryUnit1,
   qualificationPhase3ChemistryUnit2,
 ];

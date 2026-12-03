@@ -59,6 +59,19 @@ export const usFunctionsUnit = unitNode({
         },
       ],
     }),
+    materialNode({
+      key: "us-high-school-mathematics-functions-math-modelling",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.math-modelling"],
+      order: 60,
+      outcomes: [
+        {
+          code: "F-LE Linear, Quadratic, and Exponential Models",
+          ...mathematicsStandards,
+        },
+        { code: "Modeling", ...mathematicsStandards },
+      ],
+    }),
   ],
   key: "high-school-mathematics-functions",
   materialCard: {

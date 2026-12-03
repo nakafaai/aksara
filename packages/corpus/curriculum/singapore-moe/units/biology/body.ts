@@ -29,6 +29,13 @@ export const singaporeBodyUnit = unitNode({
       outcomes: [{ code: "6 Respiration in Humans", ...biologySyllabus }],
     }),
     materialNode({
+      key: "singapore-secondary-biology-human-body-cellular-respiration",
+      level: "lesson",
+      materialKeys: ["lesson.biology.cellular-respiration"],
+      order: 35,
+      outcomes: [{ code: "6 Respiration in Humans", ...biologySyllabus }],
+    }),
+    materialNode({
       key: "singapore-secondary-biology-human-body-homeostasis",
       level: "lesson",
       materialKeys: ["lesson.biology.homeostasis"],

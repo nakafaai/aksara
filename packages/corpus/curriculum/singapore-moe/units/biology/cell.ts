@@ -20,6 +20,13 @@ export const singaporeCellsUnit = unitNode({
       order: 20,
       outcomes: [{ code: "2 Movement of Substances", ...biologySyllabus }],
     }),
+    materialNode({
+      key: "singapore-secondary-biology-cells-molecules",
+      level: "lesson",
+      materialKeys: ["lesson.biology.cell-chemistry"],
+      order: 30,
+      outcomes: [{ code: "3 Biological Molecules", ...biologySyllabus }],
+    }),
   ],
   key: "secondary-biology-cells",
   materialCard: {
@@ -62,6 +69,42 @@ export const singaporeCellsUnit = unitNode({
 export const singaporeEcosystemsUnit = unitNode({
   children: [
     materialNode({
+      key: "singapore-secondary-biology-living-together-leaf",
+      level: "lesson",
+      materialKeys: ["lesson.biology.leaf-structure"],
+      order: 5,
+      outcomes: [
+        {
+          code: "10 Nutrition and Transport in Flowering Plants",
+          ...biologySyllabus,
+        },
+      ],
+    }),
+    materialNode({
+      key: "singapore-secondary-biology-living-together-plant-nutrition",
+      level: "lesson",
+      materialKeys: ["lesson.biology.plant-nutrition"],
+      order: 6,
+      outcomes: [
+        {
+          code: "10 Nutrition and Transport in Flowering Plants",
+          ...biologySyllabus,
+        },
+      ],
+    }),
+    materialNode({
+      key: "singapore-secondary-biology-living-together-plant-transport",
+      level: "lesson",
+      materialKeys: ["lesson.biology.plant-transport"],
+      order: 8,
+      outcomes: [
+        {
+          code: "10 Nutrition and Transport in Flowering Plants",
+          ...biologySyllabus,
+        },
+      ],
+    }),
+    materialNode({
       key: "singapore-secondary-biology-living-together-food-webs",
       level: "lesson",
       materialKeys: ["lesson.biology.biodiversity"],
@@ -71,10 +114,28 @@ export const singaporeEcosystemsUnit = unitNode({
       ],
     }),
     materialNode({
+      key: "singapore-secondary-biology-living-together-ecosystem",
+      level: "lesson",
+      materialKeys: ["lesson.biology.ecosystem"],
+      order: 15,
+      outcomes: [
+        { code: "11 Organisms and their Environment", ...biologySyllabus },
+      ],
+    }),
+    materialNode({
       key: "singapore-secondary-biology-living-together-climate",
       level: "lesson",
       materialKeys: ["lesson.biology.climate-change"],
       order: 20,
+      outcomes: [
+        { code: "11 Organisms and their Environment", ...biologySyllabus },
+      ],
+    }),
+    materialNode({
+      key: "singapore-secondary-biology-living-together-sustainability",
+      level: "lesson",
+      materialKeys: ["lesson.biology.environmental-sustainability"],
+      order: 30,
       outcomes: [
         { code: "11 Organisms and their Environment", ...biologySyllabus },
       ],

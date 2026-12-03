@@ -109,6 +109,18 @@ export const igcseReactionsUnit = unitNode({
         },
       ],
     }),
+    materialNode({
+      key: "chemistry-0620-chemical-reactions-equilibrium",
+      level: "lesson",
+      materialKeys: ["lesson.chemistry.chemical-equilibrium"],
+      order: 20,
+      outcomes: [
+        {
+          code: "6.3 Reversible reactions and equilibrium",
+          ...chemistrySyllabus,
+        },
+      ],
+    }),
   ],
   key: "chemistry-0620-chemical-reactions",
   materialCard: {

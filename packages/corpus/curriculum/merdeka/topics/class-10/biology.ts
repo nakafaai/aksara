@@ -23,6 +23,54 @@ export const merdekaClass10BiologyTopicNodes = [
           },
         ],
       }),
+      materialNode({
+        key: "class-10-biology-biodiversity-classification",
+        level: "lesson",
+        materialKeys: ["lesson.biology.classification-system"],
+        order: 20,
+        outcomes: [
+          {
+            code: "IPA, Fase E, elemen Pemahaman IPA",
+            ...merdekaLearningOutcomes,
+          },
+          {
+            code: "Bab VI Keanekaragaman Makhluk Hidup, Interaksi dan Peranannya di Lingkungan",
+            ...scienceBookX,
+          },
+        ],
+      }),
+      materialNode({
+        key: "class-10-biology-biodiversity-ecosystem",
+        level: "lesson",
+        materialKeys: ["lesson.biology.ecosystem"],
+        order: 30,
+        outcomes: [
+          {
+            code: "IPA, Fase E, elemen Pemahaman IPA",
+            ...merdekaLearningOutcomes,
+          },
+          {
+            code: "Bab VI Keanekaragaman Makhluk Hidup, Interaksi dan Peranannya di Lingkungan",
+            ...scienceBookX,
+          },
+        ],
+      }),
+      materialNode({
+        key: "class-10-biology-biodiversity-sustainability",
+        level: "lesson",
+        materialKeys: ["lesson.biology.environmental-sustainability"],
+        order: 40,
+        outcomes: [
+          {
+            code: "IPA, Fase E, elemen Pemahaman IPA",
+            ...merdekaLearningOutcomes,
+          },
+          {
+            code: "Bab VI Keanekaragaman Makhluk Hidup, Interaksi dan Peranannya di Lingkungan",
+            ...scienceBookX,
+          },
+        ],
+      }),
     ],
     key: "class-10-biology-biodiversity",
     materialCard: {

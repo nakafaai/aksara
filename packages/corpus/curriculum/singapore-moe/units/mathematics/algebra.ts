@@ -5,6 +5,23 @@ import { mathematicsSyllabus } from "#corpus/curriculum/singapore-moe/documents"
 export const singaporeNumberAlgebraUnit = unitNode({
   children: [
     materialNode({
+      key: "singapore-secondary-mathematics-number-algebra-variation",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.variation"],
+      order: 5,
+      outcomes: [{ code: "N2 Ratio and proportion", ...mathematicsSyllabus }],
+    }),
+    materialNode({
+      key: "singapore-secondary-mathematics-number-algebra-motion-graphs",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.motion-graph"],
+      order: 8,
+      outcomes: [
+        { code: "N4 Rate and speed", ...mathematicsSyllabus },
+        { code: "N6 Functions and graphs", ...mathematicsSyllabus },
+      ],
+    }),
+    materialNode({
       key: "singapore-secondary-mathematics-number-algebra-polynomials",
       level: "lesson",
       materialKeys: ["lesson.mathematics.polynomial"],
@@ -47,6 +64,15 @@ export const singaporeNumberAlgebraUnit = unitNode({
         },
         { code: "N6 Functions and graphs", ...mathematicsSyllabus },
         { code: "N7 Equations and inequalities", ...mathematicsSyllabus },
+      ],
+    }),
+    materialNode({
+      key: "singapore-secondary-mathematics-number-algebra-sets",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.set-operation"],
+      order: 45,
+      outcomes: [
+        { code: "N8 Set language and notation", ...mathematicsSyllabus },
       ],
     }),
     materialNode({
