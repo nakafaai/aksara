@@ -1,10 +1,28 @@
-You're looking for the smallest number of new respondents that lifts Pasar X's overall percentage to <InlineMath math="52\%" />. Two conditions have to hold together: **the percentage condition**, and **the condition that a number of people is always a whole number**.
+# Given
 
-# Where Pasar X stands now
+- Pasar X currently has <InlineMath math="200" /> respondents: <InlineMath math="40" /> under <InlineMath math="30" /> (<InlineMath math="80\%" /> QRIS) and <InlineMath math="160" /> aged <InlineMath math="30" /> or over (<InlineMath math="30\%" /> QRIS).
+- Surveyors add <InlineMath math="n" /> new respondents under <InlineMath math="30" /> at Pasar X with **exactly <InlineMath math="80\%" /> choosing QRIS**.
+- Pasar X's new overall QRIS share must be **at least <InlineMath math="52\%" />**.
 
-Pasar X has <InlineMath math="40\cdot 80\%+160\cdot 30\%=32+48=80" /> QRIS users out of <InlineMath math="200" /> respondents, which is <InlineMath math="40\%" />. Let there be <InlineMath math="n" /> new respondents. **The new QRIS users are <InlineMath math="80\%" /> of <InlineMath math="n" />**, which is <InlineMath math="0.8n" /> people.
+# Asked
 
-# The percentage condition
+The minimum number of new respondents to add so Pasar X reaches at least <InlineMath math="52\%" /> with a whole number of QRIS users.
+
+# Solution
+
+> Solve the overall percentage inequality for the lower bound on new respondents, then step up to the smallest multiple of five so the new QRIS count is a whole number.
+
+Two requirements operate side by side: **the <InlineMath math="52\%" /> share threshold** and **the whole-person integrality rule**. We find the inequality cutoff first, then apply the divisibility filter.
+
+## Where Pasar X stands now
+
+Count Pasar X's current QRIS users before adding anyone:
+
+<BlockMath math="40 \cdot 80\% + 160 \cdot 30\% = 32 + 48 = 80" />
+
+That gives <InlineMath math="80" /> QRIS users out of <InlineMath math="200" /> respondents (<InlineMath math="40\%" />). Let there be <InlineMath math="n" /> new respondents. **The new QRIS users are <InlineMath math="80\%" /> of <InlineMath math="n" />**, which is <InlineMath math="0.8n" /> people.
+
+## The percentage condition
 
 The new overall percentage is all QRIS users divided by all respondents. You can multiply both sides by <InlineMath math="100(200+n)" /> because it's positive, so **the direction of the inequality stays the same**.
 
@@ -12,9 +30,13 @@ The new overall percentage is all QRIS users divided by all respondents. You can
 
 From this condition alone, <InlineMath math="n" /> is at least <InlineMath math="86" />.
 
-# The whole number condition
+## The whole number condition
 
-The number of new QRIS users, <InlineMath math="0.8n=\frac{4n}{5}" />, has to be a whole number because it counts people. That only happens when **<InlineMath math="n" /> is a multiple of <InlineMath math="5" />**. For <InlineMath math="n=86" />, the new QRIS users would be <InlineMath math="68.8" /> people, which can't happen. The smallest multiple of <InlineMath math="5" /> that's at least <InlineMath math="86" /> is <InlineMath math="90" />.
+Rewrite the count of new QRIS users as a reduced fraction:
+
+<BlockMath math="0.8n = \frac{4n}{5}" />
+
+Because it counts people, it must be an integer, which only happens when **<InlineMath math="n" /> is a multiple of <InlineMath math="5" />**. For <InlineMath math="n=86" />, the new QRIS users would be <InlineMath math="68.8" /> people, which can't happen. The smallest multiple of <InlineMath math="5" /> that's at least <InlineMath math="86" /> is <InlineMath math="90" />.
 
 The chart below works out Pasar X's overall share for numbers of new respondents that are multiples of <InlineMath math="5" />. **The bar for <InlineMath math="85" /> is still just under the target line**, and the bar for <InlineMath math="90" /> is the first one past it.
 
@@ -31,7 +53,9 @@ The chart below works out Pasar X's overall share for numbers of new respondents
   valueLabel="QRIS users (%)"
 />
 
-# Checking the result
+Stepping by multiples of <InlineMath math="5" /> confirms that **<InlineMath math="90" /> is the first valid count above <InlineMath math="52\%" /> (<InlineMath math="52.4\%" />)**, whereas the prior valid step stops just short at <InlineMath math="51.9\%" />.
+
+## Checking the result
 
 Compare <InlineMath math="n=90" /> with the multiple of <InlineMath math="5" /> just before it, <InlineMath math="n=85" />. To compare a fraction with <InlineMath math="52\%" />, **cross-multiply so you don't have to divide**.
 
@@ -39,11 +63,13 @@ Compare <InlineMath math="n=90" /> with the multiple of <InlineMath math="5" /> 
 
 With <InlineMath math="90" /> new respondents, the percentage is about <InlineMath math="52.4\%" />, which reaches the target. With <InlineMath math="85" />, it's about <InlineMath math="51.9\%" />, which falls short.
 
-# Traps to avoid
+## Traps to avoid
 
 There are **two answers that come up often** when one condition is skipped.
 
 - The answer <InlineMath math="86" /> only uses the percentage condition. With <InlineMath math="86" /> new respondents, exactly <InlineMath math="80\%" /> of them is <InlineMath math="68.8" /> people, which is impossible.
 - The answer <InlineMath math="85" /> comes from rounding <InlineMath math="85.71\ldots" /> down. The check shows <InlineMath math="85" /> isn't enough.
 
-So at least <InlineMath math="90" /> new respondents have to be added.
+# Answer
+
+At least **<InlineMath math="90" /> new respondents** must be added at Pasar X.

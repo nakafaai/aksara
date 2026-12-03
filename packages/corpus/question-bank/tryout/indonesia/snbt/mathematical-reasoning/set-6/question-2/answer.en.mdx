@@ -1,30 +1,59 @@
-All four statements depend on how the water level moves through the day. So build that history once, then judge each statement with its own evidence. The key fact is that **water above the capacity is lost at once**, so the level never goes above <InlineMath math="6{,}000\text{ liters}" />.
+# Given
 
-# The level through the day
+- The <InlineMath math="6{,}000\text{-liter}" /> tank starts with <InlineMath math="1{,}000\text{ liters}" /> at 05:00, and **an overflow pipe immediately drains any water past capacity**.
+- Pump P (<InlineMath math="60\text{ liters/min}" />, 05:00 to 07:00) and pump Q (<InlineMath math="80\text{ liters/min}" />, 05:40 to 06:40) fill the tank.
+- Tap K drains <InlineMath math="50\text{ liters/min}" /> from 05:20 to 10:00.
+
+# Asked
+
+Whether each of the four statements about water levels and overflow loss is true or false.
+
+# Solution
+
+> Build one clean timeline of net flows and tank levels for the day, then use that single reference to test every statement.
+
+All four claims come down to when the tank rises, plateaus at capacity, and drains. The central constraint is that **any inflow above <InlineMath math="6{,}000\text{ liters}" /> leaves immediately through the overflow pipe**.
+
+## The level through the day
 
 The level changes by the inflow minus the outflow, which is called the net flow. The net flow changes **every time a device starts or stops**.
 
 | Time piece | Net flow | Water level |
 | :---: | :---: | :---: |
 | 05:00 to 05:20 | <InlineMath math="60\text{ liters/min}" /> | rises from <InlineMath math="1{,}000" /> to <InlineMath math="2{,}200" /> |
-| 05:20 to 05:40 | <InlineMath math="60-50=10\text{ liters/min}" /> | rises from <InlineMath math="2{,}200" /> to <InlineMath math="2{,}400" /> |
-| 05:40 to 06:20 | <InlineMath math="60+80-50=90\text{ liters/min}" /> | rises from <InlineMath math="2{,}400" /> to <InlineMath math="6{,}000" /> |
+| 05:20 to 05:40 | <InlineMath math="10\text{ liters/min}" /> | rises from <InlineMath math="2{,}200" /> to <InlineMath math="2{,}400" /> |
+| 05:40 to 06:20 | <InlineMath math="90\text{ liters/min}" /> | rises from <InlineMath math="2{,}400" /> to <InlineMath math="6{,}000" /> |
 | 06:20 to 07:00 | still positive | held at <InlineMath math="6{,}000" /> |
 | from 07:00 | <InlineMath math="-50\text{ liters/min}" /> | falls from <InlineMath math="6{,}000" /> |
 
-The tank is full at 06:20 because <InlineMath math="2{,}400+90\cdot 40=6{,}000" />. After pump Q stops at 06:40, the net flow is <InlineMath math="60-50=10\text{ liters/min}" />, still positive. That's why the tank stays full until pump P stops at 07:00.
+The net rate with pump Q running and the fill time at 06:20 follow directly:
 
-# The statement about pump Q
+<BlockMath math="\begin{aligned}
+\text{05:40--06:20 net flow} &= 60 + 80 - 50 = 90\text{ liters/min} \\
+\text{level at 06:20} &= 2{,}400 + 90 \cdot 40 = 6{,}000\text{ liters}
+\end{aligned}" />
+
+After pump Q stops at 06:40, the net flow is <InlineMath math="60-50=10\text{ liters/min}" />, still positive. That's why the tank stays full until pump P stops at 07:00.
+
+## The statement about pump Q
 
 Pump Q runs from 05:40 to 06:40. From 05:40 to 06:20 the level really does rise. But from 06:20 to 06:40 **the tank is already full, so the level stays the same**, because the extra water leaves through the overflow pipe. For those <InlineMath math="20\text{ minutes}" /> the level doesn't grow. This statement is **false**.
 
-# The statement about lost water
+## The statement about lost water
 
 Water is lost while the tank is full and the net flow is positive, from 06:20 to 07:00. The extra per minute **is different before and after pump Q stops**.
 
 <BlockMath math="\begin{aligned} \text{06:20 to 06:40: } 90\cdot 20 &= 1{,}800 \\ \text{06:40 to 07:00: } 10\cdot 20 &= 200 \\ \text{total: } 1{,}800+200 &= 2{,}000 \end{aligned}" />
 
-Check it another way. Up to 07:00, the pumps put in <InlineMath math="60\cdot 120+80\cdot 60=12{,}000\text{ liters}" /> and tap K lets out <InlineMath math="50\cdot 100=5{,}000\text{ liters}" />. Without the overflow pipe, the level would reach <InlineMath math="1{,}000+12{,}000-5{,}000=8{,}000\text{ liters}" />, so the extra is <InlineMath math="8{,}000-6{,}000=2{,}000\text{ liters}" />. This statement is **true**.
+Check the same overflow using total inflow and total outflow up to 07:00:
+
+<BlockMath math="\begin{aligned}
+\text{total inflow} &= 60 \cdot 120 + 80 \cdot 60 = 12{,}000\text{ liters} \\
+\text{total outflow} &= 50 \cdot 100 = 5{,}000\text{ liters} \\
+\text{uncapped level} &= 1{,}000 + 12{,}000 - 5{,}000 = 8{,}000\text{ liters}
+\end{aligned}" />
+
+The excess is <InlineMath math="8{,}000-6{,}000=2{,}000\text{ liters}" />. This statement is **true**.
 
 The chart below compares the actual level with the level there would be without the overflow pipe. **The gap between the two lines at 07:00 is the lost water**, <InlineMath math="8{,}000-6{,}000=2{,}000" /> liters.
 
@@ -39,11 +68,13 @@ The chart below compares the actual level with the level there would be without 
   valueLabel="Water level (liters)"
 />
 
-# The statement about opening the tap earlier
+The widening gap after 06:20 shows that **most of the overflow (<InlineMath math="1{,}800\text{ liters}" />) happens while pump Q is still running**, with the final <InlineMath math="200\text{ liters}" /> spilling before 07:00.
+
+## The statement about opening the tap earlier
 
 If tap K opens at 05:00, it runs <InlineMath math="20\text{ minutes}" /> longer. That lets out an extra <InlineMath math="50\cdot 20=1{,}000\text{ liters}" />. **Without the overflow pipe, the highest level would be <InlineMath math="8{,}000-1{,}000=7{,}000\text{ liters}" />**, still above the capacity. So <InlineMath math="1{,}000\text{ liters}" /> of water would still be lost. This statement is **false**.
 
-# The statement about eight o'clock
+## The statement about eight in the morning
 
 At 07:00 the tank holds <InlineMath math="6{,}000\text{ liters}" />, and then only tap K runs for <InlineMath math="60\text{ minutes}" />.
 
@@ -51,4 +82,6 @@ At 07:00 the tank holds <InlineMath math="6{,}000\text{ liters}" />, and then on
 
 Half the capacity is <InlineMath math="3{,}000\text{ liters}" />. The level is **exactly equal to half the capacity**, and "no more than" allows equality. This statement is **true**. If you keep the overflow water in the tank, you'd get <InlineMath math="8{,}000-3{,}000=5{,}000\text{ liters}" /> and wrongly call it false.
 
-So the statement about pump Q is false, the statement about <InlineMath math="2{,}000\text{ liters}" /> of lost water is true, the statement about opening tap K at 05:00 is false, and the statement about the level at 08:00 is true.
+# Answer
+
+The verdicts for the four statements in order are **False, True, False, True**.

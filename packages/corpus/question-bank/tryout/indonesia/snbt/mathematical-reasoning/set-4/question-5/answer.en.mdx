@@ -1,6 +1,18 @@
-You're comparing two revenues: selling all the fish as one batch, and selling two batches separately. The plan: find the revenue without sorting, work out the count and weight of each batch, find **the price class of the small batch from its mean weight**, and then subtract the two revenues.
+# Given
 
-# Revenue without sorting
+From **<InlineMath math="5{,}000" /> catfish seeds**, **<InlineMath math="72\%" />** survive at the end of the fifth month with a mean weight of **<InlineMath math="250\text{ g}" />**. The entire harvest is sorted into two batches: a **large batch of <InlineMath math="40\%" /> of the harvested fish** averaging <InlineMath math="300\text{ g}" /> each, and a small batch holding the rest. Price per kilogram depends on the batch mean weight: <InlineMath math="\text{Rp}20{,}000" /> (<InlineMath math="100" /> to under <InlineMath math="200\text{ g}" />), <InlineMath math="\text{Rp}24{,}000" /> (<InlineMath math="200" /> to under <InlineMath math="250\text{ g}" />), and <InlineMath math="\text{Rp}28{,}000" /> (<InlineMath math="250\text{ g}" /> or more).
+
+# Asked
+
+The drop in sales revenue after sorting the fish into two separate batches compared with selling them as one batch.
+
+# Solution
+
+> Sorting never changes the total kilograms harvested, so the revenue loss comes entirely from the small batch slipping down one price tier.
+
+Compute the unsorted revenue first, find the count and weight of each batch, determine **the small batch's price class from its mean weight**, and subtract the two revenues.
+
+## Revenue without sorting
 
 At the end of the fifth month, <InlineMath math="72\%" /> of the seeds are alive, with a mean weight of <InlineMath math="250\text{ g}=0.25\text{ kg}" />:
 
@@ -9,9 +21,11 @@ At the end of the fifth month, <InlineMath math="72\%" /> of the seeds are alive
 \text{biomass} &= 3{,}600\times0.25=900\text{ kg}
 \end{aligned}" />
 
-A mean weight of <InlineMath math="250\text{ g}" /> falls in **the top price class**, <InlineMath math="250\text{ g}" /> or more, so the price is <InlineMath math="\text{Rp}28{,}000" /> per kilogram and the revenue is <InlineMath math="900\times28{,}000=\text{Rp}25{,}200{,}000" />.
+A mean weight of <InlineMath math="250\text{ g}" /> falls in **the top price class**, <InlineMath math="250\text{ g}" /> or more, so the price is <InlineMath math="\text{Rp}28{,}000" /> per kilogram and the unsorted revenue equals:
 
-# Count and weight of each batch
+<BlockMath math="900\times28{,}000=\text{Rp}25{,}200{,}000" />
+
+## Count and weight of each batch
 
 The <InlineMath math="40\%" /> is taken **from the harvested fish**, not from the seeds. The large and small batches are:
 
@@ -26,7 +40,7 @@ The mean weight of the small batch is its weight divided by its number of fish:
 
 That's between <InlineMath math="200\text{ g}" /> and <InlineMath math="250\text{ g}" />, so **the small batch drops to the price class** of <InlineMath math="\text{Rp}24{,}000" /> per kilogram.
 
-# Revenue after sorting and the difference
+## Revenue after sorting and the difference
 
 The large batch has a mean weight of <InlineMath math="300\text{ g}" />, so it stays at <InlineMath math="\text{Rp}28{,}000" /> per kilogram:
 
@@ -36,7 +50,9 @@ The large batch has a mean weight of <InlineMath math="300\text{ g}" />, so it s
 \text{difference} &= 25{,}200{,}000-23{,}328{,}000=1{,}872{,}000
 \end{aligned}" />
 
-Check it: the two batches weigh <InlineMath math="432+468=900\text{ kg}" />, the same as the whole biomass. Their combined mean is still <InlineMath math="250\text{ g}" />, because <InlineMath math="900{,}000\div3{,}600=250" />. So **sorting doesn't change the weight**. It only moves <InlineMath math="468\text{ kg}" /> to a lower price: <InlineMath math="468\times4{,}000=1{,}872{,}000" />.
+Check it: the two batches weigh <InlineMath math="432+468=900\text{ kg}" />, matching the whole biomass, and their combined mean returns to <InlineMath math="250\text{ g}" />. So **sorting doesn't change the weight**. It only lowers the price on the <InlineMath math="468\text{ kg}" /> small batch by <InlineMath math="\text{Rp}4{,}000" /> per kilogram:
+
+<BlockMath math="468\times4{,}000=\text{Rp}1{,}872{,}000" />
 
 The chart below splits the revenue by part of the catch. **The <InlineMath math="432\text{ kg}" /> bar is the same height both ways**, so the whole difference comes from the <InlineMath math="468\text{ kg}" /> part that drops a price class.
 
@@ -52,13 +68,20 @@ The chart below splits the revenue by part of the catch. **The <InlineMath math=
   valueLabel="Revenue (rupiah)"
 />
 
-# Why the other options are wrong
+The bars confirm that the <InlineMath math="432\text{ kg}" /> part stays locked at <InlineMath math="\text{Rp}12{,}096{,}000" />, while the <InlineMath math="468\text{ kg}" /> part drops from <InlineMath math="\text{Rp}13{,}104{,}000" /> to <InlineMath math="\text{Rp}11{,}232{,}000" />, accounting for the entire <InlineMath math="\text{Rp}1{,}872{,}000" /> decline.
+
+## Why the other options are wrong
 
 Each wrong option comes from **a swapped base for the percentage** or a wrong price class.
 
 - <InlineMath math="\text{Rp}2{,}160{,}000" /> comes from taking <InlineMath math="40\%" /> of the biomass, <InlineMath math="360\text{ kg}" /> and <InlineMath math="540\text{ kg}" />, when the <InlineMath math="40\%" /> is a share of the fish count.
 - <InlineMath math="\text{Rp}2{,}400{,}000" /> comes from taking <InlineMath math="40\%" /> of the <InlineMath math="5{,}000" /> seeds. The large batch becomes <InlineMath math="600\text{ kg}" />, and the small batch averages <InlineMath math="187.5\text{ g}" /> at <InlineMath math="\text{Rp}20{,}000" />.
-- <InlineMath math="\text{Rp}2{,}736{,}000" /> comes from finding the small batch's mean without weighting by the fish counts, <InlineMath math="2\times250-300=200\text{ g}" />, so its weight is taken as <InlineMath math="432\text{ kg}" />.
+- <InlineMath math="\text{Rp}2{,}736{,}000" /> comes from finding the small batch's mean without weighting by fish count, which falsely gives <InlineMath math="200\text{ g}" /> and treats its weight as <InlineMath math="432\text{ kg}" />:
+
+  <BlockMath math="2\times250-300=200\text{ g}" />
+
 - <InlineMath math="\text{Rp}3{,}744{,}000" /> comes from putting the small batch in the cheapest class at <InlineMath math="\text{Rp}20{,}000" />, even though its mean is above <InlineMath math="200\text{ g}" />.
 
-So after sorting, the sales revenue drops by <InlineMath math="\text{Rp}1{,}872{,}000" />.
+# Answer
+
+Sorting the harvest into two batches reduces total sales revenue by **<InlineMath math="\text{Rp}1{,}872{,}000" />**.

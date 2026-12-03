@@ -1,14 +1,30 @@
-You're looking for the largest show profit, not the largest ticket revenue, and the price has to meet the audience condition. The plan: write the profit as a formula in the price <InlineMath math="p" /> (in thousands of rupiah), find its peak, turn the audience condition into a price limit, and then **test the multiples of** <InlineMath math="5\text{ thousand}" /> that are still allowed.
+# Given
 
-# The profit formula
+On a regular day, viewer count follows **<InlineMath math="n=280-3.2p" />** (with <InlineMath math="p" /> the ticket price in thousand-rupiah units, a multiple of <InlineMath math="\text{Rp}5{,}000" />, capped at <InlineMath math="200" /> seats). Each viewer brings <InlineMath math="\text{Rp}10{,}000" /> in snack profit, fixed cost is <InlineMath math="\text{Rp}2{,}000{,}000" />, and the distributor requires **at least <InlineMath math="160" /> viewers** per show.
+
+# Asked
+
+The maximum show profit possible while meeting the <InlineMath math="160" />-viewer minimum.
+
+# Solution
+
+> Convert the minimum-audience floor into an upper cap on ticket price first, because the unrestricted profit peak may sit outside the allowed price range.
+
+Write show profit as a function of price <InlineMath math="p" />, locate its peak, convert the viewer floor into a price ceiling, and **test allowed multiples of <InlineMath math="5\text{ thousand}" />**.
+
+## The profit formula
 
 The number of viewers is <InlineMath math="n=280-3.2p" />. Each viewer brings <InlineMath math="p\text{ thousand}" /> for the ticket and <InlineMath math="10\text{ thousand}" /> of snack gain, so **each viewer is worth** <InlineMath math="(p+10)\text{ thousand}" /> to the cinema:
 
 <BlockMath math="K(p)=(p+10)(280-3.2p)-2{,}000" />
 
-The part <InlineMath math="(p+10)(280-3.2p)" /> is zero at <InlineMath math="p=-10" /> and <InlineMath math="p=87.5" />. Its graph is a downward parabola, so the peak sits midway between the roots, at <InlineMath math="p=\tfrac{-10+87.5}{2}=38.75" />. Without the audience condition, the best price would be <InlineMath math="40\text{ thousand}" />, the multiple of <InlineMath math="5\text{ thousand}" /> closest to the peak.
+The product <InlineMath math="(p+10)(280-3.2p)" /> vanishes at <InlineMath math="p=-10" /> and <InlineMath math="p=87.5" />. Because this downward parabola peaks midway between its roots, the vertex sits at:
 
-# The price limit from the audience condition
+<BlockMath math="p_{\text{peak}}=\frac{-10+87.5}{2}=38.75" />
+
+Without the audience condition, the best price would be <InlineMath math="40\text{ thousand}" />, the multiple of <InlineMath math="5\text{ thousand}" /> closest to the peak.
+
+## The price limit from the audience condition
 
 Needing at least <InlineMath math="160" /> viewers sets **an upper limit on the price**:
 
@@ -35,24 +51,32 @@ The chart below separates the prices that meet the audience condition from those
   valueLabel="Profit (thousand rupiah)"
 />
 
-# The largest profit under the limit
+The two bar groups show immediately that the <InlineMath math="40" /> thousand peak is disqualified by the viewer floor, leaving <InlineMath math="35" /> thousand as the highest legal profit at <InlineMath math="\text{Rp}5{,}560{,}000" />.
+
+## The largest profit under the limit
 
 To the left of the peak, profit rises as the price rises. So among the allowed prices, **the highest allowed price gives the largest profit**, namely <InlineMath math="35\text{ thousand}" />:
 
 <BlockMath math="\begin{aligned}
 K(35) &= 45\times168-2{,}000=7{,}560-2{,}000=5{,}560\\
-K(30) &= 40\times184-2{,}000=7{,}360-2{,}000=5{,}360
+K(30) &= 40\times184-2{,}000=7{,}360-2{,}000=5{,}360\\
+K(25) &= 35\times200-2{,}000=7{,}000-2{,}000=5{,}000
 \end{aligned}" />
 
-Also check the price that fills every seat, <InlineMath math="25\text{ thousand}" />: <InlineMath math="K(25)=35\times200-2{,}000=5{,}000" />. All of these are below <InlineMath math="5{,}560\text{ thousand}" />.
+Even at the full-house price of <InlineMath math="25\text{ thousand}" />, profit reaches only <InlineMath math="5{,}000\text{ thousand}" />, well below <InlineMath math="5{,}560\text{ thousand}" />.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 Each wrong option comes from **one condition or one part of the profit left out**.
 
-- <InlineMath math="\text{Rp}3{,}880{,}000" /> comes from forgetting the snack gain: <InlineMath math="35\times168-2{,}000=3{,}880" />.
+- <InlineMath math="\text{Rp}3{,}880{,}000" /> comes from forgetting the snack gain:
+
+  <BlockMath math="35\times168-2{,}000=3{,}880\text{ thousand}" />
+
 - <InlineMath math="\text{Rp}5{,}000{,}000" /> comes from choosing the price that fills every seat, <InlineMath math="\text{Rp}25{,}000" />.
 - <InlineMath math="\text{Rp}5{,}480{,}000" /> comes from taking the peak of ticket revenue alone, <InlineMath math="\text{Rp}45{,}000" />, which also breaks the audience condition.
 - <InlineMath math="\text{Rp}5{,}600{,}000" /> comes from ignoring the <InlineMath math="160" />-viewer condition and using <InlineMath math="\text{Rp}40{,}000" /> with only <InlineMath math="152" /> viewers.
 
-So the largest show profit that meets the distributor's condition is <InlineMath math="\text{Rp}5{,}560{,}000" />, at a ticket price of <InlineMath math="\text{Rp}35{,}000" />.
+# Answer
+
+The largest show profit satisfying the distributor's rule is **<InlineMath math="\text{Rp}5{,}560{,}000" />** at a ticket price of <InlineMath math="\text{Rp}35{,}000" />.

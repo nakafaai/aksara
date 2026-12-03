@@ -1,6 +1,20 @@
-Jede Aussage wird mit den Regeln des Tarifs geprüft. Nimm für alle dieselbe Zeit pro GB: <InlineMath math="1\text{ GB}=8{.}000" /> Megabit, also **braucht <InlineMath math="1\text{ GB}" /> bei <InlineMath math="40\text{ Mbps}" /> genau <InlineMath math="200" /> Sekunden und bei <InlineMath math="8\text{ Mbps}" /> genau <InlineMath math="1{.}000" /> Sekunden**.
+# Gegeben
 
-# Start um Mitternacht oder am Nachmittag
+- Der Kilat-Tarif bietet <InlineMath math="100\text{ GB}" /> Hauptvolumen mit <InlineMath math="40\text{ Mbps}" /> und drosselt danach auf <InlineMath math="8\text{ Mbps}" />.
+- Die Nachtstunden von 00.00 bis 06.00 Uhr laufen immer mit <InlineMath math="40\text{ Mbps}" /> ohne Abzug vom Hauptvolumen.
+- Ein Booster enthält **<InlineMath math="20\text{ GB}" /> mit <InlineMath math="40\text{ Mbps}" /> und wird stets zuerst verbraucht**, bei <InlineMath math="1\text{ GB} = 8{.}000" /> Megabit.
+
+# Gesucht
+
+Ob jede der vier Aussagen zu Downloaddauer, Nachtstunden, Booster und Durchschnittsgeschwindigkeit richtig oder falsch ist.
+
+# Lösung
+
+> Nutze eine einheitliche Umrechnung in Sekunden pro Gigabyte, um jede Aussage gezielt anhand der Tarifregeln zu prüfen.
+
+Für alle vier Prüfungen verwenden wir denselben Maßstab aus <InlineMath math="1\text{ GB} = 8{.}000" /> Megabit, sodass **<InlineMath math="1\text{ GB}" /> bei <InlineMath math="40\text{ Mbps}" /> genau <InlineMath math="200" /> Sekunden und bei <InlineMath math="8\text{ Mbps}" /> genau <InlineMath math="1{.}000" /> Sekunden dauert**.
+
+## Start um Mitternacht oder am Nachmittag
 
 Beim Start um 13.00 laufen nur <InlineMath math="5\text{ GB}" /> schnell, und **der Rest wird langsam**, weil das Hauptvolumen aufgebraucht ist. Beim Start um 00.00 läuft die ganze Datei schnell und verbraucht kein Volumen.
 
@@ -23,15 +37,17 @@ Das Diagramm vergleicht, wie lange die Datei von <InlineMath math="15\text{ GB}"
   valueLabel="Downloaddauer (Sekunden)"
 />
 
-# Eine große Datei in den Nachtstunden
+Der große Höhenunterschied zwischen den beiden Balken belegt, dass **der Start um 00.00 Uhr volle <InlineMath math="8{.}000" /> Sekunden einspart**, also mehr als <InlineMath math="2" /> Stunden.
+
+## Eine große Datei in den Nachtstunden
 
 Die Nachtstunden dauern nur <InlineMath math="6" /> Stunden, also <InlineMath math="21{.}600" /> Sekunden. In dieser Zeit lassen sich **höchstens <InlineMath math="21{.}600 : 200 = 108\text{ GB}" />** herunterladen. Eine Datei mit <InlineMath math="120\text{ GB}" /> braucht <InlineMath math="24{.}000" /> Sekunden, die letzten <InlineMath math="12\text{ GB}" /> kommen also nach 06.00 und verbrauchen Hauptvolumen. Die Aussage ist falsch.
 
-# Booster und Hauptvolumen
+## Booster und Hauptvolumen
 
 Nach den Regeln **wird der Booster immer zuerst verbraucht**. Der ganze Download von <InlineMath math="15\text{ GB}" /> kommt aus dem Booster mit <InlineMath math="20\text{ GB}" />, also bleiben im Booster <InlineMath math="5\text{ GB}" />, und das Hauptvolumen bleibt bei <InlineMath math="10\text{ GB}" />. Die <InlineMath math="5\text{ GB}" /> entstehen, wenn man das Hauptvolumen zuerst verbraucht. Die Aussage ist falsch.
 
-# Die Durchschnittsgeschwindigkeit
+## Die Durchschnittsgeschwindigkeit
 
 Die Durchschnittsgeschwindigkeit ist **gesamte Datenmenge durch gesamte Zeit**, nicht der Mittelwert der beiden Geschwindigkeiten. Angenommen, die Datei hat <InlineMath math="2\text{ GB}" />, jede Hälfte also <InlineMath math="1\text{ GB}" />:
 
@@ -42,4 +58,6 @@ Die Durchschnittsgeschwindigkeit ist **gesamte Datenmenge durch gesamte Zeit**, 
 
 Für jede Dateigröße kommt dasselbe heraus, weil Datenmenge und Zeit gemeinsam wachsen. Die langsame Hälfte dauert viel länger, also liegt der Durchschnitt nahe bei <InlineMath math="8\text{ Mbps}" /> und nicht bei <InlineMath math="24\text{ Mbps}" />. Die Aussage ist falsch.
 
-Die erste Aussage ist also richtig, die zweite, dritte und vierte Aussage sind falsch.
+# Antwort
+
+Die vier Aussagen sind der Reihe nach **Richtig, Falsch, Falsch, Falsch**.

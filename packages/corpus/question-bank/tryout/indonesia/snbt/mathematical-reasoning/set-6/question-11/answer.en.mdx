@@ -1,6 +1,20 @@
-You need to check every bus A departure, not just one example, and count the ones whose wait qualifies for a free transfer. Three rules decide it: **the walk takes at least <InlineMath math="4\text{ minutes}" />**, **the transfer is free if the wait is at most <InlineMath math="15\text{ minutes}" />**, and the last bus B leaves at 23:52.
+# Given
 
-# How many buses A run
+- Bus A runs from 21:00 to 23:42 every <InlineMath math="18\text{ minutes}" /> (<InlineMath math="25\text{-minute}" /> ride to Halte Pasar).
+- Bus B runs from 21:22 to 23:52 every <InlineMath math="30\text{ minutes}" /> from Halte Pasar to Halte Kampus.
+- Transferring requires **at least a <InlineMath math="4\text{-minute}" /> walk**, and **a free transfer applies when the wait is at most <InlineMath math="15\text{ minutes}" />**.
+
+# Asked
+
+How many bus A departures that night give their riders a free transfer when boarding the earliest eligible bus B.
+
+# Solution
+
+> List all ten bus A departures, match each to the earliest bus B past the four-minute walk, and count every wait at or below fifteen minutes.
+
+Every departure must be verified rather than extrapolated from a single sample. Three rules govern the count: **the <InlineMath math="4\text{-minute}" /> minimum walk, the <InlineMath math="15\text{-minute}" /> free-transfer cap, and the final 23:52 bus B**.
+
+## How many buses A run
 
 Bus A leaves every <InlineMath math="18\text{ minutes}" /> from 21:00 to 23:42. From 21:00 to 23:42 is <InlineMath math="162\text{ minutes}" />.
 
@@ -8,7 +22,7 @@ Bus A leaves every <InlineMath math="18\text{ minutes}" /> from 21:00 to 23:42. 
 
 So there are **ten departures, and every one needs checking**.
 
-# The wait for each departure
+## The wait for each departure
 
 Bus A reaches Halte Pasar <InlineMath math="25\text{ minutes}" /> after it leaves. Riders take the first bus B that leaves at least <InlineMath math="4\text{ minutes}" /> after bus A arrives. The wait runs **from bus A's arrival to bus B's departure**.
 
@@ -25,7 +39,7 @@ Bus A reaches Halte Pasar <InlineMath math="25\text{ minutes}" /> after it leave
 | 23:24 | 23:49 | none | none | no |
 | 23:42 | 00:07 | none | none | no |
 
-# Three borderline cases
+## Three borderline cases
 
 Three rows are easy to misread.
 
@@ -50,11 +64,15 @@ The chart below colours every departure by its free transfer. **Only three bars 
   valueLabel="Wait (minutes)"
 />
 
-# Checking with the repeating pattern
+The color split confirms that only **three departures (21:18, 22:12, and 22:48)** sit at or below the <InlineMath math="15\text{-minute}" /> threshold, since the 23:42 departure has no connecting bus B.
 
-Bus A repeats every <InlineMath math="18\text{ minutes}" /> and bus B every <InlineMath math="30\text{ minutes}" />, so the waits repeat every <InlineMath math="90\text{ minutes}" />, their least common multiple. The first <InlineMath math="90\text{ minutes}" /> hold **two free transfers**, 21:18 and 22:12. The next <InlineMath math="90\text{ minutes}" /> would give 22:48 and 23:42. But the 23:42 bus A gets no bus B because bus B has stopped running, so only 22:48 is left. The total is still <InlineMath math="2+1=3" />.
+## Checking with the repeating pattern
 
-# Traps to avoid
+Bus A repeats every <InlineMath math="18\text{ minutes}" /> and bus B every <InlineMath math="30\text{ minutes}" />, so the waits repeat every <InlineMath math="90\text{ minutes}" />, their least common multiple. The first <InlineMath math="90\text{ minutes}" /> hold **two free transfers**, 21:18 and 22:12.
+
+The next <InlineMath math="90\text{ minutes}" /> would give 22:48 and 23:42. Because bus B has already stopped by the time the 23:42 bus A arrives, only 22:48 qualifies, leaving <InlineMath math="2+1=3" />.
+
+## Traps to avoid
 
 Each other answer comes from **breaking one rule**.
 
@@ -62,4 +80,6 @@ Each other answer comes from **breaking one rule**.
 - The answer <InlineMath math="4" /> carries the <InlineMath math="90\text{-minute}" /> pattern on without checking the last bus B.
 - The answer <InlineMath math="5" /> ignores the walk, so the 21:54 and 23:24 buses A seem to catch a bus B after a <InlineMath math="3\text{-minute}" /> wait.
 
-So <InlineMath math="3" /> bus A departures give their riders a free transfer.
+# Answer
+
+There are **<InlineMath math="3" /> bus A departures** that night whose riders receive a free transfer.

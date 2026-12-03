@@ -1,18 +1,34 @@
-You're looking for the most minutes that <InlineMath math="\text{Rp}45{,}000" /> can buy across <InlineMath math="8" /> trips. Work out that limit for each payment option, then take the bigger one. On the subscription, the key is **splitting the time so that every trip uses all of its free minutes**.
+# Given
 
-# The longest time on the regular tariff
+- Eko budgets <InlineMath math="\text{Rp}45{,}000" /> in December for exactly <InlineMath math="8" /> trips of freely chosen lengths.
+- The regular tariff charges <InlineMath math="\text{Rp}2{,}000" /> to unlock each trip plus <InlineMath math="\text{Rp}250" /> per minute.
+- The subscription costs <InlineMath math="\text{Rp}30{,}000" />/month, gives <InlineMath math="20" /> free minutes per trip, and **charges <InlineMath math="\text{Rp}500" /> per paid minute up to a <InlineMath math="\text{Rp}30{,}000" /> cap**.
+
+# Asked
+
+The longest total riding time Eko can get without exceeding his <InlineMath math="\text{Rp}45{,}000" /> budget.
+
+# Solution
+
+> Compute the maximum riding minutes under both tariffs independently, then pick the higher total while making sure every subscription trip uses all twenty free minutes.
+
+We find the ceiling on total minutes for each pricing option within <InlineMath math="\text{Rp}45{,}000" />. Under the subscription, the decisive move is **choosing trip lengths so all eight trips claim their full free allowance**.
+
+## The longest time on the regular tariff
 
 Eight trips always pay the unlock fee eight times. **The budget left after the unlock fees** pays for the minutes.
 
 <BlockMath math="\begin{aligned} \text{budget left} &= 45{,}000-8\cdot 2{,}000=29{,}000 \\ \text{minutes} &= 29{,}000\div 250=116 \end{aligned}" />
 
-# The longest time on the subscription
+## The longest time on the subscription
 
 After the subscription fee, the budget left pays for the paid minutes.
 
 <BlockMath math="\begin{aligned} \text{budget left} &= 45{,}000-30{,}000=15{,}000 \\ \text{paid minutes} &= 15{,}000\div 500=30 \end{aligned}" />
 
-Minute charges of <InlineMath math="\text{Rp}15{,}000" /> are below the <InlineMath math="\text{Rp}30{,}000" /> cap, so the monthly cap gives no extra free minutes here. The free minutes come from each trip: the first <InlineMath math="20\text{ minutes}" /> of every trip aren't charged. A trip only uses all of them if it lasts at least <InlineMath math="20\text{ minutes}" />, so **every trip should last at least <InlineMath math="20\text{ minutes}" />**.
+Minute charges of <InlineMath math="\text{Rp}15{,}000" /> are below the <InlineMath math="\text{Rp}30{,}000" /> cap, so the monthly cap gives no extra free minutes here.
+
+The free minutes come from each trip: the first <InlineMath math="20\text{ minutes}" /> of every trip aren't charged. A trip only uses all of them if it lasts at least <InlineMath math="20\text{ minutes}" />, so **every trip should last at least <InlineMath math="20\text{ minutes}" />**.
 
 <BlockMath math="\text{longest total}=8\cdot 20+30=190" />
 
@@ -22,26 +38,36 @@ The chart below compares the longest time from both ways to pay. **The subscript
 
 <Chart
   title={<>Longest total riding time with a <InlineMath math="\text{Rp}45{,}000" /> budget for <InlineMath math="8" /> trips</>}
-  description={<>On the regular tariff, the longest time is <InlineMath math="116" /> minutes. On the subscription, it's <InlineMath math="8\cdot 20+30=190" /> minutes.</>}
+  description={<>On the regular tariff, the longest time is <InlineMath math="116" /> minutes. On the subscription, it's <InlineMath math="190" /> minutes.</>}
   categories={["Regular tariff", "Subscription"]}
   bars="apart"
   series={[{ label: "Longest total time (minutes)", mark: "bar", values: [(45000 - 8 * 2000) / 250, 8 * 20 + (45000 - 30000) / 500] }]}
   valueLabel="Time (minutes)"
 />
 
-# Comparing the two options
+The gap between the two bars highlights a **<InlineMath math="74\text{-minute}" /> advantage for the subscription**, driven by the <InlineMath math="160" /> free minutes unlocked across eight rides.
+
+## Comparing the two options
 
 The subscription gives <InlineMath math="190\text{ minutes}" />, longer than the <InlineMath math="116\text{ minutes}" /> on the regular tariff. So Eko **picks the subscription**.
 
-Check that example. Its only paid minutes come from the <InlineMath math="50\text{-minute}" /> trip, <InlineMath math="50-20=30" />, so the cost is <InlineMath math="30{,}000+30\cdot 500=45{,}000" />, exactly the budget. One more paid minute would make it <InlineMath math="\text{Rp}45{,}500" />, over the budget.
+Check the example of seven <InlineMath math="20\text{-minute}" /> trips and one <InlineMath math="50\text{-minute}" /> trip. Only the long trip has paid minutes (<InlineMath math="50-20=30" />), so the total hits the budget exactly:
 
-# Why the other options fail
+<BlockMath math="30{,}000 + 30 \cdot 500 = 45{,}000" />
+
+One more paid minute would push the bill to <InlineMath math="\text{Rp}45{,}500" />, past the budget.
+
+## Why the other options fail
 
 Each wrong option comes from **one wrong step**.
 
 - <InlineMath math="116\text{ minutes}" /> comes from picking the regular tariff, for example by counting the free minutes only once per month, which makes the subscription look like just <InlineMath math="20+30=50\text{ minutes}" />.
-- <InlineMath math="184\text{ minutes}" /> comes from assuming all eight trips must be the same length. Trips of <InlineMath math="23\text{ minutes}" /> still fit, but <InlineMath math="24\text{ minutes}" /> would cost <InlineMath math="30{,}000+8\cdot 4\cdot 500=46{,}000" />, so you only get <InlineMath math="8\cdot 23=184" />.
+- <InlineMath math="184\text{ minutes}" /> comes from assuming all eight trips must be the same length. Trips of <InlineMath math="23\text{ minutes}" /> fit (<InlineMath math="8\cdot 23=184" />), while <InlineMath math="24\text{ minutes}" /> exceeds the budget:
+
+  <BlockMath math="30{,}000 + 8 \cdot 4 \cdot 500 = 46{,}000" />
 - <InlineMath math="220\text{ minutes}" /> comes from charging the subscription's paid minutes at <InlineMath math="\text{Rp}250" />, which gives <InlineMath math="15{,}000\div 250=60" /> paid minutes.
 - <InlineMath math="250\text{ minutes}" /> comes from forgetting the subscription fee, so all <InlineMath math="\text{Rp}45{,}000" /> goes to <InlineMath math="90" /> paid minutes.
 
-So the longest total riding time Eko can get is <InlineMath math="190\text{ minutes}" />.
+# Answer
+
+The longest total riding time Eko can obtain within his budget is **<InlineMath math="190\text{ minutes}" />**.

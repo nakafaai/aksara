@@ -1,6 +1,20 @@
-You're looking for the smallest weight of wet cardboard whose value still reaches <InlineMath math="\text{Rp}16{,}000" />. The rules work in this order: the wet weight loses <InlineMath math="20\%" />, then it's rounded down, then it's multiplied by the price. So **work backwards**: from the value to the counted weight, from the counted weight to the weight after the cut, then to the wet weight.
+# Given
 
-# The smallest counted weight
+- Cardboard pays <InlineMath math="\text{Rp}2{,}500" /> per kg.
+- Wet cardboard loses <InlineMath math="20\%" /> for water weight, then rounds down to the nearest multiple of <InlineMath math="0.5\text{ kg}" />.
+- Pak Rudi deposits wet cardboard alone and wants a **deposit value of at least <InlineMath math="\text{Rp}16{,}000" />**.
+
+# Asked
+
+The smallest wet cardboard weight Pak Rudi must bring.
+
+# Solution
+
+> Reverse the deposit rules step by step from the target rupiah to the counted weight, pre-rounding cut, and wet weight.
+
+The rules run in order from the wet load to the <InlineMath math="20\%" /> deduction, rounding down, and price multiplication. So **we unwind each step backwards** to find the smallest qualifying load.
+
+## The smallest counted weight
 
 Cardboard pays <InlineMath math="\text{Rp}2{,}500" /> per kg, so the counted weight has to satisfy:
 
@@ -8,11 +22,11 @@ Cardboard pays <InlineMath math="\text{Rp}2{,}500" /> per kg, so the counted wei
 
 But **the counted weight is always a multiple of <InlineMath math="0.5\text{ kg}" />**. The smallest multiple of <InlineMath math="0.5" /> that's at least <InlineMath math="6.4" /> is <InlineMath math="6.5" />. A counted weight of <InlineMath math="6.0\text{ kg}" /> is only worth <InlineMath math="\text{Rp}15{,}000" />, which isn't enough.
 
-# The weight after the cut
+## The weight after the cut
 
 Rounding down gives <InlineMath math="6.5\text{ kg}" /> when the weight after the cut is **at least <InlineMath math="6.5\text{ kg}" />**. If it's <InlineMath math="6.49\text{ kg}" />, for example, it rounds down to <InlineMath math="6.0\text{ kg}" />.
 
-# The wet cardboard weight
+## The wet cardboard weight
 
 A <InlineMath math="20\%" /> cut leaves <InlineMath math="80\%" /> of the wet weight <InlineMath math="w" />. To get back to the wet weight, you **divide by <InlineMath math="0.8" />**:
 
@@ -45,7 +59,9 @@ The chart below works out the deposit value for several weights of wet cardboard
   valueLabel="Deposit value (rupiah)"
 />
 
-# The wrong options
+The step chart confirms that **the jump across <InlineMath math="\text{Rp}16{,}000" /> happens right at <InlineMath math="8.125\text{ kg}" />**, since every lighter wet weight stalls at a counted weight of <InlineMath math="6.0\text{ kg}" />.
+
+## The wrong options
 
 Each other option **mishandles the rounding or the water cut**:
 
@@ -54,4 +70,6 @@ Each other option **mishandles the rounding or the water cut**:
 - <InlineMath math="7.8\text{ kg}" /> rounds up to <InlineMath math="6.5" /> correctly, then raises it by <InlineMath math="20\%" /> (multiplying by <InlineMath math="1.2" />), but the <InlineMath math="20\%" /> cut is taken from the wet weight, so you have to divide by <InlineMath math="0.8" />.
 - <InlineMath math="8\text{ kg}" /> divides <InlineMath math="6.4" /> by <InlineMath math="0.8" /> without thinking about the rounding, so the counted weight is only <InlineMath math="6.0\text{ kg}" />.
 
-So Pak Rudi has to bring at least <InlineMath math="8.125\text{ kg}" /> of wet cardboard.
+# Answer
+
+The smallest weight of wet cardboard Pak Rudi needs to bring is **<InlineMath math="8.125\text{ kg}" />**.

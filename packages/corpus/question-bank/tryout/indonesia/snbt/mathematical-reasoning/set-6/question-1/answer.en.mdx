@@ -1,14 +1,36 @@
-You're looking for the two moments when the tank holds exactly <InlineMath math="4{,}200\text{ liters}" />, and you want the second one. Follow the water level from 05:00 piece by piece, starting a new piece each time a device switches on or off. Keep in mind that **the level can never go above the capacity** of <InlineMath math="6{,}000\text{ liters}" />.
+# Given
 
-# The level while it rises
+- A <InlineMath math="6{,}000\text{-liter}" /> water tank starts with <InlineMath math="1{,}000\text{ liters}" /> at 05:00 and has an overflow pipe so **the volume never exceeds capacity**.
+- Pump P adds <InlineMath math="60\text{ liters/min}" /> (05:00 to 07:00) and pump Q adds <InlineMath math="80\text{ liters/min}" /> (05:40 to 06:40).
+- Tap K drains <InlineMath math="50\text{ liters/min}" /> from 05:20 to 10:00.
+
+# Asked
+
+The second time during the day when the tank holds exactly <InlineMath math="4{,}200\text{ liters}" />.
+
+# Solution
+
+> Track the water volume across each interval between device switches, enforcing the six-thousand-liter cap whenever inflow exceeds outflow.
+
+To locate both times the tank holds <InlineMath math="4{,}200\text{ liters}" />, we trace the volume forward from 05:00 interval by interval while keeping in mind that **the overflow pipe caps the level at <InlineMath math="6{,}000\text{ liters}" />**.
+
+## The level while it rises
 
 The level changes by the inflow minus the outflow. That difference is the net flow. **The net flow changes every time a device starts or stops**, so work out the level one time piece at a time.
 
 | Time piece | Devices running | Net flow | Level at the end |
 | :---: | :---: | :---: | :---: |
-| 05:00 to 05:20 | P | <InlineMath math="60\text{ liters/min}" /> | <InlineMath math="1{,}000+60\cdot 20=2{,}200" /> |
-| 05:20 to 05:40 | P and K | <InlineMath math="60-50=10\text{ liters/min}" /> | <InlineMath math="2{,}200+10\cdot 20=2{,}400" /> |
-| from 05:40 | P, Q, and K | <InlineMath math="60+80-50=90\text{ liters/min}" /> | keeps rising |
+| 05:00 to 05:20 | P | <InlineMath math="60\text{ liters/min}" /> | <InlineMath math="2{,}200\text{ liters}" /> |
+| 05:20 to 05:40 | P and K | <InlineMath math="10\text{ liters/min}" /> | <InlineMath math="2{,}400\text{ liters}" /> |
+| from 05:40 | P, Q, and K | <InlineMath math="90\text{ liters/min}" /> | keeps rising |
+
+The net flow rates and ending volumes across those three opening pieces are:
+
+<BlockMath math="\begin{aligned}
+\text{05:00--05:20} &: 1{,}000 + 60 \cdot 20 = 2{,}200\text{ liters} \\
+\text{05:20--05:40} &: \text{net flow } 60 - 50 = 10\text{ liters/min}, \quad 2{,}200 + 10 \cdot 20 = 2{,}400\text{ liters} \\
+\text{from 05:40} &: \text{net flow } 60 + 80 - 50 = 90\text{ liters/min}
+\end{aligned}" />
 
 From 05:40 on, the level rises by <InlineMath math="90\text{ liters}" /> every minute. Let <InlineMath math="t" /> be the number of minutes after 05:40 until the level reaches <InlineMath math="4{,}200\text{ liters}" />.
 
@@ -16,7 +38,7 @@ From 05:40 on, the level rises by <InlineMath math="90\text{ liters}" /> every m
 
 So the first moment is 06:00. That isn't the answer yet, because the question asks for the second moment.
 
-# The tank fills and stays full
+## The tank fills and stays full
 
 With the same net flow, find when the tank reaches <InlineMath math="6{,}000\text{ liters}" />.
 
@@ -24,7 +46,7 @@ With the same net flow, find when the tank reaches <InlineMath math="6{,}000\tex
 
 The tank is full at 06:20. From then on, the extra water leaves through the overflow pipe, so **the level is held at the capacity**. Pump Q stops at 06:40, but pump P still pushes in <InlineMath math="60\text{ liters/min}" />, which is more than the <InlineMath math="50\text{ liters/min}" /> leaving through tap K. So the tank stays full until pump P stops at 07:00.
 
-# The level while it falls
+## The level while it falls
 
 After 07:00 only tap K is running, so the level **drops by <InlineMath math="50\text{ liters}" /> every minute, starting from <InlineMath math="6{,}000\text{ liters}" />**. Let <InlineMath math="u" /> be the number of minutes after 07:00.
 
@@ -45,11 +67,13 @@ The chart below follows the water level every <InlineMath math="20" /> minutes. 
   valueLabel="Water level (liters)"
 />
 
-# Checking the result
+The curve confirms that **the flat plateau at <InlineMath math="6{,}000\text{ liters}" /> from 06:20 to 07:00 delays the drop until 07:00**, placing the second crossing of <InlineMath math="4{,}200\text{ liters}" /> right at 07:36.
+
+## Checking the result
 
 By 07:36, tap K has let out <InlineMath math="50\cdot 36=1{,}800\text{ liters}" /> since the level started falling, and <InlineMath math="6{,}000-1{,}800=4{,}200" />. The answer also makes sense because **the tank only runs dry at 09:00**, which is <InlineMath math="6{,}000\div 50=120\text{ minutes}" /> after 07:00. So 07:36 really sits inside the falling stretch.
 
-# Why the other options fail
+## Why the other options fail
 
 Each wrong option comes from **one skipped step**.
 
@@ -58,4 +82,6 @@ Each wrong option comes from **one skipped step**.
 - 07:16 comes from letting the level fall once pump Q stops at 06:40, even though pump P keeps running until 07:00.
 - 08:16 comes from keeping the overflow water in the tank, so the level at 07:00 is taken as <InlineMath math="8{,}000\text{ liters}" />, which is more than the tank holds.
 
-So the tank holds exactly <InlineMath math="4{,}200\text{ liters}" /> for the second time at 07:36.
+# Answer
+
+The second time the tank holds exactly <InlineMath math="4{,}200\text{ liters}" /> is **07:36**.

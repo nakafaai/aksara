@@ -1,10 +1,26 @@
-You're looking for the latest bus A that still gets Rina to Halte Kampus on time. The safest way is to **work backward from the 22:40 deadline**: first find the last bus B that's still on time, then the last bus A that can still catch that bus B.
+# Given
 
-# The last bus B that's still on time
+- Bus A leaves Terminal Kota from 21:00 every <InlineMath math="18\text{ minutes}" /> until 23:42 and takes <InlineMath math="25\text{ minutes}" /> to reach Halte Pasar.
+- Bus B leaves Halte Pasar from 21:22 every <InlineMath math="30\text{ minutes}" /> until 23:52 and takes <InlineMath math="15\text{ minutes}" /> to reach Halte Kampus.
+- Transferring requires **at least a <InlineMath math="4\text{-minute}" /> walk**, and Rina must arrive at Halte Kampus no later than 22:40.
 
-Bus B takes <InlineMath math="15\text{ minutes}" /> from Halte Pasar to Halte Kampus. So bus B has to leave no later than <InlineMath math="15\text{ minutes}" /> before 22:40, which is 22:25. Bus B leaves at 21:22, 21:52, 22:22, 22:52, and so on. **The last bus B that works is the 22:22 bus**, because the 22:52 bus only arrives at 23:07.
+# Asked
 
-# The last bus A that can still make it
+The latest bus A departure from Terminal Kota that still gets Rina to Halte Kampus by 22:40.
+
+# Solution
+
+> Work backward from the 22:40 arrival limit to the latest qualifying bus B, subtract the four-minute transfer walk, and pick the latest bus A arriving in time.
+
+The cleanest route to the latest departure is **stepping backward from 22:40**. We pin down the last bus B that still beats the deadline, then locate the last bus A that safely connects to it.
+
+## The last bus B that is still on time
+
+Bus B takes <InlineMath math="15\text{ minutes}" /> from Halte Pasar to Halte Kampus. So bus B has to leave no later than <InlineMath math="15\text{ minutes}" /> before 22:40, which is 22:25.
+
+Bus B leaves at 21:22, 21:52, 22:22, 22:52, and so on. **The last bus B that works is the 22:22 bus**, because the 22:52 bus only arrives at 23:07.
+
+## The last bus A that can still make it
 
 Rina needs at least <InlineMath math="4\text{ minutes}" /> to walk to the bus B stop. So **bus A has to reach Halte Pasar by 22:18 at the latest**, which is <InlineMath math="4\text{ minutes}" /> before 22:22. Bus A arrives <InlineMath math="25\text{ minutes}" /> after it leaves.
 
@@ -16,9 +32,11 @@ Rina needs at least <InlineMath math="4\text{ minutes}" /> to walk to the bus B 
 
 The last bus A that still makes it is the one leaving at 21:36.
 
-# Checking it forward
+## Checking it forward
 
-Run Rina's trip from the start. Bus A leaves at 21:36 and reaches Halte Pasar at 22:01. Rina walks over and is ready by 22:05, boards the 22:22 bus B, and reaches Halte Kampus at 22:37. That's **not later than 22:40**. Her wait is <InlineMath math="21\text{ minutes}" />, more than <InlineMath math="15\text{ minutes}" />, so she doesn't get a free transfer. The question only asks about time, so the fare doesn't change the answer.
+Run Rina's trip from the start. Bus A leaves at 21:36 and reaches Halte Pasar at 22:01. Rina walks over and is ready by 22:05, boards the 22:22 bus B, and reaches Halte Kampus at 22:37, **not later than 22:40**.
+
+Her wait is <InlineMath math="21\text{ minutes}" />, more than <InlineMath math="15\text{ minutes}" />, so she doesn't get a free transfer. The question only asks about time, so the fare doesn't change the answer.
 
 The diagram below lays out Rina's trip from start to finish. **Each step adds time by its own rule**, and the end still lands before the 22:40 deadline.
 
@@ -32,7 +50,9 @@ The diagram below lays out Rina's trip from start to finish. **Each step adds ti
     D -->|"15 minutes"| E["Reaches Halte Kampus 22:37"]`}
 />
 
-# Why the other options fail
+The timeline confirms that **Rina arrives with <InlineMath math="3\text{ minutes}" /> to spare before 22:40**, whereas the next bus A at 21:54 leaves only <InlineMath math="3\text{ minutes}" /> for the <InlineMath math="4\text{-minute}" /> walk.
+
+## Why the other options fail
 
 Each wrong option **uses a wrong rule or skips one travel time**.
 
@@ -41,4 +61,6 @@ Each wrong option **uses a wrong rule or skips one travel time**.
 - 22:12 comes from forgetting the ride on bus B, so Rina only seems to need Halte Pasar by 22:40. The 22:12 bus A gets there at 22:37.
 - 22:30 comes from reading 22:40 as the latest time to board bus A, which drops both travel times.
 
-So the latest bus A that Rina can take leaves at 21:36.
+# Answer
+
+The latest bus A Rina can board leaves Terminal Kota at **21:36**.

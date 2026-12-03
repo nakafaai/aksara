@@ -1,14 +1,36 @@
-Kamu mencari dua saat ketika isi tandon tepat <InlineMath math="4{.}200\text{ liter}" />, lalu memilih saat yang kedua. Caranya, ikuti isi tandon dari pukul 05.00 potong demi potong, setiap kali ada alat yang mulai atau berhenti. Ingat juga bahwa **isi tandon tidak pernah melebihi kapasitasnya**, yaitu <InlineMath math="6{.}000\text{ liter}" />.
+# Diketahui
 
-# Isi tandon saat masih naik
+- Tandon air berkapasitas <InlineMath math="6{.}000\text{ liter}" /> berisi <InlineMath math="1{.}000\text{ liter}" /> pada pukul 05.00, dilengkapi pipa luapan sehingga **isi tidak pernah melebihi kapasitas**.
+- Pompa P mengisi <InlineMath math="60\text{ liter/menit}" /> (pukul 05.00 sampai 07.00) dan pompa Q mengisi <InlineMath math="80\text{ liter/menit}" /> (pukul 05.40 sampai 06.40).
+- Keran K mengalirkan air keluar sebesar <InlineMath math="50\text{ liter/menit}" /> mulai pukul 05.20 sampai 10.00.
+
+# Ditanyakan
+
+Waktu kedua kalinya isi tandon tepat mencapai <InlineMath math="4{.}200\text{ liter}" /> pada hari itu.
+
+# Penyelesaian
+
+> Lacak isi tandon per selang waktu setiap kali pompa atau keran berubah status, sambil menjaga batas maksimum kapasitas enam ribu liter.
+
+Untuk menemukan kedua momen saat isi tandon tepat <InlineMath math="4{.}200\text{ liter}" />, kita ikuti perkembangan volume air dari pukul 05.00 secara bertahap. Ingat bahwa **pipa luapan menahan isi maksimum di <InlineMath math="6{.}000\text{ liter}" />** sampai debit keluar mengambil alih.
+
+## Isi tandon saat masih naik
 
 Isi tandon berubah sebesar debit masuk dikurangi debit keluar. Selisih ini disebut debit bersih. **Debit bersih berubah setiap kali ada alat yang mulai atau berhenti**, jadi hitung isi tandon per potongan waktu.
 
 | Potongan waktu | Alat yang bekerja | Debit bersih | Isi di akhir potongan |
 | :---: | :---: | :---: | :---: |
-| 05.00 sampai 05.20 | P | <InlineMath math="60\text{ liter/menit}" /> | <InlineMath math="1{.}000+60\cdot 20=2{.}200" /> |
-| 05.20 sampai 05.40 | P dan K | <InlineMath math="60-50=10\text{ liter/menit}" /> | <InlineMath math="2{.}200+10\cdot 20=2{.}400" /> |
-| mulai 05.40 | P, Q, dan K | <InlineMath math="60+80-50=90\text{ liter/menit}" /> | terus naik |
+| 05.00 sampai 05.20 | P | <InlineMath math="60\text{ liter/menit}" /> | <InlineMath math="2{.}200\text{ liter}" /> |
+| 05.20 sampai 05.40 | P dan K | <InlineMath math="10\text{ liter/menit}" /> | <InlineMath math="2{.}400\text{ liter}" /> |
+| mulai 05.40 | P, Q, dan K | <InlineMath math="90\text{ liter/menit}" /> | terus naik |
+
+Rincian perhitungan debit bersih dan volume air untuk ketiga potongan awal itu adalah:
+
+<BlockMath math="\begin{aligned}
+\text{05.00--05.20} &: 1{.}000 + 60 \cdot 20 = 2{.}200\text{ liter} \\
+\text{05.20--05.40} &: \text{debit } 60 - 50 = 10\text{ liter/menit}, \quad 2{.}200 + 10 \cdot 20 = 2{.}400\text{ liter} \\
+\text{mulai 05.40} &: \text{debit } 60 + 80 - 50 = 90\text{ liter/menit}
+\end{aligned}" />
 
 Mulai pukul 05.40, isi tandon naik <InlineMath math="90\text{ liter}" /> setiap menit. Misalkan <InlineMath math="t" /> adalah banyak menit setelah pukul 05.40 sampai isinya <InlineMath math="4{.}200\text{ liter}" />.
 
@@ -16,7 +38,7 @@ Mulai pukul 05.40, isi tandon naik <InlineMath math="90\text{ liter}" /> setiap 
 
 Jadi saat pertama adalah pukul 06.00. Itu belum jawabannya, karena soal meminta saat yang kedua.
 
-# Tandon penuh lalu tertahan penuh
+## Tandon penuh lalu tertahan penuh
 
 Dengan debit bersih yang sama, cari kapan tandon mencapai <InlineMath math="6{.}000\text{ liter}" />.
 
@@ -24,7 +46,7 @@ Dengan debit bersih yang sama, cari kapan tandon mencapai <InlineMath math="6{.}
 
 Tandon penuh pada pukul 06.20. Sejak itu air yang berlebih keluar lewat pipa luapan, sehingga **isi tandon tertahan di kapasitasnya**. Pukul 06.40 pompa Q mati, tetapi pompa P masih memasukkan <InlineMath math="60\text{ liter/menit}" />, lebih banyak daripada <InlineMath math="50\text{ liter/menit}" /> yang keluar lewat keran K. Jadi tandon tetap penuh sampai pompa P mati pukul 07.00.
 
-# Isi tandon saat turun
+## Isi tandon saat turun
 
 Setelah pukul 07.00 hanya keran K yang bekerja, sehingga isi tandon **turun <InlineMath math="50\text{ liter}" /> setiap menit mulai dari <InlineMath math="6{.}000\text{ liter}" />**. Misalkan <InlineMath math="u" /> adalah banyak menit setelah pukul 07.00.
 
@@ -45,11 +67,13 @@ Grafik berikut mengikuti isi tandon setiap <InlineMath math="20" /> menit. **Gar
   valueLabel="Isi tandon (liter)"
 />
 
-# Pemeriksaan hasil
+Kurva ini menegaskan bahwa **bagian datar di <InlineMath math="6{.}000\text{ liter}" /> dari pukul 06.20 sampai 07.00 menggeser awal penurunan ke pukul 07.00**, sehingga perpotongan kedua dengan garis <InlineMath math="4{.}200\text{ liter}" /> jatuh tepat di pukul 07.36.
+
+## Pemeriksaan hasil
 
 Pada pukul 07.36 keran K sudah mengalirkan <InlineMath math="50\cdot 36=1{.}800\text{ liter}" /> sejak tandon mulai turun, dan <InlineMath math="6{.}000-1{.}800=4{.}200" />. Hasil ini juga masuk akal, karena **tandon baru kosong pukul 09.00**, yaitu <InlineMath math="6{.}000:50=120\text{ menit}" /> setelah pukul 07.00. Jadi pukul 07.36 memang berada di tengah masa turun.
 
-# Jebakan pada pilihan lain
+## Jebakan pada pilihan lain
 
 Setiap pilihan yang salah berasal dari satu **langkah yang terlewat**.
 
@@ -58,4 +82,6 @@ Setiap pilihan yang salah berasal dari satu **langkah yang terlewat**.
 - Pukul 07.16 muncul jika tandon dianggap mulai turun saat pompa Q mati pukul 06.40, padahal pompa P masih menyala sampai pukul 07.00.
 - Pukul 08.16 muncul jika air berlebih dianggap tetap tersimpan, sehingga isi pukul 07.00 dihitung <InlineMath math="8{.}000\text{ liter}" />, melebihi kapasitas.
 
-Jadi, isi tandon tepat <InlineMath math="4{.}200\text{ liter}" /> untuk kedua kalinya pada pukul 07.36.
+# Jawaban
+
+Saat kedua ketika isi tandon tepat <InlineMath math="4{.}200\text{ liter}" /> terjadi pada **pukul 07.36**.

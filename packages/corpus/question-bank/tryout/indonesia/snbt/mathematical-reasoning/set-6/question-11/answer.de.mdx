@@ -1,6 +1,20 @@
-Du musst jede Abfahrt von Bus A prüfen, nicht nur ein Beispiel, und dann die zählen, deren Wartezeit einen kostenlosen Umstieg erlaubt. Drei Regeln entscheiden: **Der Fußweg dauert mindestens <InlineMath math="4\text{ Minuten}" />**, **der Umstieg ist kostenlos bei höchstens <InlineMath math="15\text{ Minuten}" /> Wartezeit**, und der letzte Bus B fährt um 23:52 Uhr.
+# Gegeben
 
-# Wie viele Busse A fahren
+- Bus A fährt von 21:00 bis 23:42 Uhr alle <InlineMath math="18\text{ Minuten}" /> (<InlineMath math="25\text{ Minuten}" /> bis zur Halte Pasar).
+- Bus B fährt von 21:22 bis 23:52 Uhr alle <InlineMath math="30\text{ Minuten}" /> von der Halte Pasar zur Halte Kampus.
+- Für den Umstieg braucht man **mindestens <InlineMath math="4\text{ Minuten}" /> Fußweg**, und **der Gratisumstieg gilt bis höchstens <InlineMath math="15\text{ Minuten}" /> Wartezeit**.
+
+# Gesucht
+
+Wie viele Abfahrten von Bus A in dieser Nacht ihren Fahrgästen beim Umstieg auf den frühesten passenden Bus B einen kostenlosen Umstieg ermöglichen.
+
+# Lösung
+
+> Prüfe alle zehn Abfahrten von Bus A, ordne jeder den ersten Bus B nach dem vierminütigen Fußweg zu und zähle alle Wartezeiten bis fünfzehn Minuten.
+
+Jede einzelne Abfahrt muss geprüft werden statt nur ein Muster hochzurechnen. Entscheidend sind **der Fußweg von mindestens <InlineMath math="4\text{ Minuten}" />, die Grenze von <InlineMath math="15\text{ Minuten}" /> für den Gratisumstieg und der letzte Bus B um 23:52 Uhr**.
+
+## Wie viele Busse A fahren
 
 Bus A fährt von 21:00 bis 23:42 Uhr alle <InlineMath math="18\text{ Minuten}" />. Von 21:00 bis 23:42 Uhr sind es <InlineMath math="162\text{ Minuten}" />.
 
@@ -8,7 +22,7 @@ Bus A fährt von 21:00 bis 23:42 Uhr alle <InlineMath math="18\text{ Minuten}" /
 
 Es gibt also **zehn Abfahrten, und jede muss geprüft werden**.
 
-# Die Wartezeit jeder Abfahrt
+## Die Wartezeit jeder Abfahrt
 
 Bus A ist <InlineMath math="25\text{ Minuten}" /> nach der Abfahrt an der Halte Pasar. Die Fahrgäste nehmen den ersten Bus B, der mindestens <InlineMath math="4\text{ Minuten}" /> nach der Ankunft von Bus A abfährt. Die Wartezeit reicht **von der Ankunft von Bus A bis zur Abfahrt von Bus B**.
 
@@ -25,7 +39,7 @@ Bus A ist <InlineMath math="25\text{ Minuten}" /> nach der Abfahrt an der Halte 
 | 23:24 | 23:49 | keiner | keine | nein |
 | 23:42 | 00:07 | keiner | keine | nein |
 
-# Drei Grenzfälle
+## Drei Grenzfälle
 
 Drei Zeilen liest man leicht falsch.
 
@@ -50,11 +64,15 @@ Das Diagramm färbt jede Abfahrt nach ihrem Gratisumstieg. **Nur drei Balken ble
   valueLabel="Wartezeit (Minuten)"
 />
 
-# Kontrolle mit dem wiederkehrenden Muster
+Die Farbaufteilung bestätigt, dass genau **drei Abfahrten (21:18, 22:12 und 22:48 Uhr)** auf oder unter der <InlineMath math="15\text{-Minuten-Linie}" /> bleiben, während um 23:42 Uhr kein Bus B mehr fährt.
 
-Bus A wiederholt sich alle <InlineMath math="18\text{ Minuten}" /> und Bus B alle <InlineMath math="30\text{ Minuten}" />, also wiederholen sich die Wartezeiten alle <InlineMath math="90\text{ Minuten}" />, dem kleinsten gemeinsamen Vielfachen. In den ersten <InlineMath math="90\text{ Minuten}" /> gibt es **zwei kostenlose Umstiege**, um 21:18 und 22:12 Uhr. Die nächsten <InlineMath math="90\text{ Minuten}" /> würden 22:48 und 23:42 Uhr liefern. Der Bus A um 23:42 Uhr bekommt aber keinen Bus B mehr, weil Bus B nicht mehr fährt, also bleibt nur 22:48 Uhr. Zusammen sind es weiterhin <InlineMath math="2+1=3" />.
+## Kontrolle mit dem wiederkehrenden Muster
 
-# Fallen, die du vermeiden solltest
+Bus A wiederholt sich alle <InlineMath math="18\text{ Minuten}" /> und Bus B alle <InlineMath math="30\text{ Minuten}" />, also wiederholen sich die Wartezeiten alle <InlineMath math="90\text{ Minuten}" />, dem kleinsten gemeinsamen Vielfachen. In den ersten <InlineMath math="90\text{ Minuten}" /> gibt es **zwei kostenlose Umstiege**, um 21:18 und 22:12 Uhr.
+
+Die nächsten <InlineMath math="90\text{ Minuten}" /> würden 22:48 und 23:42 Uhr liefern. Da Bus B bis zur Ankunft des Busses um 23:42 Uhr nicht mehr fährt, bleibt nur 22:48 Uhr übrig, insgesamt also <InlineMath math="2+1=3" />.
+
+## Typische Fallen
 
 Jede andere Antwort entsteht, wenn du **eine Regel verletzt**.
 
@@ -62,4 +80,6 @@ Jede andere Antwort entsteht, wenn du **eine Regel verletzt**.
 - Die Antwort <InlineMath math="4" /> setzt das Muster von <InlineMath math="90\text{ Minuten}" /> fort, ohne den letzten Bus B zu prüfen.
 - Die Antwort <InlineMath math="5" /> übersieht den Fußweg, sodass die Busse A um 21:54 und 23:24 Uhr scheinbar nach <InlineMath math="3\text{ Minuten}" /> Wartezeit einen Bus B erreichen.
 
-Bei <InlineMath math="3" /> Abfahrten von Bus A steigen die Fahrgäste also kostenlos um.
+# Antwort
+
+Insgesamt ermöglichen **<InlineMath math="3" /> Abfahrten** von Bus A in dieser Nacht einen kostenlosen Umstieg.
