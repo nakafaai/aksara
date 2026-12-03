@@ -35,6 +35,18 @@ const introductoryPhaseBiologyUnit1 = unitNode({
         },
       ],
     }),
+    materialNode({
+      key: "introductory-phase-biology-cells-cell-chemistry",
+      level: "lesson",
+      materialKeys: ["lesson.biology.cell-chemistry"],
+      order: 30,
+      outcomes: [
+        {
+          code: "Biologie E.1 Struktur und Funktion von Zellen (Lipide, Kohlenhydrate, Biomembran)",
+          ...biologyCoreCurriculum,
+        },
+      ],
+    }),
   ],
   key: "introductory-phase-biology-cells",
   materialCard: {
@@ -76,7 +88,64 @@ const introductoryPhaseBiologyUnit1 = unitNode({
   },
 });
 
+/** Einführungsphase Biologie: Entwicklungsbiologie B: Pflanzenentwicklung. */
+const introductoryPhaseBiologyUnit2 = unitNode({
+  children: [
+    materialNode({
+      key: "introductory-phase-biology-plant-development-tissue",
+      level: "lesson",
+      materialKeys: ["lesson.biology.plant-tissue"],
+      order: 10,
+      outcomes: [
+        {
+          code: "Biologie E.5 Entwicklungsbiologie B: Pflanzenentwicklung (Meristeme)",
+          ...biologyCoreCurriculum,
+        },
+      ],
+    }),
+  ],
+  key: "introductory-phase-biology-plant-development",
+  materialCard: {
+    de: {
+      description: "Verfolge Meristeme und das Wachstum von Pflanzen.",
+      title: "Entwicklungsbiologie B: Pflanzenentwicklung",
+    },
+    en: {
+      description: "Follow meristems and how plant tissues grow.",
+      title: "Developmental biology B: plant development",
+    },
+    id: {
+      description: "Ikuti meristem dan pertumbuhan jaringan tumbuhan.",
+      title: "Biologi perkembangan B: perkembangan tumbuhan",
+    },
+    ms: {
+      description: "Ikuti meristem dan pertumbuhan tisu tumbuhan.",
+      title: "Biologi perkembangan B: perkembangan tumbuhan",
+    },
+  },
+  order: 20,
+  translations: {
+    de: {
+      routeSlug: "pflanzenentwicklung",
+      title: "Entwicklungsbiologie B: Pflanzenentwicklung",
+    },
+    en: {
+      routeSlug: "plant-development",
+      title: "Developmental biology B: plant development",
+    },
+    id: {
+      routeSlug: "perkembangan-tumbuhan",
+      title: "Biologi perkembangan B: perkembangan tumbuhan",
+    },
+    ms: {
+      routeSlug: "perkembangan-tumbuhan",
+      title: "Biologi perkembangan B: perkembangan tumbuhan",
+    },
+  },
+});
+
 /** Einführungsphase Biologie: the Themenfelder of the Hessen Kerncurriculum Biologie that a lesson teaches, in its order */
 export const introductoryPhaseBiologyUnitNodes = [
   introductoryPhaseBiologyUnit1,
+  introductoryPhaseBiologyUnit2,
 ];

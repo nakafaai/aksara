@@ -60,10 +60,26 @@ export const igcseAlgebraGraphsUnit = unitNode({
       outcomes: [{ code: "E2.7 Sequences", ...mathematicsSyllabus }],
     }),
     materialNode({
+      key: "mathematics-0580-algebra-graphs-variation",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.variation"],
+      order: 65,
+      outcomes: [{ code: "E2.8 Proportion", ...mathematicsSyllabus }],
+    }),
+    materialNode({
       key: "mathematics-0580-algebra-graphs-motion-graphs",
       level: "lesson",
       materialKeys: ["lesson.mathematics.linear-kinematics"],
       order: 70,
+      outcomes: [
+        { code: "E2.9 Graphs in practical situations", ...mathematicsSyllabus },
+      ],
+    }),
+    materialNode({
+      key: "mathematics-0580-algebra-graphs-practical-motion",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.motion-graph"],
+      order: 75,
       outcomes: [
         { code: "E2.9 Graphs in practical situations", ...mathematicsSyllabus },
       ],

@@ -68,6 +68,13 @@ export const usPhysicalSciencesUnit = unitNode({
       outcomes: [{ code: "PS1.B Chemical Reactions", ...matterStandards }],
     }),
     materialNode({
+      key: "us-high-school-science-physical-sciences-equilibrium",
+      level: "lesson",
+      materialKeys: ["lesson.chemistry.chemical-equilibrium"],
+      order: 65,
+      outcomes: [{ code: "PS1.B Chemical Reactions", ...matterStandards }],
+    }),
+    materialNode({
       key: "us-high-school-science-physical-sciences-energetics",
       level: "lesson",
       materialKeys: ["lesson.chemistry.thermochemistry"],
@@ -134,6 +141,19 @@ export const usPhysicalSciencesUnit = unitNode({
       level: "lesson",
       materialKeys: ["lesson.physics.heat"],
       order: 140,
+      outcomes: [
+        { code: "PS3.A Definitions of Energy", ...energyStandards },
+        {
+          code: "PS3.B Conservation of Energy and Energy Transfer",
+          ...energyStandards,
+        },
+      ],
+    }),
+    materialNode({
+      key: "us-high-school-science-physical-sciences-thermodynamics",
+      level: "lesson",
+      materialKeys: ["lesson.physics.thermodynamics"],
+      order: 145,
       outcomes: [
         { code: "PS3.A Definitions of Energy", ...energyStandards },
         {

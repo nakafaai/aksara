@@ -19,6 +19,19 @@ export const igcseClassificationUnit = unitNode({
         { code: "19.2 Food chains and food webs", ...biologySyllabus },
       ],
     }),
+    materialNode({
+      key: "biology-0610-classification-system",
+      level: "lesson",
+      materialKeys: ["lesson.biology.classification-system"],
+      order: 20,
+      outcomes: [
+        {
+          code: "1.2 Concept and uses of classification systems",
+          ...biologySyllabus,
+        },
+        { code: "1.3 Features of organisms", ...biologySyllabus },
+      ],
+    }),
   ],
   key: "biology-0610-classification",
   materialCard: {
@@ -164,58 +177,41 @@ export const igcseCellTransportUnit = unitNode({
   },
 });
 
-/** Cambridge IGCSE Biology 0610, topic 20 Human influences on ecosystems. */
-export const igcseHumanInfluenceUnit = unitNode({
+/** Cambridge IGCSE Biology 0610, topic 4 Biological molecules. */
+export const igcseMoleculesUnit = unitNode({
   children: [
     materialNode({
-      key: "biology-0610-human-influences-climate",
+      key: "biology-0610-biological-molecules-cell-chemistry",
       level: "lesson",
-      materialKeys: ["lesson.biology.climate-change"],
+      materialKeys: ["lesson.biology.cell-chemistry"],
       order: 10,
-      outcomes: [
-        { code: "20.2 Habitat destruction", ...biologySyllabus },
-        { code: "20.3 Pollution", ...biologySyllabus },
-        { code: "20.4 Conservation", ...biologySyllabus },
-        { code: "19.3 Nutrient cycles", ...biologySyllabus },
-      ],
+      outcomes: [{ code: "4.1 Biological molecules", ...biologySyllabus }],
     }),
   ],
-  key: "biology-0610-human-influences",
+  key: "biology-0610-biological-molecules",
   materialCard: {
     de: {
-      description: "Bewerte Treibhausgase, Landnutzung und Naturschutz.",
-      title: "Einfluss des Menschen auf Ökosysteme",
+      description: "Vergleiche Wasser, Kohlenhydrate, Proteine und Lipide.",
+      title: "Biologische Moleküle",
     },
     en: {
-      description: "Weigh greenhouse gases, land use, and conservation.",
-      title: "Human influences on ecosystems",
+      description: "Compare water, carbohydrates, proteins, and lipids.",
+      title: "Biological molecules",
     },
     id: {
-      description: "Timbang gas rumah kaca, lahan, dan konservasi.",
-      title: "Pengaruh manusia terhadap ekosistem",
+      description: "Bandingkan air, karbohidrat, protein, dan lipid.",
+      title: "Molekul biologis",
     },
     ms: {
-      description: "Nilai gas rumah hijau, guna tanah dan pemuliharaan.",
-      title: "Pengaruh manusia terhadap ekosistem",
+      description: "Bandingkan air, karbohidrat, protein dan lipid.",
+      title: "Molekul biologi",
     },
   },
-  order: 200,
+  order: 40,
   translations: {
-    de: {
-      routeSlug: "einfluss-des-menschen-auf-oekosysteme",
-      title: "Einfluss des Menschen auf Ökosysteme",
-    },
-    en: {
-      routeSlug: "human-influences-on-ecosystems",
-      title: "Human influences on ecosystems",
-    },
-    id: {
-      routeSlug: "pengaruh-manusia-terhadap-ekosistem",
-      title: "Pengaruh manusia terhadap ekosistem",
-    },
-    ms: {
-      routeSlug: "pengaruh-manusia-terhadap-ekosistem",
-      title: "Pengaruh manusia terhadap ekosistem",
-    },
+    de: { routeSlug: "biologische-molekuele", title: "Biologische Moleküle" },
+    en: { routeSlug: "biological-molecules", title: "Biological molecules" },
+    id: { routeSlug: "molekul-biologis", title: "Molekul biologis" },
+    ms: { routeSlug: "molekul-biologi", title: "Molekul biologi" },
   },
 });

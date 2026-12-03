@@ -17,6 +17,13 @@ export const igcseNumberUnit = unitNode({
         { code: "E1.18 Surds", ...mathematicsSyllabus },
       ],
     }),
+    materialNode({
+      key: "mathematics-0580-number-sets",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.set-operation"],
+      order: 20,
+      outcomes: [{ code: "E1.2 Sets", ...mathematicsSyllabus }],
+    }),
   ],
   key: "mathematics-0580-number",
   materialCard: {
