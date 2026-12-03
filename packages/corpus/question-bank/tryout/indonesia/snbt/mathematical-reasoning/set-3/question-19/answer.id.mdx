@@ -1,6 +1,20 @@
+# Diketahui
+
+- Aturan dasar gudang memakai **stok awal <InlineMath math="120" /> karung**, **titik pesan ulang <InlineMath math="60" /> karung**, **ukuran pesanan <InlineMath math="150" /> karung**, dan **kedatangan pada pagi hari ke-<InlineMath math="(d+3)" />**.
+- Setiap pernyataan mengubah **paling banyak satu ketentuan** sambil mempertahankan aturan dan tabel permintaan lainnya.
+- Ada **empat pernyataan** tentang jadwal pesanan kedua, ukuran pesanan <InlineMath math="100" /> karung, waktu tunggu <InlineMath math="2" /> hari, dan permintaan hari ke-<InlineMath math="9" /> menjadi <InlineMath math="35" /> karung.
+
+# Ditanyakan
+
+Pernyataan mana saja yang benar dan mana yang salah?
+
+# Penyelesaian
+
+> Karena tiap pernyataan hanya mengubah satu parameter dari skenario dasar, cukup lacak kembali pergerakan stok sejak hari pertama perubahan itu mulai memengaruhi gudang.
+
 Setiap pernyataan perlu diuji dengan mengikuti stok hari demi hari. Pegangannya adalah jalannya stok menurut informasi, terutama **kapan stok pertama kali turun sampai <InlineMath math="60" /> karung atau kurang** setelah setiap kedatangan.
 
-# Jalannya stok menurut informasi
+## Jalannya stok menurut informasi
 
 | Hari ke- | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="3" /> | <InlineMath math="4" /> | <InlineMath math="5" /> | <InlineMath math="6" /> | <InlineMath math="7" /> | <InlineMath math="8" /> | <InlineMath math="9" /> | <InlineMath math="10" /> | <InlineMath math="11" /> | <InlineMath math="12" /> |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -8,11 +22,11 @@ Setiap pernyataan perlu diuji dengan mengikuti stok hari demi hari. Pegangannya 
 
 Pesanan pertama dibuat pada akhir hari ke-<InlineMath math="3" /> dan tiba pada hari ke-<InlineMath math="6" />. Penjualan hilang <InlineMath math="10" /> karung pada hari ke-<InlineMath math="5" /> dan <InlineMath math="40" /> karung pada hari ke-<InlineMath math="10" />, jadi **totalnya <InlineMath math="50" /> karung**.
 
-# Pernyataan pertama tentang pesanan kedua
+## Pernyataan pertama tentang pesanan kedua
 
 Setelah kedatangan hari ke-<InlineMath math="6" />, stok akhir hari adalah <InlineMath math="110" />, <InlineMath math="80" />, lalu <InlineMath math="55" />. **Stok baru turun ke bawah <InlineMath math="60" /> pada akhir hari ke-<InlineMath math="8" />**, jadi pesanan kedua dibuat saat itu dan tiba pada hari ke-<InlineMath math="8+3=11" />. Pernyataan pertama benar.
 
-# Pernyataan kedua tentang ukuran pesanan
+## Pernyataan kedua tentang ukuran pesanan
 
 Dengan pesanan <InlineMath math="100" /> karung, stok setelah kedatangan hari ke-<InlineMath math="6" /> hanya <InlineMath math="60" /> karung, sehingga **pesanan berikutnya langsung dibuat pada akhir hari ke-<InlineMath math="6" />** dan tiba pada hari ke-<InlineMath math="9" />. Stok hari ke-<InlineMath math="9" /> dan ke-<InlineMath math="10" /> cukup, dan penjualan hilang hanya <InlineMath math="10" /> karung pada hari ke-<InlineMath math="5" /> serta <InlineMath math="20" /> karung pada hari ke-<InlineMath math="11" />.
 
@@ -20,11 +34,11 @@ Dengan pesanan <InlineMath math="100" /> karung, stok setelah kedatangan hari ke
 
 Total penjualan hilang justru lebih kecil, jadi pernyataan kedua salah.
 
-# Pernyataan ketiga tentang waktu tunggu
+## Pernyataan ketiga tentang waktu tunggu
 
 Dengan waktu tunggu dua hari, pesanan akhir hari ke-<InlineMath math="3" /> tiba pada hari ke-<InlineMath math="5" />, saat stok masih <InlineMath math="25" /> karung. Pesanan kedua dibuat pada akhir hari ke-<InlineMath math="8" /> dengan stok <InlineMath math="45" /> karung, yang **tepat cukup untuk permintaan hari ke-<InlineMath math="9" />**, lalu tiba pada hari ke-<InlineMath math="10" />. Tidak ada penjualan hilang, jadi pernyataan ketiga salah.
 
-# Pernyataan keempat tentang permintaan hari kesembilan
+## Pernyataan keempat tentang permintaan hari kesembilan
 
 Pesanan kedua tetap dibuat pada akhir hari ke-<InlineMath math="8" /> dan tiba pada hari ke-<InlineMath math="11" />. Stok akhir hari ke-<InlineMath math="9" /> menjadi <InlineMath math="55-35=20" /> karung, sedangkan permintaan hari ke-<InlineMath math="10" /> adalah <InlineMath math="50" /> karung. **Masih hilang <InlineMath math="30" /> karung**, jadi pernyataan keempat salah.
 
@@ -39,4 +53,8 @@ Grafik berikut membandingkan total penjualan hilang pada aturan asli dan pada se
   valueLabel="Karung"
 />
 
-Jadi, pernyataan pertama benar, pernyataan kedua salah, pernyataan ketiga salah, dan pernyataan keempat salah.
+Keempat batang pada grafik menegaskan bahwa hanya pernyataan pertama yang sesuai dengan aturan dasar, sementara ketiga skenario perubahan semuanya menghasilkan kesimpulan berlawanan dari yang diklaim.
+
+# Jawaban
+
+**Pernyataan pertama benar, sedangkan pernyataan kedua, ketiga, dan keempat salah**.

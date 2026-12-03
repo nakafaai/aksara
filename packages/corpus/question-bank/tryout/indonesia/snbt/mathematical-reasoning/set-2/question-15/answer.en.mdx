@@ -1,6 +1,20 @@
-Each statement needs its own calculation. One fact gets used again and again: until person <InlineMath math="42" /> arrives at 09:36, someone is always waiting, so **both counters stay busy without a break**. Counter A starts services at minute <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="8" />, and so on, and counter B at minute <InlineMath math="0" />, <InlineMath math="6" />, <InlineMath math="12" />, and so on after 08:00.
+# Given
 
-# The first statement
+- **Two counters open at 08:00**: counter A serves each person in <InlineMath math="4" /> minutes and counter B in <InlineMath math="6" /> minutes, with counter A taking ties when both free up together.
+- **Arrivals**: persons <InlineMath math="1" /> to <InlineMath math="10" /> are already waiting at 08:00, and starting at 08:03 one new person arrives every <InlineMath math="3" /> minutes.
+- **Continuous queue**: someone is always waiting until person <InlineMath math="42" /> arrives at 09:36.
+
+# Asked
+
+Which of the four statements about the queue at the service office are true and which are false?
+
+# Solution
+
+> Until 09:36 neither counter ever sits idle, so service start times follow exact multiples of four minutes and six minutes with no gaps.
+
+Each statement needs its own calculation using one shared fact: until person <InlineMath math="42" /> arrives at 09:36, someone is always waiting, so **both counters stay busy without a break**. Counter A starts services at minute <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="8" />, and so on, and counter B at minute <InlineMath math="0" />, <InlineMath math="6" />, <InlineMath math="12" />, and so on after 08:00.
+
+## The first statement
 
 Counter A finishes services at minute <InlineMath math="4" />, <InlineMath math="8" />, up to <InlineMath math="60" />, and counter B at minute <InlineMath math="6" />, <InlineMath math="12" />, up to <InlineMath math="60" />. A service that ends exactly at 09:00 counts, because **"up to exactly 09:00" includes minute <InlineMath math="60" />**.
 
@@ -12,22 +26,11 @@ Counter A finishes services at minute <InlineMath math="4" />, <InlineMath math=
 
 This statement is **true**.
 
-# The second statement
+## The second statement
 
 Persons <InlineMath math="1" /> to <InlineMath math="10" /> arrive at 08:00, so their waiting time equals the minute their service starts. From the counters' schedule they start at minute <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="8" />, <InlineMath math="12" />, <InlineMath math="12" />, <InlineMath math="16" />, <InlineMath math="18" /> and <InlineMath math="20" />. **The mean is the total divided by the number of people**.
 
 <BlockMath math="\frac{0+0+4+6+8+12+12+16+18+20}{10}=\frac{96}{10}=9.6" />
-
-The mean is <InlineMath math="9.6" /> minutes, not <InlineMath math="10" />, so this statement is **false**.
-
-# The third statement
-
-Every <InlineMath math="12" /> minutes, the next five people start in the same pattern as the first five: counter A, B, A, B, A at minute <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="6" /> and <InlineMath math="8" /> of that round. Persons <InlineMath math="26" /> to <InlineMath math="30" /> are in the sixth round, which starts at minute <InlineMath math="60" />, and they've all arrived by 09:00.
-
-<BlockMath math="\begin{aligned}
-\text{person } 29&:\ \text{counter B, starts } 66,\ \text{ends } 66+6=72 \\
-\text{person } 30&:\ \text{counter A, starts } 68,\ \text{ends } 68+4=72
-\end{aligned}" />
 
 The chart below draws those ten waits with their mean. **The mean line sits just below <InlineMath math="10" />**, at exactly <InlineMath math="9.6" /> minutes.
 
@@ -43,9 +46,20 @@ The chart below draws those ten waits with their mean. **The mean line sits just
   valueLabel="Wait (minutes)"
 />
 
+The mean is <InlineMath math="9.6" /> minutes, not <InlineMath math="10" />, so this statement is **false**.
+
+## The third statement
+
+Every <InlineMath math="12" /> minutes, the next five people start in the same pattern as the first five: counter A, B, A, B, A at minute <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="6" /> and <InlineMath math="8" /> of that round. Persons <InlineMath math="26" /> to <InlineMath math="30" /> are in the sixth round, which starts at minute <InlineMath math="60" />, and they've all arrived by 09:00.
+
+<BlockMath math="\begin{aligned}
+\text{person } 29&:\ \text{counter B, starts } 66,\ \text{ends } 66+6=72 \\
+\text{person } 30&:\ \text{counter A, starts } 68,\ \text{ends } 68+4=72
+\end{aligned}" />
+
 Both **finish at the same minute**, 09:12. Person <InlineMath math="30" /> doesn't finish earlier, so this statement is **false**.
 
-# The fourth statement
+## The fourth statement
 
 If counter B takes <InlineMath math="5" /> minutes, it starts services at minute <InlineMath math="0" />, <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" /> and <InlineMath math="20" />, while counter A starts at minute <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="8" />, <InlineMath math="12" />, <InlineMath math="16" /> and <InlineMath math="20" />. Sort those times, and at the same minute **counter A goes first**.
 
@@ -55,6 +69,10 @@ Persons <InlineMath math="1" /> to <InlineMath math="10" /> start at minute <Inl
 
 The wait is <InlineMath math="17" /> minutes, not less than <InlineMath math="15" />, so this statement is **false**.
 
-# Summary
+## Why only the first statement holds
 
 Only the first statement is true. The other three fail because **the exact calculation doesn't match the claim**: the mean is <InlineMath math="9.6" /> minutes, both people finish together at 09:12, and the wait is <InlineMath math="17" /> minutes.
+
+# Answer
+
+**The first statement is true, while the second, third, and fourth statements are false**.

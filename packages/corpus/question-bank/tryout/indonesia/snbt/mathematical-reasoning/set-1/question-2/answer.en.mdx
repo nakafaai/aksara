@@ -1,6 +1,18 @@
+# Given
+
+Mr Hadi's solar setup has a **<InlineMath math="6\text{ kWh}" /> battery**, a **<InlineMath math="1\text{ kWh}" /> reserve**, <InlineMath math="1\text{ kWh}" /> stored at 07.00, <InlineMath math="11\text{ kWh}" /> evening demand, and PLN tariffs of <InlineMath math="\text{Rp}1{,}000.00" /> before 17.00 and <InlineMath math="\text{Rp}2{,}500.00" /> afterward. Four statements test the original day, a <InlineMath math="10\text{ kWh}" /> battery, removing the reserve, and adding <InlineMath math="1\text{ kWh}" /> of panel output per hour.
+
+# Asked
+
+Whether each of the four statements about Mr Hadi's household energy and PLN cost is true or false.
+
+# Solution
+
+> Changing one system limit, such as capacity, reserve, or hourly panel output, shifts when the battery saturates or hits bottom, so simulate each case separately from morning through night.
+
 Each statement changes one part of the data, so **trace the battery hour by hour again for every change**. Start with the original day, then repeat the trace with the change named in each statement.
 
-# The original day
+## The original day
 
 From 07.00 to 17.00, the panel energy minus the use is <InlineMath math="-1,+1,+2,+3,+3,+2,+3,+1,-1,-1" /> in kWh. At 07.00 the battery is already at its reserve, so **the first hour's shortfall is bought from PLN**, which is <InlineMath math="1\text{ kWh}" />. After that the battery goes to <InlineMath math="2" />, then <InlineMath math="4" />, and it's full at <InlineMath math="6\text{ kWh}" /> during 10.00-11.00.
 
@@ -10,24 +22,27 @@ From 07.00 to 17.00, the panel energy minus the use is <InlineMath math="-1,+1,+
 \text{bought in the evening} &= 11-(4-1)=8\text{ kWh}
 \end{aligned}" />
 
-So on the original day the family buys <InlineMath math="1+8=9\text{ kWh}" />, and it costs <InlineMath math="1\cdot\text{Rp}1{,}000+8\cdot\text{Rp}2{,}500=\text{Rp}21{,}000" />.
+On the original day the family buys <InlineMath math="1+8=9\text{ kWh}" />, giving this total cost.
 
-# The first statement on wasted energy
+<BlockMath math="\text{original cost} = 1\cdot\text{Rp}1{,}000+8\cdot\text{Rp}2{,}500=\text{Rp}21{,}000" />
+
+## The first statement on wasted energy
 
 The wasted energy is <InlineMath math="10\text{ kWh}" /> and the energy bought is <InlineMath math="9\text{ kWh}" />. Since <InlineMath math="10>9" />, **the first statement is true**. It also shows that the battery's capacity is what holds the family back, not the panel's output.
 
-# The second statement on a bigger battery
+## The second statement on a bigger battery
 
-With a capacity of <InlineMath math="10\text{ kWh}" />, the battery goes <InlineMath math="1,2,4,7,10" /> up to 12.00. After that it's full, so the surplus of <InlineMath math="2+3+1=6\text{ kWh}" /> is wasted. From 15.00 to 17.00 it drops to <InlineMath math="8\text{ kWh}" />.
+With a capacity of <InlineMath math="10\text{ kWh}" />, the battery goes <InlineMath math="1,2,4,7,10" /> up to 12.00. After that it's full, so the midday surplus is wasted, and from 15.00 to 17.00 the battery drops to <InlineMath math="8\text{ kWh}" />.
 
 <BlockMath math="\begin{aligned}
+\text{wasted energy} &= 2+3+1=6\text{ kWh}\\
 \text{bought in the evening} &= 11-(8-1)=4\text{ kWh}\\
 \tfrac{1}{2}\cdot\text{original evening purchase} &= \tfrac{1}{2}\cdot8=4\text{ kWh}
 \end{aligned}" />
 
 The evening purchase drops to **exactly half, not less than half**, so the second statement is false.
 
-# The third statement on the reserve rule
+## The third statement on the reserve rule
 
 Without the reserve, the shortfall at 07.00-08.00 can come from the battery's <InlineMath math="1\text{ kWh}" />, so **the morning purchase disappears**. The battery goes <InlineMath math="0,1,3,6" /> and then stays full, and at 17.00 it still holds <InlineMath math="4\text{ kWh}" />. This time all of it may be used.
 
@@ -39,7 +54,7 @@ Without the reserve, the shortfall at 07.00-08.00 can come from the battery's <I
 
 The cost drops by exactly <InlineMath math="\text{Rp}3{,}500.00" />, so the third statement is true. The saving comes from two places: <InlineMath math="\text{Rp}1{,}000" /> in the morning and <InlineMath math="\text{Rp}2{,}500" /> in the evening.
 
-# The fourth statement on a stronger panel
+## The fourth statement on a stronger panel
 
 The extra panel output adds <InlineMath math="10\cdot1=10\text{ kWh}" />, more than the <InlineMath math="9\text{ kWh}" /> that was bought. That looks like enough, but **the battery still holds only** <InlineMath math="6\text{ kWh}" />. The hourly differences are now <InlineMath math="0,+2,+3,+4,+4,+3,+4,+2,0,0" />. The morning purchase does disappear, and the battery is full from 09.00-10.00 all the way to 17.00.
 
@@ -58,4 +73,8 @@ The chart below sums up the evening purchase in all four situations. **The bigge
   valueLabel="Energy (kWh)"
 />
 
-So the first statement is true, the second is false, the third is true, and the fourth is false.
+Comparing the four bars confirms that none of the changes eliminates evening grid purchases, and the <InlineMath math="10\text{ kWh}" /> battery bar stops at exactly <InlineMath math="4\text{ kWh}" />, half the original bar.
+
+# Answer
+
+**The verdicts for the four statements in order are True, False, True, and False**.

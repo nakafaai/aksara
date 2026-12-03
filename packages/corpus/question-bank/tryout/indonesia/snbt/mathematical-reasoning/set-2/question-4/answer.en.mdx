@@ -1,24 +1,38 @@
+# Given
+
+Rio's energy is already **<InlineMath math="60" />** at 08:30, yet he starts playing at **09:00** without any potions. He plays only **boss missions (<InlineMath math="20" /> energy, <InlineMath math="10" /> minutes)**, receives the <InlineMath math="+15" /> noon gift, and gains <InlineMath math="1" /> automatic energy every <InlineMath math="5" /> minutes while below <InlineMath math="60" />.
+
+# Asked
+
+The earliest clock time Rio can start his sixth boss mission.
+
+# Solution
+
+> Keeping energy strictly below <InlineMath math="60" /> from the first mission onward lets the <InlineMath math="5" />-minute refill clock run nonstop, so total missing energy directly fixes the earliest sixth start.
+
 You're looking for the earliest time Rio can start his sixth boss mission. Count the energy six boss missions need, subtract **the energy he's sure to have**, and then turn the shortfall into a number of automatic refills and a time.
 
-# The energy needed
+## The energy needed
 
 Six boss missions use <InlineMath math="6\cdot 20=120" /> energy. At 09:00 Rio has <InlineMath math="60" />, the same as at 08:30. From 08:30 to 09:00 his energy is full, so **there's no refill while the energy is full**. That half hour of waiting produces no energy at all.
 
-# Other sources of energy
+## Other sources of energy
 
 Rio drinks no potion, so the only other source is **the daily gift of <InlineMath math="15" /> at 12:00**. It counts if the sixth mission starts at 12:00 or later. The rest has to come from automatic refills.
 
 <BlockMath math="120-60-15=45" />
 
-# When the refills start
+## When the refills start
 
-The first boss mission at 09:00 leaves <InlineMath math="40" />, so the energy drops below <InlineMath math="60" /> and **the timer starts from zero at 09:00**. The first refill comes at 09:05. If Rio always starts a boss mission as soon as he can, his energy never gets back to <InlineMath math="60" />, so the refills keep coming every <InlineMath math="5" /> minutes without a break. The last of those <InlineMath math="45" /> refills comes this many minutes after 09:00.
+The first boss mission at 09:00 leaves <InlineMath math="40" />, so the energy drops below <InlineMath math="60" /> and **the timer starts from zero at 09:00**. The first refill comes at 09:05.
+
+If Rio always starts a boss mission as soon as he can, his energy never gets back to <InlineMath math="60" />, so refills run every <InlineMath math="5" /> minutes without a break. The <InlineMath math="45" />th refill arrives this many minutes after 09:00.
 
 <BlockMath math="45\cdot 5=225\text{ minutes}" />
 
 <InlineMath math="225" /> minutes is <InlineMath math="3" /> hours <InlineMath math="45" /> minutes, so that last refill comes at 12:45.
 
-# Checking the mission schedule
+## Checking the mission schedule
 
 Now make sure the schedule really works, including the <InlineMath math="10" /> minutes each boss mission lasts. **Each mission starts as soon as there's enough energy and the previous mission has ended**.
 
@@ -31,7 +45,15 @@ Now make sure the schedule really works, including the <InlineMath math="10" /> 
 | 12:00 | <InlineMath math="31" /> | <InlineMath math="11" /> |
 | 12:45 | <InlineMath math="20" /> | <InlineMath math="0" /> |
 
-From 09:20 to 10:40 there are <InlineMath math="16" /> refills, so the energy climbs from <InlineMath math="4" /> to <InlineMath math="20" />. From 10:45 to 12:00 there are <InlineMath math="16" /> refills and then the gift, so <InlineMath math="0+16+15=31" />. From 12:05 to 12:45 there are <InlineMath math="9" /> refills, so <InlineMath math="11+9=20" />, just enough for the sixth mission. Before 12:45 the energy after the fifth mission is always below <InlineMath math="20" />, so the sixth mission can't start any earlier.
+Checking the energy right before the last three missions confirms each step works on time.
+
+<BlockMath math="\begin{aligned}
+\text{at 10:40} &: 4+16=20\\
+\text{at 12:00} &: 0+16+15=31\\
+\text{at 12:45} &: 11+9=20
+\end{aligned}" />
+
+There are <InlineMath math="16" /> refills from 09:20 to 10:40, <InlineMath math="16" /> refills plus the noon gift from 10:45 to 12:00, and <InlineMath math="9" /> refills from 12:05 to 12:45. Before 12:45 his energy after the fifth mission stays below <InlineMath math="20" />, so the sixth cannot begin earlier.
 
 The chart below draws that table. **The before-mission bar never drops below <InlineMath math="20" />**, and at 12:45 it's exactly <InlineMath math="20" />, so the sixth mission can't start any earlier.
 
@@ -47,7 +69,9 @@ The chart below draws that table. **The before-mission bar never drops below <In
   valueLabel="Energy"
 />
 
-# The wrong options
+The sixth pair hitting exactly <InlineMath math="20" /> before and <InlineMath math="0" /> after at 12:45 confirms zero spare energy and proves no earlier start time exists.
+
+## The wrong options
 
 Each other option comes from **one counting step that slips**.
 
@@ -56,4 +80,6 @@ Each other option comes from **one counting step that slips**.
 - 12:40 comes from treating 09:00 itself as a refill, so only <InlineMath math="44" /> times <InlineMath math="5" /> minutes get counted.
 - 14:00 comes from forgetting the daily gift, which would need <InlineMath math="60" /> refills, or <InlineMath math="300" /> minutes.
 
-So the earliest Rio can start his sixth boss mission is 12:45.
+# Answer
+
+**The earliest Rio can start his sixth boss mission is 12:45**.

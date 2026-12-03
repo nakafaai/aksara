@@ -1,3 +1,17 @@
+# Given
+
+- **Loan period and grace period**: <InlineMath math="14" /> days from borrowing, free if at most <InlineMath math="3" /> days late, and all late days fined if more than <InlineMath math="3" /> days late.
+- **Per-book rates and caps**: regular books cost <InlineMath math="\text{Rp}1{,}000.00" /> per day (cap <InlineMath math="\text{Rp}20{,}000.00" />) and reference books cost <InlineMath math="\text{Rp}2{,}500.00" /> per day (cap <InlineMath math="\text{Rp}40{,}000.00" />).
+- **Renewal rule**: paying <InlineMath math="\text{Rp}3{,}000.00" /> per book extends its deadline by <InlineMath math="7" /> days.
+
+# Asked
+
+Which of the four statements about late fines and renewal costs at the library are true and which are false?
+
+# Solution
+
+> Because the grace period vanishes completely past day three and the fine caps flatten later days, the fine doesn't grow at one steady rate across all delays.
+
 Each statement gets its own check. For a delay of <InlineMath math="d" /> days, **one book's fine is zero as long as <InlineMath math="d\le3" />**, and after that it's the daily rate times <InlineMath math="d" />, up to a cap.
 
 <BlockMath math="\begin{aligned}
@@ -5,7 +19,7 @@ Each statement gets its own check. For a delay of <InlineMath math="d" /> days, 
 \text{reference book} &= \min(2{,}500d,\,40{,}000) \quad\text{for } d>3
 \end{aligned}" />
 
-# The first statement
+## The first statement
 
 Compare a delay of <InlineMath math="3" /> days with one of <InlineMath math="4" /> days. At <InlineMath math="3" /> days the book is still in the grace period, so the fine is <InlineMath math="\text{Rp}0" />. At <InlineMath math="4" /> days, the grace-period rule **fines all <InlineMath math="4" /> days at once**, so the fine is <InlineMath math="\text{Rp}4{,}000" />. That one extra day raises the fine by <InlineMath math="\text{Rp}4{,}000" />, more than <InlineMath math="\text{Rp}1{,}000" />. The first statement is **false**.
 
@@ -20,7 +34,9 @@ The chart below draws one regular book's fine for delays of <InlineMath math="0"
   valueLabel="Fine (rupiah)"
 />
 
-# The second statement
+That sharp jump between day <InlineMath math="3" /> and day <InlineMath math="4" /> immediately disproves the claim that adding one late day raises the fine by at most one thousand rupiah.
+
+## The second statement
 
 For <InlineMath math="4\le d\le16" />, the ratio is always <InlineMath math="\tfrac{2{,}500d}{1{,}000d}=2.5" />, so it isn't <InlineMath math="2" />. But **the caps change that ratio**. Try <InlineMath math="d=20" />.
 
@@ -31,11 +47,13 @@ For <InlineMath math="4\le d\le16" />, the ratio is always <InlineMath math="\tf
 
 The reference fine is exactly <InlineMath math="2" /> times the regular fine, and neither is zero. One example is enough to prove a "there is" claim, so the second statement is **true**. In fact every <InlineMath math="d\ge20" /> gives <InlineMath math="40{,}000" /> and <InlineMath math="20{,}000" />.
 
-# The third statement
+## The third statement
 
-The deadline is <InlineMath math="14" /> days after <InlineMath math="25" /> January. **January has <InlineMath math="31" /> days**, so it's <InlineMath math="6" /> days to <InlineMath math="31" /> January and <InlineMath math="8" /> more days to <InlineMath math="8" /> February. From <InlineMath math="8" /> February to <InlineMath math="12" /> February is a delay of <InlineMath math="4" /> days. That's more than <InlineMath math="3" /> days, so the fine is <InlineMath math="4\cdot1{,}000=4{,}000" /> rupiah. The third statement is **false**. If you treat January as <InlineMath math="30" /> days, the deadline slides to <InlineMath math="9" /> February and the delay looks like only <InlineMath math="3" /> days.
+The deadline is <InlineMath math="14" /> days after <InlineMath math="25" /> January. **January has <InlineMath math="31" /> days**, so it's <InlineMath math="6" /> days to <InlineMath math="31" /> January and <InlineMath math="8" /> more days to <InlineMath math="8" /> February.
 
-# The fourth statement
+From <InlineMath math="8" /> February to <InlineMath math="12" /> February is a delay of <InlineMath math="4" /> days, more than <InlineMath math="3" /> days, so the fine is <InlineMath math="4\cdot1{,}000=4{,}000" /> rupiah and the third statement is **false**. Treating January as <InlineMath math="30" /> days shifts the deadline to <InlineMath math="9" /> February and makes the delay look like <InlineMath math="3" /> days.
+
+## The fourth statement
 
 A renewal moves the deadline <InlineMath math="7" /> days later. So the book is <InlineMath math="12-7=5" /> days late compared with the new deadline. Since <InlineMath math="5>3" />, **the grace period no longer applies**, and every one of those days is fined.
 
@@ -44,6 +62,8 @@ A renewal moves the deadline <InlineMath math="7" /> days later. So the book is 
 &= 15{,}500\text{ rupiah}
 \end{aligned}" />
 
-The value <InlineMath math="\text{Rp}8{,}000" /> comes from subtracting the grace period again: <InlineMath math="12-7-3=2" /> days, then <InlineMath math="3{,}000+2\cdot2{,}500=8{,}000" />. That's wrong, because the grace period only clears delays of at most <InlineMath math="3" /> days. The fourth statement is **false**.
+The value <InlineMath math="\text{Rp}8{,}000" /> comes from subtracting the <InlineMath math="3" />-day grace period again so only <InlineMath math="2" /> days are fined at <InlineMath math="\text{Rp}5{,}000" /> plus the <InlineMath math="\text{Rp}3{,}000" /> renewal fee. That's wrong, because the grace period only clears delays of at most <InlineMath math="3" /> days. The fourth statement is **false**.
 
-So the first statement is false, the second is true, the third is false, and the fourth is false.
+# Answer
+
+**The second statement is true, while the first, third, and fourth statements are false**.

@@ -1,6 +1,18 @@
+# Gegeben
+
+Um 08:00 Uhr hat Citra genau **<InlineMath math="60" /> Energie** und **einen Trank (<InlineMath math="+30" />)**, den sie jederzeit trinken darf. Von 08:00 bis 09:10 Uhr (<InlineMath math="70" /> Minuten) spielt sie nur **normale Missionen (<InlineMath math="6" /> Energie, <InlineMath math="4" /> Minuten)**, bei automatischem Auffüllen von <InlineMath math="1" /> Punkt alle <InlineMath math="5" /> Minuten unter <InlineMath math="60" />.
+
+# Gesucht
+
+Die maximale Anzahl normaler Missionen, die Citra von 08:00 bis einschließlich 09:10 Uhr starten kann.
+
+# Lösung
+
+> Ein zu früh getrunkener Trank hebt die Energie über <InlineMath math="60" /> und stoppt das Auffüllen, während das Warten bis unter <InlineMath math="30" /> alle automatischen Auffüllungen bewahrt.
+
 Gesucht ist die größte Anzahl normaler Missionen, die Citra starten kann. Zwei Dinge begrenzen sie: **die Zeit und die Energie**. Bestimme die Grenze aus der Zeit, dann die Grenze aus der Energie, und zeig danach einen Plan, der die kleinere Grenze wirklich erreicht.
 
-# Die Grenze aus der Zeit
+## Die Grenze aus der Zeit
 
 Eine normale Mission dauert <InlineMath math="4" /> Minuten, die nächste kann also frühestens <InlineMath math="4" /> Minuten später starten. Die dichtesten Startzeiten sind 08:00, 08:04 Uhr und so weiter bis 09:08 Uhr. Von 08:00 bis 09:08 Uhr sind es <InlineMath math="68" /> Minuten, und **die erste Startzeit zählt mit**.
 
@@ -8,9 +20,11 @@ Eine normale Mission dauert <InlineMath math="4" /> Minuten, die nächste kann a
 
 Die Zeit erlaubt also höchstens <InlineMath math="18" /> Missionen.
 
-# Die Grenze aus der Energie
+## Die Grenze aus der Energie
 
-Die Energie fällt genau um 08:00 Uhr unter <InlineMath math="60" />, wenn die erste Mission startet. Deshalb startet der Zähler um 08:00 Uhr, und aufgefüllt wird um 08:05, 08:10 Uhr und so weiter bis 09:10 Uhr. Das sind höchstens <InlineMath math="70 : 5=14" /> Auffüllungen, aber **nur wenn die Energie nie wieder <InlineMath math="60" /> erreicht**. Mit dem Trank kann sie also höchstens so viel Energie verbrauchen:
+Die Energie fällt genau um 08:00 Uhr unter <InlineMath math="60" />, wenn die erste Mission startet. Deshalb startet der Zähler um 08:00 Uhr, und aufgefüllt wird ab 08:05 Uhr alle fünf Minuten bis 09:10 Uhr.
+
+Das sind höchstens <InlineMath math="70 : 5=14" /> Auffüllungen, **nur wenn die Energie nie wieder <InlineMath math="60" /> erreicht**. Mit dem Trank kann sie also höchstens so viel Energie verbrauchen.
 
 <BlockMath math="\begin{aligned}
 60+30+14&=104 \\
@@ -19,7 +33,7 @@ Die Energie fällt genau um 08:00 Uhr unter <InlineMath math="60" />, wenn die e
 
 Die Energie reicht also für höchstens <InlineMath math="17" /> Missionen, denn <InlineMath math="18" /> Missionen brauchen <InlineMath math="18\cdot 6=108" /> Energie. Die Energiegrenze ist kleiner als die Zeitgrenze.
 
-# Ein Plan mit siebzehn Missionen
+## Ein Plan mit siebzehn Missionen
 
 Damit kein Auffüllen verloren geht, muss sie den Trank trinken, solange ihre Energie plus <InlineMath math="30" /> noch unter <InlineMath math="60" /> liegt. Anders gesagt: Citra trinkt den Trank, **wenn ihre Energie unter <InlineMath math="30" /> liegt**.
 
@@ -49,7 +63,9 @@ Das Diagramm zeigt Citras Energie kurz vor jeder Mission dieses Plans. **Kein Ba
   valueLabel="Energie"
 />
 
-# Wenn der Trank zu früh getrunken wird
+Alle <InlineMath math="17" /> Balken liegen auf oder über der Kostenlinie von <InlineMath math="6" /> und bleiben nach dem ersten Start unter <InlineMath math="60" />, sodass die Obergrenze von <InlineMath math="17" /> Missionen tatsächlich erreichbar ist.
+
+## Wenn der Trank zu früh getrunken wird
 
 Angenommen, Citra trinkt den Trank um 08:00 Uhr vor dem Spielen. Dann hat sie <InlineMath math="90" /> Energie, und das Auffüllen stoppt, bis die Energie unter <InlineMath math="60" /> fällt. Das passiert erst um 08:20 Uhr nach der sechsten Mission, also gehen die Auffüllungen von 08:05 bis 08:20 Uhr verloren. **Der Zeitpunkt des Tranks verändert das Ergebnis**.
 
@@ -60,4 +76,6 @@ Angenommen, Citra trinkt den Trank um 08:00 Uhr vor dem Spielen. Dann hat sie <I
 
 So schafft sie nur <InlineMath math="16" /> Missionen. Die Antwort <InlineMath math="18" /> entsteht, wenn nur die Zeitgrenze zählt, und <InlineMath math="12" /> entsteht, wenn du den Trank vergisst, denn <InlineMath math="60+14=74" /> reicht nur für <InlineMath math="12" /> Missionen.
 
-Citra kann also höchstens <InlineMath math="17" /> normale Missionen starten.
+# Antwort
+
+**Citra kann von 08:00 bis einschließlich 09:10 Uhr höchstens <InlineMath math="17" /> normale Missionen starten**.

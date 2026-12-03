@@ -1,8 +1,22 @@
+# Diketahui
+
+Rumah Pak Hadi memakai panel surya dan baterai berkapasitas **<InlineMath math="6\text{ kWh}" />** dengan **cadangan minimum <InlineMath math="1\text{ kWh}" />** serta isi awal <InlineMath math="1\text{ kWh}" /> pada pukul 07.00. Selisih produksi panel dan pemakaian rumah diberikan per jam hingga pukul 17.00, pemakaian malam pukul 17.00 sampai 22.00 sebesar <InlineMath math="11\text{ kWh}" />, dan tarif PLN adalah <InlineMath math="\text{Rp}1{.}000{,}00" /> per kWh sebelum pukul 17.00 serta <InlineMath math="\text{Rp}2{.}500{,}00" /> per kWh sesudahnya.
+
+# Ditanyakan
+
+Total biaya listrik PLN yang harus dibayar keluarga Pak Hadi untuk pemakaian dari pukul 07.00 sampai 22.00 pada hari cerah itu.
+
+# Penyelesaian
+
+> Kelebihan energi panel yang melampaui kapasitas baterai langsung terbuang, jadi terapkan batas atas dan batas cadangan setiap jam sebelum menghitung biaya PLN.
+
 Kamu mencari total biaya listrik PLN dari pukul 07.00 sampai 22.00. Rencananya begini: **telusuri isi baterai jam demi jam** dengan aturan kapasitas dan cadangan, catat energi yang dibeli sebelum pukul 17.00 dan sesudahnya, lalu kalikan masing-masing dengan tarifnya.
 
-# Isi baterai jam demi jam
+## Isi baterai jam demi jam
 
-Pada setiap jam, hitung dulu selisih energi panel dikurangi energi yang dipakai rumah. Selisih positif berarti ada kelebihan yang masuk ke baterai. Selisih negatif berarti ada kekurangan yang diambil dari baterai. Baterai **hanya boleh diisi sampai kapasitas** dan **hanya boleh dikuras sampai cadangan**, jadi yang dihitung adalah isi baterai setelah setiap jam.
+Pada setiap jam, hitung dulu selisih energi panel dikurangi energi yang dipakai rumah. Selisih positif berarti ada kelebihan yang masuk ke baterai, sedangkan selisih negatif berarti ada kekurangan yang diambil dari baterai.
+
+Baterai **hanya boleh diisi sampai kapasitas** dan **hanya boleh dikuras sampai cadangan**, jadi yang dihitung adalah isi baterai setelah setiap jam.
 
 | Jam | Selisih panel dan pemakaian (kWh) | Isi baterai akhir jam (kWh) | Terbuang (kWh) | Dibeli dari PLN (kWh) |
 | :---: | :---: | :---: | :---: | :---: |
@@ -33,7 +47,9 @@ Grafik isi baterai berikut memperlihatkan dua hal penting. Garis isi baterai **m
   valueLabel="Energi (kWh)"
 />
 
-# Kebutuhan pada malam hari
+Dari kurva yang mendatar di <InlineMath math="6\text{ kWh}" /> lalu turun ke <InlineMath math="4\text{ kWh}" /> pada pukul 17.00, jelas bahwa simpanan baterai untuk malam hari tinggal <InlineMath math="3\text{ kWh}" /> di atas garis cadangan.
+
+## Kebutuhan pada malam hari
 
 Pukul 17.00 isi baterai <InlineMath math="4\text{ kWh}" />. Dari isi itu, **hanya bagian di atas cadangan yang boleh dipakai**.
 
@@ -42,7 +58,7 @@ Pukul 17.00 isi baterai <InlineMath math="4\text{ kWh}" />. Dari isi itu, **hany
 \text{energi yang dibeli malam hari} &= 11-3=8\text{ kWh}
 \end{aligned}" />
 
-# Total biaya listrik
+## Total biaya listrik
 
 Energi yang dibeli sebelum pukul 17.00 adalah <InlineMath math="1\text{ kWh}" /> dengan tarif siang, dan **energi malam memakai tarif yang lebih mahal**.
 
@@ -51,15 +67,17 @@ Energi yang dibeli sebelum pukul 17.00 adalah <InlineMath math="1\text{ kWh}" />
 &= \text{Rp}1{.}000+\text{Rp}20{.}000=\text{Rp}21{.}000
 \end{aligned}" />
 
-# Pemeriksaan dengan neraca energi
+## Pemeriksaan dengan neraca energi
 
 Energi yang masuk harus sama dengan energi yang keluar. Yang masuk adalah energi panel <InlineMath math="30\text{ kWh}" />, energi dari PLN <InlineMath math="9\text{ kWh}" />, dan isi awal baterai <InlineMath math="1\text{ kWh}" />. Yang keluar adalah pemakaian <InlineMath math="18+11=29\text{ kWh}" />, energi terbuang <InlineMath math="10\text{ kWh}" />, dan isi akhir baterai <InlineMath math="1\text{ kWh}" />. Keduanya berjumlah <InlineMath math="40\text{ kWh}" />, jadi **perhitungan jam demi jam itu konsisten**.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 - <InlineMath math="\text{Rp}1{.}000{,}00" /> muncul jika kapasitas <InlineMath math="6\text{ kWh}" /> diabaikan. Baterai seolah berisi <InlineMath math="14\text{ kWh}" /> pada pukul 17.00, padahal **kelebihan siang tidak muat dan terbuang**.
 - <InlineMath math="\text{Rp}17{.}500{,}00" /> muncul jika baterai dianggap boleh kosong. Pembelian pagi hilang dan pembelian malam menjadi <InlineMath math="7\text{ kWh}" />.
 - <InlineMath math="\text{Rp}20{.}000{,}00" /> lupa membayar <InlineMath math="1\text{ kWh}" /> yang dibeli pada pukul 07.00-08.00.
 - <InlineMath math="\text{Rp}22{.}500{,}00" /> memakai tarif malam untuk semua <InlineMath math="9\text{ kWh}" />, termasuk energi yang dibeli pagi hari.
 
-Jadi, total biaya listrik PLN keluarga Pak Hadi pada hari itu adalah <InlineMath math="\text{Rp}21{.}000{,}00" />.
+# Jawaban
+
+**Total biaya listrik PLN yang harus dibayar keluarga Pak Hadi pada hari itu adalah <InlineMath math="\text{Rp}21{.}000{,}00" />**.

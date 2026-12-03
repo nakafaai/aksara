@@ -1,6 +1,18 @@
+# Given
+
+The stand has **<InlineMath math="30" /> rows**, starting at **<InlineMath math="19" /> seats** in row <InlineMath math="1" /> and growing by <InlineMath math="2" /> seats per row (category A rows <InlineMath math="1" /> to <InlineMath math="6" />, B rows <InlineMath math="7" /> to <InlineMath math="16" />, C rows <InlineMath math="17" /> to <InlineMath math="30" />). Four statements test category C versus B seats, a <InlineMath math="50" />-seat row, two adjacent rows summing to <InlineMath math="100" />, and a flat <InlineMath math="\text{Rp}10{,}000.00" /> price hike.
+
+# Asked
+
+Whether each of the four statements about seat counts and full-house revenue is true or false.
+
+# Solution
+
+> The arithmetic row formula immediately locks in the odd parity of every row and yields each category's exact seat total without summing rows one by one.
+
 Every statement rests on one formula: **row <InlineMath math="n" /> has** <InlineMath math="17+2n" /> **seats**, because the first row has <InlineMath math="19" /> seats and each row adds <InlineMath math="2" />. From that formula, work out the seats per category, then test each statement with its own proof.
 
-# Seats per category
+## Seats per category
 
 The seats per row form an arithmetic sequence, so a category's total is **the number of rows times the average of its first and last rows**.
 
@@ -10,11 +22,11 @@ The seats per row form an arithmetic sequence, so a category's total is **the nu
 \text{C, rows }17\text{ to }30 &: \tfrac{14(51+77)}{2}=896
 \end{aligned}" />
 
-# The first statement on category C
+## The first statement on category C
 
 Twice category B's seats is <InlineMath math="800" />, and category C has <InlineMath math="896" /> seats. Since <InlineMath math="896>800" />, the first statement is true. Category C has only <InlineMath math="1.4" /> times as many rows as category B, but **its rows are much longer**.
 
-# The second statement on a row of fifty seats
+## The second statement on a row of fifty seats
 
 For <InlineMath math="17+2n=50" />, you'd need <InlineMath math="2n=33" />, so <InlineMath math="n=16.5" />, which isn't a whole number. That's because **every row has an odd number of seats**, while <InlineMath math="50" /> is even. Row <InlineMath math="16" /> has <InlineMath math="49" /> seats and row <InlineMath math="17" /> has <InlineMath math="51" />. The second statement is false.
 
@@ -34,7 +46,9 @@ The chart below draws the number of seats in each row. The <InlineMath math="50"
   valueLabel="Seats"
 />
 
-# The third statement on two neighbouring rows
+Because row <InlineMath math="16" /> stops at <InlineMath math="49" /> seats and row <InlineMath math="17" /> jumps straight to <InlineMath math="51" />, the horizontal <InlineMath math="50" />-seat line never meets a bar top.
+
+## The third statement on two neighbouring rows
 
 Two neighbouring rows, row <InlineMath math="n" /> and row <InlineMath math="n+1" />, have this many seats together.
 
@@ -46,7 +60,7 @@ n &= 16
 
 Rows <InlineMath math="16" /> and <InlineMath math="17" /> have <InlineMath math="49+51=100" /> seats. Both rows exist, so **the third statement is true**, even though the two rows sit in different categories.
 
-# The fourth statement on the price rise
+## The fourth statement on the price rise
 
 Each seat adds <InlineMath math="\text{Rp}10{,}000" />, whatever its category. So the extra revenue is **all the seats times** <InlineMath math="\text{Rp}10{,}000" />.
 
@@ -57,4 +71,6 @@ Each seat adds <InlineMath math="\text{Rp}10{,}000" />, whatever its category. S
 
 An extra <InlineMath math="\text{Rp}14{,}400{,}000" /> is more than <InlineMath math="\text{Rp}14{,}000{,}000" />, so the fourth statement is true.
 
-So the first statement is true, the second is false, the third is true, and the fourth is true.
+# Answer
+
+**The verdicts for the four statements in order are True, False, True, and True**.

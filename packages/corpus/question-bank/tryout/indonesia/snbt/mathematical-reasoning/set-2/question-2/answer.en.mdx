@@ -1,6 +1,18 @@
+# Given
+
+At 08:00 Citra has exactly **<InlineMath math="60" /> energy** and holds **one potion (<InlineMath math="+30" />)** usable at any time. From 08:00 through 09:10 (<InlineMath math="70" /> minutes), she plays only **normal missions (<InlineMath math="6" /> energy, <InlineMath math="4" /> minutes)**, with automatic refills of <InlineMath math="1" /> point every <InlineMath math="5" /> minutes while below <InlineMath math="60" />.
+
+# Asked
+
+The maximum number of normal missions Citra can start from 08:00 through 09:10.
+
+# Solution
+
+> Drinking the potion too early pushes energy past <InlineMath math="60" /> and pauses automatic refills, whereas waiting until energy drops below <InlineMath math="30" /> preserves every single refill tick.
+
 You're looking for the largest number of normal missions Citra can start. Two things limit her: **time and energy**. Find the limit from time, find the limit from energy, and then show one schedule that really reaches the smaller limit.
 
-# The limit from time
+## The limit from time
 
 A normal mission lasts <InlineMath math="4" /> minutes, so the next one can start <InlineMath math="4" /> minutes later at the earliest. The tightest start times are 08:00, 08:04, and so on up to 09:08. From 08:00 to 09:08 is <InlineMath math="68" /> minutes, and **the first start time counts too**.
 
@@ -8,9 +20,11 @@ A normal mission lasts <InlineMath math="4" /> minutes, so the next one can star
 
 So time allows at most <InlineMath math="18" /> missions.
 
-# The limit from energy
+## The limit from energy
 
-The energy drops below <InlineMath math="60" /> at exactly 08:00, when the first mission starts. So the timer starts at 08:00, and the refills come at 08:05, 08:10, and so on up to 09:10. That's at most <InlineMath math="70 \div 5=14" /> refills, but **only if the energy never climbs back to <InlineMath math="60" />**. Add the potion, and the most energy she can use is this.
+The energy drops below <InlineMath math="60" /> at exactly 08:00, when the first mission starts. So the timer starts at 08:00, and refills come at 08:05, 08:10, and so on up to 09:10.
+
+That gives at most <InlineMath math="70 \div 5=14" /> refills, **only if the energy never climbs back to <InlineMath math="60" />**. Add the potion, and the most energy she can use is below.
 
 <BlockMath math="\begin{aligned}
 60+30+14&=104 \\
@@ -19,7 +33,7 @@ The energy drops below <InlineMath math="60" /> at exactly 08:00, when the first
 
 So energy is enough for at most <InlineMath math="17" /> missions, because <InlineMath math="18" /> missions need <InlineMath math="18\cdot 6=108" /> energy. The energy limit is smaller than the time limit.
 
-# A schedule that reaches seventeen missions
+## A schedule that reaches seventeen missions
 
 So that no refill is lost, she has to drink the potion while her energy plus <InlineMath math="30" /> is still below <InlineMath math="60" />. In other words, she drinks the potion **when her energy is below <InlineMath math="30" />**.
 
@@ -49,7 +63,9 @@ The chart below shows Citra's energy just before each mission on that schedule. 
   valueLabel="Energy"
 />
 
-# Drinking the potion too early
+All <InlineMath math="17" /> bars stay at or above the <InlineMath math="6" />-energy line while remaining under <InlineMath math="60" /> after the first start, proving the <InlineMath math="17" />-mission ceiling is genuinely achievable.
+
+## Drinking the potion too early
 
 Suppose Citra drinks the potion at 08:00 before playing. Her energy is <InlineMath math="90" />, and the refill stops until the energy drops below <InlineMath math="60" />. That only happens at 08:20, after the sixth mission, so the refills from 08:05 to 08:20 are lost. **When she drinks the potion changes the result**.
 
@@ -60,4 +76,6 @@ Suppose Citra drinks the potion at 08:00 before playing. Her energy is <InlineMa
 
 That way she only gets <InlineMath math="16" /> missions. The answer <InlineMath math="18" /> comes from counting only the time limit, and <InlineMath math="12" /> comes from forgetting the potion, since <InlineMath math="60+14=74" /> only covers <InlineMath math="12" /> missions.
 
-So Citra can start at most <InlineMath math="17" /> normal missions.
+# Answer
+
+**Citra can start at most <InlineMath math="17" /> normal missions from 08:00 through 09:10**.

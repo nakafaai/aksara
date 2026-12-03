@@ -1,26 +1,49 @@
-Kamu mencari banyak bibit paling banyak. Rencananya, hitung bibit dalam satu baris, hitung baris dalam setiap bagian tanam dengan memperhatikan **dua jenis batas jarak**, yaitu dari tepi lahan dan dari tepi saluran, lalu kalikan.
+# Diketahui
 
-# Bibit dalam satu baris
+- **Lahan berukuran <InlineMath math="24\text{ m}\times 15\text{ m}" />** dibelah saluran air selebar <InlineMath math="1\text{ m}" /> tepat di tengah sejajar sisi <InlineMath math="24\text{ m}" />, membentuk dua bagian tanam selebar <InlineMath math="7\text{ m}" />.
+- **Pola tanam**: baris lurus sejajar sisi <InlineMath math="24\text{ m}" />, jarak dua bibit dalam satu baris tepat <InlineMath math="0{,}8\text{ m}" />, dan jarak dua baris berdampingan tepat <InlineMath math="1{,}2\text{ m}" />.
+- **Batas jarak minimum**: setiap bibit paling sedikit <InlineMath math="1\text{ m}" /> dari tepi lahan dan paling sedikit <InlineMath math="0{,}5\text{ m}" /> dari tepi saluran.
 
-Baris sejajar sisi <InlineMath math="24\text{ m}" />, dan bibit harus berjarak paling sedikit <InlineMath math="1\text{ m}" /> dari kedua ujung lahan. Jadi bibit hanya boleh berada pada ruas sepanjang <InlineMath math="24-2\cdot 1=22" /> meter. Pada ruas itu, banyak jarak <InlineMath math="0{,}8\text{ m}" /> paling banyak adalah bilangan bulat terbesar yang tidak melebihi <InlineMath math="22:0{,}8" />.
+# Ditanyakan
+
+Berapa banyak bibit paling banyak yang dapat ditanam Pak Darto di lahan itu tanpa melanggar aturan?
+
+# Penyelesaian
+
+> Karena jarak antarbibit dan jarak antarbaris harus tepat, sisa ruang di ujung ruas dibulatkan ke bawah menjadi banyak jarak lalu ditambah satu untuk menghitung titik tanamnya.
+
+Hitung bibit dalam satu baris, hitung baris dalam setiap bagian tanam dengan memperhatikan **dua jenis batas jarak**, yaitu dari tepi lahan dan dari tepi saluran, lalu kalikan.
+
+## Bibit dalam satu baris
+
+Baris sejajar sisi <InlineMath math="24\text{ m}" />, dan bibit harus berjarak paling sedikit <InlineMath math="1\text{ m}" /> dari kedua ujung lahan. Jadi bibit hanya boleh berada pada ruas sepanjang <InlineMath math="22\text{ m}" />, dan banyak jarak <InlineMath math="0{,}8\text{ m}" /> paling banyak adalah bilangan bulat terbesar yang tidak melebihi <InlineMath math="22:0{,}8" />.
 
 <BlockMath math="\begin{aligned}
+24-2\cdot 1&=22 \\
 \frac{22}{0{,}8}&=27{,}5\ \Rightarrow\ 27\text{ jarak} \\
 27+1&=28\text{ bibit}
 \end{aligned}" />
 
 Kita menambah satu karena **banyak bibit selalu satu lebih banyak daripada banyak jarak** di antaranya.
 
-# Baris dalam satu bagian tanam
+## Baris dalam satu bagian tanam
 
-Setiap bagian tanam selebar <InlineMath math="7\text{ m}" />. Satu sisinya tepi lahan, jadi baris harus berjarak paling sedikit <InlineMath math="1\text{ m}" /> dari sana. Sisi lainnya tepi saluran, dan **jarak dari saluran cukup <InlineMath math="0{,}5\text{ m}" />**. Jadi baris hanya boleh berada pada pita selebar <InlineMath math="7-1-0{,}5=5{,}5" /> meter.
+Setiap bagian tanam selebar <InlineMath math="7\text{ m}" />. Satu sisinya tepi lahan, jadi baris harus berjarak paling sedikit <InlineMath math="1\text{ m}" /> dari sana. Sisi lainnya tepi saluran, dan **jarak dari saluran cukup <InlineMath math="0{,}5\text{ m}" />**, sehingga lebar pita tanam hanya <InlineMath math="5{,}5\text{ m}" />.
 
 <BlockMath math="\begin{aligned}
+7-1-0{,}5&=5{,}5 \\
 \frac{5{,}5}{1{,}2}&=4{,}58\ldots\ \Rightarrow\ 4\text{ jarak} \\
 4+1&=5\text{ baris}
 \end{aligned}" />
 
-Baris pertama tepat <InlineMath math="1\text{ m}" /> dari tepi lahan, dan baris kelima <InlineMath math="1+4\cdot 1{,}2=5{,}8" /> meter dari tepi lahan. Tepi saluran ada <InlineMath math="7\text{ m}" /> dari tepi lahan, jadi baris kelima berjarak <InlineMath math="1{,}2\text{ m}" /> dari saluran, aman. Baris keenam akan berada <InlineMath math="7{,}0" /> meter dari tepi lahan, tepat di tepi saluran, jadi tidak boleh.
+Baris pertama tepat <InlineMath math="1\text{ m}" /> dari tepi lahan, sehingga letak baris kelima dan calon baris keenam dapat dicek langsung.
+
+<BlockMath math="\begin{aligned}
+1+4\cdot 1{,}2&=5{,}8 \\
+1+5\cdot 1{,}2&=7{,}0
+\end{aligned}" />
+
+Tepi saluran ada <InlineMath math="7\text{ m}" /> dari tepi lahan, jadi baris kelima berjarak <InlineMath math="1{,}2\text{ m}" /> dari saluran dan aman. Baris keenam jatuh tepat di tepi saluran, jadi tidak boleh.
 
 Gambar berikut memperlihatkan letak baris itu di lahan. **Baris kelima di setiap bagian masih berjarak <InlineMath math="1{,}2\text{ m}" /> dari saluran**, tetapi baris keenam akan jatuh tepat di tepi saluran.
 
@@ -56,13 +79,15 @@ Gambar berikut memperlihatkan letak baris itu di lahan. **Baris kelima di setiap
   }}
 />
 
-# Jumlah seluruh bibit
+Kedua sisi saluran terisi simetris masing-masing lima baris sepanjang <InlineMath math="21{,}6\text{ m}" />, menyisakan ruang aman di tepi lahan maupun di tepi saluran.
+
+## Jumlah seluruh bibit
 
 Ada **dua bagian tanam yang sama**, masing-masing <InlineMath math="5" /> baris, dan setiap baris <InlineMath math="28" /> bibit.
 
 <BlockMath math="2\cdot 5\cdot 28=280" />
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 Setiap pilihan lain berasal dari **lupa menambah satu atau salah membaca arah baris**.
 
@@ -71,4 +96,6 @@ Setiap pilihan lain berasal dari **lupa menambah satu atau salah membaca arah ba
 - <InlineMath math="266" /> muncul jika baris dibuat sejajar sisi <InlineMath math="15\text{ m}" />, padahal aturan meminta baris sejajar sisi <InlineMath math="24\text{ m}" />.
 - <InlineMath math="270" /> muncul jika tambahan satu dilupakan di dalam baris, sehingga setiap baris dianggap berisi <InlineMath math="27" /> bibit.
 
-Jadi, Pak Darto dapat menanam paling banyak <InlineMath math="280" /> bibit.
+# Jawaban
+
+**Banyak bibit paling banyak yang dapat ditanam Pak Darto di lahan itu adalah <InlineMath math="280" /> bibit**.

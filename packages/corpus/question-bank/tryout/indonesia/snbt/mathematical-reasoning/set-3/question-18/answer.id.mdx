@@ -1,6 +1,20 @@
+# Diketahui
+
+- Permintaan harian <InlineMath math="12" /> hari dan ketiga aturan gudang tetap sama: **titik pesan ulang <InlineMath math="60" /> karung**, **ukuran pesanan <InlineMath math="150" /> karung**, dan **kedatangan pada pagi hari ke-<InlineMath math="(d+3)" />**.
+- Hanya **stok gudang pada pagi hari pertama** yang diubah di antara <InlineMath math="120, 110, 100, 85," /> atau <InlineMath math="80" /> karung.
+- Targetnya **tidak ada satu pun penjualan hilang** selama <InlineMath math="12" /> hari penuh.
+
+# Ditanyakan
+
+Berapa stok awal pada pagi hari pertama agar tidak ada penjualan hilang selama <InlineMath math="12" /> hari itu?
+
+# Penyelesaian
+
+> Stok awal yang lebih kecil justru dapat memicu pemesanan lebih awal, sehingga kiriman tiba tepat sebelum lonjakan permintaan.
+
 Kamu mencari stok awal yang membuat semua permintaan terlayani. Rencananya: untuk setiap pilihan, cari **hari pesanan pertama dibuat**, karena hari itu menentukan kapan barang tiba, lalu ikuti stoknya sampai hari ke-<InlineMath math="12" />.
 
-# Stok awal menentukan hari pesanan
+## Stok awal menentukan hari pesanan
 
 Toko baru memesan ketika stok akhir hari paling banyak <InlineMath math="60" /> karung, dan pesanannya tiba tiga hari kemudian. Jadi **stok awal yang lebih besar justru menunda pesanan pertama**. Stok setelah penjualan hari ke-<InlineMath math="1" />, ke-<InlineMath math="2" />, dan ke-<InlineMath math="3" /> adalah stok awal dikurangi <InlineMath math="20" />, <InlineMath math="45" />, dan <InlineMath math="75" />.
 
@@ -12,7 +26,7 @@ Toko baru memesan ketika stok akhir hari paling banyak <InlineMath math="60" /> 
 | <InlineMath math="85" /> | akhir hari ke-<InlineMath math="2" />, stok <InlineMath math="40" /> | hari ke-<InlineMath math="5" /> | <InlineMath math="10" /> pada hari ke-<InlineMath math="4" /> |
 | <InlineMath math="80" /> | akhir hari ke-<InlineMath math="1" />, stok <InlineMath math="60" /> | hari ke-<InlineMath math="4" /> | <InlineMath math="0" /> |
 
-# Sampai hari kedua belas
+## Sampai hari kedua belas
 
 Dua pilihan masih bertahan, jadi lanjutkan keduanya. Dengan stok awal <InlineMath math="100" />, stok pada hari ke-<InlineMath math="5" /> sampai ke-<InlineMath math="8" /> adalah <InlineMath math="120" />, <InlineMath math="80" />, <InlineMath math="50" />, dan <InlineMath math="25" />. Pesanan kedua dibuat pada akhir hari ke-<InlineMath math="7" /> dan baru tiba pada hari ke-<InlineMath math="10" />, sedangkan permintaan hari ke-<InlineMath math="9" /> adalah <InlineMath math="45" /> karung. **Sebanyak <InlineMath math="45-25=20" /> karung hilang**.
 
@@ -31,7 +45,9 @@ Grafik berikut mengikuti stok akhir hari untuk kedua stok awal yang tersisa. **G
   valueLabel="Stok (karung)"
 />
 
-# Pilihan yang keliru
+Dari grafik terlihat stok awal <InlineMath math="80" /> karung tetap positif setiap hari berkat kiriman lebih awal pada hari ke-<InlineMath math="4" /> dan ke-<InlineMath math="9" />.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain gagal pada **satu hari ketika pesanan belum tiba**.
 
@@ -40,4 +56,6 @@ Setiap pilihan lain gagal pada **satu hari ketika pesanan belum tiba**.
 - <InlineMath math="100" /> karung lolos pada putaran pertama, tetapi kehilangan <InlineMath math="20" /> karung pada hari ke-<InlineMath math="9" />.
 - <InlineMath math="85" /> karung kehilangan <InlineMath math="10" /> karung pada hari ke-<InlineMath math="4" /> dan <InlineMath math="25" /> karung pada hari ke-<InlineMath math="9" />.
 
-Jadi, stok awal yang membuat tidak ada penjualan hilang adalah <InlineMath math="80" /> karung.
+# Jawaban
+
+**Stok awal yang membuat tidak ada penjualan hilang selama <InlineMath math="12" /> hari adalah <InlineMath math="80" /> karung**.
