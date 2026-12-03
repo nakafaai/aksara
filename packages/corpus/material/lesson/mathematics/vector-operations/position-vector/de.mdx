@@ -1,17 +1,16 @@
-
-
 export const metadata = {
   title: "Ortsvektor",
-  description: "Beschreibe, wie Ortsvektoren Punkte vom Ursprung aus festlegen, mit Verschiebungen zusammenhängen und in Koordinatensystemen dargestellt werden.",
+  description:
+    "Beschreibe, wie Ortsvektoren Punkte vom Ursprung aus festlegen, mit Verschiebungen zusammenhängen und in Koordinatensystemen dargestellt werden.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
-  dateModified: "2026-09-07",
+  dateModified: "2026-12-03",
   subject: "Vektoren und ihre Operationen",
 };
 
-## Die Lage eines Punktes vom Ursprung aus beschreiben
+## Punktlage ab dem Ursprung
 
-Ein Ortsvektor <Highlight>beginnt im Ursprung</Highlight> <InlineMath math="O" /> eines Koordinatensystems und endet am betrachteten Punkt. Er beschreibt damit eindeutig die Lage dieses Punktes im gewählten Koordinatensystem.
+Ein Ortsvektor <Highlight>beginnt immer im Ursprung</Highlight> <InlineMath math="O" /> eines Koordinatensystems und endet direkt am betrachteten Punkt. Weil sein Fuß fest bei <InlineMath math="(0, 0)" /> liegt, stimmen seine Komponenten genau mit den Koordinaten des Endpunkts überein.
 
 <MathVisual
   title={<>Ortsvektoren in der Koordinatenebene</>}
@@ -40,19 +39,40 @@ Ein Ortsvektor <Highlight>beginnt im Ursprung</Highlight> <InlineMath math="O" /
   }}
 />
 
-Alle drei Eigenschaften folgen aus derselben Tatsache: Der Fuß ist im Ursprung <InlineMath math="O" /> festgelegt, deshalb bestimmt **allein der Endpunkt** den Vektor.
+Beide Pfeile starten im Ursprung <InlineMath math="(0, 0)" />, sodass **allein der Endpunkt** sie voneinander unterscheidet. Aus diesem festen Startpunkt ergeben sich drei klare Merkmale:
 
-- Beginnt immer im Ursprung <InlineMath math="O" /> des Koordinatensystems
-- Endet an einem bestimmten Punkt im Koordinatensystem
-- Hat dieselben Koordinaten wie sein Endpunkt
+- Der Anfangspunkt bleibt immer im Koordinatenursprung <InlineMath math="O" /> verankert.
+- Die Pfeilspitze endet genau an dem Punkt, dessen Lage du beschreiben willst.
+- Die Komponenten des Vektors tragen dieselben Zahlen wie die Punktkoordinaten.
 
-## Ortsvektoren darstellen
+> Weil der Fußpunkt fest im Ursprung liegt, besitzt jeder Punkt in Ebene oder Raum genau einen eindeutigen Ortsvektor ohne jede Verwechslung.
 
-Liegt ein Punkt <InlineMath math="P" /> mit den Koordinaten <InlineMath math="(x, y)" /> in einer Ebene, dann lautet sein Ortsvektor **vom Ursprung** <InlineMath math="O" /> zum Punkt <InlineMath math="P" />: <InlineMath math="\overrightarrow{OP} = (x, y)" />.
+## Koordinaten in Ebene und Raum
 
-Hat der Punkt <InlineMath math="P" /> im dreidimensionalen Raum die Koordinaten <InlineMath math="(x, y, z)" />, dann ist sein Ortsvektor <InlineMath math="\overrightarrow{OP} = (x, y, z)" />.
+Dasselbe Prinzip gilt in zwei wie in drei Dimensionen, denn du übernimmst die **Koordinaten des Endpunkts** direkt in die Vektorschreibweise. Zuerst siehst du das für Punkte in der Ebene und anschließend für Punkte im Raum.
 
-In der folgenden Darstellung bezeichnen <InlineMath math="OA" />, <InlineMath math="OB" />, <InlineMath math="OC" /> und <InlineMath math="OD" /> die Ortsvektoren vom Ursprung <InlineMath math="O" /> zu den Punkten <InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" /> und <InlineMath math="D" />.
+### Paare in der Ebene
+
+Liegt ein Punkt <InlineMath math="P(x, y)" /> in der Ebene, übernimmt sein **Ortsvektor** vom Ursprung <InlineMath math="O" /> nach <InlineMath math="P" /> beide Koordinaten unmittelbar:
+
+<BlockMath math="\overrightarrow{OP} = (x, y)" />
+
+Betrachte zwei Punkte in der kartesischen Ebene, <InlineMath math="A(-3, 2)" /> und <InlineMath math="B(7, 5)" />. Da beide Pfeile im Ursprung beginnen, lauten ihre Ortsvektoren direkt:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{OA} = (-3, 2)" />
+  <BlockMath math="\overrightarrow{OB} = (7, 5)" />
+</MathContainer>
+
+Das Minuszeichen der ersten Komponente von <InlineMath math="\overrightarrow{OA}" /> verrät dir sofort, dass <InlineMath math="A" /> drei Einheiten links vom Ursprung liegt.
+
+### Drei Achsen im Raum
+
+Im dreidimensionalen Raum ergänzt ein Punkt <InlineMath math="P(x, y, z)" /> eine **dritte Höhenkoordinate**, sodass der Ortsvektor drei Einträge trägt:
+
+<BlockMath math="\overrightarrow{OP} = (x, y, z)" />
+
+In der folgenden Raumansicht zeigen <InlineMath math="OA" />, <InlineMath math="OB" />, <InlineMath math="OC" /> und <InlineMath math="OD" /> gemeinsam vom Ursprung <InlineMath math="O(0, 0, 0)" /> zu vier verschiedenen Punkten.
 
 <MathVisual
   title={<>Ortsvektoren im dreidimensionalen Raum</>}
@@ -82,30 +102,20 @@ In der folgenden Darstellung bezeichnen <InlineMath math="OA" />, <InlineMath ma
   }}
 />
 
-## Beispiele für Ortsvektoren
+Während <InlineMath math="OA" />, <InlineMath math="OB" /> und <InlineMath math="OC" /> exakt entlang der drei Koordinatenachsen bis zum Wert <InlineMath math="4" /> verlaufen, führt <InlineMath math="OD" /> schräg durch den Raum nach <InlineMath math="(3, 3, 3)" />.
 
-Die Punktkoordinaten sind zugleich die **Komponenten des Ortsvektors**, weil sein Anfangspunkt im Ursprung liegt. Lies die waagerechte und senkrechte Komponente direkt aus beiden Koordinaten ab.
+## Nutzen bei Ortung und Bahn
 
-- Punkt <InlineMath math="A" /> mit Koordinaten <InlineMath math="(-3, 2)" />
-- Punkt <InlineMath math="B" /> mit Koordinaten <InlineMath math="(7, 5)" />
+In Physik und Navigation teilen sich die Aufgaben von Ortsvektoren in zwei Bereiche: eine einzelne Position ablesen und **Änderungen zwischen zwei Positionen vergleichen**.
 
-Jeder Ortsvektor trägt dieselben Zahlen wie die Koordinaten seines Punktes, weil er vom Ursprung zu diesem Punkt zeigt:
+1. Die exakte Lage eines Objekts gegenüber einem vereinbarten Bezugspunkt festhalten.
+2. Reine Verschiebungen aus der Differenz zwischen Zielposition und Startposition bestimmen.
+3. Bewegungsabläufe übersichtlich mit Vektoraddition und Subtraktion nachvollziehen.
+4. Orte relativ zu einem gewählten Bezugsursprung angeben, etwa aus Daten eines Navigationssystems wie GPS oder Radar.
 
-- <InlineMath math="\overrightarrow{OA} = (-3, 2)" />
-- <InlineMath math="\overrightarrow{OB} = (7, 5)" />
+## Differenz als Verschiebung
 
-## Wozu Ortsvektoren dienen
-
-Die Anwendungen lassen sich in zwei Gruppen teilen: eine einzelne Lage ablesen und **zwei Lagen vergleichen**.
-
-1. Die Lage eines Punktes in einem Koordinatensystem festlegen
-2. Andere Vektoren wie Verschiebungsvektoren berechnen
-3. Aufgaben zu Positionen und Ortsänderungen übersichtlich lösen
-4. Einen Ort relativ zu einem gewählten Koordinatenursprung darstellen, auch wenn die Koordinaten aus einem Navigationssystem wie GPS stammen
-
-## Zusammenhang mit Verschiebungsvektoren
-
-Der Verschiebungsvektor ergibt sich aus der **Differenz zweier Ortsvektoren**. Sind <InlineMath math="\overrightarrow{OA}" /> und <InlineMath math="\overrightarrow{OB}" /> gegeben, dann ist der Verschiebungsvektor von <InlineMath math="A" /> nach <InlineMath math="B" />:
+Bewegt sich ein Punkt von <InlineMath math="A" /> nach <InlineMath math="B" />, berechnest du den zugehörigen Verschiebungsvektor über **Zielortsvektor minus Startortsvektor**:
 
 <BlockMath math="\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}" />
 
@@ -143,7 +153,7 @@ Der Verschiebungsvektor ergibt sich aus der **Differenz zweier Ortsvektoren**. S
   />
 </ContentBlock>
 
-Für das vorherige Beispiel ergibt sich der Verschiebungsvektor von <InlineMath math="A" /> nach <InlineMath math="B" /> so:
+Der grüne Pfeil <InlineMath math="AB" /> verbindet direkt die Spitze von <InlineMath math="OA" /> mit der Spitze von <InlineMath math="OB" /> und schließt das Dreieck der drei Pfeile. Mit <InlineMath math="A(-3, 2)" /> und <InlineMath math="B(7, 5)" /> subtrahierst du komponentenweise:
 
 <BlockMath
   math="\begin{align}
@@ -154,4 +164,4 @@ Für das vorherige Beispiel ergibt sich der Verschiebungsvektor von <InlineMath 
 \end{align}"
 />
 
-Um vom Punkt <InlineMath math="A" /> zum Punkt <InlineMath math="B" /> zu gelangen, bewegen wir uns <InlineMath math="10 \text{ Einheiten}" /> nach rechts und <InlineMath math="3 \text{ Einheiten}" /> nach oben.
+Das Ergebnis <InlineMath math="(10, 3)" /> zeigt dir unmittelbar, dass der Weg von <InlineMath math="A" /> nach <InlineMath math="B" /> genau <InlineMath math="10 \text{ Einheiten}" /> nach rechts und <InlineMath math="3 \text{ Einheiten}" /> nach oben führt. Vertauschst du dagegen die Reihenfolge der Subtraktion, erhältst du den Gegenvektor <InlineMath math="(-10, -3)" /> für den Rückweg von <InlineMath math="B" /> zurück nach <InlineMath math="A" />. Darum lohnt es sich vor dem Rechnen immer kurz zu prüfen, welcher Punkt der Startpunkt und welcher der Zielpunkt ist.

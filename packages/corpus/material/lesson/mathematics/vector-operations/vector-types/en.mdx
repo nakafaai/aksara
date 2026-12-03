@@ -1,18 +1,18 @@
 
 export const metadata = {
   title: "Vector Types",
-  description: "Compare magnitudes and directions, then study opposite, zero, and equivalent vectors through diagrams and a worked exercise.",
+  description: "Compare magnitudes and directions, then study opposite, zero, and equivalent vectors through diagrams and component checks.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-08",
   dateModified: "2026-09-24",
   subject: "Vector Operations",
 };
 
-## Vector Magnitude and Direction
+## Length and Direction Features
 
-Every nonzero vector <Highlight>has two defining features</Highlight>: **magnitude** and **direction**. The zero vector is the special case discussed later.
+Every nonzero vector <Highlight>has two defining features</Highlight>: **magnitude** and **direction**. The zero vector is the special case with zero length and no direction.
 
-On vector <InlineMath math="\overrightarrow{CD}" />, both defining features are directly visible:
+On vector <InlineMath math="\overrightarrow{CD}" />, both defining features are directly visible below:
 
 <MathVisual
   title={
@@ -46,7 +46,13 @@ On vector <InlineMath math="\overrightarrow{CD}" />, both defining features are 
 - The **magnitude of vector** <InlineMath math="\overrightarrow{CD}" /> is <InlineMath math="4 \text{ cm}" />. Magnitude tells us the vector's _size_. The magnitude of a vector <InlineMath math="\vec{v}" /> is denoted by <InlineMath math="|\vec{v}|" />. Therefore, <InlineMath math="|\overrightarrow{CD}| = 4 \text{ cm}" />.
 - The **direction of vector** <InlineMath math="\overrightarrow{CD}" /> is <InlineMath math="45^\circ" /> relative to the horizontal line. Direction distinguishes vectors from scalar quantities, which have magnitude alone. It can be expressed using angles, compass points such as Northeast, or other references.
 
-## Negative or Opposite Vector
+> Shifting an arrow's starting location without changing its length or angle never creates a new vector, because a vector's identity depends purely on its displacement components.
+
+## Opposites and Zero Length
+
+When we compare displacements along the same line, **two closely linked cases** emerge. Reversing a trip while keeping its distance unchanged creates an opposite vector, and combining an outward trip with its exact return cancels both out into the zero vector.
+
+### Opposite Arrows
 
 For a nonzero vector, its negative or opposite vector has the **same magnitude** but the **opposite direction**.
 
@@ -86,19 +92,15 @@ The arrow starting points are separated to keep the arrows visible. Translating 
 - Vectors <InlineMath math="\vec{A}" /> and <InlineMath math="-\vec{A}" /> have the same magnitude (<InlineMath math="|\vec{A}| = |-\vec{A}|" />).
 - The direction of vector <InlineMath math="-\vec{A}" /> is exactly opposite to the direction of vector <InlineMath math="\vec{A}" />. If <InlineMath math="\vec{A}" /> points in one direction, <InlineMath math="-\vec{A}" /> points in the opposite direction (<InlineMath math="180^\circ" /> difference).
 
-## Zero Vector
+### Zero Magnitude Case
 
 The zero vector is a special vector because it has **zero magnitude**. Due to its zero length, this vector **does not have a specific direction**.
 
-The zero vector can be visualized as a single point, where the initial point and terminal point coincide. The zero vector is usually denoted by <InlineMath math="\vec{0}" />.
-
-**Example**:
-
-If Andi walks <InlineMath math="100 \text{ m}" /> east, then walks back <InlineMath math="100 \text{ m}" /> west, Andi's total displacement is zero. This total displacement can be represented as the zero vector (<InlineMath math="\vec{0}" />).
+The zero vector can be visualized as a single point where the initial point and terminal point coincide, and it is denoted by <InlineMath math="\vec{0}" />. For instance, if Andi walks <InlineMath math="100 \text{ m}" /> east and then walks back <InlineMath math="100 \text{ m}" /> west, the total displacement is the zero vector <InlineMath math="\vec{0}" />:
 
 <BlockMath math="\Delta x=100\,\text{m}+(-100\,\text{m})=0\,\text{m}" />
 
-## Equivalent or Equal Vectors
+## Equal Vectors Anywhere
 
 Two vectors are **equivalent** or **equal** when their corresponding components are equal, even if their starting points differ. For nonzero vectors, this is equivalent to having the same **magnitude and direction**. The component definition also covers the zero vector, whose direction is undefined.
 
@@ -143,7 +145,9 @@ The three vectors above have the same magnitude and direction, so they are equiv
 
 Their initial points differ, but each arrow moves three units to the right and two units upward. They therefore have the same component vector <InlineMath math="(3, 2)" />.
 
-## Exercise
+## Comparing Opposite Components
+
+Having the same length is not enough to make two vectors opposite. Inspect arrows <InlineMath math="\vec{A}" /> and <InlineMath math="\vec{B}" /> sharing the tail <InlineMath math="(1, 4)" /> in the diagram below to see whether they are opposites.
 
 <MathVisual
   title={
@@ -174,20 +178,12 @@ Their initial points differ, but each arrow moves three units to the right and t
   }}
 />
 
-Is vector <InlineMath math="\vec{A}" /> the opposite vector of <InlineMath math="\vec{B}" />?
-
-**Answer**:
-
 Vector <InlineMath math="\vec{A}" /> is **not** the opposite vector of <InlineMath math="\vec{B}" />. Check the two required conditions:
 
-1.  **They must have the same magnitude**: The diagram gives <InlineMath math="\vec{A} = (-1, -4)" /> and <InlineMath math="\vec{B} = (4, 1)" />, so <InlineMath math="|\vec{A}| = |\vec{B}| = \sqrt{17}" />. This condition is satisfied.
-2.  **Their directions must be exactly opposite (<InlineMath math="180^\circ" /> apart)**: Negating both components gives <InlineMath math="-\vec{A} = (1, 4)" />. Vector <InlineMath math="\vec{B} = (4, 1)" /> has different component positions, so this condition is not satisfied.
+1.  **They must have the same magnitude**: The diagram gives <InlineMath math="\vec{A} = (-1, -4)" /> and <InlineMath math="\vec{B} = (4, 1)" />. Both share the same length <InlineMath math="\sqrt{17}" />, so the first condition holds.
+2.  **Their directions must be exactly opposite (<InlineMath math="180^\circ" /> apart)**: Negating both components gives <InlineMath math="-\vec{A} = (1, 4)" />. Vector <InlineMath math="\vec{B} = (4, 1)" /> swaps the two coordinates, so the second condition fails.
 
-Because the second condition fails, <InlineMath math="\vec{A}" /> is not the opposite vector of <InlineMath math="\vec{B}" />.
-
-How to make vectors <InlineMath math="\vec{A}" /> and <InlineMath math="\vec{B}" /> opposite?
-
-Keeping <InlineMath math="\vec{A}" /> fixed, we can make <InlineMath math="\vec{B}" /> its opposite by changing the endpoint of <InlineMath math="\vec{B}" />:
+Because the direction check fails, <InlineMath math="\vec{A}" /> is not the opposite vector of <InlineMath math="\vec{B}" />. Keeping <InlineMath math="\vec{A}" /> fixed, we can turn <InlineMath math="\vec{B}" /> into its exact opposite by moving the tip of <InlineMath math="\vec{B}" /> to match <InlineMath math="(1, 4)" />:
 
 <MathVisual
   title={
@@ -220,3 +216,5 @@ Keeping <InlineMath math="\vec{A}" /> fixed, we can make <InlineMath math="\vec{
 With the tail fixed at <InlineMath math="(1,4)" /> and the required components <InlineMath math="-\vec A=(1,4)" />, calculate the new endpoint as:
 
 <BlockMath math="(1,4)+(1,4)=(2,8)" />
+
+Now both arrows lie along the exact same straight line through <InlineMath math="(1, 4)" /> and point in opposite ways.

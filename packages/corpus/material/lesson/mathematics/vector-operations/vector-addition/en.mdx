@@ -1,25 +1,32 @@
-
-
 export const metadata = {
   title: "Vector Addition",
-    description: "Add vectors with triangle, parallelogram, polygon, and component methods, then interpret the resultant in a physical situation.",
+  description:
+    "Add vectors with triangle, parallelogram, polygon, and component methods, then interpret the resultant in a physical situation.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
-  dateModified: "2026-09-12",
+  dateModified: "2026-12-03",
   subject: "Vector and Operations",
 };
 
-## How Direction Affects a Displacement Sum
+## Direction in a Vector Sum
 
-Vector addition differs from scalar addition. In scalar addition, we only add magnitudes without considering direction. For example, <InlineMath math="2 \text{ kg}" /> of sugar plus <InlineMath math="3 \text{ kg}" /> of sugar equals <InlineMath math="5 \text{ kg}" /> of sugar. However, in vector addition, we must consider both magnitude and direction.
+Vector addition works differently from ordinary scalar addition. With scalars, you simply add raw amounts, so <InlineMath math="2 \text{ kg}" /> of sugar plus <InlineMath math="3 \text{ kg}" /> of sugar always equals <InlineMath math="5 \text{ kg}" />.
 
-For instance, if someone walks <InlineMath math="2 \text{ m}" /> east and then <InlineMath math="3 \text{ m}" /> west, the result differs from walking <InlineMath math="2 \text{ m}" /> east and then <InlineMath math="3 \text{ m}" /> east again. The result of vector addition is called the **resultant vector**.
+With vectors, both size and direction shape the outcome. Walking <InlineMath math="2 \text{ m}" /> east then <InlineMath math="3 \text{ m}" /> west leaves you in a completely different spot than walking <InlineMath math="2 \text{ m}" /> east then <InlineMath math="3 \text{ m}" /> east again. The combined arrow is the **resultant vector**.
 
-## Vector Addition Using the Triangle Method
+> Adding vectors combines the net effect of separate movements at once, so arrows pointing against each other partially cancel instead of always adding their lengths.
 
-1. Draw the first vector <InlineMath math="\vec{a}" />
-2. Translate the second vector <InlineMath math="\vec{b}" /> until its tail is at the tip of the first vector
-3. Draw the resultant from the tail of the first vector to the tip of the second
+## Graphical Addition Methods
+
+Before calculating with coordinates, you can draw the resultant through **three geometric constructions**. All three yield the exact same resultant arrow and match different starting arrangements.
+
+### Triangle Method
+
+The triangle method places two arrows **head to tail in sequence**:
+
+1. Draw the first vector <InlineMath math="\vec{a}" />.
+2. Slide the second vector <InlineMath math="\vec{b}" /> parallel until its tail meets the tip of <InlineMath math="\vec{a}" />.
+3. Draw the resultant straight from the first tail to the second tip.
 
 <ContentBlock>
   <MathVisual
@@ -49,21 +56,20 @@ For instance, if someone walks <InlineMath math="2 \text{ m}" /> east and then <
   />
 </ContentBlock>
 
-Mathematically, if <InlineMath math="\overrightarrow{AB}" /> and <InlineMath math="\overrightarrow{BC}" /> are two vectors, then:
+The green arrow closes the triangle from the tail of <InlineMath math="a" /> to the tip of <InlineMath math="b" />. Written with endpoints <InlineMath math="\overrightarrow{AB}" /> and <InlineMath math="\overrightarrow{BC}" />, vector addition is also commutative:
 
-<BlockMath math="\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC} = \vec{a} + \vec{b}" />
+<MathContainer>
+  <BlockMath math="\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC} = \vec{a} + \vec{b}" />
+  <BlockMath math="\vec{a} + \vec{b} = \vec{b} + \vec{a}" />
+</MathContainer>
 
-Vector addition satisfies the **commutative property**:
+### Parallelogram Method
 
-<BlockMath math="\vec{a} + \vec{b} = \vec{b} + \vec{a}" />
+When two forces or velocities act at the same point, the parallelogram method finds their sum without shifting either tail:
 
-## Vector Addition Using the Parallelogram Method
-
-Another method for adding vectors is the parallelogram method. The steps are:
-
-1. Draw both vectors with their tails coinciding
-2. Create a parallelogram using the two vectors as sides
-3. The resultant vector is the diagonal of the parallelogram passing through the common origin of both vectors
+1. Draw both vectors starting from one shared origin.
+2. Complete opposite parallel sides to build a parallelogram.
+3. Draw the diagonal from the shared origin as the resultant vector.
 
 <ContentBlock>
   <MathVisual
@@ -100,11 +106,11 @@ Another method for adding vectors is the parallelogram method. The steps are:
   />
 </ContentBlock>
 
-This method also satisfies the **commutative property**, so the order of addition does not affect the result.
+Both the upper and lower paths around the diagonal end at <InlineMath math="(7, 6)" />, giving a direct visual proof of the **commutative property** that swapping <InlineMath math="a" /> and <InlineMath math="b" /> never changes the sum.
 
-## Addition Using the Polygon Method
+### Polygon Chain Method
 
-To add more than two vectors, we can use the polygon method. The principle is that the tip of the previous vector <Highlight>meets the tail of the next vector</Highlight>. The resultant vector connects the tail of the first vector to the tip of the last vector.
+To add three or more vectors, chain them so each tip <Highlight>meets the tail of the next vector</Highlight>. The resultant connects the very first tail straight to the very last tip.
 
 <MathVisual
   title={<>Adding Three Vectors Using the Polygon Method</>}
@@ -141,21 +147,16 @@ To add more than two vectors, we can use the polygon method. The principle is th
   }}
 />
 
-Vector addition using the polygon method also satisfies the associative property:
+Chained addition obeys the **associative property**, so you can add any two vectors first into an intermediate resultant <InlineMath math="R_1" /> and then add the third vector:
 
 <BlockMath math="\vec{A} + (\vec{B} + \vec{C}) = (\vec{A} + \vec{B}) + \vec{C}" />
 
-To add three vectors using the parallelogram method, we can:
-
-1. Add two vectors first to get the resultant <InlineMath math="R_1" />
-2. Add <InlineMath math="R_1" /> to the third vector to get the final resultant <InlineMath math="R_2" />
-
-In the following two diagrams, <InlineMath math="A=(3,1,0)" />, <InlineMath math="B=(1,3,0)" />, and <InlineMath math="C=(0,1,3)" />. The intermediate sums are <InlineMath math="B+C=(1,4,3)" /> and <InlineMath math="A+B=(4,4,0)" />. Both groupings give <InlineMath math="A+B+C=(4,5,3)" />.
+Test this grouping rule with <InlineMath math="A=(3,1,0)" />, <InlineMath math="B=(1,3,0)" />, and <InlineMath math="C=(0,1,3)" />. The first grouping forms <InlineMath math="B+C=(1,4,3)" /> first and places it at the tip of <InlineMath math="A" />.
 
 <ContentBlock>
   <MathVisual
     title={<>Add <InlineMath math="B" /> and <InlineMath math="C" /> First</>}
-    description={<>The vector <InlineMath math="B+C" /> starts at the tip of A and reaches the final endpoint.</>}
+    description={<>The vector <InlineMath math="B+C" /> starts at the tip of <InlineMath math="A" /> and reaches the final endpoint.</>}
     labels={{
       "l1": <InlineMath math="A" />,
       "l2": <InlineMath math="B+C" />,
@@ -180,9 +181,11 @@ In the following two diagrams, <InlineMath math="A=(3,1,0)" />, <InlineMath math
   />
 </ContentBlock>
 
+That route reaches <InlineMath math="(4, 5, 3)" />. Compare it with grouping <InlineMath math="A+B=(4,4,0)" /> first and then attaching <InlineMath math="C" /> to its tip.
+
 <ContentBlock>
   <MathVisual
-    title={<>Add A and <InlineMath math="B" /> First</>}
+    title={<>Add <InlineMath math="A" /> and <InlineMath math="B" /> First</>}
     description={<>The vector <InlineMath math="C" /> starts at the tip of <InlineMath math="A+B" /> and reaches the same endpoint.</>}
     labels={{
       "l1": <InlineMath math="A+B" />,
@@ -209,9 +212,13 @@ In the following two diagrams, <InlineMath math="A=(3,1,0)" />, <InlineMath math
   />
 </ContentBlock>
 
-## Vector Addition by Components
+Both 3D paths arrive at the exact same endpoint, proving visually that either grouping yields one unique resultant:
 
-Add **components along the same axis**. Combine horizontal with horizontal and vertical with vertical.
+<BlockMath math="A + B + C = (4, 5, 3)" />
+
+## Adding Axis Components
+
+When working with coordinates, simply add **components along the same axis**. Combine horizontal entries with horizontal entries, and vertical or spatial entries with their matching axes.
 
 <MathVisual
   title={<>Vector Addition by Components</>}
@@ -252,22 +259,21 @@ Add **components along the same axis**. Combine horizontal with horizontal and v
   }}
 />
 
-If <InlineMath math="\vec{a} = (a_x, a_y)" /> and <InlineMath math="\vec{b} = (b_x, b_y)" />, then:
+For plane vectors <InlineMath math="\vec{a} = (a_x, a_y)" /> and <InlineMath math="\vec{b} = (b_x, b_y)" />, sum each pair directly, as with <InlineMath math="(-3, 3)" /> and <InlineMath math="(4, 2)" />:
 
-<BlockMath math="\vec{a} + \vec{b} = (a_x + b_x, a_y + b_y)" />
+<MathContainer>
+  <BlockMath math="\vec{a} + \vec{b} = (a_x + b_x, a_y + b_y)" />
+  <BlockMath math="\vec{a} + \vec{b} = (-3, 3) + (4, 2) = (1, 5)" />
+</MathContainer>
 
-Example:
-
-<BlockMath math="\vec{a} + \vec{b} = (-3, 3) + (4, 2) = (1, 5)" />
-
-Addition by components gives the same result as graphical addition.
+Componentwise addition always produces the exact same resultant arrow as triangle or parallelogram drawing.
 
 ## Boat Velocity in a River
 
-Vector addition can determine the velocity of a boat crossing a river:
+Vector addition models how a river current alters a boat's path:
 
-1. If the river current velocity is zero, the boat's velocity relative to the shore equals its velocity relative to the water
-2. If the river current velocity is nonzero, the boat's velocity relative to the shore is the vector sum of its water-relative velocity and the current velocity. Whether its direction, magnitude, or both change depends on the current's direction
+1. When the current velocity is zero, the boat's velocity relative to the bank equals its velocity relative to the water.
+2. When the current flows, the boat's bank-relative velocity is the vector sum of its water-relative velocity and the current, changing direction, speed, or both.
 
 <ContentBlock>
   <MathVisual
@@ -297,27 +303,28 @@ Vector addition can determine the velocity of a boat crossing a river:
   />
 </ContentBlock>
 
-In this diagram, take the horizontal axis along the current and the vertical axis across the river. Suppose the boat velocity relative to the water is <InlineMath math="(0,4)\,\text{m/s}" /> and the current velocity is <InlineMath math="(3,0)\,\text{m/s}" />. Add the components to find the **velocity relative to the shore**:
+Take the horizontal axis downstream and the vertical axis straight across. With boat velocity <InlineMath math="(0,4)\,\text{m/s}" /> and current velocity <InlineMath math="(3,0)\,\text{m/s}" />, adding components gives the **velocity relative to the shore**:
 
 <MathContainer>
   <BlockMath math="\vec v_R=(0+3,4+0)\,\text{m/s}=(3,4)\,\text{m/s}" />
   <BlockMath math="|\vec v_R|=\sqrt{3^2+4^2}\,\text{m/s}=\sqrt{25}\,\text{m/s}=5\,\text{m/s}" />
 </MathContainer>
 
-The boat moves across the river while drifting with the current. Its speed relative to the shore is <InlineMath math="5\,\text{m/s}" />, rather than <InlineMath math="4+3=7\,\text{m/s}" />, because the two velocities are perpendicular.
+The boat crosses diagonally at <InlineMath math="5\,\text{m/s}" />, not <InlineMath math="7\,\text{m/s}" />, because the two velocities act at right angles. You add consecutive journey legs the same way to find net displacement.
 
-A sequence of displacement vectors can likewise be added. Its resultant gives the net displacement. Route length and the shortest route must be determined from the path of the journey.
+## Comparing Scalar and Vector
 
-## Difference Between Scalar and Vector Addition
+Both scalar addition and vector addition produce one unique answer for fixed inputs. The key contrast is that a scalar carries only size, while a **nonzero vector also carries direction**, so reversing a vector changes the input and alters the resultant.
 
-Both scalar addition and vector addition produce a unique result for fixed inputs. The difference is that a scalar is described by one value, while a nonzero vector also carries direction. Changing a vector's direction therefore changes the input and can change the resultant.
+For scalar sugar masses, numbers always add directly:
 
-**Example of scalar addition**:
+<BlockMath math="3 \text{ kg} + 4 \text{ kg} = 7 \text{ kg}" />
 
-For sugar, <InlineMath math="3 \text{ kg} + 4 \text{ kg} = 7 \text{ kg}" />.
+For vector displacements, the sum depends on whether the steps point together or oppose each other:
 
-**Example of vector addition**:
+<MathContainer>
+  <BlockMath math="3 \text{ m east} + 4 \text{ m east} = 7 \text{ m east}" />
+  <BlockMath math="3 \text{ m east} + 4 \text{ m west} = 1 \text{ m west}" />
+</MathContainer>
 
-For displacement in the same direction, <InlineMath math="3 \text{ m east} + 4 \text{ m east} = 7 \text{ m east}" />. In opposite directions, <InlineMath math="3 \text{ m east} + 4 \text{ m west} = 1 \text{ m west}" />.
-
-Vector addition calculates resultant displacement, velocity, acceleration, and force.
+Tracking direction makes vector addition essential whenever you combine displacements, velocities, accelerations, or forces.
