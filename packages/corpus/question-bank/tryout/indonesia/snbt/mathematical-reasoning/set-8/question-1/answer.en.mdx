@@ -1,6 +1,16 @@
-You're looking for the longest daily run of the small stove that keeps the gas cost per day at most <InlineMath math="\text{Rp}30{,}000" /> from <InlineMath math="16" /> July. Here's the plan: for each cylinder size, find **the fewest days the cylinder must last**, turn that into a limit on daily gas use, then turn that into a limit on hours. Finally, compare the two sizes.
+# Given
 
-# Gas used per day
+The big stove burns <InlineMath math="0.3\text{ kg}" /> per hour for **<InlineMath math="3\text{ hours}" />** and the small stove burns <InlineMath math="0.1\text{ kg}" /> per hour for a whole number <InlineMath math="h" /> hours. From <InlineMath math="16" /> July, the <InlineMath math="5.5\text{ kg}" /> cylinder costs <InlineMath math="\text{Rp}93{,}000" /> and the <InlineMath math="12\text{ kg}" /> cylinder costs <InlineMath math="\text{Rp}224{,}000" />. Leftover gas below one day's use is lost at morning swaps, and **daily cost cannot exceed <InlineMath math="\text{Rp}30{,}000" />**.
+
+# Asked
+
+For how many hours at most can the small stove run each day from <InlineMath math="16" /> July if Bu Sari picks the better cylinder size?
+
+# Solution
+
+> Find the minimum whole number of days each cylinder must last to stay within <InlineMath math="\text{Rp}30{,}000" /> per day, then convert that daily gas cap into maximum hours for the small stove.
+
+## Gas used per day
 
 The big stove burns <InlineMath math="0.3\text{ kg}" /> per hour for <InlineMath math="3\text{ hours}" />. The small stove burns <InlineMath math="0.1\text{ kg}" /> per hour for <InlineMath math="h" /> hours. The daily use is the sum of the two:
 
@@ -8,7 +18,7 @@ The big stove burns <InlineMath math="0.3\text{ kg}" /> per hour for <InlineMath
 
 The longer the small stove runs, the larger <InlineMath math="d" /> gets. The cylinder is then swapped sooner, so **the cost per day goes up**. That's why you want the largest <InlineMath math="h" /> that still meets the cost limit.
 
-# The twelve kilogram cylinder
+## The twelve kilogram cylinder
 
 Say a <InlineMath math="12\text{ kg}" /> cylinder lasts <InlineMath math="n" /> days. From <InlineMath math="16" /> July it costs <InlineMath math="\text{Rp}224{,}000" />, so its cost per day is <InlineMath math="\tfrac{224{,}000}{n}" /> rupiah. The cost condition is:
 
@@ -27,7 +37,7 @@ h&\le6
 
 Check both sides of the limit. For <InlineMath math="h=6" />, the daily use is <InlineMath math="1.5\text{ kg}" />. The gas runs out exactly after <InlineMath math="8" /> days, so the cost is <InlineMath math="\tfrac{224{,}000}{8}=28{,}000" /> rupiah per day. For <InlineMath math="h=7" />, the daily use is <InlineMath math="1.6\text{ kg}" />. After <InlineMath math="7" /> days, <InlineMath math="12-11.2=0.8\text{ kg}" /> is left, which is less than <InlineMath math="1.6\text{ kg}" />. The cylinder gets swapped, and the cost is <InlineMath math="\tfrac{224{,}000}{7}=32{,}000" /> rupiah per day, over the limit.
 
-# The five and a half kilogram cylinder
+## The five and a half kilogram cylinder
 
 At <InlineMath math="\text{Rp}93{,}000" />, a <InlineMath math="5.5\text{ kg}" /> cylinder has to last at least <InlineMath math="\tfrac{93{,}000}{30{,}000}=3.1" /> days. Days are whole, so this cylinder has to last **at least four days**:
 
@@ -54,10 +64,14 @@ The chart below works out the gas cost per day from <InlineMath math="16" /> Jul
   valueLabel="Cost per day (rupiah)"
 />
 
-# Choosing the cylinder size
+In the chart, the <InlineMath math="12\text{ kg}" /> bar stays below <InlineMath math="\text{Rp}30{,}000" /> through <InlineMath math="6" /> hours (<InlineMath math="\text{Rp}28{,}000" />) and jumps to <InlineMath math="\text{Rp}32{,}000" /> at <InlineMath math="7" /> hours, beating the <InlineMath math="5.5\text{ kg}" /> cylinder's <InlineMath math="4" />-hour ceiling.
+
+## Choosing the cylinder size
 
 The <InlineMath math="12\text{ kg}" /> cylinder allows up to <InlineMath math="6" /> hours, while the <InlineMath math="5.5\text{ kg}" /> cylinder allows only <InlineMath math="4" /> hours. Bu Sari gets to choose, so **the looser of the two limits decides**: <InlineMath math="6" /> hours with the <InlineMath math="12\text{ kg}" /> cylinder.
 
 The usual wrong answers each skip a step. You get <InlineMath math="7" /> if you work from the price per kilogram, as if a cylinder could last part of a day. You get <InlineMath math="8" /> if you round <InlineMath math="7\tfrac{7}{15}" /> down to <InlineMath math="7" /> days. You get <InlineMath math="4" /> if you only check the <InlineMath math="5.5\text{ kg}" /> cylinder. You get <InlineMath math="15" /> if you forget the gas the big stove uses.
 
-So the small stove can run for at most <InlineMath math="6" /> hours a day, with the <InlineMath math="12\text{ kg}" /> cylinder.
+# Answer
+
+The small stove can run for at most **<InlineMath math="6" /> hours** per day using the <InlineMath math="12\text{ kg}" /> cylinder.

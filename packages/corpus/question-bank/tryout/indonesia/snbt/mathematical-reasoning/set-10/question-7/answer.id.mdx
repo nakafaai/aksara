@@ -1,6 +1,18 @@
-Setiap pernyataan menguji satu aturan kredit yang berbeda: urutan cicilan, **lompatan bunga** setelah tenor <InlineMath math="12" /> bulan, pembulatan, dan pelunasan dipercepat. Rencananya begini: tulis dulu rumus cicilan secara umum, lalu nilai setiap pernyataan dengan buktinya sendiri.
+# Diketahui
 
-# Rumus cicilan
+Kredit toko ponsel memakai **pokok kredit <InlineMath math="\text{Rp}4{.}800{.}000{,}00" /> untuk tenor <InlineMath math="3" /> sampai <InlineMath math="24" /> bulan**, dengan bunga tetap <InlineMath math="1{,}5\%" /> per bulan pada tenor <InlineMath math="3" /> sampai <InlineMath math="12" /> bulan dan <InlineMath math="2{,}5\%" /> per bulan pada tenor <InlineMath math="13" /> sampai <InlineMath math="24" /> bulan.
+
+Setiap cicilan dibulatkan ke atas ke kelipatan <InlineMath math="\text{Rp}1{.}000{,}00" />, dan pelunasan dipercepat hanya menagih sisa pokok ditambah denda <InlineMath math="3\%" /> tanpa bunga bulan tersisa.
+
+# Ditanyakan
+
+Manakah di antara keempat pernyataan tentang pilihan tenor dan pelunasan kredit toko yang bernilai benar atau salah?
+
+# Penyelesaian
+
+> Tuliskan rumus umum cicilan terhadap tenor dan suku bunga terlebih dahulu supaya perilaku turunnya cicilan, lompatan bunga di bulan ketiga belas, efek pembulatan, dan penghematan pelunasan dipercepat dapat dibuktikan langsung.
+
+## Rumus cicilan
 
 Misalkan tenornya <InlineMath math="n" /> bulan dan bunganya <InlineMath math="r" /> per bulan. Total bunga adalah <InlineMath math="4{.}800{.}000\cdot r\cdot n" />, jadi saat dibagi <InlineMath math="n" />, **bunga per bulan tidak bergantung pada tenor**.
 
@@ -11,11 +23,15 @@ Misalkan tenornya <InlineMath math="n" /> bulan dan bunganya <InlineMath math="r
 
 Untuk <InlineMath math="r=1{,}5\%" />, suku kedua bernilai <InlineMath math="72{.}000" />. Untuk <InlineMath math="r=2{,}5\%" />, suku kedua bernilai <InlineMath math="120{.}000" />.
 
-# Tenor sampai dua belas bulan
+## Tenor sampai dua belas bulan
 
-Untuk tenor <InlineMath math="3" /> sampai <InlineMath math="12" /> bulan, suku <InlineMath math="72{.}000" /> tetap, sedangkan <InlineMath math="\tfrac{4{.}800{.}000}{n}" /> mengecil saat <InlineMath math="n" /> membesar. Selisih terkecil antara dua tenor berurutan terjadi pada tenor <InlineMath math="11" /> dan <InlineMath math="12" />, yaitu <InlineMath math="\tfrac{4{.}800{.}000}{11}-\tfrac{4{.}800{.}000}{12}=36{.}363{,}63\ldots" />. Selisih ini jauh di atas <InlineMath math="1{.}000" />, jadi **pembulatan ke atas tidak bisa membuat dua cicilan sama**. Pernyataan pertama benar.
+Untuk tenor <InlineMath math="3" /> sampai <InlineMath math="12" /> bulan, suku <InlineMath math="72{.}000" /> tetap, sedangkan <InlineMath math="\tfrac{4{.}800{.}000}{n}" /> mengecil saat <InlineMath math="n" /> membesar. Selisih terkecil antara dua tenor berurutan terjadi antara tenor <InlineMath math="11" /> dan <InlineMath math="12" />.
 
-# Lompatan bunga di tenor tiga belas bulan
+<BlockMath math="\frac{4{.}800{.}000}{11}-\frac{4{.}800{.}000}{12}=36{.}363{,}63\ldots" />
+
+Selisih ini jauh di atas <InlineMath math="1{.}000" />, jadi **pembulatan ke atas tidak bisa membuat dua cicilan sama**. Pernyataan pertama benar.
+
+## Lompatan bunga di tenor tiga belas bulan
 
 Tenor <InlineMath math="13" /> bulan sudah memakai bunga <InlineMath math="2{,}5\%" /> per bulan.
 
@@ -24,9 +40,7 @@ Tenor <InlineMath math="13" /> bulan sudah memakai bunga <InlineMath math="2{,}5
 \text{cicilan tenor } 13 &= 369{.}230{,}76\ldots+120{.}000=489{.}230{,}76\ldots
 \end{aligned}" />
 
-Setelah dibulatkan, cicilan tenor <InlineMath math="13" /> bulan menjadi <InlineMath math="490{.}000" />. Tenornya lebih panjang, tetapi **kenaikan bunga per bulan lebih besar** daripada penurunan bagian pokoknya. Pernyataan kedua salah.
-
-Grafik berikut menggambar cicilan untuk setiap tenor. Batangnya turun terus sampai tenor <InlineMath math="12" /> bulan, lalu **melompat naik pada tenor <InlineMath math="13" />** karena bunga per bulan berubah dari <InlineMath math="1{,}5\%" /> menjadi <InlineMath math="2{,}5\%" />.
+Setelah dibulatkan, cicilan tenor <InlineMath math="13" /> bulan menjadi <InlineMath math="490{.}000" />. Tenornya lebih panjang, tetapi **kenaikan bunga per bulan lebih besar** daripada penurunan bagian pokoknya. Pernyataan kedua salah. Grafik berikut menampilkan cicilan untuk seluruh tenor yang tersedia.
 
 <Chart
   title={<>Cicilan per bulan menurut tenor</>}
@@ -37,20 +51,31 @@ Grafik berikut menggambar cicilan untuk setiap tenor. Batangnya turun terus samp
   valueLabel="Cicilan (rupiah)"
 />
 
-# Pembulatan pada tenor sembilan bulan
+Terlihat jelas pada grafik bahwa **batang cicilan terus turun hingga tenor <InlineMath math="12" />, lalu melompat naik pada tenor <InlineMath math="13" />** saat tarif bunga berganti dari <InlineMath math="1{,}5\%" /> menjadi <InlineMath math="2{,}5\%" />.
 
-Cicilan tenor <InlineMath math="9" /> bulan sebelum dibulatkan adalah <InlineMath math="\tfrac{4{.}800{.}000}{9}+72{.}000=605{.}333{,}33\ldots" />, lalu dibulatkan menjadi <InlineMath math="606{.}000" />.
+## Pembulatan pada tenor sembilan bulan
+
+Bandingkan sembilan kali cicilan yang sudah dibulatkan ke atas (<InlineMath math="606{.}000" />) dengan jumlah pokok dan bunga sebelum pembulatan.
 
 <BlockMath math="\begin{aligned}
+\text{cicilan sebelum dibulatkan} &= \frac{4{.}800{.}000}{9}+72{.}000=605{.}333{,}33\ldots\\
 \text{jumlah semua cicilan} &= 9\cdot606{.}000=5{.}454{.}000\\
 \text{pokok ditambah bunga} &= 4{.}800{.}000+648{.}000=5{.}448{.}000
 \end{aligned}" />
 
 Ada selisih <InlineMath math="6{.}000" /> karena **setiap cicilan dibulatkan ke atas**. Pernyataan ketiga salah.
 
-# Pelunasan dipercepat
+## Pelunasan dipercepat
 
-Bandingkan satu bulan yang belum dijalani. Jika cicilan tetap dibayar, bulan itu menelan satu cicilan, yaitu paling sedikit <InlineMath math="\tfrac{4{.}800{.}000}{n}+4{.}800{.}000\cdot r" />. Jika dilunasi lebih cepat, bulan itu hanya menelan bagian pokoknya ditambah denda, yaitu <InlineMath math="1{,}03\cdot\tfrac{4{.}800{.}000}{n}" />. Selisihnya paling sedikit <InlineMath math="4{.}800{.}000\cdot r-0{,}03\cdot\tfrac{4{.}800{.}000}{n}" />.
+Bandingkan biaya satu bulan yang belum dijalani antara meneruskan cicilan dan melunasi pokoknya lebih cepat dengan denda <InlineMath math="3\%" />.
+
+<BlockMath math="\begin{aligned}
+\text{biaya meneruskan cicilan} &\ge \frac{4{.}800{.}000}{n}+4{.}800{.}000\cdot r\\
+\text{biaya pelunasan cepat} &= 1{,}03\cdot\frac{4{.}800{.}000}{n}\\
+\text{hemat per bulan sisa} &\ge 4{.}800{.}000\cdot r-0{,}03\cdot\frac{4{.}800{.}000}{n}
+\end{aligned}" />
+
+Batas terkecil suku bunga bulanan dan batas terbesar dendanya untuk <InlineMath math="n\ge3" /> ditunjukkan di bawah ini.
 
 <BlockMath math="\begin{aligned}
 4{.}800{.}000\cdot r &\ge 4{.}800{.}000\cdot1{,}5\%=72{.}000\\
@@ -59,4 +84,6 @@ Bandingkan satu bulan yang belum dijalani. Jika cicilan tetap dibayar, bulan itu
 
 Jadi setiap bulan yang dilunasi lebih cepat menghemat paling sedikit <InlineMath math="72{.}000-48{.}000=24{.}000" />. Karena **penghematan itu positif untuk setiap tenor dan setiap bulan sisa**, seluruh pembayaran selalu lebih kecil. Pernyataan keempat benar.
 
-Jadi, pernyataan pertama **benar**, kedua **salah**, ketiga **salah**, dan keempat **benar**.
+# Jawaban
+
+**Pernyataan pertama benar, pernyataan kedua salah, pernyataan ketiga salah, dan pernyataan keempat benar**.

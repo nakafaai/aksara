@@ -1,15 +1,27 @@
-Kamu mencari tidur efektif minimal pada Senin malam berikutnya. Malam itu harus memenuhi target <InlineMath math="480" /> menit **dan** melunasi utang yang tersisa dari pekan ini. Rencananya: hitung tidur efektif setiap malam, telusuri utang malam demi malam dengan aturan nol, lalu tambahkan target satu malam. Semua waktu dalam menit.
+# Diketahui
 
-# Tidur efektif setiap malam
+Aplikasi melanjutkan pencatatan utang tidur dari pekan pada tabel ke pekan berikutnya dengan **target tidur efektif <InlineMath math="480" /> menit per malam**. Utang dimulai dari nol sebelum Senin malam dan tidak pernah bernilai negatif. Semua waktu di bawah ini dalam menit.
 
-Waktu di tempat tidur dihitung dari jam mulai tidur sampai jam bangun. Jika mulai sebelum tengah malam, hitung dulu sampai pukul 24.00. Contohnya Selasa: <InlineMath math="30" /> menit sampai 24.00 ditambah <InlineMath math="360" /> menit sampai 06.00, jadi <InlineMath math="390" /> menit. **Rabu dimulai setelah tengah malam**, jadi langsung dari 00.20 sampai 06.50, yaitu <InlineMath math="390" /> menit. Setelah dikurangi waktu terjaga, hasilnya sebagai berikut.
+# Ditanyakan
+
+Berapa menit tidur efektif paling sedikit pada Senin malam pekan berikutnya agar utang tidur menjadi nol setelah malam itu?
+
+# Penyelesaian
+
+> Hitung dulu tidur efektif setiap malam pekan pertama lalu telusuri utang tidur secara berurutan dengan batas bawah nol, kemudian jumlahkan sisa utang Minggu malam dengan target Senin malam.
+
+## Tidur efektif setiap malam
+
+Waktu di tempat tidur dihitung dari jam mulai tidur sampai jam bangun. Jika mulai sebelum tengah malam, hitung dulu sampai pukul 24.00.
+
+Contohnya Selasa: <InlineMath math="30" /> menit sampai 24.00 ditambah <InlineMath math="360" /> menit sampai 06.00, jadi <InlineMath math="390" /> menit. **Rabu dimulai setelah tengah malam**, jadi langsung dari 00.20 sampai 06.50, yaitu <InlineMath math="390" /> menit. Setelah dikurangi waktu terjaga, hasilnya sebagai berikut.
 
 | Hari | Senin | Selasa | Rabu | Kamis | Jumat | Sabtu | Minggu |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Di tempat tidur | <InlineMath math="520" /> | <InlineMath math="390" /> | <InlineMath math="390" /> | <InlineMath math="540" /> | <InlineMath math="360" /> | <InlineMath math="630" /> | <InlineMath math="600" /> |
 | Tidur efektif | <InlineMath math="500" /> | <InlineMath math="375" /> | <InlineMath math="380" /> | <InlineMath math="515" /> | <InlineMath math="360" /> | <InlineMath math="600" /> | <InlineMath math="560" /> |
 
-# Utang tidur malam demi malam
+## Utang tidur malam demi malam
 
 Setiap malam, utang baru sama dengan utang lama ditambah <InlineMath math="480" /> dikurangi tidur efektif. **Kalau hasilnya negatif, utangnya ditulis nol**, karena kelebihan tidur tidak disimpan.
 
@@ -25,13 +37,20 @@ Setiap malam, utang baru sama dengan utang lama ditambah <InlineMath math="480" 
 
 Utang setelah Minggu malam adalah <InlineMath math="90" /> menit. Hanya Senin malam yang terkena aturan nol, sehingga kelebihan <InlineMath math="20" /> menit itu terbuang.
 
-# Tidur yang diperlukan pada Senin malam berikutnya
+## Tidur yang diperlukan pada Senin malam berikutnya
 
 Agar utang menjadi nol, tidur efektif harus menutup target malam itu dan seluruh utang lama.
 
 <BlockMath math="90+480-x\le0\ \Rightarrow\ x\ge570" />
 
-Cek: dengan <InlineMath math="570" /> menit, utangnya <InlineMath math="90+480-570=0" />. Dengan <InlineMath math="569" /> menit, utangnya masih <InlineMath math="1" /> menit. Jadi **paling sedikit <InlineMath math="570" /> menit**, yaitu <InlineMath math="9" /> jam <InlineMath math="30" /> menit.
+Coba periksa nilai batasnya:
+
+<BlockMath math="\begin{aligned}
+x=570 &: 90+480-570=0 \\
+x=569 &: 90+480-569=1
+\end{aligned}" />
+
+Jadi diperlukan **paling sedikit <InlineMath math="570" /> menit**, yaitu <InlineMath math="9" /> jam <InlineMath math="30" /> menit.
 
 Grafik berikut mengikuti utang tidur sampai Senin malam pekan berikutnya. **Utang <InlineMath math="90" /> menit dari Minggu baru habis** jika Senin malam berikutnya memberi <InlineMath math="570" /> menit tidur efektif.
 
@@ -44,11 +63,15 @@ Grafik berikut mengikuti utang tidur sampai Senin malam pekan berikutnya. **Utan
   valueLabel="Utang tidur (menit)"
 />
 
-# Jebakan yang perlu dihindari
+Turunnya batang utang dari <InlineMath math="90" /> menit pada Minggu ke <InlineMath math="0" /> pada Senin berikutnya memperlihatkan pelunasan penuh seluruh utang beserta target malam itu.
+
+## Jebakan yang perlu dihindari
 
 Jawaban lain muncul kalau **utang dihitung dengan selisih total saja** atau targetnya terlupa.
 
 - Selisih total <InlineMath math="7\times480-3{.}290=70" /> mengabaikan aturan nol pada Senin malam, sehingga memberi <InlineMath math="480+70=550" /> menit.
 - Menjawab <InlineMath math="90" /> hanya melunasi utang lama dan lupa bahwa Senin malam itu sendiri juga punya target <InlineMath math="480" /> menit.
 
-Jadi, pengguna memerlukan tidur efektif paling sedikit <InlineMath math="570" /> menit pada Senin malam pekan berikutnya.
+# Jawaban
+
+**Pengguna memerlukan tidur efektif paling sedikit <InlineMath math="570" /> menit pada Senin malam pekan berikutnya**.

@@ -1,6 +1,18 @@
-Du suchst die Zahl der Becherkartons für alle fünf Stationen. Entscheidend ist Regel zwei: **Jede Station bekommt ihre eigenen ganzen Kartons**. Der Plan: Berechne die geplanten Becher jeder Station, runde Station für Station auf ganze Kartons auf und addiere dann die Kartons aller fünf Stationen.
+# Gegeben
 
-# Geplante Becher jeder Station
+An den fünf Wasserstationen werden nacheinander <InlineMath math="1{.}200" />, <InlineMath math="1{.}180" />, <InlineMath math="1{.}140" />, <InlineMath math="1{.}100" /> und <InlineMath math="1{.}050" /> Läufer erwartet, mit **<InlineMath math="1" /> Becher pro Läufer an Station <InlineMath math="1" /> und <InlineMath math="2" /> sowie <InlineMath math="2" /> Bechern pro Läufer an Station <InlineMath math="3" /> bis <InlineMath math="5" />**.
+
+Jede Station plant den erwarteten Verbrauch plus <InlineMath math="10\%" /> Reserve und erhält ganze Kartons zu je <InlineMath math="100" /> Bechern, die nicht auf andere Stationen verteilt werden dürfen.
+
+# Gesucht
+
+Wie viele Becherkartons müssen die Organisatoren für alle fünf Stationen bereitstellen?
+
+# Lösung
+
+> Berechne die geplanten Becher jeder Station samt zehn Prozent Reserve, runde den Bedarf jeder Station getrennt auf ganze Kartons auf und addiere alle fünf Werte.
+
+## Geplante Becher jeder Station
 
 An den Stationen <InlineMath math="1" /> und <InlineMath math="2" /> nimmt jeder Läufer <InlineMath math="1" /> Becher, an den Stationen <InlineMath math="3" /> bis <InlineMath math="5" /> dagegen **nimmt jeder Läufer zwei Becher**. Die Reserve von <InlineMath math="10\%" /> macht die geplanten Becher zu <InlineMath math="110\%" /> des erwarteten Verbrauchs.
 
@@ -12,7 +24,7 @@ An den Stationen <InlineMath math="1" /> und <InlineMath math="2" /> nimmt jeder
 \text{Station 5} &= 1{,}1\cdot(2\cdot1{.}050)=1{,}1\cdot2{.}100=2{.}310
 \end{aligned}" />
 
-# Ganze Kartons für jede Station
+## Ganze Kartons für jede Station
 
 Ein Karton enthält <InlineMath math="100" /> Becher, und sein Inhalt darf nicht an eine andere Station gehen. Jede Station braucht also ihre geplanten Becher geteilt durch <InlineMath math="100" />, **aufgerundet**, auch wenn der Überschuss winzig ist.
 
@@ -28,7 +40,7 @@ Ein Karton enthält <InlineMath math="100" /> Becher, und sein Inhalt darf nicht
 \text{Kartons gesamt} &= 14+13+26+25+24=102
 \end{aligned}" />
 
-Das Diagramm vergleicht die geplanten Becher jeder Station mit den ganzen Kartons, die sie bekommt. **Die Lücke in jedem Balkenpaar ist kleiner als ein Karton**, also kann keine Station einen Karton weglassen.
+Das Diagramm vergleicht die geplanten Becher jeder Station mit den tatsächlich in ganzen Kartons gelieferten Bechern.
 
 <Chart
   title={<>Geplante Becher und Becher in ganzen Kartons an jeder Station</>}
@@ -42,11 +54,13 @@ Das Diagramm vergleicht die geplanten Becher jeder Station mit den ganzen Karton
   valueLabel="Becher"
 />
 
-# Kontrolle der übrigen Becher
+Bei jedem Balkenpaar bleibt **der Abstand zwischen geplanten Bechern und Kartoninhalt unter <InlineMath math="100" /> Bechern**, was zeigt, dass nirgendwo ein ganzer Karton eingespart werden kann.
+
+## Kontrolle der übrigen Becher
 
 Die Kartonzahl einer Station ist genau dann die kleinste, wenn weniger als ein Karton Becher übrig bleibt. Übrig bleiben <InlineMath math="80" />, <InlineMath math="2" />, <InlineMath math="92" />, <InlineMath math="80" /> und <InlineMath math="90" /> Becher. Alle liegen unter <InlineMath math="100" />, also **kann keine Station auf einen Karton verzichten**.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede falsche Antwort **verletzt eine Regel zum Verpacken oder Verbrauch der Becher**.
 
@@ -55,4 +69,6 @@ Jede falsche Antwort **verletzt eine Regel zum Verpacken oder Verbrauch der Bech
 - <InlineMath math="90" /> Kartons vergisst die Reserve von <InlineMath math="10\%" />.
 - <InlineMath math="65" /> Kartons übersieht, dass die Läufer an den Stationen <InlineMath math="3" /> bis <InlineMath math="5" /> <InlineMath math="2" /> Becher nehmen.
 
-Die Organisatoren müssen also <InlineMath math="102" /> Becherkartons für die fünf Stationen bereitstellen.
+# Antwort
+
+**Die Organisatoren müssen <InlineMath math="102" /> Becherkartons für die fünf Stationen bereitstellen**.

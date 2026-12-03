@@ -1,6 +1,16 @@
-Gesucht ist der erste Zeitpunkt, an dem **die Einnahme der Veranstalter die Produktionskosten erreicht**, also <InlineMath math="\text{Rp}100{.}000{.}000" />. So gehst du vor: Bestimme, was die Veranstalter pro Ticket in jeder Stufe erhalten, addiere Stufe für Stufe und finde dann heraus, wie viele Normaltickets noch fehlen.
+# Gegeben
 
-# Einnahme pro Ticket
+Die Tickets werden der Reihe nach verkauft: <InlineMath math="150" /> Early Bird (<InlineMath math="\text{Rp}120{.}000" />), <InlineMath math="300" /> Presale (<InlineMath math="\text{Rp}150{.}000" />) und <InlineMath math="550" /> Normal (<InlineMath math="\text{Rp}200{.}000" />). Pro Ticket **erhalten die Veranstalter <InlineMath math="90\%" /> des Stufenpreises** (unabhängig von Rabatt und Gebühr), und **die Produktionskosten betragen <InlineMath math="\text{Rp}100{.}000{.}000" />**.
+
+# Gesucht
+
+Wie viele Tickets müssen mindestens verkauft werden, damit die Einnahmen der Veranstalter die Produktionskosten decken?
+
+# Lösung
+
+> Summiere die <InlineMath math="90\%" />-Nettoeinnahmen aus den ersten beiden Stufen, teile den verbleibenden Fehlbetrag durch die Nettoeinnahme pro Normalticket und runde auf ganze Tickets auf.
+
+## Einnahme pro Ticket
 
 Die Veranstalter erhalten <InlineMath math="90\%" /> des Ticketpreises ihrer Stufe. Rabatt und Servicegebühr sind Sache der Plattform, also **ändert keines von beiden die Einnahme der Veranstalter**.
 
@@ -10,7 +20,7 @@ Die Veranstalter erhalten <InlineMath math="90\%" /> des Ticketpreises ihrer Stu
 \text{Normal: } 90\%\cdot200{.}000&=180{.}000
 \end{aligned}" />
 
-# Die Summe nach den ersten zwei Stufen
+## Die Summe nach den ersten zwei Stufen
 
 Berechne zuerst das Geld, wenn alle Early-Bird- und Presale-Tickets verkauft sind:
 
@@ -21,18 +31,24 @@ Berechne zuerst das Geld, wenn alle Early-Bird- und Presale-Tickets verkauft sin
 
 Das ist noch weniger als <InlineMath math="100{.}000{.}000" />, also **liegt die Gewinnschwelle in der Normalstufe**.
 
-# Benötigte Normaltickets
+## Benötigte Normaltickets
 
-Es fehlen <InlineMath math="100{.}000{.}000-56{.}700{.}000=43{.}300{.}000" /> Rupiah. Jedes Normalticket bringt <InlineMath math="180{.}000" /> Rupiah, die Zahl der Normaltickets <InlineMath math="k" /> muss also erfüllen:
+Bestimme zuerst den verbleibenden Fehlbetrag und teile ihn durch <InlineMath math="180{.}000" /> Rupiah pro Normalticket, um die Zahl der Normaltickets <InlineMath math="k" /> zu finden.
 
 <BlockMath math="\begin{aligned}
+\text{Fehlbetrag} &= 100{.}000{.}000-56{.}700{.}000=43{.}300{.}000 \\
 180{.}000k&\ge43{.}300{.}000\\
 k&\ge240\tfrac{5}{9}
 \end{aligned}" />
 
-Tickets gibt es nur ganz, also **rundest du auf** <InlineMath math="k=241" /> auf. Insgesamt sind das <InlineMath math="450+241=691" /> Tickets.
+Tickets gibt es nur ganz, also **rundest du auf** <InlineMath math="k=241" /> auf. Insgesamt sind das <InlineMath math="450+241=691" /> Tickets. Prüfe beide Seiten der Grenze bei <InlineMath math="690" /> und <InlineMath math="691" /> Tickets.
 
-Prüfe beide Seiten. Nach <InlineMath math="690" /> Tickets haben die Veranstalter <InlineMath math="56{.}700{.}000+240\cdot180{.}000=99{.}900{.}000" /> Rupiah, also noch zu wenig. Nach <InlineMath math="691" /> Tickets haben sie <InlineMath math="56{.}700{.}000+241\cdot180{.}000=100{.}080{.}000" /> Rupiah und erreichen die Produktionskosten.
+<BlockMath math="\begin{aligned}
+690\text{ Tickets} &: 56{.}700{.}000+240\cdot180{.}000=99{.}900{.}000 \\
+691\text{ Tickets} &: 56{.}700{.}000+241\cdot180{.}000=100{.}080{.}000
+\end{aligned}" />
+
+Nach <InlineMath math="690" /> Tickets fehlen noch <InlineMath math="\text{Rp}100{.}000" />, erst mit Ticket <InlineMath math="691" /> sind die Produktionskosten gedeckt.
 
 Das Diagramm verfolgt die Einnahmen der Veranstalter, während Tickets verkauft werden. **Die Linie überschreitet die Produktionskosten erst zwischen Ticket <InlineMath math="690" /> und Ticket <InlineMath math="691" />**, tief in der Normalstufe.
 
@@ -47,8 +63,16 @@ Das Diagramm verfolgt die Einnahmen der Veranstalter, während Tickets verkauft 
   valueLabel="Einnahmen (Rupiah)"
 />
 
-# Häufige falsche Antworten
+Die Einnahmekurve überquert die <InlineMath math="\text{Rp}100{.}000{.}000" />-Linie genau im schmalen Schritt von <InlineMath math="690" /> Tickets (<InlineMath math="\text{Rp}99{,}9" /> Millionen) auf <InlineMath math="691" /> Tickets (<InlineMath math="\text{Rp}100{,}08" /> Millionen).
 
-Einige Abkürzungen führen zu anderen Zahlen. Vergisst du **den Anteil von neunzig Prozent für die Veranstalter**, erhältst du <InlineMath math="635" /> Tickets, denn <InlineMath math="63{.}000{.}000+185\cdot200{.}000=100{.}000{.}000" />. Rundest du <InlineMath math="240\tfrac{5}{9}" /> ab, erhältst du <InlineMath math="690" /> Tickets, obwohl das Geld noch nicht reicht. Ziehst du den Rabatt für vier Tickets vom Geld der Veranstalter ab, wird deine Antwort zu groß, denn diesen Rabatt trägt die Plattform.
+## Häufige falsche Antworten
 
-Es müssen also mindestens <InlineMath math="691" /> Tickets verkauft werden.
+Einige Abkürzungen führen zu anderen Zahlen. Vergisst du **den Anteil von neunzig Prozent für die Veranstalter**, landet die Gewinnschwelle fälschlich bei <InlineMath math="635" /> Tickets.
+
+<BlockMath math="63{.}000{.}000+185\cdot200{.}000=100{.}000{.}000" />
+
+Rundest du <InlineMath math="240\tfrac{5}{9}" /> ab, erhältst du <InlineMath math="690" /> Tickets, obwohl das Geld noch nicht reicht. Ziehst du den Rabatt für vier Tickets vom Geld der Veranstalter ab, wird deine Antwort zu groß, denn diesen Rabatt trägt die Plattform.
+
+# Antwort
+
+Es müssen mindestens **<InlineMath math="691" /> Tickets** verkauft werden, um die Produktionskosten zu decken.

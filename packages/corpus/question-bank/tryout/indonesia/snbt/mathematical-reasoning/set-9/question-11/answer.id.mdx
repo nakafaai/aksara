@@ -1,10 +1,20 @@
-Kamu mencari tahun pertama saat saldo mencapai <InlineMath math="135" /> juta rupiah. Rencananya: hitung dana yang masuk pada setiap tahap, tulis saldo akhir tahun dengan faktor dari tabel, lalu periksa tahun demi tahun. Setoran berubah di tengah jalan, dan **dana pendamping ikut berubah karena batasnya**. Semua angka di bawah ini dalam juta rupiah.
+# Diketahui
 
-# Dana yang masuk pada setiap tahap
+Seorang pegawai menyetor <InlineMath math="\text{Rp}6{.}000{.}000{,}00" /> setiap awal tahun pada tahun ke-<InlineMath math="1" /> sampai ke-<InlineMath math="3" />, lalu menaikkan setorannya menjadi <InlineMath math="\text{Rp}12{.}000{.}000{,}00" /> mulai tahun ke-<InlineMath math="4" />. **Dana pendamping** adalah <InlineMath math="50\%" /> setoran dengan batas maksimal <InlineMath math="\text{Rp}4{.}000{.}000{,}00" /> per tahun, dan saldo tumbuh majemuk <InlineMath math="10\%" /> per tahun memakai tabel. Semua angka di bawah ini dalam juta rupiah.
+
+# Ditanyakan
+
+Pada akhir tahun ke berapa saldo dana pensiunnya pertama kali mencapai paling sedikit <InlineMath math="\text{Rp}135{.}000{.}000{,}00" />?
+
+# Penyelesaian
+
+> Tentukan dulu total dana masuk per tahun pada masing-masing tahap setelah memperhitungkan batas dana pendamping, lalu evaluasi saldo akhir tahun memakai faktor tabel di sekitar ambang seratus tiga puluh lima juta.
+
+## Dana yang masuk pada setiap tahap
 
 Pada tahun ke-<InlineMath math="1" /> sampai ke-<InlineMath math="3" />, setoran <InlineMath math="6" /> mendapat pendamping <InlineMath math="3" />, jadi masuk <InlineMath math="9" />. Mulai tahun ke-<InlineMath math="4" />, setoran <InlineMath math="12" /> seharusnya mendapat <InlineMath math="6" />, tetapi **batas dana pendamping memotongnya menjadi <InlineMath math="4" />**, jadi masuk <InlineMath math="16" />.
 
-# Saldo pada akhir tahun ketujuh dan kedelapan
+## Saldo pada akhir tahun ketujuh dan kedelapan
 
 Dana yang masuk pada awal tahun ke-<InlineMath math="k" /> tumbuh sampai akhir tahun ke-<InlineMath math="n" /> dengan faktor <InlineMath math="(1{,}1)^{n-k+1}" />. Pada akhir tahun ke-<InlineMath math="7" />, tiga setoran pertama tumbuh <InlineMath math="7" />, <InlineMath math="6" />, dan <InlineMath math="5" /> kali, sedangkan empat setoran berikutnya tumbuh <InlineMath math="4" />, <InlineMath math="3" />, <InlineMath math="2" />, dan <InlineMath math="1" /> kali.
 
@@ -36,7 +46,9 @@ Grafik berikut menggambar saldo akhir setiap tahun dengan faktor dari tabel. **B
   valueLabel="Saldo (juta rupiah)"
 />
 
-# Cek tahun demi tahun
+Kenaikan tajam batang mulai tahun ke-<InlineMath math="4" /> membawa saldo mendekati target di tahun ke-<InlineMath math="7" /> (<InlineMath math="129{,}668" /> juta) sebelum akhirnya melampaui garis <InlineMath math="135" /> juta pada tahun ke-<InlineMath math="8" />.
+
+## Cek tahun demi tahun
 
 Cara kedua: setiap tahun tambahkan dana yang masuk, lalu kalikan <InlineMath math="1{,}1" />. Angkanya dibulatkan sampai dua angka di belakang koma.
 
@@ -53,11 +65,13 @@ B_8 &\approx (129{,}66+16)\times1{,}1\approx160{,}22
 
 Hasilnya sama, jadi **kedua cara sepakat**: tahun ke-<InlineMath math="7" /> masih kurang dan tahun ke-<InlineMath math="8" /> sudah cukup.
 
-# Jebakan yang perlu dihindari
+## Jebakan yang perlu dihindari
 
 Jawaban lain muncul kalau **batas dana pendamping atau pertumbuhan dilupakan**.
 
-- Tanpa batas, dana yang masuk mulai tahun ke-<InlineMath math="4" /> menjadi <InlineMath math="18" />, sehingga <InlineMath math="B_7=47{,}988+18\times5{,}105=139{,}878" /> dan jawabannya tampak tahun ke-<InlineMath math="7" />.
+- Tanpa batas, dana yang masuk mulai tahun ke-<InlineMath math="4" /> menjadi <InlineMath math="18" />, sehingga tambahan <InlineMath math="18\times5{,}105" /> membuat saldo tahun ke-<InlineMath math="7" /> melonjak ke <InlineMath math="139{,}878" /> juta dan jawabannya tampak tahun ke-<InlineMath math="7" />.
 - Tanpa pertumbuhan, saldo hanya jumlah dana yang masuk, <InlineMath math="27+16(n-3)" />, yang baru mencapai <InlineMath math="135" /> pada tahun ke-<InlineMath math="10" />.
 
-Jadi, saldo dana pensiun itu pertama kali mencapai paling sedikit <InlineMath math="\text{Rp}135{.}000{.}000{,}00" /> pada akhir tahun ke-<InlineMath math="8" />.
+# Jawaban
+
+**Saldo dana pensiun itu pertama kali mencapai paling sedikit <InlineMath math="\text{Rp}135{.}000{.}000{,}00" /> pada akhir tahun ke-<InlineMath math="8" />**.

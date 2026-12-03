@@ -1,8 +1,20 @@
-You're looking for the shortest term whose instalment is at most <InlineMath math="400{,}000" />. The monthly interest changes after a <InlineMath math="12" />-month term, so here's the plan: **check the two groups of terms separately**, set up an inequality for the instalment, then test the terms right around the boundary.
+# Given
 
-# The instalment as a formula in the term
+Sari can afford **at most <InlineMath math="\text{Rp}400{,}000.00" /> per month** on store credit with a <InlineMath math="\text{Rp}4{,}800{,}000.00" /> loan principal.
 
-The loan principal is <InlineMath math="6{,}000{,}000-1{,}200{,}000=4{,}800{,}000" />. Dividing the total interest by the term gives **a fixed interest per month**, <InlineMath math="4{,}800{,}000\cdot r" />.
+Monthly interest is <InlineMath math="1.5\%" /> for <InlineMath math="3" /> to <InlineMath math="12" /> months and <InlineMath math="2.5\%" /> for <InlineMath math="13" /> to <InlineMath math="24" /> months, with each monthly instalment rounded up to a multiple of <InlineMath math="\text{Rp}1{,}000.00" />.
+
+# Asked
+
+What is the shortest term in whole months Sari can choose so her monthly instalment stays within <InlineMath math="\text{Rp}400{,}000.00" />?
+
+# Solution
+
+> Test both interest brackets separately through the instalment inequality, then check the two consecutive whole-month terms straddling Sari's budget cap.
+
+## The instalment as a formula in the term
+
+After the <InlineMath math="1{,}200{,}000" /> down payment on the <InlineMath math="6{,}000{,}000" /> phone, the loan principal is <InlineMath math="4{,}800{,}000" />. Dividing the total interest by the term gives **a fixed interest per month**, <InlineMath math="4{,}800{,}000\cdot r" />.
 
 <BlockMath math="\begin{aligned}
 \text{instalment before rounding} &= \frac{4{,}800{,}000}{n}+4{,}800{,}000\cdot r
@@ -10,7 +22,7 @@ The loan principal is <InlineMath math="6{,}000{,}000-1{,}200{,}000=4{,}800{,}00
 
 The limit <InlineMath math="400{,}000" /> is already a multiple of <InlineMath math="1{,}000" />. So the rounded-up instalment stays at most <InlineMath math="400{,}000" /> **exactly when the value before rounding is also at most** <InlineMath math="400{,}000" />.
 
-# Terms up to twelve months
+## Terms up to twelve months
 
 In this group <InlineMath math="r=1.5\%" />, so the monthly interest is <InlineMath math="72{,}000" />. The smallest instalment in this group comes with the longest term, <InlineMath math="12" /> months.
 
@@ -20,7 +32,7 @@ In this group <InlineMath math="r=1.5\%" />, so the monthly interest is <InlineM
 
 Even the smallest instalment is over the limit, so **no term up to twelve months works**.
 
-# Terms longer than twelve months
+## Terms longer than twelve months
 
 In this group <InlineMath math="r=2.5\%" />, so the monthly interest is <InlineMath math="120{,}000" />. The bigger interest means **the principal part has to be smaller**.
 
@@ -30,9 +42,7 @@ In this group <InlineMath math="r=2.5\%" />, so the monthly interest is <InlineM
 n &\ge \frac{4{,}800{,}000}{280{,}000}=17\tfrac{1}{7}
 \end{aligned}" />
 
-The term has to be a whole number, so the smallest possible term is <InlineMath math="18" /> months.
-
-The chart below works out the instalment for terms of <InlineMath math="12" /> to <InlineMath math="20" /> months. **The <InlineMath math="17" />-month bar is still just over the limit line**, and the first bar below it is <InlineMath math="18" /> months.
+The term has to be a whole number, so the smallest possible term is <InlineMath math="18" /> months. The chart below plots the monthly instalment for terms from <InlineMath math="12" /> to <InlineMath math="20" /> months against Sari's limit line.
 
 <Chart
   title={<>Monthly instalment for terms of <InlineMath math="12" /> to <InlineMath math="20" /> months</>}
@@ -47,7 +57,9 @@ The chart below works out the instalment for terms of <InlineMath math="12" /> t
   valueLabel="Instalment (rupiah)"
 />
 
-# Checking around the boundary
+The chart confirms that **the <InlineMath math="17" />-month bar still pokes slightly above <InlineMath math="\text{Rp}400{,}000" />**, making <InlineMath math="18" /> months the first bar that drops safely below the line.
+
+## Checking around the boundary
 
 Test the <InlineMath math="17" />- and <InlineMath math="18" />-month terms directly.
 
@@ -58,12 +70,14 @@ Test the <InlineMath math="17" />- and <InlineMath math="18" />-month terms dire
 
 **The eighteen-month term works**, while the seventeen-month term doesn't yet.
 
-# Common wrong answers
+## Common wrong answers
 
 These answers **miss the interest, the interest jump, or the direction of rounding**.
 
 - The answer <InlineMath math="15" /> uses <InlineMath math="1.5\%" /> interest for every term, so <InlineMath math="320{,}000+72{,}000=392{,}000" /> seems to fit.
-- The answer <InlineMath math="12" /> forgets the interest and only divides the principal, <InlineMath math="\tfrac{4{,}800{,}000}{12}=400{,}000" />.
+- The answer <InlineMath math="12" /> forgets the interest and only divides the <InlineMath math="4{,}800{,}000" /> principal by <InlineMath math="12" /> to get <InlineMath math="400{,}000" />.
 - The answer <InlineMath math="17" /> rounds <InlineMath math="17\tfrac{1}{7}" /> down, but a <InlineMath math="17" />-month term gives an instalment of <InlineMath math="403{,}000" />.
 
-So the shortest term Sari can choose is <InlineMath math="18" /> months.
+# Answer
+
+**The shortest term Sari can choose is <InlineMath math="18" /> months**.
