@@ -28,11 +28,14 @@ source, never in the lesson.
   valid). Colons (`:`), semicolons (`;`), parentheses `()`, brackets `[]`,
   exclamation or question marks, slashes (`/`), quotes, and standalone dashes
   are forbidden (`metadata-description-punctuation`).
-- Never start or tag `metadata.description` with a curriculum, syllabus, grade,
-  or chapter prefix such as `Form 4 Biology Chapter 7`, `Nota Biologi Tingkatan
-  4 Bab 2`, `Bab 3`, `Chapter 5`, `Kelas 11`, `Klasse 10`, `KSSM`, or `IGCSE`
-  (`metadata-description-prefix`). Lessons are curriculum-neutral and mapped
-  across multiple curricula, so descriptions explain the concept directly.
+- Never tag `metadata.title` or `metadata.description` with a curriculum,
+  syllabus, grade, chapter, or study-notes label such as `Form Four`, `Form 4
+  Biology Chapter 7`, `Nota Biologi Tingkatan Empat`, `Catatan Fungsi
+  Trigonometri Tingkatan Lima`, `Linearisierung für Form Vier`, `Notes`, `Bab
+  3`, `Chapter 5`, `Kelas 11`, `Klasse 10`, `KSSM`, or `IGCSE`
+  (`metadata-title-prefix`, `metadata-description-prefix`). Lessons are
+  curriculum-neutral and mapped across multiple curricula, so titles name the
+  concept directly and descriptions explain it directly.
 - Each locale writes for its own language's searches. Do not translate an
   Indonesian keyword phrase into German or English; research what German and
   English learners call the concept.

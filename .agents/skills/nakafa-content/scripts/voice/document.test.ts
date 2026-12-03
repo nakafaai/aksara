@@ -269,3 +269,19 @@ it("does not invent adjacent duplicate words by removing an inline formula", () 
     [{ line: 5, rule: "duplicate-adjacent-word" }]
   );
 });
+
+it("blocks curriculum, grade, and notes labels in lesson titles across the voice gate", () => {
+  const source =
+    'export const metadata = { title: "Trigonometric Functions Notes for Form Five" };\n\n**Trigonometric functions** map angles on the unit circle.\n';
+  const issues = findDocumentIssues(
+    "en.mdx",
+    "en",
+    source,
+    parseLessonMdx(source)
+  );
+  const titleIssues = issues.filter(
+    ({ rule }) => rule === "metadata-title-prefix"
+  );
+  assert.equal(titleIssues.length, 1);
+  assert.ok(titleIssues.every(isBlockingLessonVoiceIssue));
+});
