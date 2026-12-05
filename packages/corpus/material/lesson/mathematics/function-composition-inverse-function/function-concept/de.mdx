@@ -8,15 +8,17 @@ export const metadata = {
   subject: "Funktionszusammensetzung und Umkehrfunktion",
 };
 
-## Wann eine Relation eine Funktion ist
+## Eindeutige Zuordnung
 
-Eine Funktion ordnet jeder Eingabe ihres Definitionsbereichs **genau eine Ausgabe** zu. Bildet <InlineMath math="f" /> eine Menge <InlineMath math="A" /> auf eine Menge <InlineMath math="B" /> ab, schreiben wir:
+Eine Funktion ordnet jeder Eingabe ihres Definitionsbereichs **genau eine Ausgabe** zu. Bildet <InlineMath math="f" /> eine Menge <InlineMath math="A" /> auf eine Menge <InlineMath math="B" /> ab, schreibst du die Zuordnung so.
 
 <BlockMath math="f:A\to B" />
 
-Zu jedem <InlineMath math="x\in A" /> muss genau ein Wert <InlineMath math="y\in B" /> mit <InlineMath math="y=f(x)" /> gehören. Zwei verschiedene Eingaben dürfen dieselbe Ausgabe besitzen. Nicht erlaubt sind <Highlight>zwei verschiedene Ausgaben für dieselbe Eingabe</Highlight>.
+Zu jedem <InlineMath math="x\in A" /> muss genau ein Wert <InlineMath math="y\in B" /> mit <InlineMath math="y=f(x)" /> gehören. Zwei verschiedene Eingaben dürfen dieselbe Ausgabe besitzen, während <Highlight>zwei verschiedene Ausgaben für dieselbe Eingabe</Highlight> verboten sind.
 
-Die Regel <InlineMath math="f(x)=x+2" /> ordnet zum Beispiel jeder reellen Eingabe genau einen Wert zu:
+> Jede zulässige Eingabe darf nur auf genau eine Ausgabe zeigen. Mehrere Eingaben dürfen sich eine Ausgabe teilen, aber eine einzelne Eingabe verzweigt sich niemals auf zwei Ausgaben.
+
+Die Regel <InlineMath math="f(x)=x+2" /> ordnet zum Beispiel jeder reellen Eingabe genau einen Wert zu.
 
 | Eingabe <InlineMath math="x" /> | Ausgabe <InlineMath math="f(x)" /> |
 | ------------------------------- | --------------------------------- |
@@ -60,26 +62,31 @@ Jede Eingabe von <InlineMath math="f(x) = x + 2" /> bekommt genau eine Ausgabe, 
   }}
 />
 
-## Funktionsnotation lesen
+Jeder eingetragene Punkt steht allein über seiner waagerechten Koordinate auf der steigenden Geraden <InlineMath math="y = x + 2" /> und zeigt anschaulich, dass keine Eingabe zwei Höhen erhält.
 
-In der Gleichung <InlineMath math="f(x)=y" /> gilt:
+## Notation und Rechenmaschine
+
+Funktionsnotation fasst **Name, Eingabe und Rechenvorschrift** in einer kompakten Schreibweise zusammen. Sobald du diese Notation sicher liest, verfolgst du jede Eingabe Schritt für Schritt durch die Regel wie in einer Maschine.
+
+### Notation lesen
+
+In der Gleichung <InlineMath math="f(x)=y" /> übernimmt jedes Zeichen eine feste Aufgabe.
 
 - <InlineMath math="f" /> ist der Name der Funktion.
 - <InlineMath math="x" /> ist eine Eingabe aus dem Definitionsbereich.
 - <InlineMath math="f(x)" /> ist die Ausgabe, die durch Anwenden der Regel auf <InlineMath math="x" /> entsteht.
 - <InlineMath math="y" /> ist eine andere Bezeichnung für diese Ausgabe.
 
-Die Schreibweise <InlineMath math="f(3)" /> bedeutet **keine Multiplikation** <InlineMath math="f\cdot3" />. Sie bedeutet: „Werte <InlineMath math="f" /> an der Stelle <InlineMath math="3" /> aus.“ Für <InlineMath math="f(x)=x+2" /> gilt:
+Die Schreibweise <InlineMath math="f(3)" /> bedeutet **keine Multiplikation** <InlineMath math="f\cdot3" />. Sie bedeutet: „Werte <InlineMath math="f" /> an der Stelle <InlineMath math="3" /> aus.“ Die Auswertung von <InlineMath math="f(x) = x + 2" /> und <InlineMath math="g(x) = 3x - 2" /> zeigt das direkte Einsetzen.
 
 <MathContainer>
-  <BlockMath math="f(3)=3+2=5" />
-  <BlockMath math="f(-1)=-1+2=1" />
-  <BlockMath math="f(0)=0+2=2" />
+  <BlockMath math="f(3) = 3 + 2 = 5, \quad f(-1) = 1, \quad f(0) = 2" />
+  <BlockMath math="g(0) = 3(0) - 2 = -2, \quad g(2) = 4, \quad g(-3) = -11" />
 </MathContainer>
 
-## Eine Regel untersuchen
+### Eine Regel testen
 
-Die interaktive Funktionsmaschine verwendet <InlineMath math="f(x)=2x+1" />. Ändere die Eingabe, sage die Ausgabe voraus und vergleiche anschließend deine Vorhersage mit dem angezeigten Ergebnis.
+Die interaktive **Funktionsmaschine** verwendet <InlineMath math="f(x)=2x+1" />. Ändere die Eingabe, sage die Ausgabe voraus und vergleiche anschließend deine Vorhersage mit dem angezeigten Ergebnis.
 
 <FunctionMachine
   title={<>Funktionsmaschine</>}
@@ -87,13 +94,13 @@ Die interaktive Funktionsmaschine verwendet <InlineMath math="f(x)=2x+1" />. Än
   inputLabel="Funktionseingabe"
 />
 
-Die beiden Schritte haben eine **feste Reihenfolge**: Multipliziere die Eingabe mit <InlineMath math="2" /> und addiere anschließend <InlineMath math="1" />. Zum Beispiel:
+Die beiden Schritte haben eine **feste Reihenfolge**: Multipliziere die Eingabe mit <InlineMath math="2" /> und addiere anschließend <InlineMath math="1" />. Auch bei negativen Zahlen bleibt genau dieser Ablauf gleich.
 
 <BlockMath math="\begin{aligned} f(-4) &amp;=2(-4)+1 \\ &amp;=-8+1 \\ &amp;=-7 \end{aligned}" />
 
-## Funktion oder keine Funktion
+## Geordnete Paare prüfen
 
-Vergleiche die beiden Relationen:
+Vergleiche diese beiden Paarmengen, um die Eindeutigkeitsbedingung direkt zu prüfen.
 
 <MathContainer>
   <BlockMath math="R=\{(1,4),(2,4),(3,7)\}" />
@@ -102,7 +109,7 @@ Vergleiche die beiden Relationen:
 
 Die Relation <InlineMath math="R" /> ist eine Funktion. Die Eingaben <InlineMath math="1" /> und <InlineMath math="2" /> teilen sich **dieselbe Ausgabe**, nämlich <InlineMath math="4" />, was erlaubt ist. Die Relation <InlineMath math="S" /> ist keine Funktion, weil die Eingabe <InlineMath math="1" /> **zwei verschiedene Ausgaben** hat, nämlich <InlineMath math="4" /> und <InlineMath math="6" />.
 
-Trag <InlineMath math="S" /> ein: Über der Eingabe <InlineMath math="1" /> liegen zwei Punkte, <InlineMath math="(1, 4)" /> und <InlineMath math="(1, 6)" />, also trifft die senkrechte Gerade <InlineMath math="x = 1" /> den Graphen zweimal. Genau deshalb ist <InlineMath math="S" /> keine Funktion, während in <InlineMath math="R" /> jede Eingabe einen Punkt hat.
+Beim Eintragen von <InlineMath math="S" /> liegen zwei Punkte direkt über <InlineMath math="x = 1" />, nämlich <InlineMath math="(1, 4)" /> und <InlineMath math="(1, 6)" />, sodass die senkrechte Gerade <InlineMath math="x = 1" /> den Graphen zweimal trifft. Dieser doppelte Schnitt schließt <InlineMath math="S" /> als Funktion aus, während in <InlineMath math="R" /> über jeder Eingabe nur ein Punkt liegt.
 
 <MathVisual
   title={<>Der Senkrechtentest für <InlineMath math="S" /></>}
@@ -132,23 +139,15 @@ Trag <InlineMath math="S" /> ein: Über der Eingabe <InlineMath math="1" /> lieg
   }}
 />
 
-## Überprüfe dein Verständnis
+Sobald eine senkrechte Gerade zwei oder mehr Punkte gleichzeitig trifft, liefert eine einzige Eingabe mehrere Höhenwerte und widerlegt die Funktion sofort.
 
-Diese Fragen prüfen jeweils eine Definition, deshalb nennst du in jeder Antwort die Eingabe, die Zuordnungsregel und die eine Ausgabe, die diese Regel liefert. Prüfe bei der zweiten Aufgabe zuerst, ob jede Eingabe **genau eine Ausgabe** hat, bevor du auf eine Funktion schließt.
+## Ungültige Zuordnungen
 
-1. Es sei <InlineMath math="g(x)=3x-2" />. Bestimme <InlineMath math="g(0)" />, <InlineMath math="g(2)" /> und <InlineMath math="g(-3)" />.
-2. Beschreibt <InlineMath math="T=\{(-2,5),(0,1),(4,5)\}" /> auf den dargestellten Eingaben eine Funktion? Begründe.
-3. Beschreibt <InlineMath math="U=\{(-2,5),(0,1),(-2,7)\}" /> auf den dargestellten Eingaben eine Funktion? Begründe.
+Wende denselben Test der ersten Koordinate auf zwei weitere Mengen an, um jede als **gültige Funktion** oder Gegenbeispiel einzuordnen.
 
-### Ausführliche Lösungen
+<MathContainer>
+  <BlockMath math="T = \{(-2, 5), (0, 1), (4, 5)\}" />
+  <BlockMath math="U = \{(-2, 5), (0, 1), (-2, 7)\}" />
+</MathContainer>
 
-1. Setze jede Eingabe in dieselbe Regel ein:
-
-   <MathContainer>
-     <BlockMath math="g(0)=3(0)-2=-2" />
-     <BlockMath math="g(2)=3(2)-2=4" />
-     <BlockMath math="g(-3)=3(-3)-2=-11" />
-   </MathContainer>
-
-2. Ja. Jede **erste Koordinate** in <InlineMath math="T" /> besitzt genau eine zweite Koordinate. Die Ausgabe <InlineMath math="5" /> darf von mehreren Eingaben angenommen werden.
-3. Nein. Die Eingabe <InlineMath math="-2" /> ist zwei verschiedenen Ausgaben zugeordnet, nämlich <InlineMath math="5" /> und <InlineMath math="7" />.
+Die Menge <InlineMath math="T" /> bildet auf den gezeigten Eingaben eine Funktion, weil jede erste Koordinate nur einmal auftritt und <InlineMath math="-2" /> sowie <InlineMath math="4" /> problemlos die Ausgabe <InlineMath math="5" /> teilen dürfen. Die Menge <InlineMath math="U" /> scheitert, weil die Eingabe <InlineMath math="-2" /> **zwei verschiedene Ausgaben** besitzt, nämlich <InlineMath math="5" /> und <InlineMath math="7" />.

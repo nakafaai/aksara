@@ -8,37 +8,29 @@ export const metadata = {
   subject: "Fungsi Komposisi dan Fungsi Invers",
 };
 
-## Domain
+## Domain sebagai Daerah Asal
 
-**Domain** adalah himpunan masukan yang ditetapkan untuk suatu fungsi. Aturan fungsi harus terdefinisi pada setiap anggota domain. Jika domain tidak dinyatakan, kita biasanya mencari domain real terbesar: penyebut harus tidak nol dan bilangan di dalam akar berpangkat genap harus tidak negatif.
+**Domain** adalah himpunan masukan yang ditetapkan bagi suatu fungsi, dan aturannya wajib terdefinisi pada setiap anggota domain. Bila domain tidak dituliskan, kita mencari domain real terbesar: penyebut tidak boleh nol dan bilangan dalam akar berpangkat genap tidak boleh negatif.
 
-Domain juga boleh **dibatasi dengan sengaja**. Misalnya, aturan <InlineMath math="x^2" /> terdefinisi untuk semua bilangan real, tetapi fungsi dapat ditetapkan hanya untuk <InlineMath math="x\ge0" />.
+Domain juga dapat **dibatasi dengan sengaja**. Misalnya, bentuk <InlineMath math="x^2" /> terdefinisi bagi semua bilangan real, tetapi kita boleh membatasi fungsinya hanya untuk <InlineMath math="x \ge 0" />.
 
-Fungsi ini memuat pembagian, dan pembagian hanya terdefinisi bila penyebutnya tidak nol:
+Perhatikan aturan pecahan yang membagi dengan masukannya. Pembagian hanya terdefinisi saat penyebutnya tidak nol.
 
 <BlockMath math="f(x) = \frac{1}{x}" />
 
-Aturannya membagi <InlineMath math="1" /> dengan masukan. Untuk masukan <InlineMath math="0" />, penyebutnya menjadi nol:
+Memasukkan <InlineMath math="0" /> menghasilkan pembagian dengan nol yang tidak terdefinisi pada bilangan real.
 
-<BlockMath math="\frac10" />
+<BlockMath math="\frac{1}{0}" />
 
-Pembagian dengan nol tidak terdefinisi. Karena itu, <InlineMath math="0" /> dikeluarkan dari domain, sedangkan **semua bilangan real** lainnya diperbolehkan.
+Karena <InlineMath math="0" /> tidak menghasilkan nilai real, domain fungsi <InlineMath math="f" /> adalah **semua bilangan real kecuali nol**.
 
-Jadi, domain fungsi <InlineMath math="f(x) = \frac{1}{x}" /> adalah semua bilangan nyata kecuali <InlineMath math="0" />.
-
-Contoh lain:
+Sekarang amati aturan akar kuadrat pada bilangan real.
 
 <BlockMath math="g(x) = \sqrt{x}" />
 
-Aturan ini mengambil akar kuadrat dari masukan. Pengujian <InlineMath math="-4" /> menghasilkan:
+Menguji <InlineMath math="-4" /> menghasilkan <InlineMath math="\sqrt{-4}" />, yang bukan bilangan real karena bilangan di bawah akar kuadrat harus taknegatif. Jadi, domain fungsi <InlineMath math="g" /> adalah semua bilangan real dengan <InlineMath math="x \ge 0" />.
 
-<BlockMath math="\sqrt{-4}" />
-
-Pada bilangan real, akar kuadrat memerlukan bilangan di dalam akar yang tidak negatif. Jadi, hanya <InlineMath math="0" /> dan masukan positif yang diperbolehkan.
-
-Jadi, domain fungsi <InlineMath math="g(x) = \sqrt{x}" /> adalah semua bilangan nyata yang lebih besar dari atau sama dengan <InlineMath math="0" /> (<InlineMath math="x \ge 0" />).
-
-Domain menentukan titik mana saja yang ada di grafik. Dengan <InlineMath math="f(x) = x^2" /> dan domain <InlineMath math="\{0, 1, 2, 3\}" />, grafiknya hanya empat titik <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" />, dan <InlineMath math="(3, 9)" /> pada parabola yang digambar samar. Ubah domainnya, maka kumpulan titiknya ikut berubah.
+Domain menentukan titik mana saja yang muncul di grafik. Dengan <InlineMath math="f(x) = x^2" /> dan domain <InlineMath math="\{0, 1, 2, 3\}" />, grafiknya hanya empat titik <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" />, dan <InlineMath math="(3, 9)" /> pada parabola samar.
 
 <MathVisual
   title={<>Grafik yang terdiri atas empat titik</>}
@@ -69,61 +61,46 @@ Domain menentukan titik mana saja yang ada di grafik. Dengan <InlineMath math="f
   }}
 />
 
-## Kodomain
+Bila domain diubah, kumpulan titik yang digambar ikut berubah meskipun rumus aljabarnya tetap sama.
 
-**Kodomain** adalah himpunan sasaran yang ditetapkan sebagai bagian dari definisi fungsi. Setiap output harus menjadi anggota himpunan ini, tetapi fungsi tidak harus mencapai setiap anggotanya.
+## Kodomain sebagai Sasaran
 
-Misalnya, kita definisikan sebuah fungsi <InlineMath math="f(x) = 2x" />.
+**Kodomain** adalah himpunan sasaran yang ditetapkan sebagai bagian dari definisi fungsi. Setiap keluaran wajib berada dalam himpunan ini, namun fungsi tidak harus mencapai setiap anggotanya.
 
-Kita tentukan **Domain** (input) adalah himpunan bilangan asli:
+Misalkan kita mendefinisikan <InlineMath math="f(x) = 2x" /> dengan himpunan bilangan asli sebagai **domain** dan himpunan bilangan bulat sebagai **kodomain**.
 
-<BlockMath math="\{1, 2, 3, ...\}" />
+<MathContainer>
+  <BlockMath math="D = \{1, 2, 3, \ldots\}" />
+  <BlockMath math="K = \{\ldots, -2, -1, 0, 1, 2, \ldots\}" />
+</MathContainer>
 
-Lalu, kita tentukan **kodomain** sebagai himpunan bilangan bulat:
+Saat bilangan asli dimasukkan ke <InlineMath math="f(x) = 2x" />, hasilnya hanya bilangan genap positif.
 
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
+<BlockMath math="R = \{2, 4, 6, \ldots\}" />
 
-Dengan memilih bilangan bulat sebagai kodomain, kita menetapkan himpunan tempat setiap nilai <InlineMath math="f(x)=2x" /> harus berada. Untuk input bilangan asli, fungsi ini sebenarnya hanya menghasilkan bilangan genap positif. Nilai yang tercapai tersebut membentuk range:
+Pilihan kodomain berupa seluruh bilangan bulat tetap sah karena setiap bilangan genap positif termasuk bilangan bulat. Kodomain menetapkan ruang sasaran yang diizinkan, bukan daftar nilai yang pasti keluar.
 
-<BlockMath math="\{2, 4, 6, ...\}" />
+## Range sebagai Daerah Hasil
 
-Kodomain yang dipilih tetap sah karena setiap hasil aktual dalam range merupakan bilangan bulat.
+**Range** atau daerah hasil adalah himpunan keluaran yang benar-benar muncul saat semua anggota domain dimasukkan ke aturan fungsi. Himpunan ini selalu berada di dalam kodomain.
 
-Jadi, kodomain menjelaskan ruang sasaran yang diizinkan. Kodomain bukan daftar nilai yang pasti dihasilkan fungsi.
+> Setiap keluaran yang dihasilkan fungsi wajib masuk ke kodomain, sedangkan anggota kodomain yang tidak terkena panah sama sekali tidak merusak status fungsi.
 
-## Range
+Amati <InlineMath math="f(x) = x^2" /> dengan domain sekaligus kodomain berupa himpunan bilangan bulat. Menguji beberapa masukan di sekitar nol menunjukkan nilai yang benar-benar muncul.
 
-**Range** atau daerah hasil adalah kumpulan keluaran yang benar-benar dihasilkan saat semua anggota domain dimasukkan. Range merupakan himpunan bagian dari kodomain.
-
-**Contoh**:
-
-Untuk contoh ini, domain dan kodomain fungsi <InlineMath math="f(x) = x^2" /> adalah himpunan bilangan bulat.
-
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
-
-Saat kita masukkan nilai-nilai dari domain:
-
-| Masukan | Keluaran kuadrat |
+| Masukan <InlineMath math="x" /> | Keluaran kuadrat <InlineMath math="x^2" /> |
 | --- | --- |
-| <InlineMath math="-2" /> | <InlineMath math="(-2)^2=4" /> |
-| <InlineMath math="-1" /> | <InlineMath math="(-1)^2=1" /> |
-| <InlineMath math="0" /> | <InlineMath math="0^2=0" /> |
-| <InlineMath math="1" /> | <InlineMath math="1^2=1" /> |
-| <InlineMath math="2" /> | <InlineMath math="2^2=4" /> |
+| <InlineMath math="-2" /> | <InlineMath math="4" /> |
+| <InlineMath math="-1" /> | <InlineMath math="1" /> |
+| <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="2" /> | <InlineMath math="4" /> |
 
-Nilai-nilai yang _benar-benar_ keluar sebagai output adalah <InlineMath math="0, 1, 4, 9, 16" />, dan seterusnya (bilangan kuadrat non-negatif).
+Hanya bilangan kuadrat taknegatif yang muncul, sehingga **range** menjadi himpunan bagian sejati dari kodomain bilangan bulat.
 
-Jadi, **Range** dari fungsi ini (dengan domain tersebut) adalah himpunan:
+<BlockMath math="R = \{0, 1, 4, 9, 16, \ldots\}" />
 
-<BlockMath math="\{0, 1, 4, 9, 16, ...\}" />
-
-Perhatikan bahwa range ini (<InlineMath math="\{0, 1, 4, 9, ...\}" />) merupakan bagian (subset) dari kodomain yang kita tentukan (bilangan bulat):
-
-<BlockMath math="\{..., -1, 0, 1, 2, ...\}" />
-
-Tidak semua anggota kodomain menjadi bagian dari range.
-
-Di sini <InlineMath math="f(x) = x^2" /> memetakan domain <InlineMath math="\{-2, -1, 0, 1, 2\}" /> ke kodomain <InlineMath math="\{0, 1, 2, 3, 4\}" />. Setiap masukan punya tepat satu panah, tetapi hanya <InlineMath math="0" />, <InlineMath math="1" />, dan <InlineMath math="4" /> yang menerima panah. Nilai-nilai itu membentuk daerah hasil, sedangkan <InlineMath math="2" /> dan <InlineMath math="3" /> tetap di kodomain tanpa tercapai.
+Bilangan bulat negatif dan bilangan bukan kuadrat tetap duduk di kodomain tanpa pernah menjadi keluaran. Membatasi aturan kuadrat ini ke domain <InlineMath math="\{-2, -1, 0, 1, 2\}" /> dan kodomain <InlineMath math="\{0, 1, 2, 3, 4\}" /> menampilkan seluruh pasangannya secara langsung.
 
 <MathVisual
   title={<>Domain, kodomain, dan daerah hasil x kuadrat</>}
@@ -176,11 +153,15 @@ Di sini <InlineMath math="f(x) = x^2" /> memetakan domain <InlineMath math="\{-2
   }}
 />
 
-## Membedakan Domain Kodomain dan Range
+Setiap masukan di kiri mengirim tepat satu garis, namun hanya <InlineMath math="0" />, <InlineMath math="1" />, dan <InlineMath math="4" /> yang menerima tujuan. Ketiga nilai itu membentuk daerah hasil, sedangkan <InlineMath math="2" /> dan <InlineMath math="3" /> tinggal di kodomain tanpa dicapai.
 
-Domain mencegah masukan tidak sah seperti pembagian dengan nol. Kodomain menetapkan ruang sasaran, sedangkan range menunjukkan nilai yang benar-benar dicapai fungsi. Ketiga himpunan itu dipakai bersama saat membaca notasi fungsi.
+## Membandingkan Tiga Himpunan
 
-Untuk melihat perbedaannya, batasi contoh kuadrat pada <InlineMath math="D=\{-2,-1,0,1,2\}" /> dan pilih <InlineMath math="K=\{0,1,2,3,4\}" />. **Setiap masukan memiliki satu panah**, tetapi beberapa anggota kodomain tidak menerima panah.
+Domain menyaring masukan taksah, kodomain menetapkan ruang sasaran, dan range mencatat nilai yang benar-benar dicapai. Melihat ketiganya lewat **diagram, grafik, dan notasi** menjaga pembacaan notasi fungsi tetap jernih.
+
+### Tampilan Diagram Panah
+
+Memasangkan lima masukan <InlineMath math="\{-2, -1, 0, 1, 2\}" /> dengan kodomain <InlineMath math="\{0, 1, 2, 3, 4\}" /> menampakkan kotak range di dalam kotak kodomain. **Setiap masukan mengirim satu panah**, sementara sebagian anggota kodomain tetap kosong.
 
 <Mermaid
   title={<>Domain Kodomain dan Keluaran yang Tercapai</>}
@@ -209,9 +190,11 @@ Untuk melihat perbedaannya, batasi contoh kuadrat pada <InlineMath math="D=\{-2,
   d5 --> r4`}
 />
 
-Panah mencapai <InlineMath math="0,1,4" />, sehingga <InlineMath math="R=\{0,1,4\}" />. Nilai <InlineMath math="2" /> dan <InlineMath math="3" /> tetap anggota kodomain, tetapi bukan anggota range contoh terbatas ini.
+Hanya <InlineMath math="0" />, <InlineMath math="1" />, dan <InlineMath math="4" /> yang berada di kotak range bagian dalam. Nilai <InlineMath math="2" /> dan <InlineMath math="3" /> tetap menjadi anggota kodomain luar tanpa menerima satu pun panah.
 
-Pada grafik, gagasan yang sama menjadi selang. Dengan domain <InlineMath math="-2 \le x \le 2" />, parabola <InlineMath math="y = x^2" /> mencakup ketinggian dari <InlineMath math="0" /> sampai <InlineMath math="4" />. Selang di sumbu y itu adalah daerah hasilnya, sedangkan kodomain seperti seluruh bilangan real bisa lebih besar.
+### Selang pada Grafik
+
+Pada bidang koordinat, himpunan diskrit berubah menjadi **selang kontinu**. Di atas domain <InlineMath math="[-2, 2]" />, parabola <InlineMath math="y = x^2" /> mencakup ketinggian mulai dari <InlineMath math="0" /> hingga <InlineMath math="4" />.
 
 <MathVisual
   title={<>Domain dan daerah hasil pada grafik</>}
@@ -236,38 +219,35 @@ Pada grafik, gagasan yang sama menjadi selang. Dengan domain <InlineMath math="-
   }}
 />
 
-## Hubungan Matematis
+Ruas mendatar menandai semua masukan yang diizinkan di sumbu x, sedangkan ruas tegak merekam daerah hasil persisnya di sumbu y walau kodomainnya mencakup seluruh bilangan real.
 
-Secara matematis, fungsi <InlineMath math="f" /> memetakan setiap elemen dari himpunan Domain (<InlineMath math="D" />) ke satu elemen dalam himpunan Kodomain (<InlineMath math="K" />). Ini sering ditulis sebagai:
+### Notasi Himpunan Bagian
 
-<BlockMath math="f: D \to K" />
+Secara matematis, fungsi <InlineMath math="f" /> memetakan setiap anggota domain <InlineMath math="D" /> ke satu anggota kodomain <InlineMath math="K" />, lalu range <InlineMath math="R" /> menghimpun semua nilai aktual <InlineMath math="f(x)" />.
 
-Range (<InlineMath math="R" />) adalah himpunan semua hasil aktual <InlineMath math="f(x)" /> untuk setiap <InlineMath math="x" /> dalam Domain. Dengan kata lain:
+<MathContainer>
+  <BlockMath math="f: D \to K" />
+  <BlockMath math="R = \{ f(x) \mid x \in D \}" />
+  <BlockMath math="R \subseteq K" />
+</MathContainer>
 
-<BlockMath math="R = \{ f(x) \mid x \in D \}" />
+Karena setiap hasil nyata wajib tinggal dalam himpunan sasaran, range <Highlight>selalu menjadi himpunan bagian dari kodomain</Highlight>, sementara anggota kodomain belum tentu muncul sebagai keluaran.
 
-Range <Highlight>selalu merupakan himpunan bagian dari kodomain</Highlight>:
+## Menganalisis Aturan Pecahan
 
-<BlockMath math="R \subseteq K" />
+Menerapkan domain dan range pada pecahan tergeser memperlihatkan cara syarat aljabar membentuk kedua himpunan. Amati fungsi <InlineMath math="h" /> di bawah ini dengan seluruh bilangan real sebagai kodomainnya.
 
-Setiap nilai yang benar-benar dicapai fungsi harus termasuk dalam kodomain. Arah sebaliknya tidak wajib: suatu anggota kodomain mungkin tidak pernah muncul sebagai output.
+<BlockMath math="h(x) = \frac{1}{x - 2}, \quad h: \mathbb{R}\setminus\{2\} \to \mathbb{R}" />
 
-## Periksa Pemahamanmu
+Langkah pertama memeriksa **masukan terlarang** pada penyebut. Pada <InlineMath math="x = 2" />, penyebut bernilai <InlineMath math="2 - 2 = 0" /> sehingga pecahan takterdefinisi, maka <InlineMath math="2" /> harus dikeluarkan dari domain.
 
-Diberikan <InlineMath math="h:\mathbb{R}\setminus\{2\}\to\mathbb{R}" /> dengan <InlineMath math="h(x)=\frac1{x-2}" />. Jawab tiga pertanyaan berikut untuk fungsi tersebut. Mulailah dari nilai yang dilarang penyebutnya, lalu tentukan nilai **keluaran** mana yang dapat dicapai pecahan itu.
+Langkah kedua menguji nilai keluaran yang mungkin dicapai <InlineMath math="h" />. Pecahan dengan **pembilang** <InlineMath math="1" /> tidak mungkin menghasilkan <InlineMath math="0" />, sehingga <InlineMath math="0" /> tidak termasuk range.
 
-1. Mengapa <InlineMath math="2" /> dikeluarkan dari domain?
-2. Apakah <InlineMath math="0" /> dapat menjadi anggota range?
-3. Nyatakan range <InlineMath math="h" />.
+Setiap bilangan real lain <InlineMath math="y \neq 0" /> dapat dicapai dengan menyelesaikan persamaan bagi masukan <InlineMath math="x" />.
 
-### Pembahasan
+<MathContainer>
+  <BlockMath math="x = 2 + \frac{1}{y}" />
+  <BlockMath math="R_h = \mathbb{R} \setminus \{0\}" />
+</MathContainer>
 
-1. Pada <InlineMath math="x=2" />, penyebutnya bernilai nol:
-
-   <BlockMath math="2-2=0" />
-
-   Ekspresi tersebut tidak terdefinisi. Jadi, <InlineMath math="2" /> tidak dapat menjadi anggota domain.
-2. Tidak. Pecahan dengan **pembilang** <InlineMath math="1" /> tidak mungkin bernilai <InlineMath math="0" />.
-3. Setiap nilai real selain nol dapat dicapai. Untuk <InlineMath math="y\neq0" />, pilih <InlineMath math="x=2+\frac1y" /> sehingga <InlineMath math="h(x)=y" />. Jadi:
-
-   <BlockMath math="R_h=\mathbb{R}\setminus\{0\}" />
+Memasukkan kembali nilai <InlineMath math="x" /> itu menghasilkan <InlineMath math="h(x) = y" />, membuktikan bahwa range memuat semua bilangan real kecuali nol walau kodomainnya memuat seluruh bilangan real.

@@ -1,57 +1,37 @@
 export const metadata = {
-title: "Sifat Komposisi Fungsi",
-  description: "Tunjukkan bahwa hasil komposisi fungsi umumnya bergantung pada urutan, lalu buktikan sifat asosiatif dan sifat identitasnya.",
-authors: [{ name: "Nabil Akbarazzima Fatih" }],
-datePublished: "2025-04-27",
-dateModified: "2026-11-08",
-subject: "Fungsi Komposisi dan Fungsi Invers",
+  title: "Sifat Komposisi Fungsi",
+  description:
+    "Tunjukkan bahwa hasil komposisi fungsi umumnya bergantung pada urutan, lalu buktikan sifat asosiatif dan sifat identitasnya.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2025-04-27",
+  dateModified: "2026-11-08",
+  subject: "Fungsi Komposisi dan Fungsi Invers",
 };
 
-## Urutan dan Pengelompokan dalam Komposisi Fungsi
+## Tiga Fungsi Contoh
 
-Komposisi menerapkan fungsi dalam **urutan tertentu**. Gunakan ketiga aturan berikut untuk membandingkan perubahan urutan dengan perubahan pengelompokan:
-
-<MathContainer>
-  <BlockMath math="f(x) = 2x + 1" />
-  <BlockMath math="g(x) = x^2 + 4" />
-  <BlockMath math="h(x) = \frac{1}{x+1}" />
-</MathContainer>
-
-Domain ketiga fungsi adalah:
-
-<BlockMath math="D_f=D_g=\mathbb{R}\qquad D_h=\mathbb{R}\setminus\{-1\}" />
-
-## Sifat Tidak Komutatif
-
-<Highlight>Urutan komposisi menentukan fungsi mana yang menerima output fungsi lain</Highlight>. Karena itu, menukar urutan fungsi biasanya menghasilkan fungsi komposisi yang berbeda.
-
-Secara umum, <InlineMath math="(f \circ g)(x)" /> **tidak sama dengan** <InlineMath math="(g \circ f)(x)" />.
-
-**Contoh**:
-
-Bandingkan <InlineMath math="(g \circ f)(x)" /> dan <InlineMath math="(f \circ g)(x)" />.
-
-**Menghitung <InlineMath math="(g \circ f)(x)" />**:
+Komposisi menerapkan fungsi dalam **urutan tertentu** dari kanan ke kiri. Simpan tiga fungsi contoh berikut agar kita dapat membandingkan pertukaran urutan dengan perubahan pengelompokan pada aturan yang persis sama.
 
 <MathContainer>
-  <BlockMath math="(g \circ f)(x) = g(f(x)) = g(2x+1)" />
-  <BlockMath math="\begin{aligned} g(2x+1) &amp;= (2x+1)^2 + 4 \\ &amp;= (4x^2 + 4x + 1) + 4 \\ &amp;= 4x^2 + 4x + 5 \end{aligned}" />
+  <BlockMath math="f(x) = 2x + 1, \quad g(x) = x^2 + 4, \quad h(x) = \frac{1}{x + 1}" />
+  <BlockMath math="D_f = D_g = \mathbb{R}, \quad D_h = \mathbb{R} \setminus \{-1\}" />
 </MathContainer>
 
-**Menghitung <InlineMath math="(f \circ g)(x)" />**:
+Mencatat domain ketiganya sejak awal memastikan setiap perbandingan yang kita buat tetap sah di tempat rumus terdefinisi. Khusus untuk fungsi pecahan <InlineMath math="h" />, nilai <InlineMath math="-1" /> harus selalu dijaga keluar dari setiap komposisi yang memuatnya.
+
+## Komposisi Tidak Komutatif
+
+Dalam komposisi, setiap fungsi mengolah keluaran dari fungsi di sebelah kanannya sehingga menukar urutan lazimnya melahirkan fungsi berbeda. Hitung <InlineMath math="g \circ f" /> dan <InlineMath math="f \circ g" /> memakai dua fungsi pertama kita.
 
 <MathContainer>
-  <BlockMath math="(f \circ g)(x) = f(g(x)) = f(x^2+4)" />
-  <BlockMath math="\begin{aligned} f(x^2+4) &amp;= 2(x^2+4) + 1 \\ &amp;= (2x^2 + 8) + 1 \\ &amp;= 2x^2 + 9 \end{aligned}" />
+  <BlockMath math="(g \circ f)(x) = g(2x + 1) = (2x + 1)^2 + 4 = 4x^2 + 4x + 5" />
+  <BlockMath math="(f \circ g)(x) = f(x^2 + 4) = 2(x^2 + 4) + 1 = 2x^2 + 9" />
+  <BlockMath math="(g \circ f)(0) = 5 \neq 9 = (f \circ g)(0)" />
 </MathContainer>
 
-Kedua bentuk polinomial memiliki koefisien yang berbeda, sehingga keduanya bukan fungsi yang sama. Satu input juga memberi contoh penyangkal langsung:
+Satu contoh penyangkal di <InlineMath math="x = 0" /> saja sudah membuktikan bahwa <InlineMath math="g \circ f" /> dan <InlineMath math="f \circ g" /> berbeda. <Highlight>Komposisi secara umum tidak bersifat komutatif</Highlight>, sehingga urutan setiap pasangan wajib dijaga.
 
-<BlockMath math="(g\circ f)(0)=5\neq9=(f\circ g)(0)" />
-
-Jadi, <InlineMath math="g\circ f\neq f\circ g" /> sebagai fungsi. Pasangan lain harus diperiksa dengan cara yang sama. Secara umum, <Highlight>komposisi tidak bersifat komutatif</Highlight>.
-
-Kirim <InlineMath math="x = 1" /> melalui kedua urutan. Lewat <InlineMath math="g" /> dulu: <InlineMath math="g(1) = 5" />, lalu <InlineMath math="f(5) = 11" />. Lewat <InlineMath math="f" /> dulu: <InlineMath math="f(1) = 3" />, lalu <InlineMath math="g(3) = 13" />. Kedua jalur berangkat bersama dan berakhir terpisah, jadi <InlineMath math="f \circ g \ne g \circ f" />.
+Mengirim <InlineMath math="x = 1" /> lewat kedua urutan memperlihatkan perpisahannya: lewat <InlineMath math="g" /> dulu tiba di <InlineMath math="5" /> lalu <InlineMath math="11" />, sedangkan lewat <InlineMath math="f" /> dulu tiba di <InlineMath math="3" /> lalu <InlineMath math="13" />.
 
 <MathVisual
   title={<>Dua urutan, dua keluaran berbeda</>}
@@ -88,50 +68,34 @@ Kirim <InlineMath math="x = 1" /> melalui kedua urutan. Lewat <InlineMath math="
   }}
 />
 
-## Sifat Asosiatif
+Kedua jalur berangkat dari titik awal <InlineMath math="1" /> yang sama lalu mendarat di ketinggian berbeda pada sumbu akhir, mengonfirmasi secara visual bahwa menukar urutan mengubah pemetaan.
 
-Jika tiga fungsi memiliki domain dan kodomain yang sesuai, perubahan pengelompokan saja tidak mengubah hasil. Urutan **fungsinya** harus tetap sama, dan kedua ruas dibandingkan pada input yang membuat komposisinya terdefinisi.
+## Sifat Asosiatif Komposisi
 
-Secara matematis, untuk fungsi <InlineMath math="f" />, <InlineMath math="g" />, dan <InlineMath math="h" />, berlaku:
+Saat tiga fungsi memiliki domain dan kodomain yang serasi, mengganti tanda kurung saja tidak mengubah aturan akhirnya. Menjaga urutan **ketiga fungsi** tetap utuh memberi komposisi identik di setiap masukan tempat kedua ruas terdefinisi.
 
 <BlockMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />
 
-Kita boleh membentuk <InlineMath math="f\circ g" /> lebih dahulu lalu menyusun fungsi tersebut dengan <InlineMath math="h" />, atau membentuk <InlineMath math="g\circ h" /> lebih dahulu lalu menyusun <InlineMath math="f" /> dengan fungsi tersebut. Untuk setiap input yang membuat kedua ruas terdefinisi, keduanya menerapkan <InlineMath math="h" />, kemudian <InlineMath math="g" />, lalu <InlineMath math="f" />.
+> Tanda kurung pengelompokan hanya menentukan pasangan mana yang disederhanakan lebih dulu, bukan urutan kanan ke kiri saat masukan melewati tiap fungsi.
 
-**Contoh**:
+### Menguji Dua Kelompok
 
-Cek apakah <InlineMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />.
+Uji sifat asosiatif pada tiga fungsi contoh kita untuk semua <InlineMath math="x \neq -1" />. Pertama masukkan <InlineMath math="h(x)" /> ke rumus <InlineMath math="f \circ g" /> yang sudah kita hitung.
 
-**Menghitung <InlineMath math="((f \circ g) \circ h)(x)" />**:
+<BlockMath math="((f \circ g) \circ h)(x) = 2\left(\frac{1}{x + 1}\right)^2 + 9 = \frac{2}{(x + 1)^2} + 9" />
 
-Kita sudah tahu <InlineMath math="(f \circ g)(x) = 2x^2 + 9" />.
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} ((f \circ g) \circ h)(x) &amp;= (f \circ g)(h(x)) \\ &amp;= (f \circ g)(\frac{1}{x+1}) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;(f \circ g)(\frac{1}{x+1}) \\ &amp;= 2\left(\frac{1}{x+1}\right)^2 + 9 \\ &amp;= \frac{2}{(x+1)^2} + 9 \end{aligned}" />
-</MathContainer>
-
-**Menghitung <InlineMath math="(f \circ (g \circ h))(x)" />**:
-
-Pertama, cari <InlineMath math="(g \circ h)(x)" />:
+Berikutnya hitung **pasangan dalam** <InlineMath math="g \circ h" /> lebih dulu lalu masukkan hasilnya ke <InlineMath math="f" />.
 
 <MathContainer>
-  <BlockMath math="(g \circ h)(x) = g(h(x)) = g(\frac{1}{x+1})" />
-  <BlockMath math="\begin{aligned} g(\frac{1}{x+1}) &amp;= \left(\frac{1}{x+1}\right)^2 + 4 \\ &amp;= \frac{1}{(x+1)^2} + 4 \end{aligned}" />
+  <BlockMath math="(g \circ h)(x) = \left(\frac{1}{x + 1}\right)^2 + 4 = \frac{1}{(x + 1)^2} + 4" />
+  <BlockMath math="(f \circ (g \circ h))(x) = 2\left(\frac{1}{(x + 1)^2} + 4\right) + 1 = \frac{2}{(x + 1)^2} + 9" />
 </MathContainer>
 
-Sekarang, komposisikan <InlineMath math="f" /> dengan hasil ini:
+Kedua pengelompokan bertemu pada pecahan aljabar yang sama persis di domain bersama <InlineMath math="\mathbb{R} \setminus \{-1\}" />, dan prinsip serupa berlaku pada susunan tiga fungsi lainnya.
 
-<MathContainer>
-  <BlockMath math="\begin{aligned} &amp;(f \circ (g \circ h))(x) \\ &amp;= f((g \circ h)(x)) \\ &amp;= f\left(\frac{1}{(x+1)^2} + 4\right) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;f\left(\frac{1}{(x+1)^2} + 4\right) \\ &amp;= 2\left(\frac{1}{(x+1)^2} + 4\right) + 1 \\ &amp;= \frac{2}{(x+1)^2} + 8 + 1 \\ &amp;= \frac{2}{(x+1)^2} + 9 \end{aligned}" />
-</MathContainer>
+### Menelusuri Tiga Langkah
 
-Karena kedua hasilnya sama (<InlineMath math="\frac{2}{(x+1)^2} + 9" />) untuk <InlineMath math="x\neq-1" />, sifat asosiatif berlaku pada domain bersama: <InlineMath math="((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)" />.
-
-Sifat asosiatif ini berlaku untuk kombinasi urutan fungsi lainnya juga, seperti <InlineMath math="((h \circ f) \circ g)(x) = (h \circ (f \circ g))(x)" /> dan <InlineMath math="((g \circ f) \circ h)(x) = (g \circ (f \circ h))(x)" />.
-
-Pada <InlineMath math="x=0" />, kedua pengelompokan mengikuti **jalur perhitungan yang sama**. Mengelompokkan dua aturan tidak menukar urutan penerapannya:
+Di <InlineMath math="x = 0" />, kedua pengelompokan menempuh **rantai tiga tahap yang persis sama** dari masukan hingga keluaran.
 
 <Mermaid
   title={<>Urutan Tetap pada Sifat Asosiatif</>}
@@ -142,7 +106,9 @@ Pada <InlineMath math="x=0" />, kedua pengelompokan mengikuti **jalur perhitunga
     G -->|"f"| F["11"]`}
 />
 
-Ikuti <InlineMath math="x = 1" /> melewati <InlineMath math="h(x) = \frac{1}{x + 1}" />, lalu <InlineMath math="g(x) = x^2 + 4" />, lalu <InlineMath math="f(x) = 2x + 1" />: <InlineMath math="1 \to \frac12 \to \frac{17}{4} \to \frac{19}{2}" />. Entah kamu mengelompokkan <InlineMath math="(f \circ g) \circ h" /> atau <InlineMath math="f \circ (g \circ h)" />, masukannya menempuh tiga langkah yang sama, jadi keduanya memberi <InlineMath math="\frac{19}{2}" />.
+Menguji <InlineMath math="x = 1" /> juga melintasi tiga langkah berurutan melewati <InlineMath math="h" />, lalu <InlineMath math="g" />, lalu <InlineMath math="f" /> di mana pun letak kurungnya.
+
+<BlockMath math="1 \xrightarrow{h} \frac{1}{2} \xrightarrow{g} \frac{17}{4} \xrightarrow{f} \frac{19}{2}" />
 
 <MathVisual
   title={<>Satu masukan melewati tiga fungsi</>}
@@ -179,27 +145,25 @@ Ikuti <InlineMath math="x = 1" /> melewati <InlineMath math="h(x) = \frac{1}{x +
   }}
 />
 
-## Elemen Identitas
+Karena satu jalur tunggal melewati empat titik persis sama untuk kedua cara pengelompokan, kita aman menanggalkan tanda kurung dan menulis <InlineMath math="f \circ g \circ h" />.
 
-**Fungsi identitas** memetakan setiap anggota suatu himpunan ke dirinya sendiri. Untuk <InlineMath math="f:A\to B" />, misalkan <InlineMath math="I_A" /> adalah identitas pada <InlineMath math="A" /> dan <InlineMath math="I_B" /> adalah identitas pada <InlineMath math="B" />.
+## Fungsi Identitas
 
-Komposisi dengan fungsi identitas pada himpunan yang sesuai tidak mengubah <InlineMath math="f" />:
+**Fungsi identitas** memetakan setiap anggota himpunan kembali ke dirinya sendiri. Untuk pemetaan <InlineMath math="f: A \to B" />, menyusun dari kanan dengan <InlineMath math="I_A" /> maupun dari kiri dengan <InlineMath math="I_B" /> membiarkan <InlineMath math="f" /> sama sekali tidak berubah.
 
 <MathContainer>
-  <BlockMath math="(f\circ I_A)(x)=f(I_A(x))=f(x)" />
-  <BlockMath math="(I_B\circ f)(x)=I_B(f(x))=f(x)" />
+  <BlockMath math="(f \circ I_A)(x) = f(I_A(x)) = f(x)" />
+  <BlockMath math="(I_B \circ f)(x) = I_B(f(x)) = f(x)" />
 </MathContainer>
 
-**Contoh**:
+Menguji <InlineMath math="f(x) = 2x + 1" /> pada bilangan real memastikan bahwa komposisi dengan <InlineMath math="I(x) = x" /> di kedua sisi mengembalikan aturan linear semula.
 
-Dengan <InlineMath math="f:\mathbb{R}\to\mathbb{R}" /> dan <InlineMath math="f(x) = 2x + 1" />:
+<MathContainer>
+  <BlockMath math="(f \circ I_{\mathbb{R}})(x) = f(I_{\mathbb{R}}(x)) = 2x + 1" />
+  <BlockMath math="(I_{\mathbb{R}} \circ f)(x) = I_{\mathbb{R}}(f(x)) = 2x + 1" />
+</MathContainer>
 
-- <InlineMath math="(f\circ I_{\mathbb{R}})(x)=f(I_{\mathbb{R}}(x))=2x+1" />
-- <InlineMath math="(I_{\mathbb{R}}\circ f)(x)=I_{\mathbb{R}}(f(x))=2x+1" />
-
-Keduanya menghasilkan fungsi <InlineMath math="f(x)" /> kembali.
-
-Fungsi identitas <InlineMath math="I(x) = x" /> tidak mengubah apa pun, jadi mengomposisikan dengannya membiarkan <InlineMath math="f" /> tetap. Garis <InlineMath math="f(x) = 2x + 1" /> dan garis <InlineMath math="(f \circ I)(x) = f(x)" /> adalah garis yang sama, sedangkan <InlineMath math="I" /> sendiri adalah diagonal <InlineMath math="y = x" />.
+Pada grafik, fungsi identitas membentuk garis diagonal <InlineMath math="y = x" />, sedangkan <InlineMath math="f" /> dan <InlineMath math="f \circ I" /> berimpit tepat pada garis sama.
 
 <MathVisual
   title={<>Komposisi dengan identitas tidak mengubah apa pun</>}
@@ -222,3 +186,5 @@ Fungsi identitas <InlineMath math="I(x) = x" /> tidak mengubah apa pun, jadi men
     ],
   }}
 />
+
+Seperti angka satu yang tidak mengubah bilangan saat perkalian, fungsi identitas <InlineMath math="I" /> berperan sebagai unsur netral bagi komposisi fungsi. Memasangkan <InlineMath math="I" /> di kiri maupun di kanan selalu mengembalikan aturan awal yang sama.

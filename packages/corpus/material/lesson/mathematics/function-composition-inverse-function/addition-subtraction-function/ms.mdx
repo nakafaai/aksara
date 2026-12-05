@@ -1,23 +1,28 @@
 export const metadata = {
   title: "Penambahan dan Penolakan Fungsi",
-  description: "Tambah dan tolak fungsi titik demi titik, cari persilangan domainnya, dan semak kedua-dua operasi melalui contoh dan latihan.",
+  description:
+    "Tambah dan tolak fungsi titik demi titik, cari persilangan domainnya, dan semak kedua-dua operasi melalui contoh dan latihan.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Fungsi Gubahan dan Fungsi Songsang",
 };
 
-## Menggabungkan Fungsi
+## Menggabungkan Dua Fungsi
 
-Dua fungsi boleh digabungkan titik demi titik. Untuk input <InlineMath math="x" /> yang sama, kira nilai <InlineMath math="f(x)" /> dan <InlineMath math="g(x)" />, kemudian tambah atau tolak kedua-dua output itu. Input itu <Highlight>mesti berada dalam kedua-dua domain</Highlight>, iaitu <InlineMath math="D_f" /> dan <InlineMath math="D_g" />.
+Dua fungsi boleh digabungkan titik demi titik pada setiap input sepunya. Bagi satu input <InlineMath math="x" />, kira nilai <InlineMath math="f(x)" /> dan <InlineMath math="g(x)" />, kemudian tambah atau tolak kedua-dua output itu. Input itu <Highlight>mesti berada dalam kedua-dua domain</Highlight>, iaitu <InlineMath math="D_f" /> dan <InlineMath math="D_g" />.
+
+> Hasil tambah dan beza dua fungsi sentiasa berkongsi domain yang sama tepat, iaitu persilangan bagi kedua-dua domain asalnya.
+
+Menambah suatu fungsi pemalar menganjak seluruh graf secara menegak sejauh pemalar itu pada setiap input.
 
 <MathVisual
   title={<><InlineMath math="f(x) = x" />, <InlineMath math="g(x) = 2" /> dan <InlineMath math="(f + g)(x) = x + 2" /></>}
-  description={<>Garis <InlineMath math="f + g" /> berada <InlineMath math="2" /> unit di atas <InlineMath math="f" /> pada setiap input, kerana <InlineMath math="g" /> menambah <InlineMath math="2" /> kepada setiap output. Pada <InlineMath math="x = 1" />: <InlineMath math="1 + 2 = 3" />.</>}
+  description={<>Garis <InlineMath math="f + g" /> berada <InlineMath math="2" /> unit di atas <InlineMath math="f" /> pada setiap input kerana <InlineMath math="g" /> menambah <InlineMath math="2" /> kepada setiap output.</>}
   labels={{
     f: <InlineMath math="f(x) = x" />,
     g: <InlineMath math="g(x) = 2" />,
-    sum: <InlineMath math="(f + g)(x) = x + 2" />,
+    sum: <InlineMath math="f + g" />,
   }}
   scene={{
     space: "plane",
@@ -39,81 +44,62 @@ Dua fungsi boleh digabungkan titik demi titik. Untuk input <InlineMath math="x" 
   }}
 />
 
-## Penambahan Dua Fungsi
+Pada <InlineMath math="x = 1" />, menaikkan titik asal <InlineMath math="(1, 1)" /> sebanyak <InlineMath math="2" /> unit meletakkannya tepat pada <InlineMath math="(1, 3)" /> di sepanjang garis yang teranjak.
 
-Fungsi hasil tambah menambah **dua output pada input yang sama**:
+## Penambahan Titik demi Titik
 
-<BlockMath math="(f+g)(x) = f(x) + g(x)" />
-
-Hasil tambah <InlineMath math="(f+g)" /> hanya tertakrif apabila kedua-dua fungsi asal tertakrif. Jadi domainnya ialah persilangan domain kedua-dua fungsi itu:
-
-<BlockMath math="D_{f+g} = D_f \cap D_g" />
-
-Maksudnya, <InlineMath math="x" /> mesti menjadi unsur <InlineMath math="D_f" /> **DAN** juga unsur <InlineMath math="D_g" />.
-
-Katakan kita ada dua fungsi:
-
-1.  <InlineMath math="f(x) = x^2" />, dengan domain <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" /> (semua
-    nombor nyata).
-2.  <InlineMath math="g(x) = \sqrt{x+2}" />, dengan domain <InlineMath math="D_g = \{x | x \ge -2, x \in \mathbb{R}\}" /> (semua
-    nombor nyata yang lebih besar daripada atau sama dengan <InlineMath math="-2" />, kerana ungkapan di bawah tanda punca kuasa dua, iaitu
-    <InlineMath math="x+2" />, **tidak boleh negatif**).
-
-**Langkah 1**: Tentukan fungsi hasil penambahan
-
-<BlockMath math="\begin{aligned} (f+g)(x) &amp;= f(x) + g(x) \\ &amp;= x^2 + \sqrt{x+2} \end{aligned}" />
-
-**Langkah 2**: Tentukan domain fungsi hasil itu
-
-Kita cari **persilangan** <InlineMath math="D_f" /> dan <InlineMath math="D_g" />:
+Fungsi hasil tambah menjumlahkan **dua output pada input yang sama**, dan domainnya hanya mengumpulkan input yang diterima oleh kedua-dua petua asal.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} &amp;D_{f+g} = D_f \cap D_g \\ &amp;= \{x | x \in \mathbb{R}\} \cap \{x | x \ge -2, x \in \mathbb{R}\} \end{aligned}" />
-  <BlockMath math="D_{f+g} = \{x | x \ge -2, x \in \mathbb{R}\}" />
+  <BlockMath math="(f + g)(x) = f(x) + g(x)" />
+  <BlockMath math="D_{f + g} = D_f \cap D_g" />
 </MathContainer>
 
-Jadi, fungsi hasil penambahan ialah <InlineMath math="(f+g)(x) = x^2 + \sqrt{x+2}" /> dengan domain <InlineMath math="\{x | x \ge -2, x \in \mathbb{R}\}" />.
+Pertimbangkan polinomial yang digandingkan dengan punca kuasa dua teranjak, apabila ungkapan <InlineMath math="x + 2" /> **tidak boleh negatif**.
 
-## Penolakan Dua Fungsi
+<MathContainer>
+  <BlockMath math="f(x) = x^2, \quad D_f = \{x \mid x \in \mathbb{R}\}" />
+  <BlockMath math="g(x) = \sqrt{x + 2}, \quad D_g = \{x \mid x \ge -2,\; x \in \mathbb{R}\}" />
+</MathContainer>
 
-Prosesnya serupa dengan penambahan. Untuk menolak fungsi <InlineMath math="g" /> daripada fungsi <InlineMath math="f" />, kita tolak hasil <InlineMath math="g(x)" /> daripada <InlineMath math="f(x)" /> untuk nilai <InlineMath math="x" /> yang sama. Hasilnya ialah fungsi baharu <InlineMath math="(f-g)" />.
+Menambah kedua-dua rumus terus memberi petua hasil tambah, dan persilangan kedua-dua domain hanya mengekalkan input yang memenuhi <InlineMath math="x \ge -2" />.
 
-<BlockMath math="(f-g)(x) = f(x) - g(x)" />
+<MathContainer>
+  <BlockMath math="(f + g)(x) = x^2 + \sqrt{x + 2}" />
+  <BlockMath math="D_{f + g} = D_f \cap D_g = \{x \mid x \ge -2,\; x \in \mathbb{R}\}" />
+</MathContainer>
 
-Domainnya juga sama seperti penambahan, iaitu **persilangan domain** <InlineMath math="f" /> dan domain <InlineMath math="g" />. Mengapa? Sebabnya sama seperti tadi: nilai <InlineMath math="x" /> mesti boleh diproses oleh kedua-dua fungsi asal sebelum hasilnya boleh ditolak.
+Walaupun <InlineMath math="f" /> menerima nombor negatif di bawah <InlineMath math="-2" />, punca kuasa dua dalam <InlineMath math="g" /> mengehadkan hasil tambah <InlineMath math="f + g" /> kepada input mulai <InlineMath math="-2" /> ke atas.
 
-<BlockMath math="D_{f-g} = D_f \cap D_g" />
+## Penolakan Titik demi Titik
 
-Kita guna fungsi yang sama seperti dalam contoh penambahan:
+Menolak <InlineMath math="g" /> daripada <InlineMath math="f" /> mengambil beza output kedua-duanya pada input <InlineMath math="x" /> yang sama dengan petua **persilangan domain** yang serupa.
 
-1.  <InlineMath math="f(x) = x^2" />, <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" />
-2.  <InlineMath math="g(x) = \sqrt{x+2}" />, <InlineMath math="D_g = \{x | x \ge -2, x \in \mathbb{R}\}" />
+<MathContainer>
+  <BlockMath math="(f - g)(x) = f(x) - g(x)" />
+  <BlockMath math="D_{f - g} = D_f \cap D_g" />
+</MathContainer>
 
-**Langkah 1**: Tentukan fungsi hasil penolakan
+Menggunakan petua ini pada pasangan <InlineMath math="f" /> dan <InlineMath math="g" /> yang sama hanya menukar tanda antara sebutan sambil mengekalkan domain sepunya <InlineMath math="x \ge -2" />.
 
-<BlockMath math="\begin{aligned} (f-g)(x) &amp;= f(x) - g(x) \\ &amp;= x^2 - \sqrt{x+2} \end{aligned}" />
+<MathContainer>
+  <BlockMath math="(f - g)(x) = x^2 - \sqrt{x + 2}" />
+  <BlockMath math="D_{f - g} = \{x \mid x \ge -2,\; x \in \mathbb{R}\}" />
+</MathContainer>
 
-**Langkah 2**: Tentukan domain fungsi hasil itu
+Tidak seperti penambahan, **menukar tertib penolakan** menyongsangkan tanda setiap nilai output. Membandingkan kedua-dua gabungan merentas tiga input sampel memaparkan anjakan simetri sebanyak <InlineMath math="g(x)" /> di atas dan di bawah <InlineMath math="f(x)" />.
 
-Domainnya sama dengan domain hasil penambahan kerana petua persilangannya sama:
-
-<BlockMath math="\begin{aligned} &amp;D_{f-g} = D_f \cap D_g \\ &amp;= \{x | x \ge -2, x \in \mathbb{R}\} \end{aligned}" />
-
-Jadi, fungsi hasil penolakan ialah <InlineMath math="(f-g)(x) = x^2 - \sqrt{x+2}" /> dengan domain <InlineMath math="\{x | x \ge -2, x \in \mathbb{R}\}" />.
-
-Untuk input yang sama, bandingkan hasil tambah dan beza di bawah. **Menukar tertib penolakan** mengubah tanda hasilnya.
-
-| <InlineMath math="x" /> | <InlineMath math="f(x)" /> | <InlineMath math="g(x)" /> | <InlineMath math="(f+g)(x)" /> | <InlineMath math="(f-g)(x)" /> |
+| <InlineMath math="x" /> | <InlineMath math="f(x)" /> | <InlineMath math="g(x)" /> | <InlineMath math="(f + g)(x)" /> | <InlineMath math="(f - g)(x)" /> |
 | --- | --- | --- | --- | --- |
 | <InlineMath math="-2" /> | <InlineMath math="4" /> | <InlineMath math="0" /> | <InlineMath math="4" /> | <InlineMath math="4" /> |
 | <InlineMath math="-1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="0" /> |
 | <InlineMath math="2" /> | <InlineMath math="4" /> | <InlineMath math="2" /> | <InlineMath math="6" /> | <InlineMath math="2" /> |
 
-Plotkan nilai dalam jadual bersama graf <InlineMath math="f(x) = x^2" />. Pada <InlineMath math="x = -2" />, <InlineMath math="g" /> ialah <InlineMath math="0" />, jadi <InlineMath math="f + g" /> dan <InlineMath math="f - g" /> kedua-duanya sama dengan <InlineMath math="4" />. Pada <InlineMath math="x = -1" /> dan <InlineMath math="x = 2" />, hasil tambah berada <InlineMath math="g(x)" /> di atas parabola dan beza berada <InlineMath math="g(x)" /> di bawahnya: <InlineMath math="2" /> dan <InlineMath math="0" /> pada <InlineMath math="x = -1" />, <InlineMath math="6" /> dan <InlineMath math="2" /> pada <InlineMath math="x = 2" />.
+Memplot titik jadual bersebelahan <InlineMath math="f(x) = x^2" /> memperlihatkan kedua-dua operasi secara geometri. Pada <InlineMath math="x = -2" />, <InlineMath math="g" /> sama dengan <InlineMath math="0" />, jadi hasil tambah dan beza bertemu pada <InlineMath math="4" />.
 
 <MathVisual
   title={<>Hasil tambah dan beza daripada jadual</>}
-  description={<>Parabola <InlineMath math="f(x) = x^2" /> dengan nilai <InlineMath math="f + g" /> dan <InlineMath math="f - g" /> pada <InlineMath math="x = -2, -1, 2" />.</>}
+  description={<>Parabola <InlineMath math="f(x) = x^2" /> dengan nilai <InlineMath math="f + g" /> dan <InlineMath math="f - g" /> pada <InlineMath math="-2" />, <InlineMath math="-1" />, dan <InlineMath math="2" />.</>}
   labels={{
     f: <InlineMath math="f(x) = x^2" />,
     both: <InlineMath math="4" />,
@@ -143,75 +129,42 @@ Plotkan nilai dalam jadual bersama graf <InlineMath math="f(x) = x^2" />. Pada <
   }}
 />
 
-## Soalan Latihan
+Pada <InlineMath math="x = -1" /> dan <InlineMath math="x = 2" />, setiap titik hasil tambah berada tepat <InlineMath math="g(x)" /> unit di atas parabola manakala titik beza berada pada jarak yang sama tepat di bawahnya.
 
-Diberi fungsi <InlineMath math="f(x) = 2x - 1" /> dengan domain <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" /> dan fungsi <InlineMath math="g(x) = x^2 + 3" /> dengan domain <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" />.
+## Pasangan Linear dan Kuadratik
 
-1.  Tentukan <InlineMath math="(f+g)(x)" /> dan **domainnya**, <InlineMath math="D_{f+g}" />.
-2.  Tentukan <InlineMath math="(f-g)(x)" /> dan domainnya, <InlineMath math="D_{f-g}" />.
-3.  Kira nilai bagi <InlineMath math="(f+g)(2)" />.
-4.  Kira nilai bagi <InlineMath math="(f-g)(-1)" />.
-
-### Jalan Kerja
-
-**Soalan 1**. Tambah kedua-dua nilai fungsi pada input yang sama, kemudian gabungkan sebutan serupa.
+Menggabungkan petua linear dengan petua kuadratik memperlihatkan penggabungan sebutan serupa serta pengendalian tanda semasa penolakan. Meletakkan kurungan pada petua kedua semasa menolak mengelakkan kesilapan tanda pada sebutan pemalar. Kedua-dua petua di bawah menerima **semua nombor nyata**.
 
 <MathContainer>
-  <BlockMath math="(f+g)(x) = f(x) + g(x)" />
-  <BlockMath math="(f+g)(x) = (2x - 1) + (x^2 + 3)" />
-  <BlockMath math="(f+g)(x) = x^2 + 2x + 2" />
+  <BlockMath math="f(x) = 2x - 1, \quad g(x) = x^2 + 3" />
 </MathContainer>
 
-Cari domain <InlineMath math="D_{f+g}" />:
+### Membina Dua Rumus
+
+Untuk hasil tambah, kumpulkan sebutan serupa daripada kedua-dua polinomial. Untuk beza, agihkan **tanda tolak** kepada setiap sebutan di dalam kurungan kedua.
 
 <MathContainer>
-  <BlockMath math="D_{f+g} = D_f \cap D_g" />
-  <BlockMath math="D_{f+g} = \{x | x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f+g} = \{x | x \in \mathbb{R}\}" />
+  <BlockMath math="(f + g)(x) = (2x - 1) + (x^2 + 3) = x^2 + 2x + 2" />
+  <BlockMath math="(f - g)(x) = (2x - 1) - (x^2 + 3) = -x^2 + 2x - 4" />
+  <BlockMath math="D_{f + g} = D_{f - g} = \mathbb{R} \cap \mathbb{R} = \mathbb{R}" />
 </MathContainer>
 
-Jadi, <InlineMath math="(f+g)(x) = x^2 + 2x + 2" /> dengan domain **semua nombor nyata**.
+Oleh sebab kedua-dua fungsi asal ialah polinomial yang tertakrif di mana-mana, hasil tambah dan bezanya turut tertakrif bagi semua nombor nyata.
 
-**Soalan 2**. Tolak seluruh nilai fungsi kedua daripada nilai fungsi pertama. Kenakan tanda tolak pada setiap sebutan dalam kurungan.
+### Mengira Dua Input
+
+Sekarang nilaikan <InlineMath math="f + g" /> pada <InlineMath math="2" /> dan <InlineMath math="f - g" /> pada <InlineMath math="-1" /> menggunakan **rumus polinomial yang telah diringkaskan**.
 
 <MathContainer>
-  <BlockMath math="(f-g)(x) = f(x) - g(x)" />
-  <BlockMath math="(f-g)(x) = (2x - 1) - (x^2 + 3)" />
-  <BlockMath math="(f-g)(x) = 2x - 1 - x^2 - 3" />
-  <BlockMath math="(f-g)(x) = -x^2 + 2x - 4" />
+  <BlockMath math="(f + g)(2) = (2)^2 + 2(2) + 2 = 4 + 4 + 2 = 10" />
+  <BlockMath math="(f - g)(-1) = -(-1)^2 + 2(-1) - 4 = -1 - 2 - 4 = -7" />
 </MathContainer>
 
-Cari domain <InlineMath math="D_{f-g}" />:
-
-<MathContainer>
-  <BlockMath math="D_{f-g} = D_f \cap D_g" />
-  <BlockMath math="D_{f-g} = \{x | x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f-g} = \{x | x \in \mathbb{R}\}" />
-</MathContainer>
-
-Jadi, <InlineMath math="(f-g)(x) = -x^2 + 2x - 4" /> dengan domain **semua nombor nyata**.
-
-**Soalan 3**. Gantikan input yang diminta ke dalam **hasil tambah yang sudah dikira**: <InlineMath math="(f+g)(x) = x^2 + 2x + 2" />
-
-<MathContainer>
-  <BlockMath math="(f+g)(2) = (2)^2 + 2(2) + 2" />
-  <BlockMath math="(f+g)(2) = 4 + 4 + 2" />
-  <BlockMath math="(f+g)(2) = 10" />
-</MathContainer>
-
-**Soalan 4**. Gantikan input yang diminta ke dalam **beza yang sudah dikira**: <InlineMath math="(f-g)(x) = -x^2 + 2x - 4" />
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} &amp;(f-g)(-1) \\ &amp;= -(-1)^2 + 2(-1) - 4 \end{aligned}" />
-  <BlockMath math="(f-g)(-1) = -(1) - 2 - 4" />
-  <BlockMath math="(f-g)(-1) = -7" />
-</MathContainer>
-
-Jawapan Soalan 3 dan 4 boleh dibaca daripada graf ini: <InlineMath math="(f + g)(x) = x^2 + 2x + 2" /> melalui <InlineMath math="(2, 10)" />, dan <InlineMath math="(f - g)(x) = -x^2 + 2x - 4" /> melalui <InlineMath math="(-1, -7)" />.
+Memplot kedua-dua parabola hasil operasi memaparkan kedua-dua titik yang dikira secara langsung pada satah koordinat, lalu memadankan algebra dengan ketinggian graf.
 
 <MathVisual
   title={<><InlineMath math="f + g" /> dan <InlineMath math="f - g" /> bagi <InlineMath math="f(x) = 2x - 1" />, <InlineMath math="g(x) = x^2 + 3" /></>}
-  description={<>Parabola <InlineMath math="y = x^2 + 2x + 2" /> yang melalui <InlineMath math="(2, 10)" /> dan parabola <InlineMath math="y = -x^2 + 2x - 4" /> yang melalui <InlineMath math="(-1, -7)" />.</>}
+  description={<>Parabola hasil tambah yang melalui <InlineMath math="(2, 10)" /> dan parabola beza yang melalui <InlineMath math="(-1, -7)" />.</>}
   labels={{
     sum: <InlineMath math="f + g" />,
     diff: <InlineMath math="f - g" />,
@@ -236,3 +189,5 @@ Jawapan Soalan 3 dan 4 boleh dibaca daripada graf ini: <InlineMath math="(f + g)
     ],
   }}
 />
+
+Parabola terbuka ke atas bagi <InlineMath math="f + g" /> melalui titik <InlineMath math="(2, 10)" />, manakala parabola terbuka ke bawah bagi <InlineMath math="f - g" /> menyentuh <InlineMath math="(-1, -7)" />, sepadan tepat dengan pengiraan algebra kita.

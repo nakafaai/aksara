@@ -8,37 +8,29 @@ export const metadata = {
   subject: "Fungsi Gubahan dan Fungsi Songsang",
 };
 
-## Domain
+## Domain sebagai Set Input
 
-**Domain** ialah set input yang ditetapkan bagi suatu fungsi. Petuanya mesti tertakrif bagi setiap unsur set itu. Apabila domain tidak dinyatakan, biasanya kita cari domain nyata yang paling besar: penyebut mesti bukan sifar dan punca kuasa genap memerlukan nilai di bawah tanda punca yang tidak negatif.
+**Domain** ialah set input yang ditetapkan bagi suatu fungsi, dan petuanya mesti tertakrif bagi setiap unsur dalam set itu. Apabila domain tidak dinyatakan, kita mencari domain nyata terbesar: penyebut tidak boleh sifar dan nilai di bawah punca kuasa genap mesti tidak negatif.
 
-Domain juga boleh **sengaja dihadkan**. Contohnya, petua <InlineMath math="x^2" /> tertakrif untuk semua nombor nyata, tetapi suatu fungsi boleh ditetapkan hanya untuk <InlineMath math="x\ge0" />.
+Domain juga boleh **sengaja dihadkan**. Sebagai contoh, ungkapan <InlineMath math="x^2" /> tertakrif bagi semua nombor nyata, namun suatu fungsi tetap boleh dihadkan kepada <InlineMath math="x \ge 0" />.
 
-Fungsi ini membahagi dengan inputnya, dan pembahagian hanya tertakrif apabila penyebutnya bukan sifar:
+Pertimbangkan petua salingan yang membahagi dengan inputnya. Pembahagian hanya tertakrif apabila penyebut bukan sifar.
 
 <BlockMath math="f(x) = \frac{1}{x}" />
 
-Petua ini membahagi <InlineMath math="1" /> dengan input. Pada input <InlineMath math="0" />, penyebutnya menjadi sifar:
+Penggantian <InlineMath math="0" /> menghasilkan pembahagian dengan sifar yang tidak tertakrif dalam nombor nyata.
 
-<BlockMath math="\frac10" />
+<BlockMath math="\frac{1}{0}" />
 
-Pembahagian dengan sifar tidak tertakrif, jadi <InlineMath math="0" /> dikecualikan manakala setiap nombor nyata yang lain dibenarkan.
+Oleh sebab <InlineMath math="0" /> tidak dapat menghasilkan nilai nyata, domain fungsi <InlineMath math="f" /> ialah **semua nombor nyata kecuali sifar**.
 
-Jadi, domain bagi fungsi <InlineMath math="f(x) = \frac{1}{x}" /> ialah **semua nombor nyata** kecuali <InlineMath math="0" />.
-
-Contoh lain:
+Seterusnya, teliti petua punca kuasa dua dalam nombor nyata.
 
 <BlockMath math="g(x) = \sqrt{x}" />
 
-Petua ini mengambil punca kuasa dua inputnya. Jika kita uji <InlineMath math="-4" />, kita dapat:
+Menguji <InlineMath math="-4" /> memberi <InlineMath math="\sqrt{-4}" />, yang tidak mempunyai nilai nyata kerana nilai di bawah punca kuasa dua mesti tidak negatif. Oleh itu, domain fungsi <InlineMath math="g" /> ialah semua nombor nyata yang memenuhi <InlineMath math="x \ge 0" />.
 
-<BlockMath math="\sqrt{-4}" />
-
-Dalam nombor nyata, punca kuasa dua memerlukan nilai di bawah tanda punca yang tidak negatif. Oleh itu, hanya <InlineMath math="0" /> dan input positif yang dibenarkan.
-
-Jadi, domain bagi fungsi <InlineMath math="g(x) = \sqrt{x}" /> ialah semua nombor nyata yang lebih besar daripada atau sama dengan <InlineMath math="0" /> (<InlineMath math="x \ge 0" />).
-
-Domain menentukan titik yang ada pada graf. Dengan <InlineMath math="f(x) = x^2" /> dan domain <InlineMath math="\{0, 1, 2, 3\}" />, graf itu hanyalah empat titik <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" /> dan <InlineMath math="(3, 9)" /> pada parabola yang dilukis samar. Kalau domain itu ditukar, set titik itu turut berubah.
+Domain menentukan titik yang hadir pada graf. Dengan <InlineMath math="f(x) = x^2" /> dihadkan kepada <InlineMath math="\{0, 1, 2, 3\}" />, graf itu hanya terdiri daripada empat titik <InlineMath math="(0, 0)" />, <InlineMath math="(1, 1)" />, <InlineMath math="(2, 4)" />, dan <InlineMath math="(3, 9)" /> pada parabola samar.
 
 <MathVisual
   title={<>Graf yang terdiri daripada empat titik</>}
@@ -69,61 +61,46 @@ Domain menentukan titik yang ada pada graf. Dengan <InlineMath math="f(x) = x^2"
   }}
 />
 
-## Kodomain
+Apabila domain berubah, set titik yang diplot turut berubah serta-merta walaupun rumus algebranya kekal sama.
 
-**Kodomain** ialah set sasaran yang diisytiharkan sebagai sebahagian daripada takrif fungsi. Setiap output mesti berada dalam set ini, tetapi fungsi itu tidak semestinya mencapai setiap unsurnya.
+## Kodomain sebagai Sasaran
 
-Contohnya, takrifkan fungsi <InlineMath math="f(x) = 2x" />.
+**Kodomain** ialah set sasaran yang diisytiharkan sebagai sebahagian daripada takrif fungsi. Setiap output mesti berada dalam set ini, tetapi fungsi tidak semestinya mencapai setiap unsurnya.
 
-Kita tetapkan **Domain** (input) sebagai set nombor asli:
+Katakan kita mentakrifkan <InlineMath math="f(x) = 2x" /> dengan set nombor asli sebagai **domain** dan set integer sebagai **kodomain**.
 
-<BlockMath math="\{1, 2, 3, ...\}" />
+<MathContainer>
+  <BlockMath math="D = \{1, 2, 3, \ldots\}" />
+  <BlockMath math="K = \{\ldots, -2, -1, 0, 1, 2, \ldots\}" />
+</MathContainer>
 
-Kemudian, kita tetapkan **kodomain** sebagai set integer:
+Memasukkan nombor asli ke dalam <InlineMath math="f(x) = 2x" /> hanya menghasilkan nombor genap positif.
 
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
+<BlockMath math="R = \{2, 4, 6, \ldots\}" />
 
-Dengan memilih integer sebagai kodomain, kita mengisytiharkan set yang mesti mengandungi setiap nilai <InlineMath math="f(x)=2x" />. Untuk input nombor asli, fungsi ini sebenarnya hanya menghasilkan nombor genap positif. Nilai-nilai yang dicapai itu membentuk julat:
+Pemilihan semua integer sebagai kodomain adalah sah sepenuhnya kerana setiap nombor genap positif ialah integer. Kodomain menyatakan ruang sasaran yang dibenarkan, bukan senarai nilai yang dijamin keluar.
 
-<BlockMath math="\{2, 4, 6, ...\}" />
+## Julat sebagai Output Sebenar
 
-Kodomain yang dipilih itu sah kerana setiap hasil sebenar dalam julat ialah integer.
+**Julat** ialah set output yang benar-benar terhasil apabila setiap unsur domain melalui petua fungsi. Set ini sentiasa berada di dalam kodomain.
 
-Jadi kodomain menerangkan ruang sasaran yang dibenarkan. Kodomain bukan senarai nilai yang semestinya dihasilkan oleh fungsi.
+> Setiap output yang dihasilkan fungsi mesti tergolong dalam kodomain, manakala unsur kodomain yang tidak terkena anak panah tidak pernah membatalkan suatu fungsi.
 
-## Julat
+Teliti <InlineMath math="f(x) = x^2" /> dengan domain dan kodomain kedua-duanya ialah set integer. Menguji beberapa input di sekitar sifar menunjukkan nilai yang benar-benar terhasil.
 
-**Julat** ialah set output yang benar-benar terhasil apabila setiap unsur domain digunakan. Julat ialah subset bagi kodomain.
-
-**Contoh**:
-
-Untuk contoh ini, domain dan kodomain bagi <InlineMath math="f(x) = x^2" /> ialah set integer.
-
-<BlockMath math="\{..., -2, -1, 0, 1, 2, ...\}" />
-
-Apabila kita masukkan nilai daripada domain:
-
-| Input | Output kuasa dua |
+| Input <InlineMath math="x" /> | Output kuasa dua <InlineMath math="x^2" /> |
 | --- | --- |
-| <InlineMath math="-2" /> | <InlineMath math="(-2)^2=4" /> |
-| <InlineMath math="-1" /> | <InlineMath math="(-1)^2=1" /> |
-| <InlineMath math="0" /> | <InlineMath math="0^2=0" /> |
-| <InlineMath math="1" /> | <InlineMath math="1^2=1" /> |
-| <InlineMath math="2" /> | <InlineMath math="2^2=4" /> |
+| <InlineMath math="-2" /> | <InlineMath math="4" /> |
+| <InlineMath math="-1" /> | <InlineMath math="1" /> |
+| <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> |
+| <InlineMath math="2" /> | <InlineMath math="4" /> |
 
-Nilai yang _sebenarnya_ keluar sebagai output ialah <InlineMath math="0, 1, 4, 9, 16" />, dan seterusnya (nombor kuasa dua yang tidak negatif).
+Hanya nombor kuasa dua yang tidak negatif muncul, jadi **julat** membentuk subset wajar bagi kodomain integer.
 
-Jadi, **Julat** fungsi ini (dengan domain ini) ialah set:
+<BlockMath math="R = \{0, 1, 4, 9, 16, \ldots\}" />
 
-<BlockMath math="\{0, 1, 4, 9, 16, ...\}" />
-
-Perhatikan bahawa julat ini (<InlineMath math="\{0, 1, 4, 9, ...\}" />) ialah sebahagian (subset) daripada kodomain yang kita takrifkan (integer):
-
-<BlockMath math="\{..., -1, 0, 1, 2, ...\}" />
-
-Bukan semua unsur kodomain termasuk dalam julat.
-
-Di sini <InlineMath math="f(x) = x^2" /> memetakan domain <InlineMath math="\{-2, -1, 0, 1, 2\}" /> ke dalam kodomain <InlineMath math="\{0, 1, 2, 3, 4\}" />. Setiap input ada tepat satu anak panah, tetapi hanya <InlineMath math="0" />, <InlineMath math="1" /> dan <InlineMath math="4" /> yang menerima anak panah. Nilai-nilai itu membentuk julat, manakala <InlineMath math="2" /> dan <InlineMath math="3" /> kekal dalam kodomain tanpa dicapai.
+Integer negatif dan nombor bukan kuasa dua kekal dalam kodomain tanpa pernah menjadi output. Mengehadkan petua kuasa dua ini kepada domain <InlineMath math="\{-2, -1, 0, 1, 2\}" /> dan kodomain <InlineMath math="\{0, 1, 2, 3, 4\}" /> memaparkan semua pemetaannya sekaligus.
 
 <MathVisual
   title={<>Domain, kodomain dan julat bagi x kuasa dua</>}
@@ -176,11 +153,15 @@ Di sini <InlineMath math="f(x) = x^2" /> memetakan domain <InlineMath math="\{-2
   }}
 />
 
-## Peranan Berbeza Domain Kodomain dan Julat
+Setiap input di sebelah kiri mengeluarkan satu garis, namun hanya <InlineMath math="0" />, <InlineMath math="1" />, dan <InlineMath math="4" /> yang menerima tujuan. Ketiga-tiga nilai itu membentuk julat manakala <InlineMath math="2" /> dan <InlineMath math="3" /> kekal dalam kodomain tanpa dicapai.
 
-Domain menghalang input yang tidak sah, seperti pembahagian dengan sifar, daripada masuk ke dalam fungsi. Kodomain mengisytiharkan ruang sasaran, manakala julat mengenal pasti nilai yang benar-benar dicapai oleh fungsi.
+## Membandingkan Tiga Set
 
-Untuk melihat perbezaannya, hadkan contoh kuasa dua kepada <InlineMath math="D=\{-2,-1,0,1,2\}" /> dan pilih <InlineMath math="K=\{0,1,2,3,4\}" />. **Setiap input ada satu anak panah**, tetapi sesetengah unsur kodomain tidak menerima sebarang anak panah.
+Domain menapis input yang tidak sah, kodomain mengisytiharkan ruang sasaran, dan julat merekodkan nilai yang benar-benar dicapai. Melihat ketiganya dalam **gambar rajah, graf, dan tatatanda** mengelakkan kekeliruan semasa membaca notasi fungsi.
+
+### Gambaran Gambar Rajah
+
+Menggandingkan lima input <InlineMath math="\{-2, -1, 0, 1, 2\}" /> dengan kodomain <InlineMath math="\{0, 1, 2, 3, 4\}" /> memaparkan kotak julat di dalam kotak kodomain. **Setiap input menghantar satu anak panah**, manakala sebahagian unsur kodomain tidak menerimanya.
 
 <Mermaid
   title={<>Domain Kodomain dan Output yang Dicapai</>}
@@ -209,9 +190,11 @@ Untuk melihat perbezaannya, hadkan contoh kuasa dua kepada <InlineMath math="D=\
   d5 --> r4`}
 />
 
-Anak panah sampai ke <InlineMath math="0,1,4" />, jadi <InlineMath math="R=\{0,1,4\}" />. Nilai <InlineMath math="2" /> dan <InlineMath math="3" /> kekal dalam kodomain tetapi berada di luar julat bagi contoh terhad ini.
+Hanya <InlineMath math="0" />, <InlineMath math="1" />, dan <InlineMath math="4" /> duduk di dalam kotak julat bahagian dalam. Nilai <InlineMath math="2" /> dan <InlineMath math="3" /> kekal dalam kotak kodomain luar tanpa menerima sebarang anak panah.
 
-Pada graf, idea yang sama menjadi selang. Dengan domain <InlineMath math="-2 \le x \le 2" />, parabola <InlineMath math="y = x^2" /> meliputi ketinggian dari <InlineMath math="0" /> hingga <InlineMath math="4" />. Selang pada paksi-y itu ialah julat, manakala kodomain seperti semua nombor nyata boleh jadi lebih besar.
+### Selang pada Graf
+
+Pada satah koordinat, set diskret bertukar menjadi **selang selanjar**. Pada domain <InlineMath math="[-2, 2]" />, parabola <InlineMath math="y = x^2" /> merangkumi ketinggian dari <InlineMath math="0" /> hingga <InlineMath math="4" />.
 
 <MathVisual
   title={<>Domain dan julat pada graf</>}
@@ -236,38 +219,35 @@ Pada graf, idea yang sama menjadi selang. Dengan domain <InlineMath math="-2 \le
   }}
 />
 
-## Hubungan Matematik
+Tembereng mengufuk menandakan semua input yang dibenarkan pada paksi-x, manakala tembereng menegak menangkap julat tepat pada paksi-y walaupun kodomain yang diisytiharkan ialah semua nombor nyata.
 
-Secara matematik, fungsi <InlineMath math="f" /> memetakan setiap unsur daripada set Domain (<InlineMath math="D" />) kepada satu unsur dalam set Kodomain (<InlineMath math="K" />). Ini selalunya ditulis sebagai:
+### Tatatanda Subset
 
-<BlockMath math="f: D \to K" />
+Secara matematik, fungsi <InlineMath math="f" /> memetakan setiap unsur domain <InlineMath math="D" /> kepada satu unsur kodomain <InlineMath math="K" />, dan julat <InlineMath math="R" /> menghimpunkan semua hasil sebenar <InlineMath math="f(x)" />.
 
-Julat (<InlineMath math="R" />) ialah set semua hasil sebenar <InlineMath math="f(x)" /> bagi setiap <InlineMath math="x" /> dalam Domain. Dengan kata lain:
+<MathContainer>
+  <BlockMath math="f: D \to K" />
+  <BlockMath math="R = \{ f(x) \mid x \in D \}" />
+  <BlockMath math="R \subseteq K" />
+</MathContainer>
 
-<BlockMath math="R = \{ f(x) \mid x \in D \}" />
+Oleh sebab setiap hasil sebenar mesti berada dalam set sasaran, julat <Highlight>sentiasa menjadi subset bagi kodomain</Highlight>, manakala unsur kodomain tidak semestinya muncul sebagai output.
 
-Julat <Highlight>sentiasa subset bagi kodomain</Highlight>:
+## Menganalisis Petua Pecahan
 
-<BlockMath math="R \subseteq K" />
+Menggabungkan domain dan julat pada salingan teranjak menunjukkan bagaimana kekangan algebra membentuk kedua-dua set. Teliti fungsi <InlineMath math="h" /> di bawah dengan semua nombor nyata sebagai kodomainnya.
 
-Setiap nilai yang benar-benar dicapai oleh fungsi mesti berada dalam kodomain. Sebaliknya tidak semestinya benar: suatu nilai dalam kodomain mungkin tidak pernah muncul sebagai output.
+<BlockMath math="h(x) = \frac{1}{x - 2}, \quad h: \mathbb{R}\setminus\{2\} \to \mathbb{R}" />
 
-## Semak Kefahaman Kamu
+Mula-mula, semak **input terlarang** pada penyebut. Apabila <InlineMath math="x = 2" />, penyebut menjadi <InlineMath math="2 - 2 = 0" /> lalu pecahan tidak tertakrif, jadi <InlineMath math="2" /> mesti dikecualikan daripada domain.
 
-Katakan <InlineMath math="h:\mathbb{R}\setminus\{2\}\to\mathbb{R}" /> ditakrifkan oleh <InlineMath math="h(x)=\frac1{x-2}" />. Jawab tiga soalan di bawah untuk fungsi ini. Mulakan dengan input yang dilarang oleh penyebut, kemudian fikirkan nilai **output** mana yang boleh dicapai oleh pecahan itu.
+Seterusnya, uji nilai output yang dapat dicapai oleh <InlineMath math="h" />. Pecahan dengan **pengangka** <InlineMath math="1" /> tidak mungkin sama dengan <InlineMath math="0" />, maka <InlineMath math="0" /> berada di luar julat.
 
-1. Mengapa <InlineMath math="2" /> dikecualikan daripada domain?
-2. Bolehkah <InlineMath math="0" /> berada dalam julat?
-3. Nyatakan julat bagi <InlineMath math="h" />.
+Setiap nombor nyata lain <InlineMath math="y \neq 0" /> dapat dicapai dengan menyelesaikan persamaan bagi input <InlineMath math="x" />.
 
-### Jalan Kerja
+<MathContainer>
+  <BlockMath math="x = 2 + \frac{1}{y}" />
+  <BlockMath math="R_h = \mathbb{R} \setminus \{0\}" />
+</MathContainer>
 
-1. Pada <InlineMath math="x=2" />, penyebutnya sifar:
-
-   <BlockMath math="2-2=0" />
-
-   Ungkapan itu tidak tertakrif, jadi <InlineMath math="2" /> tidak boleh berada dalam domain.
-2. Tidak. Pecahan dengan **pengangka** <InlineMath math="1" /> tidak boleh sama dengan <InlineMath math="0" />.
-3. Setiap nilai nyata yang bukan sifar dapat dicapai. Bagi sebarang <InlineMath math="y\neq0" />, jika kita pilih <InlineMath math="x=2+\frac1y" />, kita dapat <InlineMath math="h(x)=y" />. Jadi:
-
-   <BlockMath math="R_h=\mathbb{R}\setminus\{0\}" />
+Menggantikan semula nilai <InlineMath math="x" /> itu memberi <InlineMath math="h(x) = y" />, membuktikan bahawa julat merangkumi semua nombor nyata kecuali sifar walaupun kodomain masih mengandungi semua nombor nyata.

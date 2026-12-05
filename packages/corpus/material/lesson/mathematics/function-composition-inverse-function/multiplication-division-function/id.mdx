@@ -1,151 +1,105 @@
 export const metadata = {
   title: "Perkalian dan Pembagian Fungsi",
-    description: "Bentuk hasil kali dan hasil bagi dua fungsi, tentukan domainnya, lalu kecualikan nilai yang membuat penyebut nol.",
+  description:
+    "Bentuk hasil kali dan hasil bagi dua fungsi, tentukan domainnya, lalu kecualikan nilai yang membuat penyebut nol.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Fungsi Komposisi dan Fungsi Invers",
 };
 
-## Perkalian Dua Fungsi
+## Perkalian Titik demi Titik
 
-Fungsi hasil kali mengalikan <InlineMath math="f(x)" /> dan <InlineMath math="g(x)" /> pada masukan <InlineMath math="x" /> yang sama. Operasi ini menghasilkan fungsi baru <InlineMath math="(f\cdot g)" />.
+Fungsi hasil kali mengalikan <InlineMath math="f(x)" /> dengan <InlineMath math="g(x)" /> pada masukan <InlineMath math="x" /> yang sama, menghasilkan fungsi baru <InlineMath math="f \cdot g" />. Mengalikan dengan fungsi konstan meregangkan seluruh tinggi grafik sebesar faktor konstan itu.
 
-<ContentStack>
-  <MathVisual
-    title={<><InlineMath math="f(x) = x" />, <InlineMath math="g(x) = 2" />, dan <InlineMath math="(f \cdot g)(x) = 2x" /></>}
-    description={<>Pada setiap input, garis hasil kali dua kali lebih tinggi daripada <InlineMath math="f" />, karena <InlineMath math="g(x) = 2" /> mengalikan setiap output dengan <InlineMath math="2" />. Di <InlineMath math="x = 2" />: <InlineMath math="2 \cdot 2 = 4" />.</>}
-    labels={{
-      f: <InlineMath math="f(x) = x" />,
-      g: <InlineMath math="g(x) = 2" />,
-      prod: <InlineMath math="(f \cdot g)(x) = 2x" />,
-    }}
-    scene={{
-      space: "plane",
-      frame: { kind: "cartesian", x: { min: -3.5, max: 3.5 }, y: { min: -6.5, max: 6.5 } },
-      view: { kind: "fit", padding: 0.3 },
-      objects: [
-        { id: "f", kind: "segment", from: { x: -3, y: -3 }, to: { x: 3, y: 3 }, appearance: "primary" },
-        { id: "g", kind: "segment", from: { x: -3, y: 2 }, to: { x: 3, y: 2 }, appearance: "construction" },
-        { id: "prod", kind: "segment", from: { x: -3, y: -6 }, to: { x: 3, y: 6 }, appearance: "secondary" },
-        { id: "f2", kind: "point", at: { x: 2, y: 2 }, appearance: "primary" },
-        { id: "prod2", kind: "point", at: { x: 2, y: 4 }, appearance: "secondary" },
-      ],
-      labels: [
-        { key: "f", objectId: "f", at: { x: 3, y: 3 }, placement: "right" },
-        { key: "g", objectId: "g", at: { x: -3, y: 2 }, placement: "above" },
-        { key: "prod", objectId: "prod", at: { x: 3, y: 6 }, placement: "left" },
-      ],
-    }}
-  />
+<MathVisual
+  title={<>Mengalikan <InlineMath math="f(x) = x" /> dengan <InlineMath math="g(x) = 2" /></>}
+  description={<>Pada setiap masukan, garis hasil kali dua kali lebih tinggi daripada <InlineMath math="f" /> karena <InlineMath math="g" /> menggandakan setiap keluaran.</>}
+  labels={{
+    f: <InlineMath math="f(x) = x" />,
+    g: <InlineMath math="g(x) = 2" />,
+    prod: <InlineMath math="f \cdot g" />,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -3.5, max: 3.5 }, y: { min: -6.5, max: 6.5 } },
+    view: { kind: "fit", padding: 0.3 },
+    objects: [
+      { id: "f", kind: "segment", from: { x: -3, y: -3 }, to: { x: 3, y: 3 }, appearance: "primary" },
+      { id: "g", kind: "segment", from: { x: -3, y: 2 }, to: { x: 3, y: 2 }, appearance: "construction" },
+      { id: "prod", kind: "segment", from: { x: -3, y: -6 }, to: { x: 3, y: 6 }, appearance: "secondary" },
+      { id: "f2", kind: "point", at: { x: 2, y: 2 }, appearance: "primary" },
+      { id: "prod2", kind: "point", at: { x: 2, y: 4 }, appearance: "secondary" },
+    ],
+    labels: [
+      { key: "f", objectId: "f", at: { x: 3, y: 3 }, placement: "right" },
+      { key: "g", objectId: "g", at: { x: -3, y: 2 }, placement: "above" },
+      { key: "prod", objectId: "prod", at: { x: 3, y: 6 }, placement: "left" },
+    ],
+  }}
+/>
 
-  <BlockMath math="(f \cdot g)(x) = f(x) \cdot g(x)" />
-
-</ContentStack>
-
-Fungsi hasil kali memerlukan <Highlight>masukan yang sah untuk kedua fungsi</Highlight>. Domain hasil kali adalah irisan kedua domain.
-
-<BlockMath math="D_{f \cdot g} = D_f \cap D_g" />
-
-Pakai fungsi yang sedikit berbeda kali ini:
-
-1.  <InlineMath math="f(x) = x^2" />, dengan domain <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" /> (semua
-    bilangan real).
-2.  <InlineMath math="g(x) = x - 1" />, dengan domain <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" /> (semua
-    bilangan real).
-
-**Langkah 1**: Tentukan fungsi hasil perkalian
+Di <InlineMath math="x = 2" />, mengalikan tinggi <InlineMath math="2" /> dengan faktor <InlineMath math="2" /> langsung mengangkat titik dari <InlineMath math="(2, 2)" /> ke <InlineMath math="(2, 4)" />. Hasil kali menuntut <Highlight>masukan yang sah bagi kedua fungsi</Highlight>, sehingga domainnya adalah irisan kedua domain awal.
 
 <MathContainer>
   <BlockMath math="(f \cdot g)(x) = f(x) \cdot g(x)" />
-  <BlockMath math="(f \cdot g)(x) = (x^2) \cdot (x - 1)" />
-  <BlockMath math="(f \cdot g)(x) = x^3 - x^2" />
-</MathContainer>
-
-**Langkah 2**: Tentukan domain fungsi hasil perkalian
-
-Kita cari **irisan** dari <InlineMath math="D_f" /> dan <InlineMath math="D_g" />:
-
-<MathContainer>
   <BlockMath math="D_{f \cdot g} = D_f \cap D_g" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \in \mathbb{R}\}" />
 </MathContainer>
 
-Jadi, fungsi hasil perkaliannya adalah <InlineMath math="(f \cdot g)(x) = x^3 - x^2" /> dengan domain semua bilangan real.
+Amati dua polinomial yang terdefinisi pada seluruh bilangan real berikut.
 
-Kalikan output input demi input: di <InlineMath math="x = 2" />, <InlineMath math="f(2) \cdot g(2) = 4 \cdot 1 = 4" />, dan di <InlineMath math="x = 3" />, <InlineMath math="9 \cdot 2 = 18" />. Hasil kalinya <InlineMath math="0" /> di <InlineMath math="x = 0" /> dan <InlineMath math="x = 1" />, tempat salah satu faktornya <InlineMath math="0" />.
+<MathContainer>
+  <BlockMath math="f(x) = x^2, \quad g(x) = x - 1" />
+  <BlockMath math="(f \cdot g)(x) = x^2(x - 1) = x^3 - x^2" />
+  <BlockMath math="D_{f \cdot g} = \mathbb{R} \cap \mathbb{R} = \mathbb{R}" />
+</MathContainer>
+
+Menghitung hasil kali kubik ini pada lima bilangan bulat menunjukkan letak nilai nol sekaligus laju naiknya begitu kedua faktor bernilai positif.
 
 <BarChart
-  title={<>Nilai <InlineMath math="(f \cdot g)(x) = x^3 - x^2" /></>}
-  description={<>Batang <InlineMath math="(f \cdot g)(x) = x^2(x - 1)" /> untuk <InlineMath math="x = -1, 0, 1, 2, 3" />: <InlineMath math="-2" />, <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" />, dan <InlineMath math="18" />.</>}
+  title={<>Nilai sampel <InlineMath math="f \cdot g" /></>}
+  description={<>Batang <InlineMath math="x^2(x - 1)" /> untuk lima masukan bulat mulai dari <InlineMath math="-1" /> sampai <InlineMath math="3" />.</>}
   yAxisLabel="Hasil kali"
   data={[-1, 0, 1, 2, 3].map((x) => ({ name: String(x), value: x ** 2 * (x - 1) }))}
   chartConfig={{ value: { label: "Hasil kali", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Pembagian Dua Fungsi
+Hasil kalinya bernilai nol di <InlineMath math="x = 0" /> dan <InlineMath math="x = 1" /> karena salah satu faktor menjadi nol, lalu melonjak ke <InlineMath math="4" /> di <InlineMath math="x = 2" /> dan <InlineMath math="18" /> di <InlineMath math="x = 3" />.
 
-Pembagian fungsi <InlineMath math="f" /> oleh fungsi <InlineMath math="g" /> juga mirip: kita bagi hasil <InlineMath math="f(x)" /> dengan <InlineMath math="g(x)" />. Hasilnya adalah fungsi baru <InlineMath math="(\frac{f}{g})" />.
+## Pembagian Titik demi Titik
 
-<BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}" />
-
-Pada pembagian ada satu syarat tambahan. Selain harus berada dalam domain <InlineMath math="f" /> dan <InlineMath math="g" />, masukan <InlineMath math="x" /> harus memenuhi <InlineMath math="g(x)\neq0" /> <Highlight>agar penyebut tidak nol</Highlight>.
-
-Oleh karena itu, domain dari fungsi pembagian <InlineMath math="(\frac{f}{g})" /> adalah irisan domain <InlineMath math="D_f" /> dan <InlineMath math="D_g" />, tetapi kita harus _membuang_ semua nilai <InlineMath math="x" /> yang menyebabkan <InlineMath math="g(x) = 0" />.
-
-<BlockMath math="D_{\frac{f}{g}}=(D_f\cap D_g)\setminus\{x\mid g(x)=0\}" />
-
-Simbol <InlineMath math="\setminus" /> menyatakan selisih himpunan: keluarkan input yang tercantum dari irisan domain.
-
-### Contoh Pembagian
-
-Kita pakai fungsi yang sama seperti contoh perkalian:
-
-1.  <InlineMath math="f(x) = x^2" />, <InlineMath math="D_f = \{x | x \in \mathbb{R}\}" />
-2.  <InlineMath math="g(x) = x - 1" />, <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" />
-
-**Langkah 1**: Tentukan fungsi hasil pembagian
-
-<BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)} = \frac{x^2}{x-1}" />
-
-**Langkah 2**: Tentukan domain fungsi hasil pembagian
-
-Pertama, kita cari irisan <InlineMath math="D_f" /> dan <InlineMath math="D_g" />:
-
-<BlockMath math="D_f \cap D_g = \{x | x \in \mathbb{R}\}" />
-
-Kedua, kita cari nilai <InlineMath math="x" /> yang membuat <InlineMath math="g(x) = 0" />:
+Membagi <InlineMath math="f" /> oleh <InlineMath math="g" /> membentuk hasil bagi <InlineMath math="f(x)" /> per <InlineMath math="g(x)" /> pada masukan bersama. Selain mengiris kedua domain, pembagian menambahkan satu syarat ketat: masukan wajib menjaga <InlineMath math="g(x) \neq 0" /> <Highlight>agar penyebut tidak pernah nol</Highlight>.
 
 <MathContainer>
-  <BlockMath math="g(x) = 0" />
-  <BlockMath math="x - 1 = 0" />
-  <BlockMath math="x = 1" />
+  <BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)}" />
+  <BlockMath math="D_{\frac{f}{g}} = (D_f \cap D_g) \setminus \{x \mid g(x) = 0\}" />
 </MathContainer>
 
-Ketiga, kita **kecualikan nilai** <InlineMath math="x=1" /> dari irisan domain:
+> Mencoret faktor aljabar yang sama memang menyederhanakan rumus di titik lain, namun tidak pernah mengembalikan pembuat nol penyebut ke dalam domain.
 
-<BlockMath math="D_{\frac{f}{g}}=\{x\mid x\in\mathbb{R}\}\setminus\{1\}" />
+### Menyusun Hasil Bagi
 
-Atau bisa ditulis juga sebagai:
+Terapkan aturan hasil bagi pada pasangan <InlineMath math="f(x) = x^2" /> dan <InlineMath math="g(x) = x - 1" /> yang sama. Menyelesaikan <InlineMath math="g(x) = 0" /> menemukan satu **masukan yang harus dibuang**.
 
-<BlockMath math="D_{\frac{f}{g}} = \{x | x \in \mathbb{R}, x \neq 1\}" />
+<MathContainer>
+  <BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{x^2}{x - 1}" />
+  <BlockMath math="x - 1 = 0 \implies x = 1" />
+  <BlockMath math="D_{\frac{f}{g}} = \mathbb{R} \setminus \{1\} = \{x \mid x \in \mathbb{R},\; x \neq 1\}" />
+</MathContainer>
 
-Jadi, fungsi hasil pembagiannya adalah <InlineMath math="(\frac{f}{g})(x) = \frac{x^2}{x-1}" /> dengan domain semua bilangan real kecuali <InlineMath math="x=1" />.
+Tanda selisih himpunan <InlineMath math="\setminus" /> mengeluarkan <InlineMath math="1" /> dari garis bilangan real agar setiap masukan tersisa memberi hasil bagi yang sah.
 
-### Penyederhanaan tidak memperluas domain
+### Lubang Setelah Dicoret
 
-Jika faktor yang sama muncul pada pembilang dan penyebut, kita boleh mencoret faktor itu hanya saat nilainya tidak nol.
+Saat pembilang dan penyebut memuat faktor sama, pencoretan hanya berlaku bila faktor itu bukan nol. Setelah disederhanakan pun, fungsi tetap mewarisi **batasan domain awal**.
 
-<BlockMath math="h(x)=\frac{x^2-1}{x-1}=\frac{(x-1)(x+1)}{x-1}=x+1,\quad x\neq1" />
+<BlockMath math="h(x) = \frac{x^2 - 1}{x - 1} = \frac{(x - 1)(x + 1)}{x - 1} = x + 1, \quad x \neq 1" />
 
-Rumus sederhana tetap memiliki **batasan domain awal**. Pada masukan dua, pecahan dan bentuk sederhana sama-sama bernilai tiga. Pada masukan satu, pecahan awal tidak terdefinisi meskipun bentuk linear bernilai dua.
-
-<InlineMath math="h(x) = \frac{x^2 - 1}{x - 1}" /> memiliki grafik <InlineMath math="y = x + 1" /> dengan satu titik dihapus. Di <InlineMath math="x = 1" /> pecahannya tidak terdefinisi, jadi garisnya berlubang di <InlineMath math="(1, 2)" />. Di <InlineMath math="x = 2" /> kedua rumus memberi <InlineMath math="3" />.
+Di <InlineMath math="x = 2" />, pecahan awal maupun <InlineMath math="x + 1" /> sama-sama bernilai <InlineMath math="3" />. Di <InlineMath math="x = 1" />, pecahan awal tetap takterdefinisi sehingga muncul lubang kosong tepat pada garis lurus.
 
 <MathVisual
   title={<>Garis <InlineMath math="y = x + 1" /> dengan lubang di <InlineMath math="(1, 2)" /></>}
-  description={<>Grafik <InlineMath math="h(x) = \frac{x^2 - 1}{x - 1}" />: garis <InlineMath math="y = x + 1" /> dengan lingkaran kosong di <InlineMath math="(1, 2)" /> dan titik <InlineMath math="(2, 3)" />.</>}
+  description={<>Grafik <InlineMath math="h" /> mengikuti garis <InlineMath math="y = x + 1" /> dengan lingkaran kosong di <InlineMath math="(1, 2)" /> dan titik penuh di <InlineMath math="(2, 3)" />.</>}
   labels={{
     hole: <InlineMath math="(1, 2)" />,
     value: <InlineMath math="(2, 3)" />,
@@ -169,71 +123,41 @@ Rumus sederhana tetap memiliki **batasan domain awal**. Pada masukan dua, pecaha
   }}
 />
 
-## Latihan Soal
+Lingkaran kosong di <InlineMath math="(1, 2)" /> mengingatkan kita agar selalu menetapkan domain hasil bagi lebih dulu sebelum mencoret faktor apa pun.
 
-Diketahui fungsi <InlineMath math="f(x) = \sqrt{x+4}" /> dengan <InlineMath math="D_f = \{x | x \ge -4, x \in \mathbb{R}\}" /> dan fungsi <InlineMath math="g(x) = x^2 - 9" /> dengan <InlineMath math="D_g = \{x | x \in \mathbb{R}\}" />. Tentukan setiap hasil operasi pada soal berikut. Pada pembagian, nilai yang membuat **penyebutnya nol** juga dikeluarkan dari daerah asal.
+## Hasil Kali dan Bagi Akar
 
-1.  Tentukan <InlineMath math="(f \cdot g)(x)" /> dan domainnya <InlineMath math="D_{f \cdot g}" />.
-2.  Tentukan <InlineMath math="(\frac{f}{g})(x)" /> dan domainnya <InlineMath math="D_{\frac{f}{g}}" />.
-3.  Hitung nilai <InlineMath math="(f \cdot g)(5)" />.
-4.  Apakah <InlineMath math="(\frac{f}{g})(3)" /> terdefinisi? Jelaskan.
-
-### Pembahasan
-
-**Soal 1**. Kalikan kedua nilai fungsi pada masukan yang sama, lalu periksa syarat domain keduanya.
+Memasangkan fungsi akar kuadrat dengan fungsi kuadrat menunjukkan bagaimana batas bawah akar dan akar penyebut bergabung. Amati dua aturan berikut beserta domain masing-masing.
 
 <MathContainer>
-  <BlockMath math="(f \cdot g)(x) = f(x) \cdot g(x)" />
-  <BlockMath math="(f \cdot g)(x) = (\sqrt{x+4}) \cdot (x^2 - 9)" />
-  <BlockMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x+4}" />
+  <BlockMath math="f(x) = \sqrt{x + 4}, \quad D_f = [-4, \infty)" />
+  <BlockMath math="g(x) = x^2 - 9, \quad D_g = \mathbb{R}" />
 </MathContainer>
 
-Mencari **Domain** <InlineMath math="D_{f \cdot g}" />:
+Untuk **hasil kali**, kalikan kedua rumus lalu iris domainnya, sehingga semua bilangan real dari <InlineMath math="-4" /> ke atas tetap sah.
 
 <MathContainer>
-  <BlockMath math="D_{f \cdot g} = D_f \cap D_g" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \ge -4, x \in \mathbb{R}\} \cap \{x | x \in \mathbb{R}\}" />
-  <BlockMath math="D_{f \cdot g} = \{x | x \ge -4, x \in \mathbb{R}\}" />
+  <BlockMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x + 4}" />
+  <BlockMath math="D_{f \cdot g} = [-4, \infty) \cap \mathbb{R} = [-4, \infty)" />
 </MathContainer>
 
-Jadi, <InlineMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x+4}" /> dengan domain <InlineMath math="\{x | x \ge -4, x \in \mathbb{R}\}" />.
-
-**Soal 2**. Bagi nilai fungsi pertama dengan nilai fungsi kedua. Penyebut tidak boleh bernilai nol.
-
-<BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{f(x)}{g(x)} = \frac{\sqrt{x+4}}{x^2 - 9}" />
-
-Mencari Domain <InlineMath math="D_{\frac{f}{g}}" />:
-
-Irisan domain: <InlineMath math="D_f \cap D_g = \{x | x \ge -4, x \in \mathbb{R}\}" />.
-
-Cari <InlineMath math="x" /> yang membuat <InlineMath math="g(x)=0" />:
+Untuk **hasil bagi**, selesaikan <InlineMath math="x^2 - 9 = 0" /> guna menemukan pembuat nol penyebut, yaitu <InlineMath math="x = -3" /> dan <InlineMath math="x = 3" />, lalu keluarkan keduanya dari irisan domain.
 
 <MathContainer>
-  <BlockMath math="g(x) = 0" />
-  <BlockMath math="x^2 - 9 = 0" />
-  <BlockMath math="(x-3)(x+3) = 0" />
-  <BlockMath math="x = 3 \text{ atau } x = -3" />
+  <BlockMath math="\left(\frac{f}{g}\right)(x) = \frac{\sqrt{x + 4}}{x^2 - 9}" />
+  <BlockMath math="D_{\frac{f}{g}} = [-4, \infty) \setminus \{-3, 3\}" />
 </MathContainer>
 
-Kecualikan <InlineMath math="x=3" /> dan <InlineMath math="x=-3" /> dari **irisan domain**:
+Baik <InlineMath math="-3" /> maupun <InlineMath math="3" /> berada di dalam selang <InlineMath math="[-4, \infty)" />, sehingga keduanya wajib disingkirkan dari domain hasil bagi. Memeriksa akar penyebut sejak awal mencegah perhitungan yang melanggar syarat pecahan.
 
-<BlockMath math="D_{\frac fg}=\{x\in\mathbb R\mid x\geq-4\}\setminus\{-3,3\}" />
+## Menguji Masukan Sah
 
-Atau bisa ditulis:
+Selalu periksa domain gabungan sebelum memasukkan angka nyata. Pertama uji <InlineMath math="x = 5" /> pada **hasil kali** <InlineMath math="f \cdot g" />: karena <InlineMath math="5 \ge -4" />, masukan ini sah dan langsung terhitung.
 
-<BlockMath math="D_{\frac fg}=[-4,\infty)\setminus\{-3,3\}" />
+<BlockMath math="(f \cdot g)(5) = (5^2 - 9)\sqrt{5 + 4} = 16 \cdot 3 = 48" />
 
-Jadi, <InlineMath math="(\frac{f}{g})(x) = \frac{\sqrt{x+4}}{x^2 - 9}" /> dengan domain <InlineMath math="\{x | x \ge -4, x \neq -3, x \neq 3\}" />.
+Sekarang uji <InlineMath math="x = 3" /> pada **hasil bagi** <InlineMath math="\frac{f}{g}" />. Walau <InlineMath math="3" /> memenuhi syarat akar <InlineMath math="3 \ge -4" />, penyebutnya langsung menjadi nol saat <InlineMath math="3" /> dimasukkan.
 
-**Soal 3**. Substitusikan masukan yang diminta ke **rumus hasil kali yang sudah dihitung**: <InlineMath math="(f \cdot g)(x) = (x^2 - 9)\sqrt{x+4}" />.
+<BlockMath math="g(3) = 3^2 - 9 = 0" />
 
-Karena <InlineMath math="5 \ge -4" />, <InlineMath math="x=5" /> ada di dalam domain <InlineMath math="D_{f \cdot g}" />.
-
-<MathContainer>
-  <BlockMath math="(f \cdot g)(5) = (5^2 - 9)\sqrt{5+4}" />
-  <BlockMath math="(f \cdot g)(5) = (25 - 9)\sqrt{9}" />
-  <BlockMath math="(f \cdot g)(5) = (16)(3)" />
-  <BlockMath math="(f \cdot g)(5) = 48" />
-</MathContainer>
-
-**Soal 4**. Tidak terdefinisi. Kita lihat domain dari <InlineMath math="(\frac{f}{g})(x)" /> pada nomor 2, yaitu <InlineMath math="\{x | x \ge -4, x \neq -3, x \neq 3\}" />. Nilai <InlineMath math="x=3" /> secara eksplisit dikecualikan dari domain karena akan menyebabkan penyebut <InlineMath math="g(x) = x^2 - 9" /> menjadi nol (<InlineMath math="3^2 - 9 = 0" />). **Pembagian dengan nol** tidak diperbolehkan dalam matematika.
+Karena **pembagian dengan nol** tidak terdefinisi, hasil bagi tidak bernilai di <InlineMath math="x = 3" />. Setiap pembuat nol penyebut wajib langsung dikeluarkan sebelum angka apa pun disubstitusikan ke rumus hasil bagi.

@@ -1,38 +1,35 @@
 export const metadata = {
   title: "Fungsi Injektif Surjektif dan Bijektif",
-  description: "Bedakan fungsi injektif, surjektif, dan bijektif, lalu tentukan kapan fungsi invers ada.",
+  description:
+    "Bedakan fungsi injektif, surjektif, dan bijektif, lalu tentukan kapan fungsi invers ada.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-09-01",
   subject: "Fungsi Komposisi dan Fungsi Invers",
 };
 
-## Jenis Pemetaan Fungsi
+## Tiga Sifat Pemetaan
 
-Fungsi memasangkan setiap anggota domain dengan **tepat satu keluaran** di kodomain. Kita dapat memeriksa apakah keluaran dipakai ulang dan apakah seluruh kodomain tercapai. Kedua pemeriksaan itu membedakan fungsi injektif, surjektif, dan bijektif.
+Fungsi memasangkan setiap anggota domain dengan **tepat satu keluaran** di kodomain. Setelah syarat dasar itu terpenuhi, kita mengajukan dua pertanyaan lanjutan pada pemetaan <InlineMath math="f: X \to Y" />: apakah ada keluaran yang dipakai ulang oleh masukan berbeda, dan apakah seluruh kodomain benar-benar tercapai.
 
-Misalkan kita memiliki fungsi <InlineMath math="f: X \to Y" />.
+Dua pemeriksaan itu membagi fungsi ke dalam tiga jenis utama. Memeriksa keunikan masukan menguji sifat injektif, memeriksa cakupan penuh kodomain menguji sifat surjektif, dan lolos keduanya sekaligus menghasilkan fungsi bijektif.
 
-## Fungsi Injektif atau Satu Lawan Satu
+## Fungsi Injektif
 
-Sebuah fungsi disebut **injektif** atau **satu-ke-satu** jika setiap elemen yang berbeda di domain <InlineMath math="X" /> dipetakan ke elemen yang berbeda pula di kodomain <InlineMath math="Y" />. Dengan kata lain, tidak boleh ada dua elemen domain berbeda yang memiliki hasil pemetaan (bayangan) yang sama di kodomain.
+Fungsi disebut **injektif** (atau **satu-ke-satu**) bila setiap anggota berbeda di domain <InlineMath math="X" /> selalu dipetakan ke anggota berbeda di kodomain <InlineMath math="Y" />. Tidak ada dua masukan berbeda yang berbagi keluaran sama.
 
-**Definisi Formal**:
+Secara formal, <InlineMath math="f: X \to Y" /> bersifat injektif jika untuk setiap <InlineMath math="x_1, x_2 \in X" />, keluaran yang sama mewajibkan masukan yang sama.
 
-Fungsi <InlineMath math="f: X \to Y" /> adalah injektif jika untuk setiap <InlineMath math="x_1, x_2 \in X" />, berlaku:
+<MathContainer>
+  <BlockMath math="f(x_1) = f(x_2) \implies x_1 = x_2" />
+  <BlockMath math="x_1 \neq x_2 \implies f(x_1) \neq f(x_2)" />
+</MathContainer>
 
-<BlockMath math="f(x_1) = f(x_2) \implies x_1 = x_2" />
+Bayangkan sebuah sekolah di mana setiap siswa memperoleh nomor induk yang unik. Karena tidak ada dua siswa dengan nomor sama, pemetaan siswa ke nomor induk bersifat injektif walau sebagian nomor belum terpakai.
 
-Atau, secara ekuivalen (menggunakan kontraposisi):
+Pada bilangan real, <InlineMath math="f(x) = 2x" /> bersifat injektif karena menggandakan dua masukan berbeda selalu memberi dua keluaran berbeda. Sebaliknya, <InlineMath math="g(x) = x^2" /> gagal injektif karena <InlineMath math="2" /> dan <InlineMath math="-2" /> sama-sama menuju <InlineMath math="4" />.
 
-<BlockMath math="x_1 \neq x_2 \implies f(x_1) \neq f(x_2)" />
-
-Bayangkan setiap siswa dalam satu sekolah (domain) harus memiliki nomor induk siswa (kodomain) yang unik. Tidak boleh ada dua siswa yang nomor induknya sama. Fungsi pemetaan dari siswa ke nomor induk ini adalah fungsi injektif.
-
-**Contoh**:
-
-- Fungsi <InlineMath math="f(x) = 2x" /> untuk <InlineMath math="x \in \mathbb{R}" /> adalah injektif, karena setiap nilai <InlineMath math="x" /> yang berbeda akan menghasilkan <InlineMath math="2x" /> yang berbeda.
-- Fungsi <InlineMath math="g(x) = x^2" /> untuk <InlineMath math="x \in \mathbb{R}" /> **bukan** injektif, karena <InlineMath math="g(2) = 4" /> dan <InlineMath math="g(-2) = 4" />. Ada dua input berbeda (<InlineMath math="2" /> dan <InlineMath math="-2" />) yang menghasilkan output yang sama (<InlineMath math="4" />).
+Pada diagram berikut, dua masukan menuju dua keluaran terpisah sementara satu anggota kodomain tetap kosong.
 
 <FunctionAndNonFunctionDiagram
   title={<>Injektif tetapi Tidak Surjektif</>}
@@ -48,27 +45,23 @@ Bayangkan setiap siswa dalam satu sekolah (domain) harus memiliki nomor induk si
   />
 </FunctionAndNonFunctionDiagram>
 
-Kita dapat membuktikan contoh linear langsung dari definisi injektif:
+Membiarkan angka <InlineMath math="3" /> tidak terjangkau sama sekali tidak melanggar sifat injektif, dan bukti aljabar bagi <InlineMath math="f(x) = 2x" /> selesai dalam satu langkah langsung.
 
 <BlockMath math="f(x_1)=f(x_2)\implies2x_1=2x_2\implies x_1=x_2" />
 
-## Fungsi Surjektif sebagai Fungsi Pada atau Onto
+## Fungsi Surjektif
 
-Sebuah fungsi disebut **surjektif** atau **pada** (_onto_) jika setiap elemen di kodomain <InlineMath math="Y" /> merupakan hasil pemetaan (bayangan) dari **setidaknya satu** elemen di domain <InlineMath math="X" />. Dengan kata lain, tidak ada elemen di kodomain yang "tidak terjangkau" atau tidak memiliki pasangan di domain. Range (daerah hasil) dari fungsi surjektif sama dengan kodomainnya.
+Fungsi disebut **surjektif** (atau **pada**) bila setiap anggota kodomain <InlineMath math="Y" /> menjadi bayangan dari **setidaknya satu** anggota domain <InlineMath math="X" />. Tidak ada sasaran yang tertinggal, sehingga daerah hasil sama persis dengan seluruh kodomain.
 
-**Definisi Formal**:
-
-Fungsi <InlineMath math="f: X \to Y" /> adalah surjektif jika untuk setiap <InlineMath math="y \in Y" />, terdapat **setidaknya satu** <InlineMath math="x \in X" /> sehingga:
+Secara formal, <InlineMath math="f: X \to Y" /> bersifat surjektif jika untuk setiap <InlineMath math="y \in Y" />, ada setidaknya satu <InlineMath math="x \in X" /> yang memenuhi persamaan keluaran berikut.
 
 <BlockMath math="f(x) = y" />
 
-Bayangkan setiap siswa dipasangkan dengan satu kelas. Beberapa siswa boleh berada di kelas yang sama. Pemetaan siswa ke kelas bersifat **surjektif** jika setiap kelas yang masuk kodomain memiliki setidaknya satu siswa.
+Bayangkan pembagian siswa ke ruang kelas. Beberapa siswa boleh menempati kelas sama, dan penempatan ini bersifat **surjektif** selama setiap kelas di daftar kodomain terisi minimal satu siswa.
 
-**Contoh**:
+Pada bilangan real, <InlineMath math="f(x) = x^3" /> bersifat surjektif karena setiap nilai real <InlineMath math="y" /> punya akar pangkat tiga real <InlineMath math="\sqrt[3]{y}" />. Sebaliknya, <InlineMath math="g(x) = x^2" /> dari <InlineMath math="\mathbb{R}" /> ke <InlineMath math="\mathbb{R}" /> gagal surjektif karena keluaran negatif seperti <InlineMath math="-1" /> tidak pernah tercapai, namun memperkecil kodomain ke <InlineMath math="[0, \infty)" /> langsung menjadikannya surjektif.
 
-- Fungsi <InlineMath math="f(x) = x^3" /> dari <InlineMath math="\mathbb{R} \to \mathbb{R}" /> adalah surjektif, karena setiap bilangan real <InlineMath math="y" /> di kodomain adalah hasil pangkat tiga dari suatu bilangan real <InlineMath math="x" /> (yaitu <InlineMath math="x = \sqrt[3]{y}" />).
-- Fungsi <InlineMath math="g(x) = x^2" /> dari <InlineMath math="\mathbb{R} \to \mathbb{R}" /> **bukan** surjektif, karena tidak ada bilangan real <InlineMath math="x" /> yang menghasilkan <InlineMath math="g(x) = -1" /> (atau bilangan negatif lainnya). Elemen negatif di kodomain tidak memiliki pasangan di domain.
-- Namun, jika kita batasi kodomainnya menjadi <InlineMath math="g(x) = x^2" /> dari <InlineMath math="\mathbb{R} \to [0, \infty)" /> (bilangan real non-negatif), maka fungsi ini menjadi surjektif.
+Diagram berikutnya menjangkau seluruh kodomain meskipun dua masukan bertemu di keluaran sama.
 
 <FunctionAndNonFunctionDiagram
   title={<>Surjektif tetapi Tidak Injektif</>}
@@ -84,35 +77,21 @@ Bayangkan setiap siswa dipasangkan dengan satu kelas. Beberapa siswa boleh berad
   />
 </FunctionAndNonFunctionDiagram>
 
+Baik <InlineMath math="1" /> maupun <InlineMath math="2" /> menerima panah sehingga sifat surjektif terpenuhi, sedangkan masukan <InlineMath math="a" /> dan <InlineMath math="b" /> yang berbagi angka <InlineMath math="1" /> membatalkan sifat injektif.
+
 ## Fungsi Bijektif
 
-Sebuah fungsi disebut **bijektif** jika ia bersifat **injektif dan surjektif** sekaligus. Artinya, setiap elemen di domain dipetakan ke elemen yang unik di kodomain, dan setiap elemen di kodomain <Highlight>memiliki tepat satu pasangan elemen di domain</Highlight>.
+Fungsi disebut **bijektif** bila bersifat **injektif dan surjektif** sekaligus. Setiap anggota domain memilih sasaran unik, dan setiap anggota kodomain <Highlight>memiliki tepat satu pasangan di domain</Highlight>, membentuk padanan satu-ke-satu sempurna antarhimpunan.
 
-Fungsi bijektif menciptakan korespondensi satu-ke-satu yang sempurna antara elemen domain dan kodomain.
+> Mengubah domain atau kodomain dapat mengubah suatu aturan menjadi fungsi bijektif tanpa mengubah satu pun simbol pada rumus aljabarnya.
 
-**Definisi Formal**:
+### Syarat Fungsi Invers
 
-Fungsi <InlineMath math="f: X \to Y" /> adalah bijektif jika untuk setiap <InlineMath math="y \in Y" />, terdapat **tepat satu** <InlineMath math="x \in X" /> sehingga:
+Secara formal, <InlineMath math="f: X \to Y" /> bersifat bijektif jika untuk setiap <InlineMath math="y \in Y" />, ada **tepat satu** <InlineMath math="x \in X" /> dengan <InlineMath math="f(x) = y" />. Bayangkan dua kelompok berjumlah sama di mana tiap orang berpasangan unik dengan satu anggota kelompok lain tanpa ada yang tersisa.
 
-<BlockMath math="f(x) = y" />
+Karena setiap keluaran dapat dilacak mundur ke satu masukan tunggal, fungsi <InlineMath math="f: X \to Y" /> punya invers dua arah <InlineMath math="f^{-1}: Y \to X" /> **tepat ketika** fungsinya bijektif. Fungsi injektif yang melewatkan sebagian kodomain tetap bisa dibalik bila kodomainnya diperkecil menjadi daerah hasilnya.
 
-Bayangkan dua kelompok dengan jumlah anggota yang sama. Setiap anggota kelompok pertama dipasangkan dengan tepat satu anggota kelompok kedua, dan setiap anggota kelompok kedua juga memiliki tepat satu pasangan. Pemetaan seperti ini adalah bijektif.
-
-Fungsi <InlineMath math="f:X\to Y" /> memiliki invers dua arah <InlineMath math="f^{-1}:Y\to X" /> tepat ketika fungsi tersebut **bijektif**. Fungsi injektif tetap dapat dibalik pada daerah hasil fungsi setelah daerah hasil itu dipilih sebagai kodomain.
-
-| Pemetaan dari bilangan real ke bilangan real | Injektif | Surjektif | Alasan utama |
-| --- | --- | --- | --- |
-| <InlineMath math="2x" /> | Ya | Ya | Setiap keluaran memiliki satu masukan setengah nilainya. |
-| <InlineMath math="x^3" /> | Ya | Ya | Setiap keluaran memiliki satu akar pangkat tiga real. |
-| <InlineMath math="x^2" /> | Tidak | Tidak | Masukan berlawanan tanda berulang, keluaran negatif tidak tercapai. |
-| <InlineMath math="e^x" /> | Ya | Tidak | Keluaran selalu positif, meskipun masukan berbeda memberi keluaran berbeda. |
-| <InlineMath math="x^3-x" /> | Tidak | Ya | Semua nilai real tercapai, tetapi nol memiliki beberapa masukan. |
-
-Untuk <InlineMath math="k(x)=x^3-x" />, **tiga masukan menghasilkan nol**, sehingga fungsi tidak injektif:
-
-<BlockMath math="k(-1)=k(0)=k(1)=0" />
-
-Fungsi polinomial ini kontinu, dengan nilai menuju <InlineMath math="-\infty" /> ketika <InlineMath math="x\to-\infty" /> dan menuju <InlineMath math="+\infty" /> ketika <InlineMath math="x\to+\infty" />. Teorema nilai antara memastikan setiap nilai real tercapai, sehingga fungsi surjektif.
+Pada diagram berikut, kedua masukan berpasangan rapi dengan kedua keluaran tanpa tabrakan dan tanpa sasaran kosong.
 
 <FunctionAndNonFunctionDiagram
   title={<>Injektif dan Surjektif</>}
@@ -128,18 +107,44 @@ Fungsi polinomial ini kontinu, dengan nilai menuju <InlineMath math="-\infty" />
   />
 </FunctionAndNonFunctionDiagram>
 
-## Cek Pemahaman
+Membalik seluruh arah panah pada gambar itu langsung melahirkan fungsi baru yang sah dari <InlineMath math="Y" /> kembali ke <InlineMath math="X" />.
 
-Ketiga pemetaan memakai rumus <InlineMath math="q(x)=x^2" />. **Kodomain berubah** dari butir pertama ke kedua, lalu **domain dibatasi** pada butir ketiga. Tentukan apakah setiap pemetaan injektif, surjektif, bijektif, atau bukan keduanya.
+### Bandingkan Lima Aturan
 
-1. <InlineMath math="q:\mathbb{R}\to\mathbb{R}" />
-2. <InlineMath math="q:\mathbb{R}\to[0,\infty)" />
-3. <InlineMath math="q:[0,\infty)\to[0,\infty)" />
+Menguji lima aturan bilangan real dari <InlineMath math="\mathbb{R}" /> ke <InlineMath math="\mathbb{R}" /> membuktikan bahwa **keempat kombinasi** sifat injektif dan surjektif benar-benar muncul.
 
-### Pembahasan
+| Aturan real | Injektif | Surjektif | Alasan utama |
+| --- | --- | --- | --- |
+| <InlineMath math="2x" /> | Ya | Ya | Setiap keluaran punya satu masukan setengah nilainya. |
+| <InlineMath math="x^3" /> | Ya | Ya | Setiap keluaran punya tepat satu akar pangkat tiga real. |
+| <InlineMath math="x^2" /> | Tidak | Tidak | Masukan berlawanan tanda berulang, keluaran negatif taktercapai. |
+| <InlineMath math="e^x" /> | Ya | Tidak | Keluaran selalu positif walau masukan berbeda tetap terpisah. |
+| <InlineMath math="x^3 - x" /> | Tidak | Ya | Semua nilai real tercapai, tetapi nol punya tiga masukan. |
 
-1. Fungsi ini tidak injektif dan tidak surjektif. Fungsi ini tidak injektif karena <InlineMath math="q(2)=q(-2)=4" />, serta tidak surjektif karena tidak ada **bilangan real negatif** yang tercapai.
-2. Fungsi ini surjektif, tetapi tidak injektif. Setiap <InlineMath math="y\ge0" /> tercapai dengan memilih <InlineMath math="x=\sqrt{y}" />, tetapi input yang berlawanan tanda masih memiliki kuadrat yang sama.
-3. Fungsi ini bijektif. Pembatasan domain meniadakan input negatif yang menghasilkan nilai sama, dan setiap nilai dalam <InlineMath math="[0,\infty)" /> tercapai tepat satu kali. Inversnya adalah <InlineMath math="q^{-1}(x)=\sqrt{x}" />.
+Pada fungsi kubik <InlineMath math="k(x) = x^3 - x" />, **tiga masukan berbeda** sama-sama menghasilkan nol sehingga sifat injektif gugur.
 
-Rumusnya tidak berubah. Klasifikasinya berubah karena domain dan kodomainnya berubah.
+<BlockMath math="k(-1) = k(0) = k(1) = 0" />
+
+Karena polinomial ini kontinu dan memanjang tanpa batas dari <InlineMath math="-\infty" /> sampai <InlineMath math="+\infty" />, teorema nilai antara menjamin setiap nilai real tercapai sehingga <InlineMath math="k" /> tetap surjektif.
+
+## Mengelompokkan Satu Rumus
+
+Mempertahankan rumus persis <InlineMath math="q(x) = x^2" /> sambil mengubah domain dan kodomainnya memperlihatkan besarnya pengaruh kedua himpunan pada **kebijektifan**. Bandingkan tiga versi aturan kuadrat berikut.
+
+<MathContainer>
+  <BlockMath math="q_1: \mathbb{R} \to \mathbb{R}" />
+  <BlockMath math="q_2: \mathbb{R} \to [0, \infty)" />
+  <BlockMath math="q_3: [0, \infty) \to [0, \infty)" />
+</MathContainer>
+
+Pertama, <InlineMath math="q_1" /> **tidak injektif dan tidak surjektif**. Dua masukan berlawanan tanda menghasilkan kuadrat sama, sedangkan bilangan negatif tidak pernah keluar.
+
+<BlockMath math="q_1(2) = q_1(-2) = 4" />
+
+Kedua, mempersempit kodomain ke <InlineMath math="[0, \infty)" /> menjadikan <InlineMath math="q_2" /> **surjektif tetapi tetap tidak injektif**. Setiap nilai <InlineMath math="y \ge 0" /> tercapai lewat <InlineMath math="\sqrt{y}" />, namun masukan positif dan negatif masih berbagi kuadrat.
+
+Ketiga, membatasi domain ke <InlineMath math="[0, \infty)" /> menyingkirkan masukan negatif yang berulang sehingga <InlineMath math="q_3" /> menjadi **bijektif**. Setiap sasaran taknegatif kini berasal dari satu masukan unik dengan invers dua arah yang rapi.
+
+<BlockMath math="q_3^{-1}(x) = \sqrt{x}" />
+
+Tidak satu pun suku dalam rumus <InlineMath math="x^2" /> berubah di ketiga kasus ini. Penetapan domain dan kodomain yang tepat mengubah aturan takterbalikkan menjadi fungsi bijektif.

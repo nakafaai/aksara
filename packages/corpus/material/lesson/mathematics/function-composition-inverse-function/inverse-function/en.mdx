@@ -1,17 +1,16 @@
 export const metadata = {
   title: "Inverse Function",
-    description: "Find an inverse function, verify that the original function is bijective, and relate the two graphs through reflection across the line y equals x.",
+  description:
+    "Find an inverse function, verify that the original function is bijective, and relate the two graphs through reflection across the line y equals x.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-27",
   dateModified: "2026-11-08",
   subject: "Function Composition and Inverse Function",
 };
 
-## Reversing an Input and Output Pair
+## Reversing Inputs and Outputs
 
-You often translate words or sentences from English to Indonesian, for example, when watching movies or reading news. This translation process is similar to how a function works: there is an input (English word) and an output (Indonesian word).
-
-Real language translation can be ambiguous. Here we use a deliberately small dictionary in which each selected word has exactly one paired translation.
+Think of a compact translation dictionary where every selected English word pairs with exactly one Indonesian word. Treating the English word as the input and its Indonesian match as the output models translation as a clean, unambiguous function.
 
 <InverseFunctionIllustration
   title={<>Translation Machine</>}
@@ -20,89 +19,65 @@ Real language translation can be ambiguous. Here we use a deliberately small dic
   content={{ input: "Mathematics", output: "Matematika" }}
 />
 
-Here, the "Translation Machine" acts like a function that transforms "Mathematics" (input) into "Matematika" (output).
+Running that machine forward turns `"Mathematics"` into `"Matematika"`. Running the exact same pairing backward sends `"Matematika"` straight back to `"Mathematics"`, which is what an **inverse function** does.
 
-The reverse mapping sends "Matematika" back to "Mathematics". This mapping is an **inverse function**.
+## Inverse Versus Reciprocal
 
-## Definition of Inverse Function
-
-An inverse function **exchanges the input and output**. If function <InlineMath math="f" /> maps element <InlineMath math="x" /> from domain <InlineMath math="A" /> to element <InlineMath math="y" /> in codomain <InlineMath math="B" />, then its inverse function, denoted as <InlineMath math="f^{-1}" /> (read "f inverse"), maps element <InlineMath math="y" /> from <InlineMath math="B" /> back to element <InlineMath math="x" /> in <InlineMath math="A" />.
-
-Mathematically:
+An inverse function **exchanges input and output**. Whenever <InlineMath math="f" /> sends <InlineMath math="x \in A" /> to <InlineMath math="y \in B" />, its inverse <InlineMath math="f^{-1}" /> sends <InlineMath math="y \in B" /> right back to <InlineMath math="x \in A" />, undoing the original rule.
 
 <BlockMath math="y = f(x) \iff x = f^{-1}(y)" />
 
-In other words, if <InlineMath math="f" /> changes <InlineMath math="x" /> to <InlineMath math="y" />, then <InlineMath math="f^{-1}" /> changes <InlineMath math="y" /> back to <InlineMath math="x" />. The inverse function "undoes" the effect of the original function.
+> The superscript in <InlineMath math="f^{-1}" /> marks a reverse mapping rather than an exponent, so never confuse the inverse function with the reciprocal fraction.
 
-The notation <InlineMath math="f^{-1}(x)" /> denotes the inverse function. The multiplicative inverse or reciprocal is written <InlineMath math="\frac{1}{f(x)}" />.
+Compare both concepts on <InlineMath math="f(x) = 2x + 3" />: the inverse recovers the starting input, whereas the **reciprocal** divides <InlineMath math="1" /> by the output <InlineMath math="f(x)" />.
 
-To distinguish the two notations, take <InlineMath math="f(x)=2x+3" />. The inverse finds the original input, while the reciprocal divides one by the function value.
-
-| Input | Inverse function | Reciprocal |
+| Input <InlineMath math="x" /> | Inverse <InlineMath math="f^{-1}(x)" /> | Reciprocal <InlineMath math="\frac{1}{f(x)}" /> |
 | --- | --- | --- |
-| <InlineMath math="3" /> | <InlineMath math="f^{-1}(3)=0" /> | <InlineMath math="1/f(3)=1/9" /> |
-| <InlineMath math="5" /> | <InlineMath math="f^{-1}(5)=1" /> | <InlineMath math="1/f(5)=1/13" /> |
+| <InlineMath math="3" /> | <InlineMath math="0" /> | <InlineMath math="\frac{1}{9}" /> |
+| <InlineMath math="5" /> | <InlineMath math="1" /> | <InlineMath math="\frac{1}{13}" /> |
 
-## Condition for a Function to Have an Inverse
+Notice how different those numbers are: at input <InlineMath math="5" />, the inverse returns <InlineMath math="1" /> because <InlineMath math="f(1) = 5" />, whereas the reciprocal returns one thirteenth.
 
-For a function <InlineMath math="f:A\to B" /> <Highlight>to have a two-sided inverse</Highlight> <InlineMath math="f^{-1}:B\to A" />, the function <InlineMath math="f" /> must be **bijective**. A bijective function is both **injective** (one-to-one) and **surjective** (onto).
+## When an Inverse Exists
 
-- **Injective (One-to-one)**: Every distinct element in the domain maps to a distinct element in the codomain. No two different inputs produce the same output.
-- **Surjective (Onto)**: Every element in the codomain is the result of mapping from at least one element in the domain. All possible outputs occur.
+For a function <InlineMath math="f: A \to B" /> <Highlight>to have a two-sided inverse</Highlight> <InlineMath math="f^{-1}: B \to A" />, it must be **bijective**, meaning both injective and surjective at once. Distinct inputs must produce distinct outputs, and every member of <InlineMath math="B" /> must be reached.
 
-The specified domain and codomain matter. If <InlineMath math="f" /> is injective but does not reach all of <InlineMath math="B" />, we can replace its codomain by its actual range. Writing that range as <InlineMath math="\operatorname{Im}(f)" />, the resulting function <InlineMath math="f:A\to \operatorname{Im}(f)" /> is bijective and therefore has an inverse <InlineMath math="f^{-1}:\operatorname{Im}(f)\to A" />. If <InlineMath math="f" /> is not injective, reversing its pairs sends one output to more than one input, so the reversed relation is not a function unless the original domain is restricted.
+If <InlineMath math="f" /> is injective but leaves parts of <InlineMath math="B" /> unreached, replacing the codomain with its actual image <InlineMath math="\operatorname{Im}(f)" /> turns <InlineMath math="f: A \to \operatorname{Im}(f)" /> into a bijection with a valid inverse.
 
-For example, <InlineMath math="q(x)=x^2" /> is not injective on <InlineMath math="\mathbb{R}" /> because <InlineMath math="q(2)=q(-2)=4" />. Restricting its domain and codomain gives the bijection
-
-<BlockMath math="q:[0,\infty)\to[0,\infty),\qquad q(x)=x^2" />
-
-This function has the inverse <InlineMath math="q^{-1}(x)=\sqrt{x}" />.
-
-## Determining the Formula for an Inverse Function
-
-To find the formula for the inverse function <InlineMath math="f^{-1}(x)" /> from a function <InlineMath math="f(x)" />, you can follow these steps:
-
-1.  Replace <InlineMath math="f(x)" /> with <InlineMath math="y" />.
-2.  Swap the positions of the variables <InlineMath math="x" /> and <InlineMath math="y" /> in the equation.
-3.  Solve the equation for <InlineMath math="y" /> in terms of <InlineMath math="x" />.
-4.  Replace <InlineMath math="y" /> with <InlineMath math="f^{-1}(x)" /> to get the inverse function formula.
-
-**Example**:
-
-Let <InlineMath math="f:\mathbb{R}\to\mathbb{R}" /> be defined by <InlineMath math="f(x) = 2x + 3" />. Find its inverse.
-
-**Step 1**. Replace <InlineMath math="f(x)" /> with <InlineMath math="y" />:
-
-<BlockMath math="y = 2x + 3" />
-
-**Step 2**. Swap <InlineMath math="x" /> and <InlineMath math="y" />:
-
-<BlockMath math="x = 2y + 3" />
-
-**Step 3**. Solve for <InlineMath math="y" />:
+By contrast, when <InlineMath math="f" /> is not injective, reversing its pairs forces one output to point back to multiple inputs, which breaks the function rule unless you restrict the domain first. For instance, <InlineMath math="q(x) = x^2" /> fails injectivity on all real numbers because opposite inputs share the same square.
 
 <MathContainer>
-  <BlockMath math="x - 3 = 2y" />
-  <BlockMath math="\frac{x - 3}{2} = y" />
+  <BlockMath math="q(2) = q(-2) = 4" />
+  <BlockMath math="q: [0, \infty) \to [0, \infty), \quad q(x) = x^2 \implies q^{-1}(x) = \sqrt{x}" />
 </MathContainer>
 
-**Step 4**. Replace <InlineMath math="y" /> with <InlineMath math="f^{-1}(x)" />:
+Restricting both domain and codomain to nonnegative real numbers eliminates those duplicates and produces a clean square-root inverse.
 
-<BlockMath math="f^{-1}(x) = \frac{x - 3}{2}" />
+## Computing and Graphing
 
-So, the inverse function of <InlineMath math="f(x) = 2x + 3" /> is <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" />.
-## Graph of a Function and Its Inverse
+Finding an inverse combines two tightly linked viewpoints. **Algebraic variable swapping** produces the explicit rule you can evaluate for any target value, while **geometric reflection** across the diagonal line shows the exact same swap on the coordinate plane. Both views agree on every point and domain boundary.
 
-The graph of the inverse function <InlineMath math="f^{-1}(x)" /> is a reflection of the graph of the original function <InlineMath math="f(x)" /> across the line <InlineMath math="y = x" />.
+### Solving for the Formula
 
-For example, look at the graph of <InlineMath math="f(x) = 2x + 3" />, its inverse <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" />, and the identity line <InlineMath math="y=x" />.
+To compute <InlineMath math="f^{-1}(x)" /> from a bijective rule <InlineMath math="f(x)" />, write <InlineMath math="y = f(x)" />, **swap the variables** <InlineMath math="x" /> and <InlineMath math="y" />, solve for <InlineMath math="y" />, and rename the result <InlineMath math="f^{-1}(x)" />. Apply those four steps to <InlineMath math="f(x) = 2x + 3" /> on <InlineMath math="\mathbb{R}" />.
+
+<MathContainer>
+  <BlockMath math="y = 2x + 3 \implies x = 2y + 3" />
+  <BlockMath math="x - 3 = 2y \implies f^{-1}(x) = \frac{x - 3}{2}" />
+</MathContainer>
+
+Notice how the inverse reverses every step in opposite order: subtracting <InlineMath math="3" /> first undoes the final addition, and dividing by <InlineMath math="2" /> undoes the initial multiplication.
+
+### Mirror Line Reflection
+
+Swapping <InlineMath math="x" /> and <InlineMath math="y" /> turns every point <InlineMath math="(a, b)" /> on the graph of <InlineMath math="f" /> into <InlineMath math="(b, a)" /> on the graph of <InlineMath math="f^{-1}" />, creating a **mirror reflection across** <InlineMath math="y = x" />.
 
 <MathVisual
   title={<><InlineMath math="f(x) = 2x + 3" /> and its inverse</>}
-  description={<>The lines <InlineMath math="f(x) = 2x + 3" /> and <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" /> are mirror images across <InlineMath math="y = x" />. The point <InlineMath math="(1, 5)" /> on <InlineMath math="f" /> matches <InlineMath math="(5, 1)" /> on <InlineMath math="f^{-1}" />, with midpoint <InlineMath math="(3, 3)" />.</>}
+  description={<>The lines of <InlineMath math="f" /> and <InlineMath math="f^{-1}" /> mirror each other across <InlineMath math="y = x" />. Point <InlineMath math="(1, 5)" /> on <InlineMath math="f" /> reflects to <InlineMath math="(5, 1)" /> on <InlineMath math="f^{-1}" />, with midpoint <InlineMath math="(3, 3)" />.</>}
   labels={{
     f: <InlineMath math="f(x) = 2x + 3" />,
-    inv: <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" />,
+    inv: <InlineMath math="f^{-1}(x)" />,
     mirror: <InlineMath math="y = x" />,
     p: <InlineMath math="(1, 5)" />,
     q: <InlineMath math="(5, 1)" />,
@@ -130,40 +105,25 @@ For example, look at the graph of <InlineMath math="f(x) = 2x + 3" />, its inver
   }}
 />
 
-Reflection **exchanges the coordinates**. The point <InlineMath math="(1,5)" /> on the original graph becomes <InlineMath math="(5,1)" /> on the inverse graph. They lie on opposite sides of the mirror line and have midpoint <InlineMath math="(3,3)" />.
+Points <InlineMath math="(1, 5)" /> and <InlineMath math="(5, 1)" /> sit at equal perpendicular distances on opposite sides of <InlineMath math="y = x" />, with their midpoint <InlineMath math="(3, 3)" /> resting directly on the mirror line.
 
-## Check Your Understanding
+## Verifying a Linear Inverse
 
-Let <InlineMath math="r:\mathbb{R}\to\mathbb{R}" /> be defined by <InlineMath math="r(x)=3x-5" />. Work through the three steps below for this function. Check **both compositions** at the end, because a correct inverse undoes the original in both orders.
-
-1. Find <InlineMath math="r^{-1}(x)" />.
-2. Verify both compositions <InlineMath math="r^{-1}(r(x))" /> and <InlineMath math="r(r^{-1}(x))" />.
-3. State the domain and range of both functions.
-
-### Solution
-
-**Problem 1**. Starting with <InlineMath math="y=3x-5" />, **swap the variables** and solve for <InlineMath math="y" />:
+Test the complete procedure on <InlineMath math="r(x) = 3x - 5" /> over <InlineMath math="\mathbb{R}" />, then confirm **both compositions** return the starting input <InlineMath math="x" />.
 
 <MathContainer>
-  <BlockMath math="x=3y-5" />
-  <BlockMath math="x+5=3y" />
-  <BlockMath math="r^{-1}(x)=\frac{x+5}{3}" />
+  <BlockMath math="x = 3y - 5 \implies r^{-1}(x) = \frac{x + 5}{3}" />
+  <BlockMath math="r^{-1}(r(x)) = \frac{(3x - 5) + 5}{3} = x" />
+  <BlockMath math="r(r^{-1}(x)) = 3\left(\frac{x + 5}{3}\right) - 5 = x" />
 </MathContainer>
 
-**Problem 2**. Now verify both directions:
+Both <InlineMath math="r" /> and <InlineMath math="r^{-1}" /> share domain <InlineMath math="\mathbb{R}" /> and range <InlineMath math="\mathbb{R}" />. Wherever a line crosses the mirror <InlineMath math="y = x" />, its inverse must cross at the exact same **fixed point**.
 
-<MathContainer>
-  <BlockMath math="r^{-1}(r(x))=\frac{(3x-5)+5}{3}=x" />
-  <BlockMath math="r(r^{-1}(x))=3\left(\frac{x+5}{3}\right)-5=x" />
-</MathContainer>
-
-**Problem 3**. Both <InlineMath math="r" /> and <InlineMath math="r^{-1}" /> have domain <InlineMath math="\mathbb{R}" /> and range <InlineMath math="\mathbb{R}" />. The two identities confirm that the functions undo each other on their complete domains.
-
-For <InlineMath math="r(x) = 3x - 5" /> the inverse is <InlineMath math="r^{-1}(x) = \frac{x + 5}{3}" />. Both lines cross the mirror <InlineMath math="y = x" /> at the same point <InlineMath math="\left(\tfrac52, \tfrac52\right)" />, the one input that <InlineMath math="r" /> leaves unchanged, because <InlineMath math="3 \cdot \tfrac52 - 5 = \tfrac52" />.
+<BlockMath math="3x - 5 = x \implies x = \frac{5}{2}" />
 
 <MathVisual
   title={<><InlineMath math="r" /> and <InlineMath math="r^{-1}" /> meet on the mirror</>}
-  description={<>The lines <InlineMath math="r(x) = 3x - 5" /> and <InlineMath math="r^{-1}(x) = \frac{x + 5}{3}" />, mirror images across <InlineMath math="y = x" />, crossing it at <InlineMath math="\left(\tfrac52, \tfrac52\right)" />.</>}
+  description={<>The lines of <InlineMath math="r" /> and <InlineMath math="r^{-1}" /> mirror each other across <InlineMath math="y = x" /> and intersect directly at <InlineMath math="\left(\tfrac52, \tfrac52\right)" />.</>}
   labels={{
     r: <InlineMath math="r(x) = 3x - 5" />,
     inv: <InlineMath math="r^{-1}(x)" />,
@@ -188,3 +148,5 @@ For <InlineMath math="r(x) = 3x - 5" /> the inverse is <InlineMath math="r^{-1}(
     ],
   }}
 />
+
+Because <InlineMath math="r" /> leaves <InlineMath math="\tfrac{5}{2}" /> unchanged, swapping coordinates leaves <InlineMath math="\left(\tfrac{5}{2}, \tfrac{5}{2}\right)" /> fixed right on the mirror line where all three lines meet. Any input that equals its own output always sits at the intersection of a function, its inverse, and the diagonal.

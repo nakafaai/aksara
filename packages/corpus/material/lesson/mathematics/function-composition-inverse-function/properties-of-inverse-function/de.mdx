@@ -1,40 +1,31 @@
 export const metadata = {
   title: "Eigenschaften der Umkehrfunktion",
-  description: "Prüfe Umkehrfunktionen mit Kompositionsidentitäten, doppelter Umkehrung und dem Tausch von Definitions- und Bildmenge.",
+  description:
+    "Prüfe Umkehrfunktionen mit Kompositionsidentitäten, doppelter Umkehrung und dem Tausch von Definitionsmenge und Bildmenge.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-11-08",
   subject: "Funktionszusammensetzung und Umkehrfunktion",
 };
 
-## Zusammensetzung mit der Umkehrfunktion
+## Aufhebung durch Verkettung
 
-Eine Funktion und ihre Umkehrfunktion <Highlight>heben einander auf</Highlight>. Die Reihenfolge bestimmt, auf welcher Menge die Identität gilt: <InlineMath math="f\circ f^{-1}" /> ist die Identität auf der Bildmenge von <InlineMath math="f" />, während <InlineMath math="f^{-1}\circ f" /> die Identität auf dem Definitionsbereich von <InlineMath math="f" /> ist.
-
-**Schritt 1**. Zusammensetzung von <InlineMath math="f" /> mit <InlineMath math="f^{-1}" />.
-
-<BlockMath math="(f \circ f^{-1})(x) = f(f^{-1}(x)) = x" />
-
-Dies gilt für alle <InlineMath math="x" /> im Definitionsbereich von <InlineMath math="f^{-1}" />. Dieser entspricht der Bildmenge von <InlineMath math="f" />.
-
-**Schritt 2**. Zusammensetzung von <InlineMath math="f^{-1}" /> mit <InlineMath math="f" />.
-
-<BlockMath math="(f^{-1} \circ f)(x) = f^{-1}(f(x)) = x" />
-
-Dies gilt für alle <InlineMath math="x" /> im Definitionsbereich von <InlineMath math="f" />.
-
-**Beispiel**:
-
-Für <InlineMath math="f(x) = 2x + 3" /> lautet die Umkehrfunktion <InlineMath math="f^{-1}(x) = \frac{x - 3}{2}" />. Wir prüfen beide Zusammensetzungen:
+Eine Funktion und ihre Umkehrfunktion <Highlight>heben einander auf</Highlight>. Die Reihenfolge legt die Menge fest, auf der die Identität wirkt: <InlineMath math="f \circ f^{-1}" /> gibt jeden Wert der Bildmenge von <InlineMath math="f" /> zurück, während <InlineMath math="f^{-1} \circ f" /> jeden Wert der Definitionsmenge von <InlineMath math="f" /> zurückgibt.
 
 <MathContainer>
-<BlockMath math="\begin{aligned}f(f^{-1}(x)) &= f\left(\frac{x - 3}{2}\right) \\ &= 2\left(\frac{x - 3}{2}\right) + 3 \\ &= (x - 3) + 3 \\ &= x\end{aligned}" />
-<BlockMath math="\begin{aligned}f^{-1}(f(x)) &= f^{-1}(2x + 3) \\ &= \frac{(2x + 3) - 3}{2} \\ &= \frac{2x}{2} \\ &= x\end{aligned}" />
+  <BlockMath math="(f \circ f^{-1})(x) = f(f^{-1}(x)) = x \quad \text{für } x \in D_{f^{-1}}" />
+  <BlockMath math="(f^{-1} \circ f)(x) = f^{-1}(f(x)) = x \quad \text{für } x \in D_f" />
 </MathContainer>
 
-Beide Zusammensetzungen geben die ursprüngliche Eingabe <InlineMath math="x" /> zurück.
+Prüfe beide Identitäten am linearen Paar unten.
 
-Verfolg Eingaben durch <InlineMath math="f^{-1}(x) = \tfrac{x - 3}{2}" /> und dann <InlineMath math="f(x) = 2x + 3" />. Die Eingabe <InlineMath math="5" /> geht zu <InlineMath math="1" /> und kommt zu <InlineMath math="5" /> zurück, und jeder andere Weg endet dort, wo er begann. Das ist <InlineMath math="(f \circ f^{-1})(x) = x" />.
+<MathContainer>
+  <BlockMath math="f(x) = 2x + 3, \quad f^{-1}(x) = \frac{x - 3}{2}" />
+  <BlockMath math="f(f^{-1}(x)) = 2\left(\frac{x - 3}{2}\right) + 3 = (x - 3) + 3 = x" />
+  <BlockMath math="f^{-1}(f(x)) = \frac{(2x + 3) - 3}{2} = \frac{2x}{2} = x" />
+</MathContainer>
+
+Schickt man Eingaben erst durch <InlineMath math="f^{-1}" /> und danach durch <InlineMath math="f" />, entsteht eine geschlossene Rundreise. So geht <InlineMath math="5" /> zuerst zu <InlineMath math="1" /> und springt sofort wieder auf <InlineMath math="5" /> zurück.
 
 <MathVisual
   title={<>f macht die Umkehrfunktion rückgängig</>}
@@ -81,26 +72,26 @@ Verfolg Eingaben durch <InlineMath math="f^{-1}(x) = \tfrac{x - 3}{2}" /> und da
   }}
 />
 
-## Umkehrung einer Umkehrfunktion
+Jeder einzelne Pfad endet auf exakt derselben Höhe, auf der er links gestartet ist, und bestätigt damit unmittelbar die Aufhebungsidentität. Beide Richtungen zu prüfen lohnt sich immer dann, wenn Definitionsmenge und Bildmenge verschieden sind, da jede Verkettung auf einer anderen Startmenge wirkt.
 
-Kehrt man eine Umkehrfunktion erneut um, erhält man die ursprüngliche Funktion zurück.
+## Doppelte Umkehrung
+
+Kehrt man eine Umkehrfunktion ein zweites Mal um, erhält man unverändert die Ausgangsfunktion zurück. Jede Umkehrung vertauscht Eingabe und Ausgabe, sodass **zwei Vertauschungen** jedes Paar wiederherstellen.
 
 <BlockMath math="(f^{-1})^{-1}(x) = f(x)" />
 
-Zweimaliges Umkehren stellt also die ursprüngliche Zuordnung wieder her.
+Zwei Zahlenpaare der linearen Funktion <InlineMath math="f(x) = 2x + 3" /> zeigen diese Rückkehr auf einen Blick.
 
-Eingabe und Ausgabe werden **zweimal vertauscht**. Für die Funktion von oben kannst du die Zahlenpaare in der Tabelle verfolgen.
-
-| Ursprüngliche Funktion | Umkehrfunktion | Erneute Umkehrung |
+| Ausgangsfunktion <InlineMath math="f" /> | Umkehrung <InlineMath math="f^{-1}" /> | Zweite Umkehrung |
 | --- | --- | --- |
-| <InlineMath math="(0,3)" /> | <InlineMath math="(3,0)" /> | <InlineMath math="(0,3)" /> |
-| <InlineMath math="(2,7)" /> | <InlineMath math="(7,2)" /> | <InlineMath math="(2,7)" /> |
+| <InlineMath math="(0, 3)" /> | <InlineMath math="(3, 0)" /> | <InlineMath math="(0, 3)" /> |
+| <InlineMath math="(2, 7)" /> | <InlineMath math="(7, 2)" /> | <InlineMath math="(2, 7)" /> |
 
-Der Graph von <InlineMath math="f^{-1}" /> ist das Spiegelbild von <InlineMath math="f" /> an der Geraden <InlineMath math="y = x" />. Für <InlineMath math="f(x) = 2x + 3" /> wird der Punkt <InlineMath math="(1, 5)" /> auf <InlineMath math="f" /> zu <InlineMath math="(5, 1)" /> auf <InlineMath math="f^{-1}(x) = \tfrac{x - 3}{2}" /> gespiegelt. Spiegelst du noch einmal, bist du wieder auf <InlineMath math="f" />, darum gilt <InlineMath math="(f^{-1})^{-1} = f" />.
+Geometrisch trägt eine Spiegelung an <InlineMath math="y = x" /> den Punkt <InlineMath math="(1, 5)" /> nach <InlineMath math="(5, 1)" />, und eine zweite Spiegelung bringt ihn unmittelbar zurück nach <InlineMath math="(1, 5)" />.
 
 <MathVisual
   title={<>f und ihre Umkehrfunktion spiegeln einander</>}
-  description={<>Die Geraden <InlineMath math="f(x) = 2x + 3" /> und <InlineMath math="f^{-1}(x) = \tfrac{x-3}{2}" />, Spiegelbilder an <InlineMath math="y = x" />, mit den gespiegelten Punkten <InlineMath math="(1, 5)" /> und <InlineMath math="(5, 1)" />.</>}
+  description={<>Die Geraden von <InlineMath math="f" /> und <InlineMath math="f^{-1}" />, Spiegelbilder an <InlineMath math="y = x" />, mit dem gespiegelten Paar <InlineMath math="(1, 5)" /> und <InlineMath math="(5, 1)" />.</>}
   labels={{
     f: <InlineMath math="f" />,
     inv: <InlineMath math="f^{-1}" />,
@@ -128,40 +119,25 @@ Der Graph von <InlineMath math="f^{-1}" /> ist das Spiegelbild von <InlineMath m
   }}
 />
 
-## Umkehrfunktion einer Zusammensetzung
+Weil zweimaliges Spiegeln an derselben Spiegelachse wieder die Ausgangslage ergibt, sind <InlineMath math="f" /> und <InlineMath math="f^{-1}" /> wechselseitig Umkehrfunktionen voneinander.
 
-Sind beide Funktionen umkehrbar und passen ihre Definitions- und Zielmengen zueinander, entsteht die Umkehrfunktion ihrer Zusammensetzung aus den beiden Umkehrfunktionen in **umgekehrter Reihenfolge**.
+## Umkehrung einer Verkettung
 
-Seien <InlineMath math="f" /> und <InlineMath math="g" /> zwei Funktionen mit den Umkehrfunktionen <InlineMath math="f^{-1}" /> und <InlineMath math="g^{-1}" />. Dann gilt für die Zusammensetzung <InlineMath math="f \circ g" />:
+Verkettet man zwei umkehrbare Funktionen mit passenden Definitionsmengen und Zielmengen, entsteht die Umkehrfunktion ihrer Verkettung aus den einzelnen Umkehrungen in **umgekehrter Reihenfolge**.
 
 <BlockMath math="(f \circ g)^{-1}(x) = (g^{-1} \circ f^{-1})(x)" />
 
-Lies die Zusammensetzung von rechts nach links: Zuerst wird <InlineMath math="f^{-1}" /> und danach <InlineMath math="g^{-1}" /> angewendet.
+> Um eine Kette von Rechenschritten rückgängig zu machen, kehrt man stets zuerst den letzten Schritt um und arbeitet sich bis zum ersten Schritt zurück.
 
-**Beispiel**:
-
-Sei <InlineMath math="f(x) = x + 1" /> mit <InlineMath math="f^{-1}(x) = x - 1" /> und <InlineMath math="g(x) = 3x" /> mit <InlineMath math="g^{-1}(x) = \frac{x}{3}" />.
-
-**Schritt 1**. Finde <InlineMath math="(f \circ g)(x)" />.
-
-<BlockMath math="\begin{aligned} (f \circ g)(x) &amp;= f(g(x)) \\ &amp;= f(3x) \\ &amp;= 3x + 1 \end{aligned}" />
-
-**Schritt 2**. Finde die Umkehrung von <InlineMath math="(f \circ g)(x)" />.
-
-Sei <InlineMath math="y = 3x + 1" />. Tausche <InlineMath math="x" /> und <InlineMath math="y" />: <InlineMath math="x = 3y + 1" />.
-
-Löse nach <InlineMath math="y" /> auf: <InlineMath math="x - 1 = 3y \implies y = \frac{x - 1}{3}" />.
-
-Also <InlineMath math="(f \circ g)^{-1}(x) = \frac{x - 1}{3}" />.
-
-**Schritt 3**. Finde <InlineMath math="(g^{-1} \circ f^{-1})(x)" />.
+Prüfe diese Umkehrregel an <InlineMath math="f(x) = x + 1" /> und <InlineMath math="g(x) = 3x" />, deren Einzelumkehrungen <InlineMath math="1" /> abziehen und durch <InlineMath math="3" /> teilen.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} (g^{-1} \circ f^{-1})(x) &amp;= g^{-1}(f^{-1}(x)) \\ &amp;= g^{-1}(x - 1) \end{aligned}" />
-  <BlockMath math="g^{-1}(x - 1) = \frac{x - 1}{3}" />
+  <BlockMath math="f^{-1}(x) = x - 1, \quad g^{-1}(x) = \frac{x}{3}" />
+  <BlockMath math="(f \circ g)(x) = 3x + 1 \implies (f \circ g)^{-1}(x) = \frac{x - 1}{3}" />
+  <BlockMath math="(g^{-1} \circ f^{-1})(x) = g^{-1}(x - 1) = \frac{x - 1}{3}" />
 </MathContainer>
 
-Da die Ergebnisse aus den Schritten <InlineMath math="2" /> und <InlineMath math="3" /> gleich sind, ist bewiesen, dass <InlineMath math="(f \circ g)^{-1}(x) = (g^{-1} \circ f^{-1})(x)" />.
+Beide Wege führen auf exakt denselben Bruchterm. Verfolgt man die Eingabe <InlineMath math="2" /> hin und zurück, sieht man sofort, warum sich die beiden Schritte auf dem Rückweg umdrehen.
 
 <Mermaid
   title={<>Die Rechenschritte umkehren</>}
@@ -172,35 +148,40 @@ Da die Ergebnisse aus den Schritten <InlineMath math="2" /> und <InlineMath math
   `}
 />
 
-## Zusammenhang zwischen Definitionsmenge und Bildmenge
+Weil das Addieren von <InlineMath math="1" /> auf dem Weg von <InlineMath math="2" /> nach <InlineMath math="7" /> zuletzt geschah, muss auf dem Rückweg zuerst <InlineMath math="1" /> abgezogen werden, bevor durch <InlineMath math="3" /> geteilt wird. Diese Umkehr entspricht dem Ausziehen von Schuhen vor den Socken.
 
-Die Definitionsmenge von <InlineMath math="f" /> wird zur Bildmenge von <InlineMath math="f^{-1}" />. Umgekehrt wird die Bildmenge von <InlineMath math="f" /> zur Definitionsmenge von <InlineMath math="f^{-1}" />.
+## Tausch der beiden Mengen
+
+Die Umkehrung **vertauscht Definitionsmenge und Bildmenge** einer Funktion vollständig. Jeder von <InlineMath math="f" /> erreichte Wert wird eine zulässige Eingabe für <InlineMath math="f^{-1}" />, und jede Eingabe von <InlineMath math="f" /> wird eine Ausgabe von <InlineMath math="f^{-1}" />.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} &amp;\text{Definitionsmenge}(f) \\ &amp;= \text{Bildmenge}(f^{-1}) \end{aligned}" />
-  <BlockMath math="\begin{aligned} &amp;\text{Bildmenge}(f) \\ &amp;= \text{Definitionsmenge}(f^{-1}) \end{aligned}" />
+  <BlockMath math="\text{Definitionsmenge}(f) = \text{Bildmenge}(f^{-1}), \quad \text{Bildmenge}(f) = \text{Definitionsmenge}(f^{-1})" />
 </MathContainer>
 
-Bei der Umkehrung **tauschen Definitionsmenge und Bildmenge ihre Rollen**. Betrachte diese eingeschränkte quadratische Funktion.
+### Eingeschränktes Quadrat
+
+Betrachte die verschobene Quadratregel mit Beschränkung auf **nicht negative Eingaben**, damit sie bijektiv wird.
 
 <MathContainer>
-  <BlockMath math="q:[0,\infty)\to[1,\infty),\quad q(x)=x^2+1" />
-  <BlockMath math="q^{-1}:[1,\infty)\to[0,\infty),\quad q^{-1}(x)=\sqrt{x-1}" />
+  <BlockMath math="q: [0, \infty) \to [1, \infty), \quad q(x) = x^2 + 1" />
+  <BlockMath math="q^{-1}: [1, \infty) \to [0, \infty), \quad q^{-1}(x) = \sqrt{x - 1}" />
 </MathContainer>
 
 | Funktion | Definitionsmenge | Bildmenge |
 | --- | --- | --- |
-| <InlineMath math="q" /> | <InlineMath math="[0,\infty)" /> | <InlineMath math="[1,\infty)" /> |
-| <InlineMath math="q^{-1}" /> | <InlineMath math="[1,\infty)" /> | <InlineMath math="[0,\infty)" /> |
+| <InlineMath math="q" /> | <InlineMath math="[0, \infty)" /> | <InlineMath math="[1, \infty)" /> |
+| <InlineMath math="q^{-1}" /> | <InlineMath math="[1, \infty)" /> | <InlineMath math="[0, \infty)" /> |
 
-Die Quadratwurzel liefert die ursprüngliche Eingabe, weil die quadratische Funktion nur nichtnegative Eingaben zulässt. Ohne diese Einschränkung ergibt die Quadratwurzel aus dem Quadrat einer negativen Zahl deren Betrag.
+Weil auf der Definitionsmenge von <InlineMath math="q" /> stets <InlineMath math="x \ge 0" /> gilt, liefert die Quadratwurzel unmittelbar <InlineMath math="x" /> statt seines Betrags und bestätigt beide Identitäten auf den genauen Intervallen.
 
 <MathContainer>
-  <BlockMath math="q^{-1}(q(x))=\sqrt{x^2}=x,\quad x\geq0" />
-  <BlockMath math="q(q^{-1}(y))=(\sqrt{y-1})^2+1=y,\quad y\geq1" />
+  <BlockMath math="q^{-1}(q(x)) = \sqrt{x^2} = x, \quad x \ge 0" />
+  <BlockMath math="q(q^{-1}(y)) = (\sqrt{y - 1})^2 + 1 = y, \quad y \ge 1" />
 </MathContainer>
 
-Die Umkehrfunktion tauscht Eingaben und Ausgaben. Die Punkte von <InlineMath math="f(x) = 2x + 3" /> für <InlineMath math="x = 0, 1, 2, 3" /> sind <InlineMath math="(0, 3)" /> bis <InlineMath math="(3, 9)" />, die Punkte von <InlineMath math="f^{-1}" /> dieselben Paare umgekehrt, <InlineMath math="(3, 0)" /> bis <InlineMath math="(9, 3)" />. Die Definitionsmenge von <InlineMath math="f^{-1}" /> ist also die Wertemenge von <InlineMath math="f" /> und umgekehrt.
+### Getauschte Punktpaare
+
+Zeichnet man vier einzelne Punkte von <InlineMath math="f(x) = 2x + 3" /> für die Eingaben <InlineMath math="0" /> bis <InlineMath math="3" /> zusammen mit ihren **gespiegelten Paaren**, sieht man den Achsentausch von Definitionsmenge und Bildmenge direkt.
 
 <MathVisual
   title={<>Eingaben und Ausgaben tauschen die Plätze</>}
@@ -234,3 +215,5 @@ Die Umkehrfunktion tauscht Eingaben und Ausgaben. Die Punkte von <InlineMath mat
     ],
   }}
 />
+
+Jede senkrechte Koordinate von <InlineMath math="3" /> bis <InlineMath math="9" /> auf <InlineMath math="f" /> wird zu einer waagerechten Koordinate auf <InlineMath math="f^{-1}" />, wodurch die Bildmenge von <InlineMath math="f" /> direkt zur Definitionsmenge von <InlineMath math="f^{-1}" /> wird.
