@@ -19,7 +19,7 @@ const REPOSITORY_URL = "https://github.com/nakafaai/nakafa.com.git";
  * 8.3.2 write mixed imports as separate type imports, and whose Effect cohort
  * is 4.2.0 (nakafa.com#3005).
  */
-export const NAKAFA_COMMIT = "8e477d3526a1edc7e3cc30ae44913f37b96ea3b7";
+export const NAKAFA_COMMIT = "d592d308bc2d634914284d5e5135e891c1a4c1f9";
 
 /** The steps of the native check, in the order they run. */
 const NativeStepSchema = Schema.Literals(["clone", "install", "check"]);
