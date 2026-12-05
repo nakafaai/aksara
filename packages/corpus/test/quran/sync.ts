@@ -100,7 +100,7 @@ export function sourceClient(
         Effect.andThen(Effect.never)
       );
     }
-    const bytes = Option.getOrUndefined(HashMap.get(sources, request.url));
+    const bytes = sources.pipe(HashMap.get(request.url), Option.getOrUndefined);
     if (bytes === undefined) {
       return Effect.die(`Unexpected source request: ${request.url}`);
     }

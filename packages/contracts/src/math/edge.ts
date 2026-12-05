@@ -27,15 +27,13 @@ const AXES: readonly Carrier[] = [
  * the line it approximates, so the rule never guesses.
  */
 function onCarrier([from, through]: Carrier, point: PlanePoint) {
-  const cross = BigDecimal.subtract(
-    BigDecimal.multiply(
-      BigDecimal.subtract(decimal(through.x), decimal(from.x)),
-      BigDecimal.subtract(decimal(point.y), decimal(from.y))
-    ),
-    BigDecimal.multiply(
-      BigDecimal.subtract(decimal(through.y), decimal(from.y)),
-      BigDecimal.subtract(decimal(point.x), decimal(from.x))
-    )
+  const edgeX = decimal(through.x).pipe(BigDecimal.subtract(decimal(from.x)));
+  const edgeY = decimal(through.y).pipe(BigDecimal.subtract(decimal(from.y)));
+  const pointX = decimal(point.x).pipe(BigDecimal.subtract(decimal(from.x)));
+  const pointY = decimal(point.y).pipe(BigDecimal.subtract(decimal(from.y)));
+  const cross = edgeX.pipe(
+    BigDecimal.multiply(pointY),
+    BigDecimal.subtract(edgeY.pipe(BigDecimal.multiply(pointX)))
   );
   return BigDecimal.isZero(cross);
 }

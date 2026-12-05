@@ -76,8 +76,9 @@ export const validateAssessmentReadinessEntries = Effect.fn(
   for (const source of sources) {
     for (const track of source.tracks) {
       const identity = readinessIdentity({ ...source, trackKey: track.key });
-      const selected = Option.getOrUndefined(
-        MutableHashMap.get(available, identity)
+      const selected = available.pipe(
+        MutableHashMap.get(identity),
+        Option.getOrUndefined
       );
       if (selected === undefined) {
         return yield* new AssessmentReadinessRegistryError({

@@ -53,6 +53,8 @@ describe("affineConstant", () => {
       Option.flatMap(read("x - x + 2"), affineConstant),
       Option.some(2)
     );
-    assert.isTrue(Option.isNone(Option.flatMap(read("x + 2"), affineConstant)));
+    assert.isTrue(
+      read("x + 2").pipe(Option.flatMap(affineConstant), Option.isNone)
+    );
   });
 });

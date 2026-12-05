@@ -233,8 +233,9 @@ export const validateArticleSources = Effect.fn(
   for (const source of sources) {
     const { category: sourceCategory, slug: sourceSlug } = source;
     const { key } = sourceCategory;
-    const category = Option.getOrUndefined(
-      MutableHashMap.get(categoryByKey, key)
+    const category = categoryByKey.pipe(
+      MutableHashMap.get<string>(key),
+      Option.getOrUndefined
     );
     yield* validateCategory(category, sourceCategory);
     MutableHashMap.set(categoryByKey, key, sourceCategory);
@@ -259,8 +260,9 @@ export const validateArticleRoutes = Effect.fn(
   >();
   for (const { route } of entries) {
     const identity = `${route.appLocale}\0${route.publicPath}`;
-    const existing = Option.getOrUndefined(
-      MutableHashMap.get(contentKeyByRoute, identity)
+    const existing = contentKeyByRoute.pipe(
+      MutableHashMap.get<string>(identity),
+      Option.getOrUndefined
     );
     if (existing !== undefined && existing !== route.contentKey) {
       return yield* new ArticleRouteCollisionError({

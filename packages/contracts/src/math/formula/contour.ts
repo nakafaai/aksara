@@ -184,7 +184,10 @@ function join(segments: readonly Segment[]) {
   const byKey = MutableHashMap.empty<string, readonly Segment[]>();
   Arr.forEach(segments, (segment) => {
     for (const key of [segment.from.key, segment.to.key]) {
-      const known = Option.getOrElse(MutableHashMap.get(byKey, key), () => []);
+      const known = byKey.pipe(
+        MutableHashMap.get(key),
+        Option.getOrElse(() => [])
+      );
       MutableHashMap.set(byKey, key, [...known, segment]);
     }
   });
@@ -255,7 +258,10 @@ function cutShape([a, b, c, d]: Square): Option.Option<SampleBranch> {
     ] as const,
     ([from, to]) => [
       ...(inside(from) ? [from.point] : []),
-      ...Option.toArray(Option.map(crossing(from, to), ({ point }) => point)),
+      ...crossing(from, to).pipe(
+        Option.map(({ point }) => point),
+        Option.toArray
+      ),
     ]
   );
   return outline.length >= 3 ? Option.some(outline) : Option.none();

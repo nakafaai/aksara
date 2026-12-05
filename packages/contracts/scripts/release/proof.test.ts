@@ -124,8 +124,9 @@ function plainWords(args: ChildProcess.StandardCommand["args"]) {
 /** Reads the argument that follows one flag, or undefined when the flag has none. */
 function valueAfterFlag(args: readonly string[], flag: string) {
   const flagIndex = Arr.findFirstIndex(args, (arg) => arg === flag);
-  return Option.getOrUndefined(
-    Option.flatMap(flagIndex, (index) => Arr.get(args, index + 1))
+  return flagIndex.pipe(
+    Option.flatMap((index) => Arr.get(args, index + 1)),
+    Option.getOrUndefined
   );
 }
 

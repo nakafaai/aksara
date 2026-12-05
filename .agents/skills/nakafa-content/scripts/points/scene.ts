@@ -49,9 +49,9 @@ export function isSceneVisual(name: string): boolean {
 
 /** Every standard visual that the Visual Catalog does not name, which a test keeps empty. */
 export function unknownStandardVisuals(): readonly string[] {
-  return Arr.filter(
-    Arr.fromIterable(STANDARD_VISUALS),
-    (name) => !Arr.contains(VISUAL_NAMES, name)
+  return STANDARD_VISUALS.pipe(
+    Arr.fromIterable,
+    Arr.filter((name) => !Arr.contains(VISUAL_NAMES, name))
   );
 }
 
@@ -98,11 +98,13 @@ export function lessonScenes(
     const scenes = HashSet.fromIterable(
       Arr.filter(document.elements, isSceneVisual)
     );
-    const locales = Option.getOrElse(HashMap.get(inventory, lesson), () =>
-      HashMap.empty<string, HashSet.HashSet<string>>()
+    const locales = inventory.pipe(
+      HashMap.get(lesson),
+      Option.getOrElse(() => HashMap.empty<string, HashSet.HashSet<string>>())
     );
-    const known = Option.getOrElse(HashMap.get(locales, locale), () =>
-      HashSet.empty<string>()
+    const known = locales.pipe(
+      HashMap.get(locale),
+      Option.getOrElse(() => HashSet.empty<string>())
     );
     inventory = HashMap.set(
       inventory,
@@ -118,12 +120,14 @@ export function lessonScenes(
   return pipe(
     Arr.fromIterable(inventory),
     Arr.flatMap(([lesson, locales]) =>
-      pipe(
-        Arr.head(Arr.sort(Arr.fromIterable(locales), weakest)),
+      locales.pipe(
+        Arr.fromIterable,
+        Arr.sort(weakest),
+        Arr.head,
         Option.map(([locale, scenes]) => ({
           lesson,
           locale,
-          scenes: Arr.sort(Arr.fromIterable(scenes), Order.String),
+          scenes: scenes.pipe(Arr.fromIterable, Arr.sort(Order.String)),
         })),
         Option.toArray
       )

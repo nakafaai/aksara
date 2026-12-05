@@ -140,8 +140,9 @@ export const validatePageRoutes = Effect.fn("AksaraCorpus.validatePageRoutes")(
     >();
     for (const { route } of entries) {
       const identity = `${route.appLocale}\0${route.publicPath}`;
-      const existing = Option.getOrUndefined(
-        MutableHashMap.get(contentKeyByRoute, identity)
+      const existing = contentKeyByRoute.pipe(
+        MutableHashMap.get(identity),
+        Option.getOrUndefined
       );
       if (existing !== undefined && existing !== route.contentKey) {
         return yield* new PageRouteCollisionError({

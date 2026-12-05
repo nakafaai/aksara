@@ -59,7 +59,10 @@ function indexBy(
     (index, page) =>
       Arr.reduce(entries(page), index, (inner, [label, line]) => {
         const key = `${page.page.locale}\u0000${label}`;
-        const known = Option.getOrElse(HashMap.get(inner, key), () => []);
+        const known = inner.pipe(
+          HashMap.get(key),
+          Option.getOrElse((): readonly Place[] => [])
+        );
         return HashMap.set(
           inner,
           key,
@@ -88,9 +91,10 @@ function othersOf(
   label: string,
   self: Place
 ): readonly Place[] {
-  return Arr.filter(
-    Option.getOrElse(HashMap.get(index, `${locale}\u0000${label}`), () => []),
-    ({ file, line }) => file !== self.file || line !== self.line
+  return index.pipe(
+    HashMap.get(`${locale}\u0000${label}`),
+    Option.getOrElse((): readonly Place[] => []),
+    Arr.filter(({ file, line }) => file !== self.file || line !== self.line)
   );
 }
 

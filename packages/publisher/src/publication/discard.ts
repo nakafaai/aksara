@@ -47,7 +47,7 @@ export function discardOnFailure<A, E, R, E2, R2>(
     Effect.catchCause((publicationCause) =>
       discard().pipe(
         Effect.catchCause((discardCause) =>
-          Effect.failCause(Cause.combine(publicationCause, discardCause))
+          publicationCause.pipe(Cause.combine(discardCause), Effect.failCause)
         ),
         Effect.flatMap(() => Effect.failCause(publicationCause))
       )

@@ -104,15 +104,17 @@ const batchOutput = Effect.fn("GitBlobTest.batchOutput")(function* (
   body: boolean
 ) {
   const coordinates = new TextDecoder().decode(stdin).trimEnd().split("\n");
-  const candidates = yield* Effect.forEach(
-    Arr.fromIterable(blobs),
-    ([sourcePath, bytes]) =>
+  const candidates = yield* blobs.pipe(
+    Arr.fromIterable,
+    Arr.map(([sourcePath, bytes]) =>
       Effect.map(
         body
           ? testBlobId(bytes)
           : Effect.succeed(`${TEST_COMMIT_SHA}:${sourcePath}`),
         (key) => ({ bytes, key })
       )
+    ),
+    Effect.all
   );
   const frames = yield* Effect.forEach(coordinates, (coordinate) => {
     const found = Arr.findFirst(

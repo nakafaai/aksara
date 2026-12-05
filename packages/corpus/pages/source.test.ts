@@ -180,8 +180,9 @@ layer(Path.layer)("public page source", (it) => {
           ["ms", "Sumber untuk Pembangun"]
         );
         for (const { rawMdx, route } of documents) {
-          const expectedTitle = Option.getOrUndefined(
-            HashMap.get(expectedTitles, route.appLocale)
+          const expectedTitle = expectedTitles.pipe(
+            HashMap.get(route.appLocale),
+            Option.getOrUndefined
           );
           expect(expectedTitle).toBeDefined();
           expect(rawMdx).toContain(`title: "${expectedTitle}"`);

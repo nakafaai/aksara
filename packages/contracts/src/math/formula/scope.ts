@@ -133,9 +133,10 @@ export function strayIssues(
   root: readonly (string | number)[]
 ): Schema.FilterIssue[] {
   const allowed = HashSet.fromIterable([...field.variables, ...declared]);
-  const stray = Arr.sort(
-    Arr.fromIterable(HashSet.difference(namesOf(field), allowed)),
-    Order.String
+  const stray = namesOf(field).pipe(
+    HashSet.difference(allowed),
+    Arr.fromIterable,
+    Arr.sort(Order.String)
   );
   return Arr.isReadonlyArrayEmpty(stray)
     ? []

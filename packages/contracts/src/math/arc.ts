@@ -29,9 +29,9 @@ function stableSine(
     BigDecimal.isZero(exactRadians) || numericRadians === 0
       ? exactRadians
       : decimal(Math.sin(numericRadians));
-  const scale = BigDecimal.max(
-    BigDecimal.abs(exactRadians),
-    BigDecimal.abs(value)
+  const scale = exactRadians.pipe(
+    BigDecimal.abs,
+    BigDecimal.max(BigDecimal.abs(value))
   );
   return {
     error: BigDecimal.max(
@@ -57,12 +57,10 @@ function scaleBounded(
 /** Squares one bounded decimal with explicit propagated error. */
 function squareBounded(bounded: BoundedDecimal): BoundedDecimal {
   return {
-    error: BigDecimal.sum(
-      BigDecimal.multiply(
-        BigDecimal.multiply(TWO, BigDecimal.abs(bounded.value)),
-        bounded.error
-      ),
-      BigDecimal.multiply(bounded.error, bounded.error)
+    error: TWO.pipe(
+      BigDecimal.multiply(BigDecimal.abs(bounded.value)),
+      BigDecimal.multiply(bounded.error),
+      BigDecimal.sum(BigDecimal.multiply(bounded.error, bounded.error))
     ),
     value: BigDecimal.multiply(bounded.value, bounded.value),
   };
@@ -76,7 +74,10 @@ function boundedMeasureUnresolved(
   const magnitude = BigDecimal.abs(bounded.value);
   return (
     !BigDecimal.isZero(magnitude) &&
-    BigDecimal.isLessThan(BigDecimal.sum(magnitude, bounded.error), threshold)
+    magnitude.pipe(
+      BigDecimal.sum(bounded.error),
+      BigDecimal.isLessThan(threshold)
+    )
   );
 }
 
@@ -91,9 +92,9 @@ function endpointAxisMeasure(
     exactDegrees,
     BigDecimal.multiply(decimal(nearestCardinal), NINETY)
   );
-  const exactRadians = BigDecimal.divideUnsafe(
-    BigDecimal.multiply(exactDelta, PI),
-    ONE_EIGHTY
+  const exactRadians = exactDelta.pipe(
+    BigDecimal.multiply(PI),
+    BigDecimal.divideUnsafe(ONE_EIGHTY)
   );
   const numericDelta = numericDegrees - nearestCardinal * 90;
   return scaleBounded(
@@ -106,14 +107,14 @@ function endpointAxisMeasure(
 function arcMeasures(radius: number, sweepDegrees: number) {
   const directedSweep = Math.abs(sweepDegrees);
   const minorSweep = Math.min(directedSweep, 360 - directedSweep);
-  const halfRadians = BigDecimal.divideUnsafe(
-    BigDecimal.multiply(decimal(minorSweep), PI),
-    THREE_SIXTY
+  const halfRadians = decimal(minorSweep).pipe(
+    BigDecimal.multiply(PI),
+    BigDecimal.divideUnsafe(THREE_SIXTY)
   );
   const halfSine = stableSine(halfRadians, minorSweep * (Math.PI / 360));
-  const directedQuarterRadians = BigDecimal.divideUnsafe(
-    BigDecimal.multiply(decimal(directedSweep), PI),
-    SEVEN_TWENTY
+  const directedQuarterRadians = decimal(directedSweep).pipe(
+    BigDecimal.multiply(PI),
+    BigDecimal.divideUnsafe(SEVEN_TWENTY)
   );
   const quarterSine = stableSine(
     directedQuarterRadians,

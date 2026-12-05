@@ -136,14 +136,16 @@ function mismatchedFamilyField(
   ) {
     return "publicPath";
   }
-  const owner = Option.getOrUndefined(
-    MutableHashMap.get(ownerByHead, headOwnerKey(head))
+  const owner = ownerByHead.pipe(
+    MutableHashMap.get<string>(headOwnerKey(head)),
+    Option.getOrUndefined
   );
   if (owner !== undefined && head.publicPath !== owner.publicPath) {
     return "publicPath";
   }
-  const rendererDomain = Option.getOrUndefined(
-    MutableHashMap.get(rendererByCategory, category)
+  const rendererDomain = rendererByCategory.pipe(
+    MutableHashMap.get<string>(category),
+    Option.getOrUndefined
   );
   if (rendererDomain !== undefined && head.rendererDomain !== rendererDomain) {
     return "rendererDomain";
