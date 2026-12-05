@@ -16,7 +16,7 @@ const FORMULA_COMPONENTS = HashSet.make("BlockMath", "MathContainer");
 type FlowKind = "formula" | "heading" | "prose" | "support" | "visual";
 
 /** One top-level structural block inside a lesson section after unwrapping layout containers. */
-export interface FlowBlock {
+interface FlowBlock {
   readonly inStack: boolean;
   readonly kind: FlowKind;
   readonly line: number;

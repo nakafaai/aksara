@@ -1,14 +1,30 @@
-Gesucht ist der größte Vorstellungsgewinn, nicht die größte Ticketeinnahme, und der Preis muss die Zuschauerbedingung erfüllen. Der Plan: Schreibe den Gewinn als Formel im Preis <InlineMath math="p" /> (in Tausend Rupiah), finde seinen Gipfel, mache aus der Zuschauerbedingung eine Preisgrenze und **prüfe dann die erlaubten Vielfachen von** <InlineMath math="5\text{ Tausend}" />.
+# Gegeben
 
-# Die Gewinnformel
+An einem normalen Tag folgt die Zuschauerzahl **<InlineMath math="n=280-3{,}2p" />** (mit dem Ticketpreis <InlineMath math="p" /> in Tausend Rupiah, als Vielfaches von <InlineMath math="\text{Rp}5{.}000" />, bei maximal <InlineMath math="200" /> Plätzen). Jede Person bringt <InlineMath math="\text{Rp}10{.}000" /> Snackgewinn, die Fixkosten liegen bei <InlineMath math="\text{Rp}2{.}000{.}000" />, und der Verleih verlangt **mindestens <InlineMath math="160" /> Zuschauer** pro Vorstellung.
+
+# Gesucht
+
+Der größte mögliche Vorstellungsgewinn unter Einhaltung der Mindestzahl von <InlineMath math="160" /> Zuschauern.
+
+# Lösung
+
+> Übersetze die Mindestzahl von einhundertsechzig Zuschauern zuerst in eine Preisobergrenze, weil der freie Scheitelpunkt der Gewinnparabel außerhalb des erlaubten Bereichs liegen kann.
+
+Stelle die Gewinnfunktion im Preis <InlineMath math="p" /> auf, finde ihren Gipfel, leite die Preisgrenze aus der Zuschauerbedingung ab und **prüfe die erlaubten Vielfachen von <InlineMath math="5\text{ Tausend}" />**.
+
+## Die Gewinnformel
 
 Die Zuschauerzahl ist <InlineMath math="n=280-3{,}2p" />. Jede Person bringt <InlineMath math="p\text{ Tausend}" /> für das Ticket und <InlineMath math="10\text{ Tausend}" /> Snackgewinn, also **ist jede Person** <InlineMath math="(p+10)\text{ Tausend}" /> **wert**:
 
 <BlockMath math="K(p)=(p+10)(280-3{,}2p)-2{.}000" />
 
-Der Teil <InlineMath math="(p+10)(280-3{,}2p)" /> ist null bei <InlineMath math="p=-10" /> und <InlineMath math="p=87{,}5" />. Sein Graph ist eine nach unten geöffnete Parabel, also liegt der Gipfel mittig zwischen den Nullstellen, bei <InlineMath math="p=\tfrac{-10+87{,}5}{2}=38{,}75" />. Ohne Zuschauerbedingung wäre <InlineMath math="40\text{ Tausend}" /> der beste Preis, das Vielfache von <InlineMath math="5\text{ Tausend}" /> am nächsten am Gipfel.
+Der Teil <InlineMath math="(p+10)(280-3{,}2p)" /> ist null bei <InlineMath math="p=-10" /> und <InlineMath math="p=87{,}5" />. Weil die nach unten geöffnete Parabel mittig zwischen den Nullstellen gipfelt, liegt der Scheitelpunkt bei:
 
-# Die Preisgrenze aus der Zuschauerbedingung
+<BlockMath math="p_{\text{Gipfel}}=\frac{-10+87{,}5}{2}=38{,}75" />
+
+Ohne Zuschauerbedingung wäre <InlineMath math="40\text{ Tausend}" /> der beste Preis, das Vielfache von <InlineMath math="5\text{ Tausend}" /> am nächsten am Gipfel.
+
+## Die Preisgrenze aus der Zuschauerbedingung
 
 Mindestens <InlineMath math="160" /> Zuschauer ergeben **eine obere Grenze für den Preis**:
 
@@ -35,24 +51,32 @@ Das Diagramm trennt die Preise, die die Zuschauerbedingung erfüllen, von den an
   valueLabel="Gewinn (Tausend Rupiah)"
 />
 
-# Der größte Gewinn unter der Grenze
+Die zwei Balkengruppen zeigen sofort, dass das Maximum bei <InlineMath math="40" /> Tausend wegen zu weniger Zuschauer wegfällt und somit <InlineMath math="35" /> Tausend mit <InlineMath math="\text{Rp}5{.}560{.}000" /> der höchste zulässige Gewinn ist.
+
+## Der größte Gewinn unter der Grenze
 
 Links vom Gipfel steigt der Gewinn, wenn der Preis steigt. Unter den erlaubten Preisen liefert also **der höchste erlaubte Preis den größten Gewinn**, nämlich <InlineMath math="35\text{ Tausend}" />:
 
 <BlockMath math="\begin{aligned}
 K(35) &= 45\times168-2{.}000=7{.}560-2{.}000=5{.}560\\
-K(30) &= 40\times184-2{.}000=7{.}360-2{.}000=5{.}360
+K(30) &= 40\times184-2{.}000=7{.}360-2{.}000=5{.}360\\
+K(25) &= 35\times200-2{.}000=7{.}000-2{.}000=5{.}000
 \end{aligned}" />
 
-Prüfe auch den Preis, der alle Plätze füllt, <InlineMath math="25\text{ Tausend}" />: <InlineMath math="K(25)=35\times200-2{.}000=5{.}000" />. Alles liegt unter <InlineMath math="5{.}560\text{ Tausend}" />.
+Selbst beim voll besetzten Saal für <InlineMath math="25\text{ Tausend}" /> liegt der Gewinn nur bei <InlineMath math="5{.}000\text{ Tausend}" /> und damit klar unter <InlineMath math="5{.}560\text{ Tausend}" />.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 Jede falsche Antwort entsteht aus **einer vergessenen Bedingung oder einem vergessenen Gewinnteil**.
 
-- <InlineMath math="\text{Rp}3{.}880{.}000" /> entsteht, wenn du den Snackgewinn vergisst: <InlineMath math="35\times168-2{.}000=3{.}880" />.
+- <InlineMath math="\text{Rp}3{.}880{.}000" /> entsteht, wenn du den Snackgewinn vergisst:
+
+  <BlockMath math="35\times168-2{.}000=3{.}880\text{ Tausend}" />
+
 - <InlineMath math="\text{Rp}5{.}000{.}000" /> entsteht, wenn du den Preis wählst, der alle Plätze füllt, <InlineMath math="\text{Rp}25{.}000" />.
 - <InlineMath math="\text{Rp}5{.}480{.}000" /> entsteht, wenn du den Gipfel der reinen Ticketeinnahme nimmst, <InlineMath math="\text{Rp}45{.}000" />, der zudem die Zuschauerbedingung verletzt.
 - <InlineMath math="\text{Rp}5{.}600{.}000" /> entsteht, wenn du die Bedingung von <InlineMath math="160" /> Zuschauern übersiehst und <InlineMath math="\text{Rp}40{.}000" /> mit nur <InlineMath math="152" /> Zuschauern nimmst.
 
-Der größte Vorstellungsgewinn, der die Bedingung des Verleihs erfüllt, beträgt also <InlineMath math="\text{Rp}5{.}560{.}000" />, bei einem Ticketpreis von <InlineMath math="\text{Rp}35{.}000" />.
+# Antwort
+
+Der größte zulässige Vorstellungsgewinn beträgt **<InlineMath math="\text{Rp}5{.}560{.}000" />** bei einem Ticketpreis von <InlineMath math="\text{Rp}35{.}000" />.

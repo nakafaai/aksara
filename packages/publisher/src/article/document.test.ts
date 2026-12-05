@@ -1,6 +1,5 @@
 import { NodeServices } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
-import { inspectHistoricalContentSource } from "@nakafa/aksara-compiler/inspect";
 import { decodeArticleRegistry } from "@nakafa/aksara-corpus/articles/registry";
 import { Array as Arr, Effect, Option, Path } from "effect";
 import {
@@ -9,7 +8,7 @@ import {
 } from "#publisher/article/document";
 import { ArticleTestFixtures, articleTestLayer } from "#test/article";
 import { testFileLayer } from "#test/files";
-import { authoredCheckoutRoot, metadataExport } from "#test/metadata";
+import { authoredCheckoutRoot, inspectMetadata } from "#test/metadata";
 
 /** Requires the reviewed English article registry fixture. */
 const articleDocumentFixture = Effect.fn(
@@ -157,10 +156,7 @@ layer(NodeServices.layer)("authored article metadata", (it) => {
           (entry) =>
             Effect.gen(function* () {
               const source = yield* loadArticleDocument(checkoutRoot, entry);
-              const { metadata } = yield* inspectHistoricalContentSource({
-                contentKey: source.route.contentKey,
-                rawMdx: metadataExport(source.rawMdx),
-              });
+              const { metadata } = yield* inspectMetadata(source);
               return yield* makeArticleProjectionFromSource(
                 source,
                 metadata

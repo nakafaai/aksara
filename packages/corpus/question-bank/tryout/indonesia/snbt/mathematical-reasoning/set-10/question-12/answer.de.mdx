@@ -1,6 +1,18 @@
-Du suchst eine Zahl von Helfern pro Station, die an allen fünf Stationen zugleich reicht. Jede Station hat eine andere Füllzeit und ein anderes Becherziel, also gehst du so vor: Bestimme die Füllzeit jeder Station, die Becher, die schon gefüllt sein müssen, und die Helfer, die jede Station braucht, und **nimm dann den größten Bedarf**.
+# Gegeben
 
-# Füllzeit an jeder Station
+Der Lauf startet um 06.00 Uhr mit einer Spitzenzeit von <InlineMath math="3" /> Minuten pro <InlineMath math="1\text{ km}" />, während die Helfer um 05.45 Uhr mit **<InlineMath math="4" /> Bechern pro Minute und Helfer** beginnen.
+
+Die Stationen <InlineMath math="1" /> bis <InlineMath math="5" /> liegen bei <InlineMath math="2" />, <InlineMath math="6" />, <InlineMath math="10" />, <InlineMath math="14" /> und <InlineMath math="18\text{ km}" /> mit <InlineMath math="1{.}320" />, <InlineMath math="1{.}298" />, <InlineMath math="2{.}508" />, <InlineMath math="2{.}420" /> und <InlineMath math="2{.}310" /> geplanten Bechern, wovon bei Ankunft des schnellsten Läufers mindestens <InlineMath math="40\%" /> gefüllt sein müssen.
+
+# Gesucht
+
+Wie viele Helfer müssen mindestens und in gleicher Anzahl an jeder Station eingesetzt werden, damit alle fünf Stationen die Füllregel einhalten?
+
+# Lösung
+
+> Berechne Füllzeit, Einzelleistung eines Helfers und Vierzig-Prozent-Ziel für jede Station getrennt und übernimm den höchsten Stationsbedarf für alle fünf Stationen.
+
+## Füllzeit an jeder Station
 
 Die Helfer beginnen um 05.45 Uhr, also <InlineMath math="15" /> Minuten vor dem Start. Der schnellste Läufer erreicht die Entfernung <InlineMath math="d" /> km nach <InlineMath math="3d" /> Minuten. **Die Füllzeit an jeder Station** beträgt also <InlineMath math="15+3d" /> Minuten, und ein Helfer füllt <InlineMath math="4" /> Becher pro Minute.
 
@@ -12,7 +24,7 @@ Die Helfer beginnen um 05.45 Uhr, also <InlineMath math="15" /> Minuten vor dem 
 | <InlineMath math="4" /> | <InlineMath math="14\text{ km}" /> | <InlineMath math="15+42=57" /> Minuten | <InlineMath math="4\cdot57=228" /> |
 | <InlineMath math="5" /> | <InlineMath math="18\text{ km}" /> | <InlineMath math="15+54=69" /> Minuten | <InlineMath math="4\cdot69=276" /> |
 
-# Becher, die schon gefüllt sein müssen
+## Pflichtmenge gefüllter Becher
 
 Die geplanten Becher der Stationen sind <InlineMath math="1{.}320" />, <InlineMath math="1{.}298" />, <InlineMath math="2{.}508" />, <InlineMath math="2{.}420" /> und <InlineMath math="2{.}310" />, also der erwartete Verbrauch plus <InlineMath math="10\%" /> Reserve. Gefüllt sein müssen nur **mindestens vierzig Prozent der geplanten Becher**.
 
@@ -22,7 +34,7 @@ Die geplanten Becher der Stationen sind <InlineMath math="1{.}320" />, <InlineMa
 40\%\cdot2{.}310&=924
 \end{aligned}" />
 
-# Helfer für jede Station
+## Helfer für jede Station
 
 Die Helfer einer Station sind die Pflichtbecher geteilt durch die Becher eines Helfers, **aufgerundet**, denn einen halben Helfer gibt es nicht.
 
@@ -34,9 +46,7 @@ Die Helfer einer Station sind die Pflichtbecher geteilt durch die Becher eines H
 | <InlineMath math="4" /> | <InlineMath math="968:228=4{,}24\ldots" /> | <InlineMath math="5" /> |
 | <InlineMath math="5" /> | <InlineMath math="924:276=3{,}34\ldots" /> | <InlineMath math="4" /> |
 
-Jede Station bekommt gleich viele Helfer, also muss die Zahl für die schwierigste Station reichen. **Die schwierigste Station ist Station <InlineMath math="1" />**, weil sie die kürzeste Zeit hat, obwohl sie viel weniger Becher braucht als Station <InlineMath math="3" />.
-
-Das Diagramm zeigt die Helfer, die jede Station braucht. **Der höchste Balken steht bei Station <InlineMath math="1" />**, weil ihre Füllzeit die kürzeste ist, also muss diese Zahl an jeder Station gelten.
+Jede Station bekommt gleich viele Helfer, also muss die Zahl für die schwierigste Station reichen. **Die schwierigste Station ist Station <InlineMath math="1" />**, weil sie die kürzeste Zeit hat, obwohl sie viel weniger Becher braucht als Station <InlineMath math="3" />. Das Diagramm zeigt den Helferbedarf aller fünf Stationen.
 
 <Chart
   title={<>Benötigte Helfer pro Station, damit <InlineMath math="40\%" /> der geplanten Becher gefüllt sind</>}
@@ -47,11 +57,20 @@ Das Diagramm zeigt die Helfer, die jede Station braucht. **Der höchste Balken s
   valueLabel="Helfer"
 />
 
-# Kontrolle an der ersten Station
+Die Balken heben hervor, dass **Station <InlineMath math="1" /> mit <InlineMath math="7" /> Helfern den Spitzenwert setzt**, weil das knappe Zeitfenster von <InlineMath math="21" /> Minuten den Mindestwert für alle Stationen vorgibt.
 
-Mit <InlineMath math="7" /> Helfern füllt Station <InlineMath math="1" /> <InlineMath math="7\cdot84=588\ge528" /> Becher. Mit <InlineMath math="6" /> Helfern sind es nur <InlineMath math="6\cdot84=504<528" /> Becher, also **reichen sechs Helfer nicht**. Die anderen Stationen brauchen höchstens <InlineMath math="6" /> Helfer, also reichen <InlineMath math="7" /> Helfer auch dort.
+## Kontrolle an der ersten Station
 
-# Häufige falsche Antworten
+Prüfe die Leistung an Station <InlineMath math="1" /> mit <InlineMath math="7" /> und <InlineMath math="6" /> Helfern direkt gegen das Ziel von <InlineMath math="528" /> Bechern.
+
+<BlockMath math="\begin{aligned}
+7\text{ Helfer: } 7\cdot84 &= 588 \ge 528\\
+6\text{ Helfer: } 6\cdot84 &= 504 < 528
+\end{aligned}" />
+
+Damit steht fest, dass **sechs Helfer an Station <InlineMath math="1" /> nicht ausreichen**, während alle übrigen Stationen höchstens <InlineMath math="6" /> Helfer benötigen, sodass <InlineMath math="7" /> Helfer überall genügen.
+
+## Häufige falsche Antworten
 
 Diese Antworten **prüfen die falsche Station oder nehmen eine falsche Zeit oder ein falsches Ziel**.
 
@@ -59,4 +78,6 @@ Diese Antworten **prüfen die falsche Station oder nehmen eine falsche Zeit oder
 - Die Antwort <InlineMath math="22" /> vergisst, dass die Helfer schon <InlineMath math="15" /> Minuten vor dem Start anfangen, sodass Station <InlineMath math="1" /> scheinbar nur <InlineMath math="6" /> Minuten hat.
 - Die Antwort <InlineMath math="16" /> füllt alle geplanten Becher, bevor der erste Läufer kommt, obwohl nur <InlineMath math="40\%" /> verlangt sind.
 
-Die Organisatoren müssen also an jeder Station mindestens <InlineMath math="7" /> Helfer einsetzen.
+# Antwort
+
+**Die Organisatoren müssen an jeder Station mindestens <InlineMath math="7" /> Helfer einsetzen**.

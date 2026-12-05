@@ -1,6 +1,18 @@
-Du suchst alles, was Dodi zahlt: Anzahlung, Bearbeitungsgebühr, fünf Raten und den Ablösebetrag. Entscheidend ist der Ablösebetrag, denn **abgelöst wird nur die Restschuld des Kreditbetrags**, nicht die restlichen Raten. Der Plan: Berechne die Rate, trenne in jeder Rate den Tilgungsanteil ab, bestimme die Restschuld und addiere die Strafgebühr.
+# Gegeben
 
-# Die Rate bei zwölf Monaten
+Dodi kauft das Handy für <InlineMath math="\text{Rp}6{.}000{.}000{,}00" /> auf <InlineMath math="12" /> Monate Kredit mit **<InlineMath math="20\%" /> Anzahlung (<InlineMath math="\text{Rp}1{.}200{.}000{,}00" />), <InlineMath math="\text{Rp}200{.}000{,}00" /> Bearbeitungsgebühr, <InlineMath math="\text{Rp}4{.}800{.}000{,}00" /> Kreditbetrag und <InlineMath math="1{,}5\%" /> Monatszins**.
+
+Direkt nach der fünften Rate löst Dodi vorzeitig ab und zahlt nur die Restschuld des Kreditbetrags plus <InlineMath math="3\%" /> Strafgebühr auf diese Restschuld, ohne Zinsen für ausstehende Monate.
+
+# Gesucht
+
+Wie viel Geld gibt Dodi insgesamt für das Handy aus, einschließlich Anzahlung und Bearbeitungsgebühr?
+
+# Lösung
+
+> Zerlege jede Rate in Tilgung und Zins, um die offene Restschuld nach dem fünften Monat zu bestimmen, rechne die Strafgebühr nur auf diese Restschuld und summiere alle Zahlungen Dodis.
+
+## Die Rate bei zwölf Monaten
 
 Eine Laufzeit von <InlineMath math="12" /> Monaten hat <InlineMath math="1{,}5\%" /> Zinsen pro Monat auf den Kreditbetrag von <InlineMath math="4{.}800{.}000" />.
 
@@ -11,11 +23,12 @@ Eine Laufzeit von <InlineMath math="12" /> Monaten hat <InlineMath math="1{,}5\%
 
 Das Ergebnis ist schon ein Vielfaches von <InlineMath math="1{.}000" />, also **wird bei dieser Laufzeit nicht gerundet**.
 
-# Die Restschuld nach fünf Raten
+## Die Restschuld nach fünf Raten
 
-Regel fünf teilt jede Rate in einen Tilgungsanteil und einen Zinsanteil. Der Tilgungsanteil ist <InlineMath math="\tfrac{4{.}800{.}000}{12}=400{.}000" />, die übrigen <InlineMath math="72{.}000" /> sind die Zinsen eines Monats.
+Regel fünf teilt jede Rate in einen gleichbleibenden Tilgungsanteil und die übrigen <InlineMath math="72{.}000" /> als Zinsen eines Monats.
 
 <BlockMath math="\begin{aligned}
+\text{Tilgung pro Rate} &= \frac{4{.}800{.}000}{12}=400{.}000\\
 \text{schon getilgt} &= 5\cdot400{.}000=2{.}000{.}000\\
 \text{Restschuld} &= 4{.}800{.}000-2{.}000{.}000=2{.}800{.}000\\
 \text{Ablösebetrag} &= 2{.}800{.}000+3\%\cdot2{.}800{.}000=2{.}884{.}000
@@ -23,7 +36,7 @@ Regel fünf teilt jede Rate in einen Tilgungsanteil und einen Zinsanteil. Der Ti
 
 Die Zinsen für die <InlineMath math="7" /> Monate, die noch nicht gelaufen sind, **werden nicht berechnet**, also gehören sie nicht zum Ablösebetrag.
 
-# Alles, was Dodi zahlt
+## Dodis gesamte Ausgaben
 
 Addiere **alle Zahlungen vom Kauftag bis zum Tag der Ablösung**.
 
@@ -33,11 +46,18 @@ Addiere **alle Zahlungen vom Kauftag bis zum Tag der Ablösung**.
 &= 6{.}644{.}000
 \end{aligned}" />
 
-# Kontrolle über die Ersparnis
+## Kontrolle über die Ersparnis
 
-Würde Dodi alle Raten zahlen, wären es <InlineMath math="1{.}400{.}000+12\cdot472{.}000=7{.}064{.}000" />. Die vorzeitige Ablösung spart <InlineMath math="7\cdot72{.}000=504{.}000" /> Zinsen, kostet aber <InlineMath math="84{.}000" /> Strafgebühr. **Die Ersparnis** beträgt <InlineMath math="504{.}000-84{.}000=420{.}000" />, und tatsächlich gilt <InlineMath math="7{.}064{.}000-420{.}000=6{.}644{.}000" />.
+Die vorzeitige Ablösung streicht sieben Monate Zinsen und setzt dafür <InlineMath math="84{.}000" /> Strafgebühr an, sodass sich **die Nettoersparnis** direkt gegen alle zwölf Raten prüfen lässt.
 
-Das Diagramm vergleicht die vorzeitige Tilgung mit dem Zahlen aller Raten. **Die vorzeitige Tilgung ist <InlineMath math="\text{Rp}420{.}000" /> billiger**, weil sieben Monate Zinsen wegfallen und die Strafgebühr viel kleiner ist.
+<BlockMath math="\begin{aligned}
+\text{Summe aller Raten} &= 1{.}400{.}000+12\cdot472{.}000=7{.}064{.}000\\
+\text{entfallene Zinsen} &= 7\cdot72{.}000=504{.}000\\
+\text{Nettoersparnis} &= 504{.}000-84{.}000=420{.}000\\
+\text{Prüfsumme} &= 7{.}064{.}000-420{.}000=6{.}644{.}000
+\end{aligned}" />
+
+Das Diagramm vergleicht Dodis Gesamtausgaben mit und ohne vorzeitige Tilgung.
 
 <Chart
   title={<>Dodis Gesamtzahlung mit und ohne vorzeitige Tilgung</>}
@@ -49,13 +69,17 @@ Das Diagramm vergleicht die vorzeitige Tilgung mit dem Zahlen aller Raten. **Die
   valueLabel="Geld (Rupiah)"
 />
 
-# Die falschen Antworten
+Der Höhenunterschied der Balken bestätigt, dass **die vorzeitige Ablösung genau <InlineMath math="\text{Rp}420{.}000" /> spart**, weil die gestrichenen Zinsen über sieben Monate viel schwerer wiegen als die <InlineMath math="3\%" /> Strafgebühr.
+
+## Die falschen Antworten
 
 Jede falsche Antwort **berechnet den Ablösebetrag falsch**.
 
 - <InlineMath math="\text{Rp}6{.}232{.}000{,}00" /> rechnet die Restschuld für <InlineMath math="6" /> Monate, aber nach der fünften Rate bleiben noch <InlineMath math="12-5=7" /> Monate.
 - <InlineMath math="\text{Rp}6{.}560{.}000{,}00" /> vergisst die Strafgebühr von <InlineMath math="3\%" />.
-- <InlineMath math="\text{Rp}6{.}704{.}000{,}00" /> rechnet die Strafgebühr vom ursprünglichen Kreditbetrag, also <InlineMath math="3\%\cdot4{.}800{.}000=144{.}000" />.
+- <InlineMath math="\text{Rp}6{.}704{.}000{,}00" /> rechnet die <InlineMath math="3\%" /> Strafgebühr vom vollen Kreditbetrag <InlineMath math="4{.}800{.}000" />, also <InlineMath math="144{.}000" />.
 - <InlineMath math="\text{Rp}7{.}163{.}120{,}00" /> löst die restlichen Raten <InlineMath math="7\cdot472{.}000=3{.}304{.}000" /> samt Strafgebühr ab und zahlt so Zinsen für Monate, die nie gelaufen sind.
 
-Dodi zahlt für das Handy also insgesamt <InlineMath math="\text{Rp}6{.}644{.}000{,}00" />.
+# Antwort
+
+**Dodi gibt für das Handy insgesamt <InlineMath math="\text{Rp}6{.}644{.}000{,}00" /> aus**.

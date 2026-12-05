@@ -1,15 +1,28 @@
+# Gegeben
+
+Tickets der <InlineMath math="30" />-reihigen Tribüne (<InlineMath math="19" /> Plätze in Reihe <InlineMath math="1" />, je <InlineMath math="2" /> mehr pro Reihe) werden **strikt ab Reihe <InlineMath math="1" /> nach hinten** verkauft: <InlineMath math="\text{Rp}250{.}000{,}00" /> (A, Reihen <InlineMath math="1" /> bis <InlineMath math="6" />), <InlineMath math="\text{Rp}150{.}000{,}00" /> (B, Reihen <InlineMath math="7" /> bis <InlineMath math="16" />) und <InlineMath math="\text{Rp}100{.}000{,}00" /> (C, Reihen <InlineMath math="17" /> bis <InlineMath math="30" />). Das Einnahmeziel lautet **<InlineMath math="\text{Rp}100{.}000{.}000{,}00" />**.
+
+# Gesucht
+
+Die Anzahl bereits verkaufter Tickets genau in dem Moment, in dem die Gesamteinnahmen erstmals <InlineMath math="\text{Rp}100{.}000{.}000{,}00" /> erreichen.
+
+# Lösung
+
+> Weil strikt von vorn nach hinten verkauft wird, leert sich eine Preiskategorie nach der anderen, sodass die kumulierten Einnahmen pro Kategorie direkt zeigen, welche Kategorie das Ziel knackt.
+
 Die Tickets werden von vorn nach hinten verkauft, also gehen zuerst alle Plätze der Kategorie A weg, dann Kategorie B, dann Kategorie C. Der Plan: Berechne die Einnahmen jeder ausverkauften Kategorie, **finde die Kategorie, in der die Summe das Ziel überschreitet**, und zähle dann die Tickets in dieser Kategorie.
 
-# Plätze in den Kategorien A und B
+## Plätze in den Kategorien A und B
 
-Reihe <InlineMath math="n" /> hat <InlineMath math="19+2(n-1)=17+2n" /> Plätze. Die Plätze pro Reihe bilden eine arithmetische Folge, also ist **die Summe einer Kategorie die Anzahl der Reihen mal der Mittelwert aus ihrer ersten und letzten Reihe**.
+Reihe <InlineMath math="n" /> hat <InlineMath math="17+2n" /> Plätze, da Reihe <InlineMath math="1" /> mit <InlineMath math="19" /> Plätzen startet und jede Reihe <InlineMath math="2" /> mehr besitzt. Die Plätze pro Reihe bilden eine arithmetische Folge, also ist **die Summe einer Kategorie die Anzahl der Reihen mal der Mittelwert aus ihrer ersten und letzten Reihe**.
 
 <BlockMath math="\begin{aligned}
+\text{Plätze in Reihe }n &= 19+2(n-1)=17+2n\\
 \text{A, Reihen }1\text{ bis }6 &: \tfrac{6(19+29)}{2}=144\text{ Plätze}\\
 \text{B, Reihen }7\text{ bis }16 &: \tfrac{10(31+49)}{2}=400\text{ Plätze}
 \end{aligned}" />
 
-# Einnahmen nach dem Ausverkauf von A und B
+## Einnahmen nach dem Ausverkauf von A und B
 
 Multipliziere die Platzzahl mit dem Preis der Kategorie, denn **der Ticketpreis hängt von der Kategorie der Reihe ab**.
 
@@ -34,22 +47,31 @@ Das Diagramm zeigt die bisherigen Einnahmen jedes Mal, wenn eine Kategorie ausve
   valueLabel="Einnahmen (Rupiah)"
 />
 
-# Die nötigen Tickets der Kategorie C
+Der kleine Abstand zwischen dem zweiten Balken (<InlineMath math="\text{Rp}96{.}000{.}000" />) und der Ziellinie (<InlineMath math="\text{Rp}100{.}000{.}000" />) zeigt, dass die fehlenden <InlineMath math="\text{Rp}4{.}000{.}000" /> durch die ersten Karten der Kategorie C gedeckt werden.
 
-**Bis zum Ziel** fehlen <InlineMath math="\text{Rp}100{.}000{.}000-\text{Rp}96{.}000{.}000=\text{Rp}4{.}000{.}000" />. Jedes Ticket der Kategorie C bringt <InlineMath math="\text{Rp}100{.}000" />.
+## Die nötigen Tickets der Kategorie C
+
+**Bis zum Ziel** fehlen <InlineMath math="\text{Rp}4{.}000{.}000" />, und jedes Ticket der Kategorie C bringt <InlineMath math="\text{Rp}100{.}000" />.
 
 <BlockMath math="\begin{aligned}
+\text{Rest bis zum Ziel} &= 100{.}000{.}000-96{.}000{.}000=4{.}000{.}000\\
 \text{Tickets in C} &= \frac{4{.}000{.}000}{100{.}000}=40\\
 \text{Tickets insgesamt} &= 144+400+40=584
 \end{aligned}" />
 
-# Kontrolle
+## Kontrolle
 
-Nach <InlineMath math="583" /> Tickets betragen die Einnahmen <InlineMath math="\text{Rp}96{.}000{.}000+39\cdot\text{Rp}100{.}000=\text{Rp}99{.}900{.}000" />, also **noch unter dem Ziel**. Ticket Nummer <InlineMath math="584" /> bringt sie auf genau <InlineMath math="\text{Rp}100{.}000{.}000" />. Reihe <InlineMath math="17" /> hat <InlineMath math="51" /> Plätze, also liegen diese <InlineMath math="40" /> Tickets der Kategorie C alle in Reihe <InlineMath math="17" />.
+Nach <InlineMath math="583" /> Tickets bleiben die Einnahmen **noch unter dem Ziel**, wie die folgende Rechnung zeigt.
 
-# Typische falsche Antworten
+<BlockMath math="\text{Einnahmen nach }583\text{ Tickets} = \text{Rp}96{.}000{.}000+39\cdot\text{Rp}100{.}000=\text{Rp}99{.}900{.}000" />
+
+Ticket Nummer <InlineMath math="584" /> bringt sie auf genau <InlineMath math="\text{Rp}100{.}000{.}000" />. Reihe <InlineMath math="17" /> hat <InlineMath math="51" /> Plätze, also liegen diese <InlineMath math="40" /> Tickets der Kategorie C alle in Reihe <InlineMath math="17" />.
+
+## Typische falsche Antworten
 
 - Die Antwort <InlineMath math="571" /> nimmt an, dass die nach Kategorie A fehlenden <InlineMath math="\text{Rp}64{.}000{.}000" /> aus Kategorie B kommen, also aus <InlineMath math="427" /> Tickets. Aber **Kategorie B hat nur** <InlineMath math="400" /> **Plätze**.
 - Die Antwort <InlineMath math="400" /> teilt <InlineMath math="\text{Rp}100{.}000{.}000" /> durch den Preis der Kategorie A, als würde jedes Ticket <InlineMath math="\text{Rp}250{.}000" /> kosten.
 
-Die Einnahmen erreichen <InlineMath math="\text{Rp}100{.}000{.}000{,}00" /> also zum ersten Mal, wenn <InlineMath math="584" /> Tickets verkauft sind.
+# Antwort
+
+**Die Gesamteinnahmen erreichen <InlineMath math="\text{Rp}100{.}000{.}000{,}00" /> erstmals genau nach <InlineMath math="584" /> verkauften Tickets**.

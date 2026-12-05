@@ -1,3 +1,15 @@
+# Gegeben
+
+Alle sechs Regeln steuern die sechs Termine, wobei **zwei Pläne verschieden sind, sobald mindestens eine Aktivität den Termin wechselt**.
+
+# Gesucht
+
+Die genaue **Anzahl verschiedener gültiger Zeitpläne**.
+
+# Lösung
+
+> Starte bei dem Paar, das immer direkt aufeinanderfolgt, und zähle alle legalen Verzweigungen sauber durch.
+
 Gefragt ist, wie viele Pläne **alle sechs Bedingungen zugleich** erfüllen. Am sichersten teilst du nach der Sitzung von Batik in Fälle ein, weil Batik und Gamelan immer zwei direkt aufeinanderfolgende Sitzungen belegen. Steht Batik fest, rasten die anderen Aktivitäten eine nach der anderen ein.
 
 Sammle zuerst drei Tatsachen, die in jedem Fall gelten.
@@ -15,7 +27,9 @@ Fall 1, Batik am Montagvormittag und Gamelan am Montagnachmittag. Der Montag ist
 
 Fall 2, Batik am Montagnachmittag und Gamelan am Dienstagvormittag. Wayang darf nicht auf den Dienstag (Bedingung 2) und nicht auf den Mittwoch, also liegt Wayang am Montagvormittag. Der Dienstagvormittag ist belegt, also liegt Dongeng am Mittwochvormittag. Angklung und Kuliner füllen Dienstagnachmittag und Mittwochnachmittag in beliebiger Reihenfolge. Das sind <InlineMath math="2" /> Pläne.
 
-Fall 3, Batik am Dienstagvormittag und Gamelan am Dienstagnachmittag. Wayang darf weder auf den Dienstag noch auf den Mittwoch, also liegt Wayang am Montag. Der Dienstagvormittag ist belegt, also liegt Dongeng am Mittwochvormittag. Kuliner muss an einem Tag nach dem Dienstag liegen, also am Mittwochnachmittag. Angklung kommt zu Wayang auf den Montag, und beide können die Sitzungen tauschen. Das sind <InlineMath math="2" /> Pläne.
+Fall 3, Batik am Dienstagvormittag und Gamelan am Dienstagnachmittag. Wayang darf weder auf den Dienstag noch auf den Mittwoch, also liegt Wayang am Montag. Der Dienstagvormittag ist belegt, also liegt Dongeng am Mittwochvormittag.
+
+Kuliner muss an einem Tag nach dem Dienstag liegen, also am Mittwochnachmittag. Angklung kommt zu Wayang auf den Montag, und beide können die Sitzungen tauschen. Das sind <InlineMath math="2" /> Pläne.
 
 Fall 4, Batik am Dienstagnachmittag und Gamelan am Mittwochvormittag. Für Dongeng bleibt nur der Dienstagvormittag, also muss Wayang am Montag liegen. Kuliner muss an einem Tag nach dem Dienstag liegen, also am Mittwochnachmittag. Angklung kommt in zwei Reihenfolgen zu Wayang auf den Montag. Das sind <InlineMath math="2" /> Pläne.
 
@@ -48,4 +62,6 @@ Das Diagramm fasst die Pläne in jedem Batik-Fall zusammen. **Nur der Fall mit B
 
 Andere Ergebnisse entstehen meist durch einen übersehenen Schritt. Auf <InlineMath math="5" /> kommst du, wenn du Batik und Gamelan nur am selben Tag suchst, denn dann fehlen die Fälle 2 und 4. Auf <InlineMath math="10" /> kommst du, wenn du Bedingung 5 vergisst, denn dann bekommt Fall 1 einen zusätzlichen Plan mit Kuliner am Dienstagvormittag und Wayang am Dienstagnachmittag.
 
-Es gibt also <InlineMath math="9" /> Pläne, die alle Bedingungen erfüllen.
+# Antwort
+
+Es gibt also **<InlineMath math="9" />** Pläne, die alle Bedingungen erfüllen.

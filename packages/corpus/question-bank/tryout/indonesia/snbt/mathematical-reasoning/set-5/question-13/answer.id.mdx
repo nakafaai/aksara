@@ -1,6 +1,20 @@
-Kamu mencari lama unduhan yang melewati dua perubahan kecepatan: kuota utama habis di tengah unduhan, lalu jam malam dimulai pukul 00.00. Rencananya: ubah kecepatan menjadi **detik per GB**, lalu bagi unduhan menjadi tiga bagian menurut kecepatannya.
+# Diketahui
 
-# Waktu untuk satu GB
+- Sisa kuota utama Bu Ani pukul 21.30 adalah <InlineMath math="6\text{ GB}" />, tanpa membeli Booster.
+- Berkas yang mulai diunduh pukul 21.30 berukuran <InlineMath math="15\text{ GB}" />.
+- Kecepatan unduh **<InlineMath math="40\text{ Mbps}" /> selama kuota ada atau pada jam malam pukul 00.00 sampai 06.00**, dan turun ke <InlineMath math="8\text{ Mbps}" /> di luar kondisi itu, dengan <InlineMath math="1\text{ GB} = 1{.}000\text{ MB}" /> dan <InlineMath math="1\text{ MB} = 8\text{ megabit}" />.
+
+# Ditanyakan
+
+Lama waktu sejak mulai mengunduh hingga berkas selesai diunduh.
+
+# Penyelesaian
+
+> Ubah kedua kecepatan ke detik per gigabit data, lalu pecah unduhan mengikuti perubahan kecepatan saat kuota habis dan saat tengah malam tiba.
+
+Unduhan ini melewati dua perubahan kecepatan, yaitu saat kuota utama habis dan saat jam malam dimulai pukul 00.00. Kita konversi dulu tarif unduh ke **detik per GB**, lalu bagi berkas menjadi tiga segmen waktu.
+
+## Waktu untuk satu GB
 
 Ukuran <InlineMath math="1\text{ GB}" /> sama dengan <InlineMath math="1{.}000 \cdot 8 = 8{.}000" /> **megabit**. Jadi, waktu untuk mengunduh <InlineMath math="1\text{ GB}" /> adalah:
 
@@ -9,7 +23,7 @@ Ukuran <InlineMath math="1\text{ GB}" /> sama dengan <InlineMath math="1{.}000 \
 \text{pada } 8\text{ Mbps} &: \frac{8{.}000}{8} = 1{.}000 \text{ detik}
 \end{aligned}" />
 
-# Bagian cepat dan bagian lambat
+## Bagian cepat dan bagian lambat
 
 Sisa kuota <InlineMath math="6\text{ GB}" /> diunduh cepat dalam <InlineMath math="6 \cdot 200 = 1{.}200" /> detik, yaitu <InlineMath math="20" /> menit, sampai pukul 21.50. Sesudah itu kuota utama habis dan **kecepatan turun ke <InlineMath math="8\text{ Mbps}" />**. Dari pukul 21.50 sampai 00.00 ada <InlineMath math="130" /> menit:
 
@@ -18,7 +32,7 @@ Sisa kuota <InlineMath math="6\text{ GB}" /> diunduh cepat dalam <InlineMath mat
 \text{unduhan lambat} &= \frac{7{.}800}{1{.}000} = 7{,}8\text{ GB}
 \end{aligned}" />
 
-# Bagian sesudah tengah malam
+## Bagian sesudah tengah malam
 
 Mulai pukul 00.00, **jam malam membuat kecepatan kembali <InlineMath math="40\text{ Mbps}" />** walaupun kuota utama sudah habis. Sisa berkas dan waktunya:
 
@@ -27,7 +41,14 @@ Mulai pukul 00.00, **jam malam membuat kecepatan kembali <InlineMath math="40\te
 \text{waktu} &= 1{,}2 \cdot 200 = 240 \text{ detik} = 4 \text{ menit}
 \end{aligned}" />
 
-Jadi, lama seluruh unduhan adalah <InlineMath math="20 + 130 + 4 = 154" /> menit, dan berkas selesai pukul 00.04. Cek jumlah datanya: <InlineMath math="6 + 7{,}8 + 1{,}2 = 15\text{ GB}" />, sesuai ukuran berkas.
+Jumlahkan durasi dan data dari ketiga bagian unduhan tadi untuk memastikan konsistensinya:
+
+<BlockMath math="\begin{aligned}
+\text{lama unduhan} &= 20 + 130 + 4 = 154\text{ menit} \\
+\text{total data} &= 6 + 7{,}8 + 1{,}2 = 15\text{ GB}
+\end{aligned}" />
+
+Berkas selesai tepat pukul 00.04 dengan total data pas <InlineMath math="15\text{ GB}" />.
 
 Grafik berikut membagi berkas itu menurut kecepatannya. **Bagian lambat memakan <InlineMath math="130" /> menit untuk <InlineMath math="7{,}8\text{ GB}" />**, sedangkan dua bagian cepat hanya butuh <InlineMath math="20" /> dan <InlineMath math="4" /> menit.
 
@@ -40,7 +61,9 @@ Grafik berikut membagi berkas itu menurut kecepatannya. **Bagian lambat memakan 
   valueLabel="Data (GB)"
 />
 
-# Pilihan yang keliru
+Dari tiga batang ini tampak bahwa **lebih dari separuh ukuran berkas terunduh pada segmen lambat pukul 21.50 sampai 00.00**, sehingga segmen inilah yang mendominasi total waktu <InlineMath math="154" /> menit.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain **melewatkan salah satu perubahan kecepatan**:
 
@@ -49,4 +72,6 @@ Setiap pilihan lain **melewatkan salah satu perubahan kecepatan**:
 - <InlineMath math="174" /> menit menghitung sisa berkas pada tengah malam sebagai <InlineMath math="15-7{,}8=7{,}2\text{ GB}" />, lupa mengurangkan <InlineMath math="6\text{ GB}" /> yang sudah diunduh cepat.
 - <InlineMath math="250" /> menit mengunduh semuanya dengan <InlineMath math="8\text{ Mbps}" />.
 
-Jadi, Bu Ani memerlukan <InlineMath math="154" /> menit untuk mengunduh berkas itu.
+# Jawaban
+
+Lama waktu yang diperlukan Bu Ani untuk mengunduh seluruh berkas adalah **<InlineMath math="154" /> menit**.

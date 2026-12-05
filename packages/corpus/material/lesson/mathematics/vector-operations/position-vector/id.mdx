@@ -1,17 +1,16 @@
-
-
 export const metadata = {
   title: "Vektor Posisi",
-  description: "Vektor posisi menentukan letak titik dari titik asal, menghubungkan dua posisi dengan perpindahan, dan menampilkan posisi dalam sistem koordinat.",
+  description:
+    "Vektor posisi menentukan letak titik dari titik asal, menghubungkan dua posisi dengan perpindahan, dan menampilkan posisi dalam sistem koordinat.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
-  dateModified: "2026-09-07",
+  dateModified: "2026-12-03",
   subject: "Vektor dan Operasinya",
 };
 
-## Vektor dari Titik Asal ke Titik yang Ditinjau
+## Patokan Titik dari Pusat
 
-Vektor posisi <Highlight>berpangkal di titik asal</Highlight> <InlineMath math="O" /> dan berujung di titik yang ditinjau. Komponennya sama dengan koordinat titik ujung, sehingga vektor ini menyatakan letak titik tersebut relatif terhadap titik asal.
+Vektor posisi selalu <Highlight>berpangkal di titik asal</Highlight> <InlineMath math="O" /> dan berujung tepat di titik yang sedang kamu amati. Karena titik pangkalnya tetap di pusat koordinat, komponen vektor posisi selalu sama persis dengan koordinat titik ujungnya.
 
 <MathVisual
   title={<>Visualisasi Vektor Posisi</>}
@@ -40,19 +39,40 @@ Vektor posisi <Highlight>berpangkal di titik asal</Highlight> <InlineMath math="
   }}
 />
 
-Ketiga sifat itu berasal dari satu fakta yang sama: pangkalnya dipatok di titik asal <InlineMath math="O" />, sehingga **titik akhir** saja sudah menentukan vektornya.
+Dua panah pada bidang di atas sama-sama berangkat dari pusat <InlineMath math="(0, 0)" />, sehingga hanya **letak titik akhir** yang membedakan keduanya. Dari pengamatan ini lahir tiga ciri tetap:
 
-- Selalu dimulai dari titik asal <InlineMath math="O" /> (pusat koordinat)
-- Berakhir pada suatu titik tertentu dalam sistem koordinat
-- Koordinat vektor posisi sama dengan koordinat titik akhirnya
+- Pangkal panah selalu terkunci di titik asal <InlineMath math="O" /> pada pusat koordinat.
+- Ujung panah berakhir tepat pada titik yang sedang ditunjukkan letaknya.
+- Pasangan atau tripel komponennya identik dengan koordinat titik akhir.
 
-## Representasi Vektor Posisi
+> Mengunci pangkal panah di pusat koordinat membuat setiap titik pada bidang atau ruang memiliki satu vektor posisi tunggal yang tidak tertukar dengan titik lain.
 
-Secara umum, jika kita memiliki titik <InlineMath math="P" /> dengan koordinat <InlineMath math="(x, y)" /> pada bidang, maka **vektor posisi** dari titik <InlineMath math="O" /> ke titik <InlineMath math="P" /> dapat ditulis sebagai <InlineMath math="\overrightarrow{OP} = (x, y)" />.
+## Koordinat Bidang dan Ruang
 
-Pada ruang tiga dimensi, jika titik <InlineMath math="P" /> memiliki koordinat <InlineMath math="(x, y, z)" />, maka vektor posisinya adalah <InlineMath math="\overrightarrow{OP} = (x, y, z)" />.
+Aturan yang sama berlaku di dua dimensi maupun tiga dimensi, karena kita cukup menyalin **koordinat titik ujung** ke dalam kurung komponen. Di bawah ini kamu melihat cara menuliskannya untuk bidang datar lalu memperluasnya ke ruang tiga dimensi.
 
-Dalam visualisasi di bawah, kita menggunakan notasi <InlineMath math="OA" />, <InlineMath math="OB" />, <InlineMath math="OC" />, dan <InlineMath math="OD" /> untuk menunjukkan vektor posisi dari titik <InlineMath math="O" /> ke titik tertentu (<InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" />, atau <InlineMath math="D" />).
+### Membaca Pasangan Bidang
+
+Untuk titik <InlineMath math="P(x, y)" /> pada bidang koordinat, **vektor posisi** dari pusat <InlineMath math="O" /> ke <InlineMath math="P" /> langsung mengambil kedua koordinat titik itu:
+
+<BlockMath math="\overrightarrow{OP} = (x, y)" />
+
+Misalkan terdapat titik <InlineMath math="A(-3, 2)" /> dan titik <InlineMath math="B(7, 5)" /> pada bidang Kartesius. Karena keduanya diukur dari <InlineMath math="(0, 0)" />, komponen mendatar dan tegaknya langsung terbaca sebagai berikut:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{OA} = (-3, 2)" />
+  <BlockMath math="\overrightarrow{OB} = (7, 5)" />
+</MathContainer>
+
+Tanda negatif pada komponen pertama <InlineMath math="\overrightarrow{OA}" /> langsung memberi tahu kamu bahwa titik <InlineMath math="A" /> berada tiga satuan di sebelah kiri pusat.
+
+### Tiga Sumbu dalam Ruang
+
+Ketika berpindah ke ruang tiga dimensi, titik <InlineMath math="P(x, y, z)" /> menambahkan **koordinat ketinggian** sehingga vektor posisinya memuat tiga komponen:
+
+<BlockMath math="\overrightarrow{OP} = (x, y, z)" />
+
+Pada adegan ruang berikut, panah <InlineMath math="OA" />, <InlineMath math="OB" />, <InlineMath math="OC" />, dan <InlineMath math="OD" /> masing-masing berangkat dari <InlineMath math="O(0, 0, 0)" /> menuju empat titik berbeda.
 
 <MathVisual
   title={<>Vektor Posisi dalam Ruang Tiga Dimensi</>}
@@ -82,32 +102,20 @@ Dalam visualisasi di bawah, kita menggunakan notasi <InlineMath math="OA" />, <I
   }}
 />
 
-## Contoh Vektor Posisi
+Perhatikan bahwa <InlineMath math="OA" />, <InlineMath math="OB" />, dan <InlineMath math="OC" /> berjalan lurus tepat di sepanjang ketiga sumbu koordinat hingga nilai <InlineMath math="4" />, sedangkan <InlineMath math="OD" /> menembus diagonal ruang menuju <InlineMath math="(3, 3, 3)" />.
 
-Koordinat titik menjadi **komponen vektor posisi** karena pangkalnya berada di titik asal. Misalnya, komponen horizontal dan vertikal dibaca langsung dari kedua koordinat.
+## Peran dalam Peta dan Gerak
 
-Misalkan terdapat dua titik <InlineMath math="A" /> dan <InlineMath math="B" /> pada bidang koordinat:
+Dalam praktik sehari-hari maupun fisika, kegunaan vektor posisi terbagi ke dua tugas utama: membaca satu lokasi tunggal dan **membandingkan perubahan antar dua lokasi**.
 
-- Titik <InlineMath math="A" /> dengan koordinat <InlineMath math="(-3, 2)" />
-- Titik <InlineMath math="B" /> dengan koordinat <InlineMath math="(7, 5)" />
+1. Mencatat letak pasti sebuah benda terhadap titik acuan yang disepakati bersama.
+2. Menghitung perpindahan bersih antara posisi awal dan posisi akhir benda yang bergerak.
+3. Menyusun perubahan gerak secara aljabar menggunakan penjumlahan dan pengurangan vektor.
+4. Menyatakan posisi relatif terhadap pusat koordinat pilihan, termasuk pembacaan lokasi pada sistem navigasi seperti GPS atau radar.
 
-Maka vektor posisi dari kedua titik tersebut adalah:
+## Selisih Menjadi Perpindahan
 
-- <InlineMath math="\overrightarrow{OA} = (-3, 2)" />
-- <InlineMath math="\overrightarrow{OB} = (7, 5)" />
-
-## Kegunaan Vektor Posisi
-
-Kegunaan vektor posisi terbagi menjadi dua kelompok: membaca satu lokasi, dan **membandingkan dua lokasi**.
-
-1. Menentukan letak suatu titik dalam sistem koordinat
-2. Menghitung perpindahan dari selisih dua posisi
-3. Menyatakan perubahan posisi dengan operasi vektor
-4. Merepresentasikan lokasi terhadap titik asal koordinat yang dipilih, termasuk koordinat yang diperoleh dari sistem navigasi seperti GPS
-
-## Hubungan dengan Vektor Perpindahan
-
-Vektor perpindahan dapat diperoleh dari **selisih dua vektor posisi**. Jika kita memiliki vektor posisi <InlineMath math="\overrightarrow{OA}" /> dan <InlineMath math="\overrightarrow{OB}" />, maka vektor perpindahan dari <InlineMath math="A" /> ke <InlineMath math="B" /> adalah:
+Saat sebuah benda berpindah dari titik <InlineMath math="A" /> ke titik <InlineMath math="B" />, kamu mendapatkan vektor perpindahannya dengan menghitung **selisih vektor posisi akhir dikurangi vektor posisi awal**:
 
 <BlockMath math="\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}" />
 
@@ -144,7 +152,7 @@ Vektor perpindahan dapat diperoleh dari **selisih dua vektor posisi**. Jika kita
   />
 </ContentBlock>
 
-Dari contoh sebelumnya, vektor perpindahan dari <InlineMath math="A" /> ke <InlineMath math="B" /> adalah:
+Panah hijau <InlineMath math="AB" /> menjembatani langsung ujung <InlineMath math="OA" /> ke ujung <InlineMath math="OB" />, menutup segitiga yang dibentuk ketiga panah. Dengan memakai koordinat <InlineMath math="A(-3, 2)" /> dan <InlineMath math="B(7, 5)" />, selisihnya dihitung sebagai berikut:
 
 <BlockMath
   math="\begin{align}
@@ -155,4 +163,4 @@ Dari contoh sebelumnya, vektor perpindahan dari <InlineMath math="A" /> ke <Inli
 \end{align}"
 />
 
-Sehingga, untuk berpindah dari titik <InlineMath math="A" /> ke titik <InlineMath math="B" />, kita perlu bergerak <InlineMath math="10 \text{ satuan}" /> ke kanan dan <InlineMath math="3 \text{ satuan}" /> ke atas.
+Hasil <InlineMath math="(10, 3)" /> berarti untuk berpindah dari <InlineMath math="A" /> menuju <InlineMath math="B" />, kamu melangkah <InlineMath math="10 \text{ satuan}" /> ke kanan dan <InlineMath math="3 \text{ satuan}" /> ke atas.

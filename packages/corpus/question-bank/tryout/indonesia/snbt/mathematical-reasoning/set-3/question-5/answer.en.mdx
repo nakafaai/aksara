@@ -1,6 +1,20 @@
-You're looking for the first date when the total fine for all the books goes over <InlineMath math="\text{Rp}120{,}000" />. The plan: find each book type's deadline, see when the reference books hit their cap, then work out **how many more days the regular books need to add fines**.
+# Given
 
-# The deadline of each book type
+- **Tono's loans without renewals**: <InlineMath math="2" /> reference books borrowed on <InlineMath math="1" /> March and <InlineMath math="3" /> regular books borrowed on <InlineMath math="9" /> March, all returned together on one date.
+- **Deadline and grace period**: <InlineMath math="14" /> days from the borrowing date, free if up to <InlineMath math="3" /> days late, and every late day fined if over <InlineMath math="3" /> days late.
+- **Rates and per-book caps**: regular books cost <InlineMath math="\text{Rp}1{,}000.00" /> per day (cap <InlineMath math="\text{Rp}20{,}000.00" />), reference books cost <InlineMath math="\text{Rp}2{,}500.00" /> per day (cap <InlineMath math="\text{Rp}40{,}000.00" />).
+
+# Asked
+
+What is the earliest return date on which the total fine for all of Tono's books exceeds <InlineMath math="\text{Rp}120{,}000.00" />?
+
+# Solution
+
+> Once both reference books hit their combined eighty-thousand cap, the daily fine grows only by the three thousand rupiah from the three regular books.
+
+Find each book type's deadline, see when the reference books hit their cap, then work out **how many more days the regular books need to add fines**.
+
+## The deadline of each book type
 
 The deadline rule gives a loan of <InlineMath math="14" /> days from the borrowing date.
 
@@ -9,7 +23,7 @@ The deadline rule gives a loan of <InlineMath math="14" /> days from the borrowi
 
 **The two book types have different deadlines**. If the books come back <InlineMath math="x" /> days after <InlineMath math="15" /> March, the reference books are <InlineMath math="x" /> days late, while the regular books are <InlineMath math="x-8" /> days late.
 
-# The reference fines stop growing
+## The reference fines stop growing
 
 One reference book is fined <InlineMath math="2{,}500" /> rupiah per day, but at most <InlineMath math="40{,}000" /> rupiah.
 
@@ -22,7 +36,7 @@ So from <InlineMath math="31" /> March on (<InlineMath math="16" /> days after <
 
 Before that, the total can't go over yet. At <InlineMath math="x=15" />, the reference books are only at <InlineMath math="2\cdot37{,}500=75{,}000" />, and the regular books are only <InlineMath math="7" /> days late, which is <InlineMath math="3\cdot7{,}000=21{,}000" />. That's <InlineMath math="96{,}000" />, still under <InlineMath math="120{,}000" />.
 
-# The rest comes from the regular books
+## The rest comes from the regular books
 
 Once the reference fines are stuck, **any extra fine comes only from the <InlineMath math="3" /> regular books**. Together they have to add more than <InlineMath math="120{,}000-80{,}000=40{,}000" /> rupiah. If a regular book is <InlineMath math="y" /> days late, the three of them cost <InlineMath math="3\cdot1{,}000y" />.
 
@@ -31,7 +45,11 @@ Once the reference fines are stuck, **any extra fine comes only from the <Inline
 y &> \tfrac{40}{3}
 \end{aligned}" />
 
-The value <InlineMath math="\tfrac{40}{3}" /> lies between <InlineMath math="13" /> and <InlineMath math="14" />, so the smallest whole number is <InlineMath math="y=14" />. A fine of <InlineMath math="\text{Rp}14{,}000" /> per regular book is still under the <InlineMath math="\text{Rp}20{,}000" /> cap, so that cap plays no part. Being <InlineMath math="14" /> days past <InlineMath math="23" /> March means <InlineMath math="x=8+14=22" /> days after <InlineMath math="15" /> March. March has <InlineMath math="31" /> days, so from <InlineMath math="15" /> March it's <InlineMath math="16" /> days to <InlineMath math="31" /> March and <InlineMath math="6" /> more days to <InlineMath math="6" /> April.
+The value <InlineMath math="\tfrac{40}{3}" /> lies between <InlineMath math="13" /> and <InlineMath math="14" />, so the smallest whole number is <InlineMath math="y=14" />. A fine of <InlineMath math="\text{Rp}14{,}000" /> per regular book is still under the <InlineMath math="\text{Rp}20{,}000" /> cap, so that cap plays no part.
+
+<BlockMath math="x=8+14=22" />
+
+Being <InlineMath math="14" /> days past <InlineMath math="23" /> March means <InlineMath math="22" /> days after <InlineMath math="15" /> March. March has <InlineMath math="31" /> days, so from <InlineMath math="15" /> March it's <InlineMath math="16" /> days to <InlineMath math="31" /> March and <InlineMath math="6" /> more days to <InlineMath math="6" /> April.
 
 The chart below works out the total fine for each return date from <InlineMath math="31" /> March on. From that date the bars climb exactly <InlineMath math="\text{Rp}3{,}000" /> a day, and **the first bar over the limit line is <InlineMath math="6" /> April**.
 
@@ -47,7 +65,9 @@ The chart below works out the total fine for each return date from <InlineMath m
   valueLabel="Fine (rupiah)"
 />
 
-# Check two dates
+On <InlineMath math="5" /> April the bar stops just shy at <InlineMath math="\text{Rp}119{,}000" />, and the next <InlineMath math="\text{Rp}3{,}000" /> daily step lifts the total to <InlineMath math="\text{Rp}122{,}000" /> on <InlineMath math="6" /> April.
+
+## Check two dates
 
 Compare <InlineMath math="5" /> April and <InlineMath math="6" /> April.
 
@@ -58,13 +78,15 @@ Compare <InlineMath math="5" /> April and <InlineMath math="6" /> April.
 
 On <InlineMath math="5" /> April the total isn't over <InlineMath math="120{,}000" /> yet, and on <InlineMath math="6" /> April **it goes over for the first time**.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 Each other option **misses one rule or one date**.
 
-- <InlineMath math="31" /> March comes from giving all the books the deadline <InlineMath math="15" /> March. On that date the total would be <InlineMath math="80{,}000+3\cdot16{,}000=128{,}000" />, but the regular books were only borrowed on <InlineMath math="9" /> March.
-- <InlineMath math="3" /> April comes from forgetting the cap on reference fines, so the <InlineMath math="2" /> reference books alone would reach <InlineMath math="2\cdot2{,}500\cdot19=95{,}000" /> rupiah.
+- <InlineMath math="31" /> March comes from giving all the books the deadline <InlineMath math="15" /> March. On that date the total would be <InlineMath math="\text{Rp}80{,}000" /> plus <InlineMath math="\text{Rp}48{,}000" />, or <InlineMath math="\text{Rp}128{,}000" />, but the regular books were only borrowed on <InlineMath math="9" /> March.
+- <InlineMath math="3" /> April comes from forgetting the cap on reference fines, so the <InlineMath math="2" /> reference books over <InlineMath math="19" /> days alone would reach <InlineMath math="\text{Rp}95{,}000" />.
 - <InlineMath math="9" /> April comes from fining only the days after the grace period, but the grace-period rule fines every late day.
-- The option saying the total never goes over <InlineMath math="\text{Rp}120{,}000" /> comes from reading the cap as one cap per book type. The fine-cap rule sets the cap per book, so the largest total is <InlineMath math="2\cdot40{,}000+3\cdot20{,}000=140{,}000" />.
+- The option saying the total never goes over <InlineMath math="\text{Rp}120{,}000" /> comes from reading the cap as one cap per book type. The fine-cap rule sets the cap per book, so the largest total is <InlineMath math="\text{Rp}80{,}000" /> plus <InlineMath math="\text{Rp}60{,}000" />, or <InlineMath math="\text{Rp}140{,}000" />.
 
-So the earliest date that makes the total fine more than <InlineMath math="\text{Rp}120{,}000" /> is <InlineMath math="6" /> April.
+# Answer
+
+**The earliest return date that makes the total fine exceed <InlineMath math="\text{Rp}120{,}000.00" /> is <InlineMath math="6" /> April**.

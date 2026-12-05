@@ -1,6 +1,16 @@
-Kamu mencari saat paling lambat Bayu boleh mencolokkan pengisi daya agar baterai pukul 16.00 masih <InlineMath math="55\%" />. Rencananya: catat semua laju yang berlaku, lalu **hitung mundur dari pukul 16.00**, karena semakin lambat pengisi daya dicolokkan, semakin rendah baterai akhirnya.
+# Diketahui
 
-# Laju yang berlaku
+Pukul 13.00 baterai ponsel Bayu **<InlineMath math="25\%" />**, dan ia menonton video terus-menerus sampai pukul 16.00 (laju <InlineMath math="20\%" /> per jam, atau <InlineMath math="10\%" /> per jam dalam mode hemat pada <InlineMath math="20\%" /> ke bawah). Ia mencolokkan pengisi daya (<InlineMath math="40\%" /> per jam di bawah <InlineMath math="80\%" />) pada suatu saat di antara pukul 13.00 dan 16.00 lalu membiarkannya tercolok. Target baterai pukul 16.00 adalah **paling sedikit <InlineMath math="55\%" />**.
+
+# Ditanyakan
+
+Paling lambat berapa menit setelah pukul 13.00 Bayu harus mencolokkan pengisi daya agar baterai pukul 16.00 mencapai paling sedikit <InlineMath math="55\%" />?
+
+# Penyelesaian
+
+> Hitung mundur dari target pukul 16.00 ke batas mode hemat <InlineMath math="20\%" />, lalu pakai perbandingan laju turun dan naik di bawah <InlineMath math="20\%" /> untuk menentukan waktu colok paling lambat.
+
+## Laju yang berlaku
 
 Tanpa pengisi daya, video menghabiskan <InlineMath math="20\%" /> per jam. Saat baterai <InlineMath math="20\%" /> atau kurang, **mode hemat daya membuat video hanya menghabiskan <InlineMath math="10\%" /> per jam**. Saat diisi sambil menonton, perubahan baterai adalah tambahan pengisi daya dikurangi laju video.
 
@@ -11,7 +21,7 @@ Tanpa pengisi daya, video menghabiskan <InlineMath math="20\%" /> per jam. Saat 
 
 Target <InlineMath math="55\%" /> masih di bawah <InlineMath math="80\%" />, jadi laju pengisian yang lebih lambat di atas <InlineMath math="80\%" /> tidak ikut berperan.
 
-# Kapan baterai harus kembali ke dua puluh persen
+## Kapan baterai harus kembali ke dua puluh persen
 
 Di atas <InlineMath math="20\%" />, baterai naik <InlineMath math="20\%" /> per jam. Untuk naik dari <InlineMath math="20\%" /> ke <InlineMath math="55\%" /> dibutuhkan waktu berikut.
 
@@ -19,7 +29,7 @@ Di atas <InlineMath math="20\%" />, baterai naik <InlineMath math="20\%" /> per 
 
 Jadi, **pukul 14.15 baterai paling sedikit sudah kembali di <InlineMath math="20\%" />** dalam keadaan sedang diisi.
 
-# Turun lalu naik lagi dalam mode hemat
+## Turun lalu naik lagi dalam mode hemat
 
 Tanpa pengisi daya, baterai turun dari <InlineMath math="25\%" /> ke <InlineMath math="20\%" /> dalam <InlineMath math="\frac{5}{20}" /> jam, yaitu <InlineMath math="15" /> menit. Jadi, pukul 13.15 baterai sudah <InlineMath math="20\%" />, dan dari pukul 13.15 sampai 14.15 ada <InlineMath math="60" /> menit.
 
@@ -33,11 +43,15 @@ d &= 45
 
 Pengisi daya paling lambat dicolokkan <InlineMath math="45" /> menit setelah pukul 13.15, yaitu pukul 14.00, atau <InlineMath math="15+45=60" /> menit setelah pukul 13.00.
 
-# Pemeriksaan dengan menghitung maju
+## Pemeriksaan dengan menghitung maju
 
-Coba colokkan tepat pukul 14.00. Dari pukul 13.15 sampai 14.00 baterai turun <InlineMath math="10\%\cdot\frac{45}{60}=7{,}5\%" />, jadi tinggal <InlineMath math="12{,}5\%" />. Setelah itu baterai naik ke <InlineMath math="20\%" /> dalam <InlineMath math="\frac{7{,}5}{30}" /> jam, yaitu <InlineMath math="15" /> menit, sehingga tepat pukul 14.15 baterai <InlineMath math="20\%" />. Dari pukul 14.15 sampai 16.00 ada <InlineMath math="105" /> menit.
+Coba colokkan tepat pukul 14.00. Dari pukul 13.15 sampai 14.00 baterai turun lalu naik kembali ke <InlineMath math="20\%" /> pada pukul 14.15, kemudian mengisi selama <InlineMath math="105" /> menit tersisa.
 
-<BlockMath math="20\%+20\%\cdot\frac{105}{60}=20\%+35\%=55\%" />
+<BlockMath math="\begin{aligned}
+\text{turun pukul 13.15 sampai 14.00} &: 10\%\cdot\frac{45}{60}=7{,}5\% \implies 20\%-7{,}5\%=12{,}5\% \\
+\text{naik kembali ke } 20\% &: \frac{7{,}5}{30}\text{ jam}=15\text{ menit} \\
+\text{baterai pukul 16.00} &: 20\%+20\%\cdot\frac{105}{60}=20\%+35\%=55\%
+\end{aligned}" />
 
 Kalau dicolokkan lebih lambat, baterai turun lebih lama dan naik lebih singkat, jadi **baterai akhirnya pasti di bawah <InlineMath math="55\%" />**. Ponsel juga tidak mati sebelum dicolokkan, karena baterai terendahnya <InlineMath math="12{,}5\%" />.
 
@@ -54,8 +68,14 @@ Grafik berikut mengikuti baterai Bayu jika pengisi daya dicolokkan pukul 14.00. 
   valueLabel="Baterai (%)"
 />
 
-# Kesalahan yang sering terjadi
+Titik terendah kurva berada di <InlineMath math="12{,}5\%" /> pada pukul 14.00 dan ujungnya tepat menyentuh garis target <InlineMath math="55\%" /> pukul 16.00, memastikan tidak ada kelonggaran waktu lebih lanjut.
 
-Kalau **mode hemat daya diabaikan**, baterai dianggap turun dan naik <InlineMath math="20\%" /> per jam. Hasilnya, pengisi daya tampak harus dicolokkan pukul 13.45, yaitu <InlineMath math="45" /> menit, padahal mode hemat memberi tambahan waktu. Kalau laju video saat diisi lupa dikurangkan, baterai tampak naik <InlineMath math="40\%" /> per jam dan waktunya jadi terlalu longgar.
+## Kesalahan yang sering terjadi
 
-Jadi, pengisi daya paling lambat dicolokkan <InlineMath math="60" /> menit setelah pukul 13.00.
+Kalau **mode hemat daya diabaikan**, baterai dianggap turun dan naik <InlineMath math="20\%" /> per jam. Hasilnya, pengisi daya tampak harus dicolokkan pukul 13.45, yaitu <InlineMath math="45" /> menit, padahal mode hemat memberi tambahan waktu.
+
+Kalau laju video saat diisi lupa dikurangkan, baterai tampak naik <InlineMath math="40\%" /> per jam dan waktunya jadi terlalu longgar.
+
+# Jawaban
+
+Bayu harus mencolokkan pengisi daya paling lambat **<InlineMath math="60" /> menit** setelah pukul 13.00.

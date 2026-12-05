@@ -30,22 +30,24 @@ Internationale Klimaabkommen nutzen Temperaturziele, um gemeinsames Handeln ausz
 
 [Klimarisiken und Verluste](https://www.ipcc.ch/report/ar6/syr/resources/spm-headline-statements/) steigen mit jedem zusätzlichen Maß an Erwärmung. Die Ziele von <InlineMath math="1{,}5\,^\circ\text{C}" /> und <InlineMath math="2\,^\circ\text{C}" /> geben einen gemeinsamen Maßstab vor, um Tempo und Umfang notwendiger Emissionssenkungen einzuschätzen.
 
-Ein Temperaturziel lässt sich in ein gemeinsames Budget an Kohlendioxid übersetzen. Der IPCC schätzte, dass ab Anfang 2020 noch etwa <InlineMath math="500" /> Milliarden Tonnen <InlineMath math="\mathrm{CO_2}" /> ausgestoßen werden konnten, um mit einer Chance von fünfzig Prozent unter <InlineMath math="1{,}5\,^\circ\text{C}" /> zu bleiben. Die Szene unten verbraucht dieses Budget auf zwei Arten, ausgehend von runden <InlineMath math="40" /> Milliarden Tonnen pro Jahr. Beide Flächen sind gleich groß, nämlich <InlineMath math="500" />. Bei gleichbleibenden Emissionen endet das pinke Rechteck nach <InlineMath math="12{,}5" /> Jahren. Sinken die Emissionen gleichmäßig auf null, reicht das türkise Dreieck bis <InlineMath math="25" /> Jahre. Deshalb sagt das Ziel auch, wie schnell die Emissionen fallen müssen, nicht nur wie weit.
+Ein Temperaturziel lässt sich in ein gemeinsames Budget an Kohlendioxid übersetzen. Der IPCC schätzte, dass ab Anfang 2020 noch etwa <InlineMath math="500" /> Milliarden Tonnen <InlineMath math="\mathrm{CO_2}" /> ausgestoßen werden konnten, um mit einer Chance von fünfzig Prozent unter <InlineMath math="1{,}5\,^\circ\text{C}" /> zu bleiben.
+
+Die Szene unten verbraucht dieses Budget auf zwei Arten, ausgehend von runden <InlineMath math="40" /> Milliarden Tonnen pro Jahr. Beide Flächen sind gleich groß, nämlich <InlineMath math="500" />. Bei gleichbleibenden Emissionen endet das pinke Rechteck nach <InlineMath math="12{,}5" /> Jahren. Sinken die Emissionen gleichmäßig auf null, reicht das türkise Dreieck bis <InlineMath math="25" /> Jahre. Deshalb sagt das Ziel auch, wie schnell die Emissionen fallen müssen, nicht nur wie weit.
 
 <MathVisual
   title={<>Zwei Arten, ein Kohlenstoffbudget zu verbrauchen</>}
-  description={<>Ein Budget von <InlineMath math="500" /> <InlineMath math="\mathrm{GtCO_2}" />, verbraucht ab <InlineMath math="40" /> <InlineMath math="\mathrm{GtCO_2}" /> pro Jahr. Waagrecht: Jahre nach 2020 in Einheiten von <InlineMath math="5" />. Senkrecht: jährliche Emissionen in Einheiten von <InlineMath math="10" /> <InlineMath math="\mathrm{GtCO_2}" />.</>}
+  description={<>Ein Budget von <InlineMath math="500" /> <InlineMath math="\mathrm{GtCO_2}" />, verbraucht ab <InlineMath math="40" /> <InlineMath math="\mathrm{GtCO_2}" /> pro Jahr. Waagrecht: Jahre nach 2020. Senkrecht: jährliche Emissionen in <InlineMath math="\mathrm{GtCO_2}" />.</>}
   scene={{
     space: "plane",
-    frame: { kind: "cartesian", x: { min: -0.5, max: 6.5 }, y: { min: -0.5, max: 5.5 } },
+    frame: { kind: "cartesian", x: { min: -2, max: 36 }, y: { min: -2, max: 46 } },
     view: { kind: "fit", padding: 0.08 },
     objects: [
-      { id: "constant", kind: "polygon", appearance: "warning", vertices: [{ x: 0, y: 0 }, { x: 500 / 40 / 5, y: 0 }, { x: 500 / 40 / 5, y: 40 / 10 }, { x: 0, y: 40 / 10 }] },
-      { id: "decline", kind: "polygon", appearance: "construction", vertices: [{ x: 0, y: 0 }, { x: (2 * 500) / 40 / 5, y: 0 }, { x: 0, y: 40 / 10 }] },
+      { id: "constant", kind: "polygon", appearance: "warning", vertices: [{ x: 0, y: 0 }, { x: 12.5, y: 0 }, { x: 12.5, y: 40 }, { x: 0, y: 40 }] },
+      { id: "decline", kind: "polygon", appearance: "construction", vertices: [{ x: 0, y: 0 }, { x: 25, y: 0 }, { x: 0, y: 40 }] },
     ],
     labels: [
-      { key: "constant", objectId: "constant", at: { x: 500 / 40 / 5, y: 40 / 10 }, placement: "above-right" },
-      { key: "decline", objectId: "decline", at: { x: (2 * 500) / 40 / 5, y: 0 }, placement: "above" },
+      { key: "constant", objectId: "constant", at: { x: 12.5, y: 40 }, placement: "above-right" },
+      { key: "decline", objectId: "decline", at: { x: 25, y: 0 }, placement: "above" },
     ],
   }}
   labels={{
@@ -126,24 +128,51 @@ Nach der Einreichung eines NDC berichten Länder im erweiterten Transparenzrahme
 
 > Ziele geben die Richtung vor, nationale Pläne beschreiben die vorgesehenen Maßnahmen, Berichte erfassen den Fortschritt und die globale Bestandsaufnahme bewertet das gemeinsame Ergebnis.
 
-Die Senkungen eines einzigen Landes reichen nicht, weil sich <InlineMath math="\mathrm{CO_2}" /> in der ganzen Atmosphäre verteilt. Probier es im Badewannenmodell aus.
+Die Senkungen eines einzigen Landes reichen nicht, weil sich <InlineMath math="\mathrm{CO_2}" /> in der ganzen Atmosphäre verteilt. Verschieb unten den Anteil der globalen Emissionen, der bis 2050 auf null sinkt, und sieh die Veränderung von <InlineMath math="\mathrm{CO_2}" /> im Jahr 2100 gegenüber heute (<InlineMath math="425\text{ ppm}" />).
 
-<CarbonBudgetLab
-  title={<>Alle Regionen füllen dieselbe Wanne</>}
-  description={<>Emissionen fließen aus dem Hahn hinein, Ozean und Land lassen einen Teil abfließen, und der Wasserstand ist das <InlineMath math="\mathrm{CO_2}" /> in der Luft. Wähl die Regionen, die ihr fossiles <InlineMath math="\mathrm{CO_2}" /> bis 2050 auf null senken.</>}
-  mode="cooperate"
+<MathVisual
+  title={<>Alle Regionen füllen dieselbe Atmosphäre</>}
+  description={
+    <>
+      Prozentuale Veränderung des <InlineMath math="\mathrm{CO_2}" /> im Jahr 2100 gegenüber heute (<InlineMath math="425\text{ ppm}" />) gegen den Anteil <InlineMath math="x" /> (in <InlineMath math="\%" />) der globalen fossilen Emissionen, die bis 2050 auf null sinken.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 110 }, y: { min: -24, max: 30 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 0, max: 100, value: 31, step: 1, label: "p" },
+    ],
+    objects: [
+      { id: "today", kind: "segment", appearance: "reference", from: { x: 0, y: 0 }, to: { x: 100, y: 0 } },
+      { id: "curve", kind: "function", appearance: "primary", formula: "22.6 - 0.407 * x", domain: { min: 0, max: 100 } },
+      { id: "china", kind: "point", appearance: "warning", at: { x: 31, y: 10 } },
+      { id: "all", kind: "point", appearance: "secondary", at: { x: 100, y: -18.1 } },
+      { id: "probe-p", kind: "path", appearance: "reference", points: [{ x: "p", y: "0" }, { x: "p", y: "22.6 - 0.407 * p" }] },
+      { id: "probe-co2", kind: "marker", appearance: "highlight", x: "p", y: "22.6 - 0.407 * p" },
+    ],
+    readouts: [
+      { key: "co2-2100", formula: "521 - 1.73 * p" },
+    ],
+    labels: [
+      { key: "today", objectId: "today", at: { x: 55, y: 0 }, placement: "above-right" },
+      { key: "china", objectId: "china", at: { x: 31, y: 10 }, placement: "above-right" },
+      { key: "all", objectId: "all", at: { x: 100, y: -18.1 }, placement: "below-left" },
+    ],
+  }}
   labels={{
-    chooseRegions: "Regionen wählen",
-    regions: { china: <>China</>, usa: <>USA</>, india: <>Indien</>, europe: <>EU</>, rest: <>Übrige Welt</> },
-    level: <><InlineMath math="\mathrm{CO_2}" /> im Jahr 2100</>,
-    warming: <>Erwärmung im Jahr 2100</>,
-    emissions: <><InlineMath math="\mathrm{CO_2}" />-Ausstoß 2050 pro Jahr</>,
-    peak: <>Höchster <InlineMath math="\mathrm{CO_2}" />-Wert</>,
-    viewLabel: "Badewanne der Atmosphäre mit Emissionshahn, Senkenabfluss und Kohlendioxidkurve",
+    today: <>Heute (425 ppm)</>,
+    china: <>Nur China (31 %, 467 ppm)</>,
+    all: <>Alle Regionen (100 %, 348 ppm)</>,
+    p: <>Globale Senkung <InlineMath math="p" /> (%)</>,
+    "co2-2100": <><InlineMath math="\mathrm{CO_2}" /> im Jahr 2100 (ppm)</>,
   }}
 />
 
-Macht keine Region mit, steigt das <InlineMath math="\mathrm{CO_2}" /> in diesem Modell bis 2100 auf etwa <InlineMath math="521\text{ ppm}" />. China allein stößt etwa <InlineMath math="31\%" /> des fossilen <InlineMath math="\mathrm{CO_2}" /> der Welt aus, doch wenn nur China senkt, steigt das <InlineMath math="\mathrm{CO_2}" /> trotzdem auf etwa <InlineMath math="467\text{ ppm}" />. Machen China, die USA, Indien und die EU gemeinsam mit, erreicht <InlineMath math="\mathrm{CO_2}" /> einen Höchstwert von etwa <InlineMath math="445\text{ ppm}" /> und sinkt dann. Machen alle Regionen mit, sinkt es bis 2100 auf etwa <InlineMath math="348\text{ ppm}" />. Die dünne Linie zeigt den Weg ganz ohne Senkungen.
+Macht keine Region mit, steigt das <InlineMath math="\mathrm{CO_2}" /> in diesem Modell bis 2100 auf etwa <InlineMath math="521\text{ ppm}" />. China allein stößt etwa <InlineMath math="31\%" /> des fossilen <InlineMath math="\mathrm{CO_2}" /> der Welt aus, doch wenn nur China senkt, steigt das <InlineMath math="\mathrm{CO_2}" /> trotzdem auf etwa <InlineMath math="467\text{ ppm}" />.
+
+Machen China, die USA, Indien und die EU gemeinsam mit, erreicht <InlineMath math="\mathrm{CO_2}" /> einen Höchstwert von etwa <InlineMath math="445\text{ ppm}" /> und sinkt dann. Machen alle Regionen mit, sinkt es bis 2100 auf etwa <InlineMath math="348\text{ ppm}" />. Die dünne Linie zeigt den Weg ganz ohne Senkungen.
 
 ## Globale Vereinbarungen beeinflussen lokale Entscheidungen
 
@@ -161,6 +190,8 @@ Internationale und nationale Politik setzen die größeren Rahmenbedingungen. Da
     D --> E["Stärkeres nächstes NDC"]
     E --> B`}
 />
+
+Beachte den Pfeil zurück vom stärkeren nächsten NDC in den Kreislauf: Das Pariser Abkommen ist als wiederkehrender Zyklus angelegt, damit jede fünfjährige Bestandsaufnahme die nationalen Pläne näher an das gemeinsame Temperaturziel bringt.
 
 ## Berichte zeigen die Wirkung von Klimaplänen
 
@@ -206,3 +237,5 @@ Der Kreislauf läuft mit zwei Uhren, die beide alle fünf Jahre ticken, um drei 
     plan: <>neue Pläne, 2025</>,
   }}
 />
+
+Folge den schrägen Linien von den Bestandsaufnahmen 2023, 2028 und 2033 zu den Plänen 2025, 2030 und 2035. Dieser Versatz von zwei Jahren gibt den Ländern genug Zeit, die gemeinsamen Ergebnisse in stärkere Zusagen einzubauen.

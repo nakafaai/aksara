@@ -7,13 +7,11 @@ export const metadata = {
    subject: "Integrale",
 };
 
-## Aus Änderungsraten Absatzmengen und Kosten berechnen
+## Einheiten im Wirtschaftsmodell
 
-Viele wirtschaftliche Größen werden als Änderungsrate angegeben, etwa verkaufte Stück pro Monat oder zusätzliche Kosten pro produzierter Einheit. Ein Integral <Highlight>summiert solche kleinen Änderungen zu einer Gesamtgröße</Highlight> über einen Zeitraum oder eine Produktionsmenge.
+Viele wirtschaftliche Größen werden als Änderungsrate angegeben, etwa verkaufte Stück pro Monat oder zusätzliche Kosten pro produzierter Einheit. Ein Integral <Highlight>summiert alle diese Änderungen über einen Zeitraum</Highlight> oder eine Produktionsmenge, sodass das Integral einer monatlichen Absatzrate die insgesamt verkauften Einheiten liefert.
 
-Ist beispielsweise eine Absatzrate als Funktion der Zeit bekannt, liefert ihr Integral die insgesamt verkaufte Stückzahl im betrachteten Zeitraum.
-
-Die waagerechte Achse zeigt die Integrationsvariable: Zeit bei einer Absatzrate oder Produktionsmenge bei Grenzkosten. Die **Einheit des Integrals** ergibt sich aus dem Produkt der Einheiten beider Achsen.
+Die waagerechte Achse zeigt die Integrationsvariable, also Zeit bei einer Absatzrate oder Produktionsmenge bei Grenzkosten. Die **Einheit des Integrals** entsteht als Produkt der Einheiten beider Achsen.
 
 | Integrierte Größe | Integrationsvariable | Ergebnis |
 | --- | --- | --- |
@@ -21,32 +19,35 @@ Die waagerechte Achse zeigt die Integrationsvariable: Zeit bei einer Absatzrate 
 | Tausend Rupiah pro Stück | Produzierte Stückzahl | Tausend Rupiah |
 | Tausend Rupiah pro Monat | Monate | Tausend Rupiah |
 
-## Verkaufsanalyse mit Integralen
+## Absatz und Umsatzwachstum
 
-Ein Technologieunternehmen bringt ein neues Smartphone auf den Markt. Die monatliche Absatzrate wird mit <InlineMath math="f(t) = 2000\sqrt{t + 1} + 800 \text{ Einheiten}" /> pro Monat modelliert. Dabei ist <InlineMath math="t" /> die Zeit in Monaten seit der Markteinführung.
+Aus einer Absatzrate oder einer Umsatzwachstumsrate berechnest du per Integral die **gesamte Veränderung** im gewählten Zeitraum. Beim Absatz ergibt das die Stückzahl, beim Umsatzwachstum den Geldbetrag.
 
-Gesucht ist der **Gesamtabsatz** in den ersten <InlineMath math="3 \text{ Monaten}" />. Dazu integrieren wir die Absatzrate:
+### Gesamtabsatz aus Raten
 
-<BlockMath math="S = \int_{0}^{3} (2000\sqrt{t + 1} + 800) \, dt" />
+Ein Technologieunternehmen bringt ein neues Smartphone auf den Markt, dessen monatliche Absatzrate in Einheiten pro Monat durch die folgende Funktion gegeben ist, mit <InlineMath math="t" /> als Zeit in Monaten seit dem Start.
 
-Das Integral wird in zwei Summanden zerlegt:
+<BlockMath math="f(t) = 2000\sqrt{t + 1} + 800" />
+
+Für den **Gesamtabsatz** in den ersten <InlineMath math="3 \text{ Monaten}" /> integrierst du die Absatzrate von <InlineMath math="t = 0" /> bis <InlineMath math="t = 3" /> und teilst die beiden Summanden auf:
 
 <MathContainer>
+<BlockMath math="S = \int_{0}^{3} (2000\sqrt{t + 1} + 800) \, dt" />
 <BlockMath math="S = \int_{0}^{3} 2000\sqrt{t + 1} \, dt + \int_{0}^{3} 800 \, dt" />
 <BlockMath math="S = 2000 \int_{0}^{3} (t + 1)^{1/2} \, dt + 800t \Big|_{0}^{3}" />
 </MathContainer>
 
-Für den Wurzelausdruck eignet sich die Substitution <InlineMath math="u = t + 1" /> mit <InlineMath math="du = dt" />. Die Integrationsgrenzen werden dabei ebenfalls in die neue Variable umgerechnet.
+Für den Wurzelterm wählst du die Substitution <InlineMath math="u = t + 1" /> mit <InlineMath math="du = dt" /> und rechnest die Grenzen von <InlineMath math="0" /> und <InlineMath math="3" /> auf <InlineMath math="1" /> und <InlineMath math="4" /> um:
 
 <MathContainer>
 <BlockMath math="S = 2000 \int_{1}^{4} u^{1/2} \, du + 2400" />
 <BlockMath math="S = 2000 \left[\frac{2}{3}u^{3/2}\right]_{1}^{4} + 2400" />
-<BlockMath math="\begin{aligned} S &amp;= \frac{4000}{3}(8 - 1) + 2400 \\ &amp;= \frac{28000}{3} + \frac{7200}{3} \\ &amp;= \frac{35200}{3} \end{aligned}" />
+<BlockMath math="\begin{aligned} S &amp;= \frac{4000}{3}(8 - 1) + 2400 \\ &amp;= \frac{28000}{3} + \frac{7200}{3} \\ &amp;= \frac{35200}{3} \approx 11733{,}33 \end{aligned}" />
 </MathContainer>
 
-Das kontinuierliche Modell liefert für die ersten <InlineMath math="3 \text{ Monate}" /> den Wert <InlineMath math="S = \frac{35200}{3} \approx 11733{,}33" />. Als ganze Geräte sind das ungefähr <InlineMath math="11733" /> Smartphones.
+Das kontinuierliche Modell prognostiziert rund <InlineMath math="11{.}733" /> ganze Smartphones in den ersten <InlineMath math="3 \text{ Monaten}" />.
 
-Ein Integral summiert eine Rate auf. Bei der Verkaufsrate <InlineMath math="2000\sqrt{t + 1} + 800" /> Einheiten pro Monat zeigen die Balken die Gesamtverkäufe nach <InlineMath math="1" />, <InlineMath math="2" /> und <InlineMath math="3" /> Monaten, jeweils berechnet als <InlineMath math="\int_0^t (2000\sqrt{u + 1} + 800)\,du" />. Der letzte Balken liegt bei etwa <InlineMath math="11.733" /> Einheiten, dem Ergebnis oben.
+Das Balkendiagramm unten verfolgt die kumulierten Verkäufe nach <InlineMath math="1" />, <InlineMath math="2" /> und <InlineMath math="3" /> Monaten durch Integration der Monatsrate ab <InlineMath math="t = 0" />.
 
 <BarChart
   title={<>Gesamtverkäufe aus einer Rate</>}
@@ -56,13 +57,13 @@ Ein Integral summiert eine Rate auf. Bei der Verkaufsrate <InlineMath math="2000
   chartConfig={{ value: { label: "Verkaufte Einheiten", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Analyse des Umsatzwachstums
+Der Zuwachs fällt jeden Monat größer aus, weil die Absatzrate mit der Zeit steigt, bis der dritte Balken bei ungefähr <InlineMath math="11{.}733" /> Einheiten genau das Integral oben bestätigt.
 
-Ein zweites Modell beschreibt die Umsatzwachstumsrate eines Technologie-Startups durch <InlineMath math="R'(t) = 5000e^{0{,}1t}" /> Tausend Rupiah pro Monat. Dabei wird <InlineMath math="t" /> in Monaten gemessen.
+### Umsatzsteigerung messen
 
-Um die **gesamte Umsatzsteigerung** in den ersten <InlineMath math="6 \text{ Monaten}" /> zu berechnen, integrieren wir die Wachstumsrate:
+Ein zweites Modell beschreibt die Umsatzwachstumsrate eines Technologie-Startups durch <InlineMath math="R'(t) = 5000e^{0{,}1t}" /> Tausend Rupiah pro Monat, gemessen mit <InlineMath math="t" /> in Monaten.
 
-Schreibe die Zunahme als <InlineMath math="\Delta R=R(6)-R(0)" />. Den Anfangsumsatz brauchst du nicht, um **seine Änderung** zu berechnen.
+Schreibe die **gesamte Umsatzsteigerung** der ersten <InlineMath math="6 \text{ Monate}" /> als <InlineMath math="\Delta R = R(6) - R(0)" />. Den Anfangsumsatz brauchst du für die reine Änderung nicht:
 
 <MathContainer>
 <BlockMath math="\Delta R = \int_{0}^{6} 5000e^{0{,}1t} \, dt" />
@@ -71,28 +72,27 @@ Schreibe die Zunahme als <InlineMath math="\Delta R=R(6)-R(0)" />. Den Anfangsum
 <BlockMath math="\Delta R = 50000(e^{0{,}6} - 1)" />
 </MathContainer>
 
-Mit <InlineMath math="e^{0{,}6} \approx 1{,}822" /> beträgt die gesamte Umsatzsteigerung ungefähr <InlineMath math="50000 \times 0{,}822 = 41100" /> Tausend Rupiah, also <InlineMath math="41{,}1 \text{ Millionen}" /> Rupiah.
+Mit <InlineMath math="e^{0{,}6} \approx 1{,}822" /> beträgt die gesamte Umsatzsteigerung rund <InlineMath math="50000 \times 0{,}822 = 41100" /> Tausend Rupiah, also <InlineMath math="41{,}1 \text{ Millionen}" /> Rupiah.
 
-## Gesamtproduktionskosten
+## Variable Produktionskosten
 
-In der Wirtschaft müssen Unternehmen häufig die Produktionskosten schätzen. Angenommen, die Grenzkosten für die Herstellung eines Gutes betragen <InlineMath math="MC(x) = 0{,}3x^2 - 12x + 200" /> Tausend Rupiah pro Einheit, wobei <InlineMath math="x" /> die Anzahl der produzierten Einheiten ist.
+Unternehmen schätzen Produktionskosten häufig aus den **Grenzkosten** in Tausend Rupiah pro Einheit, wobei <InlineMath math="x" /> die produzierte Stückzahl zählt.
 
-Wenn das Unternehmen nun die **variablen Gesamtkosten** für die Produktion der ersten <InlineMath math="20 \text{ Einheiten}" /> wissen möchte, integriert es einfach die Grenzkostenfunktion:
+<BlockMath math="MC(x) = 0{,}3x^2 - 12x + 200" />
 
-<BlockMath math="VC = \int_{0}^{20} (0{,}3x^2 - 12x + 200) \, dx" />
-
-Nach der Integration und Auswertung erhalten wir:
+Für die **variablen Gesamtkosten** der ersten <InlineMath math="20 \text{ Einheiten}" /> integrierst du die Grenzkostenfunktion von <InlineMath math="0" /> bis <InlineMath math="20" />:
 
 <MathContainer>
+<BlockMath math="VC = \int_{0}^{20} (0{,}3x^2 - 12x + 200) \, dx" />
 <BlockMath math="VC = \left[0{,}1x^3 - 6x^2 + 200x\right]_{0}^{20}" />
 <BlockMath math="VC = 800 - 2400 + 4000 = 2400" />
 </MathContainer>
 
-Unter der Annahme <InlineMath math="VC(0)=0" /> betragen die variablen Gesamtkosten für <InlineMath math="20 \text{ Einheiten}" /> somit <InlineMath math="2{,}4 \text{ Millionen}" /> Rupiah. Fixkosten sind davon getrennt und in diesem Integral nicht enthalten.
+Unter der Annahme <InlineMath math="VC(0)=0" /> betragen die variablen Gesamtkosten für <InlineMath math="20 \text{ Einheiten}" /> genau <InlineMath math="2{,}4 \text{ Millionen}" /> Rupiah. Fixkosten bleiben getrennt und erscheinen nicht in diesem Integral.
 
 > In wirtschaftlichen Anwendungen wandeln Integrale Grenzgrößen oder Änderungsraten in Gesamtgrößen um. So wird aus Grenzkosten beispielsweise die Änderung der Gesamtkosten.
 
-Sieh zu, wie sich die variablen Kosten aufsummieren. <InlineMath math="VC(x) = 0{,}1x^3 - 6x^2 + 200x" /> beträgt nach <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" /> und <InlineMath math="20" /> Einheiten <InlineMath math="862{,}5" />, <InlineMath math="1500" />, <InlineMath math="1987{,}5" /> und <InlineMath math="2400" /> Tausend Rupiah. Jeder Block von <InlineMath math="5" /> Einheiten fügt weniger hinzu als der vorige, nämlich <InlineMath math="862{,}5" />, <InlineMath math="637{,}5" />, <InlineMath math="487{,}5" /> und <InlineMath math="412{,}5" />, weil die Grenzkosten bis zu ihrem Minimum bei <InlineMath math="x = 20" /> fallen.
+Das Balkendiagramm unten verfolgt das aufsummierte <InlineMath math="VC(x)" /> nach <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" /> und <InlineMath math="20" /> Einheiten mit <InlineMath math="862{,}5" />, <InlineMath math="1500" />, <InlineMath math="1987{,}5" /> und <InlineMath math="2400" /> Tausend Rupiah.
 
 <BarChart
   title={<>Variable Kosten über die ersten <InlineMath math="20" /> Einheiten</>}
@@ -102,30 +102,25 @@ Sieh zu, wie sich die variablen Kosten aufsummieren. <InlineMath math="VC(x) = 0
   chartConfig={{ value: { label: "Variable Kosten (Tausend Rupiah)", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Analyse der Konsumentenrente
+Jeder weitere Block von <InlineMath math="5" /> Einheiten fügt weniger hinzu als der vorige, von <InlineMath math="862{,}5" /> über <InlineMath math="637{,}5" /> und <InlineMath math="487{,}5" /> bis auf <InlineMath math="412{,}5" /> Tausend Rupiah, weil die Grenzkosten bis zu ihrem Minimum bei <InlineMath math="x = 20" /> sinken.
 
-Auch die Konsumentenrente lässt sich mit einem Integral bestimmen. Gegeben sind die Nachfragefunktion <InlineMath math="P = 100 - 0{,}5Q" /> und der Gleichgewichtspreis <InlineMath math="60 \text{ Rupiah pro Einheit}" />. Die zugehörige Gleichgewichtsmenge auf dieser Nachfragekurve folgt aus:
+## Konsumentenrente berechnen
+
+Auch die Konsumentenrente folgt direkt aus einem Integral. Gegeben sind die Nachfragekurve <InlineMath math="P = 100 - 0{,}5Q" /> und der Gleichgewichtspreis <InlineMath math="60 \text{ Rupiah pro Einheit}" />. Die Gleichgewichtsmenge ergibt sich aus:
 
 <BlockMath math="\begin{aligned} &amp;60=100-0{,}5Q \\ &amp;\Longrightarrow \\ &amp;Q=80 \end{aligned}" />
 
-Die Konsumentenrente summiert für die <InlineMath math="80" /> gehandelten Einheiten die Differenz zwischen der Zahlungsbereitschaft laut Nachfragekurve und dem tatsächlich gezahlten Marktpreis:
-
-<BlockMath math="\begin{aligned} CS &amp;= \int_{0}^{80} (100 - 0{,}5Q - 60) \, dQ \\ &amp;= \int_{0}^{80} (40 - 0{,}5Q) \, dQ \end{aligned}" />
-
-Nach der Auswertung:
+Die Konsumentenrente summiert über alle <InlineMath math="80" /> gehandelten Einheiten den Abstand zwischen Zahlungsbereitschaft und Marktpreis:
 
 <MathContainer>
+<BlockMath math="\begin{aligned} CS &amp;= \int_{0}^{80} (100 - 0{,}5Q - 60) \, dQ \\ &amp;= \int_{0}^{80} (40 - 0{,}5Q) \, dQ \end{aligned}" />
 <BlockMath math="CS = \left[40Q - 0{,}25Q^2\right]_{0}^{80}" />
 <BlockMath math="CS = 3200 - 1600 = 1600" />
 </MathContainer>
 
-Die Konsumentenrente von <InlineMath math="1600 \text{ Rupiah}" /> misst den gesamten monetären Vorteil der Käufer gegenüber dem Gleichgewichtspreis.
+Die Konsumentenrente von <InlineMath math="1600 \text{ Rupiah}" /> misst den gesamten monetären Vorteil der Käufer oberhalb des Gleichgewichtspreises. Da die Preisdifferenz ein **Dreieck** mit Grundseite <InlineMath math="80" /> und Höhe <InlineMath math="40" /> bildet, prüfst du das Ergebnis schnell über die Dreiecksfläche:
 
-Die Preisdifferenz bildet ein **Dreieck**: Bei <InlineMath math="Q=0" /> beträgt seine Höhe <InlineMath math="40" /> Rupiah pro Stück, bei <InlineMath math="Q=80" /> ist sie null. Prüfe das Integral mit der Dreiecksfläche:
-
-<BlockMath math="CS=\frac12(80)(100-60)=1600" />
-
-Die Konsumentenrente ist die Fläche eines Dreiecks. Käufer würden bis zur Nachfragegeraden <InlineMath math="P = 100 - 0{,}5Q" /> zahlen, aber alle zahlen den Marktpreis <InlineMath math="60" />. Die Lücke zwischen beiden über die ersten <InlineMath math="80" /> Einheiten ist ein Dreieck mit Grundseite <InlineMath math="80" /> und Höhe <InlineMath math="40" />: <InlineMath math="\tfrac12 \cdot 80 \cdot 40 = 1600" />, genau wie das Integral.
+<BlockMath math="CS = \frac{1}{2}(80)(100 - 60) = 1600" />
 
 <MathVisual
   title={<>Die Konsumentenrente als Dreieck</>}
@@ -153,55 +148,38 @@ Die Konsumentenrente ist die Fläche eines Dreiecks. Käufer würden bis zur Nac
   }}
 />
 
-## Übungen
+Das markierte Dreieck liegt genau zwischen der Nachfragegeraden und der waagerechten Preislinie bis zum Marktpunkt <InlineMath math="(80, 60)" />. Sein Flächeninhalt <InlineMath math="1600" /> macht die gesamte Ersparnis der Käufer unmittelbar sichtbar.
 
-In jeder Aufgabe ist eine Rate wie Grenzkosten oder Grenzerlös gegeben und die kumulierte Größe gesucht, deshalb **integrierst du die Rate** über das angegebene Intervall und liest das Ergebnis in den ursprünglichen Einheiten.
+## Wirtschaftsmodelle prüfen
 
-1. Ein Unternehmen hat die Absatzrate <InlineMath math="f(t) = 1000 + 500t \text{ Einheiten}" /> pro Monat. Berechne den Gesamtabsatz in den ersten <InlineMath math="6 \text{ Monaten}" />.
+Diese drei Aufgaben liefern jeweils eine wirtschaftliche Rate und fragen nach dem kumulierten Gesamtwert. Integriere jede Rate über das angegebene Intervall und lies das Ergebnis in den **ursprünglichen Einheiten** ab.
 
-2. Die Grenzkosten eines Produkts betragen <InlineMath math="MC(x) = 2x + 50" /> Tausend Rupiah pro Einheit. Bestimme die variablen Gesamtkosten für <InlineMath math="25 \text{ Einheiten}" />.
-
-3. Die Investitionswachstumsrate lautet <InlineMath math="I'(t) = 2000e^{0{,}05t}\text{ Millionen}" /> Rupiah pro Jahr. Berechne das gesamte Investitionswachstum in <InlineMath math="4 \text{ Jahren}" />.
-
-### Lösungen
-
-**Aufgabe 1**. Integriere die **Absatzrate** vom Zeitpunkt null bis zum Ende des sechsten Monats. Einheiten pro Monat mal Monate ergeben die Anzahl der verkauften Einheiten.
-
-<BlockMath math="S = \int_{0}^{6} (1000 + 500t) \, dt" />
-
-Das Ergebnis ist:
+**Aufgabe 1**. Ein Unternehmen besitzt die Absatzrate <InlineMath math="f(t) = 1000 + 500t" /> Einheiten pro Monat. Integriere von Monat <InlineMath math="0" /> bis Monat <InlineMath math="6" />, um den Gesamtabsatz der ersten <InlineMath math="6 \text{ Monate}" /> zu erhalten:
 
 <MathContainer>
+<BlockMath math="S = \int_{0}^{6} (1000 + 500t) \, dt" />
 <BlockMath math="S = \left[1000t + 250t^2\right]_{0}^{6}" />
 <BlockMath math="S = 6000 + 9000 = 15000" />
 </MathContainer>
 
-Der Gesamtabsatz in <InlineMath math="6 \text{ Monaten}" /> beträgt <InlineMath math="15{.}000 \text{ Einheiten}" />.
+Der Gesamtabsatz über die <InlineMath math="6 \text{ Monate}" /> beträgt <InlineMath math="15{.}000 \text{ Einheiten}" />.
 
-**Aufgabe 2**. Integriere die **Grenzkostenfunktion** von null bis <InlineMath math="25" /> produzierten Einheiten. Da die Grenzkosten in Tausend Rupiah pro Einheit angegeben sind, erhältst du das Integral in Tausend Rupiah.
-
-<BlockMath math="VC = \int_{0}^{25} (2x + 50) \, dx" />
-
-Nach der Auswertung:
+**Aufgabe 2**. Ein Produkt hat die Grenzkosten <InlineMath math="MC(x) = 2x + 50" /> Tausend Rupiah pro Einheit. Integriere von <InlineMath math="0" /> bis <InlineMath math="25 \text{ Einheiten}" />, um die variablen Gesamtkosten zu bestimmen:
 
 <MathContainer>
+<BlockMath math="VC = \int_{0}^{25} (2x + 50) \, dx" />
 <BlockMath math="VC = \left[x^2 + 50x\right]_{0}^{25}" />
 <BlockMath math="VC = 625 + 1250 = 1875" />
 </MathContainer>
 
-Die gesamten variablen Kosten betragen <InlineMath math="1{.}875" /> Tausend Rupiah oder <InlineMath math="1{,}875 \text{ Millionen}" /> Rupiah.
+Mit <InlineMath math="VC(0)=0" /> betragen die variablen Gesamtkosten <InlineMath math="1{.}875" /> Tausend Rupiah, also <InlineMath math="1{,}875 \text{ Millionen}" /> Rupiah. Fixkosten kommen bei Bedarf getrennt hinzu.
 
-Mit <InlineMath math="VC(0)=0" /> entspricht das Ergebnis den variablen Kosten. Eventuelle Fixkosten werden getrennt addiert.
-
-**Aufgabe 3**. Summiere die Investitionsrate über vier Jahre. Bei der Stammfunktion der Exponentialfunktion teilst du durch den Zeitkoeffizienten <InlineMath math="0{,}05" />.
-
-<BlockMath math="\Delta I = \int_{0}^{4} 2000e^{0{,}05t} \, dt" />
-
-Das Ergebnis ist:
+**Aufgabe 3**. Eine Investitionswachstumsrate folgt <InlineMath math="I'(t) = 2000e^{0{,}05t}" /> Millionen Rupiah pro Jahr. Summiere diese Rate über <InlineMath math="4 \text{ Jahre}" /> und teile die Stammfunktion der Exponentialfunktion durch den Koeffizienten <InlineMath math="0{,}05" />:
 
 <MathContainer>
+<BlockMath math="\Delta I = \int_{0}^{4} 2000e^{0{,}05t} \, dt" />
 <BlockMath math="\Delta I = 2000 \left[\frac{e^{0{,}05t}}{0{,}05}\right]_{0}^{4}" />
 <BlockMath math="\begin{aligned} \Delta I &amp;= 40000(e^{0{,}2} - 1) \\ &amp;\approx 40000(0{,}2214) \\ &amp;\approx 8856 \end{aligned}" />
 </MathContainer>
 
-Das gesamte **Investitionswachstum** in <InlineMath math="4 \text{ Jahren}" /> beträgt ungefähr <InlineMath math="8{,}86 \text{ Milliarden Rupiah}" />.
+Das gesamte **Investitionswachstum** über <InlineMath math="4 \text{ Jahre}" /> liegt bei ungefähr <InlineMath math="8{,}86 \text{ Milliarden Rupiah}" />.

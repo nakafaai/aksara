@@ -1,12 +1,22 @@
-You're looking for the order of the three activities that leaves the battery as high as possible at 16.30. The plan: first see **when using the phone costs the least and when charging is fastest**, work out the best order, then compare it with every other order.
+# Given
 
-# Why the order matters
+At 13.00 Nara's phone battery is **<InlineMath math="22\%" />**. Until 16.30 she will game for <InlineMath math="1" /> hour (full drain <InlineMath math="30\%" /> per hour), read for <InlineMath math="1" /> hour (full drain <InlineMath math="10\%" /> per hour), and charge for <InlineMath math="1.5" /> hours unused (standby <InlineMath math="4\%" /> per hour, charger <InlineMath math="40\%" /> per hour below <InlineMath math="80\%" />). **Power saving mode halves gaming and reading drain** at <InlineMath math="20\%" /> or less.
+
+# Asked
+
+What is the highest battery percentage Nara can have at 16.30 by choosing the order of those three activity blocks?
+
+# Solution
+
+> Put the draining activities before charging so gaming and reading spend the maximum time in power saving mode below <InlineMath math="20\%" />, as long as the phone never hits zero.
+
+## How activity order changes battery drain
 
 Two rules make the order matter. First, **power saving mode halves the drain of gaming and reading**, but only while the battery is at <InlineMath math="20\%" /> or less. So gaming and reading are cheaper when the battery is already low. Second, the charger adds <InlineMath math="40\%" /> per hour only while the battery is below <InlineMath math="80\%" />, so charging is fastest when the battery is low.
 
 Both rules point the same way: **drain the battery first and charge last**. You still have to check that the phone doesn't die along the way.
 
-# Gaming and reading first
+## Gaming and reading first
 
 Start with gaming. The battery falls from <InlineMath math="22\%" /> to <InlineMath math="20\%" /> at the full rate of <InlineMath math="30\%" /> per hour. Once it hits <InlineMath math="20\%" />, **power saving mode turns on and gaming drains only <InlineMath math="15\%" /> per hour**. Let <InlineMath math="t" /> be the time until the battery reaches <InlineMath math="20\%" />.
 
@@ -17,7 +27,7 @@ t &= \frac{22-20}{30}\text{ h}=\frac{1}{15}\text{ h}=4\text{ min} \\
 
 Reading then happens entirely in power saving mode at <InlineMath math="5\%" /> per hour, so the battery drops from <InlineMath math="6\%" /> to <InlineMath math="1\%" />. The phone doesn't die. If you read before gaming, you still end at <InlineMath math="1\%" />: reading takes the battery to <InlineMath math="16\%" />, then gaming at the saving rate of <InlineMath math="15\%" /> per hour takes it to <InlineMath math="1\%" />.
 
-# Charging last
+## Charging last
 
 While it charges without being used, the phone is on standby. So **the battery gains <InlineMath math="40\%-4\%=36\%" /> per hour**. Power saving mode doesn't change the standby rate.
 
@@ -25,7 +35,7 @@ While it charges without being used, the phone is on standby. So **the battery g
 
 The battery stays below <InlineMath math="80\%" /> the whole time, so the <InlineMath math="40\%" /> per hour rate holds for all <InlineMath math="1.5" /> hours.
 
-# Comparing every order
+## Comparing every order
 
 Charging for <InlineMath math="1.5" /> hours always adds <InlineMath math="54\%" />, because in no order does the battery reach <InlineMath math="80\%" /> while charging. **The only difference is how much of the gaming and reading happens in power saving mode**.
 
@@ -50,11 +60,15 @@ The chart below sums up that table. **The two tallest bars both put charging las
   valueLabel="Battery (%)"
 />
 
-# The wrong options
+Across all five bars, the gap between charging last (<InlineMath math="55\%" />) and charging first (<InlineMath math="36\%" />) is a full <InlineMath math="19\%" />, earned entirely from running both activities under the <InlineMath math="20\%" /> saving threshold.
+
+## The wrong options
 
 - <InlineMath math="36\%" /> comes from **charging first**. You also get it if you ignore power saving mode: gaming and reading at full rate use <InlineMath math="40\%" />, more than <InlineMath math="22\%" />, so the best order seems to kill the phone.
 - <InlineMath math="40\%" /> is the result of reading, charging, then gaming.
 - <InlineMath math="50\%" /> is the result of gaming, charging, then reading.
 - <InlineMath math="61\%" /> comes from forgetting that the phone still uses <InlineMath math="4\%" /> per hour on standby while it charges, so the gain is counted as <InlineMath math="40\%\cdot1.5=60\%" />.
 
-So the highest possible battery at 16.30 is <InlineMath math="55\%" />, reached by gaming and reading first and charging last.
+# Answer
+
+Nara's highest possible battery at 16.30 is **<InlineMath math="55\%" />**, reached by gaming and reading first and charging last.

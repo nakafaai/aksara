@@ -1,10 +1,20 @@
-This problem has two stages. First you find the smallest weight of dark beans for <InlineMath math="108" /> bags, then you count the light bags from the beans that are left. The slippery part is the first stage: **the number of batches rises as the bean weight rises**, and every batch takes taste-test coffee.
+# Given
 
-# A first estimate without the taste test
+The shop has <InlineMath math="50\text{ kg}" /> of green beans roasted in whole kilograms (at most <InlineMath math="12\text{ kg}" /> and <InlineMath math="200\text{ g}" /> taste test per batch). **Beans are used first to fill an order of <InlineMath math="108" /> dark bags** (<InlineMath math="25\%" /> loss) with as few green beans as possible, and all leftover beans become light roast (<InlineMath math="16\%" /> loss) in full <InlineMath math="250\text{ g}" /> bags.
+
+# Asked
+
+How many bags of light coffee can be sold from the leftover green beans?
+
+# Solution
+
+> Find the smallest whole-kilogram weight for the dark order while updating the batch count and taste-test deduction at each step, then pack all remaining green beans into full light bags.
+
+## A first estimate without the taste test
 
 The order needs <InlineMath math="108\times250=27{,}000\text{ g}" /> of dark coffee. One kilogram of dark beans becomes <InlineMath math="75\%\times1{,}000=750\text{ g}" />, so without the taste test you'd need <InlineMath math="27{,}000\div750=36\text{ kg}" />. That number is **only a lower bound**, because the taste test hasn't been taken out yet.
 
-# The smallest weight of dark beans
+## The smallest weight of dark beans
 
 Now check the weights around that bound, using the right number of batches. Remember, one batch holds at most <InlineMath math="12\text{ kg}" />.
 
@@ -33,7 +43,9 @@ The chart below counts the dark bags for several green weights. **The <InlineMat
   valueLabel="Bags"
 />
 
-# Light bags from the leftover beans
+The jump from <InlineMath math="107" /> to <InlineMath math="110" /> bags between <InlineMath math="37\text{ kg}" /> and <InlineMath math="38\text{ kg}" /> confirms that at least <InlineMath math="38\text{ kg}" /> of green beans must go to the dark order.
+
+## Light bags from the leftover beans
 
 The green beans left are <InlineMath math="50-38=12\text{ kg}" />. **That fits in exactly one batch**, so the taste test takes only <InlineMath math="200\text{ g}" />.
 
@@ -41,11 +53,13 @@ The green beans left are <InlineMath math="50-38=12\text{ kg}" />. **That fits i
 
 The light coffee fills <InlineMath math="39" /> full bags, and the remaining <InlineMath math="130\text{ g}" /> isn't sold. Double-check the first stage: <InlineMath math="110\ge108" />, so the dark order is met, while <InlineMath math="37\text{ kg}" /> really fails because <InlineMath math="107<108" />.
 
-# Traps to avoid
+## Traps to avoid
 
 Other answers show up when **the batch count isn't recalculated**.
 
 - Forgetting the taste test makes <InlineMath math="36\text{ kg}" /> of dark look enough. The leftover <InlineMath math="14\text{ kg}" /> then takes <InlineMath math="2" /> light batches and gives <InlineMath math="11{,}760-400=11{,}360" /> grams, which is <InlineMath math="45" /> bags.
 - Using <InlineMath math="3" /> batches for <InlineMath math="37\text{ kg}" /> makes the dark order look covered. The leftover <InlineMath math="13\text{ kg}" /> then takes <InlineMath math="2" /> light batches and gives <InlineMath math="10{,}920-400=10{,}520" /> grams, which is <InlineMath math="42" /> bags.
 
-So the shop can sell <InlineMath math="39" /> bags of light coffee.
+# Answer
+
+**The shop can sell <InlineMath math="39" /> bags of light coffee**.

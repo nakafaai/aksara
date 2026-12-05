@@ -90,3 +90,9 @@ export const chemistryBookXII = {
   citation: "Kimia untuk SMA/MA Kelas XII",
   url: `${bookHost}/Kimia_BS_KLS_XII.pdf`,
 };
+
+/** Biologi untuk SMA/MA Kelas XII, Edisi Revisi. */
+export const biologyBookXII = {
+  citation: "Biologi untuk SMA/MA Kelas XII (Edisi Revisi)",
+  url: `${bookHost}/Biologi_BS_KLS_XII_Rev.pdf`,
+};

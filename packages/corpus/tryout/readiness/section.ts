@@ -11,7 +11,7 @@ import { AidsSchema } from "#corpus/tryout/schema";
  * number, text, or expression is a short answer, and a written answer that a
  * rubric scores is an extended response.
  */
-export const ResponseFormatSchema = Schema.Literals([
+const ResponseFormatSchema = Schema.Literals([
   "category",
   "extended-response",
   "multiple-choice",

@@ -7,11 +7,13 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Bahagian-bahagian Nombor Kompleks
+## Bahagian Nombor Kompleks
 
-Unit khayalan <InlineMath math="i" /> memenuhi <InlineMath math="i^2=-1" />. Nombor kompleks menggabungkan satu koordinat nyata dan satu koordinat khayalan, jadi satu skalar sahaja boleh mewakili penskalaan dan putaran sekali gus.
+Unit khayalan <InlineMath math="i" /> memenuhi <InlineMath math="i^2=-1" />. Nombor kompleks menggabungkan satu koordinat nyata dan satu koordinat khayalan, jadi satu skalar sahaja mewakili penskalaan dan putaran sekali gus:
 
-Set nombor kompleks ditakrifkan sebagai <InlineMath math="\mathbb{C} := \{z = x + iy : x, y \in \mathbb{R}\}" />. Dalam setiap nombor kompleks <InlineMath math="z = x + iy" />, bahagian <InlineMath math="x = \text{Re}(z)" /> dipanggil **bahagian nyata** dan bahagian <InlineMath math="y = \text{Im}(z)" /> dipanggil **bahagian khayalan**.
+<BlockMath math="\mathbb{C} := \{z = x + iy : x, y \in \mathbb{R}\}" />
+
+Dalam setiap nombor kompleks <InlineMath math="z = x + iy" />, bahagian <InlineMath math="x = \text{Re}(z)" /> dipanggil **bahagian nyata** dan bahagian <InlineMath math="y = \text{Im}(z)" /> dipanggil **bahagian khayalan**.
 
 Penambahan, penolakan, pendaraban dan pembahagian dengan nombor bukan sifar semuanya kekal di dalam <InlineMath math="\mathbb C" />. Dengan operasi ini, <InlineMath math="(\mathbb{C}, +, \cdot)" /> ialah sebuah **medan**, jadi unsurnya boleh bertindak sebagai skalar bagi ruang vektor.
 
@@ -65,6 +67,8 @@ Untuk <InlineMath math="z=3+4i" />, pengkonjugatan menukar tanda koordinat khaya
   }}
 />
 
+Gerakkan <InlineMath math="a" /> dan <InlineMath math="b" /> untuk melihat <InlineMath math="z" /> dan <InlineMath math="\bar z" /> kekal simetri merentasi paksi nyata mendatar sambil berada pada bulatan kelabu yang sama. Menukar tanda bahagian khayalan hanya menterbalikkan kedudukan atas dan bawah tanpa mengubah bacaan modulus.
+
 ## Teorem Asas Algebra
 
 Teorem asas algebra menyatakan bahawa setiap polinomial bukan pemalar dengan pekali kompleks mempunyai punca kompleks.
@@ -110,51 +114,53 @@ Polinomial <InlineMath math="p(z)=z^3-1" /> hanya menyilang paksi nyata pada <In
   }}
 />
 
-## Definisi dan Aksiom Ruang Vektor Kompleks
+Ketiga-tiga punca magenta membahagikan bulatan unit kepada tiga lengkok sama besar <InlineMath math="120^\circ" /> yang membentuk segi tiga ungu sama sisi. Hanya <InlineMath math="1" /> berada pada garis nyata, manakala perluasan ke <InlineMath math="\mathbb C" /> mendedahkan pasangan konjugat yang melengkapkan ketiga-tiga punca berdarjah tiga.
 
-Ruang vektor kompleks menggunakan nombor daripada <InlineMath math="\mathbb C" /> sebagai skalar. Operasinya mesti tertutup dalam set yang dinyatakan dan mematuhi peraturan keserasian algebra yang sama seperti ruang vektor nyata.
+## Definisi dan Aksiom
 
-Penambahan pada set <InlineMath math="V" /> ditakrifkan oleh
+Ruang vektor kompleks menggunakan nombor daripada <InlineMath math="\mathbb C" /> sebagai skalar. Kedua-dua **penambahan vektor** dan **pendaraban skalar kompleks** mesti tertutup dalam <InlineMath math="V" /> serta mematuhi peraturan keserasian algebra yang sama seperti ruang vektor nyata:
 
+<MathContainer>
 <BlockMath math="+ : V \times V \to V : (x, y) \mapsto x + y" />
-
-Pendaraban skalar pada <InlineMath math="V" /> ditakrifkan oleh
-
 <BlockMath math="\cdot : \mathbb{C} \times V \to V : (\lambda, x) \mapsto \lambda \cdot x" />
+</MathContainer>
 
-Set <InlineMath math="V" /> bersama dua operasi ini ialah **ruang vektor kompleks** jika ia memenuhi aksiom berikut:
+> Setiap teorem yang dibuktikan semata-mata daripada lapan aksiom ini berpindah terus daripada ruang vektor nyata kepada ruang vektor kompleks tanpa mengubah satu langkah algebra pun.
 
-### Aksiom Penambahan Vektor
+Set <InlineMath math="V" /> bersama dua operasi ini ialah **ruang vektor kompleks** jika memenuhi ketiga-tiga kumpulan aksiom berikut.
 
-Empat aksiom ini menguji operasi penambahan secara tersendiri, jadi setiap satu menamakan sifat yang mesti dimiliki oleh penambahan bagi setiap pilihan vektor dalam <InlineMath math="V" />.
+### Aksiom Penambahan
 
-1. **Kalis sekutuan**: <InlineMath math="(x + y) + z = x + (y + z)" /> untuk semua <InlineMath math="x, y, z \in V" />
+Keempat-empat aksiom ini mengawal **penambahan vektor** sahaja untuk semua <InlineMath math="x, y, z \in V" />:
 
-2. **Kalis tukar tertib**: <InlineMath math="x + y = y + x" /> untuk semua <InlineMath math="x, y \in V" />
+| Aksiom | Identiti | Syarat |
+| --- | --- | --- |
+| Kalis sekutuan | <InlineMath math="(x + y) + z = x + (y + z)" /> | Cara mengumpul hasil tambah tidak mengubah nilainya. |
+| Kalis tukar tertib | <InlineMath math="x + y = y + x" /> | Susunan penambahan tidak mengubah keputusan. |
+| Unsur identiti | <InlineMath math="x + 0 = x = 0 + x" /> | Vektor sifar <InlineMath math="0 \in V" /> mengekalkan setiap vektor. |
+| Unsur songsang | <InlineMath math="x + (-x) = 0 = (-x) + x" /> | Setiap <InlineMath math="x \in V" /> mempunyai songsangan tambah <InlineMath math="-x \in V" />. |
 
-3. **Unsur identiti**: Wujud unsur <InlineMath math="0 \in V" /> sedemikian hingga <InlineMath math="x + 0 = x = 0 + x" /> untuk semua <InlineMath math="x \in V" />
+### Aksiom Penskalaan
 
-4. **Unsur songsang**: Untuk setiap <InlineMath math="x \in V" />, wujud unsur <InlineMath math="-x \in V" /> sedemikian hingga <InlineMath math="x + (-x) = 0 = (-x) + x" />
+Kedua-dua aksiom ini mengekalkan **pendaraban skalar kompleks** yang konsisten untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}" /> dan <InlineMath math="x \in V" />:
 
-### Aksiom Pendaraban Skalar
-
-Dua aksiom di sini berkaitan dengan pendaraban oleh skalar kompleks, jadi setiap satu mengekalkan skalar dan vektor dalam peranan masing-masing.
-
-5. **Pendaraban kalis sekutuan**: <InlineMath math="(\lambda \mu) \cdot x = \lambda \cdot (\mu \cdot x)" /> untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}, x \in V" />
-
-6. **Unsur unit**: <InlineMath math="1 \cdot x = x" /> untuk semua <InlineMath math="x \in V" />
+| Aksiom | Identiti | Syarat |
+| --- | --- | --- |
+| Pendaraban kalis sekutuan | <InlineMath math="(\lambda \mu) \cdot x = \lambda \cdot (\mu \cdot x)" /> | Mendarab skalar dahulu menyamai penskalaan dua langkah. |
+| Unsur unit | <InlineMath math="1 \cdot x = x" /> | Skalar <InlineMath math="1" /> mengekalkan setiap vektor. |
 
 ### Aksiom Kalis Agihan
 
-Dua hukum kalis agihan menghubungkan pendaraban skalar dengan penambahan vektor dan penambahan skalar. Hukum ini membolehkan sesuatu hasil tambah dipecahkan sebelum atau selepas penskalaan.
+Kedua-dua **hukum kalis agihan** ini menghubungkan pendaraban skalar kompleks dengan penambahan vektor dan penambahan skalar untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}" /> dan <InlineMath math="x, y \in V" />:
 
-7. **Kalis agihan terhadap penambahan vektor**: <InlineMath math="\lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y" /> untuk semua <InlineMath math="\lambda \in \mathbb{C}, x, y \in V" />
-
-8. **Kalis agihan terhadap penambahan skalar**: <InlineMath math="(\lambda + \mu) \cdot x = \lambda \cdot x + \mu \cdot x" /> untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}, x \in V" />
+| Aksiom | Identiti | Syarat |
+| --- | --- | --- |
+| Terhadap penambahan vektor | <InlineMath math="\lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y" /> | Hasil tambah vektor boleh dipecah sebelum atau selepas penskalaan. |
+| Terhadap penambahan skalar | <InlineMath math="(\lambda + \mu) \cdot x = \lambda \cdot x + \mu \cdot x" /> | Hasil tambah skalar diagihkan pada satu vektor yang sama. |
 
 Unsur <InlineMath math="x \in V" /> dipanggil **vektor**, dan unsur <InlineMath math="\lambda \in \mathbb{C}" /> dipanggil **skalar**.
 
-## Pendaraban Skalar Kompleks dalam Dua Dimensi
+## Penskalaan Vektor Kompleks
 
 Set <InlineMath math="V=\mathbb C^2" /> ialah ruang vektor kompleks dengan operasi mengikut komponen. Sebagai contoh,
 
@@ -203,7 +209,9 @@ Mendarab dengan skalar kompleks <InlineMath math="c=\sqrt2\,e^{i\theta}" /> memu
   }}
 />
 
-## Perbezaan daripada Ruang Vektor Nyata
+Apabila kamu menggerakkan <InlineMath math="\arg c" />, segmen hijau kebiruan dan segmen jingga kekal bersudut tegak dengan panjang <InlineMath math="\sqrt2" /> sambil berputar bersama mengelilingi asalan. Pada <InlineMath math="\theta=\tfrac\pi4" />, kedua-dua bacaan menunjukkan <InlineMath math="1" />, mengesahkan <InlineMath math="c=1+i" /> dan menghasilkan <InlineMath math="(1+i,\,1-i)" />.
+
+## Beza dengan Ruang Nyata
 
 Keputusan yang bersifat algebra semata-mata dan diterbitkan daripada aksiom ruang vektor berlaku atas <InlineMath math="\mathbb R" /> dan juga <InlineMath math="\mathbb C" />. Keputusan yang menggunakan tertib, atau hasil darab dalam yang khusus untuk nombor nyata, perlu dilaraskan andaiannya. Contohnya, hasil darab dalam kompleks menggunakan pengkonjugatan, dan nombor kompleks tidak mempunyai tertib medan yang serasi dengan aritmetiknya.
 

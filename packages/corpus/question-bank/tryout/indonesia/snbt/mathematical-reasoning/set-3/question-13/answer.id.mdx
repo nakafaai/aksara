@@ -1,18 +1,35 @@
+# Diketahui
+
+- Rumah tiga lantai memiliki jarak tegak **lantai dasar ke lantai tengah sebesar <InlineMath math="288\text{ cm}" />** dan **lantai tengah ke lantai atas sebesar <InlineMath math="272\text{ cm}" />**.
+- Kedua tangga lurus memakai **ukuran anak tangga yang persis sama** (<InlineMath math="R" /> sama dan <InlineMath math="T" /> sama), dengan anak tangga teratas berakhir di lantai tanpa pijakan.
+- Kedua tangga wajib memenuhi **aturan tanjakan <InlineMath math="15\text{ cm}\le R\le18\text{ cm}" />** dan **aturan langkah <InlineMath math="62\text{ cm}\le 2R+T\le66\text{ cm}" />**.
+
+# Ditanyakan
+
+Berapa total panjang horizontal paling pendek dari kedua tangga itu?
+
+# Penyelesaian
+
+> Tinggi anak tangga yang sama memaksa perbandingan banyak anak tangga mengikuti perbandingan jarak tegak kedua lantai, sehingga tinggi anak tangga langsung terkunci pada satu nilai.
+
 Kedua tangga harus memakai anak tangga yang persis sama. Jadi rencananya, **cari dulu tinggi <InlineMath math="R" /> yang cocok untuk kedua jarak sekaligus**, lalu pilih pijakan tersempit yang masih diizinkan, dan terakhir hitung banyak pijakan.
 
-# Tinggi anak tangga yang sama
+## Tinggi anak tangga yang sama
 
-Tangga bawah punya <InlineMath math="n_1" /> anak tangga dan tangga atas <InlineMath math="n_2" />. Karena tingginya sama, <InlineMath math="R=\tfrac{288}{n_1}=\tfrac{272}{n_2}" />.
+Tangga bawah punya <InlineMath math="n_1" /> anak tangga dan tangga atas <InlineMath math="n_2" />. Karena tingginya sama, rasio banyak anak tangga mengikuti rasio kedua jarak tegak.
 
 <BlockMath math="\begin{aligned}
+R &= \frac{288}{n_1} = \frac{272}{n_2} \\
 \frac{n_2}{n_1} &= \frac{272}{288} = \frac{17}{18} \\
 n_1 = 18k,\ n_2 &= 17k \\
 R &= \frac{288}{18k} = \frac{16}{k}
 \end{aligned}" />
 
-Baris kedua berlaku karena <InlineMath math="17" /> dan <InlineMath math="18" /> tidak punya faktor persekutuan selain <InlineMath math="1" />, jadi <InlineMath math="n_1" /> harus kelipatan <InlineMath math="18" />. Di sini <InlineMath math="k" /> bilangan bulat positif. Aturan tanjakan meminta <InlineMath math="15\le R\le18" />. Untuk <InlineMath math="k=1" />, <InlineMath math="R=16" /> memenuhi, sedangkan <InlineMath math="k=2" /> sudah memberi <InlineMath math="R=8" />, terlalu pendek. Jadi **satu-satunya tinggi yang cocok untuk kedua tangga adalah <InlineMath math="16\text{ cm}" />**, dengan <InlineMath math="n_1=18" /> dan <InlineMath math="n_2=17" />.
+Hubungan <InlineMath math="n_1=18k" /> dan <InlineMath math="n_2=17k" /> berlaku karena <InlineMath math="17" /> dan <InlineMath math="18" /> tidak punya faktor persekutuan selain <InlineMath math="1" />, jadi <InlineMath math="n_1" /> harus kelipatan <InlineMath math="18" /> dengan <InlineMath math="k" /> bilangan bulat positif.
 
-# Lebar pijakan tersempit
+Aturan tanjakan meminta <InlineMath math="15\le R\le18" />. Untuk <InlineMath math="k=1" />, <InlineMath math="R=16" /> memenuhi, sedangkan <InlineMath math="k=2" /> sudah memberi <InlineMath math="R=8" />, terlalu pendek. Jadi **satu-satunya tinggi yang cocok untuk kedua tangga adalah <InlineMath math="16\text{ cm}" />**, dengan <InlineMath math="n_1=18" /> dan <InlineMath math="n_2=17" />.
+
+## Lebar pijakan tersempit
 
 Tangga paling pendek memakai pijakan paling sempit. Aturan langkah dengan <InlineMath math="R=16" /> memberi batas bawah <InlineMath math="T" />.
 
@@ -53,7 +70,9 @@ Gambar berikut menyambung kedua tangga dengan <InlineMath math="R=16" /> dan <In
   }}
 />
 
-# Banyak pijakan dan panjang total
+Dari gambar tampak tangga bawah menyumbang <InlineMath math="510\text{ cm}" /> dan tangga atas menyumbang <InlineMath math="480\text{ cm}" />, sehingga panjang gabungan keduanya tepat <InlineMath math="990\text{ cm}" />.
+
+## Banyak pijakan dan panjang total
 
 Anak tangga teratas setiap tangga tidak punya pijakan, karena **lantai atasnya tidak dihitung sebagai pijakan**. Jadi tiap tangga punya pijakan satu lebih sedikit daripada anak tangganya.
 
@@ -64,7 +83,7 @@ Anak tangga teratas setiap tangga tidak punya pijakan, karena **lantai atasnya t
 
 Coba cek ukurannya. Tinggi <InlineMath math="18\cdot16=288" /> dan <InlineMath math="17\cdot16=272" /> pas dengan kedua jarak, dan <InlineMath math="2\cdot16+30=62" /> tepat di batas bawah aturan langkah.
 
-# Mengapa pilihan lain keliru
+## Mengapa pilihan lain keliru
 
 Setiap pilihan lain **melupakan syarat ukuran yang sama atau salah menghitung pijakan**.
 
@@ -73,4 +92,6 @@ Setiap pilihan lain **melupakan syarat ukuran yang sama atau salah menghitung pi
 - <InlineMath math="1{.}020\text{ cm}" /> muncul kalau lantai atas salah satu tangga ikut dihitung sebagai pijakan, sehingga ada <InlineMath math="34" /> pijakan.
 - <InlineMath math="1{.}050\text{ cm}" /> muncul kalau banyak pijakan disamakan dengan banyak anak tangga, yaitu <InlineMath math="35" />.
 
-Jadi, total panjang horizontal kedua tangga paling pendek adalah <InlineMath math="990\text{ cm}" />.
+# Jawaban
+
+**Total panjang horizontal kedua tangga paling pendek adalah <InlineMath math="990\text{ cm}" />**.

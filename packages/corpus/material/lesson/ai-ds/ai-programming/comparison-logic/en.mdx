@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Comparison and Logic",
-    description: "Python comparison and boolean operators, precedence, falsy/truthy values, and safe float comparisons.",
+    description: "Python comparison and boolean operators, precedence, falsy and truthy values, and safe float comparisons.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2025-09-16",
     dateModified: "2026-09-19",
@@ -83,6 +83,8 @@ Boolean operators combine multiple conditions or modify boolean values. Python p
   `}
 />
 
+The flow above summarizes the return rule for each of Python's logical operators:
+
 1. **Operator `and`** returns the first value if it's false, or the second value if the first value is true.
 
 2. **Operator `or`** returns the first value if it's true, or the second value if the first value is false.
@@ -139,17 +141,21 @@ Each comparison is `True` on one region of the number line. In this picture, the
     ],
   }}
   labels={{
-    "above": "x > 2",
-    "below": "x < 5",
-    "both": "x > 2 and x < 5",
+    above: <InlineMath math="x > 2" />,
+    below: <InlineMath math="x < 5" />,
+    both: <><InlineMath math="x > 2" /> and <InlineMath math="x < 5" /></>,
   }}
 />
+
+Joining two inequalities with `and` trims the solution set down to the open interval where both constraints hold simultaneously.
 
 ## Values in Boolean Context
 
 Any Python object can undergo **truth testing**, including objects that are not the values `True` and `False`. Python then decides for itself which values count as false. Under that rule an empty list, the number zero, and the empty string all behave like `False` inside an `if`, while a non-empty container behaves like `True`.
 
 ### Falsy and Truthy Values
+
+The chart below separates the built-in Python values that evaluate as **falsy** from those that evaluate as **truthy** inside a condition.
 
 <Mermaid
   title={<>Values Python Treats as Condition Results</>}
@@ -223,6 +229,8 @@ Inside an `if`, Python calls `bool()` on any value. Zero and empty containers be
   chartConfig={{ value: { label: "Boolean value", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+The contrast between `[]` and `[0]` captures Python's core rule: a container's truthiness depends on its length, not on the value stored inside it.
+
 ## Combining Operators
 
 You can combine comparison operators with boolean operators to create **combined conditions**. Python also allows more natural comparison chaining like `1 < 2 < 3`.
@@ -272,6 +280,8 @@ Combine two comparisons on points <InlineMath math="(x,y)" /> with <InlineMath m
   }}
 />
 
+Switching from `and` to `or` expands the accepted points from one tight rectangle to the union of every region satisfying either condition.
+
 ## Floating Point Number Comparison
 
 Many decimal fractions have no exact finite binary floating-point representation. Arithmetic rounds intermediate results, so two mathematically equivalent calculations can produce **nearby but unequal floats**.
@@ -299,6 +309,8 @@ A decimal fraction may require **rounding in binary**. The diagram distinguishes
         K --> L
   `}
 />
+
+When binary rounding leaves a tiny discrepancy behind, direct `==` comparison fails as shown below:
 
 <CodeBlock
   data={[

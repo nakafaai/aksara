@@ -1,16 +1,28 @@
-You're looking for the moment Raka's total lesson time first reaches <InlineMath math="22" /> hours. The plan: turn the target into minutes, add up the lesson time day by day with each day's own period length, then find the exact minute on the last day, **taking the break into account**.
+# Given
 
-# Lesson time each day
+Raka attends every lesson period starting Monday period <InlineMath math="1" /> and **counts only lesson time** (excluding openings and breaks). Monday has <InlineMath math="9" /> periods of <InlineMath math="40" /> minutes, while Tuesday through Thursday each have <InlineMath math="9" /> periods of <InlineMath math="45" /> minutes after <InlineMath math="15" />-minute literacy, with a <InlineMath math="15" />-minute first break after period <InlineMath math="3" />. The target is **<InlineMath math="22" /> hours**.
 
-The target of <InlineMath math="22" /> hours is <InlineMath math="22\cdot60=1{,}320" /> minutes. **The period length depends on the day**, so work out each day with its own row.
+# Asked
+
+On what day and at what time does Raka's cumulative lesson time first reach <InlineMath math="22" /> hours?
+
+# Solution
+
+> Convert the <InlineMath math="22" />-hour target to minutes, sum the complete lesson minutes from Monday through Wednesday, and then step through Thursday's morning periods while skipping the first break.
+
+## Lesson time each day
+
+The target of <InlineMath math="22" /> hours is <InlineMath math="22\cdot60=1{,}320" /> minutes. **The period length depends on the day**, so work out each day and sum through Wednesday.
 
 <BlockMath math="\begin{aligned}
 \text{Monday} &= 9\cdot40=360\text{ min} \\
 \text{Tuesday} &= 9\cdot45=405\text{ min} \\
-\text{Wednesday} &= 9\cdot45=405\text{ min}
+\text{Wednesday} &= 9\cdot45=405\text{ min} \\
+\text{Monday through Wednesday} &= 360+405+405=1{,}170\text{ min} \\
+\text{remaining needed} &= 1{,}320-1{,}170=150\text{ min}
 \end{aligned}" />
 
-By the end of Wednesday the total is <InlineMath math="360+405+405=1{,}170" /> minutes. That's still <InlineMath math="1{,}320-1{,}170=150" /> minutes short, so the target is reached on Thursday.
+Since <InlineMath math="150" /> minutes are still needed, the target is reached on Thursday.
 
 The chart below adds up Raka's lesson time by the end of each day. **The <InlineMath math="22" />-hour line sits between the Wednesday and Thursday bars**, so the target is reached partway through Thursday.
 
@@ -26,17 +38,23 @@ The chart below adds up Raka's lesson time by the end of each day. **The <Inline
   valueLabel="Lesson time (minutes)"
 />
 
-# The exact minute on Thursday
+Wednesday's cumulative bar stops at <InlineMath math="1{,}170" /> minutes while Thursday clears the <InlineMath math="1{,}320" />-minute line, narrowing the search to the first <InlineMath math="150" /> lesson minutes on Thursday.
+
+## The exact minute on Thursday
 
 On Thursday, period <InlineMath math="1" /> starts at 07.15. Periods <InlineMath math="1" /> to <InlineMath math="3" /> give <InlineMath math="3\cdot45=135" /> minutes and end at 09.30. **The break from 09.30 to 09.45 adds no lesson time**, so the remaining <InlineMath math="150-135=15" /> minutes come from period <InlineMath math="4" />, which starts at 09.45.
 
-The target is reached <InlineMath math="15" /> minutes after 09.45, which is 10.00. As a check, <InlineMath math="1{,}170+135+15=1{,}320" /> minutes, exactly <InlineMath math="22" /> hours.
+The target is reached <InlineMath math="15" /> minutes after 09.45, which is 10.00. Confirm the total minutes directly.
 
-# The wrong options
+<BlockMath math="1{,}170+135+15=1{,}320\text{ min}=22\text{ h}" />
+
+## The wrong options
 
 - Thursday 09.00 comes from **treating every period as <InlineMath math="45" /> minutes**, Monday included. The total by Wednesday becomes <InlineMath math="1{,}215" /> minutes, leaving <InlineMath math="105" /> minutes.
 - Thursday 09.45 comes from forgetting to skip the first break, so the <InlineMath math="150" /> minutes are added straight to 07.15.
 - Thursday 10.15 comes from taking the first break as <InlineMath math="30" /> minutes, when <InlineMath math="30" /> minutes is the length of the second break.
 - Thursday 10.30 is the end of period <InlineMath math="4" />, but the target is already reached in the middle of that period.
 
-So Raka's total lesson time first reaches <InlineMath math="22" /> hours on Thursday at 10.00.
+# Answer
+
+Raka's cumulative lesson time first reaches <InlineMath math="22" /> hours on **Thursday at 10.00**.

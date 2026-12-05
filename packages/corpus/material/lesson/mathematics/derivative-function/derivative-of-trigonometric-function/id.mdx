@@ -7,17 +7,17 @@ export const metadata = {
     subject: "Turunan Fungsi",
 };
 
-## Menggunakan Radian dalam Rumus Turunan
+## Alasan Memakai Radian
 
 Fungsi trigonometri menggunakan [aturan jumlah, hasil kali, hasil bagi, dan rantai](/id/materi/matematika/turunan-fungsi/sifat-turunan-fungsi) yang sama seperti fungsi aljabar. Perbedaannya terletak pada turunan dasar yang kita gunakan sebagai titik awal.
 
-Semua rumus berikut menganggap sudut diukur dalam **radian**. Jika sudut diukur dalam derajat, aturan rantai menghasilkan faktor tambahan <InlineMath math="\pi/180" />.
+Semua rumus berikut menganggap sudut diukur dalam **radian**. Dalam satuan radian, besar sudut sama persis dengan panjang busur pada lingkaran satuan, sehingga sudut yang sangat kecil hampir sama dengan nilai sinusnya dan membuat turunan sinus tetap bersih menjadi <InlineMath math="\cos x" />. Jika sudut diukur dalam derajat, aturan rantai selalu memunculkan faktor pengali tambahan <InlineMath math="\pi/180" /> setiap kali kamu menurunkan fungsi trigonometri.
 
-## Turunan Dasar Trigonometri
+## Enam Rumus Dasar Trigonometri
 
 Rumus turunan sinus dan kosinus dapat <Highlight>dibuktikan langsung dari [definisi limit turunan](/id/materi/matematika/turunan-fungsi/konsep-turunan-fungsi)</Highlight>. Empat rumus lainnya kemudian dapat diturunkan dari identitas trigonometri bersama aturan hasil kali atau hasil bagi.
 
-Tabel memasangkan setiap fungsi dengan turunannya dan syarat agar fungsi tersebut terdefinisi. Semua sudut memakai **radian**. Syarat pada penyebut juga tetap berlaku setelah fungsi diturunkan.
+Tabel memasangkan setiap fungsi dengan turunannya dan syarat agar fungsi itu terdefinisi. Semua sudut memakai **radian**. Syarat pada penyebut juga tetap berlaku setelah fungsi diturunkan.
 
 | Fungsi | Turunan | Syarat |
 | --- | --- | --- |
@@ -28,7 +28,11 @@ Tabel memasangkan setiap fungsi dengan turunannya dan syarat agar fungsi tersebu
 | <InlineMath math="\sec x" /> | <InlineMath math="\sec x\tan x" /> | <InlineMath math="\cos x\ne0" /> |
 | <InlineMath math="\csc x" /> | <InlineMath math="-\csc x\cot x" /> | <InlineMath math="\sin x\ne0" /> |
 
-## Menghubungkan Sinus dengan Kemiringannya
+Perhatikan bahwa tangen dan sekan berbagi syarat penyebut <InlineMath math="\cos x \ne 0" />, sedangkan kotangen dan kosekan tidak terdefinisi saat <InlineMath math="\sin x = 0" />. Memeriksa letak asimtot tegak itu sebelum menurunkan mencegah kamu memasukkan sudut terlarang ke dalam rumus turunan yang sudah disederhanakan.
+
+> Setiap fungsi ko- dalam tabel ini membawa tanda negatif pada turunannya. Kosinus, kotangen, dan kosekan semuanya memiliki tanda minus di depan, sedangkan sinus, tangen, dan sekan tetap positif.
+
+## Sinus dan Kemiringannya
 
 Untuk <InlineMath math="f(x)=\sin x" />, turunan <InlineMath math="f'(x)=\cos x" /> menentukan **kemiringan kurva sinus**. Pada <InlineMath math="x=0" />, gradien sinus adalah <InlineMath math="1" />. Pada puncak sinus di <InlineMath math="x=\pi/2" />, gradiennya menjadi <InlineMath math="0" />.
 
@@ -40,9 +44,9 @@ Untuk <InlineMath math="f(x)=\sin x" />, turunan <InlineMath math="f'(x)=\cos x"
   chartConfig={{ value: { label: "Kemiringan sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Pada <InlineMath math="-\pi/2<x<\pi/2" />, kosinus positif sehingga sinus naik. Pada <InlineMath math="\pi/2<x<\pi" />, kosinus negatif sehingga sinus turun. **Turunan nol** pada puncak berarti garis singgung mendatar.
+Di antara <InlineMath math="-\pi/2" /> dan <InlineMath math="\pi/2" />, kosinus positif sehingga sinus terus naik. Di antara <InlineMath math="\pi/2" /> dan <InlineMath math="\pi" />, kosinus berbalik negatif sehingga sinus turun. **Turunan nol** pada puncak menandakan garis singgung yang mendatar.
 
-Sekarang tinggi <InlineMath math="\sin x" /> pada sudut yang sama: <InlineMath math="0" />, <InlineMath math="\tfrac12" />, sekitar <InlineMath math="0{,}866" />, <InlineMath math="1" />, lalu turun lagi. Batangnya naik tepat ketika batang kosinus positif dan turun ketika batang kosinus negatif.
+Sekarang amati tinggi <InlineMath math="\sin x" /> pada sudut yang sama: <InlineMath math="0" />, <InlineMath math="\tfrac12" />, sekitar <InlineMath math="0{,}866" />, <InlineMath math="1" />, lalu turun kembali. Batangnya naik tepat saat batang kosinus positif dan turun ketika batang kosinus negatif.
 
 <BarChart
   title={<>Tinggi <InlineMath math="\sin x" /> dari <InlineMath math="0" /> sampai <InlineMath math="\pi" /></>}
@@ -52,128 +56,46 @@ Sekarang tinggi <InlineMath math="\sin x" /> pada sudut yang sama: <InlineMath m
   chartConfig={{ value: { label: "sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Menerapkan Aturan pada Fungsi Trigonometri
+Kedua diagram bergerak selaras di sepanjang selang. Pada <InlineMath math="x = \pi/2" />, batang sinus mencapai puncak <InlineMath math="1" /> tepat saat batang kosinus menyentuh nol.
 
-Contoh berikut menggabungkan rumus dasar tersebut dengan aturan turunan yang sudah dikenal. Tentukan aturan luarnya lebih dulu, lalu **turunkan sudutnya** dan kalikan, karena turunan <InlineMath math="\sin u" /> sama dengan <InlineMath math="\cos u" /> dikalikan turunan <InlineMath math="u" />.
+## Aturan pada Trigonometri
 
-### Kombinasi Aljabar dan Trigonometri
+Contoh berikut menggabungkan rumus dasar ini dengan aturan turunan yang sudah dikenal. Tentukan aturan luarnya lebih dulu, lalu **turunkan sudutnya** dan kalikan, karena turunan <InlineMath math="\sin u" /> sama dengan <InlineMath math="\cos u" /> dikalikan turunan <InlineMath math="u" />.
 
-Tentukan turunan dari <InlineMath math="y = 2 \sin x + 5x" />.
+### Jumlah dengan Aljabar
 
-**Penyelesaian**:
-
-Kita bisa menurunkan fungsi ini suku per suku menggunakan aturan penjumlahan.
+Mulailah dari <InlineMath math="y = 2 \sin x + 5x" />. Turunkan setiap sukunya secara terpisah dengan **aturan penjumlahan**.
 
 <MathContainer>
-    <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
-    <BlockMath math="y' = 2(\cos x) + 5(1)" />
-    <BlockMath math="y' = 2 \cos x + 5" />
+  <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
+  <BlockMath math="y' = 2(\cos x) + 5(1)" />
+  <BlockMath math="y' = 2 \cos x + 5" />
 </MathContainer>
 
-### Menggunakan Aturan Hasil Kali
-
-Tentukan turunan dari <InlineMath math="y = 2 \sin x \tan x" />.
-
-**Penyelesaian**:
-
-Gunakan aturan hasil kali <InlineMath math="y' = u'v + uv'" />.
-
-Misalkan <InlineMath math="u = 2 \sin x" /> dan <InlineMath math="v = \tan x" />.
-
-Maka <InlineMath math="u' = 2 \cos x" /> dan <InlineMath math="v' = \sec^2 x" />.
+Cara yang sama berlaku pada pengurangan, misalnya <InlineMath math="f(x) = 4x^3 - 5 \cos x" />. Perhatikan tanda negatif ganda saat menurunkan <InlineMath math="-5 \cos x" />.
 
 <MathContainer>
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
+  <BlockMath math="f'(x) = \frac{d}{dx}(4x^3) - 5\frac{d}{dx}(\cos x)" />
+  <BlockMath math="f'(x) = 12x^2 - 5(-\sin x) = 12x^2 + 5 \sin x" />
 </MathContainer>
 
-### Menggunakan Aturan Hasil Bagi
+### Hasil Kali Trigonometri
 
-Pada domain <InlineMath math="\sin x \ne 0" />, tentukan turunan dari <InlineMath math="y = \frac{1 + \cos x}{\sin x}" />.
-
-**Penyelesaian**:
-
-Gunakan aturan hasil bagi <InlineMath math="y' = \frac{u'v - uv'}{v^2}" />.
-
-Misalkan <InlineMath math="u = 1 + \cos x" /> dan <InlineMath math="v = \sin x" />.
-
-Maka <InlineMath math="u' = -\sin x" /> dan <InlineMath math="v' = \cos x" />.
-
-Hitung pembilangnya terlebih dahulu:
+Berikutnya, turunkan <InlineMath math="y = 2 \sin x \tan x" /> dengan **aturan hasil kali** <InlineMath math="y' = u'v + uv'" />. Pilih <InlineMath math="u = 2 \sin x" /> dan <InlineMath math="v = \tan x" />, sehingga <InlineMath math="u' = 2 \cos x" /> dan <InlineMath math="v' = \sec^2 x" />.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
-
-  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
-  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
-  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
 </MathContainer>
-    Gunakan identitas Pythagoras:
 
-<BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
-    Faktorkan bentuk tersebut:
+Terapkan aturan hasil kali yang sama pada <InlineMath math="f(x) = \sin x \cos x" /> dengan <InlineMath math="u = \sin x" /> dan <InlineMath math="v = \cos x" />, yang memberi <InlineMath math="u' = \cos x" /> dan <InlineMath math="v' = -\sin x" />.
 
 <MathContainer>
-  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
-  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+  <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) + (\sin x)(-\sin x) \\ &amp;= \cos^2 x - \sin^2 x \\ &amp;= \cos(2x) \end{aligned}" />
 </MathContainer>
 
-Rumus yang telah disederhanakan tetap mengikuti domain fungsi semula. Jadi, nilai dengan <InlineMath math="\sin x=0" /> tetap tidak termasuk meskipun ekspresi akhir tampak terdefinisi di sana.
-
-## Latihan
-
-Setiap soal meminta turunan pertama suatu bentuk trigonometri, dan soal kedua berbentuk **hasil kali**. Pilih aturan yang sesuai dengan bentuknya.
-
-1. Tentukan turunan pertama dari <InlineMath math="f(x) = 4x^3 - 5 \cos x" />.
-2. Tentukan turunan pertama dari <InlineMath math="f(x) = \sin x \cos x" />.
-
-### Kunci Jawaban
-
-1.  **Penyelesaian**:
-
-    Gunakan aturan pengurangan untuk menurunkan setiap suku secara terpisah.
-
-    **Langkah 1**: Turunkan suku pertama
-
-    Turunan dari <InlineMath math="4x^3" /> menggunakan aturan pangkat adalah <InlineMath math="3 \cdot 4x^{3-1} = 12x^2" />.
-
-    **Langkah 2**: Turunkan suku kedua
-
-    Turunan dari <InlineMath math="-5 \cos x" /> adalah <InlineMath math="-5(-\sin x) = 5 \sin x" />.
-
-    **Langkah 3**: Gabungkan hasilnya
-
-    <BlockMath math="f'(x) = 12x^2 + 5 \sin x" />
-
-    Jadi, turunan dari fungsi tersebut adalah <InlineMath math="12x^2 + 5 \sin x" />.
-
-2.  **Penyelesaian**:
-
-    Gunakan aturan hasil kali, <InlineMath math="f'(x) = u'v + uv'" />.
-
-    **Langkah 1**: Tentukan <InlineMath math="u" />, <InlineMath math="v" />, <InlineMath math="u'" />, dan <InlineMath math="v'" />
-
-    Misalkan <InlineMath math="u = \sin x" /> dan <InlineMath math="v = \cos x" />.
-
-    Maka, <InlineMath math="u' = \cos x" /> dan <InlineMath math="v' = -\sin x" />.
-
-    **Langkah 2**: Terapkan Aturan Hasil Kali
-
-    <MathContainer>
-        <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) \\ &amp;\quad{}+ (\sin x)(-\sin x) \end{aligned}" />
-        <BlockMath math="f'(x) = \cos^2 x - \sin^2 x" />
-    </MathContainer>
-
-    **Langkah 3**: Gunakan Identitas Trigonometri (Opsional)
-
-    Hasilnya bisa juga disederhanakan menggunakan identitas sudut ganda, <InlineMath math="\cos(2x) = \cos^2 x - \sin^2 x" />.
-
-    <BlockMath math="f'(x) = \cos(2x)" />
-
-    Jadi, turunan dari fungsi tersebut adalah <InlineMath math="\cos(2x)" />.
-
-Latihan 2 dalam bentuk diagram: turunan <InlineMath math="\cos 2x" /> dari <InlineMath math="\sin x \cos x = \tfrac12 \sin 2x" /> positif sampai <InlineMath math="x = \tfrac{\pi}{4}" /> dan negatif setelahnya, jadi <InlineMath math="\sin x \cos x" /> mencapai nilai terbesarnya <InlineMath math="\tfrac12" /> di <InlineMath math="\tfrac{\pi}{4}" />.
+Identitas sudut ganda menyederhanakan hasilnya menjadi <InlineMath math="\cos(2x)" />. Melihat diagram batangnya dari <InlineMath math="0" /> hingga <InlineMath math="\pi/2" /> menunjukkan bagian mana <InlineMath math="\sin x \cos x" /> naik dan turun.
 
 <BarChart
   title={<>Nilai <InlineMath math="\cos 2x" /></>}
@@ -182,3 +104,30 @@ Latihan 2 dalam bentuk diagram: turunan <InlineMath math="\cos 2x" /> dari <Inli
   data={[["0", 0], ["π/8", 1 / 8], ["π/4", 1 / 4], ["3π/8", 3 / 8], ["π/2", 1 / 2]].map(([name, k]) => ({ name, value: Math.round(1000 * Math.cos(2 * k * Math.PI)) / 1000 }))}
   chartConfig={{ value: { label: "cos 2x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Batang turunan tetap positif hingga <InlineMath math="x = \pi/4" /> lalu berbalik negatif tepat sesudahnya, yang memastikan <InlineMath math="\sin x \cos x" /> mencapai nilai maksimumnya sebesar <InlineMath math="\tfrac12" /> pada <InlineMath math="x = \pi/4" />.
+
+### Hasil Bagi Trigonometri
+
+Pada domain <InlineMath math="\sin x \ne 0" />, turunkan bentuk **pecahan trigonometri** berikut.
+
+<BlockMath math="y = \frac{1 + \cos x}{\sin x}" />
+
+Gunakan aturan hasil bagi dengan <InlineMath math="u = 1 + \cos x" /> dan <InlineMath math="v = \sin x" />, sehingga <InlineMath math="u' = -\sin x" /> dan <InlineMath math="v' = \cos x" />.
+
+<MathContainer>
+  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
+  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
+  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
+  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+</MathContainer>
+
+Ganti <InlineMath math="\sin^2 x + \cos^2 x" /> dengan <InlineMath math="1" /> dan ubah penyebutnya memakai identitas Pythagoras, lalu faktorkan dan sederhanakan <InlineMath math="1 + \cos x" />.
+
+<MathContainer>
+  <BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
+  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
+  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+</MathContainer>
+
+Rumus yang sudah disederhanakan tetap mengikuti domain fungsi semula. Nilai dengan <InlineMath math="\sin x = 0" /> tetap dikecualikan meskipun bentuk akhir tampak terdefinisi di sana.

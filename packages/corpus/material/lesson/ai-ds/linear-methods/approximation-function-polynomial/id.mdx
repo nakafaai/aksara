@@ -7,30 +7,24 @@ export const metadata = {
     subject: "Metode Linear AI",
 };
 
-## Ketika Fungsi Sederhana Sudah Cukup
+## Mengukur Galat Fungsi
 
-Sebuah fungsi dapat terlalu rumit atau <Highlight>terlalu lama untuk dihitung</Highlight> berulang kali. Kita dapat mencari fungsi yang lebih sederhana dan tetap dekat dengan fungsi awal.
+Sebuah fungsi bisa terasa terlalu rumit atau <Highlight>terlalu lama untuk dihitung</Highlight> berulang kali. Kamu dapat memilih kelas fungsi yang lebih sederhana lalu mencari anggota yang paling dekat dengan fungsi awal di seluruh interval.
 
-Misalkan <InlineMath math="C([a,b])" /> menyatakan ruang vektor real yang terdiri atas fungsi kontinu pada <InlineMath math="[a,b]" />. Galat akan diukur pada seluruh interval, sehingga setiap titik ikut diperhitungkan.
-
-Asumsikan <InlineMath math="a&lt;b" /> agar panjang interval positif.
-
-## Produk Skalar dan Galat pada Seluruh Interval
-
-Untuk <InlineMath math="f,g\in C([a,b])" />, definisikan
+Misalkan <InlineMath math="C([a,b])" /> menyatakan ruang vektor real berisi semua fungsi kontinu pada <InlineMath math="[a,b]" /> dengan <InlineMath math="a&lt;b" />. Untuk mengukur galat total di sepanjang interval, definisikan produk skalar dan norma bagi <InlineMath math="f,g\in C([a,b])" />:
 
 <MathContainer>
 <BlockMath math="\langle f,g\rangle=\int_a^b f(x)g(x)\,dx" />
 <BlockMath math="\begin{aligned} \|f\|_2 &amp;=\sqrt{\langle f,f\rangle} \\ &amp;=\left(\int_a^b|f(x)|^2\,dx\right)^{1/2} \end{aligned}" />
 </MathContainer>
 
-Produk skalar ini menjadikan <InlineMath math="C([a,b])" /> sebuah ruang berproduk skalar. Norma yang ditampilkan adalah norma <InlineMath math="L^2" />. Untuk mendapatkan **akar rata-rata kuadrat**, bagi nilai tersebut dengan akar panjang interval:
+Produk skalar ini menjadikan <InlineMath math="C([a,b])" /> ruang berproduk skalar, dengan norma yang ditampilkan adalah norma <InlineMath math="L^2" />. Untuk mendapatkan **akar rata-rata kuadrat**, bagi norma itu dengan akar panjang interval:
 
 <BlockMath math="\operatorname{RMS}(f)=\frac{1}{\sqrt{b-a}}\|f\|_2" />
 
-Besaran <InlineMath math="\|f-g\|_2" /> menggabungkan galat di seluruh interval. Galat positif dan negatif tidak dapat saling meniadakan karena selisihnya dikuadratkan di dalam integral.
+Besaran <InlineMath math="\|f-g\|_2" /> menggabungkan galat di seluruh interval. Galat positif dan negatif tidak saling meniadakan karena selisihnya dikuadratkan di dalam integral.
 
-## Aproksimasi Terbaik sebagai Proyeksi Ortogonal
+## Proyeksi di Ruang Fungsi
 
 Misalkan <InlineMath math="S\subset C([a,b])" /> adalah subruang berdimensi hingga. Aproksimasi terbaik terhadap <InlineMath math="f" /> di dalam <InlineMath math="S" /> adalah fungsi tunggal <InlineMath math="g\in S" /> yang memenuhi
 
@@ -40,20 +34,23 @@ Secara geometris, <InlineMath math="g" /> adalah **proyeksi ortogonal** <InlineM
 
 <BlockMath math="\begin{aligned} &amp;\langle f-g,s\rangle=0 \\ &amp;\text{untuk setiap }s\in S \end{aligned}" />
 
-Jika <InlineMath math="\{\phi_0,\ldots,\phi_n\}" /> adalah basis <InlineMath math="S" /> dan <InlineMath math="g=\sum_{j=0}^n c_j\phi_j" />, syarat ortogonalitas tersebut menjadi persamaan normal
+Jika <InlineMath math="\{\phi_0,\ldots,\phi_n\}" /> adalah basis <InlineMath math="S" />, tuliskan <InlineMath math="g" /> sebagai kombinasi linear dari fungsi-fungsi basisnya:
+
+<BlockMath math="g=\sum_{j=0}^n c_j\phi_j" />
+
+Saat ekspansi ini dimasukkan ke syarat ortogonalitas, kamu langsung memperoleh persamaan normal untuk koefisiennya:
 
 <BlockMath math="\begin{aligned} &amp;\sum_{j=0}^n\langle\phi_j,\phi_i\rangle c_j=\langle f,\phi_i\rangle, \\ &amp;i=0,\ldots,n \end{aligned}" />
 
-## Mengaproksimasi Fungsi Kuadrat dengan Garis
+## Garis Terbaik untuk Parabola
 
-Aproksimasikan <InlineMath math="f(x)=x^2" /> pada <InlineMath math="[-1,1]" /> dengan fungsi di dalam <InlineMath math="S=\operatorname{span}\{1,x\}" />. Tulis <InlineMath math="g(x)=c_0+c_1x" />. Ortogonalitas terhadap kedua fungsi basis menghasilkan
+Aproksimasikan <InlineMath math="f(x)=x^2" /> pada <InlineMath math="[-1,1]" /> dengan fungsi di dalam <InlineMath math="S=\operatorname{span}\{1,x\}" /> berbentuk <InlineMath math="g(x)=c_0+c_1x" />. Ortogonalitas terhadap kedua fungsi basis menghasilkan
 
 <MathContainer>
 <BlockMath math="\int_{-1}^{1}\left(x^2-c_0-c_1x\right)\,dx=0" />
 <BlockMath math="\int_{-1}^{1}x\left(x^2-c_0-c_1x\right)\,dx=0" />
-</MathContainer>
-
 <BlockMath math="\frac23-2c_0=0,\qquad -\frac23c_1=0\quad\Longrightarrow\quad c_0=\frac13,\ c_1=0" />
+</MathContainer>
 
 **Suku ganjil** berintegral nol pada interval simetris. Persamaan kedua menghasilkan <InlineMath math="c_1=0" />, sedangkan persamaan pertama menghasilkan <InlineMath math="c_0=1/3" />. Jadi,
 
@@ -94,7 +91,13 @@ Garis terbaiknya mendatar. Kesimpulan ini bukan tebakan: kesimetrian <InlineMath
   }}
 />
 
-## Ruang Aproksimasi Polinom
+Saat kamu menggeser <InlineMath math="m" /> menjauh dari <InlineMath math="0" />, angka galat langsung naik lewat suku <InlineMath math="\frac23m^2" /> karena memiringkan garis hanya mengecilkan celah di satu ujung sambil melebarkan ujung lawannya. Menyetel <InlineMath math="c\approx 0{,}33" /> dan <InlineMath math="m=0" /> menurunkan galat ke titik terendahnya di <InlineMath math="8/45" /> (sekitar <InlineMath math="0{,}178" />).
+
+## Ruang Basis Aproksimasi
+
+Bergantung pada sifat fungsi sasaranmu, apakah mulus pada interval terbatas atau berulang secara periodik, kamu memilih **ruang basis berdimensi hingga** yang paling sesuai. Dua keluarga utama menangani sebagian besar kasus: polinom aljabar dan jumlah trigonometri.
+
+### Ruang Polinom
 
 Untuk polinom aljabar berderajat paling tinggi <InlineMath math="n" />, gunakan
 
@@ -102,7 +105,11 @@ Untuk polinom aljabar berderajat paling tinggi <InlineMath math="n" />, gunakan
 
 Peningkatan <InlineMath math="n" /> memperbesar ruang aproksimasi, sehingga galat <InlineMath math="L^2" /> terkecil **tidak mungkin bertambah**. Dalam komputasi, basis polinom ortogonal sering lebih baik daripada pangkat biasa karena menghasilkan sistem dengan kondisi numerik yang lebih baik.
 
-Ambil <InlineMath math="f(x)=e^x" /> pada <InlineMath math="[-1,1]" />. Dengan basis ortogonal <InlineMath math="1" />, <InlineMath math="x" />, <InlineMath math="\tfrac12(3x^2-1)" />, proyeksi ke <InlineMath math="P_0" />, <InlineMath math="P_1" />, dan <InlineMath math="P_2" /> adalah <InlineMath math="\sinh 1" />, <InlineMath math="\sinh 1+\tfrac3ex" />, dan garis itu ditambah <InlineMath math="\tfrac52\bigl(e-\tfrac7e\bigr)\cdot\tfrac12(3x^2-1)" />. Setiap ruang yang lebih besar memuat ruang yang lebih kecil, jadi galatnya hanya bisa mengecil.
+Ambil <InlineMath math="f(x)=e^x" /> pada <InlineMath math="[-1,1]" /> dengan basis ortogonal <InlineMath math="1" />, <InlineMath math="x" />, dan <InlineMath math="\tfrac12(3x^2-1)" />. Proyeksinya ke <InlineMath math="P_0" />, <InlineMath math="P_1" />, dan <InlineMath math="P_2" /> tersusun suku demi suku:
+
+<BlockMath math="\begin{aligned} g_0(x) &amp;= \sinh 1 \\ g_1(x) &amp;= \sinh 1 + \frac{3}{e}x \\ g_2(x) &amp;= g_1(x) + \frac{5}{2}\left(e-\frac{7}{e}\right)\frac{3x^2-1}{2} \end{aligned}" />
+
+Karena setiap ruang yang lebih besar memuat ruang sebelumnya, menaikkan derajat hanya bisa mengecilkan galat total.
 
 <MathVisual
   title={<>Aproksimasi terbaik <InlineMath math="e^x" /> di <InlineMath math="P_0" />, <InlineMath math="P_1" />, dan <InlineMath math="P_2" /></>}
@@ -120,7 +127,9 @@ Ambil <InlineMath math="f(x)=e^x" /> pada <InlineMath math="[-1,1]" />. Dengan b
   }}
 />
 
-## Ruang Aproksimasi Trigonometri
+Garis kuning mendatar di <InlineMath math="P_0" /> meleset jauh di kedua ujung <InlineMath math="e^x" />, garis ungu di <InlineMath math="P_1" /> menangkap kemiringan naiknya, dan parabola magenta di <InlineMath math="P_2" /> menempel hampir sempurna pada kurva abu-abu sepanjang <InlineMath math="[-1,1]" />. Karena basisnya ortogonal, menaikkan derajat cukup menambahkan satu suku baru tanpa menghitung ulang koefisien lama.
+
+### Ruang Trigonometri
 
 Untuk periode <InlineMath math="\omega>0" />, ruang <InlineMath math="T_n(\omega)" /> memuat semua fungsi berbentuk berikut, dengan koefisien real <InlineMath math="a_i,b_i" />:
 
@@ -130,7 +139,7 @@ Untuk periode <InlineMath math="\omega>0" />, ruang <InlineMath math="T_n(\omega
   <BlockMath math="\begin{aligned} q_i(x) &amp;=a_i\cos\left(\frac{2\pi ix}{\omega}\right) \\ &amp;\quad{}+b_i\sin\left(\frac{2\pi ix}{\omega}\right) \end{aligned}" />
 </MathContainer>
 
-Pada satu periode penuh, fungsi basis sinus dan kosinus tersebut **saling ortogonal**. Koefisiennya dapat dihitung dengan memproyeksikan fungsi sasaran pada setiap fungsi basis. Inilah gagasan berdimensi hingga yang mendasari aproksimasi Fourier.
+Pada satu periode penuh, fungsi basis sinus dan kosinus ini **saling ortogonal**. Koefisiennya dapat dihitung dengan memproyeksikan fungsi sasaran pada setiap fungsi basis. Inilah gagasan berdimensi hingga yang mendasari aproksimasi Fourier.
 
 | Pilihan <InlineMath math="S" /> | Cocok untuk | Penentu koefisien |
 |---|---|---|
@@ -139,7 +148,11 @@ Pada satu periode penuh, fungsi basis sinus dan kosinus tersebut **saling ortogo
 
 > <Highlight>Aproksimasi terbaik adalah proyeksi ortogonal</Highlight> yang ditentukan oleh ruang fungsi, interval, dan norma yang dipilih. Kemiripan bentuk kurva saja belum cukup.
 
-Dengan periode <InlineMath math="\omega=2\pi" />, fungsi basisnya adalah <InlineMath math="\cos(ix)" /> dan <InlineMath math="\sin(ix)" />. Untuk <InlineMath math="f(x)=x" /> pada <InlineMath math="[-\pi,\pi]" />, setiap <InlineMath math="a_i" /> bernilai <InlineMath math="0" /> karena <InlineMath math="f" /> ganjil, dan <InlineMath math="b_i=\tfrac1\pi\int_{-\pi}^{\pi}x\sin(ix)\,dx=\tfrac{2(-1)^{i+1}}i" />. Menambah suku membawa jumlahnya makin dekat ke garis, kecuali di dekat lompatan di <InlineMath math="\pm\pi" />.
+Dengan periode <InlineMath math="\omega=2\pi" />, fungsi basisnya adalah <InlineMath math="\cos(ix)" /> dan <InlineMath math="\sin(ix)" />. Untuk fungsi ganjil <InlineMath math="f(x)=x" /> pada <InlineMath math="[-\pi,\pi]" />, setiap <InlineMath math="a_i=0" />, sedangkan koefisien sinusnya mengikuti
+
+<BlockMath math="b_i=\frac{1}{\pi}\int_{-\pi}^{\pi}x\sin(ix)\,dx=\frac{2(-1)^{i+1}}{i}" />
+
+Menambah suku membawa jumlah trigonometri makin rapat ke garis lurusnya, kecuali di sekitar lompatan pada <InlineMath math="\pm\pi" />.
 
 <MathVisual
   title={<>Proyeksi <InlineMath math="x" /> ke <InlineMath math="T_1(2\pi)" /> dan <InlineMath math="T_3(2\pi)" /></>}
@@ -155,3 +168,5 @@ Dengan periode <InlineMath math="\omega=2\pi" />, fungsi basisnya adalah <Inline
     ],
   }}
 />
+
+Di bagian tengah <InlineMath math="[-\pi,\pi]" />, kurva ungu tiga suku mengikuti garis abu-abu <InlineMath math="f(x)=x" /> jauh lebih rapat daripada gelombang sinus tunggal <InlineMath math="2\sin x" />. Mendekati <InlineMath math="\pm\pi" />, kedua kurva tertarik kembali ke nol karena setiap fungsi basis sinus bernilai nol tepat di batas lompatan periodiknya.

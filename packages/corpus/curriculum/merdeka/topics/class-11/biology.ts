@@ -2,6 +2,15 @@ import {
   biologyBookXI,
   merdekaLearningOutcomes,
 } from "#corpus/curriculum/merdeka/documents";
+import {
+  merdekaClass11BodyDefenceUnit,
+  merdekaClass11HumanMovementUnit,
+  merdekaClass11ReproductiveHormonesUnit,
+} from "#corpus/curriculum/merdeka/topics/class-11/human";
+import {
+  merdekaClass11GrowthDevelopmentUnit,
+  merdekaClass11PlantRegulationUnit,
+} from "#corpus/curriculum/merdeka/topics/class-11/plants";
 import { materialNode, unitNode } from "#corpus/curriculum/schema";
 
 /** The Kurikulum Merdeka Kelas 11 Biologi units, in the chapter order of the Kemendikbudristek Buku Siswa Biologi SMA/MA Kelas XI (2022). */
@@ -19,6 +28,19 @@ export const merdekaClass11BiologyTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           { code: "Bab 1 Menjelajah Sel, A dan B", ...biologyBookXI },
+        ],
+      }),
+      materialNode({
+        key: "class-11-biology-cell-chemistry",
+        level: "lesson",
+        materialKeys: ["lesson.biology.cell-chemistry"],
+        order: 20,
+        outcomes: [
+          {
+            code: "Biologi, Fase F, elemen Pemahaman Biologi",
+            ...merdekaLearningOutcomes,
+          },
+          { code: "Bab 1 Menjelajah Sel, C", ...biologyBookXI },
         ],
       }),
     ],
@@ -107,6 +129,7 @@ export const merdekaClass11BiologyTopicNodes = [
       },
     },
   }),
+  merdekaClass11PlantRegulationUnit,
   unitNode({
     children: [
       materialNode({
@@ -197,62 +220,8 @@ export const merdekaClass11BiologyTopicNodes = [
       },
     },
   }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-biology-body-defence-material",
-        level: "lesson",
-        materialKeys: ["lesson.biology.immunity"],
-        order: 10,
-        outcomes: [
-          {
-            code: "Biologi, Fase F, elemen Pemahaman Biologi",
-            ...merdekaLearningOutcomes,
-          },
-          {
-            code: "Bab 5 Sistem Pertahanan Tubuh terhadap Penyakit",
-            ...biologyBookXI,
-          },
-        ],
-      }),
-    ],
-    key: "class-11-biology-body-defence",
-    materialCard: {
-      de: {
-        description: "Sieh, wie der Körper Erreger erkennt und abwehrt.",
-        title: "Abwehrsystem des Körpers",
-      },
-      en: {
-        description: "See how the body recognises and fights pathogens.",
-        title: "Body Defence against Disease",
-      },
-      id: {
-        description: "Lihat cara tubuh mengenali dan melawan patogen.",
-        title: "Sistem Pertahanan Tubuh terhadap Penyakit",
-      },
-      ms: {
-        description: "Lihat cara badan mengecam dan melawan patogen.",
-        title: "Sistem Pertahanan Badan terhadap Penyakit",
-      },
-    },
-    order: 50,
-    translations: {
-      de: {
-        routeSlug: "abwehrsystem-des-koerpers",
-        title: "Abwehrsystem des Körpers",
-      },
-      en: {
-        routeSlug: "body-defence-against-disease",
-        title: "Body Defence against Disease",
-      },
-      id: {
-        routeSlug: "sistem-pertahanan-tubuh-terhadap-penyakit",
-        title: "Sistem Pertahanan Tubuh terhadap Penyakit",
-      },
-      ms: {
-        routeSlug: "sistem-pertahanan-badan-terhadap-penyakit",
-        title: "Sistem Pertahanan Badan terhadap Penyakit",
-      },
-    },
-  }),
+  merdekaClass11BodyDefenceUnit,
+  merdekaClass11HumanMovementUnit,
+  merdekaClass11ReproductiveHormonesUnit,
+  merdekaClass11GrowthDevelopmentUnit,
 ];

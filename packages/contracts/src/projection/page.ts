@@ -1,4 +1,4 @@
-import { Schema } from "effect";
+import { Array as Arr, Schema } from "effect";
 import { withPublicationDates } from "#contracts/date";
 import {
   ContentKeySchema,
@@ -16,11 +16,66 @@ export const PageKeySchema = Schema.String.pipe(
 );
 export type PageKey = typeof PageKeySchema.Type;
 
+/** Minimum number of specific FAQs required on every marketing page. */
+export const MIN_MARKETING_FAQS = 5;
+
+/** Audience funnel served by a marketing page's closing CTA and navigation context. */
+export const PageAudienceSchema = Schema.Literals(["consumer", "school"]);
+export type PageAudience = typeof PageAudienceSchema.Type;
+
+/** Rendering surface of one reviewed site page: calm legal monospace or marketing editorial. */
+export const PagePresentationSchema = Schema.Literals(["legal", "marketing"]);
+export type PagePresentation = typeof PagePresentationSchema.Type;
+
+/** One question and answer pair rendered on a marketing page and emitted as FAQPage JSON-LD. */
+export const PageFaqSchema = Schema.Struct({
+  answer: Schema.Trimmed.check(Schema.isNonEmpty()),
+  question: Schema.Trimmed.check(Schema.isNonEmpty()),
+});
+export type PageFaq = typeof PageFaqSchema.Type;
+
+/** Checks that marketing pages supply audience, FAQ heading, and >= 5 FAQs while legal pages supply none. */
+function hasCoherentPagePresentation(input: {
+  readonly audience?: PageAudience | undefined;
+  readonly faqs?: readonly PageFaq[] | undefined;
+  readonly faqTitle?: string | undefined;
+  readonly presentation?: PagePresentation | undefined;
+}) {
+  if (input.presentation === "marketing") {
+    return (
+      input.audience !== undefined &&
+      input.faqTitle !== undefined &&
+      input.faqs !== undefined &&
+      input.faqs.length >= MIN_MARKETING_FAQS
+    );
+  }
+  return (
+    input.audience === undefined &&
+    input.faqTitle === undefined &&
+    input.faqs === undefined
+  );
+}
+
+const PageFaqsSchema = Schema.Array(PageFaqSchema).pipe(
+  Schema.check(Schema.isMinLength(MIN_MARKETING_FAQS))
+);
+
 /** Exact metadata consumed by human, agent, and sitemap page surfaces. */
 export const PageMetadataSchema = withPublicationDates({
+  audience: Schema.optionalKey(PageAudienceSchema),
   description: Schema.Trimmed.check(Schema.isNonEmpty()),
+  faqs: Schema.optionalKey(PageFaqsSchema),
+  faqTitle: Schema.optionalKey(Schema.Trimmed.check(Schema.isNonEmpty())),
+  presentation: Schema.optionalKey(PagePresentationSchema),
   title: Schema.Trimmed.check(Schema.isNonEmpty()),
-});
+}).pipe(
+  Schema.check(
+    Schema.makeFilter(hasCoherentPagePresentation, {
+      message:
+        "Expected marketing pages to declare audience, faqTitle, and at least 5 FAQs, and legal pages to omit them.",
+    })
+  )
+);
 export type PageMetadata = typeof PageMetadataSchema.Type;
 
 const PublicPageRouteFields = {
@@ -103,11 +158,28 @@ export function canonicalizePublicPageProjection(
   projection: PublicPageProjection
 ) {
   const metadata = {
+    ...(projection.metadata.audience === undefined
+      ? {}
+      : { audience: projection.metadata.audience }),
     ...(projection.metadata.dateModified === undefined
       ? {}
       : { dateModified: projection.metadata.dateModified }),
     datePublished: projection.metadata.datePublished,
     description: projection.metadata.description,
+    ...(projection.metadata.faqTitle === undefined
+      ? {}
+      : { faqTitle: projection.metadata.faqTitle }),
+    ...(projection.metadata.faqs === undefined
+      ? {}
+      : {
+          faqs: Arr.map(projection.metadata.faqs, ({ answer, question }) => ({
+            answer,
+            question,
+          })),
+        }),
+    ...(projection.metadata.presentation === undefined
+      ? {}
+      : { presentation: projection.metadata.presentation }),
     title: projection.metadata.title,
   };
   return encodeJsonText({

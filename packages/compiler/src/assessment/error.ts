@@ -12,10 +12,11 @@ import { Schema } from "effect";
  * absolute HTTPS address, `math` an empty formula, `props` the props of a
  * figure that its catalog schema refuses, `answer` a figure that shows answer
  * state where a learner reads before answering, `placement` a block where only
- * text may sit or text where only blocks may sit, and `document` a document
- * that its contract refuses as a whole.
+ * text may sit or text where only blocks may sit, `stack` a bare formula
+ * directly after another instead of both inside one MathContainer, and
+ * `document` a document that its contract refuses as a whole.
  */
-export const AssessmentSourceReasonSchema = Schema.Literals([
+const AssessmentSourceReasonSchema = Schema.Literals([
   "answer",
   "document",
   "element",
@@ -24,8 +25,9 @@ export const AssessmentSourceReasonSchema = Schema.Literals([
   "math",
   "placement",
   "props",
+  "stack",
 ]);
-export type AssessmentSourceReason = typeof AssessmentSourceReasonSchema.Type;
+type AssessmentSourceReason = typeof AssessmentSourceReasonSchema.Type;
 
 /** One authored element cannot become part of an Assessment Document. */
 export class AssessmentSourceError extends Schema.TaggedError<
@@ -52,7 +54,7 @@ export type AssessmentSite = typeof AssessmentSiteSchema.Type;
  * may sit inside a line of text, as a text, number, or math entry may. Every
  * field may also sit as a block of its own.
  */
-export const FieldSchema = Schema.Struct({
+const FieldSchema = Schema.Struct({
   inline: Schema.Boolean,
   interaction: LocalIdSchema,
   part: Schema.String.check(Schema.isNonEmpty()),
@@ -66,7 +68,7 @@ export type Field = typeof FieldSchema.Type;
  * which a learner reads before answering. Only the prompt of an item with
  * parts places fields.
  */
-export const BlockSiteSchema = Schema.Struct({
+const BlockSiteSchema = Schema.Struct({
   ...AssessmentSiteSchema.fields,
   answers: Schema.Literals(["hidden", "shown"]),
   fields: Schema.Array(FieldSchema),

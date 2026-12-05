@@ -1,15 +1,27 @@
-You're looking for the minimum effective sleep on next Monday night. That night has to meet its own target of <InlineMath math="480" /> minutes **and** pay off the debt left from this week. The plan: find each night's effective sleep, track the debt night by night with the zero rule, then add one night's target. All times are in minutes.
+# Given
 
-# Effective sleep each night
+The tracker continues computing sleep debt into the next week under the same rules, with a **nightly effective sleep target of <InlineMath math="480" /> minutes**. Debt starts at zero before Monday night and never drops below zero. All times below are in minutes.
 
-Time in bed runs from bedtime to wake-up time. If bedtime is before midnight, count up to 24:00 first. For Tuesday, that's <InlineMath math="30" /> minutes to 24:00 plus <InlineMath math="360" /> minutes to 06:00, so <InlineMath math="390" /> minutes. **Wednesday starts after midnight**, so it runs straight from 00:20 to 06:50, which is <InlineMath math="390" /> minutes. After taking off the time awake, you get this.
+# Asked
+
+At least how many minutes of effective sleep does the user need on next Monday night to bring sleep debt to zero afterward?
+
+# Solution
+
+> Work out each night's effective sleep in the recorded week, track sleep debt night by night with the zero floor, then add Sunday night's leftover debt to next Monday's own nightly target.
+
+## Effective sleep each night
+
+Time in bed runs from bedtime to wake-up time. If bedtime is before midnight, count up to 24:00 first.
+
+For Tuesday, that's <InlineMath math="30" /> minutes to 24:00 plus <InlineMath math="360" /> minutes to 06:00, so <InlineMath math="390" /> minutes. **Wednesday starts after midnight**, so it runs straight from 00:20 to 06:50, which is <InlineMath math="390" /> minutes. After taking off the time awake, you get this.
 
 | Day | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | In bed | <InlineMath math="520" /> | <InlineMath math="390" /> | <InlineMath math="390" /> | <InlineMath math="540" /> | <InlineMath math="360" /> | <InlineMath math="630" /> | <InlineMath math="600" /> |
 | Effective sleep | <InlineMath math="500" /> | <InlineMath math="375" /> | <InlineMath math="380" /> | <InlineMath math="515" /> | <InlineMath math="360" /> | <InlineMath math="600" /> | <InlineMath math="560" /> |
 
-# Sleep debt night by night
+## Sleep debt night by night
 
 Each night, the new debt is the old debt plus <InlineMath math="480" /> minus the effective sleep. **If that comes out negative, the debt is set to zero**, because extra sleep isn't saved.
 
@@ -25,13 +37,20 @@ Each night, the new debt is the old debt plus <InlineMath math="480" /> minus th
 
 The debt after Sunday night is <InlineMath math="90" /> minutes. Only Monday night hits the zero rule, so those extra <InlineMath math="20" /> minutes are wasted.
 
-# Sleep needed on next Monday night
+## Sleep needed on next Monday night
 
 For the debt to reach zero, the effective sleep has to cover that night's target and all the old debt.
 
 <BlockMath math="90+480-x\le0\ \Rightarrow\ x\ge570" />
 
-Check: with <InlineMath math="570" /> minutes the debt is <InlineMath math="90+480-570=0" />. With <InlineMath math="569" /> minutes it's still <InlineMath math="1" /> minute. So it takes **at least <InlineMath math="570" /> minutes**, which is <InlineMath math="9" /> hours <InlineMath math="30" /> minutes.
+Check the boundary values:
+
+<BlockMath math="\begin{aligned}
+x=570 &: 90+480-570=0 \\
+x=569 &: 90+480-569=1
+\end{aligned}" />
+
+So it takes **at least <InlineMath math="570" /> minutes**, which is <InlineMath math="9" /> hours <InlineMath math="30" /> minutes.
 
 The chart below follows the sleep debt up to next Monday night. **The <InlineMath math="90" /> minutes of debt from Sunday only clear** if next Monday night gives <InlineMath math="570" /> minutes of effective sleep.
 
@@ -44,11 +63,15 @@ The chart below follows the sleep debt up to next Monday night. **The <InlineMat
   valueLabel="Sleep debt (minutes)"
 />
 
-# Traps to avoid
+The debt bar dropping from <InlineMath math="90" /> minutes on Sunday to <InlineMath math="0" /> on next Monday illustrates clearing both the backlog and that night's own target.
+
+## Traps to avoid
 
 Other answers show up when **the debt is taken from the total difference alone** or the target is forgotten.
 
 - The total difference <InlineMath math="7\times480-3{,}290=70" /> ignores the zero rule on Monday night, giving <InlineMath math="480+70=550" /> minutes.
 - Answering <InlineMath math="90" /> only pays off the old debt and forgets that next Monday night has its own <InlineMath math="480" />-minute target.
 
-So the user needs at least <InlineMath math="570" /> minutes of effective sleep on Monday night of the next week.
+# Answer
+
+**The user needs at least <InlineMath math="570" /> minutes of effective sleep on Monday night of the next week**.

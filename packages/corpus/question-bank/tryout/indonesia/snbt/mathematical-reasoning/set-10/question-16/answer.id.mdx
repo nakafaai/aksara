@@ -1,6 +1,18 @@
-Kamu mencari banyak larutan paling sedikit yang harus dibuang. Larutan <InlineMath math="1{.}500\text{ ppm}" /> terlalu pekat untuk minggu kelima, dan **tandon hanya muat** <InlineMath math="200" /> liter. Rencananya begini: hitung stok A yang ada, periksa apakah menambah air saja sudah cukup, lalu cari banyak larutan yang harus dibuang sebelum tandon diisi air sampai penuh.
+# Diketahui
 
-# Stok A di tandon
+Tandon berkapasitas <InlineMath math="200" /> liter berisi **<InlineMath math="180" /> liter larutan <InlineMath math="1{.}500\text{ ppm}" /> untuk tanaman minggu kelima** (rentang sesuai <InlineMath math="1{.}150" /> sampai <InlineMath math="1{.}250\text{ ppm}" />, batas termasuk).
+
+Pak Darto tidak menambah stok, dan ia hanya boleh membuang sebagian larutan dalam liter bulat lalu menambahkan air bersih hingga paling banyak penuh <InlineMath math="200" /> liter.
+
+# Ditanyakan
+
+Paling sedikit berapa liter larutan yang harus dibuang agar larutan di tandon menjadi sesuai?
+
+# Penyelesaian
+
+> Pastikan dulu bahwa mengencerkan sampai penuh tanpa membuang masih terlalu pekat, lalu susun pertidaksamaan untuk volume buangan bulat agar tandon penuh tepat turun di bawah batas atas minggu kelima.
+
+## Stok A di tandon
 
 Stok A sama dengan **konsentrasi dibagi** <InlineMath math="200" />, lalu dikali volume.
 
@@ -8,11 +20,15 @@ Stok A sama dengan **konsentrasi dibagi** <InlineMath math="200" />, lalu dikali
 \text{stok A} &= \frac{1{.}500}{200}\cdot180=7{,}5\cdot180=1{.}350\text{ ml}
 \end{aligned}" />
 
-# Menambah air saja tidak cukup
+## Menambah air saja tidak cukup
 
-Rentang yang sesuai untuk minggu kelima adalah <InlineMath math="1{.}150" /> sampai <InlineMath math="1{.}250\text{ ppm}" />. Volume terbesar yang mungkin adalah <InlineMath math="200" /> liter, jadi konsentrasi terendah tanpa membuang larutan adalah <InlineMath math="\tfrac{1{.}350}{200}\cdot200=1{.}350\text{ ppm}" />. Nilai itu masih di atas <InlineMath math="1{.}250\text{ ppm}" />, jadi **sebagian larutan harus dibuang dulu**.
+Rentang yang sesuai untuk minggu kelima adalah <InlineMath math="1{.}150" /> sampai <InlineMath math="1{.}250\text{ ppm}" />. Volume terbesar yang mungkin adalah <InlineMath math="200" /> liter, sehingga konsentrasi terendah tanpa membuang larutan adalah seperti di bawah ini.
 
-# Banyak larutan yang dibuang
+<BlockMath math="\text{konsentrasi tanpa membuang} = \frac{1{.}350}{200}\cdot200=1{.}350\text{ ppm}" />
+
+Nilai itu masih di atas <InlineMath math="1{.}250\text{ ppm}" />, jadi **sebagian larutan harus dibuang dulu**.
+
+## Banyak larutan yang dibuang
 
 Misalkan Pak Darto membuang <InlineMath math="x" /> liter. Larutan yang tersisa tetap berkonsentrasi <InlineMath math="1{.}500\text{ ppm}" />, jadi stok A-nya <InlineMath math="7{,}5(180-x)" /> ml. Supaya yang dibuang sesedikit mungkin, **isi tandon dengan air sampai penuh**, karena makin banyak air, makin encer larutannya.
 
@@ -23,9 +39,7 @@ Misalkan Pak Darto membuang <InlineMath math="x" /> liter. Larutan yang tersisa 
 x &\ge 13\tfrac{1}{3}
 \end{aligned}" />
 
-Larutan dibuang dalam liter bulat, jadi paling sedikit <InlineMath math="14" /> liter.
-
-Grafik berikut menghitung konsentrasi tandon penuh sesudah sebagian larutan dibuang. **Batang <InlineMath math="13" /> liter masih di atas batas atas**, dan batang pertama yang turun di bawahnya adalah <InlineMath math="14" /> liter.
+Larutan dibuang dalam liter bulat, jadi paling sedikit <InlineMath math="14" /> liter. Grafik berikut memperlihatkan konsentrasi tandon penuh setelah membuang <InlineMath math="10" /> sampai <InlineMath math="16" /> liter larutan.
 
 <Chart
   title={<>Konsentrasi tandon penuh menurut banyak larutan yang dibuang</>}
@@ -40,11 +54,13 @@ Grafik berikut menghitung konsentrasi tandon penuh sesudah sebagian larutan dibu
   valueLabel="Konsentrasi (ppm)"
 />
 
-# Pemeriksaan kedua batas
+Grafik menegaskan bahwa **batang <InlineMath math="13" /> liter masih di atas garis <InlineMath math="1{.}250\text{ ppm}" />**, sedangkan batang <InlineMath math="14" /> liter adalah nilai bulat pertama yang turun ke bawah batas atas.
+
+## Pemeriksaan kedua batas
 
 Dengan <InlineMath math="x=14" />, konsentrasinya <InlineMath math="7{,}5\cdot166=1{.}245\text{ ppm}" />. Nilai ini di bawah <InlineMath math="1{.}250" /> dan di atas <InlineMath math="1{.}150" />, jadi **larutan itu sesuai**. Dengan <InlineMath math="x=13" />, konsentrasinya <InlineMath math="7{,}5\cdot167=1{.}252{,}5\text{ ppm}" />, masih terlalu pekat.
 
-# Jawaban yang sering muncul
+## Jawaban yang sering muncul
 
 Jawaban-jawaban ini **mengabaikan kapasitas, rentang, atau pembulatan**.
 
@@ -53,4 +69,6 @@ Jawaban-jawaban ini **mengabaikan kapasitas, rentang, atau pembulatan**.
 - Jawaban <InlineMath math="13" /> membulatkan <InlineMath math="13\tfrac{1}{3}" /> ke bawah.
 - Jawaban <InlineMath math="30" /> mengisi air hanya sampai <InlineMath math="180" /> liter lagi, bukan sampai tandon penuh.
 
-Jadi, Pak Darto harus membuang paling sedikit <InlineMath math="14" /> liter larutan.
+# Jawaban
+
+**Pak Darto harus membuang paling sedikit <InlineMath math="14" /> liter larutan**.

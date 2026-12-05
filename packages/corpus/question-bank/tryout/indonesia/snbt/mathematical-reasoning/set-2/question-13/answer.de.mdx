@@ -1,10 +1,26 @@
-Gesucht sind der Schalter und die Wartezeit von Person <InlineMath math="20" />. Stell den Plan der Startzeiten für alle Personen mit der Regel **der Schalter, der zuerst frei wird** auf, such die Zeile von Person <InlineMath math="20" /> und zieh die Ankunftszeit von der Startzeit ab.
+# Gegeben
 
-# Beide Schalter sind immer beschäftigt
+- **Zwei Schalter öffnen um 08:00 Uhr**: Schalter A bedient jede Person in <InlineMath math="4" /> Minuten und Schalter B in <InlineMath math="6" /> Minuten aus einer gemeinsamen Schlange, wobei die vorderste Person zum zuerst freien Schalter geht (bei Gleichstand Schalter A).
+- **Ankünfte**: Die Personen <InlineMath math="1" /> bis <InlineMath math="10" /> warten schon um 08:00 Uhr, danach kommt ab 08:03 Uhr alle <InlineMath math="3" /> Minuten eine weitere Person.
+- **Die Wartezeit** reicht von der Ankunft bis zum Beginn der Bedienung.
 
-Schalter A kann alle <InlineMath math="4" /> Minuten eine neue Bedienung beginnen, also um 08:00, 08:04, 08:08 Uhr und so weiter. Schalter B alle <InlineMath math="6" /> Minuten, also um 08:00, 08:06, 08:12 Uhr und so weiter. Dieser Plan gilt nur, wenn **immer jemand wartet**, sobald ein Schalter frei wird. Die Tabelle unten zeigt, dass jede Person vor ihrem Start schon angekommen ist, kein Schalter steht also je still.
+# Gesucht
 
-# Der Plan der Startzeiten
+An welchem Schalter wird Person <InlineMath math="20" /> bedient, und wie lange wartet sie?
+
+# Lösung
+
+> Da immer jemand wartet, sobald ein Schalter frei wird, wiederholen sich die Startzeiten alle zwölf Minuten in einem festen Fünf-Personen-Muster.
+
+Stell den Plan der Startzeiten für alle Personen mit der Regel **der Schalter, der zuerst frei wird** auf, such die Zeile von Person <InlineMath math="20" /> und zieh die Ankunftszeit von der Startzeit ab.
+
+## Beide Schalter sind immer beschäftigt
+
+Schalter A kann alle <InlineMath math="4" /> Minuten eine neue Bedienung beginnen, also um 08:00, 08:04, 08:08 Uhr und so weiter. Schalter B alle <InlineMath math="6" /> Minuten, also um 08:00, 08:06, 08:12 Uhr und so weiter.
+
+Dieser Plan gilt nur, wenn **immer jemand wartet**, sobald ein Schalter frei wird. Die Tabelle unten zeigt, dass jede Person vor ihrem Start schon angekommen ist, kein Schalter steht also je still.
+
+## Der Plan der Startzeiten
 
 Sortier alle freien Startzeiten beider Schalter von früh nach spät. Um 08:00, 08:12 und 08:24 Uhr werden beide Schalter gleichzeitig frei, also **geht die weiter vorne stehende Person zu Schalter A**. Person <InlineMath math="n" />, die nach 08:00 Uhr kommt, trifft <InlineMath math="3(n-10)" /> Minuten nach 08:00 Uhr ein.
 
@@ -47,9 +63,13 @@ Das Diagramm zeigt die Wartezeiten aus der Tabelle, gefärbt nach Schalter. **De
   valueLabel="Wartezeit (Minuten)"
 />
 
-# Die Wartezeit von Person zwanzig
+Jeder Fünferblock folgt derselben Reihenfolge A, B, A, B, A, sodass Person <InlineMath math="20" /> sicher auf dem fünften Platz an Schalter A landet.
 
-Person <InlineMath math="19" /> nimmt um 08:42 Uhr Schalter B, der also erst um 08:48 Uhr wieder frei ist. Schalter A ist um 08:44 Uhr frei, also früher, und deshalb **geht Person <InlineMath math="20" /> um 08:44 Uhr zu Schalter A**. Person <InlineMath math="20" /> kam <InlineMath math="30" /> Minuten nach 08:00 Uhr an, also um 08:30 Uhr, und ihre Bedienung beginnt <InlineMath math="44" /> Minuten nach 08:00 Uhr.
+## Die Wartezeit von Person zwanzig
+
+Person <InlineMath math="19" /> nimmt um 08:42 Uhr Schalter B, der also erst um 08:48 Uhr wieder frei ist. Schalter A ist um 08:44 Uhr frei, also früher, und deshalb **geht Person <InlineMath math="20" /> um 08:44 Uhr zu Schalter A**.
+
+Person <InlineMath math="20" /> kam <InlineMath math="30" /> Minuten nach 08:00 Uhr an, also um 08:30 Uhr, und ihre Bedienung beginnt <InlineMath math="44" /> Minuten nach 08:00 Uhr.
 
 <BlockMath math="\begin{aligned}
 \text{Ankunftsminute}&=3\cdot(20-10)=30 \\
@@ -58,7 +78,7 @@ Person <InlineMath math="19" /> nimmt um 08:42 Uhr Schalter B, der also erst um 
 
 Zur Kontrolle: In den ersten <InlineMath math="44" /> Minuten beginnt Schalter A <InlineMath math="12" /> Bedienungen und Schalter B <InlineMath math="8" />. Person <InlineMath math="20" /> ist also wirklich die letzte der <InlineMath math="12" /> Personen, die bis dahin an Schalter A an der Reihe waren.
 
-# Die falschen Optionen
+## Die falschen Optionen
 
 Jede andere Option entsteht aus **einem Fehler im Zeitplan**.
 
@@ -67,4 +87,6 @@ Jede andere Option entsteht aus **einem Fehler im Zeitplan**.
 - Schalter B mit <InlineMath math="12" /> Minuten gibt Person <InlineMath math="20" /> den Platz an Schalter B um 08:42 Uhr, den aber schon Person <InlineMath math="19" /> genommen hat.
 - Schalter B mit <InlineMath math="24" /> Minuten nimmt an, dass sich die Personen zwischen A und B abwechseln, dabei geht jede zu dem Schalter, der zuerst frei wird.
 
-Person <InlineMath math="20" /> wird also an Schalter A bedient und wartet <InlineMath math="14" /> Minuten.
+# Antwort
+
+**Person <InlineMath math="20" /> wird an Schalter A mit einer Wartezeit von <InlineMath math="14" /> Minuten bedient**.

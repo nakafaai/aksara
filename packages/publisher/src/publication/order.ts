@@ -34,7 +34,7 @@ interface HeadOrderFailures<
  * Proves one head follows the previous head in canonical order, then advances
  * the stream state to this head.
  */
-export function advanceHeadOrder<Head extends ContentHead, Duplicate, Order>(
+function advanceHeadOrder<Head extends ContentHead, Duplicate, Order>(
   state: HeadOrderState,
   head: Head,
   failures: HeadSequenceFailures<Head, Duplicate, Order>

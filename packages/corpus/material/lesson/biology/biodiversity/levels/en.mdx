@@ -24,7 +24,9 @@ Around the rice, we may find fungi, small fish, frogs, aquatic insects, and othe
 
 Biodiversity can be studied at genetic, species, and ecosystem levels.
 
-A **gene** is a segment of DNA that can contribute to a trait, such as plant height or grain color. Observable traits can reflect genetic differences, environmental conditions, or both. Biologists use several species concepts. Under the commonly used biological species concept, members of a sexually reproducing **species** generally reproduce with one another and produce fertile offspring. An **ecosystem** is a community of organisms and its nonliving environment interacting as a functional unit.
+A **gene** is a segment of DNA that can contribute to a trait, such as plant height or grain color. Observable traits can reflect genetic differences, environmental conditions, or both.
+
+Biologists use several species concepts. Under the commonly used biological species concept, members of a sexually reproducing **species** generally reproduce with one another and produce fertile offspring. An **ecosystem** is a community of organisms and its nonliving environment interacting as a functional unit.
 
 <Highlight>The comparison determines the level of diversity</Highlight>. Differences in rice height within one species concern genetic diversity when they result from inherited genetic differences. Differences among rice fields, mangroves, and coral reefs concern whole ecosystems.
 
@@ -44,7 +46,9 @@ A visible trait is usually not determined by genes alone. Plant height, for exam
 
 Genetic differences can make individuals respond differently to the same environmental change. A population with more variation is therefore more likely to include individuals that survive and reproduce under the new conditions.
 
-Picture two rice populations of <InlineMath math="10" /> plants, each plant placed by how well it tolerates a stress such as a long flood. In the top row every plant has the same inherited variant, and in the bottom row the variants differ. When a new condition needs a tolerance beyond the pink line, only the varied population still has plants that cope. Zoom in on the line and count the points to its right.
+Picture two rice populations of <InlineMath math="10" /> plants, each plant placed by how well it tolerates a stress such as a long flood. In the top row every plant has the same inherited variant, and in the bottom row the variants differ.
+
+When a new condition needs a tolerance beyond the pink line, only the varied population still has plants that cope. Zoom in on the line and count the points to its right.
 
 <MathVisual
   title={<>Variation Gives Some Plants a Chance</>}
@@ -78,7 +82,7 @@ Picture two rice populations of <InlineMath math="10" /> plants, each plant plac
     ],
     labels: [
       { key: "line", objectId: "threshold", at: { x: 7, y: 3 }, placement: "above" },
-      { key: "same", objectId: "same-9", at: { x: 5.45, y: 2 }, placement: "right" },
+      { key: "same", objectId: "same-9", at: { x: 5, y: 2 }, placement: "above" },
       { key: "spread", objectId: "spread-9", at: { x: 8, y: 1 }, placement: "right" },
     ],
   }}
@@ -89,21 +93,42 @@ Picture two rice populations of <InlineMath math="10" /> plants, each plant plac
   }}
 />
 
-Genetic variation can be as small as one base. The card below compares the start of the human beta-globin gene (HBB), a gene that helps build hemoglobin, in two alleles.
+Genetic variation can be as small as one base in the human beta-globin gene (HBB), changing `GAG` to `GTG`. Slide the variant allele frequency <InlineMath math="q" /> below to see how one single-base allele spreads through genotypes across a population.
 
-<DnaHelixLab
-  title={<>One Base Makes a Different Allele</>}
-  description={<>The start of the human HBB gene, <InlineMath math="27" /> base pairs. Switch between the usual allele and the sickle-cell allele and watch the changed base glow.</>}
-  sequence="ATG GTG CAT CTG ACT CCT GAG GAG AAG"
-  variant="ATG GTG CAT CTG ACT CCT GTG GAG AAG"
+<MathVisual
+  title={<>Genotype Shares from One Variant Allele</>}
+  description={
+    <>
+      Percentage of usual homozygotes (gray), heterozygous carriers (orange),
+      and variant homozygotes (violet) as allele frequency <InlineMath math="x" />{" "}
+      runs from <InlineMath math="0" /> to <InlineMath math="0.5" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.5 }, y: { min: 0, max: 105 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 0.05, max: 0.5, value: 0.1, step: 0.05, label: "q" },
+    ],
+    objects: [
+      { id: "usual", kind: "function", appearance: "reference", formula: "100 * (1 - x)^2", domain: { min: 0, max: 0.5 } },
+      { id: "carrier", kind: "function", appearance: "primary", formula: "200 * x * (1 - x)", domain: { min: 0, max: 0.5 } },
+      { id: "variant", kind: "function", appearance: "secondary", formula: "100 * x^2", domain: { min: 0, max: 0.5 } },
+      { id: "probe-line", kind: "path", appearance: "reference", points: [{ x: "q", y: "0" }, { x: "q", y: "100" }] },
+      { id: "probe-usual", kind: "marker", appearance: "reference", x: "q", y: "100 * (1 - q)^2" },
+      { id: "probe-carrier", kind: "marker", appearance: "primary", x: "q", y: "200 * q * (1 - q)" },
+      { id: "probe-variant", kind: "marker", appearance: "secondary", x: "q", y: "100 * q^2" },
+    ],
+    readouts: [
+      { key: "carriers", formula: "200 * q * (1 - q)" },
+      { key: "homozygous", formula: "100 * q^2" },
+    ],
+  }}
   labels={{
-    choose: "Choose an allele",
-    strands: { first: <>Usual allele</>, second: <>Sickle-cell allele</> },
-    length: <>Base pairs</>,
-    span: <>Length</>,
-    differences: <>Different bases</>,
-    identity: <>Same bases</>,
-    viewLabel: "DNA double helix of the HBB gene with the changed base glowing",
+    q: <>Variant allele frequency <InlineMath math="q" /></>,
+    carriers: <>Heterozygous carriers (%)</>,
+    homozygous: <>Variant homozygotes (%)</>,
   }}
 />
 
@@ -128,7 +153,11 @@ Compare these hypothetical observations, using the same plot area and counting m
 
 Both plots contain <InlineMath math="10" /> individuals and <InlineMath math="3" /> species. However, **abundance is more even** in plot 2. Counting species alone misses this difference.
 
-The scene below turns the two plots into bars, orange for species A, violet for B and teal for C, with one grid step for <InlineMath math="2" /> individuals. Rotate it so you see both rows side by side. Plot 1 has one tall bar and two stubs, while plot 2 has three bars of similar height. One common way to put a number on this is Simpson's index, <InlineMath math="1-\sum p_i^2" />, where <InlineMath math="p_i" /> is each species' share of the individuals. It reaches <InlineMath math="0.34" /> for plot 1 and <InlineMath math="0.66" /> for plot 2, so the more even plot scores almost twice as high with the same species count.
+The scene below turns both plots into bars: orange for species A, violet for B, and teal for C, with one grid step representing <InlineMath math="2" /> individuals. Plot 1 has one tall bar and two stubs, while plot 2 has three bars of similar height.
+
+Ecologists summarize this difference with **Simpson's diversity index**, where <InlineMath math="p_i" /> is each species' share of all individuals:
+
+<BlockMath math="D = 1 - \sum p_i^2" />
 
 <MathVisual
   title={<>Same Richness, Different Evenness</>}
@@ -156,11 +185,15 @@ The scene below turns the two plots into bars, orange for species A, violet for 
   }}
 />
 
+Plot 1 scores <InlineMath math="0.34" /> while plot 2 scores <InlineMath math="0.66" />, nearly twice as high with the exact same three species. Measuring evenness alongside richness reveals whether one dominant species crowds out the rest of a community.
+
 ### Ecosystem Diversity Compares Habitats and Relationships
 
 Rice fields, rivers, tropical rainforests, mangroves, savannas, and coral reefs have different conditions. **Light, water, salinity, soil, temperature, and organism interactions** shape which living things can survive there.
 
-Indonesia contains many tropical habitats across several biogeographic regions. Much of western Indonesia lies on the Sunda Shelf and has strong Asian affinities, while Papua lies on the Sahul Shelf and has strong Australasian affinities. Wallacea lies between them as a complex transition zone. Its boundaries differ among groups of organisms, so biologists compare evidence from each group. The present distribution of Indonesian species results from environmental conditions, geological history, dispersal, evolution, and long-term biological interactions.
+Indonesia contains many tropical habitats across several biogeographic regions. Much of western Indonesia lies on the Sunda Shelf and has strong Asian affinities, while Papua lies on the Sahul Shelf and has strong Australasian affinities.
+
+Wallacea lies between them as a complex transition zone. Its boundaries differ among groups of organisms, so biologists compare evidence from each group. The present distribution of Indonesian species results from environmental conditions, geological history, dispersal, evolution, and long-term biological interactions.
 
 Primary biodiversity records can come from museums, scientific collections, DNA barcodes or short DNA markers, and field photographs. [Records of place, time, and organism identity](https://docs.gbif.org/course-introduction-to-gbif/en/primary-biodiversity-data.html) can then support a claim that a species occurs in a region.
 
@@ -224,22 +257,43 @@ Species richness counts how many kinds live in a place. Both plots hold <InlineM
   }}
 />
 
-Ecosystem diversity also covers relationships, such as hunters and their prey. At the edge of a rice field, barn owls hunt rice-field rats.
+Ecosystem diversity also covers relationships, such as hunters and their prey. At the edge of a rice field, barn owls hunt rice-field rats. Adjust the cycle amplitude <InlineMath math="a" /> below to see how rat and owl populations rise and fall out of phase across <InlineMath math="20" /> years.
 
-<PredatorPreyLab
+<MathVisual
   title={<>Rats and Owls Rise and Fall Together</>}
-  description={<>Set how many owls start in the field, then press play to run the model for <InlineMath math="20" /> years.</>}
+  description={
+    <>
+      Coupled population waves of rats (orange) around <InlineMath math="100" />{" "}
+      and barn owls (violet) around <InlineMath math="20" /> over{" "}
+      <InlineMath math="20" /> years with a <InlineMath math="4.4" />-year cycle.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 155 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 10, max: 45, value: 30, step: 5, label: "a" },
+    ],
+    objects: [
+      { id: "rats", kind: "function", appearance: "primary", formula: "100 + a * sin(2 * pi * x / 4.4)", domain: { min: 0, max: 20 } },
+      { id: "owls", kind: "function", appearance: "secondary", formula: "20 + 0.25 * a * sin(2 * pi * (x - 1.1) / 4.4)", domain: { min: 0, max: 20 } },
+    ],
+    readouts: [
+      { key: "peak-rats", formula: "100 + a" },
+      { key: "peak-owls", formula: "20 + 0.25 * a" },
+    ],
+  }}
   labels={{
-    start: "Owls at the start",
-    prey: <>Rats</>,
-    predators: <>Owls</>,
-    peak: <>Most rats</>,
-    year: <>Year</>,
-    viewLabel: "Rice field with rice-field rats and barn owls",
+    a: <>Rat swing amplitude <InlineMath math="a" /></>,
+    "peak-rats": <>Peak rat count</>,
+    "peak-owls": <>Peak owl count</>,
   }}
 />
 
-When owls are few, rats multiply fast. The owls then eat well and multiply too, so the rats fall, and the owls follow them down. This Lotka-Volterra model balances at <InlineMath math="100" /> rats and <InlineMath math="20" /> owls and swings around that balance about every <InlineMath math="4.4" /> years. That is why farmers in Indonesia put up nest boxes for barn owls: the hunters keep the rats in check.
+When owls are few, rats multiply fast. The owls then eat well and multiply too, so the rats fall, and the owls follow them down.
+
+This Lotka-Volterra model balances at <InlineMath math="100" /> rats and <InlineMath math="20" /> owls and swings around that balance about every <InlineMath math="4.4" /> years. That is why farmers in Indonesia put up nest boxes for barn owls: the hunters keep the rats in check.
 
 ## Choose the Level of Biodiversity First
 

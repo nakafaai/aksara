@@ -9,13 +9,17 @@ export const metadata = {
 
 ## Which Way Heat Flows
 
-The **second law of thermodynamics** says heat flows by itself only from a hot object to a cold one. Because of that, no engine running in a cycle can turn all the heat it takes in into work. The best engine possible, the Carnot engine, runs between a hot temperature <InlineMath math="T_h" /> and a cold temperature <InlineMath math="T_c" />, both in kelvin, with an efficiency of:
+The **second law of thermodynamics** says heat flows by itself only from a hot object to a cold one. Because of that, no engine running in a cycle can turn all the heat it takes in into work.
+
+The best engine possible, the Carnot engine, runs between a hot temperature <InlineMath math="T_h" /> and a cold temperature <InlineMath math="T_c" />, both in kelvin, with an efficiency of:
 
 <BlockMath math="\eta_{\text{Carnot}} = 1 - \frac{T_c}{T_h}" />
 
 In the ice-melting lab further down, you watch warm water and ice settle at one shared temperature, a one-way flow the second law locks in.
 
-The first law only counts energy, it says nothing about direction. Dip a cold spoon into hot soup and the spoon warms up while the soup cools a little. The spoon never gets colder while making the soup hotter, even though energy would be conserved either way. The second law picks the direction, and it's usually stated in two equivalent ways:
+The first law only counts energy, it says nothing about direction. Dip a cold spoon into hot soup and the spoon warms up while the soup cools a little. The spoon never gets colder while making the soup hotter, even though energy would be conserved either way.
+
+The second law picks the direction, and it's usually stated in two equivalent ways:
 
 - Clausius statement: no engine running in a cycle can have moving heat from a cold object to a hot one as its only result.
 - Kelvin-Planck statement: no engine running in a cycle can turn all the heat from one source into work without giving some of it to a colder place.
@@ -53,12 +57,6 @@ Watch that one-way flow in an insulated cup below, where <InlineMath math="50\te
       reach one temperature.
     </>
   }
-  footer={
-    <>
-      Warm water cools to <InlineMath math="24^\circ\text{C}" /> as the ice
-      melts, never the reverse.
-    </>
-  }
   iceMass={50}
   waterMass={200}
   waterTemperature={50}
@@ -72,11 +70,15 @@ Watch that one-way flow in an insulated cup below, where <InlineMath math="50\te
   }}
 />
 
-The warm water releases <InlineMath math="21{,}840\text{ J}" /> as it cools from <InlineMath math="50^\circ\text{C}" /> (<InlineMath math="323\text{ K}" />) to <InlineMath math="24^\circ\text{C}" /> (<InlineMath math="297\text{ K}" />): <InlineMath math="16{,}800\text{ J}" /> melts the ice at <InlineMath math="273\text{ K}" />, and the remaining <InlineMath math="5{,}040\text{ J}" /> warms that melted water to <InlineMath math="24^\circ\text{C}" />. Energy would still balance if lukewarm <InlineMath math="24^\circ\text{C}" /> water froze an ice cube and heated itself back to <InlineMath math="50^\circ\text{C}" />. Yet melting and warming the ice adds <InlineMath math="+61.5 + 17.7 = +79.2\text{ J/K}" /> of entropy while cooling the warm water removes only <InlineMath math="70.5\text{ J/K}" />, leaving a net rise of <InlineMath math="+8.7\text{ J/K}" />. Running it backwards would drop the total entropy by <InlineMath math="8.7\text{ J/K}" />, so the mixture settles at <InlineMath math="24^\circ\text{C}" /> and stays there.
+The warm water releases <InlineMath math="21{,}840\text{ J}" /> as it cools from <InlineMath math="50^\circ\text{C}" /> (<InlineMath math="323\text{ K}" />) to <InlineMath math="24^\circ\text{C}" /> (<InlineMath math="297\text{ K}" />): <InlineMath math="16{,}800\text{ J}" /> melts the ice at <InlineMath math="273\text{ K}" />, and the remaining <InlineMath math="5{,}040\text{ J}" /> warms that melted water to <InlineMath math="24^\circ\text{C}" />. Energy would still balance if lukewarm <InlineMath math="24^\circ\text{C}" /> water froze an ice cube and heated itself back to <InlineMath math="50^\circ\text{C}" />.
+
+Yet melting and warming the ice adds <InlineMath math="+61.5 + 17.7 = +79.2\text{ J/K}" /> of entropy while cooling the warm water removes only <InlineMath math="70.5\text{ J/K}" />, leaving a net rise of <InlineMath math="+8.7\text{ J/K}" />. Running it backwards would drop the total entropy by <InlineMath math="8.7\text{ J/K}" />, so the mixture settles at <InlineMath math="24^\circ\text{C}" /> and stays there.
 
 ## Turning Some Heat into Work
 
-A **heat engine** takes in heat <InlineMath math="Q_h" /> from a hot source, turns part of it into work <InlineMath math="W" />, and gives the rest, <InlineMath math="Q_c" />, to a colder place, then repeats this in a cycle. The internal energy returns to its starting value every cycle, so <InlineMath math="Q_h = W + Q_c" />. A steam power plant is a giant heat engine: the boiler supplies <InlineMath math="Q_h" />, the turbine and generator deliver <InlineMath math="W" /> as electricity, and the condenser gets rid of <InlineMath math="Q_c" />.
+A **heat engine** takes in heat <InlineMath math="Q_h" /> from a hot source, turns part of it into work <InlineMath math="W" />, and gives the rest, <InlineMath math="Q_c" />, to a colder place, then repeats this in a cycle. The internal energy returns to its starting value every cycle, so <InlineMath math="Q_h = W + Q_c" />.
+
+A steam power plant is a giant heat engine: the boiler supplies <InlineMath math="Q_h" />, the turbine and generator deliver <InlineMath math="W" /> as electricity, and the condenser gets rid of <InlineMath math="Q_c" />.
 
 ### Heat Engine Efficiency
 
@@ -84,7 +86,16 @@ A **heat engine** takes in heat <InlineMath math="Q_h" /> from a hot source, tur
 
 <BlockMath math="\eta = \frac{W}{Q_h} = 1 - \frac{Q_c}{Q_h}" />
 
-Take a typical coal plant that receives <InlineMath math="Q_h = 1000\text{ MJ}" /> of heat every second, delivers <InlineMath math="W = 380\text{ MJ}" /> as electricity, and sends <InlineMath math="Q_c = 620\text{ MJ}" /> to its condenser. Its efficiency is <InlineMath math="380/1000 = 0.38 = 38\%" />, and checking with the waste heat gives <InlineMath math="1 - 620/1000 = 0.38" /> too. A typical nuclear steam plant with the same <InlineMath math="1000\text{ MJ}" /> input produces <InlineMath math="W = 330\text{ MJ}" /> and <InlineMath math="Q_c = 670\text{ MJ}" />, giving <InlineMath math="33\%" />. In both plants, **most of the heat never becomes electricity**.
+Take a typical coal plant that receives <InlineMath math="Q_h = 1000\text{ MJ}" /> of heat every second, delivers <InlineMath math="W = 380\text{ MJ}" /> as electricity, and sends <InlineMath math="Q_c = 620\text{ MJ}" /> to its condenser. Its efficiency comes out the same from the work and from the waste heat:
+
+<MathContainer>
+  <BlockMath math="380/1000 = 0.38 = 38\%" />
+  <BlockMath math="1 - 620/1000 = 0.38" />
+</MathContainer>
+
+A typical nuclear steam plant with the same <InlineMath math="1000\text{ MJ}" /> input produces <InlineMath math="W = 330\text{ MJ}" /> and <InlineMath math="Q_c = 670\text{ MJ}" />, giving <InlineMath math="33\%" />. In both plants, **most of the heat never becomes electricity**.
+
+> No heat engine turns all the heat it takes in into work, because part of that heat always has to flow out to a colder place.
 
 ### The Temperature Limit
 
@@ -101,12 +112,6 @@ The real plant reaches <InlineMath math="38\%" />, about six tenths of its limit
       The curve is the Carnot limit in percent for each steam temperature in
       kelvin. The two points below it show the real coal and uranium plants
       above. Move the condenser temperature.
-    </>
-  }
-  footer={
-    <>
-      Real plants sit below the Carnot curve, and cooler condensers lift the
-      curve higher.
     </>
   }
   scene={{
@@ -145,20 +150,31 @@ The temperatures have to be in kelvin. Put in Celsius and you get <InlineMath ma
 
 ## Heat Pumps and Refrigerators
 
-Run a heat engine backwards and you get a **heat pump**: work <InlineMath math="W" /> is used to take heat <InlineMath math="Q_c" /> from a cold place and give <InlineMath math="Q_h = Q_c + W" /> to a hot place. The second law still holds, because that uphill flow is paid for with work. Fridges and air conditioners use this to cool things down, and heat pump heaters use it to warm a room. How well they do it is measured by the **coefficient of performance**:
+Run a heat engine backwards and you get a **heat pump**: work <InlineMath math="W" /> is used to take heat <InlineMath math="Q_c" /> from a cold place and give <InlineMath math="Q_h = Q_c + W" /> to a hot place. The second law still holds, because that uphill flow is paid for with work.
+
+Fridges and air conditioners use this to cool things down, and heat pump heaters use it to warm a room. How well they do it is measured by the **coefficient of performance**:
 
 <MathContainer>
 <BlockMath math="\text{COP}_R = \frac{Q_c}{W}" />
 <BlockMath math="\text{COP}_{hp} = \frac{Q_h}{W} = \text{COP}_R + 1" />
 </MathContainer>
 
-Say a fridge compressor uses <InlineMath math="100\text{ J}" /> of work to pull <InlineMath math="300\text{ J}" /> of heat out of the fridge. Then <InlineMath math="\text{COP}_R = 300/100 = 3" />, and the heat released into the kitchen is <InlineMath math="300 + 100 = 400\text{ J}" />. If those <InlineMath math="400\text{ J}" /> are what you want, for example to warm a room, then <InlineMath math="\text{COP}_{hp} = 4" />.
+Say a fridge compressor uses <InlineMath math="100\text{ J}" /> of work to pull <InlineMath math="300\text{ J}" /> of heat out of the fridge. The coefficient of performance and the heat released into the kitchen follow:
+
+<MathContainer>
+  <BlockMath math="\text{COP}_R = 300/100 = 3" />
+  <BlockMath math="300 + 100 = 400\text{ J}" />
+</MathContainer>
+
+If those <InlineMath math="400\text{ J}" /> are what you want, for example to warm a room, then <InlineMath math="\text{COP}_{hp} = 4" />.
 
 A Carnot engine run backwards sets the limit, <InlineMath math="\text{COP}_R = T_c/(T_h - T_c)" />. For a freezer at <InlineMath math="-18^\circ\text{C} = 255\text{ K}" /> in a kitchen at <InlineMath math="30^\circ\text{C} = 303\text{ K}" />, the limit is <InlineMath math="255/48 = 5.31" />, so the fridge above sits below it, as the second law requires. The bigger the temperature gap, the smaller that limit. That's why a heat pump has to work harder when the air outside is very cold.
 
 ## Engines and a Warming Climate
 
-Go back to that coal plant. Every second, <InlineMath math="620\text{ MJ}" /> of waste heat goes into a river, the sea or the air through a cooling tower, and every hour the plant burns about <InlineMath math="150" /> tonnes of coal. The waste heat warms the surroundings near the plant. The climate as a whole is warming mainly because of greenhouse gases: according to the [IPCC synthesis report of 2023](https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/), human activities, through greenhouse gas emissions, have raised Earth's surface temperature by about <InlineMath math="1.1^\circ\text{C}" /> compared with 1850 to 1900.
+Go back to that coal plant. Every second, <InlineMath math="620\text{ MJ}" /> of waste heat goes into a river, the sea or the air through a cooling tower, and every hour the plant burns about <InlineMath math="150" /> tonnes of coal. The waste heat warms the surroundings near the plant.
+
+The climate as a whole is warming mainly because of greenhouse gases: according to the [IPCC synthesis report of 2023](https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/), human activities, through greenhouse gas emissions, have raised Earth's surface temperature by about <InlineMath math="1.1^\circ\text{C}" /> compared with 1850 to 1900.
 
 The second law ties the two together. Every fuel-burning plant has to give out heat, so **efficiency sets how much fuel is burned**, and how much carbon dioxide is released, for each joule of electricity. If the plant reached <InlineMath math="45\%" />, the same <InlineMath math="380\text{ MW}" /> of electricity would need only <InlineMath math="380/0.45 = 844.4\text{ MW}" /> of heat:
 
@@ -166,4 +182,6 @@ The second law ties the two together. Every fuel-burning plant has to give out h
 
 That's <InlineMath math="15.6\%" /> less coal, about <InlineMath math="23" /> tonnes saved every hour. The Carnot limit for this steam, <InlineMath math="62.7\%" />, is still above <InlineMath math="45\%" />, so the second law allows it, and hotter steam would raise that limit further.
 
-Coolers follow the same rule in the other direction. An air conditioner with <InlineMath math="\text{COP}_R = 3" /> moves <InlineMath math="3\text{ J}" /> of heat for every <InlineMath math="1\text{ J}" /> of electricity, and that electricity often comes from a heat engine that gives out heat and carbon dioxide. The coolant matters too: many air conditioners and fridges use hydrofluorocarbons (HFCs), greenhouse gases whose production is being cut step by step under the [Kigali Amendment to the Montreal Protocol](https://ozone.unep.org/treaties/montreal-protocol/amendments/kigali-amendment-2016-amendment-montreal-protocol-agreed).
+Coolers follow the same rule in the other direction. An air conditioner with <InlineMath math="\text{COP}_R = 3" /> moves <InlineMath math="3\text{ J}" /> of heat for every <InlineMath math="1\text{ J}" /> of electricity, and that electricity often comes from a heat engine that gives out heat and carbon dioxide.
+
+The coolant matters too: many air conditioners and fridges use hydrofluorocarbons (HFCs), greenhouse gases whose production is being cut step by step under the [Kigali Amendment to the Montreal Protocol](https://ozone.unep.org/treaties/montreal-protocol/amendments/kigali-amendment-2016-amendment-montreal-protocol-agreed).

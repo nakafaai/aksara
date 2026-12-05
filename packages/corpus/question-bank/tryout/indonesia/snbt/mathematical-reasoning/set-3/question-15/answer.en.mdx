@@ -1,14 +1,31 @@
+# Given
+
+- Vertical height is **<InlineMath math="H=288\text{ cm}" />**, with step rise <InlineMath math="R=\tfrac{288}{n}" /> (fractions allowed) and <InlineMath math="n-1" /> treads.
+- A valid stair must meet both the **rise rule <InlineMath math="15\le R\le18" />** and the **step rule <InlineMath math="62\le2R+T\le66" />**.
+- **Four statements** about step counts, tread widths, and horizontal length are to be judged true or false.
+
+# Asked
+
+Which of the four statements are true and which are false?
+
+# Solution
+
+> A stair design is valid only when it satisfies both the rise rule and the step rule together, so failing either rule disqualifies it immediately.
+
 Every statement is checked with the same two rules, but **each one hides a different trap**. For <InlineMath math="n" /> steps, first work out <InlineMath math="R=\tfrac{288}{n}" />, check the rise rule, then check the step rule <InlineMath math="62\le2R+T\le66" />.
 
-# The first statement
+## The first statement
 
-With <InlineMath math="18" /> steps, <InlineMath math="R=\tfrac{288}{18}=16" />, so the rise rule holds. Now check the step rule for <InlineMath math="T=28" />.
+With <InlineMath math="18" /> steps, the rise rule holds. Now check the rise and the step rule for <InlineMath math="T=28" />.
 
-<BlockMath math="2\cdot16+28=60<62" />
+<BlockMath math="\begin{aligned}
+R &= \frac{288}{18} = 16 \\
+2\cdot16+28 &= 60 < 62
+\end{aligned}" />
 
 The stride is **too short for the lower limit of the step rule**. The allowed width for <InlineMath math="R=16" /> is <InlineMath math="30\le T\le34" />, so a <InlineMath math="28\text{ cm}" /> tread really can't be used. The first statement is **true**.
 
-# The second statement
+## The second statement
 
 With <InlineMath math="19" /> steps, <InlineMath math="R=\tfrac{288}{19}" />, about <InlineMath math="15.16" />. That isn't a whole number, but the information says **<InlineMath math="R" /> may be a fraction**, and its value lies between <InlineMath math="15" /> and <InlineMath math="18" />.
 
@@ -19,11 +36,18 @@ With <InlineMath math="19" /> steps, <InlineMath math="R=\tfrac{288}{19}" />, ab
 
 For example, <InlineMath math="T=32" /> lies inside that range, so such a design exists. The second statement is **true**.
 
-# The third statement
+## The third statement
 
-Try the step rule first: <InlineMath math="R=\tfrac{288}{20}=14.4" />, so <InlineMath math="2R+T=28.8+34=62.8" />, which meets the step rule. But **the rise rule fails**, because <InlineMath math="14.4<15" />. One failed rule is enough to reject a design, so the third statement is **false**.
+Check the rise and the step rule for <InlineMath math="n=20" /> and <InlineMath math="T=34" />.
 
-# The fourth statement
+<BlockMath math="\begin{aligned}
+R &= \frac{288}{20} = 14.4 \\
+2R+T &= 28.8+34 = 62.8
+\end{aligned}" />
+
+The value <InlineMath math="62.8" /> meets the step rule. But **the rise rule fails**, because <InlineMath math="14.4<15" />. One failed rule is enough to reject a design, so the third statement is **false**.
+
+## The fourth statement
 
 With <InlineMath math="16" /> steps, <InlineMath math="R=18" />, and <InlineMath math="2\cdot18+28=64" /> lies between <InlineMath math="62" /> and <InlineMath math="66" />, so both rules hold. For the length, remember that **the floor above doesn't count as a tread**, so there are <InlineMath math="16-1=15" /> treads.
 
@@ -46,4 +70,8 @@ The chart below places the value of <InlineMath math="2R+T" /> for all four desi
   valueLabel="Stride (cm)"
 />
 
-So the first statement is true, the second is true, the third is false, and the fourth is true.
+The chart shows that landing inside the <InlineMath math="62" /> to <InlineMath math="66" /> band is not enough on its own, since the third design still fails the rise rule.
+
+# Answer
+
+**The first statement is true, the second is true, the third is false, and the fourth is true**.

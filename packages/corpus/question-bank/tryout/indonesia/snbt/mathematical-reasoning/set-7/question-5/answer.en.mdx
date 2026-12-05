@@ -1,6 +1,18 @@
-You're looking for all the money Ayu receives: her manager's salary plus her part of the shared profit. The plan: work out each owner's capital-months, find the shared profit by **taking the deductions in the right order**, then take Ayu's part and add her salary.
+# Given
 
-# Capital months for each owner
+Ayu, Bima, and Citra run a coffee shop for one year with start-of-month capital changes: Ayu puts in <InlineMath math="\text{Rp}40" /> million (January) then withdraws <InlineMath math="\text{Rp}20" /> million (April), Bima puts in <InlineMath math="\text{Rp}30" /> million (January) then adds <InlineMath math="\text{Rp}10" /> million (July), and Citra puts in <InlineMath math="\text{Rp}90" /> million (May).
+
+From **<InlineMath math="\text{Rp}252" /> million net profit**, Ayu takes <InlineMath math="\text{Rp}1" /> million per month for <InlineMath math="12" /> months, <InlineMath math="10\%" /> of the remainder goes to reserves, and the rest is split by **capital-months**.
+
+# Asked
+
+What is the total amount of money Ayu receives from the year's net profit, including her manager's salary?
+
+# Solution
+
+> Weight every owner's capital by the months it stayed invested, then peel off the salary and reserve in exact order before taking Ayu's share.
+
+## Capital months for each owner
 
 Capital-months measure how much money was invested and for how long it worked. **Every time the capital changes, count the stretch before and after the change separately**.
 
@@ -27,7 +39,9 @@ The chart below draws the capital invested each month. **Capital-months are the 
   valueLabel="Capital (million rupiah)"
 />
 
-# The shared profit
+Reading the monthly bars together, Citra's eight months at <InlineMath math="90" /> million match Ayu and Bima combined, giving Citra exactly half of all <InlineMath math="1{,}440" /> capital-months.
+
+## The shared profit
 
 The order matters: **Ayu's salary comes out first, and the reserve is then taken from what's left**.
 
@@ -39,7 +53,7 @@ The order matters: **Ayu's salary comes out first, and the reserve is then taken
 
 All amounts here are in millions of rupiah.
 
-# What Ayu receives
+## What Ayu receives
 
 Ayu's part is <InlineMath math="\frac{5}{24}" /> of the shared profit. **You still have to add her manager's salary**, because the question asks for all the money Ayu receives.
 
@@ -48,13 +62,28 @@ Ayu's part is <InlineMath math="\frac{5}{24}" /> of the shared profit. **You sti
 \text{all of Ayu's money} &= 45+12=57
 \end{aligned}" />
 
-As a check, Bima gets <InlineMath math="\frac{7}{24}\cdot216=63" /> and Citra gets <InlineMath math="\frac{12}{24}\cdot216=108" />. Together that's <InlineMath math="45+63+108=216" />, and <InlineMath math="216+12+24=252" />, exactly the net profit.
+As a check, calculate Bima's and Citra's shares and add back the salary and reserve.
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+\text{Bima} &= \frac{7}{24}\cdot216=63,\qquad \text{Citra}=\frac{12}{24}\cdot216=108 \\
+45+63+108 &= 216,\qquad 216+12+24=252
+\end{aligned}" />
 
-- <InlineMath math="\text{Rp}60" /> million comes from counting Citra's money for <InlineMath math="7" /> months (December minus May). The total becomes <InlineMath math="1{,}350" />, Ayu's part <InlineMath math="216\cdot\frac{300}{1{,}350}=48" />, and then the salary is added.
+The sum recovers the exact <InlineMath math="252" /> million net profit.
+
+## The wrong options
+
+- <InlineMath math="\text{Rp}60" /> million comes from counting Citra's money for <InlineMath math="7" /> months (December minus May). The total becomes <InlineMath math="1{,}350" />, which inflates Ayu's share to <InlineMath math="48" /> million before adding her salary.
+
+  <BlockMath math="216\cdot\frac{300}{1{,}350}=48" />
+
 - <InlineMath math="\text{Rp}62" /> million comes from forgetting the reserve, so <InlineMath math="240" /> million is shared and Ayu's part is <InlineMath math="50" /> million.
-- <InlineMath math="\text{Rp}76" /> million comes from ignoring Ayu's withdrawal. Her capital-months become <InlineMath math="480" />, the total <InlineMath math="1{,}620" />, and her part <InlineMath math="216\cdot\frac{480}{1{,}620}=64" />.
+- <InlineMath math="\text{Rp}76" /> million comes from ignoring Ayu's withdrawal. Her capital-months become <InlineMath math="480" /> and the total becomes <InlineMath math="1{,}620" />, pushing her share up to <InlineMath math="64" /> million.
+
+  <BlockMath math="216\cdot\frac{480}{1{,}620}=64" />
+
 - <InlineMath math="\text{Rp}84" /> million comes from splitting the shared profit equally, <InlineMath math="216\div3=72" />, and then adding the salary. That split **ignores the capital-months**.
 
-So Ayu receives <InlineMath math="\text{Rp}57" /> million in total.
+# Answer
+
+Ayu receives a total of **<InlineMath math="\text{Rp}57" /> million**, including her manager's salary.

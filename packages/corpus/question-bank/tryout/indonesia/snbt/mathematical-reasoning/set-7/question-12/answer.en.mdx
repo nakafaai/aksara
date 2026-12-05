@@ -1,6 +1,16 @@
-You're looking for how much water is removed before the tank is refilled with fresh water. The plan: work out the state of the tank after the trip, decide **how much salt may stay**, then find the amount of water to remove to get there.
+# Given
 
-# The tank after the trip
+A full <InlineMath math="120\text{ liter}" /> tank starting at **<InlineMath math="36\text{ g/L}" />** is left untouched for <InlineMath math="6" /> days (<InlineMath math="4\text{ liters}" /> evaporate daily). On returning, the owner drains some tank water and refills to full with **fresh water (<InlineMath math="0\text{ g/L}" />)** to hit exactly **<InlineMath math="33\text{ g/L}" />**.
+
+# Asked
+
+How many liters of aquarium water must the owner remove before refilling with fresh water?
+
+# Solution
+
+> Compute the concentrated salinity after evaporation first, then find how many liters of that concentrated water must be drained so the remaining salt matches <InlineMath math="33\text{ g/L}" /> once refilled.
+
+## The tank after the trip
 
 When full, the tank holds <InlineMath math="120\cdot36=4{,}320" /> grams of salt. Over <InlineMath math="6" /> days, <InlineMath math="6\cdot4=24\text{ liters}" /> evaporate, so <InlineMath math="96\text{ liters}" /> are left. **The salt doesn't evaporate**, so the salinity goes up.
 
@@ -8,11 +18,11 @@ When full, the tank holds <InlineMath math="120\cdot36=4{,}320" /> grams of salt
 
 The water that gets removed later is at <InlineMath math="45\text{ g/L}" />, not <InlineMath math="36\text{ g/L}" />.
 
-# How much salt may stay
+## How much salt may stay
 
 In the end the tank is full again, <InlineMath math="120\text{ liters}" /> at <InlineMath math="33\text{ g/L}" />, so it holds <InlineMath math="120\cdot33=3{,}960" /> grams of salt. **Fresh water brings no salt**, so all of that salt must already be in the tank before the refill.
 
-# The water to remove
+## The water to remove
 
 Say <InlineMath math="x\text{ liters}" /> are removed. **Each liter removed carries <InlineMath math="45" /> grams of salt**.
 
@@ -22,7 +32,9 @@ Say <InlineMath math="x\text{ liters}" /> are removed. **Each liter removed carr
 x &= 8
 \end{aligned}" />
 
-As a check, <InlineMath math="96-8=88\text{ liters}" /> remain at <InlineMath math="45\text{ g/L}" />, which is <InlineMath math="88\cdot45=3{,}960" /> grams of salt. Then <InlineMath math="32\text{ liters}" /> of fresh water fill it to <InlineMath math="120\text{ liters}" />, and <InlineMath math="\frac{3{,}960}{120}=33\text{ g/L}" />.
+As a check, <InlineMath math="96-8=88\text{ liters}" /> remain at <InlineMath math="45\text{ g/L}" />, which holds <InlineMath math="88\cdot45=3{,}960" /> grams of salt. Adding <InlineMath math="32\text{ liters}" /> of fresh water fills the tank to <InlineMath math="120\text{ liters}" /> and restores the exact target salinity.
+
+<BlockMath math="\frac{3{,}960}{120}=33\text{ g/L}" />
 
 The chart below works out the final salinity for several amounts of water removed. Every <InlineMath math="4" /> liters removed lowers the final salinity by <InlineMath math="1.5\text{ g/L}" />, and **the <InlineMath math="8" />-liter bar touches the target line exactly**.
 
@@ -39,11 +51,15 @@ The chart below works out the final salinity for several amounts of water remove
   valueLabel="Salinity (g/L)"
 />
 
-# The wrong options
+The steady drop of <InlineMath math="1.5\text{ g/L}" /> per <InlineMath math="4\text{ liters}" /> hits the <InlineMath math="33\text{ g/L}" /> line cleanly at <InlineMath math="8\text{ liters}" />, while draining any more pulls the tank below the safe floor.
+
+## The wrong options
 
 - <InlineMath math="10\text{ liters}" /> comes from **ignoring evaporation**, so the water is removed from <InlineMath math="120\text{ liters}" /> at <InlineMath math="36\text{ g/L}" />.
 - <InlineMath math="25.6\text{ liters}" /> comes from assuming the tank is only filled back up to <InlineMath math="96\text{ liters}" />, when the refill makes it a full <InlineMath math="120\text{ liters}" />.
 - <InlineMath math="32\text{ liters}" /> is the amount of fresh water added, <InlineMath math="8+24" />, not the amount removed.
 - <InlineMath math="88\text{ liters}" /> is the amount of old water that stays in the tank.
 
-So <InlineMath math="8\text{ liters}" /> of tank water have to be removed.
+# Answer
+
+The owner must remove **<InlineMath math="8\text{ liters}" />** of aquarium water before refilling.

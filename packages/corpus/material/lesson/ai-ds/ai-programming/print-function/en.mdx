@@ -13,6 +13,8 @@ The built-in `print()` function <Highlight>writes a text representation of value
 
 The print function belongs to the built-in function category, just like `len()`, `abs()`, and `round()`. This means you don't need to import additional modules to use it.
 
+> Treat `print()` as an inspection window into a running program. You can check any variable mid-execution without altering the data stored in memory.
+
 ## Basic Print Function Syntax
 
 The complete print function syntax has several **output parameters** to control how output is displayed.
@@ -91,6 +93,8 @@ The `sep` value determines the exact characters written between adjacent objects
   ]}
   chartConfig={{ value: { label: "Characters", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Changing `sep` leaves the argument values intact while scaling the output width by the number of gaps between adjacent arguments.
 
 ## End Parameter
 
@@ -186,6 +190,8 @@ This picture runs `print("A", "B", "C", sep="-")`, then `print("x", end=" ")`, t
   }}
 />
 
+Because `end=" "` replaces the default line break, the second and third calls share a single line until the final newline closes it.
+
 ## Displaying Various Data Types
 
 `print()` accepts objects of many types and obtains their **human-readable string representation** before writing it. Custom classes can control that representation with `__str__()`.
@@ -240,6 +246,8 @@ One `print()` call can accept values of different types, convert each value to t
   ]}
   chartConfig={{ value: { label: "Characters", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+Even a tiny two-item list like `[1, 2]` takes six characters on screen because its brackets, comma, and space are written alongside the digits.
 
 ## Output Formatting Techniques
 

@@ -1,6 +1,18 @@
-Kamu mencari banyak relawan per pos yang cukup untuk kelima pos sekaligus. Setiap pos punya waktu mengisi dan target gelas yang berbeda, jadi rencananya begini: hitung waktu mengisi setiap pos, hitung gelas yang harus sudah terisi, cari relawan yang diperlukan setiap pos, lalu **ambil kebutuhan terbesar**.
+# Diketahui
 
-# Waktu mengisi di setiap pos
+Lomba dimulai pukul 06.00 dengan pelari tercepat menempuh <InlineMath math="1\text{ km}" /> setiap <InlineMath math="3" /> menit, sedangkan relawan mulai mengisi pukul 05.45 dengan kecepatan **<InlineMath math="4" /> gelas per menit per relawan**.
+
+Pos <InlineMath math="1" /> sampai pos <InlineMath math="5" /> berada di jarak <InlineMath math="2" />, <InlineMath math="6" />, <InlineMath math="10" />, <InlineMath math="14" />, dan <InlineMath math="18\text{ km}" /> dengan gelas rencana <InlineMath math="1{.}320" />, <InlineMath math="1{.}298" />, <InlineMath math="2{.}508" />, <InlineMath math="2{.}420" />, dan <InlineMath math="2{.}310" /> gelas, dan minimal <InlineMath math="40\%" /> gelas rencana harus sudah terisi saat pelari tercepat tiba.
+
+# Ditanyakan
+
+Paling sedikit berapa relawan yang harus ditempatkan dengan jumlah sama di setiap pos agar syarat pengisian terpenuhi di kelima pos?
+
+# Penyelesaian
+
+> Hitung durasi mengisi, kapasitas satu relawan, dan target empat puluh persen gelas rencana untuk tiap pos secara terpisah, lalu pilih kebutuhan relawan tertinggi sebagai standar semua pos.
+
+## Waktu mengisi di setiap pos
 
 Relawan mulai pukul 05.45, yaitu <InlineMath math="15" /> menit sebelum start. Pelari tercepat tiba di jarak <InlineMath math="d" /> km setelah <InlineMath math="3d" /> menit. Jadi **waktu mengisi di setiap pos** adalah <InlineMath math="15+3d" /> menit, dan satu relawan mengisi <InlineMath math="4" /> gelas setiap menit.
 
@@ -12,7 +24,7 @@ Relawan mulai pukul 05.45, yaitu <InlineMath math="15" /> menit sebelum start. P
 | <InlineMath math="4" /> | <InlineMath math="14\text{ km}" /> | <InlineMath math="15+42=57" /> menit | <InlineMath math="4\cdot57=228" /> |
 | <InlineMath math="5" /> | <InlineMath math="18\text{ km}" /> | <InlineMath math="15+54=69" /> menit | <InlineMath math="4\cdot69=276" /> |
 
-# Gelas yang harus sudah terisi
+## Gelas yang harus sudah terisi
 
 Gelas rencana setiap pos adalah <InlineMath math="1{.}320" />, <InlineMath math="1{.}298" />, <InlineMath math="2{.}508" />, <InlineMath math="2{.}420" />, dan <InlineMath math="2{.}310" />, yaitu perkiraan pemakaian ditambah cadangan <InlineMath math="10\%" />. Yang wajib terisi hanya **paling sedikit empat puluh persen gelas rencana**.
 
@@ -22,7 +34,7 @@ Gelas rencana setiap pos adalah <InlineMath math="1{.}320" />, <InlineMath math=
 40\%\cdot2{.}310&=924
 \end{aligned}" />
 
-# Relawan untuk setiap pos
+## Relawan untuk setiap pos
 
 Banyak relawan di suatu pos adalah gelas wajib dibagi gelas oleh satu relawan, lalu **dibulatkan ke atas**, karena relawan tidak bisa dipecah.
 
@@ -34,9 +46,7 @@ Banyak relawan di suatu pos adalah gelas wajib dibagi gelas oleh satu relawan, l
 | <InlineMath math="4" /> | <InlineMath math="968:228=4{,}24\ldots" /> | <InlineMath math="5" /> |
 | <InlineMath math="5" /> | <InlineMath math="924:276=3{,}34\ldots" /> | <InlineMath math="4" /> |
 
-Setiap pos mendapat banyak relawan yang sama, jadi banyaknya harus cukup untuk pos yang paling berat. **Pos yang paling berat adalah pos <InlineMath math="1" />**, karena waktunya paling singkat, walaupun gelasnya jauh lebih sedikit daripada pos <InlineMath math="3" />.
-
-Grafik berikut menggambar relawan yang diperlukan setiap pos. **Batang tertinggi justru di pos <InlineMath math="1" />**, karena waktu mengisinya paling singkat, jadi angka itulah yang harus dipakai untuk semua pos.
+Setiap pos mendapat banyak relawan yang sama, jadi banyaknya harus cukup untuk pos yang paling berat. **Pos yang paling berat adalah pos <InlineMath math="1" />**, karena waktunya paling singkat, walaupun gelasnya jauh lebih sedikit daripada pos <InlineMath math="3" />. Grafik berikut menampilkan kebutuhan relawan kelima pos.
 
 <Chart
   title={<>Relawan yang diperlukan setiap pos agar <InlineMath math="40\%" /> gelas rencana sudah terisi</>}
@@ -47,11 +57,20 @@ Grafik berikut menggambar relawan yang diperlukan setiap pos. **Batang tertinggi
   valueLabel="Banyak relawan"
 />
 
-# Pemeriksaan di pos pertama
+Grafik memperlihatkan bahwa **batang tertinggi justru berada di pos <InlineMath math="1" /> dengan <InlineMath math="7" /> relawan**, karena jendela waktu <InlineMath math="21" /> menit yang sempit menentukan batas minimal bagi semua pos.
 
-Dengan <InlineMath math="7" /> relawan, pos <InlineMath math="1" /> mengisi <InlineMath math="7\cdot84=588\ge528" /> gelas. Dengan <InlineMath math="6" /> relawan, pos <InlineMath math="1" /> hanya mengisi <InlineMath math="6\cdot84=504<528" /> gelas, jadi **enam relawan belum cukup**. Pos lain memerlukan paling banyak <InlineMath math="6" /> relawan, jadi <InlineMath math="7" /> relawan juga cukup di sana.
+## Pemeriksaan di pos pertama
 
-# Jawaban yang sering muncul
+Uji langsung hasil pengisian di pos <InlineMath math="1" /> untuk <InlineMath math="7" /> dan <InlineMath math="6" /> relawan terhadap target <InlineMath math="528" /> gelas.
+
+<BlockMath math="\begin{aligned}
+7\text{ relawan: } 7\cdot84 &= 588 \ge 528\\
+6\text{ relawan: } 6\cdot84 &= 504 < 528
+\end{aligned}" />
+
+Terlihat bahwa **enam relawan belum cukup** untuk pos <InlineMath math="1" />, sedangkan pos lain memerlukan paling banyak <InlineMath math="6" /> relawan, sehingga <InlineMath math="7" /> relawan memenuhi semua pos.
+
+## Jawaban yang sering muncul
 
 Jawaban-jawaban ini **memeriksa pos yang salah atau memakai waktu dan target yang salah**.
 
@@ -59,4 +78,6 @@ Jawaban-jawaban ini **memeriksa pos yang salah atau memakai waktu dan target yan
 - Jawaban <InlineMath math="22" /> lupa bahwa relawan sudah mengisi <InlineMath math="15" /> menit sebelum start, sehingga pos <InlineMath math="1" /> seolah hanya punya <InlineMath math="6" /> menit.
 - Jawaban <InlineMath math="16" /> mengisi semua gelas rencana sebelum pelari pertama tiba, padahal yang wajib hanya <InlineMath math="40\%" />.
 
-Jadi, panitia harus menempatkan paling sedikit <InlineMath math="7" /> relawan di setiap pos.
+# Jawaban
+
+**Panitia harus menempatkan paling sedikit <InlineMath math="7" /> relawan di setiap pos**.

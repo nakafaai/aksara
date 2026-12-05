@@ -9,23 +9,29 @@ export const metadata = {
 
 ## Bentuk Kuadratik dengan Matriks Simetri
 
-Persamaan kuadratik yang ada <Highlight>sebutan silang</Highlight> tidak terus menunjukkan arah utamanya. Bentuk kuadratiknya mengumpulkan pekali dalam satu matriks simetri, dan vektor eigen matriks itu memberikan arah utama tersebut. Dalam dua dimensi, katakan
+Persamaan kuadratik yang ada <Highlight>sebutan silang</Highlight> tidak terus menunjukkan arah utamanya. Bentuk kuadratiknya mengumpulkan pekali dalam satu matriks simetri, dan vektor eigen matriks itu memberikan arah utama itu. Dalam dua dimensi, katakan
 
 <MathContainer>
 <BlockMath math="A = \begin{pmatrix} a & b/2 \\ b/2 & c \end{pmatrix}" />
 </MathContainer>
 
-Oleh sebab <InlineMath math="A" /> nyata dan simetri, matriks ini mempunyai nilai eigen nyata <InlineMath math="\lambda_1,\lambda_2" /> dan asas eigen ortonormal <InlineMath math="v_1,v_2" />. Masukkan vektor eigen itu ke dalam <InlineMath math="S=(v_1\quad v_2)" />. Maka <InlineMath math="S^TS=I" /> dan <InlineMath math="S^TAS=\operatorname{diag}(\lambda_1,\lambda_2)" />.
+Oleh sebab <InlineMath math="A" /> nyata dan simetri, matriks ini mempunyai nilai eigen nyata <InlineMath math="\lambda_1,\lambda_2" /> dan asas eigen ortonormal <InlineMath math="v_1,v_2" />. Menyusun vektor eigen itu ke dalam <InlineMath math="S=(v_1\quad v_2)" /> memberikan
 
-Untuk persamaan <InlineMath math="x^TAx+p^Tx+f=0" />, guna koordinat yang diputar <InlineMath math="\xi=S^Tx" /> dan pekali linear yang diputar <InlineMath math="(\delta,\epsilon)^T=S^Tp" />. Sebutan silang pun hilang:
+<BlockMath math="S^T S = I, \qquad S^T A S = \operatorname{diag}(\lambda_1, \lambda_2)" />
+
+Sekarang ambil persamaan kuadratik am dengan koordinat yang diputar <InlineMath math="\xi=S^Tx" /> dan pekali linear yang diputar <InlineMath math="(\delta,\epsilon)^T=S^Tp" />:
+
+<BlockMath math="x^T A x + p^T x + f = 0" />
+
+Penggantian <InlineMath math="x = S\xi" /> melenyapkan sebutan silang sepenuhnya:
 
 <MathContainer>
 <BlockMath math="\lambda_1 \xi_1^2 + \lambda_2 \xi_2^2 + \delta \xi_1 + \epsilon \xi_2 + f = 0" />
 </MathContainer>
 
-## Penyempurnaan Kuasa Dua
+## Memusatkan Bentuk Kuadratik
 
-Untuk kedua-dua pemboleh ubah dengan <InlineMath math="\lambda_1, \lambda_2 \neq 0" />, kita sempurnakan kuasa dua bagi setiap satu secara berasingan:
+Untuk kedua-dua pemboleh ubah dengan <InlineMath math="\lambda_1, \lambda_2 \neq 0" />, kita sempurnakan kuasa dua bagi setiap satu secara berasingan.
 
 Beri nama kepada kurungan kuasa dua sempurna supaya **sebutan yang ditambah dan ditolak** kekal kelihatan:
 
@@ -58,6 +64,8 @@ Maka
 
 Tanda <InlineMath math="\lambda_1" />, <InlineMath math="\lambda_2" /> dan <InlineMath math="\gamma" /> menentukan sama ada set penyelesaian nyata ialah elips, hiperbola, parabola, keratan kon merosot, atau set kosong. Dua kes seterusnya menganggap <InlineMath math="\gamma>0" />.
 
+> Setiap keratan kon yang condong sebenarnya hanya tersembunyi di sebalik putaran dan anjakan. Pempenjuruan <InlineMath math="A" /> melenyapkan sebutan silang, lalu penyempurnaan kuasa dua memusatkan lengkung di asalan supaya tanda nilai eigen terus menamakan bentuknya.
+
 ## Pengelasan Lengkung
 
 Dengan **pemalar selepas translasi yang positif** <InlineMath math="\gamma" />, dua nilai eigen bukan sifar yang sama-sama positif memberikan elips, manakala tanda yang berlawanan memberikan hiperbola. Jika ada nilai eigen sifar, kamu perlu semak sebutan linear yang tinggal: hasilnya parabola hanya apabila sebutan itu bukan sifar.
@@ -70,7 +78,9 @@ Jika <InlineMath math="\lambda_1 > 0" /> dan <InlineMath math="\lambda_2 > 0" />
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} + \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-Panjang separuh paksinya ialah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> pada arah <InlineMath math="v_1" /> dan <InlineMath math="r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" /> pada arah <InlineMath math="v_2" />.
+Panjang separuh paksi pada arah <InlineMath math="v_1" /> dan <InlineMath math="v_2" /> ialah
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" />
 
 <MathVisual
   title={<>Visualisasi Elips dalam Koordinat <InlineMath math="\xi_1, \xi_2" /></>}
@@ -98,6 +108,8 @@ Panjang separuh paksinya ialah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lamb
   }}
 />
 
+Lihat elips ini berdiri tegak mengikut paksi terputar <InlineMath math="\xi_1" /> dan <InlineMath math="\xi_2" /> di sekeliling pusatnya <InlineMath math="(m_1, m_2)" />. Setelah sebutan silang lenyap, diameter terpanjang dan terpendeknya sejajar tepat dengan arah vektor eigen.
+
 ### Nilai Eigen dengan Tanda Berlawanan
 
 Apabila <InlineMath math="\lambda_1 > 0" /> dan <InlineMath math="\lambda_2 < 0" />, keratan kon yang terbentuk ialah **hiperbola**:
@@ -106,7 +118,9 @@ Apabila <InlineMath math="\lambda_1 > 0" /> dan <InlineMath math="\lambda_2 < 0"
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} - \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-Panjang separuh paksinya ialah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> pada arah <InlineMath math="v_1" /> dan <InlineMath math="r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" /> pada arah <InlineMath math="v_2" />.
+Di sini panjang separuh paksi pada arah <InlineMath math="v_1" /> dan <InlineMath math="v_2" /> ialah
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" />
 
 <MathVisual
   title={<>Visualisasi Hiperbola dalam Koordinat <InlineMath math="\xi_1, \xi_2" /></>}
@@ -137,6 +151,8 @@ Panjang separuh paksinya ialah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lamb
     ],
   }}
 />
+
+Perhatikan dua cabang oren terbuka secara simetri merentasi <InlineMath math="\xi_1" /> di antara kedua-dua asimptot ungu. Geometri terbuka dua cabang ini terhasil terus daripada tanda berlawanan bagi <InlineMath math="\lambda_1" /> dan <InlineMath math="\lambda_2" />.
 
 ### Satu Nilai Eigen Sifar
 
@@ -185,6 +201,8 @@ Apabila kita selesaikan untuk <InlineMath math="\xi_2" />, **parabola itu terus 
   }}
 />
 
+Perhatikan lengkung tunggal ini terbuka sepanjang arah nilai eigen sifar <InlineMath math="\xi_2" /> sambil melengkung secara kuadratik dalam <InlineMath math="\xi_1" />. Tanpa sebutan kuadratik kedua, lengkung tidak menutup menjadi elips mahupun berpecah menjadi dua cabang.
+
 ## Memutar dan Mentranslasi Keratan Kon Dua Dimensi
 
 Pertimbangkan
@@ -201,7 +219,11 @@ Pasangan eigennya ialah
 <BlockMath math="S=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix},\qquad \xi=S^Tx" />
 </MathContainer>
 
-**Pusat dalam koordinat asal** ialah <InlineMath math="h=(1,-1)^T" /> kerana <InlineMath math="2Ah+p=0" />. Dalam koordinat yang diputar, <InlineMath math="m=S^Th=(1/\sqrt5,-3/\sqrt5)^T" />. Dengan <InlineMath math="\eta=\xi-m" />, persamaan itu menjadi
+**Pusat dalam koordinat asal** ialah <InlineMath math="h=(1,-1)^T" /> kerana <InlineMath math="2Ah+p=0" />. Memutar pusat ini menghasilkan
+
+<BlockMath math="m = S^T h = \left(\frac{1}{\sqrt{5}}, -\frac{3}{\sqrt{5}}\right)^T" />
+
+Dengan <InlineMath math="\eta=\xi-m" />, persamaan itu menjadi
 
 <MathContainer>
 <BlockMath math="6\eta_1^2+\eta_2^2=12" />
@@ -222,7 +244,12 @@ Jika persamaan yang sama ditulis unsur demi unsur, kita dapat:
 
 <BlockMath math="\sum_{j=1}^n\sum_{k=1}^n x_ja_{jk}x_k +\sum_{j=1}^n b_jx_j+c=0" />
 
-Jika <InlineMath math="A \in \mathbb{R}^{n \times n}" /> simetri dan <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" /> ialah asas ortonormal yang terdiri daripada vektor eigen dengan <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" />, maka matriks ortonormal <InlineMath math="S = (v_1 \quad \ldots \quad v_n)" /> membolehkan pempenjuruan <InlineMath math="A \cdot S = S \cdot \Lambda" /> atau <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />.
+Katakan <InlineMath math="A \in \mathbb{R}^{n \times n}" /> simetri dengan asas ortonormal vektor eigen <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" />. Menyusun vektor eigen ini sebagai lajur bagi matriks ortogon <InlineMath math="S" /> mempenjurukan <InlineMath math="A" />:
+
+<MathContainer>
+<BlockMath math="A \cdot v_i = \lambda_i \cdot v_i, \qquad S = (v_1 \quad \ldots \quad v_n)" />
+<BlockMath math="A \cdot S = S \cdot \Lambda, \qquad \Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />
+</MathContainer>
 
 Dalam koordinat yang diputar <InlineMath math="\xi=S^Tx" />, tulis <InlineMath math="\mu=S^Tb" />. Koordinat <InlineMath math="\xi\in\mathbb R^n" /> bagi titik pada <InlineMath math="Q" /> memenuhi:
 

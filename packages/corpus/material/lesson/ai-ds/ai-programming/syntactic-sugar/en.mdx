@@ -13,6 +13,8 @@ Syntactic sugar is <Highlight>concise notation</Highlight> for behavior that cou
 
 Python offers several compact forms for common patterns. They do not automatically make a program run faster, and they are not interchangeable in every detail. Choose the form that makes your intent easiest to understand.
 
+> The best code is not the shortest line on screen, it is the line a teammate can still understand in seconds six months later.
+
 ## List Comprehension
 
 A list comprehension creates a **new list from an iterable**. It can transform values, filter them, or combine both operations in one expression.
@@ -138,6 +140,8 @@ Run the list comprehension `[x**2 for x in range(-3, 4) if x % 2 == 0]` with you
   }}
 />
 
+Because the filter runs before the output expression, odd inputs are discarded first and only the three even numbers contribute values to the final list.
+
 ## Lambda Functions
 
 A lambda expression creates a **function object** without a `def` statement. It is most useful for a small function passed directly as an argument.
@@ -227,6 +231,8 @@ print(sorted_by_grade)  # Output: [('Charlie', 78), ('Alice', 85), ('Bob', 90)]`
     "call-6": <code>f(3) = 6</code>,
   }}
 />
+
+A function built with `lambda` behaves identically to one built with `def`, condensed into a single mapping expression.
 
 ## Other Syntactic Sugar Features
 
@@ -329,6 +335,8 @@ An augmented assignment computes with the old value and stores the result under 
   ]}
   chartConfig={{ value: { label: "Value", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Each augmented assignment feeds directly into the next, so swapping the order of any two steps produces a completely different final value for `x`.
 
 ## Syntax Comparison
 

@@ -24,7 +24,7 @@ const ReleaseSnapshotInputSchema = Schema.Struct({
 });
 
 /** Exact sources required to prepare structured state for one Git release. */
-export type ReleaseSnapshotInput = typeof ReleaseSnapshotInputSchema.Type;
+type ReleaseSnapshotInput = typeof ReleaseSnapshotInputSchema.Type;
 
 /** Replayable changed snapshots selected by one global release. */
 export interface PreparedReleaseSnapshots {

@@ -45,8 +45,6 @@ print("Dtype:", float_array.dtype)  # Ausgabe: Dtype: float64`
   ]}
 />
 
-### Spezifische numerische Datentypen
-
 NumPy bietet eine detaillierte Präzisionskontrolle mit **verschiedenen Größen numerischer Datentypen**:
 
 | Kategorie | Datentyp | Beschreibung | Wertebereich |
@@ -98,8 +96,6 @@ print(a)
   ]}
 />
 
-### Automatische Datentyperkennung
-
 NumPy erkennt Datentypen automatisch anhand der **bereitgestellten Elemente**:
 
 <CodeBlock
@@ -142,6 +138,8 @@ Die Zahl im Namen eines `dtype` ist die Anzahl der Bits pro Element, und `itemsi
   chartConfig={{ value: { label: "Byte pro Element", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
+Wer `float32` statt `float64` wählt, halbiert sofort den Speicher pro Element, während `complex128` den doppelten Platz von `float64` belegt.
+
 ## Attribute von NumPy Arrays
 
 Attribute beschreiben die **Array-Struktur**, ohne jeden Wert auszulesen: Form, Elementzahl, dtype und die von den Elementen belegten Bytes. `nbytes` misst den Elementspeicher, nicht den gesamten Speicher des Python-Prozesses oder die Metadaten des Array-Objekts.
@@ -173,8 +171,6 @@ print("Von den Elementen belegte Bytes:", a.nbytes)  # Ausgabe: Von den Elemente
     }
   ]}
 />
-
-### Attribute eines Arrays
 
 Ein Array beschreibt seinen eigenen Aufbau über Attribute. Die Tabelle nennt die **häufig gelesenen Attribute** und den Wert, den jedes für ein <InlineMath math="2 \times 3" />-Array liefert.
 
@@ -246,6 +242,8 @@ Dreh dieses Punktgitter, das für `np.zeros((2, 3, 4))` steht. Es hat zwei Schic
   }}
 />
 
+Die Reihenfolge der Zahlen in `shape` bildet jede Achse von den äußeren Schichten `axis 0` bis zu den Spalten `axis 2` ab, weshalb `size` immer dem Produkt aller Einträge in `shape` entspricht.
+
 ## Konvertierung und Bearbeitung von Datentypen
 
 Konvertiere, wenn der **benötigte Typ abweicht**, etwa wegen einer Funktionsanforderung oder zur Speicherersparnis. Dabei können Genauigkeit oder Nachkommastellen verloren gehen. Auch ganzzahlig gespeicherte Werte garantieren nicht, dass jede spätere Operation wieder Ganzzahlen liefert.
@@ -312,8 +310,6 @@ print("Memory saved percentage:", (memory_saved / large_array_int64.nbytes) * 10
     }
   ]}
 />
-
-### Detaillierte Datentypinformationen
 
 Am Attribut `itemsize` erkennst du unmittelbar den Zusammenhang zwischen Genauigkeit und **Speicherbedarf eines Arrays**.
 
@@ -393,6 +389,8 @@ for name, arr in arrays.items():
     "int-2": <code>2</code>,
   }}
 />
+
+Da Abschneiden Richtung null nicht dem Runden entspricht, rufe vor `astype(int)` gezielt `np.round()` oder `np.floor()` auf, wenn du kaufmännisch oder abwärts runden willst.
 
 ## Praktische Verwendung von Attributen von Arrays
 
@@ -538,3 +536,5 @@ for i, arr in enumerate(test_arrays):
     }
   ]}
 />
+
+> Prüfe `shape` und `dtype` direkt nach dem Laden von Rohdaten, damit stilles Abschneiden oder unnötiger Speicherverbrauch vor dem Modelltraining auffallen.

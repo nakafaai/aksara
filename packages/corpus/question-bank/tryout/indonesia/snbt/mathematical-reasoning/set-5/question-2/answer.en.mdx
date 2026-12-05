@@ -1,6 +1,18 @@
-You're looking for the largest number of visits that <InlineMath math="\text{Rp}1{,}000{,}000" /> can pay for within <InlineMath math="70" /> days. The plan: rank the ways to pay by the **lowest price per visit**, use the cheapest one as far as the money allows, then spend what's left on extra visits. Every price is written in thousands of rupiah, so <InlineMath math="1{,}000" /> means <InlineMath math="\text{Rp}1{,}000{,}000" />.
+# Given
 
-# Price per visit
+Rina has never been a member and has a **<InlineMath math="\text{Rp}1{,}000{,}000" /> budget** to visit as often as possible over the next **<InlineMath math="70" /> days** (at most one visit per day). She may combine day tickets (<InlineMath math="\text{Rp}40{,}000" />), <InlineMath math="10" />-visit cards (<InlineMath math="\text{Rp}250{,}000" />), and <InlineMath math="30" />-day memberships (<InlineMath math="\text{Rp}350{,}000" /> plus a **one-time <InlineMath math="\text{Rp}100{,}000" /> registration fee**).
+
+# Asked
+
+The maximum number of gym visits Rina can make within <InlineMath math="70" /> days on her budget.
+
+# Solution
+
+> Spend first on whichever option delivers the lowest cost per visit until the budget can no longer buy another full period, then put the leftover cash into the best remaining option.
+
+Rank the payment options by **lowest price per visit**, maximize the cheapest tier first, and convert the leftover money into extra visits. Prices use thousand-rupiah units so <InlineMath math="1{,}000" /> means <InlineMath math="\text{Rp}1{,}000{,}000" />.
+
+## Price per visit
 
 A day ticket costs <InlineMath math="40" /> per visit and a card <InlineMath math="250 \div 10 = 25" /> per visit. A membership used every day gives <InlineMath math="30" /> visits for <InlineMath math="350" />, and since <InlineMath math="12 \cdot 30=360" /> is more than <InlineMath math="350" />, it costs **less than <InlineMath math="12" /> per visit**. So a membership used every day is the cheapest, then the card, then the day ticket.
 
@@ -15,7 +27,9 @@ The chart below compares the price per visit of the three ways to pay. **The bar
   valueLabel="Price (thousand rupiah)"
 />
 
-# Number of membership periods
+The daily-use membership bar sits near <InlineMath math="11.7" /> thousand per visit, less than half the card rate (<InlineMath math="25" /> thousand) and under a third of a day ticket (<InlineMath math="40" /> thousand), proving memberships should be bought first.
+
+## Number of membership periods
 
 Rina has never been a member, so her first membership period **also pays the registration fee**. Work out the cost of <InlineMath math="2" /> and of <InlineMath math="3" /> periods:
 
@@ -26,7 +40,7 @@ Rina has never been a member, so her first membership period **also pays the reg
 
 The cost of <InlineMath math="3" /> periods goes past <InlineMath math="1{,}000" />, so Rina takes <InlineMath math="2" />. Those periods cover <InlineMath math="60" /> days, and she goes every day, which is <InlineMath math="60" /> visits.
 
-# Money and days left
+## Money and days left
 
 She has <InlineMath math="1{,}000-800=200" /> left and <InlineMath math="70-60=10" /> days left. A card costs <InlineMath math="250" />, so **the money left isn't enough for a card**. What she can buy is day tickets:
 
@@ -34,15 +48,20 @@ She has <InlineMath math="1{,}000-800=200" /> left and <InlineMath math="70-60=1
 
 She uses those tickets on <InlineMath math="5" /> of the <InlineMath math="10" /> remaining days, so they all fit. That's <InlineMath math="60+5=65" /> visits for exactly <InlineMath math="800+200=1{,}000" />.
 
-# Checking the other ways
+## Checking the other ways
 
 To be sure, compare with the **ways that use fewer memberships**:
 
-- With <InlineMath math="1" /> membership period for <InlineMath math="450" />, the other <InlineMath math="550" /> buys <InlineMath math="2" /> cards and <InlineMath math="1" /> day ticket (<InlineMath math="540" />). That's <InlineMath math="30+20+1=51" /> visits.
+- With <InlineMath math="1" /> membership period for <InlineMath math="450" />, the other <InlineMath math="550" /> buys <InlineMath math="2" /> cards and <InlineMath math="1" /> day ticket (<InlineMath math="540" />), yielding <InlineMath math="51" /> visits:
+
+  <BlockMath math="30+20+1=51\text{ visits}" />
+
 - Without a membership, <InlineMath math="1{,}000" /> buys exactly <InlineMath math="4" /> cards, which is <InlineMath math="40" /> visits.
 
 Both fall short of <InlineMath math="65" /> visits.
 
 The answer <InlineMath math="70" /> comes from forgetting the registration fee: <InlineMath math="2" /> periods then seem to cost <InlineMath math="700" />, the remaining <InlineMath math="300" /> buys <InlineMath math="1" /> card, and the total is <InlineMath math="60+10=70" />. The answer <InlineMath math="60" /> comes from not using the remaining <InlineMath math="200" /> at all.
 
-So Rina can visit at most <InlineMath math="65" /> times in those <InlineMath math="70" /> days.
+# Answer
+
+Rina can make at most **<InlineMath math="65" /> visits** within those <InlineMath math="70" /> days.

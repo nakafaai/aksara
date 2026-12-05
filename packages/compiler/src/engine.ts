@@ -52,6 +52,7 @@ import {
 import { createSourcePolicy } from "#compiler/policy/source";
 import { checkTreeVisuals } from "#compiler/tree/catalog";
 import { evaluateContentTree } from "#compiler/tree/evaluate";
+import { checkMarketingTree } from "#compiler/tree/marketing";
 
 type CompileRequestError =
   | Effect.Error<ReturnType<typeof decodeCompileDocumentRequest>>
@@ -227,6 +228,12 @@ export const compileValidatedContent = Effect.fn(
   });
   yield* checkTreeVisuals(contentTree, {
     contentKey: request.contentKey,
+    sourcePath: request.sourcePath,
+  });
+  yield* checkMarketingTree(contentTree, {
+    contentKey: request.contentKey,
+    metadata,
+    rendererDomain: request.rendererDomain,
     sourcePath: request.sourcePath,
   });
   yield* enforceContentByteLimit(

@@ -18,11 +18,11 @@ import {
 } from "#compiler/tree/runtime";
 
 /** Document identity that every serialization failure names. */
-export const TreeSiteSchema = Schema.Struct({
+const TreeSiteSchema = Schema.Struct({
   contentKey: ContentKeySchema,
   sourcePath: CorpusSourcePathSchema,
 });
-export type TreeSite = typeof TreeSiteSchema.Type;
+type TreeSite = typeof TreeSiteSchema.Type;
 
 /** The element and the prop that hold one value of the tree. */
 const ValueLocationSchema = Schema.Struct({

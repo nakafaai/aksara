@@ -2,7 +2,7 @@
 
 export const metadata = {
   title: "Vektoren und Koordinatensystem",
-    description: "Bestimme Punkte in zwei und drei Dimensionen und verbinde ihre Koordinaten mit Ortsvektoren, Verschiebungsvektoren und Karten.",
+  description: "Bestimme Punkte in zwei und drei Dimensionen und verbinde ihre Koordinaten mit Ortsvektoren, Verschiebungsvektoren und Karten.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-09-13",
@@ -15,7 +15,7 @@ Um die Position eines Objekts, etwa eines Flugzeugs, anzugeben, müssen wir zuer
 
 Das kartesische Koordinatensystem verwendet senkrechte Achsen, um die Position eines Punktes zu bestimmen.
 
-### Eine zweidimensionale Ebene
+### Zweidimensionale Ebene
 
 In **zwei Dimensionen** verwenden wir die <InlineMath math="x" />-Achse (horizontal) und die <InlineMath math="y" />-Achse (vertikal). Die Position eines Punktes wird als geordnetes Paar <InlineMath math="(x, y)" /> ausgedrückt, zum Beispiel Punkt <InlineMath math="P(3, 4)" />.
 
@@ -49,6 +49,8 @@ Das bedeutet, dass der Punkt <InlineMath math="P" /> vom Ursprung <InlineMath ma
     ],
   }}
 />
+
+Die gerichtete Strecke <InlineMath math="OP" /> verbindet den Ursprung direkt mit <InlineMath math="P(3, 4)" />, sodass die beiden Koordinaten des Endpunkts unmittelbar die Verschiebungskomponenten vom Ursprung liefern.
 
 ### Dreidimensionaler Raum
 
@@ -84,23 +86,19 @@ In einem häufig verwendeten räumlichen Modell können <InlineMath math="x" />,
   }}
 />
 
-## Unterschied zwischen Vektoren und Koordinaten
+Durch die dritte Koordinate <InlineMath math="z = 5" /> hebt sich die Pfeilspitze um <InlineMath math="5 \text{ Einheiten}" /> über die <InlineMath math="xy" />-Ebene hinaus und legt <InlineMath math="P(3, 4, 5)" /> eindeutig im Raum fest.
+
+## Koordinaten und Verschiebung
 
 Koordinaten geben die _Position_ eines Punktes in einem Koordinatensystem an. Ein **Vektor ungleich null** besitzt dagegen einen **Betrag** und eine **Richtung**. Stell dir eine Fliege vor, die vom Punkt <InlineMath math="P(3, 4)" /> zum Punkt <InlineMath math="Q(-2, -8)" /> fliegt. Ihre Verschiebung lässt sich durch einen Vektor darstellen.
 
-### Ortsvektor
+> Koordinaten benennen eine feste Adresse im Gitter, während ein Verschiebungsvektor die gerichtete Änderung zwischen Startadresse und Ziel festhält.
 
-Ein Vektor **vom Ursprung** <InlineMath math="O(0, 0)" /> zu einem Punkt <InlineMath math="P(x, y)" />. Den Ortsvektor von <InlineMath math="P" /> schreibt man als <InlineMath math="\overrightarrow{OP}" />.
-
-Beispiel: <InlineMath math="\overrightarrow{OP} = (3, 4)" />.
+Beginnt ein Pfeil **direkt am Ursprung** <InlineMath math="O(0, 0)" /> und zeigt zum Punkt <InlineMath math="P(x, y)" />, entsteht der Ortsvektor <InlineMath math="\overrightarrow{OP}" />. Für <InlineMath math="P(3, 4)" /> stimmen seine Komponenten genau mit den Punktkoordinaten überein:
 
 <BlockMath math="\overrightarrow{OP}=P-O=(3-0,4-0)=(3,4)" />
 
-### Verschiebungsvektor
-
-Ein Vektor, der zwei beliebige Punkte verbindet, zum Beispiel den Punkt <InlineMath math="P(x_P, y_P)" /> mit dem Punkt <InlineMath math="Q(x_Q, y_Q)" />. Diesen Vektor schreibt man als <InlineMath math="\overrightarrow{PQ}" />. Er muss nicht am Ursprung beginnen.
-
-Beispiele sind die Verschiebungsvektoren von <InlineMath math="P(3, 4)" /> nach <InlineMath math="Q(-2, -8)" /> und von <InlineMath math="Q(-2, -8)" /> nach <InlineMath math="R(1, 3)" />.
+Ein Verschiebungsvektor verbindet dagegen zwei beliebige Punkte wie <InlineMath math="P(x_P, y_P)" /> und <InlineMath math="Q(x_Q, y_Q)" /> und muss nicht am Ursprung starten. Vergleiche die beiden Verschiebungspfeile von <InlineMath math="P(3, 4)" /> nach <InlineMath math="Q(-2, -8)" /> und von <InlineMath math="Q(-2, -8)" /> nach <InlineMath math="R(1, 3)" /> unten.
 
 <MathVisual
   title={<>Verschiebungsvektoren</>}
@@ -141,25 +139,19 @@ Berechne die Verschiebung als **Endkoordinaten minus Anfangskoordinaten**. Für 
 
 Der erste Pfeil führt <InlineMath math="5" /> Einheiten nach links und <InlineMath math="12" /> nach unten. Der zweite führt <InlineMath math="3" /> Einheiten nach rechts und <InlineMath math="11" /> nach oben. Die Vorzeichen der Komponenten beschreiben die Richtung entlang jeder Achse.
 
-## Schreibweisen für Vektoren
+## Koordinatenformen schreiben
 
-Die **waagerechte oder senkrechte Anordnung** unterscheidet Zeilen- und Spaltenvektoren. Die Form der Klammern bestimmt diesen Unterschied nicht. Außerdem lassen sich Komponenten als Vielfache von Einheitsvektoren schreiben.
+Die **waagerechte oder senkrechte Anordnung** unterscheidet Zeilen- und Spaltenvektoren, nicht die Form der Klammern. Außerdem lassen sich Komponenten als Vielfache von Einheitsvektoren schreiben.
 
-**Zeilenvektor**: Die Komponenten stehen in einer Zeile nebeneinander.
+**Zeilenvektor**: Die Komponenten stehen waagerecht nebeneinander in einer Zeile, etwa <InlineMath math="\overrightarrow{OP} = (3, 4)" />.
 
-Beispiel: <InlineMath math="\overrightarrow{OP} = (3, 4)" />.
-
-**Spaltenvektor**: Die Komponenten stehen in einer Spalte untereinander.
-
-Zum Beispiel:
+**Spaltenvektor**: Die Komponenten stehen senkrecht untereinander in einer Spalte, wie hier:
 
 <BlockMath math="\overrightarrow{OP} = \begin{pmatrix} 3 \\ 4 \end{pmatrix}" />
 
-**Schreibweise mit Einheitsvektoren in drei Dimensionen**: Dazu verwenden wir die Einheitsvektoren <InlineMath math="\mathbf{i}" />, <InlineMath math="\mathbf{j}" /> und <InlineMath math="\mathbf{k}" /> in Richtung der <InlineMath math="x" />-, <InlineMath math="y" />- und <InlineMath math="z" />-Achse.
+**Schreibweise mit Einheitsvektoren in drei Dimensionen**: Dazu verwenden wir die Einheitsvektoren <InlineMath math="\mathbf{i}" />, <InlineMath math="\mathbf{j}" /> und <InlineMath math="\mathbf{k}" /> in Richtung der <InlineMath math="x" />-, <InlineMath math="y" />- und <InlineMath math="z" />-Achse. Zum Beispiel lässt sich <InlineMath math="\overrightarrow{AB}" /> als <InlineMath math="\mathbf{i} - 3\mathbf{j} - 4\mathbf{k}" /> schreiben, hat also die Komponente <InlineMath math="1" /> in <InlineMath math="x" />-Richtung, <InlineMath math="-3" /> in <InlineMath math="y" />-Richtung und <InlineMath math="-4" /> in <InlineMath math="z" />-Richtung.
 
-Beispiel: Der Vektor <InlineMath math="\overrightarrow{AB}" /> kann als <InlineMath math="\mathbf{i} - 3\mathbf{j} - 4\mathbf{k}" /> geschrieben werden. Der Vektor <InlineMath math="\overrightarrow{AB}" /> hat also die Komponente <InlineMath math="1" /> in <InlineMath math="x" />-Richtung, <InlineMath math="-3" /> in <InlineMath math="y" />-Richtung und <InlineMath math="-4" /> in <InlineMath math="z" />-Richtung.
-
-## Koordinatensysteme in der Navigation
+## Navigation mit Koordinaten
 
 Stell dir eine Karten-App auf deinem Smartphone vor. Sie verwendet ein Koordinatensystem, um:
 

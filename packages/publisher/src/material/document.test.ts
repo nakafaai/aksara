@@ -1,6 +1,5 @@
 import { NodeServices } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
-import { inspectHistoricalContentSource } from "@nakafa/aksara-compiler/inspect";
 import { decodeMaterialRegistry } from "@nakafa/aksara-corpus/material/registry";
 import {
   Array as Arr,
@@ -21,7 +20,7 @@ import {
   MaterialTestFixtures,
   materialTestLayer,
 } from "#test/material/spec";
-import { authoredCheckoutRoot, metadataExport } from "#test/metadata";
+import { authoredCheckoutRoot, inspectMetadata } from "#test/metadata";
 import { CHECKOUT_ROOT } from "#test/root";
 
 /** Requires the reviewed English material registry fixture. */
@@ -181,6 +180,35 @@ layer(materialTestLayer)("material document", (it) => {
         });
       })
   );
+
+  it.effect(
+    "projects optional route evidence URLs onto the signed material projection",
+    () =>
+      Effect.gen(function* () {
+        const fixture = yield* MaterialTestFixtures;
+        const entry = yield* requireEnglishEntry();
+        const evidenceUrls = ["https://example.edu/reviewed-evidence"] as const;
+        const { evidenceUrls: _omitted, ...uncitedRoute } = entry.route;
+        const uncitedEntry = { ...entry, route: uncitedRoute };
+        const citedEntry = {
+          ...entry,
+          route: { ...uncitedRoute, evidenceUrls },
+        };
+        const [uncited, cited] = yield* Effect.forEach(
+          [uncitedEntry, citedEntry],
+          (candidate) =>
+            inspectMaterialDocument(
+              fixture.checkoutRoot,
+              fixture.rendererManifest,
+              candidate
+            ).pipe(Effect.provide([testFileLayer(fixture.sources), Path.layer]))
+        );
+
+        expect("evidenceUrls" in (uncited?.projection ?? {})).toBe(false);
+        expect(cited?.projection.evidenceUrls).toEqual(evidenceUrls);
+        expect(cited?.projectionHash).not.toBe(uncited?.projectionHash);
+      })
+  );
 });
 
 layer(NodeServices.layer)("authored material metadata", (it) => {
@@ -195,10 +223,7 @@ layer(NodeServices.layer)("authored material metadata", (it) => {
           (entry) =>
             Effect.gen(function* () {
               const source = yield* loadMaterialDocument(checkoutRoot, entry);
-              const { metadata } = yield* inspectHistoricalContentSource({
-                contentKey: source.route.contentKey,
-                rawMdx: metadataExport(source.rawMdx),
-              });
+              const { metadata } = yield* inspectMetadata(source);
               return yield* makeMaterialProjection(source, metadata).pipe(
                 Effect.as(Option.none<string>()),
                 Effect.catchTag("MaterialMetadataError", ({ sourcePath }) =>

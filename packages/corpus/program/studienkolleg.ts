@@ -80,10 +80,34 @@ export const studienkollegProgramSource = {
     },
   ],
   translations: [
-    { appLocale: "en", publicSlug: "studienkolleg", title: "Studienkolleg" },
-    { appLocale: "id", publicSlug: "studienkolleg", title: "Studienkolleg" },
-    { appLocale: "de", publicSlug: "studienkolleg", title: "Studienkolleg" },
-    { appLocale: "ms", publicSlug: "studienkolleg", title: "Studienkolleg" },
+    {
+      appLocale: "en",
+      description:
+        "German Studienkolleg preparation for the Feststellungsprüfung across TU Darmstadt, Hannover, and Sachsen in T-Kurs and M-Kurs mathematics and sciences.",
+      publicSlug: "studienkolleg",
+      title: "Studienkolleg",
+    },
+    {
+      appLocale: "id",
+      description:
+        "Persiapan Studienkolleg untuk Feststellungsprüfung di TU Darmstadt, Hannover, dan Sachsen pada pelajaran matematika dan sains T-Kurs serta M-Kurs.",
+      publicSlug: "studienkolleg",
+      title: "Studienkolleg",
+    },
+    {
+      appLocale: "de",
+      description:
+        "Studienkolleg-Vorbereitung auf die Feststellungsprüfung für TU Darmstadt, Hannover und Sachsen in Mathematik und Naturwissenschaften im T-Kurs und M-Kurs.",
+      publicSlug: "studienkolleg",
+      title: "Studienkolleg",
+    },
+    {
+      appLocale: "ms",
+      description:
+        "Persediaan Studienkolleg untuk Feststellungsprüfung bagi TU Darmstadt, Hannover, dan Sachsen dalam matematik dan sains T-Kurs serta M-Kurs.",
+      publicSlug: "studienkolleg",
+      title: "Studienkolleg",
+    },
   ],
   version: { label: "KMK Rahmenordnung 2006, Kolleg topic lists 2023 to 2026" },
 } as const;

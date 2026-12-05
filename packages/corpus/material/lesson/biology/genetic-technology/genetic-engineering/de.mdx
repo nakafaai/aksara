@@ -1,0 +1,310 @@
+export const metadata = {
+  title: "Gentechnik und Biotechnologie",
+  description:
+    "Rekombinantes Humaninsulin aus Bakterienplasmiden, gentechnisch veränderte Pflanzen, PCR Vervielfältigung und DNA Vergleich im Gel.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Gentechnik",
+};
+
+## Werkzeuge der Gentechnik
+
+Stell dir vor, du schneidest ein einzelnes Rezept aus einem dicken Kochbuch und klebst es in ein kleines Notizbuch, das ein fleißiger Koch den ganzen Tag abschreibt. **Gentechnik** arbeitet nach demselben Prinzip, indem sie ein nützliches Gen von einem Lebewesen in ein anderes überträgt.
+
+Ein Lebewesen mit so veränderter DNA heißt **gentechnisch veränderter Organismus (GVO)**, und DNA aus zwei verschiedenen Quellen heißt **rekombinante DNA**. **Biotechnologie** ist das größere Feld, das Lebewesen oder Teile davon nutzt, um Produkte herzustellen oder Probleme zu lösen.
+
+Für den Gentransfer braucht man drei Werkzeuge. Ein **Restriktionsenzym** schneidet DNA wie eine Schere an genau einer Basenfolge. Die **DNA-Ligase** klebt zwei geschnittene Stücke wieder zusammen. Verwechsle beide Rollen nie: Restriktionsenzyme schneiden, und die Ligase verbindet.
+
+> Schneidest du Zielgen und Plasmid mit demselben Restriktionsenzym, entstehen passende klebrige Enden, die sich paaren, bevor die DNA-Ligase sie verschließt.
+
+Das dritte Werkzeug ist ein **Vektor**, der das Gen in eine Wirtszelle bringt. Meist dient ein **Plasmid** als Vektor, ein kleiner DNA-Ring im Bakterium. [Bakterien](/de/faecher/biologie/vielfalt-der-lebewesen/bakterien) sind ideale Wirte, weil sie ihre Plasmide bei jeder Teilung mitkopieren und menschliche Gene mit demselben genetischen Code lesen. Öffne unten das Bakterium und such das Plasmid neben dem verknäuelten Nukleoid.
+
+<BacteriaStructureLab
+  title={<>Das Innere des Bakteriums, das ein neues Gen aufnimmt</>}
+  description={
+    <>
+      Ein stäbchenförmiges Bakterium wie Escherichia coli, aufgeschnitten. Das
+      verknäuelte Nukleoid enthält die Haupt-DNA, der kleine Ring daneben ist
+      ein Plasmid.
+    </>
+  }
+  labels={{
+    chooseMode: "Ansicht wählen",
+    focusLabel: "Achte auf",
+    takeawayLabel: "Warum das wichtig ist",
+    viewLabel: "Modell eines Bakteriums mit Nukleoid und Plasmid",
+    items: [
+      {
+        tab: "Form",
+        scene: { kind: "shape", bacillusLabel: "Bazillus" },
+        caption: <>Escherichia coli ist ein Stäbchen, etwa <InlineMath math="2\ \mu\text{m}" /> lang.</>,
+        focus: <>Ein Bakterium ist eine einzige Zelle. Eine Zelle, die ein neues Gen aufnimmt, kann also zu einer ganzen Kolonie heranwachsen.</>,
+        takeaway: <>Jede Tochterzelle dieser einen Zelle trägt das neue Gen ebenfalls.</>,
+      },
+      {
+        tab: "Innen",
+        scene: { kind: "structure", nucleoidDnaLabel: "DNA im Nukleoid" },
+        caption: <>Das Nukleoid enthält das Hauptchromosom. Der kleine Ring daneben ist ein Plasmid, die Körnchen sind Ribosomen.</>,
+        focus: <>Ein Plasmid ist klein und separat, also kann man ein Gen hineinschneiden und den Ring wieder in eine Zelle bringen.</>,
+        takeaway: <>Ribosomen lesen das Gen auf dem Plasmid und bauen sein Protein.</>,
+      },
+    ],
+  }}
+/>
+
+Weil das Plasmid getrennt vom Hauptchromosom liegt, lässt sich ein fremdes Gen einsetzen, ohne lebenswichtige Gene des Bakteriums zu stören. Im Inneren lesen die eigenen Ribosomen der Zelle den Bauplan und stellen das gewünschte Protein her.
+
+## Humaninsulin aus Bakterien
+
+Manche Menschen mit Diabetes bilden zu wenig **Insulin**, das Hormon zur Senkung des Blutzuckers. Früher gewann man Insulin aus Bauchspeicheldrüsen von Schweinen und Rindern. Heute bilden Bakterien **rekombinantes Humaninsulin** mit exakt derselben Aminosäuresequenz wie beim Menschen.
+
+Der Bau dieser Insulinfabrik folgt den drei Werkzeugen der Reihe nach:
+
+1. Schneide das **menschliche Insulingen** mit einem Restriktionsenzym aus menschlicher DNA.
+2. Öffne ein bakterielles Plasmid mit **demselben Restriktionsenzym**, sodass passende klebrige Enden entstehen.
+3. Mische Gen und Plasmid, damit sich die klebrigen Enden paaren, und verschließe die Naht mit **DNA-Ligase**.
+4. Bring die rekombinanten Plasmide in Bakterien und wähle die Zellen aus, die eins aufgenommen haben.
+5. Lass diese Bakterien in einem großen Fermenter wachsen, gewinne das Insulin und reinige es.
+
+Wer Gen und Plasmid versehentlich mit zwei verschiedenen Enzymen schneidet, erhält unpassende Enden, sodass sich das Gen nicht einfügen lässt. Verfolge unten die Abfolge mit einem gemeinsamen Enzym.
+
+<Mermaid
+  title={<>Vom menschlichen Gen zum Insulin im Fläschchen</>}
+  description={<>Die Reihenfolge der Schritte, die aus einem menschlichen Gen Insulin aus Bakterien machen.</>}
+  chart={`flowchart TD
+    A["Insulingen aus menschlicher DNA geschnitten"] --> C["Ligase fügt Gen ins Plasmid ein"]
+    B["Plasmid mit demselben Enzym geschnitten"] --> C
+    C --> D["Rekombinantes Plasmid gelangt ins Bakterium"]
+    D --> E["Bakterien vermehren sich im Fermenter"]
+    E --> F["Insulin gewonnen und gereinigt"]`}
+/>
+
+Dieser Ablauf liefert riesige Mengen, weil sich Bakterien rasch teilen. Eine Zelle von Escherichia coli teilt sich bei <InlineMath math="37^\circ\text{C}" /> etwa alle <InlineMath math="20" /> Minuten, und **jede Tochterzelle erbt eine Kopie des Plasmids**. Zieh unten den Zeitregler und sieh zu, wie aus einer Zelle eine Kolonie entsteht.
+
+<BinaryFissionLab
+  title={<>Ein rekombinantes Bakterium wird zur Kolonie</>}
+  description={
+    <>
+      Eine einzelne Zelle von Escherichia coli auf Agar, die sich etwa alle{" "}
+      <InlineMath math="20" /> Minuten teilt. Jede neue Zelle trägt das Plasmid
+      mit dem Insulingen.
+    </>
+  }
+  labels={{
+    cells: <>Zellen</>,
+    generations: <>Generationen</>,
+    minutes: "Minuten",
+    viewLabel: "Eine Kolonie von Escherichia coli, die durch Zweiteilung wächst",
+  }}
+/>
+
+Rechne die Zellzahl für ein rekombinantes Bakterium mit <InlineMath math="20" /> Minuten Verdopplungszeit nach <InlineMath math="2" /> und nach <InlineMath math="10" /> Stunden aus:
+
+<MathContainer>
+<BlockMath math="n = \frac{120\text{ min}}{20\text{ min}} = 6, \qquad N = 2^6 = 64" />
+<BlockMath math="n = \frac{600\text{ min}}{20\text{ min}} = 30, \qquad N = 2^{30} = 1{.}073{.}741{.}824 \approx 1{,}07 \cdot 10^9" />
+</MathContainer>
+
+Bei <InlineMath math="120" /> Minuten bestätigt die Kolonie genau <InlineMath math="6" /> Generationen und <InlineMath math="64" /> Zellen. Nach <InlineMath math="10" /> Stunden liefert eine einzige Zelle über eine Milliarde winzige Fabriken. Startet ein Fermenter mit <InlineMath math="100" /> Bakterien, die sich alle <InlineMath math="30" /> Minuten teilen, entstehen in <InlineMath math="3" /> Stunden <InlineMath math="6" /> Verdopplungen und <InlineMath math="100 \cdot 2^6 = 6{.}400" /> Zellen.
+
+## GVO und Biotechnologie
+
+Gentechnik reicht weit über Insulinfläschchen hinaus und prägt heute viele Bereiche des Alltags. Sie verändert Nutzpflanzen, verbessert Nährstoffe in Lebensmitteln, liefert Enzyme für die Industrie, unterstützt Umweltschutz sowie Gentherapien und verlangt **strenge Sicherheitsprüfungen für Nutzen und Risiken**.
+
+### Veränderte Pflanzen
+
+Erhält ein Lebewesen ein fremdes Gen für eine neue Eigenschaft, ist es ein GVO, und Lebensmittel daraus heißen **gentechnisch veränderte Lebensmittel**. Denk daran, dass nicht nur Pflanzen GVO sind: auch Bakterien und Tiere können gentechnisch verändert sein.
+
+| GVO | Eingefügtes Gen | Neue Eigenschaft |
+| :--- | :--- | :--- |
+| Bt-Mais und Bt-Baumwolle | Ein Giftgen aus Bacillus thuringiensis | Tötet fressende Raupen, sodass weniger Insektizid nötig ist |
+| Goldener Reis | Gene für Beta-Carotin im Reiskorn | Liefert Vitamin A, das normalem Reis fehlt |
+| Herbizidtolerante Sojabohne | Ein Gen gegen ein bestimmtes Herbizid | Unkraut lässt sich bekämpfen, ohne die Kultur zu schädigen |
+| Schnell wachsender Lachs | Ein Wachstumshormon-Gen einer anderen Lachsart | Erreicht früher die Marktgröße |
+| Insulinbakterien | Das menschliche Insulingen | Stellen Humaninsulin im Fermenter her |
+
+Zu den Vorteilen gehören **höhere Erträge, weniger Spritzmittel, bessere Nährstoffe und günstigere Medikamente**. Gleichzeitig braucht jeder Fall eigene Prüfungen. Pollen kann Gene auf wilde Verwandte tragen, Schädlinge können Resistenzen gegen das Bt-Gift entwickeln, und neue Proteine werden vor der Zulassung nach Gesetzen wie dem **Biosafety Act 2007** auf Allergien geprüft.
+
+### Felder und Gentherapie
+
+Biotechnologie ist viel älter als Gentechnik. Schon Tempeh aus Schimmelpilz oder Joghurt aus Bakterien nutzt lebende Helfer, während die Gentechnik das moderne Teilgebiet mit gezieltem Eingriff ins Erbgut bildet.
+
+| Bereich | Beispiel | Was das Lebewesen tut |
+| :--- | :--- | :--- |
+| Medizin | Insulin und Hepatitis-B-Impfstoff | Bakterien oder Hefen bauen menschliche oder virale Proteine |
+| Landwirtschaft | GV-Pflanzen und Ölpalmen-Gewebekultur | Pflanzen tragen neue Gene oder werden tausendfach geklont |
+| Industrie | Enzyme im Waschpulver | Mikroben erzeugen Enzyme gegen Eiweiß- und Fettflecken |
+| Umwelt | Reinigung von Ölverschmutzungen | Bakterien bauen Öl zu harmlosen Stoffen ab |
+| Forensik | Genetischer Fingerabdruck | DNA erkennt Menschen aus winzigen Blut- oder Haarspuren |
+
+In der Medizin behandelt die **Gentherapie** eine Erbkrankheit direkt an der Ursache, indem meist ein harmloses Virus eine intakte Genkopie in Zellen des Patienten bringt. Weil freigesetzte Gene in der Natur nicht rückholbar sind und DNA-Profile private Familiendaten tragen, zählt bei jeder Anwendung eine klare Prüfung nach Belegen.
+
+## DNA kopieren mit der PCR
+
+Ein einzelnes Haar oder ein Blutstropfen enthält viel zu wenig DNA für einen Test. Stell dir die **Polymerase-Kettenreaktion (PCR)** wie einen molekularen Kopierer vor, der aus einer blassen Seite in wenigen Stunden Millionen klarer Kopien macht.
+
+Jeder PCR-Zyklus durchläuft drei Temperaturen. Bei etwa <InlineMath math="95^\circ\text{C}" /> trennen sich die beiden Stränge. Beim Abkühlen setzen sich kurze Primer an den Startpunkt. Bei etwa <InlineMath math="72^\circ\text{C}" /> baut eine hitzestabile DNA-Polymerase an jedem alten Strang einen neuen. Zieh unten den Regler für eine Kopierrunde.
+
+<DnaHelixLab
+  title={<>Ein PCR-Zyklus kopiert beide Stränge</>}
+  description={
+    <>
+      Ein Abschnitt von <InlineMath math="20" /> Basenpaaren öffnet sich von
+      einem Ende aus, und neue Nukleotide paaren sich mit jedem alten Strang:
+      A mit T und C mit G.
+    </>
+  }
+  sequence="GATTACACGTGCATGCAATG"
+  copy
+  labels={{
+    copy: "Kopieren",
+    copied: <>Kopierte Basenpaare</>,
+    length: <>Basenpaare</>,
+    span: <>Länge</>,
+    turns: <>Windungen</>,
+    viewLabel: "Eine DNA-Doppelhelix, die Strang für Strang kopiert wird",
+  }}
+/>
+
+Da sich A mit T und C mit G paart, entstehen aus einer Doppelhelix in jedem Zyklus zwei gleiche Kopien. Falle nicht auf lineares Addieren herein: Die PCR **verdoppelt den gesamten Bestand** und erzeugt aus einer Startkopie nach <InlineMath math="n" /> Zyklen genau <InlineMath math="2^n" /> Kopien.
+
+<FunctionChart
+  a={2}
+  p={1}
+  mode="discrete"
+  n={11}
+  title={<>Kopien eines DNA-Abschnitts nach jedem PCR-Zyklus</>}
+  description={
+    <>
+      Das Modell <InlineMath math="f(x) = 1 \cdot 2^x" />, wobei{" "}
+      <InlineMath math="x" /> die Zahl der Zyklen ist. Nach{" "}
+      <InlineMath math="10" /> Zyklen ist aus einer Kopie{" "}
+      <InlineMath math="1{.}024" /> geworden.
+    </>
+  }
+/>
+
+Wer pro Runde nur <InlineMath math="2" /> addiert, landet nach zehn Zyklen bei <InlineMath math="21" /> statt bei <InlineMath math="1{.}024" />. Beginnt ein Abstrich mit <InlineMath math="10" /> Kopien und läuft <InlineMath math="25" /> Zyklen, ergibt sich:
+
+<MathContainer>
+<BlockMath math="N = 10 \cdot 2^{25} = 10 \cdot 33{.}554{.}432 = 335{.}544{.}320 \approx 3{,}4 \cdot 10^8" />
+<BlockMath math="2^{25} = 2^5 \cdot 2^{10} \cdot 2^{10} \approx 32 \cdot 10^6" />
+</MathContainer>
+
+Mal <InlineMath math="10" /> bestätigt diese Schätzung rund <InlineMath math="3{,}2 \cdot 10^8" />, dicht am exakten Wert. Um aus einer Kopie über eine Million zu machen, braucht es <InlineMath math="20" /> Zyklen, denn <InlineMath math="2^{19} = 524{.}288" /> bleibt darunter und <InlineMath math="2^{20} = 1{.}048{.}576" /> überschreitet die Million.
+
+## DNA im Gel vergleichen
+
+Etwa <InlineMath math="99{,}9\,\%" /> der DNA sind bei allen Menschen gleich, deshalb prüft der **genetische Fingerabdruck** kurze Wiederholungsbereiche mit persönlicher Länge. Nur eineiige Zwillinge teilen exakt dasselbe Muster, das Labore über ein feines Gel auftrennen.
+
+### Länge und Laufstrecke
+
+Stell dir ein dichtes Netz aus Lianen vor. Kleine Läufer schlüpfen flink durch enge Lücken, während große Riesen hängen bleiben und langsam vorankommen. Im elektrischen Feld wandert negativ geladene DNA zum Pluspol, und **kürzere Stücke wandern weiter** als lange.
+
+In unserem Gelmodell hängt die Laufstrecke <InlineMath math="d" /> in Zentimetern von der Länge <InlineMath math="L" /> in Basenpaaren und der Laufzeit <InlineMath math="h" /> in Stunden logarithmisch ab:
+
+<BlockMath math="d = h(7 - 2\log L)" />
+
+Schiebe unten die Fragmentlänge <InlineMath math="L" /> und verfolge, wie die Laufstrecke bei größeren DNA-Stücken stetig schrumpft.
+
+<MathVisual
+  title={<>Wie die Fragmentlänge die Laufstrecke steuert</>}
+  description={
+    <>
+      Laufstrecke <InlineMath math="7 - 2\log L" /> in cm nach{" "}
+      <InlineMath math="1" /> Stunde für Stücke von <InlineMath math="100" />{" "}
+      bis <InlineMath math="600" /> Basenpaaren.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 80, max: 620 }, y: { min: 0, max: 3.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 100, max: 600, value: 250, step: 50, label: "b" },
+    ],
+    objects: [
+      { id: "gel-curve", kind: "function", appearance: "primary", formula: "7 - 2 log(x)", domain: { min: 100, max: 600 } },
+      { id: "frag-dot", kind: "marker", x: "b", y: "7 - 2 log(b)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "one-hour", formula: "7 - 2 log(b)" },
+      { key: "two-hour", formula: "2(7 - 2 log(b))" },
+    ],
+  }}
+  labels={{
+    b: <>Fragmentlänge <InlineMath math="L" /> (bp)</>,
+    "one-hour": <>Strecke nach <InlineMath math="1" /> h (cm)</>,
+    "two-hour": <>Strecke nach <InlineMath math="2" /> h (cm)</>,
+  }}
+/>
+
+Vergleiche nach <InlineMath math="1" /> Stunde ein Stück mit <InlineMath math="250" /> Basenpaaren und ein doppelt so langes Stück mit <InlineMath math="500" /> Basenpaaren:
+
+<MathContainer>
+<BlockMath math="d_{250} = 7 - 2\log 250 = 2{,}204\text{ cm}" />
+<BlockMath math="d_{500} = 7 - 2\log 500 = 1{,}602\text{ cm}" />
+<BlockMath math="d_{250} - d_{500} = 2\log 2 = 0{,}602\text{ cm}" />
+</MathContainer>
+
+Die kürzere Bande mit <InlineMath math="250" /> Basenpaaren wandert rund <InlineMath math="0{,}60\text{ cm}" /> weiter nach unten, denn **das kleinste Stück liegt immer am weitesten von der Tasche entfernt**.
+
+### Spuren im Gel prüfen
+
+Wende dieselbe Trennung jetzt auf drei Spuren nebeneinander an: Tatortprobe (<InlineMath math="150" /> und <InlineMath math="320" /> Basenpaare), Verdächtiger P (<InlineMath math="150" /> und <InlineMath math="320" />) und Verdächtiger Q (<InlineMath math="210" /> und <InlineMath math="400" />). Verändere unten die Laufzeit <InlineMath math="h" /> und beobachte, welche Banden stets auf derselben Höhe bleiben.
+
+<MathVisual
+  title={<>Ein Gel trennt DNA-Stücke nach ihrer Länge</>}
+  description={
+    <>
+      Drei Spuren: DNA vom Tatort und von zwei Verdächtigen. Jede Bande wandert{" "}
+      <InlineMath math="d = h(7 - 2\log L)" /> cm nach unten, also wandert die
+      Bande mit <InlineMath math="150" /> Basenpaaren am weitesten.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: -6, max: 1 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "h", min: 0.5, max: 2, value: 1.5, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "well-scene", kind: "segment", appearance: "reference", from: { x: 0.6, y: 0 }, to: { x: 1.4, y: 0 } },
+      { id: "well-p", kind: "segment", appearance: "reference", from: { x: 1.6, y: 0 }, to: { x: 2.4, y: 0 } },
+      { id: "well-q", kind: "segment", appearance: "reference", from: { x: 2.6, y: 0 }, to: { x: 3.4, y: 0 } },
+      { id: "scene-150", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(150))" }, { x: "1.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "scene-320", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(320))" }, { x: "1.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "p-150", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(150))" }, { x: "2.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "p-320", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(320))" }, { x: "2.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "q-210", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(210))" }, { x: "3.4", y: "-h(7 - 2 log(210))" }] },
+      { id: "q-400", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(400))" }, { x: "3.4", y: "-h(7 - 2 log(400))" }] },
+    ],
+    labels: [
+      { key: "scene", objectId: "well-scene", at: { x: 1, y: 0 }, placement: "above" },
+      { key: "suspect-p", objectId: "well-p", at: { x: 2, y: 0 }, placement: "above" },
+      { key: "suspect-q", objectId: "well-q", at: { x: 3, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "short", formula: "h(7 - 2 log(150))" },
+      { key: "long", formula: "h(7 - 2 log(400))" },
+    ],
+  }}
+  labels={{
+    h: <>Laufzeit <InlineMath math="h" /> (h)</>,
+    scene: <>Tatort</>,
+    "suspect-p": <>Verdächtiger P</>,
+    "suspect-q": <>Verdächtiger Q</>,
+    short: <><InlineMath math="150" /> bp Strecke (cm)</>,
+    long: <><InlineMath math="400" /> bp Strecke (cm)</>,
+  }}
+/>
+
+Prüf die genauen Positionen nach <InlineMath math="1{,}5" /> Stunden:
+
+<MathContainer>
+<BlockMath math="d_{150} = 1{,}5(7 - 2\log 150) = 3{,}97\text{ cm}, \qquad d_{320} = 1{,}5(7 - 2\log 320) = 2{,}98\text{ cm}" />
+<BlockMath math="d_{210} = 3{,}53\text{ cm}, \qquad d_{400} = 2{,}69\text{ cm}" />
+</MathContainer>
+
+Die Banden von Verdächtigem P liegen bei <InlineMath math="3{,}97\text{ cm}" /> und <InlineMath math="2{,}98\text{ cm}" />, genau deckungsgleich mit der Tatortprobe, sodass **Verdächtiger P passt** und Q ausgeschlossen bleibt. Echte Labore vergleichen viele Wiederholungsbereiche zugleich, damit Zufallstreffer praktisch ausgeschlossen sind.

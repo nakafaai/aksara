@@ -1,17 +1,33 @@
-Gesucht sind die geringsten Kosten für Sand und Kies. Der Plan: Bestimme die Volumen von Sand und Kies einschließlich Reserve und **vergleiche dann für jedes Material alle Kombinationen der Gebinde**, auch den Kauf von mehr als nötig.
+# Gegeben
 
-# Die Volumen von Sand und Kies
+- Der Garagenboden misst <InlineMath math="5\text{ m}\times4\text{ m}" /> bei <InlineMath math="10\text{ cm}" /> Dicke, mit Zement, Sand und Kies im Verhältnis <InlineMath math="1:2:3" />.
+- Für <InlineMath math="1\text{ m}^3" /> Beton braucht man <InlineMath math="1{,}5\text{ m}^3" /> Trockenmischung plus **<InlineMath math="10\%" /> Reserve**.
+- Sand kostet <InlineMath math="\text{Rp}20{.}000" /> pro <InlineMath math="0{,}05\text{ m}^3" /> Eimer, <InlineMath math="\text{Rp}300{.}000" /> pro <InlineMath math="1\text{ m}^3" /> Wanne und <InlineMath math="\text{Rp}500{.}000" /> pro <InlineMath math="2\text{ m}^3" /> Lkw-Ladung, Kies entsprechend <InlineMath math="\text{Rp}25{.}000" />, <InlineMath math="\text{Rp}400{.}000" /> und <InlineMath math="\text{Rp}700{.}000" />.
 
-Der Garagenboden braucht <InlineMath math="5\cdot4\cdot0{,}1=2\text{ m}^3" /> Beton, die Trockenmischung beträgt <InlineMath math="2\cdot1{,}5=3\text{ m}^3" />, und **mit Reserve** werden es <InlineMath math="3{,}3\text{ m}^3" />. Sand macht <InlineMath math="2" /> von <InlineMath math="6" /> Teilen aus und Kies <InlineMath math="3" /> von <InlineMath math="6" /> Teilen.
+# Gesucht
+
+Die geringsten Gesamtkosten in Rupiah für den benötigten Sand und Kies einschließlich Reserve.
+
+# Lösung
+
+> Berechne die benötigten Volumen von Sand und Kies samt Reserve und vergleiche dann für beide Materialien alle Gebindekombinationen, auch größere Mengen mit Überschuss.
+
+Um die Kosten zu minimieren, bestimmen wir zuerst beide benötigten Volumen und **vergleichen anschließend alle sinnvollen Gebindekombinationen getrennt für Sand und Kies**, einschließlich eines günstigeren Überschusses.
+
+## Die Volumen von Sand und Kies
+
+Berechne das Betonvolumen, wende Schwundfaktor <InlineMath math="1{,}5" /> und <InlineMath math="10\%" /> Reserve an und teile dann **<InlineMath math="2" /> Teile Sand und <InlineMath math="3" /> Teile Kies aus <InlineMath math="6" /> Teilen** ab:
 
 <BlockMath math="\begin{aligned}
-\text{Sand}&=\tfrac26\cdot3{,}3=1{,}1\text{ m}^3\\
-\text{Kies}&=\tfrac36\cdot3{,}3=1{,}65\text{ m}^3
+\text{Beton} &= 5 \cdot 4 \cdot 0{,}1 = 2\text{ m}^3 \\
+\text{Trockenmischung mit Reserve} &= 2 \cdot 1{,}5 \cdot 1{,}1 = 3{,}3\text{ m}^3 \\
+\text{Sand} &= \frac{2}{6} \cdot 3{,}3 = 1{,}1\text{ m}^3 \\
+\text{Kies} &= \frac{3}{6} \cdot 3{,}3 = 1{,}65\text{ m}^3
 \end{aligned}" />
 
 In Eimern sind das <InlineMath math="1{,}1:0{,}05=22" /> Eimer Sand und <InlineMath math="1{,}65:0{,}05=33" /> Eimer Kies.
 
-# Der günstigste Sand
+## Der günstigste Sand
 
 | Art, den Sand zu kaufen | Kosten |
 | :---: | :---: |
@@ -21,7 +37,7 @@ In Eimern sind das <InlineMath math="1{,}1:0{,}05=22" /> Eimer Sand und <InlineM
 
 Am günstigsten sind **eine Wanne und zwei Eimer** für <InlineMath math="\text{Rp}340{.}000" />.
 
-# Der günstigste Kies
+## Der günstigste Kies
 
 | Art, den Kies zu kaufen | Kosten |
 | :---: | :---: |
@@ -47,8 +63,12 @@ Das Diagramm vergleicht die drei Kaufwege für beide Materialien. **Der kürzest
   valueLabel="Kosten (Rupiah)"
 />
 
-# Die verlockenden falschen Antworten
+Der Balkenvergleich zeigt, dass **die Verbindung der jeweils günstigsten Kaufart (Wanne plus Eimer beim Sand, volle Lkw-Ladung beim Kies) die Gesamtsumme auf <InlineMath math="\text{Rp}1{.}040{.}000" /> senkt** und <InlineMath math="\text{Rp}25{.}000" /> gegenüber dem passgenauen Kieskauf spart.
+
+## Die verlockenden falschen Antworten
 
 Die Antwort <InlineMath math="1{.}065{.}000" /> entsteht, wenn du den Kies passend kaufst, also eine Wanne und <InlineMath math="13" /> Eimer, weil **zu viel zu kaufen angeblich immer teurer ist**. Die Antwort <InlineMath math="1{.}265{.}000" /> entsteht, wenn du alles in Eimern kaufst. Die Antwort <InlineMath math="950{.}000" /> entsteht, wenn du die Reserve vergisst und mit <InlineMath math="1\text{ m}^3" /> Sand und <InlineMath math="1{,}5\text{ m}^3" /> Kies rechnest.
 
-Die geringsten Kosten für Sand und Kies betragen also <InlineMath math="\text{Rp}1{.}040{.}000" />.
+# Antwort
+
+Die geringsten Gesamtkosten für Sand und Kies betragen **<InlineMath math="\text{Rp}1{.}040{.}000" />** (als Zahl **<InlineMath math="1040000" />**).

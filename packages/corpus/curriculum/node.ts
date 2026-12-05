@@ -125,6 +125,9 @@ const projectCurriculumNodeRoute = Effect.fn(
   return CurriculumRouteDraftSchema.make({
     appLocale,
     canonicalPath,
+    ...(nodeTranslation.description === undefined
+      ? {}
+      : { description: nodeTranslation.description }),
     displayGroupIconKey: node.displayGroupIconKey,
     displayGroupTitle: displayGroup?.title,
     iconKey: routeIcon(node, program, nodeDescriptor),

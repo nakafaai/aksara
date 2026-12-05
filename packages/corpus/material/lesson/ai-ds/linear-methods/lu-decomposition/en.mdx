@@ -1,41 +1,43 @@
 export const metadata = {
   title: "LU Decomposition with Partial Pivoting",
-  description: "Factor a square matrix as PA = LU, follow a complete elimination example, solve repeated linear systems, and implement a guarded NumPy algorithm.",
+  description: "Factor a square matrix with partial pivoting, follow a complete elimination example, solve repeated linear systems, and write a guarded NumPy solver.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-07-13",
   dateModified: "2026-09-12",
   subject: "Linear Methods of AI",
 };
 
-## The factorization
+## Partial Pivoting Factors
 
-<InlineMath math="\mathrm{LU}" /> decomposition stores Gaussian elimination as two triangular matrices. With partial pivoting, a nonsingular square matrix <InlineMath math="A \in \mathbb{R}^{n\times n}" /> is factored as
+<InlineMath math="\mathrm{LU}" /> decomposition stores Gaussian elimination as two triangular matrices. With partial pivoting, a nonsingular square matrix <InlineMath math="A \in \mathbb{R}^{n\times n}" /> factors into three matrices.
 
 <BlockMath math="PA=LU" />
 
-The three factors have the following roles:
+Each matrix plays a distinct role in the factorization.
 
 - <InlineMath math="P" /> is a permutation matrix that records row swaps
 - <InlineMath math="L" /> is unit lower triangular
 - <InlineMath math="U" /> is upper triangular
 
-At elimination step <InlineMath math="k" />, partial pivoting selects the largest-magnitude entry in column <InlineMath math="k" /> at or below the diagonal. This <Highlight>avoids dividing by a zero pivot</Highlight> and usually limits numerical error growth.
+At elimination step <InlineMath math="k" />, partial pivoting selects the largest-magnitude entry in column <InlineMath math="k" /> at or below the diagonal. This choice <Highlight>avoids dividing by a zero pivot</Highlight> and usually limits numerical error growth.
 
-For a permutation matrix, <InlineMath math="P^{-1}=P^{\mathsf T}" />. The equality <InlineMath math="P^{-1}=P" /> holds only for special permutations, such as a single row swap, and is not true for every accumulated permutation.
+For any permutation matrix, <InlineMath math="P^{-1}=P^{\mathsf T}" />. The simpler identity <InlineMath math="P^{-1}=P" /> holds only for special permutations, such as a single row swap, and fails for general accumulated swaps.
 
-## How elimination builds the factors
-
-After selecting the pivot in column <InlineMath math="k" />, eliminate each entry below it with the multiplier
+After selecting the pivot in column <InlineMath math="k" />, eliminate each entry below it using the column multipliers.
 
 <BlockMath math="\ell_{ik}=\frac{u_{ik}}{u_{kk}},\qquad i=k+1,\ldots,n" />
 
-Then apply the following row update.
+Then apply the row update across the remaining columns.
 
 <BlockMath math="\begin{aligned} &amp;u_{ij}\leftarrow u_{ij}-\ell_{ik}u_{kj}, \\ &amp;j=k,\ldots,n \end{aligned}" />
 
-The multipliers are stored below the diagonal of <InlineMath math="L" />. If two rows are swapped after earlier elimination steps, the **already-filled columns** of <InlineMath math="L" /> must be swapped as well. Otherwise <InlineMath math="PA=LU" /> will no longer hold.
+The multipliers sit below the diagonal of <InlineMath math="L" />. If two rows swap after earlier elimination steps, the **already-filled columns** of <InlineMath math="L" /> must swap as well, or <InlineMath math="PA=LU" /> stops holding.
 
-Take the system <InlineMath math="2x+y=3" /> and <InlineMath math="4x+5y=9" />. The step <InlineMath math="R_2\leftarrow R_2-2R_1" /> stores the multiplier <InlineMath math="\ell_{21}=2" /> in <InlineMath math="L" /> and leaves <InlineMath math="3y=3" /> for <InlineMath math="U" />, so <InlineMath math="L=\begin{pmatrix}1&0\\2&1\end{pmatrix}" /> and <InlineMath math="U=\begin{pmatrix}2&1\\0&3\end{pmatrix}" />. The second line turns into a horizontal line, yet it still passes through the same solution.
+Take the system <InlineMath math="2x+y=3" /> and <InlineMath math="4x+5y=9" />. Subtracting twice the first row from the second stores the multiplier <InlineMath math="\ell_{21}=2" /> in <InlineMath math="L" /> and leaves <InlineMath math="3y=3" /> in <InlineMath math="U" />, giving two triangular factors.
+
+<BlockMath math="L=\begin{pmatrix}1&0\\2&1\end{pmatrix},\qquad U=\begin{pmatrix}2&1\\0&3\end{pmatrix}" />
+
+Geometrically, elimination turns the second line into a horizontal line while keeping the intersection fixed.
 
 <MathVisual
   title={<>Elimination turns the second line about the solution</>}
@@ -59,28 +61,26 @@ Take the system <InlineMath math="2x+y=3" /> and <InlineMath math="4x+5y=9" />. 
   }}
 />
 
-## Factoring a Matrix with Partial Pivoting
+Elimination flattens the slope of the second equation without shifting the magenta intersection point. Every row operation preserves the solution set while transforming the matrix into triangular form.
 
-We will track **both row swaps** so the final permutation agrees with the factors.
+## Worked Pivoting Example
+
+Track **both row swaps** on the system below so the final permutation matrix matches the stored multipliers.
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}0&2&1\\1&1&0\\2&1&1\end{pmatrix}" />
 <BlockMath math="b=\begin{pmatrix}7\\3\\7\end{pmatrix}" />
 </MathContainer>
 
-### First pivot
-
-The largest entry in the first column has magnitude <InlineMath math="2" />. **Swap rows one and three**, then eliminate the entry in row two with multiplier <InlineMath math="\ell_{21}=1/2" />. Row three already starts with zero.
+In the first column, the largest magnitude entry is <InlineMath math="2" /> in row three. **Swap rows one and three**, then eliminate row two with multiplier <InlineMath math="\ell_{21}=1/2" />, since row three already starts with zero.
 
 <BlockMath math="\begin{pmatrix}2&amp;1&amp;1\\1&amp;1&amp;0\\0&amp;2&amp;1\end{pmatrix}\longrightarrow\begin{pmatrix}2&amp;1&amp;1\\0&amp;1/2&amp;-1/2\\0&amp;2&amp;1\end{pmatrix}" />
 
-### Second pivot
+In the second column, the largest pivot has magnitude <InlineMath math="2" /> in row three, so **swap rows two and three** together with their first-column multipliers in <InlineMath math="L" />. Computing the final multiplier and bottom-right pivot completes the upper factor.
 
-The next pivot has magnitude <InlineMath math="2" /> in row three, so **swap rows two and three**. Swap their already stored first-column multipliers in <InlineMath math="L" /> as well. The multiplier for the final row is then <InlineMath math="\ell_{32}=(1/2)/2=1/4" />.
+<BlockMath math="\ell_{32}=\frac{1/2}{2}=\frac{1}{4},\qquad u_{33}=-\frac12-\frac14\cdot1=-\frac34" />
 
-<BlockMath math="u_{33}=-\frac12-\frac14\cdot1=-\frac34" />
-
-The resulting factors are
+Collecting the recorded row swaps, multipliers, and final rows yields the three factors.
 
 <MathContainer>
 <BlockMath math="P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}" />
@@ -88,46 +88,48 @@ The resulting factors are
 <BlockMath math="U=\begin{pmatrix}2&1&1\\0&2&1\\0&0&-\frac34\end{pmatrix}" />
 </MathContainer>
 
-Multiplying the factors verifies the decomposition:
+Multiplying the two triangular factors confirms that they reconstruct the permuted matrix.
 
 <BlockMath math="LU=\begin{pmatrix}2&1&1\\0&2&1\\1&1&0\end{pmatrix}=PA" />
 
-## Solving a linear system
+## Triangular System Solve
 
-From <InlineMath math="PA=LU" />, the equation <InlineMath math="Ax=b" /> becomes
+Substituting <InlineMath math="PA=LU" /> into <InlineMath math="Ax=b" /> rewrites the linear system in factored form.
 
 <BlockMath math="LUx=Pb" />
 
-We solve this system in **two stages** using triangular matrices.
+Instead of inverting the original matrix, you solve this factored equation in **two triangular stages**. First you sweep downward through the lower factor to find an intermediate vector, and then you sweep upward through the upper factor to recover the unknown coordinates.
 
-### Forward substitution
+### Forward Substitution
 
-First solve <InlineMath math="Ly=Pb" />. Here,
+First solve <InlineMath math="Ly=Pb" /> by permuting the right-hand side and marching down the rows.
 
 <MathContainer>
 <BlockMath math="Pb=\begin{pmatrix}7\\7\\3\end{pmatrix}" />
 <BlockMath math="y=\begin{pmatrix}7\\7\\-\frac94\end{pmatrix}" />
 </MathContainer>
 
-For a general lower triangular matrix,
+For a general lower triangular matrix, each coordinate follows sequentially from the entries already found.
 
 <BlockMath math="\begin{aligned} &amp;y_i=\frac{1}{\ell_{ii}}\left(c_i-\sum_{j=1}^{i-1}\ell_{ij}y_j\right), \\ &amp;c=Pb \end{aligned}" />
 
-The **diagonal entries** of this <InlineMath math="L" /> are all one.
+Because every **diagonal entry** of <InlineMath math="L" /> equals one, the forward sweep requires no division.
 
-### Backward substitution
+### Backward Substitution
 
-Then solve <InlineMath math="Ux=y" /> from the **last row upward**:
+Next solve <InlineMath math="Ux=y" /> from the **last row upward**, substituting each newly found coordinate into the rows above.
 
 <BlockMath math="x_i=\frac{1}{u_{ii}}\left(y_i-\sum_{j=i+1}^{n}u_{ij}x_j\right)" />
 
-For the example,
+Applying that upward sweep to the worked example yields the solution vector.
 
 <BlockMath math="x=\begin{pmatrix}1\\2\\3\end{pmatrix}" />
 
 Direct substitution confirms <InlineMath math="Ax=b" />.
 
-Rotate the three planes of the upper triangular system <InlineMath math="Ux=y" /> below. The last equation contains only <InlineMath math="x_3" />, so its violet plane lies flat at height <InlineMath math="x_3=3" />. The second equation has no <InlineMath math="x_1" />, so its teal plane runs parallel to the <InlineMath math="x_1" />-axis. Backward substitution follows that order: the height first, then <InlineMath math="x_2=2" />, then <InlineMath math="x_1=1" /> from the amber plane. All three meet exactly at the magenta point <InlineMath math="x=(1,2,3)^T" />.
+Rotate the three planes of the upper triangular system <InlineMath math="Ux=y" /> to inspect their geometry. The last equation involves only <InlineMath math="x_3" />, so its violet plane lies flat at height <InlineMath math="x_3=3" />, while the teal plane has no <InlineMath math="x_1" /> and runs parallel to that axis.
+
+Backward substitution follows that exact geometric cascade. First the flat plane fixes the height, then the teal plane pins down <InlineMath math="x_2=2" />, and finally the amber plane sets <InlineMath math="x_1=1" /> so all three meet at <InlineMath math="x=(1,2,3)^T" />.
 
 <MathVisual
   title={<>The three planes of <InlineMath math="Ux=y" /> meet at <InlineMath math="x=(1,2,3)^T" /></>}
@@ -157,15 +159,17 @@ Rotate the three planes of the upper triangular system <InlineMath math="Ux=y" /
   }}
 />
 
-## Cost and reuse
+Each triangular equation removes one variable from the remaining system, turning a coupled three-dimensional intersection into three direct reads that land on the magenta point.
 
-Dense <InlineMath math="\mathrm{LU}" /> factorization requires approximately
+## Cost and Factor Reuse
+
+Dense <InlineMath math="\mathrm{LU}" /> factorization has a cubic leading cost.
 
 <BlockMath math="\frac{2}{3}n^3+O(n^2)" />
 
-This count gives the number of floating-point operations when multiplications and subtractions are counted separately. Once the factors are available, each new right-hand side requires only <InlineMath math="O(n^2)" /> work for the two substitutions. **Reusing the same** <InlineMath math="\mathrm{LU}" /> factors therefore avoids repeating the <InlineMath math="O(n^3)" /> factorization for every right-hand side.
+This count measures floating-point operations when multiplications and subtractions are counted separately. Once the factors are available, each new right-hand side requires only <InlineMath math="O(n^2)" /> work for the two substitutions, so **reusing the same** <InlineMath math="\mathrm{LU}" /> factors avoids repeating cubic elimination.
 
-The determinant also follows from the factors:
+The determinant also follows from the diagonal pivots and the sign of the row swaps.
 
 <BlockMath math="\det(A)=\det(P)\prod_{i=1}^{n}u_{ii}" />
 
@@ -204,7 +208,13 @@ For <InlineMath math="n=100" />, the factorization takes about <InlineMath math=
   ]}
 />
 
-## NumPy Implementation with Pivot Checks
+At six right-hand sides, reusing the factors stays under one million operations while refactoring each time climbs past four million. That widening gap explains why numerical solvers separate factoring from solving.
+
+> Factor once and keep the triangular matrices whenever only the right-hand side vector changes across queries.
+
+## Guarded NumPy Solver
+
+The script below implements partial pivoting with explicit input validation, relative pivot thresholds, and assertions on the worked example.
 
 <CodeBlock data={[{
   language: "python",
@@ -292,10 +302,10 @@ assert np.allclose(A @ x, b)
 assert np.allclose(x, np.array([1, 2, 3], dtype=float))`
 }]} />
 
-The checks are part of the example because **factor order** and row-swap bookkeeping are common implementation errors.
+The assertions verify **factor order** and row-swap bookkeeping, which are the most common bugs in hand-written elimination code.
 
-The pivot tolerance is relative to the matrix infinity norm. Uniformly rescaling a well-conditioned system therefore does not trigger failure just because every entry is small. The threshold is a numerical decision, not proof of exact singularity.
+The pivot tolerance scales with the matrix infinity norm, so uniformly rescaling a well-conditioned system does not trigger a false failure when entries are small. This threshold is a numerical safeguard rather than proof of exact singularity.
 
-## Scope of the method
+This solver handles only **nonsingular square matrices** and treats a zero numerical pivot as a failure. Use <InlineMath math="\mathrm{QR}" /> for rectangular least-squares problems, and switch to column-pivoted <InlineMath math="\mathrm{QR}" /> or <InlineMath math="\mathrm{SVD}" /> for rank-deficient systems.
 
-This implementation solves systems only for **nonsingular square matrices** and treats a zero numerical pivot as a failure. Use <InlineMath math="\mathrm{QR}" /> for rectangular least-squares problems and column-pivoted <InlineMath math="\mathrm{QR}" /> or <InlineMath math="\mathrm{SVD}" /> for rank-deficient problems. A <InlineMath math="\mathrm{PLU}" /> factorization may still exist for a singular square matrix, but this solver cannot use it to obtain a unique solution.
+A <InlineMath math="\mathrm{PLU}" /> factorization can still exist for a singular square matrix, yet it cannot produce a unique solution through backward substitution.

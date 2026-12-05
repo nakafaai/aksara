@@ -36,6 +36,8 @@ For complex vectors, the corresponding formula is
 
 In this formula, <InlineMath math="A" /> must be Hermitian positive definite. Merely saying that <InlineMath math="A" /> has positive entries or positive diagonal entries is not enough.
 
+> Choosing a positive definite matrix <InlineMath math="A" /> reshapes the entire geometry of a vector space. Lengths, right angles, and shortest projections all bend to match the inner product <InlineMath math="\langle x, y \rangle_A" />.
+
 The standard Euclidean inner products are recovered with <InlineMath math="A=I" />:
 
 <MathContainer>
@@ -59,7 +61,14 @@ For nonzero real vectors, this inequality ensures that the angle can be defined 
 
 Vectors are <InlineMath math="A" />-orthogonal when <InlineMath math="\langle x,y\rangle_A=0" />. Changing <InlineMath math="A" /> changes the geometry, so vectors that are perpendicular in the Euclidean metric <Highlight>need not be perpendicular in a weighted metric</Highlight>.
 
-With the standard inner product, <InlineMath math="\langle x,y\rangle=3+2=5" />, <InlineMath math="\|x\|=\sqrt{10}" />, and <InlineMath math="\|y\|=\sqrt5" />. Cauchy-Schwarz holds because <InlineMath math="5\le\sqrt{50}" />, and <InlineMath math="\cos\theta=5/\sqrt{50}=1/\sqrt2" /> gives <InlineMath math="\theta=45^\circ" />.
+For <InlineMath math="x=(3,1)" /> and <InlineMath math="y=(1,2)" /> under the standard inner product, the length and angle identities evaluate to
+
+<MathContainer>
+<BlockMath math="\langle x, y \rangle = 3 + 2 = 5, \qquad \|x\| = \sqrt{10}, \qquad \|y\| = \sqrt{5}" />
+<BlockMath math="5 \le \sqrt{50}, \qquad \cos\theta = \frac{5}{\sqrt{50}} = \frac{1}{\sqrt{2}} \implies \theta = 45^\circ" />
+</MathContainer>
+
+Cauchy-Schwarz holds strictly here, and the angle between the two vectors is <InlineMath math="45^\circ" />.
 
 <MathVisual
   title={<>Projection and the angle between <InlineMath math="x=(3,1)" /> and <InlineMath math="y=(1,2)" /></>}
@@ -86,7 +95,9 @@ With the standard inner product, <InlineMath math="\langle x,y\rangle=3+2=5" />,
   }}
 />
 
-## Comparing Euclidean and Weighted Angles
+Look at the gray segment dropping from the tip of <InlineMath math="x" /> onto the magenta foot at <InlineMath math="y" />. It meets <InlineMath math="y" /> at a right angle, visually confirming the projection coefficient and the orange <InlineMath math="45^\circ" /> angle between <InlineMath math="x" /> and <InlineMath math="y" />.
+
+### Comparing Euclidean and Weighted Angles
 
 Let
 
@@ -105,7 +116,11 @@ The positive eigenvalues confirm that <InlineMath math="A" /> is symmetric posit
 
 The same coordinate vectors are perpendicular in the Euclidean geometry but form a <InlineMath math="60^\circ" /> angle in the <InlineMath math="A" />-geometry.
 
-For <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, you get <InlineMath math="\langle e_1,e_2\rangle_A=1" /> and <InlineMath math="\|e_1\|_A=\|e_2\|_A=\sqrt2" />, so <InlineMath math="\cos\theta_A=\tfrac12" /> and <InlineMath math="\theta_A=60^\circ" />. Writing <InlineMath math="A=LL^T" /> turns the weighted inner product into the ordinary one, <InlineMath math="\langle x,y\rangle_A=(L^Tx)^T(L^Ty)" />, so you can draw the angle.
+With the Cholesky factorization <InlineMath math="A = LL^T" />, the weighted inner product becomes an ordinary Euclidean dot product:
+
+<BlockMath math="\langle x, y \rangle_A = (L^T x)^T (L^T y)" />
+
+Applying <InlineMath math="L^T" /> maps <InlineMath math="e_1" /> and <InlineMath math="e_2" /> into Euclidean vectors of length <InlineMath math="\sqrt2" /> separated by <InlineMath math="60^\circ" />.
 
 <MathVisual
   title={<><InlineMath math="e_1" /> and <InlineMath math="e_2" /> meet at <InlineMath math="60^\circ" /> in the weighted geometry</>}
@@ -132,7 +147,9 @@ For <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, you get <Inlin
   }}
 />
 
-## Orthogonal Complex Vectors with Conjugation
+Compare the gray <InlineMath math="90^\circ" /> pair <InlineMath math="(e_1, e_2)" /> with the violet and teal vectors <InlineMath math="(L^Te_1, L^Te_2)" />. Mapping through <InlineMath math="L^T" /> brings the weighted geometry into ordinary Euclidean view so the magenta <InlineMath math="60^\circ" /> angle appears directly.
+
+### Orthogonal Complex Vectors with Conjugation
 
 For the standard inner product, take
 
@@ -160,7 +177,7 @@ Using the same <InlineMath math="A" /> as above, project <InlineMath math="x=e_2
 
 <BlockMath math="\operatorname{proj}^{A}_{e_1}(e_2)=\frac12e_1,\qquad r=\begin{pmatrix}-1/2\\1\end{pmatrix},\qquad e_1^TAr=2(-1/2)+1=0" />
 
-Rotate or zoom the scene below. The vectors <InlineMath math="e_1" /> and <InlineMath math="e_2" /> lie on the gray unit circle, so their Euclidean length is <InlineMath math="1" />, but under <InlineMath math="A" /> their length is <InlineMath math="\sqrt2" />, because <InlineMath math="e_1^TAe_1=2" />. The orange residual <InlineMath math="r" />, from <InlineMath math="\tfrac12e_1" /> to <InlineMath math="e_2" />, doesn't look perpendicular to <InlineMath math="e_1" />, and in the Euclidean sense it isn't. Under <InlineMath math="A" /> it is, because <InlineMath math="e_1^TAr=2(-\tfrac12)+1=0" />.
+In the plot below, <InlineMath math="e_1" /> and <InlineMath math="e_2" /> sit on the gray unit circle with Euclidean length <InlineMath math="1" />, whereas under <InlineMath math="A" /> their length is <InlineMath math="\sqrt2" /> because <InlineMath math="e_1^TAe_1=2" />. The orange residual <InlineMath math="r" /> from <InlineMath math="\tfrac12e_1" /> to <InlineMath math="e_2" /> looks slanted in Euclidean view, yet satisfies <InlineMath math="e_1^TAr=0" /> under <InlineMath math="A" />.
 
 <MathVisual
   title={<>A residual that is <InlineMath math="A" />-orthogonal to <InlineMath math="e_1" /></>}
@@ -192,6 +209,8 @@ Rotate or zoom the scene below. The vectors <InlineMath math="e_1" /> and <Inlin
     "foot": <InlineMath math="\tfrac12e_1" />,
   }}
 />
+
+Look at how slanted the orange segment <InlineMath math="r" /> meets the violet vector <InlineMath math="e_1" /> in standard coordinates. That visible tilt demonstrates that orthogonality always belongs to the chosen inner product rather than to raw coordinate axes alone.
 
 ## Writing an Inner Product as a Matrix
 

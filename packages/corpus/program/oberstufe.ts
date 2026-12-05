@@ -44,21 +44,29 @@ export const oberstufeProgramSource = {
   translations: [
     {
       appLocale: "en",
+      description:
+        "German Gymnasiale Oberstufe from the introductory phase through Q1 to Q4, aligned with KMK standards for mathematics, physics, chemistry, and biology.",
       publicSlug: "gymnasiale-oberstufe",
       title: "Gymnasiale Oberstufe",
     },
     {
       appLocale: "id",
+      description:
+        "Kurikulum Gymnasiale Oberstufe Jerman mencakup fase pengenalan serta Q1 hingga Q4 sesuai standar KMK untuk matematika, fisika, kimia, dan biologi.",
       publicSlug: "gymnasiale-oberstufe",
       title: "Gymnasiale Oberstufe",
     },
     {
       appLocale: "de",
+      description:
+        "Gymnasiale Oberstufe von der Einführungsphase über Q1 bis Q4 nach KMK-Bildungsstandards und Hessen-Kerncurriculum in Mathematik, Physik, Chemie und Biologie.",
       publicSlug: "gymnasiale-oberstufe",
       title: "Gymnasiale Oberstufe",
     },
     {
       appLocale: "ms",
+      description:
+        "Kurikulum Gymnasiale Oberstufe Jerman meliputi fasa pengenalan serta Q1 hingga Q4 selaras piawaian KMK bagi matematik, fizik, kimia, dan biologi.",
       publicSlug: "gymnasiale-oberstufe",
       title: "Gymnasiale Oberstufe",
     },

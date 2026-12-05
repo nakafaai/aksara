@@ -29,7 +29,7 @@ export const DEPENDENCY_HOLDS: readonly DependencyHold[] = [
     cohort: "Effect",
     dependency: "effect",
     reason:
-      "The contracts and both consumers share one exact Effect v4 peer cohort, and the contracts lead it (docs/adr/compiler.md): a contracts release peers one exact Effect version, and nakafa.com moves to it when it adopts that release. 4.2.0 adds data-first String helpers, a PathFilter input for FileSystem.glob, ChildProcess exitStatus, SqlClient.batch, ML-DSA signatures in effect/crypto, Match.whenFilter and Semaphore.withPermitsTraced, and Yaml parseAll, stringify and stringifyAll. Its breaking edges do not reach Aksara except FileSystem.glob, whose call sites now pass one PathFilter input: Cookies is an ordered array keyed by name, domain and path, FileSystem.remove reports DirectoryNotEmpty, the RpcServer stdio layers became functions, and Yaml.parse returns a Result under YAML 1.2 core rules. Contracts 8.9.1 declares effect from the catalog, so it peers 4.2.0 without a version bump; nakafa.com moves to 4.2.0 in its own change first, and the native pin follows that change.",
+      "The contracts and both consumers share one exact Effect v4 peer cohort, and the contracts lead it (docs/adr/compiler.md): a contracts release peers one exact Effect version, and nakafa.com moves to it when it adopts that release. 4.2.0 adds data-first String helpers, a PathFilter input for FileSystem.glob, ChildProcess exitStatus, SqlClient.batch, ML-DSA signatures in effect/crypto, Match.whenFilter and Semaphore.withPermitsTraced, and Yaml parseAll, stringify and stringifyAll. Its breaking edges do not reach Aksara except FileSystem.glob, whose call sites now pass one PathFilter input: Cookies is an ordered array keyed by name, domain and path, FileSystem.remove reports DirectoryNotEmpty, the RpcServer stdio layers became functions, and Yaml.parse returns a Result under YAML 1.2 core rules. The contracts declare effect from the catalog, so they peer 4.2.0 without a version bump; nakafa.com moved to 4.2.0 first, and the native pin follows that change.",
     registry: "effect@latest",
     reviewedLatest: "4.2.0",
     source: "catalog",
@@ -69,7 +69,7 @@ export const DEPENDENCY_HOLDS: readonly DependencyHold[] = [
     cohort: "Effect testing",
     dependency: "vitest",
     reason:
-      "The Effect 4 test adapter requires Vitest version 5; @effect/vitest 4.2.0 admits >=5.0.0 <6.0.0. 5.1.2 is the latest release of that line.",
+      "The Effect 4 test adapter requires Vitest version 5; @effect/vitest 4.2.0 admits >=5.0.0 <6.0.0. 5.1.2 is the latest release of that line, and nakafa.com runs the same 5.1.2.",
     registry: "vitest@latest",
     reviewedLatest: "5.1.2",
     source: "catalog",

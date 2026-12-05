@@ -17,16 +17,16 @@ import type { MdxNode } from "#nakafa-content/mdx/parse";
  * by nature. Calibrated on the 421 section pages per locale of 20 November
  * 2026: 87 to 130 pages per locale repeat a sentence of six or more words.
  */
-export const FEWEST_SENTENCE_WORDS = 6;
+const FEWEST_SENTENCE_WORDS = 6;
 
 /** The fewest words a paragraph holds before its wording is compared. */
-export const FEWEST_PARAGRAPH_WORDS = 20;
+const FEWEST_PARAGRAPH_WORDS = 20;
 
 /**
  * The share of five-word runs two paragraphs have in common from which they
  * are one paragraph reworded: 15 to 24 pages per locale reach it today.
  */
-export const SHARED_WORDING = 0.5;
+const SHARED_WORDING = 0.5;
 
 const SHINGLE_SIZE = 5;
 
@@ -45,7 +45,7 @@ const EXCERPT_LENGTH = 80;
 const NAMED_PLACES = 3;
 
 /** One paragraph of a page, in page order. */
-export interface ProseBlock {
+interface ProseBlock {
   readonly line: number;
   readonly text: string;
 }

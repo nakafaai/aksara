@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Pemformatan String",
-    description: "Cara memakai format(), f-string, lebar kolom, perataan, presisi angka, tanda, dan penanganan error saat membentuk teks Python.",
+    description: "Cara memakai method format, f-string, lebar kolom, perataan, presisi angka, tanda, dan penanganan error saat membentuk teks Python.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2025-09-18",
     dateModified: "2026-09-19",
@@ -64,6 +64,8 @@ Perataan menempatkan nilai di **kiri, kanan, atau tengah** bidang, sedangkan kar
   `}
 />
 
+Ketiga simbol perataan itu dirangkum bersama perilaku bawaannya pada tabel berikut:
+
 | Simbol | Nama | Perilaku | Pilihan bawaan untuk |
 |--------|------|----------|---------------|
 | `<` | Rata kiri | Teks di kiri, padding di kanan | String |
@@ -117,6 +119,8 @@ Lebar <InlineMath math="15" /> menyisakan <InlineMath math="15-3=12" /> kolom un
     ],
   }}
 />
+
+Total lebar ketiga baris tetap tepat lima belas kolom, dan hanya distribusi dua belas kolom pengisi di sekitar teks yang berubah.
 
 ## Cara Merujuk Argumen
 
@@ -194,6 +198,8 @@ Arti presisi bergantung pada tipe penyajian. Untuk `f` dan `e`, presisi menentuk
 
 ### Opsi Tanda
 
+Selain jumlah digit, kamu bisa mengontrol kemunculan tanda di depan angka agar kolom nilai positif dan negatif tetap sejajar.
+
 <Mermaid
   title={<>Tanda yang Muncul pada Angka</>}
   description={<>Bandingkan tanda plus, minus, dan spasi agar output angka positif dan negatif terbaca konsisten.</>}
@@ -245,7 +251,9 @@ print('Tiny number g: {0:12g}'.format(1.1e-10))  # Output: Tiny number g:      1
   ]}
 />
 
-Spesifikasi `.1f` menampilkan setiap bilangan dengan satu angka desimal, jadi semua <InlineMath math="x" /> di satu anak tangga tampil sebagai angka yang sama. Perbesar tangga ungu: setiap anak tangga selebar <InlineMath math="0{,}1" /> dan berpusat di nilai yang ditampilkan, misalnya semua nilai antara <InlineMath math="0{,}35" /> dan <InlineMath math="0{,}45" /> tampil sebagai `0.4`. Tepat di batas seperti <InlineMath math="0{,}25" />, hasilnya bergantung pada nilai biner yang tersimpan, jadi gambar ini tidak menandai nilai di batasnya. Nilai aslinya tidak berubah, hanya tampilannya.
+Spesifikasi `.1f` menampilkan setiap bilangan dengan satu angka desimal, jadi semua <InlineMath math="x" /> di satu anak tangga tampil sebagai angka yang sama. Perbesar tangga ungu: setiap anak tangga selebar <InlineMath math="0{,}1" /> dan berpusat di nilai yang ditampilkan, misalnya semua nilai antara <InlineMath math="0{,}35" /> dan <InlineMath math="0{,}45" /> tampil sebagai `0.4`.
+
+Tepat di batas seperti <InlineMath math="0{,}25" />, hasilnya bergantung pada nilai biner yang tersimpan, jadi gambar ini tidak menandai nilai di batasnya. Nilai aslinya tidak berubah, hanya tampilannya.
 
 <MathVisual
   title={<>Presisi <code>.1f</code> sebagai tangga pembulatan</>}
@@ -295,6 +303,8 @@ Setiap digit presisi tambahan memperkecil galat pembulatan kira-kira sepuluh kal
   chartConfig={{ value: { label: "Galat pembulatan", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
+Pilih jumlah angka desimal secukupnya agar tabel tetap ringkas tanpa kehilangan ketelitian yang dibutuhkan perhitunganmu.
+
 ## F Strings dan Template Dinamis
 
 F-string tersedia sejak Python 3.6 dan mengevaluasi **ekspresi di dalam replacement field** saat baris kode dijalankan. Dalam `f"Usia tahun depan: {age + 1}"`, Python menghitung `age + 1` lebih dahulu, lalu memasukkan hasil penjumlahan ke teks.
@@ -335,6 +345,8 @@ print(f'Area: {math.pi * radius**2:.2f} cm²') # Output: Area: 102.07 cm²`
 
 ### Membaca Spesifikasi Format
 
+Semua opsi pemformatan ditulis setelah tanda titik dua dalam urutan tetap agar Python dapat membacanya tanpa ambiguitas.
+
 <Mermaid
   title={<>Urutan di Dalam Spesifikasi Format</>}
   description={<>Ikuti urutan komponen dari karakter pengisi sampai tipe penyajian.</>}
@@ -358,3 +370,5 @@ print(f'Area: {math.pi * radius**2:.2f} cm²') # Output: Area: 102.07 cm²`
 Coba `"{nilai:*^+10.2f}".format(nilai=12.3)`. Hasilnya adalah `**+12.30**`. Tipe `f` dengan presisi `2` membentuk `12.30`, tanda `+` menambah satu karakter, lalu empat karakter pengisi melengkapi **lebar minimum sepuluh karakter**. Perataan `^` membagi empat pengisi itu menjadi dua di kiri dan dua di kanan.
 
 Pemformatan menghasilkan [objek string](/id/materi/ai-ds/pemrograman-ai/objek-string) baru. Nilai angka `12.3` tetap sama, sehingga kamu masih dapat memakai angka itu untuk perhitungan berikutnya.
+
+> Spesifikasi format hanya mengubah tampilan teks, tidak pernah membulatkan atau mengubah angka aslinya di memori. Pisahkan selalu akurasi hitungan dari cara angka dicetak.

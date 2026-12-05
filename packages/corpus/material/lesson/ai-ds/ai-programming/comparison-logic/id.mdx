@@ -83,6 +83,8 @@ Operator boolean menggabungkan beberapa kondisi atau mengubah nilai boolean. Pyt
   `}
 />
 
+Alur di atas memperlihatkan aturan pengembalian nilai dari tiap operator logika Python:
+
 1. **Operator `and`** mengembalikan nilai pertama jika bernilai false, atau nilai kedua jika nilai pertama bernilai true.
 
 2. **Operator `or`** mengembalikan nilai pertama jika bernilai true, atau nilai kedua jika nilai pertama bernilai false.
@@ -139,17 +141,21 @@ Setiap perbandingan bernilai `True` di satu daerah garis bilangan. Di gambar ini
     ],
   }}
   labels={{
-    "above": "x > 2",
-    "below": "x < 5",
-    "both": "x > 2 and x < 5",
+    above: <InlineMath math="x > 2" />,
+    below: <InlineMath math="x < 5" />,
+    both: <><InlineMath math="x > 2" /> and <InlineMath math="x < 5" /></>,
   }}
 />
 
+Menggabungkan dua pertidaksamaan dengan `and` langsung memotong daerah solusi menjadi interval terbuka tempat kedua syarat terpenuhi bersamaan.
+
 ## Nilai dalam Konteks Boolean
 
-Semua objek Python bisa menjalani **pengujian kebenaran**, termasuk objek yang bukan nilai `True` dan `False`. Python kemudian menentukan sendiri nilai mana yang dianggap salah. Dengan aturan tersebut, list kosong, bilangan nol, dan string kosong semuanya bersikap seperti `False` di dalam `if`, sedangkan wadah yang tidak kosong bersikap seperti `True`.
+Semua objek Python bisa menjalani **pengujian kebenaran**, termasuk objek yang bukan nilai `True` dan `False`. Python kemudian menentukan sendiri nilai mana yang dianggap salah. Dengan aturan ini, list kosong, bilangan nol, dan string kosong semuanya bersikap seperti `False` di dalam `if`, sedangkan wadah yang tidak kosong bersikap seperti `True`.
 
 ### Nilai Falsy dan Truthy
+
+Diagram berikut mengelompokkan nilai bawaan Python yang selalu dievaluasi sebagai **falsy** maupun **truthy** saat diuji dalam kondisi.
 
 <Mermaid
   title={<>Nilai yang Dibaca Python sebagai Kondisi</>}
@@ -178,11 +184,11 @@ Nilai bawaan berikut memiliki **aturan truthiness** yang dapat kamu uji dengan `
 
 String `"0"` dan list `[0]` tetap truthy karena tidak kosong. Nilai elemen di dalam container tidak menentukan truthiness container bawaan.
 
-Objek buatan sendiri dapat mengatur pengujian kebenaran melalui `__bool__()` atau `__len__()`. Jika keduanya tidak didefinisikan, objek tersebut dianggap benar.
+Objek buatan sendiri dapat mengatur pengujian kebenaran melalui `__bool__()` atau `__len__()`. Jika keduanya tidak didefinisikan, objek itu dianggap benar.
 
 ### Tipe Data Boolean
 
-Tipe `bool` dalam Python merepresentasikan **nilai kebenaran** `False` dan `True`, merupakan subtipe dari integer (`int`), dan boolean berperilaku seperti <InlineMath math="0" /> dan <InlineMath math="1" /> dalam operasi matematika.
+Tipe `bool` dalam Python merepresentasikan **nilai kebenaran** `False` dan `True`, dan adalah subtipe dari integer (`int`), sehingga boolean berperilaku seperti <InlineMath math="0" /> dan <InlineMath math="1" /> dalam operasi matematika.
 
 <CodeBlock
   data={[
@@ -222,6 +228,8 @@ Di dalam `if`, Python memanggil `bool()` pada nilai apa pun. Angka nol dan wadah
   ]}
   chartConfig={{ value: { label: "Nilai bool", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Perbedaan antara `[]` dan `[0]` menunjukkan aturan inti Python: truthiness sebuah wadah ditentukan oleh panjangnya, bukan oleh nilai elemen di dalamnya.
 
 ## Menggabungkan Operator
 
@@ -272,6 +280,8 @@ Gabungkan dua perbandingan pada titik <InlineMath math="(x,y)" /> dengan <Inline
   }}
 />
 
+Mengganti `and` menjadi `or` langsung memperluas himpunan titik yang diterima dari satu persegi panjang sempit menjadi gabungan seluruh wilayah yang memenuhi salah satu syarat.
+
 ## Membandingkan Nilai Float
 
 Banyak pecahan desimal tidak dapat direpresentasikan secara persis sebagai bilangan biner dengan jumlah digit terbatas. Karena hasil antara dibulatkan, dua perhitungan yang setara secara matematis dapat menghasilkan nilai `float` yang **sangat dekat tetapi tidak sama**.
@@ -299,6 +309,8 @@ Pecahan desimal dapat memerlukan **pembulatan dalam biner**. Diagram berikut mem
         K --> L
   `}
 />
+
+Saat pembulatan biner menyisakan selisih amat kecil, perbandingan langsung `==` bisa gagal seperti pada contoh berikut:
 
 <CodeBlock
   data={[
@@ -334,7 +346,7 @@ Untuk contoh `math.isclose(100, 95, rel_tol=0.05)`, selisih absolut adalah <Inli
 
 <BlockMath math="\begin{aligned} |100-95| &= 5 \\ 0{,}05\max(|100|,|95|) &= 5 \\ 5 &\leq \max(5,0) \end{aligned}" />
 
-Karena selisih tidak melebihi toleransi, hasilnya `True`. Pada `abs_tol=5`, batas absolut <InlineMath math="5" /> juga cukup untuk menerima selisih tersebut.
+Karena selisih tidak melebihi toleransi, hasilnya `True`. Pada `abs_tol=5`, batas absolut <InlineMath math="5" /> juga cukup untuk menerima selisih ini.
 
 
 > Gunakan kesetaraan persis hanya jika nilai `float` memang harus identik. Untuk hasil pengukuran atau perhitungan, tentukan toleransi yang sesuai dengan jenis perhitungan lalu gunakan `math.isclose()`. Saat nilai yang dibandingkan mendekati nol, tentukan `abs_tol` karena toleransi relatif juga mengecil.

@@ -1,6 +1,20 @@
-You're looking for the fewest posts. First mark the posts that must be there, cut the fence into straight pieces between those posts, find the fewest gaps on each piece, and then turn gaps into posts. **The required posts split the fence into pieces you count separately**.
+# Given
 
-# The required posts
+- **A rectangular field** measuring <InlineMath math="24\text{ m}\times 15\text{ m}" /> is fenced along its perimeter, with a required post at every corner and neighbouring posts at most <InlineMath math="3\text{ m}" /> apart.
+- **A <InlineMath math="3\text{ m}" /> gate** sits at the midpoint of one <InlineMath math="24\text{ m}" /> side.
+- **The gate opening** has no fence or posts across it, but both edges of the gate must have posts.
+
+# Asked
+
+What is the fewest number of posts Pak Darto needs for the field fence?
+
+# Solution
+
+> Because every corner and both gate edges require a post, each straight piece rounds its gap count up separately before all gaps around the loop are added.
+
+First mark the posts that must be there, cut the fence into straight pieces between those posts, find the fewest gaps on each piece, and then turn gaps into posts. **The required posts split the fence into pieces you count separately**.
+
+## The required posts
 
 There are <InlineMath math="4" /> corner posts and <InlineMath math="2" /> **posts at the gate edges**. The <InlineMath math="3\text{ m}" /> gate sits in the middle of a <InlineMath math="24\text{ m}" /> side, so the rest of that side splits into two equal pieces.
 
@@ -8,7 +22,7 @@ There are <InlineMath math="4" /> corner posts and <InlineMath math="2" /> **pos
 
 So the fence is made of one <InlineMath math="24\text{ m}" /> piece, two <InlineMath math="15\text{ m}" /> pieces and two <InlineMath math="10.5\text{ m}" /> pieces, plus the gate opening.
 
-# The gaps on each piece
+## The gaps on each piece
 
 Neighbouring posts are at most <InlineMath math="3\text{ m}" /> apart, so a piece of length <InlineMath math="\ell" /> needs at least <InlineMath math="\tfrac{\ell}{3}" /> gaps, **rounded up** when it isn't whole. A gap of exactly <InlineMath math="3\text{ m}" /> is still allowed.
 
@@ -75,16 +89,24 @@ The figure below puts every post on the fence. The bottom side and both short si
   }}
 />
 
-# From gaps to posts
+Along the top side, you can see that the two <InlineMath math="10.5\text{ m}" /> pieces flanking the gate pack their posts tighter than the unbroken bottom edge.
+
+## From gaps to posts
 
 The fence goes all the way around, so every gap ends at a post and every post starts a gap. That's why **the number of posts equals the number of gaps**, and the gate opening counts as one gap between the two gate posts.
 
 <BlockMath math="8+5+5+4+4+1=27" />
 
-# Checking
+## Checking
 
-Without the gate, that side would need only <InlineMath math="8" /> gaps, for a total of <InlineMath math="26" />. With the gate in the middle, that side needs <InlineMath math="4+4+1=9" /> gaps. So **a gate in the middle actually adds a post**, because a <InlineMath math="10.5\text{ m}" /> piece doesn't divide evenly by <InlineMath math="3" />.
+Without the gate, that side would need only <InlineMath math="8" /> gaps, for a total of <InlineMath math="26" />. With the gate in the middle, that side takes nine gaps as shown below.
+
+<BlockMath math="4+4+1=9" />
+
+So **a gate in the middle actually adds a post**, because a <InlineMath math="10.5\text{ m}" /> piece doesn't divide evenly by <InlineMath math="3" />.
 
 The answer <InlineMath math="26" /> comes from dividing the <InlineMath math="78\text{ m}" /> perimeter straight by <InlineMath math="3" />, or from ignoring the gate. The answer <InlineMath math="25" /> comes from dividing the <InlineMath math="75\text{ m}" /> of fence without the gate by <InlineMath math="3" /> and ignoring the required posts.
 
-So the fewest posts needed is <InlineMath math="27" />.
+# Answer
+
+**The fewest posts needed for the field fence is <InlineMath math="27" /> posts**.

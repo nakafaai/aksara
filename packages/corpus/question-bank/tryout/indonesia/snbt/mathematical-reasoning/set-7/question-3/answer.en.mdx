@@ -1,6 +1,16 @@
-Each statement needs its own calculation with the battery rules. The plan: for each one, find the rate that applies in every battery range, especially when the battery passes <InlineMath math="20\%" /> or <InlineMath math="80\%" />, because **that's where the rates change**.
+# Given
 
-# Charging while watching video
+The phone drains at <InlineMath math="4\%" /> standby, <InlineMath math="10\%" /> reading, <InlineMath math="20\%" /> video, and <InlineMath math="30\%" /> gaming per hour. **Two thresholds switch the rates**: saving mode at <InlineMath math="20\%" /> or below halves active use, and charging drops from <InlineMath math="40\%" /> to <InlineMath math="16\%" /> per hour at <InlineMath math="80\%" /> or above.
+
+# Asked
+
+Determine whether each of the four statements about charging and activity order is true or false.
+
+# Solution
+
+> Split each statement's calculation right at <InlineMath math="20\%" /> and <InlineMath math="80\%" />, since both charging speed and active drain change abruptly at those two boundaries.
+
+## Charging while watching video
 
 Below <InlineMath math="80\%" />, the battery changes by <InlineMath math="40\%-20\%=+20\%" /> per hour, or <InlineMath math="40\%-10\%=+30\%" /> per hour in saving mode. So it climbs to <InlineMath math="80\%" />. At <InlineMath math="80\%" /> or more, **the charger adds only <InlineMath math="16\%" /> per hour, less than the <InlineMath math="20\%" /> the video uses**.
 
@@ -8,7 +18,7 @@ Below <InlineMath math="80\%" />, the battery changes by <InlineMath math="40\%-
 
 As soon as the battery reaches <InlineMath math="80\%" />, it starts to fall, and just below <InlineMath math="80\%" /> it rises again. It gets stuck at <InlineMath math="80\%" /> and never goes above it. The first statement is **true**.
 
-# Gaming from a full battery
+## Gaming from a full battery
 
 From <InlineMath math="100\%" /> down to <InlineMath math="20\%" />, gaming drains the full <InlineMath math="30\%" /> per hour. After that, **power saving mode cuts gaming to <InlineMath math="15\%" /> per hour**.
 
@@ -19,7 +29,7 @@ From <InlineMath math="100\%" /> down to <InlineMath math="20\%" />, gaming drai
 
 That's exactly <InlineMath math="4" /> hours in total. The quick answer <InlineMath math="\frac{100}{30}" /> hours, which is <InlineMath math="3" /> hours <InlineMath math="20" /> minutes, forgets saving mode. The second statement is **true**.
 
-# Charging from half a battery
+## Charging from half a battery
 
 Without use, the phone is on standby, so below <InlineMath math="80\%" /> the battery rises <InlineMath math="40\%-4\%=36\%" /> per hour. From <InlineMath math="80\%" /> on, **the gain drops to <InlineMath math="16\%-4\%=12\%" /> per hour**.
 
@@ -43,7 +53,9 @@ The chart below follows the battery during an hour of charging without use. **Th
   valueLabel="Battery (%)"
 />
 
-# Swapping reading and video
+That sharp bend at minute <InlineMath math="50" /> shows the slower charging rate trimming the last <InlineMath math="10" /> minutes from a <InlineMath math="6\%" /> gain to just <InlineMath math="2\%" />, stopping at <InlineMath math="82\%" />.
+
+## Swapping reading and video
 
 First order: reading for <InlineMath math="3" /> hours uses <InlineMath math="30\%" />, so the battery is at exactly <InlineMath math="20\%" />. The hour of video then runs in saving mode at <InlineMath math="10\%" /> per hour, leaving <InlineMath math="10\%" />.
 
@@ -53,4 +65,6 @@ Second order: an hour of video takes the battery to <InlineMath math="30\%" />. 
 
 Both orders end at <InlineMath math="10\%" />. That's no accident: **without charging, whatever use happens after the battery touches <InlineMath math="20\%" /> is halved, whatever the order**. The fourth statement is **true**.
 
-So the first statement is true, the second is true, the third is false, and the fourth is true.
+# Answer
+
+The verdicts for the four statements in order are **true, true, false, and true**.

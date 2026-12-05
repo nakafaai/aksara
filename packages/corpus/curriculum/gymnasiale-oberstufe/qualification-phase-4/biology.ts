@@ -23,6 +23,22 @@ const qualificationPhase4BiologyUnit1 = unitNode({
         },
       ],
     }),
+    materialNode({
+      key: "qualification-phase-4-biology-human-impact-sustainability",
+      level: "lesson",
+      materialKeys: ["lesson.biology.environmental-sustainability"],
+      order: 20,
+      outcomes: [
+        {
+          code: "Biologie Q4.1 Einfluss des Menschen auf Ökosysteme; Nachhaltigkeit, Biodiversität",
+          ...biologyCoreCurriculum,
+        },
+        {
+          code: "Inhaltsbereich 2.6.3 Lebewesen in ihrer Umwelt (Einfluss des Menschen auf Ökosysteme)",
+          ...biologyEducationStandards,
+        },
+      ],
+    }),
   ],
   key: "qualification-phase-4-biology-human-impact",
   materialCard: {

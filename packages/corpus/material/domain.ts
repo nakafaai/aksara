@@ -1,4 +1,3 @@
-import type { AppLocale } from "@nakafa/aksara-contracts/locale";
 import { APP_LOCALE_CODES } from "@nakafa/aksara-contracts/locale";
 import type { MaterialDomain } from "@nakafa/aksara-contracts/material/domain";
 import { MaterialDomainSchema } from "@nakafa/aksara-contracts/material/domain";
@@ -12,10 +11,7 @@ import {
   Option,
   Schema,
 } from "effect";
-import {
-  localizedSourceMapSchema,
-  sourceLocaleValue,
-} from "#corpus/locale/source";
+import { localizedSourceMapSchema } from "#corpus/locale/source";
 import { PublicRouteSegmentSchema } from "#corpus/route/schema";
 
 /** One reviewed material domain and its physical renderer and public routes. */
@@ -163,11 +159,3 @@ export const requireMaterialDomain = Effect.fn(
   }
   return descriptor.value;
 });
-
-/** Reads one descriptor's localized public route segment. */
-export function materialDomainRoute(
-  descriptor: MaterialDomainDescriptor,
-  appLocale: AppLocale
-) {
-  return sourceLocaleValue(descriptor.routeSlugs, appLocale);
-}

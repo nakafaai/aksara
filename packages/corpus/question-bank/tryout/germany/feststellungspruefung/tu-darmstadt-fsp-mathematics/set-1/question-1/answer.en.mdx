@@ -1,0 +1,487 @@
+# Part a
+
+## Given
+
+Consider the **family of functions (_Funktionenschar_) <InlineMath math="f_a" />** with graph <InlineMath math="G_a" />, defined on <InlineMath math="\mathbb{R}" /> by:
+
+<BlockMath math="f_a(x)=\left(x^2-a\right)e^{x},\quad a\in\mathbb{R}" />
+
+## Asked
+
+Determine the limiting behaviour of <InlineMath math="f_a(x)" /> as <InlineMath math="x\to+\infty" /> and <InlineMath math="x\to-\infty" />, and justify from which side <InlineMath math="G_a" /> approaches the <InlineMath math="x" />-axis as <InlineMath math="x\to-\infty" />.
+
+## Solution
+
+Think of a tug of war: two factors pull on <InlineMath math="f_a(x)" />, and the product follows whichever factor pulls harder.
+
+To the right, both pull upward together. As <InlineMath math="x\to+\infty" />, both <InlineMath math="x^2-a" /> and <InlineMath math="e^{x}" /> grow without bound, so their product tends to <InlineMath math="+\infty" />.
+
+To the left, you meet "infinity times zero": <InlineMath math="x^2-a" /> grows while <InlineMath math="e^{x}" /> shrinks toward <InlineMath math="0" />. **The decaying exponential beats every polynomial**, so <InlineMath math="f_a(x)\to 0" /> and the <InlineMath math="x" />-axis is a horizontal asymptote on the left.
+
+> A decaying exponential crushes every polynomial down to zero, while the polynomial factor alone decides the sign far out to the left.
+
+To tell which side the graph arrives from, check the sign far left. Once <InlineMath math="x" /> lies below <InlineMath math="-\sqrt{|a|}" />, we have:
+
+<BlockMath math="x^2>|a|\ge a \implies x^2-a>0" />
+
+Since <InlineMath math="e^{x}>0" /> everywhere, <InlineMath math="f_a(x)" /> stays positive far to the left.
+
+## Answer
+
+For every <InlineMath math="a\in\mathbb{R}" />, <InlineMath math="G_a" /> approaches the <InlineMath math="x" />-axis as <InlineMath math="x\to-\infty" /> **strictly from above**, with the limits:
+
+<BlockMath math="\lim_{x\to+\infty} f_a(x)=+\infty,\qquad \lim_{x\to-\infty} f_a(x)=0" />
+
+# Part b
+
+## Given
+
+We inspect **the zeros and sign** of family <InlineMath math="f_a" /> as the real parameter <InlineMath math="a" /> varies.
+
+## Asked
+
+Find the number and locations of the zeros, all values of <InlineMath math="a" /> with <InlineMath math="f_a(x)\ge 0" /> everywhere, and the value of <InlineMath math="a" /> where <InlineMath math="G_a" /> is tangent to the <InlineMath math="x" />-axis.
+
+## Solution
+
+A product vanishes only when one of its factors vanishes. **The exponential factor is never zero** because <InlineMath math="e^{x}>0" /> for all <InlineMath math="x" />. The quadratic factor therefore decides alone:
+
+<BlockMath math="f_a(x)=0 \iff x^2-a=0 \iff x^2=a" />
+
+The count of real zeros depends solely on the sign of <InlineMath math="a" />:
+
+| Case | Zeros | Graph behaviour |
+| --- | --- | --- |
+| <InlineMath math="a>0" /> | <InlineMath math="x=-\sqrt{a}" /> and <InlineMath math="x=\sqrt{a}" /> | crosses the <InlineMath math="x" />-axis twice |
+| <InlineMath math="a=0" /> | only <InlineMath math="x=0" /> | touches the <InlineMath math="x" />-axis at the origin |
+| <InlineMath math="a<0" /> | none | stays strictly above the axis |
+
+For <InlineMath math="a=0" />, we get <InlineMath math="f_0(x)=x^2 e^{x}" />, which stays nonnegative everywhere. The zero <InlineMath math="x=0" /> is a double zero with <InlineMath math="f_0'(0)=0" />, **so <InlineMath math="G_0" /> touches the <InlineMath math="x" />-axis at the origin**.
+
+For <InlineMath math="a<0" />, <InlineMath math="x^2-a>0" /> holds for every <InlineMath math="x" />, leaving no zero at all. Including the tangent boundary <InlineMath math="a=0" />, <InlineMath math="f_a" /> stays nonnegative everywhere exactly when <InlineMath math="a\le 0" />.
+
+<MathVisual
+  title={<>Three graphs, three cases</>}
+  description={<><InlineMath math="a=1" /> crosses the <InlineMath math="x" />-axis at <InlineMath math="-1" /> and <InlineMath math="1" />, <InlineMath math="a=0" /> touches it at the origin, <InlineMath math="a=-2" /> stays above it. On the left every graph creeps down onto the axis from above.</>}
+  labels={{
+    one: <><InlineMath math="a=1" /></>,
+    zero: <><InlineMath math="a=0" /></>,
+    neg: <><InlineMath math="a=-2" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 1.5 }, y: { min: -1.6, max: 2.4 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g1", kind: "function", appearance: "primary", formula: "(x^2 - 1) exp(x)" },
+      { id: "g0", kind: "function", appearance: "secondary", formula: "x^2 exp(x)" },
+      { id: "gm2", kind: "function", appearance: "highlight", formula: "(x^2 + 2) exp(x)" },
+      { id: "z1", kind: "point", appearance: "answer", at: { x: -1, y: 0 } },
+      { id: "z2", kind: "point", appearance: "answer", at: { x: 1, y: 0 } },
+      { id: "touch", kind: "point", appearance: "answer", at: { x: 0, y: 0 } },
+    ],
+    labels: [
+      { key: "one", objectId: "g1", at: { x: 0.5, y: -0.75 * Math.exp(0.5) }, placement: "right" },
+      { key: "zero", objectId: "g0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above" },
+      { key: "neg", objectId: "gm2", at: { x: 0, y: 2 }, placement: "left" },
+    ],
+  }}
+/>
+
+Comparing the three curves makes the boundary obvious: only for <InlineMath math="a>0" /> does the graph dip below the axis between <InlineMath math="-\sqrt{a}" /> and <InlineMath math="\sqrt{a}" />.
+
+## Answer
+
+There are **two zeros for <InlineMath math="a>0" />** (at <InlineMath math="-\sqrt{a}" /> and <InlineMath math="\sqrt{a}" />), **one tangent double zero <InlineMath math="x=0" /> for <InlineMath math="a=0" />**, and **no zero for <InlineMath math="a<0" />**. The function stays nonnegative everywhere precisely for **<InlineMath math="a\le 0" />**.
+
+# Part c
+
+## Given
+
+We study the **local extrema** of family <InlineMath math="f_a" /> across all real parameters <InlineMath math="a" />.
+
+## Asked
+
+Find the <InlineMath math="x" />-coordinates and types of all extrema depending on <InlineMath math="a" />, and prove when no extremum exists.
+
+## Solution
+
+Apply the product rule to compute the first derivative:
+
+<BlockMath math="\begin{aligned}
+f_a'(x) &= 2x\cdot e^{x}+\left(x^2-a\right)e^{x} \\
+&= \left(x^2+2x-a\right)e^{x}
+\end{aligned}" />
+
+Because <InlineMath math="e^{x}>0" />, **the sign of <InlineMath math="f_a'" /> matches the parabola <InlineMath math="x^2+2x-a" />**. Solving <InlineMath math="f_a'(x)=0" /> intersects the parabola <InlineMath math="y=x^2+2x" /> (vertex <InlineMath math="(-1\mid -1)" />) with the horizontal line <InlineMath math="y=a" />.
+
+<MathVisual
+  title={<>How often height <InlineMath math="a" /> meets the parabola</>}
+  description={<>The derivative is zero where <InlineMath math="x^2+2x=a" />. The line <InlineMath math="y=1" /> meets the parabola twice, <InlineMath math="y=-1" /> touches it at the vertex <InlineMath math="(-1\mid-1)" />, <InlineMath math="y=-2" /> misses it.</>}
+  labels={{
+    parabola: <><InlineMath math="y=x^2+2x" /></>,
+    one: <><InlineMath math="a=1" /></>,
+    saddle: <><InlineMath math="a=-1" /></>,
+    none: <><InlineMath math="a=-2" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4, max: 2 }, y: { min: -2.6, max: 3 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "p", kind: "function", appearance: "primary", formula: "x^2 + 2x" },
+      { id: "l1", kind: "line", appearance: "secondary", through: [{ x: 0, y: 1 }, { x: 1, y: 1 }] },
+      { id: "lm1", kind: "line", appearance: "warning", through: [{ x: 0, y: -1 }, { x: 1, y: -1 }] },
+      { id: "lm2", kind: "line", appearance: "construction", through: [{ x: 0, y: -2 }, { x: 1, y: -2 }] },
+      { id: "s1", kind: "point", appearance: "answer", at: { x: -1 - Math.SQRT2, y: 1 } },
+      { id: "s2", kind: "point", appearance: "answer", at: { x: Math.SQRT2 - 1, y: 1 } },
+      { id: "v", kind: "point", appearance: "warning", at: { x: -1, y: -1 } },
+    ],
+    labels: [
+      { key: "parabola", objectId: "p", at: { x: 0.5, y: 1.25 }, placement: "right" },
+      { key: "one", objectId: "l1", at: { x: -3.5, y: 1 }, placement: "above" },
+      { key: "saddle", objectId: "lm1", at: { x: -3.5, y: -1 }, placement: "above" },
+      { key: "none", objectId: "lm2", at: { x: -3.5, y: -2 }, placement: "above" },
+    ],
+  }}
+/>
+
+Two intersections create a maximum and a minimum, whereas a single touch only yields a saddle point (_Sattelpunkt_). Solving the quadratic gives:
+
+<BlockMath math="x^2+2x-a=0 \iff x=-1\pm\sqrt{1+a}" />
+
+For <InlineMath math="a>-1" />, there are **two extrema**. Because the parabola opens upward, <InlineMath math="f_a'" /> switches from plus to minus at the left root <InlineMath math="x_1" /> (maximum) and from minus to plus at the right root <InlineMath math="x_2" /> (minimum).
+
+For <InlineMath math="a=-1" />, we obtain a double zero with no sign switch:
+
+<BlockMath math="f_{-1}'(x)=(x+1)^2 e^{x}\ge 0" />
+
+At <InlineMath math="x=-1" />, the graph therefore has only a **saddle point**.
+
+For <InlineMath math="a<-1" />, completing the square proves the derivative stays strictly positive everywhere:
+
+<BlockMath math="x^2+2x-a=(x+1)^2-(1+a)>0 \implies f_a'(x)>0" />
+
+Thus <InlineMath math="G_a" /> rises everywhere and has no extremum.
+
+## Answer
+
+For **<InlineMath math="a>-1" />**, <InlineMath math="G_a" /> has a **maximum at <InlineMath math="x_1" />** and a **minimum at <InlineMath math="x_2" />**:
+
+<BlockMath math="x_1=-1-\sqrt{1+a},\qquad x_2=-1+\sqrt{1+a}" />
+
+For **<InlineMath math="a\le -1" />**, there are **no extrema** (at <InlineMath math="a=-1" />, <InlineMath math="x=-1" /> is a saddle point).
+
+# Part d
+
+## Given
+
+We look for a **parameter <InlineMath math="a\in\mathbb{R}" />** such that an inflection point of <InlineMath math="G_a" /> lies directly on the <InlineMath math="x" />-axis.
+
+## Asked
+
+Find this value of <InlineMath math="a" />, verify the concavity switch, confirm that the second inflection point lies off the axis, and write the inflection tangent (_Wendetangente_) <InlineMath math="t(x)" />.
+
+## Solution
+
+An inflection point on the <InlineMath math="x" />-axis must satisfy two conditions at the same <InlineMath math="x" />: the function value and the second derivative both vanish. Differentiate <InlineMath math="f_a'" /> once more with the product rule:
+
+<BlockMath math="\begin{aligned}
+f_a''(x) &= (2x+2)e^{x}+\left(x^2+2x-a\right)e^{x} \\
+&= \left(x^2+4x+2-a\right)e^{x}
+\end{aligned}" />
+
+Divide both <InlineMath math="f_a(x)=0" /> and <InlineMath math="f_a''(x)=0" /> by <InlineMath math="e^{x}>0" /> and subtract them to eliminate <InlineMath math="a" />:
+
+<BlockMath math="\begin{aligned}
+x^2-a &= 0 \\
+x^2+4x+2-a &= 0 \\
+\Rightarrow\quad 4x+2 &= 0 \\
+x &= -\tfrac{1}{2},\quad a=x^2=\tfrac{1}{4}
+\end{aligned}" />
+
+Now verify the sign change of <InlineMath math="f_{1/4}''" /> and evaluate the second inflection point:
+
+<BlockMath math="f_{1/4}''(x)=\left(x+\tfrac{1}{2}\right)\left(x+\tfrac{7}{2}\right)e^{x},\qquad f_{1/4}\!\left(-\tfrac{7}{2}\right)=12\,e^{-7/2}>0" />
+
+Since <InlineMath math="x=-\tfrac{1}{2}" /> is a simple zero of <InlineMath math="f_{1/4}''" />, **concavity truly reverses there**, while the second inflection point at <InlineMath math="x=-\tfrac{7}{2}" /> sits strictly above the axis. Compute the slope at <InlineMath math="W\left(-\tfrac{1}{2}\mid 0\right)" /> for the tangent:
+
+<BlockMath math="f_{1/4}'\!\left(-\tfrac{1}{2}\right)=\left(\tfrac{1}{4}-1-\tfrac{1}{4}\right)e^{-1/2}=-e^{-1/2} \implies t(x)=-e^{-1/2}\left(x+\tfrac{1}{2}\right)" />
+
+<MathVisual
+  title={<>The inflection tangent for <InlineMath math="a=\tfrac14" /></>}
+  description={<><InlineMath math="G_{1/4}" /> changes its bending at <InlineMath math="W(-\tfrac12\mid0)" />, right on the <InlineMath math="x" />-axis. The tangent there has slope <InlineMath math="-e^{-1/2}\approx-0.61" />. The second inflection point at <InlineMath math="x=-\tfrac72" /> sits above the axis.</>}
+  labels={{
+    w: <><InlineMath math="W" /></>,
+    t: <><InlineMath math="t" /></>,
+    w2: <>second inflection point</>,
+    g: <><InlineMath math="G_{1/4}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 1.5 }, y: { min: -1.6, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g", kind: "function", appearance: "primary", formula: "(x^2 - 0.25) exp(x)" },
+      { id: "t", kind: "line", appearance: "answer", through: [{ x: -0.5, y: 0 }, { x: 0.5, y: -Math.exp(-0.5) }] },
+      { id: "w", kind: "point", appearance: "highlight", at: { x: -0.5, y: 0 } },
+      { id: "w2", kind: "point", appearance: "reference", at: { x: -3.5, y: 12 * Math.exp(-3.5) } },
+    ],
+    labels: [
+      { key: "w", objectId: "w", at: { x: -0.5, y: 0 }, placement: "above-right" },
+      { key: "t", objectId: "t", at: { x: -1.5, y: Math.exp(-0.5) }, placement: "left" },
+      { key: "w2", objectId: "w2", at: { x: -3.5, y: 12 * Math.exp(-3.5) }, placement: "above" },
+      { key: "g", objectId: "g", at: { x: 0.75, y: 0.3125 * Math.exp(0.75) }, placement: "left" },
+    ],
+  }}
+/>
+
+The plot ties both facts together: the tangent cuts through <InlineMath math="G_{1/4}" /> at <InlineMath math="W" /> right on the axis, while the left inflection point hovers clearly above it.
+
+## Answer
+
+The unique parameter value is **<InlineMath math="a=\tfrac{1}{4}" />**, with inflection point <InlineMath math="W\left(-\tfrac{1}{2}\mid 0\right)" /> and inflection tangent **<InlineMath math="t(x)=-e^{-1/2}\left(x+\tfrac{1}{2}\right)" />**.
+
+# Part e
+
+## Given
+
+For the **range <InlineMath math="a>-1" />**, every extremum of <InlineMath math="G_a" /> obeys the stationary condition from part c:
+
+<BlockMath math="x^2+2x-a=0" />
+
+## Asked
+
+Derive the locus (_Ortskurve_) of all extrema, identify and justify the excluded point, and state which branch holds the maxima.
+
+## Solution
+
+Imagine every graph in the family placing a tiny lamp at each of its maxima and minima. The locus is the path those lamps trace, found **by eliminating the parameter <InlineMath math="a" />**.
+
+Solve the condition from part c for <InlineMath math="a" /> and substitute it into <InlineMath math="y=f_a(x)" /> so the <InlineMath math="x^2" /> term cancels cleanly:
+
+<BlockMath math="\begin{aligned}
+a &= x^2+2x \\
+y &= \left(x^2-a\right)e^{x}=\left(x^2-x^2-2x\right)e^{x}=-2x\,e^{x}
+\end{aligned}" />
+
+Check the converse as well. Every <InlineMath math="x\neq -1" /> selects a parameter strictly above <InlineMath math="-1" />, for which <InlineMath math="G_a" /> genuinely has an extremum at <InlineMath math="x" />:
+
+<BlockMath math="a=(x+1)^2-1>-1" />
+
+**Only <InlineMath math="x=-1" /> drops out**. It corresponds to <InlineMath math="a=-1" />, where <InlineMath math="G_{-1}" /> has merely a saddle point at <InlineMath math="\left(-1\mid\tfrac{2}{e}\right)" />. Since the maximum location <InlineMath math="x_1" /> always stays below <InlineMath math="-1" />, all maxima sit on the left branch <InlineMath math="x<-1" />.
+
+<MathVisual
+  title={<>Every extremum on one curve</>}
+  description={<>The locus <InlineMath math="y=-2x\,e^{x}" /> carries the maxima and minima of <InlineMath math="G_0" /> and <InlineMath math="G_1" />. Maxima lie left of <InlineMath math="x=-1" />, minima to its right. The point <InlineMath math="(-1\mid\tfrac{2}{e})" /> belongs to the saddle point of <InlineMath math="G_{-1}" />.</>}
+  labels={{
+    o: <>locus</>,
+    h0: <><InlineMath math="H_0" /></>,
+    t0: <><InlineMath math="T_0" /></>,
+    h1: <><InlineMath math="H_1" /></>,
+    t1: <><InlineMath math="T_1" /></>,
+    s: <>saddle of <InlineMath math="G_{-1}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 1 }, y: { min: -1.6, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "o", kind: "function", appearance: "answer", formula: "-2x exp(x)" },
+      { id: "g0", kind: "function", appearance: "construction", formula: "x^2 exp(x)" },
+      { id: "g1", kind: "function", appearance: "construction", formula: "(x^2 - 1) exp(x)" },
+      { id: "h0", kind: "point", appearance: "highlight", at: { x: -2, y: 4 * Math.exp(-2) } },
+      { id: "t0", kind: "point", appearance: "highlight", at: { x: 0, y: 0 } },
+      { id: "h1", kind: "point", appearance: "highlight", at: { x: -1 - Math.SQRT2, y: 2 * (1 + Math.SQRT2) * Math.exp(-1 - Math.SQRT2) } },
+      { id: "t1", kind: "point", appearance: "highlight", at: { x: Math.SQRT2 - 1, y: -2 * (Math.SQRT2 - 1) * Math.exp(Math.SQRT2 - 1) } },
+      { id: "s", kind: "point", appearance: "warning", at: { x: -1, y: 2 * Math.exp(-1) } },
+    ],
+    labels: [
+      { key: "o", objectId: "o", at: { x: 0.25, y: -0.5 * Math.exp(0.25) }, placement: "right" },
+      { key: "h0", objectId: "h0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above-left" },
+      { key: "t0", objectId: "t0", at: { x: 0, y: 0 }, placement: "above-right" },
+      { key: "h1", objectId: "h1", at: { x: -1 - Math.SQRT2, y: 2 * (1 + Math.SQRT2) * Math.exp(-1 - Math.SQRT2) }, placement: "below-left" },
+      { key: "t1", objectId: "t1", at: { x: Math.SQRT2 - 1, y: -2 * (Math.SQRT2 - 1) * Math.exp(Math.SQRT2 - 1) }, placement: "left" },
+      { key: "s", objectId: "s", at: { x: -1, y: 2 * Math.exp(-1) }, placement: "above" },
+    ],
+  }}
+/>
+
+That single excluded saddle point at <InlineMath math="x=-1" /> splits the locus neatly into the maximum branch on the left and the minimum branch on the right.
+
+## Answer
+
+All extrema lie on the locus **<InlineMath math="y=-2x\,e^{x}" /> excluding <InlineMath math="\left(-1\mid\tfrac{2}{e}\right)" />** (saddle point of <InlineMath math="G_{-1}" />). The maxima occupy the branch **<InlineMath math="x<-1" />**.
+
+# Part f
+
+## Given
+
+For the **range <InlineMath math="a>-1" />**, the maximum <InlineMath math="H_a" />, its foot <InlineMath math="L_a" /> on the <InlineMath math="x" />-axis, and the origin <InlineMath math="O" /> form a right triangle.
+
+## Asked
+
+Find the parameter <InlineMath math="a" /> that gives the global maximum area of this triangle and compute that exact maximum area.
+
+## Solution
+
+Here part e pays off directly. Let <InlineMath math="u" /> denote the <InlineMath math="x" />-coordinate of <InlineMath math="H_a" /> with <InlineMath math="u<-1" />, so **its height comes straight from the locus**:
+
+<BlockMath math="u=-1-\sqrt{1+a},\qquad y=-2u\,e^{u}" />
+
+Because <InlineMath math="u<0" />, the base length is <InlineMath math="|u|=-u" />. The area function and its derivative simplify cleanly:
+
+<BlockMath math="\begin{aligned}
+D(u) &= \tfrac{1}{2}(-u)\left(-2u\,e^{u}\right)=u^2 e^{u},\quad u<-1 \\
+D'(u) &= \left(2u+u^2\right)e^{u}=u(u+2)e^{u}
+\end{aligned}" />
+
+The stationary points are <InlineMath math="u=0" /> and <InlineMath math="u=-2" />. Discard <InlineMath math="u=0" /> **because maxima only live on <InlineMath math="u<-1" />**.
+
+For <InlineMath math="u<-2" />, we have <InlineMath math="D'(u)>0" />, and between <InlineMath math="-2" /> and <InlineMath math="-1" />, <InlineMath math="D'(u)<0" />, confirming a local maximum at <InlineMath math="u=-2" />.
+
+Check both ends and compare them with <InlineMath math="D(-2)" /> to prove the global maximum:
+
+<BlockMath math="\lim_{u\to-\infty} D(u)=0,\qquad \lim_{u\to -1} D(u)=\tfrac{1}{e}\approx 0.37,\qquad D(-2)=\tfrac{4}{e^2}\approx 0.54" />
+
+Both boundary limits stay strictly below <InlineMath math="D(-2)" />, establishing the global maximum.
+
+Translate <InlineMath math="u=-2" /> back into <InlineMath math="a" />:
+
+<BlockMath math="-1-\sqrt{1+a}=-2 \implies \sqrt{1+a}=1 \implies a=0" />
+
+<MathVisual
+  title={<>The triangle under the maximum</>}
+  description={<>For <InlineMath math="a=0" /> the triangle <InlineMath math="O\,L_0\,H_0" /> has corners <InlineMath math="(0\mid0)" />, <InlineMath math="(-2\mid0)" /> and <InlineMath math="(-2\mid\tfrac{4}{e^2})" /> and area <InlineMath math="\tfrac{4}{e^2}\approx0.54" />. For comparison, <InlineMath math="a=3" /> with <InlineMath math="H_3(-3\mid\tfrac{6}{e^3})" /> gives only <InlineMath math="\tfrac{9}{e^3}\approx0.45" />.</>}
+  labels={{
+    h0: <><InlineMath math="H_0" /></>,
+    h3: <><InlineMath math="H_3" /></>,
+    area: <><InlineMath math="\tfrac{4}{e^2}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.2, max: 0.6 }, y: { min: -0.9, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g0", kind: "function", appearance: "primary", formula: "x^2 exp(x)" },
+      { id: "g3", kind: "function", appearance: "construction", formula: "(x^2 - 3) exp(x)" },
+      { id: "tri3", kind: "polygon", appearance: "secondary", vertices: [{ x: 0, y: 0 }, { x: -3, y: 0 }, { x: -3, y: 6 * Math.exp(-3) }] },
+      { id: "tri0", kind: "polygon", appearance: "answer", vertices: [{ x: 0, y: 0 }, { x: -2, y: 0 }, { x: -2, y: 4 * Math.exp(-2) }] },
+      { id: "h0", kind: "point", appearance: "answer", at: { x: -2, y: 4 * Math.exp(-2) } },
+      { id: "h3", kind: "point", appearance: "secondary", at: { x: -3, y: 6 * Math.exp(-3) } },
+    ],
+    labels: [
+      { key: "h0", objectId: "h0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above" },
+      { key: "h3", objectId: "h3", at: { x: -3, y: 6 * Math.exp(-3) }, placement: "above-left" },
+      { key: "area", objectId: "tri0", at: { x: -4 / 3, y: 4 * Math.exp(-2) / 3 }, placement: "center" },
+    ],
+  }}
+/>
+
+Comparing with <InlineMath math="a=3" /> shows the trade-off immediately: moving farther left widens the base, yet height shrinks even faster.
+
+## Answer
+
+The global maximum triangle area occurs at **<InlineMath math="a=0" />** and equals exactly **<InlineMath math="\tfrac{4}{e^2}" />** (about <InlineMath math="0.54" />).
+
+# Part g
+
+## Given
+
+For **positive <InlineMath math="a>0" />**, the graph <InlineMath math="G_a" /> encloses a region with the <InlineMath math="x" />-axis between its two zeros <InlineMath math="-\sqrt{a}" /> and <InlineMath math="\sqrt{a}" />.
+
+## Asked
+
+Compute the exact enclosed area <InlineMath math="A(a)" />.
+
+## Solution
+
+Differentiating a quadratic times <InlineMath math="e^{x}" /> produces another quadratic times <InlineMath math="e^{x}" />, so use a quadratic product ansatz and match coefficients:
+
+<BlockMath math="\begin{aligned}
+F_a(x) &= \left(x^2+bx+c\right)e^{x} \\
+F_a'(x) &= \left(x^2+(b+2)x+b+c\right)e^{x}\overset{!}{=}\left(x^2-a\right)e^{x} \\
+b &= -2,\quad c=2-a \implies F_a(x)=\left(x^2-2x+2-a\right)e^{x}
+\end{aligned}" />
+
+Between <InlineMath math="-\sqrt{a}" /> and <InlineMath math="\sqrt{a}" />, we have <InlineMath math="x^2<a" />, so **the region lies below the <InlineMath math="x" />-axis**. The positive area is therefore minus the definite integral. Write <InlineMath math="s" /> for <InlineMath math="\sqrt{a}" />:
+
+<BlockMath math="\begin{aligned}
+\int_{-s}^{s} f_a(x)\,dx &= F_a(s)-F_a(-s) \\
+&= (2-2s)\,e^{s}-(2+2s)\,e^{-s} \\
+A(a) &= -\int_{-s}^{s} f_a(x)\,dx=2\left(\sqrt{a}-1\right)e^{\sqrt{a}}+2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}
+\end{aligned}" />
+
+A quick sanity check at <InlineMath math="a=1" /> gives <InlineMath math="A(1)\approx 1.47" />, matching a positive area.
+
+## Answer
+
+The exact enclosed area is:
+
+<BlockMath math="A(a)=2\left(\sqrt{a}-1\right)e^{\sqrt{a}}+2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+# Part h
+
+## Given
+
+For **positive <InlineMath math="a>0" />**, <InlineMath math="G_a" /> and the <InlineMath math="x" />-axis bound an unbounded region extending left of the smaller zero <InlineMath math="-\sqrt{a}" />, with area <InlineMath math="B(a)" />.
+
+## Asked
+
+Show that <InlineMath math="B(a)" /> is finite, find all <InlineMath math="a>0" /> satisfying <InlineMath math="B(a)=A(a)" />, and determine when <InlineMath math="B(a)>A(a)" />.
+
+## Solution
+
+Compute an endless region as an improper integral by integrating from a movable left bound <InlineMath math="r" /> and taking the limit. Left of <InlineMath math="-\sqrt{a}" />, <InlineMath math="G_a" /> sits above the axis, so using <InlineMath math="F_a" /> from part g:
+
+<BlockMath math="\begin{aligned}
+B(a) &= \lim_{r\to-\infty}\int_{r}^{-\sqrt{a}} f_a(x)\,dx \\
+&= \lim_{r\to-\infty}\left(F_a(-\sqrt{a})-F_a(r)\right)
+\end{aligned}" />
+
+As <InlineMath math="r\to-\infty" />, <InlineMath math="e^{r}" /> crushes the quadratic factor to zero, so <InlineMath math="F_a(r)\to 0" />:
+
+<BlockMath math="B(a)=F_a(-\sqrt{a})=\left(a+2\sqrt{a}+2-a\right)e^{-\sqrt{a}}=2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+**Thus the unbounded area is finite for every <InlineMath math="a>0" />**. Now subtract <InlineMath math="A(a)" /> from <InlineMath math="B(a)" /> so their shared term cancels:
+
+<BlockMath math="B(a)-A(a)=2\left(1-\sqrt{a}\right)e^{\sqrt{a}}" />
+
+Because <InlineMath math="e^{\sqrt{a}}" /> is positive, this difference equals zero only at <InlineMath math="a=1" />. The factor <InlineMath math="1-\sqrt{a}" /> stays strictly positive exactly when <InlineMath math="a<1" />, which combined with <InlineMath math="a>0" /> gives <InlineMath math="0<a<1" />.
+
+<MathVisual
+  title={<>Two equal areas for <InlineMath math="a=1" /></>}
+  description={<>Between <InlineMath math="-1" /> and <InlineMath math="1" /> the region lies below the axis with area <InlineMath math="A(1)=\tfrac{4}{e}" />. Left of <InlineMath math="-1" /> the region above the axis runs on forever and still has only <InlineMath math="B(1)=\tfrac{4}{e}\approx1.47" />.</>}
+  labels={{
+    a: <><InlineMath math="A(1)=\tfrac{4}{e}" /></>,
+    b: <><InlineMath math="B(1)=\tfrac{4}{e}" /></>,
+    z1: <><InlineMath math="-1" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -6, max: 1.6 }, y: { min: -2, max: 2 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "mid", kind: "region", appearance: "secondary", inequalities: ["y <= 0", "y >= (x^2 - 1) exp(x)"] },
+      { id: "left", kind: "region", appearance: "answer", inequalities: ["y >= 0", "y <= (x^2 - 1) exp(x)", "x <= -1"] },
+      { id: "g1", kind: "function", appearance: "primary", formula: "(x^2 - 1) exp(x)" },
+      { id: "z1", kind: "point", appearance: "reference", at: { x: -1, y: 0 } },
+      { id: "z2", kind: "point", appearance: "reference", at: { x: 1, y: 0 } },
+    ],
+    labels: [
+      { key: "a", objectId: "mid", at: { x: 0, y: -0.45 }, placement: "below" },
+      { key: "b", objectId: "left", at: { x: -2.5, y: 0.12 }, placement: "above" },
+      { key: "z1", objectId: "z1", at: { x: -1, y: 0 }, placement: "above-right" },
+    ],
+  }}
+/>
+
+At <InlineMath math="a=1" /> the balance tips: for <InlineMath math="0<a<1" /> the endless left tail wins, while for <InlineMath math="a>1" /> the finite middle dip overtakes it.
+
+## Answer
+
+The unbounded region has finite area:
+
+<BlockMath math="B(a)=2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+We have **<InlineMath math="B(a)=A(a)" /> only for <InlineMath math="a=1" />** (both equal <InlineMath math="\tfrac{4}{e}" />) and **<InlineMath math="B(a)>A(a)" /> precisely for <InlineMath math="0<a<1" />**.

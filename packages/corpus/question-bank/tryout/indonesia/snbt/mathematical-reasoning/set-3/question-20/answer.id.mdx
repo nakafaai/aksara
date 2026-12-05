@@ -1,10 +1,26 @@
+# Diketahui
+
+- **Stok awal <InlineMath math="120" /> karung**, **ukuran pesanan <InlineMath math="150" /> karung**, **waktu tunggu <InlineMath math="3" /> hari**, dan tabel permintaan <InlineMath math="12" /> hari tetap sama.
+- Toko hanya mengubah **titik pesan ulang** dari <InlineMath math="60" /> karung menjadi batas baru.
+- Titik pesan ulang baru harus membuat **tidak ada penjualan hilang sama sekali** selama <InlineMath math="12" /> hari.
+
+# Ditanyakan
+
+Berapa titik pesan ulang terkecil yang membuat tidak ada penjualan hilang selama <InlineMath math="12" /> hari itu?
+
+# Penyelesaian
+
+> Mencegah kekurangan pertama pada hari ke-<InlineMath math="5" /> langsung menetapkan batas bawah titik pesan ulang, lalu simulasi sisa hari memastikan apakah batas itu sudah cukup sampai hari kedua belas.
+
 Kamu mencari titik pesan ulang terkecil yang membuat semua permintaan terlayani. Rencananya: cari dulu **hari pesanan pertama harus dibuat** agar hari ke-<InlineMath math="5" /> aman, lalu periksa apakah titik pesan ulang itu juga menyelamatkan hari-hari berikutnya.
 
-# Pesanan pertama harus lebih awal
+## Pesanan pertama harus lebih awal
 
-Menurut informasi, stok akhir hari ke-<InlineMath math="1" /> sampai ke-<InlineMath math="4" /> adalah <InlineMath math="100" />, <InlineMath math="75" />, <InlineMath math="45" />, dan <InlineMath math="25" />. Permintaan hari ke-<InlineMath math="5" /> adalah <InlineMath math="35" /> karung, jadi barang harus sudah tiba pada pagi hari ke-<InlineMath math="5" />. Artinya **pesanan harus dibuat paling lambat pada akhir hari ke-<InlineMath math="2" />**, saat stok <InlineMath math="75" /> karung. Pesanan baru dibuat ketika stok paling banyak sama dengan titik pesan ulang, jadi titik pesan ulang paling kecil <InlineMath math="75" />.
+Menurut informasi, stok akhir hari ke-<InlineMath math="1" /> sampai ke-<InlineMath math="4" /> adalah <InlineMath math="100" />, <InlineMath math="75" />, <InlineMath math="45" />, dan <InlineMath math="25" />. Permintaan hari ke-<InlineMath math="5" /> adalah <InlineMath math="35" /> karung, jadi barang harus sudah tiba pada pagi hari ke-<InlineMath math="5" />.
 
-# Memeriksa hari-hari berikutnya
+Artinya **pesanan harus dibuat paling lambat pada akhir hari ke-<InlineMath math="2" />**, saat stok <InlineMath math="75" /> karung. Pesanan baru dibuat ketika stok paling banyak sama dengan titik pesan ulang, jadi titik pesan ulang paling kecil <InlineMath math="75" />.
+
+## Memeriksa hari-hari berikutnya
 
 Dengan titik pesan ulang <InlineMath math="75" />, pesanan pertama tiba pada hari ke-<InlineMath math="5" />.
 
@@ -28,7 +44,9 @@ Grafik berikut mengikuti stok akhir hari dengan titik pesan ulang <InlineMath ma
   valueLabel="Stok (karung)"
 />
 
-# Pilihan yang keliru
+Grafik ini memastikan tidak ada hari yang kekurangan stok dengan titik pesan ulang <InlineMath math="75" /> karung, karena stok nol di akhir hari ke-<InlineMath math="9" /> baru terjadi sesudah seluruh permintaan terpenuhi.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain juga membuat semua permintaan terlayani, tetapi **bukan yang terkecil**, karena berasal dari cara menaksir yang keliru.
 
@@ -37,4 +55,6 @@ Setiap pilihan lain juga membuat semua permintaan terlayani, tetapi **bukan yang
 - <InlineMath math="120" /> karung adalah permintaan hari ke-<InlineMath math="8" /> sampai ke-<InlineMath math="10" />, yaitu <InlineMath math="25+45+50" />.
 - <InlineMath math="125" /> karung adalah permintaan tiga hari berturut-turut yang terbesar, yaitu <InlineMath math="45+50+30" />.
 
-Jadi, titik pesan ulang terkecil yang membuat tidak ada penjualan hilang adalah <InlineMath math="75" /> karung.
+# Jawaban
+
+**Titik pesan ulang terkecil yang membuat tidak ada penjualan hilang adalah <InlineMath math="75" /> karung**.

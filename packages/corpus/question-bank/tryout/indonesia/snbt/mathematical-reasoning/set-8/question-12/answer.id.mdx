@@ -1,17 +1,27 @@
-Kamu menghitung semua banyak pohon yang keuntungannya mencapai <InlineMath math="\text{Rp}30{.}720{.}000" />. Kuncinya, **keuntungan punya dua rumus**: satu untuk paling banyak <InlineMath math="40" /> pohon dan satu untuk paling sedikit <InlineMath math="40" /> pohon. Rencananya: tulis kedua rumus, selesaikan syaratnya di daerah masing-masing, lalu gabungkan.
+# Diketahui
 
-# Dua rumus keuntungan
+Pak Darmo dapat menanam bilangan bulat <InlineMath math="n" /> dari <InlineMath math="1" /> sampai <InlineMath math="70" /> pohon. **Hasil per pohon** adalah <InlineMath math="120\text{ kg}" /> sampai <InlineMath math="40" /> pohon dan turun <InlineMath math="2\text{ kg}" /> untuk setiap pohon di atas <InlineMath math="40" />. Harga jual <InlineMath math="\text{Rp}8{.}000" /> per kilogram, biaya perawatan <InlineMath math="\text{Rp}96{.}000" /> per pohon, dan target keuntungan paling sedikit <InlineMath math="\text{Rp}30{.}720{.}000" />.
 
-Untuk <InlineMath math="n" /> paling banyak <InlineMath math="40" />, setiap pohon menghasilkan <InlineMath math="120\text{ kg}" />, jadi untung per pohon <InlineMath math="120\cdot8{.}000-96{.}000=864{.}000" /> rupiah. Untuk <InlineMath math="n" /> paling sedikit <InlineMath math="40" />, hasil per pohon <InlineMath math="200-2n" /> kilogram:
+# Ditanyakan
+
+Ada berapa pilihan banyak pohon yang memberi keuntungan paling sedikit <InlineMath math="\text{Rp}30{.}720{.}000" /> dalam satu musim?
+
+# Penyelesaian
+
+> Pisahkan rumus keuntungan untuk paling banyak empat puluh pohon dan paling sedikit empat puluh pohon, selesaikan pertidaksamaan pada masing-masing daerah, lalu gabungkan hasilnya tanpa menghitung batas empat puluh dua kali.
+
+## Dua rumus keuntungan
+
+Untuk <InlineMath math="n" /> paling banyak <InlineMath math="40" />, setiap pohon menghasilkan <InlineMath math="120\text{ kg}" /> dengan untung bersih <InlineMath math="864{.}000" /> rupiah per pohon. Untuk <InlineMath math="n" /> paling sedikit <InlineMath math="40" />, hasil per pohon <InlineMath math="200-2n" /> kilogram:
 
 <BlockMath math="\begin{aligned}
-n\le40: \ \text{keuntungan}&=864{.}000n\\
+n\le40: \ \text{keuntungan}&=(120\cdot8{.}000-96{.}000)n=864{.}000n\\
 n\ge40: \ \text{keuntungan}&=8{.}000n(200-2n)-96{.}000n=16{.}000n(94-n)
 \end{aligned}" />
 
 Kedua rumus memberi nilai yang sama di <InlineMath math="n=40" />, yaitu <InlineMath math="34{.}560{.}000" />, jadi **keduanya tersambung dengan benar**.
 
-# Daerah di atas empat puluh pohon
+## Daerah di atas empat puluh pohon
 
 Untuk <InlineMath math="n" /> paling sedikit <InlineMath math="40" />, bagi kedua ruas dengan <InlineMath math="16{.}000" />:
 
@@ -24,7 +34,7 @@ n^2-94n+1{.}920&\le0\\
 
 Bentuk ini berlaku untuk <InlineMath math="n" /> dari <InlineMath math="30" /> sampai <InlineMath math="64" />. Tetapi **rumus ini hanya sah untuk paling sedikit empat puluh pohon**, jadi yang dipakai hanya <InlineMath math="n" /> dari <InlineMath math="40" /> sampai <InlineMath math="64" />. Batas atas <InlineMath math="64" /> masih di bawah kapasitas kebun, <InlineMath math="70" />.
 
-# Daerah sampai empat puluh pohon
+## Daerah sampai empat puluh pohon
 
 Untuk <InlineMath math="n" /> paling banyak <InlineMath math="40" />, pakai rumus pertama:
 
@@ -49,12 +59,27 @@ Grafik berikut menggambar keuntungan untuk setiap banyak pohon genap dari <Inlin
   valueLabel="Keuntungan (rupiah)"
 />
 
-# Menggabungkan kedua daerah
+Bentuk grafik yang naik lurus sampai <InlineMath math="40" /> pohon lalu melengkung turun menegaskan mengapa batas bawahnya bukan <InlineMath math="30" /> melainkan <InlineMath math="36" /> pohon.
 
-Gabungan kedua daerah adalah <InlineMath math="n" /> dari <InlineMath math="36" /> sampai <InlineMath math="64" />, dengan <InlineMath math="40" /> **hanya dihitung sekali**. Banyaknya <InlineMath math="64-36+1=29" /> pilihan.
+## Menggabungkan kedua daerah
 
-Coba cek di keempat ujungnya. <InlineMath math="864{.}000\cdot35=30{.}240{.}000" /> masih kurang, sedangkan <InlineMath math="864{.}000\cdot36=31{.}104{.}000" /> sudah cukup. <InlineMath math="16{.}000\cdot64\cdot30=30{.}720{.}000" /> tepat mencapai syarat, sedangkan <InlineMath math="16{.}000\cdot65\cdot29=30{.}160{.}000" /> kurang.
+Gabungan kedua daerah adalah <InlineMath math="n" /> dari <InlineMath math="36" /> sampai <InlineMath math="64" />, dengan <InlineMath math="40" /> **hanya dihitung sekali**:
+
+<BlockMath math="64-36+1=29" />
+
+Coba cek di keempat ujungnya untuk memastikan kedua batasnya tepat:
+
+<BlockMath math="\begin{aligned}
+n=35: \quad 864{.}000\cdot35&=30{.}240{.}000\\
+n=36: \quad 864{.}000\cdot36&=31{.}104{.}000\\
+n=64: \quad 16{.}000\cdot64\cdot30&=30{.}720{.}000\\
+n=65: \quad 16{.}000\cdot65\cdot29&=30{.}160{.}000
+\end{aligned}" />
+
+Pada <InlineMath math="35" /> dan <InlineMath math="65" /> pohon keuntungannya masih kurang, sedangkan <InlineMath math="36" /> pohon sudah melewati target dan <InlineMath math="64" /> pohon tepat mencapai batas.
 
 Kalau rumus kuadrat dipakai untuk semua banyak pohon, hasilnya <InlineMath math="35" /> pilihan, dari <InlineMath math="30" /> sampai <InlineMath math="64" />. Kalau <InlineMath math="64" /> pohon dibuang karena keuntungannya hanya sama dengan batas, hasilnya <InlineMath math="28" />, padahal kata paling sedikit mencakup nilai yang sama.
 
-Jadi, ada <InlineMath math="29" /> pilihan banyak pohon yang memberi keuntungan paling sedikit <InlineMath math="\text{Rp}30{.}720{.}000" />.
+# Jawaban
+
+**Ada <InlineMath math="29" /> pilihan banyak pohon yang memberi keuntungan paling sedikit <InlineMath math="\text{Rp}30{.}720{.}000" /> dalam satu musim**.

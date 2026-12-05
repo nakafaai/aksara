@@ -14,7 +14,7 @@ interface Edit {
 }
 
 /** The rewritten source and the numbers a person still has to write. */
-export interface WrapResult {
+interface WrapResult {
   /**
    * Source offsets of the numbers left as text: ambiguous separators, a
    * string prop, an operand of a plain-text expression, or a number alone on

@@ -1,6 +1,18 @@
-Each statement tests a different credit rule: the order of the instalments, **the jump in interest** after a <InlineMath math="12" />-month term, the rounding, and the early payoff. Here's the plan: write the instalment as a general formula first, then judge each statement with its own proof.
+# Given
 
-# The instalment formula
+Store credit finances a **<InlineMath math="\text{Rp}4{,}800{,}000.00" /> loan principal over <InlineMath math="3" /> to <InlineMath math="24" /> months**, charging flat interest of <InlineMath math="1.5\%" /> per month for <InlineMath math="3" /> to <InlineMath math="12" /> months and <InlineMath math="2.5\%" /> per month for <InlineMath math="13" /> to <InlineMath math="24" /> months.
+
+Each monthly instalment rounds up to a multiple of <InlineMath math="\text{Rp}1{,}000.00" />, and early payoff collects only remaining principal plus a <InlineMath math="3\%" /> penalty with remaining interest waived.
+
+# Asked
+
+Which of the four statements comparing credit terms and early payoff rules are true and which are false?
+
+# Solution
+
+> Express the monthly instalment as a general function of term and rate first so monotonicity, the month-thirteen rate jump, rounding gaps, and early-payoff savings can each be verified directly.
+
+## The instalment formula
 
 Say the term is <InlineMath math="n" /> months and the interest is <InlineMath math="r" /> per month. The total interest is <InlineMath math="4{,}800{,}000\cdot r\cdot n" />, so when you divide by <InlineMath math="n" />, **the interest per month doesn't depend on the term**.
 
@@ -11,11 +23,15 @@ Say the term is <InlineMath math="n" /> months and the interest is <InlineMath m
 
 For <InlineMath math="r=1.5\%" />, the second term is <InlineMath math="72{,}000" />. For <InlineMath math="r=2.5\%" />, the second term is <InlineMath math="120{,}000" />.
 
-# Terms up to twelve months
+## Terms up to twelve months
 
-For terms of <InlineMath math="3" /> to <InlineMath math="12" /> months, the <InlineMath math="72{,}000" /> stays fixed, while <InlineMath math="\tfrac{4{,}800{,}000}{n}" /> shrinks as <InlineMath math="n" /> grows. The smallest gap between two neighbouring terms is between <InlineMath math="11" /> and <InlineMath math="12" /> months, namely <InlineMath math="\tfrac{4{,}800{,}000}{11}-\tfrac{4{,}800{,}000}{12}=36{,}363.63\ldots" />. That gap is far above <InlineMath math="1{,}000" />, so **rounding up can't make two instalments equal**. The first statement is true.
+For terms of <InlineMath math="3" /> to <InlineMath math="12" /> months, the <InlineMath math="72{,}000" /> stays fixed, while <InlineMath math="\tfrac{4{,}800{,}000}{n}" /> shrinks as <InlineMath math="n" /> grows. The smallest gap between neighbouring terms occurs between <InlineMath math="11" /> and <InlineMath math="12" /> months.
 
-# The interest jump at thirteen months
+<BlockMath math="\frac{4{,}800{,}000}{11}-\frac{4{,}800{,}000}{12}=36{,}363.63\ldots" />
+
+That gap is far above <InlineMath math="1{,}000" />, so **rounding up can't make two instalments equal**. The first statement is true.
+
+## The interest jump at thirteen months
 
 A <InlineMath math="13" />-month term already uses <InlineMath math="2.5\%" /> interest per month.
 
@@ -24,9 +40,7 @@ A <InlineMath math="13" />-month term already uses <InlineMath math="2.5\%" /> i
 \text{instalment for } 13 &= 369{,}230.76\ldots+120{,}000=489{,}230.76\ldots
 \end{aligned}" />
 
-After rounding, the <InlineMath math="13" />-month instalment is <InlineMath math="490{,}000" />. The term is longer, but **the rise in monthly interest is bigger** than the drop in the principal part. The second statement is false.
-
-The chart below draws the instalment for every term. The bars keep falling up to <InlineMath math="12" /> months, then **jump up at <InlineMath math="13" /> months** because the monthly interest changes from <InlineMath math="1.5\%" /> to <InlineMath math="2.5\%" />.
+After rounding, the <InlineMath math="13" />-month instalment is <InlineMath math="490{,}000" />. The term is longer, but **the rise in monthly interest is bigger** than the drop in the principal part. The second statement is false. The chart below plots the rounded instalment across all available terms.
 
 <Chart
   title={<>Monthly instalment by term</>}
@@ -37,20 +51,31 @@ The chart below draws the instalment for every term. The bars keep falling up to
   valueLabel="Instalment (rupiah)"
 />
 
-# Rounding with nine months
+The bars make the rate cliff obvious: **monthly instalments fall smoothly through month <InlineMath math="12" />, then step up at month <InlineMath math="13" />** when the rate shifts from <InlineMath math="1.5\%" /> to <InlineMath math="2.5\%" />.
 
-The <InlineMath math="9" />-month instalment before rounding is <InlineMath math="\tfrac{4{,}800{,}000}{9}+72{,}000=605{,}333.33\ldots" />, which rounds up to <InlineMath math="606{,}000" />.
+## Rounding with nine months
+
+Compare nine rounded-up instalments of <InlineMath math="606{,}000" /> against the unrounded sum of principal plus interest.
 
 <BlockMath math="\begin{aligned}
+\text{instalment before rounding} &= \frac{4{,}800{,}000}{9}+72{,}000=605{,}333.33\ldots\\
 \text{sum of all instalments} &= 9\cdot606{,}000=5{,}454{,}000\\
 \text{principal plus interest} &= 4{,}800{,}000+648{,}000=5{,}448{,}000
 \end{aligned}" />
 
 There's a gap of <InlineMath math="6{,}000" /> because **every instalment is rounded up**. The third statement is false.
 
-# Paying off early
+## Paying off early
 
-Compare one month that hasn't run yet. If the instalments continue, that month costs one instalment, at least <InlineMath math="\tfrac{4{,}800{,}000}{n}+4{,}800{,}000\cdot r" />. If you pay off early, that month only costs its principal part plus the penalty, <InlineMath math="1.03\cdot\tfrac{4{,}800{,}000}{n}" />. The difference is at least <InlineMath math="4{,}800{,}000\cdot r-0.03\cdot\tfrac{4{,}800{,}000}{n}" />.
+Compare the cost of one remaining month under regular instalments versus settling its principal share early with a <InlineMath math="3\%" /> penalty.
+
+<BlockMath math="\begin{aligned}
+\text{cost of continuing} &\ge \frac{4{,}800{,}000}{n}+4{,}800{,}000\cdot r\\
+\text{cost of early payoff} &= 1.03\cdot\frac{4{,}800{,}000}{n}\\
+\text{saving per remaining month} &\ge 4{,}800{,}000\cdot r-0.03\cdot\frac{4{,}800{,}000}{n}
+\end{aligned}" />
+
+The lowest possible monthly interest and the highest possible penalty per month for <InlineMath math="n\ge3" /> compare as follows.
 
 <BlockMath math="\begin{aligned}
 4{,}800{,}000\cdot r &\ge 4{,}800{,}000\cdot1.5\%=72{,}000\\
@@ -59,4 +84,6 @@ Compare one month that hasn't run yet. If the instalments continue, that month c
 
 So every month paid off early saves at least <InlineMath math="72{,}000-48{,}000=24{,}000" />. Since **the saving is positive for every term and every remaining month**, the total is always smaller. The fourth statement is true.
 
-So the first statement is **true**, the second is **false**, the third is **false**, and the fourth is **true**.
+# Answer
+
+**The first statement is true, the second is false, the third is false, and the fourth is true**.

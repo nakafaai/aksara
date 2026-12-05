@@ -1,14 +1,31 @@
+# Gegeben
+
+- Die vertikale Höhe beträgt **<InlineMath math="H=288\text{ cm}" />**, mit Stufenhöhe <InlineMath math="R=\tfrac{288}{n}" /> (Brüche erlaubt) und <InlineMath math="n-1" /> Auftritten.
+- Eine gültige Treppe erfüllt zugleich die **Steigungsregel <InlineMath math="15\le R\le18" />** und die **Schrittregel <InlineMath math="62\le2R+T\le66" />**.
+- **Vier Aussagen** zu Stufenzahlen, Auftrittsbreiten und horizontaler Länge sind als wahr oder falsch zu bewerten.
+
+# Gesucht
+
+Welche der vier Aussagen sind wahr und welche sind falsch?
+
+# Lösung
+
+> Ein Treppenentwurf gilt nur dann, wenn er Steigungsregel und Schrittregel gleichzeitig erfüllt, sodass ein Verstoß gegen eine Regel ihn sofort ausschließt.
+
 Jede Aussage wird mit denselben zwei Regeln geprüft, aber **jede versteckt eine andere Falle**. Rechne für <InlineMath math="n" /> Stufen zuerst <InlineMath math="R=\tfrac{288}{n}" /> aus, prüf die Steigungsregel und dann die Schrittregel <InlineMath math="62\le2R+T\le66" />.
 
-# Die erste Aussage
+## Die erste Aussage
 
-Mit <InlineMath math="18" /> Stufen ist <InlineMath math="R=\tfrac{288}{18}=16" />, die Steigungsregel ist also erfüllt. Prüf jetzt die Schrittregel für <InlineMath math="T=28" />.
+Mit <InlineMath math="18" /> Stufen ist die Steigungsregel erfüllt. Prüf jetzt die Stufenhöhe und die Schrittregel für <InlineMath math="T=28" />.
 
-<BlockMath math="2\cdot16+28=60<62" />
+<BlockMath math="\begin{aligned}
+R &= \frac{288}{18} = 16 \\
+2\cdot16+28 &= 60 < 62
+\end{aligned}" />
 
 Der Schritt ist **zu kurz für die Untergrenze der Schrittregel**. Für <InlineMath math="R=16" /> ist die erlaubte Breite <InlineMath math="30\le T\le34" />, ein Auftritt von <InlineMath math="28\text{ cm}" /> geht also wirklich nicht. Die erste Aussage ist **wahr**.
 
-# Die zweite Aussage
+## Die zweite Aussage
 
 Mit <InlineMath math="19" /> Stufen ist <InlineMath math="R=\tfrac{288}{19}" />, etwa <InlineMath math="15{,}16" />. Das ist keine ganze Zahl, aber laut Information **darf <InlineMath math="R" /> ein Bruch sein**, und der Wert liegt zwischen <InlineMath math="15" /> und <InlineMath math="18" />.
 
@@ -19,11 +36,18 @@ Mit <InlineMath math="19" /> Stufen ist <InlineMath math="R=\tfrac{288}{19}" />,
 
 Zum Beispiel liegt <InlineMath math="T=32" /> in diesem Bereich, so ein Entwurf existiert also. Die zweite Aussage ist **wahr**.
 
-# Die dritte Aussage
+## Die dritte Aussage
 
-Probier zuerst die Schrittregel: <InlineMath math="R=\tfrac{288}{20}=14{,}4" />, also <InlineMath math="2R+T=28{,}8+34=62{,}8" />, das erfüllt die Schrittregel. Aber **die Steigungsregel scheitert**, weil <InlineMath math="14{,}4<15" /> ist. Eine verletzte Regel reicht, um einen Entwurf abzulehnen, die dritte Aussage ist also **falsch**.
+Prüf zuerst die Stufenhöhe und die Schrittregel für <InlineMath math="n=20" /> und <InlineMath math="T=34" />.
 
-# Die vierte Aussage
+<BlockMath math="\begin{aligned}
+R &= \frac{288}{20} = 14{,}4 \\
+2R+T &= 28{,}8+34 = 62{,}8
+\end{aligned}" />
+
+Der Wert <InlineMath math="62{,}8" /> erfüllt die Schrittregel. Aber **die Steigungsregel scheitert**, weil <InlineMath math="14{,}4<15" /> ist. Eine verletzte Regel reicht, um einen Entwurf abzulehnen, die dritte Aussage ist also **falsch**.
+
+## Die vierte Aussage
 
 Mit <InlineMath math="16" /> Stufen ist <InlineMath math="R=18" />, und <InlineMath math="2\cdot18+28=64" /> liegt zwischen <InlineMath math="62" /> und <InlineMath math="66" />, beide Regeln sind also erfüllt. Für die Länge gilt: **Das obere Stockwerk zählt nicht als Auftritt**, es gibt also <InlineMath math="16-1=15" /> Auftritte.
 
@@ -46,4 +70,8 @@ Das Diagramm setzt den Wert <InlineMath math="2R+T" /> aller vier Entwürfe zwis
   valueLabel="Schrittlänge (cm)"
 />
 
-Die erste Aussage ist also wahr, die zweite wahr, die dritte falsch und die vierte wahr.
+Das Diagramm zeigt, dass das Band von <InlineMath math="62" /> bis <InlineMath math="66" /> allein nicht reicht, weil der dritte Entwurf trotzdem an der Steigungsregel scheitert.
+
+# Antwort
+
+**Die erste Aussage ist wahr, die zweite wahr, die dritte falsch und die vierte wahr**.

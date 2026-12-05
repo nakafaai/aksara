@@ -97,6 +97,18 @@ const hannoverMedicalChemistryUnit1 = unitNode({
         },
       ],
     }),
+    materialNode({
+      key: "hannover-m-chemistry-general-chemical-equilibrium",
+      level: "lesson",
+      materialKeys: ["lesson.chemistry.chemical-equilibrium"],
+      order: 80,
+      outcomes: [
+        {
+          code: "Allgemeine Chemie: Massenwirkungsgesetz",
+          ...hannoverChemistry,
+        },
+      ],
+    }),
   ],
   key: "hannover-m-chemistry-general",
   materialCard: {

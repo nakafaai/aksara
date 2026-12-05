@@ -1,6 +1,20 @@
-The key: the paint in the bucket can't be thrown away, so each colour can only be **added to, never reduced**. First find the fix with the least added paint, then judge the four statements with that result.
+# Given
 
-# The fix with the least added paint
+- **The bucket currently holds** <InlineMath math="6\text{ litres}" /> of white, <InlineMath math="3\text{ litres}" /> of yellow, and <InlineMath math="3\text{ litres}" /> of blue paint, and none may be thrown away.
+- **The target mix** is Hijau Daun in the ratio <InlineMath math="5 : 3 : 2" />, fixed only by adding base paint from newly bought whole cans.
+- **Whole-can prices**: <InlineMath math="5\text{ litres}" /> of white (<InlineMath math="\text{Rp}200{,}000.00" />), <InlineMath math="1\text{ litre}" /> of white (<InlineMath math="\text{Rp}45{,}000.00" />), <InlineMath math="2\text{ litres}" /> of yellow (<InlineMath math="\text{Rp}110{,}000.00" />), and <InlineMath math="1\text{ litre}" /> of blue (<InlineMath math="\text{Rp}70{,}000.00" />).
+
+# Asked
+
+Which of the four statements about fixing the paint mix in the bucket are true and which are false?
+
+# Solution
+
+> Because an over-poured colour can't be removed, the smallest valid batch is always locked in by the colour with the largest bucket-to-ratio share.
+
+The paint in the bucket can't be thrown away, so each colour can only be **added to, never reduced**. First find the fix with the least added paint, then judge the four statements with that result.
+
+## The fix with the least added paint
 
 The final mix has to be <InlineMath math="5k" /> litres of white, <InlineMath math="3k" /> litres of yellow and <InlineMath math="2k" /> litres of blue for some number <InlineMath math="k" />. No colour in the bucket may exceed its share, so <InlineMath math="k" /> has to meet all three conditions at once.
 
@@ -33,15 +47,19 @@ The chart below compares the bucket with the final mix. **The blue bar in the bu
   valueLabel="Volume (litres)"
 />
 
-# The first statement
+Both white and yellow must rise by <InlineMath math="1.5\text{ litres}" /> to catch up with the scale locked in by the <InlineMath math="3\text{ litres}" /> of blue.
+
+## The first statement
 
 The added blue in this fix is <InlineMath math="0" />. The blue in the bucket is already exactly <InlineMath math="2k" /> for <InlineMath math="k=1.5" />, so **white and yellow are enough for the fix**. This statement is **true**.
 
-# The second statement
+## The second statement
 
-A volume of <InlineMath math="12\text{ litres}" /> means <InlineMath math="k=1.2" />, which makes the blue share only <InlineMath math="2\cdot 1.2=2.4" /> litres. But the bucket already holds <InlineMath math="3\text{ litres}" /> of blue, and **blue can't be reduced**. The number <InlineMath math="12" /> only comes from fitting the fix to the white paint. The smallest volume is <InlineMath math="15\text{ litres}" />, so this statement is **false**.
+A volume of <InlineMath math="12\text{ litres}" /> means <InlineMath math="k=1.2" />, which makes the blue share only <InlineMath math="2\cdot 1.2=2.4" /> litres. But the bucket already holds <InlineMath math="3\text{ litres}" /> of blue, and **blue can't be reduced**.
 
-# The third statement
+The number <InlineMath math="12" /> only comes from fitting the fix to the white paint. The smallest volume is <InlineMath math="15\text{ litres}" />, so this statement is **false**.
+
+## The third statement
 
 The fix needs <InlineMath math="1.5\text{ litres}" /> of white and <InlineMath math="1.5\text{ litres}" /> of yellow, and **cans are only sold whole**. White is cheapest as two small cans, since one big can costs <InlineMath math="200{,}000" />. Yellow needs one <InlineMath math="2\text{-litre}" /> can.
 
@@ -49,7 +67,7 @@ The fix needs <InlineMath math="1.5\text{ litres}" /> of white and <InlineMath m
 
 The cheapest cost is <InlineMath math="\text{Rp}200{,}000.00" />, more than <InlineMath math="\text{Rp}150{,}000.00" />. The number <InlineMath math="150{,}000" /> only comes from pricing the paint by the litre, but you can't buy half a can. This statement is **false**.
 
-# The fourth statement
+## The fourth statement
 
 With that cheapest purchase, the white cans hold <InlineMath math="2\text{ litres}" /> and <InlineMath math="1.5\text{ litres}" /> get used, while the yellow can holds <InlineMath math="2\text{ litres}" /> and <InlineMath math="1.5\text{ litres}" /> get used. **Both colours leave some paint behind**.
 
@@ -57,6 +75,10 @@ With that cheapest purchase, the white cans hold <InlineMath math="2\text{ litre
 
 What's left is <InlineMath math="1\text{ litre}" />, not <InlineMath math="0.5\text{ litres}" />. The number <InlineMath math="0.5" /> comes from counting the leftover of only one colour. This statement is **false**.
 
-# Summary
+## Why only the first statement holds
 
 Only the first statement is true. The other three fail because **the fix is set by the colour that's most over-poured**, which is blue, and the cans have to be bought whole.
+
+# Answer
+
+**The first statement is true, while the second, third, and fourth statements are false**.

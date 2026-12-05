@@ -7,23 +7,25 @@ export const metadata = {
   subject: "Turunan Fungsi",
 };
 
-## Dari Definisi Limit ke Aturan Praktis
+## Dari Limit ke Aturan Praktis
 
-Definisi limit menjelaskan <Highlight>makna turunan</Highlight>. Jika perhitungan limit diterapkan pada beberapa fungsi, sebagian langkah aljabarnya akan berulang. Aturan turunan merangkum hasil perhitungan berulang tersebut tanpa mengubah gagasan dasarnya sebagai laju perubahan sesaat.
+Definisi limit menjelaskan <Highlight>makna turunan</Highlight>. Jika perhitungan limit diterapkan pada beberapa fungsi, sebagian langkah aljabarnya akan berulang. Aturan turunan merangkum hasil perhitungan berulang itu tanpa mengubah gagasan dasarnya sebagai laju perubahan sesaat.
 
 Untuk setiap fungsi, kenali dulu susunannya. Setelah itu, pilih aturan turunan yang sesuai dan tuliskan setiap langkah aljabarnya dengan jelas.
 
-## Aturan Dasar Turunan untuk Satu atau Beberapa Suku
+> Jangan pernah menurunkan hasil kali atau hasil bagi dengan menurunkan tiap bagian lalu langsung mengalikan atau membaginya. Kenali operasi terluarnya lebih dulu agar aturan yang kamu pilih selalu tepat.
 
-Definisi turunan menghasilkan sedikit aturan yang lebih cepat dipakai. Ketiga aturan itu berlaku selama **turunannya ada di titik yang sedang ditinjau**, dan aturan untuk konstanta, pangkat, serta kombinasi linear diturunkan langsung dari definisi tersebut.
+## Aturan Suku dan Penjumlahan
 
-### Fungsi Konstanta dan Pangkat
+Definisi turunan menghasilkan beberapa aturan yang jauh lebih cepat dipakai. Aturan untuk konstanta, pangkat, serta kombinasi linear berlaku selama **turunannya ada di titik yang sedang ditinjau**, dan semuanya diturunkan langsung dari definisi limit.
+
+### Konstanta dan Pangkat
 
 1. **Aturan konstanta**: Grafik fungsi konstanta berupa garis horizontal, sehingga gradiennya nol di setiap titik.
 
    <BlockMath math="f(x)=k \implies f'(x)=0" />
 
-2. **Aturan pangkat**: Untuk konstanta <InlineMath math="a" />, kalikan dengan pangkatnya, lalu kurangi pangkat tersebut dengan satu.
+2. **Aturan pangkat**: Untuk konstanta <InlineMath math="a" />, kalikan dengan pangkatnya, lalu kurangi pangkatnya dengan satu.
 
    <BlockMath math="f(x)=ax^n \implies f'(x)=anx^{n-1}" />
 
@@ -31,7 +33,7 @@ Definisi turunan menghasilkan sedikit aturan yang lebih cepat dipakai. Ketiga at
 
 ### Kombinasi Linear
 
-Misalkan <InlineMath math="u(x)" /> dan <InlineMath math="v(x)" /> merupakan fungsi yang dapat diturunkan.
+Misalkan <InlineMath math="u(x)" /> dan <InlineMath math="v(x)" /> adalah fungsi yang dapat diturunkan.
 
 1. **Pengali konstanta**: Faktor konstanta tetap berada di depan turunan.
 
@@ -76,17 +78,19 @@ Kemiringan dijumlahkan seperti fungsinya. Di <InlineMath math="x = 1" />, garis 
   }}
 />
 
-## Aturan Turunan untuk Operasi Antarfungsi
+Perhatikan garis singgung toska milik <InlineMath math="x^2 + x" /> yang lebih curam tepat <InlineMath math="1" /> satuan kenaikan dibandingkan garis singgung <InlineMath math="x^2" />. Menjumlahkan dua fungsi otomatis menjumlahkan kemiringannya di setiap masukan yang sama.
 
-Sebagian bentuk tidak dapat diturunkan suku demi suku. Aturan-aturan itu ada karena turunan sebuah gabungan bukan gabungan dari turunannya. Pada hasil kali, kamu **menurunkan satu faktor** sementara faktor lain tetap, lalu menjumlahkan kedua hasilnya. Pada hasil bagi muncul penyebut, dan pada komposisi turunan fungsi dalam mengalikan turunan fungsi luar.
+## Hasil Kali dan Hasil Bagi
 
-### Aturan Hasil Kali
+Sebagian bentuk tidak dapat diturunkan suku demi suku. Aturan-aturan ini ada karena turunan sebuah gabungan bukan gabungan dari turunannya. Pada hasil kali, kamu **menurunkan satu faktor** sementara faktor lain tetap lalu menjumlahkan kedua hasilnya, sedangkan pada hasil bagi muncul pula kuadrat penyebut.
+
+### Turunan Hasil Kali
 
 Untuk hasil kali, kita tidak cukup menurunkan kedua faktor lalu mengalikan hasilnya. Turunkan satu faktor sambil mempertahankan faktor lainnya, kemudian jumlahkan kedua suku yang diperoleh.
 
 <BlockMath math="\begin{aligned} f(x) &amp;=u(x)v(x) \\ f'(x)&amp;=u'(x)v(x)+u(x)v'(x) \end{aligned}" />
 
-Misalkan <InlineMath math="u(x)=x^2" /> dan <InlineMath math="v(x)=x+1" />. Ada **dua suku hasil kali** karena setiap faktor ikut berubah ketika <InlineMath math="x" /> berubah:
+Misalkan <InlineMath math="u(x) = x^2" /> dan <InlineMath math="v(x) = x + 1" />. Kedua faktor ikut berubah saat <InlineMath math="x" /> berubah, sehingga turunannya memiliki **dua suku hasil kali**.
 
 <BlockMath math="\begin{aligned}f'(x)&=(2x)(x+1)+x^2(1)\\&=2x^2+2x+x^2\\&=3x^2+2x\end{aligned}" />
 
@@ -122,19 +126,25 @@ Dari sinilah aturan perkalian berasal. Persegi panjang bersisi <InlineMath math=
   }}
 />
 
-### Aturan Hasil Bagi
+Kedua jalur berwarna itu menampilkan tepat dua suku dalam aturan hasil kali. Ketika langkah diperkecil, pojok kecil di sudut menyusut jauh lebih cepat daripada kedua jalur sehingga tersisa <InlineMath math="u'v + uv'" /> saja.
+
+### Turunan Hasil Bagi
 
 Pada hasil bagi, <Highlight>urutan suku di pembilang perlu dijaga</Highlight>. Penyebut <InlineMath math="v(x)" /> juga harus tidak nol pada setiap titik tempat fungsi awal terdefinisi.
 
 <BlockMath math="\begin{aligned}f(x) &= \frac{u(x)}{v(x)} \\ f'(x)&= \frac{u'(x)v(x)-u(x)v'(x)}{[v(x)]^2}\end{aligned}" />
 
-Untuk <InlineMath math="f(x)=\frac{x+1}{x-1}" />, pilih <InlineMath math="u=x+1" /> dan <InlineMath math="v=x-1" />. Keduanya memiliki turunan <InlineMath math="1" />. Pertahankan **urutan pengurangan** pada pembilang:
+Terapkan aturan ini pada fungsi rasional dengan pembilang dan penyebut linear berikut.
+
+<BlockMath math="f(x) = \frac{x + 1}{x - 1}" />
+
+Pilih <InlineMath math="u = x + 1" /> dan <InlineMath math="v = x - 1" />, yang keduanya berturunan <InlineMath math="1" />. Pertahankan **urutan pengurangan** pada pembilang saat menyubstitusi.
 
 <BlockMath math="\begin{aligned}f'(x)&=\frac{1(x-1)-(x+1)1}{(x-1)^2}\\&=\frac{x-1-x-1}{(x-1)^2}\\&=\frac{-2}{(x-1)^2}\end{aligned}" />
 
-Syarat <InlineMath math="x\ne1" /> tetap berlaku pada fungsi dan turunannya. Menukar urutan kedua suku pembilang akan menghasilkan tanda yang salah.
+Syarat <InlineMath math="x \ne 1" /> tetap berlaku pada fungsi dan turunannya. Menukar urutan kedua suku pembilang akan membalik tanda seluruh kemiringan.
 
-Periksa tanda <InlineMath math="f'(x) = \frac{-2}{(x-1)^2}" /> di kedua sisi nilai yang dikecualikan, yaitu <InlineMath math="1" />. Setiap batang negatif, jadi <InlineMath math="f" /> turun di kedua sisi. Batang-batangnya simetris karena <InlineMath math="(x-1)^2" /> bernilai sama di <InlineMath math="0" /> dan <InlineMath math="2" />, di <InlineMath math="-1" /> dan <InlineMath math="3" />, serta di <InlineMath math="-2" /> dan <InlineMath math="4" />.
+Periksa tanda <InlineMath math="f'(x)" /> di kedua sisi nilai yang dikecualikan, yaitu <InlineMath math="x = 1" />. Setiap batang bernilai negatif sehingga <InlineMath math="f" /> turun di kedua cabang, dan tinggi batangnya simetris karena <InlineMath math="(x - 1)^2" /> menghasilkan nilai sama pada jarak yang sama dari <InlineMath math="1" />.
 
 <BarChart
   title={<>Kemiringan <InlineMath math="f(x) = \frac{x+1}{x-1}" /> di sekitar <InlineMath math="x = 1" /></>}
@@ -144,42 +154,32 @@ Periksa tanda <InlineMath math="f'(x) = \frac{-2}{(x-1)^2}" /> di kedua sisi nil
   chartConfig={{ value: { label: "Kemiringan", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-### Aturan Rantai
+Karena kuadrat penyebut selalu positif sedangkan pembilangnya tetap <InlineMath math="-2" />, kurva menukik paling curam tepat di samping <InlineMath math="x = 1" /> lalu melandai kembali saat menjauh ke kedua sisi.
 
-[Fungsi komposisi](/id/materi/matematika/fungsi-komposisi-dan-fungsi-invers/komposisi-fungsi) menerapkan satu fungsi di dalam fungsi lain. Turunkan fungsi luar dengan **masukan dalam tetap utuh**, lalu kalikan dengan turunan fungsi dalam tersebut.
+## Turunan Fungsi Bersarang
+
+[Fungsi komposisi](/id/materi/matematika/fungsi-komposisi-dan-fungsi-invers/komposisi-fungsi) menerapkan satu fungsi di dalam fungsi lain. Turunkan fungsi luar dengan **masukan dalam tetap utuh**, lalu kalikan dengan turunan fungsi dalam itu.
 
 <MathContainer>
   <BlockMath math="\begin{aligned} f(x) &amp;=g(u(x)) \\ f'(x)&amp;=g'(u(x))\,u'(x) \end{aligned}" />
   <BlockMath math="\begin{aligned} f(x) &amp;=[u(x)]^n \\ f'(x)&amp;=n[u(x)]^{n-1}u'(x) \end{aligned}" />
 </MathContainer>
 
-## Menerapkan Aturan Rantai pada Fungsi Komposisi
-
-Tentukan turunan <InlineMath math="f(x)=(x^2+1)^3" />.
-
-Fungsi luarnya memangkatkan masukan dengan tiga. Fungsi dalamnya adalah <InlineMath math="u(x)=x^2+1" />. Terapkan aturan pangkat pada fungsi luar, lalu kalikan dengan **turunan fungsi dalam**.
+Terapkan pola ini pada <InlineMath math="f(x) = (x^2 + 1)^3" />. Fungsi luarnya memangkatkan masukan dengan tiga, sementara fungsi dalamnya adalah <InlineMath math="u(x) = x^2 + 1" />. Gunakan aturan pangkat pada lapisan luar, lalu kalikan dengan **turunan fungsi dalam**.
 
 <MathContainer>
-  <BlockMath math="u'(x)=2x" />
-  <BlockMath math="f'(x)=3[u(x)]^2u'(x)" />
-  <BlockMath math="f'(x)=6x(x^2+1)^2" />
+  <BlockMath math="u'(x) = 2x" />
+  <BlockMath math="f'(x) = 3[u(x)]^2u'(x)" />
+  <BlockMath math="f'(x) = 6x(x^2 + 1)^2" />
 </MathContainer>
 
-Faktor <InlineMath math="2x" /> tidak boleh hilang. Tanpa faktor itu, kita baru menurunkan fungsi luar dan belum menyelesaikan aturan rantai.
+Faktor <InlineMath math="2x" /> tidak boleh hilang. Tanpa faktor itu, kamu baru menurunkan pangkat tiga di luar dan belum menghitung laju perubahan bentuk di dalamnya.
 
-## Latihan
-
-Setiap soal memerlukan satu atau beberapa **aturan turunan yang digabungkan**. Tentukan aturannya sebelum menulis turunan. Tuliskan aturan yang kamu pilih di baris pertama, supaya kesalahan memilih aturan terlihat sebelum aljabarnya memanjang.
-
-1. Tentukan turunan <InlineMath math="h(x)=(2x-1)^4" />.
-
-### Pembahasan
-
-**Fungsi luarnya** adalah pangkat empat, sedangkan fungsi dalamnya <InlineMath math="u(x)=2x-1" /> dengan turunan <InlineMath math="u'(x)=2" />.
+Uji pemahamanmu pada <InlineMath math="h(x) = (2x - 1)^4" /> dengan menetapkan aturannya sebelum menulis aljabar. Di sini **fungsi luarnya** adalah pangkat empat, sedangkan fungsi dalamnya <InlineMath math="u(x) = 2x - 1" /> dengan turunan <InlineMath math="u'(x) = 2" />.
 
 <MathContainer>
-  <BlockMath math="h'(x)=4[u(x)]^3u'(x)" />
-  <BlockMath math="h'(x)=8(2x-1)^3" />
+  <BlockMath math="h'(x) = 4[u(x)]^3u'(x)" />
+  <BlockMath math="h'(x) = 8(2x - 1)^3" />
 </MathContainer>
 
-Hasil tersebut memuat kedua bagian komposisi: turunan pangkat empat dan turunan fungsi linear di dalamnya.
+Kedua faktor muncul dalam jawaban akhir: angka <InlineMath math="4" /> dari pangkat empat dan angka <InlineMath math="2" /> dari fungsi linear di dalamnya.

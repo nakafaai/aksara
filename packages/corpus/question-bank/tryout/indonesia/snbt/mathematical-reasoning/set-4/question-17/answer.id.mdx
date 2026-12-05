@@ -1,6 +1,18 @@
-Kamu mencari semua tinggi dinding yang membuat satu gulung bermotif menghasilkan tepat <InlineMath math="3" /> lembar. Rencananya: cari dulu panjang potongan yang menghasilkan <InlineMath math="3" /> lembar, lalu ingat bahwa **potongan bermotif hanya dapat berupa kelipatan <InlineMath math="64\text{ cm}" />**.
+# Diketahui
 
-# Panjang potongan untuk tiga lembar
+Satu gulung **wallpaper bermotif** berukuran lebar <InlineMath math="50\text{ cm}" /> dan panjang **<InlineMath math="1{.}000\text{ cm}" />**. Untuk dinding tanpa pintu dan jendela setinggi <InlineMath math="h\text{ cm}" /> (<InlineMath math="h" /> bilangan bulat), setiap lembar dipotong sepanjang **<InlineMath math="h+10\text{ cm}" /> lalu dibulatkan ke atas ke kelipatan <InlineMath math="64\text{ cm}" />**, dan satu gulung menghasilkan tepat **<InlineMath math="3" /> lembar utuh**.
+
+# Ditanyakan
+
+Semua nilai bilangan bulat <InlineMath math="h" /> yang mungkin bagi tinggi dinding tanpa pintu dan jendela ini.
+
+# Penyelesaian
+
+> Cari dulu kelipatan enam puluh empat yang membuat satu gulung muat tepat tiga potong, lalu tarik mundur setiap kelipatan yang lolos menjadi rentang tinggi dinding.
+
+Kita tentukan rentang panjang potongan untuk <InlineMath math="3" /> lembar, pilih hanya **kelipatan <InlineMath math="64\text{ cm}" />** di dalamnya, lalu ubah kembali setiap potongan menjadi rentang nilai <InlineMath math="h" />.
+
+## Panjang potongan untuk tiga lembar
 
 Misalkan panjang satu potongan <InlineMath math="c\text{ cm}" />. Gulungan sepanjang <InlineMath math="1{.}000\text{ cm}" /> menghasilkan tepat <InlineMath math="3" /> lembar jika <InlineMath math="3" /> potongan muat tetapi <InlineMath math="4" /> potongan tidak.
 
@@ -8,9 +20,9 @@ Misalkan panjang satu potongan <InlineMath math="c\text{ cm}" />. Gulungan sepan
 
 Kelipatan <InlineMath math="64" /> di sekitar rentang itu adalah <InlineMath math="192" />, <InlineMath math="256" />, <InlineMath math="320" />, dan <InlineMath math="384" />. **Hanya <InlineMath math="256" /> dan <InlineMath math="320" /> yang masuk**. Potongan <InlineMath math="192\text{ cm}" /> menghasilkan <InlineMath math="5" /> lembar, dan potongan <InlineMath math="384\text{ cm}" /> hanya <InlineMath math="2" /> lembar.
 
-# Tinggi dinding untuk setiap potongan
+## Tinggi dinding untuk setiap potongan
 
-Potongan bermotif adalah <InlineMath math="h+10" /> yang dibulatkan ke atas ke kelipatan <InlineMath math="64" />. Hasilnya <InlineMath math="256" /> jika <InlineMath math="192<h+10\le256" />, dan hasilnya <InlineMath math="320" /> jika <InlineMath math="256<h+10\le320" />.
+Potongan bermotif adalah <InlineMath math="h+10" /> yang dibulatkan ke atas ke kelipatan <InlineMath math="64" />. Hasilnya <InlineMath math="256" /> saat <InlineMath math="h+10" /> berada di atas <InlineMath math="192" /> hingga <InlineMath math="256" />, dan <InlineMath math="320" /> saat berada di atas <InlineMath math="256" /> hingga <InlineMath math="320" />:
 
 <BlockMath math="\begin{aligned}
 192<h+10\le256&\quad\text{memberi}\quad 183\le h\le246\\
@@ -30,13 +42,20 @@ Grafik berikut menguji tinggi di kedua sisi setiap batas. **Batangnya bernilai t
   valueLabel="Lembar per gulung"
 />
 
-# Pilihan yang keliru
+Grafik memastikan kedua ujung rentang tepat di batasnya: pada <InlineMath math="h=182" /> jumlah lembar melompat ke <InlineMath math="5" />, sementara pada <InlineMath math="h=311" /> langsung turun menjadi <InlineMath math="2" />, sehingga rentang yang memberi tepat <InlineMath math="3" /> lembar adalah <InlineMath math="183" /> hingga <InlineMath math="310" />.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain melupakan **satu aturan pemotongan**.
 
 - <InlineMath math="247\le h\le310" /> hanya menghitung potongan <InlineMath math="320\text{ cm}" /> dan melupakan potongan <InlineMath math="256\text{ cm}" />.
-- <InlineMath math="241\le h\le323" /> memakai aturan wallpaper polos, yaitu <InlineMath math="250<h+10\le333" />.
+- <InlineMath math="241\le h\le323" /> memakai aturan wallpaper polos tanpa pembulatan kelipatan <InlineMath math="64\text{ cm}" />:
+
+  <BlockMath math="250<h+10\le333" />
+
 - <InlineMath math="193\le h\le320" /> melupakan tambahan <InlineMath math="10\text{ cm}" /> untuk perapian.
 - <InlineMath math="251\le h\le333" /> melupakan tambahan <InlineMath math="10\text{ cm}" /> dan pembulatan motif sekaligus.
 
-Jadi, semua nilai <InlineMath math="h" /> yang mungkin adalah <InlineMath math="183\le h\le310" />.
+# Jawaban
+
+Semua nilai tinggi dinding <InlineMath math="h" /> yang mungkin memenuhi rentang **<InlineMath math="183\le h\le310" />**.

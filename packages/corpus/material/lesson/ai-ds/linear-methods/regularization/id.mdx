@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Regularisasi Tikhonov",
-  description: "Gunakan regularisasi Tikhonov untuk menstabilkan kuadrat terkecil yang sensitif terhadap perubahan data. Pilih alpha berdasarkan besarnya gangguan acak atau data validasi, lalu selesaikan sistem dengan QR atau SVD.",
+  description: "Gunakan regularisasi Tikhonov untuk menstabilkan kuadrat terkecil yang sensitif, pilih parameter alpha dari galat atau validasi, lalu selesaikan dengan QR atau SVD.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-07-15",
   dateModified: "2026-09-13",
@@ -15,7 +15,7 @@ Untuk <InlineMath math="A\in\mathbb{R}^{m\times n}" /> dan <InlineMath math="b\i
 
 Solusi minimum selalu ada, bahkan ketika persamaan <InlineMath math="Ax=b" /> tidak konsisten. Jika <InlineMath math="A" /> tidak berperingkat penuh, solusinya mungkin tidak tunggal. Jika <InlineMath math="A" /> hampir tidak berperingkat penuh, perubahan kecil pada <InlineMath math="b" /> dapat menyebabkan perubahan besar pada parameter hasil pencocokan.
 
-**Dekomposisi nilai singular** menjelaskan penguatan galat. Pada solusi kuadrat terkecil bernorma minimum, setiap komponen data dibagi dengan **nilai singular positif** yang sesuai. Nilai singular nol memberikan kontribusi nol melalui pseudoinvers. Nilai singular positif yang sangat kecil memperbesar galat pada arah data tersebut.
+**Dekomposisi nilai singular** menjelaskan penguatan galat. Pada solusi kuadrat terkecil bernorma minimum, setiap komponen data dibagi dengan **nilai singular positif** yang sesuai. Nilai singular nol memberikan kontribusi nol melalui pseudoinvers. Nilai singular positif yang sangat kecil memperbesar galat pada arah data itu.
 
 ## Masalah Tikhonov
 
@@ -33,7 +33,9 @@ Di sini <InlineMath math="x_0" /> adalah perkiraan acuan dan <InlineMath math="L
 
 Penalti menambahkan asumsi model tentang bentuk solusi dan dapat memperbaiki kondisi numerik masalah optimisasi. Informasi di dalam data pengamatan tetap sama.
 
-## Bentuk Kuadrat Terkecil Teraugmentasi
+> Regularisasi tidak menciptakan data pengukuran baru. Ia menukar sedikit pergeseran terukur menuju acuan <InlineMath math="x_0" /> demi penurunan drastis kepekaan terhadap nilai singular kecil yang penuh derau.
+
+### Bentuk Kuadrat Terkecil Teraugmentasi
 
 Masalah regularisasi di atas dapat ditulis sebagai masalah kuadrat terkecil berikut:
 
@@ -43,13 +45,13 @@ Jika fungsi objektif ini diturunkan terhadap <InlineMath math="x" />, kita mempe
 
 <BlockMath math="(A^TA+\alpha^2L^TL)x =A^Tb +\alpha^2L^TLx_0" />
 
-Persamaan normal tersebut memiliki **solusi unik** tepat ketika syarat berikut terpenuhi.
+Persamaan normal ini memiliki **solusi unik** tepat ketika syarat berikut terpenuhi.
 
 <BlockMath math="\operatorname{null}(A)\cap\operatorname{null}(L)=\{0\}" />
 
 Untuk regularisasi ridge standar dengan <InlineMath math="L=I" />, syarat ini terpenuhi bagi setiap <InlineMath math="\alpha>0" /> karena <InlineMath math="A^TA+\alpha^2I" /> definit positif.
 
-## Penyaringan Spektral
+### Penyaringan Spektral
 
 Untuk <InlineMath math="L=I" /> dan <InlineMath math="x_0=0" />, tulis <InlineMath math="A=U\Sigma V^T" />. Maka
 
@@ -58,7 +60,7 @@ Untuk <InlineMath math="L=I" /> dan <InlineMath math="x_0=0" />, tulis <InlineMa
 <BlockMath math="\phi_i(\alpha)=\frac{\sigma_i^2}{\sigma_i^2+\alpha^2}" />
 </MathContainer>
 
-Jika <InlineMath math="\sigma_i" /> jauh lebih besar daripada <InlineMath math="\alpha" />, faktor <InlineMath math="\phi_i(\alpha)" /> mendekati <InlineMath math="1" />. Regularisasi hampir tidak mengubah **komponen solusi** yang terkait dengan nilai singular tersebut. Jika <InlineMath math="\sigma_i" /> jauh lebih kecil daripada <InlineMath math="\alpha" />, faktor <InlineMath math="\phi_i(\alpha)" /> mendekati <InlineMath math="0" />, sehingga komponen solusinya diperkecil. Cara ini mencegah kesalahan kecil pada data pengukuran menghasilkan perubahan besar pada solusi.
+Jika <InlineMath math="\sigma_i" /> jauh lebih besar daripada <InlineMath math="\alpha" />, faktor <InlineMath math="\phi_i(\alpha)" /> mendekati <InlineMath math="1" />. Regularisasi hampir tidak mengubah **komponen solusi** yang terkait dengan nilai singular itu. Jika <InlineMath math="\sigma_i" /> jauh lebih kecil daripada <InlineMath math="\alpha" />, faktor <InlineMath math="\phi_i(\alpha)" /> mendekati <InlineMath math="0" />, sehingga komponen solusinya diperkecil. Cara ini mencegah kesalahan kecil pada data pengukuran menghasilkan perubahan besar pada solusi.
 
 Faktor <InlineMath math="\phi_i(\alpha)" /> memutuskan seberapa banyak komponen <InlineMath math="i" /> yang tersisa. Untuk <InlineMath math="\sigma_2=0{,}1" />, faktornya tepat <InlineMath math="\tfrac12" /> saat <InlineMath math="\alpha=0{,}1" />, jadi <InlineMath math="\alpha" /> menentukan seberapa banyak arah yang lemah itu bertahan.
 
@@ -76,7 +78,9 @@ Faktor <InlineMath math="\phi_i(\alpha)" /> memutuskan seberapa banyak komponen 
   chartConfig={{ value: { label: "Faktor filter", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-## Contoh Perhitungan Sensitivitas
+Perhatikan penurunan tajam batang segera setelah <InlineMath math="\alpha" /> melampaui <InlineMath math="\sigma_2 = 0{,}1" />. Saat <InlineMath math="\alpha = 0{,}01" /> hampir seluruh arah lemah lolos, sedangkan di <InlineMath math="\alpha = 0{,}5" /> filter meredam hampir seluruh komponennya.
+
+### Contoh Perhitungan Sensitivitas
 
 Perhatikan
 
@@ -105,7 +109,13 @@ Bandingkan parameter kedua sebelum dan sesudah perubahan data yang sama. Perubah
 
 <BlockMath math="\Delta x_2=\frac{(1/10)(1/100)}{(1/10)^2+(1/5)^2}=\frac{1/1000}{1/20}=\frac1{50}" />
 
-Di contoh ini, setiap komponen menyusut sendiri-sendiri: <InlineMath math="x_{\alpha,1}=\frac{1}{1+\alpha^2}" /> dan <InlineMath math="x_{\alpha,2}=\frac{0{,}02}{0{,}01+\alpha^2}" />. Ikuti titik magenta dari <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" /> ke bawah: begitu <InlineMath math="\alpha" /> naik ke <InlineMath math="0{,}1" />, komponen kedua sudah turun separuh, sedangkan komponen pertama hampir tidak bergerak. Itu karena <InlineMath math="\sigma_2=0{,}1" /> kecil, sehingga arah yang tidak stabil paling cepat ditarik ke acuan <InlineMath math="x_0=0" />. Lingkaran kuning menunjukkan panjang <InlineMath math="x_{0{,}2}=(25/26,0{,}4)^T" />, jadi kamu bisa melihat seberapa jauh penalti sudah memendekkan solusi.
+Di contoh ini, setiap komponen menyusut sendiri-sendiri mengikuti
+
+<BlockMath math="x_{\alpha,1} = \frac{1}{1 + \alpha^2}, \qquad x_{\alpha,2} = \frac{0{,}02}{0{,}01 + \alpha^2}" />
+
+Ikuti titik magenta turun dari <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" />. Begitu <InlineMath math="\alpha" /> naik ke <InlineMath math="0{,}1" />, komponen kedua yang rapuh sudah turun separuh sementara komponen pertama hampir diam.
+
+Lingkaran kuning menandai panjang <InlineMath math="x_{0{,}2}=(25/26,0{,}4)^T" />, menunjukkan seberapa kuat penalti memendekkan solusi menuju <InlineMath math="x_0 = 0" />.
 
 <MathVisual
   title={<>Solusi Tikhonov <InlineMath math="x_\alpha" /> untuk beberapa nilai <InlineMath math="\alpha" /></>}
@@ -144,6 +154,8 @@ Di contoh ini, setiap komponen menyusut sendiri-sendiri: <InlineMath math="x_{\a
   }}
 />
 
+Telusuri titik magenta dari <InlineMath math="x_{\mathrm{LS}}" /> menuju <InlineMath math="x_0" />. Koordinat vertikal yang rentan turun paling cepat, sedangkan koordinat mendatar yang kuat tetap dekat ke <InlineMath math="1" /> sampai <InlineMath math="\alpha" /> menjadi jauh lebih besar.
+
 ## Memilih Parameter Regularisasi
 
 **Tidak ada satu nilai** <InlineMath math="\alpha" /> yang selalu terbaik. Pilihan <InlineMath math="\alpha" /> bergantung pada besarnya gangguan acak dalam data pengamatan, skala parameter, penalti, dan tujuan model.
@@ -155,9 +167,15 @@ Di contoh ini, setiap komponen menyusut sendiri-sendiri: <InlineMath math="x_{\a
 | Generalized cross-validation atau GCV | Masalah invers linear tanpa set validasi terpisah | Pilih nilai yang membuat skor prediksi GCV paling kecil |
 | Kurva L | Analisis eksploratif masalah invers | Cari titik tekuk pada kurva yang membandingkan norma residual dan norma penalti |
 
-Nilai <InlineMath math="\alpha" /> yang kecil membuat solusi mengikuti data dengan lebih dekat, tetapi gangguan kecil pada data masih dapat menghasilkan perubahan besar pada solusi. Nilai <InlineMath math="\alpha" /> yang besar memberi pengaruh lebih kuat pada penalti, sehingga solusi dapat menjadi terlalu mulus atau komponennya menjadi terlalu kecil. Kolom parameter dan baris penalti juga harus memakai skala yang bermakna. Jika skala ini diabaikan, angka <InlineMath math="\alpha" /> saja belum menunjukkan seberapa kuat penalti bekerja.
+Nilai <InlineMath math="\alpha" /> yang kecil membuat solusi mengikuti data lebih dekat, tetapi gangguan kecil pada data masih dapat memicu perubahan besar. Nilai <InlineMath math="\alpha" /> yang besar mengutamakan penalti sehingga solusi bisa terlalu mulus atau menyusut terlalu kuat.
 
-Untuk <InlineMath math="A=\operatorname{diag}(1,0{,}1)" /> dan <InlineMath math="b=(1,0{,}2)" />, solusinya <InlineMath math="x_\alpha=\bigl(\tfrac1{1+\alpha^2},\tfrac{0{,}02}{0{,}01+\alpha^2}\bigr)" />. Memperbesar <InlineMath math="\alpha" /> mengecilkan <InlineMath math="x_\alpha" /> dan menaikkan residu, jadi setiap pilihan menukar yang satu dengan yang lain.
+Pastikan kolom parameter dan baris penalti memakai skala yang bermakna. Jika skala ini diabaikan, angka <InlineMath math="\alpha" /> saja belum menunjukkan seberapa kuat penalti bekerja.
+
+Untuk sistem diagonal yang sama dengan <InlineMath math="b=(1,0{,}2)" />, keluarga solusinya adalah
+
+<BlockMath math="A = \operatorname{diag}(1, 0{,}1), \qquad x_\alpha = \left(\frac{1}{1+\alpha^2}, \frac{0{,}02}{0{,}01+\alpha^2}\right)" />
+
+Memperbesar <InlineMath math="\alpha" /> mengecilkan <InlineMath math="x_\alpha" /> dan menaikkan residu, jadi setiap pilihan menukar yang satu dengan yang lain.
 
 <ScatterDiagram
   title={<>Residu terhadap ukuran solusi</>}
@@ -180,15 +198,17 @@ Untuk <InlineMath math="A=\operatorname{diag}(1,0{,}1)" /> dan <InlineMath math=
   ]}
 />
 
+Amati kurva dari kiri atas ke kanan bawah. Di sekitar tekukan dekat <InlineMath math="\alpha = 0{,}2" />, sedikit kenaikan residu sudah memangkas besar solusi secara tajam sebelum penalti berlebih mulai merusak kecocokan data.
+
 ## Bobot dan Syarat pada Solusi
 
-Matriks diagonal <InlineMath math="L=\operatorname{diag}(\omega_1,\ldots,\omega_n)" /> memberikan penalti khusus per parameter:
+Matriks bobot diagonal <InlineMath math="L" /> dengan entri <InlineMath math="\omega_1,\ldots,\omega_n" /> memberikan penalti khusus per parameter:
 
 <BlockMath math="\|L(x-x_0)\|_2^2=\sum_{i=1}^n\omega_i^2(x_i-x_{0i})^2" />
 
 Semakin besar <InlineMath math="\omega_i" />, semakin dekat nilai <InlineMath math="x_i" /> yang dipilih model dengan nilai acuan <InlineMath math="x_{0i}" />. Pilih bobot berdasarkan satuan dan informasi awal yang jelas, misalnya skala wajar setiap parameter atau perubahan yang diperkirakan mulus antarparameter. Tingkat kesulitan memperkirakan parameter belum cukup untuk menentukan bobot.
 
-Jika persamaan seperti <InlineMath math="x_i=c" /> harus selalu terpenuhi, masukkan persamaan itu sebagai **syarat tersendiri** dalam model. Batas seperti <InlineMath math="l_i\le x_i\le u_i" /> memerlukan metode kuadrat terkecil yang dapat membatasi nilai solusi. Penalti yang sangat besar dapat mendekatkan solusi ke persamaan tersebut, tetapi tidak menjamin persamaan terpenuhi tepat dan dapat memperburuk skala numerik.
+Jika persamaan seperti <InlineMath math="x_i=c" /> harus selalu terpenuhi, masukkan persamaan itu sebagai **syarat tersendiri** dalam model. Batas dua sisi antara <InlineMath math="l_i" /> dan <InlineMath math="u_i" /> memerlukan metode kuadrat terkecil berkendala. Penalti yang sangat besar dapat mendekatkan solusi ke persamaan itu, tetapi tidak menjamin persamaan terpenuhi tepat dan dapat memperburuk skala numerik.
 
 ## Menyelesaikan Sistem yang Diperluas
 

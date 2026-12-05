@@ -1,6 +1,18 @@
-Gesucht ist die kleinste Anzahl Beutel, die am Ende des sechsten Monats genug Fische übrig lässt. Der Plan: Rechne rückwärts. Bestimme zuerst, wie viele Fische nach dem Verkauf übrig sein müssen, dann wie viele am Ende des vierten Monats leben müssen, dann wie viele Setzlinge nötig sind, und **runde zum Schluss auf ganze Beutel auf**.
+# Gegeben
 
-# Der Anteil, der vom vierten bis zum sechsten Monat überlebt
+Setzlinge werden in Beuteln zu je **<InlineMath math="500" /> Fischen** verkauft, und die Überlebensraten folgen der Tabelle (<InlineMath math="76\%" /> am Ende von Monat vier, <InlineMath math="70\%" /> am Ende von Monat sechs). Am Ende des vierten Monats verkauft der Züchter zufällig **<InlineMath math="1{.}520" /> Fische**, ohne die Überlebenschance der übrigen zu verändern, und will am Ende des sechsten Monats mindestens **<InlineMath math="2{.}800" /> Fische** behalten.
+
+# Gesucht
+
+Die kleinste Anzahl ganzer Setzlingsbeutel, die eingesetzt werden muss.
+
+# Lösung
+
+> Rechne vom Ziel am Ende des sechsten Monats rückwärts mit der bedingten Überlebensrate zwischen dem vierten und sechsten Monat, nicht mit siebzig Prozent der Restfische.
+
+Bestimme zuerst den nötigen Restbestand nach dem Verkauf, addiere die verkauften Fische für Monat vier, rechne auf die Startmenge um und **runde auf ganze Beutel auf**.
+
+## Überlebensanteil vom vierten bis zum sechsten Monat
 
 Die Prozentsätze der Tabelle beziehen sich auf die Setzlinge. Vom Ende des vierten bis zum Ende des sechsten Monats sinken die lebenden Fische von <InlineMath math="76\%" /> auf <InlineMath math="70\%" /> der Setzlinge. Von je <InlineMath math="76" /> Fischen, die am Ende des vierten Monats leben, sind am Ende des sechsten Monats also noch <InlineMath math="70" /> am Leben:
 
@@ -8,7 +20,7 @@ Die Prozentsätze der Tabelle beziehen sich auf die Setzlinge. Vom Ende des vier
 
 Der Verkauf ändert die Überlebenschancen der anderen Fische nicht, also **gilt dieser Anteil für die übrigen Fische** nach dem Verkauf. Es sind nicht <InlineMath math="70\%" /> der übrigen Fische, denn die <InlineMath math="70\%" /> beziehen sich auf die ursprünglichen Setzlinge.
 
-# Benötigte Fische am Ende des vierten Monats
+## Benötigte Fische am Ende des vierten Monats
 
 Sei <InlineMath math="S" /> die Anzahl der Fische nach dem Verkauf. Sie muss für <InlineMath math="2{.}800" /> Fische reichen:
 
@@ -19,7 +31,7 @@ S &\ge 2{.}800\times\frac{38}{35}=3{.}040
 
 Vor dem Verkauf **musst du die verkauften Fische wieder dazuzählen**, also müssen mindestens <InlineMath math="3{.}040+1{.}520=4{.}560" /> Fische leben.
 
-# Setzlinge und Beutel
+## Setzlinge und Beutel
 
 Die lebenden Fische am Ende des vierten Monats sind <InlineMath math="76\%" /> der <InlineMath math="N" /> Setzlinge:
 
@@ -30,7 +42,7 @@ N &\ge 6{.}000
 
 Ein Beutel enthält <InlineMath math="500" /> Setzlinge, also brauchst du mindestens <InlineMath math="6{.}000\div500=12" /> Beutel. Die Division geht hier zufällig auf, aber **es gibt nur ganze Beutel**, also würde ein Bruch trotzdem aufgerundet.
 
-# Die zwei nächsten Möglichkeiten prüfen
+## Die zwei nächsten Möglichkeiten prüfen
 
 Prüfe <InlineMath math="12" /> Beutel und <InlineMath math="11" /> Beutel:
 
@@ -55,6 +67,10 @@ Das Diagramm verfolgt die Anzahl der Fische für beide Möglichkeiten. **Die Lin
   valueLabel="Fische"
 />
 
+Die Kurven bestätigen die genaue Grenze: Die Linie für <InlineMath math="12" /> Beutel trifft die Ziellinie von <InlineMath math="2{.}800" /> Fischen exakt in Monat sechs, während die Linie für <InlineMath math="11" /> Beutel schon direkt nach dem Verkauf darunter fällt.
+
 Typische Fehler: Wer <InlineMath math="70\%" /> der übrigen Fische nimmt, erhält <InlineMath math="15" /> Beutel, wer die toten Fische als feste <InlineMath math="6\%" /> der Setzlinge zählt, erhält <InlineMath math="13" /> Beutel, und wer den Verkauf vergisst, erhält <InlineMath math="8" /> Beutel.
 
-In den Teich müssen also mindestens <InlineMath math="12" /> Beutel Setzlinge.
+# Antwort
+
+Der Züchter muss mindestens **<InlineMath math="12" /> Beutel Setzlinge** in den Teich einsetzen.

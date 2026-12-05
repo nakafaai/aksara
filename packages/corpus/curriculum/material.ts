@@ -90,6 +90,7 @@ const duplicatesMaterialDisplay = Effect.fn(
     }
     const materialCopy = sourceLocaleValue(translations, appLocale);
     return (
+      overrideCopy.description === undefined &&
       overrideCopy.routeSlug === materialCopy?.routeSlug &&
       overrideCopy.title === materialCopy?.title
     );

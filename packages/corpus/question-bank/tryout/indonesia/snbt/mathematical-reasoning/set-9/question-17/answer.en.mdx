@@ -1,10 +1,22 @@
-You're looking for the good parts made on Tuesday only. The tricky part: **machine P's operating hours carry over from Monday**, so its Tuesday maintenance times aren't the same as Monday's. The plan: trace each machine's schedule, find its operating hours on Tuesday, then multiply by the good parts per hour.
+# Given
 
-# Good parts per hour
+The factory runs machine P (<InlineMath math="120" /> parts per hour, <InlineMath math="5\%" /> faulty, <InlineMath math="1" /> hour of maintenance every <InlineMath math="5" /> running hours) and machine Q (<InlineMath math="90" /> parts per hour, <InlineMath math="10\%" /> faulty, <InlineMath math="1" /> hour of maintenance every <InlineMath math="7" /> running hours) across **two daily shifts** from 07:00 to 23:00 (<InlineMath math="16" /> hours).
+
+Both machines finish maintenance at 07:00 on Monday, **operating hours carry over across days**, and only good parts count.
+
+# Asked
+
+How many good parts do machines P and Q produce together on Tuesday?
+
+# Solution
+
+> Find each machine's rate of good parts per hour, trace the operating hours carried from Monday into Tuesday to determine Tuesday's running hours, then multiply by each machine's good-parts rate.
+
+## Good parts per hour
 
 Faulty parts are thrown out, so **only good parts count**. Machine P makes <InlineMath math="120" /> parts an hour and <InlineMath math="5\%" /> are faulty, so <InlineMath math="95\%\times120=114" /> good parts an hour. Machine Q makes <InlineMath math="90" /> parts an hour and <InlineMath math="10\%" /> are faulty, so <InlineMath math="90\%\times90=81" /> good parts an hour.
 
-# Machine P's schedule from Monday
+## Schedule of machine P from Monday
 
 Machine P runs <InlineMath math="5" /> hours and then gets <InlineMath math="1" /> hour of maintenance. On Monday it runs from 07:00 to 12:00, gets maintenance, runs 13:00 to 18:00, gets maintenance, then runs 19:00 to 23:00. That's <InlineMath math="14" /> operating hours, and **at 23:00 it has already logged <InlineMath math="4" /> hours toward the next maintenance**.
 
@@ -31,13 +43,17 @@ The chart below splits Tuesday's <InlineMath math="16" /> shift hours for both m
   valueLabel="Hours"
 />
 
-# Good parts on Tuesday
+The chart highlights the <InlineMath math="1" />-hour shift from running to maintenance on machine P, leaving Tuesday with <InlineMath math="13" /> running hours for P and <InlineMath math="14" /> for Q.
+
+## Good parts on Tuesday
+
+Multiply each machine's Tuesday running hours by its hourly rate of good parts and add them together:
 
 <BlockMath math="13\times114+14\times81=1{,}482+1{,}134=2{,}616" />
 
 Check the hours, because **each machine has to fill exactly <InlineMath math="16" /> shift hours**. On Tuesday machine P uses <InlineMath math="13" /> running hours and <InlineMath math="3" /> maintenance hours, <InlineMath math="16" /> shift hours in total. Machine Q uses <InlineMath math="14+2=16" /> hours. Both fit.
 
-# The wrong options
+## The wrong options
 
 Each other option **skips one of the factory's rules**.
 
@@ -46,4 +62,6 @@ Each other option **skips one of the factory's rules**.
 - <InlineMath math="2{,}820" /> forgets to throw out the faulty parts, <InlineMath math="13\times120+14\times90" />.
 - <InlineMath math="3{,}120" /> forgets the maintenance time, <InlineMath math="16\times(114+81)" />.
 
-So on Tuesday the two machines make <InlineMath math="2{,}616" /> good parts.
+# Answer
+
+**Together on Tuesday, the two machines produce <InlineMath math="2{,}616" /> good parts**.

@@ -1,8 +1,20 @@
-Kamu mencari tenor terpendek yang cicilannya tidak lebih dari <InlineMath math="400{.}000" />. Bunga per bulan berubah setelah tenor <InlineMath math="12" /> bulan, jadi rencananya begini: **periksa kedua kelompok tenor secara terpisah**, susun pertidaksamaan untuk cicilannya, lalu cek tenor di sekitar batasnya.
+# Diketahui
 
-# Cicilan sebagai rumus tenor
+Sari hanya sanggup membayar **cicilan paling banyak <InlineMath math="\text{Rp}400{.}000{,}00" /> per bulan** untuk kredit toko dengan pokok <InlineMath math="\text{Rp}4{.}800{.}000{,}00" />.
 
-Pokok kreditnya <InlineMath math="6{.}000{.}000-1{.}200{.}000=4{.}800{.}000" />. Total bunga dibagi tenor memberi **bunga per bulan yang tetap**, yaitu <InlineMath math="4{.}800{.}000\cdot r" />.
+Bunga per bulan adalah <InlineMath math="1{,}5\%" /> untuk tenor <InlineMath math="3" /> sampai <InlineMath math="12" /> bulan dan <InlineMath math="2{,}5\%" /> untuk tenor <InlineMath math="13" /> sampai <InlineMath math="24" /> bulan, sedangkan cicilan dibulatkan ke atas ke kelipatan <InlineMath math="\text{Rp}1{.}000{,}00" />.
+
+# Ditanyakan
+
+Berapa bulan tenor terpendek yang dapat dipilih Sari agar cicilannya tidak melebihi <InlineMath math="\text{Rp}400{.}000{,}00" /> per bulan?
+
+# Penyelesaian
+
+> Periksa kedua kelompok suku bunga secara terpisah dengan pertidaksamaan cicilan, lalu uji langsung dua tenor bulat yang mengapit batas anggaran Sari.
+
+## Cicilan sebagai rumus tenor
+
+Setelah uang muka <InlineMath math="1{.}200{.}000" /> dipotong dari harga <InlineMath math="6{.}000{.}000" />, pokok kreditnya <InlineMath math="4{.}800{.}000" />. Total bunga dibagi tenor memberi **bunga per bulan yang tetap**, yaitu <InlineMath math="4{.}800{.}000\cdot r" />.
 
 <BlockMath math="\begin{aligned}
 \text{cicilan sebelum dibulatkan} &= \frac{4{.}800{.}000}{n}+4{.}800{.}000\cdot r
@@ -10,7 +22,7 @@ Pokok kreditnya <InlineMath math="6{.}000{.}000-1{.}200{.}000=4{.}800{.}000" />.
 
 Batas <InlineMath math="400{.}000" /> sudah kelipatan <InlineMath math="1{.}000" />. Jadi cicilan yang dibulatkan ke atas tidak lebih dari <InlineMath math="400{.}000" /> **tepat ketika nilai sebelum dibulatkan juga tidak lebih dari** <InlineMath math="400{.}000" />.
 
-# Tenor sampai dua belas bulan
+## Tenor sampai dua belas bulan
 
 Di kelompok ini <InlineMath math="r=1{,}5\%" />, jadi bunga per bulannya <InlineMath math="72{.}000" />. Cicilan terkecil di kelompok ini ada pada tenor terpanjang, yaitu <InlineMath math="12" /> bulan.
 
@@ -20,7 +32,7 @@ Di kelompok ini <InlineMath math="r=1{,}5\%" />, jadi bunga per bulannya <Inline
 
 Bahkan cicilan terkecilnya sudah melebihi batas, jadi **tidak ada tenor sampai dua belas bulan yang memenuhi**.
 
-# Tenor tiga belas sampai dua puluh empat bulan
+## Tenor tiga belas sampai dua puluh empat bulan
 
 Di kelompok ini <InlineMath math="r=2{,}5\%" />, jadi bunga per bulannya <InlineMath math="120{.}000" />. Bunga yang lebih besar membuat **bagian pokok harus lebih kecil**.
 
@@ -30,9 +42,7 @@ Di kelompok ini <InlineMath math="r=2{,}5\%" />, jadi bunga per bulannya <Inline
 n &\ge \frac{4{.}800{.}000}{280{.}000}=17\tfrac{1}{7}
 \end{aligned}" />
 
-Tenor harus bilangan bulat, jadi tenor terkecil yang mungkin adalah <InlineMath math="18" /> bulan.
-
-Grafik berikut menghitung cicilan untuk tenor <InlineMath math="12" /> sampai <InlineMath math="20" /> bulan. **Batang tenor <InlineMath math="17" /> masih sedikit di atas garis batas**, dan batang pertama yang turun di bawahnya adalah tenor <InlineMath math="18" />.
+Tenor harus bilangan bulat, jadi tenor terkecil yang mungkin adalah <InlineMath math="18" /> bulan. Grafik berikut menampilkan cicilan untuk tenor <InlineMath math="12" /> sampai <InlineMath math="20" /> bulan bersama garis batas anggaran Sari.
 
 <Chart
   title={<>Cicilan per bulan untuk tenor <InlineMath math="12" /> sampai <InlineMath math="20" /> bulan</>}
@@ -47,7 +57,9 @@ Grafik berikut menghitung cicilan untuk tenor <InlineMath math="12" /> sampai <I
   valueLabel="Cicilan (rupiah)"
 />
 
-# Pemeriksaan di sekitar batas
+Dari grafik terlihat bahwa **batang tenor <InlineMath math="17" /> masih tipis di atas garis <InlineMath math="\text{Rp}400{.}000" />**, sedangkan tenor <InlineMath math="18" /> adalah batang pertama yang turun ke bawah batas.
+
+## Pemeriksaan di sekitar batas
 
 Cek tenor <InlineMath math="17" /> dan <InlineMath math="18" /> bulan secara langsung.
 
@@ -58,12 +70,14 @@ Cek tenor <InlineMath math="17" /> dan <InlineMath math="18" /> bulan secara lan
 
 **Tenor delapan belas bulan memenuhi**, sedangkan tenor tujuh belas bulan belum.
 
-# Jawaban yang sering muncul
+## Jawaban yang sering muncul
 
 Jawaban-jawaban ini **melewatkan bunga, lompatan bunga, atau arah pembulatan**.
 
 - Jawaban <InlineMath math="15" /> memakai bunga <InlineMath math="1{,}5\%" /> untuk semua tenor, sehingga <InlineMath math="320{.}000+72{.}000=392{.}000" /> tampak memenuhi.
-- Jawaban <InlineMath math="12" /> melupakan bunga dan hanya membagi pokok, <InlineMath math="\tfrac{4{.}800{.}000}{12}=400{.}000" />.
+- Jawaban <InlineMath math="12" /> melupakan bunga dan hanya membagi pokok <InlineMath math="4{.}800{.}000" /> dengan <InlineMath math="12" /> sehingga memperoleh <InlineMath math="400{.}000" />.
 - Jawaban <InlineMath math="17" /> membulatkan <InlineMath math="17\tfrac{1}{7}" /> ke bawah, padahal tenor <InlineMath math="17" /> bulan memberi cicilan <InlineMath math="403{.}000" />.
 
-Jadi, tenor terpendek yang dapat dipilih Sari adalah <InlineMath math="18" /> bulan.
+# Jawaban
+
+**Tenor terpendek yang dapat dipilih Sari adalah <InlineMath math="18" /> bulan**.

@@ -6,7 +6,7 @@ import {
   Option,
   Path,
 } from "effect";
-import { correctsFiguresOnly } from "#nakafa-content/mdx/figure";
+import { isNonRevisionEdit } from "#nakafa-content/mdx/figure";
 import { parseLessonMdx } from "#nakafa-content/mdx/parse";
 import { readBase } from "#nakafa-content/points/base";
 import type { DocumentParts } from "#nakafa-content/points/document";
@@ -32,7 +32,7 @@ const readCorrection = Effect.fn("PointsFigure.readCorrection")(function* (
   const baseTree = parseLessonMdx(baseSource, `${file} at base`);
   return {
     base: inspectDocument(baseTree),
-    same: correctsFiguresOnly(
+    same: isNonRevisionEdit(
       { source: baseSource, tree: baseTree },
       { source, tree }
     ),

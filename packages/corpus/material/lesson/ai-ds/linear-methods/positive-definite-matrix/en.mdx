@@ -31,7 +31,11 @@ For the four definite or semidefinite classes, the inequality must hold for **ev
 
 This identity shows that the quadratic form depends only on the symmetric part of <InlineMath math="A" />.
 
-The quadratic form <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> belongs to <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" />, with eigenvalues <InlineMath math="1\pm b" />. It is positive definite exactly when <InlineMath math="|b|<1" />, and then its level set <InlineMath math="q=1" /> is an ellipse. At <InlineMath math="|b|=1" /> it degenerates into two lines, and beyond that it opens into a hyperbola.
+Consider the two-variable family controlled by the off-diagonal parameter <InlineMath math="b" />:
+
+<BlockMath math="A = \begin{pmatrix} 1 & b \\ b & 1 \end{pmatrix}, \qquad q(x) = x_1^2 + 2bx_1x_2 + x_2^2" />
+
+Its eigenvalues are <InlineMath math="1\pm b" />, so it is positive definite exactly when <InlineMath math="|b|<1" /> and its level set <InlineMath math="q=1" /> forms an ellipse. At <InlineMath math="|b|=1" /> it degenerates into two lines, and beyond that it opens into a hyperbola.
 
 <MathVisual
   title={<>The level set <InlineMath math="q(x)=1" /> for <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" /></>}
@@ -56,13 +60,15 @@ The quadratic form <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> belongs to <I
   }}
 />
 
+Drag <InlineMath math="b" /> past <InlineMath math="1" /> or <InlineMath math="-1" /> and watch the determinant readout cross zero at the exact instant the closed violet ellipse splits open into a hyperbola. That shape change marks the loss of positive definiteness.
+
 ## Spectral Criterion
 
 The spectral theorem writes a real symmetric matrix as
 
 <BlockMath math="A=Q\Lambda Q^T" />
 
-In this decomposition, <InlineMath math="Q" /> is orthogonal and <InlineMath math="\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)" /> is real and diagonal. Substituting <InlineMath math="y=Q^Tx" /> gives
+In this decomposition, <InlineMath math="Q" /> is orthogonal and <InlineMath math="\Lambda" /> holds the real eigenvalues <InlineMath math="\lambda_1,\ldots,\lambda_n" /> along its diagonal. Substituting <InlineMath math="y=Q^Tx" /> gives
 
 <BlockMath math="x^TAx=\sum_{i=1}^n\lambda_i y_i^2" />
 
@@ -78,7 +84,9 @@ Every diagonal entry of a positive definite matrix is positive because
 
 A matrix can have positive diagonal entries and still fail to be positive definite because the **cross terms** also affect <InlineMath math="x^TAx" />.
 
-## Ellipsoid Geometry
+> Positive diagonal entries alone never guarantee positive definiteness. Large off-diagonal cross terms can still push <InlineMath math="x^TAx" /> below zero, so always check every eigenvalue, every leading minor, or Cholesky completion.
+
+### Ellipsoid Geometry
 
 If <InlineMath math="A" /> is positive definite, then
 
@@ -91,9 +99,12 @@ The set <InlineMath math="E" /> is an ellipsoid centered at the origin. In eigen
 This equation shows that the **principal axes** of the ellipsoid follow the eigenvectors of <InlineMath math="A" />. The <InlineMath math="i" />th semiaxis has length <InlineMath math="1/\sqrt{\lambda_i}" />. Small eigenvalues produce longer semiaxes, while large eigenvalues produce shorter semiaxes.
 
 
-For <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" />, the three eigenvalues give semiaxis lengths <InlineMath math="1,2,3" />. Rotate the model to compare the three directions. The curves are cross-sections of the same ellipsoid, not different surfaces.
+Take the diagonal matrix below, whose eigenvalues produce semiaxis lengths <InlineMath math="1,2,3" />. Rotate the model to compare all three directions on the same ellipsoid:
 
+<MathContainer>
+<BlockMath math="A = \operatorname{diag}\!\left(1, \frac{1}{4}, \frac{1}{9}\right)" />
 <BlockMath math="x^2+\frac{y^2}{4}+\frac{z^2}{9}=1" />
+</MathContainer>
 
 <MathVisual
   title={<>The ellipsoid <InlineMath math="x^2+\tfrac{y^2}4+\tfrac{z^2}9=1" /></>}
@@ -111,7 +122,9 @@ For <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" />, the three eigenvalue
   }}
 />
 
-## Principal Minor Tests
+Spin the 3D surface to compare the violet, orange, and magenta semiaxes of lengths <InlineMath math="1" />, <InlineMath math="2" />, and <InlineMath math="3" />. Because each length equals <InlineMath math="1/\sqrt{\lambda_i}" />, the smallest eigenvalue <InlineMath math="\tfrac19" /> creates the longest axis.
+
+### Principal Minor Tests
 
 Let <InlineMath math="A_k" /> denote the upper-left <InlineMath math="k\times k" /> block of a real symmetric or complex Hermitian matrix. Sylvester's criterion states
 
@@ -121,7 +134,7 @@ Let <InlineMath math="A_k" /> denote the upper-left <InlineMath math="k\times k"
 
 This leading-principal-minor test does not extend by replacing <InlineMath math=">" /> with <InlineMath math="\ge" />. Positive semidefiniteness requires **every principal minor** to be nonnegative. Checking the leading ones alone is insufficient.
 
-## Worked Two by Two Checks
+### Worked Two by Two Checks
 
 Consider
 
@@ -160,7 +173,7 @@ In this factorization, <InlineMath math="L" /> is lower triangular and has stric
 
 Conversely, the Cholesky algorithm completes without a nonpositive pivot for every positive definite matrix. For a symmetric input in exact arithmetic, this completion tests positive definiteness. Once <InlineMath math="A=LL^T" /> is available, solve <InlineMath math="Ly=b" /> and then <InlineMath math="L^Tx=y" />.
 
-## Products with Swapped Rows and Columns
+### Products with Swapped Rows and Columns
 
 For every real matrix <InlineMath math="M\in\mathbb{R}^{m\times n}" />,
 
@@ -172,9 +185,9 @@ This equation shows that <InlineMath math="M^TM" /> is always positive semidefin
 
 Full column rank automatically implies <InlineMath math="m\ge n" />. It does not need to be assumed before the semidefinite statement.
 
-More generally, a Gram matrix <InlineMath math="G_{ij}=\langle v_i,v_j\rangle" /> is positive semidefinite and becomes positive definite exactly when the vectors <InlineMath math="v_i" /> are **linearly independent**.
+More generally, a Gram matrix <InlineMath math="G" /> with entries <InlineMath math="\langle v_i,v_j\rangle" /> is positive semidefinite and becomes positive definite exactly when the vectors <InlineMath math="v_i" /> are **linearly independent**.
 
-## Unique Minimizer of a Quadratic Objective
+### Unique Minimizer of a Quadratic Objective
 
 Consider the quadratic objective
 
@@ -197,7 +210,14 @@ The numerical difficulty also depends on the condition number, defined as the ra
 
 A large condition number gives elongated contours. Numerical algorithms may then run slowly or become sensitive to rounding error.
 
-For <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> and <InlineMath math="b=(1,1)" />, the objective <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx=x_1^2+x_1x_2+x_2^2-x_1-x_2" /> has the unique minimizer <InlineMath math="x^*=A^{-1}b=(\tfrac13,\tfrac13)" />, with <InlineMath math="f(x^*)=-\tfrac13" />. Every level set around it is a closed ellipse, because <InlineMath math="A" /> is positive definite.
+Take <InlineMath math="b=(1,1)" /> and the positive definite matrix <InlineMath math="A" /> below to examine its quadratic objective and unique minimizer:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad f(x) = x_1^2 + x_1x_2 + x_2^2 - x_1 - x_2" />
+<BlockMath math="x^* = A^{-1}b = \left(\frac{1}{3}, \frac{1}{3}\right), \qquad f(x^*) = -\frac{1}{3}" />
+</MathContainer>
+
+Every level set around <InlineMath math="x^*" /> is a closed ellipse because <InlineMath math="A" /> is positive definite.
 
 <MathVisual
   title={<>Level sets of <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx" /></>}
@@ -220,6 +240,8 @@ For <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> and <InlineMath
     "minimum": <InlineMath math="x^*" />,
   }}
 />
+
+Look at how the teal, violet, and orange ellipses nest tightly around the magenta dot <InlineMath math="x^*" /> without opening out to infinity. Those closed bowls illustrate why a positive definite Hessian guarantees one unique global minimum.
 
 ## Spectral Shifts and Inverses
 

@@ -160,9 +160,66 @@ const introductoryPhasePhysicsUnit3 = unitNode({
   },
 });
 
+/** Einführungsphase Physik: Grundlagen der Thermodynamik. */
+const introductoryPhasePhysicsUnit4 = unitNode({
+  children: [
+    materialNode({
+      key: "introductory-phase-physics-thermodynamics-laws",
+      level: "lesson",
+      materialKeys: ["lesson.physics.thermodynamics"],
+      order: 10,
+      outcomes: [
+        {
+          code: "Physik E.6 Grundlagen der Thermodynamik",
+          ...physicsCoreCurriculum,
+        },
+      ],
+    }),
+  ],
+  key: "introductory-phase-physics-thermodynamics",
+  materialCard: {
+    de: {
+      description: "Verbinde Energie, Arbeit, Entropie und Wirkungsgrad.",
+      title: "Grundlagen der Thermodynamik",
+    },
+    en: {
+      description: "Connect internal energy, work, entropy, and efficiency.",
+      title: "Fundamentals of thermodynamics",
+    },
+    id: {
+      description: "Hubungkan energi dalam, usaha, entropi, dan efisiensi.",
+      title: "Dasar-dasar termodinamika",
+    },
+    ms: {
+      description: "Kaitkan tenaga dalaman, kerja, entropi dan kecekapan.",
+      title: "Asas termodinamik",
+    },
+  },
+  order: 40,
+  translations: {
+    de: {
+      routeSlug: "grundlagen-der-thermodynamik",
+      title: "Grundlagen der Thermodynamik",
+    },
+    en: {
+      routeSlug: "fundamentals-of-thermodynamics",
+      title: "Fundamentals of thermodynamics",
+    },
+    id: {
+      routeSlug: "dasar-dasar-termodinamika",
+      title: "Dasar-dasar termodinamika",
+    },
+    ms: {
+      routeSlug: "asas-termodinamik",
+      title: "Asas termodinamik",
+    },
+  },
+});
+
 /** Einführungsphase Physik: the Themenfelder of the Hessen Kerncurriculum Physik that a lesson teaches, in its order */
 export const introductoryPhasePhysicsUnitNodes = [
   introductoryPhasePhysicsUnit1,
   introductoryPhasePhysicsUnit2,
   introductoryPhasePhysicsUnit3,
+  introductoryPhasePhysicsUnit4,
 ];

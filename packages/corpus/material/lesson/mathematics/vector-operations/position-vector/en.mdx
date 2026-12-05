@@ -1,17 +1,16 @@
-
-
 export const metadata = {
   title: "Position Vector",
-  description: "Describe how position vectors locate points from the origin, relate to displacement, and are represented in coordinate systems.",
+  description:
+    "Describe how position vectors locate points from the origin, relate to displacement, and are represented in coordinate systems.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
-  dateModified: "2026-09-07",
+  dateModified: "2026-12-03",
   subject: "Vector and Operations",
 };
 
-## Locating a Point from the Origin
+## Anchoring Points at Origin
 
-A position vector <Highlight>starts at the origin</Highlight> <InlineMath math="O" /> and ends at a point in the coordinate system. Its components are the coordinates of that endpoint, so it records the point's location relative to the origin.
+A position vector always <Highlight>starts at the origin</Highlight> <InlineMath math="O" /> and ends right at the point you want to locate. Because its tail is pinned to <InlineMath math="(0, 0)" />, its components match the coordinates of that endpoint identically.
 
 <MathVisual
   title={<>Position Vector Visualization</>}
@@ -40,19 +39,40 @@ A position vector <Highlight>starts at the origin</Highlight> <InlineMath math="
   }}
 />
 
-All three properties come from the same fact: the tail is fixed at the origin <InlineMath math="O" />, so **the endpoint alone** determines the vector.
+Both arrows on the plane launch from <InlineMath math="(0, 0)" />, so **the endpoint alone** tells them apart. That fixed anchor produces three defining traits:
 
-- Always starts from the origin <InlineMath math="O" /> (center of coordinates)
-- Ends at a specific point in the coordinate system
-- The coordinates of the position vector are the same as the coordinates of its endpoint
+- The tail always stays fixed at the coordinate origin <InlineMath math="O" />.
+- The tip lands directly on the point whose location is being recorded.
+- Its component entries match the coordinates of that tip in exact order.
 
-## Representation of Position Vectors
+> Pinning every tail at the origin gives each point in the plane or space one unique position vector that can never be confused with another point.
 
-In general, if we have a point <InlineMath math="P" /> with coordinates <InlineMath math="(x, y)" /> in a plane, then the **position vector** from point <InlineMath math="O" /> to point <InlineMath math="P" /> can be written as <InlineMath math="\overrightarrow{OP} = (x, y)" />.
+## Plane and Space Coordinates
 
-In three-dimensional space, if point <InlineMath math="P" /> has coordinates <InlineMath math="(x, y, z)" />, then its position vector is <InlineMath math="\overrightarrow{OP} = (x, y, z)" />.
+The same rule works across two and three dimensions because you simply copy the **endpoint coordinates** into component form. First read how a pair of numbers specifies a plane point, then extend the idea to three spatial axes.
 
-In the visualization below, we use the notation <InlineMath math="OA" />, <InlineMath math="OB" />, <InlineMath math="OC" />, and <InlineMath math="OD" /> to indicate position vectors from point <InlineMath math="O" /> to specific points (<InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" />, or <InlineMath math="D" />).
+### Plane Coordinate Pairs
+
+For a plane point <InlineMath math="P(x, y)" />, the **position vector** from the origin <InlineMath math="O" /> to <InlineMath math="P" /> reads its horizontal and vertical coordinates directly:
+
+<BlockMath math="\overrightarrow{OP} = (x, y)" />
+
+Take two points on the Cartesian plane, <InlineMath math="A(-3, 2)" /> and <InlineMath math="B(7, 5)" />. Because both start from <InlineMath math="(0, 0)" />, their position vectors carry those exact coordinate pairs:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{OA} = (-3, 2)" />
+  <BlockMath math="\overrightarrow{OB} = (7, 5)" />
+</MathContainer>
+
+The minus sign in the first component of <InlineMath math="\overrightarrow{OA}" /> immediately tells you that point <InlineMath math="A" /> sits three units to the left of the origin.
+
+### Three Axes in Space
+
+Moving into three-dimensional space adds a **third height coordinate** for any point <InlineMath math="P(x, y, z)" />, giving a three-component position vector:
+
+<BlockMath math="\overrightarrow{OP} = (x, y, z)" />
+
+In the spatial view below, the arrows <InlineMath math="OA" />, <InlineMath math="OB" />, <InlineMath math="OC" />, and <InlineMath math="OD" /> all start at <InlineMath math="O(0, 0, 0)" /> and point toward four distinct locations.
 
 <MathVisual
   title={<>Position Vectors in Three-Dimensional Space</>}
@@ -82,30 +102,20 @@ In the visualization below, we use the notation <InlineMath math="OA" />, <Inlin
   }}
 />
 
-## Examples of Position Vectors
+Notice that <InlineMath math="OA" />, <InlineMath math="OB" />, and <InlineMath math="OC" /> run straight along the three coordinate axes out to <InlineMath math="4" />, while <InlineMath math="OD" /> cuts diagonally across space to <InlineMath math="(3, 3, 3)" />.
 
-The point coordinates become the **position-vector components** because the initial point is the origin. Read the horizontal and vertical components directly from the two coordinates.
+## Uses in Tracking and Motion
 
-- Point <InlineMath math="A" /> with coordinates <InlineMath math="(-3, 2)" />
-- Point <InlineMath math="B" /> with coordinates <InlineMath math="(7, 5)" />
+In physics and everyday mapping, position vectors fall into two practical roles: reading a single location and **comparing changes between two locations**.
 
-Then the position vectors of these two points are:
+1. Pinpointing the exact position of an object relative to a shared reference origin.
+2. Computing net displacement by subtracting an initial position from a final position.
+3. Tracking step-by-step motion cleanly through vector addition and subtraction.
+4. Representing coordinates relative to a chosen base station, including locations reported by navigation systems such as GPS or radar.
 
-- <InlineMath math="\overrightarrow{OA} = (-3, 2)" />
-- <InlineMath math="\overrightarrow{OB} = (7, 5)" />
+## Finding Displacement Vectors
 
-## Uses of Position Vectors
-
-The uses fall into two groups: reading a single location, and **comparing two locations**.
-
-1. Determine the location of a point in a coordinate system
-2. Calculate displacement from the difference between two positions
-3. Express changes of position with vector operations
-4. Represent a location relative to a chosen coordinate origin, including coordinates derived from navigation systems such as GPS
-
-## Relationship with Displacement Vectors
-
-Displacement vectors can be obtained from the **difference between two position vectors**. If we have position vectors <InlineMath math="\overrightarrow{OA}" /> and <InlineMath math="\overrightarrow{OB}" />, then the displacement vector from <InlineMath math="A" /> to <InlineMath math="B" /> is:
+When an object moves from point <InlineMath math="A" /> to point <InlineMath math="B" />, you find its displacement vector from the **final position vector minus the initial position vector**:
 
 <BlockMath math="\overrightarrow{AB} = \overrightarrow{OB} - \overrightarrow{OA}" />
 
@@ -143,7 +153,7 @@ Displacement vectors can be obtained from the **difference between two position 
   />
 </ContentBlock>
 
-From the previous example, the displacement vector from <InlineMath math="A" /> to <InlineMath math="B" /> is:
+The green arrow <InlineMath math="AB" /> bridges straight from the tip of <InlineMath math="OA" /> to the tip of <InlineMath math="OB" />, closing the triangle formed by all three arrows. Using <InlineMath math="A(-3, 2)" /> and <InlineMath math="B(7, 5)" />, subtract component by component:
 
 <BlockMath
   math="\begin{align}
@@ -154,4 +164,4 @@ From the previous example, the displacement vector from <InlineMath math="A" /> 
 \end{align}"
 />
 
-To move from point <InlineMath math="A" /> to point <InlineMath math="B" />, we need to move <InlineMath math="10 \text{ units}" /> to the right and <InlineMath math="3 \text{ units}" /> upward.
+The result <InlineMath math="(10, 3)" /> means that traveling from <InlineMath math="A" /> to <InlineMath math="B" /> takes <InlineMath math="10 \text{ units}" /> to the right and <InlineMath math="3 \text{ units}" /> upward.

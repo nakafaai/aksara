@@ -1,6 +1,20 @@
-Each statement is tested against the plan's own rules. Use the same time per GB for all of them: <InlineMath math="1\text{ GB}=8{,}000" /> megabits, so **<InlineMath math="1\text{ GB}" /> takes <InlineMath math="200" /> seconds at <InlineMath math="40\text{ Mbps}" /> and <InlineMath math="1{,}000" /> seconds at <InlineMath math="8\text{ Mbps}" />**.
+# Given
 
-# Starting at midnight or in the afternoon
+- The Kilat plan gives <InlineMath math="100\text{ GB}" /> of main quota at <InlineMath math="40\text{ Mbps}" />, then slows to <InlineMath math="8\text{ Mbps}" /> once empty.
+- Night hours from 00.00 to 06.00 always run at <InlineMath math="40\text{ Mbps}" /> without using main quota.
+- One Booster adds **<InlineMath math="20\text{ GB}" /> at <InlineMath math="40\text{ Mbps}" /> and is always spent first**, with <InlineMath math="1\text{ GB} = 8{,}000" /> megabits.
+
+# Asked
+
+Whether each of the four statements about download time, night hours, Boosters, and average speed is true or false.
+
+# Solution
+
+> Apply one shared seconds-per-gigabyte conversion to test each claim directly against the Kilat plan rules.
+
+We check all four claims with the same unit rate from <InlineMath math="1\text{ GB} = 8{,}000" /> megabits, so **<InlineMath math="1\text{ GB}" /> takes <InlineMath math="200" /> seconds at <InlineMath math="40\text{ Mbps}" /> and <InlineMath math="1{,}000" /> seconds at <InlineMath math="8\text{ Mbps}" />**.
+
+## Starting at midnight or in the afternoon
 
 Starting at 13.00, only <InlineMath math="5\text{ GB}" /> go fast, and **the rest slows down** because the main quota runs out. Starting at 00.00, the whole file goes fast and uses no quota.
 
@@ -23,15 +37,17 @@ The chart below compares how long the <InlineMath math="15\text{ GB}" /> file ta
   valueLabel="Download time (seconds)"
 />
 
-# A big file during the night hours
+The height gap between the two bars confirms that **starting at 00.00 saves <InlineMath math="8{,}000" /> seconds**, well over <InlineMath math="2" /> full hours.
+
+## A big file during the night hours
 
 The night hours last only <InlineMath math="6" /> hours, which is <InlineMath math="21{,}600" /> seconds. In that time you can download **at most <InlineMath math="21{,}600 \div 200 = 108\text{ GB}" />**. A <InlineMath math="120\text{ GB}" /> file needs <InlineMath math="24{,}000" /> seconds, so the last <InlineMath math="12\text{ GB}" /> come after 06.00 and use main quota. This statement is false.
 
-# The Booster and the main quota
+## The Booster and the main quota
 
 By the rules, **the Booster is always used first**. The whole <InlineMath math="15\text{ GB}" /> download comes out of the <InlineMath math="20\text{ GB}" /> Booster, so the Booster has <InlineMath math="5\text{ GB}" /> left and the main quota stays at <InlineMath math="10\text{ GB}" />. The <InlineMath math="5\text{ GB}" /> comes from using the main quota first. This statement is false.
 
-# The average speed
+## The average speed
 
 Average speed is **total data divided by total time**, not the mean of the two speeds. Say the file is <InlineMath math="2\text{ GB}" />, so each half is <InlineMath math="1\text{ GB}" />:
 
@@ -42,4 +58,6 @@ Average speed is **total data divided by total time**, not the mean of the two s
 
 You get the same result for any file size, because data and time both scale together. The slow half takes far longer, so the average sits close to <InlineMath math="8\text{ Mbps}" />, not at <InlineMath math="24\text{ Mbps}" />. This statement is false.
 
-So the first statement is true, and the second, third, and fourth statements are false.
+# Answer
+
+The verdicts for the four statements in order are **True, False, False, False**.

@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Objek Boleh Lelar",
-    description: "Objek boleh lelar (iterable) dalam Python menyokong gelung, semakan keahlian, ujian nilai kebenaran dan pembongkaran mengikut kedudukan.",
+    description: "Objek boleh lelar dalam Python menyokong gelung, semakan keahlian, ujian nilai kebenaran dan pembongkaran mengikut kedudukan.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2025-09-18",
     dateModified: "2026-09-07",
@@ -96,6 +96,8 @@ Setiap pusingan `for item in [3, 8, 1, 6]` memanggil `next()` sekali dan menyera
   ]}
   chartConfig={{ value: { label: "Jumlah terkumpul", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+Gelung `for` tidak membaca seluruh jujukan sekali gus, sebaliknya menarik satu item setiap langkah melalui `next()` sehingga sumbernya habis.
 
 ## Operator Keahlian
 
@@ -275,13 +277,15 @@ Semak senarai `[3, 8, 1, 6]` dengan syarat `v > 5`. Dua titik magenta, <InlineMa
     ],
   }}
   labels={{
-    "limit": "v > 5",
+    limit: <InlineMath math="v > 5" />,
     "value-a": "3",
     "value-b": "8",
     "value-c": "1",
     "value-d": "6",
   }}
 />
+
+Sebaik sahaja `any()` menyentuh angka `8`, semakan terus berhenti dengan `True`, manakala `all()` terus berhenti dengan `False` pada nilai pertama `3`.
 
 ## Operator Pembongkaran
 
@@ -433,3 +437,7 @@ Nama yang berbintang mengambil setiap unsur yang tidak diambil oleh nama lain, d
     "tail": <code>last</code>,
   }}
 />
+
+Sasaran berbintang menjadikan pembongkaran fleksibel apabila panjang jujukan berubah, kerana nama biasa mengambil kedudukan tetap manakala sasaran berbintang menyerap semua baki.
+
+> Protokol objek boleh lelar menyatukan gelung `for`, semakan `any()` dan `all()`, serta pembongkaran berbintang. Sebaik sahaja satu objek menyokong lelaran, semua alat Python itu terus berfungsi padanya.

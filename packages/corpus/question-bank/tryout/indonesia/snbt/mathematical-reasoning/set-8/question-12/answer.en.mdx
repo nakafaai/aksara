@@ -1,17 +1,27 @@
-You're counting every number of trees whose profit reaches <InlineMath math="\text{Rp}30{,}720{,}000" />. The key is that **the profit has two formulas**: one for at most <InlineMath math="40" /> trees and one for at least <InlineMath math="40" /> trees. Here's the plan: write both formulas, solve the condition in each range, then combine.
+# Given
 
-# Two profit formulas
+Pak Darmo can plant an integer number <InlineMath math="n" /> from <InlineMath math="1" /> to <InlineMath math="70" /> trees. **Yield per tree** is <InlineMath math="120\text{ kg}" /> up to <InlineMath math="40" /> trees and drops by <InlineMath math="2\text{ kg}" /> for each tree above <InlineMath math="40" />. Selling price is <InlineMath math="\text{Rp}8{,}000" /> per kilogram, care costs <InlineMath math="\text{Rp}96{,}000" /> per tree, and the target profit is at least <InlineMath math="\text{Rp}30{,}720{,}000" />.
 
-For <InlineMath math="n" /> of at most <InlineMath math="40" />, each tree yields <InlineMath math="120\text{ kg}" />, so each tree earns <InlineMath math="120\cdot8{,}000-96{,}000=864{,}000" /> rupiah. For <InlineMath math="n" /> of at least <InlineMath math="40" />, each tree yields <InlineMath math="200-2n" /> kilograms:
+# Asked
+
+How many choices for the number of trees give a profit of at least <InlineMath math="\text{Rp}30{,}720{,}000" /> in one season?
+
+# Solution
+
+> Split the profit formula into at most forty trees and at least forty trees, solve the inequality on each piece separately, then merge both ranges without counting forty twice.
+
+## Two profit formulas
+
+For <InlineMath math="n" /> of at most <InlineMath math="40" />, each tree yields <InlineMath math="120\text{ kg}" /> and earns <InlineMath math="864{,}000" /> rupiah net. For <InlineMath math="n" /> of at least <InlineMath math="40" />, each tree yields <InlineMath math="200-2n" /> kilograms:
 
 <BlockMath math="\begin{aligned}
-n\le40: \ \text{profit}&=864{,}000n\\
+n\le40: \ \text{profit}&=(120\cdot8{,}000-96{,}000)n=864{,}000n\\
 n\ge40: \ \text{profit}&=8{,}000n(200-2n)-96{,}000n=16{,}000n(94-n)
 \end{aligned}" />
 
 Both formulas give the same value at <InlineMath math="n=40" />, namely <InlineMath math="34{,}560{,}000" />, so **they join up correctly**.
 
-# The range above forty trees
+## The range above forty trees
 
 For <InlineMath math="n" /> of at least <InlineMath math="40" />, divide both sides by <InlineMath math="16{,}000" />:
 
@@ -24,7 +34,7 @@ n^2-94n+1{,}920&\le0\\
 
 This holds for <InlineMath math="n" /> from <InlineMath math="30" /> to <InlineMath math="64" />. But **this formula is only valid for at least forty trees**, so you keep only <InlineMath math="n" /> from <InlineMath math="40" /> to <InlineMath math="64" />. The upper end, <InlineMath math="64" />, is still below the orchard's capacity of <InlineMath math="70" />.
 
-# The range up to forty trees
+## The range up to forty trees
 
 For <InlineMath math="n" /> of at most <InlineMath math="40" />, use the first formula:
 
@@ -49,12 +59,27 @@ The chart below draws the profit for every even number of trees from <InlineMath
   valueLabel="Profit (rupiah)"
 />
 
-# Combining the two ranges
+The straight climb up to <InlineMath math="40" /> trees followed by the curved drop shows visually why the valid range starts at <InlineMath math="36" /> trees rather than <InlineMath math="30" />.
 
-Together the two ranges give <InlineMath math="n" /> from <InlineMath math="36" /> to <InlineMath math="64" />, with <InlineMath math="40" /> **counted once**. That's <InlineMath math="64-36+1=29" /> choices.
+## Combining the two ranges
 
-Check all four ends. <InlineMath math="864{,}000\cdot35=30{,}240{,}000" /> falls short, while <InlineMath math="864{,}000\cdot36=31{,}104{,}000" /> is enough. <InlineMath math="16{,}000\cdot64\cdot30=30{,}720{,}000" /> exactly meets the condition, while <InlineMath math="16{,}000\cdot65\cdot29=30{,}160{,}000" /> falls short.
+Together the two ranges give <InlineMath math="n" /> from <InlineMath math="36" /> to <InlineMath math="64" />, with <InlineMath math="40" /> **counted once**:
+
+<BlockMath math="64-36+1=29" />
+
+Check all four boundary values to confirm both ends:
+
+<BlockMath math="\begin{aligned}
+n=35: \quad 864{,}000\cdot35&=30{,}240{,}000\\
+n=36: \quad 864{,}000\cdot36&=31{,}104{,}000\\
+n=64: \quad 16{,}000\cdot64\cdot30&=30{,}720{,}000\\
+n=65: \quad 16{,}000\cdot65\cdot29&=30{,}160{,}000
+\end{aligned}" />
+
+Both <InlineMath math="35" /> and <InlineMath math="65" /> trees fall short, while <InlineMath math="36" /> trees clears the target and <InlineMath math="64" /> trees hits it exactly.
 
 If you use the quadratic formula for every number of trees, you get <InlineMath math="35" /> choices, from <InlineMath math="30" /> to <InlineMath math="64" />. If you drop <InlineMath math="64" /> trees because its profit only equals the limit, you get <InlineMath math="28" />, but at least includes equality.
 
-So there are <InlineMath math="29" /> choices for the number of trees that give a profit of at least <InlineMath math="\text{Rp}30{,}720{,}000" />.
+# Answer
+
+**There are <InlineMath math="29" /> choices for the number of trees that give a profit of at least <InlineMath math="\text{Rp}30{,}720{,}000" /> in one season**.

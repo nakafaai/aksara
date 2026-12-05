@@ -9,15 +9,17 @@ export const metadata = {
   subject: "Vektor dan Operasinya",
 };
 
-## Menguraikan Vektor Sepanjang Sumbu Koordinat
+## Penguraian Koordinat
 
-Setiap vektor pada bidang koordinat <Highlight>dapat diuraikan sepanjang kedua sumbu koordinat</Highlight>. Dalam <InlineMath math="\vec{v}=a\mathbf{i}+b\mathbf{j}" />, bilangan bertanda <InlineMath math="a" /> dan <InlineMath math="b" /> adalah komponen skalar. Vektor <InlineMath math="a\mathbf{i}" /> dan <InlineMath math="b\mathbf{j}" /> adalah komponen vektor yang bersesuaian, yaitu proyeksi ortogonal pada kedua sumbu.
+Setiap vektor pada bidang atau ruang <Highlight>dapat diuraikan sepanjang sumbu koordinat yang saling tegak lurus</Highlight>. Alih-alih membaca panah miring sekaligus, kita memisahkannya menjadi langkah bertanda pada setiap sumbu. Bilangan bertanda yang mengukur panjang dan arah langkah pada tiap sumbu disebut **komponen skalar**, sedangkan anak panah sejajar sumbunya adalah **komponen vektor** atau proyeksi ortogonal.
 
-Komponen skalar menunjukkan seberapa jauh dan ke arah bertanda mana vektor membentang sepanjang sumbu <InlineMath math="x" /> dan <InlineMath math="y" />. Setiap vektor pada bidang merupakan kombinasi linear dari vektor satuan <InlineMath math="\mathbf{i}" /> dan <InlineMath math="\mathbf{j}" />.
+### Komponen Bidang
+
+Pada bidang dua dimensi, setiap vektor adalah kombinasi linear dari vektor satuan <InlineMath math="\mathbf{i}" /> sepanjang sumbu <InlineMath math="x" /> dan <InlineMath math="\mathbf{j}" /> sepanjang sumbu <InlineMath math="y" />. Diagram berikut memperlihatkan bagaimana sebuah panah miring terpecah menjadi dua proyeksi sumbu yang saling tegak lurus.
 
 <MathVisual
   title={<><InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> dan komponennya</>}
-  description={<>Vektor ke <InlineMath math="(6, 8)" /> dengan vektor komponen <InlineMath math="6\mathbf{i}" /> sepanjang sumbu x dan <InlineMath math="8\mathbf{j}" /> sepanjang sumbu y.</>}
+  description={<>Vektor ke <InlineMath math="(6, 8)" /> dengan vektor komponen <InlineMath math="6\mathbf{i}" /> sepanjang sumbu <InlineMath math="x" /> dan <InlineMath math="8\mathbf{j}" /> sepanjang sumbu <InlineMath math="y" />.</>}
   labels={{
     ab: <InlineMath math="\overrightarrow{AB}" />,
     x: <InlineMath math="6\mathbf{i}" />,
@@ -45,7 +47,7 @@ Komponen skalar menunjukkan seberapa jauh dan ke arah bertanda mana vektor membe
   }}
 />
 
-Jika kita memiliki vektor <InlineMath math="\overrightarrow{AB}" />, maka:
+Secara umum, vektor <InlineMath math="\overrightarrow{AB}" /> pada bidang ditulis sebagai:
 
 <BlockMath math="\overrightarrow{AB} = a\mathbf{i} + b\mathbf{j}" />
 
@@ -56,31 +58,15 @@ Pada bentuk ini:
 - <InlineMath math="\mathbf{i}" /> adalah vektor satuan arah sumbu <InlineMath math="x" />
 - <InlineMath math="\mathbf{j}" /> adalah vektor satuan arah sumbu <InlineMath math="y" />
 
-Perhatikan vektor <InlineMath math="\overrightarrow{AB}" /> pada diagram. Vektor ini dapat ditulis sebagai:
+Perhatikan vektor <InlineMath math="\overrightarrow{AB}" /> pada diagram di atas. Garis bantu putus-putus menghubungkan ujung panah langsung ke nilai komponennya pada kedua sumbu:
 
 <BlockMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" />
 
 Ini berarti <InlineMath math="\overrightarrow{AB}" /> memiliki komponen skalar <InlineMath math="6" /> dan <InlineMath math="8" />, dengan **proyeksi vektor** <InlineMath math="6\mathbf{i}" /> ke kanan dan <InlineMath math="8\mathbf{j}" /> ke atas.
 
-## Panjang Vektor dari Setiap Komponen
+### Komponen Ruang
 
-Ketika kita telah mengetahui komponen-komponen suatu vektor, kita dapat menghitung panjang atau besar vektor tersebut menggunakan **teorema Pythagoras**.
-
-Panjang vektor <InlineMath math="\overrightarrow{AB}" /> dilambangkan dengan <InlineMath math="|\overrightarrow{AB}|" /> dan dihitung dengan rumus:
-
-<BlockMath math="|\overrightarrow{AB}| = \sqrt{a^2 + b^2}" />
-
-Pada rumus ini, <InlineMath math="a" /> dan <InlineMath math="b" /> adalah komponen vektor <InlineMath math="\overrightarrow{AB}" />.
-
-Gunakan **jumlah kuadrat komponen**, lalu ambil akar positif untuk memperoleh panjang.
-
-Untuk vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" />, panjang vektornya adalah:
-
-<BlockMath math="\begin{aligned} |\overrightarrow{AB}| &amp;= \sqrt{6^2 + 8^2} \\ &amp;= \sqrt{36 + 64} \\ &amp;= \sqrt{100} \\ &amp;= 10 \end{aligned}" />
-
-## Vektor dalam Ruang Tiga Dimensi
-
-Vektor dapat digunakan pada bidang datar dua dimensi dan ruang tiga dimensi.
+Aturan penguraian yang sama berlaku ketika vektor berada dalam ruang tiga dimensi, cukup dengan menambahkan satu sumbu tegak lurus lagi. Amati bagaimana panah ruang terurai menjadi tiga proyeksi sumbu pada visual berikut.
 
 <MathVisual
   title={<>Vektor di ruang dan ketiga komponennya</>}
@@ -127,23 +113,41 @@ Pada bentuk ini:
 - <InlineMath math="\mathbf{i}" />, <InlineMath math="\mathbf{j}" />, dan <InlineMath math="\mathbf{k}" /> adalah
   vektor satuan arah sumbu <InlineMath math="x" />, <InlineMath math="y" />, dan <InlineMath math="z" />
 
-Panjang vektor dalam ruang tiga dimensi dihitung dengan rumus:
+Jalur patah pada gambar menunjukkan bahwa menuju titik <InlineMath math="(5, 7, 4)" /> berarti melangkah <InlineMath math="5" /> satuan di sumbu <InlineMath math="x" />, <InlineMath math="7" /> satuan di sumbu <InlineMath math="y" />, lalu naik <InlineMath math="4" /> satuan di sumbu <InlineMath math="z" />.
+
+## Panjang dari Komponen
+
+Ketika kita sudah mengetahui komponen-komponen suatu vektor, kita dapat menghitung panjang atau besarnya menggunakan **teorema Pythagoras**. Karena sumbu koordinat saling tegak lurus, kedua komponen pada bidang membentuk sisi siku-siku dengan vektor sebagai sisi miringnya.
+
+Panjang vektor <InlineMath math="\overrightarrow{AB}" /> dilambangkan dengan <InlineMath math="|\overrightarrow{AB}|" /> dan dihitung dengan rumus:
+
+<BlockMath math="|\overrightarrow{AB}| = \sqrt{a^2 + b^2}" />
+
+Pada rumus ini, <InlineMath math="a" /> dan <InlineMath math="b" /> adalah komponen skalar dari <InlineMath math="\overrightarrow{AB}" />. Ambil **jumlah kuadrat komponen**, lalu tarik akar positif untuk memperoleh panjangnya.
+
+Untuk vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" />, panjang vektornya adalah:
+
+<BlockMath math="\begin{aligned} |\overrightarrow{AB}| &amp;= \sqrt{6^2 + 8^2} \\ &amp;= \sqrt{36 + 64} \\ &amp;= \sqrt{100} \\ &amp;= 10 \end{aligned}" />
+
+Pada ruang tiga dimensi, kita tinggal memasukkan kuadrat komponen ketiga <InlineMath math="c" /> ke dalam akar yang sama:
 
 <BlockMath math="|\vec{v}| = \sqrt{a^2 + b^2 + c^2}" />
 
+> Setiap tanda negatif pada komponen lenyap saat dikuadratkan, sehingga panjang vektor tidak pernah negatif dan hanya bernilai nol jika seluruh komponennya nol.
+
 ## Vektor Satuan Arah
 
-Untuk menyatakan arah vektor tak nol, kita dapat menggunakan vektor satuan. Vektor satuan memiliki besar <InlineMath math="1 \text{ satuan}" />. Kita memperolehnya dengan **membagi vektor tak nol dengan besarnya**.
+Untuk menyatakan arah vektor tak nol tanpa membawa panjang aslinya, kita memakai vektor satuan yang besarnya tepat <InlineMath math="1 \text{ satuan}" />. Kita memperolehnya dengan **membagi vektor tak nol dengan besarnya**.
 
 Vektor satuan arah dari <InlineMath math="\overrightarrow{AB}" /> kita lambangkan dengan <InlineMath math="\mathbf{u}_{AB}" /> dan dihitung dengan:
 
 <BlockMath math="\mathbf{u}_{AB} = \frac{\overrightarrow{AB}}{|\overrightarrow{AB}|}" />
 
-Membagi <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> dengan panjangnya <InlineMath math="10" /> memberi <InlineMath math="\mathbf{u}_{AB} = 0{,}6\mathbf{i} + 0{,}8\mathbf{j}" />. Vektor satuan itu terletak pada sinar yang sama dengan <InlineMath math="\overrightarrow{AB}" />, tetapi berakhir pada lingkaran berjari-jari <InlineMath math="1" />.
+Membagi <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> dengan panjangnya <InlineMath math="10" /> memberi <InlineMath math="\mathbf{u}_{AB} = 0{,}6\mathbf{i} + 0{,}8\mathbf{j}" />. Vektor satuan ini terletak pada sinar yang sama dengan <InlineMath math="\overrightarrow{AB}" />, tetapi berakhir tepat pada lingkaran berjari-jari <InlineMath math="1" />.
 
 <MathVisual
   title={<>Vektor satuan arah <InlineMath math="\overrightarrow{AB}" /></>}
-  description={<>Vektor <InlineMath math="\overrightarrow{AB}" /> ke <InlineMath math="(6, 8)" /> dan vektor satuan arahnya <InlineMath math="\mathbf{u}_{AB} = (0{,}6;\ 0{,}8)" />, yang berakhir pada lingkaran satuan.</>}
+  description={<>Vektor <InlineMath math="\overrightarrow{AB}" /> ke <InlineMath math="(6, 8)" /> dan vektor satuan arahnya <InlineMath math="\mathbf{u}_{AB} = 0{,}6\mathbf{i} + 0{,}8\mathbf{j}" />, yang berakhir pada lingkaran satuan.</>}
   labels={{
     ab: <InlineMath math="\overrightarrow{AB}" />,
     u: <InlineMath math="\mathbf{u}_{AB}" />,
@@ -166,13 +170,13 @@ Membagi <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> de
   }}
 />
 
-Untuk vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> dengan besar <InlineMath math="10" />, vektor satuan arahnya adalah:
+Untuk vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> dengan besar <InlineMath math="10" />, perhitungan tiap komponennya adalah:
 
 <BlockMath math="\begin{aligned} \mathbf{u}_{AB} &amp;= \frac{6\mathbf{i} + 8\mathbf{j}}{10} \\ &amp;= \frac{6}{10}\mathbf{i} + \frac{8}{10}\mathbf{j} \\ &amp;= 0{,}6\mathbf{i} + 0{,}8\mathbf{j} \end{aligned}" />
 
-Vektor satuan ini **menunjukkan arah** dari vektor <InlineMath math="\overrightarrow{AB}" /> tanpa memperhatikan besarnya.
+Vektor satuan ini **menunjukkan arah murni** dari <InlineMath math="\overrightarrow{AB}" /> karena besarnya sudah dinormalisasi menjadi satu, sementara perbandingan antar komponennya tetap sama.
 
-## Aplikasi Komponen Vektor
+## Komponen dalam Fisika
 
 Penguraian vektor pada sumbu yang dipilih dipakai dalam perhitungan berikut:
 
@@ -181,4 +185,4 @@ Penguraian vektor pada sumbu yang dipilih dipakai dalam perhitungan berikut:
 - Menentukan arah dan besar resultan dalam pergerakan objek
 - Navigasi dan penentuan posisi dalam sistem koordinat
 
-Komponen vektor memisahkan besar dan arah pada sumbu yang dipilih. Komponen pada **setiap sumbu** dapat dihitung secara terpisah sebelum digabungkan kembali.
+Komponen vektor memisahkan besar dan arah pada sumbu yang dipilih. Komponen pada **setiap sumbu** dapat dihitung secara terpisah sebelum digabungkan kembali menjadi satu vektor utuh.

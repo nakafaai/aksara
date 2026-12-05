@@ -28,37 +28,43 @@ it("reads the outline budget, the title, the scaffold labels, and the width of a
   ]);
 });
 
-it("runs clean description and cohesion rules on lessons and descriptions on articles", () => {
+it("runs clean description, neutral title, and cohesion rules on lessons and descriptions on articles", () => {
   const source = [
-    'export const metadata = { title: "Respirasi", description: "Form 4 Biology Chapter 7: ATP." };',
+    'export const metadata = { title: "Catatan Respirasi Tingkatan Empat", description: "Form 4 Biology Chapter 7: ATP." };',
     "",
     "## Glikolisis",
     "",
-    "Tahap tersebut memecah glukosa.",
+    'Tahap tersebut memecah glukosa memakai <InlineMath math="2x^2 + 5x - 3 = 0" />.',
   ].join("\n");
   const tree = parseLessonMdx(source);
   const lessonFindings = findPageFindings({
     headings: outlineHeadings(source, tree),
     kind: "lesson",
     locale: "id",
-    title: "Respirasi",
+    title: "Catatan Respirasi Tingkatan Empat",
     tree,
   }).map(({ rule }) => rule);
 
+  assert.include(lessonFindings, "metadata-title-prefix");
   assert.include(lessonFindings, "metadata-description-prefix");
   assert.include(lessonFindings, "metadata-description-punctuation");
   assert.include(lessonFindings, "stiff-formal-prose");
+  assert.include(lessonFindings, "missing-blockquote");
+  assert.include(lessonFindings, "bloated-inline-math");
 
   const articleFindings = findPageFindings({
     headings: outlineHeadings(source, tree),
     kind: "article",
     locale: "id",
-    title: "Respirasi",
+    title: "Catatan Respirasi Tingkatan Empat",
     tree,
   }).map(({ rule }) => rule);
+  assert.notInclude(articleFindings, "metadata-title-prefix");
   assert.include(articleFindings, "metadata-description-prefix");
   assert.include(articleFindings, "metadata-description-punctuation");
   assert.notInclude(articleFindings, "stiff-formal-prose");
+  assert.notInclude(articleFindings, "missing-blockquote");
+  assert.notInclude(articleFindings, "bloated-inline-math");
 });
 
 it("holds an article to the description, title, scaffold, and width rules only", () => {

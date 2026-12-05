@@ -1,6 +1,20 @@
-Jede Aussage braucht ihre eigene Rechnung. Eine Tatsache brauchst du immer wieder: Bis Person <InlineMath math="42" /> um 09:36 Uhr ankommt, wartet immer jemand, also **sind beide Schalter ohne Pause beschäftigt**. Schalter A beginnt Bedienungen in Minute <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="8" /> und so weiter, Schalter B in Minute <InlineMath math="0" />, <InlineMath math="6" />, <InlineMath math="12" /> und so weiter nach 08:00 Uhr.
+# Gegeben
 
-# Die erste Aussage
+- **Zwei Schalter öffnen um 08:00 Uhr**: Schalter A bedient jede Person in <InlineMath math="4" /> Minuten und Schalter B in <InlineMath math="6" /> Minuten, bei Gleichstand hat Schalter A Vorrang.
+- **Ankünfte**: Die Personen <InlineMath math="1" /> bis <InlineMath math="10" /> warten schon um 08:00 Uhr, danach kommt ab 08:03 Uhr alle <InlineMath math="3" /> Minuten eine weitere Person.
+- **Durchgehende Schlange**: Bis Person <InlineMath math="42" /> um 09:36 Uhr ankommt, wartet immer jemand.
+
+# Gesucht
+
+Welche der vier Aussagen über die Warteschlange im Servicebüro sind wahr und welche falsch?
+
+# Lösung
+
+> Bis 09:36 Uhr steht keiner der beiden Schalter je still, sodass die Startzeiten lückenlos den Vielfachen von vier und sechs Minuten folgen.
+
+Jede Aussage braucht ihre eigene Rechnung mit einer gemeinsamen Tatsache: Bis Person <InlineMath math="42" /> um 09:36 Uhr ankommt, wartet immer jemand, also **sind beide Schalter ohne Pause beschäftigt**. Schalter A beginnt Bedienungen in Minute <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="8" /> und so weiter, Schalter B in Minute <InlineMath math="0" />, <InlineMath math="6" />, <InlineMath math="12" /> und so weiter nach 08:00 Uhr.
+
+## Die erste Aussage
 
 Schalter A beendet Bedienungen in Minute <InlineMath math="4" />, <InlineMath math="8" /> bis <InlineMath math="60" />, Schalter B in Minute <InlineMath math="6" />, <InlineMath math="12" /> bis <InlineMath math="60" />. Eine Bedienung, die genau um 09:00 Uhr endet, zählt mit, denn **"bis genau 09:00 Uhr" schließt Minute <InlineMath math="60" /> ein**.
 
@@ -12,22 +26,11 @@ Schalter A beendet Bedienungen in Minute <InlineMath math="4" />, <InlineMath ma
 
 Die Aussage ist **wahr**.
 
-# Die zweite Aussage
+## Die zweite Aussage
 
 Die Personen <InlineMath math="1" /> bis <InlineMath math="10" /> kommen um 08:00 Uhr an, ihre Wartezeit ist also die Minute, in der ihre Bedienung beginnt. Laut Plan beginnen sie in Minute <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="8" />, <InlineMath math="12" />, <InlineMath math="12" />, <InlineMath math="16" />, <InlineMath math="18" /> und <InlineMath math="20" />. **Der Mittelwert ist die Summe geteilt durch die Anzahl der Personen**.
 
 <BlockMath math="\frac{0+0+4+6+8+12+12+16+18+20}{10}=\frac{96}{10}=9{,}6" />
-
-Der Mittelwert beträgt <InlineMath math="9{,}6" /> Minuten, nicht <InlineMath math="10" />, die Aussage ist also **falsch**.
-
-# Die dritte Aussage
-
-Alle <InlineMath math="12" /> Minuten beginnen die nächsten fünf Personen im gleichen Muster wie die ersten fünf: Schalter A, B, A, B, A in Minute <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="6" /> und <InlineMath math="8" /> der Runde. Die Personen <InlineMath math="26" /> bis <InlineMath math="30" /> gehören zur sechsten Runde, die in Minute <InlineMath math="60" /> beginnt, und sie sind alle spätestens um 09:00 Uhr da.
-
-<BlockMath math="\begin{aligned}
-\text{Person } 29&:\ \text{Schalter B, Beginn } 66,\ \text{Ende } 66+6=72 \\
-\text{Person } 30&:\ \text{Schalter A, Beginn } 68,\ \text{Ende } 68+4=72
-\end{aligned}" />
 
 Das Diagramm zeigt die zehn Wartezeiten mit ihrem Mittelwert. **Die Linie des Mittelwerts liegt knapp unter <InlineMath math="10" />**, genau bei <InlineMath math="9{,}6" /> Minuten.
 
@@ -43,9 +46,20 @@ Das Diagramm zeigt die zehn Wartezeiten mit ihrem Mittelwert. **Die Linie des Mi
   valueLabel="Wartezeit (Minuten)"
 />
 
+Der Mittelwert beträgt <InlineMath math="9{,}6" /> Minuten, nicht <InlineMath math="10" />, die Aussage ist also **falsch**.
+
+## Die dritte Aussage
+
+Alle <InlineMath math="12" /> Minuten beginnen die nächsten fünf Personen im gleichen Muster wie die ersten fünf: Schalter A, B, A, B, A in Minute <InlineMath math="0" />, <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="6" /> und <InlineMath math="8" /> der Runde. Die Personen <InlineMath math="26" /> bis <InlineMath math="30" /> gehören zur sechsten Runde, die in Minute <InlineMath math="60" /> beginnt, und sie sind alle spätestens um 09:00 Uhr da.
+
+<BlockMath math="\begin{aligned}
+\text{Person } 29&:\ \text{Schalter B, Beginn } 66,\ \text{Ende } 66+6=72 \\
+\text{Person } 30&:\ \text{Schalter A, Beginn } 68,\ \text{Ende } 68+4=72
+\end{aligned}" />
+
 Beide **sind in derselben Minute fertig**, um 09:12 Uhr. Person <InlineMath math="30" /> ist nicht früher fertig, die Aussage ist also **falsch**.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
 Braucht Schalter B <InlineMath math="5" /> Minuten, beginnt er in Minute <InlineMath math="0" />, <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" /> und <InlineMath math="20" />, Schalter A in Minute <InlineMath math="0" />, <InlineMath math="4" />, <InlineMath math="8" />, <InlineMath math="12" />, <InlineMath math="16" /> und <InlineMath math="20" />. Sortier diese Zeiten, und bei gleicher Minute **kommt Schalter A zuerst**.
 
@@ -55,6 +69,10 @@ Die Personen <InlineMath math="1" /> bis <InlineMath math="10" /> beginnen in Mi
 
 Die Wartezeit beträgt <InlineMath math="17" /> Minuten, nicht weniger als <InlineMath math="15" />, die Aussage ist also **falsch**.
 
-# Zusammenfassung
+## Warum nur die erste Aussage gilt
 
 Nur die erste Aussage ist wahr. Die anderen drei scheitern, weil **die genaue Rechnung nicht zur Behauptung passt**: Der Mittelwert ist <InlineMath math="9{,}6" /> Minuten, beide Personen sind gleichzeitig um 09:12 Uhr fertig, und die Wartezeit beträgt <InlineMath math="17" /> Minuten.
+
+# Antwort
+
+**Die erste Aussage ist wahr, während die zweite, dritte und vierte Aussage falsch sind**.

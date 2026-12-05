@@ -1,6 +1,18 @@
-Du suchst die kleinste Zahl von Besuchen, bei der eine neue Mitgliedschaft wirklich billiger ist. Der Plan: Bestimme zuerst die billigsten Kosten ohne Mitgliedschaft für <InlineMath math="n" /> Besuche, dann die Kosten einer neuen Mitgliedschaft, und vergleiche beide mit der **strengen Bedingung billiger als**. Damit die Rechnung kurz bleibt, stehen alle Preise in Tausend Rupiah, also bedeutet <InlineMath math="250" /> genau <InlineMath math="\text{Rp}250{.}000" />.
+# Gegeben
 
-# Billigste Kosten ohne Mitgliedschaft
+Dimas war **noch nie Mitglied** und besitzt keine Karte. Alle **<InlineMath math="n" /> Besuche** liegen in demselben **<InlineMath math="30" />-Tage-Zeitraum**. Die Preise sind <InlineMath math="\text{Rp}40{.}000" /> pro Tagesticket, <InlineMath math="\text{Rp}250{.}000" /> pro <InlineMath math="10" />er-Karte (gültig <InlineMath math="30" /> Tage) und <InlineMath math="\text{Rp}350{.}000" /> pro <InlineMath math="30" />-Tage-Mitgliedschaft plus **<InlineMath math="\text{Rp}100{.}000" /> Anmeldegebühr** für Neumitglieder.
+
+# Gesucht
+
+Die kleinste Besuchszahl <InlineMath math="n" />, bei der eine neue Mitgliedschaft (mit Anmeldegebühr) echt günstiger ist als der billigste Weg ohne Mitgliedschaft.
+
+# Lösung
+
+> Vergleiche die neue Mitgliedschaft immer mit der sparsamsten Mischung aus Karte und Tagestickets statt nur mit Einzeltickets, und bestehe auf echten Kostenvorteilen statt Gleichstand.
+
+Bestimme zuerst die niedrigsten Kosten ohne Mitgliedschaft für <InlineMath math="n" /> Besuche, rechne die neue Mitgliedschaft aus und prüfe die **strenge Bedingung echt günstiger**. Alle Preise stehen in Tausend Rupiah, sodass <InlineMath math="250" /> genau <InlineMath math="\text{Rp}250{.}000" /> bedeutet.
+
+## Billigste Kosten ohne Mitgliedschaft
 
 Alle Besuche von Dimas liegen in einem einzigen Zeitraum von <InlineMath math="30" /> Tagen. Eine Karte, die er beim ersten Besuch kauft, gilt bis zum Ende dieses Zeitraums, also **verfällt kein Besuch auf der Karte**. Ein Besuch mit der Karte kostet <InlineMath math="25" />, weniger als ein Tagesticket für <InlineMath math="40" />.
 
@@ -14,13 +26,13 @@ Wenn <InlineMath math="n" /> etwas über <InlineMath math="10" /> liegt, ist **<
 
 Für <InlineMath math="11 \le n \le 16" /> kostet es ohne Mitgliedschaft also am wenigsten <InlineMath math="250+40(n-10)" />, und ab <InlineMath math="n=17" /> sind es <InlineMath math="500" /> (<InlineMath math="2" /> Karten).
 
-# Kosten einer neuen Mitgliedschaft
+## Kosten einer neuen Mitgliedschaft
 
 Dimas war noch nie Mitglied, also **muss er die Anmeldegebühr zahlen**, zusätzlich zum Preis der Mitgliedschaft:
 
 <BlockMath math="350+100=450" />
 
-# Beide Kosten vergleichen
+## Beide Kosten vergleichen
 
 Die Mitgliedschaft ist billiger, wenn die Kosten ohne sie größer als <InlineMath math="450" /> sind. Löse diese Ungleichung:
 
@@ -31,9 +43,15 @@ n-10 &> 5 \\
 n &> 15
 \end{aligned}" />
 
-Bei <InlineMath math="n=15" /> sind beide Kosten gleich: <InlineMath math="250+40 \cdot 5=450" />. **Gleich teuer ist noch nicht billiger**, also reicht <InlineMath math="n=15" /> nicht. Bei <InlineMath math="n=16" /> kostet es ohne Mitgliedschaft <InlineMath math="250+40 \cdot 6=490" />, also <InlineMath math="40" /> mehr als die Mitgliedschaft. Ab <InlineMath math="n=17" /> sind es <InlineMath math="500" />, immer noch mehr als <InlineMath math="450" />.
+Prüfe die drei Besuchszahlen rund um die Grenze, nämlich <InlineMath math="n=14" />, <InlineMath math="n=15" /> und <InlineMath math="n=16" />:
 
-Prüfe von der anderen Seite: Bei <InlineMath math="n=14" /> kostet es ohne Mitgliedschaft <InlineMath math="250+40 \cdot 4=410" />, noch billiger als die Mitgliedschaft. Die Grenze liegt also wirklich zwischen <InlineMath math="15" /> und <InlineMath math="16" />.
+<BlockMath math="\begin{aligned}
+n=14:\quad 250+40 \cdot 4 &= 410 < 450 \\
+n=15:\quad 250+40 \cdot 5 &= 450 = 450 \\
+n=16:\quad 250+40 \cdot 6 &= 490 > 450
+\end{aligned}" />
+
+Bei <InlineMath math="n=15" /> herrscht Gleichstand, und **gleich teuer ist noch nicht billiger**. Erst ab <InlineMath math="n=16" /> kostet der Weg ohne Mitgliedschaft <InlineMath math="40" /> mehr, und ab <InlineMath math="n=17" /> bleibt er bei <InlineMath math="500" />, weiterhin über <InlineMath math="450" />.
 
 Das Diagramm vergleicht beide Kosten für <InlineMath math="11" /> bis <InlineMath math="18" /> Besuche. **Der Balken für <InlineMath math="n=15" /> berührt die Mitgliedslinie genau**, und erst der Balken für <InlineMath math="n=16" /> geht darüber hinaus.
 
@@ -49,13 +67,20 @@ Das Diagramm vergleicht beide Kosten für <InlineMath math="11" /> bis <InlineMa
   valueLabel="Kosten (Tausend Rupiah)"
 />
 
-# Die falschen Antworten
+Der Balken bei <InlineMath math="n=15" /> endet exakt auf der Linie von <InlineMath math="450" /> Tausend, während <InlineMath math="n=16" /> als Erster auf <InlineMath math="490" /> Tausend darüber steigt, bevor die Kosten bei <InlineMath math="500" /> Tausend abflachen.
+
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einem übersprungenen Schritt**:
 
 - <InlineMath math="15" /> Besuche hält gleich hohe Kosten schon für billiger.
-- <InlineMath math="13" /> Besuche vergisst die Anmeldegebühr und vergleicht mit <InlineMath math="350" />: <InlineMath math="250+40 \cdot 3=370" /> liegt schon über <InlineMath math="350" />.
+- <InlineMath math="13" /> Besuche vergisst die Anmeldegebühr und vergleicht mit <InlineMath math="350" /> Tausend:
+
+  <BlockMath math="250+40 \cdot 3=370 > 350" />
+
 - <InlineMath math="12" /> Besuche vergleicht nur mit Tagestickets: <InlineMath math="40 \cdot 12=480" /> liegt über <InlineMath math="450" />, dabei sind Karten viel günstiger.
 - <InlineMath math="11" /> Besuche nimmt nur ganze Karten, sodass <InlineMath math="11" /> Besuche scheinbar <InlineMath math="2" /> Karten für <InlineMath math="500" /> brauchen, obwohl <InlineMath math="1" /> Karte und <InlineMath math="1" /> Tagesticket nur <InlineMath math="290" /> kosten.
 
-Dimas braucht in diesem Zeitraum also mindestens <InlineMath math="16" /> Besuche, damit eine neue Mitgliedschaft billiger ist.
+# Antwort
+
+Die kleinste Besuchszahl, ab der eine neue Mitgliedschaft echt günstiger wird, beträgt **<InlineMath math="16" /> Besuche**.

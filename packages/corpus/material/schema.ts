@@ -1,11 +1,13 @@
 import { MaterialDomainSchema } from "@nakafa/aksara-contracts/material/domain";
-import { MaterialKeySchema } from "@nakafa/aksara-contracts/projection/material";
 import {
-  isHttpsUrl,
+  MaterialEvidenceUrlsSchema,
+  MaterialKeySchema,
+} from "@nakafa/aksara-contracts/projection/material";
+import {
   isLowerKebab,
   isLowerKebabPath,
 } from "@nakafa/aksara-contracts/text/syntax";
-import { HashSet, Schema } from "effect";
+import { Schema } from "effect";
 import { localizedSourceMapSchema } from "#corpus/locale/source";
 import { MaterialCardDescriptionSchema } from "#corpus/material/description";
 import { PublicRouteSegmentSchema } from "#corpus/route/schema";
@@ -39,35 +41,9 @@ const LocaleDescriptionMapSchema = localizedSourceMapSchema(
   LocalizedDescriptionSchema
 );
 
-const LessonEvidenceUrlSchema = Schema.String.pipe(
-  Schema.check(
-    Schema.makeFilter(isHttpsUrl, {
-      description:
-        "HTTPS claim-matched evidence URL reviewed for one lesson section.",
-      identifier: "LessonEvidenceUrl",
-      message: "Invalid lesson evidence URL.",
-    })
-  )
-);
-
-const LessonEvidenceUrlsSchema = Schema.NonEmptyArray(
-  LessonEvidenceUrlSchema
-).pipe(
-  Schema.check(
-    Schema.makeFilter(
-      (urls) => HashSet.size(HashSet.fromIterable(urls)) === urls.length,
-      {
-        description: "Unique evidence URLs reviewed for one lesson section.",
-        identifier: "LessonEvidenceUrls",
-        message: "Duplicate lesson evidence URL.",
-      }
-    )
-  )
-);
-
 /** What one section's `section.ts` authors: its evidence and its localized routes. */
 export const LessonSectionModuleSchema = Schema.Struct({
-  evidenceUrls: Schema.optionalKey(LessonEvidenceUrlsSchema),
+  evidenceUrls: Schema.optionalKey(MaterialEvidenceUrlsSchema),
   routeSlugs: localizedSourceMapSchema(PublicRouteSegmentSchema),
 });
 /** The authored form of one section, which each section's `section.ts` declares. */

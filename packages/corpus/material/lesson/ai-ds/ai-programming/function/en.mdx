@@ -1,6 +1,6 @@
 export const metadata = {
     title: "Functions",
-  description: "Define Python functions with parameters, **return values**, variable scopes, closures, and explicit error handling.",
+  description: "Define Python functions with parameters, return values, variable scopes, closures, and explicit error handling.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2025-09-18",
     dateModified: "2026-09-19",
@@ -11,7 +11,7 @@ export const metadata = {
 
 A function <Highlight>names a reusable operation</Highlight>. Its parameters describe the **inputs it accepts**, its body performs the work, and a `return` statement can provide a result to the caller.
 
-## Function Structure and Syntax
+### Function Structure and Syntax
 
 Every Python function follows the same **basic structure**:
 
@@ -39,7 +39,7 @@ Function components consist of:
 5. Indented code block
 6. Optional `return` statement to return a value
 
-## How Function Calls Work
+### How Function Calls Work
 
 Calling a function evaluates the callable expression, **binds the supplied arguments to parameters**, and executes the function body in a new local frame.
 
@@ -169,6 +169,8 @@ Suppose `def power(x, n=2): return x ** n`. If you call `power(x)` without a sec
   }}
 />
 
+Default parameters keep the most common call short while still letting callers override that default whenever different behavior is needed.
+
 ## Function Return Values
 
 Functions can **return values** using the `return` statement. If there's no `return` or `return` without a value, the function will return `None`.
@@ -234,6 +236,8 @@ A function can return several values at once as a tuple. `def min_max(data): ret
   }}
 />
 
+Returning multiple values as a tuple lets the caller unpack `low, high = min_max(...)` directly without scanning the data twice.
+
 ## Variable Scope in Functions
 
 Variables in Python have scope that determines **where variables can be accessed**. Understanding variable scope is important to avoid errors in programs.
@@ -248,6 +252,8 @@ Variables in Python have scope that determines **where variables can be accessed
         G --> B[Built-in Scope]
   `}
 />
+
+Lookup stops at the first matching level, so assigning a local variable with the same name shadows the global name without modifying it.
 
 <CodeBlock
   data={[
@@ -457,6 +463,8 @@ Each call of `create_multiplier(factor)` builds a closure that remembers its own
   }}
 />
 
+Even though both functions come from one `create_multiplier` definition, each carries its own captured `factor`, so calling one never interferes with the other.
+
 ## Error Handling in Functions
 
 A function should state **which inputs it accepts** and fail explicitly when that contract is violated. Catch an exception only where code can recover, add useful context, or present the failure to a user.
@@ -495,3 +503,5 @@ for value in ("abc", [1, 2]):
     }
   ]}
 />
+
+> Design each function around one clear task that receives inputs through parameters and returns outputs through `return` instead of mutating global state.

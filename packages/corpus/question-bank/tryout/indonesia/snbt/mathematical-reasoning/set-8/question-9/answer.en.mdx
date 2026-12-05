@@ -1,6 +1,18 @@
-To find this season's profit, you need this season's number of trees. That number isn't given, so first find last season's number of trees from its harvest. Be careful: **the harvest equation has two solutions**, and the fact that the harvest fell is what picks one of them.
+# Given
 
-# The harvest formula
+Pak Darmo's orchard holds at most <InlineMath math="70" /> orange trees. Up to <InlineMath math="40" /> trees, each tree yields <InlineMath math="120\text{ kg}" />. For **every tree above <InlineMath math="40" />**, each tree's yield drops by <InlineMath math="2\text{ kg}" />. Oranges sell for <InlineMath math="\text{Rp}8{,}000" /> per kilogram and care costs <InlineMath math="\text{Rp}96{,}000" /> per tree.
+
+Last season there were more than <InlineMath math="40" /> trees with a total harvest of <InlineMath math="4{,}950\text{ kg}" />. This season Pak Darmo added <InlineMath math="3" /> trees and **the total harvest fell**.
+
+# Asked
+
+What is Pak Darmo's profit this season?
+
+# Solution
+
+> Solve the harvest equation for last season's possible tree counts, then use the drop in harvest after adding three trees to pick the valid count before computing profit.
+
+## The harvest formula
 
 For <InlineMath math="n" /> trees with <InlineMath math="n" /> above <InlineMath math="40" />, there are <InlineMath math="n-40" /> extra trees. Each extra tree lowers the yield of **every tree in the orchard** by <InlineMath math="2\text{ kg}" />, so:
 
@@ -9,7 +21,7 @@ For <InlineMath math="n" /> trees with <InlineMath math="n" /> above <InlineMath
 \text{total harvest}&=n(200-2n)
 \end{aligned}" />
 
-# Last season's number of trees
+## Number of trees last season
 
 Last season's total harvest was <InlineMath math="4{,}950\text{ kg}" />, so:
 
@@ -42,7 +54,9 @@ The chart below draws the total harvest for several numbers of trees. **The harv
   valueLabel="Total harvest (kg)"
 />
 
-# This season's profit
+The chart confirms that total harvest peaks at <InlineMath math="50" /> trees. Because <InlineMath math="55" /> trees already sit on the falling side, adding <InlineMath math="3" /> trees pulls the harvest down to <InlineMath math="4{,}872\text{ kg}" />.
+
+## Profit for this season
 
 Sales come from this season's harvest, and **the care cost covers every tree this season**:
 
@@ -52,9 +66,16 @@ Sales come from this season's harvest, and **the care cost covers every tree thi
 &=33{,}408{,}000
 \end{aligned}" />
 
-Check it per tree. Each tree yields <InlineMath math="84\text{ kg}" />, so each tree earns <InlineMath math="84\cdot8{,}000-96{,}000=576{,}000" /> rupiah, and <InlineMath math="58\cdot576{,}000=33{,}408{,}000" />. Same result.
+Check it per tree. Each tree yields <InlineMath math="84\text{ kg}" />, so:
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+\text{profit per tree}&=84\cdot8{,}000-96{,}000=576{,}000\\
+\text{total profit}&=58\cdot576{,}000=33{,}408{,}000
+\end{aligned}" />
+
+Both ways give the same result.
+
+## The wrong options
 
 Each other option uses **a right number in the wrong step**.
 
@@ -63,4 +84,6 @@ Each other option uses **a right number in the wrong step**.
 - <InlineMath math="\text{Rp}35{,}328{,}000" /> picks <InlineMath math="45" /> trees, so this season becomes <InlineMath math="48" /> trees, but with <InlineMath math="48" /> trees the harvest rises.
 - <InlineMath math="\text{Rp}38{,}976{,}000" /> is just the sales, without the care cost taken off.
 
-So Pak Darmo's profit this season is <InlineMath math="\text{Rp}33{,}408{,}000" />.
+# Answer
+
+**Pak Darmo's profit this season is <InlineMath math="\text{Rp}33{,}408{,}000" />**.

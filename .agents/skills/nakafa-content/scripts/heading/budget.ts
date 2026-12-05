@@ -9,17 +9,17 @@ import type { LessonVoiceLocale } from "#nakafa-content/voice/types";
  * outline panel of nakafa.com: about ten entries show without scrolling on a
  * 1366 by 768 laptop and thirteen to fourteen on a 1440 by 900 one.
  */
-export const MOST_ENTRIES = 12;
+const MOST_ENTRIES = 12;
 /** Above this many entries the outline still fits but asks for a review. */
-export const TARGET_ENTRIES = 10;
+const TARGET_ENTRIES = 10;
 /** The most H2 sections a page holds. */
 export const MOST_SECTIONS = 8;
 /** Below this many H2 sections a page asks for a review. */
 export const FEWEST_SECTIONS = 4;
 /** The most H3 subsections one H2 opens. */
-export const MOST_SUBSECTIONS = 4;
+const MOST_SUBSECTIONS = 4;
 /** From this many H2 sections a page groups related sections under subsections. */
-export const FLAT_SECTIONS = 4;
+const FLAT_SECTIONS = 4;
 
 const SECTION_DEPTH = 2;
 const SUBSECTION_DEPTH = 3;
@@ -35,7 +35,7 @@ function findingAt(
 }
 
 /** Lists each H2 with the H3 subsections it opens, in page order. */
-export function sectionsOf(headings: readonly OutlineHeading[]) {
+function sectionsOf(headings: readonly OutlineHeading[]) {
   return Arr.flatMap(headings, (heading, index) => {
     if (heading.depth !== SECTION_DEPTH) {
       return [];

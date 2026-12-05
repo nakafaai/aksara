@@ -1,5 +1,7 @@
 import { FIGURE_NAMES } from "@nakafa/aksara-contracts/visual/catalog";
 import { decodeTryoutRegistry } from "@nakafa/aksara-corpus/tryout/registry";
+import type { ExplanationKind } from "@nakafa/aksara-corpus/tryout/schema";
+import { ExplanationKindSchema } from "@nakafa/aksara-corpus/tryout/schema";
 import {
   Array as Arr,
   Effect,
@@ -10,6 +12,7 @@ import {
   Schema,
 } from "effect";
 
+import { answerStandardsReport } from "#scripts/check/answers";
 import { trackedFiles } from "#scripts/check/files";
 import { partReport } from "#scripts/check/parts";
 import { changedFiles } from "#scripts/check/visuals";
@@ -34,10 +37,6 @@ const HIGHLIGHT_TAG = /<Highlight[\s>]/u;
 /** Every catalog component of kind figure: labs, 3D scenes, charts, diagrams. */
 const FIGURES = HashSet.fromIterable(FIGURE_NAMES);
 
-/** What a section's answers show beside their prose, read from its source. */
-const ExplanationKindSchema = Schema.Literals(["figure", "evidence"]);
-type ExplanationKind = typeof ExplanationKindSchema.Type;
-
 /** One answer that falls short of its section's kind. */
 const ExplanationFindingSchema = Schema.Struct({
   file: Schema.String,
@@ -45,7 +44,7 @@ const ExplanationFindingSchema = Schema.Struct({
 });
 type ExplanationFinding = typeof ExplanationFindingSchema.Type;
 
-/** Changed or new answers that show less than their section asks. */
+/** Answers that show less than their section asks. */
 export class ExplanationVisualError extends Schema.TaggedError<
   ExplanationVisualError,
   { readonly brand: unique symbol }
@@ -102,16 +101,10 @@ export const explanationKinds = Effect.fn("AksaraPolicy.explanationKinds")(
   }
 );
 
-/**
- * Holds each changed answer to its section's kind and counts the rest. A
- * changed or new answer that shows too little fails; an untouched one is only
- * counted, so a revision lifts the bank one answer at a time and no change adds
- * a text-only explanation.
- */
+/** Holds every worked answer of the bank to its section's kind. */
 export const explanationReport = Effect.fn("AksaraPolicy.explanationReport")(
   function* (
     files: readonly string[],
-    changed: readonly string[],
     kinds: HashMap.HashMap<string, ExplanationKind>
   ) {
     const fileSystem = yield* FileSystem.FileSystem;
@@ -137,34 +130,33 @@ export const explanationReport = Effect.fn("AksaraPolicy.explanationReport")(
         { concurrency: 16 }
       )
     );
-    const blocking = Arr.filter(short, ({ file }) =>
-      Arr.contains(changed, file)
-    );
     yield* Effect.logInfo(
-      `Explanations: ${answers.length - short.length} of ${answers.length} answers show what their section asks; ${short.length} untouched answers still to lift.`
+      `Explanations: ${answers.length - short.length} of ${answers.length} answers show what their section asks.`
     );
-    if (blocking.length > 0) {
-      for (const { file, kind } of blocking) {
+    if (short.length > 0) {
+      for (const { file, kind } of short) {
         yield* Effect.logError(
           `${file}: a ${kind} section's answer needs ${kind === "figure" ? "a catalog figure" : "a figure, a table, or a highlighted quotation"}`
         );
       }
-      return yield* new ExplanationVisualError({ findings: blocking });
+      return yield* new ExplanationVisualError({ findings: short });
     }
   }
 );
 
 /**
- * The gate's check: every answer this change touches, measured from `ref`,
- * meets its kind, and every answer of an item with parts names its parts.
+ * The gate's check: every answer meets its section's kind, and every answer
+ * this change touches, measured from `ref`, names its parts when its item has
+ * parts and meets the try-out answer heading, blockquote, inline-math, and
+ * readability standards.
  */
 export const checkExplanations = Effect.fn("AksaraPolicy.checkExplanations")(
   function* (ref: string) {
     const files = yield* trackedFiles();
     const changed = yield* changedFiles(ref);
-    const kinds = yield* explanationKinds();
-    yield* explanationReport(files, changed, kinds);
-    return yield* partReport(files, changed);
+    yield* explanationReport(files, yield* explanationKinds());
+    yield* partReport(files, changed);
+    return yield* answerStandardsReport(files, changed);
   }
 );
 

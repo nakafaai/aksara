@@ -7,31 +7,20 @@ export const metadata = {
    subject: "Limit",
 };
 
-## Syarat Berlakunya Aturan Operasi Limit
+## Syarat dan Aturan Dasar Limit
 
-**Sifat limit** menghitung limit penjumlahan, selisih, hasil kali, atau hasil bagi dari limit setiap suku. Pastikan limit setiap suku ada. Khusus pada hasil bagi, <Highlight>limit penyebut juga harus tidak nol</Highlight>.
+**Sifat limit** menghitung limit jumlah, selisih, hasil kali, atau hasil bagi langsung dari limit tiap suku. Sebelum memisahkan suku, pastikan limit setiap bagian memang ada. Khusus pada pembagian, <Highlight>limit penyebut harus tidak nol</Highlight>.
 
-## Sifat Dasar Limit
+Seluruh aturan lanjutan berdiri di atas dua kasus paling sederhana, yaitu limit **fungsi konstanta** dan limit **fungsi identitas**. Untuk setiap konstanta <InlineMath math="k" />, keduanya langsung terbaca dari grafik.
 
-Dua aturan mencakup kasus paling sederhana, yaitu limit fungsi konstanta dan limit **fungsi identitas**. Keduanya dibaca langsung dari grafiknya, dan setiap aturan lain dibangun di atas keduanya.
-
-### Sifat Konstanta
-
-Sifat paling sederhana adalah limit dari **fungsi konstanta**. Jika <InlineMath math="k" /> adalah konstanta, maka:
-
+<MathContainer>
 <BlockMath math="\lim_{x \to c} k = k" />
-
-Nilai konstanta tidak berubah ketika <InlineMath math="x" /> mendekati <InlineMath math="c" />, sehingga limitnya tetap konstanta tersebut.
-
-### Sifat Identitas
-
-Untuk fungsi identitas, berlaku:
-
 <BlockMath math="\lim_{x \to c} x = c" />
+</MathContainer>
 
-Ketika <InlineMath math="x" /> mendekati <InlineMath math="c" />, nilai fungsi <InlineMath math="f(x) = x" /> juga mendekati <InlineMath math="c" />.
+Nilai konstanta tidak pernah berubah saat <InlineMath math="x" /> mendekati <InlineMath math="c" />, sehingga limitnya tetap <InlineMath math="k" />. Sebaliknya, pada <InlineMath math="f(x) = x" />, nilai keluaran selalu menyamai masukan, jadi limitnya ikut menuju <InlineMath math="c" />.
 
-Bandingkan fungsi konstan <InlineMath math="y=3" /> dengan identitas <InlineMath math="y=x" /> saat <InlineMath math="x" /> mendekati <InlineMath math="2" />. Pada fungsi konstan, **nilai keluaran tetap**. Pada fungsi identitas, **keluaran mengikuti masukan**.
+Bandingkan fungsi konstan <InlineMath math="y = 3" /> dengan identitas <InlineMath math="y = x" /> saat <InlineMath math="x" /> mendekati <InlineMath math="2" />. Keluaran fungsi konstan **tetap konstan**, sedangkan keluaran fungsi identitas **mengikuti masukan**.
 
 | Masukan | Fungsi konstan | Fungsi identitas |
 | --- | --- | --- |
@@ -40,26 +29,30 @@ Bandingkan fungsi konstan <InlineMath math="y=3" /> dengan identitas <InlineMath
 | <InlineMath math="2{,}01" /> | <InlineMath math="3" /> | <InlineMath math="2{,}01" /> |
 | <InlineMath math="2{,}1" /> | <InlineMath math="3" /> | <InlineMath math="2{,}1" /> |
 
-## Sifat Operasi Aritmatika
+## Operasi Aritmatika pada Limit
 
-Misalkan <InlineMath math="\lim_{x \to c} f(x) = L" /> dan <InlineMath math="\lim_{x \to c} g(x) = M" /> dengan <InlineMath math="L" /> dan <InlineMath math="M" /> adalah bilangan real. Sifat-sifat itu memindahkan limit melalui penjumlahan, perkalian, **faktor konstanta**, dan pembagian, asalkan penyebutnya tidak menuju nol dan limit kedua fungsinya ada.
+Jika dua fungsi punya limit hingga <InlineMath math="L" /> dan <InlineMath math="M" />, gunakan **aturan hitung limit** pada kedua nilai itu. Untuk pembagian, limit penyebut harus berbeda dari nol.
 
-### Sifat Penjumlahan dan Pengurangan
+<BlockMath math="\lim_{x \to c} f(x) = L, \quad \lim_{x \to c} g(x) = M" />
 
-Limit dari **jumlah** atau **selisih** dua fungsi sama dengan jumlah atau selisih **limit masing-masing fungsi**:
+### Jumlah dan Selisih Limit
+
+Limit dari **jumlah** atau **selisih** dua fungsi sama dengan jumlah atau selisih **limit masing-masing fungsi**.
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) + g(x)] \\ &amp;= \lim_{x \to c} f(x) + \lim_{x \to c} g(x) \\ &amp;= L + M \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) - g(x)] \\ &amp;= \lim_{x \to c} f(x) - \lim_{x \to c} g(x) \\ &amp;= L - M \end{aligned}" />
 </MathContainer>
 
-> Sifat limit dapat memecah limit gabungan menjadi beberapa limit yang lebih sederhana dan dapat dihitung secara terpisah.
+> Sifat limit memecah satu bentuk gabungan menjadi beberapa limit kecil yang dapat kamu hitung satu per satu.
 
-Misalnya, ketika <InlineMath math="x\to2" />, limit <InlineMath math="x" /> adalah <InlineMath math="2" /> dan limit <InlineMath math="x+1" /> adalah <InlineMath math="3" />. Aturan ini memberikan:
+Saat <InlineMath math="x \to 2" />, limit <InlineMath math="x" /> bernilai <InlineMath math="2" /> dan limit <InlineMath math="x + 1" /> bernilai <InlineMath math="3" />. Memisahkan tiap suku langsung memberi hasil jumlah dan selisihnya.
 
 <BlockMath math="\begin{aligned}\lim_{x\to2}[x+(x+1)]&=2+3=5\\\lim_{x\to2}[x-(x+1)]&=2-3=-1\end{aligned}" />
 
-Lihat aturan jumlah pada dua garis. Saat <InlineMath math="x \to 2" />, <InlineMath math="f(x) = \tfrac{x}{2} + 1" /> menuju <InlineMath math="2" /> dan <InlineMath math="g(x) = 3 - x" /> menuju <InlineMath math="1" />. Jumlahnya, <InlineMath math="f(x) + g(x) = 4 - \tfrac{x}{2}" />, menuju <InlineMath math="3 = 2 + 1" />, tepat jumlah kedua limit.
+Pada grafik dua garis di bawah, <InlineMath math="f" /> menuju <InlineMath math="2" /> dan <InlineMath math="g" /> menuju <InlineMath math="1" /> saat <InlineMath math="x \to 2" />. Garis jumlahnya dibentuk langsung dengan menjumlahkan kedua rumus.
+
+<BlockMath math="f(x) = \frac{x}{2} + 1, \quad g(x) = 3 - x, \quad f(x) + g(x) = 4 - \frac{x}{2}" />
 
 <MathVisual
   title={<>Limit jumlah adalah jumlah limit</>}
@@ -95,17 +88,21 @@ Lihat aturan jumlah pada dua garis. Saat <InlineMath math="x \to 2" />, <InlineM
   }}
 />
 
-### Sifat Perkalian
+Di tepat <InlineMath math="x = 2" />, tinggi <InlineMath math="2" /> pada garis <InlineMath math="f" /> dan tinggi <InlineMath math="1" /> pada garis <InlineMath math="g" /> bertumpuk menjadi titik <InlineMath math="3" /> pada <InlineMath math="f + g" />. Itulah alasan kamu cukup mencari limit tiap garis lalu menjumlahkannya.
 
-Limit dari **hasil kali** dua fungsi sama dengan hasil kali **limit masing-masing fungsi**:
+### Hasil Kali dan Konstanta
+
+Limit dari **hasil kali** dua fungsi sama dengan hasil kali **limit masing-masing fungsi**.
 
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) \cdot g(x)] \\ &amp;= \lim_{x \to c} f(x) \cdot \lim_{x \to c} g(x) \\ &amp;= L \cdot M \end{aligned}" />
 
-Misalnya, ketika <InlineMath math="x\to2" />, limit <InlineMath math="x" /> adalah <InlineMath math="2" /> dan limit <InlineMath math="x+1" /> adalah <InlineMath math="3" />. Aturan ini memberikan:
+Untuk <InlineMath math="x \to 2" />, limit <InlineMath math="x" /> bernilai <InlineMath math="2" /> dan limit <InlineMath math="x + 1" /> bernilai <InlineMath math="3" />, sehingga hasil kalinya langsung dikalikan.
 
 <BlockMath math="\lim_{x\to2}x(x+1)=2\cdot3=6" />
 
-Aturan perkalian bekerja dengan cara yang sama. Kurva <InlineMath math="f(x)g(x) = (\tfrac{x}{2} + 1)(3 - x)" /> melewati <InlineMath math="(2, 2)" />, karena limitnya dikalikan: <InlineMath math="2 \cdot 1 = 2" />. Kurva hasil kalinya bukan garis lagi, tetapi limitnya tetap langsung berasal dari kedua faktornya.
+Mengalikan kedua garis sebelumnya menghasilkan sebuah parabola baru, namun nilai limitnya di <InlineMath math="x = 2" /> tetap mengikuti perkalian <InlineMath math="2 \cdot 1 = 2" />.
+
+<BlockMath math="f(x)g(x) = \left(\frac{x}{2} + 1\right)(3 - x)" />
 
 <MathVisual
   title={<>Limit hasil kali adalah hasil kali limit</>}
@@ -135,17 +132,17 @@ Aturan perkalian bekerja dengan cara yang sama. Kurva <InlineMath math="f(x)g(x)
   }}
 />
 
-### Sifat Perkalian dengan Konstanta
+Meski bentuk grafiknya berubah dari garis lurus menjadi parabola, kurva <InlineMath math="fg" /> tetap melewati <InlineMath math="(2, 2)" />. Kamu tidak perlu menjabarkan perkalian polinomialnya jika limit kedua faktornya sudah mudah dibaca.
 
-**Konstanta** dapat dikeluarkan dari tanda limit:
+Ketika salah satu faktor berupa **konstanta** <InlineMath math="k" />, aturan perkalian menyederhana menjadi sifat **faktor konstanta** yang menarik <InlineMath math="k" /> ke depan tanda limit.
 
 <BlockMath math="\lim_{x \to c} [k \cdot f(x)] = k \cdot \lim_{x \to c} f(x) = k \cdot L" />
 
-Dengan faktor konstan <InlineMath math="5" /> dan <InlineMath math="x\to2" />, kita memperoleh:
+Dengan faktor konstan <InlineMath math="5" /> saat <InlineMath math="x \to 2" />, kita cukup mengalikan limit <InlineMath math="x" /> dengan <InlineMath math="5" />.
 
 <BlockMath math="\lim_{x\to2}5x=5\lim_{x\to2}x=5\cdot2=10" />
 
-Faktor konstanta meregangkan setiap tinggi dengan kelipatan yang sama. Di dekat <InlineMath math="x = 2" />, garis ungu <InlineMath math="y = x" /> mendekati <InlineMath math="2" />, dan garis oranye <InlineMath math="y = 5x" /> mendekati <InlineMath math="5 \cdot 2 = 10" />, lima kali lebih tinggi di setiap nilai <InlineMath math="x" />.
+Faktor konstanta meregangkan setiap tinggi grafik dengan kelipatan yang sama. Di dekat <InlineMath math="x = 2" />, garis <InlineMath math="y = x" /> mendekati <InlineMath math="2" />, sedangkan garis <InlineMath math="y = 5x" /> mendekati <InlineMath math="5 \cdot 2 = 10" />.
 
 <MathVisual
   title={<>Faktor konstanta mengalikan limit</>}
@@ -176,161 +173,103 @@ Faktor konstanta meregangkan setiap tinggi dengan kelipatan yang sama. Di dekat 
   }}
 />
 
-### Sifat Pembagian
+Ruas vertikal di <InlineMath math="x = 2" /> memperlihatkan lonjakan dari <InlineMath math="2" /> ke <InlineMath math="10" />, tepat lima kali lebih tinggi. Mengeluarkan koefisien di depan limit berarti menunda peregangan skala sampai limit bagian dasarnya selesai dihitung.
 
-Limit dari **hasil bagi** dua fungsi sama dengan hasil bagi **limit masing-masing fungsi**, dengan syarat limit penyebut **tidak nol**:
+### Pembagian Dua Limit
+
+Limit dari **hasil bagi** dua fungsi sama dengan hasil bagi **limit masing-masing fungsi**, dengan syarat limit penyebut **tidak nol**.
 
 <BlockMath math="\lim_{x \to c} \frac{f(x)}{g(x)} = \frac{\lim_{x \to c} f(x)}{\lim_{x \to c} g(x)} = \frac{L}{M}" />
 
-Aturan pembagian ini berlaku jika <InlineMath math="M \neq 0" />.
-
-Misalnya, ketika <InlineMath math="x\to2" />, limit <InlineMath math="x" /> adalah <InlineMath math="2" /> dan limit <InlineMath math="x+1" /> adalah <InlineMath math="3" />. Aturan ini memberikan:
+Aturan pembagian ini hanya berlaku saat <InlineMath math="M \neq 0" />. Karena saat <InlineMath math="x \to 2" /> limit penyebut <InlineMath math="x + 1" /> bernilai <InlineMath math="3" />, kita boleh langsung membagi kedua limitnya.
 
 <BlockMath math="\lim_{x\to2}\frac{x}{x+1}=\frac23" />
 
-## Sifat Perpangkatan dan Akar
+## Pangkat dan Akar pada Limit
 
-Pangkat atau akar dapat melewati limit selama hasilnya tetap di dalam domain. **Syarat domain** itulah yang membuat akarnya terdefinisi, sehingga nilai negatif di bawah akar berpangkat genap membuat aturan ini tidak berlaku.
-
-### Sifat Perpangkatan
-
-Limit dari **fungsi berpangkat** sama dengan **pangkat** dari limit fungsi:
+Pangkat atau akar dapat melewati tanda limit selama hasilnya tetap berada di dalam domain fungsi. Untuk pangkat bulat positif <InlineMath math="n" />, **aturan perpangkatan** menghitung limit bagian dalam terlebih dahulu lalu memangkatkannya.
 
 <BlockMath math="\lim_{x \to c} [f(x)]^n = \left[\lim_{x \to c} f(x)\right]^n = L^n" />
 
-Pada aturan ini, <InlineMath math="n" /> adalah bilangan bulat positif.
-
-Untuk pangkat bulat positif <InlineMath math="3" />, nilai limitnya dapat dihitung dari limit bagian dalam:
+Pada pangkat tiga saat <InlineMath math="x \to 2" />, kita hitung limit <InlineMath math="x + 1" /> dulu baru memangkatkannya.
 
 <BlockMath math="\lim_{x\to2}(x+1)^3=(2+1)^3=27" />
 
-### Sifat Akar
-
-Limit dari **akar fungsi** sama dengan **akar** dari limit fungsi:
+Pola yang sama berlaku pada **aturan akar** yang menarik limit ke dalam tanda akar.
 
 <BlockMath math="\lim_{x \to c} \sqrt[n]{f(x)} = \sqrt[n]{\lim_{x \to c} f(x)} = \sqrt[n]{L}" />
 
-**Syarat domain**: Fungsi akar harus terdefinisi untuk input di sekitar titik yang didekati.
-- Jika <InlineMath math="n" /> ganjil: akar real terdefinisi untuk setiap nilai real <InlineMath math="L" />
-- Jika <InlineMath math="n" /> genap: fungsi di dalam akar harus tetap tak negatif di sekitar titik tersebut dan <InlineMath math="L \geq 0" />
+Sebelum menarik limit ke dalam akar, periksa **syarat domain** di sekitar titik yang didekati:
 
-Sebagai pembanding, akar pangkat tiga menerima masukan negatif, sedangkan akar kuadrat real tidak:
+- Jika <InlineMath math="n" /> ganjil, akar real terdefinisi untuk setiap nilai real <InlineMath math="L" />.
+- Jika <InlineMath math="n" /> genap, fungsi di dalam akar harus tetap tak negatif di sekitar titik pendekatan dan <InlineMath math="L \geq 0" />.
+
+Sebagai pembanding, akar pangkat tiga menerima masukan negatif, sedangkan akar kuadrat real menolak nilai negatif.
 
 <BlockMath math="\lim_{x\to-8}\sqrt[3]{x}=\sqrt[3]{-8}=-2" />
 
-## Contoh Penerapan Sifat Limit
+## Penerapan pada Beragam Fungsi
 
-Setiap contoh menerapkan **satu sifat** dan menyebutkannya, sehingga kamu dapat memakai urutan yang sama pada bentuk serupa. Contoh terakhir menunjukkan apa yang berubah ketika ada bentuk akar.
+Setiap contoh berikut menerapkan **satu sifat demi satu sifat** dan menyebutkannya, sehingga kamu bisa memakai urutan yang sama pada polinomial, fungsi rasional, hingga bentuk akar.
 
-### Limit Fungsi Polinomial
-
-Hitung <InlineMath math="\lim_{x \to 2} (3x^2 + 5x - 1)" />.
-
-**Penyelesaian**:
-
-Menggunakan sifat-sifat limit:
+Untuk fungsi **polinomial** saat <InlineMath math="x \to 2" />, pecah dulu memakai aturan jumlah dan selisih, tarik koefisien keluar dengan sifat faktor konstanta, lalu substitusi nilai limitnya.
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to 2} (3x^2 + 5x - 1) \\ &amp;= \lim_{x \to 2} 3x^2 \\ &amp;\quad{}+ \lim_{x \to 2} 5x - \lim_{x \to 2} 1 \end{aligned}" />
 <BlockMath math="= 3 \lim_{x \to 2} x^2 + 5 \lim_{x \to 2} x - 1" />
-<BlockMath math="\begin{aligned}  &amp;= 3(2)^2 + 5(2) - 1 \\ &amp;= 12 + 10 - 1 \\ &amp;= 21 \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;= 3(2)^2 + 5(2) - 1 \\ &amp;= 12 + 10 - 1 \\ &amp;= 21 \end{aligned}" />
 </MathContainer>
 
-### Limit Fungsi Rasional
-
-Hitung <InlineMath math="\lim_{x \to 4} \frac{x\sqrt{x}}{x^2 + 3}" />.
-
-**Penyelesaian**:
-
-Menggunakan sifat pembagian dan perkalian:
+Untuk fungsi **rasional** saat <InlineMath math="x \to 4" />, periksa dulu bahwa limit penyebutnya bukan nol, lalu gunakan aturan pembagian dan perkalian sebelum menyubstitusi <InlineMath math="x = 4" />.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 4} \frac{x\sqrt{x}}{x^2 + 3} = \frac{\lim_{x \to 4} x\sqrt{x}}{\lim_{x \to 4} (x^2 + 3)}" />
 <BlockMath math="= \frac{\lim_{x \to 4} x \cdot \lim_{x \to 4} \sqrt{x}}{\lim_{x \to 4} x^2 + \lim_{x \to 4} 3}" />
+<BlockMath math="= \frac{4 \cdot \sqrt{4}}{4^2 + 3} = \frac{4 \cdot 2}{16 + 3} = \frac{8}{19} \approx 0{,}421" />
 </MathContainer>
 
-Sekarang kita substitusi nilai <InlineMath math="x = 4" />:
+Untuk fungsi **akar** dengan pangkat akar genap <InlineMath math="n = 2" /> saat <InlineMath math="x \to 0" />, hitung limit ekspresi di dalam akar lebih dulu agar yakin hasilnya tidak negatif.
 
 <MathContainer>
-<BlockMath math="\lim_{x\to4}\frac{x\sqrt{x}}{x^2+3}= \frac{4 \cdot \sqrt{4}}{4^2 + 3} = \frac{4 \cdot 2}{16 + 3} = \frac{8}{19}" />
+<BlockMath math="\lim_{x \to 0} (x^2 - 3x + 2) = 0^2 - 3(0) + 2 = 2" />
+<BlockMath math="\lim_{x \to 0} \sqrt{x^2 - 3x + 2} = \sqrt{\lim_{x \to 0} (x^2 - 3x + 2)} = \sqrt{2} \approx 1{,}414" />
 </MathContainer>
 
-Dalam bentuk **desimal**: <InlineMath math="\frac{8}{19} \approx 0{,}421" />
+Karena <InlineMath math="2 > 0" />, syarat domain untuk akar genap terpenuhi sehingga tanda limit sah masuk ke dalam akar kuadrat.
 
-### Limit Fungsi Akar
+## Uji Aturan pada Lima Limit
 
-Hitung <InlineMath math="\lim_{x \to 0} \sqrt{x^2 - 3x + 2}" />.
+Coba kerjakan lima bentuk berikut sambil menyebutkan **sifat limit** pada setiap langkah, lalu cocokkan perhitunganmu dengan jabaran di bawah tiap soal.
 
-**Penyelesaian**:
-
-Menggunakan sifat akar (karena <InlineMath math="n = 2" /> genap, kita perlu memastikan hasil di dalam akar tidak negatif):
+**Soal 1**. Pecah polinomial kuadrat saat <InlineMath math="x \to 3" /> memakai sifat penjumlahan, selisih, dan faktor konstanta.
 
 <MathContainer>
-<BlockMath math="\begin{aligned} &amp;\lim_{x \to 0} \sqrt{x^2 - 3x + 2} \\ &amp;= \sqrt{\lim_{x \to 0} (x^2 - 3x + 2)} \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;\lim_{x \to 3} (2x^2 - 4x + 1) \\ &amp;= 2\lim_{x \to 3} x^2 - 4\lim_{x \to 3} x + \lim_{x \to 3} 1 \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;= 2(3)^2 - 4(3) + 1 \\ &amp;= 18 - 12 + 1 = 7 \end{aligned}" />
 </MathContainer>
 
-Hitung limit di dalam akar terlebih dahulu:
-
-<MathContainer>
-<BlockMath math="\begin{aligned} \lim_{x \to 0} (x^2 - 3x + 2) &amp;= 0^2 - 3(0) + 2 \\ &amp;= 0 - 0 + 2 \\ &amp;= 2 \end{aligned}" />
-</MathContainer>
-
-Karena <InlineMath math="2 > 0" />, kita dapat menggunakan sifat akar:
-
-<BlockMath math="\lim_{x\to0}\sqrt{x^2-3x+2}= \sqrt{2} \approx 1{,}414" />
-
-## Latihan
-
-Setiap soal meminta limit yang memakai satu atau beberapa sifat limit. Tuliskan sifat yang dipakai pada setiap langkah, lalu periksa hasilnya dengan **substitusi langsung** setelah bentuknya disederhanakan.
-
-1. Hitung <InlineMath math="\lim_{x \to 3} (2x^2 - 4x + 1)" />
-
-2. Hitung <InlineMath math="\lim_{x \to 1} \frac{3x + 2}{x^2 + 1}" />
-
-3. Hitung <InlineMath math="\lim_{x \to 4} \sqrt{x + 5}" />
-
-4. Hitung <InlineMath math="\lim_{x \to 2} (x + 1)^3" />
-
-5. Hitung <InlineMath math="\lim_{x \to 0} \frac{5x^2 + 3x}{2x + 1}" />
-
-### Pembahasan
-
-**Soal 1**. Menggunakan **sifat penjumlahan** dan perkalian dengan konstanta:
-
-<MathContainer>
-<BlockMath math="\begin{aligned} &amp;\lim_{x \to 3} (2x^2 - 4x + 1) \\ &amp;= 2\lim_{x \to 3} x^2 \\ &amp;\quad{}- 4\lim_{x \to 3} x + \lim_{x \to 3} 1 \end{aligned}" />
-</MathContainer>
-
-Substitusi <InlineMath math="x = 3" />:
-
-<MathContainer>
-<BlockMath math="\begin{aligned}  &amp;= 2(3)^2 - 4(3) + 1 \\ &amp;= 2(9) - 12 + 1 \\ &amp;= 18 - 12 + 1 \\ &amp;= 7 \end{aligned}" />
-</MathContainer>
-
-**Soal 2**. Menggunakan sifat pembagian:
+**Soal 2**. Gunakan sifat pembagian saat <InlineMath math="x \to 1" /> karena limit penyebutnya bernilai <InlineMath math="2" />, bukan nol.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 1} \frac{3x + 2}{x^2 + 1} = \frac{\lim_{x \to 1} (3x + 2)}{\lim_{x \to 1} (x^2 + 1)}" />
-<BlockMath math="= \frac{3(1) + 2}{1^2 + 1} = \frac{5}{2}" />
+<BlockMath math="= \frac{3(1) + 2}{1^2 + 1} = \frac{5}{2} = 2{,}5" />
 </MathContainer>
 
-Dalam bentuk **desimal**: <InlineMath math="\frac{5}{2} = 2{,}5" />
-
-**Soal 3**. Menggunakan **sifat akar**:
+**Soal 3**. Terapkan sifat akar saat <InlineMath math="x \to 4" /> setelah memastikan ekspresi di dalamnya menuju <InlineMath math="9" /> yang positif.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 4} \sqrt{x + 5} = \sqrt{\lim_{x \to 4} (x + 5)}" />
 <BlockMath math="= \sqrt{4 + 5} = \sqrt{9} = 3" />
 </MathContainer>
 
-**Soal 4**. Menggunakan **sifat perpangkatan**:
+**Soal 4**. Gunakan sifat perpangkatan untuk menarik pangkat tiga keluar dari tanda limit saat <InlineMath math="x \to 2" />.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 2} (x + 1)^3 = \left[\lim_{x \to 2} (x + 1)\right]^3" />
 <BlockMath math="= (2 + 1)^3 = 3^3 = 27" />
 </MathContainer>
 
-**Soal 5**. Menggunakan **sifat pembagian**:
+**Soal 5**. Terapkan sifat pembagian saat <InlineMath math="x \to 0" />. Pembilang menuju <InlineMath math="0" />, tetapi penyebut menuju <InlineMath math="1" /> sehingga hasil baginya terdefinisi.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 0} \frac{5x^2 + 3x}{2x + 1} = \frac{\lim_{x \to 0} (5x^2 + 3x)}{\lim_{x \to 0} (2x + 1)}" />

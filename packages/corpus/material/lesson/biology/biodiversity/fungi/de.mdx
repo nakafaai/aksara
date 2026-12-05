@@ -123,6 +123,8 @@ Die weißen Fäden im Tempeh wachsen an ihren Spitzen, und jede Spitze kann sich
   }}
 />
 
+Jede Gabelung verdoppelt die Zahl der aktiven Spitzen, die Enzyme abgeben und Nährstoffe aufnehmen, sodass sich die Kontaktfläche des Pilzes rasch vervielfacht.
+
 ## Pilze ernähren sich anders als Tiere
 
 Pilze geben Enzyme auf organisches Material ab und nehmen anschließend die **kleineren Moleküle** auf, die bei der Verdauung entstehen. Tiere verdauen Nahrung meist im Körper, während Pflanzen durch Fotosynthese Zucker herstellen.
@@ -137,26 +139,37 @@ Dieser Vorgang heißt **extrazelluläre Verdauung**. Hyphen stellen die Kontaktf
 
 Pilzzellwände enthalten **Chitin**, während pflanzliche Zellwände hauptsächlich aus Zellulose bestehen. Chitin kommt auch im Außenskelett von Insekten vor. Das Material der Zellwand ist eines der Merkmale, anhand derer sich Pilze von Pflanzen unterscheiden lassen.
 
-Nicht jeder Pilz bildet Hyphen. Backhefe lebt als einzelne Zellen von etwa <InlineMath math="5\ \mu\text{m}" /> Länge und vermehrt sich durch **Knospung**.
+Nicht jeder Pilz bildet Hyphen. Backhefe lebt als einzelne Zellen von etwa <InlineMath math="5\ \mu\text{m}" /> Länge und vermehrt sich durch **Knospung**. Verändere unten die Zyklusdauer <InlineMath math="c" />, um zu verfolgen, wie die Tochterknospe bis auf vier Fünftel der Mutterzelle heranwächst.
 
-<CellCutawayLab
-  title={<>Eine Hefezelle knospt</>}
-  description={<>Die Hefezelle ist halbiert. Verschieb die Minuten ihres Zyklus und sieh, wie eine Knospe wächst und der Kern in den Hals wandert.</>}
-  cells={["yeast"]}
+<MathVisual
+  title={<>Knospenwachstum einer Hefezelle im Zellzyklus</>}
+  description={
+    <>
+      Knospenlänge in Mikrometern über <InlineMath math="120\text{ Minuten}" />{" "}
+      für eine wählbare Zyklusdauer <InlineMath math="c" />, verglichen mit der{" "}
+      <InlineMath math="5\ \mu\text{m}" />-Mutterzelle und der{" "}
+      <InlineMath math="4\ \mu\text{m}" />-Trennungsgröße.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 120 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 60, max: 120, value: 90, step: 15, label: "c" },
+    ],
+    objects: [
+      { id: "bud", kind: "function", appearance: "primary", formula: "4 / (1 + exp(-0.08 * (x - 0.5 * c)))", domain: { min: 0, max: 120 } },
+      { id: "mother", kind: "function", appearance: "reference", formula: "5 + 0x", domain: { min: 0, max: 120 } },
+      { id: "target", kind: "function", appearance: "construction", formula: "4 + 0x", domain: { min: 0, max: 120 } },
+    ],
+    readouts: [
+      { key: "at-ninety", formula: "4 / (1 + exp(-0.08 * (90 - 0.5 * c)))" },
+    ],
+  }}
   labels={{
-    choose: "Zelle wählen",
-    cells: {
-      yeast: "Hefe",
-    },
-    facts: {
-      yeast: { nucleus: <>in einer Kernhülle</>, wall: <>Glucan und Chitin</>, power: <>Mitochondrien</> },
-    },
-    minutes: "Minuten im Zyklus",
-    size: <>Länge</>,
-    nucleus: <>Erbgut</>,
-    wall: <>Zellwand</>,
-    power: <>Energie-Organellen</>,
-    viewLabel: "Eine halbierte Zelle mit ihren Organellen",
+    c: <>Zyklusdauer <InlineMath math="c" /> (Minuten)</>,
+    "at-ninety": <>Knospenlänge nach 90 Minuten (µm)</>,
   }}
 />
 
@@ -217,6 +230,8 @@ Zersetzende Pilze bauen Falllaub ab, also schrumpft die Streu. Nimm als einfache
     end: <InlineMath math="6{,}25\ \mathrm{g}" />,
   }}
 />
+
+Nach vier Halbwertszeiten oder sechzehn Wochen bleiben nur <InlineMath math="6{,}25\text{ g}" /> der ursprünglichen <InlineMath math="100\text{ g}" /> Falllaub übrig, während Zersetzerpilze den Rest zurück in Bodenmineralien überführen.
 
 ## Pilze nehmen Nahrung nach äußerer Verdauung auf
 

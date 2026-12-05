@@ -1,6 +1,16 @@
-You're looking for the smallest number of water changes that brings the salinity into the safe range, which means at most <InlineMath math="36\text{ g/L}" />. The plan: see what happens to **the extra salinity** above <InlineMath math="35\text{ g/L}" /> on each change, then count change by change.
+# Given
 
-# What one change does
+A full <InlineMath math="120\text{ liter}" /> tank starts at **<InlineMath math="41\text{ g/L}" />** salinity. Each quick water change (negligible evaporation) removes **<InlineMath math="40\text{ liters}" />** and refills with <InlineMath math="35\text{ g/L}" /> artificial seawater. Fish stay safe between **<InlineMath math="33\text{ g/L}" /> and <InlineMath math="36\text{ g/L}" />**.
+
+# Asked
+
+At least how many water changes are needed to bring the tank's salinity into the safe range for the fish?
+
+# Solution
+
+> Track the excess salinity above <InlineMath math="35\text{ g/L}" /> directly, because replacing one third of the tank with <InlineMath math="35\text{ g/L}" /> water multiplies that excess by two thirds every time.
+
+## What one change does
 
 Removing <InlineMath math="40\text{ liters}" /> leaves <InlineMath math="80\text{ liters}" /> of old water, which is <InlineMath math="\frac{2}{3}" /> of the tank. The other <InlineMath math="\frac13" /> is artificial seawater at <InlineMath math="35\text{ g/L}" />. So the new salinity is a weighted average of the old salinity and <InlineMath math="35" />.
 
@@ -11,7 +21,7 @@ c_{\text{new}}-35 &= \frac{2}{3}\,(c_{\text{old}}-35)
 
 The second line is the key to this problem: **the extra salinity above <InlineMath math="35" /> is multiplied by <InlineMath math="\frac23" /> on every change**. It doesn't shrink by a fixed amount.
 
-# Counting change by change
+## Counting change by change
 
 The extra starts at <InlineMath math="41-35=6" />. The fish are safe once the extra is at most <InlineMath math="36-35=1" />.
 
@@ -40,12 +50,16 @@ The chart below draws the salinity after each change. **The bars shrink more and
   valueLabel="Salinity (g/L)"
 />
 
-# Checking the lower limit
+The fourth bar still sits slightly above the threshold at <InlineMath math="36.19\text{ g/L}" />, leaving the fifth bar (<InlineMath math="35.79\text{ g/L}" />) as the first safe reading below <InlineMath math="36\text{ g/L}" />.
+
+## Checking the lower limit
 
 The refill water is at exactly <InlineMath math="35" />, so the extra always stays positive and **the salinity never drops below <InlineMath math="35\text{ g/L}" />**. The lower limit of <InlineMath math="33\text{ g/L}" /> is never broken, so the fifth change really does make the tank safe.
 
-# A common slip
+## A common slip
 
 If you **assume the salinity drops by <InlineMath math="2\text{ g/L}" /> each time**, a third of the starting extra, it seems to reach <InlineMath math="35" /> after <InlineMath math="3" /> changes. In fact, after <InlineMath math="3" /> changes the salinity is still <InlineMath math="36\frac79\text{ g/L}" />.
 
-So at least <InlineMath math="5" /> water changes are needed.
+# Answer
+
+At least **<InlineMath math="5" />** water changes are required to make the aquarium safe for the fish.

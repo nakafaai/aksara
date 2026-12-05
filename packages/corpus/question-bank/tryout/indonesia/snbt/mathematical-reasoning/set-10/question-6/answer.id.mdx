@@ -1,6 +1,18 @@
-Kamu mencari seluruh uang yang dibayar Dodi: uang muka, biaya administrasi, lima cicilan, dan uang pelunasan. Bagian yang menentukan adalah uang pelunasan, karena **yang dilunasi hanya sisa pokok**, bukan sisa cicilan. Rencananya begini: hitung cicilan, pisahkan bagian pokok di setiap cicilan, cari sisa pokok, lalu tambahkan dendanya.
+# Diketahui
 
-# Cicilan tenor dua belas bulan
+Dodi membeli ponsel seharga <InlineMath math="\text{Rp}6{.}000{.}000{,}00" /> secara kredit bertenor <InlineMath math="12" /> bulan dengan **uang muka <InlineMath math="20\%" /> (<InlineMath math="\text{Rp}1{.}200{.}000{,}00" />), biaya administrasi <InlineMath math="\text{Rp}200{.}000{,}00" />, pokok kredit <InlineMath math="\text{Rp}4{.}800{.}000{,}00" />, dan bunga <InlineMath math="1{,}5\%" /> per bulan**.
+
+Tepat setelah membayar cicilan kelima, Dodi melunasi utangnya dengan membayar sisa pokok ditambah denda <InlineMath math="3\%" /> dari sisa pokok tanpa bunga bulan tersisa.
+
+# Ditanyakan
+
+Berapa seluruh uang yang dikeluarkan Dodi untuk ponsel itu, termasuk uang muka dan biaya administrasi?
+
+# Penyelesaian
+
+> Pisahkan tiap cicilan menjadi bagian pokok dan bunga untuk menemukan sisa pokok setelah bulan kelima, kenakan denda pelunasan hanya pada sisa pokok itu, lalu jumlahkan semua arus kas Dodi.
+
+## Cicilan tenor dua belas bulan
 
 Tenor <InlineMath math="12" /> bulan memakai bunga <InlineMath math="1{,}5\%" /> per bulan dari pokok kredit <InlineMath math="4{.}800{.}000" />.
 
@@ -11,11 +23,12 @@ Tenor <InlineMath math="12" /> bulan memakai bunga <InlineMath math="1{,}5\%" />
 
 Hasilnya sudah kelipatan <InlineMath math="1{.}000" />, jadi **tidak ada pembulatan** pada tenor ini.
 
-# Sisa pokok setelah lima cicilan
+## Sisa pokok setelah lima cicilan
 
-Aturan kelima memecah setiap cicilan menjadi bagian pokok dan bagian bunga. Bagian pokoknya <InlineMath math="\tfrac{4{.}800{.}000}{12}=400{.}000" />, dan sisanya <InlineMath math="72{.}000" /> adalah bunga satu bulan.
+Aturan kelima memecah setiap cicilan menjadi bagian pokok yang sama setiap bulan dan sisanya <InlineMath math="72{.}000" /> sebagai bunga satu bulan.
 
 <BlockMath math="\begin{aligned}
+\text{bagian pokok per cicilan} &= \frac{4{.}800{.}000}{12}=400{.}000\\
 \text{pokok yang sudah dibayar} &= 5\cdot400{.}000=2{.}000{.}000\\
 \text{sisa pokok} &= 4{.}800{.}000-2{.}000{.}000=2{.}800{.}000\\
 \text{uang pelunasan} &= 2{.}800{.}000+3\%\cdot2{.}800{.}000=2{.}884{.}000
@@ -23,7 +36,7 @@ Aturan kelima memecah setiap cicilan menjadi bagian pokok dan bagian bunga. Bagi
 
 Bunga untuk <InlineMath math="7" /> bulan yang belum dijalani **tidak ditagih**, jadi bunga itu tidak ikut dalam uang pelunasan.
 
-# Seluruh uang yang keluar
+## Seluruh uang yang keluar
 
 Jumlahkan **semua pembayaran Dodi dari hari pembelian sampai hari pelunasan**.
 
@@ -33,11 +46,18 @@ Jumlahkan **semua pembayaran Dodi dari hari pembelian sampai hari pelunasan**.
 &= 6{.}644{.}000
 \end{aligned}" />
 
-# Pemeriksaan dengan penghematan
+## Pemeriksaan dengan penghematan
 
-Jika Dodi membayar semua cicilan, totalnya <InlineMath math="1{.}400{.}000+12\cdot472{.}000=7{.}064{.}000" />. Pelunasan dipercepat menghapus bunga <InlineMath math="7\cdot72{.}000=504{.}000" /> tetapi menambah denda <InlineMath math="84{.}000" />. **Penghematannya** <InlineMath math="504{.}000-84{.}000=420{.}000" />, dan memang <InlineMath math="7{.}064{.}000-420{.}000=6{.}644{.}000" />.
+Pelunasan dipercepat menghapus bunga tujuh bulan terakhir dan menggantinya dengan denda <InlineMath math="84{.}000" />, sehingga **penghematan bersihnya** dapat dicek langsung terhadap total kredit penuh.
 
-Grafik berikut membandingkan pelunasan dipercepat dengan membayar semua cicilan. **Pelunasan dipercepat lebih murah <InlineMath math="\text{Rp}420{.}000" />**, karena bunga tujuh bulan hilang dan dendanya jauh lebih kecil.
+<BlockMath math="\begin{aligned}
+\text{total semua cicilan} &= 1{.}400{.}000+12\cdot472{.}000=7{.}064{.}000\\
+\text{bunga yang hilang} &= 7\cdot72{.}000=504{.}000\\
+\text{penghematan bersih} &= 504{.}000-84{.}000=420{.}000\\
+\text{cek total} &= 7{.}064{.}000-420{.}000=6{.}644{.}000
+\end{aligned}" />
+
+Grafik berikut membandingkan total uang Dodi dengan dan tanpa pelunasan dipercepat.
 
 <Chart
   title={<>Seluruh uang Dodi dengan dan tanpa pelunasan dipercepat</>}
@@ -49,13 +69,17 @@ Grafik berikut membandingkan pelunasan dipercepat dengan membayar semua cicilan.
   valueLabel="Uang (rupiah)"
 />
 
-# Pilihan yang keliru
+Selisih tinggi kedua batang menegaskan bahwa **pelunasan dipercepat memangkas pengeluaran sebesar <InlineMath math="\text{Rp}420{.}000" />**, karena bunga tujuh bulan yang terhapus jauh lebih besar daripada denda <InlineMath math="3\%" />.
+
+## Pilihan yang keliru
 
 Setiap pilihan yang keliru **salah menghitung uang pelunasan**.
 
 - <InlineMath math="\text{Rp}6{.}232{.}000{,}00" /> menghitung sisa pokok untuk <InlineMath math="6" /> bulan, padahal setelah cicilan kelima masih ada <InlineMath math="12-5=7" /> bulan.
 - <InlineMath math="\text{Rp}6{.}560{.}000{,}00" /> lupa denda <InlineMath math="3\%" />.
-- <InlineMath math="\text{Rp}6{.}704{.}000{,}00" /> menghitung denda dari pokok kredit awal, yaitu <InlineMath math="3\%\cdot4{.}800{.}000=144{.}000" />.
+- <InlineMath math="\text{Rp}6{.}704{.}000{,}00" /> menghitung denda <InlineMath math="3\%" /> dari pokok kredit awal <InlineMath math="4{.}800{.}000" />, yaitu <InlineMath math="144{.}000" />.
 - <InlineMath math="\text{Rp}7{.}163{.}120{,}00" /> menganggap yang dilunasi adalah sisa cicilan <InlineMath math="7\cdot472{.}000=3{.}304{.}000" /> beserta dendanya, sehingga bunga bulan yang belum dijalani ikut dibayar.
 
-Jadi, seluruh uang yang dikeluarkan Dodi untuk ponsel itu adalah <InlineMath math="\text{Rp}6{.}644{.}000{,}00" />.
+# Jawaban
+
+**Seluruh uang yang dikeluarkan Dodi untuk ponsel itu adalah <InlineMath math="\text{Rp}6{.}644{.}000{,}00" />**.

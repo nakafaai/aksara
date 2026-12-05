@@ -113,9 +113,8 @@ const ItemFieldsSchema = Schema.Struct({
 
 /**
  * Checks that every version of a family has the same interaction structure.
- * The old contract required translations to preserve their format, structure,
- * and answer key, and it still holds: a translation may change words, never
- * the task. If the structure were free to differ, one answer key, one scoring
+ * A translation keeps its item's format, structure, and answer key: it may
+ * change words, never the task. If the structure were free to differ, one answer key, one scoring
  * rule, and one calibrated difficulty could not serve every language of an
  * item. The identifiers, counts, bounds, joint rule, and scoring rules must
  * agree; the labels, the text alternatives, and the units are the words of a

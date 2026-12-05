@@ -135,6 +135,9 @@ export const projectMaterial = Effect.fn("AksaraCorpus.projectMaterial")(
         appLocale,
         artifactLocale: appLocale,
         contentKey,
+        ...(section.evidenceUrls === undefined
+          ? {}
+          : { evidenceUrls: section.evidenceUrls }),
         graph,
         materialKey: source.key,
         order: sectionIndex + 1,

@@ -1,10 +1,24 @@
-You need to know **on which dates the cylinder is swapped**, because the price paid depends on the date of each swap. Here's the plan: find the daily use, find when the gas left on <InlineMath math="1" /> July runs out, find how long one full cylinder lasts, list every swap in July, then add up the prices.
+# Given
 
-# The first swap
+Throughout July (<InlineMath math="31" /> days), Bu Sari uses **<InlineMath math="12\text{ kg}" />** cylinders at the table schedule (<InlineMath math="3\text{ hours}" /> big stove, <InlineMath math="7\text{ hours}" /> small stove). On the morning of <InlineMath math="1" /> July the connected cylinder holds **<InlineMath math="2.5\text{ kg}" />** and was already paid for last month. The cylinder costs <InlineMath math="\text{Rp}196{,}000" /> through <InlineMath math="15" /> July and **<InlineMath math="\text{Rp}224{,}000" /> from <InlineMath math="16" /> July**.
 
-The daily use is <InlineMath math="0.3\cdot3+0.1\cdot7=1.6\text{ kg}" />. On the morning of <InlineMath math="1" /> July, the <InlineMath math="2.5\text{ kg}" /> left is enough for that day, so there's no swap yet. That night <InlineMath math="2.5-1.6=0.9\text{ kg}" /> is left. On the morning of <InlineMath math="2" /> July, <InlineMath math="0.9\text{ kg}" /> is less than <InlineMath math="1.6\text{ kg}" />, so **the first swap happens on <InlineMath math="2" /> July**, and that <InlineMath math="0.9\text{ kg}" /> is lost.
+# Asked
 
-# How long a full cylinder lasts
+What is the total amount Bu Sari pays for cylinder swaps from <InlineMath math="1" /> July through <InlineMath math="31" /> July?
+
+# Solution
+
+> Pin down the first swap date from the <InlineMath math="2.5\text{ kg}" /> starting gas, step forward by seven days per full cylinder, and price each swap at the rate active on that date.
+
+## The first swap
+
+Find the daily gas consumption of both stoves first.
+
+<BlockMath math="0.3\cdot3+0.1\cdot7=1.6\text{ kg}" />
+
+On the morning of <InlineMath math="1" /> July, the <InlineMath math="2.5\text{ kg}" /> left is enough for that day, so there's no swap yet. That night <InlineMath math="2.5-1.6=0.9\text{ kg}" /> is left. On the morning of <InlineMath math="2" /> July, <InlineMath math="0.9\text{ kg}" /> is less than <InlineMath math="1.6\text{ kg}" />, so **the first swap happens on <InlineMath math="2" /> July**, and that <InlineMath math="0.9\text{ kg}" /> is lost.
+
+## How long a full cylinder lasts
 
 A full cylinder stays as long as its gas covers a full day:
 
@@ -16,7 +30,7 @@ So one full cylinder lasts exactly <InlineMath math="7" /> days and is swapped o
 
 The next one would be on day <InlineMath math="37" />, outside July. So there are <InlineMath math="5" /> swaps.
 
-# The price of each swap
+## The price of each swap
 
 A cylinder is paid at the price that applies on the day of the swap. The swaps on <InlineMath math="2" /> July and <InlineMath math="9" /> July still use the old price, <InlineMath math="\text{Rp}196{,}000" />. **The swap on <InlineMath math="16" /> July already uses the new price**, because the new price applies from <InlineMath math="16" /> July, and so do the swaps on <InlineMath math="23" /> July and <InlineMath math="30" /> July.
 
@@ -46,7 +60,7 @@ Check it by tracking all the gas. July uses <InlineMath math="31\cdot1.6=49.6\te
 
 Both totals match, so the list of swaps is right.
 
-# The wrong options
+## The wrong options
 
 Each other option **skips one condition**.
 
@@ -55,4 +69,6 @@ Each other option **skips one condition**.
 - <InlineMath math="\text{Rp}980{,}000" /> ignores the price rise and pays all five swaps at <InlineMath math="\text{Rp}196{,}000" />.
 - <InlineMath math="\text{Rp}840{,}000" /> assumes no gas is lost, so the <InlineMath math="49.6-2.5=47.1\text{ kg}" /> needed fits into <InlineMath math="4" /> cylinders.
 
-So the total paid for cylinder swaps from <InlineMath math="1" /> July to <InlineMath math="31" /> July is <InlineMath math="\text{Rp}1{,}064{,}000" />.
+# Answer
+
+Bu Sari pays a total of **<InlineMath math="\text{Rp}1{,}064{,}000" />** for cylinder swaps in July.

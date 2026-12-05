@@ -1,6 +1,20 @@
+# Given
+
+- Vertical stair height is **<InlineMath math="H=288\text{ cm}" />** with **<InlineMath math="n" /> steps** and **<InlineMath math="n-1" /> treads**.
+- Available space under the stair allows **at most <InlineMath math="480\text{ cm}" /> of horizontal length**.
+- Tread width <InlineMath math="T" /> must be a **whole number of centimeters**, <InlineMath math="R" /> may be fractional, and both rules (<InlineMath math="15\le R\le18" /> and <InlineMath math="62\le2R+T\le66" />) must hold.
+
+# Asked
+
+How many distinct designs <InlineMath math="(n, T)" /> satisfy both rules and fit in the space?
+
+# Solution
+
+> Narrowing the step count first leaves only four cases to test, and each case then passes through the space bound <InlineMath math="(n-1)T\le480" />.
+
 You're counting pairs <InlineMath math="(n, T)" /> that pass three filters: the rise rule, the step rule and the space limit. The plan: first find the possible <InlineMath math="n" />, then the range of <InlineMath math="T" /> for each <InlineMath math="n" />, and finally **cut that range with the space limit, which uses <InlineMath math="n-1" /> treads**.
 
-# The possible numbers of steps
+## The possible numbers of steps
 
 The rise rule asks for <InlineMath math="15\le\tfrac{288}{n}\le18" />.
 
@@ -11,9 +25,13 @@ The rise rule asks for <InlineMath math="15\le\tfrac{288}{n}\le18" />.
 
 So **only <InlineMath math="n=16, 17, 18, 19" /> are possible**.
 
-# The range of tread widths
+## The range of tread widths
 
-The step rule <InlineMath math="62\le2R+T\le66" /> means <InlineMath math="62-2R\le T\le66-2R" />. Since <InlineMath math="T" /> is a whole number, **take the whole numbers inside that range**.
+The step rule <InlineMath math="62\le2R+T\le66" /> rearranges to isolate <InlineMath math="T" />.
+
+<BlockMath math="62-2R\le T\le66-2R" />
+
+Since <InlineMath math="T" /> is a whole number, **take the whole numbers inside that range**.
 
 | <InlineMath math="n" /> | <InlineMath math="2R" /> | Range of <InlineMath math="T" /> | Whole <InlineMath math="T" /> |
 | :---: | :---: | :---: | :---: |
@@ -24,7 +42,7 @@ The step rule <InlineMath math="62\le2R+T\le66" /> means <InlineMath math="62-2R
 
 The fractions are easy to estimate: <InlineMath math="\tfrac{478}{17}" /> is just above <InlineMath math="28" />, <InlineMath math="\tfrac{546}{17}" /> is just above <InlineMath math="32" />, <InlineMath math="\tfrac{602}{19}" /> is about <InlineMath math="31.7" />, and <InlineMath math="\tfrac{678}{19}" /> is about <InlineMath math="35.7" />.
 
-# The space limit
+## The space limit
 
 The floor above doesn't count as a tread, so a stair with <InlineMath math="n" /> steps has <InlineMath math="n-1" /> treads. The space condition is <InlineMath math="(n-1)T\le480" />, so **the tread can be at most <InlineMath math="\tfrac{480}{n-1}" /> wide**.
 
@@ -53,8 +71,12 @@ The chart below counts the choices of <InlineMath math="T" /> for each <InlineMa
   valueLabel="Choices of T"
 />
 
-# Check the traps
+The second bar series confirms that only <InlineMath math="n=16" /> (<InlineMath math="5" /> choices) and <InlineMath math="n=17" /> (<InlineMath math="2" /> choices) survive the <InlineMath math="480\text{ cm}" /> length cap.
+
+## Check the traps
 
 If you count the floor above as a tread, the condition becomes <InlineMath math="nT\le480" />, and **every choice for <InlineMath math="n=17" /> disappears**, leaving only <InlineMath math="5" /> designs. If you forget the upper limit <InlineMath math="2R+T\le66" />, <InlineMath math="n=16" /> picks up <InlineMath math="T=31" /> and <InlineMath math="T=32" />, giving <InlineMath math="9" /> designs. Both are wrong.
 
-So <InlineMath math="7" /> different designs meet both rules and fit in the space.
+# Answer
+
+**There are <InlineMath math="7" /> different designs that meet both rules and fit in the space**.

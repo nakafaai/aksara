@@ -31,11 +31,14 @@ publishes once Nakafa's production renderer draws it.
 - Use a short list for parallel items that do not need cross-column comparison.
 - Use a Markdown table for exact mappings or repeated comparisons. Keep cells
   compact and explain nuanced reasoning outside the table.
-- Use a blockquote only for a real quotation or a clearly identified claim,
-  misconception, or source excerpt that the surrounding prose analyzes. Do not
-  turn ordinary emphasis into decorative quotations. Start with the actual
-  teaching message, without editorial prefixes such as `Quick check:`,
-  `Cek cepat:`, `Kurzer Check:`, `Kurze Kontrolle:`, or `Kurz geprüft:`.
+- Include at least one blockquote (`> ...`) in every lesson and every try-out
+  worked answer to call out a key concept, intuition, or warning a learner must
+  remember (`missing-blockquote` enforces this on changed lessons and answers).
+  State the teaching point straight away with **no editorial prefix and no
+  colon** (`blockquote-editorial-label` blocks labels such as `Ingat bahwa:`,
+  `Konsep kunci:`, `Catatan:`, `Tips:`, `Cek cepat:`, `Key concept:`, `Note:`,
+  `Remember:`, `Quick check:`, `Merke:`, `Hinweis:`, `Wichtig:`, `Tipp:`,
+  `Nota:`, and `Ingat:`). Real source quotations also stay valid blockquotes.
 - Use Mermaid for a sequence, flow, hierarchy, state change, or relationship
   that is materially harder to understand in prose. Do not convert a simple
   list or one-step process into a diagram. Write the chart as static text in
@@ -85,14 +88,15 @@ publishes once Nakafa's production renderer draws it.
   without changing the mathematical meaning. Confirm whether the owning
   component preserves the authored pose or explicitly fits finite content.
   The owning card composes its header, an optional toolbar, the scene body,
-  an actions band, and its footer, separated by full-width lines. The
-  actions band holds the shared scene actions (Play, Reset, Full screen, and
-  Grid on a coordinate scene). Do not add a gizmo or overlay controls on the
-  mathematical subject. The toolbar and the actions band hold only controls,
-  each with its own short label: never a legend, a key such as
-  "A = {red objects}", a readout or a note. Write those words in the footer,
-  and what the reader should try in the description. The footer is written,
-  never generated: see [the card footer](#the-card-footer).
+  an actions band, and at most one optional footer band (structured key-value
+  readouts or a table owned by the component), separated by full-width lines.
+  The actions band holds the shared scene actions (Play, Pause, Stop, Reset,
+  Full screen, and Grid on a coordinate scene). Do not add a gizmo or overlay
+  controls on the mathematical subject. The toolbar and the actions band hold
+  only controls, each with its own short label: never a legend, a key such as
+  "A = {red objects}", a readout or a note. Write what the reader should try
+  in the header description, and never pass a plain-text `footer` prop on a
+  visual card: see [the card footer](#the-card-footer).
   Use the established EvilCharts components, tables, and diagrams when their
   axes, values, comparisons, or structure explain real data more clearly. The
   chart library's own renderer is a data display, not a hand-drawn
@@ -161,47 +165,32 @@ publishes once Nakafa's production renderer draws it.
   a visual. Longer localized text must not clip, overlap, obscure data, or
   detach from the representation it explains.
 
-## The card header and footer talk like a teacher
+## The card header talks like a teacher
 
-A card's title, description and footer talk like a warm teacher showing the
-picture to one student: informal, plain words, short sentences. Say each idea
-so simply first that a young child could follow it, then give the term and the
-notation. Accuracy never drops. The voice gate checks this text like any other
-learning text.
+A card's title and description talk like a warm teacher showing the picture to
+one student: informal, plain words, short sentences. Say each idea so simply
+first that a young child could follow it, then give the term and the notation.
+Accuracy never drops. The voice gate checks this text like any other learning
+text.
 
 ## The card footer
 
-Every visual card (`MathVisual`, charts, `Mermaid`, and every custom lab,
-everything in `FIGURE_NAMES` except `Youtube`) requires an authored footer
-written for that one visual: `footer={<>...</>}` beside `title` and
-`description`, rich text with `<InlineMath />` where it holds math, at most 90
-visible characters, so it reads in one or two lines on a phone. The
-[points gate](verification.md#points-gate) blocks any changed or new page whose
-visual card omits `footer` (`missing-visual-footer`), and `--all` audits the
-whole corpus. It tells the student what to look at in this visual and what it
-means. The footer is never generated and never a template: two figures never
-share a footer sentence, and a revised figure gets a footer that names what
-changed. Live readouts may sit beside it; the written sentence is the part
-every card keeps.
+A `VisualCard` holds at most one optional footer band owned by the component
+itself: either structured key-value readouts (`VisualCardFooter` with
+`VisualCardFacts` / `VisualFact`, or `MathVisual` `readouts`) or a full-width
+`VisualCardTable`. Never stack two footer bands and never pass a plain-text
+`footer={<>...</>}` prop on any Visual Catalog figure (`FIGURE_NAMES`): Nakafa
+renders none. The [lesson voice gate](verification.md#lesson-voice-gate)
+blocks every lesson, article, question, and answer whose visual card passes a
+`footer` prop (`banned-visual-footer`). Put what to look for in the card's
+`description` and surrounding prose, and keep every footer band strictly
+key-value or tabular.
 
-Good footers point at something in this figure, in plain words first:
-
-- `See the dashed edges? Points on them don't count, so the corner (2, 1) is out.`
-- `Follow the pink line: the water stays just as high after it cools down.`
-- `Each dot is one way to spend the money. The shaded dots are the cheaper ones.`
-
-Bad footers say nothing about this figure, repeat its header, sound like a
-textbook, or give away an answer:
-
-- `This graph shows the function.` It points at nothing in the figure.
-- `A quadratic function and its vertex.` It repeats the title.
-- `The boundary is excluded from the solution set.` It is formal and gives the
-  term before the plain idea; say what the dashes mean first.
-- `The answer is the shaded point (15, 15).` In a prompt, a reading or an
-  option a footer tells how to read the figure, never its result.
-
-Write the footer in every locale as its own sentence in that language, in the
-same teacher voice, with the same plain-number and math rules as the header.
+Every `MathVisual` slider declared in `scene.parameters` must visibly drive at
+least one object in `scene.objects` (a dynamic `function`, `parametric`,
+`marker`, `path`, `loop`, `region`, `implicit`, or `surface`). A slider that
+only updates footer readouts without changing the rendered visual is rejected
+by `@nakafa/aksara-contracts` (`formulaScopeIssues`).
 
 ## Math in visual text
 
@@ -377,10 +366,12 @@ perspective never changes the mathematical dimension of an authored object.
 
 Lessons and articles should not become uninterrupted walls of text when a
 meaningful structure or representation would reduce search and comparison
-effort. Tables, blockquotes, and Mermaid diagrams remain review decisions, not
-quotas, and none of them is added merely to make a document look more varied.
-A worked answer follows the visual-first rule of [solutions](solutions.md).
-Lessons also follow the interactive visual rule below.
+effort. Every lesson and try-out worked answer carries at least one core
+blockquote stating a key concept, intuition, or warning directly without a
+prefix label; tables and Mermaid diagrams remain review decisions chosen for
+their teaching job rather than added as decoration. A worked answer follows the
+visual-first rule of [solutions](solutions.md). Lessons also follow the
+interactive visual rule below.
 
 ## Interactive visual in every lesson
 
@@ -438,8 +429,51 @@ designed: it carries a teaching job and never decorates.
   molecules, and machines must match their cited references in parts,
   proportions where stated, labels, and motion.
 - Every visual renders inside its renderer-owned card: a header with a title
-  and description, the scene with its actions, and the footer its author
-  wrote for it ([the card footer](#the-card-footer)).
+  and description, an optional toolbar, the scene with its Play, Pause, Stop,
+  Reset, and Full screen actions, and at most one component-owned structured
+  key-value or tabular footer band ([the card footer](#the-card-footer)).
+- **Single-focus `VisualCardBody` (never mix 3D + charts or p5 + charts).**
+  `VisualCardBody` holds exactly one focused visual representation: a pure 3D
+  scene, a pure p5 simulation, a pure diagram, or a pure chart. Never draw a 2D
+  chart, graph, or curve panel inside a 3D WebGL scene or inside a p5 canvas,
+  and never hand-code bespoke `<svg>` mini-charts. When a 3D or p5 lab needs a
+  synchronized supporting chart (such as a p-V diagram, Boltzmann distribution,
+  reaction-rate curve, or SIR curve), render it with Nakafa's shared EvilCharts
+  components inside `VisualCardFooter` alongside structured readouts so learners
+  always know where to focus.
+- **Sharp GeoGebra-3D clarity for mathematical `CoordinateSystem` vs real-world
+  photorealism for science labs.** Keep mathematical `CoordinateSystem` and
+  `MathVisual` scenes crisp, bright, high-contrast, and easy to read in both
+  light and dark modes with **zero drop shadows** (`shadows={false}` on
+  `CoordinateSystem`): never cast fuzzy grey shadows behind curves, asymptotes,
+  vectors, or points, and never invent half-done manual XYZ axes instead of
+  `CoordinateSystem`. By contrast, every Chemistry, Physics, Biology, and
+  physical tabletop 3D scene or p5 simulation must look like real-world
+  scientific apparatus, anatomy, wildlife, flora, or physical phenomena, never
+  cartoonish toy shapes or raw spheres, cylinders, boxes, cones, or pills. Use
+  verified open-source `.glb`/`.gltf` assets (with provenance and license files)
+  or sculpted PBR geometry with procedural textures, seamless distance-faded
+  horizons (`useHorizonFade`, never a hard cut horizon edge), realistic
+  translucent borosilicate glassware with liquid meniscus and crisp labeled
+  reagent bottles (proper KaTeX or Unicode subscripts, never unlabeled mystery
+  bottles), balanced non-overlapping labels, and labeled curves in `MathVisual`.
+- **Absolute ban on raw 2D photographs or image planes inside 3D and p5 visuals.**
+  Never place raw `.jpg`, `.jpeg`, `.png`, `.webp`, `<img>`, picture frames, or
+  photo-textured planes inside a Three.js scene or p5 canvas (`useTexture`,
+  `TextureLoader`, `ImageLoader`, `loadImage`, or `data:image/` are banned in
+  content visuals outside the existing NASA Blue Marble Earth globe map). Web
+  reference photos exist strictly for studying real-world anatomy, proportions,
+  and coloration so you build real 3D models (verified open-source `.glb` meshes
+  or multi-part sculpted 3D PBR geometry).
+- **Body-scoped error isolation, zero retry flicker, and multi-loop visual
+  verification.** Runtime errors stay isolated inside `VisualCardBody` (never
+  replacing the card header, toolbar, actions, or footer and never causing
+  layout shift or flicker on Retry), and narrow mobile viewports (`320px` to
+  `412px`) fall back cleanly instead of throwing uncaught label-fit errors.
+  Follow deep-module and Vercel composition patterns with zero copy-paste
+  redundancy, and run multiple Playwright visual inspection loops across
+  desktop and mobile in light and dark modes until every frame is sharp, alive,
+  and error-free with working Play, Pause, Stop, and Reset controls.
 - The still frame teaches on its own, because a learner may pause the motion
   or read the page with reduced motion.
 - Be creative inside these limits. A good visual surprises the learner with a

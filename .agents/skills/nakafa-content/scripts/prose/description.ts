@@ -10,16 +10,21 @@ import {
 import type { LessonVoiceIssue } from "#nakafa-content/voice/types";
 
 /**
- * Curriculum and chapter prefixes forbidden in curriculum-neutral descriptions
- * (Rule 17). Descriptions explain the concept directly without naming a single
- * syllabus, form, class, or chapter number.
+ * Curriculum, grade, chapter, and study-notes labels forbidden in
+ * curriculum-neutral lesson metadata (Rule 17). Titles and descriptions name
+ * and explain the concept directly without tying it to one syllabus, form,
+ * class, chapter number, or study-notes wrapper.
  */
 const NUMERIC_PREFIX_PATTERN =
   /\b(?:form|tingkatan|chapter|bab|kelas|klasse|kapitel|jahrgangsstufe)\s+\d+\b/iu;
 const ROMAN_PREFIX_PATTERN =
   /\b(?:Form|Tingkatan|Chapter|Bab|Kelas|Klasse|Kapitel)\s+[IVX]{1,4}\b/u;
+const SPELLED_GRADE_PATTERN =
+  /\b(?:form\s+(?:one|two|three|four|five|six|eins|zwei|drei|vier|fünf|sechs)|tingkatan\s+(?:satu|dua|tiga|empat|lima|enam)|kelas\s+(?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|dua\s+belas)|klasse\s+(?:eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf))\b/iu;
 const LEADING_CURRICULUM_PREFIX_PATTERN =
   /^\s*(?:Nota|KSSM|Kurikulum\s+Merdeka|Merdeka|IGCSE|SPM|SNBT|PT3)\b/iu;
+const TITLE_NOTES_OR_CURRICULUM_PATTERN =
+  /\b(?:notes|nota|catatan|notizen|lernnotizen|lernzettel|kssm|kurikulum\s+merdeka|igcse|spm|snbt|pt3)\b/iu;
 
 /** Word-internal hyphens (rata-rata, x-axis, NumPy-Array) and apostrophes (don't, Newton's). */
 const WORD_INTERNAL_HYPHEN = /(?<=[\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu;
@@ -28,8 +33,8 @@ const WORD_INTERNAL_APOSTROPHE = /(?<=\p{L})['’](?=\p{L})/gu;
 /** Any character left outside letters, digits, spaces, commas, and periods is forbidden. */
 const FORBIDDEN_PUNCTUATION = /[^\p{L}\p{N}\s,.]/gu;
 
-/** One extracted metadata description with its one-based source position. */
-interface ExtractedDescription {
+/** One extracted metadata string field with its one-based source position. */
+interface ExtractedMetadataField {
   readonly column: number;
   readonly line: number;
   readonly value: string;
@@ -90,11 +95,12 @@ function exportedMetadataObject(estree: EstreeNode): Option.Option<EstreeNode> {
   return Option.none();
 }
 
-/** Reads the static `metadata.description` value and its source position, if authored. */
-export function extractMetadataDescription(
-  tree: MdxNode
-): Option.Option<ExtractedDescription> {
-  let found: Option.Option<ExtractedDescription> = Option.none();
+/** Reads one static string property from the exported `metadata` object, if authored. */
+function extractMetadataField(
+  tree: MdxNode,
+  field: "description" | "title"
+): Option.Option<ExtractedMetadataField> {
+  let found: Option.Option<ExtractedMetadataField> = Option.none();
   visitMdxNodes(tree, (node) => {
     if (
       Option.isSome(found) ||
@@ -110,7 +116,7 @@ export function extractMetadataDescription(
     for (const property of metadata.value.properties as readonly EstreeNode[]) {
       if (
         property.type !== "Property" ||
-        staticFieldName(asEstreeNode(property.key)) !== "description"
+        staticFieldName(asEstreeNode(property.key)) !== field
       ) {
         continue;
       }
@@ -130,6 +136,20 @@ export function extractMetadataDescription(
   return found;
 }
 
+/** Reads the static `metadata.description` value and its source position, if authored. */
+export function extractMetadataDescription(
+  tree: MdxNode
+): Option.Option<ExtractedMetadataField> {
+  return extractMetadataField(tree, "description");
+}
+
+/** Reads the static `metadata.title` value and its source position, if authored. */
+export function extractMetadataTitle(
+  tree: MdxNode
+): Option.Option<ExtractedMetadataField> {
+  return extractMetadataField(tree, "title");
+}
+
 /** Returns every distinct forbidden punctuation character found in a description. */
 export function forbiddenDescriptionCharacters(
   text: string
@@ -145,7 +165,7 @@ export function forbiddenDescriptionCharacters(
   );
 }
 
-/** Returns the matched curriculum or chapter prefix, if the description carries one. */
+/** Returns the matched curriculum, grade, or chapter prefix, if the description carries one. */
 export function forbiddenDescriptionPrefix(
   text: string
 ): Option.Option<string> {
@@ -153,6 +173,7 @@ export function forbiddenDescriptionPrefix(
     LEADING_CURRICULUM_PREFIX_PATTERN,
     NUMERIC_PREFIX_PATTERN,
     ROMAN_PREFIX_PATTERN,
+    SPELLED_GRADE_PATTERN,
   ]) {
     const match = pattern.exec(text);
     if (match !== null) {
@@ -160,6 +181,16 @@ export function forbiddenDescriptionPrefix(
     }
   }
   return Option.none();
+}
+
+/** Returns the matched curriculum, grade, chapter, or notes label in a lesson title, if any. */
+export function forbiddenTitleLabel(text: string): Option.Option<string> {
+  const shared = forbiddenDescriptionPrefix(text);
+  if (Option.isSome(shared)) {
+    return shared;
+  }
+  const match = TITLE_NOTES_OR_CURRICULUM_PATTERN.exec(text);
+  return match === null ? Option.none() : Option.some(match[0].trim());
 }
 
 /**
@@ -194,6 +225,48 @@ export function findDescriptionFindings(tree: MdxNode): HeadingFinding[] {
       return findings;
     },
   });
+}
+
+/**
+ * Enforces Rule 17 on `metadata.title`: curriculum-neutral concept titles with
+ * no form/class/chapter number, syllabus name, or study-notes wrapper (`Notes`,
+ * `Nota`, `Catatan`, `Notizen`).
+ */
+export function findTitleMetadataFindings(tree: MdxNode): HeadingFinding[] {
+  return Option.match(extractMetadataTitle(tree), {
+    onNone: () => [],
+    onSome: ({ line, value }) =>
+      Option.match(forbiddenTitleLabel(value), {
+        onNone: () => [],
+        onSome: (label) => [
+          {
+            blocking: true,
+            line,
+            message: `metadata.title uses curriculum, grade, or notes label '${label}'. Lessons are curriculum-neutral: name the concept directly without a form, class, syllabus, chapter, or notes wrapper.`,
+            rule: "metadata-title-prefix",
+          },
+        ],
+      }),
+  });
+}
+
+/** Returns strict `metadata.title` issues in `LessonVoiceIssue` shape. */
+export function findMetadataTitleIssues(
+  source: string,
+  tree: MdxNode = parseLessonMdx(source)
+): LessonVoiceIssue[] {
+  const extracted = extractMetadataTitle(tree);
+  if (Option.isNone(extracted)) {
+    return [];
+  }
+  const { column, line } = extracted.value;
+  const excerpt = (source.split("\n")[line - 1] as string).trim();
+  return Arr.map(findTitleMetadataFindings(tree), ({ rule }) => ({
+    column,
+    excerpt,
+    line,
+    rule,
+  }));
 }
 
 /** Returns strict `metadata.description` issues in `LessonVoiceIssue` shape. */

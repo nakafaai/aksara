@@ -1,12 +1,26 @@
-You're looking for the largest floor area that <InlineMath math="11" /> bags of cement can pour. The plan: turn the bags into dry mix, then **work backwards through the reserve and the shrinkage** to the concrete volume and the floor area.
+# Given
 
-# Dry mix from eleven bags
+- Pak Jaya's neighbor has <InlineMath math="11" /> bags of cement (<InlineMath math="0.025\text{ m}^3" /> each), with ample sand and gravel, mixed in the ratio <InlineMath math="1:2:3" />.
+- Each <InlineMath math="1\text{ m}^3" /> of concrete needs <InlineMath math="1.5\text{ m}^3" /> of dry mix, and **dry mix includes a <InlineMath math="10\%" /> reserve**.
+- The poured floor thickness is <InlineMath math="10\text{ cm}" /> (<InlineMath math="0.1\text{ m}" />).
 
-Cement is <InlineMath math="1" /> of the <InlineMath math="1+2+3=6" /> parts of the dry mix, so **one bag of cement carries** <InlineMath math="6\cdot0.025=0.15\text{ m}^3" /> of dry mix.
+# Asked
+
+The largest <InlineMath math="10\text{-cm}" /> thick floor area that can be poured with <InlineMath math="11" /> bags of cement.
+
+# Solution
+
+> Convert eleven cement bags into total dry mix using the ratio, then reverse the ten-percent reserve and shrinkage factor to find the concrete volume and floor area.
+
+We first translate the <InlineMath math="11" /> bags into available dry mix, then **reverse the reserve allowance and shrinkage rule step by step** until we reach the maximum floor area.
+
+## Dry mix from eleven bags
+
+In the <InlineMath math="1:2:3" /> mix, cement makes up <InlineMath math="1" /> of the <InlineMath math="6" /> total parts, so **one bag of cement carries** <InlineMath math="6\cdot0.025=0.15\text{ m}^3" /> of dry mix.
 
 <BlockMath math="11\cdot0.15=1.65\text{ m}^3" />
 
-# From dry mix to floor area
+## From dry mix to floor area
 
 That <InlineMath math="1.65\text{ m}^3" /> of dry mix **already includes the <InlineMath math="10\%" /> reserve**, so the real need is <InlineMath math="1.65:1.1=1.5\text{ m}^3" />. Every <InlineMath math="1.5\text{ m}^3" /> of dry mix makes <InlineMath math="1\text{ m}^3" /> of concrete, and a floor <InlineMath math="10\text{ cm}" /> thick uses <InlineMath math="0.1\text{ m}^3" /> of concrete per square metre.
 
@@ -27,7 +41,9 @@ The diagram below sums up that whole chain of steps. **Each arrow undoes one rul
     D -->|"divide by 0.1 m"| E["Floor 10 m²"]`}
 />
 
-# The tempting wrong options
+The arrow chain confirms that **both the <InlineMath math="10\%" /> reserve and the <InlineMath math="1.5" /> shrinkage factor divide down in sequence**, turning <InlineMath math="1.65\text{ m}^3" /> of dry mix into exactly <InlineMath math="1\text{ m}^3" /> of concrete and <InlineMath math="10\text{ m}^2" /> of floor.
+
+## The tempting wrong options
 
 Every other option **skips or reverses one step**.
 
@@ -36,4 +52,6 @@ Every other option **skips or reverses one step**.
 - <InlineMath math="16.5\text{ m}^2" /> comes from forgetting both the reserve and the shrinkage.
 - <InlineMath math="22.5\text{ m}^2" /> comes from multiplying the dry mix by <InlineMath math="1.5" /> when it should be divided.
 
-So the largest floor area is <InlineMath math="10\text{ m}^2" />.
+# Answer
+
+The largest <InlineMath math="10\text{-cm}" /> thick floor area that can be poured is **<InlineMath math="10\text{ m}^2" />**.

@@ -1,6 +1,18 @@
-Kamu mencari muatan satu perjalanan dengan tarif terbesar. Kendaraan berat (truk dan bus) paling cepat menghabiskan batas massa, jadi rencananya begini: **pisahkan kasus menurut kendaraan berat yang ikut**, isi sisa tempat dengan kendaraan kecil sebaik mungkin, lalu bandingkan semua kasus.
+# Diketahui
 
-# Kendaraan berat yang mungkin ikut
+Dalam antrean tersedia **<InlineMath math="3" /> truk barang, <InlineMath math="2" /> bus, <InlineMath math="5" /> mobil, dan <InlineMath math="1" /> pikap**. Untuk satu perjalanan, petugas bebas memilih kendaraan mana saja tanpa mengikuti urutan antrean asalkan panjang total tidak melebihi <InlineMath math="40\text{ m}" /> dan massa total tidak melebihi <InlineMath math="30\text{ ton}" />.
+
+Tarif dan ukuran tiap kendaraan tetap sama, yaitu mobil (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ ton}" />, <InlineMath math="\text{Rp}200{.}000{,}00" />), pikap (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ ton}" />, <InlineMath math="\text{Rp}250{.}000{,}00" />), truk (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ ton}" />, <InlineMath math="\text{Rp}850{.}000{,}00" />), dan bus (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ ton}" />, <InlineMath math="\text{Rp}750{.}000{,}00" />).
+
+# Ditanyakan
+
+Berapa pendapatan tarif terbesar yang mungkin diperoleh dari satu perjalanan jika urutan antrean diabaikan?
+
+# Penyelesaian
+
+> Kelompokkan pilihan muatan menurut kendaraan berat yang naik karena truk dan bus paling cepat menghabiskan batas massa, lalu maksimalkan sisa ruang dek dengan mobil dan pikap.
+
+## Kendaraan berat yang mungkin ikut
 
 Antrean berisi <InlineMath math="3" /> truk, <InlineMath math="2" /> bus, <InlineMath math="5" /> mobil, dan hanya <InlineMath math="1" /> pikap. Periksa dulu pasangan kendaraan berat.
 
@@ -12,11 +24,17 @@ Antrean berisi <InlineMath math="3" /> truk, <InlineMath math="2" /> bus, <Inlin
 
 Jadi sebuah perjalanan berisi tanpa kendaraan berat, satu bus, satu truk, atau dua truk. Dua truk sudah membuat massa tepat <InlineMath math="30\text{ ton}" />, sehingga **tidak ada kendaraan lain yang bisa ditambahkan** dan tarifnya <InlineMath math="2\cdot850{.}000=1{.}700{.}000" />.
 
-# Mengisi sisa tempat
+## Mengisi sisa tempat
 
-Lima mobil dan satu pikap bersama-sama memakai <InlineMath math="5\cdot5+6=31\text{ m}" /> dan bermassa <InlineMath math="13\text{ ton}" />. Tanpa kendaraan berat, semuanya muat dan tarifnya <InlineMath math="5\cdot200{.}000+250{.}000=1{.}250{.}000" />.
+Tanpa kendaraan berat, kelima mobil dan satu pikap muat sekaligus karena panjang dan tarif totalnya masih dalam batas.
 
-Dengan satu truk, sisa tempatnya <InlineMath math="30\text{ m}" /> dan <InlineMath math="15\text{ ton}" />. Keenam kendaraan kecil butuh <InlineMath math="31\text{ m}" />, jadi satu mobil harus ditinggal. Menukar satu mobil dengan pikap hanya menambah <InlineMath math="1\text{ m}" /> tetapi menambah tarif <InlineMath math="50{.}000" />, jadi **ambil pikap dan empat mobil**. Untuk truk, empat mobil, dan pikap, hitungannya seperti ini.
+<BlockMath math="\begin{aligned}
+\text{panjang enam kendaraan kecil} &= 5\cdot5+6=31\text{ m}\\
+\text{massa enam kendaraan kecil} &= 5\cdot2+3=13\text{ ton}\\
+\text{tarif tanpa kendaraan berat} &= 5\cdot200{.}000+250{.}000=1{.}250{.}000
+\end{aligned}" />
+
+Dengan satu truk, sisa tempatnya <InlineMath math="30\text{ m}" /> dan <InlineMath math="15\text{ ton}" />. Keenam kendaraan kecil butuh <InlineMath math="31\text{ m}" />, jadi satu mobil harus ditinggal. Menukar satu mobil dengan pikap hanya menambah <InlineMath math="1\text{ m}" /> tetapi menambah tarif <InlineMath math="50{.}000" />, jadi **ambil pikap dan empat mobil**.
 
 <BlockMath math="\begin{aligned}
 \text{panjang} &= 10+4\cdot5+6=36\text{ m}\\
@@ -24,9 +42,11 @@ Dengan satu truk, sisa tempatnya <InlineMath math="30\text{ m}" /> dan <InlineMa
 \text{tarif} &= 850{.}000+4\cdot200{.}000+250{.}000=1{.}900{.}000
 \end{aligned}" />
 
-Dengan satu bus, sisa tempatnya <InlineMath math="28\text{ m}" /> dan <InlineMath math="14\text{ ton}" />. Muatan kecil terbaiknya juga empat mobil dan pikap (<InlineMath math="26\text{ m}" /> dan <InlineMath math="11\text{ ton}" />), sehingga tarifnya <InlineMath math="750{.}000+1{.}050{.}000=1{.}800{.}000" />.
+Dengan satu bus, sisa tempatnya <InlineMath math="28\text{ m}" /> dan <InlineMath math="14\text{ ton}" />. Muatan kecil terbaiknya juga empat mobil dan pikap (<InlineMath math="26\text{ m}" /> dan <InlineMath math="11\text{ ton}" />), sehingga total tarifnya dihitung sebagai berikut.
 
-# Membandingkan semua kasus
+<BlockMath math="\text{tarif dengan satu bus} = 750{.}000+4\cdot200{.}000+250{.}000=1{.}800{.}000" />
+
+## Membandingkan semua kasus
 
 | Kendaraan berat | Tarif terbesar |
 | :---: | :---: |
@@ -35,9 +55,7 @@ Dengan satu bus, sisa tempatnya <InlineMath math="28\text{ m}" /> dan <InlineMat
 | satu bus | <InlineMath math="\text{Rp}1{.}800{.}000{,}00" /> |
 | satu truk | <InlineMath math="\text{Rp}1{.}900{.}000{,}00" /> |
 
-Kasus satu truk menang. Muatan truk, empat mobil, dan pikap memakai <InlineMath math="36\text{ m}\le40\text{ m}" /> dan <InlineMath math="26\text{ ton}\le30\text{ ton}" />, jadi **kedua batas memang dipenuhi**.
-
-Grafik berikut merangkum tabel itu. **Batang satu truk paling tinggi**, karena truk masih menyisakan ruang untuk empat mobil dan pikap, sedangkan dua truk sudah menghabiskan batas massa.
+Kasus satu truk menang. Muatan truk, empat mobil, dan pikap memakai <InlineMath math="36\text{ m}\le40\text{ m}" /> dan <InlineMath math="26\text{ ton}\le30\text{ ton}" />, jadi **kedua batas memang dipenuhi**. Grafik berikut merangkum keempat kasus pada tabel itu.
 
 <Chart
   title={<>Pendapatan tarif tertinggi satu perjalanan menurut kendaraan berat yang ikut</>}
@@ -48,7 +66,9 @@ Grafik berikut merangkum tabel itu. **Batang satu truk paling tinggi**, karena t
   valueLabel="Pendapatan (rupiah)"
 />
 
-# Pilihan yang keliru
+Dari grafik tampak **batang satu truk paling tinggi di <InlineMath math="\text{Rp}1{.}900{.}000" />**, karena satu truk masih menyisakan ruang untuk empat mobil dan satu pikap, sedangkan dua truk langsung mengunci batas massa.
+
+## Pilihan yang keliru
 
 Setiap pilihan yang keliru **melanggar satu batas atau jumlah kendaraan yang tersedia**.
 
@@ -57,4 +77,6 @@ Setiap pilihan yang keliru **melanggar satu batas atau jumlah kendaraan yang ter
 - <InlineMath math="\text{Rp}1{.}850{.}000{,}00" /> mengisi truk dengan kelima mobil, lalu lupa bahwa satu mobil bisa ditukar dengan pikap.
 - <InlineMath math="\text{Rp}2{.}100{.}000{,}00" /> lupa bahwa antrean hanya punya satu pikap (truk dan lima pikap). Nilai yang sama muncul jika panjang diabaikan, karena truk, lima mobil, dan pikap butuh <InlineMath math="41\text{ m}" />.
 
-Jadi, pendapatan tarif terbesar dari satu perjalanan adalah <InlineMath math="\text{Rp}1{.}900{.}000{,}00" />, dari satu truk, empat mobil, dan satu pikap.
+# Jawaban
+
+**Pendapatan tarif terbesar yang mungkin diperoleh dari satu perjalanan adalah <InlineMath math="\text{Rp}1{.}900{.}000{,}00" /> dari satu truk, empat mobil, dan satu pikap**.

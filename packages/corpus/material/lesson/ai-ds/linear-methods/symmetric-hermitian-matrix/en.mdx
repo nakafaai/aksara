@@ -31,7 +31,7 @@ Entry by entry, the Hermitian condition means <InlineMath math="h_{ji}=\overline
 
 On the diagonal, the Hermitian condition gives <InlineMath math="h_{ii}=\overline{h_{ii}}" />, so every diagonal entry is real.
 
-## Real and Complex Inner Products
+### Real and Complex Inner Products
 
 The transpose and conjugate transpose must not be mixed. For <InlineMath math="x\in\mathbb{R}^n" />,
 
@@ -43,7 +43,7 @@ For <InlineMath math="x\in\mathbb{C}^n" />, **use the conjugate transpose**:
 
 In either field, the relevant expression equals zero exactly when <InlineMath math="x=0" />. For a complex vector, <InlineMath math="x^Tx" /> need not even be real, which is why complex geometry uses <InlineMath math="x^Hx" />.
 
-## Quadratic and Hermitian Forms
+### Quadratic and Hermitian Forms
 
 A real symmetric matrix defines the quadratic form
 
@@ -94,7 +94,14 @@ Let <InlineMath math="Hv=\lambda v" /> and <InlineMath math="Hw=\mu w" /> with <
 
 Hence <InlineMath math="(\lambda-\mu)w^Hv=0" />, so <InlineMath math="w^Hv=0" />. With a repeated eigenvalue, arbitrary eigenvectors inside the same eigenspace may fail to be orthogonal. Gram-Schmidt can produce an orthonormal basis within that eigenspace.
 
-For the symmetric matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />, the eigenvalues <InlineMath math="3" /> and <InlineMath math="-1" /> have the eigenvectors <InlineMath math="v_1=(1,1)" /> and <InlineMath math="v_2=(1,-1)" />. Their inner product is <InlineMath math="1-1=0" />, exactly what <InlineMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" /> with <InlineMath math="\lambda_1\neq\lambda_2" /> guarantees.
+Take the following real symmetric matrix with eigenvalues <InlineMath math="3" /> and <InlineMath math="-1" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+<BlockMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" />
+</MathContainer>
+
+Its eigenvectors <InlineMath math="v_1=(1,1)" /> and <InlineMath math="v_2=(1,-1)" /> satisfy <InlineMath math="1-1=0" />, matching the orthogonality guaranteed whenever <InlineMath math="\lambda_1\neq\lambda_2" />.
 
 <MathVisual
   title={<>The eigenvectors for <InlineMath math="3" /> and <InlineMath math="-1" /> are perpendicular</>}
@@ -122,7 +129,13 @@ For the symmetric matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix
   }}
 />
 
-## Spectral Decomposition and Quadratic Geometry
+Even after <InlineMath math="A" /> triples <InlineMath math="v_1" /> and flips the sign of <InlineMath math="v_2" />, both transformed vectors remain locked onto the same perpendicular cross. Symmetry guarantees that distinct eigenactions never tilt one axis toward another.
+
+## Orthonormal Diagonalization
+
+Real eigenvalues and mutually orthogonal eigenspaces fit together into a single **orthonormal eigenbasis** that decouples the entire linear map. In those rotated coordinates, quadratic forms simplify to pure sums of squares and concrete Hermitian matrices diagonalize cleanly by unitary conjugation.
+
+### Spectral Decomposition and Quadratic Geometry
 
 The spectral theorem collects these facts into a complete decomposition:
 
@@ -139,7 +152,11 @@ The columns of <InlineMath math="Q" /> or <InlineMath math="U" /> form an **orth
 
 This formula shows immediately that <InlineMath math="H" /> is positive definite exactly when every eigenvalue is positive.
 
-Take the real symmetric matrix <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> with eigenvalues <InlineMath math="3" /> and <InlineMath math="1" />, and slice the quadratic form <InlineMath math="q(x)=x^TAx" /> along each unit eigenvector. Along <InlineMath math="v_1=(1,1)^T/\sqrt2" />, the slice is the magenta parabola <InlineMath math="3s^2" />. Along <InlineMath math="v_2=(1,-1)^T/\sqrt2" />, the slice is the teal parabola <InlineMath math="s^2" />. So the curvature along each principal axis equals its eigenvalue, and because <InlineMath math="A" /> is symmetric, the two axes are perpendicular.
+Take this real symmetric matrix with eigenvalues <InlineMath math="3" /> and <InlineMath math="1" />:
+
+<BlockMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+Slice the quadratic form <InlineMath math="q(x)=x^TAx" /> along each unit eigenvector. Along <InlineMath math="v_1=(1,1)^T/\sqrt2" />, the slice is the magenta parabola <InlineMath math="3s^2" />. Along <InlineMath math="v_2=(1,-1)^T/\sqrt2" />, the slice is the teal parabola <InlineMath math="s^2" />. So the curvature along each principal axis equals its eigenvalue, and because <InlineMath math="A" /> is symmetric, the two axes are perpendicular.
 
 <MathVisual
   title={<>Slices of the quadratic form <InlineMath math="q(x)=x^TAx" /> along the eigenvectors</>}
@@ -163,7 +180,9 @@ Take the real symmetric matrix <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{p
   }}
 />
 
-## Worked Hermitian Diagonalization
+Compare the steep magenta bowl against the broader teal bowl: the ratio of their curvatures matches the eigenvalue ratio <InlineMath math="3:1" />, and both curves stay strictly nonnegative because both eigenvalues are positive.
+
+### Worked Hermitian Diagonalization
 
 For the earlier matrix
 
@@ -191,7 +210,14 @@ Check the orthogonality and the first eigenvector directly. The normalizing fact
 <BlockMath math="Hu_1=\frac1{\sqrt3}\begin{pmatrix}-2(1+i)+(1+i)\\-(1-i)(1+i)+3\end{pmatrix}=\frac1{\sqrt3}\begin{pmatrix}-(1+i)\\1\end{pmatrix}=u_1" />
 </MathContainer>
 
-Check <InlineMath math="u_1^Hu_2" /> term by term. The first entries give <InlineMath math="\overline{-(1+i)}\,(1+i)/\sqrt{18}=-(1-i)(1+i)/\sqrt{18}=-2/\sqrt{18}" />, and the second entries give <InlineMath math="1\cdot2/\sqrt{18}=2/\sqrt{18}" />. The two terms cancel, so <InlineMath math="u_1^Hu_2=0" />.
+Check <InlineMath math="u_1^Hu_2" /> term by term to see how conjugation enforces orthogonality:
+
+<MathContainer>
+<BlockMath math="\bar u_{11}u_{21}=\frac{\overline{-(1+i)}\,(1+i)}{\sqrt{18}}=-\frac{(1-i)(1+i)}{\sqrt{18}}=-\frac{2}{\sqrt{18}}" />
+<BlockMath math="\bar u_{12}u_{22}=\frac{1\cdot2}{\sqrt{18}}=\frac{2}{\sqrt{18}}" />
+</MathContainer>
+
+The two terms cancel identically, confirming <InlineMath math="u_1^Hu_2=0" />.
 
 <BarChart
   title={<>The two terms of <InlineMath math="u_1^Hu_2" /> cancel</>}
@@ -203,3 +229,5 @@ Check <InlineMath math="u_1^Hu_2" /> term by term. The first entries give <Inlin
   ]}
   chartConfig={{ value: { label: "Inner product term", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+The two equal-and-opposite bars visually confirm why complex inner products conjugate the first factor: conjugating <InlineMath math="u_{11}" /> turns the first term into a real negative contribution that cancels the positive second term down to zero.

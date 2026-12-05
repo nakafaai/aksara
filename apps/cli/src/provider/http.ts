@@ -45,7 +45,7 @@ const PreviewHttpStateSchema = Schema.Struct({
 export type PreviewHttpState = typeof PreviewHttpStateSchema.Type;
 
 /** Authenticated transport around atomically replaced preview state. */
-export interface PreviewHttp {
+interface PreviewHttp {
   /** Ends every open event stream during scoped provider shutdown. */
   readonly close: Effect.Effect<void>;
   /** Answers one loopback HTTP request against one atomic state snapshot. */

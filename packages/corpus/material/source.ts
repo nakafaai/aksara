@@ -15,7 +15,7 @@ export class MaterialCatalogError extends Schema.TaggedError<
  * Where a material catalog comes from: the lesson folders of a checkout, or a
  * catalog a test or preview injects whole.
  */
-export const MaterialOriginSchema = Schema.Union([
+const MaterialOriginSchema = Schema.Union([
   Schema.Struct({ checkoutRoot: Schema.String }),
   Schema.Struct({ sources: Schema.Unknown }),
 ]);

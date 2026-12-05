@@ -48,20 +48,6 @@ type ContentSourceInspectionShape = typeof ContentSourceInspectionSchema.Type;
  */
 export interface ContentSourceInspection extends ContentSourceInspectionShape {}
 
-const HistoricalContentSourceRequestSchema = Schema.Struct({
-  contentKey: ContentKeySchema,
-  rawMdx: Schema.String,
-});
-
-/** Decodes the minimal authenticated historical source-inspection request. */
-const decodeHistoricalContentSourceRequest = Effect.fn(
-  "AksaraCompiler.decodeHistoricalContentSourceRequest"
-)((input: unknown) =>
-  Schema.decodeUnknownEffect(HistoricalContentSourceRequestSchema)(input, {
-    onExcessProperty: "error",
-  })
-);
-
 /** Every expected failure surfaced by lightweight source inspection. */
 export type ContentSourceInspectionError =
   | Effect.Error<ReturnType<typeof createCompilerConfigHash>>
@@ -113,40 +99,6 @@ function parseSource(request: {
     try: () => createProcessor({ format: "mdx" }).parse(request.rawMdx),
   });
 }
-
-/**
- * Reads authenticated historical metadata without applying today's authored
- * source policy. It preserves the exact body bytes for lossless conversion.
- */
-export const inspectHistoricalContentSource = Effect.fn(
-  "AksaraCompiler.inspectHistoricalContentSource"
-)((input: unknown) =>
-  decodeHistoricalContentSourceRequest(input).pipe(
-    Effect.flatMap((request) =>
-      Effect.gen(function* () {
-        yield* enforceContentByteLimit(
-          request.contentKey,
-          "rawMdx",
-          request.rawMdx,
-          MAX_RAW_MDX_BYTES
-        );
-        const tree = yield* parseSource(request);
-        const document = yield* readMetadataDocument(request.contentKey, tree);
-        const bodyMdx = yield* extractAuthoredBody(
-          request.contentKey,
-          request.rawMdx,
-          document.sourceRange
-        );
-        return {
-          bodyMdx,
-          contentKey: request.contentKey,
-          metadata: document.metadata,
-          sourceHash: yield* hashText(request.rawMdx),
-        };
-      })
-    )
-  )
-);
 
 /** Applies every authored-source policy before cache or publication reuse. */
 const validateSourcePolicy = Effect.fn(

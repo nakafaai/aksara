@@ -1,10 +1,22 @@
-Gesucht ist die größte Gesamtstrecke, die noch in das Budget von <InlineMath math="\text{Rp}1{.}900{.}000" /> passt. Der Plan: Prüfe jede Mietdauer ab <InlineMath math="4" /> Tagen, berechne für jedes Paket die weiteste Strecke und nimm die größte. **Eine längere Miete kann sogar mehr Strecke bringen**, also hör nicht bei <InlineMath math="4" /> Tagen auf.
+# Gegeben
 
-# Warum eine längere Miete helfen kann
+Eine Gruppe braucht ein Auto für mindestens **<InlineMath math="4" /> Tage** bei einem Budget von höchstens **<InlineMath math="\text{Rp}1{.}900{.}000" />**. Sie darf länger als <InlineMath math="4" /> Tage mieten und Paket A, B oder C frei wählen, solange die Kosten im Budget bleiben und die Strecke in **ganzen Kilometern** zählt.
+
+# Gesucht
+
+Die weiteste Gesamtstrecke in ganzen Kilometern, die mit diesem Budget möglich ist.
+
+# Lösung
+
+> Weil ab dem fünften Miettag der Rabatt von zwanzig Prozent greift und Paket B täglich zusätzliches Kontingent liefert, verschafft eine längere Mietdauer im selben Budget manchmal mehr Strecke.
+
+Prüfe jede Mietdauer ab <InlineMath math="4" /> Tagen, bestimme je Paket die größte mögliche Strecke und wähle den Höchstwert. **Mehr als vier Tage zu buchen** kann sich auszahlen, also brich nicht zu früh ab.
+
+## Warum eine längere Miete mehr Strecke bringt
 
 Ein zusätzlicher Tag erhöht zwar den Tagesanteil. Ab <InlineMath math="5" /> Tagen wird **der Tagestarif aber um** <InlineMath math="20\%" /> **rabattiert**, und jeder Miettag von Paket B **bringt** <InlineMath math="150\text{ km}" /> **Kontingent dazu**. Zusammen kann das mehr wert sein als die Zusatzkosten, darum musst du jede Mietdauer prüfen.
 
-# Die weiteste Strecke für jede Mietdauer
+## Die weiteste Strecke für jede Mietdauer
 
 Bei Paket A teilst du das restliche Budget nach dem Tagesanteil durch <InlineMath math="1{.}500" />. Bei Paket B teilst du den Rest durch <InlineMath math="3{.}000" /> und addierst dann das Kontingent. So sieht die Rechnung für <InlineMath math="6" /> Tage mit Paket B aus:
 
@@ -24,7 +36,11 @@ Strecken zählen in ganzen Kilometern, also **wird die Mehrstrecke abgerundet** 
 | <InlineMath math="6" /> Tage | <InlineMath math="626\text{ km}" /> | <InlineMath math="973\text{ km}" /> | kostet <InlineMath math="2{.}400{.}000" />, über dem Budget |
 | <InlineMath math="7" /> Tage | <InlineMath math="520\text{ km}" /> | Tagesanteil <InlineMath math="1{.}960{.}000" />, über dem Budget | über dem Budget |
 
-Ab <InlineMath math="7" /> Tagen beträgt der Tagesanteil von Paket B schon <InlineMath math="0{,}8\times7\times350{.}000=1{.}960{.}000" />, mehr als das Budget. Paket A wird immer schlechter, weil sein Tagesanteil weiter steigt. **Die größte Strecke liefert also Paket B** mit <InlineMath math="6" /> Tagen, nämlich <InlineMath math="973\text{ km}" />.
+Ab <InlineMath math="7" /> Tagen erreicht schon der Tagesanteil von Paket B genau <InlineMath math="\text{Rp}1{.}960{.}000" /> und sprengt damit das Budget:
+
+<BlockMath math="0{,}8\times7\times350{.}000=1{.}960{.}000" />
+
+Paket A schrumpft ebenfalls weiter, weil sein Tagesanteil wächst. **Die größte Strecke liefert also Paket B** mit <InlineMath math="6" /> Tagen, nämlich <InlineMath math="973\text{ km}" />.
 
 Das Diagramm fasst diese Tabelle zusammen. **Der Balken von Paket B steigt bis <InlineMath math="6" /> Tage weiter**, verschwindet dann bei <InlineMath math="7" /> Tagen, weil schon die Tageskosten das Budget übersteigen.
 
@@ -40,7 +56,9 @@ Das Diagramm fasst diese Tabelle zusammen. **Der Balken von Paket B steigt bis <
   valueLabel="Strecke (km)"
 />
 
-# Die Budgetgrenze prüfen
+Der höchste Balken gehört eindeutig zu Paket B bei <InlineMath math="6" /> Tagen mit <InlineMath math="973\text{ km}" />, während Paket A nach <InlineMath math="5" /> Tagen fällt und Paket B bei <InlineMath math="7" /> Tagen wegen der Tageskosten aus dem Budget fällt.
+
+## Die Budgetgrenze prüfen
 
 Prüfe die Kosten von Paket B für <InlineMath math="6" /> Tage bei der Antwort und einen Kilometer darüber:
 
@@ -53,4 +71,6 @@ Also passt <InlineMath math="973\text{ km}" /> noch ins Budget, während **ein K
 
 Typische Fehler: Wer bei <InlineMath math="4" /> Tagen aufhört, erhält <InlineMath math="766\text{ km}" />, wer bei <InlineMath math="5" /> Tagen aufhört, erhält <InlineMath math="916\text{ km}" />, und wer <InlineMath math="73{,}3" /> aufrundet, erhält <InlineMath math="974\text{ km}" />, was das Budget sprengt.
 
-Die weiteste Gesamtstrecke der Gruppe beträgt also <InlineMath math="973\text{ km}" />.
+# Antwort
+
+Die weiteste Gesamtstrecke innerhalb des Budgets beträgt **<InlineMath math="973\text{ km}" />** bei einer sechstägigen Miete von Paket B.

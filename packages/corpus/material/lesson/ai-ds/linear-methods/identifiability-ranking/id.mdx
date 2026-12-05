@@ -7,13 +7,13 @@ export const metadata = {
     subject: "Metode Linear AI",
 };
 
-## Identifiabilitas dalam Model Linear
+## Identifiabilitas Parameter
 
-Sebuah parameter dapat diidentifikasi jika data yang tersedia **menentukan nilai parameter secara unik**. Misalkan <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="b \in \mathbb{R}^m" />, dan <InlineMath math="m \geq n" />. Masalah kuadrat terkecil linear adalah
+Sebuah parameter dapat diidentifikasi jika data yang tersedia **menentukan nilainya secara unik**. Misalkan <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="b \in \mathbb{R}^m" />, dan <InlineMath math="m \geq n" />. Masalah kuadrat terkecil linear ditulis sebagai:
 
 <BlockMath math="\min_{x \in \mathbb{R}^n} \|Ax-b\|_2^2" />
 
-Persamaan normal untuk masalah ini adalah
+Persamaan normalnya berbentuk:
 
 <BlockMath math="A^T A x = A^T b" />
 
@@ -24,13 +24,13 @@ Vektor parameter <InlineMath math="x" /> dapat diidentifikasi secara unik tepat 
 <BlockMath math="\ker(A)=\{0\}" />
 </MathContainer>
 
-Kedua pernyataan ini ekuivalen. Jika terdapat <InlineMath math="z \in \ker(A)" /> yang tidak nol, maka
+Kedua pernyataan ini ekuivalen. Jika terdapat <InlineMath math="z \in \ker(A)" /> yang tidak nol, maka:
 
 <BlockMath math="A(x+z)=Ax" />
 
-Kesamaan tersebut menunjukkan bahwa data tidak dapat membedakan <InlineMath math="x" /> dan <InlineMath math="x+z" />. Jika <InlineMath math="\ker(A)=\{0\}" />, maka <InlineMath math="A^TA" /> bersifat definit positif dan masalah kuadrat terkecil memiliki satu peminimum.
+Kesamaan ini menunjukkan bahwa data tidak dapat membedakan <InlineMath math="x" /> dari <InlineMath math="x+z" />. Jika <InlineMath math="\ker(A)=\{0\}" />, matriks <InlineMath math="A^TA" /> bersifat definit positif dan masalah kuadrat terkecil punya tepat satu peminimum.
 
-Sebagai contoh, kedua kolom matriks berikut sama. Hanya jumlah kedua parameter yang memengaruhi prediksi.
+Sebagai contoh konkret, kedua kolom matriks di bawah identik, sehingga hanya jumlah kedua parameter yang memengaruhi prediksi:
 
 <BlockMath math="A=\begin{pmatrix}1&amp;1\\2&amp;2\end{pmatrix},\qquad Ax=\begin{pmatrix}x_1+x_2\\2(x_1+x_2)\end{pmatrix}" />
 
@@ -40,9 +40,20 @@ Sebagai contoh, kedua kolom matriks berikut sama. Hanya jumlah kedua parameter y
 | <InlineMath math="(0,1)^T" /> | <InlineMath math="(1,2)^T" /> |
 | <InlineMath math="(1/2,1/2)^T" /> | <InlineMath math="(1,2)^T" /> |
 
+Menambahkan kelipatan apa pun dari arah ruang nol tidak mengubah prediksi sama sekali:
+
 <BlockMath math="A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}" />
 
-Ambil <InlineMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}" /> dan <InlineMath math="b=(2,2)^T" />. Kolom kedua sama dengan dua kali kolom pertama, jadi data hanya menentukan kombinasi <InlineMath math="x_1+2x_2" />. Fungsi <InlineMath math="\|Ax-b\|^2=2(x_1+2x_2-2)^2" /> bernilai nol di seluruh garis magenta <InlineMath math="x_1+2x_2=2" />, misalnya di titik hijau toska <InlineMath math="(2,0)^T" />, jadi setiap titik di garis itu cocok sama baiknya dan <InlineMath math="x" /> tidak teridentifikasi. Ruas oranye dari titik asal menyentuh garis itu secara tegak lurus di <InlineMath math="x^+=(2/5,4/5)^T" />, jadi itulah pilihan dengan norma terkecil.
+Untuk melihatnya secara visual, ambil matriks desain berperingkat satu beserta vektor targetnya:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}, \qquad b=\begin{pmatrix}2\\2\end{pmatrix}" />
+<BlockMath math="\|Ax-b\|_2^2=2(x_1+2x_2-2)^2" />
+</MathContainer>
+
+Karena kolom kedua dua kali kolom pertama, data hanya menetapkan <InlineMath math="x_1+2x_2" />. Galatnya nol di sepanjang garis magenta <InlineMath math="x_1+2x_2=2" />, termasuk pada titik hijau toska <InlineMath math="(2,0)^T" />, sehingga <InlineMath math="x" /> tidak teridentifikasi.
+
+Ruas oranye dari titik asal bertemu garis itu tegak lurus di <InlineMath math="x^+=(2/5,4/5)^T" />, memilih solusi dengan norma terkecil.
 
 <MathVisual
   title={<>Garis minimizer dan solusi norma terkecil</>}
@@ -70,9 +81,11 @@ Ambil <InlineMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}" /> dan <InlineMa
   }}
 />
 
-## Keunikan Solusi dan Kestabilan Numerik
+Setiap titik pada garis magenta memberi galat nol, menunjukkan secara geometris bagaimana kekurangan peringkat mengubah satu estimasi tunggal menjadi seluruh garis solusi yang sama baiknya. Hanya syarat tambahan norma terkecil yang menunjuk proyeksi tegak lurus ungu <InlineMath math="x^+" />.
 
-Peringkat kolom penuh <Highlight>menjamin peminimum kuadrat terkecil yang unik</Highlight>, tetapi belum menjamin keandalan numerik. Nilai singular tak nol yang sangat kecil dapat membuat estimasi sangat sensitif terhadap perubahan kecil pada data.
+## Keunikan dan Kestabilan
+
+Peringkat kolom penuh <Highlight>menjamin peminimum kuadrat terkecil yang unik</Highlight>, tetapi belum menjamin keandalan numerik. Nilai singular tak nol yang amat kecil bisa membuat estimasi sangat sensitif terhadap perubahan tipis pada data.
 
 | Pertanyaan | Diagnostik | Makna |
 | --- | --- | --- |
@@ -80,26 +93,26 @@ Peringkat kolom penuh <Highlight>menjamin peminimum kuadrat terkecil yang unik</
 | Apakah estimasi ditentukan dengan baik secara numerik? | <InlineMath math="\sigma_n" /> tidak sangat kecil relatif terhadap <InlineMath math="\sigma_1" /> | Gangguan kecil tidak menimbulkan perubahan parameter yang besar. |
 | Seberapa sensitif masalahnya? | <InlineMath math="\kappa_2(A)=\sigma_1/\sigma_n" /> | Bilangan kondisi besar menandakan sensitivitas tinggi. |
 
-Identifiabilitas struktural merupakan sifat aljabar eksak. Identifiabilitas praktis juga bergantung pada skala data, gangguan acak dalam pengukuran, dan toleransi numerik yang digunakan.
+Identifiabilitas struktural adalah sifat aljabar eksak. Identifiabilitas praktis juga bergantung pada skala data, derau pengukuran, dan toleransi numerik yang dipakai.
 
-## Faktorisasi untuk Menentukan Peringkat
+> Peringkat kolom penuh memang menjamin parameter yang unik dalam aritmetika eksak, tetapi nilai singular terkecil yang terlalu kecil tetap bisa menenggelamkan estimasinya dalam derau pengukuran.
 
-Dua **faktorisasi umum dapat menentukan peringkat** tanpa mengandalkan perhitungan determinan yang peka terhadap galat numerik:
+## Faktorisasi Penentu Peringkat
+
+Dua **faktorisasi standar menentukan peringkat matriks** secara andal tanpa bergantung pada determinan yang rapuh terhadap galat pembulatan. Sementara faktorisasi <InlineMath math="\mathrm{LU}" /> biasa ditujukan untuk sistem persegi, matriks desain persegi panjang mengandalkan <InlineMath math="\mathrm{QR}" /> berpivot atau dekomposisi nilai singular:
 
 | Metode | Kekuatan | Penggunaan umum |
 | --- | --- | --- |
 | Faktorisasi <InlineMath math="\mathrm{QR}" /> dengan pivoting kolom | Biasanya lebih murah daripada <InlineMath math="\mathrm{SVD}" /> penuh | Penyelesaian kuadrat terkecil yang cepat dan deteksi peringkat praktis |
 | Dekomposisi nilai singular | Memisahkan arah independen dan skala setiap arah | Mendeteksi nilai singular kecil yang menandakan matriks hampir mengalami defisiensi peringkat |
 
-Faktorisasi <InlineMath math="\mathrm{LU}" /> biasa terutama ditujukan untuk sistem persegi. Untuk matriks desain persegi panjang, peringkat biasanya ditentukan dengan <InlineMath math="\mathrm{QR}" /> berpivot atau <InlineMath math="\mathrm{SVD}" />.
+### Peringkat lewat SVD
 
-## Dekomposisi Nilai Singular
-
-Misalkan <InlineMath math="q=\min(m,n)" />. Setiap matriks <InlineMath math="A \in \mathbb{R}^{m \times n}" /> memiliki dekomposisi nilai singular
+Misalkan <InlineMath math="q=\min(m,n)" />. Setiap matriks <InlineMath math="A \in \mathbb{R}^{m \times n}" /> punya dekomposisi nilai singular:
 
 <BlockMath math="A=U\Sigma V^T" />
 
-Dalam dekomposisi ini, <InlineMath math="U \in \mathbb{R}^{m \times m}" /> dan <InlineMath math="V \in \mathbb{R}^{n \times n}" /> bersifat ortogonal. Matriks <InlineMath math="\Sigma \in \mathbb{R}^{m \times n}" /> memiliki elemen diagonal nonnegatif yang memenuhi
+Di sini <InlineMath math="U \in \mathbb{R}^{m \times m}" /> dan <InlineMath math="V \in \mathbb{R}^{n \times n}" /> ortogonal, sedangkan <InlineMath math="\Sigma \in \mathbb{R}^{m \times n}" /> memuat entri diagonal nonnegatif yang terurut:
 
 <BlockMath math="\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_q \geq 0" />
 
@@ -107,9 +120,16 @@ Peringkat eksak sama dengan **banyaknya nilai singular positif**:
 
 <BlockMath math="\operatorname{rank}(A)=\#\{i:\sigma_i>0\}" />
 
-Untuk <InlineMath math="m \geq n" />, peringkat kolom penuh ekuivalen dengan <InlineMath math="\sigma_n>0" />. Arah parameter yang tidak dapat diidentifikasi oleh data direntang oleh vektor singular kanan yang bersesuaian dengan nilai singular nol, yaitu basis untuk <InlineMath math="\ker(A)" />.
+Untuk <InlineMath math="m \geq n" />, peringkat kolom penuh ekuivalen dengan <InlineMath math="\sigma_n>0" />. Arah parameter yang tidak bisa dibedakan data direntang oleh vektor singular kanan dengan nilai singular nol, membentuk basis bagi <InlineMath math="\ker(A)" />.
 
-Untuk <InlineMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}" />, vektor singular kanan <InlineMath math="v_1=\tfrac1{\sqrt2}(1,1)" /> dipetakan ke <InlineMath math="Av_1=(2\sqrt2,\sqrt2)" /> dengan panjang <InlineMath math="\sigma_1=\sqrt{10}" />, sedangkan <InlineMath math="v_2=\tfrac1{\sqrt2}(1,-1)" /> dipetakan ke <InlineMath math="0" />, jadi <InlineMath math="\sigma_2=0" />. Hanya satu nilai singular yang positif, sehingga <InlineMath math="\operatorname{rank}A=1" />.
+Uji aturan ini pada matriks berperingkat satu beserta vektor singular kanannya:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}, \qquad v_1=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}, \qquad v_2=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix}" />
+<BlockMath math="Av_1=\begin{pmatrix}2\sqrt{2}\\\sqrt{2}\end{pmatrix}, \quad \sigma_1=\sqrt{10}, \qquad Av_2=0, \quad \sigma_2=0" />
+</MathContainer>
+
+Hanya <InlineMath math="\sigma_1" /> yang positif sementara <InlineMath math="\sigma_2=0" />, sehingga <InlineMath math="\operatorname{rank}(A)=1" />.
 
 <MathVisual
   title={<>Satu nilai singular positif berarti peringkat <InlineMath math="1" /></>}
@@ -139,9 +159,11 @@ Untuk <InlineMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}" />, vektor singu
   }}
 />
 
-## Peringkat Eksak dan Peringkat Numerik
+Amati bagaimana <InlineMath math="A" /> meruntuhkan vektor satuan oranye <InlineMath math="v_2" /> tepat ke titik asal sambil meregangkan <InlineMath math="v_1" /> ke garis abu-abu lewat <InlineMath math="(2,1)" />. Karena satu arah masukan ortogonal lenyap sepenuhnya, ruang kolom menyusut menjadi satu garis berperingkat <InlineMath math="1" />.
 
-Jika peringkat eksaknya <InlineMath math="r" /> dengan <InlineMath math="0<r<q" />, maka
+### Ambang Peringkat
+
+Jika peringkat eksaknya <InlineMath math="r" /> dengan <InlineMath math="0<r<q" />, nilai singular sisanya bernilai nol:
 
 <BlockMath math="\sigma_r>0=\sigma_{r+1}=\cdots=\sigma_q" />
 
@@ -152,11 +174,20 @@ Data titik mengambang jarang memuat nol eksak. Peringkat numerik menghitung nila
 <BlockMath math="\operatorname{rank}_{\tau}(A)=\#\{i:\sigma_i>\tau\}" />
 </MathContainer>
 
-Faktor <InlineMath math="c" /> bergantung pada penerapan dan perkiraan besarnya gangguan acak dalam data, sehingga tidak ada satu batas desimal yang berlaku untuk semua masalah. Jika <InlineMath math="A" /> tidak berperingkat penuh, nilai minimum kuadrat terkecil tetap ada, tetapi ada lebih dari satu vektor parameter yang menghasilkan nilai minimum tersebut. Pseudoinvers Moore-Penrose memilih solusi dengan norma paling kecil:
+Faktor <InlineMath math="c" /> mengikuti konteks penerapan dan tingkat derau, jadi tidak ada satu batas desimal yang cocok untuk semua data.
+
+Saat <InlineMath math="A" /> kurang peringkat, nilai minimum kuadrat terkecil tetap ada, tetapi banyak vektor parameter mencapainya sekaligus. Pseudoinvers Moore-Penrose memilih satu solusi unik dengan norma terkecil:
 
 <BlockMath math="x^{\dagger}=V\Sigma^{\dagger}U^T b" />
 
-Ubah satu entri menjadi <InlineMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+\varepsilon\end{pmatrix}" /> dengan <InlineMath math="\varepsilon=10^{-6}" />. Secara eksak <InlineMath math="\det A_\varepsilon=2\varepsilon\neq0" />, jadi peringkatnya <InlineMath math="2" />, tetapi <InlineMath math="\sigma_2=2\varepsilon/\sigma_1\approx6\cdot10^{-7}" />. Dengan toleransi pengukuran <InlineMath math="10^{-4}" />, hanya <InlineMath math="\sigma_1" /> yang dihitung, sehingga peringkat numeriknya <InlineMath math="1" />.
+Ubah satu entri dari contoh berperingkat satu tadi sebesar <InlineMath math="\varepsilon=10^{-6}" />:
+
+<MathContainer>
+<BlockMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+\varepsilon\end{pmatrix}, \qquad \varepsilon=10^{-6}" />
+<BlockMath math="\det A_\varepsilon=2\varepsilon\neq0, \qquad \sigma_2=\frac{2\varepsilon}{\sigma_1}\approx 6\cdot 10^{-7}" />
+</MathContainer>
+
+Aritmetika eksak menghasilkan peringkat <InlineMath math="2" />, tetapi dengan toleransi pengukuran <InlineMath math="10^{-4}" /> hanya <InlineMath math="\sigma_1" /> yang melewati ambang, sehingga peringkat numeriknya turun menjadi <InlineMath math="1" />.
 
 <BarChart
   title={<>Nilai singular <InlineMath math="A_\varepsilon" /> untuk <InlineMath math="\varepsilon=10^{-6}" /></>}
@@ -169,14 +200,16 @@ Ubah satu entri menjadi <InlineMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+
   chartConfig={{ value: { label: "Nilai singular", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
-## Menentukan Peringkat Matriks dengan SVD atau QR
+Perhatikan bahwa batang kedua nyaris tak terlihat di samping nilai singular utama <InlineMath math="\sigma_1" />. Meskipun <InlineMath math="A_\varepsilon" /> secara teoritis dapat dibalik, arah keduanya praktis tidak membawa sinyal di atas derau dan berperilaku layaknya matriks berperingkat satu.
 
-Identitas
+## Menghindari Kuadrat Kondisi
+
+Memasukkan dekomposisi nilai singular ke dalam matriks Gram menghasilkan:
 
 <BlockMath math="A^TA=V(\Sigma^T\Sigma)V^T" />
 
-Identitas ini menunjukkan bahwa kuadrat nilai singular merupakan nilai eigen dari <InlineMath math="A^TA" />. Untuk matriks berperingkat kolom penuh dalam perhitungan numerik, membentuk <InlineMath math="A^TA" /> secara eksplisit akan **menguadratkan bilangan kondisi**:
+Identitas ini menjelaskan mengapa kuadrat nilai singular menjadi nilai eigen bagi <InlineMath math="A^TA" />. Untuk matriks berperingkat kolom penuh pada perhitungan titik mengambang, membentuk <InlineMath math="A^TA" /> secara eksplisit akan **menguadratkan bilangan kondisi**:
 
 <BlockMath math="\kappa_2(A^TA)=\kappa_2(A)^2" />
 
-Karena itu, perangkat lunak numerik biasanya memakai <InlineMath math="\mathrm{SVD}" /> atau *rank-revealing* <InlineMath math="\mathrm{QR}" /> untuk memperkirakan peringkat matriks. Kedua algoritma bekerja langsung pada <InlineMath math="A" />, sehingga tidak menguadratkan bilangan kondisi seperti saat membentuk <InlineMath math="A^TA" />.
+Karena itu, perangkat lunak numerik memakai <InlineMath math="\mathrm{SVD}" /> atau *rank-revealing* <InlineMath math="\mathrm{QR}" /> langsung pada <InlineMath math="A" />. Tanpa membentuk <InlineMath math="A^TA" />, nilai singular kecil tetap terjaga alih-alih kehilangan separuh ketelitian mesin.

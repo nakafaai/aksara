@@ -7,13 +7,11 @@ export const metadata = {
    subject: "Integral",
 };
 
-## Laju Penjualan dan Jumlah Barang yang Terjual
+## Satuan Integral di Ekonomi
 
-Data ekonomi sering menyatakan suatu laju, misalnya jumlah barang yang terjual per bulan atau tambahan biaya untuk setiap unit yang diproduksi. <Highlight>Integral menjumlahkan perubahan tersebut selama selang waktu</Highlight> atau jumlah produksi tertentu.
+Data ekonomi sering menyatakan suatu laju, seperti jumlah barang yang terjual per bulan atau tambahan biaya untuk setiap unit produksi. <Highlight>Integral menjumlahkan seluruh perubahan ini selama selang waktu</Highlight> atau rentang produksi tertentu, sehingga integral laju penjualan tiga bulan menghasilkan total unit yang terjual.
 
-Misalnya, integral dari laju penjualan selama tiga bulan memberikan jumlah barang yang terjual dalam tiga bulan tersebut.
-
-Sumbu horizontal mengikuti variabel integrasi: waktu untuk laju penjualan, atau jumlah produksi untuk biaya marginal. **Satuan integral** merupakan hasil kali satuan kedua sumbu.
+Sumbu horizontal mengikuti variabel integrasi, seperti waktu untuk laju penjualan atau jumlah produksi untuk biaya marginal. **Satuan hasil integral** diperoleh dari hasil kali satuan kedua sumbu.
 
 | Besaran yang diintegralkan | Variabel integrasi | Hasil |
 | --- | --- | --- |
@@ -21,32 +19,35 @@ Sumbu horizontal mengikuti variabel integrasi: waktu untuk laju penjualan, atau 
 | Ribu rupiah per unit | Unit produksi | Ribu rupiah |
 | Ribu rupiah per bulan | Bulan | Ribu rupiah |
 
-## Analisis Penjualan Menggunakan Integral
+## Penjualan dan Pendapatan
 
-Misalkan sebuah perusahaan teknologi meluncurkan smartphone baru. Laju penjualan bulanannya dimodelkan dengan fungsi <InlineMath math="f(t) = 2000\sqrt{t + 1} + 800 \text{ unit}" /> per bulan. Variabel <InlineMath math="t" /> menyatakan waktu dalam bulan setelah peluncuran.
+Integralkan laju penjualan atau laju pertumbuhan pendapatan untuk menghitung **perubahan total** selama beberapa bulan. Pada penjualan hasilnya berupa jumlah barang, sedangkan pada pertumbuhan pendapatan hasilnya berupa uang.
 
-Berapa **total penjualan** dalam <InlineMath math="3 \text{ bulan}" /> pertama? Karena yang diketahui adalah lajunya, kita perlu mengintegralkan fungsi tersebut:
+### Total Penjualan Bulanan
 
-<BlockMath math="S = \int_{0}^{3} (2000\sqrt{t + 1} + 800) \, dt" />
+Sebuah perusahaan teknologi meluncurkan ponsel baru dengan laju penjualan bulanan dalam unit per bulan yang mengikuti rumus berikut, dengan <InlineMath math="t" /> menyatakan waktu dalam bulan setelah peluncuran.
 
-Selesaikan ini dengan memisahkan integralnya terlebih dahulu:
+<BlockMath math="f(t) = 2000\sqrt{t + 1} + 800" />
+
+Untuk menghitung **total penjualan** selama <InlineMath math="3 \text{ bulan}" /> pertama, integralkan laju penjualan dari <InlineMath math="t = 0" /> sampai <InlineMath math="t = 3" /> lalu pisahkan kedua sukunya:
 
 <MathContainer>
+<BlockMath math="S = \int_{0}^{3} (2000\sqrt{t + 1} + 800) \, dt" />
 <BlockMath math="S = \int_{0}^{3} 2000\sqrt{t + 1} \, dt + \int_{0}^{3} 800 \, dt" />
 <BlockMath math="S = 2000 \int_{0}^{3} (t + 1)^{1/2} \, dt + 800t \Big|_{0}^{3}" />
 </MathContainer>
 
-Untuk integral yang mengandung akar, kita bisa gunakan substitusi. Misalkan <InlineMath math="u = t + 1" />, maka <InlineMath math="du = dt" />. Jangan lupa ubah batas integrasinya juga!
+Pada suku akar, gunakan substitusi <InlineMath math="u = t + 1" /> sehingga <InlineMath math="du = dt" />, lalu ubah batasnya dari <InlineMath math="0" /> dan <InlineMath math="3" /> menjadi <InlineMath math="1" /> dan <InlineMath math="4" />:
 
 <MathContainer>
 <BlockMath math="S = 2000 \int_{1}^{4} u^{1/2} \, du + 2400" />
 <BlockMath math="S = 2000 \left[\frac{2}{3}u^{3/2}\right]_{1}^{4} + 2400" />
-<BlockMath math="\begin{aligned} S &amp;= \frac{4000}{3}(8 - 1) + 2400 \\ &amp;= \frac{28000}{3} + \frac{7200}{3} \\ &amp;= \frac{35200}{3} \end{aligned}" />
+<BlockMath math="\begin{aligned} S &amp;= \frac{4000}{3}(8 - 1) + 2400 \\ &amp;= \frac{28000}{3} + \frac{7200}{3} \\ &amp;= \frac{35200}{3} \approx 11733{,}33 \end{aligned}" />
 </MathContainer>
 
-Model kontinu tersebut memprediksi <InlineMath math="S = \frac{35200}{3} \approx 11733{,}33" /> unit smartphone dalam <InlineMath math="3 \text{ bulan}" /> pertama. Jika dinyatakan sebagai jumlah perangkat utuh, hasilnya sekitar <InlineMath math="11733" /> smartphone.
+Model kontinu ini memprediksi sekitar <InlineMath math="11{.}733" /> ponsel terjual dalam <InlineMath math="3 \text{ bulan}" /> pertama.
 
-Integral menjumlahkan sebuah laju. Dengan laju penjualan <InlineMath math="2000\sqrt{t + 1} + 800" /> unit per bulan, batangnya menunjukkan total terjual setelah <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="3" /> bulan, masing-masing dihitung sebagai <InlineMath math="\int_0^t (2000\sqrt{u + 1} + 800)\,du" />. Batang terakhir sekitar <InlineMath math="11.733" /> unit, sama dengan hasil di atas.
+Grafik batang di bawah menampilkan total penjualan akumulatif setelah <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="3" /> bulan dari pengintegralan laju bulanan mulai <InlineMath math="t = 0" />.
 
 <BarChart
   title={<>Total penjualan yang terkumpul dari laju</>}
@@ -56,13 +57,13 @@ Integral menjumlahkan sebuah laju. Dengan laju penjualan <InlineMath math="2000\
   chartConfig={{ value: { label: "Unit terjual", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Analisis Pertumbuhan Pendapatan
+Kenaikan tinggi batang makin besar tiap bulan karena laju penjualan meningkat seiring waktu, hingga mencapai sekitar <InlineMath math="11{.}733" /> unit pada bulan ketiga, persis cocok dengan integral di atas.
 
-Model kedua menyatakan laju pertumbuhan pendapatan sebuah perusahaan rintisan sebagai <InlineMath math="R'(t) = 5000e^{0{,}1t}" /> ribu rupiah per bulan. Variabel <InlineMath math="t" /> menyatakan waktu dalam bulan.
+### Pertumbuhan Pendapatan
 
-Untuk menghitung **total peningkatan pendapatan** dalam <InlineMath math="6 \text{ bulan}" /> pertama, kita integralkan fungsi laju pertumbuhan:
+Model kedua menyatakan laju pertumbuhan pendapatan sebuah perusahaan rintisan sebagai <InlineMath math="R'(t) = 5000e^{0{,}1t}" /> ribu rupiah per bulan, dengan <InlineMath math="t" /> dalam bulan.
 
-Tuliskan peningkatan itu sebagai <InlineMath math="\Delta R=R(6)-R(0)" />. Nilai pendapatan awal tidak diperlukan untuk menghitung **perubahannya**.
+Tuliskan **total peningkatan pendapatan** dalam <InlineMath math="6 \text{ bulan}" /> pertama sebagai <InlineMath math="\Delta R = R(6) - R(0)" />. Kamu tidak perlu tahu pendapatan awalnya untuk menghitung besar perubahannya:
 
 <MathContainer>
 <BlockMath math="\Delta R = \int_{0}^{6} 5000e^{0{,}1t} \, dt" />
@@ -71,28 +72,27 @@ Tuliskan peningkatan itu sebagai <InlineMath math="\Delta R=R(6)-R(0)" />. Nilai
 <BlockMath math="\Delta R = 50000(e^{0{,}6} - 1)" />
 </MathContainer>
 
-Dengan <InlineMath math="e^{0{,}6} \approx 1{,}822" />, maka total peningkatan pendapatan adalah sekitar <InlineMath math="50000 \times 0{,}822 = 41100" /> ribu rupiah atau <InlineMath math="41{,}1 \text{ juta rupiah}" />.
+Dengan <InlineMath math="e^{0{,}6} \approx 1{,}822" />, total peningkatan pendapatannya sekitar <InlineMath math="50000 \times 0{,}822 = 41100" /> ribu rupiah, atau <InlineMath math="41{,}1 \text{ juta rupiah}" />.
 
-## Total Biaya Produksi
+## Biaya Variabel dari Marginal
 
-Dalam bisnis, perusahaan sering perlu memperkirakan biaya produksi. Misalkan biaya marginalnya adalah <InlineMath math="MC(x) = 0{,}3x^2 - 12x + 200" /> ribu rupiah per unit. Variabel <InlineMath math="x" /> menyatakan jumlah unit yang diproduksi.
+Perusahaan sering menaksir biaya produksi dari **biaya marginal** dalam ribu rupiah per unit, dengan <InlineMath math="x" /> menyatakan jumlah unit yang diproduksi.
 
-Untuk mengetahui **total biaya variabel** dalam memproduksi <InlineMath math="20 \text{ unit}" /> pertama, perusahaan mengintegralkan fungsi biaya marginal:
+<BlockMath math="MC(x) = 0{,}3x^2 - 12x + 200" />
 
-<BlockMath math="VC = \int_{0}^{20} (0{,}3x^2 - 12x + 200) \, dx" />
-
-Setelah kita integralkan dan evaluasi, diperoleh:
+Untuk menghitung **total biaya variabel** saat memproduksi <InlineMath math="20 \text{ unit}" /> pertama, integralkan fungsi biaya marginal dari <InlineMath math="0" /> sampai <InlineMath math="20" />:
 
 <MathContainer>
+<BlockMath math="VC = \int_{0}^{20} (0{,}3x^2 - 12x + 200) \, dx" />
 <BlockMath math="VC = \left[0{,}1x^3 - 6x^2 + 200x\right]_{0}^{20}" />
 <BlockMath math="VC = 800 - 2400 + 4000 = 2400" />
 </MathContainer>
 
-Dengan asumsi <InlineMath math="VC(0)=0" />, total biaya variabel untuk memproduksi <InlineMath math="20 \text{ unit}" /> adalah <InlineMath math="2{,}4 \text{ juta rupiah}" />. Biaya tetap terpisah dan tidak termasuk dalam integral ini.
+Dengan asumsi <InlineMath math="VC(0)=0" />, total biaya variabel untuk <InlineMath math="20 \text{ unit}" /> adalah <InlineMath math="2{,}4 \text{ juta rupiah}" />. Biaya tetap dicatat terpisah dan tidak masuk dalam integral ini.
 
 > Dalam penerapan ekonomi, integral mengubah besaran marginal atau laju perubahan menjadi jumlah yang terakumulasi. Misalnya, integral dari biaya marginal memberikan perubahan biaya total.
 
-Perhatikan biaya variabel bertambah. <InlineMath math="VC(x) = 0{,}1x^3 - 6x^2 + 200x" /> setelah <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" />, dan <InlineMath math="20" /> unit adalah <InlineMath math="862{,}5" />, <InlineMath math="1500" />, <InlineMath math="1987{,}5" />, dan <InlineMath math="2400" /> ribu rupiah. Setiap kelompok 5 unit menambah lebih sedikit daripada kelompok sebelumnya, yaitu <InlineMath math="862{,}5" />, <InlineMath math="637{,}5" />, <InlineMath math="487{,}5" />, dan <InlineMath math="412{,}5" />, karena biaya marginal turun menuju nilai minimumnya di <InlineMath math="x = 20" />.
+Grafik batang berikut memantau akumulasi <InlineMath math="VC(x)" /> setelah <InlineMath math="5" />, <InlineMath math="10" />, <InlineMath math="15" />, dan <InlineMath math="20" /> unit, berturut-turut <InlineMath math="862{,}5" />, <InlineMath math="1500" />, <InlineMath math="1987{,}5" />, dan <InlineMath math="2400" /> ribu rupiah.
 
 <BarChart
   title={<>Biaya variabel yang terkumpul pada <InlineMath math="20" /> unit pertama</>}
@@ -102,30 +102,25 @@ Perhatikan biaya variabel bertambah. <InlineMath math="VC(x) = 0{,}1x^3 - 6x^2 +
   chartConfig={{ value: { label: "Biaya variabel (ribu rupiah)", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Analisis Surplus Konsumen
+Setiap tambahan <InlineMath math="5" /> unit menaikkan biaya lebih kecil dari kelompok sebelumnya, dari <InlineMath math="862{,}5" /> turun bertahap ke <InlineMath math="637{,}5" />, <InlineMath math="487{,}5" />, lalu <InlineMath math="412{,}5" /> ribu rupiah, karena biaya marginal menurun menuju minimumnya di <InlineMath math="x = 20" />.
 
-Surplus konsumen juga dapat dihitung dengan integral. Misalkan suatu pasar memiliki fungsi permintaan <InlineMath math="P = 100 - 0{,}5Q" /> dan harga keseimbangan <InlineMath math="60 \text{ rupiah per unit}" />. Kuantitas keseimbangan pada kurva permintaan tersebut diperoleh dari:
+## Surplus Konsumen di Pasar
+
+Surplus konsumen juga dihitung memakai integral. Misalkan suatu pasar memiliki kurva permintaan <InlineMath math="P = 100 - 0{,}5Q" /> dengan harga keseimbangan <InlineMath math="60 \text{ rupiah per unit}" />. Kuantitas keseimbangannya diperoleh dari:
 
 <BlockMath math="\begin{aligned} &amp;60=100-0{,}5Q \\ &amp;\Longrightarrow \\ &amp;Q=80 \end{aligned}" />
 
-Surplus konsumen menjumlahkan, untuk <InlineMath math="80" /> unit yang diperdagangkan, selisih antara kesediaan membayar pembeli menurut kurva permintaan dan harga pasar yang benar-benar mereka bayar:
-
-<BlockMath math="\begin{aligned} CS &amp;= \int_{0}^{80} (100 - 0{,}5Q - 60) \, dQ \\ &amp;= \int_{0}^{80} (40 - 0{,}5Q) \, dQ \end{aligned}" />
-
-Setelah dievaluasi:
+Surplus konsumen menjumlahkan selisih antara kesediaan membayar pembeli dan harga pasar sepanjang <InlineMath math="80" /> unit yang diperdagangkan:
 
 <MathContainer>
+<BlockMath math="\begin{aligned} CS &amp;= \int_{0}^{80} (100 - 0{,}5Q - 60) \, dQ \\ &amp;= \int_{0}^{80} (40 - 0{,}5Q) \, dQ \end{aligned}" />
 <BlockMath math="CS = \left[40Q - 0{,}25Q^2\right]_{0}^{80}" />
 <BlockMath math="CS = 3200 - 1600 = 1600" />
 </MathContainer>
 
-Surplus konsumen sebesar <InlineMath math="1600 \text{ rupiah}" /> mengukur manfaat moneter total yang diperoleh konsumen di atas harga keseimbangan.
+Surplus konsumen sebesar <InlineMath math="1600 \text{ rupiah}" /> mengukur manfaat moneter total yang dinikmati pembeli di atas harga pasar. Karena selisih harganya membentuk **segitiga** beralas <InlineMath math="80" /> dan tinggi <InlineMath math="40" />, kamu dapat memeriksa hasil integral dengan rumus luas segitiga:
 
-Selisih harga membentuk **segitiga**: pada <InlineMath math="Q=0" /> tingginya <InlineMath math="40" /> rupiah per unit, lalu turun ke nol pada <InlineMath math="Q=80" />. Cek hasil integral dengan luas segitiga:
-
-<BlockMath math="CS=\frac12(80)(100-60)=1600" />
-
-Surplus konsumen adalah luas sebuah segitiga. Pembeli mau membayar sampai garis permintaan <InlineMath math="P = 100 - 0{,}5Q" />, tetapi semua membayar harga pasar <InlineMath math="60" />. Selisih keduanya untuk <InlineMath math="80" /> unit pertama membentuk segitiga dengan alas <InlineMath math="80" /> dan tinggi <InlineMath math="40" />: <InlineMath math="\tfrac12 \cdot 80 \cdot 40 = 1600" />, sama dengan hasil integralnya.
+<BlockMath math="CS = \frac{1}{2}(80)(100 - 60) = 1600" />
 
 <MathVisual
   title={<>Surplus konsumen sebagai segitiga</>}
@@ -153,55 +148,38 @@ Surplus konsumen adalah luas sebuah segitiga. Pembeli mau membayar sampai garis 
   }}
 />
 
-## Latihan
+Daerah segitiga berwarna berada tepat di antara garis permintaan dan garis harga keseimbangan hingga titik pasar <InlineMath math="(80, 60)" />. Luas <InlineMath math="1600" /> langsung memvisualisasikan seluruh penghematan pembeli dibanding batas tertinggi kesediaan membayarnya.
 
-Setiap soal memberikan laju seperti biaya marginal atau pendapatan marginal dan meminta jumlah akumulasinya, jadi **integralkan laju** itu pada selang yang diberikan lalu baca hasilnya dalam satuan aslinya.
+## Uji Laju di Model Bisnis
 
-1. Sebuah perusahaan memiliki laju penjualan <InlineMath math="f(t) = 1000 + 500t \text{ unit}" /> per bulan. Hitunglah total penjualan dalam <InlineMath math="6 \text{ bulan}" /> pertama!
+Tiga skenario berikut memberi suatu laju ekonomi dan menanyakan total akumulasinya. Integralkan laju pada selang yang diminta lalu baca jawabannya dalam **satuan aslinya**.
 
-2. Jika biaya marginal suatu produk adalah <InlineMath math="MC(x) = 2x + 50" /> ribu rupiah per unit, berapa total biaya variabel untuk memproduksi <InlineMath math="25 \text{ unit}" />?
-
-3. Fungsi laju pertumbuhan investasi adalah <InlineMath math="I'(t) = 2000e^{0{,}05t}\text{ juta}" /> rupiah per tahun. Hitunglah total pertumbuhan investasi dalam <InlineMath math="4 \text{ tahun}" />!
-
-### Pembahasan
-
-**Soal 1**. Integralkan **fungsi laju penjualan** dari bulan ke-<InlineMath math="0" /> sampai bulan ke-<InlineMath math="6" />. Laju dalam unit per bulan dikalikan selang waktu dalam bulan menghasilkan jumlah unit yang terjual.
-
-<BlockMath math="S = \int_{0}^{6} (1000 + 500t) \, dt" />
-
-Hasilnya adalah:
+**Soal 1**. Sebuah perusahaan memiliki laju penjualan <InlineMath math="f(t) = 1000 + 500t" /> unit per bulan. Integralkan dari bulan ke-<InlineMath math="0" /> sampai bulan ke-<InlineMath math="6" /> untuk menghitung total penjualan <InlineMath math="6 \text{ bulan}" /> pertama:
 
 <MathContainer>
+<BlockMath math="S = \int_{0}^{6} (1000 + 500t) \, dt" />
 <BlockMath math="S = \left[1000t + 250t^2\right]_{0}^{6}" />
 <BlockMath math="S = 6000 + 9000 = 15000" />
 </MathContainer>
 
-Total penjualan dalam <InlineMath math="6 \text{ bulan}" /> adalah <InlineMath math="15{.}000 \text{ unit}" />.
+Total penjualan dalam <InlineMath math="6 \text{ bulan}" /> mencapai <InlineMath math="15{.}000 \text{ unit}" />.
 
-**Soal 2**. Integralkan **fungsi biaya marginal** dari produksi nol sampai <InlineMath math="25" /> unit. Karena biaya marginal dinyatakan dalam ribu rupiah per unit, hasil integral dinyatakan dalam ribu rupiah.
-
-<BlockMath math="VC = \int_{0}^{25} (2x + 50) \, dx" />
-
-Setelah dievaluasi:
+**Soal 2**. Biaya marginal suatu produk adalah <InlineMath math="MC(x) = 2x + 50" /> ribu rupiah per unit. Integralkan dari <InlineMath math="0" /> sampai <InlineMath math="25 \text{ unit}" /> untuk memperoleh total biaya variabelnya:
 
 <MathContainer>
+<BlockMath math="VC = \int_{0}^{25} (2x + 50) \, dx" />
 <BlockMath math="VC = \left[x^2 + 50x\right]_{0}^{25}" />
 <BlockMath math="VC = 625 + 1250 = 1875" />
 </MathContainer>
 
-Total biaya variabel adalah <InlineMath math="1{.}875" /> ribu rupiah atau <InlineMath math="1{,}875 \text{ juta rupiah}" />.
+Dengan <InlineMath math="VC(0)=0" />, total biaya variabelnya adalah <InlineMath math="1{.}875" /> ribu rupiah atau <InlineMath math="1{,}875 \text{ juta rupiah}" />. Biaya tetap ditambahkan terpisah bila ada.
 
-Dengan <InlineMath math="VC(0)=0" />, hasil ini adalah biaya variabel. Jika ada biaya tetap, tambahkan secara terpisah.
-
-**Soal 3**. Akumulasikan laju investasi selama empat tahun. Antiturunan eksponensial memerlukan pembagian dengan koefisien waktu, yaitu <InlineMath math="0{,}05" />.
-
-<BlockMath math="\Delta I = \int_{0}^{4} 2000e^{0{,}05t} \, dt" />
-
-Hasilnya adalah:
+**Soal 3**. Laju pertumbuhan investasi mengikuti <InlineMath math="I'(t) = 2000e^{0{,}05t}" /> juta rupiah per tahun. Akumulasikan laju ini selama <InlineMath math="4 \text{ tahun}" /> dengan membagi antiturunan eksponensialnya dengan koefisien <InlineMath math="0{,}05" />:
 
 <MathContainer>
+<BlockMath math="\Delta I = \int_{0}^{4} 2000e^{0{,}05t} \, dt" />
 <BlockMath math="\Delta I = 2000 \left[\frac{e^{0{,}05t}}{0{,}05}\right]_{0}^{4}" />
 <BlockMath math="\begin{aligned} \Delta I &amp;= 40000(e^{0{,}2} - 1) \\ &amp;\approx 40000(0{,}2214) \\ &amp;\approx 8856 \end{aligned}" />
 </MathContainer>
 
-Total **pertumbuhan investasi** dalam <InlineMath math="4 \text{ tahun}" /> adalah sekitar <InlineMath math="8{,}86 \text{ miliar}" /> rupiah.
+Total **pertumbuhan investasi** selama <InlineMath math="4 \text{ tahun}" /> mencapai sekitar <InlineMath math="8{,}86 \text{ miliar}" /> rupiah.

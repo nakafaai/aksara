@@ -3,10 +3,14 @@ import { Option } from "effect";
 import { parseLessonMdx } from "#nakafa-content/mdx/parse";
 import {
   extractMetadataDescription,
+  extractMetadataTitle,
   findDescriptionFindings,
   findMetadataDescriptionIssues,
+  findMetadataTitleIssues,
+  findTitleMetadataFindings,
   forbiddenDescriptionCharacters,
   forbiddenDescriptionPrefix,
+  forbiddenTitleLabel,
 } from "#nakafa-content/prose/description";
 
 /** Wraps one description expression in a lesson metadata export. */
@@ -189,5 +193,73 @@ describe("findDescriptionFindings", () => {
       findMetadataDescriptionIssues("## Heading\n\nBody.\n"),
       []
     );
+  });
+});
+
+describe("findTitleMetadataFindings", () => {
+  it("accepts curriculum-neutral titles and protects nearby domain terms", () => {
+    for (const title of [
+      "Trigonometric Functions and Identities",
+      "Median dan Kelas Modus Data Kelompok",
+      "Median dan Kelas Mod bagi Data Terkumpul",
+      "Geraden der Form x = k",
+      "Standard Form and Scientific Notation",
+      "Fungsi Trigonometri dan Identitas",
+    ]) {
+      const source = `export const metadata = {\n  title: "${title}",\n};\n\n## Intro\n\nBody.\n`;
+      const tree = parseLessonMdx(source);
+      assert.deepStrictEqual(
+        Option.map(extractMetadataTitle(tree), ({ value }) => value),
+        Option.some(title)
+      );
+      assert.deepStrictEqual(forbiddenTitleLabel(title), Option.none(), title);
+      assert.deepStrictEqual(findTitleMetadataFindings(tree), [], title);
+      assert.deepStrictEqual(findMetadataTitleIssues(source), [], title);
+    }
+    assert.deepStrictEqual(
+      findTitleMetadataFindings(parseLessonMdx("## Heading\n\nBody.\n")),
+      []
+    );
+    assert.deepStrictEqual(
+      findMetadataTitleIssues("## Heading\n\nBody.\n"),
+      []
+    );
+  });
+
+  it("rejects form, grade, chapter, syllabus, and notes labels across all four locales", () => {
+    const cases = [
+      ["Trigonometric Functions Notes for Form Five", "Form Five"],
+      ["Catatan Fungsi Trigonometri Tingkatan Lima", "Tingkatan Lima"],
+      ["Nota Biologi Sel dan Organisasi Sel Tingkatan Empat", "Nota"],
+      ["Linearisierung für Form Vier", "Form Vier"],
+      ["Ecosystem Notes", "Notes"],
+      ["Lernnotizen zur Zellbiologie", "Lernnotizen"],
+      ["KSSM Chemical Equilibrium", "KSSM"],
+      ["Fungsi Kuadrat Kelas Sebelas", "Kelas Sebelas"],
+      ["Analytische Geometrie Klasse Elf", "Klasse Elf"],
+    ] as const;
+    for (const [title, expectedLabel] of cases) {
+      const source = `export const metadata = {\n  title: "${title}",\n};\n\n## Intro\n\nBody.\n`;
+      const tree = parseLessonMdx(source);
+      assert.deepStrictEqual(
+        forbiddenTitleLabel(title),
+        Option.some(expectedLabel),
+        title
+      );
+      assert.deepStrictEqual(
+        findTitleMetadataFindings(tree).map(({ blocking, line, rule }) => [
+          rule,
+          blocking,
+          line,
+        ]),
+        [["metadata-title-prefix", true, 2]],
+        title
+      );
+      assert.deepStrictEqual(
+        findMetadataTitleIssues(source).map(({ line, rule }) => [line, rule]),
+        [[2, "metadata-title-prefix"]],
+        title
+      );
+    }
   });
 });

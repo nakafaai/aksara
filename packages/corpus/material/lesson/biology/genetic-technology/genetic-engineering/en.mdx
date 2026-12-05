@@ -1,0 +1,308 @@
+export const metadata = {
+  title: "Genetic Engineering and Biotechnology",
+  description:
+    "Recombinant human insulin from bacterial plasmids, genetically modified crops, PCR amplification, and DNA band matching through gel electrophoresis.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Genetic Technology",
+};
+
+## Tools of Genetic Engineering
+
+Imagine snipping one recipe out of a giant cookbook and taping it into a tiny pocket notebook that a fast chef copies all day. **Genetic engineering** works in the same spirit by moving a useful gene from one organism into another.
+
+An organism whose DNA is changed this way is a **genetically modified organism (GMO)**, and DNA combining genes from two sources is **recombinant DNA**. **Biotechnology** is the broader field of using living things, or parts of them, to make helpful products or solve practical problems.
+
+Transferring a gene takes three exact tools. A **restriction enzyme** acts as molecular scissors, cutting DNA at one specific base sequence. **DNA ligase** acts as molecular glue, sealing two cut pieces into one strand. Remember never to mix those two roles up: restriction enzymes cut, while ligase joins.
+
+> Cutting both the target gene and the plasmid with the same restriction enzyme creates matching sticky ends that pair up before DNA ligase seals them.
+
+The third tool is a **vector** that carries the gene into a host cell, usually a small bacterial DNA ring called a **plasmid**. [Bacteria](/en/subjects/biology/biodiversity/bacteria) copy plasmids at every division and read human genes with the same genetic code. Open the bacterium below and spot the plasmid beside the nucleoid.
+
+<BacteriaStructureLab
+  title={<>Inside the Bacterium That Hosts a New Gene</>}
+  description={
+    <>
+      A rod-shaped bacterium like Escherichia coli, cut open. The tangled
+      nucleoid holds its main DNA, and the small ring beside it is a plasmid.
+    </>
+  }
+  labels={{
+    chooseMode: "Choose a view",
+    focusLabel: "Look at",
+    takeawayLabel: "Why it matters",
+    viewLabel: "Model of a bacterium with its nucleoid and plasmid",
+    items: [
+      {
+        tab: "Shape",
+        scene: { kind: "shape", bacillusLabel: "Bacillus" },
+        caption: <>Escherichia coli is a bacillus, a rod about <InlineMath math="2\ \mu\text{m}" /> long.</>,
+        focus: <>A whole bacterium is one cell, so one cell that takes up a new gene can grow into a whole colony.</>,
+        takeaway: <>Every daughter cell of that one cell carries the new gene too.</>,
+      },
+      {
+        tab: "Inside",
+        scene: { kind: "structure", nucleoidDnaLabel: "Nucleoid DNA" },
+        caption: <>The nucleoid holds the main chromosome. The small ring beside it is a plasmid, and the granules are ribosomes.</>,
+        focus: <>A plasmid is small and separate, so a gene can be cut into it and the ring put back into a cell.</>,
+        takeaway: <>Ribosomes read the gene on the plasmid and build its protein.</>,
+      },
+    ],
+  }}
+/>
+
+Because the plasmid floats apart from the main chromosome, scientists can splice a new gene into that ring without breaking the bacterium's survival genes. Once inside, the cell's own ribosomes read the inserted recipe and build the new protein.
+
+## Making Insulin with Bacteria
+
+People with certain forms of diabetes cannot make enough **insulin**, the hormone that lowers blood glucose. Insulin once had to be extracted from pig and cattle pancreases. Today, **recombinant human insulin** made by bacteria matches the human amino acid sequence exactly.
+
+Building an insulin factory follows the three tools in order:
+
+1. Cut the **human insulin gene** out of human DNA using a restriction enzyme.
+2. Open a bacterial plasmid with **the same restriction enzyme** so both pieces expose matching single-stranded sticky ends.
+3. Mix the gene and open plasmid so their sticky ends pair up, then seal the joins with **DNA ligase**.
+4. Insert the recombinant plasmids into bacteria and select the cells that actually took one up.
+5. Grow the selected bacteria in a large fermenter, then extract and purify the human insulin they produce.
+
+If a student accidentally cuts the gene with one enzyme and the plasmid with a different enzyme, their sticky ends will not match and the gene cannot slot into the ring. Trace how the single-enzyme pipeline flows below.
+
+<Mermaid
+  title={<>From Human Gene to Insulin in a Vial</>}
+  description={<>The order of the steps that turn one human gene into insulin made by bacteria.</>}
+  chart={`flowchart TD
+    A["Insulin gene cut from human DNA"] --> C["Gene joined into plasmid by ligase"]
+    B["Plasmid cut by the same enzyme"] --> C
+    C --> D["Recombinant plasmid enters a bacterium"]
+    D --> E["Bacteria multiply in a fermenter"]
+    E --> F["Insulin extracted and purified"]`}
+/>
+
+That five-step pipeline scales up because bacteria divide rapidly. One Escherichia coli cell splits into two roughly every <InlineMath math="20" /> minutes at <InlineMath math="37^\circ\text{C}" />, and **every daughter cell inherits a copy of the plasmid**. Drag the time slider below to watch one recombinant cell grow into a colony.
+
+<BinaryFissionLab
+  title={<>One Recombinant Bacterium Becomes a Colony</>}
+  description={
+    <>
+      A single cell of Escherichia coli on agar, splitting about every{" "}
+      <InlineMath math="20" /> minutes. Every new cell carries the plasmid
+      with the insulin gene.
+    </>
+  }
+  labels={{
+    cells: <>Cells</>,
+    generations: <>Generations</>,
+    minutes: "Minutes",
+    viewLabel: "A colony of Escherichia coli growing by binary fission",
+  }}
+/>
+
+Work out the numbers for one recombinant bacterium doubling every <InlineMath math="20" /> minutes. First count the doublings in <InlineMath math="2" /> hours and in <InlineMath math="10" /> hours, then raise <InlineMath math="2" /> to that power:
+
+<MathContainer>
+<BlockMath math="n = \frac{120\text{ min}}{20\text{ min}} = 6, \qquad N = 2^6 = 64" />
+<BlockMath math="n = \frac{600\text{ min}}{20\text{ min}} = 30, \qquad N = 2^{30} = 1{,}073{,}741{,}824 \approx 1.07 \times 10^9" />
+</MathContainer>
+
+At <InlineMath math="120" /> minutes, the colony lab confirms <InlineMath math="6" /> generations and <InlineMath math="64" /> cells. By <InlineMath math="10" /> hours, a single starter cell becomes over a billion microscopic factories. If a fermenter starts with <InlineMath math="100" /> bacteria that double every <InlineMath math="30" /> minutes, <InlineMath math="3" /> hours give <InlineMath math="6" /> doublings and <InlineMath math="100 \times 2^6 = 6{,}400" /> cells.
+
+## Modified Organisms and Biotech
+
+Genetic engineering powers far more than insulin vials. It reaches farm crops, food nutrition, industrial enzymes, environmental cleanups, and medical therapies, which is why **biosafety rules weigh every benefit against its risks**.
+
+### Modified Crops and Foods
+
+When an organism receives a gene for a new trait, it becomes a GMO, and food made from it is **genetically modified food (GMF)**. GMOs are not only crops: bacteria, animals, and plants can all be genetically modified.
+
+| GMO | Gene added | New trait |
+| :--- | :--- | :--- |
+| Bt maize and Bt cotton | A toxin gene from Bacillus thuringiensis | Kills caterpillars that eat the crop, reducing insecticide sprays |
+| Golden rice | Genes that make beta-carotene in the grain | Supplies vitamin A, which plain rice lacks |
+| Herbicide-tolerant soybean | A gene that lets the plant survive one herbicide | Lets farmers clear weeds without harming the crop |
+| Fast-growing salmon | A growth hormone gene from another salmon species | Reaches market size sooner |
+| Insulin bacteria | The human insulin gene | Produces human insulin inside a fermenter |
+
+The benefits include **higher yields, fewer chemical sprays, richer nutrition, and affordable medicine**. Yet every case requires careful checks. Pollen can carry an inserted gene to wild relatives, pests can evolve resistance to Bt toxin, and new food proteins need allergy testing before release under laws like Malaysia's **Biosafety Act 2007**.
+
+### Fields and Gene Therapy
+
+Biotechnology is much older than genetic engineering. Fermenting tempeh with mould or yogurt with bacteria already puts living microbes to work, while genetic engineering is the modern branch that edits DNA directly.
+
+| Field | Example | What the living thing does |
+| :--- | :--- | :--- |
+| Medicine | Insulin and hepatitis B vaccine | Bacteria or yeast build human or viral proteins |
+| Agriculture | GM crops and oil palm tissue culture | Plants carry a new trait, or one plant clones into thousands |
+| Industry | Enzymes in washing powder | Microbes make enzymes that break down protein and fat stains |
+| Environment | Cleaning oil spills | Bacteria break oil into harmless compounds |
+| Forensics | DNA profiling | DNA identifies a person from a tiny blood or hair trace |
+
+In medicine, **gene therapy** treats a genetic disease at its root by placing a working gene copy into a patient's cells with a harmless viral vector. Because released genes cannot be recalled and DNA profiles carry private family data, every use needs clear evidence and oversight.
+
+## Copying DNA with PCR
+
+A single hair or dried drop of blood holds far too little DNA to analyse directly. Think of the **polymerase chain reaction (PCR)** as a molecular photocopier that turns one faint page into millions of clear copies inside a few hours.
+
+Every PCR cycle repeats three temperature steps. Heating to about <InlineMath math="95^\circ\text{C}" /> unzips both DNA strands, cooling lets short primers lock onto the target start, and warming to <InlineMath math="72^\circ\text{C}" /> lets heat-stable DNA polymerase build each new strand. Drag the slider below to watch one copying round.
+
+<DnaHelixLab
+  title={<>One PCR Cycle Copies Both Strands</>}
+  description={
+    <>
+      A stretch of <InlineMath math="20" /> base pairs opens from one end, and
+      new nucleotides pair with each old strand: A with T, and C with G.
+    </>
+  }
+  sequence="GATTACACGTGCATGCAATG"
+  copy
+  labels={{
+    copy: "Copying",
+    copied: <>Base pairs copied</>,
+    length: <>Base pairs</>,
+    span: <>Length</>,
+    turns: <>Turns</>,
+    viewLabel: "A DNA double helix being copied strand by strand",
+  }}
+/>
+
+Because each original strand builds a matching partner (A pairing with T, and C with G), one double helix becomes two identical copies every cycle. Do not make the linear mistake of adding a fixed number per cycle: PCR **doubles what is already there**, giving <InlineMath math="2^n" /> copies from one starter stretch after <InlineMath math="n" /> cycles.
+
+<FunctionChart
+  a={2}
+  p={1}
+  mode="discrete"
+  n={11}
+  title={<>Copies of One DNA Stretch after Each PCR Cycle</>}
+  description={
+    <>
+      The model <InlineMath math="f(x) = 1 \cdot 2^x" />, where{" "}
+      <InlineMath math="x" /> is the number of cycles. After{" "}
+      <InlineMath math="10" /> cycles one copy has become{" "}
+      <InlineMath math="1{,}024" />.
+    </>
+  }
+/>
+
+Adding <InlineMath math="2" /> each cycle would give only <InlineMath math="21" /> copies after ten rounds instead of <InlineMath math="1{,}024" />. Suppose a swab starts with <InlineMath math="10" /> copies and runs <InlineMath math="25" /> cycles:
+
+<MathContainer>
+<BlockMath math="N = 10 \times 2^{25} = 10 \times 33{,}554{,}432 = 335{,}544{,}320 \approx 3.4 \times 10^8" />
+<BlockMath math="2^{25} = 2^5 \times 2^{10} \times 2^{10} \approx 32 \times 10^6" />
+</MathContainer>
+
+Multiplying that quick estimate by <InlineMath math="10" /> gives about <InlineMath math="3.2 \times 10^8" />, confirming our exact value. To turn a single starting copy into more than one million copies requires <InlineMath math="20" /> cycles, because <InlineMath math="2^{19} = 524{,}288" /> falls short while <InlineMath math="2^{20} = 1{,}048{,}576" /> crosses the mark.
+
+## Comparing DNA by Gel Bands
+
+About <InlineMath math="99.9\%" /> of human DNA is shared by everyone, so **DNA profiling** focuses on short repeating regions whose lengths vary between individuals. Only identical twins share the exact same pattern, which labs separate by pulling fragments through a porous gel.
+
+### Length and Gel Distance
+
+Picture a dense jungle of tangled vines. Small runners slip through tiny gaps quickly, while tall giants keep snagging and move slowly. In gel electrophoresis, an electric field pulls negatively charged DNA toward the positive end, so **shorter fragments travel farther** than longer ones.
+
+In our gel model, the distance <InlineMath math="d" /> in centimetres that a fragment of <InlineMath math="L" /> base pairs moves during <InlineMath math="h" /> hours follows a logarithmic law:
+
+<BlockMath math="d = h(7 - 2\log L)" />
+
+Slide the fragment length <InlineMath math="L" /> below to see how smoothly travel distance shrinks as DNA pieces grow longer.
+
+<MathVisual
+  title={<>How Fragment Length Controls Gel Distance</>}
+  description={
+    <>
+      Distance <InlineMath math="7 - 2\log L" /> in cm after{" "}
+      <InlineMath math="1" /> hour for fragments from <InlineMath math="100" />{" "}
+      to <InlineMath math="600" /> base pairs.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 80, max: 620 }, y: { min: 0, max: 3.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 100, max: 600, value: 250, step: 50, label: "b" },
+    ],
+    objects: [
+      { id: "gel-curve", kind: "function", appearance: "primary", formula: "7 - 2 log(x)", domain: { min: 100, max: 600 } },
+      { id: "frag-dot", kind: "marker", x: "b", y: "7 - 2 log(b)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "one-hour", formula: "7 - 2 log(b)" },
+      { key: "two-hour", formula: "2(7 - 2 log(b))" },
+    ],
+  }}
+  labels={{
+    b: <>Fragment length <InlineMath math="L" /> (bp)</>,
+    "one-hour": <>Distance in <InlineMath math="1" /> h (cm)</>,
+    "two-hour": <>Distance in <InlineMath math="2" /> h (cm)</>,
+  }}
+/>
+
+Compare a <InlineMath math="250" /> base pair band against a <InlineMath math="500" /> base pair band after <InlineMath math="1" /> hour:
+
+<MathContainer>
+<BlockMath math="d_{250} = 7 - 2\log 250 = 2.204\text{ cm}" />
+<BlockMath math="d_{500} = 7 - 2\log 500 = 1.602\text{ cm}" />
+<BlockMath math="d_{250} - d_{500} = 2\log 2 = 0.602\text{ cm}" />
+</MathContainer>
+
+The shorter <InlineMath math="250" /> base pair fragment sits about <InlineMath math="0.60\text{ cm}" /> farther down the gel, reinforcing the rule that **smallest fragments land farthest from the well**.
+
+### Crime Scene Band Match
+
+Now apply the same gel separation to three lanes loaded side by side: DNA from a crime scene (<InlineMath math="150" /> and <InlineMath math="320" /> base pairs), Suspect P (<InlineMath math="150" /> and <InlineMath math="320" />), and Suspect Q (<InlineMath math="210" /> and <InlineMath math="400" />). Adjust the running time <InlineMath math="h" /> below and watch the matching bands stay aligned.
+
+<MathVisual
+  title={<>A Gel Separates DNA Fragments by Length</>}
+  description={
+    <>
+      Three lanes: DNA from a crime scene and from two suspects. Each band
+      moves down <InlineMath math="d = h(7 - 2\log L)" /> cm, so the{" "}
+      <InlineMath math="150" /> base pair band moves farthest.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: -6, max: 1 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "h", min: 0.5, max: 2, value: 1.5, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "well-scene", kind: "segment", appearance: "reference", from: { x: 0.6, y: 0 }, to: { x: 1.4, y: 0 } },
+      { id: "well-p", kind: "segment", appearance: "reference", from: { x: 1.6, y: 0 }, to: { x: 2.4, y: 0 } },
+      { id: "well-q", kind: "segment", appearance: "reference", from: { x: 2.6, y: 0 }, to: { x: 3.4, y: 0 } },
+      { id: "scene-150", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(150))" }, { x: "1.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "scene-320", kind: "path", appearance: "primary", points: [{ x: "0.6", y: "-h(7 - 2 log(320))" }, { x: "1.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "p-150", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(150))" }, { x: "2.4", y: "-h(7 - 2 log(150))" }] },
+      { id: "p-320", kind: "path", appearance: "secondary", points: [{ x: "1.6", y: "-h(7 - 2 log(320))" }, { x: "2.4", y: "-h(7 - 2 log(320))" }] },
+      { id: "q-210", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(210))" }, { x: "3.4", y: "-h(7 - 2 log(210))" }] },
+      { id: "q-400", kind: "path", appearance: "warning", points: [{ x: "2.6", y: "-h(7 - 2 log(400))" }, { x: "3.4", y: "-h(7 - 2 log(400))" }] },
+    ],
+    labels: [
+      { key: "scene", objectId: "well-scene", at: { x: 1, y: 0 }, placement: "above" },
+      { key: "suspect-p", objectId: "well-p", at: { x: 2, y: 0 }, placement: "above" },
+      { key: "suspect-q", objectId: "well-q", at: { x: 3, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "short", formula: "h(7 - 2 log(150))" },
+      { key: "long", formula: "h(7 - 2 log(400))" },
+    ],
+  }}
+  labels={{
+    h: <>Running time <InlineMath math="h" /> (h)</>,
+    scene: <>Crime scene</>,
+    "suspect-p": <>Suspect P</>,
+    "suspect-q": <>Suspect Q</>,
+    short: <><InlineMath math="150" /> bp band (cm)</>,
+    long: <><InlineMath math="400" /> bp band (cm)</>,
+  }}
+/>
+
+Check the exact positions after <InlineMath math="1.5" /> hours:
+
+<MathContainer>
+<BlockMath math="d_{150} = 1.5(7 - 2\log 150) = 3.97\text{ cm}, \qquad d_{320} = 1.5(7 - 2\log 320) = 2.98\text{ cm}" />
+<BlockMath math="d_{210} = 3.53\text{ cm}, \qquad d_{400} = 2.69\text{ cm}" />
+</MathContainer>
+
+Suspect P's bands line up exactly with the crime scene at <InlineMath math="3.97\text{ cm}" /> and <InlineMath math="2.98\text{ cm}" />, so **Suspect P matches** while Suspect Q is excluded. Real forensic labs test many repeat regions at once so an accidental match becomes practically impossible.

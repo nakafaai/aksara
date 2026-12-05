@@ -1,10 +1,26 @@
-Kamu mencari loket dan waktu tunggu orang nomor <InlineMath math="20" />. Rencananya, susun jadwal mulai dilayani setiap orang dengan aturan **loket yang lebih dulu kosong**, temukan baris orang nomor <InlineMath math="20" />, lalu kurangi waktu mulai dengan waktu datangnya.
+# Diketahui
 
-# Kedua loket selalu sibuk
+- **Dua loket buka pukul 08.00**: Loket A melayani setiap orang tepat <InlineMath math="4" /> menit dan Loket B tepat <InlineMath math="6" /> menit, dengan satu antrean dan aturan memilih loket yang lebih dulu kosong (Loket A jika bersamaan).
+- **Kedatangan pengantre**: orang nomor <InlineMath math="1" /> sampai <InlineMath math="10" /> sudah mengantre pukul 08.00, lalu mulai pukul 08.03 datang satu orang setiap <InlineMath math="3" /> menit.
+- **Waktu tunggu** diukur dari saat seseorang datang sampai ia mulai dilayani.
 
-Loket A bisa memulai pelayanan baru setiap <InlineMath math="4" /> menit, yaitu pukul 08.00, 08.04, 08.08, dan seterusnya. Loket B setiap <InlineMath math="6" /> menit, yaitu pukul 08.00, 08.06, 08.12, dan seterusnya. Jadwal ini hanya berlaku jika **selalu ada orang yang menunggu** saat loket kosong. Tabel di bawah menunjukkan bahwa setiap orang memang sudah datang sebelum giliran mulainya, jadi kedua loket tidak pernah menganggur.
+# Ditanyakan
 
-# Jadwal mulai dilayani
+Di loket mana orang nomor <InlineMath math="20" /> dilayani, dan berapa lama waktu tunggunya?
+
+# Penyelesaian
+
+> Karena selalu ada pengantre saat kedua loket kosong, slot pelayanan berulang rapi setiap dua belas menit dengan pola lima orang yang tetap.
+
+Susun jadwal mulai dilayani setiap orang dengan aturan **loket yang lebih dulu kosong**, temukan baris orang nomor <InlineMath math="20" />, lalu kurangi waktu mulai dengan waktu datangnya.
+
+## Kedua loket selalu sibuk
+
+Loket A bisa memulai pelayanan baru setiap <InlineMath math="4" /> menit, yaitu pukul 08.00, 08.04, 08.08, dan seterusnya. Loket B setiap <InlineMath math="6" /> menit, yaitu pukul 08.00, 08.06, 08.12, dan seterusnya.
+
+Jadwal ini hanya berlaku jika **selalu ada orang yang menunggu** saat loket kosong. Tabel di bawah menunjukkan bahwa setiap orang memang sudah datang sebelum giliran mulainya, jadi kedua loket tidak pernah menganggur.
+
+## Jadwal mulai dilayani
 
 Urutkan semua waktu mulai yang tersedia di kedua loket dari yang paling awal. Pada pukul 08.00, 08.12, dan 08.24 kedua loket kosong bersamaan, jadi **orang yang lebih dulu dalam antrean menuju Loket A**. Orang nomor <InlineMath math="n" /> yang datang sesudah 08.00 tiba <InlineMath math="3(n-10)" /> menit setelah 08.00.
 
@@ -47,9 +63,13 @@ Grafik berikut menggambar waktu tunggu dari tabel itu, diwarnai menurut loketnya
   valueLabel="Waktu tunggu (menit)"
 />
 
-# Waktu tunggu orang nomor dua puluh
+Setiap blok lima orang mengikuti urutan loket A, B, A, B, A yang sama, sehingga orang nomor <InlineMath math="20" /> pasti menempati posisi kelima di Loket A.
 
-Orang nomor <InlineMath math="19" /> mengambil Loket B pukul 08.42, sehingga Loket B baru kosong lagi pukul 08.48. Loket A kosong pukul 08.44, lebih awal, jadi **orang nomor <InlineMath math="20" /> menuju Loket A pukul 08.44**. Ia datang <InlineMath math="30" /> menit setelah 08.00, yaitu pukul 08.30, dan mulai dilayani <InlineMath math="44" /> menit setelah 08.00.
+## Waktu tunggu orang nomor dua puluh
+
+Orang nomor <InlineMath math="19" /> mengambil Loket B pukul 08.42, sehingga Loket B baru kosong lagi pukul 08.48. Loket A kosong pukul 08.44, lebih awal, jadi **orang nomor <InlineMath math="20" /> menuju Loket A pukul 08.44**.
+
+Ia datang <InlineMath math="30" /> menit setelah 08.00, yaitu pukul 08.30, dan mulai dilayani <InlineMath math="44" /> menit setelah 08.00.
 
 <BlockMath math="\begin{aligned}
 \text{menit datang}&=3\cdot(20-10)=30 \\
@@ -58,7 +78,7 @@ Orang nomor <InlineMath math="19" /> mengambil Loket B pukul 08.42, sehingga Lok
 
 Sebagai pemeriksaan, dalam <InlineMath math="44" /> menit pertama Loket A memulai <InlineMath math="12" /> pelayanan dan Loket B memulai <InlineMath math="8" /> pelayanan. Jadi orang nomor <InlineMath math="20" /> memang orang terakhir dari <InlineMath math="12" /> orang di Loket A sampai saat itu.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 Setiap pilihan lain berasal dari **satu langkah jadwal yang tergelincir**.
 
@@ -67,4 +87,6 @@ Setiap pilihan lain berasal dari **satu langkah jadwal yang tergelincir**.
 - Loket B dengan <InlineMath math="12" /> menit memberikan giliran Loket B pukul 08.42 kepada orang nomor <InlineMath math="20" />, padahal giliran itu sudah diambil orang nomor <InlineMath math="19" />.
 - Loket B dengan <InlineMath math="24" /> menit menganggap orang bergantian ke Loket A dan Loket B, padahal mereka menuju loket yang lebih dulu kosong.
 
-Jadi, orang nomor <InlineMath math="20" /> dilayani di Loket A dengan waktu tunggu <InlineMath math="14" /> menit.
+# Jawaban
+
+**Orang nomor <InlineMath math="20" /> dilayani di Loket A dengan waktu tunggu <InlineMath math="14" /> menit**.

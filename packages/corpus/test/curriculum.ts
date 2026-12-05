@@ -7,3 +7,40 @@ export const citedOutcomes = [
     ...merdekaLearningOutcomes,
   },
 ] as const;
+
+/** Builds complete localized translations for one test curriculum node. */
+export function curriculumTranslations(prefix: string) {
+  return {
+    en: { routeSlug: `${prefix}-en`, title: `${prefix} EN` },
+    id: { routeSlug: `${prefix}-id`, title: `${prefix} ID` },
+  };
+}
+
+/** Builds one minimal curriculum input carrying a candidate hub description. */
+export function hubCurriculumWithDescription(description: unknown) {
+  const base = curriculumTranslations("math");
+  return {
+    programKey: "merdeka",
+    tree: [
+      {
+        key: "invalid-description",
+        level: "subject",
+        order: 1,
+        translations: {
+          en: { ...base.en, description },
+          id: base.id,
+        },
+      },
+    ],
+  };
+}
+
+/** Invalid hub descriptions rejected by the curriculum node source schema. */
+export const INVALID_HUB_DESCRIPTIONS = [
+  "",
+  "x".repeat(221),
+  " Padded",
+  "Two  spaces",
+  "Line\nbreak",
+  undefined,
+] as const;

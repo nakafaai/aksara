@@ -7,31 +7,39 @@ export const metadata = {
   subject: "Kaedah Linear AI",
 };
 
-## Apabila Pempenjuruan Tidak Boleh Dilakukan
+## Had Pempenjuruan
 
-Pempenjuruan memerlukan asas yang terdiri sepenuhnya daripada vektor eigen. Asas seperti itu tidak selalu wujud. Namun, masih ada hasil yang lebih lemah: jika polinomial ciri bagi <InlineMath math="A \in \mathbb{K}^{n \times n}" /> terfaktor sepenuhnya kepada faktor linear atas <InlineMath math="\mathbb{K}" />, maka ada matriks <InlineMath math="S" /> yang boleh disongsangkan yang menukar <InlineMath math="A" /> kepada matriks segi tiga atas.
+Pempenjuruan memerlukan asas yang terdiri sepenuhnya daripada vektor eigen, dan asas seperti itu tidak selalu wujud. Namun hasil yang lebih lemah masih kekal: apabila polinomial ciri bagi <InlineMath math="A \in \mathbb{K}^{n \times n}" /> terfaktor sepenuhnya kepada faktor linear atas <InlineMath math="\mathbb{K}" />, ada matriks boleh songsang <InlineMath math="S" /> yang menukar <InlineMath math="A" /> kepada matriks segi tiga atas:
 
 <MathContainer>
 <BlockMath math="R=S^{-1}AS" />
 <BlockMath math="R=\begin{pmatrix}\lambda_1&*&\cdots&*\\0&\lambda_2&\cdots&*\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&\lambda_n\end{pmatrix}" />
 </MathContainer>
 
-Unsur pepenjurunya ialah nilai eigen, yang diulang mengikut kegandaan algebra masing-masing. Atas <InlineMath math="\mathbb{C}" />, setiap polinomial ciri terfaktor sepenuhnya. Atas <InlineMath math="\mathbb{R}" />, syarat ini boleh gagal apabila muncul nilai eigen yang bukan nyata.
+Unsur pepenjurunya ialah nilai eigen, diulang mengikut kegandaan algebra masing-masing. Atas <InlineMath math="\mathbb{C}" />, setiap polinomial ciri terfaktor sepenuhnya, manakala atas <InlineMath math="\mathbb{R}" /> syarat ini boleh gagal apabila muncul nilai eigen bukan nyata.
 
 Bentuk normal Jordan menajamkan gambaran segi tiga ini. Bentuk ini merekodkan nilai eigen dan menunjukkan dengan tepat <Highlight>berapa banyak vektor eigen yang masih kurang untuk membentuk asas</Highlight>.
 
-## Satu Blok Jordan
+## Blok dan Rantai Jordan
 
-Blok Jordan bersaiz <InlineMath math="s" /> bagi nilai eigen <InlineMath math="\lambda" /> ialah
+Apabila sesuatu nilai eigen tidak membekalkan cukup vektor eigen tak bersandar, bentuk normal Jordan menggantikan unsur segi tiga atas yang sewenang-wenangnya dengan **struktur superpepenjuru minimum**. Setiap vektor eigen yang hilang memanjangkan satu vektor eigen biasa menjadi rantai vektor teritlak yang bertindak dengan teratur di bawah pendaraban matriks.
+
+### Satu Blok Jordan
+
+Blok Jordan bersaiz <InlineMath math="s" /> bagi nilai eigen <InlineMath math="\lambda" /> berbentuk:
 
 <MathContainer>
 <BlockMath math="J_s(\lambda)=\begin{pmatrix}\lambda&1&0&\cdots&0\\0&\lambda&1&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&\lambda&1\\0&\cdots&\cdots&0&\lambda\end{pmatrix}" />
 <BlockMath math="J_s(\lambda)=\lambda I_s+N_s,\qquad N_s^s=0" />
 </MathContainer>
 
-**Matriks nilpoten** <InlineMath math="N_s" /> mempunyai unsur <InlineMath math="1" /> pada superpepenjuru, iaitu pepenjuru tepat di atas pepenjuru utama, dan sifar di tempat lain. Blok bersaiz <InlineMath math="1" /> hanyalah <InlineMath math="(\lambda)" />. Blok yang lebih besar menandakan bahawa satu vektor eigen mesti dilanjutkan dengan vektor eigen teritlak.
+**Matriks nilpoten** <InlineMath math="N_s" /> mempunyai unsur <InlineMath math="1" /> pada superpepenjuru, iaitu pepenjuru tepat di atas pepenjuru utama, dan sifar di tempat lain. Blok bersaiz <InlineMath math="1" /> hanyalah <InlineMath math="(\lambda)" />, manakala blok yang lebih besar menandakan satu vektor eigen mesti dilanjutkan dengan vektor eigen teritlak.
 
-Blok <InlineMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> mempunyai nilai eigen tunggal <InlineMath math="2" />, tetapi arah eigennya hanya satu. Vektor <InlineMath math="e_2" /> tidak dipetakan kepada <InlineMath math="2e_2" />, sebaliknya kepada <InlineMath math="2e_2+e_1" />. Jadi, <InlineMath math="(J-2I)e_2=e_1" /> dan <InlineMath math="e_2" /> ialah vektor eigen teritlak.
+Ambil blok Jordan dua kali dua bagi nilai eigen <InlineMath math="2" />:
+
+<BlockMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" />
+
+Matriks ini mempunyai nilai eigen tunggal <InlineMath math="2" />, tetapi hanya satu arah eigen. Daripada menghantar <InlineMath math="e_2" /> kepada <InlineMath math="2e_2" />, blok ini memetakan <InlineMath math="e_2" /> kepada <InlineMath math="2e_2+e_1" />, jadi <InlineMath math="(J-2I)e_2=e_1" /> dan <InlineMath math="e_2" /> ialah vektor eigen teritlak.
 
 <MathVisual
   title={<>Satu blok Jordan <InlineMath math="J_2(2)" /> menambah <InlineMath math="e_1" /></>}
@@ -62,24 +70,26 @@ Blok <InlineMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> mempunyai nila
   }}
 />
 
-## Rantai Vektor Eigen Teritlak
+Perhatikan tembereng mendatar kelabu yang memisahkan <InlineMath math="2e_2" /> daripada imej magenta <InlineMath math="Je_2" />. Anjakan menyamping sepanjang vektor eigen sebenar <InlineMath math="e_1" /> itulah kesan geometri tepat bagi unsur <InlineMath math="1" /> pada superpepenjuru.
 
-Vektor <InlineMath math="v_1,\ldots,v_s" /> membentuk rantai Jordan bagi <InlineMath math="\lambda" /> apabila
+### Rantai Teritlak
+
+Vektor <InlineMath math="v_1,\ldots,v_s" /> membentuk rantai Jordan bagi <InlineMath math="\lambda" /> apabila memenuhi:
 
 <MathContainer>
 <BlockMath math="(A-\lambda I)v_1=0" />
 <BlockMath math="\begin{aligned} &amp;(A-\lambda I)v_{j+1}=v_j, \\ &amp;j=1,\ldots,s-1 \end{aligned}" />
 </MathContainer>
 
-**Vektor pertama** ialah vektor eigen biasa. Kita mensyaratkan <InlineMath math="v_1\neq0" />. Hubungan jadi semula ini kemudian memaksa vektor-vektor dalam rantai itu menjadi tak bersandar linear. Setiap vektor seterusnya dipetakan kepada vektor sebelumnya selepas <InlineMath math="A-\lambda I" /> dikenakan. Dalam asas bertertib <InlineMath math="(v_1,\ldots,v_s)" />, sekatan <InlineMath math="A" /> pada rantai ini diwakili oleh <InlineMath math="J_s(\lambda)" />.
+**Vektor pertama** ialah vektor eigen biasa dengan <InlineMath math="v_1\neq0" />, dan hubungan jadi semula itu kemudian memaksa semua vektor rantai menjadi tak bersandar linear. Setiap penggunaan <InlineMath math="A-\lambda I" /> menganjak satu vektor undur selangkah, maka dalam asas bertertib <InlineMath math="(v_1,\ldots,v_s)" />, sekatan <InlineMath math="A" /> bertindak tepat sebagai <InlineMath math="J_s(\lambda)" />.
 
 ## Bentuk Jordan Lengkap
 
-Katakan polinomial ciri bagi <InlineMath math="A" /> mempunyai bentuk berikut.
+Katakan polinomial ciri bagi <InlineMath math="A" /> terfaktor kepada faktor linear:
 
 <BlockMath math="\chi_A(t)=\prod_{i=1}^{k}(\lambda_i-t)^{a_i}" />
 
-Jika polinomial ini terfaktor sepenuhnya atas <InlineMath math="\mathbb{K}" /> dengan nilai eigen berbeza <InlineMath math="\lambda_1,\ldots,\lambda_k" />, maka ada matriks <InlineMath math="S" /> yang boleh disongsangkan yang memberikan bentuk pepenjuru blok berikut. Kumpulkan blok yang berkaitan dengan nilai eigen yang sama:
+Dengan nilai eigen berbeza <InlineMath math="\lambda_1,\ldots,\lambda_k" /> atas <InlineMath math="\mathbb{K}" />, ada matriks boleh songsang <InlineMath math="S" /> yang menyusun <InlineMath math="A" /> kepada bentuk pepenjuru blok sambil mengumpulkan semua blok bagi nilai eigen yang sama:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} &amp;D_i=\operatorname{diag}\bigl(J_{s_{i1}}(\lambda_i), \\ &amp;\ldots,J_{s_{iq_i}}(\lambda_i)\bigr) \\ &amp;i=1,\ldots,k \end{aligned}" />
@@ -87,11 +97,11 @@ Jika polinomial ini terfaktor sepenuhnya atas <InlineMath math="\mathbb{K}" /> d
   <BlockMath math="\begin{aligned} &amp;S^{-1}AS=J \\ &amp;=\operatorname{diag}(D_1,\ldots,D_k) \end{aligned}" />
 </MathContainer>
 
-Bagi setiap nilai eigen, saiz blok memenuhi
+Bagi setiap nilai eigen, jumlah saiz bloknya menyamai kegandaan algebranya:
 
 <BlockMath math="s_{i1}+\cdots+s_{iq_i}=a_i" />
 
-**Bilangan blok** bagi <InlineMath math="\lambda_i" /> sama dengan kegandaan geometri <InlineMath math="\dim\ker(A-\lambda_iI)" />. Saiz blok ditentukan secara unik oleh <InlineMath math="A" />, walaupun susunannya di sepanjang pepenjuru tidak unik.
+**Bilangan blok** bagi <InlineMath math="\lambda_i" /> sama dengan kegandaan geometri <InlineMath math="\dim\ker(A-\lambda_iI)" />. Saiz blok ditentukan secara unik oleh <InlineMath math="A" />, walaupun susunannya di sepanjang pepenjuru boleh diubah.
 
 | Soalan | Apa yang ditunjukkan oleh blok Jordan |
 | --- | --- |
@@ -99,30 +109,32 @@ Bagi setiap nilai eigen, saiz blok memenuhi
 | Berapa banyak vektor eigen tak bersandar yang dimiliki oleh <InlineMath math="\lambda_i" />? | Satu bagi setiap blok Jordan yang berkaitan dengan <InlineMath math="\lambda_i" />. |
 | Kenapa nilai eigen yang berulang tidak cukup untuk menentukan sama ada matriks boleh dipepenjurukan? | Kegandaan algebra yang sama boleh dibahagikan kepada blok yang saiznya berbeza. |
 
-## Membaca Blok Jordan daripada Matriks
+> Setiap blok Jordan bersaiz lebih daripada satu menandakan vektor eigen yang hilang. Bilangan blok bagi sesuatu nilai eigen memberi kegandaan geometrinya, manakala jumlah semua saiznya memberi kegandaan algebranya.
 
-Ambil matriks ini
+## Membaca Saiz Blok
+
+Mulakan dengan matriks segi tiga atas yang blok Jordannya sudah tersusun terus pada pepenjuru:
 
 <BlockMath math="A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}=J_2(1)\oplus J_1(2)" />
 
-Polinomial cirinya ialah
+Polinomial cirinya ialah:
 
 <BlockMath math="\chi_A(t)=(1-t)^2(2-t)" />
 
-Bagi <InlineMath math="\lambda=1" />,
+Menguji <InlineMath math="\lambda=1" /> memberikan ruang eigen berdimensi satu:
 
 <MathContainer>
 <BlockMath math="A-I=\begin{pmatrix}0&1&0\\0&0&0\\0&0&1\end{pmatrix}" />
 <BlockMath math="\ker(A-I)=\operatorname{span}\left\{\begin{pmatrix}1\\0\\0\end{pmatrix}\right\}" />
 </MathContainer>
 
-Nilai eigen <InlineMath math="1" /> mempunyai kegandaan algebra <InlineMath math="2" /> tetapi **hanya satu vektor eigen tak bersandar**. Oleh itu, <InlineMath math="A" /> tidak boleh dipepenjurukan. Lihat dua vektor berikut.
+Nilai eigen <InlineMath math="1" /> mempunyai kegandaan algebra <InlineMath math="2" /> tetapi **hanya satu vektor eigen tak bersandar**, maka <InlineMath math="A" /> tidak boleh dipepenjurukan. Pasangkan vektor eigen itu dengan vektor eigen teritlak:
 
 <BlockMath math="v_1=\begin{pmatrix}1\\0\\0\end{pmatrix},\qquad v_2=\begin{pmatrix}0\\1\\0\end{pmatrix}" />
 
-Kedua-dua vektor ini membentuk rantai Jordan kerana <InlineMath math="(A-I)v_1=0" /> dan <InlineMath math="(A-I)v_2=v_1" />. Nilai eigen <InlineMath math="2" /> pula menyumbang blok berasingan <InlineMath math="J_1(2)" />.
+Kedua-dua vektor ini membentuk rantai Jordan kerana <InlineMath math="(A-I)v_1=0" /> dan <InlineMath math="(A-I)v_2=v_1" />, manakala nilai eigen <InlineMath math="2" /> menyumbang blok berasingan <InlineMath math="J_1(2)" />.
 
-Katakan nilai eigen <InlineMath math="\lambda" /> mempunyai blok Jordan bersaiz <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap blok bersaiz <InlineMath math="s" /> menambah <InlineMath math="\min(k,s)" /> kepada <InlineMath math="\dim\ker(A-\lambda I)^k" />, jadi dimensinya ialah <InlineMath math="2,3,4,4" />. Nilai pertama membilang blok, dan jujukan itu berhenti bertambah pada <InlineMath math="4=\mu_A(\lambda)" />.
+Secara umum, katakan nilai eigen <InlineMath math="\lambda" /> mempunyai blok Jordan bersaiz <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap blok bersaiz <InlineMath math="s" /> menambah <InlineMath math="\min(k,s)" /> kepada <InlineMath math="\dim\ker(A-\lambda I)^k" />, menghasilkan jujukan <InlineMath math="2,3,4,4" />.
 
 <BarChart
   title={<><InlineMath math="\dim\ker(A-\lambda I)^k" /> bagi blok bersaiz <InlineMath math="3" /> dan <InlineMath math="1" /></>}
@@ -137,23 +149,27 @@ Katakan nilai eigen <InlineMath math="\lambda" /> mempunyai blok Jordan bersaiz 
   chartConfig={{ value: { label: "Dimensi ruang nol", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
 
-## Kuasa Matriks daripada Blok Jordan
+Baca lonjakan dari satu bar ke bar berikutnya: <InlineMath math="2" /> blok bermula pada <InlineMath math="k=1" />, hanya <InlineMath math="1" /> blok terus meninggi pada <InlineMath math="k=2" /> dan <InlineMath math="k=3" />, dan pertumbuhan berhenti sebaik sahaja jumlah mencapai <InlineMath math="4=\mu_A(\lambda)" />. Lonjakan langkah ini memulihkan setiap saiz blok secara unik.
 
-Apabila kita tulis <InlineMath math="J_s(\lambda)=\lambda I+N" /> dengan <InlineMath math="N^s=0" />, kuasanya boleh ditulis secara jelas:
+## Kuasa Blok Jordan
 
-Bagi integer <InlineMath math="m\ge0" /> dan <InlineMath math="\lambda\neq0" />:
+Menulis <InlineMath math="J_s(\lambda)=\lambda I+N" /> dengan <InlineMath math="N^s=0" /> memberi pengembangan binomial eksplisit bagi setiap integer <InlineMath math="m\ge0" /> dan <InlineMath math="\lambda\neq0" />:
 
 <BlockMath math="J_s(\lambda)^m=\sum_{j=0}^{\min(m,s-1)}\binom{m}{j}\lambda^{m-j}N^j" />
 
-Apabila <InlineMath math="\lambda=0" />, gunakan terus <InlineMath math="J_s(0)^m=N^m" />, dengan <InlineMath math="N^0=I" />. Sebagai contoh, superpepenjuru yang bukan sifar itu terkumpul pada setiap pendaraban:
+Apabila <InlineMath math="\lambda=0" />, guna terus <InlineMath math="J_s(0)^m=N^m" /> dengan <InlineMath math="N^0=I" />. Bagi blok dua kali dua dengan <InlineMath math="\lambda=1" />, superpepenjuru bertambah pada setiap kuasa:
 
 <BlockMath math="\begin{pmatrix}1&1\\0&1\end{pmatrix}^2=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad \begin{pmatrix}1&1\\0&1\end{pmatrix}^3=\begin{pmatrix}1&3\\0&1\end{pmatrix}" />
 
-Rumus ini menerangkan kenapa kuasa bagi matriks yang tidak boleh dipepenjurukan mengandungi **faktor polinomial** dalam <InlineMath math="m" />, selain kuasa nilai eigen. Rumus ini memberikan kuasa matriks yang tepat untuk menganalisis hubungan jadi semula dan persamaan pembezaan.
+Rumus ini menerangkan sebab kuasa matriks yang tidak boleh dipepenjurukan mengandungi **faktor polinomial** dalam <InlineMath math="m" /> di samping kuasa nilai eigen, yang menentukan penyelesaian tepat bagi hubungan jadi semula dan persamaan pembezaan.
 
-Bentuk Jordan ialah pengelasan algebra yang tepat. Bentuk ini sangat sensitif terhadap gangguan berangka yang kecil, jadi perisian berangka biasanya mengira penguraian Schur untuk pengiraan yang stabil.
+Bentuk Jordan ialah pengelasan algebra yang tepat. Oleh sebab gangguan pembundaran kecil boleh memecahkan satu blok Jordan kepada nilai eigen yang berbeza, perisian berangka bergantung pada penguraian Schur untuk pengiraan yang stabil.
 
-Ikut titik magenta di bawah bermula dari <InlineMath math="x_0=e_2" />. Dengan <InlineMath math="J_2(0.8)^m=\begin{pmatrix}0.8^m&m\cdot0.8^{m-1}\\0&0.8^m\end{pmatrix}" />, kedua-dua nilai eigen sama dengan <InlineMath math="0.8<1" />, jadi akhirnya semuanya menyusut ke sifar. Namun, komponen pertama membesar dahulu hingga <InlineMath math="2.048" /> pada <InlineMath math="m=4" /> dan <InlineMath math="m=5" />, kerana ada faktor <InlineMath math="m" /> daripada blok Jordan. Matriks pepenjuru <InlineMath math="0.8I" /> pula hanya mengecutkan <InlineMath math="e_2" /> terus ke bawah, seperti titik kelabu.
+Untuk melihat faktor polinomial ini bertindak, ikut lelaran magenta dari <InlineMath math="x_0=e_2" /> di bawah kuasa satu blok Jordan yang mengecut:
+
+<BlockMath math="J_2(0.8)^m=\begin{pmatrix}0.8^m & m\cdot 0.8^{m-1} \\ 0 & 0.8^m\end{pmatrix}" />
+
+Kedua-dua nilai eigen sama dengan <InlineMath math="0.8<1" />, jadi akhirnya jujukan itu menyusut ke sifar. Namun faktor linear <InlineMath math="m" /> menolak koordinat mendatar naik dahulu hingga <InlineMath math="2.048" /> pada <InlineMath math="m=4" /> dan <InlineMath math="m=5" />, manakala matriks pepenjuru <InlineMath math="0.8I" /> hanya mengecutkan <InlineMath math="e_2" /> lurus ke bawah mengikut titik kelabu.
 
 <MathVisual
   title={<>Lelaran <InlineMath math="x_m=J_2(0.8)^me_2" /> membesar sebelum menyusut</>}
@@ -199,3 +215,5 @@ Ikut titik magenta di bawah bermula dari <InlineMath math="x_0=e_2" />. Dengan <
     "plain-6": <InlineMath math="(0.8I)^me_2" />,
   }}
 />
+
+Bandingkan lengkuk lebar magenta dengan penurunan tegak kelabu. Walaupun setiap nilai eigen terletak ketat di dalam bulatan unit, blok Jordan bukan pepenjuru mencetuskan pertumbuhan sementara yang ketara sebelum penyusutan eksponen mengambil alih.
