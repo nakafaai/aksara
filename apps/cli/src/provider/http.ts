@@ -140,21 +140,19 @@ export const makePreviewHttp = Effect.fn("AksaraCli.makePreviewHttp")(
       input.heartbeatIntervalMs ?? PREVIEW_HEARTBEAT_INTERVAL_MS
     );
     /** Each keep-alive waits one full interval, so the first one never comes at once. */
-    const heartbeats = Stream.fromEffectRepeat(
-      Effect.sleep(heartbeatInterval).pipe(Effect.as(PREVIEW_HEARTBEAT))
+    const heartbeats = heartbeatInterval.pipe(
+      Effect.sleep,
+      Effect.as(PREVIEW_HEARTBEAT),
+      Stream.fromEffectRepeat
     );
     /** One stream subscribes before it reads the current state, so no commit between them is lost. */
-    const committedUpdates = Stream.scoped(
-      Stream.unwrap(
-        Effect.gen(function* () {
-          const subscription = yield* PubSub.subscribe(updates);
-          return Stream.concat(
-            Stream.make(input.readState()),
-            Stream.fromSubscription(subscription)
-          );
-        })
-      )
-    ).pipe(Stream.map(updateEvent));
+    const committedUpdates = Effect.gen(function* () {
+      const subscription = yield* PubSub.subscribe(updates);
+      return Stream.concat(
+        Stream.make(input.readState()),
+        Stream.fromSubscription(subscription)
+      );
+    }).pipe(Stream.unwrap, Stream.scoped, Stream.map(updateEvent));
     const body = committedUpdates.pipe(
       Stream.merge(heartbeats),
       Stream.interruptWhen(Deferred.await(closed)),

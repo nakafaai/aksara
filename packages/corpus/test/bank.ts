@@ -110,7 +110,7 @@ export function checkoutLayer(files: Iterable<File>) {
       ([path, text]): File => [`${CHECKOUT}/${path}`, text]
     )
   );
-  const paths = Arr.fromIterable(HashMap.keys(contents));
+  const paths = contents.pipe(HashMap.keys, Arr.fromIterable);
   return Layer.merge(
     FileSystem.layerNoop({
       readDirectory: (directory) => {
@@ -135,7 +135,9 @@ export function checkoutLayer(files: Iterable<File>) {
         );
       },
       readFileString: (file) =>
-        Effect.fromOption(HashMap.get(contents, file)).pipe(
+        contents.pipe(
+          HashMap.get(file),
+          Effect.fromOption,
           Effect.mapError(() => missing("readFileString", file))
         ),
     }),

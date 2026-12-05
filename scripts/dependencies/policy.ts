@@ -29,7 +29,7 @@ export const DEPENDENCY_HOLDS: readonly DependencyHold[] = [
     cohort: "Effect",
     dependency: "effect",
     reason:
-      "The contracts and both consumers share one exact Effect v4 peer cohort, and the contracts lead it (docs/adr/compiler.md): a contracts release peers one exact Effect version, and nakafa.com moves to it when it adopts that release. 4.2.0 adds data-first String helpers, a PathFilter input for FileSystem.glob, ChildProcess exitStatus, SqlClient.batch, ML-DSA signatures in effect/crypto, Match.whenFilter and Semaphore.withPermitsTraced, and Yaml parseAll, stringify and stringifyAll. Its breaking edges do not reach Aksara except FileSystem.glob, whose call sites now pass one PathFilter input: Cookies is an ordered array keyed by name, domain and path, FileSystem.remove reports DirectoryNotEmpty, the RpcServer stdio layers became functions, and Yaml.parse returns a Result under YAML 1.2 core rules. Contracts 8.9.2 peers 4.2.0; nakafa.com moves to 4.2.0 in its own change first, and the native pin follows that change.",
+      "The contracts and both consumers share one exact Effect v4 peer cohort, and the contracts lead it (docs/adr/compiler.md): a contracts release peers one exact Effect version, and nakafa.com moves to it when it adopts that release. 4.2.0 adds data-first String helpers, a PathFilter input for FileSystem.glob, ChildProcess exitStatus, SqlClient.batch, ML-DSA signatures in effect/crypto, Match.whenFilter and Semaphore.withPermitsTraced, and Yaml parseAll, stringify and stringifyAll. Its breaking edges do not reach Aksara except FileSystem.glob, whose call sites now pass one PathFilter input: Cookies is an ordered array keyed by name, domain and path, FileSystem.remove reports DirectoryNotEmpty, the RpcServer stdio layers became functions, and Yaml.parse returns a Result under YAML 1.2 core rules. Contracts 8.9.1 declares effect from the catalog, so it peers 4.2.0 without a version bump; nakafa.com moves to 4.2.0 in its own change first, and the native pin follows that change.",
     registry: "effect@latest",
     reviewedLatest: "4.2.0",
     source: "catalog",
@@ -89,7 +89,7 @@ export const DEPENDENCY_HOLDS: readonly DependencyHold[] = [
     cohort: "Effect tooling",
     dependency: "@effect/tsgo",
     reason:
-      "Compiler patching is reviewed with tsrs and Effect. Every rule is decided in packages/typescript-config/base.json, and that rule block matches nakafa.com's (docs/adr/compiler.md), whose rule record, docs/adr/0021-rules.md, gives each reason. 0.76.0 patches tsrs 7.1.0-beta.tsrs2, tsrs4, tsrs7 and tsrs9 (the version table of its README), which replaces the TypeScript package: prepare runs effect-tsgo patch --tsrs --no-typescript. base.json decides the rules this version adds: preferEffectNumber stays off with the other effectNative preferences, preferSchemaOverJson stays off because globalJson and globalJsonInEffect already own JSON policy and the rule is deprecated, and sqlTaggedRowTypeToSqlSchema is an error, which no Aksara module reaches. missedPipeableOpportunity is still an error, and 0.75 widened it to data-first and data-last nested calls, so the same change clears every finding it adds. Every later version must decide its new rules in base.json in the same change.",
+      "Compiler patching is reviewed with tsrs and Effect. Every rule is decided in packages/typescript-config/base.json, and that rule block matches nakafa.com's (docs/adr/compiler.md), whose rule record, docs/adr/0021-rules.md, gives each reason. 0.76.0 patches tsrs 7.1.0-beta.tsrs2, tsrs4, tsrs7 and tsrs9 (the version table of its README), which replaces the TypeScript package: prepare runs effect-tsgo patch --tsrs --no-typescript. base.json decides the rules this version adds: preferEffectNumber stays off with the other effectNative preferences, sqlTaggedRowTypeToSqlSchema is an error, which no Aksara module reaches, and the deprecated preferSchemaOverJson alias is not declared because globalJson and globalJsonInEffect already decide that policy and declaring the alias is itself a deprecatedRuleName warning. missedPipeableOpportunity is still an error, and 0.75 widened it to data-first and data-last nested calls, so the same change clears every finding it adds. Every later version must decide its new rules in base.json in the same change.",
     registry: "@effect/tsgo@latest",
     reviewedLatest: "0.76.0",
     source: "root-dev-dependency",
@@ -134,13 +134,13 @@ export const DEPENDENCY_HOLDS: readonly DependencyHold[] = [
     source: "package-manager",
   },
   {
-    approvedCurrent: "12.3.0",
+    approvedCurrent: "12.4.1",
     cohort: "Mermaid",
     dependency: "mermaid",
     reason:
-      "The compiler parses every authored Mermaid diagram with the Mermaid that nakafa.com draws it with, the exact pin in nakafa.com's packages/design-system/package.json, so a diagram that passes here draws there. Both repositories move to a new release in one step: nakafa.com first, then this hold.",
+      "The compiler parses every authored Mermaid diagram with the Mermaid that nakafa.com draws it with, the exact pin in nakafa.com's packages/design-system/package.json, so a diagram that passes here draws there. Both repositories move to a new release in one step: nakafa.com moved to 12.4.1 first, then this hold.",
     registry: "mermaid@latest",
-    reviewedLatest: "12.3.0",
+    reviewedLatest: "12.4.1",
     source: "catalog",
   },
 ];

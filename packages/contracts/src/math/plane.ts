@@ -259,20 +259,19 @@ export type PlaneMathView = typeof PlaneMathViewSchema.Type;
  * One coordinate anchor resolved against a separate rich-label map. Its
  * position is exact, or placed by formulas of the sliders so it follows them.
  */
-export const PlaneLabelAnchorSchema = Schema.Struct(
-  mathLabelAnchorFields(
-    Schema.Union([PlanePointSchema, PlaneFormulaPointSchema])
-  )
-);
+export const PlaneLabelAnchorSchema = Schema.Union([
+  PlanePointSchema,
+  PlaneFormulaPointSchema,
+]).pipe(mathLabelAnchorFields, Schema.Struct);
 export type PlaneLabelAnchor = typeof PlaneLabelAnchorSchema.Type;
 
 /** Complete stable plane visual before rich labels are attached. */
 export const PlaneMathVisualSchema = Schema.Struct({
   frame: PlaneMathFrameSchema,
-  labels: Schema.optionalKey(Schema.Array(PlaneLabelAnchorSchema)),
+  labels: PlaneLabelAnchorSchema.pipe(Schema.Array, Schema.optionalKey),
   objects: Schema.NonEmptyArray(PlaneMathObjectSchema),
-  parameters: Schema.optionalKey(Schema.Array(FormulaParameterSchema)),
-  readouts: Schema.optionalKey(Schema.Array(FormulaReadoutSchema)),
+  parameters: FormulaParameterSchema.pipe(Schema.Array, Schema.optionalKey),
+  readouts: FormulaReadoutSchema.pipe(Schema.Array, Schema.optionalKey),
   space: Schema.Literal("plane"),
   view: PlaneMathViewSchema,
 }).pipe(

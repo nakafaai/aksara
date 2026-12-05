@@ -195,7 +195,10 @@ export const parseQuranSources = Effect.fn("AksaraCorpus.parseQuranSources")(
             manzil,
             page,
             ruku,
-            sajda: Option.getOrNull(HashMap.get(metadata.sajdas, position)),
+            sajda: metadata.sajdas.pipe(
+              HashMap.get(position),
+              Option.getOrNull
+            ),
           },
           number: { inQuran: position, inSurah: index + 1 },
           tafsir: { id: tafsirText },

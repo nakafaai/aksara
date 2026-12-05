@@ -210,9 +210,11 @@ layer(realRegistry, { timeout: 120_000 })(
                   continue;
                 }
                 const key = `${language}:${task.options.length}`;
-                const counts = Option.getOrElse(
-                  MutableHashMap.get(positions, key),
-                  () => Arr.makeBy(task.options.length, () => 0)
+                const counts = positions.pipe(
+                  MutableHashMap.get(key),
+                  Option.getOrElse(() =>
+                    Arr.makeBy(task.options.length, () => 0)
+                  )
                 );
                 MutableHashMap.set(
                   positions,

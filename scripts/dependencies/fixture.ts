@@ -57,7 +57,7 @@ export function makeRunner(
       return Effect.succeed(update);
     }
     const spec = Option.getOrThrow(Arr.get(args, 1));
-    return Effect.succeed(Option.getOrThrow(Rec.get(answers, spec)));
+    return Rec.get(answers, spec).pipe(Option.getOrThrow, Effect.succeed);
   };
 }
 

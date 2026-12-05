@@ -125,19 +125,22 @@ export function createAnchorPolicy(contentKey: ContentKey) {
       if (anchor === "") {
         return;
       }
-      Option.match(HashMap.get(seen, anchor), {
-        onNone: () => {
-          seen = HashMap.set(seen, anchor, line);
-        },
-        onSome: (firstLine) => {
-          MutableList.append(occurrences, {
-            anchor,
-            column: node.position?.start.column ?? 1,
-            firstLine,
-            line,
-          });
-        },
-      });
+      seen.pipe(
+        HashMap.get(anchor),
+        Option.match({
+          onNone: () => {
+            seen = HashMap.set(seen, anchor, line);
+          },
+          onSome: (firstLine) => {
+            MutableList.append(occurrences, {
+              anchor,
+              column: node.position?.start.column ?? 1,
+              firstLine,
+              line,
+            });
+          },
+        })
+      );
     });
   };
 

@@ -116,14 +116,16 @@ const publishMaterialRelease = Effect.fn("MaterialProgramTest.publishRelease")(
                       "Exact-Git source requested for a test tombstone."
                     );
                   }
-                  const absolutePath = Option.getOrUndefined(
-                    HashMap.get(fixture.absolutePaths, item.change.sourcePath)
+                  const absolutePath = fixture.absolutePaths.pipe(
+                    HashMap.get(item.change.sourcePath),
+                    Option.getOrUndefined
                   );
                   const rawMdx =
                     absolutePath === undefined
                       ? undefined
-                      : Option.getOrUndefined(
-                          MutableHashMap.get(sources, absolutePath)
+                      : sources.pipe(
+                          MutableHashMap.get(absolutePath),
+                          Option.getOrUndefined
                         );
                   if (rawMdx === undefined) {
                     return Effect.die(

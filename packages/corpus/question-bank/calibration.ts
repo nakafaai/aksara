@@ -100,17 +100,20 @@ export function calibrationProblems(
   return [
     ...Arr.map(repeated, (id) => `sample ${id} is named twice`),
     ...Arr.flatMap(entries, ([label, samples]) =>
-      Option.match(HashMap.get(parts, label), {
-        onNone: () => [`${label} is not a written part of the item`],
-        onSome: (criteria) =>
-          Arr.filterMap(samples, ({ id, marks }) =>
-            marksEvery(marks, criteria)
-              ? Result.failVoid
-              : Result.succeed(
-                  `sample ${id} must mark criteria 1 to ${criteria} once each`
-                )
-          ),
-      })
+      parts.pipe(
+        HashMap.get(label),
+        Option.match({
+          onNone: () => [`${label} is not a written part of the item`],
+          onSome: (criteria) =>
+            Arr.filterMap(samples, ({ id, marks }) =>
+              marksEvery(marks, criteria)
+                ? Result.failVoid
+                : Result.succeed(
+                    `sample ${id} must mark criteria 1 to ${criteria} once each`
+                  )
+            ),
+        })
+      )
     ),
   ];
 }

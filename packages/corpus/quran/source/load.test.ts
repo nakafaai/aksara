@@ -22,7 +22,7 @@ const germanOnly = Schema.decodeEffect(ActiveAppLocaleListSchema)(["de"]);
 function fileLayer(sources: HashMap.HashMap<string, Uint8Array>) {
   return FileSystem.layerNoop({
     readFile: (path) => {
-      const bytes = Option.getOrUndefined(HashMap.get(sources, path));
+      const bytes = sources.pipe(HashMap.get(path), Option.getOrUndefined);
       if (bytes !== undefined) {
         return Effect.succeed(bytes);
       }
@@ -84,7 +84,7 @@ function replace(
 /** Reads one pinned source copy from the fixture by its repository-relative path. */
 function sourceAt(fixture: QuranSourceFixtureValue, relativePath: string) {
   const key = fixture.resolveSource(relativePath);
-  return Option.getOrUndefined(HashMap.get(fixture.sourceBytes, key));
+  return fixture.sourceBytes.pipe(HashMap.get(key), Option.getOrUndefined);
 }
 
 /** Mutates one byte while preserving the source byte count and UTF-8. */

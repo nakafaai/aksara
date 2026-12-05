@@ -8,6 +8,10 @@ export function makeProcessHandle(output: string, exitCode = 0) {
   return ChildProcessSpawner.makeHandle({
     all: stdout,
     exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(exitCode)),
+    exitStatus: Effect.succeed({
+      _tag: "Exited",
+      code: ChildProcessSpawner.ExitCode(exitCode),
+    }),
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
     isRunning: Effect.succeed(false),

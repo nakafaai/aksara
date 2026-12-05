@@ -13,7 +13,10 @@ export const workflowFailure = Effect.fn("AksaraWorkflowTest.failure")(
     if (Exit.isSuccess(exit)) {
       return "The workflow verifier accepted the workflow.";
     }
-    const refusal = Option.getOrUndefined(Cause.findErrorOption(exit.cause));
+    const refusal = exit.cause.pipe(
+      Cause.findErrorOption,
+      Option.getOrUndefined
+    );
     if (!Schema.is(WorkflowError)(refusal)) {
       return yield* Effect.die(
         `The workflow verifier did not refuse with a WorkflowError: ${Cause.pretty(exit.cause)}`

@@ -82,14 +82,12 @@ function scan(
       ...Arr.flatMap(questions, ({ item = TEST_ITEM, prompt, reading }, n) =>
         questionFiles(
           n + 1,
-          Option.match(
-            Option.flatMap(Option.fromUndefinedOr(reading), (text) =>
-              HashMap.get(keys, text)
-            ),
-            {
+          Option.fromUndefinedOr(reading).pipe(
+            Option.flatMap((text) => HashMap.get(keys, text)),
+            Option.match({
               onNone: () => item,
               onSome: (stimulus) => ({ ...item, stimulus }),
-            }
+            })
           ),
           prompt,
           path

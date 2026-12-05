@@ -45,6 +45,10 @@ function completed(exitCode: number, stderr = "") {
   return ChildProcessSpawner.makeHandle({
     all: errorOutput,
     exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(exitCode)),
+    exitStatus: Effect.succeed({
+      _tag: "Exited",
+      code: ChildProcessSpawner.ExitCode(exitCode),
+    }),
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
     isRunning: Effect.succeed(false),

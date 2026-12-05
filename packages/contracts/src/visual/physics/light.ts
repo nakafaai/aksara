@@ -68,7 +68,7 @@ function convexLensLab<E>(rich: RichSlot<E>) {
         virtual: rich,
       }),
       object: Schema.Finite,
-      presets: Schema.optionalKey(Schema.Array(Schema.Finite)),
+      presets: Schema.Finite.pipe(Schema.Array, Schema.optionalKey),
     })
   );
 }

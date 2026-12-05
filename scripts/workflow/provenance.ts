@@ -6,7 +6,7 @@ import { ensure, WorkflowError } from "#scripts/workflow/requirement";
 const CONTRACT_WORKFLOW = {
   packageArtifact: "contract-package",
   publishSha256:
-    "0f3d969c972961c630ec08c4f8418113938febea77128348a926a14738d860dc",
+    "ac05bfbeca22bffabc7339cb11726655c81759ab489e698a993c6e7135bbf75b",
   repository: "nakafaai/aksara",
   verifierArtifact: "contract-verifier",
   workflowPath: ".github/workflows/contracts.yml",

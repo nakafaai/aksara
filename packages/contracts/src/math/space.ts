@@ -205,17 +205,18 @@ export const SpaceMathViewSchema = Schema.Union([
 export type SpaceMathView = typeof SpaceMathViewSchema.Type;
 
 /** One coordinate anchor resolved against a separate rich-label map. */
-export const SpaceLabelAnchorSchema = Schema.Struct(
-  mathLabelAnchorFields(SpacePointSchema)
+export const SpaceLabelAnchorSchema = SpacePointSchema.pipe(
+  mathLabelAnchorFields,
+  Schema.Struct
 );
 export type SpaceLabelAnchor = typeof SpaceLabelAnchorSchema.Type;
 
 /** Complete stable space visual before rich labels are attached. */
 export const SpaceMathVisualSchema = Schema.Struct({
   frame: SpaceMathFrameSchema,
-  labels: Schema.optionalKey(Schema.Array(SpaceLabelAnchorSchema)),
+  labels: SpaceLabelAnchorSchema.pipe(Schema.Array, Schema.optionalKey),
   objects: Schema.NonEmptyArray(SpaceMathObjectSchema),
-  parameters: Schema.optionalKey(Schema.Array(FormulaParameterSchema)),
+  parameters: FormulaParameterSchema.pipe(Schema.Array, Schema.optionalKey),
   space: Schema.Literal("space"),
   view: SpaceMathViewSchema,
 }).pipe(

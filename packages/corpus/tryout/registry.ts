@@ -67,8 +67,9 @@ const validateTryoutRegistry = Effect.fn("AksaraCorpus.validateTryoutRegistry")(
 
     for (const source of sources) {
       const country = countrySignature(source);
-      const priorCountry = Option.getOrUndefined(
-        MutableHashMap.get(countries, source.countryKey)
+      const priorCountry = countries.pipe(
+        MutableHashMap.get(source.countryKey),
+        Option.getOrUndefined
       );
       if (priorCountry !== undefined && priorCountry !== country) {
         return yield* new TryoutRegistryConflictError({
@@ -78,8 +79,9 @@ const validateTryoutRegistry = Effect.fn("AksaraCorpus.validateTryoutRegistry")(
       }
       MutableHashMap.set(countries, source.countryKey, country);
 
-      const priorCountryCode = Option.getOrUndefined(
-        MutableHashMap.get(countryCodes, source.countryCode)
+      const priorCountryCode = countryCodes.pipe(
+        MutableHashMap.get(source.countryCode),
+        Option.getOrUndefined
       );
       if (
         priorCountryCode !== undefined &&

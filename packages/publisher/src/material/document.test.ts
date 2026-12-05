@@ -122,16 +122,17 @@ layer(materialTestLayer)("material document", (it) => {
       Effect.gen(function* () {
         const fixture = yield* MaterialTestFixtures;
         const entry = yield* requireEnglishEntry();
-        const absolutePath = yield* Effect.fromNullishOr(
-          Option.getOrUndefined(HashMap.get(fixture.absolutePaths, englishPath))
+        const absolutePath = yield* fixture.absolutePaths.pipe(
+          HashMap.get(englishPath),
+          Option.getOrUndefined,
+          Effect.fromNullishOr
         );
-        const authored = yield* Effect.fromNullishOr(
-          Option.getOrUndefined(
-            MutableHashMap.get(
-              MutableHashMap.fromIterable(fixture.sources),
-              absolutePath
-            )
-          )
+        const authored = yield* MutableHashMap.fromIterable(
+          fixture.sources
+        ).pipe(
+          MutableHashMap.get(absolutePath),
+          Option.getOrUndefined,
+          Effect.fromNullishOr
         );
         /** Adds one search title line to the authored lesson metadata. */
         const withSearchTitle = (title: string) =>

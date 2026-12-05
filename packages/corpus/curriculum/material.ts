@@ -107,8 +107,9 @@ export const resolveCurriculumMaterial = Effect.fn(
   inheritedDomain: MaterialDomain | undefined
 ) {
   const [firstMaterialKey] = node.materialKeys;
-  const firstMaterial = Option.getOrUndefined(
-    HashMap.get(materialByKey, firstMaterialKey)
+  const firstMaterial = materialByKey.pipe(
+    HashMap.get(firstMaterialKey),
+    Option.getOrUndefined
   );
   if (!firstMaterial) {
     return yield* new CurriculumProjectionError({
@@ -122,8 +123,9 @@ export const resolveCurriculumMaterial = Effect.fn(
   const materialList = MutableList.make<LessonMaterialSource>();
   MutableList.append(materialList, firstMaterial);
   for (const materialKey of Arr.drop(node.materialKeys, 1)) {
-    const material = Option.getOrUndefined(
-      HashMap.get(materialByKey, materialKey)
+    const material = materialByKey.pipe(
+      HashMap.get(materialKey),
+      Option.getOrUndefined
     );
     if (!material) {
       return yield* new CurriculumProjectionError({

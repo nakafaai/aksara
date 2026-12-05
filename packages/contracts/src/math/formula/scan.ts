@@ -66,11 +66,14 @@ export function someCell(
   const read = MutableHashMap.empty<number, readonly number[]>();
   /** One column's values, read from the field the first time it is needed. */
   const valuesAt = (column: number) =>
-    Option.getOrElse(MutableHashMap.get(read, column), () => {
-      const values = columnValues(field, box, cells, column);
-      MutableHashMap.set(read, column, values);
-      return values;
-    });
+    read.pipe(
+      MutableHashMap.get(column),
+      Option.getOrElse(() => {
+        const values = columnValues(field, box, cells, column);
+        MutableHashMap.set(read, column, values);
+        return values;
+      })
+    );
   return Arr.some(columnOrder(cells), (column) =>
     someCellBetween(valuesAt(column), valuesAt(column + 1), test)
   );

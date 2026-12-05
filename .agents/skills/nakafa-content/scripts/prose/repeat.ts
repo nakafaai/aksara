@@ -126,19 +126,23 @@ type Index<Value> = MutableHashMap.MutableHashMap<
 
 /** Adds one value to the list kept under one key. */
 function collect<Value>(index: Index<Value>, key: string, value: Value) {
-  const list = Option.getOrElse(MutableHashMap.get(index, key), () => {
-    const created = MutableList.make<Value>();
-    MutableHashMap.set(index, key, created);
-    return created;
-  });
+  const list = index.pipe(
+    MutableHashMap.get(key),
+    Option.getOrElse(() => {
+      const created = MutableList.make<Value>();
+      MutableHashMap.set(index, key, created);
+      return created;
+    })
+  );
   MutableList.append(list, value);
 }
 
 /** The values kept under one key, none when the key is unknown. */
 function holders<Value>(index: Index<Value>, key: string): readonly Value[] {
-  return Option.getOrElse(
-    Option.map(MutableHashMap.get(index, key), MutableList.toArray),
-    constant(Arr.empty<Value>())
+  return index.pipe(
+    MutableHashMap.get(key),
+    Option.map(MutableList.toArray),
+    Option.getOrElse(constant(Arr.empty<Value>()))
   );
 }
 
@@ -160,29 +164,32 @@ function closestParagraph(
     const others = holders(runs, run);
     if (others.length <= COMMON_SHINGLE) {
       for (const other of others) {
-        const count = Option.match(MutableHashMap.get(shared, other.id), {
-          onNone: () => 0,
-          onSome: ([, known]) => known,
-        });
+        const count = shared.pipe(
+          MutableHashMap.get(other.id),
+          Option.match({
+            onNone: () => 0,
+            onSome: ([, known]) => known,
+          })
+        );
         MutableHashMap.set(shared, other.id, [other, count + 1]);
       }
     }
   }
-  const scored = Arr.getSomes(
-    Arr.map(
-      Arr.fromIterable(MutableHashMap.values(shared)),
-      ([other, count]) => {
-        if (other.file === block.file) {
-          return Option.none();
-        }
-        const union =
-          HashSet.size(block.shingles) + HashSet.size(other.shingles) - count;
-        const share = count / union;
-        return share >= SHARED_WORDING
-          ? Option.some([other, share] as const)
-          : Option.none();
+  const scored = shared.pipe(
+    MutableHashMap.values,
+    Arr.fromIterable,
+    Arr.map(([other, count]) => {
+      if (other.file === block.file) {
+        return Option.none();
       }
-    )
+      const union =
+        HashSet.size(block.shingles) + HashSet.size(other.shingles) - count;
+      const share = count / union;
+      return share >= SHARED_WORDING
+        ? Option.some([other, share] as const)
+        : Option.none();
+    }),
+    Arr.getSomes
   );
   return Arr.head(
     Arr.sort(

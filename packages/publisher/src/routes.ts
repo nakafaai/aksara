@@ -124,7 +124,10 @@ function addOwner(
   }
   const owner: RouteOwner = { ...version, publicPath: version.publicPath };
   const identity = routeIdentity(owner);
-  const existing = Option.getOrUndefined(MutableHashMap.get(owners, identity));
+  const existing = owners.pipe(
+    MutableHashMap.get(identity),
+    Option.getOrUndefined
+  );
   if (existing !== undefined) {
     return Effect.fail(
       new RoutePlanConflictError({
@@ -179,7 +182,7 @@ function routeChanges(state: RoutePlanState) {
     ([identity, current]) => {
       const change = finalChange(
         current,
-        Option.getOrUndefined(MutableHashMap.get(state.next, identity))
+        state.next.pipe(MutableHashMap.get(identity), Option.getOrUndefined)
       );
       return change === undefined ? [] : [{ change, identity }];
     }

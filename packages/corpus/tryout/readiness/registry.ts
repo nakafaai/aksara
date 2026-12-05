@@ -74,8 +74,9 @@ export const validateAssessmentReadinessEntries = Effect.fn(
   for (const source of sources) {
     for (const track of source.tracks) {
       const identity = readinessIdentity({ ...source, trackKey: track.key });
-      const selected = Option.getOrUndefined(
-        MutableHashMap.get(available, identity)
+      const selected = available.pipe(
+        MutableHashMap.get(identity),
+        Option.getOrUndefined
       );
       if (selected === undefined) {
         return yield* new AssessmentReadinessRegistryError({
@@ -87,8 +88,11 @@ export const validateAssessmentReadinessEntries = Effect.fn(
       MutableHashMap.remove(available, identity);
     }
   }
-  const orphan = Option.getOrUndefined(
-    Arr.head(Arr.fromIterable(MutableHashMap.values(available)))
+  const orphan = available.pipe(
+    MutableHashMap.values,
+    Arr.fromIterable,
+    Arr.head,
+    Option.getOrUndefined
   );
   if (orphan !== undefined) {
     return yield* new AssessmentReadinessRegistryError({

@@ -4,8 +4,8 @@ import { ensure, WorkflowError } from "#scripts/workflow/requirement";
 
 /** The environment one turbo task lets through: hashed names and passed-through names. */
 const TurboTaskSchema = Schema.Struct({
-  env: Schema.optionalKey(Schema.Array(Schema.String)),
-  passThroughEnv: Schema.optionalKey(Schema.Array(Schema.String)),
+  env: Schema.String.pipe(Schema.Array, Schema.optionalKey),
+  passThroughEnv: Schema.String.pipe(Schema.Array, Schema.optionalKey),
 });
 
 /** The part of turbo.json this check reads: every task with its environment. */

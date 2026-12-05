@@ -21,7 +21,10 @@ export const requireCurriculumProgram = Effect.fn(
   programByKey: HashMap.HashMap<string, LearningProgram>,
   programKey: typeof LearningProgramKeySchema.Type
 ) {
-  const program = Option.getOrUndefined(HashMap.get(programByKey, programKey));
+  const program = programByKey.pipe(
+    HashMap.get(programKey),
+    Option.getOrUndefined
+  );
   if (program?.navigation.model === "curriculum-tree") {
     return program;
   }

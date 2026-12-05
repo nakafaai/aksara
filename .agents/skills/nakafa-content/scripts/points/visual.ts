@@ -52,17 +52,20 @@ export function countVisuals(
       HashMap.set(
         counts,
         name,
-        Option.getOrElse(HashMap.get(counts, name), () => 0) + 1
+        counts.pipe(
+          HashMap.get(name),
+          Option.getOrElse(() => 0)
+        ) + 1
       )
   );
 }
 
 /** Sums the counts of every component name. */
 function total(counts: HashMap.HashMap<string, number>): number {
-  return Arr.reduce(
-    Arr.fromIterable(HashMap.values(counts)),
-    0,
-    (sum, count) => sum + count
+  return counts.pipe(
+    HashMap.values,
+    Arr.fromIterable,
+    Arr.reduce(0, (sum, count) => sum + count)
   );
 }
 
@@ -78,7 +81,10 @@ export function findVisualLoss(
   }
   /** The visuals of one component name that the head still holds. */
   const remaining = (name: string) =>
-    Option.getOrElse(HashMap.get(after, name), () => 0);
+    after.pipe(
+      HashMap.get(name),
+      Option.getOrElse(() => 0)
+    );
   const fell = pipe(
     Arr.fromIterable(before),
     Arr.filter(([name, count]) => remaining(name) < count),

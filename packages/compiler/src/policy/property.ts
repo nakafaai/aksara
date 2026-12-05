@@ -48,7 +48,10 @@ function staticStringValue(expression: PropertyExpression): string | undefined {
       (resolved) => text + resolved
     );
   });
-  return Option.getOrUndefined(Option.map(Option.all(parts), Arr.join("")));
+  return Option.all(parts).pipe(
+    Option.map(Arr.join("")),
+    Option.getOrUndefined
+  );
 }
 
 /** Resolves a property name only when its syntax is statically knowable. */

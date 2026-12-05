@@ -29,14 +29,10 @@ class CliTestCommandError extends Schema.TaggedError<
 
 const packageRoot = `${import.meta.dirname}/..`;
 const distributionRoot = `${packageRoot}/dist/package`;
-const PackResultSchema = Schema.fromJsonString(
-  Schema.NonEmptyArray(
-    Schema.Struct({
-      filename: Schema.String,
-      files: Schema.Array(Schema.Struct({ path: Schema.String })),
-    })
-  )
-);
+const PackResultSchema = Schema.Struct({
+  filename: Schema.String,
+  files: Schema.Array(Schema.Struct({ path: Schema.String })),
+}).pipe(Schema.NonEmptyArray, Schema.fromJsonString);
 
 /** Collects one isolated command without leaking a child process. */
 const readCommand = Effect.fn("AksaraCliTest.readCommand")(function* (
@@ -49,8 +45,8 @@ const readCommand = Effect.fn("AksaraCliTest.readCommand")(function* (
       const childProcess = yield* ChildProcess.make(command, args, { cwd });
       const [stdout, stderr, exitCode] = yield* Effect.all(
         [
-          Stream.mkString(Stream.decodeText(childProcess.stdout)),
-          Stream.mkString(Stream.decodeText(childProcess.stderr)),
+          childProcess.stdout.pipe(Stream.decodeText, Stream.mkString),
+          childProcess.stderr.pipe(Stream.decodeText, Stream.mkString),
           childProcess.exitCode,
         ],
         { concurrency: 3 }

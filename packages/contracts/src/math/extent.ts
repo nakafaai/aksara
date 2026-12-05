@@ -155,7 +155,7 @@ function quadraticValue(
   const value = decimal(input);
   const { a, b, c } = object.coefficients;
   return BigDecimal.sumAll([
-    BigDecimal.multiply(BigDecimal.multiply(decimal(a), value), value),
+    decimal(a).pipe(BigDecimal.multiply(value), BigDecimal.multiply(value)),
     BigDecimal.multiply(decimal(b), value),
     decimal(c),
   ]);
@@ -190,9 +190,9 @@ export function quadraticExtrema(
     return endpoints;
   }
   const vertexOutput = makeRatio(
-    BigDecimal.subtract(
-      BigDecimal.multiply(fourA, decimal(object.coefficients.c)),
-      BigDecimal.multiply(b, b)
+    fourA.pipe(
+      BigDecimal.multiply(decimal(object.coefficients.c)),
+      BigDecimal.subtract(BigDecimal.multiply(b, b))
     ),
     fourA
   );

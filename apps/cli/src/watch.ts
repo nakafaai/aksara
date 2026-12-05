@@ -51,8 +51,9 @@ function watchDirectory(
   directories: MutableHashMap.MutableHashMap<string, WatchedDirectory>,
   directory: string
 ): WatchedDirectory {
-  const existing = Option.getOrUndefined(
-    MutableHashMap.get(directories, directory)
+  const existing = directories.pipe(
+    MutableHashMap.get(directory),
+    Option.getOrUndefined
   );
   if (existing !== undefined) {
     return existing;
@@ -88,8 +89,9 @@ const prepareWatchEvent = Effect.fn("AksaraCli.prepareWatchEvent")(function* (
   path: Path.Path,
   invalidate: Effect.Effect<number, PreviewProviderError>
 ) {
-  const file = Option.getOrUndefined(
-    MutableHashMap.get(watched.files, path.basename(event.path))
+  const file = watched.files.pipe(
+    MutableHashMap.get(path.basename(event.path)),
+    Option.getOrUndefined
   );
   if (file === undefined) {
     return Option.none<number>();
@@ -128,9 +130,10 @@ export const openSelectedWatcher = Effect.fn("AksaraCli.openSelectedWatcher")(
       )
     );
     const streams = Arr.map([...directories], ([directory, watched]) =>
-      Stream.fromPull(
-        Stream.toPull(fileSystem.watch(directory)).pipe(Effect.tap(markReady))
-      ).pipe(
+      fileSystem.watch(directory).pipe(
+        Stream.toPull,
+        Effect.tap(markReady),
+        Stream.fromPull,
         Stream.mapEffect((event) =>
           prepareWatchEvent(watched, event, path, invalidate)
         ),

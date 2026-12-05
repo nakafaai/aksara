@@ -80,7 +80,10 @@ const loadDocument = Effect.fn("PointsCheck.loadDocument")(function* (
 function lessonsOf(touched: readonly string[]) {
   return HashSet.fromIterable(
     Arr.flatMap(touched, (file) =>
-      Option.toArray(Option.map(lessonOf(file), ({ lesson }) => lesson))
+      lessonOf(file).pipe(
+        Option.map(({ lesson }) => lesson),
+        Option.toArray
+      )
     )
   );
 }
@@ -104,10 +107,13 @@ const corpusLessonDocuments = Effect.fn("PointsCheck.corpusLessonDocuments")(
       .pipe(Effect.mapError(unreadable(LESSON_CORPUS_ROOT)));
     const roots = hasCorpusRoot
       ? [LESSON_CORPUS_ROOT]
-      : yield* Effect.filter(Arr.fromIterable(lessons), (lesson) =>
-          fileSystem
-            .exists(path.join(root, lesson))
-            .pipe(Effect.mapError(unreadable(lesson)))
+      : yield* lessons.pipe(
+          Arr.fromIterable,
+          Effect.filter((lesson) =>
+            fileSystem
+              .exists(path.join(root, lesson))
+              .pipe(Effect.mapError(unreadable(lesson)))
+          )
         );
     if (roots.length === 0) {
       return documents;

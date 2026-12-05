@@ -48,8 +48,9 @@ export function programArguments(calls: ProgramCalls, args: readonly string[]) {
     args,
     (arg) => arg === "--app-locale"
   );
-  const appLocale = Option.getOrUndefined(
-    Option.flatMap(appLocaleIndex, (index) => Arr.get(args, index + 1))
+  const appLocale = appLocaleIndex.pipe(
+    Option.flatMap((index) => Arr.get(args, index + 1)),
+    Option.getOrUndefined
   );
   return Effect.succeed({
     ...(appLocale === undefined ? {} : { appLocale }),

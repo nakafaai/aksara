@@ -53,7 +53,10 @@ export const readQuestionPrompts = Effect.fn(
     ({ language, path: prompt, reading, source }) =>
       Effect.gen(function* () {
         const stem = yield* read(prompt);
-        const shared = yield* Effect.forEach(Option.toArray(reading), read);
+        const shared = yield* reading.pipe(
+          Option.toArray,
+          Effect.forEach(read)
+        );
         return QuestionPromptSchema.make({
           language,
           path: prompt,

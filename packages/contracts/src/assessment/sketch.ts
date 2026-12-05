@@ -163,7 +163,7 @@ const SketchCriterionSchema = Schema.Struct({
   }),
   criterion: LocalIdSchema,
   feedback: CriterionFeedbackSchema,
-  requires: Schema.optionalKey(Schema.NonEmptyArray(LocalIdSchema)),
+  requires: LocalIdSchema.pipe(Schema.NonEmptyArray, Schema.optionalKey),
 });
 type SketchCriterion = typeof SketchCriterionSchema.Type;
 

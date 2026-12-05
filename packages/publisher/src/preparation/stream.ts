@@ -31,7 +31,10 @@ import {
 } from "#publisher/preparation/spec";
 
 const RecordStateSchema = Schema.Struct({
-  previous: Schema.mutableKey(Schema.UndefinedOr(PreparedContentRecordSchema)),
+  previous: PreparedContentRecordSchema.pipe(
+    Schema.UndefinedOr,
+    Schema.mutableKey
+  ),
 });
 
 /** The last record accepted by the ordered replay, updated as each record passes. */

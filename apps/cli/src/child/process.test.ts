@@ -25,7 +25,7 @@ const FAKE_PID = 424_242;
 const ChildProcessBehaviorSchema = Schema.Struct({
   enabled: Schema.mutableKey(Schema.Boolean),
   pid: Schema.mutableKey(Schema.Finite),
-  stdio: Schema.mutableKey(Schema.UndefinedOr(Schema.Unknown)),
+  stdio: Schema.Unknown.pipe(Schema.UndefinedOr, Schema.mutableKey),
   throwOnSpawn: Schema.mutableKey(Schema.Boolean),
 });
 type ChildProcessBehavior = typeof ChildProcessBehaviorSchema.Type;

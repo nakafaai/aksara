@@ -38,16 +38,20 @@ export const TEST_REPOSITORY_ROOT = "/test-only/aksara";
 
 const TestGitOverridesSchema = Schema.Struct({
   batch: Schema.optionalKey(Schema.Union([Schema.String, Schema.Uint8Array])),
-  batchFailure: Schema.optionalKey(Schema.instanceOf(ExactProcessError)),
-  blobs: Schema.optionalKey(
-    Schema.Array(Schema.Tuple([CorpusSourcePathSchema, Schema.Uint8Array]))
+  batchFailure: ExactProcessError.pipe(Schema.instanceOf, Schema.optionalKey),
+  blobs: Schema.Tuple([CorpusSourcePathSchema, Schema.Uint8Array]).pipe(
+    Schema.Array,
+    Schema.optionalKey
   ),
   exitCode: Schema.optionalKey(Schema.Finite),
-  failure: Schema.optionalKey(Schema.instanceOf(ExactProcessError)),
+  failure: ExactProcessError.pipe(Schema.instanceOf, Schema.optionalKey),
   metadata: Schema.optionalKey(
     Schema.Union([Schema.String, Schema.Uint8Array])
   ),
-  metadataFailure: Schema.optionalKey(Schema.instanceOf(ExactProcessError)),
+  metadataFailure: ExactProcessError.pipe(
+    Schema.instanceOf,
+    Schema.optionalKey
+  ),
   revision: Schema.optionalKey(Schema.String),
   stderr: Schema.optionalKey(Schema.Union([Schema.String, Schema.Uint8Array])),
 });
@@ -100,15 +104,17 @@ const batchOutput = Effect.fn("GitBlobTest.batchOutput")(function* (
   body: boolean
 ) {
   const coordinates = new TextDecoder().decode(stdin).trimEnd().split("\n");
-  const candidates = yield* Effect.forEach(
-    Arr.fromIterable(blobs),
-    ([sourcePath, bytes]) =>
+  const candidates = yield* blobs.pipe(
+    Arr.fromIterable,
+    Arr.map(([sourcePath, bytes]) =>
       Effect.map(
         body
           ? testBlobId(bytes)
           : Effect.succeed(`${TEST_COMMIT_SHA}:${sourcePath}`),
         (key) => ({ bytes, key })
       )
+    ),
+    Effect.all
   );
   const frames = yield* Effect.forEach(coordinates, (coordinate) => {
     const found = Arr.findFirst(
@@ -186,9 +192,12 @@ export function readTestBlobs(
 export function readTestBlob(exactProcess: typeof ExactProcess.Service) {
   return readTestBlobs(exactProcess, [TEST_SOURCE_PATH]).pipe(
     Effect.flatMap((blobs) =>
-      Effect.fromNullishOr(
-        Option.getOrUndefined(MutableHashMap.get(blobs, TEST_SOURCE_PATH))
-      ).pipe(Effect.orDie)
+      blobs.pipe(
+        MutableHashMap.get(TEST_SOURCE_PATH),
+        Option.getOrUndefined,
+        Effect.fromNullishOr,
+        Effect.orDie
+      )
     )
   );
 }

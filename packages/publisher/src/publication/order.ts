@@ -100,6 +100,8 @@ export function orderPublishedHeads<Head extends ContentHead, E, R, Failure>(
 export function withTrailingAbsence<A, E, R>(stream: Stream.Stream<A, E, R>) {
   return stream.pipe(
     Stream.map(Option.some),
-    Stream.concat(Stream.fromEffectRepeat(Effect.succeed(Option.none<A>())))
+    Stream.concat(
+      Option.none<A>().pipe(Effect.succeed, Stream.fromEffectRepeat)
+    )
   );
 }

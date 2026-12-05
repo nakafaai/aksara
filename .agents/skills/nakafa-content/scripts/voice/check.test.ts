@@ -29,7 +29,7 @@ const checkTest = (
 ): void =>
   it.effect(
     name,
-    () => Effect.scoped(Effect.provide(self, NodeServices.layer)),
+    () => self.pipe(Effect.provide(NodeServices.layer), Effect.scoped),
     timeout
   );
 

@@ -32,9 +32,9 @@ layer(NodeServices.layer, { excludeTestServices: true })(
           const commands = yield* Ref.make<readonly (readonly string[])[]>([]);
           /** Records every Bun command that the policy runs before the fixture answers it. */
           const runner: BunRunner = (root, args) =>
-            Effect.andThen(
-              Ref.update(commands, (list) => Arr.append(list, args)),
-              makeRunner()(root, args)
+            commands.pipe(
+              Ref.update((list) => Arr.append(list, args)),
+              Effect.andThen(makeRunner()(root, args))
             );
 
           const error = yield* makeBumpDependenciesProgram(config, runner).pipe(

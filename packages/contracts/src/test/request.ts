@@ -197,25 +197,21 @@ export const route = Schema.decodeSync(ContentRouteItemSchema)({
 const snapshotData = await Effect.runPromise(makeSnapshotTestData());
 
 /** One current assessment manifest used only by transport contract tests. */
-export const snapshotManifest = Schema.decodeUnknownSync(
-  ContentSnapshotManifestSchema
-)(
-  Option.getOrUndefined(
-    Arr.findFirst(
-      snapshotData.manifests,
-      ({ family }) => family === "assessment"
-    )
-  )
+export const snapshotManifest = Arr.findFirst(
+  snapshotData.manifests,
+  ({ family }) => family === "assessment"
+).pipe(
+  Option.getOrUndefined,
+  Schema.decodeUnknownSync(ContentSnapshotManifestSchema)
 );
 
 /** One current catalog row used only by transport contract tests. */
-export const snapshotRow = Schema.decodeUnknownSync(ContentSnapshotRowSchema)(
-  Option.getOrUndefined(
-    Arr.findFirst(
-      snapshotData.rows,
-      (row) => row.family === "assessment" && row.record.row.kind === "catalog"
-    )
-  )
+export const snapshotRow = Arr.findFirst(
+  snapshotData.rows,
+  (row) => row.family === "assessment" && row.record.row.kind === "catalog"
+).pipe(
+  Option.getOrUndefined,
+  Schema.decodeUnknownSync(ContentSnapshotRowSchema)
 );
 
 const stageOperations = Schema.decodeSync(

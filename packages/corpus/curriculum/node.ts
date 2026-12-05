@@ -73,7 +73,10 @@ const projectCurriculumNodeRoute = Effect.fn(
   const material =
     materialKey === undefined
       ? undefined
-      : Option.getOrUndefined(HashMap.get(context.materialByKey, materialKey));
+      : context.materialByKey.pipe(
+          HashMap.get(materialKey),
+          Option.getOrUndefined
+        );
   const materialDescriptor =
     material === undefined
       ? undefined

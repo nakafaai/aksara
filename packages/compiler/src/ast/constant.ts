@@ -89,7 +89,7 @@ function mathMember<Value>(
     node.object.type === "Identifier" &&
     node.object.name === "Math" &&
     node.property.type === "Identifier"
-    ? Option.getOrUndefined(HashMap.get(table, node.property.name))
+    ? table.pipe(HashMap.get(node.property.name), Option.getOrUndefined)
     : undefined;
 }
 
@@ -109,7 +109,10 @@ const evaluate: (node: Node) => number | undefined = Match.type<Node>().pipe(
   Match.discriminators("type")({
     BinaryExpression: (node) =>
       operate(
-        Option.getOrUndefined(HashMap.get(BINARY_OPERATORS, node.operator)),
+        BINARY_OPERATORS.pipe(
+          HashMap.get(node.operator),
+          Option.getOrUndefined
+        ),
         [node.left, node.right]
       ),
     CallExpression: (node) =>
@@ -119,7 +122,7 @@ const evaluate: (node: Node) => number | undefined = Match.type<Node>().pipe(
     MemberExpression: (node) => mathMember(node, MATH_CONSTANTS),
     UnaryExpression: (node) =>
       operate(
-        Option.getOrUndefined(HashMap.get(UNARY_OPERATORS, node.operator)),
+        UNARY_OPERATORS.pipe(HashMap.get(node.operator), Option.getOrUndefined),
         [node.argument]
       ),
   }),

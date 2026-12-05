@@ -48,7 +48,7 @@ const loadMaterialFixtures = Effect.fn(
 function fileLayer(sources: HashMap.HashMap<string, string>) {
   return FileSystem.layerNoop({
     readFileString: (path) => {
-      const source = Option.getOrUndefined(HashMap.get(sources, path));
+      const source = sources.pipe(HashMap.get(path), Option.getOrUndefined);
       if (source !== undefined) {
         return Effect.succeed(source);
       }
@@ -155,8 +155,9 @@ layer(NodeServices.layer)("material source", (it) => {
             documents,
             ({ rawMdx, sourcePath }) =>
               rawMdx ===
-              Option.getOrUndefined(
-                HashMap.get(sourceByPath, path.resolve(corpusRoot, sourcePath))
+              sourceByPath.pipe(
+                HashMap.get(path.resolve(corpusRoot, sourcePath)),
+                Option.getOrUndefined
               )
           )
         ).toBe(true);

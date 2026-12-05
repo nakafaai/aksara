@@ -6,7 +6,7 @@ const DOLLAR = "$";
 const CLI_WORKFLOW = {
   packageArtifact: "cli-package",
   publishSha256:
-    "cb1b2b10447baec2631e694feaf7e1187b2a37241cd37bd55d21272d23b13adb",
+    "f3a20691d9109438236fd9538a3cf1c2a787c1dcf162bad85ee43ff279704661",
   repository: "nakafaai/aksara",
   verifierArtifact: "cli-verifier",
   workflowPath: ".github/workflows/cli.yml",

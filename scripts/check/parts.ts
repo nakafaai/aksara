@@ -90,11 +90,11 @@ export const topHeadings = Effect.fn("AksaraPolicy.topHeadings")(function* (
   return Arr.map(
     Arr.filter(outlineHeadings(source, tree), ({ depth }) => depth === 1),
     ({ label }) =>
-      Option.getOrElse(
-        Option.flatMap(heading, (pattern) =>
+      heading.pipe(
+        Option.flatMap((pattern) =>
           Option.fromNullishOr(pattern.exec(label)?.groups?.label)
         ),
-        () => label
+        Option.getOrElse(() => label)
       )
   );
 });

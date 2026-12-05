@@ -52,9 +52,11 @@ export function affineConstant(affine: Affine) {
 
 /** Reads a product, which stays affine while one side is a constant. */
 function product(left: Affine, right: Affine) {
-  return Option.orElse(
-    Option.map(affineConstant(left), (factor) => scale(right, factor)),
-    () => Option.map(affineConstant(right), (factor) => scale(left, factor))
+  return affineConstant(left).pipe(
+    Option.map((factor) => scale(right, factor)),
+    Option.orElse(() =>
+      Option.map(affineConstant(right), (factor) => scale(left, factor))
+    )
   );
 }
 

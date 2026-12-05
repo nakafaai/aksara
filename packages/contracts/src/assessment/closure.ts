@@ -99,10 +99,13 @@ const verifyPapers = Effect.fn("AksaraContracts.verifyAssessmentPapers")(
       );
       const versions = Arr.getSomes(
         Arr.map(placed, ({ family, hash, language }) =>
-          Option.filter(
-            HashMap.get(rows.items, hash),
-            (version) =>
-              version.family === family && version.deliveryLanguage === language
+          rows.items.pipe(
+            HashMap.get(hash),
+            Option.filter(
+              (version) =>
+                version.family === family &&
+                version.deliveryLanguage === language
+            )
           )
         )
       );
@@ -145,7 +148,7 @@ function requiredExplanations(rows: Rows) {
         return [];
       }
       const placed = Arr.flatMap(
-        Option.toArray(HashMap.get(rows.papers, row.paper.id)),
+        rows.papers.pipe(HashMap.get(row.paper.id), Option.toArray),
         ({ paper }) => placedHashes(paper)
       );
       return Arr.flatMap(placed, (hash) =>
@@ -164,8 +167,9 @@ function requiredExplanations(rows: Rows) {
 const verifyItems = Effect.fn("AksaraContracts.verifyAssessmentItems")(
   function* (rows: Rows) {
     const placed = HashSet.fromIterable(
-      Arr.flatMap(Arr.fromIterable(HashMap.values(rows.papers)), ({ paper }) =>
-        placedHashes(paper)
+      Arr.flatMap(
+        rows.papers.pipe(HashMap.values, Arr.fromIterable),
+        ({ paper }) => placedHashes(paper)
       )
     );
     for (const version of HashMap.values(rows.items)) {
@@ -179,9 +183,9 @@ const verifyItems = Effect.fn("AksaraContracts.verifyAssessmentItems")(
           rows.stimuli,
           stimulusIdentity(version.stimulus)
         ), "stimulus", version.family);
-      yield* require(Option.exists(
-        HashMap.get(rows.keys, version.hash),
-        (key) => hasKeyedRubrics(version, key)
+      yield* require(rows.keys.pipe(
+        HashMap.get(version.hash),
+        Option.exists((key) => hasKeyedRubrics(version, key))
       ), "key", version.hash);
       yield* require(HashSet.has(
         placed,
@@ -194,11 +198,11 @@ const verifyItems = Effect.fn("AksaraContracts.verifyAssessmentItems")(
         identity
       ), "explanation", identity);
     }
-    const familiesWithVersions = HashSet.fromIterable(
-      Arr.map(
-        Arr.fromIterable(HashMap.values(rows.items)),
-        ({ family }) => family
-      )
+    const familiesWithVersions = rows.items.pipe(
+      HashMap.values,
+      Arr.fromIterable,
+      Arr.map(({ family }) => family),
+      HashSet.fromIterable
     );
     for (const id of HashMap.keys(rows.families)) {
       yield* require(HashSet.has(familiesWithVersions, id), "family", id);

@@ -36,8 +36,9 @@ const MaterialPublicationInputSchema = Schema.Struct({
   heads: Schema.Array(MaterialHeadSchema),
   renderer: Schema.optionalKey(Schema.Unknown),
   scope: Schema.optional(PublicationScopeSchema),
-  sources: Schema.optionalKey(
-    Schema.Array(Schema.Tuple([Schema.String, Schema.String]))
+  sources: Schema.Tuple([Schema.String, Schema.String]).pipe(
+    Schema.Array,
+    Schema.optionalKey
   ),
 });
 
