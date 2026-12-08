@@ -49,13 +49,13 @@ Format changed files, then run the repository gates appropriate to the change:
 ```sh
 bun run format
 bun run names
-bun run lines
 bun run jsdocs
 bun run locales
 bun run points
 bun run headings
 bun run explanations
 bun run boundaries
+bun run native
 bun run lint
 bun run typecheck
 bun run test
