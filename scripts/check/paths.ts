@@ -226,17 +226,21 @@ export function pathViolations(files: readonly string[]): readonly string[] {
       }
       const name = words(segment, isFile);
       if (name.length > 1) {
-        return [`${file}: ${segment} must be one word`];
+        return [
+          `${file}: ${segment} must be one word; rename to one concise domain word or group under a domain folder (for example artifact/verify.ts)`,
+        ];
       }
       const folder = Arr.get(segments, index - 1);
-      return Option.exists(
-        folder,
-        (parent) =>
+      return Option.match(folder, {
+        onNone: () => [],
+        onSome: (parent) =>
           !isIdentity(segments, index - 1) &&
           repeatsFolder(name, words(parent, false))
-      )
-        ? [`${file}: ${segment} repeats its folder's word`]
-        : [];
+            ? [
+                `${file}: ${segment} repeats its parent folder "${parent}"; rename it to the capability it adds`,
+              ]
+            : [],
+      });
     });
 
     return [

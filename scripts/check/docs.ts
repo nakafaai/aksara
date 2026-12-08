@@ -151,7 +151,9 @@ function missingDeclaration(
   }
   const line =
     sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1;
-  return [`${file}:${line} ${name}`];
+  return [
+    `${file}:${line}: ${name} lacks useful JSDoc; add a leading /** ... */ summary of at least ${MINIMUM_DOCUMENTATION_WORDS} words explaining what it does (excluding @tags)`,
+  ];
 }
 
 /** Collects stable callable declarations that lack useful JSDoc. */
