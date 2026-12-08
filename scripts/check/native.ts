@@ -17,10 +17,11 @@ const REPOSITORY_URL = "https://github.com/nakafaai/nakafa.com.git";
  * (nakafa.com#2354), whose compiler is @effect/tsgo 0.76.0 on tsrs
  * 7.1.0-beta.tsrs9 with its rules decided, whose Biome 2.6.10 and Ultracite
  * 8.3.2 write mixed imports as separate type imports, whose Effect cohort is
- * 4.2.0 (nakafa.com#3005), and whose check leaves module-length limits to the
- * repository it judges (nakafa.com#2985).
+ * 4.2.0 (nakafa.com#3005), and whose check enforces the organization-wide 500
+ * non-JSDoc line module limit across every consumer repository
+ * (nakafa.com#3007).
  */
-export const NAKAFA_COMMIT = "d592d308bc2d634914284d5e5135e891c1a4c1f9";
+export const NAKAFA_COMMIT = "fa4e3ffc2b7b3964e0e9e97834f588e94c1f5bfc";
 
 /** The steps of the native check, in the order they run. */
 const NativeStepSchema = Schema.Literals(["clone", "install", "check"]);
