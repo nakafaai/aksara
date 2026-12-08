@@ -1,10 +1,13 @@
-import { Effect, FileSystem, Path, Schema, Stream } from "effect";
+import { Effect, FileSystem, Path, Result, Schema, Stream } from "effect";
 import { ChildProcess } from "effect/process";
 
 import { runEntry } from "#scripts/entry";
 
 /** The public nakafa.com repository that owns the Effect-native source check. */
 const REPOSITORY_URL = "https://github.com/nakafaai/nakafa.com.git";
+
+/** The marker written inside `node_modules` once a cached checkout finishes installing. */
+const READY_SENTINEL = ".nakafa-policy-ready";
 
 /**
  * The nakafa.com commit whose source check runs here. Move this pin on purpose,
@@ -17,11 +20,12 @@ const REPOSITORY_URL = "https://github.com/nakafaai/nakafa.com.git";
  * (nakafa.com#2354), whose compiler is @effect/tsgo 0.76.0 on tsrs
  * 7.1.0-beta.tsrs9 with its rules decided, whose Biome 2.6.10 and Ultracite
  * 8.3.2 write mixed imports as separate type imports, whose Effect cohort is
- * 4.2.0 (nakafa.com#3005), and whose check enforces the organization-wide 500
+ * 4.2.0 (nakafa.com#3005), whose check enforces the organization-wide 500
  * non-JSDoc line module limit across every consumer repository
- * (nakafa.com#3007).
+ * (nakafa.com#3007), and whose check separates shared organization policies
+ * from nakafa.com web and UI passes (nakafa.com#3008).
  */
-export const NAKAFA_COMMIT = "fa4e3ffc2b7b3964e0e9e97834f588e94c1f5bfc";
+export const NAKAFA_COMMIT = "ca1de02f12a5507263129bf8085e7881492eb219";
 
 /** The steps of the native check, in the order they run. */
 const NativeStepSchema = Schema.Literals(["clone", "install", "check"]);
@@ -95,57 +99,141 @@ const runCommand = Effect.fn("AksaraNative.runCommand")(function* (
   }
 });
 
+/** Resolves the host temporary directory through Effect's FileSystem service. */
+const tempDirectory = Effect.fn("AksaraNative.tempDirectory")(function* () {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const probe = yield* fileSystem.makeTempDirectoryScoped({
+    prefix: "nakafa-policy-probe-",
+  });
+  return path.dirname(probe);
+}, Effect.scoped);
+
+/**
+ * Fetches the pinned nakafa.com commit into `staging`, trying a local sibling
+ * checkout first when one exists and falling back to GitHub otherwise.
+ */
+const fetchCommit = Effect.fn("AksaraNative.fetchCommit")(function* (
+  staging: string
+) {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const sibling = path.resolve("..", "nakafa.com");
+  if (yield* fileSystem.exists(path.join(sibling, ".git"))) {
+    const localFetch = yield* Effect.result(
+      runCommand(
+        "clone",
+        ChildProcess.make(
+          "git",
+          ["fetch", "--depth", "1", sibling, NAKAFA_COMMIT],
+          quietOptions(staging)
+        )
+      )
+    );
+    if (Result.isSuccess(localFetch)) {
+      return;
+    }
+  }
+  yield* runCommand(
+    "clone",
+    ChildProcess.make(
+      "git",
+      ["fetch", "--depth", "1", REPOSITORY_URL, NAKAFA_COMMIT],
+      quietOptions(staging)
+    )
+  );
+});
+
+/**
+ * Populates a unique staging checkout, writes its ready sentinel, and moves it
+ * atomically into `cacheDir`, reusing `cacheDir` when a concurrent process wins
+ * the rename race.
+ */
+const populateCheckout = Effect.fn("AksaraNative.populateCheckout")(function* (
+  tmpdir: string,
+  cacheDir: string,
+  ready: string
+) {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const staging = yield* Effect.acquireRelease(
+    fileSystem.makeTempDirectory({
+      directory: tmpdir,
+      prefix: "nakafa-policy-staging-",
+    }),
+    (directory) =>
+      fileSystem
+        .remove(directory, { force: true, recursive: true })
+        .pipe(Effect.ignore)
+  );
+  yield* runCommand(
+    "clone",
+    ChildProcess.make("git", ["init"], quietOptions(staging))
+  );
+  yield* fetchCommit(staging);
+  yield* runCommand(
+    "clone",
+    ChildProcess.make(
+      "git",
+      ["checkout", "--detach", "FETCH_HEAD"],
+      quietOptions(staging)
+    )
+  );
+  yield* runCommand(
+    "install",
+    ChildProcess.make(
+      "bun",
+      ["install", "--frozen-lockfile"],
+      quietOptions(staging)
+    )
+  );
+  const stagingModules = path.join(staging, "node_modules");
+  yield* fileSystem.makeDirectory(stagingModules, { recursive: true });
+  yield* fileSystem.writeFileString(
+    path.join(stagingModules, READY_SENTINEL),
+    NAKAFA_COMMIT
+  );
+  const renamed = yield* Effect.result(fileSystem.rename(staging, cacheDir));
+  if (Result.isFailure(renamed)) {
+    if (yield* fileSystem.exists(ready)) {
+      return cacheDir;
+    }
+    return yield* renamed.failure;
+  }
+  return cacheDir;
+}, Effect.scoped);
+
+/**
+ * Returns the cached checkout of nakafa.com at the pinned commit, populating
+ * it atomically in the temporary directory when its ready sentinel is absent.
+ */
+const prepareCheckout = Effect.fn("AksaraNative.prepareCheckout")(function* () {
+  const fileSystem = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  const tmpdir = yield* tempDirectory();
+  const cacheDir = path.join(tmpdir, `nakafa-policy-${NAKAFA_COMMIT}`);
+  const ready = path.join(cacheDir, "node_modules", READY_SENTINEL);
+  if (yield* fileSystem.exists(ready)) {
+    return cacheDir;
+  }
+  return yield* populateCheckout(tmpdir, cacheDir, ready);
+});
+
 /**
  * Runs the pinned nakafa.com source check against the repository in the working
- * directory. The check runs from a temporary checkout of nakafa.com, which is
- * removed when this program ends, whether or not the check passes.
+ * directory, reusing the cached commit checkout when ready.
  */
 export const verifyNativeSource = Effect.fn("AksaraNative.verifySource")(
   function* () {
-    yield* Effect.scoped(
-      Effect.gen(function* () {
-        const fileSystem = yield* FileSystem.FileSystem;
-        const path = yield* Path.Path;
-        const checkout = yield* fileSystem.makeTempDirectoryScoped({
-          prefix: "aksara-native-",
-        });
-        yield* runCommand(
-          "clone",
-          ChildProcess.make("git", ["init"], quietOptions(checkout))
-        );
-        yield* runCommand(
-          "clone",
-          ChildProcess.make(
-            "git",
-            ["fetch", "--depth", "1", REPOSITORY_URL, NAKAFA_COMMIT],
-            quietOptions(checkout)
-          )
-        );
-        yield* runCommand(
-          "clone",
-          ChildProcess.make(
-            "git",
-            ["checkout", "--detach", "FETCH_HEAD"],
-            quietOptions(checkout)
-          )
-        );
-        yield* runCommand(
-          "install",
-          ChildProcess.make(
-            "bun",
-            ["install", "--frozen-lockfile"],
-            quietOptions(checkout)
-          )
-        );
-        yield* runCommand(
-          "check",
-          ChildProcess.make(
-            "node",
-            [path.join(checkout, "scripts", "check", "tests.ts")],
-            CHECK_OPTIONS
-          )
-        );
-      })
+    const path = yield* Path.Path;
+    const checkout = yield* prepareCheckout();
+    yield* runCommand(
+      "check",
+      ChildProcess.make(
+        "node",
+        [path.join(checkout, "scripts", "check", "tests.ts")],
+        CHECK_OPTIONS
+      )
     );
   }
 );

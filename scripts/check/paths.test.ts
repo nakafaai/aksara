@@ -9,6 +9,20 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+const ONE_WORD_FIX =
+  "must be one word; rename to one concise domain word or group under a domain folder (for example artifact/verify.ts)";
+const REPEATS_FOLDER_FIX = "rename it to the capability it adds";
+
+/** Formats the expected diagnostic for a multi-word path segment. */
+function oneWordViolation(file: string, segment: string) {
+  return `${file}: ${segment} ${ONE_WORD_FIX}`;
+}
+
+/** Formats the expected diagnostic for a segment that repeats its parent folder. */
+function repeatsParentViolation(file: string, segment: string, parent: string) {
+  return `${file}: ${segment} repeats its parent folder "${parent}"; ${REPEATS_FOLDER_FIX}`;
+}
+
 describe("path policy", () => {
   it("rejects alternate toolchains, JavaScript, and multi-word names", () => {
     expect(
@@ -27,10 +41,13 @@ describe("path policy", () => {
       "src/legacy.jsx: hand-written JavaScript source is not allowed",
       "src/legacy.cjsx: hand-written JavaScript source is not allowed",
       "src/legacy.mjsx: hand-written JavaScript source is not allowed",
-      "packages/compiler/source-policy.ts: source-policy.ts must be one word",
-      "packages/compiler/sourcePolicy.ts: sourcePolicy.ts must be one word",
-      "packages/compiler/HTTPClient.ts: HTTPClient.ts must be one word",
-      "packages/release-notes/plan.ts: release-notes must be one word",
+      oneWordViolation(
+        "packages/compiler/source-policy.ts",
+        "source-policy.ts"
+      ),
+      oneWordViolation("packages/compiler/sourcePolicy.ts", "sourcePolicy.ts"),
+      oneWordViolation("packages/compiler/HTTPClient.ts", "HTTPClient.ts"),
+      oneWordViolation("packages/release-notes/plan.ts", "release-notes"),
     ]);
   });
 
@@ -90,11 +107,27 @@ describe("path policy", () => {
         "packages/compiler/box/boxes/item.ts",
       ])
     ).toEqual([
-      "scripts/check/check.ts: check.ts repeats its folder's word",
-      "packages/compiler/artifact/artifacts.ts: artifacts.ts repeats its folder's word",
-      "packages/compiler/batches/batch.ts: batch.ts repeats its folder's word",
-      "packages/compiler/Hash/hash.ts: hash.ts repeats its folder's word",
-      "packages/compiler/box/boxes/item.ts: boxes repeats its folder's word",
+      repeatsParentViolation("scripts/check/check.ts", "check.ts", "check"),
+      repeatsParentViolation(
+        "packages/compiler/artifact/artifacts.ts",
+        "artifacts.ts",
+        "artifact"
+      ),
+      repeatsParentViolation(
+        "packages/compiler/batches/batch.ts",
+        "batch.ts",
+        "batches"
+      ),
+      repeatsParentViolation(
+        "packages/compiler/Hash/hash.ts",
+        "hash.ts",
+        "Hash"
+      ),
+      repeatsParentViolation(
+        "packages/compiler/box/boxes/item.ts",
+        "boxes",
+        "box"
+      ),
     ]);
   });
 
@@ -110,7 +143,11 @@ describe("path policy", () => {
       ])
     ).toEqual([
       "packages/compiler/check/check.test.ts: final test has no colocated packages/compiler/check/check.ts owner",
-      "packages/compiler/check/check.test.ts: check.test.ts repeats its folder's word",
+      repeatsParentViolation(
+        "packages/compiler/check/check.test.ts",
+        "check.test.ts",
+        "check"
+      ),
     ]);
   });
 
@@ -176,22 +213,64 @@ describe("path policy", () => {
         "packages/corpus/question-bank/two-words/item.ts",
       ])
     ).toEqual([
-      ".agents/skills/nakafa-content/references/question-bank.md: question-bank.md must be one word",
-      "docs/THIRD_PARTY.md: THIRD_PARTY.md must be one word",
+      oneWordViolation(
+        ".agents/skills/nakafa-content/references/question-bank.md",
+        "question-bank.md"
+      ),
+      oneWordViolation("docs/THIRD_PARTY.md", "THIRD_PARTY.md"),
       "packages/compiler/pnpm-workspace.yaml: bun and package.json own the toolchain contract",
-      "packages/compiler/pnpm-workspace.yaml: pnpm-workspace.yaml must be one word",
-      "packages/corpus/articles/source-map.ts: source-map.ts must be one word",
-      "packages/corpus/material/lesson/very-long-source-slug/worked-example.mdx: worked-example.mdx must be one word",
-      "packages/corpus/quran/sources/german/edition-notes.pdf: edition-notes.pdf must be one word",
-      "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-1/three-word-source.mdx: reading-comprehension-and-writing must be one word",
-      "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-1/three-word-source.mdx: three-word-source.mdx must be one word",
-      "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-x/item.ts: reading-comprehension-and-writing must be one word",
-      "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-x/item.ts: question-x must be one word",
-      "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/kite-frame/reading-notes.mdx: reading-comprehension-and-writing must be one word",
-      "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/kite-frame/reading-notes.mdx: kite-frame must be one word",
-      "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/kite-frame/reading-notes.mdx: reading-notes.mdx must be one word",
-      "packages/corpus/question-bank/tryout/helpers/two-words/file.ts: two-words must be one word",
-      "packages/corpus/question-bank/two-words/item.ts: two-words must be one word",
+      oneWordViolation(
+        "packages/compiler/pnpm-workspace.yaml",
+        "pnpm-workspace.yaml"
+      ),
+      oneWordViolation(
+        "packages/corpus/articles/source-map.ts",
+        "source-map.ts"
+      ),
+      oneWordViolation(
+        "packages/corpus/material/lesson/very-long-source-slug/worked-example.mdx",
+        "worked-example.mdx"
+      ),
+      oneWordViolation(
+        "packages/corpus/quran/sources/german/edition-notes.pdf",
+        "edition-notes.pdf"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-1/three-word-source.mdx",
+        "reading-comprehension-and-writing"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-1/three-word-source.mdx",
+        "three-word-source.mdx"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-x/item.ts",
+        "reading-comprehension-and-writing"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/question-x/item.ts",
+        "question-x"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/kite-frame/reading-notes.mdx",
+        "reading-comprehension-and-writing"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/kite-frame/reading-notes.mdx",
+        "kite-frame"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/indonesia/snbt/reading-comprehension-and-writing/set-1/kite-frame/reading-notes.mdx",
+        "reading-notes.mdx"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/tryout/helpers/two-words/file.ts",
+        "two-words"
+      ),
+      oneWordViolation(
+        "packages/corpus/question-bank/two-words/item.ts",
+        "two-words"
+      ),
     ]);
   });
 
