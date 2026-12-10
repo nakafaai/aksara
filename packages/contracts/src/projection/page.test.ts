@@ -147,6 +147,7 @@ describe("public page projection", () => {
       },
     ];
     const marketingMetadata = Schema.decodeSync(PageMetadataSchema)({
+      action: { label: "Open a 3D lab", target: "curricula" },
       audience: "consumer",
       datePublished: "2026-12-03",
       description: "Explore interactive 3D STEM labs across four languages.",
@@ -176,11 +177,34 @@ describe("public page projection", () => {
       )
     ).toEqual(projection);
     expect(canonical).toContain('"audience":"consumer"');
+    expect(canonical).toContain(
+      '"action":{"label":"Open a 3D lab","target":"curricula"}'
+    );
     expect(canonical).toContain('"presentation":"marketing"');
     expect(
       Arr.every(
         [
           { ...marketingMetadata, faqs: Arr.take(faqs, 4) },
+          {
+            audience: "consumer",
+            datePublished: "2026-12-03",
+            description: "Marketing page without a hero action.",
+            faqTitle: "Questions about 3D STEM labs",
+            faqs,
+            presentation: "marketing",
+            title: "Marketing Page Without Action",
+          },
+          {
+            ...marketingMetadata,
+            action: { label: "Open a 3D lab", target: "unknown" },
+          },
+          {
+            action: { label: "Open a 3D lab", target: "curricula" },
+            datePublished: "2026-12-03",
+            description: "Legal page carrying an action.",
+            presentation: "legal",
+            title: "Invalid Legal Action Page",
+          },
           {
             datePublished: "2026-12-03",
             description: "Missing marketing fields.",
