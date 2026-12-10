@@ -85,7 +85,6 @@ export const AUDIENCE_CLOSING_NINA_ACT: Readonly<
 
 /** Visual Catalog component names reserved exclusively for marketing pages. */
 export const MARKETING_VISUAL_NAMES = [
-  "ComparisonTable",
   "FitVerdict",
   "MarketingCta",
   "MarketingHero",
@@ -125,24 +124,6 @@ export const MarketingActionSchema = Schema.Struct({
 );
 export type MarketingAction = typeof MarketingActionSchema.Type;
 
-/** One factual row inside a side-by-side comparison table. */
-export const ComparisonRowSchema = Schema.Struct({
-  competitor: TextSchema,
-  dimension: TextSchema,
-  nakafa: TextSchema,
-});
-export type ComparisonRow = typeof ComparisonRowSchema.Type;
-
-const ComparisonTableSchema = Schema.Struct({
-  competitorLabel: TextSchema,
-  dimensionLabel: TextSchema,
-  methodologyNote: TextSchema,
-  nakafaLabel: TextSchema,
-  rows: Schema.Array(ComparisonRowSchema).pipe(
-    Schema.check(Schema.isMinLength(3))
-  ),
-});
-
 const FitVerdictSchema = Schema.Struct({
   competitorPoints: Schema.Array(TextSchema).pipe(
     Schema.check(Schema.isMinLength(2))
@@ -180,11 +161,11 @@ const ProductShowcaseSchema = Schema.Struct({
  * Marketing Visual Catalog components authored in Aksara MDX pages and rendered
  * by Nakafa's marketing surface. Heroes are centered by contract (no split layout
  * or eyebrow prop exists), every Nina act is schema-checked, and live product
- * showcases map cleanly to Nakafa's lazy-loaded product widgets.
+ * showcases map cleanly to Nakafa's lazy-loaded product widgets. Comparisons
+ * are plain MDX tables, so no marketing component wraps tabular data.
  */
 export function marketingVisuals<E>(rich: RichSlot<E>) {
   return {
-    ComparisonTable: markup(ComparisonTableSchema),
     FitVerdict: markup(FitVerdictSchema),
     MarketingCta: markup(MarketingCtaSchema),
     MarketingHero: markup(

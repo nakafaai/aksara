@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@effect/vitest";
-import { Array as Arr, Record as Rec } from "effect";
+import { Record as Rec } from "effect";
 import {
   decodeStrict,
   failsStrict,
@@ -59,30 +59,7 @@ describe("marketing visual catalog", () => {
     ).toBe(true);
   });
 
-  it("validates ComparisonTable, FitVerdict, MarketingSection, ProductShowcase, and MarketingCta", () => {
-    const table = {
-      competitorLabel: "Competitor",
-      dimensionLabel: "Dimension",
-      methodologyNote: "Figures come from public pricing pages.",
-      nakafaLabel: "Nakafa",
-      rows: [
-        {
-          competitor: "Subscription required",
-          dimension: "Lesson access",
-          nakafa: "Free in 4 languages",
-        },
-        {
-          competitor: "Pre-recorded videos",
-          dimension: "STEM visuals",
-          nakafa: "Interactive 3D labs",
-        },
-        {
-          competitor: "Separate bundles",
-          dimension: "Pricing",
-          nakafa: "One transparent tier",
-        },
-      ],
-    };
+  it("validates FitVerdict, MarketingSection, ProductShowcase, and MarketingCta", () => {
     const verdict = {
       competitorPoints: ["Point one", "Point two"],
       competitorSummary: "Choose them for live classes.",
@@ -106,15 +83,6 @@ describe("marketing visual catalog", () => {
       title: "Ready to learn calmly?",
     };
 
-    expect(
-      decodeStrict(assessmentVisuals.ComparisonTable.props, table)
-    ).toEqual(table);
-    expect(
-      failsStrict(assessmentVisuals.ComparisonTable.props, {
-        ...table,
-        rows: Arr.take(table.rows, 2),
-      })
-    ).toBe(true);
     expect(decodeStrict(assessmentVisuals.FitVerdict.props, verdict)).toEqual(
       verdict
     );
@@ -134,7 +102,8 @@ describe("marketing visual catalog", () => {
       cta
     );
     expect(NINA_ACTS).toHaveLength(135);
-    expect(MARKETING_VISUAL_NAMES).toHaveLength(6);
+    expect(MARKETING_VISUAL_NAMES).toHaveLength(5);
+    expect(MARKETING_VISUAL_NAMES).not.toContain("ComparisonTable");
     expect(Rec.keys(SHOWCASE_NINA_ACTS)).toEqual([...MARKETING_SHOWCASES]);
     expect(AUDIENCE_CLOSING_NINA_ACT).toEqual({
       consumer: "juggling",

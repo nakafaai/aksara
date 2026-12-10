@@ -14,6 +14,7 @@ const pagePath = "packages/corpus/pages/privacy-policy/en.mdx";
 const germanPagePath = "packages/corpus/pages/privacy-policy/de.mdx";
 const pageRestartSourcePaths = [
   "packages/corpus/pages/source.ts",
+  "packages/corpus/pages/marketing.ts",
   "packages/corpus/pages/registry.ts",
   "packages/corpus/pages/schema.ts",
   "packages/corpus/locale/source.ts",
