@@ -1,10 +1,26 @@
-Each statement has to be tested by working out the calories and the protein of a package. Keep in mind that the rice and the one portion of vegetables that have to be there already hold **<InlineMath math="240\text{ kcal}" /> and <InlineMath math="6\text{ g}" /> of protein**.
+# Given
 
-# The first statement about grilled chicken
+- Every healthy package contains <InlineMath math="1" /> portion of red rice (<InlineMath math="200\text{ kcal}" />, <InlineMath math="4\text{ g}" />, <InlineMath math="\text{Rp}5{,}000" />) and at least <InlineMath math="1" /> portion of vegetables (<InlineMath math="40\text{ kcal}" />, <InlineMath math="2\text{ g}" />, <InlineMath math="\text{Rp}3{,}000" />).
+- Optional sides are grilled chicken (<InlineMath math="150\text{ kcal}" />, <InlineMath math="24\text{ g}" />, <InlineMath math="\text{Rp}12{,}000" />) and grilled tempeh (<InlineMath math="100\text{ kcal}" />, <InlineMath math="10\text{ g}" />, <InlineMath math="\text{Rp}4{,}000" />).
+- A healthy package must stay at **most <InlineMath math="600\text{ kcal}" /> and deliver at least <InlineMath math="40\text{ g}" /> of protein**.
 
-Without chicken, protein can only be added with tempeh and vegetables. Four portions of tempeh bring the calories to <InlineMath math="640\text{ kcal}" />, so there are at most <InlineMath math="3" /> portions of tempeh, which is <InlineMath math="540\text{ kcal}" /> and <InlineMath math="36\text{ g}" /> of protein. The <InlineMath math="60\text{ kcal}" /> left are only enough for one more portion of vegetables, so **the protein is at most <InlineMath math="38\text{ g}" />**. A package without chicken is never a healthy package, so the first statement is true.
+# Asked
 
-# The second statement about the most expensive package
+Whether each of the coach's four statements about healthy packages is true or false.
+
+# Solution
+
+> Track calorie and protein totals from the fixed base upward, then prove or disprove each statement with explicit package counts.
+
+We check all four claims starting from the mandatory base of rice and one portion of vegetables, which already supply **<InlineMath math="240\text{ kcal}" /> and <InlineMath math="6\text{ g}" /> of protein**.
+
+## The first statement about grilled chicken
+
+Without chicken, protein can only be added with tempeh and vegetables. Four portions of tempeh bring the calories to <InlineMath math="640\text{ kcal}" />, so there are at most <InlineMath math="3" /> portions of tempeh, which is <InlineMath math="540\text{ kcal}" /> and <InlineMath math="36\text{ g}" /> of protein.
+
+The <InlineMath math="60\text{ kcal}" /> left are only enough for one more portion of vegetables, so **the protein is at most <InlineMath math="38\text{ g}" />**. A package without chicken is never a healthy package, so the first statement is true.
+
+## The second statement about the most expensive package
 
 Compare these two healthy packages.
 
@@ -29,7 +45,9 @@ The chart below puts the two most expensive packages side by side. **Their price
   valueLabel="Value"
 />
 
-# The third statement about a limit of six hundred fifty kilocalories
+The side-by-side bars immediately refute the second claim, because **both packages tie for the highest price at <InlineMath math="\text{Rp}35{,}000" /> while differing by <InlineMath math="16\text{ g}" /> of protein**.
+
+## The third statement about a limit of six hundred fifty kilocalories
 
 With a limit of <InlineMath math="650\text{ kcal}" />, four portions of tempeh fit.
 
@@ -40,8 +58,10 @@ With a limit of <InlineMath math="650\text{ kcal}" />, four portions of tempeh f
 
 That package **meets every rule without chicken**, so the third statement is true.
 
-# The fourth statement about extra vegetables
+## The fourth statement about extra vegetables
 
 Take the package of rice, <InlineMath math="1" /> chicken, <InlineMath math="2" /> tempeh and <InlineMath math="1" /> vegetables. It holds <InlineMath math="590\text{ kcal}" /> and <InlineMath math="50\text{ g}" /> of protein, so it is a healthy package. One more portion of vegetables brings the calories to <InlineMath math="630\text{ kcal}" />, **past the limit of <InlineMath math="600\text{ kcal}" />**. One example is enough, so the fourth statement is true.
 
-So the first statement is true, the second is false, the third is true and the fourth is true.
+# Answer
+
+The verdicts for the four statements in order are **True, False, True, True**.

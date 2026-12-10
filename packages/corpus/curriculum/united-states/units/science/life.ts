@@ -85,6 +85,80 @@ export const usLifeSciencesUnit = unitNode({
         { code: "LS3.B Variation of Traits", ...heredityStandards },
       ],
     }),
+    materialNode({
+      key: "us-high-school-science-life-sciences-photosynthesis",
+      level: "lesson",
+      materialKeys: ["lesson.biology.leaf-structure"],
+      order: 70,
+      outcomes: [
+        {
+          code: "LS1.C Organization for Matter and Energy Flow in Organisms",
+          ...organismStandards,
+        },
+      ],
+    }),
+    materialNode({
+      key: "us-high-school-science-life-sciences-respiration",
+      level: "lesson",
+      materialKeys: ["lesson.biology.cellular-respiration"],
+      order: 80,
+      outcomes: [
+        {
+          code: "LS1.C Organization for Matter and Energy Flow in Organisms",
+          ...organismStandards,
+        },
+      ],
+    }),
+    materialNode({
+      key: "us-high-school-science-life-sciences-ecosystem",
+      level: "lesson",
+      materialKeys: ["lesson.biology.ecosystem"],
+      order: 90,
+      outcomes: [
+        {
+          code: "LS2.A Interdependent Relationships in Ecosystems",
+          ...ecosystemStandards,
+        },
+        {
+          code: "LS2.B Cycles of Matter and Energy Transfer in Ecosystems",
+          ...ecosystemStandards,
+        },
+        {
+          code: "LS2.C Ecosystem Dynamics, Functioning, and Resilience",
+          ...ecosystemStandards,
+        },
+      ],
+    }),
+    materialNode({
+      key: "us-high-school-science-life-sciences-inheritance",
+      level: "lesson",
+      materialKeys: ["lesson.biology.inheritance"],
+      order: 100,
+      outcomes: [{ code: "LS3.A Inheritance of Traits", ...heredityStandards }],
+    }),
+    materialNode({
+      key: "us-high-school-science-life-sciences-variation",
+      level: "lesson",
+      materialKeys: ["lesson.biology.variation"],
+      order: 110,
+      outcomes: [{ code: "LS3.B Variation of Traits", ...heredityStandards }],
+    }),
+    materialNode({
+      key: "us-high-school-science-life-sciences-adaptation",
+      level: "lesson",
+      materialKeys: ["lesson.biology.plant-adaptation"],
+      order: 120,
+      outcomes: [{ code: "LS4.C Adaptation", ...evolutionStandards }],
+    }),
+    materialNode({
+      key: "us-high-school-science-life-sciences-sustainability",
+      level: "lesson",
+      materialKeys: ["lesson.biology.environmental-sustainability"],
+      order: 130,
+      outcomes: [
+        { code: "LS4.D Biodiversity and Humans", ...evolutionStandards },
+      ],
+    }),
   ],
   key: "high-school-science-life-sciences",
   materialCard: {

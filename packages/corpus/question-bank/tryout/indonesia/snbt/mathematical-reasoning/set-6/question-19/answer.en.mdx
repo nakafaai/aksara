@@ -1,17 +1,33 @@
-You're looking for the lowest cost of the sand and the gravel. The plan: find the volumes of sand and gravel including the reserve, then for each material **compare every mix of pack sizes**, including buying more than needed.
+# Given
 
-# The volumes of sand and gravel
+- The garage floor measures <InlineMath math="5\text{ m}\times4\text{ m}" /> at <InlineMath math="10\text{ cm}" /> thick, with cement, sand, and gravel in the ratio <InlineMath math="1:2:3" />.
+- Every <InlineMath math="1\text{ m}^3" /> of concrete needs <InlineMath math="1.5\text{ m}^3" /> of dry mix, plus a **<InlineMath math="10\%" /> reserve**.
+- Sand costs <InlineMath math="\text{Rp}20{,}000" /> per <InlineMath math="0.05\text{ m}^3" /> bucket, <InlineMath math="\text{Rp}300{,}000" /> per <InlineMath math="1\text{ m}^3" /> tub, and <InlineMath math="\text{Rp}500{,}000" /> per <InlineMath math="2\text{ m}^3" /> truckload, while gravel costs <InlineMath math="\text{Rp}25{,}000" />, <InlineMath math="\text{Rp}400{,}000" />, and <InlineMath math="\text{Rp}700{,}000" /> respectively.
 
-The garage floor takes <InlineMath math="5\cdot4\cdot0.1=2\text{ m}^3" /> of concrete, its dry mix is <InlineMath math="2\cdot1.5=3\text{ m}^3" />, and **with the reserve** that becomes <InlineMath math="3.3\text{ m}^3" />. Sand is <InlineMath math="2" /> of the <InlineMath math="6" /> parts and gravel is <InlineMath math="3" /> of the <InlineMath math="6" /> parts.
+# Asked
+
+The lowest total cost in rupiah for the sand and gravel needed, including the reserve.
+
+# Solution
+
+> Calculate the required sand and gravel volumes with the reserve, then check every package combination for each material including larger bulk loads that may cost less.
+
+To minimize spending, we determine both required material volumes first and then **compare every feasible mix of pack sizes for each material**, allowing surplus volume when it saves money.
+
+## The volumes of sand and gravel
+
+Find the concrete volume, apply the <InlineMath math="1.5" /> shrinkage factor and <InlineMath math="10\%" /> reserve, then split out **<InlineMath math="2" /> parts sand and <InlineMath math="3" /> parts gravel out of <InlineMath math="6" />**:
 
 <BlockMath math="\begin{aligned}
-\text{sand}&=\tfrac26\cdot3.3=1.1\text{ m}^3\\
-\text{gravel}&=\tfrac36\cdot3.3=1.65\text{ m}^3
+\text{concrete} &= 5 \cdot 4 \cdot 0.1 = 2\text{ m}^3 \\
+\text{dry mix with reserve} &= 2 \cdot 1.5 \cdot 1.1 = 3.3\text{ m}^3 \\
+\text{sand} &= \frac{2}{6} \cdot 3.3 = 1.1\text{ m}^3 \\
+\text{gravel} &= \frac{3}{6} \cdot 3.3 = 1.65\text{ m}^3
 \end{aligned}" />
 
 In buckets, that is <InlineMath math="1.1:0.05=22" /> buckets of sand and <InlineMath math="1.65:0.05=33" /> buckets of gravel.
 
-# The cheapest sand
+## The cheapest sand
 
 | Way of buying the sand | Cost |
 | :---: | :---: |
@@ -21,7 +37,7 @@ In buckets, that is <InlineMath math="1.1:0.05=22" /> buckets of sand and <Inlin
 
 The cheapest is **one tub and two buckets**, at <InlineMath math="\text{Rp}340{,}000" />.
 
-# The cheapest gravel
+## The cheapest gravel
 
 | Way of buying the gravel | Cost |
 | :---: | :---: |
@@ -47,8 +63,12 @@ The chart below compares the three ways of buying for both materials. **The shor
   valueLabel="Cost (rupiah)"
 />
 
-# The tempting wrong answers
+Comparing the two sets of bars confirms that **pairing the lowest bar for each material (tub and buckets for sand, full truckload for gravel) brings the bill down to <InlineMath math="\text{Rp}1{,}040{,}000" />**, saving <InlineMath math="\text{Rp}25{,}000" /> over buying gravel to exact fit.
+
+## The tempting wrong answers
 
 The answer <InlineMath math="1{,}065{,}000" /> comes from buying the gravel to fit, one tub and <InlineMath math="13" /> buckets, on the belief that **buying too much always loses**. The answer <InlineMath math="1{,}265{,}000" /> comes from buying everything by the bucket. The answer <InlineMath math="950{,}000" /> comes from forgetting the reserve, so that the sand is <InlineMath math="1\text{ m}^3" /> and the gravel is <InlineMath math="1.5\text{ m}^3" />.
 
-So the lowest cost of the sand and the gravel is <InlineMath math="\text{Rp}1{,}040{,}000" />.
+# Answer
+
+The lowest total cost for the sand and gravel is **<InlineMath math="\text{Rp}1{,}040{,}000" />** (entered as **<InlineMath math="1040000" />**).

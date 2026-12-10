@@ -1,6 +1,20 @@
-Setiap pernyataan perlu dihitung sendiri. Alat bantunya: dalam satu siklus <InlineMath math="3" /> jam, populasi <InlineMath math="P" /> berlipat <InlineMath math="2\cdot2\cdot2=8" /> kali lalu dipanen, jadi **selama tabung belum penuh, satu siklus mengubah <InlineMath math="P" /> menjadi <InlineMath math="8P-200" />**. Kalau tabung penuh di tengah siklus, angkanya mentok di <InlineMath math="960" /> dulu.
+# Diketahui
 
-# Pernyataan pertama
+- **Aturan tumbuh dan kapasitas**: populasi bakteri (dalam juta sel) menjadi <InlineMath math="2" /> kali lipat setiap jam dan dibatasi paling banyak <InlineMath math="960" /> juta sel, dengan kelebihan mati.
+- **Aturan panen**: pada setiap <InlineMath math="t=3, 6, 9, \ldots" /> tepat setelah penggandaan, diambil <InlineMath math="200" /> juta sel, atau semua bakteri jika jumlahnya paling banyak <InlineMath math="200" /> juta sel sehingga kultur habis.
+- **Empat klaim populasi dan panen**: populasi awal <InlineMath math="40" /> juta sel, perbandingan panen populasi awal <InlineMath math="52" /> dan <InlineMath math="26" /> juta sel, populasi awal <InlineMath math="25" /> juta sel, dan perbandingan dua populasi awal pada <InlineMath math="t=9" />.
+
+# Ditanyakan
+
+Manakah di antara empat pernyataan tentang banyak bakteri dan hasil panen di tabung yang benar dan mana yang salah?
+
+# Penyelesaian
+
+> Karena tabung membatasi populasi pada sembilan ratus enam puluh juta sel sebelum panen dua ratus juta sel, kultur yang besar akhirnya selalu terkunci di angka tujuh ratus enam puluh juta sel.
+
+Setiap pernyataan perlu dihitung sendiri. Dalam satu siklus <InlineMath math="3" /> jam, populasi <InlineMath math="P" /> berlipat <InlineMath math="2\cdot2\cdot2=8" /> kali lalu dipanen, jadi **selama tabung belum penuh, satu siklus mengubah <InlineMath math="P" /> menjadi <InlineMath math="8P-200" />**. Kalau tabung penuh di tengah siklus, angkanya mentok di <InlineMath math="960" /> dulu.
+
+## Pernyataan pertama
 
 Mulai dari <InlineMath math="40" />, hitung jam demi jam.
 
@@ -12,7 +26,7 @@ t=9 &: \ 760\to960\to960\to960, \ 960-200=760
 
 Pada siklus ketiga, <InlineMath math="760\cdot2=1{.}520" /> sudah melebihi kapasitas, jadi **populasi mentok di <InlineMath math="960" /> sampai panen**. Setiap siklus berikutnya juga mulai dari <InlineMath math="760" />, jadi hasilnya selalu <InlineMath math="760" /> lagi. Pernyataan pertama **benar**.
 
-# Pernyataan kedua
+## Pernyataan kedua
 
 Dengan populasi awal <InlineMath math="26" />, panen pertama mengambil <InlineMath math="200" /> dari <InlineMath math="208" />, sisanya <InlineMath math="8" />. Pada <InlineMath math="t=6" /> banyaknya baru <InlineMath math="64" />, yang paling banyak <InlineMath math="200" />, jadi **semua <InlineMath math="64" /> diambil dan kultur habis**. Totalnya <InlineMath math="200+64=264" />.
 
@@ -20,15 +34,15 @@ Dengan populasi awal <InlineMath math="52" />, panen pertama menyisakan <InlineM
 
 Karena <InlineMath math="2\cdot264=528\ne800" />, pernyataan kedua **salah**. Panen yang besarnya tetap tidak ikut berlipat ketika populasi awal berlipat.
 
-# Pernyataan ketiga
+## Pernyataan ketiga
 
 Dari <InlineMath math="25" />, pada <InlineMath math="t=3" /> banyaknya <InlineMath math="25\cdot8=200" />. Aturan panen bilang **jika banyak bakteri paling banyak <InlineMath math="200" />, semuanya diambil**, termasuk ketika tepat <InlineMath math="200" />. Jadi kultur habis pada panen pertama, dan pernyataan ketiga **benar**.
 
-# Pernyataan keempat
+## Pernyataan keempat
 
-Kata "selalu" cukup dibantah dengan satu contoh. Bandingkan populasi awal <InlineMath math="40" /> dan <InlineMath math="100" />. Untuk <InlineMath math="40" />, pernyataan pertama sudah menunjukkan hasil <InlineMath math="760" /> pada <InlineMath math="t=9" />. Untuk <InlineMath math="100" />, panen pertama menyisakan <InlineMath math="800-200=600" />, lalu pada <InlineMath math="t=6" /> tabung penuh dan sisanya <InlineMath math="760" />, dan pada <InlineMath math="t=9" /> sisanya juga <InlineMath math="760" />.
+Kata "selalu" cukup dibantah dengan satu contoh, misalnya populasi awal <InlineMath math="40" /> dan <InlineMath math="100" />. Untuk <InlineMath math="40" />, pernyataan pertama sudah menunjukkan hasil <InlineMath math="760" /> pada <InlineMath math="t=9" />.
 
-Kedua populasi awal memberi hasil yang sama, karena **kapasitas tabung menghapus perbedaan awalnya**. Pernyataan keempat **salah**.
+Untuk <InlineMath math="100" />, panen pertama menyisakan <InlineMath math="800-200=600" />, lalu pada <InlineMath math="t=6" /> tabung penuh dan sisanya <InlineMath math="760" />, dan pada <InlineMath math="t=9" /> sisanya juga <InlineMath math="760" />. Kedua populasi awal memberi hasil yang sama, karena **kapasitas tabung menghapus perbedaan awalnya**.
 
 Grafik berikut mengikuti populasi sesudah setiap panen untuk kedua populasi awal itu. **Kedua garis bertemu di <InlineMath math="760" /> pada <InlineMath math="t=6" />** dan tidak pernah berpisah lagi.
 
@@ -43,4 +57,8 @@ Grafik berikut mengikuti populasi sesudah setiap panen untuk kedua populasi awal
   valueLabel="Bakteri (juta sel)"
 />
 
-Jadi, pernyataan pertama benar, kedua salah, ketiga benar, dan keempat salah.
+Karena populasi awal <InlineMath math="100" /> dan <InlineMath math="40" /> berakhir sama persis di <InlineMath math="760" /> pada <InlineMath math="t=9" />, pernyataan keempat **salah**.
+
+# Jawaban
+
+**Pernyataan pertama dan ketiga benar, sedangkan pernyataan kedua dan keempat salah**.

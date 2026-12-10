@@ -1,6 +1,18 @@
-Gesucht sind die <InlineMath math="3" /> Stipendiaten unter <InlineMath math="6" /> Bewerbern. Der Plan: Berechne <InlineMath math="W" /> mit der Regel der zwei höchsten Bewertungen, berechne die Endnoten, sortiere aus, wer die Bedingungen nicht erfüllt, und bilde dann die Rangfolge. **Drei kleine Regeln entscheiden das Ergebnis**: wie <InlineMath math="W" /> berechnet wird, die Bedingung für jede Komponente und die Regel bei Gleichstand.
+# Gegeben
 
-# Die Interviewnote jeder Person
+Die Tabelle enthält den schriftlichen Test <InlineMath math="T" />, drei Interviewbewertungen, das Zeugnis <InlineMath math="R" /> und die Leistung <InlineMath math="P" /> für **sechs Bewerber** (Ayu, Bayu, Citra, Dimas, Eka, Fajar). Die Interviewnote <InlineMath math="W" /> mittelt die **zwei höchsten Bewertungen**. Das Stipendium erhalten die **<InlineMath math="3" /> besten zugelassenen Bewerber** (<InlineMath math="N\ge80" /> und jede Komponente mindestens <InlineMath math="65" />), bei Gleichstand entscheidet das höhere <InlineMath math="T" />.
+
+# Gesucht
+
+Die drei Bewerber, die in diesem Jahr das Stipendium erhalten.
+
+# Lösung
+
+> Prüfe zuerst die Untergrenze von fünfundsechzig in jeder Komponente, bevor du die Endnoten sortierst, denn schon eine zu schwache Teilnote schließt selbst den Spitzenreiter aus.
+
+Berechne jedes <InlineMath math="W" /> sowie jede Endnote und wende dann **alle drei entscheidenden Auswahlregeln** (Interviewmittel, Komponentengrenze und Gleichstandsregel) auf die Rangfolge an.
+
+## Die Interviewnote jeder Person
 
 <InlineMath math="W" /> ist der Mittelwert der zwei höchsten Bewertungen, also **fällt die niedrigste Bewertung jeder Person weg**:
 
@@ -13,11 +25,12 @@ W_{\text{Eka}} &= \tfrac{84+80}{2}=82\\
 W_{\text{Fajar}} &= \tfrac{82+82}{2}=82
 \end{aligned}" />
 
-# Die Endnote jeder Person
+## Die Endnote jeder Person
 
-Setze alle Werte in <InlineMath math="N=0{,}40T+0{,}25W+0{,}20R+0{,}15P" /> ein:
+Setze die Werte jeder Person in die gewichtete Endnotenformel ein:
 
 <BlockMath math="\begin{aligned}
+N &= 0{,}40T+0{,}25W+0{,}20R+0{,}15P\\
 N_{\text{Ayu}} &= 34{,}4+20{,}25+16+12=82{,}65\\
 N_{\text{Bayu}} &= 36+16{,}25+17{,}6+13{,}5=83{,}35\\
 N_{\text{Citra}} &= 31{,}2+22{,}25+17{,}2+12=82{,}65\\
@@ -28,7 +41,7 @@ N_{\text{Fajar}} &= 33{,}6+20{,}5+17+11{,}4=82{,}5
 
 Alle Endnoten liegen bei mindestens <InlineMath math="80" />, also **scheidet über die Endnote niemand aus**. Aussortiert wird erst über die Komponentenbedingung.
 
-# Wer die Bedingungen nicht erfüllt
+## Wer die Bedingungen nicht erfüllt
 
 Dimas hat die höchste Endnote, aber <InlineMath math="P=62" /> liegt unter <InlineMath math="65" />. Eine einzige schwache Komponente reicht, um **Dimas auszuschließen**.
 
@@ -49,11 +62,13 @@ Das Diagramm zeigt die Endnoten aller sechs Bewerber. **Der höchste Balken geh�
   valueLabel="Endnote"
 />
 
-# Rangfolge und Gleichstand
+Sobald der ausgeschlossene Balken von Dimas wegfällt, liegen Bayu (<InlineMath math="83{,}35" />) und Eka (<InlineMath math="83" />) vorn, während Ayu und Citra gleichauf bei <InlineMath math="82{,}65" /> knapp vor Fajar (<InlineMath math="82{,}5" />) stehen.
+
+## Rangfolge und Gleichstand
 
 Die Rangfolge der Zugelassenen lautet: Bayu <InlineMath math="83{,}35" />, Eka <InlineMath math="83" />, dann Ayu und Citra beide mit <InlineMath math="82{,}65" />, und Fajar <InlineMath math="82{,}5" />. Für den dritten Platz **entscheidet bei Gleichstand der Wert** <InlineMath math="T" />: Ayu hat <InlineMath math="86" />, Citra hat <InlineMath math="78" />, also kommt Ayu zuerst.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 Jede falsche Antwort entsteht aus **einer falsch gelesenen Auswahlregel**.
 
@@ -62,4 +77,6 @@ Jede falsche Antwort entsteht aus **einer falsch gelesenen Auswahlregel**.
 - Bayu, Citra und Eka entsteht, wenn du den Gleichstand von Ayu und Citra falsch herum oder ohne <InlineMath math="T" /> auflöst.
 - Ayu, Citra und Eka entsteht, wenn du „mindestens <InlineMath math="65" />“ als „mehr als <InlineMath math="65" />“ liest, sodass Bayu ausscheidet.
 
-Die Stipendien gehen in diesem Jahr also an Ayu, Bayu und Eka.
+# Antwort
+
+Die Stipendien gehen in diesem Jahr an **Ayu, Bayu und Eka**.

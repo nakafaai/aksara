@@ -1,6 +1,20 @@
-Alle vier Aussagen betreffen den ganzen Abend, nicht nur eine Person. Stell deshalb zuerst die vollständige Liste der zehn Abfahrten von Bus A auf und prüf dann jede Aussage an dieser Liste. Zwei Regeln übersieht man leicht: **Der Fußweg dauert mindestens <InlineMath math="4\text{ Minuten}" />**, und **der letzte Bus B fährt um 23:52 Uhr**.
+# Gegeben
 
-# Die vollständige Liste der Abfahrten
+- Bus A fährt ab Terminal Kota von 21:00 bis 23:42 Uhr alle <InlineMath math="18\text{ Minuten}" /> (<InlineMath math="25\text{ Minuten}" /> Fahrzeit).
+- Bus B fährt ab Halte Pasar von 21:22 bis 23:52 Uhr alle <InlineMath math="30\text{ Minuten}" /> (<InlineMath math="15\text{ Minuten}" /> Fahrzeit).
+- Der Umstieg erfordert **mindestens <InlineMath math="4\text{ Minuten}" /> Fußweg**, und der Gratisumstieg gilt bis höchstens <InlineMath math="15\text{ Minuten}" /> Wartezeit.
+
+# Gesucht
+
+Ob jede der vier Aussagen zu Wartezeit, Neunzig-Minuten-Takt, Ankunftsreihenfolge und geändertem Takt von Bus B richtig oder falsch ist.
+
+# Lösung
+
+> Stelle einmal den gesamten Fahrplan aller zehn Abfahrten von Bus A mit dem jeweils ersten passenden Bus B zusammen und prüfe daran alle vier Aussagen.
+
+Die vier Aussagen betreffen den gesamten Abendbetrieb, daher lohnt sich zuerst eine vollständige Übersicht. Wichtig bleiben **der Mindestfußweg von <InlineMath math="4\text{ Minuten}" />** und **der letzte Bus B um 23:52 Uhr**.
+
+## Die vollständige Liste der Abfahrten
 
 Bus A ist <InlineMath math="25\text{ Minuten}" /> nach der Abfahrt an der Halte Pasar. Die Fahrgäste nehmen den ersten Bus B, der **mindestens <InlineMath math="4\text{ Minuten}" /> nach der Ankunft von Bus A abfährt**. Die Wartezeit reicht von der Ankunft von Bus A bis zur Abfahrt von Bus B.
 
@@ -33,20 +47,30 @@ Das Diagramm zeigt die Wartezeiten aus der Tabelle. **Der höchste Balken sind <
   valueLabel="Wartezeit (Minuten)"
 />
 
-# Die Aussage über die längste Wartezeit
+Die Balken zeigen den wiederkehrenden Zyklus <InlineMath math="27, 9, 21, 33, 15" />, der **bei <InlineMath math="33\text{ Minuten}" /> gipfelt und bei den letzten beiden Fahrten abreißt**, während nur drei Abfahrten auf oder unter der Gratisumstiegslinie von <InlineMath math="15\text{ Minuten}" /> liegen.
+
+## Die Aussage über die längste Wartezeit
 
 Die längste Wartezeit in der Liste beträgt <InlineMath math="33\text{ Minuten}" />, beim Bus A um 21:54 Uhr. Auf <InlineMath math="27\text{ Minuten}" /> kommst du nur, wenn du **den Fußweg von <InlineMath math="4\text{ Minuten}" /> übersiehst**, weil diese Fahrgäste dann scheinbar den Bus um 22:22 Uhr erreichen. Die Aussage ist **falsch**.
 
-# Die Aussage über neunzig Minuten Abstand
+## Die Aussage über neunzig Minuten Abstand
 
-Bus A wiederholt sich alle <InlineMath math="18\text{ Minuten}" />, Bus B alle <InlineMath math="30\text{ Minuten}" />. Das kleinste gemeinsame Vielfache von <InlineMath math="18" /> und <InlineMath math="30" /> ist <InlineMath math="90" />, also wiederholt sich das Muster der Wartezeiten tatsächlich alle <InlineMath math="90\text{ Minuten}" />, **solange Bus B noch fährt**. Der Bus A um 22:12 Uhr ergibt zum Beispiel <InlineMath math="15\text{ Minuten}" /> Wartezeit, der Bus A um 23:42 Uhr, <InlineMath math="90\text{ Minuten}" /> später, bekommt aber gar keinen Bus B. An diesem Paar scheitert das Wort „immer“. Die Aussage ist **falsch**.
+Bus A wiederholt sich alle <InlineMath math="18\text{ Minuten}" />, Bus B alle <InlineMath math="30\text{ Minuten}" />. Das kleinste gemeinsame Vielfache von <InlineMath math="18" /> und <InlineMath math="30" /> ist <InlineMath math="90" />, also wiederholt sich das Muster der Wartezeiten tatsächlich alle <InlineMath math="90\text{ Minuten}" />, **solange Bus B noch fährt**.
 
-# Die Aussage über die Reihenfolge der Ankunft
+Der Bus A um 22:12 Uhr ergibt zum Beispiel <InlineMath math="15\text{ Minuten}" /> Wartezeit, der Bus A um 23:42 Uhr, <InlineMath math="90\text{ Minuten}" /> später, bekommt aber gar keinen Bus B. An diesem Paar scheitert das Wort „immer“, die Aussage ist also **falsch**.
+
+## Die Aussage über die Reihenfolge der Ankunft
 
 Der Bus A um 21:54 Uhr und der nächste um 22:12 Uhr führen beide zum Bus B um 22:52 Uhr. Ihre Fahrgäste **erreichen die Halte Kampus gleichzeitig**, um 23:07 Uhr. Wer früher losfährt, kommt nicht früher an. Die Aussage ist **falsch**.
 
-# Die Aussage über den geänderten Takt von Bus B
+## Die Aussage über den geänderten Takt von Bus B
 
-Fährt auch Bus B alle <InlineMath math="18\text{ Minuten}" />, sind seine Abfahrten 21:22, 21:40, 21:58 Uhr und so weiter bis 23:46 Uhr. Der erste Bus A kommt um 21:25 Uhr an, und seine Fahrgäste nehmen den Bus B um 21:40 Uhr, also <InlineMath math="15\text{ Minuten}" /> Wartezeit. Jeder weitere Bus A kommt <InlineMath math="18\text{ Minuten}" /> später an, und der passende Bus B fährt ebenfalls <InlineMath math="18\text{ Minuten}" /> später. Also **beträgt der Abstand zwischen Ankunft von Bus A und genommenem Bus B immer <InlineMath math="15\text{ Minuten}" />**, und jeder Fahrgast, der noch einen Bus B bekommt, steigt kostenlos um. Die Busse A um 23:24 und 23:42 Uhr bekommen keinen Bus B, aber die Aussage betrifft nur Fahrgäste, die noch in Bus B steigen können. Die Aussage ist **richtig**.
+Fährt auch Bus B alle <InlineMath math="18\text{ Minuten}" />, liegen seine Abfahrten bei 21:22, 21:40, 21:58 Uhr und so weiter bis 23:46 Uhr. Der erste Bus A kommt um 21:25 Uhr an und trifft den Bus B um 21:40 Uhr nach genau <InlineMath math="15\text{ Minuten}" /> Wartezeit.
 
-Die Aussage über die längste Wartezeit von <InlineMath math="27\text{ Minuten}" /> ist also falsch, die über <InlineMath math="90\text{ Minuten}" /> Abstand falsch, die über die Reihenfolge der Ankunft falsch und die über Bus B alle <InlineMath math="18\text{ Minuten}" /> richtig.
+Jeder weitere Bus A kommt <InlineMath math="18\text{ Minuten}" /> später an, und der passende Bus B verschiebt sich ebenfalls um <InlineMath math="18\text{ Minuten}" />. Dadurch **bleibt der Abstand bis zum erreichten Bus B stets bei <InlineMath math="15\text{ Minuten}" />**, was immer für den kostenlosen Umstieg reicht.
+
+Die Busse A um 23:24 und 23:42 Uhr bekommen keinen Bus B mehr, doch die Aussage bezieht sich nur auf Fahrgäste, die noch in Bus B steigen können. Die Aussage ist **richtig**.
+
+# Antwort
+
+Die vier Aussagen sind der Reihe nach **Falsch, Falsch, Falsch, Richtig**.

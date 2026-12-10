@@ -44,11 +44,11 @@ function findMaterialContext(
 ) {
   let current: CurriculumRouteDraft = route;
   while (current.parentPath) {
-    const parent = Option.getOrUndefined(
+    const parent = routeByPath.pipe(
       HashMap.get(
-        routeByPath,
         `${current.programKey}\0${current.appLocale}\0${current.parentPath}`
-      )
+      ),
+      Option.getOrUndefined
     );
     if (!parent) {
       return;

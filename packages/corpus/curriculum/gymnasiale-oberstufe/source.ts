@@ -2,12 +2,14 @@ import { introductoryPhaseBiologyUnitNodes } from "#corpus/curriculum/gymnasiale
 import { introductoryPhaseChemistryUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/introductory-phase/chemistry";
 import { introductoryPhaseMathematicsUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/introductory-phase/mathematics";
 import { introductoryPhasePhysicsUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/introductory-phase/physics";
+import { qualificationPhase1BiologyUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-1/biology";
 import { qualificationPhase1ChemistryUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-1/chemistry";
 import { qualificationPhase1MathematicsUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-1/mathematics";
 import { qualificationPhase2BiologyUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-2/biology";
 import { qualificationPhase2ChemistryUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-2/chemistry";
 import { qualificationPhase2MathematicsUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-2/mathematics";
 import { qualificationPhase2PhysicsUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-2/physics";
+import { qualificationPhase3BiologyUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-3/biology";
 import { qualificationPhase3ChemistryUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-3/chemistry";
 import { qualificationPhase3MathematicsUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-3/mathematics";
 import { qualificationPhase3PhysicsUnitNodes } from "#corpus/curriculum/gymnasiale-oberstufe/qualification-phase-3/physics";
@@ -147,6 +149,13 @@ export const gymnasialeOberstufeCurriculum = defineCurriculum({
           order: 30,
           translations: CHEMISTRY,
         }),
+        subjectNode({
+          children: qualificationPhase1BiologyUnitNodes,
+          key: "qualification-phase-1-biology",
+          materialDomain: "biology",
+          order: 40,
+          translations: BIOLOGY,
+        }),
       ],
       displayGroup: QUALIFICATION_PHASE,
       displayGroupIconKey: "high-school",
@@ -227,6 +236,13 @@ export const gymnasialeOberstufeCurriculum = defineCurriculum({
           materialDomain: "chemistry",
           order: 30,
           translations: CHEMISTRY,
+        }),
+        subjectNode({
+          children: qualificationPhase3BiologyUnitNodes,
+          key: "qualification-phase-3-biology",
+          materialDomain: "biology",
+          order: 40,
+          translations: BIOLOGY,
         }),
       ],
       displayGroup: QUALIFICATION_PHASE,

@@ -43,18 +43,26 @@ function indexScenes(
     if (scenes.length === 0) {
       continue;
     }
-    const locales = Option.getOrElse(HashMap.get(counts, lesson), () =>
-      HashMap.empty<string, HashMap.HashMap<string, number>>()
+    const locales = counts.pipe(
+      HashMap.get(lesson),
+      Option.getOrElse(() =>
+        HashMap.empty<string, HashMap.HashMap<string, number>>()
+      )
     );
-    let perScene = Option.getOrElse(HashMap.get(locales, locale), () =>
-      HashMap.empty<string, number>()
+    let perScene = locales.pipe(
+      HashMap.get(locale),
+      Option.getOrElse(() => HashMap.empty<string, number>())
     );
     for (const scene of scenes) {
-      const knownOwners = Option.getOrElse(HashMap.get(owners, scene), () =>
-        HashSet.empty<string>()
+      const knownOwners = owners.pipe(
+        HashMap.get(scene),
+        Option.getOrElse(() => HashSet.empty<string>())
       );
       owners = HashMap.set(owners, scene, HashSet.add(knownOwners, lesson));
-      const previous = Option.getOrElse(HashMap.get(perScene, scene), () => 0);
+      const previous = perScene.pipe(
+        HashMap.get(scene),
+        Option.getOrElse(() => 0)
+      );
       perScene = HashMap.set(perScene, scene, previous + 1);
     }
     counts = HashMap.set(
@@ -77,7 +85,7 @@ function crossLessonFindings(
       perScene.pipe(HashMap.keys, Arr.fromIterable)
     )
   );
-  const sortedScenes = Arr.sort(Arr.fromIterable(used), Order.String);
+  const sortedScenes = used.pipe(Arr.fromIterable, Arr.sort(Order.String));
   return Arr.flatMap(sortedScenes, (scene): SceneUniquenessFinding[] => {
     const others = owners.pipe(
       HashMap.get(scene),

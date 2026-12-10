@@ -1,6 +1,20 @@
-You're looking for the largest row spacing that still gives at least <InlineMath math="336" /> seedlings. Find how many rows are needed, split them between the two planting strips, and then find the largest spacing that fits that many rows in each strip. **The channel forces the rows into two separate bands**.
+# Given
 
-# The rows needed
+- **Pak Darto's goal** is at least <InlineMath math="336" /> seedlings in the <InlineMath math="24\text{ m}\times 15\text{ m}" /> field split into two <InlineMath math="7\text{ m}" /> planting strips by the <InlineMath math="1\text{ m}" /> channel.
+- **Unchanged rules**: <InlineMath math="0.8\text{ m}" /> between seedlings in a row, at least <InlineMath math="1\text{ m}" /> from the field edge, and at least <InlineMath math="0.5\text{ m}" /> from the channel edge.
+- **Row spacing** may be changed uniformly across all rows to any multiple of <InlineMath math="5\text{ cm}" />.
+
+# Asked
+
+What is the largest row spacing that still meets Pak Darto's goal?
+
+# Solution
+
+> Because the channel splits the field into two separate five-and-a-half-metre bands, fitting six rows in each band gives only five gaps to divide that width across.
+
+Find how many rows are needed, split them between the two planting strips, and then find the largest spacing that fits that many rows in each strip. **The channel forces the rows into two separate bands**.
+
+## The rows needed
 
 The spacing inside a row doesn't change, so **each row still holds <InlineMath math="28" /> seedlings** on the <InlineMath math="22\text{ m}" /> stretch.
 
@@ -8,11 +22,15 @@ The spacing inside a row doesn't change, so **each row still holds <InlineMath m
 
 Pak Darto needs at least <InlineMath math="12" /> rows.
 
-# The rows in each strip
+## The rows in each strip
 
-Both planting strips are the same width with the same rules, so with the same row spacing they hold the same number of rows. A total of <InlineMath math="12" /> rows means **each strip must hold at least <InlineMath math="6" /> rows**. Rows can only lie in a band <InlineMath math="7-1-0.5=5.5" /> metres wide.
+Both planting strips are the same width with the same rules, so with the same row spacing they hold the same number of rows. A total of <InlineMath math="12" /> rows means **each strip must hold at least <InlineMath math="6" /> rows**, and subtracting both border margins gives the usable band width.
 
-# The largest spacing
+<BlockMath math="7-1-0.5=5.5" />
+
+So each planting strip leaves a <InlineMath math="5.5\text{ m}" /> band.
+
+## The largest spacing
 
 Six rows in one band means **<InlineMath math="5" /> gaps between the first and the sixth row**, and those five gaps have to fit in the <InlineMath math="5.5\text{ m}" /> band.
 
@@ -37,11 +55,20 @@ The chart below counts the seedlings for every row spacing from <InlineMath math
   valueLabel="Seedlings"
 />
 
-# Checking
+Because row counts must be whole numbers in both bands, stepping just slightly up to <InlineMath math="115\text{ cm}" /> drops one row from each strip at once.
 
-With <InlineMath math="d=1.1" />, each band holds <InlineMath math="\lfloor 5.5\div 1.1\rfloor+1=6" /> rows, so the total is <InlineMath math="2\cdot 6\cdot 28=336" /> seedlings, just enough. With the next multiple, <InlineMath math="d=1.15" />, each band only holds <InlineMath math="\lfloor 5.5\div 1.15\rfloor+1=4+1=5" /> rows, for a total of <InlineMath math="280" /> seedlings. So **<InlineMath math="110\text{ cm}" /> is the last spacing that's still enough**.
+## Checking
 
-# The wrong options
+Test <InlineMath math="d=1.1\text{ m}" /> and the next multiple <InlineMath math="d=1.15\text{ m}" /> directly inside the <InlineMath math="5.5\text{ m}" /> band.
+
+<BlockMath math="\begin{aligned}
+d=1.1\text{ m}&:\ \left\lfloor\frac{5.5}{1.1}\right\rfloor+1=6 \quad\Rightarrow\quad 2\cdot 6\cdot 28=336 \\
+d=1.15\text{ m}&:\ \left\lfloor\frac{5.5}{1.15}\right\rfloor+1=4+1=5 \quad\Rightarrow\quad 2\cdot 5\cdot 28=280
+\end{aligned}" />
+
+So **<InlineMath math="110\text{ cm}" /> is the last spacing that's still enough**.
+
+## The wrong options
 
 Each other option comes from **forgetting one distance limit**.
 
@@ -50,4 +77,6 @@ Each other option comes from **forgetting one distance limit**.
 - <InlineMath math="130\text{ cm}" /> comes from ignoring the <InlineMath math="1\text{ m}" /> limit at the field edge, which makes the band <InlineMath math="6.5\text{ m}" />.
 - <InlineMath math="140\text{ cm}" /> comes from ignoring both limits and using the whole <InlineMath math="7\text{ m}" /> width.
 
-So the largest row spacing that meets Pak Darto's goal is <InlineMath math="110\text{ cm}" />.
+# Answer
+
+**The largest row spacing that meets Pak Darto's goal is <InlineMath math="110\text{ cm}" />**.

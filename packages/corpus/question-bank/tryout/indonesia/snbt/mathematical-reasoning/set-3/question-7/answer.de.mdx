@@ -1,10 +1,26 @@
-Jedes Buch kann verlängert werden oder nicht, und die Wahl bei einem Buch beeinflusst kein anderes Buch. Der Plan ist also: **Vergleich die beiden Möglichkeiten für jede Buchart**, nimm die günstigere und addiere über alle Bücher.
+# Gegeben
 
-# Zwei mögliche Verspätungen
+- **Linas Ausleihen**: <InlineMath math="4" /> normale Bücher und <InlineMath math="2" /> Nachschlagewerke am selben Tag ausgeliehen und gemeinsam <InlineMath math="23" /> Tage nach der ursprünglichen Frist zurückgegeben.
+- **Verlängerungsregel**: Jedes Buch darf einzeln für <InlineMath math="\text{Rp}3{.}000{,}00" /> einmal verlängert werden, wodurch seine Frist um <InlineMath math="7" /> Tage nach hinten rückt.
+- **Gebührenregeln je Buch**: <InlineMath math="3" /> Tage Schonfrist, normale Bücher <InlineMath math="\text{Rp}1{.}000{,}00" /> pro Tag (Grenze <InlineMath math="\text{Rp}20{.}000{,}00" />) und Nachschlagewerke <InlineMath math="\text{Rp}2{.}500{,}00" /> pro Tag (Grenze <InlineMath math="\text{Rp}40{.}000{,}00" />).
+
+# Gesucht
+
+Wie hoch ist die kleinste Gesamtsumme aus Verlängerungsgebühren und Verspätungsgebühren, die Lina zahlen kann?
+
+# Lösung
+
+> Eine Verlängerung lohnt sich nur, wenn sie mehr als dreitausend Rupiah Gebühr spart, sodass ein Buch an seiner Obergrenze ohne Verlängerung günstiger bleibt.
+
+Jedes Buch kann verlängert werden oder nicht, und die Wahl bei einem Buch beeinflusst kein anderes Buch. **Vergleich die beiden Möglichkeiten für jede Buchart**, nimm die günstigere und addiere über alle Bücher.
+
+## Zwei mögliche Verspätungen
 
 Ohne Verlängerung ist jedes Buch <InlineMath math="23" /> Tage verspätet. Mit Verlängerung rückt die Frist <InlineMath math="7" /> Tage nach hinten, das Buch ist also <InlineMath math="23-7=16" /> Tage verspätet, und es kommt **eine Verlängerungsgebühr von <InlineMath math="\text{Rp}3{.}000" />** dazu. Beide Verspätungen sind länger als <InlineMath math="3" /> Tage, die Kulanzfrist hilft also nicht, und jeder verspätete Tag kostet.
 
-# Die Wahl für ein normales Buch
+## Die Wahl für ein normales Buch
+
+Vergleich die Kosten eines normalen Buchs bei <InlineMath math="23" /> Tagen Verspätung mit der Verlängerungsgebühr plus <InlineMath math="16" /> Tagen Verspätung.
 
 <BlockMath math="\begin{aligned}
 \text{ohne Verlängerung} &= \min(23\cdot1{.}000,\,20{.}000) = 20{.}000 \\
@@ -13,7 +29,9 @@ Ohne Verlängerung ist jedes Buch <InlineMath math="23" /> Tage verspätet. Mit 
 
 Ohne Verlängerung wird die Gebühr von <InlineMath math="23{.}000" /> auf <InlineMath math="20{.}000" /> gekappt. Mit Verlängerung kostet es <InlineMath math="19{.}000" />, also **lohnt sich die Verlängerung bei normalen Büchern** und spart <InlineMath math="\text{Rp}1{.}000" /> pro Buch.
 
-# Die Wahl für ein Nachschlagewerk
+## Die Wahl für ein Nachschlagewerk
+
+Mach denselben Vergleich für ein Nachschlagewerk mit der Obergrenze von <InlineMath math="\text{Rp}40{.}000" />.
 
 <BlockMath math="\begin{aligned}
 \text{ohne Verlängerung} &= \min(23\cdot2{.}500,\,40{.}000) = 40{.}000 \\
@@ -36,7 +54,11 @@ Das Diagramm stellt beide Möglichkeiten für jede Buchart nebeneinander. **Der 
   valueLabel="Kosten pro Buch (Rupiah)"
 />
 
-# Die kleinste Summe
+Dieser Gegensatz zwischen beiden Balkenpaaren zeigt, warum die optimale Lösung nach Buchart trennt, statt alle Bücher gleich zu behandeln.
+
+## Die kleinste Summe
+
+Fasse die jeweils günstigere Wahl zusammen, indem du die <InlineMath math="4" /> normalen Bücher verlängerst und die <InlineMath math="2" /> Nachschlagewerke unverlängert lässt.
 
 <BlockMath math="\begin{aligned}
 \text{Gesamt} &= 4\cdot19{.}000+2\cdot40{.}000 \\
@@ -44,9 +66,16 @@ Das Diagramm stellt beide Möglichkeiten für jede Buchart nebeneinander. **Der 
 &= 156{.}000\text{ Rupiah}
 \end{aligned}" />
 
-Prüf das mit den beiden Alles-oder-nichts-Plänen. Alle Bücher zu verlängern ergibt <InlineMath math="4\cdot19{.}000+2\cdot43{.}000=162{.}000" />, gar keins zu verlängern ergibt <InlineMath math="4\cdot20{.}000+2\cdot40{.}000=160{.}000" />. Beides ist teurer, also **ist der gemischte Plan wirklich der günstigste**.
+Prüf das mit den beiden Alles-oder-nichts-Plänen, also alle Bücher verlängern oder gar keins verlängern.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+\text{alle verlängern} &= 4\cdot19{.}000+2\cdot43{.}000 = 162{.}000 \\
+\text{keins verlängern} &= 4\cdot20{.}000+2\cdot40{.}000 = 160{.}000
+\end{aligned}" />
+
+Beides ist teurer, also **ist der gemischte Plan wirklich der günstigste**.
+
+## Warum die anderen Antworten falsch sind
 
 Jede andere Antwort **trifft für alle Bücher dieselbe Wahl** oder liest eine Regel falsch.
 
@@ -55,4 +84,6 @@ Jede andere Antwort **trifft für alle Bücher dieselbe Wahl** oder liest eine R
 - <InlineMath math="\text{Rp}162{.}000" /> sind die Kosten, wenn alle Bücher verlängert werden, auch die Nachschlagewerke, deren Gebühr nicht sinkt.
 - <InlineMath math="\text{Rp}207{.}000" /> entsteht, wenn die Obergrenze pro Buch fehlt und kein Buch verlängert wird.
 
-Die kleinste Summe, die Lina zahlen kann, ist also <InlineMath math="\text{Rp}156{.}000" />.
+# Antwort
+
+**Die kleinste Gesamtsumme, die Lina zahlen kann, beträgt <InlineMath math="\text{Rp}156{.}000{,}00" />**.

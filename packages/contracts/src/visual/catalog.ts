@@ -6,6 +6,7 @@ import { biologyVisuals } from "#contracts/visual/biology";
 import type { RichSlot } from "#contracts/visual/card";
 import { chemistryVisuals } from "#contracts/visual/chemistry";
 import type { VisualEntry } from "#contracts/visual/entry";
+import { marketingVisuals } from "#contracts/visual/marketing";
 import { mathematicsVisuals } from "#contracts/visual/mathematics";
 import { physicsVisuals } from "#contracts/visual/physics";
 import { politicsVisuals } from "#contracts/visual/politics";
@@ -17,6 +18,7 @@ import { politicsVisuals } from "#contracts/visual/politics";
 export type VisualCatalogOf<E> = ReturnType<typeof baseVisuals<E>> &
   ReturnType<typeof biologyVisuals<E>> &
   ReturnType<typeof chemistryVisuals<E>> &
+  ReturnType<typeof marketingVisuals<E>> &
   ReturnType<typeof mathematicsVisuals<E>> &
   ReturnType<typeof physicsVisuals<E>> &
   ReturnType<typeof politicsVisuals<E>>;
@@ -35,6 +37,7 @@ export function visualCatalog<E>(rich: RichSlot<E>): VisualCatalogOf<E> {
     ...baseVisuals(rich),
     ...biologyVisuals(rich),
     ...chemistryVisuals(rich),
+    ...marketingVisuals(rich),
     ...mathematicsVisuals(rich),
     ...physicsVisuals(rich),
     ...politicsVisuals(rich),

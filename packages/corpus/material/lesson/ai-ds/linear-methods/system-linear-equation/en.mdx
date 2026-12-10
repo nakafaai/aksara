@@ -13,6 +13,8 @@ Suppose we want to fit a curve to measured data. We often have more observations
 
 A system is overdetermined when the number <InlineMath math="m" /> of equations is greater than the number <InlineMath math="n" /> of unknowns, so <InlineMath math="m > n" />. Such a system can have an exact solution. Measurement data usually contain points that do not lie exactly on the chosen model.
 
+> Having more equations than unknowns does not automatically mean a system is broken. When measurement noise pushes <InlineMath math="b" /> slightly outside the column space of <InlineMath math="A" />, exact interpolation fails and least squares takes over by projecting <InlineMath math="b" /> onto the closest reachable model.
+
 ## Quadratic Fit for Seven Observations
 
 Consider <InlineMath math="7" /> data points that we want to fit with a **quadratic polynomial**.
@@ -30,7 +32,7 @@ We seek a parabola of the form:
 
 The unknowns are the <InlineMath math="3" /> parameters <InlineMath math="a_2" /> (quadratic coefficient), <InlineMath math="a_1" /> (linear coefficient), and <InlineMath math="a_0" /> (constant term).
 
-## Setting Up the System of Equations
+### Setting Up the System of Equations
 
 Substituting each pair <InlineMath math="(t_i,y_i)" /> into the polynomial gives one equation. The <InlineMath math="7" /> observations therefore give <InlineMath math="7" /> equations for only <InlineMath math="3" /> **unknown coefficients**.
 
@@ -56,7 +58,7 @@ Evaluating the powers of each <InlineMath math="t_i" /> turns the system into:
 <BlockMath math="9a_2 + 3a_1 + a_0 = 15.8" />
 </MathContainer>
 
-## Matrix Form
+### Matrix Form
 
 The system of equations above can be written in **matrix form** <InlineMath math="A \cdot x = b" />.
 
@@ -70,7 +72,9 @@ For a quadratic model fitted to <InlineMath math="m" /> data points, the same co
 
 In this example, matrix <InlineMath math="A" /> has size <InlineMath math="7 \times 3" /> and the coefficient vector <InlineMath math="x" /> has size <InlineMath math="3 \times 1" />. We therefore have <InlineMath math="7" /> equations for <InlineMath math="3" /> unknowns.
 
-An exact solution exists exactly when <InlineMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" />. Matrix dimensions alone do not decide this.
+Matrix dimensions alone do not decide whether an exact solution exists. Solvability requires the coefficient matrix and the augmented matrix to share the same rank:
+
+<BlockMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" />
 
 The three columns of <InlineMath math="A" /> are linearly independent. Indeed, a polynomial <InlineMath math="c_2t^2+c_1t+c_0" /> of degree at most <InlineMath math="2" /> that vanishes at all seven distinct values of <InlineMath math="t_i" /> must be the zero polynomial. Therefore <InlineMath math="\operatorname{rank}(A)=3" />.
 
@@ -78,11 +82,17 @@ Appending <InlineMath math="b" /> forms the augmented matrix <InlineMath math="(
 
 <BlockMath math="\det\begin{pmatrix}9&-3&1&-2.2\\4&-2&1&-4.2\\1&-1&1&-4.2\\0&0&1&-1.8\end{pmatrix}=-\frac45" />
 
-This nonzero minor shows that <InlineMath math="\operatorname{rank}(A\mid b)=4" />.
+This nonzero minor raises the augmented rank to <InlineMath math="4" />, which strictly exceeds the rank of <InlineMath math="A" />:
 
-Because <InlineMath math="\operatorname{rank}(A) \ne \operatorname{rank}(A\mid b)" />, the system **has no exact solution**. No single quadratic polynomial passes through all <InlineMath math="7" /> observations.
+<BlockMath math="\operatorname{rank}(A)=3 \neq 4=\operatorname{rank}(A\mid b)" />
 
-A parabola through three of the points can still miss others. The one through <InlineMath math="t=-3" />, <InlineMath math="-2" />, and <InlineMath math="-1" /> is <InlineMath math="y=t^2+3t-2.2" />, and it happens to pass through <InlineMath math="t=1" /> and <InlineMath math="t=3" /> as well. At <InlineMath math="t=0" /> it gives <InlineMath math="-2.2" /> instead of <InlineMath math="-1.8" />, and at <InlineMath math="t=2" /> it gives <InlineMath math="7.8" /> instead of <InlineMath math="8.2" />, so no single parabola fits all seven.
+Because the two ranks disagree, the system **has no exact solution**. No single quadratic polynomial passes through all <InlineMath math="7" /> observations.
+
+A parabola through three of the points can still miss others. Passing through <InlineMath math="t=-3" />, <InlineMath math="-2" />, and <InlineMath math="-1" /> fixes the exact parabola:
+
+<BlockMath math="y=t^2+3t-2.2" />
+
+That curve happens to hit <InlineMath math="t=1" /> and <InlineMath math="t=3" /> as well. At <InlineMath math="t=0" /> it gives <InlineMath math="-2.2" /> instead of <InlineMath math="-1.8" />, and at <InlineMath math="t=2" /> it gives <InlineMath math="7.8" /> instead of <InlineMath math="8.2" />, so no single parabola fits all seven.
 
 <MathVisual
   title={<>The parabola <InlineMath math="y=t^2+3t-2.2" /> misses two observations</>}
@@ -104,11 +114,17 @@ A parabola through three of the points can still miss others. The one through <I
   }}
 />
 
+Look at the two magenta points hovering <InlineMath math="0.4" /> units above the violet curve at <InlineMath math="t=0" /> and <InlineMath math="t=2" />. Because three points already determine a parabola completely, matching the five gray observations locks the curve in place and leaves unavoidable gaps at the remaining two.
+
 ## Solution with Least Squares
 
 When an overdetermined system has no exact solution, we can instead find the polynomial that is closest to the observations in the **least-squares** sense.
 
-For observation <InlineMath math="i" />, the vertical residual is <InlineMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />. Least squares chooses the coefficients that <Highlight>minimize the sum of the squared residuals</Highlight>:
+For each observation <InlineMath math="i" />, measure the vertical gap between the data and the quadratic curve with the residual <InlineMath math="r_i" />:
+
+<BlockMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />
+
+Least squares chooses the coefficients that <Highlight>minimize the sum of the squared residuals</Highlight>:
 
 <BlockMath math="\min_{a_2,a_1,a_0}\sum_{i=1}^{7}\left[y_i-(a_2t_i^2+a_1t_i+a_0)\right]^2" />
 
@@ -202,3 +218,5 @@ The residuals of the least-squares fit are small and change sign: <InlineMath ma
     },
   ]}
 />
+
+Notice how all seven residual points stay tightly clustered within <InlineMath math="\pm 0.23" /> around zero and alternate signs with no leftover trend. That balanced scatter confirms that the quadratic model captures the curvature of the data while leaving only small zero-sum errors.

@@ -48,7 +48,15 @@ Jika <InlineMath math="A" /> adalah matriks simetris real, nilai singularnya ada
 
 Untuk matriks nonnormal umum, radius spektral dan norma spektral **tidak harus sama**.
 
-Geseran <InlineMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> punya satu nilai eigen <InlineMath math="1" />, jadi <InlineMath math="\rho(A)=1" />. Matriks <InlineMath math="A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}" /> punya nilai eigen terbesar <InlineMath math="\tfrac{3+\sqrt5}2=\varphi^2" />, jadi <InlineMath math="\|A\|_2=\varphi\approx1.618" />. Matriks yang tidak normal bisa meregangkan suatu vektor lebih jauh daripada yang ditunjukkan nilai eigennya.
+Matriks geser beserta matriks Gramnya langsung menunjukkan selisih ini:
+
+<BlockMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad A^{\mathsf T}A=\begin{pmatrix}1&1\\1&2\end{pmatrix}" />
+
+Matriks <InlineMath math="A" /> hanya punya satu nilai eigen <InlineMath math="1" />, jadi <InlineMath math="\rho(A)=1" />. Sementara itu <InlineMath math="A^{\mathsf T}A" /> punya nilai eigen terbesar <InlineMath math="\varphi^2" />, sehingga norma spektralnya sama dengan rasio emas
+
+<BlockMath math="\|A\|_2 = \varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}618" />
+
+Matriks yang tidak normal bisa meregangkan suatu vektor lebih jauh daripada yang ditunjukkan nilai eigennya.
 
 <MathVisual
   title={<><InlineMath math="\rho(A)=1" /> tetapi <InlineMath math="\|A\|_2=\varphi" /></>}
@@ -77,7 +85,11 @@ Geseran <InlineMath math="A=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> punya satu 
   }}
 />
 
+Perhatikan bahwa <InlineMath math="e_1" /> tetap menempel pada lingkaran satuan abu-abu, sedangkan <InlineMath math="Av_1" /> menembus jauh keluar sampai menyentuh lingkaran kuning berjari-jari <InlineMath math="\varphi" />. Jarak radial inilah alasan nilai singular menangkap peregangan terburuk meski seluruh nilai eigennya satu.
+
 ## Bilangan kondisi penyelesaian linear
+
+> Bilangan kondisi yang besar memberi peringatan bahwa masalah matematikanya sendiri sudah memperbesar derau data kecil, bahkan sebelum pembulatan algoritma ikut bekerja.
 
 Untuk matriks persegi yang dapat diinverskan dan sebuah norma terinduksi, definisikan
 
@@ -99,7 +111,7 @@ Gunakan nilai eigen dengan **magnitudo terkecil** pada penyebut. Tanda positif a
 | Besar | Perubahan data <InlineMath math="b" /> pada arah tertentu dapat menghasilkan perubahan relatif yang jauh lebih besar pada solusi. |
 | Tak hingga | Matriks singular, sehingga masalah invers tidak memiliki solusi unik. |
 
-## Sensitivitas Sistem Diagonal Dua Dimensi
+### Sensitivitas Sistem Diagonal Dua Dimensi
 
 Perhatikan
 
@@ -113,7 +125,7 @@ Untuk <InlineMath math="b=(b_1,b_2)^{\mathsf T}" />, solusinya adalah
 
 <BlockMath math="x=A^{-1}b=\begin{pmatrix}b_1\\b_2/\varepsilon\end{pmatrix}" />
 
-Perubahan kecil pada <InlineMath math="b_2" /> **diperbesar sebesar** <InlineMath math="1/\varepsilon" /> pada komponen solusi kedua. Matriks tersebut mendekati singular karena vektor pada arah koordinat kedua dikalikan dengan <InlineMath math="\varepsilon" /> yang mendekati nol.
+Perubahan kecil pada <InlineMath math="b_2" /> **diperbesar sebesar** <InlineMath math="1/\varepsilon" /> pada komponen solusi kedua. Matriks ini mendekati singular karena vektor pada arah koordinat kedua dikalikan dengan <InlineMath math="\varepsilon" /> yang mendekati nol.
 
 Ambil <InlineMath math="\varepsilon=1/1000" /> dan bandingkan dua ruas kanan. Hanya pengamatan kedua yang berubah.
 
@@ -127,7 +139,11 @@ Ambil <InlineMath math="\varepsilon=1/1000" /> dan bandingkan dua ruas kanan. Ha
 <BlockMath math="\kappa_2(A)=\frac1{1/1000}=1000" />
 </MathContainer>
 
-Supaya pembesarannya kelihatan, ambil <InlineMath math="\varepsilon=1/3" /> agar gambarnya muat. Setiap gangguan <InlineMath math="\Delta b" /> dengan komponen paling besar <InlineMath math="1" /> ada di persegi abu-abu, dan akibatnya <InlineMath math="\Delta x=A^{-1}\Delta b" /> ada di persegi panjang magenta. Putar atau perbesar adegannya: arah kedua diregangkan tiga kali dan arah pertama sama sekali tidak, seperti sudut <InlineMath math="\Delta b=(1,1)^T" /> yang menjadi <InlineMath math="\Delta x=(1,3)^T" />. Perbandingan <InlineMath math="3" /> itu adalah <InlineMath math="\kappa_2(A)=1/\varepsilon" />. Untuk <InlineMath math="\varepsilon=1/1000" />, persegi panjang itu akan seribu kali lebih tinggi daripada lebarnya.
+Supaya pembesarannya kelihatan, ambil <InlineMath math="\varepsilon=1/3" /> agar gambarnya muat. Setiap gangguan <InlineMath math="\Delta b" /> dengan komponen paling besar <InlineMath math="1" /> ada di persegi abu-abu, dan pergeseran solusinya jatuh di persegi panjang magenta:
+
+<BlockMath math="\Delta x=A^{-1}\Delta b" />
+
+Putar atau perbesar adegannya: arah kedua diregangkan tiga kali sedangkan arah pertama sama sekali tidak berubah, memindahkan sudut <InlineMath math="(1,1)^T" /> ke <InlineMath math="(1,3)^T" />. Faktor tiga itu tepat sama dengan <InlineMath math="\kappa_2(A)" />. Untuk <InlineMath math="\varepsilon=1/1000" />, persegi panjangnya akan seribu kali lebih tinggi daripada lebarnya.
 
 <MathVisual
   title={<>Gangguan <InlineMath math="\Delta b" /> diperbesar oleh <InlineMath math="A^{-1}" /></>}
@@ -157,7 +173,9 @@ Supaya pembesarannya kelihatan, ambil <InlineMath math="\varepsilon=1/3" /> agar
   }}
 />
 
-## Batas Perubahan Solusi
+Dari perbandingan kedua bidang itu, lebar mendatar tetap <InlineMath math="2" /> sementara tinggi vertikalnya melesat tiga kali lipat dari <InlineMath math="2" /> menjadi <InlineMath math="6" />.
+
+### Batas Perubahan Solusi
 
 Asumsikan <InlineMath math="A" /> dapat diinverskan dan <InlineMath math="b\ne0" />, agar galat relatif berikut memiliki **penyebut tak nol**. Bandingkan sistem awal <InlineMath math="Ax=b" /> dengan sistem yang matriks dan vektornya berubah sedikit.
 
@@ -167,11 +185,11 @@ Gunakan norma terinduksi yang sama untuk semua besaran. Batas berikut memerlukan
 
 <BlockMath math="\kappa(A)\frac{\|\delta A\|}{\|A\|}<1" />
 
-Jika syarat tersebut terpenuhi, perubahan relatif solusi dibatasi oleh
+Jika syarat ini terpenuhi, perubahan relatif solusi dibatasi oleh
 
 <BlockMath math="\begin{aligned} \frac{\|\delta x\|}{\|x\|} &amp;\le\frac{\kappa(A)}{1-\kappa(A)\|\delta A\|/\|A\|} \\ &amp;\quad{}\cdot\left(\frac{\|\delta b\|}{\|b\|}+\frac{\|\delta A\|}{\|A\|}\right) \end{aligned}" />
 
-Batas ini menunjukkan perubahan solusi **terbesar yang mungkin terjadi**. Pada banyak perubahan kecil, perubahan solusi lebih kecil daripada batas tersebut.
+Batas ini menunjukkan perubahan solusi **terbesar yang mungkin terjadi**. Pada banyak perubahan kecil, perubahan solusi lebih kecil daripada batas ini.
 
 ## Kondisi Masalah dan Stabilitas Algoritma
 
@@ -182,7 +200,11 @@ Algoritma stabil tidak dapat menghilangkan sensitivitas yang memang terdapat pad
 
 Dalam komputasi numerik, estimasikan kebalikan bilangan kondisi dari faktorisasi yang tepercaya. Jangan membentuk <InlineMath math="A^{-1}" /> secara eksplisit hanya untuk mengevaluasi <InlineMath math="\kappa(A)" />.
 
-Pada sistem dengan <InlineMath math="A=\begin{pmatrix}1&1\\1&1{,}01\end{pmatrix}" />, kedua barisnya hampir searah. Perubahan <InlineMath math="0{,}01" /> pada satu entri <InlineMath math="b" /> memindahkan solusi sejauh <InlineMath math="\sqrt2" />. Itu sifat masalahnya, jadi algoritma stabil apa pun tidak bisa menghapusnya. Algoritma yang stabil hanya menjaga agar tidak ada galat besar yang ditambahkan di atasnya.
+Perhatikan matriks koefisien yang hampir singular berikut karena kedua barisnya hampir searah:
+
+<BlockMath math="A=\begin{pmatrix}1&1\\1&1{,}01\end{pmatrix}" />
+
+Perubahan <InlineMath math="0{,}01" /> pada satu entri <InlineMath math="b" /> sudah memindahkan solusi eksaknya sejauh <InlineMath math="\sqrt2" />. Karena lonjakan ini melekat pada geometri persamaannya, algoritma stabil apa pun tidak dapat menghapusnya. Stabilitas hanya menahan agar pembulatan tidak menambah galat lebih jauh.
 
 <MathVisual
   title={<>Garis yang hampir sejajar membuat penyelesaian peka</>}
@@ -200,3 +222,5 @@ Pada sistem dengan <InlineMath math="A=\begin{pmatrix}1&1\\1&1{,}01\end{pmatrix}
     ],
   }}
 />
+
+Amati betapa tipisnya pergeseran antara garis hijau toska dan garis oranye, namun titik potong keduanya meluncur jauh dari <InlineMath math="(1,1)" /> ke <InlineMath math="(0,2)" />. Dua garis yang hampir sejajar selalu mengubah usikan data kecil menjadi lonjakan solusi besar.

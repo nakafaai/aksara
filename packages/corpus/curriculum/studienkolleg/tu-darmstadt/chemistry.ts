@@ -1,5 +1,6 @@
 import { materialNode, unitNode } from "#corpus/curriculum/schema";
 import { darmstadtChemistry } from "#corpus/curriculum/studienkolleg/documents";
+import { tuDarmstadtTechnicalChemistryEquilibriumUnit } from "#corpus/curriculum/studienkolleg/tu-darmstadt/equilibrium";
 
 /** Darmstadt T-Kurs Chemie: Stöchiometrie und Gasgesetze. */
 const tuDarmstadtTechnicalChemistryUnit1 = unitNode({
@@ -251,6 +252,7 @@ export const tuDarmstadtTechnicalChemistryUnitNodes = [
   tuDarmstadtTechnicalChemistryUnit1,
   tuDarmstadtTechnicalChemistryUnit2,
   tuDarmstadtTechnicalChemistryUnit3,
+  tuDarmstadtTechnicalChemistryEquilibriumUnit,
   tuDarmstadtTechnicalChemistryUnit4,
   tuDarmstadtTechnicalChemistryUnit5,
 ];

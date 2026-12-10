@@ -1,6 +1,20 @@
-Du suchst das erste Datum, an dem die Gesamtgebühr für alle Bücher über <InlineMath math="\text{Rp}120{.}000" /> steigt. Der Plan: Bestimme die Rückgabefrist jeder Buchart, schau, wann die Nachschlagewerke ihre Obergrenze erreichen, und rechne dann aus, **wie viele Tage die normalen Bücher noch Gebühren hinzufügen müssen**.
+# Gegeben
 
-# Die Frist jeder Buchart
+- **Tonos Ausleihen ohne Verlängerung**: <InlineMath math="2" /> Nachschlagewerke am <InlineMath math="1" />. März und <InlineMath math="3" /> normale Bücher am <InlineMath math="9" />. März ausgeliehen, alle werden am selben Tag zurückgegeben.
+- **Leihfrist und Kulanzfrist**: <InlineMath math="14" /> Tage ab Ausleihdatum, gebührenfrei bis <InlineMath math="3" /> Tage Verspätung, und bei mehr als <InlineMath math="3" /> Tagen zählen alle verspäteten Tage.
+- **Tagessätze und Obergrenzen je Buch**: normale Bücher <InlineMath math="\text{Rp}1{.}000{,}00" /> pro Tag (Grenze <InlineMath math="\text{Rp}20{.}000{,}00" />), Nachschlagewerke <InlineMath math="\text{Rp}2{.}500{,}00" /> pro Tag (Grenze <InlineMath math="\text{Rp}40{.}000{,}00" />).
+
+# Gesucht
+
+An welchem frühesten Rückgabedatum überschreitet die Gesamtgebühr aller Bücher von Tono den Betrag von <InlineMath math="\text{Rp}120{.}000{,}00" />?
+
+# Lösung
+
+> Sobald beide Nachschlagewerke ihre Obergrenze von achtzigtausend erreichen, wächst die Gebühr täglich nur noch um die dreitausend Rupiah der drei normalen Bücher.
+
+Bestimme die Rückgabefrist jeder Buchart, schau, wann die Nachschlagewerke ihre Obergrenze erreichen, und rechne dann aus, **wie viele Tage die normalen Bücher noch Gebühren hinzufügen müssen**.
+
+## Die Frist jeder Buchart
 
 Die Fristregel gibt eine Leihfrist von <InlineMath math="14" /> Tagen ab dem Ausleihdatum.
 
@@ -9,7 +23,7 @@ Die Fristregel gibt eine Leihfrist von <InlineMath math="14" /> Tagen ab dem Aus
 
 **Die beiden Bucharten haben verschiedene Fristen**. Kommen die Bücher <InlineMath math="x" /> Tage nach dem <InlineMath math="15" />. März zurück, sind die Nachschlagewerke <InlineMath math="x" /> Tage verspätet und die normalen Bücher <InlineMath math="x-8" /> Tage.
 
-# Die Gebühr der Nachschlagewerke hört auf zu wachsen
+## Die Gebühr der Nachschlagewerke hört auf zu wachsen
 
 Ein Nachschlagewerk kostet <InlineMath math="2{.}500" /> Rupiah pro Tag, aber höchstens <InlineMath math="40{.}000" /> Rupiah.
 
@@ -22,7 +36,7 @@ Ab dem <InlineMath math="31" />. März (<InlineMath math="16" /> Tage nach dem <
 
 Vorher kann die Summe noch nicht darüber liegen. Bei <InlineMath math="x=15" /> stehen die Nachschlagewerke erst bei <InlineMath math="2\cdot37{.}500=75{.}000" />, und die normalen Bücher sind erst <InlineMath math="7" /> Tage verspätet, also <InlineMath math="3\cdot7{.}000=21{.}000" />. Zusammen sind das <InlineMath math="96{.}000" />, noch unter <InlineMath math="120{.}000" />.
 
-# Der Rest kommt von den normalen Büchern
+## Der Rest kommt von den normalen Büchern
 
 Sobald die Nachschlagewerke gedeckelt sind, **kommt jede weitere Gebühr nur noch von den <InlineMath math="3" /> normalen Büchern**. Zusammen müssen sie mehr als <InlineMath math="120{.}000-80{.}000=40{.}000" /> Rupiah beitragen. Ist ein normales Buch <InlineMath math="y" /> Tage verspätet, kosten alle drei <InlineMath math="3\cdot1{.}000y" />.
 
@@ -31,7 +45,11 @@ Sobald die Nachschlagewerke gedeckelt sind, **kommt jede weitere Gebühr nur noc
 y &> \tfrac{40}{3}
 \end{aligned}" />
 
-Der Wert <InlineMath math="\tfrac{40}{3}" /> liegt zwischen <InlineMath math="13" /> und <InlineMath math="14" />, die kleinste ganze Zahl ist also <InlineMath math="y=14" />. Eine Gebühr von <InlineMath math="\text{Rp}14{.}000" /> pro normalem Buch liegt noch unter der Grenze von <InlineMath math="\text{Rp}20{.}000" />, diese Grenze spielt also keine Rolle. <InlineMath math="14" /> Tage nach dem <InlineMath math="23" />. März sind <InlineMath math="x=8+14=22" /> Tage nach dem <InlineMath math="15" />. März. Der März hat <InlineMath math="31" /> Tage, also sind es vom <InlineMath math="15" />. März <InlineMath math="16" /> Tage bis zum <InlineMath math="31" />. März und dann noch <InlineMath math="6" /> Tage bis zum <InlineMath math="6" />. April.
+Der Wert <InlineMath math="\tfrac{40}{3}" /> liegt zwischen <InlineMath math="13" /> und <InlineMath math="14" />, die kleinste ganze Zahl ist also <InlineMath math="y=14" />. Eine Gebühr von <InlineMath math="\text{Rp}14{.}000" /> pro normalem Buch liegt noch unter der Grenze von <InlineMath math="\text{Rp}20{.}000" />, diese Grenze spielt also keine Rolle.
+
+<BlockMath math="x=8+14=22" />
+
+<InlineMath math="14" /> Tage nach dem <InlineMath math="23" />. März sind <InlineMath math="22" /> Tage nach dem <InlineMath math="15" />. März. Der März hat <InlineMath math="31" /> Tage, also sind es vom <InlineMath math="15" />. März <InlineMath math="16" /> Tage bis zum <InlineMath math="31" />. März und noch <InlineMath math="6" /> Tage bis zum <InlineMath math="6" />. April.
 
 Das Diagramm berechnet die Gesamtgebühr für jedes Rückgabedatum ab dem <InlineMath math="31" />. März. Ab diesem Datum steigen die Balken um genau <InlineMath math="\text{Rp}3{.}000" /> pro Tag, und **der erste Balken über der Grenzlinie ist der <InlineMath math="6" />. April**.
 
@@ -47,7 +65,9 @@ Das Diagramm berechnet die Gesamtgebühr für jedes Rückgabedatum ab dem <Inlin
   valueLabel="Gebühr (Rupiah)"
 />
 
-# Zwei Daten prüfen
+Am <InlineMath math="5" />. April bleibt der Balken noch knapp darunter bei <InlineMath math="\text{Rp}119{.}000" />, bevor der nächste Tagesschritt von <InlineMath math="\text{Rp}3{.}000" /> die Summe am <InlineMath math="6" />. April auf <InlineMath math="\text{Rp}122{.}000" /> hebt.
+
+## Zwei Daten prüfen
 
 Vergleich den <InlineMath math="5" />. April mit dem <InlineMath math="6" />. April.
 
@@ -58,13 +78,15 @@ Vergleich den <InlineMath math="5" />. April mit dem <InlineMath math="6" />. Ap
 
 Am <InlineMath math="5" />. April liegt die Summe noch nicht über <InlineMath math="120{.}000" />, am <InlineMath math="6" />. April **liegt sie zum ersten Mal darüber**.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 Jede andere Antwort **übersieht eine Regel oder ein Datum**.
 
-- Der <InlineMath math="31" />. März entsteht, wenn alle Bücher die Frist <InlineMath math="15" />. März bekommen. Dann wäre die Summe an diesem Tag <InlineMath math="80{.}000+3\cdot16{.}000=128{.}000" />, aber die normalen Bücher wurden erst am <InlineMath math="9" />. März ausgeliehen.
-- Der <InlineMath math="3" />. April entsteht, wenn die Obergrenze der Nachschlagewerke vergessen wird. Dann kämen die <InlineMath math="2" /> Nachschlagewerke allein schon auf <InlineMath math="2\cdot2{.}500\cdot19=95{.}000" /> Rupiah.
+- Der <InlineMath math="31" />. März entsteht, wenn alle Bücher die Frist <InlineMath math="15" />. März bekommen. Dann wäre die Summe an diesem Tag <InlineMath math="\text{Rp}80{.}000" /> plus <InlineMath math="\text{Rp}48{.}000" />, also <InlineMath math="\text{Rp}128{.}000" />, aber die normalen Bücher wurden erst am <InlineMath math="9" />. März ausgeliehen.
+- Der <InlineMath math="3" />. April entsteht, wenn die Obergrenze der Nachschlagewerke vergessen wird. Dann kämen die <InlineMath math="2" /> Nachschlagewerke in <InlineMath math="19" /> Tagen allein schon auf <InlineMath math="\text{Rp}95{.}000" />.
 - Der <InlineMath math="9" />. April entsteht, wenn nur die Tage nach der Kulanzfrist zählen. Die Regel zur Kulanzfrist berechnet aber jeden verspäteten Tag.
-- Die Antwort, dass die Summe nie über <InlineMath math="\text{Rp}120{.}000" /> steigt, entsteht, wenn die Obergrenze als eine Grenze pro Buchart gelesen wird. Die Regel zur Obergrenze setzt sie pro Buch, also ist die größte Summe <InlineMath math="2\cdot40{.}000+3\cdot20{.}000=140{.}000" />.
+- Die Antwort, dass die Summe nie über <InlineMath math="\text{Rp}120{.}000" /> steigt, entsteht, wenn die Obergrenze als eine Grenze pro Buchart gelesen wird. Die Regel zur Obergrenze setzt sie pro Buch, also ist die größte Summe <InlineMath math="\text{Rp}80{.}000" /> plus <InlineMath math="\text{Rp}60{.}000" />, zusammen <InlineMath math="\text{Rp}140{.}000" />.
 
-Das früheste Datum, an dem die Gesamtgebühr über <InlineMath math="\text{Rp}120{.}000" /> liegt, ist also der <InlineMath math="6" />. April.
+# Antwort
+
+**Das früheste Rückgabedatum, an dem die Gesamtgebühr <InlineMath math="\text{Rp}120{.}000{,}00" /> überschreitet, ist der <InlineMath math="6" />. April**.

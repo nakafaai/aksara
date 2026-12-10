@@ -124,11 +124,12 @@ export const readPreviewEnvironment = Effect.fn("AksaraCli.readEnvironment")(
         () => new PreviewEnvironmentError({ variable: "NAKAFA_APP_DIR" })
       ),
       Effect.flatMap((override) =>
-        decodePreviewEnvironment(
-          Option.match(override, {
+        override.pipe(
+          Option.match({
             onNone: () => ({}),
             onSome: (nakafaAppDir) => ({ NAKAFA_APP_DIR: nakafaAppDir }),
-          })
+          }),
+          decodePreviewEnvironment
         )
       )
     )

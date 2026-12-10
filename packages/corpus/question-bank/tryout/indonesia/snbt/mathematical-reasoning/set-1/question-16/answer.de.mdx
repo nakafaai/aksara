@@ -1,10 +1,22 @@
+# Gegeben
+
+Kategorie A wächst auf die Reihen <InlineMath math="1" /> bis <InlineMath math="k" /> (<InlineMath math="6\le k\le16" />) und Kategorie B umfasst dann die Reihen <InlineMath math="(k+1)" /> bis <InlineMath math="16" />, während Kategorie C und alle Preise (<InlineMath math="\text{Rp}250{.}000{,}00" />, <InlineMath math="\text{Rp}150{.}000{,}00" />, <InlineMath math="\text{Rp}100{.}000{,}00" />) unverändert bleiben. **Kategorie A muss echt weniger als ein Viertel aller Tribünenplätze umfassen**.
+
+# Gesucht
+
+Die größtmöglichen Gesamteinnahmen bei vollständigem Ausverkauf aller Tribünenplätze.
+
+# Lösung
+
+> Jeder Platz, der von Kategorie B in Kategorie A wechselt, bringt nur den Preisunterschied von <InlineMath math="\text{Rp}100{.}000" /> zusätzlich statt des vollen Preises, und die strenge Ungleichung schließt genau ein Viertel aus.
+
 Jede Reihe, die von Kategorie B zu Kategorie A wechselt, verteuert alle ihre Plätze. Also **steigen die Einnahmen, wenn** <InlineMath math="k" /> **steigt**, und deine Aufgabe ist es, das größte <InlineMath math="k" /> zu finden, das die Platzbedingung noch erfüllt, und dann die Einnahmen zu berechnen.
 
-# Die Grenze für Plätze in Kategorie A
+## Die Grenze für Plätze in Kategorie A
 
 Reihe <InlineMath math="n" /> hat <InlineMath math="17+2n" /> Plätze. Die ganze Tribüne hat <InlineMath math="\tfrac{30(19+77)}{2}=1{.}440" /> Plätze, ein Viertel davon sind <InlineMath math="360" />. Kategorie A muss **weniger als** <InlineMath math="360" /> Plätze haben.
 
-# Plätze für jede mögliche Grenze
+## Plätze für jede mögliche Grenze
 
 Eine Kategorie A mit <InlineMath math="k" /> Reihen umfasst die Reihen <InlineMath math="1" /> bis <InlineMath math="k" />, von <InlineMath math="19" /> bis <InlineMath math="17+2k" /> Plätzen.
 
@@ -30,28 +42,37 @@ Das Diagramm zeigt die Anzahl der Sitze in Kategorie A für jede Grenze <InlineM
   valueLabel="Sitze"
 />
 
-# Die größten Einnahmen
+Der Halt bei <InlineMath math="k=11" /> mit <InlineMath math="319" /> Sitzen markiert den höchsten zulässigen Balken streng unterhalb der <InlineMath math="360" />-Sitze-Linie.
 
-Mit der ursprünglichen Aufteilung betragen die Einnahmen bei vollem Verkauf <InlineMath math="144\cdot250{.}000+400\cdot150{.}000+896\cdot100{.}000=185{.}600{.}000" /> Rupiah. Die Reihen <InlineMath math="7" /> bis <InlineMath math="11" /> wechseln von B zu A, also **wird jeder ihrer Plätze um** <InlineMath math="\text{Rp}100{.}000" /> **teurer**, nicht um <InlineMath math="\text{Rp}250{.}000" />.
+## Die größten Einnahmen
+
+Mit der ursprünglichen Aufteilung betragen die Einnahmen bei vollem Verkauf <InlineMath math="\text{Rp}185{.}600{.}000" />. Die Reihen <InlineMath math="7" /> bis <InlineMath math="11" /> wechseln von B zu A, also **wird jeder ihrer Plätze um** <InlineMath math="\text{Rp}100{.}000" /> **teurer**, nicht um <InlineMath math="\text{Rp}250{.}000" />.
 
 <BlockMath math="\begin{aligned}
+\text{ursprüngliche Einnahmen} &= 144\cdot250{.}000+400\cdot150{.}000+896\cdot100{.}000=185{.}600{.}000\\
 \text{wechselnde Plätze} &= 31+33+35+37+39=175\\
 \text{Einnahmen} &= 185{.}600{.}000+175\cdot100{.}000=203{.}100{.}000
 \end{aligned}" />
 
-# Direkte Kontrolle
+## Direkte Kontrolle
 
-Rechne es noch einmal ohne die ursprünglichen Einnahmen. Kategorie A hat <InlineMath math="319" /> Plätze, Kategorie B behält die Reihen <InlineMath math="12" /> bis <InlineMath math="16" /> mit <InlineMath math="41+43+45+47+49=225" /> Plätzen, und Kategorie C hat weiter <InlineMath math="896" /> Plätze.
+Rechne es noch einmal ohne die ursprünglichen Einnahmen. Kategorie A hat <InlineMath math="319" /> Plätze, Kategorie B behält die Reihen <InlineMath math="12" /> bis <InlineMath math="16" /> mit <InlineMath math="225" /> Plätzen, und Kategorie C hat weiter <InlineMath math="896" /> Plätze.
 
-<BlockMath math="319\cdot250{.}000+225\cdot150{.}000+896\cdot100{.}000=79{.}750{.}000+33{.}750{.}000+89{.}600{.}000=203{.}100{.}000" />
+<BlockMath math="\begin{aligned}
+\text{neue Plätze in B} &= 41+43+45+47+49=225\\
+\text{Einnahmen} &= 319\cdot250{.}000+225\cdot150{.}000+896\cdot100{.}000\\
+&= 79{.}750{.}000+33{.}750{.}000+89{.}600{.}000=203{.}100{.}000
+\end{aligned}" />
 
 Beide Wege **führen zum selben Ergebnis**.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 - <InlineMath math="\text{Rp}188{.}700{.}000{,}00" /> nimmt ein Viertel der Reihen, <InlineMath math="\tfrac{30}{4}=7{,}5" />, und hört deshalb bei <InlineMath math="k=7" /> auf.
 - <InlineMath math="\text{Rp}199{.}200{.}000{,}00" /> verschiebt nur vier Reihen, die Reihen <InlineMath math="7" /> bis <InlineMath math="10" />, weil die Reihen von <InlineMath math="7" /> bis <InlineMath math="11" /> falsch gezählt werden.
 - <InlineMath math="\text{Rp}207{.}200{.}000{,}00" /> verwendet <InlineMath math="k=12" />, womit Kategorie A genau ein Viertel hat, obwohl die Bedingung **weniger als** ein Viertel verlangt.
 - <InlineMath math="\text{Rp}229{.}350{.}000{,}00" /> rechnet für jeden wechselnden Platz den vollen Preis von <InlineMath math="\text{Rp}250{.}000" /> dazu, obwohl diese Plätze vorher schon <InlineMath math="\text{Rp}150{.}000" /> eingebracht haben.
 
-Die größtmöglichen Einnahmen bei vollem Verkauf betragen also <InlineMath math="\text{Rp}203{.}100{.}000{,}00" />.
+# Antwort
+
+**Die größtmöglichen Einnahmen bei vollständig ausverkaufter Tribüne betragen <InlineMath math="\text{Rp}203{.}100{.}000{,}00" />**.

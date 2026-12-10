@@ -1,6 +1,18 @@
-Kamu mencari pendapatan tarif dari perjalanan kedua. Rencananya begini: muat kendaraan satu per satu sesuai antrean, **periksa dua batas sekaligus** (panjang lajur dan massa) sebelum setiap kendaraan naik, lalu jumlahkan tarif kendaraan yang ikut perjalanan kedua.
+# Diketahui
 
-# Perjalanan pertama
+Dek kapal feri Lestari menyediakan **panjang lajur <InlineMath math="40\text{ m}" /> dan batas massa <InlineMath math="30\text{ ton}" />**, dengan muatan tepat sama dengan batas masih diizinkan. Spesifikasi dan tarif per kendaraan adalah mobil (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ ton}" />, <InlineMath math="\text{Rp}200{.}000{,}00" />), pikap (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ ton}" />, <InlineMath math="\text{Rp}250{.}000{,}00" />), truk (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ ton}" />, <InlineMath math="\text{Rp}850{.}000{,}00" />), dan bus (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ ton}" />, <InlineMath math="\text{Rp}750{.}000{,}00" />).
+
+Antrean pagi terdiri atas <InlineMath math="11" /> kendaraan berurutan, yaitu truk (<InlineMath math="1" /> dan <InlineMath math="2" />), mobil (<InlineMath math="3" /> dan <InlineMath math="4" />), pikap (<InlineMath math="5" />), mobil (<InlineMath math="6" />, <InlineMath math="7" />, dan <InlineMath math="8" />), truk (<InlineMath math="9" />), serta bus (<InlineMath math="10" /> dan <InlineMath math="11" />). Pemuatan mengikuti aturan antre tanpa mendahului.
+
+# Ditanyakan
+
+Berapa pendapatan tarif kapal feri dari perjalanan kedua?
+
+# Penyelesaian
+
+> Muat antrean dari depan sambil mengecek panjang lajur dan batas massa sebelum setiap kendaraan naik agar batas perjalanan pertama dan kedua terlihat pasti.
+
+## Perjalanan pertama
 
 Truk pada urutan <InlineMath math="1" /> naik. Truk pada urutan <InlineMath math="2" /> membuat massa tepat <InlineMath math="30\text{ ton}" />. Stimulus menyebut bahwa **muatan yang tepat sama dengan batas masih diizinkan**, jadi truk kedua ikut.
 
@@ -11,7 +23,7 @@ Truk pada urutan <InlineMath math="1" /> naik. Truk pada urutan <InlineMath math
 
 Mobil pada urutan <InlineMath math="3" /> tidak muat, jadi kapal berangkat hanya dengan dua truk. Mobil itu menjadi kendaraan pertama pada perjalanan kedua.
 
-# Perjalanan kedua
+## Perjalanan kedua
 
 Kendaraan pada urutan <InlineMath math="3" /> sampai <InlineMath math="8" /> adalah lima mobil dan satu pikap. Semuanya muat, karena panjangnya <InlineMath math="31\text{ m}" /> dan massanya <InlineMath math="13\text{ ton}" />. Berikutnya truk pada urutan <InlineMath math="9" />.
 
@@ -29,7 +41,7 @@ Massanya masih cukup, tetapi **panjang lajur yang tidak cukup**. Satu batas yang
 &= 1{.}250{.}000
 \end{aligned}" />
 
-Grafik berikut membandingkan muatan perjalanan kedua tanpa dan dengan truk ke-<InlineMath math="9" />. **Batang massa masih di bawah garisnya, tetapi batang panjang melewati <InlineMath math="40\text{ m}" />**, jadi truk itu tertahan.
+Grafik berikut membandingkan muatan perjalanan kedua tanpa dan dengan truk ke-<InlineMath math="9" /> terhadap garis batas dek.
 
 <Chart
   title={<>Panjang lajur dan massa perjalanan kedua tanpa dan dengan truk ke-<InlineMath math="9" /></>}
@@ -45,7 +57,9 @@ Grafik berikut membandingkan muatan perjalanan kedua tanpa dan dengan truk ke-<I
   valueLabel="Nilai"
 />
 
-# Pemeriksaan dengan seluruh tarif
+Pada grafik terlihat bahwa **batang massa masih di bawah garis <InlineMath math="30\text{ ton}" />, tetapi batang panjang melewati garis <InlineMath math="40\text{ m}" />**. Inilah alasan truk ke-<InlineMath math="9" /> tertahan dan perjalanan kedua hanya mengangkut enam kendaraan kecil.
+
+## Pemeriksaan dengan seluruh tarif
 
 Teruskan pemuatannya. Truk pada urutan <InlineMath math="9" /> dan bus berikutnya bermassa <InlineMath math="15+16=31\text{ ton}" />, jadi truk berangkat sendiri. Dua bus bermassa <InlineMath math="16+16=32\text{ ton}" />, jadi **setiap bus berangkat sendiri**. Antrean habis dalam <InlineMath math="5" /> perjalanan, dan setiap kendaraan ikut tepat satu kali.
 
@@ -58,11 +72,13 @@ Teruskan pemuatannya. Truk pada urutan <InlineMath math="9" /> dan bus berikutny
 
 Kedua jumlah itu sama, jadi pembagian kendaraan ke setiap perjalanan konsisten.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 - <InlineMath math="\text{Rp}1{.}700{.}000{,}00" /> adalah pendapatan **perjalanan pertama**, yaitu dua truk.
 - <InlineMath math="\text{Rp}1{.}900{.}000{,}00" /> muncul jika batas dianggap harus kurang dari <InlineMath math="30\text{ ton}" />. Perjalanan pertama lalu hanya membawa satu truk, dan perjalanan kedua membawa truk, empat mobil, dan pikap.
 - <InlineMath math="\text{Rp}2{.}100{.}000{,}00" /> hanya memeriksa massa, sehingga truk pada urutan <InlineMath math="9" /> ikut walaupun panjangnya menjadi <InlineMath math="41\text{ m}" />.
-- <InlineMath math="\text{Rp}2{.}200{.}000{,}00" /> hanya memeriksa panjang. Perjalanan kedua lalu berisi tiga mobil, satu truk, dan satu bus dengan massa <InlineMath math="6+15+16=37\text{ ton}" />.
+- <InlineMath math="\text{Rp}2{.}200{.}000{,}00" /> hanya memeriksa panjang. Perjalanan kedua lalu berisi tiga mobil, satu truk, dan satu bus dengan total massa <InlineMath math="37\text{ ton}" />.
 
-Jadi, pendapatan tarif kapal dari perjalanan kedua adalah <InlineMath math="\text{Rp}1{.}250{.}000{,}00" />.
+# Jawaban
+
+**Pendapatan tarif kapal dari perjalanan kedua adalah <InlineMath math="\text{Rp}1{.}250{.}000{,}00" />**.

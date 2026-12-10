@@ -1,10 +1,22 @@
-Kamu mencari saat peserta terakhir tiba, bukan saat ia berangkat. Rencananya: buat jadwal keberangkatan setiap kendaraan, jumlahkan peserta yang terangkut sampai <InlineMath math="150" />, lalu tambahkan waktu tempuh kendaraan yang membawa rombongan terakhir. **Hitung waktu dalam menit setelah pukul 07.00** supaya mudah dijumlahkan.
+# Diketahui
 
-# Jadwal keberangkatan setiap kendaraan
+Sebanyak <InlineMath math="150" /> peserta menunggu di stasiun pukul 07.00 bersama <InlineMath math="1" /> bus (kapasitas <InlineMath math="30" /> orang, <InlineMath math="25" /> menit sekali jalan) dan <InlineMath math="2" /> minibus (masing-masing <InlineMath math="14" /> orang, <InlineMath math="20" /> menit sekali jalan).
+
+**Setiap kendaraan langsung berangkat** penuh setiap kali kembali di stasiun selama masih ada peserta yang menunggu, tanpa batas waktu tiba.
+
+# Ditanyakan
+
+Berapa menit setelah pukul 07.00 peserta terakhir tiba di gedung?
+
+# Penyelesaian
+
+> Catat waktu dalam menit sejak pukul 07.00, urutkan setiap keberangkatan bus dan minibus secara kronologis hingga seluruh seratus lima puluh peserta terangkut, lalu tambahkan waktu tempuh rombongan terakhir.
+
+## Jadwal keberangkatan setiap kendaraan
 
 Kendaraan bolak-balik, jadi keberangkatan berikutnya terjadi setelah dua kali waktu tempuh. Bus berangkat pada menit <InlineMath math="0" />, <InlineMath math="50" />, <InlineMath math="100" />, dan seterusnya. Kedua minibus berangkat bersama pada menit <InlineMath math="0" />, <InlineMath math="40" />, <InlineMath math="80" />, <InlineMath math="120" />, dan seterusnya. **Urutkan semua keberangkatan menurut waktunya**, karena peserta naik ke kendaraan mana pun yang berangkat lebih dahulu.
 
-# Jumlah peserta yang terangkut
+## Jumlah peserta yang terangkut
 
 Setiap keberangkatan membawa peserta sebanyak kapasitasnya, kecuali rombongan terakhir yang hanya membawa sisanya.
 
@@ -32,7 +44,9 @@ Grafik berikut menumpuk peserta yang sudah berangkat menurut urutan keberangkata
   valueLabel="Banyak peserta"
 />
 
-# Saat peserta terakhir tiba
+Grafik memperlihatkan bahwa garis total menyentuh target <InlineMath math="150" /> tepat pada keberangkatan bus di menit ke-<InlineMath math="100" />, lebih cepat daripada kedatangan kembali minibus di menit ke-<InlineMath math="120" />.
+
+## Saat peserta terakhir tiba
 
 Bus membawa <InlineMath math="6" /> orang terakhir dan tiba setelah <InlineMath math="25" /> menit.
 
@@ -40,12 +54,14 @@ Bus membawa <InlineMath math="6" /> orang terakhir dan tiba setelah <InlineMath 
 
 Cek bahwa tidak ada yang tiba lebih lambat: semua rombongan sebelumnya tiba paling lambat menit <InlineMath math="100" />. Jadi **peserta terakhir tiba pukul 09.05**, yaitu <InlineMath math="125" /> menit setelah pukul 07.00.
 
-# Jebakan yang perlu dihindari
+## Jebakan yang perlu dihindari
 
 Jawaban lain muncul kalau **waktu berangkat tertukar dengan waktu tiba** atau kalau jadwal diganti rata-rata.
 
 - Menjawab <InlineMath math="100" /> berarti memakai menit berangkat rombongan terakhir, bukan menit tibanya.
-- Menjumlahkan laju rata-rata, <InlineMath math="\tfrac{30}{50}+\tfrac{28}{40}=1{,}3" /> orang per menit, memberi <InlineMath math="150:1{,}3\approx115" /> menit. Kendaraan tidak mengangkut peserta sedikit demi sedikit, jadi cara ini salah.
+- Menjumlahkan laju rata-rata (<InlineMath math="0{,}6" /> orang per menit dari bus dan <InlineMath math="0{,}7" /> dari kedua minibus, total <InlineMath math="1{,}3" /> orang per menit) memberi <InlineMath math="150:1{,}3\approx115" /> menit. Kendaraan tidak mengangkut peserta sedikit demi sedikit, jadi cara ini salah.
 - Menunggu minibus pada menit <InlineMath math="120" /> memberi <InlineMath math="140" /> menit, padahal bus sudah siap lebih dahulu.
 
-Jadi, peserta terakhir tiba di gedung <InlineMath math="125" /> menit setelah pukul 07.00.
+# Jawaban
+
+**Peserta terakhir tiba di gedung <InlineMath math="125" /> menit setelah pukul 07.00**.

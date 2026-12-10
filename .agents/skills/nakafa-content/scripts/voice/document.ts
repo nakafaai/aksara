@@ -20,6 +20,7 @@ import { findPlainNumbers } from "#nakafa-content/math/number";
 import { findPlainMathText } from "#nakafa-content/math/plain";
 import { findMathStackIssues } from "#nakafa-content/math/stack";
 import type { MdxNode } from "#nakafa-content/mdx/parse";
+import { findMetadataTitleIssues } from "#nakafa-content/prose/description";
 import { findDroppedSpaceIssues } from "#nakafa-content/space/check";
 import { findVisualFooters } from "#nakafa-content/voice/footer";
 import { findMathBlockFragmentIssues } from "#nakafa-content/voice/fragment";
@@ -105,6 +106,7 @@ export function findDocumentIssues(
     ...(profile === "answer"
       ? []
       : [
+          ...findMetadataTitleIssues(source, tree),
           ...findOpeningHighlightIssues(source, tree),
           ...findExerciseAnswerIssues(source, tree, locale),
           ...findCorpusOutlineIssues(source, tree),

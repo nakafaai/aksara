@@ -88,6 +88,7 @@ const BLOCKING_RULES = new Set([
   "malay-learner-address",
   "malformed-latex-command",
   "math-stack-content",
+  "metadata-title-prefix",
   "nested-relation-alignment",
   "plain-math-label",
   "plain-math-text",

@@ -1,24 +1,38 @@
+# Diketahui
+
+Pukul 08.30 energi Rio sudah **<InlineMath math="60" />**, tetapi ia baru mulai bermain **pukul 09.00** tanpa ramuan sama sekali. Ia hanya memainkan **misi bos (<InlineMath math="20" /> energi, <InlineMath math="10" /> menit)**, menerima hadiah harian <InlineMath math="+15" /> pukul 12.00, dan mendapat penambahan otomatis <InlineMath math="1" /> poin per <InlineMath math="5" /> menit selama energi di bawah <InlineMath math="60" />.
+
+# Ditanyakan
+
+Waktu paling cepat bagi Rio untuk memulai misi bos keenam.
+
+# Penyelesaian
+
+> Selama energi terus dijaga di bawah <InlineMath math="60" /> sejak misi pertama, penghitung <InlineMath math="5" /> menit berjalan tanpa jeda sehingga total kekurangan energi langsung menentukan waktu tercepat misi keenam.
+
 Kamu mencari waktu paling awal Rio dapat memulai misi bos keenam. Rencananya, hitung energi yang dibutuhkan enam misi bos, kurangi dengan **energi yang sudah pasti ada**, lalu ubah kekurangannya menjadi banyak penambahan otomatis dan waktunya.
 
-# Energi yang dibutuhkan
+## Energi yang dibutuhkan
 
 Enam misi bos memakai <InlineMath math="6\cdot 20=120" /> energi. Pukul 09.00 energi Rio <InlineMath math="60" />, sama seperti pukul 08.30. Dari 08.30 sampai 09.00 energinya penuh, jadi **tidak ada penambahan selama energi penuh**. Waktu tunggu setengah jam itu tidak menghasilkan energi apa pun.
 
-# Sumber energi lainnya
+## Sumber energi lainnya
 
 Rio tidak meminum ramuan, jadi sumber lainnya hanya **hadiah harian <InlineMath math="15" /> pukul 12.00**. Hadiah ini ikut dihitung jika misi keenam dimulai pukul 12.00 atau sesudahnya. Sisa kebutuhannya harus datang dari penambahan otomatis.
 
 <BlockMath math="120-60-15=45" />
 
-# Kapan penambahan dimulai
+## Kapan penambahan dimulai
 
-Misi bos pertama pukul 09.00 membuat energi <InlineMath math="40" />, jadi energi turun di bawah <InlineMath math="60" /> dan **penghitung mulai dari nol pukul 09.00**. Penambahan pertama terjadi pukul 09.05. Jika Rio selalu memulai misi bos secepat mungkin, energinya tidak pernah kembali ke <InlineMath math="60" />, jadi penambahan berjalan tanpa henti setiap <InlineMath math="5" /> menit. Penambahan yang terakhir dari <InlineMath math="45" /> penambahan itu terjadi pada menit berikut setelah 09.00.
+Misi bos pertama pukul 09.00 membuat energi <InlineMath math="40" />, jadi energi turun di bawah <InlineMath math="60" /> dan **penghitung mulai dari nol pukul 09.00**. Penambahan pertama terjadi pukul 09.05.
+
+Jika Rio selalu memulai misi bos secepat mungkin, energinya tidak pernah kembali ke <InlineMath math="60" />, jadi penambahan berjalan tanpa henti setiap <InlineMath math="5" /> menit. Penambahan ke-<InlineMath math="45" /> terjadi pada menit berikut setelah 09.00.
 
 <BlockMath math="45\cdot 5=225\text{ menit}" />
 
 Waktu <InlineMath math="225" /> menit sama dengan <InlineMath math="3" /> jam <InlineMath math="45" /> menit, jadi penambahan terakhir itu terjadi pukul 12.45.
 
-# Memeriksa jadwal misi
+## Memeriksa jadwal misi
 
 Sekarang pastikan jadwalnya benar-benar bisa dijalankan, termasuk lama setiap misi bos <InlineMath math="10" /> menit. **Setiap misi dimulai begitu energinya cukup dan misi sebelumnya selesai**.
 
@@ -31,7 +45,15 @@ Sekarang pastikan jadwalnya benar-benar bisa dijalankan, termasuk lama setiap mi
 | 12.00 | <InlineMath math="31" /> | <InlineMath math="11" /> |
 | 12.45 | <InlineMath math="20" /> | <InlineMath math="0" /> |
 
-Dari 09.20 sampai 10.40 terjadi <InlineMath math="16" /> penambahan, jadi energi naik dari <InlineMath math="4" /> ke <InlineMath math="20" />. Dari 10.45 sampai 12.00 terjadi <InlineMath math="16" /> penambahan, lalu hadiah datang, jadi <InlineMath math="0+16+15=31" />. Dari 12.05 sampai 12.45 terjadi <InlineMath math="9" /> penambahan, jadi <InlineMath math="11+9=20" />, tepat cukup untuk misi keenam. Sebelum 12.45 energi selalu kurang dari <InlineMath math="20" /> sesudah misi kelima, jadi misi keenam tidak bisa lebih awal.
+Rincian energi menjelang tiga misi terakhir menunjukkan kecukupan pada setiap tahap.
+
+<BlockMath math="\begin{aligned}
+\text{pukul 10.40} &: 4+16=20\\
+\text{pukul 12.00} &: 0+16+15=31\\
+\text{pukul 12.45} &: 11+9=20
+\end{aligned}" />
+
+Dari 09.20 sampai 10.40 terjadi <InlineMath math="16" /> penambahan, dari 10.45 sampai 12.00 terjadi <InlineMath math="16" /> penambahan plus hadiah, dan dari 12.05 sampai 12.45 terjadi <InlineMath math="9" /> penambahan. Sebelum 12.45 energi selalu kurang dari <InlineMath math="20" /> sesudah misi kelima, jadi misi keenam tidak bisa lebih awal.
 
 Grafik berikut menggambar tabel itu. **Batang sebelum misi tidak pernah di bawah <InlineMath math="20" />**, dan pada pukul 12.45 batangnya tepat <InlineMath math="20" />, jadi misi keenam tidak bisa dimulai lebih awal.
 
@@ -47,7 +69,9 @@ Grafik berikut menggambar tabel itu. **Batang sebelum misi tidak pernah di bawah
   valueLabel="Energi"
 />
 
-# Pilihan yang keliru
+Batang keenam yang tepat menyentuh <InlineMath math="20" /> lalu turun ke <InlineMath math="0" /> pada pukul 12.45 memastikan seluruh energi terpakai habis tanpa satu menit pun yang bisa dipercepat.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain berasal dari **satu langkah hitung yang tergelincir**.
 
@@ -56,4 +80,6 @@ Setiap pilihan lain berasal dari **satu langkah hitung yang tergelincir**.
 - Pukul 12.40 muncul jika pukul 09.00 dianggap sudah memberi satu penambahan, sehingga hanya <InlineMath math="44" /> kali <InlineMath math="5" /> menit yang dihitung.
 - Pukul 14.00 muncul jika hadiah harian dilupakan, sehingga dibutuhkan <InlineMath math="60" /> penambahan atau <InlineMath math="300" /> menit.
 
-Jadi, Rio paling cepat dapat memulai misi bos keenam pukul 12.45.
+# Jawaban
+
+**Waktu paling cepat Rio dapat memulai misi bos keenam adalah pukul 12.45**.

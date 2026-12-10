@@ -1,6 +1,16 @@
-Gesucht ist der erste Zeitpunkt, an dem der Wasserstand <InlineMath math="300\text{ cm}" /> erreicht. Der Plan: Ordne jeder Stunde am Pegel den Regen zu, der <InlineMath math="2" /> Stunden früher gefallen ist, verfolge den Anstieg Stunde für Stunde und **ändere die Rate**, sobald das Wehr bei <InlineMath math="250\text{ cm}" /> öffnet.
+# Gegeben
 
-# Der Regen, der in jeder Stunde ankommt
+Um 06.00 Uhr beträgt der Wasserstand **<InlineMath math="140\text{ cm}" />**. Regen am Oberlauf kommt <InlineMath math="2" /> Stunden später an (von 04.00 bis 08.00 Uhr fallen <InlineMath math="30" />, <InlineMath math="25" />, <InlineMath math="40" /> und <InlineMath math="55\text{ mm}" />) und verändert den Pegel um <InlineMath math="(2p-20)\text{ cm}" /> pro Stunde. **Ab <InlineMath math="250\text{ cm}" /> öffnet das Wehr** und zieht <InlineMath math="30\text{ cm}" /> pro Stunde ab, während **Status Awas ab <InlineMath math="300\text{ cm}" />** gilt.
+
+# Gesucht
+
+Um wie viel Uhr erreicht der Fluss erstmals den Status Awas (<InlineMath math="300\text{ cm}" />)?
+
+# Lösung
+
+> Verschiebe jede stündliche Regenmenge vom Oberlauf um zwei Stunden an den Pegel und ziehe ab dem Erreichen von <InlineMath math="250\text{ cm}" /> sofort <InlineMath math="30\text{ cm}" /> pro Stunde von der Änderungsrate ab.
+
+## Ankommender Regen pro Stunde
 
 Regen am Oberlauf kommt erst <InlineMath math="2" /> Stunden später an, also **gehört zu jeder Pegelstunde der Regen von zwei Stunden davor**. Die Änderung beträgt <InlineMath math="(2p-20)\text{ cm}" /> pro Stunde.
 
@@ -11,7 +21,7 @@ Regen am Oberlauf kommt erst <InlineMath math="2" /> Stunden später an, also **
 | 08.00-09.00 | <InlineMath math="40\text{ mm}" /> | <InlineMath math="+60\text{ cm}" /> |
 | 09.00-10.00 | <InlineMath math="55\text{ mm}" /> | <InlineMath math="+90\text{ cm}" /> |
 
-# Anstieg bis das Wehr öffnet
+## Anstieg bis das Wehr öffnet
 
 Der Wasserstand wird um 07.00 Uhr <InlineMath math="140+40=180\text{ cm}" /> und um 08.00 Uhr <InlineMath math="180+30=210\text{ cm}" />. Ab 08.00 Uhr steigt er um <InlineMath math="60\text{ cm}" /> pro Stunde, also **öffnet das Wehr, wenn der Wasserstand <InlineMath math="250\text{ cm}" /> erreicht**.
 
@@ -19,7 +29,7 @@ Der Wasserstand wird um 07.00 Uhr <InlineMath math="140+40=180\text{ cm}" /> und
 
 Das Wehr öffnet um 08.40 Uhr.
 
-# Langsamerer Anstieg bei offenem Wehr
+## Langsamerer Anstieg bei offenem Wehr
 
 Solange das Wehr offen ist, sinkt jede Änderung um <InlineMath math="30\text{ cm}" /> pro Stunde. **Von 08.40 Uhr bis 09.00 Uhr beträgt die Rate nur noch <InlineMath math="60-30=30\text{ cm}" /> pro Stunde**, von 09.00 Uhr bis 10.00 Uhr <InlineMath math="90-30=60\text{ cm}" /> pro Stunde.
 
@@ -44,11 +54,15 @@ Das Diagramm verfolgt den Wasserstand alle <InlineMath math="20" /> Minuten. **D
   valueLabel="Wasserstand (cm)"
 />
 
-# Die falschen Antworten
+Der Knick bei <InlineMath math="250\text{ cm}" /> um 08.40 Uhr bremst den Anstieg, sodass die Kurve die <InlineMath math="300\text{ cm}" />-Awas-Linie erst um 09.40 Uhr schneidet, genau <InlineMath math="20" /> Minuten später als ohne Wehr.
+
+## Die falschen Antworten
 
 - 08.40 Uhr ist der Beginn des Status **Siaga** bei <InlineMath math="250\text{ cm}" />, noch nicht Awas.
 - 09.10 Uhr entsteht, wenn der Regen schon nach <InlineMath math="1" /> Stunde ankommen soll. Dann bekommt jede Pegelstunde den falschen Regen.
 - 09.20 Uhr entsteht, wenn du das Wehr übersiehst: Der Stand um 09.00 Uhr wird <InlineMath math="270\text{ cm}" />, danach steigt er um <InlineMath math="90\text{ cm}" /> pro Stunde.
 - 09.30 Uhr entsteht, wenn das Wehr erst ab 09.00 Uhr wirkt. Dann steht das Wasser um 09.00 Uhr bei <InlineMath math="270\text{ cm}" /> und steigt danach um <InlineMath math="60\text{ cm}" /> pro Stunde.
 
-Der Status Awas beginnt also zum ersten Mal um 09.40 Uhr.
+# Antwort
+
+Der Status Awas wird erstmals um **09.40 Uhr** erreicht.

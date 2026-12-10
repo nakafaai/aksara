@@ -7,63 +7,47 @@ export const metadata = {
   subject: "Peluang",
 };
 
-## Nilai Besaran Acak dan Peluangnya
+## Nilai Acak dan Ruang Sampel
 
-Distribusi peluang mencantumkan nilai-nilai yang mungkin dari suatu besaran acak dan <Highlight>memberikan peluang untuk setiap nilai</Highlight>. Pada satu dadu, besarannya dapat berupa angka yang muncul. Pada dua dadu, besarannya dapat berupa jumlah kedua angka. Distribusi menunjukkan nilai yang mungkin dan peluang setiap nilai tersebut.
+Distribusi peluang mencantumkan nilai-nilai yang mungkin dari suatu besaran acak dan <Highlight>memberikan peluang untuk setiap nilai</Highlight>. Pada satu dadu, besarannya dapat berupa angka yang muncul. Pada dua dadu, besarannya dapat berupa jumlah kedua angka, sehingga distribusi langsung menunjukkan nilai mana yang paling mungkin muncul.
 
-## Mengenal Ruang Sampel dari Semua Kemungkinan Hasil
-
-Ruang sampel adalah **himpunan seluruh hasil dasar** yang _dapat_ terjadi dalam suatu percobaan. Ruang sampel ditulis dengan simbol <InlineMath math="\Omega" /> (Omega).
-
-Pada satu lemparan dadu biasa bersisi <InlineMath math="6" />, hasil yang mungkin adalah <InlineMath math="1, 2, 3, 4, 5," /> dan <InlineMath math="6" />. Semua hasil tersebut membentuk ruang sampel:
+Semua hitungan dimulai dari ruang sampel, yaitu **himpunan seluruh hasil dasar** yang _dapat_ terjadi dalam satu percobaan, ditulis dengan simbol <InlineMath math="\Omega" /> (Omega). Pada satu lemparan dadu biasa bersisi <InlineMath math="6" />, keenam hasil yang mungkin membentuk ruang sampel:
 
 <BlockMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />
 
-Total ada <InlineMath math="6" /> kemungkinan hasil di sini.
+Total ada <InlineMath math="6" /> kemungkinan hasil dasar dalam ruang sampel ini.
 
-## Kejadian dan Peluangnya
+## Kejadian dan Syarat Distribusi
 
-Kejadian adalah **himpunan hasil yang memenuhi suatu syarat**. Peluang kejadian diperoleh dengan menjumlahkan peluang hasil-hasil tersebut. Jika semua hasil dasar sama mungkin, kamu dapat membandingkan banyak hasil yang memenuhi syarat dengan banyak seluruh hasil.
+Kejadian mengelompokkan **hasil yang memenuhi satu syarat**. Kalau semua hasil sama mungkin, bagi jumlah hasil yang memenuhi syarat dengan jumlah seluruh hasil, lalu gunakan peluang itu untuk memeriksa distribusinya.
 
-### Kejadian
+### Rasio Hasil Kejadian
 
-Kejadian adalah himpunan bagian dari ruang sampel yang memuat hasil-hasil dengan syarat tertentu.
-
-**Contoh**:
-
-Untuk percobaan dadu (<InlineMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />), perhatikan kejadian "hasilnya genap." Hasil genapnya adalah <InlineMath math="2, 4," /> dan <InlineMath math="6" />, sehingga kejadian <InlineMath math="A" /> adalah:
+Kejadian adalah himpunan bagian dari ruang sampel yang memuat hasil-hasil dengan syarat tertentu. Untuk percobaan satu dadu (<InlineMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />), kejadian "hasilnya genap" memuat tiga angka <InlineMath math="2" />, <InlineMath math="4" />, dan <InlineMath math="6" />:
 
 <BlockMath math="A = \{2, 4, 6\}" />
 
-Ada <InlineMath math="3" /> hasil di kejadian <InlineMath math="A" /> ini.
+Jika seluruh hasil dasar **memiliki peluang yang sama**, kamu menghitung peluang kejadian dengan membagi banyak hasil yang memenuhi syarat dengan banyak seluruh hasil di ruang sampel:
 
-### Hitung Peluang Kejadian
+<MathContainer>
+  <BlockMath math="P(\text{Kejadian}) = \frac{\text{Banyaknya hasil di kejadian itu}}{\text{Total semua hasil di ruang sampel}}" />
+  <BlockMath math="P(A) = \frac{|A|}{|\Omega|}" />
+</MathContainer>
 
-Peluang mengukur seberapa mungkin suatu kejadian terjadi.
-
-Jika seluruh hasil dasar **memiliki peluang yang sama**, peluang kejadian diperoleh dengan membagi banyak hasil yang memenuhi kejadian dengan banyak seluruh hasil:
-
-<BlockMath math="P(\text{Kejadian}) = \frac{\text{Banyaknya hasil di kejadian itu}}{\text{Total semua hasil di ruang sampel}}" />
-
-Kalau pakai simbol dari contoh tadi:
-
-<BlockMath math="P(A) = \frac{|A|}{|\Omega|}" />
-
-Pada rumus tersebut:
+Pada contoh dadu tadi:
 
 - <InlineMath math="|A|" /> adalah banyak hasil dalam kejadian <InlineMath math="A" />, yaitu <InlineMath math="3" />.
-- <InlineMath math="|\Omega|" /> adalah banyak seluruh hasil dalam ruang sampel,
-  yaitu <InlineMath math="6" />.
+- <InlineMath math="|\Omega|" /> adalah banyak seluruh hasil dalam ruang sampel, yaitu <InlineMath math="6" />.
 
-Jadi, peluang kejadian "muncul angka genap" (kejadian <InlineMath math="A" />) adalah:
+Jadi, peluang muncul angka genap adalah:
 
 <BlockMath math="P(A) = \frac{3}{6} = \frac{1}{2}" />
 
-Jadi, kejadian tersebut memiliki peluang <InlineMath math="1/2" />, atau <InlineMath math="50\%" />.
+Dengan kata lain, kejadian <InlineMath math="A" /> memiliki peluang <InlineMath math="\frac{1}{2}" />, atau <InlineMath math="50\%" />.
 
-## Aturan Distribusi Peluang
+### Dua Syarat Distribusi
 
-Distribusi peluang sah jika kedua aturan berikut berlaku untuk setiap nilai yang mungkin dari variabel acaknya. Kedua syarat itu membuat seluruh peluang yang terdaftar **menjumlahkan satu** dan menggambarkan semua hasil percobaan.
+Distribusi peluang sah jika kedua aturan berikut berlaku untuk setiap nilai yang mungkin dari variabel acaknya. Kedua syarat ini membuat seluruh peluang yang terdaftar **menjumlahkan satu** dan mencakup semua hasil percobaan.
 
 1.  Peluang setiap nilai (<InlineMath math="P(x)" />) berada di antara <InlineMath math="0" /> dan <InlineMath math="1" />.
 
@@ -72,9 +56,16 @@ Distribusi peluang sah jika kedua aturan berikut berlaku untuk setiap nilai yang
 2.  Jumlah peluang seluruh nilai yang mungkin harus tepat <InlineMath math="1" />.
 
     <BlockMath math="\sum_{x \in \Omega} P(x) = 1" />
-## Lempar Satu Dadu
 
-Pada satu dadu yang adil, setiap sisi memiliki **peluang yang sama**. Distribusinya adalah:
+> Tidak ada peluang yang bernilai negatif atau lebih besar dari satu. Jika total semua baris dalam tabelmu meleset dari satu, berarti ada hasil yang terlewat atau terhitung ganda.
+
+## Distribusi Satu dan Dua Dadu
+
+Bentuk distribusi peluang berubah drastis saat kamu berpindah dari satu objek acak ke gabungan dua objek. Perbandingan berikut memperlihatkan perbedaan **sebaran seragam** pada satu dadu dan sebaran memuncak pada jumlah dua dadu.
+
+### Sebaran Satu Dadu
+
+Pada satu dadu yang adil, setiap sisi memiliki **peluang yang sama**. Distribusinya tersusun dalam tabel berikut:
 
 | Hasil Muncul <InlineMath math="x" /> | Peluang <InlineMath math="P(x)" /> |
 | :----------------------------------- | :--------------------------------- |
@@ -85,31 +76,23 @@ Pada satu dadu yang adil, setiap sisi memiliki **peluang yang sama**. Distribusi
 | <InlineMath math="5" />              | <InlineMath math="1/6" />          |
 | <InlineMath math="6" />              | <InlineMath math="1/6" />          |
 
-Kenapa semua <InlineMath math="1/6" />?
+Dadu memiliki <InlineMath math="6" /> sisi yang sama mungkin, sehingga setiap sisi berpeluang <InlineMath math="\frac{1}{6}" />. Penjumlahan seluruh sisinya memenuhi aturan kedua:
 
-Dadu memiliki <InlineMath math="6" /> sisi yang sama mungkin, sehingga setiap sisi berpeluang <InlineMath math="1/6" />. Jumlahnya adalah <InlineMath math="1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 6/6 = 1" />, sesuai aturan kedua.
-## Lempar Dua Dadu
+<BlockMath math="\frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} = \frac{6}{6} = 1" />
 
-Sekarang lempar **satu dadu merah dan satu dadu putih**. Jika hasil dicatat sebagai pasangan berurutan, terdapat <InlineMath math="36" /> kemungkinan.
+### Sebaran Jumlah Dua Dadu
 
-Kenapa <InlineMath math="36" />?
+Sekarang lempar **satu dadu merah dan satu dadu putih**. Dadu merah memiliki <InlineMath math="6" /> kemungkinan dan dadu putih juga memiliki <InlineMath math="6" /> kemungkinan, sehingga terbentuk <InlineMath math="6 \times 6 = 36" /> pasangan berurutan.
 
-Dadu merah memiliki <InlineMath math="6" /> kemungkinan dan dadu putih juga memiliki <InlineMath math="6" /> kemungkinan, sehingga terbentuk <InlineMath math="6 \times 6 = 36" /> pasangan berurutan.
-
-Beberapa pasangan hasil pertama dan terakhir dapat ditulis sebagai berikut:
+Beberapa pasangan hasil pertama dan terakhir ditulis sebagai berikut:
 
 - Dadu merah <InlineMath math="1" />, dadu putih <InlineMath math="1" /> menghasilkan <InlineMath math="(1, 1)" />.
 - Dadu merah <InlineMath math="1" />, dadu putih <InlineMath math="2" /> menghasilkan <InlineMath math="(1, 2)" />.
-- Pasangan lain mengikuti urutan yang sama.
-- Dadu merah <InlineMath math="6" />, dadu putih <InlineMath math="6" /> menghasilkan <InlineMath math="(6, 6)" />.
+- Pasangan lain mengikuti urutan yang sama sampai dadu merah <InlineMath math="6" /> dan dadu putih <InlineMath math="6" /> yang menghasilkan <InlineMath math="(6, 6)" />.
 
-Karena kedua dadu adil dan saling bebas, setiap pasangan berurutan memiliki peluang <InlineMath math="1/36" />.
+Karena kedua dadu adil dan saling bebas, setiap pasangan berurutan memiliki peluang <InlineMath math="\frac{1}{36}" />. Warna dadu yang berbeda membuat hasil <InlineMath math="3" /> pada dadu merah dan <InlineMath math="2" /> pada dadu putih berbeda dari <InlineMath math="2" /> pada dadu merah dan <InlineMath math="3" /> pada dadu putih, sehingga <InlineMath math="(1, 2)" /> dan <InlineMath math="(2, 1)" /> dihitung sebagai dua pasangan terpisah.
 
-**Bedakan <InlineMath math="(1, 2)" /> dan <InlineMath math="(2, 1)" />**
-
-Karena warna dadu berbeda, hasil <InlineMath math="3" /> pada dadu merah dan <InlineMath math="2" /> pada dadu putih berbeda dari hasil <InlineMath math="2" /> pada dadu merah dan <InlineMath math="3" /> pada dadu putih. Urutan menunjukkan dadu mana yang menghasilkan setiap angka.
-
-Setiap titik dari <InlineMath math="36" /> titik adalah satu pasangan terurut (merah, putih). Enam pasangan pada garis <InlineMath math="\text{merah} + \text{putih} = 7" /> menjadikan <InlineMath math="7" /> jumlah yang paling mungkin, dengan peluang <InlineMath math="\tfrac{6}{36} = \tfrac16" />.
+Pada kisi berikut, setiap satu dari <InlineMath math="36" /> titik mewakili satu pasangan terurut (merah, putih), dengan enam pasangan berjumlah <InlineMath math="7" /> ditandai sepanjang diagonal <InlineMath math="x + y = 7" />.
 
 <MathVisual
   title={<><InlineMath math="36" /> hasil dua dadu</>}
@@ -166,7 +149,7 @@ Setiap titik dari <InlineMath math="36" /> titik adalah satu pasangan terurut (m
   }}
 />
 
-Jika variabel acaknya adalah _jumlah_ kedua dadu, nilai terkecilnya <InlineMath math="1+1=2" /> dan nilai terbesarnya <InlineMath math="6+6=12" />. Setiap jumlah memiliki **banyak pasangan berurutan yang berbeda**, sehingga peluangnya juga berbeda:
+Diagonal terpanjang pada kisi itu memuat <InlineMath math="6" /> titik, sehingga jumlah <InlineMath math="7" /> menjadi hasil paling mungkin dengan peluang <InlineMath math="\frac{6}{36}" /> atau <InlineMath math="\frac{1}{6}" />. Jika variabel acaknya adalah _jumlah_ kedua dadu, nilai terkecilnya <InlineMath math="1+1=2" /> dan nilai terbesarnya <InlineMath math="6+6=12" />. Setiap jumlah memiliki **banyak pasangan berurutan yang berbeda**, sehingga peluangnya tersusun sebagai berikut:
 
 | Jumlah Angka <InlineMath math="j" /> | Pasangan yang Mungkin                                          | Banyaknya Pasangan      | Peluang <InlineMath math="P(j)" /> |
 | :----------------------------------- | :------------------------------------------------------------- | :---------------------- | :--------------------------------- |
@@ -182,55 +165,55 @@ Jika variabel acaknya adalah _jumlah_ kedua dadu, nilai terkecilnya <InlineMath 
 | <InlineMath math="11" />             | <InlineMath math="(5,6)" />, <InlineMath math="(6,5)" />                             | <InlineMath math="2" /> | <InlineMath math="2/36" />         |
 | <InlineMath math="12" />             | <InlineMath math="(6,6)" />                                    | <InlineMath math="1" /> | <InlineMath math="1/36" />         |
 
-Jumlah <InlineMath math="7" /> paling mungkin karena dihasilkan oleh <InlineMath math="6" /> pasangan berurutan. Sebaliknya, jumlah <InlineMath math="2" /> dan <InlineMath math="12" /> masing-masing hanya berasal dari satu pasangan. Perbedaan ini penting saat sebuah permainan atau model memakai jumlah dari kedua dadu.
+Jumlah <InlineMath math="7" /> paling sering muncul karena dihasilkan oleh <InlineMath math="6" /> pasangan, sedangkan jumlah <InlineMath math="2" /> dan <InlineMath math="12" /> masing-masing hanya berasal dari satu pasangan. Bandingkan tinggi setiap batang pada grafik di bawah.
 
 <BarChart
   title={<>Banyak Pasangan untuk Setiap Jumlah Dadu</>}
-  description={<>Batang tengah paling tinggi karena lebih banyak pasangan menghasilkan jumlah tersebut.</>}
+  description={<>Batang tengah paling tinggi karena lebih banyak pasangan mata dadu menghasilkan jumlah di tengah.</>}
   data={[{ name: "2", value: 1 }, { name: "3", value: 2 }, { name: "4", value: 3 }, { name: "5", value: 4 }, { name: "6", value: 5 }, { name: "7", value: 6 }, { name: "8", value: 5 }, { name: "9", value: 4 }, { name: "10", value: 3 }, { name: "11", value: 2 }, { name: "12", value: 1 }]}
   chartConfig={{ value: { label: "Banyak pasangan", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
   yAxisLabel="Banyak pasangan"
 />
+
+Bentuk segitiga simetris ini memuncak di angka <InlineMath math="7" /> dengan <InlineMath math="6" /> pasangan lalu turun satu langkah demi satu langkah menuju kedua ujungnya. Semakin dekat jumlah ke tengah, semakin banyak kombinasi dadu yang membentuknya.
+
 ## Membandingkan Hasil dan Risiko
 
-Distribusi peluang memasangkan setiap hasil yang mungkin dengan nilai peluangnya. Angka-angka tersebut dapat dipakai untuk beberapa tugas berikut:
+Distribusi peluang memasangkan setiap hasil yang mungkin dengan nilai peluangnya. Angka-angka ini dipakai untuk beberapa tugas berikut:
 
 - **Membandingkan hasil**: Jumlah <InlineMath math="7" /> memiliki peluang lebih besar daripada jumlah <InlineMath math="12" />.
 - **Menganalisis permainan**: Pada permainan yang memakai dadu, distribusi menunjukkan langkah atau jumlah yang lebih sering terjadi, meskipun hasil satu lemparan tetap tidak pasti.
 - **Membuat prediksi**: Distribusi dapat merangkum ketidakpastian, misalnya peluang hujan dalam suatu model cuaca.
 - **Mendukung keputusan**: Sains dan bisnis memakai distribusi peluang untuk membandingkan risiko dan hasil yang diharapkan dengan bukti dari data.
 
-Semua penggunaan itu memakai struktur yang sama: himpunan hasil yang terdefinisi dan nilai peluang untuk setiap hasil.
+Semua penggunaan itu memakai struktur yang sama: himpunan hasil yang terdefinisi dan <Highlight>nilai peluang untuk setiap hasil</Highlight>.
 
-## Latihan
+## Distribusi Tiga Lemparan Koin
 
-Tiga koin adil dilempar, dan <InlineMath math="X" /> menyatakan banyak sisi gambar yang muncul. Tuliskan dulu semua hasil yang mungkin, lalu **kelompokkan berdasarkan banyaknya sisi gambar** supaya setiap nilai <InlineMath math="X" /> punya peluang yang jelas. Susun distribusi peluang <InlineMath math="X" />, periksa bahwa distribusinya valid, lalu tentukan <InlineMath math="P(X \geq 2)" />.
-### Pembahasan
+Coba susun sendiri distribusi untuk tiga koin adil, dengan <InlineMath math="X" /> menyatakan **banyak sisi angka** yang muncul. Kamu akan menyusun tabel distribusi <InlineMath math="X" />, memeriksa keabsahannya, lalu menentukan <InlineMath math="P(X \geq 2)" />.
 
-Gunakan <InlineMath math="1" /> untuk sisi gambar dan <InlineMath math="0" /> untuk sisi angka. Tiga lemparan menghasilkan <InlineMath math="2^3=8" /> **tripel terurut yang sama mungkin**:
+Catat tiap lemparan sebagai <InlineMath math="1" /> kalau muncul sisi angka, atau <InlineMath math="0" /> kalau muncul sisi gambar. Tiga lemparan menghasilkan <InlineMath math="2^3=8" /> **tripel terurut yang sama mungkin**:
 
 <BlockMath math="\Omega=\{(1,1,1),(1,1,0),(1,0,1),(0,1,1),(1,0,0),(0,1,0),(0,0,1),(0,0,0)\}" />
 
-Hitung urutan hasil yang memuat <InlineMath math="0,1,2" /> atau <InlineMath math="3" /> sisi gambar:
+Kelompokkan kedelapan urutan hasil itu berdasarkan banyaknya sisi angka, yaitu <InlineMath math="0" />, <InlineMath math="1" />, <InlineMath math="2" />, atau <InlineMath math="3" />:
 
-| Banyak sisi gambar <InlineMath math="x" /> | Urutan hasil | Banyaknya | <InlineMath math="P(X=x)" /> |
+| Banyak sisi angka <InlineMath math="x" /> | Urutan hasil | Banyaknya | <InlineMath math="P(X=x)" /> |
 | :--- | :--- | :--- | :--- |
 | <InlineMath math="0" /> | <InlineMath math="(0,0,0)" /> | <InlineMath math="1" /> | <InlineMath math="1/8" /> |
 | <InlineMath math="1" /> | <InlineMath math="(1,0,0),(0,1,0),(0,0,1)" /> | <InlineMath math="3" /> | <InlineMath math="3/8" /> |
 | <InlineMath math="2" /> | <InlineMath math="(1,1,0),(1,0,1),(0,1,1)" /> | <InlineMath math="3" /> | <InlineMath math="3/8" /> |
 | <InlineMath math="3" /> | <InlineMath math="(1,1,1)" /> | <InlineMath math="1" /> | <InlineMath math="1/8" /> |
 
-Setiap peluang berada di antara <InlineMath math="0" /> dan <InlineMath math="1" />, sedangkan jumlah seluruh peluang adalah
+Setiap peluang berada di antara <InlineMath math="0" /> dan <InlineMath math="1" />, dan jumlah seluruh barisnya tepat satu:
 
 <BlockMath math="\frac{1}{8}+\frac{3}{8}+\frac{3}{8}+\frac{1}{8}=\frac{8}{8}=1" />
 
-Jadi, distribusinya valid. Sedikitnya dua sisi gambar berarti <InlineMath math="X=2" /> atau <InlineMath math="X=3" />, sehingga
+Jadi, distribusinya sah. Sedikitnya dua sisi angka berarti <InlineMath math="X=2" /> atau <InlineMath math="X=3" />, sehingga:
 
 <BlockMath math="P(X \geq 2)=P(X=2)+P(X=3)=\frac{3}{8}+\frac{1}{8}=\frac{1}{2}" />
 
-Dengan menuliskan ruang sampel terlebih dahulu, distribusi dapat diperiksa langsung: setiap satu dari <InlineMath math="8" /> urutan hasil muncul di _tepat satu baris_.
-
-Pembahasan dalam bentuk diagram: batang <InlineMath math="\tfrac18, \tfrac38, \tfrac38, \tfrac18" /> untuk <InlineMath math="0" /> sampai <InlineMath math="3" /> sisi angka berjumlah <InlineMath math="1" />, dan dua batang di kanan memberi <InlineMath math="P(X \geq 2) = \tfrac12" />.
+Dengan menuliskan ruang sampel terlebih dahulu, kamu dapat langsung memeriksa distribusinya: setiap satu dari <InlineMath math="8" /> urutan hasil muncul di _tepat satu baris_. Grafik berikut merangkum tinggi peluang untuk <InlineMath math="0" /> sampai <InlineMath math="3" /> sisi angka.
 
 <BarChart
   title={<>Sisi angka dalam tiga lemparan koin</>}
@@ -239,3 +222,5 @@ Pembahasan dalam bentuk diagram: batang <InlineMath math="\tfrac18, \tfrac38, \t
   data={[1, 3, 3, 1].map((c, x) => ({ name: String(x), value: c / 8 }))}
   chartConfig={{ value: { label: "Peluang", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Keempat batang simetris bernilai <InlineMath math="\frac{1}{8}" />, <InlineMath math="\frac{3}{8}" />, <InlineMath math="\frac{3}{8}" />, dan <InlineMath math="\frac{1}{8}" /> yang berjumlah tepat <InlineMath math="1" />. Gabungan dua batang di kanan (<InlineMath math="2" /> dan <InlineMath math="3" />) memiliki jumlah tinggi setengah dari total semua batang, sesuai dengan peluang <InlineMath math="P(X \geq 2)" /> sebesar <InlineMath math="\frac{1}{2}" />.

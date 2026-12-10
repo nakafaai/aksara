@@ -1,6 +1,22 @@
-The original plan is the anchor for every statement. Each row holds <InlineMath math="28" /> seedlings, because the <InlineMath math="22\text{ m}" /> stretch fits <InlineMath math="27" /> gaps of <InlineMath math="0.8\text{ m}" />. Each planting strip holds <InlineMath math="5" /> rows, because the <InlineMath math="5.5\text{ m}" /> band fits <InlineMath math="4" /> gaps of <InlineMath math="1.2\text{ m}" />. So the original plan holds <InlineMath math="2\cdot 5\cdot 28=280" /> seedlings. **Every change has to be recounted with both the field-edge limit and the channel limit**.
+# Given
 
-# The first statement
+- **The original <InlineMath math="24\text{ m}\times 15\text{ m}" /> field** is split down the middle by a <InlineMath math="1\text{ m}" /> channel parallel to the <InlineMath math="24\text{ m}" /> side into two <InlineMath math="7\text{ m}" /> planting strips.
+- **Original planting rules**: rows parallel to the <InlineMath math="24\text{ m}" /> side, <InlineMath math="0.8\text{ m}" /> between seedlings, <InlineMath math="1.2\text{ m}" /> between rows, at least <InlineMath math="1\text{ m}" /> from the field edge and <InlineMath math="0.5\text{ m}" /> from the channel edge.
+- **Baseline capacity**: <InlineMath math="28" /> seedlings per row and <InlineMath math="5" /> rows per strip, giving <InlineMath math="280" /> seedlings in total.
+
+# Asked
+
+Which of the four statements about changes to Pak Darto's planting plan are true and which are false?
+
+# Solution
+
+> Planting space always rounds down because seedlings can't cross field or channel boundaries, whereas seedling trays always round up so the reserve target is met.
+
+The original plan is the anchor for every statement: the <InlineMath math="22\text{ m}" /> stretch fits <InlineMath math="27" /> gaps of <InlineMath math="0.8\text{ m}" /> (<InlineMath math="28" /> seedlings per row), and each <InlineMath math="5.5\text{ m}" /> band fits <InlineMath math="4" /> gaps of <InlineMath math="1.2\text{ m}" /> (<InlineMath math="5" /> rows per strip). **Every change has to be recounted with both the field-edge limit and the channel limit**.
+
+<BlockMath math="2\cdot 5\cdot 28=280" />
+
+## The first statement
 
 If the rows run parallel to the <InlineMath math="15\text{ m}" /> side, every row crosses the channel. So each row splits into two pieces, each lying in a <InlineMath math="5.5\text{ m}" /> band. The rows now line up along the <InlineMath math="24\text{ m}" /> side, on a <InlineMath math="22\text{ m}" /> stretch.
 
@@ -10,17 +26,7 @@ If the rows run parallel to the <InlineMath math="15\text{ m}" /> side, every ro
 \text{total}&=19\cdot 2\cdot 7=266
 \end{aligned}" />
 
-The symbol <InlineMath math="\lfloor x\rfloor" /> means the largest whole number not above <InlineMath math="x" />. The result is <InlineMath math="266" />, **fewer than <InlineMath math="280" />**, because each row loses space on both sides of the channel. This statement is **false**.
-
-# The second statement
-
-A reserve of at least <InlineMath math="10\%" /> of <InlineMath math="280" /> is <InlineMath math="28" /> seedlings, so at least <InlineMath math="308" /> seedlings are needed. Trays are sold whole, so **the number of trays rounds up**.
-
-<BlockMath math="\begin{aligned}
-\frac{308}{24}&=12.83\ldots \\
-12\cdot 24&=288<308 \\
-13\cdot 24&=312\ge 308
-\end{aligned}" />
+The symbol <InlineMath math="\lfloor x\rfloor" /> means the largest whole number not above <InlineMath math="x" />. The result is <InlineMath math="266" />, **fewer than <InlineMath math="280" />**, because each row loses space on both sides of the channel.
 
 The figure below shows those turned rows. **The channel cuts every row into two short pieces**, and each piece holds only <InlineMath math="7" /> seedlings.
 
@@ -80,9 +86,21 @@ The figure below shows those turned rows. **The channel cuts every row into two 
   }}
 />
 
+Because rotating the rows actually lowers the total from <InlineMath math="280" /> to <InlineMath math="266" /> seedlings, this statement is **false**.
+
+## The second statement
+
+A reserve of at least <InlineMath math="10\%" /> of <InlineMath math="280" /> is <InlineMath math="28" /> seedlings, so at least <InlineMath math="308" /> seedlings are needed. Trays are sold whole, so **the number of trays rounds up**.
+
+<BlockMath math="\begin{aligned}
+\frac{308}{24}&=12.83\ldots \\
+12\cdot 24&=288<308 \\
+13\cdot 24&=312\ge 308
+\end{aligned}" />
+
 Twelve trays aren't enough, and thirteen are. This statement is **true**.
 
-# The third statement
+## The third statement
 
 If the field and the channel get <InlineMath math="0.4\text{ m}" /> longer, the stretch for seedlings becomes <InlineMath math="24.4-2=22.4" /> metres.
 
@@ -90,17 +108,22 @@ If the field and the channel get <InlineMath math="0.4\text{ m}" /> longer, the 
 
 That divides exactly, so <InlineMath math="28" /> gaps fit and the last seedling is exactly <InlineMath math="1\text{ m}" /> from the end of the field. The rule says "at least <InlineMath math="1\text{ m}" />", so **a distance exactly equal to the limit is still allowed**. Each row holds <InlineMath math="29" /> seedlings, one more, so this statement is **true**.
 
-# The fourth statement
+## The fourth statement
 
-Without the channel, the field becomes one planting area <InlineMath math="15\text{ m}" /> wide, and **the <InlineMath math="0.5\text{ m}" /> channel limit disappears**. Rows can lie in a band of <InlineMath math="15-2\cdot 1=13" /> metres.
+Without the channel, the field becomes one planting area <InlineMath math="15\text{ m}" /> wide, and **the <InlineMath math="0.5\text{ m}" /> channel limit disappears**. Rows can lie in a <InlineMath math="13\text{ m}" /> band.
 
 <BlockMath math="\begin{aligned}
+15-2\cdot 1&=13 \\
 \left\lfloor\frac{13}{1.2}\right\rfloor+1&=10+1=11 \\
 11\cdot 28-280&=308-280=28
 \end{aligned}" />
 
 The number of seedlings grows by exactly <InlineMath math="28" />, so this statement is **true**.
 
-# Summary
+## Why only the first statement fails
 
 The second, third and fourth statements are true, and the first is false. Each one depends on **rounding down for space and rounding up for packs**.
+
+# Answer
+
+**The second, third, and fourth statements are true, while the first statement is false**.

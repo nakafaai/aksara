@@ -124,7 +124,10 @@ export const decodeMaterialDomains = Effect.fn(
         continue;
       }
       const identity = `${appLocaleCode}\0${routeSlug}`;
-      const owner = Option.getOrUndefined(MutableHashMap.get(routes, identity));
+      const owner = routes.pipe(
+        MutableHashMap.get(identity),
+        Option.getOrUndefined
+      );
       if (owner) {
         return yield* new MaterialDomainConflictError({
           code: "route",

@@ -67,6 +67,19 @@ const hannoverMedicalPhysicsUnit2 = unitNode({
         },
       ],
     }),
+    materialNode({
+      key: "hannover-m-physics-heat-thermodynamics",
+      level: "lesson",
+      materialKeys: ["lesson.physics.thermodynamics"],
+      order: 20,
+      outcomes: [
+        {
+          code: "M-Kurs, Wärmelehre: Hauptsätze der Wärmelehre im Überblick",
+          ...hannoverPhysics,
+        },
+        { code: "M-Kurs, Wärmelehre: Gasgesetze", ...hannoverPhysics },
+      ],
+    }),
   ],
   key: "hannover-m-physics-heat",
   materialCard: {

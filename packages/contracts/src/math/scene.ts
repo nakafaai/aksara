@@ -61,14 +61,14 @@ function radialCoordinates(
     coordinate(
       "x",
       path,
-      decimalRatio(BigDecimal.sum(decimal(object.center.x), offset.x)),
+      decimal(object.center.x).pipe(BigDecimal.sum(offset.x), decimalRatio),
       true,
       offset.error
     ),
     coordinate(
       "y",
       path,
-      decimalRatio(BigDecimal.sum(decimal(object.center.y), offset.y)),
+      decimal(object.center.y).pipe(BigDecimal.sum(offset.y), decimalRatio),
       true,
       offset.error
     ),
@@ -117,12 +117,12 @@ function cuboidCoordinates(
         coordinate(
           axis,
           [...path, "size", dimension],
-          decimalRatio(BigDecimal.subtract(decimal(center), extent))
+          decimal(center).pipe(BigDecimal.subtract(extent), decimalRatio)
         ),
         coordinate(
           axis,
           [...path, "size", dimension],
-          decimalRatio(BigDecimal.sum(decimal(center), extent))
+          decimal(center).pipe(BigDecimal.sum(extent), decimalRatio)
         ),
       ]
     ),

@@ -1,8 +1,27 @@
+# Gegeben
+
+Ein neuer Kunde bei Kedai Kopi Senja hat **<InlineMath math="17" /> Tassen** (inklusive Gratistassen) genossen und **genau <InlineMath math="\text{Rp}240{.}000{,}00" /> bezahlt**. Mittwochs kostet eine Tasse <InlineMath math="\text{Rp}15{.}000{,}00" /> (<InlineMath math="2" /> Stempel), sonst <InlineMath math="\text{Rp}20{.}000{,}00" /> (<InlineMath math="1" /> Stempel), mit automatischer Gratistasse ab <InlineMath math="10" /> Stempeln.
+
+# Gesucht
+
+Die Anzahl der Tassen, die dieser Kunde an Mittwochen bezahlt hat.
+
+# Lösung
+
+> Die übrigen Stempel auf der Karte dürfen weder negativ sein noch sich über die automatische Einlöseschwelle hinaus anstauen, sodass nur eine einzige Zahlungskombination gültig bleibt.
+
 Gesucht ist die Zahl der Mittwochstassen, die dieser Kunde bezahlt hat. Der Plan: Liste zuerst alle Arten auf, genau <InlineMath math="\text{Rp}240{.}000" /> zu bezahlen, und streiche dann die Arten, die **nicht zur Karte passen**.
 
-# Arten, genau zweihundertvierzigtausend Rupiah zu bezahlen
+## Wege zu genau zweihundertvierzigtausend Rupiah
 
-Angenommen, der Kunde bezahlt <InlineMath math="w" /> Tassen an Mittwochen und <InlineMath math="n" /> Tassen an anderen Tagen. In Tausend Rupiah gilt <InlineMath math="15w+20n=240" />, also <InlineMath math="3w+4n=48" />. Weil <InlineMath math="4n" /> und <InlineMath math="48" /> durch <InlineMath math="4" /> teilbar sind, **muss <InlineMath math="w" /> ein Vielfaches von <InlineMath math="4" /> sein**. Die Zahl der Gratistassen ist <InlineMath math="17-w-n" />, und gesammelt werden <InlineMath math="2w+n" /> Stempel.
+Angenommen, der Kunde bezahlt <InlineMath math="w" /> Tassen an Mittwochen und <InlineMath math="n" /> Tassen an anderen Tagen. Der Gesamtbetrag erfüllt folgende Gleichung.
+
+<BlockMath math="\begin{aligned}
+15{.}000w+20{.}000n &= 240{.}000\\
+3w+4n &= 48
+\end{aligned}" />
+
+Weil <InlineMath math="4n" /> und <InlineMath math="48" /> durch <InlineMath math="4" /> teilbar sind, **muss <InlineMath math="w" /> ein Vielfaches von <InlineMath math="4" /> sein**. Die Zahl der Gratistassen ist <InlineMath math="17-w-n" />, und gesammelt werden <InlineMath math="2w+n" /> Stempel.
 
 | <InlineMath math="w" /> | <InlineMath math="n" /> | Gratistassen | Gesammelte Stempel | Stempel, die übrig bleiben |
 | :---: | :---: | :---: | :---: | :---: |
@@ -12,9 +31,11 @@ Angenommen, der Kunde bezahlt <InlineMath math="w" /> Tassen an Mittwochen und <
 | <InlineMath math="12" /> | <InlineMath math="3" /> | <InlineMath math="2" /> | <InlineMath math="27" /> | <InlineMath math="27-20=7" /> |
 | <InlineMath math="16" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="32" /> | <InlineMath math="32-10=22" /> |
 
-# Die Bedingung der Karte
+## Die Bedingung der Karte
 
-Jede Gratistasse löscht <InlineMath math="10" /> Stempel, also können nicht weniger als null Stempel übrig bleiben. Die ersten drei Zeilen fallen weg. Die Karte kann auch keine Stempel horten, denn **sobald sie <InlineMath math="10" /> Stempel hat, ist die nächste Bestellung sofort gratis**. Vor einer Gratisbestellung hat die Karte höchstens <InlineMath math="9+2=11" /> Stempel, also können nicht <InlineMath math="22" /> übrig bleiben. Auch die letzte Zeile fällt weg.
+Jede Gratistasse löscht <InlineMath math="10" /> Stempel, also können nicht weniger als null Stempel übrig bleiben, womit die ersten drei Zeilen wegfallen.
+
+Die Karte kann auch keine Stempel horten, denn **sobald sie <InlineMath math="10" /> Stempel hat, ist die nächste Bestellung sofort gratis**. Vor einer Gratisbestellung hat die Karte höchstens <InlineMath math="9+2=11" /> Stempel, also können nicht <InlineMath math="22" /> übrig bleiben, und auch die letzte Zeile fällt weg.
 
 Das Diagramm vergleicht die erhaltenen mit den verbrauchten Stempeln in jeder Tabellenzeile. **In den ersten drei Zeilen ist der Balken der verbrauchten Stempel höher**, aber eine Karte kann keine Stempel ausgeben, die sie nicht hat.
 
@@ -34,11 +55,13 @@ Nur die Zeile <InlineMath math="w=12" /> passt. Eine solche Reihenfolge gibt es 
 
 <BlockMath math="12\cdot15{.}000+3\cdot20{.}000=180{.}000+60{.}000=240{.}000" />
 
-# Die verlockenden falschen Optionen
+## Die verlockenden falschen Optionen
 
 Jede andere Option erfüllt die Geldgleichung, **scheitert aber an der Karte**.
 
 - <InlineMath math="0" />, <InlineMath math="4" /> und <InlineMath math="8" /> brauchen mehr Gratistassen, als ihre Stempel bezahlen können.
 - <InlineMath math="16" /> entsteht, wenn du nur prüfst, dass <InlineMath math="32" /> Stempel für <InlineMath math="1" /> Gratistasse reichen. Mit <InlineMath math="16" /> Mittwochstassen ist die Karte nach der fünften Tasse voll, also enthalten <InlineMath math="17" /> Tassen sicher mehr als <InlineMath math="1" /> Gratistasse.
 
-Der Kunde hat also <InlineMath math="12" /> Tassen an Mittwochen bezahlt.
+# Antwort
+
+**Der Kunde hat genau <InlineMath math="12" /> Tassen an Mittwochen bezahlt**.

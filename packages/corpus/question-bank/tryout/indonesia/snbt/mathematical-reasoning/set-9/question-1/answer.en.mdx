@@ -1,12 +1,24 @@
-You're looking for the profit on this order. The plan: count the batches, find how much coffee can be packed, count the full bags, then subtract three kinds of cost from the revenue. Keep the key rule in mind: **light and dark never mix**, not in the roaster and not in a bag, so you handle them separately.
+# Given
 
-# Batches for each roast level
+Green beans cost <InlineMath math="\text{Rp}90{,}000" /> per kilogram, each single-roast batch holds at most <InlineMath math="12\text{ kg}" /> with <InlineMath math="\text{Rp}30{,}000" /> gas cost and <InlineMath math="200\text{ g}" /> taste-test coffee per batch. **Roasting weight loss** is <InlineMath math="16\%" /> for light and <InlineMath math="25\%" /> for dark.
+
+Coffee is packed into full <InlineMath math="250\text{ g}" /> bags costing <InlineMath math="\text{Rp}4{,}000" /> each, selling for <InlineMath math="\text{Rp}75{,}000" /> (light) and <InlineMath math="\text{Rp}70{,}000" /> (dark). This order roasts <InlineMath math="18\text{ kg}" /> light and <InlineMath math="15\text{ kg}" /> dark.
+
+# Asked
+
+What is the roastery's profit on this order?
+
+# Solution
+
+> Work out batches, net roasted weight after taste testing, and full bags separately for light and dark since the two roasts never mix, then subtract bean, gas, and bag costs from total revenue.
+
+## Batches for each roast level
 
 One batch holds only one roast level and at most <InlineMath math="12\text{ kg}" />. Light at <InlineMath math="18\text{ kg}" /> needs <InlineMath math="2" /> batches, <InlineMath math="12\text{ kg}" /> and <InlineMath math="6\text{ kg}" />. Dark at <InlineMath math="15\text{ kg}" /> also needs <InlineMath math="2" /> batches, <InlineMath math="12\text{ kg}" /> and <InlineMath math="3\text{ kg}" />.
 
 So **this order uses four batches**, not three. You'd only get three by treating the <InlineMath math="33\text{ kg}" /> as one pile, but light and dark can't share a batch.
 
-# Bags that get sold
+## Bags that get sold
 
 A loss of <InlineMath math="16\%" /> means light coffee keeps <InlineMath math="84\%" /> of its green weight. A loss of <InlineMath math="25\%" /> means dark keeps <InlineMath math="75\%" />. Then each batch gives up <InlineMath math="200\text{ g}" /> for the taste test.
 
@@ -38,7 +50,9 @@ The chart below compares the coffee left after the taste test with the coffee th
   valueLabel="Coffee weight (g)"
 />
 
-# Revenue minus every cost
+Neither leftover gap (<InlineMath math="220\text{ g}" /> light and <InlineMath math="100\text{ g}" /> dark) can be merged into another bag, fixing the sold quantities at <InlineMath math="58" /> light bags and <InlineMath math="43" /> dark bags.
+
+## Revenue minus every cost
 
 Revenue comes from the bags sold. There are three costs: <InlineMath math="33\text{ kg}" /> of green beans, gas for <InlineMath math="4" /> batches, and <InlineMath math="101" /> bags.
 
@@ -48,9 +62,17 @@ Revenue comes from the bags sold. There are three costs: <InlineMath math="33\te
 \text{profit} &= 7{,}360{,}000-3{,}494{,}000=3{,}866{,}000
 \end{aligned}" />
 
-Check it by **working out the profit of each roast level on its own**. Light gives <InlineMath math="4{,}350{,}000-1{,}620{,}000-60{,}000-232{,}000=2{,}438{,}000" />. Dark gives <InlineMath math="3{,}010{,}000-1{,}350{,}000-60{,}000-172{,}000=1{,}428{,}000" />. Together that's <InlineMath math="2{,}438{,}000+1{,}428{,}000=3{,}866{,}000" />, the same.
+Check it by **working out the profit of each roast level on its own**:
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+\text{light} &= 4{,}350{,}000-1{,}620{,}000-60{,}000-232{,}000=2{,}438{,}000 \\
+\text{dark} &= 3{,}010{,}000-1{,}350{,}000-60{,}000-172{,}000=1{,}428{,}000 \\
+\text{total} &= 2{,}438{,}000+1{,}428{,}000=3{,}866{,}000
+\end{aligned}" />
+
+Both ways lead to the exact same total profit.
+
+## The wrong options
 
 Each other option comes from **skipping exactly one step**.
 
@@ -59,4 +81,6 @@ Each other option comes from **skipping exactly one step**.
 - <InlineMath math="\text{Rp}4{,}140{,}000" /> forgets the taste-test coffee, which gives <InlineMath math="60" /> light bags and <InlineMath math="45" /> dark bags.
 - <InlineMath math="\text{Rp}4{,}270{,}000" /> forgets the bag cost of <InlineMath math="\text{Rp}404{,}000" />.
 
-So the profit on this order is <InlineMath math="\text{Rp}3{,}866{,}000" />.
+# Answer
+
+**The roastery's profit on this order is <InlineMath math="\text{Rp}3{,}866{,}000" />**.

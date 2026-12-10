@@ -1,6 +1,18 @@
+# Gegeben
+
+Ein Kind nimmt den Sirup nach Plan (06.00, 12.00 und 18.00 Uhr) bei einer **Sicherheitsgrenze von <InlineMath math="700\text{ mg}" />**, **Messlöffelschritten von <InlineMath math="2{,}5\text{ mL}" /> (<InlineMath math="50\text{ mg}" />)**, erlaubten <InlineMath math="10\text{ mg}" /> pro kg (höchstens <InlineMath math="400\text{ mg}" />) und Halbierung alle <InlineMath math="6" /> Stunden an den ersten beiden Tagen.
+
+# Gesucht
+
+Das größte ganzzahlige Körpergewicht in Kilogramm, bei dem die Wirkstoffmenge zwei Tage lang sicher bleibt.
+
+# Lösung
+
+> Der Rest vom ersten Tag wirkt am zweiten Tag nach und verschiebt das Maximum auf den zweiten Abend, während das Abrunden auf Messlöffelschritte noch etwas schwerere Kinder auf der sicheren Dosis hält.
+
 Gesucht ist das größte ganzzahlige Körpergewicht, bei dem die Menge des Medikaments zwei Tage lang höchstens <InlineMath math="700\text{ mg}" /> beträgt. Der Plan: Finde heraus, wann die Menge am höchsten ist, ausgedrückt mit der Dosis <InlineMath math="D" />, bestimme das größte sichere <InlineMath math="D" /> und **übersetze diese Dosis mit der Regel für den Messlöffel in ein Körpergewicht**.
 
-# Wann die Menge am höchsten ist
+## Wann die Menge am höchsten ist
 
 Die Menge steigt nur direkt nach einer Einnahme, also reichen die Mengen nach jeder Einnahme. Zwischen zwei Einnahmen am Tag halbiert sich die Menge, und **die** <InlineMath math="12" /> **Nachtstunden teilen sie durch** <InlineMath math="4" />.
 
@@ -13,7 +25,7 @@ Die Menge steigt nur direkt nach einer Einnahme, also reichen die Mengen nach je
 
 Der größte Wert ist <InlineMath math="\tfrac{119}{64}D" /> nach der Abendeinnahme am zweiten Tag, weil sich der Rest vom ersten Tag ansammelt. Also **liegt die Spitze am zweiten Tag und nicht am ersten**.
 
-# Die größte sichere Dosis
+## Die größte sichere Dosis
 
 Diese Spitze **darf höchstens** <InlineMath math="700\text{ mg}" /> betragen.
 
@@ -22,13 +34,13 @@ Diese Spitze **darf höchstens** <InlineMath math="700\text{ mg}" /> betragen.
 D &\le \frac{44{.}800}{119}=\frac{6{.}400}{17}\approx376{,}5\text{ mg}
 \end{aligned}" />
 
-# Von der Dosis zum Körpergewicht
+## Von der Dosis zum Körpergewicht
 
 Der Sirup enthält <InlineMath math="100\text{ mg}" /> pro <InlineMath math="5\text{ mL}" />, also enthalten <InlineMath math="2{,}5\text{ mL}" /> genau <InlineMath math="50\text{ mg}" />. Weil jede Einnahme ein Vielfaches von <InlineMath math="2{,}5\text{ mL}" /> ist, **ist die tatsächlich eingenommene Dosis immer ein Vielfaches von** <InlineMath math="50\text{ mg}" />. Das größte Vielfache von <InlineMath math="50" />, das höchstens <InlineMath math="376{,}5" /> beträgt, ist <InlineMath math="350" />, und <InlineMath math="400\text{ mg}" /> sind schon zu viel.
 
 Ein Kind mit dem Körpergewicht <InlineMath math="w\text{ kg}" /> nimmt <InlineMath math="350\text{ mg}" />, wenn die erlaubte Dosis <InlineMath math="10w\text{ mg}" /> mindestens <InlineMath math="350" />, aber weniger als <InlineMath math="400" /> beträgt. Das heißt <InlineMath math="35\le w<40" />. Ein Kind mit <InlineMath math="40\text{ kg}" /> nimmt schon <InlineMath math="400\text{ mg}" />. Das größte ganzzahlige Körpergewicht ist also <InlineMath math="39\text{ kg}" />.
 
-# Kontrolle
+## Kontrolle
 
 Ein Kind mit <InlineMath math="39\text{ kg}" /> darf <InlineMath math="390\text{ mg}" /> bekommen und nimmt deshalb <InlineMath math="17{,}5\text{ mL}" /> mit <InlineMath math="350\text{ mg}" />. Ein Kind mit <InlineMath math="40\text{ kg}" /> nimmt <InlineMath math="400\text{ mg}" />.
 
@@ -53,9 +65,13 @@ Das Diagramm zeigt die Menge nach jeder Einnahme für beide Dosen. Beide Linien 
   valueLabel="Menge (mg)"
 />
 
-# Typische falsche Antworten
+Die Kurve für <InlineMath math="400\text{ mg}" /> überschreitet am zweiten Abend die Linie bei <InlineMath math="700\text{ mg}" />, während die Kurve für <InlineMath math="350\text{ mg}" /> stets darunter bleibt und damit die Grenze bei <InlineMath math="39\text{ kg}" /> bestätigt.
+
+## Typische falsche Antworten
 
 - Die Antwort <InlineMath math="37" /> entsteht, wenn die Regel für den Messlöffel vergessen wird, sodass <InlineMath math="10w\le376{,}5" /> direkt <InlineMath math="w\le37" /> liefert. Kinder mit <InlineMath math="38" /> und <InlineMath math="39\text{ kg}" /> nehmen aber trotzdem nur <InlineMath math="350\text{ mg}" />.
-- Wer nur den ersten Tag prüft, findet als Spitze <InlineMath math="\tfrac{7}{4}D\le\tfrac{7}{4}\cdot400=700" />. Dann wirkt jedes Gewicht sicher, und <InlineMath math="40\text{ kg}" /> oder mehr wird gewählt. Die Gefahr **zeigt sich erst am zweiten Tag**.
+- Wer nur den ersten Tag prüft, findet als Spitze <InlineMath math="\tfrac{7}{4}D" />, was selbst bei <InlineMath math="D=400\text{ mg}" /> höchstens <InlineMath math="700\text{ mg}" /> ergibt. Dann wirkt jedes Gewicht sicher, und <InlineMath math="40\text{ kg}" /> oder mehr wird gewählt. Die Gefahr **zeigt sich erst am zweiten Tag**.
 
-Das größte Körpergewicht des Kindes ist also <InlineMath math="39\text{ kg}" />.
+# Antwort
+
+**Das größte ganzzahlige Körpergewicht für zwei sichere Behandlungstage beträgt <InlineMath math="39\text{ kg}" />**.

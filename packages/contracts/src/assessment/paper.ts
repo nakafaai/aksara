@@ -218,11 +218,13 @@ export const verifyPaperPlaces = Effect.fn("AksaraContracts.verifyPaperPlaces")(
       for (const { family, versions: placed } of placements) {
         const found = Arr.getSomes(
           Arr.map(placed, ({ hash, language }) =>
-            Option.filter(
-              HashMap.get(versionOf, hash),
-              (version) =>
-                version.family === family &&
-                version.deliveryLanguage === language
+            versionOf.pipe(
+              HashMap.get(hash),
+              Option.filter(
+                (version) =>
+                  version.family === family &&
+                  version.deliveryLanguage === language
+              )
             )
           )
         );
@@ -243,7 +245,7 @@ export const verifyPaperPlaces = Effect.fn("AksaraContracts.verifyPaperPlaces")(
         }
         const answers = Arr.getSomes(
           Arr.map(found, ({ hash }) =>
-            Option.map(HashMap.get(keyOf, hash), sortedAnswers)
+            keyOf.pipe(HashMap.get(hash), Option.map(sortedAnswers))
           )
         );
         if (

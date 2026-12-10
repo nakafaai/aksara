@@ -19,7 +19,13 @@ In diesem Modell ist <InlineMath math="X\in\mathbb{R}^{m\times p}" /> eine feste
 
 Die zweite Annahme ist, dass <InlineMath math="X" /> vollen Spaltenrang besitzt. Unter diesen beiden Annahmen ist der Beobachtungsvektor <InlineMath math="y" /> gemäß <InlineMath math="\mathcal N(X\beta,\sigma^2I_m)" /> verteilt. Sein Erwartungswert ist <InlineMath math="X\beta" />, und seine Kovarianzmatrix ist <InlineMath math="\sigma^2I_m" />.
 
-Nimm die drei Beobachtungen aus dem gewichteten Beispiel am Ende dieser Lektion, <InlineMath math="(0,1)" />, <InlineMath math="(1,2)" /> und <InlineMath math="(2,5)" />, mit gleichen Gewichten. Die gewöhnliche Methode der kleinsten Quadrate liefert <InlineMath math="\hat\beta=(X^TX)^{-1}X^Ty=(\tfrac23,2)" /> mit den Residuen <InlineMath math="\tfrac13" />, <InlineMath math="-\tfrac23" /> und <InlineMath math="\tfrac13" />. Im Modell <InlineMath math="y=X\beta+\varepsilon" /> schätzen diese Residuen die Fehler <InlineMath math="\varepsilon" />, und ihre Quadrate ergeben zusammen <InlineMath math="\tfrac23" />.
+> Geometrie allein liefert die nächstgelegene Gerade, doch erst ein Rauschmodell verwandelt Residuen in Unsicherheitsbalken und Konfidenzintervalle. Ohne klare Annahmen über <InlineMath math="\varepsilon" /> haben Standardfehler keine probabilistische Bedeutung.
+
+Nimm die drei Beobachtungen aus dem gewichteten Beispiel am Ende dieser Lektion, <InlineMath math="(0,1)" />, <InlineMath math="(1,2)" /> und <InlineMath math="(2,5)" />, mit gleichen Gewichten. Die gewöhnliche Methode der kleinsten Quadrate ergibt:
+
+<BlockMath math="\hat\beta=(X^TX)^{-1}X^Ty=\begin{pmatrix}\tfrac23\\2\end{pmatrix}" />
+
+Die Residuen betragen <InlineMath math="\tfrac13" />, <InlineMath math="-\tfrac23" /> und <InlineMath math="\tfrac13" />. Im Modell <InlineMath math="y=X\beta+\varepsilon" /> schätzen diese Residuen die Fehler <InlineMath math="\varepsilon" />, und ihre Quadrate ergeben zusammen <InlineMath math="\tfrac23" />.
 
 <ScatterDiagram
   title={<>Die Ausgleichsgerade <InlineMath math="y=\tfrac23+2t" /> und ihre Residuen</>}
@@ -41,6 +47,8 @@ Nimm die drei Beobachtungen aus dem gewichteten Beispiel am Ende dieser Lektion,
   regressionLineStyle={{ color: "var(--chart-4)" }}
   showResiduals
 />
+
+Die drei senkrechten Residuenstrecken oberhalb und unterhalb der orangen Geraden zeigen das Gleichgewicht: Die beiden positiven Abstände außen (jeweils <InlineMath math="\tfrac13" />) gleichen den negativen Abstand in der Mitte (<InlineMath math="-\tfrac23" />) aus und minimieren die Residuenquadratsumme auf <InlineMath math="\tfrac23" />.
 
 ## Information nach Fisher und Kovarianz des Schätzers
 
@@ -75,7 +83,14 @@ Der Diagonaleintrag <InlineMath math="c_{jj}" /> ist die Varianz von <InlineMath
 
 <BlockMath math="\rho_{jk}=\frac{c_{jk}}{\sqrt{c_{jj}c_{kk}}}" />
 
-Für dieselben Daten gilt <InlineMath math="(X^TX)^{-1}=\tfrac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix}" /> und <InlineMath math="\hat\sigma^2=\tfrac{2/3}{3-2}=\tfrac23" />. Die Kovarianz des Schätzers <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /> liefert die Standardfehler <InlineMath math="\sqrt{5/9}\approx0.75" /> für den Achsenabschnitt und <InlineMath math="\sqrt{1/3}\approx0.58" /> für die Steigung.
+Für dieselben drei Datenpunkte ergeben sich die inverse Gram-Matrix und der Varianzschätzer zu:
+
+<MathContainer>
+<BlockMath math="(X^TX)^{-1}=\frac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix}" />
+<BlockMath math="\hat\sigma^2=\frac{2/3}{3-2}=\frac23" />
+</MathContainer>
+
+Die Kovarianz des Schätzers <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /> liefert die Standardfehler <InlineMath math="\sqrt{5/9}\approx0.75" /> für den Achsenabschnitt und <InlineMath math="\sqrt{1/3}\approx0.58" /> für die Steigung.
 
 <MathVisual
   title={<>Standardfehler aus <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /></>}
@@ -98,7 +113,9 @@ Für dieselben Daten gilt <InlineMath math="(X^TX)^{-1}=\tfrac16\begin{pmatrix}5
   }}
 />
 
-## Konfidenzintervalle bei unbekannter Varianz
+Im direkten Vergleich der beiden Fehlerbalken um <InlineMath math="\hat\beta" /> ist die violette waagerechte Strecke breiter als die türkise senkrechte Strecke. Der Unterschied zeigt, dass der Achsenabschnitt (<InlineMath math="\approx0.75" />) durch diese drei Punkte weniger eng festgelegt ist als die Steigung (<InlineMath math="\approx0.58" />).
+
+### Konfidenzintervalle bei unbekannter Varianz
 
 Ist <InlineMath math="\sigma^2" /> unbekannt und gilt <InlineMath math="m>p" />, schätzen wir sie aus den Residuen:
 
@@ -110,7 +127,7 @@ Unter dem gaußschen Modell lautet ein exaktes zweiseitiges <InlineMath math="10
 
 Das Intervall beschreibt die Überdeckungsrate des Verfahrens bei **wiederholten Stichproben**. Es ist nicht die Wahrscheinlichkeit, dass ein fester Parameter in einem bereits berechneten Intervall liegt.
 
-## Stabile Berechnung aus einer orthogonalen Zerlegung
+### Stabile Berechnung aus einer orthogonalen Zerlegung
 
 Sei <InlineMath math="X=QR" /> die reduzierte <InlineMath math="\mathrm{QR}" />-Zerlegung, wobei <InlineMath math="Q" /> orthonormale Spalten hat und <InlineMath math="R" /> eine reguläre obere Dreiecksmatrix ist. Dann gilt
 
@@ -139,7 +156,11 @@ Die verallgemeinerte Kleinste-Quadrate-Lösung, die Fisher-Information und die K
 <BlockMath math="\operatorname{Cov}(\hat\beta_{\mathrm{GLS}})=(X^T\Omega^{-1}X)^{-1}" />
 </MathContainer>
 
-Für unabhängige Fehler mit Varianzen <InlineMath math="\sigma_i^2" /> gilt <InlineMath math="\Omega=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_m^2)" />. Die Zielfunktion wird dann zu
+Für unabhängige Fehler mit einzelnen Varianzen <InlineMath math="\sigma_i^2" /> ist die Kovarianzmatrix diagonal:
+
+<BlockMath math="\Omega=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_m^2)" />
+
+Die Zielfunktion vereinfacht sich damit zu:
 
 <BlockMath math="\sum_{i=1}^m\frac{(y_i-x_i^T\beta)^2}{\sigma_i^2}" />
 
@@ -180,7 +201,9 @@ Das Lösen der gewichteten Normalgleichungen ergibt
 
 Die Gewichtung hat nur dann eine probabilistische Bedeutung, wenn das Varianzmodell begründet ist. Falsche Gewichte können irreführende Standardfehler erzeugen. Exakte gaußsche Konfidenzintervalle setzen außerdem ein angemessenes lineares Mittelwertmodell, eine passende Kovarianz und normalverteilte Fehler voraus.
 
-Vergleich die beiden Geraden für diese Beispieldaten. Der graue Balken an jedem Punkt zeigt seine Standardabweichung <InlineMath math="\sigma_i" />, also <InlineMath math="1" />, <InlineMath math="1" /> und <InlineMath math="2" />. Die gewöhnliche Methode der kleinsten Quadrate behandelt alle drei Punkte gleich und liefert die gelbe Gerade <InlineMath math="y=\tfrac23+2t" />. Die gewichtete Version gibt dem dritten Punkt das Gewicht <InlineMath math="1/4" />, weil seine Varianz viermal größer ist, deshalb ist die magentafarbene Gerade <InlineMath math="y=\tfrac79+\tfrac53t" /> flacher und folgt den ersten beiden Punkten enger.
+Vergleich die beiden Geraden für diese Beispieldaten. Der graue Balken an jedem Punkt zeigt seine Standardabweichung <InlineMath math="\sigma_i" />, also <InlineMath math="1" />, <InlineMath math="1" /> und <InlineMath math="2" />.
+
+Die gewöhnliche Methode der kleinsten Quadrate behandelt alle drei Punkte gleich und liefert die gelbe Gerade <InlineMath math="y=\tfrac23+2t" />. Die gewichtete Anpassung gibt dem dritten Punkt das Gewicht <InlineMath math="1/4" />, weil seine Varianz viermal größer ist, sodass die magentafarbene Gerade <InlineMath math="y=\tfrac79+\tfrac53t" /> flacher verläuft und den ersten beiden Punkten enger folgt.
 
 <MathVisual
   title={<>Gewöhnliche und gewichtete Ausgleichsgerade</>}
@@ -209,3 +232,5 @@ Vergleich die beiden Geraden für diese Beispieldaten. Der graue Balken an jedem
     "weighted": <InlineMath math="y=\tfrac79+\tfrac53t" />,
   }}
 />
+
+Der lange graue Balken bei <InlineMath math="t=2" /> kennzeichnet die deutlich ungenauere dritte Messung. Durch ihr geringeres Gewicht zieht sich die magentafarbene Gerade näher an die beiden präziseren Punkte links heran und lässt rechts einen größeren Abstand zu.

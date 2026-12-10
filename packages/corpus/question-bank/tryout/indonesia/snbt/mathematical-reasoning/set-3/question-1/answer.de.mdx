@@ -1,6 +1,20 @@
-Du suchst die späteste Ausfahrtszeit, bei der die Gebühr noch höchstens <InlineMath math="\text{Rp}30{.}000" /> beträgt. Der Plan: Rechne zuerst die Gebühr für den Teil vor 00.00 Uhr aus, addiere die Übernachtungsgebühr und schau dann, wie viele Stunden **das restliche Geld nach 00.00 Uhr** noch bezahlt.
+# Gegeben
 
-# Der Teil vor Mitternacht
+- **Rinas Einfahrt und Budget**: Sie fährt um 21.30 Uhr ein und kann höchstens <InlineMath math="\text{Rp}30{.}000{,}00" /> einschließlich Übernachtungsgebühr bezahlen.
+- **Tarifregeln je Abschnitt**: <InlineMath math="\text{Rp}6{.}000{,}00" /> für die erste Stunde, <InlineMath math="\text{Rp}4{.}000{,}00" /> für jede weitere Stunde, gedeckelt bei <InlineMath math="\text{Rp}30{.}000{,}00" /> pro Abschnitt, wobei jede angefangene Stunde voll zählt.
+- **Mitternachts- und Übernachtungsregel**: Um 00.00 Uhr beginnt ein neuer Abschnitt, und es kommt eine ungedeckelte Übernachtungsgebühr von <InlineMath math="\text{Rp}10{.}000{,}00" /> hinzu.
+
+# Gesucht
+
+Bis wann spätestens muss Rinas Auto das Parkhaus verlassen, damit ihr Geld reicht?
+
+# Lösung
+
+> Sobald ein Auto 00.00 Uhr überschreitet, greifen sofort die Übernachtungsgebühr und ein neuer Erste-Stunde-Tarif, sodass jede Minute nach Mitternacht eine neue Rechnung startet.
+
+Rechne zuerst die Gebühr für den Teil vor 00.00 Uhr aus, addiere die Übernachtungsgebühr und schau dann, wie viele Stunden **das restliche Geld nach 00.00 Uhr** noch bezahlt.
+
+## Der Teil vor Mitternacht
 
 Von 21.30 Uhr bis 00.00 Uhr sind es <InlineMath math="2\text{ h }30\text{ min}" />. Die Regel der angefangenen Stunde zählt **jede angefangene Stunde als volle Stunde**, also zählt dieser Teil als <InlineMath math="3\text{ h}" />.
 
@@ -11,7 +25,7 @@ Von 21.30 Uhr bis 00.00 Uhr sind es <InlineMath math="2\text{ h }30\text{ min}" 
 
 Würde Rina vor 00.00 Uhr ausfahren, zahlte sie höchstens <InlineMath math="\text{Rp}14{.}000" /> und hätte noch Geld übrig. Die späteste Ausfahrtszeit liegt also sicher nach 00.00 Uhr.
 
-# Übernachtungsgebühr und Restgeld
+## Übernachtungsgebühr und Restgeld
 
 Ein Auto, das um 00.00 Uhr noch im Parkhaus steht, kostet eine Übernachtungsgebühr von <InlineMath math="\text{Rp}10{.}000" />. Nach der Übernachtungsregel **zählt diese Gebühr nicht zur Höchstgrenze**, sie kommt also immer voll dazu. Rechne jetzt aus, wie viel Geld für den Teil nach 00.00 Uhr übrig bleibt.
 
@@ -20,7 +34,7 @@ Ein Auto, das um 00.00 Uhr noch im Parkhaus steht, kostet eine Übernachtungsgeb
 &= 6{.}000\text{ Rupiah}
 \end{aligned}" />
 
-# Der Teil nach Mitternacht
+## Der Teil nach Mitternacht
 
 Die Mitternachtsregel schneidet den Aufenthalt um 00.00 Uhr ab, also **wird der Teil danach wie ein neues Parken ab 00.00 Uhr berechnet**. Seine erste Stunde kostet wieder <InlineMath math="\text{Rp}6{.}000" /> und nicht <InlineMath math="\text{Rp}4{.}000" />.
 
@@ -49,7 +63,9 @@ Das Diagramm berechnet die Gesamtgebühr für mehrere Ausfahrtszeiten. **Die Geb
   valueLabel="Gebühr (Rupiah)"
 />
 
-# Warum die anderen Antworten falsch sind
+Der Balken für 01.00 Uhr ist der letzte auf Höhe der Budgetlinie, danach springt jeder Balken sofort auf <InlineMath math="\text{Rp}34{.}000" />.
+
+## Warum die anderen Antworten falsch sind
 
 Jede andere Antwort entsteht, wenn **eine Regel übersehen wird**.
 
@@ -58,4 +74,6 @@ Jede andere Antwort entsteht, wenn **eine Regel übersehen wird**.
 - 03.00 Uhr entsteht, wenn die Übernachtungsgebühr vergessen wird. Dann bleiben <InlineMath math="\text{Rp}16{.}000" /> übrig, und die reichen für <InlineMath math="3\text{ h}" /> zu <InlineMath math="\text{Rp}14{.}000" />.
 - 04.30 Uhr entsteht, wenn sowohl der Schnitt um Mitternacht als auch die Übernachtungsgebühr fehlen. Die Bedingung <InlineMath math="6{.}000+4{.}000(n-1)\le30{.}000" /> ergibt dann <InlineMath math="n=7" /> Stunden ab 21.30 Uhr.
 
-Rinas Auto muss das Parkhaus also spätestens um 01.00 Uhr am nächsten Morgen verlassen.
+# Antwort
+
+**Damit ihr Geld reicht, muss Rinas Auto das Parkhaus spätestens um 01.00 Uhr am nächsten Morgen verlassen**.

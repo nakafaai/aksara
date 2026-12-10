@@ -1,6 +1,18 @@
-You're looking for the cheapest trip plan for <InlineMath math="100" /> participants. Two things are limited: **there must be enough seats**, and **every trip must arrive by 08:30**. The plan: first count how many trips can still make it, then find the cheapest mix among those trips.
+# Given
 
-# Trips that still arrive on time
+There is <InlineMath math="1" /> bus (<InlineMath math="30" /> seats, <InlineMath math="25" /> minutes one way, <InlineMath math="\text{Rp}150{,}000" /> per trip) and <InlineMath math="2" /> minibuses (<InlineMath math="14" /> seats each, <InlineMath math="20" /> minutes one way, <InlineMath math="\text{Rp}65{,}000" /> per trip).
+
+**All vehicles start ready at the station at 07:00** to carry <InlineMath math="100" /> participants so everyone arrives at the hall by 08:30. Only station-to-hall trips are paid.
+
+# Asked
+
+What is the cheapest shuttle cost so all <InlineMath math="100" /> participants arrive by 08:30?
+
+# Solution
+
+> Count the maximum number of bus and minibus trips that can still arrive by 08:30, then test trip combinations within those limits that provide at least one hundred seats to find the lowest cost.
+
+## Trips that still arrive on time
 
 A vehicle goes there and back, so the gap between two of its departures is twice the travel time. The bus leaves every <InlineMath math="50" /> minutes and each minibus every <InlineMath math="40" /> minutes.
 
@@ -15,7 +27,7 @@ A vehicle goes there and back, so the gap between two of its departures is twice
 
 So **the bus makes at most two trips**, and each minibus also makes at most two. With two minibuses, that's at most <InlineMath math="4" /> minibus trips.
 
-# The cheapest mix
+## The cheapest mix
 
 Say there are <InlineMath math="b" /> bus trips and <InlineMath math="m" /> minibus trips, with <InlineMath math="b\le2" /> and <InlineMath math="m\le4" />. The seats must be enough: <InlineMath math="30b+14m\ge100" />. Try each value of <InlineMath math="b" />.
 
@@ -45,7 +57,9 @@ The chart below counts the seats of several trip plans that still arrive on time
   valueLabel="Seats"
 />
 
-# The wrong options
+The chart confirms that only plans with <InlineMath math="2" /> bus trips clear the <InlineMath math="100" />-participant line, and adding <InlineMath math="3" /> minibus trips already covers everyone without paying for a fourth.
+
+## The wrong options
 
 The other options **forget the time limit or don't search for the cheapest mix**.
 
@@ -54,4 +68,6 @@ The other options **forget the time limit or don't search for the cheapest mix**
 - <InlineMath math="\text{Rp}520{,}000" /> uses <InlineMath math="8" /> minibus trips because a minibus seat is cheaper, but that's neither on time nor cheapest.
 - <InlineMath math="\text{Rp}560{,}000" /> uses every trip that makes it, but one minibus trip isn't needed.
 
-So the cheapest cost to get <InlineMath math="100" /> participants there by 08:30 is <InlineMath math="\text{Rp}495{,}000" />.
+# Answer
+
+**The cheapest shuttle cost to get <InlineMath math="100" /> participants to the hall by 08:30 is <InlineMath math="\text{Rp}495{,}000" />**.

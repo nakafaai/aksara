@@ -267,11 +267,9 @@ function matchesNumberKey(key: NumberKey, answer: NumberAnswer) {
     return false;
   }
   const value = BigDecimal.fromStringUnsafe(key.value);
-  const distance = BigDecimal.abs(
-    BigDecimal.subtract(
-      answer.numerator,
-      BigDecimal.multiply(value, answer.denominator)
-    )
+  const distance = answer.numerator.pipe(
+    BigDecimal.subtract(BigDecimal.multiply(value, answer.denominator)),
+    BigDecimal.abs
   );
   if (key.tolerance === undefined) {
     return BigDecimal.isZero(distance);
@@ -279,7 +277,7 @@ function matchesNumberKey(key: NumberKey, answer: NumberAnswer) {
   const reach =
     key.tolerance.kind === "absolute"
       ? answer.denominator
-      : BigDecimal.multiply(BigDecimal.abs(value), answer.denominator);
+      : value.pipe(BigDecimal.abs, BigDecimal.multiply(answer.denominator));
   return BigDecimal.isLessThanOrEqualTo(
     distance,
     BigDecimal.multiply(BigDecimal.fromStringUnsafe(key.tolerance.value), reach)

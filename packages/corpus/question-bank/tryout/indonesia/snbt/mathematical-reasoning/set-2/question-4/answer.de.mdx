@@ -1,24 +1,38 @@
+# Gegeben
+
+Rios Energie steht schon um 08:30 Uhr bei **<InlineMath math="60" />**, doch er beginnt erst um **09:00 Uhr** zu spielen und nutzt keinen Trank. Er spielt nur **Bossmissionen (<InlineMath math="20" /> Energie, <InlineMath math="10" /> Minuten)**, erhält um 12:00 Uhr das Tagesgeschenk (<InlineMath math="+15" />) und gewinnt unter <InlineMath math="60" /> alle <InlineMath math="5" /> Minuten <InlineMath math="1" /> Energiepunkt.
+
+# Gesucht
+
+Der früheste Zeitpunkt, zu dem Rio seine sechste Bossmission starten kann.
+
+# Lösung
+
+> Bleibt die Energie ab der ersten Mission durchweg unter <InlineMath math="60" />, läuft der <InlineMath math="5" />-Minuten-Zähler ohne Pause, sodass die fehlende Gesamtenergie direkt die früheste sechste Startzeit vorgibt.
+
 Gesucht ist der früheste Zeitpunkt, zu dem Rio seine sechste Bossmission starten kann. Bestimme, wie viel Energie sechs Bossmissionen brauchen, zieh **die Energie ab, die er sicher hat**, und rechne den Rest in Auffüllungen und in eine Uhrzeit um.
 
-# Die benötigte Energie
+## Die benötigte Energie
 
 Sechs Bossmissionen kosten <InlineMath math="6\cdot 20=120" /> Energie. Um 09:00 Uhr hat Rio <InlineMath math="60" />, genauso viel wie um 08:30 Uhr. Von 08:30 bis 09:00 Uhr ist seine Energie voll, also **wird bei voller Energie nicht aufgefüllt**. Die halbe Stunde Warten bringt gar keine Energie.
 
-# Weitere Energiequellen
+## Weitere Energiequellen
 
 Rio trinkt keinen Trank, die einzige weitere Quelle ist also **das Tagesgeschenk von <InlineMath math="15" /> um 12:00 Uhr**. Es zählt, wenn die sechste Mission um 12:00 Uhr oder später startet. Der Rest muss aus automatischen Auffüllungen kommen.
 
 <BlockMath math="120-60-15=45" />
 
-# Wann das Auffüllen beginnt
+## Wann das Auffüllen beginnt
 
-Die erste Bossmission um 09:00 Uhr lässt <InlineMath math="40" /> übrig, die Energie fällt also unter <InlineMath math="60" />, und **der Zähler startet um 09:00 Uhr bei null**. Das erste Auffüllen kommt um 09:05 Uhr. Wenn Rio jede Bossmission so früh wie möglich startet, kommt seine Energie nie wieder auf <InlineMath math="60" />, also wird ohne Pause alle <InlineMath math="5" /> Minuten aufgefüllt. Die letzte dieser <InlineMath math="45" /> Auffüllungen kommt so viele Minuten nach 09:00 Uhr:
+Die erste Bossmission um 09:00 Uhr lässt <InlineMath math="40" /> übrig, die Energie fällt also unter <InlineMath math="60" />, und **der Zähler startet um 09:00 Uhr bei null**. Das erste Auffüllen kommt um 09:05 Uhr.
+
+Wenn Rio jede Bossmission so früh wie möglich startet, erreicht seine Energie nie wieder <InlineMath math="60" />, also wird ohne Pause alle <InlineMath math="5" /> Minuten aufgefüllt. Die <InlineMath math="45" />. Auffüllung erfolgt so viele Minuten nach 09:00 Uhr.
 
 <BlockMath math="45\cdot 5=225\text{ Minuten}" />
 
 <InlineMath math="225" /> Minuten sind <InlineMath math="3" /> Stunden und <InlineMath math="45" /> Minuten, diese letzte Auffüllung kommt also um 12:45 Uhr.
 
-# Den Missionsplan prüfen
+## Den Missionsplan prüfen
 
 Prüf jetzt, ob der Plan wirklich aufgeht, auch mit den <InlineMath math="10" /> Minuten, die jede Bossmission dauert. **Jede Mission startet, sobald genug Energie da ist und die vorige Mission vorbei ist**.
 
@@ -31,7 +45,15 @@ Prüf jetzt, ob der Plan wirklich aufgeht, auch mit den <InlineMath math="10" />
 | 12:00 | <InlineMath math="31" /> | <InlineMath math="11" /> |
 | 12:45 | <InlineMath math="20" /> | <InlineMath math="0" /> |
 
-Von 09:20 bis 10:40 Uhr wird <InlineMath math="16" />-mal aufgefüllt, die Energie steigt also von <InlineMath math="4" /> auf <InlineMath math="20" />. Von 10:45 bis 12:00 Uhr wird <InlineMath math="16" />-mal aufgefüllt, dann kommt das Geschenk, also <InlineMath math="0+16+15=31" />. Von 12:05 bis 12:45 Uhr wird <InlineMath math="9" />-mal aufgefüllt, also <InlineMath math="11+9=20" />, gerade genug für die sechste Mission. Vor 12:45 Uhr liegt die Energie nach der fünften Mission immer unter <InlineMath math="20" />, früher geht die sechste Mission also nicht.
+Die Energierechnung vor den letzten drei Missionen bestätigt jeden einzelnen Schritt.
+
+<BlockMath math="\begin{aligned}
+\text{um 10:40 Uhr} &: 4+16=20\\
+\text{um 12:00 Uhr} &: 0+16+15=31\\
+\text{um 12:45 Uhr} &: 11+9=20
+\end{aligned}" />
+
+Von 09:20 bis 10:40 Uhr folgen <InlineMath math="16" /> Auffüllungen, von 10:45 bis 12:00 Uhr <InlineMath math="16" /> Auffüllungen plus das Geschenk und von 12:05 bis 12:45 Uhr <InlineMath math="9" /> Auffüllungen. Vor 12:45 Uhr liegt die Energie nach der fünften Mission immer unter <InlineMath math="20" />, früher geht die sechste nicht.
 
 Das Diagramm zeichnet diese Tabelle. **Der Balken vor der Mission fällt nie unter <InlineMath math="20" />**, und um 12.45 Uhr ist er genau <InlineMath math="20" />, also kann die sechste Mission nicht früher beginnen.
 
@@ -47,7 +69,9 @@ Das Diagramm zeichnet diese Tabelle. **Der Balken vor der Mission fällt nie unt
   valueLabel="Energie"
 />
 
-# Die falschen Optionen
+Das sechste Balkenpaar mit exakt <InlineMath math="20" /> davor und <InlineMath math="0" /> danach um 12.45 Uhr zeigt, dass kein einziger Punkt übrig bleibt und kein früherer Start möglich ist.
+
+## Die falschen Optionen
 
 Jede andere Option entsteht aus **einem verrutschten Zählschritt**.
 
@@ -56,4 +80,6 @@ Jede andere Option entsteht aus **einem verrutschten Zählschritt**.
 - 12:40 Uhr entsteht, wenn du 09:00 Uhr selbst schon als Auffüllung zählst, sodass nur <InlineMath math="44" />-mal <InlineMath math="5" /> Minuten gezählt werden.
 - 14:00 Uhr entsteht, wenn du das Tagesgeschenk vergisst, dann bräuchte es <InlineMath math="60" /> Auffüllungen, also <InlineMath math="300" /> Minuten.
 
-Rio kann seine sechste Bossmission also frühestens um 12:45 Uhr starten.
+# Antwort
+
+**Rio kann seine sechste Bossmission frühestens um 12:45 Uhr starten**.

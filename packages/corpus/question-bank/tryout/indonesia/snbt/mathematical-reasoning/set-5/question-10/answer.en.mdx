@@ -1,6 +1,20 @@
-You're looking for the balance left after the largest withdrawal that's allowed. The plan: find the counted weight of each kind, add up the value, take off the handling fee while keeping the **<InlineMath math="\text{Rp}6{,}000" /> cap** in mind, then pick the largest withdrawal that still leaves at least <InlineMath math="\text{Rp}10{,}000" />.
+# Given
 
-# The counted weight of each kind
+- Pak Joko starts with a balance of <InlineMath math="\text{Rp}1{,}000" />.
+- He brings <InlineMath math="4.8\text{ kg}" /> of cans (<InlineMath math="\text{Rp}12{,}000/\text{kg}" />), <InlineMath math="6.3\text{ kg}" /> of plastic bottles (<InlineMath math="\text{Rp}4{,}000/\text{kg}" />), and <InlineMath math="8.4\text{ kg}" /> of wet cardboard (<InlineMath math="\text{Rp}2{,}500/\text{kg}" />, <InlineMath math="20\%" /> water cut).
+- Each item rounds down to <InlineMath math="0.5\text{ kg}" />, the <InlineMath math="10\%" /> handling fee is **capped at <InlineMath math="\text{Rp}6{,}000" />**, and cash withdrawals must be multiples of <InlineMath math="\text{Rp}20{,}000" /> leaving at least <InlineMath math="\text{Rp}10{,}000" />.
+
+# Asked
+
+Pak Joko's remaining balance after withdrawing the maximum allowed cash.
+
+# Solution
+
+> Convert each item to its counted weight, enforce the fee cap, and then test multiples of twenty thousand rupiah against the floor.
+
+We calculate the counted weight and value of all three materials, sum them, and deduct the fee while enforcing the **<InlineMath math="\text{Rp}6{,}000" /> ceiling**. Once the updated balance is ready, we pick the largest legal withdrawal.
+
+## The counted weight of each kind
 
 Each kind is weighed separately and rounded down to a multiple of <InlineMath math="0.5\text{ kg}" />. Wet cardboard **loses <InlineMath math="20\%" /> first and is rounded after that**:
 
@@ -10,7 +24,7 @@ Each kind is weighed separately and rounded down to a multiple of <InlineMath ma
 \text{wet cardboard} &: 0.8 \cdot 8.4 = 6.72 \to 6.5\text{ kg}
 \end{aligned}" />
 
-# The deposit value and the handling fee
+## The deposit value and the handling fee
 
 Multiply each weight by its price and add them up:
 
@@ -24,7 +38,7 @@ A <InlineMath math="10\%" /> fee on that value would be <InlineMath math="9{,}42
 
 <BlockMath math="\text{balance} = 1{,}000 + 94{,}250 - 6{,}000 = 89{,}250" />
 
-# The largest withdrawal
+## The largest withdrawal
 
 A withdrawal has to be a multiple of <InlineMath math="\text{Rp}20{,}000" />, and **what's left can't be less than <InlineMath math="\text{Rp}10{,}000" />**. Try from the top:
 
@@ -49,7 +63,9 @@ The chart below works out the balance left for every multiple of <InlineMath mat
   valueLabel="Balance (rupiah)"
 />
 
-# Answers that often come up
+Comparing the bars shows that **withdrawing <InlineMath math="\text{Rp}60{,}000" /> is the highest legal step**, because jumping to <InlineMath math="\text{Rp}80{,}000" /> leaves <InlineMath math="\text{Rp}9{,}250" /> underneath the floor line.
+
+## Answers that often come up
 
 Several other results come from **one rule that got skipped**:
 
@@ -58,4 +74,6 @@ Several other results come from **one rule that got skipped**:
 - <InlineMath math="\text{Rp}14{,}600" /> doesn't round the weights, so the deposit value is <InlineMath math="99{,}600" /> and the withdrawal is <InlineMath math="\text{Rp}80{,}000" />.
 - <InlineMath math="\text{Rp}29{,}000" /> rounds the cardboard first (<InlineMath math="8.0\text{ kg}" />) and only then takes off the water, giving <InlineMath math="6.4\text{ kg}" />.
 
-So Pak Joko's balance after that withdrawal is <InlineMath math="\text{Rp}29{,}250" />.
+# Answer
+
+Pak Joko's remaining balance after the withdrawal is **<InlineMath math="\text{Rp}29{,}250" />**.

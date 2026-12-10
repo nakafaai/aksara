@@ -1,12 +1,31 @@
-Gesucht sind alle Werte von <InlineMath math="x" />, bei denen Fajar vor Eka liegt. Der Plan: Schreibe die Differenz der Endnoten von Fajar und Eka als Formel in <InlineMath math="x" />, bestimme, wann sie positiv ist, und **prüfe dann den Gleichstand mit der** <InlineMath math="T" /> **Regel**.
+# Gegeben
 
-# Die Interviewnoten von Eka und Fajar
+**Das Testgewicht ändert sich auf <InlineMath math="x\%" />** und **das Zeugnisgewicht auf <InlineMath math="(60-x)\%" />**, für ganze Zahlen <InlineMath math="x" /> von <InlineMath math="20" /> bis <InlineMath math="40" />, während Interview (<InlineMath math="25\%" />), Leistung (<InlineMath math="15\%" />) und die Gleichstandsregel (höheres <InlineMath math="T" /> gewinnt) bleiben. Eka hat <InlineMath math="T=86" />, Interviews <InlineMath math="84,80,60" />, <InlineMath math="R=82" /> und <InlineMath math="P=78" />, Fajar hat <InlineMath math="T=84" />, Interviews <InlineMath math="82,82,82" />, <InlineMath math="R=85" /> und <InlineMath math="P=76" />.
 
-<InlineMath math="W" /> nutzt die zwei höchsten Bewertungen. Bei Eka fällt die <InlineMath math="60" /> weg, also <InlineMath math="W=\tfrac{84+80}{2}=82" />. Bei Fajar gilt <InlineMath math="W=\tfrac{82+82}{2}=82" />. **Die Interviewnoten der beiden sind gleich**, der Interviewteil beeinflusst die Differenz also nicht.
+# Gesucht
 
-# Die Differenz als Formel
+Der genaue Bereich ganzzahliger Werte von <InlineMath math="x" />, für den Fajar vor Eka liegt.
 
-Ziehe Ekas Endnote von Fajars Endnote ab, Komponente für Komponente. Das Gewicht von <InlineMath math="T" /> ist <InlineMath math="\tfrac{x}{100}" />, das Gewicht von <InlineMath math="R" /> ist <InlineMath math="\tfrac{60-x}{100}" />:
+# Lösung
+
+> Bilde die Differenz der Endnoten von Fajar und Eka komponentenweise als lineare Funktion des Testgewichts und kläre danach den Nullpunkt mit der Gleichstandsregel.
+
+Stelle den Vorsprung von Fajar in Abhängigkeit von <InlineMath math="x" /> auf, bestimme den positiven Bereich und **prüfe den Gleichstand an der Grenze** anhand von <InlineMath math="T" />.
+
+## Die Interviewnoten von Eka und Fajar
+
+<InlineMath math="W" /> nutzt die zwei höchsten Bewertungen. Bei Eka fällt die <InlineMath math="60" /> weg, sodass beide genau <InlineMath math="W=82" /> erhalten:
+
+<BlockMath math="\begin{aligned}
+W_{\text{Eka}} &= \frac{84+80}{2}=82\\
+W_{\text{Fajar}} &= \frac{82+82}{2}=82
+\end{aligned}" />
+
+Da **die Interviewnoten der beiden gleich sind**, fällt der Interviewteil aus der Differenz vollständig heraus.
+
+## Die Differenz als Formel
+
+Ziehe Ekas Endnote von Fajars Endnote ab, Komponente für Komponente, mit dem Gewicht <InlineMath math="x\%" /> für <InlineMath math="T" /> und <InlineMath math="(60-x)\%" /> für <InlineMath math="R" />:
 
 <BlockMath math="\begin{aligned}
 N_{\text{Fajar}}-N_{\text{Eka}} &= \frac{x}{100}(84-86)+\frac{60-x}{100}(85-82)+0{,}25(82-82)+0{,}15(76-78)\\
@@ -33,19 +52,29 @@ Das Diagramm zeigt die Differenz <InlineMath math="1{,}5-0{,}05x" /> für jedes 
   valueLabel="Differenz der Endnote"
 />
 
-# Der Gleichstand an der Grenze
+Die Balken fallen gleichmäßig bis auf null bei <InlineMath math="x=30" />, sodass Fajar nur für die ganzen Zahlen von <InlineMath math="20" /> bis <InlineMath math="29" /> echt vorn liegt.
+
+## Der Gleichstand an der Grenze
 
 Bei <InlineMath math="x=30" /> ist die Differenz null, beide Endnoten betragen also <InlineMath math="82{,}6" />. Die Regel bei Gleichstand bevorzugt das höhere <InlineMath math="T" />. Eka hat <InlineMath math="T=86" /> und Fajar <InlineMath math="T=84" />, also **bleibt Eka bei Gleichstand vorn**. Deshalb gehört <InlineMath math="x=30" /> nicht dazu, und die Antwort lautet <InlineMath math="20\le x\le29" />.
 
 Prüfe zwei Stellen. Bei <InlineMath math="x=29" /> bekommt Fajar <InlineMath math="82{,}61" /> und Eka <InlineMath math="82{,}56" />, Fajar liegt also vorn. Bei <InlineMath math="x=40" />, den jetzigen Gewichten, liefert die Formel <InlineMath math="1{,}5-2=-0{,}5" />, passend zur Tabelle: Eka <InlineMath math="83" /> und Fajar <InlineMath math="82{,}5" />.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 Jede falsche Antwort entsteht aus **einem vergessenen Teil der Differenz** oder einer falschen Grenze.
 
 - <InlineMath math="20\le x\le30" /> entsteht, wenn du den Gleichstand bei <InlineMath math="x=30" /> für Fajar zählst, obwohl die <InlineMath math="T" /> Regel ihn Eka zuspricht.
-- <InlineMath math="20\le x\le35" /> entsteht, wenn du die Differenz bei den Leistungen, <InlineMath math="0{,}15(76-78)=-0{,}3" />, vergisst. Dann lautet die Bedingung <InlineMath math="1{,}8-0{,}05x>0" />, also <InlineMath math="x<36" />.
+- <InlineMath math="20\le x\le35" /> entsteht, wenn du die Leistungsdifferenz von <InlineMath math="-0{,}3" /> vergisst, wodurch sich die Grenze auf <InlineMath math="x<36" /> verschiebt:
+
+  <BlockMath math="\begin{aligned}
+  0{,}15(76-78) &= -0{,}3\\
+  1{,}8-0{,}05x &> 0 \iff x < 36
+  \end{aligned}" />
+
 - Alle Werte von <InlineMath math="x" /> entstehen, wenn du Ekas <InlineMath math="W" /> als Mittelwert aller drei Bewertungen berechnest, <InlineMath math="W\approx74{,}67" />. Dieser Abstand im Interview ist so groß, dass Fajar immer vorn zu liegen scheint.
 - <InlineMath math="31\le x\le40" /> entsteht, wenn du die Ungleichung umdrehst, als würde ein größeres Testgewicht Fajar helfen, obwohl Fajars <InlineMath math="T" /> der niedrigere ist.
 
-Fajar liegt also genau für <InlineMath math="20\le x\le29" /> vor Eka.
+# Antwort
+
+Fajar liegt genau für den Bereich **<InlineMath math="20\le x\le29" />** vor Eka.

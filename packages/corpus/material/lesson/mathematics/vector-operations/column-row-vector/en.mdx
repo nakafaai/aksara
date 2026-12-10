@@ -1,31 +1,34 @@
 export const metadata = {
-   title: "Column and Row Vectors",
-  description: "Write column and row vectors, transpose them, and use Cartesian unit vectors in linear algebra calculations.",
-   authors: [{ name: "Nabil Akbarazzima Fatih" }],
-   datePublished: "2025-04-12",
-   dateModified: "2026-11-08",
-   subject: "Vector and Operations",
+  title: "Column and Row Vectors",
+  description:
+    "Write column and row vectors, transpose them, and use Cartesian unit vectors in linear algebra calculations.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2025-04-12",
+  dateModified: "2026-12-03",
+  subject: "Vector and Operations",
 };
 
-## Writing Vector Components Vertically or Horizontally
+## Vertical and Horizontal Forms
 
-A vector has magnitude and direction. In coordinate calculations, we commonly arrange its components as either a **column vector** or a **row vector**. A vector can also be shown with an arrow or other equivalent notation.
+A vector carries magnitude and direction. In coordinate calculations, you arrange its components as either a **column vector** or a **row vector**, alongside drawing it as an arrow.
 
-Column vectors are vectors whose <Highlight>components are written vertically</Highlight> (downward). While row vectors are vectors whose components are written horizontally (sideways).
+A column vector has its <Highlight>components written vertically</Highlight> from top to bottom. A row vector lays those same components horizontally from left to right.
 
-## Notation of Column and Row Vectors
+## Bracket Notation and Order
 
-A column vector and a row vector carry the same components in the same order, so they differ only in how those components are laid out. Parentheses and square brackets are both accepted.
+A column vector and a row vector hold the same numbers in the same order, so they differ only in orientation. Both parentheses and square brackets are standard.
 
-In two dimensions, the components form the row <InlineMath math="(3 \; 4)" /> or <InlineMath math="[3 \; 4]" />. Written as a column, they keep the same order:
+In two dimensions, the row <InlineMath math="(3 \; 4)" /> or <InlineMath math="[3 \; 4]" /> keeps the exact same order when stacked as a column.
 
 <BlockMath math="\begin{pmatrix} 3 \\ 4 \end{pmatrix} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}" />
 
-In three dimensions, the row <InlineMath math="(2 \; 1 \; 3)" /> or <InlineMath math="[2 \; 1 \; 3]" /> becomes the following column. **Component order stays the same** even though the arrangement changes.
+In three dimensions, the row <InlineMath math="(2 \; 1 \; 3)" /> or <InlineMath math="[2 \; 1 \; 3]" /> turns into the column below. **Component order never changes** when you switch between horizontal and vertical layout.
 
 <BlockMath math="\begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix} = \begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix}" />
 
-Both notations describe the same arrow. <InlineMath math="(3 \; 4)" /> as a row and <InlineMath math="\begin{pmatrix} 3 \\ 4 \end{pmatrix}" /> as a column both mean: <InlineMath math="3" /> to the right, then <InlineMath math="4" /> up. The arrow from the origin to <InlineMath math="(3, 4)" /> has length <InlineMath math="\sqrt{3^2 + 4^2} = 5" />.
+Both layouts describe the exact same arrow. Whether written as the row <InlineMath math="(3 \; 4)" /> or stacked as a column, the vector moves <InlineMath math="3" /> units right and <InlineMath math="4" /> units up, giving the arrow from the origin to <InlineMath math="(3, 4)" /> a length found by Pythagoras.
+
+<BlockMath math="\sqrt{3^2 + 4^2} = 5" />
 
 <MathVisual
   title={<>One vector, two notations</>}
@@ -53,9 +56,11 @@ Both notations describe the same arrow. <InlineMath math="(3 \; 4)" /> as a row 
   }}
 />
 
-## Equivalent Component Representations
+That right triangle on the plane connects the two component numbers straight to the arrow length. Moving <InlineMath math="3" /> right and <InlineMath math="4" /> up always produces a diagonal of length <InlineMath math="5" />, regardless of bracket style.
 
-The same component vector can be represented in several useful ways:
+## Equivalent Vector Forms
+
+The same three-dimensional vector can appear in three equivalent forms across textbooks and software:
 
 1. Notation with regular parentheses:
 
@@ -69,9 +74,11 @@ The same component vector can be represented in several useful ways:
 
    <BlockMath math="2\mathbf{i} + \mathbf{j} + 3\mathbf{k}" />
 
-All three expressions describe the **same vector**. The first two display its components as a column, while the third expresses those components along the Cartesian unit vectors. Symbols with vertical bars must be read from context: <InlineMath math="\det A" /> or <InlineMath math="|A|" /> may denote the determinant of a square matrix, <InlineMath math="|x|" /> denotes the absolute value of a scalar, and <InlineMath math="\lVert \vec{v} \rVert" /> denotes the magnitude, or norm, of a vector.
+All three expressions name the **same vector**. The first two stack its components in a column, while the third breaks those components along the Cartesian unit vectors.
 
-A vector stores only a change, not a starting point. The arrow from <InlineMath math="(0, 0)" /> to <InlineMath math="(3, 4)" /> and the arrow from <InlineMath math="(2, -1)" /> to <InlineMath math="(5, 3)" /> both move <InlineMath math="3" /> right and <InlineMath math="4" /> up, so both are the vector <InlineMath math="(3 \; 4)" />, written as a row or as a column.
+Read vertical bars from context. The notation <InlineMath math="\det A" /> or <InlineMath math="|A|" /> can denote the determinant of a square matrix, <InlineMath math="|x|" /> marks the absolute value of a scalar, and <InlineMath math="\lVert \vec{v} \rVert" /> gives the magnitude, or norm, of a vector.
+
+A vector records only a displacement, not where the arrow starts. Moving from <InlineMath math="(0, 0)" /> to <InlineMath math="(3, 4)" /> or from <InlineMath math="(2, -1)" /> to <InlineMath math="(5, 3)" /> shifts <InlineMath math="3" /> right and <InlineMath math="4" /> up, so both represent <InlineMath math="(3 \; 4)" />.
 
 <MathVisual
   title={<>Equal vectors from different starting points</>}
@@ -97,30 +104,32 @@ A vector stores only a change, not a starting point. The arrow from <InlineMath 
   }}
 />
 
-## Unit Vectors in Cartesian Coordinate System
+Both arrows stay parallel with matching length even though their tails sit at different coordinates. Whenever the horizontal and vertical shifts match, both arrows denote the exact same vector.
 
-For the standard Cartesian basis, we choose one unit vector in **each positive axis direction**. A unit vector in the negative direction also exists, but it is the opposite of the chosen basis vector.
+> Writing a vector vertically or horizontally changes its matrix shape on paper, while the underlying displacement and length remain identical.
 
-Unit vectors are vectors that have a length of <InlineMath math="1 \text{ unit}" /> with a specific direction. In the Cartesian coordinate system, we recognize several unit vectors:
+## Cartesian Unit Basis
 
-### Unit Vectors in Two Dimensional Cartesian Coordinate System
+The standard Cartesian basis picks one unit vector of length <InlineMath math="1 \text{ unit}" /> along **each positive axis direction**. Unit vectors pointing in negative directions also exist, acting as opposites of those basis vectors.
 
-The plane has two basis directions, and each basis vector has length one. The table gives both unit vectors in row form.
+### Plane Basis Vectors
+
+The coordinate plane has two perpendicular basis directions, each with length one. The table lists both unit vectors in row form.
 
 | Direction | Row vector |
 | --- | --- |
 | horizontal, along the <InlineMath math="x" />-axis | <InlineMath math="(1 \; 0)" /> |
 | vertical, along the <InlineMath math="y" />-axis | <InlineMath math="(0 \; 1)" /> |
 
-The same two unit vectors written as columns keep their components in the **same order**:
+Written as columns, the same two plane basis vectors keep their components in the **same order**:
 
 <BlockMath math="\begin{pmatrix} 1 \\ 0 \end{pmatrix} \qquad \begin{pmatrix} 0 \\ 1 \end{pmatrix}" />
 
-The first matrix is the horizontal unit vector, and the second matrix is the vertical unit vector.
+The first column points horizontally along the <InlineMath math="x" />-axis, and the second points vertically along the <InlineMath math="y" />-axis.
 
-### Unit Vectors in Three Dimensional Cartesian Coordinate System
+### Space Basis Vectors
 
-Space adds a **third basis direction**. The three unit vectors point along the three axes and each one has length one. The table gives them in row form.
+Three-dimensional space adds a **third basis direction** along the <InlineMath math="z" />-axis. Each of these three unit vectors points along one axis with length one.
 
 | Direction | Row vector |
 | --- | --- |
@@ -128,17 +137,17 @@ Space adds a **third basis direction**. The three unit vectors point along the t
 | along the <InlineMath math="y" />-axis | <InlineMath math="(0 \; 1 \; 0)" /> |
 | along the <InlineMath math="z" />-axis | <InlineMath math="(0 \; 0 \; 1)" /> |
 
-The same three unit vectors written as columns keep their components in the same order:
+In column form, all three basis vectors keep their entries in that exact order:
 
 <BlockMath math="\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \qquad \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \qquad \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}" />
 
-The first matrix is the unit vector along the <InlineMath math="x" />-axis, the second is along the <InlineMath math="y" />-axis, and the third is along the <InlineMath math="z" />-axis.
+The first column lies along the <InlineMath math="x" />-axis, the second along the <InlineMath math="y" />-axis, and the third along the <InlineMath math="z" />-axis.
 
-In space a vector has three components. <InlineMath math="(2 \; 1 \; 3)" /> means <InlineMath math="2\vec{i} + \vec{j} + 3\vec{k}" />: <InlineMath math="2" /> along x, <InlineMath math="1" /> along y, <InlineMath math="3" /> along z. The path of the three steps ends at the tip of the arrow. Rotate the scene to see the steps from every side.
+In space, <InlineMath math="(2 \; 1 \; 3)" /> means <InlineMath math="2\vec{i} + \vec{j} + 3\vec{k}" />, stepping <InlineMath math="2" /> along <InlineMath math="x" />, <InlineMath math="1" /> along <InlineMath math="y" />, and <InlineMath math="3" /> along <InlineMath math="z" />. Rotate the scene to follow the three-step path from every angle.
 
 <MathVisual
   title={<>A vector in space and its unit-vector steps</>}
-  description={<>The vector <InlineMath math="(2 \; 1 \; 3)" /> from the origin, with the path of <InlineMath math="2" /> along x, <InlineMath math="1" /> along y and <InlineMath math="3" /> along z.</>}
+  description={<>The vector <InlineMath math="(2 \; 1 \; 3)" /> from the origin, with the path of <InlineMath math="2" /> along <InlineMath math="x" />, <InlineMath math="1" /> along <InlineMath math="y" />, and <InlineMath math="3" /> along <InlineMath math="z" />.</>}
   labels={{
     v: <InlineMath math="(2 \; 1 \; 3)" />,
   }}
@@ -156,38 +165,42 @@ In space a vector has three components. <InlineMath math="(2 \; 1 \; 3)" /> mean
   }}
 />
 
-## Relationship Between Column and Row Vectors
+The bent construction path lands right at the tip of the diagonal arrow. That visual link confirms why any spatial vector breaks down cleanly into three axis steps.
 
-Column and row vectors are related through the transpose operation. **Transpose** is an operation that changes rows into columns or vice versa.
+## Transposing Rows and Columns
 
-If <InlineMath math="\vec{a} = (a_1 \; a_2 \; \ldots \; a_n)" /> is a row vector, then its transpose is a column vector:
+Column and row vectors convert directly into each other through the **transpose** operation, which turns rows into columns or columns into rows while preserving entry order.
+
+Start with a row vector <InlineMath math="\vec{a}" /> containing <InlineMath math="n" /> components:
+
+<BlockMath math="\vec{a} = (a_1 \; a_2 \; \ldots \; a_n)" />
+
+Taking its transpose turns <InlineMath math="\vec{a}" /> into a column vector:
 
 <BlockMath math="\vec{a}^T = \begin{pmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{pmatrix}" />
 
-Conversely, consider the column vector:
+Conversely, start with a column vector <InlineMath math="\vec{b}" /> containing <InlineMath math="m" /> components:
 
 <BlockMath math="\vec{b} = \begin{pmatrix} b_1 \\ b_2 \\ \vdots \\ b_m \end{pmatrix}" />
 
-Its transpose is a row vector:
+Transposing <InlineMath math="\vec{b}" /> lays those entries back out as a row vector:
 
 <BlockMath math="\vec{b}^T = (b_1 \; b_2 \; \ldots \; b_m)" />
 
-## Applications of Column and Row Vectors
+## Shape in Matrix Products
 
-Column and row vectors have different shapes in operations such as matrix multiplication. Keep the chosen form consistent so that matrix dimensions match.
+Row and column shapes decide both whether matrix multiplication is valid and the **dimensions of the result**. Keeping one consistent convention matters in numerical code, image processing, and machine learning.
 
-In computing, column and row vectors are used to represent data and variables in numerical programming, image processing, artificial intelligence, and many other fields.
-
-Row and column shapes determine the **product shape**. Take the two components already used above:
+Take a row vector <InlineMath math="r" /> and a column vector <InlineMath math="c" /> with the exact same pair of entries:
 
 <BlockMath math="r=\begin{pmatrix}3&amp;4\end{pmatrix},\qquad c=\begin{pmatrix}3\\4\end{pmatrix}" />
 
-A row multiplied by a column produces one value because the result has shape <InlineMath math="1\times1" />:
+Multiplying a row by a column produces a single value because the output has shape <InlineMath math="1\times1" />:
 
 <BlockMath math="rc=3\cdot3+4\cdot4=9+16=25" />
 
-A column multiplied by a row produces a <InlineMath math="2\times2" /> matrix. Each column entry multiplies both row entries:
+Multiplying a column by a row produces a <InlineMath math="2\times2" /> matrix because every column entry multiplies both row entries:
 
 <BlockMath math="cr=\begin{pmatrix}3\cdot3&amp;3\cdot4\\4\cdot3&amp;4\cdot4\end{pmatrix}=\begin{pmatrix}9&amp;12\\12&amp;16\end{pmatrix}" />
 
-The component values are the same, but reversing the multiplication order gives objects with different shapes.
+Even with identical entries, reversing the order produces mathematical objects of completely different sizes.

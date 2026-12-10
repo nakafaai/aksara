@@ -7,41 +7,37 @@ export const metadata = {
     subject: "Integral",
 };
 
-## Hubungan Turunan dan Integral
+## Kaitan Turunan dan Integral
 
-Teorema Dasar Kalkulus (TDK) menghubungkan **turunan** dan **integral**. Teorema ini menjelaskan mengapa turunan fungsi akumulasi mengembalikan lajunya dan mengapa antiturunan dapat dipakai untuk mengevaluasi integral tentu tanpa menghitung ulang [limit jumlahan Riemann](/id/materi/matematika/integral/jumlahan-riemann).
+Teorema Dasar Kalkulus (TDK) menghubungkan **turunan** dan **integral**. Teorema ini menjelaskan mengapa turunan fungsi akumulasi mengembalikan lajunya dan mengapa antiturunan mengevaluasi integral tentu tanpa menghitung ulang [limit jumlahan Riemann](/id/materi/matematika/integral/jumlahan-riemann).
 
-Anggap <InlineMath math="f" /> kontinu pada interval yang dibahas. Bagian Pertama menurunkan integral yang batas atasnya berubah, sedangkan Bagian Kedua mengevaluasi integral berbatas tetap dengan sembarang antiturunan integrannya. Kekontinuan merupakan **syarat cukup** yang memastikan kedua pernyataan berlaku di sini.
+Anggap <InlineMath math="f" /> kontinu pada interval yang dibahas. Bagian Pertama menurunkan integral yang batas atasnya berubah, sedangkan Bagian Kedua mengevaluasi integral berbatas tetap dengan sembarang antiturunan integrannya. Kekontinuan menjadi **syarat cukup** yang memastikan kedua pernyataan berlaku di sini.
 
-## Diferensiasi Sebuah Fungsi Integral
+## Turunan Fungsi Akumulasi
 
-Bagian Pertama menyatakan bahwa mengakumulasi suatu laju kontinu lalu <Highlight>menurunkannya akan mengembalikan laju semula</Highlight>:
+Bagian Pertama menyatakan bahwa ketika kamu mengakumulasi laju yang kontinu lalu <Highlight>menurunkannya kembali, hasil turunannya mengembalikan laju semula</Highlight>. Prinsip **fungsi akumulasi** ini juga menangani batas atas berupa fungsi lain melalui aturan rantai.
 
 <BlockMath math="\begin{aligned} F(x) &amp;= \int_{a}^{x} f(t) \, dt \\ F'(x)&amp;= f(x) \end{aligned}" />
 
-Ini berarti turunan dari suatu fungsi yang didefinisikan sebagai integral adalah fungsi di dalam integral itu sendiri.
-
 > Jika <InlineMath math="f(t)" /> adalah laju aliran masuk pada waktu <InlineMath math="t" />, maka <InlineMath math="F(x)" /> adalah volume yang masuk sejak waktu awal hingga waktu <InlineMath math="x" />. Laju perubahan sesaatnya, <InlineMath math="F'(x)" />, sama dengan laju aliran <InlineMath math="f(x)" />.
 
-**Contoh**:
+### Batas Atas Variabel
 
-Tentukan turunan dari <InlineMath math="F(x) = \int_{1}^{x} \sqrt{2+t} \, dt" />.
-
-**Penyelesaian**:
-
-Menurut TDK Bagian Pertama, turunan diperoleh dengan mengevaluasi integran pada batas atas yang berubah: ganti <InlineMath math="t" /> dengan <InlineMath math="x" />.
+Untuk menurunkan fungsi akumulasi berintegran <InlineMath math="\sqrt{2+t}" /> dengan batas bawah <InlineMath math="1" /> dan batas atas <InlineMath math="x" />, TDK Bagian Pertama langsung mengganti variabel dummy <InlineMath math="t" /> dengan batas atas <InlineMath math="x" />.
 
 <BlockMath math="\frac{d}{dx} \left( \int_{1}^{x} \sqrt{2+t} \, dt \right) = \sqrt{2+x}" />
 
-Integran akar terdefinisi untuk <InlineMath math="t\ge-2" /> dan kontinu pada domain tersebut. Rumus turunan di atas berlaku pada **bagian dalam domain**, yaitu <InlineMath math="x>-2" />.
+Integran akar terdefinisi dan kontinu untuk <InlineMath math="t \ge -2" />. Rumus turunan di atas berlaku pada **bagian dalam domain**, yaitu ketika <InlineMath math="x > -2" />.
 
-Jika batas atasnya <InlineMath math="x^2" />, perubahan batas terhadap <InlineMath math="x" /> juga memengaruhi turunan. Terapkan **aturan rantai** setelah mengevaluasi integran pada batas atas:
+### Aturan Rantai di Batas
+
+Jika batas atasnya bukan <InlineMath math="x" /> melainkan <InlineMath math="x^2" />, laju gerak batas atas ikut memengaruhi turunan fungsi akumulasi. Terapkan **aturan rantai** tepat setelah mengganti <InlineMath math="t" /> dengan <InlineMath math="x^2" />.
 
 <BlockMath math="\begin{aligned}G(x)&=\int_1^{x^2}\sqrt{2+t}\,dt\\G'(x)&=\sqrt{2+x^2}\cdot\frac{d}{dx}(x^2)\\&=2x\sqrt{2+x^2}\end{aligned}" />
 
-Faktor <InlineMath math="2x" /> berasal dari turunan batas atas <InlineMath math="x^2" />. Pada <InlineMath math="x=0" />, laju perubahan batas atas nol, sehingga turunan fungsi akumulasi ini juga nol meskipun integrannya positif.
+Faktor <InlineMath math="2x" /> berasal dari turunan batas atas <InlineMath math="x^2" />. Pada <InlineMath math="x=0" />, batas atas tidak bergerak sesaat, sehingga <InlineMath math="G'(0)=0" /> meskipun integrannya bernilai positif.
 
-Hitung <InlineMath math="G'(x) = 2x\sqrt{2 + x^2}" /> di lima nilai dari <InlineMath math="0" /> sampai <InlineMath math="2" /> dengan langkah <InlineMath math="0{,}5" />. Batang pertama bernilai <InlineMath math="0" /> karena batas atas <InlineMath math="x^2" /> tidak bergerak di <InlineMath math="x = 0" />. Setelah itu faktor <InlineMath math="2x" /> dan akarnya sama-sama membesar, jadi lajunya naik cepat, sampai <InlineMath math="4\sqrt6 \approx 9{,}8" /> di <InlineMath math="x = 2" />.
+Grafik batang berikut mengevaluasi <InlineMath math="G'(x)" /> di lima titik dari <InlineMath math="0" /> sampai <InlineMath math="2" /> dengan langkah <InlineMath math="0{,}5" />, mulai dari <InlineMath math="0" /> hingga <InlineMath math="4\sqrt6" /> atau sekitar <InlineMath math="9{,}8" />.
 
 <BarChart
   title={<>Laju <InlineMath math="G'(x)" /> di lima nilai</>}
@@ -51,50 +47,38 @@ Hitung <InlineMath math="G'(x) = 2x\sqrt{2 + x^2}" /> di lima nilai dari <Inline
   chartConfig={{ value: { label: "Laju", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Evaluasi Integral dengan Antiturunan
+Batang pertama bernilai nol karena faktor aturan rantai <InlineMath math="2x" /> berhenti di <InlineMath math="x = 0" />, lalu ketinggiannya melonjak cepat saat faktor <InlineMath math="2x" /> dan akar <InlineMath math="\sqrt{2 + x^2}" /> membesar bersamaan.
 
-Jika <InlineMath math="F'(x)=f(x)" />, Bagian Kedua Teorema Dasar Kalkulus menghitung integral tentu dari selisih nilai <InlineMath math="F" /> pada kedua batas:
+## Evaluasi dengan Antiturunan
+
+Jika <InlineMath math="F'(x)=f(x)" />, Bagian Kedua Teorema Dasar Kalkulus menghitung integral tentu cukup dari selisih nilai <InlineMath math="F" /> pada kedua batas.
 
 <BlockMath math="\int_{a}^{b} f(x) \, dx = F(b) - F(a)" />
 
-Di sini <InlineMath math="F(x)" /> adalah **antiturunan** dari <InlineMath math="f(x)" />. Selisih nilai pada kedua batas memberikan akumulasi bertanda <InlineMath math="f(x)" /> dari <InlineMath math="a" /> sampai <InlineMath math="b" />. Jika integrannya tidak negatif, nilai itu juga merupakan luas geometris.
+Di sini <InlineMath math="F(x)" /> adalah sembarang **antiturunan** dari <InlineMath math="f(x)" />, dan selisihnya biasa ditulis dengan notasi kurung siku <InlineMath math="[F(x)]_{a}^{b}" />. Jika integrannya tak negatif, nilai akumulasi bertanda ini sama dengan luas geometris daerah di bawah kurva.
 
-Selisih itu sering ditulis dengan notasi kurung siku <InlineMath math="[F(x)]_{a}^{b}" /> yang berarti <InlineMath math="F(b) - F(a)" />.
+**Contoh 1**. Untuk menghitung integral tentu <InlineMath math="x^2" /> dari <InlineMath math="1" /> sampai <InlineMath math="3" />, cari antiturunannya yaitu <InlineMath math="\frac{1}{3}x^3" /> lalu kurangkan nilainya di kedua batas.
 
-**Contoh 1**:
+<MathContainer>
+<BlockMath math="\int_{1}^{3} x^2 \, dx = \left[ \frac{1}{3}x^3 \right]_{1}^{3}" />
+<BlockMath math="= \left( \frac{1}{3}(3)^3 \right) - \left( \frac{1}{3}(1)^3 \right)" />
+<BlockMath math="= \frac{27}{3} - \frac{1}{3} = \frac{26}{3}" />
+</MathContainer>
 
-Tentukan nilai dari <InlineMath math="\int_{1}^{3} x^2 \, dx" />.
+**Contoh 2**. Untuk integran linear <InlineMath math="2x - 1" /> dari <InlineMath math="1" /> sampai <InlineMath math="5" />, gunakan antiturunan <InlineMath math="F(x) = x^2 - x" /> lalu hitung <InlineMath math="F(5) - F(1)" />.
 
-**Penyelesaian**:
+<MathContainer>
+<BlockMath math="\int_{1}^{5} (2x-1) \, dx = \left[ x^2 - x \right]_{1}^{5}" />
+<BlockMath math="= (5^2 - 5) - (1^2 - 1)" />
+<BlockMath math="= (25 - 5) - (1 - 1)" />
+<BlockMath math="= 20 - 0 = 20" />
+</MathContainer>
 
-1.  **Cari antiturunan**: Antiturunan dari <InlineMath math="f(x) = x^2" /> adalah <InlineMath math="F(x) = \frac{1}{3}x^3" />.
-2.  **Evaluasi pada batas**: Hitung <InlineMath math="F(3) - F(1)" />.
+## Cek Antiturunan dengan Luas
 
-    <MathContainer>
-    <BlockMath math="\int_{1}^{3} x^2 \, dx = \left[ \frac{1}{3}x^3 \right]_{1}^{3}" />
-    <BlockMath math="= \left( \frac{1}{3}(3)^3 \right) - \left( \frac{1}{3}(1)^3 \right)" />
-    <BlockMath math="= \frac{27}{3} - \frac{1}{3} = \frac{26}{3}" />
-    </MathContainer>
+Kamu bisa memverifikasi kedua hasil antiturunan tadi langsung terhadap luas bangun datar dan lengkungnya. Di bawah garis <InlineMath math="y = 2x - 1" /> dari <InlineMath math="1" /> sampai <InlineMath math="5" /> terbentuk **trapesium** bersisi sejajar <InlineMath math="1" /> dan <InlineMath math="9" /> dengan lebar <InlineMath math="4" />.
 
-**Contoh 2**:
-
-Tentukan nilai dari <InlineMath math="\int_{1}^{5} (2x-1) \, dx" />.
-
-**Penyelesaian**:
-
-1.  **Cari antiturunan**: Antiturunan dari <InlineMath math="f(x) = 2x - 1" /> adalah <InlineMath math="F(x) = x^2 - x" />.
-2.  **Evaluasi pada batas**: Hitung <InlineMath math="F(5) - F(1)" />.
-
-    <MathContainer>
-    <BlockMath math="\int_{1}^{5} (2x-1) \, dx = \left[ x^2 - x \right]_{1}^{5}" />
-    <BlockMath math="= (5^2 - 5) - (1^2 - 1)" />
-    <BlockMath math="= (25 - 5) - (1 - 1)" />
-    <BlockMath math="= 20 - 0 = 20" />
-    </MathContainer>
-
-Teorema Dasar Kalkulus menghitung integral tentu melalui antiturunan: cari antiturunannya, lalu kurangkan nilai pada batas atas dan batas bawah.
-
-Cek contoh kedua dengan bangun yang bisa diukur. Di bawah <InlineMath math="y = 2x - 1" /> dari <InlineMath math="1" /> sampai <InlineMath math="5" /> ada trapesium dengan sisi sejajar <InlineMath math="1" /> dan <InlineMath math="9" /> serta lebar <InlineMath math="4" />: luasnya <InlineMath math="\tfrac{1 + 9}{2} \cdot 4 = 20" />. Antiturunannya memberi bilangan yang sama, <InlineMath math="F(5) - F(1) = 20 - 0 = 20" /> dengan <InlineMath math="F(x) = x^2 - x" />.
+<BlockMath math="\text{Luas} = \frac{1 + 9}{2} \cdot 4 = 20 = F(5) - F(1)" />
 
 <MathVisual
   title={<><InlineMath math="F(5)" /> dikurangi <InlineMath math="F(1)" /> adalah luas trapesium</>}
@@ -118,7 +102,11 @@ Cek contoh kedua dengan bangun yang bisa diukur. Di bawah <InlineMath math="y = 
   }}
 />
 
-Contoh pertama bekerja dengan cara yang sama di bawah kurva. Daerah di bawah <InlineMath math="y = x^2" /> di antara <InlineMath math="x = 1" /> dan <InlineMath math="x = 3" /> luasnya <InlineMath math="\left[\tfrac13 x^3\right]_1^3 = 9 - \tfrac13 = \tfrac{26}{3}" />. Begitu kamu tahu antiturunannya, persegi panjang tidak diperlukan lagi.
+Luas trapesium yang terukur sebesar <InlineMath math="20" /> persis sama dengan selisih antiturunan <InlineMath math="F(5) - F(1)" />. Hasil yang cocok ini menegaskan bahwa mengurangkan nilai antiturunan di dua ujung benar-benar mengukur akumulasi di sepanjang interval.
+
+Keunggulan utama TDK terlihat pada sisi lengkung yang tidak punya rumus geometri sederhana, seperti parabola <InlineMath math="y = x^2" /> di antara <InlineMath math="x = 1" /> dan <InlineMath math="x = 3" />.
+
+<BlockMath math="\left[\frac{1}{3} x^3\right]_1^3 = 9 - \frac{1}{3} = \frac{26}{3}" />
 
 <MathVisual
   title={<>Luas di bawah x kuadrat dari <InlineMath math="1" /> sampai <InlineMath math="3" /></>}
@@ -144,3 +132,5 @@ Contoh pertama bekerja dengan cara yang sama di bawah kurva. Daerah di bawah <In
     ],
   }}
 />
+
+Begitu antiturunan <InlineMath math="\frac{1}{3}x^3" /> ditemukan, seluruh batas melengkung di atas interval <InlineMath math="[1, 3]" /> langsung menghasilkan luas tepat <InlineMath math="\frac{26}{3}" /> tanpa perlu menyusun satu persegi panjang Riemann pun.

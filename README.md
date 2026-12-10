@@ -107,7 +107,6 @@ bun run lint
 bun run deprecations
 bun run names
 bun run jsdocs
-bun run lines
 bun run boundaries
 bun run locales
 bun run points

@@ -1,16 +1,28 @@
+# Gegeben
+
+Herr Hadi ersetzt seinen <InlineMath math="6\text{ kWh}" />-Akku durch ein größeres Modell, während **<InlineMath math="1\text{ kWh}" /> Reserve**, **<InlineMath math="1\text{ kWh}" /> Startstand um 07.00 Uhr**, alle stündlichen Energiewerte, der Abendverbrauch von <InlineMath math="11\text{ kWh}" /> und die PLN-Tarife von <InlineMath math="\text{Rp}1{.}000{,}00" /> und <InlineMath math="\text{Rp}2{.}500{,}00" /> unverändert bleiben.
+
+# Gesucht
+
+Die größtmögliche tägliche PLN-Ersparnis durch einen größeren Akku samt der kleinsten Kapazität, die dafür ausreicht.
+
+# Lösung
+
+> Ein größerer Akku rettet nur Mittagsüberschüsse, die vorher verloren gingen, kann aber keinen Netzbezug verhindern, der vor dem ersten Solarüberschuss anfällt.
+
 Gesucht sind zwei Dinge: die größte Ersparnis, die ein größerer Akku bringen kann, und die kleinste Kapazität, die sie schon erreicht. Entscheidend ist, **die Käufe, die ein Akku ersetzen kann, von denen zu trennen, die er nicht ersetzen kann**.
 
-# Die Kosten mit dem alten Akku
+## Die Kosten mit dem alten Akku
 
 Mit dem Akku von <InlineMath math="6\text{ kWh}" /> kauft die Familie <InlineMath math="1\text{ kWh}" /> von 07.00 bis 08.00 Uhr und <InlineMath math="8\text{ kWh}" /> am Abend. Um 17.00 Uhr enthält der Akku nur <InlineMath math="4\text{ kWh}" />, weil **der Überschuss am Mittag bei vollem Akku verloren ging**.
 
 <BlockMath math="\text{alte Kosten}=1\cdot\text{Rp}1{.}000+8\cdot\text{Rp}2{.}500=\text{Rp}21{.}000" />
 
-# Der Kauf am Morgen bleibt
+## Der Kauf am Morgen bleibt
 
 Um 07.00 Uhr steht der Akku schon auf der Reserve, und in der ersten Stunde fehlt <InlineMath math="1\text{ kWh}" />. In diesem Moment gibt es noch keinen Solarüberschuss, den man speichern könnte. Also **hilft keine noch so große Kapazität in der ersten Stunde**, und die <InlineMath math="\text{Rp}1{.}000" /> werden weiter bezahlt.
 
-# Die größte Ersparnis
+## Die größte Ersparnis
 
 Wegfallen kann nur der Abendkauf von <InlineMath math="8\text{ kWh}" />, also <InlineMath math="8\cdot\text{Rp}2{.}500=\text{Rp}20{.}000" />. Prüfe, ob ein Akku ohne Kapazitätsgrenze ihn wirklich ganz ersetzt. Von 08.00 bis 15.00 Uhr gibt es in jeder Stunde einen Überschuss, und in den letzten zwei Stunden fehlt jeweils <InlineMath math="1\text{ kWh}" />.
 
@@ -22,7 +34,7 @@ Wegfallen kann nur der Abendkauf von <InlineMath math="8\text{ kWh}" />, also <I
 
 Die gespeicherte Energie reicht für den ganzen Abend, also ist **die größte Ersparnis** <InlineMath math="\text{Rp}20{.}000" />.
 
-# Die kleinste Kapazität
+## Die kleinste Kapazität
 
 Von 08.00 bis 15.00 Uhr steigt der Akku nur, also ist ein Akku mit der Kapazität <InlineMath math="C\le16" /> um 15.00 Uhr sicher voll. Danach sinkt er um <InlineMath math="2\text{ kWh}" />. Damit am Abend nichts gekauft wird, **muss die Energie oberhalb der Reserve mindestens** <InlineMath math="11\text{ kWh}" /> betragen.
 
@@ -42,14 +54,20 @@ Das Diagramm zeigt den Abendkauf für jede Kapazität von <InlineMath math="6" /
   valueLabel="Energie (kWh)"
 />
 
-# Kontrolle mit zwei Kapazitäten
+Dass die Balken genau bei <InlineMath math="C=14" /> auf null fallen, zeigt sofort, dass <InlineMath math="15\text{ kWh}" /> oder <InlineMath math="16\text{ kWh}" /> die Stromrechnung nicht weiter senken.
 
-Mit <InlineMath math="C=14" /> verläuft der Akkustand <InlineMath math="1,2,4,7,10,12,14,14,13,12" />. Der Teil oberhalb der Reserve beträgt genau <InlineMath math="11\text{ kWh}" />, also wird am Abend nichts gekauft. Mit <InlineMath math="C=13" /> liegt der Stand am Ende des Nachmittags nur bei <InlineMath math="11\text{ kWh}" />, und nutzbar sind <InlineMath math="10\text{ kWh}" />. Dann **bleibt ein Kauf von** <InlineMath math="1\text{ kWh}" />, und die Ersparnis beträgt nur <InlineMath math="\text{Rp}17{.}500" />.
+## Kontrolle mit zwei Kapazitäten
 
-# Die falschen Antworten
+Mit <InlineMath math="C=14" /> verläuft der Akkustand <InlineMath math="1,2,4,7,10,12,14,14,13,12" />. Der Teil oberhalb der Reserve beträgt genau <InlineMath math="11\text{ kWh}" />, also wird am Abend nichts gekauft.
+
+Mit <InlineMath math="C=13" /> liegt der Stand am Ende des Nachmittags nur bei <InlineMath math="11\text{ kWh}" />, und nutzbar sind <InlineMath math="10\text{ kWh}" />. Dann **bleibt ein Kauf von** <InlineMath math="1\text{ kWh}" />, und die Ersparnis beträgt nur <InlineMath math="\text{Rp}17{.}500" />.
+
+## Die falschen Antworten
 
 - Eine Kapazität von <InlineMath math="16\text{ kWh}" /> mit einer Ersparnis von <InlineMath math="\text{Rp}20{.}000{,}00" /> nimmt an, dass keine Energie verloren gehen darf. Tatsächlich **schadet verlorene Energie nicht**, solange der Abend gedeckt ist.
 - Eine Ersparnis von <InlineMath math="\text{Rp}21{.}000{,}00" />, mit <InlineMath math="14" /> oder <InlineMath math="16\text{ kWh}" />, nimmt an, dass auch der Kauf am Morgen wegfällt, obwohl dieser Fehlbetrag vor jedem Solarüberschuss entsteht.
 - Eine Ersparnis von <InlineMath math="\text{Rp}25{.}000{,}00" /> bewertet alle <InlineMath math="10\text{ kWh}" /> verlorene Energie zum Abendtarif, obwohl sich nur der Abendkauf von <InlineMath math="8\text{ kWh}" /> ersetzen lässt.
 
-Die größte Ersparnis beträgt also <InlineMath math="\text{Rp}20{.}000{,}00" /> pro Tag, und die kleinste Kapazität dafür ist <InlineMath math="14\text{ kWh}" />.
+# Antwort
+
+**Die größte PLN-Ersparnis beträgt <InlineMath math="\text{Rp}20{.}000{,}00" /> bei einer kleinsten nötigen Kapazität von <InlineMath math="14\text{ kWh}" />**.

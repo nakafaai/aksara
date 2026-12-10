@@ -7,21 +7,13 @@ export const metadata = {
     subject: "Limits",
 };
 
-## A Simplified Public Health Model
+## Domain of a Health Formula
 
-Limits can describe <Highlight>the long-term behavior of a mathematical model</Highlight>. In public health, a formula must be fitted to reliable data and validated before anyone uses it to guide a real decision. The formula below shows how to calculate a limit and check the valid domain of a model.
-
-### Inspecting the Domain of the Model
-
-This deliberately simplified formula is used to check how far the model stays meaningful:
+Limits describe <Highlight>the long-term behavior of a mathematical model</Highlight>. In public health, any formula must be fitted to reliable data and validated before it guides a real decision. The simplified model below shows how to calculate a limit while testing where the formula stays meaningful:
 
 <BlockMath math="\begin{aligned} &amp;N(t) \\ &amp;= 285000 - \sqrt{t^2 - t + (190.68)^3} \end{aligned}" />
 
-Here, <InlineMath math="N(t)" /> is interpreted as a modeled case count, while <InlineMath math="t" /> is a nonnegative input whose unit must be defined for the scenario being studied.
-
-To test whether the formula remains meaningful in the long run, calculate:
-
-Abbreviate the square-root term as <InlineMath math="R(t)" />:
+Here, <InlineMath math="N(t)" /> represents a modeled case count, while <InlineMath math="t" /> is a nonnegative input whose unit depends on the scenario. To test the long-run behavior, abbreviate the square-root term as <InlineMath math="R(t)" /> and take the limit as <InlineMath math="t \to \infty" />:
 
 <MathContainer>
   <BlockMath math="R(t)=\sqrt{t^2-t+(190.68)^3}" />
@@ -29,19 +21,17 @@ Abbreviate the square-root term as <InlineMath math="R(t)" />:
   <BlockMath math="\begin{aligned} &amp;\lim_{t\to\infty}N(t) \\ &amp;=\lim_{t\to\infty}(285000-R(t)) \end{aligned}" />
 </MathContainer>
 
-To calculate the limit exactly, factor <InlineMath math="t^2" /> out of the radical. For <InlineMath math="t>0" />, its square root is <InlineMath math="t" />:
+Factor <InlineMath math="t^2" /> out of the radical to evaluate the limit cleanly. For <InlineMath math="t>0" />, its square root equals <InlineMath math="t" />:
 
 <BlockMath math="R(t)=t\sqrt{1-\frac1t+\frac{(190.68)^3}{t^2}}" />
 
-The final square-root factor approaches <InlineMath math="1" />, while <InlineMath math="t\to\infty" />. Thus <InlineMath math="R(t)\to\infty" /> and the **case-count formula becomes negative** for sufficiently large input:
+The square-root factor approaches <InlineMath math="1" /> while <InlineMath math="t\to\infty" />. Thus <InlineMath math="R(t)\to\infty" /> and the **case-count formula turns negative** for sufficiently large input:
 
 <BlockMath math="\lim_{t\to\infty}N(t)=-\infty" />
 
-> A negative case count means the formula has been used outside the model's **valid domain**. A case count cannot be negative, so the formula is meaningful only while <InlineMath math="N(t) \geq 0" />. Read this simplified formula as a mathematical example of evaluating a formula, and keep it out of medical or policy decisions.
+> A negative case count shows the formula has stepped outside its valid domain. Since real case counts cannot fall below zero, the expression is meaningful only while <InlineMath math="N(t) \geq 0" /> and serves strictly as a mathematical check rather than medical or policy guidance.
 
-### Inputs That Produce a Nonnegative Result
-
-We can calculate the condition <InlineMath math="N(t)\ge0" /> instead of just stating it. Both sides being squared below are nonnegative:
+You can solve <InlineMath math="N(t)\ge0" /> directly because both sides squared below are nonnegative:
 
 <MathContainer>
 <BlockMath math="C=(190.68)^3" />
@@ -49,44 +39,46 @@ We can calculate the condition <InlineMath math="N(t)\ge0" /> instead of just st
 <BlockMath math="\begin{aligned}N(t)\ge0&\iff\sqrt{t^2-t+C}\le285000\\&\iff t^2-t+C\le285000^2\\&\iff0\le t\le\frac{1+\sqrt{1+4(285000^2-C)}}2\end{aligned}" />
 </MathContainer>
 
-For <InlineMath math="t\ge0" />, the upper bound is approximately <InlineMath math="284988.34" />. The example input <InlineMath math="282367" /> lies below it. This only checks for a **nonnegative output**, not agreement with data.
+For <InlineMath math="t\ge0" />, the upper bound is approximately <InlineMath math="284{,}988.34" />. The example input <InlineMath math="282{,}367" /> sits below that ceiling. This check guarantees only a **nonnegative output**, not agreement with real data.
 
-## Application in Economics
+## Economics and Growth Models
 
-A marginal quantity measures the change produced by one extra unit. The limit turns that change into an **instantaneous rate**, which is what the marginal value means once the extra unit is made arbitrarily small.
+To find **marginal cost**, shrink the change in output toward zero so the difference per unit approaches an instantaneous rate. In the population model, time grows and the population approaches carrying capacity.
 
-### Marginal Cost Analysis
+### Marginal Cost as a Limit
 
-In a differentiable cost model, **marginal cost** is the instantaneous rate at which total cost changes with output. It is defined by the derivative:
-
-**Mathematical definition using limits**:
+In a differentiable cost model, **marginal cost** is the instantaneous rate at which total cost changes with output. Its limit definition shrinks the production step toward zero:
 
 <BlockMath math="\begin{aligned} &amp;\text{Marginal Cost} \\ &amp;= \lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} \end{aligned}" />
 
 The quantities in this definition are:
+
 - <InlineMath math="C(x)" /> = total production cost function for <InlineMath math="x \text{ units}" />
 - <InlineMath math="\Delta x" /> = small change in production quantity
 - The limit gives the **instantaneous rate of change** of cost with respect to production
 
-When output is counted in whole units, the exact additional cost of the next unit is <InlineMath math="C(x+1)-C(x)" />. The derivative <InlineMath math="C'(x)" /> often approximates that discrete change, but the two quantities are not automatically identical.
+When output is counted in whole units, the exact additional cost of the next unit is <InlineMath math="C(x+1)-C(x)" />. The derivative <InlineMath math="C'(x)" /> often approximates that discrete step, though the two are not automatically identical.
 
-### Population Growth Model
+### Logistic Carrying Limit
 
-Take positive parameters <InlineMath math="K>0" />, <InlineMath math="A>0" />, and <InlineMath math="r>0" />. An idealized logistic population model then has the form:
+Take positive parameters <InlineMath math="K>0" />, <InlineMath math="A>0" />, and <InlineMath math="r>0" />. An idealized logistic population model has the form:
 
 <BlockMath math="P(t) = \frac{K}{1 + Ae^{-rt}}" />
 
-Since <InlineMath math="e^{-rt} \to 0" /> as <InlineMath math="t \to \infty" />, the model approaches its **carrying-capacity parameter**:
+Because <InlineMath math="e^{-rt} \to 0" /> as <InlineMath math="t \to \infty" />, the model approaches its **carrying-capacity parameter**:
 
 <BlockMath math="\lim_{t \to \infty} P(t) = \frac{K}{1+A(0)}=K" />
 
-Here, <InlineMath math="K" /> is a parameter of the simplified model. A real environment's carrying capacity can change, so the limit does not claim that every measured population will settle permanently at one fixed value.
+Here, <InlineMath math="K" /> is a parameter of the simplified model. A real environment's carrying capacity can shift over time, so the limit does not claim every measured population settles permanently at one fixed number.
 
-Take <InlineMath math="A=4" /> and introduce dimensionless coordinates <InlineMath math="u=rt" /> and <InlineMath math="q=P/K" />. The graph then shows the **fraction of carrying capacity reached**:
+Set <InlineMath math="A=4" /> and use dimensionless coordinates <InlineMath math="u=rt" /> and <InlineMath math="q=P/K" /> to track the **fraction of carrying capacity reached**:
 
-<BlockMath math="q(u)=\frac1{1+4e^{-u}}" />
+<MathContainer>
+  <BlockMath math="q(u)=\frac{1}{1+4e^{-u}}" />
+  <BlockMath math="q(\ln 4)=\frac{1}{1+4/4}=\frac{1}{2}" />
+</MathContainer>
 
-At <InlineMath math="u=0" />, <InlineMath math="q=1/5" />. At <InlineMath math="u=\ln4" />, <InlineMath math="q=1/(1+4/4)=1/2" />. The curve approaches <InlineMath math="q=1" /> without reaching it at finite time.
+The curve starts at <InlineMath math="\frac{1}{5}" /> when <InlineMath math="u=0" />, crosses the midpoint <InlineMath math="\frac{1}{2}" /> at <InlineMath math="u=\ln 4" />, and climbs toward <InlineMath math="q=1" /> without touching it in finite time.
 
 <MathVisual
   title={<>Population as a fraction of carrying capacity</>}
@@ -114,28 +106,30 @@ At <InlineMath math="u=0" />, <InlineMath math="q=1/5" />. At <InlineMath math="
   }}
 />
 
-## Application in Technology and Science
+This S-shaped curve rises steepest around <InlineMath math="u = \ln 4" /> and then flattens beneath the horizontal line <InlineMath math="q = 1" />. That flattening shows growth slowing down as the population nears its capacity ceiling <InlineMath math="K" />.
 
-The filter example varies frequency, whereas the reaction example varies time. Identify the **variable being approached** before evaluating the limit so that its meaning is clear.
+## Signals and Reaction Rates
 
-### Frequency Response of an Analog Filter
+The filter example varies frequency, whereas the reaction example varies time. Identify the **variable being approached** before evaluating each limit so you distinguish low-frequency signal passing from long-run chemical decay.
+
+### Analog Low Pass Filter
 
 For a **normalized first-order analog low-pass model** with cutoff angular frequency <InlineMath math="\omega_c>0" />, the magnitude response is:
 
 <BlockMath math="|H(i\omega)|=\frac{1}{\sqrt{1+(\omega/\omega_c)^2}}" />
 
-Its limiting values make the idealized behavior explicit:
+Its two limiting values show the idealized behavior at both extremes:
 
 <MathContainer>
 <BlockMath math="\lim_{\omega \to 0}|H(i\omega)|=1" />
 <BlockMath math="\lim_{\omega \to \infty}|H(i\omega)|=0" />
 </MathContainer>
 
-This analog model passes very low frequencies with gain approaching one and increasingly attenuates high frequencies. At the cutoff frequency, substitution gives:
+This analog model passes very low frequencies with gain near one and increasingly attenuates high frequencies. At the cutoff frequency <InlineMath math="\omega = \omega_c" />, substitution gives:
 
-<BlockMath math="|H(i\omega_c)|=\frac1{\sqrt{1+1^2}}=\frac1{\sqrt2}" />
+<BlockMath math="|H(i\omega_c)|=\frac{1}{\sqrt{1+1^2}}=\frac{1}{\sqrt{2}} \approx 0.707" />
 
-The gain <InlineMath math="|H(i\omega)| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^2}}" /> is <InlineMath math="1" /> at <InlineMath math="\omega = 0" />, <InlineMath math="\tfrac{1}{\sqrt2} \approx 0.707" /> at the cutoff <InlineMath math="\omega = \omega_c" />, and falls toward <InlineMath math="0" /> as the frequency grows.
+Track how the gain <InlineMath math="|H(i\omega)|" /> starts at <InlineMath math="1" /> when <InlineMath math="\omega = 0" />, drops to <InlineMath math="0.707" /> at the cutoff, and fades toward <InlineMath math="0" /> across higher frequencies in the chart below.
 
 <BarChart
   title={<>Gain of the filter</>}
@@ -145,36 +139,34 @@ The gain <InlineMath math="|H(i\omega)| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^2
   chartConfig={{ value: { label: "Gain", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-### Chemical Reaction Rate
+Once the ratio <InlineMath math="\omega/\omega_c" /> passes <InlineMath math="1" />, the bars fall steeply to under <InlineMath math="0.1" /> at ratio <InlineMath math="10" />. That steep drop shows how a low-pass filter suppresses high-frequency components.
+
+### First Order Decay Rate
 
 For an **idealized first-order consumption** of reactant <InlineMath math="A" />, the integrated rate law is:
 
 <BlockMath math="[A](t)=[A]_0e^{-kt}, \qquad k>0" />
 
-The calculation gives:
+Take the limit as time grows without bound:
 
 <BlockMath math="\lim_{t \to \infty}[A](t)=[A]_0\lim_{t \to \infty}e^{-kt}=0" />
 
-This conclusion belongs to that irreversible first-order model. A reversible reaction at equilibrium generally requires a different model and need not have zero reactant concentration.
+This conclusion belongs to that irreversible first-order model. A reversible reaction at equilibrium generally requires a different model and need not reach zero reactant concentration.
 
-## Calculating Cases at a Vaccination Target
+## Checking a Vaccination Target
 
-Let <InlineMath math="t" /> be the number of vaccinated people. The following model calculates the number of **remaining positive cases**, <InlineMath math="N(t)" />:
+Return to the modeled **remaining positive cases** formula <InlineMath math="N(t)" />, where <InlineMath math="t" /> is the number of vaccinated people, and evaluate it at a target of <InlineMath math="t = 282{,}367 \text{ people}" />:
 
 <BlockMath math="\begin{aligned} &amp;N(t) \\ &amp;= 285000 - \sqrt{t^2 - t + (190.68)^3} \end{aligned}" />
 
-We will calculate <InlineMath math="N(282{,}367)" /> for a vaccination target of <InlineMath math="282{,}367 \text{ people}" />.
-
-### Data and Assumptions
-
-The calculation uses these assumptions:
+The calculation uses these population assumptions:
 
 - Total population is <InlineMath math="576{,}260 \text{ people}" />.
 - Children make up <InlineMath math="21\%" /> of the population and adults make up <InlineMath math="79\%" />.
 - The **positive-case proportion** is <InlineMath math="30\%" /> in each age group.
-- In this fictional scenario, eligible adults are older than <InlineMath math="18 \text{ years}" /> and outside the positive-case group.
+- In this scenario, eligible adults are older than <InlineMath math="18 \text{ years}" /> and outside the positive-case group.
 
-These assumptions give the following population counts:
+Those assumptions yield the group counts and target percentage below:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \text{Children} &amp;= 0.21 \times 576{,}260 \\ &amp;= 121{,}014.6 \\ &amp;\approx 121{,}015 \text{ people} \end{aligned}" />
@@ -182,78 +174,52 @@ These assumptions give the following population counts:
 <BlockMath math="\begin{aligned} &amp;\text{Total positive cases} \\ &amp;= 0.3 \times 576{,}260 = 172{,}878 \text{ people} \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\text{Positive cases among adults} \\ &amp;= 0.79 \times 0.30 \times 576{,}260 \\  &amp;= 136{,}573.62 \\ &amp;\approx 136{,}574 \text{ people} \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\text{Eligible adults} \\ &amp;= 0.79 \times 0.70 \times 576{,}260 \\  &amp;= 318{,}671.78 \\ &amp;\approx 318{,}672 \text{ people} \end{aligned}" />
-</MathContainer>
-
-Using the unrounded eligible count, the target represents:
-
 <BlockMath math="\frac{282{,}367}{318{,}671.78}\times 100\% \approx 88.6\%" />
-
-The target is about <InlineMath math="88.6\%" /> of the eligible adults in this calculation. This simplified formula only shows how to evaluate the function at that target. It cannot determine a real vaccination target.
-
-### Calculation
-
-To calculate the model's case count, we use <InlineMath math="t=282{,}367" />:
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} R_0 &amp;=(282367)^2-282367 +(190.68)^3 \end{aligned}" />
-
-  <BlockMath math="N(282367)=285000-\sqrt{R_0}" />
 </MathContainer>
 
-**Step 1** calculates the constant term.
+The target covers about <InlineMath math="88.6\%" /> of eligible adults in this setup. This simplified formula only practices function evaluation and cannot set a real vaccination target.
 
-<BlockMath math="\begin{aligned} &amp;(190.68)^3 \\ &amp;= 190.68 \times 190.68 \times 190.68 \\ &amp;\approx 6{,}932{,}907.88 \end{aligned}" />
-
-The displayed value is rounded to two decimal places. The next calculation retains the **unrounded value** internally.
-
-**Step 2** calculates the square of the vaccination count.
-
-<BlockMath math="(282{,}367)^2 = 79{,}731{,}122{,}689" />
-
-**Step 3** combines the values under the square root.
-
-<BlockMath math="\begin{aligned} &amp;79731122689-282367 \\ &amp;\quad{}+6932907.88 \\ &amp;=79737773229.88 \end{aligned}" />
-
-**Step 4** gives the final result.
+Compute <InlineMath math="N(282{,}367)" /> in four steps while keeping the **unrounded value** inside intermediate calculations:
 
 <MathContainer>
-  <BlockMath math="R_0\approx79737773229.88" />
-
-  <BlockMath math="N(282367)=285000-\sqrt{R_0}" />
-  <BlockMath math="\approx 285{,}000 - 282{,}378.78" />
-  <BlockMath math="= 2{,}621.22 \approx 2{,}621 \text{ people}" />
+  <BlockMath math="(190.68)^3 \approx 6{,}932{,}907.88" />
+  <BlockMath math="(282{,}367)^2 = 79{,}731{,}122{,}689" />
+  <BlockMath math="R_0 = 79{,}731{,}122{,}689 - 282{,}367 + 6{,}932{,}907.88 \approx 79{,}737{,}773{,}229.88" />
+  <BlockMath math="N(282{,}367) = 285{,}000 - \sqrt{R_0} \approx 285{,}000 - 282{,}378.78 = 2{,}621.22 \approx 2{,}621 \text{ people}" />
 </MathContainer>
 
-### Meaning of the Result
-
-If <InlineMath math="282{,}367" /> people are vaccinated, the supplied formula gives approximately <InlineMath math="2{,}621" /> remaining cases. This result comes only from the simplified formula. Real data is still required for a forecast or a decision about health-resource allocation.
-
-The **initial values do not agree**: the formula gives <InlineMath math="N(0)\approx282367" />, while the population assumptions give <InlineMath math="172878" /> initial cases. This example therefore practices evaluating and questioning a model. The formula result cannot be treated as a forecast for the stated population.
-
-## Limits of the Formula and Model
-
-The value <InlineMath math="2{,}621 \text{ cases}" /> answers the mathematical question for the supplied formula. A real decision would still require independently validated evidence about:
+The formula outputs roughly <InlineMath math="2{,}621" /> remaining cases, yet **the initial values do not agree**: the formula gives <InlineMath math="N(0)\approx 282{,}367" />, while the population assumptions give <InlineMath math="172{,}878" /> initial cases. So <InlineMath math="2{,}621 \text{ cases}" /> answers only the arithmetic question. Real decisions still need independently validated evidence about:
 
 1. Current and projected **hospital capacity**
 2. Available **medical personnel** and workload
 3. **Resource allocation** under several credible scenarios
 4. Uncertainty and a truthful **public communication strategy**
 
-> A limit describes the behavior of a formula. Real data is still needed to determine whether the formula matches actual conditions. State the model's assumptions, valid domain, units, and uncertainty when explaining the calculated result.
+> A limit describes the behavior of a formula, never whether that formula matches real-world data. State assumptions, valid domains, units, and uncertainty whenever you report a modeled number.
 
-## Exercises
+## Evaluating Model Ceilings
 
-Each problem gives a situation and asks for the **value a quantity approaches**. Identify the quantity first, then evaluate the limit.
+Practice identifying the **value a quantity approaches** across three applied models. Name the changing variable first, then evaluate each limit.
 
-1. A pharmaceutical company models cumulative vaccine production with <InlineMath math="P(t) = 50000(1 - e^{-0.1t})" /> for <InlineMath math="t \geq 0" />. Determine the long-term production ceiling predicted by the model.
+1. A pharmaceutical company models cumulative vaccine production for <InlineMath math="t \geq 0" /> with:
 
-2. The modeled cumulative reach of a social-media message is <InlineMath math="I(t) = \frac{100000t}{t + 50}" /> for <InlineMath math="t \geq 0" />. Calculate the limit when <InlineMath math="t \to \infty" /> and explain the long-run reach predicted by the model.
+   <BlockMath math="P(t) = 50000(1 - e^{-0.1t})" />
 
-3. The total cost model for producing <InlineMath math="x" /> masks is <InlineMath math="C(x) = 1000 + 5x + 0.01x^2" />. Determine the marginal-cost function using the limit definition, then compare it with the exact cost of increasing output from <InlineMath math="x" /> to <InlineMath math="x+1" />.
+   Determine the long-term production ceiling predicted by the model.
 
-### Worked Solutions
+2. A simplified model counts the total number of people infected up to time <InlineMath math="t \geq 0" />:
 
-**Problem 1**. The model's **long-term ceiling** is obtained by calculating the limit when <InlineMath math="t \to \infty" />:
+   <BlockMath math="I(t) = \frac{100000t}{t + 50}" />
+
+   Calculate the limit as <InlineMath math="t \to \infty" /> and explain what that value means for the model.
+
+3. The total cost model for producing <InlineMath math="x" /> masks is:
+
+   <BlockMath math="C(x) = 1000 + 5x + 0.01x^2" />
+
+   Determine the marginal-cost function using the limit definition, then compare it with the exact cost of increasing output from <InlineMath math="x" /> to <InlineMath math="x+1" />.
+
+**Problem 1**. The model's **long-term ceiling** comes from taking the limit as <InlineMath math="t \to \infty" />:
 
 <MathContainer>
 <BlockMath math="\lim_{t \to \infty} P(t) = \lim_{t \to \infty} 50000(1 - e^{-0.1t})" />
@@ -261,9 +227,9 @@ Each problem gives a situation and asks for the **value a quantity approaches**.
 <BlockMath math="\begin{aligned}  &amp;= 50000(1 - 0) \\ &amp;= 50000 \text{ vaccine units} \end{aligned}" />
 </MathContainer>
 
-The modeled cumulative production approaches <InlineMath math="50{,}000" /> vaccine units. It does not equal that value at any finite <InlineMath math="t" /> because <InlineMath math="e^{-0.1t}>0" /> for finite <InlineMath math="t" />.
+Modeled cumulative production approaches <InlineMath math="50{,}000" /> vaccine units. It never hits that value at any finite <InlineMath math="t" /> because <InlineMath math="e^{-0.1t}>0" /> for every finite <InlineMath math="t" />.
 
-**Problem 2**. Divide the numerator and denominator by <InlineMath math="t" /> to identify the **term that approaches zero**. This division is valid for <InlineMath math="t>0" />, as required near this limit.
+**Problem 2**. Divide numerator and denominator by <InlineMath math="t" /> to isolate the **term approaching zero**. This division is valid for <InlineMath math="t>0" />:
 
 <MathContainer>
 <BlockMath math="\lim_{t \to \infty} I(t) = \lim_{t \to \infty} \frac{100000t}{t + 50}" />
@@ -271,47 +237,27 @@ The modeled cumulative production approaches <InlineMath math="50{,}000" /> vacc
 <BlockMath math="= \frac{100000}{1 + 0} = 100000 \text{ people}" />
 </MathContainer>
 
-Within the model, cumulative reach approaches <InlineMath math="100{,}000 \text{ people}" /> as time grows. That number is the model's saturation level. A real message may reach a different audience because its conditions can change.
+The modeled total approaches <InlineMath math="100{,}000 \text{ people}" /> as time grows. The chart below shows how the gap shrinks as time grows.
 
-**Problem 3**. Marginal cost is the derivative of the cost function, which can be calculated using the limit definition:
+**Problem 3**. Marginal cost is the derivative of total cost, computed straight from the limit definition:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\text{Marginal Cost} \\ &amp;= \lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} \end{aligned}" />
+<BlockMath math="\begin{aligned} C(x + \Delta x) &amp;= 1000 + 5(x + \Delta x) + 0.01(x + \Delta x)^2 \\ &amp;= 1000 + 5x + 5\Delta x + 0.01x^2 + 0.02x\Delta x + 0.01(\Delta x)^2 \end{aligned}" />
+<BlockMath math="C(x + \Delta x) - C(x) = 5\Delta x + 0.02x\Delta x + 0.01(\Delta x)^2" />
+<BlockMath math="\lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} = \lim_{\Delta x \to 0} (5 + 0.02x + 0.01\Delta x) = 5 + 0.02x" />
 </MathContainer>
 
-**Detailed steps**:
-
-<BlockMath math="\begin{aligned} C(x + \Delta x) &amp;= 1000 + 5(x + \Delta x) \\ &amp;\quad{}+ 0.01(x + \Delta x)^2 \end{aligned}" />
-
-We expand:
-
-<BlockMath math="(x + \Delta x)^2 = x^2 + 2x\Delta x + (\Delta x)^2" />
-
-Then we substitute:
-
-<BlockMath math="\begin{aligned} &amp;C(x + \Delta x) \\ &amp;= 1000 + 5x \\ &amp;\quad{}+ 5\Delta x + 0.01x^2 \\ &amp;\quad{}+ 0.02x\Delta x + 0.01(\Delta x)^2 \end{aligned}" />
-
-So,
+The marginal-cost function is <InlineMath math="C'(x)=5+0.02x" /> currency units per output unit. Compare that with the exact cost of producing one additional whole unit:
 
 <MathContainer>
-<BlockMath math="\begin{aligned} &amp;C(x + \Delta x) - C(x) \\ &amp;= 5\Delta x \\ &amp;\quad{}+ 0.02x\Delta x + 0.01(\Delta x)^2 \end{aligned}" />
-<BlockMath math="\begin{aligned} &amp;\frac{C(x + \Delta x) - C(x)}{\Delta x} \\ &amp;= 5 + 0.02x + 0.01\Delta x \end{aligned}" />
-<BlockMath math="\begin{aligned} &amp;\lim_{\Delta x \to 0} (5 + 0.02x + 0.01\Delta x) \\ &amp;= 5 + 0.02x \end{aligned}" />
+<BlockMath math="C(x+1)-C(x) = 1000 + 5(x+1) + 0.01(x+1)^2 - (1000 + 5x + 0.01x^2)" />
+<BlockMath math="= 5.01 + 0.02x" />
 </MathContainer>
 
-Thus, the marginal-cost function is <InlineMath math="C'(x)=5+0.02x" /> currency units per output unit.
+The derivative sits <InlineMath math="0.01" /> currency unit below the exact one-unit increment, confirming that marginal cost is an instantaneous rate that closely approximates the discrete next-unit cost.
 
-The exact cost of the next whole unit is:
-
-<MathContainer>
-<BlockMath math="C(x+1)-C(x)" />
-<BlockMath math="\begin{aligned}  &amp;=1000 +5(x+1) \\ &amp;\quad{}+0.01(x+1)^2 \\ &amp;\quad{}-(1000+5x+0.01x^2) \end{aligned}" />
-<BlockMath math="=5.01+0.02x" />
-</MathContainer>
-
-The derivative underestimates this particular one-unit increment by <InlineMath math="0.01" /> currency unit. That comparison shows why marginal cost is an instantaneous rate and only an approximation to a discrete next-unit cost.
-
-Problem 2 as a chart: <InlineMath math="I(t) = \frac{100{,}000t}{t + 50}" /> creeps up toward <InlineMath math="100{,}000" />. It is half of that at <InlineMath math="t = 50" />, <InlineMath math="80{,}000" /> at <InlineMath math="t = 200" /> and about <InlineMath math="99{,}010" /> at <InlineMath math="t = 5{,}000" />.
+Track how <InlineMath math="I(t)" /> from Problem 2 climbs in the chart below: it reaches half its limit at <InlineMath math="t = 50" />, <InlineMath math="80{,}000" /> at <InlineMath math="t = 200" />, and about <InlineMath math="99{,}010" /> at <InlineMath math="t = 5{,}000" />.
 
 <BarChart
   title={<>Infections approaching the limit</>}
@@ -320,3 +266,5 @@ Problem 2 as a chart: <InlineMath math="I(t) = \frac{100{,}000t}{t + 50}" /> cre
   data={[50, 100, 200, 500, 1000, 5000].map((x) => ({ name: String(x), value: (100000 * x) / (x + 50) }))}
   chartConfig={{ value: { label: "People", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+The bar heights approach the horizontal ceiling of <InlineMath math="100{,}000" />. The gap stays positive for every finite time because the term <InlineMath math="50/t" /> in the denominator is still positive when <InlineMath math="t>0" />.

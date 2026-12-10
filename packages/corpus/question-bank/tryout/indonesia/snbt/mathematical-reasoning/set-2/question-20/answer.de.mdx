@@ -1,6 +1,20 @@
-Gesucht ist der größte Reihenabstand, der noch mindestens <InlineMath math="336" /> Setzlinge ergibt. Bestimm, wie viele Reihen nötig sind, verteil sie auf die beiden Pflanzstreifen und such dann den größten Abstand, bei dem so viele Reihen in jeden Streifen passen. **Der Kanal zwingt die Reihen in zwei getrennte Bänder**.
+# Gegeben
 
-# Die nötigen Reihen
+- **Pak Dartos Ziel** sind mindestens <InlineMath math="336" /> Setzlinge auf dem <InlineMath math="24\text{ m}\times 15\text{ m}" /> großen Feld, das durch den <InlineMath math="1\text{ m}" /> breiten Kanal in zwei <InlineMath math="7\text{ m}" /> breite Pflanzstreifen geteilt ist.
+- **Unveränderte Regeln**: <InlineMath math="0{,}8\text{ m}" /> Abstand zwischen Setzlingen einer Reihe, mindestens <InlineMath math="1\text{ m}" /> zum Feldrand und mindestens <InlineMath math="0{,}5\text{ m}" /> zum Kanalrand.
+- **Der Reihenabstand** darf für alle Reihen einheitlich als Vielfaches von <InlineMath math="5\text{ cm}" /> gewählt werden.
+
+# Gesucht
+
+Wie groß ist der größte Reihenabstand, der Pak Dartos Ziel noch erfüllt?
+
+# Lösung
+
+> Da der Kanal das Feld in zwei getrennte fünfeinhalb Meter breite Bänder teilt, bieten sechs Reihen pro Band nur fünf Abstände für diese Breite.
+
+Bestimm, wie viele Reihen nötig sind, verteil sie auf die beiden Pflanzstreifen und such dann den größten Abstand, bei dem so viele Reihen in jeden Streifen passen. **Der Kanal zwingt die Reihen in zwei getrennte Bänder**.
+
+## Die nötigen Reihen
 
 Der Abstand innerhalb einer Reihe ändert sich nicht, jede Reihe hat also **weiterhin <InlineMath math="28" /> Setzlinge** auf der Strecke von <InlineMath math="22\text{ m}" />.
 
@@ -8,11 +22,15 @@ Der Abstand innerhalb einer Reihe ändert sich nicht, jede Reihe hat also **weit
 
 Pak Darto braucht mindestens <InlineMath math="12" /> Reihen.
 
-# Die Reihen in jedem Streifen
+## Die Reihen in jedem Streifen
 
-Beide Pflanzstreifen sind gleich breit und haben dieselben Regeln, bei gleichem Reihenabstand passen also gleich viele Reihen hinein. Insgesamt <InlineMath math="12" /> Reihen heißt: **Jeder Streifen braucht mindestens <InlineMath math="6" /> Reihen**. Die Reihen dürfen nur in einem Band von <InlineMath math="7-1-0{,}5=5{,}5" /> Metern liegen.
+Beide Pflanzstreifen sind gleich breit und haben dieselben Regeln, bei gleichem Reihenabstand passen also gleich viele Reihen hinein. Insgesamt <InlineMath math="12" /> Reihen heißt: **Jeder Streifen braucht mindestens <InlineMath math="6" /> Reihen**, und nach Abzug beider Randabstände ergibt sich die nutzbare Bandbreite.
 
-# Der größte Abstand
+<BlockMath math="7-1-0{,}5=5{,}5" />
+
+Jeder Streifen lässt also ein <InlineMath math="5{,}5\text{ m}" /> breites Band frei.
+
+## Der größte Abstand
 
 Sechs Reihen in einem Band bedeuten **<InlineMath math="5" /> Abstände zwischen der ersten und der sechsten Reihe**, und diese fünf Abstände müssen in das Band von <InlineMath math="5{,}5\text{ m}" /> passen.
 
@@ -37,11 +55,20 @@ Das Diagramm zählt die Setzlinge für jeden Reihenabstand von <InlineMath math=
   valueLabel="Setzlinge"
 />
 
-# Kontrolle
+Weil die Reihenzahl in beiden Bändern ganzzahlig sein muss, verliert schon der kleine Schritt auf <InlineMath math="115\text{ cm}" /> in jedem Streifen sofort eine ganze Reihe.
 
-Mit <InlineMath math="d=1{,}1" /> passen in jedes Band <InlineMath math="\lfloor 5{,}5:1{,}1\rfloor+1=6" /> Reihen, insgesamt also <InlineMath math="2\cdot 6\cdot 28=336" /> Setzlinge, genau genug. Mit dem nächsten Vielfachen, <InlineMath math="d=1{,}15" />, passen nur <InlineMath math="\lfloor 5{,}5:1{,}15\rfloor+1=4+1=5" /> Reihen hinein, insgesamt also <InlineMath math="280" /> Setzlinge. **<InlineMath math="110\text{ cm}" /> ist also der letzte Abstand, der noch reicht**.
+## Kontrolle
 
-# Die falschen Optionen
+Prüf <InlineMath math="d=1{,}1\text{ m}" /> und das nächste Vielfache <InlineMath math="d=1{,}15\text{ m}" /> direkt im <InlineMath math="5{,}5\text{ m}" /> breiten Band.
+
+<BlockMath math="\begin{aligned}
+d=1{,}1\text{ m}&:\ \left\lfloor\frac{5{,}5}{1{,}1}\right\rfloor+1=6 \quad\Rightarrow\quad 2\cdot 6\cdot 28=336 \\
+d=1{,}15\text{ m}&:\ \left\lfloor\frac{5{,}5}{1{,}15}\right\rfloor+1=4+1=5 \quad\Rightarrow\quad 2\cdot 5\cdot 28=280
+\end{aligned}" />
+
+**<InlineMath math="110\text{ cm}" /> ist also der letzte Abstand, der noch reicht**.
+
+## Die falschen Optionen
 
 Jede andere Option entsteht, wenn du **eine Abstandsgrenze vergisst**.
 
@@ -50,4 +77,6 @@ Jede andere Option entsteht, wenn du **eine Abstandsgrenze vergisst**.
 - <InlineMath math="130\text{ cm}" /> entsteht, wenn du die Grenze von <InlineMath math="1\text{ m}" /> zum Feldrand übersiehst, dann ist das Band <InlineMath math="6{,}5\text{ m}" /> breit.
 - <InlineMath math="140\text{ cm}" /> entsteht, wenn du beide Grenzen übersiehst und die ganzen <InlineMath math="7\text{ m}" /> nutzt.
 
-Der größte Reihenabstand, der Pak Darto genügt, ist also <InlineMath math="110\text{ cm}" />.
+# Antwort
+
+**Der größte Reihenabstand, der Pak Dartos Ziel erfüllt, beträgt <InlineMath math="110\text{ cm}" />**.

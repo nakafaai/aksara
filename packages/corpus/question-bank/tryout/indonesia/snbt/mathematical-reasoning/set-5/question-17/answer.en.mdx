@@ -1,6 +1,20 @@
-You're looking for the number of healthy packages. The plan: group the packages by their portions of grilled chicken, then for each group **check the calorie limit and the protein limit together**.
+# Given
 
-# Packages with no grilled chicken
+- Every package includes exactly <InlineMath math="1" /> portion of red rice (<InlineMath math="200\text{ kcal}" />, <InlineMath math="4\text{ g}" /> protein) and at least <InlineMath math="1" /> portion of stir-fried vegetables (<InlineMath math="40\text{ kcal}" />, <InlineMath math="2\text{ g}" /> protein).
+- Extra portions can be grilled chicken (<InlineMath math="150\text{ kcal}" />, <InlineMath math="24\text{ g}" /> protein), grilled tempeh (<InlineMath math="100\text{ kcal}" />, <InlineMath math="10\text{ g}" /> protein), or more vegetables, in whole-number portions.
+- A healthy package must stay at **most <InlineMath math="600\text{ kcal}" /> and reach at least <InlineMath math="40\text{ g}" /> of protein**.
+
+# Asked
+
+The number of distinct healthy lunch packages that can be assembled.
+
+# Solution
+
+> Partition all candidate packages by their number of grilled chicken portions, then filter each group against the calorie cap and protein floor together.
+
+Because grilled chicken carries the largest block of both calories and protein, grouping by chicken portions keeps the count clean while we **test the calorie ceiling and protein floor side by side**.
+
+## Packages with no grilled chicken
 
 Rice and one portion of vegetables already hold <InlineMath math="240\text{ kcal}" /> and <InlineMath math="6\text{ g}" /> of protein. Four portions of tempeh bring the calories to <InlineMath math="640\text{ kcal}" />, so there are at most <InlineMath math="3" /> portions of tempeh. Three portions of tempeh give <InlineMath math="540\text{ kcal}" /> and <InlineMath math="36\text{ g}" /> of protein, and only one more portion of vegetables still fits.
 
@@ -8,7 +22,7 @@ Rice and one portion of vegetables already hold <InlineMath math="240\text{ kcal
 
 The protein never reaches <InlineMath math="40\text{ g}" />, so **there is no healthy package without grilled chicken**.
 
-# Packages with one portion of grilled chicken
+## Packages with one portion of grilled chicken
 
 Rice, one portion of chicken and one portion of vegetables hold <InlineMath math="390\text{ kcal}" /> and <InlineMath math="30\text{ g}" /> of protein. That leaves <InlineMath math="210\text{ kcal}" />, and the protein is still <InlineMath math="10\text{ g}" /> short.
 
@@ -20,7 +34,7 @@ Rice, one portion of chicken and one portion of vegetables hold <InlineMath math
 
 With no tempeh, the <InlineMath math="10\text{ g}" /> of protein have to come from <InlineMath math="5" /> extra portions of vegetables, and <InlineMath math="5\cdot40=200\text{ kcal}" /> still fit. **This package with six portions of vegetables is easy to miss**. The group holds <InlineMath math="5" /> packages.
 
-# Packages with two portions of grilled chicken
+## Packages with two portions of grilled chicken
 
 Rice, two portions of chicken and one portion of vegetables hold <InlineMath math="540\text{ kcal}" /> and <InlineMath math="54\text{ g}" /> of protein. The <InlineMath math="60\text{ kcal}" /> left are only enough for **one extra portion of vegetables**, so there are <InlineMath math="2" /> packages. Three portions of chicken already make <InlineMath math="690\text{ kcal}" /> with the rice and the vegetables, so that can't work.
 
@@ -37,7 +51,9 @@ The chart below sums up the three groups. **The group with no chicken is complet
   valueLabel="Packages"
 />
 
-# The tempting wrong options
+The bar counts confirm that **one portion of chicken produces the widest set (<InlineMath math="5" /> packages)**, while skipping chicken leaves no combination able to reach <InlineMath math="40\text{ g}" /> of protein.
+
+## The tempting wrong options
 
 Every other option **loses packages through one mistake**.
 
@@ -46,4 +62,6 @@ Every other option **loses packages through one mistake**.
 - <InlineMath math="4" /> comes from forgetting the <InlineMath math="4\text{ g}" /> of protein in the rice.
 - <InlineMath math="3" /> comes from forgetting the protein in the vegetables.
 
-So there are <InlineMath math="7" /> different healthy packages.
+# Answer
+
+There are **<InlineMath math="7" />** different healthy packages that can be made.

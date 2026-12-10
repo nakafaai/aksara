@@ -37,7 +37,9 @@ function overlapRatio(
   if (smaller < MIN_OVERLAP_WORDS) {
     return 0;
   }
-  const shared = HashSet.size(HashSet.intersection(quoteWords, neighborWords));
+  const shared = HashSet.intersection(quoteWords, neighborWords).pipe(
+    HashSet.size
+  );
   return shared / smaller;
 }
 

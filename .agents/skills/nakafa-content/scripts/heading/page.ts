@@ -10,7 +10,10 @@ import { findBloatedInlineMathFindings } from "#nakafa-content/math/bloated";
 import type { MdxNode } from "#nakafa-content/mdx/parse";
 import { findBlockquoteFindings } from "#nakafa-content/prose/blockquote";
 import { findCohesionFindings } from "#nakafa-content/prose/cohesion";
-import { findDescriptionFindings } from "#nakafa-content/prose/description";
+import {
+  findDescriptionFindings,
+  findTitleMetadataFindings,
+} from "#nakafa-content/prose/description";
 import type { LessonVoiceLocale } from "#nakafa-content/voice/types";
 
 /** One page the outline rules read: a lesson section or an article. */
@@ -49,7 +52,10 @@ function findGenericFindings(page: OutlinePage): HeadingFinding[] {
 export function findPageFindings(page: OutlinePage): HeadingFinding[] {
   return [
     ...(page.kind === "lesson"
-      ? findBudgetFindings(page.locale, page.headings)
+      ? [
+          ...findBudgetFindings(page.locale, page.headings),
+          ...findTitleMetadataFindings(page.tree),
+        ]
       : []),
     ...findDescriptionFindings(page.tree),
     ...findTitleFindings(page.title, page.headings),

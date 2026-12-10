@@ -1,6 +1,16 @@
-Each statement needs its own calculation. The first two are about averages, and for those **each price has to be weighted by its number of tickets**. The last two are about one purchase, so the order is always: price by ticket number, the discount if there are exactly four tickets, then the service fee.
+# Given
 
-# The average of all tickets
+The concert offers **<InlineMath math="150" /> early bird tickets** (<InlineMath math="\text{Rp}120{,}000" />), **<InlineMath math="300" /> presale tickets** (<InlineMath math="\text{Rp}150{,}000" />), and **<InlineMath math="550" /> normal tickets** (<InlineMath math="\text{Rp}200{,}000" />). A purchase of exactly <InlineMath math="4" /> tickets gets <InlineMath math="10\%" /> off its ticket subtotal, plus a <InlineMath math="\text{Rp}5{,}000" /> service fee per transaction.
+
+# Asked
+
+Determine whether each of the four statements about average ticket prices and four-ticket transaction totals is true or false.
+
+# Solution
+
+> Weight every price by its tier size when computing averages, and for four-ticket purchases sum each ticket's own tier price first, take <InlineMath math="10\%" /> off, and then add the service fee.
+
+## The average of all tickets
 
 The total price of all tickets is:
 
@@ -9,7 +19,14 @@ The total price of all tickets is:
 &=173{,}000{,}000
 \end{aligned}" />
 
-The average is <InlineMath math="\tfrac{173{,}000{,}000}{1{,}000}=173{,}000" /> rupiah, which is more than <InlineMath math="\text{Rp}170{,}000" />. The first statement is true. Watch out for the plain average of the three prices, <InlineMath math="\tfrac{120{,}000+150{,}000+200{,}000}{3}\approx156{,}667" />. That value is wrong because **the normal tier holds the most tickets**, so its price must count for more.
+Divide that sum by <InlineMath math="1{,}000" /> tickets for the true average and contrast it with the unweighted mean of the three prices.
+
+<BlockMath math="\begin{aligned}
+\text{weighted average} &: \frac{173{,}000{,}000}{1{,}000}=173{,}000 \\
+\text{plain average of three prices} &: \frac{120{,}000+150{,}000+200{,}000}{3}\approx156{,}667
+\end{aligned}" />
+
+The average is <InlineMath math="\text{Rp}173{,}000" />, above <InlineMath math="\text{Rp}170{,}000" />, so the first statement is true. The plain mean fails because **the normal tier holds the most tickets**, so its price must carry more weight.
 
 The chart below compares the weighted average with the plain average of the three prices. **Only the weighted average passes the <InlineMath math="\text{Rp}170{,}000" /> line**, because the normal tier holds the most tickets.
 
@@ -26,15 +43,20 @@ The chart below compares the weighted average with the plain average of the thre
   valueLabel="Average price (rupiah)"
 />
 
-# The average of the early tickets
+The gap between the two bars (<InlineMath math="\text{Rp}173{,}000" /> versus <InlineMath math="\text{Rp}156{,}667" />) shows how the <InlineMath math="550" /> normal-tier tickets pull the true average clear of <InlineMath math="\text{Rp}170{,}000" />.
 
-For the first <InlineMath math="450" /> tickets, the total price is <InlineMath math="18{,}000{,}000+45{,}000{,}000=63{,}000{,}000" /> rupiah, so:
+## The average of the early tickets
 
-<BlockMath math="\frac{63{,}000{,}000}{450}=140{,}000" />
+For the first <InlineMath math="450" /> tickets, add the early bird and presale totals and divide by <InlineMath math="450" />.
+
+<BlockMath math="\begin{aligned}
+18{,}000{,}000+45{,}000{,}000&=63{,}000{,}000 \\
+\frac{63{,}000{,}000}{450}&=140{,}000
+\end{aligned}" />
 
 The average is **exactly equal to** <InlineMath math="\text{Rp}140{,}000" />, not less than it. The second statement is false.
 
-# The cheapest four ticket purchase
+## The cheapest four ticket purchase
 
 The cheapest purchase of four tickets holds four early bird tickets, for example numbers <InlineMath math="1" /> to <InlineMath math="4" />. It has exactly four tickets, so **the ten percent discount applies**:
 
@@ -45,7 +67,7 @@ The cheapest purchase of four tickets holds four early bird tickets, for example
 
 <InlineMath math="\text{Rp}437{,}000" /> is less than <InlineMath math="\text{Rp}450{,}000" />, so such a purchase really exists. The third statement is true.
 
-# A purchase across a tier limit
+## A purchase across a tier limit
 
 Tickets <InlineMath math="449" /> and <InlineMath math="450" /> are still presale, while <InlineMath math="451" /> and <InlineMath math="452" /> are already normal. **Each ticket is priced by its own number**, and the discount applies because the purchase holds exactly four tickets:
 
@@ -56,4 +78,6 @@ Tickets <InlineMath math="449" /> and <InlineMath math="450" /> are still presal
 
 <InlineMath math="\text{Rp}635{,}000" /> is more than <InlineMath math="\text{Rp}630{,}000" />, so the fourth statement is true. If you forget the service fee, you get exactly <InlineMath math="\text{Rp}630{,}000" />, and the statement looks false.
 
-So the first statement is true, the second is false, the third is true, and the fourth is true.
+# Answer
+
+The verdicts for the four statements in order are **true, false, true, and true**.

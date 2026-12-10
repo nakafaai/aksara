@@ -1,6 +1,20 @@
-Du suchst das Restguthaben nach der größten erlaubten Abhebung. Der Plan: Bestimme das gezählte Gewicht jeder Sorte, addiere den Wert, zieh die Bearbeitungsgebühr ab und achte dabei auf die **Obergrenze von <InlineMath math="\text{Rp}6{.}000" />**, und wähle dann die größte Abhebung, nach der noch mindestens <InlineMath math="\text{Rp}10{.}000" /> übrig bleiben.
+# Gegeben
 
-# Das gezählte Gewicht jeder Sorte
+- Pak Jokos Startguthaben beträgt <InlineMath math="\text{Rp}1{.}000" />.
+- Er bringt <InlineMath math="4{,}8\text{ kg}" /> Dosen (<InlineMath math="\text{Rp}12{.}000/\text{kg}" />), <InlineMath math="6{,}3\text{ kg}" /> Plastikflaschen (<InlineMath math="\text{Rp}4{.}000/\text{kg}" />) und <InlineMath math="8{,}4\text{ kg}" /> nassen Karton (<InlineMath math="\text{Rp}2{.}500/\text{kg}" />, <InlineMath math="20\%" /> Wasserabzug).
+- Jede Sorte wird auf <InlineMath math="0{,}5\text{ kg}" /> abgerundet, die <InlineMath math="10\%" /> Gebühr ist **bei <InlineMath math="\text{Rp}6{.}000" /> gedeckelt**, und Abhebungen erfolgen in Schritten von <InlineMath math="\text{Rp}20{.}000" /> bei mindestens <InlineMath math="\text{Rp}10{.}000" /> Restguthaben.
+
+# Gesucht
+
+Das Restguthaben von Pak Joko nach der größtmöglichen Abhebung.
+
+# Lösung
+
+> Bestimme zuerst die gezählten Massen aller drei Sorten, beachte den Gebührendeckel und prüfe dann die höchste zulässige Abhebung.
+
+Wir werten die drei Sorten getrennt aus, addieren ihre Beträge und berücksichtigen bei der Gebühr die **Obergrenze von <InlineMath math="\text{Rp}6{.}000" />**. Danach prüfen wir, welche Abhebung das Mindestguthaben noch einhält.
+
+## Das gezählte Gewicht jeder Sorte
 
 Jede Sorte wird getrennt gewogen und auf ein Vielfaches von <InlineMath math="0{,}5\text{ kg}" /> abgerundet. Bei nassem Karton werden **zuerst <InlineMath math="20\%" /> abgezogen, erst danach wird gerundet**:
 
@@ -10,7 +24,7 @@ Jede Sorte wird getrennt gewogen und auf ein Vielfaches von <InlineMath math="0{
 \text{nasser Karton} &: 0{,}8 \cdot 8{,}4 = 6{,}72 \to 6{,}5\text{ kg}
 \end{aligned}" />
 
-# Der Wert der Abgabe und die Gebühr
+## Der Wert der Abgabe und die Gebühr
 
 Multipliziere jedes Gewicht mit seinem Preis und addiere:
 
@@ -24,7 +38,7 @@ Multipliziere jedes Gewicht mit seinem Preis und addiere:
 
 <BlockMath math="\text{Guthaben} = 1{.}000 + 94{.}250 - 6{.}000 = 89{.}250" />
 
-# Die größte Abhebung
+## Die größte Abhebung
 
 Eine Abhebung muss ein Vielfaches von <InlineMath math="\text{Rp}20{.}000" /> sein, und **der Rest darf nicht unter <InlineMath math="\text{Rp}10{.}000" /> fallen**. Probiere von oben:
 
@@ -49,7 +63,9 @@ Das Diagramm berechnet das Restguthaben für jedes Vielfache von <InlineMath mat
   valueLabel="Guthaben (Rupiah)"
 />
 
-# Häufige falsche Ergebnisse
+Der Balkenvergleich bestätigt, dass **<InlineMath math="\text{Rp}60{.}000" /> die letzte erlaubte Stufe ist**, denn bei <InlineMath math="\text{Rp}80{.}000" /> sinkt das Guthaben auf <InlineMath math="\text{Rp}9{.}250" /> unter die Mindestlinie.
+
+## Häufige falsche Ergebnisse
 
 Mehrere andere Ergebnisse entstehen aus **einer übersprungenen Regel**:
 
@@ -58,4 +74,6 @@ Mehrere andere Ergebnisse entstehen aus **einer übersprungenen Regel**:
 - <InlineMath math="\text{Rp}14{.}600" /> rundet die Gewichte nicht, sodass die Abgabe <InlineMath math="99{.}600" /> wert ist und <InlineMath math="\text{Rp}80{.}000" /> abgehoben werden.
 - <InlineMath math="\text{Rp}29{.}000" /> rundet den Karton zuerst (<InlineMath math="8{,}0\text{ kg}" />) und zieht erst dann das Wasser ab, was <InlineMath math="6{,}4\text{ kg}" /> ergibt.
 
-Pak Jokos Restguthaben nach dieser Abhebung beträgt also <InlineMath math="\text{Rp}29{.}250" />.
+# Antwort
+
+Pak Jokos Restguthaben nach der Abhebung beträgt **<InlineMath math="\text{Rp}29{.}250" />**.

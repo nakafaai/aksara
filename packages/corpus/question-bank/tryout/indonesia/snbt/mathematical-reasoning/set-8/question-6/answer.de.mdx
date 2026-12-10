@@ -1,6 +1,16 @@
-Jede Aussage braucht ihre eigene Rechnung. Die ersten beiden betreffen Durchschnitte, und dafür **muss jeder Preis mit seiner Ticketzahl gewichtet werden**. Die letzten beiden betreffen einen einzelnen Kauf, die Reihenfolge ist also immer: Preis nach Ticketnummer, Rabatt bei genau vier Tickets, dann die Servicegebühr.
+# Gegeben
 
-# Der Durchschnitt aller Tickets
+Das Konzert bietet **<InlineMath math="150" /> Early-Bird-Tickets** (<InlineMath math="\text{Rp}120{.}000" />), **<InlineMath math="300" /> Presale-Tickets** (<InlineMath math="\text{Rp}150{.}000" />) und **<InlineMath math="550" /> Normaltickets** (<InlineMath math="\text{Rp}200{.}000" />). Ein Kauf mit genau <InlineMath math="4" /> Tickets erhält <InlineMath math="10\%" /> Rabatt auf die Ticketsumme plus <InlineMath math="\text{Rp}5{.}000" /> Servicegebühr pro Kauf.
+
+# Gesucht
+
+Entscheide für jede der vier Aussagen zu Durchschnittspreisen und Endbeträgen von Viererkäufen, ob sie wahr oder falsch ist.
+
+# Lösung
+
+> Gewichte jeden Stufenpreis bei Durchschnitten mit seiner Ticketanzahl und rechne bei Viererkäufen zuerst jede Ticketnummer einzeln zusammen, ziehe <InlineMath math="10\%" /> ab und addiere erst am Ende die Servicegebühr.
+
+## Der Durchschnitt aller Tickets
 
 Die Summe aller Ticketpreise beträgt:
 
@@ -9,7 +19,14 @@ Die Summe aller Ticketpreise beträgt:
 &=173{.}000{.}000
 \end{aligned}" />
 
-Der Durchschnitt ist <InlineMath math="\tfrac{173{.}000{.}000}{1{.}000}=173{.}000" /> Rupiah, also mehr als <InlineMath math="\text{Rp}170{.}000" />. Die erste Aussage ist wahr. Vorsicht beim einfachen Mittel der drei Preise, <InlineMath math="\tfrac{120{.}000+150{.}000+200{.}000}{3}\approx156{.}667" />. Dieser Wert ist falsch, weil **die Normalstufe die meisten Tickets enthält** und ihr Preis deshalb stärker zählen muss.
+Teile diese Summe durch <InlineMath math="1{.}000" /> Tickets für den echten Durchschnitt und stelle ihm das ungewichtete Mittel der drei Stufenpreise gegenüber.
+
+<BlockMath math="\begin{aligned}
+\text{gewichteter Mittelwert} &: \frac{173{.}000{.}000}{1{.}000}=173{.}000 \\
+\text{einfaches Mittel der drei Preise} &: \frac{120{.}000+150{.}000+200{.}000}{3}\approx156{.}667
+\end{aligned}" />
+
+Der Durchschnitt liegt bei <InlineMath math="\text{Rp}173{.}000" />, also über <InlineMath math="\text{Rp}170{.}000" />, weshalb die erste Aussage wahr ist. Das einfache Mittel scheitert, weil **die Normalstufe die meisten Tickets enthält** und stärker ins Gewicht fällt.
 
 Das Diagramm vergleicht den gewichteten Mittelwert mit dem einfachen Mittelwert der drei Preise. **Nur der gewichtete Mittelwert überschreitet die Linie bei <InlineMath math="\text{Rp}170{.}000" />**, weil die Normalstufe die meisten Tickets hat.
 
@@ -26,15 +43,20 @@ Das Diagramm vergleicht den gewichteten Mittelwert mit dem einfachen Mittelwert 
   valueLabel="Durchschnittspreis (Rupiah)"
 />
 
-# Der Durchschnitt der frühen Tickets
+Der Abstand beider Balken (<InlineMath math="\text{Rp}173{.}000" /> gegen <InlineMath math="\text{Rp}156{.}667" />) macht deutlich, wie die <InlineMath math="550" /> Normaltickets den echten Schnitt über <InlineMath math="\text{Rp}170{.}000" /> heben.
 
-Für die ersten <InlineMath math="450" /> Tickets beträgt die Preissumme <InlineMath math="18{.}000{.}000+45{.}000{.}000=63{.}000{.}000" /> Rupiah, also:
+## Der Durchschnitt der frühen Tickets
 
-<BlockMath math="\frac{63{.}000{.}000}{450}=140{.}000" />
+Summiere für die ersten <InlineMath math="450" /> Tickets Early Bird und Presale und teile durch <InlineMath math="450" />.
+
+<BlockMath math="\begin{aligned}
+18{.}000{.}000+45{.}000{.}000&=63{.}000{.}000 \\
+\frac{63{.}000{.}000}{450}&=140{.}000
+\end{aligned}" />
 
 Der Durchschnitt ist **genau gleich** <InlineMath math="\text{Rp}140{.}000" />, nicht kleiner. Die zweite Aussage ist falsch.
 
-# Der billigste Kauf von vier Tickets
+## Der billigste Kauf von vier Tickets
 
 Der billigste Kauf von vier Tickets enthält vier Early-Bird-Tickets, zum Beispiel die Nummern <InlineMath math="1" /> bis <InlineMath math="4" />. Er enthält genau vier Tickets, also **gilt der Rabatt von zehn Prozent**:
 
@@ -45,7 +67,7 @@ Der billigste Kauf von vier Tickets enthält vier Early-Bird-Tickets, zum Beispi
 
 <InlineMath math="\text{Rp}437{.}000" /> ist weniger als <InlineMath math="\text{Rp}450{.}000" />, ein solcher Kauf existiert also. Die dritte Aussage ist wahr.
 
-# Ein Kauf über eine Stufengrenze
+## Ein Kauf über eine Stufengrenze
 
 Die Tickets <InlineMath math="449" /> und <InlineMath math="450" /> sind noch Presale, die Tickets <InlineMath math="451" /> und <InlineMath math="452" /> schon Normal. **Jedes Ticket wird nach seiner eigenen Nummer berechnet**, und der Rabatt gilt, weil der Kauf genau vier Tickets enthält:
 
@@ -56,4 +78,6 @@ Die Tickets <InlineMath math="449" /> und <InlineMath math="450" /> sind noch Pr
 
 <InlineMath math="\text{Rp}635{.}000" /> ist mehr als <InlineMath math="\text{Rp}630{.}000" />, die vierte Aussage ist also wahr. Wer die Servicegebühr vergisst, erhält genau <InlineMath math="\text{Rp}630{.}000" />, und die Aussage scheint falsch.
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte wahr.
+# Antwort
+
+Die Bewertungen der vier Aussagen lauten der Reihe nach **wahr, falsch, wahr und wahr**.

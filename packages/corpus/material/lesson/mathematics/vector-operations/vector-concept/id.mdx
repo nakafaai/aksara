@@ -1,22 +1,24 @@
 
 export const metadata = {
   title: "Konsep Vektor",
-    description: "Baca besar dan arah vektor pada peta angin, lalu nyatakan setiap vektor dengan notasi serta anak panah.",
+  description: "Baca besar dan arah vektor pada peta angin, lalu nyatakan setiap vektor dengan notasi serta anak panah.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-08",
   dateModified: "2026-11-08",
   subject: "Vektor dan Operasinya",
 };
 
-## Besar dan Arah Angin pada Peta Cuaca
+## Panah pada Peta Angin
 
 Bayangkan peta cuaca dengan anak panah yang menunjukkan keadaan angin di berbagai lokasi. Arah setiap panah menunjukkan **ke mana angin bertiup**, sedangkan panjang atau ketebalannya dapat menunjukkan **seberapa cepat angin bertiup**.
 
-Kecepatan angin merupakan **vektor** karena memiliki **besar** dan **arah**. _Besarnya_ adalah laju angin, misalnya <InlineMath math="30 \text{ km/jam}" />, sedangkan _arahnya_ menunjukkan ke mana angin bertiup.
+Kecepatan angin adalah sebuah **vektor** karena memiliki **besar** sekaligus **arah**. _Besarnya_ adalah laju angin, misalnya <InlineMath math="30 \text{ km/jam}" />, sedangkan _arahnya_ memberi tahu ke mana angin bertiup. Tanpa arah, angka <InlineMath math="30 \text{ km/jam}" /> hanyalah besaran skalar.
 
-## Menggambar dan Menulis Vektor
+> Dua angin berkecepatan sama namun bertiup ke arah berbeda mewakili dua vektor yang berbeda, karena besar dan arah sama-sama menentukan identitas sebuah vektor.
 
-Vektor adalah besaran abstrak, tetapi biasanya kita <Highlight>menggambarkannya sebagai ruas garis berarah</Highlight> atau anak panah.
+## Ruas Garis Berarah
+
+Vektor adalah besaran abstrak yang sering kita <Highlight>gambarkan sebagai ruas garis berarah</Highlight>, yaitu sebuah anak panah lurus. Letak titik pangkal dan ujung panah pada bidang koordinat langsung menentukan panjang dan orientasi perpindahannya, sebagaimana tampak pada tiga panah **vektor** berbeda di bawah ini.
 
 <MathVisual
   title={<>Tiga vektor sebagai panah</>}
@@ -46,24 +48,32 @@ Vektor adalah besaran abstrak, tetapi biasanya kita <Highlight>menggambarkannya 
   }}
 />
 
+Ketiga anak panah pada bidang di atas menghubungkan pasangan titik pangkal dan titik ujung berikut:
+
 - **Vektor** <InlineMath math="1" />: Arah vektor dari titik <InlineMath math="(0, 0)" /> ke titik <InlineMath math="(6, 8)" />
 - **Vektor** <InlineMath math="2" />: Arah vektor dari titik <InlineMath math="(5, 2)" /> ke titik <InlineMath math="(1, 1)" />
 - **Vektor** <InlineMath math="3" />: Arah vektor dari titik <InlineMath math="(4, 7)" /> ke titik <InlineMath math="(2, 0)" />
 
-### Komponen Vektor
+### Bagian Anak Panah
 
-Pada anak panah, titik pangkal dan titik ujung menentukan arah serta panjang. Keempat istilah berikut menjelaskan hubungan antara ruas berarah dan vektor yang diwakilinya.
+Pada anak panah, titik pangkal dan titik ujung menentukan arah serta panjang. Keempat istilah berikut menghubungkan ruas berarah dengan vektor yang diwakilinya.
 
 1.  **Titik Pangkal (Initial Point)**: Titik awal vektor.
 2.  **Titik Ujung (Terminal Point)**: Titik akhir vektor, ditandai dengan mata panah.
 3.  **Besar (Magnitude)**: Panjang anak panah melambangkan besar vektor dan juga disebut _panjang vektor_. Besar vektor <InlineMath math="\overrightarrow{AB}" /> dinotasikan dengan <InlineMath math="|\overrightarrow{AB}|" />.
 4.  **Arah (Direction)**: Arah yang ditunjuk oleh mata panah.
 
-Besar vektor adalah panjang panahnya. Untuk panah dari <InlineMath math="A(0, 0)" /> ke <InlineMath math="B(6, 8)" />, langkah mendatar <InlineMath math="6" /> dan langkah tegak <InlineMath math="8" /> membentuk segitiga siku-siku dengan panah sebagai sisi miringnya, jadi <InlineMath math="|\overrightarrow{AB}| = \sqrt{6^2 + 8^2} = 10" />.
+### Panjang Panah di Kisi
+
+Besar vektor adalah panjang panahnya. Untuk panah dari <InlineMath math="A(0, 0)" /> ke <InlineMath math="B(6, 8)" />, langkah mendatar <InlineMath math="6" /> dan langkah tegak <InlineMath math="8" /> membentuk **segitiga siku-siku** dengan panah sebagai sisi miringnya:
+
+<BlockMath math="|\overrightarrow{AB}| = \sqrt{6^2 + 8^2} = 10" />
+
+Diagram berikut memperlihatkan kedua langkah tegak lurus dan sisi miring panah <InlineMath math="\overrightarrow{AB}" /> secara langsung.
 
 <MathVisual
   title={<>Besar <InlineMath math="\overrightarrow{AB}" /> adalah <InlineMath math="10" /></>}
-  description={<>Panah dari titik pangkal <InlineMath math="A(0, 0)" /> ke titik ujung <InlineMath math="B(6, 8)" />, dengan langkah 6 dan 8 yang memberi panjang <InlineMath math="\sqrt{36 + 64} = 10" />.</>}
+  description={<>Panah dari titik pangkal <InlineMath math="A(0, 0)" /> ke titik ujung <InlineMath math="B(6, 8)" />, dengan langkah <InlineMath math="6" /> dan <InlineMath math="8" /> yang memberi panjang <InlineMath math="\sqrt{36 + 64} = 10" />.</>}
   labels={{
     ab: <InlineMath math="|\overrightarrow{AB}| = 10" />,
     run: <InlineMath math="6" />,
@@ -93,17 +103,21 @@ Besar vektor adalah panjang panahnya. Untuk panah dari <InlineMath math="A(0, 0)
   }}
 />
 
-### Notasi Vektor
+Langkah <InlineMath math="6" /> ke kanan dan <InlineMath math="8" /> ke atas selalu mengunci panjang panah pada <InlineMath math="10" />, di titik pangkal mana pun panah ini digambar.
 
-Ada beberapa cara menuliskan vektor:
+## Simbol Baku Vektor
 
-1.  **Dua Huruf Kapital dengan Panah di Atas**: Menunjukkan titik pangkal dan titik ujung. Contoh: <InlineMath math="\overrightarrow{AB}" />, artinya vektor dari titik <InlineMath math="A" /> ke titik <InlineMath math="B" />.
-2.  **Satu Huruf Kecil dengan Panah di Atas**: Contoh: <InlineMath math="\vec{a}" />.
-3.  **Satu Huruf Kecil yang Dicetak Tebal**: Contoh: <InlineMath math="\mathbf{a}" /> atau <InlineMath math="\mathbf{v}" />.
+Ada tiga cara umum untuk menuliskan **notasi vektor** dalam persamaan dan teks matematika:
 
-## Latihan
+1.  **Dua Huruf Kapital dengan Panah di Atas**: Menunjukkan titik pangkal dan titik ujung secara berurutan. Contoh: <InlineMath math="\overrightarrow{AB}" />, artinya vektor dari titik <InlineMath math="A" /> ke titik <InlineMath math="B" />.
+2.  **Satu Huruf Kecil dengan Panah di Atas**: Dipakai saat kita menulis tangan atau tidak perlu menamai kedua titik ujungnya. Contoh: <InlineMath math="\vec{a}" />.
+3.  **Satu Huruf Kecil yang Dicetak Tebal**: Lazim dipakai dalam buku teks dan cetakan ilmiah. Contoh: <InlineMath math="\mathbf{a}" /> atau <InlineMath math="\mathbf{v}" />.
 
-Apakah diagram di bawah ini mewakili satu anak panah vektor? Jelaskan alasannya.
+Pakai notasi dua huruf saat letak pangkal dan ujung perlu terlihat jelas, atau notasi satu huruf saat kita hanya menyoroti perpindahannya.
+
+## Ciri Anak Panah Vektor
+
+Bandingkan ketiga bentuk pada diagram berikut untuk melihat syarat apa saja yang dilanggar ketika sebuah gambar gagal mewakili satu anak panah vektor.
 
 <MathVisual
   title={<>Tiga bentuk yang bukan satu vektor</>}
@@ -137,10 +151,10 @@ Apakah diagram di bawah ini mewakili satu anak panah vektor? Jelaskan alasannya.
 Dalam bentuk yang ditampilkan, ketiga bentuk bukan **representasi baku** dari satu vektor:
 
 1. **Bentuk <InlineMath math="1" />**: Garis patah yang tersusun dari beberapa ruas menunjukkan sebuah lintasan. Perpindahan bersihnya tetap dapat dinyatakan dengan satu anak panah dari titik awal ke titik akhir.
-2. **Bentuk <InlineMath math="2" />**: Garis patah tersebut juga menunjukkan lintasan dengan beberapa ruas. Satu anak panah vektor seharusnya menghubungkan titik awal langsung ke titik akhir.
+2. **Bentuk <InlineMath math="2" />**: Garis patah ini juga menunjukkan lintasan dengan beberapa ruas. Satu anak panah vektor seharusnya menghubungkan titik awal langsung ke titik akhir.
 3. **Bentuk <InlineMath math="3" />**: Ruas garis memiliki mata panah di kedua ujung sehingga tidak memilih satu orientasi. Satu vektor harus mempunyai satu titik pangkal dan satu titik ujung.
 
-Representasi baku satu vektor dengan anak panah memiliki ciri-ciri:
+Representasi baku satu vektor dengan anak panah memiliki tiga ciri utama:
 
 - Berupa satu ruas garis lurus
 - Memiliki satu arah yang ditunjukkan oleh mata panah

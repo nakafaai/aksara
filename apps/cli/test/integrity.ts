@@ -34,7 +34,10 @@ const FIXED_TEXTS = HashMap.fromIterable([
 
 /** Serves one fixed text and fails for any path outside the fixture. */
 export function readFixedText(absolutePath: string) {
-  const text = Option.getOrUndefined(HashMap.get(FIXED_TEXTS, absolutePath));
+  const text = FIXED_TEXTS.pipe(
+    HashMap.get(absolutePath),
+    Option.getOrUndefined
+  );
   return text === undefined
     ? Effect.die(`Unexpected read outside the fixed fixture: ${absolutePath}`)
     : Effect.succeed(text);

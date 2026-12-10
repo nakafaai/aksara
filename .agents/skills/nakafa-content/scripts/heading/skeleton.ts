@@ -38,7 +38,10 @@ export function findSkeletonFindings(
         return index;
       }
       const key = `${page.page.locale}\u0000${signature}`;
-      const known = Option.getOrElse(HashMap.get(index, key), () => []);
+      const known = index.pipe(
+        HashMap.get(key),
+        Option.getOrElse((): readonly string[] => [])
+      );
       return HashMap.set(index, key, Arr.append(known, page.file));
     }
   );
@@ -50,12 +53,10 @@ export function findSkeletonFindings(
     (page): readonly (readonly [string, HeadingFinding])[] => {
       const tail = scaffoldTail(page.page.locale, page.page.headings);
       const signature = tailSignature(page);
-      const others = Arr.filter(
-        Option.getOrElse(
-          HashMap.get(byTail, `${page.page.locale}\u0000${signature}`),
-          () => []
-        ),
-        (file) => file !== page.file
+      const others = byTail.pipe(
+        HashMap.get(`${page.page.locale}\u0000${signature}`),
+        Option.getOrElse((): readonly string[] => []),
+        Arr.filter((file) => file !== page.file)
       );
       const [first] = tail;
       if (first === undefined || others.length === 0) {

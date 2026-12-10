@@ -7,15 +7,19 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Perubahan Asas Berulang Mengekalkan Nilai Eigen
+## Perubahan Asas Lelaran QR
 
-Algoritma <InlineMath math="\mathrm{QR}" /> mengira semua nilai eigen bagi matriks segi empat sama melalui perubahan asas yang berulang. Setiap langkah menghasilkan <Highlight>matriks serupa</Highlight>, jadi nilai eigennya kekal sama. Lelaran ini menuju ke bentuk pepenjuru atau bentuk Schur, dan di situ kamu boleh membaca nilai eigen daripada unsur pepenjuru atau blok pepenjuru yang kecil. Untuk menumpu, lelaran ini memerlukan strategi anjakan dan deflasi yang sesuai.
+Algoritma <InlineMath math="\mathrm{QR}" /> mengira semua nilai eigen bagi matriks segi empat sama melalui perubahan asas yang berulang. Setiap langkah menghasilkan <Highlight>matriks serupa</Highlight>, jadi nilai eigennya kekal sama sementara matriks menuju ke bentuk pepenjuru atau bentuk Schur supaya kamu boleh membacanya terus.
 
-Versi di bawah ialah lelaran <InlineMath math="\mathrm{QR}" /> tanpa anjakan. Penyelesai nilai eigen dalam perisian sebenar turut menggunakan anjakan, menurunkan matriks kepada bentuk Hessenberg, dan mendeflasikan blok yang sudah menumpu supaya pengiraan lebih laju dan lebih boleh dipercayai dari segi berangka.
+Versi di bawah ialah lelaran <InlineMath math="\mathrm{QR}" /> tanpa anjakan. Penyelesai nilai eigen dalam perisian sebenar menambah anjakan, menurunkan matriks kepada bentuk Hessenberg, dan mendeflasikan blok yang sudah menumpu supaya pengiraan lebih laju dan stabil.
 
-## Satu Lelaran QR
+## Mekanisme Langkah QR
 
-Untuk ujian deflasi di bawah, turunkan dahulu matriks itu melalui keserupaan uniter kepada **bentuk Hessenberg atas**, iaitu bentuk yang semua unsurnya di bawah subpepenjuru pertama bernilai sifar. Mulakan lelaran dengan matriks tersebut. Dalam contoh <InlineMath math="2\times2" /> di bawah, syarat ini sudah dipenuhi.
+Setiap lelaran memfaktorkan matriks semasa kepada dua faktor lalu mendarabnya dalam susunan terbalik. Pertukaran ringkas ini menjalankan **perubahan asas uniter** yang mengunci semua nilai eigen sambil mengecilkan unsur luar pepenjuru.
+
+### Satu Langkah QR
+
+Untuk ujian deflasi di bawah, turunkan dahulu matriks itu melalui keserupaan uniter kepada **bentuk Hessenberg atas**, iaitu bentuk yang semua unsurnya di bawah subpepenjuru pertama bernilai sifar. Mulakan lelaran dengan matriks hasil penurunan ini. Dalam contoh <InlineMath math="2\times2" /> di bawah, syarat ini sudah dipenuhi.
 
 1. Mulakan dengan <InlineMath math="A_0=A" />.
 
@@ -33,7 +37,7 @@ Untuk ujian deflasi di bawah, turunkan dahulu matriks itu melalui keserupaan uni
 
 Di sini <InlineMath math="\tau" /> ialah toleransi yang dipilih mengikut kepersisan berangka dan skala masalah. Melihat perubahan kecil pada pepenjuru sahaja tidak cukup sebagai ujian untuk berhenti, kerana matriks itu mungkin masih mempunyai unsur yang besar di bawah pepenjuru.
 
-## Sebab Nilai Eigen Kekal Sama
+### Spektrum Kekal Sama
 
 Oleh sebab <InlineMath math="Q_k" /> uniter, <InlineMath math="Q_k^{*}Q_k=I" />. Gantikan <InlineMath math="R_k=Q_k^{*}A_k" /> ke dalam hasil darab terbalik, dan kamu dapat
 
@@ -44,7 +48,13 @@ Oleh sebab <InlineMath math="Q_k" /> uniter, <InlineMath math="Q_k^{*}Q_k=I" />.
 
 <InlineMath math="A_{k+1}" /> serupa secara uniter dengan <InlineMath math="A_k" />. <Highlight>Matriks serupa mempunyai polinomial ciri yang sama</Highlight>, jadi nilai eigennya juga sama. Setiap langkah <InlineMath math="\mathrm{QR}" /> menyatakan transformasi linear yang sama dalam koordinat baharu.
 
-Untuk matriks simetri <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> daripada contoh lengkap di bawah, unsur pepenjuru <InlineMath math="A_k" /> ialah <InlineMath math="3-\tfrac2{9^k+1}" /> dan <InlineMath math="1+\tfrac2{9^k+1}" />. Kedua-duanya berubah pada setiap langkah, tetapi hasil tambahnya kekal <InlineMath math="\operatorname{tr}A_k=4" />, kerana setiap <InlineMath math="A_k" /> serupa dengan <InlineMath math="A_0" />.
+> Membalikkan <InlineMath math="Q_kR_k" /> menjadi <InlineMath math="R_kQ_k" /> hanya memutarkan kerangka koordinat tanpa mengherotkan panjang atau arah eigen. Seluruh spektrum kekal terpaku sambil gandingan luar pepenjuru beransur pudar.
+
+Ambil matriks simetri permulaan daripada contoh lengkap di bawah:
+
+<BlockMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+Pada langkah <InlineMath math="k" />, unsur pepenjuru <InlineMath math="A_k" /> ialah <InlineMath math="3-\tfrac2{9^k+1}" /> dan <InlineMath math="1+\tfrac2{9^k+1}" />. Kedua-duanya berubah pada setiap langkah, tetapi hasil tambahnya kekal <InlineMath math="\operatorname{tr}A_k=4" /> kerana setiap <InlineMath math="A_k" /> serupa dengan <InlineMath math="A_0" />.
 
 <ScatterDiagram
   title={<>Unsur pepenjuru <InlineMath math="A_k" /> menuju ke <InlineMath math="3" /> dan <InlineMath math="1" /></>}
@@ -81,7 +91,9 @@ Untuk matriks simetri <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}
   ]}
 />
 
-## Bentuk Hasil Penumpuan Lelaran
+Kedua-dua siri bermula pada <InlineMath math="2" /> lalu berpisah secara simetri: pada <InlineMath math="k=1" /> nilainya sudah mencapai <InlineMath math="2.8" /> dan <InlineMath math="1.2" />, dan pada <InlineMath math="k=3" /> kedua-duanya berada dalam lingkungan <InlineMath math="0.003" /> daripada <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap kenaikan pada lengkung atas sepadan dengan penurunan yang sama pada lengkung bawah, jadi hasil tambahnya kekal <InlineMath math="4" />.
+
+## Bentuk Schur Hasil Lelaran
 
 Bentuk akhirnya bergantung pada matriks itu dan **sistem nombor** yang digunakan.
 
@@ -117,7 +129,9 @@ Dalam contoh lengkap di bawah, unsur luar pepenjuru <InlineMath math="A_k" /> me
   chartConfig={{ value: { label: "Magnitud luar pepenjuru", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
-## Contoh Lengkap Matriks Simetri
+Setiap bar susut kepada kira-kira satu pertiga daripada bar sebelumnya, turun daripada <InlineMath math="1" /> pada <InlineMath math="k=0" /> kepada <InlineMath math="3/5" /> pada <InlineMath math="k=1" /> dan di bawah <InlineMath math="0.003" /> pada <InlineMath math="k=6" />. Lebih besar jurang antara magnitud nilai eigen, lebih cepat unsur luar pepenjuru lenyap.
+
+## Arah Eigen Matriks Simetri
 
 Pertimbangkan matriks simetri
 
@@ -136,7 +150,9 @@ Satu pemfaktoran <InlineMath math="\mathrm{QR}" /> diikuti pendaraban terbalik m
 
 Pepenjuru had ini mengandungi nilai eigen <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap lelaran serupa dengan <InlineMath math="A_0" />, jadi nilai-nilai ini memang milik matriks asal.
 
-Untuk matriks ini, vektor eigen <InlineMath math="A_k" /> bagi nilai eigen <InlineMath math="3" /> menghala sepanjang <InlineMath math="(3^k,1)^T" />, dan vektor eigen bagi <InlineMath math="1" /> berserenjang dengannya. Zum ke dalam paparan di bawah: arah eigen <InlineMath math="A_0" /> condong sebanyak <InlineMath math="45^\circ" />, kemudian <InlineMath math="A_1" /> dan <InlineMath math="A_2" /> memutarkannya lebih dekat kepada paksi, sehinggalah pada had <InlineMath math="\operatorname{diag}(3,1)" /> arah itu terletak tepat pada paksi. Nilai eigen tidak pernah berubah, kerana setiap langkah ialah keserupaan <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" />. Hanya arahnya yang berputar, dan unsur luar pepenjuru <InlineMath math="2\cdot3^k/(9^k+1)" /> mengecil daripada <InlineMath math="1" /> kepada <InlineMath math="3/5" /> dan kemudian <InlineMath math="9/41" />.
+Untuk matriks ini, vektor eigen <InlineMath math="A_k" /> bagi nilai eigen <InlineMath math="3" /> menghala sepanjang <InlineMath math="(3^k,1)^T" />, dan vektor eigen bagi <InlineMath math="1" /> berserenjang dengannya. Oleh sebab setiap langkah ialah keserupaan <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" />, nilai eigen tidak pernah berubah dan hanya arahnya yang berputar.
+
+Zum ke dalam paparan di bawah: arah eigen <InlineMath math="A_0" /> bermula pada condongan <InlineMath math="45^\circ" />, kemudian <InlineMath math="A_1" /> dan <InlineMath math="A_2" /> memutarkannya lebih dekat kepada paksi koordinat. Pada masa yang sama, unsur luar pepenjuru <InlineMath math="2\cdot3^k/(9^k+1)" /> mengecil daripada <InlineMath math="1" /> kepada <InlineMath math="3/5" /> dan kemudian kepada <InlineMath math="9/41" />.
 
 <MathVisual
   title={<>Lelaran <InlineMath math="\mathrm{QR}" /> memutarkan arah eigen ke atas paksi</>}
@@ -170,3 +186,5 @@ Untuk matriks ini, vektor eigen <InlineMath math="A_k" /> bagi nilai eigen <Inli
     "limit": <InlineMath math="A_\infty" />,
   }}
 />
+
+Setiap pasangan segmen berwarna mengekalkan sudut tepat <InlineMath math="90^\circ" /> ketika berputar daripada pepenjuru <InlineMath math="45^\circ" /> pada <InlineMath math="A_0" /> melalui <InlineMath math="A_1" /> dan <InlineMath math="A_2" /> tepat ke atas paksi mengufuk dan menegak pada <InlineMath math="A_\infty" />. Dari segi geometri, lelaran <InlineMath math="\mathrm{QR}" /> menjajarkan paksi koordinat dengan vektor eigen tanpa pernah mengubah faktor skalanya.

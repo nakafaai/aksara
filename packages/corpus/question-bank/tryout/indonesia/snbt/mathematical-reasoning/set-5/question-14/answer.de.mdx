@@ -1,6 +1,20 @@
-Du suchst das erste Datum, an dem die Familie ohne Hauptvolumen herunterlädt. Der Plan: Addiere Tag für Tag nur die Downloads, die **Hauptvolumen verbrauchen**, bis die Summe <InlineMath math="100\text{ GB}" /> erreicht, und prüfe dann, was genau an dieser Grenze passiert.
+# Gegeben
 
-# Downloads, die Volumen verbrauchen
+- Der Kilat-Tarif startet am Dienstag, dem <InlineMath math="1" />., mit vollen <InlineMath math="100\text{ GB}" /> Hauptvolumen und ohne Booster.
+- Täglich lädt die Familie <InlineMath math="3\text{ GB}" /> in den Nachtstunden herunter (ohne Verbrauch vom Hauptvolumen).
+- Tagsüber lädt sie **<InlineMath math="4\text{ GB}" /> an Werktagen und <InlineMath math="12\text{ GB}" /> an Samstagen und Sonntagen**, und nach Verbrauch des Hauptvolumens sinkt die Geschwindigkeit auf <InlineMath math="8\text{ Mbps}" />.
+
+# Gesucht
+
+Das erste Datum, an dem die Familie mit <InlineMath math="8\text{ Mbps}" /> herunterlädt.
+
+# Lösung
+
+> Summiere nur die Tagesdownloads in vollen Sieben-Tage-Blöcken und prüfe genau, wann die Grenze von einhundert Gigabyte erreicht wird.
+
+Wir erfassen ausschließlich die Tagesdownloads, die **Hauptvolumen verbrauchen**, und lassen die freien Nachtstunden außen vor. Über den Wochenverbrauch verfolgen wir dann die einzelnen Tage rund um <InlineMath math="100\text{ GB}" />.
+
+## Downloads mit Volumenverbrauch
 
 Downloads in den Nachtstunden verbrauchen kein Hauptvolumen, also **zählen die <InlineMath math="3\text{ GB}" /> pro Nacht nicht mit**. Es zählen nur <InlineMath math="4\text{ GB}" /> an Werktagen und <InlineMath math="12\text{ GB}" /> am Wochenende. Weil der <InlineMath math="1" />. ein Dienstag ist, läuft die erste Woche von Dienstag bis Montag:
 
@@ -13,7 +27,7 @@ Downloads in den Nachtstunden verbrauchen kein Hauptvolumen, also **zählen die 
 
 Alle <InlineMath math="7" /> Tage wächst der Verbrauch um <InlineMath math="44\text{ GB}" />, am Ende des <InlineMath math="14" />. sind es also <InlineMath math="88\text{ GB}" />.
 
-# Das Datum, an dem das Volumen endet
+## Ende des Hauptvolumens
 
 Mach ab dem <InlineMath math="15" />. weiter, einem Dienstag:
 
@@ -39,16 +53,24 @@ Das Diagramm summiert das verbrauchte Hauptkontingent bis zum Ende jedes Datums.
   valueLabel="Verbrauch (GB)"
 />
 
-# Der erste langsame Download
+Die kumulierten Balken zeigen, dass **das Hauptvolumen genau am Ende des <InlineMath math="17" />. erschöpft ist**, sodass die Drosselung erst am nächsten Tag einsetzt.
+
+## Der erste langsame Download
 
 Der <InlineMath math="18" />. ist ein Freitag. Sein Nachtdownload (00.00 bis 06.00) läuft weiter mit <InlineMath math="40\text{ Mbps}" />. Sein Download tagsüber beginnt ohne Hauptvolumen, also ist **das der erste Download mit <InlineMath math="8\text{ Mbps}" />**.
 
-# Häufige falsche Antworten
+## Häufige falsche Antworten
 
 Einige andere Antworten entstehen durch **falsches Aufaddieren**:
 
 - Der <InlineMath math="17" />. entsteht, wenn du den Tag, an dem das Volumen endet, schon als langsam zählst, obwohl das Volumen erst genau am Ende des Downloads an diesem Tag aufgebraucht ist.
 - Der <InlineMath math="12" />. entsteht, wenn die Nachtdownloads mitgezählt werden: <InlineMath math="7\text{ GB}" /> pro Werktag und <InlineMath math="15\text{ GB}" /> pro Wochenendtag.
-- Der <InlineMath math="16" />. entsteht mit dem Durchschnitt von <InlineMath math="\tfrac{44}{7}\text{ GB}" /> pro Tag: <InlineMath math="100 : \tfrac{44}{7} \approx 15{,}9" />, aufgerundet. Der Durchschnitt übersieht die Reihenfolge von Werktagen und Wochenende.
+- Der <InlineMath math="16" />. entsteht, wenn man mit dem Tagesdurchschnitt von <InlineMath math="\tfrac{44}{7}\text{ GB}" /> teilt und aufrundet:
 
-Die Familie von Pak Dedi lädt also am <InlineMath math="18" />. zum ersten Mal mit <InlineMath math="8\text{ Mbps}" /> herunter.
+  <BlockMath math="100 : \frac{44}{7} \approx 15{,}9" />
+
+  Dieser Durchschnitt übersieht die tatsächliche Reihenfolge von Werktagen und Wochenende.
+
+# Antwort
+
+Die Familie von Pak Dedi lädt zum ersten Mal am **Datum <InlineMath math="18" />** mit <InlineMath math="8\text{ Mbps}" /> herunter.

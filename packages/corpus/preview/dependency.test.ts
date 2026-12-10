@@ -52,7 +52,7 @@ function discoverReal(
 function sourceLayer(sources: HashMap.HashMap<string, string>) {
   return FileSystem.layerNoop({
     readFileString: (path) => {
-      const source = Option.getOrUndefined(HashMap.get(sources, path));
+      const source = sources.pipe(HashMap.get(path), Option.getOrUndefined);
       if (source !== undefined) {
         return Effect.succeed(source);
       }

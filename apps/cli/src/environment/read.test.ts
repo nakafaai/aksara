@@ -238,10 +238,9 @@ describe("production environment", () => {
       const { productionValues } = yield* makeEnvironmentFixture;
       const withoutOutput = MutableHashMap.fromIterable(productionValues);
       MutableHashMap.remove(withoutOutput, "NAKAFA_DEPLOY_OUTPUT");
-      const none = MutableHashMap.set(
-        MutableHashMap.fromIterable(withoutOutput),
-        "NAKAFA_DEPLOY_SURFACE",
-        "none"
+      const none = withoutOutput.pipe(
+        MutableHashMap.fromIterable,
+        MutableHashMap.set("NAKAFA_DEPLOY_SURFACE", "none")
       );
       const environment = yield* provideConfig(
         Effect.gen(function* () {
@@ -257,10 +256,9 @@ describe("production environment", () => {
         variable: "NAKAFA_DEPLOY_OUTPUT",
       });
 
-      const unknown = MutableHashMap.set(
-        MutableHashMap.fromIterable(productionValues),
-        "NAKAFA_DEPLOY_SURFACE",
-        "absent"
+      const unknown = productionValues.pipe(
+        MutableHashMap.fromIterable,
+        MutableHashMap.set("NAKAFA_DEPLOY_SURFACE", "absent")
       );
       expect(yield* rejectProduction(unknown)).toMatchObject({
         _tag: "ProductionEnvironmentError",

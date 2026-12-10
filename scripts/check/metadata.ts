@@ -97,9 +97,9 @@ function collisionFindings(
       continue;
     }
     const bucketKey = `${doc.locale}\0${key}`;
-    const existing = Option.getOrElse(
-      MutableHashMap.get(buckets, bucketKey),
-      (): readonly SeoDocument[] => []
+    const existing = buckets.pipe(
+      MutableHashMap.get(bucketKey),
+      Option.getOrElse((): readonly SeoDocument[] => [])
     );
     MutableHashMap.set(buckets, bucketKey, Arr.append(existing, doc));
   }

@@ -135,7 +135,9 @@ export function checkoutLayer(files: Iterable<File>) {
         );
       },
       readFileString: (file) =>
-        Effect.fromOption(HashMap.get(contents, file)).pipe(
+        contents.pipe(
+          HashMap.get(file),
+          Effect.fromOption,
           Effect.mapError(() => missing("readFileString", file))
         ),
     }),

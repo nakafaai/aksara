@@ -1,6 +1,18 @@
-Gesucht ist der günstigste Fahrplan für <InlineMath math="100" /> Teilnehmende. Zwei Dinge sind begrenzt: **es muss genug Sitzplätze geben**, und **jede Fahrt muss spätestens um 08.30 Uhr ankommen**. Der Plan: Zähl zuerst, wie viele Fahrten noch rechtzeitig ankommen, und such dann unter diesen Fahrten die günstigste Kombination.
+# Gegeben
 
-# Fahrten, die noch rechtzeitig ankommen
+Verfügbar sind <InlineMath math="1" /> Bus (<InlineMath math="30" /> Plätze, <InlineMath math="25" /> Minuten je Richtung, <InlineMath math="\text{Rp}150{.}000{,}00" /> pro Fahrt) und <InlineMath math="2" /> Kleinbusse (<InlineMath math="14" /> Plätze, <InlineMath math="20" /> Minuten je Richtung, <InlineMath math="\text{Rp}65{.}000{,}00" /> pro Fahrt).
+
+**Alle Fahrzeuge stehen ab 07.00 Uhr am Bahnhof bereit**, um <InlineMath math="100" /> Teilnehmende bis spätestens 08.30 Uhr zum Saal zu bringen. Bezahlt wird nur die Hinfahrt.
+
+# Gesucht
+
+Wie hoch sind die geringsten Shuttlekosten, damit alle <InlineMath math="100" /> Teilnehmenden spätestens um 08.30 Uhr ankommen?
+
+# Lösung
+
+> Bestimme zuerst, wie viele Bus- und Kleinbusfahrten noch bis 08.30 Uhr ankommen können, und prüfe dann alle Kombinationen innerhalb dieser Grenzen auf mindestens hundert Sitzplätze und niedrigste Kosten.
+
+## Rechtzeitige Fahrten
 
 Ein Fahrzeug fährt hin und zurück, also liegt zwischen zwei Abfahrten die doppelte Fahrzeit. Der Bus fährt alle <InlineMath math="50" /> Minuten los, jeder Kleinbus alle <InlineMath math="40" /> Minuten.
 
@@ -15,7 +27,7 @@ Ein Fahrzeug fährt hin und zurück, also liegt zwischen zwei Abfahrten die dopp
 
 Also **schafft der Bus höchstens zwei Fahrten**, und jeder Kleinbus ebenfalls höchstens zwei. Bei zwei Kleinbussen sind das höchstens <InlineMath math="4" /> Kleinbusfahrten.
 
-# Die günstigste Kombination
+## Die günstigste Kombination
 
 Angenommen, es gibt <InlineMath math="b" /> Busfahrten und <InlineMath math="m" /> Kleinbusfahrten mit <InlineMath math="b\le2" /> und <InlineMath math="m\le4" />. Die Plätze müssen reichen: <InlineMath math="30b+14m\ge100" />. Probier jeden Wert von <InlineMath math="b" /> aus.
 
@@ -45,7 +57,9 @@ Das Diagramm zählt die Sitzplätze mehrerer Fahrtpläne, die noch pünktlich an
   valueLabel="Sitzplätze"
 />
 
-# Die falschen Antworten
+Das Diagramm bestätigt, dass nur Pläne mit <InlineMath math="2" /> Busfahrten die Linie bei <InlineMath math="100" /> überschreiten und <InlineMath math="3" /> Kleinbusfahrten bereits ohne vierte Fahrt ausreichen.
+
+## Die falschen Antworten
 
 Die anderen Antworten **vergessen die Zeitgrenze oder suchen nicht nach der günstigsten Kombination**.
 
@@ -54,4 +68,6 @@ Die anderen Antworten **vergessen die Zeitgrenze oder suchen nicht nach der gün
 - <InlineMath math="\text{Rp}520{.}000{,}00" /> nimmt <InlineMath math="8" /> Kleinbusfahrten, weil ein Kleinbusplatz billiger ist, aber das ist weder rechtzeitig noch am günstigsten.
 - <InlineMath math="\text{Rp}560{.}000{,}00" /> nutzt alle rechtzeitigen Fahrten, obwohl eine Kleinbusfahrt überflüssig ist.
 
-Am günstigsten kommen die <InlineMath math="100" /> Teilnehmenden also für <InlineMath math="\text{Rp}495{.}000{,}00" /> bis 08.30 Uhr an.
+# Antwort
+
+**Die geringsten Shuttlekosten für <InlineMath math="100" /> Teilnehmende mit Ankunft bis 08.30 Uhr betragen <InlineMath math="\text{Rp}495{.}000{,}00" />**.

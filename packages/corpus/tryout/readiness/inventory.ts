@@ -67,7 +67,10 @@ function countBy(values: readonly string[]) {
     MutableHashMap.set(
       counts,
       value,
-      Option.getOrElse(MutableHashMap.get(counts, value), () => 0) + 1
+      counts.pipe(
+        MutableHashMap.get(value),
+        Option.getOrElse(() => 0)
+      ) + 1
     );
   }
   return counts;
@@ -100,8 +103,10 @@ const validateCoverage = Effect.fn("AksaraCorpus.validateReadinessCoverage")(
     }
     for (const { editorialMinimum, key } of requirements) {
       yield* validateReadinessField(
-        Option.getOrElse(MutableHashMap.get(actualCounts, key), () => 0) >=
-          editorialMinimum
+        actualCounts.pipe(
+          MutableHashMap.get(key),
+          Option.getOrElse(() => 0)
+        ) >= editorialMinimum
           ? "covered"
           : "missing",
         "covered",

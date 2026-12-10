@@ -38,6 +38,15 @@ layer(NodeServices.layer)("curriculum route projection", (it) => {
       const sitemapRoutes = Arr.filter(routes, ({ sitemap }) => sitemap);
       const locales = ["de", "en", "id", "ms"] as const;
       expect(roots).toHaveLength(28);
+      expect(
+        Arr.every(
+          roots,
+          ({ description }) =>
+            description !== undefined &&
+            description.length >= 80 &&
+            description.length <= 165
+        )
+      ).toBe(true);
       for (const locale of locales) {
         for (const share of [routes, materialRoutes, sitemapRoutes]) {
           expect(
@@ -153,7 +162,11 @@ layer(NodeServices.layer)("curriculum route projection", (it) => {
                 translations: Arr.map(program.translations, (translation) =>
                   translation.appLocale === "en"
                     ? { ...translation, description: rootDescription }
-                    : translation
+                    : {
+                        appLocale: translation.appLocale,
+                        publicSlug: translation.publicSlug,
+                        title: translation.title,
+                      }
                 ),
               })
             : Effect.succeed(program)

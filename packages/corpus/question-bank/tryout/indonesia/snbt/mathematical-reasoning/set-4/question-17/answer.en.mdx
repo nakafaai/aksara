@@ -1,6 +1,18 @@
-You're looking for every wall height at which one patterned roll gives exactly <InlineMath math="3" /> strips. The plan: first find the cut lengths that give <InlineMath math="3" /> strips, then remember that **a patterned cut can only be a multiple of <InlineMath math="64\text{ cm}" />**.
+# Given
 
-# Cut lengths that give three strips
+One roll of **patterned wallpaper** is <InlineMath math="50\text{ cm}" /> wide and **<InlineMath math="1{,}000\text{ cm}" /> long**. For a windowless, doorless wall of integer height <InlineMath math="h\text{ cm}" />, each strip is cut to **<InlineMath math="h+10\text{ cm}" /> rounded up to a multiple of <InlineMath math="64\text{ cm}" />**, and one roll yields exactly **<InlineMath math="3" /> whole strips**.
+
+# Asked
+
+All possible integer wall heights <InlineMath math="h" />.
+
+# Solution
+
+> Pin down which multiples of sixty-four fit exactly three times into one roll first, then trace each surviving multiple back to its interval of wall heights.
+
+Find the cut-length window for <InlineMath math="3" /> strips, keep only **multiples of <InlineMath math="64\text{ cm}" />** inside it, and invert the rounding rule for each valid cut.
+
+## Cut lengths that give three strips
 
 Say one cut is <InlineMath math="c\text{ cm}" /> long. A roll of <InlineMath math="1{,}000\text{ cm}" /> gives exactly <InlineMath math="3" /> strips when <InlineMath math="3" /> cuts fit but <InlineMath math="4" /> don't.
 
@@ -8,9 +20,9 @@ Say one cut is <InlineMath math="c\text{ cm}" /> long. A roll of <InlineMath mat
 
 The multiples of <InlineMath math="64" /> around that range are <InlineMath math="192" />, <InlineMath math="256" />, <InlineMath math="320" /> and <InlineMath math="384" />. **Only <InlineMath math="256" /> and <InlineMath math="320" /> fall inside**. A cut of <InlineMath math="192\text{ cm}" /> gives <InlineMath math="5" /> strips, and a cut of <InlineMath math="384\text{ cm}" /> gives only <InlineMath math="2" />.
 
-# The wall heights for each cut
+## The wall heights for each cut
 
-A patterned cut is <InlineMath math="h+10" /> rounded up to a multiple of <InlineMath math="64" />. The result is <InlineMath math="256" /> when <InlineMath math="192<h+10\le256" />, and it is <InlineMath math="320" /> when <InlineMath math="256<h+10\le320" />.
+A patterned cut is <InlineMath math="h+10" /> rounded up to a multiple of <InlineMath math="64" />. That gives <InlineMath math="256" /> when <InlineMath math="h+10" /> lies above <InlineMath math="192" /> up to <InlineMath math="256" />, and <InlineMath math="320" /> when it lies above <InlineMath math="256" /> up to <InlineMath math="320" />:
 
 <BlockMath math="\begin{aligned}
 192<h+10\le256&\quad\text{gives}\quad 183\le h\le246\\
@@ -30,13 +42,20 @@ The chart below tests heights on both sides of each boundary. **The bars are exa
   valueLabel="Strips per roll"
 />
 
-# The tempting wrong options
+The bars confirm both exact endpoints: at <InlineMath math="h=182" /> one roll jumps to <InlineMath math="5" /> strips, while at <InlineMath math="h=311" /> it drops to <InlineMath math="2" /> strips, locking the <InlineMath math="3" />-strip interval to <InlineMath math="183" /> through <InlineMath math="310" />.
+
+## The tempting wrong options
 
 Every other option forgets **one cutting rule**.
 
 - <InlineMath math="247\le h\le310" /> only counts the <InlineMath math="320\text{ cm}" /> cut and forgets the <InlineMath math="256\text{ cm}" /> cut.
-- <InlineMath math="241\le h\le323" /> uses the rule for plain wallpaper, <InlineMath math="250<h+10\le333" />.
+- <InlineMath math="241\le h\le323" /> uses the plain-wallpaper rule without rounding to multiples of <InlineMath math="64\text{ cm}" />:
+
+  <BlockMath math="250<h+10\le333" />
+
 - <InlineMath math="193\le h\le320" /> forgets the extra <InlineMath math="10\text{ cm}" /> for trimming.
 - <InlineMath math="251\le h\le333" /> forgets both the extra <InlineMath math="10\text{ cm}" /> and the pattern rounding.
 
-So the possible values are <InlineMath math="183\le h\le310" />.
+# Answer
+
+All possible integer wall heights <InlineMath math="h" /> lie in **<InlineMath math="183\le h\le310" />**.

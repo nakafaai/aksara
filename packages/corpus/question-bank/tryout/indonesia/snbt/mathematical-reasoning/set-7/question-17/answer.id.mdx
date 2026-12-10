@@ -1,6 +1,16 @@
-Kamu mencari lama JP terpanjang yang membuat setiap hari Senin sampai Kamis tetap selesai paling lambat pukul 15.00. Rencananya: hitung waktu yang tersedia untuk JP pada setiap jenis hari, bagi dengan <InlineMath math="10" />, lalu **ambil batas yang paling ketat** dan bulatkan ke bawah.
+# Diketahui
 
-# Waktu yang tersedia untuk JP
+Sekolah dimulai pukul 07.00 dan harus selesai paling lambat **pukul 15.00** (<InlineMath math="480" /> menit). Senin sampai Kamis masing-masing ditambah menjadi **<InlineMath math="10" /> JP sama panjang** (bilangan bulat menit), dengan pembuka dan istirahat tetap: Senin upacara <InlineMath math="40" /> menit, Selasa sampai Kamis literasi <InlineMath math="15" /> menit, dan istirahat <InlineMath math="15" /> menit plus <InlineMath math="30" /> menit setiap hari.
+
+# Ditanyakan
+
+Paling lama berapa menit durasi satu JP pada hari Senin sampai Kamis agar sekolah selalu selesai paling lambat pukul 15.00?
+
+# Penyelesaian
+
+> Kurangkan waktu pembuka dan kedua istirahat dari total <InlineMath math="480" /> menit pada tiap jenis hari, lalu bulatkan ke bawah dari batas hari yang paling sempit, yaitu Senin.
+
+## Waktu yang tersedia untuk JP
 
 Dari pukul 07.00 sampai 15.00 ada <InlineMath math="480" /> menit. **Kegiatan pembuka dan istirahat tidak termasuk waktu JP**, jadi keduanya dikurangkan. Istirahat tetap ada dua pada hari Senin sampai Kamis, setelah JP yang sama seperti sekarang, dan keduanya masih terjadi sebelum JP ke-<InlineMath math="10" />.
 
@@ -9,7 +19,7 @@ Dari pukul 07.00 sampai 15.00 ada <InlineMath math="480" /> menit. **Kegiatan pe
 \text{Selasa sampai Kamis} &: 480-15-15-30=420\text{ menit}
 \end{aligned}" />
 
-# Batas lama satu JP
+## Batas lama satu JP
 
 Sepuluh JP yang sama panjang harus muat dalam waktu itu.
 
@@ -36,12 +46,23 @@ Grafik berikut menghitung kapan sekolah selesai, dalam menit sesudah pukul 07.00
   valueLabel="Menit sesudah pukul 07.00"
 />
 
-# Pemeriksaan
+Di grafik, batang Senin tepat melewati garis pukul 15.00 saat durasi naik dari <InlineMath math="39" /> menit (<InlineMath math="475" /> menit) ke <InlineMath math="40" /> menit (<InlineMath math="485" /> menit), sehingga Senin menjadi penentu tunggal.
 
-Dengan JP <InlineMath math="39" /> menit, hari Senin selesai <InlineMath math="40+390+45=475" /> menit setelah pukul 07.00, yaitu pukul 14.55. Dengan JP <InlineMath math="40" /> menit, hari Senin selesai <InlineMath math="40+400+45=485" /> menit setelah pukul 07.00, yaitu pukul 15.05, **terlambat <InlineMath math="5" /> menit**. Hari Selasa sampai Kamis dengan JP <InlineMath math="39" /> menit selesai pukul 14.30, jadi aman.
+## Pemeriksaan
 
-# Kesalahan yang sering terjadi
+Bandingkan total menit hari Senin pada durasi <InlineMath math="39" /> menit dan <InlineMath math="40" /> menit untuk memastikan batasnya.
+
+<BlockMath math="\begin{aligned}
+t=39 &: 40+390+45=475\text{ menit (pukul 14.55)} \\
+t=40 &: 40+400+45=485\text{ menit (pukul 15.05)}
+\end{aligned}" />
+
+Pada <InlineMath math="40" /> menit hari Senin sudah **terlambat <InlineMath math="5" /> menit**, sedangkan pada <InlineMath math="39" /> menit hari Selasa sampai Kamis selesai pukul 14.30 sehingga semuanya aman.
+
+## Kesalahan yang sering terjadi
 
 Kalau **hanya baris Selasa sampai Kamis yang dihitung**, hasilnya <InlineMath math="42" /> menit, padahal hari Senin dengan JP <InlineMath math="42" /> menit baru selesai pukul 15.25. Kalau <InlineMath math="39{,}5" /> dibulatkan ke atas, hasilnya <InlineMath math="40" /> menit, yang membuat hari Senin terlambat.
 
-Jadi, lama satu JP paling lama <InlineMath math="39" /> menit.
+# Jawaban
+
+Lama satu JP pada hari Senin sampai Kamis paling lama adalah **<InlineMath math="39" /> menit**.

@@ -154,9 +154,8 @@ layer(NodeServices.layer)("selected document watch", (it) => {
                 ? Deferred.succeed(firstStarted, undefined).pipe(
                     Effect.andThen(Deferred.await(releaseFirst))
                   )
-                : Effect.when(
-                    Deferred.succeed(latestRefreshed, undefined),
-                    Effect.succeed(generation === 5)
+                : Deferred.succeed(latestRefreshed, undefined).pipe(
+                    Effect.when(Effect.succeed(generation === 5))
                   )
             )
           );

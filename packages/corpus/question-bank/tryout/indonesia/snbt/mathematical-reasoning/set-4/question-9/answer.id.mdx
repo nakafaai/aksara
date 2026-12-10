@@ -1,6 +1,18 @@
-Kita mencari nilai terkecil dari pewawancara ketiga yang membuat Gita lolos syarat. Rencananya: hitung dulu nilai <InlineMath math="W" /> yang dibutuhkan, lalu tentukan **nilai pewawancara mana yang benar-benar ikut dihitung**, baru cari nilai ketiga yang cukup.
+# Diketahui
 
-# Nilai wawancara yang dibutuhkan
+Gita memperoleh nilai **<InlineMath math="T=74" />**, **<InlineMath math="R=88" />**, dan **<InlineMath math="P=90" />**, dengan dua nilai pewawancara pertama <InlineMath math="58" /> dan <InlineMath math="84" />. Nilai wawancara <InlineMath math="W" /> dihitung dari rata-rata **dua nilai pewawancara tertinggi**, sedangkan syarat lolos adalah **<InlineMath math="N\ge80" />** dan setiap komponen minimal <InlineMath math="65" /> dengan bobot <InlineMath math="40\%" />, <InlineMath math="25\%" />, <InlineMath math="20\%" />, dan <InlineMath math="15\%" />.
+
+# Ditanyakan
+
+Nilai bilangan bulat terkecil dari pewawancara ketiga agar Gita memenuhi semua syarat beasiswa.
+
+# Penyelesaian
+
+> Tentukan dulu batas minimum nilai wawancara dari tiga komponen yang sudah pasti, baru pilih pasangan dua nilai pewawancara tertinggi yang mampu mencapainya.
+
+Kita hitung kebutuhan minimum <InlineMath math="W" /> terlebih dahulu, lalu cek **nilai pewawancara mana yang masuk perhitungan** sebelum mencari nilai bulat terkecil dari pewawancara ketiga.
+
+## Nilai wawancara yang dibutuhkan
 
 Tiga komponen Gita sudah diketahui. Jumlahkan dulu sumbangannya ke nilai akhir:
 
@@ -16,11 +28,15 @@ W &\ge 77{,}2
 
 Batas ini juga sudah memenuhi **syarat komponen** <InlineMath math="W\ge65" />, jadi yang menentukan adalah <InlineMath math="W\ge77{,}2" />.
 
-# Nilai mana yang ikut dihitung
+## Nilai mana yang ikut dihitung
 
 Misalkan nilai pewawancara ketiga <InlineMath math="t" />. Nilai <InlineMath math="W" /> hanya memakai **dua nilai tertinggi**, jadi ada dua kasus.
 
-Kalau <InlineMath math="t\le58" />, dua nilai tertinggi adalah <InlineMath math="84" /> dan <InlineMath math="58" />, sehingga <InlineMath math="W=\tfrac{84+58}{2}=71" />. Itu kurang dari <InlineMath math="77{,}2" />, jadi kasus ini gagal.
+Kalau <InlineMath math="t\le58" />, dua nilai tertinggi adalah <InlineMath math="84" /> dan <InlineMath math="58" />:
+
+<BlockMath math="W=\frac{84+58}{2}=71" />
+
+Nilai itu masih di bawah <InlineMath math="77{,}2" />, jadi kasus ini gagal.
 
 Kalau <InlineMath math="t>58" />, nilai <InlineMath math="58" /> terbuang dan dua nilai tertinggi adalah <InlineMath math="84" /> dan <InlineMath math="t" />:
 
@@ -47,7 +63,9 @@ Grafik berikut menghitung nilai akhir Gita untuk nilai pewawancara ketiga dari <
   valueLabel="Nilai akhir"
 />
 
-# Memeriksa batasnya
+Dari grafik terlihat batang <InlineMath math="70" /> berhenti sedikit di bawah garis syarat (<InlineMath math="79{,}95" />), sedangkan batang <InlineMath math="71" /> menjadi yang pertama melampaui garis <InlineMath math="80" /> pada <InlineMath math="80{,}075" />.
+
+## Memeriksa batasnya
 
 Cek <InlineMath math="t=71" /> dan <InlineMath math="t=70" />:
 
@@ -60,4 +78,6 @@ Dengan <InlineMath math="71" /> Gita lolos, sedangkan dengan <InlineMath math="7
 
 Kesalahan yang sering muncul: memakai rata-rata ketiga nilai memberi <InlineMath math="90" />, memasangkan nilai ketiga dengan <InlineMath math="58" /> alih-alih <InlineMath math="84" /> memberi <InlineMath math="97" />, dan membulatkan <InlineMath math="70{,}4" /> ke bawah memberi <InlineMath math="70" /> yang tidak cukup.
 
-Jadi, pewawancara ketiga harus memberi Gita nilai paling sedikit <InlineMath math="71" />.
+# Jawaban
+
+Nilai terkecil dari pewawancara ketiga agar Gita memenuhi syarat adalah **<InlineMath math="71" />**.

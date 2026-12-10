@@ -121,7 +121,10 @@ function units(prompts: readonly QuestionPrompt[]) {
   for (const prompt of prompts) {
     const key = `${setOf(prompt.source.sourceRoot)}\n${prompt.language}`;
     MutableHashMap.set(groups, key, [
-      ...Option.getOrElse(MutableHashMap.get(groups, key), () => []),
+      ...groups.pipe(
+        MutableHashMap.get(key),
+        Option.getOrElse(() => [])
+      ),
       prompt,
     ]);
   }
@@ -135,12 +138,15 @@ function units(prompts: readonly QuestionPrompt[]) {
       MutableHashMap.set(
         counts,
         part,
-        Option.getOrElse(MutableHashMap.get(counts, part), () => 0) + 1
+        counts.pipe(
+          MutableHashMap.get(part),
+          Option.getOrElse(() => 0)
+        ) + 1
       );
     }
     /** A paragraph is shared unless exactly one prompt in the set uses it. */
     const isShared = (part: string) =>
-      Option.getOrUndefined(MutableHashMap.get(counts, part)) !== 1;
+      counts.pipe(MutableHashMap.get(part), Option.getOrUndefined) !== 1;
     return Arr.map(read, ({ list, prompt }): Omit<Unit, "id"> => {
       const answers = Arr.flatMap(
         itemVersions(prompt.source.item.versions),

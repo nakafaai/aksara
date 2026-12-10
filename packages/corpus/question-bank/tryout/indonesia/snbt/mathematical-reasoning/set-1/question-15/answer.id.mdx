@@ -1,15 +1,28 @@
+# Diketahui
+
+Tiket tribun <InlineMath math="30" /> baris (<InlineMath math="19" /> kursi di baris <InlineMath math="1" />, bertambah <InlineMath math="2" /> kursi tiap baris) dijual **berurutan dari baris ke-<InlineMath math="1" /> ke belakang** dengan harga <InlineMath math="\text{Rp}250{.}000{,}00" /> (A, baris <InlineMath math="1" /> sampai <InlineMath math="6" />), <InlineMath math="\text{Rp}150{.}000{,}00" /> (B, baris <InlineMath math="7" /> sampai <InlineMath math="16" />), dan <InlineMath math="\text{Rp}100{.}000{,}00" /> (C, baris <InlineMath math="17" /> sampai <InlineMath math="30" />). Target pendapatan adalah **<InlineMath math="\text{Rp}100{.}000{.}000{,}00" />**.
+
+# Ditanyakan
+
+Banyak tiket yang sudah terjual tepat saat total pendapatan penjualan pertama kali mencapai <InlineMath math="\text{Rp}100{.}000{.}000{,}00" />.
+
+# Penyelesaian
+
+> Penjualan dari baris depan membuat setiap kategori terisi penuh satu per satu, sehingga cukup hitung pendapatan kumulatif per kategori untuk menentukan di kategori mana target tercapai.
+
 Tiket dijual dari depan ke belakang, jadi semua kursi kategori A terjual lebih dulu, lalu kategori B, lalu kategori C. Rencananya: hitung pendapatan setiap kategori yang habis terjual, **cari di kategori mana total pendapatan melewati target**, lalu hitung tiket di kategori itu.
 
-# Banyak kursi kategori A dan B
+## Banyak kursi kategori A dan B
 
-Baris ke-<InlineMath math="n" /> punya <InlineMath math="19+2(n-1)=17+2n" /> kursi. Banyak kursi per baris membentuk barisan aritmetika, jadi **jumlah kursi suatu kategori adalah banyak baris kali rata-rata baris pertama dan terakhirnya**.
+Baris ke-<InlineMath math="n" /> punya <InlineMath math="17+2n" /> kursi karena baris pertama berisi <InlineMath math="19" /> kursi dan bertambah <InlineMath math="2" /> tiap baris. Banyak kursi per baris membentuk barisan aritmetika, jadi **jumlah kursi suatu kategori adalah banyak baris kali rata-rata baris pertama dan terakhirnya**.
 
 <BlockMath math="\begin{aligned}
+\text{kursi baris ke-}n &= 19+2(n-1)=17+2n\\
 \text{A, baris ke-}1\text{ sampai ke-}6 &: \tfrac{6(19+29)}{2}=144\text{ kursi}\\
 \text{B, baris ke-}7\text{ sampai ke-}16 &: \tfrac{10(31+49)}{2}=400\text{ kursi}
 \end{aligned}" />
 
-# Pendapatan setelah kategori A dan B habis
+## Pendapatan setelah kategori A dan B habis
 
 Kalikan banyak kursi dengan harga kategorinya, karena **harga tiket ditentukan oleh kategori baris**.
 
@@ -34,22 +47,31 @@ Grafik berikut memperlihatkan pendapatan terkumpul setiap kali satu kategori hab
   valueLabel="Pendapatan (rupiah)"
 />
 
-# Tiket kategori C yang diperlukan
+Jarak kecil antara batang kedua (<InlineMath math="\text{Rp}96{.}000{.}000" />) dan garis target (<InlineMath math="\text{Rp}100{.}000{.}000" />) menunjukkan bahwa kekurangan <InlineMath math="\text{Rp}4{.}000{.}000" /> akan ditutup oleh tiket awal di kategori C.
 
-**Sisa target** adalah <InlineMath math="\text{Rp}100{.}000{.}000-\text{Rp}96{.}000{.}000=\text{Rp}4{.}000{.}000" />. Setiap tiket kategori C bernilai <InlineMath math="\text{Rp}100{.}000" />.
+## Tiket kategori C yang diperlukan
+
+**Sisa target** sebesar <InlineMath math="\text{Rp}4{.}000{.}000" /> dipenuhi dengan tiket kategori C yang masing-masing berharga <InlineMath math="\text{Rp}100{.}000" />.
 
 <BlockMath math="\begin{aligned}
+\text{sisa target} &= 100{.}000{.}000-96{.}000{.}000=4{.}000{.}000\\
 \text{tiket C} &= \frac{4{.}000{.}000}{100{.}000}=40\\
 \text{total tiket} &= 144+400+40=584
 \end{aligned}" />
 
-# Pemeriksaan
+## Pemeriksaan
 
-Setelah <InlineMath math="583" /> tiket, pendapatan <InlineMath math="\text{Rp}96{.}000{.}000+39\cdot\text{Rp}100{.}000=\text{Rp}99{.}900{.}000" />, masih **kurang dari target**. Tiket ke-<InlineMath math="584" /> membuat pendapatan tepat <InlineMath math="\text{Rp}100{.}000{.}000" />. Baris ke-<InlineMath math="17" /> punya <InlineMath math="51" /> kursi, jadi <InlineMath math="40" /> tiket kategori C itu semuanya ada di baris ke-<InlineMath math="17" />.
+Setelah <InlineMath math="583" /> tiket, pendapatan masih **kurang dari target** seperti terlihat pada hitungan berikut.
 
-# Jawaban yang sering keliru
+<BlockMath math="\text{pendapatan }583\text{ tiket} = \text{Rp}96{.}000{.}000+39\cdot\text{Rp}100{.}000=\text{Rp}99{.}900{.}000" />
+
+Tiket ke-<InlineMath math="584" /> membuat pendapatan tepat <InlineMath math="\text{Rp}100{.}000{.}000" />. Baris ke-<InlineMath math="17" /> punya <InlineMath math="51" /> kursi, jadi <InlineMath math="40" /> tiket kategori C itu semuanya ada di baris ke-<InlineMath math="17" />.
+
+## Jawaban yang sering keliru
 
 - Jawaban <InlineMath math="571" /> menganggap sisa <InlineMath math="\text{Rp}64{.}000{.}000" /> setelah kategori A dipenuhi tiket kategori B, yaitu <InlineMath math="427" /> tiket. Padahal **kategori B hanya punya** <InlineMath math="400" /> **kursi**.
 - Jawaban <InlineMath math="400" /> membagi <InlineMath math="\text{Rp}100{.}000{.}000" /> dengan harga kategori A, seakan-akan semua tiket berharga <InlineMath math="\text{Rp}250{.}000" />.
 
-Jadi, total pendapatan pertama kali mencapai <InlineMath math="\text{Rp}100{.}000{.}000{,}00" /> pada saat <InlineMath math="584" /> tiket sudah terjual.
+# Jawaban
+
+**Total pendapatan pertama kali mencapai <InlineMath math="\text{Rp}100{.}000{.}000{,}00" /> saat <InlineMath math="584" /> tiket sudah terjual**.

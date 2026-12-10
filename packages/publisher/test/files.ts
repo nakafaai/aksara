@@ -26,7 +26,10 @@ export function testFileLayer(seed: Iterable<readonly [string, string]>) {
         Effect.succeed
       ),
     readFileString: (path) => {
-      const source = Option.getOrUndefined(MutableHashMap.get(files, path));
+      const source = files.pipe(
+        MutableHashMap.get(path),
+        Option.getOrUndefined
+      );
       if (source !== undefined) {
         return Effect.succeed(source);
       }

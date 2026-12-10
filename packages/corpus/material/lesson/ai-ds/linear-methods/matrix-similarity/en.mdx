@@ -17,6 +17,8 @@ Two matrices <InlineMath math="A, B \in \mathbb{K}^{n \times n}" /> are said to 
 
 The matrix <InlineMath math="S" /> is the change-of-basis matrix connecting the two representations.
 
+> Think of <InlineMath math="S" /> as a translator between coordinate languages. You convert the input with <InlineMath math="S" />, apply <InlineMath math="A" />, and translate the result back with <InlineMath math="S^{-1}" />, so the underlying geometric map stays untouched.
+
 ## Basis Transformation and Coordinate Representation
 
 Similar matrices represent the same linear transformation in two different bases. Let <InlineMath math="e_1, \ldots, e_n \in \mathbb{K}^n" /> be the canonical basis and <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> be another basis of <InlineMath math="\mathbb{K}^n" />.
@@ -64,7 +66,14 @@ In the basis <InlineMath math="v_1, \ldots, v_n" />, the linear transformation <
 
 Similar matrices represent one linear transformation with respect to different bases of <InlineMath math="\mathbb{K}^n" />.
 
-With <InlineMath math="A=\operatorname{diag}(2,3)" /> and the columns <InlineMath math="s_1=(1,0)" />, <InlineMath math="s_2=(1,1)" />, you get <InlineMath math="As_1=(2,0)=2s_1" /> and <InlineMath math="As_2=(2,3)=-s_1+3s_2" />. The coordinates of these two images in the basis <InlineMath math="s_1,s_2" /> are the columns of <InlineMath math="B=\begin{pmatrix}2&-1\\0&3\end{pmatrix}" />.
+Take <InlineMath math="A=\operatorname{diag}(2,3)" /> with basis columns <InlineMath math="s_1=(1,0)" /> and <InlineMath math="s_2=(1,1)" />. Applying <InlineMath math="A" /> to both basis vectors and writing the results in the new basis gives
+
+<MathContainer>
+<BlockMath math="As_1 = (2, 0) = 2s_1, \qquad As_2 = (2, 3) = -s_1 + 3s_2" />
+<BlockMath math="B = \begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix}" />
+</MathContainer>
+
+The coordinates of these two images in the basis <InlineMath math="s_1,s_2" /> form the columns of <InlineMath math="B" />.
 
 <MathVisual
   title={<>Reading the columns of <InlineMath math="B" /> from the images of <InlineMath math="s_1" /> and <InlineMath math="s_2" /></>}
@@ -89,6 +98,8 @@ With <InlineMath math="A=\operatorname{diag}(2,3)" /> and the columns <InlineMat
     "second": <InlineMath math="As_2=-s_1+3s_2" />,
   }}
 />
+
+Notice how the teal edge stretches strictly along <InlineMath math="s_1" />, while the magenta edge leans left of <InlineMath math="s_2" />. That leftward shift produces the off-diagonal entry <InlineMath math="-1" /> in <InlineMath math="B" /> even though <InlineMath math="A" /> itself is diagonal.
 
 ## Worked Basis Change Example
 
@@ -119,7 +130,11 @@ Converting back gives the **same output vector**:
 
 <BlockMath math="S\begin{pmatrix}1\\3\end{pmatrix}=\begin{pmatrix}1+3\\3\end{pmatrix}=\begin{pmatrix}4\\3\end{pmatrix}=Ax" />
 
-The gray grid below is built from the columns <InlineMath math="s_1=(1,0)^T" /> and <InlineMath math="s_2=(1,1)^T" />, so each crossing has whole-number coordinates in the new basis. The orange segment <InlineMath math="x" /> ends at <InlineMath math="1\cdot s_1+1\cdot s_2" />, matching <InlineMath math="\xi=(1,1)^T" />. The magenta segment <InlineMath math="Ax=(4,3)^T" /> is reached by the amber path <InlineMath math="1\cdot s_1+3\cdot s_2" />, matching <InlineMath math="B\xi=(1,3)^T" />. The segments stay the same. Only the way you read their coordinates changes.
+The gray grid below follows the columns <InlineMath math="s_1=(1,0)^T" /> and <InlineMath math="s_2=(1,1)^T" />, so each intersection has integer coordinates in the new basis. Both vectors decompose cleanly along that grid:
+
+<BlockMath math="x = 1 \cdot s_1 + 1 \cdot s_2, \qquad Ax = 1 \cdot s_1 + 3 \cdot s_2" />
+
+The orange segment <InlineMath math="x" /> matches <InlineMath math="\xi=(1,1)^T" />, and the magenta segment <InlineMath math="Ax" /> matches <InlineMath math="B\xi=(1,3)^T" /> along the amber path.
 
 <MathVisual
   title={<>The same vectors read in the basis <InlineMath math="s_1,s_2" /></>}
@@ -161,6 +176,8 @@ The gray grid below is built from the columns <InlineMath math="s_1=(1,0)^T" /> 
   }}
 />
 
+Follow the amber path one step along <InlineMath math="s_1" /> and three steps along <InlineMath math="s_2" />. You land on the exact same tip as the magenta vector <InlineMath math="Ax" />, confirming that only the coordinate readout changed while the geometric vectors stayed fixed.
+
 ## Invariant Properties of Similar Matrices
 
 Because similar matrices describe the same transformation in different coordinates, they <Highlight>preserve its basis-independent properties</Highlight>. They have the same characteristic polynomial, determinant, trace, rank, eigenvalues with algebraic multiplicity, minimal polynomial, and Jordan block sizes.
@@ -182,7 +199,7 @@ They do **not** necessarily have the same entries, eigenvector coordinates, Eucl
 <BlockMath math="= \det(S^{-1}) \cdot \det(A) \cdot \det(S)" />
 </MathContainer>
 
-Since <InlineMath math="\det(S^{-1}) = \frac{1}{\det(S)}" />, then:
+Since <InlineMath math="\det(S^{-1})" /> is the reciprocal of <InlineMath math="\det(S)" />, the factors cancel:
 
 <MathContainer>
 <BlockMath math="\det(B) = \frac{1}{\det(S)} \cdot \det(A) \cdot \det(S)" />
@@ -191,7 +208,11 @@ Since <InlineMath math="\det(S^{-1}) = \frac{1}{\det(S)}" />, then:
 
 ### Eigenvalue Correspondence
 
-If <InlineMath math="v \in \mathbb{K}^n" /> is an eigenvector of <InlineMath math="A" /> with eigenvalue <InlineMath math="\lambda \in \mathbb{K}" />, such that <InlineMath math="A \cdot v = \lambda \cdot v" />, then <InlineMath math="w = S^{-1} \cdot v" /> is an eigenvector of <InlineMath math="B" /> with the **same eigenvalue**:
+Suppose <InlineMath math="v \in \mathbb{K}^n" /> is an eigenvector of <InlineMath math="A" /> with eigenvalue <InlineMath math="\lambda \in \mathbb{K}" />. Defining the transformed vector <InlineMath math="w" /> gives
+
+<BlockMath math="A \cdot v = \lambda \cdot v, \qquad w = S^{-1} \cdot v" />
+
+Then <InlineMath math="w" /> is an eigenvector of <InlineMath math="B" /> with the **same eigenvalue**:
 
 <MathContainer>
 <BlockMath math="B \cdot w = S^{-1} \cdot A \cdot S \cdot w" />
@@ -202,7 +223,11 @@ If <InlineMath math="v \in \mathbb{K}^n" /> is an eigenvector of <InlineMath mat
 
 Matrix similarity preserves the spectrum. When the basis changes, the eigenvector coordinates change from <InlineMath math="v" /> to <InlineMath math="S^{-1}v" />, but both coordinate vectors represent the same geometric direction.
 
-<InlineMath math="A=\operatorname{diag}(2,3)" /> and <InlineMath math="B=\begin{pmatrix}2&-1\\0&3\end{pmatrix}" /> share the characteristic polynomial <InlineMath math="t^2-5t+6=(t-2)(t-3)" />. This one curve carries all the invariants at once: its roots are the eigenvalues, the coefficient <InlineMath math="-5" /> is minus the trace, and the constant term <InlineMath math="6" /> is the determinant.
+Both <InlineMath math="A" /> and <InlineMath math="B" /> from our worked example produce the same characteristic polynomial:
+
+<BlockMath math="p(t) = t^2 - 5t + 6 = (t - 2)(t - 3)" />
+
+This single curve carries all the key invariants at once. Its roots are the eigenvalues, the coefficient <InlineMath math="-5" /> is minus the trace, and the constant term <InlineMath math="6" /> is the determinant.
 
 <MathVisual
   title={<>One polynomial for <InlineMath math="A" /> and <InlineMath math="B" /></>}
@@ -225,3 +250,5 @@ Matrix similarity preserves the spectrum. When the basis changes, the eigenvecto
     "intercept": <InlineMath math="\det A=\det B=6" />,
   }}
 />
+
+Because <InlineMath math="A" /> and <InlineMath math="B" /> trace the exact same parabola, changing the basis cannot move the magenta roots at <InlineMath math="2" /> and <InlineMath math="3" /> or the amber intercept at <InlineMath math="6" />. Every basis-independent invariant stays locked on this curve.

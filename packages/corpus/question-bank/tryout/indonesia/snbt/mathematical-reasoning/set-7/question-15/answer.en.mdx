@@ -1,10 +1,20 @@
-You're looking for the smallest floodgate reduction that keeps the water level below <InlineMath math="300\text{ cm}" /> the whole time. The plan: work out the part that doesn't depend on <InlineMath math="g" />, **write the peak level as a formula** in <InlineMath math="g" />, then find the smallest whole number that keeps that peak below <InlineMath math="300" />.
+# Given
 
-# The part the floodgate doesn't touch
+The rainfall schedule and <InlineMath math="140\text{ cm}" /> starting level stay the same, so **the floodgate still opens at 08.40 at <InlineMath math="250\text{ cm}" />**. While open, the gate subtracts a positive integer **<InlineMath math="g\text{ cm}" /> per hour**, and the river must remain strictly below **<InlineMath math="300\text{ cm}" />** (never reaching Awas).
+
+# Asked
+
+What is the smallest positive integer value of <InlineMath math="g" /> in cm per hour so Awas status is never reached between 06.00 and 14.00?
+
+# Solution
+
+> Express the 11.00 peak height as a linear function of <InlineMath math="g" /> starting from 08.40 when the gate opens, then take the smallest whole number keeping that peak strictly under <InlineMath math="300\text{ cm}" />.
+
+## The rise before the floodgate opens
 
 Rain arrives <InlineMath math="2" /> hours later, so the hourly changes from 06.00 are <InlineMath math="+40" />, <InlineMath math="+30" />, <InlineMath math="+60" />, <InlineMath math="+90" />, <InlineMath math="+50" />, <InlineMath math="+20" />, <InlineMath math="+10" />, and <InlineMath math="-10" /> cm. The level is <InlineMath math="210\text{ cm}" /> at 08.00 and reaches <InlineMath math="250\text{ cm}" /> at 08.40. **Until 08.40 the value of <InlineMath math="g" /> makes no difference**, because that's when the gate first opens.
 
-# The peak as a formula
+## The peak as a formula
 
 After 08.40, every rate drops by <InlineMath math="g" />. The value <InlineMath math="g=30" /> still leads to Awas, so the <InlineMath math="g" /> you want is above <InlineMath math="30" />. For <InlineMath math="g" /> between <InlineMath math="20" /> and <InlineMath math="50" />, the water still rises from 10.00 to 11.00 because <InlineMath math="50-g>0" />, and falls from 11.00 to 12.00 because <InlineMath math="20-g<0" />. So **the peak comes at 11.00**.
 
@@ -16,7 +26,7 @@ P &= 250+(60-g)\cdot\frac{20}{60}+(90-g)+(50-g) \\
 
 The term <InlineMath math="(60-g)\cdot\frac{20}{60}" /> is the rise from 08.40 to 09.00, which lasts only <InlineMath math="20" /> minutes.
 
-# The condition for never reaching Awas
+## The condition for never reaching Awas
 
 Awas starts at <InlineMath math="300\text{ cm}" />, so **the peak has to be less than <InlineMath math="300" />, not equal to it**.
 
@@ -43,12 +53,23 @@ The chart below compares the water level for both values of <InlineMath math="g"
   valueLabel="Water level (cm)"
 />
 
-# Checking the values next to the boundary
+At 11.00 the <InlineMath math="g=47" /> curve edges past <InlineMath math="300\text{ cm}" /> to <InlineMath math="300.3\text{ cm}" />, while the <InlineMath math="g=48" /> curve turns downward from <InlineMath math="298\text{ cm}" /> safely under the Awas line.
 
-For <InlineMath math="g=48" />, the peak is <InlineMath math="250+4+42+2=298\text{ cm}" />, below <InlineMath math="300" />. After 11.00 the water falls, and if it gets down to <InlineMath math="250\text{ cm}" /> it just stays there, so **the peak of <InlineMath math="298\text{ cm}" /> is never passed again**. For <InlineMath math="g=47" />, the peak is <InlineMath math="250+\frac{13}{3}+43+3=300\frac13\text{ cm}" />, so Awas is reached.
+## Checking the values next to the boundary
 
-# Common slips
+Compare the 11.00 peaks for <InlineMath math="g=48" /> and <InlineMath math="g=47" /> side by side.
+
+<BlockMath math="\begin{aligned}
+g=48 &: 250+4+42+2=298\text{ cm}<300\text{ cm} \\
+g=47 &: 250+\frac{13}{3}+43+3=300\frac13\text{ cm}\ge300\text{ cm}
+\end{aligned}" />
+
+For <InlineMath math="g=48" />, the water drops after 11.00 and only settles at <InlineMath math="250\text{ cm}" /> if it gets that low, so **the peak of <InlineMath math="298\text{ cm}" /> is never passed again**, whereas <InlineMath math="g=47" /> already triggers Awas.
+
+## Common slips
 
 If you put the peak at 10.00, **you forget the rise from 10.00 to 11.00** and get a value that's too small, <InlineMath math="46" />. If you round <InlineMath math="47\frac17" /> down to <InlineMath math="47" />, the peak becomes <InlineMath math="300\frac13\text{ cm}" />.
 
-So the smallest value of <InlineMath math="g" /> is <InlineMath math="48" /> cm per hour.
+# Answer
+
+The smallest value of <InlineMath math="g" /> that prevents Awas status is **<InlineMath math="48" /> cm per hour**.

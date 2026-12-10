@@ -1,6 +1,18 @@
+# Given
+
+At 10:00 Nadia has **<InlineMath math="38" /> energy** (last automatic refill at 10:00, gaining <InlineMath math="1" /> every <InlineMath math="5" /> minutes while below <InlineMath math="60" />), holds **one potion (<InlineMath math="+30" />)**, receives the <InlineMath math="+15" /> noon gift, and runs **exactly one boss mission (<InlineMath math="-20" />)** between 10:00 and 12:30.
+
+# Asked
+
+Whether each of the four statements about Nadia's energy is true or false.
+
+# Solution
+
+> Delaying energy spending while already capped throws away automatic refills, whereas spending under <InlineMath math="60" /> early and saving the potion for last maximizes the final balance.
+
 Each statement describes a different plan, so test them one at a time. Two rules carry everything: **the automatic refill only happens while energy is below <InlineMath math="60" />**, and the timer only restarts from zero when energy drops from <InlineMath math="60" /> or more. At 10:00 Nadia has <InlineMath math="38" />, so her timer is already running on the schedule 10:05, 10:10, and so on.
 
-# The first statement
+## The first statement
 
 A boss mission at 10:00 leaves <InlineMath math="38-20=18" />. The energy stays below <InlineMath math="60" />, so the refills keep the old schedule. From 10:05 to 12:00 there are <InlineMath math="120 \div 5=24" /> refills. At 12:00 the refill comes first, and then **the daily gift adds energy too**.
 
@@ -11,7 +23,7 @@ A boss mission at 10:00 leaves <InlineMath math="38-20=18" />. The energy stays 
 
 An energy of <InlineMath math="57" /> is still below <InlineMath math="60" />, so the refill continues. At 12:05 she has <InlineMath math="58" />, at 12:10 she has <InlineMath math="59" />, and at 12:15 she has <InlineMath math="60" />. So her energy first reaches <InlineMath math="60" /> at 12:15, and this statement is **true**. Without the gift you'd get 13:30, because <InlineMath math="18" /> needs <InlineMath math="42" /> refills to reach <InlineMath math="60" />.
 
-# The second statement
+## The second statement
 
 One example with a different result is enough. From the first statement, a boss mission at 10:00 gives <InlineMath math="60" /> at 12:30, because the energy has been stuck at <InlineMath math="60" /> since 12:15.
 
@@ -25,23 +37,21 @@ Now suppose the boss mission starts at 12:10. From <InlineMath math="38" />, the
 
 The 12:00 gift lifts the energy to <InlineMath math="75" />. The boss mission at 12:10 drops it to <InlineMath math="55" />, and the timer restarts from zero at 12:10. Refills come at 12:15, 12:20, 12:25 and 12:30, so at 12:30 she has <InlineMath math="59" />. Since <InlineMath math="59" /> isn't <InlineMath math="60" />, this statement is **false**.
 
-# The third statement
+## The third statement
 
 Energy can only go above <InlineMath math="60" /> through the gift or the potion. So to end high, **let the automatic refill fill the energy up to <InlineMath math="60" /> first, and drink the potion last**.
 
 Follow the plan from the first statement: boss mission at 10:00, and the energy reaches <InlineMath math="60" /> at 12:15. Nadia drinks the potion at 12:15, so she has <InlineMath math="60+30=90" />. Nothing uses energy after that, so at 12:30 she has <InlineMath math="90" />. Since <InlineMath math="90>85" />, such a plan exists, and this statement is **true**.
 
-# The fourth statement
+## The fourth statement
 
 A potion at 10:00 gives <InlineMath math="38+30=68" />, and the automatic refill stops. Check every possible time for the boss mission by **splitting into two cases by the time of the boss mission**.
 
-## Boss mission before the gift
+In the first case, the boss mission starts before the noon gift, dropping energy to <InlineMath math="68-20=48" />. The automatic refill can take it **up to <InlineMath math="60" /> at most**, and then stops.
 
-If the boss mission starts before 12:00, the energy becomes <InlineMath math="68-20=48" />. The automatic refill can take it **up to <InlineMath math="60" /> at most**, and then stops. So just before the gift she has at most <InlineMath math="60" />, and after the gift at most <InlineMath math="60+15=75" />. That's already above <InlineMath math="60" />, so it doesn't grow until 12:30. The value <InlineMath math="75" /> really happens if the boss mission starts at 10:00, because <InlineMath math="48" /> reaches <InlineMath math="60" /> at 11:00.
+Just before the gift she therefore has at most <InlineMath math="60" />, and after the gift at most <InlineMath math="60+15=75" />, with no growth afterward. The value <InlineMath math="75" /> really occurs if the boss mission starts at 10:00, since <InlineMath math="48" /> reaches <InlineMath math="60" /> at 11:00.
 
-## Boss mission at or after the gift
-
-If the boss mission starts at 12:00 or later, the energy stays at <InlineMath math="68" /> until 12:00 because the refill has stopped. The gift makes it <InlineMath math="83" />, and the boss mission makes it <InlineMath math="63" />. That's still above <InlineMath math="60" />, so it doesn't grow any more.
+In the second case, the boss mission starts at 12:00 or later, so energy stays at <InlineMath math="68" /> until 12:00 while refills are paused. The gift lifts it to <InlineMath math="83" />, and the boss mission brings it to <InlineMath math="63" />, still above <InlineMath math="60" /> with no further refill.
 
 In both cases she has at most <InlineMath math="75" /> at 12:30, so this statement is **true**.
 
@@ -59,6 +69,8 @@ The chart below puts the results of four plans side by side. The plan with the b
   valueLabel="Energy"
 />
 
-# Summary
+The gap between the <InlineMath math="59" /> and <InlineMath math="60" /> bars highlights how waiting while full wastes automatic refills, while the <InlineMath math="90" /> and <InlineMath math="75" /> bars confirm the third and fourth statements.
 
-The first, third and fourth statements are true. The second is false, because **waiting while the energy is full throws refills away**.
+# Answer
+
+**The verdicts for the four statements in order are True, False, True, and True**.

@@ -1,14 +1,26 @@
-You're looking for the harvest month with the largest profit. The plan: write the profit as a formula in the biomass and the number of months, compute it for every month in which the fish can already be sold, and compare. **The largest biomass doesn't have to give the largest profit**, because the operating cost keeps growing every month.
+# Given
 
-# The profit formula
+A farmer stocks **<InlineMath math="5{,}000" /> catfish seeds** at <InlineMath math="\text{Rp}200" /> each and harvests the whole pond at once at the end of one sellable month in the table (from month two onward, since month one averages <InlineMath math="40\text{ g}" />). **Feed costs <InlineMath math="\text{Rp}12{,}000" /> per kg of biomass**, **operating cost is <InlineMath math="\text{Rp}800{,}000" /> per month**, and selling price per kg steps across weight tiers (<InlineMath math="\text{Rp}20{,}000" />, <InlineMath math="\text{Rp}24{,}000" />, or <InlineMath math="\text{Rp}28{,}000" />).
+
+# Asked
+
+The maximum profit the farmer can earn from one complete harvest.
+
+# Solution
+
+> Peak biomass does not guarantee peak profit because monthly operating expenses keep stacking up once fish growth slows down.
+
+Write profit in terms of biomass and elapsed months, compute it for every sellable month, and **compare each month's net return** directly.
+
+## The profit formula
 
 Revenue and feed cost are both charged per kilogram of biomass, so you can merge them into **a net gain per kilogram**: the selling price minus <InlineMath math="\text{Rp}12{,}000" />. For a harvest at the end of month <InlineMath math="n" />:
 
 <BlockMath math="\text{profit}=(\text{price per kg}-12{,}000)\times\text{biomass}-800{,}000n-5{,}000\times200" />
 
-The seed cost <InlineMath math="5{,}000\times200=\text{Rp}1{,}000{,}000" /> is the same for every month. The net gain per kilogram is <InlineMath math="\text{Rp}8{,}000" />, <InlineMath math="\text{Rp}12{,}000" />, or <InlineMath math="\text{Rp}16{,}000" /> depending on the price class.
+The seed cost of <InlineMath math="\text{Rp}1{,}000{,}000" /> (from <InlineMath math="5{,}000\times200" />) stays fixed for every month. The net gain per kilogram is <InlineMath math="\text{Rp}8{,}000" />, <InlineMath math="\text{Rp}12{,}000" />, or <InlineMath math="\text{Rp}16{,}000" /> depending on the price class.
 
-# The profit for each month
+## The profit for each month
 
 At the end of the first month the mean weight is <InlineMath math="40\text{ g}" />, so the fish can't be sold yet. At the end of the fifth month the weight is exactly <InlineMath math="250\text{ g}" />, and the top class reads "<InlineMath math="250\text{ g}" /> or more". The words **"or more" include the boundary itself**, so the price is <InlineMath math="\text{Rp}28{,}000" />.
 
@@ -20,7 +32,7 @@ At the end of the first month the mean weight is <InlineMath math="40\text{ g}" 
 | <InlineMath math="5" /> | <InlineMath math="900\text{ kg}" /> | <InlineMath math="16{,}000" /> | <InlineMath math="14{,}400{,}000-4{,}000{,}000-1{,}000{,}000=9{,}400{,}000" /> |
 | <InlineMath math="6" /> | <InlineMath math="945\text{ kg}" /> | <InlineMath math="16{,}000" /> | <InlineMath math="15{,}120{,}000-4{,}800{,}000-1{,}000{,}000=9{,}320{,}000" /> |
 
-Each month's biomass is the number of fish alive times the mean weight, for example <InlineMath math="3{,}600\times0.25=900\text{ kg}" /> in the fifth month. The largest profit comes from **harvesting at the end of the fifth month**.
+Each month's biomass is live fish count times mean weight, such as <InlineMath math="3{,}600\times0.25" /> giving <InlineMath math="900\text{ kg}" /> in the fifth month. The largest profit comes from **harvesting at the end of the fifth month**.
 
 The chart below draws the profit for each harvest month in that table. **The tallest bar is the fifth month**, and the sixth month's bar is a little shorter even though its biomass is bigger.
 
@@ -33,7 +45,9 @@ The chart below draws the profit for each harvest month in that table. **The tal
   valueLabel="Profit (rupiah)"
 />
 
-# Why the sixth month loses
+The bar peaks in month five at <InlineMath math="\text{Rp}9{,}400{,}000" /> before dipping to <InlineMath math="\text{Rp}9{,}320{,}000" /> in month six, showing that the extra month of operating costs outweighs the modest gain in biomass.
+
+## Why the sixth month loses
 
 Check it by comparing just the fifth and sixth months. Waiting one more month adds <InlineMath math="945-900=45\text{ kg}" /> of biomass at a gain of <InlineMath math="\text{Rp}16{,}000" /> per kilogram:
 
@@ -44,7 +58,7 @@ Check it by comparing just the fifth and sixth months. Waiting one more month ad
 
 The extra cost is **bigger than the extra gain**, so the profit drops by <InlineMath math="\text{Rp}80{,}000" />, which matches <InlineMath math="9{,}400{,}000-9{,}320{,}000" />.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 Each wrong option comes from **one cost left out** or a class boundary misread.
 
@@ -53,4 +67,6 @@ Each wrong option comes from **one cost left out** or a class boundary misread.
 - <InlineMath math="\text{Rp}14{,}120{,}000" /> comes from forgetting the operating cost. Without it, the sixth month looks best at <InlineMath math="15{,}120{,}000-1{,}000{,}000" />.
 - <InlineMath math="\text{Rp}20{,}660{,}000" /> comes from forgetting the feed cost: <InlineMath math="26{,}460{,}000-4{,}800{,}000-1{,}000{,}000" /> in the sixth month.
 
-So the largest profit is <InlineMath math="\text{Rp}9{,}400{,}000" />, from harvesting at the end of the fifth month.
+# Answer
+
+The largest profit the farmer can earn is **<InlineMath math="\text{Rp}9{,}400{,}000" />** by harvesting at the end of the fifth month.

@@ -1,6 +1,16 @@
-You're looking for the first moment when **the money the organisers receive reaches the production cost** of <InlineMath math="\text{Rp}100{,}000{,}000" />. Here's the plan: find what the organisers receive per ticket in each tier, add it up tier by tier, then find how many normal tickets are still needed.
+# Given
 
-# Money received per ticket
+Tickets sell sequentially: <InlineMath math="150" /> early bird (<InlineMath math="\text{Rp}120{,}000" />), <InlineMath math="300" /> presale (<InlineMath math="\text{Rp}150{,}000" />), and <InlineMath math="550" /> normal (<InlineMath math="\text{Rp}200{,}000" />). For every ticket, **organisers receive <InlineMath math="90\%" /> of its tier price** (unaffected by discounts or service fees), and **the concert production cost is <InlineMath math="\text{Rp}100{,}000{,}000" />**.
+
+# Asked
+
+At least how many tickets must be sold for the organisers' revenue to cover the concert production cost?
+
+# Solution
+
+> Total the organisers' <InlineMath math="90\%" /> net revenue across the first two tiers, then divide the remaining shortfall by the net revenue per normal ticket and round up to a whole ticket.
+
+## Money received per ticket
 
 The organisers receive <InlineMath math="90\%" /> of each ticket price by tier. The discount and the service fee are the platform's business, so **neither changes what the organisers receive**.
 
@@ -10,7 +20,7 @@ The organisers receive <InlineMath math="90\%" /> of each ticket price by tier. 
 \text{normal: } 90\%\cdot200{,}000&=180{,}000
 \end{aligned}" />
 
-# The total after the first two tiers
+## The total after the first two tiers
 
 First find the money collected once all early bird and presale tickets are sold:
 
@@ -21,18 +31,24 @@ First find the money collected once all early bird and presale tickets are sold:
 
 That's still less than <InlineMath math="100{,}000{,}000" />, so **the break-even point falls in the normal tier**.
 
-# Normal tickets needed
+## Normal tickets needed
 
-The shortfall is <InlineMath math="100{,}000{,}000-56{,}700{,}000=43{,}300{,}000" /> rupiah. Each normal ticket adds <InlineMath math="180{,}000" /> rupiah, so the number of normal tickets <InlineMath math="k" /> must satisfy:
+Find the remaining shortfall, then divide by <InlineMath math="180{,}000" /> rupiah per normal ticket to get the required number of normal tickets <InlineMath math="k" />.
 
 <BlockMath math="\begin{aligned}
+\text{shortfall} &= 100{,}000{,}000-56{,}700{,}000=43{,}300{,}000 \\
 180{,}000k&\ge43{,}300{,}000\\
 k&\ge240\tfrac{5}{9}
 \end{aligned}" />
 
-Tickets come in whole numbers, so you **round up** to <InlineMath math="k=241" />. The total number sold is <InlineMath math="450+241=691" />.
+Tickets come in whole numbers, so you **round up** to <InlineMath math="k=241" />. The total number sold is <InlineMath math="450+241=691" />. Verify both sides of the boundary at <InlineMath math="690" /> and <InlineMath math="691" /> tickets.
 
-Check both sides. After <InlineMath math="690" /> tickets, the organisers have <InlineMath math="56{,}700{,}000+240\cdot180{,}000=99{,}900{,}000" /> rupiah, still short. After <InlineMath math="691" /> tickets, they have <InlineMath math="56{,}700{,}000+241\cdot180{,}000=100{,}080{,}000" /> rupiah, which reaches the production cost.
+<BlockMath math="\begin{aligned}
+690\text{ tickets} &: 56{,}700{,}000+240\cdot180{,}000=99{,}900{,}000 \\
+691\text{ tickets} &: 56{,}700{,}000+241\cdot180{,}000=100{,}080{,}000
+\end{aligned}" />
+
+At <InlineMath math="690" /> tickets revenue is still <InlineMath math="\text{Rp}100{,}000" /> short, and ticket <InlineMath math="691" /> pushes it over the production cost.
 
 The chart below follows the organisers' income as tickets sell. **The line only passes the production cost between ticket <InlineMath math="690" /> and ticket <InlineMath math="691" />**, deep inside the normal tier.
 
@@ -47,8 +63,16 @@ The chart below follows the organisers' income as tickets sell. **The line only 
   valueLabel="Income (rupiah)"
 />
 
-# Common wrong answers
+The revenue curve crosses the flat <InlineMath math="\text{Rp}100{,}000{,}000" /> line right in the narrow step from <InlineMath math="690" /> tickets (<InlineMath math="\text{Rp}99.9" /> million) to <InlineMath math="691" /> tickets (<InlineMath math="\text{Rp}100.08" /> million).
 
-A few shortcuts lead to other numbers. If you forget **the ninety percent share for the organisers**, you get <InlineMath math="635" /> tickets, because <InlineMath math="63{,}000{,}000+185\cdot200{,}000=100{,}000{,}000" />. If you round <InlineMath math="240\tfrac{5}{9}" /> down, you get <InlineMath math="690" /> tickets, but the money isn't enough yet. If you subtract the four ticket discount from the organisers' money, your answer comes out too large, because the platform pays that discount.
+## Common wrong answers
 
-So at least <InlineMath math="691" /> tickets have to be sold.
+A few shortcuts lead to other numbers. If you forget **the ninety percent share for the organisers**, the break-even point mistakenly lands at <InlineMath math="635" /> tickets.
+
+<BlockMath math="63{,}000{,}000+185\cdot200{,}000=100{,}000{,}000" />
+
+If you round <InlineMath math="240\tfrac{5}{9}" /> down, you get <InlineMath math="690" /> tickets, which is still short. If you subtract the four-ticket discount from the organisers' money, your answer comes out too large, because the platform pays that discount.
+
+# Answer
+
+At least **<InlineMath math="691" /> tickets** must be sold to cover the concert production cost.

@@ -39,6 +39,8 @@ Andaikan <InlineMath math="p_0,\ldots,p_n" /> saling ortogon. Unjuran darjah <In
 
 Oleh sebab sebutan silang lenyap, <Highlight>setiap pekali boleh dikira secara berasingan</Highlight>. Inilah analog fungsi bagi meleraikan vektor di sepanjang paksi koordinat yang saling berserenjang.
 
+> Keortogonan membolehkan kamu menaikkan darjah penghampiran polinomial satu tahap demi satu tahap tanpa mengira semula pekali terdahulu. Oleh sebab setiap polinomial asas baharu berserenjang dengan yang sebelumnya, setiap koordinat awal kekal tetap.
+
 ## Membina Jujukan Langkah demi Langkah
 
 Apabila proses Gram-Schmidt dikenakan pada <InlineMath math="1,x,x^2,\ldots" />, kita dapat jujukan ortogon monik <InlineMath math="\pi_k" />. Di bawah hasil darab dalam yang positif, jujukan ini memenuhi
@@ -60,7 +62,7 @@ Hubungan jadi semula tiga sebutan dan <InlineMath math="\beta_k" /> digunakan un
 
 Pendaraban dengan <InlineMath math="x" /> menaikkan darjah sebanyak satu. Keortogonan menghapuskan setiap komponen di bawah <InlineMath math="\pi_{k-1}" />, jadi hubungan jadi semula itu hanya perlukan **tiga sebutan**.
 
-## Polinomial Chebyshev Jenis Pertama
+### Polinomial Chebyshev Jenis Pertama
 
 Pada <InlineMath math="[-1,1]" />, pilih
 
@@ -109,7 +111,9 @@ Oleh sebab <InlineMath math="|T_k(x)|\le1" /> pada <InlineMath math="[-1,1]" /> 
   }}
 />
 
-## Polinomial Legendre
+Seret <InlineMath math="\theta" /> merentasi selang dan lihat titik magenta menyusuri <InlineMath math="T_3" /> tanpa pernah keluar daripada jalur antara <InlineMath math="-1" /> dengan <InlineMath math="1" />. Ayunan sama tinggi sebegini menyebarkan ralat penghampiran secara sekata supaya lonjakan tidak muncul berhampiran hujung selang.
+
+### Polinomial Legendre
 
 Untuk hasil darab dalam tanpa pemberat pada <InlineMath math="[-1,1]" />,
 
@@ -157,6 +161,8 @@ Dengan pemberat <InlineMath math="1" /> pada <InlineMath math="[-1,1]" />, prose
   }}
 />
 
+Perhatikan keempat-empat lengkung Legendre bertemu di <InlineMath math="(1,1)" /> sambil melintasi paksi mendatar tepat <InlineMath math="k" /> kali di dalam <InlineMath math="[-1,1]" />. Punca dalaman yang berasingan inilah yang menjadi titik sampel bagi kuadratur Gauss-Legendre di bawah.
+
 ## Menukar Selang Polinomial Ortogon
 
 Untuk memetakan selang <InlineMath math="[-1,1]" /> kepada <InlineMath math="[a,b]" />, gunakan **penukaran pemboleh ubah afin** berikut.
@@ -181,7 +187,7 @@ Katakan <InlineMath math="p_n" /> ialah polinomial berdarjah <InlineMath math="n
 
 <BlockMath math="\int_a^b f(x)w(x)\,dx\approx\sum_{i=1}^n w_i f(x_i)" />
 
-Petua ini **tepat untuk setiap polinomial** berdarjah paling tinggi <InlineMath math="2n-1" />. Punca Legendre menghasilkan kuadratur Gauss-Legendre untuk pemberat <InlineMath math="w(x)=1" />. Punca Chebyshev menghasilkan kuadratur Gauss-Chebyshev untuk <InlineMath math="w(x)=1/\sqrt{1-x^2}" />.
+Petua ini **tepat untuk setiap polinomial** berdarjah paling tinggi <InlineMath math="2n-1" />. Punca Legendre menghasilkan kuadratur Gauss-Legendre bagi pemberat <InlineMath math="1" />, manakala punca Chebyshev menghasilkan kuadratur Gauss-Chebyshev bagi pemberat <InlineMath math="1/\sqrt{1-x^2}" />.
 
 Untuk dua nod Gauss-Legendre, <InlineMath math="P_2(x)=0" /> memberi <InlineMath math="x=\pm1/\sqrt3" /> dan kedua-dua pemberatnya ialah <InlineMath math="1" />. Semak kamiran kuadratik itu secara terus:
 
@@ -194,7 +200,9 @@ Untuk dua nod Gauss-Legendre, <InlineMath math="P_2(x)=0" /> memberi <InlineMath
 
 Sentiasa padankan jenis polinomial, hasil darab dalam, matlamat penghampiran dan pemberat kuadratur. Jika satu daripadanya berubah, masalah yang sedang diselesaikan juga berubah.
 
-Petua Gauss dua titik menggunakan punca <InlineMath math="\pm\tfrac1{\sqrt3}" /> bagi <InlineMath math="P_2" /> sebagai nod, kedua-duanya dengan pemberat <InlineMath math="1" />. Petua ini mengamir setiap polinomial kubik dengan tepat: untuk <InlineMath math="f(x)=x^3+x^2" />, <InlineMath math="f(\tfrac1{\sqrt3})+f(-\tfrac1{\sqrt3})=\tfrac23=\int_{-1}^1f(x)\,dx" />.
+Petua Gauss dua titik menggunakan punca <InlineMath math="\pm\tfrac1{\sqrt3}" /> bagi <InlineMath math="P_2" /> sebagai nod, kedua-duanya dengan pemberat <InlineMath math="1" />. Petua ini mengamir setiap polinomial kubik dengan tepat, seperti yang ditunjukkan oleh <InlineMath math="f(x)=x^3+x^2" />:
+
+<BlockMath math="f\!\left(\frac{1}{\sqrt{3}}\right) + f\!\left(-\frac{1}{\sqrt{3}}\right) = \frac{2}{3} = \int_{-1}^{1} f(x)\,dx" />
 
 <MathVisual
   title={<>Nod Gauss pada punca <InlineMath math="P_2" /></>}
@@ -213,3 +221,5 @@ Petua Gauss dua titik menggunakan punca <InlineMath math="\pm\tfrac1{\sqrt3}" />
     ],
   }}
 />
+
+Lihat dua ketinggian titik oren tepat di atas punca magenta <InlineMath math="P_2" />. Oleh sebab kedua-dua nod itu simetri terhadap sifar, sumbangan ganjil <InlineMath math="x^3" /> saling menghapus dan hasil tambah dua penilaian sahaja sudah menyamai kamiran tepat <InlineMath math="\tfrac23" />.

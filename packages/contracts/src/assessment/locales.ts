@@ -84,9 +84,10 @@ export function catalogLocaleBreach(
     const expected = Option.map(ownKey(row), (key) =>
       Arr.join(
         Arr.filter(activeAppLocales, (appLocale) =>
-          Arr.some(
-            Option.getOrElse(HashMap.get(beneath, key), () => []),
-            (locales) => Arr.contains(locales, appLocale)
+          beneath.pipe(
+            HashMap.get(key),
+            Option.getOrElse((): readonly CatalogRow["appLocales"][] => []),
+            Arr.some((locales) => Arr.contains(locales, appLocale))
           )
         ),
         ","
@@ -98,9 +99,11 @@ export function catalogLocaleBreach(
         Arr.contains(activeAppLocales, appLocale)
       ) &&
       Arr.every(row.appLocales, (appLocale) =>
-        Option.exists(
-          HashMap.get(present, `${appLocale}\0${catalogNodeIdentity(row)}`),
-          ({ appLocales }) => Arr.join(appLocales, ",") === served
+        present.pipe(
+          HashMap.get(`${appLocale}\0${catalogNodeIdentity(row)}`),
+          Option.exists(
+            ({ appLocales }) => Arr.join(appLocales, ",") === served
+          )
         )
       ) &&
       Option.getOrElse(expected, () => served) === served

@@ -80,8 +80,9 @@ const decodeProjection = Effect.fn("AksaraContracts.decodeProjection")(
     state.previous = Option.some(projection);
     const { appLocale, publicPath } = projection;
     const identity = routeIdentity({ appLocale, publicPath });
-    const firstIndex = Option.getOrUndefined(
-      MutableHashMap.get(state.firstIndexByRoute, identity)
+    const firstIndex = state.firstIndexByRoute.pipe(
+      MutableHashMap.get(identity),
+      Option.getOrUndefined
     );
     if (firstIndex !== undefined) {
       return yield* new ProjectionRouteError({

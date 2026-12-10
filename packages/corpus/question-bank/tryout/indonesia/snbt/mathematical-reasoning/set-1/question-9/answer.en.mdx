@@ -1,10 +1,22 @@
+# Given
+
+A **<InlineMath math="60\text{ kg}" />** child takes syrup medicine (<InlineMath math="10\text{ mg}" /> per kg, **maximum <InlineMath math="400\text{ mg}" />** per dose, <InlineMath math="100\text{ mg}" /> per <InlineMath math="5\text{ mL}" />, measured in <InlineMath math="2.5\text{ mL}" /> steps) at 06.00, 12.00, and 18.00 starting on day one. Every <InlineMath math="6" /> hours, the amount in the body drops by half.
+
+# Asked
+
+The amount of the drug remaining in the child's body just before the 06.00 dose on the second day.
+
+# Solution
+
+> Apply the per-dose ceiling before tracking body levels, and count each <InlineMath math="6" />-hour overnight stretch as a separate halving step.
+
 You're looking for the amount of the drug in the body just before the 06.00 dose on the second day. The plan: find the size of one dose, follow the amount through the first day, then **count how many times the amount halves during the night without medicine**.
 
-# The size of one dose
+## The size of one dose
 
 By body weight, the child could get <InlineMath math="10\cdot60=600\text{ mg}" />. But **a single dose is capped** at <InlineMath math="400\text{ mg}" />, so only <InlineMath math="400\text{ mg}" /> is allowed. That's <InlineMath math="20\text{ mL}" /> of syrup, already a multiple of <InlineMath math="2.5\text{ mL}" />, so the child takes exactly <InlineMath math="400\text{ mg}" /> each time.
 
-# The amount on the first day
+## The amount on the first day
 
 There are <InlineMath math="6" /> hours between two doses, so before the next dose the amount has halved, and then it **goes up by the <InlineMath math="400\text{ mg}" /> just taken**.
 
@@ -14,7 +26,7 @@ There are <InlineMath math="6" /> hours between two doses, so before the next do
 \text{after the evening dose} &= \tfrac{1}{2}\cdot600+400=700\text{ mg}
 \end{aligned}" />
 
-# The night without medicine
+## The night without medicine
 
 From 18.00 to 06.00 there are <InlineMath math="12" /> hours with no dose. That's **two periods of** <InlineMath math="6" /> hours each, so the amount halves twice.
 
@@ -33,15 +45,19 @@ The chart below follows the amount of the drug. During the day the line climbs b
   valueLabel="Amount (mg)"
 />
 
-# Checking the answer
+The overnight curve ending right at <InlineMath math="175\text{ mg}" /> on day two at 06.00 pins down the exact residual amount right before the second morning dose.
+
+## Checking the answer
 
 At 24.00 the amount is down to <InlineMath math="350\text{ mg}" />, and <InlineMath math="6" /> hours later it's <InlineMath math="175\text{ mg}" />. The result also makes sense because it's **smaller than one dose** of <InlineMath math="400\text{ mg}" />: the long night clears out most of the drug.
 
-# The wrong options
+## The wrong options
 
 - <InlineMath math="100\text{ mg}" /> counts only the 18.00 dose and forgets what's left from the morning and midday doses.
 - <InlineMath math="262.5\text{ mg}" /> uses a dose of <InlineMath math="600\text{ mg}" />, so **the** <InlineMath math="400\text{ mg}" /> **cap is missed**.
 - <InlineMath math="350\text{ mg}" /> halves only once, as if the night lasted only <InlineMath math="6" /> hours.
 - <InlineMath math="525\text{ mg}" /> combines two slips: a dose of <InlineMath math="600\text{ mg}" /> and only one halving.
 
-So just before the 06.00 dose on the second day, the child's body holds <InlineMath math="175\text{ mg}" /> of the drug.
+# Answer
+
+**Just before the 06.00 dose on the second day, the child's body holds <InlineMath math="175\text{ mg}" /> of the drug**.

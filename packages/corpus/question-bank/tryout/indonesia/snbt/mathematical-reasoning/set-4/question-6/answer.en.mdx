@@ -1,8 +1,20 @@
-All four statements use the same data, but each one needs its own calculation. The plan: first turn the survival percentages into numbers of fish, then multiply by the mean weight to get the biomass. **Biomass depends on two things at once**, the number of fish and the weight per fish, so don't judge it from the weight per fish alone.
+# Given
 
-# Fish count and biomass each month
+From **<InlineMath math="5{,}000" /> catfish seeds**, the table lists survival rates and mean fish weights from months one to six: <InlineMath math="90\%" /> (<InlineMath math="40\text{ g}" />), <InlineMath math="85\%" /> (<InlineMath math="100\text{ g}" />), <InlineMath math="80\%" /> (<InlineMath math="150\text{ g}" />), <InlineMath math="76\%" /> (<InlineMath math="220\text{ g}" />), <InlineMath math="72\%" /> (<InlineMath math="250\text{ g}" />), and <InlineMath math="70\%" /> (<InlineMath math="270\text{ g}" />). Selling prices jump from <InlineMath math="\text{Rp}20{,}000" /> to <InlineMath math="\text{Rp}24{,}000" /> per kg once mean weight reaches <InlineMath math="200\text{ g}" />.
 
-The number of fish alive is the percentage times <InlineMath math="5{,}000" />. The biomass is **the number of fish times the mean weight** in kilograms. The biomass at the end of the first month, <InlineMath math="4{,}500\times0.04=180\text{ kg}" />, is used for the second-month increase:
+# Asked
+
+Whether each of the four statements on biomass growth, monthly fish deaths, and revenue is true or false.
+
+# Solution
+
+> Never judge total pond biomass from individual fish weight alone, because monthly survival losses pull down the total kilograms at the same time.
+
+Convert each survival rate into live fish count first, then multiply by mean weight to track **both factors driving monthly biomass** before testing every claim.
+
+## Fish count and biomass each month
+
+Live fish count equals the percentage times <InlineMath math="5{,}000" />, and biomass equals **live fish count times mean weight** in kilograms. At the end of month one, <InlineMath math="4{,}500" /> fish at <InlineMath math="0.04\text{ kg}" /> each give <InlineMath math="180\text{ kg}" />, which sets the baseline for month two:
 
 | End of month | Fish alive | Biomass | Biomass increase | Increase per fish |
 | :---: | :---: | :---: | :---: | :---: |
@@ -23,11 +35,15 @@ The chart below draws the biomass at the end of each month. **The biggest jump i
   valueLabel="Biomass (kg)"
 />
 
-# The first statement
+Compare the height steps between consecutive bars: the climb from month one to month two (<InlineMath math="245\text{ kg}" />) edges out month four's jump (<InlineMath math="236\text{ kg}" />), while months five and six rise only modestly.
 
-The largest gain per fish happens in the fourth month, <InlineMath math="70\text{ g}" />. The largest biomass increase happens in the second month, <InlineMath math="245\text{ kg}" />, just above the <InlineMath math="236\text{ kg}" /> of the fourth month. The biomass increase also depends on **how many fish are still alive**, not only on the gain per fish, and in the second month there are still the most fish. The two months differ, so the first statement is **false**.
+## The first statement
 
-# The second statement
+The largest gain per fish happens in the fourth month at <InlineMath math="70\text{ g}" />. The largest biomass increase happens in the second month at <InlineMath math="245\text{ kg}" />, slightly above month four's <InlineMath math="236\text{ kg}" />.
+
+Biomass growth also depends on **how many fish remain alive**, and the pond still holds the most fish in month two. Since the two months differ, the first statement is **false**.
+
+## The second statement
 
 The fish that die during a month are the difference between the fish alive at the start and at the end of that month:
 
@@ -38,7 +54,7 @@ The fish that die during a month are the difference between the fish alive at th
 
 The <InlineMath math="100" /> is exactly half of <InlineMath math="200" />, not less than half. Because the statement says **"less than"**, equality makes it **false**.
 
-# The third statement
+## The third statement
 
 At the end of the third month the mean weight is <InlineMath math="150\text{ g}" />, so the price is <InlineMath math="\text{Rp}20{,}000" />. At the end of the fourth month the weight is <InlineMath math="220\text{ g}" />, so the price rises to <InlineMath math="\text{Rp}24{,}000" />:
 
@@ -50,7 +66,7 @@ At the end of the third month the mean weight is <InlineMath math="150\text{ g}"
 
 The biomass by itself only grows from <InlineMath math="600" /> to <InlineMath math="836" />, less than <InlineMath math="1.5" /> times. What makes the revenue jump is **the move to a higher price class**. The third statement is **true**.
 
-# The fourth statement
+## The fourth statement
 
 The weight per fish grows from <InlineMath math="100\text{ g}" /> to <InlineMath math="270\text{ g}" />, which is <InlineMath math="2.7" /> times, and that tempts you to say true right away. But **the number of fish falls** from <InlineMath math="4{,}250" /> to <InlineMath math="3{,}500" />:
 
@@ -58,4 +74,6 @@ The weight per fish grows from <InlineMath math="100\text{ g}" /> to <InlineMath
 
 The sixth-month biomass is less than <InlineMath math="2.5" /> times the second-month biomass, so the fourth statement is **false**.
 
-So the first statement is false, the second is false, the third is true, and the fourth is false.
+# Answer
+
+The verdicts for the four statements in order are **False, False, True, and False**.

@@ -1,12 +1,26 @@
-Gesucht ist die Wahrscheinlichkeit, dass zwei Spender **sich gegenseitig Blut geben können**, die Verträglichkeit muss also in beide Richtungen gelten. So gehst du vor: Kläre, wann beide Richtungen überhaupt möglich sind, zähle die passenden Paare und teile durch die Zahl aller Paare.
+# Gegeben
 
-# Wann zwei Personen in beide Richtungen passen
+Aus den <InlineMath math="40" /> Spendern werden zwei verschiedene zufällig gewählt: <InlineMath math="9" /> <InlineMath math="\mathrm{A}^+" />, <InlineMath math="8" /> <InlineMath math="\mathrm{B}^+" />, <InlineMath math="3" /> <InlineMath math="\mathrm{AB}^+" />, <InlineMath math="14" /> <InlineMath math="\mathrm{O}^+" />, <InlineMath math="1" /> <InlineMath math="\mathrm{A}^-" />, <InlineMath math="2" /> <InlineMath math="\mathrm{B}^-" />, <InlineMath math="1" /> <InlineMath math="\mathrm{AB}^-" /> und <InlineMath math="2" /> <InlineMath math="\mathrm{O}^-" />.
 
-Beginne mit der ABO-Regel. Ein Spender mit O kann an A geben, aber ein Spender mit A nicht an O. Ebenso können A und B an AB geben, aber AB nicht zurück an A oder B. A und B passen in keine Richtung. Also **passen zwei verschiedene ABO-Gruppen nie in beide Richtungen**, und beide Personen brauchen dieselbe ABO-Gruppe.
+Gefordert ist eine **gegenseitige Verträglichkeit** nach ABO- und Rhesus-Regel.
+
+# Gesucht
+
+Wie groß ist die Wahrscheinlichkeit, dass sich die beiden ausgewählten Spender gegenseitig Blut geben können?
+
+# Lösung
+
+> Kläre zuerst, wann zwei Personen in beide Richtungen miteinander verträglich sind, zähle dann alle passenden ungeordneten Paare und teile durch die Gesamtzahl aller Spenderpaare.
+
+## Wann zwei Personen in beide Richtungen passen
+
+Beginne mit der ABO-Regel. Ein Spender mit O kann an A geben, aber ein Spender mit A nicht an O. Ebenso können A und B an AB geben, aber AB nicht zurück an A oder B.
+
+A und B passen in keine Richtung. Also **passen zwei verschiedene ABO-Gruppen nie in beide Richtungen**, und beide Personen brauchen dieselbe ABO-Gruppe.
 
 Die Rhesus-Regel funktioniert genauso. Rhesus-negativ kann an rhesus-positiv geben, aber nicht umgekehrt. Auch der Rhesus muss also gleich sein. Kurz gesagt: Zwei Spender passen genau dann in beide Richtungen, wenn ihre Blutgruppen völlig gleich sind.
 
-# Die Paare zählen
+## Die Paare zählen
 
 Die Zahl der Möglichkeiten, zwei der <InlineMath math="40" /> Spender ohne Reihenfolge auszuwählen, ist <InlineMath math="\binom{40}{2}=780" />. Die Paare mit gleicher Gruppe zählst du Gruppe für Gruppe:
 
@@ -32,13 +46,17 @@ Das Diagramm zählt die Paare gleicher Blutgruppe für jede Gruppe. **Die Gruppe
   valueLabel="Paare"
 />
 
-# Die falschen Antworten
+Der Balken für <InlineMath math="\mathrm{O}^+" /> ragt mit <InlineMath math="91" /> Paaren weit heraus, weil die Paarzahl quadratisch mit der Gruppengröße wächst und die Summe auf <InlineMath math="160" /> passende Paare hebt.
+
+## Die falschen Antworten
 
 Jede andere Antwort nutzt **eine falsche Bedingung oder falsch gezählte Paare**.
 
 - <InlineMath math="\tfrac{607}{780}" /> liest die Bedingung als Verträglichkeit in mindestens einer Richtung. In eine der beiden Richtungen passen <InlineMath math="607" /> Paare, gefragt sind aber beide Richtungen zugleich.
-- <InlineMath math="\tfrac{48}{65}" /> verlangt nur gleichen Rhesus, <InlineMath math="\tfrac{\binom{34}{2}+\binom{6}{2}}{780}=\tfrac{576}{780}" />, und vergisst die ABO-Regel.
+- <InlineMath math="\tfrac{48}{65}" /> verlangt nur gleichen Rhesus aus <InlineMath math="34" /> positiven und <InlineMath math="6" /> negativen Spendern, was <InlineMath math="\tfrac{576}{780}" /> ergibt, und vergisst die ABO-Regel.
 - <InlineMath math="\tfrac{16}{39}" /> zählt oben geordnete Paare, <InlineMath math="320" />, unten aber ungeordnete, <InlineMath math="780" />.
 - <InlineMath math="\tfrac{18}{65}" /> verlangt nur gleiche ABO-Gruppe, <InlineMath math="\tfrac{216}{780}" />, und vergisst die Rhesus-Regel.
 
-Die Wahrscheinlichkeit, dass sich die beiden Spender gegenseitig Blut geben können, beträgt also <InlineMath math="\tfrac{8}{39}" />.
+# Antwort
+
+**Die Wahrscheinlichkeit, dass sich die beiden Spender gegenseitig Blut geben können, beträgt <InlineMath math="\tfrac{8}{39}" />**.

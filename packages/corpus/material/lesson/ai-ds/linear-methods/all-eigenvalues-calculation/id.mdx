@@ -7,15 +7,19 @@ export const metadata = {
     subject: "Metode Linear AI",
 };
 
-## Perubahan Basis Berulang yang Mempertahankan Nilai Eigen
+## Perubahan Basis Iterasi QR
 
-Algoritma <InlineMath math="\mathrm{QR}" /> menghitung seluruh nilai eigen matriks persegi melalui perubahan basis yang berulang. Setiap langkah menghasilkan <Highlight>matriks serupa</Highlight>, sehingga nilai eigennya tetap sama. Tujuan iterasi adalah memperoleh bentuk diagonal atau bentuk Schur. Konvergensi memerlukan pemilihan strategi pergeseran dan deflasi yang sesuai. Nilai eigen kemudian diperoleh dari elemen diagonal atau blok kecil pada diagonal.
+Algoritma <InlineMath math="\mathrm{QR}" /> menghitung semua nilai eigen matriks persegi lewat perubahan basis berulang. Setiap langkah menghasilkan <Highlight>matriks serupa</Highlight>, sehingga nilai eigennya tetap sama sementara matriks bergerak ke bentuk diagonal atau bentuk Schur agar kamu dapat membaca nilai eigennya langsung.
 
-Versi di bawah adalah iterasi <InlineMath math="\mathrm{QR}" /> tanpa geseran. Algoritma nilai eigen yang dipakai dalam perangkat lunak numerik juga menggunakan geseran, mereduksi matriks ke bentuk Hessenberg, dan memisahkan blok yang sudah konvergen agar proses perhitungan menjadi lebih cepat dan andal.
+Versi di bawah adalah iterasi <InlineMath math="\mathrm{QR}" /> tanpa geseran. Perangkat lunak numerik juga menambahkan geseran, mereduksi matriks ke bentuk Hessenberg, dan memisahkan blok yang sudah konvergen supaya hitungan jauh lebih cepat dan stabil.
 
-## Satu Iterasi QR
+## Mekanisme Langkah QR
 
-Untuk uji deflasi berikut, terlebih dahulu ubah matriks melalui keserupaan uniter ke **bentuk Hessenberg atas**, yaitu semua entri di bawah subdiagonal pertama nol. Mulai iterasi dari matriks tersebut. Contoh <InlineMath math="2\times2" /> di bawah sudah memenuhi syarat ini.
+Setiap iterasi memecah matriks menjadi dua faktor lalu mengalikannya dengan urutan terbalik. Penukaran sederhana ini menjalankan **perubahan basis uniter** yang mengunci semua nilai eigen sambil menyusutkan elemen di luar diagonal.
+
+### Satu Langkah QR
+
+Untuk uji deflasi berikut, ubah dulu matriks melalui keserupaan uniter ke **bentuk Hessenberg atas**, yaitu semua entri di bawah subdiagonal pertama bernilai nol. Mulai iterasi dari matriks hasil reduksi ini. Contoh <InlineMath math="2\times2" /> di bawah sudah memenuhi syarat itu.
 
 1. Mulai dengan <InlineMath math="A_0=A" />.
 
@@ -27,15 +31,15 @@ Untuk uji deflasi berikut, terlebih dahulu ubah matriks melalui keserupaan unite
 
    <BlockMath math="A_{k+1}=R_kQ_k" />
 
-4. Ulangi faktorisasi dan perkalian terbalik tersebut. Elemen subdiagonal yang sangat kecil dibandingkan elemen diagonal di sekitarnya dapat ditetapkan menjadi nol. Pemisahan yang disebut **deflasi** ini mengisolasi nilai eigen atau blok yang sudah konvergen.
+4. Ulangi faktorisasi dan perkalian terbalik ini. Elemen subdiagonal yang sangat kecil dibandingkan elemen diagonal di sekitarnya dapat ditetapkan menjadi nol. Pemisahan yang disebut **deflasi** ini mengisolasi nilai eigen atau blok yang sudah konvergen.
 
    <BlockMath math="\begin{aligned} &amp;|(A_k)_{j+1,j}| \\ &amp;\leq \tau\left(|(A_k)_{j,j}|+|(A_k)_{j+1,j+1}|\right) \end{aligned}" />
 
 Di sini <InlineMath math="\tau" /> adalah toleransi yang disesuaikan dengan presisi numerik dan skala masalah. Perubahan kecil pada diagonal saja belum cukup sebagai kriteria berhenti karena elemen di bawah diagonal mungkin masih bernilai signifikan.
 
-## Mengapa Nilai Eigen Tidak Berubah
+### Spektrum Tetap Sama
 
-Karena <InlineMath math="Q_k" /> bersifat uniter, <InlineMath math="Q_k^{*}Q_k=I" />. Dengan menyubstitusikan <InlineMath math="R_k=Q_k^{*}A_k" /> ke dalam perkalian terbalik, kita memperoleh
+Karena <InlineMath math="Q_k" /> bersifat uniter, <InlineMath math="Q_k^{*}Q_k=I" />. Dengan menyubstitusikan <InlineMath math="R_k=Q_k^{*}A_k" /> ke dalam perkalian terbalik, kamu memperoleh
 
 <MathContainer>
 <BlockMath math="A_{k+1}=R_kQ_k" />
@@ -44,7 +48,13 @@ Karena <InlineMath math="Q_k" /> bersifat uniter, <InlineMath math="Q_k^{*}Q_k=I
 
 Jadi, <InlineMath math="A_{k+1}" /> serupa secara uniter dengan <InlineMath math="A_k" />. <Highlight>Matriks serupa memiliki polinom karakteristik</Highlight> dan nilai eigen yang sama. Setiap langkah <InlineMath math="\mathrm{QR}" /> menuliskan transformasi linear yang sama dalam koordinat baru.
 
-Untuk matriks simetris <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dari contoh kerja di bawah, entri diagonal <InlineMath math="A_k" /> adalah <InlineMath math="3-\tfrac2{9^k+1}" /> dan <InlineMath math="1+\tfrac2{9^k+1}" />. Keduanya bergerak di setiap langkah, tetapi jumlahnya tetap <InlineMath math="\operatorname{tr}A_k=4" />, karena setiap <InlineMath math="A_k" /> serupa dengan <InlineMath math="A_0" />.
+> Membalik <InlineMath math="Q_kR_k" /> menjadi <InlineMath math="R_kQ_k" /> hanya memutar kerangka koordinat tanpa meregangkan panjang atau arah eigen. Seluruh spektrum terkunci rapat sementara entri luar diagonal perlahan meredup.
+
+Ambil matriks awal simetris dari contoh kerja di bawah ini:
+
+<BlockMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+Pada langkah ke-<InlineMath math="k" />, entri diagonal <InlineMath math="A_k" /> bernilai <InlineMath math="3-\tfrac2{9^k+1}" /> dan <InlineMath math="1+\tfrac2{9^k+1}" />. Keduanya bergeser di setiap langkah, tetapi jumlahnya tetap <InlineMath math="\operatorname{tr}A_k=4" /> karena setiap <InlineMath math="A_k" /> serupa dengan <InlineMath math="A_0" />.
 
 <ScatterDiagram
   title={<>Entri diagonal <InlineMath math="A_k" /> menuju <InlineMath math="3" /> dan <InlineMath math="1" /></>}
@@ -81,7 +91,9 @@ Untuk matriks simetris <InlineMath math="A_0=\begin{pmatrix}2&1\\1&2\end{pmatrix
   ]}
 />
 
-## Bentuk Hasil Konvergensi
+Kedua deret titik berangkat dari <InlineMath math="2" /> lalu memisah secara simetris: pada <InlineMath math="k=1" /> nilainya sudah mencapai <InlineMath math="2{,}8" /> dan <InlineMath math="1{,}2" />, lalu pada <InlineMath math="k=3" /> keduanya tinggal berjarak kurang dari <InlineMath math="0{,}003" /> dari <InlineMath math="3" /> dan <InlineMath math="1" />. Kenaikan kurva atas selalu diimbangi penurunan kurva bawah yang sama besar, sehingga jumlahnya terkunci di <InlineMath math="4" />.
+
+## Bentuk Schur Hasil Iterasi
 
 Bentuk akhir bergantung pada jenis matriks dan **sistem bilangan** yang digunakan.
 
@@ -93,7 +105,7 @@ Bentuk akhir bergantung pada jenis matriks dan **sistem bilangan** yang digunaka
 
 Nilai eigen dapat muncul dalam urutan apa pun. Nilai yang berulang dan susunan khusus perlu ditangani terpisah karena syarat urutan nilai mutlak yang ketat tidak mencakup keduanya.
 
-Iterasi tanpa geseran **tidak selalu berkonvergensi ke bentuk tersebut**. Sebagai contoh, matriks simetris berikut memiliki faktorisasi <InlineMath math="Q=C" /> dan <InlineMath math="R=I" />, sehingga iterasi berikutnya tidak berubah:
+Iterasi tanpa geseran **tidak selalu berkonvergensi ke bentuk di tabel**. Sebagai contoh, matriks simetris berikut memiliki faktorisasi <InlineMath math="Q=C" /> dan <InlineMath math="R=I" />, sehingga iterasi berikutnya tidak berubah:
 
 <BlockMath math="C=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad C=CI,\qquad RQ=IC=C" />
 
@@ -117,7 +129,9 @@ Pada contoh kerja di bawah, entri luar diagonal <InlineMath math="A_k" /> punya 
   chartConfig={{ value: { label: "Besar entri luar diagonal", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
-## Contoh Kerja Matriks Simetris
+Setiap batang menyusut hingga sekitar sepertiga dari batang sebelumnya, turun dari <InlineMath math="1" /> pada <InlineMath math="k=0" /> ke <InlineMath math="3/5" /> pada <InlineMath math="k=1" /> lalu di bawah <InlineMath math="0{,}003" /> saat <InlineMath math="k=6" />. Makin lebar jarak antara besar nilai eigennya, makin cepat entri luar diagonal lenyap.
+
+## Arah Eigen Matriks Simetris
 
 Perhatikan matriks simetris
 
@@ -134,9 +148,11 @@ Satu faktorisasi <InlineMath math="\mathrm{QR}" /> dan perkalian terbalik mengha
 
 <BlockMath math="A_k\longrightarrow\begin{pmatrix}3&0\\0&1\end{pmatrix}" />
 
-Diagonal hasil limit memuat nilai eigen <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap hasil iterasi serupa dengan <InlineMath math="A_0" />, sehingga kedua nilai tersebut memang milik matriks semula.
+Diagonal hasil limit memuat nilai eigen <InlineMath math="3" /> dan <InlineMath math="1" />. Setiap hasil iterasi serupa dengan <InlineMath math="A_0" />, sehingga kedua nilai ini memang milik matriks semula.
 
-Untuk matriks ini, vektor eigen <InlineMath math="A_k" /> untuk nilai eigen <InlineMath math="3" /> searah <InlineMath math="(3^k,1)^T" />, dan vektor eigen untuk <InlineMath math="1" /> tegak lurus terhadapnya. Perbesar adegan di bawah: arah eigen <InlineMath math="A_0" /> miring <InlineMath math="45^\circ" />, lalu <InlineMath math="A_1" /> dan <InlineMath math="A_2" /> makin dekat ke sumbu koordinat, sampai limit <InlineMath math="\operatorname{diag}(3,1)" /> tepat di sumbu. Nilai eigennya tidak pernah berubah, karena setiap langkah adalah kesamaan <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" />. Hanya arahnya yang berputar, dan entri di luar diagonal <InlineMath math="2\cdot3^k/(9^k+1)" /> mengecil dari <InlineMath math="1" /> ke <InlineMath math="3/5" /> lalu <InlineMath math="9/41" />.
+Untuk matriks ini, vektor eigen <InlineMath math="A_k" /> bagi nilai eigen <InlineMath math="3" /> searah <InlineMath math="(3^k,1)^T" />, dan vektor eigen bagi <InlineMath math="1" /> tegak lurus padanya. Karena setiap langkah adalah keserupaan <InlineMath math="A_{k+1}=Q_k^TA_kQ_k" />, nilai eigen tidak pernah bergeser dan hanya arah eigennya yang berputar.
+
+Perbesar adegan di bawah: arah eigen <InlineMath math="A_0" /> masih miring <InlineMath math="45^\circ" />, lalu <InlineMath math="A_1" /> dan <InlineMath math="A_2" /> menariknya makin dekat ke sumbu koordinat. Pada saat bersamaan, entri luar diagonal <InlineMath math="2\cdot3^k/(9^k+1)" /> menyusut dari <InlineMath math="1" /> ke <InlineMath math="3/5" /> lalu <InlineMath math="9/41" />.
 
 <MathVisual
   title={<>Iterasi <InlineMath math="\mathrm{QR}" /> memutar arah eigen ke sumbu</>}
@@ -170,3 +186,5 @@ Untuk matriks ini, vektor eigen <InlineMath math="A_k" /> untuk nilai eigen <Inl
     "limit": <InlineMath math="A_\infty" />,
   }}
 />
+
+Setiap pasangan ruas berwarna tetap mempertahankan sudut siku-siku <InlineMath math="90^\circ" /> sambil berputar dari garis diagonal <InlineMath math="45^\circ" /> pada <InlineMath math="A_0" /> melewati <InlineMath math="A_1" /> dan <InlineMath math="A_2" /> tepat ke sumbu mendatar dan tegak di <InlineMath math="A_\infty" />. Secara geometris, iterasi <InlineMath math="\mathrm{QR}" /> menyelaraskan sumbu koordinat dengan vektor eigen tanpa pernah mengubah faktor skalanya.

@@ -1,10 +1,26 @@
-You're looking for the counter and the waiting time of person <InlineMath math="20" />. Build the start schedule for everyone using the rule **the counter that frees up first**, find person <InlineMath math="20" />'s row, and subtract the arrival time from the start time.
+# Given
 
-# Both counters stay busy
+- **Two counters open at 08:00**: counter A serves each person in <InlineMath math="4" /> minutes and counter B in <InlineMath math="6" /> minutes, fed by one queue where the front person takes whichever counter frees up first (counter A on ties).
+- **Arrivals**: persons <InlineMath math="1" /> to <InlineMath math="10" /> are already waiting at 08:00, and starting at 08:03 one new person arrives every <InlineMath math="3" /> minutes.
+- **Waiting time** is measured from arrival until service begins.
 
-Counter A can start a new service every <InlineMath math="4" /> minutes, at 08:00, 08:04, 08:08, and so on. Counter B can every <InlineMath math="6" /> minutes, at 08:00, 08:06, 08:12, and so on. This schedule only holds if **someone is always waiting** when a counter frees up. The table below shows that everyone has already arrived before their start time, so neither counter ever sits idle.
+# Asked
 
-# The start schedule
+At which counter is person <InlineMath math="20" /> served, and how long do they wait?
+
+# Solution
+
+> Because someone is always waiting when either counter frees up, service slots repeat cleanly every twelve minutes in a fixed five-person pattern.
+
+Build the start schedule for everyone using the rule **the counter that frees up first**, find person <InlineMath math="20" />'s row, and subtract the arrival time from the start time.
+
+## Both counters stay busy
+
+Counter A can start a new service every <InlineMath math="4" /> minutes, at 08:00, 08:04, 08:08, and so on. Counter B can every <InlineMath math="6" /> minutes, at 08:00, 08:06, 08:12, and so on.
+
+This schedule only holds if **someone is always waiting** when a counter frees up. The table below shows that everyone has already arrived before their start time, so neither counter ever sits idle.
+
+## The start schedule
 
 Sort all the available start times at both counters from earliest to latest. At 08:00, 08:12 and 08:24 both counters free up together, so **the person further ahead in line goes to counter A**. Person <InlineMath math="n" /> who comes after 08:00 arrives <InlineMath math="3(n-10)" /> minutes after 08:00.
 
@@ -47,9 +63,13 @@ The chart below draws the waiting times from that table, coloured by counter. **
   valueLabel="Wait (minutes)"
 />
 
-# Person twenty's waiting time
+Every block of five people follows the same A, B, A, B, A order, placing person <InlineMath math="20" /> in the fifth slot at counter A.
 
-Person <InlineMath math="19" /> takes counter B at 08:42, so counter B is next free at 08:48. Counter A is free at 08:44, which is earlier, so **person <InlineMath math="20" /> goes to counter A at 08:44**. They arrived <InlineMath math="30" /> minutes after 08:00, at 08:30, and their service starts <InlineMath math="44" /> minutes after 08:00.
+## Waiting time of person twenty
+
+Person <InlineMath math="19" /> takes counter B at 08:42, so counter B is next free at 08:48. Counter A is free at 08:44, which is earlier, so **person <InlineMath math="20" /> goes to counter A at 08:44**.
+
+They arrived <InlineMath math="30" /> minutes after 08:00, at 08:30, and their service starts <InlineMath math="44" /> minutes after 08:00.
 
 <BlockMath math="\begin{aligned}
 \text{arrival minute}&=3\cdot(20-10)=30 \\
@@ -58,7 +78,7 @@ Person <InlineMath math="19" /> takes counter B at 08:42, so counter B is next f
 
 As a check, in the first <InlineMath math="44" /> minutes counter A starts <InlineMath math="12" /> services and counter B starts <InlineMath math="8" />. So person <InlineMath math="20" /> really is the last of the <InlineMath math="12" /> people served at counter A up to then.
 
-# The wrong options
+## The wrong options
 
 Each other option comes from **one slip in the schedule**.
 
@@ -67,4 +87,6 @@ Each other option comes from **one slip in the schedule**.
 - Counter B with <InlineMath math="12" /> minutes gives person <InlineMath math="20" /> the 08:42 slot at counter B, but person <InlineMath math="19" /> already took it.
 - Counter B with <InlineMath math="24" /> minutes assumes people alternate between counters A and B, but they go to whichever counter frees up first.
 
-So person <InlineMath math="20" /> is served at counter A after waiting <InlineMath math="14" /> minutes.
+# Answer
+
+**Person <InlineMath math="20" /> is served at counter A with a waiting time of <InlineMath math="14" /> minutes**.

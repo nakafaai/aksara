@@ -7,27 +7,25 @@ export const metadata = {
   subject: "Turunan Fungsi",
 };
 
-## Menerapkan Aturan Turunan
+## Memilih Strategi Aljabar
 
-Berbagai [aturan turunan](/id/materi/matematika/turunan-fungsi/sifat-turunan-fungsi) dapat diterapkan pada banyak bentuk aljabar. Untuk polinomial, fungsi rasional, atau ekspresi yang memuat akar, kenali dahulu <Highlight>bentuk fungsinya</Highlight> lalu pilih <Highlight>aturan yang sesuai</Highlight>. Contoh berikut menunjukkan alasan di balik setiap pilihan.
+Berbagai [aturan turunan](/id/materi/matematika/turunan-fungsi/sifat-turunan-fungsi) dapat diterapkan pada banyak bentuk aljabar. Untuk polinomial, fungsi rasional, atau ekspresi yang memuat akar, kenali dahulu <Highlight>bentuk fungsinya</Highlight> lalu pilih <Highlight>aturan yang sesuai</Highlight>.
 
-## Penggunaan Sifat Turunan
+Sebelum menurunkan, <Highlight>ubah bentuk pecahan atau bentuk akar menjadi pangkat</Highlight> bila memungkinkan, karena aturan pangkat lalu berlaku langsung pada setiap suku.
 
-Setiap contoh menggunakan bentuk aljabar yang berbeda dan menjelaskan mengapa metodenya bekerja. Sebelum menurunkan, <Highlight>ubah bentuk pecahan atau bentuk akar menjadi pangkat</Highlight>, karena aturan pangkat lalu berlaku langsung pada setiap suku.
+## Polinomial dan Garis Singgung
 
-### Menurunkan Polinomial
+Mulailah dari sebuah **polinomial kuadrat** berikut.
 
-Tentukan turunan pertama dari <InlineMath math="y = 4x^2 + x + 2" />.
+<BlockMath math="y = 4x^2 + x + 2" />
 
-**Penyelesaian**:
-
-Kita bisa menurunkan setiap suku satu per satu menggunakan aturan pangkat dan aturan konstanta.
+Turunkan setiap suku satu per satu dengan aturan pangkat dan aturan konstanta.
 
 <BlockMath math="\begin{aligned}y'&=4(2x)+1+0\\&=8x+1\end{aligned}" />
 
-Turunan suku linear <InlineMath math="x" /> adalah <InlineMath math="1" />, dan turunan konstanta <InlineMath math="2" /> adalah <InlineMath math="0" />. Hasil <InlineMath math="8x+1" /> berlaku untuk semua bilangan real, termasuk <InlineMath math="x=0" />.
+Turunan suku linear <InlineMath math="x" /> adalah <InlineMath math="1" />, dan turunan konstanta <InlineMath math="2" /> adalah <InlineMath math="0" />. Hasil <InlineMath math="8x + 1" /> berlaku untuk semua bilangan real, termasuk <InlineMath math="x = 0" />.
 
-Turunan <InlineMath math="y' = 8x + 1" /> memberi kemiringan di setiap titik <InlineMath math="y = 4x^2 + x + 2" />. Di <InlineMath math="x = 0" /> nilainya <InlineMath math="1" />, jadi garis singgungnya <InlineMath math="y = x + 2" />. Putar adegannya dan bandingkan kecuraman kurva dengan garis singgungnya.
+Turunan <InlineMath math="y' = 8x + 1" /> memberi kemiringan di setiap titik parabola. Di <InlineMath math="x = 0" /> nilainya <InlineMath math="1" />, sehingga garis singgung di situ adalah <InlineMath math="y = x + 2" />. Bandingkan kecuraman kurva dengan garis singgungnya pada gambar berikut.
 
 <MathVisual
   title={<>Garis singgung parabola di <InlineMath math="x = 0" /></>}
@@ -81,45 +79,45 @@ Turunan yang sama menemukan titik baliknya. <InlineMath math="8x + 1 = 0" /> di 
   }}
 />
 
-### Menurunkan Ekspresi Berbentuk Akar
+Perbandingan kedua garis singgung menunjukkan seberapa cepat kemiringan parabola meningkat saat <InlineMath math="x" /> menjauh dari puncak. Bergeser <InlineMath math="0{,}625" /> satuan ke kanan dari <InlineMath math="-\tfrac18" /> saja sudah mengubah garis mendatar menjadi kemiringan curam sebesar <InlineMath math="5" />.
 
-Untuk <InlineMath math="x>0" />, tentukan turunan pertama dari <InlineMath math="y = x\sqrt{x^3}" />.
+## Mengubah Akar ke Pangkat
 
-**Penyelesaian**:
+Untuk <InlineMath math="x > 0" />, turunkan **hasil kali bentuk akar** berikut.
 
-Ada dua cara untuk menyelesaikan ini.
+<BlockMath math="y = x\sqrt{x^3}" />
 
-**Cara 1: Menggunakan Aturan Hasil Kali**
+Kamu dapat menyelesaikannya dengan menerapkan aturan hasil kali secara langsung atau menggabungkan pangkatnya terlebih dahulu.
 
-Pertama, kita ubah bentuk akar menjadi pangkat: <InlineMath math="y = x \cdot x^{3/2}" />.
+### Cara Aturan Hasil Kali
 
-Misalkan <InlineMath math="u(x) = x" /> dan <InlineMath math="v(x) = x^{3/2}" />. Maka, <InlineMath math="u'(x)=1" /> dan <InlineMath math="v'(x) = \frac{3}{2}x^{1/2}" />.
+Ubah bentuk akar menjadi **pangkat pecahan** sehingga fungsinya berbentuk <InlineMath math="y = x \cdot x^{3/2}" />. Pilih <InlineMath math="u(x) = x" /> berturunan <InlineMath math="1" /> dan <InlineMath math="v(x) = x^{3/2}" /> berturunan <InlineMath math="\frac{3}{2}x^{1/2}" />.
 
 <MathContainer>
   <BlockMath math="y' = u'(x)v(x) + u(x)v'(x)" />
-  <BlockMath math="y' = (1)(x^{3/2}) + (x)(\frac{3}{2}x^{1/2})" />
+  <BlockMath math="y' = (1)(x^{3/2}) + (x)\left(\frac{3}{2}x^{1/2}\right)" />
   <BlockMath math="y' = x^{3/2} + \frac{3}{2}x^{3/2}" />
   <BlockMath math="y' = \frac{5}{2}x^{3/2}" />
 </MathContainer>
 
-**Cara 2: Menyederhanakan Terlebih Dahulu**
+### Menyederhanakan Pangkat
 
-Kita bisa menyederhanakan fungsinya sebelum diturunkan.
+Gabungkan **perkalian basis yang sama** lebih dahulu, lalu pakai aturan pangkat satu kali.
 
 <MathContainer>
   <BlockMath math="y = x \cdot x^{3/2} = x^{1 + 3/2} = x^{5/2}" />
   <BlockMath math="y' = \frac{5}{2}x^{5/2 - 1} = \frac{5}{2}x^{3/2}" />
 </MathContainer>
 
-> Kedua cara menghasilkan <InlineMath math="y'=\frac{5}{2}x^{3/2}" />. Menyederhanakan fungsi lebih dahulu membutuhkan lebih sedikit langkah. Aturan hasil kali menurunkan kedua faktor secara terpisah, sehingga dapat dipakai untuk memeriksa hasil yang sama. Sebagai fungsi bernilai real, bentuk asalnya memiliki domain <InlineMath math="x \ge 0" />. Proses penurunan di atas dilakukan pada bagian dalam domainnya, yaitu <InlineMath math="x>0" />.
+> Kedua cara menghasilkan <InlineMath math="\frac{5}{2}x^{3/2}" />, tetapi menggabungkan pangkat lebih dulu jauh lebih ringkas sementara aturan hasil kali berguna sebagai pemeriksaan mandiri. Meski bentuk asalnya terdefinisi pada <InlineMath math="x \ge 0" />, penurunan di atas bekerja pada bagian dalam domainnya, yaitu <InlineMath math="x > 0" />.
 
-### Menurunkan Fungsi Rasional
+## Bentuk Pecahan Aljabar
 
-Pada domain <InlineMath math="x\ne0" />, tentukan turunan pertama dari <InlineMath math="y = 2\left(\frac{x^2+2}{x}\right)" />.
+Pada domain <InlineMath math="x \ne 0" />, tentukan turunan pertama **fungsi rasional** berikut.
 
-**Penyelesaian**:
+<BlockMath math="y = 2\left(\frac{x^2 + 2}{x}\right)" />
 
-Kita gunakan aturan hasil bagi. Misalkan <InlineMath math="u(x) = x^2+2" /> dan <InlineMath math="v(x) = x" />. Maka <InlineMath math="u'(x) = 2x" /> dan <InlineMath math="v'(x) = 1" />.
+Terapkan aturan hasil bagi dengan <InlineMath math="u(x) = x^2 + 2" /> dan <InlineMath math="v(x) = x" />, sehingga <InlineMath math="u'(x) = 2x" /> dan <InlineMath math="v'(x) = 1" />.
 
 <MathContainer>
   <BlockMath math="y' = 2 \cdot \left(\frac{u'(x)v(x) - u(x)v'(x)}{[v(x)]^2}\right)" />
@@ -129,9 +127,9 @@ Kita gunakan aturan hasil bagi. Misalkan <InlineMath math="u(x) = x^2+2" /> dan 
   <BlockMath math="\begin{aligned} y' &amp;= 2 \cdot \left(\frac{x^2}{x^2} - \frac{2}{x^2}\right) \\ &amp;= 2 \cdot \left(1 - \frac{2}{x^2}\right) \\ &amp;= 2 - \frac{4}{x^2} \end{aligned}" />
 </MathContainer>
 
-Syarat <InlineMath math="x\ne0" /> tetap menjadi bagian dari domain turunannya.
+Syarat <InlineMath math="x \ne 0" /> tetap menjadi bagian dari domain turunannya.
 
-Baca kemiringannya dari <InlineMath math="y' = 2 - \frac{4}{x^2}" /> di <InlineMath math="x = 1" /> sampai <InlineMath math="5" />. Di <InlineMath math="x = 1" /> kemiringannya <InlineMath math="-2" />, jadi grafiknya turun di sana. Mulai <InlineMath math="x = 2" /> kemiringannya positif, dan nilainya mendekati <InlineMath math="2" /> karena <InlineMath math="\frac{4}{x^2}" /> makin kecil saat <InlineMath math="x" /> makin besar.
+Amati nilai <InlineMath math="y'" /> dari <InlineMath math="x = 1" /> sampai <InlineMath math="5" />. Pada <InlineMath math="x = 1" /> kemiringannya <InlineMath math="-2" />, sehingga grafik menurun di situ. Mulai <InlineMath math="x = 2" /> kemiringannya positif dan terus mendekati <InlineMath math="2" /> seiring mengecilnya suku <InlineMath math="4x^{-2}" />.
 
 <BarChart
   title={<>Kemiringan <InlineMath math="y = 2\left(\frac{x^2+2}{x}\right)" /> di lima nilai</>}
@@ -141,39 +139,17 @@ Baca kemiringannya dari <InlineMath math="y' = 2 - \frac{4}{x^2}" /> di <InlineM
   chartConfig={{ value: { label: "Kemiringan", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Latihan
+Perubahan tanda antara <InlineMath math="x = 1" /> dan <InlineMath math="x = 2" /> menunjukkan lembah kurva tepat di <InlineMath math="\sqrt{2}" />, lalu batang-batang berikutnya terus naik mendekati batas mendatar <InlineMath math="2" />.
 
-Setiap soal meminta turunan suatu bentuk aljabar. Sederhanakan bentuk itu bila mungkin, lalu pakai **aturan pangkat**. Tuliskan hasilnya dalam bentuk pangkat yang rapi, karena bentuk itu menunjukkan pangkat dan koefisien setiap suku.
+Ketika penyebutnya hanya satu suku tunggal, kamu bisa menghindari aturan hasil bagi yang lebih panjang dengan memecah pecahan lebih dulu. Cara ini mengurangi risiko salah tanda pada pengurangan pembilang sehingga aturan pangkat dapat dipakai langsung. Perhatikan fungsi berikut pada <InlineMath math="x > 0" />.
 
-1.  Untuk <InlineMath math="x>0" />, tentukan turunan pertama dari <InlineMath math="y = \frac{\sqrt{x} + x^2}{2x}" />.
+<BlockMath math="y = \frac{\sqrt{x} + x^2}{2x}" />
 
-### Kunci Jawaban
+Pisahkan kedua suku pembilang di atas penyebut <InlineMath math="2x" />, tulis <InlineMath math="\sqrt{x}" /> sebagai <InlineMath math="x^{1/2}" />, lalu sederhanakan setiap pangkat sebelum menurunkannya suku demi suku.
 
-1.  Tulis dahulu fungsi sebagai **jumlah bentuk berpangkat**. Setelah itu, **aturan pangkat** dapat diterapkan pada setiap suku.
+<MathContainer>
+  <BlockMath math="y = \frac{x^{1/2}}{2x^1} + \frac{x^2}{2x^1} = \frac{1}{2}x^{-1/2} + \frac{1}{2}x" />
+  <BlockMath math="y' = \frac{1}{2}\left(-\frac{1}{2}x^{-3/2}\right) + \frac{1}{2}(1) = \frac{1}{2} - \frac{1}{4}x^{-3/2}" />
+</MathContainer>
 
-    **Langkah 1**: Urai Pecahan
-
-    Pisahkan kedua suku pada pembilang dengan penyebut yang sama:
-
-    <BlockMath math="y = \frac{\sqrt{x}}{2x} + \frac{x^2}{2x}" />
-
-    **Langkah 2**: Sederhanakan Setiap Suku
-
-    Ubah bentuk akar menjadi pangkat <InlineMath math="x^{1/2}" /> dan gunakan sifat eksponen untuk menyederhanakan setiap suku.
-
-    <MathContainer>
-      <BlockMath math="y = \frac{x^{1/2}}{2x^1} + \frac{x^2}{2x^1}" />
-      <BlockMath math="y = \frac{1}{2}x^{1/2 - 1} + \frac{1}{2}x^{2-1}" />
-      <BlockMath math="y = \frac{1}{2}x^{-1/2} + \frac{1}{2}x" />
-    </MathContainer>
-
-    **Langkah 3**: Terapkan **Aturan Pangkat**
-
-    Setelah fungsi menjadi sederhana, kita bisa langsung menurunkannya suku per suku.
-
-    <MathContainer>
-      <BlockMath math="y' = \frac{1}{2}\left(-\frac{1}{2}x^{-1/2 - 1}\right) + \frac{1}{2}(1)" />
-      <BlockMath math="y' = -\frac{1}{4}x^{-3/2} + \frac{1}{2}" />
-    </MathContainer>
-
-    Jadi, turunan pertamanya adalah <InlineMath math="\frac{1}{2} - \frac{1}{4}x^{-3/2}" />.
+Menulis hasil akhir dalam bentuk pangkat yang rapi langsung memperlihatkan suku kemiringan konstan <InlineMath math="\frac{1}{2}" /> dan suku berpangkat pecahan negatif di sampingnya, sehingga nilainya mudah kamu evaluasi di setiap titik domain.

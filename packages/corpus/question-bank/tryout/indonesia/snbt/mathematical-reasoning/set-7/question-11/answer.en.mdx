@@ -1,10 +1,23 @@
-Each statement compares ways of controlling salinity, so each one needs its own calculation. The plan: **always keep the amount of salt and the amount of water apart**, because salinity is salt divided by water, then check what each step brings in or takes out.
+# Given
 
-# Two small changes or one big one
+A full **<InlineMath math="120\text{ liter}" />** aquarium loses <InlineMath math="4\text{ liters}" /> of pure water per day to evaporation. Only two refill options exist: **fresh water (<InlineMath math="0\text{ g/L}" />)** and **artificial seawater (<InlineMath math="35\text{ g/L}" />)**.
 
-Removing <InlineMath math="20\text{ liters}" /> keeps <InlineMath math="\frac{100}{120}=\frac56" /> of the salt, and refilling with fresh water adds no salt. Removing <InlineMath math="40\text{ liters}" /> keeps <InlineMath math="\frac{80}{120}=\frac23" /> of the salt. **Two small changes mean multiplying by <InlineMath math="\frac56" /> twice**, not multiplying by <InlineMath math="\frac23" /> once.
+# Asked
 
-<BlockMath math="\left(\frac56\right)^2=\frac{25}{36}\neq\frac{24}{36}=\frac23" />
+Determine whether each of the four statements about ways of controlling the aquarium's salinity is true or false.
+
+# Solution
+
+> Separate salt mass from water volume for every procedure so you can see immediately when salinity decays multiplicatively, climbs by a constant step, or stays bounded by a weighted average.
+
+## Two small changes or one big one
+
+Removing <InlineMath math="20\text{ liters}" /> and refilling with fresh water keeps <InlineMath math="\frac56" /> of the salt, while removing <InlineMath math="40\text{ liters}" /> keeps <InlineMath math="\frac23" />. **Two small changes mean multiplying by <InlineMath math="\frac56" /> twice**, not multiplying by <InlineMath math="\frac23" /> once.
+
+<BlockMath math="\begin{aligned}
+\frac{100}{120} &= \frac56,\qquad \frac{80}{120}=\frac23 \\
+\left(\frac56\right)^2 &= \frac{25}{36}\neq\frac{24}{36}=\frac23
+\end{aligned}" />
 
 For example, starting at <InlineMath math="42\text{ g/L}" />, one change of <InlineMath math="40\text{ liters}" /> gives <InlineMath math="28\text{ g/L}" />, while two changes of <InlineMath math="20\text{ liters}" /> give <InlineMath math="29\frac16\text{ g/L}" />. The results differ. The first statement is **false**.
 
@@ -19,7 +32,9 @@ The chart below compares both ways, starting from <InlineMath math="42\text{ g/L
   valueLabel="Salinity (g/L)"
 />
 
-# Topping up evaporation with artificial seawater
+The gap between <InlineMath math="28\text{ g/L}" /> and <InlineMath math="29\frac16\text{ g/L}" /> shows why one large change removes more salt: the second small scoop draws out water that was already diluted.
+
+## Topping up evaporation with artificial seawater
 
 Each day <InlineMath math="4\text{ liters}" /> of water evaporate without taking any salt. Refilling with <InlineMath math="4\text{ liters}" /> of artificial seawater adds <InlineMath math="4\cdot35=140" /> grams of salt, and the tank is back to <InlineMath math="120\text{ liters}" />.
 
@@ -27,16 +42,21 @@ Each day <InlineMath math="4\text{ liters}" /> of water evaporate without taking
 
 **This rise doesn't depend on the current salinity**, because the salt added is always <InlineMath math="140" /> grams and no salt leaves. So the salinity rises by <InlineMath math="\frac76\text{ g/L}" /> every day, the same amount each time. The second statement is **true**.
 
-# Repeated changes with artificial seawater
+## Repeated changes with artificial seawater
 
 When part of the water is replaced by water at <InlineMath math="35" />, the new salinity is a weighted average of the old salinity and <InlineMath math="35" />. **An average of two numbers that are both at least <InlineMath math="35" /> can't be less than <InlineMath math="35" />**. The salinity only creeps towards <InlineMath math="35\text{ g/L}" /> from above and never drops below it. The third statement is **false**.
 
-# One change using artificial seawater
+## One change using artificial seawater
 
 Count the salt. After removing <InlineMath math="20\text{ liters}" />, <InlineMath math="100\cdot42=4{,}200" /> grams of salt are left. **Artificial seawater brings its own salt**, namely <InlineMath math="20\cdot35=700" /> grams.
 
-<BlockMath math="\frac{4{,}200+700}{120}=\frac{4{,}900}{120}=40\frac56\text{ g/L}" />
+<BlockMath math="\begin{aligned}
+\text{with artificial seawater} &: \frac{4{,}200+700}{120}=\frac{4{,}900}{120}=40\frac56\text{ g/L} \\
+\text{with fresh water} &: \frac{4{,}200}{120}=35\text{ g/L}
+\end{aligned}" />
 
-That's <InlineMath math="40\frac56\text{ g/L}" />, not <InlineMath math="35\text{ g/L}" />. You only get <InlineMath math="35" /> when the refill water is fresh water, because <InlineMath math="\frac{4{,}200}{120}=35" />. The fourth statement is **false**.
+That's <InlineMath math="40\frac56\text{ g/L}" />, not <InlineMath math="35\text{ g/L}" />. You only get <InlineMath math="35" /> when the refill water is fresh water. The fourth statement is **false**.
 
-So the first statement is false, the second is true, the third is false, and the fourth is false.
+# Answer
+
+The verdicts for the four statements in order are **false, true, false, and false**.

@@ -21,7 +21,7 @@ const FROZEN_INSTALL_PATTERN = /bun install --frozen-lockfile/u;
 const ARCHIVE_BUILD_PATTERN =
   /bun run verify:consumer -- --output "\$(?:CURRENT_ARCHIVE|TARBALL)"/u;
 const FULL_GATE_PATTERN =
-  /bun run lint[\s\S]*bun run deprecations[\s\S]*bun run names[\s\S]*bun run jsdocs[\s\S]*bun run lines[\s\S]*bun run workflows[\s\S]*bun run boundaries[\s\S]*bun run typecheck[\s\S]*bun run test[\s\S]*bun run build/u;
+  /bun run lint[\s\S]*bun run deprecations[\s\S]*bun run names[\s\S]*bun run jsdocs[\s\S]*bun run workflows[\s\S]*bun run boundaries[\s\S]*bun run typecheck[\s\S]*bun run test[\s\S]*bun run build/u;
 const CONDITIONAL_GATE_PATTERN =
   /Decide exact archive release[\s\S]*Verify repository[\s\S]*if: steps\.decision\.outputs\.mode == 'create'[\s\S]*bun run lint/u;
 const CONTRACT_TRIGGER_PATTERN =

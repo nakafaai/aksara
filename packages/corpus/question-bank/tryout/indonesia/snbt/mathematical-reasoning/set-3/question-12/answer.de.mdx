@@ -1,10 +1,24 @@
-Du brauchst die Gesamternte beider Pläne für <InlineMath math="0\le t\le24" /> und dann die Differenz. Entscheidend ist, dass **der ursprüngliche Plan eine kleine Kultur auslöschen kann, bevor sie wachsen kann**, während der neue Plan ihr mehr Zeit zum Wachsen lässt.
+# Gegeben
 
-# Der ursprüngliche Plan
+- **Die Anfangspopulation** beträgt <InlineMath math="20" /> Millionen Zellen und verdoppelt sich stündlich bei einer Kapazität von <InlineMath math="960" /> Millionen Zellen für <InlineMath math="0\le t\le24" />.
+- **Ursprünglicher Plan**: alle <InlineMath math="3" /> Stunden <InlineMath math="200" /> Millionen Zellen ernten (oder alle bei höchstens <InlineMath math="200" /> Millionen, dann erlischt die Kultur).
+- **Neuer Plan**: alle <InlineMath math="6" /> Stunden <InlineMath math="400" /> Millionen Zellen ernten (oder alle bei höchstens <InlineMath math="400" /> Millionen, dann erlischt die Kultur).
+
+# Gesucht
+
+Wie viele Millionen Zellen beträgt die Differenz zwischen der Gesamternte nach dem neuen Plan und dem ursprünglichen Plan für <InlineMath math="0\le t\le24" />?
+
+# Lösung
+
+> Das Verlängern des Ernteabstands von drei auf sechs Stunden rettet eine kleine Kultur, sodass sie den Behälter füllen kann statt schon bei der ersten Ernte zu erlöschen.
+
+Berechne die Gesamternte beider Pläne für <InlineMath math="0\le t\le24" /> und dann die Differenz. Entscheidend ist, dass **der ursprüngliche Plan eine kleine Kultur auslöschen kann, bevor sie wachsen kann**, während der neue Plan ihr mehr Zeit zum Wachsen lässt.
+
+## Der ursprüngliche Plan
 
 Von <InlineMath math="20" /> aus ergeben die <InlineMath math="3" /> Verdopplungen bis <InlineMath math="t=3" /> die Folge <InlineMath math="20\to40\to80\to160" />. Bei der Ernte sind es <InlineMath math="160" />, also höchstens <InlineMath math="200" />. Nach der Ernteregel **werden alle <InlineMath math="160" /> genommen und die Kultur erlischt**. Eine erloschene Kultur wächst nicht mehr, der ursprüngliche Plan erntet also insgesamt nur <InlineMath math="160" /> Millionen Zellen.
 
-# Der neue Plan
+## Der neue Plan
 
 Die erste Ernte ist bei <InlineMath math="t=6" />, nach <InlineMath math="6" /> Verdopplungen. Vergiss nicht, dass **die Kapazität bei jeder Verdopplung geprüft wird**.
 
@@ -30,13 +44,17 @@ Das Diagramm summiert die Ernte beider Pläne bis <InlineMath math="t=24" />. **
   valueLabel="Gesamternte (Millionen Zellen)"
 />
 
-# Die Differenz der Pläne
+Der Abstand zwischen beiden Linien wächst alle sechs Stunden weiter und erreicht bei <InlineMath math="t=24" /> seinen Höhepunkt.
+
+## Die Differenz der Pläne
+
+Zieh die Gesamternte des ursprünglichen Plans über die <InlineMath math="24" /> Stunden von der des neuen Plans ab.
 
 <BlockMath math="1{.}600-160=1{.}440" />
 
 Das passt: Der ursprüngliche Plan **leert die Kultur schon bei der ersten Ernte**, der neue Plan lässt sie wachsen, bis der Behälter voll ist, und erntet erst dann.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 Jede andere Antwort **rechnet einen der beiden Pläne falsch**.
 
@@ -45,4 +63,6 @@ Jede andere Antwort **rechnet einen der beiden Pläne falsch**.
 - <InlineMath math="1{.}040" /> entsteht, wenn die Ernte bei <InlineMath math="t=24" /> fehlt, sodass der neue Plan nur <InlineMath math="3\cdot400=1{.}200" /> erntet.
 - <InlineMath math="0" /> entsteht, wenn beide Pläne immer voll ernten, also <InlineMath math="8\cdot200" /> und <InlineMath math="4\cdot400" />.
 
-Der neue Plan erntet also <InlineMath math="1{.}440" /> Millionen Zellen mehr als der Plan aus der Information.
+# Antwort
+
+**Die Gesamternte nach dem neuen Plan minus die nach dem ursprünglichen Plan für <InlineMath math="0\le t\le24" /> beträgt <InlineMath math="1{.}440" /> Millionen Zellen**.

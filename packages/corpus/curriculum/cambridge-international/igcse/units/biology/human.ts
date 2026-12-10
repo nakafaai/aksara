@@ -233,6 +233,13 @@ export const igcseCoordinationUnit = unitNode({
         { code: "13.1 Excretion in humans", ...biologySyllabus },
       ],
     }),
+    materialNode({
+      key: "biology-0610-coordination-tropisms",
+      level: "lesson",
+      materialKeys: ["lesson.biology.plant-response"],
+      order: 30,
+      outcomes: [{ code: "14.5 Tropic responses", ...biologySyllabus }],
+    }),
   ],
   key: "biology-0610-coordination",
   materialCard: {

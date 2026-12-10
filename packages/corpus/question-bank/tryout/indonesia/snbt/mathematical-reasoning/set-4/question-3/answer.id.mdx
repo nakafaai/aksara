@@ -1,6 +1,18 @@
-Kita tahu biaya akhirnya, lalu harus menebak balik jarak totalnya. Rencananya: untuk setiap paket, cari jarak yang menghasilkan tepat <InlineMath math="\text{Rp}1{.}850{.}000" />. Setelah itu, **buang calon yang bukan paket termurah** untuk jaraknya, karena Pak Bima memilih paket termurah.
+# Diketahui
 
-# Bagian tarif harian setelah diskon
+Pak Bima menyewa mobil selama **<InlineMath math="5" /> hari** dan membayar total **<InlineMath math="\text{Rp}1{.}850{.}000" />** dengan memilih paket yang paling murah untuk jarak totalnya (bilangan bulat kilometer). Karena lama sewa mencapai <InlineMath math="5" /> hari, **diskon <InlineMath math="20\%" /> berlaku khusus untuk tarif harian** ketiga paket, sedangkan biaya jarak tetap penuh.
+
+# Ditanyakan
+
+Jarak total dalam kilometer yang ditempuh Pak Bima.
+
+# Penyelesaian
+
+> Menemukan jarak yang menghasilkan tagihan tepat belum cukup, karena setiap calon jarak tetap harus diuji apakah paketnya sungguh paling murah pada jarak itu.
+
+Kita bekerja mundur dari tagihan akhir: cari dulu jarak pada setiap paket yang menghasilkan tepat <InlineMath math="\text{Rp}1{.}850{.}000" />, lalu **buang calon yang kalah murah** dibandingkan paket lain.
+
+## Bagian tarif harian setelah diskon
 
 Sewa <InlineMath math="5" /> hari mendapat diskon <InlineMath math="20\%" />, tetapi **diskon hanya untuk tarif harian**. Bagian tarif harian setiap paket:
 
@@ -12,7 +24,7 @@ Sewa <InlineMath math="5" /> hari mendapat diskon <InlineMath math="20\%" />, te
 
 Paket C selalu <InlineMath math="\text{Rp}2{.}000{.}000" />, jadi Paket C tidak mungkin menghasilkan <InlineMath math="\text{Rp}1{.}850{.}000" />.
 
-# Mencari calon jarak untuk Paket A dan Paket B
+## Mencari calon jarak untuk Paket A dan Paket B
 
 Untuk Paket A, sisa tagihan setelah bagian tarif harian adalah biaya jarak, yaitu <InlineMath math="\text{Rp}1{.}500" /> untuk setiap kilometer:
 
@@ -32,7 +44,7 @@ x &= 750+150=900
 
 Ada dua calon: <InlineMath math="700\text{ km}" /> dengan Paket A, atau <InlineMath math="900\text{ km}" /> dengan Paket B.
 
-# Membuang calon yang bukan paket termurah
+## Membuang calon yang bukan paket termurah
 
 Uji calon <InlineMath math="700\text{ km}" />. Jarak ini masih di dalam jatah Paket B, jadi Paket B hanya <InlineMath math="\text{Rp}1{.}400{.}000" />. Itu **lebih murah daripada Paket A**, sehingga Pak Bima tidak mungkin memilih Paket A untuk jarak ini.
 
@@ -61,13 +73,22 @@ Grafik berikut menggambar biaya ketiga paket untuk sewa <InlineMath math="5" /> 
   valueLabel="Biaya (rupiah)"
 />
 
-# Mengapa pilihan lain keliru
+Pada grafik terlihat garis tagihan <InlineMath math="\text{Rp}1{.}850{.}000" /> memotong Paket A di <InlineMath math="700\text{ km}" />, tetapi di situ garis Paket B berada jauh di bawahnya pada <InlineMath math="\text{Rp}1{.}400{.}000" />. Barulah di <InlineMath math="900\text{ km}" />, titik potong pada Paket B menjadi garis paling rendah di antara ketiganya.
+
+## Mengapa pilihan lain keliru
 
 Setiap pilihan yang salah berasal dari **satu langkah yang terlewat** dalam rantai di atas.
 
-- <InlineMath math="150\text{ km}" /> muncul kalau kelebihan dihitung dari nol: <InlineMath math="450{.}000\div3{.}000=150" />, padahal <InlineMath math="750\text{ km}" /> jatah harus ditambahkan.
+- <InlineMath math="150\text{ km}" /> muncul kalau kelebihan dihitung dari nol, yaitu <InlineMath math="450{.}000\div3{.}000=150" />, padahal <InlineMath math="750\text{ km}" /> jatah harus ditambahkan.
 - <InlineMath math="700\text{ km}" /> adalah calon Paket A yang lupa diuji. Untuk jarak itu Paket B lebih murah.
-- <InlineMath math="875\text{ km}" /> muncul kalau diskon dipakai untuk seluruh tagihan Paket A: <InlineMath math="0{,}8(1{.}000{.}000+1{.}500x)=1{.}850{.}000" />.
-- <InlineMath math="1{.}050\text{ km}" /> muncul kalau kelebihan Paket B dihargai <InlineMath math="\text{Rp}1{.}500" /> per kilometer: <InlineMath math="750+450{.}000\div1{.}500=1{.}050" />.
+- <InlineMath math="875\text{ km}" /> muncul kalau diskon diterapkan pada seluruh tagihan Paket A, termasuk biaya jaraknya:
 
-Jadi, jarak total yang ditempuh Pak Bima adalah <InlineMath math="900\text{ km}" /> dengan Paket B.
+  <BlockMath math="0{,}8(1{.}000{.}000+1{.}500x)=1{.}850{.}000" />
+
+- <InlineMath math="1{.}050\text{ km}" /> muncul kalau kelebihan Paket B keliru dihargai <InlineMath math="\text{Rp}1{.}500" /> per kilometer:
+
+  <BlockMath math="750+450{.}000\div1{.}500=1{.}050" />
+
+# Jawaban
+
+Jarak total yang ditempuh Pak Bima adalah **<InlineMath math="900\text{ km}" /> dengan Paket B**.

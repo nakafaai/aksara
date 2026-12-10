@@ -284,8 +284,9 @@ describe("local preview provider", () => {
     () =>
       Effect.gen(function* () {
         const input = yield* makeProviderInput;
-        yield* Effect.scoped(
-          Effect.raceFirst(openPreviewProvider(input), Effect.void)
+        yield* openPreviewProvider(input).pipe(
+          Effect.raceFirst(Effect.void),
+          Effect.scoped
         );
         yield* Effect.sleep("50 millis");
 

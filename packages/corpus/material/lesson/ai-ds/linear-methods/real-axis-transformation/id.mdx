@@ -9,15 +9,21 @@ export const metadata = {
 
 ## Bentuk Kuadrat dengan Matriks Simetris
 
-Ketika persamaan kuadrat memuat suku silang, arah sumbu utama tidak dapat ditentukan hanya dari koefisien setiap suku kuadrat. Bentuk kuadrat menempatkan semua koefisien tersebut dalam matriks simetris. Vektor eigen matriks itu menentukan <Highlight>arah sumbu utama</Highlight>. Dalam dua dimensi, misalkan
+Ketika persamaan kuadrat memuat suku silang, arah sumbu utama tidak dapat ditentukan hanya dari koefisien setiap suku kuadrat. Bentuk kuadrat menempatkan semua koefisien ini dalam matriks simetris. Vektor eigen matriks itu menentukan <Highlight>arah sumbu utama</Highlight>. Dalam dua dimensi, misalkan
 
 <MathContainer>
 <BlockMath math="A = \begin{pmatrix} a & b/2 \\ b/2 & c \end{pmatrix}" />
 </MathContainer>
 
-Karena <InlineMath math="A" /> real dan simetris, matriks tersebut memiliki nilai eigen real <InlineMath math="\lambda_1,\lambda_2" /> serta basis eigen ortonormal <InlineMath math="v_1,v_2" />. Susun vektor eigen itu menjadi <InlineMath math="S=(v_1\quad v_2)" />. Maka <InlineMath math="S^TS=I" /> dan <InlineMath math="S^TAS=\operatorname{diag}(\lambda_1,\lambda_2)" />.
+Karena <InlineMath math="A" /> real dan simetris, matriks ini memiliki nilai eigen real <InlineMath math="\lambda_1,\lambda_2" /> serta basis eigen ortonormal <InlineMath math="v_1,v_2" />. Menyusun vektor eigen itu ke dalam <InlineMath math="S=(v_1\quad v_2)" /> menghasilkan
 
-Untuk persamaan <InlineMath math="x^TAx+p^Tx+f=0" />, gunakan koordinat hasil rotasi <InlineMath math="\xi=S^Tx" /> dan koefisien linear hasil rotasi <InlineMath math="(\delta,\epsilon)^T=S^Tp" />. Suku silang pun hilang:
+<BlockMath math="S^T S = I, \qquad S^T A S = \operatorname{diag}(\lambda_1, \lambda_2)" />
+
+Sekarang ambil persamaan kuadrat umum dengan koordinat hasil rotasi <InlineMath math="\xi=S^Tx" /> dan koefisien linear hasil rotasi <InlineMath math="(\delta,\epsilon)^T=S^Tp" />:
+
+<BlockMath math="x^T A x + p^T x + f = 0" />
+
+Substitusi <InlineMath math="x = S\xi" /> melenyapkan suku silangnya:
 
 <MathContainer>
 <BlockMath math="\lambda_1 \xi_1^2 + \lambda_2 \xi_2^2 + \delta \xi_1 + \epsilon \xi_2 + f = 0" />
@@ -25,7 +31,7 @@ Untuk persamaan <InlineMath math="x^TAx+p^Tx+f=0" />, gunakan koordinat hasil ro
 
 ## Proses Melengkapkan Kuadrat
 
-Untuk kedua variabel dengan <InlineMath math="\lambda_1, \lambda_2 \neq 0" />, proses melengkapkan kuadrat dilakukan secara terpisah:
+Untuk kedua variabel dengan <InlineMath math="\lambda_1, \lambda_2 \neq 0" />, proses melengkapkan kuadrat dilakukan secara terpisah.
 
 Beri nama pada isi kurung pelengkapan kuadrat agar **suku yang ditambah dan dikurangi** tetap terlihat:
 
@@ -50,13 +56,15 @@ Definisikan pusat dalam koordinat hasil rotasi dan konstanta setelah translasi s
 <BlockMath math="\gamma=\frac{\delta^2}{4\lambda_1}+\frac{\epsilon^2}{4\lambda_2}-f" />
 </MathContainer>
 
-Dengan demikian,
+Bentuk terpusatnya menjadi
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\lambda_1 (\xi_1 - m_1)^2 + \lambda_2 (\xi_2 - m_2)^2 - \gamma \\ &amp;= 0 \end{aligned}" />
 </MathContainer>
 
 Tanda <InlineMath math="\lambda_1" />, <InlineMath math="\lambda_2" />, dan <InlineMath math="\gamma" /> menentukan apakah himpunan solusi realnya berupa elips, hiperbola, parabola, irisan kerucut degenerat, atau himpunan kosong. Dua kasus berikut mengasumsikan <InlineMath math="\gamma>0" />.
+
+> Setiap irisan kerucut miring sebenarnya hanya terselubung oleh rotasi dan translasi. Diagonalisasi <InlineMath math="A" /> melenyapkan suku silang, lalu pelengkapan kuadrat menggeser pusatnya ke titik asal sehingga tanda nilai eigen langsung menamai bentuk kurvanya.
 
 ## Klasifikasi Kurva
 
@@ -70,7 +78,9 @@ Jika <InlineMath math="\lambda_1 > 0" /> dan <InlineMath math="\lambda_2 > 0" />
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} + \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-Panjang semisumbunya adalah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> dalam arah <InlineMath math="v_1" /> dan <InlineMath math="r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" /> dalam arah <InlineMath math="v_2" />.
+Panjang semisumbu dalam arah <InlineMath math="v_1" /> dan <InlineMath math="v_2" /> adalah
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{\lambda_2}}" />
 
 <MathVisual
   title={<>Visualisasi Elips dalam Koordinat <InlineMath math="\xi_1, \xi_2" /></>}
@@ -98,6 +108,8 @@ Panjang semisumbunya adalah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_
   }}
 />
 
+Amati bahwa elips berdiri tegak mengikuti sumbu hasil rotasi <InlineMath math="\xi_1" /> dan <InlineMath math="\xi_2" /> di sekitar pusatnya <InlineMath math="(m_1, m_2)" />. Setelah suku silang hilang, diameter terpanjang dan terpendeknya sejajar persis dengan arah vektor eigen.
+
 ### Nilai Eigen Berlawanan Tanda
 
 Ketika <InlineMath math="\lambda_1 > 0" /> dan <InlineMath math="\lambda_2 < 0" />, irisan kerucut yang terbentuk adalah **hiperbola**:
@@ -106,7 +118,9 @@ Ketika <InlineMath math="\lambda_1 > 0" /> dan <InlineMath math="\lambda_2 < 0" 
 <BlockMath math="\frac{(\xi_1 - m_1)^2}{r_1^2} - \frac{(\xi_2 - m_2)^2}{r_2^2} = 1" />
 </MathContainer>
 
-Panjang semisumbunya adalah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}" /> dalam arah <InlineMath math="v_1" /> dan <InlineMath math="r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" /> dalam arah <InlineMath math="v_2" />.
+Di sini panjang semisumbu dalam arah <InlineMath math="v_1" /> dan <InlineMath math="v_2" /> adalah
+
+<BlockMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_1}}, \qquad r_2 = \sqrt{\frac{\gamma}{-\lambda_2}}" />
 
 <MathVisual
   title={<>Visualisasi Hiperbola dalam Koordinat <InlineMath math="\xi_1, \xi_2" /></>}
@@ -137,6 +151,8 @@ Panjang semisumbunya adalah <InlineMath math="r_1 = \sqrt{\frac{\gamma}{\lambda_
     ],
   }}
 />
+
+Lihat kedua cabang oranye yang terbuka simetris melintasi <InlineMath math="\xi_1" /> di antara kedua asimtot ungu. Geometri terbuka dua cabang ini muncul langsung karena <InlineMath math="\lambda_1" /> dan <InlineMath math="\lambda_2" /> berlawanan tanda.
 
 ### Salah Satu Nilai Eigen Nol
 
@@ -185,6 +201,8 @@ Menyelesaikan persamaan terhadap <InlineMath math="\xi_2" /> menghasilkan **bent
   }}
 />
 
+Perhatikan kurva tunggal ini membuka sepanjang arah nilai eigen nol <InlineMath math="\xi_2" /> sambil melengkung secara kuadratik pada <InlineMath math="\xi_1" />. Tanpa suku kuadrat kedua, kurva tidak pernah menutup menjadi elips maupun terbelah menjadi dua cabang.
+
 ## Merotasi dan Mentranslasi Irisan Kerucut Dua Dimensi
 
 Perhatikan persamaan
@@ -201,14 +219,18 @@ Pasangan eigennya adalah
 <BlockMath math="S=\frac1{\sqrt5}\begin{pmatrix}2&-1\\1&2\end{pmatrix},\qquad \xi=S^Tx" />
 </MathContainer>
 
-**Pusat dalam koordinat semula** adalah <InlineMath math="h=(1,-1)^T" /> karena <InlineMath math="2Ah+p=0" />. Dalam koordinat hasil rotasi, <InlineMath math="m=S^Th=(1/\sqrt5,-3/\sqrt5)^T" />. Dengan <InlineMath math="\eta=\xi-m" />, persamaannya menjadi
+**Pusat dalam koordinat semula** adalah <InlineMath math="h=(1,-1)^T" /> karena <InlineMath math="2Ah+p=0" />. Memutar titik pusat ini memberi
+
+<BlockMath math="m = S^T h = \left(\frac{1}{\sqrt{5}}, -\frac{3}{\sqrt{5}}\right)^T" />
+
+Dengan <InlineMath math="\eta=\xi-m" />, persamaannya menjadi
 
 <MathContainer>
 <BlockMath math="6\eta_1^2+\eta_2^2=12" />
 <BlockMath math="\frac{\eta_1^2}{2}+\frac{\eta_2^2}{12}=1" />
 </MathContainer>
 
-Kurva tersebut adalah elips yang berpusat di <InlineMath math="(1,-1)" />. Panjang setengah sumbunya adalah <InlineMath math="\sqrt2" /> sepanjang <InlineMath math="v_1" /> dan <InlineMath math="2\sqrt3" /> sepanjang <InlineMath math="v_2" />. Substitusi titik pusat ke persamaan semula menghasilkan <InlineMath math="-12" />, sesuai dengan ruas kanan setelah translasi.
+Kurva ini adalah elips yang berpusat di <InlineMath math="(1,-1)" />. Panjang setengah sumbunya adalah <InlineMath math="\sqrt2" /> sepanjang <InlineMath math="v_1" /> dan <InlineMath math="2\sqrt3" /> sepanjang <InlineMath math="v_2" />. Substitusi titik pusat ke persamaan semula menghasilkan <InlineMath math="-12" />, sesuai dengan ruas kanan setelah translasi.
 
 ## Permukaan Kuadrat dan Transformasi
 
@@ -222,7 +244,12 @@ Jika persamaan yang sama dituliskan per entri, kita memperoleh:
 
 <BlockMath math="\sum_{j=1}^n\sum_{k=1}^n x_ja_{jk}x_k +\sum_{j=1}^n b_jx_j+c=0" />
 
-Jika <InlineMath math="A \in \mathbb{R}^{n \times n}" /> simetris dan <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" /> adalah basis ortonormal vektor eigen dengan <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" />, maka matriks ortonormal <InlineMath math="S = (v_1 \quad \ldots \quad v_n)" /> mendiagonalkan <InlineMath math="A" /> melalui <InlineMath math="A \cdot S = S \cdot \Lambda" /> atau <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />.
+Misalkan <InlineMath math="A \in \mathbb{R}^{n \times n}" /> simetris dengan basis ortonormal vektor eigen <InlineMath math="v_1, \ldots, v_n \in \mathbb{R}^n" />. Menyusun vektor-vektor eigen itu sebagai kolom matriks ortogonal <InlineMath math="S" /> mendiagonalkan <InlineMath math="A" />:
+
+<MathContainer>
+<BlockMath math="A \cdot v_i = \lambda_i \cdot v_i, \qquad S = (v_1 \quad \ldots \quad v_n)" />
+<BlockMath math="A \cdot S = S \cdot \Lambda, \qquad \Lambda = S^{-1} \cdot A \cdot S = S^T \cdot A \cdot S" />
+</MathContainer>
 
 Dalam koordinat yang diputar <InlineMath math="\xi=S^Tx" />, tuliskan <InlineMath math="\mu=S^Tb" />. Koordinat <InlineMath math="\xi\in\mathbb R^n" /> titik-titik pada <InlineMath math="Q" /> memenuhi:
 
