@@ -1,6 +1,27 @@
-# Die Dose zum Wasser zählen, die Wärme bilanzieren, dann rückwärts rechnen
+# Gegeben
 
-Pro Grad gibt das Kupfer <InlineMath math="0{,}50 \times 390 = 195" /> J ab, Wasser und **Dose** nehmen <InlineMath math="0{,}40 \times 4200 + 0{,}40 \times 900 = 2040" /> J auf.
+Ein Kupferblock von <InlineMath math="0{,}50\text{ kg}" /> mit <InlineMath math="200^\circ\text{C}" /> fällt in <InlineMath math="0{,}40\text{ kg}" /> Wasser von <InlineMath math="25^\circ\text{C}" />, das in **einer Aluminiumdose von <InlineMath math="0{,}40\text{ kg}" /> gleicher Temperatur** steht. Die spezifischen Wärmekapazitäten betragen <InlineMath math="390" />, <InlineMath math="4200" /> und <InlineMath math="900\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> für Kupfer, Wasser und Aluminium, und die spezifische Verdampfungswärme von Wasser ist <InlineMath math="2{,}26\times10^6\text{ J kg}^{-1}" />. Es geht keine Wärme verloren.
+
+# Gesucht
+
+Die Endtemperatur, die Kupfertemperatur, die das Wasser gerade auf <InlineMath math="100^\circ\text{C}" /> bringt, und die Masse verdampften Wassers, wenn das Kupfer bei <InlineMath math="1000^\circ\text{C}" /> startet.
+
+# Lösung
+
+Denk an heiße Suppe in einer kalten Schüssel. Die Suppe wärmt die Schüssel, während sie selbst abkühlt, also **nimmt die Schüssel ihren Teil der Wärme**. Hier ist die Aluminiumdose die Schüssel, und ohne sie fallen alle Antworten zu heiß aus.
+
+> Jeder Körper, dessen Temperatur sich ändert, gehört in die Wärmebilanz, also zählt das Gefäß zusammen mit dem Wasser.
+
+## Wärme je Grad
+
+Masse mal spezifische Wärmekapazität ergibt **die Wärme, die jeder Körper je Grad aufnimmt**:
+
+<BlockMath math="\begin{aligned}
+\text{Cu}&:\ 0{,}50\times390=195\text{ J}\,^\circ\text{C}^{-1}\\
+\text{H}_2\text{O}+\text{Al}&:\ 0{,}40\times4200+0{,}40\times900=2040\text{ J}\,^\circ\text{C}^{-1}
+\end{aligned}" />
+
+Das Diagramm unten vergleicht die Wärme je Grad für jeden Körper. Vergleich den Kupferbalken mit den beiden anderen.
 
 <Chart
   title={<>Wärme pro Grad</>}
@@ -13,12 +34,33 @@ Pro Grad gibt das Kupfer <InlineMath math="0{,}50 \times 390 = 195" /> J ab, Was
   description={<>Wasser und Dose brauchen zusammen <InlineMath math="2040\text{ J}" /> pro Grad, mehr als das Zehnfache der <InlineMath math="195\text{ J}" /> des Kupfers, das Kupfer muss also viel stärker abkühlen, als das Wasser sich erwärmt.</>}
 />
 
-Aus <InlineMath math="195(200 - T) = 2040(T - 25)" /> folgt <InlineMath math="T = 90\,000 \div 2235 = 40^\circ\text{C}" />. Damit das Wasser <InlineMath math="100^\circ\text{C}" /> erreicht, muss das Kupfer beim Abkühlen auf <InlineMath math="100^\circ\text{C}" /> genau <InlineMath math="2040 \times 75 = 153\,000" /> J abgeben: <InlineMath math="T_0 = 100 + 153\,000 \div 195 = 885^\circ\text{C}" />.
+**Wasser und Dose brauchen mehr als das Zehnfache des Kupfers**, also kühlt das Kupfer viel stärker ab, als sich das Wasser erwärmt.
 
-**Etwas verdampfen**: Kupfer, das von <InlineMath math="1000" /> auf <InlineMath math="100^\circ\text{C}" /> abkühlt, gibt <InlineMath math="195 \times 900 = 175\,500" /> J ab. Wasser und Dose brauchen <InlineMath math="153\,000" /> J bis <InlineMath math="100^\circ\text{C}" />, es bleiben <InlineMath math="22\,500" /> J, die <InlineMath math="22\,500 \div 2{,}26 \times 10^6 = 0{,}010" /> kg verdampfen, etwa <InlineMath math="10" /> g.
+## Endtemperatur und heißeres Kupfer
 
-# Warum die anderen Antworten falsch sind
+Die vom Kupfer abgegebene Wärme ist gleich **der von Wasser und Dose aufgenommenen**:
 
-- <InlineMath math="43^\circ\text{C}" />, <InlineMath math="746^\circ\text{C}" /> und <InlineMath math="22\text{ g}" /> lassen die **Aluminiumdose** weg, die ebenfalls erwärmt werden muss.
-- <InlineMath math="19\text{ g}" /> lässt das Kupfer bis <InlineMath math="0^\circ\text{C}" /> abkühlen, doch es bleibt mit dem siedenden Wasser bei <InlineMath math="100^\circ\text{C}" />.
-- <InlineMath math="78\text{ g}" /> steckt die ganze Wärme des Kupfers ins Verdampfen und vergisst, zuerst Wasser und Dose zu erwärmen.
+<BlockMath math="\begin{aligned}
+195(200-T)&=2040(T-25)\\
+T&=\tfrac{90\,000}{2235}=40^\circ\text{C}\\
+T_0&=100+\tfrac{2040\times75}{195}=885^\circ\text{C}
+\end{aligned}" />
+
+## Wasser verdampfen
+
+Kupfer von <InlineMath math="1000^\circ\text{C}" /> stoppt mit dem siedenden Wasser bei <InlineMath math="100^\circ\text{C}" />, und **nur die Wärme nach dem Aufheizen verdampft Wasser**:
+
+<BlockMath math="\begin{aligned}
+Q&=195\times900-2040\times75=22\,500\text{ J}\\
+m&=\tfrac{22\,500}{2{,}26\times10^6}=0{,}010\text{ kg}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="43^\circ\text{C}" />, <InlineMath math="746^\circ\text{C}" /> und <InlineMath math="22\text{ g}" /> lassen die Dose weg, doch **auch die Dose muss erwärmt werden**.
+- <InlineMath math="19\text{ g}" /> lassen das Kupfer bis <InlineMath math="0^\circ\text{C}" /> abkühlen, obwohl es mit dem siedenden Wasser bei <InlineMath math="100^\circ\text{C}" /> stehen bleibt.
+- <InlineMath math="78\text{ g}" /> verwenden die ganze Wärme des Kupfers zum Verdampfen, obwohl Wasser und Dose erst <InlineMath math="100^\circ\text{C}" /> erreichen müssen.
+
+# Antwort
+
+**Die Endtemperatur beträgt <InlineMath math="40^\circ\text{C}" />, das Kupfer bräuchte <InlineMath math="885^\circ\text{C}" />, und ab <InlineMath math="1000^\circ\text{C}" /> verdampfen etwa <InlineMath math="10\text{ g}" /> Wasser**.
