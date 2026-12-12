@@ -1,6 +1,41 @@
-# Pasang kabel seri dengan lampu, lalu tentukan sekunder untuk arus sesuai rancangan
+# Diketahui
 
-Sekunder memberi <InlineMath math="240 \times 60 \div 1200 = 12" /> V. Lampu berhambatan <InlineMath math="6{,}0\,\Omega" />, jadi dengan kabel **secara seri** arusnya <InlineMath math="12 \div 6{,}5 = 1{,}85" /> A dan lampu memakai <InlineMath math="1{,}85^2 \times 6{,}0 = 20" /> W.
+Transformator ideal itu memiliki <InlineMath math="1200" /> lilitan primer pada listrik jala-jala <InlineMath math="240\text{ V}" /> dan <InlineMath math="60" /> lilitan sekunder. Lampu taman bertanda <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> dan hambatannya tetap.
+
+Lampu itu dialiri listrik **melalui kabel panjang dengan hambatan total <InlineMath math="0{,}50\,\Omega" />**, yang terpasang seri dengan lampu.
+
+# Ditanyakan
+
+Daya yang diambil lampu, dan jumlah lilitan sekunder yang membuat lampu bekerja sesuai tandanya.
+
+# Penyelesaian
+
+Selang taman yang panjang memberi semprotan yang lebih lemah di ujungnya daripada dorongan air dari keran, karena selang itu sendiri menghambat aliran. **Kabel yang panjang mengambil sebagian tegangan** dengan cara yang sama sebelum tegangan itu sampai ke lampu.
+
+> Kabel dan lampu dirangkai seri, jadi keduanya berbagi tegangan sekunder sesuai perbandingan hambatannya, dan lampu selalu menerima kurang dari tegangan sekunder.
+
+## Tegangan sekunder dan hambatan lampu
+
+Transformator ideal mengubah tegangan sesuai **perbandingan lilitan**. Tanda pada lampu memberi hambatannya.
+
+<BlockMath math="\begin{aligned}
+V_s&=V_p\frac{N_s}{N_p}=240\times\frac{60}{1200}=12\text{ V}\\
+R_{\text{lampu}}&=\frac{V^2}{P}=\frac{12^2}{24}=6{,}0\,\Omega
+\end{aligned}" />
+
+Tegangan sekunder tepat sama dengan tegangan tertulis lampu, tetapi **kabel berada di antara keduanya**.
+
+## Daya yang diambil lampu
+
+Arus yang sama mengalir melalui kabel dan lampu, jadi **jumlahkan hambatannya** sebelum mencari arus.
+
+<BlockMath math="\begin{aligned}
+R_{\text{total}}&=6{,}0+0{,}50=6{,}5\,\Omega\\
+I&=\frac{V_s}{R_{\text{total}}}=\frac{12}{6{,}5}=1{,}846\text{ A}\\
+P_{\text{lampu}}&=I^2R_{\text{lampu}}=(1{,}846)^2(6{,}0)=20{,}45\text{ W}\approx20\text{ W}
+\end{aligned}" />
+
+Diagram alir di bawah mengikuti kedua bagian soal dari hambatan lampu. Satu cabang berakhir pada daya lampu, dan cabang lain pada jumlah lilitan untuk kerja sesuai tanda.
 
 <Mermaid
   title={<>Kabel Mengambil Bagiannya dari Tegangan Sekunder</>}
@@ -15,10 +50,25 @@ Sekunder memberi <InlineMath math="240 \times 60 \div 1200 = 12" /> V. Lampu ber
   `}
 />
 
-Agar sesuai rancangan lampu perlu <InlineMath math="2{,}0" /> A, yang memerlukan <InlineMath math="2{,}0 \times 6{,}5 = 13" /> V dari sekunder. Itu memerlukan <InlineMath math="1200 \times 13 \div 240 = 65" /> lilitan, beberapa lagi untuk **menutup kehilangan di kabel**.
+Dengan <InlineMath math="60" /> lilitan, lampu hanya mengambil sekitar <InlineMath math="20\text{ W}" />, **di bawah daya tertulisnya <InlineMath math="24\text{ W}" />**.
 
-# Kenapa pilihan lain salah
+## Lilitan agar lampu bekerja sesuai tanda
 
-- <InlineMath math="24\text{ W}" /> melupakan **hambatan kabel** yang berbagi tegangan sekunder.
-- <InlineMath math="22\text{ W}" /> mengalikan arus dengan tegangan sekunder, yang mencakup **tegangan yang hilang di kabel**.
-- <InlineMath math="71" /> lilitan menskalakan lilitan sebanding daya, padahal daya sebanding **kuadrat tegangan**.
+Saat bekerja sesuai tanda, lampu dialiri <InlineMath math="24/12=2{,}0\text{ A}" />. Arus itu juga mengalir melalui kabel, jadi **sekunder harus memasok penurunan tegangan di kabel juga**.
+
+<BlockMath math="\begin{aligned}
+V_s'&=IR_{\text{total}}=(2{,}0)(6{,}5)=13\text{ V}\\
+N_s'&=N_p\frac{V_s'}{V_p}=1200\times\frac{13}{240}=65
+\end{aligned}" />
+
+Lima lilitan tambahan menaikkan tegangan sekunder sebesar <InlineMath math="1{,}0\text{ V}" />, yaitu **tepat tegangan yang hilang di kabel** pada <InlineMath math="2{,}0\text{ A}" />.
+
+## Keliru soal kehilangan di kabel
+
+- <InlineMath math="24\text{ W}" /> dengan <InlineMath math="60" /> lilitan melupakan **hambatan kabel** yang seri dengan lampu.
+- <InlineMath math="22\text{ W}" /> mengalikan arus dengan tegangan penuh <InlineMath math="12\text{ V}" />, yang mencakup **tegangan yang hilang di kabel**.
+- <InlineMath math="71" /> lilitan menskalakan lilitan dengan perbandingan daya, padahal daya lampu sebanding dengan **kuadrat tegangannya**, dan penurunan tegangan di kabel harus ditambahkan.
+
+# Jawaban
+
+Lampu mengambil **sekitar <InlineMath math="20\text{ W}" />, dan <InlineMath math="65" /> lilitan sekunder akan membuatnya bekerja sesuai tandanya**.

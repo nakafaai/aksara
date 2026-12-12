@@ -1,6 +1,42 @@
-# Only the vertical parts of the two tensions hold the weight, so a flatter rope pulls harder
+# Given
 
-The weight <InlineMath math="80 \times 9.81 = 785" /> N is shared by the **vertical components** of two ropes: <InlineMath math="2T \sin 10^\circ = 785" />, so <InlineMath math="T = 2.3" /> kN.
+The hammock and the friend have a total mass of <InlineMath math="100\text{ kg}" />, and **each rope may carry at most <InlineMath math="3.0\text{ kN}" />** of tension. With the owner (<InlineMath math="80\text{ kg}" />) the ropes sag <InlineMath math="10^\circ" /> below the horizontal. Take <InlineMath math="g=9.81\text{ N kg}^{-1}" />.
+
+The hooks are <InlineMath math="4.0\text{ m}" /> apart at the same height, and **the hammock’s own body, <InlineMath math="2.0\text{ m}" /> long, hangs level** between the two rope ends.
+
+# Asked
+
+The smallest angle below the horizontal that keeps each rope within its rating for the friend, and how far below the hooks the rope ends then hang.
+
+# Solution
+
+Picture two people carrying a heavy shopping bag by two straps that they pull out to the sides. When the straps hang steeply, the bag is easy to hold. As they **pull the straps flatter**, each person must pull much harder just to keep the bag up.
+
+> Only the vertical component of each rope’s tension holds the weight up. The horizontal components of the two ropes pull in opposite directions and cancel.
+
+## Vertical balance of the ropes
+
+Each rope pulls along itself at an angle <InlineMath math="\theta" /> below the horizontal, so its upward part is <InlineMath math="T\sin\theta" />. **The two ropes together balance the weight**. Check this condition with the owner’s numbers first.
+
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=mg\\
+T&=\frac{mg}{2\sin\theta}=\frac{(80)(9.81)}{2\sin10^\circ}\\
+&=\frac{784.8}{0.3473}=2.26\times10^{3}\text{ N}
+\end{aligned}" />
+
+With the owner, each rope carries about <InlineMath math="2.3\text{ kN}" />, so **the ropes are still below their rating**. A heavier friend raises this tension unless the angle changes.
+
+## Smallest safe sag angle
+
+For the friend, set the tension in each rope equal to the rating of <InlineMath math="3000\text{ N}" /> and **solve for the angle**.
+
+<BlockMath math="\begin{aligned}
+\sin\theta&=\frac{mg}{2T}=\frac{(100)(9.81)}{2(3000)}\\
+&=\frac{981}{6000}=0.1635\\
+\theta&=9.41^\circ
+\end{aligned}" />
+
+The chart below plots the friend’s tension in each rope against the sag angle. Look at where the line passes the rating of <InlineMath math="3.0\text{ kN}" />.
 
 <Chart
   title={<>A Tauter Hammock Pulls Harder on Its Ropes</>}
@@ -12,14 +48,26 @@ The weight <InlineMath math="80 \times 9.81 = 785" /> N is shared by the **verti
   description={<>For the friend, the tension in each rope falls as the sag angle grows, and it reaches the rating at about nine and a half degrees.</>}
 />
 
-For the friend, <InlineMath math="2 \times 3000 \times \sin\theta = 100 \times 9.81" /> gives <InlineMath math="\sin\theta = 0.164" /> and <InlineMath math="\theta = 9.4^\circ" />. A smaller angle makes the tension **larger than the rating**, so the ropes must sag at least this much.
+The tension climbs steeply as the ropes get flatter, so any angle below <InlineMath math="9.4^\circ" /> pushes each rope **past its rating**. The ropes must sag at least <InlineMath math="9.4^\circ" />.
 
-**The pull on the trees**: at the limit each rope carries <InlineMath math="3000" /> N at <InlineMath math="9.4^\circ" />, so its horizontal part is <InlineMath math="3000\cos 9.4^\circ = 2960" /> N. Almost all of the tension **pulls the trees towards each other**.
+## Drop of the rope ends
 
-**How low the ends hang**: each rope spans <InlineMath math="(4.0 - 2.0) \div 2 = 1.0" /> m horizontally, so at <InlineMath math="9.4^\circ" /> its lower end is <InlineMath math="1.0 \times \tan 9.4^\circ = 0.17" /> m below the hook, **only seventeen centimetres** of sag for that safety.
+The hammock’s body fills <InlineMath math="2.0\text{ m}" /> of the <InlineMath math="4.0\text{ m}" /> gap, so each rope covers only the leftover horizontal distance on its own side. That distance and the sag angle form a right-angled triangle, and **the drop is the side opposite the angle**.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+x&=\frac{4.0-2.0}{2}=1.0\text{ m}\\
+h&=x\tan\theta=(1.0)\tan9.41^\circ\\
+&=0.166\text{ m}\approx17\text{ cm}
+\end{aligned}" />
 
-- <InlineMath math="7.5^\circ" /> solves the limit with the **owner’s mass** instead of the friend’s.
-- <InlineMath math="19^\circ" /> lets one rope carry the whole weight, but the **two ropes share** it.
-- <InlineMath math="33\text{ cm}" /> gives each rope half the distance between the trees, forgetting the **hammock’s own length** between the ropes.
+Each rope end hangs only about <InlineMath math="17\text{ cm}" /> below its hook, **a small sag that keeps the friend safe**.
+
+## Slips with the mass and the rope span
+
+- <InlineMath math="7.5^\circ" /> with <InlineMath math="13\text{ cm}" /> solves the limit with the **owner’s mass of <InlineMath math="80\text{ kg}" />** instead of the friend’s <InlineMath math="100\text{ kg}" />.
+- <InlineMath math="19^\circ" /> with <InlineMath math="35\text{ cm}" /> lets one rope hold the whole weight, but the **two ropes share it**.
+- <InlineMath math="9.4^\circ" /> with <InlineMath math="33\text{ cm}" /> gives each rope half the gap between the hooks, <InlineMath math="2.0\text{ m}" />, and forgets that **the hammock’s own body** fills the middle.
+
+# Answer
+
+For the friend, the ropes must sag **at least <InlineMath math="9.4^\circ" /> below the horizontal, with the rope ends <InlineMath math="17\text{ cm}" /> below the hooks**.

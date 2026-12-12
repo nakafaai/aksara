@@ -1,29 +1,83 @@
-# Massa per detik, lalu perubahan momentum per detik, lalu tekanannya
+# Diketahui
 
-Tiap detik nosel mengeluarkan <InlineMath math="1{,}33 \times 10^{-4} \times 15 = 2{,}0 \times 10^{-3}\text{ m}^3" /> air, yaitu <InlineMath math="2{,}0" /> kg.
+- Nosel selang memiliki luas penampang <InlineMath math="1{,}33\times10^{-4}\text{ m}^2" /> dan memancarkan air dengan <InlineMath math="15\text{ m s}^{-1}" />.
+- Air menyebar pada <InlineMath math="0{,}010\text{ m}^2" /> dinding, memercik lurus kembali dengan <InlineMath math="5{,}0\text{ m s}^{-1}" />, dan bermassa jenis <InlineMath math="1000\text{ kg m}^{-3}" />.
+- Nosel kemudian dipersempit menjadi **setengah luasnya**, sementara pompa mengalirkan **volume yang sama setiap sekon**.
+- Air kembali memercik dengan sepertiga kelajuan datangnya, dan pompa memakai <InlineMath math="1{,}2\text{ kW}" /> untuk memberi air energi kinetiknya.
+
+# Ditanyakan
+
+Gaya pancaran pada dinding dengan nosel yang dipersempit, dan efisiensi pompa itu.
+
+# Penyelesaian
+
+Tekan ujung selang taman dengan ibu jarimu. Banyaknya air yang keluar setiap sekon tetap sama, tetapi air itu **memancar jauh lebih cepat** dan terasa lebih keras saat mengenai sesuatu.
+
+> Gaya pancaran pada dinding sama dengan perubahan momentum air setiap sekon. Air yang memantul kembali mengalami perubahan momentum yang lebih besar daripada air yang sekadar berhenti.
+
+## Massa air setiap sekon
+
+Diagram alir ini menghitung untuk nosel semula. Lihat bagaimana volume setiap sekon menjadi massa setiap sekon, dan bagaimana pantulan balik memperbesar perubahan kecepatan.
 
 <Mermaid
-  title={<>Dari Pancaran ke Tekanan</>}
+  title={<>Dari Pancaran ke Gaya</>}
   description={<>Tiap detik sebuah kolom sepanjang <InlineMath math="15\text{ m}" /> keluar dari nosel. Momentumnya dibalik, bukan sekadar dihentikan, jadi perubahannya lebih besar dari momentum yang datang.</>}
   chart={`
     flowchart LR
       N0["Volume per detik 1,33 × 10⁻⁴ × 15 = 2,0 × 10⁻³ m³"] --> N1["Massa per detik 2,0 kg"]
       N1 --> N2["Perubahan kecepatan 15 − (−5,0) = 20 m s⁻¹"]
       N2 --> N3["Gaya 2,0 × 20 = 40 N"]
-      N3 --> N4["Tekanan 40 ÷ 0,010 = 4,0 kPa"]
   `}
 />
 
-Kecepatan air berubah dari <InlineMath math="+15" /> menjadi <InlineMath math="-5{,}0" /> m/s, perubahan **<InlineMath math="20\text{ m/s}" />, bukan <InlineMath math="15" />**. Gayanya adalah perubahan momentum per detik: <InlineMath math="2{,}0 \times 20 = 40" /> N, tersebar pada <InlineMath math="0{,}010\text{ m}^2" />, tekanan <InlineMath math="4{,}0" /> kPa.
+Pancaran semula mendorong dengan <InlineMath math="40\text{ N}" />. Mempersempit nosel mempertahankan **volume setiap sekon**, jadi massa setiap sekon juga tetap.
 
-**Nosel yang lebih sempit**: volume yang sama tiap detik melalui setengah luas berarti air keluar pada <InlineMath math="30" /> m/s, tetapi tetap <InlineMath math="2{,}0" /> kg yang tiba tiap detik. Air memercik balik pada <InlineMath math="10" /> m/s, jadi gayanya <InlineMath math="2{,}0 \times (30 + 10) = 80" /> N, **dua kali** gaya pertama.
+<BlockMath math="\begin{aligned}
+Q &= Av=(1{,}33\times10^{-4})(15)=1{,}995\times10^{-3}\text{ m}^3\text{ s}^{-1}\\
+\frac{m}{t} &= \rho Q=1000\times1{,}995\times10^{-3}=1{,}995\text{ kg s}^{-1}
+\end{aligned}" />
 
-**Energi kinetik tiap detik**: <InlineMath math="2{,}0" /> kg keluar tiap detik pada <InlineMath math="30" /> m/s, membawa <InlineMath math="\tfrac{1}{2} \times 2{,}0 \times 30^2 = 900" /> W, **empat kali** <InlineMath math="225" /> W nosel lebar untuk gaya yang hanya dua kali.
+Luas <InlineMath math="0{,}010\text{ m}^2" /> pada dinding hanya diperlukan untuk tekanan, dan soal ini tidak menanyakan tekanan.
 
-**Efisiensi pompa**: pompa memberi <InlineMath math="900" /> W energi kinetik ke pancaran untuk <InlineMath math="1200" /> W yang dipakai, jadi efisiensinya <InlineMath math="900 \div 1200 = 75\%" />, yaitu **keluaran berguna dibagi masukan**.
+## Kelajuan dari nosel yang dipersempit
 
-# Kenapa pilihan lain salah
+Setengah luas harus mengalirkan volume yang sama setiap sekon, jadi air keluar **dua kali lebih cepat**.
 
-- <InlineMath math="160\text{ N}" /> dan <InlineMath math="150\%" /> menggandakan massa tiap detik dan juga kelajuan, dan efisiensi di atas seratus persen menunjukkan **pompa mengalirkan volume yang sama**.
-- <InlineMath math="70\text{ N}" /> mempertahankan percikan balik pada <InlineMath math="5{,}0" /> m/s, padahal tetap **sepertiga** kelajuan datang.
+<BlockMath math="\begin{aligned}
+v' &= \frac{Q}{A'}=\frac{1{,}995\times10^{-3}}{6{,}65\times10^{-5}}\\
+&= 30{,}0\text{ m s}^{-1}
+\end{aligned}" />
+
+Air kini memercik kembali dengan sepertiga kelajuan itu, yaitu <InlineMath math="10\text{ m s}^{-1}" />.
+
+## Gaya pada dinding
+
+Ambil arah menuju dinding sebagai positif. Air datang dengan <InlineMath math="+30\text{ m s}^{-1}" /> dan meninggalkan dinding dengan <InlineMath math="-10\text{ m s}^{-1}" />, jadi kecepatannya berubah sebesar **<InlineMath math="40\text{ m s}^{-1}" />, bukan <InlineMath math="30" />**.
+
+<BlockMath math="\begin{aligned}
+F &= \frac{m}{t}\,\Delta v=1{,}995\times\bigl[30-(-10)\bigr]\\
+&= 1{,}995\times40=79{,}8\text{ N}
+\end{aligned}" />
+
+Pancaran itu mendorong dinding dengan sekitar <InlineMath math="80\text{ N}" />, dua kali gaya nosel yang lebih lebar.
+
+## Efisiensi pompa
+
+Keluaran yang berguna adalah **energi kinetik** yang dibawa air keluar dari nosel setiap sekon. Bandingkan energi itu dengan daya yang dipakai pompa.
+
+<BlockMath math="\begin{aligned}
+P_{\text{keluar}} &= \tfrac12\,\frac{m}{t}\,v'^2=\tfrac12(1{,}995)(30{,}0)^2=897{,}8\text{ W}\\
+\eta &= \frac{P_{\text{keluar}}}{P_{\text{masuk}}}\times100\%=\frac{897{,}8}{1200}\times100\%=74{,}8\%
+\end{aligned}" />
+
+Pompa itu mengubah sekitar <InlineMath math="75\%" /> masukannya menjadi energi kinetik pancaran.
+
+## Pilihan yang salah membaca nosel yang dipersempit
+
+- <InlineMath math="160\text{ N}" /> dan <InlineMath math="150\%" /> menggandakan massa setiap sekon sekaligus kelajuannya. Efisiensi di atas <InlineMath math="100\%" /> mustahil, dan ini menunjukkan pompa tetap mengalirkan **volume yang sama setiap sekon**.
+- <InlineMath math="70\text{ N}" /> mempertahankan percikan balik pada <InlineMath math="5{,}0\text{ m s}^{-1}" />, padahal percikan itu **sepertiga kelajuan datang yang baru**, yaitu <InlineMath math="10\text{ m s}^{-1}" />.
 - <InlineMath math="40\text{ N}" /> dan <InlineMath math="19\%" /> menggambarkan **nosel semula**, sebelum dipersempit.
+
+# Jawaban
+
+Dengan nosel yang dipersempit, pancaran mendorong dinding dengan **gaya sekitar <InlineMath math="80\text{ N}" />**, dan pompa bekerja dengan **efisiensi sekitar <InlineMath math="75\%" />**.

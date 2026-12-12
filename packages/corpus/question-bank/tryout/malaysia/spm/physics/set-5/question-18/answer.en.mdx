@@ -1,6 +1,23 @@
-# The image sits at the focal plane, and the concentration is a ratio of areas
+# Given
 
-The Sun is effectively at infinity, so its image forms **at the focal plane**, <InlineMath math="0.20" /> m behind the lens. Rays through the centre of the lens are undeviated, so the image and the Sun subtend the same angle: <InlineMath math="0.20 \times 1.4 \times 10^9 \div 1.5 \times 10^{11} = 1.87 \times 10^{-3}" /> m, about <InlineMath math="1.9" /> mm.
+- The convex lens has a focal length of <InlineMath math="0.20\text{ m}" /> and a diameter of <InlineMath math="5.0\text{ cm}" />, and **all the light through it** falls on the image.
+- The Sun has a diameter of <InlineMath math="1.4\times10^9\text{ m}" /> and is <InlineMath math="1.5\times10^{11}\text{ m}" /> away.
+- Sunlight delivers <InlineMath math="1000\text{ W}" /> to each square metre facing the Sun.
+- The paper has <InlineMath math="80\text{ g}" /> per square metre and a specific heat capacity of <InlineMath math="1300\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, absorbs <InlineMath math="60\%" /> of the light and loses no heat.
+
+# Asked
+
+The power per square metre on the paper in the image, and the time the spot takes to heat from <InlineMath math="30^\circ\text{C}" /> to <InlineMath math="230^\circ\text{C}" />.
+
+# Solution
+
+A magnifying glass gathers the sunlight falling on the whole lens and squeezes it into a **dot the size of a pinhead**. The same power on a far smaller area makes every square millimetre of that dot much hotter.
+
+> A lens creates no energy. It collects the power falling on its own area and spreads it over the area of the image, so the intensity grows by the ratio of the two areas.
+
+## Size of the image of the Sun
+
+The flowchart starts at the focal plane, uses similar triangles for the size of the image, and ends at the ratio of the areas.
 
 <Mermaid
   title={<>From the Sun to a Burning Spot</>}
@@ -14,14 +31,42 @@ The Sun is effectively at infinity, so its image forms **at the focal plane**, <
   `}
 />
 
-All the light through a disc <InlineMath math="50" /> mm wide lands on a disc <InlineMath math="1.87" /> mm wide. The widths differ by a factor of <InlineMath math="27" />, so the **areas differ by its square**, about <InlineMath math="720" /> times.
+The Sun is so far away that its image forms **at the focal plane**. Rays through the centre of the lens pass straight on, so the image and the Sun fill the same angle.
 
-**Power on the paper**: the lens collects <InlineMath math="1000 \times \pi \times 0.025^2 = 1.96" /> W and puts it on a disc of area <InlineMath math="\pi \times (0.933 \times 10^{-3})^2 = 2.74 \times 10^{-6}" /> square metres, giving <InlineMath math="7.2 \times 10^5" /> W per square metre, enough to **char the paper**.
+<BlockMath math="\begin{aligned}
+\frac{d}{0.20} &= \frac{1.4\times10^9}{1.5\times10^{11}}\\
+d &= 1.867\times10^{-3}\text{ m}
+\end{aligned}" />
 
-**Heating the spot**: each square metre of paper needs <InlineMath math="0.080 \times 1300 \times 200 = 20\,800" /> J and absorbs <InlineMath math="0.60 \times 7.2 \times 10^5 = 4.3 \times 10^5" /> W, so the spot heats in about <InlineMath math="0.05" /> s, which is why a **lens can burn paper** almost at once.
+## Power per square metre in the image
 
-# Why the other options are wrong
+The light from a disc <InlineMath math="50\text{ mm}" /> across lands on a disc <InlineMath math="1.87\text{ mm}" /> across. The intensity grows by the **ratio of the areas**, which is the square of the ratio of the diameters.
 
-- <InlineMath math="2.7 \times 10^4\text{ W m}^{-2}" /> scales by the ratio of **diameters**, but the light is spread over areas.
-- <InlineMath math="1.8 \times 10^5\text{ W m}^{-2}" /> places the image at twice the focal length, which holds only for an object at **twice the focal length**.
-- <InlineMath math="2.9 \times 10^6\text{ W m}^{-2}" /> uses the Sun’s **radius** in place of its diameter.
+<BlockMath math="\begin{aligned}
+I &= 1000\times\left(\frac{0.050}{1.867\times10^{-3}}\right)^2\\
+&= 1000\times(26.78)^2=7.17\times10^5\text{ W m}^{-2}
+\end{aligned}" />
+
+About <InlineMath math="7.2\times10^5\text{ W m}^{-2}" /> falls on the paper, roughly seven hundred times the sunlight on open ground.
+
+## Heating the spot
+
+Work with one square metre of paper. Its mass is <InlineMath math="0.080\text{ kg}" />, and it absorbs **only <InlineMath math="60\%" /> of the light** that reaches it.
+
+<BlockMath math="\begin{aligned}
+Q &= mc\,\Delta\theta=0.080\times1300\times(230-30)=20\,800\text{ J}\\
+P_{\text{abs}} &= 0.60\times7.17\times10^5=4.30\times10^5\text{ W}\\
+t &= \frac{Q}{P_{\text{abs}}}=\frac{20\,800}{4.30\times10^5}=0.0484\text{ s}
+\end{aligned}" />
+
+The spot reaches <InlineMath math="230^\circ\text{C}" /> in about <InlineMath math="0.05\text{ s}" />, which is why a lens can scorch paper almost at once.
+
+## Choices that misjudge the size of the image
+
+- <InlineMath math="2.7\times10^4\text{ W m}^{-2}" /> with <InlineMath math="1.3\text{ s}" /> scales by the ratio of **diameters**, but the light spreads over areas.
+- <InlineMath math="1.8\times10^5\text{ W m}^{-2}" /> with <InlineMath math="0.19\text{ s}" /> places the image at twice the focal length, which holds only for an object at **twice the focal length**.
+- <InlineMath math="2.9\times10^6\text{ W m}^{-2}" /> with <InlineMath math="0.012\text{ s}" /> uses the **radius of the Sun** in place of its diameter.
+
+# Answer
+
+About **<InlineMath math="7.2\times10^5\text{ W m}^{-2}" /> falls on the paper** in the image, and the spot heats from <InlineMath math="30^\circ\text{C}" /> to <InlineMath math="230^\circ\text{C}" /> in **about <InlineMath math="0.05\text{ s}" />**.

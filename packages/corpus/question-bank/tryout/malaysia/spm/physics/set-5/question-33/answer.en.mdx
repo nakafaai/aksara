@@ -1,6 +1,41 @@
-# Put the cables in series with the lamp, then size the secondary for the rated current
+# Given
 
-The secondary gives <InlineMath math="240 \times 60 \div 1200 = 12" /> V. The lamp has <InlineMath math="6.0\,\Omega" />, so with the cables **in series** the current is <InlineMath math="12 \div 6.5 = 1.85" /> A and the lamp takes <InlineMath math="1.85^2 \times 6.0 = 20" /> W.
+The ideal transformer has <InlineMath math="1200" /> primary turns on the <InlineMath math="240\text{ V}" /> mains and <InlineMath math="60" /> secondary turns. The garden lamp is rated <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> and keeps a constant resistance.
+
+The lamp is fed **through long cables with a total resistance of <InlineMath math="0.50\,\Omega" />**, which sit in series with it.
+
+# Asked
+
+The power the lamp takes, and the number of secondary turns that would make the lamp work at its rating.
+
+# Solution
+
+A long garden hose gives a weaker spray at the nozzle than the tap pushes in, because the hose itself resists the flow. **Long cables take part of the voltage** in the same way before it reaches the lamp.
+
+> The cables and the lamp are in series, so they share the secondary voltage in proportion to their resistances, and the lamp always gets less than the secondary gives.
+
+## Secondary voltage and lamp resistance
+
+An ideal transformer scales the voltage by **the turns ratio**. The lamp’s rating gives its resistance.
+
+<BlockMath math="\begin{aligned}
+V_s&=V_p\frac{N_s}{N_p}=240\times\frac{60}{1200}=12\text{ V}\\
+R_{\text{lamp}}&=\frac{V^2}{P}=\frac{12^2}{24}=6.0\,\Omega
+\end{aligned}" />
+
+The secondary gives exactly the lamp’s rated voltage, but **the cables stand between them**.
+
+## Power taken by the lamp
+
+The same current flows through the cables and the lamp, so **add the resistances** before finding the current.
+
+<BlockMath math="\begin{aligned}
+R_{\text{total}}&=6.0+0.50=6.5\,\Omega\\
+I&=\frac{V_s}{R_{\text{total}}}=\frac{12}{6.5}=1.846\text{ A}\\
+P_{\text{lamp}}&=I^2R_{\text{lamp}}=(1.846)^2(6.0)=20.45\text{ W}\approx20\text{ W}
+\end{aligned}" />
+
+The flowchart below follows both parts of the problem from the lamp’s resistance. One branch ends at the lamp’s power, and the other at the turns needed for the rating.
 
 <Mermaid
   title={<>The Cables Take Their Share of the Secondary Voltage</>}
@@ -15,10 +50,25 @@ The secondary gives <InlineMath math="240 \times 60 \div 1200 = 12" /> V. The la
   `}
 />
 
-At its rating the lamp needs <InlineMath math="2.0" /> A, which needs <InlineMath math="2.0 \times 6.5 = 13" /> V from the secondary. That takes <InlineMath math="1200 \times 13 \div 240 = 65" /> turns, a few more to **make up the cable loss**.
+With <InlineMath math="60" /> turns the lamp takes only about <InlineMath math="20\text{ W}" />, **below its rating of <InlineMath math="24\text{ W}" />**.
 
-# Why the other options are wrong
+## Turns for the lamp to work at its rating
 
-- <InlineMath math="24\text{ W}" /> forgets the **cable resistance** that shares the secondary voltage.
-- <InlineMath math="22\text{ W}" /> multiplies the current by the secondary voltage, which includes the **voltage lost in the cables**.
-- <InlineMath math="71" /> turns scales the turns with the power, but power goes as the **square of the voltage**.
+At its rating the lamp carries <InlineMath math="24/12=2.0\text{ A}" />. That current must also flow through the cables, so **the secondary must supply the cable drop as well**.
+
+<BlockMath math="\begin{aligned}
+V_s'&=IR_{\text{total}}=(2.0)(6.5)=13\text{ V}\\
+N_s'&=N_p\frac{V_s'}{V_p}=1200\times\frac{13}{240}=65
+\end{aligned}" />
+
+Five extra turns raise the secondary by <InlineMath math="1.0\text{ V}" />, which is **exactly the voltage lost in the cables** at <InlineMath math="2.0\text{ A}" />.
+
+## Slips with the cable loss
+
+- <InlineMath math="24\text{ W}" /> with <InlineMath math="60" /> turns forgets **the cable resistance** in series with the lamp.
+- <InlineMath math="22\text{ W}" /> multiplies the current by the full <InlineMath math="12\text{ V}" />, which includes **the voltage lost in the cables**.
+- <InlineMath math="71" /> turns scales the turns by the power ratio, but the lamp’s power goes as **the square of its voltage**, and the cable drop must be added instead.
+
+# Answer
+
+The lamp takes **about <InlineMath math="20\text{ W}" />, and <InlineMath math="65" /> secondary turns would make it work at its rating**.

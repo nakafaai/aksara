@@ -1,6 +1,40 @@
-# Den Massendefekt in Energie umrechnen, dann mit der Impulserhaltung aufteilen
+# Gegeben
 
-Der Massendefekt beträgt <InlineMath math="8{,}80 \times 10^{-30}" /> kg, also <InlineMath math="E = \Delta m c^2 = 7{,}92 \times 10^{-13}" /> J, das sind <InlineMath math="4{,}95" /> MeV.
+Ein **ruhender** Radium-226-Kern zerfällt in einen Radon-222-Kern und ein Alphateilchen.
+
+<BlockMath math="{}^{226}_{88}\text{Ra}\rightarrow{}^{222}_{86}\text{Rn}+{}^{4}_{2}\text{He}" />
+
+Die Produkte haben zusammen <InlineMath math="0{,}0053\text{ u}" /> weniger Masse als der Radiumkern. Es gilt <InlineMath math="1\text{ u}=1{,}66\times10^{-27}\text{ kg}" />, <InlineMath math="c=3{,}0\times10^{8}\text{ m s}^{-1}" /> und <InlineMath math="1\text{ MeV}=1{,}6\times10^{-13}\text{ J}" />. **Alphateilchen und Radonkern zählen als <InlineMath math="4" /> und <InlineMath math="222" /> Masseneinheiten**.
+
+# Gesucht
+
+Die Bewegungsenergie, die das Alphateilchen mitnimmt, und seine Geschwindigkeit.
+
+# Lösung
+
+Wenn ein Gewehr feuert, fliegt das leichte Geschoss schnell davon, während das schwere Gewehr nur sanft zurückstößt. **Beide bekommen gleich große, entgegengesetzte Impulse**, doch das leichte Geschoss nimmt fast die ganze Bewegungsenergie mit. Das Alphateilchen ist das Geschoss und der Radonkern das Gewehr.
+
+> Fliegen zwei Teile aus der Ruhe auseinander, teilt sich die Bewegungsenergie umgekehrt zu ihren Massen auf, weil beide gleich große Impulse tragen.
+
+## Freigesetzte Energie aus dem Massendefekt
+
+Rechne die verlorene Masse in Kilogramm um und nutze dann <InlineMath math="E=\Delta mc^2" />. **Wandle am Ende Joule in MeV um**.
+
+<BlockMath math="\begin{aligned}
+\Delta m&=(0{,}0053)(1{,}66\times10^{-27})=8{,}80\times10^{-30}\text{ kg}\\
+E&=\Delta mc^2=(8{,}80\times10^{-30})(3{,}0\times10^{8})^2=7{,}92\times10^{-13}\text{ J}\\
+E&=\frac{7{,}92\times10^{-13}}{1{,}6\times10^{-13}}=4{,}95\text{ MeV}
+\end{aligned}" />
+
+Der Zerfall setzt <InlineMath math="4{,}95\text{ MeV}" /> frei, doch **die beiden Produkte teilen sich diese Energie**.
+
+## Anteil des Alphateilchens
+
+Die Impulse sind gleich groß, und die Bewegungsenergie ist <InlineMath math="p^2/2m" />, also **bekommt das leichtere Teilchen den größeren Anteil** im Verhältnis <InlineMath math="222:4" />.
+
+<BlockMath math="E_\alpha=E\times\frac{222}{222+4}=4{,}95\times\frac{222}{226}=4{,}86\text{ MeV}" />
+
+Das Flussdiagramm unten verbindet die beiden Gedanken. Folge dem Massendefekt bis zur Gesamtenergie und den gleichen Impulsen bis zur Aufteilung, bis sich beide im letzten Feld treffen.
 
 <Mermaid
   title={<>Massendefekt zu Energie, dann teilt der Impuls sie auf</>}
@@ -14,12 +48,26 @@ Der Massendefekt beträgt <InlineMath math="8{,}80 \times 10^{-30}" /> kg, also 
   `}
 />
 
-Das Radium ruhte, Alphateilchen und Radonkern fliegen also mit **gleich großen, entgegengesetzten Impulsen** auseinander. Die Bewegungsenergie ist <InlineMath math="p^2 \div 2m" />, jeder Anteil ist also umgekehrt proportional zur Masse: Das Alphateilchen erhält <InlineMath math="4{,}95 \times 222 \div 226 = 4{,}86" /> MeV.
+Der Radonkern behält nur etwa <InlineMath math="0{,}09\text{ MeV}" />, also **nimmt das Alphateilchen fast die ganze Energie mit**.
 
-**Die Geschwindigkeit des Alphateilchens**: <InlineMath math="4{,}86" /> MeV sind <InlineMath math="7{,}78 \times 10^{-13}" /> J, und das Alphateilchen hat <InlineMath math="4 \times 1{,}66 \times 10^{-27} = 6{,}64 \times 10^{-27}" /> kg, also <InlineMath math="v = \sqrt{2 \times 7{,}78 \times 10^{-13} \div 6{,}64 \times 10^{-27}} = 1{,}5 \times 10^7" /> m/s, **etwa ein Zwanzigstel der Lichtgeschwindigkeit**.
+## Geschwindigkeit des Alphateilchens
 
-# Warum die anderen Antworten falsch sind
+Rechne den Anteil wieder in Joule um und setze die Masse des Alphateilchens von **vier Masseneinheiten** in <InlineMath math="E_\text{k}=\tfrac{1}{2}mv^2" /> ein.
 
-- <InlineMath math="4{,}95\text{ MeV}" /> gibt dem Alphateilchen die ganze Energie und übersieht den **Rückstoß** des Radonkerns.
-- <InlineMath math="0{,}088\text{ MeV}" /> ist der Anteil des Radons, denn das **schwerere** Produkt bewegt sich langsam.
-- <InlineMath math="2{,}48\text{ MeV}" /> teilt die Energie gleich auf, doch gleiche Impulse geben **ungleiche Energien**.
+<BlockMath math="\begin{aligned}
+m_\alpha&=(4)(1{,}66\times10^{-27})=6{,}64\times10^{-27}\text{ kg}\\
+E_\alpha&=(4{,}86)(1{,}6\times10^{-13})=7{,}78\times10^{-13}\text{ J}\\
+v&=\sqrt{\frac{2E_\alpha}{m_\alpha}}=\sqrt{\frac{2(7{,}78\times10^{-13})}{6{,}64\times10^{-27}}}=1{,}53\times10^{7}\text{ m s}^{-1}
+\end{aligned}" />
+
+Das Alphateilchen fliegt mit etwa <InlineMath math="1{,}5\times10^{7}\text{ m s}^{-1}" /> davon, **ungefähr einem Zwanzigstel der Lichtgeschwindigkeit**.
+
+## Fehler beim Rückstoß
+
+- <InlineMath math="4{,}95\text{ MeV}" /> gibt dem Alphateilchen die ganze Energie und übersieht **den Rückstoß des Radonkerns**.
+- <InlineMath math="0{,}088\text{ MeV}" /> bei <InlineMath math="2{,}1\times10^{6}\text{ m s}^{-1}" /> gibt dem Alphateilchen den Anteil des Radons, doch **das leichtere Produkt bekommt den größeren Anteil**.
+- <InlineMath math="2{,}48\text{ MeV}" /> bei <InlineMath math="1{,}1\times10^{7}\text{ m s}^{-1}" /> teilt die Energie gleich auf, doch gleiche Impulse ergeben **ungleiche Energien**.
+
+# Antwort
+
+Das Alphateilchen nimmt **etwa <InlineMath math="4{,}86\text{ MeV}" /> mit und fliegt mit etwa <InlineMath math="1{,}5\times10^{7}\text{ m s}^{-1}" />**.

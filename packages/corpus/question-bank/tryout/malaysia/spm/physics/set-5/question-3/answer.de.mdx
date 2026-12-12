@@ -1,6 +1,23 @@
-# Der Sandsack startet mit der Steiggeschwindigkeit, also den ganzen Flug auf einmal lösen
+# Gegeben
 
-Beim Loslassen bewegt sich der Sandsack mit <InlineMath math="5{,}0" /> m/s **nach oben**. Mit oben positiv erreicht er den Boden bei <InlineMath math="-30 = 5{,}0t - 5t^2" />, also <InlineMath math="t^2 - t - 6 = 0" /> und <InlineMath math="t = 3{,}0" /> s.
+- Der Ballon steigt mit **gleichbleibenden <InlineMath math="5{,}0\text{ m s}^{-1}" />** und behält diese Geschwindigkeit nach jedem Abwurf.
+- Der erste Sandsack wird losgelassen, als der Ballon <InlineMath math="30\text{ m}" /> über dem Boden ist.
+- Der zweite Sandsack wird <InlineMath math="1{,}0\text{ s}" /> nach dem ersten losgelassen.
+- Nimm <InlineMath math="g=10\text{ m s}^{-2}" /> und vernachlässige den Luftwiderstand auf die Sandsäcke.
+
+# Gesucht
+
+Die Geschwindigkeit des ersten Sandsacks relativ zum Ballon kurz vor der Landung und die Höhe des zweiten Sandsacks über dem Boden in diesem Moment.
+
+# Lösung
+
+Lässt du auf einer Rolltreppe nach oben dein Handy los, steigt es kurz mit dir weiter, bevor es fällt. Der Sandsack verhält sich genauso, denn er verlässt den Ballon **schon mit einer Bewegung nach oben** von <InlineMath math="5{,}0\text{ m s}^{-1}" />.
+
+> Ein Körper, der von einem bewegten Träger losgelassen wird, behält im Moment des Loslassens dessen Geschwindigkeit. Danach ändert nur noch die Schwerkraft seine Bewegung.
+
+## Flugzeit des ersten Sandsacks
+
+Nimm nach oben als positiv. Der Sack startet mit <InlineMath math="+5{,}0\text{ m s}^{-1}" />, und Landen bedeutet eine Verschiebung von <InlineMath math="-30\text{ m}" />. Folge dem Flussdiagramm vom Loslassen bis zur Geschwindigkeit bei der Landung.
 
 <Mermaid
   title={<>Der Sandsack steigt zuerst</>}
@@ -10,20 +27,50 @@ Beim Loslassen bewegt sich der Sandsack mit <InlineMath math="5{,}0" /> m/s **na
       N0["Start mit +5,0 m s⁻¹, 30 m hoch"] --> N1["−30 = 5,0t − 5t²"]
       N1 --> N2["t² − t − 6 = 0: t = 3,0 s"]
       N2 --> N3["v = 5,0 − 10 × 3,0 = −25 m s⁻¹"]
-      N2 --> N4["Ballon 30 + 5,0 × 3,0 = 45 m"]
   `}
 />
 
-Seine Geschwindigkeit ist dann <InlineMath math="5{,}0 - 10 \times 3{,}0 = -25" /> m/s, er trifft also mit <InlineMath math="25" /> m/s auf. Der Ballon ist inzwischen <InlineMath math="5{,}0 \times 3{,}0 = 15" /> m weiter gestiegen, auf <InlineMath math="45" /> m.
+Der Sack steigt kurz, kommt zum Stillstand und fällt dann an seinem Startpunkt vorbei, also beschreibt eine Gleichung den **ganzen Flug**. Löse sie nach der Zeit auf.
 
-**Vom Ballon aus gesehen**: Der Sack fällt mit <InlineMath math="25" /> m/s, während der Ballon weiter mit <InlineMath math="5{,}0" /> m/s steigt, sie entfernen sich also mit <InlineMath math="25 + 5{,}0 = 30" /> m/s. Vom Ballon aus startet der Sack einfach in Ruhe und fällt <InlineMath math="3{,}0" /> s lang mit <InlineMath math="g" />.
+<BlockMath math="\begin{aligned}
+s &= ut+\tfrac12at^2\\
+-30 &= 5{,}0t-5t^2\\
+t^2-t-6 &= 0\\
+(t-3)(t+2) &= 0
+\end{aligned}" />
 
-**Der Abstand bei der Landung**: In den <InlineMath math="3{,}0" /> s steigt der Ballon um <InlineMath math="15" /> m auf <InlineMath math="45" /> m, der Sack landet also **fünfundvierzig Meter darunter**. Vom Ballon aus ist das einfach <InlineMath math="\tfrac{1}{2} \times 10 \times 3{,}0^2 = 45" /> m freier Fall aus der Ruhe.
+Die Lösung <InlineMath math="t=-2\text{ s}" /> liegt vor dem Loslassen, also landet der Sack nach <InlineMath math="3{,}0\text{ s}" />.
 
-**Der zweite Sandsack**: Er verlässt den Ballon in <InlineMath math="35" /> m Höhe, ebenfalls mit <InlineMath math="5{,}0" /> m/s aufwärts. Zwei Sekunden später ist er bei <InlineMath math="35 + 5{,}0 \times 2{,}0 - 5 \times 2{,}0^2 = 25" /> m, **mit demselben Start wie der erste Sack**, nur eine Sekunde später.
+## Geschwindigkeit relativ zum Ballon
 
-# Warum die anderen Antworten falsch sind
+Die Geschwindigkeit des Sacks bei der Landung folgt aus der Startgeschwindigkeit und der Flugzeit. Ziehe die Geschwindigkeit des Ballons ab, um den Sack **vom Ballon aus** zu sehen.
 
-- <InlineMath math="25\text{ m s}^{-1}" /> ist die Geschwindigkeit **gegenüber dem Boden**, nicht gegenüber dem Ballon.
-- <InlineMath math="20\text{ m s}^{-1}" /> zieht die Ballongeschwindigkeit ab, doch beide bewegen sich in **entgegengesetzte Richtungen**.
-- <InlineMath math="15\text{ m}" /> lässt den zweiten Sack aus der Ruhe fallen und vergisst seine **Aufwärtsgeschwindigkeit**.
+<BlockMath math="\begin{aligned}
+v &= u+at=5{,}0-10(3{,}0)=-25\text{ m s}^{-1}\\
+v_{\text{rel}} &= v-v_{\text{Ballon}}=-25-(+5{,}0)=-30\text{ m s}^{-1}
+\end{aligned}" />
+
+Der Sack bewegt sich mit <InlineMath math="25\text{ m s}^{-1}" /> nach unten, während der Ballon mit <InlineMath math="5{,}0\text{ m s}^{-1}" /> steigt, also addieren sich die Beträge zu <InlineMath math="30\text{ m s}^{-1}" />. Vom Ballon aus startet der Sack aus der Ruhe und gewinnt <InlineMath math="3{,}0\text{ s}" /> lang jede Sekunde <InlineMath math="10\text{ m s}^{-1}" />, was **dieselben <InlineMath math="30\text{ m s}^{-1}" />** ergibt.
+
+## Höhe des zweiten Sandsacks
+
+Der zweite Sack startet eine Sekunde später von einem höheren Punkt, und auch er bewegt sich zu Beginn **mit <InlineMath math="5{,}0\text{ m s}^{-1}" /> nach oben**. Wenn der erste Sack bei <InlineMath math="t=3{,}0\text{ s}" /> landet, ist der zweite seit <InlineMath math="2{,}0\text{ s}" /> unterwegs.
+
+<BlockMath math="\begin{aligned}
+h_0 &= 30+5{,}0(1{,}0)=35\text{ m}\\
+h &= h_0+ut-\tfrac12gt^2\\
+&= 35+5{,}0(2{,}0)-\tfrac12(10)(2{,}0)^2\\
+&= 35+10-20=25\text{ m}
+\end{aligned}" />
+
+In diesem Moment ist der zweite Sack <InlineMath math="25\text{ m}" /> über dem Boden.
+
+## Antworten ohne die Bewegung des Ballons
+
+- <InlineMath math="25\text{ m s}^{-1}" /> ist die Geschwindigkeit des Sacks **relativ zum Boden**, nicht zum steigenden Ballon.
+- <InlineMath math="20\text{ m s}^{-1}" /> zieht die Geschwindigkeit des Ballons ab, obwohl sich Sack und Ballon in **entgegengesetzte Richtungen** bewegen.
+- <InlineMath math="15\text{ m}" /> lässt den zweiten Sack aus der Ruhe fallen und vergisst seine **Startgeschwindigkeit nach oben**.
+
+# Antwort
+
+Kurz vor der Landung bewegt sich der Sandsack mit **<InlineMath math="30\text{ m s}^{-1}" /> relativ zum Ballon**, und der zweite Sandsack ist dann **<InlineMath math="25\text{ m}" /> über dem Boden**.

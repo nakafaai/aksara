@@ -1,6 +1,40 @@
-# Count the electrons, keep a quarter of them as photons, then multiply by the photon energy
+# Given
 
-The current carries <InlineMath math="0.020 \div 1.6 \times 10^{-19} = 1.25 \times 10^{17}" /> electrons per second, and **one in four** makes a photon: <InlineMath math="3.1 \times 10^{16}" /> photons per second.
+The red LED carries <InlineMath math="20\text{ mA}" /> at a forward voltage of <InlineMath math="1.9\text{ V}" /> and emits light of wavelength <InlineMath math="650\text{ nm}" />. **Only one electron in every four produces a photon**.
+
+All the light falls on a photodiode that **releases one electron for every two photons** it absorbs. Take <InlineMath math="h=6.63\times10^{-34}\text{ J s}" />, <InlineMath math="c=3.0\times10^{8}\text{ m s}^{-1}" /> and <InlineMath math="e=1.6\times10^{-19}\text{ C}" />.
+
+# Asked
+
+The power of the LED’s light, and the current the photodiode gives.
+
+# Solution
+
+Picture a turnstile that lets only one person in four onto a train, and a station where only one in two of those passengers gets off. **Counting the people through each step** tells you how many arrive. Electrons and photons pass through the LED and the photodiode in the same way.
+
+> Light power is photons per second times the energy of one photon, and a current is electrons per second times the charge of one electron.
+
+## Photons leaving the LED each second
+
+First turn the current into **electrons per second**, then keep one in four of them as photons.
+
+<BlockMath math="\begin{aligned}
+n_e&=\frac{I}{e}=\frac{0.020}{1.6\times10^{-19}}=1.25\times10^{17}\text{ s}^{-1}\\
+n_\gamma&=\frac{1.25\times10^{17}}{4}=3.125\times10^{16}\text{ s}^{-1}
+\end{aligned}" />
+
+About <InlineMath math="3.1\times10^{16}" /> photons leave the LED **every second**.
+
+## Power of the light
+
+Each photon carries <InlineMath math="hc/\lambda" />, with the wavelength in metres. **Multiply by the number of photons per second**.
+
+<BlockMath math="\begin{aligned}
+E_\gamma&=\frac{hc}{\lambda}=\frac{(6.63\times10^{-34})(3.0\times10^{8})}{650\times10^{-9}}=3.06\times10^{-19}\text{ J}\\
+P&=n_\gamma E_\gamma=(3.125\times10^{16})(3.06\times10^{-19})=9.56\times10^{-3}\text{ W}\approx9.6\text{ mW}
+\end{aligned}" />
+
+The chart below compares this light power with the <InlineMath math="38\text{ mW}" /> of electrical power the LED takes in, which is <InlineMath math="1.9\text{ V}" /> times <InlineMath math="20\text{ mA}" />. Look at how much shorter the light bar is.
 
 <Chart
   title={<>A Quarter of the Electrons Make Light</>}
@@ -13,12 +47,25 @@ The current carries <InlineMath math="0.020 \div 1.6 \times 10^{-19} = 1.25 \tim
   description={<>Each photon carries almost exactly the energy one electron gains across the LED, so with one photon for every four electrons the light is about a quarter of the electrical power.</>}
 />
 
-Each photon carries <InlineMath math="hc \div \lambda = 6.63 \times 10^{-34} \times 3.0 \times 10^8 \div 650 \times 10^{-9} = 3.06 \times 10^{-19}" /> J, so the light power is <InlineMath math="3.1 \times 10^{16} \times 3.06 \times 10^{-19} = 9.6" /> mW, a quarter of the **electrical input** of <InlineMath math="38" /> mW.
+Each photon carries almost exactly the energy an electron gains across <InlineMath math="1.9\text{ V}" />, so **one photon for every four electrons** gives about a quarter of the electrical input.
 
-**The photodiode current**: <InlineMath math="3.1 \times 10^{16}" /> photons each second free <InlineMath math="1.56 \times 10^{16}" /> electrons, which carry <InlineMath math="1.56 \times 10^{16} \times 1.6 \times 10^{-19} = 2.5 \times 10^{-3}" /> A. Only **one electron in eight** of the LED’s current comes back out.
+## Current from the photodiode
 
-# Why the other options are wrong
+The photodiode turns every two photons into one electron. **Halve the photon rate**, then multiply by the electron charge.
 
-- <InlineMath math="38\text{ mW}" /> and <InlineMath math="10\text{ mA}" /> assume **every electron** in the LED makes a photon.
-- <InlineMath math="5.0\text{ mA}" /> gives one electron per photon, but the photodiode needs **two photons** for each electron.
-- <InlineMath math="2.4\text{ mW}" /> applies the LED’s one-in-four yield **twice**.
+<BlockMath math="\begin{aligned}
+n&=\frac{3.125\times10^{16}}{2}=1.5625\times10^{16}\text{ s}^{-1}\\
+I&=ne=(1.5625\times10^{16})(1.6\times10^{-19})=2.5\times10^{-3}\text{ A}
+\end{aligned}" />
+
+The photodiode gives <InlineMath math="2.5\text{ mA}" />, so **only one electron in eight** of the LED’s current comes back out.
+
+## Slips with the counting ratios
+
+- <InlineMath math="38\text{ mW}" /> with <InlineMath math="10\text{ mA}" /> assumes **every electron** in the LED makes a photon, which turns the electrical input into light.
+- <InlineMath math="9.6\text{ mW}" /> with <InlineMath math="5.0\text{ mA}" /> gives one electron per photon, but the photodiode needs **two photons for each electron**.
+- <InlineMath math="2.4\text{ mW}" /> with <InlineMath math="0.63\text{ mA}" /> applies the LED’s one-in-four yield **twice**.
+
+# Answer
+
+The LED gives out light at **about <InlineMath math="9.6\text{ mW}" />, and the photodiode gives a current of <InlineMath math="2.5\text{ mA}" />**.

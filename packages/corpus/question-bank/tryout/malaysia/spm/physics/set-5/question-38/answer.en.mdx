@@ -1,6 +1,31 @@
-# A fourfold treatment time means a quarter of the activity, which is two half-lives
+# Given
 
-The dose is activity times time, so a treatment four times as long means the activity has fallen to **a quarter**. A quarter is <InlineMath math="\tfrac{1}{2} \times \tfrac{1}{2}" />, two half-lives.
+The cobalt-60 source has a half-life of <InlineMath math="5.3" /> years and a new activity of <InlineMath math="200\text{ TBq}" />. Each treatment gives the same dose, so **the treatment time is inversely proportional to the activity**.
+
+<BlockMath math="tA=\text{constant}" />
+
+A treatment takes <InlineMath math="2.0" /> minutes with a new source, and the source is replaced when a treatment would take <InlineMath math="8.0" /> minutes. **The new limit would be <InlineMath math="16" /> minutes**.
+
+# Asked
+
+How much longer than before the hospital could keep the source with a limit of <InlineMath math="16" /> minutes, and the activity of the source when it is finally replaced.
+
+# Solution
+
+Fill a bucket from a tap that slowly closes. When the flow halves, the same bucket takes twice as long to fill. **The dose is the bucket and the activity is the flow**, so a weaker source simply needs a longer treatment.
+
+> Each half-life halves the activity and so doubles the treatment time, which means counting the doublings of the treatment time counts the half-lives.
+
+## Decay up to the old limit
+
+The treatment time grows from <InlineMath math="2.0" /> to <InlineMath math="8.0" /> minutes. **Count how many doublings** that is, then convert to years.
+
+<BlockMath math="\begin{aligned}
+\frac{8.0}{2.0}&=4=2^{2}\ \Rightarrow\ 2\text{ half-lives}\\
+t_{\text{old}}&=(2)(5.3)=10.6\text{ years}
+\end{aligned}" />
+
+The chart below shows the treatment time and the activity over the first two half-lives. Look at how one bar doubles each time the other halves.
 
 <Chart
   title={<>Each Half-Life Doubles the Treatment Time</>}
@@ -14,14 +39,34 @@ The dose is activity times time, so a treatment four times as long means the act
   description={<>The activity halves every five point three years, so the time needed for the same dose doubles, from two to four to eight minutes over two half-lives.</>}
 />
 
-Two half-lives take <InlineMath math="2 \times 5.3 = 10.6" /> years, about <InlineMath math="11" /> years. A quarter of the nuclei **remain**, so <InlineMath math="\tfrac{3}{4}" /> have decayed.
+After two half-lives the activity is a quarter of new, so **each treatment takes four times as long**, which is the old limit of <InlineMath math="8.0" /> minutes.
 
-**A longer limit**: going from <InlineMath math="8.0" /> to <InlineMath math="16" /> minutes needs the activity to halve **once more**, so the source lasts one more half-life, <InlineMath math="5.3" /> years.
+## Decay up to the new limit
 
-**The activity at the end**: a <InlineMath math="16" /> minute treatment means the activity is an eighth of new, <InlineMath math="200 \div 8 = 25" /> TBq, after **three half-lives** in all.
+A limit of <InlineMath math="16" /> minutes is one more doubling of the treatment time, so **the source lasts one more half-life**.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+\frac{16}{2.0}&=8=2^{3}\ \Rightarrow\ 3\text{ half-lives}\\
+t_{\text{new}}&=(3)(5.3)=15.9\text{ years}\\
+\Delta t&=15.9-10.6=5.3\text{ years}
+\end{aligned}" />
 
-- About <InlineMath math="11" /> years longer takes the doubling from eight to sixteen minutes as **two half-lives**.
-- <InlineMath math="50\text{ TBq}" /> is the activity at the **eight-minute** limit, not the sixteen-minute one.
-- <InlineMath math="100\text{ TBq}" /> halves the new activity only once, but sixteen minutes is **eight times** the first treatment.
+Doubling the accepted treatment time buys exactly **one extra half-life** of <InlineMath math="5.3" /> years.
+
+## Activity when the source is replaced
+
+After three half-lives, **the activity has halved three times** from <InlineMath math="200\text{ TBq}" />.
+
+<BlockMath math="A=200\times\left(\tfrac{1}{2}\right)^{3}=\frac{200}{8}=25\text{ TBq}" />
+
+The source would leave service at <InlineMath math="25\text{ TBq}" />, an eighth of its new activity.
+
+## Slips with the doubling of the treatment time
+
+- About <InlineMath math="11" /> years longer with <InlineMath math="12.5\text{ TBq}" /> counts the doubling from <InlineMath math="8.0" /> to <InlineMath math="16" /> minutes as **two half-lives**.
+- About <InlineMath math="5.3" /> years with <InlineMath math="50\text{ TBq}" /> gives the activity at **the old limit of <InlineMath math="8.0" /> minutes**.
+- About <InlineMath math="5.3" /> years with <InlineMath math="100\text{ TBq}" /> halves the new activity only once, but <InlineMath math="16" /> minutes is **eight times** the first treatment.
+
+# Answer
+
+With a limit of <InlineMath math="16" /> minutes, the hospital could keep the source **about <InlineMath math="5.3" /> years longer, and its activity would be <InlineMath math="25\text{ TBq}" />** when it is replaced.

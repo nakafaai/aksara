@@ -1,6 +1,34 @@
-# Nur der Druckunterschied drückt auf das Fenster, also die Kraftgrenze umkehren, um den Außendruck zu finden
+# Gegeben
 
-Die Kabinenluft drückt nach außen, die Außenluft nach innen, das Fenster spürt also den **Druckunterschied**, <InlineMath math="55" /> kPa, nach außen. Die Nettokraft ist <InlineMath math="55\,000 \times 0{,}060 = 3300" /> N.
+Die Kabine wird auf <InlineMath math="80\text{ kPa}" /> gehalten, und im Reiseflug hat die Außenluft <InlineMath math="25\text{ kPa}" />. Das Fenster hat eine Fläche von <InlineMath math="0{,}060\text{ m}^2" /> und **hält eine Nettokraft von höchstens <InlineMath math="4{,}0\text{ kN}" /> aus**.
+
+Der Außendruck beträgt auf Meereshöhe <InlineMath math="100\text{ kPa}" /> und **halbiert sich alle <InlineMath math="5{,}5\text{ km}" /> Höhe**. Mit der Höhe <InlineMath math="h" /> in Kilometern lautet diese Regel so.
+
+<BlockMath math="p_{\text{außen}}=100\times\left(\tfrac{1}{2}\right)^{h/5{,}5}\text{ kPa}" />
+
+Im zweiten Fall wird der Kabinendruck auf <InlineMath math="75\text{ kPa}" /> gesenkt.
+
+# Gesucht
+
+Die größte Flughöhe, bevor das Fenster seine Grenze erreicht, mit der Kabine bei <InlineMath math="80\text{ kPa}" />, und die größte Flughöhe mit der Kabine bei <InlineMath math="75\text{ kPa}" />.
+
+# Lösung
+
+Eine verschlossene Chipstüte bläht sich auf einer Bergstraße auf, weil die Luft darin stärker nach außen drückt als die dünne Luft draußen nach innen. **Das Flugzeugfenster spürt denselben Druck**, und er wächst, je höher das Flugzeug in dünnere Luft steigt.
+
+> Das Fenster spürt nur den Unterschied zwischen Kabinendruck und Außendruck, also kann das Flugzeug mit niedrigerem Kabinendruck höher steigen, bevor das Fenster seine Grenze erreicht.
+
+## Kraft auf das Fenster im Reiseflug
+
+Die Kabinenluft drückt nach außen, die Außenluft nach innen, also **entsteht die Nettokraft aus dem Druckunterschied** mal der Fläche des Fensters.
+
+<BlockMath math="\begin{aligned}
+F&=(p_{\text{innen}}-p_{\text{außen}})A\\
+&=(80\,000-25\,000)(0{,}060)\\
+&=3300\text{ N}
+\end{aligned}" />
+
+Das Diagramm unten zeigt diese Nettokraft nach außen für eine Kabine mit <InlineMath math="80\text{ kPa}" />, während der Außendruck fällt. Such den Außendruck, bei dem die Linie <InlineMath math="4{,}0\text{ kN}" /> erreicht.
 
 <Chart
   title={<>Dünnere Außenluft drückt das Fenster stärker nach außen</>}
@@ -12,14 +40,50 @@ Die Kabinenluft drückt nach außen, die Außenluft nach innen, das Fenster spü
   description={<>Bei gleichbleibendem Kabinendruck wächst die Nettokraft nach außen, wenn der Außendruck sinkt, und sie erreicht die Auslegungsgrenze bei etwa dreizehn Kilopascal.</>}
 />
 
-Das Fenster verträgt <InlineMath math="4000 \div 0{,}060 = 66\,700" /> Pa Unterschied. Mit <InlineMath math="80" /> kPa innen muss der Außendruck **mindestens** <InlineMath math="80 - 66{,}7 = 13" /> kPa bleiben.
+Die Kraft wächst, je dünner die Außenluft wird, und **erreicht die Grenze bei etwa <InlineMath math="13\text{ kPa}" /> außen**, also sind die <InlineMath math="3{,}3\text{ kN}" /> im Reiseflug noch sicher.
 
-**Wie hoch das ist**: Der Außendruck darf um den Faktor <InlineMath math="100 \div 13{,}3 = 7{,}5" /> fallen, knapp unter <InlineMath math="2^3 = 8" />, also knapp **drei Halbierungen**: <InlineMath math="2{,}9 \times 5{,}5 = 16" /> km.
+## Niedrigster sicherer Außendruck
 
-**Ein niedrigerer Kabinendruck**: Das Fenster verträgt weiter höchstens <InlineMath math="66{,}7" /> kPa Unterschied, der Außendruck darf also auf <InlineMath math="75 - 66{,}7 = 8{,}3" /> kPa fallen. Das ist ein Faktor <InlineMath math="12" />, etwa <InlineMath math="3{,}6" /> Halbierungen, also <InlineMath math="3{,}6 \times 5{,}5 = 20" /> km, **höher als vorher**.
+Wandle die Kraftgrenze in den größten Druckunterschied um, den das Fenster aushält. **Der Außendruck darf nur so weit fallen, bis der Unterschied diesen Wert erreicht**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+\Delta p_{\max}&=\frac{F_{\max}}{A}=\frac{4000}{0{,}060}=66\,667\text{ Pa}=66{,}67\text{ kPa}\\
+p_{\text{außen}}&=80-66{,}67=13{,}33\text{ kPa}
+\end{aligned}" />
 
-- Weiter <InlineMath math="16\text{ km}" /> übersieht, dass das Fenster auf den **Druckunterschied** reagiert, nicht auf den Außendruck allein.
-- <InlineMath math="13\text{ km}" /> addiert die Senkung des Kabinendrucks zur Außengrenze, doch ein niedrigerer Kabinendruck **senkt** die Außengrenze.
-- <InlineMath math="41\text{ km}" /> und <InlineMath math="66\text{ km}" /> zählen jeden Faktor als ebenso viele Halbierungen, doch jede Halbierung **teilt durch zwei**.
+Mit der Kabine bei <InlineMath math="80\text{ kPa}" /> muss der Außendruck **mindestens <InlineMath math="13{,}33\text{ kPa}" />** betragen.
+
+## Höhe mit dem üblichen Kabinendruck
+
+Alle <InlineMath math="5{,}5\text{ km}" /> halbiert sich der Außendruck, also zählst du, **wie viele Halbierungen** <InlineMath math="n" /> die <InlineMath math="100\text{ kPa}" /> auf <InlineMath math="13{,}33\text{ kPa}" /> bringen.
+
+<BlockMath math="\begin{aligned}
+2^{n}&=\frac{100}{13{,}33}=7{,}50\\
+n&=\frac{\log7{,}50}{\log2}=2{,}91\\
+h&=(2{,}91)(5{,}5)=16{,}0\text{ km}
+\end{aligned}" />
+
+Das sind knapp drei Halbierungen, also kann das Flugzeug **bis etwa <InlineMath math="16\text{ km}" />** steigen, bevor das Fenster seine Grenze erreicht.
+
+## Höhe mit dem niedrigeren Kabinendruck
+
+Das Fenster hält weiterhin denselben größten Unterschied von <InlineMath math="66{,}67\text{ kPa}" /> aus. Mit nur <InlineMath math="75\text{ kPa}" /> innen **darf der Außendruck weiter fallen**, bevor dieser Unterschied erreicht ist.
+
+<BlockMath math="\begin{aligned}
+p_{\text{außen}}&=75-66{,}67=8{,}33\text{ kPa}\\
+2^{n}&=\frac{100}{8{,}33}=12{,}0\\
+n&=\frac{\log12{,}0}{\log2}=3{,}58\\
+h&=(3{,}58)(5{,}5)=19{,}7\text{ km}\approx20\text{ km}
+\end{aligned}" />
+
+Ein um <InlineMath math="5\text{ kPa}" /> niedrigerer Kabinendruck hebt die Gipfelhöhe **von etwa <InlineMath math="16\text{ km}" /> auf etwa <InlineMath math="20\text{ km}" />**.
+
+## Fehler beim Druckunterschied
+
+- Weiter etwa <InlineMath math="16\text{ km}" /> übersieht, dass das Fenster auf **den Druckunterschied** reagiert, nicht auf den Außendruck allein.
+- Etwa <InlineMath math="13\text{ km}" /> hebt die Grenze für den Außendruck um die <InlineMath math="5\text{ kPa}" /> an, doch ein niedrigerer Kabinendruck **lässt den Außendruck weiter fallen**.
+- Etwa <InlineMath math="41\text{ km}" /> dann <InlineMath math="66\text{ km}" /> multipliziert die Druckverhältnisse <InlineMath math="7{,}5" /> und <InlineMath math="12" /> mit <InlineMath math="5{,}5\text{ km}" />, doch alle <InlineMath math="5{,}5\text{ km}" /> **halbiert sich der Druck nur einmal**.
+
+# Antwort
+
+Das Flugzeug kann **bis etwa <InlineMath math="16\text{ km}" /> mit der Kabine bei <InlineMath math="80\text{ kPa}" /> fliegen, und bis etwa <InlineMath math="20\text{ km}" /> mit der Kabine bei <InlineMath math="75\text{ kPa}" />**.

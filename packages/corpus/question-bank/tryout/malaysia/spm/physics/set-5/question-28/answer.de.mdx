@@ -1,6 +1,49 @@
-# Erst der Widerstand je Meter, dann der Gesamtwiderstand der Heizung, dann verdoppelt für jeden parallelen Strang
+# Gegeben
 
-Der Radius ist <InlineMath math="0{,}20" /> mm, der Querschnitt also <InlineMath math="1{,}26 \times 10^{-7}" /> Quadratmeter, und **jeder Meter** hat <InlineMath math="8{,}75\,\Omega" />. Der Widerstand braucht <InlineMath math="10 \div 8{,}75 = 1{,}1" /> m.
+Nickelchrom hat einen spezifischen Widerstand von <InlineMath math="1{,}10\times10^{-6}\,\Omega\text{ m}" />, und der Draht hat **einen Durchmesser von <InlineMath math="0{,}40\text{ mm}" />**. Das erste Stück wird ein Widerstand von <InlineMath math="10\,\Omega" />.
+
+Die Heizung hat die Nennwerte <InlineMath math="1000\text{ W}" /> bei <InlineMath math="240\text{ V}" />, und ihr Heizelement besteht aus **zwei gleichen Strängen, die parallel** an der Versorgung liegen.
+
+# Gesucht
+
+Die Drahtlänge für den Widerstand und die Länge jedes Strangs der Heizung.
+
+# Lösung
+
+Durch einen langen, dünnen Trinkhalm trinkt es sich schwerer als durch einen kurzen, breiten. Ein Draht behandelt Strom genauso, also **bestimmt bei fester Dicke allein die Länge den Widerstand**.
+
+> Zwei gleiche Widerstände parallel haben die Hälfte des Widerstands von einem, also muss jeder Strang den doppelten Widerstand haben, den das ganze Heizelement braucht.
+
+## Widerstand je Meter Draht
+
+Der Durchmesser ist <InlineMath math="0{,}40\text{ mm}" />, also ist **der Radius die Hälfte davon**, <InlineMath math="0{,}20\text{ mm}" />. Bestimme die Querschnittsfläche und dann den Widerstand eines Meters aus <InlineMath math="R=\rho L/A" />.
+
+<BlockMath math="\begin{aligned}
+A&=\pi r^2=\pi(0{,}20\times10^{-3})^2=1{,}257\times10^{-7}\text{ m}^2\\
+\frac{R}{L}&=\frac{\rho}{A}=\frac{1{,}10\times10^{-6}}{1{,}257\times10^{-7}}=8{,}75\,\Omega\text{ m}^{-1}
+\end{aligned}" />
+
+Jeder Meter dieses Drahts bringt <InlineMath math="8{,}75\,\Omega" />, also **wird jeder Widerstand zu einer Länge**, wenn du durch diesen Wert teilst.
+
+## Länge für den Widerstand
+
+Der Widerstand braucht <InlineMath math="10\,\Omega" />, also **teilst du durch den Widerstand eines Meters**.
+
+<BlockMath math="L=\frac{10}{8{,}75}=1{,}14\text{ m}\approx1{,}1\text{ m}" />
+
+Etwas mehr als ein Meter Draht reicht für den Widerstand.
+
+## Länge jedes Heizstrangs
+
+Die Nennwerte liefern **den Widerstand des ganzen Heizelements**, und jeder der beiden parallelen Stränge braucht das Doppelte davon.
+
+<BlockMath math="\begin{aligned}
+R_{\text{Element}}&=\frac{V^2}{P}=\frac{240^2}{1000}=57{,}6\,\Omega\\
+R_{\text{Strang}}&=2\times57{,}6=115{,}2\,\Omega\\
+L&=\frac{115{,}2}{8{,}75}=13{,}2\text{ m}\approx13\text{ m}
+\end{aligned}" />
+
+Das Flussdiagramm unten führt die beiden Zweige der Rechnung zusammen. Folge der Drahtgröße bis zum Widerstand je Meter und den Nennwerten bis zu jedem Strang, bis sich beide im letzten Feld treffen.
 
 <Mermaid
   title={<>Von der Drahtstärke zur Länge</>}
@@ -15,10 +58,14 @@ Der Radius ist <InlineMath math="0{,}20" /> mm, der Querschnitt also <InlineMath
   `}
 />
 
-Die Heizung nimmt <InlineMath math="1000" /> W bei <InlineMath math="240" /> V auf, ihr Element hat also <InlineMath math="240^2 \div 1000 = 57{,}6\,\Omega" />. Zwei gleiche Stränge parallel halbieren den Widerstand, **jeder Strang** braucht also <InlineMath math="115\,\Omega" />, das sind <InlineMath math="13" /> m Draht.
+Jeder Strang braucht etwa <InlineMath math="13\text{ m}" /> Draht, also **die doppelte Länge** eines einzigen Strangs für das ganze Heizelement.
 
-# Warum die anderen Antworten falsch sind
+## Fehler bei Drahtgröße und parallelen Strängen
 
-- <InlineMath math="6{,}6\text{ m}" /> baut das ganze Element aus einem Strang und übersieht das **parallele Paar**.
-- <InlineMath math="4{,}6\text{ m}" /> nimmt den **Durchmesser als Radius**, was die Fläche viermal zu groß macht.
-- <InlineMath math="3{,}3\text{ m}" /> halbiert den Strangwiderstand, doch jeder von zwei parallelen Strängen braucht das **Doppelte** des Gesamtwerts.
+- <InlineMath math="6{,}6\text{ m}" /> baut das ganze Heizelement mit <InlineMath math="57{,}6\,\Omega" /> aus einem Strang und übersieht **das parallele Paar**.
+- <InlineMath math="4{,}6\text{ m}" /> mit <InlineMath math="53\text{ m}" /> nimmt den Durchmesser als Radius, was die Fläche **viermal zu groß** macht.
+- <InlineMath math="3{,}3\text{ m}" /> halbiert die <InlineMath math="57{,}6\,\Omega" /> für jeden Strang, doch parallele Stränge brauchen jeweils **das Doppelte des Gesamtwerts**, nicht die Hälfte.
+
+# Antwort
+
+Der Widerstand braucht **etwa <InlineMath math="1{,}1\text{ m}" /> Draht, und jeder Heizstrang ist etwa <InlineMath math="13\text{ m}" /> lang**.

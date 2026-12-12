@@ -1,6 +1,24 @@
-# Find the rows that depend on exactly one gate, then test as few of them as possible
+# Given
 
-<InlineMath math="Y = 1" /> whenever **at least two** inputs are one: the three rows with exactly two ones and the row with all three, so <InlineMath math="4" /> of the <InlineMath math="8" /> rows.
+Three AND gates combine the inputs <InlineMath math="A" />, <InlineMath math="B" /> and <InlineMath math="C" /> in pairs, and a three-input OR gate joins their outputs into <InlineMath math="Y" />.
+
+<BlockMath math="Y=A\cdot B+B\cdot C+C\cdot A" />
+
+Later, **one AND gate fails with its output stuck at <InlineMath math="0" />**, and nobody knows which. The technician can set any input combination and read <InlineMath math="Y" />.
+
+# Asked
+
+The number of the eight input combinations that give <InlineMath math="Y=1" /> when the circuit works, and the smallest number of test combinations that is sure to identify the failed gate.
+
+# Solution
+
+Picture three judges who pass a vote when any two of them agree. **Each pair of judges has its own AND gate**, and the OR gate says yes as soon as any pair agrees. A broken gate is like one pair whose agreement no longer counts.
+
+> A test reveals a dead gate only when that gate is the one and only gate holding <InlineMath math="Y" /> at <InlineMath math="1" /> for that combination.
+
+## Combinations that give a high output
+
+The chart below lists all eight combinations, with the inputs written in the order <InlineMath math="A" />, <InlineMath math="B" />, <InlineMath math="C" />. Compare the bars for <InlineMath math="Y" /> with the bars that count how many AND gates give <InlineMath math="1" />.
 
 <Chart
   title={<>Which Rows Depend on a Single Gate</>}
@@ -14,10 +32,24 @@
   description={<>Inputs are written in the order A, B, C. The three rows with exactly two inputs on each rely on one AND gate alone, while the row with all three on is held up by all three gates and cannot reveal a fault.</>}
 />
 
-The row with all three on keeps <InlineMath math="Y = 1" /> whichever gate dies, so it tells nothing. Each row with exactly two ones depends on **one gate alone**. Test two of them: a <InlineMath math="0" /> names the dead gate, and two <InlineMath math="1" />s mean the third gate is dead. One test cannot separate the other two gates, so <InlineMath math="2" /> tests are needed.
+<InlineMath math="Y=1" /> whenever **at least two inputs are <InlineMath math="1" />**, which happens for <InlineMath math="011" />, <InlineMath math="101" />, <InlineMath math="110" /> and <InlineMath math="111" />. That makes <InlineMath math="4" /> of the <InlineMath math="8" /> combinations.
 
-# Why the other options are wrong
+## Tests that pin down the failed gate
 
-- <InlineMath math="3" /> tests checks every two-input row, but the result of the last one **follows from the first two**.
-- <InlineMath math="3" /> combinations counts only exactly two ones and misses the row where **all three** are one.
-- One test with all inputs at one gives <InlineMath math="Y = 1" /> **whichever gate** has failed, so it finds nothing.
+In <InlineMath math="111" /> all three gates give <InlineMath math="1" />, so <InlineMath math="Y" /> stays at <InlineMath math="1" /> whichever gate fails, and **that test tells nothing**. Each combination with exactly two inputs at <InlineMath math="1" /> depends on one gate alone. Test two of them, such as <InlineMath math="110" /> and <InlineMath math="011" />.
+
+- <InlineMath math="Y=0" /> for <InlineMath math="110" /> means the <InlineMath math="A\cdot B" /> gate has failed.
+- <InlineMath math="Y=0" /> for <InlineMath math="011" /> means the <InlineMath math="B\cdot C" /> gate has failed.
+- <InlineMath math="Y=1" /> for both means **the <InlineMath math="C\cdot A" /> gate is the one that failed**.
+
+A single test checks only one gate and cannot separate the other two, so <InlineMath math="2" /> tests is the smallest number that is always enough.
+
+## Slips with the gate test
+
+- <InlineMath math="3" /> tests checks every combination with two inputs at <InlineMath math="1" />, but the third result **follows from the first two**.
+- <InlineMath math="3" /> combinations counts only exactly two inputs at <InlineMath math="1" /> and misses <InlineMath math="111" />, where **all three are on**.
+- One test with all three inputs at <InlineMath math="1" /> gives <InlineMath math="Y=1" /> **whichever gate has failed**, so it finds nothing.
+
+# Answer
+
+The output is <InlineMath math="1" /> for **<InlineMath math="4" /> of the <InlineMath math="8" /> input combinations, and <InlineMath math="2" /> tests are enough to identify the failed gate**.

@@ -1,6 +1,41 @@
-# Find the air volume at which the diver just floats, then use Boyle’s law for the pressure
+# Given
 
-The diver sinks once its **upthrust falls below its weight**, that is once it displaces less than <InlineMath math="6.0" /> cubic centimetres of water. The glass itself always displaces <InlineMath math="2.4" />, so the air must shrink to <InlineMath math="6.0 - 2.4 = 3.6" /> cubic centimetres.
+The glass of the diver has a mass of <InlineMath math="6.0\text{ g}" /> and a volume of <InlineMath math="2.4\text{ cm}^3" />. It traps <InlineMath math="6.0\text{ cm}^3" /> of air at <InlineMath math="100\text{ kPa}" />, and **the squeeze keeps the temperature constant**. Water has a density of <InlineMath math="1.0\text{ g cm}^{-3}" />.
+
+The bottom of the bottle is <InlineMath math="0.30\text{ m}" /> lower than the diver near the top, and <InlineMath math="g=9.81\text{ N kg}^{-1}" />. **Ignore the mass of the air** and the depth of the diver near the top.
+
+# Asked
+
+The rise in pressure above atmospheric at the top of the bottle that makes the diver near the top just start to sink, and the rise that holds it balanced at the bottom.
+
+# Solution
+
+A swimmer with lungs full of air floats easily, then breathes out and starts to sink. The diver works the same way, because **squeezing the bottle shrinks its air bubble**, so it pushes aside less water while its mass stays the same.
+
+> Only the trapped air changes volume when the bottle is squeezed. The glass keeps its <InlineMath math="2.4\text{ cm}^3" />, so Boyle’s law applies to the air alone.
+
+## Air volume at which the diver just floats
+
+The diver floats as long as **the upthrust at least equals its weight**. With water at <InlineMath math="1.0\text{ g cm}^{-3}" />, a mass of <InlineMath math="6.0\text{ g}" /> needs <InlineMath math="6.0\text{ cm}^3" /> of water pushed aside, and the glass supplies part of that volume.
+
+<BlockMath math="\begin{aligned}
+V_{\text{displaced}}&=\frac{m}{\rho}=\frac{6.0}{1.0}=6.0\text{ cm}^3\\
+V_{\text{air}}&=6.0-2.4=3.6\text{ cm}^3
+\end{aligned}" />
+
+Once the air shrinks below <InlineMath math="3.6\text{ cm}^3" />, the diver pushes aside **less water than its own mass** and begins to sink.
+
+## Pressure that shrinks the air
+
+At constant temperature, **the product of pressure and volume stays fixed** for the trapped air. Use Boyle’s law to find the pressure that brings the air down to <InlineMath math="3.6\text{ cm}^3" />.
+
+<BlockMath math="\begin{aligned}
+p_1V_1&=p_2V_2\\
+p_2&=\frac{(100)(6.0)}{3.6}=166.7\text{ kPa}\\
+\Delta p&=166.7-100=66.7\text{ kPa}\approx67\text{ kPa}
+\end{aligned}" />
+
+The chart below plots the volume the diver displaces as the pressure rises, together with the <InlineMath math="6.0\text{ cm}^3" /> it needs to float. Look for the pressure where the two lines meet.
 
 <Chart
   title={<>Squeezing Shrinks the Bubble Until the Diver Sinks</>}
@@ -13,12 +48,26 @@ The diver sinks once its **upthrust falls below its weight**, that is once it di
   description={<>The glass always displaces the same volume, while the trapped air shrinks as the pressure rises. The total falls to the volume of water that weighs as much as the diver at about one hundred sixty-seven kilopascals.</>}
 />
 
-At constant temperature <InlineMath math="pV" /> stays the same: <InlineMath math="100 \times 6.0 = p \times 3.6" /> gives <InlineMath math="p = 167" /> kPa. The squeeze must add <InlineMath math="167 - 100 = 67" /> kPa **above atmospheric**.
+The lines meet at about <InlineMath math="167\text{ kPa}" />, so the squeeze must add **about <InlineMath math="67\text{ kPa}" /> above atmospheric** for the diver to start sinking near the top.
 
-**At the bottom**: the water there adds <InlineMath math="1000 \times 9.81 \times 0.30 = 2940" /> Pa, so the air reaches the <InlineMath math="167" /> kPa it needs while the top of the bottle is at only <InlineMath math="167 - 2.9 = 164" /> kPa. The squeeze is <InlineMath math="64" /> kPa, **a little less** than near the top.
+## Squeeze needed at the bottom
 
-# Why the other options are wrong
+At the bottom, the air in the diver must still be at <InlineMath math="166.7\text{ kPa}" />. **The water column above it supplies part of that pressure**, so the top of the bottle needs less.
 
-- <InlineMath math="70\text{ kPa}" /> adds the depth to the squeeze, but the water column **helps** compress the air at the bottom.
-- <InlineMath math="40\text{ kPa}" /> applies Boyle’s law to the glass and air together, but the **glass does not compress**.
-- <InlineMath math="167\text{ kPa}" /> is the full pressure of the air, not the **rise above atmospheric**.
+<BlockMath math="\begin{aligned}
+h\rho g&=(0.30)(1000)(9.81)=2943\text{ Pa}\approx2.94\text{ kPa}\\
+p_{\text{top}}&=166.7-2.94=163.7\text{ kPa}\\
+\Delta p&=163.7-100=63.7\text{ kPa}\approx64\text{ kPa}
+\end{aligned}" />
+
+The water above the diver does some of the squeezing, so **holding it at the bottom needs about <InlineMath math="3\text{ kPa}" /> less** than starting it down near the top.
+
+## Slips with the squeeze and the depth
+
+- <InlineMath math="67\text{ kPa}" /> then <InlineMath math="70\text{ kPa}" /> adds the depth pressure to the squeeze, but the water column **helps compress the air** at the bottom.
+- <InlineMath math="40\text{ kPa}" /> then <InlineMath math="37\text{ kPa}" /> applies Boyle’s law to the glass and air together, but **the glass does not compress**.
+- <InlineMath math="167\text{ kPa}" /> then <InlineMath math="164\text{ kPa}" /> gives the full pressure of the air, not **the rise above atmospheric**.
+
+# Answer
+
+The pressure at the top must rise **by about <InlineMath math="67\text{ kPa}" /> for the diver to start sinking near the top, and by about <InlineMath math="64\text{ kPa}" /> to hold it balanced at the bottom**.

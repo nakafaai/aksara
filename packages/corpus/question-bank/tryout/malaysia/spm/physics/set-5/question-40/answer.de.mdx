@@ -1,6 +1,40 @@
-# Die Elektronen zählen, ein Viertel davon als Photonen behalten, dann mit der Photonenenergie multiplizieren
+# Gegeben
 
-Der Strom trägt <InlineMath math="0{,}020 \div 1{,}6 \times 10^{-19} = 1{,}25 \times 10^{17}" /> Elektronen pro Sekunde, und **eines von vier** erzeugt ein Photon: <InlineMath math="3{,}1 \times 10^{16}" /> Photonen pro Sekunde.
+Die rote LED führt <InlineMath math="20\text{ mA}" /> bei einer Durchlassspannung von <InlineMath math="1{,}9\text{ V}" /> und sendet Licht der Wellenlänge <InlineMath math="650\text{ nm}" /> aus. **Nur eines von vier Elektronen erzeugt ein Photon**.
+
+Das ganze Licht fällt auf eine Fotodiode, die **für je zwei absorbierte Photonen ein Elektron freisetzt**. Es gilt <InlineMath math="h=6{,}63\times10^{-34}\text{ J s}" />, <InlineMath math="c=3{,}0\times10^{8}\text{ m s}^{-1}" /> und <InlineMath math="e=1{,}6\times10^{-19}\text{ C}" />.
+
+# Gesucht
+
+Die Leistung des LED-Lichts und der Strom, den die Fotodiode liefert.
+
+# Lösung
+
+Stell dir ein Drehkreuz vor, das nur jede vierte Person zum Zug lässt, und einen Bahnhof, an dem nur jeder zweite dieser Fahrgäste aussteigt. **Wer an jeder Stufe mitzählt**, weiß, wie viele ankommen. Elektronen und Photonen laufen genauso durch LED und Fotodiode.
+
+> Die Lichtleistung ist Photonen pro Sekunde mal Energie eines Photons, und ein Strom ist Elektronen pro Sekunde mal Ladung eines Elektrons.
+
+## Photonen aus der LED pro Sekunde
+
+Rechne zuerst den Strom in **Elektronen pro Sekunde** um und behalte dann eines von vier als Photon.
+
+<BlockMath math="\begin{aligned}
+n_e&=\frac{I}{e}=\frac{0{,}020}{1{,}6\times10^{-19}}=1{,}25\times10^{17}\text{ s}^{-1}\\
+n_\gamma&=\frac{1{,}25\times10^{17}}{4}=3{,}125\times10^{16}\text{ s}^{-1}
+\end{aligned}" />
+
+Etwa <InlineMath math="3{,}1\times10^{16}" /> Photonen verlassen die LED **jede Sekunde**.
+
+## Leistung des Lichts
+
+Jedes Photon trägt <InlineMath math="hc/\lambda" />, mit der Wellenlänge in Metern. **Multipliziere mit der Zahl der Photonen pro Sekunde**.
+
+<BlockMath math="\begin{aligned}
+E_\gamma&=\frac{hc}{\lambda}=\frac{(6{,}63\times10^{-34})(3{,}0\times10^{8})}{650\times10^{-9}}=3{,}06\times10^{-19}\text{ J}\\
+P&=n_\gamma E_\gamma=(3{,}125\times10^{16})(3{,}06\times10^{-19})=9{,}56\times10^{-3}\text{ W}\approx9{,}6\text{ mW}
+\end{aligned}" />
+
+Das Diagramm unten vergleicht diese Lichtleistung mit den <InlineMath math="38\text{ mW}" /> elektrischer Leistung, die die LED aufnimmt, also <InlineMath math="1{,}9\text{ V}" /> mal <InlineMath math="20\text{ mA}" />. Achte darauf, wie viel kürzer der Lichtbalken ist.
 
 <Chart
   title={<>Ein Viertel der Elektronen erzeugt Licht</>}
@@ -13,12 +47,25 @@ Der Strom trägt <InlineMath math="0{,}020 \div 1{,}6 \times 10^{-19} = 1{,}25 \
   description={<>Jedes Photon trägt fast genau die Energie, die ein Elektron an der LED gewinnt, bei einem Photon je vier Elektronen ist das Licht also etwa ein Viertel der elektrischen Leistung.</>}
 />
 
-Jedes Photon trägt <InlineMath math="hc \div \lambda = 6{,}63 \times 10^{-34} \times 3{,}0 \times 10^8 \div 650 \times 10^{-9} = 3{,}06 \times 10^{-19}" /> J, die Lichtleistung ist also <InlineMath math="3{,}1 \times 10^{16} \times 3{,}06 \times 10^{-19} = 9{,}6" /> mW, ein Viertel der **elektrischen Leistung** von <InlineMath math="38" /> mW.
+Jedes Photon trägt fast genau die Energie, die ein Elektron über <InlineMath math="1{,}9\text{ V}" /> gewinnt, also liefert **ein Photon auf vier Elektronen** etwa ein Viertel der elektrischen Leistung.
 
-**Der Fotodiodenstrom**: <InlineMath math="3{,}1 \times 10^{16}" /> Photonen pro Sekunde setzen <InlineMath math="1{,}56 \times 10^{16}" /> Elektronen frei, die <InlineMath math="1{,}56 \times 10^{16} \times 1{,}6 \times 10^{-19} = 2{,}5 \times 10^{-3}" /> A tragen. Nur **eines von acht Elektronen** des LED-Stroms kommt wieder heraus.
+## Strom der Fotodiode
 
-# Warum die anderen Antworten falsch sind
+Die Fotodiode macht aus je zwei Photonen ein Elektron. **Halbiere die Photonenrate** und multipliziere dann mit der Elektronenladung.
 
-- <InlineMath math="38\text{ mW}" /> und <InlineMath math="10\text{ mA}" /> setzen voraus, dass **jedes Elektron** in der LED ein Photon erzeugt.
-- <InlineMath math="5{,}0\text{ mA}" /> gibt ein Elektron pro Photon, doch die Fotodiode braucht **zwei Photonen** je Elektron.
-- <InlineMath math="2{,}4\text{ mW}" /> wendet die Ausbeute der LED von eins zu vier **zweimal** an.
+<BlockMath math="\begin{aligned}
+n&=\frac{3{,}125\times10^{16}}{2}=1{,}5625\times10^{16}\text{ s}^{-1}\\
+I&=ne=(1{,}5625\times10^{16})(1{,}6\times10^{-19})=2{,}5\times10^{-3}\text{ A}
+\end{aligned}" />
+
+Die Fotodiode liefert <InlineMath math="2{,}5\text{ mA}" />, also kommt **nur eines von acht Elektronen** des LED-Stroms wieder heraus.
+
+## Fehler bei den Zählverhältnissen
+
+- <InlineMath math="38\text{ mW}" /> mit <InlineMath math="10\text{ mA}" /> nimmt an, dass **jedes Elektron** in der LED ein Photon erzeugt, und macht so die ganze elektrische Leistung zu Licht.
+- <InlineMath math="9{,}6\text{ mW}" /> mit <InlineMath math="5{,}0\text{ mA}" /> rechnet ein Elektron pro Photon, doch die Fotodiode braucht **zwei Photonen je Elektron**.
+- <InlineMath math="2{,}4\text{ mW}" /> mit <InlineMath math="0{,}63\text{ mA}" /> wendet die Ausbeute der LED von eins zu vier **zweimal** an.
+
+# Antwort
+
+Die LED gibt Licht mit **etwa <InlineMath math="9{,}6\text{ mW}" /> ab, und die Fotodiode liefert einen Strom von <InlineMath math="2{,}5\text{ mA}" />**.

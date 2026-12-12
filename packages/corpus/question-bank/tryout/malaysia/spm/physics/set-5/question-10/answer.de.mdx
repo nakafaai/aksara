@@ -1,6 +1,23 @@
-# Den Durchfluss in Kilogramm pro Sekunde umrechnen, dann die Leistung darauf verteilen
+# Gegeben
 
-<InlineMath math="4{,}0" /> Liter pro Minute sind <InlineMath math="4{,}0 \div 60 = 0{,}067" /> kg pro Sekunde. Der Heizer gibt diesem Wasser <InlineMath math="9000" /> J pro Sekunde, ein Anstieg um <InlineMath math="9000 \div (0{,}067 \times 4200) = 32^\circ\text{C}" />, es tritt also mit <InlineMath math="57^\circ\text{C}" /> aus.
+- Der Durchlauferhitzer gibt <InlineMath math="9{,}0\text{ kW}" /> an das durchfließende Wasser ab, und kaltes Wasser tritt mit <InlineMath math="25^\circ\text{C}" /> und <InlineMath math="4{,}0" /> Litern pro Minute ein.
+- Ein Liter Wasser hat die Masse <InlineMath math="1{,}0\text{ kg}" />, seine spezifische Wärmekapazität beträgt <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, und Wärmeverluste werden vernachlässigt.
+- Das erhitzte Wasser wird **mit weiterem kaltem Wasser gemischt**, sodass die Dusche genau <InlineMath math="40^\circ\text{C}" /> hat.
+- Im Winter hat alles kalte Wasser <InlineMath math="18^\circ\text{C}" />.
+
+# Gesucht
+
+Der gesamte Durchfluss aus dem Duschkopf bei <InlineMath math="40^\circ\text{C}" /> und der gesamte Durchfluss an Wasser von <InlineMath math="40^\circ\text{C}" />, den die Dusche im Winter liefern kann.
+
+# Lösung
+
+Eine Herdflamme erhitzt eine kleine Tasse schnell und einen großen Topf langsam. Der Erhitzer ist diese Flamme, und das vorbeiströmende Wasser ist der Topf. Heißes und kaltes Wasser danach zu mischen **verteilt die Wärme nur um** und fügt keine hinzu.
+
+> Ohne Wärmeverlust stammt die ganze Energie im Duschwasser aus dem Erhitzer. Der gesamte Durchfluss bei einer festen Temperatur hängt also nur von der Heizleistung ab und davon, wie weit sich das kalte Wasser erwärmen muss.
+
+## Wasser am Ausgang des Erhitzers
+
+Das Flussdiagramm hat zwei Zweige. Der obere Zweig erwärmt den Durchfluss durch den Erhitzer, und der untere verteilt dieselbe Leistung auf das ganze Duschwasser.
 
 <Mermaid
   title={<>Leistung verteilt auf fließendes Wasser</>}
@@ -13,14 +30,50 @@
   `}
 />
 
-Für <InlineMath math="40^\circ\text{C}" /> darf der Anstieg nur <InlineMath math="15^\circ\text{C}" /> betragen, **mehr Wasser** muss sich also dieselbe Leistung teilen: <InlineMath math="9000 \div (4200 \times 15) = 0{,}143" /> kg pro Sekunde, also <InlineMath math="8{,}6" /> Liter pro Minute.
+Beide Zweige nutzen eine Regel, nämlich **Leistung gleich Masse pro Sekunde mal spezifische Wärmekapazität mal Temperaturanstieg**. Rechne zuerst den oberen Zweig.
 
-**Auf Duschtemperatur mischen**: Pro Minute gibt das heiße Wasser <InlineMath math="4{,}0 \times 4200 \times (57{,}1 - 40)" /> J ab, das kalte nimmt sie auf und erwärmt sich um <InlineMath math="15" /> Grad, der Kaltwasserstrom ist also <InlineMath math="4{,}0 \times 17{,}1 \div 15 = 4{,}6" /> L/min. Die Dusche liefert <InlineMath math="4{,}0 + 4{,}6 = 8{,}6" /> L/min, genauso viel wie beim **direkten Erhitzen von allem**.
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{4{,}0\text{ kg}}{60\text{ s}}=0{,}0667\text{ kg s}^{-1}\\
+\Delta\theta &= \frac{P}{(m/t)\,c}=\frac{9000}{0{,}0667\times4200}=32{,}1^\circ\text{C}\\
+\theta_{\text{aus}} &= 25+32{,}1=57{,}1^\circ\text{C}
+\end{aligned}" />
 
-**Im Winter**: Wie auch gemischt wird, die <InlineMath math="9{,}0" /> kW der Heizung müssen jetzt jedes Kilogramm um <InlineMath math="22" /> Grad erwärmen, der Strom ist also <InlineMath math="9000 \div (4200 \times 22) = 0{,}097" /> kg/s, etwa <InlineMath math="5{,}8" /> L/min. **Die Energie, nicht das Mischen**, legt die Summe fest.
+## Heruntermischen auf vierzig Grad
 
-# Warum die anderen Antworten falsch sind
+Das heiße Wasser kühlt von <InlineMath math="57{,}1" /> auf <InlineMath math="40^\circ\text{C}" /> ab, während das zugegebene kalte Wasser sich von <InlineMath math="25" /> auf <InlineMath math="40^\circ\text{C}" /> erwärmt. **Abgegebene Wärme ist gleich aufgenommener Wärme**, also vergleiche die Durchflüsse in Litern pro Minute.
 
-- <InlineMath math="4{,}6\text{ L min}^{-1}" /> und <InlineMath math="1{,}8\text{ L min}^{-1}" /> geben nur das **zugemischte Kaltwasser**, nicht den Gesamtstrom.
-- Weiter <InlineMath math="8{,}6\text{ L min}^{-1}" /> übersieht, dass kälteres Wasser je Liter **mehr Energie** braucht.
-- <InlineMath math="4{,}0\text{ L min}^{-1}" /> behält nur den Heizungsstrom und vergisst das **zugemischte Kaltwasser**.
+<BlockMath math="\begin{aligned}
+4{,}0\,c\,(57{,}1-40) &= m_{\text{kalt}}\,c\,(40-25)\\
+m_{\text{kalt}} &= \frac{4{,}0\times17{,}1}{15}=4{,}56\text{ L min}^{-1}\\
+\text{gesamt} &= 4{,}0+4{,}56=8{,}56\text{ L min}^{-1}
+\end{aligned}" />
+
+Dieselbe Summe folgt direkt aus der Heizleistung, verteilt auf das ganze Wasser, das sich um <InlineMath math="15^\circ\text{C}" /> erwärmt.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{9000}{4200\times15}=0{,}1429\text{ kg s}^{-1}\\
+&= 0{,}1429\times60=8{,}57\text{ L min}^{-1}
+\end{aligned}" />
+
+Der Duschkopf liefert etwa <InlineMath math="8{,}6\text{ L min}^{-1}" /> bei <InlineMath math="40^\circ\text{C}" />.
+
+## Gesamter Durchfluss im Winter
+
+Im Winter muss sich jedes Kilogramm Duschwasser von <InlineMath math="18" /> auf <InlineMath math="40^\circ\text{C}" /> erwärmen, ein **größerer Anstieg von <InlineMath math="22^\circ\text{C}" />**. Die Heizleistung legt die Summe weiterhin fest.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{9000}{4200\times22}=0{,}0974\text{ kg s}^{-1}\\
+&= 0{,}0974\times60=5{,}84\text{ L min}^{-1}
+\end{aligned}" />
+
+Das Mischen liefert dieselbe Summe. Das Wasser aus dem Erhitzer hat jetzt <InlineMath math="50{,}1^\circ\text{C}" />, und nur <InlineMath math="1{,}84\text{ L min}^{-1}" /> kaltes Wasser bringen es auf <InlineMath math="40^\circ\text{C}" />.
+
+## Antworten mit nur einem Teil des Durchflusses
+
+- <InlineMath math="4{,}6\text{ L min}^{-1}" /> und dann <InlineMath math="1{,}8\text{ L min}^{-1}" /> geben nur das **zugegebene kalte Wasser** an, nicht die Summe aus dem Duschkopf.
+- Weiterhin <InlineMath math="8{,}6\text{ L min}^{-1}" /> übersieht, dass kälteres Wasser für jeden Liter **mehr Energie** braucht.
+- <InlineMath math="4{,}0\text{ L min}^{-1}" /> im Winter nimmt nur den Durchfluss durch den Erhitzer und vergisst das **zugemischte kalte Wasser**.
+
+# Antwort
+
+Bei <InlineMath math="40^\circ\text{C}" /> liefert der Duschkopf **insgesamt etwa <InlineMath math="8{,}6\text{ L min}^{-1}" />**, und im Winter kann er nur **etwa <InlineMath math="5{,}8\text{ L min}^{-1}" />** Wasser von <InlineMath math="40^\circ\text{C}" /> liefern.

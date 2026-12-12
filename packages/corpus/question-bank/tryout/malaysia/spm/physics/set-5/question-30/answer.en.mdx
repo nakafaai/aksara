@@ -1,6 +1,40 @@
-# Both currents cost volts inside the battery, so solve for the terminal voltage
+# Given
 
-The headlights have <InlineMath math="12^2 \div 110 = 1.31\,\Omega" />, so at terminal voltage <InlineMath math="V" /> they draw <InlineMath math="V \div 1.31" />. The battery delivers **both currents** through its internal resistance: <InlineMath math="V = 12.6 - 0.020\,(150 + V \div 1.31)" />.
+The battery has an electromotive force of <InlineMath math="12.6\text{ V}" /> and an internal resistance of <InlineMath math="0.020\,\Omega" />. **The starter motor draws <InlineMath math="150\text{ A}" />** while the engine is being started.
+
+The headlights are rated <InlineMath math="110\text{ W}" /> at <InlineMath math="12\text{ V}" />, are connected across the battery terminals at the same time, and **keep a constant resistance**.
+
+# Asked
+
+The power the headlights give out while the starter motor runs, and the fraction of the power produced by the battery that is wasted inside it.
+
+# Solution
+
+Turn on the kitchen tap while someone is in the shower and the shower weakens, because both outlets share one narrow pipe. The internal resistance of a battery is that narrow pipe, so **every extra current lowers the voltage** at the terminals.
+
+> The headlights keep their resistance, not their rated power, so when the terminal voltage drops, their power falls with the square of that voltage.
+
+## Resistance of the headlights
+
+The rating tells you the resistance, which **stays the same** at any voltage.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{12^2}{110}=1.309\,\Omega" />
+
+At a terminal voltage <InlineMath math="V" />, the headlights draw a current of <InlineMath math="V/1.309" />.
+
+## Terminal voltage with both loads
+
+Both the starter current and the headlight current pass through the internal resistance. The headlight current itself depends on <InlineMath math="V" />, so **write one equation and solve for <InlineMath math="V" />**.
+
+<BlockMath math="\begin{aligned}
+V&=E-Ir\\
+V&=12.6-0.020\left(150+\frac{V}{1.309}\right)\\
+V&=12.6-3.0-0.0153V\\
+1.0153V&=9.6\\
+V&=9.455\text{ V}
+\end{aligned}" />
+
+The flowchart below follows the same chain from the headlight resistance to their power. Notice the loop: the headlight current needs <InlineMath math="V" />, and <InlineMath math="V" /> needs the headlight current.
 
 <Mermaid
   title={<>The Headlights Share the Battery’s Lost Volts</>}
@@ -15,12 +49,35 @@ The headlights have <InlineMath math="12^2 \div 110 = 1.31\,\Omega" />, so at te
   `}
 />
 
-That gives <InlineMath math="1.0153\,V = 9.6" />, so <InlineMath math="V = 9.46" /> V. The headlights give out <InlineMath math="9.46^2 \div 1.31 = 68" /> W, because at a fixed resistance the power goes as the **square of the voltage**.
+Writing everything in terms of <InlineMath math="V" /> breaks that loop, and the terminal voltage **sags to about <InlineMath math="9.46\text{ V}" />** while the starter runs.
 
-**Waste inside the battery**: the battery delivers <InlineMath math="150 + 9.46 \div 1.31 = 157" /> A. It produces <InlineMath math="12.6 \times 157 = 1980" /> W, and its internal resistance wastes <InlineMath math="157^2 \times 0.020 = 494" /> W, about <InlineMath math="25\%" />, the same fraction as the **lost volts**.
+## Power of the headlights
 
-# Why the other options are wrong
+At a fixed resistance, **the power depends on the square of the voltage**.
 
-- <InlineMath math="110\text{ W}" /> ignores the volts lost inside the battery when a **large current** flows.
-- <InlineMath math="70\text{ W}" /> and <InlineMath math="24\%" /> leave out the **headlights’ own current**, which also passes through the internal resistance.
-- <InlineMath math="87\text{ W}" /> scales the power in proportion to the voltage, but at a fixed resistance it goes as the **square**.
+<BlockMath math="P=\frac{V^2}{R}=\frac{9.455^2}{1.309}=68.3\text{ W}\approx68\text{ W}" />
+
+The headlights dim to about <InlineMath math="68\text{ W}" />, **roughly three fifths of their rating**, because the terminal voltage is well below <InlineMath math="12\text{ V}" />.
+
+## Power wasted inside the battery
+
+The battery produces <InlineMath math="EI" /> in total, and **its internal resistance wastes <InlineMath math="I^2r" />** of that. First add the two currents.
+
+<BlockMath math="\begin{aligned}
+I&=150+\frac{9.455}{1.309}=150+7.22=157.2\text{ A}\\
+P_{\text{total}}&=EI=(12.6)(157.2)=1981\text{ W}\\
+P_{\text{lost}}&=I^2r=(157.2)^2(0.020)=494.2\text{ W}\\
+\frac{P_{\text{lost}}}{P_{\text{total}}}&=\frac{494.2}{1981}=0.249\approx25\%
+\end{aligned}" />
+
+About a quarter of the power turns into heat inside the battery, the same fraction as **the lost volts out of the <InlineMath math="12.6\text{ V}" />**.
+
+## Slips with the lost volts
+
+- <InlineMath math="110\text{ W}" /> with none wasted ignores the internal resistance, but **a large current loses volts inside the battery**.
+- <InlineMath math="70\text{ W}" /> with about <InlineMath math="24\%" /> leaves out **the headlights’ own current**, which also passes through the internal resistance.
+- <InlineMath math="87\text{ W}" /> lets the headlight power fall in proportion to the voltage, but at a fixed resistance it goes as **the square of the voltage**.
+
+# Answer
+
+While the starter motor runs, the headlights give out **about <InlineMath math="68\text{ W}" />, and about <InlineMath math="25\%" /> of the battery’s power is wasted inside it**.

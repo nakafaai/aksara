@@ -1,6 +1,49 @@
-# Resistance per metre first, then the heater's total, then double it for each parallel strand
+# Given
 
-The radius is <InlineMath math="0.20" /> mm, so the cross-section is <InlineMath math="1.26 \times 10^{-7}" /> square metres and **each metre** has <InlineMath math="8.75\,\Omega" />. The resistor needs <InlineMath math="10 \div 8.75 = 1.1" /> m.
+Nichrome has a resistivity of <InlineMath math="1.10\times10^{-6}\,\Omega\text{ m}" />, and the wire has **a diameter of <InlineMath math="0.40\text{ mm}" />**. The first piece makes a <InlineMath math="10\,\Omega" /> resistor.
+
+The heater is rated <InlineMath math="1000\text{ W}" /> at <InlineMath math="240\text{ V}" />, and its element is **two equal strands connected in parallel** across the supply.
+
+# Asked
+
+The length of wire for the resistor, and the length of each strand of the heater.
+
+# Solution
+
+A long, thin drinking straw is harder to drink through than a short, wide one. A wire treats current in the same way, so once the thickness is fixed, **the length alone sets the resistance**.
+
+> Two equal resistors in parallel have half the resistance of one of them, so each strand must have twice the resistance the whole element needs.
+
+## Resistance of each metre of wire
+
+The diameter is <InlineMath math="0.40\text{ mm}" />, so **the radius is half of it**, <InlineMath math="0.20\text{ mm}" />. Find the cross-sectional area, then the resistance of one metre from <InlineMath math="R=\rho L/A" />.
+
+<BlockMath math="\begin{aligned}
+A&=\pi r^2=\pi(0.20\times10^{-3})^2=1.257\times10^{-7}\text{ m}^2\\
+\frac{R}{L}&=\frac{\rho}{A}=\frac{1.10\times10^{-6}}{1.257\times10^{-7}}=8.75\,\Omega\text{ m}^{-1}
+\end{aligned}" />
+
+Every metre of this wire adds <InlineMath math="8.75\,\Omega" />, so **any resistance turns into a length** by dividing by this value.
+
+## Length for the resistor
+
+The resistor needs <InlineMath math="10\,\Omega" />, so **divide by the resistance of one metre**.
+
+<BlockMath math="L=\frac{10}{8.75}=1.14\text{ m}\approx1.1\text{ m}" />
+
+A little over a metre of wire makes the resistor.
+
+## Length of each heater strand
+
+The rating gives **the resistance of the whole element**, and the two parallel strands each need twice that value.
+
+<BlockMath math="\begin{aligned}
+R_{\text{element}}&=\frac{V^2}{P}=\frac{240^2}{1000}=57.6\,\Omega\\
+R_{\text{strand}}&=2\times57.6=115.2\,\Omega\\
+L&=\frac{115.2}{8.75}=13.2\text{ m}\approx13\text{ m}
+\end{aligned}" />
+
+The flowchart below joins the two branches of the work. Follow the wire size down to the resistance of each metre, and the heater rating down to each strand, until they meet in the last box.
 
 <Mermaid
   title={<>From Wire Size to Length</>}
@@ -15,10 +58,14 @@ The radius is <InlineMath math="0.20" /> mm, so the cross-section is <InlineMath
   `}
 />
 
-The heater draws <InlineMath math="1000" /> W at <InlineMath math="240" /> V, so its element is <InlineMath math="240^2 \div 1000 = 57.6\,\Omega" />. Two equal strands in parallel halve the resistance, so **each strand** must be <InlineMath math="115\,\Omega" />, which is <InlineMath math="13" /> m of wire.
+Each strand needs about <InlineMath math="13\text{ m}" /> of wire, **twice the length** a single strand would need for the whole element.
 
-# Why the other options are wrong
+## Slips with the wire size and the parallel strands
 
-- <InlineMath math="6.6\text{ m}" /> makes the whole element from one strand and ignores the **parallel pair**.
-- <InlineMath math="4.6\text{ m}" /> uses the **diameter as the radius**, which makes the area four times too large.
-- <InlineMath math="3.3\text{ m}" /> halves the strand's resistance, but each of two parallel strands needs **twice** the total.
+- <InlineMath math="6.6\text{ m}" /> makes the whole <InlineMath math="57.6\,\Omega" /> element from one strand and ignores **the parallel pair**.
+- <InlineMath math="4.6\text{ m}" /> with <InlineMath math="53\text{ m}" /> uses the diameter as the radius, which makes the area **four times too large**.
+- <InlineMath math="3.3\text{ m}" /> halves the <InlineMath math="57.6\,\Omega" /> for each strand, but parallel strands each need **twice the total**, not half.
+
+# Answer
+
+The resistor needs **about <InlineMath math="1.1\text{ m}" /> of wire, and each heater strand is about <InlineMath math="13\text{ m}" /> long**.

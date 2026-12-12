@@ -1,25 +1,66 @@
-# At constant pressure the length follows the kelvin temperature
+# Given
 
-The tube has a fixed bore, so the length measures the volume. At constant pressure <InlineMath math="V \propto T" /> in **kelvin**: from <InlineMath math="300" /> K to <InlineMath math="360" /> K the column grows to <InlineMath math="10.0 \times 360 \div 300 = 12.0" /> cm.
+- The tube is closed at the bottom and traps a <InlineMath math="10.0\text{ cm}" /> air column at <InlineMath math="27^\circ\text{C}" /> below a <InlineMath math="5.0\text{ cm}" /> thread of mercury.
+- The atmospheric pressure is <InlineMath math="76\text{ cmHg}" />, and the tube is heated slowly to <InlineMath math="87^\circ\text{C}" /> at constant pressure.
+- The tube is then **turned upside down**, open end down, with the thread staying inside, and later cools back to <InlineMath math="27^\circ\text{C}" /> in that position.
+
+# Asked
+
+The length of the air column just after the tube is turned over, and its length after it cools back to <InlineMath math="27^\circ\text{C}" /> upside down.
+
+# Solution
+
+The mercury thread acts like a small lid. With the tube upright the lid **sits on the air** and squeezes it, but with the tube turned over the lid hangs below the air and pulls on it, so the air spreads out.
+
+> Gas law calculations need temperatures in kelvin. In a tube of uniform bore, the length of the air column stands in for its volume.
+
+## Heating with the tube upright
+
+Upright, the trapped air holds up both the atmosphere and the thread, so its pressure stays at **<InlineMath math="81\text{ cmHg}" /> throughout the heating**. At constant pressure the length is proportional to the kelvin temperature.
+
+<BlockMath math="\begin{aligned}
+P_1 &= 76+5.0=81\text{ cmHg}\\
+T_1 &= 27+273=300\text{ K},\qquad T_2=87+273=360\text{ K}\\
+L_2 &= 10.0\times\frac{360}{300}=12.0\text{ cm}
+\end{aligned}" />
+
+## Turning the tube over
+
+Upside down, the thread hangs below the air and its weight **pulls against the atmosphere**. The turn is quick, so the temperature stays at <InlineMath math="360\text{ K}" /> and Boyle's law applies.
+
+<BlockMath math="\begin{aligned}
+P_2 &= 76-5.0=71\text{ cmHg}\\
+81\times12.0 &= 71\times L_3\\
+L_3 &= \frac{972}{71}=13.7\text{ cm}
+\end{aligned}" />
+
+## Cooling while upside down
+
+The chart shows a line for each pressure. Follow the column up the lower line from <InlineMath math="10.0" /> to <InlineMath math="12.0\text{ cm}" />, across to <InlineMath math="13.7\text{ cm}" /> at the turn, then down the upper line as it cools.
 
 <Chart
-  title={<>Length of the Air Column Against Temperature</>}
-  categories={["27 °C", "87 °C", "177 °C"]}
+  title={<>Length of the Air Column at Two Pressures</>}
+  categories={["27 °C", "87 °C"]}
   series={[
-    { label: "Length (cm)", mark: "line", values: [10.0, 12.0, 15.0] },
+    { label: "Upright, 81 cmHg", mark: "line", values: [10.0, 12.0] },
+    { label: "Upside down, 71 cmHg", mark: "line", values: [11.4, 13.7] },
   ]}
   valueLabel="Length (cm)"
-  description={<>At constant pressure the length is proportional to the kelvin temperature: <InlineMath math="300" />, <InlineMath math="360" /> and <InlineMath math="450\text{ K}" /> give <InlineMath math="10" />, <InlineMath math="12" /> and <InlineMath math="15\text{ cm}" />.</>}
+  description={<>At each pressure the length is proportional to the kelvin temperature. Upright at <InlineMath math="81\text{ cmHg}" /> the column grows from <InlineMath math="10.0" /> to <InlineMath math="12.0\text{ cm}" />, and upside down at <InlineMath math="71\text{ cmHg}" /> it shrinks from <InlineMath math="13.7" /> to <InlineMath math="11.4\text{ cm}" />.</>}
 />
 
-For <InlineMath math="15.0" /> cm the kelvin temperature must be <InlineMath math="1.5" /> times <InlineMath math="300" /> K, which is <InlineMath math="450" /> K, or <InlineMath math="177^\circ\text{C}" />.
+Each line keeps a **fixed pressure**, so cooling upside down follows the upper line back to <InlineMath math="300\text{ K}" />.
 
-**Turning the tube over**: upright, the air holds up the atmosphere and the thread, <InlineMath math="76 + 5.0 = 81" /> cmHg. Upside down, the thread hangs below the air and **pulls against** the atmosphere, leaving <InlineMath math="76 - 5.0 = 71" /> cmHg. At constant temperature, <InlineMath math="81 \times 12.0 = 71 \times L" /> gives <InlineMath math="L = 13.7" /> cm.
+<BlockMath math="L_4 = 13.7\times\frac{300}{360}=11.4\text{ cm}" />
 
-**Cooling while upside down**: the pressure stays at <InlineMath math="71" /> cmHg, so Charles’s law applies again: <InlineMath math="13.7 \times 300 \div 360 = 11.4" /> cm, **longer than the original** <InlineMath math="10.0" /> cm because the pressure is lower.
+The column ends longer than its original <InlineMath math="10.0\text{ cm}" />, because the air is now at the lower pressure of <InlineMath math="71\text{ cmHg}" />.
 
-# Why the other options are wrong
+## Choices that misjudge the thread or the temperature
 
-- <InlineMath math="10.5\text{ cm}" /> inverts the pressure ratio, but a **lower pressure** lets the air expand.
-- <InlineMath math="12.0\text{ cm}" /> ignores that the thread’s weight now acts **with the air** instead of on it.
-- <InlineMath math="36.7\text{ cm}" /> scales by Celsius temperatures instead of **kelvin**.
+- <InlineMath math="10.5\text{ cm}" /> then <InlineMath math="8.8\text{ cm}" /> invert the pressure ratio, but a **lower pressure** lets the air expand, not shrink.
+- <InlineMath math="12.0\text{ cm}" /> then <InlineMath math="10.0\text{ cm}" /> ignore the turn, as if the thread still **pressed on the air** after the tube was inverted.
+- <InlineMath math="36.7\text{ cm}" /> scales the length by Celsius temperatures instead of **kelvin temperatures**.
+
+# Answer
+
+Just after the tube is turned over the air column is **<InlineMath math="13.7\text{ cm}" /> long**, and after it cools back to <InlineMath math="27^\circ\text{C}" /> upside down it is **<InlineMath math="11.4\text{ cm}" /> long**.

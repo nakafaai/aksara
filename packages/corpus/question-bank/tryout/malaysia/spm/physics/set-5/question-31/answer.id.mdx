@@ -1,6 +1,22 @@
-# Tegangan bertambah secara seri, tetapi tiap sel membawa seluruh arus
+# Diketahui
 
-Dua sel seri memberi <InlineMath math="3{,}0" /> V, jadi bohlam menarik <InlineMath math="0{,}90 \div 3{,}0 = 0{,}30" /> A.
+Senter itu memuat dua sel <InlineMath math="1{,}5\text{ V}" /> yang identik **dirangkai seri**, masing-masing bertanda <InlineMath math="2{,}0\text{ A h}" />. Bohlam bertanda <InlineMath math="0{,}90\text{ W}" /> pada tegangan penuh <InlineMath math="3{,}0\text{ V}" />, dan hambatan dalam diabaikan. Tiap sel berharga RM <InlineMath math="2{,}50" />.
+
+Pak isi ulang berharga RM <InlineMath math="30" /> dan menyimpan energi yang sama. Listrik jala-jala berharga RM <InlineMath math="0{,}50" /> per kilowatt-jam, dan **efisiensi pengisi daya hanya <InlineMath math="80\%" />**.
+
+# Ditanyakan
+
+Biaya energi dari sel per kilowatt-jam, dan jumlah pengisian penuh sampai pak isi ulang balik modal.
+
+# Penyelesaian
+
+Air minum yang dibeli dalam botol kecil jauh lebih mahal per liter daripada air keran. **Sel sekali pakai adalah botol kecil listrik**, jadi satu kilowatt-jam yang sama jauh lebih mahal dari sel daripada dari jala-jala.
+
+> Pada rangkaian seri, tegangan bertambah tetapi kapasitas dalam ampere-jam tidak bertambah, karena muatan yang sama mengalir melalui tiap sel secara bergantian.
+
+## Energi yang disimpan sepasang sel
+
+Diagram alir di bawah mengikuti arus melalui kedua sel itu. Perhatikan kotak terakhir, yang menunjukkan bahwa **kedua sel membawa arus yang sama**.
 
 <Mermaid
   title={<>Sel Seri Menambah Tegangan, Bukan Kapasitas</>}
@@ -9,18 +25,45 @@ Dua sel seri memberi <InlineMath math="3{,}0" /> V, jadi bohlam menarik <InlineM
     flowchart LR
       N0["Seri: 1,5 + 1,5 = 3,0 V"] --> N1["I = 0,90 ÷ 3,0 = 0,30 A"]
       N1 --> N2["Arus sama melewati tiap sel"]
-      N2 --> N3["t = 2,0 A h ÷ 0,30 A = 6,7 jam"]
   `}
 />
 
-**Arus yang sama** mengalir melalui tiap sel, jadi tiap sel melepaskan muatan pada <InlineMath math="0{,}30" /> A. Sel <InlineMath math="2{,}0" /> ampere-jam bertahan <InlineMath math="2{,}0 \div 0{,}30 = 6{,}7" /> jam, dan kedua sel habis bersamaan.
+Kedua sel habis bersamaan setelah muatan <InlineMath math="2{,}0\text{ A h}" /> mengalir, jadi sepasang sel memberikan muatan itu pada <InlineMath math="3{,}0\text{ V}" />. Satu ampere-jam sama dengan <InlineMath math="3600\text{ C}" />.
 
-**Harga energinya**: tiap sel menyimpan <InlineMath math="2{,}0 \times 3600 \times 1{,}5 = 10\,800" /> J, jadi sepasang sel menyimpan <InlineMath math="21\,600" /> J, yaitu <InlineMath math="0{,}0060" /> kilowatt-jam. Dengan RM <InlineMath math="5{,}00" /> itu sekitar RM <InlineMath math="830" /> per kilowatt-jam, lebih dari **seribu kali** harga listrik jala-jala.
+<BlockMath math="\begin{aligned}
+E&=QV=(2{,}0)(3600)(3{,}0)=21\,600\text{ J}\\
+&=\frac{21\,600}{3{,}6\times10^{6}}=0{,}0060\text{ kWh}
+\end{aligned}" />
 
-**Pak isi ulang**: satu kali isi menarik <InlineMath math="0{,}0060 \div 0{,}80 = 0{,}0075" /> kilowatt-jam, kurang dari satu sen, jadi tiap isi menghemat hampir RM <InlineMath math="5{,}00" /> sepasang sel baru. Pak itu balik modal setelah <InlineMath math="30 \div 5{,}00 = 6" /> kali isi, karena **energi jala-jala hampir gratis** sebagai perbandingan.
+Sepasang sel hanya menyimpan <InlineMath math="0{,}0060\text{ kWh}" />, **enam perseribu kilowatt-jam**, dengan harga dua sel.
 
-# Kenapa pilihan lain salah
+## Harga satu kilowatt jam dari sel
 
-- <InlineMath math="12" /> kali isi hanya menghitung harga satu sel yang dihemat tiap kali, padahal satu isi menggantikan **kedua sel**.
-- RM <InlineMath math="420" /> per kWh menjumlahkan kapasitas, yang hanya berlaku untuk sel **paralel**.
-- RM <InlineMath math="1700" /> per kWh menghitung energi satu sel tetapi **harga keduanya**.
+Kedua sel berharga RM <InlineMath math="5{,}00" /> seluruhnya. **Bagi harga itu dengan energi** yang disimpan.
+
+<BlockMath math="\text{harga}=\frac{5{,}00}{0{,}0060}=\text{RM }833\text{ per kWh}\approx\text{RM }830\text{ per kWh}" />
+
+Harga itu **lebih dari seribu kali** harga listrik jala-jala, yaitu RM <InlineMath math="0{,}50" /> per kilowatt-jam.
+
+## Jumlah pengisian sampai pak balik modal
+
+Tiap pengisian penuh memberi <InlineMath math="0{,}0060\text{ kWh}" /> yang sama, tetapi pengisi daya membuang sebagian energi, jadi **jala-jala harus memasok lebih banyak daripada yang disimpan pak**. Tiap pengisian lalu menghemat harga sepasang sel baru, dikurangi biaya pengisian.
+
+<BlockMath math="\begin{aligned}
+E_{\text{jala-jala}}&=\frac{0{,}0060}{0{,}80}=0{,}0075\text{ kWh}\\
+\text{biaya isi}&=(0{,}0075)(0{,}50)=\text{RM }0{,}00375\\
+\text{hemat tiap isi}&=5{,}00-0{,}00375=\text{RM }4{,}996\\
+n&=\frac{30}{4{,}996}=6{,}0
+\end{aligned}" />
+
+Satu pengisian berbiaya kurang dari satu sen, jadi tiap pengisian menghemat hampir RM <InlineMath math="5{,}00" />, dan pak itu balik modal **setelah sekitar enam kali pengisian**.
+
+## Keliru soal sel seri dan harga
+
+- <InlineMath math="12" /> kali isi hanya menghitung harga satu sel sebagai hemat tiap kali, padahal tiap pengisian menggantikan **kedua sel**.
+- Sekitar RM <InlineMath math="420" /> per kWh menjumlahkan kedua kapasitas menjadi <InlineMath math="4{,}0\text{ A h}" />, yang hanya berlaku untuk sel **yang dirangkai paralel**.
+- Sekitar RM <InlineMath math="1700" /> per kWh menghitung energi pada <InlineMath math="1{,}5\text{ V}" /> satu sel tetapi **harga kedua sel**.
+
+# Jawaban
+
+Energi dari sel berharga **sekitar RM <InlineMath math="830" /> per kilowatt-jam, dan pak isi ulang balik modal setelah sekitar <InlineMath math="6" /> kali pengisian**.
