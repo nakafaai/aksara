@@ -14,6 +14,7 @@ import {
 import { capture } from "#nakafa-content/points/test/console";
 import {
   COMPUTED_CURVE,
+  element,
   lesson,
   lineFigure,
 } from "#nakafa-content/points/test/lesson";
@@ -28,10 +29,6 @@ import {
 function parse(...blocks: readonly string[]) {
   return inspectDocument(parseLessonMdx(lesson(...blocks)));
 }
-
-/** Writes one self-closing catalog element. */
-const element = (name: string) =>
-  `<${name} title="${name}" description="A ${name}." />`;
 
 const ROOT = "packages/corpus/material/lesson/biology/cells";
 const SECTION = `${ROOT}/membrane`;

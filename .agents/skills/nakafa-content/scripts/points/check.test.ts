@@ -6,6 +6,7 @@ import { capture } from "#nakafa-content/points/test/console";
 import {
   COMPUTED_CURVE,
   curveWith,
+  element,
   lesson,
   PASTED_CURVE,
 } from "#nakafa-content/points/test/lesson";
@@ -30,6 +31,30 @@ const PASSED_SUMMARY =
 const ROOT = "packages/corpus/articles/politics/parabola";
 const LESSON = `${ROOT}/en.mdx`;
 const SIBLING = `${ROOT}/id.mdx`;
+
+/** A lesson whose one section splits into two sections of the same lesson. */
+const SPLIT_ROOT = "packages/corpus/material/lesson/biology/laboratory";
+const WHOLE = `${SPLIT_ROOT}/whole/en.mdx`;
+const FIRST = `${SPLIT_ROOT}/first/en.mdx`;
+const SECOND = `${SPLIT_ROOT}/second/en.mdx`;
+const OTHER_ROOT = "packages/corpus/material/lesson/biology/drawing";
+const OTHER_LESSON = `${OTHER_ROOT}/whole/en.mdx`;
+const MOVED_AWAY = `${OTHER_ROOT}/first/en.mdx`;
+const KEPT_LABS = ["LabEquipmentLab", "WasteSortLab", "SpillResponseLab"].map(
+  element
+);
+const MOVED_LAB = element("SpecimenDrawingLab");
+
+/** Commits one section that holds every lab and moves three labs to a new first section. */
+const splitLesson = Effect.fn("PointsTest.splitLesson")(function* () {
+  const root = yield* createRepository();
+  yield* writeFiles(root, { [WHOLE]: lesson(...KEPT_LABS, MOVED_LAB) });
+  yield* commitAll(root, "whole lesson");
+  yield* writeFiles(root, { [FIRST]: lesson(...KEPT_LABS) });
+  yield* git(root, "rm", "-q", WHOLE);
+  yield* git(root, "add", FIRST);
+  return root;
+});
 
 /** Runs the gate over the lesson folder with its repository as the root. */
 const check = Effect.fn("PointsTest.check")(
@@ -159,6 +184,86 @@ layer(NodeServices.layer, { excludeTestServices: true })(
           result.log.at(-1),
           "passed for 1 files and compared 1 changed files"
         );
+      })
+    );
+
+    it.effect(
+      "passes a split lesson whose visuals move into a sibling section",
+      () =>
+        Effect.gen(function* () {
+          const root = yield* splitLesson();
+          yield* writeFiles(root, { [SECOND]: lesson(MOVED_LAB) });
+          const result = yield* capture(
+            runMain([SPLIT_ROOT, "--base", "HEAD"], root)
+          );
+
+          assert.strictEqual(result.code, 0);
+          assert.deepStrictEqual(result.error, []);
+          assert.include(result.log.at(-1), "compared 1 changed files");
+        })
+    );
+
+    it.effect(
+      "passes a lesson whose kept section hands a visual to a sibling",
+      () =>
+        Effect.gen(function* () {
+          const root = yield* createRepository();
+          yield* writeFiles(root, {
+            [SECOND]: lesson("The drawing notes come later."),
+            [WHOLE]: lesson(...KEPT_LABS, MOVED_LAB),
+          });
+          yield* commitAll(root, "two sections");
+          yield* writeFiles(root, {
+            [SECOND]: lesson(MOVED_LAB),
+            [WHOLE]: lesson(...KEPT_LABS),
+          });
+          const result = yield* capture(
+            runMain([SPLIT_ROOT, "--base", "HEAD"], root)
+          );
+
+          assert.strictEqual(result.code, 0);
+          assert.deepStrictEqual(result.error, []);
+          assert.include(result.log.at(-1), "compared 2 changed files");
+        })
+    );
+
+    it.effect("fails a split lesson that drops a visual of the section", () =>
+      Effect.gen(function* () {
+        const root = yield* splitLesson();
+        yield* writeFiles(root, {
+          [SECOND]: lesson("The drawing lab is gone."),
+        });
+        const result = yield* capture(
+          runMain([SPLIT_ROOT, "--base", "HEAD"], root)
+        );
+
+        assert.strictEqual(result.code, 1);
+        assert.strictEqual(
+          result.error[0],
+          `${FIRST}:1:1 [interactive-visuals-fell] interactive visuals fell from 4 to 3 (SpecimenDrawingLab 1 to 0): a revision never removes 3D or animation`
+        );
+      })
+    );
+
+    it.effect("compares a section moved into another lesson on its own", () =>
+      Effect.gen(function* () {
+        const root = yield* createRepository();
+        yield* writeFiles(root, {
+          [WHOLE]: lesson(...KEPT_LABS, MOVED_LAB),
+          [OTHER_LESSON]: lesson(...KEPT_LABS),
+        });
+        yield* commitAll(root, "two lessons");
+        yield* writeFiles(root, {
+          [MOVED_AWAY]: lesson(...KEPT_LABS, MOVED_LAB),
+        });
+        yield* git(root, "rm", "-q", WHOLE);
+        yield* git(root, "add", MOVED_AWAY);
+        const result = yield* capture(
+          runMain(["packages/corpus/material/lesson", "--base", "HEAD"], root)
+        );
+
+        assert.strictEqual(result.code, 0);
+        assert.include(result.log.at(-1), "compared 1 changed files");
       })
     );
 
