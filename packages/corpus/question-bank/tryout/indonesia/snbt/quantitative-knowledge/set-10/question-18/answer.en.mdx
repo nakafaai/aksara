@@ -1,18 +1,36 @@
-There are two conditions: all vowels stay together, and the first and last letters are consonants. The plan is to tie all the vowels into one **block**, arrange the inside of the block, decide where the block may go, and then arrange the consonants in the remaining places. Keep in mind that the word has **repeated letters**, so swapping two equal letters doesn't create a new arrangement.
+# Given
 
-# The letters of the word
+The ten letters of the word STATISTIKA are rearranged, and an arrangement need not be a real word. An arrangement counts only if **the four vowels sit together in one group** and **the first and last letters are consonants**.
+
+The word contains **repeated letters**, namely S twice, T three times, A twice, and I twice.
+
+# Asked
+
+The number of arrangements of STATISTIKA that meet both conditions.
+
+# Solution
+
+> Each group of repeated letters must be divided out by its own factorial, both inside the vowel block and among the consonants. Missing a single division multiplies the result straight away.
+
+There are two conditions: all vowels stay together, and the first and last letters are consonants. The plan is to tie all the vowels into one **block**, arrange the inside of the block, decide where the block may go, and then arrange the consonants in the remaining places.
+
+Keep in mind that the word has **repeated letters**, so swapping two equal letters doesn't create a new arrangement.
+
+## The letters of the word
 
 The word STATISTIKA has <InlineMath math="10" /> letters. **Its vowels are A, A, I, I**, which is <InlineMath math="4" /> letters. Its consonants are S, S, T, T, T, K, which is <InlineMath math="6" /> letters. So S appears <InlineMath math="2" /> times, T appears <InlineMath math="3" /> times, A appears <InlineMath math="2" /> times and I appears <InlineMath math="2" /> times.
 
-# Arrangements inside the block
+## Arrangements inside the block
 
 The four vowels are arranged inside the block. Since the A's repeat and the I's repeat, **divide by the number of ways to swap equal letters**.
 
 <BlockMath math="\frac{4!}{2!\,2!}=\frac{24}{4}=6" />
 
-# Where the block and the consonants go
+## Where the block and the consonants go
 
-Treat the block as one object. Now there are <InlineMath math="7" /> objects in a row: the block and six consonants. The first and last letters must be consonants, so **the block can't sit in the first or last place**. It can only go in places two to six, which gives <InlineMath math="5" /> choices. The six consonants fill the other six places, with S repeated twice and T repeated three times.
+Treat the block as one object. Now there are <InlineMath math="7" /> objects in a row: the block and six consonants. The first and last letters must be consonants, so **the block can't sit in the first or last place**.
+
+It can only go in places two to six, which gives <InlineMath math="5" /> choices. The six consonants fill the other six places, with S repeated twice and T repeated three times.
 
 <BlockMath math="\begin{aligned}
 \text{consonant arrangements} &= \frac{6!}{2!\,3!}=\frac{720}{12}=60 \\
@@ -30,11 +48,17 @@ The diagram below sums up the three choices that get multiplied. **The block's p
     K["Consonants S, S, T, T, T, K: 6!/(2! 3!) = 60"] --> T`}
 />
 
-# Checking
+The three branches of the diagram do not affect each other, so their counts can be multiplied directly. The middle branch with <InlineMath math="5" /> choices is the only place where the end-letter condition is used, and ignoring it raises that factor to <InlineMath math="7" />.
 
-Without the condition on the first and last letters, the seven objects can be arranged in <InlineMath math="\tfrac{7!}{2!\,3!}=420" /> ways. The block is equally likely to sit in each of the seven places, so **exactly <InlineMath math="5" /> out of <InlineMath math="7" /> parts** keep the block away from the ends. That gives <InlineMath math="420\cdot\tfrac{5}{7}\cdot 6=300\cdot 6=1{,}800" />, the same as before.
+## Checking
 
-# The wrong options
+Without the condition on the first and last letters, the seven objects can be arranged in <InlineMath math="\tfrac{7!}{2!\,3!}=420" /> ways. The block is equally likely to sit in each of the seven places, so **exactly <InlineMath math="5" /> out of <InlineMath math="7" /> parts** keep the block away from the ends.
+
+<BlockMath math="420\cdot\tfrac{5}{7}\cdot 6=300\cdot 6=1{,}800" />
+
+The result matches the count above.
+
+## The wrong options
 
 Each other option comes from **one skipped condition or one repeated letter that wasn't handled**.
 
@@ -43,4 +67,6 @@ Each other option comes from **one skipped condition or one repeated letter that
 - <InlineMath math="7{,}200" /> arranges the vowels in <InlineMath math="4!=24" /> ways, without accounting for the repeated A and I.
 - <InlineMath math="10{,}800" /> forgets to divide by <InlineMath math="3!" /> for the three T's.
 
-So <InlineMath math="1{,}800" /> arrangements meet both conditions.
+# Answer
+
+**There are <InlineMath math="1{,}800" /> arrangements of STATISTIKA with all vowels together and a consonant at both ends**.

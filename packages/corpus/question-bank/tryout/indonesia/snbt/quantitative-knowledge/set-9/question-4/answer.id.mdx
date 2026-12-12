@@ -1,21 +1,38 @@
+# Diketahui
+
+Bilangan bulat <InlineMath math="N=\left(10^{20}-9\right)^2" /> ditulis lengkap dalam basis sepuluh. Bilangan ini **punya <InlineMath math="40" /> angka**.
+
+# Ditanyakan
+
+Jumlah semua angka pada penulisan desimal bilangan <InlineMath math="N" />.
+
+# Penyelesaian
+
+> Suku <InlineMath math="-18\cdot10^{20}" /> inilah yang memunculkan deretan angka sembilan, sedangkan <InlineMath math="81" /> jatuh tepat di dua angka nol terakhir tanpa simpanan apa pun.
+
 Bilangan <InlineMath math="N" /> punya puluhan angka, jadi tidak mungkin dihitung langsung. Rencananya: jabarkan kuadratnya, tulis setiap bagian sebagai deretan angka, lalu gabungkan bagian-bagian itu dengan memperhatikan **apakah ada pinjaman atau simpanan** antarangka.
 
-# Menjabarkan kuadratnya
+## Menjabarkan kuadratnya
 
-Pakai bentuk <InlineMath math="(a-b)^2=a^2-2ab+b^2" /> dengan <InlineMath math="a=10^{20}" /> dan <InlineMath math="b=9" />. **Suku tengah <InlineMath math="-2ab" /> tidak boleh hilang**, karena kuadrat selisih bukan selisih kuadrat.
+Pakai pola kuadrat selisih dengan <InlineMath math="a=10^{20}" /> dan <InlineMath math="b=9" />. **Suku tengah <InlineMath math="-2ab" /> tidak boleh hilang**, karena kuadrat selisih bukan selisih kuadrat.
 
 <BlockMath math="\begin{aligned}
+(a-b)^2&=a^2-2ab+b^2\\
 N&=\left(10^{20}\right)^2-2\cdot9\cdot10^{20}+9^2\\
 &=10^{40}-18\cdot10^{20}+81
 \end{aligned}" />
 
-# Menulis dua suku pertama
+## Menulis dua suku pertama
 
-Keluarkan faktor <InlineMath math="10^{20}" /> dari dua suku pertama: <InlineMath math="10^{40}-18\cdot10^{20}=10^{20}\left(10^{20}-18\right)" />. Bilangan <InlineMath math="10^{20}" /> adalah angka <InlineMath math="1" /> diikuti <InlineMath math="20" /> angka nol. Kalau dikurangi <InlineMath math="18" />, hasilnya punya <InlineMath math="20" /> angka: **<InlineMath math="18" /> angka sembilan, lalu angka delapan dan dua**. Contoh kecilnya <InlineMath math="10^4-18=9982" />, yaitu dua angka sembilan lalu delapan dan dua.
+Keluarkan faktor <InlineMath math="10^{20}" /> dari dua suku pertama.
+
+<BlockMath math="10^{40}-18\cdot10^{20}=10^{20}\left(10^{20}-18\right)" />
+
+Bilangan <InlineMath math="10^{20}" /> adalah angka <InlineMath math="1" /> diikuti <InlineMath math="20" /> angka nol. Kalau dikurangi <InlineMath math="18" />, hasilnya punya <InlineMath math="20" /> angka: **<InlineMath math="18" /> angka sembilan, lalu angka delapan dan dua**. Contoh kecilnya <InlineMath math="10^4-18=9982" />, yaitu dua angka sembilan lalu delapan dan dua.
 
 Mengalikan dengan <InlineMath math="10^{20}" /> hanya menambahkan <InlineMath math="20" /> angka nol di belakang. Jadi <InlineMath math="10^{40}-18\cdot10^{20}" /> terdiri atas <InlineMath math="18" /> angka sembilan, angka delapan, angka dua, lalu <InlineMath math="20" /> angka nol.
 
-# Menambahkan suku terakhir
+## Menambahkan suku terakhir
 
 Dua angka terakhir bilangan tadi adalah nol, jadi menambah <InlineMath math="81" /> hanya mengganti kedua nol itu menjadi delapan dan satu. **Tidak ada simpanan** ke angka lain. Hasilnya: <InlineMath math="18" /> angka sembilan, angka delapan dan dua, <InlineMath math="18" /> angka nol, lalu angka delapan dan satu.
 
@@ -25,11 +42,11 @@ Cek pola ini dengan bilangan kecil yang bentuknya sama.
 
 Polanya cocok: satu angka sembilan, delapan dan dua, satu angka nol, lalu delapan dan satu.
 
-# Menjumlahkan angkanya
+## Menjumlahkan angkanya
 
 **Angka nol tidak menambah apa pun**, jadi cukup jumlahkan angka selain nol.
 
-Grafik berikut memisahkan sumbangan setiap bagian penulisan <InlineMath math="N" />. **Delapan belas angka sembilan** menyumbang hampir semuanya, sedangkan kedelapan belas angka nol tidak menyumbang apa pun.
+Grafik berikut memisahkan sumbangan setiap bagian penulisan <InlineMath math="N" />.
 
 <Chart
   title={<>Sumbangan setiap bagian penulisan <InlineMath math="N" /> ke jumlah angkanya</>}
@@ -40,6 +57,8 @@ Grafik berikut memisahkan sumbangan setiap bagian penulisan <InlineMath math="N"
   valueLabel="Jumlah angka"
 />
 
+Batang pertama, yaitu **delapan belas angka sembilan**, menyumbang <InlineMath math="162" /> dan hampir menyamai totalnya, sedangkan batang angka nol kosong. Sisanya tinggal empat angka bukan nol di dua ujung.
+
 <BlockMath math="\begin{aligned}
 18\cdot9+8+2+8+1&=162+19\\
 &=181
@@ -47,11 +66,13 @@ Grafik berikut memisahkan sumbangan setiap bagian penulisan <InlineMath math="N"
 
 Cek cepat: jumlah angka sebuah bilangan bersisa sama dengan bilangan itu jika dibagi <InlineMath math="9" />. Karena <InlineMath math="10^{20}" /> bersisa <InlineMath math="1" />, bilangan <InlineMath math="N" /> bersisa <InlineMath math="(1-0)^2=1" />, dan <InlineMath math="181" /> juga bersisa <InlineMath math="1" />. Kelima pilihan lolos cek ini, jadi cek ini tidak bisa menggantikan perhitungan di atas.
 
-# Pilihan yang menjebak
+## Pilihan yang menjebak
 
 - <InlineMath math="172" /> **lupa menambahkan suku <InlineMath math="81" />** di akhir, jadi hanya menghitung <InlineMath math="162+8+2" />.
 - <InlineMath math="190" /> menganggap <InlineMath math="10^{20}-18" /> punya <InlineMath math="19" /> angka sembilan, padahal dua tempat terakhirnya diisi delapan dan dua.
 - <InlineMath math="343" /> salah tanda, memakai <InlineMath math="10^{40}-18\cdot10^{20}-81" />. Pengurangan itu meminjam dari angka dua, sehingga muncul <InlineMath math="18" /> angka sembilan baru dan jumlahnya membengkak.
-- <InlineMath math="352" /> memakai <InlineMath math="(a-b)^2=a^2-b^2" />, yaitu <InlineMath math="10^{40}-81" />, yang terdiri atas <InlineMath math="38" /> angka sembilan lalu satu dan sembilan.
+- <InlineMath math="352" /> menganggap kuadrat selisih sama dengan selisih kuadrat, yaitu <InlineMath math="10^{40}-81" />, yang terdiri atas <InlineMath math="38" /> angka sembilan lalu satu dan sembilan.
 
-Jadi, jumlah semua angka pada penulisan <InlineMath math="N" /> adalah <InlineMath math="181" />.
+# Jawaban
+
+**Jumlah semua angka pada penulisan desimal <InlineMath math="N" /> adalah <InlineMath math="181" />**.

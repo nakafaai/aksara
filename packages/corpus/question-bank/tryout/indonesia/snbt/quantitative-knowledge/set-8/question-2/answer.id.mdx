@@ -1,8 +1,28 @@
+# Diketahui
+
+Dua bilangan real <InlineMath math="x" /> dan <InlineMath math="y" /> memenuhi dua syarat sekaligus.
+
+<BlockMath math="x^2+y^2=11\qquad xy-x-y=2" />
+
+Kata **real** di sini menentukan, karena sistem ini juga punya pasangan penyelesaian kompleks yang harus disingkirkan.
+
+# Ditanyakan
+
+Nilai <InlineMath math="x^4+y^4" /> untuk pasangan real yang memenuhi kedua persamaan.
+
+# Penyelesaian
+
+> Sistem yang simetris memberi pasangan jumlah dan hasil kali, tetapi pasangan itu baru sah jika persamaan kuadrat yang dibentuknya punya diskriminan tidak negatif.
+
 Kamu mencari <InlineMath math="x^4+y^4" /> untuk bilangan real <InlineMath math="x" /> dan <InlineMath math="y" />. Kedua persamaan tidak berubah jika <InlineMath math="x" /> dan <InlineMath math="y" /> ditukar, jadi rencananya begini: tulis ulang semuanya dengan jumlah dan hasil kali, cari pasangan yang mungkin, **buang pasangan yang tidak memberi bilangan real**, lalu hitung pangkat empatnya.
 
-# Menulis ulang dengan jumlah dan hasil kali
+## Menulis ulang dengan jumlah dan hasil kali
 
-Misalkan <InlineMath math="s=x+y" /> dan <InlineMath math="p=xy" />. Karena <InlineMath math="(x+y)^2=x^2+2xy+y^2" />, kamu punya <InlineMath math="x^2+y^2=s^2-2p" />. Persamaan kedua berbunyi <InlineMath math="p-s=2" />, jadi <InlineMath math="p=s+2" />. **Substitusikan <InlineMath math="p" /> ke persamaan pertama** supaya tinggal satu huruf.
+Misalkan <InlineMath math="s=x+y" /> dan <InlineMath math="p=xy" />. Kuadrat jumlah memuat suku tengah <InlineMath math="2xy" />, jadi jumlah kuadrat bisa ditulis dengan <InlineMath math="s" /> dan <InlineMath math="p" />.
+
+<BlockMath math="x^2+y^2=(x+y)^2-2xy=s^2-2p" />
+
+Persamaan kedua berbunyi <InlineMath math="p-s=2" />, jadi <InlineMath math="p=s+2" />. **Substitusikan <InlineMath math="p" /> ke persamaan pertama** supaya tinggal satu huruf.
 
 <BlockMath math="\begin{aligned}
 s^2-2p&=11\\
@@ -13,9 +33,13 @@ s^2-2s-15&=0\\
 
 Ada dua calon: <InlineMath math="s=5" /> dengan <InlineMath math="p=7" />, atau <InlineMath math="s=-3" /> dengan <InlineMath math="p=-1" />.
 
-# Syarat bilangan real
+## Syarat bilangan real
 
-Bilangan <InlineMath math="x" /> dan <InlineMath math="y" /> adalah akar-akar <InlineMath math="t^2-st+p=0" />, karena jumlah akarnya <InlineMath math="s" /> dan hasil kalinya <InlineMath math="p" />. Kedua akar itu real **hanya jika diskriminan <InlineMath math="s^2-4p" /> tidak negatif**. Periksa kedua calon.
+Bilangan <InlineMath math="x" /> dan <InlineMath math="y" /> adalah akar-akar persamaan kuadrat berikut, karena jumlah akarnya <InlineMath math="s" /> dan hasil kalinya <InlineMath math="p" />.
+
+<BlockMath math="t^2-st+p=0" />
+
+Kedua akar itu real **hanya jika diskriminan <InlineMath math="s^2-4p" /> tidak negatif**. Periksa kedua calon.
 
 <BlockMath math="\begin{aligned}
 s=5,\ p=7&:\quad s^2-4p=25-28=-3\\
@@ -24,7 +48,7 @@ s=-3,\ p=-1&:\quad s^2-4p=9+4=13
 
 Calon pertama memberi diskriminan negatif, jadi <InlineMath math="x" /> dan <InlineMath math="y" /> tidak real dan calon itu dibuang. Yang tersisa hanya <InlineMath math="s=-3" /> dan <InlineMath math="p=-1" />.
 
-Grafik kedua persamaan memperlihatkan hasil itu. Lingkaran <InlineMath math="x^2+y^2=11" /> dan kurva <InlineMath math="xy-x-y=2" /> **hanya bertemu di dua titik**, dan keduanya punya jumlah koordinat <InlineMath math="-3" /> dan hasil kali <InlineMath math="-1" />. Pasangan <InlineMath math="s=5" />, <InlineMath math="p=7" /> tidak muncul sebagai titik potong karena tidak real.
+Grafik kedua persamaan memperlihatkan hasil itu. Lingkaran dari persamaan pertama dan kurva dari persamaan kedua **hanya bertemu di dua titik**, dan keduanya punya jumlah koordinat <InlineMath math="-3" /> dan hasil kali <InlineMath math="-1" />. Pasangan <InlineMath math="s=5" />, <InlineMath math="p=7" /> tidak muncul sebagai titik potong karena tidak real.
 
 <MathVisual
   title={<>Lingkaran dan kurva dari kedua persamaan</>}
@@ -51,7 +75,9 @@ Grafik kedua persamaan memperlihatkan hasil itu. Lingkaran <InlineMath math="x^2
   }}
 />
 
-# Menghitung pangkat empat
+Kedua titik potong itu letaknya simetris terhadap garis <InlineMath math="y=x" />, satu di kuadran kedua dan satu di kuadran keempat. Itu sebabnya hasil kali koordinatnya negatif, dan nilai <InlineMath math="xy=-1" /> inilah yang dipakai pada langkah berikutnya.
+
+## Menghitung pangkat empat
 
 Kuadratkan <InlineMath math="x^2+y^2" />: hasilnya <InlineMath math="x^4+2x^2y^2+y^4" />. Jadi, **kurangkan dua kali kuadrat hasil kali** untuk mendapat <InlineMath math="x^4+y^4" />.
 
@@ -61,13 +87,17 @@ x^4+y^4&=\left(x^2+y^2\right)^2-2(xy)^2\\
 &=121-2=119
 \end{aligned}" />
 
-Periksa dengan nilai <InlineMath math="x" /> dan <InlineMath math="y" /> sebenarnya, yaitu <InlineMath math="\tfrac{-3\pm\sqrt{13}}{2}" />. Kuadratnya adalah <InlineMath math="\tfrac{11\mp3\sqrt{13}}{2}" />, yang jumlahnya <InlineMath math="11" />. Pangkat empatnya berjumlah <InlineMath math="\tfrac{(11-3\sqrt{13})^2+(11+3\sqrt{13})^2}{4}=\tfrac{242+234}{4}=119" />. Hasilnya cocok.
+Periksa dengan nilai <InlineMath math="x" /> dan <InlineMath math="y" /> sebenarnya, yaitu <InlineMath math="\tfrac{-3\pm\sqrt{13}}{2}" />. Kuadratnya adalah <InlineMath math="\tfrac{11\mp3\sqrt{13}}{2}" />, yang jumlahnya <InlineMath math="11" />. Jumlah pangkat empatnya juga cocok.
 
-# Pilihan yang keliru
+<BlockMath math="x^4+y^4=\frac{(11-3\sqrt{13})^2+(11+3\sqrt{13})^2}{4}=\frac{242+234}{4}=119" />
+
+## Pilihan yang keliru
 
 - <InlineMath math="23" /> muncul jika **calon yang tidak real tetap dipakai**: <InlineMath math="121-2\cdot7^2=23" />.
 - <InlineMath math="107" /> muncul jika calon yang tidak real dipakai dan yang dikurangkan <InlineMath math="2xy" />, bukan <InlineMath math="2(xy)^2" />: <InlineMath math="121-2\cdot7=107" />.
-- <InlineMath math="117" /> muncul dari bentuk <InlineMath math="x^4+y^4=s^4-4s^2p+2p^2" /> jika suku <InlineMath math="2p^2" /> terlupa: <InlineMath math="81+36=117" />.
-- <InlineMath math="121" /> muncul jika suku <InlineMath math="2x^2y^2" /> terlupa, seolah-olah <InlineMath math="x^4+y^4=\left(x^2+y^2\right)^2" />.
+- <InlineMath math="117" /> muncul jika suku <InlineMath math="2p^2" /> terlupa ketika <InlineMath math="x^4+y^4" /> ditulis langsung dengan <InlineMath math="s" /> dan <InlineMath math="p" />, sehingga yang tersisa hanya <InlineMath math="81+36=117" />.
+- <InlineMath math="121" /> muncul jika suku <InlineMath math="2x^2y^2" /> terlupa, seolah-olah <InlineMath math="x^4+y^4" /> sama dengan <InlineMath math="11^2" />.
 
-Jadi, nilai <InlineMath math="x^4+y^4" /> adalah <InlineMath math="119" />.
+# Jawaban
+
+**Untuk bilangan real <InlineMath math="x" /> dan <InlineMath math="y" /> yang memenuhi kedua persamaan, nilai <InlineMath math="x^4+y^4" /> adalah <InlineMath math="119" />**.

@@ -1,6 +1,36 @@
+# Given
+
+The bar chart gives the number of students in class A and class B for each quiz score from <InlineMath math="5" /> to <InlineMath math="9" />. **Class A has <InlineMath math="15" /> students and class B has <InlineMath math="20" /> students**, and quiz scores are always integers from <InlineMath math="0" /> to <InlineMath math="10" />.
+
+Two statements describe a change, namely **a student with score <InlineMath math="7" /> moving from B to A** and **a new student with any score joining class A**.
+
+# Asked
+
+Whether each of four statements about the means, the combined mean, the effect of the transfer, and the median of class A after a new student joins is true or false.
+
+# Solution
+
+> The combined mean of two classes is weighted by their sizes, so the larger class B pulls the result harder. A claim of "whatever the score" is proven only after every possible score of the new student has been checked.
+
 The four statements need four measures: the number of students, the total score, the mean and the median of each class. The plan is to read those measures off the chart and then judge each statement with **a calculation or every possible case**, never with a single example.
 
-# Summarising the chart
+## Summarising the chart
+
+Start from the chart in the question. Each pair of bars shows how many students in class A and in class B earned one particular score.
+
+<Chart
+  title={<>Quiz score distribution of class A and class B</>}
+  bars="apart"
+  categories={["5", "6", "7", "8", "9"]}
+  series={[
+    { label: "Class A", mark: "bar", values: [3, 3, 5, 2, 2] },
+    { label: "Class B", mark: "bar", values: [3, 5, 3, 2, 7] },
+  ]}
+  valueLabel="Number of students"
+  description={<>In class A, a score of <InlineMath math="5" /> was earned by <InlineMath math="3" /> students, <InlineMath math="6" /> by <InlineMath math="3" /> students, <InlineMath math="7" /> by <InlineMath math="5" /> students, <InlineMath math="8" /> by <InlineMath math="2" /> students, and <InlineMath math="9" /> by <InlineMath math="2" /> students. In class B, a score of <InlineMath math="5" /> was earned by <InlineMath math="3" /> students, <InlineMath math="6" /> by <InlineMath math="5" /> students, <InlineMath math="7" /> by <InlineMath math="3" /> students, <InlineMath math="8" /> by <InlineMath math="2" /> students, and <InlineMath math="9" /> by <InlineMath math="7" /> students.</>}
+/>
+
+Notice the class B bar at score <InlineMath math="9" />, seven students tall and far above the others. That bar will lift the class B mean later, and the height of every bar becomes a multiplier in the score totals below.
 
 The total score of a class is the sum of each score times the number of students who got it.
 
@@ -9,15 +39,19 @@ n_A &= 3+3+5+2+2=15, & \text{total}_A &= 15+18+35+16+18=102 \\
 n_B &= 3+5+3+2+7=20, & \text{total}_B &= 15+30+21+16+63=145
 \end{aligned}" />
 
-The means are <InlineMath math="\bar{x}_A=\tfrac{102}{15}=6.8" /> and <InlineMath math="\bar{x}_B=\tfrac{145}{20}=7.25" />.
+Each class mean is the total score divided by the number of students.
 
-The median is the middle value of the sorted data. Class A has <InlineMath math="15" /> students, so its median is the <InlineMath math="8" />th value. The scores <InlineMath math="5" /> and <InlineMath math="6" /> fill places <InlineMath math="1" /> to <InlineMath math="6" />, and the score <InlineMath math="7" /> fills places <InlineMath math="7" /> to <InlineMath math="11" />. So the median of class A is <InlineMath math="7" />. Class B has <InlineMath math="20" /> students, so its median is the mean of the <InlineMath math="10" />th and <InlineMath math="11" />th values. The scores <InlineMath math="5" /> and <InlineMath math="6" /> fill places <InlineMath math="1" /> to <InlineMath math="8" />, and the score <InlineMath math="7" /> fills places <InlineMath math="9" /> to <InlineMath math="11" />. So **the median of class B is <InlineMath math="7" /> too**.
+<BlockMath math="\bar{x}_A=\frac{102}{15}=6.8,\qquad \bar{x}_B=\frac{145}{20}=7.25" />
 
-# The first statement
+The median is the middle value of the sorted data. Class A has <InlineMath math="15" /> students, so its median is the <InlineMath math="8" />th value. The scores <InlineMath math="5" /> and <InlineMath math="6" /> fill places <InlineMath math="1" /> to <InlineMath math="6" />, and the score <InlineMath math="7" /> fills places <InlineMath math="7" /> to <InlineMath math="11" />. So the median of class A is <InlineMath math="7" />.
+
+Class B has <InlineMath math="20" /> students, so its median is the mean of the <InlineMath math="10" />th and <InlineMath math="11" />th values. The scores <InlineMath math="5" /> and <InlineMath math="6" /> fill places <InlineMath math="1" /> to <InlineMath math="8" />, and the score <InlineMath math="7" /> fills places <InlineMath math="9" /> to <InlineMath math="11" />. So **the median of class B is <InlineMath math="7" /> too**.
+
+## The first statement
 
 The mean of class B, <InlineMath math="7.25" />, is higher than the mean of class A, <InlineMath math="6.8" />. Both medians are equal to <InlineMath math="7" />. The mean of class B gets pulled up by **the seven students who scored <InlineMath math="9" />**, while the median only looks at the middle position. This statement is true.
 
-# The second statement
+## The second statement
 
 The combined mean is the total of all scores divided by the number of all students.
 
@@ -28,7 +62,7 @@ The combined mean is the total of all scores divided by the number of all studen
 
 The two results differ, because <InlineMath math="\tfrac{2}{35}\ne\tfrac{1}{40}" />. A plain average of two means only works when **both classes are the same size**, and here <InlineMath math="15\ne 20" />. This statement is false.
 
-# The third statement
+## The third statement
 
 The student with score <InlineMath math="7" /> leaves class B and joins class A.
 
@@ -37,7 +71,9 @@ The student with score <InlineMath math="7" /> leaves class B and joins class A.
 \bar{x}_B^{\text{new}} &= \frac{145-7}{19}=\frac{138}{19}\approx 7.26
 \end{aligned}" />
 
-The mean of class A rises from <InlineMath math="6.8" />, and the mean of class B rises from <InlineMath math="7.25" />. That makes sense: the score <InlineMath math="7" /> is **above the mean of class A but below the mean of class B**. Adding a value above the mean raises the mean, and removing a value below the mean raises the mean too. To be sure that <InlineMath math="\tfrac{138}{19}>7.25" />, compare <InlineMath math="138\cdot 4=552" /> with <InlineMath math="29\cdot 19=551" />. This statement is true.
+The mean of class A rises from <InlineMath math="6.8" />, and the mean of class B rises from <InlineMath math="7.25" />. That makes sense: the score <InlineMath math="7" /> is **above the mean of class A but below the mean of class B**.
+
+Adding a value above the mean raises the mean, and removing a value below the mean raises the mean too. To be sure that <InlineMath math="\tfrac{138}{19}>7.25" />, compare <InlineMath math="138\cdot 4=552" /> with <InlineMath math="29\cdot 19=551" />. This statement is true.
 
 The chart below compares the means of both classes before and after the student with score <InlineMath math="7" /> moves. **Both new bars are a little taller** than the old ones, because the score <InlineMath math="7" /> is above class A's mean but below class B's mean.
 
@@ -54,7 +90,9 @@ The chart below compares the means of both classes before and after the student 
   valueLabel="Mean"
 />
 
-# The fourth statement
+Both new bars are indeed taller, although the gap is tiny, about <InlineMath math="0.01" />. A rise that small is easy to mistake for a drop by guessing alone, so the comparison of <InlineMath math="552" /> with <InlineMath math="551" /> above is still needed.
+
+## The fourth statement
 
 After the new student joins, class A has <InlineMath math="16" /> students, so its median is the mean of the <InlineMath math="8" />th and <InlineMath math="9" />th values. Check **both possibilities for the new score**.
 
@@ -63,4 +101,6 @@ After the new student joins, class A has <InlineMath math="16" /> students, so i
 
 In both cases the <InlineMath math="8" />th and <InlineMath math="9" />th values are both <InlineMath math="7" />, so the median stays <InlineMath math="7" />. This statement is true.
 
-So the first, third and fourth statements are true, and the second statement is false.
+# Answer
+
+**The statement that B has the higher mean with an equal median is true, the statement that the combined mean equals the mean of the two means is false, the statement that both means rise after the transfer is true, and the statement that class A keeps a median of <InlineMath math="7" /> is true**.

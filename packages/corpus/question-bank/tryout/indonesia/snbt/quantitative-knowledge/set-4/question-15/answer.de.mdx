@@ -1,14 +1,32 @@
+# Gegeben
+
+<InlineMath math="17" /> gleiche Bonbons werden **vollständig** an <InlineMath math="4" /> Geschwister verteilt: das älteste, das zweite, das dritte und das jüngste Kind.
+
+Es gibt drei Bedingungen: Jedes Kind bekommt **mindestens <InlineMath math="2" />** Bonbons, das jüngste **höchstens <InlineMath math="4" />**, und das älteste **mehr als das jüngste**.
+
+# Gesucht
+
+Die Anzahl der Möglichkeiten, die Bonbons zu verteilen.
+
+# Lösung
+
+> Eine Bedingung, die zwei Kinder vergleicht, passt nicht direkt in Sterne und Striche. Leg zuerst den Anteil eines Kindes fest, dann wird der Vergleich zu einem gewöhnlichen Mindestanteil.
+
 Du zählst, auf wie viele Arten gleiche Bonbons unter drei Bedingungen gleichzeitig verteilt werden können. Die Bedingung für das älteste Kind hängt vom Anteil des jüngsten ab. Der Plan: **Teil in Fälle nach dem Anteil des jüngsten Kindes auf**, zähl jeden Fall mit Sternen und Strichen und addiere.
 
-# Sterne und Striche
+## Sterne und Striche
 
 <InlineMath math="N" /> gleiche Bonbons ohne Mindestanteil auf <InlineMath math="3" /> Kinder zu verteilen ist dasselbe, wie <InlineMath math="N" /> Sterne und <InlineMath math="2" /> Striche in eine Reihe zu legen. Die Sterne vor dem ersten Strich bekommt das erste Kind, die zwischen den Strichen das zweite und die nach dem zweiten Strich das dritte. Die Anzahl der Anordnungen ist **die Auswahl der Plätze für <InlineMath math="2" /> Striche aus <InlineMath math="N+2" /> Plätzen**, also <InlineMath math="\binom{N+2}{2}" />.
 
 Gibt es einen Mindestanteil, verteilst du zuerst die Mindestanteile und danach den Rest frei.
 
-# Fälle nach dem Anteil des jüngsten Kindes
+## Fälle nach dem Anteil des jüngsten Kindes
 
-Das jüngste Kind bekommt <InlineMath math="y" /> Bonbons mit <InlineMath math="2\le y\le4" />. Das älteste Kind muss **mehr als <InlineMath math="y" /> bekommen**, also mindestens <InlineMath math="y+1" />. Das zweite und das dritte Kind bekommen jeweils mindestens <InlineMath math="2" />. Nach den Mindestanteilen bleiben für diese drei Kinder <InlineMath math="N=17-y-(y+1)-2-2=12-2y" /> Bonbons übrig.
+Das jüngste Kind bekommt <InlineMath math="y" /> Bonbons mit <InlineMath math="2\le y\le4" />. Das älteste Kind muss **mehr als <InlineMath math="y" /> bekommen**, also mindestens <InlineMath math="y+1" />. Das zweite und das dritte Kind bekommen jeweils mindestens <InlineMath math="2" />. Nach den Mindestanteilen bleiben für diese drei Kinder so viele Bonbons übrig.
+
+<BlockMath math="N=17-y-(y+1)-2-2=12-2y" />
+
+Setz jeden Wert von <InlineMath math="y" /> in diesen Rest ein und zähl jeden Fall mit Sternen und Strichen.
 
 <BlockMath math="\begin{aligned}
 y=2:\quad N=8,&\quad\binom{10}{2}=45\\
@@ -31,9 +49,11 @@ Das Diagramm vergleicht jeden Fall mit und ohne die Bedingung für das älteste 
   valueLabel="Anzahl der Möglichkeiten"
 />
 
-Prüf den Fall <InlineMath math="y=4" /> auf einem anderen Weg. Das älteste Kind bekommt mindestens <InlineMath math="5" />, die beiden mittleren mindestens <InlineMath math="2" />, und zusammen teilen sie <InlineMath math="13" />. Die <InlineMath math="4" /> übrigen Bonbons frei auf <InlineMath math="3" /> Kinder verteilt ergeben <InlineMath math="15" /> Möglichkeiten, wie in der Rechnung oben. Ohne die Bedingung für das älteste Kind ergeben die drei Fälle zusammen <InlineMath math="55+45+36=136" />, und <InlineMath math="88" /> ist wie erwartet kleiner.
+Im Diagramm wächst der Abstand innerhalb jedes Balkenpaars von <InlineMath math="10" /> über <InlineMath math="17" /> auf <InlineMath math="21" /> Möglichkeiten. Ohne die Bedingung für das älteste Kind ergeben die rechten Balken zusammen <InlineMath math="136" />, also **streicht diese Bedingung <InlineMath math="48" /> Möglichkeiten** und lässt <InlineMath math="88" /> übrig.
 
-# Die verlockenden falschen Optionen
+Prüf den Fall <InlineMath math="y=4" /> auf einem anderen Weg. Das älteste Kind bekommt mindestens <InlineMath math="5" />, die beiden mittleren mindestens <InlineMath math="2" />, und zusammen teilen sie <InlineMath math="13" />. Die <InlineMath math="4" /> übrigen Bonbons frei auf <InlineMath math="3" /> Kinder verteilt ergeben <InlineMath math="15" /> Möglichkeiten, wie in der Rechnung oben.
+
+## Die verlockenden falschen Optionen
 
 Jede andere Option entsteht, wenn **eine Bedingung zu locker oder zu streng gelesen wird**.
 
@@ -42,4 +62,6 @@ Jede andere Option entsteht, wenn **eine Bedingung zu locker oder zu streng gele
 - <InlineMath math="95" /> entsteht, wenn du die Grenze von höchstens <InlineMath math="4" /> Bonbons für das jüngste Kind übersiehst. Dann zählen die Fälle <InlineMath math="y=5" /> und <InlineMath math="y=6" /> mit.
 - <InlineMath math="73" /> entsteht, wenn du höchstens <InlineMath math="4" /> als weniger als <InlineMath math="4" /> liest und so den Fall <InlineMath math="y=4" /> verlierst.
 
-Es gibt also <InlineMath math="88" /> Möglichkeiten, die Bonbons zu verteilen.
+# Antwort
+
+**Es gibt <InlineMath math="88" /> Möglichkeiten, die <InlineMath math="17" /> Bonbons an die vier Kinder zu verteilen**.

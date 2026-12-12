@@ -1,12 +1,24 @@
+# Given
+
+Seven people sit around a round table with seven chairs. Two seatings count as the same when **every person has the same left and right neighbours**, so rotating everyone doesn't make a new seating. There are two bans: **Ani doesn't sit next to Budi**, and **Citra doesn't sit next to Dodi**.
+
+# Asked
+
+The number of circular seatings that respect both bans.
+
+# Solution
+
+> A seating that breaks both bans is thrown out with each group of rule breakers, so it has to be put back once, or it ends up removed twice.
+
 You're counting circular seatings that avoid two forbidden pairs at once. Counting the good seatings directly is messy, so the plan is to count all seatings, take away the ones that break a rule, and use **the inclusion-exclusion principle** so no seating gets taken away twice.
 
-# All circular seatings
+## All circular seatings
 
 Two seatings count as the same when everyone has the same left and right neighbours, which means **rotating everyone together doesn't give a new seating**. So put Ani in one chair as a fixed reference, then arrange the other <InlineMath math="6" /> people in the remaining <InlineMath math="6" /> chairs.
 
 <BlockMath math="(7-1)!=6!=720" />
 
-# Seatings that break a rule
+## Seatings that break a rule
 
 If Ani and Budi sit together, **glue them into one block**. Then <InlineMath math="6" /> units sit in a circle, and inside the block there are <InlineMath math="2" /> orders (Ani on Budi's left or right). The same goes for Citra and Dodi. If both pairs sit together, you have two blocks and <InlineMath math="3" /> other people, so <InlineMath math="5" /> units.
 
@@ -16,7 +28,7 @@ If Ani and Budi sit together, **glue them into one block**. Then <InlineMath mat
 \text{both pairs together}&=(5-1)!\times2\times2=96
 \end{aligned}" />
 
-# Inclusion and exclusion
+## Inclusion and exclusion
 
 A seating where both pairs sit together is counted in the first group and again in the second. So **the seatings with both violations have to be added back once**.
 
@@ -36,7 +48,9 @@ The chart below puts all the inclusion-exclusion counts side by side. The two mi
   valueLabel="Number of seatings"
 />
 
-# A check by another route
+Compare the first bar with the last. They differ by <InlineMath math="384" />, not <InlineMath math="480" />, because the <InlineMath math="96" /> seatings in the fourth bar may be removed only once. **Adding the fourth bar back** is what leaves <InlineMath math="336" /> instead of <InlineMath math="240" />.
+
+## A check by another route
 
 Count in stages. There are <InlineMath math="720-240=480" /> seatings where Ani and Budi aren't neighbours. Of the <InlineMath math="240" /> seatings where Citra and Dodi are neighbours, <InlineMath math="96" /> also have Ani and Budi together, so <InlineMath math="240-96=144" /> keep Ani and Budi apart. Remove those from the <InlineMath math="480" />.
 
@@ -44,4 +58,6 @@ Count in stages. There are <InlineMath math="720-240=480" /> seatings where Ani 
 
 You get the same answer. **The usual mistakes** are forgetting to add back the <InlineMath math="96" />, which gives <InlineMath math="720-480=240" />, using <InlineMath math="7!" /> even though rotations count as the same, or forgetting the factor <InlineMath math="2" /> for the order inside each block.
 
-So the number of allowed seatings is <InlineMath math="336" />.
+# Answer
+
+**There are <InlineMath math="336" /> ways to seat everyone at the round table with Ani not beside Budi and Citra not beside Dodi**.

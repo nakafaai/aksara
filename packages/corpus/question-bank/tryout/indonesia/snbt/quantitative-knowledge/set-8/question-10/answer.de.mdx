@@ -1,10 +1,24 @@
+# Gegeben
+
+Es gibt <InlineMath math="25" /> Gitterpunkte <InlineMath math="(x,y)" /> mit ganzzahligen Koordinaten von <InlineMath math="0" /> bis <InlineMath math="4" />, die ein <InlineMath math="5\times5" />-Gitter bilden. **Zwei verschiedene Punkte** werden zufällig gewählt, und **jedes Paar ist gleich wahrscheinlich**.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass der Abstand der beiden gewählten Punkte ganzzahlig ist.
+
+# Lösung
+
+> Auf einem so kleinen Gitter kann ein schräger ganzzahliger Abstand nur aus dem pythagoreischen Tripel <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="5" /> stammen, alle anderen ganzzahligen Abstände sind waagrecht oder senkrecht.
+
 Gesucht ist die Wahrscheinlichkeit, dass der Abstand zweier Gitterpunkte ganzzahlig ist. Du gehst so vor: Bestimme den Ergebnisraum, finde heraus, **welche Koordinatendifferenzen einen ganzzahligen Abstand liefern**, und zähle dann die Punktpaare zu jeder dieser Differenzen.
 
-# Der Ergebnisraum
+## Der Ergebnisraum
 
-Die zwei Punkte werden gleichzeitig gewählt, die Reihenfolge spielt also keine Rolle. Aus <InlineMath math="25" /> Punkten gibt es <InlineMath math="\binom{25}{2}=\tfrac{25\cdot24}{2}=300" /> Paare, und **jedes Paar ist gleich wahrscheinlich**.
+Die zwei Punkte werden gleichzeitig gewählt, die Reihenfolge spielt also keine Rolle. Die Anzahl der Paare aus <InlineMath math="25" /> Punkten ist eine Kombinationszahl, und **jedes Paar ist gleich wahrscheinlich**.
 
-# Wann der Abstand ganzzahlig ist
+<BlockMath math="\binom{25}{2}=\frac{25\cdot24}{2}=300" />
+
+## Wann der Abstand ganzzahlig ist
 
 Die Beträge der Koordinatendifferenzen seien <InlineMath math="a=|x_1-x_2|" /> und <InlineMath math="b=|y_1-y_2|" />, jeweils von <InlineMath math="0" /> bis <InlineMath math="4" />. Nach dem Satz des Pythagoras ist der Abstand <InlineMath math="\sqrt{a^2+b^2}" />. Er ist genau dann ganzzahlig, wenn <InlineMath math="a^2+b^2" /> eine Quadratzahl ist.
 
@@ -17,7 +31,7 @@ Ist eine der Differenzen null, so ist der Abstand gleich der anderen Differenz u
 
 Nur <InlineMath math="9+16=25" /> ist eine Quadratzahl. Neben Paaren in derselben Zeile oder Spalte haben also **auch Paare mit den Differenzen <InlineMath math="3" /> und <InlineMath math="4" /> einen ganzzahligen Abstand**, nämlich <InlineMath math="5" />.
 
-# Die günstigen Paare zählen
+## Die günstigen Paare zählen
 
 Jede Zeile enthält <InlineMath math="5" /> Punkte, und **jedes Paar in derselben Zeile hat einen ganzzahligen Abstand**. Das ergibt <InlineMath math="\binom52=10" /> Paare, alle Zeilen zusammen also <InlineMath math="5\cdot10=50" />. Genauso gibt es <InlineMath math="50" /> Paare in derselben Spalte.
 
@@ -52,20 +66,28 @@ Das Gitter zeigt alle acht Paare im Abstand <InlineMath math="5" />. Jede Streck
   }}
 />
 
+Jede Strecke im Bild verbindet eine Seite des Gitters mit der gegenüberliegenden, ihre Lage ist also stark eingeschränkt. Vier Strecken haben den waagrechten Abstand <InlineMath math="3" /> und vier den waagrechten Abstand <InlineMath math="4" />, also kommen diese acht schrägen Paare zu den <InlineMath math="100" /> Paaren in einer Zeile oder Spalte hinzu.
+
 <BlockMath math="\begin{aligned}
 \text{günstige Paare}&=50+50+4+4=108\\
 P&=\frac{108}{300}=\frac{9}{25}
 \end{aligned}" />
 
-# Kontrolle über alle Paare
+## Kontrolle über alle Paare
 
-Die Anzahl der Paare mit den Differenzen <InlineMath math="a>0" /> und <InlineMath math="b>0" /> ist <InlineMath math="2(5-a)(5-b)" />, denn es gibt <InlineMath math="5-a" /> waagrechte Lagen, <InlineMath math="5-b" /> senkrechte Lagen und <InlineMath math="2" /> Richtungen. Für die Differenzen <InlineMath math="3" /> und <InlineMath math="4" /> ergibt das <InlineMath math="2\cdot2\cdot1=4" />, passend zur Zählung oben. Über alle positiven <InlineMath math="a,b" /> summiert ergibt sich <InlineMath math="2(4+3+2+1)^2=200" />. Mit den <InlineMath math="100" /> Paaren in einer Zeile oder Spalte ist **die Gesamtzahl <InlineMath math="300" />**, genau der Ergebnisraum.
+Die Anzahl der Paare mit den Differenzen <InlineMath math="a>0" /> und <InlineMath math="b>0" /> ist <InlineMath math="2(5-a)(5-b)" />, denn es gibt <InlineMath math="5-a" /> waagrechte Lagen, <InlineMath math="5-b" /> senkrechte Lagen und <InlineMath math="2" /> Richtungen. Für die Differenzen <InlineMath math="3" /> und <InlineMath math="4" /> ergibt das <InlineMath math="2\cdot2\cdot1=4" />, passend zur Zählung oben. Summiere die Formel über alle positiven <InlineMath math="a" /> und <InlineMath math="b" />.
 
-# Die falschen Antworten
+<BlockMath math="\sum_{a=1}^{4}\sum_{b=1}^{4}2(5-a)(5-b)=2(4+3+2+1)^2=200" />
+
+Mit den <InlineMath math="100" /> Paaren in einer Zeile oder Spalte ist **die Gesamtzahl <InlineMath math="300" />**, genau der Ergebnisraum.
+
+## Die falschen Antworten
 
 - <InlineMath math="\tfrac{9}{50}" /> entsteht, wenn im Nenner geordnete Paare <InlineMath math="25\cdot24=600" /> stehen, im Zähler aber ungeordnete.
 - <InlineMath math="\tfrac13" /> entsteht, wenn **die Paare mit Abstand <InlineMath math="5" /> vergessen werden**: <InlineMath math="\tfrac{100}{300}" />.
 - <InlineMath math="\tfrac{26}{75}" /> entsteht, wenn die Paare mit Abstand <InlineMath math="5" /> nur in einer Richtung gezählt werden: <InlineMath math="\tfrac{104}{300}" />.
 - <InlineMath math="\tfrac{29}{75}" /> entsteht, wenn jedes Paar mit Abstand <InlineMath math="5" /> doppelt gezählt wird: <InlineMath math="\tfrac{116}{300}" />.
 
-Die Wahrscheinlichkeit, dass der Abstand der beiden Punkte ganzzahlig ist, beträgt also <InlineMath math="\tfrac{9}{25}" />.
+# Antwort
+
+**Die Wahrscheinlichkeit, dass der Abstand der beiden gewählten Punkte ganzzahlig ist, beträgt <InlineMath math="\tfrac{9}{25}" />**.

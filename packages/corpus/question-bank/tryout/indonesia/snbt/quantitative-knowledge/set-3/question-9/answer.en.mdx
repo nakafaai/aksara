@@ -1,8 +1,24 @@
+# Given
+
+The sequence <InlineMath math="a_n" /> follows this recursive rule for every natural number <InlineMath math="n" />.
+
+<BlockMath math="a_{n+1}=\frac{a_n-1}{a_n+1}" />
+
+What you know is **the third term, <InlineMath math="a_3=-\tfrac12" />**, not the first.
+
+# Asked
+
+The sum of the first <InlineMath math="2026" /> terms of the sequence.
+
+# Solution
+
+> The rule returns to its starting value after exactly four steps, so a long sum splits into full periods plus a few leftover terms at the end.
+
 You're given the third term, not the first. The plan: show that the rule repeats every four steps, find <InlineMath math="a_1" /> and <InlineMath math="a_2" />, add up one period, and then **add the leftover terms** that don't fill a whole period.
 
-# A rule that repeats every four steps
+## A rule that repeats every four steps
 
-Write the rule as the function <InlineMath math="f(x)=\tfrac{x-1}{x+1}" />. Apply <InlineMath math="f" /> twice, and simplify by multiplying the numerator and the denominator by <InlineMath math="x+1" />.
+Write the rule as a function <InlineMath math="f" /> that sends <InlineMath math="x" /> to <InlineMath math="\tfrac{x-1}{x+1}" />. Apply <InlineMath math="f" /> twice, and simplify by multiplying the numerator and the denominator by <InlineMath math="x+1" />.
 
 <BlockMath math="\begin{aligned}
 f\big(f(x)\big)&=\frac{\frac{x-1}{x+1}-1}{\frac{x-1}{x+1}+1}=\frac{(x-1)-(x+1)}{(x-1)+(x+1)}=\frac{-2}{2x}=-\frac{1}{x}\\
@@ -11,7 +27,7 @@ f\Big(f\big(f(f(x))\big)\Big)&=-\frac{1}{-\frac{1}{x}}=x
 
 So <InlineMath math="a_{n+4}=a_n" /> for every <InlineMath math="n" />. That means **the sequence repeats with period <InlineMath math="4" />**, so <InlineMath math="a_1=a_5" /> and <InlineMath math="a_2=a_6" />. This step is valid as long as no term equals <InlineMath math="-1" /> or <InlineMath math="0" />, and the next section checks that.
 
-# Finding the first and second terms
+## Finding the first and second terms
 
 Work forward from <InlineMath math="a_3=-\tfrac{1}{2}" />.
 
@@ -21,11 +37,19 @@ a_5&=\frac{-3-1}{-3+1}=\frac{-4}{-2}=2\\
 a_6&=\frac{2-1}{2+1}=\frac{1}{3}
 \end{aligned}" />
 
-Since the period is <InlineMath math="4" />, you get <InlineMath math="a_1=2" /> and <InlineMath math="a_2=\tfrac{1}{3}" />. Check forward: <InlineMath math="f(2)=\tfrac{1}{3}" /> and <InlineMath math="f\left(\tfrac{1}{3}\right)=\tfrac{-2/3}{4/3}=-\tfrac{1}{2}" />, which matches <InlineMath math="a_3" />. Among the four terms <InlineMath math="2" />, <InlineMath math="\tfrac{1}{3}" />, <InlineMath math="-\tfrac{1}{2}" />, <InlineMath math="-3" />, **none equals <InlineMath math="-1" />**, so every term is defined.
+Since the period is <InlineMath math="4" />, you get <InlineMath math="a_1=2" /> and <InlineMath math="a_2=\tfrac{1}{3}" />. Check forward, since two steps from <InlineMath math="a_1" /> must land back on <InlineMath math="a_3" />.
 
-# The periods and the leftover terms
+<BlockMath math="f(2)=\frac{1}{3},\qquad f\left(\frac{1}{3}\right)=\frac{-2/3}{4/3}=-\frac{1}{2}" />
 
-One period adds up to <InlineMath math="2+\tfrac{1}{3}-\tfrac{1}{2}-3=-\tfrac{7}{6}" />. Since <InlineMath math="2026=4\cdot 506+2" />, there are <InlineMath math="506" /> full periods from <InlineMath math="a_1" /> to <InlineMath math="a_{2024}" />, followed by **two leftover terms** <InlineMath math="a_{2025}=a_1=2" /> and <InlineMath math="a_{2026}=a_2=\tfrac{1}{3}" />.
+The result matches <InlineMath math="a_3" />. Among the four terms <InlineMath math="2" />, <InlineMath math="\tfrac{1}{3}" />, <InlineMath math="-\tfrac{1}{2}" />, <InlineMath math="-3" />, **none equals <InlineMath math="-1" />**, so every term is defined.
+
+## The periods and the leftover terms
+
+Add up one period, then divide <InlineMath math="2026" /> by <InlineMath math="4" />.
+
+<BlockMath math="2+\frac{1}{3}-\frac{1}{2}-3=-\frac{7}{6},\qquad 2026=4\cdot 506+2" />
+
+So there are <InlineMath math="506" /> full periods from <InlineMath math="a_1" /> to <InlineMath math="a_{2024}" />, followed by **two leftover terms**, namely <InlineMath math="a_{2025}" />, which equals <InlineMath math="a_1=2" />, and <InlineMath math="a_{2026}" />, which equals <InlineMath math="a_2=\tfrac{1}{3}" />.
 
 A chart of the first twelve terms shows the period. The pattern <InlineMath math="2, \tfrac13, -\tfrac12, -3" /> **repeats in full every four bars**, so terms <InlineMath math="2025" /> and <InlineMath math="2026" /> match the first two bars.
 
@@ -38,17 +62,30 @@ A chart of the first twelve terms shows the period. The pattern <InlineMath math
   valueLabel="Value of the term"
 />
 
+Every group of four bars adds up to the same <InlineMath math="-\tfrac76" />. The two leftover bars at the end are the tall bar <InlineMath math="2" /> and the short bar <InlineMath math="\tfrac13" />, so **the leftover adds a positive <InlineMath math="\tfrac73" />** and shrinks the size of the negative total.
+
 <BlockMath math="\begin{aligned}
 a_1+\cdots+a_{2026}&=506\cdot\left(-\frac{7}{6}\right)+2+\frac{1}{3}\\
 &=-\frac{1771}{3}+\frac{7}{3}=-\frac{1764}{3}=-588
 \end{aligned}" />
 
-# Checking with a different grouping
+## Checking with a different grouping
 
-Count <InlineMath math="507" /> full periods up to <InlineMath math="a_{2028}" /> instead, and subtract the two extra terms <InlineMath math="a_{2027}+a_{2028}=a_3+a_4=-\tfrac{7}{2}" />. That gives <InlineMath math="507\cdot\left(-\tfrac{7}{6}\right)+\tfrac{7}{2}=-\tfrac{1183}{2}+\tfrac{7}{2}=-588" />, **the same as the first count**.
+Count <InlineMath math="507" /> full periods up to <InlineMath math="a_{2028}" /> instead, and subtract the two extra terms <InlineMath math="a_{2027}" /> and <InlineMath math="a_{2028}" />, which equal <InlineMath math="a_3" /> and <InlineMath math="a_4" />.
 
-# Checking the other options
+<BlockMath math="507\cdot\left(-\frac{7}{6}\right)-\left(-\frac12-3\right)=-\frac{1183}{2}+\frac{7}{2}=-588" />
 
-The option <InlineMath math="-\tfrac{1771}{3}" /> adds only the <InlineMath math="506" /> periods and **forgets the two leftover terms**. The option <InlineMath math="-590" /> adds only <InlineMath math="a_{2026}=\tfrac{1}{3}" /> and forgets <InlineMath math="a_{2025}=2" />. The option <InlineMath math="-\tfrac{1183}{2}" /> rounds up to <InlineMath math="507" /> periods, so it also adds <InlineMath math="a_{2027}" /> and <InlineMath math="a_{2028}" />. The option <InlineMath math="\tfrac{1}{3}" /> is just the term <InlineMath math="a_{2026}" />, not the sum up to that term.
+This is **the same as the first count**.
 
-So <InlineMath math="a_1+a_2+\cdots+a_{2026}=-588" />.
+## Checking the other options
+
+Every wrong option mishandles the tail of the sequence, the part that doesn't fill a full period.
+
+- The option <InlineMath math="-\tfrac{1771}{3}" /> adds only the <InlineMath math="506" /> periods and **forgets the two leftover terms**.
+- The option <InlineMath math="-590" /> adds only <InlineMath math="a_{2026}=\tfrac{1}{3}" /> and forgets <InlineMath math="a_{2025}=2" />.
+- The option <InlineMath math="-\tfrac{1183}{2}" /> rounds up to <InlineMath math="507" /> periods, so it also adds <InlineMath math="a_{2027}" /> and <InlineMath math="a_{2028}" />.
+- The option <InlineMath math="\tfrac{1}{3}" /> is just the term <InlineMath math="a_{2026}" />, not the sum up to that term.
+
+# Answer
+
+**The sum of the first <InlineMath math="2026" /> terms of the sequence is <InlineMath math="-588" />**.

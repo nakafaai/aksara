@@ -1,8 +1,26 @@
-You need <InlineMath math="\tfrac{1}{p^2}+\tfrac{1}{q^2}+\tfrac{1}{r^2}" />, but the coefficient <InlineMath math="k" /> isn't known yet. The plan: use the condition <InlineMath math="pq=1" /> to **find the third root first** and <InlineMath math="k" />, then build the sum of reciprocal squares from the sums and products of the roots. For <InlineMath math="x^3-5x^2+kx-2=0" />, Vieta's formulas (the links between roots and coefficients) give <InlineMath math="p+q+r=5" />, <InlineMath math="pq+qr+rp=k" />, and <InlineMath math="pqr=2" />.
+# Given
 
-# The third root and the value of k
+The cubic equation below has roots <InlineMath math="p" />, <InlineMath math="q" />, and <InlineMath math="r" />, and its coefficient <InlineMath math="k" /> is unknown.
 
-The product of all three roots is <InlineMath math="2" />, and <InlineMath math="pq=1" />. So **the condition <InlineMath math="pq=1" /> hands you the third root right away**: <InlineMath math="r=\tfrac{2}{1}=2" />. Since <InlineMath math="2" /> is a root, substitute <InlineMath math="x=2" /> into the equation to get <InlineMath math="k" />.
+<BlockMath math="x^3-5x^2+kx-2=0" />
+
+The only extra fact is that **two of the roots multiply to <InlineMath math="pq=1" />**.
+
+# Asked
+
+The value of the sum of the reciprocal squares of the three roots, <InlineMath math="\tfrac{1}{p^2}+\tfrac{1}{q^2}+\tfrac{1}{r^2}" />.
+
+# Solution
+
+> Squaring the sum of reciprocals always brings in cross terms such as <InlineMath math="\tfrac{2}{pq}" />, so those have to be subtracted before you have the sum of reciprocal squares.
+
+You need <InlineMath math="\tfrac{1}{p^2}+\tfrac{1}{q^2}+\tfrac{1}{r^2}" />, but the coefficient <InlineMath math="k" /> isn't known yet. The plan: use the condition <InlineMath math="pq=1" /> to **find the third root first** and <InlineMath math="k" />, then build the sum of reciprocal squares from the sums and products of the roots. For this equation, Vieta's formulas (the links between roots and coefficients) give three relations.
+
+<BlockMath math="p+q+r=5,\qquad pq+qr+rp=k,\qquad pqr=2" />
+
+## The third root and the value of k
+
+The product of all three roots is <InlineMath math="2" />, and <InlineMath math="pq=1" />. So **the condition <InlineMath math="pq=1" /> hands you the third root right away**: <InlineMath math="r=2" />. Since <InlineMath math="2" /> is a root, substitute <InlineMath math="x=2" /> into the equation to get <InlineMath math="k" />.
 
 <BlockMath math="\begin{aligned}
 2^3-5\cdot2^2+2k-2&=0\\
@@ -11,7 +29,11 @@ The product of all three roots is <InlineMath math="2" />, and <InlineMath math=
 k&=7
 \end{aligned}" />
 
-The other two roots satisfy <InlineMath math="p+q=5-2=3" /> and <InlineMath math="pq=1" />, so they're the roots of <InlineMath math="t^2-3t+1=0" />. Its discriminant <InlineMath math="9-4=5" /> is positive, so <InlineMath math="p" /> and <InlineMath math="q" /> are real.
+The other two roots satisfy <InlineMath math="p+q=3" /> and <InlineMath math="pq=1" />, so they're the roots of the quadratic below.
+
+<BlockMath math="t^2-3t+1=0" />
+
+Its discriminant <InlineMath math="9-4=5" /> is positive, so <InlineMath math="p" /> and <InlineMath math="q" /> are real.
 
 Graphing the equation with <InlineMath math="k=7" /> shows all three roots. The curve crosses the <InlineMath math="x" />-axis at <InlineMath math="r=2" /> and at two other roots whose **product is <InlineMath math="1" />**, one below <InlineMath math="1" /> and one above <InlineMath math="2" />.
 
@@ -43,7 +65,9 @@ Graphing the equation with <InlineMath math="k=7" /> shows all three roots. The 
   }}
 />
 
-# The sum of reciprocal squares
+The answer point at <InlineMath math="x=2" /> is the third root found from <InlineMath math="pqr=2" />. You don't need the other two points one by one, because the next step **uses only the sums and products of the roots** from Vieta's formulas.
+
+## The sum of reciprocal squares
 
 Squaring a sum of reciprocals creates cross terms. That's why **the sum of reciprocal squares equals the square of the sum of reciprocals minus twice the sum of the cross terms**. Vieta's formulas give both pieces.
 
@@ -53,7 +77,7 @@ Squaring a sum of reciprocals creates cross terms. That's why **the sum of recip
 \frac{1}{p^2}+\frac{1}{q^2}+\frac{1}{r^2}&=\left(\frac72\right)^2-2\cdot\frac52=\frac{49}{4}-5=\frac{29}{4}
 \end{aligned}" />
 
-# A check by another route
+## A check by another route
 
 Work out the <InlineMath math="p" /> and <InlineMath math="q" /> part separately from the <InlineMath math="r" /> part. Since <InlineMath math="pq=1" />, the denominator <InlineMath math="(pq)^2" /> equals <InlineMath math="1" />.
 
@@ -65,11 +89,13 @@ p^2+q^2&=(p+q)^2-2pq=9-2=7\\
 
 You get the same result, so **the value you want is <InlineMath math="\tfrac{29}{4}" />**.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 - <InlineMath math="7" /> only adds <InlineMath math="\tfrac{1}{p^2}+\tfrac{1}{q^2}" /> and **forgets the third root's term**, <InlineMath math="\tfrac{1}{r^2}=\tfrac14" />.
 - <InlineMath math="\tfrac{49}{4}" /> is the square of the sum of reciprocals **without subtracting the cross terms**.
 - <InlineMath math="\tfrac{29}{2}" /> comes from dividing <InlineMath math="49-20" /> by <InlineMath math="pqr=2" />, when the denominator should be <InlineMath math="(pqr)^2=4" />.
 - <InlineMath math="\tfrac{69}{4}" /> comes from adding the cross terms instead of subtracting them.
 
-So the value of <InlineMath math="\tfrac{1}{p^2}+\tfrac{1}{q^2}+\tfrac{1}{r^2}" /> is <InlineMath math="\tfrac{29}{4}" />.
+# Answer
+
+**The value of <InlineMath math="\tfrac{1}{p^2}+\tfrac{1}{q^2}+\tfrac{1}{r^2}" /> is <InlineMath math="\tfrac{29}{4}" />**.

@@ -1,17 +1,33 @@
+# Given
+
+The data are the <InlineMath math="n" /> numbers <InlineMath math="1,2,3,\ldots,n" />, where **<InlineMath math="n" /> is an unknown positive integer**.
+
+Quantity <InlineMath math="P" /> is the mean of the squares of all the data, while <InlineMath math="Q" /> is the square of the mean **plus <InlineMath math="\tfrac{n^2}{12}" />**.
+
+# Asked
+
+The definite relationship between <InlineMath math="P" /> and <InlineMath math="Q" />, or the conclusion that the information is not enough.
+
+# Solution
+
+> The mean of the squares of <InlineMath math="1" /> to <InlineMath math="n" /> exceeds the square of the mean by <InlineMath math="\tfrac{n^2-1}{12}" />, which always falls <InlineMath math="\tfrac{1}{12}" /> short of the extra <InlineMath math="\tfrac{n^2}{12}" /> in <InlineMath math="Q" />.
+
 The value of <InlineMath math="n" /> isn't known, so you need to write <InlineMath math="P" /> and <InlineMath math="Q" /> as formulas in <InlineMath math="n" /> and look at the sign of their difference for **every <InlineMath math="n" /> at once**. If the sign is the same for every <InlineMath math="n" />, the relation is certain. If the sign can change, the information isn't enough.
 
-# The mean and the mean of the squares
+## The mean and the mean of the squares
 
-Use two well-known sum formulas: the sum <InlineMath math="1+2+\cdots+n" /> and the sum <InlineMath math="1^2+2^2+\cdots+n^2" />. A mean is **the sum divided by the number of values**, so you divide by <InlineMath math="n" />.
+Use two well-known sum formulas, namely the sum of the first <InlineMath math="n" /> positive integers and the sum of their squares. A mean is **the sum divided by the number of values**, so you divide by <InlineMath math="n" />.
 
 <BlockMath math="\begin{aligned}
 \bar{x} &= \frac{1}{n}\cdot\frac{n(n+1)}{2}=\frac{n+1}{2} \\
 P &= \frac{1}{n}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{(n+1)(2n+1)}{6}
 \end{aligned}" />
 
-That gives <InlineMath math="Q=\left(\dfrac{n+1}{2}\right)^2+\dfrac{n^2}{12}" />.
+From that mean, quantity <InlineMath math="Q" /> can be written as follows.
 
-# Comparing over the same denominator
+<BlockMath math="Q=\left(\frac{n+1}{2}\right)^2+\frac{n^2}{12}" />
+
+## Comparing over the same denominator
 
 Multiply both quantities by <InlineMath math="12" /> to clear the fractions. Multiplying by a positive number **doesn't change the direction of a comparison**.
 
@@ -20,7 +36,7 @@ Multiply both quantities by <InlineMath math="12" /> to clear the fractions. Mul
 12Q &= 3(n+1)^2+n^2=4n^2+6n+3
 \end{aligned}" />
 
-The difference is <InlineMath math="12Q-12P=1" />, so <InlineMath math="Q-P=\dfrac{1}{12}" />. **This difference doesn't depend on <InlineMath math="n" />** and it's always positive, so <InlineMath math="Q>P" /> for every positive integer <InlineMath math="n" />.
+The difference is <InlineMath math="12Q-12P=1" />, so <InlineMath math="Q-P=\tfrac{1}{12}" />. **This difference doesn't depend on <InlineMath math="n" />** and it's always positive, so <InlineMath math="Q>P" /> for every positive integer <InlineMath math="n" />.
 
 A chart of the difference <InlineMath math="Q-P" /> for the first eight values of <InlineMath math="n" /> shows that result. **Every bar has the same height**, <InlineMath math="\tfrac{1}{12}" />, so the difference doesn't depend on <InlineMath math="n" /> and is always positive.
 
@@ -33,7 +49,9 @@ A chart of the difference <InlineMath math="Q-P" /> for the first eight values o
   valueLabel="Difference"
 />
 
-# Checking with an example
+Eight level bars rule out any chance that the relationship flips for some particular <InlineMath math="n" />. That removes the option of not enough information and leaves only <InlineMath math="Q>P" />.
+
+## Checking with an example
 
 For <InlineMath math="n=3" />, the data are <InlineMath math="1,2,3" />.
 
@@ -45,7 +63,7 @@ Q-P &= \frac{57-56}{12}=\frac{1}{12}
 
 The example **matches the general formula**. Even <InlineMath math="n=1" /> gives the same picture: <InlineMath math="P=1" /> and <InlineMath math="Q=1+\tfrac{1}{12}" />.
 
-# The wrong options
+## The wrong options
 
 Each other option comes from **a formula you didn't work all the way through**.
 
@@ -53,4 +71,6 @@ Each other option comes from **a formula you didn't work all the way through**.
 - <InlineMath math="P>Q" /> shows up if you only remember that the mean of the squares beats the square of the mean, and forget that <InlineMath math="Q" /> also gets <InlineMath math="\tfrac{n^2}{12}" /> added.
 - The not-enough-information option shows up if you think the relation changes with <InlineMath math="n" />, but the difference stays <InlineMath math="\tfrac{1}{12}" />.
 
-So the quantity <InlineMath math="Q" /> is always greater than <InlineMath math="P" />.
+# Answer
+
+**For every positive integer <InlineMath math="n" />, quantity <InlineMath math="Q" /> is greater than <InlineMath math="P" /> by a fixed <InlineMath math="\tfrac{1}{12}" />**.

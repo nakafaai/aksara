@@ -1,6 +1,20 @@
+# Given
+
+A regular hexagon and a circle **have the same perimeter**, but the length of that perimeter is not given.
+
+Quantity <InlineMath math="P" /> is the area of the hexagon, and <InlineMath math="Q" /> is **<InlineMath math="90\%" /> of the area of the circle**.
+
+# Asked
+
+The correct relation between <InlineMath math="P" /> and <InlineMath math="Q" />, or the conclusion that the information is not enough.
+
+# Solution
+
+> The hexagon's area is only about <InlineMath math="91\%" /> of the circle's area, very close to the <InlineMath math="90\%" /> line, so a rough estimate such as <InlineMath math="\pi\approx3" /> can flip the conclusion.
+
 The perimeter isn't given, but that doesn't mean the information falls short. Both areas are proportional to the square of the perimeter, so **the ratio of the two areas doesn't depend on the perimeter**. The plan: write both areas in terms of the perimeter <InlineMath math="K" />, work out the ratio, then compare it with <InlineMath math="90\%" /> using safe estimates.
 
-# Writing both areas in terms of the perimeter
+## Writing both areas in terms of the perimeter
 
 A regular hexagon with perimeter <InlineMath math="K" /> has side <InlineMath math="\tfrac{K}{6}" />. The hexagon is made of **six equilateral triangles** with that same side. A circle with circumference <InlineMath math="K" /> has radius <InlineMath math="r=\tfrac{K}{2\pi}" />.
 
@@ -32,7 +46,9 @@ The figure below draws both shapes with perimeter <InlineMath math="12" /> aroun
   }}
 />
 
-# Comparing the ratio
+In the picture, the circle's bulges at the middle of each side and the hexagon's corners poking out almost cancel each other. That means the ratio of the two areas is close to <InlineMath math="1" />, so it has to be computed exactly before you compare it with <InlineMath math="90\%" />.
+
+## Comparing the ratio
 
 Divide the hexagon's area by the circle's area. The factor <InlineMath math="K^2" /> cancels, so **the result is the same for any perimeter**.
 
@@ -40,17 +56,21 @@ Divide the hexagon's area by the circle's area. The factor <InlineMath math="K^2
 \frac{A_{\text{hexagon}}}{A_{\text{circle}}} &= \frac{\sqrt3\,K^2}{24}\cdot\frac{4\pi}{K^2}=\frac{\pi\sqrt3}{6}
 \end{aligned}" />
 
-So <InlineMath math="P>Q" /> exactly when <InlineMath math="\tfrac{\pi\sqrt3}{6}>\tfrac{9}{10}" />, that is, when <InlineMath math="\pi\sqrt3>\tfrac{27}{5}=5.4" />.
+So <InlineMath math="P>Q" /> exactly when that ratio is more than <InlineMath math="\tfrac{9}{10}" />.
 
-# Checking with safe estimates
+<BlockMath math="\frac{\pi\sqrt3}{6}>\frac{9}{10}\iff\pi\sqrt3>\frac{27}{5}=5.4" />
 
-The gap is small, so use lower bounds that are certainly true: <InlineMath math="\pi>3.14" /> and <InlineMath math="\sqrt3>1.73" />, because <InlineMath math="1.73^2=2.9929<3" />. **A lower bound that already beats <InlineMath math="5.4" /> is enough proof**.
+## Checking with safe estimates
+
+The gap is small, so use lower bounds that are certainly true: <InlineMath math="\pi>3.14" /> and <InlineMath math="\sqrt3>1.73" />, because <InlineMath math="1.73^2=2.9929" />, which is less than <InlineMath math="3" />. **A lower bound that already beats <InlineMath math="5.4" /> is enough proof**.
 
 <BlockMath math="\pi\sqrt3>3.14\times1.73=5.4322>5.4" />
 
-So the hexagon's area is more than <InlineMath math="90\%" /> of the circle's area, which gives <InlineMath math="P>Q" />. Check the other side too: <InlineMath math="\pi\sqrt3<6" /> because <InlineMath math="3\pi^2<36" />, that is, <InlineMath math="\pi^2<12" />. So the hexagon is still smaller than the circle, but only slightly, at about <InlineMath math="91\%" /> of its area.
+So the hexagon's area is more than <InlineMath math="90\%" /> of the circle's area, which gives <InlineMath math="P>Q" />.
 
-# Why the other options fail
+Check the other side too: <InlineMath math="\pi\sqrt3<6" /> because <InlineMath math="3\pi^2<36" />, that is, <InlineMath math="\pi^2<12" />. So the hexagon is still smaller than the circle, but only slightly, at about <InlineMath math="91\%" /> of its area.
+
+## Why the other options fail
 
 The wrong options come from **an assumption nobody calculated** or an estimate that's too rough.
 
@@ -58,4 +78,6 @@ The wrong options come from **an assumption nobody calculated** or an estimate t
 - <InlineMath math="P=Q" /> comes from assuming that equal perimeters mean nearly equal areas, without working out the ratio.
 - Not enough information comes from thinking the perimeter must be known, when <InlineMath math="K^2" /> cancels.
 
-So the correct relation is <InlineMath math="P>Q" />.
+# Answer
+
+**<InlineMath math="P" /> is greater than <InlineMath math="Q" />, because the hexagon's area is about <InlineMath math="91\%" /> of the area of a circle with the same perimeter**.

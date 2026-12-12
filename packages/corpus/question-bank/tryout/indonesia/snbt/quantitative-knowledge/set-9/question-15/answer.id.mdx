@@ -1,10 +1,26 @@
+# Diketahui
+
+Bilangan bulat <InlineMath math="n" /> memenuhi pertidaksamaan logaritma berikut, dan **kedua numerusnya harus positif**.
+
+<BlockMath math="{}^{2}\log n+{}^{2}\log(n-2)\le3" />
+
+Kuantitas yang dibandingkan adalah <InlineMath math="P=2^n" /> dan <InlineMath math="Q=n^2" />.
+
+# Ditanyakan
+
+Hubungan yang pasti benar antara <InlineMath math="P=2^n" /> dan <InlineMath math="Q=n^2" /> untuk bilangan <InlineMath math="n" /> itu.
+
+# Penyelesaian
+
+> Syarat numerus membuang semua <InlineMath math="n" /> kecil, sehingga yang tersisa hanya <InlineMath math="3" /> dan <InlineMath math="4" />, tepat di sekitar titik temu <InlineMath math="2^n" /> dan <InlineMath math="n^2" />.
+
 Kuantitas <InlineMath math="P" /> dan <InlineMath math="Q" /> bergantung pada <InlineMath math="n" />, jadi cari dulu **semua bilangan bulat <InlineMath math="n" /> yang diizinkan**. Setelah itu bandingkan <InlineMath math="P" /> dan <InlineMath math="Q" /> untuk setiap nilai itu. Kalau hubungannya berbeda untuk nilai <InlineMath math="n" /> yang berbeda, informasinya tidak cukup.
 
-# Syarat numerus
+## Syarat numerus
 
 Logaritma hanya terdefinisi untuk bilangan positif. Jadi <InlineMath math="n>0" /> dan <InlineMath math="n-2>0" />, yang bersama-sama memberi <InlineMath math="n>2" />. **Syarat numerus ini berlaku sebelum pertidaksamaan diselesaikan**.
 
-# Menyelesaikan pertidaksamaan
+## Menyelesaikan pertidaksamaan
 
 Jumlah dua logaritma berbasis sama adalah logaritma dari hasil kalinya, dan <InlineMath math="3={}^{2}\log8" />. Basis <InlineMath math="2" /> lebih dari <InlineMath math="1" />, jadi **arah tanda tidak berubah** saat logaritma dilepas.
 
@@ -15,9 +31,11 @@ n^2-2n-8&\le0\\
 -2\le n&\le4
 \end{aligned}" />
 
-Digabung dengan <InlineMath math="n>2" />, bilangan bulat yang tersisa hanya <InlineMath math="n=3" /> dan <InlineMath math="n=4" />. Cek batasnya: untuk <InlineMath math="n=4" />, ruas kiri <InlineMath math="{}^{2}\log4+{}^{2}\log2=3" />, memenuhi. Untuk <InlineMath math="n=5" />, ruas kiri <InlineMath math="{}^{2}\log15>{}^{2}\log8=3" />, tidak memenuhi.
+Digabung dengan <InlineMath math="n>2" />, bilangan bulat yang tersisa hanya <InlineMath math="n=3" /> dan <InlineMath math="n=4" />. Cek batasnya: untuk <InlineMath math="n=4" />, ruas kiri <InlineMath math="{}^{2}\log4+{}^{2}\log2=3" />, memenuhi. Untuk <InlineMath math="n=5" />, ruas kiri <InlineMath math="{}^{2}\log15" />, lebih besar daripada <InlineMath math="{}^{2}\log8=3" />, jadi tidak memenuhi.
 
-# Membandingkan P dan Q
+## Membandingkan P dan Q
+
+Hitung kedua kuantitas untuk setiap nilai <InlineMath math="n" /> yang sah.
 
 <BlockMath math="\begin{aligned}
 n=3&\;\Longrightarrow\;P=2^3=8,\quad Q=3^2=9\\
@@ -26,7 +44,7 @@ n=4&\;\Longrightarrow\;P=2^4=16,\quad Q=4^2=16
 
 Untuk <InlineMath math="n=3" /> berlaku <InlineMath math="Q>P" />, sedangkan untuk <InlineMath math="n=4" /> berlaku <InlineMath math="P=Q" />. Kedua nilai sama-sama sah, jadi **tidak ada satu hubungan yang selalu benar**.
 
-Grafik berikut membandingkan <InlineMath math="P=2^n" /> dan <InlineMath math="Q=n^2" /> untuk <InlineMath math="n=1" /> sampai <InlineMath math="6" />. Di <InlineMath math="n=3" /> garis <InlineMath math="Q" /> di atas, di <InlineMath math="n=4" /> **kedua garis bertemu**, dan baru di <InlineMath math="n=5" /> garis <InlineMath math="P" /> menyalip, tetapi nilai itu tidak diizinkan.
+Grafik berikut membandingkan <InlineMath math="P=2^n" /> dan <InlineMath math="Q=n^2" /> untuk <InlineMath math="n=1" /> sampai <InlineMath math="6" />.
 
 <Chart
   title={<>Nilai <InlineMath math="2^n" /> dan <InlineMath math="n^2" /> untuk <InlineMath math="n=1" /> sampai <InlineMath math="6" /></>}
@@ -39,10 +57,14 @@ Grafik berikut membandingkan <InlineMath math="P=2^n" /> dan <InlineMath math="Q
   ]}
 />
 
-# Pilihan yang menjebak
+Di <InlineMath math="n=3" /> garis <InlineMath math="Q" /> ada di atas, di <InlineMath math="n=4" /> **kedua garis bertemu**, dan baru di <InlineMath math="n=5" /> garis <InlineMath math="P" /> menyalip, padahal nilai itu tidak diizinkan. Dua titik yang sah memberi dua hubungan berbeda.
+
+## Pilihan yang menjebak
 
 - <InlineMath math="Q>P" /> **hanya memeriksa <InlineMath math="n=3" />**. Memang <InlineMath math="Q" /> tidak pernah kalah dari <InlineMath math="P" /> di sini, tetapi untuk <InlineMath math="n=4" /> keduanya sama.
 - <InlineMath math="P=Q" /> hanya memeriksa <InlineMath math="n=4" /> dan melupakan <InlineMath math="n=3" />.
 - <InlineMath math="P>Q" /> mengabaikan pertidaksamaan dan memakai fakta umum bahwa <InlineMath math="2^n>n^2" /> untuk <InlineMath math="n\ge5" />, padahal <InlineMath math="n" /> paling besar <InlineMath math="4" />.
 
-Jadi, informasi yang diberikan tidak cukup untuk memutuskan hubungan antara <InlineMath math="P" /> dan <InlineMath math="Q" />.
+# Jawaban
+
+**Untuk <InlineMath math="n=3" /> berlaku <InlineMath math="Q>P" />, sedangkan untuk <InlineMath math="n=4" /> berlaku <InlineMath math="P=Q" />, jadi informasi yang diberikan tidak cukup untuk memutuskan hubungan <InlineMath math="P" /> dan <InlineMath math="Q" />**.

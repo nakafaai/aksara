@@ -1,6 +1,18 @@
+# Gegeben
+
+Zwei faire sechsseitige Würfel werden einmal geworfen, es gibt also <InlineMath math="36" /> gleich wahrscheinliche geordnete Paare. Zusätzlich ist bekannt, dass **das Produkt der beiden Augenzahlen durch <InlineMath math="4" /> teilbar ist**.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass die Augensumme eine Primzahl ist, unter Verwendung der Information über das Produkt.
+
+# Lösung
+
+> Eine Primsumme muss hier ungerade sein, und eine ungerade Summe verlangt einen ungeraden Würfel. Der ganze Faktor <InlineMath math="4" /> muss deshalb vom anderen Würfel kommen, der eine <InlineMath math="4" /> zeigt.
+
 Das ist eine bedingte Wahrscheinlichkeit. Die Information, dass das Produkt durch <InlineMath math="4" /> teilbar ist, **verkleinert den Ergebnisraum**: Du zählst nur die Würfe, die diese Bedingung erfüllen, und schaust dann, wie viele davon eine Primzahl als Summe haben. Die beiden Würfel sind unterscheidbar, also zählen <InlineMath math="(1,4)" /> und <InlineMath math="(4,1)" /> getrennt, und alle <InlineMath math="36" /> geordneten Paare sind gleich wahrscheinlich.
 
-# Den neuen Ergebnisraum aufstellen
+## Den neuen Ergebnisraum aufstellen
 
 Ein Produkt ist durch <InlineMath math="4" /> teilbar, wenn es mindestens zwei Faktoren <InlineMath math="2" /> enthält. Die Augenzahlen <InlineMath math="2" /> und <InlineMath math="6" /> enthalten je einen Faktor <InlineMath math="2" />, die <InlineMath math="4" /> enthält zwei, und die ungeraden Augenzahlen keinen. Die Bedingung gilt also, **wenn ein Würfel eine <InlineMath math="4" /> zeigt oder beide Würfel eine <InlineMath math="2" /> oder <InlineMath math="6" /> zeigen**.
 
@@ -13,11 +25,13 @@ Ein Produkt ist durch <InlineMath math="4" /> teilbar, wenn es mindestens zwei F
 | <InlineMath math="5" /> | <InlineMath math="4" /> | <InlineMath math="1" /> |
 | <InlineMath math="6" /> | <InlineMath math="2,4,6" /> | <InlineMath math="3" /> |
 
-Der neue Ergebnisraum hat <InlineMath math="1+3+1+6+1+3=15" /> Ergebnisse.
+Addiere die letzte Spalte der Tabelle, dann hat der neue Ergebnisraum <InlineMath math="15" /> Ergebnisse.
 
-# Die Primzahlsummen finden
+## Die Primzahlsummen finden
 
-Die Summe <InlineMath math="2" /> entsteht nur aus <InlineMath math="(1,1)" />, und dort ist das Produkt <InlineMath math="1" />, also ist sie unmöglich. Alle anderen Primzahlen sind ungerade. Zwei Augenzahlen haben genau dann eine ungerade Summe, wenn **ein Würfel gerade und der andere ungerade zeigt**. Der ungerade Würfel liefert keinen Faktor <InlineMath math="2" />, also muss der gerade Würfel beide Faktoren allein liefern, das heißt **der gerade Würfel muss eine <InlineMath math="4" /> zeigen**.
+Die Summe <InlineMath math="2" /> entsteht nur aus <InlineMath math="(1,1)" />, und dort ist das Produkt <InlineMath math="1" />, also ist sie unmöglich. Alle anderen Primzahlen sind ungerade.
+
+Zwei Augenzahlen haben genau dann eine ungerade Summe, wenn **ein Würfel gerade und der andere ungerade zeigt**. Der ungerade Würfel liefert keinen Faktor <InlineMath math="2" />, also muss der gerade Würfel beide Faktoren allein liefern, das heißt **der gerade Würfel muss eine <InlineMath math="4" /> zeigen**.
 
 <BlockMath math="\begin{aligned}
 4+1 &= 5\ \text{(Primzahl)} \\
@@ -62,9 +76,9 @@ Die Abbildung markiert die fünfzehn Ergebnisse, die die Bedingung erfüllen, al
   }}
 />
 
-Jedes Paar kann in zwei Reihenfolgen auftreten, die passenden Ergebnisse sind also <InlineMath math="(4,1)" />, <InlineMath math="(1,4)" />, <InlineMath math="(4,3)" /> und <InlineMath math="(3,4)" />. Das sind <InlineMath math="4" /> Ergebnisse.
+Die vier markierten Punkte liegen paarweise spiegelbildlich zur Diagonale, weil jedes Augenpaar in zwei Reihenfolgen auftreten kann. Die passenden Ergebnisse sind also <InlineMath math="(4,1)" />, <InlineMath math="(1,4)" />, <InlineMath math="(4,3)" /> und <InlineMath math="(3,4)" />. Das sind <InlineMath math="4" /> Ergebnisse.
 
-# Die Wahrscheinlichkeit berechnen
+## Die Wahrscheinlichkeit berechnen
 
 Eine bedingte Wahrscheinlichkeit ist **die Anzahl der passenden Ergebnisse geteilt durch die Größe des neuen Ergebnisraums**.
 
@@ -72,7 +86,7 @@ Eine bedingte Wahrscheinlichkeit ist **die Anzahl der passenden Ergebnisse getei
 
 Zur Plausibilität: Der Wert ist größer als <InlineMath math="\tfrac{4}{36}" /> ohne Bedingung, weil die Bedingung <InlineMath math="21" /> unpassende Ergebnisse streicht, während alle vier passenden Ergebnisse bleiben.
 
-# Warum die anderen Antworten nicht passen
+## Warum die anderen Antworten nicht passen
 
 Jede falsche Antwort **verwendet den falschen Ergebnisraum** oder zählt die Reihenfolgen falsch.
 
@@ -81,4 +95,6 @@ Jede falsche Antwort **verwendet den falschen Ergebnisraum** oder zählt die Rei
 - <InlineMath math="\tfrac29" /> zählt ungeordnete Paare, <InlineMath math="2" /> von <InlineMath math="9" />. Ungeordnete Paare sind aber nicht gleich wahrscheinlich, denn <InlineMath math="\{4,4\}" /> entsteht nur auf eine Weise.
 - <InlineMath math="\tfrac14=\tfrac{4}{16}" /> entsteht, wenn du <InlineMath math="(4,4)" /> doppelt zählst, einmal als erster und einmal als zweiter Würfel mit einer <InlineMath math="4" />.
 
-Die Wahrscheinlichkeit, dass die Augensumme eine Primzahl ist, beträgt also <InlineMath math="\tfrac{4}{15}" />.
+# Antwort
+
+**Unter der Bedingung, dass das Produkt durch <InlineMath math="4" /> teilbar ist, beträgt die Wahrscheinlichkeit für eine Primsumme <InlineMath math="\tfrac{4}{15}" />**.

@@ -1,8 +1,24 @@
+# Gegeben
+
+Der Rohwert <InlineMath math="x" /> ist **die Anzahl der Fehler**, mit Mittelwert <InlineMath math="20" /> und Standardabweichung <InlineMath math="4" /> bei <InlineMath math="40" /> Teilnehmenden. Die Endnote <InlineMath math="y=ax+b" /> soll den Mittelwert <InlineMath math="60" /> und die Standardabweichung <InlineMath math="10" /> haben.
+
+Zusätzlich gilt: **Wer weniger Fehler macht, muss eine höhere Endnote bekommen**.
+
+# Gesucht
+
+Die Endnote eines Teilnehmers mit dem Rohwert <InlineMath math="26" />.
+
+# Lösung
+
+> Die Standardabweichung legt nur den Betrag des Faktors fest, nicht sein Vorzeichen. Das Vorzeichen folgt aus der Bedeutung der Aufgabe, hier daraus, dass mehr Fehler eine schlechtere Note bedeuten.
+
 Gesucht ist die Endnote zum Rohwert <InlineMath math="26" />. Du gehst so vor: Mit den Regeln für Mittelwert und Standardabweichung bestimmst du den Betrag von <InlineMath math="a" />, mit der Reihenfolgebedingung **legst du das Vorzeichen von <InlineMath math="a" /> fest**, aus dem Mittelwert folgt <InlineMath math="b" />, und dann rechnest du die Note aus.
 
-# Wie sich Mittelwert und Standardabweichung ändern
+## Wie sich Mittelwert und Standardabweichung ändern
 
-Jeder Wert läuft durch dieselbe Formel, also auch der Mittelwert: <InlineMath math="\bar y=a\bar x+b" />. Die Standardabweichung misst, wie weit die Werte von ihrem Mittelwert entfernt liegen. Addierst du <InlineMath math="b" />, verschieben sich alle Werte gleich weit, die Abstände bleiben also gleich. Multiplizierst du mit <InlineMath math="a" />, wird jeder Abstand <InlineMath math="|a|" />-mal so groß, denn ein Abstand ist nie negativ. Also **sieht die Standardabweichung nur den Betrag von <InlineMath math="a" />**.
+Jeder Wert läuft durch dieselbe Formel, also auch der Mittelwert: <InlineMath math="\bar y=a\bar x+b" />.
+
+Die Standardabweichung misst, wie weit die Werte von ihrem Mittelwert entfernt liegen. Addierst du <InlineMath math="b" />, verschieben sich alle Werte gleich weit, die Abstände bleiben also gleich. Multiplizierst du mit <InlineMath math="a" />, wird jeder Abstand <InlineMath math="|a|" />-mal so groß, denn ein Abstand ist nie negativ. Also **sieht die Standardabweichung nur den Betrag von <InlineMath math="a" />**.
 
 <BlockMath math="\begin{aligned}
 s_y&=|a|\,s_x\\
@@ -10,7 +26,7 @@ s_y&=|a|\,s_x\\
 |a|&=\tfrac52
 \end{aligned}" />
 
-# Vorzeichen und Konstante bestimmen
+## Vorzeichen und Konstante bestimmen
 
 Wer weniger Fehler macht, also ein kleineres <InlineMath math="x" /> hat, muss ein größeres <InlineMath math="y" /> bekommen. Dann fällt <InlineMath math="y" />, wenn <InlineMath math="x" /> steigt, und **die Reihenfolgebedingung erzwingt ein negatives <InlineMath math="a" />**: <InlineMath math="a=-\tfrac52" />. Bestimme <InlineMath math="b" /> aus dem Mittelwert und berechne dann die Endnote für <InlineMath math="x=26" />.
 
@@ -27,6 +43,8 @@ Das Diagramm vergleicht die beiden möglichen Vorzeichen von <InlineMath math="a
   valueLabel="Endnote"
 />
 
+Bei <InlineMath math="x=26" /> liegt die fallende Gerade unter dem Niveau <InlineMath math="60" />, die steigende darüber. Die Antwort muss also kleiner als <InlineMath math="60" /> sein, und die folgende Rechnung liefert den genauen Wert auf der fallenden Geraden.
+
 <BlockMath math="\begin{aligned}
 60&=-\tfrac52\cdot20+b\\
 b&=60+50=110\\
@@ -35,11 +53,13 @@ y&=-\tfrac52\cdot26+110=-65+110=45
 
 Prüfe auf einem zweiten Weg. Der Rohwert <InlineMath math="26" /> liegt <InlineMath math="6" /> über dem Mittelwert, also <InlineMath math="1{,}5" /> Standardabweichungen. Weil die Richtung umgedreht wird, liegt die Endnote <InlineMath math="1{,}5\cdot10=15" /> unter <InlineMath math="60" />, also bei <InlineMath math="45" />.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 - <InlineMath math="22{,}5" /> entsteht, wenn das Verhältnis der Varianzen <InlineMath math="\tfrac{100}{16}" /> als <InlineMath math="|a|" /> genommen wird: <InlineMath math="60-\tfrac{25}{4}\cdot6" />.
 - <InlineMath math="54" /> entsteht, wenn die Richtung umgedreht, der Abstand aber nicht gestreckt wird: <InlineMath math="60-6" />.
 - <InlineMath math="57{,}6" /> entsteht, wenn das Verhältnis umgekehrt wird, also <InlineMath math="|a|=\tfrac{4}{10}" />: <InlineMath math="60-0{,}4\cdot6" />.
 - <InlineMath math="75" /> entsteht, wenn **<InlineMath math="a" /> positiv gewählt wird** und damit die Reihenfolgebedingung verletzt ist: <InlineMath math="60+15" />.
 
-Die Endnote eines Teilnehmers mit dem Rohwert <InlineMath math="26" /> ist also <InlineMath math="45" />.
+# Antwort
+
+**Ein Teilnehmer mit dem Rohwert <InlineMath math="26" /> erhält die Endnote <InlineMath math="45" />**.

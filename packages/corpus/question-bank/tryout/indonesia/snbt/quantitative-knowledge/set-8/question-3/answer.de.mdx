@@ -1,8 +1,26 @@
+# Gegeben
+
+Die Funktion <InlineMath math="f" /> ist für alle reellen Zahlen definiert. Sie ist **ungerade**, also <InlineMath math="f(-x)=-f(x)" />, und **periodisch mit Periode <InlineMath math="4" />**, also <InlineMath math="f(x+4)=f(x)" />.
+
+Eine ausdrückliche Formel gibt es nur auf einem Stück, nämlich **<InlineMath math="f(x)=x(2-x)" /> für <InlineMath math="0\le x\le2" />**.
+
+# Gesucht
+
+Ob vier Aussagen wahr oder falsch sind, und zwar über den Wert <InlineMath math="f(2027)" />, die Anzahl der Lösungen von <InlineMath math="f(x)=\tfrac12" /> auf <InlineMath math="0\le x\le8" />, den Zusammenhang zwischen <InlineMath math="f(x)" /> und <InlineMath math="f(x+2)" /> und darüber, ob <InlineMath math="g(x)=f(x+1)" /> ungerade ist.
+
+# Lösung
+
+> Eine ungerade Funktion mit Periode <InlineMath math="4" /> ist durch ihr Stück auf <InlineMath math="0\le x\le2" /> vollständig festgelegt, denn die Ungeradheit spiegelt es nach links und die Periodizität kopiert es über die ganze Zahlengerade.
+
 Die drei Eigenschaften legen <InlineMath math="f" /> auf der ganzen Zahlengeraden fest. Du gehst so vor: Mit der Ungeradheit bekommst du eine Formel auf <InlineMath math="-2\le x\le0" />, mit der Periodizität verschiebst du sie um <InlineMath math="4" />, und dann **prüfst du jede Aussage mit der Formel, die zu ihrem Abschnitt gehört**.
 
-# Die Formel auf einer Periode
+## Die Formel auf einer Periode
 
-Für <InlineMath math="-2\le x\le0" /> liegt <InlineMath math="-x" /> in <InlineMath math="0\le -x\le2" />, also liefert die Ungeradheit <InlineMath math="f(x)=-f(-x)=-(-x)(2+x)=x(2+x)" />. Für <InlineMath math="2\le x\le4" /> liegt <InlineMath math="x-4" /> in <InlineMath math="-2\le x-4\le0" />, also liefert die Periodizität die folgende Formel.
+Für <InlineMath math="-2\le x\le0" /> liegt <InlineMath math="-x" /> in <InlineMath math="0\le -x\le2" />, also liefert die Ungeradheit die Formel auf dem linken Stück.
+
+<BlockMath math="f(x)=-f(-x)=-(-x)(2+x)=x(2+x)\qquad\text{für } -2\le x\le0" />
+
+Für <InlineMath math="2\le x\le4" /> liegt <InlineMath math="x-4" /> in <InlineMath math="-2\le x-4\le0" />, also liefert die Periodizität die folgende Formel.
 
 <BlockMath math="\begin{aligned}
 f(x)&=x(2-x)&&\text{für } 0\le x\le2\\
@@ -11,7 +29,7 @@ f(x)&=f(x-4)=(x-4)(x-2)&&\text{für } 2\le x\le4
 
 Auf <InlineMath math="0\le x\le2" /> sind beide Faktoren <InlineMath math="x" /> und <InlineMath math="2-x" /> nicht negativ. Auf <InlineMath math="2\le x\le4" /> ist <InlineMath math="x-4" /> nicht positiv und <InlineMath math="x-2" /> nicht negativ. Also ist **<InlineMath math="f" /> auf der ersten Hälfte jeder Periode nicht negativ und auf der zweiten Hälfte nicht positiv**.
 
-# Die erste Aussage
+## Die erste Aussage
 
 Teile <InlineMath math="2027" /> durch die Periode <InlineMath math="4" /> und nimm dann die Formel auf <InlineMath math="2\le x\le4" />.
 
@@ -20,9 +38,13 @@ Teile <InlineMath math="2027" /> durch die Periode <InlineMath math="4" /> und n
 f(2027)&=f(3)=(3-4)(3-2)=-1
 \end{aligned}" />
 
-Ein zweiter Weg liefert dasselbe: <InlineMath math="f(3)=f(-1)=-f(1)=-1" />. Der Wert <InlineMath math="1" /> entsteht, wenn du **die Ungeradheit vergisst** und <InlineMath math="f(-1)" /> wie <InlineMath math="f(1)" /> behandelst. Die erste Aussage ist falsch.
+Ein zweiter Weg über die Ungeradheit liefert dasselbe.
 
-# Die zweite Aussage
+<BlockMath math="f(3)=f(-1)=-f(1)=-1" />
+
+Der Wert <InlineMath math="1" /> entsteht, wenn du **die Ungeradheit vergisst** und <InlineMath math="f(-1)" /> wie <InlineMath math="f(1)" /> behandelst. Die erste Aussage ist falsch.
+
+## Die zweite Aussage
 
 Löse auf <InlineMath math="0\le x\le2" /> die Gleichung <InlineMath math="x(2-x)=\tfrac12" />.
 
@@ -32,7 +54,9 @@ x(2-x)&=\tfrac12\\
 x&=1\pm\tfrac{\sqrt2}{2}
 \end{aligned}" />
 
-Weil <InlineMath math="\tfrac{\sqrt2}{2}" /> kleiner als <InlineMath math="1" /> ist, liegen beide Lösungen in <InlineMath math="0\le x\le2" />. Die Periodizität kopiert sie nach <InlineMath math="x=5\pm\tfrac{\sqrt2}{2}" /> in <InlineMath math="4\le x\le6" />. Auf <InlineMath math="2\le x\le4" /> und <InlineMath math="6\le x\le8" /> sind die Werte von <InlineMath math="f" /> nicht positiv, dort gibt es also keine Lösung. Vorsicht: **Die Formel eines Abschnitts gilt nur auf diesem Abschnitt**. Die Gleichung <InlineMath math="(x-4)(x-2)=\tfrac12" /> hat zwar die Lösungen <InlineMath math="x=3\pm\tfrac{\sqrt6}{2}" />, aber <InlineMath math="\tfrac{\sqrt6}{2}" /> ist größer als <InlineMath math="1" />. Beide liegen also außerhalb von <InlineMath math="2\le x\le4" /> und fallen weg. Es bleiben genau <InlineMath math="4" /> Lösungen, die zweite Aussage ist wahr.
+Weil <InlineMath math="\tfrac{\sqrt2}{2}" /> kleiner als <InlineMath math="1" /> ist, liegen beide Lösungen in <InlineMath math="0\le x\le2" />. Die Periodizität kopiert sie nach <InlineMath math="x=5\pm\tfrac{\sqrt2}{2}" /> in <InlineMath math="4\le x\le6" />. Auf <InlineMath math="2\le x\le4" /> und <InlineMath math="6\le x\le8" /> sind die Werte von <InlineMath math="f" /> nicht positiv, dort gibt es also keine Lösung.
+
+Vorsicht: **Die Formel eines Abschnitts gilt nur auf diesem Abschnitt**. Setzt du die Formel des Talstücks gleich <InlineMath math="\tfrac12" />, ergeben sich zwar die Lösungen <InlineMath math="x=3\pm\tfrac{\sqrt6}{2}" />, aber <InlineMath math="\tfrac{\sqrt6}{2}" /> ist größer als <InlineMath math="1" />. Beide liegen also außerhalb von <InlineMath math="2\le x\le4" /> und fallen weg. Es bleiben genau <InlineMath math="4" /> Lösungen, die zweite Aussage ist wahr.
 
 Der Graph von <InlineMath math="f" /> zeigt die vier Lösungen. Die Gerade <InlineMath math="y=\tfrac12" /> schneidet nur **die Hügel über der <InlineMath math="x" />-Achse**, jeden zweimal, während die Täler unter der Achse sie nie erreichen.
 
@@ -66,7 +90,9 @@ Der Graph von <InlineMath math="f" /> zeigt die vier Lösungen. Die Gerade <Inli
   }}
 />
 
-# Die dritte Aussage
+Zähle die markierten Punkte auf der Geraden <InlineMath math="y=\tfrac12" />, zwei auf dem ersten Hügel und zwei auf dem zweiten. Die Täler auf <InlineMath math="2\le x\le4" /> und <InlineMath math="6\le x\le8" /> steigen nie über die Achse, also bestätigt das Bild genau <InlineMath math="4" /> Lösungen.
+
+## Die dritte Aussage
 
 Prüfe eine ganze Periode. Beide Seiten wiederholen sich alle <InlineMath math="4" />, deshalb **reicht es, <InlineMath math="0\le x\le4" /> zu prüfen**.
 
@@ -75,14 +101,16 @@ Prüfe eine ganze Periode. Beide Seiten wiederholen sich alle <InlineMath math="
 2\le x\le4:&\quad f(x+2)=f(x-2)=(x-2)(4-x)=-(x-4)(x-2)=-f(x)
 \end{aligned}" />
 
-In der zweiten Zeile wird <InlineMath math="x+2" /> durch <InlineMath math="x-2" /> ersetzt, weil die Periode <InlineMath math="4" /> ist, und <InlineMath math="x-2" /> liegt in <InlineMath math="0\le x-2\le2" />. Also gilt <InlineMath math="f(x)+f(x+2)=0" /> für jede reelle Zahl <InlineMath math="x" />. Die dritte Aussage ist wahr.
+In der zweiten Zeile wird <InlineMath math="x+2" /> durch <InlineMath math="x-2" /> ersetzt, weil die Periode <InlineMath math="4" /> ist, und <InlineMath math="x-2" /> liegt in <InlineMath math="0\le x-2\le2" />. Also gilt <InlineMath math="f(x+2)=-f(x)" /> für jede reelle Zahl <InlineMath math="x" />, und die Summe beider Werte ist stets null. Die dritte Aussage ist wahr.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
-Eine ungerade Funktion <InlineMath math="g" /> erfüllt <InlineMath math="g(0)=-g(0)" />, also **muss eine ungerade Funktion an der Stelle null den Wert null haben**. Hier ist <InlineMath math="g(0)=f(1)=1(2-1)=1" />, nicht <InlineMath math="0" />. Also ist <InlineMath math="g" /> nicht ungerade. Tatsächlich ist <InlineMath math="g" /> gerade. Nutze die Ungeradheit und dann das Ergebnis der dritten Aussage mit <InlineMath math="x=t-1" />.
+Eine ungerade Funktion <InlineMath math="g" /> erfüllt <InlineMath math="g(0)=-g(0)" />, also **muss eine ungerade Funktion an der Stelle null den Wert null haben**. Hier ist <InlineMath math="g(0)=f(1)" />, und die Formel auf dem ersten Stück liefert <InlineMath math="f(1)=1" />, nicht <InlineMath math="0" />. Also ist <InlineMath math="g" /> nicht ungerade. Tatsächlich ist <InlineMath math="g" /> gerade. Nutze die Ungeradheit und dann das Ergebnis der dritten Aussage mit <InlineMath math="x=t-1" />.
 
 <BlockMath math="g(-t)=f(1-t)=-f(t-1)=f(t+1)=g(t)" />
 
 Die vierte Aussage ist falsch.
 
-Die erste Aussage ist also **falsch**, die zweite **wahr**, die dritte **wahr** und die vierte **falsch**.
+# Antwort
+
+**Die erste Aussage ist falsch, weil <InlineMath math="f(2027)=-1" /> ist, die zweite ist wahr, weil es genau vier Lösungen gibt, die dritte ist wahr, weil <InlineMath math="f(x+2)" /> stets das Gegenteil von <InlineMath math="f(x)" /> ist, und die vierte ist falsch, weil <InlineMath math="g(0)=1" /> ist**.

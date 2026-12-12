@@ -1,8 +1,28 @@
+# Given
+
+The sum of the first <InlineMath math="n" /> terms of a sequence is given by the formula below, which **holds for every natural number <InlineMath math="n" />**.
+
+<BlockMath math="S_n=2n^2-5n+3" />
+
+The <InlineMath math="n" />th term is written <InlineMath math="a_n" />. That sum formula has the constant <InlineMath math="3" />, which the sum formula of an arithmetic sequence never has.
+
+# Asked
+
+Whether each statement about the terms of the sequence is true or false.
+
+# Solution
+
+> When <InlineMath math="S_n" /> is quadratic with a nonzero constant, the first term breaks away from the pattern of the later terms, so <InlineMath math="a_1" /> always comes straight from <InlineMath math="S_1" />.
+
 The formula <InlineMath math="S_n" /> gives sums, not terms. Term number <InlineMath math="n" /> is the difference of two consecutive sums, but **that difference only works from <InlineMath math="n=2" /> on**, because the first term is just <InlineMath math="S_1" /> itself. The plan: find the formula for every term carefully, then judge the four statements.
 
-# Finding every term
+## Finding every term
 
-The first term comes straight from the sum formula: <InlineMath math="a_1=S_1=2-5+3=0" />. For <InlineMath math="n\ge2" />, subtract the sum of <InlineMath math="n-1" /> terms from the sum of <InlineMath math="n" /> terms.
+The first term comes straight from the sum formula.
+
+<BlockMath math="a_1=S_1=2-5+3=0" />
+
+For <InlineMath math="n\ge2" />, subtract the sum of <InlineMath math="n-1" /> terms from the sum of <InlineMath math="n" /> terms.
 
 <BlockMath math="\begin{aligned}
 a_n&=S_n-S_{n-1}\\
@@ -27,17 +47,27 @@ A chart of the first eight terms shows the mismatch. From <InlineMath math="n=2"
   valueLabel="Value of the term"
 />
 
-# The first statement
+The only bar that leaves the line is the bar at <InlineMath math="n=1" />. So the statements that involve <InlineMath math="a_1" />, the first, third, and fourth, have to use <InlineMath math="a_1=0" />, while **terms from <InlineMath math="n=2" /> on are safe to work out with <InlineMath math="4n-7" />**.
 
-The difference of the first two terms is <InlineMath math="a_2-a_1=1-0=1" />, while the next difference is <InlineMath math="a_3-a_2=5-1=4" />. **A difference that isn't constant means it isn't an arithmetic sequence**, so the first statement is false.
+## The first statement
 
-# The second statement
+The difference of the first two terms is <InlineMath math="a_2-a_1=1" />, while the next difference is <InlineMath math="a_3-a_2=4" />. **A difference that isn't constant means it isn't an arithmetic sequence**, so the first statement is false.
 
-Term number <InlineMath math="15" /> uses the formula for <InlineMath math="n\ge2" />: <InlineMath math="a_{15}=4\cdot15-7=53" />. Check with the sum formula: <InlineMath math="S_{15}-S_{14}=378-325=53" />. **The second statement is true**.
+## The second statement
 
-# The third statement
+Term number <InlineMath math="15" /> uses the formula for <InlineMath math="n\ge2" />.
 
-The first pair gives <InlineMath math="a_1+a_2=0+1=1" />. For <InlineMath math="n\ge2" />, the sum of two consecutive terms follows this formula.
+<BlockMath math="a_{15}=4\cdot15-7=53" />
+
+Check with the sum formula.
+
+<BlockMath math="S_{15}-S_{14}=378-325=53" />
+
+Both routes agree, so **the second statement is true**.
+
+## The third statement
+
+The first pair gives <InlineMath math="a_1+a_2=1" />. For <InlineMath math="n\ge2" />, the sum of two consecutive terms follows this formula.
 
 <BlockMath math="\begin{aligned}
 a_n+a_{n+1}&=(4n-7)+(4n-3)=8n-10\\
@@ -48,7 +78,7 @@ n&=254.5
 
 That value of <InlineMath math="n" /> isn't a natural number, and the first pair only adds up to <InlineMath math="1" />. So **no two consecutive terms add up to <InlineMath math="2{,}026" />**, and the third statement is false.
 
-# The fourth statement
+## The fourth statement
 
 The odd-numbered terms from <InlineMath math="a_3" /> to <InlineMath math="a_{19}" /> are <InlineMath math="9" /> terms, namely <InlineMath math="5" />, <InlineMath math="13" />, up to <InlineMath math="69" />, with common difference <InlineMath math="8" />. **Add the first term separately**, since its value <InlineMath math="a_1=0" /> doesn't follow the formula <InlineMath math="4n-7" />.
 
@@ -57,6 +87,12 @@ a_3+a_5+\dots+a_{19}&=\frac{9}{2}(5+69)=333\\
 a_1+a_3+\dots+a_{19}&=0+333=333
 \end{aligned}" />
 
-Check it another way: <InlineMath math="S_{19}=630" />, and the even-numbered terms add up to <InlineMath math="a_2+a_4+\dots+a_{18}=\tfrac92(1+65)=297" />, so the odd-numbered terms add up to <InlineMath math="630-297=333" />. If you work out <InlineMath math="a_1" /> with <InlineMath math="4n-7" />, you'll wrongly get <InlineMath math="330" />. The fourth statement is true.
+Check it another way with <InlineMath math="S_{19}=630" />. Add the even-numbered terms first, then subtract them from <InlineMath math="S_{19}" />.
 
-So the first statement is false, the second is true, the third is false, and the fourth is true.
+<BlockMath math="\begin{aligned}a_2+a_4+\dots+a_{18}&=\frac92(1+65)=297\\a_1+a_3+\dots+a_{19}&=630-297=333\end{aligned}" />
+
+If you work out <InlineMath math="a_1" /> with <InlineMath math="4n-7" />, you'll wrongly get <InlineMath math="330" />. The fourth statement is true.
+
+# Answer
+
+**Arithmetic sequence (false), the <InlineMath math="15" />th term equals <InlineMath math="53" /> (true), two consecutive terms adding to <InlineMath math="2{,}026" /> (false), and the odd-indexed terms up to <InlineMath math="a_{19}" /> adding to <InlineMath math="333" /> (true)**.

@@ -1,17 +1,35 @@
+# Diketahui
+
+Taman berbentuk segitiga siku-siku dengan kaki <InlineMath math="12\text{ m}" /> dan <InlineMath math="9\text{ m}" />. Kolam persegi panjang menempel pada kedua kaki, dan **sudut kolam di seberang sudut siku-siku harus terletak pada sisi miring**. Ada syarat tambahan, yaitu **sisi kolam pada kaki <InlineMath math="9\text{ m}" /> paling sedikit <InlineMath math="6\text{ m}" />**.
+
+# Ditanyakan
+
+Luas kolam terbesar yang mungkin dengan semua syarat itu.
+
+# Penyelesaian
+
+> Puncak parabola hanya menjadi jawaban kalau puncak itu boleh dipakai. Jika syarat memotong daerah sebelum puncak, luas terbesar pindah ke ujung daerah yang masih diizinkan.
+
 Luas kolam bergantung pada dua sisinya, tetapi kedua sisi itu saling terikat oleh sisi miring segitiga. Rencananya: nyatakan satu sisi dengan sisi lainnya, cari luas terbesar tanpa syarat tambahan, lalu **periksa apakah syarat sisi paling sedikit <InlineMath math="6\text{ m}" /> menggeser jawabannya**.
 
-# Hubungan kedua sisi kolam
+## Hubungan kedua sisi kolam
 
-Misalkan sisi kolam pada kaki <InlineMath math="12\text{ m}" /> panjangnya <InlineMath math="x" /> meter dan sisi pada kaki <InlineMath math="9\text{ m}" /> panjangnya <InlineMath math="y" /> meter. Di atas kolam tersisa segitiga siku-siku kecil dengan alas <InlineMath math="x" /> dan tinggi <InlineMath math="9-y" />. Segitiga kecil itu **sebangun dengan segitiga taman**, karena sisi miringnya terletak pada garis yang sama dan keduanya punya sudut siku-siku, jadi perbandingan tinggi terhadap alasnya sama.
+Misalkan sisi kolam pada kaki <InlineMath math="12\text{ m}" /> panjangnya <InlineMath math="x" /> meter dan sisi pada kaki <InlineMath math="9\text{ m}" /> panjangnya <InlineMath math="y" /> meter. Di atas kolam tersisa segitiga siku-siku kecil dengan alas <InlineMath math="x" /> dan tinggi <InlineMath math="9-y" />.
+
+Segitiga kecil itu **sebangun dengan segitiga taman**, karena sisi miringnya terletak pada garis yang sama dan keduanya punya sudut siku-siku, jadi perbandingan tinggi terhadap alasnya sama.
 
 <BlockMath math="\begin{aligned}
 \frac{9-y}{x}&=\frac{9}{12}\\
 y&=9-\tfrac34x
 \end{aligned}" />
 
-# Luas tanpa syarat tambahan
+## Luas tanpa syarat tambahan
 
-Luas kolam adalah <InlineMath math="L(x)=x\left(9-\tfrac34x\right)=9x-\tfrac34x^2" />. Ini parabola terbuka ke bawah, jadi nilai terbesarnya ada di puncak.
+Luas kolam adalah hasil kali kedua sisinya.
+
+<BlockMath math="L(x)=x\left(9-\tfrac34x\right)=9x-\tfrac34x^2" />
+
+Ini parabola terbuka ke bawah, jadi nilai terbesarnya ada di puncak.
 
 <BlockMath math="\begin{aligned}
 x_{\text{puncak}}&=\frac{-9}{2\left(-\tfrac34\right)}=6\\
@@ -21,7 +39,7 @@ L&=6\times4{,}5=27
 
 Namun sisi <InlineMath math="y=4{,}5\text{ m}" /> kurang dari <InlineMath math="6\text{ m}" />, jadi **kolam di puncak parabola tidak memenuhi syarat**.
 
-# Menerapkan syarat sisi
+## Menerapkan syarat sisi
 
 Syarat <InlineMath math="y\ge6" /> membatasi <InlineMath math="x" />.
 
@@ -31,7 +49,7 @@ Syarat <InlineMath math="y\ge6" /> membatasi <InlineMath math="x" />.
 x&\le4
 \end{aligned}" />
 
-Pada <InlineMath math="0<x\le4" />, semua nilai <InlineMath math="x" /> ada di sebelah kiri puncak <InlineMath math="x=6" />, tempat parabola masih naik. Jadi **luas terbesar tercapai di batas <InlineMath math="x=4" />**, dengan <InlineMath math="y=9-3=6" /> dan <InlineMath math="L=4\times6=24" />.
+Pada <InlineMath math="0<x\le4" />, semua nilai <InlineMath math="x" /> ada di sebelah kiri puncak <InlineMath math="x=6" />, tempat parabola masih naik. Jadi **luas terbesar tercapai di batas <InlineMath math="x=4" />**, dengan <InlineMath math="y=6" /> dan <InlineMath math="L=24" />.
 
 Gambar taman berikut memperlihatkan kedua kolam. Kolam di titik puncak, <InlineMath math="6\times4{,}5" />, lebih luas, tetapi sisi tegaknya **tidak mencapai garis <InlineMath math="y=6" />**. Kolam terbesar yang mematuhi syarat adalah <InlineMath math="4\times6" />, yang sudutnya tepat di sisi miring.
 
@@ -39,6 +57,8 @@ Gambar taman berikut memperlihatkan kedua kolam. Kolam di titik puncak, <InlineM
   title={<>Kolam persegi panjang di dalam taman segitiga</>}
   description={<>Segitiga siku-siku dengan kaki <InlineMath math="12" /> mendatar dan <InlineMath math="9" /> tegak. Kolam <InlineMath math="6\times4{,}5" /> memberi luas <InlineMath math="27" />, tetapi sisi tegaknya hanya <InlineMath math="4{,}5" />. Kolam <InlineMath math="4\times6" /> memberi luas <InlineMath math="24" /> dan sisi tegaknya tepat <InlineMath math="6" />. Sudut atas kedua kolam terletak di sisi miring.</>}
   labels={{
+    long: <InlineMath math="12\text{ m}" />,
+    short: <InlineMath math="9\text{ m}" />,
     best: <InlineMath math="4\times6" />,
     vertex: <InlineMath math="6\times4{,}5" />,
     limit: <InlineMath math="y=6" />,
@@ -54,6 +74,8 @@ Gambar taman berikut memperlihatkan kedua kolam. Kolam di titik puncak, <InlineM
       { id: "limit", kind: "segment", appearance: "construction", from: { x: 0, y: 6 }, to: { x: 4, y: 6 } },
     ],
     labels: [
+      { key: "long", objectId: "garden", at: { x: 6, y: 0 }, placement: "below" },
+      { key: "short", objectId: "garden", at: { x: 0, y: 4.5 }, placement: "left" },
       { key: "best", objectId: "best", at: { x: 2, y: 3 }, placement: "center" },
       { key: "vertex", objectId: "vertex", at: { x: 5, y: 1 }, placement: "center" },
       { key: "limit", objectId: "limit", at: { x: 0, y: 6 }, placement: "left" },
@@ -61,13 +83,21 @@ Gambar taman berikut memperlihatkan kedua kolam. Kolam di titik puncak, <InlineM
   }}
 />
 
-Pemeriksaan: hubungan kedua sisi juga bisa ditulis <InlineMath math="\frac{x}{12}+\frac{y}{9}=1" />, dan pasangan <InlineMath math="x=4" />, <InlineMath math="y=6" /> memenuhinya karena <InlineMath math="\frac{4}{12}+\frac{6}{9}=\frac13+\frac23=1" />. Nilai yang lebih kecil, misalnya <InlineMath math="x=3" />, memberi <InlineMath math="y=6{,}75" /> dan luas <InlineMath math="20{,}25" />, lebih kecil dari <InlineMath math="24" />.
+Pada gambar, kolam <InlineMath math="6\times4{,}5" /> menjorok lebih jauh ke kanan daripada kolam <InlineMath math="4\times6" />, tetapi tertahan di bawah garis <InlineMath math="y=6" />. **Hanya kolam yang sisi atasnya menyentuh garis itu atau lebih tinggi yang sah**, dan di antara kolam sah, kolam <InlineMath math="4\times6" /> paling luas.
 
-# Pilihan yang keliru
+Pemeriksaan: hubungan kedua sisi juga bisa ditulis sebagai persamaan garis sisi miring, dan pasangan <InlineMath math="x=4" />, <InlineMath math="y=6" /> memenuhinya.
+
+<BlockMath math="\frac{x}{12}+\frac{y}{9}=1,\qquad \frac{4}{12}+\frac{6}{9}=\frac13+\frac23=1" />
+
+Nilai yang lebih kecil, misalnya <InlineMath math="x=3" />, memberi <InlineMath math="y=6{,}75" /> dan luas <InlineMath math="20{,}25" />, lebih kecil dari <InlineMath math="24" />.
+
+## Pilihan yang keliru
 
 - <InlineMath math="27\text{ m}^2" /> adalah luas di puncak parabola, yang **mengabaikan syarat sisi paling sedikit <InlineMath math="6\text{ m}" />**.
 - <InlineMath math="20{,}25\text{ m}^2" /> muncul jika batasnya keliru dihitung sebagai <InlineMath math="x\le9-6=3" />, yaitu mengurangkan pada kaki yang salah, lalu <InlineMath math="y=6{,}75" /> dihitung dengan benar.
 - <InlineMath math="18\text{ m}^2" /> muncul dari kekeliruan yang sama, <InlineMath math="x=3" />, tetapi sisi lainnya langsung diambil <InlineMath math="6" />.
-- <InlineMath math="13{,}5\text{ m}^2" /> muncul jika kedua kaki tertukar dalam perbandingan, <InlineMath math="\frac{9-y}{12}=\frac{x}{9}" />, sehingga <InlineMath math="x=2{,}25" />.
+- <InlineMath math="13{,}5\text{ m}^2" /> muncul jika kedua kaki tertukar dalam perbandingan, <InlineMath math="\tfrac{9-y}{12}=\tfrac{x}{9}" />, sehingga <InlineMath math="x=2{,}25" />.
 
-Jadi, luas kolam terbesar yang mungkin adalah <InlineMath math="24\text{ m}^2" />.
+# Jawaban
+
+**Luas kolam terbesar yang memenuhi syarat sisi tegak paling sedikit <InlineMath math="6\text{ m}" /> adalah <InlineMath math="24\text{ m}^2" />, yaitu kolam berukuran <InlineMath math="4\text{ m}\times6\text{ m}" />**.

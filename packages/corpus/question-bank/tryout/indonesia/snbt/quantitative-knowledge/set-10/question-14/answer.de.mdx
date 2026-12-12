@@ -1,14 +1,32 @@
+# Gegeben
+
+Die zehn bekannten Testergebnisse sind <InlineMath math="10" />, <InlineMath math="14" />, <InlineMath math="17" />, <InlineMath math="20" />, <InlineMath math="26" />, <InlineMath math="29" />, <InlineMath math="33" />, <InlineMath math="38" />, <InlineMath math="41" /> und <InlineMath math="45" />. **Das elfte Ergebnis <InlineMath math="t" /> ist unbekannt**, also auch seine Stelle in der Reihenfolge.
+
+Das Perzentil benutzt die **Position <InlineMath math="L=\tfrac{k(n+1)}{100}" />** und interpoliert zwischen dem <InlineMath math="i" />-ten und dem <InlineMath math="(i+1)" />-ten Wert, und **das <InlineMath math="40" />. Perzentil der elf Ergebnisse ist <InlineMath math="23{,}2" />**.
+
+# Gesucht
+
+Der Wert von <InlineMath math="t" />, für den das <InlineMath math="40" />. Perzentil gleich <InlineMath math="23{,}2" /> ist.
+
+# Lösung
+
+> Das unbekannte <InlineMath math="t" /> kann sowohl den <InlineMath math="4" />. als auch den <InlineMath math="5" />. Wert verschieben. Ein Kandidat für <InlineMath math="t" /> gilt nur, wenn er wirklich im Intervall des Falls liegt, aus dem er stammt.
+
 Du weißt noch nicht, wo <InlineMath math="t" /> in den geordneten Daten steht, aber genau diese Stelle entscheidet, welche Werte die Perzentilregel benutzt. Der Plan: Bestimme zuerst die Position des Perzentils, **unterscheide dann Fälle danach, wo <InlineMath math="t" /> steht**, und streiche jeden Fall, dessen Ergebnis seine eigene Bedingung verletzt.
 
-# Die Position des Perzentils
+## Die Position des Perzentils
 
 Jetzt gibt es <InlineMath math="n=11" /> Werte, für <InlineMath math="k=40" /> bekommst du also diese Position.
 
 <BlockMath math="L=\frac{40\cdot 12}{100}=4{,}8,\qquad i=4,\quad f=0{,}8" />
 
-Also gilt <InlineMath math="P_{40}=y_{(4)}+0{,}8\left(y_{(5)}-y_{(4)}\right)" />. Du brauchst **den <InlineMath math="4" />. und den <InlineMath math="5" />. Wert, nachdem <InlineMath math="t" /> einsortiert ist**.
+Das Perzentil liegt also zwischen den folgenden beiden Werten.
 
-# Fälle nach der Stelle des fehlenden Werts
+<BlockMath math="P_{40}=y_{(4)}+0{,}8\left(y_{(5)}-y_{(4)}\right)" />
+
+Du brauchst **den <InlineMath math="4" />. und den <InlineMath math="5" />. Wert, nachdem <InlineMath math="t" /> einsortiert ist**.
+
+## Fälle nach der Stelle des fehlenden Werts
 
 Ohne <InlineMath math="t" /> sind die vier kleinsten Werte <InlineMath math="10,14,17,20" />, und der nächste ist <InlineMath math="26" />. Wo <InlineMath math="t" /> landet, verändert den <InlineMath math="4" />. und den <InlineMath math="5" />. Wert.
 
@@ -21,7 +39,7 @@ t\ge 26:&\quad y_{(4)}=20,\ y_{(5)}=26,\ P_{40}=20+0{,}8\cdot 6=24{,}8
 
 Der erste und der vierte Fall liefern feste Werte, die nicht <InlineMath math="23{,}2" /> sind, also **fallen beide weg**.
 
-# Die beiden übrigen Fälle prüfen
+## Die beiden übrigen Fälle prüfen
 
 Löse jede Gleichung und **prüf dann, ob das Ergebnis die Bedingung seines eigenen Falls erfüllt**.
 
@@ -62,17 +80,25 @@ Der Graph zeigt das <InlineMath math="40" />. Perzentil als Funktion von <Inline
   }}
 />
 
-# Probe
+Der Graph erreicht die Höhe <InlineMath math="23{,}2" /> nur auf dem steilen Stück zwischen <InlineMath math="t=20" /> und <InlineMath math="t=26" />, weil das flache Stück höchstens bis <InlineMath math="20" /> reicht. Der Kandidat <InlineMath math="t=36" /> aus dem flachen Stück ist also falsch.
 
-Mit <InlineMath math="t=24" /> lauten die geordneten Daten <InlineMath math="10,14,17,20,24,26,29,33,38,41,45" />. Der <InlineMath math="4" />. Wert ist <InlineMath math="20" />, der <InlineMath math="5" />. Wert ist <InlineMath math="24" />, also gilt <InlineMath math="P_{40}=20+0{,}8\cdot 4=23{,}2" />. **Das passt**.
+## Probe
 
-# Die falschen Antworten
+Mit <InlineMath math="t=24" /> lauten die geordneten Daten <InlineMath math="10,14,17,20,24,26,29,33,38,41,45" />. Der <InlineMath math="4" />. Wert ist <InlineMath math="20" />, der <InlineMath math="5" />. Wert ist <InlineMath math="24" />, also ergibt sich das Perzentil so.
+
+<BlockMath math="P_{40}=20+0{,}8\cdot 4=23{,}2" />
+
+**Das passt** zum gegebenen Wert.
+
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einer vertauschten Positionsregel oder einem ungeprüften Fall**.
 
-- <InlineMath math="23{,}2" /> benutzt eine andere Positionsregel, <InlineMath math="L=1+\tfrac{k(n-1)}{100}=5" />, und hält das Perzentil deshalb für den <InlineMath math="5" />. Wert, also für <InlineMath math="t" /> selbst.
+- <InlineMath math="23{,}2" /> benutzt eine andere Positionsregel, nämlich <InlineMath math="1+\tfrac{k(n-1)}{100}" /> mit der Position <InlineMath math="5" />, und hält das Perzentil deshalb für den <InlineMath math="5" />. Wert, also für <InlineMath math="t" /> selbst.
 - <InlineMath math="24{,}75" /> verzählt sich bei der Reihenfolge und hält <InlineMath math="17" /> für den <InlineMath math="4" />. Wert und <InlineMath math="t" /> für den <InlineMath math="5" />. Wert.
-- <InlineMath math="28" /> benutzt die Position <InlineMath math="L=\tfrac{kn}{100}=4{,}4" /> statt <InlineMath math="\tfrac{k(n+1)}{100}" />.
+- <InlineMath math="28" /> benutzt die Position <InlineMath math="\tfrac{kn}{100}" />, also <InlineMath math="4{,}4" />, statt <InlineMath math="\tfrac{k(n+1)}{100}" />.
 - <InlineMath math="36" /> stammt aus dem Fall <InlineMath math="17\le t\le 20" />, ohne zu prüfen, dass <InlineMath math="36" /> gar nicht in diesem Intervall liegt.
 
-Der Wert von <InlineMath math="t" /> ist also <InlineMath math="24" />.
+# Antwort
+
+**Das elfte Ergebnis ist <InlineMath math="t=24" />**.

@@ -1,14 +1,34 @@
+# Given
+
+The linear function below contains a real parameter <InlineMath math="m" />.
+
+<BlockMath math="f(x)=\left(m^2-8m+13\right)x+m-6" />
+
+The condition is **<InlineMath math="f\bigl(f(x)\bigr)=x" /> for every real <InlineMath math="x" />**, so the equality must hold as an identity, not just for a few values of <InlineMath math="x" />.
+
+# Asked
+
+The product of all possible values of <InlineMath math="m" />.
+
+# Solution
+
+> A slope of <InlineMath math="1" /> isn't enough to bring <InlineMath math="f" /> back to <InlineMath math="x" />. The constant term must also be zero, because any shift is repeated when <InlineMath math="f" /> is applied twice.
+
 You're looking for every <InlineMath math="m" /> that makes <InlineMath math="f" /> return to <InlineMath math="x" /> after being applied twice. Here's the plan: write <InlineMath math="f(x)=ax+b" />, work out <InlineMath math="f\bigl(f(x)\bigr)" />, match its coefficients with <InlineMath math="x" />, then **check both resulting cases against their own conditions**.
 
-# Composing a linear function
+## Composing a linear function
 
-Let <InlineMath math="a=m^2-8m+13" /> and <InlineMath math="b=m-6" />.
+Name the coefficient of <InlineMath math="x" /> and the constant term, then build the composition with those names.
+
+<BlockMath math="a=m^2-8m+13,\qquad b=m-6" />
+
+Feeding <InlineMath math="f" /> into itself gives the form below.
 
 <BlockMath math="f\bigl(f(x)\bigr)=a(ax+b)+b=a^2x+(a+1)b" />
 
 For this to equal <InlineMath math="x" /> for every <InlineMath math="x" />, **the coefficient of <InlineMath math="x" /> must be <InlineMath math="1" /> and the constant term must be <InlineMath math="0" />**: <InlineMath math="a^2=1" /> and <InlineMath math="(a+1)b=0" />. From <InlineMath math="a^2=1" /> there are two cases, <InlineMath math="a=1" /> or <InlineMath math="a=-1" />.
 
-# The case with coefficient one
+## The case with coefficient one
 
 If <InlineMath math="a=1" />, the second condition becomes <InlineMath math="2b=0" />, so **<InlineMath math="b" /> must be <InlineMath math="0" /> as well**. The function has to be <InlineMath math="f(x)=x" />.
 
@@ -20,9 +40,13 @@ m^2-8m+12&=0\\
 
 For <InlineMath math="m=6" />, <InlineMath math="b=0" />, so it's valid. For <InlineMath math="m=2" />, <InlineMath math="b=-4" />, which gives <InlineMath math="f(x)=x-4" /> and <InlineMath math="f\bigl(f(x)\bigr)=x-8" />. The value <InlineMath math="m=2" /> has to go.
 
-# The case with coefficient negative one
+## The case with coefficient negative one
 
-If <InlineMath math="a=-1" />, the second condition <InlineMath math="(a+1)b=0\cdot b=0" /> **always holds**, whatever <InlineMath math="b" /> is. For example, <InlineMath math="f(x)=-x+b" /> gives <InlineMath math="f\bigl(f(x)\bigr)=-(-x+b)+b=x" />.
+If <InlineMath math="a=-1" />, the second condition <InlineMath math="(a+1)b=0" /> **always holds**, whatever <InlineMath math="b" /> is. For example, <InlineMath math="f(x)=-x+b" /> gives the following.
+
+<BlockMath math="f\bigl(f(x)\bigr)=-(-x+b)+b=x" />
+
+Now find the values of <InlineMath math="m" /> that make the coefficient equal to <InlineMath math="-1" />.
 
 <BlockMath math="\begin{aligned}
 m^2-8m+13&=-1\\
@@ -62,15 +86,17 @@ The graph below gives another way to see the condition <InlineMath math="f\bigl(
   }}
 />
 
-# The product of all values
+The three lines that pass in the figure stay the same when reflected in <InlineMath math="y=x" />. The line for <InlineMath math="m=2" /> moves to <InlineMath math="y=x+4" /> under that reflection, so **only those three values of <InlineMath math="m" /> go into the product**.
+
+## The product of all values
 
 **All the values of <InlineMath math="m" /> that survive** are <InlineMath math="6" />, <InlineMath math="4+\sqrt2" />, and <InlineMath math="4-\sqrt2" />.
 
 <BlockMath math="6\cdot\left(4+\sqrt2\right)\left(4-\sqrt2\right)=6\cdot(16-2)=6\cdot14=84" />
 
-Check the product of the two roots from the second case with Vieta: the roots of <InlineMath math="m^2-8m+14=0" /> multiply to <InlineMath math="14" />, which matches.
+Check the product of the two roots from the second case with Vieta: in that case's quadratic, the roots multiply to its constant term, <InlineMath math="14" />, which matches.
 
-# The tempting wrong options
+## The tempting wrong options
 
 Each other option comes from **a skipped case or an untested candidate**.
 
@@ -79,4 +105,6 @@ Each other option comes from **a skipped case or an untested candidate**.
 - <InlineMath math="6" /> comes from skipping the case <InlineMath math="a=-1" />.
 - <InlineMath math="12" /> comes from skipping the case <InlineMath math="a=-1" /> and also keeping <InlineMath math="m=2" />.
 
-So the product of all possible values of <InlineMath math="m" /> is <InlineMath math="84" />.
+# Answer
+
+**The possible values of <InlineMath math="m" /> are <InlineMath math="6" />, <InlineMath math="4+\sqrt2" />, and <InlineMath math="4-\sqrt2" />, and their product is <InlineMath math="84" />**.

@@ -1,8 +1,26 @@
+# Given
+
+The function <InlineMath math="f" /> is defined for every real number. It is **odd**, meaning <InlineMath math="f(-x)=-f(x)" />, and **periodic with period <InlineMath math="4" />**, meaning <InlineMath math="f(x+4)=f(x)" />.
+
+An explicit formula is given on only one piece, **<InlineMath math="f(x)=x(2-x)" /> for <InlineMath math="0\le x\le2" />**.
+
+# Asked
+
+Whether each of four statements is true or false: the value of <InlineMath math="f(2027)" />, the number of solutions of <InlineMath math="f(x)=\tfrac12" /> on <InlineMath math="0\le x\le8" />, the link between <InlineMath math="f(x)" /> and <InlineMath math="f(x+2)" />, and whether <InlineMath math="g(x)=f(x+1)" /> is odd.
+
+# Solution
+
+> An odd function with period <InlineMath math="4" /> is completely fixed by its piece on <InlineMath math="0\le x\le2" />, because oddness mirrors that piece to the left and periodicity copies it along the whole number line.
+
 The three properties pin down <InlineMath math="f" /> on the whole number line. Here's the plan: use oddness to get a formula on <InlineMath math="-2\le x\le0" />, shift that formula by <InlineMath math="4" /> using periodicity, then **judge each statement with the formula that belongs to its piece**.
 
-# The formula over one period
+## The formula over one period
 
-For <InlineMath math="-2\le x\le0" />, the number <InlineMath math="-x" /> lies in <InlineMath math="0\le -x\le2" />, so oddness gives <InlineMath math="f(x)=-f(-x)=-(-x)(2+x)=x(2+x)" />. For <InlineMath math="2\le x\le4" />, the number <InlineMath math="x-4" /> lies in <InlineMath math="-2\le x-4\le0" />, so periodicity gives the formula below.
+For <InlineMath math="-2\le x\le0" />, the number <InlineMath math="-x" /> lies in <InlineMath math="0\le -x\le2" />, so oddness gives the formula on the left piece.
+
+<BlockMath math="f(x)=-f(-x)=-(-x)(2+x)=x(2+x)\qquad\text{for } -2\le x\le0" />
+
+For <InlineMath math="2\le x\le4" />, the number <InlineMath math="x-4" /> lies in <InlineMath math="-2\le x-4\le0" />, so periodicity gives the formula below.
 
 <BlockMath math="\begin{aligned}
 f(x)&=x(2-x)&&\text{for } 0\le x\le2\\
@@ -11,7 +29,7 @@ f(x)&=f(x-4)=(x-4)(x-2)&&\text{for } 2\le x\le4
 
 On <InlineMath math="0\le x\le2" /> both factors <InlineMath math="x" /> and <InlineMath math="2-x" /> are non-negative. On <InlineMath math="2\le x\le4" /> the factor <InlineMath math="x-4" /> is non-positive and <InlineMath math="x-2" /> is non-negative. So **<InlineMath math="f" /> is non-negative on the first half of each period and non-positive on the second half**.
 
-# The first statement
+## The first statement
 
 Divide <InlineMath math="2027" /> by the period <InlineMath math="4" />, then use the formula on <InlineMath math="2\le x\le4" />.
 
@@ -20,9 +38,13 @@ Divide <InlineMath math="2027" /> by the period <InlineMath math="4" />, then us
 f(2027)&=f(3)=(3-4)(3-2)=-1
 \end{aligned}" />
 
-Another route gives the same thing: <InlineMath math="f(3)=f(-1)=-f(1)=-1" />. The value <InlineMath math="1" /> comes from **forgetting that <InlineMath math="f" /> is odd**, that is, treating <InlineMath math="f(-1)" /> as <InlineMath math="f(1)" />. The first statement is false.
+Another route through oddness gives the same result.
 
-# The second statement
+<BlockMath math="f(3)=f(-1)=-f(1)=-1" />
+
+The value <InlineMath math="1" /> comes from **forgetting that <InlineMath math="f" /> is odd**, that is, treating <InlineMath math="f(-1)" /> as <InlineMath math="f(1)" />. The first statement is false.
+
+## The second statement
 
 On <InlineMath math="0\le x\le2" />, solve <InlineMath math="x(2-x)=\tfrac12" />.
 
@@ -32,7 +54,9 @@ x(2-x)&=\tfrac12\\
 x&=1\pm\tfrac{\sqrt2}{2}
 \end{aligned}" />
 
-Since <InlineMath math="\tfrac{\sqrt2}{2}" /> is less than <InlineMath math="1" />, both solutions lie inside <InlineMath math="0\le x\le2" />. Periodicity copies them to <InlineMath math="x=5\pm\tfrac{\sqrt2}{2}" /> in <InlineMath math="4\le x\le6" />. On <InlineMath math="2\le x\le4" /> and <InlineMath math="6\le x\le8" /> the values of <InlineMath math="f" /> are non-positive, so there are no solutions there. Careful: **a piece's formula only holds on its own piece**. The equation <InlineMath math="(x-4)(x-2)=\tfrac12" /> does have the roots <InlineMath math="x=3\pm\tfrac{\sqrt6}{2}" />, but <InlineMath math="\tfrac{\sqrt6}{2}" /> is more than <InlineMath math="1" />, so both roots fall outside <InlineMath math="2\le x\le4" /> and must be thrown out. That leaves exactly <InlineMath math="4" /> solutions, so the second statement is true.
+Since <InlineMath math="\tfrac{\sqrt2}{2}" /> is less than <InlineMath math="1" />, both solutions lie inside <InlineMath math="0\le x\le2" />. Periodicity copies them to <InlineMath math="x=5\pm\tfrac{\sqrt2}{2}" /> in <InlineMath math="4\le x\le6" />. On <InlineMath math="2\le x\le4" /> and <InlineMath math="6\le x\le8" /> the values of <InlineMath math="f" /> are non-positive, so there are no solutions there.
+
+Careful: **a piece's formula only holds on its own piece**. The valley formula, set equal to <InlineMath math="\tfrac12" />, does have the roots <InlineMath math="x=3\pm\tfrac{\sqrt6}{2}" />, but <InlineMath math="\tfrac{\sqrt6}{2}" /> is more than <InlineMath math="1" />, so both roots fall outside <InlineMath math="2\le x\le4" /> and must be thrown out. That leaves exactly <InlineMath math="4" /> solutions, so the second statement is true.
 
 The graph of <InlineMath math="f" /> below shows the four solutions. The line <InlineMath math="y=\tfrac12" /> only cuts **the hills above the <InlineMath math="x" />-axis**, twice on each hill, while the valleys below the axis never reach it.
 
@@ -66,7 +90,9 @@ The graph of <InlineMath math="f" /> below shows the four solutions. The line <I
   }}
 />
 
-# The third statement
+Count the marked points on the line <InlineMath math="y=\tfrac12" />, two on the first hill and two on the second. The valleys on <InlineMath math="2\le x\le4" /> and <InlineMath math="6\le x\le8" /> never rise above the axis, so the picture confirms that there are exactly <InlineMath math="4" /> solutions.
+
+## The third statement
 
 Check one full period. Both sides repeat every <InlineMath math="4" />, so **checking <InlineMath math="0\le x\le4" /> is enough**.
 
@@ -75,14 +101,16 @@ Check one full period. Both sides repeat every <InlineMath math="4" />, so **che
 2\le x\le4:&\quad f(x+2)=f(x-2)=(x-2)(4-x)=-(x-4)(x-2)=-f(x)
 \end{aligned}" />
 
-In the second row, <InlineMath math="x+2" /> is replaced by <InlineMath math="x-2" /> because the period is <InlineMath math="4" />, and <InlineMath math="x-2" /> lies in <InlineMath math="0\le x-2\le2" />. So <InlineMath math="f(x)+f(x+2)=0" /> for every real number <InlineMath math="x" />. The third statement is true.
+In the second row, <InlineMath math="x+2" /> is replaced by <InlineMath math="x-2" /> because the period is <InlineMath math="4" />, and <InlineMath math="x-2" /> lies in <InlineMath math="0\le x-2\le2" />. So <InlineMath math="f(x+2)=-f(x)" /> for every real number <InlineMath math="x" />, which means the two values always add up to zero. The third statement is true.
 
-# The fourth statement
+## The fourth statement
 
-An odd function <InlineMath math="g" /> must satisfy <InlineMath math="g(0)=-g(0)" />, so **an odd function has to be zero at zero**. Here <InlineMath math="g(0)=f(1)=1(2-1)=1" />, not <InlineMath math="0" />. So <InlineMath math="g" /> isn't odd. In fact, <InlineMath math="g" /> is even. Use oddness, then the result of the third statement with <InlineMath math="x=t-1" />.
+An odd function <InlineMath math="g" /> must satisfy <InlineMath math="g(0)=-g(0)" />, so **an odd function has to be zero at zero**. Here <InlineMath math="g(0)=f(1)" />, and the formula on the first piece gives <InlineMath math="f(1)=1" />, not <InlineMath math="0" />. So <InlineMath math="g" /> isn't odd. In fact, <InlineMath math="g" /> is even. Use oddness, then the result of the third statement with <InlineMath math="x=t-1" />.
 
 <BlockMath math="g(-t)=f(1-t)=-f(t-1)=f(t+1)=g(t)" />
 
 The fourth statement is false.
 
-So the first statement is **false**, the second is **true**, the third is **true**, and the fourth is **false**.
+# Answer
+
+**The first statement is false because <InlineMath math="f(2027)=-1" />, the second is true because there are exactly four solutions, the third is true because <InlineMath math="f(x+2)" /> is always the opposite of <InlineMath math="f(x)" />, and the fourth is false because <InlineMath math="g(0)=1" />**.

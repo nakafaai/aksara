@@ -1,8 +1,26 @@
+# Gegeben
+
+Die geometrische Folge <InlineMath math="u_1,u_2,u_3,\dots" /> hat einen **reellen Quotienten**, mit **<InlineMath math="u_3=-6" />** und **<InlineMath math="u_2+u_4=15" />**.
+
+Jede Aussage muss für **alle Folgen gelten, die beide Bedingungen erfüllen**, nicht nur für eine davon.
+
+# Gesucht
+
+Ob vier Aussagen wahr oder falsch sind, und zwar über die Summe der ersten <InlineMath math="5" /> Glieder, die Existenz einer unendlichen Summe, die Möglichkeit eines positiven Quotienten und die Möglichkeit eines positiven siebten Glieds.
+
+# Lösung
+
+> Lassen die Bedingungen zwei Quotienten zu, muss eine Aussage mit dem Wort **sicher** in beiden Folgen gelten, während eine Aussage mit den Worten **es gibt** nur in einer davon gelten muss.
+
 Die beiden Bedingungen legen nicht unbedingt nur eine Folge fest. Du gehst so vor: Schreibe <InlineMath math="u_2" /> und <InlineMath math="u_4" /> mit <InlineMath math="u_3" /> und dem Quotienten <InlineMath math="r" />, bestimme alle möglichen Quotienten und **prüfe jede Aussage an jeder passenden Folge**.
 
-# Den Quotienten bestimmen
+## Den Quotienten bestimmen
 
-In einer geometrischen Folge entsteht das nächste Glied durch Multiplizieren mit dem Quotienten. Also ist <InlineMath math="u_4=u_3r=-6r" /> und <InlineMath math="u_2=\tfrac{u_3}{r}=-\tfrac6r" />, wobei <InlineMath math="r\ne0" /> gilt, weil <InlineMath math="u_3\ne0" /> ist.
+In einer geometrischen Folge entsteht das nächste Glied durch Multiplizieren mit dem Quotienten. Also lassen sich die Glieder direkt vor und nach <InlineMath math="u_3" /> mit <InlineMath math="r" /> schreiben, wobei <InlineMath math="r\ne0" /> gilt, weil <InlineMath math="u_3\ne0" /> ist.
+
+<BlockMath math="u_4=u_3r=-6r\qquad u_2=\frac{u_3}{r}=-\frac6r" />
+
+Setze beide in die Bedingung <InlineMath math="u_2+u_4=15" /> ein, teile dann beide Seiten durch <InlineMath math="-6" /> und multipliziere mit <InlineMath math="2r" />.
 
 <BlockMath math="\begin{aligned}
 -\tfrac6r-6r&=15\\
@@ -34,7 +52,9 @@ Das Diagramm stellt beide Folgen nebeneinander. **Die ersten fünf Balken spiege
   valueLabel="Wert des Glieds"
 />
 
-# Die erste Aussage
+Der siebte Balken liegt bei beiden Folgen unter der Achse, und in beiden Folgen wechseln die Balken bei jedem Schritt das Vorzeichen, das Kennzeichen eines negativen Quotienten. Diese Beobachtung ist ein erster Hinweis für die dritte und vierte Aussage, die unten allgemein bewiesen werden.
+
+## Die erste Aussage
 
 Beachte, dass **die ersten <InlineMath math="5" /> Glieder beider Folgen dieselben Zahlen in umgekehrter Reihenfolge sind**. Ihre Summen müssen also gleich sein.
 
@@ -42,16 +62,22 @@ Beachte, dass **die ersten <InlineMath math="5" /> Glieder beider Folgen dieselb
 
 Die erste Aussage gilt für beide Folgen, sie ist also wahr.
 
-# Die zweite Aussage
+## Die zweite Aussage
 
 Eine geometrische Reihe hat nur dann einen unendlichen Summenwert, wenn <InlineMath math="|r|<1" /> ist. Die Folge mit <InlineMath math="r=-\tfrac12" /> hat tatsächlich den Wert <InlineMath math="\tfrac{-24}{1+\frac12}=-16" />. Aber auch die Folge mit <InlineMath math="r=-2" /> erfüllt beide Bedingungen, und ihre Glieder wachsen ohne Grenze. Weil **eine sichere Aussage für alle passenden Folgen gelten muss**, ist die zweite Aussage falsch.
 
-# Die dritte Aussage
+## Die dritte Aussage
 
 Für <InlineMath math="r>0" /> gilt <InlineMath math="r+\tfrac1r\ge2" />, denn <InlineMath math="(r-1)^2\ge0" /> ist gleichbedeutend mit <InlineMath math="r^2+1\ge2r" />, und dann teilst du durch das positive <InlineMath math="r" />. Also **kann <InlineMath math="r+\tfrac1r" /> für positives <InlineMath math="r" /> nicht <InlineMath math="-\tfrac52" /> sein**. Keine Folge hat einen positiven Quotienten, die dritte Aussage ist falsch.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
-Das siebte Glied ist <InlineMath math="u_7=u_3r^4=-6r^4" />. Eine gerade Potenz einer reellen Zahl ungleich null ist immer positiv, also **ist <InlineMath math="u_7" /> immer negativ**, egal welches Vorzeichen der Quotient hat. Es ist <InlineMath math="-96" /> für <InlineMath math="r=-2" /> und <InlineMath math="-\tfrac38" /> für <InlineMath math="r=-\tfrac12" />. Die vierte Aussage ist falsch.
+Das siebte Glied entsteht, wenn du <InlineMath math="u_3" /> noch viermal mit dem Quotienten multiplizierst.
 
-Die erste Aussage ist also **wahr**, die zweite, dritte und vierte sind **falsch**.
+<BlockMath math="u_7=u_3r^4=-6r^4" />
+
+Eine gerade Potenz einer reellen Zahl ungleich null ist immer positiv, also **ist <InlineMath math="u_7" /> immer negativ**, egal welches Vorzeichen der Quotient hat. Es ist <InlineMath math="-96" /> für <InlineMath math="r=-2" /> und <InlineMath math="-\tfrac38" /> für <InlineMath math="r=-\tfrac12" />. Die vierte Aussage ist falsch.
+
+# Antwort
+
+**Die Aussage, dass die ersten <InlineMath math="5" /> Glieder zusammen <InlineMath math="-\tfrac{33}{2}" /> ergeben, ist wahr, die Aussagen über eine sichere unendliche Summe, einen möglichen positiven Quotienten und ein mögliches positives siebtes Glied sind alle falsch**.

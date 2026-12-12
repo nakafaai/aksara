@@ -1,6 +1,20 @@
+# Given
+
+The number <InlineMath math="S" /> is a sum of <InlineMath math="2046" /> terms of the form <InlineMath math="d^{2024}" />, with <InlineMath math="d" /> running from <InlineMath math="1" /> to <InlineMath math="2046" />.
+
+Every term uses **the same exponent, <InlineMath math="2024" />**, and that exponent is divisible by <InlineMath math="4" />.
+
+# Asked
+
+The units digit of the sum <InlineMath math="S" />.
+
+# Solution
+
+> With an exponent that is a multiple of four, each term can only end in <InlineMath math="0" />, <InlineMath math="1" />, <InlineMath math="5" />, or <InlineMath math="6" />, so a block of ten terms contributes <InlineMath math="33" />, not <InlineMath math="45" />.
+
 The units digit of a sum **depends only on the units digits of its terms**. So you only need the units digit of each <InlineMath math="d^{2024}" />, add them up block by block over <InlineMath math="10" /> consecutive numbers, and then add the last block that isn't full.
 
-# Units digits of a power that is a multiple of four
+## Units digits of a power that is a multiple of four
 
 The exponent is <InlineMath math="2024=4\cdot 506" />, so <InlineMath math="d^{2024}=\left(d^4\right)^{506}" />. The units digit of <InlineMath math="d^4" /> is always <InlineMath math="0" />, <InlineMath math="1" />, <InlineMath math="5" />, or <InlineMath math="6" />, and a number ending in one of those four digits keeps that units digit at every power. That's why **the units digit of <InlineMath math="d^{2024}" /> equals the units digit of <InlineMath math="d^4" />**.
 
@@ -28,7 +42,9 @@ The chart below compares both patterns in one block. The line is the units digit
   valueLabel="Units digit"
 />
 
-# Full blocks and the leftover terms
+The bars sit far below the line at the digits <InlineMath math="7" />, <InlineMath math="8" />, and <InlineMath math="9" />. That is why **one block contributes <InlineMath math="33" />**, and this is the number you multiply by the count of full blocks.
+
+## Full blocks and the leftover terms
 
 The numbers <InlineMath math="1" /> to <InlineMath math="2040" /> form <InlineMath math="204" /> full blocks. What's left are **the last six terms** <InlineMath math="2041" /> to <InlineMath math="2046" />, whose units digits are <InlineMath math="1" /> to <InlineMath math="6" />.
 
@@ -40,12 +56,21 @@ The numbers <InlineMath math="1" /> to <InlineMath math="2040" /> form <InlineMa
 
 The units digit of <InlineMath math="6{,}757" /> is <InlineMath math="7" />, so the units digit of <InlineMath math="S" /> is <InlineMath math="7" />.
 
-# Checking with remainders
+## Checking with remainders
 
-Try a check with two remainders. The term <InlineMath math="d^{2024}" /> is odd exactly when <InlineMath math="d" /> is odd, and there are <InlineMath math="1{,}023" /> odd numbers from <InlineMath math="1" /> to <InlineMath math="2046" />, so <InlineMath math="S" /> is odd. From the table, every <InlineMath math="d" /> that isn't divisible by <InlineMath math="5" /> gives units digit <InlineMath math="1" /> or <InlineMath math="6" />, which means it **leaves remainder <InlineMath math="1" /> when divided by <InlineMath math="5" />**. There are <InlineMath math="2046-409=1{,}637" /> such terms, and <InlineMath math="1{,}637" /> leaves remainder <InlineMath math="2" /> when divided by <InlineMath math="5" />. The only odd units digit that leaves remainder <InlineMath math="2" /> when divided by <InlineMath math="5" /> is <InlineMath math="7" />, which matches.
+Try a check with two remainders. The term <InlineMath math="d^{2024}" /> is odd exactly when <InlineMath math="d" /> is odd, and there are <InlineMath math="1{,}023" /> odd numbers from <InlineMath math="1" /> to <InlineMath math="2046" />, so <InlineMath math="S" /> is odd.
 
-# Checking the other options
+From the table, every <InlineMath math="d" /> that isn't divisible by <InlineMath math="5" /> gives units digit <InlineMath math="1" /> or <InlineMath math="6" />, which means it **leaves remainder <InlineMath math="1" /> when divided by <InlineMath math="5" />**. There are <InlineMath math="2046-409=1{,}637" /> such terms, and <InlineMath math="1{,}637" /> leaves remainder <InlineMath math="2" /> when divided by <InlineMath math="5" />. The only odd units digit that leaves remainder <InlineMath math="2" /> when divided by <InlineMath math="5" /> is <InlineMath math="7" />, which matches.
 
-The option <InlineMath math="2" /> comes from **forgetting the last six terms**, so only <InlineMath math="204\cdot 33=6{,}732" /> gets counted. The option <InlineMath math="5" /> comes from the shortcut "one block adds up to <InlineMath math="45" />", but that shortcut only works for exponents that aren't multiples of four. The option <InlineMath math="6" /> comes from treating every <InlineMath math="d^{2024}" /> as ending in <InlineMath math="1" />, like <InlineMath math="d^0" />, so the sum becomes <InlineMath math="2046" />. The option <InlineMath math="1" /> comes from treating <InlineMath math="d^{2024}" /> as ending in the same digit as <InlineMath math="d" />, which really computes <InlineMath math="1+2+\cdots+2046=2{,}094{,}081" />.
+## Checking the other options
 
-So the units digit of <InlineMath math="S" /> is <InlineMath math="7" />.
+Each wrong option comes from one skipped step or one pattern used where it doesn't belong.
+
+- The option <InlineMath math="2" /> comes from **forgetting the last six terms**, so only <InlineMath math="204\cdot 33=6{,}732" /> gets counted.
+- The option <InlineMath math="5" /> comes from the shortcut "one block adds up to <InlineMath math="45" />", which gives <InlineMath math="204\cdot45+25=9{,}205" />, but that shortcut only works for exponents that aren't multiples of four.
+- The option <InlineMath math="6" /> comes from treating every <InlineMath math="d^{2024}" /> as ending in <InlineMath math="1" />, like <InlineMath math="d^0" />, so the sum becomes <InlineMath math="2046" />.
+- The option <InlineMath math="1" /> comes from treating <InlineMath math="d^{2024}" /> as ending in the same digit as <InlineMath math="d" />, which really adds the numbers <InlineMath math="1" /> to <InlineMath math="2046" /> and gets <InlineMath math="2{,}094{,}081" />.
+
+# Answer
+
+**The units digit of the sum of the <InlineMath math="2024" />th powers of <InlineMath math="1" /> to <InlineMath math="2046" /> is <InlineMath math="7" />**.

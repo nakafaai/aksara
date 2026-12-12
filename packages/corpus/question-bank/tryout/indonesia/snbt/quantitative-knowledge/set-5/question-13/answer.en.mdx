@@ -1,8 +1,22 @@
+# Given
+
+The net of a regular square pyramid is **a square base with side <InlineMath math="6\text{ cm}" />** and four congruent isosceles triangles attached to its sides. Laid flat, the four triangle tips are the corners of **a large square with area <InlineMath math="128\text{ cm}^2" />**.
+
+# Asked
+
+The volume of the pyramid you get by folding the net.
+
+# Solution
+
+> The height of a side triangle is the hypotenuse of a right triangle inside the pyramid, so the pyramid's height is always shorter than that triangle height.
+
 The volume of a pyramid needs its height, but a net only shows flat faces. The plan: read the net to get **the height of each side triangle**, then fold the pyramid and turn that triangle height into the height of the pyramid.
 
-# Reading the net
+## Reading the net
 
-Let <InlineMath math="O" /> be the centre of the square base and let <InlineMath math="s" /> be the height of each side triangle, the distance from the triangle's tip to the base side it's attached to. In the flat net, each tip lies on the line through <InlineMath math="O" /> that's perpendicular to that side. So **the distance from a tip to <InlineMath math="O" /> is half the base side plus <InlineMath math="s" />**, which is <InlineMath math="3+s" />. The four tips are the same distance from <InlineMath math="O" /> in four perpendicular directions, so that distance is half the diagonal of the big square.
+Let <InlineMath math="O" /> be the centre of the square base and let <InlineMath math="s" /> be the height of each side triangle, the distance from the triangle's tip to the base side it's attached to. In the flat net, each tip lies on the line through <InlineMath math="O" /> that's perpendicular to that side.
+
+So **the distance from a tip to <InlineMath math="O" /> is half the base side plus <InlineMath math="s" />**, which is <InlineMath math="3+s" />. The four tips are the same distance from <InlineMath math="O" /> in four perpendicular directions, so that distance is half the diagonal of the big square.
 
 The net below shows that distance. Going from the centre <InlineMath math="O" /> to the tip of the top triangle, you pass **half the base side, <InlineMath math="3" />, and then the triangle height <InlineMath math="s" />**, and the four tips form the dashed big square.
 
@@ -10,6 +24,7 @@ The net below shows that distance. Going from the centre <InlineMath math="O" />
   title={<>The pyramid's net laid flat</>}
   description={<>The square base has side <InlineMath math="6" /> and centre <InlineMath math="O" />, with four isosceles triangles attached to its sides. The tips of the four triangles are the corners of a big square whose diagonals pass through <InlineMath math="O" />. The distance from <InlineMath math="O" /> to each tip is <InlineMath math="3+s" />, half the diagonal of the big square.</>}
   labels={{
+    side: <InlineMath math="6\text{ cm}" />,
     o: <InlineMath math="O" />,
     half: <InlineMath math="3" />,
     s: <InlineMath math="s" />,
@@ -30,6 +45,7 @@ The net below shows that distance. Going from the centre <InlineMath math="O" />
       { id: "center", kind: "point", appearance: "reference", at: { x: 0, y: 0 } },
     ],
     labels: [
+      { key: "side", objectId: "base", at: { x: 0, y: -3 }, placement: "above" },
       { key: "o", objectId: "center", at: { x: 0, y: 0 }, placement: "below-right" },
       { key: "half", objectId: "to-side", at: { x: 0, y: 1.5 }, placement: "right" },
       { key: "s", objectId: "slant", at: { x: 0, y: 5.5 }, placement: "right" },
@@ -37,7 +53,9 @@ The net below shows that distance. Going from the centre <InlineMath math="O" />
   }}
 />
 
-# The height of each side triangle
+The thick segment and the answer segment join up into half a diagonal of the large square. So once the area gives you that diagonal, **the triangle height <InlineMath math="s" /> is half the diagonal minus <InlineMath math="3" />**.
+
+## The height of each side triangle
 
 A square's area is **half the square of its diagonal**. From the area <InlineMath math="128\text{ cm}^2" /> you can get the diagonal.
 
@@ -49,22 +67,28 @@ d&=16\\
 s&=5
 \end{aligned}" />
 
-# The pyramid's height and volume
+## Height and volume of the pyramid
 
-After folding, the apex <InlineMath math="T" /> sits right above <InlineMath math="O" />. Let <InlineMath math="M" /> be the midpoint of one base side. Triangle <InlineMath math="TOM" /> has its right angle at <InlineMath math="O" />, with <InlineMath math="OM=3" /> and <InlineMath math="TM=s=5" />. So **the height of a side triangle is the hypotenuse, not the pyramid's height**.
+After folding, the apex <InlineMath math="T" /> sits right above <InlineMath math="O" />. Let <InlineMath math="M" /> be the midpoint of one base side. Triangle <InlineMath math="TOM" /> has its right angle at <InlineMath math="O" />, with <InlineMath math="OM=3" /> and <InlineMath math="TM=5" />. So **the height of a side triangle is the hypotenuse, not the pyramid's height**.
 
 <BlockMath math="\begin{aligned}
 TO&=\sqrt{5^2-3^2}=4\text{ cm}\\
 V&=\tfrac13\cdot6^2\cdot4=48\text{ cm}^3
 \end{aligned}" />
 
-Check the slant edge two ways. From a side triangle, the edge is <InlineMath math="\sqrt{5^2+3^2}=\sqrt{34}" />. From the pyramid's height and half the base diagonal <InlineMath math="3\sqrt2" />, the edge is <InlineMath math="\sqrt{4^2+18}=\sqrt{34}" />. They match, so the measurements fit together.
+Check the slant edge two ways, from a side triangle and from the pyramid's height together with half the base diagonal <InlineMath math="3\sqrt2" />.
 
-# Why the other options are wrong
+<BlockMath math="\sqrt{5^2+3^2}=\sqrt{34},\qquad\sqrt{4^2+\left(3\sqrt2\right)^2}=\sqrt{34}" />
+
+They match, so the measurements fit together.
+
+## Why the other options are wrong
 
 - <InlineMath math="12\sqrt{55}\text{ cm}^3" /> comes from taking the distance <InlineMath math="8" /> as <InlineMath math="s" /> **without subtracting half the base side**.
 - <InlineMath math="60\text{ cm}^3" /> uses the side triangle's height <InlineMath math="5" /> as the pyramid's height.
 - <InlineMath math="144\text{ cm}^3" /> forgets the factor <InlineMath math="\tfrac13" /> in the pyramid volume formula.
-- <InlineMath math="12\sqrt7\text{ cm}^3" /> subtracts half the base diagonal from <InlineMath math="s" />, as if <InlineMath math="s" /> were the slant edge: <InlineMath math="\sqrt{25-18}=\sqrt7" />.
+- <InlineMath math="12\sqrt7\text{ cm}^3" /> subtracts half the base diagonal from <InlineMath math="s" />, as if <InlineMath math="s" /> were the slant edge: <InlineMath math="\sqrt{25-18}" />.
 
-So the volume of the pyramid is <InlineMath math="48\text{ cm}^3" />.
+# Answer
+
+**The volume of the pyramid is <InlineMath math="48\text{ cm}^3" />, with a pyramid height of <InlineMath math="4\text{ cm}" />**.

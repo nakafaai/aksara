@@ -1,14 +1,26 @@
+# Diketahui
+
+Pasangan bilangan bulat positif <InlineMath math="(a,b)" /> harus memenuhi dua syarat, yaitu **bilangan pertama lebih kecil**, <InlineMath math="a<b" />, dan **KPK keduanya tepat <InlineMath math="360" />**. Jawabannya ditulis sebagai bilangan bulat.
+
+# Ditanyakan
+
+Banyak pasangan <InlineMath math="(a,b)" /> yang memenuhi kedua syarat itu.
+
+# Penyelesaian
+
+> KPK bekerja terpisah pada setiap faktor prima, jadi hitung pilihan pangkat per faktor lalu kalikan. Separuhnya baru diambil setelah satu pasangan kembar <InlineMath math="(360,360)" /> dibuang.
+
 Kamu perlu menghitung pasangan <InlineMath math="(a,b)" /> dengan <InlineMath math="\text{KPK}(a,b)=360" />, tetapi hanya yang <InlineMath math="a<b" />. Rencananya, hitung dulu **semua pasangan berurutan** tanpa syarat <InlineMath math="a<b" />, lalu pakai kesimetrisan untuk mengambil separuhnya dengan benar.
 
-# Menguraikan KPK per faktor prima
+## Menguraikan KPK per faktor prima
 
-Faktorkan <InlineMath math="360=2^3\cdot 3^2\cdot 5" />. Karena <InlineMath math="360" /> adalah kelipatan <InlineMath math="a" /> dan <InlineMath math="b" />, keduanya pembagi <InlineMath math="360" />. Tulis keduanya dalam faktor prima.
+Faktorkan <InlineMath math="360" /> menjadi <InlineMath math="2^3\cdot 3^2\cdot 5" />. Karena <InlineMath math="360" /> adalah kelipatan <InlineMath math="a" /> dan <InlineMath math="b" />, keduanya pembagi <InlineMath math="360" />. Tulis keduanya dalam faktor prima.
 
 <BlockMath math="a=2^{x_1}3^{y_1}5^{z_1},\qquad b=2^{x_2}3^{y_2}5^{z_2}" />
 
 KPK mengambil **pangkat terbesar dari setiap faktor prima**. Jadi syarat <InlineMath math="\text{KPK}(a,b)=360" /> sama dengan tiga syarat yang terpisah: <InlineMath math="\max(x_1,x_2)=3" />, <InlineMath math="\max(y_1,y_2)=2" />, dan <InlineMath math="\max(z_1,z_2)=1" />.
 
-# Menghitung pasangan pangkat
+## Menghitung pasangan pangkat
 
 Untuk faktor <InlineMath math="2" />, setiap pangkat boleh <InlineMath math="0" /> sampai <InlineMath math="3" />, jadi ada <InlineMath math="4\cdot 4=16" /> pasangan. Buang yang pangkat terbesarnya belum mencapai <InlineMath math="3" />, yaitu yang keduanya paling besar <InlineMath math="2" />: ada <InlineMath math="3\cdot 3=9" />. Cara yang sama berlaku untuk faktor <InlineMath math="3" /> dan <InlineMath math="5" />.
 
@@ -18,7 +30,7 @@ Untuk faktor <InlineMath math="2" />, setiap pangkat boleh <InlineMath math="0" 
 \text{faktor } 5 &: 4-1=3
 \end{aligned}" />
 
-Ketiga pilihan itu bebas satu sama lain, jadi **aturan perkalian** memberi <InlineMath math="7\cdot 5\cdot 3=105" /> pasangan berurutan <InlineMath math="(a,b)" />. Angka ini masih memuat <InlineMath math="(a,b)" /> dan <InlineMath math="(b,a)" /> sebagai dua pasangan, juga pasangan dengan <InlineMath math="a=b" />.
+Ketiga pilihan itu bebas satu sama lain, jadi **aturan perkalian** memberi <InlineMath math="105" /> pasangan berurutan <InlineMath math="(a,b)" />, yaitu hasil kali <InlineMath math="7\cdot 5\cdot 3" />. Angka ini masih memuat <InlineMath math="(a,b)" /> dan <InlineMath math="(b,a)" /> sebagai dua pasangan, juga pasangan dengan <InlineMath math="a=b" />.
 
 Grafik berikut membandingkan semua pasangan pangkat dengan pasangan yang pangkat terbesarnya tepat sama dengan pangkat di <InlineMath math="360" />. **Hasil kali ketiga batang yang memenuhi**, <InlineMath math="7\cdot5\cdot3" />, adalah banyak pasangan berurutan.
 
@@ -34,16 +46,20 @@ Grafik berikut membandingkan semua pasangan pangkat dengan pasangan yang pangkat
   valueLabel="Banyak pasangan"
 />
 
-# Syarat urutan pasangan
+Selisih tinggi kedua batang pada setiap faktor adalah pasangan pangkat yang gagal mencapai pangkat terbesar. Hanya batang yang memenuhi, yaitu <InlineMath math="7" />, <InlineMath math="5" />, dan <InlineMath math="3" />, yang masuk ke perkalian <InlineMath math="105" />.
 
-Pasangan dengan <InlineMath math="a=b" /> hanya mungkin kalau <InlineMath math="\text{KPK}(a,a)=a=360" />, jadi **hanya ada satu pasangan kembar**, yaitu <InlineMath math="(360,360)" />. Sisanya <InlineMath math="104" /> pasangan dengan <InlineMath math="a\ne b" />. Pasangan itu datang berdua-dua, <InlineMath math="(a,b)" /> dan <InlineMath math="(b,a)" />, dan tepat satu dari setiap dua memenuhi <InlineMath math="a<b" />.
+## Syarat urutan pasangan
+
+Pasangan dengan <InlineMath math="a=b" /> hanya mungkin kalau <InlineMath math="\text{KPK}(a,a)" />, yang tidak lain adalah <InlineMath math="a" /> sendiri, bernilai <InlineMath math="360" />, jadi **hanya ada satu pasangan kembar**, yaitu <InlineMath math="(360,360)" />. Sisanya <InlineMath math="104" /> pasangan dengan <InlineMath math="a\ne b" />. Pasangan itu datang berdua-dua, <InlineMath math="(a,b)" /> dan <InlineMath math="(b,a)" />, dan tepat satu dari setiap dua memenuhi <InlineMath math="a<b" />.
 
 <BlockMath math="\frac{105-1}{2}=52" />
 
-# Pemeriksaan dengan contoh kecil
+## Pemeriksaan dengan contoh kecil
 
-Coba cara yang sama untuk <InlineMath math="\text{KPK}(a,b)=12=2^2\cdot 3" />. Rumusnya memberi <InlineMath math="5\cdot 3=15" /> pasangan berurutan, jadi <InlineMath math="\tfrac{15-1}{2}=7" /> pasangan dengan <InlineMath math="a<b" />. Daftarnya memang tujuh: <InlineMath math="(1,12)" />, <InlineMath math="(2,12)" />, <InlineMath math="(3,12)" />, <InlineMath math="(4,12)" />, <InlineMath math="(6,12)" />, <InlineMath math="(3,4)" />, dan <InlineMath math="(4,6)" />. Jadi **cara menghitungnya terbukti cocok**.
+Coba cara yang sama untuk <InlineMath math="\text{KPK}(a,b)=12" />, dengan <InlineMath math="12=2^2\cdot 3" />. Rumusnya memberi <InlineMath math="5\cdot 3=15" /> pasangan berurutan, jadi <InlineMath math="\tfrac{15-1}{2}=7" /> pasangan dengan <InlineMath math="a<b" />. Daftarnya memang tujuh: <InlineMath math="(1,12)" />, <InlineMath math="(2,12)" />, <InlineMath math="(3,12)" />, <InlineMath math="(4,12)" />, <InlineMath math="(6,12)" />, <InlineMath math="(3,4)" />, dan <InlineMath math="(4,6)" />. Jadi **cara menghitungnya terbukti cocok**.
 
 Kesalahan yang sering muncul adalah menjawab <InlineMath math="105" /> karena lupa syarat <InlineMath math="a<b" />, atau membagi <InlineMath math="105" /> dengan <InlineMath math="2" /> tanpa membuang pasangan kembar lebih dulu.
 
-Jadi, ada <InlineMath math="52" /> pasangan <InlineMath math="(a,b)" /> dengan <InlineMath math="a<b" /> dan <InlineMath math="\text{KPK}(a,b)=360" />.
+# Jawaban
+
+**Ada <InlineMath math="52" /> pasangan bilangan bulat positif <InlineMath math="(a,b)" /> dengan <InlineMath math="a<b" /> dan <InlineMath math="\text{KPK}(a,b)=360" />**.

@@ -1,10 +1,22 @@
+# Given
+
+The number <InlineMath math="24" /> is written as a sum of **at least two positive integers that are all different**. Any number of terms is allowed, and what you compare is the product of the terms.
+
+# Asked
+
+The largest possible product of the terms in that sum.
+
+# Solution
+
+> A product grows fastest when there are as many terms as possible and they sit close together, yet the different-terms rule forbids two equal terms even when they would differ by only one.
+
 Without the "different" condition, the largest product comes from as many <InlineMath math="3" />s as possible, <InlineMath math="3^8=6{,}561" />. But here **every term has to be different**, so that's not allowed. The plan: get rid of the term <InlineMath math="1" />, find the largest possible number of terms, then compare every arrangement that's left.
 
-# A term of one never helps
+## A term of one never raises the product
 
 Suppose there's a term <InlineMath math="1" />. Add that <InlineMath math="1" /> to the largest term <InlineMath math="a" />. The sum stays <InlineMath math="24" />, the term <InlineMath math="a+1" /> is still different from the others because it's bigger than all of them, and the product goes up because <InlineMath math="a\cdot1<a+1" />. So **the best arrangement has no term <InlineMath math="1" />**.
 
-# The largest number of terms
+## The largest number of terms
 
 The smallest different terms starting from <InlineMath math="2" /> are <InlineMath math="2,3,4,\dots" />. Add them until the sum passes <InlineMath math="24" />.
 
@@ -13,9 +25,9 @@ The smallest different terms starting from <InlineMath math="2" /> are <InlineMa
 2+3+4+5+6+7&=27>24
 \end{aligned}" />
 
-So there are at most **five terms**. If you use five terms, the smallest must be <InlineMath math="2" />, because five different numbers that are all at least <InlineMath math="3" /> add up to at least <InlineMath math="3+4+5+6+7=25" />.
+So there are at most **five terms**. If you use five terms, the smallest must be <InlineMath math="2" />, because five different numbers that are all at least <InlineMath math="3" /> add up to at least <InlineMath math="25" />, the sum of <InlineMath math="3" /> through <InlineMath math="7" />.
 
-# Comparing the five term arrangements
+## Comparing the five term arrangements
 
 Starting from <InlineMath math="2,3,4,5,6" />, there's <InlineMath math="24-20=4" /> left to hand out without making two terms equal. There are only five arrangements.
 
@@ -31,11 +43,11 @@ The largest product appears when **the terms are as close to each other as possi
 
 <BlockMath math="2\cdot4\cdot5\cdot6\cdot7=1{,}680" />
 
-# Checking arrangements with fewer terms
+## Checking arrangements with fewer terms
 
 With four terms, the best arrangement is <InlineMath math="4,5,7,8" /> with product <InlineMath math="1{,}120" />, and with three terms it's <InlineMath math="7,8,9" /> with product <InlineMath math="504" />. **Both are smaller**, so <InlineMath math="1{,}680" /> really is the largest.
 
-The chart below compares the best product for each number of terms. **The five-term bar is the tallest**, so adding terms up to five really pays off, as long as the terms stay different and close together.
+The chart below compares the best product for each number of terms.
 
 <Chart
   title={<>Largest product by the number of different terms</>}
@@ -46,11 +58,15 @@ The chart below compares the best product for each number of terms. **The five-t
   valueLabel="Product"
 />
 
-# The tempting wrong options
+**The five-term bar is the tallest**, and the bars climb steeply from <InlineMath math="504" /> to <InlineMath math="1{,}120" /> and then to <InlineMath math="1{,}680" />. So adding terms up to five really pays off, as long as the terms stay different and close together.
+
+## The tempting wrong options
 
 - <InlineMath math="2{,}160" /> hands the leftover <InlineMath math="4" /> to the four smallest terms and gets <InlineMath math="3,4,5,6,6" />. The product is big, but **the <InlineMath math="6" /> appears twice**, which breaks the "different" condition.
 - <InlineMath math="1{,}200" /> puts the whole leftover <InlineMath math="4" /> on the largest term, which spreads the terms apart.
 - <InlineMath math="1{,}120" /> uses only four terms, even though five still fit.
 - <InlineMath math="1{,}080" /> uses a term <InlineMath math="1" /> to get six terms, <InlineMath math="1,2,3,4,5,9" />. The term <InlineMath math="1" /> adds nothing to the product.
 
-So the largest possible product is <InlineMath math="1{,}680" />.
+# Answer
+
+**The largest possible product is <InlineMath math="1{,}680" />, from the terms <InlineMath math="2,4,5,6,7" />**.

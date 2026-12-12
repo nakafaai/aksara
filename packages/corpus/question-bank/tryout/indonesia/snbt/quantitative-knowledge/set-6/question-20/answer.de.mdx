@@ -1,6 +1,22 @@
+# Gegeben
+
+Eine arithmetische Folge hat **das dritte Glied <InlineMath math="24" />** und **das achte Glied <InlineMath math="59" />**. Ein Glied zählt nur, wenn es drei Bedingungen zugleich erfüllt.
+
+- Sein Wert ist **größer als <InlineMath math="100" /> und kleiner als <InlineMath math="1{.}000" />**.
+- Sein Wert ist **durch <InlineMath math="4" /> teilbar**.
+- Sein Wert ist **nicht durch <InlineMath math="3" /> teilbar**.
+
+# Gesucht
+
+Die Anzahl der Glieder der Folge, die alle drei Bedingungen erfüllen.
+
+# Lösung
+
+> Durch <InlineMath math="4" />, aber nicht durch <InlineMath math="3" /> teilbar heißt Vielfache von <InlineMath math="4" /> minus Vielfache von <InlineMath math="12" />. Beide Zählungen gelingen am leichtesten über die Nummern der Glieder, nicht über ihre Werte.
+
 Gezählt werden die Glieder, die drei Bedingungen zugleich erfüllen: zwischen <InlineMath math="100" /> und <InlineMath math="1{.}000" />, ein Vielfaches von <InlineMath math="4" /> und kein Vielfaches von <InlineMath math="3" />. Der Plan: Bestimme die Formel für das <InlineMath math="n" />-te Glied, mach aus jeder Bedingung **eine Bedingung an die Gliednummer <InlineMath math="n" />** und zähle dann die Vielfachen von <InlineMath math="4" /> minus die Vielfachen von <InlineMath math="12" />.
 
-# Die Formel für die Glieder bestimmen
+## Die Formel für die Glieder bestimmen
 
 Vom dritten bis zum achten Glied sind es <InlineMath math="5" /> Schritte der Differenz <InlineMath math="d" />. Kennst du <InlineMath math="d" />, gehst du vom dritten Glied zwei Schritte zurück und **erhältst das erste Glied**.
 
@@ -11,9 +27,9 @@ u_1 &= 24-2\cdot7=10 \\
 u_n &= 10+7(n-1)=7n+3
 \end{aligned}" />
 
-# Den Bereich der Gliednummern bestimmen
+## Den Bereich der Gliednummern bestimmen
 
-Die Bedingung <InlineMath math="100<u_n<1{.}000" /> gilt für ganzzahlige Gliednummern <InlineMath math="n" />, also **nimmst du die ganzen Zahlen innerhalb der Grenzen**.
+Die Bedingung, dass das Glied zwischen <InlineMath math="100" /> und <InlineMath math="1{.}000" /> liegt, gilt für ganzzahlige Gliednummern <InlineMath math="n" />, also **nimmst du die ganzen Zahlen innerhalb der Grenzen**.
 
 <BlockMath math="\begin{aligned}
 100<7n+3<1{.}000 \\
@@ -23,21 +39,33 @@ Die Bedingung <InlineMath math="100<u_n<1{.}000" /> gilt für ganzzahlige Gliedn
 
 Prüfe die Ränder: <InlineMath math="u_{13}=94" /> ist zu klein, <InlineMath math="u_{14}=101" /> liegt drin, <InlineMath math="u_{142}=997" /> liegt drin, und <InlineMath math="u_{143}=1{.}004" /> ist zu groß.
 
-# Die Vielfachen von vier finden
+## Die Vielfachen von vier finden
 
-Schreibe <InlineMath math="7n+3=8n+4-(n+1)" />. Der Teil <InlineMath math="8n+4" /> ist immer durch <InlineMath math="4" /> teilbar, also ist **<InlineMath math="u_n" /> genau dann durch <InlineMath math="4" /> teilbar, wenn <InlineMath math="n+1" /> es ist**, also für <InlineMath math="n=3,7,11,\dots" />. Zwischen <InlineMath math="14" /> und <InlineMath math="142" /> sind das die Nummern <InlineMath math="15,19,\dots,139" />.
+Schreibe das allgemeine Glied so um.
+
+<BlockMath math="7n+3=8n+4-(n+1)" />
+
+Der Teil <InlineMath math="8n+4" /> ist immer durch <InlineMath math="4" /> teilbar, also ist **<InlineMath math="u_n" /> genau dann durch <InlineMath math="4" /> teilbar, wenn <InlineMath math="n+1" /> es ist**, also für <InlineMath math="n=3,7,11,\dots" />.
+
+Zwischen <InlineMath math="14" /> und <InlineMath math="142" /> sind das die Nummern <InlineMath math="15,19,\dots,139" />.
 
 <BlockMath math="\text{Anzahl}=\frac{139-15}{4}+1=32" />
 
-Zum Beispiel ist <InlineMath math="u_{15}=108=4\cdot27" />.
+Zum Beispiel ist <InlineMath math="u_{15}=108" />, also <InlineMath math="4\cdot27" />.
 
-# Die Vielfachen von drei entfernen
+## Die Vielfachen von drei entfernen
 
-Ein Glied, das durch <InlineMath math="4" /> und durch <InlineMath math="3" /> teilbar ist, ist ein Vielfaches von <InlineMath math="12" />. Für die Bedingung mit <InlineMath math="3" /> schreibst du <InlineMath math="7n+3=6n+3+n" />. Der Teil <InlineMath math="6n+3" /> ist immer ein Vielfaches von <InlineMath math="3" />, also ist <InlineMath math="u_n" /> genau dann ein Vielfaches von <InlineMath math="3" />, wenn <InlineMath math="n" /> es ist. Unter den Nummern <InlineMath math="15,19,23,27,\dots" /> ist **jede dritte ein Vielfaches von <InlineMath math="3" />**, beginnend bei <InlineMath math="15" />: also <InlineMath math="15,27,39,\dots,135" />.
+Ein Glied, das durch <InlineMath math="4" /> und durch <InlineMath math="3" /> teilbar ist, ist ein Vielfaches von <InlineMath math="12" />. Für die Bedingung mit <InlineMath math="3" /> schreibst du das allgemeine Glied so.
+
+<BlockMath math="7n+3=6n+3+n" />
+
+Der Teil <InlineMath math="6n+3" /> ist immer ein Vielfaches von <InlineMath math="3" />, also ist <InlineMath math="u_n" /> genau dann ein Vielfaches von <InlineMath math="3" />, wenn <InlineMath math="n" /> es ist.
+
+Unter den Nummern <InlineMath math="15,19,23,27,\dots" /> ist **jede dritte ein Vielfaches von <InlineMath math="3" />**, beginnend bei <InlineMath math="15" />: also <InlineMath math="15,27,39,\dots,135" />.
 
 <BlockMath math="\text{Anzahl}=\frac{135-15}{12}+1=11" />
 
-Zum Beispiel ist <InlineMath math="u_{15}=108=12\cdot9" /> und <InlineMath math="u_{135}=948=12\cdot79" />.
+Zum Beispiel ist <InlineMath math="u_{15}=108" />, also <InlineMath math="12\cdot9" />, und <InlineMath math="u_{135}=948" />, also <InlineMath math="12\cdot79" />.
 
 <BlockMath math="\text{Antwort}=32-11=21" />
 
@@ -52,6 +80,12 @@ Das Diagramm siebt die Glieder schrittweise aus. Von den <InlineMath math="129" 
   valueLabel="Anzahl der Glieder"
 />
 
-Prüfe das am Muster: Teile die <InlineMath math="32" /> Nummern in Dreiergruppen, dann ist die erste Nummer jeder Gruppe ein Vielfaches von drei. Es gibt <InlineMath math="10" /> volle Gruppen und zwei übrige Nummern, <InlineMath math="135" /> und <InlineMath math="139" />. Davon ist nur <InlineMath math="135" /> ein Vielfaches von drei, also ergibt sich <InlineMath math="10+1=11" />, passend zur Zählung oben. Ein häufiger Fehler ist, die Vielfachen von <InlineMath math="12" /> nicht abzuziehen, dann kommt <InlineMath math="32" /> heraus.
+Der letzte Balken ist die Differenz aus dem zweiten und dem dritten, denn die Vielfachen von <InlineMath math="12" /> sind der Teil der Vielfachen von <InlineMath math="4" />, der wegfallen muss. Diese Differenz <InlineMath math="32-11" /> ist die Antwort.
 
-Die Anzahl der Glieder, die alle Bedingungen erfüllen, ist also <InlineMath math="21" />.
+Prüfe das am Muster: Teile die <InlineMath math="32" /> Nummern in Dreiergruppen, dann ist die erste Nummer jeder Gruppe ein Vielfaches von drei. Es gibt <InlineMath math="10" /> volle Gruppen und zwei übrige Nummern, <InlineMath math="135" /> und <InlineMath math="139" />. Davon ist nur <InlineMath math="135" /> ein Vielfaches von drei, also ergibt sich <InlineMath math="10+1=11" />, passend zur Zählung oben.
+
+Ein häufiger Fehler ist, die Vielfachen von <InlineMath math="12" /> nicht abzuziehen, dann kommt <InlineMath math="32" /> heraus.
+
+# Antwort
+
+**Es gibt <InlineMath math="21" /> Glieder von <InlineMath math="u_n=7n+3" /> zwischen <InlineMath math="100" /> und <InlineMath math="1{.}000" />, die durch <InlineMath math="4" />, aber nicht durch <InlineMath math="3" /> teilbar sind**.

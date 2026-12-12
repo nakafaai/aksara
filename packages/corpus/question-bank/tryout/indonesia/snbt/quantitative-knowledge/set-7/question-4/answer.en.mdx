@@ -1,8 +1,24 @@
+# Given
+
+The real number <InlineMath math="x" /> satisfies the exponential equation below.
+
+<BlockMath math="2^{x+1}=3^{x-1}" />
+
+The five options are intervals **packed closely around <InlineMath math="4" /> to <InlineMath math="5" />**, so the position of <InlineMath math="x" /> has to be pinned down to within half a unit.
+
+# Asked
+
+The interval that contains the value of <InlineMath math="x" /> solving the equation.
+
+# Solution
+
+> To test a fractional boundary such as <InlineMath math="4.5" />, square both sides of the comparison. Positive numbers keep their order after squaring, while a two-decimal log estimate can push the result across the boundary.
+
 The two sides have different bases, so first turn the equation into a single power, <InlineMath math="\left(\tfrac32\right)^x=6" />. The options sit close together, so rough log values can mislead you. That's why **you place <InlineMath math="x" /> by comparing whole numbers exactly**.
 
-# Getting a single base
+## Getting a single base
 
-The rule <InlineMath math="a^{m+n}=a^m\cdot a^n" /> splits both sides: <InlineMath math="2^{x+1}=2\cdot2^x" /> and <InlineMath math="3^{x-1}=\frac{3^x}{3}" />. Collect the powers of <InlineMath math="x" /> on one side.
+The rule <InlineMath math="a^{m+n}=a^m a^n" /> splits both sides: <InlineMath math="2^{x+1}=2\cdot2^x" /> and <InlineMath math="3^{x-1}=\tfrac{3^x}{3}" />. Collect the powers of <InlineMath math="x" /> on one side.
 
 <BlockMath math="\begin{aligned}
 2\cdot2^x&=\frac{3^x}{3}\\
@@ -12,7 +28,7 @@ The rule <InlineMath math="a^{m+n}=a^m\cdot a^n" /> splits both sides: <InlineMa
 
 So <InlineMath math="x=\log_{3/2}6" />. The base <InlineMath math="\tfrac32" /> is bigger than <InlineMath math="1" />, so **the bigger <InlineMath math="x" /> is, the bigger <InlineMath math="\left(\tfrac32\right)^x" /> gets**. To locate <InlineMath math="x" />, compare a few powers of <InlineMath math="\tfrac32" /> with <InlineMath math="6" />.
 
-# Whole number bounds
+## Whole number bounds
 
 Work out the fourth and fifth powers, then compare each fraction with <InlineMath math="6" /> by cross-multiplying.
 
@@ -23,7 +39,7 @@ Work out the fourth and fifth powers, then compare each fraction with <InlineMat
 
 The fourth power is still below <InlineMath math="6" /> and the fifth is already above it, so **<InlineMath math="x" /> lies between <InlineMath math="4" /> and <InlineMath math="5" />**.
 
-# Comparing with four and a half
+## Comparing with four and a half
 
 Now test <InlineMath math="x=4.5" />. A half power is hard to compute directly, so **square both numbers you're comparing**. Both are positive, so the order doesn't change: comparing <InlineMath math="\left(\tfrac32\right)^{4.5}" /> with <InlineMath math="6" /> is the same as comparing <InlineMath math="\left(\tfrac32\right)^{9}" /> with <InlineMath math="36" />.
 
@@ -64,15 +80,19 @@ The graph of <InlineMath math="y=\left(\tfrac32\right)^x" /> below shows where <
   }}
 />
 
-So <InlineMath math="\left(\tfrac32\right)^9>36" />, which means <InlineMath math="\left(\tfrac32\right)^{4.5}>6" />. The power <InlineMath math="4.5" /> already overshoots <InlineMath math="6" />, so <InlineMath math="x<4.5" />. Together with the previous step, <InlineMath math="4<x<4.5" />.
+The graph shows that **the curve already crosses the line <InlineMath math="y=6" /> before it reaches the dashed line <InlineMath math="x=4.5" />**. The calculation above confirms this exactly. Since <InlineMath math="\left(\tfrac32\right)^9>36" />, it follows that <InlineMath math="\left(\tfrac32\right)^{4.5}>6" />. The power <InlineMath math="4.5" /> already overshoots <InlineMath math="6" />, so <InlineMath math="x<4.5" />. Together with the previous step, <InlineMath math="4<x<4.5" />.
 
-A check with accurate logs, <InlineMath math="\log2\approx0.3010" /> and <InlineMath math="\log3\approx0.4771" />, gives <InlineMath math="x=\frac{\log3+\log2}{\log3-\log2}\approx\frac{0.7781}{0.1761}\approx4.42" />, which fits that interval.
+A check with accurate logs, <InlineMath math="\log2\approx0.3010" /> and <InlineMath math="\log3\approx0.4771" />, gives a value that fits that interval.
 
-# The wrong options
+<BlockMath math="x=\frac{\log3+\log2}{\log3-\log2}\approx\frac{0.7781}{0.1761}\approx4.42" />
 
-- <InlineMath math="x<0" /> comes from a sign slip when moving <InlineMath math="\log3" />: from <InlineMath math="(x+1)\log2=(x-1)\log3" /> you write <InlineMath math="x(\log3-\log2)=\log2-\log3" />, so <InlineMath math="x=-1" />. Writing <InlineMath math="3^{x-1}" /> as <InlineMath math="3\cdot3^x" /> also gives <InlineMath math="x=-1" />.
-- <InlineMath math="0<x<4" /> comes from a sign slip when moving <InlineMath math="\log2" />, which gives <InlineMath math="x(\log3-\log2)=\log3-\log2" />, so <InlineMath math="x=1" />.
-- <InlineMath math="4.5<x<5" /> comes from rounding to <InlineMath math="\log3\approx0.47" />, which gives <InlineMath math="\frac{0.77}{0.17}\approx4.53" />. **The difference <InlineMath math="\log3-\log2" /> is small**, so even a small rounding error gets blown up.
-- <InlineMath math="x\ge5" /> comes from setting <InlineMath math="\frac{x+1}{x-1}" /> equal to <InlineMath math="\frac32" />, which gives <InlineMath math="x=5" />, when the correct ratio is <InlineMath math="\frac{x+1}{x-1}=\frac{\log3}{\log2}" />.
+## The wrong options
 
-So the value of <InlineMath math="x" /> that satisfies <InlineMath math="2^{x+1}=3^{x-1}" /> lies in <InlineMath math="4<x<4.5" />.
+- <InlineMath math="x<0" /> comes from a sign slip when moving <InlineMath math="\log3" />: the right side becomes <InlineMath math="\log2-\log3" />, so <InlineMath math="x=-1" />. Writing <InlineMath math="3^{x-1}" /> as <InlineMath math="3\cdot3^x" /> also gives <InlineMath math="x=-1" />.
+- <InlineMath math="0<x<4" /> comes from a sign slip when moving <InlineMath math="\log2" />, so both sides carry the same factor <InlineMath math="\log3-\log2" />, and therefore <InlineMath math="x=1" />.
+- <InlineMath math="4.5<x<5" /> comes from rounding to <InlineMath math="\log3\approx0.47" />, which gives <InlineMath math="0.77/0.17\approx4.53" />. **The difference <InlineMath math="\log3-\log2" /> is small**, so even a small rounding error gets blown up.
+- <InlineMath math="x\ge5" /> comes from setting <InlineMath math="\tfrac{x+1}{x-1}" /> equal to <InlineMath math="\frac32" />, which gives <InlineMath math="x=5" />, when that ratio should equal <InlineMath math="\tfrac{\log3}{\log2}" />.
+
+# Answer
+
+**The value of <InlineMath math="x" /> solving the equation is about <InlineMath math="4.42" />, so it lies in <InlineMath math="4<x<4.5" />**.

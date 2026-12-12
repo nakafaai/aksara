@@ -1,6 +1,20 @@
+# Given
+
+The symbol <InlineMath math="\sqrt{u}" /> is the square root whose **result is never negative**, defined only for <InlineMath math="u\ge0" />. The symbol <InlineMath math="\sqrt[3]{u}" /> is the cube root, **defined for every real number**.
+
+Four statements test root expressions that involve negative numbers.
+
+# Asked
+
+Whether each of the four statements is true or false.
+
+# Solution
+
+> Cancelling a square root against a square inside it is only valid for non-negative numbers, while a cube root cancels against a cube for any number.
+
 All four statements test the same idea from different sides: **an even root never gives a negative number**, while an odd root keeps the sign. Judge each statement with a proof or one counterexample.
 
-# Two basic rules
+## Two basic rules
 
 For every real number <InlineMath math="t" />, the square <InlineMath math="t^2" /> is non-negative, and its square root has to be non-negative too. So <InlineMath math="\sqrt{t^2}" /> equals <InlineMath math="t" /> when <InlineMath math="t\ge0" />, and equals <InlineMath math="-t" /> when <InlineMath math="t<0" />. That's the **absolute value**, <InlineMath math="\lvert t\rvert" />. The cube root has no such limit, because the cube of a negative number is still negative.
 
@@ -9,7 +23,7 @@ For every real number <InlineMath math="t" />, the square <InlineMath math="t^2"
 \sqrt[3]{t^3} &= t, & \sqrt[3]{(-2)^3} &= \sqrt[3]{-8}=-2
 \end{aligned}" />
 
-# Statement one
+## Statement one
 
 Let <InlineMath math="t=1-\sqrt3" />. Since <InlineMath math="\sqrt3>1" />, **the number <InlineMath math="t" /> is negative**, so <InlineMath math="\lvert t\rvert=\sqrt3-1" />.
 
@@ -20,22 +34,34 @@ Let <InlineMath math="t=1-\sqrt3" />. Since <InlineMath math="\sqrt3>1" />, **th
 
 Statement one is **true**. If you cancel the root against the square straight away, you get <InlineMath math="2-2\sqrt3" />, which is wrong because the first part can't be negative.
 
-# Statement two
+## Statement two
 
-Split off the square factor: <InlineMath math="\sqrt{a^2b}=\sqrt{a^2}\cdot\sqrt b=\lvert a\rvert\sqrt b" />. For <InlineMath math="a<0" />, <InlineMath math="\lvert a\rvert=-a" />, so the result is <InlineMath math="-a\sqrt b" />, **not <InlineMath math="a\sqrt b" />**. A counterexample is <InlineMath math="a=-1" /> and <InlineMath math="b=1" />: the left side is <InlineMath math="\sqrt1=1" />, and the right side is <InlineMath math="-1" />. Statement two is **false**.
+Split off the square factor.
 
-# Statement three
+<BlockMath math="\sqrt{a^2b}=\sqrt{a^2}\cdot\sqrt b=\lvert a\rvert\sqrt b" />
 
-The left side is <InlineMath math="\sqrt{(x+1)^2}=\lvert x+1\rvert" />, which is non-negative. So the right side must be non-negative too: <InlineMath math="2x-1\ge0" />, that is, <InlineMath math="x\ge\tfrac12" />. For <InlineMath math="x\ge\tfrac12" />, the number <InlineMath math="x+1" /> is positive, so <InlineMath math="\lvert x+1\rvert=x+1" />.
+For <InlineMath math="a<0" />, <InlineMath math="\lvert a\rvert=-a" />, so the result is <InlineMath math="-a\sqrt b" />, **not <InlineMath math="a\sqrt b" />**.
+
+A counterexample is <InlineMath math="a=-1" /> and <InlineMath math="b=1" />: the left side is <InlineMath math="\sqrt1=1" />, and the right side is <InlineMath math="-1" />. Statement two is **false**.
+
+## Statement three
+
+The left side is the square root of the square of <InlineMath math="x+1" />, so it equals <InlineMath math="\lvert x+1\rvert" />, which is non-negative. So the right side must be non-negative too: <InlineMath math="2x-1\ge0" />, that is, <InlineMath math="x\ge\tfrac12" />. For <InlineMath math="x\ge\tfrac12" />, the number <InlineMath math="x+1" /> is positive, so its absolute value is just <InlineMath math="x+1" />.
 
 <BlockMath math="\begin{aligned}
 x+1 &= 2x-1 \\
 x &= 2
 \end{aligned}" />
 
-There's only one solution. Two solutions show up if you square both sides without the condition: <InlineMath math="(x+1)^2=(2x-1)^2" /> gives <InlineMath math="3x^2-6x=0" />, so <InlineMath math="x=0" /> or <InlineMath math="x=2" />. At <InlineMath math="x=0" /> the left side is <InlineMath math="\sqrt1=1" /> while the right side is <InlineMath math="-1" />, so **<InlineMath math="x=0" /> is an extraneous root** created by squaring. Statement three is **false**.
+There's only one solution. Two solutions show up if you square both sides without the condition.
 
-Graphing both sides shows why there's only one solution. The curve <InlineMath math="y=\sqrt{(x+1)^2}=|x+1|" /> is a V shape that **never dips below the <InlineMath math="x" />-axis**, so it only meets the line <InlineMath math="y=2x-1" /> at <InlineMath math="(2,3)" />. At <InlineMath math="x=0" />, the curve is at <InlineMath math="1" /> while the line is at <InlineMath math="-1" />.
+<BlockMath math="(x+1)^2=(2x-1)^2\iff3x^2-6x=0" />
+
+The last equation holds for <InlineMath math="x=0" /> or <InlineMath math="x=2" />.
+
+At <InlineMath math="x=0" /> the left side is <InlineMath math="\sqrt1=1" /> while the right side is <InlineMath math="-1" />, so **<InlineMath math="x=0" /> is an extraneous root** created by squaring. Statement three is **false**.
+
+Graphing both sides shows why there's only one solution. The curve <InlineMath math="y=\lvert x+1\rvert" /> is a V shape that **never dips below the <InlineMath math="x" />-axis**, so it only meets the line <InlineMath math="y=2x-1" /> at <InlineMath math="(2,3)" />. At <InlineMath math="x=0" />, the curve is at <InlineMath math="1" /> while the line is at <InlineMath math="-1" />.
 
 <MathVisual
   title={<>The two sides of statement three</>}
@@ -67,7 +93,9 @@ Graphing both sides shows why there's only one solution. The curve <InlineMath m
   }}
 />
 
-# Statement four
+In the picture, the only meeting point of the V and the line is <InlineMath math="(2,3)" />. At <InlineMath math="x=0" /> the line has already dropped below the <InlineMath math="x" />-axis, where the V never goes, so the fake root has no meeting point.
+
+## Statement four
 
 For <InlineMath math="a\le0" />, the number <InlineMath math="-a" /> is non-negative, so <InlineMath math="\sqrt{-a}" /> is defined. By the meaning of a square root, **a square root times itself gives back the number under the root**, which is <InlineMath math="-a" />, not <InlineMath math="a" />. A counterexample is <InlineMath math="a=-4" />.
 
@@ -75,4 +103,6 @@ For <InlineMath math="a\le0" />, the number <InlineMath math="-a" /> is non-nega
 
 The equation only holds for <InlineMath math="a=0" />, so it doesn't hold for every <InlineMath math="a\le0" />. Statement four is **false**.
 
-So statement one is true, and statements two, three, and four are false.
+# Answer
+
+**The claim that the two roots of <InlineMath math="1-\sqrt3" /> add up to <InlineMath math="0" /> is true, while pulling <InlineMath math="a" /> out of the root for <InlineMath math="a<0" />, the claim of two solutions, and setting the square of <InlineMath math="\sqrt{-a}" /> equal to <InlineMath math="a" /> are false**.

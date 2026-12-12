@@ -1,6 +1,20 @@
+# Given
+
+The function below is defined for every <InlineMath math="x" /> that **keeps the denominator nonzero**, so <InlineMath math="x=1" /> and <InlineMath math="x=-1" /> are left out of the domain.
+
+<BlockMath math="f(x)=\frac{2x^2+x-3}{x^2-1}" />
+
+# Asked
+
+The set of all real numbers <InlineMath math="k" /> for which the equation <InlineMath math="f(x)=k" /> has no solution.
+
+# Solution
+
+> A cancelled factor still leaves a hole in the graph. The function value at that hole drops out of the range, just like the value of the horizontal asymptote.
+
 The equation <InlineMath math="f(x)=k" /> has no solution exactly when <InlineMath math="k" /> **isn't in the range of <InlineMath math="f" />**. Here's the plan: simplify <InlineMath math="f" /> without losing the forbidden values of <InlineMath math="x" />, find the value the simplified form never reaches, then check which value disappears because of the forbidden point.
 
-# Simplifying the function
+## Simplifying the function
 
 Factor the top and the bottom. The domain is every <InlineMath math="x" /> except <InlineMath math="1" /> and <InlineMath math="-1" />.
 
@@ -9,16 +23,23 @@ f(x)&=\frac{(2x+3)(x-1)}{(x-1)(x+1)}\\
 &=\frac{2x+3}{x+1}=2+\frac{1}{x+1},\quad x\ne1,\ x\ne-1
 \end{aligned}" />
 
-You may cancel the factor <InlineMath math="x-1" /> because <InlineMath math="x\ne1" />, but **cancelling doesn't remove the restriction <InlineMath math="x\ne1" />**. The graph of <InlineMath math="f" /> is the graph of <InlineMath math="2+\frac{1}{x+1}" /> with a hole at <InlineMath math="x=1" />.
+You may cancel the factor <InlineMath math="x-1" /> because <InlineMath math="x\ne1" />, but **cancelling doesn't remove the restriction <InlineMath math="x\ne1" />**. The graph of <InlineMath math="f" /> is the graph of <InlineMath math="2+\tfrac{1}{x+1}" /> with a hole at <InlineMath math="x=1" />.
 
-# Values that are never reached
+## Values that are never reached
 
-Solve <InlineMath math="2+\frac{1}{x+1}=k" />, that is <InlineMath math="\frac{1}{x+1}=k-2" />.
+Solve <InlineMath math="f(x)=k" /> using the simplified form.
 
-- If <InlineMath math="k=2" />, the equation becomes <InlineMath math="\frac{1}{x+1}=0" />. A fraction with numerator <InlineMath math="1" /> is never zero, so **<InlineMath math="k=2" /> is never reached**.
-- If <InlineMath math="k\ne2" />, the only candidate is <InlineMath math="x=\frac{1}{k-2}-1=\frac{3-k}{k-2}" />. This candidate is valid as long as it isn't <InlineMath math="1" /> or <InlineMath math="-1" />.
+<BlockMath math="\begin{aligned}
+2+\frac{1}{x+1}&=k\\
+\frac{1}{x+1}&=k-2
+\end{aligned}" />
 
-The candidate can't be <InlineMath math="-1" />, because <InlineMath math="\frac{1}{k-2}" /> is never zero. It equals <InlineMath math="1" /> when <InlineMath math="\frac{1}{k-2}=2" />, that is <InlineMath math="k=\frac52" />. For <InlineMath math="k=\frac52" /> the only candidate is the forbidden <InlineMath math="x=1" />, so **<InlineMath math="k=\frac52" /> is never reached either**. It's the value of the simplified form at the hole <InlineMath math="x=1" />, namely <InlineMath math="2+\frac12=\frac52" />.
+- If <InlineMath math="k=2" />, the equation becomes <InlineMath math="\tfrac{1}{x+1}=0" />. A fraction with numerator <InlineMath math="1" /> is never zero, so **<InlineMath math="k=2" /> is never reached**.
+- If <InlineMath math="k\ne2" />, there is exactly one candidate <InlineMath math="x" />, worked out in the display below this list. This candidate is valid as long as it isn't <InlineMath math="1" /> or <InlineMath math="-1" />.
+
+<BlockMath math="x=\frac{1}{k-2}-1=\frac{3-k}{k-2}" />
+
+The candidate can't be <InlineMath math="-1" />, because <InlineMath math="\tfrac{1}{k-2}" /> is never zero. It equals <InlineMath math="1" /> when <InlineMath math="\tfrac{1}{k-2}=2" />, that is <InlineMath math="k=\frac52" />. For <InlineMath math="k=\frac52" /> the only candidate is the forbidden <InlineMath math="x=1" />, so **<InlineMath math="k=\frac52" /> is never reached either**. It's the value of the simplified form at the hole <InlineMath math="x=1" />, namely <InlineMath math="2+\frac12=\frac52" />.
 
 The graph of <InlineMath math="f" /> below shows both missing values. The dashed line <InlineMath math="y=2" /> is an asymptote the graph never touches, and **the hole at <InlineMath math="\left(1,\tfrac52\right)" />** means the value <InlineMath math="\tfrac52" /> isn't reached either.
 
@@ -48,7 +69,9 @@ The graph of <InlineMath math="f" /> below shows both missing values. The dashed
   }}
 />
 
-# Checking with a quadratic equation
+Imagine a horizontal line at any height. Almost every such line meets one of the branches exactly once, except **the line <InlineMath math="y=2" />, which is never touched, and the line <InlineMath math="y=\tfrac52" />, which only hits the hole**. Those two heights are the values of <InlineMath math="k" /> you want.
+
+## Checking with a quadratic equation
 
 Cross-multiply without simplifying first. For <InlineMath math="x\ne\pm1" />, the equation <InlineMath math="f(x)=k" /> is equivalent to the following one.
 
@@ -57,13 +80,22 @@ Cross-multiply without simplifying first. For <InlineMath math="x\ne\pm1" />, th
 (2-k)x^2+x+(k-3)&=0
 \end{aligned}" />
 
-Its discriminant is <InlineMath math="1-4(2-k)(k-3)=(2k-5)^2\ge0" />, so this equation always has a real root. But **<InlineMath math="x=1" /> is always one of its roots**, since <InlineMath math="(2-k)+1+(k-3)=0" />, and that root is forbidden. Only the other root, <InlineMath math="\frac{3-k}{k-2}" />, is left. That other root doesn't exist for <InlineMath math="k=2" /> (the equation turns into the linear <InlineMath math="x-1=0" />) and equals <InlineMath math="1" /> for <InlineMath math="k=\frac52" /> (the equation turns into <InlineMath math="-\frac12(x-1)^2=0" />). Same result.
+Its discriminant is <InlineMath math="D=(2k-5)^2" />, so this equation always has a real root. But **<InlineMath math="x=1" /> is always one of its roots**, since its coefficients add up to zero, and that root is forbidden.
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+D&=1-4(2-k)(k-3)=(2k-5)^2\ge0\\
+(2-k)+1+(k-3)&=0
+\end{aligned}" />
+
+Only the other root, <InlineMath math="\tfrac{3-k}{k-2}" />, is left. That other root doesn't exist for <InlineMath math="k=2" /> (the equation turns into the linear <InlineMath math="x-1=0" />) and equals <InlineMath math="1" /> for <InlineMath math="k=\frac52" /> (the equation turns into <InlineMath math="-\frac12(x-1)^2=0" />). Same result.
+
+## The wrong options
 
 - <InlineMath math="\{-1,1\}" /> lists the forbidden values of <InlineMath math="x" /> in the domain, not the values of <InlineMath math="k" /> missing from the range.
 - <InlineMath math="\varnothing" /> comes from looking only at the discriminant <InlineMath math="(2k-5)^2\ge0" /> and **forgetting to check whether the root is forbidden**.
 - <InlineMath math="\{2\}" /> records only the horizontal asymptote and forgets the hole at <InlineMath math="x=1" />.
 - <InlineMath math="\left\{\frac52\right\}" /> comes from checking the double root at <InlineMath math="k=\frac52" /> but forgetting that for <InlineMath math="k=2" /> the only root is <InlineMath math="x=1" /> too.
 
-So the set of all <InlineMath math="k" /> for which <InlineMath math="f(x)=k" /> has no solution is <InlineMath math="\left\{2,\frac52\right\}" />.
+# Answer
+
+**The equation <InlineMath math="f(x)=k" /> has no solution exactly for <InlineMath math="k" /> in the set <InlineMath math="\left\{2,\frac52\right\}" />, the value of the horizontal asymptote and the value at the hole <InlineMath math="x=1" />**.

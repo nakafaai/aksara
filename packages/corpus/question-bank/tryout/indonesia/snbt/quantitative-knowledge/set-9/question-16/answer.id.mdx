@@ -1,6 +1,22 @@
+# Diketahui
+
+Fungsi <InlineMath math="f" /> **linear** dan memenuhi komposisi berikut untuk **setiap** bilangan real <InlineMath math="x" />.
+
+<BlockMath math="f\big(f(x)\big)=4x+9" />
+
+Rumus <InlineMath math="f" /> sendiri tidak diberikan.
+
+# Ditanyakan
+
+Jumlah semua nilai <InlineMath math="f(3)" /> yang mungkin.
+
+# Penyelesaian
+
+> Koefisien <InlineMath math="a" /> datang dari <InlineMath math="a^2=4" />, dan akar negatifnya sering dibuang padahal juga menghasilkan fungsi yang sah.
+
 Kata "semua nilai yang mungkin" memberi tanda bahwa **lebih dari satu fungsi** bisa memenuhi syarat itu. Rencananya: tulis <InlineMath math="f(x)=ax+b" />, susun komposisinya, cocokkan koefisien, temukan setiap fungsi yang mungkin, lalu jumlahkan nilai <InlineMath math="f(3)" /> dari semuanya.
 
-# Menyusun komposisi
+## Menyusun komposisi
 
 Komposisi ini artinya **hasil <InlineMath math="f(x)" /> dimasukkan lagi ke dalam <InlineMath math="f" />**.
 
@@ -9,16 +25,22 @@ f\big(f(x)\big)&=a(ax+b)+b\\
 &=a^2x+ab+b
 \end{aligned}" />
 
-# Mencocokkan koefisien
+## Mencocokkan koefisien
 
-Dua bentuk linear sama untuk setiap <InlineMath math="x" /> **hanya jika koefisien <InlineMath math="x" /> dan konstantanya sama**. Jadi <InlineMath math="a^2=4" /> dan <InlineMath math="ab+b=b(a+1)=9" />. Persamaan <InlineMath math="a^2=4" /> punya dua penyelesaian, <InlineMath math="a=2" /> dan <InlineMath math="a=-2" />, dan **keduanya harus diperiksa**.
+Dua bentuk linear sama untuk setiap <InlineMath math="x" /> **hanya jika koefisien <InlineMath math="x" /> dan konstantanya sama**. Jadi kedua syarat berikut harus berlaku.
+
+<BlockMath math="a^2=4\qquad b(a+1)=9" />
+
+Persamaan <InlineMath math="a^2=4" /> punya dua penyelesaian, <InlineMath math="a=2" /> dan <InlineMath math="a=-2" />, dan **keduanya harus diperiksa**.
 
 <BlockMath math="\begin{aligned}
 a=2&\;\Longrightarrow\;3b=9,\ b=3,\ f(x)=2x+3\\
 a=-2&\;\Longrightarrow\;-b=9,\ b=-9,\ f(x)=-2x-9
 \end{aligned}" />
 
-# Memeriksa kedua fungsi
+## Memeriksa kedua fungsi
+
+Masukkan setiap fungsi ke dalam dirinya sendiri dan pastikan hasilnya kembali menjadi <InlineMath math="4x+9" />.
 
 <BlockMath math="\begin{aligned}
 2(2x+3)+3&=4x+9\\
@@ -27,14 +49,16 @@ a=-2&\;\Longrightarrow\;-b=9,\ b=-9,\ f(x)=-2x-9
 
 **Keduanya memenuhi**, jadi keduanya dihitung.
 
-# Menjumlahkan nilai f di tiga
+## Menjumlahkan nilai f di tiga
+
+Masukkan <InlineMath math="x=3" /> ke kedua fungsi, lalu jumlahkan kedua hasilnya.
 
 <BlockMath math="\begin{aligned}
 f(3)&=2\cdot3+3=9\quad\text{atau}\quad f(3)=-2\cdot3-9=-15\\
 9+(-15)&=-6
 \end{aligned}" />
 
-Grafik kedua fungsi berikut memperlihatkan dua nilai itu. Kedua garis sama-sama memenuhi <InlineMath math="f\big(f(x)\big)=4x+9" />, dan **garis tegak <InlineMath math="x=3" />** memotong keduanya di dua ketinggian berbeda, <InlineMath math="9" /> dan <InlineMath math="-15" />.
+Grafik kedua fungsi berikut memperlihatkan dua nilai itu.
 
 <MathVisual
   title={<>Dua fungsi linear yang memenuhi <InlineMath math="f\big(f(x)\big)=4x+9" /></>}
@@ -65,11 +89,15 @@ Grafik kedua fungsi berikut memperlihatkan dua nilai itu. Kedua garis sama-sama 
   }}
 />
 
-# Pilihan yang menjebak
+Kedua garis sama-sama memenuhi <InlineMath math="f\big(f(x)\big)=4x+9" />, dan **garis tegak <InlineMath math="x=3" />** memotong keduanya di dua ketinggian berbeda, <InlineMath math="9" /> dan <InlineMath math="-15" />. Dua titik potong itulah yang dijumlahkan.
+
+## Pilihan yang menjebak
 
 - <InlineMath math="9" /> hanya memakai <InlineMath math="a=2" /> dan **kehilangan kasus <InlineMath math="a=-2" />**.
-- <InlineMath math="6" /> memakai lagi <InlineMath math="b=3" /> untuk <InlineMath math="a=-2" />, sehingga <InlineMath math="f(3)=-3" />. Padahal <InlineMath math="-2(-2x+3)+3=4x-3" />, bukan <InlineMath math="4x+9" />.
-- <InlineMath math="12" /> salah tanda pada <InlineMath math="b" />, memakai <InlineMath math="f(x)=-2x+9" /> dengan <InlineMath math="f(3)=3" />. Fungsi itu memberi <InlineMath math="-2(-2x+9)+9=4x-9" />.
-- <InlineMath math="21" /> menghitung <InlineMath math="f\big(f(3)\big)=4\cdot3+9" />, bukan <InlineMath math="f(3)" />.
+- <InlineMath math="6" /> memakai lagi <InlineMath math="b=3" /> untuk <InlineMath math="a=-2" />, sehingga <InlineMath math="f(3)=-3" />. Padahal fungsi <InlineMath math="-2x+3" /> memberi komposisi <InlineMath math="4x-3" />, bukan <InlineMath math="4x+9" />.
+- <InlineMath math="12" /> salah tanda pada <InlineMath math="b" />, memakai <InlineMath math="f(x)=-2x+9" /> dengan <InlineMath math="f(3)=3" />. Komposisi fungsi itu adalah <InlineMath math="4x-9" />.
+- <InlineMath math="21" /> menghitung <InlineMath math="f\big(f(3)\big)" />, yaitu <InlineMath math="4\cdot3+9=21" />, bukan <InlineMath math="f(3)" />.
 
-Jadi, jumlah semua nilai <InlineMath math="f(3)" /> yang mungkin adalah <InlineMath math="-6" />.
+# Jawaban
+
+**Kedua fungsi yang mungkin memberi <InlineMath math="f(3)=9" /> dan <InlineMath math="f(3)=-15" />, jadi jumlah semua nilai <InlineMath math="f(3)" /> yang mungkin adalah <InlineMath math="-6" />**.

@@ -1,6 +1,21 @@
+# Given
+
+The number <InlineMath math="n" /> is **an integer**, and the question is whether <InlineMath math="n" /> is odd. Two statements are given.
+
+- Statement (1) says <InlineMath math="n^2+3n" /> is **divisible by <InlineMath math="4" />**.
+- Statement (2) says <InlineMath math="n^2+n+2" /> is **divisible by <InlineMath math="4" />**.
+
+# Asked
+
+Which statements, alone or together, are enough to decide whether <InlineMath math="n" /> is odd.
+
+# Solution
+
+> One even example and one odd example that both satisfy a statement are all it takes to prove that statement insufficient.
+
 A statement is sufficient when it **forces one answer**, either definitely odd or definitely even. Both statements are about divisibility by <InlineMath math="4" />, so check <InlineMath math="n" /> by its remainder when divided by <InlineMath math="4" />.
 
-# Why four remainders are enough
+## Why four remainders are enough
 
 If you replace <InlineMath math="n" /> with <InlineMath math="n+4" />, both expressions change by a multiple of <InlineMath math="4" />.
 
@@ -18,17 +33,17 @@ So **whether each expression is divisible by <InlineMath math="4" /> depends onl
 | <InlineMath math="n^2+n+2" /> | <InlineMath math="2" /> | <InlineMath math="4" /> | <InlineMath math="8" /> | <InlineMath math="14" /> |
 | Divisible by <InlineMath math="4" />? | no | yes | yes | no |
 
-# Statement one alone
+## Statement one alone
 
 Statement (1) holds for remainder <InlineMath math="0" /> and remainder <InlineMath math="1" />, so **<InlineMath math="n" /> can be even or odd**. For <InlineMath math="n=4" />, the value <InlineMath math="16+12=28" /> is divisible by <InlineMath math="4" /> and <InlineMath math="n" /> is even. For <InlineMath math="n=1" />, the value <InlineMath math="1+3=4" /> is divisible by <InlineMath math="4" /> and <InlineMath math="n" /> is odd. Statement (1) alone isn't sufficient.
 
-# Statement two alone
+## Statement two alone
 
-Statement (2) holds for remainder <InlineMath math="1" /> and remainder <InlineMath math="2" />, so **both answers are still possible**. For <InlineMath math="n=2" />, the value <InlineMath math="4+2+2=8" /> is divisible by <InlineMath math="4" /> and <InlineMath math="n" /> is even. For <InlineMath math="n=1" />, the value <InlineMath math="1+1+2=4" /> is divisible by <InlineMath math="4" /> and <InlineMath math="n" /> is odd. Statement (2) alone isn't sufficient.
+Statement (2) holds for remainder <InlineMath math="1" /> and remainder <InlineMath math="2" />, so **both answers are still possible**. For <InlineMath math="n=2" />, the value of <InlineMath math="n^2+n+2" /> is <InlineMath math="8" />, which is divisible by <InlineMath math="4" /> and <InlineMath math="n" /> is even. For <InlineMath math="n=1" />, the value is <InlineMath math="4" />, which is divisible by <InlineMath math="4" /> and <InlineMath math="n" /> is odd. Statement (2) alone isn't sufficient.
 
-# Both statements together
+## Both statements together
 
-The only remainder that satisfies both is <InlineMath math="1" />, so <InlineMath math="n=4m+1" /> for some integer <InlineMath math="m" />, and **<InlineMath math="n" /> must be odd**. For example, with <InlineMath math="n=5" /> the values <InlineMath math="25+15=40" /> and <InlineMath math="25+5+2=32" /> are both divisible by <InlineMath math="4" />, and <InlineMath math="5" /> is indeed odd.
+The only remainder that satisfies both is <InlineMath math="1" />, so <InlineMath math="n=4m+1" /> for some integer <InlineMath math="m" />, and **<InlineMath math="n" /> must be odd**. For example, <InlineMath math="n=5" /> gives <InlineMath math="40" /> for statement (1) and <InlineMath math="32" /> for statement (2), both divisible by <InlineMath math="4" />, and <InlineMath math="5" /> is indeed odd.
 
 The diagram below sums up both tables. Each statement leaves two remainders, but **their overlap is a single remainder**, namely <InlineMath math="1" />.
 
@@ -43,6 +58,17 @@ The diagram below sums up both tables. Each statement leaves two remainders, but
     T --> Y["n = 4m + 1, must be odd"]`}
 />
 
-The choice "statement (1) alone is sufficient" usually comes from thinking <InlineMath math="n(n+3)" /> is divisible by <InlineMath math="4" /> only for even <InlineMath math="n" />, but <InlineMath math="n=1" /> works too. The choice "neither statement is sufficient" comes from not checking where the two sets of remainders overlap.
+The dashed arrows in the diagram show that each statement on its own still branches into even or odd. Only the path through **the shared remainder <InlineMath math="1" />** ends in a single answer.
 
-So the two statements together are sufficient to show that <InlineMath math="n" /> is odd, but neither statement alone is.
+## The wrong choices
+
+Each wrong choice either **judges one statement's reach too narrowly** or forgets to check the overlap.
+
+- The choice "statement (1) alone is sufficient" comes from thinking <InlineMath math="n(n+3)" /> is divisible by <InlineMath math="4" /> only for even <InlineMath math="n" />, but <InlineMath math="n=1" /> works too.
+- The choice "statement (2) alone is sufficient" comes from thinking <InlineMath math="n(n+1)+2" /> is a multiple of <InlineMath math="4" /> only for odd <InlineMath math="n" />, but <InlineMath math="n=2" /> gives <InlineMath math="8" />.
+- The choice "each statement alone is sufficient" combines both of those mistaken beliefs.
+- The choice "neither statement is sufficient" comes from not checking where the two sets of remainders overlap.
+
+# Answer
+
+**The two statements together are sufficient because they leave only remainder <InlineMath math="1" /> on division by <InlineMath math="4" />, so <InlineMath math="n" /> must be odd, but neither statement alone is sufficient**.

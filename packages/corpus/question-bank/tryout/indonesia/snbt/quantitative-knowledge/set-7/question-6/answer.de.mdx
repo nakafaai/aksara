@@ -1,6 +1,18 @@
+# Gegeben
+
+Der Roboter startet in <InlineMath math="O(0,0,0)" /> und läuft nach <InlineMath math="T(3,3,2)" />, wobei jeder Schritt **genau eine Koordinate um <InlineMath math="1" /> erhöht**. Der Weg **muss durch <InlineMath math="A(1,2,1)" /> führen** und **darf weder <InlineMath math="B(0,1,1)" /> noch <InlineMath math="C(2,3,1)" /> berühren**.
+
+# Gesucht
+
+Die Anzahl der verschiedenen Wege von <InlineMath math="O" /> nach <InlineMath math="T" />, die alle diese Bedingungen erfüllen.
+
+# Lösung
+
+> Weil die Koordinaten des Roboters nie sinken, kann der Punkt <InlineMath math="B" /> unterhalb von <InlineMath math="A" /> nur vor <InlineMath math="A" /> liegen und der höhere Punkt <InlineMath math="C" /> nur danach. Die beiden Verbote stören sich also nicht.
+
 Jeder Weg des Roboters von <InlineMath math="O" /> nach <InlineMath math="T" /> besteht aus genau <InlineMath math="3" /> Schritten in <InlineMath math="x" />, <InlineMath math="3" /> Schritten in <InlineMath math="y" /> und <InlineMath math="2" /> Schritten in <InlineMath math="z" />, weil die Koordinaten nur wachsen können. Der Plan: Schneide jeden Weg am Pflichtpunkt <InlineMath math="A" />, finde heraus, **welcher verbotene Punkt welchen Teil stören kann**, entferne in jedem Teil die verbotenen Wege und multipliziere dann.
 
-# Wege als Anordnungen von Buchstaben zählen
+## Wege als Anordnungen von Buchstaben zählen
 
 Ein Weg von einem Punkt zu einem anderen ist dasselbe wie eine Anordnung von Buchstaben. Von <InlineMath math="O" /> nach <InlineMath math="A(1,2,1)" /> braucht der Roboter zum Beispiel einen Buchstaben <InlineMath math="x" />, zwei Buchstaben <InlineMath math="y" /> und einen Buchstaben <InlineMath math="z" />. Die Anzahl der Wege ist **die Anzahl der Anordnungen von Buchstaben mit Wiederholung**.
 
@@ -11,14 +23,14 @@ A\to T&: \frac{4!}{2!\,1!\,1!}=12
 
 Von <InlineMath math="A" /> nach <InlineMath math="T(3,3,2)" /> braucht der Roboter zweimal <InlineMath math="x" />, einmal <InlineMath math="y" /> und einmal <InlineMath math="z" />. Ohne Verbote gibt es <InlineMath math="12\times12=144" /> Wege durch <InlineMath math="A" />.
 
-# Die verbotenen Punkte einordnen
+## Die verbotenen Punkte einordnen
 
 Entscheidend ist, dass **die Koordinaten des Roboters nie kleiner werden**. Bevor er <InlineMath math="A" /> erreicht, ist also jede Koordinate höchstens so groß wie die passende Koordinate von <InlineMath math="A" />, und nach <InlineMath math="A" /> ist jede Koordinate mindestens so groß.
 
 - Der Punkt <InlineMath math="B(0,1,1)" /> hat lauter Koordinaten, die nicht größer sind als die von <InlineMath math="A" />, also kann <InlineMath math="B" /> nur vor <InlineMath math="A" /> besucht werden.
 - Der Punkt <InlineMath math="C(2,3,1)" /> hat lauter Koordinaten, die nicht kleiner sind als die von <InlineMath math="A" />, also kann <InlineMath math="C" /> nur nach <InlineMath math="A" /> besucht werden.
 
-# Verbotene Wege in jedem Teil entfernen
+## Verbotene Wege in jedem Teil entfernen
 
 Jeder Teil muss nur von einem verbotenen Punkt befreit werden, also **ziehst du die Wege durch diesen Punkt von seinem eigenen Teil ab**. Ein Weg <InlineMath math="O\to A" /> über <InlineMath math="B" /> besteht aus <InlineMath math="O\to B" /> (einmal <InlineMath math="y" /> und einmal <InlineMath math="z" />) und danach <InlineMath math="B\to A" /> (einmal <InlineMath math="x" /> und einmal <InlineMath math="y" />). Ein Weg <InlineMath math="A\to T" /> über <InlineMath math="C" /> besteht aus <InlineMath math="A\to C" /> (einmal <InlineMath math="x" /> und einmal <InlineMath math="y" />) und danach <InlineMath math="C\to T" /> (einmal <InlineMath math="x" /> und einmal <InlineMath math="z" />).
 
@@ -38,7 +50,9 @@ Das Diagramm zeigt die beiden Teile jedes Weges. Der Punkt <InlineMath math="B" 
     T --> R["8 x 8 = 64"]`}
 />
 
-# Die beiden Teile verbinden
+Lies das Diagramm von links nach rechts. Jeder Pfeil trägt eine Zahl <InlineMath math="8" />, die schon von ihrem verbotenen Punkt befreit ist, und **beide Zahlen treffen sich im letzten Kasten als Produkt**, nicht als Summe.
+
+## Die beiden Teile verbinden
 
 Jeder sichere erste Teil lässt sich mit jedem sicheren zweiten Teil kombinieren, also nimmst du **die Produktregel**.
 
@@ -50,4 +64,6 @@ Eine Probe mit Inklusion und Exklusion über alle <InlineMath math="144" /> Wege
 
 Wenn du vergisst, die <InlineMath math="16" /> Wege durch <InlineMath math="B" /> und <InlineMath math="C" /> wieder dazuzuzählen, erhältst du <InlineMath math="48" />, weil diese Wege doppelt abgezogen wurden.
 
-Der Roboter kann also <InlineMath math="64" /> verschiedene Wege nehmen.
+# Antwort
+
+**Der Roboter hat <InlineMath math="64" /> verschiedene Wege von <InlineMath math="O" /> nach <InlineMath math="T" /> durch <InlineMath math="A" />, ohne <InlineMath math="B" /> oder <InlineMath math="C" /> zu berühren**.

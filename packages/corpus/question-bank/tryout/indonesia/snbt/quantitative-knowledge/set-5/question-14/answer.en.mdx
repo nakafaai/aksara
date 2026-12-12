@@ -1,6 +1,20 @@
-The question asks for the mode estimated with the grouped-data formula, so the result can be a decimal even though every score is a whole number. That estimate comes from the class with the highest frequency, but one frequency isn't known yet. The plan: find <InlineMath math="x" /> from the mean, **decide the modal class once you know <InlineMath math="x" />**, then use the mode formula.
+# Given
 
-# Finding the missing frequency
+The quiz scores are integers grouped into five classes of width <InlineMath math="5" />, from <InlineMath math="1" /> to <InlineMath math="25" />, with frequencies <InlineMath math="3" />, <InlineMath math="2" />, <InlineMath math="7" />, <InlineMath math="x" />, and <InlineMath math="5" />. **The mean from the class midpoints is <InlineMath math="15" />**, and **each class boundary sits <InlineMath math="0.5" /> beyond its class limit**.
+
+# Asked
+
+The estimate of the mode of the scores using the grouped-data mode formula.
+
+# Solution
+
+> You can only pick the modal class after finding the missing frequency, because the unknown number might turn out to be the tallest bar.
+
+The question asks for the mode estimated with the grouped-data formula, so the result can be a decimal even though every score is a whole number. That estimate comes from the class with the highest frequency, but one frequency isn't known yet.
+
+The plan: find <InlineMath math="x" /> from the mean, **decide the modal class once you know <InlineMath math="x" />**, then use the mode formula.
+
+## Finding the missing frequency
 
 The class midpoints are <InlineMath math="3" />, <InlineMath math="8" />, <InlineMath math="13" />, <InlineMath math="18" />, and <InlineMath math="23" />. The mean is **the sum of frequency times midpoint divided by the total frequency**.
 
@@ -12,7 +26,7 @@ The class midpoints are <InlineMath math="3" />, <InlineMath math="8" />, <Inlin
 x&=8
 \end{aligned}" />
 
-# Deciding the modal class
+## Deciding the modal class
 
 The frequencies are now <InlineMath math="3" />, <InlineMath math="2" />, <InlineMath math="7" />, <InlineMath math="8" />, and <InlineMath math="5" />. The largest is <InlineMath math="8" />, which belongs to the class <InlineMath math="16" /> to <InlineMath math="20" />. So **the modal class isn't the class with frequency <InlineMath math="7" />** that looked largest before you found <InlineMath math="x" />.
 
@@ -27,9 +41,15 @@ The histogram below uses <InlineMath math="x=8" />. The tallest bar **moves to t
   valueLabel="Frequency"
 />
 
-# Working out the mode
+Read the two height differences around the tallest bar. Its left neighbour is only <InlineMath math="1" /> shorter, while its right neighbour is <InlineMath math="3" /> shorter. So **the mode leans towards the busier left neighbour**, close to the lower boundary of the class <InlineMath math="16" /> to <InlineMath math="20" />.
 
-The mode formula for grouped data is <InlineMath math="Mo=L+\tfrac{d_1}{d_1+d_2}\cdot p" />. Here <InlineMath math="L" /> is the lower boundary of the modal class, <InlineMath math="d_1" /> is how much its frequency exceeds the class before it, <InlineMath math="d_2" /> is how much it exceeds the class after it, and <InlineMath math="p" /> is the class width. The scores are whole numbers, so **the lower boundary of the class <InlineMath math="16" /> to <InlineMath math="20" /> is <InlineMath math="15.5" />**, not <InlineMath math="16" />.
+## Working out the mode
+
+The estimate uses the grouped-data mode formula.
+
+<BlockMath math="Mo=L+\frac{d_1}{d_1+d_2}\cdot p" />
+
+Here <InlineMath math="L" /> is the lower boundary of the modal class, <InlineMath math="d_1" /> is how much its frequency exceeds the class before it, <InlineMath math="d_2" /> is how much it exceeds the class after it, and <InlineMath math="p" /> is the class width. The scores are whole numbers, so **the lower boundary of the class <InlineMath math="16" /> to <InlineMath math="20" /> is <InlineMath math="15.5" />**, not <InlineMath math="16" />.
 
 <BlockMath math="\begin{aligned}
 d_1&=8-7=1,\qquad d_2=8-5=3\\
@@ -38,11 +58,13 @@ Mo&=15.5+\frac{1}{1+3}\cdot5=15.5+1.25=16.75
 
 Check that it makes sense: the mode lies inside the class from <InlineMath math="15.5" /> to <InlineMath math="20.5" />, closer to the lower end. That fits, because the class before it (frequency <InlineMath math="7" />) is more crowded than the class after it (frequency <InlineMath math="5" />).
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 - <InlineMath math="19.25" /> swaps <InlineMath math="d_1" /> and <InlineMath math="d_2" />, which gives <InlineMath math="15.5+\tfrac34\cdot5" />.
 - <InlineMath math="18" /> just takes the midpoint of the modal class, without the mode formula.
 - <InlineMath math="17.25" /> uses the class limit <InlineMath math="16" /> instead of the lower boundary <InlineMath math="15.5" />.
 - <InlineMath math="15" /> is **the given mean, not the mode**.
 
-So the mode of the quiz scores is <InlineMath math="16.75" />.
+# Answer
+
+**The estimated mode of the quiz scores is <InlineMath math="16.75" />**.

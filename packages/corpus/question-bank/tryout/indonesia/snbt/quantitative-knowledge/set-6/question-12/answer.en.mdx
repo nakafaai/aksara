@@ -1,6 +1,20 @@
+# Given
+
+A password has **<InlineMath math="4" /> digits** from <InlineMath math="0" /> to <InlineMath math="9" />, and digits may repeat. A password is **safe** if no two equal digits are next to each other **and the first digit differs from the last**.
+
+For example, <InlineMath math="1213" /> is safe, while <InlineMath math="1223" /> and <InlineMath math="1231" /> are not.
+
+# Asked
+
+Whether each of four statements about the number of safe passwords is true or false, for the total and by how many different digits are used.
+
+# Solution
+
+> Requiring the first digit to differ from the last makes the four positions neighbors in a circle, so the choices for the last digit depend on whether the third digit repeats the first.
+
 Write the password as <InlineMath math="d_1d_2d_3d_4" />. The rules are <InlineMath math="d_1\ne d_2" />, <InlineMath math="d_2\ne d_3" />, <InlineMath math="d_3\ne d_4" />, and <InlineMath math="d_4\ne d_1" />. Picture the four digits sitting in a circle, because **the last digit is also a neighbour of the first**. Count each statement on its own, then cross-check the results.
 
-# Statement one
+## Statement one
 
 The digit <InlineMath math="d_1" /> has <InlineMath math="10" /> choices, <InlineMath math="d_2" /> has <InlineMath math="9" />, and <InlineMath math="d_3" /> has <InlineMath math="9" />. The number of choices for <InlineMath math="d_4" /> **depends on whether <InlineMath math="d_3" /> equals <InlineMath math="d_1" />**, so split into two cases.
 
@@ -10,17 +24,27 @@ d_3\ne d_1:\quad & 10\times9\times8\times8=5{,}760 \\
 \text{total}:\quad & 810+5{,}760=6{,}570
 \end{aligned}" />
 
-In the first case, <InlineMath math="d_4" /> only has to avoid one digit, so it has <InlineMath math="9" /> choices. In the second case, <InlineMath math="d_3" /> must differ from both <InlineMath math="d_1" /> and <InlineMath math="d_2" /> (<InlineMath math="8" /> choices), and then <InlineMath math="d_4" /> has to avoid two different digits (<InlineMath math="8" /> choices). The number <InlineMath math="6{,}480=10\times9\times9\times8" /> comes from assuming <InlineMath math="d_4" /> always has <InlineMath math="8" /> choices. Statement one is **false**.
+In the first case, <InlineMath math="d_4" /> only has to avoid one digit, so it has <InlineMath math="9" /> choices. In the second case, <InlineMath math="d_3" /> must differ from both <InlineMath math="d_1" /> and <InlineMath math="d_2" /> (<InlineMath math="8" /> choices), and then <InlineMath math="d_4" /> has to avoid two different digits (<InlineMath math="8" /> choices).
 
-# Statement two
+The number <InlineMath math="6{,}480" /> comes from assuming <InlineMath math="d_4" /> always has <InlineMath math="8" /> choices.
+
+<BlockMath math="10\times9\times9\times8=6{,}480" />
+
+Statement one is **false**.
+
+## Statement two
 
 If there are only two different digits and neighbours must differ, **the digits have to alternate**, in the pattern <InlineMath math="abab" />. The digit <InlineMath math="a" /> has <InlineMath math="10" /> choices and <InlineMath math="b" /> has <InlineMath math="9" />, giving <InlineMath math="10\times9=90" /> passwords. The first digit <InlineMath math="a" /> and the last digit <InlineMath math="b" /> differ, so all of them are safe. Statement two is **true**.
 
-# Statement three
+## Statement three
 
-If all four digits are different, no two digits match anywhere, so **every such password is automatically safe**. There are <InlineMath math="10\times9\times8\times7=5{,}040" /> of them. Statement three is **true**.
+If all four digits are different, no two digits match anywhere, so **every such password is automatically safe**. Count them with the multiplication rule.
 
-# Statement four
+<BlockMath math="10\times9\times8\times7=5{,}040" />
+
+Statement three is **true**.
+
+## Statement four
 
 With exactly three different digits, one digit appears twice. Those two copies can't be neighbours in the circle, so **the repeated digit must sit in positions one and three, or in positions two and four**.
 
@@ -40,6 +64,12 @@ The chart below splits every safe password by how many different digits it uses.
   valueLabel="Number of passwords"
 />
 
-Cross-check with the three statements before. A safe password can't use just one digit, so every safe password has two, three, or four different digits: <InlineMath math="90+1{,}440+5{,}040=6{,}570" />, exactly the total from before. Statement four is **true**.
+The bar for four different digits dominates, and the bar for two different digits is barely visible. A safe password can't use just one digit, so these three bars cover every safe password and must add up to the total from statement one.
 
-So statement one is false, and statements two, three, and four are true.
+<BlockMath math="90+1{,}440+5{,}040=6{,}570" />
+
+The numbers match, so statement four is **true**.
+
+# Answer
+
+**The total of <InlineMath math="6{,}480" /> is false because the total is <InlineMath math="6{,}570" />, while <InlineMath math="90" /> passwords with two different digits, <InlineMath math="5{,}040" /> with four different digits, and <InlineMath math="1{,}440" /> with three different digits are all true**.

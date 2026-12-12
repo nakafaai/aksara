@@ -1,6 +1,20 @@
-The number of zeros at the right end of a number equals the number of factors <InlineMath math="10" /> in it. Each factor <InlineMath math="10" /> needs a pair made of a factor <InlineMath math="2" /> and a factor <InlineMath math="5" />, so **the trailing zeros count is the smaller of the number of factors <InlineMath math="2" /> and the number of factors <InlineMath math="5" />**. Adding and subtracting change those factors, so you need to factor both numbers first.
+# Given
 
-# Factoring both numbers
+The symbol <InlineMath math="Z(N)" /> means **the number of consecutive zeros at the right end** of <InlineMath math="N" />. The quantities compared are <InlineMath math="P=Z(26!-25!)" /> and <InlineMath math="Q=Z(34!+35!)" />, so **the factorials inside are added or subtracted, not multiplied**.
+
+# Asked
+
+The correct relationship between <InlineMath math="P" /> and <InlineMath math="Q" />.
+
+# Solution
+
+> The trailing zeros can't be read off the largest factorial alone. Once the common factor comes out, the leftover <InlineMath math="25" /> in <InlineMath math="P" /> brings two extra factors of <InlineMath math="5" />.
+
+The number of zeros at the right end of a number equals the number of factors <InlineMath math="10" /> in it. Each factor <InlineMath math="10" /> needs a pair made of a factor <InlineMath math="2" /> and a factor <InlineMath math="5" />, so **the trailing zeros count is the smaller of the number of factors <InlineMath math="2" /> and the number of factors <InlineMath math="5" />**.
+
+Adding and subtracting change those factors, so you need to factor both numbers first.
+
+## Factoring both numbers
 
 Pull out the smaller factorial as a common factor. That's allowed because <InlineMath math="26!=26\times25!" /> and <InlineMath math="35!=35\times34!" />.
 
@@ -11,7 +25,7 @@ Pull out the smaller factorial as a common factor. That's allowed because <Inlin
 
 **The factor <InlineMath math="25=5^2" /> adds two factors <InlineMath math="5" />**, while <InlineMath math="36=2^2\times3^2" /> adds no factor <InlineMath math="5" /> at all.
 
-# Counting the factors five and two
+## Counting the factors five and two
 
 The number of factors <InlineMath math="5" /> in <InlineMath math="n!" /> comes from **Legendre's formula**: the number of multiples of <InlineMath math="5" />, plus the number of multiples of <InlineMath math="25" />, and so on. The same method works for factors <InlineMath math="2" />.
 
@@ -38,8 +52,12 @@ The chart below compares the factors <InlineMath math="2" /> and <InlineMath mat
   valueLabel="Number of factors"
 />
 
-# The quick estimate trap
+Compare only the bars for the factor <InlineMath math="5" />, because they are the shorter bars for both numbers. **The bar of <InlineMath math="8" /> for <InlineMath math="P" /> is taller than the bar of <InlineMath math="7" /> for <InlineMath math="Q" />**, even though the bar for the factor <InlineMath math="2" /> in <InlineMath math="Q" /> is much taller.
+
+## The quick estimate trap
 
 A quick estimate often looks only at the largest factorial. The factorial <InlineMath math="26!" /> ends in <InlineMath math="5+1=6" /> zeros and <InlineMath math="35!" /> ends in <InlineMath math="7+1=8" /> zeros, which makes it look like <InlineMath math="Q>P" />. If you factor only <InlineMath math="P" /> correctly, you get <InlineMath math="8" /> against <InlineMath math="8" /> and you're tempted to pick <InlineMath math="P=Q" />. **Both numbers have to be factored**, and each has a single fixed value, so the information is enough.
 
-So the correct relationship is <InlineMath math="P>Q" />, because <InlineMath math="P=8" /> and <InlineMath math="Q=7" />.
+# Answer
+
+**The number <InlineMath math="26!-25!" /> ends in <InlineMath math="8" /> zeros and <InlineMath math="34!+35!" /> in <InlineMath math="7" />, so <InlineMath math="P>Q" />**.

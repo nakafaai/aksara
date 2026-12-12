@@ -1,15 +1,29 @@
+# Gegeben
+
+Es gibt **elf ganzzahlige Datenwerte**, bereits sortiert. Das untere Quartil ist der Median der fünf kleinsten Werte, das obere Quartil der Median der fünf größten.
+
+Die Fünf-Zahlen-Zusammenfassung lautet Minimum <InlineMath math="2" />, unteres Quartil <InlineMath math="5" />, Median <InlineMath math="8" />, oberes Quartil <InlineMath math="10" /> und Maximum <InlineMath math="15" />. Die Aussagen verwenden die Wörter **sicher** oder **möglich**.
+
+# Gesucht
+
+Ob jede der vier Aussagen über Mittelwert, Modus und die Anzahl der Werte über <InlineMath math="10" /> für Daten, die zu dieser Zusammenfassung passen, wahr oder falsch ist.
+
+# Lösung
+
+> Eine Fünf-Zahlen-Zusammenfassung legt nur fünf Stellen fest. Eine Behauptung mit "sicher" prüfst du an den extremsten Anordnungen, für "möglich" genügt eine einzige echte Anordnung ganzer Zahlen.
+
 Ein Boxplot zeigt nicht alle Werte, deshalb passen viele Datensätze dazu. Eine Aussage mit **sicher** muss für jeden passenden Datensatz gelten, eine Aussage mit **möglich** braucht nur einen passenden Datensatz. Fang mit den Werten an, die schon feststehen.
 
-# Die festen Werte
+## Die festen Werte
 
-Schreibe die sortierten Daten als <InlineMath math="x_1\le x_2\le\cdots\le x_{11}" />. Der Median ist der mittlere Wert <InlineMath math="x_6" />, das untere Quartil ist der Median von <InlineMath math="x_1" /> bis <InlineMath math="x_5" />, also <InlineMath math="x_3" />, und das obere Quartil ist der Median von <InlineMath math="x_7" /> bis <InlineMath math="x_{11}" />, also <InlineMath math="x_9" />. Damit **stehen fünf Werte fest**, die anderen sechs sind nur eingegrenzt.
+Nenne die sortierten Werte <InlineMath math="x_1" /> bis <InlineMath math="x_{11}" />, vom kleinsten an. Der Median ist der mittlere Wert <InlineMath math="x_6" />, das untere Quartil ist der Median von <InlineMath math="x_1" /> bis <InlineMath math="x_5" />, also <InlineMath math="x_3" />, und das obere Quartil ist der Median von <InlineMath math="x_7" /> bis <InlineMath math="x_{11}" />, also <InlineMath math="x_9" />. Damit **stehen fünf Werte fest**, die anderen sechs sind nur eingegrenzt.
 
 <BlockMath math="\begin{aligned}
 x_1&=2,\quad x_3=5,\quad x_6=8,\quad x_9=10,\quad x_{11}=15\\
 2&\le x_2\le 5,\quad 5\le x_4\le x_5\le 8,\quad 8\le x_7\le x_8\le 10,\quad 10\le x_{10}\le 15
 \end{aligned}" />
 
-# Erste Aussage
+## Erste Aussage
 
 Der Mittelwert ist am kleinsten, wenn jeder freie Wert so klein wie möglich ist.
 
@@ -20,9 +34,11 @@ Der Mittelwert ist am kleinsten, wenn jeder freie Wert so klein wie möglich ist
 
 **Selbst der kleinstmögliche Datensatz** hat einen Mittelwert über <InlineMath math="7" />, der Mittelwert ist also sicher größer als <InlineMath math="7" />. Die erste Aussage ist wahr.
 
-# Zweite Aussage
+## Zweite Aussage
 
-Der Wert <InlineMath math="15" /> kann höchstens zweimal vorkommen, als <InlineMath math="x_{10}" /> und <InlineMath math="x_{11}" />, denn <InlineMath math="x_9=10" />. Sieh dir jetzt die vier Werte <InlineMath math="x_6" />, <InlineMath math="x_7" />, <InlineMath math="x_8" />, <InlineMath math="x_9" /> an. Alle vier sind ganze Zahlen von <InlineMath math="8" /> bis <InlineMath math="10" />, es gibt aber nur drei solche Zahlen, also **kommt ein Wert sicher mindestens zweimal vor**. Dieser Wert ist mindestens so häufig wie <InlineMath math="15" />, deshalb kann <InlineMath math="15" /> nicht der einzige Modus sein. Die zweite Aussage ist falsch.
+Der Wert <InlineMath math="15" /> kann höchstens zweimal vorkommen, als <InlineMath math="x_{10}" /> und <InlineMath math="x_{11}" />, denn <InlineMath math="x_9=10" />.
+
+Sieh dir jetzt die vier Werte <InlineMath math="x_6" />, <InlineMath math="x_7" />, <InlineMath math="x_8" />, <InlineMath math="x_9" /> an. Alle vier sind ganze Zahlen von <InlineMath math="8" /> bis <InlineMath math="10" />, es gibt aber nur drei solche Zahlen, also **kommt ein Wert sicher mindestens zweimal vor**. Dieser Wert ist mindestens so häufig wie <InlineMath math="15" />, deshalb kann <InlineMath math="15" /> nicht der einzige Modus sein. Die zweite Aussage ist falsch.
 
 Das Diagramm zeigt den kleinsten und den größten Datensatz, die zum Boxplot passen. Die Balken <InlineMath math="x_1" />, <InlineMath math="x_3" />, <InlineMath math="x_6" />, <InlineMath math="x_9" /> und <InlineMath math="x_{11}" /> **sind bei beiden gleich hoch**, weil diese Werte festliegen. Jeder andere passende Datensatz hat eine Summe zwischen <InlineMath math="78" /> und <InlineMath math="96" />.
 
@@ -38,12 +54,18 @@ Das Diagramm zeigt den kleinsten und den größten Datensatz, die zum Boxplot pa
   valueLabel="Wert"
 />
 
-# Dritte Aussage
+Die Balken unterscheiden sich nur an den freien Stellen, und diese Unterschiede verschieben die Summe von <InlineMath math="78" /> bis <InlineMath math="96" />. **Dieser Bereich der Summe** ist es, an dem die vierte Aussage den Mittelwert prüft.
+
+## Dritte Aussage
 
 Ein Beispiel genügt. Nimm die Daten <InlineMath math="2,3,5,6,7,8,9,9,10,10,15" />. Der kleinste Wert ist <InlineMath math="2" />, dazu <InlineMath math="x_3=5" />, <InlineMath math="x_6=8" />, <InlineMath math="x_9=10" />, und der größte Wert ist <InlineMath math="15" />, die Zusammenfassung passt also. Hier ist **nur <InlineMath math="15" /> größer als <InlineMath math="10" />**, weil <InlineMath math="x_{10}=10" /> ist. Die dritte Aussage ist wahr.
 
-# Vierte Aussage
+## Vierte Aussage
 
-Ein Mittelwert von <InlineMath math="8{,}5" /> bedeutet die Summe <InlineMath math="11\cdot 8{,}5=93{,}5" />. Eine Summe ganzer Zahlen ist aber immer ganzzahlig, also ist **die Summe <InlineMath math="93{,}5" /> unmöglich**. Der Wert <InlineMath math="8{,}5" /> liegt zwar zwischen dem kleinsten Mittelwert <InlineMath math="\tfrac{78}{11}" /> und dem größten Mittelwert <InlineMath math="\tfrac{96}{11}" /> (mit <InlineMath math="x_2=5" />, <InlineMath math="x_4=x_5=8" />, <InlineMath math="x_7=x_8=10" /> und <InlineMath math="x_{10}=15" />), aber das reicht nicht. Die vierte Aussage ist falsch.
+Ein Mittelwert von <InlineMath math="8{,}5" /> bedeutet die Summe <InlineMath math="11\cdot 8{,}5=93{,}5" />. Eine Summe ganzer Zahlen ist aber immer ganzzahlig, also ist **die Summe <InlineMath math="93{,}5" /> unmöglich**. Der Wert <InlineMath math="8{,}5" /> liegt zwar zwischen dem kleinsten Mittelwert <InlineMath math="\tfrac{78}{11}" /> und dem größten Mittelwert <InlineMath math="\tfrac{96}{11}" />, aber in diesem Bereich zu liegen reicht nicht.
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte falsch.
+Der größte Mittelwert entsteht, wenn jeder freie Wert so groß wie möglich ist, also <InlineMath math="x_2" /> gleich <InlineMath math="5" />, <InlineMath math="x_4" /> und <InlineMath math="x_5" /> gleich <InlineMath math="8" />, <InlineMath math="x_7" /> und <InlineMath math="x_8" /> gleich <InlineMath math="10" /> sowie <InlineMath math="x_{10}" /> gleich <InlineMath math="15" />. Die vierte Aussage ist falsch.
+
+# Antwort
+
+**Ein Mittelwert sicher über <InlineMath math="7" /> ist wahr, der einzige Modus <InlineMath math="15" /> ist falsch, nur ein Wert über <InlineMath math="10" /> ist wahr, und der Mittelwert <InlineMath math="8{,}5" /> ist falsch**.

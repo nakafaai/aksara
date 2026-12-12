@@ -1,15 +1,31 @@
+# Diketahui
+
+Papan terdiri atas petak satuan dalam **<InlineMath math="4" /> baris dan <InlineMath math="6" /> kolom**. Petak yang diarsir ada di **baris <InlineMath math="1" /> kolom <InlineMath math="2" />** dan di **baris <InlineMath math="3" /> kolom <InlineMath math="5" />**, dengan baris dihitung dari atas dan kolom dari kiri.
+
+Persegi panjang yang dihitung tersusun dari satu petak atau lebih, sisinya mengikuti garis papan, dan persegi ikut dihitung.
+
+# Ditanyakan
+
+Banyak persegi panjang pada papan itu yang tidak memuat satu pun petak arsiran.
+
+# Penyelesaian
+
+> Persegi panjang yang memuat kedua petak arsiran terhitung di dua kelompok sekaligus, jadi tanpa menambahkannya kembali satu kali hasilnya akan kurang <InlineMath math="8" />.
+
 Menghitung langsung persegi panjang yang menghindari kedua petak itu sulit, karena bentuknya banyak sekali. Lebih mudah lewat **komplemen**: hitung semua persegi panjang, lalu kurangi yang memuat paling sedikit satu petak arsiran. Bagian terakhir itu dihitung dengan **prinsip inklusi dan eksklusi**, supaya persegi panjang yang memuat kedua petak tidak terkurangi dua kali.
 
-# Menghitung semua persegi panjang
+## Menghitung semua persegi panjang
 
-Beri nomor garis mendatar <InlineMath math="0" /> sampai <InlineMath math="4" /> dari atas, sehingga baris ke-<InlineMath math="i" /> berada di antara garis <InlineMath math="i-1" /> dan garis <InlineMath math="i" />. Beri nomor garis tegak <InlineMath math="0" /> sampai <InlineMath math="6" /> dari kiri dengan cara yang sama. **Setiap persegi panjang ditentukan tepat oleh dua garis mendatar dan dua garis tegak**, jadi kamu cukup memilih dua dari <InlineMath math="5" /> garis mendatar dan dua dari <InlineMath math="7" /> garis tegak.
+Beri nomor garis mendatar <InlineMath math="0" /> sampai <InlineMath math="4" /> dari atas, sehingga baris ke-<InlineMath math="i" /> berada di antara garis <InlineMath math="i-1" /> dan garis <InlineMath math="i" />. Beri nomor garis tegak <InlineMath math="0" /> sampai <InlineMath math="6" /> dari kiri dengan cara yang sama.
+
+**Setiap persegi panjang ditentukan tepat oleh dua garis mendatar dan dua garis tegak**, jadi kamu cukup memilih dua dari <InlineMath math="5" /> garis mendatar dan dua dari <InlineMath math="7" /> garis tegak.
 
 <BlockMath math="\begin{aligned}
 \binom{5}{2}\times\binom{7}{2} &= 10\times21 \\
 &= 210
 \end{aligned}" />
 
-# Memuat petak arsiran pertama
+## Memuat petak arsiran pertama
 
 Petak pada baris <InlineMath math="1" /> kolom <InlineMath math="2" /> berada di antara garis mendatar <InlineMath math="0" /> dan <InlineMath math="1" />, serta di antara garis tegak <InlineMath math="1" /> dan <InlineMath math="2" />. Persegi panjang memuat petak itu tepat ketika **garis atasnya tidak di bawah petak dan garis bawahnya tidak di atas petak**, begitu juga untuk kiri dan kanan.
 
@@ -19,7 +35,7 @@ Petak pada baris <InlineMath math="1" /> kolom <InlineMath math="2" /> berada di
 \text{banyaknya} &= 1\times4\times2\times5=40
 \end{aligned}" />
 
-# Memuat petak arsiran kedua
+## Memuat petak arsiran kedua
 
 Petak pada baris <InlineMath math="3" /> kolom <InlineMath math="5" /> berada di antara garis mendatar <InlineMath math="2" /> dan <InlineMath math="3" />, serta di antara garis tegak <InlineMath math="4" /> dan <InlineMath math="5" />. Pakai **aturan pilihan garis yang sama**.
 
@@ -29,7 +45,7 @@ Petak pada baris <InlineMath math="3" /> kolom <InlineMath math="5" /> berada di
 \text{banyaknya} &= 3\times2\times5\times2=60
 \end{aligned}" />
 
-# Memuat kedua petak sekaligus
+## Memuat kedua petak sekaligus
 
 Sekarang garis atas harus di atas kedua petak, garis bawah di bawah kedua petak, dan seterusnya. Jadi **setiap garis harus memenuhi syarat yang lebih ketat dari dua petak itu**.
 
@@ -49,8 +65,8 @@ Gambar papan berikut memperlihatkan syarat yang lebih ketat itu. Setiap persegi 
     objects: [
       { id: "board", kind: "polygon", appearance: "reference", vertices: [{ x: 0, y: 0 }, { x: 6, y: 0 }, { x: 6, y: 4 }, { x: 0, y: 4 }] },
       { id: "smallest", kind: "polygon", appearance: "highlight", vertices: [{ x: 1, y: 1 }, { x: 5, y: 1 }, { x: 5, y: 4 }, { x: 1, y: 4 }] },
-      { id: "first", kind: "polygon", appearance: "warning", vertices: [{ x: 1, y: 3 }, { x: 2, y: 3 }, { x: 2, y: 4 }, { x: 1, y: 4 }] },
-      { id: "second", kind: "polygon", appearance: "warning", vertices: [{ x: 4, y: 1 }, { x: 5, y: 1 }, { x: 5, y: 2 }, { x: 4, y: 2 }] },
+      { id: "first", kind: "polygon", appearance: "primary", vertices: [{ x: 1, y: 3 }, { x: 2, y: 3 }, { x: 2, y: 4 }, { x: 1, y: 4 }] },
+      { id: "second", kind: "polygon", appearance: "primary", vertices: [{ x: 4, y: 1 }, { x: 5, y: 1 }, { x: 5, y: 2 }, { x: 4, y: 2 }] },
     ],
     labels: [
       { key: "first", objectId: "first", at: { x: 1.5, y: 3.5 }, placement: "center" },
@@ -59,13 +75,15 @@ Gambar papan berikut memperlihatkan syarat yang lebih ketat itu. Setiap persegi 
   }}
 />
 
+Persegi panjang yang ditandai sudah menempel pada tepi atas papan, jadi garis atas hanya punya satu pilihan, yaitu garis <InlineMath math="0" />. Garis bawah, kiri, dan kanan masing-masing masih punya dua pilihan, sehingga banyaknya pilihan tinggal dikalikan.
+
 <BlockMath math="\begin{aligned}
 \text{atas} &\in\{0\}, & \text{bawah} &\in\{3,4\} \\
 \text{kiri} &\in\{0,1\}, & \text{kanan} &\in\{5,6\} \\
 \text{banyaknya} &= 1\times2\times2\times2=8
 \end{aligned}" />
 
-# Menggabungkan dengan inklusi dan eksklusi
+## Menggabungkan dengan inklusi dan eksklusi
 
 Persegi panjang yang memuat kedua petak ikut terhitung di <InlineMath math="40" /> dan juga di <InlineMath math="60" />, jadi **kurangi satu kali hitungan gandanya**.
 
@@ -74,6 +92,8 @@ Persegi panjang yang memuat kedua petak ikut terhitung di <InlineMath math="40" 
 \text{tidak memuat petak arsiran} &= 210-92=118
 \end{aligned}" />
 
-Cek kewajarannya: <InlineMath math="92" /> lebih kecil dari <InlineMath math="40+60=100" />, dan selisihnya tepat <InlineMath math="8" /> persegi panjang yang memuat kedua petak. Kesalahan yang sering terjadi adalah berhenti di <InlineMath math="210-40-60=110" />, yang mengurangi kedelapan persegi panjang itu dua kali.
+Cek kewajarannya: <InlineMath math="92" /> lebih kecil dari <InlineMath math="40+60=100" />, dan selisihnya tepat <InlineMath math="8" /> persegi panjang yang memuat kedua petak. Kesalahan yang sering terjadi adalah berhenti di <InlineMath math="110" />, yaitu <InlineMath math="210" /> dikurangi <InlineMath math="40" /> dan <InlineMath math="60" />. Cara itu mengurangi kedelapan persegi panjang itu dua kali.
 
-Jadi, banyak persegi panjang yang tidak memuat satu pun petak yang diarsir adalah <InlineMath math="118" />.
+# Jawaban
+
+**Ada <InlineMath math="118" /> persegi panjang pada papan <InlineMath math="4\times6" /> yang tidak memuat satu pun petak arsiran**.

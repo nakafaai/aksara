@@ -1,6 +1,24 @@
-Kita cari selisih terbesar dua desimal berulang. Rencananya: ubah setiap desimal berulang menjadi pecahan, pakai persamaan jumlahnya untuk mendapatkan <InlineMath math="a+b" />, lalu pilih pasangan angka yang membuat selisihnya paling besar. Di langkah terakhir ada syarat yang mudah terlewat: **<InlineMath math="a" /> dan <InlineMath math="b" /> masing-masing hanya satu angka**, jadi nilainya paling besar <InlineMath math="9" />.
+# Diketahui
 
-# Mengubah desimal berulang menjadi pecahan
+Huruf <InlineMath math="a" /> dan <InlineMath math="b" /> adalah **angka tunggal** dengan **<InlineMath math="a>b" />**. Desimal <InlineMath math="0{,}\overline{ab}" /> mengulang blok dua angka <InlineMath math="a" /> lalu <InlineMath math="b" />, sedangkan <InlineMath math="0{,}\overline{ba}" /> mengulang blok yang urutannya dibalik.
+
+Jumlah kedua desimal itu diketahui.
+
+<BlockMath math="0{,}\overline{ab}+0{,}\overline{ba}=1{,}\overline{3}" />
+
+# Ditanyakan
+
+Nilai terbesar yang mungkin dari selisih <InlineMath math="0{,}\overline{ab}-0{,}\overline{ba}" />.
+
+# Penyelesaian
+
+> Persamaan jumlah hanya mengunci <InlineMath math="a+b" />, jadi yang membatasi selisih adalah batas angka tunggal, bukan aljabarnya.
+
+Kita cari selisih terbesar dua desimal berulang. Rencananya: ubah setiap desimal berulang menjadi pecahan, pakai persamaan jumlahnya untuk mendapatkan <InlineMath math="a+b" />, lalu pilih pasangan angka yang membuat selisihnya paling besar.
+
+Di langkah terakhir ada syarat yang mudah terlewat: **<InlineMath math="a" /> dan <InlineMath math="b" /> masing-masing hanya satu angka**, jadi nilainya paling besar <InlineMath math="9" />.
+
+## Mengubah desimal berulang menjadi pecahan
 
 Misalkan <InlineMath math="x=0{,}\overline{ab}" />. Blok yang berulang panjangnya dua angka, jadi kalikan <InlineMath math="x" /> dengan <InlineMath math="100" />. Perkalian ini menggeser satu blok ke kiri koma, sedangkan ekor di belakang koma tetap sama. Karena ekornya sama, **ekor itu hilang saat kamu mengurangkan <InlineMath math="x" /> dari <InlineMath math="100x" />**.
 
@@ -10,7 +28,11 @@ Misalkan <InlineMath math="x=0{,}\overline{ab}" />. Blok yang berulang panjangny
 x &= \dfrac{10a+b}{99}
 \end{aligned}" />
 
-Di sini <InlineMath math="10a+b" /> adalah bilangan dua angka dengan puluhan <InlineMath math="a" /> dan satuan <InlineMath math="b" />. Dengan cara yang sama, <InlineMath math="0{,}\overline{ba}=\dfrac{10b+a}{99}" />. Bilangan <InlineMath math="1{,}\overline{3}" /> hanya mengulang satu angka, jadi cukup dikalikan <InlineMath math="10" />.
+Di sini <InlineMath math="10a+b" /> adalah bilangan dua angka dengan puluhan <InlineMath math="a" /> dan satuan <InlineMath math="b" />. Dengan cara yang sama, desimal kedua menjadi pecahan berikut.
+
+<BlockMath math="0{,}\overline{ba}=\dfrac{10b+a}{99}" />
+
+Bilangan <InlineMath math="1{,}\overline{3}" /> hanya mengulang satu angka, jadi cukup dikalikan <InlineMath math="10" />.
 
 <BlockMath math="\begin{aligned}
 y &= 1{,}\overline{3} \\
@@ -19,9 +41,9 @@ y &= 1{,}\overline{3} \\
 y &= \dfrac{12}{9}=\dfrac{4}{3}
 \end{aligned}" />
 
-# Mencari jumlah kedua angka
+## Mencari jumlah kedua angka
 
-Sekarang jumlahkan kedua pecahan. Pembilangnya bisa difaktorkan, karena <InlineMath math="10a+b+10b+a=11a+11b" />.
+Sekarang jumlahkan kedua pecahan. Pembilang <InlineMath math="10a+b" /> dan <InlineMath math="10b+a" /> berjumlah <InlineMath math="11a+11b" />, jadi bisa difaktorkan.
 
 <BlockMath math="\begin{aligned}
 \dfrac{10a+b}{99}+\dfrac{10b+a}{99} &= \dfrac{11(a+b)}{99}=\dfrac{a+b}{9} \\
@@ -31,16 +53,18 @@ a+b &= 12
 
 Jadi **jumlah kedua angka harus <InlineMath math="12" />**.
 
-# Membuat selisihnya paling besar
+## Membuat selisihnya paling besar
 
-Selisihnya dihitung dengan cara yang sama. Kali ini pembilangnya <InlineMath math="10a+b-10b-a=9a-9b" />.
+Selisihnya dihitung dengan cara yang sama. Kali ini pembilangnya <InlineMath math="10a+b" /> dikurangi <InlineMath math="10b+a" />, yaitu <InlineMath math="9a-9b" />.
 
 <BlockMath math="\begin{aligned}
 0{,}\overline{ab}-0{,}\overline{ba} &= \dfrac{9(a-b)}{99} \\
 &= \dfrac{a-b}{11}
 \end{aligned}" />
 
-Selisih ini makin besar kalau <InlineMath math="a-b" /> makin besar. Dari <InlineMath math="a+b=12" /> kamu dapat <InlineMath math="a-b=12-2b" />, jadi <InlineMath math="b" /> harus sekecil mungkin. Tapi **<InlineMath math="a=12-b" /> tidak boleh lebih dari <InlineMath math="9" />**, sehingga <InlineMath math="b\ge3" />. Pasangan yang mungkin hanya <InlineMath math="(9,3)" />, <InlineMath math="(8,4)" />, dan <InlineMath math="(7,5)" />. Selisih <InlineMath math="a-b" /> terbesar adalah <InlineMath math="9-3=6" />, jadi nilai terbesarnya <InlineMath math="\dfrac{6}{11}" />.
+Selisih ini makin besar kalau <InlineMath math="a-b" /> makin besar. Dari <InlineMath math="a+b=12" /> kamu dapat <InlineMath math="a=12-b" />, sehingga <InlineMath math="a-b" /> sama dengan <InlineMath math="12-2b" />. Jadi <InlineMath math="b" /> harus sekecil mungkin. Tapi **<InlineMath math="a=12-b" /> tidak boleh lebih dari <InlineMath math="9" />**, sehingga <InlineMath math="b\ge3" />.
+
+Pasangan yang mungkin hanya <InlineMath math="(9,3)" />, <InlineMath math="(8,4)" />, dan <InlineMath math="(7,5)" />. Selisih <InlineMath math="a-b" /> terbesar adalah <InlineMath math="9-3=6" />, jadi nilai terbesarnya <InlineMath math="\dfrac{6}{11}" />.
 
 Grafik berikut membandingkan ketiga pasangan angka yang mungkin. Selisihnya adalah <InlineMath math="\tfrac{a-b}{11}" />, jadi **batang tertinggi milik pasangan dengan jarak angka terbesar**, yaitu <InlineMath math="a=9" /> dan <InlineMath math="b=3" />.
 
@@ -53,22 +77,24 @@ Grafik berikut membandingkan ketiga pasangan angka yang mungkin. Selisihnya adal
   valueLabel="Selisih"
 />
 
-Coba cek dengan <InlineMath math="a=9" /> dan <InlineMath math="b=3" />.
+Batang pertama jelas paling tinggi, jadi pasangan <InlineMath math="a=9" /> dan <InlineMath math="b=3" /> yang dipakai. Masukkan pasangan itu ke soal untuk memastikan jumlahnya benar.
 
 <BlockMath math="\begin{aligned}
 0{,}\overline{93}+0{,}\overline{39} &= \dfrac{93+39}{99}=\dfrac{132}{99}=\dfrac{4}{3} \\
 0{,}\overline{93}-0{,}\overline{39} &= \dfrac{93-39}{99}=\dfrac{54}{99}=\dfrac{6}{11}
 \end{aligned}" />
 
-Jumlahnya memang <InlineMath math="1{,}\overline{3}" />, dan selisihnya <InlineMath math="\dfrac{6}{11}=0{,}\overline{54}" />.
+Jumlahnya memang <InlineMath math="1{,}\overline{3}" />, dan selisihnya <InlineMath math="\tfrac{6}{11}=0{,}\overline{54}" />.
 
-# Mengapa pilihan lain keliru
+## Mengapa pilihan lain keliru
 
 Setiap pilihan yang salah muncul dari **satu langkah yang terlewat atau tertukar**.
 
 - <InlineMath math="\dfrac{10}{11}" /> muncul kalau kamu mengambil <InlineMath math="a=11" /> dan <InlineMath math="b=1" /> supaya selisihnya besar, padahal <InlineMath math="11" /> bukan satu angka.
-- <InlineMath math="\dfrac{2}{3}" /> muncul kalau selisihnya ditulis <InlineMath math="\dfrac{a-b}{9}" />, seolah-olah blok berulangnya hanya satu angka.
-- <InlineMath math="\dfrac{2}{33}" /> muncul kalau pembilang selisihnya ditulis <InlineMath math="a-b" />, padahal <InlineMath math="(10a+b)-(10b+a)=9(a-b)" />.
+- <InlineMath math="\dfrac{2}{3}" /> muncul kalau selisihnya ditulis <InlineMath math="\tfrac{a-b}{9}" />, seolah-olah blok berulangnya hanya satu angka.
+- <InlineMath math="\dfrac{2}{33}" /> muncul kalau pembilang selisihnya ditulis <InlineMath math="a-b" />, padahal selisih kedua bilangan dua angka itu adalah <InlineMath math="9(a-b)" />.
 - <InlineMath math="\dfrac{31}{33}" /> adalah nilai <InlineMath math="0{,}\overline{93}" /> saja, jadi kamu berhenti sebelum mengurangkan <InlineMath math="0{,}\overline{39}" />.
 
-Jadi, nilai terbesar yang mungkin dari <InlineMath math="0{,}\overline{ab}-0{,}\overline{ba}" /> adalah <InlineMath math="\dfrac{6}{11}" />.
+# Jawaban
+
+**Selisih <InlineMath math="0{,}\overline{ab}-0{,}\overline{ba}" /> paling besar bernilai <InlineMath math="\dfrac{6}{11}" />, dicapai oleh <InlineMath math="0{,}\overline{93}-0{,}\overline{39}" />**.

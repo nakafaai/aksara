@@ -1,10 +1,26 @@
+# Given
+
+The integer <InlineMath math="n" /> satisfies the logarithmic inequality below, and **both arguments of the logarithms must be positive**.
+
+<BlockMath math="{}^{2}\log n+{}^{2}\log(n-2)\le3" />
+
+The quantities to compare are <InlineMath math="P=2^n" /> and <InlineMath math="Q=n^2" />.
+
+# Asked
+
+Which relationship between <InlineMath math="P=2^n" /> and <InlineMath math="Q=n^2" /> is certain for that integer <InlineMath math="n" />.
+
+# Solution
+
+> The domain condition throws out every small <InlineMath math="n" />, leaving only <InlineMath math="3" /> and <InlineMath math="4" />, right around where <InlineMath math="2^n" /> and <InlineMath math="n^2" /> meet.
+
 Both <InlineMath math="P" /> and <InlineMath math="Q" /> depend on <InlineMath math="n" />, so first find **every integer <InlineMath math="n" /> that's allowed**. Then compare <InlineMath math="P" /> and <InlineMath math="Q" /> for each of those values. If the relationship changes from one allowed <InlineMath math="n" /> to another, the information isn't enough.
 
-# The domain of the logarithms
+## The domain of the logarithms
 
 A logarithm is only defined for positive numbers. So <InlineMath math="n>0" /> and <InlineMath math="n-2>0" />, which together give <InlineMath math="n>2" />. **This domain condition applies before you solve the inequality**.
 
-# Solving the inequality
+## Solving the inequality
 
 The sum of two logarithms with the same base is the logarithm of the product, and <InlineMath math="3={}^{2}\log8" />. The base <InlineMath math="2" /> is greater than <InlineMath math="1" />, so **the inequality keeps its direction** when you drop the logarithms.
 
@@ -15,9 +31,11 @@ n^2-2n-8&\le0\\
 -2\le n&\le4
 \end{aligned}" />
 
-Combined with <InlineMath math="n>2" />, the only integers left are <InlineMath math="n=3" /> and <InlineMath math="n=4" />. Check the edge: for <InlineMath math="n=4" />, the left side is <InlineMath math="{}^{2}\log4+{}^{2}\log2=3" />, which works. For <InlineMath math="n=5" />, the left side is <InlineMath math="{}^{2}\log15>{}^{2}\log8=3" />, which doesn't.
+Combined with <InlineMath math="n>2" />, the only integers left are <InlineMath math="n=3" /> and <InlineMath math="n=4" />. Check the edge: for <InlineMath math="n=4" />, the left side is <InlineMath math="{}^{2}\log4+{}^{2}\log2=3" />, which works. For <InlineMath math="n=5" />, the left side is <InlineMath math="{}^{2}\log15" />, which is greater than <InlineMath math="{}^{2}\log8=3" />, so it doesn't work.
 
-# Comparing P and Q
+## Comparing P and Q
+
+Compute both quantities for each allowed value of <InlineMath math="n" />.
 
 <BlockMath math="\begin{aligned}
 n=3&\;\Longrightarrow\;P=2^3=8,\quad Q=3^2=9\\
@@ -26,7 +44,7 @@ n=4&\;\Longrightarrow\;P=2^4=16,\quad Q=4^2=16
 
 For <InlineMath math="n=3" /> you get <InlineMath math="Q>P" />, while for <InlineMath math="n=4" /> you get <InlineMath math="P=Q" />. Both values are allowed, so **no single relationship is always true**.
 
-The chart below compares <InlineMath math="P=2^n" /> and <InlineMath math="Q=n^2" /> for <InlineMath math="n=1" /> to <InlineMath math="6" />. At <InlineMath math="n=3" /> the line for <InlineMath math="Q" /> is on top, at <InlineMath math="n=4" /> **the two lines meet**, and only at <InlineMath math="n=5" /> does <InlineMath math="P" /> pull ahead, but that value isn't allowed.
+The chart below compares <InlineMath math="P=2^n" /> and <InlineMath math="Q=n^2" /> for <InlineMath math="n=1" /> to <InlineMath math="6" />.
 
 <Chart
   title={<>The values of <InlineMath math="2^n" /> and <InlineMath math="n^2" /> for <InlineMath math="n=1" /> to <InlineMath math="6" /></>}
@@ -39,10 +57,14 @@ The chart below compares <InlineMath math="P=2^n" /> and <InlineMath math="Q=n^2
   ]}
 />
 
-# The tempting wrong options
+At <InlineMath math="n=3" /> the line for <InlineMath math="Q" /> is on top, at <InlineMath math="n=4" /> **the two lines meet**, and only at <InlineMath math="n=5" /> does <InlineMath math="P" /> pull ahead, but that value isn't allowed. The two valid points give two different relationships.
+
+## The tempting wrong options
 
 - <InlineMath math="Q>P" /> **only checks <InlineMath math="n=3" />**. It's true that <InlineMath math="Q" /> never loses to <InlineMath math="P" /> here, but for <InlineMath math="n=4" /> they're equal.
 - <InlineMath math="P=Q" /> only checks <InlineMath math="n=4" /> and forgets <InlineMath math="n=3" />.
 - <InlineMath math="P>Q" /> ignores the inequality and uses the general fact that <InlineMath math="2^n>n^2" /> for <InlineMath math="n\ge5" />, but here <InlineMath math="n" /> is at most <InlineMath math="4" />.
 
-So the information given isn't enough to decide the relationship between <InlineMath math="P" /> and <InlineMath math="Q" />.
+# Answer
+
+**For <InlineMath math="n=3" /> you get <InlineMath math="Q>P" />, while for <InlineMath math="n=4" /> you get <InlineMath math="P=Q" />, so the information given is not enough to decide the relationship between <InlineMath math="P" /> and <InlineMath math="Q" />**.

@@ -1,6 +1,21 @@
+# Given
+
+The polynomial <InlineMath math="P(x)" /> has real coefficients, and the question asks for <InlineMath math="P(2)" />.
+
+- Statement (1) **the remainder when <InlineMath math="P(x)" /> is divided by <InlineMath math="(x-1)(x-3)" /> is <InlineMath math="2x+1" />**.
+- Statement (2) **<InlineMath math="P(x)" /> has degree <InlineMath math="2" /> and its graph is symmetric about the line <InlineMath math="x=1" />**.
+
+# Asked
+
+Which statements are sufficient to determine the value of <InlineMath math="P(2)" /> exactly.
+
+# Solution
+
+> A remainder only pins down the polynomial's values at the roots of the divisor, here <InlineMath math="x=1" /> and <InlineMath math="x=3" />. The value at <InlineMath math="x=2" /> is fixed only once the shape of the polynomial is restricted as well.
+
 A statement is sufficient when **every polynomial that satisfies it gives the same value of <InlineMath math="P(2)" />**. The plan is to turn each statement into a general form of <InlineMath math="P(x)" />, find two examples with different values of <InlineMath math="P(2)" /> when a statement isn't enough, and then combine the two.
 
-# Statement one alone
+## Statement one alone
 
 Polynomial division can always be written as divisor times quotient, plus remainder.
 
@@ -9,20 +24,24 @@ Polynomial division can always be written as divisor times quotient, plus remain
 Plug in <InlineMath math="x=1" /> and <InlineMath math="x=3" />, because the first part is zero there. You get <InlineMath math="P(1)=3" /> and <InlineMath math="P(3)=7" />. But <InlineMath math="x=2" /> **isn't a root of the divisor**, so <InlineMath math="P(2)=-H(2)+5" /> still depends on <InlineMath math="H" />.
 
 - If <InlineMath math="H(x)=0" />, then <InlineMath math="P(x)=2x+1" /> and <InlineMath math="P(2)=5" />.
-- If <InlineMath math="H(x)=1" />, then <InlineMath math="P(x)=x^2-2x+4" /> and <InlineMath math="P(2)=4" />.
+- If <InlineMath math="H(x)=1" />, then <InlineMath math="P(x)" /> becomes <InlineMath math="x^2-2x+4" /> and <InlineMath math="P(2)=4" />.
 
 Two different answers, so statement (1) alone isn't sufficient.
 
-# Statement two alone
+## Statement two alone
 
-A parabola that's symmetric about the line <InlineMath math="x=1" /> has its vertex at <InlineMath math="x=1" />, so it has the form <InlineMath math="P(x)=a(x-1)^2+c" /> with <InlineMath math="a\ne 0" />. That gives <InlineMath math="P(2)=a+c" />, and **the values of <InlineMath math="a" /> and <InlineMath math="c" /> are still unknown**.
+A parabola that's symmetric about the line <InlineMath math="x=1" /> has its vertex at <InlineMath math="x=1" />, so it has the following form.
+
+<BlockMath math="P(x)=a(x-1)^2+c,\qquad a\ne 0" />
+
+That gives <InlineMath math="P(2)=a+c" />, and **the values of <InlineMath math="a" /> and <InlineMath math="c" /> are still unknown**.
 
 - If <InlineMath math="a=1" /> and <InlineMath math="c=0" />, then <InlineMath math="P(2)=1" />.
 - If <InlineMath math="a=1" /> and <InlineMath math="c=1" />, then <InlineMath math="P(2)=2" />.
 
 Two different answers, so statement (2) alone isn't sufficient either.
 
-# Both statements together
+## Both statements together
 
 Use the form from statement (2), then plug in the two values from statement (1). **Two conditions are enough for two unknowns**, <InlineMath math="a" /> and <InlineMath math="c" />.
 
@@ -32,7 +51,9 @@ P(3) &= 4a+c=7 &&\Longrightarrow\; a=1 \\
 P(2) &= a+c=1+3=4
 \end{aligned}" />
 
-The polynomial must be <InlineMath math="P(x)=(x-1)^2+3=x^2-2x+4" />, so <InlineMath math="P(2)=4" />.
+The polynomial must be the following one, so <InlineMath math="P(2)=4" />.
+
+<BlockMath math="P(x)=(x-1)^2+3=x^2-2x+4" />
 
 The graph below shows why statement (1) falls short and why the pair is enough. Both curves pass through <InlineMath math="(1,3)" /> and <InlineMath math="(3,7)" /> but differ at <InlineMath math="x=2" />. **Only the parabola is symmetric about the line <InlineMath math="x=1" />**, so statement (2) picks it out.
 
@@ -68,11 +89,20 @@ The graph below shows why statement (1) falls short and why the pair is enough. 
   }}
 />
 
-# Checking
+The gap between the point <InlineMath math="5" /> and the point <InlineMath math="4" /> on the vertical line <InlineMath math="x=2" /> is the proof that statement (1) alone leaves <InlineMath math="P(2)" /> free. Once the symmetry condition is added, only the curve with its vertex at <InlineMath math="x=1" /> remains, and the point <InlineMath math="4" /> becomes the only answer.
 
-Divide <InlineMath math="x^2-2x+4" /> by <InlineMath math="(x-1)(x-3)=x^2-4x+3" />. The quotient is <InlineMath math="1" /> and the remainder is <InlineMath math="(x^2-2x+4)-(x^2-4x+3)=2x+1" />, as statement (1) says. The graph has its vertex at <InlineMath math="x=1" />, as statement (2) says. So **this polynomial meets both conditions**.
+## Checking
 
-# The wrong options
+Divide <InlineMath math="x^2-2x+4" /> by <InlineMath math="(x-1)(x-3)" />. The quotient is <InlineMath math="1" />, and the remainder works out as follows.
+
+<BlockMath math="\begin{aligned}
+(x-1)(x-3) &= x^2-4x+3 \\
+(x^2-2x+4)-1\cdot(x^2-4x+3) &= 2x+1
+\end{aligned}" />
+
+That remainder matches statement (1). The graph has its vertex at <InlineMath math="x=1" />, as statement (2) says. So **this polynomial meets both conditions**.
+
+## The wrong options
 
 Each other option comes from **a shortcut that isn't allowed** or from counting too few conditions.
 
@@ -81,4 +111,6 @@ Each other option comes from **a shortcut that isn't allowed** or from counting 
 - The option "each alone is sufficient" combines both of those mistakes.
 - The option "not sufficient" forgets that degree <InlineMath math="2" /> plus the symmetry leaves only two unknowns, and statement (1) gives exactly two conditions.
 
-So the two statements together are sufficient, with <InlineMath math="P(2)=4" />, while neither statement alone is.
+# Answer
+
+**The two statements together are sufficient and give <InlineMath math="P(2)=4" />, while neither statement (1) alone nor statement (2) alone is sufficient**.

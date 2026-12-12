@@ -1,6 +1,20 @@
+# Gegeben
+
+Die Klasse hat <InlineMath math="40" /> Schüler, und <InlineMath math="5" /> davon besuchen gar kein Angebot. Futsal hat <InlineMath math="20" /> Schüler, Musik <InlineMath math="18" /> und Pramuka <InlineMath math="15" />.
+
+Genau <InlineMath math="8" /> Schüler besuchen Futsal und Musik, und **einige davon dürfen auch bei Pramuka sein**. Die Daten **legen die Felder des Venn-Diagramms nicht eindeutig fest**.
+
+# Gesucht
+
+Ob jede der vier Aussagen über alle zu den Daten passenden Aufteilungen wahr oder falsch ist.
+
+# Lösung
+
+> Eine einzige gültige Aufteilung reicht, um ein "sicher" zu widerlegen, aber ein "möglich" fällt erst, wenn jede Aufteilung es ausschließt.
+
 Die Daten legen nicht jedes Feld des Venn-Diagramms fest, also musst du jede Aussage an **allen möglichen Aufteilungen der Schüler** prüfen. Eine Aussage mit "sicher" braucht einen Beweis, der für jede Aufteilung gilt. Eine Aussage mit "möglich" ist mit einem Beispiel erledigt, oder sie fällt, wenn keine Aufteilung sie erfüllen kann.
 
-# Jedes Feld des Diagramms benennen
+## Jedes Feld des Diagramms benennen
 
 Schreib <InlineMath math="F" />, <InlineMath math="M" /> und <InlineMath math="P" /> für die Mengen der Schüler in Futsal, Musik und Pramuka (Pfadfinder). Ein Venn-Diagramm mit drei Mengen hat sieben Felder, und jedes Feld bekommt einen Buchstaben wie in der Tabelle.
 
@@ -20,15 +34,15 @@ x+t&=8\\
 a+b+c+x+y+z+t&=35
 \end{aligned}" />
 
-# Schüler nur in Pramuka
+## Schüler nur in Pramuka
 
 Zähl zuerst die Schüler in Futsal oder Musik. **Die Formel für die Vereinigung zweier Mengen** zieht die Schnittmenge ab, damit die Schüler in Futsal und Musik nicht doppelt zählen.
 
 <BlockMath math="n(F\cup M)=20+18-8=30" />
 
-Von den <InlineMath math="35" /> Schülern mit mindestens einem Angebot sind <InlineMath math="30" /> in Futsal oder Musik. Die übrigen können nur in Pramuka allein sein, also gilt <InlineMath math="c=35-30=5" /> für jede Aufteilung. Die erste Aussage ist **wahr**.
+Von den <InlineMath math="35" /> Schülern mit mindestens einem Angebot sind <InlineMath math="30" /> in Futsal oder Musik. Die übrigen können nur in Pramuka allein sein, also gilt <InlineMath math="c=5" /> für jede Aufteilung. Die erste Aussage ist **wahr**.
 
-# Schüler in Musik und Pramuka
+## Schüler in Musik und Pramuka
 
 Die Schüler in Musik und Pramuka zugleich sind <InlineMath math="z+t" /> viele. Versuch eine Aufteilung mit <InlineMath math="z=0" /> und <InlineMath math="t=0" /> zu bauen. Aus <InlineMath math="x+t=8" /> folgt <InlineMath math="x=8" />, die Gleichung für Pramuka gibt <InlineMath math="5+y=15" />, also <InlineMath math="y=10" />, und die Gleichungen für Futsal und Musik liefern <InlineMath math="a=2" /> und <InlineMath math="b=10" />.
 
@@ -36,9 +50,9 @@ Die Schüler in Musik und Pramuka zugleich sind <InlineMath math="z+t" /> viele.
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | <InlineMath math="2" /> | <InlineMath math="10" /> | <InlineMath math="5" /> | <InlineMath math="8" /> | <InlineMath math="10" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
 
-Probe: <InlineMath math="2+10+5+8+10+0+0=35" />, und die drei Mengengrößen sind weiterhin <InlineMath math="20" />, <InlineMath math="18" /> und <InlineMath math="15" />. Diese Aufteilung ist gültig, und trotzdem **besucht kein einziger Schüler Musik und Pramuka zugleich**. Die zweite Aussage ist **falsch**.
+Probe: Die sieben Felder ergeben zusammen <InlineMath math="35" />, und die drei Mengengrößen sind weiterhin <InlineMath math="20" />, <InlineMath math="18" /> und <InlineMath math="15" />. Diese Aufteilung ist gültig, und trotzdem **besucht kein einziger Schüler Musik und Pramuka zugleich**. Die zweite Aussage ist **falsch**.
 
-# Schüler mit genau zwei Angeboten
+## Schüler mit genau zwei Angeboten
 
 Seien <InlineMath math="e_1" />, <InlineMath math="e_2" /> und <InlineMath math="e_3" /> die Anzahlen der Schüler mit genau einem, genau zwei und genau drei Angeboten. Die Summe <InlineMath math="20+18+15" /> **zählt jeden Schüler so oft, wie er Angebote besucht**, während <InlineMath math="35" /> jeden Schüler einmal zählt.
 
@@ -61,7 +75,9 @@ Das Diagramm zeigt, wie viele Schüler genau zwei Aktivitäten belegen, für jed
   valueLabel="Anzahl der Schüler"
 />
 
-# Schüler mit allen drei Angeboten
+Der höchste Balken, <InlineMath math="18" />, und der niedrigste, <InlineMath math="2" />, sind beide gerade, weil jeder Schritt nach rechts genau <InlineMath math="2" /> abzieht. Das Diagramm deutet auch schon die nächste Aussage an, denn **für <InlineMath math="e_3=9" /> gibt es keinen Balken**.
+
+## Schüler mit allen drei Angeboten
 
 Aus <InlineMath math="e_2+2e_3=18" /> bekommst du nur <InlineMath math="e_3\le9" />, und diese Schranke ist verlockend. Aber jeder Schüler mit allen drei Angeboten besucht auch Futsal und Musik, also **gehört er zu den acht Schülern in Futsal und Musik**.
 
@@ -69,4 +85,6 @@ Aus <InlineMath math="e_2+2e_3=18" /> bekommst du nur <InlineMath math="e_3\le9"
 
 Höchstens <InlineMath math="8" /> Schüler besuchen also alle drei Angebote, und genau <InlineMath math="9" /> ist unmöglich. Die vierte Aussage ist **falsch**.
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte falsch.
+# Antwort
+
+**Genau <InlineMath math="5" /> nur bei Pramuka ist wahr, eine sichere Überschneidung von Musik und Pramuka ist falsch, eine stets gerade Anzahl mit genau zwei Angeboten ist wahr, und möglicherweise <InlineMath math="9" /> Schüler in allen drei ist falsch**.

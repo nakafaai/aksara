@@ -1,10 +1,24 @@
+# Diketahui
+
+Untuk setiap bilangan bulat <InlineMath math="n\ge2" />, nilai <InlineMath math="P_n" /> adalah hasil kali faktor-faktor <InlineMath math="1-\tfrac{1}{k^2}" /> untuk <InlineMath math="k=2" /> sampai <InlineMath math="k=n" />.
+
+Setiap <InlineMath math="P_n" /> **ditulis dalam bentuk paling sederhana**, dan yang diperiksa hanya <InlineMath math="P_2" /> sampai <InlineMath math="P_{100}" />, yaitu <InlineMath math="99" /> pecahan.
+
+# Ditanyakan
+
+Banyak nilai <InlineMath math="P_n" /> di antara <InlineMath math="P_2,P_3,\ldots,P_{100}" /> yang pembilangnya genap.
+
+# Penyelesaian
+
+> Pembilang <InlineMath math="n+1" /> yang genap belum tentu bertahan, karena faktor <InlineMath math="2" /> di penyebut ikut mencoretnya. Pembilang baru tetap genap hanya jika <InlineMath math="n+1" /> memuat dua faktor <InlineMath math="2" />.
+
 Kamu perlu tahu pembilang <InlineMath math="P_n" /> **setelah pecahannya disederhanakan**, untuk setiap <InlineMath math="n" /> dari <InlineMath math="2" /> sampai <InlineMath math="100" />. Rencananya, ubah hasil kali panjang itu menjadi satu pecahan pendek, sederhanakan pecahan itu menurut jenis <InlineMath math="n" />, lalu hitung.
 
-# Bentuk pendek dari hasil kali
+## Bentuk pendek dari hasil kali
 
-Setiap faktor bisa dipecah menjadi dua pecahan, memakai selisih kuadrat <InlineMath math="k^2-1=(k-1)(k+1)" />.
+Setiap faktor bisa dipecah menjadi dua pecahan, karena pembilang <InlineMath math="k^2-1" /> adalah selisih kuadrat.
 
-<BlockMath math="1-\frac{1}{k^2}=\frac{k^2-1}{k^2}=\frac{k-1}{k}\cdot\frac{k+1}{k}" />
+<BlockMath math="1-\frac{1}{k^2}=\frac{k^2-1}{k^2}=\frac{(k-1)(k+1)}{k^2}=\frac{k-1}{k}\cdot\frac{k+1}{k}" />
 
 Kumpulkan semua pecahan jenis pertama dan semua pecahan jenis kedua. Pada setiap kumpulan, **penyebut satu pecahan habis dicoret dengan pembilang pecahan berikutnya**, sehingga hanya ujung-ujungnya yang tersisa.
 
@@ -14,14 +28,14 @@ Kumpulkan semua pecahan jenis pertama dan semua pecahan jenis kedua. Pada setiap
 P_n &= \frac{1}{n}\cdot\frac{n+1}{2}=\frac{n+1}{2n}
 \end{aligned}" />
 
-# Menyederhanakan pecahan
+## Menyederhanakan pecahan
 
 Bilangan <InlineMath math="n" /> dan <InlineMath math="n+1" /> berurutan, jadi faktor persekutuan terbesarnya <InlineMath math="1" />. Akibatnya, satu-satunya faktor yang mungkin dicoret dari <InlineMath math="\tfrac{n+1}{2n}" /> adalah faktor <InlineMath math="2" />. Karena itu, **jenis bilangan <InlineMath math="n" /> menentukan bentuk paling sederhananya**.
 
 - Kalau <InlineMath math="n" /> genap, <InlineMath math="n+1" /> ganjil, jadi tidak ada yang bisa dicoret. Pembilangnya <InlineMath math="n+1" />, yang ganjil.
-- Kalau <InlineMath math="n" /> ganjil, <InlineMath math="n+1" /> genap, jadi pembilang dan penyebut dibagi <InlineMath math="2" />. Hasilnya <InlineMath math="P_n=\dfrac{(n+1)/2}{n}" />, dengan pembilang <InlineMath math="\tfrac{n+1}{2}" />.
+- Kalau <InlineMath math="n" /> ganjil, <InlineMath math="n+1" /> genap, jadi pembilang dan penyebut dibagi <InlineMath math="2" />. Hasilnya pecahan dengan pembilang <InlineMath math="\tfrac{n+1}{2}" /> dan penyebut <InlineMath math="n" />.
 
-# Kapan pembilangnya genap
+## Kapan pembilangnya genap
 
 Hanya kasus <InlineMath math="n" /> ganjil yang mungkin, dan pembilangnya <InlineMath math="\tfrac{n+1}{2}" /> harus genap. Itu berarti **<InlineMath math="n+1" /> kelipatan <InlineMath math="4" />**, jadi <InlineMath math="n=3,7,11,\ldots,99" />.
 
@@ -41,7 +55,9 @@ Grafik berikut memperlihatkan pembilang <InlineMath math="P_n" /> dalam bentuk p
   valueLabel="Pembilang"
 />
 
-# Pemeriksaan dengan beberapa nilai
+Batang genap hanya muncul di <InlineMath math="n=3" />, <InlineMath math="7" />, dan <InlineMath math="11" />, satu dari setiap empat nilai <InlineMath math="n" />. Pola berjarak empat inilah yang dihitung dari <InlineMath math="3" /> sampai <InlineMath math="99" /> sehingga menghasilkan <InlineMath math="25" />.
+
+## Pemeriksaan dengan beberapa nilai
 
 Hitung beberapa nilai pertama secara langsung.
 
@@ -52,7 +68,7 @@ P_5 &= \tfrac{3}{5}, & P_6 &= \tfrac{7}{12}, & P_7 &= \tfrac{4}{7}
 
 Pembilang genap muncul tepat di <InlineMath math="n=3" /> dan <InlineMath math="n=7" />, sesuai pola **<InlineMath math="n" /> sisa <InlineMath math="3" /> jika dibagi <InlineMath math="4" />**.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **kasus yang dibaca keliru**.
 
@@ -61,4 +77,6 @@ Setiap pilihan lain muncul dari **kasus yang dibaca keliru**.
 - <InlineMath math="50" /> adalah banyak <InlineMath math="P_n" /> yang penyebutnya genap, yaitu semua <InlineMath math="n" /> genap. Di sini pembilang dan penyebut tertukar.
 - <InlineMath math="74" /> adalah banyak <InlineMath math="P_n" /> yang pembilangnya justru ganjil, yaitu <InlineMath math="99-25" />.
 
-Jadi, ada <InlineMath math="25" /> nilai <InlineMath math="P_n" /> yang pembilangnya genap.
+# Jawaban
+
+**Dari <InlineMath math="P_2" /> sampai <InlineMath math="P_{100}" />, ada <InlineMath math="25" /> nilai yang pembilangnya genap, yaitu untuk <InlineMath math="n=3,7,11,\ldots,99" />**.

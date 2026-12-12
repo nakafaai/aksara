@@ -1,8 +1,26 @@
+# Given
+
+Rhombus <InlineMath math="ABCD" /> has side **<InlineMath math="15\text{ cm}" />**, with **diagonal <InlineMath math="AC" /> longer than <InlineMath math="BD" />** and the two diagonals adding up to <InlineMath math="42\text{ cm}" />.
+
+The incircle of the rhombus touches side <InlineMath math="AB" /> at point <InlineMath math="T" />, as in the figure in the question.
+
+# Asked
+
+The length of <InlineMath math="AT" />, the distance from vertex <InlineMath math="A" /> to the point of tangency <InlineMath math="T" />.
+
+# Solution
+
+> The point where a rhombus's incircle touches a side is the foot of the altitude from the centre, so each side is split according to the squares of the half-diagonals on either end.
+
 You need the distance from the vertex <InlineMath math="A" /> to the point of tangency <InlineMath math="T" />. Here's the plan: find both diagonals from their sum and the side length, locate the centre of the inscribed circle, then **use the right triangle formed by the radius to the point of tangency**.
 
-# The lengths of both diagonals
+## The lengths of both diagonals
 
-Let the diagonals meet at <InlineMath math="O" />. The diagonals of a rhombus bisect each other at right angles, so triangle <InlineMath math="AOB" /> has a right angle at <InlineMath math="O" />, with <InlineMath math="AO=\tfrac12AC" /> and <InlineMath math="BO=\tfrac12BD" />. Pythagoras gives <InlineMath math="AC^2+BD^2=4\cdot15^2=900" />. Combine this with the sum of the diagonals.
+Let the diagonals meet at <InlineMath math="O" />. The diagonals of a rhombus bisect each other at right angles, so triangle <InlineMath math="AOB" /> has a right angle at <InlineMath math="O" />, with <InlineMath math="AO=\tfrac12AC" /> and <InlineMath math="BO=\tfrac12BD" />. Pythagoras on that triangle, multiplied by <InlineMath math="4" />, gives the sum of the squared diagonals.
+
+<BlockMath math="AC^2+BD^2=4\cdot AB^2=4\cdot15^2=900" />
+
+Combine this with the sum of the diagonals.
 
 <BlockMath math="\begin{aligned}
 (AC+BD)^2&=AC^2+BD^2+2\,AC\cdot BD\\
@@ -10,9 +28,13 @@ Let the diagonals meet at <InlineMath math="O" />. The diagonals of a rhombus bi
 AC\cdot BD&=\tfrac{1764-900}{2}=432
 \end{aligned}" />
 
-Two numbers with sum <InlineMath math="42" /> and product <InlineMath math="432" /> are the roots of <InlineMath math="t^2-42t+432=0" />, that is, <InlineMath math="(t-24)(t-18)=0" />. Since **<InlineMath math="AC" /> is the longer diagonal**, you get <InlineMath math="AC=24\text{ cm}" /> and <InlineMath math="BD=18\text{ cm}" />. So <InlineMath math="AO=12\text{ cm}" /> and <InlineMath math="BO=9\text{ cm}" />. Check: <InlineMath math="12^2+9^2=225=15^2" />.
+Two numbers with sum <InlineMath math="42" /> and product <InlineMath math="432" /> are the roots of the quadratic below.
 
-# The point of tangency on the side
+<BlockMath math="t^2-42t+432=(t-24)(t-18)=0" />
+
+Since **<InlineMath math="AC" /> is the longer diagonal**, you get <InlineMath math="AC=24\text{ cm}" /> and <InlineMath math="BD=18\text{ cm}" />. So <InlineMath math="AO=12\text{ cm}" /> and <InlineMath math="BO=9\text{ cm}" />, and indeed <InlineMath math="12^2+9^2=15^2" />.
+
+## The point of tangency on the side
 
 A rhombus is symmetric about both diagonals, so <InlineMath math="O" /> is the same distance from all four sides and is the centre of the inscribed circle. A radius to a point of tangency is always perpendicular to the tangent line, so **<InlineMath math="OT" /> is the altitude from the right angle at <InlineMath math="O" /> to the hypotenuse <InlineMath math="AB" />**.
 
@@ -60,13 +82,29 @@ The rhombus below shows the right triangle used here. The radius <InlineMath mat
   }}
 />
 
-In the same way, <InlineMath math="BT=\tfrac{BO^2}{AB}=\tfrac{81}{15}=5.4\text{ cm}" /> and the radius is <InlineMath math="OT=\tfrac{AO\cdot BO}{AB}=\tfrac{108}{15}=7.2\text{ cm}" />. Check: <InlineMath math="AT+BT=9.6+5.4=15" />, the side length, and <InlineMath math="AT^2+OT^2=92.16+51.84=144=AO^2" />.
+The marked segment sits on the side of <InlineMath math="A" />, the end of the long diagonal, and it is indeed longer than the rest of the side towards <InlineMath math="B" />. The picture also shows the three segments worth checking, <InlineMath math="BT" />, the radius <InlineMath math="OT" />, and <InlineMath math="AT" />.
 
-# The wrong options
+In the same way, the other piece of the side and the radius come out as follows.
+
+<BlockMath math="\begin{aligned}
+BT&=\frac{BO^2}{AB}=\frac{81}{15}=5.4\text{ cm}\\
+OT&=\frac{AO\cdot BO}{AB}=\frac{108}{15}=7.2\text{ cm}
+\end{aligned}" />
+
+Check that all the pieces fit together.
+
+<BlockMath math="\begin{aligned}
+AT+BT&=9.6+5.4=15=AB\\
+AT^2+OT^2&=92.16+51.84=144=AO^2
+\end{aligned}" />
+
+## The wrong options
 
 - <InlineMath math="5.4\text{ cm}" /> is <InlineMath math="BT" />, which comes from **using the vertex on the shorter diagonal** as <InlineMath math="A" />.
 - <InlineMath math="7.2\text{ cm}" /> is the radius <InlineMath math="OT" />, which comes from stopping one step too early.
 - <InlineMath math="8\text{ cm}" /> comes from dividing <InlineMath math="AO^2" /> by the diagonal <InlineMath math="BD" /> instead of the side <InlineMath math="AB" />: <InlineMath math="\tfrac{144}{18}" />.
-- <InlineMath math="9\text{ cm}" /> comes from using **the inscribed circle of triangle <InlineMath math="AOB" />** instead of the inscribed circle of the rhombus: its tangent length from <InlineMath math="A" /> is <InlineMath math="\tfrac{12+15+9}{2}-9=9" />.
+- <InlineMath math="9\text{ cm}" /> comes from using **the inscribed circle of triangle <InlineMath math="AOB" />** instead of the inscribed circle of the rhombus: its tangent length from <InlineMath math="A" /> is the semi-perimeter <InlineMath math="18" /> minus <InlineMath math="BO=9" />, which is <InlineMath math="9" />.
 
-So the length of <InlineMath math="AT" /> is <InlineMath math="9.6\text{ cm}" />.
+# Answer
+
+**The length of <InlineMath math="AT" /> is <InlineMath math="9.6\text{ cm}" />**.

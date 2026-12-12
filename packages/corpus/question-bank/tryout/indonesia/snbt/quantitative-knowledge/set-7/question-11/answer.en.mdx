@@ -1,17 +1,35 @@
+# Given
+
+The garden is a right triangle with legs <InlineMath math="12\text{ m}" /> and <InlineMath math="9\text{ m}" />. A rectangular pond sits against both legs, and **the pond corner opposite the right angle has to lie on the hypotenuse**. There is one extra condition, **the pond side along the <InlineMath math="9\text{ m}" /> leg is at least <InlineMath math="6\text{ m}" />**.
+
+# Asked
+
+The largest possible area of the pond under all of these conditions.
+
+# Solution
+
+> The vertex of a parabola is only the answer if you're allowed to use it. When a condition cuts the range off before the vertex, the largest area moves to the end of the range that is still allowed.
+
 The pond's area depends on its two sides, but those sides are tied together by the hypotenuse of the triangle. Here's the plan: write one side in terms of the other, find the largest area without the extra condition, then **check whether the rule "at least <InlineMath math="6\text{ m}" />" moves the answer**.
 
-# How the two sides are linked
+## How the two sides are linked
 
-Let the side of the pond on the <InlineMath math="12\text{ m}" /> leg be <InlineMath math="x" /> metres and the side on the <InlineMath math="9\text{ m}" /> leg be <InlineMath math="y" /> metres. Above the pond there's a small right triangle with base <InlineMath math="x" /> and height <InlineMath math="9-y" />. That small triangle is **similar to the garden triangle**, because its hypotenuse lies on the same line and both have a right angle, so the ratio of height to base is the same.
+Let the side of the pond on the <InlineMath math="12\text{ m}" /> leg be <InlineMath math="x" /> metres and the side on the <InlineMath math="9\text{ m}" /> leg be <InlineMath math="y" /> metres. Above the pond there's a small right triangle with base <InlineMath math="x" /> and height <InlineMath math="9-y" />.
+
+That small triangle is **similar to the garden triangle**, because its hypotenuse lies on the same line and both have a right angle, so the ratio of height to base is the same.
 
 <BlockMath math="\begin{aligned}
 \frac{9-y}{x}&=\frac{9}{12}\\
 y&=9-\tfrac34x
 \end{aligned}" />
 
-# The area without the extra condition
+## The area without the extra condition
 
-The pond's area is <InlineMath math="L(x)=x\left(9-\tfrac34x\right)=9x-\tfrac34x^2" />. This is a downward parabola, so its largest value is at the vertex.
+The pond's area is the product of its two sides.
+
+<BlockMath math="L(x)=x\left(9-\tfrac34x\right)=9x-\tfrac34x^2" />
+
+This is a downward parabola, so its largest value is at the vertex.
 
 <BlockMath math="\begin{aligned}
 x_{\text{vertex}}&=\frac{-9}{2\left(-\tfrac34\right)}=6\\
@@ -21,7 +39,7 @@ L&=6\times4.5=27
 
 But the side <InlineMath math="y=4.5\text{ m}" /> is shorter than <InlineMath math="6\text{ m}" />, so **the pond at the vertex breaks the rule**.
 
-# Applying the side condition
+## Applying the side condition
 
 The condition <InlineMath math="y\ge6" /> limits <InlineMath math="x" />.
 
@@ -31,7 +49,7 @@ The condition <InlineMath math="y\ge6" /> limits <InlineMath math="x" />.
 x&\le4
 \end{aligned}" />
 
-On <InlineMath math="0<x\le4" />, every value of <InlineMath math="x" /> is to the left of the vertex <InlineMath math="x=6" />, where the parabola is still rising. So **the largest area happens at the boundary <InlineMath math="x=4" />**, with <InlineMath math="y=9-3=6" /> and <InlineMath math="L=4\times6=24" />.
+On <InlineMath math="0<x\le4" />, every value of <InlineMath math="x" /> is to the left of the vertex <InlineMath math="x=6" />, where the parabola is still rising. So **the largest area happens at the boundary <InlineMath math="x=4" />**, with <InlineMath math="y=6" /> and <InlineMath math="L=24" />.
 
 The garden below shows both ponds. The pond at the vertex, <InlineMath math="6\times4.5" />, is bigger, but its upright side **doesn't reach the line <InlineMath math="y=6" />**. The biggest pond that follows the rule is <InlineMath math="4\times6" />, whose corner sits exactly on the hypotenuse.
 
@@ -39,6 +57,8 @@ The garden below shows both ponds. The pond at the vertex, <InlineMath math="6\t
   title={<>A rectangular pond inside the triangular garden</>}
   description={<>A right triangle with a horizontal leg of <InlineMath math="12" /> and an upright leg of <InlineMath math="9" />. The <InlineMath math="6\times4.5" /> pond has area <InlineMath math="27" />, but its upright side is only <InlineMath math="4.5" />. The <InlineMath math="4\times6" /> pond has area <InlineMath math="24" />, and its upright side is exactly <InlineMath math="6" />. The top corner of each pond lies on the hypotenuse.</>}
   labels={{
+    long: <InlineMath math="12\text{ m}" />,
+    short: <InlineMath math="9\text{ m}" />,
     best: <InlineMath math="4\times6" />,
     vertex: <InlineMath math="6\times4.5" />,
     limit: <InlineMath math="y=6" />,
@@ -54,6 +74,8 @@ The garden below shows both ponds. The pond at the vertex, <InlineMath math="6\t
       { id: "limit", kind: "segment", appearance: "construction", from: { x: 0, y: 6 }, to: { x: 4, y: 6 } },
     ],
     labels: [
+      { key: "long", objectId: "garden", at: { x: 6, y: 0 }, placement: "below" },
+      { key: "short", objectId: "garden", at: { x: 0, y: 4.5 }, placement: "left" },
       { key: "best", objectId: "best", at: { x: 2, y: 3 }, placement: "center" },
       { key: "vertex", objectId: "vertex", at: { x: 5, y: 1 }, placement: "center" },
       { key: "limit", objectId: "limit", at: { x: 0, y: 6 }, placement: "left" },
@@ -61,13 +83,21 @@ The garden below shows both ponds. The pond at the vertex, <InlineMath math="6\t
   }}
 />
 
-Check: the link between the sides can also be written as <InlineMath math="\frac{x}{12}+\frac{y}{9}=1" />, and the pair <InlineMath math="x=4" />, <InlineMath math="y=6" /> fits it because <InlineMath math="\frac{4}{12}+\frac{6}{9}=\frac13+\frac23=1" />. A smaller value, say <InlineMath math="x=3" />, gives <InlineMath math="y=6.75" /> and an area of <InlineMath math="20.25" />, which is less than <InlineMath math="24" />.
+In the picture, the pond <InlineMath math="6\times4.5" /> reaches further right than the pond <InlineMath math="4\times6" /> but stays below the line <InlineMath math="y=6" />. **Only a pond whose top edge reaches that line or higher is allowed**, and among the allowed ponds the pond <InlineMath math="4\times6" /> is the largest.
 
-# The wrong options
+Check: the link between the sides can also be written as the equation of the hypotenuse line, and the pair <InlineMath math="x=4" />, <InlineMath math="y=6" /> fits it.
+
+<BlockMath math="\frac{x}{12}+\frac{y}{9}=1,\qquad \frac{4}{12}+\frac{6}{9}=\frac13+\frac23=1" />
+
+A smaller value, say <InlineMath math="x=3" />, gives <InlineMath math="y=6.75" /> and an area of <InlineMath math="20.25" />, which is less than <InlineMath math="24" />.
+
+## The wrong options
 
 - <InlineMath math="27\text{ m}^2" /> is the area at the vertex, which **ignores the rule of at least <InlineMath math="6\text{ m}" />**.
 - <InlineMath math="20.25\text{ m}^2" /> comes from computing the bound wrongly as <InlineMath math="x\le9-6=3" />, subtracting on the wrong leg, and then finding <InlineMath math="y=6.75" /> correctly.
 - <InlineMath math="18\text{ m}^2" /> comes from the same mistake, <InlineMath math="x=3" />, but taking the other side as <InlineMath math="6" /> straight away.
-- <InlineMath math="13.5\text{ m}^2" /> comes from swapping the legs in the ratio, <InlineMath math="\frac{9-y}{12}=\frac{x}{9}" />, which gives <InlineMath math="x=2.25" />.
+- <InlineMath math="13.5\text{ m}^2" /> comes from swapping the legs in the ratio, <InlineMath math="\tfrac{9-y}{12}=\tfrac{x}{9}" />, which gives <InlineMath math="x=2.25" />.
 
-So the largest possible area of the pond is <InlineMath math="24\text{ m}^2" />.
+# Answer
+
+**The largest pond area with the vertical side at least <InlineMath math="6\text{ m}" /> is <InlineMath math="24\text{ m}^2" />, from a pond measuring <InlineMath math="4\text{ m}\times6\text{ m}" />**.

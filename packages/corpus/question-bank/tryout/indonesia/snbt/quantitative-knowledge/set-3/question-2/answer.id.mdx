@@ -1,8 +1,28 @@
+# Diketahui
+
+Pasangan **bilangan real** <InlineMath math="(x,y)" /> memenuhi dua persamaan sekaligus.
+
+<BlockMath math="x^2y+xy^2=35\qquad xy+x+y=12" />
+
+Kata **real** penting, karena tidak setiap pasangan jumlah dan hasil kali menghasilkan <InlineMath math="x" /> dan <InlineMath math="y" /> real.
+
+# Ditanyakan
+
+Nilai <InlineMath math="x^3+y^3" /> untuk pasangan bilangan real itu.
+
+# Penyelesaian
+
+> Sistem ini memberi dua calon pasangan jumlah dan hasil kali, tetapi hanya pasangan dengan diskriminan tidak negatif yang benar-benar menghasilkan <InlineMath math="x" /> dan <InlineMath math="y" /> real.
+
 Kedua persamaan tidak berubah kalau <InlineMath math="x" /> dan <InlineMath math="y" /> ditukar, jadi lebih mudah bekerja dengan **jumlah dan hasil kali**, yaitu <InlineMath math="s=x+y" /> dan <InlineMath math="p=xy" />. Rencananya: cari pasangan <InlineMath math="(s,p)" />, buang pasangan yang membuat <InlineMath math="x" /> dan <InlineMath math="y" /> tidak real, lalu hitung <InlineMath math="x^3+y^3" /> dari <InlineMath math="s" /> dan <InlineMath math="p" />.
 
-# Menulis ulang dengan jumlah dan hasil kali
+## Menulis ulang dengan jumlah dan hasil kali
 
-Faktorkan persamaan pertama: <InlineMath math="x^2y+xy^2=xy(x+y)=ps" />. Persamaan kedua adalah <InlineMath math="p+s=12" />. Dua bilangan yang jumlahnya <InlineMath math="12" /> dan hasil kalinya <InlineMath math="35" /> adalah **akar-akar persamaan kuadrat** <InlineMath math="t^2-12t+35=0" />.
+Faktorkan persamaan pertama, lalu tulis ulang persamaan kedua.
+
+<BlockMath math="x^2y+xy^2=xy(x+y)=ps=35\qquad p+s=12" />
+
+Dua bilangan yang jumlahnya <InlineMath math="12" /> dan hasil kalinya <InlineMath math="35" /> adalah **akar-akar persamaan kuadrat** dalam <InlineMath math="t" />, yang koefisiennya langsung diambil dari jumlah dan hasil kali itu.
 
 <BlockMath math="\begin{aligned}
 t^2-12t+35&=0\\
@@ -12,9 +32,9 @@ t=5 \quad&\text{atau}\quad t=7
 
 Jadi ada dua kemungkinan, yaitu <InlineMath math="s=5" /> dengan <InlineMath math="p=7" />, atau <InlineMath math="s=7" /> dengan <InlineMath math="p=5" />.
 
-# Syarat agar kedua bilangan real
+## Syarat agar kedua bilangan real
 
-Bilangan <InlineMath math="x" /> dan <InlineMath math="y" /> adalah akar-akar <InlineMath math="z^2-sz+p=0" />. Keduanya real hanya kalau **diskriminannya tidak negatif**, yaitu <InlineMath math="s^2-4p\ge 0" />.
+Bilangan <InlineMath math="x" /> dan <InlineMath math="y" /> adalah akar-akar dari bentuk kuadrat <InlineMath math="z^2-sz+p" />. Keduanya real hanya kalau **diskriminannya tidak negatif**, yaitu <InlineMath math="s^2-4p\ge 0" />.
 
 <BlockMath math="\begin{aligned}
 s=5,\ p=7&:\quad 5^2-4\cdot 7=-3<0\\
@@ -49,9 +69,15 @@ Grafik kedua persamaan pembantu memperlihatkan perbedaannya. Parabola untuk <Inl
   }}
 />
 
-# Menghitung jumlah pangkat tiga
+Titik terendah parabola <InlineMath math="z^2-5z+7" /> berada di atas sumbu, jadi pasangan <InlineMath math="s=5" /> dan <InlineMath math="p=7" /> tidak pernah menjadi jumlah dan hasil kali dua bilangan real. Semua perhitungan berikutnya **hanya memakai <InlineMath math="s=7" /> dan <InlineMath math="p=5" />**.
 
-Jabarkan <InlineMath math="(x+y)^3=x^3+3x^2y+3xy^2+y^3=x^3+y^3+3xy(x+y)" />. Dari situ, **<InlineMath math="x^3+y^3" /> sama dengan <InlineMath math="s^3-3ps" />**.
+## Menghitung jumlah pangkat tiga
+
+Jabarkan <InlineMath math="(x+y)^3" />, lalu kelompokkan dua suku tengahnya.
+
+<BlockMath math="(x+y)^3=x^3+3x^2y+3xy^2+y^3=x^3+y^3+3xy(x+y)" />
+
+Dari situ, **<InlineMath math="x^3+y^3" /> sama dengan <InlineMath math="s^3-3ps" />**.
 
 <BlockMath math="\begin{aligned}
 x^3+y^3&=s^3-3ps\\
@@ -59,10 +85,21 @@ x^3+y^3&=s^3-3ps\\
 &=343-105=238
 \end{aligned}" />
 
-Sebagai pemeriksaan, akar-akarnya adalah <InlineMath math="x,y=\tfrac{7\pm\sqrt{29}}{2}" />. Jumlahnya <InlineMath math="7" /> dan hasil kalinya <InlineMath math="\tfrac{49-29}{4}=5" />, cocok. Jalan lain juga memberi hasil yang sama: <InlineMath math="x^3+y^3=s\left(s^2-3p\right)=7\cdot 34=238" />.
+Sebagai pemeriksaan, hitung kedua akarnya lalu cocokkan jumlah dan hasil kalinya.
 
-# Memeriksa pilihan lain
+<BlockMath math="x,y=\frac{7\pm\sqrt{29}}{2},\qquad x+y=7,\qquad xy=\frac{49-29}{4}=5" />
 
-Pilihan <InlineMath math="20" /> berasal dari **pasangan yang dibuang**, karena <InlineMath math="5^3-3\cdot 7\cdot 5=20" />, padahal pasangan itu tidak memberi <InlineMath math="x" /> dan <InlineMath math="y" /> real. Pilihan <InlineMath math="258" /> menjumlahkan hasil kedua pasangan, <InlineMath math="20+238" />. Pilihan <InlineMath math="273" /> memakai <InlineMath math="x^3+y^3=(x+y)\left(x^2+y^2\right)=7\cdot 39" /> dan lupa mengurangkan suku <InlineMath math="xy" />. Pilihan <InlineMath math="448" /> salah tanda, yaitu <InlineMath math="s^3+3ps" />.
+Keduanya cocok dengan <InlineMath math="s=7" /> dan <InlineMath math="p=5" />. Jalan lain lewat <InlineMath math="s\left(s^2-3p\right)=7\cdot34" /> juga memberi <InlineMath math="238" />.
 
-Jadi, nilai <InlineMath math="x^3+y^3" /> adalah <InlineMath math="238" />.
+## Memeriksa pilihan lain
+
+Pilihan yang salah di soal ini muncul dari syarat real yang dilupakan atau dari rumus pangkat tiga yang keliru.
+
+- Pilihan <InlineMath math="20" /> berasal dari **pasangan yang dibuang**, karena rumus <InlineMath math="s^3-3ps" /> dengan <InlineMath math="s=5" /> dan <InlineMath math="p=7" /> bernilai <InlineMath math="20" />, padahal pasangan itu tidak memberi <InlineMath math="x" /> dan <InlineMath math="y" /> real.
+- Pilihan <InlineMath math="258" /> menjumlahkan hasil kedua pasangan, <InlineMath math="20+238" />, seolah keduanya sah.
+- Pilihan <InlineMath math="273" /> memakai <InlineMath math="(x+y)\left(x^2+y^2\right)" />, yaitu <InlineMath math="7\cdot39" />, dan lupa mengurangkan suku <InlineMath math="xy(x+y)" />.
+- Pilihan <InlineMath math="448" /> salah tanda, yaitu menghitung <InlineMath math="s^3+3ps" />.
+
+# Jawaban
+
+**Untuk pasangan bilangan real yang memenuhi kedua persamaan, <InlineMath math="x^3+y^3=238" />**.

@@ -1,15 +1,31 @@
-Kita cari jumlah suku pertama, ketiga, kelima, dan seterusnya, yaitu <InlineMath math="u_1+u_3+u_5+\dots" />. Untuk itu kamu perlu suku pertama <InlineMath math="a" /> dan rasio <InlineMath math="r" />. Dua jumlah yang diketahui memberi dua persamaan, dan hasilnya membawa kejutan: **rasionya negatif**, sehingga jumlah suku ganjil lebih besar dari jumlah seluruh deret.
+# Diketahui
 
-# Menulis dua rumus jumlah
+Deret geometri tak hingga berikut **berjumlah <InlineMath math="3" />**, dan deret kuadrat suku-sukunya **berjumlah <InlineMath math="15" />**.
 
-Deret geometri tak hingga punya jumlah tepat ketika <InlineMath math="-1<r<1" />, dan jumlahnya <InlineMath math="\tfrac{a}{1-r}" />. Kuadrat suku-sukunya adalah <InlineMath math="a^2,a^2r^2,a^2r^4,\dots" />, yaitu **deret geometri baru dengan rasio <InlineMath math="r^2" />**.
+<BlockMath math="u_1+u_2+u_3+\dots=3\qquad u_1^2+u_2^2+u_3^2+\dots=15" />
+
+Suku pertama dan rasio deret semula tidak diberikan.
+
+# Ditanyakan
+
+Jumlah semua suku bernomor ganjil dari deret semula, yaitu suku pertama, ketiga, kelima, dan seterusnya.
+
+# Penyelesaian
+
+> Jumlah kuadrat yang lebih besar dari kuadrat jumlahnya adalah tanda rasio negatif, dan rasio negatif membuat suku-suku genap mengurangi total deret.
+
+Kita cari jumlah suku pertama, ketiga, kelima, dan seterusnya. Untuk itu kamu perlu suku pertama <InlineMath math="a" /> dan rasio <InlineMath math="r" />. Dua jumlah yang diketahui memberi dua persamaan, dan hasilnya membawa kejutan: **rasionya negatif**, sehingga jumlah suku ganjil lebih besar dari jumlah seluruh deret.
+
+## Menulis dua rumus jumlah
+
+Deret geometri tak hingga punya jumlah tepat ketika <InlineMath math="\lvert r\rvert<1" />, dan jumlahnya <InlineMath math="\tfrac{a}{1-r}" />. Kuadrat suku-sukunya adalah <InlineMath math="a^2,a^2r^2,a^2r^4,\dots" />, yaitu **deret geometri baru dengan rasio <InlineMath math="r^2" />**.
 
 <BlockMath math="\begin{aligned}
 \frac{a}{1-r} &= 3 \\
 \frac{a^2}{1-r^2} &= 15
 \end{aligned}" />
 
-# Membagi kedua persamaan
+## Membagi kedua persamaan
 
 Penyebut <InlineMath math="1-r^2" /> bisa difaktorkan menjadi <InlineMath math="(1-r)(1+r)" />. Jadi kalau persamaan kedua dibagi persamaan pertama, **satu faktor <InlineMath math="a" /> dan faktor <InlineMath math="1-r" /> saling coret**.
 
@@ -27,9 +43,9 @@ r &= -\tfrac14 \\
 a &= 3\left(1+\tfrac14\right)=\tfrac{15}{4}
 \end{aligned}" />
 
-Rasio <InlineMath math="-\tfrac14" /> memenuhi <InlineMath math="-1<r<1" />, jadi deretnya memang punya jumlah.
+Rasio <InlineMath math="-\tfrac14" /> memenuhi <InlineMath math="\lvert r\rvert<1" />, jadi deretnya memang punya jumlah.
 
-# Menjumlahkan suku bernomor ganjil
+## Menjumlahkan suku bernomor ganjil
 
 Suku bernomor ganjil adalah <InlineMath math="a,ar^2,ar^4,\dots" />. Ini juga deret geometri dengan suku pertama <InlineMath math="a" /> dan **rasio <InlineMath math="r^2=\tfrac{1}{16}" />**.
 
@@ -52,15 +68,24 @@ Grafik enam suku pertama memperlihatkan tandanya. Suku bernomor ganjil **semuany
   valueLabel="Nilai suku"
 />
 
-Cek lewat suku bernomor genap, <InlineMath math="ar,ar^3,\dots" />, yang jumlahnya <InlineMath math="\tfrac{ar}{1-r^2}=4\cdot\left(-\tfrac14\right)=-1" />. Ganjil ditambah genap memberi <InlineMath math="4+(-1)=3" />, sama dengan jumlah deret semula. Suku genapnya negatif karena <InlineMath math="r<0" />, jadi wajar kalau jumlah suku ganjil melebihi <InlineMath math="3" />.
+Batang ganjil yang semuanya di atas nol dan batang genap yang semuanya di bawah nol menunjukkan bahwa total deret <InlineMath math="3" /> adalah jumlah ganjil yang dikurangi oleh suku genap. Cek dengan menjumlahkan suku bernomor genap <InlineMath math="ar,ar^3,\dots" />, yang juga deret geometri dengan rasio <InlineMath math="r^2" />.
 
-# Mengapa pilihan lain keliru
+<BlockMath math="\begin{aligned}
+u_2+u_4+u_6+\dots &= \frac{ar}{1-r^2}=4\cdot\left(-\tfrac14\right)=-1 \\
+\text{ganjil}+\text{genap} &= 4+(-1)=3
+\end{aligned}" />
+
+Hasilnya sama dengan jumlah deret semula. Suku genapnya negatif karena <InlineMath math="r<0" />, jadi wajar kalau jumlah suku ganjil melebihi <InlineMath math="3" />.
+
+## Mengapa pilihan lain keliru
 
 Pilihan yang salah muncul dari **berhenti di hasil antara** atau dari anggapan yang tidak dicek.
 
 - <InlineMath math="5" /> adalah nilai <InlineMath math="\tfrac{a}{1+r}" />, hasil antara setelah membagi kedua persamaan.
 - <InlineMath math="\tfrac{15}{4}" /> hanya suku pertama <InlineMath math="a" />, jadi suku <InlineMath math="u_3,u_5,\dots" /> belum ikut dijumlahkan.
 - <InlineMath math="\tfrac32" /> adalah setengah dari <InlineMath math="3" />, dengan anggapan suku ganjil dan genap menyumbang sama besar. Anggapan itu salah karena setiap suku genap adalah <InlineMath math="r" /> kali suku ganjil sebelumnya.
-- <InlineMath math="\tfrac{12}{5}" /> muncul kalau tanda tertukar saat menyelesaikan <InlineMath math="3-3r=5+5r" />, sehingga <InlineMath math="r=\tfrac14" /> dan <InlineMath math="a=\tfrac94" />. Hasilnya <InlineMath math="\tfrac{9/4}{1-1/16}=\tfrac{12}{5}" />, tetapi rasio positif tidak memenuhi jumlah kuadrat <InlineMath math="15" />.
+- <InlineMath math="\tfrac{12}{5}" /> muncul kalau tanda tertukar saat menyamakan <InlineMath math="3(1-r)" /> dengan <InlineMath math="5(1+r)" />, sehingga <InlineMath math="r=\tfrac14" /> dan <InlineMath math="a=\tfrac94" />. Hasilnya <InlineMath math="\tfrac94" /> dibagi <InlineMath math="\tfrac{15}{16}" />, yaitu <InlineMath math="\tfrac{12}{5}" />, tetapi rasio positif tidak memenuhi jumlah kuadrat <InlineMath math="15" />.
 
-Jadi, jumlah semua suku bernomor ganjil dari deret semula adalah <InlineMath math="4" />.
+# Jawaban
+
+**Jumlah suku bernomor ganjil adalah <InlineMath math="4" />, dengan <InlineMath math="a=\tfrac{15}{4}" /> dan <InlineMath math="r=-\tfrac14" />**.

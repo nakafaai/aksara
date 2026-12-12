@@ -1,16 +1,32 @@
+# Gegeben
+
+Die Gerade <InlineMath math="g" /> trägt <InlineMath math="7" /> Punkte, die Gerade <InlineMath math="h" /> trägt <InlineMath math="5" /> Punkte. Auf jeder Geraden sind **benachbarte Punkte <InlineMath math="1\text{ cm}" /> voneinander entfernt**.
+
+Die beiden Geraden sind **parallel und haben den Abstand <InlineMath math="3\text{ cm}" />**. Drei der <InlineMath math="12" /> Punkte werden als Ecken eines Dreiecks gewählt.
+
+# Gesucht
+
+Wie viele Dreiecke einen Flächeninhalt in <InlineMath math="\text{cm}^2" /> haben, der eine ganze Zahl ist.
+
+# Lösung
+
+> Jedes Dreieck hier ist <InlineMath math="3\text{ cm}" /> hoch. Ob sein Flächeninhalt ganzzahlig ist, hängt also nur davon ab, ob die Grundseite gerade oder ungerade ist.
+
 Du ordnest die Dreiecke danach, wo ihre Ecken liegen, drückst den Flächeninhalt durch einen einzigen Abstand aus und zählst dann die passenden Punktepaare. Entscheidend ist: **Der Flächeninhalt hängt nur von der Länge der Grundseite ab**, die auf einer der Geraden liegt.
 
-# Welche Dreiecke möglich sind
+## Welche Dreiecke möglich sind
 
-Drei Punkte auf derselben Geraden liegen auf einer Linie und bilden kein Dreieck. Jedes Dreieck hat also **zwei Ecken auf der einen Geraden und eine Ecke auf der anderen**. Insgesamt gibt es <InlineMath math="\binom{7}{2}\cdot 5+\binom{5}{2}\cdot 7=105+70=175" /> Dreiecke.
+Drei Punkte auf derselben Geraden liegen auf einer Linie und bilden kein Dreieck. Jedes Dreieck hat also **zwei Ecken auf der einen Geraden und eine Ecke auf der anderen**. Die Gesamtzahl der Dreiecke ergibt sich aus diesen beiden Fällen.
 
-# Der Flächeninhalt jedes Dreiecks
+<BlockMath math="\binom{7}{2}\cdot 5+\binom{5}{2}\cdot 7=105+70=175" />
+
+## Der Flächeninhalt jedes Dreiecks
 
 Nimm die beiden Ecken auf derselben Geraden als Grundseite mit der Länge <InlineMath math="d\text{ cm}" />. Benachbarte Punkte sind <InlineMath math="1\text{ cm}" /> voneinander entfernt, also ist <InlineMath math="d" /> eine ganze Zahl. Die dritte Ecke liegt auf der parallelen Geraden, die Höhe ist daher immer der Abstand der Geraden, nämlich <InlineMath math="3\text{ cm}" />, egal wo diese Ecke liegt.
 
 <BlockMath math="A=\frac{1}{2}\cdot d\cdot 3=\frac{3d}{2}" />
 
-Die Abbildung zeigt zwei Dreiecke mit derselben Grundseite auf der Geraden <InlineMath math="g" />. Ihre Spitzen sind verschieden, aber **die Höhe ist bei beiden der Abstand der Geraden, <InlineMath math="3\text{ cm}" />**, also sind die Flächen gleich und hängen nur von <InlineMath math="d" /> ab.
+Die Abbildung ist die Abbildung aus der Aufgabe, ergänzt um zwei Dreiecke mit derselben Grundseite auf der Geraden <InlineMath math="g" />. Ihre Spitzen sind verschieden, aber **die Höhe ist bei beiden der Abstand der Geraden, <InlineMath math="3\text{ cm}" />**, also sind die Flächen gleich und hängen nur von <InlineMath math="d" /> ab.
 
 <MathVisual
   title={<>Zwei Dreiecke mit gleicher Grundseite zwischen Parallelen</>}
@@ -19,7 +35,7 @@ Die Abbildung zeigt zwei Dreiecke mit derselben Grundseite auf der Geraden <Inli
     g: <InlineMath math="g" />,
     h: <InlineMath math="h" />,
     base: <InlineMath math="d=2" />,
-    height: <InlineMath math="3" />,
+    gap: <InlineMath math="3\text{ cm}" />,
   }}
   scene={{
     space: "plane",
@@ -28,29 +44,37 @@ Die Abbildung zeigt zwei Dreiecke mit derselben Grundseite auf der Geraden <Inli
     objects: [
       { id: "line-g", kind: "line", appearance: "reference", through: [{ x: 0, y: 0 }, { x: 1, y: 0 }] },
       { id: "line-h", kind: "line", appearance: "reference", through: [{ x: 0, y: 3 }, { x: 1, y: 3 }] },
+      { id: "gap", kind: "segment", appearance: "construction", from: { x: -0.5, y: 0 }, to: { x: -0.5, y: 3 } },
       { id: "first", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 1, y: 3 }] },
       { id: "second", kind: "polygon", appearance: "secondary", vertices: [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 5, y: 3 }] },
       { id: "height", kind: "segment", appearance: "construction", from: { x: 5, y: 3 }, to: { x: 5, y: 0 } },
-      { id: "g3", kind: "point", appearance: "reference", at: { x: 3, y: 0 } },
-      { id: "g4", kind: "point", appearance: "reference", at: { x: 4, y: 0 } },
-      { id: "g5", kind: "point", appearance: "reference", at: { x: 5, y: 0 } },
-      { id: "g6", kind: "point", appearance: "reference", at: { x: 6, y: 0 } },
-      { id: "h2", kind: "point", appearance: "reference", at: { x: 2, y: 3 } },
-      { id: "h3", kind: "point", appearance: "reference", at: { x: 3, y: 3 } },
-      { id: "h4", kind: "point", appearance: "reference", at: { x: 4, y: 3 } },
+      { id: "g0", kind: "point", appearance: "primary", at: { x: 0, y: 0 } },
+      { id: "g1", kind: "point", appearance: "primary", at: { x: 1, y: 0 } },
+      { id: "g2", kind: "point", appearance: "primary", at: { x: 2, y: 0 } },
+      { id: "g3", kind: "point", appearance: "primary", at: { x: 3, y: 0 } },
+      { id: "g4", kind: "point", appearance: "primary", at: { x: 4, y: 0 } },
+      { id: "g5", kind: "point", appearance: "primary", at: { x: 5, y: 0 } },
+      { id: "g6", kind: "point", appearance: "primary", at: { x: 6, y: 0 } },
+      { id: "h1", kind: "point", appearance: "secondary", at: { x: 1, y: 3 } },
+      { id: "h2", kind: "point", appearance: "secondary", at: { x: 2, y: 3 } },
+      { id: "h3", kind: "point", appearance: "secondary", at: { x: 3, y: 3 } },
+      { id: "h4", kind: "point", appearance: "secondary", at: { x: 4, y: 3 } },
+      { id: "h5", kind: "point", appearance: "secondary", at: { x: 5, y: 3 } },
     ],
     labels: [
       { key: "g", objectId: "line-g", at: { x: 6.6, y: 0 }, placement: "above" },
       { key: "h", objectId: "line-h", at: { x: 6.6, y: 3 }, placement: "above" },
+      { key: "gap", objectId: "gap", at: { x: -0.5, y: 1.5 }, placement: "right" },
       { key: "base", objectId: "first", at: { x: 1, y: 0 }, placement: "below" },
-      { key: "height", objectId: "height", at: { x: 5, y: 1.5 }, placement: "right" },
     ],
   }}
 />
 
+Die Spitze des zweiten Dreiecks liegt weit rechts, trotzdem ist das gestrichelte Lot von ihr auf <InlineMath math="g" /> wieder <InlineMath math="3\text{ cm}" /> lang, genau wie der markierte Abstand links. Beide Dreiecke mit Grundseite <InlineMath math="2" /> haben den Flächeninhalt <InlineMath math="3\text{ cm}^2" />.
+
 Die Zahl <InlineMath math="3" /> ist ungerade, also ist <InlineMath math="\tfrac{3d}{2}" /> genau dann ganzzahlig, wenn **die Grundseite <InlineMath math="d" /> gerade ist**.
 
-# Paare mit geradem Abstand zählen
+## Paare mit geradem Abstand zählen
 
 Auf einer Geraden mit <InlineMath math="k" /> Punkten im Abstand <InlineMath math="1\text{ cm}" /> gibt es <InlineMath math="k-d" /> Paare mit dem Abstand <InlineMath math="d" />. Die Gerade <InlineMath math="g" /> hat <InlineMath math="7" /> Punkte, die geraden Abstände sind also <InlineMath math="2" />, <InlineMath math="4" /> und <InlineMath math="6" />. Die Gerade <InlineMath math="h" /> hat <InlineMath math="5" /> Punkte mit den geraden Abständen <InlineMath math="2" /> und <InlineMath math="4" />. Jede Grundseite lässt sich mit **jedem Punkt auf der gegenüberliegenden Geraden** kombinieren.
 
@@ -60,10 +84,20 @@ Auf einer Geraden mit <InlineMath math="k" /> Punkten im Abstand <InlineMath mat
 \text{zusammen}&: 45+28=73
 \end{aligned}" />
 
-# Probe mit den ungeraden Abständen
+## Probe mit den ungeraden Abständen
 
-Zähle auch die Dreiecke mit nicht ganzzahligem Flächeninhalt, also mit ungerader Grundseite. Auf <InlineMath math="g" /> gibt es <InlineMath math="6+4+2=12" /> Paare mit dem Abstand <InlineMath math="1" />, <InlineMath math="3" /> oder <InlineMath math="5" />, auf <InlineMath math="h" /> gibt es <InlineMath math="4+2=6" /> Paare mit dem Abstand <InlineMath math="1" /> oder <InlineMath math="3" />. Das ergibt <InlineMath math="12\cdot 5+6\cdot 7=102" />, und **<InlineMath math="73+102=175" /> passt zur Gesamtzahl der Dreiecke**.
+Zähle auch die Dreiecke mit nicht ganzzahligem Flächeninhalt, also mit ungerader Grundseite. Auf <InlineMath math="g" /> sind die ungeraden Abstände <InlineMath math="1" />, <InlineMath math="3" /> oder <InlineMath math="5" />, auf <InlineMath math="h" /> sind es <InlineMath math="1" /> oder <InlineMath math="3" />.
 
-Typische Fallen: Wer den Faktor <InlineMath math="\tfrac{1}{2}" /> vergisst, erhält den Flächeninhalt <InlineMath math="3d" />, der immer ganzzahlig ist, und landet bei <InlineMath math="175" />. Wer die Dreiecke mit Grundseite auf <InlineMath math="h" /> vergisst, kommt auf <InlineMath math="45" />.
+<BlockMath math="\begin{aligned}
+\text{Grundseite auf } g&: (6+4+2)\cdot 5=12\cdot 5=60\\
+\text{Grundseite auf } h&: (4+2)\cdot 7=6\cdot 7=42\\
+\text{zusammen}&: 60+42=102
+\end{aligned}" />
 
-Es gibt also <InlineMath math="73" /> Dreiecke mit ganzzahligem Flächeninhalt.
+Tatsächlich **passt <InlineMath math="73+102=175" /> zur Gesamtzahl der Dreiecke**.
+
+Zwei Fehler passieren hier oft. Wer den Faktor <InlineMath math="\tfrac{1}{2}" /> vergisst, erhält den Flächeninhalt <InlineMath math="3d" />, der immer ganzzahlig ist, und landet bei <InlineMath math="175" />. Wer die Dreiecke mit Grundseite auf <InlineMath math="h" /> vergisst, kommt auf <InlineMath math="45" />.
+
+# Antwort
+
+**Genau <InlineMath math="73" /> Dreiecke haben einen ganzzahligen Flächeninhalt in <InlineMath math="\text{cm}^2" />**.

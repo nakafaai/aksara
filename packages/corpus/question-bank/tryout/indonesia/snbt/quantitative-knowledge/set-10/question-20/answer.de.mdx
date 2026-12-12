@@ -1,6 +1,20 @@
+# Gegeben
+
+Markiert sind <InlineMath math="30" /> Punkte, nämlich alle Gitterpunkte <InlineMath math="(x,y)" /> mit <InlineMath math="0\le x\le5" /> und <InlineMath math="0\le y\le4" />, also <InlineMath math="6" /> Spalten und <InlineMath math="5" /> Zeilen.
+
+Ein Quadrat zählt, wenn alle vier Ecken markierte Punkte sind, und **seine Seiten müssen nicht parallel zu den Achsen sein**.
+
+# Gesucht
+
+Die Anzahl der Quadrate, deren vier Ecken alle unter diesen <InlineMath math="30" /> Punkten liegen.
+
+# Lösung
+
+> Jedes schräge Quadrat liegt in genau einem achsenparallelen Kasten, der alle vier Ecken berührt. Wer die Kästen zählt und mit der Anzahl der Quadrate pro Kasten multipliziert, erfasst jedes Quadrat genau einmal.
+
 Du sollst alle Quadrate zählen, deren vier Ecken markierte Punkte sind, **auch die schräg liegenden**. Der Plan: Ordne die Quadrate nach dem kleinsten achsenparallelen Kasten, in den jedes passt, zähle die Quadrate in einem Kasten und dann die möglichen Lagen des Kastens.
 
-# Der Kasten um jedes Quadrat
+## Der Kasten um jedes Quadrat
 
 Die markierten Punkte bilden <InlineMath math="6" /> Spalten und <InlineMath math="5" /> Zeilen. Jedes Quadrat, gerade oder schräg, **passt genau in ein kleinstes achsenparalleles Quadrat**, also in das Quadrat mit Seiten parallel zu den Achsen, auf dessen vier Seiten je eine Ecke liegt. Nenne die Seitenlänge dieses Kastens <InlineMath math="s" />.
 
@@ -34,7 +48,9 @@ Die Abbildung zeigt, was ein Kasten mit Seitenlänge <InlineMath math="4" /> ent
   }}
 />
 
-# Die Lagen des Kastens
+Alle drei schrägen Quadrate in der Abbildung drehen sich im selben Kasten, und jede ihrer Ecken bleibt auf einer Kastenseite. Weil die Verschiebung <InlineMath math="a" /> nur die Werte <InlineMath math="0" /> bis <InlineMath math="s-1" /> annehmen kann, enthält ein Kasten der Seitenlänge <InlineMath math="s" /> höchstens <InlineMath math="s" /> Quadrate.
+
+## Die Lagen des Kastens
 
 Ein Kasten mit Seitenlänge <InlineMath math="s" /> lässt sich auf <InlineMath math="6-s" /> Arten nach rechts und auf <InlineMath math="5-s" /> Arten nach oben schieben. Die Punkte reichen nur <InlineMath math="4" /> Einheiten in die Höhe, also **ist die Seitenlänge des Kastens höchstens <InlineMath math="4" />**.
 
@@ -47,10 +63,16 @@ Ein Kasten mit Seitenlänge <InlineMath math="s" /> lässt sich auf <InlineMath 
 
 <BlockMath math="20+24+18+8=70" />
 
-# Probe mit einem kleinen Feld
+## Probe mit einem kleinen Feld
 
-Probier dieselbe Methode mit <InlineMath math="9" /> Punkten in <InlineMath math="3" /> Spalten und <InlineMath math="3" /> Zeilen. Die Formel liefert <InlineMath math="1\cdot 2\cdot 2+2\cdot 1\cdot 1=6" />. Die Liste hat wirklich sechs: vier kleine Quadrate, ein großes Quadrat und **ein schräges Quadrat**, dessen Ecken die Mittelpunkte der vier Seiten sind. Die Methode stimmt also.
+Probier dieselbe Methode mit <InlineMath math="9" /> Punkten in <InlineMath math="3" /> Spalten und <InlineMath math="3" /> Zeilen. Dieselbe Formel liefert folgende Anzahl.
 
-Ein häufiger Fehler ist die Antwort <InlineMath math="40" />, wenn du nur die Quadrate mit achsenparallelen Seiten zählst, also <InlineMath math="20+12+6+2" />.
+<BlockMath math="\underbrace{1}_{s=1}\cdot(2\cdot 2)+\underbrace{2}_{s=2}\cdot(1\cdot 1)=4+2=6" />
 
-Es lassen sich also <InlineMath math="70" /> Quadrate bilden.
+Die Liste hat wirklich sechs: vier kleine Quadrate, ein großes Quadrat und **ein schräges Quadrat**, dessen Ecken die Mittelpunkte der vier Seiten sind. Die Methode stimmt also.
+
+Ein häufiger Fehler ist die Antwort <InlineMath math="40" />, wenn du nur die Quadrate mit achsenparallelen Seiten zählst, also die <InlineMath math="20" />, <InlineMath math="12" />, <InlineMath math="6" /> und <InlineMath math="2" /> Kästen der vier Größen addierst.
+
+# Antwort
+
+**Aus diesen <InlineMath math="30" /> Punkten lassen sich <InlineMath math="70" /> Quadrate bilden, nämlich <InlineMath math="40" /> achsenparallele und <InlineMath math="30" /> schräge**.

@@ -1,10 +1,24 @@
+# Given
+
+The red and blue dice show <InlineMath math="1" /> to <InlineMath math="6" />, while **the green die only shows <InlineMath math="1" /> to <InlineMath math="4" />**. All three are fair and rolled once.
+
+<InlineMath math="P" /> is the probability that the sum is <InlineMath math="9" />. <InlineMath math="Q" /> is the probability that the sum is <InlineMath math="10" /> **given that at least one die shows <InlineMath math="6" />**.
+
+# Asked
+
+The correct relation between <InlineMath math="P" /> and <InlineMath math="Q" />: one is larger, they are equal, or the information is not enough.
+
+# Solution
+
+> A conditional probability is worked out inside the sample space that the condition has already narrowed, so its denominator is the number of outcomes meeting the condition, not all outcomes.
+
 The quantity <InlineMath math="P" /> is an ordinary probability, while <InlineMath math="Q" /> is **a conditional probability that uses a smaller sample space**. Here's the plan: work out <InlineMath math="P" /> from all outcomes, work out <InlineMath math="Q" /> only from the outcomes that contain a <InlineMath math="6" />, then compare the two fractions exactly.
 
-# The sample space
+## The sample space
 
 The three dice have different colours, so each outcome is an ordered triple (red, blue, green). There are <InlineMath math="6\cdot6\cdot4=144" /> outcomes, and since every die is fair, **every triple is equally likely**.
 
-# Working out the first probability
+## Working out the first probability
 
 Fix the green value <InlineMath math="h" />. Then red and blue must add up to <InlineMath math="9-h" />. Two dice showing <InlineMath math="1" /> to <InlineMath math="6" /> make the sum <InlineMath math="k" /> in <InlineMath math="k-1" /> ways for <InlineMath math="k\le7" />, and in <InlineMath math="13-k" /> ways for <InlineMath math="k\ge7" />. So **each value of <InlineMath math="h" /> is its own case**.
 
@@ -13,10 +27,6 @@ h=1,2,3,4&:\quad \text{red}+\text{blue}=8,\ 7,\ 6,\ 5\\
 \text{number of triples}&=5+6+5+4=20\\
 P&=\frac{20}{144}=\frac{5}{36}
 \end{aligned}" />
-
-# Working out the conditional probability
-
-The green die goes up to <InlineMath math="4" /> only, so **a <InlineMath math="6" /> can only show on the red or the blue die**. There are <InlineMath math="5\cdot5\cdot4=100" /> triples with no <InlineMath math="6" /> on those two dice, so <InlineMath math="144-100=44" /> triples meet the condition. These <InlineMath math="44" /> triples are the new sample space for <InlineMath math="Q" />.
 
 The chart below shows how many red-and-blue pairs work for each green value <InlineMath math="h" />. The tallest bar is at <InlineMath math="h=2" />, where red and blue **must add up to <InlineMath math="7" />**, and all the bars add up to <InlineMath math="20" />.
 
@@ -29,6 +39,12 @@ The chart below shows how many red-and-blue pairs work for each green value <Inl
   valueLabel="Number of pairs"
 />
 
+The four bars differ in height because the green die shifts the sum that red and blue must make. Adding the four heights gives the numerator <InlineMath math="20" /> for <InlineMath math="P" />, with no need to list every outcome one by one.
+
+## Working out the conditional probability
+
+The green die goes up to <InlineMath math="4" /> only, so **a <InlineMath math="6" /> can only show on the red or the blue die**. There are <InlineMath math="5\cdot5\cdot4=100" /> triples with no <InlineMath math="6" /> on those two dice, so <InlineMath math="144-100=44" /> triples meet the condition. These <InlineMath math="44" /> triples are the new sample space for <InlineMath math="Q" />.
+
 Among them, find the ones with sum <InlineMath math="10" />.
 
 - Red shows <InlineMath math="6" />: blue and green add up to <InlineMath math="4" />, which gives <InlineMath math="(1,3)" />, <InlineMath math="(2,2)" />, <InlineMath math="(3,1)" />, so <InlineMath math="3" /> triples.
@@ -37,7 +53,7 @@ Among them, find the ones with sum <InlineMath math="10" />.
 
 <BlockMath math="Q=\frac{6}{44}=\frac{3}{22}" />
 
-# Comparing the two fractions
+## Comparing the two fractions
 
 The fractions are close, so compare them by cross-multiplying.
 
@@ -45,10 +61,12 @@ The fractions are close, so compare them by cross-multiplying.
 
 So <InlineMath math="P>Q" />. As decimals, <InlineMath math="P\approx0.1389" /> and <InlineMath math="Q\approx0.1364" />. Both round to <InlineMath math="0.14" />, which is why **a rough estimate isn't enough**.
 
-# The wrong options
+## The wrong options
 
 - <InlineMath math="Q>P" /> comes from counting the conditional sample space as <InlineMath math="11" />, as with two dice, so the green die is forgotten and <InlineMath math="Q=\tfrac{6}{11}" />. It also comes from missing a case for <InlineMath math="P" />, for example getting <InlineMath math="\tfrac{18}{144}=\tfrac18" />, which is smaller than <InlineMath math="\tfrac{3}{22}" />.
 - <InlineMath math="P=Q" /> comes from **comparing the two probabilities only after rounding** them to <InlineMath math="0.14" />.
 - The option saying the information isn't enough is wrong, because fair dice make both probabilities fixed numbers that you can compute.
 
-So the correct relation is <InlineMath math="P>Q" />.
+# Answer
+
+**<InlineMath math="P" /> is greater than <InlineMath math="Q" />, because <InlineMath math="P=\tfrac{5}{36}" /> is slightly larger than <InlineMath math="Q=\tfrac{3}{22}" />**.

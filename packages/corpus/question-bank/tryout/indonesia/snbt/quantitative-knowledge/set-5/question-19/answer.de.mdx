@@ -1,8 +1,28 @@
+# Gegeben
+
+Die Summe der ersten <InlineMath math="n" /> Glieder einer Folge ist durch die folgende Formel gegeben, die **für jede natürliche Zahl <InlineMath math="n" /> gilt**.
+
+<BlockMath math="S_n=2n^2-5n+3" />
+
+Das <InlineMath math="n" />-te Glied heißt <InlineMath math="a_n" />. Diese Summenformel enthält die Konstante <InlineMath math="3" />, die eine Summenformel einer arithmetischen Folge nie hat.
+
+# Gesucht
+
+Ob jede Aussage über die Glieder der Folge wahr oder falsch ist.
+
+# Lösung
+
+> Ist <InlineMath math="S_n" /> quadratisch mit einer Konstante ungleich null, fällt das erste Glied aus dem Muster der späteren Glieder heraus, also kommt <InlineMath math="a_1" /> immer direkt aus <InlineMath math="S_1" />.
+
 Die Formel <InlineMath math="S_n" /> liefert Summen, keine Glieder. Das Glied Nummer <InlineMath math="n" /> ist die Differenz zweier aufeinanderfolgender Summen, aber **diese Differenz gilt erst ab <InlineMath math="n=2" />**, denn das erste Glied ist einfach <InlineMath math="S_1" /> selbst. Der Plan: Bestimme sorgfältig die Formel für alle Glieder und prüfe dann die vier Aussagen.
 
-# Alle Glieder bestimmen
+## Alle Glieder bestimmen
 
-Das erste Glied kommt direkt aus der Summenformel: <InlineMath math="a_1=S_1=2-5+3=0" />. Für <InlineMath math="n\ge2" /> ziehst du die Summe von <InlineMath math="n-1" /> Gliedern von der Summe von <InlineMath math="n" /> Gliedern ab.
+Das erste Glied kommt direkt aus der Summenformel.
+
+<BlockMath math="a_1=S_1=2-5+3=0" />
+
+Für <InlineMath math="n\ge2" /> ziehst du die Summe von <InlineMath math="n-1" /> Gliedern von der Summe von <InlineMath math="n" /> Gliedern ab.
 
 <BlockMath math="\begin{aligned}
 a_n&=S_n-S_{n-1}\\
@@ -27,17 +47,27 @@ Ein Diagramm der ersten acht Glieder zeigt den Unterschied. Ab <InlineMath math=
   valueLabel="Wert des Glieds"
 />
 
-# Die erste Aussage
+Der einzige Balken, der sich von der Geraden löst, ist der Balken bei <InlineMath math="n=1" />. Die Aussagen mit <InlineMath math="a_1" />, also die erste, dritte und vierte, müssen deshalb <InlineMath math="a_1=0" /> benutzen, während **Glieder ab <InlineMath math="n=2" /> sicher mit <InlineMath math="4n-7" /> berechnet werden**.
 
-Die Differenz der ersten beiden Glieder ist <InlineMath math="a_2-a_1=1-0=1" />, die nächste aber <InlineMath math="a_3-a_2=5-1=4" />. **Eine nicht konstante Differenz heißt: keine arithmetische Folge**, die erste Aussage ist also falsch.
+## Die erste Aussage
 
-# Die zweite Aussage
+Die Differenz der ersten beiden Glieder ist <InlineMath math="a_2-a_1=1" />, die nächste aber <InlineMath math="a_3-a_2=4" />. **Eine nicht konstante Differenz heißt: keine arithmetische Folge**, die erste Aussage ist also falsch.
 
-Das Glied Nummer <InlineMath math="15" /> folgt aus der Formel für <InlineMath math="n\ge2" />: <InlineMath math="a_{15}=4\cdot15-7=53" />. Probe mit der Summenformel: <InlineMath math="S_{15}-S_{14}=378-325=53" />. **Die zweite Aussage ist wahr**.
+## Die zweite Aussage
 
-# Die dritte Aussage
+Das Glied Nummer <InlineMath math="15" /> folgt aus der Formel für <InlineMath math="n\ge2" />.
 
-Das erste Paar ergibt <InlineMath math="a_1+a_2=0+1=1" />. Für <InlineMath math="n\ge2" /> folgt die Summe zweier aufeinanderfolgender Glieder dieser Formel.
+<BlockMath math="a_{15}=4\cdot15-7=53" />
+
+Probe mit der Summenformel.
+
+<BlockMath math="S_{15}-S_{14}=378-325=53" />
+
+Beide Wege stimmen überein, also **ist die zweite Aussage wahr**.
+
+## Die dritte Aussage
+
+Das erste Paar ergibt <InlineMath math="a_1+a_2=1" />. Für <InlineMath math="n\ge2" /> folgt die Summe zweier aufeinanderfolgender Glieder dieser Formel.
 
 <BlockMath math="\begin{aligned}
 a_n+a_{n+1}&=(4n-7)+(4n-3)=8n-10\\
@@ -48,7 +78,7 @@ n&=254{,}5
 
 Dieser Wert von <InlineMath math="n" /> ist keine natürliche Zahl, und das erste Paar hat nur die Summe <InlineMath math="1" />. Also **haben keine zwei aufeinanderfolgenden Glieder die Summe <InlineMath math="2{.}026" />**, und die dritte Aussage ist falsch.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
 Die Glieder mit ungerader Nummer von <InlineMath math="a_3" /> bis <InlineMath math="a_{19}" /> sind <InlineMath math="9" /> Stück, nämlich <InlineMath math="5" />, <InlineMath math="13" /> bis <InlineMath math="69" />, mit der Differenz <InlineMath math="8" />. **Das erste Glied addierst du getrennt**, weil sein Wert <InlineMath math="a_1=0" /> nicht der Formel <InlineMath math="4n-7" /> folgt.
 
@@ -57,6 +87,12 @@ a_3+a_5+\dots+a_{19}&=\frac{9}{2}(5+69)=333\\
 a_1+a_3+\dots+a_{19}&=0+333=333
 \end{aligned}" />
 
-Probe auf einem zweiten Weg: <InlineMath math="S_{19}=630" />, und die Glieder mit gerader Nummer ergeben <InlineMath math="a_2+a_4+\dots+a_{18}=\tfrac92(1+65)=297" />, also ergeben die ungeraden <InlineMath math="630-297=333" />. Wenn du <InlineMath math="a_1" /> mit <InlineMath math="4n-7" /> berechnest, erhältst du fälschlich <InlineMath math="330" />. Die vierte Aussage ist wahr.
+Probe auf einem zweiten Weg mit <InlineMath math="S_{19}=630" />. Addiere zuerst die Glieder mit gerader Nummer und ziehe sie dann von <InlineMath math="S_{19}" /> ab.
 
-Die erste Aussage ist also falsch, die zweite wahr, die dritte falsch und die vierte wahr.
+<BlockMath math="\begin{aligned}a_2+a_4+\dots+a_{18}&=\frac92(1+65)=297\\a_1+a_3+\dots+a_{19}&=630-297=333\end{aligned}" />
+
+Wenn du <InlineMath math="a_1" /> mit <InlineMath math="4n-7" /> berechnest, erhältst du fälschlich <InlineMath math="330" />. Die vierte Aussage ist wahr.
+
+# Antwort
+
+**Arithmetische Folge (falsch), das <InlineMath math="15" />-te Glied gleich <InlineMath math="53" /> (wahr), zwei aufeinanderfolgende Glieder mit der Summe <InlineMath math="2{.}026" /> (falsch) und die Glieder mit ungeradem Index bis <InlineMath math="a_{19}" /> mit der Summe <InlineMath math="333" /> (wahr)**.
