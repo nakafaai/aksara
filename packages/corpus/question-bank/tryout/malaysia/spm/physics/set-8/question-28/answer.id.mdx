@@ -1,13 +1,27 @@
-# Pengisian menaikkan pembacaan terminal
+# Diketahui
 
-Pintu dengan engsel seret lebih susah didorong terbuka dan lebih pelan saat mengayun balik, karena keseretan itu selalu melawan gerakan. Hambatan dalam bekerja dengan cara yang sama. Selama pengisi mendorong arus masuk, terminal harus berada di atas GGL sebesar <InlineMath math="Ir" />, jadi <InlineMath math="E+5{,}0r=12{,}5" />. Selama aki mendorong arus keluar ke lampu, terminal berada di bawahnya, jadi <InlineMath math="E-2{,}0r=11{,}8" />.
+Voltmeter pada aki mobil terbaca <InlineMath math="12{,}5\text{ V}" /> saat **pengisi daya mengalirkan <InlineMath math="5{,}0\text{ A}" /> ke dalamnya**, dan <InlineMath math="11{,}8\text{ V}" /> saat aki memasok <InlineMath math="2{,}0\text{ A}" /> ke lampu. GGL dan hambatan dalam aki tidak berubah. Pengisi daya memiliki hambatan dalam <InlineMath math="0{,}50\,\Omega" />, dan kabelnya tanpa hambatan. Inverter pada aki **mati sendiri di bawah <InlineMath math="10{,}0\text{ V}" />** pada kutubnya.
+
+# Ditanyakan
+
+Hambatan dalam aki, GGL pengisi daya, dan daya terbesar yang bisa dipasok aki ke inverter tanpa inverter itu mati.
+
+# Penyelesaian
+
+Pintu dengan engsel yang seret lebih sulit didorong terbuka dan lebih pelan saat berayun kembali, karena **keseretan itu selalu melawan gerak**. Hambatan dalam berbuat sama pada aki: menaikkan bacaan kutub saat arus didorong masuk dan menurunkannya saat arus mengalir keluar.
+
+> Tegangan jepit adalah GGL ditambah penurunan pada hambatan dalam saat mengisi, dan GGL dikurangi penurunan itu saat memasok arus. Hanya daya pada kutub yang sampai ke beban.
+
+## GGL dan hambatan dalam aki
+
+Dua bacaan itu memberi **dua persamaan untuk dua besaran yang sama**:
 
 <BlockMath math="\begin{aligned}
 E+5{,}0r&=12{,}5\\
 E-2{,}0r&=11{,}8\ \Rightarrow\ 7{,}0r=0{,}70,\quad r=0{,}10\,\Omega,\quad E=12{,}0\text{ V}
 \end{aligned}" />
 
-**Hambatan dalam aki <InlineMath math="0{,}10\,\Omega" />, dan GGL-nya <InlineMath math="12{,}0\text{ V}" />**. Menganggap pembacaan <InlineMath math="12{,}5\text{ V}" /> sebagai GGL itu sendiri memberi <InlineMath math="0{,}70/2{,}0=0{,}35\,\Omega" />, padahal pembacaan itu terdorong naik oleh arus pengisian.
+Grafik di bawah menempatkan kedua bacaan pada satu garis bacaan kutub terhadap arus yang keluar dari aki. Perhatikan di mana garis itu memotong batas inverter.
 
 <Chart
   title={<>Pembacaan terminal terhadap arus keluar dari aki</>}
@@ -20,20 +34,27 @@ E-2{,}0r&=11{,}8\ \Rightarrow\ 7{,}0r=0{,}70,\quad r=0{,}10\,\Omega,\quad E=12{,
   valueLabel="Pembacaan (V)"
 />
 
-# Pengisi daya kehilangan sebagian dorongan di dalam dirinya
+Kedua bacaan terletak pada satu garis lurus yang turun <InlineMath math="0{,}10\text{ V}" /> tiap ampere dari <InlineMath math="12{,}0\text{ V}" />, dan **garis itu bertemu batas <InlineMath math="10{,}0\text{ V}" /> pada <InlineMath math="20\text{ A}" />**.
 
-Pompa air yang mendorong lewat pipa keluarnya sendiri yang sempit harus membuat tekanan lebih besar daripada yang sampai di ujung. Terminal pengisi dihubungkan ke terminal aki dengan kabel tanpa hambatan, jadi pembacaannya juga <InlineMath math="12{,}5\text{ V}" />, dan GGL pengisi harus lebih tinggi sebesar penurunan di dalam dirinya, <InlineMath math="5{,}0\times0{,}50=2{,}5\text{ V}" />. **GGL pengisi daya <InlineMath math="15{,}0\text{ V}" />**. Berangkat dari <InlineMath math="12{,}0\text{ V}" /> milik aki, bukan <InlineMath math="12{,}5\text{ V}" /> di terminal, memberi <InlineMath math="14{,}5\text{ V}" />, yang melupakan penurunan di dalam aki.
+## GGL pengisi daya
 
-# Batas bawah inverter menentukan batasnya
+Kabel tanpa hambatan, jadi kutub pengisi daya juga terbaca <InlineMath math="12{,}5\text{ V}" />, dan **GGL-nya harus lebih tinggi sebesar penurunan di dalamnya sendiri**:
 
-Banyak ponsel mematikan dirinya saat baterainya masih tersisa sedikit, untuk melindungi baterai. Inverter berbuat serupa dengan tegangan. Setiap ampere tambahan yang ditariknya menurunkan terminal <InlineMath math="0{,}10\text{ V}" />, jadi meminta daya lebih besar akhirnya menyeret pembacaan di bawah <InlineMath math="10{,}0\text{ V}" />, dan inverter mati.
+<BlockMath math="\begin{aligned}
+E_c &= 12{,}5+5{,}0\times0{,}50\\
+&= 15{,}0\text{ V}
+\end{aligned}" />
+
+## Daya terbesar ke inverter
+
+Setiap ampere tambahan menurunkan kutub <InlineMath math="0{,}10\text{ V}" />, dan **hanya daya pada kutub yang sampai ke inverter**:
 
 <BlockMath math="\begin{aligned}
 12{,}0-0{,}10\,I&\ge10{,}0\ \Rightarrow\ I\le20\text{ A}\\
 P&=10{,}0\times20=200\text{ W}
 \end{aligned}" />
 
-**Aki bisa memberi paling banyak <InlineMath math="200\text{ W}" /> ke inverter**. Mengalikan GGL dengan arus memberi <InlineMath math="12{,}0\times20=240\text{ W}" />, tetapi <InlineMath math="20^2\times0{,}10=40\text{ W}" /> di antaranya menjadi panas di dalam aki dan tidak pernah sampai ke inverter.
+Grafik di bawah mengikuti daya yang sampai ke inverter saat arus bertambah. Bandingkan dengan garis paling atas, yang ikut menghitung kalor di dalam aki.
 
 <Chart
   title={<>Daya yang bisa ditarik inverter</>}
@@ -46,3 +67,15 @@ P&=10{,}0\times20=200\text{ W}
   ]}
   valueLabel="Daya (W)"
 />
+
+Daya inverter berhenti di <InlineMath math="200\text{ W}" /> saat inverter mati, sedangkan **kelebihan <InlineMath math="40\text{ W}" /> pada garis atas adalah kalor di dalam aki** yang tidak pernah sampai ke inverter.
+
+## Jawaban yang salah membaca tegangan
+
+- <InlineMath math="0{,}35\,\Omega" /> menganggap bacaan <InlineMath math="12{,}5\text{ V}" /> sebagai GGL, padahal **bacaan itu terdorong naik oleh arus pengisian**.
+- <InlineMath math="14{,}5\text{ V}" /> berangkat dari <InlineMath math="12{,}0\text{ V}" /> milik aki, bukan <InlineMath math="12{,}5\text{ V}" /> di kutub.
+- <InlineMath math="240\text{ W}" /> mengalikan GGL dengan arus dan ikut menghitung kalor yang timbul di dalam aki.
+
+# Jawaban
+
+Hambatan dalam aki **<InlineMath math="0{,}10\,\Omega" />, GGL pengisi daya <InlineMath math="15{,}0\text{ V}" />, dan aki bisa memasok paling besar <InlineMath math="200\text{ W}" /> ke inverter**.

@@ -1,28 +1,47 @@
-# Hin über einen Leiter, zurück über den anderen
+# Gegeben
 
-Wer ein Paket <InlineMath math="25\text{ m}" /> die Straße hinunter bringt, fährt insgesamt <InlineMath math="50\text{ m}" />, denn zur Fahrt gehört der Rückweg. Der Strom erreicht das Werkzeug über den Außenleiter und kehrt über den Neutralleiter zurück, er fließt also durch <InlineMath math="2\times25=50\text{ m}" /> Kupfer. Mit <InlineMath math="R=\rho L/A" /> sind das <InlineMath math="1{,}7\times10^{-8}\times50/(1{,}0\times10^{-6})" /> Ohm. **Das Kabel bringt <InlineMath math="0{,}850\,\Omega" /> in den Stromkreis**. Wer nur einen Leiter zählt, erhält <InlineMath math="0{,}425\,\Omega" /> und lässt dem Strom keinen Heimweg.
+Ein **Elektrowerkzeug mit <InlineMath math="2{,}0\text{ kW}" />, <InlineMath math="240\text{ V}" />** läuft am Ende eines <InlineMath math="25\text{ m}" /> langen Verlängerungskabels an einer Steckdose mit <InlineMath math="240\text{ V}" />. Das Kabel hat **zwei Kupferleiter**, Außen- und Neutralleiter, je mit <InlineMath math="1{,}0\text{ mm}^2" /> Querschnitt, und Kupfer hat den spezifischen Widerstand <InlineMath math="1{,}7\times10^{-8}\,\Omega\text{ m}" />. Das Werkzeug behält seinen Nennwiderstand, und die Steckdose bleibt bei <InlineMath math="240\text{ V}" />.
 
-# Das Werkzeug bekommt weniger, als draufsteht
+# Gesucht
 
-Ein Rasensprenger am Ende eines langen, dünnen Schlauchs spritzt schwächer als einer direkt am Hahn. Die Nennwerte verraten den Widerstand des Werkzeugs, <InlineMath math="R_t=240^2/2000=28{,}8\,\Omega" />, und der bleibt gleich. In Reihe mit dem Kabel fließt ein kleinerer Strom, also bekommt das Werkzeug selbst nur <InlineMath math="8{,}094\times28{,}8=233\text{ V}" />.
+Der Gesamtwiderstand des Kabels, die tatsächliche Leistung des Werkzeugs und der kleinste Querschnitt jedes Leiters, bei dem höchstens <InlineMath math="2\%" /> der Steckdosenspannung im Kabel verloren gehen.
+
+# Lösung
+
+Wer ein Paket <InlineMath math="25\text{ m}" /> die Straße hinunter bringt, fährt insgesamt <InlineMath math="50\text{ m}" />, denn **zur Fahrt gehört der Rückweg**. Der Strom macht es genauso, hin über den Außenleiter und zurück über den Neutralleiter.
+
+> Kabel und Werkzeug liegen in Reihe, also teilen sie sich die Steckdosenspannung im Verhältnis ihrer Widerstände. Die Leistung des Werkzeugs folgt aus seinem eigenen Widerstand und dem Strom, den es wirklich zieht.
+
+## Der Widerstand des Kabels
+
+Der Strom fließt durch **insgesamt <InlineMath math="50\text{ m}" /> Kupfer**:
+
+<BlockMath math="\begin{aligned}
+R_c&=\frac{\rho L}{A}=\frac{1{,}7\times10^{-8}\times50}{1{,}0\times10^{-6}}\\
+&=0{,}850\,\Omega
+\end{aligned}" />
+
+## Die tatsächliche Leistung des Werkzeugs
+
+Die Nenndaten legen den Widerstand des Werkzeugs fest, und **das Kabel in Reihe senkt den Strom**:
 
 <BlockMath math="\begin{aligned}
 R_t&=\frac{240^2}{2000}=28{,}8\,\Omega,\qquad I=\frac{240}{28{,}8+0{,}85}=8{,}094\text{ A}\\
 P&=I^2R_t=8{,}094^2\times28{,}8=1{,}89\times10^{3}\text{ W}
 \end{aligned}" />
 
-**Das Werkzeug nimmt tatsächlich <InlineMath math="1{,}89\text{ kW}" /> auf**. Strom mal die <InlineMath math="240\text{ V}" /> der Steckdose ergibt <InlineMath math="1{,}94\text{ kW}" />, doch darin steckt auch die Wärme, die im Kabel entsteht.
+Die Steckdose liefert etwas mehr, und **der Unterschied ist Wärme im Kabel**.
 
-# Dick genug gewähltes Kupfer
+## Der kleinste sichere Leiterquerschnitt
 
-Auf einer breiteren Straße staut sich derselbe Verkehr weniger. Kabel und Werkzeug teilen sich die Steckdosenspannung im Verhältnis ihrer Widerstände, also ist der Anteil des Kabels <InlineMath math="R_c/(R_c+28{,}8)" />, und der darf höchstens <InlineMath math="0{,}02" /> sein. Beachte, dass der Kabelwiderstand selbst auch in der Summe steht.
+Der Anteil der Steckdosenspannung am Kabel ist **sein Widerstand geteilt durch den Gesamtwiderstand**, und dieser Anteil darf höchstens <InlineMath math="0{,}02" /> sein:
 
 <BlockMath math="\begin{aligned}
 \frac{R_c}{R_c+28{,}8}&\le0{,}02\ \Rightarrow\ R_c\le\frac{0{,}02\times28{,}8}{0{,}98}=0{,}588\,\Omega\\
 A&\ge\frac{1{,}7\times10^{-8}\times50}{0{,}588}=1{,}45\times10^{-6}\text{ m}^2=1{,}45\text{ mm}^2
 \end{aligned}" />
 
-**Jeder Leiter braucht mindestens <InlineMath math="1{,}45\text{ mm}^2" /> Querschnitt**. Wer <InlineMath math="R_c=0{,}02\times28{,}8=0{,}576\,\Omega" /> ansetzt, erhält <InlineMath math="1{,}48\text{ mm}^2" />. Das vergleicht das Kabel nur mit dem Werkzeug, als bliebe der Strom bei den Nennwerten von <InlineMath math="8{,}33\text{ A}" />.
+Das Diagramm unten zeigt, wie der Spannungsverlust im Kabel sinkt, je dicker jeder Leiter wird. Achte darauf, wo der Verlust unter die Linie von <InlineMath math="2\%" /> fällt.
 
 <Chart
   title={<>Anteil der Steckdosenspannung, der im Kabel verloren geht</>}
@@ -34,3 +53,15 @@ A&\ge\frac{1{,}7\times10^{-8}\times50}{0{,}588}=1{,}45\times10^{-6}\text{ m}^2=1
   ]}
   valueLabel="Anteil der Steckdosenspannung (%)"
 />
+
+Das benutzte Kabel verliert etwa <InlineMath math="2{,}87\%" />, und **erst bei <InlineMath math="1{,}45\text{ mm}^2" /> erreicht der Verlust die Grenze**, also mit fast der Hälfte mehr Kupfer.
+
+## Antworten mit falschem Blick auf das Kabel
+
+- <InlineMath math="0{,}425\,\Omega" /> zählt nur einen Leiter und lässt dem Strom keinen Heimweg.
+- <InlineMath math="1{,}94\text{ kW}" /> multipliziert den Strom mit den <InlineMath math="240\text{ V}" /> der Steckdose, also **zählt dieser Wert die Wärme im Kabel mit**.
+- <InlineMath math="1{,}48\text{ mm}^2" /> vergleicht das Kabel nur mit dem Werkzeug, als bliebe der Strom beim Nennwert von <InlineMath math="8{,}33\text{ A}" />.
+
+# Antwort
+
+Das Kabel bringt **<InlineMath math="0{,}850\,\Omega" /> in den Kreis, das Werkzeug nimmt <InlineMath math="1{,}89\text{ kW}" /> auf, und jeder Leiter braucht mindestens <InlineMath math="1{,}45\text{ mm}^2" />**.
