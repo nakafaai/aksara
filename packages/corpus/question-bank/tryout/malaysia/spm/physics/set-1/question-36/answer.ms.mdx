@@ -1,8 +1,53 @@
-# Voltan pangkalan daripada pembahagi keupayaan
+# Diberi
 
-Transistor dihidupkan apabila voltan pangkalan mencapai satu nilai ambang. LDR berada di bahagian bawah pembahagi keupayaan, jadi voltan pangkalan ialah
+Sebuah transistor <InlineMath math="npn" /> bertindak sebagai suis bagi mentol dalam litar pengumpulnya. **Perintang tetap <InlineMath math="R" /> menyambungkan terminal positif kepada pangkalan**, dan **LDR menyambungkan pangkalan kepada terminal negatif**. Rintangan LDR bertambah apabila cahaya semakin malap, dan mentol kini hanya menyala apabila keadaan sudah terlalu gelap.
 
-Malapkan cahaya dalam makmal, kemudian ubah perintang tetap. <InlineMath math="R" /> yang lebih kecil memberi PPC bahagian voltan yang lebih besar, jadi tapak mencapai voltan pensuisan semasa keadaan masih lebih terang.
+# Ditanya
+
+Perubahan yang menjadikan mentol menyala lebih awal, semasa persekitaran masih lebih terang.
+
+# Penyelesaian
+
+Bayangkan <InlineMath math="R" /> dan LDR bertarik tali merebut voltan bekalan. Pangkalan mendapat bahagian yang dimenangi oleh LDR, dan mentol menyala sebaik sahaja bahagian itu **melepasi satu tanda yang tetap**. Lemahkan <InlineMath math="R" />, dan LDR menang dengan cukup lebih awal.
+
+> Transistor dihidupkan pada voltan pangkalan yang tetap, jadi mengubah <InlineMath math="R" /> mengalihkan aras cahaya tempat voltan itu dicapai.
+
+## Voltan pangkalan daripada pembahagi keupayaan
+
+LDR berada pada lengan bawah pembahagi keupayaan, jadi voltan pangkalan ialah bahagian voltan bekalan yang diterimanya.
+
+<BlockMath math="V_B=\frac{R_{\text{LDR}}}{R+R_{\text{LDR}}}\,V" />
+
+Apabila cahaya semakin malap, <InlineMath math="R_{\text{LDR}}" /> bertambah dan **voltan pangkalan naik** sehingga mencapai nilai pensuisan.
+
+## Menjadikan suis hidup lebih awal
+
+Samakan voltan pangkalan dengan nilai pensuisan <InlineMath math="V_{\text{th}}" /> dan selesaikan untuk rintangan LDR pada saat itu.
+
+<BlockMath math="\begin{aligned}
+\frac{R_{\text{LDR}}}{R+R_{\text{LDR}}}\,V&=V_{\text{th}}\\
+R_{\text{LDR}}&=\frac{V_{\text{th}}}{V-V_{\text{th}}}\,R
+\end{aligned}" />
+
+Rintangan LDR semasa pensuisan berkadar terus dengan <InlineMath math="R" />. **<InlineMath math="R" /> yang lebih kecil bermaksud suis hidup pada rintangan LDR yang lebih kecil**, dan rintangan LDR yang lebih kecil bermaksud persekitaran lebih terang.
+
+Ikut rantaian yang sama daripada perintang hingga ke mentol dalam carta di bawah.
+
+<Mermaid
+  title={<>Bagaimana perintang lebih kecil menghidupkan lampu lebih awal</>}
+  description={<>Carta alir: <InlineMath math="R" /> yang lebih kecil memberi LDR bahagian voltan bekalan yang lebih besar, jadi voltan tapak mencapai nilai pensuisan pada rintangan LDR yang lebih kecil. Rintangan LDR yang lebih kecil bermaksud persekitaran lebih terang, jadi mentol menyala lebih awal.</>}
+  chart={`
+flowchart TD
+  A["Gantikan R dengan perintang yang lebih kecil"] --> B["LDR mendapat bahagian voltan bekalan yang lebih besar"]
+  B --> C["Voltan tapak mencapai nilai pensuisan pada rintangan LDR yang lebih kecil"]
+  C --> D["Rintangan LDR yang lebih kecil bermaksud persekitaran lebih terang"]
+  D --> E["Mentol menyala lebih awal"]
+`}
+/>
+
+Setiap pautan menghala ke arah yang sama, jadi <InlineMath math="R" /> yang lebih kecil mengawalkan titik pensuisan.
+
+Malapkan cahaya dalam makmal di bawah, kemudian ubah perintang tetap dan perhatikan aras cahaya ketika lampu mula menyala.
 
 <TransistorSwitchLab
   title={<>Lampu automatik</>}
@@ -22,26 +67,14 @@ Malapkan cahaya dalam makmal, kemudian ubah perintang tetap. <InlineMath math="R
   threshold={0.7}
 />
 
-<BlockMath math="V_B=\frac{R_{\text{LDR}}}{R+R_{\text{LDR}}}\,V" />
+Dengan <InlineMath math="R" /> yang lebih kecil, lampu menyala semasa cahaya masih lebih terang.
 
-Ikut rantaian dari perintang hingga ke mentol. Setiap pautan ialah satu langkah pembahagi keupayaan dan suis transistor.
+## Perubahan yang tidak menyentuh voltan pangkalan
 
-<Mermaid
-  title={<>Bagaimana perintang lebih kecil menghidupkan lampu lebih awal</>}
-  description={<>Carta alir: <InlineMath math="R" /> yang lebih kecil memberi LDR bahagian voltan bekalan yang lebih besar, jadi voltan tapak mencapai nilai pensuisan pada rintangan LDR yang lebih kecil. Rintangan LDR yang lebih kecil bermaksud persekitaran lebih terang, jadi mentol menyala lebih awal.</>}
-  chart={`
-flowchart TD
-  A["Gantikan R dengan perintang yang lebih kecil"] --> B["LDR mendapat bahagian voltan bekalan yang lebih besar"]
-  B --> C["Voltan tapak mencapai nilai pensuisan pada rintangan LDR yang lebih kecil"]
-  C --> D["Rintangan LDR yang lebih kecil bermaksud persekitaran lebih terang"]
-  D --> E["Mentol menyala lebih awal"]
-`}
-/>
-
-Ketika masih agak cerah, <InlineMath math="R_{\text{LDR}}" /> lebih kecil, jadi <InlineMath math="V_B" /> belum mencapai ambang. Supaya ambang sudah dicapai pada <InlineMath math="R_{\text{LDR}}" /> yang lebih kecil itu, **<InlineMath math="R" /> mesti dikecilkan**, kerana <InlineMath math="R" /> yang lebih kecil memberi bahagian voltan yang lebih besar kepada LDR. Jadi, gantikan <InlineMath math="R" /> dengan perintang yang rintangannya lebih kecil.
-
-# Kenapa pilihan lain salah
-
-- <InlineMath math="R" /> yang lebih besar menurunkan <InlineMath math="V_B" />, jadi mentol **menyala lebih lewat**, ketika lebih gelap.
-- Menukar kedudukan <InlineMath math="R" /> dengan LDR menjadikan <InlineMath math="V_B" /> naik ketika cerah, jadi mentol menyala pada waktu siang dan padam ketika gelap.
+- <InlineMath math="R" /> yang lebih besar menurunkan voltan pangkalan, jadi mentol **menyala lebih lewat**, ketika keadaan lebih gelap.
+- Menukar kedudukan <InlineMath math="R" /> dengan LDR menjadikan voltan pangkalan naik ketika cerah, jadi mentol menyala pada waktu siang dan padam ketika gelap.
 - Mentol berkuasa lebih tinggi berada dalam litar pengumpul dan tidak mengubah voltan pangkalan yang menentukan bila transistor dihidupkan.
+
+# Jawapan
+
+Gantikan <InlineMath math="R" /> dengan **perintang yang rintangannya lebih kecil**, supaya voltan pangkalan mencapai nilai pensuisan semasa persekitaran masih lebih terang.

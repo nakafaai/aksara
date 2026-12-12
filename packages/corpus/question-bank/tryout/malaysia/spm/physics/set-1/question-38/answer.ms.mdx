@@ -1,31 +1,38 @@
-# Buang bacaan latar belakang dahulu
+# Diberi
 
-Pembilang juga merekodkan sinaran latar belakang yang tidak mereput. **Hanya kadar bilangan sampel yang menjadi separuh setiap separuh hayat**, jadi tolak bacaan latar belakang daripada kedua-dua bacaan dahulu.
+Sebuah pembilang Geiger-Muller merekodkan **bacaan latar belakang <InlineMath math="20" /> bilangan per minit**. Dengan sampel di hadapannya, pembilang merekodkan <InlineMath math="520" /> bilangan per minit, dan **<InlineMath math="12\text{ jam}" /> kemudian <InlineMath math="145" /> bilangan per minit**.
 
-Mainkan makmal. Tolak bacaan latar daripada kedua-dua bacaan dahulu, kemudian kira berapa kali kadar sampel itu sendiri menjadi separuh dari <InlineMath math="500" /> hingga <InlineMath math="125" />.
+# Ditanya
 
-<HalfLifeCounterLab
-  title={<>Bilangan daripada sampel sahaja</>}
-  description={<>Latar <InlineMath math="20\text{ bilangan min}^{-1}" />, kemudian <InlineMath math="520" /> dan, <InlineMath math="12\text{ jam}" /> kemudian, <InlineMath math="145\text{ bilangan min}^{-1}" />.</>}
-  labels={{
-    end: <>Kadar sampel selepas <InlineMath math="12\text{ jam}" /></>,
-    halfLife: <>Separuh hayat</>,
-    start: <>Kadar sampel pada mulanya</>,
-    viewLabel: "Pembilang Geiger-Muller dan sampel",
-  }}
-  background={20}
-  first={520}
-  later={145}
-  time={12}
-/>
+Separuh hayat sampel radioaktif itu.
+
+# Penyelesaian
+
+Penimbang dapur yang mempunyai mangkuk kosong di atasnya tidak membaca sifar, jadi kamu **mensifarkan penimbang** sebelum menuang tepung. Pembilang Geiger-Muller berfungsi dengan cara yang sama, dan bacaan latar belakang memainkan peranan mangkuk itu.
+
+> Hanya kadar bilangan daripada sampel yang menjadi separuh setiap separuh hayat, jadi tolak bacaan latar belakang daripada setiap bacaan sebelum mengira berapa kali kadar itu menjadi separuh.
+
+## Membuang bacaan latar belakang
+
+Tolak <InlineMath math="20" /> bilangan per minit daripada kedua-dua bacaan untuk mendapat **kadar bilangan sampel itu sendiri**.
 
 <BlockMath math="\begin{aligned}
 \text{awal: }&520-20=500\text{ bilangan per minit}\\
-\text{selepas }12\text{ jam: }&145-20=125\text{ bilangan per minit}\\
-500\to250\to125:\ &2\text{ separuh hayat}\ \Rightarrow\ T_{1/2}=\frac{12}{2}=6.0\text{ jam}
+\text{selepas }12\text{ jam: }&145-20=125\text{ bilangan per minit}
 \end{aligned}" />
 
-Plot kedua-dua kadar bilangan melawan masa. Lengkung yang direkodkan mendatar menghampiri bacaan latar <InlineMath math="20" /> bilangan per minit, manakala lengkung yang sudah diperbetulkan menjadi separuh setiap <InlineMath math="6.0" /> jam.
+Kadar sampel itu sendiri turun daripada <InlineMath math="500" /> kepada <InlineMath math="125" /> bilangan per minit.
+
+## Mengira separuh hayat
+
+Bahagi dua <InlineMath math="500" /> sehingga mencapai <InlineMath math="125" />, kemudian bahagikan <InlineMath math="12\text{ jam}" /> **sama rata kepada setiap separuh hayat**.
+
+<BlockMath math="\begin{aligned}
+500\to250\to125&:\ 2\text{ separuh hayat}\\
+T_{1/2}&=\frac{12}{2}=6.0\text{ jam}
+\end{aligned}" />
+
+Graf di bawah memplot kedua-dua kadar bilangan melawan masa. Bandingkan lengkung yang direkodkan dengan lengkung yang sudah diperbetulkan.
 
 <MathVisual
   title={<>Kadar bilangan dengan dan tanpa bacaan latar</>}
@@ -63,10 +70,33 @@ Plot kedua-dua kadar bilangan melawan masa. Lengkung yang direkodkan mendatar me
   }}
 />
 
-Nisbahnya tepat <InlineMath math="\tfrac{125}{500}=\tfrac14" />, jadi dua separuh hayat berlalu dalam <InlineMath math="12" /> jam. Maka, separuh hayat sampel itu ialah <InlineMath math="6.0" /> jam.
+Lengkung yang direkodkan mendatar pada bacaan latar belakang <InlineMath math="20" /> bilangan per minit, manakala lengkung yang diperbetulkan menjadi separuh setiap <InlineMath math="6.0\text{ jam}" />.
 
-# Kenapa pilihan lain salah
+Jalankan makmal di bawah dan perhatikan kadar sampel itu sendiri selepas bacaan latar belakang dibuang.
 
-- <InlineMath math="6.5" /> jam menggunakan bacaan asal <InlineMath math="520" /> dan <InlineMath math="145" /> yang **masih mengandungi latar belakang**, jadi nisbahnya bukan satu perempat.
-- <InlineMath math="24" /> jam mendarabkan <InlineMath math="12" /> jam dengan bilangan separuh hayat, sedangkan sepatutnya dibahagi.
-- <InlineMath math="3.0" /> jam menganggap empat separuh hayat berlalu, seolah-olah kadar bilangan turun kepada satu perenam belas.
+<HalfLifeCounterLab
+  title={<>Bilangan daripada sampel sahaja</>}
+  description={<>Latar <InlineMath math="20\text{ bilangan min}^{-1}" />, kemudian <InlineMath math="520" /> dan, <InlineMath math="12\text{ jam}" /> kemudian, <InlineMath math="145\text{ bilangan min}^{-1}" />.</>}
+  labels={{
+    end: <>Kadar sampel selepas <InlineMath math="12\text{ jam}" /></>,
+    halfLife: <>Separuh hayat</>,
+    start: <>Kadar sampel pada mulanya</>,
+    viewLabel: "Pembilang Geiger-Muller dan sampel",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+Kadar sampel turun daripada <InlineMath math="500" /> kepada <InlineMath math="125" /> bilangan per minit dalam <InlineMath math="12\text{ jam}" />, iaitu dua separuh hayat yang setiap satunya <InlineMath math="6.0\text{ jam}" />.
+
+## Silap menggunakan bacaan asal
+
+- <InlineMath math="6.5\text{ jam}" /> menggunakan bacaan asal <InlineMath math="520" /> dan <InlineMath math="145" /> yang **masih mengandungi latar belakang**, jadi nisbahnya bukan satu perempat.
+- <InlineMath math="24\text{ jam}" /> mendarabkan <InlineMath math="12\text{ jam}" /> dengan bilangan separuh hayat, sedangkan sepatutnya membahagi.
+- <InlineMath math="3.0\text{ jam}" /> menganggap empat separuh hayat berlalu, seolah-olah kadar turun kepada satu perenam belas.
+
+# Jawapan
+
+Sampel itu mempunyai **separuh hayat <InlineMath math="6.0\text{ jam}" />**.

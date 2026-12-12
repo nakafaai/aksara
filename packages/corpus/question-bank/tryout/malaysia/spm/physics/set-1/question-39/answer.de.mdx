@@ -1,8 +1,66 @@
-# Erst die Neutronenzahl, dann der Massendefekt
+# Gegeben
 
-Bestimme zuerst <InlineMath math="x" /> aus der Erhaltung der Nukleonenzahl: <InlineMath math="235+1=141+92+x" />, also <InlineMath math="x=3" />. Berechne dann den **Massendefekt**, die Masse vor der Reaktion minus die Masse danach, und rechne ihn in Kilogramm um, bevor du <InlineMath math="E=mc^2" /> nutzt.
+Ein Neutron spaltet **einen Uran-235-Kern in Barium-141, Krypton-92 und <InlineMath math="x" /> Neutronen**. Die Massen betragen <InlineMath math="235{,}0439\text{ u}" /> für Uran-235, <InlineMath math="140{,}9144\text{ u}" /> für Barium-141, <InlineMath math="91{,}9262\text{ u}" /> für Krypton-92 und <InlineMath math="1{,}0087\text{ u}" /> für ein Neutron. Es gelten **<InlineMath math="1\text{ u}=1{,}66\times10^{-27}\text{ kg}" /> und <InlineMath math="c=3{,}0\times10^{8}\text{ m s}^{-1}" />**.
 
-Starte das Labor und vergleiche die Massen vorher und nachher. Die fehlende Masse ist der Massendefekt, und <InlineMath math="E=mc^2" /> macht daraus die freigesetzte Energie.
+# Gesucht
+
+Die Energie, die bei einer solchen Spaltung frei wird.
+
+# Lösung
+
+Wieg eine Kiste Bausteine, setz sie zu einer neuen Form zusammen und wieg sie erneut, die Summe ändert sich nie. Bei einem Atomkern ist das anders. Nach der Spaltung **wiegen die Bruchstücke etwas weniger** als das, was hineinging, und die fehlende Masse geht als Energie davon.
+
+> Bei einer Kernreaktion wird die fehlende Masse zu Energie, und die Umrechnung braucht die Masse in Kilogramm und das Quadrat der Lichtgeschwindigkeit.
+
+## Die Zahl der Neutronen
+
+Die Nukleonenzahlen müssen auf beiden Seiten übereinstimmen, also **zähle zuerst die Neutronen**.
+
+<BlockMath math="\begin{aligned}
+235+1&=141+92+x\\
+x&=3
+\end{aligned}" />
+
+Es entstehen drei Neutronen. Auch die Ordnungszahlen stimmen, denn <InlineMath math="56" /> und <InlineMath math="36" /> ergeben zusammen <InlineMath math="92" />.
+
+## Der Massendefekt
+
+Zieh die Gesamtmasse nach der Reaktion von der Gesamtmasse davor ab und **rechne den Unterschied in Kilogramm um**.
+
+<BlockMath math="\begin{aligned}
+m_{\text{vorher}}&=235{,}0439+1{,}0087=236{,}0526\text{ u}\\
+m_{\text{nachher}}&=140{,}9144+91{,}9262+3(1{,}0087)=235{,}8667\text{ u}\\
+\Delta m&=236{,}0526-235{,}8667=0{,}1859\text{ u}\\
+&=0{,}1859\times1{,}66\times10^{-27}=3{,}086\times10^{-28}\text{ kg}
+\end{aligned}" />
+
+Das Diagramm unten vergleicht die Gesamtmasse auf beiden Seiten. Seine Werteachse beginnt bei <InlineMath math="235{,}8\text{ u}" />, damit die kleine Lücke sichtbar bleibt.
+
+<Chart
+  title={<>Masse vor und nach der Spaltung</>}
+  description={<>Balkendiagramm der Gesamtmasse, die Achse von <InlineMath math="235{,}8" /> bis <InlineMath math="236{,}1\text{ u}" />. Vor der Reaktion haben der Urankern und ein Neutron <InlineMath math="236{,}0526\text{ u}" />. Danach haben Barium, Krypton und drei Neutronen <InlineMath math="235{,}8667\text{ u}" />, es fehlen also <InlineMath math="0{,}1859\text{ u}" />.</>}
+  bars="apart"
+  categories={["Vorher: Uran und ein Neutron", "Nachher: Barium, Krypton und drei Neutronen"]}
+  series={[
+    { label: "Gesamtmasse", mark: "bar", values: [236.0526, 235.8667] },
+  ]}
+  valueLabel="Gesamtmasse (u)"
+  valueRange={{ min: 235.8, max: 236.1 }}
+/>
+
+Die Lücke zwischen den beiden Balken beträgt nur <InlineMath math="0{,}1859\text{ u}" />, weniger als ein Zehntelprozent der Gesamtmasse.
+
+## Von der Masse zur Energie
+
+Die Masse-Energie-Beziehung macht aus dem Massendefekt **die freigesetzte Energie**.
+
+<BlockMath math="\begin{aligned}
+E&=\Delta m\,c^2\\
+&=(3{,}086\times10^{-28})(3{,}0\times10^{8})^2\\
+&=2{,}78\times10^{-11}\text{ J}
+\end{aligned}" />
+
+Vergleiche im Labor unten die Massen vorher und nachher und lies die freigesetzte Energie ab.
 
 <FissionLab
   title={<>Uran-235 wird gespalten</>}
@@ -21,30 +79,14 @@ Starte das Labor und vergleiche die Massen vorher und nachher. Die fehlende Mass
   unit={1.66e-27}
 />
 
-<BlockMath math="\begin{aligned}
-\Delta m&=(235{,}0439+1{,}0087)-(140{,}9144+91{,}9262+3\times1{,}0087)=0{,}1859\text{ u}\\
-\Delta m&=0{,}1859\times1{,}66\times10^{-27}=3{,}09\times10^{-28}\text{ kg}\\
-E&=\Delta m\,c^2=(3{,}09\times10^{-28})(3{,}0\times10^{8})^2\approx2{,}78\times10^{-11}\text{ J}
-\end{aligned}" />
+Das Labor zeigt denselben Massendefekt und eine Energie von etwa <InlineMath math="2{,}78\times10^{-11}\text{ J}" /> pro Spaltung.
 
-Vergleiche die Gesamtmasse auf beiden Seiten der Gleichung. Die Werteachse beginnt bei <InlineMath math="235{,}8\text{ u}" />, also siehst du die kleine Lücke, die zu Energie wird.
+## Fehler beim Massendefekt
 
-<Chart
-  title={<>Masse vor und nach der Spaltung</>}
-  description={<>Balkendiagramm der Gesamtmasse, die Achse von <InlineMath math="235{,}8" /> bis <InlineMath math="236{,}1\text{ u}" />. Vor der Reaktion haben der Urankern und ein Neutron <InlineMath math="236{,}0526\text{ u}" />. Danach haben Barium, Krypton und drei Neutronen <InlineMath math="235{,}8667\text{ u}" />, es fehlen also <InlineMath math="0{,}1859\text{ u}" />.</>}
-  bars="apart"
-  categories={["Vorher: Uran und ein Neutron", "Nachher: Barium, Krypton und drei Neutronen"]}
-  series={[
-    { label: "Gesamtmasse", mark: "bar", values: [236.0526, 235.8667] },
-  ]}
-  valueLabel="Gesamtmasse (u)"
-  valueRange={{ min: 235.8, max: 236.1 }}
-/>
+- <InlineMath math="3{,}29\times10^{-10}\text{ J}" /> zählt rechts nur ein Neutron, doch **es entstehen drei Neutronen**.
+- <InlineMath math="2{,}78\times10^{-8}\text{ J}" /> nimmt <InlineMath math="1{,}66\times10^{-24}" />, den Wert von <InlineMath math="1\text{ u}" /> in Gramm, als wäre er in Kilogramm.
+- <InlineMath math="9{,}26\times10^{-20}\text{ J}" /> multipliziert den Massendefekt mit <InlineMath math="c" /> statt mit <InlineMath math="c^2" />.
 
-Probe der Ordnungszahlen: <InlineMath math="92=56+36" />, die Gleichung stimmt. Pro Spaltung werden also etwa <InlineMath math="2{,}78\times10^{-11}\text{ J}" /> frei.
+# Antwort
 
-# Warum die anderen Antworten falsch sind
-
-- <InlineMath math="3{,}29\times10^{-10}\text{ J}" /> zählt rechts nur ein Neutron, doch **es entstehen drei Neutronen**, wie die Erhaltung der Nukleonenzahl zeigt.
-- <InlineMath math="2{,}78\times10^{-8}\text{ J}" /> nimmt <InlineMath math="1\text{ u}=1{,}66\times10^{-24}" />, was in Gramm gilt, nicht in Kilogramm.
-- <InlineMath math="9{,}26\times10^{-20}\text{ J}" /> multipliziert mit <InlineMath math="c" /> statt mit <InlineMath math="c^2" />.
+Bei einer solchen Spaltung werden **etwa <InlineMath math="2{,}78\times10^{-11}\text{ J}" /> Energie frei**.

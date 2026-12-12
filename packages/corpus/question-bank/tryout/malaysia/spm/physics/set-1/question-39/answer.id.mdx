@@ -1,8 +1,66 @@
-# Jumlah neutron lalu cacat massa
+# Diketahui
 
-Pertama, cari <InlineMath math="x" /> dari kekekalan nomor massa: <InlineMath math="235+1=141+92+x" />, jadi <InlineMath math="x=3" />. Kedua, hitung **cacat massa**, yaitu massa sebelum reaksi dikurangi massa sesudahnya, lalu ubah ke kilogram sebelum memakai <InlineMath math="E=mc^2" />.
+Sebuah neutron membelah **inti uranium-235 menjadi barium-141, kripton-92, dan <InlineMath math="x" /> neutron**. Massanya <InlineMath math="235{,}0439\text{ u}" /> untuk uranium-235, <InlineMath math="140{,}9144\text{ u}" /> untuk barium-141, <InlineMath math="91{,}9262\text{ u}" /> untuk kripton-92, dan <InlineMath math="1{,}0087\text{ u}" /> untuk satu neutron. Pakai **<InlineMath math="1\text{ u}=1{,}66\times10^{-27}\text{ kg}" /> dan <InlineMath math="c=3{,}0\times10^{8}\text{ m s}^{-1}" />**.
 
-Jalankan lab dan bandingkan massa sebelum dan sesudah. Massa yang hilang adalah defek massa, dan <InlineMath math="E=mc^2" /> mengubahnya menjadi energi yang dilepaskan.
+# Ditanyakan
+
+Energi yang dilepaskan dalam satu reaksi fisi itu.
+
+# Penyelesaian
+
+Timbang sekotak balok mainan, susun balok itu menjadi bentuk baru, lalu timbang lagi, dan totalnya tidak pernah berubah. Inti atom berbeda. Setelah fisi, **pecahannya sedikit lebih ringan** daripada bahan awal, dan massa yang hilang itu keluar sebagai energi.
+
+> Dalam reaksi inti, massa yang hilang menjadi energi, dan perubahan itu memerlukan massa dalam kilogram dan kuadrat kecepatan cahaya.
+
+## Jumlah neutron
+
+Nomor massa harus seimbang di kedua ruas, jadi **hitung jumlah neutron dulu**.
+
+<BlockMath math="\begin{aligned}
+235+1&=141+92+x\\
+x&=3
+\end{aligned}" />
+
+Tiga neutron dihasilkan. Nomor atom juga seimbang, karena <InlineMath math="56" /> dan <InlineMath math="36" /> berjumlah <InlineMath math="92" />.
+
+## Defek massa
+
+Kurangkan massa total sesudah reaksi dari massa total sebelumnya, lalu **ubah selisihnya ke kilogram**.
+
+<BlockMath math="\begin{aligned}
+m_{\text{sebelum}}&=235{,}0439+1{,}0087=236{,}0526\text{ u}\\
+m_{\text{sesudah}}&=140{,}9144+91{,}9262+3(1{,}0087)=235{,}8667\text{ u}\\
+\Delta m&=236{,}0526-235{,}8667=0{,}1859\text{ u}\\
+&=0{,}1859\times1{,}66\times10^{-27}=3{,}086\times10^{-28}\text{ kg}
+\end{aligned}" />
+
+Diagram di bawah membandingkan massa total di tiap ruas. Sumbu nilainya dimulai di <InlineMath math="235{,}8\text{ u}" />, jadi selisih kecil itu tetap kelihatan.
+
+<Chart
+  title={<>Massa sebelum dan sesudah fisi</>}
+  description={<>Diagram batang massa total, dengan sumbu dari <InlineMath math="235{,}8" /> sampai <InlineMath math="236{,}1\text{ u}" />. Sebelum reaksi, inti uranium dan satu neutron bermassa <InlineMath math="236{,}0526\text{ u}" />. Sesudahnya, barium, kripton, dan tiga neutron bermassa <InlineMath math="235{,}8667\text{ u}" />, jadi <InlineMath math="0{,}1859\text{ u}" /> hilang.</>}
+  bars="apart"
+  categories={["Sebelum: uranium dan satu neutron", "Sesudah: barium, kripton, dan tiga neutron"]}
+  series={[
+    { label: "Massa total", mark: "bar", values: [236.0526, 235.8667] },
+  ]}
+  valueLabel="Massa total (u)"
+  valueRange={{ min: 235.8, max: 236.1 }}
+/>
+
+Selisih kedua batang hanya <InlineMath math="0{,}1859\text{ u}" />, kurang dari sepersepuluh persen massa total.
+
+## Dari massa ke energi
+
+Hubungan massa-energi mengubah defek massa menjadi **energi yang dilepaskan**.
+
+<BlockMath math="\begin{aligned}
+E&=\Delta m\,c^2\\
+&=(3{,}086\times10^{-28})(3{,}0\times10^{8})^2\\
+&=2{,}78\times10^{-11}\text{ J}
+\end{aligned}" />
+
+Bandingkan massa sebelum dan sesudah di lab berikut lalu baca energi yang dilepaskan.
 
 <FissionLab
   title={<>Uranium-235 membelah</>}
@@ -21,30 +79,14 @@ Jalankan lab dan bandingkan massa sebelum dan sesudah. Massa yang hilang adalah 
   unit={1.66e-27}
 />
 
-<BlockMath math="\begin{aligned}
-\Delta m&=(235{,}0439+1{,}0087)-(140{,}9144+91{,}9262+3\times1{,}0087)=0{,}1859\text{ u}\\
-\Delta m&=0{,}1859\times1{,}66\times10^{-27}=3{,}09\times10^{-28}\text{ kg}\\
-E&=\Delta m\,c^2=(3{,}09\times10^{-28})(3{,}0\times10^{8})^2\approx2{,}78\times10^{-11}\text{ J}
-\end{aligned}" />
+Lab itu menunjukkan defek massa yang sama dan energi sekitar <InlineMath math="2{,}78\times10^{-11}\text{ J}" /> untuk setiap fisi.
 
-Bandingkan massa total di tiap sisi persamaan. Sumbu nilainya dimulai di <InlineMath math="235{,}8\text{ u}" />, jadi selisih kecil yang menjadi energi itu kelihatan.
+## Keliru dalam defek massa
 
-<Chart
-  title={<>Massa sebelum dan sesudah fisi</>}
-  description={<>Diagram batang massa total, dengan sumbu dari <InlineMath math="235{,}8" /> sampai <InlineMath math="236{,}1\text{ u}" />. Sebelum reaksi, inti uranium dan satu neutron bermassa <InlineMath math="236{,}0526\text{ u}" />. Sesudahnya, barium, kripton, dan tiga neutron bermassa <InlineMath math="235{,}8667\text{ u}" />, jadi <InlineMath math="0{,}1859\text{ u}" /> hilang.</>}
-  bars="apart"
-  categories={["Sebelum: uranium dan satu neutron", "Sesudah: barium, kripton, dan tiga neutron"]}
-  series={[
-    { label: "Massa total", mark: "bar", values: [236.0526, 235.8667] },
-  ]}
-  valueLabel="Massa total (u)"
-  valueRange={{ min: 235.8, max: 236.1 }}
-/>
+- <InlineMath math="3{,}29\times10^{-10}\text{ J}" /> hanya menghitung satu neutron di ruas kanan, padahal **tiga neutron dihasilkan**.
+- <InlineMath math="2{,}78\times10^{-8}\text{ J}" /> memakai <InlineMath math="1{,}66\times10^{-24}" />, yaitu nilai <InlineMath math="1\text{ u}" /> dalam gram, seolah-olah nilainya dalam kilogram.
+- <InlineMath math="9{,}26\times10^{-20}\text{ J}" /> mengalikan defek massa dengan <InlineMath math="c" />, bukan dengan <InlineMath math="c^2" />.
 
-Cek nomor atom: <InlineMath math="92=56+36" />, jadi persamaan itu seimbang. Jadi, energi yang dilepaskan sekitar <InlineMath math="2{,}78\times10^{-11}\text{ J}" /> per reaksi.
+# Jawaban
 
-# Mengapa pilihan lain salah
-
-- <InlineMath math="3{,}29\times10^{-10}\text{ J}" /> menghitung hanya satu neutron di ruas kanan, padahal **ada tiga neutron** menurut kekekalan nomor massa.
-- <InlineMath math="2{,}78\times10^{-8}\text{ J}" /> memakai <InlineMath math="1\text{ u}=1{,}66\times10^{-24}" /> yang sebenarnya dalam gram, bukan kilogram.
-- <InlineMath math="9{,}26\times10^{-20}\text{ J}" /> mengalikan dengan <InlineMath math="c" />, bukan <InlineMath math="c^2" />.
+Satu reaksi fisi itu melepaskan **energi sekitar <InlineMath math="2{,}78\times10^{-11}\text{ J}" />**.
