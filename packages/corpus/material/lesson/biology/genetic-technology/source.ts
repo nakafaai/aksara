@@ -11,23 +11,23 @@ const lesson: LessonModule = {
     id: "teknologi-genetika",
     ms: "teknologi-genetik",
   },
-  sections: ["genetic-engineering"],
+  sections: ["genetic-engineering", "dna-profiling"],
   slug: "genetic-technology",
   translations: {
     de: {
-      description: "Stell Insulin mit Bakterien her und lies DNA-Profile.",
+      description: "Gene übertragen, Insulin herstellen und DNA vergleichen.",
       title: "Gentechnik",
     },
     en: {
-      description: "Make insulin with bacteria and read DNA profiles.",
+      description: "Gene transfer, insulin, GM crops, PCR and DNA profiles.",
       title: "Genetic Technology",
     },
     id: {
-      description: "Buat insulin dengan bakteri dan baca profil DNA.",
+      description: "Transfer gen, insulin, tanaman GMO, PCR, dan profil DNA.",
       title: "Teknologi Genetika",
     },
     ms: {
-      description: "Hasilkan insulin dengan bakteria dan baca profil DNA.",
+      description: "Pindah gen, insulin, tanaman GMO, PCR dan profil DNA.",
       title: "Teknologi Genetik",
     },
   },
