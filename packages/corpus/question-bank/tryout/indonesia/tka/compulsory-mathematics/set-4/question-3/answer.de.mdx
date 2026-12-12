@@ -1,8 +1,22 @@
-# Die erste Aussage
+# Gegeben
 
-Entscheidend sind die Wörter **pasti untung**, "macht sicher Gewinn". Ein einziger Kunde ohne Gewinn reicht schon, damit die Aussage falsch ist. Der Rückkaufpreis im Mai liegt zwar über dem Kaufpreis im Februar, und zwar um <InlineMath math="1{.}300{.}000-1{.}200{.}000=100{.}000" /> pro Gramm. Die Gebühr von <InlineMath math="\text{Rp}25{.}000" /> pro Verkauf wird aber nicht kleiner, wenn es um wenig Gold geht.
+Die Kaufpreise, Rückkaufpreise und Regeln der Gold-Spar-App gelten wie in der Tabelle. **Kein Kunde in den Aussagen macht weitere Transaktionen** außer den genannten, und jeder Verkauf kostet die Gebühr von <InlineMath math="\text{Rp}25{.}000" />.
 
-Nimm einen Kunden, der im Februar <InlineMath math="0{,}2" /> Gramm kauft, also für <InlineMath math="0{,}2\cdot1{.}200{.}000=240{.}000" />. Das ist ein Vielfaches von <InlineMath math="0{,}1" /> Gramm, er darf also alles verkaufen.
+# Gesucht
+
+Ob drei Aussagen über Gewinn und Verlust von Kunden, auch von Sari, richtig oder falsch sind.
+
+# Lösung
+
+> Eine feste Gebühr pro Transaktion kann bei kleinen Beträgen einen Gewinn in einen Verlust verwandeln. Prüf Aussagen mit sicher oder jeder zuerst am kleinsten Fall.
+
+Alle drei Aussagen hängen an Preisunterschieden und der Gebühr von <InlineMath math="\text{Rp}25{.}000" /> pro Verkauf. **Rechne Geld raus und Geld rein vollständig**, mit Gebühr, bevor du über Gewinn oder Verlust entscheidest.
+
+## Kauf im Februar und Verkauf im Mai
+
+Entscheidend sind die Wörter **pasti untung**, "macht sicher Gewinn". Ein einziger Kunde ohne Gewinn reicht schon, damit die Aussage falsch ist. Der Rückkaufpreis im Mai liegt zwar über dem Kaufpreis im Februar, und zwar um <InlineMath math="\text{Rp}100{.}000" /> pro Gramm. Die Gebühr von <InlineMath math="\text{Rp}25{.}000" /> pro Verkauf wird aber nicht kleiner, wenn es um wenig Gold geht.
+
+Nimm einen Kunden, der im Februar <InlineMath math="0{,}2" /> Gramm kauft, also für <InlineMath math="\text{Rp}240{.}000" />. Das ist ein Vielfaches von <InlineMath math="0{,}1" /> Gramm, er darf also alles verkaufen.
 
 <BlockMath math="\begin{aligned}
 \text{erhaltenes Geld im Mai}&=0{,}2\cdot1{.}300{.}000-25{.}000=235{.}000 \\
@@ -13,38 +27,38 @@ Zeichne den Gewinn als Funktion des Gewichts <InlineMath math="m" />, das im Feb
 
 <MathVisual
   title={<>Gewinn bei Kauf im Februar und Verkauf im Mai nach Gewicht</>}
-  description={<>Die waagerechte Achse ist das Gewicht <InlineMath math="m" /> in Gramm, die senkrechte Achse der Gewinn in tausend Rupiah, nämlich <InlineMath math="100m-25" />. Die Gerade schneidet die waagerechte Achse bei <InlineMath math="m=0{,}25" />. Die Punkte für <InlineMath math="m=0{,}1" /> und <InlineMath math="m=0{,}2" /> liegen unter null, bei <InlineMath math="-15" /> und <InlineMath math="-5" />, der Punkt für <InlineMath math="m=0{,}3" /> liegt bei <InlineMath math="5" />.</>}
+  description={<>Die waagerechte Achse ist das Gewicht <InlineMath math="m" /> in Gramm, die senkrechte Achse der Gewinn in Rupiah, nämlich <InlineMath math="100{.}000m-25{.}000" />. Die Gerade schneidet die waagerechte Achse bei <InlineMath math="m=0{,}25" />. Die Punkte für <InlineMath math="m=0{,}1" /> und <InlineMath math="m=0{,}2" /> liegen unter null, bei <InlineMath math="-15{.}000" /> und <InlineMath math="-5{.}000" />, der Punkt für <InlineMath math="m=0{,}3" /> liegt bei <InlineMath math="5{.}000" />.</>}
   labels={{
-    profit: <>Gewinn <InlineMath math="100m-25" /></>,
+    profit: <>Gewinn <InlineMath math="100{.}000m-25{.}000" /></>,
     even: <InlineMath math="m=0{,}25" />,
-    small: <InlineMath math="(0{,}2,\ -5)" />,
+    small: <InlineMath math="(0{,}2\,|\,-5{.}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: -0.05, max: 1.05 },
-      y: { min: -30, max: 80 },
+      y: { min: -30000, max: 80000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "profit", kind: "function", appearance: "primary", formula: "100x - 25", domain: { min: 0.1, max: 1 } },
+      { id: "profit", kind: "function", appearance: "primary", formula: "100000x - 25000", domain: { min: 0.1, max: 1 } },
       { id: "even", kind: "point", appearance: "construction", at: { x: 0.25, y: 0 } },
-      { id: "tenth", kind: "point", appearance: "warning", at: { x: 0.1, y: -15 } },
-      { id: "small", kind: "point", appearance: "warning", at: { x: 0.2, y: -5 } },
-      { id: "third", kind: "point", appearance: "answer", at: { x: 0.3, y: 5 } },
+      { id: "tenth", kind: "point", appearance: "warning", at: { x: 0.1, y: -15000 } },
+      { id: "small", kind: "point", appearance: "warning", at: { x: 0.2, y: -5000 } },
+      { id: "third", kind: "point", appearance: "answer", at: { x: 0.3, y: 5000 } },
     ],
     labels: [
-      { key: "profit", objectId: "profit", at: { x: 0.8, y: 55 }, placement: "above-left" },
+      { key: "profit", objectId: "profit", at: { x: 0.8, y: 55000 }, placement: "above-left" },
       { key: "even", objectId: "even", at: { x: 0.25, y: 0 }, placement: "below-right" },
-      { key: "small", objectId: "small", at: { x: 0.2, y: -5 }, placement: "below-right" },
+      { key: "small", objectId: "small", at: { x: 0.2, y: -5000 }, placement: "below-right" },
     ],
   }}
 />
 
 Dieser Kunde verliert <InlineMath math="\text{Rp}5{.}000" />. Allgemein gibt es nur dann Gewinn, wenn <InlineMath math="100{.}000\,m>25{.}000" /> ist, also <InlineMath math="m>0{,}25" /> Gramm. Bei <InlineMath math="0{,}1" /> und <InlineMath math="0{,}2" /> Gramm macht der Kunde Verlust. Die Aussage ist **Falsch**.
 
-# Die zweite Aussage
+## Der erste Monat ohne Verlust für Sari
 
 Bestimm zuerst Saris Gold und das Geld, das sie bezahlt hat.
 
@@ -63,7 +77,7 @@ Rechne jetzt aus, was Sari bekäme, wenn sie die <InlineMath math="4" /> Gramm i
 
 Im April ist es fast ausgeglichen. Ohne Gebühr brächte der April <InlineMath math="4{.}920{.}000" /> und sähe nach Gewinn aus, doch die Gebühr macht daraus einen Verlust. Der erste Monat ohne Verlust ist tatsächlich der Mai. Die Aussage ist **Richtig**.
 
-# Die dritte Aussage
+## Wachstum von Geld und Preis
 
 Sei <InlineMath math="m" /> das verkaufte Gewicht in Gramm, mit <InlineMath math="m" /> mindestens <InlineMath math="0{,}1" />. Vergleich die beiden prozentualen Anstiege.
 
@@ -76,4 +90,6 @@ Sei <InlineMath math="m" /> das verkaufte Gewicht in Gramm, mit <InlineMath math
 
 Beide Brüche haben denselben Zähler. Der Nenner beim Geld ist kleiner, weil <InlineMath math="25{.}000" /> abgezogen werden, und er bleibt positiv, denn für <InlineMath math="m\ge0{,}1" /> ist er mindestens <InlineMath math="123{.}000-25{.}000=98{.}000" />. **Ein kleinerer positiver Nenner macht den Bruch größer**. Bei <InlineMath math="1" /> Gramm steigt das Geld zum Beispiel von <InlineMath math="1{.}205{.}000" /> auf <InlineMath math="1{.}275{.}000" />, also um etwa <InlineMath math="5{,}81\%" />, der Rückkaufpreis nur um etwa <InlineMath math="5{,}69\%" />. Die Aussage ist **Richtig**.
 
-Die Reihenfolge ist also Falsch, Richtig, Richtig.
+# Antwort
+
+**Die erste Aussage ist falsch, die zweite richtig und die dritte richtig**. Wer im Februar <InlineMath math="0{,}2" /> Gramm kauft und im Mai verkauft, verliert noch <InlineMath math="\text{Rp}5{.}000" />, Sari macht erst im Mai keinen Verlust, und die feste Gebühr lässt das Geld prozentual stärker wachsen als den Rückkaufpreis.

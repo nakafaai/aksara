@@ -1,6 +1,20 @@
-The tiles go on **row by row**, and a tile that has to be cut still counts as a whole tile. So you can't just divide the roof area by the area of one tile. Count the rows and the tiles in each row first, then add the ridge tiles.
+# Given
 
-# The size of one roof plane
+The gable roof from the stimulus covers a house with a <InlineMath math="11\text{ m}\times8\text{ m}" /> plan, with the ridge <InlineMath math="3\text{ m}" /> above the walls, an overhang of <InlineMath math="80\text{ cm}" /> measured horizontally at the lower edges and <InlineMath math="50\text{ cm}" /> at both ends of the ridge.
+
+**Each tile covers <InlineMath math="35\text{ cm}" /> along the slope and <InlineMath math="24\text{ cm}" /> along the ridge**, and each ridge tile covers <InlineMath math="30\text{ cm}" /> of the ridge. A tile that is cut still counts as one whole tile.
+
+# Asked
+
+The total number of tiles on both roof planes plus the ridge tiles.
+
+# Solution
+
+> When cut pieces still count as whole items, count row by row and round up rather than dividing the total area. Dividing the area quietly reuses the leftover pieces.
+
+The tiles go on **row by row**, and a cut tile still counts as a whole one. Work out the size of one roof plane first, then the number of rows and the tiles in each row, and finally add the ridge tiles.
+
+## The size of one roof plane
 
 The sloping length from the wall top to the ridge is the hypotenuse of a right triangle with legs <InlineMath math="4\text{ m}" /> (half the house's width) and <InlineMath math="3\text{ m}" />. The <InlineMath math="80\text{ cm}" /> horizontal overhang has the same slope, so **its sloping length is scaled by the ratio <InlineMath math="5:4" />**.
 
@@ -11,7 +25,7 @@ The sloping length from the wall top to the ridge is the hypotenuse of a right t
 \text{length along the ridge}&=11+0.5+0.5=12\text{ m}=1{,}200\text{ cm}
 \end{aligned}" />
 
-# The ordinary tiles
+## The ordinary tiles
 
 Each row covers <InlineMath math="35\text{ cm}" /> up the slope, and each tile in a row covers <InlineMath math="24\text{ cm}" /> along the ridge. A last row that's only partly filled still needs a full row of tiles, so the quotient is **rounded up**.
 
@@ -57,7 +71,7 @@ Unroll one roof plane into a rectangle. **Seventeen rows of tiles only cover <In
 
 Row <InlineMath math="18" /> only uses <InlineMath math="600-17\cdot35=5\text{ cm}" /> of the slope, but every tile in that row still counts as one tile.
 
-# The ridge tiles and the total
+## The ridge tiles and the total
 
 The ridge tiles cover the whole ridge, including the parts that stick out:
 
@@ -68,11 +82,15 @@ The ridge tiles cover the whole ridge, including the parts that stick out:
 
 If you divide the roof area <InlineMath math="144\text{ m}^2" /> by the area one tile covers, <InlineMath math="0.35\cdot0.24=0.084\text{ m}^2" />, you only get about <InlineMath math="1{,}714.3" />. That shortcut quietly reuses the offcuts from the top row, but the reading says **offcuts aren't used again**.
 
-# Why the other options are wrong
+## Traps with rounding and cut tiles
+
+Each other option **breaks one laying rule**, whether the overhang, the rounding or the ridge tiles.
 
 - <InlineMath math="1{,}540" /> uses a sloping length of <InlineMath math="5\text{ m}" /> without the overhang, which gives only <InlineMath math="\lceil 500/35\rceil=15" /> rows.
 - <InlineMath math="1{,}740" /> rounds <InlineMath math="17\tfrac17" /> **down** to <InlineMath math="17" /> rows, which leaves the top <InlineMath math="5\text{ cm}" /> uncovered.
 - <InlineMath math="1{,}755" /> divides the roof area by the area of one tile, <InlineMath math="1{,}714.3\Rightarrow1{,}715" />, and then adds <InlineMath math="40" />. That ignores the cut tiles that still count as whole ones.
 - <InlineMath math="1{,}800" /> forgets the <InlineMath math="40" /> ridge tiles.
 
-So the roof needs <InlineMath math="1{,}840" /> tiles in total.
+# Answer
+
+**The whole roof needs <InlineMath math="1{,}840" /> tiles**. Each plane needs <InlineMath math="18" /> rows of <InlineMath math="50" /> tiles, so the two planes need <InlineMath math="1{,}800" /> tiles, plus <InlineMath math="40" /> ridge tiles.

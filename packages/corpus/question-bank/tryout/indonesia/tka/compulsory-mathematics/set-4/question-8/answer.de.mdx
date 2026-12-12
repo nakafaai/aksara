@@ -1,30 +1,48 @@
-# Die Differenz und das erste Glied
+# Gegeben
 
-Schreib den Gewinn am Tag <InlineMath math="n" /> in Tausend Rupiah als <InlineMath math="U_n=a-(n-1)d" />. Dabei ist <InlineMath math="a" /> der Gewinn am ersten Tag und <InlineMath math="d" /> der Rückgang pro Tag. Gesucht ist der erste Tag mit <InlineMath math="U_n<0" />, also **wirklich negativ, nicht null**.
+Der Tagesgewinn des Stands bildet eine **fallende arithmetische Folge** mit fester Differenz. Am Tag <InlineMath math="4" /> ist der Gewinn um <InlineMath math="\text{Rp}60{.}000" /> größer als am Tag <InlineMath math="9" />, und die Gewinne an Tag <InlineMath math="3" /> und Tag <InlineMath math="11" /> ergeben zusammen <InlineMath math="\text{Rp}432{.}000" />. Verlust heißt negativer Gewinn, ein Gewinn von null heißt ausgeglichen.
+
+# Gesucht
+
+Der erste Tag, an dem der Stand Verlust macht.
+
+# Lösung
+
+> Zähl die Schritte zwischen zwei Tagen, indem du die Tagesnummern subtrahierst, nicht indem du die Tage abzählst. Lies danach das Wort Verlust genau, denn ein Gewinn von null ist noch kein Verlust.
+
+Der Tagesgewinn sinkt jeden Tag um denselben Betrag. **Bestimme zuerst den täglichen Rückgang und den Gewinn am ersten Tag** aus den zwei Angaben, und such dann den ersten Tag mit wirklich negativem Gewinn.
+
+## Die Differenz und das erste Glied
+
+Schreib den Gewinn am Tag <InlineMath math="n" /> in Rupiah als <InlineMath math="U_n" />. Dabei ist <InlineMath math="a" /> der Gewinn am ersten Tag und <InlineMath math="d" /> der Rückgang pro Tag. Gesucht ist der erste Tag mit <InlineMath math="U_n<0" />, also **wirklich negativ, nicht null**. Für eine fallende Folge lautet das <InlineMath math="n" />-te Glied wie unten.
+
+<BlockMath math="U_n=a-(n-1)d" />
 
 Fang mit dem Abstand zwischen Tag <InlineMath math="4" /> und Tag <InlineMath math="9" /> an. Von Tag <InlineMath math="4" /> bis Tag <InlineMath math="9" /> sind es <InlineMath math="9-4=5" /> Schritte nach unten, nicht <InlineMath math="4" /> oder <InlineMath math="6" />.
 
 <BlockMath math="\begin{aligned}
-U_4-U_9&=5d=60 \\
-d&=12
+U_4-U_9&=5d=60{.}000 \\
+d&=12{.}000
 \end{aligned}" />
 
 Tag <InlineMath math="3" /> und Tag <InlineMath math="11" /> liegen gleich weit von Tag <InlineMath math="7" /> entfernt, ihre Summe ist also <InlineMath math="2U_7" />.
 
 <BlockMath math="\begin{aligned}
-U_3+U_{11}&=2U_7=432 \\
-U_7&=216 \\
-a=U_7+6d&=216+72=288
+U_3+U_{11}&=2U_7=432{.}000 \\
+U_7&=216{.}000 \\
+a=U_7+6d&=216{.}000+72{.}000=288{.}000
 \end{aligned}" />
 
-Also ist <InlineMath math="U_n=288-12(n-1)=300-12n" />.
+Die Formel für den Tagesgewinn lässt sich also so vereinfachen.
 
-# Der erste Tag mit Verlust
+<BlockMath math="U_n=288{.}000-12{.}000(n-1)=300{.}000-12{.}000n" />
+
+## Der erste Tag mit Verlust
 
 Such jetzt das kleinste <InlineMath math="n" /> mit negativem Gewinn.
 
 <BlockMath math="\begin{aligned}
-300-12n&<0 \\
+300{.}000-12{.}000n&<0 \\
 n&>25
 \end{aligned}" />
 
@@ -32,42 +50,44 @@ Zeichne den Tagesgewinn als fallende Gerade. **Die Gerade erreicht null genau am
 
 <MathVisual
   title={<>Tagesgewinn des Standes nach Tag</>}
-  description={<>Die waagerechte Achse ist der Tag <InlineMath math="n" />, die senkrechte Achse der Gewinn in tausend Rupiah. Die Gerade <InlineMath math="U_n=300-12n" /> fällt jeden Tag um <InlineMath math="12" />, ausgehend von <InlineMath math="288" /> am ersten Tag. Der Punkt <InlineMath math="(25,\ 0)" /> markiert den Tag ohne Gewinn und Verlust, der Punkt <InlineMath math="(26,\ -12)" /> den ersten Tag mit Verlust.</>}
+  description={<>Die waagerechte Achse ist der Tag <InlineMath math="n" />, die senkrechte Achse der Gewinn in Rupiah. Die Gerade <InlineMath math="U_n=300{.}000-12{.}000n" /> fällt jeden Tag um <InlineMath math="12{.}000" />, ausgehend von <InlineMath math="288{.}000" /> am ersten Tag. Der Punkt <InlineMath math="(25,\ 0)" /> markiert den Tag ohne Gewinn und Verlust, der Punkt <InlineMath math="(26,\ -12{.}000)" /> den ersten Tag mit Verlust.</>}
   labels={{
-    profit: <InlineMath math="U_n=300-12n" />,
+    profit: <InlineMath math="U_n=300{.}000-12{.}000n" />,
     even: <InlineMath math="(25,\ 0)" />,
-    loss: <InlineMath math="(26,\ -12)" />,
+    loss: <InlineMath math="(26,\ -12{.}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: -1, max: 31 },
-      y: { min: -70, max: 310 },
+      y: { min: -70000, max: 310000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "profit", kind: "function", appearance: "primary", formula: "300 - 12x", domain: { min: 1, max: 30 } },
+      { id: "profit", kind: "function", appearance: "primary", formula: "300000 - 12000x", domain: { min: 1, max: 30 } },
       { id: "even", kind: "point", appearance: "warning", at: { x: 25, y: 0 } },
-      { id: "loss", kind: "point", appearance: "answer", at: { x: 26, y: -12 } },
+      { id: "loss", kind: "point", appearance: "answer", at: { x: 26, y: -12000 } },
     ],
     labels: [
-      { key: "profit", objectId: "profit", at: { x: 8, y: 204 }, placement: "above-right" },
+      { key: "profit", objectId: "profit", at: { x: 8, y: 204000 }, placement: "above-right" },
       { key: "even", objectId: "even", at: { x: 25, y: 0 }, placement: "above-left" },
-      { key: "loss", objectId: "loss", at: { x: 26, y: -12 }, placement: "below-right" },
+      { key: "loss", objectId: "loss", at: { x: 26, y: -12000 }, placement: "below-right" },
     ],
   }}
 />
 
-Am Tag <InlineMath math="25" /> ist der Gewinn <InlineMath math="300-300=0" />. Das ist **noch kein Verlust**, nur ausgeglichen. Am Tag <InlineMath math="26" /> ist der Gewinn <InlineMath math="300-312=-12" />, also ein Verlust von <InlineMath math="\text{Rp}12{.}000" />. Der Stand macht also zum ersten Mal am Tag <InlineMath math="26" /> Verlust.
+Am Tag <InlineMath math="25" /> ist der Gewinn <InlineMath math="300{.}000-300{.}000=0" />. Das ist **noch kein Verlust**, nur ausgeglichen. Am Tag <InlineMath math="26" /> ist der Gewinn <InlineMath math="300{.}000-312{.}000=-12{.}000" />, also ein Verlust von <InlineMath math="\text{Rp}12{.}000" />. Der Stand macht also zum ersten Mal am Tag <InlineMath math="26" /> Verlust.
 
-# Die verlockenden Antworten
+## Fallen bei Schritten und Gesamtgewinn
 
 Jede andere Antwort entsteht aus **einem verrutschten Schritt**.
 
-- Tag <InlineMath math="22" /> entsteht, wenn du von Tag <InlineMath math="4" /> bis Tag <InlineMath math="9" /> nur <InlineMath math="4" /> Schritte zählst. Dann ist <InlineMath math="d=15" /> und <InlineMath math="U_n=321-15n" />.
+- Tag <InlineMath math="22" /> entsteht, wenn du von Tag <InlineMath math="4" /> bis Tag <InlineMath math="9" /> nur <InlineMath math="4" /> Schritte zählst. Dann ist <InlineMath math="d=15{.}000" /> und <InlineMath math="U_n=321{.}000-15{.}000n" />.
 - Tag <InlineMath math="25" /> ist der Tag mit Gewinn genau null. Null ist kein Verlust.
-- Tag <InlineMath math="29" /> entsteht, wenn du <InlineMath math="6" /> Schritte zählst, weil es von Tag <InlineMath math="4" /> bis Tag <InlineMath math="9" /> sechs Tage sind. Dann ist <InlineMath math="d=10" /> und <InlineMath math="U_n=286-10n" />.
-- Tag <InlineMath math="50" /> ist der erste Tag, an dem der **gesamte** Gewinn seit dem ersten Tag negativ wird. Diese Summe ist <InlineMath math="S_n=n(294-6n)" /> und bei <InlineMath math="n=49" /> genau null. Gefragt ist aber der Tagesgewinn, nicht die Summe.
+- Tag <InlineMath math="29" /> entsteht, wenn du <InlineMath math="6" /> Schritte zählst, weil es von Tag <InlineMath math="4" /> bis Tag <InlineMath math="9" /> sechs Tage sind. Dann ist <InlineMath math="d=10{.}000" /> und <InlineMath math="U_n=286{.}000-10{.}000n" />.
+- Tag <InlineMath math="50" /> ist der erste Tag, an dem der **gesamte** Gewinn seit dem ersten Tag negativ wird. Diese Summe ist <InlineMath math="S_n=n(294{.}000-6{.}000n)" /> und bei <InlineMath math="n=49" /> genau null. Gefragt ist aber der Tagesgewinn, nicht die Summe.
 
-Der Stand macht also zum ersten Mal am Tag <InlineMath math="26" /> Verlust.
+# Antwort
+
+**Der Stand macht zum ersten Mal am Tag <InlineMath math="26" /> Verlust**. Der Gewinn sinkt von <InlineMath math="\text{Rp}288{.}000" /> aus um <InlineMath math="\text{Rp}12{.}000" /> pro Tag, Tag <InlineMath math="25" /> ist also genau ausgeglichen und Tag <InlineMath math="26" /> bringt <InlineMath math="\text{Rp}12{.}000" /> Verlust.

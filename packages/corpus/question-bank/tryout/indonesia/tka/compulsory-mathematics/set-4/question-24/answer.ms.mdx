@@ -1,10 +1,24 @@
-# Bilangan semua nombor
+# Diberi
+
+Nombor empat digit dibentuk daripada digit <InlineMath math="0,1,2,3,4,5,6" /> dengan **digit yang berbeza** dan digit pertama bukan <InlineMath math="0" />. Satu nombor dipilih secara rawak, dan setiap nombor mempunyai peluang yang sama untuk dipilih.
+
+# Ditanya
+
+Kebarangkalian nombor yang dipilih ialah nombor genap yang lebih daripada <InlineMath math="4{,}000" />.
+
+# Penyelesaian
+
+> Apabila dua syarat menggunakan digit yang sama, pecahkan kepada kes dahulu sebelum mendarab. Digit genap yang sudah digunakan di hadapan tidak boleh digunakan lagi di belakang.
+
+Kebarangkalian ini ialah bilangan nombor yang sesuai dibahagi bilangan semua nombor. **Kira ruang sampel dahulu**, kemudian kira nombor genap yang melebihi <InlineMath math="4{,}000" /> dengan memecahkan kes mengikut digit pertama.
+
+## Bilangan semua nombor
 
 Ruang sampelnya ialah **semua nombor empat digit yang digitnya berbeza** dan digit pertamanya bukan <InlineMath math="0" />. Isi petak dari kiri: digit pertama ada <InlineMath math="6" /> pilihan (bukan <InlineMath math="0" />), kemudian <InlineMath math="6" />, <InlineMath math="5" /> dan <InlineMath math="4" /> pilihan.
 
 <BlockMath math="n(S)=6\cdot6\cdot5\cdot4=720" />
 
-# Nombor genap melebihi empat ribu
+## Nombor genap melebihi empat ribu
 
 Dua petak ada syarat: digit pertama mesti <InlineMath math="4" />, <InlineMath math="5" /> atau <InlineMath math="6" />, dan digit terakhir mesti genap, iaitu <InlineMath math="0,2,4,6" />. Kedua-dua syarat ini **saling mengganggu**, kerana <InlineMath math="4" /> dan <InlineMath math="6" /> genap. Jadi asingkan kes mengikut digit pertama.
 
@@ -31,9 +45,17 @@ Pohon kes di bawah menunjukkan sebab digit pertama perlu dipisahkan. **Jika digi
 
 <BlockMath math="P=\frac{120+80}{720}=\frac{200}{720}=\frac{5}{18}" />
 
-Jadi, kebarangkaliannya ialah <InlineMath math="\tfrac{5}{18}" />.
+Pohon itu menunjukkan bahawa **hanya <InlineMath math="200" /> daripada <InlineMath math="720" /> nombor memenuhi kedua-dua syarat**, jadi kebarangkaliannya <InlineMath math="\tfrac{5}{18}" />.
+
+## Perangkap digit genap yang sudah digunakan
+
+Setiap pilihan lain **salah mengira satu petak** atau ruang sampelnya.
 
 - <InlineMath math="\tfrac{1}{4}" /> memberi digit terakhir <InlineMath math="3" /> pilihan dalam setiap kes, terlupa bahawa digit pertama <InlineMath math="5" /> tidak menggunakan digit genap.
 - <InlineMath math="\tfrac{5}{21}" /> membenarkan digit pertama <InlineMath math="0" /> dalam ruang sampel, jadi penyebutnya menjadi <InlineMath math="840" />.
 - <InlineMath math="\tfrac{7}{36}" /> tidak menganggap <InlineMath math="0" /> nombor genap.
 - <InlineMath math="\tfrac{5}{36}" /> mengira dua digit tengah sebagai gabungan, sedangkan susunannya menghasilkan nombor yang berbeza.
+
+# Jawapan
+
+**Kebarangkalian nombor yang dipilih ialah nombor genap yang melebihi empat ribu ialah <InlineMath math="\tfrac{5}{18}" />**. Daripada <InlineMath math="720" /> nombor yang mungkin, <InlineMath math="200" /> memenuhi syarat, iaitu <InlineMath math="120" /> yang bermula dengan <InlineMath math="4" /> atau <InlineMath math="6" /> dan <InlineMath math="80" /> yang bermula dengan <InlineMath math="5" />.

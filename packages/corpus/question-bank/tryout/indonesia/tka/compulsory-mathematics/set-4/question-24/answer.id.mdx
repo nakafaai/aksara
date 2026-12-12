@@ -1,10 +1,24 @@
-# Banyak semua bilangan
+# Diketahui
+
+Bilangan empat angka disusun dari angka <InlineMath math="0,1,2,3,4,5,6" /> dengan **angka-angka yang berbeda** dan angka pertama bukan <InlineMath math="0" />. Satu bilangan dipilih secara acak, dan setiap bilangan berpeluang sama untuk terpilih.
+
+# Ditanyakan
+
+Peluang bilangan yang terpilih genap dan lebih dari <InlineMath math="4{.}000" />.
+
+# Penyelesaian
+
+> Saat dua syarat memakai angka yang sama, pisahkan kasusnya dulu sebelum mengalikan. Angka genap yang sudah dipakai di depan tidak bisa dipakai lagi di belakang.
+
+Peluang ini adalah banyak bilangan yang cocok dibagi banyak semua bilangan. **Hitung ruang sampelnya dulu**, lalu hitung bilangan genap di atas <InlineMath math="4{.}000" /> dengan memisahkan kasus menurut angka pertama.
+
+## Banyak semua bilangan
 
 Ruang sampelnya adalah **semua bilangan empat angka berbeda** yang angka pertamanya bukan <InlineMath math="0" />. Isi kotak dari kiri: angka pertama punya <InlineMath math="6" /> pilihan (bukan <InlineMath math="0" />), lalu sisanya <InlineMath math="6" />, <InlineMath math="5" />, dan <InlineMath math="4" /> pilihan.
 
 <BlockMath math="n(S)=6\cdot6\cdot5\cdot4=720" />
 
-# Bilangan genap di atas empat ribu
+## Bilangan genap di atas empat ribu
 
 Dua kotak punya syarat: angka pertama harus <InlineMath math="4" />, <InlineMath math="5" />, atau <InlineMath math="6" />, dan angka terakhir harus genap, yaitu <InlineMath math="0,2,4,6" />. Kedua syarat ini **saling mengganggu**, karena <InlineMath math="4" /> dan <InlineMath math="6" /> genap. Jadi pisahkan kasusnya menurut angka pertama.
 
@@ -31,9 +45,17 @@ Pohon kasus berikut memperlihatkan kenapa angka pertama harus dipisah. **Kalau a
 
 <BlockMath math="P=\frac{120+80}{720}=\frac{200}{720}=\frac{5}{18}" />
 
-Jadi, peluangnya adalah <InlineMath math="\tfrac{5}{18}" />.
+Pohon itu menunjukkan bahwa **hanya <InlineMath math="200" /> dari <InlineMath math="720" /> bilangan memenuhi kedua syarat**, sehingga peluangnya <InlineMath math="\tfrac{5}{18}" />.
+
+## Jebakan angka genap yang terpakai
+
+Setiap pilihan lain **salah menghitung satu kotak** atau ruang sampelnya.
 
 - <InlineMath math="\tfrac{1}{4}" /> memberi <InlineMath math="3" /> pilihan angka terakhir di setiap kasus, lupa bahwa angka pertama <InlineMath math="5" /> tidak memakai satu angka genap.
 - <InlineMath math="\tfrac{5}{21}" /> membolehkan angka pertama <InlineMath math="0" /> di ruang sampel, sehingga penyebutnya <InlineMath math="840" />.
 - <InlineMath math="\tfrac{7}{36}" /> tidak menganggap <InlineMath math="0" /> bilangan genap.
 - <InlineMath math="\tfrac{5}{36}" /> menghitung dua angka tengah sebagai kombinasi, padahal urutannya membuat bilangan berbeda.
+
+# Jawaban
+
+**Peluang bilangan yang terpilih genap dan lebih dari empat ribu adalah <InlineMath math="\tfrac{5}{18}" />**. Dari <InlineMath math="720" /> bilangan yang mungkin, ada <InlineMath math="200" /> yang memenuhi, yaitu <InlineMath math="120" /> dengan angka pertama <InlineMath math="4" /> atau <InlineMath math="6" /> dan <InlineMath math="80" /> dengan angka pertama <InlineMath math="5" />.

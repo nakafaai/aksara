@@ -1,6 +1,27 @@
-# Gold bought
+# Given
 
-The question asks how much gold Rina has left after two purchases, one sale and one more purchase. For a purchase, the weight is the amount of money divided by that month's **buy price**, and the result isn't rounded.
+Rina's gold balance at the start of January is <InlineMath math="0" /> grams. Her transactions are as follows.
+
+- January: buys gold worth <InlineMath math="\text{Rp}2{,}950{,}000" />.
+- February: buys gold worth <InlineMath math="\text{Rp}2{,}220{,}000" />.
+- March: sells gold in one transaction, choosing **the smallest possible weight** so that she receives at least <InlineMath math="\text{Rp}3{,}540{,}000" /> in cash.
+- April: buys gold worth <InlineMath math="\text{Rp}2{,}227{,}500" />.
+
+The buy and buyback prices, the rule that sales come in multiples of <InlineMath math="0.1" /> grams, and the <InlineMath math="\text{Rp}25{,}000" /> fee per sale follow the app's table and rules.
+
+# Asked
+
+Rina's gold balance at the end of April.
+
+# Solution
+
+> Gold purchases are never rounded, but a sale is rounded up to a multiple of <InlineMath math="0.1" /> grams after the fee is counted. These two rules make the order of the steps matter.
+
+Follow Rina's gold balance month by month. **Purchases use the buy price, while a sale uses the buyback price and loses the admin fee**.
+
+## Gold bought
+
+For a purchase, the weight is the amount of money divided by that month's **buy price**, and the result isn't rounded.
 
 <BlockMath math="\begin{aligned}
 \text{January: } \frac{2{,}950{,}000}{1{,}250{,}000}&=2.36\text{ grams} \\
@@ -8,7 +29,7 @@ The question asks how much gold Rina has left after two purchases, one sale and 
 \text{balance after February}&=2.36+1.85=4.21\text{ grams}
 \end{aligned}" />
 
-# The sale in March
+## The sale in March
 
 When Rina sells, she's paid the **buyback price**, not the buy price. Then the fee of <InlineMath math="\text{Rp}25{,}000" /> comes off. So if she sells <InlineMath math="m" /> grams, the money she gets has to be at least <InlineMath math="\text{Rp}3{,}540{,}000" />:
 
@@ -26,7 +47,7 @@ The weight sold must be a multiple of <InlineMath math="0.1" /> gram. The smalle
 
 Selling <InlineMath math="3.0" /> grams falls short by <InlineMath math="\text{Rp}25{,}000" />, exactly the fee. So Rina **has to sell <InlineMath math="3.1" /> grams**, and she keeps <InlineMath math="4.21-3.1=1.11" /> grams.
 
-# The purchase in April
+## The purchase in April
 
 The April purchase uses the **April buy price**. Add the result to what was left after the March sale.
 
@@ -48,13 +69,17 @@ Follow Rina's gold balance month by month. **The March sale lowers the balance b
   valueLabel="Grams"
 />
 
-# The tempting options
+**The balance rises in January and February, drops sharply in March, then rises again in April**, and the April bar stops at <InlineMath math="2.76" /> grams.
+
+## Traps with rounding and the fee
 
 Each of the other options comes from **one wrong step**.
 
 - <InlineMath math="1.11" /> grams is the balance before the April purchase. The last step is missing.
 - <InlineMath math="2.60" /> grams comes from rounding every purchase down to <InlineMath math="2.3" />, <InlineMath math="1.8" /> and <InlineMath math="1.6" />. The multiple of <InlineMath math="0.1" /> gram rule is only for sales, and purchases aren't rounded.
-- <InlineMath math="2.86" /> grams comes from forgetting the fee, because <InlineMath math="\frac{3{,}540{,}000}{1{,}180{,}000}=3" /> exactly. But <InlineMath math="3" /> grams only brings in <InlineMath math="\text{Rp}3{,}515{,}000" />. You also get this value if you round <InlineMath math="3.021" /> down.
-- <InlineMath math="3.06" /> grams comes from using the March buy price for the sale, <InlineMath math="\frac{3{,}565{,}000}{1{,}280{,}000}\approx2.79" />, so only <InlineMath math="2.8" /> grams would be sold.
+- <InlineMath math="2.86" /> grams comes from forgetting the fee, because <InlineMath math="\text{Rp}3{,}540{,}000" /> divided by <InlineMath math="\text{Rp}1{,}180{,}000" /> is exactly <InlineMath math="3" />. But <InlineMath math="3" /> grams only brings in <InlineMath math="\text{Rp}3{,}515{,}000" />. You also get this value if you round <InlineMath math="3.021" /> down.
+- <InlineMath math="3.06" /> grams comes from using the March buy price for the sale, <InlineMath math="\text{Rp}1{,}280{,}000" />. The need then shrinks to about <InlineMath math="2.79" /> grams, so only <InlineMath math="2.8" /> grams would be sold.
 
-So Rina's gold balance at the end of April is <InlineMath math="2.76" /> grams.
+# Answer
+
+**Rina's gold balance at the end of April is <InlineMath math="2.76" /> grams**, the <InlineMath math="1.11" /> grams left after selling <InlineMath math="3.1" /> grams in March plus <InlineMath math="1.65" /> grams from the April purchase.
