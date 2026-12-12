@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Classification System and Naming of Organisms",
+  title: "Naming and Identifying Species",
   description:
-    "Sort organisms into the six kingdoms, rank taxa from kingdom down to species, write binomial names correctly and build a dichotomous key that works.",
+    "See why common names mislead, write two-word scientific names correctly, and build dichotomous keys that sort animals and leaves step by step.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-11-20",
   subject: "Classification and Naming of Organisms",
@@ -56,162 +56,13 @@ Why bother with scientific names? Common names change with language and place. I
 
 A scientific name is the same in every language, so biologists everywhere know they mean the same animal. Knowing the right group, you can also predict features. Put the dugong in class Mammalia and you know it breathes with lungs and feeds its calf on milk, because one group means **many features in common**.
 
-## Seven Ranks from Kingdom Down
-
-Every organism sits on seven ranks from top to bottom: **kingdom, phylum, class, order, family, genus and species**. Any named group at any rank is a **taxon**, such as the family Felidae.
-
-Moving down, each taxon holds **fewer kinds of organisms** sharing more features, until a species holds one kind. Comparing many features at once makes this [a natural classification rather than an artificial one](/en/subjects/biology/biodiversity/classification).
-
-> The lower the taxonomic rank two organisms still share, the more features they have in common and the closer they are related.
-
-A tiger and a sun bear match from kingdom Animalia down to order Carnivora, then split at family into Felidae and Ursidae. So **the lowest rank they share** is order, four of the seven ranks.
-
-<TaxonRankLab
-  title={<>Where Two Organisms Part Ways</>}
-  description={
-    <>
-      Seven nested trays, from kingdom on the outside to species in the
-      middle. Pick two organisms and find the last tray that still holds both.
-    </>
-  }
-  organisms={["tiger", "leopard", "leopardCat", "sunBear", "tapir", "hornbill", "birdwing", "padi"]}
-  pair={["tiger", "sunBear"]}
-  labels={{
-    first: "First organism",
-    second: "Second organism",
-    organisms: {
-      tiger: "Tiger",
-      leopard: "Leopard",
-      leopardCat: "Leopard cat",
-      sunBear: "Sun bear",
-      tapir: "Malayan tapir",
-      hornbill: "Rhinoceros hornbill",
-      birdwing: "Rajah Brooke's birdwing",
-      padi: "Rice",
-    },
-    ranks: {
-      kingdom: "Kingdom",
-      phylum: "Phylum",
-      class: "Class",
-      order: "Order",
-      family: "Family",
-      genus: "Genus",
-      species: "Species",
-    },
-    shared: <>Lowest shared rank</>,
-    count: <>Ranks shared</>,
-    none: <>None, not even the kingdom</>,
-    view: "Seven nested trays with small models of the organisms inside",
-  }}
-/>
-
-Predict before you pick in the model. What's the lowest rank a tiger shares with a leopard cat? And a sun bear with a Malayan tapir?
-
-The tiger and the leopard cat are both in Felidae but in different genera, *Panthera* and *Prionailurus*, so they share **five ranks, from kingdom to family**. The sun bear (order Carnivora) and the tapir (order Perissodactyla) split at order, so they share only three ranks, down to the class Mammalia.
-
-## Six Kingdoms in Four Questions
-
-Four questions place almost any organism in its kingdom. Do its cells have a nucleus? Is it one cell or many, and do the cells form tissues? What's the cell wall made of? How does it get food? **Read all four answers together**, because one feature on its own often misleads.
-
-| Kingdom | Nucleus | Cells | Cell wall | How it gets food | Examples |
-| --- | --- | --- | --- | --- | --- |
-| Archaebacteria | None | One | No peptidoglycan | Autotroph or heterotroph | Sulfur bacteria, *Sulfolobus* |
-| Eubacteria | None | One | Peptidoglycan | Autotroph or heterotroph | *Thermus aquaticus* |
-| Protista | Yes | One, or many without tissues | In most algae, none in protozoa | Photosynthesis, eating or absorbing | Protozoa, algae, slime moulds |
-| Fungi | Yes | One in yeast, many in hyphae | Chitin | Absorbs food digested outside its body | Yeast, mushrooms |
-| Plantae | Yes | Many, with tissues | Cellulose | Photosynthesis | Ferns without seeds, rice with seeds |
-| Animalia | Yes | Many | None | Eats food | Hydra (invertebrate), tiger (vertebrate) |
-
-### Cells without a Nucleus
-
-Archaebacteria and Eubacteria are both **prokaryotes**, tiny cells whose DNA has no nuclear membrane around it. Their genes differ, and so do their walls: the wall of Eubacteria contains **peptidoglycan**, and the wall of Archaebacteria doesn't.
-
-Don't assume every microbe in a hot spring belongs to Archaebacteria. Compare two microbes that both live in hot springs:
-
-| Feature | *Sulfolobus* | *Thermus aquaticus* |
-| --- | --- | --- |
-| Where it was found | Acidic hot springs | A hot spring in Yellowstone National Park |
-| Fastest growth | <InlineMath math="70" /> to <InlineMath math="75^\circ\text{C}" /> | <InlineMath math="70^\circ\text{C}" /> |
-| Peptidoglycan in the wall | No | Yes |
-| Kingdom | Archaebacteria | Eubacteria |
-
-Both like water at <InlineMath math="70^\circ\text{C}" />, but only *Thermus aquaticus* has peptidoglycan in its wall. So **where an organism lives doesn't decide its kingdom**.
-
-### Cells with a Nucleus
-
-The other four kingdoms are **eukaryotes**, with DNA inside a nucleus. Here, outward looks can easily fool you.
-
-A mushroom grows from soil like a plant, yet its chitin walls and food absorption place it in Fungi. A hydra clings to a pond leaf like a tiny plant, yet its wall-less cells and prey-catching tentacles place it in **Animalia**.
-
-<KingdomSortLab
-  title={<>Put Each Specimen in Its Kingdom</>}
-  description={
-    <>
-      Ten specimens at true size, under a microscope or a hand lens. Check
-      four features, then drop each specimen into one of the six kingdom
-      trays.
-    </>
-  }
-  specimens={["sulfolobus", "thermus", "paramecium", "spirogyra", "slimeMould", "yeast", "mushroom", "fern", "padi", "hydra"]}
-  labels={{
-    specimen: "Specimen",
-    specimens: {
-      sulfolobus: <em>Sulfolobus</em>,
-      thermus: <em>Thermus aquaticus</em>,
-      paramecium: <em>Paramecium</em>,
-      spirogyra: <em>Spirogyra</em>,
-      slimeMould: <>Slime mould</>,
-      yeast: <>Yeast</>,
-      mushroom: <>Oyster mushroom</>,
-      fern: <>Fern</>,
-      padi: <>Rice</>,
-      hydra: <>Hydra</>,
-    },
-    kingdoms: {
-      archaebacteria: "Archaebacteria",
-      eubacteria: "Eubacteria",
-      protista: "Protista",
-      fungi: "Fungi",
-      plantae: "Plantae",
-      animalia: "Animalia",
-    },
-    checks: {
-      nucleus: "Nucleus",
-      cells: "Cells",
-      wall: "Cell wall",
-      food: "How it gets food",
-    },
-    values: {
-      yes: "Yes",
-      no: "No",
-      one: "One cell",
-      many: "Many cells, no tissues",
-      tissue: "Many cells with tissues",
-      none: "No wall",
-      peptidoglycan: "Peptidoglycan",
-      noPeptidoglycan: "No peptidoglycan",
-      chitin: "Chitin",
-      cellulose: "Cellulose",
-      photosynthesis: "Photosynthesis",
-      absorbs: "Absorbs",
-      ingests: "Eats",
-      either: "Autotroph or heterotroph",
-    },
-    place: "Place it",
-    right: <>Right, all four features match this kingdom.</>,
-    wrong: <>Not yet. Compare each feature with the kingdom table again.</>,
-    kingdom: <>Correct kingdom</>,
-    view: "Lab bench with a microscope, ten specimens and six kingdom trays",
-  }}
-/>
-
-Test yourself with *Spirogyra* in the model. Its green filament is made of cells with a nucleus, chloroplasts and a cellulose wall. Why isn't it in Plantae?
-
-Look at the second question. The cells line up end to end, each just like its neighbour, and none of them form a root, a stem or a leaf. So **the filament has no tissues**, and *Spirogyra* is an alga in Protista. Rice has tissues such as xylem and phloem, so it stays in Plantae.
+Where each species sits among the ranks and the six kingdoms comes in [ranks and six kingdoms](/en/subjects/biology/classification-and-naming/ranks-and-six-kingdoms).
 
 ## Two Words in a Scientific Name
 
 The **binomial nomenclature system** gives every species a two-word name in Latin form. Carolus Linnaeus used it for every plant in *Species Plantarum* in 1753. The first word is the **genus name**. The second word, the specific epithet, only means something next to its genus, so rice is *Oryza sativa*, both words together.
+
+### Writing the Name
 
 The rules for writing it:
 
@@ -220,6 +71,8 @@ The rules for writing it:
 - By hand, **underline each word separately**, one line per word.
 - After the first full mention, shorten the genus to its first letter: *I. aquatica*.
 - If the species isn't known yet, write the genus followed by sp.: *Ipomoea* sp.
+
+### Matching the Words
 
 Compare printed and handwritten tags in the garden below, then match the first word or the second word across the six plants.
 
@@ -253,11 +106,13 @@ Compare printed and handwritten tags in the garden below, then match the first w
   }}
 />
 
-Match the first word first. Water spinach (*Ipomoea aquatica*) and sweet potato (*Ipomoea batatas*) share a genus, making them close relatives even though you eat the leaves of one and the tubers of the other.
+Match the first word first. Water spinach (*Ipomoea aquatica*) and sweet potato (*Ipomoea batatas*) **share a genus**, making them close relatives even though you eat the leaves of one and the tubers of the other.
 
 Now match the second word. Mango, Indian fleabane and neem all end in *indica* (from India), yet sit in three separate families: Anacardiaceae, Asteraceae and Meliaceae.
 
 > Sharing a first word means the same genus and close kinship, whereas sharing only the second word never proves two species are closely related.
+
+### Fixing a Handwritten Tag
 
 Try fixing this handwritten tag: Mangifera Indica, with one long line under both words.
 
@@ -322,3 +177,15 @@ Now add a millipede, which has **two pairs of legs on most body segments**. Whic
 Steps 1 and 2 send the millipede to step 4, where neither choice fits. Rewrite step 4 as "four pairs of legs: spider" against "many legged segments, go to step 6", and make step 6 "one pair per segment: centipede" against "two pairs on most segments: millipede".
 
 Each step splits one group in two, so <InlineMath math="n" /> organisms need **<InlineMath math="n - 1" /> steps**: <InlineMath math="6 - 1 = 5" /> before, and <InlineMath math="7 - 1 = 6" /> now.
+
+## A Key for Leaves
+
+Keys work for plants too, and leaves make good features because every specimen has them. This key separates four common tropical plants in **three steps**, one fewer than the number of plants:
+
+| Step | Statement a | Statement b |
+| --- | --- | --- |
+| <InlineMath math="1" /> | Leaf divided into leaflets, go to step 2 | Leaf in one piece, go to step 3 |
+| <InlineMath math="2" /> | Leaflets in two rows along one stalk: neem | Three leaflets spread from one point: rubber tree |
+| <InlineMath math="3" /> | Veins run parallel: rice | Veins form a net: hibiscus |
+
+Run a mango leaf through the key. It is in one piece with net veins, so it lands on hibiscus. To tell the two apart, add a step that tests the edge: a mango leaf has a smooth edge, while a hibiscus leaf has a **toothed edge**.

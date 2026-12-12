@@ -3,12 +3,6 @@ import type { LessonSection } from "#corpus/material/schema";
 const section: LessonSection = {
   evidenceUrls: [
     "https://openstax.org/books/biology-2e/pages/20-1-organizing-life-on-earth",
-    "https://openstax.org/books/biology-2e/pages/22-2-structure-of-prokaryotes-bacteria-and-archaea",
-    "https://openstax.org/books/biology-2e/pages/23-3-groups-of-protists",
-    "https://openstax.org/books/biology-2e/pages/24-1-characteristics-of-fungi",
-    "https://openstax.org/books/biology-2e/pages/27-1-features-of-the-animal-kingdom",
-    "https://doi.org/10.1007/BF00408082",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC249935/",
     "https://code.iczn.org/formation-and-treatment-of-names/article-28-initial-letters/",
     "https://www.mybis.gov.my/pd/386",
     "https://www.mybis.gov.my/sp/47531",
@@ -24,10 +18,10 @@ const section: LessonSection = {
     "https://ucmp.berkeley.edu/arthropoda/uniramia/myriapoda.html",
   ],
   routeSlugs: {
-    de: "sechs-reiche-und-protisten",
-    en: "six-kingdoms-and-protists",
-    id: "enam-kingdom-dan-protista",
-    ms: "enam-alam-dan-protista",
+    de: "arten-benennen-und-bestimmen",
+    en: "naming-and-identifying-species",
+    id: "tata-nama-dan-identifikasi",
+    ms: "penamaan-dan-pengecaman",
   },
 };
 
