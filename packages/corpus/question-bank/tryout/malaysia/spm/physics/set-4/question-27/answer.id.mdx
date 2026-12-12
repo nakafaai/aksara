@@ -1,6 +1,47 @@
-# Hitung hanya udara di atas cadangan, lalu kembangkan ke tekanan di kedalaman
+# Diketahui
 
-Hanya tekanan di atas cadangan yang bisa dipakai: <InlineMath math="12" /> L pada <InlineMath math="20 - 5{,}0 = 15" /> MPa. Pada <InlineMath math="100" /> kPa udara itu akan mengisi <InlineMath math="12 \times 15 \div 0{,}10 = 1800" /> L.
+Tangki seorang penyelam berisi <InlineMath math="12\text{ liter}" /> udara pada <InlineMath math="20\text{ MPa}" />, dan penyelam harus naik ke permukaan selagi **<InlineMath math="5{,}0\text{ MPa}" /> masih tersisa**. Di kedalaman <InlineMath math="20\text{ m}" /> dalam air laut bermassa jenis <InlineMath math="1030\text{ kg m}^{-3}" />, penyelam bernapas <InlineMath math="20\text{ liter}" /> per menit **diukur pada tekanan di sekitar penyelam**. Tekanan atmosfer <InlineMath math="100\text{ kPa}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, dan suhu tetap.
+
+# Ditanyakan
+
+Berapa lama penyelam bisa bertahan di kedalaman <InlineMath math="20\text{ m}" />.
+
+# Penyelesaian
+
+Balon yang ditiup di permukaan menyusut ketika kamu membawanya ke dasar kolam. Setiap napas di kedalaman mirip balon kecil itu: volumenya tetap <InlineMath math="20\text{ liter}" />, tetapi **dijejali sekitar tiga kali lebih banyak udara** dibanding di permukaan. Makin dalam penyelam, makin cepat tangki habis.
+
+> Bandingkan jumlah udara dengan hukum Boyle pada satu tekanan yang sama. Satu napas yang diukur di kedalaman memuat lebih banyak udara daripada volume yang sama di permukaan.
+
+## Udara yang bisa dipakai di tangki
+
+Hanya tekanan **di atas cadangan** yang bisa dihirup. Udara itu, jika dikembangkan ke tekanan atmosfer, akan mengisi:
+
+<BlockMath math="\begin{aligned}
+p_1V_1 &= p_2V_2\\
+(20-5{,}0)\times10^3\times12 &= 100\times V_2\\
+V_2 &= 1800\text{ L pada }100\text{ kPa}
+\end{aligned}" />
+
+## Tekanan di sekitar penyelam
+
+Di <InlineMath math="20\text{ m}" />, air menambahkan tekanannya sendiri **di atas tekanan atmosfer**:
+
+<BlockMath math="\begin{aligned}
+p &= p_{\text{atm}}+h\rho g\\
+&= 100\text{ kPa}+20\times1030\times10\text{ Pa}\\
+&= 100+206=306\text{ kPa}
+\end{aligned}" />
+
+## Udara di kedalaman dan waktunya
+
+Pada <InlineMath math="306\text{ kPa}" />, udara yang sama **dimampatkan ke volume yang lebih kecil**, dan penyelam memakai <InlineMath math="20\text{ L}" /> darinya setiap menit:
+
+<BlockMath math="\begin{aligned}
+V_{\text{dalam}} &= \frac{1800\times100}{306}=588\text{ L}\\
+t &= \frac{588}{20}=29{,}4\text{ menit}\approx29\text{ menit}
+\end{aligned}" />
+
+Diagram alir di bawah menggabungkan dua cabang soal ini. Ikuti udara yang bisa dipakai dari atas dan tekanan di kedalaman dari bawah, lalu lihat di mana keduanya bertemu.
 
 <Mermaid
   title={<>Udara yang Bisa Dipakai pada Kedalaman Penyelam</>}
@@ -9,15 +50,19 @@ Hanya tekanan di atas cadangan yang bisa dipakai: <InlineMath math="12" /> L pad
     flowchart LR
       N0["Bisa dipakai: 12 L × (20 − 5,0) MPa"] --> N1["= 1800 L pada 100 kPa"]
       N1 --> N3["Volume di sana 1800 × 100 ÷ 306 = 588 L"]
-      N2["Di 20 m: p = 100 + 1030 × 10 × 20 = 306 kPa"] --> N3
+      N2["Di 20 m: p = 100 + 206 = 306 kPa"] --> N3
       N3 --> N4["588 ÷ 20 = 29 menit"]
   `}
 />
 
-Di <InlineMath math="20" /> m tekanan sekitar <InlineMath math="100 + 1030 \times 10 \times 20 \div 1000 = 306" /> kPa, jadi udara yang bisa dipakai hanya mengisi <InlineMath math="1800 \times 100 \div 306 = 588" /> L di sana. Pada <InlineMath math="20" /> L per menit, udara itu bertahan <InlineMath math="29" /> menit, karena **tiap napas di kedalaman** memuat tiga kali lebih banyak udara.
+Baru setelah **kedua cabang bertemu**, volume udara itu cocok dengan laju napas penyelam.
 
-# Kenapa pilihan lain salah
+## Jawaban yang mengabaikan cadangan atau kedalaman
 
-- Sekitar <InlineMath math="90" /> menit bernapas pada **tekanan permukaan**, padahal di <InlineMath math="20" /> m tiap napas dimampatkan ke <InlineMath math="306" /> kPa.
-- Sekitar <InlineMath math="39" /> menit memakai seluruh <InlineMath math="20" /> MPa dan melupakan cadangan yang harus tersisa.
+- Sekitar <InlineMath math="90" /> menit bernapas pada **tekanan permukaan**, padahal di <InlineMath math="20\text{ m}" /> tiap napas dimampatkan ke <InlineMath math="306\text{ kPa}" />.
+- Sekitar <InlineMath math="39" /> menit memakai seluruh <InlineMath math="20\text{ MPa}" /> dan melupakan cadangan yang harus tersisa.
 - Sekitar <InlineMath math="120" /> menit melupakan cadangan dan kedalaman sekaligus.
+
+# Jawaban
+
+Penyelam bisa bertahan di <InlineMath math="20\text{ m}" /> selama **sekitar <InlineMath math="29" /> menit**.

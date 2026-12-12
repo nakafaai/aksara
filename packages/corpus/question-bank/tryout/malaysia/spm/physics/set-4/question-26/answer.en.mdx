@@ -1,6 +1,47 @@
-# Find the pressure inside, then the pressure difference across the piston
+# Given
 
-At constant temperature, <InlineMath math="100 \times 20 = p \times 50" />, so <InlineMath math="p = 40" /> kPa inside. The atmosphere still pushes on the outside, so the force needed comes from the **difference**: <InlineMath math="(100 - 40) \times 10^3 \times 2.0 \times 10^{-4} = 12" /> N.
+A syringe holds <InlineMath math="20\text{ cm}^3" /> of air at atmospheric pressure, <InlineMath math="100\text{ kPa}" />, and its nozzle is sealed. The piston of area <InlineMath math="2.0\text{ cm}^2" /> is pulled out slowly **at constant temperature** until the air fills <InlineMath math="50\text{ cm}^3" />. On a mountain the syringe is **filled and sealed at the local <InlineMath math="70\text{ kPa}" />**, and friction is ignored.
+
+# Asked
+
+The force needed to hold the piston at <InlineMath math="50\text{ cm}^3" /> at sea level and on the mountain.
+
+# Solution
+
+Pull the plunger of a sealed syringe and let go: it **snaps back in**. The thinned air inside pushes out less than the atmosphere pushes in, and your hand has to supply the difference. That difference, not either pressure alone, sets the holding force.
+
+> The holding force is the difference between the outside and inside pressures times the piston area. When both pressures change together, the force changes with them.
+
+## The pressure inside at sea level
+
+At constant temperature **Boyle's law** links the two states of the trapped air:
+
+<BlockMath math="\begin{aligned}
+p_1V_1 &= p_2V_2\\
+100\times20 &= p_2\times50\\
+p_2 &= 40\text{ kPa}
+\end{aligned}" />
+
+## The holding force at sea level
+
+The atmosphere still pushes on the outside, so the hand supplies only **the pressure difference times the area**:
+
+<BlockMath math="\begin{aligned}
+F &= (p_{\text{out}}-p_{\text{in}})A\\
+&= (100-40)\times10^3\times2.0\times10^{-4}\\
+&= 12\text{ N}
+\end{aligned}" />
+
+## The same pull on the mountain
+
+The trapped air now starts at <InlineMath math="70\text{ kPa}" />, and the outside also presses with **only <InlineMath math="70\text{ kPa}" />**:
+
+<BlockMath math="\begin{aligned}
+p_2 &= \frac{70\times20}{50}=28\text{ kPa}\\
+F &= (70-28)\times10^3\times2.0\times10^{-4}=8.4\text{ N}
+\end{aligned}" />
+
+The flowchart below sets the two calculations side by side. Compare the inside pressures first, then the pressure differences.
 
 <Mermaid
   title={<>The Air Outside Pushes the Piston Back</>}
@@ -12,10 +53,14 @@ At constant temperature, <InlineMath math="100 \times 20 = p \times 50" />, so <
   `}
 />
 
-On the mountain the air starts at <InlineMath math="70" /> kPa and falls to <InlineMath math="28" /> kPa, while the outside presses with only <InlineMath math="70" /> kPa: <InlineMath math="(70 - 28) \times 10^3 \times 2.0 \times 10^{-4} = 8.4" /> N. Both pressures scale by the same factor, so the force does too.
+Both pressures on the mountain are <InlineMath math="0.70" /> of their sea level values, so **the difference and the force shrink by the same factor**.
 
-# Why the other options are wrong
+## Answers that use only one pressure
 
-- The same <InlineMath math="12\text{ N}" /> on the mountain forgets that **both** the outside and the inside pressures are lower there.
-- <InlineMath math="8.0\text{ N}" /> uses only the pressure inside, but the air outside pushes the piston back in.
-- <InlineMath math="20\text{ N}" /> uses only the atmosphere outside and forgets the air inside still pushes outwards.
+- The same <InlineMath math="12\text{ N}" /> on the mountain forgets that **both the inside and outside pressures** are lower there.
+- <InlineMath math="8.0\text{ N}" /> and <InlineMath math="5.6\text{ N}" /> use only the pressure inside, but the air outside pushes the piston back in.
+- <InlineMath math="20\text{ N}" /> and <InlineMath math="14\text{ N}" /> use only the atmosphere outside and forget that the air inside still pushes outwards.
+
+# Answer
+
+Holding the piston at <InlineMath math="50\text{ cm}^3" /> needs **<InlineMath math="12\text{ N}" /> at sea level and <InlineMath math="8.4\text{ N}" /> on the mountain**.

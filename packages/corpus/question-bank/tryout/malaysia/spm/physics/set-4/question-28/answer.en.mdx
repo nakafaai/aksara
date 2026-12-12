@@ -1,6 +1,38 @@
-# Fix the current from the lamp's rating, then share out the e.m.f.
+# Given
 
-At its rating the lamp takes <InlineMath math="24 \div 12 = 2.0" /> A and has <InlineMath math="12 \div 2.0 = 6.0\,\Omega" />. The whole circuit must then be <InlineMath math="18 \div 2.0 = 9.0\,\Omega" />, which includes the battery's own <InlineMath math="1.0\,\Omega" />, so the rheostat is <InlineMath math="9.0 - 6.0 - 1.0 = 2.0\,\Omega" />.
+A lamp rated <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> is in series with a rheostat across a battery of e.m.f. <InlineMath math="18\text{ V}" /> and **internal resistance <InlineMath math="1.0\,\Omega" />**. The rheostat is set so that **the lamp works at its rating**. When the rheostat is later shorted, the lamp's resistance stays the same.
+
+# Asked
+
+The rheostat's resistance, the fraction of the battery's power that reaches the lamp, and the lamp's power once the rheostat is shorted.
+
+# Solution
+
+Think of a garden hose feeding three sprinklers in a row. The pump's push is shared among all of them, and a kink inside the pump itself also **eats part of the push**. Removing one sprinkler sends more water through the others.
+
+> The e.m.f. drives the current through every resistance in the loop, including the battery's own internal resistance. A lamp's rating tells you its resistance, not the power it will always take.
+
+## The current and the rheostat
+
+At its rating the lamp fixes the current, and the whole loop must then **add up to the e.m.f. divided by that current**:
+
+<BlockMath math="\begin{aligned}
+I &= \frac{P}{V}=\frac{24}{12}=2.0\text{ A}\\
+R_{\text{lamp}} &= \frac{12}{2.0}=6.0\,\Omega\\
+R_{\text{total}} &= \frac{18}{2.0}=9.0\,\Omega\\
+R_{\text{rheostat}} &= 9.0-6.0-1.0=2.0\,\Omega
+\end{aligned}" />
+
+## Where the power of the battery goes
+
+The battery produces <InlineMath math="EI" />, and the lamp gets only **its own <InlineMath math="24\text{ W}" />**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{battery}} &= EI=18\times2.0=36\text{ W}\\
+\frac{P_{\text{lamp}}}{P_{\text{battery}}} &= \frac{24}{36}=0.67=67\%
+\end{aligned}" />
+
+The chart below splits the <InlineMath math="36\text{ W}" /> among the three resistances. Look at the shortest bar, which belongs to the battery itself.
 
 <Chart
   title={<>Where the Battery’s <InlineMath math="36\text{ W}" /> Goes</>}
@@ -13,12 +45,25 @@ At its rating the lamp takes <InlineMath math="24 \div 12 = 2.0" /> A and has <I
   description={<>At <InlineMath math="2.0\text{ A}" /> the battery produces <InlineMath math="36\text{ W}" />. The lamp takes <InlineMath math="24\text{ W}" />, the rheostat <InlineMath math="8\text{ W}" /> and the battery itself <InlineMath math="4\text{ W}" />.</>}
 />
 
-The battery produces <InlineMath math="EI = 18 \times 2.0 = 36" /> W, and the lamp gets <InlineMath math="24" /> W of it: <InlineMath math="24 \div 36 = 67\%" />. The rest heats the rheostat and the battery **itself**.
+The rheostat takes <InlineMath math="8\text{ W}" /> and the battery wastes <InlineMath math="4\text{ W}" /> inside itself, so **two losses** make up the missing third.
 
-**Rheostat shorted**: only the lamp's <InlineMath math="6.0\,\Omega" /> and the battery's <InlineMath math="1.0\,\Omega" /> remain, so <InlineMath math="I = 18 \div 7.0 = 2.57" /> A and the lamp takes <InlineMath math="2.57^2 \times 6.0 = 40" /> W, well above its rating, likely enough to burn it out.
+## With the rheostat shorted
 
-# Why the other options are wrong
+Only the lamp and the internal resistance remain, so **the current rises** and the lamp takes more than its rating:
 
-- <InlineMath math="3.0\,\Omega" /> and <InlineMath math="54\text{ W}" /> forget the battery's **internal resistance**, which still limits the current once the rheostat is shorted.
-- <InlineMath math="75\%" /> counts only the rheostat's loss and forgets the <InlineMath math="4" /> W wasted inside the battery.
-- The lamp's rating does not fix its power: with less resistance in the circuit the current rises, and so does the power.
+<BlockMath math="\begin{aligned}
+I' &= \frac{18}{6.0+1.0}=2.57\text{ A}\\
+P' &= I'^2R_{\text{lamp}}=2.57^2\times6.0=39.7\text{ W}\approx40\text{ W}
+\end{aligned}" />
+
+That is well above the lamp's <InlineMath math="24\text{ W}" />, likely enough to burn it out.
+
+## Answers that drop a resistance
+
+- <InlineMath math="3.0\,\Omega" /> and <InlineMath math="54\text{ W}" /> forget the battery's **internal resistance**, which still limits the current after the short.
+- <InlineMath math="75\%" /> counts only the rheostat's loss and forgets the <InlineMath math="4\text{ W}" /> wasted inside the battery.
+- Still <InlineMath math="24\text{ W}" /> treats the rating as fixed, though less resistance in the loop raises the current and the power.
+
+# Answer
+
+The rheostat is **<InlineMath math="2.0\,\Omega" />, <InlineMath math="67\%" /> of the battery's power reaches the lamp, and the lamp takes about <InlineMath math="40\text{ W}" /> once the rheostat is shorted**.
