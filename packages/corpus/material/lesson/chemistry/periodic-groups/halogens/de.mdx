@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Halogene und Verdrängungsreaktionen",
+  description:
+    "Verfolge Farben und Siedetemperaturen der Halogene, sag Verdrängungsreaktionen voraus, erkläre die sinkende Reaktivität in Gruppe 17 und sieh, wie Chlor Wasser reinigt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Das Periodensystem der Elemente",
+};
+
+## Zweiatomige Halogene
+
+Fluor, Chlor, Brom und Iod sind **Halogene**, die als **zweiatomige Moleküle** wie <InlineMath math="\mathrm{Cl_2}" /> über Van-der-Waals-Kräfte zusammenhalten. Nach unten in Gruppe <InlineMath math="17" /> verstärken größere Moleküle die Anziehung zwischen Molekülen, weshalb Schmelz- und Siedetemperaturen von Gasen (Fluor, Chlor) über eine Flüssigkeit (Brom) bis zum Feststoff (Iod) bei Raumtemperatur ansteigen.
+
+Alle Halogene sind giftig, deshalb arbeitet man mit Chlor und Brom immer im **Abzug**, denn schon wenig austretendes Chlorgas reizt Augen und Lunge.
+
+<ScatterDiagram
+  title={<>Schmelz- und Siedetemperaturen der Halogene</>}
+  description={
+    <>
+      Schmelz- und Siedetemperaturen steigen von Fluor (
+      <InlineMath math="-220" /> und <InlineMath math="-188\ {}^\circ\text{C}" />)
+      und Chlor (<InlineMath math="-101" /> und{" "}
+      <InlineMath math="-34\ {}^\circ\text{C}" />) über Brom (
+      <InlineMath math="-7" /> und <InlineMath math="59\ {}^\circ\text{C}" />)
+      bis Iod (<InlineMath math="114" /> und{" "}
+      <InlineMath math="184\ {}^\circ\text{C}" />).
+    </>
+  }
+  xAxisLabel="Ordnungszahl"
+  yAxisLabel="Temperatur (°C)"
+  datasets={[
+    {
+      name: "Schmelztemperatur (°C)",
+      color: "var(--chart-1)",
+      points: [
+        { x: 9, y: -220 },
+        { x: 17, y: -101 },
+        { x: 35, y: -7 },
+        { x: 53, y: 114 },
+      ],
+    },
+    {
+      name: "Siedetemperatur (°C)",
+      color: "var(--chart-2)",
+      points: [
+        { x: 9, y: -188 },
+        { x: 17, y: -34 },
+        { x: 35, y: 59 },
+        { x: 53, y: 184 },
+      ],
+    },
+  ]}
+/>
+
+Fluor ist ein blassgelbes Gas, Chlor ein gelbgrünes Gas, Brom eine rotbraune Flüssigkeit und Iod ein grauschwarzer Feststoff. **Die Farbe wird also dunkler**, je weiter du in der Gruppe nach unten gehst.
+
+## Verdrängungsreaktionen
+
+Anders als bei den Alkalimetallen **nimmt die Reaktivität der Halogene nach unten ab**. Ein reaktiveres Halogen verdrängt ein weniger reaktives Halogenid-Ion aus wässriger Lösung. Teste unten vier Mischungen aus Halogen und Halogenid und lies an der Farbe der organischen Phase ab, welches Halogen freigesetzt wird.
+
+<HalogenDisplacementLab
+  title={<>Halogenverdrängung in wässriger und organischer Phase</>}
+  description={
+    <>
+      Wähle ein Paar aus Halogen und Halogenid, prüfe auf eine
+      Redoxverdrängung und erkenne die Farbe der organischen Schicht.
+    </>
+  }
+  pairs={["cl2WithKbr", "cl2WithKi", "br2WithKi", "i2WithKcl"]}
+  labels={{
+    pair: "Wähle ein Halogen-Halogenid-Paar",
+    observation: <>Beobachtung in der organischen Phase</>,
+    redoxOutcome: <>Redoxergebnis</>,
+    view: "Reagenzglas zur Halogenverdrängung",
+    pairs: {
+      cl2WithKbr: {
+        name: "Chlor mit Kaliumbromid",
+        observation: <>Die organische Phase färbt sich durch entstehendes Brom orangebraun.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Cl_2} + 2\mathrm{Br^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{Br_2}" /></>,
+      },
+      cl2WithKi: {
+        name: "Chlor mit Kaliumiodid",
+        observation: <>Die organische Phase färbt sich durch entstehendes Iod violett.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Cl_2} + 2\mathrm{I^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{I_2}" /></>,
+      },
+      br2WithKi: {
+        name: "Brom mit Kaliumiodid",
+        observation: <>Die organische Phase färbt sich violett, weil Brom Iod verdrängt.</>,
+        redoxOutcome: <><InlineMath math="\mathrm{Br_2} + 2\mathrm{I^-} \rightarrow 2\mathrm{Br^-} + \mathrm{I_2}" /></>,
+      },
+      i2WithKcl: {
+        name: "Iod mit Kaliumchlorid",
+        observation: <>Keine Verdrängung, weil Iod schwächer reagiert als Chlor.</>,
+        redoxOutcome: <>Keine Reaktion zwischen <InlineMath math="\mathrm{I_2}" /> und <InlineMath math="\mathrm{Cl^-}" /></>,
+      },
+    },
+    parts: {
+      testTube: "Reagenzglas",
+      aqueousLayer: "Wässrige Halogenidschicht",
+      organicLayer: "Organische Lösungsmittelschicht",
+      halogenDrop: "Zugegebenes Halogen",
+      halideIon: "Halogenid-Ion",
+    },
+  }}
+/>
+
+Gibst du Chlorwasser zu farbloser Kaliumbromidlösung, färbt sie sich orange, weil **Chlor jedem Bromidion das Elektron entzieht** und Brom freisetzt:
+
+<BlockMath math="\mathrm{Cl_2(aq)} + 2\mathrm{KBr(aq)} \rightarrow 2\mathrm{KCl(aq)} + \mathrm{Br_2(aq)}" />
+
+Gibst du Iod zu Kaliumchloridlösung, passiert nichts, denn Iod ist weniger reaktiv als Chlor und kann einem Chloridion kein Elektron entreißen.
+
+## Warum die Reaktivität sinkt
+
+Jedes Halogenatom braucht **ein weiteres Elektron**, um seine Außenschale zu füllen. Seine Reaktivität hängt also davon ab, wie stark der Kern dieses Elektron von außen durch alle Schalen dazwischen anziehen kann.
+
+### Fluor und Iod
+
+Fluor besitzt den kleinsten Atomradius in Gruppe <InlineMath math="17" />, sodass das aufgenommene Elektron **am nächsten am Kern** sitzt und am stärksten angezogen wird. Iod besitzt mehr Elektronenschalen, zieht ein weiteres Elektron schwächer an und reagiert deutlich langsamer.
+
+### Oxidationskraft
+
+Nimmt ein Halogen Elektronen auf, wird es reduziert und wirkt deshalb als **Oxidationsmittel**:
+
+<BlockMath math="\mathrm{Cl_2} + 2e^- \rightarrow 2\mathrm{Cl^-}" />
+
+Jeder Test bestätigt dasselbe Muster: Kleinere Halogenatome weiter oben in Gruppe <InlineMath math="17" /> ziehen Elektronen stärker an und wirken als stärkere Oxidationsmittel.
+
+Dieselbe Reihenfolge zeigt heiße Eisenwolle. Chlor macht daraus unter hellem Glühen braunes Eisen(III)-chlorid, Brom reagiert weniger heftig und Iod nur langsam.
+
+## Chlor in Wasser
+
+Chlor reagiert außerdem mit Wasser zu Salzsäure und hypochloriger Säure sowie mit Natronlauge zu Bleichmittel:
+
+<BlockMath math="\mathrm{Cl_2(g)} + \mathrm{H_2O(l)} \rightarrow \mathrm{HCl(aq)} + \mathrm{HOCl(aq)}" />
+
+Hypochlorige Säure tötet Bakterien. Deshalb **bereitet Chlor Trinkwasser auf** und desinfiziert Schwimmbäder. Mit kalter Natronlauge bildet Chlor Natriumhypochlorit, den Wirkstoff von Haushaltsbleiche:
+
+<BlockMath math="\mathrm{Cl_2} + 2\mathrm{NaOH} \rightarrow \mathrm{NaCl} + \mathrm{NaOCl} + \mathrm{H_2O}" />
+
+Diese Bleichwirkung dient auch als Nachweis für Chlorgas, das feuchtes blaues Lackmuspapier erst rot und dann weiß färbt.
+
+> Ein Halogen reagiert, indem es ein Elektron aufnimmt. Deshalb reagiert das kleinste Atom mit dem stärksten Zug auf dieses Elektron, das Fluor, am schnellsten.
