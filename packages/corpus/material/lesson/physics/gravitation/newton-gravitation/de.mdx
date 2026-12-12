@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Gravitationsgesetz und Gewichtskraft",
+  description:
+    "Newtons Gravitationsgesetz, das Abstandsquadratgesetz, die Gravitationsfeldstärke an und über einer Planetenoberfläche und der Unterschied zwischen Masse und Gewicht.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gravitation",
+};
+
+## Newtons Gravitationsgesetz
+
+Lass einen Stein fallen und schau am selben Abend zum Mond. Beide folgen **Newtons Gravitationsgesetz**: Jede Masse im Universum zieht jede andere Masse entlang der Verbindungslinie ihrer Mittelpunkte an.
+
+<BlockMath math="F = \frac{G m_1 m_2}{r^2}" />
+
+Dabei ist <InlineMath math="G" /> gleich <InlineMath math="6{,}67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}" />, <InlineMath math="m_1" /> und <InlineMath math="m_2" /> sind die beiden Massen in Kilogramm und <InlineMath math="r" /> ist der Abstand der Mittelpunkte in Metern. Weil <InlineMath math="G" /> winzig ist, wird Gravitation erst spürbar, wenn mindestens ein Körper die Größe eines Planeten hat.
+
+> Jeder Gravitationsabstand beginnt im Mittelpunkt eines Körpers, niemals an seiner Oberfläche.
+
+Die Kraft zieht immer an und stößt nie ab. Sie wirkt gleichzeitig auf beide Körper, also zieht der Stein die Erde genauso stark nach oben wie die Erde den Stein nach unten. Die Erde bewegt sich kaum, weil ihre Masse so viel größer ist.
+
+## Das Abstandsquadratgesetz
+
+Verdoppelst du den Abstand, sinkt die Anziehung auf ein Viertel und nicht auf die Hälfte, weil der Nenner <InlineMath math="r" /> quadriert. Durch dieses **Abstandsquadratgesetz** nimmt die Gravitation nahe am Körper schnell und weit draußen langsam ab. Verschiebe den Abstandsregler unten und verfolge, wie steil die Kurve fällt.
+
+<MathVisual
+  title={<>Gravitationskraft über dem Abstand</>}
+  description={
+    <>
+      Relative Gravitationskraft in Einheiten von <InlineMath math="F_0" />, der
+      Kraft bei einfachem Abstand.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4.2 }, y: { min: 0, max: 1.3 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "r", min: 1, max: 4, value: 2, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "force", kind: "function", appearance: "primary", formula: "1/x^2", domain: { min: 0.9, max: 4.2 } },
+      { id: "now", kind: "marker", x: "r", y: "1/r^2", appearance: "warning" },
+      { id: "drop", kind: "path", appearance: "reference", points: [{ x: "r", y: "0" }, { x: "r", y: "1/r^2" }] },
+    ],
+    readouts: [
+      { key: "ratio", formula: "1/r^2" },
+    ],
+  }}
+  labels={{
+    r: <>Abstand <InlineMath math="r" /></>,
+    ratio: <><InlineMath math="F / F_0" /></>,
+  }}
+/>
+
+Bei <InlineMath math="r = 3" /> beträgt das Verhältnis ein Neuntel, also schrumpft eine Anziehung von <InlineMath math="36\text{ N}" /> auf <InlineMath math="4\text{ N}" />. Nach dem **dritten Newtonschen Gesetz** zieht die Erde den Mond mit genau demselben Kraftbetrag an wie der Mond die Erde.
+
+## Zwei Anziehungen im Vergleich
+
+Setzt du Zahlen in das Gesetz ein, zeigt sich, wie verschieden Gravitation im menschlichen und im planetaren Maßstab wirkt. Die Erde hat die Masse <InlineMath math="5{,}97 \times 10^{24}\text{ kg}" />, der Mond die Masse <InlineMath math="7{,}35 \times 10^{22}\text{ kg}" />, und ihre Mittelpunkte liegen <InlineMath math="3{,}84 \times 10^{8}\text{ m}" /> auseinander.
+
+<BlockMath math="F = \frac{(6{,}67 \times 10^{-11})(5{,}97 \times 10^{24})(7{,}35 \times 10^{22})}{(3{,}84 \times 10^{8})^2} = 1{,}98 \times 10^{20}\text{ N}" />
+
+Diese **gewaltige Kraft** hält den Mond auf seiner monatlichen Bahn um die Erde. Zwei Lernende mit je <InlineMath math="60\text{ kg}" />, die <InlineMath math="1{,}0\text{ m}" /> voneinander entfernt stehen, ziehen sich nur mit <InlineMath math="2{,}4 \times 10^{-7}\text{ N}" /> an, viel zu wenig gegen die Reibung unter ihren Schuhen.
+
+## Gravitationsfeldstärke
+
+Ein Planet erfüllt den Raum um sich mit einem **Gravitationsfeld**. Die Feldstärke <InlineMath math="g" /> an einem Punkt ist die Kraft auf jedes dort platzierte Kilogramm, daher entspricht ihre Einheit <InlineMath math="\text{N kg}^{-1}" /> der Einheit <InlineMath math="\text{m s}^{-2}" />. Die Feldlinien zeigen zum Mittelpunkt des Planeten.
+
+### Fallbeschleunigung
+
+Setzt du die Gewichtskraft eines Körpers gleich der Gravitationskraft, kürzt sich seine eigene Masse <InlineMath math="m" /> heraus, und nur die **Feldstärke** des Planeten bleibt übrig.
+
+<BlockMath math="g = \frac{GM}{r^2}" />
+
+Die Feldstärke hängt nur von der Planetenmasse <InlineMath math="M" /> und vom Abstand <InlineMath math="r" /> zum Mittelpunkt ab. An der Erdoberfläche ist <InlineMath math="R" /> gleich <InlineMath math="6{,}37 \times 10^{6}\text{ m}" /> und <InlineMath math="g" /> gleich <InlineMath math="9{,}81\text{ m s}^{-2}" />.
+
+### Schwerkraft in der Höhe
+
+Wer sich von der Oberfläche entfernt, vergrößert <InlineMath math="r" />, also sinkt <InlineMath math="g" />. Auf der Internationalen Raumstation in <InlineMath math="400\text{ km}" /> Höhe wirken noch <InlineMath math="8{,}69\text{ m s}^{-2}" />, fast **neunzig Prozent der Oberflächengravitation**. Die Crew schwebt, weil sie zusammen mit der Station um die Erde fällt.
+
+Viel weiter draußen, im Abstand der Mondbahn, sinkt <InlineMath math="g" /> auf nur <InlineMath math="2{,}7 \times 10^{-3}\text{ m s}^{-2}" />. Dieses schwache Feld reicht dennoch aus, um die Bahn des Mondes zu einer **geschlossenen Umlaufbahn** um die Erde zu krümmen.
+
+### Andere Planeten
+
+Ändern sich Masse und Radius eines Planeten zugleich, verändern sich Oberflächengravitation, Bahngeschwindigkeit und Fluchtgeschwindigkeit auf verschiedene Weise. Vergleiche im Modell unten die Erde mit einem Planeten, der **die doppelte Masse und den doppelten Radius** besitzt.
+
+<PlanetCompareLab
+  title={<>Oberflächengravitation zweier Planeten</>}
+  description={
+    <>
+      Planet Z besitzt die doppelte Masse und den doppelten Radius der Erde,
+      sodass seine Oberflächengravitation halbiert ist, die Bahngeschwindigkeit
+      dicht über dem Boden aber gleich bleibt.
+    </>
+  }
+  labels={{
+    earthName: "Erde",
+    escape: <>Fluchtgeschwindigkeit</>,
+    gravity: <>Oberflächengravitation</>,
+    orbit: <>Bahngeschwindigkeit nah am Boden</>,
+    period: <>Umlaufzeit nah am Boden</>,
+    planetName: "Planet Z",
+    viewLabel: "Erde neben Planet Z mit doppelter Masse und doppeltem Radius",
+  }}
+  mass={2}
+  radius={2}
+/>
+
+Auf Planet Z halbiert die Verdopplung von <InlineMath math="M" /> und <InlineMath math="R" /> den Wert von <InlineMath math="g" />, weil der Radius im Nenner quadriert wird. Der Mars zeigt denselben Effekt mit echten Daten, einer Masse von <InlineMath math="6{,}42 \times 10^{23}\text{ kg}" /> und einem Radius von <InlineMath math="3{,}39 \times 10^{6}\text{ m}" />.
+
+<BlockMath math="g = \frac{(6{,}67 \times 10^{-11})(6{,}42 \times 10^{23})}{(3{,}39 \times 10^{6})^2} = 3{,}73\text{ m s}^{-2}" />
+
+Die Oberflächengravitation des Mars beträgt rund **achtunddreißig Prozent** des Erdwerts, passend zu seiner kleineren Masse und seinem kleineren Radius.
+
+## Masse und Gewichtskraft
+
+Die **Masse** gibt an, wie viel Materie ein Körper enthält. Sie ist überall gleich und wird in Kilogramm gemessen. Die **Gewichtskraft** ist die Gravitationskraft auf diese Masse und wird in Newton gemessen, daher ändert sie sich mit der örtlichen Feldstärke.
+
+<BlockMath math="F_G = mg" />
+
+Eine Astronautin mit <InlineMath math="70\text{ kg}" /> Masse hat auf der Erde eine Gewichtskraft von <InlineMath math="687\text{ N}" />, auf dem Mars <InlineMath math="261\text{ N}" /> und auf dem Mond <InlineMath math="113\text{ N}" />, wo <InlineMath math="g" /> nur <InlineMath math="1{,}62\text{ m s}^{-2}" /> beträgt. Ihre Masse bleibt an allen drei Orten <InlineMath math="70\text{ kg}" />.
+
+Ein Federkraftmesser dehnt sich unter der Gewichtskraft, also würde seine Anzeige auf dem Mond sinken. Eine **Balkenwaage** vergleicht zwei Gewichtskräfte im selben Feld und zeigt deshalb auf jedem Planeten dieselbe Masse an.
