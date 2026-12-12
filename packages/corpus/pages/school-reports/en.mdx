@@ -3,86 +3,85 @@ export const metadata = {
   audience: "school",
   datePublished: "2026-12-03",
   description:
-    "Generate crisp PDF report cards on Nakafa School straight from graded work, complete with QR verification at /verify/<hash> and parent portal delivery.",
+    "Create PDF report cards on Nakafa School from released final grades, with a homeroom note, principal approval, and a QR code to a check page.",
   faqTitle: "Questions about Nakafa School report cards",
   faqs: [
     {
       answer:
-        "Every generated PDF report card includes a unique QR code pointing to /verify/<hash> on your school's subdomain. Anyone scanning the code checks live against your school's official record that the grades and student details haven't been altered.",
-      question: "How does QR report card verification work?",
+        "Each PDF report card carries a QR code that opens a check page on nakafa.com. When the report is locked, Nakafa stores a SHA-256 hash of its content, and the check page looks that hash up and shows the school, the document type, the period, and the approval date. It never shows the student's name or grades, and the PDF states that it is not a certified electronic signature.",
+      question: "How does the QR code on a report card work?",
     },
     {
       answer:
-        "No. Report cards pull directly from the assignments, digital exams, and teacher comments already recorded in Nakafa School, eliminating manual spreadsheet merges and typo risks.",
+        "No. A report card copies the final grades the school has already released in Nakafa School, so nobody types them again.",
       question: "Do teachers have to re-enter grades from spreadsheets to generate reports?",
     },
     {
       answer:
-        "Yes. Every report card renders as a clean, print-ready PDF designed to look sharp both on screen inside the parent portal and on physical paper when a printed copy is needed.",
+        "Yes. Each report card is a PDF, so it can be saved or printed, and the student receives the address of their own PDF.",
       question: "Can we download and print the PDF report cards if needed?",
     },
     {
       answer:
-        "Only verified administrators and assigned teachers can draft, review, and finalize report cards. Once published, families view and download their own child's report card directly in the parent portal.",
-      question: "Who controls when report cards are finalized and visible to parents?",
+        "The homeroom teacher prepares the report and can add a note of up to 1,000 characters, and only the principal approves it. Locked report cards are visible to the homeroom teacher, the principal, admins, and the student it belongs to. Parents don't see report cards in Nakafa School.",
+      question: "Who controls when report cards are finalized and who sees them?",
     },
     {
       answer:
-        "Yes. Issued report cards remain safely archived under their academic term even after academic year rollover, so your registrar can retrieve historical PDFs whenever alumni or transfer schools request them.",
-      question: "Are past report cards preserved after academic year rollover?",
+        "Yes. A locked report card keeps its values even after the grade rows of its period are gone, so earlier report cards stay available.",
+      question: "Are past report cards preserved after a school period ends?",
     },
     {
       answer:
-        "QR-verified PDF report cards are included in the 30-day free trial (20 accounts, 20 AI credits, 250 MB storage, no card required), School Pro ($109 per month for 100 accounts), and School Max ($499 per month for 500 accounts).",
-      question: "Are QR-verified PDF report cards included in all Nakafa School plans?",
+        "Yes. Every plan holds every feature, so report cards are part of the 30-day free trial with 20 accounts and 250 MB of storage, School Pro at $109 a month for 100 accounts, and School Max at $499 a month for 500 accounts. Prices are before tax.",
+      question: "Are PDF report cards included in all Nakafa School plans?",
     },
   ],
   presentation: "marketing",
-  title: "Nakafa School Report Cards: Instant PDF Generation and QR Verification",
+  title: "Nakafa School Report Cards: PDF Reports With a QR Code Check",
 };
 
 <ProductShowcase showcase="school-reports" />
 
-## Compiled straight from classroom grades and teacher remarks
+## Built from the grades the school released
 
-Report card week shouldn't mean late-night spreadsheet formulas, broken Word mail merges, and frantic corrections the morning before distribution.
+A report card should not mean copying marks from one spreadsheet into another template.
 
-Because daily tasks and digital exams already live inside Nakafa School,
-report cards assemble directly from verified term records. Homeroom teachers
-review subject totals, add thoughtful written remarks, and catch missing
-entries in one structured checklist before publishing.
+The subject teacher enters and releases each student's final grade in Nakafa
+School. When the report card is approved, its PDF copies those released final
+grades, so nobody types them again.
 
-Every student receives a consistently typeset PDF with clean typography,
-clear subject breakdowns, and your school identity at the top of the page.
+The homeroom teacher can add a note of up to 1,000 characters, and only the
+principal approves the report. Once approved, the report is locked.
 
-- Eliminates manual re-typing between exam exports and document templates.
-- Keeps subject weights, remarks, and final marks aligned across every class.
-- Lets school leadership review and approve a cohort before release.
+- Final grades come from the school's own gradebook.
+- The homeroom note travels with the report.
+- The principal approves each report before it is locked.
 
-## Built-in QR authenticity checks at `/verify/<hash>`
+## A QR code that opens a check page
 
-Edited PDFs are easy to fake, leaving universities, transfer schools, and scholarship offices calling registrars to confirm authenticity.
+Anyone holding a printed report can scan its code and see whether the school locked a matching report in Nakafa.
 
-Every PDF report card issued by Nakafa School stamps a unique QR code linked
-to `/verify/<hash>` on your school's subdomain. Scanning the code with any
-phone camera confirms directly against your school's signed record that the
-report is genuine and unmodified.
+Every PDF report card carries a QR code that opens a check page at
+`nakafa.com/<locale>/verify/<hash>`. When the report is locked, Nakafa stores
+a SHA-256 hash of its content, and the check page looks that hash up.
 
-Admissions teams and external reviewers verify credentials in seconds without
-waiting for wet stamps or phone callbacks, while your school protects the
-credibility of every transcript it issues.
+The check page shows the school, the document type, the period, and the
+approval date, and never the student's name or grades. The PDF states that it
+is not a certified electronic signature, so the check confirms that a locked
+report exists and nothing more.
 
-## Delivered to parents immediately and archived across academic years
+## Kept after the period ends
 
-A report card isn't disposable at the end of June; families and graduates often need verified copies years later.
+Students and schools sometimes need an old report card years later.
 
-Once approved, report cards publish directly to the parent portal on
-`yourschool.school.nakafa.com` and remain preserved inside your school's term
-archive across every academic year rollover. Your institution retains full
-ownership of every generated document with zero ad trackers.
+A locked report card keeps its values even after the grade rows of its
+period are gone. The homeroom teacher, the principal, admins, and the student
+it belongs to can open it, and the student receives the address of their own
+PDF. Parents don't see report cards in Nakafa School.
 
-Test PDF report generation and QR verification free for 30 days with 20
-accounts across all roles, 20 AI credits, and 250 MB storage, with no credit
-card required. School Pro ($109 per month, 100 accounts) and School Max ($499
-per month, 500 accounts) include unlimited report generation, with 3% off
-6-month and 5% off 12-month billing.
+Test PDF report cards and their QR codes free for 30 days with every
+feature, 20 accounts across all roles, and 250 MB of storage. School Pro ($109
+a month, 100 accounts) and School Max ($499 a month, 500 accounts) include
+report cards with no limit on how many you create, with 3% off 6-month and 5%
+off 12-month billing. Prices are before tax.

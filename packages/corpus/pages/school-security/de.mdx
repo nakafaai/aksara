@@ -3,89 +3,94 @@ export const metadata = {
   audience: "school",
   datePublished: "2026-12-03",
   description:
-    "Prüfe Sicherheit und Datenschutz von Nakafa School: eigene Schul-Subdomain, strenge Rollenrechte, keine Werbe-Tracker und volle Datenhoheit der Schule.",
+    "Sicherheit und Datenschutz bei Nakafa School, von getrennten Schulen und Rollenrechten bis zu null Werbung, null Analytics und öffentlichem AV-Vertrag.",
   faqTitle: "Fragen zu Sicherheit und Datenschutz bei Nakafa School",
   faqs: [
     {
       answer:
-        "Deine Schule besitzt sämtliche Klassenlisten, Aufgabenabgaben, Drive-Dateien, Prüfungsergebnisse und archivierten PDF-Zeugnisse in ihrem Bereich. Nakafa stellt die Plattform bereit und beansprucht keinerlei Eigentum an Schuldaten.",
-      question: "Wem gehören unsere Schülerdaten und schulischen Dateien?",
+        "Nach dem Auftragsverarbeitungsvertrag von Nakafa ist die Schule Verantwortliche für ihre Schuldaten und Nakafa ihr Auftragsverarbeiter, der diese Daten nur nutzt, um Nakafa School bereitzustellen. Nakafa verkauft keine Schuldaten und nutzt sie nicht zum Training eigener Modelle.",
+      question: "Wer ist für unsere Schülerdaten und schulischen Dateien verantwortlich?",
     },
     {
       answer:
-        "Nein. Nakafa School läuft komplett ohne Werbe-Tracker von Drittanbietern, ohne Werbeskripte und ohne kommerzielle Profilbildung von Lernenden in Klassenräumen, Prüfungen oder im Elternportal.",
-      question: "Lädt Nakafa School Werbe-Tracker oder erstellt Profile über Lernende?",
+        "Nein. Der Arbeitsbereich der Schule lädt in den Ansichten von Admins, Lehrkräften, Lernenden und Eltern weder Werbung noch Analytics.",
+      question: "Lädt Nakafa School Werbe-Tracker im Arbeitsbereich der Schule?",
     },
     {
       answer:
-        "Jede Schule arbeitet auf einer eigenen Subdomain (<school>.school.nakafa.com) mit strikter Mandantentrennung, sodass Klassen, Dateien und Konten sauber von allen anderen Schulen getrennt bleiben.",
+        "Jede Schule läuft unter ihrer eigenen Adresse, zum Beispiel deineschule.nakafa.com, und Nakafa erkennt die Schule an dieser Adresse. Jede Zugriffsprüfung weist Datensätze einer anderen Schule ab und antwortet so, als gäbe es sie nicht, und Textfelder werden mit einem eigenen Schlüssel pro Schule verschlüsselt.",
       question: "Wie ist unser Schulbereich von anderen Schulen getrennt?",
     },
     {
       answer:
-        "Zugriffsrechte sind streng nach Rollen getrennt: Verwaltung, Lehrkräfte, Lernende und Eltern. Lehrkräfte sehen nur zugewiesene Klassen, Lernende nur eigene Arbeiten und Eltern ausschließlich ihr eigenes Kind.",
+        "Jede Person hat eine Rolle, zum Beispiel Admin, Schulleitung, Lehrkraft, Schüler:in oder Elternteil. Lehrkräfte öffnen Aufgaben, Forum, Bibliothek und Noten einer Klasse über ihren Fachunterricht, Lernende sehen nur ihre eigene Arbeit und freigegebene Ergebnisse, und Eltern sehen nur die Kinder, die mit ihnen verknüpft sind.",
       question: "Wie schützen Rollenrechte vertrauliche Noten und Bemerkungen?",
     },
     {
       answer:
-        "Digitale Prüfungen nutzen sachliche Integritätssignale im Browser statt invasiver Webcam-Überwachung, und jedes ausgegebene PDF-Zeugnis trägt einen fälschungssicheren QR-Prüflink unter /verify/<hash>.",
+        "Während einer digitalen Prüfung zeichnet der Player Signale auf, etwa das Verlassen der Prüfung oder das Öffnen eines zweiten Tabs, und Nakafa speichert keine Kamera-, Gesichts- oder Sprachdaten. Jedes PDF-Zeugnis trägt einen QR-Code, der eine Prüfseite auf nakafa.com öffnet.",
       question: "Wie sichert Nakafa School Prüfungs- und Zeugnisintegrität ab?",
     },
     {
       answer:
-        "Ja. Du kannst unsere öffentliche Sicherheitsrichtlinie direkt hier auf der Website einsehen und alle Rollen-, Prüfungs- und Archivkontrollen 30 Tage kostenlos testen (20 Konten, 20 KI-Kredite, 250 MB, ohne Kreditkarte).",
+        "Ja. Die Sicherheitsrichtlinie und der Auftragsverarbeitungsvertrag von Nakafa sind öffentlich auf dieser Website. Jede Rolle und jedes Recht kannst du in der 30-tägigen kostenlosen Testphase mit 20 Konten und 250 MB Speicher testen.",
       question: "Kann unsere IT-Leitung die Sicherheitsrichtlinie vor einem Pilotprojekt prüfen?",
     },
   ],
   presentation: "marketing",
-  title: "Sicherheit und Datenschutz bei Nakafa School: Trennung und Datenhoheit",
+  title: "Sicherheit und Datenschutz bei Nakafa School: Getrennte Schulen, Rollen und deine Daten",
 };
 
 <ProductShowcase showcase="privacy" />
 
-## Eigene Schul-Subdomains mit klaren Rollengrenzen
+## Ein eigener Bereich für jede Schule, mit Rollenrechten
 
-Zusammengewürfelte Privat-Tools im Schulalltag vermischen oft persönliche Konten, offene Links und vertrauliche Schülerakten zu einem unübersichtlichen Risiko.
+Klassen, Dateien und Konten einer Schule vermischen sich nie mit denen einer anderen Schule.
 
-Jede Einrichtung auf Nakafa School läuft in einem isolierten Mandanten unter
-`deineschule.school.nakafa.com`. Klassenlisten, Foren, digitale Prüfungen,
-Drive-Bibliotheken und Zeugnisarchive bleiben streng innerhalb deiner Schule.
+Jede Schule in Nakafa School läuft unter ihrer eigenen Adresse, zum Beispiel
+`deineschule.nakafa.com`, und Nakafa erkennt die Schule an dieser Adresse.
+Jede Zugriffsprüfung weist Datensätze ab, die zu einer anderen Schule
+gehören, und Textfelder werden mit einem eigenen Schlüssel pro Schule
+verschlüsselt.
 
-Innerhalb des Bereichs regeln eindeutige Rollen jede Ansicht: Die Verwaltung
-steuert Jahrgänge und Schuljahreswechsel, Lehrkräfte bewerten und geben
-Noten in ihren Klassen frei, Lernende reichen Aufgaben ruhig ein, und Eltern
-sehen ausschließlich das eigene verknüpfte Kind.
+Im Arbeitsbereich hat jede Person eine Rolle: Inhaber:in, Admin,
+Schulleitung, stellvertretende Schulleitung, Lehrkraft, Beratungslehrkraft,
+Personal, Schüler:in, Elternteil, Aufsicht oder Prüfer:in. Lehrkräfte öffnen
+Aufgaben, Forum, Bibliothek und Noten einer Klasse über ihren Fachunterricht,
+Lernende sehen ihre eigene Arbeit und freigegebene Ergebnisse, und Eltern
+sehen nur die Kinder, die mit ihnen verknüpft sind.
 
-- Strikte Mandantentrennung hält Dateien und Konten jeder Schule sauber
-  auseinander.
-- Klare Rollenrechte verhindern unbeabsichtigte Einsicht in Noten, interne
-  Bemerkungen oder Klassenlisten.
-- Keinerlei Werbe-Tracker von Drittanbietern laufen in Schüler-, Lehrkraft-
-  oder Elternansichten.
+- Datensätze einer anderen Schule werden abgewiesen, als gäbe es sie nicht.
+- Notenentwürfe bleiben bis zur Freigabe auf dem Server.
+- Der Arbeitsbereich der Schule lädt weder Werbung noch Analytics.
 
-## Sachliche Prüfungsintegrität und verifizierbare Zeugnisse
+## Prüfungssignale und Zeugnisprüfung
 
-Vertrauen im Schulbetrieb umfasst sowohl faire Klausuren im Raum als auch überprüfbare Zeugnisse außerhalb des Schulgeländes.
+Vertrauen betrifft die Prüfungen, die eine Schule durchführt, und die Dokumente, die sie ausgibt.
 
-Bei digitalen Klausuren erfasst der Prüfungsplayer sachliche Signale wie
-Tab-Wechsel, ohne aufdringliche Kamera-Überwachung oder schwere Sperrsoftware
-auf privaten Familiengeräten zu verlangen.
+Während einer digitalen Prüfung zeichnet der Player Signale auf, etwa das
+Verlassen der Prüfung, Fokuswechsel, Kopieren, Einfügen oder das Öffnen eines
+zweiten Tabs. Die Aufsicht sieht sie als Hinweis, nie als Befund, und Nakafa
+speichert keine Kamera-, Gesichts- oder Sprachdaten.
 
-Am Ende jedes Halbjahres trägt jedes ausgestellte PDF-Zeugnis einen
-eindeutigen QR-Code zu `/verify/<hash>` auf deiner Schul-Subdomain, damit
-Hochschulen, weiterführende Schulen oder Stipendienstellen die Echtheit direkt
-am Bestand deiner Schule bestätigen.
+Jedes PDF-Zeugnis trägt einen QR-Code, der eine Prüfseite auf nakafa.com
+öffnet. Die Seite zeigt Schule, Dokumentart, Periode und Datum der
+Genehmigung eines gesperrten Zeugnisses, aber nie den Namen oder die Noten
+der Schülerin oder des Schülers.
 
-## Deine Schule besitzt ihre Daten, Dateien und Mehrjahres-Archive
+## Die Daten deiner Schule unter einem öffentlichen Vertrag
 
-Schulsoftware sollte der Schule dienen, niemals Aufmerksamkeit vermarkten oder Bildungsdaten einschließen.
+Der Auftragsverarbeitungsvertrag legt fest, was Nakafa mit Schuldaten tun darf und was nicht.
 
-Alle Schülerlisten, hochgeladenen Unterrichtsdateien (10 GB Drive in School
-Pro für 109 EUR im Monat, 100 GB Drive in School Max für 499 EUR im Monat),
-Prüfungsdaten und archivierten Schuljahre bleiben uneingeschränktes Eigentum
-deiner Schule.
+Nach diesem Vertrag ist die Schule Verantwortliche für ihre Schuldaten und
+Nakafa ihr Auftragsverarbeiter. Nakafa verkauft keine Schuldaten und nutzt
+sie nicht zum Training eigener Modelle. Wenn die Schule Nakafa School nicht
+mehr nutzt, kann sie ihre Daten 30 Tage lang exportieren. Danach löscht
+Nakafa die Schuldaten innerhalb weiterer 30 Tage, soweit das Gesetz nicht
+verlangt, einen Teil aufzubewahren.
 
-Prüfe unsere öffentliche Sicherheitsrichtlinie gemeinsam mit IT-Leitung oder
-Schulträger und teste anschließend Klassenräume, Prüfungen, Elternportal und
-Archivierung 30 Tage kostenlos mit 20 Konten über alle Rollen, 20 KI-Krediten
-und 250 MB Speicher, ganz ohne Kreditkarte.
+Geh die Sicherheitsrichtlinie und den Auftragsverarbeitungsvertrag mit deiner
+IT-Leitung oder dem Schulträger durch und teste dann jede Rolle und jedes
+Recht 30 Tage kostenlos mit 20 Konten über alle Rollen hinweg und 250 MB
+Speicher. School Pro enthält 10 GB Speicher für 109 EUR im Monat und School
+Max 100 GB für 499 EUR im Monat, jeweils vor Steuern.

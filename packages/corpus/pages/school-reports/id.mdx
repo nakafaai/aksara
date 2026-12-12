@@ -3,89 +3,86 @@ export const metadata = {
   audience: "school",
   datePublished: "2026-12-03",
   description:
-    "Terbitkan rapor PDF rapi di Nakafa School langsung dari nilai kelas dan ujian, lengkap dengan verifikasi QR di /verify/<hash> dan kirim ke portal wali.",
+    "Buat rapor PDF di Nakafa School dari nilai akhir yang sudah dirilis, dengan catatan wali kelas, persetujuan kepala sekolah, dan kode QR ke halaman cek.",
   faqTitle: "Pertanyaan tentang rapor Nakafa School",
   faqs: [
     {
       answer:
-        "Setiap rapor PDF memuat kode QR unik yang mengarah ke /verify/<hash> pada subdomain sekolah. Siapa pun yang memindai kode itu bisa mencocokkan keaslian nilai dan identitas siswa langsung dengan catatan resmi sekolah.",
-      question: "Bagaimana cara kerja verifikasi QR pada rapor PDF?",
+        "Setiap rapor PDF memuat kode QR yang membuka halaman cek di nakafa.com. Saat rapor dikunci, Nakafa menyimpan hash SHA-256 dari isinya, lalu halaman cek mencari hash itu dan menampilkan sekolah, jenis dokumen, periode, dan tanggal persetujuan. Halaman itu tidak pernah menampilkan nama atau nilai siswa, dan PDF-nya menyatakan bahwa rapor itu bukan tanda tangan elektronik tersertifikasi.",
+      question: "Bagaimana cara kerja kode QR pada rapor?",
     },
     {
       answer:
-        "Tidak perlu. Rapor menarik data langsung dari tugas, ujian digital, dan catatan guru yang sudah tercatat di Nakafa School, sehingga terhindar dari salah salin rumus lembar kerja.",
+        "Tidak. Rapor menyalin nilai akhir yang sudah dirilis sekolah di Nakafa School, jadi tidak ada yang perlu mengetiknya ulang.",
       question: "Apakah guru masih perlu mengetik ulang nilai dari lembar kerja untuk membuat rapor?",
     },
     {
       answer:
-        "Ya. Setiap rapor dirender menjadi berkas PDF yang bersih dan siap cetak, tampil tajam saat dibuka di portal orang tua maupun saat dicetak ke kertas resmi sekolah.",
+        "Bisa. Setiap rapor berbentuk PDF, jadi bisa disimpan atau dicetak, dan siswa menerima alamat PDF rapornya sendiri.",
       question: "Apakah rapor PDF tetap bisa diunduh dan dicetak di kertas?",
     },
     {
       answer:
-        "Hanya admin dan guru berwenang yang menyusun, memeriksa, dan mengesahkan rapor. Setelah diterbitkan, orang tua langsung melihat dan mengunduh rapor anaknya sendiri melalui portal wali.",
-      question: "Siapa yang mengatur kapan rapor sah dan mulai terlihat oleh orang tua?",
+        "Wali kelas menyiapkan rapor dan bisa menambahkan catatan hingga 1.000 karakter, dan hanya kepala sekolah yang menyetujuinya. Rapor yang sudah dikunci bisa dilihat wali kelas, kepala sekolah, admin, dan siswa pemilik rapor itu. Orang tua tidak melihat rapor di Nakafa School.",
+      question: "Siapa yang mengatur kapan rapor final dan siapa yang bisa melihatnya?",
     },
     {
       answer:
-        "Ya. Rapor yang telah terbit tersimpan aman pada arsip semester masing-masing meski sekolah sudah melakukan perpindahan tahun ajaran, sehingga tata usaha mudah menarik ulang salinan lama kapan pun dibutuhkan.",
-      question: "Apakah arsip rapor tahun sebelumnya tetap tersimpan setelah ganti tahun ajaran?",
+        "Ya. Rapor yang sudah dikunci tetap menyimpan nilainya meskipun baris nilai di periodenya sudah tidak ada, jadi rapor-rapor sebelumnya tetap tersedia.",
+      question: "Apakah rapor lama tetap tersimpan setelah periode sekolah berakhir?",
     },
     {
       answer:
-        "Rapor PDF terverifikasi QR sudah termasuk dalam uji coba gratis 30 hari (20 akun, 20 kredit AI, 250 MB, tanpa kartu kredit), School Pro (Rp1.790.000 per bulan untuk 100 akun), dan School Max (Rp7.990.000 per bulan untuk 500 akun).",
-      question: "Apakah rapor PDF terverifikasi QR termasuk di semua paket Nakafa School?",
+        "Ya. Setiap paket memuat semua fitur, jadi rapor termasuk dalam uji coba gratis 30 hari dengan 20 akun dan ruang simpan 250 MB, School Pro seharga Rp1.790.000 per bulan untuk 100 akun, dan School Max seharga Rp7.990.000 per bulan untuk 500 akun. Harga belum termasuk pajak.",
+      question: "Apakah rapor PDF termasuk di semua paket Nakafa School?",
     },
   ],
   presentation: "marketing",
-  title: "Rapor Nakafa School: Cetak PDF Instan dan Verifikasi QR Resmi",
+  title: "Rapor Nakafa School: Rapor PDF dengan Pengecekan Kode QR",
 };
 
 <ProductShowcase showcase="school-reports" />
 
-## Tersusun otomatis dari nilai kelas dan catatan guru
+## Disusun dari nilai yang sudah dirilis sekolah
 
-Pekan pengisian rapor seharusnya tidak berarti lembur memperbaiki rumus lembar kerja, tata letak cetak yang berantakan, dan ralat panik menjelang pagi pembagian.
+Membuat rapor tidak semestinya berarti menyalin nilai dari satu spreadsheet ke templat lain.
 
-Karena tugas harian dan ujian digital sudah berjalan di Nakafa School, rapor
-dirakit langsung dari rekap nilai semester yang sah. Wali kelas meninjau
-ringkasan nilai tiap mata pelajaran, menambahkan catatan perkembangan siswa,
-dan melihat daftar cek kelengkapan sebelum pengesahan.
+Guru mata pelajaran memasukkan lalu merilis nilai akhir setiap siswa di Nakafa
+School. Saat rapor disetujui, PDF-nya menyalin nilai akhir yang
+sudah dirilis itu, jadi tidak ada yang perlu mengetiknya ulang.
 
-Setiap siswa menerima berkas PDF dengan tipografi yang bersih, rincian mata
-pelajaran yang mudah dibaca, dan identitas resmi sekolah di bagian atas
-halaman.
+Wali kelas bisa menambahkan catatan hingga 1.000 karakter, dan hanya kepala
+sekolah yang menyetujui rapor. Setelah disetujui, rapor dikunci.
 
-- Menghapus pekerjaan ketik ulang dari berkas ekspor nilai ke templat dokumen.
-- Menjaga bobot nilai, catatan wali kelas, dan nilai akhir tetap konsisten di
-  semua kelas.
-- Memungkinkan kepala sekolah meninjau dan menyetujui satu angkatan sebelum
-  diterbitkan.
+- Nilai akhir diambil dari buku nilai milik sekolah sendiri.
+- Catatan wali kelas ikut tercantum di rapor.
+- Kepala sekolah menyetujui setiap rapor sebelum rapor itu dikunci.
 
-## Verifikasi keaslian QR bawaan di `/verify/<hash>`
+## Halaman cek yang dibuka lewat kode QR
 
-Berkas PDF biasa mudah disunting ulang, membuat sekolah tujuan pindahan atau panitia beasiswa harus menelepon tata usaha untuk memastikan keasliannya.
+Siapa pun yang memegang rapor cetak bisa memindai kodenya dan melihat apakah sekolah sudah mengunci rapor yang cocok di Nakafa.
 
-Setiap rapor PDF yang diterbitkan Nakafa School menyertakan kode QR unik
-menuju `/verify/<hash>` di subdomain sekolahmu. Cukup pindai dengan kamera HP
-untuk memverifikasi langsung terhadap catatan resmi sekolah bahwa dokumen
-tersebut asli dan tidak diubah.
+Setiap rapor PDF memuat kode QR yang membuka halaman cek di
+`nakafa.com/<locale>/verify/<hash>`. Saat rapor dikunci, Nakafa menyimpan hash
+SHA-256 dari isinya, dan halaman cek mencari hash itu.
 
-Tim penerimaan siswa baru maupun peninjau beasiswa bisa memastikan keabsahan
-rapor dalam hitungan detik, sementara sekolah menjaga wibawa setiap dokumen
-akademik yang dikeluarkannya.
+Halaman cek menampilkan sekolah, jenis dokumen, periode, dan tanggal
+persetujuan, tanpa pernah menampilkan nama atau nilai siswa. PDF-nya
+menyatakan bahwa rapor itu bukan tanda tangan elektronik tersertifikasi, jadi
+pengecekan ini hanya memastikan bahwa ada rapor yang sudah dikunci, tidak
+lebih.
 
-## Langsung terkirim ke portal wali dan terarsip lintas tahun ajaran
+## Tetap tersimpan setelah periode berakhir
 
-Rapor bukan kertas sekali pakai di akhir Juni; orang tua dan alumni sering membutuhkan salinan resmi bertahun-tahun kemudian.
+Siswa dan sekolah kadang membutuhkan rapor lama bertahun-tahun kemudian.
 
-Begitu disahkan, rapor langsung tersedia di portal orang tua pada
-`sekolahmu.school.nakafa.com` dan tersimpan rapi di arsip semester melewati
-setiap perpindahan tahun ajaran. Sekolah memegang kepemilikan penuh atas
-seluruh dokumen tanpa pelacak iklan.
+Rapor yang sudah dikunci tetap menyimpan nilainya meskipun baris nilai di
+periodenya sudah tidak ada. Wali kelas, kepala sekolah, admin, dan siswa
+pemilik rapor bisa membukanya, dan siswa menerima alamat PDF rapornya sendiri.
+Orang tua tidak melihat rapor di Nakafa School.
 
-Uji penyusunan rapor PDF dan pemindaian QR gratis selama 30 hari dengan 20
-akun lintas peran, 20 kredit AI, dan 250 MB penyimpanan tanpa kartu kredit.
-School Pro (Rp1.790.000 per bulan, 100 akun) dan School Max (Rp7.990.000 per
-bulan, 500 akun) sudah mencakup penerbitan rapor penuh, dengan potongan 3%
-untuk 6 bulan dan 5% untuk 12 bulan.
+Coba rapor PDF beserta kode QR-nya gratis selama 30 hari dengan semua fitur,
+20 akun lintas peran, dan ruang simpan 250 MB. School Pro (Rp1.790.000 per bulan,
+100 akun) dan School Max (Rp7.990.000 per bulan, 500 akun) sudah mencakup
+rapor tanpa batas jumlah, dengan potongan 3% untuk tagihan 6 bulan dan 5%
+untuk 12 bulan. Harga belum termasuk pajak.

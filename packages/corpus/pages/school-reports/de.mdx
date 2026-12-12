@@ -3,86 +3,90 @@ export const metadata = {
   audience: "school",
   datePublished: "2026-12-03",
   description:
-    "Erstelle druckreife PDF-Zeugnisse in Nakafa School direkt aus Klassen- und Prüfungsnoten, samt QR-Prüfung unter /verify/<hash> und Elternportal-Abruf.",
+    "Erstelle PDF-Zeugnisse in Nakafa School aus freigegebenen Endnoten, mit Notiz der Klassenlehrkraft, Genehmigung der Schulleitung und QR-Code zur Prüfseite.",
   faqTitle: "Fragen zu Zeugnissen in Nakafa School",
   faqs: [
     {
       answer:
-        "Jedes erzeugte PDF-Zeugnis trägt einen eindeutigen QR-Code zu /verify/<hash> auf deiner Schul-Subdomain. Wer den Code scannt, prüft direkt gegen den offiziellen Datensatz der Schule, dass Noten und Angaben unverändert echt sind.",
-      question: "Wie funktioniert die QR-Prüfung auf den PDF-Zeugnissen?",
+        "Jedes PDF-Zeugnis trägt einen QR-Code, der eine Prüfseite auf nakafa.com öffnet. Wird das Zeugnis gesperrt, speichert Nakafa einen SHA-256-Hash seines Inhalts, und die Prüfseite sucht diesen Hash und zeigt Schule, Dokumentart, Periode und Datum der Genehmigung. Den Namen oder die Noten der Schülerin oder des Schülers zeigt sie nie, und im PDF steht, dass es keine zertifizierte elektronische Signatur ist.",
+      question: "Wie funktioniert der QR-Code auf einem Zeugnis?",
     },
     {
       answer:
-        "Nein. Zeugnisse entstehen direkt aus den Aufgaben, digitalen Prüfungen und Bemerkungen, die bereits in Nakafa School erfasst sind, ohne fehleranfällige Serienbriefe oder manuelles Übertragen.",
+        "Nein. Ein Zeugnis übernimmt die Endnoten, die die Schule in Nakafa School schon freigegeben hat, also tippt niemand sie neu ab.",
       question: "Müssen Lehrkräfte Noten aus Tabellen erneut abtippen?",
     },
     {
       answer:
-        "Ja. Jedes Zeugnis wird als sauberes, druckreifes PDF erzeugt, das sowohl im Elternportal am Bildschirm als auch auf offiziellem Zeugnispapier gestochen scharf wirkt.",
+        "Ja. Jedes Zeugnis ist ein PDF und lässt sich deshalb speichern oder drucken, und die Schülerin oder der Schüler bekommt die Adresse des eigenen PDFs.",
       question: "Lassen sich die PDF-Zeugnisse bei Bedarf herunterladen und ausdrucken?",
     },
     {
       answer:
-        "Nur berechtigte Lehrkräfte und die Schulleitung erstellen, prüfen und geben Zeugnisse frei. Erst nach der Freigabe erscheinen die Dokumente im Elternportal für die jeweiligen Familien.",
-      question: "Wer entscheidet, wann Zeugnisse freigegeben und für Eltern sichtbar werden?",
+        "Die Klassenlehrkraft bereitet das Zeugnis vor und kann eine Notiz mit bis zu 1.000 Zeichen hinzufügen, und nur die Schulleitung genehmigt es. Gesperrte Zeugnisse sind für die Klassenlehrkraft, die Schulleitung, Admins und die jeweilige Schülerin oder den jeweiligen Schüler sichtbar. Eltern sehen in Nakafa School keine Zeugnisse.",
+      question: "Wer entscheidet, wann Zeugnisse fertig sind, und wer sieht sie?",
     },
     {
       answer:
-        "Ja. Alle ausgegebenen Zeugnisse bleiben auch nach dem Schuljahreswechsel sicher im Halbjahresarchiv gespeichert, sodass das Sekretariat ältere Abschriften jederzeit abrufen kann.",
-      question: "Bleiben frühere Zeugnisse nach dem Schuljahreswechsel erhalten?",
+        "Ja. Ein gesperrtes Zeugnis behält seine Werte, auch wenn die Notenzeilen seiner Periode nicht mehr da sind, deshalb bleiben frühere Zeugnisse verfügbar.",
+      question: "Bleiben frühere Zeugnisse nach dem Ende einer Periode erhalten?",
     },
     {
       answer:
-        "QR-geprüfte PDF-Zeugnisse sind in der 30-tägigen kostenlosen Testphase (20 Konten, 20 KI-Kredite, 250 MB, ohne Kreditkarte), in School Pro (109 EUR im Monat für 100 Konten) und in School Max (499 EUR im Monat für 500 Konten) enthalten.",
-      question: "Sind QR-geprüfte PDF-Zeugnisse in allen Nakafa-School-Tarifen enthalten?",
+        "Ja. Jeder Tarif enthält alle Funktionen, also gehören Zeugnisse zur 30-tägigen kostenlosen Testphase mit 20 Konten und 250 MB Speicher, zu School Pro für 109 EUR im Monat mit 100 Konten und zu School Max für 499 EUR im Monat mit 500 Konten. Die Preise verstehen sich vor Steuern.",
+      question: "Sind PDF-Zeugnisse in allen Nakafa-School-Tarifen enthalten?",
     },
   ],
   presentation: "marketing",
-  title: "Nakafa School Zeugnisse: Druckreife PDFs mit QR-Echtheitsprüfung",
+  title: "Nakafa School Zeugnisse: PDF-Zeugnisse mit Prüfung per QR-Code",
 };
 
 <ProductShowcase showcase="school-reports" />
 
-## Direkt aus Klassenleistungen und Bemerkungen zusammengestellt
+## Aus den Noten, die die Schule freigegeben hat
 
-Zeugniswochen sollten keine Nachtschichten mit kaputten Serienbriefen, verrutschten Seitenrändern und hektischen Korrekturen am Ausgabemorgen bedeuten.
+Ein Zeugnis sollte nicht bedeuten, Noten aus einer Tabelle in eine andere Vorlage zu kopieren.
 
-Weil laufende Aufgaben und digitale Prüfungen bereits in Nakafa School
-liegen, bauen sich Zeugnisse direkt aus den geprüften Halbjahresdaten auf.
-Klassenleitungen kontrollieren Fachnoten, ergänzen persönliche Bemerkungen
-und prüfen fehlende Einträge in einer klaren Checkliste vor der Freigabe.
+Die Fachlehrkraft trägt die Endnote jeder Schülerin und jedes Schülers in
+Nakafa School ein und gibt sie frei. Wird das Zeugnis genehmigt,
+übernimmt sein PDF diese freigegebenen Endnoten, also tippt niemand sie neu
+ab.
 
-Jedes Kind erhält ein sauber gesetztes PDF mit ruhiger Typografie, klarer
-Fächerübersicht und dem offiziellen Kopf deiner Schule.
+Die Klassenlehrkraft kann eine Notiz mit bis zu 1.000 Zeichen hinzufügen, und
+nur die Schulleitung genehmigt das Zeugnis. Nach der Genehmigung ist das
+Zeugnis gesperrt.
 
-- Schluss mit dem Abtippen zwischen Prüfungslisten und Dokumentvorlagen.
-- Einheitliche Gewichtung, Bemerkungen und Endnoten über alle Klassen hinweg.
-- Geordnete Prüfung und Freigabe durch die Schulleitung vor dem Versand.
+- Die Endnoten stammen aus dem eigenen Notenbuch der Schule.
+- Die Notiz der Klassenlehrkraft steht mit im Zeugnis.
+- Die Schulleitung genehmigt jedes Zeugnis, bevor es gesperrt wird.
 
-## Eingebaute QR-Echtheitsprüfung unter `/verify/<hash>`
+## Ein QR-Code, der eine Prüfseite öffnet
 
-Gewöhnliche PDFs lassen sich leicht verfälschen, sodass weiterführende Schulen, Hochschulen oder Stipendienstiftungen im Sekretariat nachfragen müssen.
+Wer ein gedrucktes Zeugnis in der Hand hat, kann den Code scannen und sehen, ob die Schule ein passendes Zeugnis in Nakafa gesperrt hat.
 
-Jedes von Nakafa School ausgestellte PDF-Zeugnis druckt einen eindeutigen
-QR-Code mit Link auf `/verify/<hash>` auf deiner Schul-Subdomain. Ein kurzer
-Scan mit jeder Handykamera bestätigt direkt gegen den signierten Schulbestand,
-dass das Zeugnis echt und unverändert ist.
+Jedes PDF-Zeugnis trägt einen QR-Code, der eine Prüfseite unter
+`nakafa.com/<locale>/verify/<hash>` öffnet. Wird das Zeugnis gesperrt,
+speichert Nakafa einen SHA-256-Hash seines Inhalts, und die Prüfseite sucht
+diesen Hash.
 
-Aufnahmestellen und Prüfende klären die Echtheit in Sekunden ohne Rückrufe
-oder Stempelpost, während deine Schule die Glaubwürdigkeit jedes einzelnen
-Zeugnisses schützt.
+Die Prüfseite zeigt Schule, Dokumentart, Periode und Datum der Genehmigung,
+aber nie den Namen oder die Noten der Schülerin oder des Schülers. Im PDF
+steht, dass es keine zertifizierte elektronische Signatur ist. Die Prüfung
+bestätigt also nur, dass ein gesperrtes Zeugnis existiert, und nichts darüber
+hinaus.
 
-## Sofort im Elternportal abrufbar und über Schuljahre archiviert
+## Erhalten nach dem Ende der Periode
 
-Ein Zeugnis verliert nach dem Sommer nicht seinen Wert; Familien und Ehemalige brauchen verlässliche Kopien oft noch Jahre später.
+Lernende und Schulen brauchen ein altes Zeugnis manchmal noch Jahre später.
 
-Nach der Freigabe erscheinen die Zeugnisse direkt im Elternportal auf
-`deineschule.school.nakafa.com` und bleiben über jeden Schuljahreswechsel
-hinweg im Archiv deiner Schule erhalten. Deine Schule behält das volle
-Eigentum an jedem erzeugten Dokument, komplett ohne Werbe-Tracker.
+Ein gesperrtes Zeugnis behält seine Werte, auch wenn die Notenzeilen seiner
+Periode nicht mehr da sind. Die Klassenlehrkraft, die Schulleitung, Admins und
+die jeweilige Schülerin oder der jeweilige Schüler können es öffnen, und die
+Schülerin oder der Schüler bekommt die Adresse des eigenen PDFs. Eltern sehen
+in Nakafa School keine Zeugnisse.
 
-Teste PDF-Zeugnisse und QR-Prüfung 30 Tage kostenlos mit 20 Konten über alle
-Rollen, 20 KI-Krediten und 250 MB Speicher, ganz ohne Kreditkarte. School Pro
+Teste PDF-Zeugnisse und ihre QR-Codes 30 Tage kostenlos mit allen
+Funktionen, 20 Konten über alle Rollen hinweg und 250 MB Speicher. School Pro
 (109 EUR im Monat, 100 Konten) und School Max (499 EUR im Monat, 500 Konten)
-beinhalten die komplette Zeugniserstellung, mit 3% Rabatt bei 6 Monaten und
-5% bei 12 Monaten Laufzeit.
+enthalten Zeugnisse ohne Begrenzung der Anzahl, mit 3% Rabatt bei 6 Monaten
+und 5% bei 12 Monaten Laufzeit. Die Preise verstehen sich vor Steuern.
