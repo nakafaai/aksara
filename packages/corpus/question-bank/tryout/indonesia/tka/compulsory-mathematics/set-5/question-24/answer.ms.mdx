@@ -1,10 +1,22 @@
-# Tiga kemungkinan bola yang dipindahkan
+# Diberi
 
-Isi kotak B ketika dua bola dikeluarkan bergantung pada warna bola yang dipindahkan dari kotak A, dan warna itu tidak diketahui. Jadi **bahagikan kepada kes mengikut warna bola yang dipindahkan**, cari kebarangkalian sepasang bola sewarna dalam setiap kes, kemudian gabungkan.
+Kotak A mengandungi <InlineMath math="2" /> bola merah, <InlineMath math="1" /> bola biru dan <InlineMath math="1" /> bola hijau. Kotak B mengandungi <InlineMath math="2" /> bola merah, <InlineMath math="2" /> bola biru dan <InlineMath math="1" /> bola hijau. **Satu bola rawak dari A dimasukkan ke dalam B tanpa dilihat warnanya**, kemudian dua bola dikeluarkan secara rawak dari B satu demi satu tanpa pengembalian.
 
-Kotak A mengandungi <InlineMath math="4" /> biji bola, jadi kebarangkalian bola yang dipindahkan berwarna merah, biru, dan hijau masing-masing <InlineMath math="\tfrac24=\tfrac12" />, <InlineMath math="\tfrac14" />, dan <InlineMath math="\tfrac14" />. Nilainya tidak sama kerana ada dua biji bola merah.
+# Ditanya
 
-# Kebarangkalian sewarna dalam setiap kes
+Kebarangkalian kedua-dua bola yang dikeluarkan dari kotak B sama warna.
+
+# Penyelesaian
+
+> Apabila satu langkah rawak mengubah isi kotak, bahagikan kepada kes mengikut hasil langkah itu. Pemberat setiap kes ialah kebarangkaliannya sendiri, jadi kes yang lebih mungkin mesti menyumbang lebih banyak.
+
+Isi kotak B bergantung pada warna bola yang dipindahkan, dan warna itu tidak diketahui. **Bahagikan kepada kes mengikut warna bola yang dipindahkan**, cari kebarangkalian sewarna dalam setiap kes, kemudian gabungkan dengan pemberatnya.
+
+## Tiga kemungkinan bola yang dipindahkan
+
+Kotak A mengandungi <InlineMath math="4" /> biji bola, jadi kebarangkalian bola yang dipindahkan berwarna merah, biru, dan hijau masing-masing <InlineMath math="\tfrac24=\tfrac12" />, <InlineMath math="\tfrac14" />, dan <InlineMath math="\tfrac14" />. **Nilainya tidak sama kerana ada dua biji bola merah**.
+
+## Kebarangkalian sewarna dalam setiap kes
 
 Selepas pemindahan, kotak B mengandungi <InlineMath math="6" /> biji bola. Dua bola yang dikeluarkan satu demi satu tanpa dikembalikan membentuk satu pasangan, dan susunan tidak mengubah sama ada warnanya sama atau tidak. Bilangan pasangan yang mungkin ialah <InlineMath math="\binom62=15" />. **Pasangan sewarna hanya boleh datang daripada warna yang ada sekurang-kurangnya dua biji bola**.
 
@@ -33,7 +45,7 @@ Pohon di bawah menggabungkan ketiga-tiga kes. **Setiap cabang didarab dengan keb
 
 Contohnya dalam kes merah, tiga biji bola merah memberi <InlineMath math="\binom32=3" /> pasangan, dua biji bola biru memberi <InlineMath math="1" /> pasangan, dan sebiji bola hijau tidak dapat membentuk pasangan.
 
-# Menggabungkan ketiga-tiga kes
+## Menggabungkan semua kes
 
 Darabkan kebarangkalian setiap kes dengan kebarangkalian sewarna dalam kes itu, kemudian jumlahkan:
 
@@ -42,13 +54,21 @@ P&=\tfrac12\cdot\tfrac{4}{15}+\tfrac14\cdot\tfrac{4}{15}+\tfrac14\cdot\tfrac{3}{
 &=\tfrac{8}{60}+\tfrac{4}{60}+\tfrac{3}{60}=\tfrac{15}{60}=\tfrac14
 \end{aligned}" />
 
-Semak kes merah dengan mengira mengikut urutan: <InlineMath math="\frac{3\cdot2+2\cdot1}{6\cdot5}=\frac{8}{30}=\frac{4}{15}" />. **Hasilnya sama dengan kiraan pasangan**, jadi jadual itu betul.
+Semak kes merah dengan mengira mengikut urutan:
 
-Jadi, kebarangkalian kedua-dua bola yang dikeluarkan dari kotak B berwarna sama ialah <InlineMath math="\frac14" />.
+<BlockMath math="\frac{3\cdot2+2\cdot1}{6\cdot5}=\frac{8}{30}=\frac{4}{15}" />
 
-# Mengapa pilihan lain salah
+**Hasilnya sama dengan kiraan pasangan**, jadi jadual itu betul.
 
-- <InlineMath math="\frac15" /> mengabaikan pemindahan bola dan menggunakan kotak B yang asal, <InlineMath math="\frac{1+1}{10}" />.
+## Perangkap pemberat kes dan cara pengambilan
+
+Setiap pilihan lain **tersilap memberi pemberat kepada kes atau tersilap membaca cara bola dikeluarkan**.
+
+- <InlineMath math="\frac15" /> mengabaikan pemindahan bola dan menggunakan kotak B yang asal, iaitu <InlineMath math="2" /> pasangan sewarna daripada <InlineMath math="10" /> pasangan.
 - <InlineMath math="\frac{11}{45}" /> menganggap ketiga-tiga warna bola yang dipindahkan **sama mungkin**, masing-masing <InlineMath math="\tfrac13" />, sedangkan kotak A ada dua biji bola merah.
 - <InlineMath math="\frac{4}{15}" /> menganggap bola yang dipindahkan pasti merah kerana merah paling mungkin. Kes biru dan hijau tertinggal.
-- <InlineMath math="\frac38" /> mengira pengambilan dengan pengembalian, contohnya <InlineMath math="\frac{9+4+1}{36}" /> dalam kes merah, sedangkan bola dikeluarkan tanpa dikembalikan.
+- <InlineMath math="\frac38" /> mengira pengambilan dengan pengembalian, contohnya <InlineMath math="14" /> daripada <InlineMath math="36" /> kemungkinan dalam kes merah, sedangkan bola dikeluarkan tanpa dikembalikan.
+
+# Jawapan
+
+**Kebarangkalian kedua-dua bola sama warna ialah <InlineMath math="\frac14" />**, iaitu hasil tambah kebarangkalian sewarna bagi semua kes yang masing-masing didarab dengan kebarangkalian kesnya.

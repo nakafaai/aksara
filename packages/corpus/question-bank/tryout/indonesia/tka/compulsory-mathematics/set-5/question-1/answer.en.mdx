@@ -1,6 +1,18 @@
-# Sheets for each module
+# Given
 
-The question asks for the total printing and binding cost of <InlineMath math="30" /> modules in one order. The price per sheet depends on the number of **sheets**, not pages. So first you turn pages into sheets.
+In **one order**, a school orders <InlineMath math="18" /> modules of <InlineMath math="27" /> pages and <InlineMath math="12" /> modules of <InlineMath math="41" /> pages, with no extra sheets. Each module is printed on both sides on its own sheets, the price per sheet from the table applies to **all** sheets in the order, and binding costs <InlineMath math="\text{Rp}4{,}000" /> per module.
+
+# Asked
+
+The total printing and binding cost of that order.
+
+# Solution
+
+> When a price depends on how many items there are, count the items in the unit the price table uses, here sheets. Rounding up for each module can change the price tier of the whole order.
+
+The printing price depends on the number of **sheets**, not pages. Turn each module's pages into sheets first, find the price tier, then add the binding cost.
+
+## Sheets for each module
 
 One sheet holds <InlineMath math="2" /> pages, and every module uses its own sheets. A module with an odd number of pages still needs a whole sheet for its last page, so **you divide by <InlineMath math="2" /> and round up for each module**:
 
@@ -13,7 +25,7 @@ Now add up the sheets of every module in the order:
 
 <BlockMath math="18\cdot14+12\cdot21=252+252=504\text{ sheets}" />
 
-# The price per sheet and the total
+## The price per sheet and the total
 
 The order has <InlineMath math="504" /> sheets, which is <InlineMath math="500" /> or more. By the table, **every** sheet in the order costs <InlineMath math="\text{Rp}300" />, not only the sheets after the <InlineMath math="499" />th one. Binding is charged per module, and there are <InlineMath math="18+12=30" /> modules:
 
@@ -27,7 +39,7 @@ Draw the printing cost as a function of the number of sheets. **The graph drops 
 
 <MathVisual
   title={<>Printing cost by number of sheets</>}
-  description={<>The horizontal axis is the number of sheets, and the vertical axis is the printing cost in thousands of rupiah. The graph has three straight pieces through the origin: <InlineMath math="0.5n" /> up to <InlineMath math="199" /> sheets, <InlineMath math="0.4n" /> from <InlineMath math="200" /> to <InlineMath math="499" /> sheets, and <InlineMath math="0.3n" /> from <InlineMath math="500" /> sheets. The point <InlineMath math="(489,\ 195.6)" /> is the result of adding pages first, and the point <InlineMath math="(504,\ 151.2)" /> is the correct cost.</>}
+  description={<>The horizontal axis is the number of sheets, and the vertical axis is the printing cost in rupiah. The graph has three straight pieces through the origin: <InlineMath math="500n" /> up to <InlineMath math="199" /> sheets, <InlineMath math="400n" /> from <InlineMath math="200" /> to <InlineMath math="499" /> sheets, and <InlineMath math="300n" /> from <InlineMath math="500" /> sheets. The point <InlineMath math="(489,\ 195{,}600)" /> is the result of adding pages first, and the point <InlineMath math="(504,\ 151{,}200)" /> is the correct cost.</>}
   labels={{
     pages: <><InlineMath math="489" /> sheets, wrong</>,
     sheets: <><InlineMath math="504" /> sheets</>,
@@ -37,30 +49,38 @@ Draw the printing cost as a function of the number of sheets. **The graph drops 
     frame: {
       kind: "cartesian",
       x: { min: -10, max: 570 },
-      y: { min: -5, max: 215 },
+      y: { min: -5000, max: 215000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "low", kind: "function", appearance: "primary", formula: "0.5x", domain: { min: 0, max: 199 } },
-      { id: "mid", kind: "function", appearance: "primary", formula: "0.4x", domain: { min: 200, max: 499 } },
-      { id: "high", kind: "function", appearance: "primary", formula: "0.3x", domain: { min: 500, max: 560 } },
-      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195.6 } },
-      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151.2 } },
+      { id: "low", kind: "function", appearance: "primary", formula: "500x", domain: { min: 0, max: 199 } },
+      { id: "mid", kind: "function", appearance: "primary", formula: "400x", domain: { min: 200, max: 499 } },
+      { id: "high", kind: "function", appearance: "primary", formula: "300x", domain: { min: 500, max: 560 } },
+      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195600 } },
+      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151200 } },
     ],
     labels: [
-      { key: "pages", objectId: "pages", at: { x: 489, y: 195.6 }, placement: "above-left" },
-      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151.2 }, placement: "below-right" },
+      { key: "pages", objectId: "pages", at: { x: 489, y: 195600 }, placement: "above-left" },
+      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151200 }, placement: "below-right" },
     ],
   }}
 />
 
-Compare this with counting the pages of all modules together: <InlineMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489" /> sheets. That number lands in the <InlineMath math="\text{Rp}400" /> tier. The <InlineMath math="15" /> extra sheets come from the empty back side of each module's last sheet, and they're exactly what pushes the order into the cheaper tier.
+Compare this with counting the pages of all modules together and halving only once.
 
-So the total cost of the order is <InlineMath math="\text{Rp}271{,}200" />.
+<BlockMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489\text{ sheets}" />
 
-# Why the other options are wrong
+That number lands in the <InlineMath math="\text{Rp}400" /> tier. The <InlineMath math="15" /> extra sheets come from the empty back side of each module's last sheet, and they're exactly what pushes the order into the cheaper tier.
+
+## Traps with sheets and price tiers
+
+Each other option **miscounts the sheets or misuses the price tiers**.
 
 - <InlineMath math="\text{Rp}315{,}600" /> uses <InlineMath math="489" /> sheets at <InlineMath math="\text{Rp}400" />. Pages from different modules can't share a sheet, so **the rounding has to happen per module**.
 - <InlineMath math="\text{Rp}321{,}600" /> prices the <InlineMath math="252" /> sheets of each module type like two separate orders, each at <InlineMath math="\text{Rp}400" />. The tier depends on the number of sheets in one order.
 - <InlineMath math="\text{Rp}341{,}000" /> treats the tiers like steps: the first <InlineMath math="199" /> sheets at <InlineMath math="\text{Rp}500" />, the next <InlineMath math="300" /> at <InlineMath math="\text{Rp}400" />, the rest at <InlineMath math="\text{Rp}300" />. The rule is different: one price applies to all sheets.
 - <InlineMath math="\text{Rp}413{,}400" /> counts one page as one sheet and gets <InlineMath math="978" /> sheets. The modules are printed on both sides, so one sheet holds two pages.
+
+# Answer
+
+**The total cost of the order is <InlineMath math="\text{Rp}271{,}200" />**. The order uses <InlineMath math="504" /> sheets, so every sheet costs <InlineMath math="\text{Rp}300" />, which makes <InlineMath math="\text{Rp}151{,}200" /> for printing plus <InlineMath math="\text{Rp}120{,}000" /> for binding <InlineMath math="30" /> modules.

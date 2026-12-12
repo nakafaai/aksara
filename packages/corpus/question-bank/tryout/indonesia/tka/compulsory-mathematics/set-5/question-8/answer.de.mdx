@@ -1,33 +1,45 @@
-# Die erste Einzahlung und die monatliche Erhöhung
+# Gegeben
 
-Einzahlungen, die jeden Monat um denselben Betrag wachsen, bilden eine **arithmetische Folge**. Die erste Einzahlung steht nicht in der Aufgabe, also bestimme sie aus den zwei bekannten Einzahlungen. Damit die Zahlen handlich bleiben, steht unten jeder Wert in Tausend Rupiah.
+Rina zahlt ab dem ersten Monat einmal im Monat ein, und **ihre Einzahlung wächst jeden Monat um denselben Betrag**. Im Monat <InlineMath math="4" /> zahlt sie <InlineMath math="\text{Rp}160{.}000" /> ein, im Monat <InlineMath math="9" /> <InlineMath math="\text{Rp}260{.}000" />. Das Konto ist anfangs leer, und es wird nie etwas abgehoben.
+
+# Gesucht
+
+Der erste Monat, nach dessen Einzahlung Rinas Kontostand über <InlineMath math="\text{Rp}5{.}800{.}000" /> liegt.
+
+# Lösung
+
+> Ersparnisse mit wachsenden Einzahlungen addierst du mit der Formel der arithmetischen Reihe, nicht durch Multiplizieren der letzten Einzahlung. Beim Wort mehr zählt ein Monat, dessen Stand genau das Ziel trifft, noch nicht.
+
+Einzahlungen, die jeden Monat um denselben Betrag wachsen, bilden eine **arithmetische Folge**. Bestimm zuerst die erste Einzahlung und die Erhöhung und such dann mit der Summenformel den ersten Monat, in dem der Stand das Ziel übertrifft.
+
+## Die erste Einzahlung und die monatliche Erhöhung
 
 Nenne die erste Einzahlung <InlineMath math="a" /> und die monatliche Erhöhung <InlineMath math="b" />. Die Einzahlung im Monat <InlineMath math="n" /> ist <InlineMath math="a+(n-1)b" />:
 
 <BlockMath math="\begin{aligned}
-a+3b&=160 \\
-a+8b&=260 \\
-5b&=100\ \Rightarrow\ b=20,\quad a=160-60=100
+a+3b&=160{.}000 \\
+a+8b&=260{.}000 \\
+5b&=100{.}000\ \Rightarrow\ b=20{.}000,\quad a=160{.}000-60{.}000=100{.}000
 \end{aligned}" />
 
-Rina beginnt also mit <InlineMath math="\text{Rp}100{.}000" />, und ihre Einzahlung steigt jeden Monat um <InlineMath math="\text{Rp}20{.}000" />.
+**Rina beginnt also mit <InlineMath math="\text{Rp}100{.}000" />, und ihre Einzahlung steigt jeden Monat um <InlineMath math="\text{Rp}20{.}000" />**.
 
-# Der Kontostand nach einigen Monaten
+## Der Kontostand nach einigen Monaten
 
 Der Kontostand nach <InlineMath math="n" /> Monaten ist **die Summe der ersten <InlineMath math="n" /> Glieder** dieser Folge:
 
 <BlockMath math="\begin{aligned}
 S_n&=\frac n2\left(2a+(n-1)b\right) \\
-&=\frac n2\left(200+20(n-1)\right) \\
-&=\frac n2\left(180+20n\right)=10n^2+90n
+&=\frac n2\left(200{.}000+20{.}000(n-1)\right) \\
+&=\frac n2\left(180{.}000+20{.}000n\right)=10{.}000n^2+90{.}000n
 \end{aligned}" />
 
-# Wann der Kontostand das Ziel übertrifft
+## Wann der Kontostand das Ziel übertrifft
 
-Das Ziel sind <InlineMath math="5{.}800" /> Tausend, und der Kontostand muss **mehr als** das Ziel sein, nicht gleich:
+Das Ziel ist <InlineMath math="\text{Rp}5{.}800{.}000" />, und der Kontostand muss **mehr als** das Ziel betragen, nicht gleich viel. Nach dem Teilen beider Seiten durch <InlineMath math="10{.}000" /> lässt sich die Ungleichung faktorisieren:
 
 <BlockMath math="\begin{aligned}
-10n^2+90n&>5{.}800 \\
+10{.}000n^2+90{.}000n&>5{.}800{.}000 \\
 n^2+9n-580&>0 \\
 (n-20)(n+29)&>0
 \end{aligned}" />
@@ -35,51 +47,55 @@ n^2+9n-580&>0 \\
 Die Zahl der Monate <InlineMath math="n" /> ist positiv, also ist <InlineMath math="n+29" /> immer positiv, und die Bedingung wird zu <InlineMath math="n>20" />. Prüfe die Werte an der Grenze:
 
 <BlockMath math="\begin{aligned}
-S_{20}&=10\cdot400+90\cdot20=5{.}800 \\
-S_{21}&=10\cdot441+90\cdot21=6{.}300
+S_{20}&=10{.}000\cdot400+90{.}000\cdot20=5{.}800{.}000 \\
+S_{21}&=10{.}000\cdot441+90{.}000\cdot21=6{.}300{.}000
 \end{aligned}" />
 
 Zeichne das Gesamtguthaben als Funktion der Monatszahl. **Die Kurve berührt die Ziellinie genau im Monat <InlineMath math="20" />**, also liegt dieser Monat noch nicht über dem Ziel. Der erste Punkt über der Linie ist Monat <InlineMath math="21" />.
 
 <MathVisual
   title={<>Rinas Gesamtersparnis nach Monat</>}
-  description={<>Die waagerechte Achse ist die Anzahl der Monate <InlineMath math="n" />, die senkrechte Achse die Gesamtersparnis in tausend Rupiah. Die Kurve <InlineMath math="S_n=10n^2+90n" /> steigt immer schneller. Die waagerechte Linie bei <InlineMath math="5{.}800" /> ist das Ziel. Die Kurve liegt genau auf der Linie bei <InlineMath math="(20,\ 5{.}800)" /> und schon darüber bei <InlineMath math="(21,\ 6{.}300)" />.</>}
+  description={<>Die waagerechte Achse ist die Anzahl der Monate <InlineMath math="n" />, die senkrechte Achse die Gesamtersparnis in Rupiah. Die Kurve <InlineMath math="S_n=10{.}000n^2+90{.}000n" /> steigt immer schneller. Die waagerechte Linie bei <InlineMath math="5{.}800{.}000" /> ist das Ziel. Die Kurve liegt genau auf der Linie bei <InlineMath math="(20,\ 5{.}800{.}000)" /> und schon darüber bei <InlineMath math="(21,\ 6{.}300{.}000)" />.</>}
   labels={{
-    total: <InlineMath math="S_n=10n^2+90n" />,
-    target: <InlineMath math="5{.}800" />,
-    tie: <InlineMath math="(20,\ 5{.}800)" />,
-    pass: <InlineMath math="(21,\ 6{.}300)" />,
+    total: <InlineMath math="S_n=10{.}000n^2+90{.}000n" />,
+    target: <InlineMath math="5{.}800{.}000" />,
+    tie: <InlineMath math="(20,\ 5{.}800{.}000)" />,
+    pass: <InlineMath math="(21,\ 6{.}300{.}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: 10, max: 24 },
-      y: { min: 2500, max: 7300 },
+      y: { min: 2500000, max: 7300000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "total", kind: "function", appearance: "primary", formula: "10x^2 + 90x", domain: { min: 12, max: 23 } },
-      { id: "target", kind: "function", appearance: "reference", formula: "5800", domain: { min: 11, max: 23.5 } },
-      { id: "tie", kind: "point", appearance: "warning", at: { x: 20, y: 5800 } },
-      { id: "pass", kind: "point", appearance: "answer", at: { x: 21, y: 6300 } },
+      { id: "total", kind: "function", appearance: "primary", formula: "10000x^2 + 90000x", domain: { min: 12, max: 23 } },
+      { id: "target", kind: "function", appearance: "reference", formula: "5800000", domain: { min: 11, max: 23.5 } },
+      { id: "tie", kind: "point", appearance: "warning", at: { x: 20, y: 5800000 } },
+      { id: "pass", kind: "point", appearance: "answer", at: { x: 21, y: 6300000 } },
     ],
     labels: [
-      { key: "total", objectId: "total", at: { x: 14, y: 3220 }, placement: "above-left" },
-      { key: "target", objectId: "target", at: { x: 12, y: 5800 }, placement: "above" },
-      { key: "tie", objectId: "tie", at: { x: 20, y: 5800 }, placement: "below-right" },
-      { key: "pass", objectId: "pass", at: { x: 21, y: 6300 }, placement: "above-left" },
+      { key: "total", objectId: "total", at: { x: 14, y: 3220000 }, placement: "above-left" },
+      { key: "target", objectId: "target", at: { x: 12, y: 5800000 }, placement: "above" },
+      { key: "tie", objectId: "tie", at: { x: 20, y: 5800000 }, placement: "below-right" },
+      { key: "pass", objectId: "pass", at: { x: 21, y: 6300000 }, placement: "above-left" },
     ],
   }}
 />
 
 Nach Monat <InlineMath math="20" /> beträgt der Kontostand **genau** <InlineMath math="\text{Rp}5{.}800{.}000" />, also noch nicht mehr. Erst nach Monat <InlineMath math="21" /> liegt er über dem Ziel.
 
-Rinas Kontostand liegt also zum ersten Mal nach der Einzahlung im Monat <InlineMath math="21" /> über <InlineMath math="\text{Rp}5{.}800{.}000" />.
+## Fallen bei Summenformel und dem Wort mehr
 
-# Warum die anderen Antworten falsch sind
+Jede andere Antwort **verrutscht bei der Summenformel oder an der Zielgrenze**.
 
 - Monat <InlineMath math="20" /> ist der Moment, in dem der Kontostand das Ziel **genau erreicht**. Gefragt ist mehr als, dieser Monat reicht also noch nicht.
-- Monat <InlineMath math="16" /> nimmt als Kontostand <InlineMath math="n" /> mal die Einzahlung im Monat <InlineMath math="n" />, also <InlineMath math="20n^2+80n" />. Die frühen Einzahlungen sind kleiner, daher ist das zu viel.
-- Monat <InlineMath math="18" /> nimmt <InlineMath math="160" /> als erste Einzahlung. Das ist aber die Einzahlung im Monat <InlineMath math="4" />.
-- Monat <InlineMath math="23" /> rechnet mit <InlineMath math="\frac n2\left(a+(n-1)b\right)" />. Die Summenformel enthält <InlineMath math="2a" />, also erstes plus letztes Glied.
+- Monat <InlineMath math="16" /> nimmt als Kontostand <InlineMath math="n" /> mal die Einzahlung im Monat <InlineMath math="n" />, also <InlineMath math="20{.}000n^2+80{.}000n" />. Die frühen Einzahlungen sind kleiner, daher ist das zu viel.
+- Monat <InlineMath math="18" /> nimmt <InlineMath math="\text{Rp}160{.}000" /> als erste Einzahlung. Das ist aber die Einzahlung im Monat <InlineMath math="4" />.
+- Monat <InlineMath math="23" /> setzt nur <InlineMath math="a" /> in die Klammer der Summenformel. Die richtige Formel enthält <InlineMath math="2a+(n-1)b" />, also erstes plus letztes Glied.
+
+# Antwort
+
+**Rinas Kontostand liegt zum ersten Mal nach der Einzahlung im Monat <InlineMath math="21" /> über <InlineMath math="\text{Rp}5{.}800{.}000" />**. Nach Monat <InlineMath math="20" /> sind es genau <InlineMath math="\text{Rp}5{.}800{.}000" />, nach Monat <InlineMath math="21" /> schon <InlineMath math="\text{Rp}6{.}300{.}000" />.

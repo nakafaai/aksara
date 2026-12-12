@@ -1,14 +1,26 @@
-# Eine praktische Einheit
+# Gegeben
 
-Gefragt ist, wie viel Wasser noch hineinmuss, von einer Wasseroberfläche <InlineMath math="0{,}3\text{ m}" /> über der Kegelspitze bis zur Sicherheitslinie. Dieses Wasser füllt zwei Teile: **den Rest des Kegels über dem vorhandenen Wasser** und danach den Zylinder bis zur Sicherheitslinie.
+An diesem Morgen ist das Auslassrohr geschlossen, und **die Wasseroberfläche liegt <InlineMath math="0{,}3\text{ m}" /> über der Kegelspitze**. Der Tank besteht aus einem Zylinder mit <InlineMath math="1{,}4\text{ m}" /> Durchmesser und <InlineMath math="1{,}5\text{ m}" /> Höhe und einem umgedrehten Kegel von <InlineMath math="0{,}6\text{ m}" /> Höhe darunter. Die Sicherheitslinie liegt <InlineMath math="0{,}3\text{ m}" /> unter dem oberen Rand des Zylinders.
 
-Rechne in Dezimetern, denn <InlineMath math="1\text{ dm}^3=1" /> Liter. Der Radius ist <InlineMath math="r=7\text{ dm}" />, der Kegel ist <InlineMath math="6\text{ dm}" /> hoch, der Zylinder <InlineMath math="15\text{ dm}" />, und die Sicherheitslinie liegt <InlineMath math="3\text{ dm}" /> unter dem oberen Rand. Zylinder und Kegel haben dieselbe Grundfläche:
+# Gesucht
+
+Wie viele Liter Wasser hineingepumpt werden müssen, damit die Oberfläche genau die Sicherheitslinie erreicht.
+
+# Lösung
+
+> Bei ähnlichen Körpern ändert sich das Volumen mit der dritten Potenz des Größenverhältnisses. Wasser bis zur halben Kegelhöhe füllt nur ein Achtel des Kegels, nicht die Hälfte.
+
+Das gepumpte Wasser füllt zwei Teile: **den Rest des Kegels über dem vorhandenen Wasser** und danach den Zylinder bis zur Sicherheitslinie. Rechne beides in einer Einheit, die direkt Liter liefert.
+
+## Eine praktische Einheit
+
+**Rechne in Dezimetern**, denn <InlineMath math="1\text{ dm}^3=1" /> Liter. Der Radius ist <InlineMath math="r=7\text{ dm}" />, der Kegel ist <InlineMath math="6\text{ dm}" /> hoch, der Zylinder <InlineMath math="15\text{ dm}" />, und die Sicherheitslinie liegt <InlineMath math="3\text{ dm}" /> unter dem oberen Rand. Zylinder und Kegel haben dieselbe Grundfläche:
 
 <BlockMath math="\pi r^2=\frac{22}{7}\cdot7^2=154\text{ dm}^2" />
 
-# Der leere Teil des Kegels
+## Der leere Teil des Kegels
 
-Der volle Kegel fasst <InlineMath math="\tfrac13\cdot154\cdot6=308" /> Liter. Das vorhandene Wasser bildet einen kleinen Kegel mit <InlineMath math="3\text{ dm}" /> Höhe, also der halben Höhe des großen Kegels. Der kleine Kegel ist dem großen ähnlich, deshalb ist auch sein Radius halb so groß, <InlineMath math="3{,}5\text{ dm}" />. Weil Höhe und Radius beide mit <InlineMath math="\tfrac12" /> multipliziert werden, **wird das Volumen mit <InlineMath math="\left(\tfrac12\right)^3=\tfrac18" /> multipliziert**, nicht mit <InlineMath math="\tfrac12" />.
+Der volle Kegel fasst ein Drittel von <InlineMath math="154\cdot6" />, also <InlineMath math="308" /> Liter. Das vorhandene Wasser bildet einen kleinen Kegel mit <InlineMath math="3\text{ dm}" /> Höhe, also der halben Höhe des großen Kegels. Der kleine Kegel ist dem großen ähnlich, deshalb ist auch sein Radius halb so groß, <InlineMath math="3{,}5\text{ dm}" />. Weil Höhe und Radius beide mit <InlineMath math="\tfrac12" /> multipliziert werden, **wird das Volumen mit <InlineMath math="\left(\tfrac12\right)^3=\tfrac18" /> multipliziert**, nicht mit <InlineMath math="\tfrac12" />.
 
 <BlockMath math="\begin{aligned}
 V_{\text{Anfang}}&=\tfrac18\cdot308=38{,}5\text{ Liter} \\
@@ -47,23 +59,31 @@ V_{\text{Kegelrest}}&=308-38{,}5=269{,}5\text{ Liter}
   }}
 />
 
-# Der Zylinder bis zur Sicherheitslinie
+Die Abbildung zeigt, dass **das Anfangswasser nur die kleine Spitze des Kegels füllt**, fast der ganze Kegel und der Zylinder bis zur Sicherheitslinie müssen also noch gefüllt werden.
+
+## Der Zylinder bis zur Sicherheitslinie
 
 Im Zylinder steigt das Wasser vom Boden des Zylinders bis <InlineMath math="3\text{ dm}" /> unter den oberen Rand. **Das Wasser im Zylinder steht also nur <InlineMath math="15-3=12\text{ dm}" /> hoch**, nicht über die ganze Zylinderhöhe.
 
 <BlockMath math="V_{\text{Zylinder}}=154\cdot12=1{.}848\text{ Liter}" />
 
-# Die gesamte Pumpmenge
+## Die gesamte Pumpmenge
+
+Addiere **den leeren Teil des Kegels und den Zylinderteil**:
 
 <BlockMath math="269{,}5+1{.}848=2{.}117{,}5\text{ Liter}" />
 
 Prüf, ob das stimmt. Ein Tank, der bis zur Sicherheitslinie gefüllt ist, enthält <InlineMath math="308+1{.}848=2{.}156" /> Liter, und am Anfang waren <InlineMath math="38{,}5" /> Liter drin. Die Differenz ist <InlineMath math="2{.}156-38{,}5=2{.}117{,}5" /> Liter, **dasselbe Ergebnis**.
 
-Es müssen also <InlineMath math="2{.}117{,}5" /> Liter Wasser hineingepumpt werden.
+## Fallen bei Kegelvolumen und Füllgrenze
 
-# Warum die anderen Optionen falsch sind
+Jede andere Antwort **rechnet den Kegelteil oder die Wasserhöhe im Zylinder falsch**.
 
 - <InlineMath math="2{.}002" /> Liter nimmt an, dass Wasser bis zur halben Kegelhöhe das halbe Kegelvolumen füllt, also <InlineMath math="154" /> Liter. Bei ähnlichen Körpern **ändert sich das Volumen mit der dritten Potenz des Höhenverhältnisses**.
 - <InlineMath math="2{.}156" /> Liter vergisst, die <InlineMath math="38{,}5" /> Liter abzuziehen, die schon im Kegel sind.
 - <InlineMath math="2{.}579{,}5" /> Liter füllt den Zylinder bis zum oberen Rand, <InlineMath math="154\cdot15=2{.}310" /> Liter, obwohl das Wasser nur bis zur Sicherheitslinie reichen darf.
 - <InlineMath math="2{.}656{,}5" /> Liter vergisst den Faktor <InlineMath math="\tfrac13" /> beim Kegelvolumen. Dann zählt der Kegel <InlineMath math="924" /> Liter und der leere Teil <InlineMath math="924-115{,}5=808{,}5" /> Liter.
+
+# Antwort
+
+**Es müssen <InlineMath math="2{.}117{,}5" /> Liter hineingepumpt werden**, nämlich <InlineMath math="269{,}5" /> Liter für den Rest des Kegels und <InlineMath math="1{.}848" /> Liter für den Zylinder bis zur Sicherheitslinie.

@@ -1,6 +1,18 @@
-# A shortcut you need to check
+# Given
 
-The question asks for the time when Budi catches up with Andi. Two facts matter: Budi **leaves <InlineMath math="30" /> minutes later**, and Andi slows down after <InlineMath math="60\text{ km}" />, which is half of <InlineMath math="120\text{ km}" />.
+Town <InlineMath math="P" /> is <InlineMath math="120\text{ km}" /> from town <InlineMath math="Q" /> along one straight road. Andi leaves <InlineMath math="P" /> at 06:45 at <InlineMath math="48\text{ km/h}" />, and **after half the distance slows to <InlineMath math="36\text{ km/h}" />**. Budi leaves <InlineMath math="P" /> on the same road at 07:15 at a steady <InlineMath math="72\text{ km/h}" />.
+
+# Asked
+
+The time at which Budi catches up with Andi.
+
+# Solution
+
+> The speed difference shortcut only works while both speeds stay constant. First check whether the meeting point comes before any change of speed.
+
+Budi **leaves <InlineMath math="30" /> minutes later**, and Andi slows down after <InlineMath math="60\text{ km}" />. Try the speed difference shortcut, check whether its result still holds, and redo it in two stages if needed.
+
+## A shortcut you need to check
 
 When Budi leaves at 07:15, Andi has already driven half an hour at <InlineMath math="48\text{ km/h}" />:
 
@@ -8,9 +20,9 @@ When Budi leaves at 07:15, Andi has already driven half an hour at <InlineMath m
 
 If Andi kept <InlineMath math="48\text{ km/h}" />, the <InlineMath math="24\text{ km}" /> gap would close at <InlineMath math="72-48=24\text{ km/h}" />, so it'd take <InlineMath math="1" /> hour. They'd meet at 08:15, <InlineMath math="72\cdot1=72\text{ km}" /> from <InlineMath math="P" />. But <InlineMath math="72\text{ km}" /> is past <InlineMath math="60\text{ km}" />, where Andi slows down. **The shortcut's answer doesn't hold**, so redo it in two stages.
 
-# Where they are when Andi slows down
+## Where they are when Andi slows down
 
-Andi reaches <InlineMath math="60\text{ km}" /> after <InlineMath math="\frac{60}{48}=1.25" /> hours, that is <InlineMath math="1" /> hour <InlineMath math="15" /> minutes after 06:45, so at 08:00. By then Budi has driven <InlineMath math="45" /> minutes:
+Andi reaches <InlineMath math="60\text{ km}" /> after <InlineMath math="\tfrac{60}{48}" /> hours, that is <InlineMath math="1" /> hour <InlineMath math="15" /> minutes after 06:45, so at 08:00. By then Budi has driven <InlineMath math="45" /> minutes:
 
 <BlockMath math="\begin{aligned}
 \text{Budi's distance}&=72\cdot\tfrac{45}{60}=54\text{ km} \\
@@ -19,13 +31,20 @@ Andi reaches <InlineMath math="60\text{ km}" /> after <InlineMath math="\frac{60
 
 Budi is still behind, so **they meet after Andi has slowed down**.
 
-# Closing the last gap
+## Closing the last gap
 
 From 08:00, Andi drives at <InlineMath math="36\text{ km/h}" /> and Budi at <InlineMath math="72\text{ km/h}" />. The difference is <InlineMath math="36\text{ km/h}" />:
 
 <BlockMath math="t=\frac{6}{72-36}=\frac{6}{36}=\frac16\text{ h}=10\text{ min}" />
 
-That time counts from 08:00, so they meet at 08:10. Check the positions. Budi: <InlineMath math="54+72\cdot\frac16=66\text{ km}" />. Andi: <InlineMath math="60+36\cdot\frac16=66\text{ km}" />. **They match**, and it's still before <InlineMath math="Q" />.
+That time counts from 08:00, so they meet at 08:10. Check the positions.
+
+<BlockMath math="\begin{aligned}
+\text{Budi}&=54+72\cdot\tfrac16=66\text{ km} \\
+\text{Andi}&=60+36\cdot\tfrac16=66\text{ km}
+\end{aligned}" />
+
+**They match**, and it's still before <InlineMath math="Q" />.
 
 | Time | Andi's position | Budi's position |
 | --- | --- | --- |
@@ -69,11 +88,17 @@ Draw both positions against time. **Andi's line bends at <InlineMath math="60\te
   }}
 />
 
-So Budi catches Andi at 08:10.
+The real crossing is on the flat part of Andi's line, so **they meet at 08:10, <InlineMath math="66\text{ km}" /> from <InlineMath math="P" />**, not at 08:15.
 
-# Why the other options are wrong
+## Traps with start times and the change of speed
+
+Each other option **misuses a start time or the moment Andi slows down**.
 
 - 08:15 keeps Andi at <InlineMath math="48\text{ km/h}" />. The meeting point would be <InlineMath math="72\text{ km}" />, but Andi **has already slowed down at <InlineMath math="60\text{ km}" />**.
-- 07:55 uses <InlineMath math="36\text{ km/h}" /> from 07:15, which gives <InlineMath math="\frac{24}{36}\text{ h}=40\text{ min}" />. Andi only slows down at 08:00.
+- 07:55 uses <InlineMath math="36\text{ km/h}" /> from 07:15, which gives <InlineMath math="40\text{ min}" />, that is <InlineMath math="\tfrac{24}{36}" /> h. Andi only slows down at 08:00.
 - 07:40 adds Budi's driving time, <InlineMath math="55" /> minutes, to Andi's start time. Budi left at 07:15, not 06:45.
 - 08:40 adds Andi's driving time, <InlineMath math="85" /> minutes, to Budi's start time. Andi's time counts from 06:45.
+
+# Answer
+
+**Budi catches Andi at 08:10**. When Andi starts to slow down at 08:00, Budi is still <InlineMath math="6\text{ km}" /> behind, and the speed difference of <InlineMath math="36\text{ km/h}" /> closes that gap in <InlineMath math="10" /> minutes, <InlineMath math="66\text{ km}" /> from <InlineMath math="P" />.

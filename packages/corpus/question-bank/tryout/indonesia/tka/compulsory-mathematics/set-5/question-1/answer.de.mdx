@@ -1,6 +1,18 @@
-# Blätter pro Heft
+# Gegeben
 
-Gefragt sind die gesamten Druck- und Bindekosten für <InlineMath math="30" /> Hefte in einer Bestellung. Der Preis pro Blatt hängt von der Zahl der **Blätter** ab, nicht von der Zahl der Seiten. Rechne also zuerst Seiten in Blätter um.
+In **einer Bestellung** ordert eine Schule <InlineMath math="18" /> Hefte mit <InlineMath math="27" /> Seiten und <InlineMath math="12" /> Hefte mit <InlineMath math="41" /> Seiten, ohne zusätzliche Blätter. Jedes Heft wird beidseitig auf eigene Blätter gedruckt, der Blattpreis aus der Tabelle gilt für **alle** Blätter der Bestellung, und das Binden kostet <InlineMath math="\text{Rp}4{.}000" /> pro Heft.
+
+# Gesucht
+
+Die gesamten Druck- und Bindekosten dieser Bestellung.
+
+# Lösung
+
+> Wenn ein Preis von der Stückzahl abhängt, zähl in der Einheit, die die Preistabelle benutzt, hier in Blättern. Das Aufrunden pro Heft kann die Preisstufe der ganzen Bestellung ändern.
+
+Der Druckpreis hängt von der Zahl der **Blätter** ab, nicht von der Zahl der Seiten. Rechne zuerst die Seiten jedes Hefts in Blätter um, bestimm die Preisstufe und addiere dann die Bindekosten.
+
+## Blätter pro Heft
 
 Ein Blatt fasst <InlineMath math="2" /> Seiten, und jedes Heft bekommt eigene Blätter. Ein Heft mit ungerader Seitenzahl braucht für seine letzte Seite trotzdem ein ganzes Blatt, also **teilst du für jedes Heft durch <InlineMath math="2" /> und rundest auf**:
 
@@ -13,7 +25,7 @@ Zähle jetzt die Blätter aller Hefte der Bestellung zusammen:
 
 <BlockMath math="18\cdot14+12\cdot21=252+252=504\text{ Blätter}" />
 
-# Preis pro Blatt und Gesamtkosten
+## Preis pro Blatt und Gesamtkosten
 
 Die Bestellung hat <InlineMath math="504" /> Blätter, also <InlineMath math="500" /> oder mehr. Laut Tabelle kostet dann **jedes** Blatt der Bestellung <InlineMath math="\text{Rp}300" />, nicht nur die Blätter nach dem <InlineMath math="499" />. Blatt. Das Binden wird pro Heft berechnet, und es sind <InlineMath math="18+12=30" /> Hefte:
 
@@ -27,7 +39,7 @@ Zeichne die Druckkosten als Funktion der Blattzahl. **Der Graph fällt genau bei
 
 <MathVisual
   title={<>Druckkosten nach Blattzahl</>}
-  description={<>Die waagerechte Achse ist die Blattzahl, die senkrechte Achse die Druckkosten in tausend Rupiah. Der Graph besteht aus drei Geradenstücken durch den Ursprung: <InlineMath math="0{,}5n" /> bis <InlineMath math="199" /> Blatt, <InlineMath math="0{,}4n" /> von <InlineMath math="200" /> bis <InlineMath math="499" /> Blatt und <InlineMath math="0{,}3n" /> ab <InlineMath math="500" /> Blatt. Der Punkt <InlineMath math="(489,\ 195{,}6)" /> entsteht, wenn man zuerst die Seiten addiert, der Punkt <InlineMath math="(504,\ 151{,}2)" /> ist die richtige Rechnung.</>}
+  description={<>Die waagerechte Achse ist die Blattzahl, die senkrechte Achse die Druckkosten in Rupiah. Der Graph besteht aus drei Geradenstücken durch den Ursprung: <InlineMath math="500n" /> bis <InlineMath math="199" /> Blatt, <InlineMath math="400n" /> von <InlineMath math="200" /> bis <InlineMath math="499" /> Blatt und <InlineMath math="300n" /> ab <InlineMath math="500" /> Blatt. Der Punkt <InlineMath math="(489,\ 195{.}600)" /> entsteht, wenn man zuerst die Seiten addiert, der Punkt <InlineMath math="(504,\ 151{.}200)" /> ist die richtige Rechnung.</>}
   labels={{
     pages: <><InlineMath math="489" /> Blatt, falsch</>,
     sheets: <><InlineMath math="504" /> Blatt</>,
@@ -37,30 +49,38 @@ Zeichne die Druckkosten als Funktion der Blattzahl. **Der Graph fällt genau bei
     frame: {
       kind: "cartesian",
       x: { min: -10, max: 570 },
-      y: { min: -5, max: 215 },
+      y: { min: -5000, max: 215000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "low", kind: "function", appearance: "primary", formula: "0.5x", domain: { min: 0, max: 199 } },
-      { id: "mid", kind: "function", appearance: "primary", formula: "0.4x", domain: { min: 200, max: 499 } },
-      { id: "high", kind: "function", appearance: "primary", formula: "0.3x", domain: { min: 500, max: 560 } },
-      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195.6 } },
-      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151.2 } },
+      { id: "low", kind: "function", appearance: "primary", formula: "500x", domain: { min: 0, max: 199 } },
+      { id: "mid", kind: "function", appearance: "primary", formula: "400x", domain: { min: 200, max: 499 } },
+      { id: "high", kind: "function", appearance: "primary", formula: "300x", domain: { min: 500, max: 560 } },
+      { id: "pages", kind: "point", appearance: "warning", at: { x: 489, y: 195600 } },
+      { id: "sheets", kind: "point", appearance: "answer", at: { x: 504, y: 151200 } },
     ],
     labels: [
-      { key: "pages", objectId: "pages", at: { x: 489, y: 195.6 }, placement: "above-left" },
-      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151.2 }, placement: "below-right" },
+      { key: "pages", objectId: "pages", at: { x: 489, y: 195600 }, placement: "above-left" },
+      { key: "sheets", objectId: "sheets", at: { x: 504, y: 151200 }, placement: "below-right" },
     ],
   }}
 />
 
-Vergleiche das mit dem Zählen aller Seiten auf einmal: <InlineMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489" /> Blätter. Diese Zahl liegt in der Stufe <InlineMath math="\text{Rp}400" />. Die <InlineMath math="15" /> zusätzlichen Blätter kommen von den leeren Rückseiten der letzten Blätter, und genau sie heben die Bestellung in die günstigere Stufe.
+Vergleiche das mit dem Zählen aller Seiten auf einmal und einmaligem Halbieren.
 
-Die Bestellung kostet also insgesamt <InlineMath math="\text{Rp}271{.}200" />.
+<BlockMath math="\frac{18\cdot27+12\cdot41}{2}=\frac{978}{2}=489\text{ Blätter}" />
 
-# Warum die anderen Antworten falsch sind
+Diese Zahl liegt in der Stufe <InlineMath math="\text{Rp}400" />. Die <InlineMath math="15" /> zusätzlichen Blätter kommen von den leeren Rückseiten der letzten Blätter, und genau sie heben die Bestellung in die günstigere Stufe.
+
+## Fallen bei Blättern und Preisstufen
+
+Jede andere Antwort **zählt die Blätter falsch oder nutzt die Preisstufen falsch**.
 
 - <InlineMath math="\text{Rp}315{.}600" /> rechnet mit <InlineMath math="489" /> Blättern zu <InlineMath math="\text{Rp}400" />. Seiten verschiedener Hefte teilen sich kein Blatt, also **wird für jedes Heft einzeln aufgerundet**.
 - <InlineMath math="\text{Rp}321{.}600" /> behandelt die <InlineMath math="252" /> Blätter jeder Heftsorte wie zwei getrennte Bestellungen zu je <InlineMath math="\text{Rp}400" />. Die Stufe hängt aber von der Blattzahl einer Bestellung ab.
 - <InlineMath math="\text{Rp}341{.}000" /> liest die Stufen wie eine Treppe: die ersten <InlineMath math="199" /> Blätter zu <InlineMath math="\text{Rp}500" />, die nächsten <InlineMath math="300" /> zu <InlineMath math="\text{Rp}400" />, der Rest zu <InlineMath math="\text{Rp}300" />. Die Regel sagt etwas anderes: Ein Preis gilt für alle Blätter.
 - <InlineMath math="\text{Rp}413{.}400" /> zählt eine Seite als ein Blatt und kommt auf <InlineMath math="978" /> Blätter. Die Hefte werden beidseitig gedruckt, ein Blatt fasst also zwei Seiten.
+
+# Antwort
+
+**Die Bestellung kostet insgesamt <InlineMath math="\text{Rp}271{.}200" />**. Sie braucht <InlineMath math="504" /> Blätter, also kostet jedes Blatt <InlineMath math="\text{Rp}300" />, das ergibt <InlineMath math="\text{Rp}151{.}200" /> für den Druck plus <InlineMath math="\text{Rp}120{.}000" /> für das Binden von <InlineMath math="30" /> Heften.
