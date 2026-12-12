@@ -1,0 +1,59 @@
+# Diketahui
+
+Paduan itu bermassa jenis **<InlineMath math="850\text{ kg m}^{-3}" />**, dan salurannya selebar <InlineMath math="4{,}0\text{ cm}" /> dan setinggi <InlineMath math="1{,}0\text{ cm}" />. Sepanjang <InlineMath math="10\text{ cm}" /> saluran itu bekerja **medan vertikal <InlineMath math="0{,}50\text{ T}" />**, dan **arus <InlineMath math="500\text{ A}" /> melintasi cairan dari dinding ke dinding**. Ambil <InlineMath math="g=9{,}81\text{ m s}^{-2}" />.
+
+# Ditanyakan
+
+Beda tekanan yang dihasilkan pompa, tinggi paduan yang sanggup ditopang dalam pipa vertikal, dan arus yang dibutuhkan untuk menopang kolom <InlineMath math="4{,}5\text{ m}" /> bila salurannya setinggi <InlineMath math="2{,}0\text{ cm}" />.
+
+# Penyelesaian
+
+Bayangkan paduan cair itu sebagai kumpulan kawat halus yang melintang di saluran dari dinding ke dinding. Tiap kawat dialiri arus, dan arus dalam medan magnet **terdorong ke samping**. Di sini dorongan itu mengarah sepanjang saluran, jadi cairan terdorong tanpa satu pun bagian yang bergerak.
+
+> Panjang dalam <InlineMath math="F=BIL" /> adalah jarak yang ditempuh arus di dalam medan, yaitu lebar saluran, bukan panjang daerah medan.
+
+## Tekanan dari gaya magnet
+
+Gaya itu bekerja pada cairan yang mengisi saluran, jadi gaya terbagi pada **penampang yang dilalui cairan**, yaitu lebar kali tinggi:
+
+<BlockMath math="\begin{aligned}
+F&=BIw=0{,}50\times500\times0{,}040=10\text{ N}\\
+\Delta p&=\frac{F}{wh}=\frac{BI}{h}=\frac{0{,}50\times500}{0{,}010}=2{,}5\times10^{4}\text{ Pa}
+\end{aligned}" />
+
+Lebarnya saling coret, jadi **hanya tinggi saluran** yang tersisa di penyebut.
+
+## Kolom yang ditopang pompa
+
+Kolom paduan menekan ke bawah dengan <InlineMath math="\rho gH" /> di dasarnya, jadi pompa menopangnya selama **beda tekanannya sama dengan nilai itu**:
+
+<BlockMath math="H=\frac{\Delta p}{\rho g}=\frac{2{,}5\times10^{4}}{850\times9{,}81}=3{,}0\text{ m}" />
+
+## Arus untuk saluran yang lebih tinggi
+
+Grafik di bawah memplot tinggi kolom terhadap arus untuk kedua tinggi saluran. Lihat arus yang dibutuhkan tiap saluran untuk kolom <InlineMath math="4{,}5\text{ m}" />.
+
+<Chart
+  title={<>Kolom yang ditahan terhadap arus pompa</>}
+  description={<>Tingginya naik sebanding dengan arus. Saluran yang dua kali lebih tinggi butuh dua kali arus untuk kolom yang sama, jadi <InlineMath math="4{,}5\text{ m}" /> butuh <InlineMath math="750\text{ A}" /> di saluran lama tetapi <InlineMath math="1500\text{ A}" /> di saluran baru.</>}
+  categories={["0 A", "250 A", "500 A", "750 A", "1000 A", "1250 A", "1500 A"]}
+  series={[
+    { label: "Saluran setinggi 1,0 cm", mark: "line", values: [0.0, 1.5, 3.0, 4.5, 6.0, 7.5, 8.99] },
+    { label: "Saluran setinggi 2,0 cm", mark: "line", values: [0.0, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5] },
+  ]}
+  valueLabel="Tinggi kolom (m)"
+/>
+
+Pada saluran yang lebih tinggi, gaya yang sama tersebar pada **permukaan dua kali lebih luas**, jadi arus harus dua kali lipat. Selesaikan rumus tekanan untuk arus:
+
+<BlockMath math="I=\frac{\rho gHh}{B}=\frac{850\times9{,}81\times4{,}5\times0{,}020}{0{,}50}=1{,}50\times10^{3}\text{ A}" />
+
+## Jawaban yang memakai luas atau panjang yang keliru
+
+- Tekanan <InlineMath math="2{,}5\text{ kPa}" />, beserta <InlineMath math="0{,}30\text{ m}" /> dan <InlineMath math="7500\text{ A}" /> yang mengikutinya, membagi dengan **lantai saluran**, bukan penampangnya.
+- Tekanan <InlineMath math="6{,}3\text{ kPa}" />, beserta <InlineMath math="0{,}75\text{ m}" /> dan <InlineMath math="3000\text{ A}" /> yang mengikutinya, membiarkan arus mengalir naik melintasi tinggi, bukan melintasi lebar.
+- Arus <InlineMath math="750\text{ A}" /> mempertahankan tinggi saluran yang lama, lupa bahwa <InlineMath math="h" /> ada dalam <InlineMath math="\Delta p=BI/h" />.
+
+# Jawaban
+
+Pompa menghasilkan **<InlineMath math="25\text{ kPa}" />, cukup untuk menopang kolom paduan <InlineMath math="3{,}0\text{ m}" />, dan saluran setinggi <InlineMath math="2{,}0\text{ cm}" /> membutuhkan <InlineMath math="1500\text{ A}" />** untuk kolom <InlineMath math="4{,}5\text{ m}" />.

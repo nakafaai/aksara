@@ -1,26 +1,57 @@
-# Wasserstoff gibt Elektronen ab, also ist seine Elektrode der Minuspol
+# Gegeben
 
-Wasserstoff wird oxidiert, seine Elektrode gibt Elektronen in den Draht und **ist der Minuspol**. Jedes Wasserstoffmolekül gibt zwei Elektronen, jedes Sauerstoffmolekül nimmt vier, also verbraucht die Zelle doppelt so viel Wasserstoff wie Sauerstoff nach Volumen. Insgesamt verbrennt Wasserstoff zu Wasser.
+Eine alkalische Wasserstoff-Sauerstoff-Brennstoffzelle läuft mit einem **konstanten Strom von <InlineMath math="0{,}250\text{ A}" />**. Ihre Kartusche enthält **<InlineMath math="6{,}00\text{ dm}^3" /> Wasserstoff** bei Raumbedingungen, und den Sauerstoff nimmt sie aus **Luft mit <InlineMath math="20\%" /> Sauerstoff** nach Volumen. Die Faraday-Konstante ist <InlineMath math="96\,500\text{ C mol}^{-1}" />, das molare Volumen <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />, und Wasser hat <InlineMath math="M_r=18" />.
 
-<Chart
-  title={<>Verbrauchtes Gas für <InlineMath math="0{,}20\text{ mol}" /> Elektronen</>}
-  description={<>Die Zelle verbraucht <InlineMath math="2{,}4\text{ dm}^3" /> Wasserstoff und <InlineMath math="1{,}2\text{ dm}^3" /> Sauerstoff.</>}
-  bars="apart"
-  categories={["Wasserstoff", "Sauerstoff"]}
-  series={[
-    { label: "Volumen", mark: "bar", values: [2.4, 1.2] },
-  ]}
-  valueLabel="Volumen (dm³)"
-/>
+# Gesucht
+
+Wie lange eine Kartusche reicht, welches Luftvolumen die Zelle in dieser Zeit verbraucht und welche Masse Wasser insgesamt entsteht.
+
+# Lösung
+
+Denk an ein Auto mit vollem Tank auf einer langen Fahrt mit gleichbleibendem Tempo. Tankgröße und Tempo bestimmen, **wie lange die Fahrt dauert**. Hier ist der Wasserstoff der Tank, der Strom das Tempo, und der Sauerstoff kommt mit Luft verdünnt wie Saft mit Wasser.
+
+> Die Elektronen, die den Wasserstoff verlassen, sind dieselben, die beim Sauerstoff ankommen, also legt eine einzige Elektronenzahl Zeit, Luft und Wasser fest.
+
+## Eine Elektronenzahl für die ganze Zelle
+
+Die Kartusche enthält <InlineMath math="0{,}250\text{ mol}" /> Wasserstoff, und **jedes Wasserstoffmolekül gibt zwei Elektronen ab**, also fließen <InlineMath math="0{,}500\text{ mol}" /> Elektronen. Der Pluspol nimmt dieselben Elektronen auf, vier je Sauerstoffmolekül, und verbraucht so <InlineMath math="0{,}125\text{ mol}" /> oder <InlineMath math="3{,}00\text{ dm}^3" /> Sauerstoff.
+
+Die Rechnung unten macht aus dieser Elektronenzahl die Laufzeit, die angesaugte Luft und das übrige Wasser.
 
 <BlockMath math="\begin{aligned}
-e^-&=\tfrac{19{.}300}{96{.}500}=0{,}20\text{ mol}\\
-\text{H}_2&=\tfrac{0{,}20}{2}=0{,}10\text{ mol}=2{,}4\text{ dm}^3,\quad\text{O}_2=\tfrac{0{,}20}{4}=0{,}050\text{ mol}=1{,}2\text{ dm}^3\\
-2\text{H}_2+\text{O}_2&\rightarrow2\text{H}_2\text{O}\Rightarrow0{,}10\text{ mol}=1{,}8\text{ g}
+t&=\tfrac{2\times0{,}250\times96\,500}{0{,}250}=193\,000\text{ s}=53{,}6\text{ h}\\
+5\times V(\text{O}_2)&=5\times\tfrac{0{,}500}{4}\times24=15{,}0\text{ dm}^3,\quad m(\text{H}_2\text{O})=(0{,}500-0{,}250)\times18=4{,}50\text{ g}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Bei **<InlineMath math="0{,}250\text{ C}" /> pro Sekunde** reicht die Ladung <InlineMath math="193\,000\text{ s}" />, etwa <InlineMath math="53{,}6\text{ h}" />. Luft ist nur zu einem Fünftel Sauerstoff, also saugt die Zelle das Fünffache des Sauerstoffvolumens an, <InlineMath math="15{,}0\text{ dm}^3" /> Luft.
 
-- Am Pluspol nimmt Sauerstoff Elektronen auf. **Wasserstoff gibt Elektronen ab, also ist sein Pol negativ**.
-- Gleiche Volumen übersehen, dass Sauerstoff vier Elektronen nimmt, wo Wasserstoff zwei gibt.
-- <InlineMath math="4{,}8\text{ dm}^3" /> gibt jedem Wasserstoffmolekül ein Elektron, doch die Teilgleichung zeigt zwei.
+## Gebildetes und verbrauchtes Wasser
+
+Der Minuspol bildet zwei Wassermoleküle je Wasserstoffmolekül, aber der Pluspol **verbraucht zwei Wassermoleküle** je Sauerstoffmolekül. Das Diagramm vergleicht das Wasser an beiden Polen. Achte auf den Balken für den Rest.
+
+<Chart
+  title={<>Wasser auf beiden Seiten der Zelle</>}
+  description={<>Der Minuspol bildet doppelt so viel Wasser, wie der Pluspol verbraucht, also bleibt die Hälfte übrig.</>}
+  bars="apart"
+  categories={["Am Minuspol gebildet", "Am Pluspol verbraucht", "Übrig"]}
+  series={[
+    { label: "Wasser", mark: "bar", values: [9.0, 4.5, 4.5] },
+  ]}
+  valueLabel="Masse Wasser (g)"
+/>
+
+Der Minuspol bildet <InlineMath math="9{,}00\text{ g}" />, der Pluspol verbraucht <InlineMath math="4{,}50\text{ g}" />, und **<InlineMath math="4{,}50\text{ g}" /> Wasser** bleiben übrig. Addiert man beide Halbgleichungen so, dass sich die Elektronen wegheben, erhält man die Gesamtreaktion.
+
+<BlockMath math="2\text{H}_2+\text{O}_2\rightarrow2\text{H}_2\text{O}" />
+
+Je Wasserstoffmolekül entsteht ein Wassermolekül, also liefern <InlineMath math="0{,}250\text{ mol}" /> Wasserstoff <InlineMath math="0{,}250\text{ mol}" /> Wasser, dieselben <InlineMath math="4{,}50\text{ g}" />.
+
+## Zeilen mit falscher Elektronenzahl oder falscher Luftmenge
+
+- Die Zeile mit <InlineMath math="26{,}8\text{ h}" /> gibt jedem Wasserstoffmolekül **ein Elektron statt zwei** und halbiert so die Ladung.
+- Die Zeile mit <InlineMath math="3{,}00\text{ dm}^3" /> nennt das Volumen des reinen Sauerstoffs, nicht der Luft, die ihn trägt.
+- Die Zeile mit <InlineMath math="9{,}00\text{ g}" /> zählt nur das Wasser vom Minuspol und vergisst das Wasser, das der Pluspol verbraucht.
+
+# Antwort
+
+Eine Kartusche reicht **etwa <InlineMath math="53{,}6\text{ h}" />**, die Zelle verbraucht **<InlineMath math="15{,}0\text{ dm}^3" /> Luft**, und insgesamt entstehen **<InlineMath math="4{,}50\text{ g}" /> Wasser**.

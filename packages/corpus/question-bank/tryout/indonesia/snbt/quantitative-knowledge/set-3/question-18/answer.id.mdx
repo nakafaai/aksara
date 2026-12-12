@@ -1,6 +1,20 @@
+# Diketahui
+
+Kurir berjalan di kisi jalan dari <InlineMath math="A(0,0)" /> ke <InlineMath math="B(6,4)" /> lewat lintasan terpendek, jadi setiap langkah ke kanan atau ke atas satu ruas. Kurir **wajib melewati <InlineMath math="P(2,1)" />**.
+
+**Ruas jalan** dari <InlineMath math="(3,2)" /> ke <InlineMath math="(4,2)" /> ditutup, tetapi **kedua persimpangannya tetap boleh dilewati**.
+
+# Ditanyakan
+
+Banyak lintasan terpendek berbeda yang dapat dipilih kurir.
+
+# Penyelesaian
+
+> Yang dilarang adalah satu langkah tertentu, yaitu belok kanan dari <InlineMath math="(3,2)" /> ke <InlineMath math="(4,2)" />, jadi yang dikurangkan hanya lintasan yang benar-benar memakai langkah itu.
+
 Hitung dulu semua lintasan yang melewati <InlineMath math="P" />, lalu kurangkan lintasan yang memakai ruas tertutup. Yang ditutup adalah **ruas jalan, bukan persimpangan**, jadi lintasan yang hanya singgah di <InlineMath math="(3,2)" /> atau <InlineMath math="(4,2)" /> tetap boleh.
 
-# Lintasan yang melewati titik P
+## Lintasan yang melewati titik P
 
 Lintasan terpendek dari satu titik ke titik lain terdiri atas sejumlah langkah ke kanan dan ke atas, dan banyaknya sama dengan **banyak cara memilih posisi langkah ke atas**. Setiap bagian pertama dapat disambung dengan setiap bagian kedua, jadi kalikan.
 
@@ -10,7 +24,7 @@ P\to B&:\ 4 \text{ kanan},\ 3 \text{ atas},\quad \binom{7}{3}=35\\
 \text{melewati } P&:\ 3\cdot 35=105
 \end{aligned}" />
 
-# Lintasan yang memakai ruas tertutup
+## Lintasan yang memakai ruas tertutup
 
 Lintasan memakai ruas tertutup jika ia melangkah dari <InlineMath math="(3,2)" /> langsung ke <InlineMath math="(4,2)" />. Pecah lintasan seperti itu menjadi tiga bagian dan **kalikan banyak cara setiap bagian**.
 
@@ -47,6 +61,8 @@ Gambar berikut menandai ruas yang ditutup dan satu lintasan yang masih boleh. Li
   }}
 />
 
+Lintasan pada gambar selamat karena naik di <InlineMath math="(3,2)" />. Yang terlarang justru lintasan yang **belok ke kanan tepat di titik itu**, dan banyaknya dihitung dengan memecahnya di kedua ujung ruas tertutup.
+
 <BlockMath math="\begin{aligned}
 A\to P&:\ 3\\
 P\to(3,2)&:\ 1 \text{ kanan},\ 1 \text{ atas},\quad \binom{2}{1}=2\\
@@ -56,12 +72,28 @@ P\to(3,2)&:\ 1 \text{ kanan},\ 1 \text{ atas},\quad \binom{2}{1}=2\\
 
 Banyak lintasan yang boleh dipilih adalah <InlineMath math="105-36=69" />.
 
-# Memeriksa dengan cara lain
+## Memeriksa dengan cara lain
 
-Bagi lintasan yang melewati <InlineMath math="P" /> menurut apakah ia singgah di <InlineMath math="(3,2)" />. Lintasan yang singgah di <InlineMath math="(3,2)" /> ada <InlineMath math="3\cdot 2\cdot\binom{5}{2}=60" />, jadi yang tidak singgah ada <InlineMath math="105-60=45" />, dan semuanya aman. Dari <InlineMath math="(3,2)" />, lintasan yang aman **harus naik dulu ke <InlineMath math="(3,3)" />**, lalu menuju <InlineMath math="B" /> dengan <InlineMath math="\binom{4}{1}=4" /> cara, jadi ada <InlineMath math="3\cdot 2\cdot 4=24" /> lintasan aman yang singgah di <InlineMath math="(3,2)" />. Totalnya <InlineMath math="45+24=69" />, sama dengan hasil tadi.
+Bagi lintasan yang melewati <InlineMath math="P" /> menurut apakah ia singgah di <InlineMath math="(3,2)" />. Lintasan yang tidak singgah di sana pasti aman. Lintasan yang singgah hanya aman kalau **naik dulu ke <InlineMath math="(3,3)" />**, lalu menuju <InlineMath math="B" /> dengan <InlineMath math="\binom{4}{1}=4" /> cara.
 
-# Memeriksa pilihan lain
+<BlockMath math="\begin{aligned}
+\text{singgah di } (3,2)&:\ 3\cdot 2\cdot\binom{5}{2}=60\\
+\text{tidak singgah}&:\ 105-60=45\\
+\text{singgah lalu naik}&:\ 3\cdot 2\cdot\binom{4}{1}=24\\
+\text{aman}&:\ 45+24=69
+\end{aligned}" />
 
-Pilihan <InlineMath math="105" /> **mengabaikan ruas yang ditutup**. Pilihan <InlineMath math="36" /> berhenti pada banyak lintasan yang harus dibuang. Pilihan <InlineMath math="45" /> muncul kalau persimpangan <InlineMath math="(3,2)" /> dianggap ikut ditutup, atau kalau yang dikurangkan adalah semua <InlineMath math="10\cdot 6=60" /> lintasan dari <InlineMath math="A" /> yang memakai ruas itu, termasuk yang tidak melewati <InlineMath math="P" />. Pilihan <InlineMath math="51" /> muncul kalau persimpangan <InlineMath math="(4,2)" /> dianggap ditutup, sehingga yang dibuang <InlineMath math="3\cdot 3\cdot 6=54" /> lintasan.
+Totalnya sama dengan hasil tadi.
 
-Jadi, kurir itu dapat memilih <InlineMath math="69" /> lintasan terpendek yang berbeda.
+## Memeriksa pilihan lain
+
+Pilihan yang salah muncul dari lupa mengurangkan, berhenti terlalu cepat, atau menutup lebih banyak daripada satu ruas.
+
+- Pilihan <InlineMath math="105" /> **mengabaikan ruas yang ditutup**.
+- Pilihan <InlineMath math="36" /> berhenti pada banyak lintasan yang harus dibuang.
+- Pilihan <InlineMath math="45" /> muncul kalau persimpangan <InlineMath math="(3,2)" /> dianggap ikut ditutup, atau kalau yang dikurangkan adalah semua <InlineMath math="10\cdot 6=60" /> lintasan dari <InlineMath math="A" /> yang memakai ruas itu, termasuk yang tidak melewati <InlineMath math="P" />.
+- Pilihan <InlineMath math="51" /> muncul kalau persimpangan <InlineMath math="(4,2)" /> dianggap ditutup, sehingga ada <InlineMath math="54" /> lintasan yang dibuang.
+
+# Jawaban
+
+**Kurir dapat memilih <InlineMath math="69" /> lintasan terpendek berbeda yang melewati <InlineMath math="P" /> tanpa memakai ruas yang ditutup**.

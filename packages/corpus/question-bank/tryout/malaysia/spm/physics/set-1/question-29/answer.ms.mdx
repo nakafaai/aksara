@@ -1,8 +1,67 @@
-# Rintangan berkesan berubah, jadi pembahagian voltan berubah
+# Diberi
 
-Kecerahan mentol mengikut kuasanya, <InlineMath math="P=\dfrac{V^2}{R}" />. Apabila <InlineMath math="L_3" /> putus, hanya <InlineMath math="L_2" /> yang tinggal dalam cabang selari, jadi **rintangan berkesan bertambah dan arus daripada bateri berkurang**. Bandingkan voltan merentasi setiap mentol sebelum dan selepas.
+Sebuah bateri <InlineMath math="6.0\text{ V}" /> dengan rintangan dalam yang boleh diabaikan menghidupkan **mentol <InlineMath math="L_1" /> berintangan <InlineMath math="4.0\,\Omega" /> yang bersiri dengan sepasang mentol selari**, iaitu <InlineMath math="L_2" /> berintangan <InlineMath math="6.0\,\Omega" /> dan <InlineMath math="L_3" /> berintangan <InlineMath math="12\,\Omega" />. Rintangan kekal tetap, kemudian **filamen <InlineMath math="L_3" /> putus**.
 
-Putuskan <InlineMath math="L_3" /> dalam makmal. Bahagian selari kehilangan satu laluan, jadi rintangannya bertambah, jumlah arus berkurang, dan bahagian voltan beralih kepada <InlineMath math="L_2" />.
+# Ditanya
+
+Perubahan kecerahan mentol <InlineMath math="L_1" /> dan <InlineMath math="L_2" /> selepas filamen <InlineMath math="L_3" /> putus.
+
+# Penyelesaian
+
+Bayangkan jalan yang melalui sebuah plaza tol, kemudian bercabang menjadi dua lorong. Tutup satu lorong, dan **lebih sedikit kereta melepasi plaza tol** setiap minit, tetapi lorong yang masih dibuka membawa lebih banyak kereta daripada sebelumnya. Mentol <InlineMath math="L_1" /> ialah plaza tol, dan <InlineMath math="L_2" /> ialah lorong yang kekal dibuka.
+
+> Kecerahan mentol mengikut kuasanya, jadi bandingkan beza keupayaan merentasi setiap mentol sebelum dan selepas, bukan arus jumlah sahaja.
+
+## Sebelum filamen putus
+
+Gabungkan pasangan selari dahulu, kemudian tambah <InlineMath math="L_1" /> dan bahagikan <InlineMath math="6.0\text{ V}" /> menggunakan **hukum Ohm**.
+
+<BlockMath math="\begin{aligned}
+R_{\parallel}&=\frac{6.0\times12}{6.0+12}=4.0\,\Omega\\
+I&=\frac{6.0}{4.0+4.0}=0.75\text{ A}\\
+V_1&=0.75\times4.0=3.0\text{ V},\quad V_2=6.0-3.0=3.0\text{ V}
+\end{aligned}" />
+
+Voltan <InlineMath math="6.0\text{ V}" /> itu terbahagi sama rata, kerana <InlineMath math="L_1" /> dan pasangan selari masing-masing berintangan <InlineMath math="4.0\,\Omega" />.
+
+## Selepas filamen putus
+
+Apabila <InlineMath math="L_3" /> putus, hanya <InlineMath math="L_2" /> yang tinggal dalam cabang itu, jadi litar menjadi **dua mentol bersiri**.
+
+<BlockMath math="\begin{aligned}
+R&=4.0+6.0=10\,\Omega\\
+I&=\frac{6.0}{10}=0.60\text{ A}\\
+V_1&=0.60\times4.0=2.4\text{ V},\quad V_2=0.60\times6.0=3.6\text{ V}
+\end{aligned}" />
+
+Cabang itu kini mempunyai rintangan yang lebih besar, jadi cabang itu mengambil bahagian <InlineMath math="6.0\text{ V}" /> yang lebih besar.
+
+## Membandingkan kuasa setiap mentol
+
+Kecerahan mengikut kuasa, jadi kira kuasa setiap mentol daripada beza keupayaannya sebelum dan selepas filamen putus.
+
+<BlockMath math="\begin{aligned}
+P_1&=\frac{3.0^2}{4.0}=2.25\text{ W}\ \rightarrow\ \frac{2.4^2}{4.0}=1.44\text{ W}\\
+P_2&=\frac{3.0^2}{6.0}=1.5\text{ W}\ \rightarrow\ \frac{3.6^2}{6.0}=2.16\text{ W}
+\end{aligned}" />
+
+Carta di bawah meletakkan kuasa-kuasa itu bersebelahan. Bandingkan dua bar bagi setiap mentol.
+
+<Chart
+  title={<>Kuasa mentol sebelum dan selepas putus</>}
+  description={<>Carta bar kuasa. Mentol <InlineMath math="L_1" /> turun dari <InlineMath math="2.25" /> kepada <InlineMath math="1.44\text{ W}" /> dan mentol <InlineMath math="L_2" /> naik dari <InlineMath math="1.5" /> kepada <InlineMath math="2.16\text{ W}" /> apabila filamen <InlineMath math="L_3" /> putus.</>}
+  bars="apart"
+  categories={["Mentol L1", "Mentol L2"]}
+  series={[
+    { label: "Sebelum putus", mark: "bar", values: [2.25, 1.5] },
+    { label: "Selepas putus", mark: "bar", values: [1.44, 2.16] },
+  ]}
+  valueLabel="Kuasa (W)"
+/>
+
+Bar <InlineMath math="L_1" /> turun manakala **bar <InlineMath math="L_2" /> naik**, jadi kedua-dua mentol berubah ke arah yang bertentangan.
+
+Putuskan <InlineMath math="L_3" /> dalam makmal di bawah dan perhatikan cahaya dua mentol yang lain.
 
 <BulbNetworkLab
   title={<>Apabila filamen L3 putus</>}
@@ -18,29 +77,14 @@ Putuskan <InlineMath math="L_3" /> dalam makmal. Bahagian selari kehilangan satu
   series={4}
 />
 
-<BlockMath math="\begin{aligned}
-\text{sebelum: }&R_{\parallel}=\frac{6\times12}{6+12}=4.0\,\Omega,\ I=\frac{6.0}{8.0}=0.75\text{ A},\ V_1=3.0\text{ V},\ V_2=3.0\text{ V}\\
-\text{selepas: }&R=4.0+6.0=10\,\Omega,\ I=\frac{6.0}{10}=0.60\text{ A},\ V_1=2.4\text{ V},\ V_2=3.6\text{ V}
-\end{aligned}" />
+Mentol <InlineMath math="L_1" /> menjadi malap manakala <InlineMath math="L_2" /> menyala lebih cerah, tepat seperti yang diramalkan oleh kuasanya.
 
-Bandingkan kuasa setiap mentol sebelum dan selepas filamen putus. Bar <InlineMath math="L_1" /> turun dan bar <InlineMath math="L_2" /> naik, kerana lebih banyak daripada <InlineMath math="6.0\text{ V}" /> itu kini jatuh merentasi cabang yang mengandungi <InlineMath math="L_2" />.
+## Menilai dengan arus jumlah sahaja
 
-<Chart
-  title={<>Kuasa mentol sebelum dan selepas putus</>}
-  description={<>Carta bar kuasa. Mentol <InlineMath math="L_1" /> turun dari <InlineMath math="2.25" /> kepada <InlineMath math="1.44\text{ W}" /> dan mentol <InlineMath math="L_2" /> naik dari <InlineMath math="1.5" /> kepada <InlineMath math="2.16\text{ W}" /> apabila filamen <InlineMath math="L_3" /> putus.</>}
-  bars="apart"
-  categories={["Mentol L1", "Mentol L2"]}
-  series={[
-    { label: "Sebelum putus", mark: "bar", values: [2.25, 1.5] },
-    { label: "Selepas putus", mark: "bar", values: [1.44, 2.16] },
-  ]}
-  valueLabel="Kuasa (W)"
-/>
+- Kedua-duanya malap hanya melihat arus jumlah yang berkurang, sedangkan **beza keupayaan merentasi <InlineMath math="L_2" /> bertambah** kerana <InlineMath math="L_1" /> kini mengambil bahagian yang lebih kecil.
+- Kedua-duanya cerah menganggap kehilangan satu mentol menghantar lebih banyak arus kepada setiap mentol lain, sedangkan arus jumlah turun daripada <InlineMath math="0.75\text{ A}" /> kepada <InlineMath math="0.60\text{ A}" />.
+- Tidak berubah menganggap cabang selari itu disambung terus merentasi bateri, sedangkan cabang itu bersiri dengan <InlineMath math="L_1" />.
 
-Voltan merentasi <InlineMath math="L_1" /> turun daripada <InlineMath math="3.0" /> kepada <InlineMath math="2.4\text{ V}" />, jadi kuasanya turun daripada <InlineMath math="2.25" /> kepada <InlineMath math="1.44\text{ W}" />. Voltan merentasi <InlineMath math="L_2" /> naik daripada <InlineMath math="3.0" /> kepada <InlineMath math="3.6\text{ V}" />, jadi kuasanya naik daripada <InlineMath math="1.5" /> kepada <InlineMath math="2.16\text{ W}" />. Jadi, <InlineMath math="L_1" /> menjadi malap dan <InlineMath math="L_2" /> menjadi lebih cerah.
+# Jawapan
 
-# Kenapa pilihan lain salah
-
-- Kedua-duanya malap hanya melihat arus jumlah yang berkurang, sedangkan **voltan merentasi <InlineMath math="L_2" /> sebenarnya naik** kerana <InlineMath math="L_1" /> mengambil bahagian voltan yang lebih kecil.
-- Kedua-duanya cerah menganggap kehilangan satu mentol menghantar lebih banyak arus kepada mentol lain, sedangkan arus jumlah berkurang.
-- Tidak berubah menganggap cabang selari itu bebas, sedangkan cabang itu bersiri dengan <InlineMath math="L_1" />.
+Selepas filamen <InlineMath math="L_3" /> putus, **<InlineMath math="L_1" /> menjadi malap kerana kuasanya turun kepada <InlineMath math="1.44\text{ W}" />, dan <InlineMath math="L_2" /> menjadi lebih cerah kerana kuasanya naik kepada <InlineMath math="2.16\text{ W}" />**.

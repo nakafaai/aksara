@@ -1,6 +1,20 @@
+# Given
+
+Points <InlineMath math="A" /> to <InlineMath math="F" /> are the vertices of a regular hexagon, and <InlineMath math="O" /> is its centre. Three different points are chosen from these seven, and **every choice of three points is equally likely**.
+
+The target is a choice that forms a triangle with **<InlineMath math="O" /> strictly inside**, not on a side and not a vertex.
+
+# Asked
+
+The probability that the three chosen points form a triangle containing <InlineMath math="O" /> in its interior.
+
+# Solution
+
+> Collinear choices and choices that put <InlineMath math="O" /> on a side still belong to the sample space, so keep them in the denominator even though they never count in the numerator.
+
 The sample space is every choice of three points from the seven, including choices that **don't form a triangle**. The plan: count the sample space, then sort each choice by where <InlineMath math="O" /> sits relative to its triangle.
 
-# The size of the sample space
+## The size of the sample space
 
 The order of choosing doesn't matter, so the number of choices is a combination.
 
@@ -8,11 +22,11 @@ The order of choosing doesn't matter, so the number of choices is a combination.
 
 These <InlineMath math="35" /> choices are equally likely, so the probability will be **the number of suitable choices divided by <InlineMath math="35" />**.
 
-# Choices that include the centre
+## Choices that include the centre
 
 There are <InlineMath math="\binom{6}{2}=15" /> choices containing <InlineMath math="O" /> and two vertices. Three of them are collinear, namely <InlineMath math="O" /> with an opposite pair <InlineMath math="A" /> and <InlineMath math="D" />, <InlineMath math="B" /> and <InlineMath math="E" />, or <InlineMath math="C" /> and <InlineMath math="F" />, so they don't form a triangle. The other <InlineMath math="12" /> are triangles that **make <InlineMath math="O" /> a vertex**, not a point inside. None of these <InlineMath math="15" /> choices works.
 
-# Choices of three vertices
+## Choices of three vertices
 
 There are <InlineMath math="\binom{6}{3}=20" /> triangles whose vertices come from the hexagon. Group them by their sides.
 
@@ -61,14 +75,27 @@ The hexagon below shows all three types. The long diagonal <InlineMath math="AD"
   }}
 />
 
-# The probability and a check
+In the figure, <InlineMath math="O" /> sits in the middle of the star, enclosed by triangles <InlineMath math="ACE" /> and <InlineMath math="BDF" />, yet it lies right on the line <InlineMath math="AD" />. So of the <InlineMath math="20" /> vertex triangles, **only <InlineMath math="2" /> work**.
+
+## The probability and a check
+
+Of the <InlineMath math="35" /> equally likely choices, <InlineMath math="2" /> work.
 
 <BlockMath math="P=\frac{2}{35}" />
 
-Check that every choice is counted: <InlineMath math="3" /> collinear choices, <InlineMath math="12" /> with <InlineMath math="O" /> as a vertex, <InlineMath math="12" /> with <InlineMath math="O" /> on a side, <InlineMath math="6" /> with <InlineMath math="O" /> outside, and <InlineMath math="2" /> with <InlineMath math="O" /> inside. The total is <InlineMath math="3+12+12+6+2=35" />, **the same as the sample space**.
+Check that every choice is counted: <InlineMath math="3" /> collinear choices, <InlineMath math="12" /> with <InlineMath math="O" /> as a vertex, <InlineMath math="12" /> with <InlineMath math="O" /> on a side, <InlineMath math="6" /> with <InlineMath math="O" /> outside, and <InlineMath math="2" /> with <InlineMath math="O" /> inside. The five groups add up to **the same as the sample space**.
 
-# Checking the other options
+<BlockMath math="3+12+12+6+2=35" />
 
-The option <InlineMath math="\tfrac{1}{10}=\tfrac{2}{20}" /> uses only the <InlineMath math="20" /> vertex triangles and **forgets that <InlineMath math="O" /> can be chosen too**. The option <InlineMath math="\tfrac{1}{16}=\tfrac{2}{32}" /> removes the <InlineMath math="3" /> collinear choices from the sample space, even though those choices can still happen. The option <InlineMath math="\tfrac{2}{5}=\tfrac{14}{35}" /> also counts the <InlineMath math="12" /> triangles with <InlineMath math="O" /> on a side. The option <InlineMath math="\tfrac{26}{35}" /> counts every triangle that touches <InlineMath math="O" />, that is <InlineMath math="2+12+12" />.
+## Checking the other options
 
-So the probability that the triangle contains <InlineMath math="O" /> in its interior is <InlineMath math="\tfrac{2}{35}" />.
+The numerator <InlineMath math="2" /> rarely goes wrong, so most wrong options come from a wrong denominator or from loosening what "inside" means.
+
+- The option <InlineMath math="\tfrac{1}{10}=\tfrac{2}{20}" /> uses only the <InlineMath math="20" /> vertex triangles and **forgets that <InlineMath math="O" /> can be chosen too**.
+- The option <InlineMath math="\tfrac{1}{16}=\tfrac{2}{32}" /> removes the <InlineMath math="3" /> collinear choices from the sample space, even though those choices can still happen.
+- The option <InlineMath math="\tfrac{2}{5}=\tfrac{14}{35}" /> also counts the <InlineMath math="12" /> triangles with <InlineMath math="O" /> on a side.
+- The option <InlineMath math="\tfrac{26}{35}" /> counts every triangle that touches <InlineMath math="O" />, that is <InlineMath math="2+12+12" />.
+
+# Answer
+
+**The probability that the three chosen points form a triangle with <InlineMath math="O" /> in its interior is <InlineMath math="\tfrac{2}{35}" />**.

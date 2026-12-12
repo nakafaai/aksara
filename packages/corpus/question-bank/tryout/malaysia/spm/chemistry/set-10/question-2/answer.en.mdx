@@ -1,0 +1,61 @@
+# Given
+
+Natural chlorine is <InlineMath math="75\%" /> <InlineMath math="^{35}\text{Cl}" /> and <InlineMath math="25\%" /> <InlineMath math="^{37}\text{Cl}" />, and **the two atoms in each molecule are picked at random**. A mass of **<InlineMath math="7.10\text{ g}" /> of this chlorine reacts completely** with hydrogen, and <InlineMath math="\text{H}=1" />.
+
+# Asked
+
+The relative atomic mass of chlorine, the percentage of molecules with relative molecular mass <InlineMath math="72" />, and the mass of <InlineMath math="\text{H}^{37}\text{Cl}" /> that forms.
+
+# Solution
+
+Picture a jar of sweets where three in every four are red and one is blue. Pull out two at random and a mixed pair comes from **red then blue or blue then red**, two separate routes. Chlorine atoms pair up into molecules in the same way.
+
+> A weighted average multiplies each isotope mass by how common it is, and a pair of two different atoms always counts both orders.
+
+## From isotope shares to molecules
+
+The atomic mass weights each isotope by its share, and **the mixed molecule of mass <InlineMath math="72" /> has two orders**:
+
+<BlockMath math="\begin{aligned}
+A_r&=0.75\times35+0.25\times37=35.5\\
+P(70)&=0.75\times0.75=0.5625\\
+P(72)&=2\times0.75\times0.25=0.375\\
+P(74)&=0.25\times0.25=0.0625
+\end{aligned}" />
+
+The chart below shows the share of each kind of molecule. Compare the mixed pair with the two pure pairs.
+
+<Chart
+  title={<>Share of each kind of molecule</>}
+  description={<>Molecules of mass <InlineMath math="70" /> make up <InlineMath math="56.25\%" />, mass <InlineMath math="72" /> make up <InlineMath math="37.5\%" />, and mass <InlineMath math="74" /> make up <InlineMath math="6.25\%" />.</>}
+  bars="apart"
+  categories={["Lighter pair", "Mixed pair", "Heavier pair"]}
+  series={[
+    { label: "Share", mark: "bar", values: [56.25, 37.5, 6.25] },
+  ]}
+  valueLabel="Share (%)"
+/>
+
+The three shares add up to <InlineMath math="100\%" /> only because **both orders of the mixed pair count**. With one order the mixed pair falls to <InlineMath math="18.75\%" /> and the total to <InlineMath math="81.25\%" />, so a molecule would go missing.
+
+## From chlorine gas to hydrogen chloride
+
+Each chlorine molecule gives two hydrogen chloride molecules, so **every chlorine atom ends up in its own <InlineMath math="\text{HCl}" />**, and a quarter of those atoms are <InlineMath math="^{37}\text{Cl}" />:
+
+<BlockMath math="\begin{aligned}
+\text{H}_2+\text{Cl}_2&\rightarrow2\text{HCl}\\
+n(\text{Cl}_2)&=\frac{7.10}{71}=0.100\text{ mol}\\
+n(\text{HCl})&=2\times0.100=0.200\text{ mol}\\
+n(\text{H}^{37}\text{Cl})&=0.25\times0.200=0.0500\text{ mol}\\
+m(\text{H}^{37}\text{Cl})&=0.0500\times38=1.90\text{ g}
+\end{aligned}" />
+
+## Where the chlorine count slips
+
+- <InlineMath math="36.0" /> averages <InlineMath math="35" /> and <InlineMath math="37" /> as if **the two isotopes were equally common**.
+- <InlineMath math="18.75\%" /> counts the mixed molecule in only one order and loses half of it.
+- <InlineMath math="0.950\text{ g}" /> gives each chlorine molecule one hydrogen chloride, but the equation gives two.
+
+# Answer
+
+Chlorine has a relative atomic mass of **<InlineMath math="35.5" />**, **<InlineMath math="37.5\%" /> of the molecules** have a relative molecular mass of <InlineMath math="72" />, and **<InlineMath math="1.90\text{ g}" /> of <InlineMath math="\text{H}^{37}\text{Cl}" />** forms.

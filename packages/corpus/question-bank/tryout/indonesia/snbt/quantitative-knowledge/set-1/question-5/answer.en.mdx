@@ -1,6 +1,22 @@
+# Given
+
+The problem gives one fraction inequality whose numerator and denominator are products of several factors.
+
+<BlockMath math="\frac{\left(x^2-12x+36\right)\left(x^2+2x-3\right)(x-7)}{\left(x^2+7x+12\right)(x-9)}\le0" />
+
+The sign is **<InlineMath math="\le" />**, so any <InlineMath math="x" /> that makes the fraction exactly zero also counts. Only the **integers** that keep the fraction defined are added up.
+
+# Asked
+
+The sum of all integers <InlineMath math="x" /> that satisfy the inequality.
+
+# Solution
+
+> Cancelling a factor that appears above and below the fraction bar does not remove the denominator's condition, so <InlineMath math="x=-3" /> stays forbidden even though the simplified form is defined there.
+
 You're looking for every integer that makes the fraction zero or negative, and then adding them up. There are two traps: one factor **shows up in both the numerator and the denominator**, and one factor is a square. The plan: factor everything, note what the denominator forbids, study the signs, and then collect the integers.
 
-# Factoring and noting the conditions
+## Factoring and noting the conditions
 
 Factor each quadratic.
 
@@ -14,9 +30,11 @@ The denominator can't be zero, so <InlineMath math="x\neq-3" />, <InlineMath mat
 
 <BlockMath math="\frac{(x-6)^2(x-1)(x-7)}{(x+4)(x-9)}\le0,\qquad x\neq-3" />
 
-# Studying the signs
+## Studying the signs
 
-The factor <InlineMath math="(x-6)^2" /> is never negative. At <InlineMath math="x=6" />, it's zero, so the whole fraction equals <InlineMath math="0" />, and <InlineMath math="0\le0" /> is true. So **<InlineMath math="x=6" /> is a solution on its own**. For <InlineMath math="x\neq6" />, that factor is positive, so the sign of the fraction depends only on <InlineMath math="\frac{(x-1)(x-7)}{(x+4)(x-9)}" />.
+The factor <InlineMath math="(x-6)^2" /> is never negative. At <InlineMath math="x=6" />, it's zero, so the whole fraction equals <InlineMath math="0" />, and <InlineMath math="0\le0" /> is true. So **<InlineMath math="x=6" /> is a solution on its own**. For <InlineMath math="x\neq6" />, that factor is positive, so the sign of the fraction depends only on the four remaining factors.
+
+<BlockMath math="\frac{(x-1)(x-7)}{(x+4)(x-9)}" />
 
 The critical points are <InlineMath math="-4" />, <InlineMath math="1" />, <InlineMath math="7" />, and <InlineMath math="9" />. Check the sign on each interval.
 
@@ -30,7 +48,7 @@ The critical points are <InlineMath math="-4" />, <InlineMath math="1" />, <Inli
 
 The zeros of the numerator, <InlineMath math="1" /> and <InlineMath math="7" />, are included because <InlineMath math="\le" /> allows the value zero. The zeros of the denominator, <InlineMath math="-4" /> and <InlineMath math="9" />, are left out. The solution set is <InlineMath math="-4<x\le1" /> or <InlineMath math="7\le x<9" />, plus <InlineMath math="x=6" />, minus <InlineMath math="x=-3" />.
 
-# Collecting the integers
+## Collecting the integers
 
 The interval <InlineMath math="-4<x\le1" /> holds <InlineMath math="-3, -2, -1, 0, 1" />, but **<InlineMath math="-3" /> is thrown out** because the denominator is zero there. The interval <InlineMath math="7\le x<9" /> holds <InlineMath math="7" /> and <InlineMath math="8" />. Then add <InlineMath math="6" />.
 
@@ -76,14 +94,28 @@ The number line below collects every condition. The thick pieces are the two sol
   }}
 />
 
+The picture leaves seven answer points, four on the left piece, the point <InlineMath math="6" /> **standing alone outside both pieces**, and two on the right piece. Those seven integers are the ones you add.
+
 <BlockMath math="(-2)+(-1)+0+1+6+7+8=19" />
 
-# Checking the result
+## Checking the result
 
-Test the three riskiest numbers. At <InlineMath math="x=-3" />, the original denominator is <InlineMath math="(9-21+12)(-12)=0" />, so the fraction isn't defined. At <InlineMath math="x=6" />, the numerator is <InlineMath math="0" />, so the fraction is <InlineMath math="0" />. At <InlineMath math="x=4" />, the simplified form gives <InlineMath math="\frac{4\cdot3\cdot(-3)}{8\cdot(-5)}=\frac{9}{10}>0" />, so **the numbers between <InlineMath math="1" /> and <InlineMath math="7" /> other than <InlineMath math="6" /> really aren't solutions**.
+Test the three riskiest numbers. At <InlineMath math="x=-3" />, the original denominator is zero, so the fraction isn't defined. At <InlineMath math="x=6" />, the numerator is <InlineMath math="0" />, so the fraction is <InlineMath math="0" />. At <InlineMath math="x=4" />, the simplified form is positive.
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+x=-3:&\quad (9-21+12)(-3-9)=0\cdot(-12)=0\\
+x=4:&\quad \frac{4\cdot3\cdot(-3)}{8\cdot(-5)}=\frac{9}{10}>0
+\end{aligned}" />
 
-The option <InlineMath math="24" /> comes from counting the zeros of the denominator, <InlineMath math="-4" /> and <InlineMath math="9" />. The option <InlineMath math="16" /> comes from **still counting <InlineMath math="-3" /> after cancelling the factor <InlineMath math="x+3" />**. The option <InlineMath math="13" /> comes from treating <InlineMath math="(x-6)^2" /> as always positive, which loses <InlineMath math="x=6" />. The option <InlineMath math="5" /> comes from reading <InlineMath math="\le" /> as <InlineMath math="<" />, which throws away <InlineMath math="1" />, <InlineMath math="6" />, and <InlineMath math="7" />.
+The result at <InlineMath math="x=4" /> shows that **the numbers between <InlineMath math="1" /> and <InlineMath math="7" /> other than <InlineMath math="6" /> really aren't solutions**.
 
-So the sum of all integers that satisfy the inequality is <InlineMath math="19" />.
+## The wrong options
+
+- The option <InlineMath math="24" /> comes from counting the zeros of the denominator, <InlineMath math="-4" /> and <InlineMath math="9" />.
+- The option <InlineMath math="16" /> comes from **still counting <InlineMath math="-3" /> after cancelling the factor <InlineMath math="x+3" />**.
+- The option <InlineMath math="13" /> comes from treating <InlineMath math="(x-6)^2" /> as always positive, which loses <InlineMath math="x=6" />.
+- The option <InlineMath math="5" /> comes from reading <InlineMath math="\le" /> as <InlineMath math="<" />, which throws away <InlineMath math="1" />, <InlineMath math="6" />, and <InlineMath math="7" />.
+
+# Answer
+
+**The sum of all integers that satisfy the inequality is <InlineMath math="19" />**.

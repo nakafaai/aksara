@@ -7,21 +7,13 @@ export const metadata = {
     subject: "Limit",
 };
 
-## Model Kesehatan Masyarakat yang Disederhanakan
+## Batas Domain Model Kesehatan
 
-Limit dapat menggambarkan <Highlight>perilaku jangka panjang sebuah model matematika</Highlight>. Dalam kesehatan masyarakat, rumus harus dicocokkan dengan data yang andal dan diuji sebelum digunakan untuk mengambil keputusan nyata. Rumus berikut menunjukkan cara menghitung limit sekaligus memeriksa daerah berlaku model.
-
-### Memeriksa Daerah Berlaku Model
-
-Rumus yang disederhanakan ini dipakai untuk melihat sejauh mana model tetap bermakna:
+Limit menggambarkan <Highlight>perilaku jangka panjang sebuah model matematika</Highlight>. Dalam kesehatan masyarakat, rumus harus dicocokkan dengan data yang andal dan diuji sebelum dipakai mengambil keputusan nyata. Model sederhana berikut menunjukkan cara menghitung limit sekaligus menguji batas daerah berlaku rumus:
 
 <BlockMath math="\begin{aligned} &amp;N(t) \\ &amp;= 285000 - \sqrt{t^2 - t + (190{,}68)^3} \end{aligned}" />
 
-Di sini, <InlineMath math="N(t)" /> menyatakan jumlah kasus dalam model, sedangkan <InlineMath math="t" /> adalah input tak negatif yang satuannya harus ditentukan sesuai skenario.
-
-Untuk menguji apakah rumus ini tetap bermakna dalam jangka panjang, hitung:
-
-Singkat suku akar sebagai <InlineMath math="R(t)" />:
+Di sini, <InlineMath math="N(t)" /> menyatakan jumlah kasus dalam model, sedangkan <InlineMath math="t" /> adalah input tak negatif yang satuannya ditentukan sesuai skenario. Untuk menguji perilaku jangka panjangnya, singkat suku akar sebagai <InlineMath math="R(t)" /> lalu ambil limit saat <InlineMath math="t \to \infty" />:
 
 <MathContainer>
   <BlockMath math="R(t)=\sqrt{t^2-t+(190{,}68)^3}" />
@@ -29,7 +21,7 @@ Singkat suku akar sebagai <InlineMath math="R(t)" />:
   <BlockMath math="\begin{aligned} &amp;\lim_{t\to\infty}N(t) \\ &amp;=\lim_{t\to\infty}(285000-R(t)) \end{aligned}" />
 </MathContainer>
 
-Untuk menghitung limit secara tepat, keluarkan <InlineMath math="t^2" /> dari akar. Karena <InlineMath math="t>0" />, akar <InlineMath math="t^2" /> sama dengan <InlineMath math="t" />:
+Keluarkan <InlineMath math="t^2" /> dari dalam akar untuk menghitung limitnya secara tepat. Karena <InlineMath math="t>0" />, akar <InlineMath math="t^2" /> sama dengan <InlineMath math="t" />:
 
 <BlockMath math="R(t)=t\sqrt{1-\frac1t+\frac{(190{,}68)^3}{t^2}}" />
 
@@ -37,11 +29,9 @@ Faktor akar terakhir mendekati <InlineMath math="1" />, sedangkan <InlineMath ma
 
 <BlockMath math="\lim_{t\to\infty}N(t)=-\infty" />
 
-> Jumlah kasus yang negatif menunjukkan bahwa rumus dipakai di luar rentang waktu yang dapat dimodelkan. Karena jumlah kasus tidak mungkin negatif, rumus hanya bermakna selama <InlineMath math="N(t) \geq 0" />. Rumus sederhana ini hanya menjadi contoh perhitungan matematika. Rumus ini tidak dapat memprediksi perkembangan wabah dan tidak boleh digunakan sebagai panduan medis atau kebijakan.
+> Jumlah kasus yang negatif menandakan rumus dipakai di luar rentang waktu yang masuk akal. Karena jumlah kasus tidak mungkin negatif, rumus hanya bermakna selama <InlineMath math="N(t) \geq 0" /> dan hanya menjadi latihan analisis matematika, bukan panduan medis atau kebijakan.
 
-### Batas Masukan yang Memberi Hasil Tak Negatif
-
-Kita dapat menghitung rentang masukan yang memenuhi <InlineMath math="N(t)\ge0" />. Kedua ruas yang dikuadratkan berikut tidak negatif:
+Rentang masukan yang memenuhi <InlineMath math="N(t)\ge0" /> dapat dihitung langsung karena kedua ruas yang dikuadratkan tidak negatif:
 
 <MathContainer>
 <BlockMath math="C=(190{,}68)^3" />
@@ -49,28 +39,27 @@ Kita dapat menghitung rentang masukan yang memenuhi <InlineMath math="N(t)\ge0" 
 <BlockMath math="\begin{aligned}N(t)\ge0&\iff\sqrt{t^2-t+C}\le285000\\&\iff t^2-t+C\le285000^2\\&\iff0\le t\le\frac{1+\sqrt{1+4(285000^2-C)}}2\end{aligned}" />
 </MathContainer>
 
-Untuk <InlineMath math="t\ge0" />, batas atasnya sekitar <InlineMath math="284988{,}34" />. Nilai <InlineMath math="282367" /> pada contoh berada di bawah batas ini. Uji tersebut hanya memeriksa **hasil tak negatif**, belum membuktikan model cocok dengan data.
+Untuk <InlineMath math="t\ge0" />, batas atasnya sekitar <InlineMath math="284{.}988{,}34" />. Nilai <InlineMath math="282{.}367" /> pada contoh nanti berada di bawah batas ini. Uji ini hanya memeriksa **hasil tak negatif**, belum membuktikan model cocok dengan data nyata.
 
-## Aplikasi dalam Bidang Ekonomi
+## Limit di Ekonomi dan Populasi
 
-Besaran marginal mengukur perubahan akibat satu satuan tambahan. Limit mengubah perubahan itu menjadi **laju sesaat**, dan itulah arti besaran marginal ketika tambahan satuannya dibuat sangat kecil.
+Untuk mencari **biaya marginal**, perkecil perubahan jumlah produksi menuju nol agar selisih biaya per unit mendekati laju sesaat. Dalam model populasi, waktu terus bertambah dan jumlah penduduk mendekati daya tampung.
 
-### Analisis Biaya Marginal
+### Biaya Marginal Sesaat
 
-Dalam model biaya yang dapat diturunkan, **biaya marginal** adalah laju sesaat perubahan biaya total terhadap jumlah produksi. Besaran ini didefinisikan dengan turunan:
-
-**Definisi matematis menggunakan limit**:
+Dalam model biaya yang dapat diturunkan, **biaya marginal** adalah laju sesaat perubahan biaya total terhadap jumlah produksi. Definisi matematisnya memakai limit perubahan produksi mendekati nol:
 
 <BlockMath math="\begin{aligned} &amp;\text{Biaya Marginal} \\ &amp;= \lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} \end{aligned}" />
 
 Pada definisi ini:
+
 - <InlineMath math="C(x)" /> = fungsi total biaya produksi untuk <InlineMath math="x \text{ unit}" />
 - <InlineMath math="\Delta x" /> = perubahan kecil dalam jumlah produksi
 - Limit memberikan **laju perubahan sesaat** biaya terhadap produksi
 
-Jika hasil produksi dihitung dalam satuan utuh, tambahan biaya tepat untuk unit berikutnya adalah <InlineMath math="C(x+1)-C(x)" />. Turunan <InlineMath math="C'(x)" /> sering mendekati perubahan diskret tersebut, tetapi keduanya tidak selalu sama persis.
+Jika hasil produksi dihitung dalam satuan utuh, tambahan biaya tepat untuk unit berikutnya adalah <InlineMath math="C(x+1)-C(x)" />. Turunan <InlineMath math="C'(x)" /> sering mendekati perubahan diskret itu, tetapi keduanya tidak selalu sama persis.
 
-### Model Pertumbuhan Populasi
+### Pertumbuhan Logistik
 
 Ambil parameter positif <InlineMath math="K>0" />, <InlineMath math="A>0" />, dan <InlineMath math="r>0" />. Salah satu bentuk model populasi logistik yang disederhanakan adalah:
 
@@ -80,13 +69,16 @@ Karena <InlineMath math="e^{-rt} \to 0" /> ketika <InlineMath math="t \to \infty
 
 <BlockMath math="\lim_{t \to \infty} P(t) = \frac{K}{1+A(0)}=K" />
 
-Di sini, <InlineMath math="K" /> adalah parameter dalam model yang disederhanakan. Daya dukung lingkungan nyata dapat berubah, sehingga limit tersebut tidak menyatakan bahwa setiap populasi terukur pasti menetap selamanya pada satu nilai tetap.
+Di sini, <InlineMath math="K" /> adalah parameter dalam model yang disederhanakan. Daya dukung lingkungan nyata dapat berubah, sehingga limit ini tidak menyatakan bahwa setiap populasi terukur pasti menetap selamanya pada satu nilai tetap.
 
-Ambil <InlineMath math="A=4" /> dan gunakan koordinat tanpa satuan <InlineMath math="u=rt" /> serta <InlineMath math="q=P/K" />. Grafik kemudian memperlihatkan **bagian daya dukung yang telah tercapai**:
+Ambil <InlineMath math="A=4" /> dan gunakan koordinat tanpa satuan <InlineMath math="u=rt" /> serta <InlineMath math="q=P/K" /> untuk melihat **bagian daya dukung yang telah tercapai**:
 
-<BlockMath math="q(u)=\frac1{1+4e^{-u}}" />
+<MathContainer>
+  <BlockMath math="q(u)=\frac{1}{1+4e^{-u}}" />
+  <BlockMath math="q(\ln 4)=\frac{1}{1+4/4}=\frac{1}{2}" />
+</MathContainer>
 
-Pada <InlineMath math="u=0" />, <InlineMath math="q=1/5" />. Pada <InlineMath math="u=\ln4" />, <InlineMath math="q=1/(1+4/4)=1/2" />. Kurva mendekati <InlineMath math="q=1" /> tanpa mencapainya pada waktu berhingga.
+Kurva mulai dari nilai <InlineMath math="q" /> sebesar <InlineMath math="\frac{1}{5}" /> saat <InlineMath math="u=0" />, melewati titik tengah <InlineMath math="\frac{1}{2}" /> di <InlineMath math="u=\ln 4" />, lalu mendekati garis <InlineMath math="q=1" /> tanpa pernah menyentuhnya pada waktu berhingga.
 
 <MathVisual
   title={<>Populasi sebagai bagian dari daya tampung</>}
@@ -114,67 +106,67 @@ Pada <InlineMath math="u=0" />, <InlineMath math="q=1/5" />. Pada <InlineMath ma
   }}
 />
 
-## Penerapan dalam Teknologi dan Sains
+Kurva berbentuk huruf S ini menanjak paling curam di sekitar <InlineMath math="u = \ln 4" />, lalu melandai tepat di bawah garis datar <InlineMath math="q = 1" />. Pelandaian ini menunjukkan laju pertumbuhan menyusut saat populasi makin dekat ke batas daya tampung <InlineMath math="K" />.
 
-Contoh filter mengubah frekuensi, sedangkan contoh reaksi mengubah waktu. Identifikasi **variabel yang didekati** sebelum menghitung limit untuk membedakan respons pada frekuensi rendah dari perilaku reaksi setelah waktu yang panjang.
+## Limit pada Sinyal dan Reaksi
 
-### Respons Frekuensi Filter Analog
+Contoh filter elektronik mengubah frekuensi, sedangkan contoh reaksi kimia mengubah waktu. Identifikasi **variabel yang didekati** sebelum menghitung limit untuk membedakan respons pada frekuensi rendah dari peluruhan zat setelah waktu yang panjang.
+
+### Filter Analog Orde Satu
 
 Untuk **model low-pass analog orde satu yang dinormalisasi** dengan frekuensi sudut cutoff <InlineMath math="\omega_c>0" />, besar responsnya adalah:
 
 <BlockMath math="|H(i\omega)|=\frac{1}{\sqrt{1+(\omega/\omega_c)^2}}" />
 
-Nilai limitnya memperjelas perilaku ideal model:
+Nilai limit pada dua ujung frekuensi memperjelas perilaku ideal model:
 
 <MathContainer>
 <BlockMath math="\lim_{\omega \to 0}|H(i\omega)|=1" />
 <BlockMath math="\lim_{\omega \to \infty}|H(i\omega)|=0" />
 </MathContainer>
 
-Model analog ini meneruskan frekuensi sangat rendah dengan penguatan mendekati satu dan semakin meredam frekuensi tinggi. Pada frekuensi cutoff, hasil substitusi adalah:
+Model analog ini meneruskan frekuensi sangat rendah dengan penguatan mendekati satu dan semakin meredam frekuensi tinggi. Pada frekuensi cutoff <InlineMath math="\omega = \omega_c" />, hasil substitusinya adalah:
 
-<BlockMath math="|H(i\omega_c)|=\frac1{\sqrt{1+1^2}}=\frac1{\sqrt2}" />
+<BlockMath math="|H(i\omega_c)|=\frac{1}{\sqrt{1+1^2}}=\frac{1}{\sqrt{2}} \approx 0{,}707" />
 
-Penguatan <InlineMath math="|H(i\omega)| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^2}}" /> bernilai <InlineMath math="1" /> di <InlineMath math="\omega = 0" />, <InlineMath math="\tfrac{1}{\sqrt2} \approx 0{,}707" /> di frekuensi potong <InlineMath math="\omega = \omega_c" />, dan turun menuju <InlineMath math="0" /> saat frekuensinya membesar.
+Bandingkan nilai penguatan <InlineMath math="|H(i\omega)|" /> mulai dari <InlineMath math="1" /> di <InlineMath math="\omega = 0" />, turun menjadi <InlineMath math="0{,}707" /> di frekuensi potong, hingga mendekati <InlineMath math="0" /> pada frekuensi tinggi di grafik berikut.
 
 <BarChart
   title={<>Penguatan filter</>}
-  description={<>Batang <InlineMath math="|H(i\omega)|" /> untuk <InlineMath math="\omega/\omega_c = 0;\ 0{,}5;\ 1;\ 2;\ 5;\ 10" />.</>}
+  description={<>Batang <InlineMath math="|H(i\omega)|" /> untuk <InlineMath math="\omega/\omega_c" /> bernilai <InlineMath math="0" />, <InlineMath math="0{,}5" />, <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="5" /> dan <InlineMath math="10" />.</>}
   yAxisLabel="Penguatan"
   data={[0, 0.5, 1, 2, 5, 10].map((x) => ({ name: String(x), value: 1 / Math.sqrt(1 + x ** 2) }))}
   chartConfig={{ value: { label: "Penguatan", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-### Laju Reaksi Kimia
+Begitu rasio <InlineMath math="\omega/\omega_c" /> melewati <InlineMath math="1" />, tinggi batang anjlok cepat hingga kurang dari <InlineMath math="0{,}1" /> pada rasio <InlineMath math="10" />. Penurunan tajam ini menggambarkan peran filter low-pass meredam sinyal berfrekuensi tinggi.
+
+### Peluruhan Reaktan Kimia
 
 Untuk **konsumsi ideal orde satu** dari reaktan <InlineMath math="A" />, hukum laju terintegrasinya adalah:
 
 <BlockMath math="[A](t)=[A]_0e^{-kt}, \qquad k>0" />
 
-Oleh karena itu,
+Ambil limit saat waktu terus bertambah:
 
 <BlockMath math="\lim_{t \to \infty}[A](t)=[A]_0\lim_{t \to \infty}e^{-kt}=0" />
 
-Kesimpulan ini hanya berlaku untuk model orde satu yang tidak dapat balik tersebut. Reaksi dapat balik pada kesetimbangan umumnya memerlukan model lain dan konsentrasi reaktannya tidak harus nol.
+Kesimpulan ini hanya berlaku untuk model orde satu tak dapat balik. Reaksi dapat balik pada kesetimbangan umumnya memerlukan model lain dan konsentrasi reaktannya tidak harus nol.
 
-## Menghitung Kasus pada Target Vaksinasi
+## Evaluasi Target Vaksinasi
 
-Misalkan <InlineMath math="t" /> adalah jumlah orang yang telah divaksinasi dan <InlineMath math="N(t)" /> adalah jumlah **kasus positif** tersisa yang dihitung oleh model berikut:
+Kembali ke rumus kasus positif tersisa <InlineMath math="N(t)" /> dengan <InlineMath math="t" /> menyatakan jumlah orang yang divaksinasi, lalu uji hasilnya pada target <InlineMath math="t = 282{.}367 \text{ orang}" />:
 
 <BlockMath math="\begin{aligned} &amp;N(t) \\ &amp;= 285000 - \sqrt{t^2 - t + (190{,}68)^3} \end{aligned}" />
 
-Kita akan menghitung <InlineMath math="N(282{.}367)" /> untuk target vaksinasi <InlineMath math="282{.}367 \text{ orang}" />.
-
-### Data dan Asumsi
-
-Perhitungan ini memakai asumsi berikut:
+Perhitungan memakai asumsi populasi berikut:
 
 - Total populasi adalah <InlineMath math="576{.}260 \text{ orang}" />.
 - Anak-anak berjumlah <InlineMath math="21\%" /> dari populasi dan orang dewasa berjumlah <InlineMath math="79\%" />.
 - Proporsi **kasus positif** adalah <InlineMath math="30\%" /> pada setiap kelompok usia.
-- Pada skenario buatan ini, orang dewasa berusia di atas <InlineMath math="18 \text{ tahun}" /> dan tidak termasuk kelompok kasus positif.
+- Dalam skenario ini, orang dewasa berusia di atas <InlineMath math="18 \text{ tahun}" /> dan tidak termasuk kelompok kasus positif.
 
-Asumsi tersebut menghasilkan jumlah berikut:
+Asumsi ini menghasilkan rincian populasi dan persentase target berikut:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \text{Anak-anak} &amp;= 0{,}21 \times 576{.}260 \\ &amp;= 121{.}014{,}6 \\ &amp;\approx 121{.}015 \text{ orang} \end{aligned}" />
@@ -182,76 +174,50 @@ Asumsi tersebut menghasilkan jumlah berikut:
 <BlockMath math="\begin{aligned} &amp;\text{Total kasus positif} = 0{,}3 \times 576{.}260 \\ &amp;= 172{.}878 \text{ orang} \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\text{Kasus positif pada orang dewasa} \\ &amp;= 0{,}79 \times 0{,}30 \times 576{.}260 \\  &amp;= 136{.}573{,}62 \\ &amp;\approx 136{.}574 \text{ orang} \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\begin{gathered}\text{Orang dewasa}\\\text{yang memenuhi syarat}\end{gathered} \\ &amp;= 0{,}79 \times 0{,}70 \times 576{.}260 \\  &amp;= 318{.}671{,}78 \\ &amp;\approx 318{.}672 \text{ orang} \end{aligned}" />
-</MathContainer>
-
-Dengan jumlah orang yang memenuhi syarat sebelum pembulatan, persentase targetnya adalah:
-
 <BlockMath math="\frac{282{.}367}{318{.}671{,}78}\times 100\% \approx 88{,}6\%" />
-
-Target tersebut sekitar <InlineMath math="88{,}6\%" /> dari jumlah orang dewasa yang memenuhi syarat dalam perhitungan ini. Rumus sederhana ini hanya menunjukkan cara menghitung nilai fungsi pada target tersebut. Rumus ini tidak dapat dipakai untuk menetapkan target vaksinasi di dunia nyata.
-
-### Perhitungan
-
-Untuk menghitung jumlah kasus dalam model, kita memakai <InlineMath math="t=282{.}367" />:
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} R_0 &amp;=(282367)^2-282367 +(190{,}68)^3 \end{aligned}" />
-
-  <BlockMath math="N(282367)=285000-\sqrt{R_0}" />
 </MathContainer>
 
-**Langkah 1** menghitung suku konstanta.
+Target ini sekitar <InlineMath math="88{,}6\%" /> dari orang dewasa yang memenuhi syarat. Rumus sederhana ini hanya melatih evaluasi fungsi, bukan untuk menetapkan target vaksinasi di dunia nyata.
 
-<BlockMath math="\begin{aligned} &amp;(190{,}68)^3 \\ &amp;= 190{,}68 \times 190{,}68 \times 190{,}68 \\ &amp;\approx 6{.}932{.}907{,}88 \end{aligned}" />
-
-Nilai yang ditampilkan dibulatkan hingga dua angka desimal. Perhitungan berikutnya tetap memakai **nilai sebelum pembulatan**.
-
-**Langkah 2** menghitung kuadrat jumlah orang yang divaksinasi.
-
-<BlockMath math="(282{.}367)^2 = 79{.}731{.}122{.}689" />
-
-**Langkah 3** menggabungkan nilai di dalam akar.
-
-<BlockMath math="\begin{aligned} &amp;79731122689-282367 \\ &amp;\quad{}+6932907{,}88 \\ &amp;=79737773229{,}88 \end{aligned}" />
-
-**Langkah 4** memberikan hasil akhir.
+Hitung <InlineMath math="N(282{.}367)" /> dalam empat langkah sambil mempertahankan **nilai sebelum pembulatan** di dalam perhitungan:
 
 <MathContainer>
-  <BlockMath math="R_0\approx79737773229{,}88" />
-
-  <BlockMath math="N(282367)=285000-\sqrt{R_0}" />
-  <BlockMath math="\approx 285{.}000 - 282{.}378{,}78" />
-  <BlockMath math="= 2{.}621{,}22 \approx 2{.}621 \text{ orang}" />
+  <BlockMath math="(190{,}68)^3 \approx 6{.}932{.}907{,}88" />
+  <BlockMath math="(282{.}367)^2 = 79{.}731{.}122{.}689" />
+  <BlockMath math="R_0 = 79{.}731{.}122{.}689 - 282{.}367 + 6{.}932{.}907{,}88 \approx 79{.}737{.}773{.}229{,}88" />
+  <BlockMath math="N(282{.}367) = 285{.}000 - \sqrt{R_0} \approx 285{.}000 - 282{.}378{,}78 = 2{.}621{,}22 \approx 2{.}621 \text{ orang}" />
 </MathContainer>
 
-### Arti Hasil
-
-Jika <InlineMath math="282{.}367" /> orang sudah divaksinasi, rumus menghasilkan sekitar <InlineMath math="2{.}621" /> kasus positif tersisa. Hasil ini hanya berasal dari rumus sederhana tersebut. Data nyata tetap diperlukan untuk memprediksi jumlah kasus positif yang tersisa atau menentukan alokasi sumber daya kesehatan.
-
-Ada **ketidakcocokan nilai awal**: rumus memberi <InlineMath math="N(0)\approx282367" />, sedangkan asumsi populasi memberi <InlineMath math="172878" /> kasus awal. Jadi, contoh ini melatih evaluasi dan kritik model. Hasil rumus tidak dapat diperlakukan sebagai prediksi untuk populasi yang dijelaskan.
-
-## Batas Rumus dan Model
-
-Nilai <InlineMath math="2{.}621 \text{ kasus}" /> menjawab pertanyaan matematis dari rumus yang diberikan. Keputusan nyata masih memerlukan bukti yang diuji secara terpisah mengenai:
+Rumus memberi sekitar <InlineMath math="2{.}621" /> kasus positif tersisa, tetapi ada **ketidakcocokan nilai awal**: rumus menghasilkan <InlineMath math="N(0)\approx 282{.}367" />, sedangkan asumsi populasi hanya memberi <InlineMath math="172{.}878" /> kasus awal. Jadi, angka <InlineMath math="2{.}621 \text{ kasus}" /> sekadar jawaban matematis rumus, sementara keputusan nyata tetap membutuhkan bukti terpisah mengenai:
 
 1. **Kapasitas rumah sakit** saat ini dan proyeksinya
 2. **Tenaga medis** yang tersedia dan beban kerjanya
 3. **Alokasi sumber daya** dalam beberapa skenario yang masuk akal
 4. Ketidakpastian dan **strategi komunikasi publik** yang jujur
 
-> Limit menunjukkan perilaku sebuah rumus. Kita tetap membutuhkan data nyata untuk mengetahui apakah rumus itu sesuai dengan keadaan sebenarnya. Karena itu, tuliskan asumsi, daerah berlaku, satuan, dan ketidakpastian model saat menjelaskan hasil perhitungan.
+> Limit menunjukkan perilaku sebuah rumus, bukan kecocokan rumus dengan dunia nyata. Selalu cantumkan asumsi, daerah berlaku, satuan, dan ketidakpastian model saat menafsirkan hasil perhitungan.
 
-## Latihan
+## Menguji Limit Model Nyata
 
-Setiap soal memberi suatu situasi dan meminta **nilai yang didekati** suatu besaran. Tentukan besarannya lebih dulu, lalu hitung limitnya.
+Uji langkah penentuan **nilai yang didekati** pada tiga model terapan berikut. Tentukan dulu variabel yang berubah, lalu hitung limitnya.
 
-1. Sebuah perusahaan farmasi memodelkan produksi vaksin kumulatif dengan <InlineMath math="P(t) = 50000(1 - e^{-0{,}1t})" /> untuk <InlineMath math="t \geq 0" />. Tentukan batas produksi jangka panjang yang diprediksi model.
+1. Sebuah perusahaan farmasi memodelkan produksi vaksin kumulatif untuk <InlineMath math="t \geq 0" /> dengan:
 
-2. Jangkauan kumulatif sebuah pesan media sosial dimodelkan dengan <InlineMath math="I(t) = \frac{100000t}{t + 50}" /> untuk <InlineMath math="t \geq 0" />. Hitung limit ketika <InlineMath math="t \to \infty" /> dan jelaskan jangkauan jangka panjang yang diprediksi model.
+   <BlockMath math="P(t) = 50000(1 - e^{-0{,}1t})" />
 
-3. Model biaya total untuk memproduksi <InlineMath math="x" /> masker adalah <InlineMath math="C(x) = 1000 + 5x + 0{,}01x^2" />. Tentukan fungsi biaya marginal dengan definisi limit, lalu bandingkan dengan tambahan biaya tepat ketika produksi naik dari <InlineMath math="x" /> menjadi <InlineMath math="x+1" />.
+   Tentukan batas produksi jangka panjang yang diprediksi model.
 
-### Pembahasan
+2. Model sederhana menghitung jumlah orang yang telah terinfeksi hingga waktu <InlineMath math="t \geq 0" />:
+
+   <BlockMath math="I(t) = \frac{100000t}{t + 50}" />
+
+   Hitung limit saat <InlineMath math="t \to \infty" /> dan jelaskan arti nilai itu dalam model.
+
+3. Model biaya total untuk memproduksi <InlineMath math="x" /> masker adalah:
+
+   <BlockMath math="C(x) = 1000 + 5x + 0{,}01x^2" />
+
+   Tentukan fungsi biaya marginal dengan definisi limit, lalu bandingkan dengan tambahan biaya tepat ketika produksi naik dari <InlineMath math="x" /> menjadi <InlineMath math="x+1" />.
 
 **Soal 1**. **Batas jangka panjang** model diperoleh dengan menghitung limit ketika <InlineMath math="t \to \infty" />:
 
@@ -261,9 +227,9 @@ Setiap soal memberi suatu situasi dan meminta **nilai yang didekati** suatu besa
 <BlockMath math="\begin{aligned}  &amp;= 50000(1 - 0) \\ &amp;= 50000 \text{ unit vaksin} \end{aligned}" />
 </MathContainer>
 
-Produksi kumulatif dalam model mendekati <InlineMath math="50{.}000" /> unit vaksin. Nilainya tidak pernah tepat sama dengan angka tersebut pada <InlineMath math="t" /> berhingga karena <InlineMath math="e^{-0{,}1t}>0" /> untuk setiap <InlineMath math="t" /> berhingga.
+Produksi kumulatif dalam model mendekati <InlineMath math="50{.}000" /> unit vaksin. Nilainya tidak pernah tepat menyentuh angka itu pada <InlineMath math="t" /> berhingga karena <InlineMath math="e^{-0{,}1t}>0" /> untuk setiap <InlineMath math="t" /> berhingga.
 
-**Soal 2**. Bagi pembilang dan penyebut dengan <InlineMath math="t" /> untuk melihat **suku yang menuju nol**. Pembagian ini sah ketika <InlineMath math="t>0" />, sesuai arah limit.
+**Soal 2**. Bagi pembilang dan penyebut dengan <InlineMath math="t" /> untuk melihat **suku yang menuju nol**. Pembagian ini sah ketika <InlineMath math="t>0" />, sesuai arah limit:
 
 <MathContainer>
 <BlockMath math="\lim_{t \to \infty} I(t) = \lim_{t \to \infty} \frac{100000t}{t + 50}" />
@@ -271,47 +237,27 @@ Produksi kumulatif dalam model mendekati <InlineMath math="50{.}000" /> unit vak
 <BlockMath math="= \frac{100000}{1 + 0} = 100000 \text{ orang}" />
 </MathContainer>
 
-Di dalam model, jangkauan kumulatif mendekati <InlineMath math="100{.}000 \text{ orang}" /> seiring waktu bertambah. Angka tersebut menjadi batas jangkauan di dalam model. Pesan nyata dapat menjangkau jumlah yang berbeda karena kondisinya dapat berubah.
+Jumlah orang yang terinfeksi dalam model mendekati <InlineMath math="100{.}000 \text{ orang}" /> seiring waktu. Pada grafik, bandingkan sisa jarak menuju nilai itu pada beberapa waktu.
 
-**Soal 3**. Biaya marginal adalah turunan dari fungsi biaya, yang dapat dihitung menggunakan definisi limit:
+**Soal 3**. Biaya marginal adalah turunan dari fungsi biaya yang dihitung memakai definisi limit:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\text{Biaya Marginal} \\ &amp;= \lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} \end{aligned}" />
+<BlockMath math="\begin{aligned} C(x + \Delta x) &amp;= 1000 + 5(x + \Delta x) + 0{,}01(x + \Delta x)^2 \\ &amp;= 1000 + 5x + 5\Delta x + 0{,}01x^2 + 0{,}02x\Delta x + 0{,}01(\Delta x)^2 \end{aligned}" />
+<BlockMath math="C(x + \Delta x) - C(x) = 5\Delta x + 0{,}02x\Delta x + 0{,}01(\Delta x)^2" />
+<BlockMath math="\lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} = \lim_{\Delta x \to 0} (5 + 0{,}02x + 0{,}01\Delta x) = 5 + 0{,}02x" />
 </MathContainer>
 
-**Langkah detail**:
-
-<BlockMath math="\begin{aligned} C(x + \Delta x) &amp;= 1000 + 5(x + \Delta x) \\ &amp;\quad{}+ 0{,}01(x + \Delta x)^2 \end{aligned}" />
-
-Kita ekspansi:
-
-<BlockMath math="(x + \Delta x)^2 = x^2 + 2x\Delta x + (\Delta x)^2" />
-
-Lalu kita substitusikan:
-
-<BlockMath math="\begin{aligned} &amp;C(x + \Delta x) \\ &amp;= 1000 + 5x \\ &amp;\quad{}+ 5\Delta x + 0{,}01x^2 \\ &amp;\quad{}+ 0{,}02x\Delta x + 0{,}01(\Delta x)^2 \end{aligned}" />
-
-Maka,
+Jadi, fungsi biaya marginalnya adalah <InlineMath math="C'(x)=5+0{,}02x" /> satuan mata uang per unit produksi. Bandingkan dengan tambahan biaya tepat untuk satu unit utuh berikutnya:
 
 <MathContainer>
-<BlockMath math="\begin{aligned} &amp;C(x + \Delta x) - C(x) \\ &amp;= 5\Delta x \\ &amp;\quad{}+ 0{,}02x\Delta x + 0{,}01(\Delta x)^2 \end{aligned}" />
-<BlockMath math="\begin{aligned} &amp;\frac{C(x + \Delta x) - C(x)}{\Delta x} \\ &amp;= 5 + 0{,}02x + 0{,}01\Delta x \end{aligned}" />
-<BlockMath math="\begin{aligned} &amp;\lim_{\Delta x \to 0} (5 + 0{,}02x + 0{,}01\Delta x) \\ &amp;= 5 + 0{,}02x \end{aligned}" />
-</MathContainer>
-
-Jadi, fungsi biaya marginalnya adalah <InlineMath math="C'(x)=5+0{,}02x" /> satuan mata uang per unit produksi.
-
-Tambahan biaya tepat untuk unit utuh berikutnya adalah:
-
-<MathContainer>
-<BlockMath math="C(x+1)-C(x)" />
-<BlockMath math="\begin{aligned}  &amp;=1000 +5(x+1) \\ &amp;\quad{}+0{,}01(x+1)^2 \\ &amp;\quad{}-(1000+5x+0{,}01x^2) \end{aligned}" />
-<BlockMath math="=5{,}01+0{,}02x" />
+<BlockMath math="C(x+1)-C(x) = 1000 + 5(x+1) + 0{,}01(x+1)^2 - (1000 + 5x + 0{,}01x^2)" />
+<BlockMath math="= 5{,}01 + 0{,}02x" />
 </MathContainer>
 
 Untuk model ini, turunan lebih kecil <InlineMath math="0{,}01" /> satuan mata uang daripada tambahan biaya satu unit yang sebenarnya. Perbandingan ini memperjelas bahwa biaya marginal adalah laju sesaat dan hanya mendekati biaya unit diskret berikutnya.
 
-Soal 2 dalam bentuk diagram: <InlineMath math="I(t) = \frac{100.000t}{t + 50}" /> merayap naik menuju <InlineMath math="100.000" />. Nilainya setengahnya di <InlineMath math="t = 50" />, <InlineMath math="80.000" /> di <InlineMath math="t = 200" />, dan sekitar <InlineMath math="99.010" /> di <InlineMath math="t = 5.000" />.
+Bandingkan pertumbuhan fungsi <InlineMath math="I(t)" /> dari Soal 2 pada grafik berikut: nilainya mencapai setengah batas di <InlineMath math="t = 50" />, naik ke <InlineMath math="80{.}000" /> di <InlineMath math="t = 200" />, dan mendekati <InlineMath math="99{.}010" /> di <InlineMath math="t = 5{.}000" />.
 
 <BarChart
   title={<>Infeksi yang mendekati limit</>}
@@ -320,3 +266,5 @@ Soal 2 dalam bentuk diagram: <InlineMath math="I(t) = \frac{100.000t}{t + 50}" /
   data={[50, 100, 200, 500, 1000, 5000].map((x) => ({ name: String(x), value: (100000 * x) / (x + 50) }))}
   chartConfig={{ value: { label: "Orang", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Tinggi batang mendekati batas <InlineMath math="100{.}000" />. Pada setiap waktu berhingga dengan <InlineMath math="t>0" />, masih ada selisih terhadap batas itu karena suku <InlineMath math="50/t" /> pada penyebut tetap positif.

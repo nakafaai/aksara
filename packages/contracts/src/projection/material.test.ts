@@ -11,28 +11,22 @@ import {
   materialPublicNamespace,
 } from "#contracts/projection/material";
 import { materialGraph } from "#contracts/test/graph";
+import {
+  testMaterialRoute as baseRoute,
+  INVALID_SEARCH_TITLES,
+  testMaterialLessonProjection as projection,
+} from "#contracts/test/material";
 
-const projection = makeMaterialLessonProjection(
-  Schema.decodeSync(MaterialLessonRouteSchema)({
-    appLocale: "en",
-    artifactLocale: "en",
-    contentKey: "test:material-a",
-    graph: materialGraph("en", "test", "material", "test-lesson"),
-    materialKey: "lesson.test.material",
-    order: 1,
-    publicPath: "subjects/test/material/lesson",
-    sectionKey: "test-lesson",
-    topicTitle: "Test Material",
-  }),
-  Schema.decodeSync(MaterialMetadataSchema)({
-    authors: [{ name: "Test Author" }],
-    dateModified: "2026-02-01",
-    datePublished: "2026-01-31",
-    description: "Test body metadata.",
-    subject: "Test Subject",
-    title: "Body Metadata Title",
-  })
-);
+/** Asserts that one strict schema decode fails with the expected message. */
+function expectFailure(
+  result: Exit.Exit<unknown, Schema.SchemaError>,
+  message: string
+) {
+  expect(Exit.isFailure(result)).toBe(true);
+  if (Exit.isFailure(result)) {
+    expect(String(result.cause)).toContain(message);
+  }
+}
 
 describe("material projection", () => {
   it("derives route fields while keeping one authored title source", () => {
@@ -126,61 +120,54 @@ describe("material projection", () => {
   });
 
   it("rejects search titles that are long, padded, multi-line, invisible, or undefined", () => {
-    for (const searchTitle of [
-      "x".repeat(71),
-      "",
-      " Rotasi",
-      "Rotasi ",
-      "Rotasi  Fungsi",
-      "Rotasi\nFungsi",
-      "Rotasi\tFungsi",
-      "Rotasi\u00a0Fungsi",
-      "Rotasi\u200bFungsi",
-      "Rota\u00adsi Fungsi",
-      "Rotasi \u202eisgnuF",
-      undefined,
-    ]) {
-      expect(
+    const decode = Schema.decodeUnknownExit(MaterialMetadataSchema);
+    expect(
+      Arr.every(INVALID_SEARCH_TITLES, (searchTitle) =>
         Exit.isFailure(
-          Schema.decodeUnknownExit(MaterialMetadataSchema)({
+          decode({
             authors: [],
             datePublished: "2026-01-01",
             searchTitle,
             title: "Rotasi",
           })
         )
-      ).toBe(true);
-    }
+      )
+    ).toBe(true);
   });
 
   it("accepts an absent modification date and rejects explicit undefined", () => {
-    const absent = Schema.decodeExit(MaterialMetadataSchema)({
-      authors: [],
-      datePublished: "2026-01-01",
-      title: "Published",
-    });
-    const explicitUndefined = Schema.decodeUnknownExit(MaterialMetadataSchema)({
-      authors: [],
-      dateModified: undefined,
-      datePublished: "2026-01-01",
-      title: "Undefined",
-    });
-
-    expect(Exit.isSuccess(absent)).toBe(true);
-    expect(Exit.isFailure(explicitUndefined)).toBe(true);
+    expect(
+      Exit.isSuccess(
+        Schema.decodeExit(MaterialMetadataSchema)({
+          authors: [],
+          datePublished: "2026-01-01",
+          title: "Published",
+        })
+      )
+    ).toBe(true);
+    expect(
+      Exit.isFailure(
+        Schema.decodeUnknownExit(MaterialMetadataSchema)({
+          authors: [],
+          dateModified: undefined,
+          datePublished: "2026-01-01",
+          title: "Undefined",
+        })
+      )
+    ).toBe(true);
   });
 
   it("rejects malformed and impossible authored dates", () => {
-    for (const datePublished of ["not-a-date", "2026-02-30"]) {
-      expect(
+    expect(
+      Arr.every(["not-a-date", "2026-02-30"], (datePublished) =>
         Exit.isFailure(
           Schema.decodeExit(MaterialLessonProjectionSchema)({
             ...projection,
             metadata: { authors: [], datePublished, title: "Invalid" },
           })
         )
-      ).toBe(true);
-    }
+      )
+    ).toBe(true);
   });
 
   it("rejects the legacy date field and non-later modification dates", () => {
@@ -211,16 +198,13 @@ describe("material projection", () => {
   });
 
   it("rejects material paths without a parent route", () => {
-    const result = Schema.decodeExit(MaterialLessonProjectionSchema)({
-      ...projection,
-      publicPath: "lesson",
-    });
-    expect(Exit.isFailure(result)).toBe(true);
-    if (Exit.isFailure(result)) {
-      expect(String(result.cause)).toContain(
-        "Expected a material lesson path with a parent route."
-      );
-    }
+    expectFailure(
+      Schema.decodeExit(MaterialLessonProjectionSchema)({
+        ...projection,
+        publicPath: "lesson",
+      }),
+      "Expected a material lesson path with a parent route."
+    );
   });
 
   it("owns the exact public namespace for every application locale", () => {
@@ -240,61 +224,78 @@ describe("material projection", () => {
     expect(germanRoute.publicPath).toBe("faecher/test/material/lektion");
   });
 
-  it("rejects a material route under another locale namespace", () => {
-    const result = Schema.decodeExit(MaterialLessonRouteSchema)({
-      ...projection,
-      publicPath: "materi/test/material/lesson",
+  it("carries unique HTTPS evidence URLs when present and omits them when absent", () => {
+    const urls = [
+      "https://example.edu/source-a",
+      "https://example.edu/source-b",
+    ] as const;
+    const citedRoute = Schema.decodeSync(MaterialLessonRouteSchema)({
+      ...baseRoute,
+      evidenceUrls: urls,
     });
-    expect(Exit.isFailure(result)).toBe(true);
-    if (Exit.isFailure(result)) {
-      expect(String(result.cause)).toContain("locale-owned namespace");
+    const cited = makeMaterialLessonProjection(citedRoute, projection.metadata);
+    const canonical = canonicalizeMaterialProjection(cited);
+
+    expect(cited.evidenceUrls).toEqual(urls);
+    expect("evidenceUrls" in projection).toBe(false);
+    expect(canonicalizeMaterialProjection(projection)).not.toContain(
+      "evidenceUrls"
+    );
+    expect(canonical).toContain(
+      '"contentKey":"test:material-a","evidenceUrls":["https://example.edu/source-a","https://example.edu/source-b"],"graph":'
+    );
+    expect(
+      Schema.decodeSync(Schema.fromJsonString(MaterialLessonProjectionSchema))(
+        canonical
+      )
+    ).toEqual(cited);
+
+    const decode = Schema.decodeUnknownExit(MaterialLessonProjectionSchema);
+    for (const [evidenceUrls, message] of [
+      [[], "Missing key"],
+      [["http://example.edu/insecure"], "Invalid lesson evidence URL."],
+      [
+        ["https://example.edu/a", "https://example.edu/a"],
+        "Duplicate lesson evidence URL.",
+      ],
+      [undefined, "evidenceUrls"],
+    ] as const) {
+      expectFailure(decode({ ...projection, evidenceUrls }), message);
     }
   });
 
-  it("rejects a public material route whose locales differ", () => {
-    const result = Schema.decodeExit(MaterialLessonRouteSchema)({
-      ...projection,
-      appLocale: "id",
-    });
-    expect(Exit.isFailure(result)).toBe(true);
-    if (Exit.isFailure(result)) {
-      expect(String(result.cause)).toContain(
-        "Expected public material route and artifact locales to match."
-      );
-    }
-  });
-
-  it("rejects malformed material keys with its domain message", () => {
-    const result = Schema.decodeExit(MaterialKeySchema)("lesson.Test.material");
-    expect(Exit.isFailure(result)).toBe(true);
-    if (Exit.isFailure(result)) {
-      expect(String(result.cause)).toContain("Invalid material key.");
-    }
-  });
-
-  it("rejects a parent route unrelated to its lesson path", () => {
-    const result = Schema.decodeExit(MaterialLessonProjectionSchema)({
-      ...projection,
-      parentPath: "subjects/unrelated/material",
-    });
-    expect(Exit.isFailure(result)).toBe(true);
-    if (Exit.isFailure(result)) {
-      expect(String(result.cause)).toContain(
-        "Expected the material parent path to match the lesson public path."
-      );
-    }
-  });
-
-  it("rejects graph identities unrelated to its stable material key", () => {
-    const result = Schema.decodeExit(MaterialLessonProjectionSchema)({
-      ...projection,
-      graph: materialGraph("en", "test", "other", "test-lesson"),
-    });
-    expect(Exit.isFailure(result)).toBe(true);
-    if (Exit.isFailure(result)) {
-      expect(String(result.cause)).toContain(
-        "Expected material graph identities"
-      );
-    }
+  it("rejects invalid route namespaces, mismatched locales, bad keys, and incoherent parents or graphs", () => {
+    expectFailure(
+      Schema.decodeExit(MaterialLessonRouteSchema)({
+        ...projection,
+        publicPath: "materi/test/material/lesson",
+      }),
+      "locale-owned namespace"
+    );
+    expectFailure(
+      Schema.decodeExit(MaterialLessonRouteSchema)({
+        ...projection,
+        appLocale: "id",
+      }),
+      "Expected public material route and artifact locales to match."
+    );
+    expectFailure(
+      Schema.decodeExit(MaterialKeySchema)("lesson.Test.material"),
+      "Invalid material key."
+    );
+    expectFailure(
+      Schema.decodeExit(MaterialLessonProjectionSchema)({
+        ...projection,
+        parentPath: "subjects/unrelated/material",
+      }),
+      "Expected the material parent path to match the lesson public path."
+    );
+    expectFailure(
+      Schema.decodeExit(MaterialLessonProjectionSchema)({
+        ...projection,
+        graph: materialGraph("en", "test", "other", "test-lesson"),
+      }),
+      "Expected material graph identities"
+    );
   });
 });

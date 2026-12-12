@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Keseimbangan Terma dan Pengembangan",
+  description:
+    "Haba dan suhu dalam model zarah, keseimbangan terma antara jasad yang bersentuhan, cara termometer berfungsi, serta pengembangan terma pepejal, cecair dan gas.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Haba",
+};
+
+## Haba dan Suhu
+
+Sentuh sudu logam yang terendam dalam sup panas, dan tenaga terus mengalir ke jarimu. **Haba** ialah tenaga terma yang dipindahkan dari jasad yang lebih panas ke jasad yang lebih sejuk dan diukur dalam joule, manakala **suhu** menunjukkan tenaga kinetik purata zarah dalam darjah Celsius atau kelvin.
+
+Setiap zarah dalam pepejal, cecair atau gas sentiasa bergerak. Jumlah tenaga kinetik dan tenaga keupayaan semua zarah itu ialah **tenaga dalam** jasad. Menaikkan suhu sesuatu objek menambah tenaga dalamnya, kerana zarahnya bergerak lebih laju secara purata.
+
+Air suam satu tab mandi menyimpan tenaga dalam yang jauh lebih besar daripada secawan air mendidih, walaupun air dalam cawan lebih panas. Suhu menghuraikan setiap zarah, manakala tenaga dalam menjumlahkan semua zarah dalam jasad.
+
+## Mencapai Keseimbangan Terma
+
+Apabila dua jasad bersentuhan, haba bersih mengalir sehingga kedua-duanya mencapai suhu yang sama, iaitu keadaan yang dipanggil **keseimbangan terma**. Gelongsorkan kawalan masa di bawah untuk melihat dua blok logam yang serupa, bermula pada <InlineMath math="80^\circ\text{C}" /> dan <InlineMath math="20^\circ\text{C}" />, semakin menghampiri satu sama lain.
+
+<MathVisual
+  title={<>Dua Bongkah Mencapai Keseimbangan Terma</>}
+  description={
+    <>
+      Suhu bongkah panas dan bongkah sejuk seiras yang bersentuhan, bertemu
+      lancar pada <InlineMath math="50^\circ\text{C}" /> tanpa kehilangan haba
+      ke persekitaran.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 50 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 50, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "hot", kind: "function", appearance: "warning", formula: "50 + 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "cold", kind: "function", appearance: "primary", formula: "50 - 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "a", y: "50 - 30exp(-a/10)" }, { x: "a", y: "50 + 30exp(-a/10)" }] },
+    ],
+    readouts: [
+      { key: "hot-reading", formula: "50 + 30exp(-a/10)" },
+      { key: "cold-reading", formula: "50 - 30exp(-a/10)" },
+    ],
+  }}
+  labels={{
+    a: <>Masa <InlineMath math="a" /> (s)</>,
+    "hot-reading": <>Bongkah panas (<InlineMath math="^\circ\text{C}" />)</>,
+    "cold-reading": <>Bongkah sejuk (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+Kedua-dua blok bertemu di tengah kerana jisim dan bahannya sama. Jika jisimnya berbeza, suhu akhir lebih hampir dengan jasad yang lebih berat, kerana tenaga yang dibebaskan oleh objek panas sama dengan **tenaga yang diterima objek sejuk**.
+
+> Haba sentiasa mengalir dari jasad yang lebih panas ke jasad yang lebih sejuk dan berhenti hanya apabila kedua-duanya mencapai suhu yang sama.
+
+## Cara Termometer Berfungsi
+
+Termometer mengukur suhu dengan mencapai **keseimbangan terma** dengan apa-apa yang disentuhnya. Biarkan termometer di dalam sampel sehingga bacaannya berhenti berubah, kerana hanya ketika itu termometer dan sampel berkongsi suhu yang sama.
+
+Dalam termometer cecair dalam kaca, cecair di dalam bebuli mengembang apabila menjadi panas lalu naik di dalam tiub rerambut yang sempit. Dua takat tetap menentukur skalanya, iaitu takat lebur ais tulen pada <InlineMath math="0^\circ\text{C}" /> dan takat didih air tulen pada <InlineMath math="100^\circ\text{C}" /> pada tekanan atmosfera piawai.
+
+Termometer digital menggunakan penderia kecil yang rintangan elektriknya berubah mengikut suhu. Termometer ini masih memerlukan beberapa saat untuk mencapai keseimbangan sebelum bacaannya boleh dipercayai.
+
+## Pengembangan Terma
+
+Kebanyakan bahan membesar sedikit apabila dipanaskan, kerana zarahnya bergetar atau bergerak lebih kuat dan saling menolak supaya lebih jauh. **Pengembangan terma** ini berlaku dalam pepejal, cecair dan gas, tetapi dengan magnitud yang sangat berbeza.
+
+### Pengembangan Terbesar
+
+Zarah pepejal dipegang kuat oleh daya yang besar, jadi pepejal mengembang paling sedikit. Cecair mengembang lebih banyak kerana zarahnya dipegang kurang kuat. Zarah gas hampir bebas, jadi pada tekanan malar gas mengembang **jauh lebih banyak daripada cecair atau pepejal** bagi kenaikan suhu yang sama.
+
+### Ruang Muai dan Dwilogam
+
+Jurutera meninggalkan **ruang pengembangan** pada jambatan dan landasan kereta api supaya logam boleh memanjang pada hari panas tanpa melengkung. Kabel elektrik dipasang agak kendur supaya tidak putus apabila mengecut dalam cuaca sejuk.
+
+Jalur dwilogam menyambungkan loyang dengan besi. Loyang mengembang lebih banyak, jadi jalur itu melengkung apabila dipanaskan dan boleh membuka atau menutup sesentuh dalam termostat atau penggera kebakaran.
+
+### Mengira Pengembangan
+
+Bagi rod pepejal, perubahan panjang bergantung pada panjang asal <InlineMath math="L_0" />, kenaikan suhu <InlineMath math="\Delta\theta" />, dan **pekali pengembangan linear** <InlineMath math="\alpha" /> bahan itu.
+
+<BlockMath math="\Delta L = \alpha L_0 \Delta\theta" />
+
+Landasan keluli sepanjang <InlineMath math="12\text{ m}" /> mempunyai pekali pengembangan linear <InlineMath math="1.2 \times 10^{-5}\,^\circ\text{C}^{-1}" />. Apabila suhunya naik <InlineMath math="40^\circ\text{C}" /> pada hari yang terik, panjangnya bertambah sebanyak nilai berikut.
+
+<BlockMath math="\Delta L = (1.2 \times 10^{-5})(12)(40) = 5.8 \times 10^{-3}\text{ m}" />
+
+Pertambahan itu hampir <InlineMath math="6\text{ mm}" />, jadi setiap sambungan landasan memerlukan ruang sekurang-kurangnya sebesar itu.

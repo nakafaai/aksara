@@ -13,7 +13,11 @@ Die Cramersche Regel löst ein lineares Gleichungssystem direkt mithilfe von Det
 
 Dabei wird jede Lösungskomponente <Highlight>als Quotient zweier Determinanten</Highlight> ausgedrückt. Für große Systeme benötigt die Gauß-Elimination deutlich weniger Rechenaufwand.
 
-## Adjugierte Matrix
+## Adjugierte und Inverse
+
+Die **adjugierte Matrix** bündelt alle Kofaktoren in einer transponierten Matrix, sodass das Produkt mit <InlineMath math="A" /> ein Vielfaches der Einheitsmatrix ergibt und eine geschlossene Formel für <InlineMath math="A^{-1}" /> liefert.
+
+### Adjugierte Matrix
 
 Die **adjugierte Matrix** verbindet die Determinante mit der Inversenformel und der Cramerschen Regel.
 
@@ -43,7 +47,15 @@ Bezeichne jede Minordeterminante mit <InlineMath math="c_{ij}" />. Die wechselnd
 
 Für jedes Element wird die Determinante der passenden Untermatrix mit dem Vorzeichen aus dem Schachbrettmuster <InlineMath math="(-1)^{i+j}" /> versehen.
 
-Nimm <InlineMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />. Die adjugierte Matrix ist <InlineMath math="\tilde A=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}" />, und <InlineMath math="\det A=3\cdot2-1\cdot1=5" />. Jede Zeile von <InlineMath math="\tilde A" /> steht senkrecht auf der anderen Spalte von <InlineMath math="A" />. Deshalb hat das Produkt <InlineMath math="\tilde AA" /> außerhalb der Diagonale nur Nullen.
+Betrachte eine konkrete <InlineMath math="2 \times 2" />-Matrix zusammen mit ihrer Adjugierten und ihrer Determinante:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />
+<BlockMath math="\tilde A=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}" />
+<BlockMath math="\det A = 3\cdot2 - 1\cdot1 = 5" />
+</MathContainer>
+
+Jede Zeile von <InlineMath math="\tilde A" /> steht senkrecht auf der anderen Spalte von <InlineMath math="A" />. Deshalb hat das Produkt <InlineMath math="\tilde AA" /> außerhalb der Diagonale nur Nullen.
 
 <MathVisual
   title={<>Zeilen von <InlineMath math="\tilde A" /> und Spalten von <InlineMath math="A" /></>}
@@ -73,7 +85,9 @@ Nimm <InlineMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />. Die adjugiert
   }}
 />
 
-## Identität der adjugierten Matrix
+Achte auf die beiden rechten Winkel in der Ebene: Die magentafarbene Zeile <InlineMath math="r_1" /> steht senkrecht auf der türkisen Spalte <InlineMath math="a_2" />, und die orange Zeile <InlineMath math="r_2" /> steht senkrecht auf der violetten Spalte <InlineMath math="a_1" />. Weil die gemischten Skalarprodukte verschwinden und beide passenden Produkte <InlineMath math="5" /> ergeben, liefert <InlineMath math="\tilde A A" /> genau <InlineMath math="5I" />.
+
+### Adjugierte Identität
 
 Die adjugierte Matrix erfüllt mit der Ausgangsmatrix die **folgende Identität**:
 
@@ -87,7 +101,7 @@ Mit anderen Worten:
 
 Ein Diagonaleintrag des Produkts ist eine **Laplace-Entwicklung nach derselben Zeile** und ergibt die Determinante. Außerhalb der Diagonale wird eine andere Zeile verwendet. Die entsprechende Determinante besitzt zwei gleiche Zeilen und ist deshalb null.
 
-## Formel zur Matrixinversion
+### Inversenformel
 
 Aus dieser Identität folgt mithilfe der adjugierten Matrix die **Inversenformel**.
 
@@ -126,11 +140,13 @@ Berechne die Einträge der **Zählermatrix** einzeln:
   <BlockMath math="= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I" />
 </MathContainer>
 
-## Ein lineares Gleichungssystem mit Determinanten lösen
+## Determinantenformel
 
-Sei <InlineMath math="A \in \mathbb{R}^{n \times n}" /> eine invertierbare Matrix und <InlineMath math="a^1, a^2, \ldots, a^n \in \mathbb{R}^n" /> die Spalten von <InlineMath math="A" />. Für den Vektor <InlineMath math="b \in \mathbb{R}^n" /> ist die Lösung <InlineMath math="x \in \mathbb{R}^n" /> des linearen Gleichungssystems <InlineMath math="A \cdot x = b" /> gegeben durch:
+Wenn du eine Spalte von <InlineMath math="A" /> durch den Zielvektor <InlineMath math="b" /> ersetzt, isolierst du eine **einzelne Unbekannte** direkt als Determinantenquotient, und die Laplace-Entwicklung beweist die Gleichheit zu <InlineMath math="A^{-1}b" />.
 
-Bezeichne mit <InlineMath math="A_j(b)" /> die Matrix, deren Spalte <InlineMath math="j" /> durch <InlineMath math="b" /> ersetzt wird:
+### Determinantenquotient
+
+Sei <InlineMath math="A \in \mathbb{R}^{n \times n}" /> eine invertierbare Matrix mit den Spalten <InlineMath math="a^1, a^2, \ldots, a^n \in \mathbb{R}^n" />. Für einen Vektor <InlineMath math="b \in \mathbb{R}^n" /> bezeichnet <InlineMath math="A_j(b)" /> die Matrix, deren Spalte <InlineMath math="j" /> durch <InlineMath math="b" /> ersetzt wird:
 
 <MathContainer>
   <BlockMath math="A_j(b)=(a^1\;\ldots\;a^{j-1}\;b\;a^{j+1}\;\ldots\;a^n)" />
@@ -138,11 +154,20 @@ Bezeichne mit <InlineMath math="A_j(b)" /> die Matrix, deren Spalte <InlineMath 
   <BlockMath math="x_j=\frac{\det A_j(b)}{\det A}" />
 </MathContainer>
 
+> Ersetzt du Spalte <InlineMath math="j" /> durch die rechte Seite, scherst du das Grundparallelepiped entlang der übrigen Spalten, sodass das Verhältnis der orientierten Volumina direkt <InlineMath math="x_j" /> herauslöst.
+
 Die Cramersche Formel gilt für <InlineMath math="j = 1, 2, \ldots, n" />.
 
-Um die <InlineMath math="j" />-te Komponente der Lösung <InlineMath math="x" /> zu berechnen, **ersetzen wir** die <InlineMath math="j" />-te Spalte der Matrix <InlineMath math="A" /> durch den Vektor <InlineMath math="b" />, berechnen dann die Determinante dieser modifizierten Matrix und dividieren sie durch die Determinante der ursprünglichen Matrix <InlineMath math="A" />.
+Um die <InlineMath math="j" />-te Komponente der Lösung <InlineMath math="x" /> zu berechnen, **ersetzt du** die <InlineMath math="j" />-te Spalte der Matrix <InlineMath math="A" /> durch den Vektor <InlineMath math="b" />, berechnest die Determinante dieser veränderten Matrix und teilst durch <InlineMath math="\det A" />.
 
-Schau dir die Idee in der Ebene an, für das System <InlineMath math="2x_1+x_2=5" /> und <InlineMath math="x_1+3x_2=5" />. Seine Spalten sind <InlineMath math="a^1=(2,1)^T" /> und <InlineMath math="a^2=(1,3)^T" />, mit <InlineMath math="b=(5,5)^T" />, also gilt <InlineMath math="x_1=\det A_1(b)/\det A=10/5=2" /> und <InlineMath math="x_2=\det A_2(b)/\det A=5/5=1" />. In der Szene hat das graue Parallelogramm aus <InlineMath math="a^1" /> und <InlineMath math="a^2" /> die Fläche <InlineMath math="5" />. Ersetzt du <InlineMath math="a^1" /> durch <InlineMath math="b" />, bekommst du das magentafarbene Parallelogramm mit Fläche <InlineMath math="10" />. Das gelbe Parallelogramm aus <InlineMath math="2a^1" /> und <InlineMath math="a^2" /> hat dieselbe Grundseite <InlineMath math="a^2" /> und dieselbe Höhe, also ebenfalls die Fläche <InlineMath math="10" />, und dieser Faktor <InlineMath math="2" /> ist genau <InlineMath math="x_1" />.
+Schau dir die Geometrie in der Ebene für <InlineMath math="2x_1+x_2=5" /> und <InlineMath math="x_1+3x_2=5" /> mit den Spalten <InlineMath math="a^1=(2,1)^T" />, <InlineMath math="a^2=(1,3)^T" /> und <InlineMath math="b=(5,5)^T" /> an:
+
+<MathContainer>
+<BlockMath math="x_1 = \frac{\det A_1(b)}{\det A} = \frac{10}{5} = 2" />
+<BlockMath math="x_2 = \frac{\det A_2(b)}{\det A} = \frac{5}{5} = 1" />
+</MathContainer>
+
+In der Szene unten hat das graue Parallelogramm aus <InlineMath math="a^1" /> und <InlineMath math="a^2" /> die Fläche <InlineMath math="5" />. Ersetzt du <InlineMath math="a^1" /> durch <InlineMath math="b" />, entsteht das magentafarbene Parallelogramm mit Fläche <InlineMath math="10" />, genauso groß wie das gelbe Parallelogramm aus <InlineMath math="2a^1" /> und <InlineMath math="a^2" />.
 
 <MathVisual
   title={<>Die Cramersche Regel als Flächenverhältnis</>}
@@ -176,7 +201,9 @@ Schau dir die Idee in der Ebene an, für das System <InlineMath math="2x_1+x_2=5
   }}
 />
 
-## Die Lösungsformel beweisen
+Weil das magentafarbene und das gelbe Parallelogramm dieselbe Grundseite <InlineMath math="a^2" /> und dieselbe senkrechte Höhe teilen, lässt das Scheren von <InlineMath math="2a^1" /> entlang <InlineMath math="a^2" /> bis zu <InlineMath math="b" /> die Fläche konstant bei <InlineMath math="10" />. Durch die graue Grundfläche <InlineMath math="5" /> geteilt ergibt das genau <InlineMath math="x_1 = 2" />.
+
+### Beweis mit Laplace
 
 Der Beweis verwendet die **[Laplace-Entwicklung](/de/faecher/ki-und-data-science/lineare-methoden-der-ki/laplace-entwicklung)** und die Identität der adjugierten Matrix.
 
@@ -193,7 +220,7 @@ Für <InlineMath math="j = 1, \ldots, n" />:
 
 Die letzte Gleichheit folgt aus der Laplace-Entwicklung nach der <InlineMath math="j" />-ten Spalte.
 
-## Ein Gleichungssystem mit drei Variablen durch Determinanten lösen
+## Beispiel mit drei Variablen
 
 Wir lösen das folgende System und ersetzen bei jeder Berechnung **eine Spalte** von <InlineMath math="A" />:
 
@@ -228,7 +255,7 @@ Prüfe die drei Zählerdeterminanten durch Entwicklung nach der ersten Zeile. Se
 <BlockMath math="A\begin{pmatrix}30\\25\\35\end{pmatrix}=\begin{pmatrix}30+25-35\\30-25+35\\-30+25+35\end{pmatrix}=\begin{pmatrix}20\\40\\30\end{pmatrix}=b" />
 </MathContainer>
 
-Jede Gleichung des Systems ist eine Ebene im Raum. Weil <InlineMath math="\det A=-4\neq0" /> gilt, treffen sich die drei Ebenen in genau einem Punkt, und die Cramersche Regel legt ihn auf <InlineMath math="x_1=-120/(-4)=30" />, <InlineMath math="x_2=-100/(-4)=25" /> und <InlineMath math="x_3=-140/(-4)=35" />.
+Jede Gleichung des Systems beschreibt eine Ebene im Raum. Weil <InlineMath math="\det A=-4" /> ungleich null ist, treffen sich die drei Ebenen in genau einem Punkt, und die Cramersche Regel legt ihn auf <InlineMath math="x_1=30" />, <InlineMath math="x_2=25" /> und <InlineMath math="x_3=35" />.
 
 <MathVisual
   title={<>Drei Ebenen treffen sich in <InlineMath math="(30,25,35)" /></>}
@@ -252,7 +279,9 @@ Jede Gleichung des Systems ist eine Ebene im Raum. Weil <InlineMath math="\det A
   }}
 />
 
-## Lösungseigenschaften für ganzzahlige Matrizen
+Alle drei farbigen Ebenen schneiden sich sauber im einzigen magentafarbenen Punkt <InlineMath math="(30,25,35)" />, ohne parallel zu liegen oder eine ganze Gerade zu teilen. Geometrisch garantiert eine Determinante ungleich null genau diesen eindeutigen Schnittpunkt im Raum.
+
+## Ganzzahlige Matrizen
 
 Sind <InlineMath math="A \in \mathbb{Z}^{n \times n}" /> invertierbar und <InlineMath math="b \in \mathbb{Z}^n" />, dann sind die Einträge von <InlineMath math="A^{-1}" /> und die Lösung <InlineMath math="x" /> von <InlineMath math="A \cdot x = b" /> **rational**. Vor dem Kürzen lassen sie sich alle über dem gemeinsamen Nenner <InlineMath math="|\det A|" /> schreiben. Jeder gekürzte Nenner teilt daher <InlineMath math="|\det A|" />.
 

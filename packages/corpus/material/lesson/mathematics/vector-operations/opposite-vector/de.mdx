@@ -1,47 +1,39 @@
 export const metadata = {
   title: "Gegenvektor",
-  description: "Beschreibe, wie ein Gegenvektor den Betrag beibehält und die Richtung umkehrt. Nutze Gegenvektoren bei Addition, Verschiebung und Kräften.",
+  description:
+    "Beschreibe, wie ein Gegenvektor den Betrag beibehält und die Richtung umkehrt. Nutze Gegenvektoren bei Addition, Verschiebung und Kräften.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
-  dateModified: "2026-11-08",
+  dateModified: "2026-12-03",
   subject: "Vektoren und ihre Operationen",
 };
 
-## Die Richtung eines Vektors bei gleicher Länge umkehren
+## Richtung exakt umkehren
 
-Für einen Vektor <InlineMath math="\vec{v}" /> ungleich null hat sein **Gegenvektor** denselben Betrag, <Highlight>zeigt aber genau in die entgegengesetzte Richtung</Highlight>. Er wird als <InlineMath math="-\vec{v}" /> geschrieben.
+Für einen Vektor <InlineMath math="\vec{v}" /> ungleich null behält sein **Gegenvektor** genau dieselbe Länge, <Highlight>zeigt aber in die exakt entgegengesetzte Richtung</Highlight>. Du schreibst ihn als <InlineMath math="-\vec{v}" />.
 
-Beschreibt <InlineMath math="\vec{v}" /> eine Verschiebung von links nach rechts, dann beschreibt <InlineMath math="-\vec{v}" /> eine gleich lange Verschiebung von rechts nach links. Ihre Längen stimmen überein, und ihre Richtungen sind entgegengesetzt.
+Beschreibt <InlineMath math="\vec{v}" /> eine Verschiebung von links nach rechts, beschreibt <InlineMath math="-\vec{v}" /> eine gleich lange Verschiebung von rechts nach links. Eine Multiplikation mit dem Skalar <InlineMath math="-1" /> kehrt das Vorzeichen jeder Komponente um:
 
-## Formel für einen Gegenvektor
+<MathContainer>
+  <BlockMath math="-\vec{v}=(-1)\vec{v}" />
+  <BlockMath math="-\vec{v}=(-v_1,-v_2,-v_3)" />
+</MathContainer>
 
-Die Multiplikation mit dem Skalar <InlineMath math="-1" /> kehrt **das Vorzeichen jeder Komponente** um:
+Dabei ist <InlineMath math="\vec{v}=(v_1,v_2,v_3)" /> der ursprüngliche Vektor, <InlineMath math="-\vec{v}" /> sein Gegenvektor, und der Faktor <InlineMath math="-1" /> dreht den Pfeil um <InlineMath math="180^\circ" />, ohne seinen Betrag zu verändern.
 
-<BlockMath math="-\vec{v}=(-1)\vec{v}" />
+> Das Umkehren der Richtung ändert niemals die Länge eines Vektors, du wechselst lediglich jedes Vorzeichen in den Komponenten.
 
-Gilt <InlineMath math="\vec{v}=(v_1,v_2,v_3)" />, dann ist:
+## Rechnung am konkreten Pfeil
 
-<BlockMath math="-\vec{v}=(-v_1,-v_2,-v_3)" />
-
-Dabei gilt:
-
-- <InlineMath math="\vec{v}" /> ist der ursprüngliche Vektor.
-- <InlineMath math="-\vec{v}" /> ist sein Gegenvektor.
-- Der Faktor <InlineMath math="-1" /> kehrt die Richtung um, ohne den Betrag zu ändern.
-
-## Den Gegenvektor bestimmen
-
-Gegeben sei <InlineMath math="\overrightarrow{AB}=6\mathbf{i}+8\mathbf{j}" />.
-
-Sein Betrag ist:
+Betrachte in der Ebene den Vektor <InlineMath math="\overrightarrow{AB}=6\mathbf{i}+8\mathbf{j}" />. Berechne zuerst seinen Betrag über die Wurzel der Quadratsumme:
 
 <BlockMath math="|\overrightarrow{AB}|=\sqrt{6^2+8^2}=\sqrt{100}=10" />
 
-Für den Gegenvektor multiplizieren wir **jede Komponente** mit <InlineMath math="-1" />:
+Multipliziere anschließend **jede Komponente** mit <InlineMath math="-1" />, um den Gegenvektor zu erhalten:
 
 <BlockMath math="-\overrightarrow{AB}=-(6\mathbf{i}+8\mathbf{j})=-6\mathbf{i}-8\mathbf{j}" />
 
-Beide Vektoren haben den Betrag <InlineMath math="10" />, ihre Richtungen unterscheiden sich jedoch um <InlineMath math="180^\circ" />.
+Beide Pfeile besitzen den Betrag <InlineMath math="10" />, doch ihre Richtungen liegen genau <InlineMath math="180^\circ" /> auseinander.
 
 <MathVisual
   title={<><InlineMath math="\overrightarrow{AB}" /> und <InlineMath math="-\overrightarrow{AB}" /></>}
@@ -67,35 +59,37 @@ Beide Vektoren haben den Betrag <InlineMath math="10" />, ihre Richtungen unters
   }}
 />
 
-## Eigenschaften von Gegenvektoren
+Beide Pfeile liegen auf einer gemeinsamen Geraden durch den Ursprung, sodass <InlineMath math="(6, 8)" /> und <InlineMath math="(-6, -8)" /> genau symmetrisch gegenüberliegen. Addierst du beide Komponentenpaare miteinander, erhältst du exakt <InlineMath math="(0, 0)" />, weil sich Vorwärtsweg und Rückweg vollständig aufheben.
 
-1. Ihre Beträge sind gleich:
+Achte beim Umkehren darauf, wirklich jede einzelne Koordinate umzudrehen. Änderst du nur das erste Vorzeichen, entsteht eine Spiegelung an der Achse statt des echten Gegenvektors.
+
+## Regeln und Subtraktion
+
+Jeder Vektor und sein Gegenvektor erfüllen vier grundlegende Regeln in Ebene und Raum:
+
+1. Ihre Beträge stimmen überein:
 
    <BlockMath math="|-\vec{v}|=|\vec{v}|" />
 
-2. Bei einem Vektor ungleich null unterscheiden sich ihre Richtungen um <InlineMath math="180^\circ" />.
+2. Bei einem Vektor ungleich null beträgt der Winkel zwischen beiden <InlineMath math="180^\circ" />.
 
-3. Ihre Summe ist der **Nullvektor**:
+3. Ihre Summe ergibt immer den **Nullvektor**:
 
    <BlockMath math="\vec{v}+(-\vec{v})=\vec{0}" />
 
-4. Der Gegenvektor des Gegenvektors ist wieder der ursprüngliche Vektor:
+4. Zweimaliges Umkehren führt wieder zum Ausgangsvektor zurück:
 
    <BlockMath math="-(-\vec{v})=\vec{v}" />
 
-Der Nullvektor ist sein eigener Gegenvektor, denn <InlineMath math="-\vec{0}=\vec{0}" />.
+Der Nullvektor ist sein eigener Gegenvektor, weil <InlineMath math="-\vec{0}=\vec{0}" /> gilt. In der Physik beschreibt dieses Prinzip den Rückweg entlang einer Geraden sowie das **Kräftegleichgewicht**, wenn zwei gleich starke Gegenkräfte einander aufheben.
 
-## Anwendungen von Gegenvektoren
+In Vektorgleichungen verwandelt der Gegenvektor eine Subtraktion direkt in eine Addition:
 
-Gegenvektoren treten immer dann auf, wenn eine Richtung umgekehrt wird:
+<BlockMath math="\vec{a}-\vec{b}=\vec{a}+(-\vec{b})" />
 
-1. **Verschiebung**: Der Rückweg auf derselben geraden Strecke besitzt den entgegengesetzten Verschiebungsvektor.
+Prüfe das mit <InlineMath math="\vec{a} = (4, 1)" /> und <InlineMath math="\vec{b} = (1, 3)" />. Zeichne erst <InlineMath math="\vec{a}" /> und setze dann <InlineMath math="-\vec{b} = (-1, -3)" /> an seine Spitze, um die Differenz abzulesen:
 
-2. **Kräftegleichgewicht**: Zwei gleich große, entgegengesetzt gerichtete Kräfte ergeben zusammen den Nullvektor.
-
-3. **Vektorgleichungen**: Eine Subtraktion lässt sich als Addition eines Gegenvektors schreiben, <InlineMath math="\vec{a}-\vec{b}=\vec{a}+(-\vec{b})" />.
-
-Subtraktion wird zur Addition eines Gegenvektors. Mit <InlineMath math="\vec{a} = (4, 1)" /> und <InlineMath math="\vec{b} = (1, 3)" /> zeichnest du <InlineMath math="\vec{a}" /> und setzt <InlineMath math="-\vec{b} = (-1, -3)" /> an seine Spitze. Der Pfeil vom Anfang zum Ende ist <InlineMath math="\vec{a} + (-\vec{b}) = (3, -2)" />, also <InlineMath math="\vec{a} - \vec{b}" />.
+<BlockMath math="\vec{a} - \vec{b} = (4, 1) + (-1, -3) = (3, -2)" />
 
 <MathVisual
   title={<><InlineMath math="\vec{a} - \vec{b}" /> als <InlineMath math="\vec{a} + (-\vec{b})" /></>}
@@ -129,22 +123,24 @@ Subtraktion wird zur Addition eines Gegenvektors. Mit <InlineMath math="\vec{a} 
   }}
 />
 
-## Einheitsvektoren und Gegenrichtung
+Der Ergebnispfeil vom Ursprung zur Spitze von <InlineMath math="-\vec{b}" /> landet exakt bei <InlineMath math="(3, -2)" /> und macht direkt sichtbar, dass Subtrahieren von <InlineMath math="\vec{b}" /> dem Anhängen seines Gegenvektors entspricht.
 
-Ein Einheitsvektor entsteht aus einem Vektor ungleich null, indem du ihn **durch seine Länge** teilst. Eine Multiplikation mit <InlineMath math="-1" /> kehrt seine Richtung um, während die Gerade dieselbe bleibt.
+## Umgekehrte Einheitsrichtung
 
-### Einheitsvektor
+Du trennst Richtung und Betrag, indem du einen Vektor ungleich null **durch seine eigene Länge teilst** und den entstehenden Einheitsvektor mit <InlineMath math="-1" /> multiplizierst, um seine Richtung auf derselben Geraden umzudrehen.
 
-Für einen Vektor <InlineMath math="\vec{v}" /> **ungleich null** ist der zugehörige Einheitsvektor:
+### Richtung normieren
+
+Für jeden **Vektor ungleich null** <InlineMath math="\vec{v}" /> trägst du den Einheitsvektor mit Dachsymbol an:
 
 <BlockMath math="\hat{v}=\frac{\vec{v}}{|\vec{v}|}" />
 
-Er hat den Betrag <InlineMath math="1" /> und zeigt in dieselbe Richtung wie <InlineMath math="\vec{v}" />.
+Dieser Einheitsvektor besitzt die Länge <InlineMath math="1" /> in Richtung von <InlineMath math="\vec{v}" />, während <InlineMath math="-\hat{v}" /> genau gegenüber auf dem Einheitskreis liegt.
 
 <ContentBlock>
   <MathVisual
     title={<>Entgegengesetzte Einheitsrichtungen</>}
-    description={<>Der Einheitsvektor <InlineMath math="\hat{v} = (0{,}6;\ 0{,}8)" /> und <InlineMath math="-\hat{v} = (-0{,}6;\ -0{,}8)" />, beide der Länge <InlineMath math="1" />, auf dem Einheitskreis.</>}
+    description={<>Der Einheitsvektor <InlineMath math="\hat{v} = \left(\frac{3}{5}, \frac{4}{5}\right)" /> und <InlineMath math="-\hat{v} = \left(-\frac{3}{5}, -\frac{4}{5}\right)" />, beide der Länge <InlineMath math="1" />, auf dem Einheitskreis.</>}
     labels={{
       v: <InlineMath math="\hat{v}" />,
       w: <InlineMath math="-\hat{v}" />,
@@ -168,10 +164,12 @@ Er hat den Betrag <InlineMath math="1" /> und zeigt in dieselbe Richtung wie <In
   />
 </ContentBlock>
 
-### Zusammenhang mit dem Gegenvektor
+Beide Pfeilspitzen berühren den Kreis mit Radius <InlineMath math="1" /> an zwei Punkten, die sich durch den Mittelpunkt direkt gegenüberstehen.
 
-Der Einheitsvektor in Gegenrichtung ist <InlineMath math="-\hat{v}" />. Multiplizieren wir ihn mit dem ursprünglichen Betrag, erhalten wir den Gegenvektor:
+### Mit Betrag skalieren
+
+Multiplizierst du den umgekehrten Einheitsvektor <InlineMath math="-\hat{v}" /> wieder mit dem ursprünglichen Betrag <InlineMath math="|\vec{v}|" />, erhältst du den vollständigen Gegenvektor zurück:
 
 <BlockMath math="-\vec{v}=|\vec{v}|(-\hat{v})" />
 
-Damit sind die Rollen klar getrennt: <InlineMath math="|\vec{v}|" /> bestimmt die Länge, während <InlineMath math="-\hat{v}" /> die **entgegengesetzte Richtung** festlegt.
+Damit sind beide Rollen sauber getrennt, denn <InlineMath math="|\vec{v}|" /> steuert die Länge und <InlineMath math="-\hat{v}" /> liefert die **entgegengesetzte Richtung**.

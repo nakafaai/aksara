@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Fünf Arten der Verschmutzung",
+  description:
+    "Ordne fünf Arten der Verschmutzung ihren Quellen und Folgen zu, erkläre sauren Regen und Pestizidanreicherung und berechne Sauerstoffverlust und sicheren Abstand zu Lärm.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ökologische Nachhaltigkeit",
+};
+
+## Verschmutzung in fünf Formen
+
+Abholzung und den Sauerstoff in einem belasteten Fluss behandelt [Abholzung und Gewässerbelastung](/de/faecher/biologie/oekologische-nachhaltigkeit/abholzung-und-gewaesserbelastung). Diese Seite zeigt die **übrigen Arten der Verschmutzung** und rechnet zwei davon durch.
+
+Wasser ist eine von fünf Arten der Verschmutzung. Die Tabelle nennt jeweils die wichtigste Quelle und die Wirkung. Lies jede Zeile als Ursache und Folge.
+
+| Verschmutzung | Wichtigste Quellen | Wirkung auf Lebewesen |
+| :--- | :--- | :--- |
+| Luft | Abgase von Fahrzeugen und Fabriken, offenes Verbrennen | Dunstpartikel schädigen die Lunge, Schwefeldioxid und Stickoxide bilden sauren Regen |
+| Wasser | Abwasser, Abschwemmung von Feldern, Industrieabwasser | Hoher BSB, Eutrophierung, Fischsterben |
+| Boden | Pestizide, Schwermetalle, Sickerwasser aus Mülldeponien | Gifte reichern sich in Nahrungsketten an und töten Bodenlebewesen |
+| Wärme | Heißes Kühlwasser aus Kraftwerken und Fabriken | Warmes Wasser hält weniger Sauerstoff, also ersticken Fische |
+| Lärm | Baustellen, Verkehr, Maschinen | Hörschäden, Stress und gestörter Schlaf |
+
+## Saurer Regen und Pestizide
+
+**Saurer Regen** entsteht, wenn sich Schwefeldioxid und Stickoxide im Regenwasser lösen und Schwefelsäure und Salpetersäure bilden. Er senkt den pH-Wert von Seen und Böden, schädigt Blätter und greift Gebäude an.
+
+Pestizide im Boden zeigen eine andere Gefahr: Ein Gift, das nicht abgebaut wird, wandert von der Beute zum Räuber und **wird auf jeder Stufe der Nahrungskette konzentrierter**, sodass Spitzenprädatoren die höchste Dosis tragen.
+
+> Luftverschmutzung bleibt nicht, wo sie entsteht. Der Wind trägt Schwefeldioxid und Stickoxide über Grenzen hinweg, sodass saurer Regen auch auf Wälder fern jeder Fabrik fallen kann.
+
+## Wärmebelastung
+
+Wärmebelastung wirkt über eine physikalische Tatsache: **Warmes Wasser hält weniger gelösten Sauerstoff** als kaltes. Bewege den Temperaturregler und lies ab, wie viel Sauerstoff Süßwasser höchstens aufnehmen kann.
+
+<MathVisual
+  title={<>Wärmeres Wasser hält weniger Sauerstoff</>}
+  description={
+    <>
+      Die größte Sauerstoffmenge, die sich in Süßwasser auf Meereshöhe lösen
+      kann, in mg/L, von <InlineMath math="0^\circ\text{C}" /> bis{" "}
+      <InlineMath math="40^\circ\text{C}" />, nach der Gleichung von Benson und
+      Krause, die Wasserlabore verwenden.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 16 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "w", min: 0, max: 40, value: 28, step: 1, label: "w" },
+    ],
+    objects: [
+      { id: "solubility", kind: "function", appearance: "primary", formula: "exp(-139.34411 + 157570.1/(x + 273.15) - 66423080/(x + 273.15)^2 + 12438000000/(x + 273.15)^3 - 862194900000/(x + 273.15)^4)", domain: { min: 0, max: 40 } },
+      { id: "river", kind: "marker", appearance: "answer", x: "w", y: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" },
+    ],
+    labels: [
+      { key: "river", objectId: "river", at: { x: "w", y: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "saturation", formula: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" },
+    ],
+  }}
+  labels={{
+    w: <>Wassertemperatur <InlineMath math="w" /> in <InlineMath math="^\circ\text{C}" /></>,
+    river: <>Flusswasser</>,
+    saturation: <>Höchster gelöster Sauerstoff in mg/L</>,
+  }}
+/>
+
+Ein Fluss mit <InlineMath math="28^\circ\text{C}" /> kann <InlineMath math="7{,}83\text{ mg/L}" /> Sauerstoff halten. Heißes Kühlwasser aus einem Kraftwerk erwärmt ihn auf <InlineMath math="32^\circ\text{C}" />, und dort hält er nur noch <InlineMath math="7{,}31\text{ mg/L}" />. Auch wenn Wärme keinen Fremdstoff einbringt, zählt sie als Verschmutzung, denn <InlineMath math="0{,}52\text{ mg/L}" /> weniger Sauerstoff bei schneller atmenden Fischen drängen das Flussleben in Atemnot.
+
+## Lärm nimmt mit Abstand ab
+
+Lärm ist die eine Verschmutzung, die du mit dem Handy messen kannst. Sein Schaden hängt davon ab, **wie laut die Quelle ist und wie weit du entfernt stehst**, deshalb kann dieselbe Maschine von der anderen Straßenseite harmlos und direkt daneben schädlich sein.
+
+### Eine Rammmaschine
+
+Lärm wird mit der Entfernung leiser. Bei einer kleinen Quelle im Freien sinkt der Schallpegel in <InlineMath math="r" /> Metern um <InlineMath math="20\log r" /> Dezibel gegenüber dem Pegel in <InlineMath math="1" /> Meter Abstand. <InlineMath math="85" /> Dezibel über einen ganzen Arbeitstag können das Gehör schädigen. Dreh die Quelle lauter und such die Entfernung, in der der Pegel auf diese Grenze fällt.
+
+<MathVisual
+  title={<>Eine laute Maschine ist aus der Ferne leiser</>}
+  description={
+    <>
+      Schallpegel <InlineMath math="L = s - 20\log r" /> Dezibel in{" "}
+      <InlineMath math="r" /> Metern, wobei <InlineMath math="s" /> der Pegel in{" "}
+      <InlineMath math="1" /> Meter Abstand ist. Der schraffierte Bereich liegt
+      über <InlineMath math="85" /> Dezibel.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 40, max: 120 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "s", min: 90, max: 115, value: 110, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "level", kind: "function", appearance: "primary", formula: "s - 20 log(x)", domain: { min: 1, max: 40 } },
+      { id: "loud", kind: "region", appearance: "warning", inequalities: ["y > 85", "y < 120", "x > 0", "x < 40"] },
+      { id: "limit", kind: "marker", appearance: "answer", x: "10^((s - 85)/20)", y: "85" },
+    ],
+    labels: [
+      { key: "limit", objectId: "limit", at: { x: "10^((s - 85)/20)", y: "85" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "distance", formula: "10^((s - 85)/20)" },
+    ],
+  }}
+  labels={{
+    s: <>Pegel in <InlineMath math="1" /> Meter <InlineMath math="s" /> in dB</>,
+    limit: <>Fällt auf <InlineMath math="85" /> dB</>,
+    distance: <>Entfernung bis <InlineMath math="85" /> dB in Metern</>,
+  }}
+/>
+
+Nimm eine Rammmaschine mit <InlineMath math="110" /> Dezibel, gemessen in <InlineMath math="1" /> Meter Abstand. Setz den Pegel gleich <InlineMath math="85" /> und löse nach <InlineMath math="r" /> auf:
+
+<MathContainer>
+<BlockMath math="110 - 20\log r = 85" />
+<BlockMath math="\log r = \frac{25}{20} = 1{,}25 \quad\Rightarrow\quad r = 10^{1{,}25} = 17{,}8\text{ m}" />
+</MathContainer>
+
+Prüf durch Verdoppeln: Jedes Mal, wenn sich die Entfernung verdoppelt, sinkt der Pegel um <InlineMath math="20\log 2 = 6{,}0" /> Dezibel statt den Dezibelwert einfach zu halbieren. Bei <InlineMath math="16\text{ m}" />, vier Verdopplungen von <InlineMath math="1\text{ m}" />, liegt er bei <InlineMath math="110 - 24 = 86" /> Dezibel, knapp über der Grenze, also passt <InlineMath math="17{,}8\text{ m}" />. Wer näher arbeitet, braucht **Gehörschutz**.
+
+### Ein Generator
+
+Ein Generator misst <InlineMath math="100" /> Dezibel in <InlineMath math="1" /> Meter Abstand. **In welcher Entfernung** fällt sein Pegel auf <InlineMath math="85" /> Dezibel?
+
+Setz den Pegel gleich <InlineMath math="85" /> Dezibel und löse auf:
+
+<MathContainer>
+<BlockMath math="100 - 20\log r = 85" />
+<BlockMath math="\log r = \frac{15}{20} = 0{,}75 \quad\Rightarrow\quad r = 10^{0{,}75} = 5{,}6\text{ m}" />
+</MathContainer>
+
+Prüf durch Verdoppeln: Bei <InlineMath math="4\text{ m}" />, zwei Verdopplungen, liegt der Pegel bei <InlineMath math="100 - 12 = 88" /> Dezibel, bei <InlineMath math="8\text{ m}" /> bei <InlineMath math="82" />. Das Ergebnis <InlineMath math="5{,}6\text{ m}" /> liegt dazwischen, wie es sein muss.

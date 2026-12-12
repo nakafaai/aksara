@@ -1,0 +1,79 @@
+# Given
+
+Standing still on the rising escalator, Aina goes from bottom to top in <InlineMath math="60\text{ s}" />. With the escalator off she walks up in <InlineMath math="40\text{ s}" /> and **treads on <InlineMath math="60" /> steps**, always at the same speed relative to the steps. Her brother **steps on at the bottom** and walks down the rising escalator at a speed that would cover the switched-off escalator in <InlineMath math="75\text{ s}" />.
+
+# Asked
+
+Aina's time to walk up the moving escalator, the number of steps she treads walking down it, and what happens to her brother.
+
+# Solution
+
+Walk the wrong way along an airport travelator. If you walk faster than the belt you slowly get somewhere, but if the belt is faster you are **carried backwards** however hard you walk. Each person on this escalator is one of those two cases.
+
+> Velocities along the escalator add with their signs, while the number of steps you tread depends only on your speed relative to the steps and how long you walk.
+
+## Every speed in steps per second
+
+The switched-off escalator shows <InlineMath math="60" /> steps, so its length is **<InlineMath math="60" /> steps**. Divide that length by each time, taking upwards as positive.
+
+<BlockMath math="\begin{aligned}
+v_{\text{steps}}&=\frac{60}{60}=1.0\text{ step s}^{-1}\\
+v_{\text{Aina}}&=\frac{60}{40}=1.5\text{ steps s}^{-1}\\
+v_{\text{brother}}&=\frac{60}{75}=0.80\text{ step s}^{-1}
+\end{aligned}" />
+
+## Walking up the moving escalator
+
+Walking up a rising escalator **adds the two speeds**, so Aina gains on the top quickly.
+
+<BlockMath math="\begin{aligned}
+v&=1.5+1.0=2.5\text{ steps s}^{-1}\\
+t&=\frac{60}{2.5}=24\text{ s}
+\end{aligned}" />
+
+## Walking down against the rising steps
+
+Going down, her velocity relative to the ground is the difference of the two speeds, and it points down.
+
+<BlockMath math="\begin{aligned}
+v&=-1.5+1.0=-0.5\text{ step s}^{-1}\\
+t&=\frac{60}{0.5}=120\text{ s}
+\end{aligned}" />
+
+**The steps keep rising under her for the whole <InlineMath math="120\text{ s}" />**, and she treads them at her usual rate.
+
+<BlockMath math="N=1.5\times120=180\text{ steps}" />
+
+## The brother who walks too slowly
+
+His walking speed is smaller than the speed of the steps, so his velocity relative to the ground **still points up**.
+
+<BlockMath math="\begin{aligned}
+v_{\text{b}}&=-0.80+1.0=+0.20\text{ step s}^{-1}\\
+t&=\frac{60}{0.20}=300\text{ s}
+\end{aligned}" />
+
+The chart below sets every velocity side by side, upwards positive. The escalator has <InlineMath math="60" /> steps, so one length per minute is one step per second. Look for the only bar below zero.
+
+<Chart
+  title={<>Velocity along the escalator, upwards positive</>}
+  description={<>Only Aina walking down on the moving escalator has a negative velocity. Her brother walks down too, yet his velocity stays positive at <InlineMath math="0.2" /> lengths per minute.</>}
+  bars="apart"
+  categories={["Steps alone", "Aina, escalator off", "Aina up, escalator on", "Aina down, escalator on", "Brother down, escalator on"]}
+  series={[
+    { label: "Velocity", mark: "bar", values: [1.0, 1.5, 2.5, -0.5, 0.2] },
+  ]}
+  valueLabel="Escalator lengths per minute"
+/>
+
+Only Aina walking down has a negative bar. Her brother walks down too, yet his bar stays **above zero at <InlineMath math="0.2" />**, so the escalator carries him up to the top after <InlineMath math="300\text{ s}" />.
+
+## Choices that drop a sign or a stretch of time
+
+- Stepping straight off at the bottom treats his downward walk as winning, although **the steps rise faster** than he walks.
+- <InlineMath math="36" /> steps is the count for walking up, which takes only <InlineMath math="24\text{ s}" />, so it forgets that the trip down lasts five times as long.
+- <InlineMath math="60\text{ s}" /> is the ride of someone standing still and leaves out the walking that slows him down.
+
+# Answer
+
+Aina takes **<InlineMath math="24\text{ s}" /> to walk up and treads on <InlineMath math="180" /> steps walking down**, and **the escalator carries her brother to the top in <InlineMath math="300\text{ s}" />** even though he walks downwards.

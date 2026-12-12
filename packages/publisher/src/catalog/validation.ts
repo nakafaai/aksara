@@ -5,8 +5,8 @@ import {
 } from "@nakafa/aksara-contracts/ids";
 import { digestRoutes } from "@nakafa/aksara-contracts/release/route/digest";
 import type { RendererManifestEnvelope } from "@nakafa/aksara-contracts/renderer/contract";
-import type { FileSystem, Path } from "effect";
-import { Effect, Schema, type Scope, Stream } from "effect";
+import type { FileSystem, Path, Scope } from "effect";
+import { Effect, Schema, Stream } from "effect";
 import { readContentCatalogExpectation } from "#publisher/catalog/expectation";
 import { prepareContentCatalog } from "#publisher/catalog/publication";
 import {
@@ -127,9 +127,9 @@ export const validateContentCatalog: (input: {
   | ContentCatalogValidationError,
   FileSystem.FileSystem | Path.Path | Scope.Scope
 > = Effect.fn("AksaraPublisher.validateContentCatalog")(function* (input) {
-  const expectation = yield* readContentCatalogExpectation.pipe(
-    Effect.mapError((cause) => validationError("catalog", cause))
-  );
+  const expectation = yield* readContentCatalogExpectation(
+    input.checkoutRoot
+  ).pipe(Effect.mapError((cause) => validationError("catalog", cause)));
   const publication = yield* prepareContentCatalog({
     base: null,
     checkoutRoot: input.checkoutRoot,

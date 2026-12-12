@@ -1,8 +1,18 @@
-# Das Volumen des aufgenommenen Wasserzylinders
+# Gegeben
 
-Das vom Spross aufgenommene Wasser zieht die Luftblase durch das Röhrchen, das aufgenommene Wasservolumen ist also das Volumen eines <InlineMath math="4{,}5\text{ cm}" /> langen Zylinders im Kapillarröhrchen, <InlineMath math="\pi r^2 l" />. **Bring zuerst die Einheiten in Einklang**: Der Radius ist <InlineMath math="0{,}50\text{ mm}=0{,}050\text{ cm}" />.
+Im Potometer wandert die Luftblase **<InlineMath math="4{,}5\text{ cm}" /> in <InlineMath math="5{,}0" /> Minuten**. Das Kapillarröhrchen hat einen **Innenradius von <InlineMath math="0{,}50\text{ mm}" />**, also einen Wert in Millimetern neben einer Länge in Zentimetern.
 
-Drück auf Abspielen und schau, wie die Blase am Lineal entlang zum Spross kriecht.
+# Gesucht
+
+Die Wasseraufnahmerate des beblätterten Sprosses als Volumen pro Minute.
+
+# Lösung
+
+Denk an Saft, den du durch einen dünnen Strohhalm trinkst. Der Saft, der den Halm verlassen hat, ist ein kurzer Zylinder, so lang wie der Pegel gesunken ist. Beim Potometer ist es genauso: **Der Weg der Blase ist die Länge eines Wasserzylinders**, den der Spross aufgenommen hat.
+
+> Ein Potometerwert ist ein Zylindervolumen, also quadriere den Radius erst, wenn er dieselbe Einheit wie die Strecke hat.
+
+Drück im Labor unten auf Abspielen und schau, wie die Blase an der Skala entlang zum Spross kriecht. Ihr Weg ist die Länge des aufgenommenen Wasserzylinders.
 
 <PotometerLab
   title={<>Eine Luftblase kriecht durch die Kapillare</>}
@@ -20,15 +30,25 @@ Drück auf Abspielen und schau, wie die Blase am Lineal entlang zum Spross kriec
   shoots={[{ coat: "none", name: "Spross", rate: (Math.PI * 0.05 ** 2 * 4.5 * 60) / 5 }]}
 />
 
+Das Labor zeigt, wie die Blase <InlineMath math="4{,}5\text{ cm}" /> durch ein enges Röhrchen gleitet. Dieser Weg und der Querschnitt des Röhrchens ergeben zusammen das in fünf Minuten aufgenommene Wasservolumen.
+
+## Vom Blasenweg zur Aufnahmerate
+
+Rechne zuerst den Radius in Zentimeter um, **<InlineMath math="0{,}50\text{ mm}=0{,}050\text{ cm}" />**, bestimm dann **das Zylindervolumen** und teil es durch die Zeit:
+
 <BlockMath math="\begin{aligned}
 V&=\pi r^2 l=\pi(0{,}050)^2(4{,}5)\approx0{,}0353\text{ cm}^3\\
 \text{Rate}&=\frac{0{,}0353}{5{,}0}\approx7{,}1\times10^{-3}\text{ cm}^3\text{ min}^{-1}
 \end{aligned}" />
 
-Der Spross nimmt also etwa <InlineMath math="7{,}1\times10^{-3}\text{ cm}^3" /> Wasser pro Minute auf.
+Die Größenordnung passt. Ein nur einen Millimeter breites Röhrchen fasst pro Zentimeter sehr wenig Wasser, also passen einige Tausendstel Kubikzentimeter pro Minute zur langsamen Blase.
 
-# Warum die anderen Antworten falsch sind
+## Wo die Rechnung abdriftet
 
-- <InlineMath math="0{,}71\text{ cm}^3\text{ min}^{-1}" /> nimmt den Radius in Millimetern und die Länge in Zentimetern, **die Einheiten sind also vermischt**.
-- <InlineMath math="2{,}8\times10^{-2}\text{ cm}^3\text{ min}^{-1}" /> nimmt den Durchmesser von <InlineMath math="1{,}0\text{ mm}" /> als Radius.
-- <InlineMath math="3{,}5\times10^{-2}\text{ cm}^3\text{ min}^{-1}" /> ist das Gesamtvolumen in fünf Minuten, noch nicht durch die Zeit geteilt.
+- <InlineMath math="0{,}71\text{ cm}^3\text{ min}^{-1}" /> quadriert den Radius in Millimetern, während die Länge in Zentimetern bleibt, **die Einheiten sind also vermischt** und das Ergebnis ist hundertmal zu groß.
+- <InlineMath math="2{,}8\times10^{-2}\text{ cm}^3\text{ min}^{-1}" /> nimmt den Durchmesser von <InlineMath math="1{,}0\text{ mm}" /> als Radius, die Fläche wird dadurch viermal zu groß.
+- <InlineMath math="3{,}5\times10^{-2}\text{ cm}^3\text{ min}^{-1}" /> ist das ganze Volumen der fünf Minuten, noch nicht durch die Zeit geteilt.
+
+# Antwort
+
+Der beblätterte Spross nimmt etwa **<InlineMath math="7{,}1\times10^{-3}\text{ cm}^3\text{ min}^{-1}" />** Wasser auf.

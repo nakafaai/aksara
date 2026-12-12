@@ -1,6 +1,18 @@
-You're looking for the smallest number of bags that leaves enough fish at the end of the sixth month. The plan: work backwards. First find how many fish must remain after the sale, then how many must be alive at the end of the fourth month, then how many seeds, and finally **round up to whole bags**.
+# Given
 
-# The share of fish that survives from the fourth to the sixth month
+Catfish seeds are sold in bags of **<InlineMath math="500" /> seeds**, with survival rates following the table (<InlineMath math="76\%" /> alive at month four and <InlineMath math="70\%" /> at month six). At the end of month four, the farmer sells **<InlineMath math="1{,}520" /> fish** at random without altering the remaining fish's survival odds, and wants at least **<InlineMath math="2{,}800" /> fish** left at the end of month six.
+
+# Asked
+
+The minimum whole number of seed bags that must be stocked.
+
+# Solution
+
+> Work backward from the sixth-month target using the conditional survival ratio from month four to month six, rather than taking seventy percent of the post-sale fish directly.
+
+Find how many fish must remain after the month-four sale, add back the sold fish to get the month-four requirement, convert to initial seeds, and **round up to whole bags**.
+
+## The share of fish that survives from the fourth to the sixth month
 
 The table's percentages are taken from the seeds. From the end of the fourth month to the end of the sixth month, the fish alive fall from <InlineMath math="76\%" /> to <InlineMath math="70\%" /> of the seeds. That means out of every <InlineMath math="76" /> fish alive at the end of the fourth month, <InlineMath math="70" /> are still alive at the end of the sixth month:
 
@@ -8,7 +20,7 @@ The table's percentages are taken from the seeds. From the end of the fourth mon
 
 The sale doesn't change the other fish's chances, so **this share applies to the fish left** after the sale. It isn't <InlineMath math="70\%" /> of the remaining fish, because the <InlineMath math="70\%" /> is measured against the original seeds.
 
-# Fish needed at the end of the fourth month
+## Fish needed at the end of the fourth month
 
 Let <InlineMath math="S" /> be the number of fish left after the sale. It has to be enough to give <InlineMath math="2{,}800" /> fish:
 
@@ -19,7 +31,7 @@ S &\ge 2{,}800\times\frac{38}{35}=3{,}040
 
 Before the sale, **the fish sold must be added back**, so at least <InlineMath math="3{,}040+1{,}520=4{,}560" /> fish must be alive.
 
-# Seeds and bags
+## Seeds and bags
 
 The fish alive at the end of the fourth month are <InlineMath math="76\%" /> of the <InlineMath math="N" /> seeds:
 
@@ -30,7 +42,7 @@ N &\ge 6{,}000
 
 One bag holds <InlineMath math="500" /> seeds, so you need at least <InlineMath math="6{,}000\div500=12" /> bags. The division happens to come out whole here, but **bags only come whole**, so a fraction would still be rounded up.
 
-# Checking the two nearest options
+## Checking the two nearest options
 
 Check <InlineMath math="12" /> bags and <InlineMath math="11" /> bags:
 
@@ -55,6 +67,10 @@ The chart below follows the number of fish for both choices. **The <InlineMath m
   valueLabel="Fish"
 />
 
+The trajectories verify the exact cutoff: the <InlineMath math="12" />-bag curve lands right on the <InlineMath math="2{,}800" />-fish line at month six, while the <InlineMath math="11" />-bag curve drops below target immediately after the month-four sale.
+
 Common slips: using <InlineMath math="70\%" /> of the remaining fish gives <InlineMath math="15" /> bags, treating the deaths as a fixed <InlineMath math="6\%" /> of the seeds gives <InlineMath math="13" /> bags, and forgetting the sale gives <InlineMath math="8" /> bags.
 
-So the farmer has to stock at least <InlineMath math="12" /> bags of seeds.
+# Answer
+
+The farmer must stock at least **<InlineMath math="12" /> bags of seeds**.

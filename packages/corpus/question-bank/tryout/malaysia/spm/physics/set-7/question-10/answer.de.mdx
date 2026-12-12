@@ -1,0 +1,76 @@
+# Gegeben
+
+Ein Becken enthält <InlineMath math="50\text{ kg}" /> Wasser bei <InlineMath math="26\text{ °C}" />, gehalten von einem Heizstab mit <InlineMath math="100\text{ W}" /> und Thermostat. Eine Pumpe mit <InlineMath math="10\text{ W}" /> läuft ständig, und **ihre ganze Leistung heizt das Wasser**. Bei <InlineMath math="22\text{ °C}" /> Raumtemperatur läuft der Heizstab <InlineMath math="30\%" /> der Zeit. **Der Wärmeverlust pro Sekunde ist proportional zur Temperaturdifferenz**, und <InlineMath math="c=4200\text{ J kg}^{-1}\text{ °C}^{-1}" />.
+
+# Gesucht
+
+Der Zeitanteil des Heizstabs bei <InlineMath math="16\text{ °C}" /> Raumtemperatur, die anfängliche Abkühlrate, wenn der Heizstab in dieser Nacht ausfällt und die Pumpe weiterläuft, und die höchste Wassertemperatur, die der Heizstab bei <InlineMath math="12\text{ °C}" /> Raumtemperatur halten kann.
+
+# Lösung
+
+Gieß Wasser in einen Eimer mit einem Loch nahe am Boden. Je schneller du gießt, desto höher steht der Pegel, bevor das Leck deinen Zufluss ausgleicht. Hier **ist die Wärme das Wasser**, die Beckenwände sind das Loch, und Heizstab und Pumpe gießen gemeinsam.
+
+> Bei konstanter Temperatur ist die zugeführte Wärme gleich der verlorenen, also zähl jede Wärmequelle mit, auch die Pumpe, bevor du den Verlust pro Grad bestimmst.
+
+## Verlust pro Grad aus der milden Nacht
+
+Bei <InlineMath math="22\text{ °C}" /> liefert der Heizstab im Mittel <InlineMath math="30\%" /> von <InlineMath math="100\text{ W}" />, und **die Pumpe legt ihre <InlineMath math="10\text{ W}" /> obendrauf**. Zusammen gleichen sie den Verlust bei <InlineMath math="4\text{ °C}" /> Differenz aus.
+
+<BlockMath math="\begin{aligned}
+P_{\text{zu}}&=0{,}30(100)+10=40\text{ W}\\
+k&=\frac{40}{26-22}=10\text{ W °C}^{-1}
+\end{aligned}" />
+
+## Die kalte Nacht
+
+Bei <InlineMath math="16\text{ °C}" /> beträgt die Differenz <InlineMath math="10\text{ °C}" />, also ist der Verlust **<InlineMath math="100\text{ W}" />, und die Pumpe deckt davon schon <InlineMath math="10\text{ W}" /> ab**.
+
+<BlockMath math="\begin{aligned}
+P_{\text{Verlust}}&=10(26-16)=100\text{ W}\\
+P_{\text{Heizstab}}&=100-10=90\text{ W}\\
+\text{Anteil}&=\frac{90}{100}=90\%
+\end{aligned}" />
+
+## Abkühlen bei kaputtem Heizstab
+
+Direkt nach dem Ausfall hat das Wasser noch <InlineMath math="26\text{ °C}" />, verliert also weiter <InlineMath math="100\text{ W}" />, während **die Pumpe weiter <InlineMath math="10\text{ W}" /> zuführt**.
+
+<BlockMath math="\begin{aligned}
+P_{\text{netto}}&=100-10=90\text{ W}\\
+\frac{\Delta\theta}{\Delta t}&=\frac{90}{(50)(4200)}=4{,}29\times10^{-4}\text{ °C s}^{-1}\\
+&=4{,}29\times10^{-4}\times3600=1{,}54\text{ °C h}^{-1}\approx1{,}5\text{ °C h}^{-1}
+\end{aligned}" />
+
+## Die kälteste Nacht
+
+Das Diagramm unten vergleicht den Wärmeverlust bei <InlineMath math="26\text{ °C}" /> in jedem Raum mit der größten Zufuhr von Heizstab und Pumpe zusammen. Such den Raum, dessen Balken über die Linie hinausragt.
+
+<Chart
+  title={<>Wärmeverlust gegen die größte Zufuhr des Beckens</>}
+  description={<>Mit Wasser bei <InlineMath math="26\text{ °C}" /> verliert das Becken <InlineMath math="10\text{ W}" /> für jedes Grad über der Raumtemperatur. In einem Raum mit <InlineMath math="12\text{ °C}" /> würde es <InlineMath math="140\text{ W}" /> verlieren, mehr als die <InlineMath math="110\text{ W}" />, die Heizstab und Pumpe zusammen liefern.</>}
+  bars="apart"
+  categories={["Raum 22 °C", "Raum 16 °C", "Raum 12 °C"]}
+  series={[
+    { label: "Wärmeverlust bei Solltemperatur", mark: "bar", values: [40, 100, 140] },
+    { label: "Heizstab und Pumpe zusammen", mark: "line", values: [110, 110, 110] },
+  ]}
+  valueLabel="Leistung (W)"
+/>
+
+Nur der Raum mit <InlineMath math="12\text{ °C}" /> verlangt <InlineMath math="140\text{ W}" />, **mehr als die verfügbaren <InlineMath math="110\text{ W}" />**, also kühlt das Wasser ab, bis sein Verlust auf <InlineMath math="110\text{ W}" /> sinkt.
+
+<BlockMath math="\begin{aligned}
+10(\theta-12)&=100+10=110\\
+\theta-12&=11\\
+\theta&=23\text{ °C}
+\end{aligned}" />
+
+## Antworten ohne die Pumpe
+
+- <InlineMath math="75\%" />, <InlineMath math="1{,}3\text{ °C h}^{-1}" /> und <InlineMath math="25\text{ °C}" /> lassen die Pumpe in der milden Nacht weg, wodurch der Verlust pro Grad <InlineMath math="7{,}5\text{ W °C}^{-1}" /> wird und **jeder spätere Wert verrutscht**.
+- <InlineMath math="1{,}7\text{ °C h}^{-1}" /> vergisst, dass die Pumpe nach dem Ausfall weiter <InlineMath math="10\text{ W}" /> zuführt.
+- <InlineMath math="22\text{ °C}" /> zählt nur den Heizstab bei voller Leistung und lässt die <InlineMath math="10\text{ W}" /> der Pumpe weg.
+
+# Antwort
+
+In der kalten Nacht muss der Heizstab **<InlineMath math="90\%" /> der Zeit laufen**, bei kaputtem Heizstab **kühlt das Wasser anfangs um <InlineMath math="1{,}5\text{ °C}" /> pro Stunde ab**, und im Raum mit <InlineMath math="12\text{ °C}" /> hält der Heizstab das Wasser **auf höchstens <InlineMath math="23\text{ °C}" />**.

@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Arus Listrik dan Beda Potensial",
+  description:
+    "Hitung arus sebagai muatan yang lewat tiap detik, beda potensial sebagai energi per coulomb, dan pakai hukum Ohm untuk membaca grafik arus terhadap tegangan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Listrik",
+};
+
+## Muatan yang Lewat Tiap Detik
+
+**Arus listrik** adalah banyaknya muatan yang melewati satu titik pada kawat setiap detik, sedangkan **beda potensial** adalah energi yang dipindahkan setiap coulomb muatan di antara dua titik. Bersama hukum Ohm, keduanya memberi tiga aturan yang akan kamu pakai di setiap rangkaian:
+
+<BlockMath math="I = \frac{Q}{t}, \qquad V = \frac{W}{Q}, \qquad V = IR" />
+
+Di sini <InlineMath math="I" /> adalah arus dalam ampere, <InlineMath math="Q" /> muatan dalam coulomb, <InlineMath math="t" /> waktu dalam sekon, <InlineMath math="V" /> beda potensial dalam volt, <InlineMath math="W" /> energi dalam joule, dan <InlineMath math="R" /> hambatan dalam ohm. Nanti, pada grafik hukum Ohm, kamu bisa mengubah <InlineMath math="V" /> dan <InlineMath math="R" /> lalu langsung membaca arusnya.
+
+## Menghitung Muatan di Kawat
+
+Bayangkan elektron bebas di dalam kawat tembaga seperti kelereng yang memenuhi sebuah selang. Dorong satu kelereng masuk di satu ujung, dan satu kelereng lain hampir seketika keluar di ujung yang lain. Baterai melakukan dorongan itu: **medan listriknya** menjangkau seluruh kawat, jadi semua elektron bebas mulai bergeser bersama.
+
+Amperemeter menghitung muatan yang melewati satu titik. Satu ampere berarti **satu coulomb muatan setiap detik**, padahal satu elektron hanya membawa <InlineMath math="1{,}60 \times 10^{-19}\text{ C}" />. Jadi satu coulomb saja butuh elektron dalam jumlah yang luar biasa banyak.
+
+Misalkan sebuah lampu dialiri <InlineMath math="0{,}50\text{ A}" /> selama <InlineMath math="2" /> menit. Ubah dulu waktunya ke sekon, <InlineMath math="t = 120\text{ s}" />, lalu susun ulang <InlineMath math="I = Q/t" /> untuk mencari muatan dan bagi dengan muatan satu elektron:
+
+<MathContainer>
+<BlockMath math="Q = It = 0{,}50 \times 120 = 60\text{ C}" />
+<BlockMath math="N = \frac{Q}{e} = \frac{60}{1{,}60 \times 10^{-19}} = 3{,}75 \times 10^{20}" />
+</MathContainer>
+
+Cek besar jawabannya dengan menghitung mundur: <InlineMath math="3{,}75 \times 10^{20}" /> elektron dikali <InlineMath math="1{,}60 \times 10^{-19}\text{ C}" /> kembali menjadi <InlineMath math="60\text{ C}" />, dan <InlineMath math="60\text{ C}" /> dibagi <InlineMath math="120\text{ s}" /> kembali menjadi <InlineMath math="0{,}50\text{ A}" />.
+
+> Arus tidak habis terpakai di dalam lampu. Setiap elektron yang masuk ke filamen keluar lagi, jadi arus di kedua sisi komponen yang tersusun seri selalu sama.
+
+Di dalam logam, elektron bergeser dari kutub negatif ke kutub positif. Diagram rangkaian tetap menggambar **arus konvensional** dari positif ke negatif, yaitu arah gerak muatan positif. Keduanya menggambarkan aliran yang sama, jadi pilih konvensi yang dipakai diagrammu dan konsisten dengannya.
+
+## Energi Tiap Coulomb Muatan
+
+Arus memberi tahu berapa banyak muatan yang mengalir. Beda potensial memberi tahu berapa banyak energi yang diserahkan setiap coulomb saat melewati sebuah komponen. Lampu <InlineMath math="6\text{ V}" /> mengubah **enam joule energi listrik menjadi cahaya dan kalor untuk setiap coulomb** yang melewatinya.
+
+Voltmeter mengukur besaran ini dengan dipasang di antara kedua ujung komponen, tidak pernah segaris dengannya. Susun ulang <InlineMath math="V = W/Q" /> untuk mendapat energi yang dipindahkan. Karena <InlineMath math="Q = It" />, energinya bisa langsung ditulis dari bacaan alat ukur:
+
+<BlockMath math="W = VQ = VIt" />
+
+Ambil lampu <InlineMath math="6\text{ V}" /> tadi yang dialiri <InlineMath math="1{,}5\text{ A}" /> selama <InlineMath math="10\text{ s}" />. Muatan yang lewat adalah <InlineMath math="15\text{ C}" />, dan setiap coulomb memindahkan <InlineMath math="6\text{ J}" />:
+
+<BlockMath math="W = 6 \times 1{,}5 \times 10 = 90\text{ J}" />
+
+Sebagai cek, <InlineMath math="90\text{ J}" /> dibagi rata ke <InlineMath math="15\text{ C}" /> memberi <InlineMath math="6\text{ J}" /> per coulomb, sama dengan <InlineMath math="6\text{ V}" /> di awal. Kesalahan yang sering muncul adalah memakai angka pada label baterai, bukan bacaan voltmeter di ujung lampu. Yang dihitung hanya beda potensial di antara kedua ujung komponen itu.
+
+## Hukum Ohm pada Grafik
+
+Saat beda potensial pada kawat logam bersuhu tetap kamu naikkan, arusnya ikut naik seirama. Gandakan tegangannya, dan arusnya juga berlipat dua. Aturan garis lurus ini adalah **hukum Ohm**, dan perbandingan tetap <InlineMath math="V/I" /> adalah hambatan kawat <InlineMath math="R" />.
+
+Bagaimana hambatan mengubah garisnya? Atur nilai hambatan, lalu geser beda potensial dan perhatikan titik arus pada grafik.
+
+<MathVisual
+  title={<>Arus terhadap Beda Potensial pada Penghantar Ohmik</>}
+  description={
+    <>
+      Arus <InlineMath math="I" /> berbanding lurus dengan tegangan{" "}
+      <InlineMath math="V" />. Untuk resistor <InlineMath math="4\ \Omega" />,
+      tegangan <InlineMath math="6\text{ V}" /> menghasilkan{" "}
+      <InlineMath math="1{,}5\text{ A}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "r", min: 2, max: 12, value: 4, step: 0.5, label: "r" },
+      { name: "p", min: 0, max: 12, value: 6, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "ohm", kind: "function", appearance: "primary", formula: "x/r", domain: { min: 0, max: 12 } },
+      { id: "now", kind: "marker", x: "p", y: "p/r", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "p/r" },
+    ],
+  }}
+  labels={{
+    r: <>Hambatan <InlineMath math="R" /> dalam <InlineMath math="\Omega" /></>,
+    p: <>Beda potensial <InlineMath math="V" /> dalam <InlineMath math="\text{V}" /></>,
+    current: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+  }}
+/>
+
+Hambatan yang lebih besar membuat **garisnya lebih landai**, karena gradien grafik arus terhadap tegangan sama dengan <InlineMath math="1/R" />. Semua garis tetap melewati titik asal: tanpa beda potensial, tidak ada arus.
+
+### Resistor Logam Stabil
+
+Pada pengaturan awal, <InlineMath math="R = 4\ \Omega" /> dan <InlineMath math="V = 6\text{ V}" />. Hukum Ohm langsung memberi arusnya:
+
+<BlockMath math="I = \frac{V}{R} = \frac{6}{4} = 1{,}5\text{ A}" />
+
+Titik pada grafik berada di <InlineMath math="1{,}5\text{ A}" />. Naikkan tegangan ke <InlineMath math="12\text{ V}" />, dan arusnya menjadi <InlineMath math="3{,}0\text{ A}" />, jadi perbandingan <InlineMath math="V/I" /> tetap <InlineMath math="4\ \Omega" />. **Perbandingan yang tetap** inilah yang membuat resistor itu ohmik.
+
+### Filamen Lampu Pijar
+
+Lampu pijar tidak mengikuti pola itu. Saat arus membesar, filamennya memanas, atom logamnya bergetar lebih kuat, dan elektron makin sering bertumbukan dengan atom itu. Jadi **hambatannya naik seiring suhu**, dan grafiknya melengkung ke arah sumbu tegangan, tidak lagi lurus.
+
+Kamu tetap bisa mencari hambatan di satu titik dengan <InlineMath math="R = V/I" />. Lampu yang terbaca <InlineMath math="2{,}0\text{ V}" /> dan <InlineMath math="0{,}40\text{ A}" /> berhambatan <InlineMath math="5{,}0\ \Omega" />, sedangkan pada <InlineMath math="6{,}0\text{ V}" /> dan <InlineMath math="0{,}75\text{ A}" /> hambatannya <InlineMath math="8{,}0\ \Omega" />. Hukum Ohm menggambarkan perbandingan di setiap saat, tetapi hanya penghantar ohmik yang menjaga perbandingan itu tetap.

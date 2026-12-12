@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Kegravitian Semesta dan Berat",
+  description:
+    "Hukum Kegravitian Semesta Newton, hukum kuasa dua songsang, kekuatan medan graviti di permukaan dan di atas planet, serta beza antara berat dan jisim.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kegravitian",
+};
+
+## Hukum Kegravitian Semesta
+
+Jatuhkan sebiji batu, kemudian lihat Bulan pada malam yang sama. Kedua-duanya mematuhi **Hukum Kegravitian Semesta Newton**: setiap jisim di alam semesta menarik setiap jisim lain di sepanjang garis yang menyambungkan pusat kedua-duanya.
+
+<BlockMath math="F = \frac{G m_1 m_2}{r^2}" />
+
+Di sini <InlineMath math="G" /> bernilai <InlineMath math="6.67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}" />, <InlineMath math="m_1" /> dan <InlineMath math="m_2" /> ialah kedua-dua jisim dalam kilogram, dan <InlineMath math="r" /> ialah jarak antara pusat dalam meter. Oleh sebab <InlineMath math="G" /> sangat kecil, graviti hanya terasa apabila sekurang-kurangnya satu jasad bersaiz planet.
+
+> Setiap jarak kegravitian diukur dari pusat setiap jasad, bukan dari permukaan luarnya.
+
+Daya ini sentiasa menarik dan tidak pernah menolak. Daya bertindak pada kedua-dua jasad serentak, jadi batu menarik Bumi ke atas sama kuat dengan Bumi menarik batu ke bawah. Bumi hampir tidak bergerak kerana jisimnya jauh lebih besar.
+
+## Hukum Kuasa Dua Songsang
+
+Menggandakan jarak mengurangkan tarikan kepada satu perempat, bukan separuh, kerana penyebut mengkuasaduakan <InlineMath math="r" />. Sifat **kuasa dua songsang** ini menyebabkan graviti lemah dengan cepat berhampiran jasad dan perlahan di tempat jauh. Gelongsorkan kawalan jarak di bawah untuk melihat kecuraman lengkung itu menurun.
+
+<MathVisual
+  title={<>Daya Graviti Melawan Jarak</>}
+  description={
+    <>
+      Daya graviti relatif dalam unit <InlineMath math="F_0" />, iaitu daya
+      pada jarak satu unit.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4.2 }, y: { min: 0, max: 1.3 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "r", min: 1, max: 4, value: 2, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "force", kind: "function", appearance: "primary", formula: "1/x^2", domain: { min: 0.9, max: 4.2 } },
+      { id: "now", kind: "marker", x: "r", y: "1/r^2", appearance: "warning" },
+      { id: "drop", kind: "path", appearance: "reference", points: [{ x: "r", y: "0" }, { x: "r", y: "1/r^2" }] },
+    ],
+    readouts: [
+      { key: "ratio", formula: "1/r^2" },
+    ],
+  }}
+  labels={{
+    r: <>Jarak <InlineMath math="r" /></>,
+    ratio: <><InlineMath math="F / F_0" /></>,
+  }}
+/>
+
+Pada <InlineMath math="r = 3" />, nisbahnya ialah satu per sembilan, jadi tarikan <InlineMath math="36\text{ N}" /> turun kepada <InlineMath math="4\text{ N}" />. Menurut **Hukum Gerakan Newton Ketiga**, Bumi menarik Bulan dengan magnitud daya yang sama tepat dengan daya Bulan ke atas Bumi.
+
+## Membandingkan Dua Tarikan
+
+Memasukkan nombor ke dalam hukum ini menunjukkan betapa berbezanya graviti pada skala manusia dan skala planet. Jisim Bumi ialah <InlineMath math="5.97 \times 10^{24}\text{ kg}" />, jisim Bulan ialah <InlineMath math="7.35 \times 10^{22}\text{ kg}" />, dan jarak antara pusat kedua-duanya ialah <InlineMath math="3.84 \times 10^{8}\text{ m}" />.
+
+<BlockMath math="F = \frac{(6.67 \times 10^{-11})(5.97 \times 10^{24})(7.35 \times 10^{22})}{(3.84 \times 10^{8})^2} = 1.98 \times 10^{20}\text{ N}" />
+
+**Daya yang sangat besar** itu mengekalkan Bulan pada lintasan bulanannya mengelilingi Bumi. Dua murid berjisim <InlineMath math="60\text{ kg}" /> yang berdiri sejauh <InlineMath math="1.0\text{ m}" /> hanya saling menarik dengan <InlineMath math="2.4 \times 10^{-7}\text{ N}" />, terlalu kecil untuk dirasai berbanding geseran di bawah kasut mereka.
+
+## Kekuatan Medan Graviti
+
+Sebuah planet memenuhi ruang di sekelilingnya dengan **medan graviti**. Kekuatan medan <InlineMath math="g" /> pada suatu titik ialah daya ke atas setiap kilogram yang diletakkan di situ, jadi unit <InlineMath math="\text{N kg}^{-1}" /> sama dengan <InlineMath math="\text{m s}^{-2}" />. Garis medan menghala ke pusat planet.
+
+### Graviti Permukaan
+
+Menyamakan berat jasad dengan daya graviti Newton menghapuskan jisim jasad itu sendiri, <InlineMath math="m" />, lalu hanya **kekuatan medan** planet yang tinggal.
+
+<BlockMath math="g = \frac{GM}{r^2}" />
+
+Kekuatan medan hanya bergantung pada jisim planet <InlineMath math="M" /> dan jarak <InlineMath math="r" /> dari pusatnya. Di permukaan Bumi, <InlineMath math="R" /> ialah <InlineMath math="6.37 \times 10^{6}\text{ m}" /> dan <InlineMath math="g" /> ialah <InlineMath math="9.81\text{ m s}^{-2}" />.
+
+### Graviti di Altitud
+
+Bergerak menjauhi permukaan menambah <InlineMath math="r" />, jadi <InlineMath math="g" /> berkurang. Angkasawan di Stesen Angkasa Antarabangsa pada altitud <InlineMath math="400\text{ km}" /> masih mengalami <InlineMath math="8.69\text{ m s}^{-2}" />, hampir **sembilan puluh peratus graviti permukaan**. Mereka terapung kerana mereka dan stesen itu sama-sama jatuh mengelilingi Bumi.
+
+Jauh lebih ke luar, pada jarak orbit Bulan, <InlineMath math="g" /> tinggal hanya <InlineMath math="2.7 \times 10^{-3}\text{ m s}^{-2}" />. Medan yang lemah itu masih cukup kuat untuk membengkokkan lintasan Bulan menjadi **orbit tertutup** mengelilingi Bumi.
+
+### Graviti Planet Lain
+
+Mengubah jisim dan jejari planet serentak mempengaruhi graviti permukaan, laju orbit dan halaju lepas dengan cara yang berbeza. Bandingkan Bumi dengan planet yang mempunyai **dua kali jisim dan dua kali jejari Bumi** dalam model di bawah.
+
+<PlanetCompareLab
+  title={<>Perbandingan Graviti Permukaan Dua Planet</>}
+  description={
+    <>
+      Planet Z mempunyai dua kali jisim Bumi dan dua kali jejarinya, maka
+      graviti permukaannya menjadi separuh sedangkan laju orbit permukaannya
+      kekal sama.
+    </>
+  }
+  labels={{
+    earthName: "Bumi",
+    escape: <>Halaju lepas</>,
+    gravity: <>Graviti permukaan</>,
+    orbit: <>Laju orbit dekat permukaan</>,
+    period: <>Tempoh orbit dekat permukaan</>,
+    planetName: "Planet Z",
+    viewLabel: "Bumi di sebelah Planet Z dengan jisim dan jejari dua kali ganda",
+  }}
+  mass={2}
+  radius={2}
+/>
+
+Pada Planet Z, menggandakan <InlineMath math="M" /> dan <InlineMath math="R" /> mengurangkan <InlineMath math="g" /> kepada separuh kerana jejari dikuasaduakan dalam penyebut. Marikh menunjukkan kesan yang sama dengan data sebenar, iaitu jisim <InlineMath math="6.42 \times 10^{23}\text{ kg}" /> dan jejari <InlineMath math="3.39 \times 10^{6}\text{ m}" />.
+
+<BlockMath math="g = \frac{(6.67 \times 10^{-11})(6.42 \times 10^{23})}{(3.39 \times 10^{6})^2} = 3.73\text{ m s}^{-2}" />
+
+Graviti permukaan Marikh ialah kira-kira **tiga puluh lapan peratus** graviti Bumi, sepadan dengan jisim dan jejarinya yang lebih kecil.
+
+## Jisim dan Berat
+
+**Jisim** mengukur kuantiti jirim dalam sesuatu jasad. Nilainya sama di mana-mana dan diukur dalam kilogram. **Berat** ialah daya graviti ke atas jisim itu dan diukur dalam newton, jadi berat berubah mengikut kekuatan medan setempat.
+
+<BlockMath math="W = mg" />
+
+Angkasawan berjisim <InlineMath math="70\text{ kg}" /> mempunyai berat <InlineMath math="687\text{ N}" /> di Bumi, <InlineMath math="261\text{ N}" /> di Marikh, dan <InlineMath math="113\text{ N}" /> di Bulan, tempat <InlineMath math="g" /> bernilai <InlineMath math="1.62\text{ m s}^{-2}" />. Jisimnya kekal <InlineMath math="70\text{ kg}" /> di ketiga-tiga tempat itu.
+
+Neraca spring meregang kerana berat, jadi bacaannya akan turun di Bulan. **Neraca alur** membandingkan dua berat dalam medan yang sama, jadi neraca ini memberikan bacaan jisim yang sama di planet mana-mana.

@@ -23,9 +23,9 @@ Matriks persegi kompleks <InlineMath math="U\in\mathbb{C}^{n\times n}" /> disebu
 <BlockMath math="U^{-1}=U^H" />
 </MathContainer>
 
-Di sini, <InlineMath math="U^H=\overline{U}^{T}" /> adalah transpos konjugat. Matriks ortogonal real merupakan **matriks uniter dengan entri real**.
+Di sini, <InlineMath math="U^H=\overline{U}^{T}" /> adalah transpos konjugat. Matriks ortogonal real adalah **matriks uniter dengan entri real**.
 
-Persamaan definisi tersebut setara dengan pernyataan bahwa kolom-kolomnya membentuk basis ortonormal. Baris-barisnya juga ortonormal.
+Persamaan definisi ini setara dengan pernyataan bahwa kolom-kolomnya membentuk basis ortonormal. Baris-barisnya juga ortonormal.
 
 ## Besaran yang Dipertahankan Transformasi Ortogonal dan Uniter
 
@@ -43,7 +43,9 @@ Semua nilai singularnya sama dengan <InlineMath math="1" />, sehingga
 
 <BlockMath math="\|Q\|_2=1,\qquad\kappa_2(Q)=1" />
 
-Perkalian dengan matriks tersebut tidak memperbesar galat relatif dalam norma Euklides. Inilah alasan faktorisasi <InlineMath math="\mathrm{QR}" /> menggunakan reflektor Householder dan rotasi Givens.
+Perkalian dengan matriks seperti ini tidak memperbesar galat relatif dalam norma Euklides. Inilah alasan faktorisasi <InlineMath math="\mathrm{QR}" /> menggunakan reflektor Householder dan rotasi Givens.
+
+> Pemetaan ortogonal dan uniter bekerja seperti gerak kaku di ruang vektor. Keduanya memutar atau memantulkan vektor tanpa meregangkannya, mengunci bilangan kondisi pada <InlineMath math="1" /> dan menahan pertumbuhan galat pembulatan.
 
 ## Determinan dan Orientasi
 
@@ -103,7 +105,9 @@ Gambarkan nilai eigen dari dua contoh di bawah sebagai bilangan kompleks. Rotasi
   }}
 />
 
-## Contoh Rotasi
+Setiap nilai eigen yang tergambar duduk tepat di lingkaran satuan abu-abu. Pasangan magenta milik <InlineMath math="R(60^\circ)" /> bercermin terhadap sumbu real pada sudut <InlineMath math="60^\circ" />, sedangkan nilai eigen hijau toska milik <InlineMath math="H" /> tepat di <InlineMath math="1" /> dan <InlineMath math="-1" />.
+
+### Contoh Rotasi
 
 Rotasi bidang berlawanan arah jarum jam sebesar <InlineMath math="\alpha" /> adalah
 
@@ -120,7 +124,7 @@ Polinomial karakteristiknya adalah
 <BlockMath math="\lambda_{1,2}=\cos\alpha\pm i\sin\alpha=e^{\pm i\alpha}" />
 </MathContainer>
 
-Kecuali <InlineMath math="\alpha" /> merupakan kelipatan <InlineMath math="\pi" />, rotasi ini **tidak memiliki vektor eigen real**. Pada rotasi bidang sejati, tidak ada arah real tak nol yang tetap atau hanya berubah tanda.
+Kecuali <InlineMath math="\alpha" /> adalah kelipatan <InlineMath math="\pi" />, rotasi ini **tidak memiliki vektor eigen real**. Pada rotasi bidang sejati, tidak ada arah real tak nol yang tetap atau hanya berubah tanda.
 
 Putar adegan ini dan cek apa yang dijaga oleh rotasi. Ujung <InlineMath math="x" />, <InlineMath math="y" />, <InlineMath math="R(\alpha)x" />, dan <InlineMath math="R(\alpha)y" /> semuanya ada di lingkaran abu-abu yang sama, jadi panjangnya tetap <InlineMath math="\sqrt5" />. Sudut siku-siku antara <InlineMath math="x" /> dan <InlineMath math="y" /> juga bertahan, karena <InlineMath math="R(\alpha)^TR(\alpha)=I" /> menjaga setiap produk dalam. Yang berubah hanya arahnya, sebesar sudut kuning <InlineMath math="\alpha=60^\circ" />. Karena itu, tidak ada vektor real yang arahnya tetap.
 
@@ -158,7 +162,9 @@ Putar adegan ini dan cek apa yang dijaga oleh rotasi. Ujung <InlineMath math="x"
   }}
 />
 
-## Contoh Refleksi
+Bandingkan pasangan siku-siku awal <InlineMath math="(x, y)" /> dengan hasil rotasinya <InlineMath math="(R(\alpha)x, R(\alpha)y)" />. Keempat ujungnya tetap menempel pada lingkaran berjari-jari <InlineMath math="\sqrt5" />, dan sudut tegak lurusnya berputar kaku tanpa distorsi.
+
+### Contoh Refleksi
 
 Untuk vektor satuan <InlineMath math="u\in\mathbb{R}^n" />, matriks Householder
 
@@ -173,7 +179,11 @@ Matriks <InlineMath math="H" /> merefleksikan vektor terhadap **hiperbidang yang
 
 Dari kedua identitas di atas, kita memperoleh <InlineMath math="H^TH=I" />. Pada arah <InlineMath math="u" />, matriks <InlineMath math="H" /> memiliki nilai eigen <InlineMath math="-1" />. Setiap vektor yang tegak lurus terhadap <InlineMath math="u" /> memiliki nilai eigen <InlineMath math="1" />. Karena itu, <InlineMath math="\det H=-1" />.
 
-Di bidang, ambil <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Maka <InlineMath math="uu^T=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}" />, jadi <InlineMath math="H=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}" /> memetakan <InlineMath math="(x,y)" /> ke <InlineMath math="(-y,-x)" />. Garis cermin <InlineMath math="y=-x" /> tegak lurus dengan <InlineMath math="u" />, dan segitiganya kembali dengan orientasi terbalik.
+Di bidang, ambil <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Hasil kali luar dan matriks Householder-nya adalah
+
+<BlockMath math="uu^T = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad H = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}" />
+
+Jadi <InlineMath math="H" /> memetakan <InlineMath math="(x,y)" /> ke <InlineMath math="(-y,-x)" /> terhadap garis cermin <InlineMath math="y=-x" /> yang tegak lurus pada <InlineMath math="u" />, dan segitiganya kembali dengan orientasi terbalik.
 
 <MathVisual
   title={<>Refleksi Householder untuk <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" /></>}
@@ -199,6 +209,8 @@ Di bidang, ambil <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Maka <InlineMath 
     "flipped": <InlineMath math="Hu=-u" />,
   }}
 />
+
+Amati bagaimana vektor normal hijau toska <InlineMath math="u" /> langsung berbalik melintasi garis abu-abu <InlineMath math="y = -x" /> menjadi vektor oranye <InlineMath math="Hu = -u" />. Semua panjang sisi segitiga ungu utuh pada bayangan magentanya, tetapi arah orientasinya terbalik.
 
 ## Pemeriksaan Ekuivalen dan Konsekuensi
 

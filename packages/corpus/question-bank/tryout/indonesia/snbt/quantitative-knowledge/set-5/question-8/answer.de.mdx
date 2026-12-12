@@ -1,6 +1,22 @@
+# Gegeben
+
+Die Zahl <InlineMath math="x" /> ist reell, und gefragt ist, ob <InlineMath math="x^2>x" /> gilt. Die beiden zu prüfenden Aussagen lauten so.
+
+<BlockMath math="(1)\ \sqrt{x^2}+x=0\qquad\qquad(2)\ \frac{1}{x}<2" />
+
+Beachte, dass **Aussage (2) nur für <InlineMath math="x\ne0" /> sinnvoll ist**, weil <InlineMath math="\tfrac1x" /> bei null nicht definiert ist.
+
+# Gesucht
+
+Welche Aussagen, allein oder zusammen, ausreichen, um zu entscheiden, ob <InlineMath math="x^2>x" /> gilt.
+
+# Lösung
+
+> Schon ein einziger Randwert wie <InlineMath math="x=0" /> kann eine Aussage unzureichend machen, deshalb prüfst du diesen Randpunkt gesondert.
+
 Die Frage verlangt ein Ja oder ein Nein. Eine Aussage reicht aus, wenn **jeder Wert von <InlineMath math="x" />, der sie erfüllt, dieselbe Antwort liefert**, also immer Ja oder immer Nein. Der Plan: Schreib die Frage als leicht lesbare Bedingung um und prüfe dann jede Aussage sorgfältig, vor allem bei <InlineMath math="x=0" />.
 
-# Wann die Antwort Ja lautet
+## Wann die Antwort Ja lautet
 
 Bring <InlineMath math="x" /> auf die linke Seite und klammere aus.
 
@@ -11,13 +27,13 @@ x(x-1)&>0
 
 Ein Produkt aus zwei Faktoren ist positiv, wenn beide dasselbe Vorzeichen haben, also für <InlineMath math="x<0" /> oder <InlineMath math="x>1" />. Damit **lautet die Antwort Nein für <InlineMath math="0\le x\le1" />**, auch für <InlineMath math="x=0" />, denn <InlineMath math="0^2=0" /> ist nicht größer als <InlineMath math="0" />.
 
-# Die erste Aussage allein
+## Die erste Aussage allein
 
 Eine Wurzel ist nie negativ, also **ist <InlineMath math="\sqrt{x^2}" /> gleich <InlineMath math="|x|" /> und nicht <InlineMath math="x" />**. Aussage (1) bedeutet <InlineMath math="|x|=-x" />, und das gilt genau für <InlineMath math="x\le0" />. Der Wert <InlineMath math="x=-1" /> liefert <InlineMath math="1>-1" />, also Ja. Der Wert <InlineMath math="x=0" /> erfüllt (1) ebenfalls, aber <InlineMath math="0>0" /> ist falsch, also Nein. Aussage (1) allein reicht nicht aus.
 
 Wenn du <InlineMath math="\sqrt{x^2}" /> als <InlineMath math="x" /> schreibst, erhältst du nur <InlineMath math="2x=0" /> und hältst die Antwort fälschlich für ein sicheres Nein.
 
-# Die zweite Aussage allein
+## Die zweite Aussage allein
 
 Der Bruch <InlineMath math="\tfrac1x" /> existiert nur für <InlineMath math="x\ne0" />. Um <InlineMath math="\tfrac1x<2" /> zu lösen, brauchst du eine **Fallunterscheidung nach dem Vorzeichen von <InlineMath math="x" />**, denn beim Multiplizieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.
 
@@ -28,9 +44,9 @@ x<0:&\quad \tfrac1x<0<2\ \text{(immer wahr)}
 
 Aussage (2) bedeutet also <InlineMath math="x<0" /> oder <InlineMath math="x>\tfrac12" />. Der Wert <InlineMath math="x=-1" /> liefert Ja, der Wert <InlineMath math="x=\tfrac34" /> liefert <InlineMath math="\tfrac{9}{16}<\tfrac34" />, also Nein. Aussage (2) allein reicht nicht aus.
 
-# Beide Aussagen zusammen
+## Beide Aussagen zusammen
 
-Aussage (1) liefert <InlineMath math="x\le0" />, und der einzige Wert dort mit der Antwort Nein ist <InlineMath math="x=0" />. **Aussage (2) schließt den Fall <InlineMath math="x=0" /> aus**, weil <InlineMath math="\tfrac10" /> nicht definiert ist, und ihr Teil <InlineMath math="x>\tfrac12" /> passt nicht zu <InlineMath math="x\le0" />. Übrig bleibt <InlineMath math="x<0" />, und für jedes negative <InlineMath math="x" /> gilt <InlineMath math="x^2>0>x" />. Die Antwort ist immer Ja, also reichen beide Aussagen zusammen aus.
+Aussage (1) liefert <InlineMath math="x\le0" />, und der einzige Wert dort mit der Antwort Nein ist <InlineMath math="x=0" />. **Aussage (2) schließt den Fall <InlineMath math="x=0" /> aus**, weil <InlineMath math="\tfrac10" /> nicht definiert ist, und ihr Teil <InlineMath math="x>\tfrac12" /> passt nicht zu <InlineMath math="x\le0" />. Übrig bleibt <InlineMath math="x<0" />, und für jedes negative <InlineMath math="x" /> ist <InlineMath math="x^2" /> positiv, also gilt <InlineMath math="x^2>x" />. Die Antwort ist immer Ja, also reichen beide Aussagen zusammen aus.
 
 Der Graph zeigt den Grund. Die Parabel <InlineMath math="y=x^2" /> liegt überall über der Geraden <InlineMath math="y=x" />, außer zwischen <InlineMath math="0" /> und <InlineMath math="1" />. Beide Aussagen zusammen lassen **das dicke Stück <InlineMath math="x<0" />** übrig, wo die Parabel immer über der Geraden liegt, und der Punkt <InlineMath math="x=0" /> ist schon weg.
 
@@ -63,4 +79,8 @@ Der Graph zeigt den Grund. Die Parabel <InlineMath math="y=x^2" /> liegt überal
   }}
 />
 
-Beide Aussagen zusammen reichen also aus, um die Frage zu beantworten, aber keine Aussage allein.
+Entlang der dicken Strecke liegt die Parabel immer über der Geraden, also antwortet jedes verbleibende <InlineMath math="x" /> mit Ja. Der einzige Punkt am Ende dieser Strecke, der die Antwort kippen könnte, nämlich <InlineMath math="x=0" />, wo sich beide Graphen treffen, **ist durch Aussage (2) schon ausgeschlossen**.
+
+# Antwort
+
+**Die Aussagen (1) und (2) reichen zusammen, weil nur <InlineMath math="x<0" /> übrig bleibt, wo <InlineMath math="x^2>x" /> immer gilt, aber keine der beiden reicht allein**.

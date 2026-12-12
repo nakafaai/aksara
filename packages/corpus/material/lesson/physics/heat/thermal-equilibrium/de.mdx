@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Thermisches Gleichgewicht und Ausdehnung",
+  description:
+    "Wärme und Temperatur im Teilchenmodell, thermisches Gleichgewicht zwischen sich berührenden Körpern, die Funktion eines Thermometers und die Wärmeausdehnung von Stoffen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wärme",
+};
+
+## Wärme und Temperatur
+
+Berühre einen Metalllöffel, der in heißer Suppe steht, und Energie strömt sofort in deine Finger. **Wärme** ist thermische Energie, die von einem heißeren zu einem kälteren Körper übergeht und in Joule gemessen wird. Die **Temperatur** dagegen beschreibt die mittlere Bewegungsenergie der Teilchen in Grad Celsius oder Kelvin.
+
+Jedes Teilchen in einem Festkörper, einer Flüssigkeit oder einem Gas bewegt sich ständig. Die gesamte Bewegungs- und Lageenergie aller Teilchen ist die **innere Energie** des Körpers. Steigt die Temperatur eines Gegenstands, steigt auch seine innere Energie, weil sich seine Teilchen im Mittel schneller bewegen.
+
+Eine Badewanne mit warmem Wasser enthält viel mehr innere Energie als eine Tasse kochendes Wasser, obwohl die Tasse heißer ist. Die Temperatur beschreibt jedes einzelne Teilchen, die innere Energie summiert alle Teilchen im Körper.
+
+## Auf dem Weg ins Gleichgewicht
+
+Berühren sich zwei Körper, fließt so lange Wärme, bis beide dieselbe Temperatur erreichen. Diesen Zustand nennt man **thermisches Gleichgewicht**. Verschiebe den Zeitregler unten und beobachte, wie sich zwei gleiche Metallblöcke mit <InlineMath math="80^\circ\text{C}" /> und <InlineMath math="20^\circ\text{C}" /> einander annähern.
+
+<MathVisual
+  title={<>Zwei Blöcke im thermischen Gleichgewicht</>}
+  description={
+    <>
+      Temperaturverlauf eines heißen und eines identischen kalten Blocks in
+      Kontakt, die ohne Wärmeverlust nach außen bei{" "}
+      <InlineMath math="50^\circ\text{C}" /> zusammentreffen.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 50 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 50, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "hot", kind: "function", appearance: "warning", formula: "50 + 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "cold", kind: "function", appearance: "primary", formula: "50 - 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "a", y: "50 - 30exp(-a/10)" }, { x: "a", y: "50 + 30exp(-a/10)" }] },
+    ],
+    readouts: [
+      { key: "hot-reading", formula: "50 + 30exp(-a/10)" },
+      { key: "cold-reading", formula: "50 - 30exp(-a/10)" },
+    ],
+  }}
+  labels={{
+    a: <>Zeit <InlineMath math="a" /> (s)</>,
+    "hot-reading": <>Heißer Block (<InlineMath math="^\circ\text{C}" />)</>,
+    "cold-reading": <>Kalter Block (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+Beide Blöcke treffen sich in der Mitte, weil sie gleiche Masse und gleiches Material haben. Bei unterschiedlichen Massen liegt die Endtemperatur näher am schwereren Körper, denn die vom heißen Körper abgegebene Energie ist gleich der **vom kalten Körper aufgenommenen Energie**.
+
+> Wärme fließt immer vom heißeren zum kälteren Körper und hört erst auf, wenn beide dieselbe Temperatur haben.
+
+## So misst ein Thermometer
+
+Ein Thermometer misst Temperatur, indem es mit dem Gegenstand, den es berührt, ins **thermische Gleichgewicht** kommt. Lass es im Messobjekt, bis sich die Anzeige nicht mehr ändert, denn erst dann haben Thermometer und Probe dieselbe Temperatur.
+
+Im Flüssigkeitsthermometer dehnt sich die Flüssigkeit in der Glaskugel beim Erwärmen aus und steigt in einer engen Kapillare nach oben. Zwei Fixpunkte legen die Skala fest, der Schmelzpunkt von reinem Eis bei <InlineMath math="0^\circ\text{C}" /> und der Siedepunkt von reinem Wasser bei <InlineMath math="100^\circ\text{C}" /> unter Normaldruck.
+
+Ein Digitalthermometer nutzt einen kleinen Sensor, dessen elektrischer Widerstand sich mit der Temperatur ändert. Auch er braucht einige Sekunden, bis er im Gleichgewicht ist und seine Anzeige stimmt.
+
+## Wärmeausdehnung
+
+Die meisten Stoffe werden beim Erwärmen etwas größer, weil ihre Teilchen stärker schwingen oder sich schneller bewegen und einander weiter auseinanderdrängen. Diese **Wärmeausdehnung** tritt bei Festkörpern, Flüssigkeiten und Gasen auf, aber in sehr unterschiedlichem Maß.
+
+### Größte Ausdehnung
+
+Die Teilchen eines Festkörpers werden von starken Kräften festgehalten, deshalb dehnt er sich am wenigsten aus. Eine Flüssigkeit dehnt sich stärker aus, weil ihre Teilchen weniger fest gebunden sind. Gasteilchen sind fast frei, daher dehnt sich ein Gas bei konstantem Druck **viel stärker aus als Flüssigkeiten oder Festkörper**.
+
+### Dehnfugen und Bimetall
+
+Ingenieure lassen **Dehnfugen** in Brücken und Schienen, damit sich das Metall an heißen Tagen verlängern kann, ohne sich zu verbiegen. Stromleitungen hängen etwas durch, damit sie beim Zusammenziehen in kaltem Wetter nicht reißen.
+
+Ein Bimetallstreifen verbindet Messing mit Eisen. Messing dehnt sich stärker aus, also krümmt sich der Streifen beim Erwärmen und kann einen Kontakt in einem Thermostat oder einem Feuermelder öffnen oder schließen.
+
+### Ausdehnung berechnen
+
+Bei einem festen Stab wächst die Längenänderung mit der Ausgangslänge <InlineMath math="L_0" />, der Temperaturerhöhung <InlineMath math="\Delta\theta" /> und dem **Längenausdehnungskoeffizienten** <InlineMath math="\alpha" /> des Materials.
+
+<BlockMath math="\Delta L = \alpha \cdot L_0 \cdot \Delta\theta" />
+
+Eine Stahlschiene der Länge <InlineMath math="12\text{ m}" /> hat einen Längenausdehnungskoeffizienten von <InlineMath math="1{,}2 \cdot 10^{-5}\,^\circ\text{C}^{-1}" />. Erwärmt sie sich an einem Sommertag um <InlineMath math="40^\circ\text{C}" />, verlängert sie sich um den folgenden Betrag.
+
+<BlockMath math="\Delta L = 1{,}2 \cdot 10^{-5} \cdot 12 \cdot 40 = 5{,}8 \cdot 10^{-3}\text{ m}" />
+
+Das sind fast <InlineMath math="6\text{ mm}" />, also braucht jede Schienenverbindung eine mindestens so breite Fuge.

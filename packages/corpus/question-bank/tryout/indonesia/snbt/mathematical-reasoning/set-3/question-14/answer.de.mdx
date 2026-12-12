@@ -1,6 +1,20 @@
+# Gegeben
+
+- Die vertikale Treppenhöhe beträgt **<InlineMath math="H=288\text{ cm}" />** mit **<InlineMath math="n" /> Stufen** und **<InlineMath math="n-1" /> Auftritten**.
+- Der Platz unter der Treppe erlaubt **höchstens <InlineMath math="480\text{ cm}" /> waagerechte Länge**.
+- Die Auftrittsbreite <InlineMath math="T" /> ist eine **ganze Zahl in Zentimetern**, <InlineMath math="R" /> darf gebrochen sein, und beide Regeln (<InlineMath math="15\le R\le18" /> sowie <InlineMath math="62\le2R+T\le66" />) müssen gelten.
+
+# Gesucht
+
+Wie viele verschiedene Entwürfe <InlineMath math="(n, T)" /> erfüllen beide Regeln und passen in den Platz?
+
+# Lösung
+
+> Wenn du zuerst die Stufenzahl eingrenzt, bleiben nur vier Fälle übrig, die du dann gegen die Platzgrenze <InlineMath math="(n-1)T\le480" /> filterst.
+
 Du zählst Paare <InlineMath math="(n, T)" />, die drei Filter bestehen: die Steigungsregel, die Schrittregel und die Platzgrenze. Der Plan: Bestimme zuerst die möglichen <InlineMath math="n" />, dann den Bereich für <InlineMath math="T" /> bei jedem <InlineMath math="n" />, und **schneide diesen Bereich zum Schluss mit der Platzgrenze, die mit <InlineMath math="n-1" /> Auftritten rechnet**.
 
-# Die möglichen Stufenzahlen
+## Die möglichen Stufenzahlen
 
 Die Steigungsregel verlangt <InlineMath math="15\le\tfrac{288}{n}\le18" />.
 
@@ -11,9 +25,13 @@ Die Steigungsregel verlangt <InlineMath math="15\le\tfrac{288}{n}\le18" />.
 
 Also **kommen nur <InlineMath math="n=16, 17, 18, 19" /> infrage**.
 
-# Der Bereich der Auftrittsbreiten
+## Der Bereich der Auftrittsbreiten
 
-Die Schrittregel <InlineMath math="62\le2R+T\le66" /> bedeutet <InlineMath math="62-2R\le T\le66-2R" />. Weil <InlineMath math="T" /> ganzzahlig ist, **nimmst du die ganzen Zahlen in diesem Bereich**.
+Die Schrittregel <InlineMath math="62\le2R+T\le66" /> lässt sich nach <InlineMath math="T" /> umstellen.
+
+<BlockMath math="62-2R\le T\le66-2R" />
+
+Weil <InlineMath math="T" /> ganzzahlig ist, **nimmst du die ganzen Zahlen in diesem Bereich**.
 
 | <InlineMath math="n" /> | <InlineMath math="2R" /> | Bereich für <InlineMath math="T" /> | Ganze <InlineMath math="T" /> |
 | :---: | :---: | :---: | :---: |
@@ -24,7 +42,7 @@ Die Schrittregel <InlineMath math="62\le2R+T\le66" /> bedeutet <InlineMath math=
 
 Die Brüche lassen sich leicht abschätzen: <InlineMath math="\tfrac{478}{17}" /> liegt knapp über <InlineMath math="28" />, <InlineMath math="\tfrac{546}{17}" /> knapp über <InlineMath math="32" />, <InlineMath math="\tfrac{602}{19}" /> bei etwa <InlineMath math="31{,}7" /> und <InlineMath math="\tfrac{678}{19}" /> bei etwa <InlineMath math="35{,}7" />.
 
-# Die Platzgrenze
+## Die Platzgrenze
 
 Das obere Stockwerk zählt nicht als Auftritt, eine Treppe mit <InlineMath math="n" /> Stufen hat also <InlineMath math="n-1" /> Auftritte. Die Platzbedingung lautet <InlineMath math="(n-1)T\le480" />, also **darf der Auftritt höchstens <InlineMath math="\tfrac{480}{n-1}" /> breit sein**.
 
@@ -53,8 +71,12 @@ Das Diagramm zählt die möglichen <InlineMath math="T" /> für jedes <InlineMat
   valueLabel="Mögliche T"
 />
 
-# Die Fallen prüfen
+Die zweite Balkenreihe bestätigt, dass nur <InlineMath math="n=16" /> (<InlineMath math="5" /> Werte) und <InlineMath math="n=17" /> (<InlineMath math="2" /> Werte) die Längengrenze von <InlineMath math="480\text{ cm}" /> bestehen.
+
+## Die Fallen prüfen
 
 Zählst du das obere Stockwerk als Auftritt mit, lautet die Bedingung <InlineMath math="nT\le480" />, und **alle Möglichkeiten für <InlineMath math="n=17" /> fallen weg**, sodass nur <InlineMath math="5" /> Entwürfe bleiben. Vergisst du die Obergrenze <InlineMath math="2R+T\le66" />, kommen bei <InlineMath math="n=16" /> noch <InlineMath math="T=31" /> und <InlineMath math="T=32" /> dazu, und du zählst <InlineMath math="9" /> Entwürfe. Beides ist falsch.
 
-Es gibt also <InlineMath math="7" /> verschiedene Entwürfe, die beide Regeln erfüllen und in den Platz passen.
+# Antwort
+
+**Es gibt <InlineMath math="7" /> verschiedene Entwürfe, die beide Regeln erfüllen und in den Platz passen**.

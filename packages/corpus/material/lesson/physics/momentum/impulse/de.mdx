@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Kraftstoß und Aufprallkraft",
+  description:
+    "Verknüpfe den Kraftstoß mit der Impulsänderung, schätze Stoßkräfte bei Schüssen und Stürzen ab und sieh, wie Airbags die Spitzenkraft senken.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kraft und Bewegung I",
+};
+
+## Kraft ändert den Impuls
+
+Das zweite Gesetz lässt sich auch mit dem Impuls schreiben. Die Beschleunigung ist die Geschwindigkeitsänderung pro Zeit, also ändert eine konstante Kraft <InlineMath math="F" />, die während <InlineMath math="\Delta t" /> wirkt, die Geschwindigkeit einer Masse <InlineMath math="m" /> von <InlineMath math="u" /> auf <InlineMath math="v" />:
+
+<BlockMath math="F = \frac{m \cdot v - m \cdot u}{\Delta t} \qquad \Longrightarrow \qquad F \cdot \Delta t = m \cdot v - m \cdot u" />
+
+Das Produkt <InlineMath math="F \cdot \Delta t" /> heißt **Kraftstoß**. Er ist gleich der **Impulsänderung** des Körpers, und seine Einheit Newtonsekunde entspricht <InlineMath math="\text{kg} \cdot \text{m/s}" />. Wie der Impuls ist auch der Kraftstoß ein Vektor in Richtung der Kraft.
+
+Der Kraftstoß ist außerdem die **Fläche unter dem Diagramm** der Kraft gegen die Zeit. Bei konstanter Kraft ist diese Fläche ein Rechteck. Steigt die Kraft an und fällt wieder ab, wie beim Tritt gegen einen Ball, folgt die Fläche der Form der Kraftkurve.
+
+## Kurze heftige Stoßkräfte
+
+Eine **Stoßkraft** ist eine große Kraft, die nur sehr kurz wirkt, etwa bei einem Tritt, einem Hammerschlag oder einem Zusammenstoß. Ihren Mittelwert schätzt du aus der Impulsänderung ab. Einen <InlineMath math="0{,}45\ \text{kg}" />-Ball mit <InlineMath math="0{,}015\ \text{s}" /> Kontaktzeit aus der Ruhe auf <InlineMath math="30\ \text{m/s}" /> zu schießen ergibt:
+
+<BlockMath math="F = \frac{0{,}45 \cdot 30 - 0}{0{,}015} = 900\ \text{N}" />
+
+Diese Kraft entspricht etwa der Gewichtskraft eines <InlineMath math="90\ \text{kg}" />-Menschen, wirkt aber nur fünfzehn Tausendstel Sekunden. Spieler **ziehen den Schuss durch**, damit der Fuß länger am Ball bleibt, der Kraftstoß wächst und der Ball schneller davonfliegt.
+
+## Längere Aufprallzeit
+
+Bei fester Impulsänderung ist auch der Kraftstoß fest. Eine längere Kontaktzeit bedeutet deshalb eine **kleinere mittlere Kraft**. Im Diagramm unten bleibt die Fläche unter jeder Kraftkurve bei <InlineMath math="2\ \text{N} \cdot \text{s}" />, während du die Kontaktzeit verlängerst.
+
+<MathVisual
+  title={<>Gleicher Kraftstoß bei verschiedenen Aufprallzeiten</>}
+  description={
+    <>
+      Kraftverlauf <InlineMath math="F = \dfrac{\pi}{c}\sin\!\left(\dfrac{\pi t}{c}\right)" />{" "}
+      über Kontaktzeit <InlineMath math="c" /> Sekunden bei fester Fläche{" "}
+      <InlineMath math="2\ \text{N s}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -0.7, max: 3.9 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.5, max: 3, value: 1, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "parametric", appearance: "primary", x: "c t", y: "(pi/c) sin(pi t)", parameter: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "pi/c" },
+      { key: "impulse", formula: "2" },
+    ],
+  }}
+  labels={{
+    c: <>Aufprallzeit <InlineMath math="c" /></>,
+    peak: <>Größte Kraft in N</>,
+    impulse: <>Kraftstoß in N s</>,
+  }}
+/>
+
+Doppelte Kontaktzeit halbiert die **Spitzenkraft**, die Fläche unter der Kurve ändert sich dabei nicht. Dieser Tausch zwischen Kraft und Zeit erklärt fast jede Sicherheitseinrichtung, die Menschen bei Zusammenstößen schützt.
+
+> Lässt sich die Impulsänderung nicht vermeiden, dann dehne sie zeitlich. Derselbe Kraftstoß, über mehr Zeit verteilt, kommt als sanftere Kraft an.
+
+## Sicherheit durch Technik
+
+Die Impulsänderung selbst können Ingenieurinnen und Ingenieure kaum verkleinern, denn ein verunglücktes Auto muss ohnehin zum Stillstand kommen. Stattdessen **verlängern sie die Bremszeit** mit Bauteilen, die sich verformen, dehnen oder zusammendrücken, sodass die Insassen eine kleinere Kraft spüren.
+
+### Knautschzone und Airbag
+
+Front und Heck eines Autos sind so gebaut, dass sie sich beim Aufprall **verformen**. Das dehnt die Stoßzeit von wenigen Hundertsteln auf etwa eine Zehntelsekunde. Airbag und leicht dehnbarer Gurt verlängern danach die Zeit, in der die Insassen abbremsen, und senken so die Kraft auf Brust und Kopf.
+
+### Landen und Fangen
+
+Turnerinnen beugen beim Landen die Knie, und beim Fangen eines harten Balls ziehst du die Hände zurück. Beide Bewegungen **verlängern die Kontaktzeit**. Dicke Matten, gepolsterte Helme und Laufschuhe mit weicher Sohle wirken genauso. Im Straßenverkehr bremsen wassergefüllte Fässer und nachgiebige Schutzplanken in Kurven Fahrzeuge ebenfalls allmählich ab.
+
+Eine kurze Selbstkontrolle zeigt die Größe des Effekts. Ein <InlineMath math="0{,}060\ \text{kg}" />-Ei, das mit <InlineMath math="5{,}0\ \text{m/s}" /> aufschlägt, erfährt auf hartem Boden mit <InlineMath math="0{,}002\ \text{s}" /> Bremszeit etwa <InlineMath math="150\ \text{N}" />, auf einem Kissen mit <InlineMath math="0{,}10\ \text{s}" /> dagegen nur <InlineMath math="3{,}0\ \text{N}" />.

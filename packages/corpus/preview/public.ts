@@ -1,7 +1,5 @@
-import {
-  type CorpusSourcePath,
-  CorpusSourcePathSchema,
-} from "@nakafa/aksara-contracts/ids";
+import type { CorpusSourcePath } from "@nakafa/aksara-contracts/ids";
+import { CorpusSourcePathSchema } from "@nakafa/aksara-contracts/ids";
 import type {
   ArticlePreviewDocument,
   MaterialPreviewDocument,
@@ -16,10 +14,8 @@ import { decodePagePreviewEntry } from "#corpus/pages/preview";
 import type { PageEntry } from "#corpus/pages/registry";
 import type { PreviewSelection } from "#corpus/preview/source";
 import { PreviewSelectionError } from "#corpus/preview/source";
-import {
-  makeRestartDependencyLookup,
-  type RestartDependencyLookup,
-} from "#corpus/preview/topology";
+import type { RestartDependencyLookup } from "#corpus/preview/topology";
+import { makeRestartDependencyLookup } from "#corpus/preview/topology";
 
 const ARTICLE_OWNER = CorpusSourcePathSchema.make(
   "packages/corpus/articles/source.ts"
@@ -112,18 +108,6 @@ const selectArticleEntry = Effect.fn("AksaraCorpus.selectPreviewArticleEntry")(
   }
 );
 
-/** Builds a public article batch with one concurrent-safe dependency cache. */
-export const selectArticleEntries = Effect.fn(
-  "AksaraCorpus.selectPreviewArticleEntries"
-)(function* (corpusRoot: string, entries: readonly ArticleEntry[]) {
-  const dependenciesFor = yield* makeRestartDependencyLookup(corpusRoot);
-  return yield* Effect.forEach(
-    entries,
-    (entry) => buildArticleEntry(entry, dependenciesFor),
-    { concurrency: 8 }
-  );
-});
-
 /** Selects one public article directly from its canonical source registry. */
 export const selectArticle = Effect.fn("AksaraCorpus.selectPreviewArticle")(
   function* (corpusRoot: string, sourcePath: CorpusSourcePath) {
@@ -145,16 +129,14 @@ const buildMaterialEntry = Effect.fn("AksaraCorpus.buildPreviewMaterialEntry")(
       route: entry.route,
       sourcePath: entry.sourcePath,
     } satisfies MaterialPreviewDocument;
-    const sourceModule = CorpusSourcePathSchema.make(
+    // A lesson registers through its own typed module, which the material source discovers.
+    const lessonFile = CorpusSourcePathSchema.make(
       `packages/corpus/${entry.assetRoot}/source.ts`
     );
     return {
       document,
       source: {
-        dependencies: [
-          MATERIAL_OWNER,
-          ...(yield* dependenciesFor(sourceModule)),
-        ],
+        dependencies: [lessonFile, ...(yield* dependenciesFor(MATERIAL_OWNER))],
         entry,
         family: "material",
       },
@@ -174,7 +156,9 @@ export const selectMaterialEntry = Effect.fn(
 export const selectMaterial = Effect.fn("AksaraCorpus.selectPreviewMaterial")(
   function* (corpusRoot: string, sourcePath: CorpusSourcePath) {
     const entry = yield* selectOne(
-      yield* decodeMaterialPreviewEntry(sourcePath),
+      yield* decodeMaterialPreviewEntry(sourcePath, {
+        checkoutRoot: corpusRoot,
+      }),
       sourcePath
     );
     return yield* selectMaterialEntry(corpusRoot, entry);

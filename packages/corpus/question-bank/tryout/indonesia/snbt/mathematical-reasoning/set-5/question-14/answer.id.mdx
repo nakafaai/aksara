@@ -1,6 +1,20 @@
-Kamu mencari tanggal pertama ketika keluarga itu mengunduh tanpa sisa kuota utama. Rencananya: jumlahkan hanya unduhan yang **memotong kuota utama**, hari demi hari, sampai jumlahnya mencapai <InlineMath math="100\text{ GB}" />, lalu periksa apa yang terjadi tepat di batas itu.
+# Diketahui
 
-# Unduhan yang memotong kuota
+- Kuota utama paket Kilat penuh sebesar <InlineMath math="100\text{ GB}" /> pada tanggal <InlineMath math="1" /> yang jatuh pada hari Selasa, tanpa Booster.
+- Setiap hari keluarga Pak Dedi mengunduh <InlineMath math="3\text{ GB}" /> pada jam malam (tidak memotong kuota utama).
+- Di luar jam malam, mereka mengunduh **<InlineMath math="4\text{ GB}" /> per hari Senin sampai Jumat dan <InlineMath math="12\text{ GB}" /> per hari Sabtu serta Minggu**, dan kecepatan turun ke <InlineMath math="8\text{ Mbps}" /> setelah kuota utama habis.
+
+# Ditanyakan
+
+Tanggal pertama keluarga Pak Dedi mengunduh dengan kecepatan <InlineMath math="8\text{ Mbps}" />.
+
+# Penyelesaian
+
+> Jumlahkan hanya pemakaian kuota di luar jam malam per siklus tujuh hari, lalu cek tanggal tepat saat akumulasi menyentuh seratus gigabita.
+
+Kita hanya menghitung unduhan siang yang benar-benar **memotong kuota utama**, mengabaikan unduhan jam malam. Setelah mengetahui pemakaian per minggu penuh, kita lacak tanggal demi tanggal di sekitar batas <InlineMath math="100\text{ GB}" />.
+
+## Unduhan yang memotong kuota
 
 Unduhan jam malam tidak memotong kuota utama, jadi <InlineMath math="3\text{ GB}" /> setiap malam **tidak ikut dijumlahkan**. Yang dijumlahkan hanya <InlineMath math="4\text{ GB}" /> pada hari kerja dan <InlineMath math="12\text{ GB}" /> pada akhir pekan. Karena tanggal <InlineMath math="1" /> hari Selasa, minggu pertama berjalan dari Selasa sampai Senin:
 
@@ -13,7 +27,7 @@ Unduhan jam malam tidak memotong kuota utama, jadi <InlineMath math="3\text{ GB}
 
 Setiap <InlineMath math="7" /> hari, pemakaian kuota bertambah <InlineMath math="44\text{ GB}" />, jadi pada akhir tanggal <InlineMath math="14" /> jumlahnya <InlineMath math="88\text{ GB}" />.
 
-# Tanggal kuota habis
+## Tanggal kuota habis
 
 Lanjutkan dari tanggal <InlineMath math="15" />, yang jatuh pada hari Selasa:
 
@@ -39,16 +53,24 @@ Grafik berikut menumpuk kuota utama yang terpakai sampai akhir setiap tanggal. *
   valueLabel="Kuota terpakai (GB)"
 />
 
-# Unduhan lambat yang pertama
+Tangga batang ini memastikan bahwa **kuota baru nol tepat di pengujung tanggal <InlineMath math="17" />**, sehingga penurunan kecepatan baru dimulai pada unduhan siang hari berikutnya.
+
+## Unduhan lambat yang pertama
 
 Tanggal <InlineMath math="18" /> hari Jumat. Unduhan jam malamnya (pukul 00.00 sampai 06.00) tetap <InlineMath math="40\text{ Mbps}" />. Unduhan siangnya dimulai tanpa sisa kuota utama, jadi **inilah unduhan pertama dengan <InlineMath math="8\text{ Mbps}" />**.
 
-# Jawaban yang sering muncul
+## Jawaban yang sering muncul
 
 Beberapa jawaban lain muncul dari **cara menjumlah yang keliru**:
 
 - Tanggal <InlineMath math="17" /> muncul kalau kamu menganggap hari kuota habis sudah ikut lambat, padahal kuota habis tepat di akhir unduhan hari itu.
 - Tanggal <InlineMath math="12" /> muncul kalau unduhan jam malam ikut dijumlahkan: <InlineMath math="7\text{ GB}" /> per hari kerja dan <InlineMath math="15\text{ GB}" /> per hari akhir pekan.
-- Tanggal <InlineMath math="16" /> muncul kalau kamu memakai rata-rata <InlineMath math="\tfrac{44}{7}\text{ GB}" /> per hari: <InlineMath math="100 : \tfrac{44}{7} \approx 15{,}9" />, lalu dibulatkan ke atas. Rata-rata mengabaikan urutan hari kerja dan akhir pekan.
+- Tanggal <InlineMath math="16" /> muncul kalau kamu memakai rata-rata <InlineMath math="\tfrac{44}{7}\text{ GB}" /> per hari lalu membulatkannya ke atas:
 
-Jadi, keluarga Pak Dedi pertama kali mengunduh dengan kecepatan <InlineMath math="8\text{ Mbps}" /> pada tanggal <InlineMath math="18" />.
+  <BlockMath math="100 : \frac{44}{7} \approx 15{,}9" />
+
+  Rata-rata harian mengabaikan urutan hari kerja dan akhir pekan yang berbeda bebannya.
+
+# Jawaban
+
+Keluarga Pak Dedi pertama kali mengunduh dengan kecepatan <InlineMath math="8\text{ Mbps}" /> pada **tanggal <InlineMath math="18" />**.

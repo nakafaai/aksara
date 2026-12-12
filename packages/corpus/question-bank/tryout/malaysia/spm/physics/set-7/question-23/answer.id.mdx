@@ -1,0 +1,74 @@
+# Diketahui
+
+Papan nama seberat <InlineMath math="30\text{ N}" /> tergantung di ujung luar **batang ringan mendatar sepanjang <InlineMath math="1{,}2\text{ m}" />** yang berengsel pada dinding. Tali pengikat ringan sepanjang <InlineMath math="1{,}5\text{ m}" /> menghubungkan ujung itu ke titik <InlineMath math="0{,}90\text{ m}" /> di atas engsel. Batang **melengkung jika didorong lebih dari <InlineMath math="45\text{ N}" />**, dan tali **putus pada <InlineMath math="100\text{ N}" />**.
+
+# Ditanyakan
+
+Tegangan tali pengikat, dorongan di dalam batang, dan papan nama terberat yang sanggup ditahan penyangga itu.
+
+# Penyelesaian
+
+Bayangkan gagang sapu mencuat lurus dari dinding, dengan tas di ujungnya dan seutas tali naik ke dinding. Tali itu **menarik ke atas dan ke dalam**, sedangkan gagangnya menekan balik ke luar pada dinding.
+
+> Batang ringan yang berengsel di satu ujung hanya bisa mendorong atau menarik sepanjang dirinya, jadi semua gaya ke atas pada papan nama harus datang dari tali pengikat.
+
+## Sudut tali pengikat
+
+Dinding, batang, dan tali membentuk **segitiga siku-siku bersisi <InlineMath math="0{,}90" />, <InlineMath math="1{,}2" />, dan <InlineMath math="1{,}5\text{ m}" />**. Tali naik dengan sudut <InlineMath math="\theta" /> di atas batang:
+
+<BlockMath math="\begin{aligned}
+\sin\theta&=\frac{0{,}90}{1{,}5}=0{,}60\\
+\cos\theta&=\frac{1{,}2}{1{,}5}=0{,}80
+\end{aligned}" />
+
+## Tegangan tali pengikat
+
+Batangnya mendatar, jadi **hanya komponen ke atas tarikan tali** yang dapat menahan papan nama <InlineMath math="30\text{ N}" />:
+
+<BlockMath math="\begin{aligned}
+T\sin\theta&=30\\
+T&=\frac{30}{0{,}60}=50\text{ N}
+\end{aligned}" />
+
+## Dorongan di dalam batang
+
+Tali juga menarik ujung batang ke arah dinding, dan batang mendorong ke luar **sama kuat dengan tarikan ke dalam itu**:
+
+<BlockMath math="P=T\cos\theta=0{,}80\times50=40\text{ N}" />
+
+Dorongan itu di bawah <InlineMath math="45\text{ N}" /> yang sanggup ditahan batang, jadi papan nama <InlineMath math="30\text{ N}" /> aman.
+
+## Bagian yang menyerah lebih dulu
+
+Setiap gaya pada penyangga naik sebanding dengan berat papan nama. Grafik di bawah membandingkan tegangan tali dan dorongan batang untuk tiga papan nama. Cari batang grafik yang lebih dulu mencapai batasnya sendiri.
+
+<Chart
+  title={<>Gaya di penyangga saat papan nama makin berat</>}
+  description={<>Batang mencapai batas <InlineMath math="45\text{ N}" /> di bawah papan nama <InlineMath math="34\text{ N}" />. Tali baru mencapai <InlineMath math="100\text{ N}" /> di bawah papan nama <InlineMath math="60\text{ N}" />.</>}
+  bars="apart"
+  categories={["Papan nama 30 N", "Papan nama 34 N", "Papan nama 60 N"]}
+  series={[
+    { label: "Tegangan tali", mark: "bar", values: [50.0, 56.2, 100.0] },
+    { label: "Dorongan batang", mark: "bar", values: [40.0, 45.0, 80.0] },
+  ]}
+  valueLabel="Gaya (N)"
+/>
+
+Dorongan batang mencapai **batas <InlineMath math="45\text{ N}" /> pada papan nama <InlineMath math="34\text{ N}" />**, sementara tali masih punya sisa. Menskalakan gaya untuk papan nama <InlineMath math="30\text{ N}" /> memberi berat papan nama yang sanggup ditahan tiap bagian:
+
+<BlockMath math="\begin{aligned}
+W_{\text{batang}}&=30\times\frac{45}{40}=33{,}75\text{ N}\approx34\text{ N}\\
+W_{\text{tali}}&=30\times\frac{100}{50}=60\text{ N}
+\end{aligned}" />
+
+**Nilai yang lebih kecil** menentukan batasnya, jadi penyangga itu menahan paling berat <InlineMath math="34\text{ N}" />.
+
+## Jawaban yang memilih batas yang keliru
+
+- Papan nama terberat <InlineMath math="60\text{ N}" /> memeriksa **tali pengikat saja**, padahal papan itu mendorong batang dengan <InlineMath math="80\text{ N}" /> dan membuatnya melengkung.
+- Tegangan <InlineMath math="38\text{ N}" /> dengan dorongan <InlineMath math="23\text{ N}" /> menukar sinus dan kosinus, seolah tali naik dengan sudut yang lebih curam.
+- Papan nama terberat <InlineMath math="45\text{ N}" /> menganggap batas dorongan batang sebagai berat papan nama.
+
+# Jawaban
+
+Tali pengikat menarik dengan **<InlineMath math="50\text{ N}" />, batang mendorong dengan <InlineMath math="40\text{ N}" />, dan papan nama terberat yang sanggup ditahan adalah <InlineMath math="34\text{ N}" />**.

@@ -1,12 +1,26 @@
-You need the total cost of all eight trips under both payment options, and then the comparison. The regular tariff is a plain sum. The subscription is trickier because **it has two limits: free minutes on every trip and a monthly cap on minute charges**.
+# Given
 
-# Cost with the regular tariff
+- Dita makes <InlineMath math="8" /> November trips lasting <InlineMath math="25, 6, 38, 44, 15, 31, 9," /> and <InlineMath math="27\text{ minutes}" />.
+- The **regular tariff** charges <InlineMath math="\text{Rp}2{,}000" /> to unlock each trip plus <InlineMath math="\text{Rp}250" /> per minute.
+- The **subscription** costs <InlineMath math="\text{Rp}30{,}000" /> per calendar month with no unlock fee, <InlineMath math="20" /> free minutes per trip, <InlineMath math="\text{Rp}500" /> per extra minute, and a <InlineMath math="\text{Rp}30{,}000" /> monthly cap on minute charges.
+
+# Asked
+
+How Dita's total November cost under the subscription compares with the regular tariff.
+
+# Solution
+
+> Compute the regular tariff from trip count and total minutes, then compute the subscription after applying per-trip free minutes and the monthly minute cap.
+
+We evaluate both pricing plans separately. The regular tariff adds up linearly, whereas the subscription must pass through **two filters: the free allowance on each trip and the monthly cap on minute charges**.
+
+## Cost with the regular tariff
 
 Every trip pays the <InlineMath math="\text{Rp}2{,}000" /> unlock fee plus <InlineMath math="\text{Rp}250" /> for every minute. So **every minute counts and the unlock fee is paid eight times**.
 
 <BlockMath math="\begin{aligned} \text{total time} &= 25+6+38+44+15+31+9+27=195 \\ \text{regular cost} &= 8\cdot 2{,}000+250\cdot 195 \\ &= 16{,}000+48{,}750=64{,}750 \end{aligned}" />
 
-# Paid minutes on the subscription
+## Paid minutes on the subscription
 
 On the subscription, the paid minutes of a trip are its length minus <InlineMath math="20" />, but **a trip of <InlineMath math="20\text{ minutes}" /> or less adds zero paid minutes**, not a negative number.
 
@@ -15,7 +29,9 @@ On the subscription, the paid minutes of a trip are its length minus <InlineMath
 | Length | <InlineMath math="25" /> | <InlineMath math="6" /> | <InlineMath math="38" /> | <InlineMath math="44" /> | <InlineMath math="15" /> | <InlineMath math="31" /> | <InlineMath math="9" /> | <InlineMath math="27" /> |
 | Paid minutes | <InlineMath math="5" /> | <InlineMath math="0" /> | <InlineMath math="18" /> | <InlineMath math="24" /> | <InlineMath math="0" /> | <InlineMath math="11" /> | <InlineMath math="0" /> | <InlineMath math="7" /> |
 
-The paid minutes add up to <InlineMath math="5+18+24+11+7=65" />.
+Sum the paid minutes across the five trips that exceed <InlineMath math="20\text{ minutes}" />:
+
+<BlockMath math="5 + 18 + 24 + 11 + 7 = 65\text{ minutes}" />
 
 The chart below splits each trip into free minutes and paid minutes. **Trips <InlineMath math="2" />, <InlineMath math="5" />, and <InlineMath math="7" /> have no paid bar at all**, because none of them goes past <InlineMath math="20" /> minutes.
 
@@ -31,25 +47,35 @@ The chart below splits each trip into free minutes and paid minutes. **Trips <In
   valueLabel="Minutes"
 />
 
-# The monthly cap
+The paired bars reveal that **trips <InlineMath math="3" /> and <InlineMath math="4" /> account for more than half of all paid minutes (<InlineMath math="42" /> out of <InlineMath math="65" />)**, pushing Dita's minute charges past the monthly ceiling.
+
+## The monthly cap
 
 Without the cap, the minute charges would be <InlineMath math="65\cdot 500=\text{Rp}32{,}500" />. That's over the monthly cap, so **Dita only pays <InlineMath math="\text{Rp}30{,}000" /> in minute charges**.
 
 <BlockMath math="\text{subscription cost}=30{,}000+30{,}000=60{,}000" />
 
-# The difference between the two
+## The difference between the two
+
+Subtract the subscription total from the regular tariff total:
 
 <BlockMath math="64{,}750-60{,}000=4{,}750" />
 
 The subscription is **cheaper by <InlineMath math="\text{Rp}4{,}750" />**. Check it with the upper bound: a month on the subscription never costs more than <InlineMath math="30{,}000+30{,}000=\text{Rp}60{,}000" />. Dita's regular cost of <InlineMath math="\text{Rp}64{,}750" /> is already above that, so the subscription has to be cheaper.
 
-# Why the other options fail
+## Why the other options fail
 
 Each wrong option **skips one rule** from the price list.
 
 - Cheaper by <InlineMath math="\text{Rp}2{,}250" /> comes from ignoring the cap, so the subscription is taken as <InlineMath math="30{,}000+32{,}500=62{,}500" />.
-- Cheaper by <InlineMath math="\text{Rp}17{,}250" /> comes from taking the free minutes off the total time, <InlineMath math="195-8\cdot 20=35" />. That lets the short trips add negative minutes.
+- Cheaper by <InlineMath math="\text{Rp}17{,}250" /> comes from subtracting eight allowances directly from the total time:
+
+  <BlockMath math="195 - 8 \cdot 20 = 35\text{ minutes}" />
+
+  That wrongly lets the short trips contribute negative minutes.
 - Cheaper by <InlineMath math="\text{Rp}34{,}750" /> comes from forgetting the <InlineMath math="\text{Rp}30{,}000" /> subscription fee.
 - More expensive by <InlineMath math="\text{Rp}11{,}250" /> comes from forgetting the unlock fees on the regular tariff, so the regular cost is only <InlineMath math="\text{Rp}48{,}750" />.
 
-So on the subscription, Dita's November trips cost <InlineMath math="\text{Rp}4{,}750" /> less than on the regular tariff.
+# Answer
+
+With the subscription, Dita's November trips cost **<InlineMath math="\text{Rp}4{,}750" /> less** than with the regular tariff.

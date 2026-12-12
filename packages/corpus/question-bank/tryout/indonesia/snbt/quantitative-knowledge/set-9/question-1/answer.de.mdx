@@ -1,10 +1,24 @@
+# Gegeben
+
+Die Post verkauft nur Briefmarken zu <InlineMath math="\text{Rp}7{.}000" /> und <InlineMath math="\text{Rp}9{.}000" />, und zwar in unbegrenzter Menge. Das Porto für ein Expresspaket ist immer ein Vielfaches von <InlineMath math="\text{Rp}1{.}000" /> und muss **passend ohne Wechselgeld** bezahlt werden.
+
+Dazu kommt eine Regel: Jedes Expresspaket **braucht mindestens eine Marke zu <InlineMath math="\text{Rp}9{.}000" />**.
+
+# Gesucht
+
+Das größte Porto für ein Expresspaket, das sich mit dieser Markenregel nicht passend bezahlen lässt.
+
+# Lösung
+
+> Die Pflichtmarke hebt jedes scheiternde Porto um <InlineMath math="\text{Rp}9{.}000" /> an, darum ist das größte scheiternde Porto ohne Regel noch nicht die Antwort.
+
 Gesucht ist das größte Porto, das sich **nicht passend bezahlen lässt**, obwohl es beliebig viele Briefmarken gibt. Damit die Zahlen kurz bleiben, steht unten jeder Wert in Tausend Rupiah. Der Plan: Mach aus der Pflichtmarke zuerst eine Aufgabe ohne Regel, such den größten Betrag, der sich nicht aus <InlineMath math="7" /> und <InlineMath math="9" /> bilden lässt, und nimm dann die Regel wieder dazu.
 
-# Die Regel als Verschiebung
+## Die Regel als Verschiebung
 
 Jedes Expresspaket trägt schon sicher eine <InlineMath math="9" />-Marke. Den Rest darfst du mit beliebig vielen <InlineMath math="7" />- und <InlineMath math="9" />-Marken bezahlen, auch mit gar keiner. Ein Porto <InlineMath math="M" /> lässt sich also **genau dann passend bezahlen, wenn sich <InlineMath math="M-9" /> ohne Regel bilden lässt**. Die Regel verschiebt also jedes Porto um <InlineMath math="9" />.
 
-# Beträge ohne Regel
+## Beträge ohne Regel
 
 Teile die Beträge nach ihrem Rest beim Teilen durch <InlineMath math="7" /> in Gruppen ein. Eine zusätzliche <InlineMath math="7" />-Marke ändert diesen Rest nicht. Sobald also ein Betrag in einer Gruppe bildbar ist, **ist auch jeder größere Betrag derselben Gruppe bildbar**. Du brauchst nur den kleinsten Betrag jeder Gruppe, und den bildest du allein mit <InlineMath math="9" />-Marken.
 
@@ -18,9 +32,11 @@ Teile die Beträge nach ihrem Rest beim Teilen durch <InlineMath math="7" /> in 
 | <InlineMath math="5" /> | <InlineMath math="45" /> | <InlineMath math="3" /> |
 | <InlineMath math="6" /> | <InlineMath math="54" /> | <InlineMath math="5" /> |
 
-Alle sieben Reste kommen genau einmal vor, die Tabelle liefert also den kleinsten Betrag jeder Gruppe. Der größte dieser kleinsten Beträge ist <InlineMath math="54" />, in der Gruppe mit Rest <InlineMath math="5" />. Der Betrag <InlineMath math="54-7=47" /> liegt in derselben Gruppe, ist aber kleiner, also lässt er sich nicht bilden. In jeder anderen Gruppe ist der kleinste Betrag höchstens <InlineMath math="45" />, also ist dort jeder Betrag über <InlineMath math="47" /> bildbar. In der Gruppe mit Rest <InlineMath math="5" /> ist der nächste Betrag nach <InlineMath math="47" /> die <InlineMath math="54" />, und die ist bildbar. Ohne Regel ist <InlineMath math="47" /> also der größte Betrag, der sich nicht bilden lässt.
+Alle sieben Reste kommen genau einmal vor, die Tabelle liefert also den kleinsten Betrag jeder Gruppe. Der größte dieser kleinsten Beträge ist <InlineMath math="54" />, in der Gruppe mit Rest <InlineMath math="5" />. Der Betrag <InlineMath math="54-7=47" /> liegt in derselben Gruppe, ist aber kleiner, also lässt er sich nicht bilden.
 
-Das Diagramm zeigt den kleinsten Betrag, der sich in jeder Restgruppe bilden lässt. **Der höchste Balken steht in der Gruppe mit Rest <InlineMath math="5" />**, bei <InlineMath math="54" />, also ist <InlineMath math="54-7=47" /> der größte Betrag, der sich ohne die Regel nicht bilden lässt.
+In jeder anderen Gruppe ist der kleinste Betrag höchstens <InlineMath math="45" />, also ist dort jeder Betrag über <InlineMath math="47" /> bildbar. In der Gruppe mit Rest <InlineMath math="5" /> ist der nächste Betrag nach <InlineMath math="47" /> die <InlineMath math="54" />, und die ist bildbar. Ohne Regel ist <InlineMath math="47" /> also der größte Betrag, der sich nicht bilden lässt.
+
+Das Diagramm zeigt den kleinsten Betrag, der sich in jeder Restgruppe bilden lässt.
 
 <Chart
   title={<>Kleinster bildbarer Betrag nach dem Rest bei Division durch <InlineMath math="7" /></>}
@@ -34,7 +50,9 @@ Das Diagramm zeigt den kleinsten Betrag, der sich in jeder Restgruppe bilden lä
   valueLabel="Betrag (Tausend Rupiah)"
 />
 
-# Die Regel wieder dazunehmen
+**Der höchste Balken steht in der Gruppe mit Rest <InlineMath math="5" />**, bei <InlineMath math="54" />. Eine <InlineMath math="7" />-Marke weniger als dieser Gipfel ergibt <InlineMath math="47" />, den größten scheiternden Betrag ohne Regel, und genau diese Zahl verschiebt die Pflichtmarke.
+
+## Die Regel wieder dazunehmen
 
 Ein Porto <InlineMath math="M" /> ist genau dann bezahlbar, wenn <InlineMath math="M-9" /> bildbar ist. Das größte Porto, das scheitert, bekommst du, wenn <InlineMath math="M-9" /> gleich dem größten nicht bildbaren Betrag ist.
 
@@ -45,13 +63,13 @@ M&=56
 
 Für jedes <InlineMath math="M>56" /> ist <InlineMath math="M-9" /> größer als <InlineMath math="47" />, also bildbar, und **das Porto <InlineMath math="M" /> ist bezahlbar**.
 
-# Die Probe
+## Die Probe
 
 Das Porto <InlineMath math="56=7\cdot8" /> ist ein Vielfaches von <InlineMath math="7" />. Wenn <InlineMath math="56=7a+9b" /> gilt, muss auch <InlineMath math="9b" /> ein Vielfaches von <InlineMath math="7" /> sein, also **muss die Anzahl der <InlineMath math="9" />-Marken ein Vielfaches von <InlineMath math="7" /> sein**. Die Regel verlangt <InlineMath math="b\ge1" />, also folgt <InlineMath math="b\ge7" /> und <InlineMath math="9b\ge63>56" />. Das geht nicht, also ist <InlineMath math="56" /> wirklich nicht bezahlbar. Das nächste Porto klappt:
 
 <BlockMath math="57=4\cdot9+3\cdot7=36+21" />
 
-# Die verlockenden falschen Antworten
+## Die verlockenden falschen Antworten
 
 Alle fünf Antworten sind tatsächlich Beträge, die sich nicht bezahlen lassen, also reicht es nicht, jede einzeln zu prüfen. Entscheidend ist, **welcher Betrag der größte ist**.
 
@@ -60,4 +78,6 @@ Alle fünf Antworten sind tatsächlich Beträge, die sich nicht bezahlen lassen,
 - <InlineMath math="\text{Rp}38{.}000" /> verschiebt in die falsche Richtung, nämlich <InlineMath math="47-9" />. Die Regel erhöht das Porto.
 - <InlineMath math="\text{Rp}24{.}000" /> ist die Anzahl der Beträge, die sich ohne Regel nicht bilden lassen, nicht der größte davon.
 
-Das größte Porto für ein Expresspaket, das sich nicht passend bezahlen lässt, beträgt also <InlineMath math="\text{Rp}56{.}000" />.
+# Antwort
+
+**Das größte Porto für ein Expresspaket, das sich mit der Markenregel nicht passend bezahlen lässt, beträgt <InlineMath math="\text{Rp}56{.}000" />**.

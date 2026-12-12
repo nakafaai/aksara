@@ -1,14 +1,28 @@
-Gesucht ist der Preis mit dem größten Gewinn an einem Feiertag. Der Plan: Schreibe die Nachfrage am Feiertag auf und teile die Preise in zwei Bereiche, **einen mit vollem Saal und einen mit freien Plätzen**. Bestimme in jedem Bereich den besten Preis und vergleiche.
+# Gegeben
 
-# Nachfrage und Zuschauer
+An einem Feiertag steigt die **Nachfrage auf das <InlineMath math="1{,}5" />-Fache** eines normalen Tages (<InlineMath math="280-3{,}2p" /> mit <InlineMath math="p" /> in Tausend Rupiah als Vielfachem von <InlineMath math="\text{Rp}5{.}000" />). Die tatsächliche Zuschauerzahl bleibt auf **<InlineMath math="200" /> Plätze** begrenzt, bei <InlineMath math="\text{Rp}10{.}000" /> Snackgewinn pro Person und <InlineMath math="\text{Rp}2{.}000{.}000" /> Fixkosten.
+
+# Gesucht
+
+Der Ticketpreis in Rupiah, der am Feiertag den größten Vorstellungsgewinn liefert.
+
+# Lösung
+
+> Die Grenze von zweihundert Plätzen kappt die linke Flanke der Gewinnparabel, also trenne den Bereich mit vollem Saal und den Bereich mit freien Plätzen, bevor du das Maximum bestimmst.
+
+Stelle die Feiertagsnachfrage auf, teile die Preise in **den Bereich mit vollem Saal und den Bereich mit freien Plätzen**, finde jeweils den besten Preis und vergleiche beide.
+
+## Nachfrage und Zuschauer
 
 An einem normalen Tag beträgt die Zuschauerzahl <InlineMath math="280-3{,}2p" />, mit <InlineMath math="p" /> in Tausend Rupiah. Am Feiertag ist die Nachfrage <InlineMath math="1{,}5" />-mal so groß:
 
 <BlockMath math="m=1{,}5(280-3{,}2p)=420-4{,}8p" />
 
-Tatsächlich hinein kommen <InlineMath math="m" /> Personen, aber **höchstens** <InlineMath math="200" />. Der Gewinn bleibt <InlineMath math="K=(p+10)\,n-2{.}000" /> Tausend.
+Tatsächlich hinein kommen <InlineMath math="m" /> Personen, aber **höchstens** <InlineMath math="200" />. Der Vorstellungsgewinn (in Tausend Rupiah) folgt weiter dieser Formel:
 
-# Der Bereich mit vollem Saal
+<BlockMath math="K=(p+10)\,n-2{.}000" />
+
+## Der Bereich mit vollem Saal
 
 Alle Plätze sind besetzt, wenn die Nachfrage mindestens <InlineMath math="200" /> beträgt:
 
@@ -18,13 +32,21 @@ Alle Plätze sind besetzt, wenn die Nachfrage mindestens <InlineMath math="200" 
 p &\le 45{,}83\ldots
 \end{aligned}" />
 
-In diesem Bereich bleibt <InlineMath math="n=200" /> fest, also **steigt** <InlineMath math="K=200(p+10)-2{.}000" /> **mit dem Preis immer weiter**. Das höchste Vielfache von <InlineMath math="5\text{ Tausend}" /> in diesem Bereich ist <InlineMath math="45\text{ Tausend}" />, mit einer Nachfrage von <InlineMath math="420-216=204" /> und <InlineMath math="200" /> Zuschauern:
+In diesem Bereich bleibt <InlineMath math="n=200" /> fest, also **steigt der Gewinn mit dem Preis immer weiter**:
+
+<BlockMath math="K=200(p+10)-2{.}000" />
+
+Das höchste Vielfache von <InlineMath math="5\text{ Tausend}" /> in diesem Bereich ist <InlineMath math="45\text{ Tausend}" />, mit einer Nachfrage von <InlineMath math="420-216=204" /> und <InlineMath math="200" /> Zuschauern:
 
 <BlockMath math="K(45)=55\times200-2{.}000=9{.}000\text{ Tausend}" />
 
-# Der Bereich mit freien Plätzen
+## Der Bereich mit freien Plätzen
 
-Ab <InlineMath math="p=50" /> liegt die Nachfrage unter <InlineMath math="200" />, also gilt <InlineMath math="K=(p+10)(420-4{,}8p)-2{.}000" />. Diese Formel hat ihren Gipfel mittig zwischen den Nullstellen <InlineMath math="-10" /> und <InlineMath math="87{,}5" />, bei <InlineMath math="38{,}75" />, also **fällt der Gewinn oberhalb des Gipfels immer weiter**. Am besten ist in diesem Bereich der niedrigste Preis:
+Ab <InlineMath math="p=50" /> liegt die Nachfrage unter <InlineMath math="200" />, also folgt der Gewinn der quadratischen Formel:
+
+<BlockMath math="K=(p+10)(420-4{,}8p)-2{.}000" />
+
+Diese Formel hat ihren Gipfel mittig zwischen den Nullstellen <InlineMath math="-10" /> und <InlineMath math="87{,}5" />, bei <InlineMath math="38{,}75" />, also **fällt der Gewinn oberhalb des Gipfels immer weiter**. Am besten ist in diesem Bereich der niedrigste Preis:
 
 <BlockMath math="\begin{aligned}
 K(50) &= 60\times180-2{.}000=8{.}800\text{ Tausend}\\
@@ -47,8 +69,14 @@ Das Diagramm vergleicht den Gewinn an einem Feiertag mit dem an einem normalen T
   valueLabel="Gewinn (Tausend Rupiah)"
 />
 
-# Die Falle mit dem Preis vom normalen Tag
+Die Balkenpaare zeigen, wie das Sitzplatzlimit das Feiertagsmaximum nach rechts schiebt: Der Feiertagsgewinn steigt geradlinig bis <InlineMath math="\text{Rp}9{.}000{.}000" /> bei <InlineMath math="45" /> Tausend und fällt ab <InlineMath math="50" /> Tausend wieder ab.
 
-Wenn du die Platzgrenze vergisst, bleibt der Gipfel wie am normalen Tag bei <InlineMath math="38{,}75" />, denn **das Vervielfachen der Nachfrage mit** <InlineMath math="1{,}5" /> verschiebt den Gipfel nicht. Das führt zu <InlineMath math="\text{Rp}40{.}000" />. Bei diesem Preis kommen aber nur <InlineMath math="200" /> der <InlineMath math="228" /> Interessierten hinein, und der Gewinn beträgt <InlineMath math="50\times200-2{.}000=8{.}000\text{ Tausend}" />, weniger als bei <InlineMath math="\text{Rp}45{.}000" />.
+## Die Falle mit dem Preis vom normalen Tag
 
-Der Ticketpreis mit dem größten Gewinn am Feiertag beträgt also <InlineMath math="\text{Rp}45{.}000" />.
+Wenn du die Platzgrenze vergisst, bleibt der Gipfel wie am normalen Tag bei <InlineMath math="38{,}75" />, denn **das Vervielfachen der Nachfrage mit** <InlineMath math="1{,}5" /> verschiebt den Gipfel nicht. Das führt zu <InlineMath math="\text{Rp}40{.}000" />. Bei diesem Preis passen aber nur <InlineMath math="200" /> der <InlineMath math="228" /> Interessierten in den Saal, sodass der Gewinn kleiner bleibt als bei <InlineMath math="\text{Rp}45{.}000" />:
+
+<BlockMath math="K(40)=50\times200-2{.}000=8{.}000\text{ Tausend}" />
+
+# Antwort
+
+Der Ticketpreis mit dem größten Vorstellungsgewinn am Feiertag beträgt **<InlineMath math="\text{Rp}45{.}000" />**.

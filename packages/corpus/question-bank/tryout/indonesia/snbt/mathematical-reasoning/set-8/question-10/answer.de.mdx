@@ -1,24 +1,51 @@
-Du musst die Gewinnformel mit der Düngerregel neu aufstellen, ihren Scheitel finden und dann **prüfen, ob dieser Scheitel in den Garten passt**. Der Garten fasst höchstens <InlineMath math="70" /> Bäume, und genau diese Grenze ändert die Antwort.
+# Gegeben
 
-# Die Gewinnformel mit Dünger
+Pak Darmos Garten fasst höchstens <InlineMath math="70" /> Bäume, mit <InlineMath math="120\text{ kg}" /> Ertrag pro Baum bis <InlineMath math="40" /> Bäume, Verkaufspreis <InlineMath math="\text{Rp}8{.}000" /> pro Kilogramm und <InlineMath math="\text{Rp}96{.}000" /> Pflegekosten pro Baum.
 
-Bei <InlineMath math="n" /> Bäumen mit <InlineMath math="n" /> mindestens <InlineMath math="40" /> beträgt der Ertrag pro Baum <InlineMath math="120-(n-40)=160-n" /> Kilogramm. Die Kosten pro Baum sind jetzt **Pflege plus Dünger**, <InlineMath math="96{.}000+24{.}000=120{.}000" /> Rupiah. Also:
+Mit einem **Spezialdünger** senkt jeder Baum über <InlineMath math="40" /> den Ertrag pro Baum nur um <InlineMath math="1\text{ kg}" /> und kostet zusätzlich <InlineMath math="\text{Rp}24{.}000" /> pro Baum.
+
+# Gesucht
+
+Wie viele Bäume bringen mit diesem Dünger den größten Gewinn, und wie hoch ist dieser Gewinn?
+
+# Lösung
+
+> Stelle die Gewinnformel mit der neuen Ertragsregel und den Düngerkosten auf, bestimme ihren Scheitel und prüfe, ob er noch innerhalb der Gartengrenze liegt.
+
+## Die Gewinnformel mit Dünger
+
+Bei <InlineMath math="n" /> Bäumen mit <InlineMath math="n" /> mindestens <InlineMath math="40" /> betragen die Kosten pro Baum **Pflege plus Dünger**, also <InlineMath math="120{.}000" /> Rupiah, und der Ertrag sinkt nur um <InlineMath math="1\text{ kg}" /> pro Baum über <InlineMath math="40" />:
 
 <BlockMath math="\begin{aligned}
+\text{Ertrag pro Baum}&=120-(n-40)=160-n\\
 \text{Gewinn}&=8{.}000\cdot n(160-n)-120{.}000n\\
 &=8{.}000n(160-n-15)\\
 &=8{.}000n(145-n)
 \end{aligned}" />
 
-Für <InlineMath math="n" /> höchstens <InlineMath math="40" /> trägt jeder Baum <InlineMath math="120\text{ kg}" />, der Gewinn ist also <InlineMath math="(960{.}000-120{.}000)n=840{.}000n" />. Er steigt bis <InlineMath math="n=40" /> ständig, der größte Gewinn liegt also bei <InlineMath math="n" /> mindestens <InlineMath math="40" />.
+Für <InlineMath math="n" /> höchstens <InlineMath math="40" /> trägt jeder Baum <InlineMath math="120\text{ kg}" />, der Gewinn lautet also:
 
-# Der Scheitel und die Grenze des Gartens
+<BlockMath math="\text{Gewinn}=(960{.}000-120{.}000)n=840{.}000n" />
 
-Der Ausdruck <InlineMath math="8{.}000n(145-n)" /> ist null bei <InlineMath math="n=0" /> und <InlineMath math="n=145" />, sein Scheitel liegt also genau in der Mitte, bei <InlineMath math="n=72{,}5" />. Der Garten fasst aber nur <InlineMath math="70" /> Bäume, also **liegt der Scheitel außerhalb der Gartengrenze**. Vor dem Scheitel steigt der Gewinn mit jedem weiteren Baum. Zwischen <InlineMath math="40" /> und <InlineMath math="70" /> Bäumen ist der Gewinn deshalb bei <InlineMath math="70" /> Bäumen am größten:
+Er steigt bis <InlineMath math="n=40" /> ständig, der größte Gewinn liegt also bei <InlineMath math="n" /> mindestens <InlineMath math="40" />.
+
+## Der Scheitel und die Grenze des Gartens
+
+Der Ausdruck <InlineMath math="8{.}000n(145-n)" /> ist null bei <InlineMath math="n=0" /> und <InlineMath math="n=145" />, sein Scheitel liegt also genau in der Mitte, bei <InlineMath math="n=72{,}5" />. Der Garten fasst aber nur <InlineMath math="70" /> Bäume, also **liegt der Scheitel außerhalb der Gartengrenze**.
+
+Vor dem Scheitel steigt der Gewinn mit jedem weiteren Baum. Zwischen <InlineMath math="40" /> und <InlineMath math="70" /> Bäumen ist der Gewinn deshalb bei <InlineMath math="70" /> Bäumen am größten:
 
 <BlockMath math="8{.}000\cdot70\cdot(145-70)=8{.}000\cdot70\cdot75=42{.}000{.}000" />
 
-Prüfe einen Baum weniger: <InlineMath math="8{.}000\cdot69\cdot76=41{.}952{.}000" />, also kleiner. Prüfe auch pro Baum: Bei <InlineMath math="70" /> Bäumen trägt jeder Baum <InlineMath math="90\text{ kg}" /> und bringt <InlineMath math="90\cdot8{.}000-120{.}000=600{.}000" /> Rupiah ein, und <InlineMath math="70\cdot600{.}000=42{.}000{.}000" />.
+Prüfe einen Baum weniger und rechne auch pro Baum nach (bei <InlineMath math="70" /> Bäumen trägt jeder Baum <InlineMath math="90\text{ kg}" />):
+
+<BlockMath math="\begin{aligned}
+n=69: \quad 8{.}000\cdot69\cdot76&=41{.}952{.}000\\
+\text{Gewinn pro Baum}&=90\cdot8{.}000-120{.}000=600{.}000\\
+\text{Gesamtgewinn}&=70\cdot600{.}000=42{.}000{.}000
+\end{aligned}" />
+
+Bei <InlineMath math="69" /> Bäumen ist der Gewinn kleiner, und die Gegenprobe pro Baum bestätigt <InlineMath math="\text{Rp}42{.}000{.}000" />.
 
 Das Diagramm berechnet den Gewinn mit dem Spezialdünger für <InlineMath math="40" /> bis <InlineMath math="70" /> Bäume. **Die Balken steigen bis zur Grenze des Gartens weiter**, weil die Formel ihren Gipfel erst bei <InlineMath math="72{,}5" /> Bäumen hat.
 
@@ -31,7 +58,9 @@ Das Diagramm berechnet den Gewinn mit dem Spezialdünger für <InlineMath math="
   valueLabel="Gewinn (Rupiah)"
 />
 
-# Die falschen Antworten
+Weil die Balken bis <InlineMath math="70" /> Bäume nirgendwo abfallen, legt die Kapazitätsgrenze des Gartens das Optimum fest.
+
+## Die falschen Antworten
 
 Jede andere Antwort übersieht eine Bedingung.
 
@@ -40,4 +69,6 @@ Jede andere Antwort übersieht eine Bedingung.
 - <InlineMath math="70" /> Bäume mit <InlineMath math="\text{Rp}43{.}680{.}000" /> vergessen die Düngerkosten und rechnen <InlineMath math="8{.}000\cdot70\cdot78" />.
 - <InlineMath math="47" /> Bäume sind die beste Wahl ohne Dünger, die nicht mehr gilt, wenn sich die Ertragsregel ändert.
 
-Mit dem Spezialdünger ergibt sich der größte Gewinn also bei <InlineMath math="70" /> Bäumen, nämlich <InlineMath math="\text{Rp}42{.}000{.}000" />.
+# Antwort
+
+**Mit dem Spezialdünger ergibt sich der größte Gewinn bei <InlineMath math="70" /> Bäumen in Höhe von <InlineMath math="\text{Rp}42{.}000{.}000" />**.

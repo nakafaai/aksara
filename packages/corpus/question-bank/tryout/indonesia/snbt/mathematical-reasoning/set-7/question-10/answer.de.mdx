@@ -1,6 +1,16 @@
-Gesucht ist die kleinste Zahl an Wasserwechseln, nach der der Salzgehalt im sicheren Bereich liegt, also höchstens bei <InlineMath math="36\text{ g/L}" />. Der Plan: Schau, was mit **dem Überschuss** über <InlineMath math="35\text{ g/L}" /> bei jedem Wechsel passiert, und zähle dann Wechsel für Wechsel.
+# Gegeben
 
-# Was ein Wechsel bewirkt
+Ein volles <InlineMath math="120\text{ Liter}" />-Aquarium startet bei **<InlineMath math="41\text{ g/L}" />** Salzgehalt. Bei jedem kurzen Wechsel (ohne Verdunstung) werden **<InlineMath math="40\text{ Liter}" />** entnommen und durch <InlineMath math="35\text{ g/L}" /> Meerwasser ersetzt. Sicher für die Fische sind **<InlineMath math="33\text{ g/L}" /> bis <InlineMath math="36\text{ g/L}" />**.
+
+# Gesucht
+
+Wie viele Wasserwechsel sind mindestens nötig, damit der Salzgehalt wieder im sicheren Bereich für die Fische liegt?
+
+# Lösung
+
+> Verfolge allein den Überschuss über <InlineMath math="35\text{ g/L}" />, denn jeder Austausch eines Drittels durch <InlineMath math="35\text{ g/L}" />-Wasser schrumpft diesen Abstand um den Faktor zwei Drittel.
+
+## Was ein Wechsel bewirkt
 
 Wenn <InlineMath math="40\text{ Liter}" /> entfernt werden, bleiben <InlineMath math="80\text{ Liter}" /> altes Wasser, also <InlineMath math="\frac{2}{3}" /> des Aquariums. Das übrige <InlineMath math="\frac13" /> ist künstliches Meerwasser mit <InlineMath math="35\text{ g/L}" />. Der neue Salzgehalt ist also ein gewichteter Mittelwert aus dem alten Salzgehalt und <InlineMath math="35" />.
 
@@ -11,7 +21,7 @@ c_{\text{neu}}-35 &= \frac{2}{3}\,(c_{\text{alt}}-35)
 
 Die zweite Zeile ist der Schlüssel: **Der Überschuss über <InlineMath math="35" /> wird bei jedem Wechsel mit <InlineMath math="\frac23" /> multipliziert**. Er schrumpft nicht um einen festen Betrag.
 
-# Wechsel für Wechsel zählen
+## Wechsel für Wechsel zählen
 
 Am Anfang beträgt der Überschuss <InlineMath math="41-35=6" />. Die Fische sind sicher, sobald er höchstens <InlineMath math="36-35=1" /> beträgt.
 
@@ -40,12 +50,16 @@ Das Diagramm zeigt den Salzgehalt nach jedem Wasserwechsel. **Die Balken schrump
   valueLabel="Salzgehalt (g/L)"
 />
 
-# Die untere Grenze prüfen
+Der vierte Balken liegt mit <InlineMath math="36{,}19\text{ g/L}" /> noch knapp über der Grenze, sodass erst der fünfte Balken (<InlineMath math="35{,}79\text{ g/L}" />) sicher unter <InlineMath math="36\text{ g/L}" /> landet.
+
+## Die untere Grenze prüfen
 
 Das Auffüllwasser hat genau <InlineMath math="35" />, der Überschuss bleibt also immer positiv, und **der Salzgehalt fällt nie unter <InlineMath math="35\text{ g/L}" />**. Die untere Grenze von <InlineMath math="33\text{ g/L}" /> wird nie verletzt, der fünfte Wechsel macht das Aquarium also wirklich sicher.
 
-# Ein typischer Fehler
+## Ein typischer Fehler
 
 Wenn du **annimmst, dass der Salzgehalt jedes Mal um <InlineMath math="2\text{ g/L}" /> sinkt**, also um ein Drittel des Anfangsüberschusses, scheint er nach <InlineMath math="3" /> Wechseln bei <InlineMath math="35" /> zu sein. Tatsächlich liegt er nach <InlineMath math="3" /> Wechseln noch bei <InlineMath math="36\frac79\text{ g/L}" />.
 
-Es sind also mindestens <InlineMath math="5" /> Wasserwechsel nötig.
+# Antwort
+
+Es sind mindestens **<InlineMath math="5" />** Wasserwechsel nötig, damit die Fische sicher sind.

@@ -7,21 +7,19 @@ export const metadata = {
   subject: "Kaedah Linear AI",
 };
 
-## Linear pada Parameter Model
+## Parameter dan Matriks Model
 
 Model linear mengaitkan input yang diketahui <InlineMath math="t \in \mathbb{R}^k" /> dengan respons yang dicerap <InlineMath math="y \in \mathbb{R}^d" /> melalui parameter yang tidak diketahui <InlineMath math="x \in \mathbb{R}^n" />:
 
 <BlockMath math="y=h(t)x,\qquad h(t)\in\mathbb{R}^{d\times n}" />
 
-Syaratnya ialah model itu **linear pada parameter**. Untuk <InlineMath math="t" /> yang tetap, pemetaan daripada <InlineMath math="x" /> kepada <InlineMath math="y" /> bersifat linear. Kebergantungan pada <InlineMath math="t" /> pula boleh mengandungi kuasa, logaritma, sinus atau fungsi asas tak linear yang lain.
+Syarat utamanya ialah **linear pada parameter**. Untuk setiap <InlineMath math="t" /> yang tetap, pemetaan daripada <InlineMath math="x" /> kepada <InlineMath math="y" /> bersifat linear, walaupun kebergantungan pada <InlineMath math="t" /> melibatkan kuasa, logaritma, sinus atau fungsi asas tak linear yang lain.
 
-## Daripada Pengukuran kepada Matriks Reka Bentuk
-
-Katakan kita mengumpul <InlineMath math="M" /> pasangan input-respons <InlineMath math="(t_i,y_i)" /> dan memodelkan setiap cerapan sebagai
+Apabila kamu mengumpul <InlineMath math="M" /> pasangan input-respons <InlineMath math="(t_i,y_i)" />, modelkan setiap cerapan sebagai:
 
 <BlockMath math="y_i=h(t_i)x+\varepsilon_i,\qquad i=1,\ldots,M" />
 
-Ralat <InlineMath math="\varepsilon_i" /> mengandungi hingar pengukuran dan ketidakpadanan model. Apabila semua respons dan blok model disusun, kita dapat
+Ralat <InlineMath math="\varepsilon_i" /> merangkumi hingar pengukuran dan ketidakpadanan model. Menyusun semua respons dan blok model menghasilkan persamaan matriks:
 
 <MathContainer>
 <BlockMath math="b=\begin{pmatrix}y_1\\\vdots\\y_M\end{pmatrix}\in\mathbb{R}^{Md}" />
@@ -29,17 +27,23 @@ Ralat <InlineMath math="\varepsilon_i" /> mengandungi hingar pengukuran dan keti
 <BlockMath math="b=Ax+\varepsilon" />
 </MathContainer>
 
-Matriks <InlineMath math="A" /> ialah **matriks reka bentuk**. Apabila tiada satu vektor parameter pun yang memenuhi semua cerapan dengan tepat, anggarkan <InlineMath math="x" /> dengan kuasa dua terkecil atau model reja yang lain. Data menentukan parameter secara unik apabila <InlineMath math="A" /> mempunyai pangkat lajur penuh. Nombor syarat bagi <InlineMath math="A" /> pula mengukur kepekaan berangka anggaran itu secara berasingan.
+Matriks <InlineMath math="A" /> ialah **matriks reka bentuk**. Apabila tiada satu vektor parameter yang memenuhi semua cerapan dengan tepat, anggarkan <InlineMath math="x" /> dengan kuasa dua terkecil atau model reja lain. Pangkat lajur penuh menjamin anggaran yang unik, manakala nombor syarat <InlineMath math="A" /> mengukur kepekaan berangkanya secara berasingan.
 
-## Fungsi Asas Menghasilkan Pelbagai Bentuk Model
+> Model linear boleh melukis lengkung, gelombang dan permukaan berpintal terhadap pemboleh ubah input. Kelinearan merujuk semata-mata kepada cara parameter yang tidak diketahui bergabung membentuk ramalan.
 
-Katakan <InlineMath math="\phi_1(t),\ldots,\phi_n(t)" /> ialah fungsi asas yang diketahui. Model respons skalar boleh ditulis sebagai
+## Fungsi Asas dan Output
+
+Dengan menukar fungsi asas yang diketahui pada setiap baris matriks reka bentuk, kamu boleh memodelkan garis lurus, lengkung, gelombang berkala dan interaksi dua pemboleh ubah sambil mengekalkan **kelinearan tepat pada parameter**. Rangka kerja matriks yang sama meluas dengan mudah daripada satu output skalar kepada beberapa respons serentak.
+
+### Bentuk Asas Skalar
+
+Katakan <InlineMath math="\phi_1(t),\ldots,\phi_n(t)" /> ialah fungsi asas yang diketahui. Model respons skalar menulis ramalan sebagai hasil darab bintik dengan <InlineMath math="x" />:
 
 <BlockMath math="\begin{aligned} y(t) &amp;=\sum_{j=1}^{n}x_j\phi_j(t) \\ &amp;=\begin{pmatrix}\phi_1(t)&amp;\cdots&amp;\phi_n(t)\end{pmatrix}x \end{aligned}" />
 
-Pilihan fungsi asas yang berbeza menghasilkan bentuk yang berbeza, sementara model kekal linear pada <InlineMath math="x" />.
+Pilihan fungsi asas yang berbeza menghasilkan bentuk model yang berbeza sambil mengekalkan kelinearan pada <InlineMath math="x" />.
 
-Garis afin:
+**Garis afin**:
 
 <BlockMath math="\begin{aligned} y&=a+bt\\&=\begin{pmatrix}1&t\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}\end{aligned}" />
 
@@ -55,9 +59,9 @@ Interaksi antara dua input:
 
 <BlockMath math="\begin{aligned} y&=a+bt+cs+dts\\&=\begin{pmatrix}1&t&s&ts\end{pmatrix}\begin{pmatrix}a\\b\\c\\d\end{pmatrix}\end{aligned}" />
 
-Sebutan seperti <InlineMath math="t^p" />, <InlineMath math="\sin(jt)" /> dan <InlineMath math="ts" /> mungkin tak linear pada input. Sebaik sahaja input dicerap, sebutan ini menjadi pekali yang diketahui, jadi <Highlight>model kekal linear pada parameternya yang tidak diketahui</Highlight>.
+Sebutan seperti <InlineMath math="t^p" />, <InlineMath math="\sin(jt)" /> dan <InlineMath math="ts" /> boleh jadi tak linear pada input. Sebaik sahaja input dicerap, sebutan ini menjadi nombor yang diketahui, jadi <Highlight>model kekal linear pada parameternya yang tidak diketahui</Highlight>.
 
-Ambil cerapan <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> dan asas <InlineMath math="1,t" />. Setiap input yang dicerap memberi satu baris matriks reka bentuk.
+Ambil cerapan <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> dengan asas afin <InlineMath math="1,t" />. Setiap input membina satu baris matriks reka bentuk:
 
 <MathContainer>
 <BlockMath math="\begin{pmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}1\\3\\5\end{pmatrix}" />
@@ -65,9 +69,13 @@ Ambil cerapan <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> dan asas <InlineMath
 <BlockMath math="a+2b=1+2(2)=5" />
 </MathContainer>
 
-Cerapan ketiga sepadan dengan dua cerapan yang pertama: satu vektor parameter <InlineMath math="(a,b)=(1,2)" /> menerangkan ketiga-tiga nilai.
+Cerapan ketiga sepadan dengan dua cerapan pertama, jadi satu vektor parameter <InlineMath math="(a,b)=(1,2)" /> menerangkan ketiga-tiga nilai.
 
-Putar permukaan model interaksi <InlineMath math="y=1+\tfrac t2+\tfrac s2+\tfrac{ts}2" /> di bawah. Setiap garis ungu mengekalkan <InlineMath math="s" /> tetap dan setiap garis hijau kebiruan mengekalkan <InlineMath math="t" /> tetap, dan setiap garis itu lurus. Pilinan itu datang hanya daripada sebutan <InlineMath math="\tfrac{ts}2" />, yang menjadikan kecerunan dalam arah <InlineMath math="t" /> sama dengan <InlineMath math="\tfrac12+\tfrac s2" />. Keempat-empat pekali masih masuk secara linear, jadi kuasa dua terkecil boleh memadankannya dengan baris matriks reka bentuk <InlineMath math="(1,t,s,ts)" />.
+Seterusnya, teliti permukaan interaksi dua input yang melengkung ini:
+
+<BlockMath math="y = 1 + \frac{t}{2} + \frac{s}{2} + \frac{ts}{2}" />
+
+Putarkan permukaan di bawah: setiap garis ungu mengekalkan <InlineMath math="s" /> tetap dan setiap garis hijau kebiruan mengekalkan <InlineMath math="t" /> tetap, dan setiap keratan kekal lurus. Pilinannya berpunca semata-mata daripada <InlineMath math="\tfrac{ts}{2}" />, yang menjadikan kecerunan dalam arah <InlineMath math="t" /> bergantung pada <InlineMath math="s" />.
 
 <MathVisual
   title={<>Model interaksi <InlineMath math="y=1+\tfrac t2+\tfrac s2+\tfrac{ts}2" /></>}
@@ -107,7 +115,9 @@ Putar permukaan model interaksi <InlineMath math="y=1+\tfrac t2+\tfrac s2+\tfrac
   }}
 />
 
-Model <InlineMath math="y=a+bt" /> mempunyai baris <InlineMath math="(1,t_i)" />. Dua cerapan pertama memberi <InlineMath math="a=1" /> dan <InlineMath math="a+b=3" />, jadi <InlineMath math="b=2" />, dan cerapan ketiga <InlineMath math="1+2\cdot2=5" /> jatuh tepat pada garis itu.
+Walaupun permukaannya berpintal dalam ruang tiga dimensi, keempat-empat pekali masih masuk secara linear, jadi kuasa dua terkecil memadankannya menggunakan baris matriks reka bentuk <InlineMath math="(1,t,s,ts)" />.
+
+Kembali kepada contoh garis afin yang lebih mudah, <InlineMath math="y=a+bt" /> dengan baris <InlineMath math="(1,t_i)" />, dua titik pertama menetapkan <InlineMath math="a=1" /> dan <InlineMath math="b=2" />, dan titik ketiga <InlineMath math="(2,5)" /> mendarat tepat pada garis itu.
 
 <ScatterDiagram
   title={<>Tiga cerapan pada garis <InlineMath math="y=1+2t" /></>}
@@ -130,27 +140,29 @@ Model <InlineMath math="y=a+bt" /> mempunyai baris <InlineMath math="(1,t_i)" />
   showResiduals
 />
 
-## Respons Berbilang
+Setiap titik terletak tepat pada garis padanan tanpa sebarang bar reja, mengesahkan bahawa matriks reka bentuk tiga baris itu tepat bagi <InlineMath math="(a,b)=(1,2)" />.
 
-Jika setiap input menghasilkan beberapa respons, letakkan vektor parameternya dalam satu matriks <InlineMath math="B" />. Untuk satu baris nilai asas <InlineMath math="\phi(t)^{\mathsf T}" />,
+### Respons Berbilang
+
+Jika setiap input menghasilkan beberapa respons, kumpulkan vektor parameternya sebagai lajur bagi matriks <InlineMath math="B" />. Untuk satu baris nilai asas <InlineMath math="\phi(t)^{\mathsf T}" />, ramalannya menjadi:
 
 <BlockMath math="y(t)^{\mathsf T}=\phi(t)^{\mathsf T}B" />
 
-**Setiap lajur** <InlineMath math="B" /> menerangkan satu respons. Ini masih model linear kerana setiap output ialah gabungan linear bagi nilai asas yang sama dan sudah diketahui.
+**Setiap lajur** <InlineMath math="B" /> menerangkan satu respons. Ini kekal sebagai model linear kerana setiap output ialah gabungan linear bagi nilai asas yang sama dan sudah diketahui.
 
-## Hukum Gas Unggul
+## Contoh Hukum Gas Unggul
+
+Dalam fizik, hukum gas unggul mengaitkan tekanan <InlineMath math="p" />, isi padu <InlineMath math="V" />, suhu <InlineMath math="T" /> dan kuantiti bahan <InlineMath math="n" /> melalui pemalar gas <InlineMath math="R" />:
 
 <BlockMath math="pV=nRT" />
 
-Pada suhu <InlineMath math="T" /> dan isi padu <InlineMath math="V" /> yang diketahui, apabila kita selesaikan persamaan ini untuk tekanan, kita dapat
+Pada suhu <InlineMath math="T" /> dan isi padu <InlineMath math="V" /> yang diketahui, menyelesaikan untuk tekanan memberi:
 
 <BlockMath math="p=\frac{RT}{V}n" />
 
-Tekanan <InlineMath math="p" /> bersifat linear pada **kuantiti bahan yang tidak diketahui** <InlineMath math="n" />, yang diukur dalam mol. Kuantiti <InlineMath math="n" /> itu sendiri bukan bilangan molekul. Bilangan entiti yang ditentukan ialah <InlineMath math="N=nN_A" />.
+Tekanan <InlineMath math="p" /> bersifat linear pada **kuantiti bahan yang tidak diketahui** <InlineMath math="n" />, diukur dalam mol. Kuantiti <InlineMath math="n" /> bukan bilangan molekul secara langsung, kerana bilangan entiti yang ditentukan ialah <InlineMath math="N=nN_A" />.
 
-Pengukuran tekanan berulang pada beberapa nilai <InlineMath math="(T_i,V_i)" /> yang diketahui menghasilkan satu baris matriks reka bentuk <InlineMath math="RT_i/V_i" /> bagi setiap cerapan.
-
-Lima pengukuran pada <InlineMath math="(T_i,V_i)" /> yang berbeza memberi lima baris <InlineMath math="RT_i/V_i" />, di sini dengan <InlineMath math="R=8.314\ \mathrm{kPa\,L/(mol\,K)}" />, suhu dalam kelvin dan isi padu dalam liter. Untuk gas dengan <InlineMath math="n=2\ \mathrm{mol}" />, setiap tekanan ialah dua kali unsur reka bentuknya, jadi titik-titiknya tersusun pada satu garis yang melalui asalan.
+Pengukuran tekanan berulang pada pasangan <InlineMath math="(T_i,V_i)" /> yang diketahui menghasilkan satu baris matriks reka bentuk <InlineMath math="RT_i/V_i" /> bagi setiap cerapan. Dengan <InlineMath math="R=8.314\ \mathrm{kPa\,L/(mol\,K)}" />, suhu dalam kelvin dan isi padu dalam liter, gas dengan <InlineMath math="n=2\ \mathrm{mol}" /> menghasilkan tekanan dua kali unsur reka bentuknya.
 
 <ScatterDiagram
   title={<>Tekanan linear pada kuantiti <InlineMath math="n" /></>}
@@ -174,26 +186,28 @@ Lima pengukuran pada <InlineMath math="(T_i,V_i)" /> yang berbeza memberi lima b
   regressionLineStyle={{ color: "var(--chart-4)" }}
 />
 
-## Pelinearan Setempat bagi Model Tak Linear
+Kelima-lima keadaan <InlineMath math="(T_i,V_i)" /> yang berbeza jatuh pada satu garis lurus melalui asalan dengan kecerunan <InlineMath math="2" />. Menulis nisbah <InlineMath math="RT_i/V_i" /> sebagai ciri asas yang diketahui menukarkan hukum fizik berbilang pemboleh ubah menjadi model linear satu parameter yang kemas.
 
-Model parameter yang benar-benar tak linear mempunyai bentuk
+## Pelinearan Setempat
+
+Model parameter yang benar-benar tak linear mempunyai bentuk:
 
 <BlockMath math="y=g(t,x)" />
 
-Dalam model ini, parameter boleh muncul di dalam fungsi eksponen, kuasa atau hasil darab sesama sendiri. Berhampiran nilai parameter semasa <InlineMath math="x_0" />, **penghampiran Taylor peringkat pertama** memberi
+Di sini parameter boleh muncul di dalam fungsi eksponen, kuasa atau hasil darab sesama sendiri. Berhampiran vektor rujukan <InlineMath math="x_0" />, **penghampiran Taylor peringkat pertama** melinearkan kebergantungannya:
 
 <BlockMath math="g(t,x) \approx g(t,x_0) +J_xg(t,x_0)(x-x_0)" />
 
-Jacobian <InlineMath math="J_xg(t,x_0)" /> sudah diketahui selepas <InlineMath math="x_0" /> dipilih, jadi pembetulan <InlineMath math="x-x_0" /> muncul secara linear. Penghampiran ini hanya tepat berhampiran <InlineMath math="x_0" />. Kaedah lelaran seperti Gauss-Newton mengemas kini titik pelinearan itu berulang kali.
+Sebaik sahaja <InlineMath math="x_0" /> ditetapkan, Jacobian <InlineMath math="J_xg(t,x_0)" /> sudah diketahui dan langkah <InlineMath math="x-x_0" /> masuk secara linear. Oleh sebab penghampiran ini hanya tepat berhampiran <InlineMath math="x_0" />, kaedah lelaran seperti Gauss-Newton mengemas kini titik pelinearan berulang kali.
 
-## Semakan Sebelum Memadankan Model
+## Semakan Sebelum Padanan
 
-Sebelum mentafsir parameter yang dipadankan, pastikan bahawa:
+Sebelum mentafsir parameter yang dipadankan, semak lima perkara penting:
 
-- lajur matriks reka bentuk mewakili fungsi asas dan unit yang dimaksudkan
-- data mengandungi **maklumat bebas** yang cukup untuk parameter, biasanya <InlineMath math="\operatorname{rank}(A)=n" />
-- skala ciri dan nombor syarat tidak menjadikan penyelesaian itu rapuh secara berangka
-- fungsi kerugian reja yang dipilih sepadan dengan andaian tentang hingar dan pencilan
-- pelinearan setempat disemak semula terhadap model tak linear yang asal
+- Lajur matriks reka bentuk sepadan dengan fungsi asas dan unit fizik yang dimaksudkan.
+- Data membekalkan cukup **maklumat bebas** bagi semua parameter, biasanya <InlineMath math="\operatorname{rank}(A)=n" />.
+- Skala ciri dan nombor syarat mengekalkan penyelesaian berangka yang stabil.
+- Fungsi kerugian reja yang dipilih selari dengan andaian hingar dan nilai terpencil.
+- Sebarang pelinearan setempat disemak semula terhadap model tak linear asal.
 
-Asas yang fleksibel boleh memadankan banyak bentuk, tetapi fleksibiliti sahaja tidak menjamin kebolehkenalpastian, kestabilan berangka atau ramalan yang berguna.
+Asas yang fleksibel boleh menghampiri banyak bentuk, namun fleksibiliti sahaja tidak pernah menjamin kebolehkenalpastian, kestabilan berangka atau ramalan yang boleh dipercayai.

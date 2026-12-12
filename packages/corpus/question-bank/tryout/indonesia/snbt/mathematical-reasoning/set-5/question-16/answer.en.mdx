@@ -1,6 +1,20 @@
-You're looking for the lowest Booster cost that gets <InlineMath math="62\text{ GB}" /> downloaded within <InlineMath math="12" /> hours. The plan: turn the speeds into time per GB, then work out the download time for each number of Boosters, **starting with none**.
+# Given
 
-# Download time per GB
+- At 07.00, Pak Bayu has <InlineMath math="6\text{ GB}" /> of main quota left and starts downloading a <InlineMath math="62\text{ GB}" /> file.
+- The download must finish by 19.00 on the same day, giving <InlineMath math="12" /> daytime hours with no night window.
+- Each Booster costs **<InlineMath math="\text{Rp}15{,}000" /> and adds <InlineMath math="20\text{ GB}" /> at <InlineMath math="40\text{ Mbps}" />** (the rest drops to <InlineMath math="8\text{ Mbps}" />).
+
+# Asked
+
+The lowest Booster cost needed to finish downloading the <InlineMath math="62\text{ GB}" /> file by 19.00.
+
+# Solution
+
+> Turn both download speeds into seconds per gigabyte, then test total duration from zero Boosters upward until the twelve-hour cap is met.
+
+We want the fewest Boosters that keep the <InlineMath math="62\text{ GB}" /> transfer inside <InlineMath math="12" /> daytime hours. First convert the two speeds into seconds per GB, then **check each Booster count starting from none**.
+
+## Download time per GB
 
 A speed of <InlineMath math="40\text{ Mbps}" /> is <InlineMath math="5\text{ MB}" /> per second, and <InlineMath math="8\text{ Mbps}" /> is <InlineMath math="1\text{ MB}" /> per second. One GB holds <InlineMath math="1{,}000\text{ MB}" />.
 
@@ -11,7 +25,7 @@ A speed of <InlineMath math="40\text{ Mbps}" /> is <InlineMath math="5\text{ MB}
 
 The time available is <InlineMath math="12" /> hours, which is <InlineMath math="43{,}200" /> seconds. The download runs from 07:00 to 19:00, so **the night hours don't help**.
 
-# No Booster and one Booster
+## No Booster and one Booster
 
 With no Booster, only <InlineMath math="6\text{ GB}" /> run at full speed and the other <InlineMath math="56\text{ GB}" /> run at the reduced speed.
 
@@ -37,13 +51,19 @@ The chart below works out the download time with <InlineMath math="0" />, <Inlin
   valueLabel="Download time (seconds)"
 />
 
-# The tempting wrong options
+Looking across the three bars, **a single Booster pulls the total down to <InlineMath math="41{,}200" /> seconds below the <InlineMath math="43{,}200" />-second cutoff**, so buying a second Booster is unnecessary.
+
+## The tempting wrong options
 
 Every other option comes from **one part of the rules that was missed**.
 
 - <InlineMath math="\text{Rp}0" /> comes from forgetting the speed drop, so that <InlineMath math="62\cdot200=12{,}400" /> seconds looks enough.
-- <InlineMath math="\text{Rp}30{,}000" /> comes from forgetting the <InlineMath math="6\text{ GB}" /> of main quota that is left. One Booster then seems to need <InlineMath math="20\cdot200+42\cdot1{,}000=46{,}000" /> seconds, more than <InlineMath math="12" /> hours.
+- <InlineMath math="\text{Rp}30{,}000" /> comes from forgetting the <InlineMath math="6\text{ GB}" /> of main quota that is left, making one Booster appear longer than <InlineMath math="12" /> hours:
+
+  <BlockMath math="20 \cdot 200 + 42 \cdot 1{,}000 = 46{,}000\text{ seconds}" />
 - <InlineMath math="\text{Rp}45{,}000" /> comes from thinking all <InlineMath math="56\text{ GB}" /> beyond the main quota have to run at full speed, which takes <InlineMath math="3" /> Boosters.
 - <InlineMath math="\text{Rp}60{,}000" /> comes from thinking all <InlineMath math="62\text{ GB}" /> have to be covered by Boosters, which takes <InlineMath math="4" /> Boosters.
 
-So the lowest Booster cost is <InlineMath math="\text{Rp}15{,}000" />.
+# Answer
+
+The lowest Booster cost to finish the download on time is **<InlineMath math="\text{Rp}15{,}000" />**.

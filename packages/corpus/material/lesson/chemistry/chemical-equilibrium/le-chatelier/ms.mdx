@@ -1,0 +1,196 @@
+export const metadata = {
+  title: "Prinsip Le Chatelier dan Sintesis Ammonia",
+  description:
+    "Ramal kesan kepekatan, tekanan, suhu, dan mangkin terhadap keseimbangan, lihat sebab hanya suhu mengubah K, dan terangkan keadaan proses Haber.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keseimbangan Kimia",
+};
+
+## Respons terhadap Gangguan
+
+Bayangkan papan jongkang-jongket yang seimbang. Apabila kamu menekan satu hujung, sistem bertindak balas untuk mengurangkan tekanan itu. Itulah inti **prinsip Le Chatelier**: apabila sistem seimbang diganggu, keseimbangan beranjak bagi mengurangkan kesan gangguan.
+
+Gunakan jadual di bawah sebagai panduan pantas. Setiap baris menyatakan satu gangguan, arah anjakan keseimbangan untuk menentangnya, dan sama ada **nilai K turut berubah**.
+
+| Gangguan | Arah anjakan | Adakah K berubah? |
+| :--- | :--- | :--- |
+| Menambah bahan tindak balas | Ke arah hasil | Tidak |
+| Mengeluarkan hasil | Ke arah hasil | Tidak |
+| Menaikkan tekanan | Ke arah bilangan mol gas yang lebih sedikit | Tidak |
+| Menaikkan suhu | Ke arah tindak balas endotermik | Ya |
+| Menambah mangkin | Tiada anjakan | Tidak |
+
+## Kepekatan dan Tekanan
+
+Dua gangguan menganjakkan kedudukan keseimbangan tanpa mengubah nilai <InlineMath math="K" />. Pertama, **menambah bahan tindak balas** menolak tindak balas ke kanan, manakala menambah hasil menolaknya ke kiri.
+
+Kedua, **menaikkan tekanan dengan mengecilkan isi padu** memaksa gas mencari ruang lebih lega, jadi keseimbangan beranjak ke sebelah yang mempunyai mol gas lebih sedikit. Jika bilangan mol gas di kedua-dua belah sama, perubahan tekanan tidak memberi kesan.
+
+### Kromat dan Dikromat
+
+Ion kromat dan dikromat menjadikan **anjakan akibat kepekatan dapat dilihat**. Dalam air, kedua-dua ion itu berada dalam keseimbangan:
+
+<BlockMath math="2\mathrm{CrO_4^{2-}}(aq) + 2\mathrm{H^+}(aq) \rightleftharpoons \mathrm{Cr_2O_7^{2-}}(aq) + \mathrm{H_2O}(l)" />
+
+Penambahan asid menaikkan <InlineMath math="[\mathrm{H^+}]" />, maka keseimbangan beranjak ke kanan dan larutan kuning bertukar jingga. Penambahan alkali menyingkirkan <InlineMath math="\mathrm{H^+}" /> sebagai air, maka campuran beranjak semula ke kiri dan menjadi kuning lagi.
+
+### Memampatkan Gas
+
+Untuk melihat kesan tekanan secara berangka, perhatikan penceraian gas berikut bersama rumus **darjah penceraian** <InlineMath math="\alpha" />.
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g)" />
+<BlockMath math="K_p = \frac{4\alpha^2 P}{1 - \alpha^2} \implies \alpha = \sqrt{\frac{K_p}{K_p + 4P}}" />
+</MathContainer>
+
+Naikkan tekanan jumlah <InlineMath math="P" /> pada graf di bawah dan lihat betapa cepat darjah penceraian <InlineMath math="\alpha" /> merosot.
+
+<MathVisual
+  title={<>Darjah Penceraian melawan Tekanan Jumlah</>}
+  description={
+    <>
+      Bagi <InlineMath math="K_p = 0.15\text{ atm}" />, darjah penceraian turun
+      daripada kira-kira <InlineMath math="52\%" /> pada{" "}
+      <InlineMath math="0.1\text{ atm}" /> kepada <InlineMath math="19\%" /> pada{" "}
+      <InlineMath math="1\text{ atm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.05, max: 1, value: 0.15, step: 0.01, label: "c" },
+      { name: "p", min: 0.1, max: 5, value: 1, step: 0.1, label: "p" },
+    ],
+    objects: [
+      { id: "dissociation", kind: "function", appearance: "primary", formula: "sqrt(c/(c + 4*x))", domain: { min: 0.05, max: 5 } },
+      { id: "now", kind: "marker", x: "p", y: "sqrt(c/(c + 4*p))", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100*sqrt(c/(c + 4*p))" },
+    ],
+  }}
+  labels={{
+    c: <>Pemalar <InlineMath math="K_p" /> dalam <InlineMath math="\text{atm}" /></>,
+    p: <>Tekanan jumlah <InlineMath math="P" /> dalam <InlineMath math="\text{atm}" /></>,
+    percent: <>Darjah penceraian dalam peratus</>,
+  }}
+/>
+
+Apabila bekas dimampatkan, dua molekul <InlineMath math="\mathrm{NO_2}" /> bergabung semula menjadi satu molekul <InlineMath math="\mathrm{N_2O_4}" /> bagi mengurangkan kesesakan, manakala <InlineMath math="K_p" /> kekal <InlineMath math="0.15\text{ atm}" />.
+
+## Perubahan Suhu
+
+**Suhu ialah satu-satunya gangguan yang mengubah nilai <InlineMath math="K" />**. Anggap haba seperti satu bahan dalam persamaan: apabila suhu dinaikkan, sistem menyerap haba lebihan dengan beranjak ke arah tindak balas endotermik.
+
+Bagi tindak balas eksotermik (<InlineMath math="\Delta H < 0" />), kenaikan suhu menganjakkan keseimbangan ke kiri lalu mengecilkan <InlineMath math="K" />. Bagi tindak balas endotermik (<InlineMath math="\Delta H > 0" />), kenaikan suhu membesarkan <InlineMath math="K" />. Tukar tanda <InlineMath math="\Delta H" /> pada graf van 't Hoff di bawah untuk melihat arah lengkung berpusing.
+
+<MathVisual
+  title={<>Logaritma Pemalar Keseimbangan melawan Suhu</>}
+  description={
+    <>
+      Dengan <InlineMath math="\Delta H = -92\text{ kJ}" />, nilai{" "}
+      <InlineMath math="\log K" /> jatuh curam apabila suhu naik. Tukar{" "}
+      <InlineMath math="\Delta H" /> menjadi positif untuk melihat lengkung menaik.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 250, max: 800 }, y: { min: -12, max: 12 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "h", min: -100, max: 100, value: -92, step: 1, label: "h" },
+      { name: "s", min: 250, max: 800, value: 700, step: 10, label: "s" },
+    ],
+    objects: [
+      { id: "log-constant", kind: "function", appearance: "primary", formula: "-52.2*h*(1/x - 1/298)", domain: { min: 250, max: 800 } },
+      { id: "now", kind: "marker", x: "s", y: "-52.2*h*(1/s - 1/298)", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "log-value", formula: "-52.2*h*(1/s - 1/298)" },
+    ],
+  }}
+  labels={{
+    h: <>Perubahan entalpi <InlineMath math="\Delta H" /> dalam <InlineMath math="\text{kJ}" /></>,
+    s: <>Suhu <InlineMath math="T" /> dalam <InlineMath math="\text{K}" /></>,
+    "log-value": <>Nilai <InlineMath math="\log K" /></>,
+  }}
+/>
+
+Jika <InlineMath math="\Delta H" /> negatif, <InlineMath math="K" /> menurun apabila suhu meningkat, dan jika <InlineMath math="\Delta H" /> positif, <InlineMath math="K" /> meningkat. **Tanda perubahan entalpi sahaja yang menentukan** arah anjakan apabila dipanaskan.
+
+## Keadaan Sintesis Ammonia
+
+Graf ini menjelaskan kompromi industri dalam **proses Haber-Bosch** bagi menghasilkan ammonia untuk baja.
+
+<BlockMath math="\mathrm{N_2}(g) + 3\mathrm{H_2}(g) \rightleftharpoons 2\mathrm{NH_3}(g), \qquad \Delta H = -92.2\text{ kJ}" />
+
+Kerana <InlineMath math="4\text{ mol}" /> gas berubah menjadi <InlineMath math="2\text{ mol}" />, kilang mengenakan tekanan tinggi supaya keseimbangan beranjak ke kanan. Suhu rendah memang memberi nilai <InlineMath math="K" /> lebih besar, tetapi tindak balasnya terlalu perlahan untuk pengeluaran.
+
+Jalan tengahnya ialah **suhu sederhana <InlineMath math="400" /> hingga <InlineMath math="500^\circ\text{C}" /> bersama mangkin besi**, sambil menyingkirkan <InlineMath math="\mathrm{NH_3}" /> secara berterusan supaya keseimbangan terus beranjak ke kanan.
+
+## Mangkin dan Hasil
+
+Ramai pelajar menyangka mangkin menambah hasil akhir. Hakikatnya mangkin mempercepat tindak balas ke hadapan dan songsang sama banyak, jadi **mangkin hanya memendekkan masa mencapai keseimbangan** tanpa mengubah jumlah hasil.
+
+> Menambah kepekatan bahan, mengubah tekanan atau memasukkan mangkin tidak pernah mengubah nilai pemalar keseimbangan <InlineMath math="K" />.
+
+Uji setiap gangguan prinsip Le Chatelier dalam reaktor omboh 3D di bawah. Bandingkan kesan tekanan, suhu, tambahan bahan, dan mangkin terhadap hasil serta nilai <InlineMath math="K_c" />.
+
+<LeChatelierLab
+  title={<>Reaktor Omboh Prinsip Le Chatelier</>}
+  description={
+    <>
+      Mampatkan omboh, ubah suhu, tambah bahan, atau aktifkan mangkin bagi proses
+      Haber-Bosch dan{" "}
+      <InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /> untuk
+      melihat anjakan serta status <InlineMath math="K_c" />.
+    </>
+  }
+  systems={["haber", "nitrogenDioxide"]}
+  disturbances={["pressure", "temperature", "concentration", "catalyst"]}
+  labels={{
+    catalyst: "Mangkin aktif",
+    concentration: "Tambah bahan",
+    disturbance: "Jenis gangguan",
+    disturbances: {
+      catalyst: "Mangkin",
+      concentration: "Kepekatan",
+      pressure: "Tekanan omboh",
+      temperature: "Suhu",
+    },
+    kcChange: <>Kesan pada <InlineMath math="K_c" /></>,
+    kcStates: {
+      constant: "Malar",
+      decreases: "Berkurang",
+      increases: "Bertambah",
+    },
+    pressure: "Tekanan omboh",
+    shift: <>Arah anjakan</>,
+    shifts: {
+      forward: <>Ke kanan (hasil)</>,
+      none: <>Tiada anjakan</>,
+      reverse: <>Ke kiri (bahan)</>,
+    },
+    system: "Sistem gas",
+    systems: {
+      haber: {
+        enthalpy: "Eksotermik",
+        equation: <><InlineMath math="\mathrm{N_2} + 3\mathrm{H_2} \rightleftharpoons 2\mathrm{NH_3}" /></>,
+        name: "Haber-Bosch",
+      },
+      nitrogenDioxide: {
+        enthalpy: "Endotermik",
+        equation: <><InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /></>,
+        name: "Dinitrogen tetroxide",
+      },
+    },
+    temperature: "Suhu reaktor",
+    view: "Reaktor omboh gas Le Chatelier 3D",
+    yield: <>Hasil produk</>,
+  }}
+/>
+
+Apabila mangkin dihidupkan, reaktor omboh mencapai keseimbangan lebih pantas tanpa mengubah hasil akhir atau nilai <InlineMath math="K_c" />. Sebaliknya, menaikkan suhu bagi Haber-Bosch yang eksotermik mengecilkan <InlineMath math="K_c" /> dan menganjakkan campuran ke kiri.

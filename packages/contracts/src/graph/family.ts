@@ -1,7 +1,6 @@
 import { Effect, Schema } from "effect";
-
+import type { LearningGraphIdentity } from "#contracts/graph/spec";
 import {
-  type LearningGraphIdentity,
   LearningGraphIdentitySchema,
   LearningGraphIdSchema,
 } from "#contracts/graph/spec";
@@ -36,14 +35,12 @@ export const LearningGraphAssetIdSchema = LearningGraphIdSchema.pipe(
   ),
   Schema.brand("@NakafaAI/AksaraLearningGraphAssetId")
 );
-export type LearningGraphAssetId = typeof LearningGraphAssetIdSchema.Type;
 
 /** Semantic owner extracted from one exact current learning-graph asset ID. */
 export const LearningGraphAssetOwnerSchema = Schema.Struct({
   appLocale: AppLocaleSchema,
   family: LearningGraphFamilySchema,
 });
-export type LearningGraphAssetOwner = typeof LearningGraphAssetOwnerSchema.Type;
 
 /** One asset ID cannot address a supported current semantic content family. */
 export class LearningGraphAssetFamilyError extends Schema.TaggedError<

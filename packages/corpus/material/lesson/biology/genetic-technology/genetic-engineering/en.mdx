@@ -1,0 +1,145 @@
+export const metadata = {
+  title: "Genetic Engineering and Biotechnology",
+  description:
+    "Cut and join genes with restriction enzymes and ligase, make human insulin in bacteria, count a growing colony, and weigh the benefits and risks of GM crops.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Genetic Technology",
+};
+
+## Tools of Genetic Engineering
+
+Imagine snipping one recipe out of a giant cookbook and taping it into a tiny pocket notebook that a fast chef copies all day. **Genetic engineering** works in the same spirit by moving a useful gene from one organism into another.
+
+An organism whose DNA is changed this way is a **genetically modified organism (GMO)**, and DNA combining genes from two sources is **recombinant DNA**. **Biotechnology** is the broader field of using living things, or parts of them, to make helpful products or solve practical problems.
+
+Transferring a gene takes three exact tools. A **restriction enzyme** acts as molecular scissors, cutting DNA at one specific base sequence. **DNA ligase** acts as molecular glue, sealing two cut pieces into one strand. Remember never to mix those two roles up: restriction enzymes cut, while ligase joins.
+
+> Cutting both the target gene and the plasmid with the same restriction enzyme creates matching sticky ends that pair up before DNA ligase seals them.
+
+The third tool is a **vector** that carries the gene into a host cell, usually a small bacterial DNA ring called a **plasmid**. [Bacteria](/en/subjects/biology/biodiversity/bacteria) copy plasmids at every division and read human genes with the same genetic code. Open the bacterium below and spot the plasmid beside the nucleoid.
+
+<BacteriaStructureLab
+  title={<>Inside the Bacterium That Hosts a New Gene</>}
+  description={
+    <>
+      A rod-shaped bacterium like Escherichia coli, cut open. The tangled
+      nucleoid holds its main DNA, and the small ring beside it is a plasmid.
+    </>
+  }
+  labels={{
+    chooseMode: "Choose a view",
+    focusLabel: "Look at",
+    takeawayLabel: "Why it matters",
+    viewLabel: "Model of a bacterium with its nucleoid and plasmid",
+    items: [
+      {
+        tab: "Shape",
+        scene: { kind: "shape", bacillusLabel: "Bacillus" },
+        caption: <>Escherichia coli is a bacillus, a rod about <InlineMath math="2\ \mu\text{m}" /> long.</>,
+        focus: <>A whole bacterium is one cell, so one cell that takes up a new gene can grow into a whole colony.</>,
+        takeaway: <>Every daughter cell of that one cell carries the new gene too.</>,
+      },
+      {
+        tab: "Inside",
+        scene: { kind: "structure", nucleoidDnaLabel: "Nucleoid DNA" },
+        caption: <>The nucleoid holds the main chromosome. The small ring beside it is a plasmid, and the granules are ribosomes.</>,
+        focus: <>A plasmid is small and separate, so a gene can be cut into it and the ring put back into a cell.</>,
+        takeaway: <>Ribosomes read the gene on the plasmid and build its protein.</>,
+      },
+    ],
+  }}
+/>
+
+Because the plasmid floats apart from the main chromosome, scientists can splice a new gene into that ring without breaking the bacterium's survival genes. Once inside, the cell's own ribosomes read the inserted recipe and build the new protein.
+
+## Making Insulin with Bacteria
+
+People with certain forms of diabetes cannot make enough **insulin**, the hormone that lowers blood glucose. Insulin once had to be extracted from pig and cattle pancreases. Today, **recombinant human insulin** made by bacteria matches the human amino acid sequence exactly.
+
+Building an insulin factory follows the three tools in order:
+
+1. Cut the **human insulin gene** out of human DNA using a restriction enzyme.
+2. Open a bacterial plasmid with **the same restriction enzyme** so both pieces expose matching single-stranded sticky ends.
+3. Mix the gene and open plasmid so their sticky ends pair up, then seal the joins with **DNA ligase**.
+4. Insert the recombinant plasmids into bacteria and select the cells that actually took one up.
+5. Grow the selected bacteria in a large fermenter, then extract and purify the human insulin they produce.
+
+If a student accidentally cuts the gene with one enzyme and the plasmid with a different enzyme, their sticky ends will not match and the gene cannot slot into the ring. Trace how the single-enzyme pipeline flows below.
+
+<Mermaid
+  title={<>From Human Gene to Insulin in a Vial</>}
+  description={<>The order of the steps that turn one human gene into insulin made by bacteria.</>}
+  chart={`flowchart TD
+    A["Insulin gene cut from human DNA"] --> C["Gene joined into plasmid by ligase"]
+    B["Plasmid cut by the same enzyme"] --> C
+    C --> D["Recombinant plasmid enters a bacterium"]
+    D --> E["Bacteria multiply in a fermenter"]
+    E --> F["Insulin extracted and purified"]`}
+/>
+
+Follow the flow from top to bottom: the gene and the plasmid only join after both are cut by **the same enzyme**, and only the bacteria that took up a recombinant plasmid go on to the fermenter.
+
+## Growing the Bacteria
+
+That five-step pipeline scales up because bacteria divide rapidly. One Escherichia coli cell splits into two roughly every <InlineMath math="20" /> minutes at <InlineMath math="37^\circ\text{C}" />, and **every daughter cell inherits a copy of the plasmid**. Drag the time slider below to watch one recombinant cell grow into a colony.
+
+<BinaryFissionLab
+  title={<>One Recombinant Bacterium Becomes a Colony</>}
+  description={
+    <>
+      A single cell of Escherichia coli on agar, splitting about every{" "}
+      <InlineMath math="20" /> minutes. Every new cell carries the plasmid
+      with the insulin gene.
+    </>
+  }
+  labels={{
+    cells: <>Cells</>,
+    generations: <>Generations</>,
+    minutes: "Minutes",
+    viewLabel: "A colony of Escherichia coli growing by binary fission",
+  }}
+/>
+
+Work out the numbers for one recombinant bacterium doubling every <InlineMath math="20" /> minutes. First count the doublings in <InlineMath math="2" /> hours and in <InlineMath math="10" /> hours, then raise <InlineMath math="2" /> to that power:
+
+<MathContainer>
+<BlockMath math="n = \frac{120\text{ min}}{20\text{ min}} = 6, \qquad N = 2^6 = 64" />
+<BlockMath math="n = \frac{600\text{ min}}{20\text{ min}} = 30, \qquad N = 2^{30} = 1{,}073{,}741{,}824 \approx 1.07 \times 10^9" />
+</MathContainer>
+
+At <InlineMath math="120" /> minutes, the colony lab confirms <InlineMath math="6" /> generations and <InlineMath math="64" /> cells. By <InlineMath math="10" /> hours, a single starter cell becomes over a billion microscopic factories. If a fermenter starts with <InlineMath math="100" /> bacteria that double every <InlineMath math="30" /> minutes, <InlineMath math="3" /> hours give <InlineMath math="6" /> doublings and <InlineMath math="100 \times 2^6 = 6{,}400" /> cells.
+
+## Modified Organisms and Biotech
+
+Genetic engineering powers far more than insulin vials. It reaches farm crops, food nutrition, industrial enzymes, environmental cleanups, and medical therapies, which is why **biosafety rules weigh every benefit against its risks**.
+
+### Modified Crops and Foods
+
+When an organism receives a gene for a new trait, it becomes a GMO, and food made from it is **genetically modified food (GMF)**. GMOs are not only crops: bacteria, animals, and plants can all be genetically modified.
+
+| GMO | Gene added | New trait |
+| :--- | :--- | :--- |
+| Bt maize and Bt cotton | A toxin gene from Bacillus thuringiensis | Kills caterpillars that eat the crop, reducing insecticide sprays |
+| Golden rice | Genes that make beta-carotene in the grain | Supplies vitamin A, which plain rice lacks |
+| Herbicide-tolerant soybean | A gene that lets the plant survive one herbicide | Lets farmers clear weeds without harming the crop |
+| Fast-growing salmon | A growth hormone gene from another salmon species | Reaches market size sooner |
+| Insulin bacteria | The human insulin gene | Produces human insulin inside a fermenter |
+
+The benefits include **higher yields, fewer chemical sprays, richer nutrition, and affordable medicine**. Yet every case requires careful checks. Pollen can carry an inserted gene to wild relatives, pests can evolve resistance to Bt toxin, and new food proteins need allergy testing before release under laws like Malaysia's **Biosafety Act 2007**.
+
+### Fields and Gene Therapy
+
+Biotechnology is much older than genetic engineering. Fermenting tempeh with mould or yogurt with bacteria already puts living microbes to work, while genetic engineering is the modern branch that edits DNA directly.
+
+| Field | Example | What the living thing does |
+| :--- | :--- | :--- |
+| Medicine | Insulin and hepatitis B vaccine | Bacteria or yeast build human or viral proteins |
+| Agriculture | GM crops and oil palm tissue culture | Plants carry a new trait, or one plant clones into thousands |
+| Industry | Enzymes in washing powder | Microbes make enzymes that break down protein and fat stains |
+| Environment | Cleaning oil spills | Bacteria break oil into harmless compounds |
+| Forensics | DNA profiling | DNA identifies a person from a tiny blood or hair trace |
+
+In medicine, **gene therapy** treats a genetic disease at its root by placing a working gene copy into a patient's cells with a harmless viral vector. Because released genes cannot be recalled and DNA profiles carry private family data, every use needs clear evidence and oversight.
+
+How a tiny trace of DNA becomes evidence comes in [PCR and DNA profiling](/en/subjects/biology/genetic-technology/pcr-and-dna-profiling).

@@ -1,6 +1,16 @@
-All four statements need the start and end time of every period, and **the timetable differs by day**. The plan: build a clock timetable for the three kinds of day, then judge each statement with it.
+# Given
 
-# A clock timetable for the three kinds of day
+Every school day begins at **07.00** under three schedules: Monday has a <InlineMath math="40" />-minute ceremony and <InlineMath math="9" /> periods of <InlineMath math="40" /> minutes (breaks after periods <InlineMath math="4" /> and <InlineMath math="7" />), Tuesday to Thursday have <InlineMath math="15" />-minute literacy and <InlineMath math="9" /> periods of <InlineMath math="45" /> minutes (breaks after periods <InlineMath math="3" /> and <InlineMath math="6" />), and Friday has <InlineMath math="30" />-minute exercise and <InlineMath math="6" /> periods of <InlineMath math="35" /> minutes (break after period <InlineMath math="4" />).
+
+# Asked
+
+Determine whether each of the four statements about period <InlineMath math="8" /> start times, total lesson time, breaks at 10.25, and finishing times from Monday to Thursday is true or false.
+
+# Solution
+
+> Lay out the actual clock times for all three daily schedules first so every comparison of start times, break windows, and dismissal times can be checked cleanly.
+
+## A clock timetable for the three kinds of day
 
 **Each start time is the previous time plus the length of a period or a break**, beginning after the opening activity.
 
@@ -12,7 +22,7 @@ All four statements need the start and end time of every period, and **the timet
 
 For example on Monday: periods <InlineMath math="1" /> to <InlineMath math="4" /> take <InlineMath math="4\cdot40=160" /> minutes from 07.40, so the first break starts at 10.20.
 
-# Period eight on Monday and Tuesday
+## Period eight on Monday and Tuesday
 
 On Monday, period <InlineMath math="8" /> starts after the second break, at 13.05. On Tuesday, period <InlineMath math="8" /> starts after period <InlineMath math="7" /> (12.30 to 13.15), at 13.15. **Monday's ceremony is <InlineMath math="25" /> minutes longer, but each of the seven Monday periods before period <InlineMath math="8" /> is <InlineMath math="5" /> minutes shorter**, so Monday comes out <InlineMath math="35-25=10" /> minutes earlier.
 
@@ -36,17 +46,19 @@ The chart below draws the start of each period in minutes after 07.00. **Monday'
   valueLabel="Minutes after 07.00"
 />
 
-# Comparing total lesson time
+The crossing near period <InlineMath math="6" /> shows Monday's shorter periods overtaking its longer ceremony, putting Monday's period <InlineMath math="8" /> <InlineMath math="10" /> minutes ahead of Tuesday's.
+
+## Comparing total lesson time
 
 Total lesson time is the number of periods times their length: Friday <InlineMath math="6\cdot35=210" /> minutes, Monday <InlineMath math="9\cdot40=360" /> minutes, and Tuesday <InlineMath math="9\cdot45=405" /> minutes. Half of Monday's lesson time is <InlineMath math="180" /> minutes, and half of Tuesday's is <InlineMath math="202.5" /> minutes.
 
 The first part holds because <InlineMath math="210>180" />, but **the second part fails because <InlineMath math="210>202.5" />**. A statement joined with "but" is true only when both parts are true, so the second statement is **false**.
 
-# Who is on a break
+## Who is on a break
 
 10.25 falls inside Monday's first break (10.20 to 10.35). From Tuesday to Thursday, 10.25 falls inside period <InlineMath math="4" /> (09.45 to 10.30). On Friday, 10.25 falls inside period <InlineMath math="5" /> (10.05 to 10.40). **Only Monday is on a break**, so the third statement is **true**.
 
-# Finishing times from Monday to Thursday
+## Finishing times from Monday to Thursday
 
 Monday ends at 14.25, before 14.30. But **Tuesday to Thursday only end at 14.45**.
 
@@ -54,4 +66,6 @@ Monday ends at 14.25, before 14.30. But **Tuesday to Thursday only end at 14.45*
 
 One day ending after 14.30 is enough to break the word "every", so the fourth statement is **false**.
 
-So the first statement is false, the second is false, the third is true, and the fourth is false.
+# Answer
+
+The verdicts for the four statements in order are **false, false, true, and false**.

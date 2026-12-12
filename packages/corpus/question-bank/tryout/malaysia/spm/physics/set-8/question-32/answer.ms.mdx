@@ -1,0 +1,72 @@
+# Diberi
+
+Sebuah meter apit mempunyai **gegelung <InlineMath math="2000" /> lilitan pada rahang besinya**, dan meter itu menunjukkan arus punca min kuasa dua dalam gegelung itu. Wayar yang melalui rahang sekali ialah gegelung primer satu lilitan bagi transformer unggul. Sebuah cerek menggunakan bekalan utama a.u. <InlineMath math="240\text{ V}" /> melalui kord dengan wayar hidup, neutral dan bumi. Dengan rahang mengapit wayar hidup sahaja, meter membaca <InlineMath math="4.6\text{ mA}" />.
+
+# Ditanya
+
+Kuasa cerek, bacaan apabila rahang mengapit wayar hidup dan neutral semasa kerosakan <InlineMath math="8.0\text{ k}\Omega" /> menyambung wayar hidup kepada badan cerek yang dibumikan, dan bacaan pada satu wayar pengecas yang membawa arus tetap <InlineMath math="6.0\text{ A}" />.
+
+# Penyelesaian
+
+Jungkat-jungkit seimbang apabila kanak-kanak yang ringan duduk jauh di hujung dan orang dewasa yang berat duduk dekat dengan pangsi, dan **transformer mengimbangkan lilitan dengan arus dengan cara yang sama**. Bahagian yang mempunyai lebih banyak lilitan membawa arus yang lebih kecil.
+
+> Gegelung pada rahang hanya bertindak balas terhadap arus bersih yang melalui rahang, dan hanya semasa arus itu berubah. Arus yang kembali melalui rahang atau tidak pernah berubah tidak memberi apa-apa kepada gegelung.
+
+## Kuasa cerek
+
+Wayar hidup ialah gegelung primer satu lilitan, jadi **arus cerek ialah <InlineMath math="2000" /> kali arus gegelung**:
+
+<BlockMath math="\begin{aligned}
+I_p&=\frac{N_sI_s}{N_p}=2000\times4.6\times10^{-3}=9.2\text{ A}\\
+P&=VI_p=240\times9.2=2.21\times10^{3}\text{ W}
+\end{aligned}" />
+
+## Bacaan pada wayar hidup dan neutral
+
+Dalam pertandingan tarik tali, tali hanya bergerak apabila satu pasukan menarik lebih kuat. Arus hidup dan neutral saling membatalkan dalam besi, kecuali **arus yang bocor melalui kerosakan ke wayar bumi** dan kembali di luar rahang:
+
+<BlockMath math="\begin{aligned}
+I_{\text{bocor}}&=\frac{240}{8000}=0.030\text{ A}\\
+I_s&=\frac{1\times0.030}{2000}=1.50\times10^{-5}\text{ A}
+\end{aligned}" />
+
+Meter hanya menunjukkan kebocoran kecil itu, jadi **bacaannya ialah <InlineMath math="15.0\,\mu\text{A}" />**. Peranti arus baki dalam kotak fius memantau perbezaan inilah.
+
+## Bacaan pada wayar pengecas
+
+Dinamo basikal hanya menyalakan lampunya semasa roda berputar. Arus tetap pengecas memang memagnetkan rahang, tetapi **kemagnetan itu tidak pernah berubah, jadi tiada arus aruhan dalam gegelung**. Meter membaca sifar.
+
+Rajah di bawah meletakkan ketiga-tiga susunan bersebelahan. Ikuti setiap rantai dari arus yang melalui rahang hingga ke meter.
+
+<Mermaid
+  title={<>Apa yang dirasai rahang dalam setiap susunan</>}
+  description={<>Setiap rantai bermula dengan arus yang melalui rahang dan berakhir pada meter. Hanya arus bersih yang berubah melalui rahang menghasilkan bacaan, dan meter menunjukkan arus bersih itu dibahagi dengan <InlineMath math="2000" />.</>}
+  chart={`
+    flowchart TD
+      N0["Wayar hidup sahaja, 9.2 A"]
+      N1["Meter membaca 4.6 mA"]
+      N2["Hidup 9.23 A keluar, neutral 9.20 A kembali"]
+      N3["Bersih 0.030 A melalui rahang"]
+      N4["Meter membaca 15.0 µA"]
+      N5["Wayar pengecas, tetap 6.0 A"]
+      N6["Fluks dalam rahang tidak pernah berubah"]
+      N7["Meter membaca 0"]
+      N0 --> N1
+      N2 --> N3
+      N3 --> N4
+      N5 --> N6
+      N6 --> N7
+  `}
+/>
+
+**Hanya arus bersih yang berubah melalui rahang memberi bacaan**, sebab itulah meter apit untuk arus terus menggunakan jenis penderia yang lain.
+
+## Jawapan yang salah membaca apa yang dirasai rahang
+
+- <InlineMath math="0\text{ A}" /> bagi kerosakan terlupa bahawa arus yang bocor tidak pernah kembali melalui wayar neutral.
+- <InlineMath math="4.6\text{ mA}" /> terlupa wayar neutral sama sekali, seolah-olah rahang masih mengapit wayar hidup sahaja.
+- <InlineMath math="3.00\text{ mA}" /> membahagi arus pengecas dengan <InlineMath math="2000" />, seolah-olah **arus tetap itu naik turun seperti bekalan utama**.
+
+# Jawapan
+
+Cerek mengambil **<InlineMath math="2.21\text{ kW}" />, meter membaca <InlineMath math="15.0\,\mu\text{A}" /> pada wayar hidup dan neutral semasa kerosakan, dan <InlineMath math="0\text{ A}" /> pada wayar pengecas**.

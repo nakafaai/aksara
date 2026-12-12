@@ -1,6 +1,18 @@
-Kamu mencari hari pertama ketika total laba bersih mencapai <InlineMath math="1{.}500{.}000" />. Sewa dibayar sekaligus setiap Senin, jadi **laba bersih harian tidak sama setiap hari**. Rencananya begini: hitung laba kotor setiap hari dari grafik, kurangi upah dan sewa sesuai harinya, lalu jumlahkan hari demi hari sampai totalnya mencapai modal.
+# Diketahui
 
-# Laba kotor setiap hari
+Bu Rini membuka kantin pada Senin minggu pertama dengan **modal peralatan <InlineMath math="\text{Rp}1{.}500{.}000{,}00" />**. Laba per porsi adalah nasi ayam <InlineMath math="\text{Rp}4{.}000{,}00" />, mi goreng <InlineMath math="\text{Rp}3{.}000{,}00" />, dan es jeruk <InlineMath math="\text{Rp}2{.}000{,}00" />, dengan penjualan harian berulang tiap minggu sesuai grafik.
+
+Upah pembantu <InlineMath math="\text{Rp}70{.}000{,}00" /> dipotong setiap sore hari buka, sedangkan sewa kios <InlineMath math="\text{Rp}350{.}000{,}00" /> dipotong penuh setiap Senin pagi.
+
+# Ditanyakan
+
+Pada hari dan minggu keberapa total laba bersih terkumpul untuk pertama kalinya mencapai modal peralatan <InlineMath math="\text{Rp}1{.}500{.}000{,}00" />?
+
+# Penyelesaian
+
+> Hitung laba kotor harian dari grafik lalu kurangkan upah tiap hari dan sewa khusus hari Senin, kemudian jumlahkan saldo laba bersih secara kumulatif hari demi hari sampai menyentuh modal peralatan.
+
+## Laba kotor setiap hari
 
 Laba per porsi adalah <InlineMath math="4{.}000" /> untuk nasi ayam, <InlineMath math="3{.}000" /> untuk mi goreng, dan <InlineMath math="2{.}000" /> untuk es jeruk. Kalikan dengan porsi pada grafik, lalu jumlahkan **ketiga menu pada hari yang sama**.
 
@@ -12,7 +24,7 @@ Laba per porsi adalah <InlineMath math="4{.}000" /> untuk nasi ayam, <InlineMath
 \text{Jumat} &= 25\cdot4{.}000+15\cdot3{.}000+60\cdot2{.}000=265{.}000
 \end{aligned}" />
 
-# Laba bersih setiap hari
+## Laba bersih setiap hari
 
 Setiap hari dikurangi upah <InlineMath math="70{.}000" />, dan **hanya Senin yang juga dikurangi sewa** <InlineMath math="350{.}000" />.
 
@@ -21,12 +33,13 @@ Setiap hari dikurangi upah <InlineMath math="70{.}000" />, dan **hanya Senin yan
 \text{Selasa} &= 325{.}000-70{.}000=255{.}000\\
 \text{Rabu} &= 190{.}000-70{.}000=120{.}000\\
 \text{Kamis} &= 290{.}000-70{.}000=220{.}000\\
-\text{Jumat} &= 265{.}000-70{.}000=195{.}000
+\text{Jumat} &= 265{.}000-70{.}000=195{.}000\\
+\text{total seminggu} &= -90{.}000+255{.}000+120{.}000+220{.}000+195{.}000=700{.}000
 \end{aligned}" />
 
-Satu minggu memberi laba bersih <InlineMath math="-90{.}000+255{.}000+120{.}000+220{.}000+195{.}000=700{.}000" />.
+Jadi satu minggu penuh menyumbang laba bersih <InlineMath math="700{.}000" />.
 
-# Total laba bersih hari demi hari
+## Total laba bersih hari demi hari
 
 | Hari | Minggu pertama | Minggu kedua | Minggu ketiga |
 | :---: | :---: | :---: | :---: |
@@ -36,9 +49,7 @@ Satu minggu memberi laba bersih <InlineMath math="-90{.}000+255{.}000+120{.}000+
 | Kamis | <InlineMath math="505{.}000" /> | <InlineMath math="1{.}205{.}000" /> | |
 | Jumat | <InlineMath math="700{.}000" /> | <InlineMath math="1{.}400{.}000" /> | |
 
-Pada Senin minggu ketiga, sewa membuat total **turun dari** <InlineMath math="1{.}400{.}000" /> menjadi <InlineMath math="1{.}310{.}000" />, masih di bawah modal. Pada Selasa minggu ketiga, totalnya <InlineMath math="1{.}565{.}000\ge1{.}500{.}000" />.
-
-Grafik berikut mengikuti total laba bersih hari demi hari. **Garisnya turun setiap Senin karena sewa**, dan baru melewati garis modal pada Selasa minggu ketiga.
+Pada Senin minggu ketiga, sewa membuat total **turun dari** <InlineMath math="1{.}400{.}000" /> menjadi <InlineMath math="1{.}310{.}000" />, masih di bawah modal. Pada Selasa minggu ketiga, totalnya <InlineMath math="1{.}565{.}000\ge1{.}500{.}000" />. Grafik berikut melacak akumulasi laba bersih sejak hari pertama.
 
 <Chart
   title={<>Total laba bersih kantin sejak hari pertama</>}
@@ -51,11 +62,13 @@ Grafik berikut mengikuti total laba bersih hari demi hari. **Garisnya turun seti
   valueLabel="Laba bersih terkumpul (rupiah)"
 />
 
-# Pemeriksaan
+Kurva grafik memperlihatkan bahwa **saldo selalu turun setiap Senin karena pembayaran sewa**, sehingga garis baru memotong batas modal <InlineMath math="\text{Rp}1{.}500{.}000" /> pada Selasa minggu ketiga.
+
+## Pemeriksaan
 
 Total setiap Jumat adalah kelipatan <InlineMath math="700{.}000" />, sesuai laba bersih satu minggu. Setelah dua minggu totalnya <InlineMath math="1{.}400{.}000" />, jadi modal **pasti kembali pada minggu ketiga**, dan tabel menunjukkan harinya Selasa.
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 Setiap pilihan yang keliru **salah memasukkan sewa atau upah ke dalam total**.
 
@@ -64,4 +77,6 @@ Setiap pilihan yang keliru **salah memasukkan sewa atau upah ke dalam total**.
 - Rabu pada minggu kedua lupa upah harian.
 - Senin pada minggu ketiga membagi sewa rata ke setiap hari, atau memakai rata-rata <InlineMath math="140{.}000" /> per hari. Padahal sewa dibayar penuh setiap Senin, sehingga total Senin itu baru <InlineMath math="1{.}310{.}000" />.
 
-Jadi, total laba bersih pertama kali mencapai modal peralatan pada Selasa minggu ketiga.
+# Jawaban
+
+**Total laba bersih pertama kali mencapai modal peralatan pada Selasa pada minggu ketiga**.

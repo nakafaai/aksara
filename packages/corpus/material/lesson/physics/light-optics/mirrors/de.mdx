@@ -1,0 +1,95 @@
+export const metadata = {
+  title: "Reflexion und Spiegel",
+  description:
+    "Das Reflexionsgesetz, Bilder im ebenen Spiegel, Hohlspiegel und Wölbspiegel mit ihren Alltagsanwendungen und die Spiegelgleichung für reelle und virtuelle Bilder.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Licht und Optik",
+};
+
+## Das Reflexionsgesetz
+
+Trifft Licht auf eine glatte Fläche, wird es auf vorhersagbare Weise zurückgeworfen. Das **Reflexionsgesetz** besagt, dass der Einfallswinkel gleich dem Reflexionswinkel ist, beide vom Lot aus gemessen.
+
+<BlockMath math="\alpha = \alpha'" />
+
+Einfallender Strahl, reflektierter Strahl und Lot liegen außerdem in einer Ebene. Eine raue Fläche gehorcht dem Gesetz an jedem Punkt, doch ihre Lote zeigen in viele Richtungen, deshalb streut sie das Licht, statt ein Bild zu erzeugen.
+
+Eine glatte Fläche liefert **gerichtete Reflexion** mit klaren Bildern, eine raue Fläche dagegen diffuse Reflexion, und so bleibt eine Buchseite aus jedem Winkel lesbar.
+
+## Bilder im ebenen Spiegel
+
+Ein ebener Spiegel erzeugt ein Bild, das **virtuell, aufrecht und gleich groß** ist. Das Bild liegt genauso weit hinter dem Spiegel wie der Gegenstand davor, und es ist seitenverkehrt, sodass deine rechte Hand als linke erscheint.
+
+Ein einfaches Periskop lenkt das Licht mit zwei ebenen Spiegeln, die unter <InlineMath math="45^\circ" /> stehen, zweimal um.
+
+Stehst du <InlineMath math="1{,}5\text{ m}" /> vor einem Spiegel, erscheint dein Bild <InlineMath math="1{,}5\text{ m}" /> dahinter, also <InlineMath math="3{,}0\text{ m}" /> von dir entfernt. Trittst du <InlineMath math="1{,}0\text{ m}" /> zurück, wächst der Abstand zwischen dir und deinem Bild um <InlineMath math="2{,}0\text{ m}" />.
+
+> Das Bild in einem ebenen Spiegel liegt immer auf dem Lot vom Gegenstand, genauso weit hinter dem Spiegel wie der Gegenstand davor.
+
+## Gekrümmte Spiegel
+
+Ein **Kugelspiegel** ist ein Ausschnitt aus einer spiegelnden Kugel. Seine Brennweite ist halb so groß wie der Krümmungsradius, und die Form der Fläche entscheidet, ob er Licht sammelt oder streut. Der **Krümmungsmittelpunkt** liegt im doppelten Brennweitenabstand auf der optischen Achse durch die Spiegelmitte.
+
+### Der Hohlspiegel
+
+Ein **Hohlspiegel** ist nach innen gewölbt wie die Innenseite eines Löffels. Er wirft parallele Strahlen in einen reellen Brennpunkt vor dem Spiegel. Ferne Gegenstände ergeben reelle, umgekehrte Bilder, ein Gegenstand innerhalb der Brennweite dagegen ein virtuelles, aufrechtes und vergrößertes Bild wie im Kosmetikspiegel.
+
+Taschenlampen und Autoscheinwerfer setzen die Lampe in den Brennpunkt, damit ein paralleles Lichtbündel austritt.
+
+### Der Wölbspiegel
+
+Ein **Wölbspiegel** ist nach außen gewölbt wie die Rückseite eines Löffels. Er streut die reflektierten Strahlen und erzeugt deshalb immer ein virtuelles, aufrechtes und verkleinertes Bild. Dafür zeigt er ein viel größeres Sichtfeld, weshalb Wölbspiegel als Außenspiegel am Auto und an unübersichtlichen Kreuzungen hängen.
+
+Überwachungsspiegel im Laden nutzen dasselbe weite Sichtfeld, um einen ganzen Gang auf einmal zu zeigen.
+
+## Die Spiegelgleichung
+
+Gekrümmte Spiegel folgen derselben Gleichung wie dünne Linsen, wobei reelle Weiten vor dem Spiegel positiv zählen.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{g} + \frac{1}{b}" />
+
+Verschiebe den Gegenstand entlang der Achse eines Hohlspiegels mit <InlineMath math="10\text{ cm}" /> Brennweite und beobachte, wie das **reelle Bild** wandert.
+
+<MathVisual
+  title={<>Bildweite am Hohlspiegel</>}
+  description={
+    <>
+      Bildweite <InlineMath math="b" /> gegen Gegenstandsweite{" "}
+      <InlineMath math="g" /> für einen Hohlspiegel mit{" "}
+      <InlineMath math="f = 10\text{ cm}" />, für Gegenstände jenseits des
+      Brennpunkts.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 62 }, y: { min: 0, max: 65 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 12, max: 60, value: 30, step: 1, label: "d" },
+    ],
+    objects: [
+      { id: "image", kind: "function", appearance: "primary", formula: "10*x/(x-10)", domain: { min: 12, max: 60 } },
+      { id: "equal", kind: "function", appearance: "reference", formula: "x", domain: { min: 12, max: 60 } },
+      { id: "drop", kind: "path", appearance: "construction", points: [{ x: "d", y: "0" }, { x: "d", y: "10*d/(d-10)" }] },
+      { id: "now", kind: "marker", x: "d", y: "10*d/(d-10)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "image-distance", formula: "10*d/(d-10)" },
+      { key: "magnification", formula: "10/(d-10)" },
+    ],
+  }}
+  labels={{
+    d: <>Gegenstandsweite <InlineMath math="g" /> (cm)</>,
+    "image-distance": <>Bildweite <InlineMath math="b" /> (cm)</>,
+    magnification: <>Abbildungsmaßstab <InlineMath math="\beta" /></>,
+  }}
+/>
+
+Ein Gegenstand <InlineMath math="30\text{ cm}" /> vor dem Spiegel ergibt ein Bild bei <InlineMath math="15\text{ cm}" /> mit dem Abbildungsmaßstab <InlineMath math="0{,}5" />, das Bild ist also reell, umgekehrt und halb so groß.
+
+<BlockMath math="\frac{1}{b} = \frac{1}{10} - \frac{1}{30} = \frac{1}{15}, \qquad \beta = \frac{15}{30} = 0{,}5" />
+
+Die Gleichung stimmt mit der Kurve überein. Wo die Kurve die Bezugsgerade schneidet, bei <InlineMath math="g = 20\text{ cm}" />, stehen Gegenstand und Bild gemeinsam im **Krümmungsmittelpunkt** und sind gleich groß.
+
+Rückt der Gegenstand innerhalb von <InlineMath math="10\text{ cm}" />, wird das Bild virtuell, und genau deshalb endet die Kurve am Brennpunkt.

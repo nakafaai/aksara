@@ -7,30 +7,24 @@ export const metadata = {
     subject: "Lineare Methoden der KI",
 };
 
-## Wenn eine einfachere Funktion genügt
+## Fehler auf Funktionsräumen
 
-Eine Funktion kann <Highlight>aufwendig auszuwerten</Highlight> oder für eine spätere Rechnung zu kompliziert sein. Dann wählen wir eine einfachere Funktionsklasse und bestimmen darin die Funktion, die die ursprüngliche am besten annähert.
+Eine Funktion kann <Highlight>aufwendig auszuwerten</Highlight> oder für eine spätere Rechnung zu kompliziert sein. Dann wählst du eine einfachere Funktionsklasse und bestimmst darin die Funktion, die der ursprünglichen am nächsten kommt.
 
-Mit <InlineMath math="C([a,b])" /> bezeichnen wir den reellen Vektorraum der stetigen Funktionen auf <InlineMath math="[a,b]" />. Den Fehler messen wir über das gesamte Intervall.
-
-Es gelte <InlineMath math="a&lt;b" />, damit das Intervall positive Länge hat.
-
-## Skalarprodukt und Fehler über das gesamte Intervall
-
-Für <InlineMath math="f,g\in C([a,b])" /> definieren wir
+Mit <InlineMath math="C([a,b])" /> bezeichnen wir den reellen Vektorraum der stetigen Funktionen auf <InlineMath math="[a,b]" /> mit <InlineMath math="a&lt;b" />. Um den Fehler über das gesamte Intervall zu messen, definieren wir für <InlineMath math="f,g\in C([a,b])" /> das Skalarprodukt und die zugehörige Norm:
 
 <MathContainer>
 <BlockMath math="\langle f,g\rangle=\int_a^b f(x)g(x)\,dx" />
 <BlockMath math="\begin{aligned} \|f\|_2 &amp;=\sqrt{\langle f,f\rangle} \\ &amp;=\left(\int_a^b|f(x)|^2\,dx\right)^{1/2} \end{aligned}" />
 </MathContainer>
 
-Dieses Skalarprodukt macht <InlineMath math="C([a,b])" /> zu einem Skalarproduktraum. Die angezeigte Norm ist die <InlineMath math="L^2" />-Norm. Durch Division mit der Wurzel der Intervalllänge erhalten wir den **quadratischen Mittelwert**:
+Dieses Skalarprodukt macht <InlineMath math="C([a,b])" /> zu einem Skalarproduktraum. Die angezeigte Norm ist die <InlineMath math="L^2" />-Norm. Durch Division mit der Wurzel der Intervalllänge erhältst du den **quadratischen Mittelwert**:
 
 <BlockMath math="\operatorname{RMS}(f)=\frac{1}{\sqrt{b-a}}\|f\|_2" />
 
-Die Größe <InlineMath math="\|f-g\|_2" /> fasst den Fehler über das gesamte Intervall zusammen. Positive und negative Fehler können sich nicht gegenseitig aufheben, weil die Differenz im Integral quadriert wird.
+Die Größe <InlineMath math="\|f-g\|_2" /> fasst den Fehler über das gesamte Intervall zusammen. Positive und negative Abweichungen heben sich nicht gegenseitig auf, weil die Differenz im Integral quadriert wird.
 
-## Beste Approximation als orthogonale Projektion
+## Projektion im Funktionsraum
 
 Sei <InlineMath math="S\subset C([a,b])" /> ein endlichdimensionaler Unterraum. Die beste Approximation von <InlineMath math="f" /> in <InlineMath math="S" /> ist die eindeutige Funktion <InlineMath math="g\in S" /> mit
 
@@ -40,20 +34,23 @@ Geometrisch ist <InlineMath math="g" /> die **orthogonale Projektion** von <Inli
 
 <BlockMath math="\begin{aligned} &amp;\langle f-g,s\rangle=0 \\ &amp;\text{für jedes }s\in S \end{aligned}" />
 
-Ist <InlineMath math="\{\phi_0,\ldots,\phi_n\}" /> eine Basis von <InlineMath math="S" /> und <InlineMath math="g=\sum_{j=0}^n c_j\phi_j" />, werden diese Orthogonalitätsbedingungen zu den Normalgleichungen
+Besitzt <InlineMath math="S" /> eine Basis <InlineMath math="\{\phi_0,\ldots,\phi_n\}" />, schreibst du die gesuchte Funktion als Linearkombination:
+
+<BlockMath math="g=\sum_{j=0}^n c_j\phi_j" />
+
+Setzt du diese Summe in die Orthogonalitätsbedingung ein, ergeben sich die Normalgleichungen für die Koeffizienten:
 
 <BlockMath math="\begin{aligned} &amp;\sum_{j=0}^n\langle\phi_j,\phi_i\rangle c_j=\langle f,\phi_i\rangle, \\ &amp;i=0,\ldots,n \end{aligned}" />
 
-## Eine quadratische Funktion durch eine Gerade approximieren
+## Gerade an eine Parabel
 
-Wir approximieren <InlineMath math="f(x)=x^2" /> auf <InlineMath math="[-1,1]" /> durch eine Funktion aus <InlineMath math="S=\operatorname{span}\{1,x\}" />. Setze <InlineMath math="g(x)=c_0+c_1x" />. Die Orthogonalität zu den beiden Basisfunktionen liefert
+Approximiere <InlineMath math="f(x)=x^2" /> auf <InlineMath math="[-1,1]" /> durch eine Funktion aus <InlineMath math="S=\operatorname{span}\{1,x\}" /> mit <InlineMath math="g(x)=c_0+c_1x" />. Die Orthogonalität zu beiden Basisfunktionen liefert
 
 <MathContainer>
 <BlockMath math="\int_{-1}^{1}\left(x^2-c_0-c_1x\right)\,dx=0" />
 <BlockMath math="\int_{-1}^{1}x\left(x^2-c_0-c_1x\right)\,dx=0" />
-</MathContainer>
-
 <BlockMath math="\frac23-2c_0=0,\qquad -\frac23c_1=0\quad\Longrightarrow\quad c_0=\frac13,\ c_1=0" />
+</MathContainer>
 
 Die **ungeraden Terme** integrieren sich auf dem symmetrischen Intervall zu null. Aus der zweiten Gleichung folgt <InlineMath math="c_1=0" />, aus der ersten <InlineMath math="c_0=1/3" />. Damit gilt
 
@@ -94,7 +91,13 @@ Die beste Gerade ist waagerecht. Das ist keine Vermutung: Die Symmetrie von <Inl
   }}
 />
 
-## Polynomiale Approximationsräume
+Ziehst du den Regler für <InlineMath math="m" /> von <InlineMath math="0" /> weg, wächst der Fehler sofort über den Term <InlineMath math="\frac23m^2" />, weil eine gekippte Gerade den Abstand an einem Rand nur auf Kosten des anderen verkleinert. Erst bei <InlineMath math="c\approx 0{,}33" /> und <InlineMath math="m=0" /> erreicht die Anzeige ihr Minimum von <InlineMath math="8/45" /> (etwa <InlineMath math="0{,}178" />).
+
+## Typische Funktionsräume
+
+Je nachdem, ob sich deine Zielfunktion glatt auf einem endlichen Intervall oder periodisch verhält, wählst du einen passenden **endlichdimensionalen Basisraum**. Zwei Standardfamilien decken die meisten Anwendungen ab: algebraische Polynome und trigonometrische Summen.
+
+### Polynomräume
 
 Für algebraische Polynome vom Grad höchstens <InlineMath math="n" /> verwenden wir
 
@@ -102,7 +105,11 @@ Für algebraische Polynome vom Grad höchstens <InlineMath math="n" /> verwenden
 
 Ein größeres <InlineMath math="n" /> erweitert den Approximationsraum. Der kleinstmögliche <InlineMath math="L^2" />-Fehler kann deshalb **nicht wachsen**. In numerischen Rechnungen sind orthogonale Polynombasen häufig günstiger als einfache Potenzen, weil sie besser konditionierte Systeme ergeben.
 
-Nimm <InlineMath math="f(x)=e^x" /> auf <InlineMath math="[-1,1]" />. Mit der Orthogonalbasis <InlineMath math="1" />, <InlineMath math="x" />, <InlineMath math="\tfrac12(3x^2-1)" /> sind die Projektionen auf <InlineMath math="P_0" />, <InlineMath math="P_1" /> und <InlineMath math="P_2" /> gleich <InlineMath math="\sinh 1" />, <InlineMath math="\sinh 1+\tfrac3ex" /> und diese Gerade plus <InlineMath math="\tfrac52\bigl(e-\tfrac7e\bigr)\cdot\tfrac12(3x^2-1)" />. Jeder größere Raum enthält den kleineren, also kann der Fehler nur schrumpfen.
+Nimm <InlineMath math="f(x)=e^x" /> auf <InlineMath math="[-1,1]" /> mit der Orthogonalbasis <InlineMath math="1" />, <InlineMath math="x" /> und <InlineMath math="\tfrac12(3x^2-1)" />. Die Projektionen auf <InlineMath math="P_0" />, <InlineMath math="P_1" /> und <InlineMath math="P_2" /> bauen Term für Term aufeinander auf:
+
+<BlockMath math="\begin{aligned} g_0(x) &amp;= \sinh 1 \\ g_1(x) &amp;= \sinh 1 + \frac{3}{e}x \\ g_2(x) &amp;= g_1(x) + \frac{5}{2}\left(e-\frac{7}{e}\right)\frac{3x^2-1}{2} \end{aligned}" />
+
+Da jeder größere Raum den kleineren enthält, sinkt der Gesamtfehler mit jedem zusätzlichen Grad.
 
 <MathVisual
   title={<>Beste Approximationen von <InlineMath math="e^x" /> in <InlineMath math="P_0" />, <InlineMath math="P_1" /> und <InlineMath math="P_2" /></>}
@@ -120,7 +127,9 @@ Nimm <InlineMath math="f(x)=e^x" /> auf <InlineMath math="[-1,1]" />. Mit der Or
   }}
 />
 
-## Trigonometrische Approximationsräume
+Die waagerechte gelbe Linie in <InlineMath math="P_0" /> verfehlt beide Ränder von <InlineMath math="e^x" /> deutlich, die violette Gerade in <InlineMath math="P_1" /> fängt die Steigung ein, und die magentafarbene Parabel in <InlineMath math="P_2" /> liegt fast deckungsgleich auf der grauen Zielkurve. Weil die Basisfunktionen orthogonal sind, ergänzt ein höherer Grad nur einen neuen Term, ohne frühere Koeffizienten umzurechnen.
+
+### Trigonometrische Räume
 
 Für eine Periode <InlineMath math="\omega>0" /> besteht der Raum <InlineMath math="T_n(\omega)" /> aus allen Funktionen der folgenden Form mit reellen Koeffizienten <InlineMath math="a_i,b_i" />:
 
@@ -139,7 +148,11 @@ Für eine Periode <InlineMath math="\omega>0" /> besteht der Raum <InlineMath ma
 
 > <Highlight>Eine beste Approximation ist die orthogonale Projektion</Highlight>, die durch den gewählten Funktionenraum, das Intervall und die Norm festgelegt wird. Optische Ähnlichkeit allein genügt dafür nicht.
 
-Mit der Periode <InlineMath math="\omega=2\pi" /> sind die Basisfunktionen <InlineMath math="\cos(ix)" /> und <InlineMath math="\sin(ix)" />. Für <InlineMath math="f(x)=x" /> auf <InlineMath math="[-\pi,\pi]" /> ist jedes <InlineMath math="a_i" /> gleich <InlineMath math="0" />, weil <InlineMath math="f" /> ungerade ist, und <InlineMath math="b_i=\tfrac1\pi\int_{-\pi}^{\pi}x\sin(ix)\,dx=\tfrac{2(-1)^{i+1}}i" />. Mehr Terme bringen die Summe näher an die Gerade, außer in der Nähe der Sprünge bei <InlineMath math="\pm\pi" />.
+Mit der Periode <InlineMath math="\omega=2\pi" /> sind die Basisfunktionen <InlineMath math="\cos(ix)" /> und <InlineMath math="\sin(ix)" />. Für die ungerade Funktion <InlineMath math="f(x)=x" /> auf <InlineMath math="[-\pi,\pi]" /> verschwindet jedes <InlineMath math="a_i=0" />, und die Sinuskoeffizienten lauten
+
+<BlockMath math="b_i=\frac{1}{\pi}\int_{-\pi}^{\pi}x\sin(ix)\,dx=\frac{2(-1)^{i+1}}{i}" />
+
+Mit jedem weiteren Term schmiegt sich die trigonometrische Summe enger an die Gerade an, außer unmittelbar neben den Sprüngen bei <InlineMath math="\pm\pi" />.
 
 <MathVisual
   title={<>Projektionen von <InlineMath math="x" /> auf <InlineMath math="T_1(2\pi)" /> und <InlineMath math="T_3(2\pi)" /></>}
@@ -155,3 +168,5 @@ Mit der Periode <InlineMath math="\omega=2\pi" /> sind die Basisfunktionen <Inli
     ],
   }}
 />
+
+Im mittleren Bereich von <InlineMath math="[-\pi,\pi]" /> schmiegt sich die dreigliedrige violette Kurve viel enger an die graue Gerade <InlineMath math="f(x)=x" /> an als die einfache Sinuskurve <InlineMath math="2\sin x" />. An den Rändern <InlineMath math="\pm\pi" /> ziehen jedoch beide Kurven zur Nulllinie zurück, weil jede Sinusfunktion am periodischen Sprung verschwindet.

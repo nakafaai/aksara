@@ -7,27 +7,25 @@ export const metadata = {
   subject: "Derivative Functions",
 };
 
-## Applying the Derivative Rules
+## Picking the Right Strategy
 
-The [derivative rules](/en/subjects/mathematics/derivative-function/properties-of-derivative-function) apply to many algebraic forms. For a polynomial, rational function, or expression containing a radical, first <Highlight>identify the structure</Highlight> and then <Highlight>choose the matching rule</Highlight>. The examples below make that decision explicit.
+The [derivative rules](/en/subjects/mathematics/derivative-function/properties-of-derivative-function) apply to many algebraic forms. For a polynomial, rational function, or expression containing a radical, first <Highlight>identify the structure</Highlight> and then <Highlight>choose the matching rule</Highlight>.
 
-## Using the Properties of Derivatives
+Before differentiating, rewrite any quotient or root as a power whenever you can, because <Highlight>the power rule then applies directly</Highlight> to every term.
 
-Each example uses a different algebraic form and explains why its method works. Before differentiating, rewrite a quotient or a root as a power, because <Highlight>the power rule then applies directly</Highlight> to every term.
+## Polynomials and Tangents
 
-### Differentiating a Polynomial
+Start with a **quadratic polynomial** in <InlineMath math="x" />.
 
-Find the first derivative of <InlineMath math="y = 4x^2 + x + 2" />.
+<BlockMath math="y = 4x^2 + x + 2" />
 
-**Solution**:
-
-We can differentiate each term one by one using the power rule and the constant rule.
+Differentiate each term one by one using the power rule and the constant rule.
 
 <BlockMath math="\begin{aligned}y'&=4(2x)+1+0\\&=8x+1\end{aligned}" />
 
-The derivative of the linear term <InlineMath math="x" /> is <InlineMath math="1" />, and the derivative of the constant <InlineMath math="2" /> is <InlineMath math="0" />. The result <InlineMath math="8x+1" /> holds for every real number, including <InlineMath math="x=0" />.
+The derivative of the linear term <InlineMath math="x" /> is <InlineMath math="1" />, and the derivative of the constant <InlineMath math="2" /> is <InlineMath math="0" />. The result <InlineMath math="8x + 1" /> holds for every real number, including <InlineMath math="x = 0" />.
 
-The derivative <InlineMath math="y' = 8x + 1" /> gives the slope at every point of <InlineMath math="y = 4x^2 + x + 2" />. At <InlineMath math="x = 0" /> it is <InlineMath math="1" />, so the tangent there is <InlineMath math="y = x + 2" />. Turn the scene and compare the steepness of the curve with the tangent line.
+This derivative <InlineMath math="y' = 8x + 1" /> gives the slope at every point of the parabola. At <InlineMath math="x = 0" /> the slope equals <InlineMath math="1" />, so the tangent line there is <InlineMath math="y = x + 2" />. Compare the steepness of the curve with the tangent line below.
 
 <MathVisual
   title={<>Tangent of the parabola at <InlineMath math="x = 0" /></>}
@@ -81,45 +79,45 @@ The same derivative finds the turning point. <InlineMath math="8x + 1 = 0" /> at
   }}
 />
 
-### Differentiating a Radical Expression
+Comparing the two tangents shows how rapidly a quadratic slope grows as <InlineMath math="x" /> moves away from the vertex. Moving only <InlineMath math="0.625" /> units right from <InlineMath math="-\tfrac18" /> tilts the tangent from completely flat to a steep rise of <InlineMath math="5" />.
 
-For <InlineMath math="x>0" />, find the first derivative of <InlineMath math="y = x\sqrt{x^3}" />.
+## Rewriting Roots as Powers
 
-**Solution**:
+For <InlineMath math="x > 0" />, differentiate the following **radical product**.
 
-There are two ways to solve this.
+<BlockMath math="y = x\sqrt{x^3}" />
 
-**Method 1: Using the Product Rule**
+You can handle this expression either by applying the product rule directly or by combining the powers before differentiating.
 
-First, we convert the radical form to an exponent: <InlineMath math="y = x \cdot x^{3/2}" />.
+### Product Rule on Roots
 
-Let <InlineMath math="u(x) = x" /> and <InlineMath math="v(x) = x^{3/2}" />. Then, <InlineMath math="u'(x)=1" /> and <InlineMath math="v'(x) = \frac{3}{2}x^{1/2}" />.
+Convert the radical into a **fractional exponent** so the function reads <InlineMath math="y = x \cdot x^{3/2}" />. Set <InlineMath math="u(x) = x" /> with derivative <InlineMath math="1" /> and <InlineMath math="v(x) = x^{3/2}" /> with derivative <InlineMath math="\frac{3}{2}x^{1/2}" />.
 
 <MathContainer>
   <BlockMath math="y' = u'(x)v(x) + u(x)v'(x)" />
-  <BlockMath math="y' = (1)(x^{3/2}) + (x)(\frac{3}{2}x^{1/2})" />
+  <BlockMath math="y' = (1)(x^{3/2}) + (x)\left(\frac{3}{2}x^{1/2}\right)" />
   <BlockMath math="y' = x^{3/2} + \frac{3}{2}x^{3/2}" />
   <BlockMath math="y' = \frac{5}{2}x^{3/2}" />
 </MathContainer>
 
-**Method 2: Simplifying First**
+### Combining Powers First
 
-We can simplify the function before differentiating it.
+Simplify the **product of matching bases** before applying the power rule once.
 
 <MathContainer>
   <BlockMath math="y = x \cdot x^{3/2} = x^{1 + 3/2} = x^{5/2}" />
   <BlockMath math="y' = \frac{5}{2}x^{5/2 - 1} = \frac{5}{2}x^{3/2}" />
 </MathContainer>
 
-> Both methods produce <InlineMath math="y'=\frac{5}{2}x^{3/2}" />. Simplifying first takes fewer steps. The product rule differentiates the two factors separately, so it provides an independent check of the same derivative. As a real-valued function, the original expression has domain <InlineMath math="x \ge 0" />. The differentiation above is carried out on its interior, <InlineMath math="x>0" />.
+> Both methods yield <InlineMath math="\frac{5}{2}x^{3/2}" />, yet rewriting as a single power finishes in half the steps while the product rule acts as an independent check. Although the original function exists on <InlineMath math="x \ge 0" />, the derivative steps above operate on the open interior <InlineMath math="x > 0" />.
 
-### Differentiating a Rational Function
+## Rational Algebraic Forms
 
-On its domain <InlineMath math="x\ne0" />, find the first derivative of <InlineMath math="y = 2\left(\frac{x^2+2}{x}\right)" />.
+On the domain <InlineMath math="x \ne 0" />, find the first derivative of this **rational function**.
 
-**Solution**:
+<BlockMath math="y = 2\left(\frac{x^2 + 2}{x}\right)" />
 
-We use the quotient rule. Let <InlineMath math="u(x) = x^2+2" /> and <InlineMath math="v(x) = x" />. Then <InlineMath math="u'(x) = 2x" /> and <InlineMath math="v'(x) = 1" />.
+Apply the quotient rule with <InlineMath math="u(x) = x^2 + 2" /> and <InlineMath math="v(x) = x" />, so <InlineMath math="u'(x) = 2x" /> and <InlineMath math="v'(x) = 1" />.
 
 <MathContainer>
   <BlockMath math="y' = 2 \cdot \left(\frac{u'(x)v(x) - u(x)v'(x)}{[v(x)]^2}\right)" />
@@ -129,9 +127,9 @@ We use the quotient rule. Let <InlineMath math="u(x) = x^2+2" /> and <InlineMath
   <BlockMath math="\begin{aligned} y' &amp;= 2 \cdot \left(\frac{x^2}{x^2} - \frac{2}{x^2}\right) \\ &amp;= 2 \cdot \left(1 - \frac{2}{x^2}\right) \\ &amp;= 2 - \frac{4}{x^2} \end{aligned}" />
 </MathContainer>
 
-The restriction <InlineMath math="x\ne0" /> remains part of the derivative's domain.
+The restriction <InlineMath math="x \ne 0" /> remains part of the derivative's domain.
 
-Read the slope off <InlineMath math="y' = 2 - \frac{4}{x^2}" /> at <InlineMath math="x = 1" /> to <InlineMath math="5" />. At <InlineMath math="x = 1" /> the slope is <InlineMath math="-2" />, so the graph falls there. From <InlineMath math="x = 2" /> on it is positive, and it climbs toward <InlineMath math="2" /> because <InlineMath math="\frac{4}{x^2}" /> shrinks as <InlineMath math="x" /> grows.
+Evaluate <InlineMath math="y'" /> across <InlineMath math="x = 1" /> to <InlineMath math="5" />. At <InlineMath math="x = 1" /> the slope is <InlineMath math="-2" />, so the curve falls there. From <InlineMath math="x = 2" /> onward the slope turns positive and climbs toward <InlineMath math="2" /> as the <InlineMath math="4x^{-2}" /> term shrinks.
 
 <BarChart
   title={<>Slopes of <InlineMath math="y = 2\left(\frac{x^2+2}{x}\right)" /> at five inputs</>}
@@ -141,39 +139,17 @@ Read the slope off <InlineMath math="y' = 2 - \frac{4}{x^2}" /> at <InlineMath m
   chartConfig={{ value: { label: "Slope", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Exercises
+The sign flip between <InlineMath math="x = 1" /> and <InlineMath math="x = 2" /> pinpoints the valley of the curve at <InlineMath math="\sqrt{2}" />, after which every bar edges closer to the horizontal limit of <InlineMath math="2" />.
 
-Each problem asks for the derivative of an algebraic expression. Simplify the expression where possible, then apply the **power rule**.
+Whenever a single monomial sits in the denominator, you can avoid the quotient rule altogether by splitting the fraction first. Consider the following function on <InlineMath math="x > 0" />.
 
-1.  For <InlineMath math="x>0" />, find the first derivative of <InlineMath math="y = \frac{\sqrt{x} + x^2}{2x}" />.
+<BlockMath math="y = \frac{\sqrt{x} + x^2}{2x}" />
 
-### Answer Key
+Split the two numerator terms over <InlineMath math="2x" />, rewrite <InlineMath math="\sqrt{x}" /> as <InlineMath math="x^{1/2}" />, and simplify each power before differentiating term by term.
 
-1.  Rewrite the function as a **sum of powers**. The **power rule** can then be applied to each term.
+<MathContainer>
+  <BlockMath math="y = \frac{x^{1/2}}{2x^1} + \frac{x^2}{2x^1} = \frac{1}{2}x^{-1/2} + \frac{1}{2}x" />
+  <BlockMath math="y' = \frac{1}{2}\left(-\frac{1}{2}x^{-3/2}\right) + \frac{1}{2}(1) = \frac{1}{2} - \frac{1}{4}x^{-3/2}" />
+</MathContainer>
 
-    **Step 1**: Split the Fraction
-
-    Split the two terms in the numerator over the common denominator:
-
-    <BlockMath math="y = \frac{\sqrt{x}}{2x} + \frac{x^2}{2x}" />
-
-    **Step 2**: Simplify Each Term
-
-    Convert the square root to the exponent <InlineMath math="x^{1/2}" /> and use exponent properties to simplify each term.
-
-    <MathContainer>
-      <BlockMath math="y = \frac{x^{1/2}}{2x^1} + \frac{x^2}{2x^1}" />
-      <BlockMath math="y = \frac{1}{2}x^{1/2 - 1} + \frac{1}{2}x^{2-1}" />
-      <BlockMath math="y = \frac{1}{2}x^{-1/2} + \frac{1}{2}x" />
-    </MathContainer>
-
-    **Step 3**: Apply the **Power Rule**
-
-    Once the function is simplified, we can directly differentiate it term by term.
-
-    <MathContainer>
-      <BlockMath math="y' = \frac{1}{2}\left(-\frac{1}{2}x^{-1/2 - 1}\right) + \frac{1}{2}(1)" />
-      <BlockMath math="y' = -\frac{1}{4}x^{-3/2} + \frac{1}{2}" />
-    </MathContainer>
-
-    So, the first derivative is <InlineMath math="\frac{1}{2} - \frac{1}{4}x^{-3/2}" />.
+Writing the answer in clean power form exposes both the constant slope contribution of <InlineMath math="\frac{1}{2}" /> and the negative fractional-power term immediately.

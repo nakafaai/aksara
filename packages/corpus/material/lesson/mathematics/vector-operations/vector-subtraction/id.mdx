@@ -2,14 +2,14 @@
 
 export const metadata = {
   title: "Pengurangan Vektor",
-    description: "Kurangkan vektor secara geometris dan berdasarkan komponen, lalu terapkan vektor selisih pada soal perpindahan.",
+  description: "Kurangkan vektor secara geometris dan berdasarkan komponen, lalu terapkan vektor selisih pada soal perpindahan.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
   dateModified: "2026-11-08",
   subject: "Vektor dan Operasinya",
 };
 
-## Mengurangkan Vektor dengan Menambahkan Vektor Lawannya
+## Menambah Vektor Lawannya
 
 Pengurangan vektor menghasilkan <Highlight>selisih antara dua vektor</Highlight>. Ketika kita mengurangkan <InlineMath math="\vec{b}" /> dari <InlineMath math="\vec{a}" />, kita memperoleh vektor yang harus ditambahkan pada <InlineMath math="\vec{b}" /> agar menghasilkan <InlineMath math="\vec{a}" />.
 
@@ -17,18 +17,24 @@ Secara matematis, pengurangan vektor didefinisikan sebagai:
 
 <BlockMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />
 
-Dengan kata lain, mengurangkan <InlineMath math="\vec{b}" /> dari <InlineMath math="\vec{a}" /> sama dengan menjumlahkan <InlineMath math="\vec{a}" /> dengan negatif dari <InlineMath math="\vec{b}" />.
+Dengan kata lain, mengurangkan <InlineMath math="\vec{b}" /> dari <InlineMath math="\vec{a}" /> sama dengan menjumlahkan <InlineMath math="\vec{a}" /> dengan **vektor lawan** dari <InlineMath math="\vec{b}" />.
 
-## Pengurangan Vektor secara Geometris
+> Urutan dalam pengurangan sangat menentukan: menukar posisi kedua panah mempertahankan panjang selisih, tetapi memutar arah panah hasil tepat seratus delapan puluh derajat.
 
-Empat langkah berikut menunjukkan dua konstruksi yang setara untuk <InlineMath math="\vec{a} - \vec{b}" />:
+## Dua Cara Mengurangkan
+
+Kamu bisa menemukan selisih dua vektor lewat **dua sudut pandang yang saling cocok**. Secara geometris, selisih digambar sebagai panah penghubung antar ujung atau penjumlahan dengan vektor lawan. Secara aljabar, kamu tinggal mengurangkan angka komponen pada tiap sumbu yang bersesuaian.
+
+### Konstruksi Ujung Panah
+
+Empat langkah berikut menunjukkan dua konstruksi geometris yang setara untuk <InlineMath math="\vec{a} - \vec{b}" />:
 
 1. Gambar <InlineMath math="\vec{a}" /> dan <InlineMath math="\vec{b}" /> dengan titik pangkal yang sama.
-2. Gambar anak panah dari ujung <InlineMath math="\vec{b}" /> ke ujung <InlineMath math="\vec{a}" />. Anak panah itu adalah <InlineMath math="\vec{a} - \vec{b}" />.
+2. Gambar anak panah dari ujung <InlineMath math="\vec{b}" /> ke ujung <InlineMath math="\vec{a}" />. Anak panah itu mewakili <InlineMath math="\vec{a} - \vec{b}" />.
 3. Untuk konstruksi kedua, balikkan <InlineMath math="\vec{b}" /> menjadi <InlineMath math="-\vec{b}" />, lalu geser hingga titik pangkalnya bertemu dengan ujung <InlineMath math="\vec{a}" />.
-4. Gambar anak panah dari titik asal bersama ke ujung terakhir. Anak panah itu adalah <InlineMath math="\vec{a}+(-\vec{b})=\vec{a}-\vec{b}" />.
+4. Gambar anak panah dari titik asal bersama ke ujung terakhir untuk memperoleh hasil yang sama, yaitu <InlineMath math="\vec{a} - \vec{b}" />.
 
-Visualisasi berikut menunjukkan kedua konstruksi. Kedua anak panah berlabel <InlineMath math="a-b" /> memiliki komponen, panjang, dan arah yang sama meskipun **titik pangkalnya berbeda**.
+Visualisasi berikut memperlihatkan kedua konstruksi secara bersamaan. Kedua anak panah berlabel <InlineMath math="\vec{a} - \vec{b}" /> memiliki komponen, panjang, dan arah yang identik meskipun **titik pangkalnya berbeda**.
 
 <MathVisual
   title={<>Dua konstruksi <InlineMath math="\vec{a} - \vec{b}" /></>}
@@ -66,41 +72,29 @@ Visualisasi berikut menunjukkan kedua konstruksi. Kedua anak panah berlabel <Inl
   }}
 />
 
-## Pengurangan Vektor secara Aljabar
+Amati bahwa panah hijau di atas dari ujung <InlineMath math="\vec{b}" /> ke ujung <InlineMath math="\vec{a}" /> sejajar dan sama panjang dengan panah hijau dari titik asal ke <InlineMath math="(2, 0, -1)" />. Keduanya menghasilkan perpindahan yang sama persis.
 
-Secara aljabar, kurangkan **komponen-komponen yang bersesuaian**. Misalkan kita memiliki dua vektor:
+### Rumus per Komponen
 
-<MathContainer>
-  <BlockMath math="\vec{a} = (a_1, a_2, a_3)" />
-  <BlockMath math="\vec{b} = (b_1, b_2, b_3)" />
-</MathContainer>
-
-Maka pengurangan vektor <InlineMath math="\vec{a} - \vec{b}" /> dapat dihitung dengan:
-
-<BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2, a_3 - b_3)" />
-
-Untuk vektor dua dimensi, persamaannya menjadi:
-
-<BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2)" />
-
-## Contoh Perhitungan Pengurangan Vektor
-
-Misalkan terdapat dua vektor:
+Secara aljabar, kurangkan **komponen-komponen yang bersesuaian**. Untuk dua vektor ruang <InlineMath math="\vec{a} = (a_1, a_2, a_3)" /> dan <InlineMath math="\vec{b} = (b_1, b_2, b_3)" />, selisihnya dihitung per koordinat:
 
 <MathContainer>
-  <BlockMath math="\vec{a} = (3, 4)" />
-  <BlockMath math="\vec{b} = (1, 2)" />
+  <BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2, a_3 - b_3)" />
+  <BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2)" />
 </MathContainer>
 
-Hitung <InlineMath math="\vec{a} - \vec{b}" /> dengan mengurangkan komponen yang bersesuaian:
+Sekarang uji rumus ini pada <InlineMath math="\vec{a} = (3, 4)" /> dan <InlineMath math="\vec{b} = (1, 2)" /> dalam kedua urutan:
 
-<BlockMath math="\begin{aligned} \vec{a} - \vec{b} &amp;= (3, 4) - (1, 2) \\ &amp;= (3-1, 4-2) \\ &amp;= (2, 2) \end{aligned}" />
+<MathContainer>
+  <BlockMath math="\begin{aligned} \vec{a} - \vec{b} &amp;= (3, 4) - (1, 2) \\ &amp;= (3-1, 4-2) \\ &amp;= (2, 2) \end{aligned}" />
+  <BlockMath math="\begin{aligned} \vec{b} - \vec{a} &amp;= (1, 2) - (3, 4) \\ &amp;= (1-3, 2-4) \\ &amp;= (-2, -2) \end{aligned}" />
+</MathContainer>
 
-Sedangkan pengurangan vektor <InlineMath math="\vec{b} - \vec{a}" /> adalah:
+Kedua hasil berbeda tanda pada setiap komponennya. Secara umum, **membalik urutan** pengurangan menghasilkan vektor lawan:
 
-<BlockMath math="\begin{aligned} \vec{b} - \vec{a} &amp;= (1, 2) - (3, 4) \\ &amp;= (1-3, 2-4) \\ &amp;= (-2, -2) \end{aligned}" />
+<BlockMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />
 
-Perhatikan bahwa <InlineMath math="\vec{a} - \vec{b} \neq \vec{b} - \vec{a}" /> secara umum. Untuk selisih tak nol, **membalik urutan** akan membalik arah: <InlineMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />.
+Visual berikut memperlihatkan selisih <InlineMath math="(2, 2)" /> baik dari titik asal maupun sebagai penghubung antar ujung <InlineMath math="\vec{b}" /> dan <InlineMath math="\vec{a}" />.
 
 <MathVisual
   title={<><InlineMath math="\vec{a} - \vec{b} = (2, 2)" /></>}
@@ -134,57 +128,45 @@ Perhatikan bahwa <InlineMath math="\vec{a} - \vec{b} \neq \vec{b} - \vec{a}" /> 
   }}
 />
 
-## Aplikasi Pengurangan Vektor
+Panah dari ujung <InlineMath math="(1, 2)" /> ke <InlineMath math="(3, 4)" /> melangkah <InlineMath math="2" /> satuan ke kanan dan <InlineMath math="2" /> satuan ke atas, sama persis dengan panah hijau <InlineMath math="(2, 2)" /> yang ditarik dari titik asal.
 
-Pengurangan vektor digunakan ketika kita membandingkan dua besaran vektor:
+## Sifat Urutan dan Tanda
 
-1. **Menghitung Perpindahan**: Jika <InlineMath math="\vec{a}" /> adalah posisi akhir dan <InlineMath math="\vec{b}" /> adalah posisi awal, maka <InlineMath math="\vec{a} - \vec{b}" /> adalah vektor perpindahan.
+Mengubah pengurangan menjadi penjumlahan dengan vektor lawan membuat semua hukum penjumlahan tetap berlaku. Mengurangkan sebuah vektor dengan dirinya sendiri selalu menyisakan vektor nol, sedangkan menukar kedua vektor membalik tanda hasilnya, jadi perhatikan **urutan vektor** yang kamu kurangkan:
 
-2. **Menghitung Jarak**: Dalam sebuah gim, posisi target dikurangi posisi burung menghasilkan arah menuju target. Besar vektor selisih tersebut memberikan jarak lurus antara keduanya.
+<MathContainer>
+  <BlockMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />
+  <BlockMath math="\vec{a} - \vec{a} = \vec{0}" />
+  <BlockMath math="\vec{a} - \vec{0} = \vec{a}" />
+  <BlockMath math="\vec{0} - \vec{a} = -\vec{a}" />
+  <BlockMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />
+</MathContainer>
 
-3. **Membandingkan Kecepatan**: Dalam fisika, kecepatan benda <InlineMath math="A" /> relatif terhadap benda <InlineMath math="B" /> adalah <InlineMath math="\vec{v}_{A/B}=\vec{v}_A-\vec{v}_B" />. Membalik urutan akan membalik vektor kecepatan relatif.
+Kelima identitas ini membantu menyederhanakan ekspresi vektor sebelum kamu memasukkan koordinat angkanya.
 
-## Pengurangan Vektor untuk Mencari Perpindahan
+## Perpindahan dan Jarak Lurus
 
-Perpindahan antara dua posisi <Highlight>diperoleh dengan mengurangkan vektor posisi awal</Highlight> dari vektor posisi akhir.
+Pengurangan vektor muncul setiap kali kita membandingkan dua besaran vektor:
 
-Misalkan terdapat sebuah objek yang bergerak dari posisi awal <InlineMath math="\vec{p}_1" /> ke posisi akhir <InlineMath math="\vec{p}_2" />. Vektor perpindahan objek tersebut adalah:
+1. **Menghitung Perpindahan**: Jika <InlineMath math="\vec{p}_2" /> adalah posisi akhir dan <InlineMath math="\vec{p}_1" /> adalah posisi awal, maka <InlineMath math="\vec{p}_2 - \vec{p}_1" /> adalah vektor perpindahan.
+2. **Menghitung Jarak**: Dalam sebuah gim, posisi target dikurangi posisi burung menghasilkan arah menuju target, dan panjang vektor selisihnya memberi jarak lurus antara keduanya.
+3. **Membandingkan Kecepatan**: Dalam fisika, kecepatan benda <InlineMath math="A" /> relatif terhadap benda <InlineMath math="B" /> dihitung dari <InlineMath math="\vec{v}_A - \vec{v}_B" />, sehingga membalik urutan langsung membalik arah kecepatan relatifnya.
+
+Untuk benda yang bergerak dari posisi awal <InlineMath math="\vec{p}_1" /> ke posisi akhir <InlineMath math="\vec{p}_2" />, vektor perpindahannya adalah:
 
 <BlockMath math="\vec{d} = \vec{p}_2 - \vec{p}_1" />
 
-Vektor ini menunjuk dari posisi awal ke posisi akhir. Besarnya merupakan jarak lurus antara kedua posisi, yang dapat lebih pendek daripada lintasan yang benar-benar ditempuh.
+Vektor ini menunjuk dari posisi awal ke posisi akhir. Besarnya adalah jarak lurus antara kedua posisi, yang bisa lebih pendek daripada lintasan sebenarnya.
 
-## Sifat Pengurangan Vektor
-
-Aturan <InlineMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" /> mengubah pengurangan menjadi penjumlahan, sehingga semua aturan penjumlahan vektor tetap bisa kamu pakai. Mengurangkan sebuah vektor dengan dirinya sendiri selalu menghasilkan vektor nol. Menukar kedua vektor membalik tanda hasilnya, jadi perhatikan **urutan vektor** yang kamu kurangkan.
-
-1. <InlineMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />
-2. <InlineMath math="\vec{a} - \vec{a} = \vec{0}" /> (vektor nol)
-3. <InlineMath math="\vec{a} - \vec{0} = \vec{a}" />
-4. <InlineMath math="\vec{0} - \vec{a} = -\vec{a}" />
-5. <InlineMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />
-
-## Menentukan Perpindahan dengan Pengurangan Vektor
-
-Seekor monyet berada pada posisi <InlineMath math="(3, 4)" /> dan ingin mengambil pisang yang berada pada posisi <InlineMath math="(2, 1)" />. Tentukan vektor perpindahan monyet untuk mengambil pisang.
-
-**Penyelesaian**:
-
-Posisi monyet: <InlineMath math="\vec{m} = (3, 4)" />
-
-Posisi pisang: <InlineMath math="\vec{p} = (2, 1)" />
-
-Vektor perpindahan monyet ke pisang:
+Sebagai contoh konkret, misalkan seekor monyet berada di <InlineMath math="\vec{m} = (3, 4)" /> dan ingin mengambil pisang di <InlineMath math="\vec{p} = (2, 1)" />. Kurangkan **posisi awal dari posisi tujuan** untuk memperoleh vektor perpindahannya:
 
 <BlockMath math="\begin{aligned} \vec{d} &amp;= \vec{p} - \vec{m} \\ &amp;= (2, 1) - (3, 4) \\ &amp;= (2-3, 1-4) \\ &amp;= (-1, -3) \end{aligned}" />
 
-Jadi, monyet harus bergerak <InlineMath math="1 \text{ satuan}" /> ke arah negatif sumbu <InlineMath math="x" /> dan <InlineMath math="3 \text{ satuan}" /> ke arah negatif sumbu <InlineMath math="y" /> untuk mencapai pisang.
-
-Besar vektor perpindahan dapat dihitung dengan rumus Pythagoras:
+Artinya, monyet harus bergerak <InlineMath math="1 \text{ satuan}" /> ke arah negatif sumbu <InlineMath math="x" /> dan <InlineMath math="3 \text{ satuan}" /> ke arah negatif sumbu <InlineMath math="y" />. Panjang jalur lurusnya dihitung dengan teorema Pythagoras:
 
 <BlockMath math="\begin{aligned} |\vec{d}| &amp;= \sqrt{(-1)^2 + (-3)^2} \\ &amp;= \sqrt{1 + 9} \\ &amp;= \sqrt{10} \\ &amp;\approx 3{,}16 \end{aligned}" />
 
-Gambar kedua posisi dari titik asal. Perpindahan <InlineMath math="\vec{d} = \vec{p} - \vec{m} = (-1, -3)" /> adalah panah dari monyet di <InlineMath math="(3, 4)" /> ke pisang di <InlineMath math="(2, 1)" />, dan panjangnya <InlineMath math="\sqrt{10} \approx 3{,}16" />.
+Perhatikan bagaimana kedua vektor posisi dari titik asal dan panah perpindahan dari monyet ke pisang membentuk satu segitiga tertutup pada diagram berikut.
 
 <MathVisual
   title={<>Perpindahan dari monyet ke pisang</>}
@@ -213,3 +195,5 @@ Gambar kedua posisi dari titik asal. Perpindahan <InlineMath math="\vec{d} = \ve
     ],
   }}
 />
+
+Panah hijau <InlineMath math="\vec{d}" /> meluncur tepat dari titik <InlineMath math="(3, 4)" /> ke <InlineMath math="(2, 1)" /> sepanjang kira-kira <InlineMath math="3{,}16 \text{ satuan}" />. Membalik pengurangan menjadi <InlineMath math="\vec{m} - \vec{p}" /> akan mengarahkan panah kembali dari pisang ke monyet.

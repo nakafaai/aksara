@@ -10,12 +10,12 @@ import {
   Result,
 } from "effect";
 import { itemVersions } from "#corpus/question-bank/item";
-import {
-  type QuestionSet,
-  readQuestionSets,
-} from "#corpus/question-bank/source";
+import type { QuestionSet } from "#corpus/question-bank/source";
+import { readQuestionSets } from "#corpus/question-bank/source";
 import { corpusRoot } from "#corpus/test/root";
 import { tuDarmstadtEntranceReadiness } from "#corpus/tryout/germany/entrance/readiness/darmstadt";
+import { kaiserslauternEntranceReadiness } from "#corpus/tryout/germany/entrance/readiness/kaiserslautern";
+import { tuDarmstadtFspReadiness } from "#corpus/tryout/germany/feststellungspruefung/readiness/darmstadt";
 import { snbtReadiness } from "#corpus/tryout/indonesia/snbt/readiness";
 import { tkaAdvancedMathematicsReadiness } from "#corpus/tryout/indonesia/tka/readiness/advanced";
 import { tkaCompulsoryMathematicsReadiness } from "#corpus/tryout/indonesia/tka/readiness/compulsory";
@@ -45,6 +45,8 @@ const loadReadinessRegistry = Effect.gen(function* () {
     tkaEnglishReadiness,
     tkaAdvancedMathematicsReadiness,
     tuDarmstadtEntranceReadiness,
+    kaiserslauternEntranceReadiness,
+    tuDarmstadtFspReadiness,
     spmPhysicsReadiness,
     spmChemistryReadiness,
     spmBiologyReadiness,
@@ -197,24 +199,24 @@ layer(realRegistry, { timeout: 120_000 })(
           for (const set of sets) {
             const positions = MutableHashMap.empty<string, number[]>();
             for (const { item } of set.questions) {
-              for (const { interaction, language } of itemVersions(
-                item.versions
-              )) {
-                if (interaction.kind !== "choice") {
+              for (const { language, task } of itemVersions(item.versions)) {
+                if (task.kind !== "choice") {
                   continue;
                 }
                 const correct = Arr.filterMap(
-                  interaction.options,
+                  task.options,
                   ({ correct: is }, index) =>
                     is ? Result.succeed(index) : Result.failVoid
                 );
                 if (correct.length !== 1) {
                   continue;
                 }
-                const key = `${language}:${interaction.options.length}`;
-                const counts = Option.getOrElse(
-                  MutableHashMap.get(positions, key),
-                  () => Arr.makeBy(interaction.options.length, () => 0)
+                const key = `${language}:${task.options.length}`;
+                const counts = positions.pipe(
+                  MutableHashMap.get(key),
+                  Option.getOrElse(() =>
+                    Arr.makeBy(task.options.length, () => 0)
+                  )
                 );
                 MutableHashMap.set(
                   positions,

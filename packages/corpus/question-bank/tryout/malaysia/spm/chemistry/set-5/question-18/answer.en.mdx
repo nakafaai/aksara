@@ -1,26 +1,74 @@
-# Copper(II) ions speed the reaction up, but they are not a true catalyst here
+# Given
 
-Zinc displaces copper from the copper(II) ions, and the copper that coats the zinc **makes a tiny cell that speeds up the release of hydrogen**. But the displacement uses <InlineMath math="0.0010\text{ mol}" /> of zinc that never reaches the acid, so flask II makes less hydrogen.
-
-<Chart
-  title={<>Hydrogen collected with time</>}
-  description={<>Flask I rises steadily to <InlineMath math="240\text{ cm}^3" />. Flask II rises faster at first and levels off at <InlineMath math="216\text{ cm}^3" />, about <InlineMath math="80\text{ s}" /> in.</>}
-  categories={["0", "20", "40", "60", "80", "100", "120"]}
-  series={[
-    { label: "Flask I", mark: "line", values: [0, 70, 125, 170, 205, 228, 240] },
-    { label: "Flask II", mark: "line", values: [0, 110, 175, 205, 216, 216, 216] },
-  ]}
-  valueLabel="Volume of hydrogen (cm³)"
-/>
+**<InlineMath math="0.560\text{ g}" /> of iron filings** react with **<InlineMath math="100\text{ cm}^3" /> of <InlineMath math="0.0800\text{ mol dm}^{-3}" /> sulfuric acid**, and a repeat uses the same iron with **<InlineMath math="100\text{ cm}^3" /> of <InlineMath math="0.0800\text{ mol dm}^{-3}" /> hydrochloric acid**. The hydrogen is collected at room conditions.
 
 <BlockMath math="\begin{aligned}
-n(\text{Zn})&=\tfrac{0.65}{65}=0.010\text{ mol}\Rightarrow V_{\text{I}}=0.010\times24\,000=240\text{ cm}^3\\
-n(\text{Cu}^{2+})&=0.0050\times0.20=0.0010\text{ mol, which takes }0.0010\text{ mol Zn}\\
-V_{\text{II}}&=(0.010-0.0010)\times24\,000=216\text{ cm}^3
+\text{Fe}+\text{H}_2\text{SO}_4&\rightarrow\text{FeSO}_4+\text{H}_2\\
+\text{Fe}+2\text{HCl}&\rightarrow\text{FeCl}_2+\text{H}_2
 \end{aligned}" />
 
-# Why the other options are wrong
+- The graph for sulfuric acid reads <InlineMath math="120\text{ cm}^3" /> at <InlineMath math="40\text{ s}" /> and levels off at <InlineMath math="192\text{ cm}^3" /> from <InlineMath math="120\text{ s}" />.
+- <InlineMath math="\text{Fe}=56" />, molar volume <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" /> at room conditions.
 
-- <InlineMath math="240\text{ cm}^3" /> for both ignores the zinc that went into displacing copper.
-- A slower II misses the effect of the copper on the zinc, which speeds the reaction up.
-- <InlineMath math="264\text{ cm}^3" /> imagines that copper also gives hydrogen. **Copper is below hydrogen and does not react with the acid**.
+# Asked
+
+The average rate of hydrogen production in the first <InlineMath math="40\text{ s}" /> of the first experiment, the mass of iron left at its end, and the final volume of hydrogen in the second experiment.
+
+# Solution
+
+Picture two boxes holding the same number of egg cartons. In one box each carton holds two eggs, in the other only one. **The same count of cartons gives half the eggs** in the second box. Equal concentrations of the two acids work the same way.
+
+> Equal concentrations of two acids mean equal moles of acid, not equal moles of hydrogen, so read the mole ratio in each equation before comparing the gas.
+
+## Reading the rate off the curve
+
+The average rate over the first <InlineMath math="40\text{ s}" /> is **the gas collected divided by the time taken**:
+
+<BlockMath math="\bar r=\frac{120\text{ cm}^3}{40\text{ s}}=3.00\text{ cm}^3\text{ s}^{-1}" />
+
+This opening rate is faster than the average for the whole run, because the reaction slows as the acid is used up.
+
+## The acid gives out before the iron
+
+Iron and sulfuric acid react one to one, so **compare their moles with the plateau** of the curve:
+
+<BlockMath math="\begin{aligned}
+n(\text{Fe})&=\frac{0.560}{56}=0.0100\text{ mol},\quad n(\text{H}_2\text{SO}_4)=0.0800\times0.100=0.00800\text{ mol}\\
+n(\text{H}_2)&=\frac{192}{24\,000}=0.00800\text{ mol}\\
+m(\text{Fe})_\text{left}&=(0.0100-0.00800)\times56=0.112\text{ g}
+\end{aligned}" />
+
+The plateau matches the acid exactly, so the acid ran out first and iron is still lying in the flask.
+
+## Same concentration but half the hydrogen
+
+The hydrochloric acid also holds <InlineMath math="0.00800\text{ mol}" />, but **two of its molecules make each hydrogen molecule**:
+
+<BlockMath math="n(\text{H}_2)=\frac{0.00800}{2}=0.00400\text{ mol}\ \Rightarrow\ V=0.00400\times24\,000=96.0\text{ cm}^3" />
+
+The chart below compares the hydrogen ions each acid supplies with the hydrogen formed. Compare both acids with the bar for the hydrogen the iron could give.
+
+<Chart
+  title={<>Hydrogen ions supplied and hydrogen formed</>}
+  description={<>In both flasks the acid runs out first. The iron could have given <InlineMath math="10.0\text{ mmol}" /> of hydrogen each time.</>}
+  bars="apart"
+  categories={["Sulfuric acid", "Hydrochloric acid"]}
+  series={[
+    { label: "Hydrogen ions supplied", mark: "bar", values: [16.0, 8.0] },
+    { label: "Hydrogen formed", mark: "bar", values: [8.0, 4.0] },
+    { label: "Hydrogen the iron could give", mark: "bar", values: [10.0, 10.0] },
+  ]}
+  valueLabel="Amount (mmol)"
+/>
+
+In both flasks the hydrogen formed falls short of the <InlineMath math="10.0\text{ mmol}" /> the iron could give, so **the acid limits the gas each time**, and hydrochloric acid brings half the hydrogen ions.
+
+## Readings that pick the wrong limit
+
+- <InlineMath math="1.60\text{ cm}^3\text{ s}^{-1}" /> spreads <InlineMath math="192\text{ cm}^3" /> over <InlineMath math="120\text{ s}" />, the average for the whole run rather than the first <InlineMath math="40\text{ s}" />.
+- No iron left assumes all the iron reacted, though **the plateau at <InlineMath math="192\text{ cm}^3" /> lies below the <InlineMath math="240\text{ cm}^3" />** the iron could give.
+- <InlineMath math="192\text{ cm}^3" /> in the second experiment treats equal concentrations as equal hydrogen, though hydrochloric acid needs two molecules per hydrogen molecule.
+
+# Answer
+
+The average rate is **<InlineMath math="3.00\text{ cm}^3\text{ s}^{-1}" />**, **<InlineMath math="0.112\text{ g}" /> of iron** is left in the first experiment, and the second experiment gives **<InlineMath math="96.0\text{ cm}^3" /> of hydrogen**.

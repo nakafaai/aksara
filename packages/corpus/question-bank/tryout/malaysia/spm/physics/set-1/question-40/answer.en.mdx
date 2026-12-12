@@ -1,8 +1,55 @@
-# One photon's energy against the work function
+# Given
 
-One photon is absorbed by one electron, so an electron escapes only if **the energy of one photon exceeds the work function**. The excess becomes the maximum kinetic energy, <InlineMath math="K_{\text{max}}=hf-W" />. Work out the photon energy for each wavelength in eV.
+A metal surface has a **work function of <InlineMath math="2.3\text{ eV}" />**. It is lit first with **light of wavelength <InlineMath math="400\text{ nm}" />**, then with **light of wavelength <InlineMath math="600\text{ nm}" />**. Use <InlineMath math="h=6.63\times10^{-34}\text{ J s}" />, <InlineMath math="c=3.0\times10^{8}\text{ m s}^{-1}" /> and <InlineMath math="1\text{ eV}=1.6\times10^{-19}\text{ J}" />.
 
-Move the wavelength in the lab from <InlineMath math="400\text{ nm}" /> to <InlineMath math="600\text{ nm}" />, then change the intensity. Only the photon energy decides whether electrons leave, and brighter light only sends more of them.
+# Asked
+
+The maximum kinetic energy of the photoelectrons for the <InlineMath math="400\text{ nm}" /> light, and whether the <InlineMath math="600\text{ nm}" /> light can emit electrons at all.
+
+# Solution
+
+To knock a ball off a high shelf you need one throw that is hard enough. A hundred gentle throws **never add up** to one hard one. Light behaves the same way, because each electron takes the energy of one photon only.
+
+> Whether electrons escape depends only on the energy of one photon, while the intensity only changes how many photons arrive.
+
+## Photon energy at each wavelength
+
+Work out the photon energy from **the wavelength of the light**, then divide by <InlineMath math="1.6\times10^{-19}" /> to express it in electronvolts.
+
+<BlockMath math="\begin{aligned}
+E_{400}&=\frac{hc}{\lambda}=\frac{(6.63\times10^{-34})(3.0\times10^{8})}{400\times10^{-9}}=4.97\times10^{-19}\text{ J}\\
+&=\frac{4.97\times10^{-19}}{1.6\times10^{-19}}=3.11\text{ eV}\\
+E_{600}&=3.11\times\frac{400}{600}=2.07\text{ eV}
+\end{aligned}" />
+
+Only the <InlineMath math="400\text{ nm}" /> photon carries more energy than the work function of <InlineMath math="2.3\text{ eV}" />.
+
+## Maximum kinetic energy and the threshold
+
+The energy left over after the work function becomes **the maximum kinetic energy** of the photoelectron.
+
+<BlockMath math="\begin{aligned}
+K_{\text{max}}&=E_{400}-W=3.11-2.3\approx0.8\text{ eV}\\
+E_{600}&=2.07\text{ eV}<2.3\text{ eV}
+\end{aligned}" />
+
+The chart below sets each photon energy against the work function. Look at which bar rises above the line.
+
+<Chart
+  title={<>Photon energy against the work function</>}
+  description={<>Bars for the photon energy, <InlineMath math="3.1\text{ eV}" /> at <InlineMath math="400\text{ nm}" /> and <InlineMath math="2.1\text{ eV}" /> at <InlineMath math="600\text{ nm}" />, with a line for the work function at <InlineMath math="2.3\text{ eV}" />. Only the <InlineMath math="400\text{ nm}" /> bar crosses the line, by about <InlineMath math="0.8\text{ eV}" />.</>}
+  bars="apart"
+  categories={["Violet light, 400 nm", "Orange light, 600 nm"]}
+  series={[
+    { label: "Photon energy", mark: "bar", values: [3.11, 2.07] },
+    { label: "Work function", mark: "line", values: [2.3, 2.3] },
+  ]}
+  valueLabel="Energy (eV)"
+/>
+
+Only the <InlineMath math="400\text{ nm}" /> bar crosses the line, by about <InlineMath math="0.8\text{ eV}" />. The <InlineMath math="600\text{ nm}" /> bar stops short, so no electron escapes at that wavelength.
+
+Move the wavelength in the lab below from <InlineMath math="400\text{ nm}" /> to <InlineMath math="600\text{ nm}" />, then double the intensity.
 
 <PhotoelectricLab
   title={<>Light on a metal surface</>}
@@ -24,30 +71,14 @@ Move the wavelength in the lab from <InlineMath math="400\text{ nm}" /> to <Inli
   workFunction={2.3}
 />
 
-<BlockMath math="\begin{aligned}
-E_{400}&=\frac{hc}{\lambda}=\frac{(6.63\times10^{-34})(3.0\times10^{8})}{(400\times10^{-9})(1.6\times10^{-19})}\approx3.1\text{ eV}\\
-K_{\text{max}}&=3.1-2.3\approx0.8\text{ eV}\\
-E_{600}&=3.1\times\frac{400}{600}\approx2.1\text{ eV}<2.3\text{ eV}
-\end{aligned}" />
+At <InlineMath math="600\text{ nm}" /> the lab shows no electrons at any intensity. At <InlineMath math="400\text{ nm}" />, brighter light sends out more electrons but leaves their greatest kinetic energy unchanged.
 
-Set each photon energy against the work function. Only a bar that rises above the line frees electrons, and the part above the line is the maximum kinetic energy.
+## Treating light as a pile of energy
 
-<Chart
-  title={<>Photon energy against the work function</>}
-  description={<>Bars for the photon energy, <InlineMath math="3.1\text{ eV}" /> at <InlineMath math="400\text{ nm}" /> and <InlineMath math="2.1\text{ eV}" /> at <InlineMath math="600\text{ nm}" />, with a line for the work function at <InlineMath math="2.3\text{ eV}" />. Only the <InlineMath math="400\text{ nm}" /> bar crosses the line, by about <InlineMath math="0.8\text{ eV}" />.</>}
-  bars="apart"
-  categories={["Violet light, 400 nm", "Orange light, 600 nm"]}
-  series={[
-    { label: "Photon energy", mark: "bar", values: [3.11, 2.07] },
-    { label: "Work function", mark: "line", values: [2.3, 2.3] },
-  ]}
-  valueLabel="Energy (eV)"
-/>
+- Electrons from <InlineMath math="600\text{ nm}" /> light with a smaller kinetic energy ignore that its photon energy of <InlineMath math="2.07\text{ eV}" /> is **below the work function**.
+- <InlineMath math="3.1\text{ eV}" /> is the photon energy itself, before the work function is subtracted.
+- Doubling the intensity of the <InlineMath math="400\text{ nm}" /> light doubles the number of photoelectrons, not their maximum kinetic energy.
 
-A <InlineMath math="600\text{ nm}" /> photon does not carry enough energy. Raising the intensity only adds more photons, not more energy per photon, so still no electrons escape. So the maximum kinetic energy for <InlineMath math="400\text{ nm}" /> light is about <InlineMath math="0.8\text{ eV}" />, and <InlineMath math="600\text{ nm}" /> light emits no electrons even at double intensity.
+# Answer
 
-# Why the other options are wrong
-
-- <InlineMath math="600\text{ nm}" /> light emits no electrons at all, because its photon energy of <InlineMath math="2.1\text{ eV}" /> is below the work function.
-- <InlineMath math="3.1\text{ eV}" /> is the photon energy, without subtracting the work function.
-- Intensity raises the number of electrons emitted but **does not change the maximum kinetic energy**.
+For the <InlineMath math="400\text{ nm}" /> light, **the maximum kinetic energy of the photoelectrons is about <InlineMath math="0.8\text{ eV}" />, and the <InlineMath math="600\text{ nm}" /> light emits no electrons even at double intensity**.

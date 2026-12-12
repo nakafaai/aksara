@@ -1,18 +1,36 @@
+# Diketahui
+
+Bilangan asli <InlineMath math="d" /> adalah **faktor positif dari <InlineMath math="3600" />**.
+
+Ada dua syarat yang harus dipenuhi bersamaan: **<InlineMath math="d" /> habis dibagi <InlineMath math="6" />**, tetapi **<InlineMath math="\tfrac{3600}{d}" /> tidak habis dibagi <InlineMath math="6" />**. Jawabannya berupa bilangan bulat.
+
+# Ditanyakan
+
+Banyak bilangan <InlineMath math="d" /> yang memenuhi kedua syarat itu.
+
+# Penyelesaian
+
+> Faktor <InlineMath math="d" /> dan pasangannya <InlineMath math="\tfrac{3600}{d}" /> berbagi pangkat yang sama, jadi pangkat <InlineMath math="2" /> pada keduanya selalu berjumlah <InlineMath math="4" /> dan pangkat <InlineMath math="3" /> selalu berjumlah <InlineMath math="2" />.
+
 Kamu menghitung faktor <InlineMath math="d" /> dari <InlineMath math="3600" /> yang memenuhi dua syarat sekaligus: <InlineMath math="d" /> habis dibagi <InlineMath math="6" />, dan pasangannya <InlineMath math="\frac{3600}{d}" /> tidak habis dibagi <InlineMath math="6" />. Rencananya: faktorkan <InlineMath math="3600" /> menjadi bilangan prima, ubah kedua syarat menjadi batas pangkat, lalu hitung. Bagian yang paling sering keliru adalah **arti tidak habis dibagi <InlineMath math="6" />**.
 
-# Faktorisasi prima
+## Faktorisasi prima
+
+Pecah <InlineMath math="3600" /> menjadi faktor prima lewat <InlineMath math="36" /> dan <InlineMath math="100" />, lalu kumpulkan pangkat yang bilangan pokoknya sama.
 
 <BlockMath math="3600=36\cdot100=2^2\cdot3^2\cdot2^2\cdot5^2=2^4\cdot3^2\cdot5^2" />
 
-Setiap faktor positif <InlineMath math="3600" /> berbentuk <InlineMath math="d=2^a\cdot3^b\cdot5^c" /> dengan <InlineMath math="0\le a\le4" />, <InlineMath math="0\le b\le2" />, dan <InlineMath math="0\le c\le2" />. Pasangannya **memakai pangkat sisanya**, yaitu <InlineMath math="\frac{3600}{d}=2^{4-a}\cdot3^{2-b}\cdot5^{2-c}" />.
+Setiap faktor positif <InlineMath math="3600" /> berbentuk <InlineMath math="d=2^a\cdot3^b\cdot5^c" /> dengan <InlineMath math="0\le a\le4" />, <InlineMath math="0\le b\le2" />, dan <InlineMath math="0\le c\le2" />. Pasangannya **memakai pangkat sisanya**.
 
-# Menerjemahkan kedua syarat
+<BlockMath math="\frac{3600}{d}=2^{4-a}\cdot3^{2-b}\cdot5^{2-c}" />
+
+## Menerjemahkan kedua syarat
 
 Sebuah bilangan habis dibagi <InlineMath math="6" /> jika memuat faktor <InlineMath math="2" /> dan faktor <InlineMath math="3" />. Jadi syarat pertama berarti <InlineMath math="a\ge1" /> dan <InlineMath math="b\ge1" />.
 
 Syarat kedua kebalikannya: pasangan <InlineMath math="d" /> **tidak memuat faktor <InlineMath math="2" /> atau tidak memuat faktor <InlineMath math="3" />**. Cukup salah satu faktor yang hilang. Artinya <InlineMath math="4-a=0" /> atau <InlineMath math="2-b=0" />, yaitu <InlineMath math="a=4" /> atau <InlineMath math="b=2" />.
 
-# Menghitung dengan komplemen
+## Menghitung dengan komplemen
 
 **Menghitung lewat komplemen** lebih cepat daripada mendaftar satu per satu. Hitung dulu semua <InlineMath math="d" /> yang habis dibagi <InlineMath math="6" />, lalu buang yang pasangannya juga habis dibagi <InlineMath math="6" />, yaitu yang <InlineMath math="a\le3" /> dan <InlineMath math="b\le1" />.
 
@@ -58,10 +76,14 @@ Gambar berikut memetakan setiap pasangan pangkat <InlineMath math="(a,b)" /> yan
   }}
 />
 
-Coba cek dengan menghitung langsung. Jika <InlineMath math="a=4" />, ada <InlineMath math="2\cdot3=6" /> pilihan untuk <InlineMath math="b" /> dan <InlineMath math="c" />. Jika <InlineMath math="a\le3" /> dan <InlineMath math="b=2" />, ada <InlineMath math="3\cdot3=9" /> pilihan. Totalnya <InlineMath math="6+9=15" />. Contohnya <InlineMath math="d=48=2^4\cdot3" /> memberi pasangan <InlineMath math="75" />, yang memang tidak habis dibagi <InlineMath math="6" />.
+Pada gambar, baris <InlineMath math="b=2" /> memuat empat titik lolos dan kolom <InlineMath math="a=4" /> menambah satu titik lagi, yaitu <InlineMath math="(4,1)" />. **Lima titik lolos dikali tiga pilihan <InlineMath math="c" />** memberi <InlineMath math="15" />, sama dengan hasil lewat komplemen.
 
-# Jebakan yang perlu dihindari
+Coba cek dengan menghitung langsung. Jika <InlineMath math="a=4" />, ada <InlineMath math="2\cdot3=6" /> pilihan untuk <InlineMath math="b" /> dan <InlineMath math="c" />. Jika <InlineMath math="a\le3" /> dan <InlineMath math="b=2" />, ada <InlineMath math="3\cdot3=9" /> pilihan. Totalnya <InlineMath math="6+9=15" />. Contohnya <InlineMath math="d=48" /> memberi pasangan <InlineMath math="75" />, yang memang tidak habis dibagi <InlineMath math="6" />.
+
+## Jebakan yang perlu dihindari
 
 **Kesalahan paling umum** adalah membaca tidak habis dibagi <InlineMath math="6" /> sebagai tidak memuat faktor <InlineMath math="2" /> dan tidak memuat faktor <InlineMath math="3" />. Cara itu hanya menghitung <InlineMath math="a=4" /> dan <InlineMath math="b=2" />, sehingga hasilnya <InlineMath math="3" />. Kesalahan lain adalah lupa syarat kedua dan berhenti di <InlineMath math="24" />.
 
-Jadi, banyak bilangan <InlineMath math="d" /> yang memenuhi adalah <InlineMath math="15" />.
+# Jawaban
+
+**Ada <InlineMath math="15" /> faktor <InlineMath math="d" /> dari <InlineMath math="3600" /> yang habis dibagi <InlineMath math="6" /> sementara pasangannya tidak**.

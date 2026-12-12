@@ -19,43 +19,31 @@ const RecoveryCommandSchema = Schema.Struct({
 const RetentionSchema = Schema.Struct({ recoveryId: Schema.String });
 
 const ProgramCallsSchema = Schema.Struct({
-  abort: Schema.mutableKey(Schema.UndefinedOr(ReleaseCommandSchema)),
-  accept: Schema.mutableKey(Schema.UndefinedOr(RecoveryCommandSchema)),
-  args: Schema.mutableKey(Schema.Array(Schema.String)),
-  check: Schema.mutableKey(Schema.UndefinedOr(Schema.String)),
-  cleanup: Schema.mutableKey(Schema.UndefinedOr(ReleaseCommandSchema)),
+  abort: ReleaseCommandSchema.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  accept: RecoveryCommandSchema.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  args: Schema.String.pipe(Schema.Array, Schema.mutableKey),
+  check: Schema.String.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  cleanup: ReleaseCommandSchema.pipe(Schema.UndefinedOr, Schema.mutableKey),
   document: Schema.String,
-  info: Schema.mutableKey(
-    Schema.UndefinedOr(
-      Schema.Struct({
-        command: Schema.Literals(["help", "version"]),
-        version: Schema.String,
-      })
-    )
-  ),
-  open: Schema.mutableKey(
-    Schema.UndefinedOr(
-      Schema.Struct({
-        cwd: Schema.String,
-        environment: Schema.Struct({ nakafaAppDir: Schema.String }),
-        requestedDocument: Schema.String,
-      })
-    )
-  ),
-  parity: Schema.mutableKey(Schema.UndefinedOr(RecoveryCommandSchema)),
-  production: Schema.mutableKey(
-    Schema.UndefinedOr(
-      Schema.Struct({
-        args: Schema.Struct({
-          command: Schema.String,
-          releaseId: Schema.String,
-          retention: RetentionSchema,
-        }),
-        cwd: Schema.String,
-      })
-    )
-  ),
-  recover: Schema.mutableKey(Schema.UndefinedOr(RecoveryCommandSchema)),
+  info: Schema.Struct({
+    command: Schema.Literals(["help", "version"]),
+    version: Schema.String,
+  }).pipe(Schema.UndefinedOr, Schema.mutableKey),
+  open: Schema.Struct({
+    cwd: Schema.String,
+    environment: Schema.Struct({ nakafaAppDir: Schema.String }),
+    requestedDocument: Schema.String,
+  }).pipe(Schema.UndefinedOr, Schema.mutableKey),
+  parity: RecoveryCommandSchema.pipe(Schema.UndefinedOr, Schema.mutableKey),
+  production: Schema.Struct({
+    args: Schema.Struct({
+      command: Schema.String,
+      releaseId: Schema.String,
+      retention: RetentionSchema,
+    }),
+    cwd: Schema.String,
+  }).pipe(Schema.UndefinedOr, Schema.mutableKey),
+  recover: RecoveryCommandSchema.pipe(Schema.UndefinedOr, Schema.mutableKey),
   status: Schema.mutableKey(Schema.Boolean),
 });
 

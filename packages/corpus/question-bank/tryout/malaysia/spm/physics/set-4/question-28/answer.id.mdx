@@ -1,6 +1,38 @@
-# Tetapkan arus dari nilai nominal lampu, lalu bagi GGL-nya
+# Diketahui
 
-Pada nilai nominalnya lampu mengambil <InlineMath math="24 \div 12 = 2{,}0" /> A dan berhambatan <InlineMath math="12 \div 2{,}0 = 6{,}0\,\Omega" />. Seluruh rangkaian harus <InlineMath math="18 \div 2{,}0 = 9{,}0\,\Omega" />, termasuk <InlineMath math="1{,}0\,\Omega" /> milik baterai sendiri, jadi reostatnya <InlineMath math="9{,}0 - 6{,}0 - 1{,}0 = 2{,}0\,\Omega" />.
+Sebuah lampu bertanda <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> dirangkai seri dengan reostat pada baterai ber-GGL <InlineMath math="18\text{ V}" /> dengan **hambatan dalam <InlineMath math="1{,}0\,\Omega" />**. Reostat diatur supaya **lampu bekerja pada nilai nominalnya**. Saat reostat kemudian dihubung singkat, hambatan lampu tidak berubah.
+
+# Ditanyakan
+
+Hambatan reostat, bagian daya baterai yang sampai ke lampu, dan daya lampu setelah reostat dihubung singkat.
+
+# Penyelesaian
+
+Bayangkan selang taman yang mengalirkan air ke tiga penyiram dalam satu deret. Dorongan pompa dibagi ke semuanya, dan tekukan di dalam pompa sendiri juga **menghabiskan sebagian dorongan itu**. Jika satu penyiram dilepas, lebih banyak air mengalir lewat yang lain.
+
+> GGL mendorong arus melewati setiap hambatan dalam rangkaian, termasuk hambatan dalam baterai itu sendiri. Nilai nominal lampu memberi tahu hambatannya, bukan daya yang selalu diambilnya.
+
+## Arus dan reostat
+
+Pada nilai nominalnya, lampu menetapkan arus, dan seluruh rangkaian harus **berjumlah GGL dibagi arus itu**:
+
+<BlockMath math="\begin{aligned}
+I &= \frac{P}{V}=\frac{24}{12}=2{,}0\text{ A}\\
+R_{\text{lampu}} &= \frac{12}{2{,}0}=6{,}0\,\Omega\\
+R_{\text{total}} &= \frac{18}{2{,}0}=9{,}0\,\Omega\\
+R_{\text{reostat}} &= 9{,}0-6{,}0-1{,}0=2{,}0\,\Omega
+\end{aligned}" />
+
+## Ke mana daya baterai pergi
+
+Baterai menghasilkan <InlineMath math="EI" />, dan lampu hanya mendapat **<InlineMath math="24\text{ W}" /> miliknya**:
+
+<BlockMath math="\begin{aligned}
+P_{\text{baterai}} &= EI=18\times2{,}0=36\text{ W}\\
+\frac{P_{\text{lampu}}}{P_{\text{baterai}}} &= \frac{24}{36}=0{,}67=67\%
+\end{aligned}" />
+
+Grafik di bawah membagi <InlineMath math="36\text{ W}" /> ke tiga hambatan. Lihat batang terpendek, yaitu bagian baterai sendiri.
 
 <Chart
   title={<>Ke Mana <InlineMath math="36\text{ W}" /> Baterai Pergi</>}
@@ -13,12 +45,25 @@ Pada nilai nominalnya lampu mengambil <InlineMath math="24 \div 12 = 2{,}0" /> A
   description={<>Pada <InlineMath math="2{,}0\text{ A}" /> baterai menghasilkan <InlineMath math="36\text{ W}" />. Lampu mengambil <InlineMath math="24\text{ W}" />, reostat <InlineMath math="8\text{ W}" /> dan baterai sendiri <InlineMath math="4\text{ W}" />.</>}
 />
 
-Baterai menghasilkan <InlineMath math="EI = 18 \times 2{,}0 = 36" /> W, dan lampu mendapat <InlineMath math="24" /> W darinya: <InlineMath math="24 \div 36 = 67\%" />. Sisanya memanaskan reostat dan baterai **itu sendiri**.
+Reostat mengambil <InlineMath math="8\text{ W}" /> dan baterai membuang <InlineMath math="4\text{ W}" /> di dalam dirinya, jadi **dua kerugian** membentuk sepertiga yang hilang.
 
-**Reostat dihubung singkat**: hanya <InlineMath math="6{,}0\,\Omega" /> lampu dan <InlineMath math="1{,}0\,\Omega" /> baterai yang tersisa, jadi <InlineMath math="I = 18 \div 7{,}0 = 2{,}57" /> A dan lampu mengambil <InlineMath math="2{,}57^2 \times 6{,}0 = 40" /> W, jauh di atas nilai nominalnya, kemungkinan cukup untuk memutusnya.
+## Saat reostat dihubung singkat
 
-# Kenapa pilihan lain salah
+Hanya lampu dan hambatan dalam yang tersisa, jadi **arus naik** dan lampu mengambil lebih dari nilai nominalnya:
 
-- <InlineMath math="3{,}0\,\Omega" /> dan <InlineMath math="54\text{ W}" /> melupakan **hambatan dalam** baterai, yang tetap membatasi arus saat reostat dihubung singkat.
-- <InlineMath math="75\%" /> hanya menghitung kerugian reostat dan melupakan <InlineMath math="4" /> W yang terbuang di dalam baterai.
-- Nilai nominal lampu tidak menetapkan dayanya: dengan hambatan rangkaian yang lebih kecil arus naik, begitu juga dayanya.
+<BlockMath math="\begin{aligned}
+I' &= \frac{18}{6{,}0+1{,}0}=2{,}571\text{ A}\\
+P' &= I'^2R_{\text{lampu}}=2{,}571^2\times6{,}0=39{,}7\text{ W}\approx40\text{ W}
+\end{aligned}" />
+
+Nilai itu jauh di atas <InlineMath math="24\text{ W}" /> milik lampu, kemungkinan cukup untuk memutus filamennya.
+
+## Jawaban yang melewatkan satu hambatan
+
+- <InlineMath math="3{,}0\,\Omega" /> dan <InlineMath math="54\text{ W}" /> melupakan **hambatan dalam** baterai, yang tetap membatasi arus setelah hubung singkat.
+- <InlineMath math="75\%" /> hanya menghitung kerugian di reostat dan melupakan <InlineMath math="4\text{ W}" /> yang terbuang di dalam baterai.
+- Tetap <InlineMath math="24\text{ W}" /> menganggap nilai nominal itu tetap, padahal hambatan rangkaian yang lebih kecil menaikkan arus dan daya.
+
+# Jawaban
+
+Hambatan reostat adalah **<InlineMath math="2{,}0\,\Omega" />, <InlineMath math="67\%" /> daya baterai sampai ke lampu, dan lampu mengambil sekitar <InlineMath math="40\text{ W}" /> setelah reostat dihubung singkat**.

@@ -1,6 +1,20 @@
-This car stays in the building from Saturday evening to Monday morning, so it passes 00.00 <InlineMath math="2" /> times. The plan: **cut the stay at every 00.00**, work out each part's fee with its cap, then add the overnight fees.
+# Given
 
-# Three parking parts
+- **Parking duration**: enters on Saturday at 19.25 and exits on Monday at 08.10, crossing 00.00 <InlineMath math="2" /> times.
+- **Per-part fee rules**: <InlineMath math="\text{Rp}6{,}000.00" /> for the first hour, <InlineMath math="\text{Rp}4{,}000.00" /> for each next hour, capped at <InlineMath math="\text{Rp}30{,}000.00" /> per part, with every started hour billed in full.
+- **Midnight and overnight rules**: the stay splits at each 00.00 and adds an uncapped <InlineMath math="\text{Rp}10{,}000.00" /> overnight fee per midnight crossed.
+
+# Asked
+
+How many thousand rupiah is the total fee the driver must pay, including overnight fees?
+
+# Solution
+
+> The thirty-thousand cap applies to each calendar-day part on its own, while both overnight fees stack in full on top of the capped parts.
+
+This car stays in the building from Saturday evening to Monday morning, so it passes 00.00 <InlineMath math="2" /> times. **Cut the stay at every 00.00**, work out each part's fee with its cap, then add the overnight fees.
+
+## Three parking parts
 
 The midnight rule cuts the stay at 00.00 on Sunday and at 00.00 on Monday. That gives **<InlineMath math="3" /> parts charged separately**, each one like a new stay.
 
@@ -12,7 +26,7 @@ The midnight rule cuts the stay at 00.00 on Sunday and at 00.00 on Monday. That 
 
 Any extra minutes start a new hour, because the started-hour rule charges per started hour.
 
-# The fee of each part
+## The fee of each part
 
 A part that counts as <InlineMath math="k" /> hours costs <InlineMath math="6{,}000+4{,}000(k-1)" /> rupiah, but **at most <InlineMath math="\text{Rp}30{,}000" /> per part**.
 
@@ -38,7 +52,9 @@ The chart below compares each part's fee before and after the <InlineMath math="
   valueLabel="Fee (rupiah)"
 />
 
-# Overnight fees and the total
+The biggest reduction falls on the full <InlineMath math="24" />-hour Sunday block, yet Monday's <InlineMath math="9" />-hour stay also hits the <InlineMath math="\text{Rp}30{,}000" /> ceiling.
+
+## Overnight fees and the total
 
 The car is in the building at 00.00 <InlineMath math="2" /> times, so the overnight fees are <InlineMath math="2\cdot\text{Rp}10{,}000" />. The overnight rule says **the overnight fee isn't capped**, so it's added in full.
 
@@ -47,10 +63,12 @@ The car is in the building at 00.00 <InlineMath math="2" /> times, so the overni
 &= 102{,}000\text{ rupiah}
 \end{aligned}" />
 
-# Check the result
+## Check the result
 
 Try **checking against an upper bound**. The three parts cost at most <InlineMath math="3\cdot30{,}000=90{,}000" />, plus <InlineMath math="20{,}000" /> for the nights, so the total is at most <InlineMath math="110{,}000" />. The result <InlineMath math="102{,}000" /> is below that bound, and the gap of <InlineMath math="8{,}000" /> comes exactly from the Saturday part, which is <InlineMath math="8{,}000" /> under its cap.
 
 A few common slips: forgetting the cap on the Monday part gives <InlineMath math="110" /> thousand, forgetting the overnight fees gives <InlineMath math="82" /> thousand, and forgetting every cap gives <InlineMath math="178" /> thousand.
 
-So the total fee to pay is <InlineMath math="102" /> thousand rupiah.
+# Answer
+
+**The total parking fee to pay, including overnight fees, is <InlineMath math="102" /> thousand rupiah**.

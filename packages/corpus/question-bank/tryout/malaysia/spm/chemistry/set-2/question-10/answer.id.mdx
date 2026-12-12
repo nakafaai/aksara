@@ -1,25 +1,72 @@
-# Cari tabung tempat satu pereaksi habis, lalu bandingkan mol di sana
+# Diketahui
 
-Endapan berhenti bertambah **begitu ion iodida habis**. Baca di mana itu terjadi, lalu bandingkan mol kedua ion di titik itu.
+**Campuran <InlineMath math="1{,}52\text{ g}" /> amonium klorida dan natrium klorida** dipanaskan dengan **<InlineMath math="50{,}0\text{ cm}^3" /> natrium hidroksida <InlineMath math="0{,}500\text{ mol dm}^{-3}" />** sampai seluruh amonia terusir. **Sisa natrium hidroksida membutuhkan <InlineMath math="15{,}0\text{ cm}^3" />** asam klorida <InlineMath math="0{,}500\text{ mol dm}^{-3}" />. Sampel yang sama dilarutkan dan **seluruh kloridanya** diendapkan oleh perak nitrat berlebih. Volume molar <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Tinggi Endapan di Tiap Tabung Reaksi</>}
-  bars="apart"
-  categories={["Tabung 1", "Tabung 2", "Tabung 3", "Tabung 4", "Tabung 5", "Tabung 6"]}
-  series={[
-    { label: "Tinggi endapan (cm)", mark: "bar", values: [1.0, 2.0, 2.0, 2.0, 2.0, 2.0] },
-  ]}
-  valueLabel="Tinggi endapan (cm)"
-  description={<>Tinggi di tabung <InlineMath math="1" /> sampai <InlineMath math="6" />: <InlineMath math="1{,}0" />, <InlineMath math="2{,}0" />, <InlineMath math="2{,}0" />, <InlineMath math="2{,}0" />, <InlineMath math="2{,}0" />, dan <InlineMath math="2{,}0\text{ cm}" />.</>}
+# Ditanyakan
+
+Persentase amonium klorida dalam campuran, volume amonia yang terusir pada kondisi kamar, dan massa perak klorida yang mengendap.
+
+# Penyelesaian
+
+Bayangkan kamu ingin tahu berapa yang dibelanjakan temanmu dengan menghitung kembalian dari selembar uang yang nilainya diketahui. Kamu tidak melihat barang yang dibeli, tetapi nilai uang dikurangi kembalian memberikannya. **Titran asam adalah kembaliannya**, dan ion amonium adalah barang yang dibayar natrium hidroksida.
+
+> Dalam titrasi balik, bagian sampel adalah pereaksi yang ditambahkan dikurangi pereaksi yang tersisa, bukan titrannya sendiri.
+
+## Mengukur amonium lewat sisanya
+
+Diagram alir berikut menunjukkan ke mana <InlineMath math="25{,}0\text{ mmol}" /> natrium hidroksida pergi. Ikuti dua cabang yang keluar dari kotak paling atas.
+
+<Mermaid
+  title={<>Ke mana natrium hidroksida pergi</>}
+  description={<>Basanya terbagi antara ion amonium dan asam yang mengukur sisanya. Klorida dari kedua garam bertemu perak nitrat di sampel kedua.</>}
+  chart={`
+    flowchart TD
+      N0["25,0 mmol NaOH"]
+      N1["17,5 mmol dipakai NH₄⁺"]
+      N2["Sisa 7,50 mmol: 15,0 cm³ HCl"]
+      N3["17,5 mmol NH₃: 420 cm³"]
+      N4["0,936 g NH₄Cl, 0,584 g NaCl"]
+      N5["27,48 mmol Cl⁻: 3,94 g AgCl"]
+      N0 --> N1
+      N0 --> N2
+      N1 --> N3
+      N1 --> N4
+      N4 --> N5
+  `}
 />
 
-- Tingginya berhenti naik di tabung <InlineMath math="2" />, jadi <InlineMath math="2{,}0\text{ cm}^3" /> larutan nitrat logam tepat menghabiskan iodida.
-- Mol <InlineMath math="\text{M}^{x+}" />: <InlineMath math="0{,}50 \times \dfrac{2{,}0}{1000} = 0{,}0010\text{ mol}" />.
-- Mol <InlineMath math="\text{I}^-" />: <InlineMath math="0{,}50 \times \dfrac{6{,}0}{1000} = 0{,}0030\text{ mol}" />.
-- Perbandingan <InlineMath math="\text{M} : \text{I} = 1 : 3" />, jadi endapannya <InlineMath math="\text{MI}_3" />, dan agar seimbang dengan tiga <InlineMath math="\text{I}^-" /> ionnya harus <InlineMath math="\text{M}^{3+}" />.
+Asam yang terpakai sama dengan natrium hidroksida yang tersisa, jadi **ion amonium mengambil selisihnya**. Jumlah itu menentukan garam dan gas sekaligus:
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+n(\text{NaOH})&=0{,}500\times0{,}0500=0{,}0250\text{ mol}\\
+n(\text{NaOH})'&=0{,}500\times0{,}0150=0{,}00750\text{ mol}\\
+n(\text{NH}_4^+)&=0{,}0250-0{,}00750=0{,}0175\text{ mol}\\
+m(\text{NH}_4\text{Cl})&=0{,}0175\times53{,}5=0{,}936\text{ g}\\
+\frac{0{,}936}{1{,}52}\times100\%&=61{,}6\%\\
+V(\text{NH}_3)&=0{,}0175\times24\,000=420\text{ cm}^3
+\end{aligned}" />
 
-- <InlineMath math="\text{MI}" /> butuh <InlineMath math="6{,}0\text{ cm}^3" />, dan tingginya akan naik sampai tabung <InlineMath math="6" />.
-- <InlineMath math="\text{MI}_2" /> butuh <InlineMath math="3{,}0\text{ cm}^3" />, **membaca tinggi tabung kedua seakan belum penuh**.
-- <InlineMath math="\text{M}_2\text{I}_3" /> punya perbandingan <InlineMath math="2 : 3" />, yang butuh <InlineMath math="4{,}0\text{ cm}^3" />.
+Setiap ion amonium melepaskan tepat satu molekul amonia, jadi gas dan amonium punya jumlah mol yang sama.
+
+## Kedua garam membawa klorida
+
+Sisa campuran adalah natrium klorida. Perak nitrat mengambil **setiap ion klorida, apa pun kation yang membawanya**:
+
+<BlockMath math="\begin{aligned}
+m(\text{NaCl})&=1{,}52-0{,}936=0{,}584\text{ g}\\
+n(\text{NaCl})&=\frac{0{,}584}{58{,}5}=0{,}00998\text{ mol}\\
+n(\text{Cl}^-)&=0{,}0175+0{,}00998=0{,}02748\text{ mol}\\
+m(\text{AgCl})&=0{,}02748\times143{,}5=3{,}94\text{ g}
+\end{aligned}" />
+
+Membulatkan <InlineMath math="0{,}00998" /> menjadi <InlineMath math="0{,}0100" /> terlalu awal mendorong hasilnya ke <InlineMath math="3{,}95\text{ g}" />, jadi simpan angka tambahan itu sampai langkah terakhir.
+
+## Bacaan yang kehilangan sebagian sampel
+
+- <InlineMath math="26{,}4\%" /> bersama <InlineMath math="180\text{ cm}^3" /> dan <InlineMath math="3{,}82\text{ g}" /> menganggap **titran asam sebagai amoniumnya sendiri**, yaitu kembalian dan bukan jumlah yang dibelanjakan.
+- <InlineMath math="840\text{ cm}^3" /> **menggandakan amonia**, seolah setiap ion amonium melepaskan dua molekul.
+- <InlineMath math="2{,}51\text{ g}" /> hanya menghitung **klorida dari amonium klorida** dan melewatkan natrium klorida.
+
+# Jawaban
+
+Campuran itu mengandung **<InlineMath math="61{,}6\%" /> amonium klorida**, **<InlineMath math="420\text{ cm}^3" /> amonia** terusir, dan **<InlineMath math="3{,}94\text{ g}" /> perak klorida** mengendap.

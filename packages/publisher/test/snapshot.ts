@@ -1,6 +1,7 @@
+import { NodeServices } from "@effect/platform-node";
 import { ItemFamilyIdSchema } from "@nakafa/aksara-contracts/assessment/identity";
+import type { AssessmentRow } from "@nakafa/aksara-contracts/assessment/snapshot";
 import {
-  type AssessmentRow,
   digestAssessmentRows,
   hashAssessmentRow,
   makeAssessmentSnapshot,
@@ -14,15 +15,13 @@ import {
   ACTIVE_APP_LOCALES,
   AppLocaleSchema,
 } from "@nakafa/aksara-contracts/locale";
+import type { QuranSnapshotRow } from "@nakafa/aksara-contracts/quran/snapshot/row";
 import {
   QuranSearchRowSchema,
-  type QuranSnapshotRow,
   QuranSnapshotRowSchema,
 } from "@nakafa/aksara-contracts/quran/snapshot/row";
-import {
-  type QuranSnapshot,
-  QuranSnapshotSchema,
-} from "@nakafa/aksara-contracts/quran/snapshot/spec";
+import type { QuranSnapshot } from "@nakafa/aksara-contracts/quran/snapshot/spec";
+import { QuranSnapshotSchema } from "@nakafa/aksara-contracts/quran/snapshot/spec";
 import { quranSourceFileCount } from "@nakafa/aksara-contracts/quran/source";
 import {
   QURAN_SURAH_COUNT,
@@ -32,14 +31,15 @@ import type {
   ContentSnapshotManifest,
   ContentSnapshotRow,
 } from "@nakafa/aksara-contracts/release/snapshot/data";
+import type { ContentSnapshotSet } from "@nakafa/aksara-contracts/release/snapshot/spec";
 import {
-  type ContentSnapshotSet,
   inheritContentSnapshots,
   replaceContentSnapshot,
 } from "@nakafa/aksara-contracts/release/snapshot/spec";
 import { prepareProgramSnapshot } from "@nakafa/aksara-corpus/program/snapshot";
 import { Effect, Stream } from "effect";
 import { materialGraph } from "#test/graph";
+import { CHECKOUT_ROOT } from "#test/root";
 
 export interface AssessmentFixture {
   readonly manifest: Extract<
@@ -202,7 +202,9 @@ export const makeProgramSnapshotFixture: (
 ) => Effect.Effect<ProgramFixture, ProgramFixtureError> = Effect.fn(
   "AksaraPublisherTest.makeProgramSnapshotFixture"
 )(function* (previous: ContentSnapshotSet = inheritContentSnapshots(null)) {
-  const prepared = yield* prepareProgramSnapshot();
+  const prepared = yield* prepareProgramSnapshot({
+    checkoutRoot: CHECKOUT_ROOT,
+  }).pipe(Effect.provide(NodeServices.layer));
   const snapshot: ProgramFixture["snapshot"] = {
     family: "program",
     manifest: prepared.manifest,

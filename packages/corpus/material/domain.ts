@@ -1,11 +1,6 @@
-import {
-  APP_LOCALE_CODES,
-  type AppLocale,
-} from "@nakafa/aksara-contracts/locale";
-import {
-  type MaterialDomain,
-  MaterialDomainSchema,
-} from "@nakafa/aksara-contracts/material/domain";
+import { APP_LOCALE_CODES } from "@nakafa/aksara-contracts/locale";
+import type { MaterialDomain } from "@nakafa/aksara-contracts/material/domain";
+import { MaterialDomainSchema } from "@nakafa/aksara-contracts/material/domain";
 import { ProgramNavigationIconKeySchema } from "@nakafa/aksara-contracts/program/spec";
 import { RendererDomainSchema } from "@nakafa/aksara-contracts/renderer/domain";
 import {
@@ -16,10 +11,7 @@ import {
   Option,
   Schema,
 } from "effect";
-import {
-  localizedSourceMapSchema,
-  sourceLocaleValue,
-} from "#corpus/locale/source";
+import { localizedSourceMapSchema } from "#corpus/locale/source";
 import { PublicRouteSegmentSchema } from "#corpus/route/schema";
 
 /** One reviewed material domain and its physical renderer and public routes. */
@@ -132,7 +124,10 @@ export const decodeMaterialDomains = Effect.fn(
         continue;
       }
       const identity = `${appLocaleCode}\0${routeSlug}`;
-      const owner = Option.getOrUndefined(MutableHashMap.get(routes, identity));
+      const owner = routes.pipe(
+        MutableHashMap.get(identity),
+        Option.getOrUndefined
+      );
       if (owner) {
         return yield* new MaterialDomainConflictError({
           code: "route",
@@ -164,11 +159,3 @@ export const requireMaterialDomain = Effect.fn(
   }
   return descriptor.value;
 });
-
-/** Reads one descriptor's localized public route segment. */
-export function materialDomainRoute(
-  descriptor: MaterialDomainDescriptor,
-  appLocale: AppLocale
-) {
-  return sourceLocaleValue(descriptor.routeSlugs, appLocale);
-}

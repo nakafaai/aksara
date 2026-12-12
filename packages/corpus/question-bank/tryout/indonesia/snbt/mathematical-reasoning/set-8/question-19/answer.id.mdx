@@ -1,12 +1,26 @@
-Kamu mencari peluang dua donor **saling dapat memberi darah**, artinya pemberian harus cocok ke dua arah. Rencananya: cari tahu kapan kecocokan dua arah itu mungkin, hitung pasangan yang memenuhi, lalu bagi dengan banyak semua pasangan.
+# Diketahui
 
-# Kapan dua orang saling cocok
+Dua donor berbeda dipilih acak dari <InlineMath math="40" /> donor dengan rincian <InlineMath math="9" /> donor <InlineMath math="\mathrm{A}^+" />, <InlineMath math="8" /> donor <InlineMath math="\mathrm{B}^+" />, <InlineMath math="3" /> donor <InlineMath math="\mathrm{AB}^+" />, <InlineMath math="14" /> donor <InlineMath math="\mathrm{O}^+" />, <InlineMath math="1" /> donor <InlineMath math="\mathrm{A}^-" />, <InlineMath math="2" /> donor <InlineMath math="\mathrm{B}^-" />, <InlineMath math="1" /> donor <InlineMath math="\mathrm{AB}^-" />, dan <InlineMath math="2" /> donor <InlineMath math="\mathrm{O}^-" />.
 
-Lihat syarat ABO lebih dulu. Donor O dapat memberi kepada pasien A, tetapi donor A tidak dapat memberi kepada pasien O. Begitu juga A dan B ke AB, sedangkan AB tidak bisa kembali ke A atau B. Golongan A dan B bahkan tidak cocok ke arah mana pun. Jadi **dua golongan ABO yang berbeda tidak pernah cocok ke dua arah**, dan kedua orang harus bergolongan ABO sama.
+Syarat yang diminta adalah **kecocokan dua arah** menurut aturan ABO dan rhesus.
+
+# Ditanyakan
+
+Berapa peluang kedua donor yang terpilih saling dapat memberikan darah?
+
+# Penyelesaian
+
+> Tentukan dulu kapan dua orang bisa saling memberi darah dalam dua arah sekaligus, lalu hitung banyaknya pasangan yang memenuhi syarat itu dan bagi dengan total semua pasangan donor.
+
+## Kapan dua orang saling cocok
+
+Lihat syarat ABO lebih dulu. Donor O dapat memberi kepada pasien A, tetapi donor A tidak dapat memberi kepada pasien O. Begitu juga A dan B ke AB, sedangkan AB tidak bisa kembali ke A atau B.
+
+Golongan A dan B bahkan tidak cocok ke arah mana pun. Jadi **dua golongan ABO yang berbeda tidak pernah cocok ke dua arah**, dan kedua orang harus bergolongan ABO sama.
 
 Syarat rhesus bekerja dengan cara yang sama. Rhesus negatif dapat memberi kepada rhesus positif, tetapi tidak sebaliknya. Jadi rhesusnya juga harus sama. Kesimpulannya, dua donor saling cocok tepat ketika golongan darahnya persis sama.
 
-# Menghitung pasangan
+## Menghitung pasangan
 
 Banyak cara memilih dua donor dari <InlineMath math="40" /> donor, tanpa memperhatikan urutan, adalah <InlineMath math="\binom{40}{2}=780" />. Pasangan dengan golongan sama dihitung per golongan:
 
@@ -32,13 +46,17 @@ Grafik berikut menghitung pasangan bergolongan sama untuk setiap golongan. **Gol
   valueLabel="Banyak pasangan"
 />
 
-# Pilihan yang keliru
+Dominasi batang <InlineMath math="\mathrm{O}^+" /> (<InlineMath math="91" /> pasangan) terjadi karena banyak pasangan tumbuh kuadratik terhadap banyak donor di satu golongan, sehingga totalnya terkumpul menjadi <InlineMath math="160" /> pasangan.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain memakai **syarat atau cara hitung yang salah**.
 
 - <InlineMath math="\tfrac{607}{780}" /> membaca syaratnya sebagai cocok ke paling sedikit satu arah. Ada <InlineMath math="607" /> pasangan yang cocok ke salah satu arah, padahal soal meminta kedua arah sekaligus.
-- <InlineMath math="\tfrac{48}{65}" /> hanya meminta rhesus sama, <InlineMath math="\tfrac{\binom{34}{2}+\binom{6}{2}}{780}=\tfrac{576}{780}" />, dan lupa syarat ABO.
+- <InlineMath math="\tfrac{48}{65}" /> hanya meminta rhesus sama dari <InlineMath math="34" /> donor positif dan <InlineMath math="6" /> donor negatif, menghasilkan <InlineMath math="\tfrac{576}{780}" />, dan lupa syarat ABO.
 - <InlineMath math="\tfrac{16}{39}" /> menghitung pasangan berurutan di pembilang, <InlineMath math="320" />, tetapi pasangan tanpa urutan di penyebut, <InlineMath math="780" />.
 - <InlineMath math="\tfrac{18}{65}" /> hanya meminta golongan ABO sama, <InlineMath math="\tfrac{216}{780}" />, dan lupa syarat rhesus.
 
-Jadi, peluang kedua donor saling dapat memberikan darah adalah <InlineMath math="\tfrac{8}{39}" />.
+# Jawaban
+
+**Peluang kedua donor saling dapat memberikan darah adalah <InlineMath math="\tfrac{8}{39}" />**.

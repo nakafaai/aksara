@@ -1,0 +1,111 @@
+export const metadata = {
+  title: "Fisi dan Fusi Nuklir",
+  description:
+    "Ubah defek massa menjadi energi, ikuti fisi uranium-235 dan reaksi berantai di dalam reaktor, lalu lihat cara fusi menyalakan Matahari.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Inti",
+};
+
+## Massa Menjadi Energi
+
+Pada setiap reaksi inti yang melepaskan energi, hasil reaksinya sedikit **lebih ringan** daripada pereaksinya. Persamaan Einstein mengubah defek massa itu menjadi energi:
+
+<BlockMath math="E = \Delta m\,c^2" />
+
+Di sini <InlineMath math="c" /> bernilai <InlineMath math="3{,}00 \times 10^8\text{ m s}^{-1}" />. Massa inti biasanya ditulis dalam **satuan massa atom**, jadi ubah dengan <InlineMath math="1\text{ u} = 1{,}66 \times 10^{-27}\text{ kg}" /> sebelum menghitung joule. Jalan pintasnya, satu satuan massa atom setara dengan <InlineMath math="931{,}5\text{ MeV}" />.
+
+Karena <InlineMath math="c^2" /> sangat besar, massa yang kecil menyimpan **energi yang sangat besar**. Satu kilogram massa setara dengan <InlineMath math="9 \times 10^{16}\text{ J}" />, lebih banyak daripada energi yang dihasilkan pembangkit listrik besar dalam setahun.
+
+## Membelah Uranium
+
+Pada **fisi nuklir**, inti berat membelah menjadi dua inti yang lebih ringan. Uranium-235 menyerap neutron lambat, menjadi tidak stabil, lalu membelah sambil melepaskan energi dan dua atau tiga neutron baru:
+
+<BlockMath math="{}^{235}_{92}\mathrm{U} + {}^{1}_{0}n \rightarrow {}^{141}_{56}\mathrm{Ba} + {}^{92}_{36}\mathrm{Kr} + 3\,{}^{1}_{0}n + \text{energi}" />
+
+Bandingkan massa total sebelum dan sesudah pembelahan di lab berikut.
+
+<FissionLab
+  title={<>Defek Massa pada Fisi Uranium-235</>}
+  description={
+    <>
+      Satu neutron lambat membelah uranium-235 menjadi barium-141, kripton-92,
+      dan tiga neutron, mengubah <InlineMath math="0{,}1859\text{ u}" /> menjadi
+      energi.
+    </>
+  }
+  labels={{
+    defect: <>Defek massa</>,
+    energy: <>Energi dilepaskan</>,
+    kilograms: <>Defek massa dalam kg</>,
+    viewLabel: "Inti uranium-235 membelah menjadi barium-141, kripton-92, dan tiga neutron",
+  }}
+  fragments={[140.9144, 91.9262]}
+  lightSpeed={3e8}
+  neutron={1.0087}
+  parent={235.0439}
+  released={3}
+  unit={1.66e-27}
+/>
+
+Hasil reaksinya sekitar <InlineMath math="0{,}19\text{ u}" /> lebih ringan daripada pereaksinya. Satu fisi karena itu melepaskan sekitar <InlineMath math="2{,}8 \times 10^{-11}\text{ J}" />, atau <InlineMath math="173\text{ MeV}" />. Nilai itu **jutaan kali lebih besar** daripada satu reaksi kimia, misalnya pembakaran satu molekul metana. Pecahan inti terlempar dengan kelajuan tinggi, dan energi kinetiknya menjadi panas di dalam bahan bakar.
+
+## Reaksi Berantai
+
+Neutron yang dilepaskan oleh satu fisi dapat membelah inti uranium lain. **Reaksi berantai** ini bisa tetap stabil atau tumbuh tak terkendali, bergantung pada berapa banyak neutron yang memicu fisi baru. Reaktor menjaga rantai itu tetap terkendali, sedangkan senjata nuklir dirancang agar tumbuh tanpa batas.
+
+### Faktor Pengali
+
+Jika rata-rata <InlineMath math="k" /> neutron dari setiap fisi memicu fisi lain, generasi ke-<InlineMath math="g" /> berisi <InlineMath math="k^g" /> fisi. Ubah <InlineMath math="k" /> di bawah untuk membandingkan keluaran stabil dengan pertumbuhan tak terkendali.
+
+<MathVisual
+  title={<>Jumlah Fisi dalam Reaksi Berantai</>}
+  description={
+    <>
+      Jumlah fisi pada generasi <InlineMath math="g" /> untuk faktor pelipat{" "}
+      <InlineMath math="k" />, melonjak hingga <InlineMath math="1024" /> pada
+      generasi sepuluh saat <InlineMath math="k" /> bernilai dua.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 2, value: 1.5, step: 0.05, label: "k" },
+      { name: "g", min: 0, max: 10, value: 10, step: 1, label: "g" },
+    ],
+    objects: [
+      { id: "chain", kind: "function", appearance: "primary", formula: "k^x", domain: { min: 0, max: 10 } },
+      { id: "now", kind: "marker", x: "g", y: "k^g", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "fissions", formula: "k^g" },
+    ],
+  }}
+  labels={{
+    k: <>Faktor neutron <InlineMath math="k" /></>,
+    g: <>Generasi <InlineMath math="g" /></>,
+    fissions: <>Jumlah fisi</>,
+  }}
+/>
+
+Dengan <InlineMath math="k = 1" />, jumlah fisi tetap, dan itulah yang dibutuhkan pembangkit listrik. Dengan <InlineMath math="k = 2" />, sepuluh generasi sudah menghasilkan <InlineMath math="1024" /> fisi, dan **reaksinya lepas kendali**.
+
+### Di Dalam Reaktor
+
+**Moderator** seperti air atau grafit memperlambat neutron cepat agar mudah ditangkap uranium-235. **Batang kendali** dari boron atau kadmium menyerap kelebihan neutron dan menjaga <InlineMath math="k" /> tetap satu. Pendingin membawa panas ke ketel uap, dan uapnya memutar turbin.
+
+Bahan bakar bekas tetap radioaktif selama ribuan tahun dan harus disimpan dengan aman. Dinding beton tebal di sekeliling teras reaktor menyerap radiasi agar pekerja tetap aman.
+
+## Menggabungkan Inti Ringan
+
+Pada **fusi nuklir**, dua inti ringan bergabung membentuk inti yang lebih berat. Deuterium dan tritium bergabung menjadi helium-4 dan sebuah neutron sambil melepaskan <InlineMath math="17{,}6\text{ MeV}" />:
+
+<BlockMath math="{}^{2}_{1}\mathrm{H} + {}^{3}_{1}\mathrm{H} \rightarrow {}^{4}_{2}\mathrm{He} + {}^{1}_{0}n + \text{energi}" />
+
+> Fusi hanya terjadi pada suhu jutaan kelvin, ketika inti bergerak cukup cepat untuk mengatasi gaya tolak listrik di antara mereka.
+
+Matahari menggabungkan hidrogen menjadi helium di intinya dan kehilangan sekitar <InlineMath math="4 \times 10^{9}\text{ kg}" /> massa setiap sekon sebagai energi pancaran. Para insinyur masih berusaha membangun **reaktor fusi** di Bumi, karena menahan plasma sepanas itu sangat sulit.
+
+Hasilnya akan sepadan, sebab deuterium bisa diambil dari air laut dan fusi menyisakan limbah berumur panjang yang jauh lebih sedikit daripada fisi.

@@ -1,6 +1,18 @@
-Each statement needs its own test. The plan: write the cost of all three packages for a <InlineMath math="3" />-day rental as a formula in the total distance <InlineMath math="x" /> km, then use that formula for the first, second and fourth statements. The third statement compares two rental lengths, so **the discount and the allowance have to be recomputed** for each one.
+# Given
 
-# Cost formulas for three days
+A renter compares Package A (<InlineMath math="\text{Rp}200{,}000" /> per day plus <InlineMath math="\text{Rp}1{,}500" /> per km), Package B (<InlineMath math="\text{Rp}350{,}000" /> per day, <InlineMath math="150\text{ km}" /> per day allowance, and <InlineMath math="\text{Rp}3{,}000" /> per excess km), and Package C (<InlineMath math="\text{Rp}500{,}000" /> per day unlimited). Three statements test a **short <InlineMath math="3" />-day rental** (no discount), while the third compares **<InlineMath math="4" />-day and <InlineMath math="5" />-day Package B rentals** for <InlineMath math="700\text{ km}" /> with the <InlineMath math="20\%" /> discount starting at <InlineMath math="5" /> days.
+
+# Asked
+
+Whether each of the four cost-comparison statements is true or false.
+
+# Solution
+
+> Turn the three-day package costs into distance functions first, because the single crossing point of all three lines settles three of the four statements together.
+
+To test each claim cleanly, write the <InlineMath math="3" />-day formulas in terms of total distance <InlineMath math="x" /> km for the first, second, and fourth statements. For the third statement, **recompute both the discount and the allowance** for each rental length.
+
+## Cost formulas for three days
 
 A <InlineMath math="3" />-day rental is below <InlineMath math="5" /> days, so there's no discount. Package B's allowance is <InlineMath math="3\times150=450\text{ km}" />. **Package B only charges for distance once the total passes** <InlineMath math="450\text{ km}" />, so its formula has two pieces:
 
@@ -25,7 +37,9 @@ The chart below draws all three formulas for distances from <InlineMath math="0"
   valueLabel="Cost (rupiah)"
 />
 
-# The first statement
+Look between <InlineMath math="450\text{ km}" /> and <InlineMath math="600\text{ km}" /> on the graph: Package B still sits below Package C there, and only past <InlineMath math="600\text{ km}" /> does Package B overtake Package A to become the highest line.
+
+## The first statement
 
 Above the allowance, compare <InlineMath math="A(x)" /> with the second piece of <InlineMath math="B(x)" />:
 
@@ -35,9 +49,16 @@ Above the allowance, compare <InlineMath math="A(x)" /> with the second piece of
 x &> 600
 \end{aligned}" />
 
-So **for distances above** <InlineMath math="600\text{ km}" />, Package A is cheaper than Package B. For example, at <InlineMath math="700\text{ km}" /> Package A costs <InlineMath math="600{,}000+1{,}050{,}000=1{,}650{,}000" /> while Package B costs <InlineMath math="1{,}050{,}000+750{,}000=1{,}800{,}000" />. The first statement only compares Package A with Package B, so it's **true** even though Package C is cheaper still.
+So **for distances above** <InlineMath math="600\text{ km}" />, Package A is cheaper than Package B. At <InlineMath math="700\text{ km}" />, for instance, the two costs are:
 
-# The second statement
+<BlockMath math="\begin{aligned}
+A(700) &= 600{,}000+1{,}050{,}000=1{,}650{,}000\\
+B(700) &= 1{,}050{,}000+750{,}000=1{,}800{,}000
+\end{aligned}" />
+
+The first statement only compares Package A with Package B, so it's **true** even though Package C is cheaper still.
+
+## The second statement
 
 The word "pasti" (for sure) means one failing case is enough to reject it. Take <InlineMath math="x=500" />, which is more than <InlineMath math="450" />:
 
@@ -46,9 +67,16 @@ B(500) &= 1{,}050{,}000+3{,}000\times50=1{,}200{,}000\\
 A(500) &= 600{,}000+1{,}500\times500=1{,}350{,}000
 \end{aligned}" />
 
-Package B at <InlineMath math="1{,}200{,}000" /> beats Package C at <InlineMath math="1{,}500{,}000" />. Package B only loses to Package C when <InlineMath math="3{,}000x-300{,}000>1{,}500{,}000" />, that is, when <InlineMath math="x>600" />. So **going past the allowance doesn't yet make Package C the cheapest**, and the second statement is **false**.
+Package B at <InlineMath math="1{,}200{,}000" /> beats Package C at <InlineMath math="1{,}500{,}000" />. Package B only loses to Package C when the inequality below holds:
 
-# The third statement
+<BlockMath math="\begin{aligned}
+3{,}000x-300{,}000 &> 1{,}500{,}000\\
+x &> 600
+\end{aligned}" />
+
+So **going past the allowance doesn't yet make Package C the cheapest**, and the second statement is **false**.
+
+## The third statement
 
 A <InlineMath math="4" />-day rental has no discount and an allowance of <InlineMath math="600\text{ km}" />. A <InlineMath math="5" />-day rental gets the discount and an allowance of <InlineMath math="750\text{ km}" />:
 
@@ -59,7 +87,7 @@ B_{5\text{ days}} &= 0.8\times5\times350{,}000+0=1{,}400{,}000
 
 The <InlineMath math="20\%" /> discount makes the day charge for <InlineMath math="5" /> days equal to the charge for <InlineMath math="4" /> days, because <InlineMath math="0.8\times5=4" />. The fifth day also **adds** <InlineMath math="150\text{ km}" /> **of allowance**, so the excess disappears. The third statement is **true**.
 
-# The fourth statement
+## The fourth statement
 
 Put <InlineMath math="x=600" /> into the <InlineMath math="3" />-day formulas:
 
@@ -71,4 +99,6 @@ C(600) &= 1{,}500{,}000
 
 All three are **exactly the same**, so the fourth statement is **true**. This fits the first two statements: right at <InlineMath math="600\text{ km}" />, both Package A and Package B catch up with Package C.
 
-So the first statement is true, the second is false, the third is true, and the fourth is true.
+# Answer
+
+The verdicts for the four statements in order are **True, False, True, and True**.

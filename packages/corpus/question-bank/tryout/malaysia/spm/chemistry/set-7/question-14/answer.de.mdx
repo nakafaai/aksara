@@ -1,6 +1,37 @@
-# Die Probe auf das Feld hochrechnen, für das Carbonat halbieren und dann die Verunreinigung des Kalksteins berücksichtigen
+# Gegeben
 
-Das Feld ist das <InlineMath math="2{,}0\times10^8" />-Fache der Probe, enthält also <InlineMath math="4{,}0\times10^4\text{ mol}" /> Wasserstoffionen. **Jedes Carbonation nimmt zwei Wasserstoffionen auf**, also braucht es <InlineMath math="2{,}0\times10^4\text{ mol}" /> Calciumcarbonat, <InlineMath math="2{,}00" /> Tonnen. **Der Kalkstein ist nur zu <InlineMath math="80\%" /> Carbonat**, also muss mehr Kalkstein gestreut werden.
+Das Feld hat **<InlineMath math="2{,}0\times10^6\text{ kg}" /> Oberboden**, und eine **Probe von <InlineMath math="10{,}0\text{ g}" /> enthält Säure entsprechend <InlineMath math="2{,}0\times10^{-4}\text{ mol}" /> Wasserstoffionen**. Der Agrarkalk besteht zu **<InlineMath math="80\%" /> aus Calciumcarbonat** nach Masse, und jedes Carbonat neutralisiert zwei Wasserstoffionen. <InlineMath math="\text{C}=12" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Ca}=40" />.
+
+# Gesucht
+
+Die Masse an Agrarkalk, die das Feld neutralisiert.
+
+# Lösung
+
+Ein Koch probiert einen Löffel Suppe und salzt dann den ganzen Topf. Der Löffel verrät, **wie salzig jeder Löffel ist**, und die Größe des Topfs rechnet das hoch. Die kleine Bodenprobe spielt hier den Löffel, das Feld den Topf, und der Kalk muss zusätzlich seine eigene Verunreinigung mitschleppen.
+
+> Nur das Calciumcarbonat im Kalk neutralisiert Säure, also teil die Masse an reinem Carbonat durch seinen Anteil im Gestein, um die Masse an Gestein zu erhalten.
+
+## Von der Probe zum Feld
+
+Rechne das Feld in Gramm um und **skalier die Säure im Verhältnis der Massen**:
+
+<BlockMath math="\begin{aligned}
+m(\text{Feld})&=2{,}0\times10^6\times1000=2{,}0\times10^9\text{ g}\\
+n(\text{H}^+)&=2{,}0\times10^{-4}\times\frac{2{,}0\times10^9}{10{,}0}=4{,}0\times10^4\text{ mol}
+\end{aligned}" />
+
+## Von der Säure zum Kalk
+
+Jedes Carbonat nimmt **zwei Wasserstoffionen** auf, und nur <InlineMath math="80\%" /> des Gesteins sind Carbonat:
+
+<BlockMath math="\begin{aligned}
+n(\text{CaCO}_3)&=\frac{4{,}0\times10^4}{2}=2{,}0\times10^4\text{ mol}\\
+m(\text{CaCO}_3)&=2{,}0\times10^4\times100=2{,}0\times10^6\text{ g}=2{,}00\text{ t}\\
+m(\text{Kalk})&=\frac{2{,}00}{0{,}80}=2{,}50\text{ t}
+\end{aligned}" />
+
+Das Diagramm unten vergleicht das benötigte Calciumcarbonat mit dem Kalk, der es enthält. Prüf, welcher Balken höher ist und um wie viel.
 
 <Chart
   title={<>Masse für das Feld</>}
@@ -13,13 +44,14 @@ Das Feld ist das <InlineMath math="2{,}0\times10^8" />-Fache der Probe, enthält
   valueLabel="Masse (t)"
 />
 
-<BlockMath math="\begin{aligned}
-n(\text{H}^+)&=2{,}0\times10^{-4}\times\tfrac{2{,}0\times10^9}{10{,}0}=4{,}0\times10^4\text{ mol}\Rightarrow n(\text{CaCO}_3)=2{,}0\times10^4\text{ mol}\\
-m&=\tfrac{2{,}0\times10^4\times100}{0{,}80}=2{,}50\times10^6\text{ g}=2{,}50\text{ t}
-\end{aligned}" />
+Der Kalkbalken ist höher, denn **das Gestein trägt auch die Verunreinigung**. Das reine Carbonat macht vier Fünftel des Kalks aus, passend zu den <InlineMath math="80\%" />.
 
-# Warum die anderen Antworten falsch sind
+## Fehler bei Hochrechnung und Reinheit
 
-- <InlineMath math="2{,}00" /> Tonnen sind nur das Calciumcarbonat. **Der Kalkstein ist nur zu <InlineMath math="80\%" /> Carbonat**.
-- <InlineMath math="1{,}60" /> Tonnen multiplizieren mit <InlineMath math="0{,}80" />, statt zu teilen, als neutralisierte die Verunreinigung mit.
-- <InlineMath math="5{,}00" /> Tonnen rechnen mit einem Wasserstoffion je Carbonat. **Jedes Carbonat nimmt zwei auf**.
+- <InlineMath math="2{,}00" /> Tonnen sind nur das Calciumcarbonat, doch **der Kalk besteht nur zu <InlineMath math="80\%" /> aus Carbonat**.
+- <InlineMath math="1{,}60" /> Tonnen multipliziert mit <InlineMath math="0{,}80" />, statt zu teilen, als würde auch die Verunreinigung Säure neutralisieren.
+- <InlineMath math="5{,}00" /> Tonnen gibt jedem Carbonat nur ein Wasserstoffion, obwohl jedes Carbonat zwei aufnimmt.
+
+# Antwort
+
+Der Landwirt braucht **<InlineMath math="2{,}50" /> Tonnen Agrarkalk**.

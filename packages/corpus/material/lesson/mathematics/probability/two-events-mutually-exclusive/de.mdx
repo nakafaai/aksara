@@ -1,17 +1,19 @@
 export const metadata = {
   title: "Unvereinbare Ereignisse",
-  description: "Zwei Ereignisse sind unvereinbar, wenn sie nicht zusammen eintreten können, also P(A ∪ B) = P(A) + P(B). Lerne die Merkmale und übe mit zwei Würfeln.",
+  description: "Zwei unvereinbare Ereignisse treten nie zusammen ein, daher addierst du ihre Wahrscheinlichkeiten direkt. Lerne Merkmale, Gegenereignis und Würfelbeispiele.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-11-08",
   subject: "Wahrscheinlichkeit",
 };
 
-## Unvereinbare Ereignisse und ihre Additionsregel
+## Addieren bei leerem Schnitt
 
 Zwei Ereignisse <InlineMath math="A" /> und <InlineMath math="B" /> sind **unvereinbar**, wenn sie bei einem Versuch nicht zusammen eintreten können. Ihre Schnittmenge ist leer, <InlineMath math="A \cap B = \varnothing" />, also gilt <InlineMath math="P(A \cap B) = 0" />. Für unvereinbare Ereignisse ist die Wahrscheinlichkeit von <InlineMath math="A" /> oder <InlineMath math="B" /> einfach die Summe:
 
 <BlockMath math="P(A \cup B) = P(A) + P(B)" />
+
+Das Venn-Diagramm unten legt <InlineMath math="A = \{1, 2\}" /> und <InlineMath math="B = \{5, 6\}" /> in zwei getrennte Kreise, die sich nicht berühren.
 
 <MathVisual
   title={<>Ein Venn-Diagramm zweier unvereinbarer Ereignisse</>}
@@ -56,11 +58,19 @@ Zwei Ereignisse <InlineMath math="A" /> und <InlineMath math="B" /> sind **unver
   }}
 />
 
-Bei diesem Würfel ist <InlineMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{4}{6} = \frac{2}{3}" />. Probe durch Aufzählen: <InlineMath math="A \cup B = \{1, 2, 5, 6\}" /> enthält <InlineMath math="4" /> der <InlineMath math="6" /> Ergebnisse.
+Weil beide Kreise vollständig getrennt bleiben, zählt jeder Punkt genau einmal, sodass du die Wahrscheinlichkeiten direkt addierst:
 
-## Unvereinbare Ereignisse erkennen
+<BlockMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{4}{6} = \frac{2}{3}" />
 
-Stell dir eine Frage: Gibt es ein Ergebnis, das **beide Ereignisse zugleich** erfüllt? Gibt es keines, sind die Ereignisse unvereinbar. Jedes Zufallsexperiment in dieser Tabelle hat gleichwahrscheinliche Grundergebnisse.
+Zähle die vier Augenzahlen direkt nach: die Vereinigung <InlineMath math="A \cup B = \{1, 2, 5, 6\}" /> umfasst exakt <InlineMath math="4" /> von <InlineMath math="6" /> Würfelseiten.
+
+## Erkennen und Additionsbeweis
+
+Bevor du zwei Wahrscheinlichkeiten direkt addierst, prüfst du, ob **ihre Schnittmenge leer bleibt**. Beim Zählen der Ergebnisse siehst du, warum dann kein Ergebnis in beiden Summanden steckt.
+
+### Leeren Schnitt prüfen
+
+Stell dir eine Frage: Gibt es ein Ergebnis, das **beide Ereignisse zugleich** erfüllt? Gibt es keines, sind die Ereignisse unvereinbar. Jedes Zufallsexperiment in dieser Tabelle hat gleich wahrscheinliche Grundergebnisse.
 
 | Zufallsexperiment | Zwei Ereignisse | Wahrscheinlichkeit der Vereinigung |
 | --- | --- | --- |
@@ -70,23 +80,41 @@ Stell dir eine Frage: Gibt es ein Ergebnis, das **beide Ereignisse zugleich** er
 | Spielkarten | König oder Dame | <InlineMath math="\frac4{52}+\frac4{52}=\frac2{13}" /> |
 | Spielkarten | Rot oder Kreuz | <InlineMath math="\frac{26}{52}+\frac{13}{52}=\frac34" /> |
 
-Die letzte Zeile ist unvereinbar, weil alle Kreuzkarten schwarz sind. Rote Karten und Könige sind dagegen **nicht** unvereinbar, weil Herzkönig und Karokönig zu beiden gehören. Für solche Ereignisse gilt der [Additionssatz für vereinbare Ereignisse](/de/faecher/mathematik/wahrscheinlichkeit/zwei-vereinbare-ereignisse).
+Die letzte Zeile ist unvereinbar, weil alle Kreuzkarten schwarz sind. Rote Karten und Könige sind dagegen **nicht** unvereinbar, weil Herzkönig und Karokönig zu beiden gehören. Für überlappende Ereignisse gilt der [Additionssatz für vereinbare Ereignisse](/de/faecher/mathematik/wahrscheinlichkeit/zwei-vereinbare-ereignisse).
 
-## Warum die Wahrscheinlichkeiten einfach addiert werden dürfen
+### Warum Anzahlen addieren
 
-Für zwei Ereignisse mit leerer Schnittmenge gilt immer <InlineMath math="P(A \cup B) = P(A) + P(B)" />, weil kein Ergebnis doppelt gezählt wird. Bei einem Ergebnisraum mit gleichwahrscheinlichen Ergebnissen kannst du den Grund direkt abzählen: Die Anzahl der Elemente der Vereinigung ist die Summe der Anzahlen beider Ereignisse.
+Für zwei Ereignisse mit leerer Schnittmenge gilt immer <InlineMath math="P(A \cup B) = P(A) + P(B)" />, weil kein Ergebnis doppelt gezählt wird. Bei gleich wahrscheinlichen Ergebnissen ergibt sich die Anzahl der Vereinigung direkt als Summe beider Einzelanzahlen:
 
 <BlockMath math="n(A \cup B) = n(A) + n(B) \quad\Longrightarrow\quad P(A \cup B) = \frac{n(A) + n(B)}{n(\Omega)} = P(A) + P(B)" />
 
-Diese Regel ist ein Sonderfall des allgemeinen [Additionssatzes](/de/faecher/mathematik/wahrscheinlichkeit/additionssatz) <InlineMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" /> mit <InlineMath math="P(A \cap B) = 0" />. Sie gilt auch für mehr als zwei Ereignisse, sofern **je zwei von ihnen unvereinbar sind**: <InlineMath math="P(A_1 \cup A_2 \cup A_3) = P(A_1) + P(A_2) + P(A_3)" />.
+Diese Regel ist ein Sonderfall des allgemeinen [Additionssatzes](/de/faecher/mathematik/wahrscheinlichkeit/additionssatz) mit <InlineMath math="P(A \cap B) = 0" /> und überträgt sich auf drei Ereignisse, sofern **je zwei von ihnen unvereinbar sind**:
 
-## Ein Ereignis und sein Gegenereignis
+<MathContainer>
+  <BlockMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" />
+  <BlockMath math="P(A_1 \cup A_2 \cup A_3) = P(A_1) + P(A_2) + P(A_3)" />
+</MathContainer>
 
-Ein Ereignis <InlineMath math="A" /> und sein Gegenereignis <InlineMath math="\overline{A}" /> (nicht <InlineMath math="A" />) sind immer unvereinbar, und **zusammen ergeben sie den ganzen Ergebnisraum**. Daher gilt <InlineMath math="P(A) + P(\overline{A}) = P(\Omega) = 1" />, also
+> Direktes Addieren verlangt eine leere Schnittmenge für jedes Ereignispaar. Sobald nur ein Ergebnis zwei Bedingungen gleichzeitig erfüllt, zählt einfaches Addieren zu hoch.
 
-<BlockMath math="P(\overline{A}) = 1 - P(A)" />
+## Gegenereignis und Würfel
 
-Die Regel für das Gegenereignis spart Arbeit, wenn das gesuchte Ereignis viele Ergebnisse hat. Die Wahrscheinlichkeit, dass ein Würfel keine <InlineMath math="6" /> zeigt, ist <InlineMath math="1 - \frac{1}{6} = \frac{5}{6}" />, ohne fünf Wahrscheinlichkeiten zu addieren. Probe durch Aufzählen: Die Ergebnisse außer <InlineMath math="6" /> sind <InlineMath math="\{1, 2, 3, 4, 5\}" />, also <InlineMath math="5" /> von <InlineMath math="6" /> Ergebnissen.
+Zwei unmittelbare Anwendungen unvereinbarer Ereignisse begegnen dir beim **Gegenereignis** eines einzelnen Wurfs und bei getrennten Augensummen zweier Würfel, weil beide Fälle den Ergebnisraum sauber ohne Überschneidung zerlegen.
+
+### Ereignis und Komplement
+
+Ein Ereignis <InlineMath math="A" /> und sein Gegenereignis <InlineMath math="\overline{A}" /> (nicht <InlineMath math="A" />) sind immer unvereinbar, und **zusammen füllen sie den ganzen Ergebnisraum**. Daraus folgt die Regel für das Gegenereignis:
+
+<MathContainer>
+  <BlockMath math="P(A) + P(\overline{A}) = P(\Omega) = 1" />
+  <BlockMath math="P(\overline{A}) = 1 - P(A)" />
+</MathContainer>
+
+Die Gegenwahrscheinlichkeit spart Rechenschritte, sobald das gesuchte Ereignis viele Ergebnisse umfasst. Statt fünf Brüche zu addieren, berechnest du die Wahrscheinlichkeit, dass ein Würfel keine <InlineMath math="6" /> zeigt, in einer Zeile:
+
+<BlockMath math="P(\text{keine } 6) = 1 - \frac{1}{6} = \frac{5}{6}" />
+
+Die Ergebnisse außer <InlineMath math="6" /> sind <InlineMath math="\{1, 2, 3, 4, 5\}" />, genau <InlineMath math="5" /> von <InlineMath math="6" /> Seiten. Das Diagramm unten zeigt, wie ein Kreis und sein Außenbereich den gesamten Ergebnisraum überschneidungsfrei teilen.
 
 <MathVisual
   title={<>Ein Ereignis A und sein Gegenereignis</>}
@@ -128,13 +156,17 @@ Die Regel für das Gegenereignis spart Arbeit, wenn das gesuchte Ereignis viele 
   }}
 />
 
-## Beispiel mit der Augensumme zweier Würfel
+Kreis <InlineMath math="A" /> hält nur die <InlineMath math="6" />, während die fünf Punkte außerhalb das restliche Rechteck <InlineMath math="\Omega" /> ausfüllen. Keine Augenzahl liegt doppelt, und keine fehlt außerhalb des Rahmens.
 
-Zwei Würfel werden zusammen geworfen. Bestimme die Wahrscheinlichkeit, dass die Augensumme <InlineMath math="7" /> oder <InlineMath math="11" /> ist.
+### Summe Sieben oder Elf
 
-Der Ergebnisraum hat <InlineMath math="6 \times 6 = 36" /> gleich wahrscheinliche Paare. Die Summe <InlineMath math="7" /> entsteht aus <InlineMath math="6" /> Paaren, die Summe <InlineMath math="11" /> aus <InlineMath math="2" /> Paaren. Ein Wurf kann nicht zugleich <InlineMath math="7" /> und <InlineMath math="11" /> ergeben, also sind die Ereignisse **unvereinbar**:
+Zwei Würfel werden zusammen geworfen, und du bestimmst die Wahrscheinlichkeit für die Augensumme <InlineMath math="7" /> oder <InlineMath math="11" />. Der Ergebnisraum umfasst <InlineMath math="6 \times 6 = 36" /> gleich wahrscheinliche Paare, davon <InlineMath math="6" /> Paare mit Summe <InlineMath math="7" /> und <InlineMath math="2" /> Paare mit Summe <InlineMath math="11" />.
+
+Ein Wurf kann nicht zugleich <InlineMath math="7" /> und <InlineMath math="11" /> ergeben, also sind beide Ereignisse **unvereinbar**:
 
 <BlockMath math="P(7 \text{ oder } 11) = \frac{6}{36} + \frac{2}{36} = \frac{8}{36} = \frac{2}{9}" />
+
+Das Raster unten zeichnet beide Gruppen als zwei parallele Strecken, die sich nirgends schneiden.
 
 <MathVisual
   title={<>Würfelpaare mit der Augensumme <InlineMath math="7" /> oder <InlineMath math="11" /></>}
@@ -166,15 +198,15 @@ Der Ergebnisraum hat <InlineMath math="6 \times 6 = 36" /> gleich wahrscheinlich
   }}
 />
 
-Probe durch Aufzählen. Die Summe <InlineMath math="7" /> entsteht aus <InlineMath math="(1, 6)" />, <InlineMath math="(2, 5)" />, <InlineMath math="(3, 4)" />, <InlineMath math="(4, 3)" />, <InlineMath math="(5, 2)" />, <InlineMath math="(6, 1)" />, die Summe <InlineMath math="11" /> aus <InlineMath math="(5, 6)" />, <InlineMath math="(6, 5)" />. Kein Paar steht in beiden Listen, und insgesamt sind es <InlineMath math="8" /> von <InlineMath math="36" /> Paaren.
+Prüfe jedes Paar auf den beiden Linien: die Summe <InlineMath math="7" /> entsteht aus <InlineMath math="(1, 6)" />, <InlineMath math="(2, 5)" />, <InlineMath math="(3, 4)" />, <InlineMath math="(4, 3)" />, <InlineMath math="(5, 2)" />, <InlineMath math="(6, 1)" />, die Summe <InlineMath math="11" /> aus <InlineMath math="(5, 6)" /> und <InlineMath math="(6, 5)" />. Beide Strecken bleiben getrennt und liefern genau <InlineMath math="8" /> von <InlineMath math="36" /> Paaren.
 
-## Unvereinbar ist nicht dasselbe wie unabhängig
+## Unvereinbar statt unabhängig
 
-Die Begriffe unvereinbar und unabhängig werden oft verwechselt. **Unvereinbar** heißt, dass die Ereignisse nicht zusammen eintreten können. [Unabhängig](/de/faecher/mathematik/kombinatorik/unabhaengige-ereignisse) ist durch <InlineMath math="P(A \cap B) = P(A)\,P(B)" /> festgelegt. Ist <InlineMath math="P(A) > 0" />, heißt das, dass das Eintreten von <InlineMath math="A" /> die Wahrscheinlichkeit von <InlineMath math="B" /> nicht ändert.
+Die Begriffe unvereinbar und unabhängig werden oft verwechselt. **Unvereinbar** heißt, dass zwei Ereignisse nicht zusammen eintreten können, während [unabhängig](/de/faecher/mathematik/kombinatorik/unabhaengige-ereignisse) durch <InlineMath math="P(A \cap B) = P(A)\,P(B)" /> festgelegt ist. Bei <InlineMath math="P(A) > 0" /> bedeutet Unabhängigkeit, dass das Eintreten von <InlineMath math="A" /> die Wahrscheinlichkeit von <InlineMath math="B" /> unverändert lässt.
 
-Ist <InlineMath math="P(A) > 0" /> und <InlineMath math="P(B) > 0" />, können unvereinbare Ereignisse **nicht** unabhängig sein. Ihre Schnittmenge hat die Wahrscheinlichkeit <InlineMath math="0" />, während <InlineMath math="P(A)\,P(B) > 0" /> ist. Weißt du beim Würfel, dass <InlineMath math="A" /> eingetreten ist, gilt für die bedingte Wahrscheinlichkeit <InlineMath math="P(B \mid A) = 0" />, während <InlineMath math="P(B) = \frac{1}{3}" /> ist. Die Ereignisse beeinflussen sich also.
+Sind <InlineMath math="P(A) > 0" /> und <InlineMath math="P(B) > 0" />, können unvereinbare Ereignisse **nicht** unabhängig sein. Ihre Schnittmenge hat die Wahrscheinlichkeit <InlineMath math="0" />, während <InlineMath math="P(A)\,P(B) > 0" /> gilt. Weißt du beim Würfelbeispiel oben, dass <InlineMath math="A" /> eingetreten ist, sinkt <InlineMath math="P(B \mid A) = 0" />, obwohl <InlineMath math="P(B)" /> den Wert <InlineMath math="\frac{1}{3}" /> hat. Beide Ereignisse beeinflussen einander stark.
 
-## Typische Fehler
+Achte auf diese häufigen Denkfehler und ihre schnelle Kontrolle:
 
 | Fehler | Warum er scheitert | So prüfst du |
 | --- | --- | --- |
@@ -184,32 +216,39 @@ Ist <InlineMath math="P(A) > 0" /> und <InlineMath math="P(B) > 0" />, können u
 | Drei Ereignisse addieren, die nur teilweise unvereinbar sind | Die Summenregel verlangt, dass je zwei unvereinbar sind | Prüfe alle Paare, nicht nur eines |
 | Eine Wahrscheinlichkeit der Vereinigung über <InlineMath math="1" /> erhalten | Das zeigt, dass Wahrscheinlichkeiten sich überschneidender Ereignisse addiert wurden und die Schnittmenge doppelt zählt | Unvereinbare Ereignisse ergeben nie eine Summe über <InlineMath math="1" /> |
 
-## Übungsaufgaben
+## Rechnen mit Würfel und Karte
 
-Stelle zuerst sicher, dass die Schnittmenge leer ist, und **prüfe deine Antwort durch Aufzählen der Ergebnisse**.
+Wende die Summenregel auf diese vier Fälle an. Stelle zuerst sicher, dass die Schnittmenge leer ist, und **prüfe deine Antwort durch Aufzählen der Ergebnisse**.
 
 1. Ein Würfel wird einmal geworfen mit <InlineMath math="A = \{1, 2\}" /> und <InlineMath math="B = \{5, 6\}" />. Bestimme <InlineMath math="P(A \cup B)" /> und die Wahrscheinlichkeit, dass keines der beiden Ereignisse eintritt.
-
-2. Aus <InlineMath math="52" /> Spielkarten wird eine Karte gezogen. Bestimme die Wahrscheinlichkeit, einen König oder eine Dame zu ziehen.
-
+2. Du ziehst zufällig eine Karte aus einem vollen Blatt mit <InlineMath math="52" /> Spielkarten. Bestimme die Wahrscheinlichkeit, einen König oder eine Dame zu ziehen.
 3. Zwei Würfel werden geworfen. Bestimme die Wahrscheinlichkeit, dass die Augensumme <InlineMath math="2" /> oder <InlineMath math="12" /> ist.
-
 4. Die Ereignisse <InlineMath math="A" /> und <InlineMath math="B" /> sind unvereinbar mit <InlineMath math="P(A) = 0{,}3" /> und <InlineMath math="P(B) = 0{,}5" />. Bestimme <InlineMath math="P(A \cup B)" />, die Wahrscheinlichkeit, dass keines eintritt, und ob sie unabhängig sind.
 
-### Lösungen
+**Aufgabe 1**. Da sich <InlineMath math="A" /> und <InlineMath math="B" /> nicht überschneiden, addierst du direkt. Außerhalb der Vereinigung liegen <InlineMath math="\{3, 4\}" />, passend zur Gegenwahrscheinlichkeit:
 
-**Aufgabe 1**. Die Schnittmenge ist leer, also <InlineMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{2}{3}" />. Die Ergebnisse außerhalb von <InlineMath math="A \cup B" /> sind <InlineMath math="\{3, 4\}" />, also tritt mit der Wahrscheinlichkeit <InlineMath math="\frac{2}{6} = \frac{1}{3}" /> keines der beiden Ereignisse ein. Probe mit dem Gegenereignis: <InlineMath math="1 - \frac{2}{3} = \frac{1}{3}" />.
+<MathContainer>
+  <BlockMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{2}{3}" />
+  <BlockMath math="P(\overline{A \cup B}) = 1 - \frac{2}{3} = \frac{1}{3}" />
+</MathContainer>
 
-**Aufgabe 2**. Eine Karte kann nicht zugleich König und Dame sein, also
+**Aufgabe 2**. Eine Karte kann nicht zugleich König und Dame sein, daher gilt:
 
 <BlockMath math="P = \frac{4}{52} + \frac{4}{52} = \frac{8}{52} = \frac{2}{13}" />
 
-Probe: <InlineMath math="8" /> Karten passen, die <InlineMath math="4" /> Könige und die <InlineMath math="4" /> Damen.
+Prüfe die Kartenanzahl: genau <InlineMath math="8" /> Karten passen, die <InlineMath math="4" /> Könige und die <InlineMath math="4" /> Damen.
 
 **Aufgabe 3**. Die Summe <InlineMath math="2" /> entsteht nur aus <InlineMath math="(1, 1)" /> und die Summe <InlineMath math="12" /> nur aus <InlineMath math="(6, 6)" />. Die Ereignisse sind unvereinbar:
 
 <BlockMath math="P = \frac{1}{36} + \frac{1}{36} = \frac{2}{36} = \frac{1}{18}" />
 
-Probe: <InlineMath math="2" /> der <InlineMath math="36" /> Paare passen.
+Genau <InlineMath math="2" /> der <InlineMath math="36" /> Paare erfüllen die Bedingung.
 
-**Aufgabe 4**. Da sie unvereinbar sind, gilt <InlineMath math="P(A \cup B) = 0{,}3 + 0{,}5 = 0{,}8" />, und keines tritt mit der Wahrscheinlichkeit <InlineMath math="1 - 0{,}8 = 0{,}2" /> ein. Sie sind **nicht unabhängig**, denn <InlineMath math="P(A \cap B) = 0" />, während <InlineMath math="P(A)\,P(B) = 0{,}15" /> ist. Probe: <InlineMath math="0{,}8 + 0{,}2 = 1" />.
+**Aufgabe 4**. Weil sie unvereinbar sind, berechnest du Vereinigung und Gegenereignis direkt:
+
+<MathContainer>
+  <BlockMath math="P(A \cup B) = 0{,}3 + 0{,}5 = 0{,}8" />
+  <BlockMath math="P(\overline{A \cup B}) = 1 - 0{,}8 = 0{,}2" />
+</MathContainer>
+
+Beide Ereignisse sind **nicht unabhängig**, denn <InlineMath math="P(A \cap B) = 0" />, während <InlineMath math="P(A)\,P(B) = 0{,}15" /> ist. Die Probe <InlineMath math="0{,}8 + 0{,}2 = 1" /> deckt den gesamten Ergebnisraum ab.

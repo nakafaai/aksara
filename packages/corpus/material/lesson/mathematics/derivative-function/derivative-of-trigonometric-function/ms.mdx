@@ -7,13 +7,13 @@ export const metadata = {
     subject: "Pembezaan",
 };
 
-## Mengapa Terbitan Trigonometri Menggunakan Radian
+## Sebab Radian Diperlukan
 
 Fungsi trigonometri menggunakan [petua hasil tambah, petua hasil darab, petua hasil bahagi dan petua rantai](/ms/subjek/matematik/pembezaan/petua-pembezaan) yang sama seperti fungsi algebra. Yang berubah ialah set terbitan asas yang menjadi titik permulaan kita.
 
-Rumus-rumus di bawah menganggap sudut diukur dalam **radian**. Jika sudut diukur dalam darjah, petua rantai akan menghasilkan faktor tambahan <InlineMath math="\pi/180" />.
+Rumus-rumus di bawah menganggap sudut diukur dalam **radian**. Dalam unit radian, saiz sudut sama tepat dengan panjang lengkok pada bulatan unit, jadi sudut yang sangat kecil hampir sama dengan nilai sinusnya dan mengekalkan terbitan sinus dengan bersih sebagai <InlineMath math="\cos x" />. Jika sudut diukur dalam darjah, petua rantai akan membawa faktor skala tambahan <InlineMath math="\pi/180" /> setiap kali kamu membezakan fungsi trigonometri.
 
-## Terbitan Trigonometri Asas
+## Enam Rumus Asas Trigonometri
 
 Rumus bagi sinus dan kosinus <Highlight>diperoleh daripada [takrif had bagi terbitan](/ms/subjek/matematik/pembezaan/terbitan-sebagai-kadar-perubahan)</Highlight>. Empat rumus yang lain kemudiannya boleh diterbitkan daripada identiti trigonometri bersama petua hasil darab atau petua hasil bahagi.
 
@@ -28,7 +28,11 @@ Jadual ini memasangkan setiap fungsi dengan terbitannya dan syarat supaya fungsi
 | <InlineMath math="\sec x" /> | <InlineMath math="\sec x\tan x" /> | <InlineMath math="\cos x\ne0" /> |
 | <InlineMath math="\csc x" /> | <InlineMath math="-\csc x\cot x" /> | <InlineMath math="\sin x\ne0" /> |
 
-## Mengaitkan Sinus dengan Kecerunannya
+Perhatikan bahawa tangen dan sekan berkongsi syarat penyebut <InlineMath math="\cos x \ne 0" />, manakala kotangen dan kosekan tidak tertakrif apabila <InlineMath math="\sin x = 0" />. Menyemak asimptot mencancang itu sebelum membezakan mengelakkan kamu memasukkan sudut yang dikecualikan ke dalam rumus terbitan ringkas.
+
+> Setiap fungsi ko- dalam jadual ini membawa tanda negatif pada terbitannya. Kosinus, kotangen dan kosekan semuanya bermula dengan tanda tolak, manakala sinus, tangen dan sekan kekal positif.
+
+## Sinus dan Kecerunannya
 
 Untuk <InlineMath math="f(x)=\sin x" />, terbitan <InlineMath math="f'(x)=\cos x" /> memberikan **kecerunan lengkung sinus**. Pada <InlineMath math="x=0" />, kecerunan sinus ialah <InlineMath math="1" />. Pada titik maksimum sinus, <InlineMath math="x=\pi/2" />, kecerunannya menjadi <InlineMath math="0" />.
 
@@ -40,7 +44,7 @@ Untuk <InlineMath math="f(x)=\sin x" />, terbitan <InlineMath math="f'(x)=\cos x
   chartConfig={{ value: { label: "Kecerunan sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-Pada <InlineMath math="-\pi/2<x<\pi/2" />, kosinus positif, jadi sinus menokok. Pada <InlineMath math="\pi/2<x<\pi" />, kosinus negatif, jadi sinus menyusut. **Terbitan sifar** pada titik maksimum bermaksud tangennya mengufuk.
+Antara <InlineMath math="-\pi/2" /> dengan <InlineMath math="\pi/2" />, kosinus positif, jadi sinus terus menokok. Antara <InlineMath math="\pi/2" /> dengan <InlineMath math="\pi" />, kosinus bertukar negatif, jadi sinus menyusut semula. **Terbitan sifar** pada titik maksimum bermaksud tangennya mengufuk.
 
 Bandingkan pula tinggi <InlineMath math="\sin x" /> pada sudut yang sama: <InlineMath math="0" />, <InlineMath math="\tfrac12" />, lebih kurang <InlineMath math="0.866" />, <InlineMath math="1" />, kemudian turun semula. Palang-palang ini naik tepat di tempat palang kosinus positif dan turun di tempat palang kosinus negatif.
 
@@ -52,128 +56,46 @@ Bandingkan pula tinggi <InlineMath math="\sin x" /> pada sudut yang sama: <Inlin
   chartConfig={{ value: { label: "sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Menggunakan Petua pada Fungsi Trigonometri
+Kedua-dua carta bergerak seiring di sepanjang selang. Pada <InlineMath math="x = \pi/2" />, palang sinus mencapai puncaknya <InlineMath math="1" /> tepat ketika palang kosinus menyentuh sifar.
+
+## Petua pada Trigonometri
 
 Contoh-contoh di bawah menggabungkan rumus ini dengan petua pembezaan yang sudah kamu kenal. Kenal pasti petua luar dahulu, kemudian **bezakan sudutnya** dan darabkan, kerana terbitan bagi <InlineMath math="\sin u" /> ialah <InlineMath math="\cos u" /> didarab dengan terbitan bagi <InlineMath math="u" />.
 
-### Gabungan Algebra dan Trigonometri
+### Tambah dengan Algebra
 
-Cari terbitan bagi <InlineMath math="y = 2 \sin x + 5x" />.
-
-**Penyelesaian**:
-
-Kita boleh membezakan fungsi ini sebutan demi sebutan menggunakan petua hasil tambah.
+Mulakan dengan <InlineMath math="y = 2 \sin x + 5x" />. Bezakan setiap sebutannya secara berasingan menggunakan **petua hasil tambah**.
 
 <MathContainer>
-    <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
-    <BlockMath math="y' = 2(\cos x) + 5(1)" />
-    <BlockMath math="y' = 2 \cos x + 5" />
+  <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
+  <BlockMath math="y' = 2(\cos x) + 5(1)" />
+  <BlockMath math="y' = 2 \cos x + 5" />
 </MathContainer>
 
-### Menggunakan Petua Hasil Darab
-
-Cari terbitan bagi <InlineMath math="y = 2 \sin x \tan x" />.
-
-**Penyelesaian**:
-
-Gunakan petua hasil darab <InlineMath math="y' = u'v + uv'" />.
-
-Biar <InlineMath math="u = 2 \sin x" /> dan <InlineMath math="v = \tan x" />.
-
-Maka <InlineMath math="u' = 2 \cos x" /> dan <InlineMath math="v' = \sec^2 x" />.
+Langkah yang sama turut sesuai untuk penolakan, seperti <InlineMath math="f(x) = 4x^3 - 5 \cos x" />. Berhati-hati dengan tanda negatif berganda ketika membezakan <InlineMath math="-5 \cos x" />.
 
 <MathContainer>
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
+  <BlockMath math="f'(x) = \frac{d}{dx}(4x^3) - 5\frac{d}{dx}(\cos x)" />
+  <BlockMath math="f'(x) = 12x^2 - 5(-\sin x) = 12x^2 + 5 \sin x" />
 </MathContainer>
 
-### Menggunakan Petua Hasil Bahagi
+### Darab Sinus dan Tangen
 
-Pada domainnya, <InlineMath math="\sin x \ne 0" />, cari terbitan bagi <InlineMath math="y = \frac{1 + \cos x}{\sin x}" />.
-
-**Penyelesaian**:
-
-Gunakan petua hasil bahagi <InlineMath math="y' = \frac{u'v - uv'}{v^2}" />.
-
-Biar <InlineMath math="u = 1 + \cos x" /> dan <InlineMath math="v = \sin x" />.
-
-Maka <InlineMath math="u' = -\sin x" /> dan <InlineMath math="v' = \cos x" />.
-
-Kira pengangka dahulu:
+Seterusnya, bezakan <InlineMath math="y = 2 \sin x \tan x" /> menggunakan **petua hasil darab** <InlineMath math="y' = u'v + uv'" />. Tetapkan <InlineMath math="u = 2 \sin x" /> dan <InlineMath math="v = \tan x" />, supaya <InlineMath math="u' = 2 \cos x" /> dan <InlineMath math="v' = \sec^2 x" />.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
-
-  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
-  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
-  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
 </MathContainer>
-    Gunakan identiti Pythagoras:
 
-<BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
-    Faktorkan ungkapan itu:
+Gunakan petua hasil darab yang sama pada <InlineMath math="f(x) = \sin x \cos x" /> dengan <InlineMath math="u = \sin x" /> dan <InlineMath math="v = \cos x" />, yang memberikan <InlineMath math="u' = \cos x" /> dan <InlineMath math="v' = -\sin x" />.
 
 <MathContainer>
-  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
-  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+  <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) + (\sin x)(-\sin x) \\ &amp;= \cos^2 x - \sin^2 x \\ &amp;= \cos(2x) \end{aligned}" />
 </MathContainer>
 
-Rumus yang sudah dipermudahkan ini sah hanya pada domain asal, jadi nilai dengan <InlineMath math="\sin x=0" /> tetap dikecualikan walaupun ungkapan akhir itu nampak tertakrif di situ.
-
-## Latihan
-
-Setiap soalan meminta terbitan pertama bagi satu ungkapan trigonometri, dan **soalan kedua ialah hasil darab**. Pilih petua yang sepadan dengan strukturnya.
-
-1. Cari terbitan pertama bagi <InlineMath math="f(x) = 4x^3 - 5 \cos x" />.
-2. Cari terbitan pertama bagi <InlineMath math="f(x) = \sin x \cos x" />.
-
-### Kunci Jawapan
-
-1.  **Penyelesaian**:
-
-    Gunakan petua penolakan untuk membezakan setiap sebutan secara berasingan.
-
-    **Langkah 1**: Bezakan sebutan pertama
-
-    Dengan petua kuasa, terbitan bagi <InlineMath math="4x^3" /> ialah <InlineMath math="3 \cdot 4x^{3-1} = 12x^2" />.
-
-    **Langkah 2**: Bezakan sebutan kedua
-
-    Terbitan bagi <InlineMath math="-5 \cos x" /> ialah <InlineMath math="-5(-\sin x) = 5 \sin x" />.
-
-    **Langkah 3**: Gabungkan hasilnya
-
-    <BlockMath math="f'(x) = 12x^2 + 5 \sin x" />
-
-    Jadi, terbitan bagi fungsi itu ialah <InlineMath math="12x^2 + 5 \sin x" />.
-
-2.  **Penyelesaian**:
-
-    Gunakan petua hasil darab, <InlineMath math="f'(x) = u'v + uv'" />.
-
-    **Langkah 1**: Tentukan <InlineMath math="u" />, <InlineMath math="v" />, <InlineMath math="u'" /> dan <InlineMath math="v'" />
-
-    Biar <InlineMath math="u = \sin x" /> dan <InlineMath math="v = \cos x" />.
-
-    Maka, <InlineMath math="u' = \cos x" /> dan <InlineMath math="v' = -\sin x" />.
-
-    **Langkah 2**: Gunakan Petua Hasil Darab
-
-    <MathContainer>
-        <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) \\ &amp;\quad{}+ (\sin x)(-\sin x) \end{aligned}" />
-        <BlockMath math="f'(x) = \cos^2 x - \sin^2 x" />
-    </MathContainer>
-
-    **Langkah 3**: Gunakan Identiti Trigonometri (Pilihan)
-
-    Hasil ini juga boleh dipermudahkan menggunakan identiti sudut berganda, <InlineMath math="\cos(2x) = \cos^2 x - \sin^2 x" />.
-
-    <BlockMath math="f'(x) = \cos(2x)" />
-
-    Jadi, terbitan bagi fungsi itu ialah <InlineMath math="\cos(2x)" />.
-
-Latihan 2 dalam bentuk carta: terbitan <InlineMath math="\cos 2x" /> bagi <InlineMath math="\sin x \cos x = \tfrac12 \sin 2x" /> positif sehingga <InlineMath math="x = \tfrac{\pi}{4}" /> dan negatif selepas itu, jadi <InlineMath math="\sin x \cos x" /> mencapai nilai terbesarnya, <InlineMath math="\tfrac12" />, pada <InlineMath math="\tfrac{\pi}{4}" />.
+Identiti sudut berganda meringkaskan jawapannya kepada <InlineMath math="\cos(2x)" />. Melihat palangnya dari <InlineMath math="0" /> hingga <InlineMath math="\pi/2" /> menunjukkan di mana <InlineMath math="\sin x \cos x" /> menokok dan menyusut.
 
 <BarChart
   title={<>Nilai <InlineMath math="\cos 2x" /></>}
@@ -182,3 +104,30 @@ Latihan 2 dalam bentuk carta: terbitan <InlineMath math="\cos 2x" /> bagi <Inlin
   data={[["0", 0], ["π/8", 1 / 8], ["π/4", 1 / 4], ["3π/8", 3 / 8], ["π/2", 1 / 2]].map(([name, k]) => ({ name, value: Math.round(1000 * Math.cos(2 * k * Math.PI)) / 1000 }))}
   chartConfig={{ value: { label: "cos 2x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Palang terbitan kekal positif sehingga <InlineMath math="x = \pi/4" /> dan bertukar negatif tepat selepasnya, membuktikan <InlineMath math="\sin x \cos x" /> mencapai nilai terbesarnya <InlineMath math="\tfrac12" /> pada <InlineMath math="x = \pi/4" />.
+
+### Bahagi Kosinus Sinus
+
+Pada domain <InlineMath math="\sin x \ne 0" />, bezakan **pecahan trigonometri** berikut.
+
+<BlockMath math="y = \frac{1 + \cos x}{\sin x}" />
+
+Gunakan petua hasil bahagi dengan <InlineMath math="u = 1 + \cos x" /> dan <InlineMath math="v = \sin x" />, jadi <InlineMath math="u' = -\sin x" /> dan <InlineMath math="v' = \cos x" />.
+
+<MathContainer>
+  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
+  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
+  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
+  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+</MathContainer>
+
+Gantikan <InlineMath math="\sin^2 x + \cos^2 x" /> dengan <InlineMath math="1" /> dan tukar penyebut menggunakan identiti Pythagoras, kemudian faktorkan dan mansuhkan <InlineMath math="1 + \cos x" />.
+
+<MathContainer>
+  <BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
+  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
+  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+</MathContainer>
+
+Rumus yang sudah dipermudahkan ini sah hanya pada domain asal, jadi nilai dengan <InlineMath math="\sin x = 0" /> tetap dikecualikan walaupun ungkapan akhir nampak tertakrif di situ.

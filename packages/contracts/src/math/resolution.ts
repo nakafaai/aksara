@@ -9,24 +9,21 @@ import {
   concentricRadiusCollisionPaths,
   coordinateCollisionPaths,
 } from "#contracts/math/collision";
-import {
-  pathAxes,
-  type ScenePath,
-  ScenePathSchema,
-} from "#contracts/math/coordinate";
+import type { ScenePath } from "#contracts/math/coordinate";
+import { pathAxes, ScenePathSchema } from "#contracts/math/coordinate";
 import type {
   PlaneLabelAnchor,
   PlaneMathFrame,
   PlaneMathObject,
   PlaneMathView,
 } from "#contracts/math/plane";
+import type { RenderThreshold } from "#contracts/math/precision";
 import {
   axisEnvelopePairs,
   axisSpan,
   measureUnresolved,
   polygonAltitudeUnresolved,
   quadraticCurvatureUnresolved,
-  type RenderThreshold,
   renderThreshold,
   spanUnresolved,
   visiblePathResolvable,
@@ -66,7 +63,7 @@ function uniqueIssues(issues: readonly ResolutionIssue[]) {
   for (const candidate of issues) {
     MutableHashMap.set(byPath, encodeJsonText(candidate.path), candidate);
   }
-  return Arr.fromIterable(MutableHashMap.values(byPath));
+  return byPath.pipe(MutableHashMap.values, Arr.fromIterable);
 }
 
 /** Reports one non-zero authored measure below the scene threshold. */

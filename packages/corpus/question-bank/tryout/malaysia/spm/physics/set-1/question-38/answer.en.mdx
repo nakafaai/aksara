@@ -1,31 +1,38 @@
-# Remove the background first
+# Given
 
-The counter also records background radiation, which does not decay. **Only the sample's count rate halves every half-life**, so subtract the background from both readings first.
+A Geiger-Muller counter records a **background of <InlineMath math="20" /> counts per minute**. With the sample in place it records <InlineMath math="520" /> counts per minute, and **<InlineMath math="12\text{ hours}" /> later <InlineMath math="145" /> counts per minute**.
 
-Play the lab. Take the background away from both readings first, then count how many halvings take the sample's own rate from <InlineMath math="500" /> to <InlineMath math="125" />.
+# Asked
 
-<HalfLifeCounterLab
-  title={<>Counts from the sample alone</>}
-  description={<>Background <InlineMath math="20\text{ counts min}^{-1}" />, then <InlineMath math="520" /> and, <InlineMath math="12\text{ hours}" /> later, <InlineMath math="145\text{ counts min}^{-1}" />.</>}
-  labels={{
-    end: <>Sample rate after <InlineMath math="12\text{ hours}" /></>,
-    halfLife: <>Half-life</>,
-    start: <>Sample rate at the start</>,
-    viewLabel: "A Geiger-Muller counter and a sample",
-  }}
-  background={20}
-  first={520}
-  later={145}
-  time={12}
-/>
+The half-life of the radioactive sample.
+
+# Solution
+
+A kitchen scale with an empty bowl on it does not read zero, so you **tare the scale** before you pour in the flour. A Geiger-Muller counter works the same way, with the background playing the part of the bowl.
+
+> Only the count rate from the sample halves every half-life, so subtract the background from every reading before you count halvings.
+
+## Removing the background
+
+Take <InlineMath math="20" /> counts per minute away from both readings to get **the sample's own count rate**.
 
 <BlockMath math="\begin{aligned}
 \text{start: }&520-20=500\text{ counts per minute}\\
-\text{after }12\text{ hours: }&145-20=125\text{ counts per minute}\\
-500\to250\to125:\ &2\text{ half-lives}\ \Rightarrow\ T_{1/2}=\frac{12}{2}=6.0\text{ hours}
+\text{after }12\text{ hours: }&145-20=125\text{ counts per minute}
 \end{aligned}" />
 
-Plot both count rates against time. The recorded curve levels off towards the background of <InlineMath math="20" /> counts per minute, while the corrected curve halves every <InlineMath math="6.0" /> hours.
+The sample's own rate falls from <InlineMath math="500" /> to <InlineMath math="125" /> counts per minute.
+
+## Counting the halvings
+
+Halve <InlineMath math="500" /> until you reach <InlineMath math="125" />, then share the <InlineMath math="12\text{ hours}" /> **equally among the halvings**.
+
+<BlockMath math="\begin{aligned}
+500\to250\to125&:\ 2\text{ half-lives}\\
+T_{1/2}&=\frac{12}{2}=6.0\text{ hours}
+\end{aligned}" />
+
+The graph below plots both count rates against time. Compare the recorded curve with the corrected one.
 
 <MathVisual
   title={<>Count rate with and without the background</>}
@@ -63,10 +70,33 @@ Plot both count rates against time. The recorded curve levels off towards the ba
   }}
 />
 
-The ratio is exactly <InlineMath math="\tfrac{125}{500}=\tfrac14" />, so two half-lives pass in <InlineMath math="12" /> hours. So the half-life of the sample is <InlineMath math="6.0" /> hours.
+The recorded curve levels off at the background of <InlineMath math="20" /> counts per minute, while the corrected curve halves every <InlineMath math="6.0\text{ hours}" />.
 
-# Why the other options are wrong
+Run the lab below and watch the sample's own rate once the background is removed.
 
-- <InlineMath math="6.5" /> hours uses the raw readings <InlineMath math="520" /> and <InlineMath math="145" />, which **still include the background**, so the ratio is not a quarter.
-- <InlineMath math="24" /> hours multiplies <InlineMath math="12" /> hours by the number of half-lives, when it should divide.
-- <InlineMath math="3.0" /> hours assumes four half-lives, as if the count fell to a sixteenth.
+<HalfLifeCounterLab
+  title={<>Counts from the sample alone</>}
+  description={<>Background <InlineMath math="20\text{ counts min}^{-1}" />, then <InlineMath math="520" /> and, <InlineMath math="12\text{ hours}" /> later, <InlineMath math="145\text{ counts min}^{-1}" />.</>}
+  labels={{
+    end: <>Sample rate after <InlineMath math="12\text{ hours}" /></>,
+    halfLife: <>Half-life</>,
+    start: <>Sample rate at the start</>,
+    viewLabel: "A Geiger-Muller counter and a sample",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+The sample rate falls from <InlineMath math="500" /> to <InlineMath math="125" /> counts per minute in <InlineMath math="12\text{ hours}" />, which is two half-lives of <InlineMath math="6.0\text{ hours}" /> each.
+
+## Slips with the raw readings
+
+- <InlineMath math="6.5\text{ hours}" /> uses the raw readings <InlineMath math="520" /> and <InlineMath math="145" />, which **still include the background**, so the ratio is not a quarter.
+- <InlineMath math="24\text{ hours}" /> multiplies <InlineMath math="12\text{ hours}" /> by the number of half-lives instead of dividing by it.
+- <InlineMath math="3.0\text{ hours}" /> assumes four half-lives, as if the rate had fallen to a sixteenth.
+
+# Answer
+
+The sample has **a half-life of <InlineMath math="6.0\text{ hours}" />**.

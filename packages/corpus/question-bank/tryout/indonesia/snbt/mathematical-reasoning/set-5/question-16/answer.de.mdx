@@ -1,6 +1,20 @@
-Gesucht sind die geringsten Booster-Kosten, mit denen <InlineMath math="62\text{ GB}" /> in <InlineMath math="12" /> Stunden heruntergeladen sind. Der Plan: Rechne die Geschwindigkeiten in Zeit pro GB um und bestimme dann die Downloadzeit für jede Zahl von Boostern, **angefangen ohne Booster**.
+# Gegeben
 
-# Die Downloadzeit pro GB
+- Um 07.00 Uhr hat Pak Bayu noch <InlineMath math="6\text{ GB}" /> Hauptvolumen und startet den Download einer <InlineMath math="62\text{ GB}" /> großen Datei.
+- Der Download muss spätestens um 19.00 Uhr am selben Tag enden, also innerhalb von <InlineMath math="12" /> Tagesstunden ohne Nachtfenster.
+- Jeder Booster kostet **<InlineMath math="\text{Rp}15{.}000" /> und liefert <InlineMath math="20\text{ GB}" /> mit <InlineMath math="40\text{ Mbps}" />** (danach <InlineMath math="8\text{ Mbps}" />).
+
+# Gesucht
+
+Die geringsten Booster-Kosten, damit der Download der <InlineMath math="62\text{ GB}" /> bis 19.00 Uhr fertig wird.
+
+# Lösung
+
+> Rechne beide Geschwindigkeiten in Sekunden pro Gigabyte um und prüfe die Gesamtdauer ab null Boostern aufwärts bis zur Zwölf-Stunden-Grenze.
+
+Wir bestimmen die kleinste Booster-Zahl für <InlineMath math="62\text{ GB}" /> innerhalb von <InlineMath math="12" /> Stunden am Tag. Zuerst übersetzen wir die Raten in Sekunden pro GB und **testen schrittweise ohne Booster beginnend**.
+
+## Die Downloadzeit pro GB
 
 Eine Geschwindigkeit von <InlineMath math="40\text{ Mbps}" /> entspricht <InlineMath math="5\text{ MB}" /> pro Sekunde, und <InlineMath math="8\text{ Mbps}" /> entsprechen <InlineMath math="1\text{ MB}" /> pro Sekunde. Ein GB enthält <InlineMath math="1{.}000\text{ MB}" />.
 
@@ -11,7 +25,7 @@ Eine Geschwindigkeit von <InlineMath math="40\text{ Mbps}" /> entspricht <Inline
 
 Zur Verfügung stehen <InlineMath math="12" /> Stunden, also <InlineMath math="43{.}200" /> Sekunden. Der Download läuft von 07.00 Uhr bis 19.00 Uhr, also **helfen die Nachtstunden nicht**.
 
-# Ohne Booster und mit einem Booster
+## Ohne Booster und mit einem Booster
 
 Ohne Booster laufen nur <InlineMath math="6\text{ GB}" /> mit voller Geschwindigkeit, die übrigen <InlineMath math="56\text{ GB}" /> laufen gedrosselt.
 
@@ -37,13 +51,19 @@ Das Diagramm berechnet die Downloaddauer mit <InlineMath math="0" />, <InlineMat
   valueLabel="Downloaddauer (Sekunden)"
 />
 
-# Die verlockenden falschen Optionen
+Die drei Balken zeigen, dass **bereits ein Booster die Dauer auf <InlineMath math="41{.}200" /> Sekunden unter die Grenze von <InlineMath math="43{.}200" /> Sekunden drückt**, sodass ein zweiter Booster überflüssig ist.
+
+## Die verlockenden falschen Optionen
 
 Jede andere Option entsteht aus **einem übersehenen Teil der Regeln**.
 
 - <InlineMath math="\text{Rp}0" /> entsteht, wenn du die Drosselung vergisst, sodass <InlineMath math="62\cdot200=12{.}400" /> Sekunden auszureichen scheinen.
-- <InlineMath math="\text{Rp}30{.}000" /> entsteht, wenn du die <InlineMath math="6\text{ GB}" /> restliches Hauptvolumen vergisst. Ein Booster scheint dann <InlineMath math="20\cdot200+42\cdot1{.}000=46{.}000" /> Sekunden zu brauchen, mehr als <InlineMath math="12" /> Stunden.
+- <InlineMath math="\text{Rp}30{.}000" /> entsteht, wenn du die <InlineMath math="6\text{ GB}" /> restliches Hauptvolumen vergisst, sodass ein Booster länger als <InlineMath math="12" /> Stunden zu brauchen scheint:
+
+  <BlockMath math="20 \cdot 200 + 42 \cdot 1{.}000 = 46{.}000\text{ Sekunden}" />
 - <InlineMath math="\text{Rp}45{.}000" /> entsteht, wenn alle <InlineMath math="56\text{ GB}" /> jenseits des Hauptvolumens mit voller Geschwindigkeit laufen sollen, also <InlineMath math="3" /> Booster.
 - <InlineMath math="\text{Rp}60{.}000" /> entsteht, wenn alle <InlineMath math="62\text{ GB}" /> durch Booster gedeckt sein sollen, also <InlineMath math="4" /> Booster.
 
-Die geringsten Booster-Kosten betragen also <InlineMath math="\text{Rp}15{.}000" />.
+# Antwort
+
+Die geringsten Booster-Kosten für einen pünktlichen Abschluss betragen **<InlineMath math="\text{Rp}15{.}000" />**.

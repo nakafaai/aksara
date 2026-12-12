@@ -1,51 +1,42 @@
-import { defineLessonMaterial } from "#corpus/material/schema";
+import type { LessonModule } from "#corpus/material/schema";
 
-export const lessonPhysicsQuantumPhysicsMaterial = defineLessonMaterial({
+const lesson: LessonModule = {
   assetRoot: "material/lesson/physics/quantum-physics",
   domain: "physics",
   key: "lesson.physics.quantum-physics",
   kind: "lesson",
   routeSlugs: {
-    de: "quantenphysik",
     en: "quantum-physics",
     id: "fisika-kuantum",
+    de: "quantenphysik",
     ms: "fizik-kuantum",
   },
   sections: [
-    {
-      evidenceUrls: [
-        "https://openstax.org/books/college-physics-2e/pages/29-1-quantization-of-energy",
-        "https://openstax.org/books/college-physics-2e/pages/29-2-the-photoelectric-effect",
-        "https://openstax.org/books/college-physics-2e/pages/29-3-photon-energies-and-the-electromagnetic-spectrum",
-        "https://openstax.org/books/college-physics-2e/pages/29-6-the-wave-nature-of-matter",
-        "https://openstax.org/books/college-physics-2e/pages/30-3-bohrs-theory-of-the-hydrogen-atom",
-      ],
-      routeSlugs: {
-        de: "photonen-und-photoeffekt",
-        en: "photons-and-the-photoelectric-effect",
-        id: "foton-dan-efek-fotolistrik",
-        ms: "foton-dan-kesan-fotoelektrik",
-      },
-      slug: "photoelectric-effect",
-    },
+    "blackbody-radiation",
+    "photons",
+    "photoelectric-emission",
+    "compton-x-rays",
+    "matter-waves",
   ],
   slug: "quantum-physics",
   translations: {
-    de: {
-      description: "Berechne Photonenenergien und erklär den Photoeffekt.",
-      title: "Quantenphysik",
-    },
     en: {
-      description: "Work out photon energies and the photoelectric effect.",
+      description: "Work out photons, photoemission and matter waves.",
       title: "Quantum Physics",
     },
     id: {
-      description: "Hitung energi foton dan jelaskan efek fotolistrik.",
+      description: "Hitung foton, efek fotolistrik, dan gelombang materi.",
       title: "Fisika Kuantum",
     },
+    de: {
+      description: "Berechne Photonen, Photoeffekt und Materiewellen.",
+      title: "Quantenphysik",
+    },
     ms: {
-      description: "Kira tenaga foton dan terangkan kesan fotoelektrik.",
+      description: "Kira foton, kesan fotoelektrik dan gelombang jirim.",
       title: "Fizik Kuantum",
     },
   },
-});
+};
+
+export default lesson;

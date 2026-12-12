@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Arithmetic Operators",
-    description: "Python arithmetic operators, precedence rules, associativity, and practical use of +, -, *, /, //, %, and ** in code.",
+  description: "Python arithmetic operators, precedence rules, associativity, floor division, modulo, and exponentiation in code.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-07-26",
   dateModified: "2026-09-07",
@@ -13,7 +13,11 @@ Arithmetic operators tell Python which calculation to perform. For example, `+` 
 
 Python provides seven main arithmetic operators. Their precedence determines <Highlight>how an expression is grouped</Highlight> when parentheses do not specify the grouping.
 
-Zoom into this graph and follow both lines from left to right. The violet line `x // 3` steps up by one each time <InlineMath math="x" /> passes a multiple of <InlineMath math="3" />, and for negative numbers it still rounds down, so `-5 // 3` gives `-2`. The teal line `x % 3` climbs from <InlineMath math="0" /> and drops back at every multiple of <InlineMath math="3" />, so the remainder always stays between <InlineMath math="0" /> and <InlineMath math="3" />. At every point, `x == 3 * (x // 3) + x % 3` holds.
+> Arithmetic precedence works like traffic priority at an intersection. Exponentiation always goes first, multiplication and division go next, and addition or subtraction go last unless parentheses override them.
+
+Zoom into this graph and follow both lines from left to right. The violet line `x // 3` steps up by one each time <InlineMath math="x" /> passes a multiple of <InlineMath math="3" />, and for negative numbers it still rounds down, so `-5 // 3` gives `-2`.
+
+The teal line `x % 3` climbs from <InlineMath math="0" /> and drops back at every multiple of <InlineMath math="3" />, keeping the remainder between <InlineMath math="0" /> and <InlineMath math="3" />.
 
 <MathVisual
   title={<>Floor division <code>//</code> and remainder <code>%</code></>}
@@ -43,7 +47,9 @@ Zoom into this graph and follow both lines from left to right. The violet line `
   }}
 />
 
-## Operator Precedence Order
+At every point on the number line, the violet steps and teal sawtooth fit together so `x == 3 * (x // 3) + x % 3` holds even for negative inputs.
+
+## Arithmetic Operator Precedence Levels
 
 When one expression mixes several arithmetic operators, Python needs a fixed order to decide which calculation happens first. These seven binary operators fall into **three precedence levels**. Precedence determines how operations are grouped. Parentheses can change that grouping.
 
@@ -137,7 +143,9 @@ Floor division rounds toward negative infinity. For `-7 // 2`, Python gets `-3.5
 
 **Modulo Operator `%`**
 
-The `%` operator returns the remainder of division. For integer operands and a nonzero divisor, it follows the exact identity <InlineMath math="a \% b = a - (a // b) \times b" />.
+The `%` operator returns the remainder of division. For integer operands and a nonzero divisor, it follows this exact identity:
+
+<BlockMath math="a \% b = a - (a // b) \times b" />
 
 <CodeBlock
   data={[
@@ -209,6 +217,8 @@ Precedence decides the shape of the expression tree for `2 + 3 * 4 ** 2`. Operat
     "exponent": <InlineMath math="2" />,
   }}
 />
+
+Reading the tree from bottom to top makes Python's order clear right away: `4 ** 2` runs first, multiplication combines it next, and addition finishes at the root.
 
 ## Precedence Rules and Associativity
 
@@ -345,9 +355,13 @@ Associativity decides which way the tree leans when the operators are the same. 
   }}
 />
 
+Compare these two trees whenever you chain identical operators. Whenever you are unsure which way a chain leans, add parentheses so your intent is unmistakable.
+
 ## Python Shell as Calculator
 
-For `int` or `float` operands, the `/` operator produces a **float**, even when the result is a whole number. The `//` operator produces an integer when both operands are integers and a float when either operand is a float. A nonzero modulo result has the same sign as the divisor. The identity shown above is exact for integers, while floating-point operations can introduce rounding.
+For `int` or `float` operands, the `/` operator produces a **float**, even when the result is a whole number. The `//` operator produces an integer when both operands are integers and a float when either operand is a float.
+
+A nonzero modulo result has the same sign as the divisor. The identity shown above is exact for integers, while floating-point operations can introduce rounding.
 
 ## Arithmetic Operators Summary Table
 

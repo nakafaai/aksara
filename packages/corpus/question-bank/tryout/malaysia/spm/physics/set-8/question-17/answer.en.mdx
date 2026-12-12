@@ -1,0 +1,65 @@
+# Given
+
+The convex lens is fixed at the <InlineMath math="40\text{ cm}" /> mark of a **<InlineMath math="100\text{ cm}" /> optical bench**, with the lamp before it and the screen after it. The five readings of <InlineMath math="u" /> and <InlineMath math="v" /> are <InlineMath math="15" /> and <InlineMath math="60" />, <InlineMath math="20" /> and <InlineMath math="30" />, <InlineMath math="24" /> and <InlineMath math="24" />, <InlineMath math="30" /> and <InlineMath math="22" />, <InlineMath math="36" /> and <InlineMath math="18\text{ cm}" />, and **one reading was copied wrongly**. The lens formula is given.
+
+<BlockMath math="\frac{1}{u}+\frac{1}{v}=\frac{1}{f}" />
+
+# Asked
+
+The focal length of the lens, the wrong reading, and the lamp distances for which the screen on this bench shows a sharp image taller than the lamp.
+
+# Solution
+
+If four kitchen scales agree on a bag of rice and a fifth says something else, **you trust the four**. A camera on a short tripod also cannot step back far enough for a group photo, however good the lens is, and the bench sets the same kind of limit here.
+
+> A real image is taller than the object only when the object lies between <InlineMath math="f" /> and <InlineMath math="2f" />, and the image distance must also fit on the bench.
+
+## Let every row vote
+
+Each row gives its own value of <InlineMath math="1/u+1/v" />, and **a good row must give <InlineMath math="1/f" />**.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{15}+\frac{1}{60}&=\frac{1}{20}+\frac{1}{30}=\frac{1}{24}+\frac{1}{24}=\frac{1}{36}+\frac{1}{18}=\frac{1}{12}\\
+\frac{1}{30}+\frac{1}{22}&=\frac{1}{12.7}\neq\frac{1}{12}
+\end{aligned}" />
+
+Four rows agree on <InlineMath math="12\text{ cm}" />, so the row at <InlineMath math="u=30\text{ cm}" /> is the wrong one and should read <InlineMath math="20\text{ cm}" />.
+
+## When the image is taller
+
+The image is taller than the lamp when **<InlineMath math="v" /> is bigger than <InlineMath math="u" />**, which happens nearer than <InlineMath math="2f=24\text{ cm}" />. Inside <InlineMath math="12\text{ cm}" /> the image is virtual and no screen can catch it.
+
+## The bench runs out
+
+The screen side of the bench is only <InlineMath math="60\text{ cm}" /> long. As the lamp creeps towards <InlineMath math="12\text{ cm}" />, **the sharp image races off the bench**.
+
+<BlockMath math="\begin{aligned}
+v&\le100-40=60\text{ cm}\\
+\frac{1}{u}&=\frac{1}{12}-\frac{1}{v}\le\frac{1}{12}-\frac{1}{60}=\frac{1}{15}\ \Rightarrow\ u\ge15\text{ cm}
+\end{aligned}" />
+
+The chart below plots the image distance and the lamp distance for each lamp position. Look for where the image line is above the lamp line and also at or below the bench limit.
+
+<Chart
+  title={<>Where the image is both taller and on the bench</>}
+  description={<>Lamp distance from the lens along the bottom, in centimetres. The image is taller than the lamp wherever the image line lies above the lamp line, which stops at <InlineMath math="24\text{ cm}" />. The screen can catch it only where the image line is at or below <InlineMath math="60\text{ cm}" />, which starts at <InlineMath math="15\text{ cm}" />.</>}
+  categories={["14", "15", "16", "18", "20", "22", "24", "27", "30", "36", "40"]}
+  series={[
+    { label: "Image distance v", mark: "line", values: [84.0, 60.0, 48.0, 36.0, 30.0, 26.4, 24.0, 21.6, 20.0, 18.0, 17.1] },
+    { label: "Lamp distance u", mark: "line", values: [14, 15, 16, 18, 20, 22, 24, 27, 30, 36, 40] },
+    { label: "Farthest the screen can go", mark: "line", values: [60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60] },
+  ]}
+  valueLabel="Distance from the lens (cm)"
+/>
+
+The image line stays above the lamp line up to <InlineMath math="24\text{ cm}" /> and fits on the bench from <InlineMath math="15\text{ cm}" />. So **the taller image appears only between <InlineMath math="15\text{ cm}" /> and <InlineMath math="24\text{ cm}" />**.
+
+## Trends and textbook ranges that miss the bench
+
+- Blaming the row at <InlineMath math="u=15\text{ cm}" /> **judges by the trend of the numbers**, although that row gives exactly <InlineMath math="1/12" />.
+- The range from <InlineMath math="12\text{ cm}" /> to <InlineMath math="24\text{ cm}" /> is the answer for an endless bench and forgets that the screen cannot go past <InlineMath math="60\text{ cm}" />.
+- The range up to <InlineMath math="40\text{ cm}" /> takes every lamp position on the bench and forgets that the image must be taller than the lamp.
+
+# Answer
+
+The focal length is **<InlineMath math="12\text{ cm}" />, the reading at <InlineMath math="u=30\text{ cm}" /> is wrong, and a taller sharp image forms on the screen for lamp distances between <InlineMath math="15\text{ cm}" /> and <InlineMath math="24\text{ cm}" />**.

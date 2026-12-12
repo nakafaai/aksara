@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Thermal Equilibrium and Expansion",
+  description:
+    "Heat and temperature in the particle model, thermal equilibrium between touching bodies, how a thermometer works, and the thermal expansion of solids, liquids and gases.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Heat",
+};
+
+## Heat and Temperature
+
+Touch a metal spoon resting in hot soup and energy streams straight into your fingers. **Heat** is thermal energy in transit from a hotter body to a colder one, measured in joules, whereas **temperature** tracks the average kinetic energy of particles in degrees Celsius or kelvin.
+
+Every particle in a solid, liquid or gas keeps moving. The total kinetic and potential energy of all those particles is the body's **internal energy**. Raising the temperature of an object raises its internal energy, because its particles move faster on average.
+
+A bathtub of warm water holds far more internal energy than a cup of boiling water, even though the cup is hotter. Temperature describes each particle, while internal energy adds up every particle in the body.
+
+## Reaching Thermal Equilibrium
+
+When two bodies touch, net heat flows until both settle at the same temperature, a state called **thermal equilibrium**. Slide the time control below to watch two identical metal blocks starting at <InlineMath math="80^\circ\text{C}" /> and <InlineMath math="20^\circ\text{C}" /> converge.
+
+<MathVisual
+  title={<>Two Blocks Reaching Thermal Equilibrium</>}
+  description={
+    <>
+      Temperatures of a hot block and an identical cold block in contact,
+      meeting smoothly at <InlineMath math="50^\circ\text{C}" /> with no heat
+      lost outside.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 50 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 50, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "hot", kind: "function", appearance: "warning", formula: "50 + 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "cold", kind: "function", appearance: "primary", formula: "50 - 30exp(-x/10)", domain: { min: 0, max: 50 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "a", y: "50 - 30exp(-a/10)" }, { x: "a", y: "50 + 30exp(-a/10)" }] },
+    ],
+    readouts: [
+      { key: "hot-reading", formula: "50 + 30exp(-a/10)" },
+      { key: "cold-reading", formula: "50 - 30exp(-a/10)" },
+    ],
+  }}
+  labels={{
+    a: <>Time <InlineMath math="a" /> (s)</>,
+    "hot-reading": <>Hot block (<InlineMath math="^\circ\text{C}" />)</>,
+    "cold-reading": <>Cold block (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+Both blocks meet halfway because they share the same mass and material. When masses differ, the final temperature sits closer to the heavier body, because the energy lost by the hot object equals the **energy gained by the cold one**.
+
+> Heat always flows from the hotter body to the colder body and stops only when both reach the same temperature.
+
+## How a Thermometer Works
+
+A thermometer measures temperature by reaching **thermal equilibrium** with whatever it touches. Leave it in the sample until the reading stops changing, because only then do the thermometer and the sample share one temperature.
+
+In a liquid-in-glass thermometer, the liquid in the bulb expands as it warms and climbs up a narrow tube. Two fixed points calibrate the scale, the melting point of pure ice at <InlineMath math="0^\circ\text{C}" /> and the boiling point of pure water at <InlineMath math="100^\circ\text{C}" /> under standard atmospheric pressure.
+
+A digital thermometer uses a small sensor whose electrical resistance changes with temperature. It still needs a few seconds to reach equilibrium before its reading can be trusted.
+
+## Thermal Expansion
+
+Most substances grow slightly when heated, because their particles vibrate or move more and push one another further apart. This **thermal expansion** happens in solids, liquids and gases, but by very different amounts.
+
+### Which Expands Most
+
+Particles in a solid are held tightly by strong forces, so a solid expands least. A liquid expands more because its particles are held less tightly. Gas particles are almost free, so at constant pressure a gas expands **far more than a liquid or a solid** for the same temperature rise.
+
+### Gaps and Bimetal Strips
+
+Engineers leave **expansion gaps** in bridges and railway tracks so that the metal can lengthen on hot days without buckling. Power lines are hung with some slack so they do not snap when they contract in cold weather.
+
+A bimetallic strip joins brass to iron. Brass expands more, so the strip bends when heated and can open or close a contact in a thermostat or a fire alarm.
+
+### Calculating Expansion
+
+For a solid rod, the change in length grows with the original length <InlineMath math="L_0" />, the temperature rise <InlineMath math="\Delta\theta" />, and the **linear expansion coefficient** <InlineMath math="\alpha" /> of the material.
+
+<BlockMath math="\Delta L = \alpha L_0 \Delta\theta" />
+
+A steel rail of length <InlineMath math="12\text{ m}" /> has an expansion coefficient of <InlineMath math="1.2 \times 10^{-5}\,^\circ\text{C}^{-1}" />. Warming it by <InlineMath math="40^\circ\text{C}" /> on a summer day changes its length by this amount.
+
+<BlockMath math="\Delta L = (1.2 \times 10^{-5})(12)(40) = 5.8 \times 10^{-3}\text{ m}" />
+
+That is almost <InlineMath math="6\text{ mm}" />, so each joint needs a gap of at least that size.

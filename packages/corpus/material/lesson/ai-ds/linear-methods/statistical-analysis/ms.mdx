@@ -19,7 +19,13 @@ Dalam model ini, <InlineMath math="X\in\mathbb{R}^{m\times p}" /> ialah matriks 
 
 Andaian kedua ialah <InlineMath math="X" /> mempunyai pangkat lajur penuh. Di bawah dua andaian ini, vektor cerapan <InlineMath math="y" /> mengikut taburan <InlineMath math="\mathcal N(X\beta,\sigma^2I_m)" />. Minnya ialah <InlineMath math="X\beta" />, dan matriks kovariansnya ialah <InlineMath math="\sigma^2I_m" />.
 
-Ambil tiga cerapan daripada contoh berpemberat di hujung pelajaran ini, iaitu <InlineMath math="(0,1)" />, <InlineMath math="(1,2)" /> dan <InlineMath math="(2,5)" />, dengan pemberat yang sama. Kuasa dua terkecil biasa memberikan <InlineMath math="\hat\beta=(X^TX)^{-1}X^Ty=(\tfrac23,2)" /> dengan reja <InlineMath math="\tfrac13" />, <InlineMath math="-\tfrac23" /> dan <InlineMath math="\tfrac13" />. Dalam model <InlineMath math="y=X\beta+\varepsilon" />, reja ini menganggarkan ralat <InlineMath math="\varepsilon" />, dan hasil tambah kuasa duanya ialah <InlineMath math="\tfrac23" />.
+> Geometri sahaja sudah cukup untuk mencari garis terdekat, tetapi model hingar ialah kunci yang menukar reja menjadi bar ketidakpastian dan selang keyakinan. Tanpa andaian eksplisit pada <InlineMath math="\varepsilon" />, ralat piawai tidak mempunyai makna kebarangkalian.
+
+Ambil tiga cerapan daripada contoh berpemberat di hujung pelajaran ini, iaitu <InlineMath math="(0,1)" />, <InlineMath math="(1,2)" /> dan <InlineMath math="(2,5)" />, dengan pemberat yang sama. Kuasa dua terkecil biasa memberikan:
+
+<BlockMath math="\hat\beta=(X^TX)^{-1}X^Ty=\begin{pmatrix}\tfrac23\\2\end{pmatrix}" />
+
+Rejanya ialah <InlineMath math="\tfrac13" />, <InlineMath math="-\tfrac23" /> dan <InlineMath math="\tfrac13" />. Dalam model <InlineMath math="y=X\beta+\varepsilon" />, reja ini menganggarkan ralat <InlineMath math="\varepsilon" />, dan hasil tambah kuasa duanya ialah <InlineMath math="\tfrac23" />.
 
 <ScatterDiagram
   title={<>Garis kuasa dua terkecil <InlineMath math="y=\tfrac23+2t" /> dan rejanya</>}
@@ -41,6 +47,8 @@ Ambil tiga cerapan daripada contoh berpemberat di hujung pelajaran ini, iaitu <I
   regressionLineStyle={{ color: "var(--chart-4)" }}
   showResiduals
 />
+
+Perhatikan tiga segmen reja menegak di atas dan di bawah garis jingga: jurang positif di kedua-dua hujung (masing-masing <InlineMath math="\tfrac13" />) mengimbangi jurang negatif di tengah (<InlineMath math="-\tfrac23" />), menghasilkan hasil tambah kuasa dua reja minimum bernilai <InlineMath math="\tfrac23" />.
 
 ## Maklumat Fisher dan Kovarians Penganggar
 
@@ -75,7 +83,14 @@ Unsur pepenjuru <InlineMath math="c_{jj}" /> ialah varians bagi <InlineMath math
 
 <BlockMath math="\rho_{jk}=\frac{c_{jk}}{\sqrt{c_{jj}c_{kk}}}" />
 
-Untuk data yang sama, <InlineMath math="(X^TX)^{-1}=\tfrac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix}" /> dan <InlineMath math="\hat\sigma^2=\tfrac{2/3}{3-2}=\tfrac23" />. Kovarians penganggar <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /> memberikan ralat piawai <InlineMath math="\sqrt{5/9}\approx0.75" /> untuk pintasan dan <InlineMath math="\sqrt{1/3}\approx0.58" /> untuk kecerunan.
+Untuk tiga titik data yang sama, matriks Gram songsang dan anggaran varians rejanya ialah:
+
+<MathContainer>
+<BlockMath math="(X^TX)^{-1}=\frac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix}" />
+<BlockMath math="\hat\sigma^2=\frac{2/3}{3-2}=\frac23" />
+</MathContainer>
+
+Kovarians penganggar <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /> memberikan ralat piawai <InlineMath math="\sqrt{5/9}\approx0.75" /> untuk pintasan dan <InlineMath math="\sqrt{1/3}\approx0.58" /> untuk kecerunan.
 
 <MathVisual
   title={<>Ralat piawai daripada <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /></>}
@@ -98,7 +113,9 @@ Untuk data yang sama, <InlineMath math="(X^TX)^{-1}=\tfrac16\begin{pmatrix}5&-3\
   }}
 />
 
-## Selang Keyakinan Apabila Varians Tidak Diketahui
+Bandingkan dua palang di sekeliling <InlineMath math="\hat\beta" />: segmen ungu mengufuk lebih lebar daripada segmen hijau kebiruan menegak. Perbezaan panjang ini menunjukkan bahawa pintasan (<InlineMath math="\approx0.75" />) mempunyai ketidakpastian yang lebih besar daripada kecerunan (<InlineMath math="\approx0.58" />) bagi tiga titik ini.
+
+### Selang Keyakinan Apabila Varians Tidak Diketahui
 
 Jika <InlineMath math="\sigma^2" /> tidak diketahui dan <InlineMath math="m>p" />, anggarkan nilainya daripada reja:
 
@@ -110,7 +127,7 @@ Di bawah model Gauss, selang keyakinan dua hujung <InlineMath math="100(1-\alpha
 
 Selang ini ialah **pernyataan tentang pensampelan berulang** bagi prosedur itu. Selang ini bukan kebarangkalian bahawa parameter yang tetap terletak dalam satu selang yang sudah dikira.
 
-## Pengiraan Stabil daripada Penguraian Ortogon
+### Pengiraan Stabil daripada Penguraian Ortogon
 
 Katakan <InlineMath math="X=QR" /> ialah penguraian <InlineMath math="\mathrm{QR}" /> terturun (reduced), dengan <InlineMath math="Q" /> mempunyai lajur ortonormal dan <InlineMath math="R" /> ialah matriks segi tiga atas yang tak singular. Maka
 
@@ -139,7 +156,11 @@ Penyelesaian kuasa dua terkecil teritlak, maklumat Fisher dan kovarians pengangg
 <BlockMath math="\operatorname{Cov}(\hat\beta_{\mathrm{GLS}})=(X^T\Omega^{-1}X)^{-1}" />
 </MathContainer>
 
-Untuk ralat yang tak bersandar dengan varians <InlineMath math="\sigma_i^2" />, gunakan <InlineMath math="\Omega=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_m^2)" />. Fungsi objektifnya menjadi
+Untuk ralat yang tak bersandar dengan varians masing-masing <InlineMath math="\sigma_i^2" />, matriks kovariansnya berbentuk pepenjuru:
+
+<BlockMath math="\Omega=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_m^2)" />
+
+Fungsi objektifnya pun menjadi:
 
 <BlockMath math="\sum_{i=1}^m\frac{(y_i-x_i^T\beta)^2}{\sigma_i^2}" />
 
@@ -180,7 +201,9 @@ Menyelesaikan persamaan normal berpemberat ini memberikan
 
 Pemberat ini hanya mempunyai makna kebarangkalian jika model varians itu munasabah dan boleh dipertahankan. Pemberat yang salah boleh menghasilkan ralat piawai yang mengelirukan, dan selang keyakinan Gauss yang tepat juga memerlukan andaian min linear, andaian kovarians dan andaian ralat normal yang memadai.
 
-Bandingkan dua garis untuk data contoh ini. Bar kelabu pada setiap titik menunjukkan sisihan piawainya <InlineMath math="\sigma_i" />, iaitu <InlineMath math="1" />, <InlineMath math="1" /> dan <InlineMath math="2" />. Kuasa dua terkecil biasa melayan ketiga-tiga titik secara sama rata dan memberikan garis kuning ambar <InlineMath math="y=\tfrac23+2t" />. Versi berpemberat memberikan pemberat <InlineMath math="1/4" /> kepada titik ketiga kerana variansnya empat kali lebih besar, jadi garis magenta <InlineMath math="y=\tfrac79+\tfrac53t" /> lebih landai dan lebih dekat dengan dua titik pertama.
+Bandingkan dua garis untuk data contoh ini. Bar kelabu pada setiap titik menunjukkan sisihan piawainya <InlineMath math="\sigma_i" />, iaitu <InlineMath math="1" />, <InlineMath math="1" /> dan <InlineMath math="2" />.
+
+Kuasa dua terkecil biasa melayan ketiga-tiga titik secara sama rata dan memberikan garis kuning ambar <InlineMath math="y=\tfrac23+2t" />. Versi berpemberat memberikan pemberat <InlineMath math="1/4" /> kepada titik ketiga kerana variansnya empat kali lebih besar, jadi garis magenta <InlineMath math="y=\tfrac79+\tfrac53t" /> lebih landai dan lebih dekat dengan dua titik pertama.
 
 <MathVisual
   title={<>Garis kuasa dua terkecil biasa dan berpemberat</>}
@@ -209,3 +232,5 @@ Bandingkan dua garis untuk data contoh ini. Bar kelabu pada setiap titik menunju
     "weighted": <InlineMath math="y=\tfrac79+\tfrac53t" />,
   }}
 />
+
+Lihat bar kelabu yang tinggi di <InlineMath math="t=2" /> sebagai tanda cerapan ketiga yang lebih berhingar. Pemberat yang lebih kecil menarik garis magenta mendekati dua ukuran yang lebih jitu di sebelah kiri sambil membenarkan jurang lebih besar pada titik berhingar di sebelah kanan.

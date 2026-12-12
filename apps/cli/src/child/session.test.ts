@@ -1,6 +1,7 @@
 import { afterEach, assert, describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Order, Record as Rec, Redacted } from "effect";
-import { NakafaProcess, type NakafaProcessInput } from "#cli/child/process";
+import type { NakafaProcessInput } from "#cli/child/process";
+import { NakafaProcess } from "#cli/child/process";
 import { startNakafa } from "#cli/child/session";
 import { makeNakafaAppError } from "#cli/error";
 import { inheritedEnvironment } from "#test/environment";
@@ -119,6 +120,7 @@ describe("Nakafa child process", () => {
           "HOME",
           "PATH",
           "SITE_URL",
+          "VITE_AD_SCRIPT_URL",
           "VITE_AKSARA_PREVIEW_CHILD",
           "VITE_CONVEX_SITE_URL",
           "VITE_CONVEX_URL",
@@ -149,6 +151,10 @@ describe("Nakafa child process", () => {
           HOME: "/home/aksara-test",
           PATH: "/usr/bin:/bin",
           SITE_URL: result.child.origin.toString(),
+          VITE_AD_SCRIPT_URL: new URL(
+            "/__aksara-preview/ads.js",
+            result.child.origin
+          ).toString(),
           VITE_AKSARA_PREVIEW_CHILD: "true",
           VITE_CONVEX_SITE_URL: new URL(
             "/__aksara-preview/convex-site",

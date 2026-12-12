@@ -1,7 +1,5 @@
-import {
-  ACTIVE_APP_LOCALE_CODES,
-  type AppLocaleCode,
-} from "@nakafa/aksara-contracts/locale";
+import type { AppLocaleCode } from "@nakafa/aksara-contracts/locale";
+import { ACTIVE_APP_LOCALE_CODES } from "@nakafa/aksara-contracts/locale";
 import {
   Array as Arr,
   Effect,
@@ -13,16 +11,10 @@ import {
   Result,
   Schema,
 } from "effect";
-import {
-  type ItemSource,
-  ItemSourceSchema,
-  itemVersions,
-} from "#corpus/question-bank/item";
-import {
-  type SetPath,
-  SetPathSchema,
-  setSourcePath,
-} from "#corpus/question-bank/path";
+import type { ItemSource } from "#corpus/question-bank/item";
+import { ItemSourceSchema, itemVersions } from "#corpus/question-bank/item";
+import type { SetPath } from "#corpus/question-bank/path";
+import { SetPathSchema, setSourcePath } from "#corpus/question-bank/path";
 
 /** The root of every virtual checkout the tests read. */
 export const CHECKOUT = "/checkout";
@@ -118,7 +110,7 @@ export function checkoutLayer(files: Iterable<File>) {
       ([path, text]): File => [`${CHECKOUT}/${path}`, text]
     )
   );
-  const paths = Arr.fromIterable(HashMap.keys(contents));
+  const paths = contents.pipe(HashMap.keys, Arr.fromIterable);
   return Layer.merge(
     FileSystem.layerNoop({
       readDirectory: (directory) => {
@@ -143,7 +135,9 @@ export function checkoutLayer(files: Iterable<File>) {
         );
       },
       readFileString: (file) =>
-        Effect.fromOption(HashMap.get(contents, file)).pipe(
+        contents.pipe(
+          HashMap.get(file),
+          Effect.fromOption,
           Effect.mapError(() => missing("readFileString", file))
         ),
     }),

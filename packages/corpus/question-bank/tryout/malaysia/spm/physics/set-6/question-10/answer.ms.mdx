@@ -1,6 +1,28 @@
-# Kira input, ambil pembaziran, kemudian bahagian penyejuk menentukan kedua-dua aliran
+# Diberi
 
-Pada kecekapan <InlineMath math="25\%" /> enjin mengambil <InlineMath math="80" /> kW, jadi ia membazirkan <InlineMath math="60" /> kW, dan air penyejuk membawa <InlineMath math="0.40 \times 60 = 24" /> kW, **bukan seluruh input**.
+Sebuah enjin kereta memberi **<InlineMath math="20\text{ kW}" /> kuasa mekanik pada kecekapan <InlineMath math="25\%" />**. Daripada tenaga yang dibazirkannya, <InlineMath math="40\%" /> dibawa pergi oleh air penyejuk, yang menjadi lebih panas sebanyak <InlineMath math="12^\circ\text{C}" /> semasa melalui enjin. Di dalam radiator, **udara mengambil semua haba itu** daripada air dan menjadi lebih panas sebanyak <InlineMath math="8.0^\circ\text{C}" />. Muatan haba tentu air ialah <InlineMath math="4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> dan muatan haba tentu udara ialah <InlineMath math="1000\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />.
+
+# Ditanya
+
+Jisim air penyejuk yang mesti mengalir melalui enjin setiap saat, dan jisim udara yang mesti melalui radiator setiap saat.
+
+# Penyelesaian
+
+Letakkan tangan kamu di belakang gril radiator kereta pada hari yang panas. Udara yang keluar hanya suam, tetapi kamu memerlukan hembusan yang sangat banyak untuk membawa pergi haba yang dibawa oleh aliran air yang kecil, kerana **udara menyimpan jauh lebih sedikit haba bagi setiap kilogram** berbanding air.
+
+> Kecekapan membandingkan output berguna dengan jumlah input, jadi tenaga terbazir ialah input tolak output, bukan sebahagian daripada output. Setiap saat, haba yang dibawa oleh suatu aliran sama dengan jisim per saat darab muatan haba tentu darab kenaikan suhunya.
+
+## Kuasa input dan bahagian air penyejuk
+
+<InlineMath math="20\text{ kW}" /> ialah output berguna, jadi bahagikan dengan kecekapan untuk mendapat **kuasa input**, kemudian tolak output untuk mencari tenaga terbazir.
+
+<BlockMath math="\begin{aligned}
+P_\text{input} &= \frac{20}{0.25} = 80\text{ kW}\\
+P_\text{bazir} &= 80 - 20 = 60\text{ kW}\\
+P_\text{penyejuk} &= 0.40\times 60 = 24\text{ kW}
+\end{aligned}" />
+
+Carta alir di bawah mengikut tenaga dari input hingga kedua-dua aliran. Lihat tempat rantai itu bercabang selepas <InlineMath math="24\text{ kW}" /> bagi air penyejuk.
 
 <Mermaid
   title={<>Mengikuti Tenaga yang Dibazirkan</>}
@@ -14,10 +36,31 @@ Pada kecekapan <InlineMath math="25\%" /> enjin mengambil <InlineMath math="80" 
   `}
 />
 
-Dengan kenaikan <InlineMath math="12" /> darjah, air mesti mengalir pada <InlineMath math="24\,000 \div (4200 \times 12) = 0.48" /> kg/s. <InlineMath math="24" /> kW yang sama memanaskan udara sebanyak <InlineMath math="8.0" /> darjah, jadi <InlineMath math="3.0" /> kg udara mesti melalui setiap saat, jisim yang jauh lebih besar kerana udara menyimpan **kurang haba per kilogram**.
+Kedua-dua aliran bergantung pada **<InlineMath math="24\text{ kW}" /> yang sama**, jadi kesilapan sebelum cabang itu merosakkan kedua-dua jawapan dengan nisbah yang sama.
 
-# Mengapa pilihan lain salah
+## Jisim air setiap saat
 
-- <InlineMath math="0.63\text{ kg s}^{-1}" /> mengambil bahagian penyejuk daripada **seluruh input**, bukan daripada pembaziran.
-- <InlineMath math="1.2\text{ kg s}^{-1}" /> menghantar **semua** pembaziran ke dalam air penyejuk dan bukan empat puluh peratus.
-- <InlineMath math="0.12\text{ kg s}^{-1}" /> mengambil pembaziran sebagai tiga suku **output** dan bukan input.
+Setiap saat air menerima <InlineMath math="24\,000\text{ J}" /> sambil menjadi lebih panas sebanyak <InlineMath math="12^\circ\text{C}" />. Bahagikan kuasa itu dengan **haba yang diterima oleh satu kilogram** bagi kenaikan suhu ini.
+
+<BlockMath math="\begin{aligned}
+\frac{m}{t} &= \frac{P}{c\,\Delta\theta} = \frac{24\,000}{4200\times 12}\\
+&= 0.476\text{ kg s}^{-1}
+\end{aligned}" />
+
+## Jisim udara setiap saat
+
+Radiator memindahkan <InlineMath math="24\,000\text{ J}" /> yang sama setiap saat kepada udara, yang hanya menjadi lebih panas sebanyak <InlineMath math="8.0^\circ\text{C}" /> dan mempunyai **muatan haba tentu yang jauh lebih kecil**.
+
+<BlockMath math="\frac{m}{t} = \frac{24\,000}{1000\times 8.0} = 3.0\text{ kg s}^{-1}" />
+
+Jisim itu lebih daripada enam kali jisim air, kerana **setiap kilogram udara menerima jauh lebih sedikit haba**.
+
+## Pilihan yang bermula daripada kuasa yang salah
+
+- <InlineMath math="0.63\text{ kg s}^{-1}" /> dengan <InlineMath math="4.0\text{ kg s}^{-1}" /> mengambil empat puluh peratus daripada **seluruh input <InlineMath math="80\text{ kW}" />** dan bukan empat puluh peratus daripada tenaga terbazir.
+- <InlineMath math="1.2\text{ kg s}^{-1}" /> dengan <InlineMath math="7.5\text{ kg s}^{-1}" /> menghantar **semua <InlineMath math="60\text{ kW}" /> tenaga terbazir** ke dalam air penyejuk dan bukan empat puluh peratus sahaja.
+- <InlineMath math="0.12\text{ kg s}^{-1}" /> dengan <InlineMath math="0.75\text{ kg s}^{-1}" /> menganggap <InlineMath math="20\text{ kW}" /> sebagai input dan mengambil tenaga terbazir sebagai **tiga suku daripada output**, jadi air penyejuk hanya mendapat <InlineMath math="6.0\text{ kW}" />.
+
+# Jawapan
+
+Kira-kira **<InlineMath math="0.48\text{ kg}" /> air penyejuk** mesti mengalir melalui enjin setiap saat, dan **<InlineMath math="3.0\text{ kg}" /> udara** mesti melalui radiator setiap saat.

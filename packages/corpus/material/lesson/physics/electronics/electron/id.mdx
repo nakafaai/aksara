@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Emisi Termionik dan Sinar Katode",
+  description:
+    "Lihat cara katode panas melepas elektron, cara sinar katode dibelokkan medan listrik dan magnet, dan cara tegangan pemercepat menentukan kelajuan elektron.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektronika",
+};
+
+## Emisi dari Logam Panas
+
+**Emisi termionik** adalah lepasnya elektron dari permukaan logam saat logam itu dipanaskan. Di dalam tabung hampa, katode yang panas melepaskan elektron, lalu anode positif menariknya menyeberang sebagai berkas sempit yang disebut **sinar katode**. Setiap elektron mengubah energi potensial listriknya menjadi energi kinetik:
+
+<BlockMath math="eV = \frac{1}{2}mv^2" />
+
+Di sini <InlineMath math="e" /> adalah muatan elektron, <InlineMath math="V" /> tegangan pemercepat, <InlineMath math="m" /> massa elektron, dan <InlineMath math="v" /> kelajuan akhirnya. Grafik nanti menunjukkan seberapa cepat elektron meninggalkan anode pada setiap tegangan.
+
+Logam penuh dengan elektron bebas, tetapi permukaannya menahan elektron itu. Pemanasan memberi sebagian elektron cukup energi untuk lolos, mirip molekul air yang meninggalkan gelas panas sebagai uap. **Suhu katode yang lebih tinggi melepaskan lebih banyak elektron** setiap detik.
+
+## Perilaku Sinar Katode
+
+Udara di dalam tabung sudah dipompa keluar. Di udara, elektron akan terus menabrak molekul gas dan kehilangan energinya jauh sebelum sampai ke anode, jadi **ruang hampa membuat berkasnya melaju bebas**.
+
+Sinar katode merambat lurus, itulah sebabnya benda di jalurnya membentuk bayangan tajam di layar yang berpendar. Sinar itu membuat layar fluoresens berpendar di tempat jatuhnya. Karena elektron bermuatan negatif, berkasnya membelok **ke arah pelat positif** di dalam medan listrik.
+
+Medan magnet juga membelokkan berkasnya. Anggap berkas itu sebagai arus yang mengalir berlawanan dengan arah gerak elektron, maka kaidah tangan kiri Fleming memberi arah dorongannya. Kedua jenis pembelokan itu menunjukkan bahwa sinar katode adalah aliran partikel bermuatan, bukan cahaya.
+
+## Kelajuan dari Tegangan
+
+Susun ulang persamaan energi tadi untuk mendapat kelajuan elektron setelah melewati tegangan <InlineMath math="V" />:
+
+<BlockMath math="v = \sqrt{\frac{2eV}{m}}" />
+
+Bagaimana kelajuan berubah saat tegangannya kamu naikkan? Geser tegangan pemercepat dan baca kelajuan elektronnya.
+
+<MathVisual
+  title={<>Kelajuan Elektron terhadap Tegangan Pemercepat</>}
+  description={
+    <>
+      <InlineMath math="v = \sqrt{\dfrac{2eV}{m}} \approx 0{,}0593\sqrt{V}" />{" "}
+      dalam satuan <InlineMath math="10^7\ \text{m/s}" />. Pada{" "}
+      <InlineMath math="2000\ \text{V}" />, kelajuannya{" "}
+      <InlineMath math="2{,}65 \times 10^7\ \text{m/s}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5000 }, y: { min: 0, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 5000, value: 2000, step: 100, label: "a" },
+    ],
+    objects: [
+      { id: "speed", kind: "function", appearance: "primary", formula: "0.0593*sqrt(x)", domain: { min: 0, max: 5000 } },
+      { id: "now", kind: "marker", x: "a", y: "0.0593*sqrt(a)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "velocity", formula: "0.0593*sqrt(a)" },
+    ],
+  }}
+  labels={{
+    a: <>Tegangan pemercepat <InlineMath math="V" /> dalam <InlineMath math="\text{V}" /></>,
+    velocity: <>Kelajuan dalam <InlineMath math="10^7\ \text{m/s}" /></>,
+  }}
+/>
+
+Kurvanya naik tajam di awal lalu makin landai, karena kelajuan sebanding dengan **akar kuadrat tegangan**. Untuk menggandakan kelajuan, kamu butuh tegangan empat kali lipat.
+
+### Energi Satu Elektron
+
+Elektron yang dipercepat melewati <InlineMath math="500\text{ V}" /> mendapat energi kinetik sebesar **muatannya dikali tegangan**:
+
+<BlockMath math="E_k = eV = (1{,}60 \times 10^{-19})(500) = 8{,}0 \times 10^{-17}\text{ J}" />
+
+Nilainya tampak sangat kecil, tetapi massa elektron juga sangat kecil, hanya <InlineMath math="9{,}11 \times 10^{-31}\text{ kg}" />. Jadi energi sekecil itu tetap memberinya **kelajuan sekitar <InlineMath math="1{,}3 \times 10^7\text{ m s}^{-1}" />**.
+
+### Laju pada Dua Kilovolt
+
+Pada <InlineMath math="2000\text{ V}" />, substitusikan semua nilai dalam satuan SI:
+
+<BlockMath math="v = \sqrt{\frac{2(1{,}60 \times 10^{-19})(2000)}{9{,}11 \times 10^{-31}}} = 2{,}65 \times 10^7\text{ m s}^{-1}" />
+
+Cek dengan hasil pertama. Tegangannya empat kali lebih besar, jadi **kelajuannya seharusnya dua kali** <InlineMath math="1{,}3 \times 10^7\text{ m s}^{-1}" />, dan <InlineMath math="2{,}65 \times 10^7\text{ m s}^{-1}" /> memang sebesar itu. Kelajuan itu hampir sepersepuluh kelajuan cahaya.
+
+> Energi yang didapat elektron hanya bergantung pada tegangan yang dilewatinya, jadi setiap elektron yang meninggalkan anode punya energi kinetik yang sama, berapa pun ukuran tabungnya.
+
+## Memakai Berkas Elektron
+
+**Osiloskop sinar katode** memanfaatkan berkas ini. Dua pasang pelat membelokkan berkas ke samping dan ke atas-bawah, jadi tegangan yang berubah menggambar grafiknya sendiri di layar. Alat ini menjadi voltmeter yang menunjukkan bagaimana tegangan berubah terhadap waktu.
+
+Layar televisi lama bekerja dengan gagasan yang sama, dengan kumparan magnet yang mengarahkan berkas menyapu layar baris demi baris. Mikroskop elektron masih mempercepat elektron dengan tegangan tinggi sampai sekarang, karena **elektron yang cepat bisa menampilkan detail yang lebih halus** daripada cahaya.

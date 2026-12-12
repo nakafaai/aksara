@@ -7,17 +7,19 @@ export const metadata = {
   subject: "Derivative Functions",
 };
 
-## From the Limit Definition to Practical Rules
+## Limits to Practical Rules
 
 The limit definition explains <Highlight>the meaning of a derivative</Highlight>. Repeating the full limit calculation for several functions produces the same algebraic steps. Derivative rules record the results of those repeated calculations without changing the underlying idea of instantaneous rate of change.
 
 For each function, first identify how it is built. Then choose the matching derivative rule and write each algebraic step clearly.
 
-## Constant Power and Linear Combination Rules
+> Never differentiate a product or quotient by taking separate derivatives of each piece and multiplying or dividing them. Identify the outer operation first so the right rule guides every step.
+
+## Basic Term and Sum Rules
 
 The **definition of the derivative** leads to a small set of rules that are faster to apply. A constant function, a power, and a sum of terms each get their own rule, and every rule reproduces the result the limit would have produced.
 
-### Constant and Power Functions
+### Constant and Power
 
 1. **Constant rule**: A constant function has a horizontal graph, so its slope is zero everywhere.
 
@@ -76,17 +78,19 @@ Slopes add like the functions do. At <InlineMath math="x = 1" /> the tangent of 
   }}
 />
 
-## Product Quotient and Chain Rules
+Notice how the teal tangent to <InlineMath math="x^2 + x" /> tilts steeper than the tangent to <InlineMath math="x^2" /> by exactly <InlineMath math="1" /> unit of rise per unit across. Adding a function simply adds its slope at every matching input.
 
-Some expressions cannot be differentiated term by term. Each rule exists because the derivative of a combination is not the combination of the derivatives. In a product you **differentiate one factor** while the other stays fixed and add the two results, a quotient introduces a denominator, and a composition multiplies the outer derivative by the inner one.
+## Products and Quotients
 
-### Product Rule
+Some expressions cannot be differentiated term by term. Each rule exists because the derivative of a combination is not the combination of the derivatives. In a product you **differentiate one factor** while the other stays fixed and add the two results, whereas a quotient also introduces the squared denominator.
+
+### Differentiating Products
 
 For a product, differentiating both factors and multiplying the results is not enough. Differentiate one factor at a time while leaving the other unchanged, then add the two terms.
 
 <BlockMath math="\begin{aligned} f(x) &amp;=u(x)v(x) \\ f'(x)&amp;=u'(x)v(x)+u(x)v'(x) \end{aligned}" />
 
-Let <InlineMath math="u(x)=x^2" /> and <InlineMath math="v(x)=x+1" />. We need **two product terms** because both factors change as <InlineMath math="x" /> changes:
+Let <InlineMath math="u(x) = x^2" /> and <InlineMath math="v(x) = x + 1" />. Both factors change as <InlineMath math="x" /> changes, so the derivative contains **two product terms**.
 
 <BlockMath math="\begin{aligned}f'(x)&=(2x)(x+1)+x^2(1)\\&=2x^2+2x+x^2\\&=3x^2+2x\end{aligned}" />
 
@@ -122,19 +126,25 @@ Here is where the product rule comes from. A rectangle with sides <InlineMath ma
   }}
 />
 
-### Quotient Rule
+The two colored strips represent the exact two terms of the product rule. As the step gets smaller, the tiny warning corner shrinks faster than either strip, leaving only <InlineMath math="u'v + uv'" />.
+
+### Dividing Functions
 
 For a quotient, <Highlight>the order in the numerator matters</Highlight>. The denominator <InlineMath math="v(x)" /> must also be nonzero wherever the original function is defined.
 
 <BlockMath math="\begin{aligned}f(x) &= \frac{u(x)}{v(x)} \\ f'(x)&= \frac{u'(x)v(x)-u(x)v'(x)}{[v(x)]^2}\end{aligned}" />
 
-For <InlineMath math="f(x)=\frac{x+1}{x-1}" />, choose <InlineMath math="u=x+1" /> and <InlineMath math="v=x-1" />. Both derivatives equal <InlineMath math="1" />. Preserve the **order of subtraction** in the numerator:
+Apply this rule to a rational function with linear numerator and denominator.
+
+<BlockMath math="f(x) = \frac{x + 1}{x - 1}" />
+
+Choose <InlineMath math="u = x + 1" /> and <InlineMath math="v = x - 1" />, both with derivative <InlineMath math="1" />. Preserve the **order of subtraction** in the numerator when substituting.
 
 <BlockMath math="\begin{aligned}f'(x)&=\frac{1(x-1)-(x+1)1}{(x-1)^2}\\&=\frac{x-1-x-1}{(x-1)^2}\\&=\frac{-2}{(x-1)^2}\end{aligned}" />
 
-The restriction <InlineMath math="x\ne1" /> applies to both the function and its derivative. Reversing the two numerator terms would give the wrong sign.
+The restriction <InlineMath math="x \ne 1" /> applies to both the function and its derivative. Reversing the two numerator terms would flip the sign of every slope.
 
-Check the sign of <InlineMath math="f'(x) = \frac{-2}{(x-1)^2}" /> on both sides of the excluded input <InlineMath math="1" />. Every bar is negative, so <InlineMath math="f" /> falls on each side. The bars are symmetric because <InlineMath math="(x-1)^2" /> takes the same value at <InlineMath math="0" /> and <InlineMath math="2" />, at <InlineMath math="-1" /> and <InlineMath math="3" />, and at <InlineMath math="-2" /> and <InlineMath math="4" />.
+Inspect the sign of <InlineMath math="f'(x)" /> on both sides of the excluded input <InlineMath math="x = 1" />. Every bar stays negative, so <InlineMath math="f" /> decreases on each branch, and the bars pair up symmetrically because <InlineMath math="(x - 1)^2" /> gives equal values at matching distances from <InlineMath math="1" />.
 
 <BarChart
   title={<>Slopes of <InlineMath math="f(x) = \frac{x+1}{x-1}" /> around <InlineMath math="x = 1" /></>}
@@ -144,7 +154,9 @@ Check the sign of <InlineMath math="f'(x) = \frac{-2}{(x-1)^2}" /> on both sides
   chartConfig={{ value: { label: "Slope", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-### Chain Rule
+Because the squared denominator is always positive and the numerator stays <InlineMath math="-2" />, the graph plunges most steeply right beside <InlineMath math="x = 1" /> and flattens out farther away on both sides.
+
+## Nested Function Rules
 
 A [composite function](/en/subjects/mathematics/function-composition-inverse-function/function-composition) applies one function inside another. Differentiate the outer function at the **unchanged inner input**, then multiply by the derivative of that inner function.
 
@@ -153,33 +165,21 @@ A [composite function](/en/subjects/mathematics/function-composition-inverse-fun
   <BlockMath math="\begin{aligned} f(x) &amp;=[u(x)]^n \\ f'(x)&amp;=n[u(x)]^{n-1}u'(x) \end{aligned}" />
 </MathContainer>
 
-## Applying the Chain Rule to a Composite Function
-
-Differentiate <InlineMath math="f(x)=(x^2+1)^3" />.
-
-The outer function raises its input to the third power. The inner function is <InlineMath math="u(x)=x^2+1" />. Apply the power rule to the outer function, then multiply by the **derivative of the inner function**.
+Try this pattern on <InlineMath math="f(x) = (x^2 + 1)^3" />. The outer function cubes its input while the inner function is <InlineMath math="u(x) = x^2 + 1" />. Apply the power rule to the outer layer, then multiply by the **derivative of the inner function**.
 
 <MathContainer>
-  <BlockMath math="u'(x)=2x" />
-  <BlockMath math="f'(x)=3[u(x)]^2u'(x)" />
-  <BlockMath math="f'(x)=6x(x^2+1)^2" />
+  <BlockMath math="u'(x) = 2x" />
+  <BlockMath math="f'(x) = 3[u(x)]^2u'(x)" />
+  <BlockMath math="f'(x) = 6x(x^2 + 1)^2" />
 </MathContainer>
 
-The factor <InlineMath math="2x" /> is essential. Leaving it out would mean differentiating only the outer function and stopping before the chain rule is complete.
+The factor <InlineMath math="2x" /> is essential. Leaving it out differentiates only the outer cube and misses how fast the inner expression changes.
 
-## Practice
-
-Each problem needs one or more **derivative rules combined**. Decide on the rule before writing the derivative. Write the rule you chose next to the first line, so a wrong rule shows up before the algebra grows long.
-
-1. Differentiate <InlineMath math="h(x)=(2x-1)^4" />.
-
-### Worked Solution
-
-The **outer function** is a fourth power, while the inner function is <InlineMath math="u(x)=2x-1" /> with derivative <InlineMath math="u'(x)=2" />.
+Check your grasp on <InlineMath math="h(x) = (2x - 1)^4" /> by naming the rule before expanding any algebra. Here the **outer function** is a fourth power and the inner function is <InlineMath math="u(x) = 2x - 1" /> with derivative <InlineMath math="u'(x) = 2" />.
 
 <MathContainer>
-  <BlockMath math="h'(x)=4[u(x)]^3u'(x)" />
-  <BlockMath math="h'(x)=8(2x-1)^3" />
+  <BlockMath math="h'(x) = 4[u(x)]^3u'(x)" />
+  <BlockMath math="h'(x) = 8(2x - 1)^3" />
 </MathContainer>
 
-The result includes both parts of the composition: the derivative of the fourth power and the derivative of its inner linear function.
+Both factors appear in the final answer: the <InlineMath math="4" /> from the fourth power and the <InlineMath math="2" /> from the linear expression inside.

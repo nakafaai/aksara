@@ -1,6 +1,6 @@
 import type { AppLocaleCode } from "@nakafa/aksara-contracts/locale";
-import { Schema } from "effect";
-
+import { Array as Arr, Effect, Schema } from "effect";
+import type { LessonMaterialSource } from "#corpus/material/schema";
 import { LessonMaterialSourceSchema } from "#corpus/material/schema";
 
 /** Builds one exact lesson source so tests change one identity at a time. */
@@ -127,3 +127,58 @@ export function lessonMaterialEntries() {
     },
   ];
 }
+
+/** Projects one present material display fixture through its source locale. */
+export function materialDisplay(
+  material: LessonMaterialSource,
+  locale: AppLocaleCode
+) {
+  return Effect.gen(function* () {
+    const routeSlug = yield* Effect.fromNullishOr(material.routeSlugs[locale]);
+    const copy = yield* Effect.fromNullishOr(material.translations[locale]);
+    return { routeSlug, title: copy.title };
+  });
+}
+
+/** Finds one decoded material by its exact key, or fails when it is absent. */
+export function findMaterial(
+  materials: readonly LessonMaterialSource[],
+  key: string
+) {
+  return Effect.fromOption(
+    Arr.findFirst(materials, (material) => material.key === key)
+  );
+}
+
+/** Representative content keys checked across every active locale route. */
+export const REPRESENTATIVE_MATERIAL_KEYS = [
+  "material/lesson/ai-ds/ai-programming/arithmetic-operator",
+  "material/lesson/biology/biodiversity/bacteria",
+  "material/lesson/chemistry/structure-matter/atom-shell",
+  "material/lesson/mathematics/function-composition-inverse-function/function-concept",
+  "material/lesson/physics/kinematics/acceleration",
+] as const;
+
+/** Expected localized public paths for the representative material keys. */
+export const REPRESENTATIVE_MATERIAL_PATHS = [
+  "faecher/ki-und-data-science/ki-programmierung/rechenoperatoren",
+  "subjects/ai-ds/ai-programming/arithmetic-operator",
+  "materi/ai-ds/pemrograman-ai/operator-aritmatika",
+  "subjek/ai-ds/pengaturcaraan-ai/operator-aritmetik",
+  "faecher/biologie/vielfalt-der-lebewesen/bakterien",
+  "subjects/biology/biodiversity/bacteria",
+  "materi/biologi/keanekaragaman-makhluk-hidup/bakteri",
+  "subjek/biologi/biodiversiti/bakteria",
+  "faecher/chemie/atombau/elektronenhuelle",
+  "subjects/chemistry/structure-matter/atom-shell",
+  "materi/kimia/struktur-atom/kulit-atom",
+  "subjek/kimia/struktur-atom/petala-atom",
+  "faecher/mathematik/funktionskomposition-und-umkehrfunktion/funktionsbegriff",
+  "subjects/mathematics/function-composition-inverse-function/function-concept",
+  "materi/matematika/fungsi-komposisi-dan-fungsi-invers/konsep-fungsi",
+  "subjek/matematik/fungsi-gubahan-dan-fungsi-songsang/konsep-fungsi",
+  "faecher/physik/kinematik/beschleunigung",
+  "subjects/physics/kinematics/acceleration",
+  "materi/fisika/kinematika/percepatan",
+  "subjek/fizik/kinematik/pecutan",
+] as const;

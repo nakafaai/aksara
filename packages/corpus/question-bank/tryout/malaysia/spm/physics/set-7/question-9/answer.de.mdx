@@ -1,0 +1,95 @@
+# Gegeben
+
+Eine Sonde bewegt sich auf einer Kreisbahn **knapp über der Oberfläche** eines kugelförmigen Planeten ohne Atmosphäre. Ihre Umlaufzeit beträgt <InlineMath math="1{,}5\text{ h}" />, also <InlineMath math="5400\text{ s}" />, ihr Tempo <InlineMath math="3{,}0\text{ km s}^{-1}" />. Nimm diese Konstanten.
+
+<BlockMath math="\begin{aligned}
+G&=6{,}67\times10^{-11}\text{ N m}^2\text{ kg}^{-2}\\
+\pi&=3{,}14
+\end{aligned}" />
+
+# Gesucht
+
+Die mittlere Dichte des Planeten, Umlaufzeit und Tempo auf einer Kreisbahn mit dem doppelten Planetenradius und die Masse des Planeten.
+
+# Lösung
+
+Wer Runden genau am Rand eines runden Sportplatzes läuft, verrät dir die Größe des Platzes, denn eine Runde ist einfach Tempo mal Rundenzeit. **Die Runde der Sonde vermisst den Planeten** genauso, und die Schwerkraft verknüpft diese Größe dann mit der Masse.
+
+> Bei einer Bahn knapp über der Oberfläche legt die Umlaufzeit allein die Dichte fest, und für jede weitere Bahn skaliert das dritte keplersche Gesetz die Umlaufzeit mit dem Radius hoch eineinhalb.
+
+## Die Bahn vermisst den Planeten
+
+Die Sonde streift die Oberfläche, also **ist ihr Bahnradius der Planetenradius**. Eine Runde von <InlineMath math="2\pi R" /> mit <InlineMath math="3000\text{ m s}^{-1}" /> dauert <InlineMath math="5400\text{ s}" />.
+
+<BlockMath math="\begin{aligned}
+R&=\frac{vT}{2\pi}=\frac{(3000)(5400)}{2(3{,}14)}\\
+&=2{,}58\times10^{6}\text{ m}
+\end{aligned}" />
+
+Das Flussdiagramm unten zeigt, wie die streifende Bahn zu jeder gesuchten Größe führt. Achte darauf, von welcher Größe jeder Zweig ausgeht.
+
+<Mermaid
+  title={<>Von einer Bahn zu allem anderen</>}
+  description={<>Periode und Geschwindigkeit der Bahn knapp über dem Boden legen zuerst den Radius fest. Dichte, Masse und die weitere Bahn folgen daraus.</>}
+  chart={`
+    flowchart TD
+      N0["T = 1,5 h und v = 3,0 km/s"]
+      N1["R = vT/2π = 2,58 × 10⁶ m"]
+      N2["ρ = 3π/(GT²) = 4,8 × 10³ kg/m³"]
+      N3["M = v²R/G = 3,5 × 10²³ kg"]
+      N4["r = 2R: T wächst um 2^1,5 auf 4,2 h"]
+      N5["v sinkt um √2 auf 2,1 km/s"]
+      N0 --> N1
+      N1 --> N2
+      N1 --> N3
+      N1 --> N4
+      N4 --> N5
+  `}
+/>
+
+Jeder Zweig geht vom Radius aus, doch **der Dichte-Zweig braucht am Ende nur die Umlaufzeit**, weil sich der Radius dort wegkürzt, wie der nächste Schritt zeigt.
+
+## Die Dichte direkt aus der Umlaufzeit
+
+Die Schwerkraft liefert die Zentripetalkraft, und die Masse ist das Volumen des Planeten mal seiner Dichte.
+
+<BlockMath math="\begin{aligned}
+\frac{GM}{R^2}&=\frac{4\pi^2R}{T^2}\\
+M&=\tfrac43\pi R^3\rho
+\end{aligned}" />
+
+Setz die Masse in die erste Zeile ein, und **<InlineMath math="R" /> kürzt sich weg**, übrig bleibt nur die Umlaufzeit.
+
+<BlockMath math="\begin{aligned}
+\rho&=\frac{3\pi}{GT^2}=\frac{3(3{,}14)}{(6{,}67\times10^{-11})(5400)^2}\\
+&=4{,}84\times10^{3}\text{ kg m}^{-3}\approx4{,}8\times10^{3}\text{ kg m}^{-3}
+\end{aligned}" />
+
+## Die Masse aus dem Tempo
+
+Ist <InlineMath math="R" /> bekannt, liefert **die Schwerkraft als Zentripetalkraft** die Masse direkt aus dem Tempo.
+
+<BlockMath math="\begin{aligned}
+\frac{GM}{R^2}&=\frac{v^2}{R}\\
+M&=\frac{v^2R}{G}=\frac{(3000)^2(2{,}58\times10^{6})}{6{,}67\times10^{-11}}\\
+&=3{,}48\times10^{23}\text{ kg}\approx3{,}5\times10^{23}\text{ kg}
+\end{aligned}" />
+
+## Doppelt so weit draußen
+
+Das dritte keplersche Gesetz gibt <InlineMath math="T^2\propto r^3" />, und das Bahntempo geht mit <InlineMath math="r^{-1/2}" />. **Doppelter Radius heißt nicht doppelte Umlaufzeit**.
+
+<BlockMath math="\begin{aligned}
+T'&=1{,}5\times2^{1{,}5}=1{,}5\times2{,}828=4{,}24\text{ h}\approx4{,}2\text{ h}\\
+v'&=\frac{3{,}0}{\sqrt2}=2{,}12\text{ km s}^{-1}\approx2{,}1\text{ km s}^{-1}
+\end{aligned}" />
+
+## Antworten mit falsch skalierter Bahn
+
+- <InlineMath math="3{,}0\text{ h}" /> mit <InlineMath math="3{,}0\text{ km s}^{-1}" /> behält das Tempo und **verdoppelt nur die Bahnlänge**, obwohl eine weitere Bahn langsamer ist.
+- <InlineMath math="12\text{ h}" /> mit <InlineMath math="0{,}75\text{ km s}^{-1}" /> skaliert die Umlaufzeit mit der dritten Potenz des Radius und das Tempo mit dem Kehrwert seines Quadrats, also die Potenzen ohne ihre Wurzeln.
+- <InlineMath math="1{,}2\times10^{3}\text{ kg m}^{-3}" /> mit <InlineMath math="8{,}7\times10^{22}\text{ kg}" /> verliert den Faktor <InlineMath math="4" /> von <InlineMath math="4\pi^2" /> in der Bahngleichung, wodurch Dichte und Masse auf ein Viertel schrumpfen.
+
+# Antwort
+
+Der Planet hat **eine mittlere Dichte von <InlineMath math="4{,}8\times10^{3}\text{ kg m}^{-3}" /> und eine Masse von <InlineMath math="3{,}5\times10^{23}\text{ kg}" />**, und eine Bahn mit dem doppelten Radius hat **eine Umlaufzeit von <InlineMath math="4{,}2\text{ h}" /> und ein Tempo von <InlineMath math="2{,}1\text{ km s}^{-1}" />**.

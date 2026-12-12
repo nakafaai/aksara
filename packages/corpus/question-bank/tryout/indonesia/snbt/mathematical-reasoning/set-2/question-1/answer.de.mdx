@@ -1,6 +1,18 @@
+# Gegeben
+
+Um 10:00 Uhr hat Bima **<InlineMath math="52" /> Energie** (letzte Auffüllung um 10:00 Uhr, <InlineMath math="1" /> Punkt alle <InlineMath math="5" /> Minuten unterhalb von **<InlineMath math="60" />**). Um 10:03 Uhr trinkt er einen Trank (<InlineMath math="+30" />) und startet eine Bossmission (<InlineMath math="-20" />), um 10:13 Uhr noch eine Bossmission, um 10:23 und 10:27 Uhr normale Missionen (<InlineMath math="-6" />), und um 12:00 Uhr kommt das Tagesgeschenk (<InlineMath math="+15" />).
+
+# Gesucht
+
+Bimas Energiestand um 12:30 Uhr.
+
+# Lösung
+
+> Sobald die Energie <InlineMath math="60" /> erreicht oder überschreitet, pausiert das automatische Auffüllen sofort, und der <InlineMath math="5" />-Minuten-Zähler startet erst in der Minute neu bei null, in der die Energie wieder unter <InlineMath math="60" /> fällt.
+
 Gesucht ist Bimas Energie um 12:30 Uhr. Verfolge seine Energie von einem Ereignis zum nächsten und prüfe jedes Mal, **ob die Energie gerade unter <InlineMath math="60" /> liegt**, denn nur unter <InlineMath math="60" /> füllt sie sich automatisch auf.
 
-# Der Trank stoppt das Auffüllen
+## Der Trank stoppt das Auffüllen
 
 Um 10:03 Uhr gab es noch kein neues Auffüllen, denn das nächste wäre erst um 10:05 Uhr. Bima hat also noch <InlineMath math="52" />. Der Trank bringt <InlineMath math="30" />, danach kostet die Bossmission <InlineMath math="20" />.
 
@@ -11,9 +23,11 @@ Um 10:03 Uhr gab es noch kein neues Auffüllen, denn das nächste wäre erst um 
 
 Mit <InlineMath math="62" /> liegt die Energie immer noch über <InlineMath math="60" />, also **stoppt das automatische Auffüllen ab dem Trank**. Bis 10:13 Uhr bleibt Bimas Energie bei <InlineMath math="62" />.
 
-# Der Zähler startet wieder bei null
+## Der Zähler startet wieder bei null
 
-Um 10:13 Uhr startet Bima die zweite Bossmission, seine Energie wird also <InlineMath math="62-20=42" />. Die Energie ist gerade unter <InlineMath math="60" /> gefallen. Nach der Regel für den Zähler **startet der Zähler genau um 10:13 Uhr wieder bei null**. Er folgt nicht dem alten Takt 10:15, 10:20 und so weiter. Die nächsten Auffüllungen kommen also um 10:18, 10:23, 10:28 Uhr und so weiter.
+Um 10:13 Uhr startet Bima die zweite Bossmission, seine Energie wird also <InlineMath math="62-20=42" />. Die Energie ist gerade unter <InlineMath math="60" /> gefallen.
+
+Nach der Regel für den Zähler **startet der Zähler genau um 10:13 Uhr wieder bei null** statt im alten Takt 10:15, 10:20 und so weiter. Die nächsten Auffüllungen kommen also um 10:18, 10:23 und 10:28 Uhr.
 
 Bis 10:23 Uhr gab es zwei Auffüllungen, um 10:18 und um 10:23 Uhr, dann kostet eine normale Mission <InlineMath math="6" />. Um 10:27 Uhr gibt es kein neues Auffüllen, und noch eine normale Mission kostet <InlineMath math="6" />.
 
@@ -24,7 +38,7 @@ Bis 10:23 Uhr gab es zwei Auffüllungen, um 10:18 und um 10:23 Uhr, dann kostet 
 
 Die ganze Zeit bleibt die Energie unter <InlineMath math="60" />, also läuft der Zähler weiter und startet nicht neu, wenn Energie verbraucht wird.
 
-# Auffüllen bis kurz vor Mittag
+## Auffüllen bis kurz vor Mittag
 
 Nach 10:27 Uhr spielt Bima nicht mehr. Aufgefüllt wird um 10:28, 10:33 Uhr und so weiter, das letzte Mal vor Mittag um 11:58 Uhr. Von 10:28 bis 11:58 Uhr sind es <InlineMath math="90" /> Minuten. **Das Auffüllen um 10:28 Uhr zählt mit**, die Anzahl ist also <InlineMath math="90 : 5" /> plus eins.
 
@@ -35,7 +49,7 @@ Nach 10:27 Uhr spielt Bima nicht mehr. Aufgefüllt wird um 10:28, 10:33 Uhr und 
 
 Mit <InlineMath math="51" /> bleibt die Energie unter <InlineMath math="60" />, in diesem Abschnitt stoppt das Auffüllen also nie.
 
-# Das Mittagsgeschenk stoppt das Auffüllen
+## Das Mittagsgeschenk stoppt das Auffüllen
 
 12:00 Uhr ist kein Auffüllzeitpunkt, denn das nächste Auffüllen wäre um 12:03 Uhr. Das Tagesgeschenk bringt <InlineMath math="15" />, die Energie wird also <InlineMath math="51+15=66" />. Das liegt über <InlineMath math="60" />, also **stoppt das automatische Auffüllen wieder**. Bima verbraucht danach keine Energie mehr, deshalb bleibt sie bis 12:30 Uhr bei <InlineMath math="66" />.
 
@@ -52,13 +66,15 @@ Das Diagramm fasst zusammen, wie sich Bimas Energie bewegt. **Solange die Energi
   valueLabel="Energie"
 />
 
-# Kontrolle über alle Änderungen
+Der waagerechte Verlauf von 12:00 bis 12:30 Uhr auf Höhe von <InlineMath math="66" /> zeigt, dass das Tagesgeschenk die Energie über die <InlineMath math="60" />-Grenze hebt und jedes weitere Auffüllen blockiert.
+
+## Kontrolle über alle Änderungen
 
 Rechne zur Kontrolle alle Änderungen auf einmal zusammen. Es gibt <InlineMath math="2+19=21" /> automatische Auffüllungen, einen Trank, ein Geschenk, zwei Bossmissionen und zwei normale Missionen. Die Summe muss **mit der schrittweisen Rechnung übereinstimmen**.
 
 <BlockMath math="52+21+30+15-2\cdot 20-2\cdot 6=66" />
 
-# Die falschen Optionen
+## Die falschen Optionen
 
 Jede andere Option entsteht, wenn du **eine Energieregel übersiehst**.
 
@@ -67,4 +83,6 @@ Jede andere Option entsteht, wenn du **eine Energieregel übersiehst**.
 - <InlineMath math="72" /> entsteht, wenn das automatische Auffüllen nach dem Geschenk weiterläuft, obwohl die Energie schon <InlineMath math="66" /> beträgt.
 - <InlineMath math="75" /> entsteht, wenn du die Grenze <InlineMath math="60" /> ganz übersiehst und die Energie ab 10:00 Uhr alle <InlineMath math="5" /> Minuten steigen lässt.
 
-Bimas Energie um 12:30 Uhr beträgt also <InlineMath math="66" />.
+# Antwort
+
+**Bimas Energie beträgt um 12:30 Uhr genau <InlineMath math="66" />**.

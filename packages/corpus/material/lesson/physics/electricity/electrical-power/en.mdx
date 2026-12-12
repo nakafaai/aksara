@@ -1,0 +1,129 @@
+export const metadata = {
+  title: "Electrical Energy and Power",
+  description:
+    "Calculate electrical power three ways, count energy in kilowatt-hours, compare lamp efficiency, predict a heater on a lower voltage, and choose a fuse.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electricity",
+};
+
+## Energy Delivered Each Second
+
+**Electrical power** is the rate at which a component transfers electrical energy, in joules per second or watts. It's the potential difference times the current, and the energy used is power multiplied by time:
+
+<BlockMath math="P = VI, \qquad E = Pt" />
+
+A <InlineMath math="60\text{ W}" /> appliance transfers <InlineMath math="60\text{ J}" /> every second. The graph further down shows how power in a resistor grows as the current rises, and the heater lab tests what happens to a heater on a voltage it wasn't built for.
+
+Where does <InlineMath math="P = VI" /> come from? Each coulomb gives up <InlineMath math="V" /> joules, and <InlineMath math="I" /> coulombs pass every second, so **<InlineMath math="VI" /> joules are transferred each second**.
+
+## Three Forms of One Formula
+
+Ohm's law, <InlineMath math="V = IR" />, lets one formula take three shapes. Swap <InlineMath math="V" /> or <InlineMath math="I" /> out of <InlineMath math="P = VI" /> and choose the form that matches what you know:
+
+<BlockMath math="P = VI = I^2R = \frac{V^2}{R}" />
+
+Use <InlineMath math="I^2R" /> when the current is given, such as in series, where every resistor shares one current. Use <InlineMath math="V^2/R" /> when the voltage is given, such as in parallel. How fast does heat grow with current? Change the resistance and the current, and read the power.
+
+<MathVisual
+  title={<>Power in a Resistor against Current</>}
+  description={
+    <>
+      Quadratic curve <InlineMath math="P = I^2R" />. In a{" "}
+      <InlineMath math="10\ \Omega" /> resistor,{" "}
+      <InlineMath math="2\text{ A}" /> dissipates <InlineMath math="40\text{ W}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 2, max: 20, value: 10, step: 1, label: "r" },
+      { name: "c", min: 0, max: 3, value: 2, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "power", kind: "function", appearance: "primary", formula: "r*x^2", domain: { min: 0, max: 3 } },
+      { id: "now", kind: "marker", x: "c", y: "r*c^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "watt", formula: "r*c^2" },
+    ],
+  }}
+  labels={{
+    r: <>Resistance <InlineMath math="R" /> in <InlineMath math="\Omega" /></>,
+    c: <>Current <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    watt: <>Power in <InlineMath math="\text{W}" /></>,
+  }}
+/>
+
+The curve bends upward because power grows with the **square of the current**. At <InlineMath math="1\text{ A}" /> the <InlineMath math="10\ \Omega" /> resistor gives <InlineMath math="10\text{ W}" />, and at <InlineMath math="2\text{ A}" /> it gives <InlineMath math="40\text{ W}" />, four times as much rather than twice.
+
+## Energy Bills and Efficiency
+
+Power tells you how fast energy flows. Two everyday questions follow from it: how much energy an appliance uses over hours, and **how much of that energy does the job** you wanted.
+
+### Counting Kilowatt Hours
+
+Joules are tiny for a home, so electricity meters count **kilowatt-hours**. One kilowatt-hour is the energy a <InlineMath math="1\text{ kW}" /> appliance uses in one hour:
+
+<BlockMath math="1\text{ kWh} = 1000\text{ W} \times 3600\text{ s} = 3.6 \times 10^6\text{ J}" />
+
+A <InlineMath math="2.0\text{ kW}" /> kettle running for <InlineMath math="6" /> minutes, which is <InlineMath math="0.10\text{ h}" />, uses <InlineMath math="0.20\text{ kWh}" />. In joules that's <InlineMath math="2000\text{ W}" /> times <InlineMath math="360\text{ s}" />, or <InlineMath math="7.2 \times 10^5\text{ J}" />, the same amount written in a different unit.
+
+### Useful Output from Lamps
+
+No device turns all its input into the form you want. **Efficiency** is the useful output as a share of the input:
+
+<BlockMath math="\text{efficiency} = \frac{\text{useful output power}}{\text{input power}} \times 100\%" />
+
+Give two lamps the same <InlineMath math="1\text{ W}" /> each. An LED at <InlineMath math="40\%" /> efficiency emits <InlineMath math="0.40\text{ W}" /> of light, while a filament bulb at about <InlineMath math="5\%" /> emits only <InlineMath math="0.05\text{ W}" />. The rest becomes heat, which is why an old filament bulb is too hot to touch.
+
+## Heater on a Lower Supply
+
+A heater label reading <InlineMath math="240\text{ V}" /> and <InlineMath math="1000\text{ W}" /> is true only at <InlineMath math="240\text{ V}" />. Plug it into a different supply and **its resistance stays fixed**, not its power. So find the resistance from the label first:
+
+<BlockMath math="R = \frac{V^2}{P} = \frac{240^2}{1000} = 57.6\ \Omega" />
+
+Predict the power on half the voltage before you move the slider. Is it half the rated power, or less?
+
+<HeaterSupplyLab
+  title={<>A Heater Running on Half Its Rated Voltage</>}
+  description={
+    <>
+      A <InlineMath math="240\text{ V}" />, <InlineMath math="1000\text{ W}" />{" "}
+      heater operates on <InlineMath math="120\text{ V}" /> for{" "}
+      <InlineMath math="2.0" /> hours.
+    </>
+  }
+  labels={{
+    energy: <>Energy in <InlineMath math="2.0\text{ hours}" /></>,
+    power: <>Power</>,
+    resistance: <>Resistance</>,
+    supply: <>Supply voltage</>,
+    supplyName: "Supply voltage",
+    viewLabel: "A water heater on a supply",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+On <InlineMath math="120\text{ V}" /> the same <InlineMath math="57.6\ \Omega" /> element gives only a quarter of the rated power:
+
+<BlockMath math="P = \frac{120^2}{57.6} = 250\text{ W}, \qquad E = 0.25\text{ kW} \times 2.0\text{ h} = 0.50\text{ kWh}" />
+
+> For a heater with fixed resistance, power scales with the square of the supply voltage, so half the voltage delivers only one quarter of the rated power.
+
+## Picking a Safe Fuse
+
+A **fuse** is a thin wire in the live lead that melts and breaks the circuit when the current gets dangerously high. Its rating has to sit **just above the normal current**: high enough not to blow in everyday use, low enough to blow in a fault.
+
+A <InlineMath math="2000\text{ W}" /> kettle on <InlineMath math="240\text{ V}" /> draws its normal current from <InlineMath math="I = P/V" />:
+
+<BlockMath math="I = \frac{2000}{240} = 8.3\text{ A}" />
+
+From common ratings such as <InlineMath math="3\text{ A}" />, <InlineMath math="5\text{ A}" />, <InlineMath math="10\text{ A}" /> and <InlineMath math="13\text{ A}" />, choose <InlineMath math="10\text{ A}" />. A <InlineMath math="3\text{ A}" /> fuse would blow the moment the kettle switched on. A <InlineMath math="30\text{ A}" /> fuse would let a fault current overheat the cable long before it melted.
+
+The fuse sits in the live wire so that, once it melts, the appliance is cut off from the high voltage instead of staying live.

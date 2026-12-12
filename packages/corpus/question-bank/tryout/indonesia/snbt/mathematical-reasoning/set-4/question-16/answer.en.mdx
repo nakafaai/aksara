@@ -1,14 +1,28 @@
-You're looking for the price with the largest profit on a holiday. The plan: write the holiday demand, then split the prices into two regions, **one where every seat is filled and one where it isn't**, find the best price in each region, and compare.
+# Given
 
-# Demand and viewers
+On a holiday, **demand scales to <InlineMath math="1.5" /> times** regular-day viewers (<InlineMath math="280-3.2p" /> with <InlineMath math="p" /> in thousand-rupiah units, a multiple of <InlineMath math="\text{Rp}5{,}000" />). Actual attendance stays capped at **<InlineMath math="200" /> seats**, with <InlineMath math="\text{Rp}10{,}000" /> snack profit per viewer and <InlineMath math="\text{Rp}2{,}000{,}000" /> fixed cost.
 
-On a regular day the number of viewers is <InlineMath math="280-3.2p" />, with <InlineMath math="p" /> in thousands of rupiah. On a holiday the demand is <InlineMath math="1.5" /> times as large:
+# Asked
+
+The ticket price in rupiah that yields the largest show profit on a holiday.
+
+# Solution
+
+> The two-hundred-seat cap slices off the left side of the profit parabola, so split prices into the full-house zone and the open-seat zone before picking the optimum.
+
+Write the holiday demand curve, separate prices into **the capped full-house zone and the uncapped zone**, find each zone's peak, and compare them.
+
+## Demand and viewers
+
+On a regular day the number of viewers is <InlineMath math="280-3.2p" />, with <InlineMath math="p" /> using thousand-rupiah units. On a holiday the demand is <InlineMath math="1.5" /> times as large:
 
 <BlockMath math="m=1.5(280-3.2p)=420-4.8p" />
 
-The viewers who actually get in number <InlineMath math="m" />, but **at most** <InlineMath math="200" />. The profit is still <InlineMath math="K=(p+10)\,n-2{,}000" /> thousand.
+The viewers who actually get in number <InlineMath math="m" />, but **at most** <InlineMath math="200" /> seats. Show profit (in thousand-rupiah units) still follows:
 
-# The full-house region
+<BlockMath math="K=(p+10)\,n-2{,}000" />
+
+## Region with all seats filled
 
 Every seat is filled when the demand is at least <InlineMath math="200" />:
 
@@ -18,13 +32,21 @@ Every seat is filled when the demand is at least <InlineMath math="200" />:
 p &\le 45.83\ldots
 \end{aligned}" />
 
-In this region <InlineMath math="n=200" /> stays fixed, so <InlineMath math="K=200(p+10)-2{,}000" /> **keeps rising as the price rises**. The highest multiple of <InlineMath math="5\text{ thousand}" /> in this region is <InlineMath math="45\text{ thousand}" />, with a demand of <InlineMath math="420-216=204" /> and <InlineMath math="200" /> viewers:
+In this region <InlineMath math="n=200" /> stays fixed, so profit **keeps rising as the price rises**:
+
+<BlockMath math="K=200(p+10)-2{,}000" />
+
+The highest multiple of <InlineMath math="5\text{ thousand}" /> in this region is <InlineMath math="45\text{ thousand}" />, with a demand of <InlineMath math="420-216=204" /> and <InlineMath math="200" /> viewers:
 
 <BlockMath math="K(45)=55\times200-2{,}000=9{,}000\text{ thousand}" />
 
-# The region with empty seats
+## The region with empty seats
 
-From <InlineMath math="p=50" /> on, the demand is below <InlineMath math="200" />, so <InlineMath math="K=(p+10)(420-4.8p)-2{,}000" />. This formula peaks midway between the roots <InlineMath math="-10" /> and <InlineMath math="87.5" />, at <InlineMath math="38.75" />, so **above the peak the profit keeps falling**. The best price in this region is its lowest one:
+From <InlineMath math="p=50" /> on, demand drops below <InlineMath math="200" />, so profit follows the quadratic below:
+
+<BlockMath math="K=(p+10)(420-4.8p)-2{,}000" />
+
+This formula peaks midway between the roots <InlineMath math="-10" /> and <InlineMath math="87.5" />, at <InlineMath math="38.75" />, so **above the peak the profit keeps falling**. The best price in this region is its lowest one:
 
 <BlockMath math="\begin{aligned}
 K(50) &= 60\times180-2{,}000=8{,}800\text{ thousand}\\
@@ -47,8 +69,14 @@ The chart below compares the holiday profit with the regular-day profit. **The h
   valueLabel="Profit (thousand rupiah)"
 />
 
-# Checking the regular-day trap
+Comparing the paired bars shows how the seat cap shifts the holiday optimum rightward: holiday profit climbs linearly to <InlineMath math="\text{Rp}9{,}000{,}000" /> at <InlineMath math="45" /> thousand before sloping down from <InlineMath math="50" /> thousand onward.
 
-If you forget the seat limit, the peak stays at <InlineMath math="38.75" /> as on a regular day, because **multiplying the demand by** <InlineMath math="1.5" /> doesn't move the peak. That points to <InlineMath math="\text{Rp}40{,}000" />. But at that price only <InlineMath math="200" /> of the <InlineMath math="228" /> interested people can get in, and the profit is <InlineMath math="50\times200-2{,}000=8{,}000\text{ thousand}" />, less than at <InlineMath math="\text{Rp}45{,}000" />.
+## Checking the weekday price trap
 
-So the ticket price with the largest profit on a holiday is <InlineMath math="\text{Rp}45{,}000" />.
+If you forget the seat limit, the peak stays at <InlineMath math="38.75" /> as on a regular day, because **multiplying the demand by** <InlineMath math="1.5" /> doesn't move the peak. That points to <InlineMath math="\text{Rp}40{,}000" />. Yet only <InlineMath math="200" /> of the <InlineMath math="228" /> interested viewers fit inside, leaving profit lower than at <InlineMath math="\text{Rp}45{,}000" />:
+
+<BlockMath math="K(40)=50\times200-2{,}000=8{,}000\text{ thousand}" />
+
+# Answer
+
+The ticket price that maximizes show profit on a holiday is **<InlineMath math="\text{Rp}45{,}000" />**.

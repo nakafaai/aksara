@@ -49,7 +49,9 @@ export const checkRepository = Effect.gen(function* () {
   );
   const manifestTexts = HashMap.fromIterable(manifests);
   const repositoryIdentity = createWorkspaceIdentityResolver((path) =>
-    Effect.fromOption(HashMap.get(manifestTexts, path)).pipe(
+    manifestTexts.pipe(
+      HashMap.get(path),
+      Effect.fromOption,
       Effect.mapError(
         () =>
           new WorkspaceIdentityError({

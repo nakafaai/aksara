@@ -1,6 +1,18 @@
-Du suchst die kleinste Zahl von Überfahrten, wenn der Mitarbeiter jede Ladung frei zusammenstellen darf. Der Plan: Finde zuerst eine **untere Schranke**, also die Zahl der Fahrten, die sicher nötig sind, und zeige dann einen Plan, der diese Zahl wirklich erreicht.
+# Gegeben
 
-# Eine untere Schranke aus Gesamtlänge und Gesamtmasse
+Die <InlineMath math="11" /> wartenden Fahrzeuge bestehen aus **<InlineMath math="3" /> Lkw (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ Tonnen}" />), <InlineMath math="2" /> Bussen (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ Tonnen}" />), <InlineMath math="5" /> Autos (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ Tonnen}" />) und <InlineMath math="1" /> Pick-up (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ Tonnen}" />)**.
+
+Die Warteschlangenfolge ist aufgehoben, aber jede Überfahrt bleibt an höchstens <InlineMath math="40\text{ m}" /> Spurlänge und höchstens <InlineMath math="30\text{ Tonnen}" /> Masse gebunden.
+
+# Gesucht
+
+Wie viele Überfahrten sind mindestens nötig, um alle <InlineMath math="11" /> Fahrzeuge bei freier Ladungswahl überzusetzen?
+
+# Lösung
+
+> Leite zuerst aus unverträglichen Paaren schwerer Fahrzeuge eine feste untere Schranke ab und konstruiere danach einen konkreten Plan, der diese Fahrtzahl einhält.
+
+## Eine untere Schranke aus Gesamtlänge und Gesamtmasse
 
 Addiere Länge und Masse aller <InlineMath math="11" /> Fahrzeuge: <InlineMath math="3" /> Lkw, <InlineMath math="2" /> Busse, <InlineMath math="5" /> Autos und <InlineMath math="1" /> Pick-up.
 
@@ -11,7 +23,7 @@ Addiere Länge und Masse aller <InlineMath math="11" /> Fahrzeuge: <InlineMath m
 
 Eine Fahrt trägt höchstens <InlineMath math="40\text{ m}" /> und <InlineMath math="30\text{ Tonnen}" />. Wegen <InlineMath math="85>2\cdot40" /> und <InlineMath math="90=3\cdot30" /> zeigen die Summen nur, dass mindestens <InlineMath math="3" /> Fahrten nötig sind. Aber **Fahrzeuge lassen sich nicht zerteilen**, also ist <InlineMath math="3" /> vielleicht gar nicht erreichbar.
 
-# Schwere Fahrzeuge, die nicht zusammen fahren können
+## Unverträgliche schwere Fahrzeuge
 
 Prüfe die Paare schwerer Fahrzeuge.
 
@@ -23,7 +35,7 @@ Prüfe die Paare schwerer Fahrzeuge.
 
 Angenommen, <InlineMath math="3" /> Fahrten würden reichen. Die beiden Busse müssten auf zwei verschiedenen Fahrten sein, und **eine Fahrt mit Bus kann keinen Lkw mitnehmen**. Dann müssten alle drei Lkw auf die eine übrige Fahrt, doch drei Lkw wiegen <InlineMath math="45\text{ Tonnen}" />. Das ist unmöglich, also sind mindestens <InlineMath math="4" /> Fahrten nötig.
 
-# Ein Plan mit vier Fahrten
+## Ein Plan mit vier Fahrten
 
 Zeige jetzt, dass <InlineMath math="4" /> Fahrten wirklich reichen. Zwei Lkw dürfen zusammen fahren, weil <InlineMath math="30\text{ Tonnen}" /> genau die Grenze ist.
 
@@ -34,9 +46,7 @@ Zeige jetzt, dass <InlineMath math="4" /> Fahrten wirklich reichen. Zwei Lkw dü
 | dritte | Bus, drei Autos | <InlineMath math="27\text{ m}" /> | <InlineMath math="22\text{ Tonnen}" /> |
 | vierte | Bus | <InlineMath math="12\text{ m}" /> | <InlineMath math="16\text{ Tonnen}" /> |
 
-Jede Zeile hält beide Grenzen ein, und **jedes Fahrzeug fährt genau einmal**: drei Lkw, zwei Busse, fünf Autos und ein Pick-up.
-
-Das Diagramm zeigt die Ladung jeder der vier Fahrten. **Kein Balken überschreitet seine Grenzlinie**, und die erste Fahrt berührt die Massengrenze genau.
+Jede Zeile hält beide Grenzen ein, und **jedes Fahrzeug fährt genau einmal**: drei Lkw, zwei Busse, fünf Autos und ein Pick-up. Das Diagramm stellt Länge und Masse dieser vier Fahrten dar.
 
 <Chart
   title={<>Spurlänge und Masse jeder Fahrt im Plan mit vier Fahrten</>}
@@ -52,11 +62,15 @@ Das Diagramm zeigt die Ladung jeder der vier Fahrten. **Kein Balken überschreit
   valueLabel="Wert"
 />
 
-# Häufige falsche Antworten
+Das Diagramm bestätigt, dass **kein Längen- oder Massenbalken seine Grenzlinie überschreitet**, während die erste Fahrt genau an der <InlineMath math="30\text{ Tonnen}" />-Linie anliegt und der Plan mit vier Fahrten vollständig gültig ist.
+
+## Häufige falsche Antworten
 
 Beide Antworten **lesen die Ladebedingungen falsch**.
 
 - Die Antwort <InlineMath math="3" /> nutzt nur Gesamtlänge und Gesamtmasse und übersieht, dass ein Bus weder mit einem Bus noch mit einem Lkw fahren kann.
 - Die Antwort <InlineMath math="5" /> folgt noch der Warteschlangenregel, obwohl diese Aufgabe die Reihenfolge freigibt. Auch <InlineMath math="5" /> bekommst du, wenn du glaubst, dass genau <InlineMath math="30\text{ Tonnen}" /> nicht erlaubt sind, denn dann muss jeder Lkw ohne einen zweiten Lkw fahren.
 
-Die Fähre braucht also mindestens <InlineMath math="4" /> Fahrten, um alle Fahrzeuge überzusetzen.
+# Antwort
+
+**Für alle <InlineMath math="11" /> Fahrzeuge sind mindestens <InlineMath math="4" /> Überfahrten erforderlich**.

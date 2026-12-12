@@ -1,6 +1,18 @@
-You're looking for the <InlineMath math="3" /> scholarship winners out of <InlineMath math="6" /> candidates. The plan: compute <InlineMath math="W" /> with the two-highest-scores rule, compute the final scores, filter out anyone who doesn't qualify, then rank. **Three small rules decide the result**: how <InlineMath math="W" /> is computed, the condition on every component, and the tie rule.
+# Given
 
-# Each candidate's interview score
+The table lists written test <InlineMath math="T" />, three interviewer scores, report card <InlineMath math="R" />, and achievement <InlineMath math="P" /> for **six candidates** (Ayu, Bayu, Citra, Dimas, Eka, Fajar). Interview score <InlineMath math="W" /> averages the **two highest interviewer ratings**. Scholarships go to the **top <InlineMath math="3" /> qualifying candidates** (<InlineMath math="N\ge80" /> and every component at least <InlineMath math="65" />), with ties broken by higher <InlineMath math="T" />.
+
+# Asked
+
+The three candidates who receive the scholarship this year.
+
+# Solution
+
+> Filter every candidate against the sixty-five component floor before ranking final scores, because even the highest overall total is disqualified by one weak component.
+
+Compute each <InlineMath math="W" /> and final score, then apply **all three deciding selection rules** (the drop-lowest interview rule, the component floor, and the tiebreaker) to pick the top three.
+
+## Interview score for each candidate
 
 <InlineMath math="W" /> is the mean of the two highest scores, so **each candidate's lowest score is dropped**:
 
@@ -13,11 +25,12 @@ W_{\text{Eka}} &= \tfrac{84+80}{2}=82\\
 W_{\text{Fajar}} &= \tfrac{82+82}{2}=82
 \end{aligned}" />
 
-# Each candidate's final score
+## Final score for each candidate
 
-Put every value into <InlineMath math="N=0.40T+0.25W+0.20R+0.15P" />:
+Substitute every candidate's components into the weighted final-score formula:
 
 <BlockMath math="\begin{aligned}
+N &= 0.40T+0.25W+0.20R+0.15P\\
 N_{\text{Ayu}} &= 34.4+20.25+16+12=82.65\\
 N_{\text{Bayu}} &= 36+16.25+17.6+13.5=83.35\\
 N_{\text{Citra}} &= 31.2+22.25+17.2+12=82.65\\
@@ -28,7 +41,7 @@ N_{\text{Fajar}} &= 33.6+20.5+17+11.4=82.5
 
 Every final score is at least <InlineMath math="80" />, so **the final-score condition doesn't rule anyone out**. The filtering happens in the component condition.
 
-# Filtering out candidates who don't qualify
+## Filtering out unqualified candidates
 
 Dimas has the highest final score, but <InlineMath math="P=62" /> is below <InlineMath math="65" />. One weak component is enough to **rule Dimas out**.
 
@@ -49,11 +62,13 @@ The chart below draws all six candidates' final scores. **The tallest bar belong
   valueLabel="Final score"
 />
 
-# Ranking and breaking the tie
+Once Dimas's disqualified bar is set aside, the chart shows Bayu (<InlineMath math="83.35" />) and Eka (<InlineMath math="83" />) out front, with Ayu and Citra level at <InlineMath math="82.65" /> just ahead of Fajar (<InlineMath math="82.5" />).
+
+## Ranking and breaking the tie
 
 The qualified candidates rank as Bayu <InlineMath math="83.35" />, Eka <InlineMath math="83" />, then Ayu and Citra both at <InlineMath math="82.65" />, and Fajar <InlineMath math="82.5" />. For third place, **the tie is broken by** <InlineMath math="T" />: Ayu has <InlineMath math="86" /> and Citra has <InlineMath math="78" />, so Ayu goes first.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 Each wrong option comes from **one selection rule read the wrong way**.
 
@@ -62,4 +77,6 @@ Each wrong option comes from **one selection rule read the wrong way**.
 - Bayu, Citra and Eka comes from breaking the Ayu and Citra tie the wrong way or without using <InlineMath math="T" />.
 - Ayu, Citra and Eka comes from reading "at least <InlineMath math="65" />" as "more than <InlineMath math="65" />", which knocks Bayu out.
 
-So this year's scholarship winners are Ayu, Bayu and Eka.
+# Answer
+
+The three scholarship recipients this year are **Ayu, Bayu, and Eka**.

@@ -1,6 +1,18 @@
-You're looking for the single-trip load with the highest fares. The heavy vehicles (trucks and buses) use up the mass limit fastest, so here's the plan: **split into cases by which heavy vehicles go**, fill the remaining space with small vehicles as well as you can, then compare all the cases.
+# Given
 
-# Which heavy vehicles can travel together
+The queue supplies **<InlineMath math="3" /> trucks, <InlineMath math="2" /> buses, <InlineMath math="5" /> cars, and <InlineMath math="1" /> pickup**. For one crossing, the officer may pick any subset regardless of order while keeping total lane length at most <InlineMath math="40\text{ m}" /> and total mass at most <InlineMath math="30\text{ tonnes}" />.
+
+Vehicle sizes and fares remain cars (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ tonnes}" />, <InlineMath math="\text{Rp}200{,}000.00" />), pickups (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ tonnes}" />, <InlineMath math="\text{Rp}250{,}000.00" />), trucks (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ tonnes}" />, <InlineMath math="\text{Rp}850{,}000.00" />), and buses (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ tonnes}" />, <InlineMath math="\text{Rp}750{,}000.00" />).
+
+# Asked
+
+What is the largest fare income possible from a single crossing when boarding order is lifted?
+
+# Solution
+
+> Partition the possible loads by which heavy vehicles board because trucks and buses eat the mass limit fastest, then pack the leftover deck space with cars and the pickup.
+
+## Which heavy vehicles can travel together
 
 The queue has <InlineMath math="3" /> trucks, <InlineMath math="2" /> buses, <InlineMath math="5" /> cars, and only <InlineMath math="1" /> pickup. Check the pairs of heavy vehicles first.
 
@@ -12,11 +24,17 @@ The queue has <InlineMath math="3" /> trucks, <InlineMath math="2" /> buses, <In
 
 So a trip has no heavy vehicle, one bus, one truck, or two trucks. Two trucks already bring the mass to exactly <InlineMath math="30\text{ tonnes}" />, so **nothing else can be added**, and the fares come to <InlineMath math="2\cdot850{,}000=1{,}700{,}000" />.
 
-# Filling the remaining space
+## Filling the remaining space
 
-Five cars and one pickup together take <InlineMath math="5\cdot5+6=31\text{ m}" /> and weigh <InlineMath math="13\text{ tonnes}" />. With no heavy vehicle, they all fit and the fares are <InlineMath math="5\cdot200{,}000+250{,}000=1{,}250{,}000" />.
+With no heavy vehicle, all five cars and the pickup fit together inside both deck limits.
 
-With one truck, the space left is <InlineMath math="30\text{ m}" /> and <InlineMath math="15\text{ tonnes}" />. All six small vehicles need <InlineMath math="31\text{ m}" />, so one car has to stay behind. Swapping a car for the pickup costs only <InlineMath math="1\text{ m}" /> more and adds <InlineMath math="50{,}000" /> in fares, so **take the pickup and four cars**. For a truck, four cars, and the pickup, the numbers are these.
+<BlockMath math="\begin{aligned}
+\text{length of six small vehicles} &= 5\cdot5+6=31\text{ m}\\
+\text{mass of six small vehicles} &= 5\cdot2+3=13\text{ tonnes}\\
+\text{fares without heavy vehicles} &= 5\cdot200{,}000+250{,}000=1{,}250{,}000
+\end{aligned}" />
+
+With one truck, the space left is <InlineMath math="30\text{ m}" /> and <InlineMath math="15\text{ tonnes}" />. All six small vehicles need <InlineMath math="31\text{ m}" />, so one car stays behind. Swapping a car for the pickup costs only <InlineMath math="1\text{ m}" /> more and adds <InlineMath math="50{,}000" /> in fares, so **take the pickup and four cars**.
 
 <BlockMath math="\begin{aligned}
 \text{length} &= 10+4\cdot5+6=36\text{ m}\\
@@ -24,9 +42,11 @@ With one truck, the space left is <InlineMath math="30\text{ m}" /> and <InlineM
 \text{fares} &= 850{,}000+4\cdot200{,}000+250{,}000=1{,}900{,}000
 \end{aligned}" />
 
-With one bus, the space left is <InlineMath math="28\text{ m}" /> and <InlineMath math="14\text{ tonnes}" />. The best small load is again four cars and the pickup (<InlineMath math="26\text{ m}" /> and <InlineMath math="11\text{ tonnes}" />), so the fares are <InlineMath math="750{,}000+1{,}050{,}000=1{,}800{,}000" />.
+With one bus, the space left is <InlineMath math="28\text{ m}" /> and <InlineMath math="14\text{ tonnes}" />. The best small load is again four cars and the pickup (<InlineMath math="26\text{ m}" /> and <InlineMath math="11\text{ tonnes}" />), giving the fare total below.
 
-# Comparing all the cases
+<BlockMath math="\text{fares with one bus} = 750{,}000+4\cdot200{,}000+250{,}000=1{,}800{,}000" />
+
+## Comparing all the cases
 
 | Heavy vehicles | Highest fares |
 | :---: | :---: |
@@ -35,9 +55,7 @@ With one bus, the space left is <InlineMath math="28\text{ m}" /> and <InlineMat
 | one bus | <InlineMath math="\text{Rp}1{,}800{,}000.00" /> |
 | one truck | <InlineMath math="\text{Rp}1{,}900{,}000.00" /> |
 
-The one-truck case wins. A truck, four cars, and the pickup take <InlineMath math="36\text{ m}\le40\text{ m}" /> and weigh <InlineMath math="26\text{ tonnes}\le30\text{ tonnes}" />, so **both limits really hold**.
-
-The chart below sums up that table. **The one-truck bar is the tallest**, because a truck still leaves room for four cars and the pickup, while two trucks use up the mass limit.
+The one-truck case wins. A truck, four cars, and the pickup take <InlineMath math="36\text{ m}\le40\text{ m}" /> and weigh <InlineMath math="26\text{ tonnes}\le30\text{ tonnes}" />, so **both limits really hold**. The chart below summarizes the four cases from the table.
 
 <Chart
   title={<>Highest fare income from one trip by the heavy vehicles on board</>}
@@ -48,7 +66,9 @@ The chart below sums up that table. **The one-truck bar is the tallest**, becaus
   valueLabel="Income (rupiah)"
 />
 
-# The wrong options
+The chart highlights that **the one-truck bar peaks at <InlineMath math="\text{Rp}1{,}900{,}000" />**, because a single truck leaves enough capacity for four cars and the pickup, whereas two trucks max out the mass cap immediately.
+
+## The wrong options
 
 Each wrong option **breaks one limit or the number of vehicles available**.
 
@@ -57,4 +77,6 @@ Each wrong option **breaks one limit or the number of vehicles available**.
 - <InlineMath math="\text{Rp}1{,}850{,}000.00" /> fills the truck trip with all five cars and forgets that one car can be swapped for the pickup.
 - <InlineMath math="\text{Rp}2{,}100{,}000.00" /> forgets that the queue has only one pickup (a truck and five pickups). You get the same value by ignoring the length, because a truck, five cars, and the pickup need <InlineMath math="41\text{ m}" />.
 
-So the highest fare income from one trip is <InlineMath math="\text{Rp}1{,}900{,}000.00" />, from one truck, four cars, and one pickup.
+# Answer
+
+**The highest fare income possible from one crossing is <InlineMath math="\text{Rp}1{,}900{,}000.00" /> from one truck, four cars, and one pickup**.

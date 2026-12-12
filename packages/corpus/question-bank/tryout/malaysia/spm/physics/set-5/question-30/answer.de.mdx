@@ -1,6 +1,40 @@
-# Beide Ströme kosten in der Batterie Spannung, also die Klemmenspannung ausrechnen
+# Gegeben
 
-Die Scheinwerfer haben <InlineMath math="12^2 \div 110 = 1{,}31\,\Omega" />, bei der Klemmenspannung <InlineMath math="V" /> ziehen sie also <InlineMath math="V \div 1{,}31" />. Die Batterie liefert **beide Ströme** durch ihren Innenwiderstand: <InlineMath math="V = 12{,}6 - 0{,}020\,(150 + V \div 1{,}31)" />.
+Die Batterie hat eine Urspannung von <InlineMath math="12{,}6\text{ V}" /> und einen Innenwiderstand von <InlineMath math="0{,}020\,\Omega" />. **Der Anlasser zieht <InlineMath math="150\text{ A}" />**, während der Motor gestartet wird.
+
+Die Scheinwerfer haben die Nennwerte <InlineMath math="110\text{ W}" /> bei <InlineMath math="12\text{ V}" />, liegen gleichzeitig an den Batteriepolen und **behalten einen festen Widerstand**.
+
+# Gesucht
+
+Die Leistung, die die Scheinwerfer abgeben, während der Anlasser läuft, und der Anteil der von der Batterie erzeugten Leistung, der in ihr verloren geht.
+
+# Lösung
+
+Dreh in der Küche den Hahn auf, während jemand duscht, und die Dusche wird schwächer, weil beide Ausgänge an einem engen Rohr hängen. Der Innenwiderstand der Batterie ist dieses enge Rohr, also **senkt jeder zusätzliche Strom die Spannung** an den Polen.
+
+> Die Scheinwerfer behalten ihren Widerstand, nicht ihre Nennleistung, also fällt ihre Leistung mit dem Quadrat der Klemmenspannung, wenn diese sinkt.
+
+## Widerstand der Scheinwerfer
+
+Die Nennwerte liefern den Widerstand, und dieser **bleibt bei jeder Spannung gleich**.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{12^2}{110}=1{,}309\,\Omega" />
+
+Bei der Klemmenspannung <InlineMath math="V" /> ziehen die Scheinwerfer den Strom <InlineMath math="V/1{,}309" />.
+
+## Klemmenspannung mit beiden Verbrauchern
+
+Der Anlasserstrom und der Scheinwerferstrom fließen beide durch den Innenwiderstand. Der Scheinwerferstrom hängt selbst von <InlineMath math="V" /> ab, also **stellst du eine Gleichung auf und löst nach <InlineMath math="V" />**.
+
+<BlockMath math="\begin{aligned}
+V&=E-Ir\\
+V&=12{,}6-0{,}020\left(150+\frac{V}{1{,}309}\right)\\
+V&=12{,}6-3{,}0-0{,}0153V\\
+1{,}0153V&=9{,}6\\
+V&=9{,}455\text{ V}
+\end{aligned}" />
+
+Das Flussdiagramm unten folgt derselben Kette vom Widerstand der Scheinwerfer bis zu ihrer Leistung. Achte auf die Schleife: Der Scheinwerferstrom braucht <InlineMath math="V" />, und <InlineMath math="V" /> braucht den Scheinwerferstrom.
 
 <Mermaid
   title={<>Die Scheinwerfer teilen den Spannungsverlust der Batterie</>}
@@ -15,12 +49,35 @@ Die Scheinwerfer haben <InlineMath math="12^2 \div 110 = 1{,}31\,\Omega" />, bei
   `}
 />
 
-Das gibt <InlineMath math="1{,}0153\,V = 9{,}6" />, also <InlineMath math="V = 9{,}46" /> V. Die Scheinwerfer geben <InlineMath math="9{,}46^2 \div 1{,}31 = 68" /> W ab, denn bei festem Widerstand geht die Leistung mit dem **Quadrat der Spannung**.
+Wenn du alles durch <InlineMath math="V" /> ausdrückst, löst sich diese Schleife auf, und die Klemmenspannung **sackt auf etwa <InlineMath math="9{,}46\text{ V}" /> ab**, solange der Anlasser läuft.
 
-**Verlust in der Batterie**: Die Batterie liefert <InlineMath math="150 + 9{,}46 \div 1{,}31 = 157" /> A. Sie erzeugt <InlineMath math="12{,}6 \times 157 = 1980" /> W, und ihr Innenwiderstand verheizt <InlineMath math="157^2 \times 0{,}020 = 494" /> W, etwa <InlineMath math="25\%" />, derselbe Anteil wie der **Spannungsabfall**.
+## Leistung der Scheinwerfer
 
-# Warum die anderen Antworten falsch sind
+Bei festem Widerstand **hängt die Leistung vom Quadrat der Spannung ab**.
 
-- <InlineMath math="110\text{ W}" /> übersieht die Spannung, die bei **großem Strom** in der Batterie abfällt.
-- <InlineMath math="70\text{ W}" /> und <InlineMath math="24\%" /> lassen den **eigenen Strom der Scheinwerfer** weg, der ebenfalls durch den Innenwiderstand fließt.
-- <InlineMath math="87\text{ W}" /> skaliert die Leistung proportional zur Spannung, doch bei festem Widerstand geht sie mit dem **Quadrat**.
+<BlockMath math="P=\frac{V^2}{R}=\frac{9{,}455^2}{1{,}309}=68{,}3\text{ W}\approx68\text{ W}" />
+
+Die Scheinwerfer werden auf etwa <InlineMath math="68\text{ W}" /> gedimmt, **ungefähr drei Fünftel ihrer Nennleistung**, weil die Klemmenspannung deutlich unter <InlineMath math="12\text{ V}" /> liegt.
+
+## Verlust in der Batterie
+
+Die Batterie erzeugt insgesamt <InlineMath math="EI" />, und **ihr Innenwiderstand verheizt davon <InlineMath math="I^2r" />**. Addiere zuerst die beiden Ströme.
+
+<BlockMath math="\begin{aligned}
+I&=150+\frac{9{,}455}{1{,}309}=150+7{,}22=157{,}2\text{ A}\\
+P_{\text{gesamt}}&=EI=(12{,}6)(157{,}2)=1981\text{ W}\\
+P_{\text{Verlust}}&=I^2r=(157{,}2)^2(0{,}020)=494{,}2\text{ W}\\
+\frac{P_{\text{Verlust}}}{P_{\text{gesamt}}}&=\frac{494{,}2}{1981}=0{,}249\approx25\%
+\end{aligned}" />
+
+Etwa ein Viertel der Leistung wird in der Batterie zu Wärme, derselbe Anteil wie **der Spannungsverlust an den <InlineMath math="12{,}6\text{ V}" />**.
+
+## Fehler beim Spannungsverlust
+
+- <InlineMath math="110\text{ W}" /> ohne Verlust übersieht den Innenwiderstand, doch **ein großer Strom kostet in der Batterie Spannung**.
+- <InlineMath math="70\text{ W}" /> mit etwa <InlineMath math="24\%" /> lässt **den eigenen Strom der Scheinwerfer** weg, der ebenfalls durch den Innenwiderstand fließt.
+- <InlineMath math="87\text{ W}" /> lässt die Scheinwerferleistung proportional zur Spannung fallen, doch bei festem Widerstand geht sie mit **dem Quadrat der Spannung**.
+
+# Antwort
+
+Während der Anlasser läuft, geben die Scheinwerfer **etwa <InlineMath math="68\text{ W}" /> ab, und etwa <InlineMath math="25\%" /> der Batterieleistung gehen in ihr verloren**.

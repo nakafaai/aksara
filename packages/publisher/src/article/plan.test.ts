@@ -1,8 +1,6 @@
 import { beforeEach, expect, layer } from "@effect/vitest";
-import {
-  type ArticleHead,
-  ArticleHeadSchema,
-} from "@nakafa/aksara-contracts/release/head";
+import type { ArticleHead } from "@nakafa/aksara-contracts/release/head";
+import { ArticleHeadSchema } from "@nakafa/aksara-contracts/release/head";
 import {
   Array as Arr,
   Context,
@@ -120,13 +118,15 @@ layer(planTestLayer)("article plan", (it) => {
     Effect.gen(function* () {
       const fixture = yield* ArticlePlanTestFixtures;
       const sources = MutableHashMap.fromIterable(fixture.sources);
-      const absolutePath = yield* Effect.fromNullishOr(
-        Option.getOrUndefined(
-          HashMap.get(fixture.absolutePaths, fixture.englishEntry.sourcePath)
-        )
+      const absolutePath = yield* fixture.absolutePaths.pipe(
+        HashMap.get(fixture.englishEntry.sourcePath),
+        Option.getOrUndefined,
+        Effect.fromNullishOr
       );
-      const english = yield* Effect.fromNullishOr(
-        Option.getOrUndefined(MutableHashMap.get(sources, absolutePath))
+      const english = yield* sources.pipe(
+        MutableHashMap.get(absolutePath),
+        Option.getOrUndefined,
+        Effect.fromNullishOr
       );
       MutableHashMap.set(sources, absolutePath, `${english}\n`);
 

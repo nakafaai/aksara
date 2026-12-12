@@ -1,8 +1,22 @@
+# Gegeben
+
+Das Haus von Herrn Hadi nutzt eine Solaranlage und einen Akku mit **<InlineMath math="6\text{ kWh}" /> Kapazität**, **<InlineMath math="1\text{ kWh}" /> Mindestreserve** und <InlineMath math="1\text{ kWh}" /> Anfangsstand um 07.00 Uhr. Stündliche Erzeugung und Verbrauch liegen bis 17.00 Uhr vor, von 17.00 bis 22.00 Uhr werden <InlineMath math="11\text{ kWh}" /> verbraucht, und PLN berechnet <InlineMath math="\text{Rp}1{.}000{,}00" /> pro kWh vor 17.00 Uhr sowie <InlineMath math="\text{Rp}2{.}500{,}00" /> pro kWh danach.
+
+# Gesucht
+
+Die gesamten Stromkosten bei PLN für die Familie von Herrn Hadi von 07.00 bis 22.00 Uhr an diesem sonnigen Tag.
+
+# Lösung
+
+> Solarüberschuss oberhalb der Akkugrenze verfällt sofort, also wende Kapazitätsobergrenze und Reservegrenze Stunde für Stunde an, bevor du Stromkosten berechnest.
+
 Gesucht sind die gesamten Stromkosten bei PLN von 07.00 bis 22.00 Uhr. Der Plan: **Verfolge den Akku Stunde für Stunde** mit der Kapazitäts- und der Reserveregel, notiere die gekaufte Energie vor 17.00 Uhr und danach und multipliziere jeden Teil mit seinem Tarif.
 
-# Der Akku Stunde für Stunde
+## Der Akku Stunde für Stunde
 
-Rechne für jede Stunde zuerst die Energie der Solaranlage minus die Energie, die das Haus verbraucht. Eine positive Differenz ist ein Überschuss, der in den Akku geht. Eine negative Differenz ist ein Fehlbetrag, der aus dem Akku kommt. Der Akku **darf nur bis zur Kapazität geladen** und **nur bis zur Reserve entladen werden**, also verfolgst du den Akkustand am Ende jeder Stunde.
+Rechne für jede Stunde zuerst die Energie der Solaranlage minus die Energie, die das Haus verbraucht. Eine positive Differenz ist ein Überschuss für den Akku, eine negative Differenz ein Fehlbetrag aus dem Akku.
+
+Der Akku **darf nur bis zur Kapazität geladen** und **nur bis zur Reserve entladen werden**, also verfolgst du den Akkustand am Ende jeder Stunde.
 
 | Uhrzeit | Solar minus Verbrauch (kWh) | Akku am Stundenende (kWh) | Verloren (kWh) | Von PLN gekauft (kWh) |
 | :---: | :---: | :---: | :---: | :---: |
@@ -33,7 +47,9 @@ Das Diagramm zum Akkustand zeigt zwei wichtige Dinge. Die Akkulinie **liegt von 
   valueLabel="Energie (kWh)"
 />
 
-# Der Bedarf am Abend
+Am flachen Plateau bei <InlineMath math="6\text{ kWh}" /> und dem Abfall auf <InlineMath math="4\text{ kWh}" /> um 17.00 Uhr liest du ab, dass für den Abend nur noch <InlineMath math="3\text{ kWh}" /> oberhalb der Reservelinie bereitstehen.
+
+## Der Bedarf am Abend
 
 Um 17.00 Uhr enthält der Akku <InlineMath math="4\text{ kWh}" />. Davon darf **nur der Teil oberhalb der Reserve verbraucht werden**.
 
@@ -42,7 +58,7 @@ Um 17.00 Uhr enthält der Akku <InlineMath math="4\text{ kWh}" />. Davon darf **
 \text{am Abend gekaufte Energie} &= 11-3=8\text{ kWh}
 \end{aligned}" />
 
-# Die Gesamtkosten
+## Die Gesamtkosten
 
 Vor 17.00 Uhr wird <InlineMath math="1\text{ kWh}" /> zum Tagtarif gekauft, und **die Abendenergie kostet den höheren Tarif**.
 
@@ -51,15 +67,17 @@ Vor 17.00 Uhr wird <InlineMath math="1\text{ kWh}" /> zum Tagtarif gekauft, und 
 &= \text{Rp}1{.}000+\text{Rp}20{.}000=\text{Rp}21{.}000
 \end{aligned}" />
 
-# Kontrolle mit einer Energiebilanz
+## Kontrolle mit einer Energiebilanz
 
 Die zugeführte Energie muss der abgegebenen Energie entsprechen. Zugeführt werden die <InlineMath math="30\text{ kWh}" /> der Solaranlage, die <InlineMath math="9\text{ kWh}" /> von PLN und die <InlineMath math="1\text{ kWh}" /> im Akku am Morgen. Abgegeben werden der Verbrauch von <InlineMath math="18+11=29\text{ kWh}" />, die verlorenen <InlineMath math="10\text{ kWh}" /> und die <InlineMath math="1\text{ kWh}" /> im Akku am Ende. Beide Seiten ergeben <InlineMath math="40\text{ kWh}" />, also ist **die Rechnung Stunde für Stunde stimmig**.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 - <InlineMath math="\text{Rp}1{.}000{,}00" /> entsteht, wenn du die Kapazität von <InlineMath math="6\text{ kWh}" /> übersiehst. Der Akku hätte dann um 17.00 Uhr scheinbar <InlineMath math="14\text{ kWh}" />, aber **der Überschuss am Mittag passt nicht hinein und geht verloren**.
 - <InlineMath math="\text{Rp}17{.}500{,}00" /> entsteht, wenn der Akku ganz leer werden darf. Der Kauf am Morgen fällt weg, und am Abend werden <InlineMath math="7\text{ kWh}" /> gekauft.
 - <InlineMath math="\text{Rp}20{.}000{,}00" /> vergisst die <InlineMath math="1\text{ kWh}" />, die von 07.00 bis 08.00 Uhr gekauft wird.
 - <InlineMath math="\text{Rp}22{.}500{,}00" /> rechnet alle <InlineMath math="9\text{ kWh}" /> zum Abendtarif, auch die Energie vom Morgen.
 
-Die Familie von Herrn Hadi zahlt an diesem Tag also insgesamt <InlineMath math="\text{Rp}21{.}000{,}00" /> für Strom von PLN.
+# Antwort
+
+**Die Familie von Herrn Hadi zahlt an diesem Tag insgesamt <InlineMath math="\text{Rp}21{.}000{,}00" /> für Strom von PLN**.

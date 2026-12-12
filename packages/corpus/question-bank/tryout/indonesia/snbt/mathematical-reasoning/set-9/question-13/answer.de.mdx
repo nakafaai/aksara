@@ -1,8 +1,22 @@
-Gesucht ist der Mindestschlaf für die beiden Wochenendnächte der nächsten Woche. Der Schlüssel: **ein Durchschnitt von mindestens <InlineMath math="8" /> Stunden über <InlineMath math="14" /> Nächte heißt insgesamt mindestens <InlineMath math="14\times8" /> Stunden**. Der Plan: Berechne den effektiven Schlaf dieser Woche, bestimm, was insgesamt noch fehlt, und teil den Rest auf die zwei Wochenendnächte auf. Alle Zeiten sind in Minuten.
+# Gegeben
 
-# Effektiver Schlaf in der Woche der Tabelle
+Die Schlaf-App verzeichnet Schlafenszeit, Aufstehzeit und Wachzeit von Montag bis Sonntag. **Effektiver Schlaf** ist Zeit im Bett minus Wachzeit, bei einem Tagesziel von <InlineMath math="8" /> Stunden (<InlineMath math="480" /> Minuten).
 
-Die Zeit im Bett reicht vom Einschlafen bis zum Aufwachen. **Liegt die Schlafenszeit vor Mitternacht, zählst du zuerst bis 24.00 Uhr** und addierst dann die Zeit danach. Am Montag sind es von 22.00 bis 24.00 Uhr <InlineMath math="120" /> Minuten, dazu <InlineMath math="400" /> Minuten bis 06.40 Uhr, also <InlineMath math="520" /> Minuten. Der Mittwoch ist anders: Von 00.20 bis 06.50 Uhr sind es nur <InlineMath math="390" /> Minuten, weil der Schlaf erst nach Mitternacht beginnt.
+Über <InlineMath math="14" /> Nächte (erfasste Woche und Folgewoche) soll der Durchschnitt mindestens <InlineMath math="8" /> Stunden betragen. In der Folgewoche sind Montag bis Freitag höchstens <InlineMath math="7" /> Stunden <InlineMath math="50" /> Minuten (<InlineMath math="470" /> Minuten) möglich, während **Samstag- und Sonntagnacht gleich lang sind**. Alle Zeiten unten sind in Minuten.
+
+# Gesucht
+
+Wie viel effektiven Schlaf braucht jede der beiden Wochenendnächte in der nächsten Woche mindestens?
+
+# Lösung
+
+> Rechne das Durchschnittsziel für vierzehn Nächte in eine Gesamtsumme um, ziehe den effektiven Schlaf der ersten Woche sowie das Maximum der fünf Werktagsnächte ab und teile den Rest gleichmäßig auf beide Wochenendnächte auf.
+
+## Effektiver Schlaf in der Woche der Tabelle
+
+Die Zeit im Bett reicht vom Einschlafen bis zum Aufwachen. **Liegt die Schlafenszeit vor Mitternacht, zählst du zuerst bis 24.00 Uhr** und addierst dann die Zeit danach.
+
+Am Montag sind es von 22.00 bis 24.00 Uhr <InlineMath math="120" /> Minuten, dazu <InlineMath math="400" /> Minuten bis 06.40 Uhr, also <InlineMath math="520" /> Minuten. Der Mittwoch ist anders: Von 00.20 bis 06.50 Uhr sind es nur <InlineMath math="390" /> Minuten, weil der Schlaf erst nach Mitternacht beginnt.
 
 | Tag | Im Bett | Wach | Effektiver Schlaf |
 | :--- | :---: | :---: | :---: |
@@ -14,9 +28,11 @@ Die Zeit im Bett reicht vom Einschlafen bis zum Aufwachen. **Liegt die Schlafens
 | Samstag | <InlineMath math="630" /> | <InlineMath math="30" /> | <InlineMath math="600" /> |
 | Sonntag | <InlineMath math="600" /> | <InlineMath math="40" /> | <InlineMath math="560" /> |
 
-Der effektive Schlaf dieser Woche beträgt insgesamt <InlineMath math="500+375+380+515+360+600+560=3{.}290" /> Minuten.
+Der effektive Schlaf dieser Woche beträgt insgesamt:
 
-# Was die nächste Woche braucht
+<BlockMath math="500+375+380+515+360+600+560=3{.}290\text{ Minuten}" />
+
+## Was die nächste Woche braucht
 
 Das Ziel für <InlineMath math="14" /> Nächte sind <InlineMath math="14\times480=6{.}720" /> Minuten. Die fünf Werktagsnächte der nächsten Woche bringen höchstens <InlineMath math="5\times470=2{.}350" /> Minuten. Was dann noch fehlt, **müssen Samstag- und Sonntagnacht liefern**.
 
@@ -25,7 +41,11 @@ Das Ziel für <InlineMath math="14" /> Nächte sind <InlineMath math="14\times48
 x &\ge 540\text{ Minuten}=9\text{ Stunden}
 \end{aligned}" />
 
-Kontrolle: Die Summe der <InlineMath math="14" /> Nächte wird <InlineMath math="3{.}290+2{.}350+2\times540=6{.}720" /> Minuten, und <InlineMath math="6{.}720:14=480" /> Minuten sind genau <InlineMath math="8" /> Stunden.
+Kontrolle der Summe über alle <InlineMath math="14" /> Nächte mit <InlineMath math="x=540" /> Minuten:
+
+<BlockMath math="3{.}290+2{.}350+2\times540=6{.}720\text{ Minuten}" />
+
+Geteilt durch <InlineMath math="14" /> ergibt das <InlineMath math="6{.}720:14=480" /> Minuten, also genau <InlineMath math="8" /> Stunden.
 
 Das Diagramm stellt alle vierzehn Nächte nebeneinander. **Die Balken für Samstag und Sonntag der Folgewoche müssen auf <InlineMath math="540" /> Minuten steigen**, um die anderen Nächte unter der Ziellinie auszugleichen.
 
@@ -42,7 +62,9 @@ Das Diagramm stellt alle vierzehn Nächte nebeneinander. **Die Balken für Samst
   valueLabel="Effektiver Schlaf (Minuten)"
 />
 
-# Die falschen Antworten
+Der Überschuss von je <InlineMath math="60" /> Minuten in beiden letzten Nächten gleicht das Defizit von <InlineMath math="70" /> Minuten aus der ersten Woche und <InlineMath math="50" /> Minuten aus den fünf Werktagsnächten genau aus.
+
+## Die falschen Antworten
 
 Die anderen Antworten **lassen einen Teil der Summe über <InlineMath math="14" /> Nächte weg**.
 
@@ -51,4 +73,6 @@ Die anderen Antworten **lassen einen Teil der Summe über <InlineMath math="14" 
 - <InlineMath math="8" /> Stunden <InlineMath math="25" /> Minuten bringt nur die nächste Woche auf <InlineMath math="8" /> Stunden im Schnitt, <InlineMath math="(3{.}360-2{.}350):2=505" />, und vergisst das Defizit von <InlineMath math="70" /> Minuten aus dieser Woche.
 - <InlineMath math="8" /> Stunden <InlineMath math="35" /> Minuten nimmt an, dass die Werktagsnächte der nächsten Woche <InlineMath math="8" /> Stunden schaffen, dabei sind höchstens <InlineMath math="7" /> Stunden <InlineMath math="50" /> Minuten möglich.
 
-In der nächsten Woche braucht also jede der beiden Nächte Samstag und Sonntag mindestens <InlineMath math="9" /> Stunden effektiven Schlaf.
+# Antwort
+
+**In der nächsten Woche braucht jede der beiden Nächte Samstag und Sonntag mindestens <InlineMath math="9" /> Stunden effektiven Schlaf**.

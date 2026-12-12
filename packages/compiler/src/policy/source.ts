@@ -2,26 +2,32 @@ import type {
   ContentKey,
   CorpusSourcePath,
 } from "@nakafa/aksara-contracts/ids";
-import { Effect, type HashSet, MutableList } from "effect";
+import type { HashSet } from "effect";
+import { Effect, MutableList } from "effect";
+import type {
+  DiagramPolicyError,
+  ExecutablePolicyViolation,
+  MathVisualPolicyError,
+  UnsupportedMdxModuleOccurrence,
+} from "#compiler/errors";
 import {
-  type DiagramPolicyError,
   ExecutablePolicyError,
-  type ExecutablePolicyViolation,
-  type MathVisualPolicyError,
-  type UnsupportedMdxModuleOccurrence,
   UnsupportedMdxModuleSyntaxError,
 } from "#compiler/errors";
 import { enforceExecutablePolicy } from "#compiler/policy";
+import type { AuthoredHeadingAnchorError } from "#compiler/policy/anchor";
+import { createAnchorPolicy } from "#compiler/policy/anchor";
 import { createDiagramPolicy } from "#compiler/policy/diagram";
-import {
-  type AuthoredHeadingDepthError,
-  type AuthoredListHeadingError,
-  createHeadingPolicy,
+import type {
+  AuthoredHeadingDepthError,
+  AuthoredListHeadingError,
 } from "#compiler/policy/heading";
+import { createHeadingPolicy } from "#compiler/policy/heading";
 import { createMathVisualPolicy } from "#compiler/policy/math";
 
 /** Every expected failure surfaced by authored-source policy validation. */
 export type SourcePolicyError =
+  | AuthoredHeadingAnchorError
   | AuthoredHeadingDepthError
   | AuthoredListHeadingError
   | DiagramPolicyError
@@ -36,12 +42,14 @@ export function createSourcePolicy(
   allowedComponents: HashSet.HashSet<string>
 ) {
   const headingPolicy = createHeadingPolicy(contentKey, sourcePath);
+  const anchorPolicy = createAnchorPolicy(contentKey);
   const mathVisualPolicy = createMathVisualPolicy(contentKey);
   const diagramPolicy = createDiagramPolicy(contentKey, sourcePath);
   const unsupportedModules = MutableList.make<UnsupportedMdxModuleOccurrence>();
   const violations = MutableList.make<ExecutablePolicyViolation>();
   const remarkPlugins = [
     headingPolicy.remarkPlugin,
+    anchorPolicy.remarkPlugin,
     mathVisualPolicy.remarkPlugin,
     diagramPolicy.remarkPlugin,
     enforceExecutablePolicy(allowedComponents, unsupportedModules, violations),
@@ -65,6 +73,7 @@ export function createSourcePolicy(
         });
       }
       yield* headingPolicy.validate();
+      yield* anchorPolicy.validate();
     }
   );
 

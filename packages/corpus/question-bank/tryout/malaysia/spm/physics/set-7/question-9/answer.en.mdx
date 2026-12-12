@@ -1,0 +1,95 @@
+# Given
+
+A probe moves in a circular orbit **just above the surface** of a spherical planet with no atmosphere. Its period is <InlineMath math="1.5\text{ h}" />, which is <InlineMath math="5400\text{ s}" />, and its speed is <InlineMath math="3.0\text{ km s}^{-1}" />. Use these constants.
+
+<BlockMath math="\begin{aligned}
+G&=6.67\times10^{-11}\text{ N m}^2\text{ kg}^{-2}\\
+\pi&=3.14
+\end{aligned}" />
+
+# Asked
+
+The average density of the planet, the period and speed for a circular orbit of twice the planet's radius, and the planet's mass.
+
+# Solution
+
+A runner jogging laps right along the edge of a round field tells you how big the field is, since one lap is just speed times lap time. **The probe's lap measures the planet** in the same way, and gravity then links that size to the mass.
+
+> For an orbit that grazes the surface, the period alone fixes the planet's density, and for any wider orbit Kepler's third law scales the period with the radius to the power one and a half.
+
+## The orbit measures the planet
+
+The probe skims the surface, so **its orbit radius is the planet's radius**. One lap of <InlineMath math="2\pi R" /> at <InlineMath math="3000\text{ m s}^{-1}" /> takes <InlineMath math="5400\text{ s}" />.
+
+<BlockMath math="\begin{aligned}
+R&=\frac{vT}{2\pi}=\frac{(3000)(5400)}{2(3.14)}\\
+&=2.58\times10^{6}\text{ m}
+\end{aligned}" />
+
+The flowchart below shows how the grazing orbit leads to every quantity asked. Look at which quantity every branch starts from.
+
+<Mermaid
+  title={<>From one orbit to everything else</>}
+  description={<>The period and speed of the grazing orbit fix the radius first. Density, mass and the wider orbit all follow from it.</>}
+  chart={`
+    flowchart TD
+      N0["T = 1.5 h and v = 3.0 km/s"]
+      N1["R = vT/2π = 2.58 × 10⁶ m"]
+      N2["ρ = 3π/(GT²) = 4.8 × 10³ kg/m³"]
+      N3["M = v²R/G = 3.5 × 10²³ kg"]
+      N4["r = 2R: T grows by 2^1.5 to 4.2 h"]
+      N5["v falls by √2 to 2.1 km/s"]
+      N0 --> N1
+      N1 --> N2
+      N1 --> N3
+      N1 --> N4
+      N4 --> N5
+  `}
+/>
+
+Every branch leaves from the radius, but **the density branch needs only the period** in the end, because the radius cancels there, as the next step shows.
+
+## Density straight from the period
+
+Gravity supplies the centripetal force, and the mass is the planet's volume times its density.
+
+<BlockMath math="\begin{aligned}
+\frac{GM}{R^2}&=\frac{4\pi^2R}{T^2}\\
+M&=\tfrac43\pi R^3\rho
+\end{aligned}" />
+
+Put the mass into the first line and **<InlineMath math="R" /> cancels**, leaving the period alone.
+
+<BlockMath math="\begin{aligned}
+\rho&=\frac{3\pi}{GT^2}=\frac{3(3.14)}{(6.67\times10^{-11})(5400)^2}\\
+&=4.84\times10^{3}\text{ kg m}^{-3}\approx4.8\times10^{3}\text{ kg m}^{-3}
+\end{aligned}" />
+
+## The mass from the speed
+
+With <InlineMath math="R" /> known, **gravity providing the centripetal force** gives the mass directly from the speed.
+
+<BlockMath math="\begin{aligned}
+\frac{GM}{R^2}&=\frac{v^2}{R}\\
+M&=\frac{v^2R}{G}=\frac{(3000)^2(2.58\times10^{6})}{6.67\times10^{-11}}\\
+&=3.48\times10^{23}\text{ kg}\approx3.5\times10^{23}\text{ kg}
+\end{aligned}" />
+
+## Twice as far out
+
+Kepler's third law gives <InlineMath math="T^2\propto r^3" />, and the orbital speed goes as <InlineMath math="r^{-1/2}" />. **Doubling the radius does not double the period**.
+
+<BlockMath math="\begin{aligned}
+T'&=1.5\times2^{1.5}=1.5\times2.828=4.24\text{ h}\approx4.2\text{ h}\\
+v'&=\frac{3.0}{\sqrt2}=2.12\text{ km s}^{-1}\approx2.1\text{ km s}^{-1}
+\end{aligned}" />
+
+## Choices that scale the orbit wrongly
+
+- <InlineMath math="3.0\text{ h}" /> with <InlineMath math="3.0\text{ km s}^{-1}" /> keeps the speed and **only doubles the path length**, although a wider orbit is slower.
+- <InlineMath math="12\text{ h}" /> with <InlineMath math="0.75\text{ km s}^{-1}" /> scales the period with the cube of the radius and the speed with its inverse square, the powers without their square roots.
+- <InlineMath math="1.2\times10^{3}\text{ kg m}^{-3}" /> with <InlineMath math="8.7\times10^{22}\text{ kg}" /> drops the factor <InlineMath math="4" /> of <InlineMath math="4\pi^2" /> in the orbit equation, which shrinks both the density and the mass to a quarter.
+
+# Answer
+
+The planet has **an average density of <InlineMath math="4.8\times10^{3}\text{ kg m}^{-3}" /> and a mass of <InlineMath math="3.5\times10^{23}\text{ kg}" />**, and an orbit of twice its radius has **a period of <InlineMath math="4.2\text{ h}" /> and a speed of <InlineMath math="2.1\text{ km s}^{-1}" />**.

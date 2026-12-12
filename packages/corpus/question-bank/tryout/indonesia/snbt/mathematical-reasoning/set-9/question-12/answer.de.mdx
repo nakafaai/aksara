@@ -1,6 +1,16 @@
-Gesucht ist die kleinste jährliche Einzahlung, in Schritten von einer halben Million Rupiah, mit der der Kontostand am Ende von Jahr <InlineMath math="6" /> mindestens <InlineMath math="150" /> Millionen Rupiah beträgt. Der Plan: Addiere die sechs Faktoren, bestimm das nötige Jahresgeld und **kläre, ob der Zuschuss an seine Grenze stößt**, bevor du die Einzahlung suchst. Alle Beträge unten sind in Millionen Rupiah.
+# Gegeben
 
-# Die Summe der sechs Faktoren
+Ein Angestellter zahlt <InlineMath math="6" /> Jahre lang zu jedem Jahresanfang denselben Betrag als **Vielfaches von <InlineMath math="\text{Rp}500{.}000{,}00" />** ein, um Ende Jahr <InlineMath math="6" /> mindestens <InlineMath math="150" /> Millionen Rupiah zu erreichen. Der Zuschuss beträgt <InlineMath math="50\%" />, höchstens <InlineMath math="4" /> Millionen pro Jahr, bei <InlineMath math="10\%" /> Zinseszins laut Tabelle. Alle Beträge unten sind in Millionen Rupiah.
+
+# Gesucht
+
+Wie hoch ist die kleinste jährliche Einzahlung für einen Kontostand von mindestens <InlineMath math="\text{Rp}150{.}000{.}000{,}00" /> am Ende von Jahr <InlineMath math="6" />?
+
+# Lösung
+
+> Addiere die ersten sechs Tabellenfaktoren für den nötigen Jahreszufluss, prüfe ob der Zuschuss an seine Vier-Millionen-Grenze stößt und wähle dann den kleinsten Halbmillionenschritt über dem Ziel.
+
+## Die Summe der sechs Faktoren
 
 Die Einzahlung aus Jahr <InlineMath math="1" /> wächst <InlineMath math="6" />-mal, die aus Jahr <InlineMath math="2" /> <InlineMath math="5" />-mal und so weiter bis zur Einzahlung aus Jahr <InlineMath math="6" />, die <InlineMath math="1" />-mal wächst. Also ist **der Kontostand das Jahresgeld mal die Summe der ersten sechs Faktoren**.
 
@@ -8,11 +18,11 @@ Die Einzahlung aus Jahr <InlineMath math="1" /> wächst <InlineMath math="6" />-
 
 Sei <InlineMath math="T" /> das Geld, das jedes Jahr hineinkommt. Die Bedingung lautet <InlineMath math="8{,}488\,T\ge150" />. Weil <InlineMath math="17\times8{,}488=144{,}296" /> noch zu wenig ist, muss das Jahresgeld größer als <InlineMath math="17" /> sein.
 
-# Ob der Zuschuss an die Grenze stößt
+## Ob der Zuschuss an die Grenze stößt
 
-Ist die Einzahlung <InlineMath math="d" /> kleiner als <InlineMath math="8" />, beträgt der Zuschuss <InlineMath math="\tfrac12 d" />, und <InlineMath math="T=1{,}5d<12" /> ist zu klein. Die Einzahlung ist also mindestens <InlineMath math="8" />, und **der Zuschuss bleibt bei <InlineMath math="4" />**, egal wie viel darüber eingezahlt wird. Das Jahresgeld ist <InlineMath math="T=d+4" />.
+Ist die Einzahlung <InlineMath math="d" /> kleiner als <InlineMath math="8" />, beträgt der Zuschuss <InlineMath math="\tfrac12 d" />, sodass <InlineMath math="T=1{,}5d" /> noch unter <InlineMath math="12" /> bleibt und zu klein ist. Die Einzahlung ist also mindestens <InlineMath math="8" />, und **der Zuschuss bleibt bei <InlineMath math="4" />**, egal wie viel darüber eingezahlt wird. Das Jahresgeld ist <InlineMath math="T=d+4" />.
 
-# Die kleinste Einzahlung
+## Die kleinste Einzahlung
 
 Probier die Halbmillionenschritte rund um diese Schranke.
 
@@ -38,13 +48,17 @@ Das Diagramm berechnet den Kontostand am Ende von Jahr <InlineMath math="6" /> f
   valueLabel="Kontostand (Millionen Rupiah)"
 />
 
-# Die falschen Antworten
+Der lineare Sprung von <InlineMath math="148{,}5" /> Millionen auf <InlineMath math="152{,}8" /> Millionen zwischen <InlineMath math="13{,}5" /> und <InlineMath math="14" /> Millionen bestätigt <InlineMath math="\text{Rp}14{.}000{.}000{,}00" /> als ersten zulässigen Schritt über dem Ziel.
+
+## Die falschen Antworten
 
 Jede andere Antwort **übergeht eine Bedingung der Regeln**.
 
 - <InlineMath math="\text{Rp}12{.}000{.}000{,}00" /> vergisst die Grenze des Zuschusses und rechnet mit <InlineMath math="T=1{,}5d" />, sodass <InlineMath math="18\times8{,}488" /> schon mit <InlineMath math="d=12" /> erreicht scheint.
 - <InlineMath math="\text{Rp}13{.}500{.}000{,}00" /> rundet <InlineMath math="d\approx13{,}67" /> ab, aber dann beträgt der Kontostand nur <InlineMath math="148{,}54" />.
-- <InlineMath math="\text{Rp}15{.}500{.}000{,}00" /> behandelt die Einzahlungen so, als kämen sie am Jahresende, und nutzt die Faktorsumme <InlineMath math="1+1{,}1+1{,}21+1{,}331+1{,}464+1{,}611=7{,}716" />.
+- <InlineMath math="\text{Rp}15{.}500{.}000{,}00" /> behandelt die Einzahlungen so, als kämen sie am Jahresende, und nutzt die Faktorsumme von <InlineMath math="1" /> bis <InlineMath math="1{,}611" />, also <InlineMath math="7{,}716" />.
 - <InlineMath math="\text{Rp}21{.}000{.}000{,}00" /> vergisst das Wachstum und verlangt <InlineMath math="6(d+4)\ge150" />.
 
-Die kleinste jährliche Einzahlung, die das Ziel erreicht, beträgt also <InlineMath math="\text{Rp}14{.}000{.}000{,}00" />.
+# Antwort
+
+**Die kleinste jährliche Einzahlung, die das Ziel erreicht, beträgt <InlineMath math="\text{Rp}14{.}000{.}000{,}00" />**.

@@ -1,15 +1,13 @@
 import { SigningKeyIdSchema } from "@nakafa/aksara-contracts/ids";
 import { ed25519PublicKeyPem } from "@nakafa/aksara-contracts/signature/key";
 import { Config, Effect, Option, Redacted, Schema } from "effect";
+import type { ReleaseDispatch } from "#cli/dispatch/activation";
 import {
-  type ReleaseDispatch,
   ReleaseDispatchSchema,
   ReleaseSurfaceSchema,
 } from "#cli/dispatch/activation";
-import {
-  ProductionEnvironmentError,
-  type ProductionVariable,
-} from "#cli/environment/error";
+import type { ProductionVariable } from "#cli/environment/error";
+import { ProductionEnvironmentError } from "#cli/environment/error";
 
 const PreviewEnvironmentSchema = Schema.Struct({
   nakafaAppDir: Schema.optional(Schema.Trimmed.check(Schema.isNonEmpty())),
@@ -126,11 +124,12 @@ export const readPreviewEnvironment = Effect.fn("AksaraCli.readEnvironment")(
         () => new PreviewEnvironmentError({ variable: "NAKAFA_APP_DIR" })
       ),
       Effect.flatMap((override) =>
-        decodePreviewEnvironment(
-          Option.match(override, {
+        override.pipe(
+          Option.match({
             onNone: () => ({}),
             onSome: (nakafaAppDir) => ({ NAKAFA_APP_DIR: nakafaAppDir }),
-          })
+          }),
+          decodePreviewEnvironment
         )
       )
     )

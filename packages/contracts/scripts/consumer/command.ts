@@ -78,8 +78,8 @@ export const readConsumerCommand = Effect.fn(
       Effect.all(
         {
           exitCode: child.exitCode,
-          stderr: Stream.mkString(Stream.decodeText(child.stderr)),
-          stdout: Stream.mkString(Stream.decodeText(child.stdout)),
+          stderr: child.stderr.pipe(Stream.decodeText, Stream.mkString),
+          stdout: child.stdout.pipe(Stream.decodeText, Stream.mkString),
         },
         { concurrency: "unbounded" }
       )

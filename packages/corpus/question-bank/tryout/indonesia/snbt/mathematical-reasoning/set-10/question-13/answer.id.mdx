@@ -1,6 +1,18 @@
-Kamu mencari banyak stok A paling sedikit supaya larutan penuh di tandon masuk rentang yang sesuai. Rencananya begini: ubah konsentrasi menjadi banyak stok A, hitung stok yang sudah ada, tentukan stok yang diperlukan untuk **batas bawah rentang**, lalu kurangkan.
+# Diketahui
 
-# Mengubah ppm menjadi banyak stok
+Tanaman selada berada pada minggu kelima dengan **target <InlineMath math="1{.}200\text{ ppm}" /> (rentang sesuai <InlineMath math="1{.}150" /> sampai <InlineMath math="1{.}250\text{ ppm}" />, kedua batas termasuk)**. Tandon berkapasitas <InlineMath math="200" /> liter saat ini berisi <InlineMath math="120" /> liter larutan <InlineMath math="700\text{ ppm}" />.
+
+Pak Darto mengisi air bersih sampai tandon penuh lalu menambahkan stok A dan stok B sama banyak, dengan aturan <InlineMath math="1\text{ ml}" /> stok A per liter menghasilkan <InlineMath math="200\text{ ppm}" />.
+
+# Ditanyakan
+
+Paling sedikit berapa ml stok A yang harus ditambahkan agar larutan di tandon penuh menjadi sesuai untuk minggu kelima?
+
+# Penyelesaian
+
+> Konversi konsentrasi awal ke volume stok A yang sudah ada, hitung stok A untuk batas bawah rentang pada tandon penuh, lalu cari selisihnya.
+
+## Mengubah ppm menjadi banyak stok
 
 Menurut aturan pertama, <InlineMath math="1\text{ ml}" /> stok A di setiap liter memberi <InlineMath math="200\text{ ppm}" />. Jadi **banyak stok A di setiap liter sama dengan konsentrasi dibagi** <InlineMath math="200" />, dan seluruh stok A di tandon adalah nilai itu dikali volume larutan.
 
@@ -8,7 +20,7 @@ Menurut aturan pertama, <InlineMath math="1\text{ ml}" /> stok A di setiap liter
 \text{stok A yang sudah ada} &= \frac{700}{200}\cdot120=3{,}5\cdot120=420\text{ ml}
 \end{aligned}" />
 
-# Batas bawah untuk minggu kelima
+## Batas bawah untuk minggu kelima
 
 Target minggu kelima adalah <InlineMath math="1{.}200\text{ ppm}" />, jadi larutan sesuai jika konsentrasinya dari <InlineMath math="1{.}150\text{ ppm}" /> sampai <InlineMath math="1{.}250\text{ ppm}" />. Soal meminta stok **paling sedikit**, jadi cukup capai batas bawah <InlineMath math="1{.}150\text{ ppm}" />, karena batas itu termasuk. Setelah ditambah air, volumenya <InlineMath math="200" /> liter.
 
@@ -17,7 +29,7 @@ Target minggu kelima adalah <InlineMath math="1{.}200\text{ ppm}" />, jadi larut
 \text{stok A yang ditambahkan} &= 1{.}150-420=730\text{ ml}
 \end{aligned}" />
 
-Grafik berikut menghitung konsentrasi tandon penuh untuk beberapa banyak stok A tambahan. **Batang <InlineMath math="729\text{ ml}" /> masih sedikit di bawah pita sesuai**, dan batang <InlineMath math="730\text{ ml}" /> tepat menyentuh batas bawahnya.
+Grafik berikut membandingkan konsentrasi akhir tandon penuh untuk beberapa volume tambahan stok A terhadap pita sesuai.
 
 <Chart
   title={<>Konsentrasi tandon <InlineMath math="200" /> liter menurut stok A yang ditambahkan</>}
@@ -33,11 +45,20 @@ Grafik berikut menghitung konsentrasi tandon penuh untuk beberapa banyak stok A 
   valueLabel="Konsentrasi (ppm)"
 />
 
-# Pemeriksaan
+Terlihat pada grafik bahwa **batang <InlineMath math="729\text{ ml}" /> masih tepat di bawah garis <InlineMath math="1{.}150\text{ ppm}" />**, sedangkan batang <InlineMath math="730\text{ ml}" /> menyentuh batas bawah pita sesuai secara presisi.
 
-Setelah ditambah, tandon berisi <InlineMath math="420+730=1{.}150\text{ ml}" /> stok A dalam <InlineMath math="200" /> liter, jadi konsentrasinya <InlineMath math="\tfrac{1{.}150}{200}\cdot200=1{.}150\text{ ppm}" />. Nilai ini **tepat di batas bawah dan masih sesuai**. Dengan <InlineMath math="729\text{ ml}" /> saja, konsentrasinya <InlineMath math="1{.}149\text{ ppm}" />, sudah di luar rentang.
+## Pemeriksaan
 
-# Pilihan yang keliru
+Setelah ditambah <InlineMath math="730\text{ ml}" />, tandon penuh berisi <InlineMath math="1{.}150\text{ ml}" /> stok A dalam <InlineMath math="200" /> liter sehingga konsentrasinya dihitung sebagai berikut.
+
+<BlockMath math="\begin{aligned}
+\text{total stok A} &= 420+730=1{.}150\text{ ml}\\
+\text{konsentrasi akhir} &= \frac{1{.}150}{200}\cdot200=1{.}150\text{ ppm}
+\end{aligned}" />
+
+Nilai ini **tepat di batas bawah dan masih sesuai**. Dengan <InlineMath math="729\text{ ml}" /> saja, konsentrasinya <InlineMath math="1{.}149\text{ ppm}" />, sudah di luar rentang.
+
+## Pilihan yang keliru
 
 Setiap pilihan yang keliru **salah memilih target atau salah menghitung stok**.
 
@@ -46,4 +67,6 @@ Setiap pilihan yang keliru **salah memilih target atau salah menghitung stok**.
 - <InlineMath math="460\text{ ml}" /> hanya menghitung stok untuk <InlineMath math="80" /> liter air baru, <InlineMath math="\tfrac{1{.}150}{200}\cdot80" />, dan menganggap larutan lama sudah <InlineMath math="1{.}150\text{ ppm}" />.
 - <InlineMath math="450\text{ ml}" /> menaikkan <InlineMath math="700" /> menjadi <InlineMath math="1{.}150\text{ ppm}" /> untuk <InlineMath math="200" /> liter, seolah-olah <InlineMath math="80" /> liter air baru juga sudah berkonsentrasi <InlineMath math="700\text{ ppm}" />.
 
-Jadi, Pak Darto harus menambahkan paling sedikit <InlineMath math="730\text{ ml}" /> stok A (dan <InlineMath math="730\text{ ml}" /> stok B).
+# Jawaban
+
+**Pak Darto harus menambahkan paling sedikit <InlineMath math="730\text{ ml}" /> stok A**.

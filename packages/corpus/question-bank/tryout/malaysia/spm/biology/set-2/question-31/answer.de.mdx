@@ -1,13 +1,35 @@
-# Die Kreuzung Gen für Gen zerlegen
+# Gegeben
 
-Die Gene liegen auf verschiedenen Chromosomen, sie werden also **unabhängig verteilt**, und jedes Gen lässt sich für sich kreuzen. Dann multiplizierst du die beiden Wahrscheinlichkeiten.
+Das Allel <InlineMath math="T" /> für einen hohen Stängel ist dominant über <InlineMath math="t" />, und das Allel <InlineMath math="P" /> für violette Blüten ist dominant über <InlineMath math="p" />. **Die beiden Gene liegen auf verschiedenen Chromosomen**. Eine Pflanze <InlineMath math="TtPp" /> wird mit einer Pflanze <InlineMath math="Ttpp" /> gekreuzt, und es entstehen <InlineMath math="320" /> Nachkommen.
+
+# Gesucht
+
+Wie viele Nachkommen hoch mit weißen Blüten und wie viele niedrig mit violetten Blüten zu erwarten sind.
+
+# Lösung
+
+Stell dir vor, du wirfst gleichzeitig eine Münze und einen Würfel. Die Münze beeinflusst den Würfel nie, also ist die Chance auf Kopf und eine Sechs einfach **die eine Chance mal die andere**. Gene auf verschiedenen Chromosomen verhalten sich genauso.
+
+> Gene auf verschiedenen Chromosomen werden in der Meiose unabhängig verteilt, also lässt sich jedes Gen für sich kreuzen, und die Wahrscheinlichkeiten werden multipliziert.
+
+## Ein Gen nach dem anderen
+
+Die Rechnung unten kreuzt das Stängelgen und das Blütengen getrennt.
 
 <BlockMath math="\begin{aligned}
 Tt\times Tt&:\ P(\text{hoch})=\tfrac{3}{4},\quad P(\text{niedrig})=\tfrac{1}{4}\\
 Pp\times pp&:\ P(\text{violett})=\tfrac{1}{2},\quad P(\text{weiß})=\tfrac{1}{2}
 \end{aligned}" />
 
-Hoch und weiß hat also die Wahrscheinlichkeit <InlineMath math="\frac{3}{4}\times\frac{1}{2}=\frac{3}{8}" />, niedrig und violett <InlineMath math="\frac{1}{4}\times\frac{1}{2}=\frac{1}{8}" />. Bei <InlineMath math="320" /> Nachkommen sind das <InlineMath math="\frac{3}{8}\times320=120" /> und <InlineMath math="\frac{1}{8}\times320=40" />. Das Diagramm zeigt die ganze Verteilung <InlineMath math="3:3:1:1" />.
+Hoch kommt dreimal so oft vor wie niedrig, während **violett und weiß gleich wahrscheinlich** sind, weil <InlineMath math="pp" /> nur <InlineMath math="p" /> weitergeben kann.
+
+## Die zwei Gene zusammenführen
+
+Die Wahrscheinlichkeit jeder Kombination ist das Produkt ihrer zwei Einzelwahrscheinlichkeiten, und mal <InlineMath math="320" /> wird daraus eine Zahl von Pflanzen.
+
+<BlockMath math="\begin{aligned} P(\text{hoch, weiß}) &= \tfrac{3}{4}\times\tfrac{1}{2} = \tfrac{3}{8} \\ \tfrac{3}{8}\times320 &= 120 \\ P(\text{niedrig, violett}) &= \tfrac{1}{4}\times\tfrac{1}{2} = \tfrac{1}{8} \\ \tfrac{1}{8}\times320 &= 40 \end{aligned}" />
+
+Das Diagramm unten zeigt alle vier Phänotypen aus derselben Kreuzung.
 
 <Chart
   title={<>Erwartete Nachkommen von <InlineMath math="TtPp\times Ttpp" /></>}
@@ -18,10 +40,14 @@ Hoch und weiß hat also die Wahrscheinlichkeit <InlineMath math="\frac{3}{4}\tim
   description={<>Von <InlineMath math="320" /> Nachkommen sind <InlineMath math="120" /> hoch und violett, <InlineMath math="120" /> hoch und weiß, <InlineMath math="40" /> niedrig und violett und <InlineMath math="40" /> niedrig und weiß zu erwarten.</>}
 />
 
-Zu erwarten sind also <InlineMath math="120" /> hohe Pflanzen mit weißen Blüten und <InlineMath math="40" /> niedrige mit violetten Blüten.
+Die Nachkommen verteilen sich im **Verhältnis <InlineMath math="3:3:1:1" />**, mit <InlineMath math="120" /> hohen weißen und <InlineMath math="40" /> niedrigen violetten Pflanzen.
 
-# Warum die anderen Antworten falsch sind
+## Fehler bei dihybriden Kreuzungen
 
-- <InlineMath math="60" /> und <InlineMath math="60" /> nimmt das Verhältnis <InlineMath math="9:3:3:1" /> von <InlineMath math="TtPp\times TtPp" />, doch **der zweite Elternteil ist** <InlineMath math="pp" />, nicht <InlineMath math="Pp" />.
-- <InlineMath math="80" /> und <InlineMath math="80" /> nimmt das Verhältnis <InlineMath math="1:1:1:1" /> einer Testkreuzung, für die der zweite Elternteil <InlineMath math="ttpp" /> sein müsste.
-- <InlineMath math="40" /> und <InlineMath math="120" /> vertauscht die beiden Antworten.
+- <InlineMath math="60" /> und <InlineMath math="60" /> nimmt das Verhältnis <InlineMath math="9:3:3:1" /> von <InlineMath math="TtPp\times TtPp" />, doch **der zweite Elternteil ist** <InlineMath math="pp" /> für die Blütenfarbe.
+- <InlineMath math="80" /> und <InlineMath math="80" /> nimmt das Verhältnis <InlineMath math="1:1:1:1" /> einer Testkreuzung, für die **der zweite Elternteil** <InlineMath math="ttpp" /> sein müsste.
+- <InlineMath math="40" /> und <InlineMath math="120" /> hat die richtigen Zahlen, **vertauscht aber die beiden Gruppen** und gibt den hohen Pflanzen die kleinere Zahl.
+
+# Antwort
+
+**Zu erwarten sind <InlineMath math="120" /> hohe Nachkommen mit weißen Blüten und <InlineMath math="40" /> niedrige mit violetten Blüten**.

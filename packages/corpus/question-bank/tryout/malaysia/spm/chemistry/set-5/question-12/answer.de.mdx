@@ -1,17 +1,74 @@
-# Eine Wasserstoffbrücke braucht auf einer Seite Wasserstoff an Sauerstoff
+# Gegeben
 
-Ethanol hat eine <InlineMath math="\text{O–H}" />-Gruppe, also halten sich seine Moleküle über Wasserstoffbrücken zusammen, darum siedet es <InlineMath math="102^\circ\text{C}" /> höher. **Methoxymethan hat keinen Wasserstoff am Sauerstoff**, seine Moleküle bilden untereinander keine Wasserstoffbrücken, doch sein Sauerstoff nimmt eine Brücke vom Wasser an, darum löst es sich.
+**<InlineMath math="0{,}350\text{ g}" /> Lithium** werden in **<InlineMath math="480\text{ cm}^3" /> Fluorgas** bei Raumbedingungen erhitzt, bis die Reaktion stoppt, <InlineMath math="2\text{Li}+\text{F}_2\rightarrow2\text{LiF}" />.
 
-<Mermaid
-  title={<>Welche Moleküle Wasserstoffbrücken bilden</>}
-  description={<>Ethanol bindet an Ethanol und an Wasser. Methoxymethan bindet nicht an sich selbst, doch das <InlineMath math="\text{O–H}" /> des Wassers bindet an seinen Sauerstoff.</>}
-  chart={"flowchart LR\n  E[\"Ethanol: O-H\"] -->|\"H-Brücke\"| E2[\"weiteres Ethanol\"]\n  M[\"Methoxymethan: kein O-H\"] -.->|\"keine H-Brücke\"| M2[\"weiteres Methoxymethan\"]\n  W[\"Wasser: O-H\"] -->|\"H-Brücke zum O\"| M"}
+- Protonenzahlen: <InlineMath math="\text{Li}=3" />, <InlineMath math="\text{F}=9" />.
+- Relative Atommassen: <InlineMath math="\text{Li}=7" />, <InlineMath math="\text{F}=19" />, mit der Avogadro-Konstante <InlineMath math="6{,}02\times10^{23}\text{ mol}^{-1}" /> und dem molaren Volumen <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Gesucht
+
+Welche der vier Aussagen über das übrige Lithium, die Masse an Lithiumfluorid, seine Ionen und die übertragenen Elektronen richtig sind.
+
+# Lösung
+
+Stell dir einen Tanz vor, bei dem jedes Fluormolekül zwei Lithiumpartner braucht. Sobald alle Fluortänzer Partner haben, **setzen sich die übrigen Lithiumatome an den Rand** und werden nie Teil des Salzes.
+
+> Eine Formeleinheit einer Ionenverbindung enthält so viele Ionen, wie ihre Formel zeigt, während die übertragenen Elektronen der Gesamtladung der positiven Ionen entsprechen.
+
+## Das Fluor geht zuerst aus
+
+Vergleich die Stoffmengen **mit dem Verhältnis zwei zu eins** der Gleichung:
+
+<BlockMath math="\begin{aligned}
+n(\text{Li})&=\frac{0{,}350}{7}=0{,}0500\text{ mol},\quad n(\text{F}_2)=\frac{480}{24\,000}=0{,}0200\text{ mol}\\
+n(\text{Li})_\text{benötigt}&=2\times0{,}0200=0{,}0400\text{ mol}<0{,}0500\text{ mol}\\
+m(\text{Li})_\text{übrig}&=(0{,}0500-0{,}0400)\times7=0{,}0700\text{ g}
+\end{aligned}" />
+
+Aussage I stimmt, denn das Fluor ist verbraucht, während <InlineMath math="0{,}0700\text{ g}" /> Lithium übrig bleiben.
+
+## Das Fluor bestimmt die Salzmasse
+
+Nur das Lithium, das auf Fluor trifft, wird zu Salz, also **entstehen <InlineMath math="0{,}0400\text{ mol}" /> Lithiumfluorid**:
+
+<BlockMath math="m(\text{LiF})=0{,}0400\times26=1{,}04\text{ g}" />
+
+Aussage II ist falsch. Ihre <InlineMath math="1{,}30\text{ g}" /> machen alle <InlineMath math="0{,}0500\text{ mol}" /> Lithium zu Salz, auch die Atome, die nie auf Fluor trafen.
+
+## Ionen und Elektronen sind verschiedene Zählungen
+
+Lass im Labor unten den Elektronenübergang laufen und beobachte, wie ein Lithiumatom und ein Fluoratom zu Ionen werden. Zähle die Elektronen, die für jedes Ionenpaar wandern.
+
+<IonFormationLab
+  title={<>Lithium gibt ein Elektron an Fluor ab</>}
+  description={<>Lithium hat ein einziges Außenelektron, und Fluor braucht genau eines. Jedes Ionenpaar kostet also genau ein Elektron.</>}
+  pairs={["lithium-fluorine"]}
+  labels={{
+    choose: "Atompaar wählen",
+    metalRadius: <>Radius des Metalls</>,
+    metalShells: <>Schalen des Metalls</>,
+    nonmetalRadius: <>Radius des Nichtmetalls</>,
+    nonmetalShells: <>Schalen des Nichtmetalls</>,
+    progress: "Elektronenübergang",
+    view: "Lithium- und Fluoratom werden zu Ionen",
+  }}
 />
 
-Also sind die Aussagen I und III richtig.
+**Ein Elektron erzeugt zwei Ionen**, ein <InlineMath math="\text{Li}^+" /> und ein <InlineMath math="\text{F}^-" />. Die Zahl der Ionen ist also doppelt so groß wie die der Elektronen:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+N(\text{Li}^+)+N(\text{F}^-)&=2\times0{,}0400\times6{,}02\times10^{23}=4{,}82\times10^{22}\\
+N(\text{e}^-)&=0{,}0400\times6{,}02\times10^{23}=2{,}41\times10^{22}
+\end{aligned}" />
 
-- II gibt Methoxymethan Wasserstoffbrücken unter seinen eigenen Molekülen, wofür ein <InlineMath math="\text{O–H}" /> fehlt.
-- IV verwechselt Sieden mit Zersetzen. **Beim Sieden trennen sich ganze Moleküle, keine kovalente Bindung bricht**.
-- II und III lässt I weg, den Grund für den viel höheren Siedepunkt von Ethanol.
+Aussage III stimmt, und Aussage IV ist falsch, weil sie den Elektronen die Zahl der Ionen gibt.
+
+## Auswahlen mit einer falschen Aussage
+
+- Nur I, II und III nimmt Aussage II an, die **nicht umgesetztes Lithium als Salz zählt**.
+- Nur I und IV vertauscht die Zahl der Ionen mit der Zahl der übertragenen Elektronen.
+- Nur II und III verwirft Aussage I, obwohl **Fluor wirklich der limitierende Reaktant ist**.
+
+# Antwort
+
+Nur **die Aussagen I und III** sind richtig, denn das Fluor geht aus, während <InlineMath math="0{,}0700\text{ g}" /> Lithium übrig bleiben, und das Lithiumfluorid enthält <InlineMath math="4{,}82\times10^{22}" /> Ionen.

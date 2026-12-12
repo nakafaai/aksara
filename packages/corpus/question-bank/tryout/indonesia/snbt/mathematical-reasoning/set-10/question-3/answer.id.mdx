@@ -1,10 +1,22 @@
-Setiap pernyataan mengubah satu hal, jadi **ulangi pemuatan dari awal untuk setiap perubahan**. Ingat dua aturan pentingnya: kendaraan berikutnya ditahan jika panjang atau massanya tidak cukup, dan muatan yang tepat sama dengan batas masih boleh.
+# Diketahui
 
-# Muatan perjalanan pertama
+Aturan antre tetap dipakai pada antrean pagi <InlineMath math="11" /> kendaraan (dua truk, dua mobil, pikap, tiga mobil, truk, lalu dua bus) dengan batas dek **<InlineMath math="40\text{ m}" /> dan <InlineMath math="30\text{ ton}" />**, dan muatan tepat di batas masih diizinkan.
+
+Kepala pelabuhan menguji empat skenario terpisah, yaitu kondisi asli perjalanan pertama, batalnya mobil urutan ketiga, kenaikan batas massa menjadi <InlineMath math="31\text{ ton}" />, dan pemindahan truk kesembilan ke urutan paling belakang.
+
+# Ditanyakan
+
+Manakah di antara keempat pernyataan tentang pemuatan kapal feri yang bernilai benar atau salah?
+
+# Penyelesaian
+
+> Ulangi simulasi pemuatan dari kendaraan pertama untuk tiap skenario karena satu perubahan kecil di tengah antrean dapat mengubah seluruh pembagian perjalanan sesudahnya.
+
+## Muatan perjalanan pertama
 
 Dua truk pertama bermassa <InlineMath math="15+15=30\text{ ton}" />. Massa ini tidak melebihi batas, jadi **keduanya boleh naik**. Mobil pada urutan <InlineMath math="3" /> akan membuat massa <InlineMath math="32\text{ ton}" />, jadi kapal berangkat dengan muatan tepat <InlineMath math="30\text{ ton}" />. Pernyataan pertama benar.
 
-# Mobil ketiga batal menyeberang
+## Mobil ketiga batal menyeberang
 
 Antreannya menjadi dua truk, lalu mobil, pikap, tiga mobil, truk, dan dua bus. Perjalanan pertama tetap dua truk. Pada perjalanan kedua, empat mobil dan pikap naik, lalu periksa truk berikutnya.
 
@@ -15,7 +27,7 @@ Antreannya menjadi dua truk, lalu mobil, pikap, tiga mobil, truk, dan dua bus. P
 
 Satu mobil yang hilang membebaskan <InlineMath math="5\text{ m}" />, sehingga **truk kini ikut perjalanan kedua**. Bus berikutnya tidak muat, dan dua bus tidak boleh berangkat bersama karena <InlineMath math="32\text{ ton}>30\text{ ton}" />. Antrean habis dalam <InlineMath math="4" /> perjalanan, bukan <InlineMath math="5" />. Pernyataan kedua salah.
 
-# Batas massa menjadi tiga puluh satu ton
+## Batas massa menjadi tiga puluh satu ton
 
 Perjalanan pertama masih dua truk, karena mobil berikutnya membuat <InlineMath math="32\text{ ton}>31\text{ ton}" />. Perjalanan kedua masih enam kendaraan kecil, karena panjang lajurnya tidak berubah dan truk berikutnya membuat <InlineMath math="41\text{ m}" />. Perubahannya muncul pada perjalanan ketiga.
 
@@ -26,11 +38,13 @@ Perjalanan pertama masih dua truk, karena mobil berikutnya membuat <InlineMath m
 
 Truk dan bus kini **boleh berangkat bersama**, lalu bus terakhir menyeberang sendiri. Antrean habis dalam <InlineMath math="4" /> perjalanan. Pernyataan ketiga benar.
 
-# Truk kesembilan pindah ke belakang
+## Truk kesembilan pindah ke belakang
 
-Antreannya menjadi dua truk, enam kendaraan kecil, dua bus, lalu truk. Perjalanan pertama dua truk, dan perjalanan kedua enam kendaraan kecil, karena bus berikutnya membuat panjang <InlineMath math="31+12=43\text{ m}" />. Setelah itu, **tidak ada pasangan kendaraan berat yang muat**: dua bus bermassa <InlineMath math="32\text{ ton}" />, serta bus dan truk bermassa <InlineMath math="31\text{ ton}" />. Bus, bus, dan truk berangkat sendiri-sendiri, jadi antrean tetap memerlukan <InlineMath math="5" /> perjalanan. Pernyataan keempat salah.
+Antreannya menjadi dua truk, enam kendaraan kecil, dua bus, lalu truk. Perjalanan pertama membawa dua truk, dan perjalanan kedua membawa enam kendaraan kecil karena bus berikutnya membuat panjang <InlineMath math="31+12=43\text{ m}" />.
 
-Grafik berikut membandingkan banyak perjalanan pada antrean asli dan pada setiap perubahan. **Hanya mobil ketiga yang batal dan batas <InlineMath math="31" /> ton yang memangkas satu perjalanan**, sedangkan memindahkan truk ke belakang tidak mengubah apa pun.
+Setelah itu, **tidak ada pasangan kendaraan berat yang muat** karena dua bus bermassa <InlineMath math="32\text{ ton}" />, serta bus dan truk bermassa <InlineMath math="31\text{ ton}" />. Bus, bus, dan truk berangkat sendiri-sendiri, jadi antrean tetap memerlukan <InlineMath math="5" /> perjalanan. Pernyataan keempat salah.
+
+Grafik berikut membandingkan banyak perjalanan pada antrean asli dan pada ketiga perubahan itu.
 
 <Chart
   title={<>Banyak perjalanan untuk antrean asli dan setiap perubahan</>}
@@ -41,4 +55,8 @@ Grafik berikut membandingkan banyak perjalanan pada antrean asli dan pada setiap
   valueLabel="Banyak perjalanan"
 />
 
-Jadi, pernyataan pertama **benar**, kedua **salah**, ketiga **benar**, dan keempat **salah**.
+Grafik memperlihatkan bahwa **hanya batalnya mobil ketiga dan kenaikan batas ke <InlineMath math="31\text{ ton}" /> yang memangkas satu perjalanan**, sedangkan memindahkan truk kesembilan ke belakang tetap membutuhkan <InlineMath math="5" /> perjalanan.
+
+# Jawaban
+
+**Pernyataan pertama benar, pernyataan kedua salah, pernyataan ketiga benar, dan pernyataan keempat salah**.

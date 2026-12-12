@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Pascal Principle and Hydraulics",
+  description:
+    "State the Pascal principle, multiply force with a hydraulic jack, conserve work across both pistons, and follow hydraulic brakes from pedal to wheel.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Pressure",
+};
+
+## Pressure Passed On
+
+Squeeze a closed plastic bottle full of water that has small holes all around it. Water spurts out of every hole at once. **Pascal's principle** states that pressure applied to an enclosed fluid is transmitted **equally in every direction** to all parts of the fluid and to the walls of its container.
+
+The principle works best with liquids, because they are almost **incompressible**. A gas would simply squeeze into a smaller volume, so less of the push would reach the far side.
+
+A syringe connected to a second, wider syringe by a tube of water shows the principle on a desk. Pushing the narrow plunger moves the wide plunger out with a **larger force** but a smaller movement.
+
+## Multiplying Force
+
+A **hydraulic system** joins a small piston and a large piston with a pipe full of oil. A small force on the small piston creates a pressure in the oil, and the same pressure acts on the large piston:
+
+<BlockMath math="\frac{F_1}{A_1} = \frac{F_2}{A_2}" />
+
+The output force grows in proportion to the area of the large piston. Change that area below and follow the output force.
+
+<MathVisual
+  title={<>Output Force of a Hydraulic Jack against Large Piston Area</>}
+  description={
+    <>
+      With <InlineMath math="50\text{ N}" /> pushing a{" "}
+      <InlineMath math="20\text{ cm}^2" /> small piston, a{" "}
+      <InlineMath math="1000\text{ cm}^2" /> large piston outputs{" "}
+      <InlineMath math="2500\text{ N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 2700 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 20, max: 1000, value: 1000, step: 20, label: "q" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "50x/20", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "q", y: "50q/20", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "force", formula: "50q/20" },
+    ],
+  }}
+  labels={{
+    q: <>Large piston area <InlineMath math="A_2" /> in <InlineMath math="\text{cm}^2" /></>,
+    force: <>Output force <InlineMath math="F_2" /> in <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+With <InlineMath math="50\text{ N}" /> on a <InlineMath math="20\text{ cm}^2" /> piston, a <InlineMath math="1000\text{ cm}^2" /> piston pushes with <InlineMath math="2500\text{ N}" />. The **area ratio** of fifty is also the force ratio.
+
+## Work Is Conserved
+
+A hydraulic jack **multiplies force, never energy**. The oil pushed out of the small cylinder fills the large one, so the volumes match:
+
+<BlockMath math="A_1 d_1 = A_2 d_2" />
+
+You must push the small piston a long way down while the large piston rises only slightly.
+
+> Equal oil pressure in both cylinders multiplies force by the area ratio while it divides the distance moved by that same factor.
+
+<HydraulicJackLab
+  title={<>Lifting a Heavy Load with a Hydraulic Jack</>}
+  description={
+    <>
+      Pistons of <InlineMath math="0.0020\text{ m}^2" /> and{" "}
+      <InlineMath math="0.10\text{ m}^2" /> with{" "}
+      <InlineMath math="150\text{ N}" /> pushing the small piston down{" "}
+      <InlineMath math="20\text{ cm}" />.
+    </>
+  }
+  labels={{
+    force: <>Force on the small piston</>,
+    forceName: "Force on the small piston",
+    lifted: <>Force on the large piston</>,
+    mass: <>Mass lifted</>,
+    pressure: <>Pressure in the oil</>,
+    rise: <>Large piston rises</>,
+    viewLabel: "A hydraulic jack with two oil cylinders",
+  }}
+  force={150}
+  largeArea={0.1}
+  smallArea={0.002}
+  stroke={20}
+/>
+
+Because the large piston has <InlineMath math="50" /> times the area, <InlineMath math="150\text{ N}" /> becomes <InlineMath math="7500\text{ N}" />. A <InlineMath math="20\text{ cm}" /> stroke lifts the load only <InlineMath math="0.40\text{ cm}" />, so the **work done** on both pistons is the same.
+
+## Hydraulics at Work
+
+**Hydraulic machines** are everywhere. The same idea drives car lifts, excavator arms, dentist chairs and aircraft controls. A garage lift with a <InlineMath math="4\text{ cm}^2" /> small piston and a <InlineMath math="200\text{ cm}^2" /> large piston raises a <InlineMath math="12{,}000\text{ N}" /> car with only <InlineMath math="240\text{ N}" />.
+
+Oil is used rather than water, because it does not rust the cylinders and it also lubricates the pistons. Hydraulic presses use the same principle to squeeze old car bodies flat or to press cotton into tight bales.
+
+### Hydraulic Brakes
+
+Pressing the brake pedal pushes a piston into the **master cylinder**. The brake fluid carries the pressure to wider pistons at every wheel, which press the brake pads against the discs with a much larger force. Every wheel receives the same pressure, so the car stops evenly.
+
+### Air in the Lines
+
+If an air bubble gets into the brake pipes, the pedal feels soft. The air **compresses** instead of passing the pressure on, so mechanics bleed the brakes to remove every bubble.

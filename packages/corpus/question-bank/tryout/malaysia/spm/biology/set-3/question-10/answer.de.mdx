@@ -1,6 +1,20 @@
-# Die Drücke auf beiden Seiten jeder Klappe vergleichen
+# Gegeben
 
-Die **Mitralklappe** (bikuspid) liegt zwischen Vorhof und Kammer, sie ist also nur offen, solange der Vorhof über der Kammer liegt. Die **Aortenklappe** (Taschenklappe) liegt zwischen Kammer und Aorta, sie ist also nur offen, solange die Kammer über der Aorta liegt.
+Die Drücke im linken Vorhof, in der linken Kammer und in der Aorta werden während eines Herzschlags alle <InlineMath math="0{,}1\text{ s}" /> gemessen. **Jede Klappe öffnet nur, wenn der Druck hinter ihr höher ist als der Druck vor ihr**.
+
+# Gesucht
+
+Die zwei Zeitpunkte, an denen Mitralklappe und Aortenklappe beide geschlossen sind.
+
+# Lösung
+
+Stell dir einen Warteraum mit einem Drehkreuz hinein und einem Drehkreuz hinaus vor, beide nur in eine Richtung. **Drückt der Raum stärker als der Eingang, aber schwächer als der Ausgang, bewegt sich niemand**. Die linke Kammer ist dieser Raum, mit der Mitralklappe als Eingang und der Aortenklappe als Ausgang.
+
+> Beide Klappen sind zu, sobald der Kammerdruck über dem Vorhofdruck, aber unter dem Aortendruck liegt.
+
+## Die drei Druckkurven
+
+Das Liniendiagramm unten zeigt die drei Drücke über den Herzschlag. Lies es von links nach rechts und achte darauf, wo die Kammerlinie die anderen kreuzt.
 
 <Chart
   title={<>Drücke in der linken Herzhälfte</>}
@@ -14,6 +28,12 @@ Die **Mitralklappe** (bikuspid) liegt zwischen Vorhof und Kammer, sie ist also n
   description={<>Die Kammer liegt ab <InlineMath math="0{,}2\text{ s}" /> über dem Vorhof und nur bei <InlineMath math="0{,}3" /> und <InlineMath math="0{,}4\text{ s}" /> über der Aorta. Bei <InlineMath math="0{,}5\text{ s}" /> liegt sie über dem Vorhof, aber unter der Aorta, ab <InlineMath math="0{,}6\text{ s}" /> wieder unter dem Vorhof.</>}
 />
 
+**Die Kammerlinie liegt bei <InlineMath math="0{,}2\text{ s}" /> und wieder bei <InlineMath math="0{,}5\text{ s}" /> zwischen den beiden anderen**.
+
+## Jeden Zeitpunkt prüfen
+
+Die Tabelle unten vergleicht **die Drücke auf beiden Seiten jeder Klappe** zu jedem Zeitpunkt. Lies sie Zeile für Zeile.
+
 | Zeit (s) | Vorhof über Kammer? | Kammer über Aorta? | Beide Klappen zu? |
 | --- | --- | --- | --- |
 | <InlineMath math="0{,}1" /> | ja, <InlineMath math="1{,}4>1{,}1" /> | nein | nein |
@@ -23,12 +43,14 @@ Die **Mitralklappe** (bikuspid) liegt zwischen Vorhof und Kammer, sie ist also n
 | <InlineMath math="0{,}5" /> | nein, <InlineMath math="0{,}9<6{,}0" /> | nein, <InlineMath math="6{,}0<12{,}5" /> | ja |
 | <InlineMath math="0{,}6" /> | ja, <InlineMath math="1{,}1>0{,}8" /> | nein | nein |
 
-Bei <InlineMath math="0{,}2\text{ s}" /> zieht sich die Kammer zusammen, hat die Aorta aber noch nicht überholt. Bei <InlineMath math="0{,}5\text{ s}" /> erschlafft sie, liegt aber noch über dem Vorhof. In beiden Momenten hat das Blut in der Kammer **keinen Ausweg**.
+Bei <InlineMath math="0{,}2\text{ s}" /> zieht sich die Kammer zusammen, hat die Aorta aber noch nicht überholt, und bei <InlineMath math="0{,}5\text{ s}" /> erschlafft sie, liegt aber noch über dem Vorhof, also **hat ihr Blut keinen Ausweg**.
 
-Beide Klappen sind also bei <InlineMath math="0{,}2\text{ s}" /> und <InlineMath math="0{,}5\text{ s}" /> geschlossen.
+## Antworten mit Fehlern
 
-# Warum die anderen Antworten falsch sind
+- <InlineMath math="0{,}3\text{ s}" /> und <InlineMath math="0{,}4\text{ s}" /> sind die höchsten Drücke, doch **genau dann ist die Aortenklappe offen**.
+- <InlineMath math="0{,}1\text{ s}" /> und <InlineMath math="0{,}6\text{ s}" /> sind Momente, in denen der Vorhof über der Kammer liegt, obwohl das die Mitralklappe öffnet.
+- <InlineMath math="0{,}2\text{ s}" /> und <InlineMath math="0{,}6\text{ s}" /> prüft bei <InlineMath math="0{,}6\text{ s}" /> nur die Aortenklappe, obwohl die Mitralklappe dann schon wieder offen ist.
 
-- <InlineMath math="0{,}3\text{ s}" /> und <InlineMath math="0{,}4\text{ s}" /> sind die höchsten Drücke, **doch genau dann ist die Aortenklappe offen** und Blut strömt in die Aorta.
-- <InlineMath math="0{,}1\text{ s}" /> und <InlineMath math="0{,}6\text{ s}" /> sind Momente, in denen der Vorhof über der Kammer liegt, **also ist die Mitralklappe offen**.
-- <InlineMath math="0{,}2\text{ s}" /> und <InlineMath math="0{,}6\text{ s}" /> prüft bei <InlineMath math="0{,}6\text{ s}" /> nur die Aortenklappe und übersieht, dass **die Mitralklappe schon wieder offen ist**.
+# Antwort
+
+**Beide Klappen sind bei <InlineMath math="0{,}2\text{ s}" /> und <InlineMath math="0{,}5\text{ s}" /> geschlossen**.

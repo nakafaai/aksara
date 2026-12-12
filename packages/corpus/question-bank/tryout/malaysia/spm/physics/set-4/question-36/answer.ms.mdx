@@ -1,6 +1,30 @@
-# Ikut get mengikut urutan, kemudian baca output sebagai nombor perduaan
+# Diberi
 
-<InlineMath math="N_1" /> mempunyai kedua-dua input <InlineMath math="1" />, jadi ia memberi <InlineMath math="0" />. <InlineMath math="N_2" /> dan <InlineMath math="N_3" /> masing-masing menerima <InlineMath math="0" />, jadi kedua-duanya memberi <InlineMath math="1" />.
+Get TAK-DAN <InlineMath math="N_1" /> menerima <InlineMath math="A" /> dan <InlineMath math="B" />, <InlineMath math="N_2" /> menerima <InlineMath math="A" /> dan <InlineMath math="N_1" />, <InlineMath math="N_3" /> menerima <InlineMath math="B" /> dan <InlineMath math="N_1" />, dan <InlineMath math="N_4" /> menerima <InlineMath math="N_2" /> dan <InlineMath math="N_3" /> untuk memberi **hasil tambah <InlineMath math="S" />**. Get TAK pada <InlineMath math="N_1" /> memberi **bawa <InlineMath math="C" />**.
+
+Penambah separuh kedua dengan reka bentuk yang sama menambah **input ketiga bernilai <InlineMath math="1" />** kepada <InlineMath math="S" />, dan get ATAU menggabungkan kedua-dua bawa. Inputnya <InlineMath math="A=1" /> dan <InlineMath math="B=1" />.
+
+# Ditanya
+
+Hasil tambah dan bawa akhir, dan nombor yang ditunjukkannya apabila dibaca sebagai nombor perduaan dua digit.
+
+# Penyelesaian
+
+Tambah tiga keping syiling satu sen pada pembilang yang hanya boleh menulis digit sifar dan satu. Selepas dua keping, pembilang itu sudah perlu **membawa ke lajur seterusnya**, dan syiling ketiga kemudian mengisi lajur sa yang kosong. Litar ini melakukan kerja lajur itu dengan get.
+
+> Get TAK-DAN memberi <InlineMath math="0" /> hanya apabila kedua-dua inputnya <InlineMath math="1" />. Baca bawa sebagai digit bernilai dua dan hasil tambah sebagai digit sa.
+
+## Penambah separuh pertama
+
+Ikut get mengikut urutan, kerana **setiap get memerlukan <InlineMath math="N_1" /> dahulu**:
+
+<BlockMath math="\begin{aligned}
+N_1 &= \overline{1\cdot1}=0\\
+N_2 &= \overline{1\cdot0}=1,\qquad N_3=\overline{1\cdot0}=1\\
+S &= \overline{1\cdot1}=0,\qquad C_1=\overline{0}=1
+\end{aligned}" />
+
+Carta alir di bawah mengikut isyarat yang sama get demi get. Semak bahawa kedua-dua get di tengah menerima <InlineMath math="0" /> daripada <InlineMath math="N_1" />.
 
 <Mermaid
   title={<>Mengikut Isyarat Get demi Get</>}
@@ -18,12 +42,27 @@
   `}
 />
 
-<InlineMath math="N_4" /> kemudian menerima dua <InlineMath math="1" /> dan memberi <InlineMath math="S = 0" />, manakala get TAK menukar <InlineMath math="0" /> daripada <InlineMath math="N_1" /> kepada <InlineMath math="C = 1" />. Dibaca sebagai <InlineMath math="CS = 10" />, litar itu menunjukkan dua: ia ialah **penambah separuh**, dan <InlineMath math="1 + 1 = 2" />.
+Penambah separuh pertama dibaca <InlineMath math="CS=10" />, iaitu dua, jadi ia menambah <InlineMath math="1+1" /> dengan betul dan **menghantar bawa <InlineMath math="1" /> ke hadapan**.
 
-**Penambah separuh kedua**: ia menambah <InlineMath math="S = 0" /> dan input ketiga <InlineMath math="1" />, memberi hasil tambah <InlineMath math="1" /> dan bawa <InlineMath math="0" />. Get ATAU menggabungkan bawa <InlineMath math="1" /> dan <InlineMath math="0" /> menjadi <InlineMath math="1" />. Output dibaca <InlineMath math="11" /> dalam perduaan, iaitu tiga: <InlineMath math="1 + 1 + 1 = 3" />.
+## Penambah separuh kedua dan bawa akhir
 
-# Mengapa pilihan lain salah
+Penambah separuh kedua menerima <InlineMath math="S=0" /> dan input ketiga <InlineMath math="1" />, dan **get ATAU mengekalkan bawa pertama**:
+
+<BlockMath math="\begin{aligned}
+N_1' &= \overline{0\cdot1}=1\\
+N_2' &= \overline{0\cdot1}=1,\qquad N_3'=\overline{1\cdot1}=0\\
+S' &= \overline{1\cdot0}=1,\qquad C_2=\overline{1}=0\\
+C &= C_1\ \text{ATAU}\ C_2=1
+\end{aligned}" />
+
+Bawa akhir dan hasil tambah yang dibaca bersama memberi <InlineMath math="11" /> dalam perduaan, iaitu <InlineMath math="2+1=3" />, sama dengan <InlineMath math="1+1+1" />.
+
+## Jawapan yang menggugurkan atau tersalah baca digit
 
 - Dua ialah penambah separuh pertama sahaja, sebelum **input ketiga** ditambah.
-- Satu menggugurkan bawa penambah separuh pertama, tetapi get ATAU menghantarnya kepada bawa akhir.
-- Sebelas membaca digit perduaan <InlineMath math="11" /> sebagai nombor perpuluhan, tetapi dalam perduaan ia bermaksud tiga.
+- Satu menggugurkan bawa pertama, sedangkan get ATAU menghantarnya kepada bawa akhir.
+- Sebelas membaca digit perduaan sebagai nombor perpuluhan, sedangkan dalam perduaan ia bermaksud tiga.
+
+# Jawapan
+
+Hasil tambah akhir ialah <InlineMath math="1" /> dan bawa akhir ialah <InlineMath math="1" />, jadi output menunjukkan **nombor perduaan <InlineMath math="11" />, iaitu tiga**.

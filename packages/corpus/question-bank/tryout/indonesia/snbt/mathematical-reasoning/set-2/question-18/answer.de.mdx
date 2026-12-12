@@ -1,26 +1,49 @@
-Gesucht ist die größte Anzahl an Setzlingen. Zähl die Setzlinge in einer Reihe, dann die Reihen in jedem Pflanzstreifen, wobei **zwei verschiedene Mindestabstände** gelten, zum Feldrand und zum Kanalrand, und multiplizier zum Schluss.
+# Gegeben
 
-# Setzlinge in einer Reihe
+- **Ein Feld von <InlineMath math="24\text{ m}\times 15\text{ m}" />** wird mittig durch einen <InlineMath math="1\text{ m}" /> breiten Kanal parallel zur <InlineMath math="24\text{ m}" />-Seite in zwei <InlineMath math="7\text{ m}" /> breite Pflanzstreifen geteilt.
+- **Pflanzraster**: Reihen laufen parallel zur <InlineMath math="24\text{ m}" />-Seite, mit genau <InlineMath math="0{,}8\text{ m}" /> Abstand zwischen zwei Setzlingen einer Reihe und <InlineMath math="1{,}2\text{ m}" /> zwischen benachbarten Reihen.
+- **Mindestabstände**: Jeder Setzling steht mindestens <InlineMath math="1\text{ m}" /> vom Feldrand und mindestens <InlineMath math="0{,}5\text{ m}" /> vom Kanalrand entfernt.
 
-Die Reihen laufen parallel zur Seite von <InlineMath math="24\text{ m}" />, und jeder Setzling muss mindestens <InlineMath math="1\text{ m}" /> von beiden Enden des Felds entfernt sein. Die Setzlinge dürfen also nur auf einer Strecke von <InlineMath math="24-2\cdot 1=22" /> Metern stehen. Darauf passen höchstens so viele Abstände von <InlineMath math="0{,}8\text{ m}" />, wie die größte ganze Zahl angibt, die <InlineMath math="22:0{,}8" /> nicht überschreitet.
+# Gesucht
+
+Wie viele Setzlinge kann Pak Darto höchstens regelkonform auf diesem Feld pflanzen?
+
+# Lösung
+
+> Da die Abstände zwischen Setzlingen und Reihen fest sind, teilst du jede nutzbare Breite durch den Abstand, rundest auf ganze Abstände ab und addierst eins für die Pflanzen.
+
+Zähl die Setzlinge in einer Reihe, dann die Reihen in jedem Pflanzstreifen, wobei **zwei verschiedene Mindestabstände** gelten, zum Feldrand und zum Kanalrand, und multiplizier zum Schluss.
+
+## Setzlinge in einer Reihe
+
+Die Reihen laufen parallel zur Seite von <InlineMath math="24\text{ m}" />, und jeder Setzling muss mindestens <InlineMath math="1\text{ m}" /> von beiden Enden des Felds entfernt sein. Die Setzlinge dürfen also nur auf einer Strecke von <InlineMath math="22\text{ m}" /> stehen, sodass die höchste Anzahl an <InlineMath math="0{,}8\text{ m}" />-Abständen die größte ganze Zahl bis <InlineMath math="22:0{,}8" /> ist.
 
 <BlockMath math="\begin{aligned}
+24-2\cdot 1&=22 \\
 \frac{22}{0{,}8}&=27{,}5\ \Rightarrow\ 27\text{ Abstände} \\
 27+1&=28\text{ Setzlinge}
 \end{aligned}" />
 
 Du addierst eins, weil **es immer einen Setzling mehr als Abstände gibt**.
 
-# Reihen in einem Pflanzstreifen
+## Reihen in einem Pflanzstreifen
 
-Jeder Pflanzstreifen ist <InlineMath math="7\text{ m}" /> breit. Auf der einen Seite liegt der Feldrand, die Reihen müssen also mindestens <InlineMath math="1\text{ m}" /> davon entfernt sein. Auf der anderen Seite liegt der Kanalrand, und **zum Kanal reichen <InlineMath math="0{,}5\text{ m}" />**. Die Reihen dürfen also nur in einem Band von <InlineMath math="7-1-0{,}5=5{,}5" /> Metern liegen.
+Jeder Pflanzstreifen ist <InlineMath math="7\text{ m}" /> breit. Auf der einen Seite liegt der Feldrand, die Reihen müssen also mindestens <InlineMath math="1\text{ m}" /> davon entfernt sein. Auf der anderen Seite liegt der Kanalrand, und **zum Kanal reichen <InlineMath math="0{,}5\text{ m}" />**, sodass ein Band von <InlineMath math="5{,}5\text{ m}" /> bleibt.
 
 <BlockMath math="\begin{aligned}
+7-1-0{,}5&=5{,}5 \\
 \frac{5{,}5}{1{,}2}&=4{,}58\ldots\ \Rightarrow\ 4\text{ Abstände} \\
 4+1&=5\text{ Reihen}
 \end{aligned}" />
 
-Die erste Reihe liegt genau <InlineMath math="1\text{ m}" /> vom Feldrand entfernt, die fünfte <InlineMath math="1+4\cdot 1{,}2=5{,}8" /> Meter. Der Kanalrand liegt <InlineMath math="7\text{ m}" /> vom Feldrand entfernt, die fünfte Reihe ist also <InlineMath math="1{,}2\text{ m}" /> vom Kanal weg, das passt. Eine sechste Reihe läge <InlineMath math="7{,}0" /> Meter vom Feldrand entfernt, direkt am Kanalrand, und ist deshalb nicht erlaubt.
+Die erste Reihe liegt genau <InlineMath math="1\text{ m}" /> vom Feldrand entfernt, sodass sich die Lage der fünften und einer möglichen sechsten Reihe direkt prüfen lässt.
+
+<BlockMath math="\begin{aligned}
+1+4\cdot 1{,}2&=5{,}8 \\
+1+5\cdot 1{,}2&=7{,}0
+\end{aligned}" />
+
+Der Kanalrand liegt <InlineMath math="7\text{ m}" /> vom Feldrand entfernt, die fünfte Reihe ist also <InlineMath math="1{,}2\text{ m}" /> vom Kanal weg und sicher. Eine sechste Reihe läge direkt am Kanalrand und ist nicht erlaubt.
 
 Die Abbildung zeigt, wo die Reihen auf dem Feld liegen. **Die fünfte Reihe in jedem Streifen ist noch <InlineMath math="1{,}2\text{ m}" /> vom Kanal entfernt**, eine sechste Reihe läge aber genau am Kanalrand.
 
@@ -56,13 +79,15 @@ Die Abbildung zeigt, wo die Reihen auf dem Feld liegen. **Die fünfte Reihe in j
   }}
 />
 
-# Alle Setzlinge zusammen
+Beide Seiten des Kanals fassen symmetrisch je fünf <InlineMath math="21{,}6\text{ m}" /> lange Reihen und halten alle Abstände zu Rand und Kanal ein.
+
+## Alle Setzlinge zusammen
 
 Es gibt **zwei gleiche Pflanzstreifen** mit je <InlineMath math="5" /> Reihen, und jede Reihe hat <InlineMath math="28" /> Setzlinge.
 
 <BlockMath math="2\cdot 5\cdot 28=280" />
 
-# Die falschen Optionen
+## Die falschen Optionen
 
 Jede andere Option entsteht, wenn du **das Plus eins vergisst oder die Richtung der Reihen falsch liest**.
 
@@ -71,4 +96,6 @@ Jede andere Option entsteht, wenn du **das Plus eins vergisst oder die Richtung 
 - <InlineMath math="266" /> entsteht, wenn die Reihen parallel zur Seite von <InlineMath math="15\text{ m}" /> laufen, obwohl die Regeln Reihen parallel zur Seite von <InlineMath math="24\text{ m}" /> verlangen.
 - <InlineMath math="270" /> entsteht, wenn du das Plus eins innerhalb einer Reihe vergisst, sodass jede Reihe <InlineMath math="27" /> Setzlinge hätte.
 
-Pak Darto kann also höchstens <InlineMath math="280" /> Setzlinge pflanzen.
+# Antwort
+
+**Die größte Anzahl an Setzlingen, die Pak Darto auf dem Feld pflanzen kann, beträgt <InlineMath math="280" /> Setzlinge**.

@@ -1,9 +1,7 @@
 import { NodeServices } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
-import {
-  type AppLocaleCode,
-  AppLocaleSchema,
-} from "@nakafa/aksara-contracts/locale";
+import type { AppLocaleCode } from "@nakafa/aksara-contracts/locale";
+import { AppLocaleSchema } from "@nakafa/aksara-contracts/locale";
 import { Effect } from "effect";
 import { selectPreviewDocument } from "#corpus/preview/selection";
 import { corpusRoot } from "#corpus/test/root";
@@ -16,6 +14,7 @@ const pagePath = "packages/corpus/pages/privacy-policy/en.mdx";
 const germanPagePath = "packages/corpus/pages/privacy-policy/de.mdx";
 const pageRestartSourcePaths = [
   "packages/corpus/pages/source.ts",
+  "packages/corpus/pages/marketing.ts",
   "packages/corpus/pages/registry.ts",
   "packages/corpus/pages/schema.ts",
   "packages/corpus/locale/source.ts",
@@ -73,10 +72,15 @@ describe("preview selection", () => {
           },
           source: {
             dependencies: [
-              "packages/corpus/material/source.ts",
               "packages/corpus/material/lesson/mathematics/function-composition-inverse-function/source.ts",
+              "packages/corpus/material/source.ts",
+              "packages/corpus/material/folder.ts",
+              "packages/corpus/material/registry.ts",
               "packages/corpus/material/schema.ts",
+              "packages/corpus/module/constant.ts",
               "packages/corpus/locale/source.ts",
+              "packages/corpus/material/domain.ts",
+              "packages/corpus/material/route.ts",
               "packages/corpus/material/description.ts",
               "packages/corpus/route/schema.ts",
             ],

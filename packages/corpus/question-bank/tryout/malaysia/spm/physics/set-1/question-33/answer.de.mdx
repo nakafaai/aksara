@@ -1,28 +1,31 @@
-# Die Stromstärke aus dem Kräftegleichgewicht
+# Gegeben
 
-Die magnetische Kraft muss nach oben zeigen und so groß sein wie das Gewicht des Drahts, also <InlineMath math="BIl=mg" />. Rechne zuerst die Masse in Kilogramm und die Länge in Meter um.
+Ein waagerechter Draht der Masse <InlineMath math="6{,}0\text{ g}" /> liegt **in Ost-West-Richtung**, und <InlineMath math="20\text{ cm}" /> davon befinden sich in einem homogenen Feld von <InlineMath math="0{,}15\text{ T}" />, das **waagerecht nach Norden zeigt**. Die magnetische Kraft gleicht die Gewichtskraft des Drahts genau aus, und <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-Erhöhe im Labor den Strom, bis der Draht schwebt. Die Kraft muss nach oben zeigen, und bei einem Feld nach Norden passiert das nur, wenn der Strom nach Osten fließt.
+# Gesucht
 
-<CurrentBalanceLab
-  title={<>Ein Draht schwebt im Magnetfeld</>}
-  description={<>Ein Draht von <InlineMath math="6{,}0\text{ g}" /> verläuft von Ost nach West, <InlineMath math="20\text{ cm}" /> davon in einem nach Norden zeigenden Feld von <InlineMath math="0{,}15\text{ T}" />.</>}
-  labels={{
-    current: <>Strom nach Osten</>,
-    currentName: "Strom nach Osten",
-    force: <>Magnetische Kraft</>,
-    needed: <>Strom zum Schweben</>,
-    viewLabel: "Ein Draht im Magnetfeld",
-    weight: <>Gewichtskraft des Drahts</>,
-  }}
-  field={0.15}
-  length={20}
-  mass={6}
-/>
+Die Stromstärke im Draht und die Richtung, in die der Strom fließt.
 
-<BlockMath math="I=\frac{mg}{Bl}=\frac{(0{,}0060)(10)}{(0{,}15)(0{,}20)}=\frac{0{,}060}{0{,}030}=2{,}0\text{ A}" />
+# Lösung
 
-Trag die drei Richtungen in ein Bild ein, bevor du die Hand benutzt. Das Feld zeigt nach Norden, die Kraft muss nach oben zeigen, um den Draht zu halten, und die Regel legt dann den Strom entlang des Drahts fest.
+Ein Kühlschrankmagnet hält eine Büroklammer nur dann in der Luft, wenn seine Anziehung **so stark ist wie das Gewicht der Klammer** und in die richtige Richtung zeigt. Der Draht schwebt genauso, wenn die magnetische Kraft seiner Gewichtskraft entspricht und senkrecht nach oben zeigt.
+
+> Das Kräftegleichgewicht liefert die Stromstärke, die Linke-Hand-Regel mit der Kraft nach oben liefert die Richtung.
+
+## Die Stromstärke
+
+Setze die magnetische Kraft gleich der Gewichtskraft. Rechne zuerst **die Masse in Kilogramm und die Länge in Meter** um, also <InlineMath math="m=0{,}0060\text{ kg}" /> und <InlineMath math="l=0{,}20\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+BIl&=mg\\
+I&=\frac{mg}{Bl}=\frac{(0{,}0060)(10)}{(0{,}15)(0{,}20)}=\frac{0{,}060}{0{,}030}=2{,}0\text{ A}
+\end{aligned}" />
+
+Ein Strom von <InlineMath math="2{,}0\text{ A}" /> erzeugt eine Kraft von <InlineMath math="0{,}060\text{ N}" />, so viel wie die Gewichtskraft des Drahts.
+
+## Die Richtung des Stroms
+
+Nimm die Linke-Hand-Regel nach Fleming mit **der Kraft nach oben**. Die Zeichnung unten zeigt Feld, Kraft und Strom in einem Bild, ordne also jeder Größe einen Finger zu.
 
 <MathVisual
   title={<>Feld, Strom und Kraft am Draht</>}
@@ -53,10 +56,34 @@ Trag die drei Richtungen in ein Bild ein, bevor du die Hand benutzt. Das Feld ze
   }}
 />
 
-Für die Richtung nimmst du die Linke-Hand-Regel nach Fleming mit der Bedingung, dass **die Kraft nach oben zeigen muss**. Der Zeigefinger zeigt in Feldrichtung nach Norden, der Daumen nach oben, also zeigt der Mittelfinger, die Stromrichtung, nach Osten. Es fließen also <InlineMath math="2{,}0\text{ A}" /> nach Osten.
+Der Zeigefinger zeigt mit dem Feld nach Norden und der Daumen nach oben, also zeigt der Mittelfinger, der Strom, **nach Osten**.
 
-# Warum die anderen Antworten falsch sind
+Erhöhe im Labor unten den Strom nach Osten, bis die magnetische Kraft die Gewichtskraft des Drahts erreicht.
 
-- Ein Strom nach Westen erzeugt eine Kraft nach unten, die **das Gewicht noch verstärkt**, statt es auszugleichen.
-- <InlineMath math="0{,}20\text{ A}" /> nimmt die Masse als Kraft, ohne mit <InlineMath math="g" /> zu multiplizieren.
-- <InlineMath math="2000\text{ A}" /> setzt die Masse <InlineMath math="6{,}0" /> in Gramm ein, ohne sie in Kilogramm umzurechnen.
+<CurrentBalanceLab
+  title={<>Ein Draht schwebt im Magnetfeld</>}
+  description={<>Ein Draht von <InlineMath math="6{,}0\text{ g}" /> verläuft von Ost nach West, <InlineMath math="20\text{ cm}" /> davon in einem nach Norden zeigenden Feld von <InlineMath math="0{,}15\text{ T}" />.</>}
+  labels={{
+    current: <>Strom nach Osten</>,
+    currentName: "Strom nach Osten",
+    force: <>Magnetische Kraft</>,
+    needed: <>Strom zum Schweben</>,
+    viewLabel: "Ein Draht im Magnetfeld",
+    weight: <>Gewichtskraft des Drahts</>,
+  }}
+  field={0.15}
+  length={20}
+  mass={6}
+/>
+
+Bei <InlineMath math="2{,}0\text{ A}" /> schwebt der Draht, und die Kraft zeigt nur nach oben, solange der Strom nach Osten fließt.
+
+## Fehler bei Einheiten und Handregel
+
+- Ein Strom nach Westen dreht die Kraft nach unten, sie **verstärkt also die Gewichtskraft**, statt sie auszugleichen.
+- <InlineMath math="0{,}20\text{ A}" /> nimmt die Masse als Gewichtskraft und vergisst, mit <InlineMath math="g" /> zu multiplizieren.
+- <InlineMath math="2000\text{ A}" /> lässt die Masse in Gramm stehen, als <InlineMath math="6{,}0" />, ohne sie in Kilogramm umzurechnen.
+
+# Antwort
+
+Die Stromstärke beträgt **<InlineMath math="2{,}0\text{ A}" />, und der Strom fließt nach Osten** entlang des Drahts.

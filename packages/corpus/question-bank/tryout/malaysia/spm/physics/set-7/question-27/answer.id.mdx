@@ -1,0 +1,62 @@
+# Diketahui
+
+Barometer desa berisi benang raksa **sepanjang <InlineMath math="69{,}3\text{ cm}" /> dalam tabung yang miring <InlineMath math="30^\circ" /> terhadap garis vertikal**. Pompa paling baik menurunkan tekanan di atas air dalam pipa menjadi **<InlineMath math="12\text{ kPa}" />**. Air sumur yang tenang ada <InlineMath math="9{,}5\text{ m}" /> di bawah tanah dan **turun lagi <InlineMath math="1{,}5\text{ m}" /> selama pompa bekerja**. Massa jenis raksa dan air adalah <InlineMath math="13600" /> dan <InlineMath math="1000\text{ kg m}^{-3}" />, dan <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Ditanyakan
+
+Tekanan atmosfer di desa itu, ketinggian terbesar di atas permukaan air yang bisa dicapai air oleh pompa, dan kedalaman terkecil lubang tempat pompa harus diletakkan.
+
+# Penyelesaian
+
+Sekuat apa pun kamu menyedot sedotan, sedikit udara tetap tertinggal di dalamnya, dan udara di luar yang sebenarnya mengangkat minuman. Pompa isap juga begitu: pompa hanya **menurunkan tekanan di atas air**, dan atmosfer yang mendorong air naik di pipa.
+
+> Tekanan kolom zat cair bergantung pada tinggi vertikalnya, bukan pada panjangnya di sepanjang tabung yang miring.
+
+## Tekanan atmosfer
+
+Miringkan botol berisi air dan permukaannya tetap datar. Begitu juga, udara menahan raksa pada **tinggi vertikal yang sama** semiring apa pun tabungnya:
+
+<BlockMath math="\begin{aligned}
+h_v&=69{,}3\cos30^\circ=60{,}0\text{ cm}\\
+p_0&=\rho gh=13600\times10\times0{,}600=8{,}16\times10^{4}\text{ Pa}
+\end{aligned}" />
+
+## Ketinggian angkat terbesar
+
+Hanya **selisih antara udara di luar dan <InlineMath math="12\text{ kPa}" /> di dalam** yang menahan kolom air:
+
+<BlockMath math="h=\frac{8{,}16\times10^{4}-1{,}2\times10^{4}}{1000\times10}=6{,}96\text{ m}\approx7{,}0\text{ m}" />
+
+Grafik di bawah mengikuti tekanan di dalam pipa saat air naik. Cari ketinggian tempat tekanan itu bertemu tekanan terendah yang bisa dicapai pompa.
+
+<Chart
+  title={<>Tekanan di dalam pipa saat air naik</>}
+  description={<>Setiap meter air menurunkan tekanan <InlineMath math="10\text{ kPa}" />. Tekanannya bertemu <InlineMath math="12\text{ kPa}" /> milik pompa di <InlineMath math="7{,}0\text{ m}" />, dan air tidak naik lebih tinggi lagi.</>}
+  categories={["0 m", "2 m", "4 m", "6 m", "7,0 m"]}
+  series={[
+    { label: "Tekanan di pipa", mark: "line", values: [81.6, 61.6, 41.6, 21.6, 12.0] },
+    { label: "Tekanan terendah pompa", mark: "line", values: [12, 12, 12, 12, 12] },
+  ]}
+  valueLabel="Tekanan (kPa)"
+/>
+
+Tiap meter air memakai <InlineMath math="10\text{ kPa}" />, jadi tekanan di pipa mencapai **<InlineMath math="12\text{ kPa}" /> milik pompa pada <InlineMath math="7{,}0\text{ m}" />**. Pompa tidak bisa menurunkan tekanan lebih jauh, jadi air tidak naik lebih tinggi.
+
+## Kedalaman lubang
+
+Selama pompa bekerja, permukaan air berada **<InlineMath math="1{,}5\text{ m}" /> lebih rendah daripada di sumur yang tenang**, dan pompa harus tetap dalam jarak <InlineMath math="6{,}96\text{ m}" /> dari permukaan itu:
+
+<BlockMath math="\begin{aligned}
+h_{\text{air}}&=9{,}5+1{,}5=11{,}0\text{ m}\\
+d&=11{,}0-6{,}96=4{,}0\text{ m}
+\end{aligned}" />
+
+## Jawaban yang keliru membaca tinggi kolom
+
+- Tekanan <InlineMath math="9{,}4\times10^{4}\text{ Pa}" />, beserta <InlineMath math="8{,}2\text{ m}" /> dan <InlineMath math="2{,}8\text{ m}" /> yang mengikutinya, memakai **panjang sepanjang tabung**, bukan tinggi vertikal.
+- Ketinggian angkat <InlineMath math="9{,}4\text{ m}" />, beserta lubang <InlineMath math="1{,}6\text{ m}" /> yang mengikutinya, menambahkan <InlineMath math="12\text{ kPa}" /> pompa alih-alih menguranginya, seolah udara sisa ikut mendorong.
+- Lubang <InlineMath math="2{,}5\text{ m}" /> diukur dari air yang tenang, jadi pompa akan kehilangan airnya begitu mulai bekerja.
+
+# Jawaban
+
+Tekanan atmosfernya **<InlineMath math="8{,}2\times10^{4}\text{ Pa}" />, pompa mengangkat air paling tinggi <InlineMath math="7{,}0\text{ m}" />, dan lubangnya harus paling sedikit <InlineMath math="4{,}0\text{ m}" /> dalamnya**.

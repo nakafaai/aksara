@@ -1,39 +1,19 @@
-import { defineLessonMaterial } from "#corpus/material/schema";
+import type { LessonModule } from "#corpus/material/schema";
 
-export const lessonBiologyCellOrganisationMaterial = defineLessonMaterial({
+const lesson: LessonModule = {
   assetRoot: "material/lesson/biology/cell-organisation",
   domain: "biology",
   key: "lesson.biology.cell-organisation",
   kind: "lesson",
   routeSlugs: {
-    de: "zelle-und-organisation",
     en: "cell-and-organisation",
     id: "sel-dan-organisasi",
+    de: "zelle-und-organisation",
     ms: "sel-dan-organisasi",
   },
-  sections: [
-    {
-      evidenceUrls: [
-        "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells",
-        "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells",
-        "https://openstax.org/books/biology-2e/pages/4-1-studying-cells",
-        "https://openstax.org/books/concepts-biology/pages/3-1-how-cells-are-studied",
-      ],
-      routeSlugs: {
-        de: "zellbau-und-spezialisierte-zellen",
-        en: "cell-structure-and-specialised-cells",
-        id: "struktur-sel-dan-sel-khusus",
-        ms: "struktur-sel-dan-sel-khusus",
-      },
-      slug: "cell-structure",
-    },
-  ],
+  sections: ["cell-structure"],
   slug: "cell-organisation",
   translations: {
-    de: {
-      description: "Erkenne Organellen und spezialisierte Zellen.",
-      title: "Zelle und Organisation",
-    },
     en: {
       description: "Identify organelles and specialised cells.",
       title: "Cells and Organisation",
@@ -42,9 +22,15 @@ export const lessonBiologyCellOrganisationMaterial = defineLessonMaterial({
       description: "Kenali organel dan sel khusus.",
       title: "Sel dan Organisasi Kehidupan",
     },
+    de: {
+      description: "Erkenne Organellen und spezialisierte Zellen.",
+      title: "Zelle und Organisation",
+    },
     ms: {
       description: "Kenal pasti organel dan sel khusus.",
       title: "Sel dan Organisasi Sel",
     },
   },
-});
+};
+
+export default lesson;

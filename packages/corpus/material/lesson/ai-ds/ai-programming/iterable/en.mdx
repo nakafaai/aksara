@@ -97,6 +97,8 @@ Every round of `for item in [3, 8, 1, 6]` calls `next()` once and hands over one
   chartConfig={{ value: { label: "Running total", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
 
+A `for` loop does not read the entire sequence at once, it pulls one item per step through `next()` until the source runs dry.
+
 ## Membership Operators
 
 The operators `in` and `not in` ask whether a container **contains a value**. Each container type defines how membership is checked: a list scans its elements, a dictionary looks up its keys, and a string looks for a substring.
@@ -275,13 +277,15 @@ Check the list `[3, 8, 1, 6]` against the condition `v > 5`. The two magenta poi
     ],
   }}
   labels={{
-    "limit": "v > 5",
+    limit: <InlineMath math="v > 5" />,
     "value-a": "3",
     "value-b": "8",
     "value-c": "1",
     "value-d": "6",
   }}
 />
+
+As soon as `any()` reaches `8`, checking stops with `True`, whereas `all()` stops right away with `False` on the very first value `3`.
 
 ## Unpacking Operator
 
@@ -433,3 +437,7 @@ A starred name takes every element that no other name takes, and it is always a 
     "tail": <code>last</code>,
   }}
 />
+
+Starred targets keep unpacking flexible when sequence length varies, since named positions claim fixed slots while the starred name absorbs everything left over.
+
+> The iterable protocol unifies `for` loops, `any()` and `all()` checks, and starred unpacking. Once an object supports iteration, every one of those Python tools works on it out of the box.

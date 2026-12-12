@@ -1,9 +1,7 @@
 import { Array as Arr, MutableHashMap, Option } from "effect";
 import type { SampleBox } from "#contracts/math/formula/box";
-import {
-  CONTOUR_CELLS,
-  type SampleField,
-} from "#contracts/math/formula/contour";
+import type { SampleField } from "#contracts/math/formula/contour";
+import { CONTOUR_CELLS } from "#contracts/math/formula/contour";
 
 /** The field's values at the four corners of one cell, counterclockwise from the bottom left. */
 export type CellValues = readonly [number, number, number, number];
@@ -68,11 +66,14 @@ export function someCell(
   const read = MutableHashMap.empty<number, readonly number[]>();
   /** One column's values, read from the field the first time it is needed. */
   const valuesAt = (column: number) =>
-    Option.getOrElse(MutableHashMap.get(read, column), () => {
-      const values = columnValues(field, box, cells, column);
-      MutableHashMap.set(read, column, values);
-      return values;
-    });
+    read.pipe(
+      MutableHashMap.get(column),
+      Option.getOrElse(() => {
+        const values = columnValues(field, box, cells, column);
+        MutableHashMap.set(read, column, values);
+        return values;
+      })
+    );
   return Arr.some(columnOrder(cells), (column) =>
     someCellBetween(valuesAt(column), valuesAt(column + 1), test)
   );

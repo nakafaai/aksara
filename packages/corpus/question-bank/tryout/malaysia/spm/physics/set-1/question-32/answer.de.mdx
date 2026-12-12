@@ -1,8 +1,50 @@
-# Windungen aus der Spannung, Strom aus der Leistung
+# Gegeben
 
-Das Windungsverhältnis folgt dem Spannungsverhältnis, <InlineMath math="\dfrac{N_p}{N_s}=\dfrac{V_p}{V_s}" />. Für den Primärstrom gilt: Der Transformator ist nicht ideal, **die aufgenommene Leistung ist größer als die abgegebene**, weil ein Teil der Energie als Wärme verloren geht.
+Ein **Abwärtstransformator wandelt <InlineMath math="240\text{ V}" /> in <InlineMath math="12\text{ V}" /> um** und lässt eine <InlineMath math="12\text{ V},\ 24\text{ W}" />-Lampe normal leuchten. Der **Wirkungsgrad des Transformators beträgt <InlineMath math="80\%" />**.
 
-Starte das Labor. Das Windungsverhältnis folgt den Spannungen, aber die Eingangsleistung muss die Leistung der Lampe und die Wärme im Kern und in den Spulen decken.
+# Gesucht
+
+Das Verhältnis der Windungszahl der Primärspule zu der der Sekundärspule und die Stromstärke in der Primärspule.
+
+# Lösung
+
+Ein Handyladegerät wird beim Laden warm. Diese Wärme ist Energie, die das Netz liefert, die aber nie beim Handy ankommt, also **muss die Steckdose mehr liefern**, als das Handy aufnimmt.
+
+> Ein Wirkungsgrad unter <InlineMath math="100\%" /> bedeutet, dass die aufgenommene Leistung größer ist als die abgegebene, niemals kleiner.
+
+## Das Windungsverhältnis
+
+Das Windungsverhältnis eines Transformators ist gleich seinem Spannungsverhältnis, und ein Abwärtstransformator hat **mehr Windungen auf der Primärspule**.
+
+<BlockMath math="\frac{N_p}{N_s}=\frac{V_p}{V_s}=\frac{240}{12}=\frac{20}{1}" />
+
+Auf jede Windung der Sekundärspule kommen <InlineMath math="20" /> Windungen der Primärspule.
+
+## Eingangsleistung und Primärstrom
+
+Die Lampe leuchtet normal, die abgegebene Leistung beträgt also <InlineMath math="24\text{ W}" />. Teile durch den Wirkungsgrad, um **die größere aufgenommene Leistung** zu erhalten, und teile diese dann durch die Primärspannung.
+
+<BlockMath math="\begin{aligned}
+P_p&=\frac{P_s}{0{,}80}=\frac{24}{0{,}80}=30\text{ W}\\
+I_p&=\frac{P_p}{V_p}=\frac{30}{240}=0{,}125\text{ A}
+\end{aligned}" />
+
+Das Diagramm unten verfolgt die Leistung durch den Transformator. Vergleiche den Balken der aufgenommenen mit dem der abgegebenen Leistung.
+
+<Chart
+  title={<>Leistung in den Transformator und heraus</>}
+  description={<>Balkendiagramm der Leistung: Die Primärspule nimmt <InlineMath math="30\text{ W}" /> auf, die Sekundärspule gibt <InlineMath math="24\text{ W}" /> an die Lampe ab, und <InlineMath math="6\text{ W}" /> gehen als Wärme verloren, ein Wirkungsgrad von <InlineMath math="80\%" />.</>}
+  bars="apart"
+  categories={["Aufgenommene Leistung", "Abgegebene Leistung", "Als W\u00e4rme verloren"]}
+  series={[
+    { label: "Leistung", mark: "bar", values: [30, 24, 6] },
+  ]}
+  valueLabel="Leistung (W)"
+/>
+
+Die Primärspule nimmt <InlineMath math="30\text{ W}" /> auf, die Lampe erhält <InlineMath math="24\text{ W}" />, und **<InlineMath math="6\text{ W}" /> gehen als Wärme verloren**, im Kern und in den Spulen.
+
+Starte das Labor unten und lies Windungsverhältnis, Eingangsleistung und Primärstrom ab.
 
 <TransformerLab
   title={<>Ein Abwärtstransformator mit <InlineMath math="80\%" /> Wirkungsgrad</>}
@@ -20,29 +62,14 @@ Starte das Labor. Das Windungsverhältnis folgt den Spannungen, aber die Eingang
   secondaryVoltage={12}
 />
 
-<BlockMath math="\begin{aligned}
-\frac{N_p}{N_s}&=\frac{240}{12}=\frac{20}{1}\\
-P_p&=\frac{P_s}{0{,}80}=\frac{24}{0{,}80}=30\text{ W}\\
-I_p&=\frac{P_p}{V_p}=\frac{30}{240}=0{,}125\text{ A}
-\end{aligned}" />
+Das Labor liefert dasselbe Verhältnis von <InlineMath math="20:1" /> und einen Primärstrom von <InlineMath math="0{,}125\text{ A}" />.
 
-Verfolge die Leistung durch den Transformator. Die Lampe nimmt <InlineMath math="24\text{ W}" /> auf, aber die Primärspule muss <InlineMath math="30\text{ W}" /> liefern, weil unterwegs <InlineMath math="6\text{ W}" /> zu Wärme werden.
+## Den Wirkungsgrad falsch eingesetzt
 
-<Chart
-  title={<>Leistung in den Transformator und heraus</>}
-  description={<>Balkendiagramm der Leistung: Die Primärspule nimmt <InlineMath math="30\text{ W}" /> auf, die Sekundärspule gibt <InlineMath math="24\text{ W}" /> an die Lampe ab, und <InlineMath math="6\text{ W}" /> gehen als Wärme verloren, ein Wirkungsgrad von <InlineMath math="80\%" />.</>}
-  bars="apart"
-  categories={["Aufgenommene Leistung", "Abgegebene Leistung", "Als W\u00e4rme verloren"]}
-  series={[
-    { label: "Leistung", mark: "bar", values: [30, 24, 6] },
-  ]}
-  valueLabel="Leistung (W)"
-/>
-
-Das Windungsverhältnis ist also <InlineMath math="20:1" />, und in der Primärspule fließen <InlineMath math="0{,}125\text{ A}" />.
-
-# Warum die anderen Antworten falsch sind
-
-- <InlineMath math="0{,}10\text{ A}" /> nimmt einen Wirkungsgrad von <InlineMath math="100\%" /> an, also <InlineMath math="24/240" />.
+- <InlineMath math="0{,}10\text{ A}" /> nimmt einen Wirkungsgrad von <InlineMath math="100\%" /> an und teilt <InlineMath math="24\text{ W}" /> direkt durch <InlineMath math="240\text{ V}" />.
 - <InlineMath math="1:20" /> dreht das Verhältnis um, doch ein Abwärtstransformator hat **mehr Windungen auf der Primärseite**.
-- <InlineMath math="0{,}080\text{ A}" /> multipliziert den Strom mit dem Wirkungsgrad, doch die aufgenommene Leistung muss größer sein als die abgegebene, nicht kleiner.
+- <InlineMath math="0{,}080\text{ A}" /> multipliziert mit dem Wirkungsgrad, wodurch die aufgenommene Leistung kleiner würde als die abgegebene.
+
+# Antwort
+
+Das Windungsverhältnis beträgt **<InlineMath math="20:1" />, und in der Primärspule fließen <InlineMath math="0{,}125\text{ A}" />**.

@@ -1,14 +1,28 @@
+# Gegeben
+
+Ein gerader Kegel hat den Grundkreisradius <InlineMath math="6\text{ cm}" /> und die Höhe <InlineMath math="8\text{ cm}" />. Eine Kugel in ihm **berührt die Grundfläche und den Mantel des Kegels**, wie im Querschnitt der Aufgabe.
+
+Eine Ebene parallel zur Grundfläche, die **den höchsten Punkt der Kugel berührt**, teilt den Kegel in einen kleinen Kegel oben und einen Kegelstumpf unten.
+
+# Gesucht
+
+Das Verhältnis des Volumens des Raums im Kegelstumpf, den die Kugel nicht ausfüllt, zum Volumen der Kugel.
+
+# Lösung
+
+> Ein Schnitt durch die Achse macht aus der räumlichen Aufgabe eine ebene, nämlich den Inkreis eines gleichschenkligen Dreiecks. Für Volumen muss der Längenfaktor hoch drei genommen werden.
+
 Der gesuchte leere Raum ist **das Volumen des Kegelstumpfs minus das Volumen der Kugel**. Der Plan: Bestimme den Kugelradius aus einem Schnitt durch den Kegel, dann das Volumen des kleinen Kegels über Ähnlichkeit, und ziehe dann ab.
 
-# Der Radius der Kugel
+## Der Radius der Kugel
 
-Schneide den Kegel genau entlang seiner Achse. Der Schnitt ist ein gleichschenkliges Dreieck mit Grundseite <InlineMath math="12" />, Höhe <InlineMath math="8" /> und Schenkeln <InlineMath math="\sqrt{6^2+8^2}=10" />. Die Kugel erscheint als **Inkreis dieses Dreiecks**, also ist ihr Radius der Flächeninhalt des Dreiecks geteilt durch seinen halben Umfang.
+Schneide den Kegel genau entlang seiner Achse. Der Schnitt ist ein gleichschenkliges Dreieck mit Grundseite <InlineMath math="12" />, Höhe <InlineMath math="8" /> und Schenkeln der Länge <InlineMath math="\sqrt{6^2+8^2}" />, also <InlineMath math="10" />. Die Kugel erscheint als **Inkreis dieses Dreiecks**, also ist ihr Radius der Flächeninhalt des Dreiecks geteilt durch seinen halben Umfang.
 
 <BlockMath math="r=\frac{\tfrac12\times12\times8}{\tfrac12(12+10+10)}=\frac{48}{16}=3" />
 
-# Der kleine Kegel über der Kugel
+## Der kleine Kegel über der Kugel
 
-Der höchste Punkt der Kugel liegt auf der Höhe <InlineMath math="2r=6" />, also hat der kleine Kegel darüber die Höhe <InlineMath math="8-6=2" />. Er ist zum großen Kegel ähnlich mit dem Faktor <InlineMath math="k=\tfrac28=\tfrac14" />, und **Volumen skalieren mit der dritten Potenz des Faktors**.
+Der höchste Punkt der Kugel liegt auf der Höhe <InlineMath math="2r=6" />, also hat der kleine Kegel darüber die Höhe <InlineMath math="8-6=2" />. Er ist zum großen Kegel ähnlich mit dem Faktor <InlineMath math="k" />, nämlich <InlineMath math="\tfrac28" /> oder <InlineMath math="\tfrac14" />, und **Volumen skalieren mit der dritten Potenz des Faktors**.
 
 Ein Schnitt durch die Kegelachse zeigt die Lage. Die Kugel wird zum Inkreis des Dreiecks, ihr höchster Punkt liegt auf Höhe <InlineMath math="6" />, und **das kleine Dreieck über der Schnittlinie** ist der Schnitt des kleinen Kegels mit Höhe <InlineMath math="2" />.
 
@@ -27,6 +41,7 @@ Ein Schnitt durch die Kegelachse zeigt die Lage. Die Kugel wird zum Inkreis des 
     view: { kind: "fit", padding: 0.06 },
     objects: [
       { id: "cone", kind: "polygon", appearance: "reference", vertices: [{ x: -6, y: 0 }, { x: 6, y: 0 }, { x: 0, y: 8 }] },
+      { id: "axis", kind: "segment", appearance: "construction", from: { x: 0, y: 0 }, to: { x: 0, y: 8 } },
       { id: "top-cone", kind: "polygon", appearance: "highlight", vertices: [{ x: -3 / 2, y: 6 }, { x: 3 / 2, y: 6 }, { x: 0, y: 8 }] },
       { id: "ball", kind: "circle", appearance: "primary", center: { x: 0, y: 3 }, radius: 3 },
       { id: "radius", kind: "segment", appearance: "construction", from: { x: 0, y: 3 }, to: { x: 3, y: 3 } },
@@ -41,14 +56,16 @@ Ein Schnitt durch die Kegelachse zeigt die Lage. Die Kugel wird zum Inkreis des 
   }}
 />
 
+Das hervorgehobene kleine Dreieck ist nur <InlineMath math="2" /> hoch, ein Viertel der Höhe des großen Dreiecks. Deshalb ist das Volumen des kleinen Kegels <InlineMath math="\left(\tfrac14\right)^3" />-mal so groß wie das des großen Kegels, wie die folgende Rechnung zeigt.
+
 <BlockMath math="\begin{aligned}
 V_{\text{groß}}&=\tfrac13\pi\times6^2\times8=96\pi\\
 V_{\text{klein}}&=\left(\tfrac14\right)^3\times96\pi=\tfrac{3}{2}\pi
 \end{aligned}" />
 
-Direkte Probe: Der kleine Kegel hat den Radius <InlineMath math="\tfrac64=\tfrac32" />, also das Volumen <InlineMath math="\tfrac13\pi\times\tfrac94\times2=\tfrac32\pi" />. Dasselbe Ergebnis.
+Direkte Probe: Der kleine Kegel hat den Radius <InlineMath math="\tfrac64=\tfrac32" />, also das Volumen <InlineMath math="\tfrac13\pi\times\tfrac94\times2" />, und das ist <InlineMath math="\tfrac32\pi" />, genau wie über den Faktor.
 
-# Der leere Raum im Kegelstumpf
+## Der leere Raum im Kegelstumpf
 
 Die Kugel liegt zwischen den Höhen <InlineMath math="0" /> und <InlineMath math="6" />, also **liegt die ganze Kugel im Kegelstumpf**.
 
@@ -59,11 +76,13 @@ V_{\text{leer}}&=\tfrac{189}{2}\pi-36\pi=\tfrac{117}{2}\pi\\
 \frac{V_{\text{leer}}}{V_{\text{Kugel}}}&=\frac{117}{72}=\frac{13}{8}
 \end{aligned}" />
 
-# Fallen in den anderen Antworten
+## Fallen in den anderen Antworten
 
-- <InlineMath math="1:1" /> verwendet den Längenfaktor <InlineMath math="\tfrac14" /> für das Volumen, sodass der kleine Kegel fälschlich <InlineMath math="24\pi" /> und der leere Raum <InlineMath math="96\pi-24\pi-36\pi=36\pi" /> wird, genauso groß wie die Kugel.
+- <InlineMath math="1:1" /> verwendet den Längenfaktor <InlineMath math="\tfrac14" /> für das Volumen, sodass der kleine Kegel fälschlich <InlineMath math="24\pi" /> und der leere Raum <InlineMath math="96\pi-24\pi-36\pi" />, also <InlineMath math="36\pi" />, wird, genauso groß wie die Kugel.
 - <InlineMath math="3:2" /> verwendet den Flächenfaktor <InlineMath math="\left(\tfrac14\right)^2" /> für das Volumen, sodass der kleine Kegel fälschlich <InlineMath math="6\pi" /> und der leere Raum <InlineMath math="54\pi" /> wird.
 - <InlineMath math="5:3" /> nimmt **den ganzen Kegel** statt nur den Kegelstumpf, sodass der leere Raum <InlineMath math="96\pi-36\pi=60\pi" /> wird.
 - <InlineMath math="21:8" /> vergisst, das Kugelvolumen abzuziehen, und vergleicht <InlineMath math="\tfrac{189}{2}\pi" /> mit <InlineMath math="36\pi" />.
 
-Das Verhältnis des leeren Raums im Kegelstumpf zum Kugelvolumen ist also <InlineMath math="13:8" />.
+# Antwort
+
+**Der leere Raum im Kegelstumpf und die Kugel haben Volumen im Verhältnis <InlineMath math="13:8" />**.

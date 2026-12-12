@@ -1,6 +1,20 @@
-# Hineingesteckte Arbeit mit der Nutzarbeit vergleichen, dann den Schub für die längere Rampe neu aufbauen
+# Gegeben
 
-Das Schieben verrichtet <InlineMath math="300 \times 4{,}0 = 1200" /> J, das Anheben braucht nur <InlineMath math="784" /> J. Die übrigen <InlineMath math="416" /> J gehen über <InlineMath math="4{,}0" /> m gegen die Reibung, die Reibung ist also <InlineMath math="104" /> N, obwohl die Geschwindigkeit **konstant** ist.
+Ein Arbeiter schiebt eine Kiste von <InlineMath math="80\text{ kg}" /> **mit konstanter Geschwindigkeit** eine <InlineMath math="4{,}0\text{ m}" /> lange Rampe hinauf auf eine <InlineMath math="1{,}0\text{ m}" /> hohe Bühne, mit einer Kraft von <InlineMath math="300\text{ N}" /> entlang der Rampe. Eine zweite Rampe zur selben Bühne ist <InlineMath math="5{,}0\text{ m}" /> lang, bei gleicher Reibungskraft. Nimm <InlineMath math="g=9{,}8\text{ N kg}^{-1}" />.
+
+# Gesucht
+
+Die Schubkraft, um die Kiste gleichmäßig die <InlineMath math="5{,}0\text{ m}" />-Rampe hinaufzubewegen, und die Geschwindigkeit der Kiste unten, wenn sie oben an der <InlineMath math="4{,}0\text{ m}" />-Rampe aus der Ruhe abrutscht.
+
+# Lösung
+
+Denk daran, einen schweren Koffer einen langen, sanften Weg hinaufzuziehen statt einen kurzen, steilen. **Der sanfte Weg braucht weniger Kraft**, doch die Räder reiben trotzdem auf der ganzen Strecke. Der Reibungsanteil der Kraft schrumpft nicht mit der Steigung.
+
+> Die hineingesteckte Arbeit minus die nützliche Arbeit ergibt die Energie für die Reibung, und nur der Gewichtsanteil entlang der Rampe hängt von ihrer Länge ab.
+
+## Reibung aus der verrichteten Arbeit
+
+Der Schub verrichtet mehr Arbeit, als das Heben der Kiste braucht, und **der Rest geht an die Reibung**. Das Flussdiagramm unten führt von der hineingesteckten Arbeit zur Schubkraft für die längere Rampe. Lies es von links nach rechts.
 
 <Mermaid
   title={<>Arbeit hinein, Nutzarbeit heraus, der Rest ist Reibung</>}
@@ -16,12 +30,30 @@ Das Schieben verrichtet <InlineMath math="300 \times 4{,}0 = 1200" /> J, das Anh
   `}
 />
 
-Auf einer <InlineMath math="5{,}0" /> m langen Rampe ist der Gewichtsanteil längs der Schräge <InlineMath math="784 \div 5{,}0 = 157" /> N. Mit derselben Reibung muss der Schub <InlineMath math="157 + 104 = 261" /> N betragen, **weniger** als vorher, aber nicht proportional.
+**Die Reibung bleibt gleich, während der Gewichtsanteil schrumpft**, wie die Schritte unten zeigen:
 
-**Zurückrutschen**: Der Gewichtsanteil längs der Rampe, <InlineMath math="784 \div 4{,}0 = 196" /> N, übertrifft die Reibung von <InlineMath math="104" /> N, die Kiste rutscht also. Von den verlorenen <InlineMath math="784" /> J nimmt die Reibung <InlineMath math="104 \times 4{,}0 = 416" /> J, es bleiben <InlineMath math="368" /> J, also <InlineMath math="v = \sqrt{2 \times 368 \div 80} = 3{,}0" /> m/s.
+<BlockMath math="\begin{aligned}
+W_{\text{rein}}&=300\times4{,}0=1200\text{ J}\\
+W_{\text{nutz}}&=80\times9{,}8\times1{,}0=784\text{ J}\\
+f&=\tfrac{1200-784}{4{,}0}=104\text{ N}\\
+F&=\tfrac{784}{5{,}0}+104=261\text{ N}
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Zurückrutschen
 
-- <InlineMath math="157\text{ N}" /> und <InlineMath math="4{,}4\text{ m s}^{-1}" /> verwechseln gleichförmige Bewegung mit fehlender Reibung, doch gleichförmig heißt, die Kräfte sind **im Gleichgewicht**.
-- <InlineMath math="457\text{ N}" /> hält den ganzen Schub für Reibung und vergisst, dass er die Kiste auch **hebt**.
-- <InlineMath math="240\text{ N}" /> skaliert den ganzen Schub mit vier Fünfteln, doch nur der **Gewichtsanteil** ändert sich mit der Rampenlänge.
+Der Gewichtsanteil entlang der <InlineMath math="4{,}0\text{ m}" />-Rampe, <InlineMath math="196\text{ N}" />, übertrifft die Reibung, also **rutscht die Kiste tatsächlich**, und die Reibung nimmt einen Teil der verlorenen Energie:
+
+<BlockMath math="\begin{aligned}
+E_k&=784-104\times4{,}0=368\text{ J}\\
+v&=\sqrt{\tfrac{2\times368}{80}}=3{,}0\text{ m s}^{-1}
+\end{aligned}" />
+
+## Antworten mit Fehlern
+
+- <InlineMath math="157\text{ N}" /> und <InlineMath math="4{,}4\text{ m s}^{-1}" /> lassen die Reibung weg, doch **konstante Geschwindigkeit heißt Kräftegleichgewicht samt Reibung**.
+- <InlineMath math="457\text{ N}" /> sehen den ganzen Schub als Reibung, obwohl ein Teil die Kiste hebt.
+- <InlineMath math="240\text{ N}" /> skalieren den ganzen Schub mit vier Fünfteln, obwohl sich nur der Gewichtsanteil mit der Rampenlänge ändert.
+
+# Antwort
+
+**Die längere Rampe braucht etwa <InlineMath math="261\text{ N}" /> Schub, und die abrutschende Kiste kommt unten mit etwa <InlineMath math="3{,}0\text{ m s}^{-1}" /> an**.

@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Relative Atomic and Molecular Mass",
+  description:
+    "Compare atoms with carbon 12, average isotope masses from mass spectra, and add up relative molecular and formula masses, including hydrated salts.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "The Mole Concept, Chemical Formula and Equation",
+};
+
+## Atoms Too Light to Weigh
+
+A single carbon-12 atom has a mass of only <InlineMath math="1.99 \times 10^{-23}\ \text{g}" />, so even the most sensitive balance cannot weigh **one atom** on its own.
+
+Because a single atom is far too light for any scale, chemists compare atomic masses against one reference standard. The **relative atomic mass**, <InlineMath math="A_r" />, is the average mass of one atom of an element compared with <InlineMath math="\tfrac{1}{12}" /> of the mass of one carbon-12 atom.
+
+Because most elements occur naturally as a mix of isotopes, <InlineMath math="A_r" /> is a weighted average across all of them. Chlorine, for instance, is roughly <InlineMath math="75\%" /> chlorine-35 and <InlineMath math="25\%" /> chlorine-37:
+
+<BlockMath math="A_r(\mathrm{Cl}) = \frac{75 \times 35 + 25 \times 37}{100} = 35.5" />
+
+Chlorine gas is made of <InlineMath math="\mathrm{Cl_2}" /> molecules, so its relative molecular mass is <InlineMath math="71" />, **double the atomic value**.
+
+## Mass Spectrometry
+
+Isotope abundances are measured, not guessed. A **mass spectrometer** turns atoms into ions, separates them by mass, and counts how many arrive at each mass, which supplies the data behind every weighted average.
+
+### Reading the Peaks
+
+A mass spectrometer measures these isotope masses directly. Heavier ions bend less inside its magnetic field, and **the height of each peak** reports how abundant that isotope is. Pick an element below and compare the weighted average against the mass of each individual isotope.
+
+<MassSpectrometerLab
+  title={<>A Mass Spectrometer Weighing Isotopes</>}
+  description={
+    <>
+      Pick an element. Each isotope bends along its own path, and the
+      abundance-weighted average gives the relative atomic mass.
+    </>
+  }
+  samples={["chlorine", "magnesium", "boron", "copper"]}
+  labels={{
+    average: <>Average relative atomic mass</>,
+    choose: "Pick an element",
+    isotopes: <>Isotopes and their abundance</>,
+    north: "N",
+    radius: <>Path radius</>,
+    ratio: <>Radius ratio</>,
+    south: "S",
+    view: "Mass spectrometer",
+  }}
+/>
+
+Notice that the average <InlineMath math="A_r" /> sits closest to the most abundant isotope, which explains why chlorine's value lands at <InlineMath math="35.5" /> rather than halfway at <InlineMath math="36" />.
+
+### Boron Isotopes
+
+Natural boron is about <InlineMath math="20\%" /> boron-10 and <InlineMath math="80\%" /> boron-11. Apply **the same weighted average**:
+
+<BlockMath math="A_r(\mathrm{B}) = \frac{20 \times 10 + 80 \times 11}{100} = 10.8" />
+
+The result sits close to <InlineMath math="11" /> because boron-11 is four times as common as boron-10 in a natural sample.
+
+## Relative Molecular Mass
+
+Once you know the atomic masses, finding the mass of a whole molecule is straightforward addition. The **relative molecular mass**, <InlineMath math="M_r" />, is the sum of the relative atomic masses of every atom in one molecule. For water, adding two hydrogen atoms and one oxygen atom gives:
+
+<BlockMath math="M_r(\mathrm{H_2O}) = 2(1) + 16 = 18" />
+
+Larger molecules follow the same addition. Sulfuric acid, <InlineMath math="\mathrm{H_2SO_4}" />, contains **seven atoms** of three elements:
+
+<BlockMath math="M_r(\mathrm{H_2SO_4}) = 2(1) + 32 + 4(16) = 98" />
+
+One mole of sulfuric acid therefore has a mass of <InlineMath math="98\ \text{g}" />, the link that turns these ratios into masses you can weigh on a balance.
+
+## Relative Formula Mass
+
+For an ionic compound such as calcium carbonate, <InlineMath math="\mathrm{CaCO_3}" />, the same sum is called the **relative formula mass**. Suppose you weigh out <InlineMath math="25\ \text{g}" /> of calcium carbonate using <InlineMath math="A_r" /> values of <InlineMath math="40" /> for calcium, <InlineMath math="12" /> for carbon, and <InlineMath math="16" /> for oxygen. Add the formula mass first, then divide to find the moles:
+
+<MathContainer>
+<BlockMath math="M_r(\mathrm{CaCO_3}) = 40 + 12 + 3(16) = 100" />
+<BlockMath math="n = \frac{25}{100} = 0.25\ \text{mol}" />
+</MathContainer>
+
+Breaking the formula apart atom by atom prevents missed subscripts like the three oxygen atoms in carbonate.
+
+Water of crystallisation counts as well. Hydrated copper(II) sulfate, <InlineMath math="\mathrm{CuSO_4 \cdot 5H_2O}" />, carries **five water molecules** in every formula unit:
+
+<BlockMath math="M_r = 64 + 32 + 4(16) + 5(18) = 250" />
+
+The water accounts for <InlineMath math="90" /> of those <InlineMath math="250" /> mass units, so heating the blue crystals until they turn white removes this share of their mass:
+
+<BlockMath math="\frac{90}{250} \times 100\% = 36\%" />
+
+> Relative masses compare atoms with carbon-12, so they carry no unit until you turn them into grams per mole.

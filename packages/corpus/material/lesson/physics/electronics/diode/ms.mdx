@@ -1,0 +1,116 @@
+export const metadata = {
+  title: "Diod Semikonduktor dan Rektifikasi",
+  description:
+    "Lihat cara pengedopan menghasilkan silikon jenis-n dan jenis-p, mengapa diod mengalirkan arus sehala, dan cara titi diod serta kapasitor merektifikasi arus.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektronik",
+};
+
+## Pengedopan Silikon Tulen
+
+**Diod** ialah komponen yang hanya membenarkan arus mengalir dalam satu arah. Diod dibuat daripada silikon dengan dua bahagian yang diproses secara berbeza. Silikon tulen mengalirkan elektrik dengan lemah, jadi pembuat menambah sedikit atom lain, proses yang dipanggil **pengedopan**, supaya silikon mempunyai pembawa cas.
+
+Menambah fosforus menghasilkan **semikonduktor jenis-n**, dengan elektron bebas tambahan sebagai pembawa arus. Menambah boron menghasilkan **semikonduktor jenis-p**, dengan elektron yang hilang, dipanggil **lohong**, sebagai pembawa positif. Graf arus melawan voltan dan meja penerus nanti menunjukkan kesan pengaliran satu arah ini dalam litar.
+
+Ralat yang kerap berlaku ialah menyangka semikonduktor jenis-n bercas negatif. Setiap atom fosforus membawa satu elektron tambahan, tetapi juga satu proton tambahan dalam nukleusnya, jadi **kedua-dua hablur yang didopkan kekal neutral**. Nama itu menunjukkan pembawa cas majoriti, bukan cas hablur.
+
+## Simpang Dua Jenis Silikon
+
+Sambungkan semikonduktor jenis-p dan jenis-n, dan elektron bebas berhampiran sempadan mengisi lohong di sekitarnya. Tinggal satu kawasan nipis tanpa pembawa cas bebas, iaitu **lapisan susutan**, yang bertindak seperti penghalang. Arah tolakan bateri menentukan sama ada penghalang itu menipis atau menebal.
+
+### Pincang Depan Mengalir
+
+Sambungkan sisi p kepada terminal positif, dan penghalang itu menipis. Pada mulanya hampir tiada arus, kemudian arus melonjak sebaik diod silikon mencapai kira-kira <InlineMath math="0.7\text{ V}" />. Gerakkan voltan pincang depan dan perhatikan di mana lengkung itu melonjak.
+
+<MathVisual
+  title={<>Lengkung Arus Diod Silikon dalam Pincang Depan</>}
+  description={
+    <>
+      Model diod <InlineMath math="I = 0.0001\,e^{V/0.05}" /> dalam mA. Pada{" "}
+      <InlineMath math="0.4\text{ V}" /> arus di bawah{" "}
+      <InlineMath math="0.3\text{ mA}" />, dan pada{" "}
+      <InlineMath math="0.7\text{ V}" /> melepasi{" "}
+      <InlineMath math="100\text{ mA}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.72 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 0.72, value: 0.6, step: 0.01, label: "d" },
+    ],
+    objects: [
+      { id: "diode", kind: "function", appearance: "primary", formula: "0.0001*exp(x/0.05)", domain: { min: 0, max: 0.72 } },
+      { id: "now", kind: "marker", x: "d", y: "0.0001*exp(d/0.05)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "0.0001*exp(d/0.05)" },
+    ],
+  }}
+  labels={{
+    d: <>Voltan pincang depan dalam <InlineMath math="\text{V}" /></>,
+    current: <>Arus diod dalam <InlineMath math="\text{mA}" /></>,
+  }}
+/>
+
+Arus masih di bawah <InlineMath math="0.3\text{ mA}" /> pada <InlineMath math="0.4\text{ V}" />, tetapi melebihi <InlineMath math="100\text{ mA}" /> pada <InlineMath math="0.7\text{ V}" />. **Voltan ambang** yang tajam itulah sebab diod silikon dalam litar sentiasa mengambil kira-kira <InlineMath math="0.7\text{ V}" /> untuk dirinya.
+
+### Songsang Menyekat Arus
+
+Sambungkan sisi p kepada terminal negatif, dan lapisan susutan menebal, jadi **hampir tiada arus mengalir**. Diod bertindak seperti injap sehala dalam paip air: tolakan dari belakang hanya menutupnya dengan lebih rapat.
+
+**Diod pemancar cahaya** atau LED berfungsi dengan cara yang sama, tetapi apabila dipincang depan, elektron dan lohongnya bertemu dan membebaskan tenaga sebagai cahaya. Sebab itulah LED yang dipasang terbalik tetap padam.
+
+## Merektifikasi Arus Elektrik
+
+Elektrik rumah ialah arus ulang-alik, manakala pengecas telefon dan radio memerlukan arus terus. **Rektifikasi** menukar satu jenis kepada yang lain. Satu diod hanya melalukan separuh kitaran positif, yang dipanggil **rektifikasi gelombang separuh**. Titi empat diod turut menterbalikkan separuh kitaran negatif, yang dipanggil **rektifikasi gelombang penuh**.
+
+Bandingkan ketiga-tiga mod pada bekalan <InlineMath math="12\text{ V}" />, <InlineMath math="50\text{ Hz}" />. Diod manakah yang menyala dalam setiap separuh kitaran, dan bagaimanakah output pada osiloskop berubah?
+
+<RectifierDiodeLab
+  title={<>Meja Rektifier Diod dan Osiloskop</>}
+  description={
+    <>
+      Bandingkan rektifikasi gelombang separuh, tetimbang empat diod, dan
+      perataan kapasitor pada bekalan arus ulang-alik{" "}
+      <InlineMath math="12\text{ V}" /> dengan frekuensi{" "}
+      <InlineMath math="50\text{ Hz}" />.
+    </>
+  }
+  frequency={{ max: 100, min: 25, value: 50 }}
+  modes={["halfWave", "fullWave", "smoothed"]}
+  peakVoltage={12}
+  labels={{
+    conduction: <>Laluan diod mengalir</>,
+    frequency: "Frekuensi AU (Hz)",
+    inputWave: <>Gelombang input AU</>,
+    mode: "Mod rektifier",
+    modes: {
+      fullWave: "Gelombang penuh",
+      halfWave: "Gelombang separuh",
+      smoothed: "Diratakan kapasitor",
+    },
+    outputWave: <>Gelombang output AT</>,
+    parts: {
+      acSource: "Bekalan AU",
+      capacitor: "Kapasitor perata",
+      diodeBridge: "Tetimbang diod",
+      loadResistor: "Perintang beban",
+      oscilloscope: "Osiloskop",
+    },
+    ripple: <>Faktor riak</>,
+    view: "Meja litar rektifier diod tiga dimensi bersama osiloskop langsung",
+  }}
+/>
+
+Pada bekalan <InlineMath math="50\text{ Hz}" />, rektifikasi gelombang separuh memberi <InlineMath math="50" /> denyut sesaat, manakala titi gelombang penuh memberi <InlineMath math="100" />, kerana **titi itu menggunakan kedua-dua separuh setiap kitaran**. Kedua-dua output ialah arus terus kerana tidak pernah bertukar tanda, tetapi masih naik turun.
+
+## Meratakan Riak Voltan
+
+**Kapasitor** yang disambung selari dengan beban meratakan naik turun itu. Kapasitor dicas hingga voltan puncak, kemudian melepaskan casnya ke beban semasa voltan yang direktifikasi jatuh, lalu mengisi lembah di antara puncak.
+
+> Titi empat diod menterbalikkan separuh kitaran negatif supaya kadar denyut menjadi dua kali ganda, dan kapasitor yang selari dengan beban dicas pada setiap puncak lalu menyahcas ke dalam lembah untuk meratakan riak.
+
+Kapasitor yang lebih besar, atau arus beban yang lebih kecil, menjadikan voltan jatuh lebih sedikit di antara puncak. Output gelombang penuh juga lebih mudah diratakan, kerana puncak seterusnya tiba selepas <InlineMath math="0.01\text{ s}" />, bukan <InlineMath math="0.02\text{ s}" />, jadi kapasitor hanya mempunyai **separuh masa untuk menyahcas**.

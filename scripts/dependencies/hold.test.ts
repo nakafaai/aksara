@@ -32,9 +32,9 @@ layer(NodeServices.layer, { excludeTestServices: true })(
           const commands = yield* Ref.make<readonly (readonly string[])[]>([]);
           /** Records every Bun command that the policy runs before the fixture answers it. */
           const runner: BunRunner = (root, args) =>
-            Effect.andThen(
-              Ref.update(commands, (list) => Arr.append(list, args)),
-              makeRunner()(root, args)
+            commands.pipe(
+              Ref.update((list) => Arr.append(list, args)),
+              Effect.andThen(makeRunner()(root, args))
             );
 
           const error = yield* makeBumpDependenciesProgram(config, runner).pipe(
@@ -129,10 +129,7 @@ layer(NodeServices.layer, { excludeTestServices: true })(
           ).pipe(Effect.flip);
 
           assert.strictEqual(error._tag, "DependencyPolicyError");
-          assert.strictEqual(
-            error.message,
-            "tsrs has no ts7.1.0-beta release."
-          );
+          assert.strictEqual(error.message, "tsrs has no beta.tsrs release.");
         })
     );
 

@@ -19,6 +19,9 @@ import {
   missingDocumentation,
 } from "#scripts/check/docs";
 
+const MISSING_JSDOC_FIX =
+  "lacks useful JSDoc; add a leading /** ... */ summary of at least 3 words explaining what it does (excluding @tags)";
+
 const originalExitCode = process.exitCode;
 
 afterEach(() => {
@@ -109,7 +112,7 @@ const object = { task: Effect.fn("task")(() => Effect.void) };
 
         const names = Arr.map(
           yield* missingDocumentation("missing.ts", source),
-          (diagnostic) => Option.getOrThrow(Arr.last(diagnostic.split(" ")))
+          (diagnostic) => Option.getOrThrow(Arr.get(diagnostic.split(" "), 1))
         );
         expect(Arr.sort(names, Order.String)).toEqual([
           "arrow",
@@ -138,7 +141,7 @@ const object = { task: Effect.fn("task")(() => Effect.void) };
                 : documentedSource
             )
           )
-        ).toEqual(["one.ts:1 missing"]);
+        ).toEqual([`one.ts:1: missing ${MISSING_JSDOC_FIX}`]);
       })
     );
 
@@ -163,7 +166,7 @@ const object = { task: Effect.fn("task")(() => Effect.void) };
           yield* documentationReport([undocumented]);
 
           expect(write).toHaveBeenCalledWith(
-            `Named callables require useful JSDoc:\n${undocumented}:1 missing\n`
+            `Named callables require useful JSDoc:\n${undocumented}:1: missing ${MISSING_JSDOC_FIX}\n`
           );
           expect(process.exitCode).toBe(1);
         })

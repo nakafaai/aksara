@@ -1,10 +1,24 @@
-You're looking for the longest wait on the day counter B takes a break. Follow the usual schedule up to 08:30, build the schedule during the break, and then show that **after the break the waits fall again**, so the biggest value has to show up around the break.
+# Given
 
-# Before the break
+- **Normal rules and arrivals**: counter A serves in <InlineMath math="4" /> minutes, counter B in <InlineMath math="6" /> minutes, <InlineMath math="10" /> people are waiting at 08:00, and one person arrives every <InlineMath math="3" /> minutes starting at 08:03.
+- **Counter B's break**: from 08:30 until before 08:45, counter B starts no new services, while anyone already in service finishes normally.
+- **Counter A keeps working** without pause throughout that time.
+
+# Asked
+
+What is the longest waiting time in minutes on the day counter B takes a break?
+
+# Solution
+
+> While counter B is on break, only counter A serves every four minutes while people arrive every three, so waiting time climbs by one minute per person until counter B reopens.
+
+Follow the usual schedule up to 08:30, build the schedule during the break, and then show that **after the break the waits fall again**, so the biggest value has to show up around the break.
+
+## Before the break
 
 Nothing changes until 08:30. Persons <InlineMath math="1" /> to <InlineMath math="13" /> start as usual, and the longest wait so far is <InlineMath math="21" /> minutes for person <InlineMath math="11" />. Counter B finishes person <InlineMath math="12" /> exactly at 08:30, and then **it can't start a new service until 08:45**.
 
-# The schedule around the break
+## The schedule around the break
 
 During the break only counter A takes new people, every <InlineMath math="4" /> minutes. At 08:45 counter B may work again, and **the person at the front still goes to whichever counter frees up first**. The wait is the start time minus the arrival time.
 
@@ -38,7 +52,9 @@ The chart below compares that day's waits with a usual day. **During the break t
   valueLabel="Wait (minutes)"
 />
 
-# After the break
+As soon as counter B returns at 08:45 for person <InlineMath math="18" />, the line bends back down and never returns to the <InlineMath math="23" />-minute peak.
+
+## After the break
 
 From 08:44 both counters stay busy again. Every <InlineMath math="12" /> minutes counter A starts <InlineMath math="3" /> services and counter B starts <InlineMath math="2" />, while only <InlineMath math="4" /> people arrive. So person <InlineMath math="n+5" /> starts <InlineMath math="12" /> minutes after person <InlineMath math="n" /> but arrives <InlineMath math="15" /> minutes later, which means **every five numbers the wait drops by three minutes**.
 
@@ -48,4 +64,6 @@ Persons <InlineMath math="18" /> to <InlineMath math="22" /> wait <InlineMath ma
 
 The answer <InlineMath math="21" /> comes from ignoring the break. The answer <InlineMath math="33" /> comes from making person <InlineMath math="14" /> wait for counter B until 08:45, although counter A is free for them at 08:32. The answer <InlineMath math="36" /> comes from adding the <InlineMath math="15" />-minute break straight onto the usual longest wait.
 
-So the longest wait that day is <InlineMath math="23" /> minutes.
+# Answer
+
+**The longest waiting time on that day is <InlineMath math="23" /> minutes**.

@@ -1,28 +1,20 @@
-# Gleicher Druck und gleiches Volumen
+# Gegeben
 
-Das Pascalsche Prinzip besagt, dass **sich der Druck gleichmäßig in der ganzen Flüssigkeit ausbreitet**, also ist die Kraft proportional zur Querschnittsfläche. Die Flüssigkeit ist außerdem inkompressibel, das vom kleinen Kolben verdrängte Volumen hebt also den großen Kolben.
+Der kleine Kolben hat die Fläche <InlineMath math="0{,}0020\text{ m}^2" />, der große <InlineMath math="0{,}10\text{ m}^2" />. Eine **Kraft von <InlineMath math="150\text{ N}" /> drückt den kleinen Kolben um <InlineMath math="20\text{ cm}" /> nach unten**. Es gilt <InlineMath math="g=10\text{ m s}^{-2}" />, Reibung wird vernachlässigt.
 
-Drück im Labor den kleinen Kolben. Der Druck ist überall im Öl gleich, also wächst die Kraft mit dem Flächenverhältnis, während der Hub um dasselbe Verhältnis schrumpft.
+# Gesucht
 
-<HydraulicJackLab
-  title={<>Der hydraulische Wagenheber</>}
-  description={<>Kolben mit <InlineMath math="0{,}0020\text{ m}^2" /> und <InlineMath math="0{,}10\text{ m}^2" />, wobei <InlineMath math="150\text{ N}" /> den kleinen um <InlineMath math="20\text{ cm}" /> hinunterdrücken.</>}
-  labels={{
-    force: <>Kraft auf den kleinen Kolben</>,
-    forceName: "Kraft auf den kleinen Kolben",
-    lifted: <>Kraft auf den großen Kolben</>,
-    mass: <>Gehobene Masse</>,
-    pressure: <>Druck im Öl</>,
-    rise: <>Großer Kolben steigt</>,
-    viewLabel: "Ein hydraulischer Wagenheber",
-  }}
-  force={150}
-  largeArea={0.1}
-  smallArea={0.002}
-  stroke={20}
-/>
+Die größte Masse, die der große Kolben heben kann, und die Höhe, um die der große Kolben steigt.
 
-Trag den gemeinsamen Druck in den Wagenheber ein. Derselbe Druck von <InlineMath math="75{.}000\text{ Pa}" /> wirkt auf beide Kolben, also wächst die Kraft mit der Fläche, während das verschobene Flüssigkeitsvolumen gleich bleibt.
+# Lösung
+
+Ein Mechaniker pumpt den kleinen Hebel eines Wagenhebers viele Male, um ein ganzes Auto nur wenige Zentimeter anzuheben. Der Wagenheber **tauscht Weg gegen Kraft**, aus einem kleinen Druck über einen langen Hub wird ein großer Druck über einen kurzen.
+
+> An beiden Kolben herrscht derselbe Druck, und das Flüssigkeitsvolumen, das den kleinen Zylinder verlässt, gelangt vollständig in den großen.
+
+## Die Kraft am großen Kolben
+
+Die Zeichnung unten markiert den Druck, den beide Kolben teilen. Lies ihn am kleinen Kolben ab und übertrage denselben Wert auf den großen.
 
 <MathVisual
   title={<>Ein Druck auf beide Kolben</>}
@@ -55,15 +47,60 @@ Trag den gemeinsamen Druck in den Wagenheber ein. Derselbe Druck von <InlineMath
   }}
 />
 
+**Ein einziger Druck wirkt auf beide Kolben**, also wächst die Kraft an jedem Kolben mit seiner Fläche. Berechne den Druck am kleinen Kolben, multipliziere ihn mit der großen Fläche und teile durch <InlineMath math="g" />, um die Masse zu erhalten.
+
 <BlockMath math="\begin{aligned}
-F_2&=F_1\cdot\frac{A_2}{A_1}=150\times\frac{0{,}10}{0{,}0020}=7500\text{ N}\ \Rightarrow\ m=\frac{7500}{10}=750\text{ kg}\\
-d_2&=d_1\cdot\frac{A_1}{A_2}=20\times\frac{0{,}0020}{0{,}10}=0{,}40\text{ cm}
+P&=\frac{F_1}{A_1}=\frac{150}{0{,}0020}=75{.}000\text{ Pa}\\
+F_2&=PA_2=75{.}000\times0{,}10=7500\text{ N}\\
+m&=\frac{F_2}{g}=\frac{7500}{10}=750\text{ kg}
 \end{aligned}" />
 
-Die Kraft wird <InlineMath math="50" />-mal größer, der Weg <InlineMath math="50" />-mal kleiner, die Arbeit an beiden Kolben ist also gleich, <InlineMath math="150\times0{,}20=7500\times0{,}0040=30\text{ J}" />. Der große Kolben hebt also <InlineMath math="750\text{ kg}" /> und steigt um <InlineMath math="0{,}40\text{ cm}" />.
+Der große Kolben drückt mit der <InlineMath math="50" />-fachen Kraft, weil seine Fläche <InlineMath math="50" />-mal so groß ist.
 
-# Warum die anderen Antworten falsch sind
+## Wie weit der große Kolben steigt
+
+Das Öl lässt sich nicht zusammendrücken, also füllt **das verdrängte Volumen** aus dem kleinen Zylinder den großen. Eine große Fläche braucht dafür nur einen kleinen Anstieg.
+
+<BlockMath math="\begin{aligned}
+A_1d_1&=A_2d_2\\
+d_2&=\frac{A_1d_1}{A_2}=\frac{0{,}0020\times20}{0{,}10}=0{,}40\text{ cm}
+\end{aligned}" />
+
+Die Kraft wird <InlineMath math="50" />-mal größer, der Weg <InlineMath math="50" />-mal kleiner. Die Arbeit an beiden Kolben bestätigt, dass keine Energie entsteht.
+
+<BlockMath math="\begin{aligned}
+W_1&=F_1d_1=150\times0{,}20=30\text{ J}\\
+W_2&=F_2d_2=7500\times0{,}0040=30\text{ J}
+\end{aligned}" />
+
+Verschiebe im Labor unten den Kraftregler und beobachte den Druck, die gehobene Masse und den Anstieg des großen Kolbens.
+
+<HydraulicJackLab
+  title={<>Der hydraulische Wagenheber</>}
+  description={<>Kolben mit <InlineMath math="0{,}0020\text{ m}^2" /> und <InlineMath math="0{,}10\text{ m}^2" />, wobei <InlineMath math="150\text{ N}" /> den kleinen um <InlineMath math="20\text{ cm}" /> hinunterdrücken.</>}
+  labels={{
+    force: <>Kraft auf den kleinen Kolben</>,
+    forceName: "Kraft auf den kleinen Kolben",
+    lifted: <>Kraft auf den großen Kolben</>,
+    mass: <>Gehobene Masse</>,
+    pressure: <>Druck im Öl</>,
+    rise: <>Großer Kolben steigt</>,
+    viewLabel: "Ein hydraulischer Wagenheber",
+  }}
+  force={150}
+  largeArea={0.1}
+  smallArea={0.002}
+  stroke={20}
+/>
+
+Druck und gehobene Masse folgen der Kraft, doch **der Anstieg bleibt bei <InlineMath math="0{,}40\text{ cm}" />**, weil er nur vom Hub und den beiden Flächen abhängt.
+
+## Kraft und Weg verwechselt
 
 - Ein Anstieg um <InlineMath math="20\text{ cm}" /> nimmt gleiche Wege an, doch gleich ist **das verdrängte Flüssigkeitsvolumen**, nicht der Weg.
 - <InlineMath math="7500\text{ kg}" /> nimmt die Kraft von <InlineMath math="7500\text{ N}" /> als Masse, ohne durch <InlineMath math="g" /> zu teilen.
-- <InlineMath math="0{,}30\text{ kg}" /> mit <InlineMath math="1000\text{ cm}" /> dreht das Flächenverhältnis in beiden Schritten um.
+- <InlineMath math="0{,}30\text{ kg}" /> mit einem Anstieg von <InlineMath math="1000\text{ cm}" /> dreht das Flächenverhältnis in beiden Schritten um, als würde der Wagenheber die Kraft schwächen.
+
+# Antwort
+
+Der große Kolben kann **höchstens <InlineMath math="750\text{ kg}" /> heben und steigt dabei um <InlineMath math="0{,}40\text{ cm}" />**.

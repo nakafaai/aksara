@@ -38,6 +38,8 @@ Let <InlineMath math="g=P_Sf" /> and choose any <InlineMath math="\varphi\in S" 
 
 Equality holds only when <InlineMath math="\varphi=g" />, which proves both optimality and uniqueness.
 
+> Dropping a perpendicular from <InlineMath math="f" /> onto <InlineMath math="S" /> always picks out the unique closest point in <InlineMath math="S" />. Any other candidate inside <InlineMath math="S" /> adds an extra squared step along the subspace and can never beat the orthogonal projection.
+
 ## Formula for an Orthonormal Basis
 
 If <InlineMath math="\varphi_1,\ldots,\varphi_n" /> is an orthonormal basis of <InlineMath math="S" />, then
@@ -55,7 +57,7 @@ For a real matrix <InlineMath math="Q\in\mathbb{R}^{m\times n}" /> with orthonor
 
 The matrix <InlineMath math="P" /> projects vectors in <InlineMath math="\mathbb{R}^m" /> onto <InlineMath math="\operatorname{col}(Q)" />.
 
-## Projecting a Vector onto a One Dimensional Subspace
+### Projecting a Vector onto a One Dimensional Subspace
 
 The two vectors are
 
@@ -110,7 +112,9 @@ The calculation gives:
   }}
 />
 
-## Construction from an Arbitrary Basis
+Drag <InlineMath math="s" /> toward <InlineMath math="1" /> and watch the magenta segment shrink until it hits the gray line at a right angle at the orange point <InlineMath math="g" />. At that exact setting, the squared-distance readout reaches its minimum value <InlineMath math="5" />.
+
+### Construction from an Arbitrary Basis
 
 Let <InlineMath math="\psi_1,\ldots,\psi_n" /> be any basis of <InlineMath math="S" /> and write
 
@@ -123,7 +127,11 @@ The orthogonality conditions give the **Gram system**
 <BlockMath math="G\alpha=c" />
 </MathContainer>
 
-In this system, <InlineMath math="G_{ki}=\langle\psi_i,\psi_k\rangle" /> and <InlineMath math="c_k=\langle f,\psi_k\rangle" />. Since the basis vectors are linearly independent,
+The entries of the Gram matrix and right-hand side are
+
+<BlockMath math="G_{ki} = \langle \psi_i, \psi_k \rangle, \qquad c_k = \langle f, \psi_k \rangle" />
+
+Since the basis vectors are linearly independent,
 
 <BlockMath math="\begin{aligned} &amp;z^TGz=\left\|\sum_{i=1}^nz_i\psi_i\right\|^2>0 \\ &amp;\text{for }z\ne0 \end{aligned}" />
 
@@ -135,7 +143,7 @@ If the columns of a full-column-rank matrix <InlineMath math="A" /> are the basi
 
 The matrix <InlineMath math="P" /> is the same orthogonal projector. This formula gives the algebraic form of the projector. For numerical computation, obtain the projection with <InlineMath math="\mathrm{QR}" /> or <InlineMath math="\mathrm{SVD}" /> because forming <InlineMath math="A^TA" /> squares the condition number.
 
-## Function Space Example
+### Function Space Example
 
 Project <InlineMath math="f(x)=x^2" /> onto <InlineMath math="S=\operatorname{span}\{1,x\}" /> using
 
@@ -157,7 +165,7 @@ The calculation gives:
 
 The linear term vanishes because <InlineMath math="x^3" /> is **odd on the symmetric interval**.
 
-The shaded area shows the error that the projection leaves. Its squared norm, <InlineMath math="\int_{-1}^1\bigl(x^2-\tfrac13\bigr)^2dx=\tfrac8{45}" />, is the smallest over all functions <InlineMath math="c_0+c_1x" />.
+The shaded area shows the error that the projection leaves. Its squared norm <InlineMath math="\tfrac{8}{45}" /> is the smallest over all linear functions <InlineMath math="c_0+c_1x" />.
 
 <MathVisual
   title={<><InlineMath math="x^2" /> and its projection <InlineMath math="\tfrac13" /> onto <InlineMath math="\operatorname{span}\{1,x\}" /></>}
@@ -175,6 +183,8 @@ The shaded area shows the error that the projection leaves. Its squared norm, <I
   }}
 />
 
+Look at how the magenta gap sits above the orange line <InlineMath math="\tfrac13" /> near the endpoints and below it around <InlineMath math="0" />. Tilting the line with any nonzero slope would break that symmetry and raise the total squared error.
+
 ## Properties of an Orthogonal Projector
 
 | Property | Meaning |
@@ -186,7 +196,11 @@ The shaded area shows the error that the projection leaves. Its squared norm, <I
 
 Idempotence alone is not enough. An oblique projector also satisfies <InlineMath math="P^2=P" /> and may be asymmetric. <Highlight>Symmetry distinguishes the Euclidean orthogonal projector</Highlight>.
 
-For <InlineMath math="u=(2,1)" />, the projector is <InlineMath math="P=\tfrac{uu^T}{u^Tu}=\tfrac15\begin{pmatrix}4&2\\2&1\end{pmatrix}" />. Then <InlineMath math="Pf=(2,1)" /> lies on <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> lies on <InlineMath math="S^\perp" />, and <InlineMath math="P(Pf)=Pf" />, because a vector already in <InlineMath math="S" /> does not move.
+For <InlineMath math="u=(2,1)" />, the rank-one orthogonal projector is
+
+<BlockMath math="P = \frac{uu^T}{u^Tu} = \frac{1}{5}\begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}" />
+
+Then <InlineMath math="Pf=(2,1)" /> lies on <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> lies on <InlineMath math="S^\perp" />, and <InlineMath math="P(Pf)=Pf" />, because a vector already in <InlineMath math="S" /> does not move.
 
 <MathVisual
   title={<><InlineMath math="P" /> and <InlineMath math="I-P" /> split <InlineMath math="f=(1,3)" /></>}
@@ -214,3 +228,5 @@ For <InlineMath math="u=(2,1)" />, the projector is <InlineMath math="P=\tfrac{u
     "qf": <InlineMath math="(I-P)f" />,
   }}
 />
+
+Notice that the orange component <InlineMath math="Pf" /> along <InlineMath math="S" /> and the magenta component <InlineMath math="(I-P)f" /> along <InlineMath math="S^\perp" /> meet at a right angle. Adding them back together reconstructs the original gray vector <InlineMath math="f" /> cleanly.

@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "Inersia dan Hukum Gerakan Newton Pertama",
+  description:
+    "Lihat mengapa objek menentang perubahan gerakan, nyatakan hukum gerakan Newton pertama, dan terangkan tali pinggang keledar serta tangki bersekat.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Daya dan Gerakan I",
+};
+
+## Menentang Perubahan Gerakan
+
+Bayangkan sebuah lori bermuatan penuh di sebelah basikal kosong di atas jalan rata. Menolak lori supaya bergerak memerlukan usaha yang jauh lebih besar, dan menghentikannya selepas ia bergerak juga sama sukar. **Inersia** ialah kecenderungan objek untuk mengekalkan keadaannya, sama ada pegun atau bergerak lurus dengan halaju malar.
+
+Magnitud inersia bergantung pada **jisim** sahaja. Lori <InlineMath math="2000\text{ kg}" /> menentang perubahan halaju seratus kali lebih kuat daripada basikal <InlineMath math="20\text{ kg}" />, jadi tolakan yang sama hanya mengubah laju lori seperseratus daripada perubahan laju basikal. Kamu juga merasai inersia semasa menggoncang botol sos: botol berhenti secara tiba-tiba, tetapi sos di dalamnya terus bergerak keluar.
+
+## Hukum Gerakan Pertama
+
+Isaac Newton merumuskan idea ini sebagai **Hukum Gerakan Newton Pertama**: objek kekal pegun, atau terus bergerak dengan halaju malar, kecuali **daya paduan** bertindak padanya. Daya paduan ialah satu daya yang memberikan kesan yang sama dengan gabungan semua daya pada objek itu.
+
+> Apabila daya pada objek seimbang, halajunya tidak berubah. Hanya daya yang tidak seimbang dapat memecutkan, memperlahankan atau membelokkan objek.
+
+Kereta yang bergerak pada <InlineMath math="25\text{ m s}^{-1}" /> di jalan lurus masih memerlukan enjin, kerana rintangan udara dan geseran tayar menolak ke belakang. Daya tujah enjin mengimbangi kedua-duanya dengan tepat, jadi **daya paduannya sifar** dan lajunya kekal.
+
+Graf di bawah mengikuti troli <InlineMath math="2\text{ kg}" /> yang pada mulanya bergerak pada <InlineMath math="2\text{ m s}^{-1}" />. Tetapkan daya paduan kepada sifar dahulu, kemudian cuba nilai positif dan negatif.
+
+<MathVisual
+  title={<>Halaju Troli di bawah Daya Paduan Malar</>}
+  description={
+    <>
+      Troli <InlineMath math="2\text{ kg}" /> pada mulanya bergerak pada{" "}
+      <InlineMath math="2\text{ m s}^{-1}" /> sementara daya paduan malar{" "}
+      <InlineMath math="F" /> bertindak sepanjang gerakannya.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: -4.5, max: 8.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: -2, max: 2, value: 0, step: 0.5, label: "f" },
+    ],
+    objects: [
+      { id: "start", kind: "function", appearance: "reference", formula: "2", domain: { min: 0, max: 6 } },
+      { id: "velocity", kind: "function", appearance: "primary", formula: "2 + f*x/2", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "6", y: "2 + 3*f", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "acceleration", formula: "f/2" },
+      { key: "final", formula: "2 + 3*f" },
+    ],
+  }}
+  labels={{
+    f: <>Daya paduan <InlineMath math="F" /> dalam N</>,
+    acceleration: <>Pecutan dalam <InlineMath math="\text{m s}^{-2}" /></>,
+    final: <>Halaju selepas <InlineMath math="6\text{ s}" /> dalam <InlineMath math="\text{m s}^{-1}" /></>,
+  }}
+/>
+
+Dengan daya sifar, garisnya kekal mendatar pada <InlineMath math="2\text{ m s}^{-1}" />, dan itulah **hukum pertama sedang berlaku**. Daya <InlineMath math="2\text{ N}" /> menaikkan laju kepada <InlineMath math="8\text{ m s}^{-1}" /> selepas <InlineMath math="6\text{ s}" />, manakala daya <InlineMath math="-2\text{ N}" /> menghentikan troli lalu menggerakkannya ke belakang.
+
+## Inersia di Jalan Raya
+
+Banyak ciri keselamatan wujud kerana penumpang dan muatan **terus bergerak** apabila kenderaan tiba-tiba berubah laju. Setiap contoh di bawah bermula dengan soalan yang sama: bahagian manakah yang berubah gerakan dahulu, dan bahagian manakah yang ketinggalan kerana inersianya?
+
+### Brek Mengejut
+
+Apabila bas membrek dengan kuat, lantai dan kerusi menjadi perlahan, tetapi badanmu cenderung **terus ke hadapan** pada laju asal. **Tali pinggang keledar** membekalkan daya ke belakang yang memperlahankan badanmu bersama kenderaan, supaya kamu tidak terhumban ke papan pemuka atau kerusi di hadapan.
+
+### Penyandar Kepala Kereta
+
+Apabila kereta dilanggar dari belakang, kereta tertolak ke hadapan. Belakang badanmu bergerak bersama kerusi, tetapi kepalamu **cenderung kekal pegun** dan tersentak ke belakang berbanding badan. **Penyandar kepala** menolak kepala ke hadapan pada masa yang sama, lalu melindungi leher.
+
+### Lori Tangki Bersekat
+
+Lori tangki membawa cecair yang berjisim besar. Apabila lori membrek, cecair **meluru ke hadapan** dan boleh menyebabkan lori hilang kawalan. Tangki yang dibahagikan kepada **beberapa petak bersekat** mengehadkan sejauh mana setiap bahagian cecair boleh beralih, jadi inersianya bertindak dalam jumlah yang lebih kecil dan lebih selamat.
+
+## Mengukur Inersia
+
+**Neraca inersia** membandingkan jisim tanpa menggunakan graviti. Sebuah dulang yang diapit pada bilah gergaji lentur berayun ke kiri dan ke kanan. Dengan beban tambahan, setiap ayunan berlaku dengan lebih perlahan, kerana beban yang lebih berat **lebih kuat menentang perubahan arah** gerakannya.
+
+Mencatat masa bagi <InlineMath math="10" /> ayunan untuk beberapa beban menghasilkan graf tempoh melawan jisim. Tempoh meningkat secara sekata apabila jisim bertambah, yang menunjukkan secara langsung bahawa **jisim lebih besar bermakna inersia lebih besar**.
+
+Kaedah ini juga berfungsi di stesen angkasa, tempat objek terapung tetapi masih menentang apabila ditolak. Angkasawan yang memindahkan peti besar di sana masih perlu menolak perlahan-lahan dan menahannya semula, kerana jisim peti tidak hilang walaupun ia kelihatan tanpa berat.

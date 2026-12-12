@@ -1,25 +1,73 @@
-# Check which reactant runs out before reading the rates
+# Given
 
-<InlineMath math="\text{CaCO}_3 + 2\text{HCl} \rightarrow \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2" />. **The final volume depends on the limiting reactant**, and the initial rate on surface area and concentration.
+Experiment I uses **<InlineMath math="0.240\text{ g}" /> of magnesium with <InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="0.200\text{ mol dm}^{-3}" /> hydrochloric acid** at <InlineMath math="30^\circ\text{C}" /> and stops after <InlineMath math="60\text{ s}" />. Experiment II uses **<InlineMath math="0.120\text{ g}" /> of magnesium with <InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="0.400\text{ mol dm}^{-3}" /> acid** at <InlineMath math="40^\circ\text{C}" />. Assume **time is inversely proportional to rate**, rate is proportional to acid concentration, and a <InlineMath math="10^\circ\text{C}" /> rise doubles the rate.
+
+# Asked
+
+The final volume of hydrogen in Experiment I at room conditions, the average rate of Experiment II, and the concentration of hydrochloric acid left when Experiment II stops.
+
+# Solution
+
+Think of two cooks baking with flour and eggs. In one kitchen the flour runs out first, in the other the eggs, and each cook stops when either is gone. Each flask stops when **its own limiting reactant** runs out, and that need not be the same reactant in both.
+
+> Rate factors multiply, so two separate doublings make a reaction four times as fast, not twice as fast.
+
+## Who runs out in each flask
+
+The chart compares the acid in each flask with the acid its magnesium needs. Look at which bar is taller in each experiment.
 
 <Chart
-  title={<>Carbon Dioxide Collected in Three Experiments</>}
-  categories={["Second 0", "Second 30", "Second 60", "Second 90", "Second 120", "Second 150", "Second 180", "Second 240"]}
+  title={<>Acid in the flask against acid the ribbon needs</>}
+  description={<>In Experiment I the ribbon needs more acid than the flask holds. In Experiment II the flask holds twice what the ribbon needs.</>}
+  bars="apart"
+  categories={["Experiment I", "Experiment II"]}
   series={[
-    { label: "Experiment I", mark: "line", values: [0, 70, 125, 165, 195, 215, 228, 240] },
-    { label: "Experiment II", mark: "line", values: [0, 150, 215, 235, 240, 240, 240, 240] },
-    { label: "Experiment III", mark: "line", values: [0, 25, 42, 52, 57, 59, 60, 60] },
+    { label: "Acid present", mark: "bar", values: [10, 20] },
+    { label: "Acid the magnesium needs", mark: "bar", values: [20, 10] },
   ]}
-  valueLabel="Volume of CO₂ (cm³)"
-  description={<>Volumes at <InlineMath math="0" /> to <InlineMath math="240\text{ s}" />. Experiment I: <InlineMath math="0" />, <InlineMath math="70" />, <InlineMath math="125" />, <InlineMath math="165" />, <InlineMath math="195" />, <InlineMath math="215" />, <InlineMath math="228" />, <InlineMath math="240" />. Experiment II: <InlineMath math="0" />, <InlineMath math="150" />, <InlineMath math="215" />, <InlineMath math="235" />, <InlineMath math="240" />, <InlineMath math="240" />, <InlineMath math="240" />, <InlineMath math="240" />. Experiment III: <InlineMath math="0" />, <InlineMath math="25" />, <InlineMath math="42" />, <InlineMath math="52" />, <InlineMath math="57" />, <InlineMath math="59" />, <InlineMath math="60" />, <InlineMath math="60\text{ cm}^3" />.</>}
+  valueLabel="mmol"
 />
 
-- Calcium carbonate: <InlineMath math="\dfrac{1.00}{100} = 0.010\text{ mol}" />, which needs <InlineMath math="0.020\text{ mol}" /> of HCl.
-- Experiments I and II have <InlineMath math="1.0 \times \dfrac{50}{1000} = 0.050\text{ mol}" /> of HCl, in excess, so both give <InlineMath math="0.010\text{ mol}" /> of <InlineMath math="\text{CO}_2" />, <InlineMath math="240\text{ cm}^3" />.
-- Experiment III has only <InlineMath math="0.10 \times \dfrac{50}{1000} = 0.0050\text{ mol}" /> of HCl. The acid runs out first and gives <InlineMath math="0.0025\text{ mol}" /> of <InlineMath math="\text{CO}_2" />, <InlineMath math="60\text{ cm}^3" />.
+In Experiment I the magnesium needs more acid than the flask holds, so **the acid runs out first**. In Experiment II the bars swap, and the magnesium runs out first:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+n(\text{Mg})_{\text{I}}&=\frac{0.240}{24}=0.0100\text{ mol}\\
+n(\text{HCl})_{\text{I}}&=0.200\times0.0500=0.0100\text{ mol}\\
+V(\text{H}_2)_{\text{I}}&=\tfrac12\times0.0100\times24\,000=120\text{ cm}^3\\
+n(\text{Mg})_{\text{II}}&=\frac{0.120}{24}=0.00500\text{ mol}\\
+n(\text{HCl})_{\text{II}}&=0.400\times0.0500=0.0200\text{ mol}
+\end{aligned}" />
 
-- <InlineMath math="240\text{ cm}^3" /> for all three assumes **the acid is always in excess**, which fails in experiment III.
-- <InlineMath math="120\text{ cm}^3" /> in experiment III uses a <InlineMath math="1 : 1" /> ratio of acid to carbon dioxide instead of <InlineMath math="2 : 1" />.
-- <InlineMath math="480\text{ cm}^3" /> in experiment II treats powder as giving more gas, but the surface area changes only the rate.
+Both flasks make the same <InlineMath math="0.00500\text{ mol}" /> of hydrogen, <InlineMath math="120\text{ cm}^3" />. The acid decides it in Experiment I and the magnesium decides it in Experiment II.
+
+## The acid left in Experiment II
+
+The magnesium takes two acid molecules per atom, <InlineMath math="0.0100\text{ mol}" /> in all, so **half the acid is still there** in the same <InlineMath math="50.0\text{ cm}^3" />:
+
+<BlockMath math="\begin{aligned}
+n(\text{HCl})'&=0.0200-2\times0.00500=0.0100\text{ mol}\\
+c'&=\frac{0.0100}{0.0500}=0.200\text{ mol dm}^{-3}
+\end{aligned}" />
+
+The leftover acid is as concentrated as the acid that began Experiment I, a neat way to check the arithmetic.
+
+## Two speed boosts at once
+
+Doubling the concentration doubles the rate, and the <InlineMath math="10^\circ\text{C}" /> rise doubles it again. **The two factors multiply**, so Experiment II runs four times as fast:
+
+<BlockMath math="\begin{aligned}
+t_{\text{II}}&=\frac{60}{2\times2}=15\text{ s}\\
+\bar r_{\text{II}}&=\frac{120}{15}=8.00\text{ cm}^3\text{ s}^{-1}
+\end{aligned}" />
+
+The same <InlineMath math="120\text{ cm}^3" /> of hydrogen now arrives in a quarter of the time.
+
+## Shortcuts that miss a limit or a factor
+
+- <InlineMath math="240\text{ cm}^3" /> lets **the whole ribbon dissolve** in Experiment I, which would take twice the acid in that flask.
+- <InlineMath math="4.00\text{ cm}^3\text{ s}^{-1}" /> applies **only one of the two doublings**, so the time stays at <InlineMath math="30\text{ s}" />.
+- <InlineMath math="0.300\text{ mol dm}^{-3}" /> lets **each magnesium atom take one acid molecule**, though the equation needs two.
+
+# Answer
+
+Experiment I gives **<InlineMath math="120\text{ cm}^3" /> of hydrogen**, Experiment II averages **<InlineMath math="8.00\text{ cm}^3\text{ s}^{-1}" />**, and **<InlineMath math="0.200\text{ mol dm}^{-3}" /> of hydrochloric acid** is left when it stops.

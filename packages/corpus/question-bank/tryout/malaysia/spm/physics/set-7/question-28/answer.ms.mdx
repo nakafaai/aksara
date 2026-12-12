@@ -1,0 +1,70 @@
+# Diberi
+
+Satu rangkaian **<InlineMath math="40" /> mentol serupa disambung secara bersiri** pada <InlineMath math="240\text{ V}" />, dan setiap mentol berintangan malar <InlineMath math="36\,\Omega" />. Setiap mentol ada **pirau <InlineMath math="1.5\,\Omega" />** yang membawa arus apabila filamennya putus. Mentol yang menyala terlampau panas melebihi **<InlineMath math="1.25\text{ W}" />**, dan pirau melebihi **<InlineMath math="0.050\text{ W}" />**.
+
+# Ditanya
+
+Arus apabila <InlineMath math="3" /> filamen putus, bilangan filamen putus paling banyak tanpa sebarang bahagian terlampau panas, dan bahagian yang terlampau panas dahulu apabila satu lagi filamen putus.
+
+# Penyelesaian
+
+Bayangkan sebaris orang yang menghulur baldi. Gantikan seorang yang lambat dengan pembantu yang pantas, dan **seluruh barisan bergerak sedikit lebih laju**. Mentol yang putus menggantikan filamen <InlineMath math="36\,\Omega" /> dengan pirau <InlineMath math="1.5\,\Omega" />, jadi arus naik setiap kali filamen putus.
+
+> Setiap bahagian dalam rangkaian bersiri membawa arus yang sama, jadi bahagian dengan arus selamat paling rendah gagal dahulu, walaupun bahagian itu antara yang gelap.
+
+## Arus dengan tiga filamen putus
+
+Kini <InlineMath math="37" /> mentol yang menyala dan **<InlineMath math="3" /> pirau berkongsi <InlineMath math="240\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+R&=37\times36+3\times1.5=1336.5\,\Omega\\
+I&=\frac{240}{1336.5}=0.180\text{ A}
+\end{aligned}" />
+
+## Arus selamat bagi setiap bahagian
+
+Setiap bahagian ada had kuasanya sendiri, jadi tukarkan **setiap had kepada arus** dengan <InlineMath math="P=I^2R" />:
+
+<BlockMath math="\begin{aligned}
+I_{\text{mentol}}&=\sqrt{\frac{1.25}{36}}=0.186\text{ A}\\
+I_{\text{pirau}}&=\sqrt{\frac{0.050}{1.5}}=0.183\text{ A}
+\end{aligned}" />
+
+Pirau mempunyai **arus selamat yang lebih rendah**, walaupun kuasa yang dibawanya jauh lebih kecil.
+
+## Filamen keempat putus
+
+Carta di bawah menunjukkan arus selepas setiap filamen putus, dengan dua arus selamat sebagai garis mendatar. Cari bar pertama yang naik melepasi satu garis.
+
+<Chart
+  title={<>Arus dalam rangkaian apabila filamen putus</>}
+  description={<>Setiap filamen yang putus menaikkan arus. Had pirau, <InlineMath math="0.183\text{ A}" />, dilepasi pada filamen keempat yang putus, sebelum had mentol, <InlineMath math="0.186\text{ A}" />, dilepasi pada filamen kelima.</>}
+  bars="apart"
+  categories={["0 putus", "1 putus", "2 putus", "3 putus", "4 putus", "5 putus"]}
+  series={[
+    { label: "Arus dalam rangkaian", mark: "bar", values: [0.1667, 0.1708, 0.1751, 0.1796, 0.1843, 0.1893] },
+    { label: "Arus yang memanaskan mentol", mark: "line", values: [0.1863, 0.1863, 0.1863, 0.1863, 0.1863, 0.1863] },
+    { label: "Arus yang memanaskan pirau", mark: "line", values: [0.1826, 0.1826, 0.1826, 0.1826, 0.1826, 0.1826] },
+  ]}
+  valueLabel="Arus (A)"
+/>
+
+Selepas <InlineMath math="3" /> filamen putus, bar masih di bawah kedua-dua garis. Filamen keempat menaikkannya **melepasi garis pirau tetapi belum melepasi garis mentol**, dan kuasa mengesahkannya:
+
+<BlockMath math="\begin{aligned}
+I_4&=\frac{240}{36\times36+4\times1.5}=0.184\text{ A}\\
+P_{\text{mentol}}&=0.184^2\times36=1.22\text{ W}\le1.25\text{ W}\\
+P_{\text{pirau}}&=0.184^2\times1.5=0.051\text{ W}>0.050\text{ W}
+\end{aligned}" />
+
+Jadi paling banyak <InlineMath math="3" /> filamen boleh putus, dan filamen seterusnya yang putus menjadikan pirau terlampau panas.
+
+## Jawapan yang hanya memerhati mentol terang
+
+- Arus <InlineMath math="0.167\text{ A}" /> mengabaikan tiga filamen yang putus dan menggunakan rintangan asal <InlineMath math="1440\,\Omega" />.
+- Empat filamen putus dengan mentol menyala terlampau panas hanya menyemak **mentol yang menyala** dan tidak pernah menyemak pirau yang gelap.
+- Tiga filamen putus dengan mentol menyala terlampau panas betul bilangannya tetapi menyalahkan bahagian yang salah, kerana mentol masih ada baki kuasa pada <InlineMath math="0.184\text{ A}" />.
+
+# Jawapan
+
+Dengan <InlineMath math="3" /> filamen putus, arusnya **<InlineMath math="0.180\text{ A}" />, paling banyak <InlineMath math="3" /> filamen boleh putus, dan filamen seterusnya yang putus menjadikan pirau terlampau panas**.

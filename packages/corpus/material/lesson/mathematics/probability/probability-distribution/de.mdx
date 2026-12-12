@@ -7,61 +7,47 @@ export const metadata = {
   subject: "Wahrscheinlichkeit",
 };
 
-## Möglichen Werten Wahrscheinlichkeiten zuordnen
+## Zufallsgröße und Ergebnismenge
 
-Eine Wahrscheinlichkeitsverteilung nennt die möglichen Werte einer Zufallsgröße und <Highlight>ordnet jedem Wert eine Wahrscheinlichkeit zu</Highlight>. Bei einem Würfel kann die Zufallsgröße die gewürfelte Zahl sein. Bei zwei Würfeln kann sie deren Summe sein. Die Verteilung zeigt, welche Werte möglich sind und wie wahrscheinlich jeder Wert ist.
+Eine Wahrscheinlichkeitsverteilung nennt alle möglichen Werte einer Zufallsgröße und <Highlight>ordnet jedem Wert eine Wahrscheinlichkeit zu</Highlight>. Bei einem Würfel kann die Zufallsgröße die gewürfelte Zahl sein. Bei zwei Würfeln ist es oft ihre Summe, sodass die Verteilung sofort zeigt, welche Summen am häufigsten auftreten.
 
-## Die Ergebnismenge aller möglichen Ergebnisse
-
-Die Ergebnismenge enthält **alle Elementarereignisse**, die in einem Zufallsversuch _auftreten können_. Sie wird mit dem Symbol <InlineMath math="\Omega" /> (Omega) bezeichnet.
-
-Bei einem Wurf mit einem gewöhnlichen <InlineMath math="6" />-seitigen Würfel sind <InlineMath math="1, 2, 3, 4, 5," /> und <InlineMath math="6" /> möglich. Zusammen bilden diese Ergebnisse die Ergebnismenge:
+Jede Rechnung startet bei der Ergebnismenge, die **alle Elementarereignisse** eines Versuchs sammelt und das Symbol <InlineMath math="\Omega" /> (Omega) trägt. Bei einem Wurf mit einem gewöhnlichen <InlineMath math="6" />-seitigen Würfel bilden die sechs möglichen Zahlen die Ergebnismenge:
 
 <BlockMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />
 
-Hier gibt es insgesamt <InlineMath math="6" /> mögliche Ergebnisse.
-## Ereignisse und ihre Wahrscheinlichkeiten
+Diese Ergebnismenge enthält insgesamt <InlineMath math="6" /> mögliche Ergebnisse.
 
-Ein Ereignis ist eine **Menge von Ergebnissen, die eine Bedingung erfüllen**. Seine Wahrscheinlichkeit ist die Summe der Wahrscheinlichkeiten dieser Ergebnisse. Sind alle Elementarereignisse gleich wahrscheinlich, kannst du die Anzahl der günstigen Ergebnisse durch die Gesamtzahl der Ergebnisse teilen.
+## Ereignis und Verteilungsregeln
 
-### Ereignis
+Ein Ereignis fasst **Ergebnisse mit derselben Bedingung** zusammen. Sind alle Ergebnisse gleich wahrscheinlich, teilst du die Anzahl der passenden durch die Gesamtzahl, bevor du die Verteilung prüfst.
 
-Ein Ereignis ist eine Teilmenge der Ergebnismenge. Es enthält genau die Ergebnisse, die eine bestimmte Bedingung erfüllen.
+### Ereignis und Formel
 
-**Beispiel**:
-
-Für den Würfelversuch (<InlineMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />) betrachten wir das Ereignis „Das Ergebnis ist gerade“. Die geraden Ergebnisse sind <InlineMath math="2, 4," /> und <InlineMath math="6" />. Ereignis <InlineMath math="A" /> lautet also:
+Ein Ereignis ist eine Teilmenge der Ergebnismenge. Beim Wurf eines Würfels (<InlineMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />) fasst das Ereignis „Das Ergebnis ist gerade“ die drei Zahlen <InlineMath math="2" />, <InlineMath math="4" /> und <InlineMath math="6" /> zusammen:
 
 <BlockMath math="A = \{2, 4, 6\}" />
 
-Das Ereignis <InlineMath math="A" /> enthält <InlineMath math="3" /> Ergebnisse.
+Sind alle Elementarereignisse **gleich wahrscheinlich**, teilst du die Anzahl der günstigen Ergebnisse durch die Anzahl aller Ergebnisse in der Ergebnismenge:
 
-### Berechnung der Wahrscheinlichkeit eines Ereignisses
+<MathContainer>
+  <BlockMath math="P(\text{Ereignis}) = \frac{\text{Anzahl der günstigen Ergebnisse}}{\text{Anzahl aller Ergebnisse}}" />
+  <BlockMath math="P(A) = \frac{|A|}{|\Omega|}" />
+</MathContainer>
 
-Die Wahrscheinlichkeit misst, **wie wahrscheinlich ein Ereignis eintritt**.
+Für das Würfelbeispiel oben gilt:
 
-Sind alle Elementarereignisse gleich wahrscheinlich, wird die Anzahl der günstigen Ergebnisse durch die Anzahl aller Ergebnisse geteilt:
+- <InlineMath math="|A|" /> ist die Anzahl der Ergebnisse im Ereignis <InlineMath math="A" />, hier <InlineMath math="3" />.
+- <InlineMath math="|\Omega|" /> ist die Anzahl aller Ergebnisse in der Ergebnismenge, hier <InlineMath math="6" />.
 
-<BlockMath math="P(\text{Ereignis}) = \frac{\text{Anzahl der günstigen Ergebnisse}}{\text{Anzahl aller Ergebnisse}}" />
-
-Mit den Symbolen aus unserem Beispiel:
-
-<BlockMath math="P(A) = \frac{|A|}{|\Omega|}" />
-
-Dabei gilt:
-
-- <InlineMath math="|A|" /> ist die Anzahl der Ergebnisse in Ereignis <InlineMath math="A" />, hier also <InlineMath math="3" />.
-- <InlineMath math="|\Omega|" /> ist die Anzahl aller Ergebnisse in der
-  Ergebnismenge, hier also <InlineMath math="6" />.
-
-Damit beträgt die Wahrscheinlichkeit des Ereignisses „gerade Zahl“ (Ereignis <InlineMath math="A" />):
+Damit erhältst du für eine gerade Zahl:
 
 <BlockMath math="P(A) = \frac{3}{6} = \frac{1}{2}" />
 
-Das Ereignis hat also die Wahrscheinlichkeit <InlineMath math="1/2" />, also <InlineMath math="50\%" />.
-## Regeln für Wahrscheinlichkeitsverteilungen
+Das Ereignis <InlineMath math="A" /> besitzt also die Wahrscheinlichkeit <InlineMath math="\frac{1}{2}" />, also <InlineMath math="50\%" />.
 
-Eine gültige Wahrscheinlichkeitsverteilung erfüllt **zwei Regeln**:
+### Zwei Gültigkeitsregeln
+
+Eine gültige Wahrscheinlichkeitsverteilung erfüllt **zwei Regeln** für alle möglichen Werte der Zufallsgröße:
 
 1.  Die Wahrscheinlichkeit jedes Wertes (<InlineMath math="P(x)" />) liegt zwischen <InlineMath math="0" /> und <InlineMath math="1" />.
 
@@ -70,7 +56,14 @@ Eine gültige Wahrscheinlichkeitsverteilung erfüllt **zwei Regeln**:
 2.  Die Wahrscheinlichkeiten aller möglichen Werte ergeben zusammen genau <InlineMath math="1" />.
 
     <BlockMath math="\sum_{x \in \Omega} P(x) = 1" />
-## Einen Würfel werfen
+
+> Keine Wahrscheinlichkeit darf negativ oder größer als eins sein. Verfehlt die Summe deiner Tabelle die Eins, hast du ein Ergebnis vergessen oder doppelt gezählt.
+
+## Verteilung bei Würfelwürfen
+
+Die Form einer Verteilung verändert sich deutlich, sobald du statt eines Würfels die Summe zweier Würfel betrachtest. Der Vergleich stellt die **flache Gleichverteilung** eines Würfels der spitzen Summenverteilung zweier Würfel gegenüber.
+
+### Ein fairer Würfel
 
 Bei einem fairen Würfel hat jede Seite **dieselbe Wahrscheinlichkeit**. Die Verteilung lautet:
 
@@ -83,31 +76,23 @@ Bei einem fairen Würfel hat jede Seite **dieselbe Wahrscheinlichkeit**. Die Ver
 | <InlineMath math="5" /> | <InlineMath math="1/6" /> |
 | <InlineMath math="6" /> | <InlineMath math="1/6" /> |
 
-Warum sind sie alle <InlineMath math="1/6" />?
+Weil der Würfel <InlineMath math="6" /> gleich wahrscheinliche Seiten besitzt, trägt jede Seite die Wahrscheinlichkeit <InlineMath math="\frac{1}{6}" />. Ihre Summe bestätigt die zweite Regel:
 
-Der Würfel hat <InlineMath math="6" /> gleich wahrscheinliche Seiten, daher besitzt jede Seite die Wahrscheinlichkeit <InlineMath math="1/6" />. Ihre Summe ist <InlineMath math="1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 6/6 = 1" /> und erfüllt damit die zweite Regel.
-## Zwei Würfel werfen
+<BlockMath math="\frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} = \frac{6}{6} = 1" />
 
-Nun werfen wir **einen roten und einen weißen Würfel**. Wird das Ergebnis als geordnetes Paar notiert, gibt es <InlineMath math="36" /> mögliche Ergebnisse.
+### Summe zweier Würfel
 
-Warum <InlineMath math="36" />?
+Wirf nun **einen roten und einen weißen Würfel**. Der rote Würfel hat <InlineMath math="6" /> Möglichkeiten und der weiße ebenfalls <InlineMath math="6" />, sodass <InlineMath math="6 \times 6 = 36" /> geordnete Paare entstehen.
 
-Der rote Würfel hat <InlineMath math="6" /> Möglichkeiten und der weiße ebenfalls <InlineMath math="6" />. Daraus entstehen <InlineMath math="6 \times 6 = 36" /> geordnete Paare.
-
-Die resultierenden Paare können wie folgt geschrieben werden:
+Die ersten und letzten Paare lauten:
 
 - Roter Würfel <InlineMath math="1" />, weißer Würfel <InlineMath math="1" /> ergibt <InlineMath math="(1, 1)" />.
 - Roter Würfel <InlineMath math="1" />, weißer Würfel <InlineMath math="2" /> ergibt <InlineMath math="(1, 2)" />.
-- ... und so weiter bis ...
-- Roter Würfel <InlineMath math="6" />, weißer Würfel <InlineMath math="6" /> ergibt <InlineMath math="(6, 6)" />.
+- Alle weiteren Paare folgen demselben Muster bis zum roten Würfel <InlineMath math="6" /> und weißen Würfel <InlineMath math="6" />, also <InlineMath math="(6, 6)" />.
 
-Da die Würfel fair und unabhängig sind, hat jedes geordnete Paar die Wahrscheinlichkeit <InlineMath math="1/36" />.
+Da beide Würfel fair und unabhängig sind, hat jedes geordnete Paar die Wahrscheinlichkeit <InlineMath math="\frac{1}{36}" />. Durch die unterschiedlichen Farben zählt eine rote <InlineMath math="3" /> mit weißer <InlineMath math="2" /> als anderes Ergebnis als eine rote <InlineMath math="2" /> mit weißer <InlineMath math="3" />, sodass <InlineMath math="(1, 2)" /> und <InlineMath math="(2, 1)" /> zwei getrennte Paare sind.
 
-**<InlineMath math="(1, 2)" /> und <InlineMath math="(2, 1)" /> unterscheiden**
-
-Da die Würfel verschiedene Farben haben, unterscheidet sich eine rote <InlineMath math="3" /> mit einer weißen <InlineMath math="2" /> von einer roten <InlineMath math="2" /> mit einer weißen <InlineMath math="3" />. Die Reihenfolge hält fest, welcher Würfel welche Zahl zeigt.
-
-Jeder der <InlineMath math="36" /> Punkte ist ein geordnetes Paar (rot, weiß). Die sechs Paare auf der Geraden <InlineMath math="\text{rot} + \text{weiß} = 7" /> machen <InlineMath math="7" /> zur wahrscheinlichsten Summe, mit der Wahrscheinlichkeit <InlineMath math="\tfrac{6}{36} = \tfrac16" />.
+Im Raster unten steht jeder der <InlineMath math="36" /> Punkte für ein geordnetes Paar (rot, weiß), wobei die sechs Paare mit Summe <InlineMath math="7" /> auf der Diagonalen <InlineMath math="x + y = 7" /> markiert sind.
 
 <MathVisual
   title={<>Die <InlineMath math="36" /> Ergebnisse zweier Würfel</>}
@@ -164,7 +149,7 @@ Jeder der <InlineMath math="36" /> Punkte ist ein geordnetes Paar (rot, weiß). 
   }}
 />
 
-Ist die Zufallsgröße die _Summe_ beider Würfel, beträgt ihr kleinster Wert <InlineMath math="1+1=2" /> und ihr größter Wert <InlineMath math="6+6=12" />. Die Summen entstehen aus **unterschiedlich vielen geordneten Paaren** und haben daher verschiedene Wahrscheinlichkeiten:
+Diese längste Diagonale trägt genau <InlineMath math="6" /> Punkte, weshalb <InlineMath math="7" /> mit der Wahrscheinlichkeit <InlineMath math="\frac{6}{36}" /> oder <InlineMath math="\frac{1}{6}" /> die wahrscheinlichste Summe ist. Betrachtest du die _Summe_ beider Würfel als Zufallsgröße, reichen die Werte von <InlineMath math="1+1=2" /> bis <InlineMath math="6+6=12" />. Weil die Summen aus **unterschiedlich vielen geordneten Paaren** entstehen, wechseln ihre Wahrscheinlichkeiten:
 
 | Summe der Zahlen <InlineMath math="j" /> | Mögliche Paare | Anzahl der Paare | Wahrscheinlichkeit <InlineMath math="P(j)" /> |
 | :------------------------------------- | :---------------------------------------------- | :-------- | :------------------------------------- |
@@ -180,7 +165,7 @@ Ist die Zufallsgröße die _Summe_ beider Würfel, beträgt ihr kleinster Wert <
 | <InlineMath math="11" /> | <InlineMath math="(5,6)" />, <InlineMath math="(6,5)" /> | <InlineMath math="2" /> | <InlineMath math="2/36" /> |
 | <InlineMath math="12" /> | <InlineMath math="(6,6)" /> | <InlineMath math="1" /> | <InlineMath math="1/36" /> |
 
-Die Summe <InlineMath math="7" /> ist am wahrscheinlichsten, weil <InlineMath math="6" /> geordnete Paare zu ihr führen. Die Summen <InlineMath math="2" /> und <InlineMath math="12" /> entstehen dagegen jeweils nur aus einem Paar. Dieser Unterschied ist entscheidend, wenn ein Spiel oder Modell die Summe beider Würfel verwendet.
+Die Summe <InlineMath math="7" /> taucht am häufigsten auf, weil <InlineMath math="6" /> Paare zu ihr führen, während <InlineMath math="2" /> und <InlineMath math="12" /> jeweils nur einmal vorkommen. Vergleiche die Balkenhöhen im Diagramm unten.
 
 <BarChart
   title={<>Ergebnisanzahl für jede Würfelsumme</>}
@@ -189,27 +174,29 @@ Die Summe <InlineMath math="7" /> ist am wahrscheinlichsten, weil <InlineMath ma
   chartConfig={{ value: { label: "Anzahl der Paare", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
   yAxisLabel="Anzahl der Paare"
 />
-## Ergebnisse und Risiken vergleichen
 
-Eine Wahrscheinlichkeitsverteilung ordnet jedem möglichen Ergebnis eine Wahrscheinlichkeit zu. Diese Zahlen erlauben mehrere konkrete Vergleiche:
+Die symmetrische Dreiecksform erreicht bei <InlineMath math="7" /> ihr Maximum von <InlineMath math="6" /> Paaren und fällt zu beiden Rändern hin stufenweise um eins ab. Je näher eine Summe an der Mitte liegt, desto mehr Kombinationen erzeugen sie.
 
-- **Ergebnisse vergleichen**: Man erkennt unmittelbar, dass die Summe <InlineMath math="7" /> wahrscheinlicher ist als die Summe <InlineMath math="12" />.
+## Risiken und Spiele bewerten
+
+Eine Wahrscheinlichkeitsverteilung ordnet jedem möglichen Ergebnis eine Wahrscheinlichkeit zu. Diese Zahlen unterstützen vier konkrete Vergleiche:
+
+- **Ergebnisse vergleichen**: Du siehst unmittelbar, dass die Summe <InlineMath math="7" /> wahrscheinlicher ist als die Summe <InlineMath math="12" />.
 - **Spiele analysieren**: Bei Würfelspielen zeigt die Verteilung, welche Züge oder Summen häufiger auftreten, auch wenn ein einzelner Wurf ungewiss bleibt.
-- **Vorhersagen treffen**: Eine Verteilung kann Unsicherheit zusammenfassen, etwa die Regenwahrscheinlichkeit in einem Wettermodell.
+- **Vorhersagen treffen**: Eine Verteilung fasst Unsicherheit zusammen, etwa die Regenwahrscheinlichkeit in einem Wettermodell.
 - **Entscheidungen unterstützen**: Wissenschaft und Wirtschaft vergleichen mit Wahrscheinlichkeitsverteilungen Risiken und erwartete Ergebnisse anhand von Daten.
 
-Jede Verwendung beruht auf derselben Struktur: einer festgelegten Ergebnismenge und einer Wahrscheinlichkeit für jedes Ergebnis.
+Jede Anwendung beruht auf derselben Struktur: einer festgelegten Ergebnismenge und <Highlight>einer Wahrscheinlichkeit für jedes Ergebnis</Highlight>.
 
-## Übung
+## Verteilung bei drei Münzen
 
-Drei faire Münzen werden geworfen. Die Zufallsgröße <InlineMath math="X" /> gibt die **Anzahl der geworfenen Köpfe** an. Stelle die Wahrscheinlichkeitsverteilung von <InlineMath math="X" /> auf, prüfe ihre Gültigkeit und bestimme <InlineMath math="P(X \geq 2)" />.
-### Ausführliche Lösung
+Stelle die Verteilung für drei faire Münzwürfe auf, bei denen <InlineMath math="X" /> die **Anzahl der geworfenen Köpfe** angibt. Du erstellst die Tabelle für <InlineMath math="X" />, prüfst ihre Gültigkeit und berechnest <InlineMath math="P(X \geq 2)" />.
 
-Wir codieren Kopf mit <InlineMath math="1" /> und Zahl mit <InlineMath math="0" />. Die drei Würfe erzeugen dann <InlineMath math="2^3=8" /> **gleich wahrscheinliche geordnete Tripel**:
+Codiere Kopf mit <InlineMath math="1" /> und Zahl mit <InlineMath math="0" />. Die drei Würfe erzeugen <InlineMath math="2^3=8" /> **gleich wahrscheinliche geordnete Tripel**:
 
 <BlockMath math="\Omega=\{(1,1,1),(1,1,0),(1,0,1),(0,1,1),(1,0,0),(0,1,0),(0,0,1),(0,0,0)\}" />
 
-Wir zählen die Ergebnisse mit <InlineMath math="0,1,2" /> oder <InlineMath math="3" /> Köpfen:
+Sortiere alle acht Tripel nach der Anzahl der Köpfe von <InlineMath math="0" /> bis <InlineMath math="3" />:
 
 | Anzahl der Köpfe <InlineMath math="x" /> | Ergebnisse | Anzahl | <InlineMath math="P(X=x)" /> |
 | :--- | :--- | :--- | :--- |
@@ -218,17 +205,15 @@ Wir zählen die Ergebnisse mit <InlineMath math="0,1,2" /> oder <InlineMath math
 | <InlineMath math="2" /> | <InlineMath math="(1,1,0),(1,0,1),(0,1,1)" /> | <InlineMath math="3" /> | <InlineMath math="3/8" /> |
 | <InlineMath math="3" /> | <InlineMath math="(1,1,1)" /> | <InlineMath math="1" /> | <InlineMath math="1/8" /> |
 
-Jede Wahrscheinlichkeit liegt zwischen <InlineMath math="0" /> und <InlineMath math="1" /> und ihre Summe ist
+Jede Wahrscheinlichkeit liegt zwischen <InlineMath math="0" /> und <InlineMath math="1" />, und ihre Summe beträgt eins:
 
 <BlockMath math="\frac{1}{8}+\frac{3}{8}+\frac{3}{8}+\frac{1}{8}=\frac{8}{8}=1" />
 
-Die Verteilung ist somit gültig. Mindestens zwei Köpfe bedeuten <InlineMath math="X=2" /> oder <InlineMath math="X=3" />. Daher gilt:
+Die Verteilung ist gültig. Mindestens zwei Köpfe bedeuten <InlineMath math="X=2" /> oder <InlineMath math="X=3" />, also gilt:
 
 <BlockMath math="P(X \geq 2)=P(X=2)+P(X=3)=\frac{3}{8}+\frac{1}{8}=\frac{1}{2}" />
 
-Da die Ergebnismenge zuerst vollständig aufgeschrieben wurde, lässt sich die Verteilung prüfen: Jedes der <InlineMath math="8" /> Ergebnisse erscheint in _genau einer Zeile_.
-
-Die Lösung als Diagramm: Die Balken <InlineMath math="\tfrac18, \tfrac38, \tfrac38, \tfrac18" /> für <InlineMath math="0" /> bis <InlineMath math="3" /> Mal Kopf ergeben zusammen <InlineMath math="1" />, und die beiden rechten Balken liefern <InlineMath math="P(X \geq 2) = \tfrac12" />.
+Weil die Ergebnismenge vollständig ausgeschrieben ist, prüfst du jede Zeile direkt: Jedes der <InlineMath math="8" /> Ergebnisse steht in _genau einer Zeile_. Das Balkendiagramm unten zeigt die Wahrscheinlichkeiten für <InlineMath math="0" /> bis <InlineMath math="3" /> Mal Kopf.
 
 <BarChart
   title={<>Kopf bei drei Münzwürfen</>}
@@ -237,3 +222,5 @@ Die Lösung als Diagramm: Die Balken <InlineMath math="\tfrac18, \tfrac38, \tfra
   data={[1, 3, 3, 1].map((c, x) => ({ name: String(x), value: c / 8 }))}
   chartConfig={{ value: { label: "Wahrscheinlichkeit", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Die vier symmetrischen Balken stehen bei <InlineMath math="\frac{1}{8}" />, <InlineMath math="\frac{3}{8}" />, <InlineMath math="\frac{3}{8}" /> und <InlineMath math="\frac{1}{8}" /> und ergeben zusammen <InlineMath math="1" />. Die beiden rechten Balken (<InlineMath math="2" /> und <InlineMath math="3" /> Mal Kopf) machen exakt die Hälfte der Gesamthöhe aus, passend zu <InlineMath math="P(X \geq 2)" /> gleich <InlineMath math="\frac{1}{2}" />.

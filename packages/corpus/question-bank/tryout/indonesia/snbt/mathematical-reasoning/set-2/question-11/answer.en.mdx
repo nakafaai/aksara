@@ -1,6 +1,20 @@
+# Given
+
+- **Hendra's loan** is <InlineMath math="\text{Rp}12{,}000{,}000.00" /> over <InlineMath math="12" /> months with no early payoff, repaying <InlineMath math="\text{Rp}1{,}000{,}000.00" /> of principal each month.
+- **Rencana Tetap** charges <InlineMath math="1\%" /> of the initial principal each month plus a <InlineMath math="2\%" /> admin fee.
+- **Rencana Menurun** charges <InlineMath math="2\%" /> of the remaining principal before each payment plus a flat <InlineMath math="\text{Rp}100{,}000.00" /> admin fee.
+
+# Asked
+
+Which of Hendra's four statements comparing the two loan plans are true and which are false?
+
+# Solution
+
+> Because both plans repay the same monthly principal, instalment gaps come only from interest, whereas total-cost comparisons must also account for the flat admin fee.
+
 For a principal of <InlineMath math="12{,}000{,}000" />, the principal part of each instalment is <InlineMath math="1{,}000{,}000" />. Rencana Tetap's interest is always <InlineMath math="120{,}000" />, while **Rencana Menurun's interest in month <InlineMath math="k" /> is <InlineMath math="20{,}000\,(13-k)" />**, because it's charged on the <InlineMath math="13-k" /> million left before the payment. With these two formulas, test each statement on its own.
 
-# The first statement
+## The first statement
 
 Both plans repay the same principal part, so compare only the interest. Rencana Menurun's interest is smaller when <InlineMath math="20{,}000\,(13-k)<120{,}000" />.
 
@@ -24,18 +38,21 @@ The chart below draws both plans' instalments month by month. **The two lines me
   valueLabel="Instalment (rupiah)"
 />
 
-# The second statement
+In month seven both plans still sit at <InlineMath math="1{,}120{,}000" /> rupiah, so Rencana Menurun only pulls ahead from month eight onward.
 
-At <InlineMath math="1.8\%" />, each month's interest is <InlineMath math="1.8\%" /> of the remaining principal. The remaining principal from month one to month twelve adds up to <InlineMath math="12+11+\cdots+1=78" /> million, so **the total interest is the rate times the sum of all remaining principals**.
+## The second statement
+
+At <InlineMath math="1.8\%" />, each month's interest is <InlineMath math="1.8\%" /> of the remaining principal. The remaining principals from month one to month twelve sum to <InlineMath math="78" /> million, so **the total interest is the rate times the sum of all remaining principals**.
 
 <BlockMath math="\begin{aligned}
+12+11+\cdots+1&=78 \\
 1.8\%\cdot 78{,}000{,}000&=1{,}404{,}000 \\
 12\cdot 120{,}000&=1{,}440{,}000
 \end{aligned}" />
 
 Since <InlineMath math="1{,}404{,}000<1{,}440{,}000" />, this statement is **true**. At the table's <InlineMath math="2\%" /> the total is <InlineMath math="1{,}560{,}000" />, so Rencana Menurun only has less interest when its rate is low enough.
 
-# The third statement
+## The third statement
 
 During the first six months, the principal left before each payment is <InlineMath math="12" />, <InlineMath math="11" />, down to <InlineMath math="7" /> million. **Add up those six months of interest**, then subtract six months of Rencana Tetap interest.
 
@@ -46,7 +63,7 @@ During the first six months, the principal left before each payment is <InlineMa
 
 The difference is exactly <InlineMath math="420{,}000" />, so this statement is **true**.
 
-# The fourth statement
+## The fourth statement
 
 Without early payoff, the total cost is interest plus the admin fee. For a principal <InlineMath math="P" />, Rencana Tetap's interest is <InlineMath math="12\%" /> of <InlineMath math="P" /> and its admin fee is <InlineMath math="2\%" /> of <InlineMath math="P" />. Rencana Menurun's interest is <InlineMath math="2\%\cdot\tfrac{78}{12}P=13\%" /> of <InlineMath math="P" />, but **its admin fee stays at <InlineMath math="100{,}000" /> whatever the principal**.
 
@@ -57,6 +74,10 @@ P=18{,}000{,}000&:\ 2{,}520{,}000-(2{,}340{,}000+100{,}000)=80{,}000
 
 The difference becomes <InlineMath math="4" /> times as big, not <InlineMath math="1.5" /> times. Only the parts proportional to the principal grow <InlineMath math="1.5" /> times, while the fixed admin fee doesn't grow at all. This statement is **false**.
 
-# Summary
+## Why only the second and third statements hold
 
 The second and third statements are true, and the first and fourth are false. Both false statements skip **one small condition**: the interest that's exactly equal in month seven, and the admin fee that doesn't depend on the principal.
+
+# Answer
+
+**The second and third statements are true, while the first and fourth statements are false**.

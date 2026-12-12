@@ -1,10 +1,28 @@
-Du suchst die kleinste Zahl neuer Befragter, mit der der Gesamtanteil von Pasar X <InlineMath math="52\%" /> erreicht. Zwei Bedingungen müssen gleichzeitig gelten: **die Bedingung für den Anteil** und **die Bedingung, dass eine Anzahl von Personen immer ganzzahlig ist**.
+# Gegeben
 
-# Der jetzige Stand von Pasar X
+- Pasar X umfasst bisher <InlineMath math="200" /> Befragte: <InlineMath math="40" /> unter <InlineMath math="30" /> (<InlineMath math="80\%" /> QRIS) und <InlineMath math="160" /> ab <InlineMath math="30\text{ Jahren}" /> (<InlineMath math="30\%" /> QRIS).
+- In Pasar X kommen <InlineMath math="n" /> neue Befragte unter <InlineMath math="30\text{ Jahren}" /> hinzu, von denen **genau <InlineMath math="80\%" /> QRIS wählen**.
+- Der neue Gesamtanteil der QRIS-Nutzer in Pasar X soll **mindestens <InlineMath math="52\%" />** erreichen.
 
-In Pasar X wählen <InlineMath math="40\cdot 80\%+160\cdot 30\%=32+48=80" /> von <InlineMath math="200" /> Befragten QRIS, also <InlineMath math="40\%" />. Sei <InlineMath math="n" /> die Zahl der neuen Befragten. **Die neuen QRIS-Nutzer sind <InlineMath math="80\%" /> von <InlineMath math="n" />**, also <InlineMath math="0{,}8n" /> Personen.
+# Gesucht
 
-# Die Bedingung für den Anteil
+Die kleinste Anzahl neuer Befragter, die hinzukommen muss, damit mindestens <InlineMath math="52\%" /> bei ganzzahliger Personenzahl erreicht werden.
+
+# Lösung
+
+> Löse zuerst die Ungleichung für den Gesamtanteil und runde dann auf das nächste Vielfache von fünf auf, damit die Zahl der neuen QRIS-Nutzer ganzzahlig bleibt.
+
+Zwei Bedingungen greifen gemeinsam, nämlich **das Ziel von <InlineMath math="52\%" />** und **die Ganzzahligkeit der Personenzahl**. Wir bestimmen zuerst die Untergrenze aus der Ungleichung und wenden dann die Teilbarkeitsregel an.
+
+## Der jetzige Stand von Pasar X
+
+Bestimme zuerst die bisherigen QRIS-Nutzer in Pasar X:
+
+<BlockMath math="40 \cdot 80\% + 160 \cdot 30\% = 32 + 48 = 80" />
+
+Damit wählen bisher <InlineMath math="80" /> von <InlineMath math="200" /> Befragten QRIS (<InlineMath math="40\%" />). Sei <InlineMath math="n" /> die Zahl der neuen Befragten. **Die neuen QRIS-Nutzer sind <InlineMath math="80\%" /> von <InlineMath math="n" />**, also <InlineMath math="0{,}8n" /> Personen.
+
+## Die Bedingung für den Anteil
 
 Der neue Gesamtanteil ist die Zahl aller QRIS-Nutzer geteilt durch die Zahl aller Befragten. Du darfst beide Seiten mit <InlineMath math="100(200+n)" /> multiplizieren, weil diese Zahl positiv ist, also **bleibt die Richtung der Ungleichung gleich**.
 
@@ -12,9 +30,13 @@ Der neue Gesamtanteil ist die Zahl aller QRIS-Nutzer geteilt durch die Zahl alle
 
 Nach dieser Bedingung allein ist <InlineMath math="n" /> mindestens <InlineMath math="86" />.
 
-# Die Bedingung der ganzen Zahl
+## Die Bedingung der ganzen Zahl
 
-Die Zahl der neuen QRIS-Nutzer, <InlineMath math="0{,}8n=\frac{4n}{5}" />, muss ganzzahlig sein, weil sie Personen zählt. Das klappt nur, wenn **<InlineMath math="n" /> ein Vielfaches von <InlineMath math="5" /> ist**. Bei <InlineMath math="n=86" /> wären es <InlineMath math="68{,}8" /> neue QRIS-Nutzer, und das geht nicht. Das kleinste Vielfache von <InlineMath math="5" />, das mindestens <InlineMath math="86" /> ist, ist <InlineMath math="90" />.
+Schreibe die Zahl der neuen QRIS-Nutzer als gekürzten Bruch:
+
+<BlockMath math="0{,}8n = \frac{4n}{5}" />
+
+Weil Personen gezählt werden, muss dieser Ausdruck ganzzahlig sein, was nur gelingt, wenn **<InlineMath math="n" /> ein Vielfaches von <InlineMath math="5" /> ist**. Bei <InlineMath math="n=86" /> wären es <InlineMath math="68{,}8" /> neue QRIS-Nutzer, und das geht nicht. Das kleinste Vielfache von <InlineMath math="5" />, das mindestens <InlineMath math="86" /> ist, ist <InlineMath math="90" />.
 
 Das Diagramm berechnet den Gesamtanteil von Pasar X für Anzahlen neuer Befragter, die Vielfache von <InlineMath math="5" /> sind. **Der Balken für <InlineMath math="85" /> liegt noch knapp unter der Ziellinie**, und der Balken für <InlineMath math="90" /> geht als erster darüber.
 
@@ -31,7 +53,9 @@ Das Diagramm berechnet den Gesamtanteil von Pasar X für Anzahlen neuer Befragte
   valueLabel="QRIS-Nutzer (%)"
 />
 
-# Kontrolle des Ergebnisses
+Die Fünferschritte im Diagramm zeigen, dass **<InlineMath math="90" /> die erste zulässige Anzahl über <InlineMath math="52\%" /> (<InlineMath math="52{,}4\%" />) ist**, während <InlineMath math="85" /> knapp darunter bei <InlineMath math="51{,}9\%" /> bleibt.
+
+## Kontrolle des Ergebnisses
 
 Vergleiche <InlineMath math="n=90" /> mit dem Vielfachen von <InlineMath math="5" /> direkt davor, <InlineMath math="n=85" />. Um einen Bruch mit <InlineMath math="52\%" /> zu vergleichen, **multiplizierst du über Kreuz und musst nicht dividieren**.
 
@@ -39,11 +63,13 @@ Vergleiche <InlineMath math="n=90" /> mit dem Vielfachen von <InlineMath math="5
 
 Mit <InlineMath math="90" /> neuen Befragten liegt der Anteil bei etwa <InlineMath math="52{,}4\%" /> und erreicht das Ziel. Mit <InlineMath math="85" /> liegt er bei etwa <InlineMath math="51{,}9\%" /> und verfehlt es.
 
-# Fallen, die du vermeiden solltest
+## Typische Fallen
 
 Es gibt **zwei häufige Antworten**, bei denen eine Bedingung fehlt.
 
 - Die Antwort <InlineMath math="86" /> nutzt nur die Bedingung für den Anteil. Bei <InlineMath math="86" /> neuen Befragten wären genau <InlineMath math="80\%" /> davon <InlineMath math="68{,}8" /> Personen, und das ist unmöglich.
 - Die Antwort <InlineMath math="85" /> entsteht, wenn du <InlineMath math="85{,}71\ldots" /> abrundest. Die Kontrolle zeigt, dass <InlineMath math="85" /> nicht reicht.
 
-Es müssen also mindestens <InlineMath math="90" /> neue Befragte hinzukommen.
+# Antwort
+
+In Pasar X müssen mindestens **<InlineMath math="90" /> neue Befragte** hinzukommen.

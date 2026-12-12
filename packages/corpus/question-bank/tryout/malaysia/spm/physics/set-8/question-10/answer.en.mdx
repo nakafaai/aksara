@@ -1,0 +1,63 @@
+# Given
+
+The hand warmer holds <InlineMath math="0.10\text{ kg}" /> of liquid at <InlineMath math="20\text{ °C}" />, and **crystals cannot form above <InlineMath math="54\text{ °C}" />**. Each kilogram that crystallises releases <InlineMath math="2.6\times10^{5}\text{ J}" />, and the specific heat capacity of the pack is <InlineMath math="2600\text{ J kg}^{-1}\text{ °C}^{-1}" />. At <InlineMath math="54\text{ °C}" /> the pack **gives heat to the hands at a steady <InlineMath math="5.0\text{ W}" />**, and later cools back to <InlineMath math="20\text{ °C}" />.
+
+# Asked
+
+The percentage of the pack that crystallises at the click, the total heat given to the hands until the pack is back at <InlineMath math="20\text{ °C}" />, and the time the pack stays at <InlineMath math="54\text{ °C}" />.
+
+# Solution
+
+An electric iron clicks off by itself once it is hot enough. The hand warmer has that **switch built into its chemistry**: above <InlineMath math="54\text{ °C}" /> crystals melt again, so crystallisation cannot push the pack any hotter.
+
+> A substance that changes state at a fixed temperature holds that temperature until the change is complete, whatever heat flows out.
+
+## The first burst only warms the pack
+
+Warming the whole pack from <InlineMath math="20" /> to <InlineMath math="54\text{ °C}" /> needs a fixed amount of heat, and **crystallisation stops as soon as that heat is supplied**.
+
+<BlockMath math="\begin{aligned}
+Q_{\text{warm}}&=mc\Delta\theta=0.10\times2600\times34=8840\text{ J}\\
+Q_{\text{all}}&=0.10\times2.6\times10^{5}=26000\text{ J}\\
+f&=\frac{8840}{26000}=0.34=34\%
+\end{aligned}" />
+
+## A long steady plateau
+
+Crystallisation keeps the pack at <InlineMath math="54\text{ °C}" /> until **the last of the liquid is gone**, the way an ice cube holds a drink at <InlineMath math="0\text{ °C}" />. The remaining <InlineMath math="66\%" /> still holds its heat.
+
+<BlockMath math="\begin{aligned}
+Q_{\text{plateau}}&=0.66\times26000=17160\text{ J}\\
+t&=\frac{17160}{5.0}=3432\text{ s}\approx57\text{ min}
+\end{aligned}" />
+
+## What goes round comes round
+
+The pack starts and ends at <InlineMath math="20\text{ °C}" />, so **none of the released heat stays in it**. The warm-up heat returns to the hands as the pack cools.
+
+<BlockMath math="Q_{\text{hands}}=17160+8840=26000\text{ J}=26\text{ kJ}" />
+
+The chart below tracks where the crystallisation heat goes. Compare the warm-up bar with the cooling bar, and the last bar with the full crystallisation heat.
+
+<Chart
+  title={<>Where the crystallisation heat goes</>}
+  description={<>Energies in kilojoules. The first <InlineMath math="34\%" /> to crystallise only warms the pack. The other <InlineMath math="66\%" /> feeds the hands at <InlineMath math="54\text{ °C}" />, and the warm-up heat comes back to the hands as the pack cools. The last bar is everything the hands receive.</>}
+  bars="apart"
+  categories={["Warming to 54 °C", "Held at 54 °C", "Cooling to 20 °C", "Total to the hands"]}
+  series={[
+    { label: "Energy", mark: "bar", values: [8.84, 17.16, 8.84, 26.0] },
+  ]}
+  valueLabel="Energy (kJ)"
+/>
+
+The warm-up and cooling bars are equal, and the total matches the heat of crystallising the whole <InlineMath math="0.10\text{ kg}" />. So **the hands receive exactly <InlineMath math="26\text{ kJ}" />**.
+
+## Heat counted once too often or not at all
+
+- The answer with <InlineMath math="100\%" /> **lets the whole pack crystallise at the click**, which would need <InlineMath math="120\text{ °C}" />, and it then counts the warm-up twice in <InlineMath math="35\text{ kJ}" />.
+- The pair <InlineMath math="8.8\text{ kJ}" /> and <InlineMath math="29\text{ min}" /> counts only the warm-up heat and misses the long stage at <InlineMath math="54\text{ °C}" />.
+- The time <InlineMath math="87\text{ min}" /> divides the full <InlineMath math="26000\text{ J}" /> by <InlineMath math="5.0\text{ W}" />, although the first <InlineMath math="34\%" /> was spent warming the pack.
+
+# Answer
+
+At the click **<InlineMath math="34\%" /> of the pack crystallises, the hands receive <InlineMath math="26\text{ kJ}" /> in all, and the pack stays at <InlineMath math="54\text{ °C}" /> for about <InlineMath math="57\text{ min}" />**.

@@ -12,14 +12,13 @@ import { createTreeRuntime, TreeCall } from "#compiler/tree/runtime";
 import { serializeContentTree } from "#compiler/tree/serialize";
 
 /** Inputs that one compiled function body needs to become its content tree. */
-export const EvaluateContentTreeInputSchema = Schema.Struct({
+const EvaluateContentTreeInputSchema = Schema.Struct({
   compiledCode: Schema.String,
   componentNames: Schema.Array(Schema.String),
   contentKey: ContentKeySchema,
   sourcePath: CorpusSourcePathSchema,
 });
-export type EvaluateContentTreeInput =
-  typeof EvaluateContentTreeInputSchema.Type;
+type EvaluateContentTreeInput = typeof EvaluateContentTreeInputSchema.Type;
 
 /**
  * Returns the bounded message of a thrown error or string, so the author sees

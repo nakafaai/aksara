@@ -1,18 +1,35 @@
+# Given
+
+- A three-story house has vertical gaps of **<InlineMath math="288\text{ cm}" /> from ground to middle floor** and **<InlineMath math="272\text{ cm}" /> from middle to upper floor**.
+- Both straight stairs use **identical step dimensions** (same <InlineMath math="R" /> and same <InlineMath math="T" />), with each top step ending at the upper floor without a tread.
+- Both stairs must meet the **rise rule <InlineMath math="15\text{ cm}\le R\le18\text{ cm}" />** and the **step rule <InlineMath math="62\text{ cm}\le 2R+T\le66\text{ cm}" />**.
+
+# Asked
+
+What is the shortest possible total horizontal length of the two stairs?
+
+# Solution
+
+> Matching step heights force the step-count ratio to follow the two floor heights, locking the rise to a single possible value.
+
 Both stairs have to use exactly the same steps. So the plan: **first find a height <InlineMath math="R" /> that fits both gaps at once**, then pick the narrowest tread that's still allowed, and finally count the treads.
 
-# The shared step height
+## The shared step height
 
-The lower stair has <InlineMath math="n_1" /> steps and the upper stair <InlineMath math="n_2" />. Since the heights match, <InlineMath math="R=\tfrac{288}{n_1}=\tfrac{272}{n_2}" />.
+The lower stair has <InlineMath math="n_1" /> steps and the upper stair <InlineMath math="n_2" />. Since both stairs share the same height, their step counts follow the ratio of the two floor heights.
 
 <BlockMath math="\begin{aligned}
+R &= \frac{288}{n_1} = \frac{272}{n_2} \\
 \frac{n_2}{n_1} &= \frac{272}{288} = \frac{17}{18} \\
 n_1 = 18k,\ n_2 &= 17k \\
 R &= \frac{288}{18k} = \frac{16}{k}
 \end{aligned}" />
 
-The second line holds because <InlineMath math="17" /> and <InlineMath math="18" /> share no factor other than <InlineMath math="1" />, so <InlineMath math="n_1" /> has to be a multiple of <InlineMath math="18" />. Here <InlineMath math="k" /> is a positive whole number. The rise rule asks for <InlineMath math="15\le R\le18" />. For <InlineMath math="k=1" />, <InlineMath math="R=16" /> works, while <InlineMath math="k=2" /> already gives <InlineMath math="R=8" />, which is too low. So **the only height that fits both stairs is <InlineMath math="16\text{ cm}" />**, with <InlineMath math="n_1=18" /> and <InlineMath math="n_2=17" />.
+The relation <InlineMath math="n_1=18k" /> and <InlineMath math="n_2=17k" /> holds because <InlineMath math="17" /> and <InlineMath math="18" /> share no factor other than <InlineMath math="1" />, so <InlineMath math="n_1" /> must be a multiple of <InlineMath math="18" /> with <InlineMath math="k" /> a positive whole number.
 
-# The narrowest tread
+The rise rule asks for <InlineMath math="15\le R\le18" />. For <InlineMath math="k=1" />, <InlineMath math="R=16" /> works, while <InlineMath math="k=2" /> already gives <InlineMath math="R=8" />, which is too low. So **the only height that fits both stairs is <InlineMath math="16\text{ cm}" />**, with <InlineMath math="n_1=18" /> and <InlineMath math="n_2=17" />.
+
+## The narrowest tread
 
 The shortest stairs use the narrowest treads. The step rule with <InlineMath math="R=16" /> gives a lower limit for <InlineMath math="T" />.
 
@@ -53,7 +70,9 @@ The figure below joins both stairs with <InlineMath math="R=16" /> and <InlineMa
   }}
 />
 
-# Treads and total length
+From the diagram, the lower stair contributes <InlineMath math="510\text{ cm}" /> and the upper stair contributes <InlineMath math="480\text{ cm}" />, bringing their combined run to <InlineMath math="990\text{ cm}" />.
+
+## Treads and total length
 
 The top step of each stair has no tread, because **the floor above doesn't count as a tread**. So each stair has one tread fewer than it has steps.
 
@@ -64,7 +83,7 @@ The top step of each stair has no tread, because **the floor above doesn't count
 
 Check the sizes. The heights <InlineMath math="18\cdot16=288" /> and <InlineMath math="17\cdot16=272" /> match both gaps, and <InlineMath math="2\cdot16+30=62" /> sits exactly on the lower limit of the step rule.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 Each other option **forgets the same-size condition or miscounts the treads**.
 
@@ -73,4 +92,6 @@ Each other option **forgets the same-size condition or miscounts the treads**.
 - <InlineMath math="1{,}020\text{ cm}" /> comes from counting the floor above one stair as a tread, which gives <InlineMath math="34" /> treads.
 - <InlineMath math="1{,}050\text{ cm}" /> comes from treating the number of treads as the number of steps, <InlineMath math="35" />.
 
-So the shortest total horizontal length of the two stairs is <InlineMath math="990\text{ cm}" />.
+# Answer
+
+**The shortest total horizontal length of the two stairs is <InlineMath math="990\text{ cm}" />**.

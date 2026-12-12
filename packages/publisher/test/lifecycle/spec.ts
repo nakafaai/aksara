@@ -1,12 +1,10 @@
-import {
-  type ContentReleaseManifest,
-  ReleaseVerificationCompleteSchema,
-  type SignedContentRelease,
+import type {
+  ContentReleaseManifest,
+  SignedContentRelease,
 } from "@nakafa/aksara-contracts/release";
-import {
-  type ActiveContentRelease,
-  ActiveRollbackContentReleaseSchema,
-} from "@nakafa/aksara-contracts/release/current/evidence";
+import { ReleaseVerificationCompleteSchema } from "@nakafa/aksara-contracts/release";
+import type { ActiveContentRelease } from "@nakafa/aksara-contracts/release/current/evidence";
+import { ActiveRollbackContentReleaseSchema } from "@nakafa/aksara-contracts/release/current/evidence";
 import type {
   StagedContentRelease,
   StagedRollbackContentRelease,
@@ -127,8 +125,9 @@ export function makeTarget(release: {
       if (active?.release.manifest.releaseId !== signed.manifest.releaseId) {
         activationTransitions += 1;
       }
-      const bundle = Option.getOrUndefined(
-        MutableHashMap.get(bundles, signed.manifest.releaseId)
+      const bundle = bundles.pipe(
+        MutableHashMap.get<string>(signed.manifest.releaseId),
+        Option.getOrUndefined
       );
       if (!bundle) {
         return yield* Effect.die(
@@ -151,8 +150,9 @@ export function makeTarget(release: {
   const abort = vi.fn(({ releaseId }) =>
     Effect.sync(() => {
       MutableList.append(abortOrder, releaseId);
-      const bundle = Option.getOrUndefined(
-        MutableHashMap.get(bundles, releaseId)
+      const bundle = bundles.pipe(
+        MutableHashMap.get<string>(releaseId),
+        Option.getOrUndefined
       );
       if (recovery?.release.manifest.releaseId === releaseId) {
         recovery = null;
@@ -182,8 +182,9 @@ export function makeTarget(release: {
     accept: ({ recoveryId }) =>
       Effect.sync(() => {
         MutableList.append(abortOrder, recoveryId);
-        const bundle = Option.getOrUndefined(
-          MutableHashMap.get(bundles, recoveryId)
+        const bundle = bundles.pipe(
+          MutableHashMap.get<string>(recoveryId),
+          Option.getOrUndefined
         );
         recovery = null;
         MutableHashMap.set(phases, recoveryId, "aborted");
@@ -201,8 +202,9 @@ export function makeTarget(release: {
     current: Effect.suspend(current),
     headPage: (request) => rows.headPage(request).pipe(Effect.orDie),
     recovery: ({ recoveryId }) => {
-      const value = Option.getOrUndefined(
-        MutableHashMap.get(completed, recoveryId)
+      const value = completed.pipe(
+        MutableHashMap.get<string>(recoveryId),
+        Option.getOrUndefined
       );
       if (!value) {
         return Effect.succeed({ kind: "missing" as const });
@@ -225,11 +227,14 @@ export function makeTarget(release: {
     stageSnapshotBatch,
     status: ({ manifestHash, releaseId }) => {
       const phase =
-        Option.getOrUndefined(MutableHashMap.get(phases, releaseId)) ??
-        "missing";
+        phases.pipe(
+          MutableHashMap.get<string>(releaseId),
+          Option.getOrUndefined
+        ) ?? "missing";
       if (phase === "completed") {
-        const value = Option.getOrUndefined(
-          MutableHashMap.get(completed, releaseId)
+        const value = completed.pipe(
+          MutableHashMap.get<string>(releaseId),
+          Option.getOrUndefined
         );
         if (!value) {
           return Effect.die("Expected completed release evidence.");

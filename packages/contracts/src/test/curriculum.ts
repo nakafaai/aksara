@@ -55,3 +55,30 @@ export const goldenMixed = Schema.decodeSync(CurriculumRouteSchema)({
   sourcePath: "packages/corpus/curriculum/matematika-dasar",
   title: "Kelas 7",
 });
+
+/** Representative Kurikulum Merdeka subject route input for contract tests. */
+export const merdekaRoute = {
+  appLocale: "en",
+  iconKey: "mathematics",
+  kind: "curriculum-context",
+  level: "subject",
+  nodeKey: "class-10-mathematics",
+  order: 10,
+  parentPath: "curriculum/merdeka/class-10",
+  programKey: "merdeka",
+  publicPath: "curriculum/merdeka/class-10/mathematics",
+  sitemap: true,
+  sourcePath: "packages/corpus/curriculum/merdeka",
+  title: "Mathematics",
+} as const;
+
+/** Invalid program and curriculum hub descriptions rejected by ProgramDescriptionSchema. */
+export const INVALID_PROGRAM_DESCRIPTIONS = [
+  "",
+  "x".repeat(221),
+  " Leading",
+  "Double  space",
+  "New\nline",
+  "Hidden\u200bchar",
+  undefined,
+] as const;

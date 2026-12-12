@@ -1,13 +1,32 @@
-# Beide Gruppen Tag für Tag verfolgen
+# Gegeben
 
-Das Antibiotikum entfernt nur die Bakterien, die es abtöten kann, die beiden Gruppen verändern sich also **unterschiedlich**. Verfolge jede einzeln und vergleiche dann.
+Eine Halsentzündung enthält <InlineMath math="1\,000\,000" /> Bakterien, die ein Antibiotikum abtöten kann, und <InlineMath math="100" /> resistente Bakterien. **Jeder Behandlungstag tötet <InlineMath math="99\%" /> der abtötbaren Bakterien** und keine resistenten, und keine Bakterien teilen sich. Der Patient hört nach <InlineMath math="2" /> Tagen auf.
 
-<BlockMath math="\begin{aligned}
-\text{abtötbar}&: 1\,000\,000\xrightarrow{\times0.01}10\,000\xrightarrow{\times0.01}100\\
-\text{resistent}&: 100\to100\to100
-\end{aligned}" />
+# Gesucht
 
-Nach <InlineMath math="2" /> Tagen sind <InlineMath math="100" /> der <InlineMath math="200" /> Überlebenden resistent, also <InlineMath math="\frac{100}{200}=50\%" />.
+Wie viel Prozent der nach <InlineMath math="2" /> Tagen noch lebenden Bakterien resistent sind.
+
+# Lösung
+
+Stell dir vor, du sprühst einen Rasen mit einem Unkrautmittel, das gewöhnliches Unkraut tötet, aber eine zähe Sorte verschont. Nach zwei Durchgängen **hat sich die zähe Sorte nicht vermehrt**, und trotzdem macht sie jetzt die Hälfte des Rests aus, weil fast alles um sie herum verschwunden ist.
+
+> Ein Antibiotikum selektiert resistente Bakterien, denn es tötet die empfindlichen und lässt die resistenten einen wachsenden Anteil der Überlebenden bilden.
+
+## Die abtötbaren Bakterien verfolgen
+
+Jeder Tag lässt nur <InlineMath math="1\%" /> der abtötbaren Bakterien übrig, und die Rechnung unten verfolgt sie zwei Tage lang.
+
+<BlockMath math="\begin{aligned} N_{1} &= 1\,000\,000\times0{,}01 = 10\,000 \\ N_{2} &= 10\,000\times0{,}01 = 100 \end{aligned}" />
+
+Die resistenten Bakterien bleiben die ganze Zeit bei <InlineMath math="100" />, also sind nach zwei Tagen **beide Gruppen gleich groß**.
+
+## Den resistenten Anteil bestimmen
+
+Die Überlebenden sind beide Gruppen zusammen, und der resistente Anteil ist ihr Bruchteil an dieser Summe.
+
+<BlockMath math="\begin{aligned} \text{Überlebende} &= 100 + 100 = 200 \\ \text{resistenter Anteil} &= \frac{100}{200}\times100\% = 50\% \end{aligned}" />
+
+Das Diagramm unten verfolgt den resistenten Anteil vom Behandlungsbeginn bis Tag <InlineMath math="2" />.
 
 <Chart
   title={<>Anteil resistenter Bakterien während der Behandlung</>}
@@ -19,10 +38,14 @@ Nach <InlineMath math="2" /> Tagen sind <InlineMath math="100" /> der <InlineMat
   description={<>Der resistente Anteil liegt anfangs bei etwa <InlineMath math="0{,}01" /> Prozent, nach einem Tag bei etwa <InlineMath math="0{,}99" /> Prozent und nach zwei Tagen bei <InlineMath math="50" /> Prozent, wenn neben den <InlineMath math="100" /> resistenten noch <InlineMath math="100" /> abtötbare Bakterien leben.</>}
 />
 
-Ein früher Abbruch hinterlässt eine Population, in der die Hälfte resistent ist, und diese Bakterien können sich zu einer Infektion vermehren, die das Antibiotikum nicht mehr behandelt. Resistent sind also <InlineMath math="50\%" /> der noch lebenden Bakterien.
+Der Anteil steigt in zwei Tagen von etwa <InlineMath math="0{,}01\%" /> auf <InlineMath math="50\%" />, ein früher Abbruch hinterlässt also **eine Infektion, die zur Hälfte aus resistenten Bakterien besteht** und zu einer unbehandelbaren Infektion heranwachsen kann.
 
-# Warum die anderen Antworten falsch sind
+## Fehler bei resistenten Bakterien
 
-- <InlineMath math="0.01\%" /> ist der Anteil **vor** der Behandlung, <InlineMath math="\frac{100}{1\,000\,100}" />.
-- <InlineMath math="1\%" /> ist ungefähr der Anteil nach einem Tag, <InlineMath math="\frac{100}{10\,100}" />.
-- <InlineMath math="99\%" /> nimmt an, alle abtötbaren Bakterien seien tot, doch <InlineMath math="100" /> davon leben nach zwei Tagen noch.
+- <InlineMath math="0{,}01\%" /> ist der resistente Anteil **vor Beginn der Behandlung**, wenn <InlineMath math="100" /> resistente Bakterien unter mehr als einer Million stecken.
+- <InlineMath math="1\%" /> ist ungefähr der Anteil **nach nur einem Tag**, wenn <InlineMath math="100" /> resistente Bakterien neben <InlineMath math="10\,000" /> abtötbaren stehen.
+- <InlineMath math="99\%" /> nimmt an, die abtötbaren Bakterien seien fast alle tot, doch **<InlineMath math="100" /> davon leben noch** nach zwei Tagen.
+
+# Antwort
+
+**Resistent sind <InlineMath math="50\%" /> der noch lebenden Bakterien**, weil neben <InlineMath math="100" /> resistenten noch <InlineMath math="100" /> abtötbare Bakterien übrig sind.

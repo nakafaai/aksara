@@ -1,0 +1,66 @@
+# Given
+
+The finger starts level with the bottom end of the rule, but the **printed zero is <InlineMath math="1.0\text{ cm}" /> above that end**. A catch under <InlineMath math="0.100\text{ s}" /> is a guess and does not count. One catcher reads <InlineMath math="20.0\text{ cm}" />, and the faster catcher reads <InlineMath math="3.0" />, <InlineMath math="7.3" />, <InlineMath math="4.2" /> and <InlineMath math="6.1\text{ cm}" />, with <InlineMath math="g=9.8\text{ m s}^{-2}" />.
+
+# Asked
+
+The first catcher's reaction time, the printed reading below which a catch is a guess, and the faster catcher's shortest reaction time that counts.
+
+# Solution
+
+Picture a race track whose first distance marker is painted one metre past the real start line, so a runner at that marker has **already run one metre more than it says**. The rule is the same, since the finger starts a centimetre below the printed zero.
+
+> The distance fallen is the printed reading plus the offset, and the reaction time comes from that fall through free fall from rest.
+
+## The first catcher
+
+The reading of <InlineMath math="20.0\text{ cm}" /> means **a fall of <InlineMath math="21.0\text{ cm}" />**. The rule starts from rest, so the fall and the time are linked by free fall.
+
+<BlockMath math="\begin{aligned}
+s&=\tfrac12gt^2\\
+t&=\sqrt{\frac{2\times0.210}{9.8}}=0.207\text{ s}\approx0.21\text{ s}
+\end{aligned}" />
+
+## Where the guess line sits
+
+In <InlineMath math="0.100\text{ s}" /> the rule falls a fixed distance, and **that fall becomes a mark on the printed scale** one centimetre lower.
+
+<BlockMath math="\begin{aligned}
+s&=\tfrac12\times9.8\times0.100^2=0.049\text{ m}=4.9\text{ cm}\\
+R&=4.9-1.0=3.9\text{ cm}
+\end{aligned}" />
+
+Any catch that reads below <InlineMath math="3.9\text{ cm}" /> is a guess. Leaving the line at <InlineMath math="4.9\text{ cm}" /> would compare a printed reading with a fall.
+
+## Sorting the trials of the fast catcher
+
+The <InlineMath math="3.0\text{ cm}" /> trial is under the line, so it is thrown out. The **<InlineMath math="4.2\text{ cm}" /> trial clears the line by a whisker**, and its fall is <InlineMath math="5.2\text{ cm}" />.
+
+<BlockMath math="t=\sqrt{\frac{2\times0.052}{9.8}}=0.103\text{ s}" />
+
+The chart below sets all four trials against the guess limit. Compare the bars that add the offset with those that take the reading as the whole fall.
+
+<Chart
+  title={<>The fast catcher's four trials against the guess line</>}
+  description={<>Each pair of bars is one trial, labelled by its printed reading, in milliseconds. The first bar adds the <InlineMath math="1.0\text{ cm}" /> offset to the reading, and the second takes the reading as the whole fall. A trial counts only if its bar reaches the <InlineMath math="100\text{ ms}" /> line.</>}
+  bars="apart"
+  categories={["3.0 cm", "7.3 cm", "4.2 cm", "6.1 cm"]}
+  series={[
+    { label: "True fall, offset added", mark: "bar", values: [90, 130, 103, 120] },
+    { label: "Reading taken as the fall", mark: "bar", values: [78, 122, 93, 112] },
+    { label: "Guess limit", mark: "line", values: [100, 100, 100, 100] },
+  ]}
+  valueLabel="Reaction time (ms)"
+/>
+
+With the offset added, the <InlineMath math="3.0\text{ cm}" /> trial falls short of <InlineMath math="100\text{ ms}" /> while the <InlineMath math="4.2\text{ cm}" /> trial just reaches it. So **the shortest valid time is <InlineMath math="0.103\text{ s}" />**, not the faster guess.
+
+## Readings mistaken for falls
+
+- The time <InlineMath math="0.20\text{ s}" /> **ignores the offset everywhere**, which also drops the <InlineMath math="4.2\text{ cm}" /> trial to <InlineMath math="0.093\text{ s}" /> and leaves <InlineMath math="0.112\text{ s}" /> from <InlineMath math="6.1\text{ cm}" />.
+- The time <InlineMath math="0.090\text{ s}" /> keeps the <InlineMath math="3.0\text{ cm}" /> trial, which is a guess under the line.
+- A line at <InlineMath math="4.9\text{ cm}" /> treats the fall as a printed reading, which throws away the honest <InlineMath math="4.2\text{ cm}" /> catch and leaves <InlineMath math="0.120\text{ s}" />.
+
+# Answer
+
+The first catcher's reaction time is **<InlineMath math="0.21\text{ s}" />, catches reading below <InlineMath math="3.9\text{ cm}" /> are guesses, and the faster catcher's shortest valid time is <InlineMath math="0.103\text{ s}" />**.

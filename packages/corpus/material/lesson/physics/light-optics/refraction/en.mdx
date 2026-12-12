@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Refraction of Light",
+  description:
+    "Snell's law and the refractive index, the speed of light in a medium, worked angles of refraction, apparent depth in layered liquids, and dispersion by a prism.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Light and Optics",
+};
+
+## Bending at a Boundary
+
+**Refraction of light** is the change in direction of light as it enters a medium of different optical density. **Snell's law** states that the ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant, the **refractive index**:
+
+<BlockMath math="n = \frac{\sin i}{\sin r}" />
+
+Here <InlineMath math="i" /> is the angle of incidence and <InlineMath math="r" /> is the angle of refraction, both always **measured from the normal**, never from the surface. Change the angle and the index in the model below.
+
+<MathVisual
+  title={<>A Ray of Light from Air into Glass</>}
+  description={
+    <>
+      The incident ray arrives from above at angle <InlineMath math="i" /> and
+      refracts into a medium of index <InlineMath math="n" />. The vertical line
+      is the normal.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 40, step: 1, label: "i" },
+      { name: "n", min: 1, max: 2.5, value: 1.5, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "boundary", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)/n", y: "-4sqrt(1 - (sin(i pi/180)/n)^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "boundary", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "boundary", at: { x: 3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "angle", formula: "asin(sin(i pi/180)/n) 180/pi" },
+      { key: "speed", formula: "3/n" },
+    ],
+  }}
+  labels={{
+    i: <>Angle of incidence <InlineMath math="i" /> in degrees</>,
+    n: <>Refractive index <InlineMath math="n" /></>,
+    air: <>Air</>,
+    glass: <>Denser medium</>,
+    angle: <>Angle of refraction <InlineMath math="r" /> in degrees</>,
+    speed: <>Speed of light in <InlineMath math="10^{8}\text{ m s}^{-1}" /></>,
+  }}
+/>
+
+Raise the refractive index <InlineMath math="n" /> in the model and watch both the refracted angle and the wave speed drop together. Always draw the normal first so you never measure an angle against the surface by mistake.
+
+> A ray bends towards the normal when it slows down and away from the normal when it speeds up.
+
+## Refractive Index and Speed
+
+Light bends because it changes speed. In a vacuum it travels at <InlineMath math="c = 3.0 \times 10^{8}\text{ m s}^{-1}" />, and inside a medium it slows to a speed <InlineMath math="v" />. The refractive index is the ratio of the two **speeds of light**.
+
+<BlockMath math="n = \frac{c}{v}" />
+
+Light travels at <InlineMath math="2.0 \times 10^{8}\text{ m s}^{-1}" /> in a certain plastic, so its refractive index is <InlineMath math="1.5" />. Water has an index of <InlineMath math="1.33" />, ordinary glass about <InlineMath math="1.5" />, and diamond <InlineMath math="2.42" />, so light crawls through diamond at less than half its speed in air.
+
+The frequency of light stays the same when it crosses a boundary, so its **wavelength shrinks** in proportion to its speed. Light of wavelength <InlineMath math="600\text{ nm}" /> in air has a wavelength of <InlineMath math="400\text{ nm}" /> inside glass of index <InlineMath math="1.5" />.
+
+## Using Snell Law
+
+Every refraction problem follows the same routine. Draw the normal, mark both angles from it, and decide whether the ray enters a **denser or a less dense** medium before you substitute.
+
+### Angle of Refraction
+
+A ray of light enters glass of refractive index <InlineMath math="1.5" /> at an angle of incidence of <InlineMath math="40^\circ" />. Snell's law gives the **angle of refraction** directly.
+
+<MathContainer>
+<BlockMath math="\sin r = \frac{\sin 40^\circ}{1.5} = \frac{0.643}{1.5} = 0.429" />
+<BlockMath math="r = 25.4^\circ" />
+</MathContainer>
+
+The answer is smaller than the incidence angle because the ray bends towards the normal as it slows down.
+
+### Light Leaving Glass
+
+Now reverse the journey. A ray inside the same glass meets the surface at <InlineMath math="20^\circ" /> to the normal and passes into air. The sine of the **angle in air** is now <InlineMath math="1.5" /> times larger.
+
+<MathContainer>
+<BlockMath math="\sin r = 1.5 \sin 20^\circ = 1.5 \times 0.342 = 0.513" />
+<BlockMath math="r = 30.9^\circ" />
+</MathContainer>
+
+The ray bends away from the normal because it speeds up as it leaves the glass.
+
+## Apparent Depth
+
+Imagine dropping a coin into a glass of water and pouring a layer of oil on top. As rays escape into air, they **bend away from the normal**, making the coin look lifted closer to the surface.
+
+<BlockMath math="n = \frac{\text{real depth}}{\text{apparent depth}}" />
+
+For a <InlineMath math="2.0\text{ m}" /> pool of water, the apparent depth is only <InlineMath math="1.5\text{ m}" />, which is why swimming pools look shallower than they are. Now stack two liquid layers in the 3D lab below.
+
+<ApparentDepthLab
+  title={<>A Coin Seen Through Oil and Water</>}
+  description={
+    <>
+      A layer of <InlineMath math="6.0\text{ cm}" /> of oil floats above{" "}
+      <InlineMath math="12\text{ cm}" /> of water over a coin on the floor.
+    </>
+  }
+  labels={{
+    apparent: <>Apparent depth</>,
+    image: <>Image above the floor</>,
+    liquids: {
+      alcohol: <>Alcohol</>,
+      glycerine: <>Glycerine</>,
+      oil: <>Oil</>,
+      water: <>Water</>,
+    },
+    real: <>Real depth</>,
+    top: "Top layer",
+    viewLabel: "A coin seen through layers of liquid",
+  }}
+  layers={[
+    { index: 1.5, liquid: "oil", thickness: 6 },
+    { index: 4 / 3, liquid: "water", thickness: 12 },
+  ]}
+/>
+
+Oil of <InlineMath math="6.0\text{ cm}" /> over <InlineMath math="12\text{ cm}" /> of water gives an apparent depth of <InlineMath math="13\text{ cm}" /> below an <InlineMath math="18\text{ cm}" /> surface, so the coin looks **lifted by five centimetres**. A higher-index top liquid lifts the image even further.
+
+## Splitting White Light
+
+White light is a mixture of colours, and glass bends each colour by a slightly different amount. A glass prism therefore spreads white light into a **spectrum**, an effect called **dispersion**.
+
+The seven traditional colours are red, orange, yellow, green, blue, indigo and violet. Violet light has the highest frequency and the shortest wavelength and bends the most, while red bends the least. Light of a single frequency, such as a laser beam, is called **monochromatic** and does not spread out.
+
+A rainbow forms the same way. Sunlight refracts and disperses as it enters each raindrop, reflects off the back of the drop, and refracts again as it leaves, so every colour reaches your eye from a slightly different angle.

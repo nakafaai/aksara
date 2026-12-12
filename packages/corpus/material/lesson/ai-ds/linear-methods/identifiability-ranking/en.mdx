@@ -7,13 +7,13 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Identifiability in a Linear Model
+## Parameter Identifiability
 
-A parameter is identifiable when the available data **determine it uniquely**. Let <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="b \in \mathbb{R}^m" />, and <InlineMath math="m \geq n" />. The linear least-squares problem is
+A parameter is identifiable when the available data **determine it uniquely**. Let <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="b \in \mathbb{R}^m" />, and <InlineMath math="m \geq n" />. The linear least-squares problem is:
 
 <BlockMath math="\min_{x \in \mathbb{R}^n} \|Ax-b\|_2^2" />
 
-The corresponding normal equations are
+Its normal equations are:
 
 <BlockMath math="A^T A x = A^T b" />
 
@@ -24,13 +24,13 @@ The parameter vector <InlineMath math="x" /> is uniquely identifiable exactly wh
 <BlockMath math="\ker(A)=\{0\}" />
 </MathContainer>
 
-These statements are equivalent. If <InlineMath math="z \in \ker(A)" /> is nonzero, then
+These statements are equivalent. If <InlineMath math="z \in \ker(A)" /> is nonzero, then:
 
 <BlockMath math="A(x+z)=Ax" />
 
-This equality shows that the data cannot distinguish <InlineMath math="x" /> from <InlineMath math="x+z" />. If <InlineMath math="\ker(A)=\{0\}" />, then <InlineMath math="A^TA" /> is positive definite and the least-squares problem has one minimizer.
+This equality shows that the data cannot distinguish <InlineMath math="x" /> from <InlineMath math="x+z" />. When <InlineMath math="\ker(A)=\{0\}" />, <InlineMath math="A^TA" /> is positive definite and the least-squares problem has one minimizer.
 
-For a concrete example, the two columns of the following matrix are identical. Only the sum of the parameters affects the prediction.
+For a concrete example, the two columns of the matrix below are identical, so only the sum of the parameters affects the prediction:
 
 <BlockMath math="A=\begin{pmatrix}1&amp;1\\2&amp;2\end{pmatrix},\qquad Ax=\begin{pmatrix}x_1+x_2\\2(x_1+x_2)\end{pmatrix}" />
 
@@ -40,9 +40,20 @@ For a concrete example, the two columns of the following matrix are identical. O
 | <InlineMath math="(0,1)^T" /> | <InlineMath math="(1,2)^T" /> |
 | <InlineMath math="(1/2,1/2)^T" /> | <InlineMath math="(1,2)^T" /> |
 
+Adding any multiple of the null-space direction leaves the prediction untouched:
+
 <BlockMath math="A\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}0\\0\end{pmatrix}" />
 
-Take <InlineMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}" /> and <InlineMath math="b=(2,2)^T" />. The second column is twice the first, so the data only fix the combination <InlineMath math="x_1+2x_2" />. The function <InlineMath math="\|Ax-b\|^2=2(x_1+2x_2-2)^2" /> is zero on the whole magenta line <InlineMath math="x_1+2x_2=2" />, for example at the teal point <InlineMath math="(2,0)^T" />, so every point on that line fits equally well and <InlineMath math="x" /> is not identifiable. The orange segment from the origin meets the line at a right angle at <InlineMath math="x^+=(2/5,4/5)^T" />, so that is the choice with the smallest norm.
+For a visual example, take a rank-one design matrix and target vector:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}, \qquad b=\begin{pmatrix}2\\2\end{pmatrix}" />
+<BlockMath math="\|Ax-b\|_2^2=2(x_1+2x_2-2)^2" />
+</MathContainer>
+
+Because the second column is twice the first, the data only fix <InlineMath math="x_1+2x_2" />. The residual vanishes along the whole magenta line <InlineMath math="x_1+2x_2=2" />, including the teal point <InlineMath math="(2,0)^T" />, so <InlineMath math="x" /> is not identifiable.
+
+The orange segment from the origin meets that line at a right angle at <InlineMath math="x^+=(2/5,4/5)^T" />, selecting the choice with the smallest norm.
 
 <MathVisual
   title={<>The line of minimizers and the minimum-norm solution</>}
@@ -70,9 +81,11 @@ Take <InlineMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}" /> and <InlineMat
   }}
 />
 
-## Solution Uniqueness and Numerical Stability
+Every point on the magenta line produces zero residual, showing geometrically why rank deficiency turns a single point estimate into an entire line of equally good fits. Only the extra minimum-norm criterion singles out the violet orthogonal projection <InlineMath math="x^+" />.
 
-<Highlight>Full column rank guarantees a unique least-squares minimizer</Highlight>, but not a numerically reliable one. A very small nonzero singular value can make the estimate highly sensitive to small changes in the data.
+## Uniqueness and Stability
+
+<Highlight>Full column rank guarantees a unique least-squares minimizer</Highlight>, but not a numerically reliable one. A very small nonzero singular value can make the estimate highly sensitive to tiny changes in the data.
 
 | Question | Diagnostic | Meaning |
 | --- | --- | --- |
@@ -82,24 +95,24 @@ Take <InlineMath math="A=\begin{pmatrix}1&2\\1&2\end{pmatrix}" /> and <InlineMat
 
 Structural identifiability is an exact algebraic property. Practical identifiability also depends on scale, noise, and the numerical tolerance used.
 
-## Factorizations for Determining Rank
+> Full column rank guarantees that a unique parameter exists in exact arithmetic, yet a tiny smallest singular value can still bury that estimate in measurement noise.
 
-Two common **factorizations can determine rank** without relying on determinant calculations that are sensitive to numerical error:
+## Rank Revealing Methods
+
+Two standard **factorizations determine matrix rank** reliably without relying on determinant calculations that react badly to rounding error. While plain <InlineMath math="\mathrm{LU}" /> factorization targets square linear systems, rectangular design matrices rely on pivoted <InlineMath math="\mathrm{QR}" /> or singular value decomposition:
 
 | Method | Strength | Typical use |
 | --- | --- | --- |
 | <InlineMath math="\mathrm{QR}" /> factorization with column pivoting | Usually cheaper than a full <InlineMath math="\mathrm{SVD}" /> | Fast least-squares solving and practical rank detection |
 | Singular value decomposition | Separates the independent directions and the scale of each direction | Detects small singular values that indicate a matrix is nearly rank deficient |
 
-Plain <InlineMath math="\mathrm{LU}" /> factorization is primarily a square-system tool. For a rectangular design matrix, rank is usually determined with pivoted <InlineMath math="\mathrm{QR}" /> or <InlineMath math="\mathrm{SVD}" />.
+### Singular Value Rank
 
-## Singular Value Decomposition
-
-Let <InlineMath math="q=\min(m,n)" />. Every matrix <InlineMath math="A \in \mathbb{R}^{m \times n}" /> has a singular value decomposition
+Let <InlineMath math="q=\min(m,n)" />. Every matrix <InlineMath math="A \in \mathbb{R}^{m \times n}" /> has a singular value decomposition:
 
 <BlockMath math="A=U\Sigma V^T" />
 
-In this decomposition, <InlineMath math="U \in \mathbb{R}^{m \times m}" /> and <InlineMath math="V \in \mathbb{R}^{n \times n}" /> are orthogonal. The matrix <InlineMath math="\Sigma \in \mathbb{R}^{m \times n}" /> has nonnegative diagonal entries satisfying
+Here <InlineMath math="U \in \mathbb{R}^{m \times m}" /> and <InlineMath math="V \in \mathbb{R}^{n \times n}" /> are orthogonal, while <InlineMath math="\Sigma \in \mathbb{R}^{m \times n}" /> carries nonnegative diagonal entries ordered as:
 
 <BlockMath math="\sigma_1 \geq \sigma_2 \geq \cdots \geq \sigma_q \geq 0" />
 
@@ -107,9 +120,16 @@ The exact rank is the **number of positive singular values**:
 
 <BlockMath math="\operatorname{rank}(A)=\#\{i:\sigma_i>0\}" />
 
-For <InlineMath math="m \geq n" />, full column rank is therefore equivalent to <InlineMath math="\sigma_n>0" />. Parameter directions that the data cannot identify are spanned by the right singular vectors associated with zero singular values, which form a basis for <InlineMath math="\ker(A)" />.
+For <InlineMath math="m \geq n" />, full column rank is equivalent to <InlineMath math="\sigma_n>0" />. Parameter directions that the data cannot identify are spanned by the right singular vectors paired with zero singular values, forming a basis for <InlineMath math="\ker(A)" />.
 
-For <InlineMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}" />, the right singular vector <InlineMath math="v_1=\tfrac1{\sqrt2}(1,1)" /> goes to <InlineMath math="Av_1=(2\sqrt2,\sqrt2)" /> of length <InlineMath math="\sigma_1=\sqrt{10}" />, while <InlineMath math="v_2=\tfrac1{\sqrt2}(1,-1)" /> goes to <InlineMath math="0" />, so <InlineMath math="\sigma_2=0" />. Only one singular value is positive, so <InlineMath math="\operatorname{rank}A=1" />.
+Test this on a rank-one matrix and its right singular vectors:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}, \qquad v_1=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\1\end{pmatrix}, \qquad v_2=\frac{1}{\sqrt{2}}\begin{pmatrix}1\\-1\end{pmatrix}" />
+<BlockMath math="Av_1=\begin{pmatrix}2\sqrt{2}\\\sqrt{2}\end{pmatrix}, \quad \sigma_1=\sqrt{10}, \qquad Av_2=0, \quad \sigma_2=0" />
+</MathContainer>
+
+Only <InlineMath math="\sigma_1" /> is positive while <InlineMath math="\sigma_2=0" />, giving <InlineMath math="\operatorname{rank}(A)=1" />.
 
 <MathVisual
   title={<>One positive singular value means rank <InlineMath math="1" /></>}
@@ -139,9 +159,11 @@ For <InlineMath math="A=\begin{pmatrix}2&2\\1&1\end{pmatrix}" />, the right sing
   }}
 />
 
-## Exact Rank and Numerical Rank
+Observe how <InlineMath math="A" /> collapses the orange unit vector <InlineMath math="v_2" /> straight to the origin while stretching <InlineMath math="v_1" /> onto the gray line through <InlineMath math="(2,1)" />. Because one orthogonal input direction vanishes completely, the column space shrinks to a single line of rank <InlineMath math="1" />.
 
-If the exact rank is <InlineMath math="r" /> with <InlineMath math="0<r<q" />, then
+### Numerical Rank Cutoff
+
+If the exact rank is <InlineMath math="r" /> with <InlineMath math="0<r<q" />, then the trailing singular values vanish:
 
 <BlockMath math="\sigma_r>0=\sigma_{r+1}=\cdots=\sigma_q" />
 
@@ -152,11 +174,20 @@ Floating-point data rarely contain exact zeros. A numerical rank instead counts 
 <BlockMath math="\operatorname{rank}_{\tau}(A)=\#\{i:\sigma_i>\tau\}" />
 </MathContainer>
 
-The factor <InlineMath math="c" /> reflects the application and noise model, so there is no universal decimal cutoff. If <InlineMath math="A" /> is rank deficient, the least-squares minimum still exists, but the minimizing parameter vector is not unique. The Moore-Penrose pseudoinverse selects the minimum-norm solution:
+The factor <InlineMath math="c" /> reflects the application and noise level, so no universal decimal cutoff fits every dataset.
+
+When <InlineMath math="A" /> is rank deficient, the least-squares minimum still exists, yet multiple parameter vectors achieve it. The Moore-Penrose pseudoinverse selects the unique minimum-norm solution:
 
 <BlockMath math="x^{\dagger}=V\Sigma^{\dagger}U^T b" />
 
-Change one entry to get <InlineMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+\varepsilon\end{pmatrix}" /> with <InlineMath math="\varepsilon=10^{-6}" />. Exactly, <InlineMath math="\det A_\varepsilon=2\varepsilon\neq0" />, so the rank is <InlineMath math="2" />, but <InlineMath math="\sigma_2=2\varepsilon/\sigma_1\approx6\cdot10^{-7}" />. With a measurement tolerance of <InlineMath math="10^{-4}" />, only <InlineMath math="\sigma_1" /> counts, so the numerical rank is <InlineMath math="1" />.
+Perturb a single entry of the rank-one example by <InlineMath math="\varepsilon=10^{-6}" />:
+
+<MathContainer>
+<BlockMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+\varepsilon\end{pmatrix}, \qquad \varepsilon=10^{-6}" />
+<BlockMath math="\det A_\varepsilon=2\varepsilon\neq0, \qquad \sigma_2=\frac{2\varepsilon}{\sigma_1}\approx 6\cdot 10^{-7}" />
+</MathContainer>
+
+Exact arithmetic gives rank <InlineMath math="2" />, yet under a measurement tolerance of <InlineMath math="10^{-4}" /> only <InlineMath math="\sigma_1" /> clears the threshold, so the numerical rank drops to <InlineMath math="1" />.
 
 <BarChart
   title={<>Singular values of <InlineMath math="A_\varepsilon" /> for <InlineMath math="\varepsilon=10^{-6}" /></>}
@@ -169,14 +200,16 @@ Change one entry to get <InlineMath math="A_\varepsilon=\begin{pmatrix}2&2\\1&1+
   chartConfig={{ value: { label: "Singular value", colors: { light: ["var(--chart-3)"], dark: ["var(--chart-3)"] } } }}
 />
 
-## Estimating Matrix Rank with SVD or Rank Revealing QR
+Notice that the second bar is invisible next to the leading singular value <InlineMath math="\sigma_1" />. Even though <InlineMath math="A_\varepsilon" /> is technically invertible, its second direction carries virtually no signal above noise and acts like rank one in practice.
 
-The identity
+## Avoiding Normal Equations
+
+Substituting the singular value decomposition into the Gram matrix gives:
 
 <BlockMath math="A^TA=V(\Sigma^T\Sigma)V^T" />
 
-This identity shows why squared singular values are eigenvalues of <InlineMath math="A^TA" />. For a full-column-rank matrix in numerical computation, explicitly forming <InlineMath math="A^TA" /> **squares the condition number**:
+This identity shows why squared singular values become eigenvalues of <InlineMath math="A^TA" />. For a full-column-rank matrix in floating-point computation, explicitly forming <InlineMath math="A^TA" /> **squares the condition number**:
 
 <BlockMath math="\kappa_2(A^TA)=\kappa_2(A)^2" />
 
-Numerical software therefore usually uses <InlineMath math="\mathrm{SVD}" /> or rank-revealing <InlineMath math="\mathrm{QR}" /> to estimate matrix rank. Both algorithms work directly on <InlineMath math="A" />, so they do not square the condition number as forming <InlineMath math="A^TA" /> does.
+Numerical software therefore relies on <InlineMath math="\mathrm{SVD}" /> or rank-revealing <InlineMath math="\mathrm{QR}" /> directly on <InlineMath math="A" />. Working without <InlineMath math="A^TA" /> preserves small singular values instead of squaring away half the available precision.

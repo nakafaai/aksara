@@ -27,11 +27,11 @@ Untuk setiap elemen, syarat Hermitian berarti <InlineMath math="h_{ji}=\overline
 
 <BlockMath math="H=\begin{pmatrix}2&1+i\\1-i&3\end{pmatrix}" />
 
-> Setiap matriks simetris real merupakan matriks Hermitian jika dipandang atas <InlineMath math="\mathbb{C}" />. Kebalikannya tidak selalu benar karena matriks Hermitian dapat memiliki elemen kompleks di luar diagonal.
+> Setiap matriks simetris real adalah matriks Hermitian jika dipandang atas <InlineMath math="\mathbb{C}" />. Kebalikannya tidak selalu benar karena matriks Hermitian dapat memiliki elemen kompleks di luar diagonal.
 
 Pada diagonal, syarat Hermitian memberikan <InlineMath math="h_{ii}=\overline{h_{ii}}" />, sehingga setiap elemen diagonal pasti real.
 
-## Hasil Kali Dalam Real dan Kompleks
+### Hasil Kali Dalam Real dan Kompleks
 
 Transpos dan konjugat transpos tidak boleh tertukar. Untuk <InlineMath math="x\in\mathbb{R}^n" />,
 
@@ -43,7 +43,7 @@ Untuk <InlineMath math="x\in\mathbb{C}^n" />, **gunakan konjugat transpos**:
 
 Pada kedua medan, bentuk yang sesuai bernilai nol tepat ketika <InlineMath math="x=0" />. Untuk vektor kompleks, <InlineMath math="x^Tx" /> bahkan belum tentu real. Itulah sebabnya geometri kompleks memakai <InlineMath math="x^Hx" />.
 
-## Bentuk Kuadrat dan Hermitian
+### Bentuk Kuadrat dan Hermitian
 
 Matriks simetris real mendefinisikan bentuk kuadrat
 
@@ -81,7 +81,7 @@ Misalkan <InlineMath math="Hv=\lambda v" /> dengan <InlineMath math="v\neq0" />.
 <BlockMath math="=v^HH^Hv=(Hv)^Hv=\overline{\lambda}v^Hv" />
 </MathContainer>
 
-Karena <InlineMath math="v^Hv>0" />, kita memperoleh <InlineMath math="\lambda=\overline{\lambda}" /> dan dengan demikian <InlineMath math="\lambda\in\mathbb{R}" />. Kesimpulan yang sama berlaku bagi matriks simetris real.
+Karena <InlineMath math="v^Hv>0" />, kita memperoleh <InlineMath math="\lambda=\overline{\lambda}" /> sehingga <InlineMath math="\lambda\in\mathbb{R}" />. Kesimpulan yang sama berlaku bagi matriks simetris real.
 
 ## Mengapa Ruang Eigen yang Berbeda Saling Ortogonal
 
@@ -92,9 +92,16 @@ Misalkan <InlineMath math="Hv=\lambda v" /> dan <InlineMath math="Hw=\mu w" /> d
 <BlockMath math="=w^HH^Hv=(Hw)^Hv=\mu w^Hv" />
 </MathContainer>
 
-Jadi <InlineMath math="(\lambda-\mu)w^Hv=0" />, sehingga <InlineMath math="w^Hv=0" />. Untuk nilai eigen yang berulang, vektor eigen sembarang di dalam ruang eigen yang sama belum tentu ortogonal. Namun, Gram-Schmidt dapat memilih basis ortonormal di dalam ruang tersebut.
+Jadi <InlineMath math="(\lambda-\mu)w^Hv=0" />, sehingga <InlineMath math="w^Hv=0" />. Untuk nilai eigen yang berulang, vektor eigen sembarang di dalam ruang eigen yang sama belum tentu ortogonal. Namun, Gram-Schmidt dapat memilih basis ortonormal di dalam ruang itu.
 
-Untuk matriks simetris <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />, nilai eigen <InlineMath math="3" /> dan <InlineMath math="-1" /> punya vektor eigen <InlineMath math="v_1=(1,1)" /> dan <InlineMath math="v_2=(1,-1)" />. Hasil kali dalamnya <InlineMath math="1-1=0" />, persis seperti yang dijamin oleh <InlineMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" /> dengan <InlineMath math="\lambda_1\neq\lambda_2" />.
+Perhatikan matriks simetris real berikut dengan nilai eigen <InlineMath math="3" /> dan <InlineMath math="-1" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+<BlockMath math="\lambda_1\langle v_1,v_2\rangle=\langle Av_1,v_2\rangle=\langle v_1,Av_2\rangle=\lambda_2\langle v_1,v_2\rangle" />
+</MathContainer>
+
+Vektor eigennya <InlineMath math="v_1=(1,1)" /> dan <InlineMath math="v_2=(1,-1)" /> memenuhi <InlineMath math="1-1=0" />, sesuai dengan ortogonalitas yang dijamin saat <InlineMath math="\lambda_1\neq\lambda_2" />.
 
 <MathVisual
   title={<>Vektor eigen untuk <InlineMath math="3" /> dan <InlineMath math="-1" /> saling tegak lurus</>}
@@ -122,7 +129,13 @@ Untuk matriks simetris <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}"
   }}
 />
 
-## Dekomposisi Spektral dan Geometri Bentuk Kuadrat
+Bahkan sesudah <InlineMath math="A" /> melipattigakan <InlineMath math="v_1" /> dan membalik tanda <InlineMath math="v_2" />, kedua vektor bayangan tetap terkunci pada silang tegak lurus yang sama. Simetri memastikan aksi eigen yang berbeda tidak pernah memiringkan satu sumbu ke arah sumbu lainnya.
+
+## Diagonalisasi Ortonormal
+
+Nilai eigen real dan ruang eigen yang saling ortogonal menyatu membentuk satu **basis eigen ortonormal** yang memisahkan seluruh aksi pemetaan linear. Dalam koordinat terotasi itu, bentuk kuadrat menyederhana menjadi jumlah suku kuadrat murni dan matriks Hermitian dapat didiagonalisasi secara rapi lewat konjugasi uniter.
+
+### Dekomposisi Spektral dan Geometri Bentuk Kuadrat
 
 Teorema spektral merangkum semua fakta tadi menjadi dekomposisi lengkap:
 
@@ -133,13 +146,17 @@ Teorema spektral merangkum semua fakta tadi menjadi dekomposisi lengkap:
   <BlockMath math="H=U\Lambda U^H" />
 </MathContainer>
 
-Kolom-kolom <InlineMath math="Q" /> atau <InlineMath math="U" /> membentuk **basis eigen ortonormal**, dan setiap elemen diagonal <InlineMath math="\Lambda" /> bernilai real. Jika <InlineMath math="u_1,\ldots,u_n" /> merupakan kolom <InlineMath math="U" />, maka
+Kolom-kolom <InlineMath math="Q" /> atau <InlineMath math="U" /> membentuk **basis eigen ortonormal**, dan setiap elemen diagonal <InlineMath math="\Lambda" /> bernilai real. Jika <InlineMath math="u_1,\ldots,u_n" /> adalah kolom <InlineMath math="U" />, maka
 
 <BlockMath math="x^HHx=\sum_{j=1}^n\lambda_j|u_j^Hx|^2" />
 
 Rumus ini langsung menunjukkan bahwa <InlineMath math="H" /> definit positif tepat ketika semua nilai eigennya positif.
 
-Ambil matriks simetris real <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dengan nilai eigen <InlineMath math="3" /> dan <InlineMath math="1" />, lalu iris bentuk kuadrat <InlineMath math="q(x)=x^TAx" /> sepanjang setiap vektor eigen satuan. Sepanjang <InlineMath math="v_1=(1,1)^T/\sqrt2" />, irisannya parabola magenta <InlineMath math="3s^2" />. Sepanjang <InlineMath math="v_2=(1,-1)^T/\sqrt2" />, irisannya parabola hijau toska <InlineMath math="s^2" />. Jadi kelengkungan di setiap sumbu utama sama dengan nilai eigennya, dan karena <InlineMath math="A" /> simetris, kedua sumbu itu saling tegak lurus.
+Perhatikan matriks simetris real berikut dengan nilai eigen <InlineMath math="3" /> dan <InlineMath math="1" />:
+
+<BlockMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />
+
+Iris bentuk kuadrat <InlineMath math="q(x)=x^TAx" /> sepanjang setiap vektor eigen satuan. Sepanjang <InlineMath math="v_1=(1,1)^T/\sqrt2" />, irisannya parabola magenta <InlineMath math="3s^2" />. Sepanjang <InlineMath math="v_2=(1,-1)^T/\sqrt2" />, irisannya parabola hijau toska <InlineMath math="s^2" />. Jadi kelengkungan di setiap sumbu utama sama dengan nilai eigennya, dan karena <InlineMath math="A" /> simetris, kedua sumbu itu saling tegak lurus.
 
 <MathVisual
   title={<>Irisan bentuk kuadrat <InlineMath math="q(x)=x^TAx" /> sepanjang vektor eigen</>}
@@ -163,7 +180,9 @@ Ambil matriks simetris real <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmat
   }}
 />
 
-## Diagonalisasi Hermitian yang Dihitung Lengkap
+Bandingkan kurva magenta yang lebih curam dengan kurva hijau toska yang lebih landai: perbandingan kelengkungan keduanya persis mengikuti rasio nilai eigen <InlineMath math="3:1" />, dan keduanya selalu tak negatif karena kedua nilai eigen bernilai positif.
+
+### Diagonalisasi Hermitian yang Dihitung Lengkap
 
 Untuk matriks sebelumnya,
 
@@ -191,7 +210,14 @@ Periksa ortogonalitas dan vektor eigen pertama secara langsung. Faktor normalisa
 <BlockMath math="Hu_1=\frac1{\sqrt3}\begin{pmatrix}-2(1+i)+(1+i)\\-(1-i)(1+i)+3\end{pmatrix}=\frac1{\sqrt3}\begin{pmatrix}-(1+i)\\1\end{pmatrix}=u_1" />
 </MathContainer>
 
-Periksa <InlineMath math="u_1^Hu_2" /> suku demi suku. Entri pertama memberi <InlineMath math="\overline{-(1+i)}\,(1+i)/\sqrt{18}=-(1-i)(1+i)/\sqrt{18}=-2/\sqrt{18}" />, dan entri kedua memberi <InlineMath math="1\cdot2/\sqrt{18}=2/\sqrt{18}" />. Kedua suku saling menghapus, jadi <InlineMath math="u_1^Hu_2=0" />.
+Periksa <InlineMath math="u_1^Hu_2" /> suku demi suku untuk melihat cara konjugasi memastikan ortogonalitas:
+
+<MathContainer>
+<BlockMath math="\bar u_{11}u_{21}=\frac{\overline{-(1+i)}\,(1+i)}{\sqrt{18}}=-\frac{(1-i)(1+i)}{\sqrt{18}}=-\frac{2}{\sqrt{18}}" />
+<BlockMath math="\bar u_{12}u_{22}=\frac{1\cdot2}{\sqrt{18}}=\frac{2}{\sqrt{18}}" />
+</MathContainer>
+
+Kedua suku saling meniadakan dengan tepat, menegaskan <InlineMath math="u_1^Hu_2=0" />.
 
 <BarChart
   title={<>Dua suku <InlineMath math="u_1^Hu_2" /> saling menghapus</>}
@@ -203,3 +229,5 @@ Periksa <InlineMath math="u_1^Hu_2" /> suku demi suku. Entri pertama memberi <In
   ]}
   chartConfig={{ value: { label: "Suku hasil kali dalam", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+Dua batang yang sama panjang tetapi berlawanan tanda ini memperlihatkan mengapa hasil kali dalam kompleks mengonjugasikan faktor pertama: konjugasi pada <InlineMath math="u_{11}" /> menghasilkan kontribusi real negatif yang tepat meniadakan kontribusi positif dari suku kedua hingga nol.

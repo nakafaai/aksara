@@ -13,6 +13,8 @@ Katakan kita mahu menyuaikan satu lengkung pada data ukuran. Selalunya kita ada 
 
 Sesuatu sistem dikatakan terlebih tentu apabila bilangan persamaan <InlineMath math="m" /> lebih besar daripada bilangan anu <InlineMath math="n" />, iaitu <InlineMath math="m > n" />. Sistem seperti ini masih boleh mempunyai penyelesaian tepat. Namun, data ukuran biasanya mengandungi titik yang tidak terletak tepat pada model yang dipilih.
 
+> Bilangan persamaan yang melebihi bilangan anu tidak bermakna sistem itu rosak. Apabila hingar ukuran menolak <InlineMath math="b" /> sedikit keluar daripada ruang lajur <InlineMath math="A" />, interpolasi tepat gagal dan kuasa dua terkecil mengambil alih dengan mengunjurkan <InlineMath math="b" /> kepada model terdekat yang boleh dicapai.
+
 ## Penyuaian Kuadratik untuk Tujuh Cerapan
 
 Lihat <InlineMath math="7" /> titik data yang kita mahu suaikan dengan **polinomial kuadratik**.
@@ -30,7 +32,7 @@ Kita mencari parabola yang berbentuk:
 
 Anu di sini ialah <InlineMath math="3" /> parameter, iaitu <InlineMath math="a_2" /> (pekali kuadratik), <InlineMath math="a_1" /> (pekali linear) dan <InlineMath math="a_0" /> (sebutan pemalar).
 
-## Membina Sistem Persamaan
+### Membina Sistem Persamaan
 
 Gantikan setiap pasangan <InlineMath math="(t_i,y_i)" /> ke dalam polinomial, dan kamu dapat satu persamaan. Jadi, <InlineMath math="7" /> cerapan memberi <InlineMath math="7" /> persamaan untuk hanya <InlineMath math="3" /> **pekali yang tidak diketahui**.
 
@@ -56,7 +58,7 @@ Kira kuasa bagi setiap <InlineMath math="t_i" />, dan sistem itu menjadi:
 <BlockMath math="9a_2 + 3a_1 + a_0 = 15.8" />
 </MathContainer>
 
-## Bentuk Matriks
+### Bentuk Matriks
 
 Sistem persamaan di atas boleh ditulis dalam **bentuk matriks** <InlineMath math="A \cdot x = b" />.
 
@@ -70,7 +72,9 @@ Untuk model kuadratik yang disuaikan pada <InlineMath math="m" /> titik data, bi
 
 Dalam contoh ini, matriks <InlineMath math="A" /> bersaiz <InlineMath math="7 \times 3" /> dan vektor pekali <InlineMath math="x" /> bersaiz <InlineMath math="3 \times 1" />. Jadi, kita ada <InlineMath math="7" /> persamaan untuk <InlineMath math="3" /> anu.
 
-Penyelesaian tepat wujud jika dan hanya jika <InlineMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" />. Dimensi matriks sahaja tidak menentukan perkara ini.
+Dimensi matriks sahaja tidak menentukan kewujudan penyelesaian tepat. Kebolehselesaian memerlukan matriks pekali dan matriks imbuhan berkongsi pangkat yang sama:
+
+<BlockMath math="\operatorname{rank}(A)=\operatorname{rank}(A\mid b)" />
 
 Ketiga-tiga lajur <InlineMath math="A" /> tak bersandar linear. Memang begitu: polinomial <InlineMath math="c_2t^2+c_1t+c_0" /> berdarjah paling tinggi <InlineMath math="2" /> yang bernilai sifar pada ketujuh-tujuh nilai <InlineMath math="t_i" /> yang berbeza mestilah polinomial sifar. Oleh itu, <InlineMath math="\operatorname{rank}(A)=3" />.
 
@@ -78,11 +82,17 @@ Tambahkan <InlineMath math="b" /> untuk membentuk matriks imbuhan <InlineMath ma
 
 <BlockMath math="\det\begin{pmatrix}9&-3&1&-2.2\\4&-2&1&-4.2\\1&-1&1&-4.2\\0&0&1&-1.8\end{pmatrix}=-\frac45" />
 
-Minor bukan sifar ini menunjukkan bahawa <InlineMath math="\operatorname{rank}(A\mid b)=4" />.
+Minor bukan sifar ini menaikkan pangkat matriks imbuhan kepada <InlineMath math="4" />, yang lebih besar daripada pangkat <InlineMath math="A" />:
 
-Oleh sebab <InlineMath math="\operatorname{rank}(A) \ne \operatorname{rank}(A\mid b)" />, sistem ini **tiada penyelesaian tepat**. Tiada satu pun polinomial kuadratik yang melalui kesemua <InlineMath math="7" /> cerapan.
+<BlockMath math="\operatorname{rank}(A)=3 \neq 4=\operatorname{rank}(A\mid b)" />
 
-Parabola yang melalui tiga daripada titik itu masih boleh terlepas titik yang lain. Parabola yang melalui <InlineMath math="t=-3" />, <InlineMath math="-2" /> dan <InlineMath math="-1" /> ialah <InlineMath math="y=t^2+3t-2.2" />, dan kebetulan ia juga melalui <InlineMath math="t=1" /> dan <InlineMath math="t=3" />. Pada <InlineMath math="t=0" /> ia memberi <InlineMath math="-2.2" />, bukan <InlineMath math="-1.8" />, dan pada <InlineMath math="t=2" /> ia memberi <InlineMath math="7.8" />, bukan <InlineMath math="8.2" />. Jadi, tiada satu parabola pun yang padan dengan ketujuh-tujuh titik.
+Oleh sebab kedua-dua pangkat ini berbeza, sistem ini **tiada penyelesaian tepat**. Tiada satu pun polinomial kuadratik yang melalui kesemua <InlineMath math="7" /> cerapan.
+
+Parabola yang melalui tiga daripada titik itu masih boleh terlepas titik yang lain. Tiga titik pada <InlineMath math="t=-3" />, <InlineMath math="-2" /> dan <InlineMath math="-1" /> menetapkan satu parabola tepat:
+
+<BlockMath math="y=t^2+3t-2.2" />
+
+Lengkung itu kebetulan juga melalui <InlineMath math="t=1" /> dan <InlineMath math="t=3" />. Pada <InlineMath math="t=0" /> ia memberi <InlineMath math="-2.2" />, bukan <InlineMath math="-1.8" />, dan pada <InlineMath math="t=2" /> ia memberi <InlineMath math="7.8" />, bukan <InlineMath math="8.2" />. Jadi, tiada satu parabola pun yang padan dengan ketujuh-tujuh titik.
 
 <MathVisual
   title={<>Parabola <InlineMath math="y=t^2+3t-2.2" /> terlepas dua cerapan</>}
@@ -104,11 +114,17 @@ Parabola yang melalui tiga daripada titik itu masih boleh terlepas titik yang la
   }}
 />
 
+Lihat dua titik magenta yang terletak <InlineMath math="0.4" /> unit di atas lengkung ungu pada <InlineMath math="t=0" /> dan <InlineMath math="t=2" />. Oleh sebab tiga titik sudah menentukan parabola sepenuhnya, memaksa lengkung melalui lima titik kelabu meninggalkan jurang yang tidak dapat dielakkan pada baki dua titik itu.
+
 ## Penyelesaian dengan Kuasa Dua Terkecil
 
 Apabila sistem terlebih tentu tiada penyelesaian tepat, kita boleh mencari polinomial yang paling hampir dengan cerapan dalam erti **kuasa dua terkecil**.
 
-Untuk cerapan <InlineMath math="i" />, reja menegaknya ialah <InlineMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />. Kaedah kuasa dua terkecil memilih pekali yang <Highlight>meminimumkan hasil tambah kuasa dua reja</Highlight>:
+Untuk setiap cerapan <InlineMath math="i" />, ukur jurang menegak antara data dengan lengkung kuadratik melalui reja <InlineMath math="r_i" />:
+
+<BlockMath math="r_i = y_i-(a_2t_i^2+a_1t_i+a_0)" />
+
+Kaedah kuasa dua terkecil memilih pekali yang <Highlight>meminimumkan hasil tambah kuasa dua reja</Highlight>:
 
 <BlockMath math="\min_{a_2,a_1,a_0}\sum_{i=1}^{7}\left[y_i-(a_2t_i^2+a_1t_i+a_0)\right]^2" />
 
@@ -202,3 +218,5 @@ Reja bagi penyuaian kuasa dua terkecil bernilai kecil dan bertukar-tukar tanda: 
     },
   ]}
 />
+
+Perhatikan bagaimana kesemua tujuh titik reja berkumpul rapat dalam julat <InlineMath math="\pm 0.23" /> di sekitar sifar dan bertukar tanda tanpa sebarang aliran tersisa. Sebaran seimbang ini mengesahkan bahawa model kuadratik berjaya menangkap kelengkungan data sambil hanya meninggalkan ralat kecil berjumlah sifar.

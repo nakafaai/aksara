@@ -7,7 +7,7 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Real and Imaginary Parts in Matrix Entries
+## Real and Imaginary Entries
 
 Complex matrices use the same row, column, addition, and multiplication rules as real matrices. The difference is that every entry may have both a real and an imaginary part.
 
@@ -36,7 +36,12 @@ For example,
 
 The entry in row <InlineMath math="j" /> and column <InlineMath math="i" /> of <InlineMath math="A^H" /> is therefore <InlineMath math="\overline{a_{ij}}" />.
 
-Take <InlineMath math="A=\begin{pmatrix}1+2i&3-i\\-2+i&2i\end{pmatrix}" />. Conjugation mirrors every entry across the real axis, then the transpose swaps the places of <InlineMath math="a_{12}" /> and <InlineMath math="a_{21}" />, so <InlineMath math="A^H=\begin{pmatrix}1-2i&-2-i\\3+i&-2i\end{pmatrix}" />.
+Conjugation mirrors every entry across the real axis, and transposing then swaps the off-diagonal positions <InlineMath math="a_{12}" /> and <InlineMath math="a_{21}" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1+2i&3-i\\-2+i&2i\end{pmatrix}" />
+<BlockMath math="A^H=\begin{pmatrix}1-2i&-2-i\\3+i&-2i\end{pmatrix}" />
+</MathContainer>
 
 <MathVisual
   title={<>Conjugation mirrors every entry of <InlineMath math="A" /></>}
@@ -74,7 +79,9 @@ Take <InlineMath math="A=\begin{pmatrix}1+2i&3-i\\-2+i&2i\end{pmatrix}" />. Conj
   }}
 />
 
-## Properties of Adjoint Matrix
+Each magenta conjugate sits directly across the horizontal real axis from its violet partner at the same real coordinate, keeping the real part fixed while flipping the imaginary sign. Swapping <InlineMath math="a_{12}" /> and <InlineMath math="a_{21}" /> after that reflection finishes <InlineMath math="A^H" />.
+
+## Adjoint Matrix Rules
 
 The adjoint **reverses the order of a product** and conjugates scalars. For sums and products below, the matrix dimensions must be compatible.
 
@@ -94,7 +101,12 @@ For the one-entry matrix <InlineMath math="A=(1+i)" />, compare the conjugate of
 <BlockMath math="iA^H=i(1-i)=1+i\ne(iA)^H" />
 </MathContainer>
 
-The <InlineMath math="1\times1" /> matrix <InlineMath math="A=(z)" /> has <InlineMath math="A^HA=(\bar zz)=(|z|^2)" />. For <InlineMath math="z=1+2i" />, the angle of <InlineMath math="\bar z" /> is minus the angle of <InlineMath math="z" />, so the product lands on the positive real axis: <InlineMath math="\bar zz=(1-2i)(1+2i)=1+4=5" />. That is why the diagonal of <InlineMath math="A^HA" /> is always real and nonnegative.
+For a <InlineMath math="1\times1" /> matrix <InlineMath math="A=(z)" />, the angle of <InlineMath math="\bar z" /> cancels the angle of <InlineMath math="z" />, so the product lands on the positive real axis. Testing <InlineMath math="z=1+2i" /> shows why every diagonal entry of <InlineMath math="A^HA" /> stays real and nonnegative:
+
+<MathContainer>
+<BlockMath math="A^HA=(\bar zz)=(|z|^2)" />
+<BlockMath math="\bar zz=(1-2i)(1+2i)=1+4=5" />
+</MathContainer>
 
 <MathVisual
   title={<><InlineMath math="\bar zz=|z|^2" /> for <InlineMath math="z=1+2i" /></>}
@@ -121,40 +133,58 @@ The <InlineMath math="1\times1" /> matrix <InlineMath math="A=(z)" /> has <Inlin
   }}
 />
 
-## Euclidean Norm on Complex Spaces
+Because the violet ray <InlineMath math="z" /> and teal ray <InlineMath math="\bar z" /> lean by equal and opposite angles, their rotation angles add to zero. The magenta result points purely along the positive real axis with length <InlineMath math="5" />.
+
+## Hermitian Inner Product
+
+Measuring lengths and angles in <InlineMath math="\mathbb{C}^n" /> needs the adjoint instead of a plain transpose so every **squared vector length** stays real and nonnegative. Next we define that inner product, compute a concrete norm, and check the three axioms every norm must obey.
+
+### Complex Vector Length
 
 For <InlineMath math="v,w\in\mathbb C^n" />, the standard Hermitian inner product is
 
 <BlockMath math="\langle v,w\rangle=v^Hw=\sum_{i=1}^n\overline{v_i}w_i" />
 
-Conjugating the first argument ensures that the inner product of a vector with itself is real and nonnegative.
-
-For <InlineMath math="v \in \mathbb{C}^n" />, we define:
+Conjugating the first argument ensures that the inner product of a vector with itself is real and nonnegative:
 
 <BlockMath math="v^H v = \sum_{i=1}^n \overline{v_i} v_i = \sum_{i=1}^n |v_i|^2 \in \mathbb{R}_{\geq0}" />
 
-The **Euclidean norm** is calculated as:
+> Multiplying each entry by its complex conjugate cancels out phase angles, locking every squared length onto the nonnegative real line.
+
+The **Euclidean norm** takes the square root of that real sum:
 
 <BlockMath math="\|v\|_2 = \sqrt{v^H v}" />
 
-For <InlineMath math="v=(1+i,2-i)^T" />, the calculation is concrete:
+Check the calculation on a concrete two-entry complex vector:
 
 <MathContainer>
+<BlockMath math="v = \begin{pmatrix} 1+i \\ 2-i \end{pmatrix}" />
 <BlockMath math="\begin{aligned} v^Hv &amp;=|1+i|^2+|2-i|^2 \\ &amp;=2+5 \\ &amp;=7 \end{aligned}" />
 <BlockMath math="\|v\|_2=\sqrt7" />
 </MathContainer>
 
-This is why using <InlineMath math="v^Tv" /> would be wrong in a complex space: without conjugation, the result need not be real or positive.
+Using <InlineMath math="v^Tv" /> without conjugation fails in complex space because the sum need not even be real.
 
-**Homogeneity**: <InlineMath math="\|\alpha v\|_2 = |\alpha| \|v\|_2" />
+### Complex Norm Axioms
 
-**Positive definite**: <InlineMath math="\|v\|_2 \geq 0" /> and <InlineMath math="\|v\|_2 = 0 \Leftrightarrow v = 0" />
+The Euclidean norm satisfies **all three norm axioms** for every <InlineMath math="v,w\in\mathbb C^n" /> and scalar <InlineMath math="\alpha\in\mathbb C" />:
 
-**Triangle inequality**: <InlineMath math="\|v + w\|_2 \leq \|v\|_2 + \|w\|_2" />
+| Axiom | Condition | Geometric meaning |
+| --- | --- | --- |
+| Homogeneity | <InlineMath math="\lVert\alpha v\rVert_2 = \lvert\alpha\rvert\,\lVert v\rVert_2" /> | Scaling by <InlineMath math="\alpha" /> scales length by <InlineMath math="\lvert\alpha\rvert" />. |
+| Positive definiteness | <InlineMath math="\lVert v\rVert_2 \geq 0" />, and <InlineMath math="\lVert v\rVert_2 = 0 \Leftrightarrow v = 0" /> | Only the zero vector has length zero. |
+| Triangle inequality | <InlineMath math="\lVert v + w\rVert_2 \leq \lVert v\rVert_2 + \lVert w\rVert_2" /> | Adding two vectors never exceeds the sum of their lengths. |
 
-These properties show that <InlineMath math="\|\cdot\|_2" /> satisfies the definition of a norm. Using the adjoint in the Hermitian inner product keeps complex lengths, orthogonality, and projections consistent with their real counterparts.
+Because the adjoint builds these three axioms into the Hermitian inner product, complex lengths, orthogonality, and projections match their real counterparts.
 
-Draw each entry of <InlineMath math="v" /> as a point in the complex plane, as in this scene. The conjugate <InlineMath math="\overline{v_i}" /> is that point mirrored across the real axis, and <InlineMath math="\overline{v_i}v_i=|v_i|^2" /> is the squared radius of its circle. So <InlineMath math="v^Hv=2+5=7" /> adds two squared radii, not the complex entries. Without the conjugate, <InlineMath math="v^Tv=(1+i)^2+(2-i)^2=3-2i" /> is not even a real number.
+Draw each entry of <InlineMath math="v" /> as a point in the complex plane. Its conjugate <InlineMath math="\overline{v_i}" /> mirrors it across the real axis, so <InlineMath math="\overline{v_i}v_i=|v_i|^2" /> equals the squared radius of its circle. Compare <InlineMath math="v^Hv" /> against the unconjugated product <InlineMath math="v^Tv" />:
+
+<MathContainer>
+<BlockMath math="v^Hv = 2 + 5 = 7" />
+<BlockMath math="v^Tv = (1+i)^2 + (2-i)^2 = 3 - 2i" />
+</MathContainer>
+
+Without conjugation, <InlineMath math="v^Tv" /> is not even a real number, whereas <InlineMath math="v^Hv" /> adds the two squared radii cleanly.
 
 <MathVisual
   title={<>The length of the complex vector <InlineMath math="v=(1+i,2-i)^T" /></>}
@@ -185,3 +215,5 @@ Draw each entry of <InlineMath math="v" /> as a point in the complex plane, as i
     "second-bar": <InlineMath math="\overline{v_2}" />,
   }}
 />
+
+Both <InlineMath math="v_1" /> and <InlineMath math="\overline{v_1}" /> sit on the violet circle of radius <InlineMath math="\sqrt2" />, while <InlineMath math="v_2" /> and <InlineMath math="\overline{v_2}" /> sit on the teal circle of radius <InlineMath math="\sqrt5" />. Squaring and adding those two radii gives <InlineMath math="7" />, so the norm of <InlineMath math="v" /> is <InlineMath math="\sqrt7" />.

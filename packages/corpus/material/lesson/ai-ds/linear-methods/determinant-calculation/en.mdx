@@ -7,11 +7,15 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Choosing a Method for the Matrix Size
+## Choosing by Matrix Size
 
 The [determinant definition](/en/subjects/ai-ds/linear-methods/determinant) leads to several calculation methods. <Highlight>Direct formulas</Highlight> cover small matrices. For a large dense matrix, elimination or an <InlineMath math="\mathrm{LU}" /> factorization reduces the matrix to triangular form and avoids the factorial growth of recursive cofactor expansion.
 
-## Basic Case of a First Order Matrix
+## Small Matrices and Cofactors
+
+Every recursive determinant formula breaks a square matrix into smaller blocks until only single numbers remain. Starting from the **one-by-one base case**, you delete one row and one column to build submatrices and combine their determinants with alternating signs.
+
+### One by One Base Case
 
 For matrices of size <InlineMath math="1 \times 1" />, the determinant is very simple. If <InlineMath math="A \in \mathbb{R}^{1 \times 1}" /> with <InlineMath math="A = (a_{11})" />, then:
 
@@ -19,9 +23,9 @@ For matrices of size <InlineMath math="1 \times 1" />, the determinant is very s
 
 For a <InlineMath math="1\times1" /> matrix, the determinant is its **only entry**. Determinants of larger matrices are reduced to smaller cases through expansion or elimination.
 
-## Submatrix Concept
+### Forming Submatrices
 
-Before discussing the cofactor expansion method, we need to understand the concept of **submatrix**. For matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" /> and indices <InlineMath math="i, j \in \{1, 2, \ldots, n\}" />, submatrix <InlineMath math="A_{ij}" /> is a matrix of size <InlineMath math="(n-1) \times (n-1)" /> obtained by removing row <InlineMath math="i" /> and column <InlineMath math="j" /> from matrix <InlineMath math="A" />.
+Before discussing the cofactor expansion method, we need the concept of a **submatrix**. For matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" /> and indices <InlineMath math="i, j \in \{1, 2, \ldots, n\}" />, submatrix <InlineMath math="A_{ij}" /> has <InlineMath math="n-1" /> rows and <InlineMath math="n-1" /> columns after removing row <InlineMath math="i" /> and column <InlineMath math="j" /> from <InlineMath math="A" />.
 
 Look at an example for a <InlineMath math="3 \times 3" /> matrix. Suppose we have:
 
@@ -43,7 +47,7 @@ For submatrix <InlineMath math="A_{23}" />, we remove row <InlineMath math="2" /
 
 This process applies to all combinations of rows and columns that are removed.
 
-## Cofactor Expansion
+### Cofactor Formula
 
 Cofactor expansion computes the determinant from smaller minors. We may expand along any fixed row <InlineMath math="i" />:
 
@@ -70,7 +74,7 @@ We choose the **first row** for expansion:
 
 The expansion may use any row or column. Every zero entry makes one cofactor term zero, so a row or column with many zeros leaves fewer terms to calculate.
 
-## Triangular and Diagonal Matrices
+## Triangular and Diagonal
 
 For some special types of matrices, determinant calculation becomes very simple. The shape of the matrix removes most of the terms before you expand anything, so the work shrinks to a **single product**. Recognizing the shape first is what saves the effort.
 
@@ -112,7 +116,14 @@ Its determinant is:
 
 > For all three types of matrices, the determinant equals <Highlight>the product of all main diagonal elements</Highlight>.
 
-For <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" />, the entry above the diagonal only shears the second column sideways. The base and the height stay <InlineMath math="3" /> and <InlineMath math="2" />, so <InlineMath math="\det U=3\cdot2=6" />, the product of the diagonal entries.
+Consider an upper triangular <InlineMath math="2 \times 2" /> matrix whose off-diagonal entry only shears the second column sideways:
+
+<MathContainer>
+<BlockMath math="U = \begin{pmatrix} 3 & 3/2 \\ 0 & 2 \end{pmatrix}" />
+<BlockMath math="\det U = 3 \cdot 2 = 6" />
+</MathContainer>
+
+Because base <InlineMath math="3" /> and height <InlineMath math="2" /> stay unchanged, the determinant equals the product of the diagonal entries.
 
 <MathVisual
   title={<>Shearing keeps the area <InlineMath math="3\cdot2=6" /></>}
@@ -129,7 +140,13 @@ For <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" />, the entry ab
   }}
 />
 
-## Elementary Matrices
+Both the violet sheared parallelogram and the gray diagonal rectangle sit on the exact same base of length <InlineMath math="3" /> and reach the same vertical height <InlineMath math="2" />. That is why every entry above the main diagonal drops out of the determinant.
+
+## Row Reduction Method
+
+Turning a dense matrix into triangular form replaces factorial recursion with **cubic row elimination**. Track the simple determinant factor of each elementary row step, then read <InlineMath math="\det A" /> straight off the final diagonal.
+
+### Elementary Row Factors
 
 Elementary matrices are matrices obtained from the identity matrix with one elementary row operation. The determinants of elementary matrices have values that are easy to calculate:
 
@@ -147,7 +164,14 @@ Elementary matrices are matrices obtained from the identity matrix with one elem
 
 For swaps and transvections, the indices refer to **two distinct rows**, so <InlineMath math="i\neq j" />. A single row swap changes the sign of the determinant, while adding a multiple of one row to another leaves the determinant unchanged.
 
-Take the rows of <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}" />, whose determinant is <InlineMath math="2\cdot3-1\cdot1=5" />. Subtracting half of the first row from the second moves the second row along a line parallel to the first row, so the parallelogram keeps its base and its height.
+Look at the rows of a <InlineMath math="2 \times 2" /> matrix before and after subtracting half the first row from the second:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}" />
+<BlockMath math="\det A = 2 \cdot 3 - 1 \cdot 1 = 5" />
+</MathContainer>
+
+That row addition slides the second row along a line parallel to the first row, so the parallelogram keeps its base and perpendicular height unchanged.
 
 <MathVisual
   title={<>A transvection slides a row without changing the area</>}
@@ -164,7 +188,9 @@ Take the rows of <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}" />, w
   }}
 />
 
-## Gaussian Elimination for Determinant Calculation
+Follow the orange arrow as the corner <InlineMath math="(1,3)" /> glides parallel to the base row <InlineMath math="(2,1)" /> onto <InlineMath math="(0,5/2)" />. Because the altitude above the base never shifts, the teal parallelogram preserves the exact area <InlineMath math="5" />.
+
+### Elimination Sign Rule
 
 Gaussian elimination, or equivalently an <InlineMath math="\mathrm{LU}" /> factorization, transforms a dense matrix into **upper triangular form**. The determinant then follows from the diagonal entries and the recorded row operations.
 
@@ -188,7 +214,7 @@ For a dense <InlineMath math="n \times n" /> matrix, the elimination or <InlineM
 
 For a large unstructured matrix, the **cubic** operation count of elimination is lower than the factorial growth of recursive cofactor expansion.
 
-## Computing a Third Order Determinant by Elimination
+## Three by Three Elimination
 
 The following example computes a determinant with Gaussian elimination:
 
@@ -214,7 +240,9 @@ Since there is **one row swap** (<InlineMath math="p = 1" />):
 <BlockMath math="= -12" />
 </MathContainer>
 
-Rotate the two slanted boxes below. The right box is spanned by the columns of <InlineMath math="A" />, the left box by the columns of <InlineMath math="R" />, with matching colors for matching columns. Each elimination step adds a multiple of one row to another, which shears the box without changing its volume. The single row swap only flips the orientation, so the sign turns negative. Both boxes therefore hold volume <InlineMath math="12" />, and in the left box you can read it as base <InlineMath math="1\cdot2" /> times height <InlineMath math="6" />.
+Rotate the two slanted boxes below. The right box is spanned by the columns of <InlineMath math="A" />, and the left box by the columns of <InlineMath math="R" />, with matching colors for matching columns.
+
+Each elimination step adds a multiple of one row to another, shearing the box without altering its volume, while the single row swap flips orientation. Both boxes hold volume <InlineMath math="12" />, read on the left as base <InlineMath math="1\cdot2" /> times height <InlineMath math="6" />.
 
 <MathVisual
   title={<>The same volume before and after elimination</>}
@@ -267,3 +295,5 @@ Rotate the two slanted boxes below. The right box is spanned by the columns of <
     "r-col-3": <InlineMath math="r^3" />,
   }}
 />
+
+In the left box, the violet edge <InlineMath math="r^1" /> and teal edge <InlineMath math="r^2" /> lie flat along the base axes with area <InlineMath math="1 \cdot 2 = 2" />, and the magenta edge <InlineMath math="r^3" /> rises to vertical height <InlineMath math="6" />. Multiplying those diagonal lengths recovers volume <InlineMath math="12" />, and the single row swap restores the negative sign <InlineMath math="-12" />.

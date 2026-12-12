@@ -27,4 +27,3 @@ export const LocalizedTextSchema = Schema.Record(
   ActiveAppLocaleCodeSchema,
   PlainTextSchema
 );
-export type LocalizedText = typeof LocalizedTextSchema.Type;

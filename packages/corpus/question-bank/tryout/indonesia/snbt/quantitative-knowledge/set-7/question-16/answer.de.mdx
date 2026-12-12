@@ -1,6 +1,18 @@
+# Gegeben
+
+Die Funktion <InlineMath math="f(x)=2^x-1" /> gilt für alle reellen Zahlen, während **die Funktion <InlineMath math="g(x)={}^{3}\log x" /> nur für <InlineMath math="x>0" /> definiert ist**. Zu lösen ist <InlineMath math="(f^{-1}\circ g)(x)\le1" />, also **wirkt <InlineMath math="g" /> zuerst**.
+
+# Gesucht
+
+Die Menge aller reellen Zahlen <InlineMath math="x" />, die die Ungleichung erfüllen.
+
+# Lösung
+
+> Steckt ein Logarithmus in einem anderen, taucht die Bedingung des positiven Arguments zweimal auf. Die Bedingung des äußeren Logarithmus, <InlineMath math="x>\tfrac13" />, ist strenger als <InlineMath math="x>0" /> und legt das linke Ende der Lösung fest.
+
 Du brauchst drei Dinge nacheinander: die Formel für <InlineMath math="f^{-1}" />, die Formel der Verkettung und die Lösung der Ungleichung. Am häufigsten wird **die Bedingung, unter der ein Logarithmus existiert**, übersehen, deshalb notierst du sie, sobald du die Verkettung aufstellst, und nimmst sie bis zum Schluss mit. Die Schreibweise <InlineMath math="{}^{a}\log x" /> bedeutet den Logarithmus von <InlineMath math="x" /> zur Basis <InlineMath math="a" />.
 
-# Die Umkehrfunktion bestimmen
+## Die Umkehrfunktion bestimmen
 
 Die Funktion <InlineMath math="f" /> potenziert <InlineMath math="2" /> und zieht dann <InlineMath math="1" /> ab. **Die Umkehrfunktion macht diese Schritte in umgekehrter Reihenfolge rückgängig**: zuerst <InlineMath math="1" /> addieren, dann den Logarithmus zur Basis <InlineMath math="2" /> nehmen.
 
@@ -12,7 +24,7 @@ x&={}^{2}\log(y+1)
 
 Also ist <InlineMath math="f^{-1}(x)={}^{2}\log(x+1)" />, und das existiert nur für <InlineMath math="x+1>0" />.
 
-# Die Verkettung und ihre Bedingung aufstellen
+## Die Verkettung und ihre Bedingung aufstellen
 
 Die Verkettung <InlineMath math="f^{-1}\circ g" /> bedeutet, dass zuerst <InlineMath math="g" /> angewendet wird und das Ergebnis dann in <InlineMath math="f^{-1}" /> eingesetzt wird.
 
@@ -20,7 +32,7 @@ Die Verkettung <InlineMath math="f^{-1}\circ g" /> bedeutet, dass zuerst <Inline
 
 Es gibt zwei Bedingungen. Die Funktion <InlineMath math="g" /> braucht <InlineMath math="x>0" />, und der Logarithmus zur Basis <InlineMath math="2" /> braucht <InlineMath math="{}^{3}\log x+1>0" />, also <InlineMath math="{}^{3}\log x>-1" /> oder <InlineMath math="x>\frac13" />. **Die zweite Bedingung ist strenger**, also ist die Definitionsmenge der Verkettung <InlineMath math="x>\frac13" />.
 
-# Die Ungleichung lösen
+## Die Ungleichung lösen
 
 Schreib <InlineMath math="1={}^{2}\log2" />. Die Basis <InlineMath math="2" /> ist größer als <InlineMath math="1" />, also ist der Logarithmus zur Basis <InlineMath math="2" /> steigend und **das Ungleichheitszeichen dreht sich nicht um**. Kombiniere das mit der Bedingung, dass das Argument des Logarithmus positiv ist.
 
@@ -62,13 +74,17 @@ Der Graph der Verkettung zeigt diese Lösungsmenge. Die Kurve beginnt nahe der G
   }}
 />
 
+Die Kurve berührt die gestrichelte Linie <InlineMath math="x=\tfrac13" /> nie, das linke Ende der dicken Strecke ist also offen. Rechts **liegt der Punkt <InlineMath math="(3,1)" /> genau auf der Geraden <InlineMath math="y=1" />**, also ist das rechte Ende wegen <InlineMath math="\le" /> geschlossen.
+
 Prüfung der Ränder: Für <InlineMath math="x=3" /> ist der Wert <InlineMath math="{}^{2}\log(1+1)=1" />, also gehört <InlineMath math="x=3" /> dazu. Für <InlineMath math="x=\frac13" /> ist das Argument <InlineMath math="-1+1=0" />, und <InlineMath math="{}^{2}\log0" /> existiert nicht, also gehört <InlineMath math="x=\frac13" /> nicht dazu. Für <InlineMath math="x=1" /> in der Mitte ist der Wert <InlineMath math="{}^{2}\log1=0\le1" />.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 - <InlineMath math="\frac13\le x\le3" /> nimmt <InlineMath math="x=\frac13" /> mit, obwohl der Logarithmus dort nicht existiert.
 - <InlineMath math="0<x\le3" /> verwendet nur die Bedingung <InlineMath math="x>0" /> aus <InlineMath math="g" /> und **vergisst die Bedingung des äußeren Logarithmus**.
-- <InlineMath math="0<x\le7" /> entsteht, wenn du die Reihenfolge der Verkettung umdrehst, <InlineMath math="g\big(f^{-1}(x)\big)={}^{3}\log\left({}^{2}\log(x+1)\right)\le1" />.
+- <InlineMath math="0<x\le7" /> entsteht, wenn du die Reihenfolge der Verkettung umdrehst, <InlineMath math="{}^{3}\log\left({}^{2}\log(x+1)\right)\le1" />.
 - <InlineMath math="1<x\le81" /> entsteht, wenn du die Umkehrfunktion falsch als <InlineMath math="{}^{2}\log x-1" /> schreibst, dann wird die Ungleichung zu <InlineMath math="{}^{2}\log\left({}^{3}\log x\right)\le2" />.
 
-Die Lösungsmenge besteht also aus allen <InlineMath math="x" /> mit <InlineMath math="\frac13<x\le3" />.
+# Antwort
+
+**Die Ungleichung <InlineMath math="(f^{-1}\circ g)(x)\le1" /> gilt genau für alle <InlineMath math="x" /> mit <InlineMath math="\frac13<x\le3" />**.

@@ -1,0 +1,88 @@
+export const metadata = {
+  title: "Hambatan dan Hambatan Jenis Kawat",
+  description:
+    "Lihat bagaimana panjang, tebal, bahan, dan suhu menentukan hambatan kawat, hitung hambatannya dengan hambatan jenis, dan kenali superkonduktor tanpa hambatan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Listrik",
+};
+
+## Asal Hambatan pada Kawat
+
+**Hambatan** mengukur seberapa kuat sebuah komponen menahan arus yang melewatinya, jadi hambatan adalah beda potensial yang dibutuhkan untuk tiap ampere, <InlineMath math="R = V/I" />. Untuk kawat yang seragam, hambatannya bergantung pada empat hal: **panjang, luas penampang, jenis bahan, dan suhu**. Tiga yang pertama bergabung dalam satu rumus:
+
+<BlockMath math="R = \frac{\rho l}{A}" />
+
+Di sini <InlineMath math="l" /> adalah panjang dalam meter, <InlineMath math="A" /> luas penampang dalam meter persegi, dan <InlineMath math="\rho" /> adalah **hambatan jenis** bahan dalam ohm meter. Lab kawat nanti memanjangkan dan menebalkan kawat nikrom, jadi kamu bisa melihat hambatannya mengikuti rumus ini.
+
+Dari mana hambatan muncul? Elektron bebas yang bergeser di dalam logam terus menabrak atom logam yang bergetar. Setiap tabrakan menyerahkan sebagian energi elektron ke atom, itulah sebabnya kawat yang dialiri arus **menjadi hangat**.
+
+## Bentuk dan Bahan Kawat
+
+Setiap faktor mengubah berapa kali elektron bertabrakan selama perjalanannya, atau berapa banyak jalur yang bisa dilewati berdampingan. **Panjang dan tebal kawat menggambarkan bentuknya**, sedangkan hambatan jenis dan suhu menggambarkan bahannya.
+
+### Kawat Panjang dan Tebal
+
+Kawat yang lebih panjang seperti lorong yang lebih panjang: setiap elektron bertemu lebih banyak atom di jalan, jadi **panjang dua kali lipat membuat hambatan dua kali lipat**. Kawat yang lebih tebal seperti lorong yang lebih lebar dengan lebih banyak lajur berdampingan, jadi lebih banyak muatan bisa lewat sekaligus.
+
+Tebal kawat bekerja lewat luas penampang. Luas sebanding dengan kuadrat diameter, <InlineMath math="A = \pi d^2/4" />, sehingga diameter dua kali lipat membuat luasnya empat kali lebih besar dan hambatannya tinggal seperempat.
+
+> Hambatan kawat berbanding lurus dengan panjangnya dan berbanding terbalik dengan kuadrat diameternya.
+
+Apa yang terjadi jika kawat kedua dua kali lebih panjang sekaligus dua kali lebih tebal? Ubah kedua perbandingan di lab dan bandingkan kedua bacaan pada sumber tegangan yang sama.
+
+<WireResistanceLab
+  title={<>Membandingkan Dua Kawat Nikrom pada Tegangan Sama</>}
+  description={
+    <>
+      Kawat kedua dua kali lebih panjang dan berdiameter dua kali lebih besar
+      daripada kawat pertama pada sumber tegangan yang sama.
+    </>
+  }
+  labels={{
+    diameter: <>Diameter kawat kedua</>,
+    diameterName: "Diameter kawat kedua",
+    length: <>Panjang kawat kedua</>,
+    lengthName: "Panjang kawat kedua",
+    power: <>Perbandingan daya</>,
+    resistance: <>Perbandingan hambatan</>,
+    viewLabel: "Dua kawat nikrom pada satu sumber tegangan",
+  }}
+  diameterRatio={2}
+  lengthRatio={2}
+/>
+
+Panjang dua kali dibagi luas empat kali menyisakan **hambatan setengahnya**. Pada tegangan yang sama, hambatan setengahnya menarik arus dua kali lipat, jadi kawat kedua melepas daya dua kali lipat dan terasa lebih panas.
+
+### Jenis Bahan dan Suhu
+
+Hambatan jenis adalah sifat bahan, bukan sifat bentuk kawat. Tembaga memiliki hambatan jenis <InlineMath math="1{,}72 \times 10^{-8}\ \Omega\text{ m}" />, sedangkan nikrom <InlineMath math="1{,}00 \times 10^{-6}\ \Omega\text{ m}" />, kira-kira <InlineMath math="58" /> kali lebih besar. Itulah sebabnya **tembaga dipakai untuk mengalirkan arus ke pemanas**, sedangkan nikrom menjadi elemen panas di dalamnya.
+
+Saat logam dipanaskan, atomnya bergetar lebih kuat, jadi elektron lebih sering bertabrakan dan **hambatan logam naik seiring suhu**. Dalam soal hambatan, kawat dianggap bersuhu tetap kecuali soalnya menyebut lain.
+
+## Hambatan Jenis dalam Hitungan
+
+Pakai rumusnya dengan semua besaran dalam satuan SI. Kesalahan yang paling sering adalah membiarkan luas dalam milimeter persegi, sehingga jawabannya sejuta kali terlalu besar.
+
+**Kabel tembaga.** Sebuah kawat tembaga panjangnya <InlineMath math="10\text{ m}" /> dengan luas penampang <InlineMath math="1{,}0 \times 10^{-6}\text{ m}^2" />. Substitusikan langsung:
+
+<BlockMath math="R = \frac{\rho l}{A} = \frac{(1{,}72 \times 10^{-8})(10)}{1{,}0 \times 10^{-6}} = 0{,}17\ \Omega" />
+
+Nilai sekecil itu menjadi alasan kabel rumah memakai tembaga: kabelnya hampir tidak membuang tegangan sumber.
+
+**Elemen nikrom.** Sebuah kawat nikrom panjangnya <InlineMath math="0{,}50\text{ m}" /> dengan diameter <InlineMath math="0{,}40\text{ mm}" />. Ubah dulu diameternya ke meter, cari luasnya, lalu hambatannya:
+
+<MathContainer>
+<BlockMath math="A = \frac{\pi d^2}{4} = \frac{\pi (0{,}40 \times 10^{-3})^2}{4} = 1{,}26 \times 10^{-7}\text{ m}^2" />
+<BlockMath math="R = \frac{(1{,}00 \times 10^{-6})(0{,}50)}{1{,}26 \times 10^{-7}} = 3{,}98\ \Omega" />
+</MathContainer>
+
+Cek dengan menjalankan rumusnya terbalik. Hambatan dikali luas lalu dibagi panjang harus kembali menjadi **hambatan jenis nikrom**:
+
+<BlockMath math="\rho = \frac{RA}{l} = \frac{3{,}98 \times 1{,}26 \times 10^{-7}}{0{,}50} = 1{,}00 \times 10^{-6}\ \Omega\text{ m}" />
+
+## Bahan Tanpa Hambatan
+
+Dinginkan bahan tertentu cukup jauh, maka hambatannya tidak sekadar mengecil, tetapi **tiba-tiba turun menjadi nol** di bawah **suhu kritis**. Heike Kamerlingh Onnes pertama kali mengamatinya pada 1911, saat raksa kehilangan seluruh hambatannya di sekitar <InlineMath math="4{,}2\text{ K}" />, kira-kira <InlineMath math="-269^\circ\text{C}" />.
+
+Arus yang dimulai di cincin superkonduktor terus mengalir tanpa baterai, karena tidak ada energi yang hilang lewat tabrakan. Pemindai MRI di rumah sakit memakai kumparan superkonduktor untuk menghasilkan medan magnet yang sangat kuat dan stabil. Kendalanya ada pada pendinginan: kebanyakan superkonduktor butuh helium cair atau nitrogen cair agar tetap di bawah suhu kritisnya.

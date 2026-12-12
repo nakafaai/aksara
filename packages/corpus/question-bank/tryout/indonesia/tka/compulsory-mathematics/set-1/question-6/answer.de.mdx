@@ -1,4 +1,22 @@
-# Der Definitionsbereich der Verkettung
+# Gegeben
+
+Die beiden Funktionen enthalten eine **reelle Konstante <InlineMath math="k" />**, und <InlineMath math="f" /> **nimmt nur Eingaben <InlineMath math="x\ge0" /> an**.
+
+<BlockMath math="f(x)=x^2-6x+5,\ x\ge0\qquad g(x)=3x+k,\ x\in\mathbb{R}" />
+
+Die Funktion <InlineMath math="f\circ g" /> ist nur für die <InlineMath math="x" /> definiert, für die <InlineMath math="g(x)" /> im Definitionsbereich von <InlineMath math="f" /> liegt, während <InlineMath math="g\circ f" /> für <InlineMath math="x\ge0" /> definiert ist.
+
+# Gesucht
+
+Die Aussage, die für jeden Wert von <InlineMath math="k" /> sicher richtig ist.
+
+# Lösung
+
+> Solange die innere Funktion den ganzen Definitionsbereich der äußeren überstreicht, liefert die Verkettung genau dieselben Werte wie die äußere Funktion, also bleibt ihr Minimum gleich, auch wenn seine Lage wandert.
+
+Stell dir eine Rutsche auf dem Spielplatz vor, die nach links oder rechts versetzt wird. Ihre Lage ändert sich, aber ihr tiefster Punkt bleibt gleich hoch. **Ein anderes <InlineMath math="k" /> versetzt nur die Rutsche <InlineMath math="f\circ g" />**, also such die Größe, die nicht mitwandert.
+
+## Der Definitionsbereich der Verkettung
 
 Das Wort **pasti** (sicher) heißt, dass die Aussage für jeden Wert von <InlineMath math="k" /> gelten muss. Ein einziger Wert von <InlineMath math="k" />, für den sie falsch ist, reicht zum Verwerfen.
 
@@ -8,9 +26,9 @@ Fang mit dem Definitionsbereich an. Die Funktion <InlineMath math="f" /> nimmt n
 
 Der Definitionsbereich von <InlineMath math="f\circ g" /> verschiebt sich also mit <InlineMath math="k" />. Der von <InlineMath math="g\circ f" /> bleibt dagegen <InlineMath math="x\ge0" />.
 
-# Das Minimum von f nach g
+## Das Minimum von f nach g
 
-Am saubersten betrachtest du <InlineMath math="u=g(x)" /> als Eingabe von <InlineMath math="f" />. Wenn <InlineMath math="x" /> den ganzen Bereich <InlineMath math="x\ge-\frac{k}{3}" /> durchläuft, durchläuft <InlineMath math="u=3x+k" /> **jede Zahl <InlineMath math="u\ge0" />**, also genau den Definitionsbereich von <InlineMath math="f" />. Damit liefert <InlineMath math="f\circ g" /> genau dieselben Werte wie <InlineMath math="f" />.
+Am saubersten betrachtest du <InlineMath math="u=g(x)" /> als Eingabe von <InlineMath math="f" />. Wenn <InlineMath math="x" /> den ganzen Definitionsbereich von <InlineMath math="f\circ g" /> durchläuft, durchläuft <InlineMath math="u=3x+k" /> **jede Zahl <InlineMath math="u\ge0" />**, also genau den Definitionsbereich von <InlineMath math="f" />. Damit liefert <InlineMath math="f\circ g" /> genau dieselben Werte wie <InlineMath math="f" />.
 
 <BlockMath math="f(u)=(u-3)^2-4,\qquad u\ge0" />
 
@@ -18,7 +36,7 @@ Der kleinste Wert ist <InlineMath math="-4" /> bei <InlineMath math="u=3" />, un
 
 <BlockMath math="3x+k=3\iff x=1-\frac{k}{3}" />
 
-Diese Stelle liegt immer im Definitionsbereich, weil <InlineMath math="1-\frac{k}{3}>-\frac{k}{3}" /> ist. Also ist **das Minimum von <InlineMath math="f\circ g" /> für jedes <InlineMath math="k" /> gleich <InlineMath math="-4" />**, nur seine Lage wandert.
+Diese Stelle liegt immer im Definitionsbereich, weil sie genau <InlineMath math="1" /> Einheit rechts von seinem Rand liegt. Also ist **das Minimum von <InlineMath math="f\circ g" /> für jedes <InlineMath math="k" /> gleich <InlineMath math="-4" />**, nur seine Lage wandert.
 
 Die Tabelle prüft einige Werte von <InlineMath math="k" />:
 
@@ -65,11 +83,17 @@ Zeichne <InlineMath math="f\circ g" /> für die drei Werte von <InlineMath math=
   }}
 />
 
-# Warum die anderen Aussagen nicht sicher sind
+Alle drei Tiefpunkte der Bögen liegen auf derselben Höhe <InlineMath math="-4" />, obwohl ihre waagerechte Lage verschieden ist. **Mit <InlineMath math="k" /> ändert sich nur die Lage, nicht der kleinste Wert**.
 
-- Der Definitionsbereich von <InlineMath math="f\circ g" /> ist <InlineMath math="x\ge-\frac{k}{3}" />, also gleich <InlineMath math="x\ge0" /> **nur für <InlineMath math="k=0" />**. Für <InlineMath math="k=8" /> ist er <InlineMath math="x\ge-\frac{8}{3}" />.
-- <InlineMath math="(g\circ f)(x)=3f(x)+k" />. Die äußere Funktion multipliziert und verschiebt die Werte, das Minimum ist also <InlineMath math="3(-4)+k=k-12" />. Das ist nur für <InlineMath math="k=8" /> gleich <InlineMath math="-4" />.
+## Aussagen die nur für ein k stimmen
+
+Jede andere Option stimmt für einen bestimmten Wert von <InlineMath math="k" />, aber das Wort sicher verlangt, dass sie für jedes <InlineMath math="k" /> gilt.
+
+- Der linke Rand des Definitionsbereichs von <InlineMath math="f\circ g" /> wandert mit <InlineMath math="k" /> und ist **nur für <InlineMath math="k=0" /> gleich <InlineMath math="0" />**. Für <InlineMath math="k=8" /> beginnt der Bereich bei <InlineMath math="-\frac{8}{3}" />.
+- Die äußere Funktion <InlineMath math="g" /> multipliziert die Werte von <InlineMath math="f" /> mit <InlineMath math="3" /> und addiert <InlineMath math="k" />, das Minimum von <InlineMath math="g\circ f" /> ist also <InlineMath math="k-12" />. Das ist nur für <InlineMath math="k=8" /> gleich <InlineMath math="-4" />.
 - Der Graph schneidet die <InlineMath math="y" />-Achse, wenn <InlineMath math="x=0" /> im Definitionsbereich liegt, also für <InlineMath math="k\ge0" />. Für <InlineMath math="k=-6" /> ist der Bereich <InlineMath math="x\ge2" />, und der Graph erreicht die <InlineMath math="y" />-Achse nie.
-- Das Minimum von <InlineMath math="f\circ g" /> liegt bei <InlineMath math="x=1-\frac{k}{3}" />. Die Zahl <InlineMath math="3" /> ist der Scheitel von <InlineMath math="f" />, und die innere Funktion verschiebt ihn. Bei <InlineMath math="x=3" /> liegt es nur für <InlineMath math="k=-6" />.
+- Das Minimum von <InlineMath math="f\circ g" /> liegt an der oben gefundenen Stelle, und diese wandert mit <InlineMath math="k" />. Die Zahl <InlineMath math="3" /> ist der Scheitel von <InlineMath math="f" />, und die innere Funktion verschiebt ihn. Bei <InlineMath math="x=3" /> liegt es nur für <InlineMath math="k=-6" />.
 
-Sicher richtig ist also, dass das Minimum von <InlineMath math="f\circ g" /> gleich <InlineMath math="-4" /> ist.
+# Antwort
+
+**Das Minimum von <InlineMath math="f\circ g" /> ist für jeden Wert von <InlineMath math="k" /> gleich <InlineMath math="-4" />**, nur die Lage dieses Minimums wandert.

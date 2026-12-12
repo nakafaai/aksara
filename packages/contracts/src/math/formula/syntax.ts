@@ -65,7 +65,6 @@ export const FormulaVariableSchema = Schema.Literals([
   "y",
   "z",
 ]);
-export type FormulaVariable = typeof FormulaVariableSchema.Type;
 
 /**
  * A slider parameter's name: one lowercase Latin letter that is neither a

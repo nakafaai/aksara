@@ -1,27 +1,73 @@
-# A pure substance freezes at one temperature, an impure one over a range
+# Given
 
-A flat stretch on a cooling curve is freezing at a fixed temperature. **A short dip before it is supercooling**, and a curve that only bends without a flat stretch belongs to an impure sample.
+Copper has <InlineMath math="A_r=63.5" /> and **only two isotopes, <InlineMath math="^{63}\text{Cu}" /> and <InlineMath math="^{65}\text{Cu}" />**. **<InlineMath math="15.9\text{ g}" /> of copper(II) oxide** is heated in **<InlineMath math="3.60\text{ dm}^3" /> of hydrogen** until the hydrogen is used up. The copper formed goes into <InlineMath math="100\text{ cm}^3" /> of <InlineMath math="2.20\text{ mol dm}^{-3}" /> silver nitrate until **one reactant is used up**. The molar volume is <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Asked
+
+The percentage of copper atoms that are <InlineMath math="^{63}\text{Cu}" />, the mass of silver formed, and the mass of copper left unreacted.
+
+# Solution
+
+Think of a relay race in which each runner can carry only what the previous runner handed over. The copper that reaches the silver nitrate is only what the hydrogen managed to make, so **each stage starts from what the stage before it really produced**.
+
+> In a reaction chain, look for the limiting reactant again at every stage, because the excess left behind in one stage never moves on to the next.
+
+## Splitting the two isotopes
+
+Let <InlineMath math="x" /> be the fraction of copper-63. The mean <InlineMath math="63.5" /> sits **a quarter of the way from <InlineMath math="63" /> to <InlineMath math="65" />**, so the lighter isotope must dominate:
+
+<BlockMath math="\begin{aligned}
+63x+65(1-x)&=63.5\\
+65-2x&=63.5\\
+x&=0.750
+\end{aligned}" />
+
+Three copper atoms in four are copper-63, which is <InlineMath math="75.0\%" />.
+
+## Hydrogen limits the copper
+
+Turn the oxide and the gas into moles. One hydrogen molecule reduces one copper(II) oxide, and **the hydrogen is the smaller amount**:
+
+<BlockMath math="\begin{aligned}
+n(\text{CuO})&=\frac{15.9}{79.5}=0.200\text{ mol}\\
+n(\text{H}_2)&=\frac{3.60}{24}=0.150\text{ mol}\\
+n(\text{Cu})&=n(\text{H}_2)=0.150\text{ mol}
+\end{aligned}" />
+
+So <InlineMath math="0.0500\text{ mol}" /> of black oxide is never reduced, and only <InlineMath math="0.150\text{ mol}" /> of copper moves on to the silver nitrate.
+
+## Silver ions limit the displacement
+
+Each copper atom needs two silver ions. The copper would need <InlineMath math="0.300\text{ mol}" />, but the solution holds only <InlineMath math="0.220\text{ mol}" />, so **the silver ions run out first**:
+
+<BlockMath math="\begin{aligned}
+n(\text{Ag}^+)&=2.20\times0.100=0.220\text{ mol}\\
+m(\text{Ag})&=0.220\times108=23.8\text{ g}\\
+n(\text{Cu})_{\text{used}}&=\frac{0.220}{2}=0.110\text{ mol}\\
+m(\text{Cu})'&=(0.150-0.110)\times63.5=2.54\text{ g}
+\end{aligned}" />
+
+The chart tracks the metals on the bench at each stage. Follow the copper line as it rises after the hydrogen, then drops when the silver appears.
 
 <Chart
-  title={<>Cooling Curves of Pure Q and Impure Q</>}
-  categories={["Minute 0", "Minute 1", "Minute 2", "Minute 3", "Minute 4", "Minute 5", "Minute 6", "Minute 7", "Minute 8", "Minute 9", "Minute 10", "Minute 11"]}
+  title={<>Metals on the bench at each stage</>}
+  description={<>Copper appears when the hydrogen is used up, then most of it turns into silver once the silver ions run out.</>}
+  categories={["Before heating", "After the hydrogen", "After the silver nitrate"]}
   series={[
-    { label: "Pure Q", mark: "line", values: [95, 90, 85, 81, 78, 80, 80, 80, 80, 80, 74, 68] },
-    { label: "Q with an impurity", mark: "line", values: [95, 90, 84, 79, 76, 75, 74, 73, 72, 70, 66, 61] },
+    { label: "Copper metal", mark: "line", values: [0.0, 9.53, 2.54] },
+    { label: "Silver metal", mark: "line", values: [0.0, 0.0, 23.8] },
   ]}
-  valueLabel="Temperature (°C)"
-  description={<>Temperatures at minutes <InlineMath math="0" /> to <InlineMath math="11" />. Pure Q: <InlineMath math="95" />, <InlineMath math="90" />, <InlineMath math="85" />, <InlineMath math="81" />, <InlineMath math="78" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="74" />, <InlineMath math="68^\circ\text{C}" />. Q with an impurity: <InlineMath math="95" />, <InlineMath math="90" />, <InlineMath math="84" />, <InlineMath math="79" />, <InlineMath math="76" />, <InlineMath math="75" />, <InlineMath math="74" />, <InlineMath math="73" />, <InlineMath math="72" />, <InlineMath math="70" />, <InlineMath math="66" />, <InlineMath math="61^\circ\text{C}" />.</>}
+  valueLabel="Mass (g)"
 />
 
-- I is wrong: pure Q dips to <InlineMath math="78^\circ\text{C}" /> at minute <InlineMath math="4" /> before crystals form, then rises to <InlineMath math="80^\circ\text{C}" /> and holds. Its freezing point is <InlineMath math="80^\circ\text{C}" />.
-- II is correct: on the plateau, particles releasing heat as they attract each other into the solid replace the heat lost, so the temperature holds.
-- III is correct: impure Q never holds a constant temperature. It slopes slowly from about <InlineMath math="76" /> to <InlineMath math="72^\circ\text{C}" />, below <InlineMath math="80^\circ\text{C}" />, so it freezes over a lower range.
-- IV is wrong: a constant temperature means the average kinetic energy of the particles stays the same.
+The copper line ends at <InlineMath math="2.54\text{ g}" />, not at zero, because **the silver ions were gone before the copper was**. The silver line stops at <InlineMath math="23.8\text{ g}" /> for the same reason.
 
-So II and III are correct.
+## Slips at each stage of the chain
 
-# Why the other options are wrong
+- <InlineMath math="25.0\%" /> gives **the share of copper-65**, the heavier and rarer isotope.
+- <InlineMath math="32.4\text{ g}" /> with <InlineMath math="0\text{ g}" /> of copper lets **all the copper react**, which would need <InlineMath math="0.300\text{ mol}" /> of silver ions, more than the solution holds.
+- <InlineMath math="16.2\text{ g}" /> with <InlineMath math="0\text{ g}" /> frees **one silver atom per copper atom**, but each copper atom gives away two electrons and frees two silver atoms.
 
-- I and III only accepts I, **reading the supercooling dip as the freezing point**.
-- I, II and IV only accepts I and IV and misses what the impurity does.
-- III and IV only accepts IV, which contradicts the constant temperature on the plateau.
+# Answer
+
+**<InlineMath math="75.0\%" /> of copper atoms are <InlineMath math="^{63}\text{Cu}" />**, **<InlineMath math="23.8\text{ g}" /> of silver** forms, and **<InlineMath math="2.54\text{ g}" /> of copper** is left unreacted.

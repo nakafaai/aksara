@@ -1,6 +1,16 @@
-You're looking for the largest number of patients who can be served. Each patient served uses a different bag, so **the number of patients served can't be more than the number of bags that are actually useful**. Here's the plan: find which bags are useful, count that upper limit, then show a way to hand out the bags that reaches it.
+# Given
 
-# Bags that suit each patient
+All <InlineMath math="40" /> blood bags are sent to a hospital under a **one-bag-per-patient rule**. There are <InlineMath math="35" /> waiting patients: <InlineMath math="3" /> <InlineMath math="\mathrm{O}^-" />, <InlineMath math="3" /> <InlineMath math="\mathrm{A}^-" />, <InlineMath math="1" /> <InlineMath math="\mathrm{B}^-" />, <InlineMath math="16" /> <InlineMath math="\mathrm{O}^+" />, and <InlineMath math="12" /> <InlineMath math="\mathrm{A}^+" />.
+
+# Asked
+
+At most how many patients can receive compatible blood?
+
+# Solution
+
+> Identify which bags can actually match any waiting patient to get an upper bound, then construct one explicit assignment that achieves that exact count.
+
+## Bags that suit each patient
 
 Combine the ABO rule and the rhesus rule for each waiting patient group:
 
@@ -14,7 +24,7 @@ Combine the ABO rule and the rhesus rule for each waiting patient group:
 
 Several patient groups need O bags at the same time. So **one O bag can't be counted twice** for two different patient groups.
 
-# An upper limit from the useful bags
+## An upper limit from the useful bags
 
 No patient is B positive or AB, so the <InlineMath math="\mathrm{B}^+" />, <InlineMath math="\mathrm{AB}^+" /> and <InlineMath math="\mathrm{AB}^-" /> bags are no use. A <InlineMath math="\mathrm{B}^-" /> bag only suits the <InlineMath math="\mathrm{B}^-" /> patient, and there's only one, so **at most one of the two** <InlineMath math="\mathrm{B}^-" /> bags gets used. The bags that could be used are:
 
@@ -22,7 +32,7 @@ No patient is B positive or AB, so the <InlineMath math="\mathrm{B}^+" />, <Inli
 
 So at most <InlineMath math="27" /> patients can be served.
 
-# A way to reach the limit
+## A way to reach the limit
 
 Now show that <InlineMath math="27" /> really can be reached:
 
@@ -32,7 +42,11 @@ Now show that <InlineMath math="27" /> really can be reached:
 - Fourteen <InlineMath math="\mathrm{O}^+" /> bags to fourteen <InlineMath math="\mathrm{O}^+" /> patients.
 - Nine <InlineMath math="\mathrm{A}^+" /> bags to nine <InlineMath math="\mathrm{A}^+" /> patients.
 
-**Every one of these matches**, and the total is <InlineMath math="2+1+1+14+9=27" /> patients. Check it from the patients' side: the ones left waiting are one <InlineMath math="\mathrm{O}^-" />, two <InlineMath math="\mathrm{A}^-" />, two <InlineMath math="\mathrm{O}^+" /> and three <InlineMath math="\mathrm{A}^+" /> patients, that's <InlineMath math="8" /> people. Out of <InlineMath math="35" /> patients, <InlineMath math="35-8=27" /> are served, a match.
+**Every one of these matches**, giving this total number of patients served:
+
+<BlockMath math="2+1+1+14+9=27" />
+
+Check it from the patients' side: the ones left waiting are one <InlineMath math="\mathrm{O}^-" />, two <InlineMath math="\mathrm{A}^-" />, two <InlineMath math="\mathrm{O}^+" /> and three <InlineMath math="\mathrm{A}^+" /> patients, that's <InlineMath math="8" /> people. Out of <InlineMath math="35" /> patients, <InlineMath math="35-8=27" /> are served, a match.
 
 The chart below compares the patients waiting with the patients served under that hand-out. **Each group is served by as many bags as its own group has**, except <InlineMath math="\mathrm{O}^-" />, which uses both <InlineMath math="\mathrm{O}^-" /> bags.
 
@@ -48,8 +62,16 @@ The chart below compares the patients waiting with the patients served under tha
   valueLabel="Patients"
 />
 
-# Common wrong answers
+The remaining gaps across the bar pairs add up to exactly <InlineMath math="8" /> unserved patients, since every usable bag has already been assigned.
 
-If you count each patient group separately, letting the <InlineMath math="\mathrm{O}^+" /> patients use all <InlineMath math="16" /> O bags and the <InlineMath math="\mathrm{A}^+" /> patients use the same O bags again, you get <InlineMath math="2+3+1+16+12=34" />. That's too big because **the O bags get used more than once**. The answer <InlineMath math="35" /> assumes every patient is served, but only <InlineMath math="27" /> bags are useful.
+## Common wrong answers
 
-So at most <InlineMath math="27" /> patients can receive suitable blood.
+If you count each patient group separately, letting the <InlineMath math="\mathrm{O}^+" /> patients use all <InlineMath math="16" /> O bags and the <InlineMath math="\mathrm{A}^+" /> patients use the same O bags again, you get:
+
+<BlockMath math="2+3+1+16+12=34" />
+
+That's too big because **the O bags get used more than once**. The answer <InlineMath math="35" /> assumes every patient is served, but only <InlineMath math="27" /> bags are useful.
+
+# Answer
+
+**At most <InlineMath math="27" /> patients can receive compatible blood**.

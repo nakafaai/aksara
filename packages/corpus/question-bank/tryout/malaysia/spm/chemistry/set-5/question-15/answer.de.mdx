@@ -1,26 +1,72 @@
-# Jede Formeleinheit gibt zwei Hydroxidionen, und hundertfaches Verdünnen senkt den pH um zwei
+# Gegeben
 
-Bariumhydroxid gibt **zwei Hydroxidionen pro Formeleinheit** ab, also ist die Hydroxidkonzentration doppelt so groß wie die der Lösung. <InlineMath math="10{,}0\text{ cm}^3" /> auf <InlineMath math="1000\text{ cm}^3" /> zu verdünnen macht sie hundertmal schwächer, was den pOH um zwei hebt.
+Bariumhydroxid, <InlineMath math="\text{Ba(OH)}_2" />, und Natriumhydroxid sind **starke Laugen, die vollständig dissoziieren**.
 
-<Chart
-  title={<>pH vor und nach dem Verdünnen</>}
-  description={<>Der pH ist <InlineMath math="12{,}7" /> vorher und <InlineMath math="10{,}7" /> nach dem hundertfachen Verdünnen.</>}
-  bars="apart"
-  categories={["Vorher", "Nachher"]}
-  series={[
-    { label: "pH", mark: "bar", values: [12.7, 10.7] },
-  ]}
-  valueLabel="pH"
-/>
+- Lösung X: <InlineMath math="1{,}71\text{ g}" /> Bariumhydroxid in <InlineMath math="200\text{ cm}^3" /> Lösung.
+- Lösung Y: <InlineMath math="0{,}0400\text{ g}" /> Natriumhydroxid in <InlineMath math="1{,}00\text{ dm}^3" /> Lösung.
+- **<InlineMath math="50{,}0\text{ cm}^3" /> X werden mit <InlineMath math="50{,}0\text{ cm}^3" /> Y gemischt**, und der pH ergibt sich, wenn man den pOH, den negativen Logarithmus der Hydroxidionenkonzentration, von <InlineMath math="14" /> abzieht.
+- Relative Atommassen: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Na}=23" />, <InlineMath math="\text{Ba}=137" />.
+
+# Gesucht
+
+Der pH von X, der pH von Y und der pH der Mischung.
+
+# Lösung
+
+Gieß eine Tasse starken Sirup und eine Tasse sehr dünnen Sirup in eine Kanne. Wie süß die Kanne ist, ergibt sich aus **dem gesamten Zucker, verteilt auf die ganze Kanne**, nicht aus dem Mittelwert der Etiketten auf den beiden Tassen.
+
+> Jedes Bariumhydroxid setzt zwei Hydroxidionen frei, und gemischte Lösungen verbindet man, indem man die Stoffmengen der Ionen über das Gesamtvolumen addiert, nie durch Mitteln von pH-Werten.
+
+## Lösung X trägt zwei Hydroxidionen pro Einheit
+
+**Jedes Bariumhydroxid setzt zwei Hydroxidionen frei**, also verdopple die Konzentration, bevor du den Logarithmus nimmst:
 
 <BlockMath math="\begin{aligned}
-[\text{OH}^-]&=2\fach0{,}025=0{,}050\text{ mol dm}^{-3}\Rightarrow\text{pOH}=1{,}30,\ \text{pH}=12{,}7\\
-\text{Verdünnung}&:\ \tfrac{1000}{10{,}0}=100\ \text{fach}\Rightarrow[\text{OH}^-]=5{,}0\fach10^{-4}\\
-\text{pOH}&=3{,}30\Rightarrow\text{pH}=10{,}7
+n(\text{Ba(OH)}_2)&=\frac{1{,}71}{171}=0{,}0100\text{ mol}\ \Rightarrow\ c=\frac{0{,}0100}{0{,}200}=0{,}0500\text{ mol dm}^{-3}\\
+[\text{OH}^-]&=2\times0{,}0500=0{,}100\text{ mol dm}^{-3}\\
+\text{pOH}&=-\log0{,}100=1{,}0\ \Rightarrow\ \text{pH}=14-1{,}0=13{,}0
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Lösung Y ist ein sehr schwacher Partner
 
-- <InlineMath math="12{,}4" /> rechnet mit einem Hydroxidion pro Formeleinheit.
-- <InlineMath math="11{,}7" /> verdünnt nur zehnfach. **Von <InlineMath math="10{,}0\text{ cm}^3" /> auf <InlineMath math="1000\text{ cm}^3" /> ist hundertfach**.
-- <InlineMath math="1{,}3" /> und <InlineMath math="3{,}3" /> sind die pOH-Werte, nicht der pH einer Lauge.
+Natriumhydroxid setzt ein Hydroxidion pro Einheit frei, und **Y hat pro Liter hundertmal weniger Hydroxidionen als X**:
+
+<BlockMath math="\begin{aligned}
+[\text{OH}^-]&=\frac{0{,}0400/40}{1{,}00}=0{,}00100\text{ mol dm}^{-3}\\
+\text{pOH}&=-\log0{,}00100=3{,}0\ \Rightarrow\ \text{pH}=14-3{,}0=11{,}0
+\end{aligned}" />
+
+## Beim Mischen zählen Ionen im neuen Volumen
+
+Das Diagramm unten vergleicht die Hydroxidionen, die jeder Anteil von <InlineMath math="50{,}0\text{ cm}^3" /> mitbringt. Vergleich den Balken von Y mit dem von X.
+
+<Chart
+  title={<>Hydroxidionen in jedem Anteil</>}
+  description={<>Millimol Hydroxidionen in <InlineMath math="50{,}0\text{ cm}^3" /> X, in <InlineMath math="50{,}0\text{ cm}^3" /> Y und in der Mischung. Y legt nur ein Prozent zu dem dazu, was X mitbringt.</>}
+  bars="apart"
+  categories={["Anteil X", "Anteil Y", "Mischung"]}
+  series={[
+    { label: "Hydroxidionen", mark: "bar", values: [5.0, 0.05, 5.05] },
+  ]}
+  valueLabel="Hydroxidionen (mmol)"
+/>
+
+Y legt nur ein Prozent zu den Ionen aus X dazu, aber **das Volumen verdoppelt sich auf <InlineMath math="100\text{ cm}^3" />**, was die Konzentration fast halbiert:
+
+<BlockMath math="\begin{aligned}
+n(\text{OH}^-)&=0{,}0500\times0{,}100+0{,}0500\times0{,}00100=0{,}00505\text{ mol}\\
+[\text{OH}^-]&=\frac{0{,}00505}{0{,}100}=0{,}0505\text{ mol dm}^{-3}\\
+\text{pH}&=14-(-\log0{,}0505)=14-1{,}30=12{,}7
+\end{aligned}" />
+
+Eine halbierte Hydroxidionenkonzentration hebt den pOH nur um etwa <InlineMath math="0{,}3" />, also sinkt der pH von <InlineMath math="13{,}0" /> auf <InlineMath math="12{,}7" />.
+
+## Abkürzungen mit vertauschten Ionen und Werten
+
+- <InlineMath math="12{,}7" /> für X zählt ein Hydroxidion pro Bariumhydroxid und zieht die Mischung dann auf <InlineMath math="12{,}4" /> herunter.
+- <InlineMath math="12{,}0" /> für die Mischung mittelt die beiden pH-Werte, als brächte **Y so viele Hydroxidionen wie X**.
+- <InlineMath math="13{,}0" /> für die Mischung addiert die Ionen, behält aber <InlineMath math="50{,}0\text{ cm}^3" /> als Volumen und vergisst, dass **sich das Volumen verdoppelt**.
+
+# Antwort
+
+Der pH von X ist **<InlineMath math="13{,}0" />**, der pH von Y ist **<InlineMath math="11{,}0" />**, und der pH der Mischung ist **<InlineMath math="12{,}7" />**.

@@ -1,27 +1,20 @@
-
-
 export const metadata = {
   title: "Vektor Unit daripada Suatu Vektor",
-  description: "Normalkan vektor bukan sifar untuk mendapat vektor unit, kemudian kaitkan magnitud 1 dengan arah dan vektor asas piawai Cartesan.",
+  description:
+    "Normalkan vektor bukan sifar untuk mendapat vektor unit, kemudian kaitkan magnitud 1 dengan arah dan vektor asas piawai Cartesan.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
-  dateModified: "2026-09-12",
+  dateModified: "2026-12-03",
   subject: "Vektor dan Operasinya",
 };
 
-## Mengekalkan Arah dengan Vektor yang Panjangnya Satu
+## Rumus Penormalan Arah
 
-Vektor unit mempunyai panjang atau magnitud <InlineMath math="1 \text{ unit}" />. Vektor ini mewakili arah tanpa membawa magnitud asalnya. Daripada sebarang vektor bukan sifar, kita boleh dapatkan vektor unit dalam arah yang sama dengan <Highlight>membahagi vektor itu dengan panjangnya</Highlight>.
-
-## Rumus Vektor Unit dan Arahnya
-
-Ambil vektor <InlineMath math="\overrightarrow{PQ}" /> dalam sistem koordinat Cartesan. Vektor unit bagi <InlineMath math="\overrightarrow{PQ}" /> ditakrifkan sebagai vektor <InlineMath math="\overrightarrow{PQ}" /> dibahagi dengan panjangnya.
+Vektor unit sentiasa mempunyai panjang tepat <InlineMath math="1 \text{ unit}" />, jadi vektor ini menyatakan arah tulen tanpa membawa saiz asal. Untuk mendapatkan vektor unit yang searah dengan mana-mana vektor bukan sifar <InlineMath math="\overrightarrow{PQ}" />, kamu <Highlight>membahagikan vektor itu dengan panjangnya sendiri</Highlight>:
 
 <BlockMath math="\mathbf{u}_{PQ} = \frac{\overrightarrow{PQ}}{|\overrightarrow{PQ}|}" />
 
-Penyebut <InlineMath math="|\overrightarrow{PQ}|" /> ialah magnitud <InlineMath math="\overrightarrow{PQ}" /> dan mesti **lebih besar daripada sifar**. Vektor sifar tidak mempunyai vektor unit yang sepadan kerana pembahagian dengan sifar tidak tertakrif.
-
-Vektor unit sentiasa menghala ke arah yang sama dengan vektor asal, tetapi panjangnya dinormalkan kepada <InlineMath math="1 \text{ unit}" />.
+Penyebut <InlineMath math="|\overrightarrow{PQ}|" /> mesti **lebih besar daripada sifar**. Vektor sifar tidak mempunyai vektor unit kerana pembahagian dengan sifar tidak tertakrif, manakala setiap vektor bukan sifar dapat dinormalkan kepada panjang satu.
 
 <MathVisual
   title={<>Vektor dan Vektor Unit</>}
@@ -45,27 +38,28 @@ Vektor unit sentiasa menghala ke arah yang sama dengan vektor asal, tetapi panja
   }}
 />
 
-## Mengira Vektor Unit
+Anak panah jingga <InlineMath math="\hat{v}" /> bertindih terus di sepanjang garis <InlineMath math="v" /> dari <InlineMath math="(0, 0)" /> ke <InlineMath math="(3, 4)" />, lalu berhenti pada <InlineMath math="(0.6, 0.8)" /> apabila panjangnya tepat satu.
 
-Membahagi vektor bukan sifar dengan panjangnya mengekalkan **arahnya** dan memberikan panjang satu. Vektor yang asalnya lebih panjang daripada satu menjadi lebih pendek. Vektor yang asalnya lebih pendek daripada satu menjadi lebih panjang.
+> Penormalan tidak memutarkan vektor sedikit pun. Proses ini hanya memendekkan vektor yang lebih panjang daripada satu dan memanjangkan vektor yang lebih pendek daripada satu sehingga panjangnya tepat satu.
 
-1. Kenal pasti vektor asal
-2. Hitung panjang vektor itu
-3. Bahagikan vektor itu dengan panjangnya
+## Langkah Mengira dalam Ruang
 
-Ambil vektor <InlineMath math="\vec{v} = (3, 6, 4)" />.
+Membahagikan vektor bukan sifar dengan panjangnya mengekalkan **arah anak panah** sambil menetapkan panjang kepada satu. Ikuti tiga langkah ini bagi setiap vektor:
 
-Mula-mula, hitung magnitudnya:
+1. Tulis semua komponen vektor asal dengan jelas.
+2. Kira panjang vektor melalui punca kuasa dua bagi hasil tambah kuasa dua komponen.
+3. Bahagikan setiap komponen dengan panjang itu.
+
+Gunakan langkah ini bagi vektor ruang <InlineMath math="\vec{v} = (3, 6, 4)" />. Mula-mula, kira magnitudnya:
 
 <BlockMath math="\begin{aligned} |\vec{v}| &amp;= \sqrt{3^2 + 6^2 + 4^2} \\ &amp;= \sqrt{9 + 36 + 16} \\ &amp;= \sqrt{61} \end{aligned}" />
 
-Kemudian **bahagikan vektor itu dengan magnitud tersebut**:
+Seterusnya **bahagikan setiap komponen dengan magnitud itu**:
 
-<BlockMath math="\hat{v} = \frac{\vec{v}}{|\vec{v}|} = \frac{(3, 6, 4)}{\sqrt{61}}" />
-
-Maka, vektor unitnya ialah:
-
-<BlockMath math="\hat{v} = \left(\frac{3}{\sqrt{61}}, \frac{6}{\sqrt{61}}, \frac{4}{\sqrt{61}}\right)" />
+<MathContainer>
+  <BlockMath math="\hat{v} = \frac{\vec{v}}{|\vec{v}|} = \frac{(3, 6, 4)}{\sqrt{61}}" />
+  <BlockMath math="\hat{v} = \left(\frac{3}{\sqrt{61}}, \frac{6}{\sqrt{61}}, \frac{4}{\sqrt{61}}\right)" />
+</MathContainer>
 
 <ContentBlock>
   <MathVisual
@@ -96,28 +90,32 @@ Maka, vektor unitnya ialah:
   />
 </ContentBlock>
 
-## Panjang dan Komponen Vektor Unit
+Dalam ruang tiga dimensi, anak panah pendek <InlineMath math="\hat{v}" /> kekal sebaris lurus dengan <InlineMath math="v" />, cuma panjangnya dibahagi dengan <InlineMath math="\sqrt{61}" />.
 
-Ciri yang menentukan vektor unit ialah panjangnya satu, dan ciri ini memaksa satu hubungan antara komponennya. **Jika setiap komponen dikuasaduakan lalu ditambah**, hasilnya ialah satu, dan persamaan itulah yang mengawal langkah daripada sebarang vektor bukan sifar kepada vektor unitnya.
+## Semakan Panjang dan Asas
 
-### Panjang Vektor Unit
+Mempunyai panjang satu mengenakan syarat berangka yang ketat pada setiap komponen vektor unit. **Hasil tambah kuasa dua semua komponennya** mesti bersamaan satu, dan prinsip sama membina tiga paksi piawai ruang.
 
-Vektor unit mempunyai panjang <InlineMath math="1" />. Untuk contoh ini, tambahkan kuasa dua ketiga-tiga koordinat dahulu. Panjang tidak pernah negatif, jadi ambil **punca kuasa dua positif** pada akhirnya.
+### Uji Panjang Sama Satu
+
+Untuk menyemak <InlineMath math="\hat{v}" />, tambahkan dahulu kuasa dua ketiga-tiga koordinat lalu ambil **punca kuasa dua positif** kerana panjang tidak pernah negatif:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} &amp;|\hat{v}|^2 \\ &amp;=\left(\frac{3}{\sqrt{61}}\right)^2+\left(\frac{6}{\sqrt{61}}\right)^2 \\ &amp;\quad+\left(\frac{4}{\sqrt{61}}\right)^2 \\ &amp;=\frac{9+36+16}{61} \\ &amp;=\frac{61}{61} \\ &amp;=1 \end{aligned}" />
   <BlockMath math="|\hat{v}|=\sqrt{1}=1" />
 </MathContainer>
 
-### Vektor Unit pada Paksi Koordinat
+Semakan pantas ini mengesan sebarang kesilapan pengiraan sebelum kamu menggunakan vektor unit pada langkah seterusnya.
 
-Dalam sistem koordinat tiga dimensi, terdapat tiga vektor unit piawai yang menghala di sepanjang **paksi koordinat positif**:
+### Tiga Asas Paksi Ruang
 
-- <InlineMath math="\hat{\imath}" /> ialah vektor unit dalam arah paksi-<InlineMath math="x" /> positif
-- <InlineMath math="\hat{\jmath}" /> ialah vektor unit dalam arah paksi-<InlineMath math="y" /> positif
-- <InlineMath math="\hat{k}" /> ialah vektor unit dalam arah paksi-<InlineMath math="z" /> positif
+Sistem koordinat tiga dimensi mempunyai tiga vektor unit piawai yang sejajar dengan **paksi koordinat positif**:
 
-Setiap vektor dalam <InlineMath math="\mathbb{R}^3" /> boleh dinyatakan sebagai gabungan linear ketiga-tiga vektor unit ini.
+- <InlineMath math="\hat{\imath}" /> menghala di sepanjang paksi-<InlineMath math="x" /> positif.
+- <InlineMath math="\hat{\jmath}" /> menghala di sepanjang paksi-<InlineMath math="y" /> positif.
+- <InlineMath math="\hat{k}" /> menghala di sepanjang paksi-<InlineMath math="z" /> positif.
+
+Setiap vektor dalam <InlineMath math="\mathbb{R}^3" /> boleh dinyatakan secara unik sebagai gabungan linear tiga vektor asas ini.
 
 <MathVisual
   title={<>Vektor Unit Piawai</>}
@@ -144,17 +142,13 @@ Setiap vektor dalam <InlineMath math="\mathbb{R}^3" /> boleh dinyatakan sebagai 
   }}
 />
 
-## Mencatat Arah dengan Vektor Unit
+Ketiga-tiga anak panah bertemu di asalan pada sudut <InlineMath math="90^\circ" /> antara satu sama lain dengan panjang masing-masing satu, membentuk rangka rujukan bagi semua vektor ruang.
 
-Vektor unit **memisahkan arah daripada magnitud**, jadi ia boleh menerangkan arah dengan sendirinya. Dua vektor yang menghala ke arah yang sama berkongsi satu vektor unit, dan ini menjadikan vektor unit cara yang ringkas untuk mencatat arah.
+## Memisahkan Arah pada Daya
 
-### Menunjukkan Arah
+Vektor unit **memisahkan arah daripada magnitud** dalam fizik supaya kita boleh mengendalikan arah daya, halaju, atau pecutan secara berasingan. Katakan suatu daya mempunyai komponen <InlineMath math="3\text{ N}" /> sepanjang paksi-<InlineMath math="x" /> positif dan <InlineMath math="-4\text{ N}" /> sepanjang paksi-<InlineMath math="y" />, dengan tanda negatif menandakan arah bertentangan paksi positif.
 
-Vektor unit mencatat arah dengan magnitud <InlineMath math="1" />. Dalam fizik, vektor unit boleh digunakan untuk menentukan arah sesuatu daya, halaju atau pecutan **secara berasingan daripada magnitud kuantiti itu**.
-
-### Pengiraan dalam Fizik
-
-Katakan suatu daya mempunyai komponen <InlineMath math="3\text{ N}" /> di sepanjang paksi-<InlineMath math="x" /> positif dan komponen <InlineMath math="-4\text{ N}" /> di sepanjang paksi-<InlineMath math="y" />. Tanda negatif menunjukkan arah yang bertentangan dengan paksi positif. **Magnitud daya** diperoleh daripada dua komponen itu:
+Kira magnitud daya dahulu lalu bahagikan untuk mengasingkan arah unitnya:
 
 <MathContainer>
   <BlockMath math="\vec F=(3\hat\imath-4\hat\jmath)\text{ N}" />
@@ -162,6 +156,6 @@ Katakan suatu daya mempunyai komponen <InlineMath math="3\text{ N}" /> di sepanj
   <BlockMath math="\hat F=\frac{\vec F}{|\vec F|}=\frac35\hat\imath-\frac45\hat\jmath" />
 </MathContainer>
 
-Vektor unit tidak mempunyai unit newton kerana unit pada pengangka dan penyebut saling membatalkan. Mendarab arah itu dengan magnitud daya mengembalikan komponen asal:
+Vektor unit <InlineMath math="\hat F" /> tidak mempunyai unit newton kerana unit pada pengangka dan penyebut saling menghapus. Mendarab arah tulen itu semula dengan <InlineMath math="5\text{ N}" /> mengembalikan vektor daya asal:
 
 <BlockMath math="5\text{ N}\left(\frac35\hat\imath-\frac45\hat\jmath\right)=(3\hat\imath-4\hat\jmath)\text{ N}" />

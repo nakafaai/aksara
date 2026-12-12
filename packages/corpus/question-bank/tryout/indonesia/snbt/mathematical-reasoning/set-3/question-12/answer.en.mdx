@@ -1,10 +1,24 @@
-You need the total harvest of both schedules over <InlineMath math="0\le t\le24" />, then the difference. The key is that **the original schedule can wipe out a small culture before it has time to grow**, while the new schedule gives it longer to grow.
+# Given
 
-# The original schedule
+- **Starting population** is <InlineMath math="20" /> million cells, doubling every hour under a <InlineMath math="960" /> million cell tank cap over <InlineMath math="0\le t\le24" />.
+- **Original schedule**: harvest <InlineMath math="200" /> million cells every <InlineMath math="3" /> hours (or all cells if at most <InlineMath math="200" /> million remain, ending the culture).
+- **New schedule**: harvest <InlineMath math="400" /> million cells every <InlineMath math="6" /> hours (or all cells if at most <InlineMath math="400" /> million remain, ending the culture).
+
+# Asked
+
+How many million cells is the total harvest under the new schedule minus the total harvest under the original schedule over <InlineMath math="0\le t\le24" />?
+
+# Solution
+
+> Stretching the harvest interval from three hours to six hours saves a small culture so it can fill the tank instead of getting wiped out on the first harvest.
+
+Find the total harvest of both schedules over <InlineMath math="0\le t\le24" />, then subtract. The key is that **the original schedule can wipe out a small culture before it has time to grow**, while the new schedule gives it longer to grow.
+
+## The original schedule
 
 From <InlineMath math="20" />, <InlineMath math="3" /> doublings up to <InlineMath math="t=3" /> give <InlineMath math="20\to40\to80\to160" />. At the harvest there are <InlineMath math="160" />, which is at most <InlineMath math="200" />. By the harvest rule, **all <InlineMath math="160" /> are taken and the culture ends**. A finished culture doesn't grow again, so the original schedule harvests only <InlineMath math="160" /> million cells in total.
 
-# The new schedule
+## The new schedule
 
 The first harvest is at <InlineMath math="t=6" />, after <InlineMath math="6" /> doublings. Don't forget that **the tank's capacity is checked at every doubling**.
 
@@ -30,13 +44,17 @@ The chart below adds up each schedule's harvest up to <InlineMath math="t=24" />
   valueLabel="Total harvest (million cells)"
 />
 
-# The difference between the schedules
+The gap between the two lines widens every six hours until it reaches its peak at <InlineMath math="t=24" />.
+
+## The difference between the schedules
+
+Subtract the original schedule's total harvest from the new schedule's total over the <InlineMath math="24" /> hours.
 
 <BlockMath math="1{,}600-160=1{,}440" />
 
 This makes sense: the original schedule **drains the culture at its first harvest**, while the new schedule lets the culture grow until the tank is full before harvesting.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 Each other option **gets one of the schedules wrong**.
 
@@ -45,4 +63,6 @@ Each other option **gets one of the schedules wrong**.
 - <InlineMath math="1{,}040" /> comes from leaving out the harvest at <InlineMath math="t=24" />, so the new schedule gets only <InlineMath math="3\cdot400=1{,}200" />.
 - <InlineMath math="0" /> comes from assuming both schedules always harvest in full, <InlineMath math="8\cdot200" /> and <InlineMath math="4\cdot400" />.
 
-So the new schedule harvests <InlineMath math="1{,}440" /> million cells more than the schedule in the information.
+# Answer
+
+**The total harvest under the new schedule minus that under the original schedule over <InlineMath math="0\le t\le24" /> is <InlineMath math="1{,}440" /> million cells**.

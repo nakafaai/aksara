@@ -1,6 +1,20 @@
+# Diketahui
+
+- Tinggi vertikal tangga **sebesar <InlineMath math="H=288\text{ cm}" />** dengan **<InlineMath math="n" /> anak tangga** dan **<InlineMath math="n-1" /> pijakan**.
+- Ruang di bawah tangga hanya cukup untuk **panjang horizontal paling panjang <InlineMath math="480\text{ cm}" />**.
+- Lebar pijakan <InlineMath math="T" /> berupa **bilangan bulat dalam sentimeter**, <InlineMath math="R" /> boleh pecahan, dan kedua aturan (<InlineMath math="15\le R\le18" /> serta <InlineMath math="62\le2R+T\le66" />) harus dipenuhi.
+
+# Ditanyakan
+
+Berapa banyak rancangan berbeda <InlineMath math="(n, T)" /> yang memenuhi kedua aturan dan muat di ruang itu?
+
+# Penyelesaian
+
+> Membatasi banyak anak tangga lebih dulu mempersempit pemeriksaan menjadi empat kasus saja, lalu tiap kasus cukup disaring dengan batas ruang <InlineMath math="(n-1)T\le480" />.
+
 Kamu menghitung pasangan <InlineMath math="(n, T)" /> yang lolos tiga saringan: aturan tanjakan, aturan langkah, dan batas ruang. Rencananya, cari dulu <InlineMath math="n" /> yang mungkin, lalu rentang <InlineMath math="T" /> untuk setiap <InlineMath math="n" />, dan terakhir **potong rentang itu dengan batas ruang yang memakai <InlineMath math="n-1" /> pijakan**.
 
-# Banyak anak tangga yang mungkin
+## Banyak anak tangga yang mungkin
 
 Aturan tanjakan meminta <InlineMath math="15\le\tfrac{288}{n}\le18" />.
 
@@ -11,9 +25,13 @@ Aturan tanjakan meminta <InlineMath math="15\le\tfrac{288}{n}\le18" />.
 
 Jadi **hanya <InlineMath math="n=16, 17, 18, 19" /> yang mungkin**.
 
-# Rentang lebar pijakan
+## Rentang lebar pijakan
 
-Aturan langkah <InlineMath math="62\le2R+T\le66" /> berarti <InlineMath math="62-2R\le T\le66-2R" />. Karena <InlineMath math="T" /> bulat, **ambil bilangan bulat di dalam rentang itu**.
+Aturan langkah <InlineMath math="62\le2R+T\le66" /> dapat diubah untuk mengisolasi <InlineMath math="T" />.
+
+<BlockMath math="62-2R\le T\le66-2R" />
+
+Karena <InlineMath math="T" /> bulat, **ambil bilangan bulat di dalam rentang itu**.
 
 | <InlineMath math="n" /> | <InlineMath math="2R" /> | Rentang <InlineMath math="T" /> | <InlineMath math="T" /> bulat |
 | :---: | :---: | :---: | :---: |
@@ -24,7 +42,7 @@ Aturan langkah <InlineMath math="62\le2R+T\le66" /> berarti <InlineMath math="62
 
 Pecahannya mudah diperkirakan: <InlineMath math="\tfrac{478}{17}" /> sedikit di atas <InlineMath math="28" />, <InlineMath math="\tfrac{546}{17}" /> sedikit di atas <InlineMath math="32" />, <InlineMath math="\tfrac{602}{19}" /> sekitar <InlineMath math="31{,}7" />, dan <InlineMath math="\tfrac{678}{19}" /> sekitar <InlineMath math="35{,}7" />.
 
-# Batas ruang
+## Batas ruang
 
 Lantai atas tidak dihitung sebagai pijakan, jadi tangga dengan <InlineMath math="n" /> anak tangga punya <InlineMath math="n-1" /> pijakan. Syarat ruangnya <InlineMath math="(n-1)T\le480" />, jadi **lebar pijakan paling besar <InlineMath math="\tfrac{480}{n-1}" />**.
 
@@ -53,8 +71,12 @@ Grafik berikut menghitung pilihan <InlineMath math="T" /> untuk setiap <InlineMa
   valueLabel="Banyak pilihan T"
 />
 
-# Cek jebakan
+Batang kedua pada grafik menegaskan bahwa hanya <InlineMath math="n=16" /> (<InlineMath math="5" /> pilihan) dan <InlineMath math="n=17" /> (<InlineMath math="2" /> pilihan) yang masih lolos batas panjang <InlineMath math="480\text{ cm}" />.
+
+## Cek jebakan
 
 Kalau lantai atas ikut dihitung sebagai pijakan, syaratnya menjadi <InlineMath math="nT\le480" />, dan **pilihan untuk <InlineMath math="n=17" /> hilang semua**, sehingga hanya ada <InlineMath math="5" /> rancangan. Kalau batas atas <InlineMath math="2R+T\le66" /> dilupakan, <InlineMath math="n=16" /> mendapat tambahan <InlineMath math="T=31" /> dan <InlineMath math="T=32" />, sehingga terhitung <InlineMath math="9" /> rancangan. Keduanya keliru.
 
-Jadi, ada <InlineMath math="7" /> rancangan berbeda yang memenuhi kedua aturan dan muat di ruang itu.
+# Jawaban
+
+**Ada <InlineMath math="7" /> rancangan berbeda yang memenuhi kedua aturan dan muat di ruang itu**.

@@ -1,0 +1,65 @@
+# Gegeben
+
+Eine **<InlineMath math="1{,}2\text{ kg}" /> schwere Drohne schwebt**, indem sie Luft durch Rotoren mit der Fläche <InlineMath math="0{,}20\text{ m}^2" /> nach unten treibt. Die Luft startet in Ruhe und verlässt die Rotoren mit einer Geschwindigkeit <InlineMath math="v" />, also ist die pro Sekunde nach unten gedrückte Luftmasse gegeben.
+
+<BlockMath math="\frac{\Delta m}{\Delta t}=\rho Av" />
+
+Die Luftdichte beträgt <InlineMath math="1{,}2\text{ kg m}^{-3}" /> auf Meereshöhe und <InlineMath math="0{,}90\text{ kg m}^{-3}" /> auf dem Hochplateau. Der Akku speichert <InlineMath math="36\text{ Wh}" />, und **nur die Hälfte seiner Energie landet in der Luft**, mit <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Die Geschwindigkeit der Luft beim Schweben auf Meereshöhe, die Rate, mit der die Drohne der Luft auf dem Plateau kinetische Energie gibt, und die Schwebedauer auf dem Plateau mit vollem Akku.
+
+# Lösung
+
+Ein Gartenschlauch stößt gegen deine Hand zurück, wenn das Wasser herausschießt. Die Drohne schwebt auf **demselben Rückstoß der Luft, die sie nach unten wirft**, und dünnere Luft muss schneller geworfen werden, um denselben Rückstoß zu liefern.
+
+> Die Kraft nach oben auf die Drohne ist der Impuls, den sie der Luft pro Sekunde gibt, während die Leistung die kinetische Energie ist, die sie der Luft pro Sekunde gibt.
+
+## Die Luftgeschwindigkeit auf Meereshöhe
+
+Pro Sekunde gibt die Drohne der Luft den Impuls <InlineMath math="\rho Av\cdot v" />, und die Luft drückt mit dieser Kraft zurück. **Zum Schweben muss diese Kraft gleich der Gewichtskraft** von <InlineMath math="12\text{ N}" /> sein.
+
+<BlockMath math="\begin{aligned}
+\rho Av^2&=mg\\
+v&=\sqrt{\frac{12}{1{,}2\times0{,}20}}=\sqrt{50}=7{,}1\text{ m s}^{-1}
+\end{aligned}" />
+
+## Die Leistung auf dem Plateau
+
+Die dünnere Luft muss schneller austreten, um dieselben <InlineMath math="12\text{ N}" /> zu liefern. Die kinetische Energie wächst mit dem Quadrat der Geschwindigkeit, also **trägt die schnellere Luft pro Sekunde mehr Energie**.
+
+<BlockMath math="\begin{aligned}
+v^2&=\frac{12}{0{,}90\times0{,}20}=66{,}7\ \Rightarrow\ v=8{,}16\text{ m s}^{-1}\\
+P&=\tfrac12(\rho Av)v^2=\tfrac12\times0{,}90\times0{,}20\times8{,}16^3=49\text{ W}
+\end{aligned}" />
+
+Das Diagramm unten zeigt diese Leistung für Luft unterschiedlicher Dichte. Vergleiche den Punkt auf Meereshöhe mit dem Punkt auf dem Plateau.
+
+<Chart
+  title={<>Leistung an die Luft gegen die Luftdichte</>}
+  description={<>Die Rate, mit der die Drohne der Luft Bewegungsenergie geben muss, um <InlineMath math="12\text{ N}" /> zu tragen, für Luft verschiedener Dichte. Auf Meereshöhe mit <InlineMath math="1{,}2\text{ kg m}^{-3}" /> braucht sie <InlineMath math="42\text{ W}" />, auf der Hochebene mit <InlineMath math="0{,}90\text{ kg m}^{-3}" /> braucht sie <InlineMath math="49\text{ W}" />. Dünnere Luft kostet immer mehr.</>}
+  categories={["0,60 kg/m³", "0,75 kg/m³", "0,90 kg/m³", "1,05 kg/m³", "1,20 kg/m³"]}
+  series={[
+    { label: "Leistung an die Luft", mark: "line", values: [60.0, 53.7, 49.0, 45.4, 42.4] },
+  ]}
+  valueLabel="Leistung (W)"
+/>
+
+Die Leistung steigt von <InlineMath math="42\text{ W}" /> auf Meereshöhe auf <InlineMath math="49\text{ W}" /> auf dem Plateau, also **kostet dünnere Luft immer mehr Leistung** für dieselbe Gewichtskraft.
+
+## Wie lange der Akku reicht
+
+Nur die Hälfte der gespeicherten Energie **kommt bei der Luft an**, und die Luft nimmt sie mit <InlineMath math="49\text{ W}" /> auf.
+
+<BlockMath math="t=\frac{\tfrac12\times36\times3600}{49}=1{,}32\times10^{3}\text{ s}\approx22\text{ min}" />
+
+## Fehler mit dünner Luft und dem Akku
+
+- Das Paar <InlineMath math="42\text{ W}" /> und <InlineMath math="25\text{ min}" /> **behält die Leistung von Meereshöhe bei**, als würde dünne Luft nichts extra kosten.
+- Das Paar <InlineMath math="98\text{ W}" /> und <InlineMath math="11\text{ min}" /> lässt den Faktor ein halb in der kinetischen Energie weg und verdoppelt so die Leistung.
+- Die Zeit <InlineMath math="44\text{ min}" /> gibt den ganzen Akku an die Luft, obwohl nur die Hälfte seiner Energie dort ankommt.
+
+# Antwort
+
+Die Luft muss auf Meereshöhe mit **<InlineMath math="7{,}1\text{ m s}^{-1}" /> austreten, die Drohne muss der Luft auf dem Plateau <InlineMath math="49\text{ W}" /> geben, und sie schwebt dort etwa <InlineMath math="22\text{ min}" /> lang**.

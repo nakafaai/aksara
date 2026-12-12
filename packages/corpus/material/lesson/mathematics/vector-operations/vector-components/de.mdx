@@ -9,15 +9,17 @@ export const metadata = {
   subject: "Vektoren und ihre Operationen",
 };
 
-## Einen Vektor auf die Koordinatenachsen projizieren
+## Koordinatenzerlegung
 
-Jeder Vektor in der Koordinatenebene lässt sich <Highlight>entlang der beiden Koordinatenachsen zerlegen</Highlight>. In <InlineMath math="\vec{v}=a\mathbf{i}+b\mathbf{j}" /> sind die vorzeichenbehafteten Zahlen <InlineMath math="a" /> und <InlineMath math="b" /> die skalaren Komponenten. Die Vektoren <InlineMath math="a\mathbf{i}" /> und <InlineMath math="b\mathbf{j}" /> sind die zugehörigen Vektorkomponenten, also die orthogonalen Projektionen auf die Achsen.
+Jeder Vektor in der Koordinatenebene oder im Raum lässt sich <Highlight>entlang zueinander senkrechter Koordinatenachsen zerlegen</Highlight>. Statt einen schrägen Pfeil auf einmal zu betrachten, teilst du ihn in vorzeichenbehaftete Schritte auf jeder Achse auf. Die Zahlenwerte dieser Schritte heißen **skalare Komponenten**, während die zugehörigen Pfeile entlang der Achsen die **Vektorkomponenten** oder orthogonalen Projektionen sind.
 
-Die skalaren Komponenten geben an, wie weit und in welche vorzeichenbehaftete Richtung der Vektor entlang der <InlineMath math="x" />- und <InlineMath math="y" />-Achse reicht. Jeder Vektor in der Ebene ist eine Linearkombination der Einheitsvektoren <InlineMath math="\mathbf{i}" /> und <InlineMath math="\mathbf{j}" />.
+### Ebene Komponenten
+
+In der zweidimensionalen Ebene ist jeder Vektor eine Linearkombination der Einheitsvektoren <InlineMath math="\mathbf{i}" /> entlang der <InlineMath math="x" />-Achse und <InlineMath math="\mathbf{j}" /> entlang der <InlineMath math="y" />-Achse. Das Diagramm unten zeigt, wie ein schräger Pfeil in zwei senkrechte Achsenprojektionen zerfällt.
 
 <MathVisual
   title={<><InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> und seine Komponenten</>}
-  description={<>Der Vektor nach <InlineMath math="(6, 8)" /> mit seinen Komponentenvektoren <InlineMath math="6\mathbf{i}" /> entlang der x-Achse und <InlineMath math="8\mathbf{j}" /> entlang der y-Achse.</>}
+  description={<>Der Vektor nach <InlineMath math="(6, 8)" /> mit seinen Komponentenvektoren <InlineMath math="6\mathbf{i}" /> entlang der <InlineMath math="x" />-Achse und <InlineMath math="8\mathbf{j}" /> entlang der <InlineMath math="y" />-Achse.</>}
   labels={{
     ab: <InlineMath math="\overrightarrow{AB}" />,
     x: <InlineMath math="6\mathbf{i}" />,
@@ -45,7 +47,7 @@ Die skalaren Komponenten geben an, wie weit und in welche vorzeichenbehaftete Ri
   }}
 />
 
-Für den Vektor <InlineMath math="\overrightarrow{AB}" /> gilt:
+Allgemein gilt für einen Vektor <InlineMath math="\overrightarrow{AB}" /> in der Ebene:
 
 <BlockMath math="\overrightarrow{AB} = a\mathbf{i} + b\mathbf{j}" />
 
@@ -56,31 +58,15 @@ Die Komponenten in dieser Form bedeuten:
 - <InlineMath math="\mathbf{i}" /> ist der Einheitsvektor entlang der <InlineMath math="x" />-Achse
 - <InlineMath math="\mathbf{j}" /> ist der Einheitsvektor entlang der <InlineMath math="y" />-Achse
 
-Betrachten wir den Vektor <InlineMath math="\overrightarrow{AB}" /> im Diagramm. Er lässt sich so schreiben:
+Sieh dir den Vektor <InlineMath math="\overrightarrow{AB}" /> im Diagramm oben an. Die gestrichelten Hilfslinien führen von seiner Spitze direkt zu den beiden Achsenwerten:
 
 <BlockMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" />
 
 Der Vektor <InlineMath math="\overrightarrow{AB}" /> besitzt also die skalaren Komponenten <InlineMath math="6" /> und <InlineMath math="8" /> sowie die **Vektorprojektionen** <InlineMath math="6\mathbf{i}" /> nach rechts und <InlineMath math="8\mathbf{j}" /> nach oben.
 
-## Betrag aus den Komponenten berechnen
+### Raumkomponenten
 
-Sind die Komponenten bekannt, liefert der **Satz des Pythagoras** die Länge oder den Betrag des Vektors.
-
-Der Betrag des Vektors <InlineMath math="\overrightarrow{AB}" /> wird mit <InlineMath math="|\overrightarrow{AB}|" /> bezeichnet und mit der Formel berechnet:
-
-<BlockMath math="|\overrightarrow{AB}| = \sqrt{a^2 + b^2}" />
-
-In dieser Formel sind <InlineMath math="a" /> und <InlineMath math="b" /> die Komponenten von <InlineMath math="\overrightarrow{AB}" />.
-
-Bilde die **Summe der Komponentenquadrate** und ziehe anschließend die positive Quadratwurzel für den Betrag.
-
-Für den Vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> ergibt sich:
-
-<BlockMath math="\begin{aligned} |\overrightarrow{AB}| &amp;= \sqrt{6^2 + 8^2} \\ &amp;= \sqrt{36 + 64} \\ &amp;= \sqrt{100} \\ &amp;= 10 \end{aligned}" />
-
-## Vektoren im dreidimensionalen Raum
-
-Vektoren lassen sich in einer zweidimensionalen Ebene und im dreidimensionalen Raum verwenden.
+Dieselbe Zerlegung funktioniert im dreidimensionalen Raum, indem eine dritte senkrechte Achse hinzukommt. Beobachte in der Grafik unten, wie der Raumvektor in drei Achsenprojektionen zerlegt wird.
 
 <MathVisual
   title={<>Ein Vektor im Raum und seine drei Komponenten</>}
@@ -127,23 +113,41 @@ Die Komponenten in dieser Form bedeuten:
 - <InlineMath math="\mathbf{i}" />, <InlineMath math="\mathbf{j}" /> und <InlineMath math="\mathbf{k}" /> sind
   Einheitsvektoren in Richtung der Achsen <InlineMath math="x" />, <InlineMath math="y" /> und <InlineMath math="z" />
 
-Der Betrag eines Vektors im dreidimensionalen Raum wird nach folgender Formel berechnet:
+Der gestrichelte Weg in der Abbildung zeigt, dass du den Punkt <InlineMath math="(5, 7, 4)" /> über <InlineMath math="5" /> Einheiten auf der <InlineMath math="x" />-Achse, <InlineMath math="7" /> Einheiten auf der <InlineMath math="y" />-Achse und <InlineMath math="4" /> Einheiten nach oben entlang der <InlineMath math="z" />-Achse erreichst.
+
+## Betrag aus Komponenten
+
+Sind die Komponenten bekannt, liefert der **Satz des Pythagoras** die Länge oder den Betrag des Vektors. Weil die Koordinatenachsen rechtwinklig aufeinanderstehen, bilden die beiden ebenen Komponenten die Katheten eines rechtwinkligen Dreiecks mit dem Vektor als Hypotenuse.
+
+Der Betrag des Vektors <InlineMath math="\overrightarrow{AB}" /> wird mit <InlineMath math="|\overrightarrow{AB}|" /> bezeichnet und mit der Formel berechnet:
+
+<BlockMath math="|\overrightarrow{AB}| = \sqrt{a^2 + b^2}" />
+
+In dieser Formel stehen <InlineMath math="a" /> und <InlineMath math="b" /> für die skalaren Komponenten von <InlineMath math="\overrightarrow{AB}" />. Bilde die **Summe der Komponentenquadrate** und ziehe danach die positive Quadratwurzel für den Betrag.
+
+Für den Vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> ergibt sich:
+
+<BlockMath math="\begin{aligned} |\overrightarrow{AB}| &amp;= \sqrt{6^2 + 8^2} \\ &amp;= \sqrt{36 + 64} \\ &amp;= \sqrt{100} \\ &amp;= 10 \end{aligned}" />
+
+Im dreidimensionalen Raum nimmst du einfach das Quadrat der dritten Komponente <InlineMath math="c" /> mit unter dieselbe Wurzel:
 
 <BlockMath math="|\vec{v}| = \sqrt{a^2 + b^2 + c^2}" />
 
+> Beim Quadrieren verschwindet jedes negative Vorzeichen, sodass der Betrag eines Vektors niemals negativ ist und nur genau dann null ergibt, wenn alle Komponenten null sind.
+
 ## Einheitsrichtungsvektor
 
-Die Richtung eines Vektors ungleich null lässt sich mit einem Einheitsvektor darstellen. Ein Einheitsvektor hat den Betrag <InlineMath math="1 \text{ Einheit}" />. Wir erhalten ihn, indem wir **den Vektor ungleich null durch seinen Betrag teilen**.
+Um die Richtung eines Vektors ungleich null ohne seine ursprüngliche Länge festzuhalten, nutzen wir einen Einheitsvektor mit Betrag <InlineMath math="1 \text{ Einheit}" />. Wir erhalten ihn, indem wir **den Vektor ungleich null durch seinen Betrag teilen**.
 
 Den Einheitsrichtungsvektor von <InlineMath math="\overrightarrow{AB}" /> bezeichnen wir mit <InlineMath math="\mathbf{u}_{AB}" />. Er wird so berechnet:
 
 <BlockMath math="\mathbf{u}_{AB} = \frac{\overrightarrow{AB}}{|\overrightarrow{AB}|}" />
 
-Das Teilen von <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> durch seine Länge <InlineMath math="10" /> ergibt <InlineMath math="\mathbf{u}_{AB} = 0{,}6\mathbf{i} + 0{,}8\mathbf{j}" />. Der Einheitsvektor liegt auf demselben Strahl wie <InlineMath math="\overrightarrow{AB}" />, endet aber auf dem Kreis mit Radius <InlineMath math="1" />.
+Das Teilen von <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> durch seine Länge <InlineMath math="10" /> ergibt <InlineMath math="\mathbf{u}_{AB} = 0{,}6\mathbf{i} + 0{,}8\mathbf{j}" />. Dieser Einheitsvektor liegt auf demselben Strahl wie <InlineMath math="\overrightarrow{AB}" /> und endet exakt auf dem Kreis mit Radius <InlineMath math="1" />.
 
 <MathVisual
   title={<>Der Einheitsrichtungsvektor von <InlineMath math="\overrightarrow{AB}" /></>}
-  description={<>Der Vektor <InlineMath math="\overrightarrow{AB}" /> nach <InlineMath math="(6, 8)" /> und sein Einheitsrichtungsvektor <InlineMath math="\mathbf{u}_{AB} = (0{,}6;\ 0{,}8)" />, der auf dem Einheitskreis endet.</>}
+  description={<>Der Vektor <InlineMath math="\overrightarrow{AB}" /> nach <InlineMath math="(6, 8)" /> und sein Einheitsrichtungsvektor <InlineMath math="\mathbf{u}_{AB} = 0{,}6\mathbf{i} + 0{,}8\mathbf{j}" />, der auf dem Einheitskreis endet.</>}
   labels={{
     ab: <InlineMath math="\overrightarrow{AB}" />,
     u: <InlineMath math="\mathbf{u}_{AB}" />,
@@ -166,13 +170,13 @@ Das Teilen von <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}
   }}
 />
 
-Für den Vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> mit dem Betrag <InlineMath math="10" /> lautet der Einheitsvektor:
+Für den Vektor <InlineMath math="\overrightarrow{AB} = 6\mathbf{i} + 8\mathbf{j}" /> mit dem Betrag <InlineMath math="10" /> liefert die komponentenweise Division:
 
 <BlockMath math="\begin{aligned} \mathbf{u}_{AB} &amp;= \frac{6\mathbf{i} + 8\mathbf{j}}{10} \\ &amp;= \frac{6}{10}\mathbf{i} + \frac{8}{10}\mathbf{j} \\ &amp;= 0{,}6\mathbf{i} + 0{,}8\mathbf{j} \end{aligned}" />
 
-Dieser Einheitsvektor gibt die Richtung des Vektors <InlineMath math="\overrightarrow{AB}" /> **unabhängig von seiner Größe** an.
+Dieser Einheitsvektor beschreibt die **reine Richtung** von <InlineMath math="\overrightarrow{AB}" />, weil seine Länge auf eins normiert wurde, während das Verhältnis seiner Komponenten unverändert bleibt.
 
-## Anwendungen von Vektorkomponenten
+## Komponenten in der Physik
 
 Die Zerlegung eines Vektors entlang gewählter Achsen wird für folgende Berechnungen verwendet:
 
@@ -181,4 +185,4 @@ Die Zerlegung eines Vektors entlang gewählter Achsen wird für folgende Berechn
 - Bestimmen der Richtung und Größe der Resultierenden bei der Objektbewegung
 - Navigation und Positionsbestimmung in Koordinatensystemen
 
-Vektorkomponenten trennen Betrag und Richtung entlang der gewählten Achsen. Dadurch kann **jede Achse einzeln** berechnet werden, bevor die Ergebnisse wieder zusammengeführt werden.
+Vektorkomponenten trennen Betrag und Richtung entlang der gewählten Achsen. Dadurch kann **jede Achse einzeln** berechnet werden, bevor die Ergebnisse wieder zu einem gesamten Vektor zusammengeführt werden.

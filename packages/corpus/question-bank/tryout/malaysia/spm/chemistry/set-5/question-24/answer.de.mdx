@@ -1,25 +1,53 @@
-# Schwefelwasserstoff ist zuerst verbraucht, und sein Schwefel ist der oxidierte Anteil
+# Gegeben
 
-Jedes Gas sind <InlineMath math="0{,}0100\text{ mol}" />. **Schwefelwasserstoff wird doppelt so schnell gebraucht**, also ist er verbraucht, wenn erst <InlineMath math="0{,}00500\text{ mol}" /> Schwefeldioxid reagiert haben. Das gibt <InlineMath math="0{,}0150\text{ mol}" /> Schwefel. Im Schwefelwasserstoff steigt der Schwefel von <InlineMath math="-2" /> auf <InlineMath math="0" />, er wird also oxidiert, während der Schwefel aus Schwefeldioxid von <InlineMath math="+4" /> auf <InlineMath math="0" /> fällt.
+**<InlineMath math="1{,}44\text{ dm}^3" /> Chlor** bei Raumbedingungen reagieren vollständig mit **<InlineMath math="100\text{ cm}^3" /> heißer Natronlauge mit <InlineMath math="2{,}00\text{ mol dm}^{-3}" />**, drei Chlormoleküle auf sechs Einheiten Natriumhydroxid, zu Natriumchlorid, Natriumchlorat(V) und Wasser. Das Volumen bleibt <InlineMath math="100\text{ cm}^3" />. Die relativen Atommassen sind O <InlineMath math="16" />, Na <InlineMath math="23" /> und Cl <InlineMath math="35{,}5" />, das molare Volumen <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Schwefelatome aus jedem Gas</>}
-  description={<>Schwefelwasserstoff liefert <InlineMath math="0{,}0100\text{ mol}" /> des Schwefels und Schwefeldioxid <InlineMath math="0{,}00500\text{ mol}" />.</>}
-  bars="apart"
-  categories={["Aus Schwefelwasserstoff", "Aus Schwefeldioxid"]}
-  series={[
-    { label: "Schwefel", mark: "bar", values: [0.0100, 0.00500] },
-  ]}
-  valueLabel="Schwefel (mol)"
-/>
+# Gesucht
+
+Die Masse des gebildeten Natriumchlorats(V), der Anteil der oxidierten Chloratome und die Konzentration des übrigen Natriumhydroxids.
+
+# Lösung
+
+Stell dir sechs gleiche Münzen vor, die in zwei Gläser fallen, fünf in das eine und eine in das andere. Alle sechs Chloratome starten gleich, aber in heißer Lauge **teilen sie sich in zwei Gruppen**, die sich in entgegengesetzte Richtungen ändern. Die Gruppen liefern den Anteil, die Moleküle die Massen.
+
+> Wird ein Element zugleich oxidiert und reduziert, müssen die von einer Gruppe abgegebenen Elektronen den von der anderen aufgenommenen entsprechen, und dieser Ausgleich legt die Aufteilung fest.
+
+## Das Chlor ist verbraucht und Lauge bleibt übrig
+
+Das Chlor sind <InlineMath math="0{,}0600\text{ mol}" />, die Lauge <InlineMath math="0{,}200\text{ mol}" />. Die Gleichung braucht **zwei Einheiten Natriumhydroxid je Chlormolekül**, also verbraucht das Chlor nur <InlineMath math="0{,}120\text{ mol}" /> Lauge. Die Rechnung unten liefert die übrige Lauge und das gebildete Chlorat.
 
 <BlockMath math="\begin{aligned}
-n(\text{H}_2\text{S})&=n(\text{SO}_2)=\tfrac{240}{24{.}000}=0{,}0100\text{ mol}\\
-n(\text{S})&=\tfrac{3}{2}\times0{,}0100=0{,}0150\text{ mol}\Rightarrow m=0{,}0150\times32=0{,}48\text{ g}
+n(\text{NaOH})&=0{,}200-2\times0{,}0600=0{,}0800\text{ mol}\ \Rightarrow\ c=\tfrac{0{,}0800}{0{,}100}=0{,}800\text{ mol dm}^{-3}\\
+m(\text{NaClO}_3)&=\tfrac{0{,}0600}{3}\times106{,}5=2{,}13\text{ g}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Die übrigen <InlineMath math="0{,}0800\text{ mol}" /> Natriumhydroxid in <InlineMath math="0{,}100\text{ dm}^3" /> ergeben **<InlineMath math="0{,}800\text{ mol dm}^{-3}" />**. Je drei Chlormoleküle entsteht eine Einheit Chlorat(V), also haben <InlineMath math="0{,}0200\text{ mol}" /> Natriumchlorat(V) mit <InlineMath math="M_r" /> von <InlineMath math="106{,}5" /> eine Masse von <InlineMath math="2{,}13\text{ g}" />.
 
-- <InlineMath math="0{,}96\text{ g}" /> lässt alles Schwefeldioxid reagieren. **Der Schwefelwasserstoff ist zuerst verbraucht**.
-- Ein Drittel ist der Schwefel aus Schwefeldioxid, der reduziert und nicht oxidiert wird.
-- <InlineMath math="0{,}32\text{ g}" /> zählt nur den Schwefel aus Schwefelwasserstoff und lässt den Anteil des Schwefeldioxids weg.
+## Wohin die sechs Chloratome gehen
+
+Jedes Chloratom startet mit der Oxidationszahl null. Das Diagramm verfolgt die sechs Atome aus drei Chlormolekülen. Vergleich die Zahl der Atome auf jedem Zweig.
+
+<Mermaid
+  title={<>Wohin die sechs Chloratome gehen</>}
+  description={<>Fünf Chloratome werden zu Chlorid reduziert und eines zu Chlorat(V) oxidiert, also gleichen sich die Elektronen aus.</>}
+  chart={`
+    flowchart TD
+      N0["3 Cl₂: sechs Cl-Atome bei 0"]
+      N1["5 Cl⁻ in NaCl: je −1, fünf Elektronen aufgenommen"]
+      N2["1 Cl in ClO₃⁻: +5, fünf Elektronen abgegeben"]
+      N0 --> N1
+      N0 --> N2
+  `}
+/>
+
+Fünf Atome fallen auf <InlineMath math="-1" /> und nehmen je ein Elektron auf, ein Atom steigt auf <InlineMath math="+5" /> und gibt fünf ab. **Nur eines von sechs Atomen wird oxidiert**, der Anteil ist also <InlineMath math="\tfrac{1}{6}" />.
+
+## Zeilen mit vertauschten Chlorschicksalen
+
+- Die Zeile mit <InlineMath math="\tfrac{5}{6}" /> nennt den Anteil, der **zu Chlorid reduziert** wird, die größere Gruppe mit der entgegengesetzten Änderung.
+- Die Zeile mit <InlineMath math="6{,}39\text{ g}" /> macht aus jedem Chlormolekül ein Chlorat(V)-Ion, dreimal zu viele.
+- Die Zeile mit <InlineMath math="1{,}40\text{ mol dm}^{-3}" /> rechnet mit einer Einheit Natriumhydroxid je Chlormolekül statt zwei.
+
+# Antwort
+
+Es entstehen **<InlineMath math="2{,}13\text{ g}" /> Natriumchlorat(V)**, **ein Sechstel** der Chloratome wird oxidiert, und das übrige Natriumhydroxid hat **<InlineMath math="0{,}800\text{ mol dm}^{-3}" />**.

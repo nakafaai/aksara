@@ -1,0 +1,125 @@
+export const metadata = {
+  title: "Überlagerung Interferenz und Schwebung",
+  description:
+    "Addiere sich überlagernde Wellen mit dem Superpositionsprinzip, bestimme den Streifenabstand für Licht und Schall aus zwei kohärenten Quellen und zähle Schwebungen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wellen",
+};
+
+## Das Superpositionsprinzip
+
+Treffen zwei Wellen aufeinander, ist die gesamte Auslenkung an jedem Punkt die **Summe** der beiden Auslenkungen. Berg auf Berg ergibt einen höheren Berg, das ist **konstruktive Interferenz**. Berg auf Tal löscht sich aus, das ist **destruktive Interferenz**. Nach der Begegnung läuft jede Welle unverändert weiter. Die Ringe zweier Steine, die in einen Teich fallen, zeigen das deutlich.
+
+Ein festes Muster entsteht nur mit **kohärenten Quellen**, die gleiche Frequenz und eine feste Phasendifferenz haben. Zwei Tupfer an einem Motor in der Wellenwanne erzeugen ein solches Muster, mit ruhigen Linien zwischen bewegten. Zwei getrennte Glühlampen schaffen das nie, weil sich ihre Phasen millionenfach pro Sekunde zufällig ändern.
+
+## Der Streifenabstand
+
+Ist der Gangunterschied zu den beiden Quellen ein ganzzahliges Vielfaches der Wellenlänge, kommen die Wellen im Gleichtakt an und verstärken sich. Ist er ein ungerades Vielfaches einer halben Wellenlänge, löschen sie sich aus. Für Quellen im Abstand <InlineMath math="a" /> und einen Schirm im Abstand <InlineMath math="D" /> liegen benachbarte Maxima im Abstand:
+
+<BlockMath math="x = \frac{\lambda D}{a}" />
+
+Der Graph unten zeigt die Intensität über den Schirm für Licht durch zwei Spalte. Solange der Schirm weit entfernt ist, bleibt der Abstand im ganzen Muster gleich. Ändere die Wellenlänge und beobachte den Abstand.
+
+<MathVisual
+  title={<>Interferenzmuster am Doppelspalt nach Young</>}
+  description={
+    <>
+      Relative Intensität gegen Schirmposition <InlineMath math="y" /> bei{" "}
+      <InlineMath math="a = 0{,}5\ \text{mm}" /> und{" "}
+      <InlineMath math="D = 2\ \text{m}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -6, max: 6 }, y: { min: 0, max: 1.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "w", min: 400, max: 700, value: 600, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "intensity", kind: "function", appearance: "primary", formula: "cos(pi x / (4w/1000))^2", domain: { min: -6, max: 6 } },
+    ],
+    readouts: [
+      { key: "spacing", formula: "4w/1000" },
+    ],
+  }}
+  labels={{
+    w: <>Wellenlänge in nm</>,
+    spacing: <>Streifenabstand <InlineMath math="x" /> in mm</>,
+  }}
+/>
+
+Bei <InlineMath math="600\ \text{nm}" /> beträgt der Abstand <InlineMath math="2{,}4\ \text{mm}" />. Rotes Licht ergibt immer **breitere Streifen** als blaues, weil seine Wellenlänge größer ist.
+
+## Zwei kohärente Quellen
+
+Dieselbe Abstandsregel gilt für **jedes kohärente Paar**, ob Licht oder Schall. Nur der Maßstab ändert sich, von Millimetern beim Licht zu Metern beim Schall, weil sich die Wellenlängen um etwa das Millionenfache unterscheiden.
+
+### Optischer Doppelspalt
+
+Im Versuch von Young beleuchtet ein Laser zwei schmale Spalte, die damit kohärente Quellen sind. Rücken die Spalte zusammen, gehen die Streifen auseinander, rückt der Schirm näher, **rücken sie zusammen**.
+
+> Der Streifenabstand wächst mit Wellenlänge und Schirmabstand und schrumpft, wenn der Spaltabstand wächst.
+
+<DoubleSlitLab
+  title={<>Doppelspalt auf der optischen Bank</>}
+  description={
+    <>
+      Laserlicht mit <InlineMath math="600\ \text{nm}" /> trifft durch zwei{" "}
+      <InlineMath math="0{,}20\ \text{mm}" /> entfernte Spalte auf einen{" "}
+      <InlineMath math="1{,}5\ \text{m}" /> entfernten Schirm.
+    </>
+  }
+  labels={{
+    count: <>Helle Streifen von P bis Q</>,
+    distance: <>Abstand zum Schirm <InlineMath math="D" /></>,
+    distanceName: "Abstand zum Schirm",
+    separation: <>Spaltabstand <InlineMath math="a" /></>,
+    separationName: "Spaltabstand",
+    spacing: <>Streifenabstand</>,
+    viewLabel: "Ein Doppelspalt und seine Interferenzstreifen",
+  }}
+  distance={1.5}
+  separation={0.2}
+  span={27}
+  wavelength={600}
+/>
+
+Über eine Strecke von <InlineMath math="27\ \text{mm}" /> bei <InlineMath math="4{,}5\ \text{mm}" /> Abstand ergeben sechs Zwischenräume **sieben helle Streifen**. Zähle die Streifen selbst und nicht nur die Lücken dazwischen.
+
+### Zwei Lautsprecher
+
+Gehst du vor zwei Lautsprechern an **einem Signalgenerator** quer durch den Raum, kommst du abwechselnd durch laute und leise Stellen, die derselben Regel folgen.
+
+<SpeakerInterferenceLab
+  title={<>Laute und leise Stellen vor zwei Lautsprechern</>}
+  description={
+    <>
+      Zwei Lautsprecher im Abstand <InlineMath math="1{,}5\ \text{m}" /> werden
+      entlang einer <InlineMath math="6{,}0\ \text{m}" /> entfernten Linie
+      abgehört.
+    </>
+  }
+  labels={{
+    frequency: <>Frequenz</>,
+    frequencyName: "Frequenz",
+    spacing: <>Abstand lauter Stellen</>,
+    viewLabel: "Zwei Lautsprecher von oben gesehen",
+    wavelength: <>Wellenlänge</>,
+  }}
+  distance={6}
+  frequency={1100}
+  separation={1.5}
+  speed={330}
+/>
+
+Bei <InlineMath math="1100\ \text{Hz}" /> und <InlineMath math="330\ \text{m/s}" /> beträgt die Wellenlänge <InlineMath math="0{,}30\ \text{m}" />, also liegen die **lauten Stellen** <InlineMath math="1{,}2\ \text{m}" /> auseinander.
+
+## Schwebung
+
+Zwei Töne mit leicht verschiedener Frequenz geraten abwechselnd in und aus dem Gleichtakt. Der Klang schwillt regelmäßig an und ab, und jedes Anschwellen ist eine **Schwebung**. Die Schwebungsfrequenz ist die Differenz der beiden Frequenzen:
+
+<BlockMath math="f_{\text{S}} = |f_1 - f_2|" />
+
+Eine Stimmgabel mit <InlineMath math="440\ \text{Hz}" /> und eine Gitarrensaite mit <InlineMath math="444\ \text{Hz}" /> ergeben <InlineMath math="4" /> Schwebungen pro Sekunde. Je schneller die Schwebung, desto weiter liegen die Töne auseinander. Musiker stimmen, bis die Schwebung langsamer wird und verschwindet. Kopfhörer mit Geräuschunterdrückung nutzen dieselbe Überlagerung und fügen eine Welle hinzu, die dem Lärm genau entgegengesetzt ist.

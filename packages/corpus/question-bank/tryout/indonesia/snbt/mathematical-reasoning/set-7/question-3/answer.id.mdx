@@ -1,6 +1,16 @@
-Setiap pernyataan perlu dihitung sendiri dengan aturan baterai. Rencananya: untuk tiap pernyataan, tentukan laju yang berlaku di setiap rentang baterai, terutama saat baterai melewati <InlineMath math="20\%" /> atau <InlineMath math="80\%" />, karena **di situ lajunya berubah**.
+# Diketahui
 
-# Mengisi daya sambil menonton video
+Ponsel memiliki laju pemakaian siaga <InlineMath math="4\%" />, membaca <InlineMath math="10\%" />, video <InlineMath math="20\%" />, dan gim <InlineMath math="30\%" /> per jam. **Dua ambang mengubah laju**: mode hemat pada <InlineMath math="20\%" /> ke bawah memotong laju pemakaian aktif menjadi setengah, dan pengisian turun dari <InlineMath math="40\%" /> menjadi <InlineMath math="16\%" /> per jam mulai <InlineMath math="80\%" />.
+
+# Ditanyakan
+
+Tentukan nilai kebenaran (benar atau salah) dari keempat pernyataan tentang pengisian daya dan urutan pemakaian ponsel.
+
+# Penyelesaian
+
+> Pecah perhitungan setiap pernyataan tepat di ambang <InlineMath math="20\%" /> dan <InlineMath math="80\%" />, karena laju pengisian maupun pemakaian berubah mendadak di kedua batas itu.
+
+## Mengisi daya sambil menonton video
 
 Di bawah <InlineMath math="80\%" />, baterai berubah <InlineMath math="40\%-20\%=+20\%" /> per jam, atau <InlineMath math="40\%-10\%=+30\%" /> per jam dalam mode hemat. Jadi, baterai naik sampai <InlineMath math="80\%" />. Pada <InlineMath math="80\%" /> atau lebih, **pengisi daya hanya menambah <InlineMath math="16\%" /> per jam, kurang dari <InlineMath math="20\%" /> yang dipakai video**.
 
@@ -8,7 +18,7 @@ Di bawah <InlineMath math="80\%" />, baterai berubah <InlineMath math="40\%-20\%
 
 Begitu baterai <InlineMath math="80\%" />, baterai justru turun, lalu di bawah <InlineMath math="80\%" /> naik lagi. Baterai tertahan di <InlineMath math="80\%" /> dan tidak pernah melebihinya. Pernyataan pertama **benar**.
 
-# Bermain gim dari baterai penuh
+## Bermain gim dari baterai penuh
 
 Dari <InlineMath math="100\%" /> ke <InlineMath math="20\%" />, gim memakai laju penuh <InlineMath math="30\%" /> per jam. Sesudah itu **mode hemat daya menurunkan laju gim menjadi <InlineMath math="15\%" /> per jam**.
 
@@ -19,7 +29,7 @@ Dari <InlineMath math="100\%" /> ke <InlineMath math="20\%" />, gim memakai laju
 
 Totalnya tepat <InlineMath math="4" /> jam. Hitungan <InlineMath math="\frac{100}{30}" /> jam, yaitu <InlineMath math="3" /> jam <InlineMath math="20" /> menit, lupa pada mode hemat. Pernyataan kedua **benar**.
 
-# Mengisi daya dari setengah baterai
+## Mengisi daya dari setengah baterai
 
 Tanpa dipakai, ponsel siaga, jadi di bawah <InlineMath math="80\%" /> baterai naik <InlineMath math="40\%-4\%=36\%" /> per jam. Mulai <InlineMath math="80\%" />, **kenaikannya tinggal <InlineMath math="16\%-4\%=12\%" /> per jam**.
 
@@ -43,7 +53,9 @@ Grafik berikut mengikuti baterai selama satu jam pengisian tanpa dipakai. **Gari
   valueLabel="Baterai (%)"
 />
 
-# Menukar urutan membaca dan menonton
+Tekukan di menit ke-<InlineMath math="50" /> memperlihatkan bagaimana perlambatan pengisian memangkas tambahan <InlineMath math="10" /> menit terakhir dari <InlineMath math="6\%" /> menjadi <InlineMath math="2\%" />, sehingga hasil akhirnya <InlineMath math="82\%" />.
+
+## Menukar urutan membaca dan menonton
 
 Urutan pertama: membaca <InlineMath math="3" /> jam menghabiskan <InlineMath math="30\%" />, jadi baterai tepat <InlineMath math="20\%" />. Video sejam lalu berjalan dalam mode hemat dengan laju <InlineMath math="10\%" /> per jam, sehingga baterai akhir <InlineMath math="10\%" />.
 
@@ -53,4 +65,6 @@ Urutan kedua: video sejam membawa baterai ke <InlineMath math="30\%" />. Membaca
 
 Kedua urutan berakhir di <InlineMath math="10\%" />. Ini bukan kebetulan: **tanpa pengisian daya, pemakaian yang terjadi sesudah baterai menyentuh <InlineMath math="20\%" /> selalu dipotong setengah, apa pun urutannya**. Pernyataan keempat **benar**.
 
-Jadi, pernyataan pertama benar, kedua benar, ketiga salah, dan keempat benar.
+# Jawaban
+
+Urutan nilai kebenaran keempat pernyataan adalah **benar, benar, salah, dan benar**.

@@ -1,10 +1,22 @@
-Each statement changes one thing, so **run the loading again from the start for every change**. Keep the two key rules in mind: the next vehicle is held back if either the length or the mass runs out, and a load exactly equal to a limit is still allowed.
+# Given
 
-# The load of the first trip
+The queue rule still applies to the <InlineMath math="11" />-vehicle morning line (two trucks, two cars, pickup, three cars, truck, then two buses) under deck limits of **<InlineMath math="40\text{ m}" /> and <InlineMath math="30\text{ tonnes}" />**, where hitting a limit exactly is permitted.
+
+The harbor master tests four independent claims covering the original first trip, dropping the third car, raising the mass limit to <InlineMath math="31\text{ tonnes}" />, and moving the ninth truck to the back.
+
+# Asked
+
+Which of the four statements about loading the ferry under these changes are true and which are false?
+
+# Solution
+
+> Simulate the queue from vehicle one for each test case separately because a single change mid-line can shift every trip boundary that follows.
+
+## The load of the first trip
 
 The first two trucks weigh <InlineMath math="15+15=30\text{ tonnes}" />. That doesn't exceed the limit, so **both of them may board**. The car in place <InlineMath math="3" /> would bring the mass to <InlineMath math="32\text{ tonnes}" />, so the ferry leaves with a load of exactly <InlineMath math="30\text{ tonnes}" />. The first statement is true.
 
-# The third car drops out
+## The third car drops out
 
 The queue becomes two trucks, then a car, the pickup, three cars, a truck, and two buses. The first trip is still the two trucks. On the second trip, four cars and the pickup board, and then you check the next truck.
 
@@ -15,7 +27,7 @@ The queue becomes two trucks, then a car, the pickup, three cars, a truck, and t
 
 The missing car frees up <InlineMath math="5\text{ m}" />, so **the truck now joins the second trip**. The next bus doesn't fit, and the two buses can't travel together because <InlineMath math="32\text{ tonnes}>30\text{ tonnes}" />. The queue is cleared in <InlineMath math="4" /> trips, not <InlineMath math="5" />. The second statement is false.
 
-# The mass limit becomes thirty one tonnes
+## The mass limit becomes thirty one tonnes
 
 The first trip is still the two trucks, because the next car makes <InlineMath math="32\text{ tonnes}>31\text{ tonnes}" />. The second trip is still the six small vehicles, because the lane length hasn't changed and the next truck would make <InlineMath math="41\text{ m}" />. The change shows up on the third trip.
 
@@ -26,11 +38,13 @@ The first trip is still the two trucks, because the next car makes <InlineMath m
 
 The truck and a bus **may now travel together**, and the last bus crosses alone. The queue is cleared in <InlineMath math="4" /> trips. The third statement is true.
 
-# The ninth truck moves to the back
+## The ninth truck moves to the back
 
-The queue becomes two trucks, six small vehicles, two buses, and then the truck. The first trip is the two trucks, and the second trip is the six small vehicles, because the next bus would make the length <InlineMath math="31+12=43\text{ m}" />. After that, **no pair of heavy vehicles fits**: two buses weigh <InlineMath math="32\text{ tonnes}" />, and a bus with a truck weighs <InlineMath math="31\text{ tonnes}" />. The bus, the bus, and the truck each cross alone, so the queue still needs <InlineMath math="5" /> trips. The fourth statement is false.
+The queue becomes two trucks, six small vehicles, two buses, and then the truck. The first trip carries the two trucks, and the second carries the six small vehicles because the next bus would make the length <InlineMath math="31+12=43\text{ m}" />.
 
-The chart below compares the number of trips for the original queue and each change. **Only the missing third car and the <InlineMath math="31" />-tonne limit cut a trip**, while moving the truck to the back changes nothing.
+After that, **no pair of heavy vehicles fits** since two buses weigh <InlineMath math="32\text{ tonnes}" /> and a bus with a truck weighs <InlineMath math="31\text{ tonnes}" />. The bus, the bus, and the truck each cross alone, so the queue still needs <InlineMath math="5" /> trips. The fourth statement is false.
+
+The chart below compares the number of trips for the original queue and each tested modification.
 
 <Chart
   title={<>Number of trips for the original queue and each change</>}
@@ -41,4 +55,8 @@ The chart below compares the number of trips for the original queue and each cha
   valueLabel="Trips"
 />
 
-So the first statement is **true**, the second is **false**, the third is **true**, and the fourth is **false**.
+The bars show that **only removing the third car or raising the mass limit to <InlineMath math="31\text{ tonnes}" /> saves a trip**, whereas moving truck <InlineMath math="9" /> to the back leaves the count stuck at <InlineMath math="5" /> trips.
+
+# Answer
+
+**The first statement is true, the second is false, the third is true, and the fourth is false**.

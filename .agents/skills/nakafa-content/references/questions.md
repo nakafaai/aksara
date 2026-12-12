@@ -18,19 +18,23 @@ and do not add a local override file or language mapping.
 
 Aksara compiles every prompt, reading, explanation, and option label into an
 Assessment Document, the data that Nakafa renders and Tiptap edits. These files
-therefore hold no `export const metadata` and no module code. They use
-Markdown, `InlineMath`, `BlockMath`, `Highlight`, `ContentStack`,
-`ContentBlock`, and every figure of the Visual Catalog: each visual component a
-lesson may use, labs and three-dimensional scenes included, with the same props
-a lesson gives it (`packages/contracts/src/visual`). `MathContainer`,
-`ContentGrid`, `CodeBlock`, `AgentContext`, and `FunctionAndNonFunctionDiagram`
-stay in lessons; place a `FunctionAndNonFunctionRelationVisualizer` as the
-figure instead of its diagram card. Consecutive `BlockMath` blocks render as one
-derivation. A figure says in words what it shows: its `description` is its text
-alternative, and an `alt` prop replaces it when the figure needs a fuller
-description, such as the letters of a pattern that the description must not
-give away. Draw a bar chart, line chart, or histogram as data, with `Chart` or
-the lesson chart that fits, never with a component of its own.
+therefore hold no `export const metadata` and no module code. They share the
+same unified content and layout engine as lessons and articles: Markdown
+(including fenced code blocks), `InlineMath`, `BlockMath`, `MathContainer`,
+`Highlight`, `ContentStack`, `ContentGrid`, `ContentBlock`, and every figure of
+the Visual Catalog (`packages/contracts/src/visual`), labs and three-dimensional
+scenes included, with the exact same props a lesson gives it. Wrap consecutive
+`BlockMath` rows from one derivation in `<MathContainer>` just as lessons and
+articles do (`unwrapped-math-stack` and `math-stack-content` apply uniformly
+across lessons, articles, questions, and answers). Keep visuals and prose
+outside `<MathContainer>`; a standalone `<BlockMath />` or `<MathContainer>`
+followed by a visual stays spaced apart rather than fused. Only `AgentContext`
+(agent-only metadata) stays outside assessments. A figure
+says in words what it shows: its `description` is its text alternative, and an
+`alt` prop replaces it when the figure needs a fuller description, such as the
+letters of a pattern that the description must not give away. Draw a bar chart,
+line chart, or histogram as data, with `Chart` or the lesson chart that fits,
+never with a component of its own.
 
 A prompt, a shared reading, and an option label never show the answer. The
 compiler refuses a figure whose props hold answer state there: a unit circle's
@@ -79,8 +83,8 @@ New try-out sets also follow [try-out sets](sets.md).
   `Pemahaman Bacaan dan Menulis`, `Pengetahuan Kuantitatif`,
   `Literasi dalam Bahasa Indonesia`, `Literasi dalam Bahasa Inggris`, and
   `Penalaran Matematika`. English and German titles are faithful translations
-  that render the same official word the same way everywhere, so *Penalaran*
-  is *Reasoning* and *Schlussfolgern* in both reasoning sections. Never publish
+  that render the same official word the same way everywhere, so _Penalaran_
+  is _Reasoning_ and _Schlussfolgern_ in both reasoning sections. Never publish
   an abbreviation such as `MTK`, `PU`, or `PPU` as a title.
 - When the official name leaves a distinction implicit, add the official
   qualifier: `Matematika Wajib` for the compulsory subject beside
@@ -138,10 +142,40 @@ New try-out sets also follow [try-out sets](sets.md).
 Read [worked solutions](solutions.md) before editing any explanation.
 It owns the complete novice-safe reasoning contract, including method choice,
 subgoals, substitutions, conditions, cases, transformations, units, checks,
-and a conclusion stated by content rather than an option letter. Keep notation
-consistent with the prompt. Use the [heading rules](headings.md):
-answer sections start at `####` and name real subgoals. Never delete reasoning
-to reduce line count.
+distractor dissection, core blockquote (`>= 1`, zero prefix label or colon),
+clean `<InlineMath />` vs `<BlockMath />` split, and a conclusion stated by
+content rather than an option letter. Keep notation consistent with the prompt.
+Use the [heading rules](headings.md) with zero colons (`:`) or punctuation
+symbols in any heading:
+
+- **Single-question items:** start at `#` with the exact four standard headings
+  in order (`# Diketahui`, `# Ditanyakan`, `# Penyelesaian`, `# Jawaban` in
+  `id`; `# Given`, `# Asked`, `# Solution`, `# Answer` in `en`; `# Diberi`,
+  `# Ditanya`, `# Penyelesaian`, `# Jawapan` in `ms`; `# Gegeben`, `# Gesucht`,
+  `# Lösung`, `# Antwort` in `de`). Use optional `##` sub-headings only inside
+  the solution when real sub-steps are needed.
+- **Multi-part items (`kind: "parts"`):** open one `#` heading per part in the
+  parts' order using strictly the localized part word and label with **no colon
+  and no extra title** (`# Bagian a`, `# Part a`, `# Bahagian a`, `# Teil a`).
+  Place the four standard headings at `##` inside each part, and use optional
+  `###` sub-headings only inside `## Penyelesaian` when sub-steps are needed.
+  A heading never opens with a list marker such as `a)`, which the compiler
+  refuses. Never delete reasoning to reduce line count.
+
+Every criterion of a written part carries `feedback: { earned, missed }` in
+each language: the line a learner reads after grading, in a teacher's voice,
+never model prose. Expert-marked answers that calibrate the grader go in
+`calibration.ts` beside `item.ts`, as a typed constant module keyed by part
+label (`import type { Calibration } from "#corpus/question-bank/calibration";`,
+`const calibration: Calibration = { b: [{ id: "good-1", grade: "good", text: "...", marks: [{ criterion: 1, met: true, reason: "..." }] }] };`,
+`export default calibration;`). Authored JSON files are forbidden under
+`packages/corpus`. Each sample marks every criterion of its part once, numbered
+from 1 in rubric order; the file is checked with its item and never published.
+A track that Nakafa cannot serve yet, such as one with written or typed math
+parts before their graders ship, is authored with `held: true`: it is read and
+checked like any other and stays out of every release, with any group or exam
+left empty. The explanations check refuses any other top heading in such an
+answer.
 
 ## Items
 
@@ -173,6 +207,34 @@ to reduce line count.
   type, such as the unit or the rounding. A section allows a numeric entry only
   where the official format asks short answers; the plan of a paper refuses an
   item whose kind its section does not list.
+- An item of several parts, such as an Aufgabe of the Feststellungsprüfung with
+  its Teilaufgaben or a C-Test text with its gaps, sets `kind: "parts"` and
+  lists its `parts` in the paper's order. Each part has the `label` the paper
+  prints, lower-case letters and digits such as `"a"`, `"1"`, or `"1a"`, with a
+  dot for a nested part such as `"1.1"`, each once; its `kind`; and its
+  `points`, a whole number of at least one. A `mathEntry` part holds the LaTeX
+  `expression` it is matched against. A `numericEntry` part holds its `value`
+  and optional `unit` as above. A `textEntry` part lists its `accepted` texts,
+  each once, matched exactly with the case kept and runs of spaces collapsed,
+  so a C-Test gap lists every spelling the official key accepts. An
+  `extendedText` part is a written answer, such as a Begründung, and its
+  `rubric` lists each criterion with its `label`, what meets it (`met`), and its
+  `points`, which add up to the part's points. Every language asks the same
+  parts: the same labels, kinds, points, expressions, values, and rubric
+  points, in that language's words. Each kind of part must be one its section
+  lists.
+- The prompt of an item with parts places each part exactly once with
+  `<Field part="a" />` and prints each label where the paper prints it, such as
+  `**a)**`. A typed part may sit inside a line, as a C-Test gap does in
+  `le<Field part="1" />t`; a written part stands on a line of its own. The
+  compiler refuses a part left out or placed twice, a label the item lacks, and
+  a `Field` in the prompt of an item that asks a single thing. Publication
+  derives each part's interaction, key, and scoring from its label: a typed
+  part earns its points or none, and a written part earns the points of each
+  criterion it meets. Until Nakafa production serves items with parts,
+  publication refuses a release that holds one
+  (`packages/publisher/src/assessment/guard.ts`), so keep them out of active
+  try-outs.
 - A label is one non-empty rich Markdown string that becomes a document. Plain
   prose needs no wrapper. Use no-space `$$...$$` for inline math, such as
   `The result is $$x=4$$.`. Options, columns, and statements keep mathematics
@@ -199,8 +261,8 @@ to reduce line count.
   uses single-choice, multiple-choice multiple-answer, and category responses,
   with single or grouped stimuli. It measures knowledge and understanding,
   application, and reasoning through mathematical and everyday contexts.
-- The [official SNPMB information page](https://snpmb.id/utbk-snbt/informasi-umum)
-  and
+- The [official SNPMB framework](https://snpmb.id/fr/) (subtests, scope, item
+  counts and minutes) and the
   [2026 SNPMB launch deck](https://files.snpmb.id/web2026/Paparan%20Informasi%20SNPMB%202026%20untuk%20Peluncuran.pdf)
   define UTBK-SNBT as a separate university-selection test with TPS and
   literacy sections. Never use one framework's subject name or item contract as

@@ -1,10 +1,20 @@
-Kamu mencari pengurangan terkecil oleh pintu air yang menjaga tinggi muka air selalu di bawah <InlineMath math="300\text{ cm}" />. Rencananya: hitung bagian yang tidak bergantung pada <InlineMath math="g" />, **tulis puncak tinggi muka air sebagai rumus** dalam <InlineMath math="g" />, lalu cari bilangan bulat terkecil yang membuat puncak itu di bawah <InlineMath math="300" />.
+# Diketahui
 
-# Bagian yang tidak bergantung pada pintu air
+Aturan hujan dan tinggi awal <InlineMath math="140\text{ cm}" /> tetap sama sehingga **pintu air selalu terbuka mulai pukul 08.40 pada <InlineMath math="250\text{ cm}" />**. Selama terbuka, pintu air mengurangi perubahan tinggi muka air sebesar **<InlineMath math="g\text{ cm}" /> per jam** (bilangan bulat positif), dan tinggi muka air harus selalu di bawah **<InlineMath math="300\text{ cm}" />** (tidak pernah mencapai Awas).
+
+# Ditanyakan
+
+Berapa nilai bilangan bulat positif <InlineMath math="g" /> terkecil dalam cm per jam agar status Awas tidak pernah tercapai antara pukul 06.00 dan 14.00?
+
+# Penyelesaian
+
+> Nyatakan puncak tinggi muka air pada pukul 11.00 sebagai fungsi linear dari <InlineMath math="g" /> mulai saat pintu air terbuka pukul 08.40, lalu cari bilangan bulat pertama yang menahannya di bawah <InlineMath math="300\text{ cm}" />.
+
+## Bagian yang tidak bergantung pada pintu air
 
 Hujan tiba <InlineMath math="2" /> jam kemudian, jadi perubahan per jam mulai pukul 06.00 adalah <InlineMath math="+40" />, <InlineMath math="+30" />, <InlineMath math="+60" />, <InlineMath math="+90" />, <InlineMath math="+50" />, <InlineMath math="+20" />, <InlineMath math="+10" />, dan <InlineMath math="-10" /> cm. Tinggi muka air menjadi <InlineMath math="210\text{ cm}" /> pukul 08.00 dan mencapai <InlineMath math="250\text{ cm}" /> pukul 08.40. **Sampai pukul 08.40, nilai <InlineMath math="g" /> belum berpengaruh**, karena pintu air baru terbuka saat itu.
 
-# Puncak sebagai rumus
+## Puncak sebagai rumus
 
 Setelah pukul 08.40, setiap laju berkurang <InlineMath math="g" />. Nilai <InlineMath math="g=30" /> masih menghasilkan Awas, jadi <InlineMath math="g" /> yang dicari lebih dari <InlineMath math="30" />. Untuk <InlineMath math="g" /> antara <InlineMath math="20" /> dan <InlineMath math="50" />, air masih naik pada pukul 10.00 sampai 11.00 karena <InlineMath math="50-g>0" />, lalu turun pada pukul 11.00 sampai 12.00 karena <InlineMath math="20-g<0" />. Jadi, **puncaknya terjadi pukul 11.00**.
 
@@ -16,7 +26,7 @@ P &= 250+(60-g)\cdot\frac{20}{60}+(90-g)+(50-g) \\
 
 Suku <InlineMath math="(60-g)\cdot\frac{20}{60}" /> adalah kenaikan pada pukul 08.40 sampai 09.00, yang hanya berlangsung <InlineMath math="20" /> menit.
 
-# Syarat tidak mencapai Awas
+## Syarat tidak mencapai Awas
 
 Status Awas berlaku mulai <InlineMath math="300\text{ cm}" />, jadi **puncaknya harus kurang dari <InlineMath math="300" />, tidak boleh sama**.
 
@@ -43,12 +53,23 @@ Grafik berikut membandingkan tinggi muka air untuk kedua nilai <InlineMath math=
   valueLabel="Tinggi muka air (cm)"
 />
 
-# Memeriksa dua nilai di sekitar batas
+Pada pukul 11.00 garis <InlineMath math="g=47" /> tepat melewati batas <InlineMath math="300\text{ cm}" /> di <InlineMath math="300{,}3\text{ cm}" />, sedangkan garis <InlineMath math="g=48" /> berbalik turun dari <InlineMath math="298\text{ cm}" /> tanpa menyentuh Awas.
 
-Untuk <InlineMath math="g=48" />, puncaknya <InlineMath math="250+4+42+2=298\text{ cm}" />, di bawah <InlineMath math="300" />. Setelah pukul 11.00 air turun, dan kalau sempat turun ke <InlineMath math="250\text{ cm}" />, air hanya tertahan di sana, jadi **puncak <InlineMath math="298\text{ cm}" /> tidak terlampaui lagi**. Untuk <InlineMath math="g=47" />, puncaknya <InlineMath math="250+\frac{13}{3}+43+3=300\frac13\text{ cm}" />, jadi status Awas tercapai.
+## Memeriksa dua nilai di sekitar batas
 
-# Kesalahan yang sering terjadi
+Bandingkan puncak pukul 11.00 untuk <InlineMath math="g=48" /> dan <InlineMath math="g=47" /> secara langsung.
+
+<BlockMath math="\begin{aligned}
+g=48 &: 250+4+42+2=298\text{ cm}<300\text{ cm} \\
+g=47 &: 250+\frac{13}{3}+43+3=300\frac13\text{ cm}\ge300\text{ cm}
+\end{aligned}" />
+
+Untuk <InlineMath math="g=48" />, setelah pukul 11.00 air turun dan kalaupun menyentuh <InlineMath math="250\text{ cm}" /> ia hanya tertahan di sana, jadi **puncak <InlineMath math="298\text{ cm}" /> tidak terlampaui lagi**, sementara <InlineMath math="g=47" /> sudah memicu status Awas.
+
+## Kesalahan yang sering terjadi
 
 Kalau puncak dianggap terjadi pukul 10.00, **kenaikan pada pukul 10.00 sampai 11.00 terlupa** dan hasilnya terlalu kecil, yaitu <InlineMath math="46" />. Kalau <InlineMath math="47\frac17" /> dibulatkan ke bawah menjadi <InlineMath math="47" />, puncaknya justru <InlineMath math="300\frac13\text{ cm}" />.
 
-Jadi, nilai <InlineMath math="g" /> terkecil adalah <InlineMath math="48" /> cm per jam.
+# Jawaban
+
+Nilai <InlineMath math="g" /> terkecil yang mencegah status Awas adalah **<InlineMath math="48" /> cm per jam**.

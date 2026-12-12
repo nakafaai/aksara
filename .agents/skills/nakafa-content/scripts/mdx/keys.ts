@@ -9,7 +9,8 @@
  * of deriving one from another.
  */
 
-import { type EstreeNode, estreeChildren } from "#nakafa-content/mdx/parse";
+import type { EstreeNode } from "#nakafa-content/mdx/parse";
+import { estreeChildren } from "#nakafa-content/mdx/parse";
 
 /** Child fields traversed when collecting rendered learner copy. */
 export const RENDERED_COPY_KEYS: Readonly<Record<string, readonly string[]>> = {
@@ -78,6 +79,15 @@ export const MATH_LABEL_KEYS: Readonly<Record<string, readonly string[]>> = {
   ParenthesizedExpression: ["expression"],
   Program: ["body"],
   TemplateLiteral: ["quasis", "expressions"],
+};
+
+/** Child fields traversed when scanning nested object properties for plain-text formulas. */
+export const OBJECT_MATH_LABEL_KEYS: Readonly<
+  Record<string, readonly string[]>
+> = {
+  ...MATH_LABEL_KEYS,
+  ObjectExpression: ["properties"],
+  Property: ["value"],
 };
 
 /** Visits every child stored under one node's purpose-selected fields. */

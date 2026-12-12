@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Konduksi Perolakan dan Sinaran",
+  description:
+    "Pemindahan haba melalui konduksi, perolakan dan sinaran inframerah, sebab minuman panas cepat menyejuk pada awalnya, serta imbangan haba kelalang vakum dan Bumi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Haba",
+};
+
+## Tiga Cara Haba Bergerak
+
+Haba sentiasa mengalir dari tempat yang lebih panas ke tempat yang lebih sejuk, tetapi haba boleh bergerak dengan **tiga cara yang berbeza**. Konduksi memindahkan tenaga melalui bahan, perolakan membawanya bersama bendalir yang bergerak, dan sinaran menghantarnya merentasi ruang vakum sebagai gelombang inframerah.
+
+Unggun api menunjukkan ketiga-tiganya serentak. Pemegang lidi besi menjadi panas melalui konduksi, udara panas dan percikan api naik melalui perolakan, dan mukamu merasai bahangnya melalui sinaran.
+
+## Konduksi dalam Pepejal
+
+Dalam **konduksi**, tenaga dipindahkan dari zarah ke zarah manakala bahan itu sendiri kekal di tempatnya. Logam seperti kuprum dan aluminium ialah konduktor haba yang baik, manakala kayu, plastik, bulu biri-biri dan udara ialah konduktor yang lemah, juga dipanggil **penebat haba**.
+
+### Zarah yang Bergetar
+
+Apabila satu hujung pepejal dipanaskan, zarahnya bergetar lebih kuat dan menolak zarah jirannya, yang kemudian menolak zarah seterusnya. **Getaran kekisi** ini memindahkan tenaga secara perlahan dalam semua pepejal. Cecair dan gas mengkonduksikan haba dengan lemah kerana zarahnya lebih berjauhan dan kurang kerap berlanggar.
+
+Kamu boleh membandingkan konduktor dengan melekatkan butiran lilin kecil di sepanjang rod kuprum, aluminium, besi dan kaca, kemudian memanaskan satu hujung setiap rod dengan sama rata. Butiran pada **konduktor terbaik** jatuh dahulu.
+
+### Elektron Bebas
+
+Logam mengkonduksikan haba jauh lebih baik kerana logam juga mempunyai **elektron bebas**. Elektron ini bergerak laju ke seluruh logam dan membawa tenaga dari hujung panas ke hujung sejuk jauh lebih cepat daripada getaran sahaja. Itulah sebabnya sudu logam dalam teh panas menjadi panas lebih cepat daripada sudu kayu.
+
+## Arus Perolakan
+
+Cecair dan gas memindahkan haba terutamanya melalui **perolakan**. Bendalir berhampiran pemanas menjadi panas, mengembang dan berkurang ketumpatannya, lalu naik. Bendalir yang lebih sejuk dan lebih tumpat turun menggantikannya dan turut dipanaskan, lalu terbentuklah arus perolakan yang beredar.
+
+Oleh itu pemanas bilik dipasang berhampiran lantai, manakala penyaman udara dipasang berhampiran siling. Bayu laut juga ialah arus perolakan, kerana udara di atas daratan yang panas naik pada waktu siang dan udara yang lebih sejuk mengalir masuk dari laut.
+
+Untuk melihat arus perolakan, jatuhkan sebutir hablur kalium permanganat ke dasar bikar berisi air berhampiran satu sisi, kemudian panaskan perlahan-lahan tepat di bawahnya. Aliran ungu naik di atas api, merentasi permukaan, lalu turun di sisi bertentangan.
+
+## Sinaran Inframerah
+
+Setiap objek memancarkan **sinaran inframerah**, dan objek yang lebih panas memancarkan lebih banyak. Sinaran tidak memerlukan medium, jadi sinaran membawa tenaga Matahari merentasi vakum angkasa. Luas permukaan yang lebih besar juga memancarkan lebih banyak sinaran setiap saat.
+
+Jenis permukaan memberi kesan. Permukaan hitam yang pudar ialah penyerap dan pemancar inframerah yang baik, manakala permukaan putih atau perak yang berkilat ialah penyerap dan pemancar yang lemah kerana memantulkan kebanyakan sinaran.
+
+Letakkan dua tin yang serupa berisi air panas bersebelahan, satu dicat hitam pudar dan satu lagi perak berkilat. Selepas sepuluh minit tin hitam lebih sejuk, kerana permukaannya memancarkan sinaran inframerah dengan lebih cepat.
+
+> Suhu objek kekal malar hanya apabila objek itu kehilangan tenaga pada kadar yang sama dengan tenaga yang diterimanya.
+
+## Teh Panas Menyejuk
+
+Secawan teh kehilangan haba melalui ketiga-tiga cara serentak, dan teh itu kehilangan haba lebih cepat apabila **jauh lebih panas daripada bilik**. Gelongsorkan kawalan masa di bawah untuk mengikuti teh pada <InlineMath math="80^\circ\text{C}" /> yang menyejuk dalam bilik pada <InlineMath math="20^\circ\text{C}" />.
+
+<MathVisual
+  title={<>Lengkung Penyejukan Secawan Teh</>}
+  description={
+    <>
+      Suhu teh melawan masa dalam bilik pada{" "}
+      <InlineMath math="20^\circ\text{C}" />, bermula dari{" "}
+      <InlineMath math="80^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 60 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 60, value: 20, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "tea", kind: "function", appearance: "warning", formula: "20 + 60exp(-x/20)", domain: { min: 0, max: 60 } },
+      { id: "room", kind: "function", appearance: "reference", formula: "20", domain: { min: 0, max: 60 } },
+      { id: "gap", kind: "path", appearance: "primary", points: [{ x: "a", y: "20" }, { x: "a", y: "20 + 60exp(-a/20)" }] },
+      { id: "now", kind: "marker", x: "a", y: "20 + 60exp(-a/20)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tea-reading", formula: "20 + 60exp(-a/20)" },
+      { key: "gap-reading", formula: "60exp(-a/20)" },
+    ],
+  }}
+  labels={{
+    a: <>Masa <InlineMath math="a" /> (minit)</>,
+    "tea-reading": <>Teh (<InlineMath math="^\circ\text{C}" />)</>,
+    "gap-reading": <>Melebihi suhu bilik (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+Selepas <InlineMath math="20" /> minit suhu teh kira-kira <InlineMath math="42^\circ\text{C}" />, masih <InlineMath math="22^\circ\text{C}" /> melebihi suhu bilik. Lengkung itu menurun **dengan curam pada awalnya** lalu mendatar, kerana beza suhu yang lebih kecil menghasilkan aliran haba yang lebih perlahan.
+
+## Mengekalkan Haba
+
+**Kelalang vakum** menghalang ketiga-tiga cara pemindahan haba. Vakum di antara dinding berkembarnya menghentikan konduksi dan perolakan, dinding bersalut perak memantulkan sinaran inframerah kembali, dan penutupnya mengurangkan perolakan dan penyejatan di mulut kelalang.
+
+Bumi juga berfungsi sebagai satu imbangan. Bumi menyerap sinaran daripada Matahari dan memancarkan sinaran inframerah kembali ke angkasa. Gas rumah hijau menyerap sebahagian inframerah yang keluar, jadi Bumi menjadi panas sehingga pancarannya kembali sama dengan tenaga yang diterimanya.

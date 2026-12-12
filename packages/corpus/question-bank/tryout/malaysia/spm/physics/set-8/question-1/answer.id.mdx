@@ -1,0 +1,65 @@
+# Diketahui
+
+Kumparan **<InlineMath math="40" /> lilitan yang dililit berdampingan** terbaca <InlineMath math="2{,}86\text{ cm}" /> pada jangka sorong yang menunjukkan <InlineMath math="-0{,}02\text{ cm}" /> saat dirapatkan. Kawat yang sama sepanjang <InlineMath math="2{,}00\text{ m}" /> memiliki hambatan <InlineMath math="2{,}4\,\Omega" />. **Satu-satunya ketidakpastian adalah pembacaan** <InlineMath math="\pm0{,}01\text{ cm}" />, dan <InlineMath math="\pi=3{,}14" />.
+
+# Ditanyakan
+
+Diameter kawat, hambatan jenis logamnya, dan jumlah lilitan paling sedikit agar sumbangan kumparan pada ketidakpastian hambatan jenis tidak melebihi <InlineMath math="0{,}50\%" />.
+
+# Penyelesaian
+
+Untuk mengetahui tebal selembar kertas, kamu mengukur setumpuk kertas lalu membaginya, karena kesalahan kecil penggaris itu **terbagi ke banyak lembar**. Melilitkan banyak lilitan kawat bekerja dengan cara yang sama, asalkan pembacaan dikoreksi dulu untuk kesalahan jangka sorong itu sendiri.
+
+> Kesalahan nol yang negatif ditambahkan kembali ke setiap pembacaan, dan besaran yang dikuadratkan dalam rumus menghitung ketidakpastian persennya dua kali.
+
+## Mengoreksi kesalahan nol
+
+Jangka sorong yang dirapatkan menunjukkan <InlineMath math="-0{,}02\text{ cm}" />, jadi **setiap pembacaan <InlineMath math="0{,}02\text{ cm}" /> terlalu kecil** dan nilai itu harus ditambahkan kembali. Setiap lilitan menambah satu tebal kawat, jadi panjang terkoreksi dibagi jumlah lilitan adalah diameternya.
+
+<BlockMath math="\begin{aligned}
+L&=2{,}86-(-0{,}02)=2{,}88\text{ cm}\\
+d&=\frac{2{,}88}{40}=0{,}0720\text{ cm}=0{,}720\text{ mm}
+\end{aligned}" />
+
+## Dari hambatan ke hambatan jenis
+
+Arus mengalir melalui **penampang lingkaran berjari-jari <InlineMath math="0{,}360\text{ mm}" />**, yaitu setengah diameter. Hambatan jenis adalah hambatan yang diskalakan ke sepotong logam sepanjang satu meter dengan luas penampang satu meter persegi.
+
+<BlockMath math="\begin{aligned}
+A&=\pi r^2=3{,}14\times(3{,}60\times10^{-4})^2=4{,}07\times10^{-7}\text{ m}^2\\
+\rho&=\frac{RA}{L}=\frac{2{,}4\times4{,}07\times10^{-7}}{2{,}00}=4{,}9\times10^{-7}\,\Omega\text{ m}
+\end{aligned}" />
+
+## Lilitan yang cukup untuk batasnya
+
+Nilai <InlineMath math="\pm0{,}01\text{ cm}" /> tersebar pada kumparan sepanjang <InlineMath math="0{,}0720N\text{ cm}" />. **Diameter dikuadratkan dalam luas**, jadi ketidakpastian relatifnya menjadi dua kali lipat dalam hambatan jenis.
+
+<BlockMath math="\begin{aligned}
+2\times\frac{0{,}01}{0{,}0720N}&\le0{,}0050\\
+N&\ge\frac{0{,}02}{0{,}0720\times0{,}0050}=55{,}6
+\end{aligned}" />
+
+Grafik di bawah memetakan sumbangan itu terhadap jumlah lilitan. Cari kumparan pertama yang kurvanya turun di bawah garis batas yang mendatar.
+
+<Chart
+  title={<>Ketidakpastian hambatan jenis terhadap jumlah lilitan</>}
+  description={<>Bagian ketidakpastian persen hambatan jenis yang berasal dari pembacaan <InlineMath math="\pm0{,}01\text{ cm}" />, untuk kumparan dengan jumlah lilitan berbeda. Garis datar adalah batas <InlineMath math="0{,}50\%" />. <InlineMath math="40" /> lilitan memberi <InlineMath math="0{,}69\%" />, dan <InlineMath math="56" /> lilitan adalah yang pertama turun di bawah batas itu.</>}
+  categories={["20 lilitan", "28 lilitan", "40 lilitan", "56 lilitan", "80 lilitan"]}
+  series={[
+    { label: "Dari pembacaan panjang", mark: "line", values: [1.389, 0.992, 0.694, 0.496, 0.347] },
+    { label: "Batas", mark: "line", values: [0.5, 0.5, 0.5, 0.5, 0.5] },
+  ]}
+  valueLabel="Ketidakpastian (%)"
+/>
+
+Kurva berada di <InlineMath math="0{,}69\%" /> untuk <InlineMath math="40" /> lilitan milik siswa, dan <InlineMath math="55" /> lilitan masih memberi <InlineMath math="0{,}505\%" />. Lilitan harus bilangan bulat, jadi **<InlineMath math="56" /> adalah jumlah paling sedikit** yang memenuhi batas.
+
+## Kekeliruan pada kesalahan nol dan luas penampang
+
+- Jawaban dengan <InlineMath math="0{,}710\text{ mm}" /> **mengurangkan kesalahan nol**, sehingga kumparan memendek menjadi <InlineMath math="2{,}84\text{ cm}" /> dan kawat yang lebih tipis itu menghasilkan <InlineMath math="4{,}7\times10^{-7}\,\Omega\text{ m}" /> serta <InlineMath math="57" /> lilitan.
+- Nilai <InlineMath math="2{,}0\times10^{-6}\,\Omega\text{ m}" /> memakai diameter sebagai jari-jari, sehingga luasnya empat kali terlalu besar.
+- Hanya <InlineMath math="28" /> lilitan muncul jika kamu lupa bahwa diameter dikuadratkan, sehingga faktor dua dalam ketidakpastian hilang.
+
+# Jawaban
+
+Kawat itu **setebal <InlineMath math="0{,}720\text{ mm}" />, logamnya memiliki hambatan jenis <InlineMath math="4{,}9\times10^{-7}\,\Omega\text{ m}" />, dan siswa itu memerlukan paling sedikit <InlineMath math="56" /> lilitan**.

@@ -1,6 +1,16 @@
-Jede Aussage nutzt den effektiven Schlaf der einzelnen Nächte, also berechnest du den zuerst und prüfst dann jede Aussage mit ihrem eigenen Beweis. **Effektiver Schlaf ist die Zeit im Bett minus die Wachzeit**, und alle Zeiten unten sind in Minuten.
+# Gegeben
 
-# Effektiver Schlaf in jeder Nacht
+Die App protokolliert Zeit im Bett und Wachzeit von Montag bis Sonntag. **Effektiver Schlaf** ist die Differenz gegen ein Tagesziel von <InlineMath math="8" /> Stunden (<InlineMath math="480" /> Minuten), während die Schlafschuld bei null startet und nie negativ wird. Alle Zeiten unten sind in Minuten.
+
+# Gesucht
+
+Bestimme für jede der vier Aussagen zu effektivem Schlaf und Schlafschuld in dieser Woche, ob sie wahr oder falsch ist.
+
+# Lösung
+
+> Berechne zuerst den effektiven Schlaf jeder Nacht und verfolge die Schlafschuld Schritt für Schritt mit der Nullgrenze, um danach jede Aussage direkt aus diesen Werten zu prüfen.
+
+## Effektiver Schlaf in jeder Nacht
 
 Zähl die Zeit im Bett vom Einschlafen bis zum Aufwachen. Liegt die Schlafenszeit vor Mitternacht, zählst du zuerst bis 24.00 Uhr. Nach Abzug der Wachzeit ergibt sich Folgendes.
 
@@ -28,19 +38,27 @@ Das Diagramm zeigt den effektiven Schlaf jeder Nacht zusammen mit der Schlafschu
   valueLabel="Minuten"
 />
 
-# Die erste Aussage über die Differenzformel
+Weil die Schuldlinie am Montag bei null verharrt und erst ab Dienstag steigt, erreicht sie am Freitag <InlineMath math="290" /> Minuten und fällt bis Sonntagabend auf <InlineMath math="90" /> Minuten.
 
-Die Formel ergibt <InlineMath math="7\times480-3{.}290=3{.}360-3{.}290=70" /> Minuten. Die echte Schuld beträgt <InlineMath math="90" /> Minuten, denn **die zusätzlichen <InlineMath math="20" /> Minuten vom Montagabend können keine Schuld tilgen, die es noch nicht gibt**. Die Formel stimmt nur, wenn die Schuld nie bei null steht, während es einen Überschuss gibt. Die erste Aussage ist falsch.
+## Die erste Aussage über die Differenzformel
 
-# Die zweite Aussage über Median und Mittelwert
+Die Differenzformel liefert:
+
+<BlockMath math="7\times480-3{.}290=3{.}360-3{.}290=70\text{ Minuten}" />
+
+Die echte Schuld beträgt <InlineMath math="90" /> Minuten, denn **die zusätzlichen <InlineMath math="20" /> Minuten vom Montagabend können keine Schuld tilgen, die es noch nicht gibt**. Die Formel stimmt nur, wenn die Schuld nie bei null steht, während es einen Überschuss gibt. Die erste Aussage ist falsch.
+
+## Die zweite Aussage über Median und Mittelwert
 
 Der Mittelwert ist <InlineMath math="3{.}290:7=470" /> Minuten. Sortiere die Daten: <InlineMath math="360, 375, 380, 500, 515, 560, 600" />. Es sind sieben Werte, also ist **der Median der vierte Wert**, nämlich <InlineMath math="500" /> Minuten. Weil <InlineMath math="500>470" />, ist die zweite Aussage wahr.
 
-# Die dritte Aussage über Dienstag und Mittwoch
+## Die dritte Aussage über Dienstag und Mittwoch
 
-Am Dienstagabend geht die Person um 23.30 Uhr ins Bett und wacht um 06.00 Uhr auf, das sind <InlineMath math="30+360=390" /> Minuten im Bett und <InlineMath math="390-15=375" /> Minuten effektiver Schlaf. Am Mittwochabend schläft sie erst um 00.20 Uhr ein und wacht um 06.50 Uhr auf, ebenfalls <InlineMath math="390" /> Minuten im Bett, aber nur <InlineMath math="10" /> Minuten wach, also <InlineMath math="380" /> Minuten effektiver Schlaf. **Später ins Bett heißt nicht weniger Schlaf**, weil sie auch später aufwacht. Die dritte Aussage ist wahr.
+Am Dienstagabend geht die Person um 23.30 Uhr ins Bett und wacht um 06.00 Uhr auf, das sind <InlineMath math="30+360=390" /> Minuten im Bett und <InlineMath math="390-15=375" /> Minuten effektiver Schlaf.
 
-# Die vierte Aussage über zwei zusätzliche Stunden
+Am Mittwochabend schläft sie erst um 00.20 Uhr ein und wacht um 06.50 Uhr auf, ebenfalls <InlineMath math="390" /> Minuten im Bett, aber nur <InlineMath math="10" /> Minuten wach, also <InlineMath math="380" /> Minuten effektiver Schlaf. **Später ins Bett heißt nicht weniger Schlaf**, weil sie auch später aufwacht. Die dritte Aussage ist wahr.
+
+## Die vierte Aussage über zwei zusätzliche Stunden
 
 Zwei zusätzliche Stunden machen den Freitagabend zu <InlineMath math="360+120=480" /> Minuten, genau das Ziel. Rechne die Schuld ab Freitag neu.
 
@@ -52,4 +70,6 @@ Zwei zusätzliche Stunden machen den Freitagabend zu <InlineMath math="360+120=4
 
 **Die Schuld bleibt bei null stehen**, und die restlichen <InlineMath math="30" /> Minuten Überschuss vom Sonntagabend verfallen. Die Schuld nach dem Sonntagabend ist also wirklich null. Die vierte Aussage ist wahr.
 
-Die erste Aussage ist also falsch, die zweite, dritte und vierte sind wahr.
+# Antwort
+
+**Die erste Aussage ist falsch, während die zweite, dritte und vierte Aussage wahr sind**.

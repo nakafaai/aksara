@@ -1,0 +1,160 @@
+export const metadata = {
+  title: "Siklus Menstruasi dan Kesehatan Reproduksi",
+  description:
+    "Ikuti empat hormon sepanjang siklus menstruasi, hitung hari ovulasi dan masa subur, lalu kenali masalah kesehatan reproduksi yang sering terjadi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Reproduksi Seksual, Perkembangan, dan Pertumbuhan pada Manusia dan Hewan",
+};
+
+## Empat Hormon Siklus Menstruasi
+
+Kira-kira sebulan sekali, tubuh perempuan menyiapkan satu oosit dan membangun lapisan lembut yang tebal di dalam rahim, siap menerima embrio. Kalau tidak ada embrio yang datang, lapisan itu luruh dan keluar sebagai darah, lalu semuanya dimulai lagi.
+
+Putaran ini adalah **siklus menstruasi**. Rata-rata panjangnya <InlineMath math="28" /> hari, biasanya antara <InlineMath math="21" /> sampai <InlineMath math="32" /> hari, dengan hari pertama haid sebagai hari pertama siklus.
+
+> Progesteron dari korpus luteum menahan endometrium, jadi dinding rahim hanya bertahan selama kadar progesteron tetap tinggi.
+
+Empat hormon mengatur setiap langkahnya. Dua berasal dari kelenjar hipofisis dan dua dari ovarium sendiri:
+
+| Hormon | Dilepaskan oleh | Apa yang dilakukannya |
+| :--- | :--- | :--- |
+| FSH | Kelenjar hipofisis | Membuat folikel tumbuh |
+| Estrogen | Folikel yang sedang tumbuh | Memperbaiki dan menebalkan endometrium, dan pada kadar tinggi memicu lonjakan LH |
+| LH | Kelenjar hipofisis | Lonjakannya memecahkan folikel dan mengubah folikel kosong menjadi korpus luteum |
+| Progesteron | Korpus luteum | Menjaga endometrium tetap tebal, dan bersama estrogen menekan FSH dan LH |
+
+## Lima Peristiwa dalam Siklus
+
+Geser hari di model ini dan perhatikan tiga hal sekaligus: folikel di ovarium, endometrium di rahim, dan kadar empat hormon di bawahnya.
+
+<MenstrualCycleLab
+  title={<>Hormon, Folikel, dan Endometrium dari Hari ke Hari</>}
+  description={
+    <>
+      Geser hari dan ikuti ovarium, endometrium, dan empat hormon sekaligus.
+      Ubah panjang siklus, lalu pilih hamil atau keguguran.
+    </>
+  }
+  length={{ min: 21, max: 32, value: 28 }}
+  luteal={14}
+  outcomes={["cycle", "pregnancy", "miscarriage"]}
+  labels={{
+    length: "Panjang siklus dalam hari",
+    day: <>Hari siklus</>,
+    phase: <>Yang terjadi hari ini</>,
+    ovulation: <>Hari ovulasi</>,
+    outcome: "Keadaan",
+    outcomes: {
+      cycle: "Tidak hamil",
+      pregnancy: "Hamil",
+      miscarriage: "Keguguran",
+    },
+    phases: {
+      menstruation: "Menstruasi",
+      follicle: "Folikel tumbuh",
+      ovulation: "Ovulasi",
+      luteal: "Korpus luteum bekerja",
+      pregnancy: "Kehamilan berlanjut",
+      miscarriage: "Endometrium luruh",
+    },
+    hormones: {
+      fsh: "FSH",
+      lh: "LH",
+      oestrogen: "Estrogen",
+      progesterone: "Progesteron",
+      hcg: "HCG",
+    },
+    parts: {
+      ovary: "Ovarium",
+      follicle: "Folikel",
+      oocyte: "Oosit sekunder",
+      corpusLuteum: "Korpus luteum",
+      endometrium: "Endometrium",
+      artery: "Arteri spiral",
+    },
+    view: "Ovarium dan dinding rahim di atas kurva empat hormon",
+  }}
+/>
+
+Dalam siklus <InlineMath math="28" /> hari, lima peristiwa terjadi dengan urutan seperti ini:
+
+1. **Menstruasi**, sekitar hari ke-<InlineMath math="1" /> sampai ke-<InlineMath math="5" />: progesteron dan estrogen rendah, jadi endometrium luruh. FSH mulai naik.
+2. **Perkembangan folikel**: FSH membuat folikel tumbuh, dan folikel itu melepaskan estrogen yang makin banyak.
+3. **Penebalan endometrium**: estrogen memperbaiki endometrium dan menebalkannya lagi.
+4. **Ovulasi**, sekitar hari ke-<InlineMath math="14" />: estrogen yang tinggi memicu lonjakan LH, lalu folikel de Graaf pecah dan melepaskan oosit sekunder.
+5. **Pembentukan korpus luteum**: LH mengubah folikel kosong menjadi korpus luteum, yang melepaskan progesteron supaya endometrium tetap tebal dan penuh pembuluh darah.
+
+Kalau tidak terjadi fertilisasi, korpus luteum mengecil setelah <InlineMath math="10" /> sampai <InlineMath math="12" /> hari. Progesteron turun, **endometrium luruh**, dan FSH bebas naik lagi untuk siklus berikutnya.
+
+## Menentukan Hari Ovulasi
+
+Siklus yang lebih panjang atau lebih pendek dari <InlineMath math="28" /> hari ikut menggeser ovulasi. Dua hitungan menangani hal ini: satu mencari **hari ovulasi dari panjang siklus**, dan satu lagi mencari setiap hari yang memungkinkan fertilisasi.
+
+### Rumus Hari Ovulasi
+
+Bagaimana kalau siklus seseorang tidak <InlineMath math="28" /> hari? Ubah panjang siklus di model dan perhatikan bagian mana yang memanjang. Waktu dari ovulasi sampai menstruasi berikutnya hampir tidak berubah, sekitar dua minggu, karena korpus luteum hidup kurang lebih selama itu. Yang memanjang atau memendek adalah waktu sebelum ovulasi. Jadi **hitung ovulasi mundur dari akhir siklus**:
+
+<BlockMath math="\text{hari ovulasi} = \text{panjang siklus} - 14" />
+
+Misalnya, untuk siklus <InlineMath math="31" /> hari:
+
+<BlockMath math="\text{hari ovulasi} = 31 - 14 = 17" />
+
+Cek: setelah hari ke-<InlineMath math="17" /> masih ada hari ke-<InlineMath math="18" /> sampai ke-<InlineMath math="31" />, yaitu <InlineMath math="31 - 17 = 14" /> hari sebelum menstruasi berikutnya. Jadi ovulasi tidak selalu jatuh pada hari ke-<InlineMath math="14" />. Itu hanya berlaku untuk siklus <InlineMath math="28" /> hari. Angka <InlineMath math="14" /> pun hanya perkiraan: dalam satu penelitian terhadap lebih dari <InlineMath math="600{.}000" /> siklus nyata, rata-rata waktu setelah ovulasi adalah <InlineMath math="12{,}4" /> hari.
+
+### Masa Subur
+
+Coba soal ini sebelum membaca pembahasannya. Panjang siklus seorang perempuan berubah-ubah antara <InlineMath math="25" /> dan <InlineMath math="31" /> hari. Sperma bisa hidup di tuba Falopi sampai <InlineMath math="5" /> hari, sedangkan oosit sekitar <InlineMath math="1" /> hari setelah ovulasi. Pada hari ke berapa saja fertilisasi mungkin terjadi?
+
+Mulai dari ovulasi paling awal dan paling akhir. Lalu kurangi hari paling awal dengan umur sperma, dan tambahkan umur oosit ke hari paling akhir:
+
+<MathContainer>
+<BlockMath math="\text{ovulasi paling awal} = 25 - 14 = 11, \quad \text{paling akhir} = 31 - 14 = 17" />
+<BlockMath math="\text{hari pertama} = 11 - 5 = 6, \quad \text{hari terakhir} = 17 + 1 = 18" />
+</MathContainer>
+
+Jadi fertilisasi mungkin terjadi **dari hari ke-<InlineMath math="6" /> sampai hari ke-<InlineMath math="18" />**:
+
+<BlockMath math="18 - 6 + 1 = 13\text{ hari}" />
+
+Cek: sperma yang masuk pada hari ke-<InlineMath math="6" /> masih hidup pada hari ke-<InlineMath math="11" />, dan oosit yang dilepas pada hari ke-<InlineMath math="17" /> masih hidup pada hari ke-<InlineMath math="18" />. Pada siklus yang tidak teratur, hitungan kalender mencakup hampir setengah siklus, jadi hanya perkiraan kasar.
+
+## Saat Embrio Datang
+
+Sekarang pilih **Hamil** di model. Sekitar seminggu setelah fertilisasi, embrio menempel di endometrium dan lapisan luarnya mulai melepaskan hormon **HCG** (human chorionic gonadotropin). HCG membuat korpus luteum tetap hidup dan terus melepaskan progesteron dan estrogen, sehingga endometrium bertahan dan menstruasi tidak datang.
+
+Tes kehamilan di rumah mendeteksi HCG dalam urine beberapa hari setelah embrio menempel. Antara minggu ke-<InlineMath math="12" /> sampai ke-<InlineMath math="17" /> kehamilan, plasenta mengambil alih pembuatan hormon-hormon itu.
+
+Sekarang pilih **Keguguran**. Endometrium hanya bertahan selama progesteron tetap tinggi. Jadi kalau progesteron turun di awal kehamilan, misalnya karena korpus luteum mengecil sebelum plasenta siap, endometrium luruh dan embrio ikut hilang bersamanya. Kehamilan yang berakhir dengan sendirinya sebelum minggu ke-<InlineMath math="20" /> disebut **keguguran**.
+
+## Masalah Kesehatan Reproduksi
+
+Hormon dan organ reproduksi tidak selalu bekerja dengan lancar. Ada masalah yang datang setiap bulan, ada yang datang seiring usia, dan **ada yang membuat pasangan sulit punya anak**.
+
+### Gejala Hormonal
+
+Banyak perempuan merasa tidak nyaman beberapa hari sebelum menstruasi. **Sindrom pramenstruasi** (PMS) adalah sekumpulan gejala fisik dan emosional yang muncul satu sampai dua minggu sebelum menstruasi, seperti perut kembung, payudara nyeri, mudah tersinggung, dan suasana hati yang naik turun. Gejala itu hilang dalam beberapa hari setelah menstruasi dimulai, ketika kadar hormon mulai naik lagi.
+
+Antara pertengahan usia empat puluhan dan pertengahan lima puluhan, ovarium berhenti merespons FSH dan LH. Menstruasi makin jarang, lalu berhenti sama sekali. Inilah **menopause**, dan menopause baru dipastikan setelah setahun penuh tanpa menstruasi. Produksi estrogen dan progesteron turun tajam, dan kekurangan estrogen itulah yang menimbulkan **sindrom menopause**, seperti rasa panas yang datang tiba-tiba dan sulit tidur.
+
+Laki-laki tidak mengalami perubahan mendadak seperti itu. Kadar testosteron mereka mencapai puncak sekitar usia <InlineMath math="30" /> tahun, lalu turun perlahan, sekitar <InlineMath math="1\%" /> per tahun. Perubahan bertahap ini disebut **andropause**.
+
+### Infertilitas
+
+Masalah lain adalah **infertilitas**, yaitu ketika pasangan suami istri tidak kunjung punya anak walaupun sudah berusaha setidaknya setahun. Penyebabnya bisa dari suami, istri, atau keduanya. Setiap penyebab menghambat satu langkah dalam perjalanan dari pembentukan gamet sampai implantasi:
+
+| Langkah yang terhambat | Penyebab pada laki-laki | Penyebab pada perempuan |
+| :--- | :--- | :--- |
+| Pembentukan gamet | Testis tidak menghasilkan sperma, atau sperma terlalu sedikit atau tidak normal | Ovarium tidak melepaskan oosit sekunder |
+| Pertemuan gamet | Vas deferens tersumbat, atau impotensi | Tuba Falopi tersumbat |
+| Pengaturan hormon | Ketidakseimbangan hormon | Ketidakseimbangan hormon |
+| Implantasi | Tidak ada | Rahim tidak normal, atau ada tumor di rahim |
+
+**Impotensi**, atau disfungsi ereksi, adalah keadaan ketika laki-laki tidak bisa mendapatkan atau mempertahankan ereksi yang cukup kuat untuk berhubungan seksual. Penis ereksi ketika darah mengisi jaringan seperti spons di dalamnya, jadi apa pun yang merusak pembuluh darah atau saraf bisa menyebabkannya.
+
+Penyebabnya antara lain diabetes, penyakit jantung dan pembuluh darah, tekanan darah tinggi, kerusakan saraf, kadar testosteron rendah, sebagian obat, merokok, minum alkohol berlebihan, narkoba, kecemasan, stres, dan depresi.
+
+Impotensi hanyalah salah satu penyebab infertilitas. Laki-laki yang mengalami impotensi bisa saja tetap menghasilkan sperma yang sehat, hanya saja sperma itu tidak sampai ke oosit.
+
+Pengobatan infertilitas bergantung pada penyebabnya: terapi hormon, operasi untuk membuka saluran yang tersumbat, atau **fertilisasi in vitro** (IVF), yang di Indonesia dikenal sebagai bayi tabung. Dalam IVF, ovum dan sperma dipertemukan di cawan laboratorium. Embrio yang terbentuk lalu dimasukkan ke rahim supaya menempel, sama seperti blastokista pada [perkembangan janin](/id/materi/biologi/reproduksi-dan-pertumbuhan/perkembangan-janin).

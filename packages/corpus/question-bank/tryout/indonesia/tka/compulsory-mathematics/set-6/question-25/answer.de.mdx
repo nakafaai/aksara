@@ -1,4 +1,18 @@
-# Der Ergebnisraum der Dreiecke
+# Gegeben
+
+Neun Punkte <InlineMath math="(x,y)" /> mit <InlineMath math="x,y\in\{0,1,2\}" /> werden in die Koordinatenebene gezeichnet, und drei davon werden zufällig gewählt, wobei jede Dreiergruppe gleich wahrscheinlich ist. **Bekannt ist, dass die drei gewählten Punkte ein Dreieck bilden**.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass <InlineMath math="(1,1)" /> eine Ecke des Dreiecks ist.
+
+# Lösung
+
+> Die Dreiecksbedingung streicht die Dreiergruppen auf einer Geraden, und zwar im Zähler und im Nenner. Geh Zeilen, Spalten und Diagonalen einzeln durch, damit dir keine solche Gruppe entgeht.
+
+Zähl zuerst die Dreiecke als neuen Ergebnisraum. **Dann zählst du die Dreiecke mit <InlineMath math="(1,1)" />**, indem du die Paare streichst, die mit diesem Punkt auf einer Geraden liegen.
+
+## Der Ergebnisraum der Dreiecke
 
 Die Angabe **die drei Punkte bilden ein Dreieck** heißt: Der Ergebnisraum besteht nicht aus allen Dreiergruppen, sondern nur aus denen, die nicht auf einer Geraden liegen.
 
@@ -6,7 +20,7 @@ Es gibt <InlineMath math="\binom93=84" /> Möglichkeiten, drei der neun Punkte z
 
 <BlockMath math="\text{Dreiecke}=84-8=76" />
 
-# Dreiecke mit dem Mittelpunkt
+## Dreiecke mit dem Mittelpunkt
 
 Wird <InlineMath math="(1,1)" /> gewählt, kommen die beiden anderen Punkte aus den restlichen acht, also gibt es <InlineMath math="\binom82=28" /> Möglichkeiten. Manche Paare liegen aber mit <InlineMath math="(1,1)" /> auf einer Linie: eines in der mittleren Zeile, eines in der mittleren Spalte und je eines auf den Diagonalen. **Also fallen <InlineMath math="4" /> Paare weg**.
 
@@ -54,9 +68,17 @@ Zeichne die neun Punkte und jede Gerade durch <InlineMath math="(1,1)" />, die d
   }}
 />
 
-Die Wahrscheinlichkeit ist also <InlineMath math="\tfrac{6}{19}" />.
+**Der Mittelpunkt liegt auf vier Geraden mit drei Gitterpunkten, mehr als jeder andere Punkt des Gitters**. Deshalb fallen bei ihm die meisten Paare weg, und seine Wahrscheinlichkeit liegt knapp unter <InlineMath math="\tfrac13" />.
+
+## Fallen beim Ergebnisraum der Dreiecke
+
+Die falschen Antworten entstehen, wenn **Dreiergruppen auf einer Geraden im Zähler oder Nenner bleiben oder ein anderes Ereignis berechnet wird**.
 
 - <InlineMath math="\tfrac13" /> entfernt die kollinearen Gruppen gar nicht, also <InlineMath math="\tfrac{28}{84}" />.
 - <InlineMath math="\tfrac{7}{19}" /> entfernt sie im Nenner, vergisst aber die <InlineMath math="4" /> kollinearen Paare im Zähler, also <InlineMath math="\tfrac{28}{76}" />.
 - <InlineMath math="\tfrac{13}{19}" /> ist das Gegenereignis: <InlineMath math="(1,1)" /> ist **keine** Ecke.
 - <InlineMath math="\tfrac{19}{21}" /> bleibt bei der Wahrscheinlichkeit für ein Dreieck stehen, <InlineMath math="\tfrac{76}{84}" />.
+
+# Antwort
+
+**Die Wahrscheinlichkeit ist <InlineMath math="\tfrac{6}{19}" />**. Von den <InlineMath math="76" /> möglichen Dreiecken haben <InlineMath math="24" /> den Punkt <InlineMath math="(1,1)" /> als Ecke.

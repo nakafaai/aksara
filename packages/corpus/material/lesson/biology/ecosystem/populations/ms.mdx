@@ -1,0 +1,254 @@
+export const metadata = {
+  title: "Ekologi Populasi dan Teknik Persampelan",
+  description:
+    "Ikuti pertumbuhan populasi menuju muatan tampung, kemudian anggar saiznya dengan persampelan kuadrat serta teknik tangkap, tanda, lepas dan tangkap semula.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Ekosistem",
+};
+
+## Cara Populasi Bertambah
+
+**Populasi** ialah semua organisma daripada satu spesies yang hidup di satu kawasan pada satu masa, contohnya semua siput di sebuah kebun. Ahli ekologi bertanya dua soalan tentangnya: bagaimana saiznya berubah, dan berapa besar saiznya sekarang?
+
+Saiznya berubah melalui kelahiran, kematian, imigrasi dan emigrasi, dan saiz itu diukur melalui **persampelan**, kerana mengira setiap individu jarang boleh dilakukan.
+
+> Sampel memberi anggaran populasi yang boleh dipercayai hanya jika setiap individu mempunyai peluang yang adil untuk dikira atau ditangkap, jadi cara sampel diambil sama penting dengan pengiraannya.
+
+Populasi ialah satu aras dalam komuniti dan ekosistem yang dihuraikan dalam [siratan makanan dan kitar nutrien](/ms/subjek/biologi/ekosistem/siratan-makanan-dan-kitar-nutrien). Di sini kamu mengikuti satu spesies pada satu masa.
+
+### Kelahiran dan Migrasi
+
+**Kelahiran dan imigrasi menambah individu**, manakala kematian dan emigrasi menguranginya. Faktor abiotik seperti suhu, cahaya, pH dan air menentukan di mana populasi boleh hidup. Faktor biotik seperti makanan, pemangsa, penyakit dan persaingan menentukan berapa besar populasi itu boleh berkembang.
+
+### Muatan Tampung
+
+Apabila sumber banyak, populasi tumbuh pantas. Apabila makanan dan ruang semakin terhad, pertumbuhan perlahan dan populasi stabil pada **muatan tampung**, iaitu saiz maksimum yang boleh ditampung oleh persekitaran. Model logistik ini bermula dengan <InlineMath math="10" /> individu. Ubah muatan tampung dan kadar pertumbuhan.
+
+<MathVisual
+  title={<>Populasi Tumbuh hingga Muatan Tampung</>}
+  description={
+    <>
+      Model logistik <InlineMath math="N = \dfrac{k}{1 + (k/10 - 1)e^{-rx}}" />{" "}
+      dengan muatan tampung <InlineMath math="k" />, kadar pertumbuhan{" "}
+      <InlineMath math="r" /> dan masa <InlineMath math="x" /> dalam minggu.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 1100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 100, max: 1000, value: 600, step: 50, label: "k" },
+      { name: "r", min: 0.1, max: 1, value: 0.4, step: 0.05, label: "r" },
+      { name: "w", min: 0, max: 40, value: 10, step: 1, label: "w" },
+    ],
+    objects: [
+      { id: "growth", kind: "function", appearance: "primary", formula: "k/(1 + (k/10 - 1)exp(-r x))", domain: { min: 0, max: 40 } },
+      { id: "now", kind: "marker", x: "w", y: "k/(1 + (k/10 - 1)exp(-r w))", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "size", formula: "k/(1 + (k/10 - 1)exp(-r w))" },
+    ],
+  }}
+  labels={{
+    k: <>Muatan tampung <InlineMath math="k" /></>,
+    r: <>Kadar pertumbuhan <InlineMath math="r" /></>,
+    w: <>Minggu <InlineMath math="w" /></>,
+    size: <>Saiz populasi</>,
+  }}
+/>
+
+Lengkung itu berbentuk S. Kadar pertumbuhan paling tinggi apabila populasi mencapai separuh muatan tampung, kemudian **persaingan untuk sumber** memperlahankannya.
+
+Bilakah populasi bertambah paling cepat pada tetapan awal, iaitu <InlineMath math="k = 600" /> dan <InlineMath math="r = 0.4" />? Pertumbuhan paling cepat berlaku pada separuh muatan tampung, <InlineMath math="N = 300" />, jadi samakan model dengan <InlineMath math="300" /> dan selesaikan untuk masa:
+
+<MathContainer>
+<BlockMath math="300 = \frac{600}{1 + 59e^{-0.4x}}" />
+<BlockMath math="59e^{-0.4x} = 1" />
+<BlockMath math="x = \frac{\ln 59}{0.4} \approx 10.2\text{ minggu}" />
+</MathContainer>
+
+Semak dengan peluncur. Pada minggu kesepuluh, bacaan menunjukkan kira-kira <InlineMath math="288" /> individu, **sedikit di bawah separuh daripada** <InlineMath math="600" />, jadi bahagian lengkung S yang paling curam jatuh sedikit selepas minggu kesepuluh.
+
+## Persampelan Kuadrat
+
+**Teknik persampelan kuadrat** sesuai untuk tumbuhan dan haiwan yang tidak bergerak atau bergerak perlahan. Kuadrat ialah bingkai segi empat sama yang diletakkan secara rawak, kemudian organisma di dalam setiap bingkai dikira atau litupannya dianggar.
+
+### Tiga Ukuran Kuadrat
+
+Tiga nombor diperoleh daripada satu set kuadrat. **Kekerapan** menunjukkan betapa luas sesuatu spesies tersebar, **kepadatan** menunjukkan betapa padat spesies itu, dan **peratus litupan** menunjukkan berapa banyak permukaan tanah yang dilitupi:
+
+<MathContainer>
+<BlockMath math="\text{Kekerapan} = \frac{\text{bilangan kuadrat yang ada spesies}}{\text{jumlah kuadrat}} \times 100\%" />
+<BlockMath math="\text{Kepadatan} = \frac{\text{jumlah individu dalam semua kuadrat}}{\text{bilangan kuadrat} \times \text{luas satu kuadrat}}" />
+<BlockMath math="\text{Peratus litupan} = \frac{\text{jumlah luas dilitupi}}{\text{bilangan kuadrat} \times \text{luas satu kuadrat}} \times 100\%" />
+</MathContainer>
+
+Bandingkan balingan kuadrat rawak dengan transek jalur di petak padang bagi tiga spesies tumbuhan lantai, kemudian tambah bilangan kuadrat untuk melihat anggaran kepadatan dan peratus litupan menjadi lebih stabil.
+
+<QuadratSamplingLab
+  title={<>Persampelan Kuadrat Rawak dan Transek Jalur</>}
+  description={
+    <>
+      Pilih satu tumbuhan lantai, tukar antara kuadrat rawak dan transek jalur,
+      serta ubah bilangan kuadrat untuk membandingkan anggaran kepadatan dan
+      peratus litupan.
+    </>
+  }
+  methods={["random", "beltTransect"]}
+  organisms={["clover", "fern", "moss"]}
+  quadrats={{ min: 2, max: 20, value: 10 }}
+  labels={{
+    method: "Kaedah persampelan",
+    organism: "Organisma sasaran",
+    quadrats: "Bilangan kuadrat",
+    view: "Petak padang dengan bingkai kuadrat, pita transek dan rumpun tumbuhan sampel",
+    density: <>Anggaran kepadatan</>,
+    coverage: <>Litupan tanah</>,
+    methods: {
+      random: "Kuadrat rawak",
+      beltTransect: "Transek jalur",
+    },
+    parts: {
+      quadratFrame: "Bingkai kuadrat",
+      transectLine: "Pita transek",
+      gridPlot: "Petak grid padang",
+      canopy: "Naungan kanopi",
+      markerFlag: "Bendera penanda",
+    },
+    organisms: {
+      clover: {
+        name: "Semanggi",
+        habit: (
+          <>
+            Rumpun menjalar rendah di padang terbuka, mudah dikira mengikut
+            tunas individu.
+          </>
+        ),
+      },
+      fern: {
+        name: "Paku pakis",
+        habit: (
+          <>
+            Pelepah lebih besar yang gemar teduhan dan bertabur tidak sekata
+            mengikut kelembapan.
+          </>
+        ),
+      },
+      moss: {
+        name: "Lumut",
+        habit: (
+          <>
+            Hamparan padat di tanah lembap yang paling sesuai diukur dengan
+            peratus litupan.
+          </>
+        ),
+      },
+    },
+  }}
+/>
+
+Menambah bilangan kuadrat mengecilkan ralat persampelan supaya anggaran kepadatan dan litupan menghampiri purata sebenar habitat. Kuadrat rawak sesuai bagi padang seragam, manakala transek jalur merakam perubahan beransur dari kawasan cerah ke kawasan teduh.
+
+### Kuadrat di Padang
+
+Sepuluh kuadrat <InlineMath math="1\text{ m}^2" /> diletakkan secara rawak di padang. Bilangan pokok semalu dalam kuadrat itu ialah <InlineMath math="3, 0, 5, 2, 0, 4, 6, 0, 1" /> dan <InlineMath math="3" />. Rumput menutupi jumlah <InlineMath math="3.2\text{ m}^2" /> dalam sepuluh kuadrat itu. **Semalu hadir** dalam <InlineMath math="7" /> kuadrat, dan jumlah individunya <InlineMath math="24" />:
+
+<MathContainer>
+<BlockMath math="\text{Kekerapan semalu} = \frac{7}{10} \times 100\% = 70\%" />
+<BlockMath math="\text{Kepadatan semalu} = \frac{24}{10 \times 1\text{ m}^2} = 2.4\text{ individu m}^{-2}" />
+<BlockMath math="\text{Litupan rumput} = \frac{3.2\text{ m}^2}{10 \times 1\text{ m}^2} \times 100\% = 32\%" />
+</MathContainer>
+
+Semak jumlah individu dan bilangan kuadrat yang berisi semalu secara terus:
+
+<MathContainer>
+<BlockMath math="3 + 5 + 2 + 4 + 6 + 1 + 3 = 24" />
+<BlockMath math="10 - 3 = 7" />
+</MathContainer>
+
+Tiga kuadrat bernilai sifar, jadi <InlineMath math="7" /> kuadrat ada semalu manakala kesemua <InlineMath math="10" /> kuadrat kekal dalam penyebut kepadatan.
+
+## Tangkap dan Tangkap Semula
+
+**Teknik tangkap, tanda, lepas dan tangkap semula** sesuai untuk haiwan yang bergerak bebas seperti siput, ikan dan serangga. Tangkapan pertama ditanda dan dilepaskan, dan tangkapan kedua kemudiannya menunjukkan berapa bahagian populasi yang membawa tanda.
+
+### Bilangan Siput
+
+Sebanyak <InlineMath math="40" /> ekor siput ditangkap, ditanda dengan cat dan dilepaskan. Seminggu kemudian, <InlineMath math="50" /> ekor ditangkap dan <InlineMath math="8" /> daripadanya bertanda. Nisbah siput bertanda dalam sampel kedua dianggap sama dengan **nisbahnya dalam seluruh populasi**:
+
+<MathContainer>
+<BlockMath math="\frac{8}{50} = \frac{40}{N}" />
+<BlockMath math="N = \frac{40 \times 50}{8} = 250" />
+</MathContainer>
+
+Semak: <InlineMath math="40" /> daripada <InlineMath math="250" /> ialah <InlineMath math="16\%" />, dan <InlineMath math="8" /> daripada <InlineMath math="50" /> juga <InlineMath math="16\%" />. Kaedah ini menganggap tanda tidak hilang, tanda tidak mencederakan siput, siput bertanda bercampur semula dengan populasi, dan tiada kelahiran, kematian atau penghijrahan antara dua tangkapan.
+
+### Tanda yang Mengelirukan
+
+Model ini menetapkan <InlineMath math="40" /> siput bertanda dan <InlineMath math="50" /> siput dalam tangkapan kedua. Gerakkan bilangan siput bertanda yang ditangkap semula, <InlineMath math="m" />, dan baca anggaran populasi.
+
+<MathVisual
+  title={<>Anggaran Populasi Bergantung pada Haiwan Bertanda yang Ditangkap Semula</>}
+  description={
+    <>
+      Lengkung <InlineMath math="N = \dfrac{40 \times 50}{m}" /> melawan
+      bilangan siput bertanda dalam tangkapan kedua, <InlineMath math="m" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 42 }, y: { min: 0, max: 2100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 1, max: 40, value: 8, step: 1, label: "m" },
+    ],
+    objects: [
+      { id: "estimate", kind: "function", appearance: "primary", formula: "2000/x", domain: { min: 1, max: 40 } },
+      { id: "count", kind: "marker", x: "m", y: "2000/m", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "population", formula: "2000/m" },
+    ],
+  }}
+  labels={{
+    m: <>Siput bertanda ditangkap semula <InlineMath math="m" /></>,
+    population: <>Anggaran populasi <InlineMath math="N" /></>,
+  }}
+/>
+
+Jika siput bertanda belajar mengelak perangkap, <InlineMath math="m" /> menjadi kecil dan anggaran **menjadi terlalu besar**. Pada <InlineMath math="m = 4" />, anggaran melonjak kepada <InlineMath math="500" />.
+
+## Semakan Anggaran Populasi
+
+Dua kesilapan boleh mengubah sampel yang betul menjadi anggaran yang salah. Cari kedua-duanya dalam jalan kerja kamu sebelum mencuba soalan di bawah.
+
+| Kesilapan | Sebab salah | Cara semak |
+| :--- | :--- | :--- |
+| Kepadatan dibahagi dengan bilangan kuadrat yang ada spesies. | Kepadatan dibahagi dengan semua kuadrat, termasuk kuadrat kosong. | Pastikan penyebut ialah jumlah luas semua kuadrat. |
+| Dalam tangkap semula, <InlineMath math="N = \dfrac{n_1 \times m}{n_2}" />. | Nisbah bertanda dalam sampel kedua mesti sama dengan nisbah dalam populasi. | Semak bahawa <InlineMath math="N" /> lebih besar daripada kedua-dua tangkapan. |
+
+Kesilapan pertama mengecilkan penyebut, jadi kepadatan menjadi terlalu besar. **Kuadrat kosong tetap sebahagian daripada sampel**.
+
+Kedua-dua soalan berikut menggunakan kedua-dua teknik itu. **Tulis rumus sebelum menggantikan nilai**.
+
+1. Lapan kuadrat <InlineMath math="0.5\text{ m}^2" /> mengandungi <InlineMath math="2, 4, 0, 3, 5, 0, 1" /> dan <InlineMath math="1" /> pokok rumput sambau. Hitung kekerapan dan kepadatan rumput sambau.
+
+2. Sebanyak <InlineMath math="60" /> ekor ikan ditanda dan dilepaskan ke dalam kolam. Kemudian <InlineMath math="45" /> ekor ditangkap dan <InlineMath math="9" /> daripadanya bertanda. Anggarkan bilangan ikan, kemudian terangkan kesan jika sebahagian tanda tertanggal.
+
+**Penyelesaian 1**: Rumput sambau hadir dalam <InlineMath math="6" /> daripada <InlineMath math="8" /> kuadrat, dan jumlah individunya ialah <InlineMath math="16" />:
+
+<MathContainer>
+<BlockMath math="2 + 4 + 3 + 5 + 1 + 1 = 16" />
+<BlockMath math="\text{Kekerapan} = \frac{6}{8} \times 100\% = 75\%" />
+<BlockMath math="\text{Kepadatan} = \frac{16}{8 \times 0.5\text{ m}^2} = 4\text{ individu m}^{-2}" />
+</MathContainer>
+
+Semak: luas sampel ialah <InlineMath math="4\text{ m}^2" />, dan <InlineMath math="16" /> individu dalam <InlineMath math="4\text{ m}^2" /> memberi <InlineMath math="4" /> individu setiap meter persegi.
+
+**Penyelesaian 2**: Gunakan nisbah ikan bertanda:
+
+<BlockMath math="N = \frac{60 \times 45}{9} = 300" />
+
+Semak: <InlineMath math="9/45 = 20\%" /> dan <InlineMath math="60/300 = 20\%" />. Jika sebahagian tanda tertanggal, ikan bertanda yang ditangkap semula menjadi kurang daripada yang sepatutnya. Nilai <InlineMath math="m" /> mengecil, jadi **anggaran populasi menjadi terlalu besar**.

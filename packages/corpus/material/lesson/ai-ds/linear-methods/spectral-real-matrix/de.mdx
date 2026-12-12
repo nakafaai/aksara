@@ -9,9 +9,9 @@ export const metadata = {
 
 ## Wann eine reelle normale Matrix eine reelle Eigenbasis besitzt
 
-Für <InlineMath math="A\in\mathbb{R}^{n\times n}" /> sind die folgenden Aussagen äquivalent:
+Für jede reelle quadratische Matrix <InlineMath math="A\in\mathbb{R}^{n\times n}" /> beschreiben die vier folgenden Bedingungen genau dieselbe Klasse:
 
-1. Es gibt eine Orthonormalbasis von <InlineMath math="\mathbb{R}^n" />, die aus Eigenvektoren von <InlineMath math="A" /> besteht.
+1. Der Raum <InlineMath math="\mathbb{R}^n" /> besitzt eine Orthonormalbasis aus reellen Eigenvektoren von <InlineMath math="A" />.
 2. Die Matrix ist normal und ihr charakteristisches Polynom <InlineMath math="\chi_A(t)" /> zerfällt über <InlineMath math="\mathbb{R}" /> vollständig in Linearfaktoren.
 3. Es gibt eine reelle orthogonale Matrix <InlineMath math="Q" /> und eine reelle Diagonalmatrix <InlineMath math="\Lambda" /> mit <InlineMath math="A=Q\Lambda Q^T" />.
 4. Die Matrix ist symmetrisch: <InlineMath math="A^T=A" />.
@@ -20,6 +20,8 @@ Die Äquivalenz erklärt die zusätzliche Bedingung gegenüber [komplexen normal
 
 Der Beweis verbindet die vier Aussagen direkt. Eine orthonormale Eigenbasis liefert die Spalten von <InlineMath math="Q" />. Aus <InlineMath math="A=Q\Lambda Q^T" /> mit reeller Diagonalmatrix <InlineMath math="\Lambda" /> folgt <InlineMath math="A^T=A" />. Umgekehrt diagonalisiert der reelle Spektralsatz jede reelle symmetrische Matrix orthogonal. Hat schließlich eine reelle normale Matrix nur reelle Eigenwerte, so erfüllt ihre komplexe unitäre Diagonalisierung <InlineMath math="A^H=A" />. Da <InlineMath math="A" /> reell ist, bedeutet dies genau <InlineMath math="A^T=A" />.
 
+> Über den reellen Zahlen reicht Normalität allein nicht für senkrechte Eigenachsen: Eine Drehung ist normal, dreht aber jeden reellen Vektor von seiner Geraden weg. Erst reelle Symmetrie hält sowohl die Eigenwerte als auch die orthogonale Eigenbasis in <InlineMath math="\mathbb{R}^n" />.
+
 | Matrixklasse | Körper | Garantierte Spektralform |
 | --- | --- | --- |
 | Komplex und normal | <InlineMath math="\mathbb{C}" /> | Unitäre Diagonalisierung. Die Eigenwerte dürfen komplex sein |
@@ -27,7 +29,11 @@ Der Beweis verbindet die vier Aussagen direkt. Eine orthonormale Eigenbasis lief
 | Reell und symmetrisch | <InlineMath math="\mathbb{R}" /> | Orthogonale Diagonalisierung mit reellen Eigenwerten |
 | Reell und orthogonal | <InlineMath math="\mathbb{R}" /> | Im Allgemeinen entstehen reelle Rotationsblöcke. Eine reelle Diagonalform entsteht nur, wenn alle Eigenwerte reell sind |
 
-Die symmetrische Matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> ist normal, mit den reellen Eigenwerten <InlineMath math="3" /> und <InlineMath math="-1" /> und den orthonormalen Eigenvektoren <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> und <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. Sie bildet den Einheitskreis auf eine Ellipse ab, deren Achsen entlang dieser Eigenvektoren liegen.
+Betrachte diese symmetrische Matrix:
+
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+
+Weil <InlineMath math="A" /> symmetrisch ist, ist sie normal, mit den reellen Eigenwerten <InlineMath math="3" /> und <InlineMath math="-1" /> sowie den orthonormalen Eigenvektoren <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> und <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. Sie bildet den Einheitskreis auf eine Ellipse ab, deren Achsen entlang dieser Eigenvektoren liegen.
 
 <MathVisual
   title={<><InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> bildet den Einheitskreis auf eine Ellipse ab</>}
@@ -45,13 +51,19 @@ Die symmetrische Matrix <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}
   }}
 />
 
+Achte auf den rechten Winkel am Schnittpunkt der türkisen und der orangen Achse. Dieses senkrechte Achsenpaar zeigt die Geometrie reeller Symmetrie: Der Einheitskreis wird entlang einer Eigenachse um <InlineMath math="|3|=3" /> gestreckt und entlang der senkrechten Achse mit Faktor <InlineMath math="|-1|=1" /> gespiegelt.
+
 ## Normale Matrix ohne reelle Eigenbasis
 
 Betrachte die Drehung um einen Winkel <InlineMath math="\alpha" />, der kein ganzzahliges Vielfaches von <InlineMath math="\pi" /> ist:
 
 <BlockMath math="R_\alpha=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}" />
 
-Die Matrix ist orthogonal. Daher gilt <InlineMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" /> und sie ist normal. Ihr charakteristisches Polynom lautet
+Die Matrix ist orthogonal, vertauscht also mit ihrer Transponierten und ist damit normal:
+
+<BlockMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" />
+
+Ihr charakteristisches Polynom lautet
 
 <MathContainer>
 <BlockMath math="\chi_{R_\alpha}(t)=(t-\cos\alpha)^2+\sin^2\alpha" />
@@ -97,6 +109,8 @@ Bei <InlineMath math="\alpha=\pi/2" /> wird der türkise Vektor <InlineMath math
   }}
 />
 
+Wenn du <InlineMath math="\alpha" /> verschiebst, wandert der orange Vektor mit unveränderter Länge über den grauen Kreis. Nur bei <InlineMath math="\alpha=0" /> und <InlineMath math="\alpha=\pi" /> fällt er zurück auf die türkise Gerade von <InlineMath math="v" />, sodass alle Zwischenwinkel ohne reelle Eigenrichtung bleiben.
+
 ## Eine diagonalisierbare nicht normale Matrix
 
 Die folgende Matrix ist über <InlineMath math="\mathbb{R}" /> diagonalisierbar, aber nicht normal:
@@ -130,7 +144,14 @@ Direktes Multiplizieren zeigt außerdem, dass <InlineMath math="A" /> nicht norm
 
 Dieses Beispiel trennt die beiden Begriffe. Bei einer gewöhnlichen Diagonalisierung darf die Eigenvektormatrix <InlineMath math="S" /> beliebig invertierbar sein. Eine orthogonale Diagonalisierung <Highlight>verlangt dagegen eine orthonormale Eigenbasis</Highlight> und damit eine reelle symmetrische Matrix.
 
-Die Matrix <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> hat die verschiedenen Eigenwerte <InlineMath math="1" /> und <InlineMath math="2" />, ist also mit den Eigenvektoren <InlineMath math="(1,0)" /> und <InlineMath math="(1,1)" /> diagonalisierbar. Diese treffen sich unter <InlineMath math="45^\circ" />, nicht <InlineMath math="90^\circ" />: <InlineMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix}" /> unterscheidet sich von <InlineMath math="AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />, also ist <InlineMath math="A" /> nicht normal und hat keine orthonormale Eigenbasis.
+Betrachte eine weitere obere Dreiecksmatrix mit den verschiedenen Eigenwerten <InlineMath math="1" /> und <InlineMath math="2" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" />
+<BlockMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix},\qquad AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />
+</MathContainer>
+
+Ihre Eigenvektoren <InlineMath math="(1,0)" /> und <InlineMath math="(1,1)" /> machen <InlineMath math="A" /> diagonalisierbar, schneiden sich aber unter <InlineMath math="45^\circ" /> statt <InlineMath math="90^\circ" />. Da <InlineMath math="A^TA \neq AA^T" /> gilt, ist <InlineMath math="A" /> nicht normal und besitzt keine orthonormale Eigenbasis.
 
 <MathVisual
   title={<>Eigenvektoren von <InlineMath math="\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> unter <InlineMath math="45^\circ" /></>}
@@ -148,3 +169,5 @@ Die Matrix <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> hat die 
     ],
   }}
 />
+
+Der gelbe Bogen von <InlineMath math="45^\circ" /> macht den Unterschied zwischen den beiden Eigenrichtungen sofort sichtbar. Gewöhnliche Diagonalisierbarkeit braucht nur genügend unabhängige Eigenrichtungen für die Ebene, während reelle Symmetrie diese Geraden zueinander senkrecht ausrichtet.

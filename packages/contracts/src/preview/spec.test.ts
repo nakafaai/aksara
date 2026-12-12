@@ -60,10 +60,20 @@ describe("local preview manifest", () => {
   });
 
   it("accepts one artifact for article, material, and page documents", () => {
+    const citedUrls = ["https://example.edu/reviewed-source"] as const;
+    const citedDocument = {
+      ...testMaterialDocument,
+      route: { ...testMaterialDocument.route, evidenceUrls: citedUrls },
+    };
+    const citedArtifact = previewArtifact(
+      { ...testMaterialProjection, evidenceUrls: citedUrls },
+      "e"
+    );
     const readyStates = Arr.map(
       [
         { artifacts: [articleArtifact], document: testArticleDocument },
         { artifacts: [materialArtifact], document: testMaterialDocument },
+        { artifacts: [citedArtifact], document: citedDocument },
         { artifacts: [pageArtifact], document: testPageDocument },
       ],
       ({ artifacts, document }, index) => ({
@@ -171,6 +181,36 @@ describe("local preview manifest", () => {
           ),
         ],
         document: testMaterialDocument,
+      },
+      {
+        artifacts: [
+          previewArtifact(
+            {
+              ...testMaterialProjection,
+              evidenceUrls: ["https://example.edu/reviewed-source"],
+            },
+            "f"
+          ),
+        ],
+        document: testMaterialDocument,
+      },
+      {
+        artifacts: [
+          previewArtifact(
+            {
+              ...testMaterialProjection,
+              evidenceUrls: ["https://example.edu/other-source"],
+            },
+            "b"
+          ),
+        ],
+        document: {
+          ...testMaterialDocument,
+          route: {
+            ...testMaterialDocument.route,
+            evidenceUrls: ["https://example.edu/reviewed-source"],
+          },
+        },
       },
     ];
 

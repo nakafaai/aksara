@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Foton dan Spektrum Garis",
+  description:
+    "Cari tenaga foton daripada frekuensi dan panjang gelombang, guna elektronvolt, kira foton daripada laser, dan terangkan spektrum garis dengan aras tenaga.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fizik Kuantum",
+};
+
+## Cahaya dalam Paket
+
+Planck hanya mengkuantumkan dinding ketuhar. Pada tahun <InlineMath math="1905" />, Einstein pergi lebih jauh dan mencadangkan bahawa cahaya sendiri bergerak dalam paket diskret yang dipanggil **foton**. Setiap foton membawa tenaga yang ditentukan oleh frekuensinya <InlineMath math="f" />, atau secara songsang oleh panjang gelombangnya <InlineMath math="\lambda" />:
+
+<BlockMath math="E = hf = \frac{hc}{\lambda}" />
+
+Di sini <InlineMath math="h" /> ialah pemalar Planck dan <InlineMath math="c" /> ialah laju cahaya, <InlineMath math="3.00 \times 10^8\text{ m s}^{-1}" />. Foton **tidak berjisim dan tidak bercas**, dan sentiasa bergerak pada laju cahaya. Ramai ahli fizik ketika itu menolak idea ini, kerana interferens sudah membuktikan cahaya ialah gelombang. Idea ini tetap menerangkan keputusan yang tidak dapat diterangkan oleh gelombang, seperti yang akan ditunjukkan oleh kesan fotoelektrik.
+
+## Tenaga Merentasi Spektrum
+
+Panjang gelombang yang lebih pendek membawa tenaga lebih besar bagi setiap foton. Cahaya ungu membawa hampir dua kali tenaga setiap foton cahaya merah, dan foton sinar X membawa beribu kali lebih banyak. Tenaga foton sangat kecil, jadi ahli fizik sering menggunakan **elektronvolt**, dengan satu elektronvolt bersamaan <InlineMath math="1.60 \times 10^{-19}\text{ J}" />.
+
+Tenaga setiap foton menentukan perkara yang dapat dilakukan cahaya pada jirim. Foton radio terlalu lemah untuk memutuskan ikatan kimia, manakala foton ultraungu dapat merosakkan sel kulit, sebab itu pelindung matahari penting pada hari cerah.
+
+Gerakkan panjang gelombang di bawah untuk membaca tenaga foton dalam elektronvolt.
+
+<MathVisual
+  title={<>Tenaga Foton Melawan Panjang Gelombang</>}
+  description={
+    <>
+      Tenaga foton dalam <InlineMath math="\text{eV}" /> bagi cahaya tampak dan
+      ultraungu dekat, memberi <InlineMath math="2.49\text{ eV}" /> pada cahaya
+      hijau <InlineMath math="500\text{ nm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 300, max: 800 }, y: { min: 0, max: 5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "w", min: 300, max: 800, value: 500, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "photon", kind: "function", appearance: "primary", formula: "6.63*3*100/(1.6*x)", domain: { min: 300, max: 800 } },
+      { id: "now", kind: "marker", x: "w", y: "6.63*3*100/(1.6*w)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "energy", formula: "6.63*3*100/(1.6*w)" },
+    ],
+  }}
+  labels={{
+    w: <>Panjang gelombang <InlineMath math="\lambda" /> (<InlineMath math="\text{nm}" />)</>,
+    energy: <>Tenaga foton (<InlineMath math="\text{eV}" />)</>,
+  }}
+/>
+
+Cahaya hijau <InlineMath math="500\text{ nm}" /> membawa kira-kira <InlineMath math="2.5\text{ eV}" /> setiap foton. Lengkungnya **menurun secara berterusan** dengan panjang gelombang, kerana tenaga berkadar songsang dengan panjang gelombang.
+
+## Mengira Foton
+
+Satu alur cahaya membawa foton dalam jumlah yang sangat besar. Kuasanya sama dengan tenaga satu foton didarab bilangan foton sesaat. Penunjuk laser <InlineMath math="1.0\text{ mW}" /> yang memancarkan cahaya merah <InlineMath math="650\text{ nm}" /> menghantar:
+
+<MathContainer>
+<BlockMath math="E = \frac{(6.63 \times 10^{-34})(3.00 \times 10^8)}{6.50 \times 10^{-7}} = 3.06 \times 10^{-19}\text{ J}" />
+<BlockMath math="N = \frac{1.0 \times 10^{-3}}{3.06 \times 10^{-19}} = 3.27 \times 10^{15}\text{ foton sesaat}" />
+</MathContainer>
+
+Begitu banyak foton tiba setiap saat sehingga cahaya **kelihatan selanjar** kepada mata kita, walaupun tersusun daripada paket yang berasingan. Mata yang sudah biasa dengan gelap malah dapat bertindak balas terhadap beberapa foton sahaja.
+
+## Atom dan Spektrum Garis
+
+Cahaya daripada pepejal panas memberikan **spektrum selanjar**, tetapi cahaya daripada gas yang berpijar hanya memberikan beberapa garis terang. Garis serapan gelap muncul apabila gas yang lebih sejuk menyerap panjang gelombang yang sama daripada cahaya yang melaluinya. Setiap unsur mempunyai corak garisnya sendiri, seperti cap jari yang digunakan ahli astronomi untuk mengetahui kandungan bintang yang jauh.
+
+### Aras Tenaga
+
+Elektron dalam atom hanya boleh mempunyai **tenaga tertentu**, yang dipanggil aras tenaga. Bagi hidrogen, arasnya ialah <InlineMath math="E_n = -13.6/n^2" /> elektronvolt. Elektron boleh naik satu aras dengan menyerap tenaga yang tepat, lalu turun semula dengan memancarkannya. Aras terendah dipanggil keadaan asas, dan elektron di situ memerlukan <InlineMath math="13.6\text{ eV}" /> untuk terlepas sepenuhnya.
+
+### Garis Pancaran
+
+Apabila elektron jatuh dari satu aras ke aras yang lebih rendah, ia memancarkan **satu foton** yang tenaganya sama dengan beza antara kedua-dua aras:
+
+<BlockMath math="hf = E_{\text{atas}} - E_{\text{bawah}}" />
+
+Bagi hidrogen, jatuh dari aras <InlineMath math="3" /> ke aras <InlineMath math="2" /> membebaskan <InlineMath math="1.89\text{ eV}" />, yang menghasilkan garis merah pada <InlineMath math="656\text{ nm}" />. Oleh sebab bezanya tetap, garis muncul pada **panjang gelombang yang tepat**, bukan sebagai jalur kabur yang selanjar.
+
+> Spektrum garis menjadi bukti langsung bahawa cahaya dan tenaga atom datang dalam jumlah tertentu.

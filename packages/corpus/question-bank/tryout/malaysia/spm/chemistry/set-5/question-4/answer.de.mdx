@@ -1,27 +1,70 @@
-# Die verlorene Masse ist Sauerstoff, und nur das Chlorat hat ihn geliefert
+# Gegeben
 
-Der Katalysator bleibt unverändert, also **ist der gesamte Massenverlust Sauerstoff**. Die Gleichung rechnet den Sauerstoff zurück auf das Chlorat, das ihn freigesetzt hat.
+**<InlineMath math="1{,}84\text{ g}" /> eines Gemischs aus Calciumcarbid und Calciumoxid** kommen in überschüssiges Wasser und liefern **<InlineMath math="480\text{ cm}^3" /> Ethin** bei Raumbedingungen. Calciumcarbid gibt Ethin und Calciumhydroxid, Calciumoxid gibt nur Calciumhydroxid.
 
-<Chart
-  title={<>Massen im Versuch</>}
-  description={<>Das Gemisch wiegt <InlineMath math="7{,}00\text{ g}" />, es enthielt <InlineMath math="4{,}90\text{ g}" /> Kaliumchlorat, und <InlineMath math="1{,}92\text{ g}" /> Sauerstoff entwichen.</>}
-  bars="apart"
-  categories={["Gemisch", "Kaliumchlorat", "Abgegebener Sauerstoff"]}
-  series={[
-    { label: "Masse", mark: "bar", values: [7.00, 4.90, 1.92] },
-  ]}
-  valueLabel="Masse (g)"
-/>
+- Relative Atommassen: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{C}=12" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Ca}=40" />.
+- Molares Volumen bei Raumbedingungen: <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Gesucht
+
+Der Massenanteil von Calciumcarbid in der Probe und die Masse an Calciumhydroxid, die entsteht.
+
+# Lösung
+
+Stell dir eine Tüte gemischter Bonbons vor, von denen nur die Brausebonbons im Wasser knistern, während die anderen still zergehen. Zählst du das Knistern, weißt du, **wie viele Brausebonbons drin waren**, aufgelöst werden aber beide Sorten. Das Calciumcarbid ist hier das Brausebonbon.
+
+> Ein Gas, das nur ein Teil eines Gemischs bildet, misst allein diesen Teil, während ein Produkt aus jedem Teil über alle Teile summiert werden muss.
+
+## Das Gas zählt das Carbid
+
+Jedes Mol Ethin stammt aus **genau einem Mol Calciumcarbid**, also legt das Gasvolumen das Carbid und seinen Anteil an der Probe fest:
 
 <BlockMath math="\begin{aligned}
-m(\text{O}_2)&=7{,}00-5{,}08=1{,}92\text{ g},\quad n=\frac{1{,}92}{32}=0{,}0600\text{ mol}\\
-n(\text{KClO}_3)&=\tfrac{2}{3}\times0{,}0600=0{,}0400\text{ mol}\\
-m&=0{,}0400\times122{,}5=4{,}90\text{ g}\Rightarrow\frac{4{,}90}{7{,}00}\times100\%=70{,}0\%\\
-V(\text{O}_2)&=0{,}0600\times24=1{,}44\text{ dm}^3
+n(\text{CaC}_2)&=n(\text{C}_2\text{H}_2)=\frac{480}{24\,000}=0{,}0200\text{ mol}\\
+m(\text{CaC}_2)&=0{,}0200\times64=1{,}28\text{ g}\\
+\%\,\text{CaC}_2&=\frac{1{,}28}{1{,}84}\times100=69{,}6\%
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Die übrigen <InlineMath math="0{,}560\text{ g}" /> der Probe sind Calciumoxid, das ohne Gasbildung mit Wasser reagiert.
 
-- <InlineMath math="0{,}96\text{ dm}^3" /> rechnet die Stoffmenge des Chlorats, <InlineMath math="0{,}0400" />, in Gas um statt die des Sauerstoffs.
-- <InlineMath math="27{,}4\%" /> ist der Anteil des Sauerstoffs am Gemisch, nicht der des Chlorats.
-- <InlineMath math="35{,}0\%" /> setzt ein Chlorat gegen drei Sauerstoffmoleküle. **Zwei Chlorateinheiten geben drei Sauerstoffmoleküle**.
+## Beide Feststoffe enden als Calciumhydroxid
+
+Das Flussdiagramm unten verfolgt das Calcium von der Gasmessung bis zum Hydroxid am Ende. Folge den zwei Pfeilen, die im untersten Kasten enden.
+
+<Mermaid
+  title={<>Wohin das Calcium geht</>}
+  description={<>Das Gas legt das Carbid fest, der Rest der Masse ist Oxid, und beide Wege enden in Calciumhydroxid.</>}
+  chart={`
+    flowchart TD
+      N0["480 cm³ C₂H₂: 0,0200 mol"]
+      N1["CaC₂: 0,0200 mol, 1,28 g"]
+      N2["CaO: 0,560 g, 0,0100 mol"]
+      N3["Ca(OH)₂ aus CaC₂: 0,0200 mol"]
+      N4["Ca(OH)₂ aus CaO: 0,0100 mol"]
+      N5["Ca(OH)₂ insgesamt: 0,0300 mol, 2,22 g"]
+      N0 --> N1
+      N1 --> N2
+      N1 --> N3
+      N2 --> N4
+      N3 --> N5
+      N4 --> N5
+  `}
+/>
+
+Beide Wege münden in denselben Kasten, also **wird jedes Calciumatom zu einem <InlineMath math="\text{Ca(OH)}_2" />**, egal aus welchem Feststoff es stammt. Addiere beide Stoffmengen:
+
+<BlockMath math="\begin{aligned}
+n(\text{CaO})&=\frac{1{,}84-1{,}28}{56}=0{,}0100\text{ mol}\\
+n(\text{Ca(OH)}_2)&=0{,}0200+0{,}0100=0{,}0300\text{ mol}\\
+m(\text{Ca(OH)}_2)&=0{,}0300\times74=2{,}22\text{ g}
+\end{aligned}" />
+
+## Zahlen mit nur einem Weg
+
+- <InlineMath math="1{,}48\text{ g}" /> zählt nur das Calcium aus dem Carbid und **lässt die stille Reaktion des Oxids weg**.
+- <InlineMath math="30{,}4\%" /> ist der Anteil des Calciumoxids, nicht der des Calciumcarbids.
+- <InlineMath math="28{,}3\%" /> teilt die Masse des Ethins, <InlineMath math="0{,}520\text{ g}" />, durch die Probe und **misst so das Gas statt des Feststoffs**, aus dem es kam.
+
+# Antwort
+
+Die Probe besteht zu **<InlineMath math="69{,}6\%" /> aus Calciumcarbid**, und es entstehen **<InlineMath math="2{,}22\text{ g}" /> Calciumhydroxid**.

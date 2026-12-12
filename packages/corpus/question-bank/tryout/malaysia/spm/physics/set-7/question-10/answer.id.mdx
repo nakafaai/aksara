@@ -1,0 +1,76 @@
+# Diketahui
+
+Sebuah akuarium berisi <InlineMath math="50\text{ kg}" /> air bersuhu <InlineMath math="26\text{ °C}" />, dijaga oleh pemanas <InlineMath math="100\text{ W}" /> yang diatur termostat. Pompa <InlineMath math="10\text{ W}" /> selalu menyala dan **seluruh dayanya memanaskan air**. Di ruangan <InlineMath math="22\text{ °C}" />, pemanas menyala <InlineMath math="30\%" /> dari waktu. **Laju kehilangan kalor sebanding dengan selisih suhu**, dan <InlineMath math="c=4200\text{ J kg}^{-1}\text{ °C}^{-1}" />.
+
+# Ditanyakan
+
+Persentase waktu pemanas menyala saat ruangan <InlineMath math="16\text{ °C}" />, laju awal turunnya suhu jika pemanas rusak malam itu sementara pompa tetap menyala, dan suhu air tertinggi yang bisa dijaga pemanas saat ruangan <InlineMath math="12\text{ °C}" />.
+
+# Penyelesaian
+
+Tuang air ke ember yang berlubang di dekat dasarnya. Makin cepat kamu menuang, makin tinggi permukaan air sebelum kebocorannya menyamai tuanganmu. Di sini **kalor adalah air itu**, dinding akuarium adalah lubangnya, dan pemanas serta pompa menuang bersama.
+
+> Pada suhu yang tunak, kalor yang masuk sama dengan kalor yang hilang, jadi hitung setiap sumber kalor, termasuk pompa, sebelum kamu mencari kehilangan kalor per derajat.
+
+## Kehilangan per derajat dari malam yang sejuk ringan
+
+Pada <InlineMath math="22\text{ °C}" />, pemanas memberi rata-rata <InlineMath math="30\%" /> dari <InlineMath math="100\text{ W}" />, dan **pompa menambah <InlineMath math="10\text{ W}" /> lagi**. Bersama, keduanya mengimbangi kehilangan kalor lewat selisih suhu <InlineMath math="4\text{ °C}" />.
+
+<BlockMath math="\begin{aligned}
+P_{\text{masuk}}&=0{,}30(100)+10=40\text{ W}\\
+k&=\frac{40}{26-22}=10\text{ W °C}^{-1}
+\end{aligned}" />
+
+## Malam yang dingin
+
+Pada <InlineMath math="16\text{ °C}" /> selisihnya <InlineMath math="10\text{ °C}" />, jadi kalor yang hilang **<InlineMath math="100\text{ W}" />, dan pompa sudah menutup <InlineMath math="10\text{ W}" /> di antaranya**.
+
+<BlockMath math="\begin{aligned}
+P_{\text{hilang}}&=10(26-16)=100\text{ W}\\
+P_{\text{pemanas}}&=100-10=90\text{ W}\\
+\text{persentase}&=\frac{90}{100}=90\%
+\end{aligned}" />
+
+## Mendingin saat pemanas rusak
+
+Sesaat setelah pemanas rusak, air masih <InlineMath math="26\text{ °C}" />, jadi tetap kehilangan <InlineMath math="100\text{ W}" />, sementara **pompa terus menambah <InlineMath math="10\text{ W}" />**.
+
+<BlockMath math="\begin{aligned}
+P_{\text{bersih}}&=100-10=90\text{ W}\\
+\frac{\Delta\theta}{\Delta t}&=\frac{90}{(50)(4200)}=4{,}29\times10^{-4}\text{ °C s}^{-1}\\
+&=4{,}29\times10^{-4}\times3600=1{,}54\text{ °C jam}^{-1}\approx1{,}5\text{ °C jam}^{-1}
+\end{aligned}" />
+
+## Malam paling dingin
+
+Grafik di bawah membandingkan kalor yang akan hilang pada <InlineMath math="26\text{ °C}" /> di tiap ruangan dengan pasokan terbesar dari pemanas dan pompa bersama. Cari ruangan yang batangnya naik melewati garis itu.
+
+<Chart
+  title={<>Kalor yang hilang dibanding pasokan terbesar akuarium</>}
+  description={<>Dengan air pada <InlineMath math="26\text{ °C}" />, akuarium kehilangan <InlineMath math="10\text{ W}" /> untuk tiap derajat di atas suhu ruang. Di ruang <InlineMath math="12\text{ °C}" /> ia akan kehilangan <InlineMath math="140\text{ W}" />, lebih dari <InlineMath math="110\text{ W}" /> yang bisa diberikan pemanas dan pompa bersama.</>}
+  bars="apart"
+  categories={["Ruang 22 °C", "Ruang 16 °C", "Ruang 12 °C"]}
+  series={[
+    { label: "Kalor hilang pada suhu yang disetel", mark: "bar", values: [40, 100, 140] },
+    { label: "Pemanas dan pompa bersama", mark: "line", values: [110, 110, 110] },
+  ]}
+  valueLabel="Daya (W)"
+/>
+
+Hanya ruangan <InlineMath math="12\text{ °C}" /> yang butuh <InlineMath math="140\text{ W}" />, **lebih dari <InlineMath math="110\text{ W}" /> yang tersedia**, jadi air mendingin sampai kehilangan kalornya turun menjadi <InlineMath math="110\text{ W}" />.
+
+<BlockMath math="\begin{aligned}
+10(\theta-12)&=100+10=110\\
+\theta-12&=11\\
+\theta&=23\text{ °C}
+\end{aligned}" />
+
+## Pilihan yang melupakan pompa
+
+- <InlineMath math="75\%" />, <InlineMath math="1{,}3\text{ °C jam}^{-1}" /> dan <InlineMath math="25\text{ °C}" /> melupakan pompa pada malam yang sejuk ringan, jadi kehilangan per derajat menjadi <InlineMath math="7{,}5\text{ W °C}^{-1}" /> dan **setiap nilai berikutnya ikut meleset**.
+- <InlineMath math="1{,}7\text{ °C jam}^{-1}" /> lupa bahwa pompa terus menambah <InlineMath math="10\text{ W}" /> setelah pemanas rusak.
+- <InlineMath math="22\text{ °C}" /> hanya menghitung pemanas pada daya penuh dan membuang <InlineMath math="10\text{ W}" /> dari pompa.
+
+# Jawaban
+
+Pada malam yang dingin pemanas harus **menyala <InlineMath math="90\%" /> dari waktu**, saat pemanas rusak air mula-mula **mendingin <InlineMath math="1{,}5\text{ °C}" /> per jam**, dan di ruangan <InlineMath math="12\text{ °C}" /> pemanas hanya bisa menjaga air **paling tinggi <InlineMath math="23\text{ °C}" />**.

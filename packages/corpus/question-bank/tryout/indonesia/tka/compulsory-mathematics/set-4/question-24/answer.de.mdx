@@ -1,10 +1,24 @@
-# Wie viele Zahlen es insgesamt gibt
+# Gegeben
+
+Aus den Ziffern <InlineMath math="0,1,2,3,4,5,6" /> werden vierstellige Zahlen mit **lauter verschiedenen Ziffern** gebildet, deren erste Ziffer nicht <InlineMath math="0" /> ist. Eine Zahl wird zufällig gezogen, und jede Zahl ist gleich wahrscheinlich.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass die gezogene Zahl gerade und größer als <InlineMath math="4{.}000" /> ist.
+
+# Lösung
+
+> Wenn zwei Bedingungen dieselben Ziffern brauchen, teil zuerst in Fälle auf und multipliziere erst dann. Eine gerade Ziffer, die vorne steht, ist hinten nicht mehr frei.
+
+Die Wahrscheinlichkeit ist die Zahl der passenden Zahlen geteilt durch die Zahl aller Zahlen. **Zähl zuerst den Ergebnisraum** und dann die geraden Zahlen über <InlineMath math="4{.}000" />, aufgeteilt nach der ersten Ziffer.
+
+## Wie viele Zahlen es insgesamt gibt
 
 Der Ergebnisraum sind **alle vierstelligen Zahlen mit verschiedenen Ziffern**, deren erste Ziffer nicht <InlineMath math="0" /> ist. Fülle die Stellen von links: Die erste Ziffer hat <InlineMath math="6" /> Möglichkeiten (nicht <InlineMath math="0" />), dann <InlineMath math="6" />, <InlineMath math="5" /> und <InlineMath math="4" />.
 
 <BlockMath math="n(S)=6\cdot6\cdot5\cdot4=720" />
 
-# Gerade Zahlen über viertausend
+## Gerade Zahlen über viertausend
 
 Zwei Stellen haben Bedingungen: Die erste Ziffer muss <InlineMath math="4" />, <InlineMath math="5" /> oder <InlineMath math="6" /> sein, und die letzte muss gerade sein, also <InlineMath math="0,2,4,6" />. Diese Bedingungen **kommen sich in die Quere**, weil <InlineMath math="4" /> und <InlineMath math="6" /> gerade sind. Teile also nach der ersten Ziffer auf.
 
@@ -31,9 +45,17 @@ Der Fallbaum unten zeigt, warum die erste Ziffer getrennt behandelt wird. **Ist 
 
 <BlockMath math="P=\frac{120+80}{720}=\frac{200}{720}=\frac{5}{18}" />
 
-Die Wahrscheinlichkeit ist also <InlineMath math="\tfrac{5}{18}" />.
+Der Baum zeigt, dass **nur <InlineMath math="200" /> der <InlineMath math="720" /> Zahlen beide Bedingungen erfüllen**, die Wahrscheinlichkeit ist also <InlineMath math="\tfrac{5}{18}" />.
+
+## Fallen mit einer schon benutzten geraden Ziffer
+
+Jede andere Antwort **zählt eine Stelle falsch** oder den Ergebnisraum.
 
 - <InlineMath math="\tfrac{1}{4}" /> gibt der letzten Ziffer in jedem Fall <InlineMath math="3" /> Möglichkeiten und übersieht, dass eine erste Ziffer <InlineMath math="5" /> keine gerade Ziffer verbraucht.
 - <InlineMath math="\tfrac{5}{21}" /> lässt im Ergebnisraum eine führende <InlineMath math="0" /> zu, sodass der Nenner <InlineMath math="840" /> wird.
 - <InlineMath math="\tfrac{7}{36}" /> zählt <InlineMath math="0" /> nicht als gerade.
 - <InlineMath math="\tfrac{5}{36}" /> zählt die beiden mittleren Ziffern als Kombination, obwohl ihre Reihenfolge verschiedene Zahlen ergibt.
+
+# Antwort
+
+**Die Wahrscheinlichkeit, eine gerade Zahl über viertausend zu ziehen, ist <InlineMath math="\tfrac{5}{18}" />**. Von den <InlineMath math="720" /> möglichen Zahlen passen <InlineMath math="200" />, nämlich <InlineMath math="120" /> mit erster Ziffer <InlineMath math="4" /> oder <InlineMath math="6" /> und <InlineMath math="80" /> mit erster Ziffer <InlineMath math="5" />.

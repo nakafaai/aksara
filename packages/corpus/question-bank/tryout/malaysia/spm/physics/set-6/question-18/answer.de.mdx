@@ -1,27 +1,66 @@
-# Jeder Spiegel erzeugt ein Bild, und die beiden Bilder der Bilder fallen in der Ecke zusammen
+# Gegeben
 
-Der erste Spiegel erzeugt ein Bild <InlineMath math="60" /> cm von der Lampe, der zweite eines <InlineMath math="80" /> cm von ihr. Jedes davon spiegelt sich auch im anderen Spiegel, und bei rechtwinkligen Spiegeln landen beide auf **demselben Punkt**, es gibt also <InlineMath math="360^\circ \div 90^\circ - 1 = 3" /> Bilder.
+Zwei ebene Spiegel stehen auf einem Tisch und treffen sich an einer senkrechten Kante **unter <InlineMath math="90^\circ" /> zueinander**. Eine kleine Lampe steht dazwischen, <InlineMath math="30\text{ cm}" /> vom ersten und <InlineMath math="40\text{ cm}" /> vom zweiten Spiegel entfernt. **Die Lampe wird <InlineMath math="10\text{ cm}" /> geradewegs auf den ersten Spiegel zu verschoben**, und ein Auge wird dort platziert, wo die Lampe zuerst stand.
+
+# Gesucht
+
+Der Abstand der Lampe an ihrem neuen Platz zu ihrem entferntesten Bild und die Länge des Lichtwegs, der die Lampe verlässt, an jedem Spiegel einmal reflektiert wird und das Auge erreicht.
+
+# Lösung
+
+Stell dich in die Ecke einer Umkleidekabine mit zwei rechtwinkligen Spiegeln, und du siehst dich dreimal, wobei das Bild in der Ecke am weitesten weg wirkt. **Dieses Eckbild ist ein Spiegelbild eines Spiegelbilds**.
+
+> Ein Bild im ebenen Spiegel liegt so weit hinter dem Spiegel, wie der Gegenstand davor steht. Licht, das an beiden Spiegeln reflektiert wurde, läuft so, als käme es geradlinig vom Eckbild, also ist seine Weglänge der gerade Abstand von diesem Bild zum Auge.
+
+## Die drei Bilder nach dem Verschieben
+
+Nach dem Verschieben steht die Lampe <InlineMath math="20\text{ cm}" /> vom ersten und weiter <InlineMath math="40\text{ cm}" /> vom zweiten Spiegel entfernt. Lege die Ecke in den Ursprung, mit je einem Spiegel entlang einer Achse, sodass **jeder Spiegel eine Koordinate umklappt**.
+
+<BlockMath math="\begin{aligned}
+\text{Lampe} &= (20,\ 40)\text{ cm}\\
+\text{Bild im ersten Spiegel} &= (-20,\ 40)\text{ cm}\\
+\text{Bild im zweiten Spiegel} &= (20,\ -40)\text{ cm}\\
+\text{Eckbild} &= (-20,\ -40)\text{ cm}
+\end{aligned}" />
+
+Das Flussdiagramm baut diese Bilder für die neue Position auf. Achte darauf, wie jedes einzelne Bild noch einmal gespiegelt wird und so das gemeinsame Eckbild entsteht.
 
 <Mermaid
   title={<>Bilder von Bildern</>}
   description={<>Jeder Spiegel erzeugt ein Bild. Jedes dieser Bilder spiegelt sich im anderen Spiegel, und bei rechtwinkligen Spiegeln fallen beide auf dieselbe Stelle, das Eckbild.</>}
   chart={`
     flowchart LR
-      N0["Spiegel 1: Bild 30 cm dahinter, 60 cm von der Lampe"] --> N2["Jedes Bild spiegelt sich im anderen Spiegel: ein gemeinsames Bild"]
+      N0["Spiegel 1: Bild 20 cm dahinter, 40 cm von der Lampe"] --> N2["Jedes Bild spiegelt sich im anderen Spiegel: ein gemeinsames Bild"]
       N1["Spiegel 2: Bild 40 cm dahinter, 80 cm von der Lampe"] --> N2
-      N2 --> N3["Anzahl: 360° ÷ 90° − 1 = 3 Bilder"]
-      N2 --> N4["Eckbild: 2 × √(30² + 40²) = 100 cm von der Lampe"]
+      N2 --> N4["Eckbild: 2 × √(20² + 40²) = 89 cm von der Lampe"]
   `}
 />
 
-Das gemeinsame Bild liegt der Lampe diagonal durch die Ecke gegenüber. Die Lampe ist <InlineMath math="\sqrt{30^2 + 40^2} = 50" /> cm von der Ecke entfernt, dieses Bild also <InlineMath math="100" /> cm, das **entfernteste** der drei.
+Die beiden einzelnen Bilder liegen <InlineMath math="40\text{ cm}" /> und <InlineMath math="80\text{ cm}" /> von der Lampe entfernt, also ist **das Eckbild das entfernteste** der drei.
 
-**Nachdem die Lampe verschoben ist**: Sie ist jetzt <InlineMath math="20" /> cm vom ersten und weiter <InlineMath math="40" /> cm vom zweiten Spiegel entfernt, also <InlineMath math="\sqrt{20^2 + 40^2} = 44{,}7" /> cm von der Ecke, und das Eckbild liegt <InlineMath math="89" /> cm weg, **doppelt so weit wie die Ecke**.
+## Abstand zum Eckbild
 
-**Der Weg über beide Spiegel**: Licht, das an jedem Spiegel einmal reflektiert wird, scheint direkt vom Eckbild zu kommen. Mit der Ecke als Ursprung liegt dieses Bild bei <InlineMath math="(-20, -40)" /> cm und das Auge bei <InlineMath math="(30, 40)" /> cm, der Weg ist also <InlineMath math="\sqrt{50^2 + 80^2} = 94" /> cm, **länger** als der Abstand des Bildes von der Lampe, weil das Auge woanders steht.
+Das Eckbild liegt der Lampe durch die Ecke gegenüber, im **doppelten Abstand der Lampe von der Ecke**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="d = 2\sqrt{20^2 + 40^2} = 2(44{,}72) = 89{,}4\text{ cm}" />
 
-- <InlineMath math="80\text{ cm}" /> und <InlineMath math="81\text{ cm}" /> nehmen nur das Bild im **zweiten Spiegel**, das nur eine Reflexion braucht.
-- Zweimal <InlineMath math="89\text{ cm}" /> lässt den Weg an der Lampe enden, doch das Auge steht an der **ersten Position** der Lampe.
-- <InlineMath math="45\text{ cm}" /> und <InlineMath math="47\text{ cm}" /> sind Abstände zur **Ecke**, die Hälfte der wahren.
+## Weg über beide Spiegel zum Auge
+
+Licht, das an beiden Spiegeln reflektiert wurde, erreicht das Auge, als käme es geradewegs vom Eckbild. Das Auge steht an der **ersten Position der Lampe, <InlineMath math="(30,\ 40)\text{ cm}" />**.
+
+<BlockMath math="\begin{aligned}
+L &= \sqrt{\bigl(30-(-20)\bigr)^2 + \bigl(40-(-40)\bigr)^2}\\
+&= \sqrt{50^2 + 80^2} = \sqrt{8900} = 94{,}3\text{ cm}
+\end{aligned}" />
+
+Der Weg ist länger als die <InlineMath math="89\text{ cm}" /> zum Bild, weil das Auge <InlineMath math="10\text{ cm}" /> weiter vom ersten Spiegel entfernt steht als die Lampe und damit **weiter vom Eckbild**.
+
+## Antworten mit nur einem Spiegel oder bis zur Ecke
+
+- <InlineMath math="80\text{ cm}" /> mit <InlineMath math="81\text{ cm}" /> nimmt nur das Bild im **zweiten Spiegel**, das nur eine Reflexion braucht.
+- <InlineMath math="89\text{ cm}" /> mit <InlineMath math="89\text{ cm}" /> lässt den Weg an der Lampe enden, doch das Auge steht an der **ersten Position** der Lampe.
+- <InlineMath math="45\text{ cm}" /> mit <InlineMath math="47\text{ cm}" /> misst nur bis zur **Ecke** selbst und liefert so jeweils die Hälfte der wahren Abstände.
+
+# Antwort
+
+Das entfernteste Bild liegt **etwa <InlineMath math="89\text{ cm}" /> von der Lampe entfernt**, und der Lichtweg über beide Spiegel zum Auge ist **etwa <InlineMath math="94\text{ cm}" />** lang.

@@ -23,6 +23,7 @@ import {
   MATH_SEGMENT_MESSAGE,
   MATH_VECTOR_MESSAGE,
   MathObjectFields,
+  MathStrokeFields,
   mathLabelAnchorFields,
 } from "#contracts/math/object";
 import { spaceResolutionIssues } from "#contracts/math/resolution";
@@ -47,6 +48,7 @@ const SpaceShapeSchema = Schema.TupleWithRest(
 
 const SpaceLineObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   kind: Schema.Literal("line"),
   through: Schema.Tuple([SpacePointSchema, SpacePointSchema]),
 }).pipe(
@@ -59,6 +61,7 @@ const SpaceLineObjectSchema = Schema.Struct({
 
 const SpaceRayObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   from: SpacePointSchema,
   kind: Schema.Literal("ray"),
   through: SpacePointSchema,
@@ -72,6 +75,7 @@ const SpaceRayObjectSchema = Schema.Struct({
 
 const SpaceSegmentObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   from: SpacePointSchema,
   kind: Schema.Literal("segment"),
   to: SpacePointSchema,
@@ -102,6 +106,7 @@ const SpaceVectorObjectSchema = Schema.Struct({
 
 const SpacePolylineObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   kind: Schema.Literal("polyline"),
   vertices: SpacePathSchema,
 }).pipe(
@@ -200,17 +205,18 @@ export const SpaceMathViewSchema = Schema.Union([
 export type SpaceMathView = typeof SpaceMathViewSchema.Type;
 
 /** One coordinate anchor resolved against a separate rich-label map. */
-export const SpaceLabelAnchorSchema = Schema.Struct(
-  mathLabelAnchorFields(SpacePointSchema)
+export const SpaceLabelAnchorSchema = SpacePointSchema.pipe(
+  mathLabelAnchorFields,
+  Schema.Struct
 );
 export type SpaceLabelAnchor = typeof SpaceLabelAnchorSchema.Type;
 
 /** Complete stable space visual before rich labels are attached. */
 export const SpaceMathVisualSchema = Schema.Struct({
   frame: SpaceMathFrameSchema,
-  labels: Schema.optionalKey(Schema.Array(SpaceLabelAnchorSchema)),
+  labels: SpaceLabelAnchorSchema.pipe(Schema.Array, Schema.optionalKey),
   objects: Schema.NonEmptyArray(SpaceMathObjectSchema),
-  parameters: Schema.optionalKey(Schema.Array(FormulaParameterSchema)),
+  parameters: FormulaParameterSchema.pipe(Schema.Array, Schema.optionalKey),
   space: Schema.Literal("space"),
   view: SpaceMathViewSchema,
 }).pipe(

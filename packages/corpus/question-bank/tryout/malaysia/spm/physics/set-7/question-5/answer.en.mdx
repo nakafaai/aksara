@@ -1,0 +1,76 @@
+# Given
+
+A <InlineMath math="60\text{ g}" /> egg is dropped from rest from <InlineMath math="1.25\text{ m}" /> onto a foam pad. It cracks if **the average force of the pad exceeds <InlineMath math="6.0\text{ N}" />**. On this pad it stops <InlineMath math="0.080\text{ s}" /> after touching the foam, and **the foam slows it at a steady rate**. Take <InlineMath math="g=10\text{ m s}^{-2}" /> and ignore air resistance.
+
+# Asked
+
+The average force of the pad on the egg, the shortest stopping time that keeps the egg whole, and the least squash of the foam that gives that time.
+
+# Solution
+
+Catch a raw egg and your hands pull back as it lands. Stretching the stop over a longer time lets **a gentler push** remove the same motion. The foam pad does the pulling back for the egg.
+
+> The impulse needed to stop the egg is fixed by its momentum, and the pad must deliver that impulse while also holding up the egg's weight.
+
+## Speed and momentum at landing
+
+The egg falls freely from rest, so find its landing speed and then its momentum.
+
+<BlockMath math="\begin{aligned}
+v&=\sqrt{2gh}=\sqrt{2(10)(1.25)}=5.0\text{ m s}^{-1}\\
+p&=(0.060)(5.0)=0.30\text{ N s}
+\end{aligned}" />
+
+**Whatever the pad does, it has to remove exactly this momentum** before the egg is at rest.
+
+## The pad also holds the egg up
+
+Removing <InlineMath math="0.30\text{ N s}" /> in <InlineMath math="0.080\text{ s}" /> needs a net upward force. **The pad supplies that net force and carries the egg's <InlineMath math="0.60\text{ N}" /> weight as well**.
+
+<BlockMath math="\begin{aligned}
+F_{\text{net}}&=\frac{0.30}{0.080}=3.75\text{ N}\\
+F_{\text{pad}}&=3.75+0.60=4.35\text{ N}\approx4.4\text{ N}
+\end{aligned}" />
+
+## The shortest stop the egg survives
+
+The pad may push with at most <InlineMath math="6.0\text{ N}" />, and <InlineMath math="0.60\text{ N}" /> of that only holds the egg up. That leaves **<InlineMath math="5.4\text{ N}" /> for removing the momentum**.
+
+<BlockMath math="\begin{aligned}
+t_{\min}&=\frac{0.30}{6.0-0.60}=\frac{0.30}{5.4}\\
+&=0.0556\text{ s}\approx0.056\text{ s}
+\end{aligned}" />
+
+The chart below plots the pad's force for several stopping times against the cracking limit. Look for where the falling curve meets the flat line.
+
+<Chart
+  title={<>Average force on the egg against stopping time</>}
+  description={<>The force falls as the stop gets longer. It meets the <InlineMath math="6.0\text{ N}" /> cracking limit at about <InlineMath math="0.056\text{ s}" />, and at <InlineMath math="0.080\text{ s}" /> it is <InlineMath math="4.35\text{ N}" />.</>}
+  categories={["0.040 s", "0.050 s", "0.056 s", "0.070 s", "0.080 s", "0.100 s"]}
+  series={[
+    { label: "Force from the pad", mark: "line", values: [8.1, 6.6, 5.96, 4.89, 4.35, 3.6] },
+    { label: "Cracking limit", mark: "line", values: [6.0, 6.0, 6.0, 6.0, 6.0, 6.0] },
+  ]}
+  valueLabel="Force (N)"
+/>
+
+The curve meets the <InlineMath math="6.0\text{ N}" /> line near <InlineMath math="0.056\text{ s}" />, so **any shorter stop cracks the egg**. The real stop of <InlineMath math="0.080\text{ s}" /> sits safely below the line at <InlineMath math="4.35\text{ N}" />.
+
+## How deep the foam has to give
+
+With a steady slowing, the egg's average speed during the stop is **half of its landing speed**.
+
+<BlockMath math="\begin{aligned}
+s&=\frac{5.0+0}{2}\times t_{\min}=2.5\times0.0556\\
+&=0.139\text{ m}\approx14\text{ cm}
+\end{aligned}" />
+
+## Choices that drop the weight or the averaging
+
+- <InlineMath math="3.8\text{ N}" /> with <InlineMath math="0.050\text{ s}" /> and <InlineMath math="13\text{ cm}" /> **forgets the weight**, so it gives only the net force and lets the full <InlineMath math="6.0\text{ N}" /> remove momentum.
+- <InlineMath math="3.2\text{ N}" /> with <InlineMath math="0.045\text{ s}" /> and <InlineMath math="11\text{ cm}" /> subtracts the weight, as if gravity helped the foam stop the egg.
+- <InlineMath math="28\text{ cm}" /> multiplies the full <InlineMath math="5.0\text{ m s}^{-1}" /> by the time, although a steadily slowing egg averages only half that speed.
+
+# Answer
+
+The pad pushes on the egg with **an average force of <InlineMath math="4.4\text{ N}" />**, the stop must last **at least <InlineMath math="0.056\text{ s}" />**, and the foam must squash **at least <InlineMath math="14\text{ cm}" />**.

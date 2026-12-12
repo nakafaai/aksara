@@ -7,31 +7,37 @@ export const metadata = {
   subject: "Metode Linear AI",
 };
 
-## Dari sistem tak konsisten menuju pencocokan terbaik
+## Residual dan Kuadrat Terkecil
 
-Misalkan <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="x \in \mathbb{R}^n" />, dan <InlineMath math="b \in \mathbb{R}^m" />. Perhatikan sistem berikut.
+Misalkan <InlineMath math="A \in \mathbb{R}^{m \times n}" />, <InlineMath math="x \in \mathbb{R}^n" />, dan <InlineMath math="b \in \mathbb{R}^m" /> membentuk sistem linear:
 
 <BlockMath math="Ax=b" />
 
-Jika <InlineMath math="b" /> tidak berada dalam ruang kolom <InlineMath math="A" />, sistem tersebut tidak memiliki solusi eksak. Keadaan ini sering terjadi ketika model dicocokkan dengan data pengukuran yang mengandung kesalahan acak atau ketika sistem memiliki lebih banyak persamaan daripada variabel dan persamaan-persamaan itu tidak konsisten.
+Saat <InlineMath math="b" /> berada di luar ruang kolom <InlineMath math="A" />, sistem ini tidak punya solusi eksak. Keadaan ini sering muncul ketika kamu mencocokkan model pada <Highlight>data pengukuran berderau</Highlight> atau saat sistem punya lebih banyak persamaan daripada peubah dan persamaannya saling bertentangan.
 
-Jika tidak ada vektor <InlineMath math="x" /> yang memenuhi <InlineMath math="Ax=b" /> secara eksak, definisikan residual
+Tanpa vektor eksak <InlineMath math="x" />, ukur selisihnya melalui residual:
 
 <BlockMath math="e(x)=Ax-b" />
 
-Kita mencari vektor <InlineMath math="x" /> yang menghasilkan <Highlight>residual paling kecil</Highlight>. Masalah kuadrat terkecil linear ditulis sebagai berikut.
+Masalah kuadrat terkecil linear memilih vektor <InlineMath math="x" /> dengan kuadrat norma Euklides residual paling kecil:
 
 <BlockMath math="\hat{x}\in\operatorname*{arg\,min}_{x\in\mathbb{R}^n}\|Ax-b\|_2^2" />
 
-Karena residual memiliki <InlineMath math="m" /> komponen, fungsi objektifnya dapat diuraikan menjadi
+Karena residual punya <InlineMath math="m" /> komponen, fungsi objektifnya terurai menjadi jumlah kuadrat:
 
 <BlockMath math="\|Ax-b\|_2^2=\sum_{i=1}^{m}(Ax-b)_i^2" />
 
-Penguadratan membuat setiap kontribusi tidak negatif dan memberi penalti yang lebih besar kepada komponen residual yang besar.
+Penguadratan menjaga setiap suku tetap nonnegatif dan memberi penalti jauh lebih berat pada komponen residual yang besar daripada yang kecil.
 
-## Syarat geometris
+> Saat data mengandung derau atau persamaan lebih banyak daripada peubah, kuadrat terkecil mengganti sistem tak konsisten dengan titik terdekat di ruang kolom.
 
-Vektor <InlineMath math="A\hat{x}" /> adalah titik di <InlineMath math="\operatorname{col}(A)" /> yang paling dekat dengan <InlineMath math="b" /> menurut jarak Euklides. Pada solusi optimal, <Highlight>residual tegak lurus terhadap setiap kolom</Highlight> <InlineMath math="A" />:
+## Proyeksi Ruang Kolom
+
+Meminimumkan residual Euklides punya makna geometris yang tegas: prediksi terbaik <InlineMath math="A\hat{x}" /> jatuh tepat di titik ruang kolom yang paling dekat dengan <InlineMath math="b" />. **Syarat keortogonalan** ini mengubah optimasi menjadi sistem linear dan langsung menjelaskan mengapa pencocokan satu konstanta menghasilkan rata-rata.
+
+### Syarat Keortogonalan
+
+Pada solusi optimal, <Highlight>residual tegak lurus terhadap setiap kolom</Highlight> <InlineMath math="A" />:
 
 <MathContainer>
 <BlockMath math="A^{\mathsf T}(A\hat{x}-b)=0" />
@@ -66,35 +72,36 @@ Persamaan kedua disebut **[persamaan normal](/id/materi/ai-ds/metode-linear-ai/s
   }}
 />
 
-Diagram memberi label pada vektor target <InlineMath math="b" />, titik proyeksi <InlineMath math="A\hat{x}" />, dan residual <InlineMath math="A\hat{x}-b" /> di antara keduanya. Vektor hijau toska <InlineMath math="A\hat{x}" /> berada di dalam ruang kolom. Syarat ortogonal di atas membuktikan bahwa titik proyeksi <InlineMath math="A\hat{x}" /> itu paling dekat dengan <InlineMath math="b" />.
+Diagram menampilkan vektor target <InlineMath math="b" />, titik proyeksinya <InlineMath math="A\hat{x}" /> pada ruang kolom abu-abu, dan residual magenta <InlineMath math="A\hat{x}-b" /> yang menyentuh garis itu tegak lurus. Hubungan siku-siku ini membuktikan bahwa <InlineMath math="A\hat{x}" /> adalah titik terdekat ke <InlineMath math="b" />.
 
-## Mencocokkan Satu Konstanta dengan Tiga Observasi
+### Contoh Satu Konstanta
 
-Misalkan satu konstanta <InlineMath math="x" /> harus mencocokkan tiga pengamatan <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="6" />. Gunakan matriks dan vektor berikut.
+Misalkan satu konstanta <InlineMath math="x" /> harus merangkum tiga pengamatan <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="6" />. Tulis sistemnya dengan satu kolom berisi angka satu:
 
 <BlockMath math="A=\begin{pmatrix}1\\1\\1\end{pmatrix},\qquad b=\begin{pmatrix}1\\2\\6\end{pmatrix}" />
 
-Fungsi objektif untuk contoh ini adalah
+Fungsi objektif kuadrat residual dan turunannya adalah:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} F(x) &amp;=(x-1)^2+(x-2)^2 \\ &amp;\quad{}+(x-6)^2 \end{aligned}" />
 <BlockMath math="\begin{aligned} F'(x) &amp;=2(x-1)+2(x-2) \\ &amp;\quad+2(x-6) \\ &amp;=6x-18 \end{aligned}" />
 </MathContainer>
 
-Dengan menetapkan **turunannya sama dengan nol**, kita memperoleh <InlineMath math="\hat{x}=3" />. Vektor hasil pencocokan dan residualnya adalah
+Menetapkan **turunannya sama dengan nol** memberi <InlineMath math="\hat{x}=3" />, yaitu rata-rata aritmetika pengamatan. Vektor hasil pencocokan dan residualnya adalah:
 
 <MathContainer>
 <BlockMath math="A\hat{x}=\begin{pmatrix}3\\3\\3\end{pmatrix}" />
 <BlockMath math="A\hat{x}-b=\begin{pmatrix}2\\1\\-3\end{pmatrix}" />
 </MathContainer>
 
-Jumlah komponen residual sama dengan nol, sehingga
+Komponen residual bertanda saling meniadakan ke nol, memenuhi persamaan normal, dan mencapai jumlah kuadrat galat terkecil:
 
+<MathContainer>
 <BlockMath math="A^{\mathsf T}(A\hat{x}-b)=2+1-3=0" />
+<BlockMath math="F(3)=4+1+9=14" />
+</MathContainer>
 
-Hasil nol tersebut memenuhi persamaan normal.
-
-Mencocokkan satu konstanta <InlineMath math="x" /> dengan pengamatan <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="6" /> berarti meminimumkan <InlineMath math="(x-1)^2+(x-2)^2+(x-6)^2" />. Turunannya nol saat <InlineMath math="3x=9" />, jadi konstanta terbaik adalah rata-rata <InlineMath math="x=3" />, dengan jumlah kuadrat residual <InlineMath math="4+1+9=14" />.
+Geser garis mendatar <InlineMath math="x" /> pada grafik interaktif di bawah untuk melihat jarak tegak dan jumlah kuadrat residual berubah secara langsung.
 
 <MathVisual
   title={<>Konstanta terbaik untuk <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="6" /></>}
@@ -125,9 +132,11 @@ Mencocokkan satu konstanta <InlineMath math="x" /> dengan pengamatan <InlineMath
   }}
 />
 
-## Norma residual lain
+Seret <InlineMath math="x" /> ke bawah atau ke atas <InlineMath math="3" /> dan lihat bacaannya naik melampaui <InlineMath math="14" /> di kedua arah. Rata-rata berada tepat di titik keseimbangan tempat selisih magenta di atas dan di bawah garis hijau toska berjumlah nol.
 
-Norma yang dipilih menentukan **jenis galat** yang diprioritaskan oleh pencocokan.
+## Norma Residual Lain
+
+Norma yang dipilih menentukan **jenis galat** yang diprioritaskan oleh pencocokan:
 
 | Fungsi objektif | Hal yang dikendalikan |
 | --- | --- |
@@ -135,9 +144,9 @@ Norma yang dipilih menentukan **jenis galat** yang diprioritaskan oleh pencocoka
 | <InlineMath math="\displaystyle\min_x\|Ax-b\|_1=\min_x\sum_{i=1}^{m}\lvert(Ax-b)_i\rvert" /> | Menggunakan penalti linear, sehingga residual besar yang sesekali muncul tidak seberpengaruh pada kerugian kuadrat. |
 | <InlineMath math="\displaystyle\min_x\|Ax-b\|_\infty=\min_x\max_{1\le i\le m}\lvert(Ax-b)_i\rvert" /> | Meminimumkan residual absolut terburuk. |
 
-Formulasi <InlineMath math="\ell_1" /> dan <InlineMath math="\ell_\infty" /> dapat ditulis ulang sebagai program linear. Kecocokannya tetap bergantung pada proses pembentukan data dan kriteria galat yang penting bagi penerapan tersebut.
+Baik formulasi <InlineMath math="\ell_1" /> maupun <InlineMath math="\ell_\infty" /> dapat ditulis ulang sebagai program linear. Norma mana yang paling pas bergantung pada cara data terbentuk dan kriteria galat terpentingnya.
 
-Untuk data yang sama, yaitu <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="6" />, pilihan norma menghasilkan konstanta yang berbeda. Kuadrat terkecil memilih rata-rata, jumlah nilai mutlak memilih median, dan galat maksimum terkecil menyeimbangkan jarak ke kedua nilai ekstrem.
+Pada pengamatan yang sama, yaitu <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="6" />, mengganti norma mengubah konstanta terbaiknya. Kuadrat terkecil memilih rata-rata, jumlah nilai mutlak memilih median, dan galat maksimum terkecil menyeimbangkan jarak ke kedua nilai ekstrem:
 
 | Kriteria | Konstanta optimal | Nilai objektif minimum |
 |---|---|---|
@@ -145,7 +154,7 @@ Untuk data yang sama, yaitu <InlineMath math="1" />, <InlineMath math="2" />, da
 | <InlineMath math="\ell_1" /> | <InlineMath math="2" /> | <InlineMath math="1+0+4=5" /> |
 | <InlineMath math="\ell_\infty" /> | <InlineMath math="(1+6)/2=7/2" /> | <InlineMath math="\max(5/2,3/2,5/2)=5/2" /> |
 
-Norma lain memilih konstanta lain untuk data yang sama. Jumlah nilai mutlak residual paling kecil di median <InlineMath math="2" />, norma Euclides di rata-rata <InlineMath math="3" />, dan residual terbesar di titik tengah rentang <InlineMath math="\tfrac{1+6}2=3{,}5" />.
+Bandingkan ketiga kurva objektifnya langsung: jumlah nilai mutlak mencapai minimum di median <InlineMath math="2" />, norma Euklides di rata-rata <InlineMath math="3" />, dan residual terburuk di titik tengah rentang <InlineMath math="3{,}5" />.
 
 <MathVisual
   title={<>Tiga norma residual <InlineMath math="x\mathbf 1-b" /></>}
@@ -165,20 +174,22 @@ Norma lain memilih konstanta lain untuk data yang sama. Jumlah nilai mutlak resi
   }}
 />
 
-## Memilih Metode Numerik yang Stabil
+Amati sudut tajam pada kurva ungu <InlineMath math="\ell_1" /> dan kurva oranye <InlineMath math="\ell_\infty" /> dibandingkan mangkuk mulus hijau toska <InlineMath math="\ell_2" />. Karena <InlineMath math="6" /> berada jauh dari <InlineMath math="1" /> dan <InlineMath math="2" />, penalti lebih berat untuk pencilan menarik titik minimum magenta bergeser ke kanan, dari <InlineMath math="2" /> ke <InlineMath math="3" /> lalu <InlineMath math="3{,}5" />.
 
-Jika <InlineMath math="A" /> memiliki **peringkat kolom penuh**, peminimum kuadrat terkecil bersifat unik. Persamaan normal kemudian memberikan
+## Metode Stabil dan Statistik
+
+Jika <InlineMath math="A" /> punya **peringkat kolom penuh**, peminimum kuadrat terkecil bersifat unik dan memenuhi:
 
 <BlockMath math="\hat{x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}b" />
 
-Identitas ini menyatakan peminimum unik ketika <InlineMath math="A" /> memiliki peringkat kolom penuh. Jangan menghitung solusi kuadrat terkecil dengan membentuk invers secara eksplisit. Pilih metode numerik berdasarkan peringkat dan kondisi matriks:
+Jangan hitung rumus ini dengan membalik <InlineMath math="A^{\mathsf T}A" /> secara eksplisit, sebab membentuk <InlineMath math="A^{\mathsf T}A" /> menguadratkan bilangan kondisi. Pilihlah penyelesai numerik berdasarkan peringkat dan kondisinya:
 
-- gunakan faktorisasi <InlineMath math="\mathrm{QR}" /> untuk penyelesaian kuadrat terkecil berperingkat penuh yang stabil
-- gunakan <InlineMath math="\mathrm{SVD}" /> jika kekurangan peringkat atau kondisi buruk perlu diperhitungkan
-- gunakan invers semu untuk memilih solusi bernorma minimum ketika peminimum tidak unik
+- Gunakan faktorisasi <InlineMath math="\mathrm{QR}" /> untuk penyelesaian kuadrat terkecil berperingkat penuh yang stabil.
+- Gunakan <InlineMath math="\mathrm{SVD}" /> saat kekurangan peringkat atau kondisi buruk perlu ditangani.
+- Gunakan pseudoinvers untuk memilih solusi bernorma minimum ketika peminimum tidak unik.
 
-Kuadrat terkecil juga dapat dijelaskan melalui model statistik berikut.
+Kuadrat terkecil juga punya tafsir statistik yang jernih di bawah model derau Gaussian aditif:
 
 <BlockMath math="b=Ax_*+\varepsilon,\qquad \varepsilon\sim\mathcal{N}(0,\sigma^2I),\quad \sigma^2>0" />
 
-Jika <InlineMath math="A" /> tetap dan galat Gaussian saling bebas dengan varians yang sama, metode kuadrat terkecil menghasilkan estimator kemungkinan maksimum untuk <InlineMath math="x_*" />. Galat yang berkorelasi atau memiliki varians berbeda memerlukan bobot yang mengikuti kovarians galat.
+Jika <InlineMath math="A" /> tetap dan galat Gaussian saling bebas dengan varians sama, metode kuadrat terkecil menghasilkan estimator kemungkinan maksimum bagi <InlineMath math="x_*" />. Galat yang berkorelasi atau bervarians tak sama membutuhkan bobot sesuai kovarians galat.

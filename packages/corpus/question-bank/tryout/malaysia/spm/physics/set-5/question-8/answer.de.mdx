@@ -1,6 +1,34 @@
-# Den Radius für ein Viertel von g finden, die Erde abziehen, dann diesen Radius für die Bahn nehmen
+# Gegeben
 
-Ein Viertel des Feldes braucht ein viermal so großes <InlineMath math="r^2" />, also <InlineMath math="r = 2R" />. Das sind <InlineMath math="2R - R = 6400" /> km **über der Oberfläche**, und der Astronaut spürt dort <InlineMath math="60 \times 9{,}8 \div 4 = 150" /> N.
+- Die Erde hat den Radius <InlineMath math="R=6400\text{ km}" />, und an ihrer Oberfläche gilt <InlineMath math="g=9{,}8\text{ m s}^{-2}" />.
+- Die Feldstärke fällt mit <InlineMath math="1/r^2" />, wobei <InlineMath math="r" /> vom Erdmittelpunkt aus gemessen wird.
+- Der Satellit umkreist die Erde über dem Äquator **ostwärts, mit der Drehung der Erde**, dort, wo das Feld ein Viertel seines Werts an der Oberfläche hat.
+- Die Erde dreht sich einmal in <InlineMath math="24" /> Stunden.
+
+Für eine Kreisbahn mit dem Radius <InlineMath math="r" /> gilt diese Formel für die Umlaufzeit.
+
+<BlockMath math="T = 2\pi\sqrt{\frac{r^3}{GM}},\qquad GM = gR^2" />
+
+# Gesucht
+
+Die Dauer eines Umlaufs und wie oft am Tag der Satellit über denselben Punkt am Äquator zieht.
+
+# Lösung
+
+Zwei Läufer laufen auf einer Rundbahn in dieselbe Richtung. Der schnellere überholt den langsameren erst, wenn er eine **ganze Runde Vorsprung** gewonnen hat, nicht jedes Mal, wenn er eine Runde beendet. Satellit und ein Punkt auf der sich drehenden Erde verhalten sich wie diese beiden Läufer.
+
+> Ein Satellit zieht jedes Mal über denselben Bodenpunkt, wenn er gegenüber der sich drehenden Erde eine volle Umdrehung gewinnt. Bei einer ostwärts gerichteten Bahn ziehst du die Umdrehungen der Erde von den Umläufen des Satelliten ab.
+
+## Radius der Bahn
+
+Das Feld fällt mit <InlineMath math="1/r^2" />, also braucht ein Viertel des Feldes ein **viermal so großes** <InlineMath math="r^2" />.
+
+<BlockMath math="\begin{aligned}
+\frac{g}{4} &= g\,\frac{R^2}{r^2}\\
+r^2 &= 4R^2\quad\Rightarrow\quad r=2R
+\end{aligned}" />
+
+Die Bahn liegt einen Erdradius über der Oberfläche. Das Flussdiagramm macht aus diesem Radius die Höhe und die Umlaufzeit.
 
 <Mermaid
   title={<>Ein Viertel des Feldes beim doppelten Radius</>}
@@ -8,18 +36,42 @@ Ein Viertel des Feldes braucht ein viermal so großes <InlineMath math="r^2" />,
   chart={`
     flowchart LR
       N0["g ∝ 1/r²: ein Viertel bei r = 2R"] --> N1["Höhe = 2R − R = 6400 km"]
-      N0 --> N2["Kraft 60 × 9,8 ÷ 4 = 150 N"]
       N0 --> N3["T = 2π√(8R³ ÷ gR²) = 2π√(8R ÷ g)"]
       N3 --> N4["T = 1,4 × 10⁴ s ≈ 4,0 h"]
   `}
 />
 
-Für eine Bahn mit Radius <InlineMath math="2R" /> gilt <InlineMath math="T = 2\pi\sqrt{\dfrac{(2R)^3}{gR^2}} = 2\pi\sqrt{\dfrac{8R}{g}} = 2\pi\sqrt{\dfrac{8 \times 6{,}4 \times 10^6}{9{,}8}} = 1{,}4 \times 10^4" /> s, etwa <InlineMath math="4{,}0" /> h.
+Setzt du <InlineMath math="r=2R" /> in die Formel ein, bleiben nur <InlineMath math="R" /> und <InlineMath math="g" /> übrig, also braucht <InlineMath math="GM" /> **keinen eigenen Wert**.
 
-**Überflüge eines Punktes**: Der Satellit holt gegenüber dem sich drehenden Boden <InlineMath math="\tfrac{1}{4{,}0} - \tfrac{1}{24} = \tfrac{5}{24}" /> Umdrehung pro Stunde auf, er überfliegt denselben Punkt also alle <InlineMath math="4{,}8" /> Stunden, **fünfmal am Tag**, nicht sechsmal.
+## Dauer eines Umlaufs
 
-# Warum die anderen Antworten falsch sind
+Setze <InlineMath math="r=2R" /> und <InlineMath math="GM=gR^2" /> ein und dann <InlineMath math="R=6{,}4\times10^6\text{ m}" />.
 
-- <InlineMath math="6" /> Mal am Tag übersieht, dass der Punkt darunter sich **mit der Erde dreht**, in derselben Richtung.
-- <InlineMath math="1{,}4\text{ h}" /> nimmt den Erdradius als Bahnradius, doch ein Viertel des Feldes verlangt den **doppelten Radius**.
-- <InlineMath math="7" /> Mal am Tag addiert die Erddrehung, was nur für einen Satelliten stimmt, der sich **nach Westen** bewegt.
+<BlockMath math="\begin{aligned}
+T &= 2\pi\sqrt{\frac{(2R)^3}{gR^2}}=2\pi\sqrt{\frac{8R}{g}}\\
+&= 2\pi\sqrt{\frac{8\times6{,}4\times10^6}{9{,}8}}=2\pi\,(2286)\\
+&= 1{,}436\times10^4\text{ s}=\frac{1{,}436\times10^4}{3600}\text{ h}=3{,}99\text{ h}
+\end{aligned}" />
+
+Ein Umlauf dauert **etwa <InlineMath math="4{,}0\text{ h}" />**.
+
+## Überflüge über einen Punkt am Äquator
+
+An einem Tag umrundet der Satellit die Erde etwa sechsmal, aber der Punkt unter ihm wandert ebenfalls ostwärts und dreht sich selbst einmal. Der Satellit trifft den Punkt erst wieder, wenn er **eine volle Umdrehung Vorsprung** hat.
+
+<BlockMath math="\begin{aligned}
+n_{\text{Satellit}} &= \frac{24}{3{,}99}=6{,}02\\
+n &= n_{\text{Satellit}}-1=6{,}02-1=5{,}02
+\end{aligned}" />
+
+Der Satellit zieht fünfmal am Tag über denselben Punkt, etwa alle <InlineMath math="4{,}8\text{ h}" /> einmal.
+
+## Antworten ohne die Drehung der Erde
+
+- <InlineMath math="6" /> Mal am Tag zählt die Umläufe und übersieht, dass sich der Punkt darunter **mit der Erde** in dieselbe Richtung dreht.
+- <InlineMath math="7" /> Mal am Tag addiert die Drehung der Erde, was nur für einen Satelliten passt, der sich **westwärts** bewegt.
+- Etwa <InlineMath math="1{,}4\text{ h}" /> mit <InlineMath math="16" /> Überflügen legt die Bahn an die Erdoberfläche, doch ein Viertel des Feldes braucht **den doppelten Radius**.
+
+# Antwort
+
+Ein Umlauf dauert **etwa <InlineMath math="4{,}0\text{ h}" />**, und der Satellit zieht **<InlineMath math="5" /> Mal am Tag** über denselben Punkt am Äquator.

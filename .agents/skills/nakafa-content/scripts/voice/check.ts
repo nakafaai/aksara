@@ -7,16 +7,16 @@ import { findLessonHighlightIssues } from "#nakafa-content/highlight/presence";
 import { parseLessonMdx } from "#nakafa-content/mdx/parse";
 import { findDocumentIssues } from "#nakafa-content/voice/document";
 import { LessonVoiceCheckError } from "#nakafa-content/voice/error";
-import { type CliOptions, parseArguments } from "#nakafa-content/voice/options";
+import type { CliOptions } from "#nakafa-content/voice/options";
+import { parseArguments } from "#nakafa-content/voice/options";
 import { findSiblingRepresentationIssues } from "#nakafa-content/voice/parity";
-import { findPendingIssues, printPending } from "#nakafa-content/voice/pending";
 import { isBlockingLessonVoiceIssue } from "#nakafa-content/voice/policy";
 import { documentProfile } from "#nakafa-content/voice/profile";
-import {
-  isLessonVoiceLocale,
-  type LessonVoiceLocale,
-  type LessonVoiceReport,
+import type {
+  LessonVoiceLocale,
+  LessonVoiceReport,
 } from "#nakafa-content/voice/types";
+import { isLessonVoiceLocale } from "#nakafa-content/voice/types";
 
 /** One locale-qualified content file and its locale. */
 export interface LessonFile {
@@ -164,18 +164,9 @@ export const checkLessonRoot = Effect.fn("LessonVoiceCheck.checkLessonRoot")(
         )
       )
     );
-    const pending = documents.flatMap(
-      ({ locale, repositoryPath, source, tree }) =>
-        findPendingIssues(source, tree).map((issue) => ({
-          file: repositoryPath,
-          locale,
-          ...issue,
-        }))
-    );
     const report: LessonVoiceReport = {
       fileCount: files.length,
       issues,
-      ...(pending.length > 0 ? { pending } : {}),
       ...(pedagogyReview
         ? {
             pedagogy: documents
@@ -237,8 +228,7 @@ const printReport = Effect.fn("LessonVoiceCheck.printReport")(function* (
       yield* Console.error(line);
     }
   }
-  const { pedagogy, pending } = report;
-  yield* printPending(options.format, pending);
+  const { pedagogy } = report;
   if (options.format === "text" && pedagogy) {
     for (const section of pedagogy) {
       if (section.signals.length > 0) {

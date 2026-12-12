@@ -1,0 +1,71 @@
+# Gegeben
+
+Ein Heber aus einem Schlauch mit **gleichem Querschnitt** leert einen Tank über eine Mauer. Der Wasserspiegel im Tank liegt <InlineMath math="2{,}0\text{ m}" /> über dem offenen Auslass, und der höchste Punkt des Schlauchs <InlineMath math="3{,}0\text{ m}" /> über diesem Spiegel. Die Strömung ist reibungsfrei, also gilt entlang des Schlauchs
+
+<BlockMath math="p+\rho gh+\tfrac12\rho v^2=\text{konstant}" />
+
+Der Wasserspiegel im Tank ist fast in Ruhe. Der Luftdruck beträgt <InlineMath math="1{,}0\times10^5\text{ Pa}" />, die Dichte des Wassers <InlineMath math="1000\text{ kg m}^{-3}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, und **der Heber reißt ab, wenn der Druck irgendwo auf null fällt**.
+
+# Gesucht
+
+Die Austrittsgeschwindigkeit am Auslass, der Druck am höchsten Punkt über der Mauer und wie hoch dieser Punkt mit einer Düse liegen dürfte, die die Auslassfläche halbiert.
+
+# Lösung
+
+Stell dir die <InlineMath math="100\text{ kPa}" /> am ruhigen Wasserspiegel als **Taschengeld für die Reise** vor. Das Steigen kostet einen Teil, das schnelle Strömen einen weiteren, und was übrig bleibt, ist der Druck im Wasser an dieser Stelle. Der Heber reißt ab, wenn nichts mehr übrig ist.
+
+> Entlang einer reibungsfreien Strömung teilen sich Druck, Höhe und Geschwindigkeit ein festes Budget. In einem Schlauch mit gleichem Querschnitt ist die Geschwindigkeit überall gleich, also legt die Austrittsgeschwindigkeit sie fest.
+
+## Die Austrittsgeschwindigkeit
+
+Tankspiegel und Auslass sind beide zur Luft hin offen, also **heben sich die Druckterme auf**, und das Wasser tritt aus, als wäre es <InlineMath math="2{,}0\text{ m}" /> gefallen:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\rho v^2 &= \rho g\times2{,}0\\
+v &= \sqrt{2\times10\times2{,}0}=6{,}32\text{ m s}^{-1}
+\end{aligned}" />
+
+Der Anstieg über die Mauer ändert diese Geschwindigkeit nicht, denn das Wasser bekommt die Höhe auf dem Weg nach unten zurück.
+
+## Der Druck über der Mauer
+
+Durch jede Stelle fließt pro Sekunde dasselbe Volumen, also **strömt das Wasser oben schon mit <InlineMath math="6{,}32\text{ m s}^{-1}" />**. Es hat <InlineMath math="30\text{ kPa}" /> für die Höhe und <InlineMath math="20\text{ kPa}" /> für die Geschwindigkeit ausgegeben:
+
+<BlockMath math="\begin{aligned}
+p&=1{,}0\times10^{5}-1000\times10\times3{,}0-\tfrac12\times1000\times40\\
+&=100000-30000-20000=50000\text{ Pa}
+\end{aligned}" />
+
+## Eine Düse macht Druck für die Höhe frei
+
+Die Düse ändert die Austrittsgeschwindigkeit nicht, doch der Schlauch führt denselben Volumenstrom jetzt mit **halber Geschwindigkeit**, also sinkt der Geschwindigkeitsanteil oben auf ein Viertel. Der Heber reißt ab, wenn der Druck oben null erreicht:
+
+<BlockMath math="\begin{aligned}
+1{,}0\times10^{5}-1000\times10\,z-\tfrac12\times1000\times\left(\tfrac{6{,}32}{2}\right)^2&=0\ \Rightarrow\ z=\frac{100000-5000}{10000}=9{,}5\text{ m}
+\end{aligned}" />
+
+Das Diagramm unten teilt das Budget über der Mauer für den Schlauch ohne und mit Düse auf. Vergleiche die Balken für die Geschwindigkeit.
+
+<Chart
+  title={<>Aufteilung des Luftdrucks am höchsten Punkt des Schlauchs</>}
+  description={<>Die drei Anteile oben auf der Mauer ergeben zusammen immer die <InlineMath math="100\text{ kPa}" /> der ruhigen Wasseroberfläche. Die Düse bremst das Wasser im Schlauch, also sinkt der Anteil für die Geschwindigkeit von <InlineMath math="20" /> auf <InlineMath math="5\text{ kPa}" />, und genau dieser übrige Druck erlaubt einen höheren Scheitel.</>}
+  bars="apart"
+  categories={["Druck, der im Wasser bleibt", "Für die Höhe verbraucht", "Für die Geschwindigkeit verbraucht"]}
+  series={[
+    { label: "Schlauch ohne Düse", mark: "bar", values: [50, 30, 20] },
+    { label: "Mit Düse", mark: "bar", values: [65, 30, 5] },
+  ]}
+  valueLabel="Druck (kPa)"
+/>
+
+Die Düse senkt den Geschwindigkeitsanteil von <InlineMath math="20" /> auf <InlineMath math="5\text{ kPa}" />, und **dieser freie Druck erlaubt einen höheren Scheitel**, bis zu <InlineMath math="9{,}5\text{ m}" />.
+
+## Antworten mit falsch verteiltem Budget
+
+- <InlineMath math="70\text{ kPa}" /> lässt den Geschwindigkeitsterm weg, als **stünde das Wasser oben still**.
+- <InlineMath math="30\text{ kPa}" /> misst die Höhe vom Auslass aus, doch das Budget beginnt am Tankspiegel.
+- <InlineMath math="8{,}0\text{ m}" /> behält den Geschwindigkeitsanteil von <InlineMath math="20\text{ kPa}" /> und übersieht, dass das Wasser im Schlauch langsamer geworden ist, während <InlineMath math="10{,}0\text{ m}" /> die Geschwindigkeit ganz weglässt.
+
+# Antwort
+
+Das Wasser tritt mit **<InlineMath math="6{,}32\text{ m s}^{-1}" /> aus, der Druck über der Mauer beträgt <InlineMath math="50\text{ kPa}" />, und mit der Düse dürfte der Scheitel <InlineMath math="9{,}5\text{ m}" /> über dem Tankspiegel liegen**.

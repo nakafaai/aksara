@@ -1,3 +1,4 @@
+import { NodeServices } from "@effect/platform-node";
 import { beforeEach, expect, layer } from "@effect/vitest";
 import {
   ReleaseIdSchema,
@@ -27,6 +28,7 @@ import { testFileLayer } from "#test/files";
 import { MaterialTestFixtures, materialTestLayer } from "#test/material/spec";
 import { PageTestFixtures, pageTestLayer } from "#test/page/spec";
 import { testRendererDomains } from "#test/renderer";
+import { CHECKOUT_ROOT } from "#test/root";
 
 const compilerState = vi.hoisted(() => ({ calls: 0 }));
 const baseComponents = [
@@ -57,16 +59,15 @@ vi.mock("@nakafa/aksara-corpus/material/registry", async (importOriginal) => {
   const sourcePaths = HashSet.fromIterable<string>(materialSlicePaths);
   return {
     ...original,
-    decodeMaterialRegistry: (input?: unknown) =>
-      original
-        .decodeMaterialRegistry(input)
-        .pipe(
-          Effect.map((entries) =>
-            Arr.filter(entries, ({ sourcePath }) =>
-              HashSet.has(sourcePaths, sourcePath)
-            )
+    decodeMaterialRegistry: () =>
+      original.decodeMaterialRegistry({ checkoutRoot: CHECKOUT_ROOT }).pipe(
+        Effect.provide(NodeServices.layer),
+        Effect.map((entries) =>
+          Arr.filter(entries, ({ sourcePath }) =>
+            HashSet.has(sourcePaths, sourcePath)
           )
-        ),
+        )
+      ),
   };
 });
 
@@ -181,6 +182,7 @@ const makeCatalogTestFixtures = Effect.fn(
       base,
       initial,
       initialHeads,
+      pageEntries: page.entries,
       materialHeads: Arr.filter(
         initialHeads,
         (head): head is MaterialHead => head.family === "material"
@@ -238,14 +240,15 @@ layer(catalogTestLayer)("content catalog publication", (it) => {
 
   it.effect("merges all three family streams in canonical order", () =>
     Effect.gen(function* () {
-      const { initial, initialHeads } = yield* CatalogTestFixtures;
-      expect(initial.records).toHaveLength(56);
-      expect(initial.routes).toHaveLength(56);
-      expect(initialHeads).toHaveLength(56);
+      const { initial, initialHeads, pageEntries } = yield* CatalogTestFixtures;
+      const count = 28 + 4 + pageEntries.length;
+      expect(initial.records).toHaveLength(count);
+      expect(initial.routes).toHaveLength(count);
+      expect(initialHeads).toHaveLength(count);
       expect(Arr.map(initialHeads, ({ family }) => family)).toEqual([
         ...Array.from({ length: 28 }, () => "article"),
         ...Array.from({ length: 4 }, () => "material"),
-        ...Array.from({ length: 24 }, () => "page"),
+        ...Arr.map(pageEntries, () => "page"),
       ]);
     })
   );

@@ -1,6 +1,29 @@
-# Bagi perjalanan menjadi tiga tahap, lalu cari kecepatan yang cocok dengan waktu baru
+# Diketahui
 
-Mempercepat memakan <InlineMath math="40" /> s sejauh <InlineMath math="400" /> m, dan memperlambat <InlineMath math="20" /> s sejauh <InlineMath math="200" /> m. Sisa <InlineMath math="1400" /> m pada <InlineMath math="20" /> m/s memakan <InlineMath math="70" /> s, jadi perjalanan memakan <InlineMath math="130" /> s.
+Sebuah kereta berangkat dari diam, dipercepat tetap <InlineMath math="0{,}50\text{ m s}^{-2}" /> sampai <InlineMath math="20\text{ m s}^{-1}" />, melaju dengan kelajuan itu, lalu diperlambat tetap <InlineMath math="1{,}0\text{ m s}^{-2}" /> hingga berhenti di stasiun berikutnya yang berjarak <InlineMath math="2{,}0\text{ km}" />. **Jadwal baru hanya memberi <InlineMath math="120\text{ s}" />**, dengan percepatan dan perlambatan yang sama.
+
+# Ditanyakan
+
+Lama perjalanan sekarang, dan kelajuan puncak yang dibutuhkan jadwal baru.
+
+# Penyelesaian
+
+Bayangkan pesepeda yang harus tiba lebih cepat di jalan yang sama. Mengayuh lebih kencang di bagian tengah bukan satu-satunya soal, karena **mencapai dan melepas kelajuan yang lebih tinggi juga butuh waktu lebih lama**. Kelajuan puncak yang baru harus menyeimbangkan keduanya.
+
+> Pada perjalanan tiga tahap, tahap percepatan dan perlambatan bertambah panjang seiring kelajuan puncak, jadi kelajuan puncak baru didapat dari persamaan kuadrat.
+
+## Perjalanan sekarang
+
+Tahap percepatan dan perlambatan **memakai sebagian jarak**, dan sisanya ditempuh dengan kelajuan tetap:
+
+<BlockMath math="\begin{aligned}
+t_1&=\tfrac{20}{0{,}50}=40\text{ s},\quad s_1=\tfrac{20^2}{2\times0{,}50}=400\text{ m}\\
+t_3&=\tfrac{20}{1{,}0}=20\text{ s},\quad s_3=\tfrac{20^2}{2\times1{,}0}=200\text{ m}\\
+t_2&=\tfrac{2000-400-200}{20}=70\text{ s}\\
+t&=40+70+20=130\text{ s}
+\end{aligned}" />
+
+Grafik berikut memplot kelajuan terhadap waktu untuk kedua jadwal. Bandingkan tinggi bagian datarnya dan titik akhir tiap garis.
 
 <Chart
   title={<>Kelajuan terhadap Waktu Antarstasiun</>}
@@ -13,10 +36,26 @@ Mempercepat memakan <InlineMath math="40" /> s sejauh <InlineMath math="400" /> 
   description={<>Kedua perjalanan menempuh <InlineMath math="2{,}0\text{ km}" />, yaitu luas di bawah tiap garis. Jadwal yang lebih cepat naik lebih tinggi dan berhenti pada <InlineMath math="120\text{ s}" />. Waktu dalam detik.</>}
 />
 
-Untuk kecepatan puncak <InlineMath math="v" />, kedua lereng menempuh <InlineMath math="v^2 + \tfrac{1}{2}v^2" /> meter dalam <InlineMath math="3v" /> detik, jadi <InlineMath math="1{,}5v^2 + v(120 - 3v) = 2000" />, yaitu **persamaan kuadrat**: <InlineMath math="1{,}5v^2 - 120v + 2000 = 0" />. Akar yang lebih kecil adalah <InlineMath math="v = 23{,}7" /> m/s. Akar yang lebih besar butuh waktu di lereng lebih lama dari seluruh <InlineMath math="120" /> s.
+**Garis baru naik lebih tinggi dan berakhir sepuluh detik lebih awal**, sedangkan luas di bawah tiap garis tetap <InlineMath math="2{,}0\text{ km}" />.
 
-# Kenapa pilihan lain salah
+## Kelajuan puncak untuk jadwal baru
 
-- <InlineMath math="21{,}7\text{ m s}^{-1}" /> menskalakan kecepatan dengan <InlineMath math="130 \div 120" />, padahal **lereng ikut memanjang** saat kecepatan puncak naik.
-- <InlineMath math="100\text{ s}" /> dan <InlineMath math="16{,}7\text{ m s}^{-1}" /> menganggap seluruh perjalanan berkecepatan tetap, tanpa waktu mempercepat atau memperlambat.
-- <InlineMath math="160\text{ s}" /> menambahkan seluruh <InlineMath math="60" /> s lereng ke <InlineMath math="2000 \div 20" />, seolah lereng tidak menempuh jarak.
+Untuk kelajuan puncak <InlineMath math="v" />, kedua lereng menempuh <InlineMath math="1{,}5v^2" /> meter dalam <InlineMath math="3v" /> detik, dan **bagian kelajuan tetap mengisi sisa <InlineMath math="120\text{ s}" />**:
+
+<BlockMath math="\begin{aligned}
+1{,}5v^2+v(120-3v)&=2000\\
+1{,}5v^2-120v+2000&=0\\
+v&=\tfrac{120-\sqrt{120^2-4\times1{,}5\times2000}}{3}=23{,}7\text{ m s}^{-1}
+\end{aligned}" />
+
+Akar yang lebih besar butuh waktu di lereng yang lebih lama daripada seluruh <InlineMath math="120\text{ s}" />, jadi akar itu ditolak.
+
+## Jawaban yang meleset
+
+- <InlineMath math="21{,}7\text{ m s}^{-1}" /> menskalakan kelajuan dengan <InlineMath math="130/120" />, padahal **lerengnya juga memanjang** saat kelajuan puncak naik.
+- <InlineMath math="100\text{ s}" /> dan <InlineMath math="16{,}7\text{ m s}^{-1}" /> menganggap seluruh perjalanan berkelajuan tetap, padahal kereta butuh waktu untuk dipercepat dan diperlambat.
+- <InlineMath math="160\text{ s}" /> menambahkan seluruh <InlineMath math="60\text{ s}" /> lereng ke <InlineMath math="100\text{ s}" />, padahal lereng juga menempuh jarak.
+
+# Jawaban
+
+**Perjalanan sekarang butuh <InlineMath math="130\text{ s}" />, dan jadwal baru butuh kelajuan puncak <InlineMath math="23{,}7\text{ m s}^{-1}" />**.

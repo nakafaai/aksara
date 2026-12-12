@@ -1,10 +1,22 @@
-Gesucht ist, wie viel dem Auftrag nach drei Arbeitstagen noch fehlt. Der Plan: Verfolge die Betriebsstunden jeder Maschine am Montag, Dienstag und Mittwoch, rechne sie in gute Teile um und vergleiche mit <InlineMath math="8{.}000" />. **Die Betriebsstunden von Maschine P werden von Tag zu Tag übernommen**, sie läuft also nicht jeden Tag gleich lange.
+# Gegeben
 
-# Gute Teile pro Stunde
+Ein Auftrag über <InlineMath math="8{.}000" /> gute Teile wird gemeinsam von Maschine P (<InlineMath math="120" /> Teile pro Stunde, <InlineMath math="5\%" /> Ausschuss, <InlineMath math="1" /> Stunde Wartung nach je <InlineMath math="5" /> Laufstunden) und Maschine Q (<InlineMath math="90" /> Teile pro Stunde, <InlineMath math="10\%" /> Ausschuss, <InlineMath math="1" /> Stunde Wartung nach je <InlineMath math="7" /> Laufstunden) gefertigt.
+
+Die Produktion läuft ab Montag 07.00 Uhr über **drei Arbeitstage** bis Mittwoch 23.00 Uhr (<InlineMath math="16" /> Schichtstunden täglich), wobei Betriebsstunden über Tagesgrenzen weiterlaufen.
+
+# Gesucht
+
+Wie viele gute Teile fehlen am Mittwoch um 23.00 Uhr noch zur Erfüllung des Auftrags?
+
+# Lösung
+
+> Bestimme für beide Maschinen die gesamten Laufstunden von Montag bis Mittwoch mit Tagesübertrag, rechne sie in gute Teile um und ziehe die Summe vom Ziel von achttausend Teilen ab.
+
+## Gute Teile pro Stunde
 
 Fehlerhafte Teile werden aussortiert, also **zählen nur gute Teile**. Maschine P liefert <InlineMath math="95\%\times120=114" /> gute Teile pro Stunde, Maschine Q <InlineMath math="90\%\times90=81" /> gute Teile pro Stunde.
 
-# Betriebsstunden von Maschine P
+## Betriebsstunden von Maschine P
 
 Maschine P läuft <InlineMath math="5" /> Stunden und wird dann <InlineMath math="1" /> Stunde gewartet, und ihre Stundenzählung läuft in den nächsten Tag weiter.
 
@@ -14,20 +26,34 @@ Maschine P läuft <InlineMath math="5" /> Stunden und wird dann <InlineMath math
 | Dienstag | <InlineMath math="4" /> | 08.00, 14.00, 20.00 | <InlineMath math="1+5+5+2=13" /> |
 | Mittwoch | <InlineMath math="2" /> | 10.00, 16.00, 22.00 | <InlineMath math="3+5+5=13" /> |
 
-Also **läuft Maschine P <InlineMath math="14+13+13=40" /> Stunden**, nicht <InlineMath math="3\times14=42" /> Stunden.
+Addiere alle drei Tage:
 
-# Betriebsstunden von Maschine Q
+<BlockMath math="14+13+13=40\text{ Stunden}" />
+
+Also **läuft Maschine P genau <InlineMath math="40" /> Stunden**, nicht <InlineMath math="3\times14=42" /> Stunden.
+
+## Betriebsstunden von Maschine Q
 
 Maschine Q läuft <InlineMath math="7" /> Stunden und wird dann <InlineMath math="1" /> Stunde gewartet. Zwei solche Runden füllen die <InlineMath math="16" /> Schichtstunden genau, also wird Q jeden Tag um 14.00 und 22.00 Uhr gewartet, läuft <InlineMath math="14" /> Stunden und **beginnt am nächsten Morgen wieder bei null**. In drei Tagen läuft Q <InlineMath math="42" /> Stunden.
 
-# Der Fehlbetrag
+## Der Fehlbetrag
+
+Multipliziere die dreitägigen Laufstunden jeder Maschine mit ihrer stündlichen Ausbeute an guten Teilen und ziehe die Summe von <InlineMath math="8{.}000" /> ab:
 
 <BlockMath math="\begin{aligned}
 \text{gute Teile} &= 40\times114+42\times81=4{.}560+3{.}402=7{.}962 \\
 \text{Fehlbetrag} &= 8{.}000-7{.}962=38
 \end{aligned}" />
 
-Kontrolliere das, indem du **jeden Tag einzeln addierst**: Montag bringt <InlineMath math="14\times114+14\times81=2{.}730" />, Dienstag und Mittwoch je <InlineMath math="13\times114+14\times81=2{.}616" />. Zusammen sind das <InlineMath math="2{.}730+2{.}616+2{.}616=7{.}962" />, dasselbe.
+Kontrolliere das, indem du **jeden Tag einzeln addierst**:
+
+<BlockMath math="\begin{aligned}
+\text{Montag} &= 14\times114+14\times81=2{.}730 \\
+\text{Dienstag und Mittwoch} &= 13\times114+14\times81=2{.}616\text{ pro Tag} \\
+\text{Summe} &= 2{.}730+2{.}616+2{.}616=7{.}962
+\end{aligned}" />
+
+Beide Wege liefern genau dieselbe Gesamtsumme.
 
 Das Diagramm summiert die guten Teile bis zum Ende jedes Tages. **Der Mittwochsbalken bleibt knapp unter der Auftragslinie**, es fehlen <InlineMath math="38" /> Teile.
 
@@ -43,11 +69,15 @@ Das Diagramm summiert die guten Teile bis zum Ende jedes Tages. **Der Mittwochsb
   valueLabel="Gute Teile"
 />
 
-# Fallen, die du vermeiden solltest
+Die schmale Lücke über dem Mittwochsbalken zeigt, wie der Verlust von <InlineMath math="2" /> Laufstunden bei Maschine P am Dienstag und Mittwoch den Auftrag um <InlineMath math="38" /> gute Teile verfehlen lässt.
+
+## Häufige Fehler
 
 Der Fehlbetrag ist klein, deshalb **kippt schon eine falsch gezählte Stunde das Ergebnis**.
 
 - Setzt du die Stunden von P jeden Morgen auf null, läuft P <InlineMath math="42" /> Stunden, und die Summe ist <InlineMath math="3\times2{.}730=8{.}190" />. Der Auftrag scheint dann erfüllt.
-- Sortierst du die fehlerhaften Teile nicht aus, ist die Summe <InlineMath math="40\times120+42\times90=8{.}580" />, und der Auftrag scheint ebenfalls erfüllt.
+- Sortierst du die fehlerhaften Teile nicht aus, steigt die Summe auf <InlineMath math="8{.}580" /> Teile (aus <InlineMath math="40\times120" /> bei P und <InlineMath math="42\times90" /> bei Q), und der Auftrag scheint ebenfalls erfüllt.
 
-Am Mittwoch um 23.00 Uhr fehlen dem Auftrag also noch <InlineMath math="38" /> gute Teile.
+# Antwort
+
+**Am Mittwoch um 23.00 Uhr fehlen dem Auftrag noch <InlineMath math="38" /> gute Teile**.

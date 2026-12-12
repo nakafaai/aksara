@@ -1,0 +1,93 @@
+# Diketahui
+
+Mobil dan pohon **berjarak <InlineMath math="10{,}0\text{ m}" />**, jadi tiap separuh tali membentang <InlineMath math="5{,}0\text{ m}" /> sepanjang garis itu. Dorongan <InlineMath math="400\text{ N}" /> **tegak lurus di titik tengah** menggeser titik itu <InlineMath math="0{,}50\text{ m}" /> ke samping, dengan **tiap separuh tali tetap lurus**. Mobil baru bergerak saat **tarikan padanya mencapai <InlineMath math="2500\text{ N}" />**.
+
+# Ditanyakan
+
+Tegangan tali, dorongan ke samping terkecil yang membebaskan mobil saat titik tengah <InlineMath math="0{,}50\text{ m}" /> ke samping, dan jarak ke samping terbesar yang masih membuat dorongan <InlineMath math="400\text{ N}" /> membebaskan mobil.
+
+# Penyelesaian
+
+Jemur handuk basah di tali jemuran yang kencang, dan talinya tetap melendut sedikit. Tali yang lebih kencang melendut lebih sedikit tetapi **tertarik jauh lebih kuat**, dan itulah akal si pengemudi: dorongan kecil ke samping berubah menjadi tarikan besar sepanjang tali.
+
+> Kedua separuh tali menahan dorongan bersama-sama, jadi dorongan sama dengan dua kali komponen samping tegangan, bukan sekali.
+
+## Sudut tiap separuh tali
+
+Tiap separuh tali berjalan dari titik tengah ke satu ujung, **<InlineMath math="0{,}50\text{ m}" /> ke samping untuk <InlineMath math="5{,}0\text{ m}" /> sepanjang garis**:
+
+<BlockMath math="\begin{aligned}
+\tan\theta&=\frac{0{,}50}{5{,}0}=0{,}10\\
+\theta&=5{,}71^\circ,\quad \sin\theta=0{,}0995
+\end{aligned}" />
+
+## Tegangan tali
+
+Lab meja gaya di bawah memodelkan titik tengah itu, dengan tiap gram mewakili <InlineMath math="10\text{ N}" />. Perhatikan bagaimana dua tarikan <InlineMath math="201\text{ g}" /> yang hampir berlawanan mengimbangi tali samping yang hanya <InlineMath math="40\text{ g}" />.
+
+<ForceTableResultantLab
+  title={<>Titik tengah tali di meja gaya</>}
+  description={<>Setiap gram mewakili <InlineMath math="10\text{ N}" />. Kedua separuh tali, masing-masing <InlineMath math="201\text{ g}" /> dan <InlineMath math="5{,}7^\circ" /> dari garis lurus, mengimbangi dorongan <InlineMath math="40\text{ g}" />. Putar tali dorongan dan cincinnya bergeser dari tengah.</>}
+  pulls={[
+    { angle: 354.29, mass: 201 },
+    { angle: 185.71, mass: 201 },
+    { angle: 90, mass: 40 },
+  ]}
+  labels={{
+    angle: <>Sudut tali dorongan</>,
+    angleName: "Sudut tali dorongan",
+    direction: <>Arah <InlineMath math="\vec R" /></>,
+    resultant: <>Resultan <InlineMath math="R" /></>,
+    sumX: <>Jumlah sepanjang <InlineMath math="0^\circ" /></>,
+    sumY: <>Jumlah sepanjang <InlineMath math="90^\circ" /></>,
+    viewLabel: "Meja gaya dengan dua separuh tali dan dorongan",
+  }}
+/>
+
+Dua tarikan besar itu hampir berlawanan, jadi **hanya komponen samping yang kecil** dari keduanya yang mengimbangi dorongan. Keseimbangan untuk kedua separuh menghasilkan tegangan:
+
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=400\\
+T&=\frac{400}{2\times0{,}0995}=2{,}01\times10^{3}\text{ N}\approx2{,}0\text{ kN}
+\end{aligned}" />
+
+Tali menarik mobil dengan **lima kali dorongan**, tetapi nilai itu masih kurang dari <InlineMath math="2500\text{ N}" /> yang dibutuhkan mobil.
+
+## Dorongan yang membebaskan mobil
+
+Dengan lendutan yang sama, sudutnya tidak berubah, jadi dorongan harus naik **dengan perbandingan yang sama seperti tarikan** pada mobil:
+
+<BlockMath math="F_{\min}=2\times2500\times0{,}0995=497{,}5\text{ N}\approx500\text{ N}" />
+
+## Lendutan kecil membebaskan mobil
+
+Grafik di bawah menunjukkan tegangan yang dihasilkan dorongan tetap <InlineMath math="400\text{ N}" /> saat titik tengah bergeser makin jauh. Bandingkan garis tegangan dengan garis <InlineMath math="2{,}5\text{ kN}" />.
+
+<Chart
+  title={<>Tegangan tali untuk dorongan tetap saat lendutan bertambah</>}
+  description={<>Dengan dorongan <InlineMath math="400\text{ N}" />, tegangan turun saat titik tengah bergeser keluar. Tegangan itu mencapai <InlineMath math="2{,}5\text{ kN}" /> yang dibutuhkan mobil hanya sampai <InlineMath math="0{,}40\text{ m}" />.</>}
+  categories={["0,20 m", "0,30 m", "0,40 m", "0,50 m", "0,60 m", "0,80 m"]}
+  series={[
+    { label: "Tegangan tali", mark: "line", values: [5.0, 3.34, 2.51, 2.01, 1.68, 1.27] },
+    { label: "Tarikan yang membebaskan mobil", mark: "line", values: [2.5, 2.5, 2.5, 2.5, 2.5, 2.5] },
+  ]}
+  valueLabel="Gaya (kN)"
+/>
+
+Tegangan **turun saat lendutan bertambah**, dan tetap paling sedikit <InlineMath math="2{,}5\text{ kN}" /> hanya sampai sekitar <InlineMath math="0{,}40\text{ m}" />. Batas ini berasal dari komponen samping terkecil yang masih mengubah <InlineMath math="400\text{ N}" /> menjadi <InlineMath math="2500\text{ N}" />:
+
+<BlockMath math="\begin{aligned}
+\sin\theta'&\le\frac{400}{2\times2500}=0{,}080\\
+\theta'&\le4{,}59^\circ\\
+d&=5{,}0\tan4{,}59^\circ=0{,}40\text{ m}
+\end{aligned}" />
+
+## Jawaban yang salah menghitung separuh tali
+
+- Tegangan <InlineMath math="4{,}0\text{ kN}" />, beserta jarak <InlineMath math="0{,}81\text{ m}" />, membiarkan **satu separuh tali saja** menahan dorongan.
+- Dorongan pembebas <InlineMath math="250\text{ N}" /> membuat kekeliruan yang sama, karena dorongan itu membengkokkan kedua separuh sekaligus.
+- Jarak <InlineMath math="0{,}62\text{ m}" /> menaikkan <InlineMath math="0{,}50\text{ m}" /> sesuai perbandingan tarikan, padahal titik tengah yang lebih jauh membuat tali lebih kendur dan tarikannya lebih lemah.
+
+# Jawaban
+
+Tegangan tali **<InlineMath math="2{,}0\text{ kN}" />, dorongan <InlineMath math="500\text{ N}" /> membebaskan mobil, dan titik tengah boleh berada paling jauh <InlineMath math="0{,}40\text{ m}" /> ke samping**.

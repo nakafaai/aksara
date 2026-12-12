@@ -1,7 +1,9 @@
+import type {
+  CurriculumRoute,
+  CurriculumRouteDraft,
+} from "@nakafa/aksara-contracts/program/curriculum";
 import {
   CurriculumNodeKeySchema,
-  type CurriculumRoute,
-  type CurriculumRouteDraft,
   CurriculumRouteSchema,
 } from "@nakafa/aksara-contracts/program/curriculum";
 import { LearningProgramKeySchema } from "@nakafa/aksara-contracts/program/spec";
@@ -42,11 +44,11 @@ function findMaterialContext(
 ) {
   let current: CurriculumRouteDraft = route;
   while (current.parentPath) {
-    const parent = Option.getOrUndefined(
+    const parent = routeByPath.pipe(
       HashMap.get(
-        routeByPath,
         `${current.programKey}\0${current.appLocale}\0${current.parentPath}`
-      )
+      ),
+      Option.getOrUndefined
     );
     if (!parent) {
       return;

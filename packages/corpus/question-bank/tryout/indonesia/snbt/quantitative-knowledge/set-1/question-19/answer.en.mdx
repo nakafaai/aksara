@@ -1,8 +1,28 @@
+# Given
+
+This system of three linear equations contains a real parameter <InlineMath math="k" /> in two of its coefficients.
+
+<BlockMath math="\begin{aligned}
+x+y+z&=2\\
+2x+3y+kz&=5\\
+3x+ky+3z&=6
+\end{aligned}" />
+
+The four statements judge **the number of solutions** for <InlineMath math="k=2" />, for <InlineMath math="k=3" />, for a solution with <InlineMath math="z=0" />, and for every <InlineMath math="k" /> other than <InlineMath math="2" /> and <InlineMath math="3" />.
+
+# Asked
+
+Whether each of the four statements about the number of solutions of the system is true or false.
+
+# Solution
+
+> A coefficient that can become zero needs its own case, because dividing by <InlineMath math="k-3" /> or <InlineMath math="k-2" /> without checking for zero wipes out the special cases.
+
 How many solutions this system has depends on <InlineMath math="k" />. The plan: remove <InlineMath math="x" /> with the first equation, see when the system **gets stuck on one factor**, then check the four statements one at a time.
 
-# Simplifying the system
+## Simplifying the system
 
-From the first equation, <InlineMath math="x=2-y-z" />. Put this into the second and third equations.
+From the first equation, <InlineMath math="x" /> equals <InlineMath math="2-y-z" />. Put this into the second and third equations.
 
 <BlockMath math="\begin{aligned}
 2(2-y-z)+3y+kz&=5 &&\Longrightarrow\quad y+(k-2)z=1\\
@@ -11,11 +31,11 @@ From the first equation, <InlineMath math="x=2-y-z" />. Put this into the second
 
 The new second equation, <InlineMath math="(k-3)y=0" />, is the key. **If <InlineMath math="k\ne3" />, then <InlineMath math="y=0" />**, while if <InlineMath math="k=3" />, the equation holds for every <InlineMath math="y" />.
 
-# Three cases for k
+## Three cases for k
 
-For <InlineMath math="k\ne2" /> and <InlineMath math="k\ne3" />, you get <InlineMath math="y=0" />, then <InlineMath math="(k-2)z=1" />, so <InlineMath math="z=\tfrac{1}{k-2}" /> and <InlineMath math="x=2-\tfrac{1}{k-2}" />. There's **exactly one solution**.
+For <InlineMath math="k\ne2" /> and <InlineMath math="k\ne3" />, you get <InlineMath math="y=0" />, then <InlineMath math="(k-2)z=1" />, so <InlineMath math="z=\tfrac{1}{k-2}" /> and <InlineMath math="x" /> is <InlineMath math="2" /> minus that value of <InlineMath math="z" />. There's **exactly one solution**.
 
-For <InlineMath math="k=2" />, you still get <InlineMath math="y=0" />, but the equation <InlineMath math="y+0\cdot z=1" /> asks for <InlineMath math="y=1" />. These two demands clash, so **the system has no solution**.
+For <InlineMath math="k=2" />, you still get <InlineMath math="y=0" />, but the <InlineMath math="z" /> term in the first new equation disappears, so that equation asks for <InlineMath math="y=1" />. These two demands clash, so **the system has no solution**.
 
 For <InlineMath math="k=3" />, the only condition left is <InlineMath math="y+z=1" />, and <InlineMath math="y" /> can be anything. Each choice of <InlineMath math="y" /> gives one solution, so **there are infinitely many solutions**.
 
@@ -31,20 +51,30 @@ The diagram below lays out the three cases as branches. Every path **starts from
     C -->|"k not 2"| E["z = 1/(k - 2): exactly one, y = 0"]`}
 />
 
-Check with the determinant of the coefficients:
+Only two branches leave the path of exactly one solution, <InlineMath math="k=3" /> at the first split and <InlineMath math="k=2" /> at the second. So **the only special values of <InlineMath math="k" /> are <InlineMath math="2" /> and <InlineMath math="3" />**, and the determinant of the coefficients confirms it.
 
 <BlockMath math="\begin{vmatrix}1&1&1\\2&3&k\\3&k&3\end{vmatrix}=(9-k^2)-(6-3k)+(2k-9)=-(k-2)(k-3)" />
 
 The determinant is zero exactly for <InlineMath math="k=2" /> and <InlineMath math="k=3" />, **the same two special cases**.
 
-# Checking each statement
+## Checking each statement
 
 The first statement is false. For <InlineMath math="k=2" />, the system has **no solution at all**, not infinitely many.
 
 The second statement is false. For <InlineMath math="k=3" />, the system has infinitely many solutions, so **there definitely is a solution**.
 
-The third statement is false. For <InlineMath math="k=3" />, choose <InlineMath math="y=1" />, so <InlineMath math="z=0" /> and <InlineMath math="x=1" />. Check: <InlineMath math="1+1+0=2" />, <InlineMath math="2+3+0=5" />, and <InlineMath math="3+3+0=6" />. So **some value of <InlineMath math="k" /> does give a solution with <InlineMath math="z=0" />**.
+The third statement is false. For <InlineMath math="k=3" />, choose <InlineMath math="y=1" />, so <InlineMath math="z=0" /> and <InlineMath math="x=1" />. All three original equations hold.
+
+<BlockMath math="\begin{aligned}
+x+y+z&=1+1+0=2\\
+2x+3y+3z&=2+3+0=5\\
+3x+3y+3z&=3+3+0=6
+\end{aligned}" />
+
+So **some value of <InlineMath math="k" /> does give a solution with <InlineMath math="z=0" />**.
 
 The fourth statement is true. For every <InlineMath math="k" /> other than <InlineMath math="2" /> and <InlineMath math="3" />, the solution is unique and **always has <InlineMath math="y=0" />**, as the first case showed.
 
-So the first, second, and third statements are false, and the fourth statement is true.
+# Answer
+
+**The claim of infinitely many solutions for <InlineMath math="k=2" /> is False, the claim of no solution for <InlineMath math="k=3" /> is False, the claim that no <InlineMath math="k" /> gives a solution with <InlineMath math="z=0" /> is False, and the claim of a unique solution with <InlineMath math="y=0" /> for every <InlineMath math="k" /> other than <InlineMath math="2" /> and <InlineMath math="3" /> is True**.

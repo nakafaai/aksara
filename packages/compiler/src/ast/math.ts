@@ -17,10 +17,12 @@ import {
   attributeExpression,
   inspectRichAttribute,
 } from "#compiler/ast/attribute";
+import type {
+  StaticLiteral,
+  StaticLiteralSyntaxReason,
+} from "#compiler/ast/literal";
 import {
   decodeConstantLiteral,
-  type StaticLiteral,
-  type StaticLiteralSyntaxReason,
   staticPropertyName,
 } from "#compiler/ast/literal";
 import type {
@@ -56,6 +58,10 @@ interface MathVisualInspection {
   readonly violations: readonly MathVisualPolicyViolation[];
 }
 
+/**
+ * The props a MathVisual takes: the card's title and description, its scene
+ * and the scene's rich labels.
+ */
 const ALLOWED_ATTRIBUTES = HashSet.make(
   "description",
   "labels",

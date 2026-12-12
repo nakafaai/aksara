@@ -1,0 +1,80 @@
+export const metadata = {
+  title: "Schwarzer Strahler und Plancksche Quanten",
+  description:
+    "Sieh, wie heiße Körper glühen, nutze das Wiensche Verschiebungsgesetz für die Wellenlänge im Maximum und verfolge, wie Plancks Quanten die Ultraviolettkatastrophe lösten.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Quantenphysik",
+};
+
+## Heiße Körper glühen
+
+Erhitze einen Schürhaken im Ofen, und sein Glühen wechselt von dunklem Rot über helles Orange bis zu Weiß. Jeder Körper strahlt elektromagnetische Wellen ab, und je heißer er ist, desto mehr strahlt er und desto **kürzer** sind die Wellenlängen, die er bevorzugt. Auch ein warmer menschlicher Körper glüht, aber nur im Infrarot.
+
+Schmiede schätzten die Temperatur von Eisen an seiner Glühfarbe, lange bevor es Thermometer für hohe Temperaturen gab. Astronomen messen mit dieser Farbe die Temperatur von Sternen, denn rote Sterne sind kühler und blauweiße Sterne heißer.
+
+## Der ideale Schwarze Strahler
+
+Physiker untersuchen dieses Glühen mit einem idealen **Schwarzen Strahler**, einem Körper, der jede auftreffende Wellenlänge absorbiert. Ein kleines Loch in einem hohlen Ofen kommt dem sehr nahe. Licht, das in das Loch fällt, wird innen so lange reflektiert, bis es absorbiert ist. Die Strahlung aus dem Loch hängt deshalb **nur von der Temperatur** des Ofens ab, nicht von seinem Material.
+
+Ruß und schwarzer Samt verschlucken fast alles Licht und kommen einem idealen Schwarzen Strahler nahe. Auch die Oberflächen von Sonne und Sternen verhalten sich fast wie Schwarze Strahler, deshalb folgen ihre Spektren derselben Kurve.
+
+> Ein Schwarzer Strahler absorbiert vollkommen und ist gerade deshalb bei jeder Temperatur auch der wirksamste Strahler.
+
+## Wiensches Verschiebungsgesetz
+
+Das Spektrum eines Schwarzen Strahlers hat ein Maximum, und dieses Maximum wandert mit steigender Temperatur zu kürzeren Wellenlängen. Das **Wiensche Verschiebungsgesetz** liefert die Wellenlänge im Maximum:
+
+<BlockMath math="\lambda_{\text{max}}T = 2{,}90 \cdot 10^{-3}\text{ m K}" />
+
+Die Sonnenoberfläche mit etwa <InlineMath math="5800\text{ K}" /> strahlt am stärksten bei etwa <InlineMath math="500\text{ nm}" /> im sichtbaren Bereich. Der menschliche Körper mit etwa <InlineMath math="310\text{ K}" /> hat sein Maximum bei etwa <InlineMath math="9{,}4\,\mu\text{m}" /> im Infrarot, deshalb sehen Wärmebildkameras Menschen auch im Dunkeln. Ein Stern, dessen Spektrum bei <InlineMath math="290\text{ nm}" /> am stärksten ist, hat eine Oberflächentemperatur von etwa <InlineMath math="10{.}000\text{ K}" />.
+
+## Krise der klassischen Physik
+
+Die klassische Wellenphysik behandelte die Strahlung im Ofen als Wellen mit **allen möglichen Frequenzen**, die sich die Wärmeenergie gleichmäßig teilen. Je mehr Frequenzen das Modell zählte, desto mehr Energie sagte es voraus. Physiker am Ende des neunzehnten Jahrhunderts hielten diese Theorie für vollständig, deshalb traf sie das Scheitern besonders hart.
+
+### Ultraviolettkatastrophe
+
+Die klassische Vorhersage, das Gesetz von Rayleigh und Jeans, bedeutete, dass jeder warme Körper im Ultraviolett **unendlich viel Energie** abgeben müsste. Echte Öfen tun nichts dergleichen, ihre Spektren fallen bei kurzen Wellenlängen wieder auf null. Physiker nannten dieses Scheitern die **Ultraviolettkatastrophe**, weil das Problem bei hohen Frequenzen am größten war.
+
+### Plancks Energiequanten
+
+Im Jahr <InlineMath math="1900" /> schlug Max Planck vor, dass die Ofenwände Energie nur in **einzelnen Paketen** austauschen, den Quanten. Eine Schwingung der Frequenz <InlineMath math="f" /> kann nur ganzzahlige Vielfache eines Quants speichern:
+
+<BlockMath math="E = nhf, \qquad n = 1, 2, 3, \ldots" />
+
+Dabei ist <InlineMath math="h" /> das **Plancksche Wirkungsquantum**, <InlineMath math="6{,}63 \cdot 10^{-34}\text{ J s}" />. Vergleiche im Labor unten die gequantelte Kurve mit der davonlaufenden klassischen Kurve.
+
+<PlanckBlackbodyLab
+  title={<>Plancks Schwarzkörperspektrum gegen klassische Theorie</>}
+  description={
+    <>
+      Wechsle zwischen Plancks Quantenkurve und der klassischen
+      Rayleigh-Jeans-Vorhersage, während du die Hohlraumtemperatur von Rotglut
+      bis Weißglut steigerst.
+    </>
+  }
+  models={["planck", "classical"]}
+  temperature={{ min: 2000, max: 8000, value: 5800 }}
+  labels={{
+    model: "Strahlungsmodell",
+    models: {
+      planck: "Planck-Quanten",
+      classical: "Klassische Welle",
+    },
+    temperature: "Hohlraumtemperatur",
+    spectrum: <>Dominanter Bereich</>,
+    peakWavelength: <>Maximum-Wellenlänge</>,
+    photonEnergy: <>Photonenenergie am Peak</>,
+    parts: {
+      cavity: "Heißer Hohlraum",
+      planckCurve: "Planck-Kurve",
+      classicalCurve: "Klassische Kurve",
+      visibleBand: "Sichtbares Band",
+      peakMarker: "Wien-Maximum",
+    },
+    view: "3D-Hohlraumstrahler kombiniert mit Plancks Quantenkurve und der klassischen Rayleigh-Jeans-Kurve",
+  }}
+/>
+
+Die gequantelte Kurve fällt bei kurzen Wellenlängen wieder ab, weil ein Quant hoher Frequenz **zu viel Energie** kostet, um thermisch angeregt zu werden. Sie passt bei jeder Temperatur zu echtem Sternenlicht und zu Ofenspektren, und mit ihr begann die Quantenphysik. Planck hielt seine Quanten zuerst für einen Rechentrick, erst später zeigte Einstein, dass sie real sind.

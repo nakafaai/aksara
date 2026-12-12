@@ -1,0 +1,63 @@
+# Given
+
+The flat roof is <InlineMath math="8.0\text{ m}" /> by <InlineMath math="10\text{ m}" /> with a mass of <InlineMath math="1200\text{ kg}" />, and **its fixings hold at most <InlineMath math="30\text{ kN}" /> in addition to its weight**. Over the roof the air moves at <InlineMath math="v=1.5u" />, where <InlineMath math="u" /> is the wind speed in the open, and <InlineMath math="\rho=1.2\text{ kg m}^{-3}" />. The pressure over the roof falls, and with **the window facing the wind broken** the pressure inside rises, by
+
+<BlockMath math="\Delta p_{\text{roof}}=\tfrac12\rho v^2,\qquad \Delta p_{\text{inside}}=\tfrac12\rho u^2" />
+
+Take <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Asked
+
+The pressure difference across the roof that would just lift it, and the wind speeds in kilometres per hour that lift it with every window shut and with the window broken.
+
+# Solution
+
+Hold a strip of paper under your lower lip and blow across its top, and **the strip rises**, because fast-moving air presses less. A roof in a storm feels the same pull from above, and a broken window facing the wind adds a push from below.
+
+> Faster air presses less. A roof lifts when the pressure under it exceeds the pressure over it by enough to beat its weight and fixings together.
+
+## The pressure that lifts the roof
+
+The roof is held down by **its weight and its fixings together**, spread over its area:
+
+<BlockMath math="\begin{aligned}
+F &= 12\,000+30\,000=42\,000\text{ N}\\
+\Delta p &= \frac{42\,000}{8.0\times10}=525\text{ Pa}
+\end{aligned}" />
+
+## The wind speeds that lift it
+
+With the windows shut, only **the fast air over the roof** makes the difference. With the window broken, the push from inside is added:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\rho\,(1.5u)^2&=525\ \Rightarrow\ u^2=\frac{525}{0.6\times2.25}=389\ \Rightarrow\ u=19.7\text{ m s}^{-1}=71.0\text{ km h}^{-1}\\
+\tfrac12\rho u^2\,(2.25+1)&=525\ \Rightarrow\ u^2=\frac{525}{0.6\times3.25}=269\ \Rightarrow\ u=16.4\text{ m s}^{-1}=59.1\text{ km h}^{-1}
+\end{aligned}" />
+
+Multiplying each speed in metres per second by <InlineMath math="3.6" /> gives kilometres per hour.
+
+The chart below plots the pressure difference against wind speed for both cases. Find where each curve meets the <InlineMath math="525\text{ Pa}" /> line.
+
+<Chart
+  title={<>Pressure difference across the roof against wind speed</>}
+  description={<>Wind speed in the open, in kilometres per hour, along the bottom. Both curves grow with the square of the speed. With the window broken, the push from inside is added, so that curve meets the <InlineMath math="525\text{ Pa}" /> line sooner, near <InlineMath math="59\text{ km h}^{-1}" /> instead of <InlineMath math="71\text{ km h}^{-1}" />.</>}
+  categories={["0", "10", "20", "30", "40", "50", "60", "70", "80"]}
+  series={[
+    { label: "Every window shut", mark: "line", values: [0, 10, 42, 94, 167, 260, 375, 510, 667] },
+    { label: "Window facing the wind broken", mark: "line", values: [0, 15, 60, 135, 241, 376, 542, 737, 963] },
+    { label: "Needed to lift the roof", mark: "line", values: [525, 525, 525, 525, 525, 525, 525, 525, 525] },
+  ]}
+  valueLabel="Pressure difference (Pa)"
+/>
+
+Both curves grow with the square of the speed, but **the broken window curve rises faster**, so it meets the line near <InlineMath math="59\text{ km h}^{-1}" /> instead of <InlineMath math="71\text{ km h}^{-1}" />.
+
+## Answers that drop a push or flip it
+
+- <InlineMath math="375\text{ Pa}" /> leaves out the roof's weight, as if **only the fixings held it down**.
+- <InlineMath math="106\text{ km h}^{-1}" /> uses the wind speed itself over the roof and skips the speeding up over the roof edge.
+- <InlineMath math="95.2\text{ km h}^{-1}" /> lets the broken window lower the inside pressure, which is backwards for a window facing the wind.
+
+# Answer
+
+The roof lifts at **a pressure difference of <InlineMath math="525\text{ Pa}" />, in a wind of <InlineMath math="71.0\text{ km h}^{-1}" /> with every window shut and <InlineMath math="59.1\text{ km h}^{-1}" /> once the window facing the wind has broken**.

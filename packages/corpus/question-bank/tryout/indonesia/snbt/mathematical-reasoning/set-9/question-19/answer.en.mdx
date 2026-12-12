@@ -1,10 +1,22 @@
-You're looking for how far short the order is after three working days. The plan: trace each machine's operating hours on Monday, Tuesday, and Wednesday, turn them into good parts, then compare with <InlineMath math="8{,}000" />. **Machine P's operating hours carry over from day to day**, so it doesn't run the same number of hours every day.
+# Given
 
-# Good parts per hour
+An order of <InlineMath math="8{,}000" /> good parts is produced together by machine P (<InlineMath math="120" /> parts per hour, <InlineMath math="5\%" /> faulty, <InlineMath math="1" /> hour of maintenance every <InlineMath math="5" /> running hours) and machine Q (<InlineMath math="90" /> parts per hour, <InlineMath math="10\%" /> faulty, <InlineMath math="1" /> hour of maintenance every <InlineMath math="7" /> running hours).
+
+Production runs from Monday at 07:00 across **three working days** until Wednesday at 23:00 (<InlineMath math="16" /> shift hours daily) with operating hours carrying over across days.
+
+# Asked
+
+How many more good parts are still needed to finish the order at 23:00 on Wednesday?
+
+# Solution
+
+> Count each machine's total running hours from Monday through Wednesday while carrying leftover hours across days, convert them to good parts, then subtract from the eight-thousand-part target.
+
+## Good parts per hour
 
 Faulty parts are thrown out, so **only good parts count**. Machine P makes <InlineMath math="95\%\times120=114" /> good parts an hour, and machine Q makes <InlineMath math="90\%\times90=81" /> good parts an hour.
 
-# Machine P's operating hours
+## Operating hours of machine P
 
 Machine P runs <InlineMath math="5" /> hours and then gets <InlineMath math="1" /> hour of maintenance, and its hour count continues into the next day.
 
@@ -14,20 +26,34 @@ Machine P runs <InlineMath math="5" /> hours and then gets <InlineMath math="1" 
 | Tuesday | <InlineMath math="4" /> | 08:00, 14:00, 20:00 | <InlineMath math="1+5+5+2=13" /> |
 | Wednesday | <InlineMath math="2" /> | 10:00, 16:00, 22:00 | <InlineMath math="3+5+5=13" /> |
 
-So **machine P runs <InlineMath math="14+13+13=40" /> hours**, not <InlineMath math="3\times14=42" /> hours.
+Add up all three days:
 
-# Machine Q's operating hours
+<BlockMath math="14+13+13=40\text{ hours}" />
+
+So **machine P runs exactly <InlineMath math="40" /> hours**, not <InlineMath math="3\times14=42" /> hours.
+
+## Operating hours of machine Q
 
 Machine Q runs <InlineMath math="7" /> hours and then gets <InlineMath math="1" /> hour of maintenance. Two of those rounds fill the <InlineMath math="16" /> shift hours exactly, so every day Q has maintenance at 14:00 and 22:00, runs <InlineMath math="14" /> hours, and **starts from zero again the next morning**. Over three days, Q runs <InlineMath math="42" /> hours.
 
-# The shortfall
+## The shortfall
+
+Multiply each machine's three-day running hours by its hourly good-parts rate and subtract the sum from <InlineMath math="8{,}000" />:
 
 <BlockMath math="\begin{aligned}
 \text{good parts} &= 40\times114+42\times81=4{,}560+3{,}402=7{,}962 \\
 \text{shortfall} &= 8{,}000-7{,}962=38
 \end{aligned}" />
 
-Check it by **adding up each day separately**: Monday gives <InlineMath math="14\times114+14\times81=2{,}730" />, and Tuesday and Wednesday each give <InlineMath math="13\times114+14\times81=2{,}616" />. Together that's <InlineMath math="2{,}730+2{,}616+2{,}616=7{,}962" />, the same.
+Check it by **adding up each day separately**:
+
+<BlockMath math="\begin{aligned}
+\text{Monday} &= 14\times114+14\times81=2{,}730 \\
+\text{Tuesday and Wednesday} &= 13\times114+14\times81=2{,}616\text{ per day} \\
+\text{total} &= 2{,}730+2{,}616+2{,}616=7{,}962
+\end{aligned}" />
+
+Both ways produce the exact same total.
 
 The chart below adds up the good parts by the end of each day. **The Wednesday bar stops just short of the order line**, <InlineMath math="38" /> parts short.
 
@@ -43,11 +69,15 @@ The chart below adds up the good parts by the end of each day. **The Wednesday b
   valueLabel="Good parts"
 />
 
-# Traps to avoid
+The narrow gap above Wednesday's bar shows how losing <InlineMath math="2" /> running hours on machine P across Tuesday and Wednesday leaves the factory <InlineMath math="38" /> good parts short.
+
+## Traps to avoid
 
 The shortfall is small, so **one miscounted hour already flips the conclusion**.
 
 - If P's hours reset to zero every morning, P runs <InlineMath math="42" /> hours and the total is <InlineMath math="3\times2{,}730=8{,}190" />, so the order looks finished.
-- If the faulty parts aren't thrown out, the total is <InlineMath math="40\times120+42\times90=8{,}580" />, so the order also looks finished.
+- If the faulty parts aren't thrown out, the total reaches <InlineMath math="8{,}580" /> parts (from <InlineMath math="40\times120" /> on P and <InlineMath math="42\times90" /> on Q), so the order also looks finished.
 
-So at 23:00 on Wednesday the order is still <InlineMath math="38" /> good parts short.
+# Answer
+
+**At 23:00 on Wednesday, the order is still <InlineMath math="38" /> good parts short**.

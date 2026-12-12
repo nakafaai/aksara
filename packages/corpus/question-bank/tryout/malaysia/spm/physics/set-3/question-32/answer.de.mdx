@@ -1,6 +1,28 @@
-# Leistungen vergleichen, nicht Ströme, dann die Verlustleistung in Energie umrechnen
+# Gegeben
 
-Eingangsleistung: <InlineMath math="240 \times 0{,}050 = 12" /> W. Ausgangsleistung: <InlineMath math="5{,}0 \times 2{,}0 = 10" /> W. Wirkungsgrad: <InlineMath math="10 \div 12 = 83\%" />. Die Ströme allein sagen nichts, bis jeder **mit seiner eigenen Spannung** multipliziert ist.
+Der Transformator im Ladegerät **setzt <InlineMath math="240\text{ V}" /> auf <InlineMath math="5{,}0\text{ V}" /> herab**. Beim Laden liefert er <InlineMath math="2{,}0\text{ A}" /> an das Telefon und zieht <InlineMath math="0{,}050\text{ A}" /> aus dem Netz. Die **Sekundärspule hat den Widerstand <InlineMath math="0{,}30\,\Omega" />**.
+
+# Gesucht
+
+Der Wirkungsgrad des Transformators, sein Windungsverhältnis <InlineMath math="N_p:N_s" />, die in einer Stunde Laden verschwendete Energie und wie viel der Verlustleistung Wärme in der Sekundärspule ist.
+
+# Lösung
+
+Der Sekundärstrom ist vierzigmal so groß wie der Primärstrom, als würde der Transformator etwas aus dem Nichts erzeugen. Das tut er nicht, denn die Sekundärspannung ist viel kleiner. Nur **Strom mal Spannung**, also die Leistung, lässt sich zwischen beiden Seiten vergleichen.
+
+> Vergleiche zugeführte und abgegebene Leistung, nie die Ströme allein. Ein Abwärtstransformator hat mehr Windungen auf der Primärseite, und eine Spule verschwendet <InlineMath math="I^2R" /> als Wärme.
+
+## Wirkungsgrad aus den beiden Leistungen
+
+Multipliziere jeden Strom mit **der Spannung auf seiner eigenen Seite** und teile dann die abgegebene durch die zugeführte Leistung.
+
+<BlockMath math="\begin{aligned}
+P_{\text{zu}}&=240\times 0{,}050=12\text{ W}\\
+P_{\text{ab}}&=5{,}0\times 2{,}0=10\text{ W}\\
+\eta&=\frac{10}{12}\times 100\%=83\%
+\end{aligned}" />
+
+Das Flussdiagramm unten stellt zugeführte und abgegebene Leistung gegenüber und führt die Differenz weiter. Achte auf den letzten Schritt, in dem die Verlustleistung über eine Stunde zu Energie wird.
 
 <Mermaid
   title={<>Leistung hinein, heraus, verloren</>}
@@ -13,12 +35,34 @@ Eingangsleistung: <InlineMath math="240 \times 0{,}050 = 12" /> W. Ausgangsleist
   `}
 />
 
-Das Windungsverhältnis folgt den Spannungen: <InlineMath math="240 : 5{,}0 = 48 : 1" />, mehr Windungen auf der Primärseite für einen Abwärtstransformator. Die <InlineMath math="2{,}0" /> W Wärmeverlust über <InlineMath math="3600" /> s sind <InlineMath math="7200" /> J, also <InlineMath math="7{,}2" /> kJ.
+Der Transformator verliert beim Laden **<InlineMath math="2{,}0\text{ W}" />**, und dieser Verlust wiederholt sich jede Sekunde, die das Telefon am Netz hängt.
 
-**Wärme in der Sekundärspule**: Die Sekundärspule führt die vollen <InlineMath math="2{,}0" /> A, sie wandelt also <InlineMath math="I^2 R = 2{,}0^2 \times 0{,}30 = 1{,}2" /> W in Wärme um, mehr als die Hälfte der verlorenen <InlineMath math="2{,}0" /> W. Der Rest geht in der Primärspule und im Eisenkern verloren.
+## Windungsverhältnis und verschwendete Energie
 
-# Warum die anderen Antworten falsch sind
+Die Windungen folgen den Spannungen, also hat ein Abwärtstransformator **mehr Windungen auf der Primärseite**. Die Verlustleistung wirkt in einer Stunde <InlineMath math="3600\text{ s}" /> lang.
 
-- <InlineMath math="100\%" /> nimmt einen **idealen** Transformator an, doch es gehen <InlineMath math="12" /> W hinein und nur <InlineMath math="10" /> W heraus.
-- <InlineMath math="1 : 48" /> würde die Spannung hochtransformieren, doch dieses Ladegerät senkt sie.
-- <InlineMath math="0{,}60\text{ W}" /> ist <InlineMath math="IR" />, eine Spannung an der Spule, nicht die Leistung, die sie in Wärme umsetzt.
+<BlockMath math="\begin{aligned}
+\frac{N_p}{N_s}&=\frac{V_p}{V_s}=\frac{240}{5{,}0}=48,\quad N_p:N_s=48:1\\
+E_{\text{Verlust}}&=(12-10)\times 3600=7200\text{ J}=7{,}2\text{ kJ}
+\end{aligned}" />
+
+## Wärme in der Sekundärspule
+
+Die Sekundärspule führt die **vollen <InlineMath math="2{,}0\text{ A}" />** für das Telefon, also setzt ihr Widerstand Leistung in Wärme um.
+
+<BlockMath math="\begin{aligned}
+P_{\text{sek}}&=I_s^2R_s=2{,}0^2\times 0{,}30\\
+&=1{,}2\text{ W}
+\end{aligned}" />
+
+Das ist mehr als die Hälfte der verlorenen <InlineMath math="2{,}0\text{ W}" />. **Der Rest geht in der Primärspule und im Eisenkern verloren**.
+
+## Antworten ohne Verluste oder mit vertauschten Spulen
+
+- <InlineMath math="100\%" /> ohne Verschwendung setzt einen **idealen** Transformator voraus, obwohl <InlineMath math="12\text{ W}" /> hineingehen und nur <InlineMath math="10\text{ W}" /> herauskommen.
+- <InlineMath math="1:48" /> legt mehr Windungen auf die Sekundärseite, was die Spannung hinauf statt herab setzen würde.
+- <InlineMath math="0{,}60\text{ W}" /> ist die Zahl aus <InlineMath math="IR" />, also die Spannung an der Spule, nicht die Leistung, die sie in Wärme umsetzt.
+
+# Antwort
+
+Der Transformator hat **einen Wirkungsgrad von <InlineMath math="83\%" /> und ein Windungsverhältnis von <InlineMath math="48:1" />, er verschwendet <InlineMath math="7{,}2\text{ kJ}" /> pro Stunde Laden, und <InlineMath math="1{,}2\text{ W}" /> des Verlusts sind Wärme in der Sekundärspule**.

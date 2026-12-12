@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "Gerakan Gelombang dan Persamaan Gelombang",
+  description:
+    "Bezakan gelombang melintang dan membujur, baca amplitud, panjang gelombang, tempoh dan frekuensi, dan guna persamaan gelombang untuk mencari laju gelombang.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gelombang",
+};
+
+## Tenaga tanpa Jirim
+
+**Gelombang** memindahkan tenaga dari satu tempat ke tempat lain tanpa memindahkan jirim. Bayangkan pelampung di kolam: apabila riak lalu, pelampung naik turun tetapi tidak hanyut ke tebing. Setiap bahagian air hanya bergetar di sekitar kedudukan rehatnya dan meneruskan gerakan itu kepada bahagian di sebelahnya. Tsunami membawa tenaga yang sangat besar walaupun tingginya di laut dalam hanya kira-kira satu meter.
+
+Gelombang mekanik seperti gelombang air dan bunyi memerlukan medium untuk bergerak. Cahaya dan gelombang elektromagnet lain tidak memerlukan medium dan boleh merentasi ruang vakum. Sebab itu cahaya Matahari sampai ke Bumi, tetapi bunyi ribut suria tidak pernah kedengaran.
+
+## Dua Jenis Gelombang
+
+Gelombang dikelaskan mengikut arah getaran zarah medium berbanding dengan **arah perambatan**. Kedua-dua jenis membawa tenaga, tetapi rupanya sangat berbeza pada tali atau spring slinki. Slinki panjang di atas meja boleh menunjukkan kedua-duanya, bergantung pada cara kamu menggerakkan hujungnya.
+
+### Gelombang Melintang
+
+Dalam **gelombang melintang**, zarah bergetar berserenjang dengan arah perambatan. Sentak tali ke atas dan ke bawah, dan puncak serta lembangan bergerak di sepanjang tali. Riak air, gelombang pada tali gitar dan semua gelombang elektromagnet ialah gelombang melintang.
+
+### Gelombang Membujur
+
+Dalam **gelombang membujur**, zarah bergetar selari dengan arah perambatan. Tolak dan tarik satu hujung slinki, dan kawasan **mampatan** serta **regangan** bergerak di sepanjangnya. Bunyi dalam udara ialah gelombang membujur, begitu juga gelombang primer gempa bumi.
+
+## Mengukur Gelombang
+
+Empat kuantiti menerangkan gelombang. **Amplitud** <InlineMath math="a" /> ialah sesaran maksimum dari kedudukan rehat. **Panjang gelombang** <InlineMath math="\lambda" /> ialah jarak antara dua puncak yang bersebelahan, bukan dari puncak ke lembangan. **Tempoh** <InlineMath math="T" /> ialah masa untuk satu ayunan lengkap, dan frekuensi ialah bilangan ayunan sesaat dalam unit hertz:
+
+<BlockMath math="f = \frac{1}{T}" />
+
+Ubah amplitud, panjang gelombang dan frekuensi di bawah, kemudian gerakkan masa untuk melihat puncak bertanda bergerak.
+
+<MathVisual
+  title={<>Gelombang Melintang yang Merambat</>}
+  description={
+    <>
+      Ubah amplitud <InlineMath math="a" />, panjang gelombang{" "}
+      <InlineMath math="\lambda" />, dan frekuensi <InlineMath math="f" />, lalu
+      gerakkan masa <InlineMath math="s" />. Laju gelombang dibaca sebagai{" "}
+      <InlineMath math="f\lambda" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: -3, max: 3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.5, max: 2.5, value: 1.5, step: 0.1, label: "a" },
+      { name: "l", min: 2, max: 6, value: 4, step: 0.5, label: "l" },
+      { name: "f", min: 0.5, max: 2, value: 1, step: 0.25, label: "f" },
+      { name: "s", min: 0, max: 2, value: 0, step: 0.05, label: "s" },
+    ],
+    objects: [
+      { id: "wave", kind: "function", appearance: "primary", formula: "a sin(2pi(x/l - f s))", domain: { min: 0, max: 12 } },
+      { id: "crest", kind: "marker", x: "l/4 + l(f s - floor(f s))", y: "a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "speed", formula: "f l" },
+      { key: "period", formula: "1/f" },
+    ],
+  }}
+  labels={{
+    a: <>Amplitud <InlineMath math="a" /></>,
+    l: <>Panjang gelombang <InlineMath math="\lambda" /></>,
+    f: <>Frekuensi <InlineMath math="f" /></>,
+    s: <>Masa <InlineMath math="s" /></>,
+    speed: <>Laju gelombang <InlineMath math="v = f\lambda" /></>,
+    period: <>Tempoh <InlineMath math="T" /></>,
+  }}
+/>
+
+Puncak bergerak ke hadapan **satu panjang gelombang dalam satu tempoh**. Menambah amplitud menjadikan gelombang lebih tinggi tetapi lajunya tidak berubah.
+
+> Amplitud menentukan jumlah tenaga yang dibawa gelombang, manakala frekuensi dan panjang gelombang bersama-sama menentukan lajunya.
+
+## Persamaan Gelombang
+
+Oleh sebab puncak bergerak satu panjang gelombang dalam satu tempoh, laju gelombang ialah panjang gelombang dibahagi tempoh. Dengan <InlineMath math="f = 1/T" />, kita memperoleh **persamaan gelombang**:
+
+<BlockMath math="v = f\lambda" />
+
+Gelombang air <InlineMath math="5\text{ Hz}" /> dengan puncak berjarak <InlineMath math="3\text{ cm}" /> bergerak pada <InlineMath math="0.15\text{ m s}^{-1}" />. Nada <InlineMath math="440\text{ Hz}" /> yang bergerak pada <InlineMath math="330\text{ m s}^{-1}" /> mempunyai panjang gelombang <InlineMath math="0.75\text{ m}" />.
+
+Dalam satu medium, laju gelombang tetap, jadi **frekuensi yang lebih tinggi** bermakna panjang gelombang yang lebih pendek. Tukar sentimeter kepada meter sebelum menggantikan nilai ke dalam persamaan. Gelombang bunyi dan gelombang cahaya juga mematuhi persamaan yang sama. Ombak laut dalam menunjukkan peraturan yang sama pada skala besar, dengan panjang gelombang lebih seratus meter dan laju melebihi kapal.
+
+## Muka Gelombang dan Sinar
+
+Dilihat dari atas, garis yang menyambungkan puncak yang bersebelahan dipanggil **muka gelombang**. Pencelup dalam tangki riak menghasilkan muka gelombang membulat, manakala bar lurus menghasilkan muka gelombang satah. Ombak yang menghampiri pantai lurus juga kelihatan sebagai muka gelombang satah.
+
+Anak panah yang dipanggil sinar menunjukkan arah perambatan dan sentiasa berserenjang dengan muka gelombang. Jarak antara dua muka gelombang yang bersebelahan ialah satu panjang gelombang.

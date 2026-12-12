@@ -1,26 +1,77 @@
-# Rechne den pH-Wert zurück in eine Wasserstoffionenkonzentration
+# Gegeben
 
-Der pH-Wert ist <InlineMath math="-\log[\text{H}^+]" />, also <InlineMath math="[\text{H}^+] = 10^{-\text{pH}}" />. Jedes protolysierte Ethansäuremolekül liefert **ein Wasserstoffion**, also ist die Wasserstoffionenkonzentration die Konzentration der protolysierten Moleküle.
+**<InlineMath math="50{,}0\text{ cm}^3" /> Kupfer(II)-sulfatlösung mit <InlineMath math="0{,}400\text{ mol dm}^{-3}" />** werden mit **<InlineMath math="40{,}0\text{ cm}^3" /> Natriumcarbonatlösung mit <InlineMath math="0{,}600\text{ mol dm}^{-3}" />** gemischt, und Kupfer(II)-carbonat fällt aus. **Das Filtrat enthält das übrige Natriumcarbonat** und wird in überschüssige verdünnte Salzsäure gegossen. Der Niederschlag wird zu Kupfer(II)-oxid erhitzt, in verdünnter Schwefelsäure gelöst und kristallisiert, was **<InlineMath math="4{,}24\text{ g}" /> <InlineMath math="\text{CuSO}_4\cdot5\text{H}_2\text{O}" />** ergibt.
 
-<Chart
-  title={<>pH-Wert zweier Säuren bei zwei Konzentrationen</>}
-  bars="apart"
-  categories={["0,100 mol dm⁻³", "0,010 mol dm⁻³"]}
-  series={[
-    { label: "Salzsäure", mark: "bar", values: [1.0, 2.0] },
-    { label: "Ethansäure", mark: "bar", values: [2.87, 3.37] },
-  ]}
-  valueLabel="pH-Wert"
-  description={<>pH-Werte. Salzsäure: <InlineMath math="1{,}00" /> bei <InlineMath math="0{,}100\text{ mol dm}^{-3}" /> und <InlineMath math="2{,}00" /> bei <InlineMath math="0{,}010\text{ mol dm}^{-3}" />. Ethansäure: <InlineMath math="2{,}87" /> und <InlineMath math="3{,}37" />.</>}
+# Gesucht
+
+Die Masse des entstehenden Kupfer(II)-carbonats, das Volumen Kohlenstoffdioxid aus dem Filtrat bei Raumbedingungen und die prozentuale Ausbeute der Kristalle.
+
+# Lösung
+
+Stell dir <InlineMath math="24" /> Teebeutel und <InlineMath math="20" /> Tassen vor, ein Beutel pro Tasse. Zwanzig Beutel landen in Tassen, vier bleiben in der Schachtel. Die Kupferionen sind die Tassen und die Carbonationen die Teebeutel, also **bleibt das übrige Carbonat im Filtrat**, während der Niederschlag auf dem Filterpapier liegt.
+
+> Ist ein Niederschlag abfiltriert, enthält das Filtrat nur den gelösten Überschuss. Eine spätere Reaktion des Filtrats trifft also nie auf die ausgefällten Ionen.
+
+## Die Kupferionen gehen im Becherglas aus
+
+Die beiden Salze reagieren eins zu eins, und **von den Kupferionen gibt es weniger**:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cu}^{2+})&=0{,}400\times0{,}0500=0{,}0200\text{ mol}\\
+n(\text{CO}_3^{2-})&=0{,}600\times0{,}0400=0{,}0240\text{ mol}\\
+m(\text{CuCO}_3)&=0{,}0200\times123{,}5=2{,}47\text{ g}
+\end{aligned}" />
+
+Das Flussdiagramm verfolgt das Carbonat durch den Filter. Achte auf den Zweig, der im Filtrat bleibt.
+
+<Mermaid
+  title={<>Carbonat zwischen Filterpapier und Filtrat aufgeteilt</>}
+  description={<>Die Kupferionen nehmen <InlineMath math="20{,}0\text{ mmol}" /> Carbonat mit in den Niederschlag. Der Rest bleibt im Filtrat, und nur dieses Carbonat trifft je auf die Säure.</>}
+  chart={`
+    flowchart TD
+      N0["20,0 mmol Cu²⁺"]
+      N1["24,0 mmol CO₃²⁻"]
+      N2["20,0 mmol CuCO₃: 2,47 g"]
+      N3["4,00 mmol CO₃²⁻ im Filtrat"]
+      N4["4,00 mmol CO₂: 96,0 cm³"]
+      N5["20,0 mmol CuO"]
+      N6["Höchstens 20,0 mmol CuSO₄·5H₂O: 4,99 g"]
+      N0 --> N2
+      N1 --> N2
+      N1 --> N3
+      N3 --> N4
+      N2 --> N5
+      N5 --> N6
+  `}
 />
 
-- <InlineMath math="[\text{H}^+] = 10^{-2{,}87} = 0{,}00135\text{ mol dm}^{-3}" />.
-- Protolysierter Anteil: <InlineMath math="\dfrac{0{,}00135}{0{,}100} \times 100\,\% = 1{,}35\,\%" />.
+Nur **die gelösten <InlineMath math="4{,}00\text{ mmol}" /> Carbonat** erreichen die Säure, und ein Carbonation liefert ein Kohlenstoffdioxidmolekül:
 
-Salzsäure gleicher Konzentration hat den pH-Wert <InlineMath math="1{,}00" />, also <InlineMath math="[\text{H}^+] = 0{,}100\text{ mol dm}^{-3}" />: Sie ist vollständig protolysiert. Das ist der Unterschied zwischen starker und schwacher Säure.
+<BlockMath math="\begin{aligned}
+n(\text{CO}_2)&=0{,}0240-0{,}0200=0{,}00400\text{ mol}\\
+V(\text{CO}_2)&=0{,}00400\times24\,000=96{,}0\text{ cm}^3
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Der Koeffizient zwei in der Gleichung gehört zur Säure und nicht zum Gas.
 
-- <InlineMath math="2{,}87\,\%" /> **liest den pH-Wert selbst als Prozentwert**.
-- <InlineMath math="13{,}5\,\%" /> teilt durch <InlineMath math="0{,}0100" /> statt durch <InlineMath math="0{,}100" /> und nimmt die Konzentration der verdünnteren Lösung.
-- <InlineMath math="0{,}135\,\%" /> verliert einen Faktor <InlineMath math="10" /> und teilt durch <InlineMath math="1{,}00" /> statt durch <InlineMath math="0{,}100" />.
+## Dem Kupfer in die Kristalle folgen
+
+Erhitzen, Lösen und Kristallisieren behalten jedes Kupferatom, also **kann jedes Kupfer(II)-carbonat eine Kristalleinheit werden**:
+
+<BlockMath math="\begin{aligned}
+M_r(\text{CuSO}_4\cdot5\text{H}_2\text{O})&=63{,}5+32+64+5\times18=249{,}5\\
+m_{\max}&=0{,}0200\times249{,}5=4{,}99\text{ g}\\
+\frac{4{,}24}{4{,}99}\times100\%&=85{,}0\%
+\end{aligned}" />
+
+Die fünf Wassermoleküle zählen. Ohne sie läge die Obergrenze bei <InlineMath math="3{,}19\text{ g}" />, weniger als die Schülerin tatsächlich gewonnen hat.
+
+## Ergebnisse mit dem falschen Reaktanten
+
+- <InlineMath math="2{,}96\text{ g}" /> mit <InlineMath math="0\text{ cm}^3" /> und <InlineMath math="70{,}8\%" /> lässt **das gesamte Carbonat ausfallen**, wofür mehr Kupfer nötig wäre, als die Lösung lieferte.
+- <InlineMath math="48{,}0\text{ cm}^3" /> **teilt durch den Koeffizienten der Säure**, obwohl ein Carbonation ein Kohlenstoffdioxidmolekül liefert.
+- <InlineMath math="576\text{ cm}^3" /> schickt **das gesamte Carbonat zur Säure** und vergisst, dass der größte Teil im Niederschlag steckt.
+
+# Antwort
+
+Es entstehen **<InlineMath math="2{,}47\text{ g}" /> Kupfer(II)-carbonat**, das Filtrat liefert **<InlineMath math="96{,}0\text{ cm}^3" /> Kohlenstoffdioxid**, und die Kristalle ergeben **eine Ausbeute von <InlineMath math="85{,}0\%" />**.

@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Hukum Gas dan Suhu Mutlak",
+  description:
+    "Tekanan gas dalam model kinetik partikel, hukum Boyle, Charles, dan Gay-Lussac, nol mutlak dan skala kelvin, dengan hitungan tekanan suntikan dan ban.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kalor",
+};
+
+## Molekul dan Tekanan Gas
+
+Gas yang terkurung menimbulkan **tekanan gas** karena miliaran molekul yang bergerak cepat menumbuk dinding wadah setiap detik. Setiap tumbukan mendorong dinding, dan gaya total pada setiap meter persegi itulah tekanannya.
+
+Tekanan naik ketika molekul lebih sering atau lebih keras menumbuk dinding. Memampatkan gas ke ruang yang lebih kecil memperbanyak tumbukan, sedangkan memanaskannya mempercepat gerak molekul sehingga setiap tumbukan lebih keras.
+
+Tekanan diukur dalam pascal, dengan <InlineMath math="1\text{ Pa}" /> berarti gaya satu newton pada setiap meter persegi. Udara di sekitarmu menekan sekitar <InlineMath math="101\text{ kPa}" />, yaitu **tekanan atmosfer** di permukaan laut.
+
+## Tiga Hukum Gas
+
+Menahan satu besaran tetap menghubungkan tekanan <InlineMath math="P" />, volume <InlineMath math="V" />, dan suhu mutlak <InlineMath math="T" /> melalui **tiga hukum klasik**.
+
+| Hukum | Besaran tetap | Hubungan |
+| :--- | :--- | :--- |
+| Hukum Boyle | Suhu | Tekanan berbanding terbalik dengan volume |
+| Hukum Charles | Tekanan | Volume berbanding lurus dengan suhu kelvin |
+| Hukum Gay-Lussac | Volume | Tekanan berbanding lurus dengan suhu kelvin |
+
+<MathContainer>
+<BlockMath math="P_1 V_1 = P_2 V_2" />
+<BlockMath math="\frac{V_1}{T_1} = \frac{V_2}{T_2}" />
+<BlockMath math="\frac{P_1}{T_1} = \frac{P_2}{T_2}" />
+</MathContainer>
+
+Pilih salah satu dari tiga hukum gas, lalu ubah volume piston dan suhu pemanas di bawah untuk melihat laju tumbukan dinding dan tekanan pada pengukur berubah secara langsung.
+
+<GasLawThermalLab
+  title={<>Hukum Gas dan Tumbukan Molekul dalam Silinder</>}
+  description={
+    <>
+      Pilih hukum Boyle, Charles, atau Gay-Lussac lalu atur suhu atau volume
+      untuk menghubungkan tumbukan dinding mikroskopis dengan tekanan gas.
+    </>
+  }
+  laws={["boyle", "charles", "gayLussac"]}
+  temperature={{ min: 200, max: 600, value: 300 }}
+  volume={{ min: 1, max: 8, value: 4 }}
+  labels={{
+    law: "Hukum gas",
+    laws: {
+      boyle: {
+        name: "Hukum Boyle",
+        relation: <>Suhu tetap menjaga hasil kali tekanan dan volume selalu konstan.</>,
+      },
+      charles: {
+        name: "Hukum Charles",
+        relation: <>Tekanan tetap membuat volume berbanding lurus dengan suhu kelvin.</>,
+      },
+      gayLussac: {
+        name: "Hukum Gay-Lussac",
+        relation: <>Volume tetap membuat tekanan berbanding lurus dengan suhu kelvin.</>,
+      },
+    },
+    temperature: "Suhu gas",
+    volume: "Volume silinder",
+    constant: <>Dijaga tetap</>,
+    collisions: <>Laju tumbukan dinding</>,
+    pressure: <>Tekanan gas</>,
+    parts: {
+      piston: "Piston gerak",
+      cylinder: "Silinder gas",
+      gauge: "Manometer tekanan",
+      heater: "Alas pemanas",
+      molecules: "Molekul gas",
+    },
+    view: "Ruang silinder piston 3D berisi molekul gas bergerak, manometer tekanan, dan alas pemanas",
+  }}
+/>
+
+Memampatkan gas menjadi sepertiga volumenya pada suhu tetap melipattigakan **frekuensi tumbukan** per satuan luas dinding, sehingga tekanannya pun menjadi tiga kali.
+
+## Nol Mutlak dan Skala Kelvin
+
+Gambarkan volume gas terhadap suhu Celsius pada tekanan tetap, lalu perpanjang garis lurusnya ke belakang. Setiap gas ideal mencapai volume nol pada <InlineMath math="-273^\circ\text{C}" />, yang menetapkan **nol mutlak**, atau <InlineMath math="0\text{ K}" />.
+
+<BlockMath math="T = \theta + 273" />
+
+> Setiap rasio hukum gas wajib memakai suhu mutlak kelvin karena nol Celsius hanyalah titik beku air, bukan berhentinya gerak molekul.
+
+Geser pengatur suhu di bawah untuk membandingkan suhu Celsius, suhu kelvin, dan volume gas di sepanjang garis lurus Charles.
+
+<MathVisual
+  title={<>Hukum Charles dan Ekstrapolasi ke Nol Mutlak</>}
+  description={
+    <>
+      Volume gas dalam <InlineMath math="\text{cm}^3" /> terhadap suhu Celsius,
+      dengan garis putus-putus mencapai nol tepat di{" "}
+      <InlineMath math="-273^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -300, max: 120 }, y: { min: 0, max: 420 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0, max: 100, value: 27, step: 1, label: "c" },
+    ],
+    objects: [
+      { id: "extrapolation", kind: "function", appearance: "construction", formula: "x + 273", domain: { min: -273, max: 0 } },
+      { id: "measured", kind: "function", appearance: "primary", formula: "x + 273", domain: { min: 0, max: 100 } },
+      { id: "zero", kind: "point", appearance: "answer", at: { x: -273, y: 0 } },
+      { id: "state", kind: "marker", x: "c", y: "c + 273", appearance: "warning" },
+    ],
+    labels: [
+      { key: "zero", objectId: "zero", at: { x: -273, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "volume", formula: "c + 273" },
+      { key: "kelvin", formula: "c + 273" },
+    ],
+  }}
+  labels={{
+    c: <>Suhu <InlineMath math="\theta" /> (<InlineMath math="^\circ\text{C}" />)</>,
+    zero: <>Nol mutlak</>,
+    volume: <>Volume (<InlineMath math="\text{cm}^3" />)</>,
+    kelvin: <>Kelvin (<InlineMath math="\text{K}" />)</>,
+  }}
+/>
+
+Gas nyata mencair sebelum mencapai <InlineMath math="0\text{ K}" />, tetapi perpanjangan garis lurus itu menetapkan skala kelvin universal yang dipakai di seluruh termodinamika.
+
+Pada nol mutlak, partikel memiliki **energi kinetik sekecil mungkin**, sehingga tidak ada suhu yang lebih rendah dari <InlineMath math="0\text{ K}" />. Karena itu suhu dalam kelvin tidak pernah negatif.
+
+## Memakai Hukum Gas
+
+Setiap soal hukum gas dimulai dengan mencari besaran yang tetap, karena besaran itu menunjukkan hukum mana yang berlaku. Setelah itu ubah setiap suhu ke **kelvin** sebelum menyubstitusi, dan pakai satuan tekanan dan volume yang sama di kedua ruas persamaan.
+
+### Memampatkan Suntikan
+
+Sebuah suntikan tertutup berisi <InlineMath math="120\text{ cm}^3" /> udara pada <InlineMath math="100\text{ kPa}" />. Kamu menekan pengisapnya perlahan sehingga suhunya tetap, sampai volumenya <InlineMath math="40\text{ cm}^3" />.
+
+<BlockMath math="P_2 = \frac{P_1 V_1}{V_2} = \frac{(100)(120)}{40} = 300\text{ kPa}" />
+
+Sepertiga volume menghasilkan **tiga kali tekanan**, sesuai ramalan hukum Boyle.
+
+### Tekanan Ban Panas
+
+Udara di dalam ban yang kaku bertekanan <InlineMath math="150\text{ kPa}" /> pada <InlineMath math="27^\circ\text{C}" />, yaitu <InlineMath math="300\text{ K}" />. Setelah kendaraan melaju, udaranya menghangat menjadi <InlineMath math="127^\circ\text{C}" />, yaitu <InlineMath math="400\text{ K}" />.
+
+<BlockMath math="P_2 = \frac{P_1 T_2}{T_1} = \frac{(150)(400)}{300} = 200\text{ kPa}" />
+
+Jika keliru memakai Celsius, hasilnya menjadi <InlineMath math="706\text{ kPa}" />, dan kesalahan itu menunjukkan mengapa **konversi ke kelvin** selalu didahulukan.

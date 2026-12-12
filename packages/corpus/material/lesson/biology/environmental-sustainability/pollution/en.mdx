@@ -1,0 +1,136 @@
+export const metadata = {
+  title: "Five Kinds of Pollution",
+  description:
+    "Match five kinds of pollution to their sources and effects, explain acid rain and pesticide build up, and calculate oxygen loss in warm water and safe noise distances.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Environmental Sustainability",
+};
+
+## Pollution in Five Forms
+
+Forest clearing and the oxygen story of a polluted river come in [deforestation and water pollution](/en/subjects/biology/environmental-sustainability/deforestation-and-water-pollution). This page covers the **other kinds of pollution** and puts numbers on two of them.
+
+Water is one of five kinds of pollution. The table names the main source and the effect of each. Read each row as a cause and its result.
+
+| Pollution | Main sources | Effect on living things |
+| :--- | :--- | :--- |
+| Air | Vehicle and factory exhaust, open burning | Haze particles damage lungs, and sulfur dioxide and nitrogen oxides form acid rain |
+| Water | Sewage, farm runoff, factory effluent | High BOD, eutrophication, fish deaths |
+| Soil | Pesticides, heavy metals, leachate from rubbish dumps | Poisons build up along food chains and kill soil organisms |
+| Thermal | Hot cooling water from power stations and factories | Warm water holds less oxygen, so fish suffocate |
+| Noise | Construction, traffic, machines | Hearing loss, stress and disturbed sleep |
+
+## Acid Rain and Pesticides
+
+**Acid rain** forms when sulfur dioxide and nitrogen oxides dissolve in rain to make sulfuric and nitric acid. It lowers the pH of lakes and soil, harms leaves and wears away buildings.
+
+Pesticides in soil show a different danger: a poison that is not broken down passes from prey to predator and **becomes more concentrated at each step of the food chain**, so top predators carry the highest dose.
+
+> Air pollution does not stay where it starts. Wind carries sulfur dioxide and nitrogen oxides across borders, so acid rain can fall on a forest far from any factory.
+
+## Thermal Pollution
+
+Thermal pollution works through a physical fact: **warm water holds less dissolved oxygen** than cool water. Move the temperature slider and read the most oxygen fresh water can hold.
+
+<MathVisual
+  title={<>Warmer Water Holds Less Oxygen</>}
+  description={
+    <>
+      The most oxygen fresh water at sea level can dissolve, in mg/L, from{" "}
+      <InlineMath math="0^\circ\text{C}" /> to <InlineMath math="40^\circ\text{C}" />,
+      from the Benson and Krause equation that water laboratories use.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 16 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "w", min: 0, max: 40, value: 28, step: 1, label: "w" },
+    ],
+    objects: [
+      { id: "solubility", kind: "function", appearance: "primary", formula: "exp(-139.34411 + 157570.1/(x + 273.15) - 66423080/(x + 273.15)^2 + 12438000000/(x + 273.15)^3 - 862194900000/(x + 273.15)^4)", domain: { min: 0, max: 40 } },
+      { id: "river", kind: "marker", appearance: "answer", x: "w", y: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" },
+    ],
+    labels: [
+      { key: "river", objectId: "river", at: { x: "w", y: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "saturation", formula: "exp(-139.34411 + 157570.1/(w + 273.15) - 66423080/(w + 273.15)^2 + 12438000000/(w + 273.15)^3 - 862194900000/(w + 273.15)^4)" },
+    ],
+  }}
+  labels={{
+    w: <>Water temperature <InlineMath math="w" /> in <InlineMath math="^\circ\text{C}" /></>,
+    river: <>River water</>,
+    saturation: <>Most dissolved oxygen in mg/L</>,
+  }}
+/>
+
+A river at <InlineMath math="28^\circ\text{C}" /> can hold <InlineMath math="7.83\text{ mg/L}" /> of oxygen. Hot water from a power station warms it to <InlineMath math="32^\circ\text{C}" />, where it can hold only <InlineMath math="7.31\text{ mg/L}" />. Even though heat adds no foreign chemical, it still counts as pollution because losing <InlineMath math="0.52\text{ mg/L}" /> of oxygen while warmer fish breathe faster pushes aquatic life toward suffocation.
+
+## Noise Fades with Distance
+
+Noise is the one pollution you can measure with a phone. Its harm depends on **how loud the source is and how far away you stand**, so the same machine can be safe across the road and harmful right next to it.
+
+### A Pile Driver
+
+Noise fades with distance. From a small source in open air, the sound level drops by <InlineMath math="20\log r" /> decibels at <InlineMath math="r" /> metres, compared with its level at <InlineMath math="1" /> metre. Hearing can be damaged by <InlineMath math="85" /> decibels heard over a working day. Turn up the source and find where the level falls to that limit.
+
+<MathVisual
+  title={<>A Loud Machine Is Quieter Farther Away</>}
+  description={
+    <>
+      Sound level <InlineMath math="L = s - 20\log r" /> decibels at{" "}
+      <InlineMath math="r" /> metres, where <InlineMath math="s" /> is the level
+      at <InlineMath math="1" /> metre. The shaded zone is above{" "}
+      <InlineMath math="85" /> decibels.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 40, max: 120 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "s", min: 90, max: 115, value: 110, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "level", kind: "function", appearance: "primary", formula: "s - 20 log(x)", domain: { min: 1, max: 40 } },
+      { id: "loud", kind: "region", appearance: "warning", inequalities: ["y > 85", "y < 120", "x > 0", "x < 40"] },
+      { id: "limit", kind: "marker", appearance: "answer", x: "10^((s - 85)/20)", y: "85" },
+    ],
+    labels: [
+      { key: "limit", objectId: "limit", at: { x: "10^((s - 85)/20)", y: "85" }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "distance", formula: "10^((s - 85)/20)" },
+    ],
+  }}
+  labels={{
+    s: <>Level at <InlineMath math="1" /> metre <InlineMath math="s" /> in dB</>,
+    limit: <>Falls to <InlineMath math="85" /> dB</>,
+    distance: <>Distance to <InlineMath math="85" /> dB in metres</>,
+  }}
+/>
+
+Take a pile driver at <InlineMath math="110" /> decibels measured <InlineMath math="1" /> metre away. Set the level equal to <InlineMath math="85" /> and solve for <InlineMath math="r" />:
+
+<MathContainer>
+<BlockMath math="110 - 20\log r = 85" />
+<BlockMath math="\log r = \frac{25}{20} = 1.25 \quad\Rightarrow\quad r = 10^{1.25} = 17.8\text{ m}" />
+</MathContainer>
+
+Check by doubling: each time the distance doubles, the level falls by <InlineMath math="20\log 2 = 6.0" /> decibels rather than cutting the decibel reading in half. At <InlineMath math="16\text{ m}" />, four doublings from <InlineMath math="1\text{ m}" />, the level is <InlineMath math="110 - 24 = 86" /> decibels, just above the limit, so <InlineMath math="17.8\text{ m}" /> fits. Workers closer than that need **ear protection**.
+
+### A Generator
+
+A generator measures <InlineMath math="100" /> decibels at <InlineMath math="1" /> metre. **How far away** does its level fall to <InlineMath math="85" /> decibels?
+
+Set the level to <InlineMath math="85" /> decibels and solve:
+
+<MathContainer>
+<BlockMath math="100 - 20\log r = 85" />
+<BlockMath math="\log r = \frac{15}{20} = 0.75 \quad\Rightarrow\quad r = 10^{0.75} = 5.6\text{ m}" />
+</MathContainer>
+
+Verify by doubling: at <InlineMath math="4\text{ m}" />, two doublings, the level is <InlineMath math="100 - 12 = 88" /> decibels, and at <InlineMath math="8\text{ m}" /> it is <InlineMath math="82" />. The answer <InlineMath math="5.6\text{ m}" /> lies between them, as it should.

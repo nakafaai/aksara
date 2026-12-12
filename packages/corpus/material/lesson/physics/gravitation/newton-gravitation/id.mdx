@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Gravitasi Universal dan Berat",
+  description:
+    "Hukum gravitasi universal Newton, aturan kuadrat terbalik, kuat medan gravitasi di permukaan dan di atas planet, serta perbedaan berat dan massa.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Gravitasi",
+};
+
+## Gravitasi Universal Newton
+
+Jatuhkan sebuah batu, lalu lihat Bulan pada malam yang sama. Keduanya mengikuti **hukum gravitasi universal Newton**: setiap massa di alam semesta menarik setiap massa lain sepanjang garis yang menghubungkan pusat keduanya.
+
+<BlockMath math="F = \frac{G m_1 m_2}{r^2}" />
+
+Di sini <InlineMath math="G" /> bernilai <InlineMath math="6{,}67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}" />, <InlineMath math="m_1" /> dan <InlineMath math="m_2" /> adalah kedua massa dalam kilogram, dan <InlineMath math="r" /> adalah jarak antarpusat dalam meter. Karena <InlineMath math="G" /> sangat kecil, gravitasi baru terasa jika setidaknya satu benda berukuran planet.
+
+> Jarak gravitasi selalu diukur dari pusat setiap benda, bukan dari permukaan luarnya.
+
+Gaya ini selalu menarik dan tidak pernah menolak. Gaya bekerja pada kedua benda sekaligus, jadi batu menarik Bumi ke atas sama kuatnya dengan Bumi menarik batu ke bawah. Bumi hampir tidak bergerak karena massanya jauh lebih besar.
+
+## Aturan Kuadrat Terbalik
+
+Menggandakan jarak memotong tarikan menjadi seperempat, bukan setengah, karena penyebutnya mengkuadratkan <InlineMath math="r" />. Sifat **kuadrat terbalik** ini membuat gravitasi melemah cepat di dekat benda dan melemah lambat di tempat jauh. Geser pengatur jarak di bawah untuk melihat seberapa curam kurvanya turun.
+
+<MathVisual
+  title={<>Gaya Gravitasi terhadap Jarak</>}
+  description={
+    <>
+      Gaya gravitasi relatif dalam satuan <InlineMath math="F_0" />, yaitu gaya
+      pada jarak satu satuan.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4.2 }, y: { min: 0, max: 1.3 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "r", min: 1, max: 4, value: 2, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "force", kind: "function", appearance: "primary", formula: "1/x^2", domain: { min: 0.9, max: 4.2 } },
+      { id: "now", kind: "marker", x: "r", y: "1/r^2", appearance: "warning" },
+      { id: "drop", kind: "path", appearance: "reference", points: [{ x: "r", y: "0" }, { x: "r", y: "1/r^2" }] },
+    ],
+    readouts: [
+      { key: "ratio", formula: "1/r^2" },
+    ],
+  }}
+  labels={{
+    r: <>Jarak <InlineMath math="r" /></>,
+    ratio: <><InlineMath math="F / F_0" /></>,
+  }}
+/>
+
+Pada <InlineMath math="r = 3" />, rasionya sepersembilan, jadi tarikan <InlineMath math="36\text{ N}" /> turun menjadi <InlineMath math="4\text{ N}" />. Menurut **hukum ketiga Newton**, Bumi menarik Bulan dengan besar gaya yang persis sama dengan gaya Bulan pada Bumi.
+
+## Membandingkan Dua Tarikan
+
+Memasukkan angka ke dalam hukum ini menunjukkan betapa berbedanya gravitasi pada skala manusia dan skala planet. Massa Bumi <InlineMath math="5{,}97 \times 10^{24}\text{ kg}" />, massa Bulan <InlineMath math="7{,}35 \times 10^{22}\text{ kg}" />, dan jarak antarpusat keduanya <InlineMath math="3{,}84 \times 10^{8}\text{ m}" />.
+
+<BlockMath math="F = \frac{(6{,}67 \times 10^{-11})(5{,}97 \times 10^{24})(7{,}35 \times 10^{22})}{(3{,}84 \times 10^{8})^2} = 1{,}98 \times 10^{20}\text{ N}" />
+
+**Gaya yang sangat besar** itu menahan Bulan pada lintasan bulanannya mengelilingi Bumi. Dua siswa bermassa <InlineMath math="60\text{ kg}" /> yang berdiri berjarak <InlineMath math="1{,}0\text{ m}" /> hanya saling menarik dengan <InlineMath math="2{,}4 \times 10^{-7}\text{ N}" />, terlalu kecil untuk terasa dibandingkan gesekan di bawah sepatu mereka.
+
+## Kuat Medan Gravitasi
+
+Sebuah planet mengisi ruang di sekitarnya dengan **medan gravitasi**. Kuat medan <InlineMath math="g" /> di suatu titik adalah gaya pada setiap kilogram yang diletakkan di sana, jadi satuan <InlineMath math="\text{N kg}^{-1}" /> sama dengan <InlineMath math="\text{m s}^{-2}" />. Garis medannya mengarah ke pusat planet.
+
+### Gravitasi Permukaan
+
+Menyamakan berat benda dengan gaya gravitasi Newton menghapus massa benda itu sendiri, <InlineMath math="m" />, sehingga yang tersisa hanya **kuat medan** milik planet.
+
+<BlockMath math="g = \frac{GM}{r^2}" />
+
+Kuat medan hanya bergantung pada massa planet <InlineMath math="M" /> dan jarak <InlineMath math="r" /> dari pusatnya. Di permukaan Bumi, <InlineMath math="R" /> bernilai <InlineMath math="6{,}37 \times 10^{6}\text{ m}" /> dan <InlineMath math="g" /> bernilai <InlineMath math="9{,}81\text{ m s}^{-2}" />.
+
+### Gravitasi di Ketinggian
+
+Menjauh dari permukaan memperbesar <InlineMath math="r" />, jadi <InlineMath math="g" /> mengecil. Astronaut di Stasiun Luar Angkasa Internasional pada ketinggian <InlineMath math="400\text{ km}" /> masih merasakan <InlineMath math="8{,}69\text{ m s}^{-2}" />, hampir **sembilan puluh persen gravitasi permukaan**. Mereka melayang karena mereka dan stasiun sama-sama jatuh mengelilingi Bumi.
+
+Jauh lebih ke luar, pada jarak orbit Bulan, <InlineMath math="g" /> tinggal <InlineMath math="2{,}7 \times 10^{-3}\text{ m s}^{-2}" />. Medan yang lemah itu tetap cukup kuat untuk membelokkan lintasan Bulan menjadi **orbit tertutup** mengelilingi Bumi.
+
+### Gravitasi Planet Lain
+
+Mengubah massa dan jari-jari planet sekaligus memengaruhi gravitasi permukaan, kelajuan orbit, dan kecepatan lepas dengan cara berbeda. Bandingkan Bumi dengan planet yang memiliki **massa dua kali dan jari-jari dua kali Bumi** pada model berikut.
+
+<PlanetCompareLab
+  title={<>Perbandingan Gravitasi Permukaan Dua Planet</>}
+  description={
+    <>
+      Planet Z bermassa dua kali Bumi dan berjari-jari dua kali Bumi sehingga
+      gravitasi permukaannya tinggal separuh, sementara laju orbit permukaannya
+      tetap sama.
+    </>
+  }
+  labels={{
+    earthName: "Bumi",
+    escape: <>Kecepatan lepas</>,
+    gravity: <>Gravitasi permukaan</>,
+    orbit: <>Laju orbit dekat permukaan</>,
+    period: <>Periode orbit dekat permukaan</>,
+    planetName: "Planet Z",
+    viewLabel: "Bumi di sebelah Planet Z dengan massa dan jari-jari dua kali lipat",
+  }}
+  mass={2}
+  radius={2}
+/>
+
+Pada Planet Z, menggandakan <InlineMath math="M" /> dan <InlineMath math="R" /> memotong <InlineMath math="g" /> menjadi setengah karena jari-jari dikuadratkan di penyebut. Mars menunjukkan efek yang sama dengan data nyata, yaitu massa <InlineMath math="6{,}42 \times 10^{23}\text{ kg}" /> dan jari-jari <InlineMath math="3{,}39 \times 10^{6}\text{ m}" />.
+
+<BlockMath math="g = \frac{(6{,}67 \times 10^{-11})(6{,}42 \times 10^{23})}{(3{,}39 \times 10^{6})^2} = 3{,}73\text{ m s}^{-2}" />
+
+Gravitasi permukaan Mars sekitar **tiga puluh delapan persen** gravitasi Bumi, sesuai dengan massa dan jari-jarinya yang lebih kecil.
+
+## Massa dan Berat
+
+**Massa** mengukur banyaknya materi dalam suatu benda. Nilainya sama di mana pun dan diukur dalam kilogram. **Berat** adalah gaya gravitasi pada massa itu dan diukur dalam newton, jadi berat berubah mengikuti kuat medan setempat.
+
+<BlockMath math="W = mg" />
+
+Astronaut bermassa <InlineMath math="70\text{ kg}" /> memiliki berat <InlineMath math="687\text{ N}" /> di Bumi, <InlineMath math="261\text{ N}" /> di Mars, dan <InlineMath math="113\text{ N}" /> di Bulan, tempat <InlineMath math="g" /> bernilai <InlineMath math="1{,}62\text{ m s}^{-2}" />. Massanya tetap <InlineMath math="70\text{ kg}" /> di ketiga tempat itu.
+
+Neraca pegas meregang karena berat, jadi bacaannya akan turun di Bulan. **Neraca lengan** membandingkan dua berat dalam medan yang sama, jadi neraca ini memberi bacaan massa yang sama di planet mana pun.

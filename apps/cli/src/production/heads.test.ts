@@ -1,7 +1,7 @@
 import { NodeServices } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
+import type { ContentHead } from "@nakafa/aksara-contracts/release/head";
 import {
-  type ContentHead,
   ContentHeadSchema,
   canonicalizeContentHead,
   HeadPageSchema,
@@ -92,11 +92,10 @@ const collect = Effect.fn("test.heads.collect")(function* (
   streams: Effect.Success<ReturnType<typeof readBaseHeads>>
 ) {
   return Arr.fromIterable(
-    yield* Stream.runCollect(
-      Stream.concat(
-        Stream.concat(streams.article, streams.material),
-        streams.page
-      )
+    yield* streams.article.pipe(
+      Stream.concat(streams.material),
+      Stream.concat(streams.page),
+      Stream.runCollect
     )
   );
 });

@@ -100,9 +100,9 @@ export const readAcceptanceSettings = Effect.fn(
   const privateKeyPem = yield* fs
     .readFileString(privateKeyPath)
     .pipe(Effect.map(Redacted.make));
-  const publicKeyPem = yield* ed25519PublicKeyPem(
-    Redacted.value(privateKeyPem)
-  ).pipe(
+  const publicKeyPem = yield* privateKeyPem.pipe(
+    Redacted.value,
+    ed25519PublicKeyPem,
     Effect.mapError(() => new AcceptanceEnvironmentError({ reason: "signer" }))
   );
   const key = yield* Schema.decodeEffect(TrustedKeySchema)({

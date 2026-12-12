@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "Measuring Respiration Rate",
+  description:
+    "Read a respirometer with potassium hydroxide and water tubes, predict how the coloured drop moves, and turn its distance into a rate of oxygen uptake.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Cellular Respiration",
+};
+
+## Gas Balance of Respiration
+
+Oxygen is invisible, but a coloured liquid moves as soon as gas disappears from a sealed tube. A respirometer uses that movement to measure the rate of aerobic respiration through the **volume of oxygen taken in**.
+
+The reading rests on the **gas balance** of aerobic respiration: each glucose takes in six oxygen molecules and gives out six carbon dioxide molecules. Where that ratio comes from is worked through in [aerobic respiration](/en/subjects/biology/cellular-respiration/aerobic-respiration).
+
+> With carbon dioxide soaked up, a respirometer's drop moves only because oxygen is used, so the distance it travels measures the rate of respiration.
+
+## Reading a Respirometer
+
+The model shows two sealed boiling tubes side by side in one water bath, both holding germinating seeds on wire gauze. Under the gauze in the right tube, **potassium hydroxide** (<InlineMath math="\mathrm{KOH}" />) solution soaks up all the carbon dioxide the seeds give off.
+
+### Two Tubes Side by Side
+
+Because the carbon dioxide is soaked up right away, the gas in the right tube shrinks **only by the oxygen taken in**. Its red drop in the capillary creeps steadily towards the seeds.
+
+Under the gauze in the left tube is water, which does not soak up carbon dioxide. So its red drop moves only by the difference between the oxygen taken in and the carbon dioxide given off.
+
+Both tubes sit in one water bath so warm gas can't expand and push the drops falsely. A real experiment adds a control tube with no living seeds to catch any temperature or pressure drift.
+
+### Predicting the Drops
+
+Make a prediction before you play the model or move the time slider. In <InlineMath math="20" /> minutes, seeds oxidising glucose move the drop in the potassium hydroxide tube <InlineMath math="30\text{ mm}" />. **Where is the drop in the water tube** at minute <InlineMath math="20" />?
+
+<RespirometerLab
+  title={<>Two Respirometers with Germinating Seeds</>}
+  description={
+    <>
+      The same seeds over potassium hydroxide and over water, in one water
+      bath for <InlineMath math="20" /> minutes. Move the time and check your
+      prediction in both capillaries.
+    </>
+  }
+  oxygen={30}
+  carbonDioxide={30}
+  minutes={20}
+  labels={{
+    potash: <>Drop in the potassium hydroxide tube</>,
+    water: <>Drop in the water tube</>,
+    quotient: <>Respiratory quotient</>,
+    substrate: <>What the seeds break down</>,
+    substrates: {
+      fat: <>Fat</>,
+      protein: <>Protein</>,
+      carbohydrate: <>Carbohydrate</>,
+      anaerobic: <>Partly without oxygen</>,
+    },
+    time: "Time",
+    view: "Two respirometers holding seeds in a water bath",
+  }}
+/>
+
+The drop in the water tube **doesn't move**. For glucose, every six oxygen molecules taken in are swapped for six carbon dioxide molecules given off.
+
+Equal numbers of gas molecules at the same temperature and pressure take up equal volumes, so the gas lost and the gas gained cancel out:
+
+<BlockMath math="\Delta d = 30 - 30 = 0\text{ mm}" />
+
+Carbon dioxide given off divided by oxygen taken in is the **respiratory quotient** (<InlineMath math="\mathrm{RQ}" />). The readout in the model shows <InlineMath math="1.0" />, the typical value for carbohydrate.
+
+## Rate from the Capillary
+
+Now turn the potassium hydroxide reading into a rate. The missing gas fills the capillary like a thin rod, forming a **cylinder with the radius of the capillary bore**.
+
+The bore is <InlineMath math="1\text{ mm}" /> across, so its radius is <InlineMath math="0.5\text{ mm}" />. The cylinder is <InlineMath math="30\text{ mm}" /> long, the distance the drop moved:
+
+<MathContainer>
+<BlockMath math="V = \pi r^2 h = \pi \times 0.5^2 \times 30 = 7.5\pi \approx 23.6\text{ mm}^3" />
+<BlockMath math="\text{Rate} = \frac{7.5\pi\text{ mm}^3}{20\text{ min}} = 0.375\pi \approx 1.18\text{ mm}^3\text{ min}^{-1}" />
+</MathContainer>
+
+Check both the units and the final number before moving on:
+
+<BlockMath math="\text{mm}^2 \times \text{mm} = \text{mm}^3, \quad 0.375\pi \times 20 = 7.5\pi" />
+
+A volume divided by a time gives <InlineMath math="\text{mm}^3\text{ min}^{-1}" />, and multiplying back recovers the exact starting volume.
+
+## An Insect Respirometer
+
+Another common school respirometer uses the same idea with a small living animal, such as a cockroach, sitting on wire gauze above soda lime in a sealed boiling tube. A capillary leads out and dips straight down into coloured eosin dye.
+
+Because soda lime also soaks up carbon dioxide, **the eosin rises up the capillary** as the animal takes in oxygen. A second tube with soda lime and no animal acts as the control in the same water bath.
+
+The rate works the same way. If the eosin rises <InlineMath math="12\text{ mm}" /> in <InlineMath math="10" /> minutes up a capillary of radius <InlineMath math="0.5\text{ mm}" />, the oxygen taken in and the rate are:
+
+<MathContainer>
+<BlockMath math="V = \pi r^2 h = \pi \times 0.5^2 \times 12 = 3\pi \approx 9.4\text{ mm}^3" />
+<BlockMath math="\text{Rate} = \frac{3\pi\text{ mm}^3}{10\text{ min}} \approx 0.94\text{ mm}^3\text{ min}^{-1}" />
+</MathContainer>
+
+That is a little slower than the <InlineMath math="1.18\text{ mm}^3\text{ min}^{-1}" /> of the germinating seeds. Warming either water bath by a few degrees would speed both up, because the steps of respiration are **driven by enzymes**.

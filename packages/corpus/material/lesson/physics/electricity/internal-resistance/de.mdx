@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Quellenspannung und Innenwiderstand",
+  description:
+    "Erkläre, warum die Klemmenspannung einer Zelle bei Stromfluss sinkt, und bestimme Quellenspannung und Innenwiderstand aus einem Schaubild oder zwei Messungen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrizität",
+};
+
+## Energie aus der Zelle
+
+Die **Quellenspannung** <InlineMath math="U_0" /> ist die Energie, die eine Zelle jedem Coulomb Ladung mitgibt, das durch sie fließt. Echte Zellen haben außerdem einen **Innenwiderstand** <InlineMath math="R_i" />, deshalb geht ein Teil dieser Energie schon verloren, bevor die Ladung die Zelle verlässt:
+
+<BlockMath math="U = U_0 - I \cdot R_i, \qquad I = \frac{U_0}{R + R_i}" />
+
+Dabei ist <InlineMath math="U" /> die **Klemmenspannung** zwischen den Polen der Zelle und <InlineMath math="R" /> der Außenwiderstand. Das Schaubild und das Zellenlabor zeigen später, wie die Klemmenspannung mit wachsender Stromstärke sinkt und wie zwei Messungen <InlineMath math="U_0" /> und <InlineMath math="R_i" /> verraten.
+
+Quellenspannung und Spannung haben beide die Einheit Volt, beschreiben aber entgegengesetzte Aufgaben. Die Quellenspannung ist Energie, die die Zelle jedem Coulomb **mitgibt**. Die Spannung an einem Bauteil ist Energie, die jedes Coulomb dort **abgibt**.
+
+## Spannungsverlust in der Zelle
+
+Chemikalien und Elektroden in der Zelle hemmen den Strom wie ein kleiner Widerstand, der im Gehäuse versteckt ist. Jedes Coulomb verbraucht <InlineMath math="I \cdot R_i" /> Joule, um ihn zu durchqueren, und diese Energie heizt die Zelle, statt deinen Stromkreis zu erreichen. Das ist der **innere Spannungsabfall**.
+
+Bei offenem Schalter fließt kein Strom, also geht nichts verloren, und ein Voltmeter an den Polen zeigt die volle Quellenspannung. Sobald Strom fließt, sinkt die Anzeige unter <InlineMath math="U_0" />. Ändere Stromstärke, Quellenspannung und Innenwiderstand und verfolge die Klemmenspannung.
+
+<MathVisual
+  title={<>Klemmenspannung gegen Stromstärke</>}
+  description={
+    <>
+      Bei <InlineMath math="U_0 = 3{,}0\text{ V}" /> und{" "}
+      <InlineMath math="R_i = 0{,}5\ \Omega" /> bleiben bei{" "}
+      <InlineMath math="0{,}5\text{ A}" /> noch{" "}
+      <InlineMath math="2{,}75\text{ V}" /> an den Klemmen.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: 0, max: 4.5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "a", min: 1.5, max: 4.5, value: 3, step: 0.1, label: "a" },
+      { name: "b", min: 0.1, max: 2, value: 0.5, step: 0.1, label: "b" },
+      { name: "c", min: 0, max: 4, value: 0.5, step: 0.05, label: "c" },
+    ],
+    objects: [
+      { id: "terminal", kind: "function", appearance: "primary", formula: "a - b*x", domain: { min: 0, max: 4 } },
+      { id: "now", kind: "marker", x: "c", y: "a - b*c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "voltage", formula: "a - b*c" },
+      { key: "lost", formula: "b*c" },
+    ],
+  }}
+  labels={{
+    a: <>Quellenspannung <InlineMath math="U_0" /> in <InlineMath math="\text{V}" /></>,
+    b: <>Innenwiderstand <InlineMath math="R_i" /> in <InlineMath math="\Omega" /></>,
+    c: <>Stromstärke <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    voltage: <>Klemmenspannung in <InlineMath math="\text{V}" /></>,
+    lost: <>Spannungsabfall innen <InlineMath math="I \cdot R_i" /> in <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+Die Gerade zeigt die Gleichung der Klemmenspannung als Schaubild. Ihr Schnittpunkt mit der Spannungsachse ist **die Quellenspannung der Zelle**, und ihre Steigung ist <InlineMath math="-R_i" />. Bei <InlineMath math="0{,}5\text{ A}" /> verliert die Zelle <InlineMath math="0{,}25\text{ V}" />, übrig bleiben <InlineMath math="2{,}75\text{ V}" />.
+
+## Zwei Lasten verraten die Zelle
+
+Du kannst eine Zelle nicht öffnen und <InlineMath math="R_i" /> mit einem Messgerät abgreifen, aber **zwei Voltmeteranzeigen mit verschiedenen Außenwiderständen** reichen aus. Jede Anzeige liefert eine Gleichung mit den beiden Unbekannten <InlineMath math="U_0" /> und <InlineMath math="R_i" />.
+
+### Zweimal ablesen
+
+Im Labor zeigt das Voltmeter <InlineMath math="2{,}5\text{ V}" /> an einem <InlineMath math="5{,}0\ \Omega" />-Widerstand und <InlineMath math="2{,}0\text{ V}" /> an einem <InlineMath math="2{,}0\ \Omega" />-Widerstand. Schalte zwischen beiden Lasten um und beobachte, wie sich Stromstärke und Klemmenspannung gemeinsam ändern.
+
+<InternalResistanceLab
+  title={<>Quellenspannung und Innenwiderstand aus zwei Lasten</>}
+  description={
+    <>
+      Das Voltmeter zeigt <InlineMath math="2{,}5\text{ V}" /> an{" "}
+      <InlineMath math="5{,}0\ \Omega" /> und <InlineMath math="2{,}0\text{ V}" />{" "}
+      an <InlineMath math="2{,}0\ \Omega" />.
+    </>
+  }
+  labels={{
+    current: <>Stromstärke</>,
+    emf: <>Quellenspannung <InlineMath math="U_0" /></>,
+    internal: <>Innenwiderstand <InlineMath math="R_i" /></>,
+    resistor: "Außenwiderstand",
+    terminal: <>Klemmenspannung</>,
+    viewLabel: "Eine Zelle mit Außenwiderstand und Voltmeter",
+  }}
+  readings={[
+    { resistance: 5, voltage: 2.5 },
+    { resistance: 2, voltage: 2 },
+  ]}
+  trial={1}
+/>
+
+Der kleinere Widerstand zieht **mehr Strom und mehr inneren Spannungsabfall**, deshalb ist seine Klemmenspannung niedriger. Genau dieser Unterschied der Anzeigen trägt die Information über <InlineMath math="R_i" />.
+
+### Beide Unbekannten lösen
+
+Bestimme zuerst jede Stromstärke mit dem ohmschen Gesetz am Außenwiderstand, <InlineMath math="I = U/R" />:
+
+<BlockMath math="I_1 = \frac{2{,}5}{5{,}0} = 0{,}50\text{ A}, \qquad I_2 = \frac{2{,}0}{2{,}0} = 1{,}0\text{ A}" />
+
+Zusätzliche <InlineMath math="0{,}50\text{ A}" /> kosten zusätzliche <InlineMath math="0{,}50\text{ V}" /> innen, also folgen erst der Innenwiderstand und dann die Quellenspannung:
+
+<MathContainer>
+<BlockMath math="R_i = \frac{2{,}5 - 2{,}0}{1{,}0 - 0{,}50} = 1{,}0\ \Omega" />
+<BlockMath math="U_0 = U_1 + I_1 \cdot R_i = 2{,}5 + 0{,}50 \cdot 1{,}0 = 3{,}0\text{ V}" />
+</MathContainer>
+
+Prüfe mit der zweiten Anzeige: <InlineMath math="2{,}0 + 1{,}0 \cdot 1{,}0" /> ergibt ebenfalls <InlineMath math="3{,}0\text{ V}" />. Beide Lasten stimmen überein, also **beträgt die Quellenspannung <InlineMath math="3{,}0\text{ V}" /> und der Innenwiderstand <InlineMath math="1{,}0\ \Omega" />**.
+
+> Teilst du den Abfall der Klemmenspannung durch den Anstieg der Stromstärke, erhältst du den Innenwiderstand, und addierst du den inneren Spannungsabfall zu einer Anzeige, erhältst du die Quellenspannung.
+
+## Kurzschluss und heiße Zellen
+
+Welche Stromstärke kann diese Zelle höchstens liefern? Verbinde ihre Pole mit einem dicken Draht, dessen Widerstand fast null ist. Dann ist <InlineMath math="R = 0" />, und nur der Innenwiderstand begrenzt den Strom:
+
+<BlockMath math="I_{\text{max}} = \frac{U_0}{R_i} = \frac{3{,}0}{1{,}0} = 3{,}0\text{ A}" />
+
+Die ganze Energie wird jetzt **in der Zelle selbst** zu Wärme, deshalb wird eine kurzgeschlossene Batterie schnell heiß. Eine Autobatterie braucht einen sehr kleinen Innenwiderstand, weil der Anlasser für einen Moment Hunderte Ampere zieht.
+
+Versuch selbst noch ein Paar. Eine Zelle zeigt <InlineMath math="1{,}4\text{ V}" /> bei <InlineMath math="0{,}2\text{ A}" /> und <InlineMath math="1{,}2\text{ V}" /> bei <InlineMath math="0{,}6\text{ A}" />. Der Abfall um <InlineMath math="0{,}2\text{ V}" /> bei einem Anstieg um <InlineMath math="0{,}4\text{ A}" /> ergibt <InlineMath math="R_i = 0{,}5\ \Omega" />, und wenn du <InlineMath math="0{,}1\text{ V}" /> inneren Spannungsabfall wieder addierst, erhältst du <InlineMath math="U_0 = 1{,}5\text{ V}" />.

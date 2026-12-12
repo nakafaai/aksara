@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Deret Homolog Senyawa Karbon",
+  description:
+    "Kelompokkan senyawa karbon ke dalam deret homolog menurut rumus umum dan gugus fungsinya, ikuti kenaikan massa molar yang teratur, dan baca awalan nama senyawanya.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Senyawa Karbon",
+};
+
+## Karbon Membangun Keluarga
+
+Dari gas elpiji di kompor dapur sampai aroma harum buah pir matang, keragaman molekul organik lahir dari kemampuan karbon membentuk empat ikatan kovalen kuat dan merangkai rantai panjang. **Senyawa karbon** adalah senyawa yang mengandung karbon, sedangkan **hidrokarbon** hanya tersusun atas karbon dan hidrogen.
+
+Sebagian besar senyawa karbon berasal dari makhluk hidup atau bahan bakar fosil, sehingga disebut **senyawa organik**. Beberapa senyawa kecil, seperti karbon dioksida dan kalsium karbonat, berperilaku seperti mineral dan digolongkan sebagai **senyawa karbon anorganik**.
+
+## Satu Rumus Umum per Deret
+
+Ahli kimia mengelompokkan jutaan molekul organik ke dalam **deret homolog**, keluarga senyawa dengan rumus umum sama, **gugus fungsi** sama, dan selisih tepat satu unit <InlineMath math="\mathrm{CH_2}" /> antaranggota berurutan.
+
+| Deret homolog | Rumus umum | Gugus fungsi | Contoh |
+| :--- | :--- | :--- | :--- |
+| Alkana | <InlineMath math="\mathrm{C_nH_{2n+2}}" /> | Ikatan tunggal <InlineMath math="\mathrm{C{-}C}" /> | Etana, <InlineMath math="\mathrm{C_2H_6}" /> |
+| Alkena | <InlineMath math="\mathrm{C_nH_{2n}}" /> | Ikatan rangkap dua <InlineMath math="\mathrm{C{=}C}" /> | Etena, <InlineMath math="\mathrm{C_2H_4}" /> |
+| Alkuna | <InlineMath math="\mathrm{C_nH_{2n-2}}" /> | Ikatan rangkap tiga <InlineMath math="\mathrm{C{\equiv}C}" /> | Etuna, <InlineMath math="\mathrm{C_2H_2}" /> |
+| Alkohol | <InlineMath math="\mathrm{C_nH_{2n+1}OH}" /> | Hidroksil, <InlineMath math="\mathrm{-OH}" /> | Etanol, <InlineMath math="\mathrm{C_2H_5OH}" /> |
+| Asam karboksilat | <InlineMath math="\mathrm{C_nH_{2n+1}COOH}" /> | Karboksil, <InlineMath math="\mathrm{-COOH}" /> | Asam asetat, <InlineMath math="\mathrm{CH_3COOH}" /> |
+| Ester | <InlineMath math="\mathrm{C_nH_{2n+1}COOC_mH_{2m+1}}" /> | Karboksilat, <InlineMath math="\mathrm{-COO-}" /> | Etil asetat |
+
+> Setiap anggota satu deret homolog membawa gugus fungsi yang sama, jadi reaksi yang kamu pelajari pada satu anggota meramalkan reaksi seluruh keluarganya.
+
+## Massa Molar Naik Teratur
+
+Setiap langkah naik dalam satu deret homolog menyisipkan satu gugus <InlineMath math="\mathrm{CH_2}" />, menambah **massa molar** tepat <InlineMath math="14\ \text{g/mol}" />. Langkah yang tetap ini mengubah setiap deret menjadi sebuah garis lurus.
+
+### Tiga Garis Hidrokarbon
+
+Semua deret hidrokarbon menanjak dengan laju per karbon yang sama, sehingga garis massa molarnya **berjalan sejajar**. Ketiganya hanya terpisah oleh dua atom hidrogen dari alkana (<InlineMath math="14n + 2" />) ke alkena (<InlineMath math="14n" />) lalu alkuna (<InlineMath math="14n - 2" />). Seberapa jauh jarak ketiga keluarga itu? Geser nilai <InlineMath math="n" /> di bawah untuk memantaunya.
+
+<MathVisual
+  title={<>Massa Molar Alkana, Alkena, dan Alkuna</>}
+  description={
+    <>
+      Alkana <InlineMath math="14n + 2" />, alkena <InlineMath math="14n" />, dan
+      alkuna <InlineMath math="14n - 2" />, dalam <InlineMath math="\text{g/mol}" />.
+      Untuk <InlineMath math="n = 6" />, heksana bermassa molar{" "}
+      <InlineMath math="86" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 2, max: 10, value: 6, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alkane", kind: "function", appearance: "primary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "secondary", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alkane-now", kind: "marker", x: "n", y: "14n + 2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+      { key: "alkyne-mass", formula: "14n - 2" },
+    ],
+  }}
+  labels={{
+    n: <>Jumlah karbon <InlineMath math="n" /></>,
+    "alkane-mass": <>Massa molar alkana</>,
+    "alkene-mass": <>Massa molar alkena</>,
+    "alkyne-mass": <>Massa molar alkuna</>,
+  }}
+/>
+
+Aturan linear ini mempercepat perhitungan rumus secara langsung. Untuk oktana (<InlineMath math="n = 8" />), substitusi ke <InlineMath math="\mathrm{C_nH_{2n+2}}" /> memberi <InlineMath math="\mathrm{C_8H_{18}}" />, dan penjumlahan atom maupun rumus pintas linear sama-sama menghasilkan massa molar identik:
+
+<MathContainer>
+<BlockMath math="M(\mathrm{C_8H_{18}}) = 8 \times 12 + 18 \times 1 = 114\ \text{g/mol}" />
+<BlockMath math="14(8) + 2 = 114\ \text{g/mol}" />
+</MathContainer>
+
+### Alkohol Lebih Tinggi
+
+Mengganti satu atom hidrogen pada alkana dengan **gugus hidroksil**, <InlineMath math="\mathrm{-OH}" />, mempertahankan jumlah atom hidrogen sambil menyisipkan satu atom oksigen bermassa <InlineMath math="16\ \text{g/mol}" />. Oleh sebab itu, alkohol mengikuti <InlineMath math="14n + 18" />. Apakah selisihnya berubah saat rantai memanjang? Ubah <InlineMath math="n" /> dari <InlineMath math="1" /> sampai <InlineMath math="10" /> di bawah untuk membandingkan alkohol dengan alkana dan alkena.
+
+<MathVisual
+  title={<>Pergeseran Massa Molar dari Alkena dan Alkana ke Alkohol</>}
+  description={
+    <>
+      Alkohol <InlineMath math="14n + 18" />, alkana <InlineMath math="14n + 2" />,
+      dan alkena <InlineMath math="14n" /> dalam <InlineMath math="\text{g/mol}" />{" "}
+      untuk jumlah karbon <InlineMath math="1" /> sampai <InlineMath math="10" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 10 }, y: { min: 0, max: 170 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 1, max: 10, value: 4, step: 1, label: "n" },
+    ],
+    objects: [
+      { id: "alcohol", kind: "function", appearance: "primary", formula: "14x + 18", domain: { min: 1, max: 10 } },
+      { id: "alkane", kind: "function", appearance: "secondary", formula: "14x + 2", domain: { min: 1, max: 10 } },
+      { id: "alkene", kind: "function", appearance: "reference", formula: "14x", domain: { min: 2, max: 10 } },
+      { id: "alcohol-now", kind: "marker", x: "n", y: "14n + 18", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "alcohol-mass", formula: "14n + 18" },
+      { key: "alkane-mass", formula: "14n + 2" },
+      { key: "alkene-mass", formula: "14n" },
+    ],
+  }}
+  labels={{
+    n: <>Jumlah karbon <InlineMath math="n" /></>,
+    "alcohol-mass": <>Massa molar alkohol</>,
+    "alkane-mass": <>Massa molar alkana</>,
+    "alkene-mass": <>Massa molar alkena</>,
+  }}
+/>
+
+Jarak vertikal antara garis alkohol dan garis alkana tetap <InlineMath math="16\ \text{g/mol}" /> saat rantai memanjang. Tiap anggota tetap naik sebesar satu langkah <InlineMath math="\mathrm{CH_2}" />, sedangkan gugus fungsinya menentukan pergeseran vertikalnya.
+
+## Awalan Menghitung Karbon
+
+Nama sistematis memberi tahu struktur sebelum kamu menggambarnya. **Awalan** menghitung atom karbon pada rantai terpanjang, dan **akhiran** menunjukkan deret homolognya, seperti -ana, -ena, -ol, atau asam -oat.
+
+| Atom karbon | Awalan | Alkana | Alkohol |
+| :--- | :--- | :--- | :--- |
+| <InlineMath math="1" /> | met- | Metana | Metanol |
+| <InlineMath math="2" /> | et- | Etana | Etanol |
+| <InlineMath math="3" /> | prop- | Propana | Propanol |
+| <InlineMath math="4" /> | but- | Butana | Butanol |
+| <InlineMath math="5" /> | pent- | Pentana | Pentanol |
+| <InlineMath math="6" /> | heks- | Heksana | Heksanol |
+
+Baca nama asam propanoat dengan tabel ini. Awalan prop- berarti tiga atom karbon, dan akhirannya menunjukkan deret asam karboksilat, jadi rumusnya pasti <InlineMath math="\mathrm{C_2H_5COOH}" />. Cek dengan rumus umum memakai <InlineMath math="n = 2" /> untuk rantai yang terikat pada gugus karboksil.

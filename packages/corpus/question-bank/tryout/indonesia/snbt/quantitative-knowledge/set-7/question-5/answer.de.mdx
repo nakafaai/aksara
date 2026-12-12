@@ -1,6 +1,20 @@
-Die Anzahl der Nullen am rechten Ende einer Zahl ist gleich der Anzahl der Faktoren <InlineMath math="10" /> in ihr. Jeder Faktor <InlineMath math="10" /> braucht ein Paar aus einem Faktor <InlineMath math="2" /> und einem Faktor <InlineMath math="5" />, also ist **die Zahl der Endnullen die kleinere der beiden Anzahlen von Faktoren <InlineMath math="2" /> und Faktoren <InlineMath math="5" />**. Addieren und Subtrahieren verändern diese Faktoren, deshalb musst du beide Zahlen zuerst faktorisieren.
+# Gegeben
 
-# Beide Zahlen faktorisieren
+Das Symbol <InlineMath math="Z(N)" /> bedeutet **die Anzahl der aufeinanderfolgenden Nullen am rechten Ende** von <InlineMath math="N" />. Verglichen werden <InlineMath math="P=Z(26!-25!)" /> und <InlineMath math="Q=Z(34!+35!)" />, die Fakultäten darin werden also **addiert oder subtrahiert, nicht multipliziert**.
+
+# Gesucht
+
+Die richtige Beziehung zwischen <InlineMath math="P" /> und <InlineMath math="Q" />.
+
+# Lösung
+
+> Die Endnullen lassen sich nicht an der größten Fakultät allein ablesen. Sobald der gemeinsame Faktor ausgeklammert ist, bringt der Rest <InlineMath math="25" /> in <InlineMath math="P" /> zwei zusätzliche Faktoren <InlineMath math="5" /> mit.
+
+Die Anzahl der Nullen am rechten Ende einer Zahl ist gleich der Anzahl der Faktoren <InlineMath math="10" /> in ihr. Jeder Faktor <InlineMath math="10" /> braucht ein Paar aus einem Faktor <InlineMath math="2" /> und einem Faktor <InlineMath math="5" />, also ist **die Zahl der Endnullen die kleinere der beiden Anzahlen von Faktoren <InlineMath math="2" /> und Faktoren <InlineMath math="5" />**.
+
+Addieren und Subtrahieren verändern diese Faktoren, deshalb musst du beide Zahlen zuerst faktorisieren.
+
+## Beide Zahlen faktorisieren
 
 Zieh die kleinere Fakultät als gemeinsamen Faktor heraus. Das geht, weil <InlineMath math="26!=26\times25!" /> und <InlineMath math="35!=35\times34!" /> gilt.
 
@@ -11,7 +25,7 @@ Zieh die kleinere Fakultät als gemeinsamen Faktor heraus. Das geht, weil <Inlin
 
 **Der Faktor <InlineMath math="25=5^2" /> bringt zwei zusätzliche Faktoren <InlineMath math="5" />**, während <InlineMath math="36=2^2\times3^2" /> überhaupt keinen Faktor <InlineMath math="5" /> hinzufügt.
 
-# Fünfen und Zweien zählen
+## Fünfen und Zweien zählen
 
 Die Anzahl der Faktoren <InlineMath math="5" /> in <InlineMath math="n!" /> liefert die **Formel von Legendre**: die Anzahl der Vielfachen von <InlineMath math="5" />, plus die Anzahl der Vielfachen von <InlineMath math="25" /> und so weiter. Für Faktoren <InlineMath math="2" /> geht es genauso.
 
@@ -38,8 +52,12 @@ Das Diagramm vergleicht die Faktoren <InlineMath math="2" /> und <InlineMath mat
   valueLabel="Anzahl der Faktoren"
 />
 
-# Die Falle der schnellen Schätzung
+Vergleiche nur die Balken für den Faktor <InlineMath math="5" />, weil sie bei beiden Zahlen die kürzeren sind. **Der Balken <InlineMath math="8" /> bei <InlineMath math="P" /> ist höher als der Balken <InlineMath math="7" /> bei <InlineMath math="Q" />**, obwohl der Balken für den Faktor <InlineMath math="2" /> bei <InlineMath math="Q" /> viel höher ist.
+
+## Die Falle der schnellen Schätzung
 
 Eine schnelle Schätzung schaut oft nur auf die größte Fakultät. Die Fakultät <InlineMath math="26!" /> endet auf <InlineMath math="5+1=6" /> Nullen und <InlineMath math="35!" /> auf <InlineMath math="7+1=8" /> Nullen, damit sieht es nach <InlineMath math="Q>P" /> aus. Wenn du nur <InlineMath math="P" /> richtig faktorisierst, erhältst du <InlineMath math="8" /> gegen <InlineMath math="8" /> und bist versucht, <InlineMath math="P=Q" /> zu wählen. **Beide Zahlen müssen faktorisiert werden**, und jede hat einen festen Wert, also reichen die Angaben aus.
 
-Die richtige Beziehung ist also <InlineMath math="P>Q" />, denn <InlineMath math="P=8" /> und <InlineMath math="Q=7" />.
+# Antwort
+
+**Die Zahl <InlineMath math="26!-25!" /> endet auf <InlineMath math="8" /> Nullen und <InlineMath math="34!+35!" /> auf <InlineMath math="7" />, also gilt <InlineMath math="P>Q" />**.

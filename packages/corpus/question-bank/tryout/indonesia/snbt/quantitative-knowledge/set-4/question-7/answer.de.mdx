@@ -1,6 +1,22 @@
-Jeder nachschreibende Schüler fügt einen Wert hinzu, der gleich dem Median ist. Die Daten häufen sich also in der Mitte, und der Interquartilsabstand wird kleiner. Aber **die Quartile verschieben sich nur bei bestimmten Schritten**, weil die Regel für die Hälften davon abhängt, ob die Anzahl der Daten gerade oder ungerade ist. Der Plan: Berechne den Interquartilsabstand für jede Anzahl <InlineMath math="k" /> von Nachschreibern, bis er zum ersten Mal unter <InlineMath math="6" /> fällt.
+# Gegeben
 
-# Der ursprüngliche Median
+Es gibt <InlineMath math="11" /> Testergebnisse: <InlineMath math="15, 31, 4, 18, 1, 33, 12, 16, 3, 30, 13" />. Jeder Nachschreiber **bekommt genau den Median der ursprünglichen Daten**.
+
+Die Quartile sind die Mediane der unteren und der oberen Hälfte, und **bei einer ungeraden Anzahl gehört der mittlere Wert zu keiner Hälfte**. Ziel ist ein Interquartilsabstand **kleiner als <InlineMath math="6" />**.
+
+# Gesucht
+
+Die kleinste Anzahl an Nachschreibern, bei der der Interquartilsabstand der neuen Daten kleiner als <InlineMath math="6" /> ist.
+
+# Lösung
+
+> Die Bedingung kleiner als <InlineMath math="6" /> ist streng, ein Interquartilsabstand von genau <InlineMath math="6" /> reicht also noch nicht, und du brauchst weitere Nachschreiber.
+
+Jeder nachschreibende Schüler fügt einen Wert hinzu, der gleich dem Median ist. Die Daten häufen sich also in der Mitte, und der Interquartilsabstand wird kleiner. Aber **die Quartile verschieben sich nur bei bestimmten Schritten**, weil die Regel für die Hälften davon abhängt, ob die Anzahl der Daten gerade oder ungerade ist.
+
+Der Plan: Berechne den Interquartilsabstand für jede Anzahl <InlineMath math="k" /> von Nachschreibern, bis er zum ersten Mal unter <InlineMath math="6" /> fällt.
+
+## Der ursprüngliche Median
 
 Sortiere zuerst die Daten.
 
@@ -8,7 +24,7 @@ Sortiere zuerst die Daten.
 
 Der <InlineMath math="6" />. Wert steht in der Mitte, also **ist der Median <InlineMath math="15" />**. Jeder Nachschreiber fügt einen Wert <InlineMath math="15" /> hinzu.
 
-# Quartile für jede Anzahl von Nachschreibern
+## Quartile für jede Anzahl von Nachschreibern
 
 Die neue Anzahl der Daten ist <InlineMath math="n=11+k" />. Ist <InlineMath math="n" /> gerade, hat jede Hälfte <InlineMath math="\tfrac{n}{2}" /> Werte. Ist <InlineMath math="n" /> ungerade, wird zuerst der mittlere Wert entfernt, und jede Hälfte hat <InlineMath math="\tfrac{n-1}{2}" /> Werte.
 
@@ -23,7 +39,7 @@ Die neue Anzahl der Daten ist <InlineMath math="n=11+k" />. Ist <InlineMath math
 
 Schau dir das Muster an: Von <InlineMath math="k=3" /> zu <InlineMath math="k=4" /> landet der neue Wert genau in der Mitte und **wird aus beiden Hälften herausgelassen**, also ändern sich die Quartile nicht. Bei <InlineMath math="k=5" /> hat die untere Hälfte <InlineMath math="8" /> Werte, und ihr Quartil ist <InlineMath math="\tfrac{12+13}{2}=12{,}5" />. Die obere Hälfte ist <InlineMath math="15,15,15,16,18,30,31,33" />, also ist das obere Quartil <InlineMath math="\tfrac{16+18}{2}=17" />.
 
-# Die Schwelle unter sechs
+## Die Schwelle unter sechs
 
 Ein Interquartilsabstand von <InlineMath math="6" /> bei <InlineMath math="k=3" /> und <InlineMath math="k=4" /> **liegt noch nicht unter <InlineMath math="6" />**, weil die Bedingung streng ist. Der erste Wert, der passt, ist <InlineMath math="4{,}5" /> bei <InlineMath math="k=5" />.
 
@@ -41,8 +57,14 @@ Das Diagramm zeigt den Interquartilsabstand für jede Anzahl von Nachschreibern.
   valueLabel="Interquartilsabstand"
 />
 
-# Die anderen Antworten prüfen
+Die Balken für <InlineMath math="k=3" /> und <InlineMath math="k=4" /> sind gleich hoch, der vierte Nachschreiber verschiebt die Quartile also gar nicht. Der fünfte macht die Anzahl gerade, deshalb **bekommt jede Hälfte einen zusätzlichen Wert <InlineMath math="15" />**, und der Balken fällt endlich unter die Linie.
 
-Die Antwort <InlineMath math="3" /> liest die Bedingung als **höchstens <InlineMath math="6" />**, gefragt ist aber weniger als <InlineMath math="6" />. Die Antwort <InlineMath math="4" /> nimmt bei <InlineMath math="n=15" /> den mittleren Wert in beide Hälften auf, obwohl die Regel ihn herauslässt. Die Antwort <InlineMath math="6" /> entfernt bei gerader Anzahl zwei mittlere Werte, obwohl diese Regel nur bei ungerader Anzahl gilt. Die Antwort <InlineMath math="16" /> ist die Gesamtzahl der Daten bei <InlineMath math="k=5" />, nicht die Anzahl der Nachschreiber.
+## Die anderen Antworten prüfen
 
-Also braucht es mindestens <InlineMath math="5" /> Nachschreiber.
+Die Antwort <InlineMath math="3" /> liest die Bedingung als **höchstens <InlineMath math="6" />**, gefragt ist aber weniger als <InlineMath math="6" />. Die Antwort <InlineMath math="4" /> nimmt bei <InlineMath math="n=15" /> den mittleren Wert in beide Hälften auf, obwohl die Regel ihn herauslässt.
+
+Die Antwort <InlineMath math="6" /> entfernt bei gerader Anzahl zwei mittlere Werte, obwohl diese Regel nur bei ungerader Anzahl gilt. Die Antwort <InlineMath math="16" /> ist die Gesamtzahl der Daten bei <InlineMath math="k=5" />, nicht die Anzahl der Nachschreiber.
+
+# Antwort
+
+**Es braucht mindestens <InlineMath math="5" /> Nachschreiber, denn erst dann sinkt der Interquartilsabstand auf <InlineMath math="4{,}5" />**.

@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Volume Molar Gas dan Konsentrasi",
+  description:
+    "Gunakan volume molar gas pada STP dan RTP, bandingkan volume gas yang bereaksi, serta hitung konsentrasi dan pengenceran larutan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Konsep Mol, Rumus Kimia, dan Persamaan Reaksi",
+};
+
+## Volume Molar Gas
+
+Molekul gas melesat bebas dengan ruang kosong sangat lebar di antara mereka, jadi ukuran tiap molekul nyaris tidak memengaruhi ruang total yang ditempati gas. Akibatnya, pada suhu dan tekanan yang sama, satu mol **gas apa pun** menempati volume persis sama. Nilai tetap ini disebut **volume molar**, <InlineMath math="V_m" />: <InlineMath math="22{,}4\ \text{dm}^3\text{ mol}^{-1}" /> pada suhu dan tekanan standar (STP) dan <InlineMath math="24{,}0\ \text{dm}^3\text{ mol}^{-1}" /> pada suhu dan tekanan kamar (RTP).
+
+Satu batas penting: volume molar berlaku **hanya untuk gas**, bukan padatan atau cairan yang partikelnya berhimpitan rapat. Ganti antara STP dan RTP pada silinder gas di bawah dan geser jumlah molnya untuk melihat piston terangkat.
+
+<AvogadroGasVolumeLab
+  title={<>Volume Molar Gas dalam Silinder Piston Bergerak</>}
+  description={
+    <>
+      Ubah kondisi antara STP dan RTP lalu atur jumlah mol gas. Amati piston
+      naik teratur saat lebih banyak molekul gas masuk ke silinder.
+    </>
+  }
+  conditions={["stp", "rtp"]}
+  moles={{ min: 0.25, max: 4, value: 1 }}
+  labels={{
+    condition: "Pilih kondisi gas",
+    conditions: {
+      stp: {
+        molarVolume: <InlineMath math="22{,}4\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "STP",
+      },
+      rtp: {
+        molarVolume: <InlineMath math="24{,}0\ \mathrm{dm^3\,mol^{-1}}" />,
+        name: "RTP",
+      },
+    },
+    gasVolume: <>Volume gas <InlineMath math="V" /></>,
+    moles: "Jumlah mol",
+    particleCount: <>Jumlah partikel <InlineMath math="N" /></>,
+    parts: {
+      piston: "Piston bergerak",
+      cylinder: "Silinder berskala",
+      gasParticles: "Partikel gas",
+      volumeScale: "Skala volume",
+      thermometer: "Termometer",
+    },
+    view: "Silinder volume gas Avogadro",
+  }}
+/>
+
+Entah silinder berisi gas hidrogen ringan atau karbon dioksida berat, mengatur penggeser ke <InlineMath math="1\ \text{mol}" /> mengangkat piston ke tanda skala yang persis sama pada tiap suhu.
+
+## Volume dan Massa Sekaligus
+
+Bandingkan kedua garis lurusnya secara langsung di bawah. Keduanya lewat titik asal, dan garis RTP yang lebih hangat **sedikit lebih curam** daripada STP.
+
+<MathVisual
+  title={<>Volume Gas terhadap Jumlah Mol</>}
+  description={
+    <>
+      Garis atas menunjukkan <InlineMath math="V = 24n" /> pada keadaan kamar
+      dan garis bawah menunjukkan <InlineMath math="V = 22{,}4n" /> pada STP,
+      dengan <InlineMath math="V" /> dalam liter.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2.2 }, y: { min: 0, max: 52 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 0, max: 2, value: 0.25, step: 0.05, label: "n" },
+    ],
+    objects: [
+      { id: "room", kind: "function", appearance: "primary", formula: "24x", domain: { min: 0, max: 2 } },
+      { id: "standard", kind: "function", appearance: "secondary", formula: "22.4x", domain: { min: 0, max: 2 } },
+      { id: "now", kind: "marker", x: "n", y: "24n", appearance: "warning" },
+    ],
+    labels: [
+      { key: "room", objectId: "room", at: { x: 2, y: 48 }, placement: "left" },
+      { key: "standard", objectId: "standard", at: { x: 2, y: 44.8 }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "room-volume", formula: "24n" },
+      { key: "standard-volume", formula: "22.4n" },
+    ],
+  }}
+  labels={{
+    n: <>Jumlah mol <InlineMath math="n" /></>,
+    room: <>Keadaan kamar</>,
+    standard: <>STP</>,
+    "room-volume": <>Volume pada keadaan kamar dalam L</>,
+    "standard-volume": <>Volume pada STP dalam L</>,
+  }}
+/>
+
+Cek satu titik pada grafik saat <InlineMath math="n = 0{,}25\ \text{mol}" /> karbon dioksida pada keadaan kamar. Kalikan mol dengan volume molar untuk volume dan dengan massa molar untuk massa:
+
+<MathContainer>
+<BlockMath math="V = nV_m = 0{,}25 \times 24 = 6{,}0\ \text{L}" />
+<BlockMath math="m = nM = 0{,}25 \times 44 = 11\ \text{g}" />
+</MathContainer>
+
+Angka model cocok tepat di <InlineMath math="6{,}0\ \text{L}" />, menghubungkan volume gas dan massa secara rapi lewat mol.
+
+## Volume Gas yang Sama
+
+Karena satu mol setiap gas menempati volume yang sama, **volume gas bereaksi dengan perbandingan yang sama seperti mol** jika diukur pada suhu dan tekanan yang sama. Pada sintesis amonia:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightarrow 2\mathrm{NH_3(g)}" />
+
+Jadi <InlineMath math="10\ \text{mL}" /> nitrogen memerlukan <InlineMath math="30\ \text{mL}" /> hidrogen dan membentuk <InlineMath math="20\ \text{mL}" /> amonia. Volume molar saling menghilangkan, sehingga volume gas bisa dibandingkan secara langsung.
+
+Cara singkat yang sama berlaku untuk pembakaran metana:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+Pada suhu kamar air mengembun menjadi cairan, sehingga <InlineMath math="50\ \text{mL}" /> metana memakai <InlineMath math="100\ \text{mL}" /> oksigen dan hanya menyisakan <InlineMath math="50\ \text{mL}" /> gas karbon dioksida.
+
+## Konsentrasi Larutan
+
+Untuk zat terlarut, jumlah mol diperoleh dari **konsentrasi**, yaitu jumlah zat terlarut dalam setiap liter larutan. Di sini <InlineMath math="c" /> dalam <InlineMath math="\text{mol/L}" /> dan <InlineMath math="V" /> harus dalam <InlineMath math="\text{L}" />, jadi bagi volume dalam <InlineMath math="\text{mL}" /> dengan <InlineMath math="1000" /> lebih dulu:
+
+<BlockMath math="c = \frac{n}{V}" />
+
+### Membuat Larutan
+
+Larutkan <InlineMath math="4{,}0\ \text{g}" /> natrium hidroksida, <InlineMath math="\mathrm{NaOH}" /> dengan <InlineMath math="M = 40\ \text{g/mol}" />, lalu encerkan sampai <InlineMath math="250\ \text{mL}" />:
+
+<MathContainer>
+<BlockMath math="n = \frac{4{,}0}{40} = 0{,}10\ \text{mol}" />
+<BlockMath math="c = \frac{0{,}10}{0{,}250} = 0{,}40\ \text{mol/L}" />
+</MathContainer>
+
+Kalikan dengan massa molar <InlineMath math="40" />, maka larutan yang sama memiliki **konsentrasi massa** <InlineMath math="16\ \text{g/L}" />.
+
+Siapkan larutan seperti ini dalam **labu ukur**: larutkan padatan dalam sedikit air lebih dulu, tuang ke dalam labu, lalu tambahkan air tepat sampai tanda batas agar volume akhirnya diketahui dengan teliti.
+
+### Mengencerkan Larutan
+
+Penambahan air mengubah volume tetapi **tidak mengubah jumlah mol** zat terlarut, sehingga jumlah mol sebelum dan sesudah pengenceran sama:
+
+<BlockMath math="c_1 V_1 = c_2 V_2" />
+
+Encerkan <InlineMath math="25{,}0\ \text{mL}" /> asam klorida dengan <InlineMath math="c = 2{,}0\ \text{mol/L}" /> sampai <InlineMath math="250\ \text{mL}" />:
+
+<BlockMath math="c_2 = \frac{2{,}0 \times 25{,}0}{250} = 0{,}20\ \text{mol/L}" />
+
+Volume sepuluh kali lipat memberi konsentrasi sepersepuluhnya. Karena itu satu larutan induk dapat dipakai untuk banyak percobaan, sebab sebagian larutan yang diukur lalu diencerkan dalam labu ukur memberi konsentrasi lebih rendah yang dibutuhkan.
+
+> Volume molar hanya berlaku untuk gas, jadi untuk zat terlarut kamu menghitung mol melalui konsentrasi dan volume.

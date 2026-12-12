@@ -1,6 +1,18 @@
-Du suchst die Fahrgeldeinnahmen der zweiten Überfahrt. Der Plan: Lade die Fahrzeuge einzeln in der Reihenfolge der Warteschlange, **prüfe vor jedem Fahrzeug beide Grenzen** (Spurlänge und Masse) und addiere dann die Tarife der Fahrzeuge auf der zweiten Fahrt.
+# Gegeben
 
-# Die erste Überfahrt
+Die Fähre Lestari hat **<InlineMath math="40\text{ m}" /> Spurlänge und <InlineMath math="30\text{ Tonnen}" /> Massegrenze**, wobei eine Ladung genau an der Grenze noch erlaubt ist. Daten und Tarife pro Fahrzeug sind Autos (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ Tonnen}" />, <InlineMath math="\text{Rp}200{.}000{,}00" />), Pick-ups (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ Tonnen}" />, <InlineMath math="\text{Rp}250{.}000{,}00" />), Lkw (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ Tonnen}" />, <InlineMath math="\text{Rp}850{.}000{,}00" />) und Busse (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ Tonnen}" />, <InlineMath math="\text{Rp}750{.}000{,}00" />).
+
+In der Schlange stehen <InlineMath math="11" /> Fahrzeuge in fester Reihenfolge, nämlich Lkw (<InlineMath math="1" /> und <InlineMath math="2" />), Autos (<InlineMath math="3" /> und <InlineMath math="4" />), Pick-up (<InlineMath math="5" />), Autos (<InlineMath math="6" />, <InlineMath math="7" /> und <InlineMath math="8" />), Lkw (<InlineMath math="9" />) sowie Busse (<InlineMath math="10" /> und <InlineMath math="11" />).
+
+# Gesucht
+
+Wie hoch sind die Fahrgeldeinnahmen der Fähre auf der zweiten Überfahrt nach der Warteschlangenregel?
+
+# Lösung
+
+> Lade die Schlange von vorn und prüfe vor jedem Fahrzeug Spurlänge und Masse, damit die Trennung zwischen erster und zweiter Fahrt eindeutig feststeht.
+
+## Die erste Überfahrt
 
 Der Lkw auf Platz <InlineMath math="1" /> fährt auf. Der Lkw auf Platz <InlineMath math="2" /> bringt die Masse auf genau <InlineMath math="30\text{ Tonnen}" />. Im Text steht, dass **eine Ladung genau an der Grenze noch erlaubt ist**, also darf auch der zweite Lkw mit.
 
@@ -11,7 +23,7 @@ Der Lkw auf Platz <InlineMath math="1" /> fährt auf. Der Lkw auf Platz <InlineM
 
 Das Auto auf Platz <InlineMath math="3" /> passt nicht mehr, also legt die Fähre nur mit den zwei Lkw ab. Dieses Auto ist das erste Fahrzeug der zweiten Fahrt.
 
-# Die zweite Überfahrt
+## Die zweite Überfahrt
 
 Auf den Plätzen <InlineMath math="3" /> bis <InlineMath math="8" /> stehen fünf Autos und ein Pick-up. Alle passen auf das Deck, denn zusammen brauchen sie <InlineMath math="31\text{ m}" /> und wiegen <InlineMath math="13\text{ Tonnen}" />. Danach kommt der Lkw auf Platz <InlineMath math="9" />.
 
@@ -29,7 +41,7 @@ Die Masse würde noch reichen, aber **die Spurlänge reicht nicht**. Eine einzig
 &= 1{.}250{.}000
 \end{aligned}" />
 
-Das Diagramm vergleicht die Ladung der zweiten Fahrt ohne und mit dem Lkw auf Platz <InlineMath math="9" />. **Der Massenbalken bleibt unter seiner Linie, aber der Längenbalken überschreitet <InlineMath math="40\text{ m}" />**, also bleibt der Lkw zurück.
+Das Diagramm vergleicht die Ladung der zweiten Fahrt ohne und mit dem Lkw auf Platz <InlineMath math="9" /> mit beiden Deckgrenzen.
 
 <Chart
   title={<>Spurlänge und Masse der zweiten Fahrt ohne und mit Lkw <InlineMath math="9" /></>}
@@ -45,7 +57,9 @@ Das Diagramm vergleicht die Ladung der zweiten Fahrt ohne und mit dem Lkw auf Pl
   valueLabel="Wert"
 />
 
-# Kontrolle über alle Tarife
+Im Diagramm bleibt **der Massenbalken unter <InlineMath math="30\text{ Tonnen}" />, während der Längenbalken die Linie bei <InlineMath math="40\text{ m}" /> überschreitet**. Genau diese Längenüberschreitung hält Lkw <InlineMath math="9" /> zurück und begrenzt die zweite Fahrt auf sechs kleine Fahrzeuge.
+
+## Kontrolle über alle Tarife
 
 Lade weiter. Der Lkw auf Platz <InlineMath math="9" /> und der folgende Bus wiegen <InlineMath math="15+16=31\text{ Tonnen}" />, also fährt der Lkw allein. Zwei Busse wiegen <InlineMath math="16+16=32\text{ Tonnen}" />, also **fährt jeder Bus allein**. Die Warteschlange ist nach <InlineMath math="5" /> Fahrten leer, und jedes Fahrzeug fährt genau einmal.
 
@@ -58,11 +72,13 @@ Lade weiter. Der Lkw auf Platz <InlineMath math="9" /> und der folgende Bus wieg
 
 Beide Summen stimmen überein, also ist die Aufteilung der Fahrzeuge auf die Fahrten stimmig.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 - <InlineMath math="\text{Rp}1{.}700{.}000{,}00" /> sind die Einnahmen **der ersten Fahrt**, also der zwei Lkw.
 - <InlineMath math="\text{Rp}1{.}900{.}000{,}00" /> entsteht, wenn du die Grenze als „weniger als <InlineMath math="30\text{ Tonnen}" />“ liest. Dann nimmt die erste Fahrt nur einen Lkw mit, und die zweite Fahrt trägt einen Lkw, vier Autos und den Pick-up.
 - <InlineMath math="\text{Rp}2{.}100{.}000{,}00" /> prüft nur die Masse, sodass der Lkw auf Platz <InlineMath math="9" /> mitfährt, obwohl die Länge <InlineMath math="41\text{ m}" /> wird.
-- <InlineMath math="\text{Rp}2{.}200{.}000{,}00" /> prüft nur die Länge. Die zweite Fahrt trägt dann drei Autos, einen Lkw und einen Bus mit <InlineMath math="6+15+16=37\text{ Tonnen}" />.
+- <InlineMath math="\text{Rp}2{.}200{.}000{,}00" /> prüft nur die Länge. Die zweite Fahrt trägt dann drei Autos, einen Lkw und einen Bus mit einer Gesamtmasse von <InlineMath math="37\text{ Tonnen}" />.
 
-Die Fähre nimmt auf der zweiten Überfahrt also <InlineMath math="\text{Rp}1{.}250{.}000{,}00" /> an Fahrgeld ein.
+# Antwort
+
+**Die Fahrgeldeinnahmen der Fähre auf der zweiten Überfahrt betragen <InlineMath math="\text{Rp}1{.}250{.}000{,}00" />**.

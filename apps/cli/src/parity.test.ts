@@ -274,7 +274,7 @@ describe("authenticated parity command", () => {
       const error = yield* runParityCommand(args).pipe(
         Effect.provideService(
           ConfigProvider.ConfigProvider,
-          ConfigProvider.fromUnknown(Rec.fromEntries(values))
+          values.pipe(Rec.fromEntries, ConfigProvider.fromUnknown)
         ),
         Effect.provideService(HttpClient.HttpClient, captured.client),
         Effect.provideService(ContentVerificationKeyResolver, resolver),

@@ -1,6 +1,20 @@
-# Tiap rangkaian memilih satu baris tabel
+# Diketahui
 
-**Hambatan lampu berubah terhadap arus, jadi tiap rangkaian harus diselesaikan dengan mencari baris yang memenuhinya**, bukan dengan hambatan tetap.
+Tabel memberikan tegangan lampu pijar pada empat nilai arus: <InlineMath math="0{,}5\text{ V}" /> pada <InlineMath math="0{,}10\text{ A}" />, <InlineMath math="1{,}5\text{ V}" /> pada <InlineMath math="0{,}20\text{ A}" />, <InlineMath math="3{,}0\text{ V}" /> pada <InlineMath math="0{,}30\text{ A}" /> dan <InlineMath math="5{,}0\text{ V}" /> pada <InlineMath math="0{,}40\text{ A}" />. **Tiap sumber bertegangan <InlineMath math="6{,}0\text{ V}" /> dengan hambatan dalam yang dapat diabaikan**, dan **semua lampu identik**.
+
+# Ditanyakan
+
+Pernyataan mana saja dari empat pernyataan tentang lampu dan rangkaiannya yang benar.
+
+# Penyelesaian
+
+Lampu pijar berperilaku seperti pelari yang makin lelah saat lajunya makin cepat. **Makin keras kamu memacunya, makin kuat ia melawan**, jadi satu angka tetap tidak bisa menggambarkannya. Kamu justru melihat perilakunya pada tiap arus, dan itulah yang dicatat tabel.
+
+> Lampu pijar tidak punya satu hambatan tetap, jadi selesaikan tiap rangkaian dengan mencari baris tabel yang arus dan tegangannya memenuhi seluruh rangkaian sekaligus.
+
+## Hambatan pada tiap arus
+
+Grafik di bawah mengubah tiap baris tabel menjadi hambatan <InlineMath math="V/I" />. Perhatikan perubahan batangnya saat arus bertambah.
 
 <Chart
   title={<>Hambatan lampu pada tiap arus</>}
@@ -13,12 +27,42 @@
   valueLabel="Hambatan (Ω)"
 />
 
-- **I**: <InlineMath math="5{,}0/0{,}40=12{,}5\,\Omega" />, benar.
-- **II**: dua lampu identik berbagi <InlineMath math="6{,}0\text{ V}" /> sama rata, masing-masing <InlineMath math="3{,}0\text{ V}" />, yang dipasangkan tabel dengan <InlineMath math="0{,}30\text{ A}" />. Benar.
-- **III**: tiap lampu dialiri <InlineMath math="I" /> dan resistor <InlineMath math="2I" />, jadi <InlineMath math="V+5{,}0(2I)=6{,}0" />. Baris <InlineMath math="0{,}30\text{ A}" />, <InlineMath math="3{,}0\text{ V}" /> cocok, sehingga <InlineMath math="0{,}60\text{ A}" /> dari sumber. Benar.
-- **IV**: pada <InlineMath math="0{,}40\text{ A}" /> lampu butuh <InlineMath math="5{,}0\text{ V}" /> dan resistor <InlineMath math="4{,}0\text{ V}" />, yaitu <InlineMath math="9{,}0\text{ V}" />, melebihi sumber. Baris yang memenuhi <InlineMath math="V+10I=6{,}0" /> adalah <InlineMath math="0{,}30\text{ A}" />. Salah.
+Hambatan naik dari <InlineMath math="5{,}0\,\Omega" /> menjadi <InlineMath math="12{,}5\,\Omega" /> karena **filamen memanas saat arus yang mengalir makin besar**. Pernyataan I membaca batang terakhir:
 
-# Kenapa pilihan lain salah
+<BlockMath math="R=\frac{V}{I}=\frac{5{,}0}{0{,}40}=12{,}5\,\Omega" />
 
-- **I dan III saja menolak II, padahal lampu identik yang tersusun seri pasti berbagi tegangan sama rata**.
-- Pilihan yang memuat IV mengambil arus saat lampu mencapai <InlineMath math="12{,}5\,\Omega" />, tanpa memeriksa apakah tegangannya berjumlah <InlineMath math="6{,}0\text{ V}" />.
+Jadi pernyataan I benar.
+
+## Lampu yang berbagi sumber
+
+Pada pernyataan II, dua lampu identik yang tersusun seri **berbagi <InlineMath math="6{,}0\text{ V}" /> sama rata**, masing-masing <InlineMath math="3{,}0\text{ V}" />, dan tabel memasangkan <InlineMath math="3{,}0\text{ V}" /> dengan <InlineMath math="0{,}30\text{ A}" />. Pernyataan II benar.
+
+Pada pernyataan III, tiap lampu dialiri <InlineMath math="I" /> dan resistor dialiri <InlineMath math="2I" />, jadi tegangan satu lampu dan tegangan resistor harus berjumlah <InlineMath math="6{,}0\text{ V}" />:
+
+<BlockMath math="\begin{aligned}
+V+5{,}0(2I)&=6{,}0\\
+\text{baris }0{,}30\text{ A}:\quad3{,}0+5{,}0(0{,}60)&=6{,}0\ \checkmark
+\end{aligned}" />
+
+Sumber memberikan dua kali arus lampu, yaitu <InlineMath math="0{,}60\text{ A}" />, jadi pernyataan III benar.
+
+## Satu lampu dengan resistor
+
+Dalam rangkaian seri, lampu dan resistor <InlineMath math="10\,\Omega" /> dialiri arus yang sama, dan tegangan keduanya harus berjumlah <InlineMath math="6{,}0\text{ V}" />. **Uji baris <InlineMath math="0{,}40\text{ A}" /> lebih dulu**, lalu baris yang cocok:
+
+<BlockMath math="\begin{aligned}
+\text{baris }0{,}40\text{ A}:\quad5{,}0+10(0{,}40)&=9{,}0\text{ V}\neq6{,}0\text{ V}\\
+\text{baris }0{,}30\text{ A}:\quad3{,}0+10(0{,}30)&=6{,}0\text{ V}\ \checkmark
+\end{aligned}" />
+
+Lampu dialiri <InlineMath math="0{,}30\text{ A}" />, bukan <InlineMath math="0{,}40\text{ A}" />, jadi pernyataan IV salah.
+
+## Pilihan yang keliru menilai lampu
+
+- I dan III saja **menolak pernyataan II**, padahal lampu identik yang tersusun seri selalu berbagi tegangan sama rata.
+- II, III dan IV saja membuang pembacaan yang benar pada pernyataan I dan menerima IV tanpa menjumlahkan tegangannya.
+- I, II, III dan IV menerima IV dengan mengambil arus saat lampu mencapai <InlineMath math="12{,}5\,\Omega" />, tanpa mencocokkannya dengan sumber <InlineMath math="6{,}0\text{ V}" />.
+
+# Jawaban
+
+**Pernyataan I, II dan III** benar, dan pernyataan IV salah karena lampu bersama resistor <InlineMath math="10\,\Omega" /> hanya dialiri <InlineMath math="0{,}30\text{ A}" />.

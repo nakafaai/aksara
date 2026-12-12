@@ -1,6 +1,20 @@
+# Given
+
+- Baseline warehouse rules use **<InlineMath math="120" />-sack opening stock**, **<InlineMath math="60" />-sack reorder point**, **<InlineMath math="150" />-sack order size**, and **delivery on the morning of day <InlineMath math="(d+3)" />**.
+- Each statement changes **at most one setting** while keeping all other rules and the demand table unchanged.
+- **Four statements** test the second order schedule, a <InlineMath math="100" />-sack order size, a <InlineMath math="2" />-day wait, and a <InlineMath math="35" />-sack demand on day <InlineMath math="9" />.
+
+# Asked
+
+Which of the four statements are true and which are false?
+
+# Solution
+
+> Since each statement tweaks at most one parameter from the baseline, re-simulate the stock starting from the first day that tweak takes effect.
+
 Each statement has to be tested by following the stock day by day. The reference is how the stock runs under the given rules, above all **when it first drops to <InlineMath math="60" /> sacks or fewer** after each delivery.
 
-# How the stock runs under the given rules
+## How the stock runs under the given rules
 
 | Day | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="3" /> | <InlineMath math="4" /> | <InlineMath math="5" /> | <InlineMath math="6" /> | <InlineMath math="7" /> | <InlineMath math="8" /> | <InlineMath math="9" /> | <InlineMath math="10" /> | <InlineMath math="11" /> | <InlineMath math="12" /> |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -8,11 +22,11 @@ Each statement has to be tested by following the stock day by day. The reference
 
 The first order is placed at the end of day <InlineMath math="3" /> and arrives on day <InlineMath math="6" />. The lost sales are <InlineMath math="10" /> sacks on day <InlineMath math="5" /> and <InlineMath math="40" /> sacks on day <InlineMath math="10" />, so **the total is <InlineMath math="50" /> sacks**.
 
-# The first statement about the second order
+## The first statement about the second order
 
 After the delivery on day <InlineMath math="6" />, the stock at the end of the day is <InlineMath math="110" />, <InlineMath math="80" />, then <InlineMath math="55" />. **It only drops below <InlineMath math="60" /> at the end of day <InlineMath math="8" />**, so the second order is placed then and arrives on day <InlineMath math="8+3=11" />. The first statement is true.
 
-# The second statement about the order size
+## The second statement about the order size
 
 With orders of <InlineMath math="100" /> sacks, the stock after the delivery on day <InlineMath math="6" /> is only <InlineMath math="60" /> sacks, so **the next order is placed right away at the end of day <InlineMath math="6" />** and arrives on day <InlineMath math="9" />. The stock is enough on days <InlineMath math="9" /> and <InlineMath math="10" />, and the lost sales are only <InlineMath math="10" /> sacks on day <InlineMath math="5" /> and <InlineMath math="20" /> sacks on day <InlineMath math="11" />.
 
@@ -20,11 +34,11 @@ With orders of <InlineMath math="100" /> sacks, the stock after the delivery on 
 
 The total lost sales are actually smaller, so the second statement is false.
 
-# The third statement about the waiting time
+## The third statement about the waiting time
 
 With a wait of two days, the order from the end of day <InlineMath math="3" /> arrives on day <InlineMath math="5" />, while <InlineMath math="25" /> sacks are still in stock. The second order is placed at the end of day <InlineMath math="8" /> with <InlineMath math="45" /> sacks in stock, which is **exactly enough for the request on day <InlineMath math="9" />**, and arrives on day <InlineMath math="10" />. No sales are lost, so the third statement is false.
 
-# The fourth statement about the request on day nine
+## The fourth statement about the request on day nine
 
 The second order is still placed at the end of day <InlineMath math="8" /> and arrives on day <InlineMath math="11" />. The stock at the end of day <InlineMath math="9" /> becomes <InlineMath math="55-35=20" /> sacks, while day <InlineMath math="10" /> asks for <InlineMath math="50" /> sacks. **That still loses <InlineMath math="30" /> sacks**, so the fourth statement is false.
 
@@ -39,4 +53,8 @@ The chart below compares the total lost sales under the given rules and under ea
   valueLabel="Sacks"
 />
 
-So the first statement is true, the second is false, the third is false and the fourth is false.
+All four bars confirm that only the first statement matches the baseline run, whereas every modified scenario disproves what its statement claims.
+
+# Answer
+
+**The first statement is true, while the second, third, and fourth statements are false**.

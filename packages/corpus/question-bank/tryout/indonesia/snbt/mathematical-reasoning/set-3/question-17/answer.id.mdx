@@ -1,6 +1,20 @@
+# Diketahui
+
+- Stok awal beras pada pagi hari pertama **sebesar <InlineMath math="120" /> karung** dengan permintaan <InlineMath math="12" /> hari berturut-turut <InlineMath math="20, 25, 30, 20, 35, 40, 30, 25, 45, 50, 30, 20" /> karung.
+- Setiap hari toko melayani permintaan sebanyak stok yang ada, dan **sisa permintaan yang tidak terlayani menjadi penjualan hilang**.
+- Toko memesan **<InlineMath math="150" /> karung** pada akhir hari ke-<InlineMath math="d" /> jika **stok akhir paling banyak <InlineMath math="60" /> karung** dan tidak ada pesanan yang ditunggu, lalu pesanan tiba pada pagi hari ke-<InlineMath math="(d+3)" />.
+
+# Ditanyakan
+
+Berapa karung total penjualan hilang selama <InlineMath math="12" /> hari itu?
+
+# Penyelesaian
+
+> Karena pesanan baru datang tiga hari setelah stok menyentuh batas <InlineMath math="60" /> karung, kekurangan selalu muncul selama jeda tunggu dua hari di antara pemesanan dan kedatangan.
+
 Kamu perlu mengikuti stok hari demi hari. Ada tiga hal yang harus dijaga sekaligus: **pesanan dibuat hanya jika stok akhir hari paling banyak <InlineMath math="60" /> dan tidak ada pesanan yang ditunggu**, pesanan baru tiba tiga hari kemudian, dan permintaan yang tidak terlayani hilang begitu saja.
 
-# Siklus pertama
+## Siklus pertama
 
 Stok akhir hari dihitung dengan mengurangkan penjualan dari stok pagi.
 
@@ -17,7 +31,7 @@ Pada akhir hari ke-<InlineMath math="3" />, stok <InlineMath math="45\le60" />, 
 \text{hari ke-}5 &: \ \text{permintaan }35,\ \text{terjual }25,\ \text{hilang }10
 \end{aligned}" />
 
-# Siklus kedua
+## Siklus kedua
 
 Pada pagi hari ke-<InlineMath math="6" />, stok menjadi <InlineMath math="0+150=150" />.
 
@@ -51,14 +65,26 @@ Grafik berikut merangkum stok akhir setiap hari. **Penjualan hilang muncul tepat
   valueLabel="Karung"
 />
 
-# Sisa hari dan total
+Grafik memperlihatkan bahwa dua batang penjualan hilang (<InlineMath math="10" /> karung pada hari ke-<InlineMath math="5" /> dan <InlineMath math="40" /> karung pada hari ke-<InlineMath math="10" />) muncul persis sebelum dua kedatangan pesanan.
+
+## Sisa hari dan total
 
 Pada pagi hari ke-<InlineMath math="11" />, stok menjadi <InlineMath math="150" />. Hari ke-<InlineMath math="11" /> menyisakan <InlineMath math="120" /> dan hari ke-<InlineMath math="12" /> menyisakan <InlineMath math="100" />, jadi **tidak ada penjualan hilang lagi**.
 
 <BlockMath math="\text{total penjualan hilang}=10+40=50\text{ karung}" />
 
-Coba cek dengan cara lain. Total permintaan <InlineMath math="370" /> karung, sedangkan barang yang tersedia <InlineMath math="120+150+150=420" /> karung dan sisa akhirnya <InlineMath math="100" /> karung. Jadi yang terjual <InlineMath math="420-100=320" /> karung, dan <InlineMath math="370-320=50" /> karung hilang, sama dengan hasil di atas.
+Coba cek dengan cara lain lewat neraca stok: total permintaan <InlineMath math="370" /> karung dan sisa akhir <InlineMath math="100" /> karung.
+
+<BlockMath math="\begin{aligned}
+\text{barang tersedia} &= 120+150+150 = 420 \\
+\text{terjual} &= 420-100 = 320 \\
+\text{penjualan hilang} &= 370-320 = 50
+\end{aligned}" />
+
+Hasil <InlineMath math="50" /> karung cocok dengan hitungan hari demi hari di atas.
 
 Kalau kekurangan dianggap bisa dilayani belakangan, kamu akan mendapat <InlineMath math="60" /> karung, dan kalau seluruh permintaan pada hari kekurangan dianggap hilang, kamu akan mendapat <InlineMath math="85" /> karung. Keduanya tidak sesuai aturan penjualan.
 
-Jadi, total penjualan hilang selama <InlineMath math="12" /> hari adalah <InlineMath math="50" /> karung.
+# Jawaban
+
+**Total penjualan hilang selama <InlineMath math="12" /> hari adalah <InlineMath math="50" /> karung**.

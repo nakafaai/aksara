@@ -1,6 +1,20 @@
-Gesucht ist die Zahl der gesunden Pakete. Der Plan: Ordne die Pakete nach ihren Portionen Grillhähnchen und **prüfe in jeder Gruppe Kaloriengrenze und Eiweißgrenze zusammen**.
+# Gegeben
 
-# Pakete ohne Grillhähnchen
+- Jedes Paket enthält genau <InlineMath math="1" /> Portion roten Reis (<InlineMath math="200\text{ kcal}" />, <InlineMath math="4\text{ g}" /> Eiweiß) und mindestens <InlineMath math="1" /> Portion Gemüse (<InlineMath math="40\text{ kcal}" />, <InlineMath math="2\text{ g}" /> Eiweiß).
+- Zusätzlich gibt es Grillhähnchen (<InlineMath math="150\text{ kcal}" />, <InlineMath math="24\text{ g}" /> Eiweiß), gegrillten Tempeh (<InlineMath math="100\text{ kcal}" />, <InlineMath math="10\text{ g}" /> Eiweiß) und weiteres Gemüse in ganzen Portionen.
+- Ein gesundes Paket darf **höchstens <InlineMath math="600\text{ kcal}" /> enthalten und muss mindestens <InlineMath math="40\text{ g}" /> Eiweiß liefern**.
+
+# Gesucht
+
+Die Anzahl der verschiedenen gesunden Mittagspakete.
+
+# Lösung
+
+> Teile alle möglichen Pakete nach der Zahl der Hähnchenportionen auf und prüfe in jeder Gruppe Kaloriendeckel und Eiweißgrenze gemeinsam.
+
+Da Grillhähnchen den größten Anteil an Kalorien und Eiweiß liefert, ordnen wir die Pakete nach den Hähnchenportionen und **prüfen in jeder Gruppe beide Ernährungsgrenzen zugleich**.
+
+## Pakete ohne Grillhähnchen
 
 Reis und eine Portion Gemüse enthalten schon <InlineMath math="240\text{ kcal}" /> und <InlineMath math="6\text{ g}" /> Eiweiß. Vier Portionen Tempeh bringen die Kalorien auf <InlineMath math="640\text{ kcal}" />, also sind es höchstens <InlineMath math="3" /> Portionen Tempeh. Drei Portionen Tempeh ergeben <InlineMath math="540\text{ kcal}" /> und <InlineMath math="36\text{ g}" /> Eiweiß, und nur noch eine weitere Portion Gemüse passt hinein.
 
@@ -8,7 +22,7 @@ Reis und eine Portion Gemüse enthalten schon <InlineMath math="240\text{ kcal}"
 
 Das Eiweiß erreicht nie <InlineMath math="40\text{ g}" />, also **gibt es kein gesundes Paket ohne Grillhähnchen**.
 
-# Pakete mit einer Portion Grillhähnchen
+## Pakete mit einer Portion Grillhähnchen
 
 Reis, eine Portion Hähnchen und eine Portion Gemüse enthalten <InlineMath math="390\text{ kcal}" /> und <InlineMath math="30\text{ g}" /> Eiweiß. Es bleiben <InlineMath math="210\text{ kcal}" />, und beim Eiweiß fehlen noch <InlineMath math="10\text{ g}" />.
 
@@ -20,7 +34,7 @@ Reis, eine Portion Hähnchen und eine Portion Gemüse enthalten <InlineMath math
 
 Ohne Tempeh müssen die <InlineMath math="10\text{ g}" /> Eiweiß aus <InlineMath math="5" /> zusätzlichen Portionen Gemüse kommen, und <InlineMath math="5\cdot40=200\text{ kcal}" /> passen noch. **Dieses Paket mit sechs Portionen Gemüse übersieht man leicht**. Die Gruppe enthält <InlineMath math="5" /> Pakete.
 
-# Pakete mit zwei Portionen Grillhähnchen
+## Pakete mit zwei Portionen Grillhähnchen
 
 Reis, zwei Portionen Hähnchen und eine Portion Gemüse enthalten <InlineMath math="540\text{ kcal}" /> und <InlineMath math="54\text{ g}" /> Eiweiß. Die übrigen <InlineMath math="60\text{ kcal}" /> reichen nur für **eine zusätzliche Portion Gemüse**, also gibt es <InlineMath math="2" /> Pakete. Drei Portionen Hähnchen ergeben mit Reis und Gemüse schon <InlineMath math="690\text{ kcal}" />, das geht also nicht.
 
@@ -37,7 +51,9 @@ Das Diagramm fasst die drei Gruppen zusammen. **Die Gruppe ohne Hähnchen ist ga
   valueLabel="Pakete"
 />
 
-# Die verlockenden falschen Optionen
+Die Balken belegen, dass **eine Portion Hähnchen die meisten gültigen Kombinationen (<InlineMath math="5" /> Pakete) liefert**, während ohne Hähnchen keine Kombination die <InlineMath math="40\text{ g}" /> Eiweiß erreicht.
+
+## Die verlockenden falschen Optionen
 
 Jede andere Option **verliert Pakete durch einen Fehler**.
 
@@ -46,4 +62,6 @@ Jede andere Option **verliert Pakete durch einen Fehler**.
 - <InlineMath math="4" /> entsteht, wenn du die <InlineMath math="4\text{ g}" /> Eiweiß im Reis vergisst.
 - <InlineMath math="3" /> entsteht, wenn du das Eiweiß im Gemüse vergisst.
 
-Es gibt also <InlineMath math="7" /> verschiedene gesunde Pakete.
+# Antwort
+
+Es lassen sich genau **<InlineMath math="7" />** verschiedene gesunde Pakete zusammenstellen.

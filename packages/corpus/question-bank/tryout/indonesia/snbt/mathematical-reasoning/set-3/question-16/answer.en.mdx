@@ -1,6 +1,20 @@
+# Given
+
+- Vertical stair height in another house is **<InlineMath math="H=300\text{ cm}" />** with **<InlineMath math="n-1" /> treads** for <InlineMath math="n" /> steps.
+- The builder requires **both <InlineMath math="R" /> and <InlineMath math="T" /> to be whole numbers** in centimeters.
+- The stair must still meet the **rise rule <InlineMath math="15\le R\le18" />** and the **step rule <InlineMath math="62\le2R+T\le66" />**.
+
+# Asked
+
+What is the shortest horizontal length of a stair that meets the builder's request and both rules?
+
+# Solution
+
+> Because the step count <InlineMath math="n=\tfrac{300}{R}" /> must also be an integer, only a divisor of <InlineMath math="300" /> between <InlineMath math="15" /> and <InlineMath math="18" /> can work.
+
 A short stair usually uses tall steps and narrow treads. But here there's an extra condition: **<InlineMath math="R" /> has to be whole and <InlineMath math="n=\tfrac{300}{R}" /> has to be whole too**. The plan: find the possible <InlineMath math="R" />, then its narrowest tread, then the length.
 
-# A whole step height
+## A whole step height
 
 The rise rule only allows <InlineMath math="R=15, 16, 17, 18" />. The number of steps <InlineMath math="n=\tfrac{300}{R}" /> has to be a whole number, so **<InlineMath math="R" /> has to divide <InlineMath math="300" /> exactly**.
 
@@ -24,7 +38,9 @@ The chart below works out <InlineMath math="n=\tfrac{300}{R}" /> for every allow
   valueLabel="Number of steps"
 />
 
-# The narrowest tread
+The chart confirms there is no alternative to <InlineMath math="R=15" /> and <InlineMath math="n=20" />, since the other three bars land on fractional values.
+
+## The narrowest tread
 
 For <InlineMath math="R=15" />, the step rule gives a lower and an upper limit for the tread width.
 
@@ -35,7 +51,7 @@ For <InlineMath math="R=15" />, the step rule gives a lower and an upper limit f
 
 The shortest length comes from **the narrowest tread, <InlineMath math="T=32" />**.
 
-# The horizontal length
+## The horizontal length
 
 The floor above doesn't count as a tread, so <InlineMath math="20" /> steps have only <InlineMath math="19" /> treads.
 
@@ -43,7 +59,7 @@ The floor above doesn't count as a tread, so <InlineMath math="20" /> steps have
 
 Check it: <InlineMath math="20\cdot15=300" /> matches the floor height, and <InlineMath math="2\cdot15+32=62" /> meets the step rule. This is much longer than a stair with a fractional <InlineMath math="R" />, and **that's the price of the whole-size condition**.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 Each other option **quietly breaks one condition**.
 
@@ -52,4 +68,6 @@ Each other option **quietly breaks one condition**.
 - <InlineMath math="494\text{ cm}" /> comes from pairing <InlineMath math="R=15" /> with <InlineMath math="T=26" />, but <InlineMath math="2\cdot15+26=56" /> is too small for the step rule.
 - <InlineMath math="540\text{ cm}" /> comes from <InlineMath math="R=16" /> with <InlineMath math="19" /> steps and <InlineMath math="T=30" />. Its height is <InlineMath math="19\cdot16=304" />, not <InlineMath math="300" />.
 
-So the shortest horizontal length of that stair is <InlineMath math="608\text{ cm}" />.
+# Answer
+
+**The shortest horizontal length of that stair is <InlineMath math="608\text{ cm}" />**.

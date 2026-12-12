@@ -1,16 +1,32 @@
+# Given
+
+Line <InlineMath math="g" /> holds <InlineMath math="7" /> points and line <InlineMath math="h" /> holds <InlineMath math="5" /> points. On each line, **neighbouring points are <InlineMath math="1\text{ cm}" /> apart**.
+
+The two lines are **parallel and <InlineMath math="3\text{ cm}" /> apart**. Three of the <InlineMath math="12" /> points are chosen as the vertices of a triangle.
+
+# Asked
+
+How many triangles have an area, in <InlineMath math="\text{cm}^2" />, that is a whole number.
+
+# Solution
+
+> Every triangle here is <InlineMath math="3\text{ cm}" /> tall, so whether its area is a whole number depends only on whether the base length is even or odd.
+
 You need to sort the triangles by where their vertices lie, write the area in terms of a single distance, and then count the pairs of points that work. The key is that **the area depends only on the length of the base** on one of the lines.
 
-# Which triangles are possible
+## Which triangles are possible
 
-Three points on the same line are collinear, so they don't form a triangle. That means every triangle has **two vertices on one line and one vertex on the other line**. The total number of triangles is <InlineMath math="\binom{7}{2}\cdot 5+\binom{5}{2}\cdot 7=105+70=175" />.
+Three points on the same line are collinear, so they don't form a triangle. That means every triangle has **two vertices on one line and one vertex on the other line**. The total number of triangles comes from those two cases.
 
-# The area of each triangle
+<BlockMath math="\binom{7}{2}\cdot 5+\binom{5}{2}\cdot 7=105+70=175" />
+
+## The area of each triangle
 
 Take the two vertices on the same line as the base, with length <InlineMath math="d\text{ cm}" />. Since neighbouring points are <InlineMath math="1\text{ cm}" /> apart, <InlineMath math="d" /> is a whole number. The third vertex sits on the parallel line, so the height is always the distance between the lines, <InlineMath math="3\text{ cm}" />, wherever that vertex is.
 
 <BlockMath math="L=\frac{1}{2}\cdot d\cdot 3=\frac{3d}{2}" />
 
-The figure below shows two triangles with the same base on line <InlineMath math="g" />. Their top vertices differ, but **their height is the distance between the lines, <InlineMath math="3\text{ cm}" />, in both**, so their areas are equal and depend only on <InlineMath math="d" />.
+The figure below is the problem's figure with two triangles added that share a base on line <InlineMath math="g" />. Their top vertices differ, but **their height is the distance between the lines, <InlineMath math="3\text{ cm}" />, in both**, so their areas are equal and depend only on <InlineMath math="d" />.
 
 <MathVisual
   title={<>Two triangles on the same base between parallel lines</>}
@@ -19,7 +35,7 @@ The figure below shows two triangles with the same base on line <InlineMath math
     g: <InlineMath math="g" />,
     h: <InlineMath math="h" />,
     base: <InlineMath math="d=2" />,
-    height: <InlineMath math="3" />,
+    gap: <InlineMath math="3\text{ cm}" />,
   }}
   scene={{
     space: "plane",
@@ -28,29 +44,37 @@ The figure below shows two triangles with the same base on line <InlineMath math
     objects: [
       { id: "line-g", kind: "line", appearance: "reference", through: [{ x: 0, y: 0 }, { x: 1, y: 0 }] },
       { id: "line-h", kind: "line", appearance: "reference", through: [{ x: 0, y: 3 }, { x: 1, y: 3 }] },
+      { id: "gap", kind: "segment", appearance: "construction", from: { x: -0.5, y: 0 }, to: { x: -0.5, y: 3 } },
       { id: "first", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 1, y: 3 }] },
       { id: "second", kind: "polygon", appearance: "secondary", vertices: [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 5, y: 3 }] },
       { id: "height", kind: "segment", appearance: "construction", from: { x: 5, y: 3 }, to: { x: 5, y: 0 } },
-      { id: "g3", kind: "point", appearance: "reference", at: { x: 3, y: 0 } },
-      { id: "g4", kind: "point", appearance: "reference", at: { x: 4, y: 0 } },
-      { id: "g5", kind: "point", appearance: "reference", at: { x: 5, y: 0 } },
-      { id: "g6", kind: "point", appearance: "reference", at: { x: 6, y: 0 } },
-      { id: "h2", kind: "point", appearance: "reference", at: { x: 2, y: 3 } },
-      { id: "h3", kind: "point", appearance: "reference", at: { x: 3, y: 3 } },
-      { id: "h4", kind: "point", appearance: "reference", at: { x: 4, y: 3 } },
+      { id: "g0", kind: "point", appearance: "primary", at: { x: 0, y: 0 } },
+      { id: "g1", kind: "point", appearance: "primary", at: { x: 1, y: 0 } },
+      { id: "g2", kind: "point", appearance: "primary", at: { x: 2, y: 0 } },
+      { id: "g3", kind: "point", appearance: "primary", at: { x: 3, y: 0 } },
+      { id: "g4", kind: "point", appearance: "primary", at: { x: 4, y: 0 } },
+      { id: "g5", kind: "point", appearance: "primary", at: { x: 5, y: 0 } },
+      { id: "g6", kind: "point", appearance: "primary", at: { x: 6, y: 0 } },
+      { id: "h1", kind: "point", appearance: "secondary", at: { x: 1, y: 3 } },
+      { id: "h2", kind: "point", appearance: "secondary", at: { x: 2, y: 3 } },
+      { id: "h3", kind: "point", appearance: "secondary", at: { x: 3, y: 3 } },
+      { id: "h4", kind: "point", appearance: "secondary", at: { x: 4, y: 3 } },
+      { id: "h5", kind: "point", appearance: "secondary", at: { x: 5, y: 3 } },
     ],
     labels: [
       { key: "g", objectId: "line-g", at: { x: 6.6, y: 0 }, placement: "above" },
       { key: "h", objectId: "line-h", at: { x: 6.6, y: 3 }, placement: "above" },
+      { key: "gap", objectId: "gap", at: { x: -0.5, y: 1.5 }, placement: "right" },
       { key: "base", objectId: "first", at: { x: 1, y: 0 }, placement: "below" },
-      { key: "height", objectId: "height", at: { x: 5, y: 1.5 }, placement: "right" },
     ],
   }}
 />
 
+The second triangle's top vertex is far to the right, yet the dashed drop from it to line <InlineMath math="g" /> is still <InlineMath math="3\text{ cm}" />, the same as the gap marked on the left. Both triangles with base <InlineMath math="2" /> have area <InlineMath math="3\text{ cm}^2" />.
+
 The number <InlineMath math="3" /> is odd, so <InlineMath math="\tfrac{3d}{2}" /> is a whole number exactly when **the base length <InlineMath math="d" /> is even**.
 
-# Counting pairs at an even distance
+## Counting pairs at an even distance
 
 On a line with <InlineMath math="k" /> points spaced <InlineMath math="1\text{ cm}" /> apart, the number of pairs at distance <InlineMath math="d" /> is <InlineMath math="k-d" />. Line <InlineMath math="g" /> has <InlineMath math="7" /> points, so its even distances are <InlineMath math="2" />, <InlineMath math="4" />, and <InlineMath math="6" />. Line <InlineMath math="h" /> has <InlineMath math="5" /> points, so its even distances are <InlineMath math="2" /> and <InlineMath math="4" />. Each base then pairs with **every point on the opposite line**.
 
@@ -60,10 +84,20 @@ On a line with <InlineMath math="k" /> points spaced <InlineMath math="1\text{ c
 \text{total}&: 45+28=73
 \end{aligned}" />
 
-# Checking with the odd distances
+## Checking with the odd distances
 
-Also count the triangles whose area isn't a whole number, the ones with an odd base. On <InlineMath math="g" /> there are <InlineMath math="6+4+2=12" /> pairs at distance <InlineMath math="1" />, <InlineMath math="3" />, or <InlineMath math="5" />, and on <InlineMath math="h" /> there are <InlineMath math="4+2=6" /> pairs at distance <InlineMath math="1" /> or <InlineMath math="3" />. That gives <InlineMath math="12\cdot 5+6\cdot 7=102" />, and **<InlineMath math="73+102=175" /> matches the total number of triangles**.
+Also count the triangles whose area isn't a whole number, the ones with an odd base. On <InlineMath math="g" /> the odd distances are <InlineMath math="1" />, <InlineMath math="3" />, or <InlineMath math="5" />, and on <InlineMath math="h" /> they are <InlineMath math="1" /> or <InlineMath math="3" />.
 
-Common traps: forgetting the factor <InlineMath math="\tfrac{1}{2}" /> makes the area <InlineMath math="3d" /> always a whole number, which leads to <InlineMath math="175" />, and forgetting the triangles with their base on <InlineMath math="h" /> gives <InlineMath math="45" />.
+<BlockMath math="\begin{aligned}
+\text{base on } g&: (6+4+2)\cdot 5=12\cdot 5=60\\
+\text{base on } h&: (4+2)\cdot 7=6\cdot 7=42\\
+\text{total}&: 60+42=102
+\end{aligned}" />
 
-So <InlineMath math="73" /> triangles have a whole-number area.
+Indeed, **<InlineMath math="73+102=175" /> matches the total number of triangles**.
+
+Two slips are common on this problem. Forgetting the factor <InlineMath math="\tfrac{1}{2}" /> makes the area <InlineMath math="3d" /> always a whole number and leads to <InlineMath math="175" />. Forgetting the triangles with their base on <InlineMath math="h" /> leaves only <InlineMath math="45" />.
+
+# Answer
+
+**Exactly <InlineMath math="73" /> triangles have a whole-number area in <InlineMath math="\text{cm}^2" />**.

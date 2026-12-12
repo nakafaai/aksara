@@ -14,11 +14,8 @@ import {
 import { TestClock } from "effect/testing";
 import { PreviewProviderError } from "#cli/provider";
 import { selectPreviewDocument } from "#cli/repository";
-import {
-  makeRepositoryTracker,
-  REPOSITORY_ROOT,
-  type TestRepositories,
-} from "#test/real";
+import type { TestRepositories } from "#test/real";
+import { makeRepositoryTracker, REPOSITORY_ROOT } from "#test/real";
 import { runWatch } from "#test/session";
 
 const repositories = makeRepositoryTracker();
@@ -133,7 +130,9 @@ layer(NodeServices.layer)("selected document watch", (it) => {
         );
         const events = Stream.concat(
           Stream.make(event),
-          Stream.fromEffect(Deferred.await(firstStarted)).pipe(
+          firstStarted.pipe(
+            Deferred.await,
+            Stream.fromEffect,
             Stream.flatMap(() => burst)
           )
         );
@@ -155,9 +154,8 @@ layer(NodeServices.layer)("selected document watch", (it) => {
                 ? Deferred.succeed(firstStarted, undefined).pipe(
                     Effect.andThen(Deferred.await(releaseFirst))
                   )
-                : Effect.when(
-                    Deferred.succeed(latestRefreshed, undefined),
-                    Effect.succeed(generation === 5)
+                : Deferred.succeed(latestRefreshed, undefined).pipe(
+                    Effect.when(Effect.succeed(generation === 5))
                   )
             )
           );

@@ -1,25 +1,72 @@
-# Find the tube where one reactant runs out, then compare moles there
+# Given
 
-The precipitate stops growing **as soon as the iodide ions are used up**. Read where that happens, then compare the moles of the two ions at that point.
+A **<InlineMath math="1.52\text{ g}" /> mixture of ammonium chloride and sodium chloride** is warmed with **<InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="0.500\text{ mol dm}^{-3}" /> sodium hydroxide** until all the ammonia is driven off. **The sodium hydroxide left needs <InlineMath math="15.0\text{ cm}^3" />** of <InlineMath math="0.500\text{ mol dm}^{-3}" /> hydrochloric acid. An identical sample is dissolved and **all its chloride** is precipitated by excess silver nitrate. The molar volume is <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Height of Precipitate in Each Test Tube</>}
-  bars="apart"
-  categories={["Tube 1", "Tube 2", "Tube 3", "Tube 4", "Tube 5", "Tube 6"]}
-  series={[
-    { label: "Height of precipitate (cm)", mark: "bar", values: [1.0, 2.0, 2.0, 2.0, 2.0, 2.0] },
-  ]}
-  valueLabel="Height of precipitate (cm)"
-  description={<>Heights in tubes <InlineMath math="1" /> to <InlineMath math="6" />: <InlineMath math="1.0" />, <InlineMath math="2.0" />, <InlineMath math="2.0" />, <InlineMath math="2.0" />, <InlineMath math="2.0" /> and <InlineMath math="2.0\text{ cm}" />.</>}
+# Asked
+
+The percentage of ammonium chloride in the mixture, the volume of ammonia driven off at room conditions, and the mass of silver chloride that precipitates.
+
+# Solution
+
+Think of working out what a friend spent by counting the change from a known banknote. You never see the purchase, yet the note minus the change gives it. **The acid titre is the change**, and the ammonium ions are what the sodium hydroxide paid for.
+
+> In a back titration the sample's share is the reagent added minus the reagent left over, never the titre itself.
+
+## Measuring the ammonium by what it leaves
+
+The flowchart shows where the <InlineMath math="25.0\text{ mmol}" /> of sodium hydroxide goes. Follow the two branches out of the top box.
+
+<Mermaid
+  title={<>Where the sodium hydroxide goes</>}
+  description={<>The alkali is shared between the ammonium ions and the acid that measures what is left. The chloride from both salts meets the silver nitrate in the second sample.</>}
+  chart={`
+    flowchart TD
+      N0["25.0 mmol NaOH"]
+      N1["17.5 mmol used by NH₄⁺"]
+      N2["7.50 mmol left: 15.0 cm³ HCl"]
+      N3["17.5 mmol NH₃: 420 cm³"]
+      N4["0.936 g NH₄Cl, 0.584 g NaCl"]
+      N5["27.48 mmol Cl⁻: 3.94 g AgCl"]
+      N0 --> N1
+      N0 --> N2
+      N1 --> N3
+      N1 --> N4
+      N4 --> N5
+  `}
 />
 
-- The height stops rising at tube <InlineMath math="2" />, so <InlineMath math="2.0\text{ cm}^3" /> of the metal nitrate exactly uses up the iodide.
-- Moles of <InlineMath math="\text{M}^{x+}" />: <InlineMath math="0.50 \times \dfrac{2.0}{1000} = 0.0010\text{ mol}" />.
-- Moles of <InlineMath math="\text{I}^-" />: <InlineMath math="0.50 \times \dfrac{6.0}{1000} = 0.0030\text{ mol}" />.
-- Ratio <InlineMath math="\text{M} : \text{I} = 1 : 3" />, so the precipitate is <InlineMath math="\text{MI}_3" />, and to balance three <InlineMath math="\text{I}^-" /> the ion must be <InlineMath math="\text{M}^{3+}" />.
+The acid used equals the sodium hydroxide left, so **the ammonium ions took the difference**. That amount fixes both the salt and the gas:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+n(\text{NaOH})&=0.500\times0.0500=0.0250\text{ mol}\\
+n(\text{NaOH})'&=0.500\times0.0150=0.00750\text{ mol}\\
+n(\text{NH}_4^+)&=0.0250-0.00750=0.0175\text{ mol}\\
+m(\text{NH}_4\text{Cl})&=0.0175\times53.5=0.936\text{ g}\\
+\frac{0.936}{1.52}\times100\%&=61.6\%\\
+V(\text{NH}_3)&=0.0175\times24\,000=420\text{ cm}^3
+\end{aligned}" />
 
-- <InlineMath math="\text{MI}" /> would need <InlineMath math="6.0\text{ cm}^3" />, and the height would rise up to tube <InlineMath math="6" />.
-- <InlineMath math="\text{MI}_2" /> would need <InlineMath math="3.0\text{ cm}^3" />, **reading the second tube's height as only part of the way**.
-- <InlineMath math="\text{M}_2\text{I}_3" /> has a <InlineMath math="2 : 3" /> ratio, which would need <InlineMath math="4.0\text{ cm}^3" />.
+Each ammonium ion releases exactly one ammonia molecule, so the gas and the ammonium share the same amount.
+
+## Both salts carry chloride
+
+The rest of the mixture is sodium chloride. Silver nitrate takes **every chloride ion, whichever cation it came with**:
+
+<BlockMath math="\begin{aligned}
+m(\text{NaCl})&=1.52-0.936=0.584\text{ g}\\
+n(\text{NaCl})&=\frac{0.584}{58.5}=0.00998\text{ mol}\\
+n(\text{Cl}^-)&=0.0175+0.00998=0.02748\text{ mol}\\
+m(\text{AgCl})&=0.02748\times143.5=3.94\text{ g}
+\end{aligned}" />
+
+Rounding <InlineMath math="0.00998" /> to <InlineMath math="0.0100" /> too early nudges the result to <InlineMath math="3.95\text{ g}" />, so keep the extra figure until the last step.
+
+## Readings that lose part of the sample
+
+- <InlineMath math="26.4\%" /> with <InlineMath math="180\text{ cm}^3" /> and <InlineMath math="3.82\text{ g}" /> treats **the acid titre as the ammonium itself**, the change instead of the amount spent.
+- <InlineMath math="840\text{ cm}^3" /> **doubles the ammonia**, as if each ammonium ion released two molecules.
+- <InlineMath math="2.51\text{ g}" /> counts **only the chloride from ammonium chloride** and leaves out the sodium chloride.
+
+# Answer
+
+The mixture is **<InlineMath math="61.6\%" /> ammonium chloride**, **<InlineMath math="420\text{ cm}^3" /> of ammonia** is driven off, and **<InlineMath math="3.94\text{ g}" /> of silver chloride** precipitates.

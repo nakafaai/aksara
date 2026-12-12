@@ -1,12 +1,31 @@
-Kita mencari semua nilai <InlineMath math="x" /> yang membuat Fajar berada di atas Eka. Rencananya: tulis selisih nilai akhir Fajar dan Eka sebagai rumus <InlineMath math="x" />, cari kapan selisih itu positif, lalu **periksa nilai seri dengan aturan** <InlineMath math="T" />.
+# Diketahui
 
-# Nilai wawancara Eka dan Fajar
+**Bobot tes tertulis diubah menjadi <InlineMath math="x\%" />** dan **bobot rapor menjadi <InlineMath math="(60-x)\%" />** dengan <InlineMath math="x" /> bilangan bulat dari <InlineMath math="20" /> sampai <InlineMath math="40" />, sedangkan bobot wawancara (<InlineMath math="25\%" />), prestasi (<InlineMath math="15\%" />), dan aturan seri (nilai <InlineMath math="T" /> lebih tinggi didahulukan) tetap. Eka memiliki <InlineMath math="T=86" />, wawancara <InlineMath math="84,80,60" />, <InlineMath math="R=82" />, dan <InlineMath math="P=78" />, sedangkan Fajar memiliki <InlineMath math="T=84" />, wawancara <InlineMath math="82,82,82" />, <InlineMath math="R=85" />, dan <InlineMath math="P=76" />.
 
-Nilai <InlineMath math="W" /> memakai dua nilai tertinggi. Untuk Eka, nilai <InlineMath math="60" /> dibuang, jadi <InlineMath math="W=\tfrac{84+80}{2}=82" />. Untuk Fajar, <InlineMath math="W=\tfrac{82+82}{2}=82" />. **Nilai wawancara keduanya sama**, jadi bagian wawancara tidak memengaruhi selisih.
+# Ditanyakan
 
-# Selisih nilai akhir sebagai rumus
+Rentang bilangan bulat <InlineMath math="x" /> yang membuat Fajar berada di peringkat lebih tinggi daripada Eka.
 
-Kurangkan nilai akhir Eka dari nilai akhir Fajar, komponen demi komponen. Bobot <InlineMath math="T" /> adalah <InlineMath math="\tfrac{x}{100}" /> dan bobot <InlineMath math="R" /> adalah <InlineMath math="\tfrac{60-x}{100}" />:
+# Penyelesaian
+
+> Kurangkan nilai akhir Fajar dan Eka per komponen secara langsung, lalu periksa titik ketika selisihnya nol dengan aturan pemutus seri pada nilai tes tertulis.
+
+Kita nyatakan selisih skor akhir keduanya dalam peubah <InlineMath math="x" />, cari kapan selisih itu positif, lalu **cek kondisi seri pada batas** menggunakan aturan <InlineMath math="T" />.
+
+## Nilai wawancara Eka dan Fajar
+
+Nilai <InlineMath math="W" /> memakai dua nilai tertinggi. Untuk Eka, nilai <InlineMath math="60" /> dibuang, sehingga nilai wawancara keduanya sama-sama <InlineMath math="82" />:
+
+<BlockMath math="\begin{aligned}
+W_{\text{Eka}} &= \frac{84+80}{2}=82\\
+W_{\text{Fajar}} &= \frac{82+82}{2}=82
+\end{aligned}" />
+
+Karena **nilai wawancara keduanya sama**, komponen wawancara tidak memengaruhi selisih nilai akhir.
+
+## Selisih nilai akhir sebagai rumus
+
+Kurangkan nilai akhir Eka dari nilai akhir Fajar, komponen demi komponen, dengan bobot <InlineMath math="T" /> sebesar <InlineMath math="x\%" /> dan bobot <InlineMath math="R" /> sebesar <InlineMath math="(60-x)\%" />:
 
 <BlockMath math="\begin{aligned}
 N_{\text{Fajar}}-N_{\text{Eka}} &= \frac{x}{100}(84-86)+\frac{60-x}{100}(85-82)+0{,}25(82-82)+0{,}15(76-78)\\
@@ -33,19 +52,29 @@ Grafik berikut menggambar selisih <InlineMath math="1{,}5-0{,}05x" /> untuk seti
   valueLabel="Selisih nilai akhir"
 />
 
-# Nilai seri pada batasnya
+Grafik batang menunjukkan selisih menurun linear hingga menyentuh nol di <InlineMath math="x=30" />, sehingga hanya bilangan bulat dari <InlineMath math="20" /> sampai <InlineMath math="29" /> yang memberi keunggulan murni bagi Fajar.
+
+## Nilai seri pada batasnya
 
 Saat <InlineMath math="x=30" />, selisihnya nol, jadi nilai akhir keduanya sama, yaitu <InlineMath math="82{,}6" />. Aturan seri mendahulukan nilai <InlineMath math="T" /> yang lebih tinggi. Eka punya <InlineMath math="T=86" /> dan Fajar <InlineMath math="T=84" />, jadi **pada nilai seri Eka tetap di atas**. Karena itu <InlineMath math="x=30" /> tidak ikut, dan jawabannya <InlineMath math="20\le x\le29" />.
 
 Cek dua titik. Pada <InlineMath math="x=29" />, Fajar mendapat <InlineMath math="82{,}61" /> dan Eka <InlineMath math="82{,}56" />, jadi Fajar unggul. Pada <InlineMath math="x=40" />, yaitu bobot saat ini, rumus memberi <InlineMath math="1{,}5-2=-0{,}5" />, cocok dengan tabel: Eka <InlineMath math="83" /> dan Fajar <InlineMath math="82{,}5" />.
 
-# Mengapa pilihan lain keliru
+## Mengapa pilihan lain keliru
 
 Setiap pilihan yang salah berasal dari **satu bagian selisih yang terlewat** atau batas yang salah.
 
 - <InlineMath math="20\le x\le30" /> muncul kalau nilai seri pada <InlineMath math="x=30" /> dianggap cukup untuk Fajar, padahal aturan <InlineMath math="T" /> memenangkan Eka.
-- <InlineMath math="20\le x\le35" /> muncul kalau selisih prestasi <InlineMath math="0{,}15(76-78)=-0{,}3" /> terlupa, sehingga syaratnya menjadi <InlineMath math="1{,}8-0{,}05x>0" />, yaitu <InlineMath math="x<36" />.
+- <InlineMath math="20\le x\le35" /> muncul kalau selisih prestasi sebesar <InlineMath math="-0{,}3" /> terlupa, sehingga syaratnya bergeser menjadi <InlineMath math="x<36" />:
+
+  <BlockMath math="\begin{aligned}
+  0{,}15(76-78) &= -0{,}3\\
+  1{,}8-0{,}05x &> 0 \iff x < 36
+  \end{aligned}" />
+
 - Semua nilai <InlineMath math="x" /> muncul kalau <InlineMath math="W" /> Eka dihitung sebagai rata-rata ketiga nilai, yaitu <InlineMath math="W\approx74{,}67" />. Selisih wawancara itu cukup besar sehingga Fajar tampak selalu unggul.
 - <InlineMath math="31\le x\le40" /> muncul kalau arah pertidaksamaan terbalik, seolah bobot tes yang lebih besar menguntungkan Fajar, padahal nilai <InlineMath math="T" /> Fajar lebih rendah.
 
-Jadi, Fajar berada di atas Eka tepat untuk <InlineMath math="20\le x\le29" />.
+# Jawaban
+
+Fajar menempati peringkat di atas Eka tepat untuk nilai <InlineMath math="x" /> pada rentang **<InlineMath math="20\le x\le29" />**.

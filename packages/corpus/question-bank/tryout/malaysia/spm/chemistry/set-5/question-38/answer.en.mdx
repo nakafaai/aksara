@@ -1,17 +1,56 @@
-# How many cross-links a polymer has decides how it behaves when heated or stretched
+# Given
 
-Melamine is a thermoset: **its chains are tied together by many covalent cross-links**, so heat cannot make them slide. Polyethene is a thermoplastic, its chains held only by weak forces between molecules. An elastomer sits between them, with a few cross-links that pull the stretched chains back.
+A **<InlineMath math="14.4\text{ g}" /> batch of poly(propenoic acid)**, repeating unit <InlineMath math="\text{C}_3\text{H}_4\text{O}_2" /> with one <InlineMath math="\text{-COOH}" /> group, is stirred with **<InlineMath math="2.00\text{ mol dm}^{-3}" /> sodium hydroxide** until **<InlineMath math="75.0\%" /> of the acid groups** become <InlineMath math="\text{-COONa}" /> groups. The product is dried and can hold water up to <InlineMath math="200" /> times its own mass. H, C, O and Na are <InlineMath math="1" />, <InlineMath math="12" />, <InlineMath math="16" /> and <InlineMath math="23" />.
 
-<Mermaid
-  title={<>Structure and behaviour of three kinds of polymer</>}
-  description={<>A thermoplastic softens, an elastomer stretches and springs back, and a thermoset does not soften.</>}
-  chart={"flowchart LR\n  A[\"Thermoplastic: weak forces between chains\"] --> A2[\"softens, can be remoulded\"]\n  B[\"Elastomer: a few cross-links\"] --> B2[\"stretches and springs back\"]\n  C[\"Thermoset: many cross-links\"] --> C2[\"does not soften\"]"}
+# Asked
+
+The volume of sodium hydroxide solution used, the mass of the dried product, and the greatest mass of water the product can hold.
+
+# Solution
+
+Think of a jacket where three quarters of the plastic buttons are swapped for metal ones. The jacket **gains only the difference** between a metal button and a plastic one for each swap, not the full weight of a new button. Sodium replaces hydrogen in the same way.
+
+> When a group swaps one atom for another, the mass changes by the difference between the two atoms, and the water formed leaves when the product dries.
+
+## Counting acid groups
+
+The repeating unit has <InlineMath math="M_r" /> of <InlineMath math="72" />, so the batch holds <InlineMath math="0.200\text{ mol}" /> of units, and **every unit carries exactly one acid group**. The chart shows the acid groups before and after the alkali. Compare the two bars after the reaction.
+
+<Chart
+  title={<>Acid groups before and after the alkali</>}
+  description={<>All <InlineMath math="200\text{ mmol}" /> of units start as acid groups. The alkali converts <InlineMath math="150\text{ mmol}" /> of them and leaves <InlineMath math="50\text{ mmol}" /> untouched.</>}
+  bars="apart"
+  categories={["Before", "After"]}
+  series={[
+    { label: "Acid groups", mark: "bar", values: [200, 50] },
+    { label: "Sodium salt groups", mark: "bar", values: [0, 150] },
+  ]}
+  valueLabel="Groups (mmol)"
 />
 
-So statements I and II are correct.
+The alkali converts <InlineMath math="150\text{ mmol}" /> and leaves <InlineMath math="50\text{ mmol}" /> untouched. That needs <InlineMath math="0.150\text{ mol}" /> of sodium hydroxide, which is <InlineMath math="75.0\text{ cm}^3" /> of the solution.
 
-# Why the other options are wrong
+## What the dried solid gains
 
-- I alone leaves out II, the reason a thermoplastic softens.
-- III is wrong. **Without any cross-links, stretched chains would slide apart and not spring back**.
-- IV is wrong: a thermoset cannot be melted down, which is why it is the hardest to recycle.
+**Each converted group swaps one hydrogen atom for one sodium atom**, so it gains <InlineMath math="22" /> in mass, and the water formed is driven off on drying. The working below finds the volume, the dried mass and the water held.
+
+<BlockMath math="\begin{aligned}
+n&=\tfrac{14.4}{72}=0.200\text{ mol},\quad n(\text{NaOH})=0.750\times0.200=0.150\text{ mol}\ \Rightarrow\ V=\tfrac{0.150}{2.00}=0.0750\text{ dm}^3\\
+m&=14.4+0.150\times(23-1)=17.7\text{ g},\quad 200\times17.7=3540\text{ g}=3.54\text{ kg}
+\end{aligned}" />
+
+The dried product has a mass of <InlineMath math="17.7\text{ g}" />.
+
+## Two hundred times the dried mass
+
+The absorbency belongs to the finished product, whose ionic groups pull water into the network, so **the factor of two hundred multiplies the dried mass**. The product can hold <InlineMath math="3.54\text{ kg}" /> of water.
+
+## Rows that count the wrong mass
+
+- The row with <InlineMath math="100\text{ cm}^3" /> and <InlineMath math="18.8\text{ g}" /> neutralises **every acid group** instead of three quarters.
+- The <InlineMath math="20.4\text{ g}" /> row adds the whole sodium hydroxide unit to each group and keeps the water that left on drying.
+- The <InlineMath math="2.88\text{ kg}" /> row applies the factor to the starting polymer, which has not yet met the alkali.
+
+# Answer
+
+**<InlineMath math="75.0\text{ cm}^3" /> of sodium hydroxide solution** is used, the dried product has **a mass of <InlineMath math="17.7\text{ g}" />**, and it can hold **<InlineMath math="3.54\text{ kg}" /> of water** at most.

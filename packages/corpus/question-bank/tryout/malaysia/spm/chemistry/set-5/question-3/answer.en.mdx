@@ -1,29 +1,66 @@
-# Count the particles of one ion, then weigh it with its own isotopes
+# Given
 
-A charge of <InlineMath math="2-" /> means **two more electrons than protons**. The isotopes change only the neutrons, but they set the ion's mass, so the moles must come from <InlineMath math="106" />, not from the usual <InlineMath math="96" />.
+**<InlineMath math="3.04\text{ g}" /> of <InlineMath math="\text{Na}_2{}^{34}\text{S}(^{18}\text{O})_4" />**, made only from sulfur-34 and oxygen-18, is dissolved and **all its sulfate ions are precipitated by excess barium chloride**. Each labelled atom has a relative mass equal to its nucleon number.
 
-<Chart
-  title={<>Particles in one ion</>}
-  description={<>One ion holds <InlineMath math="48" /> protons, <InlineMath math="50" /> electrons and <InlineMath math="58" /> neutrons.</>}
-  bars="apart"
-  categories={["Protons", "Electrons", "Neutrons"]}
-  series={[
-    { label: "Particles per ion", mark: "bar", values: [48, 50, 58] },
-  ]}
-  valueLabel="Particles per ion"
-/>
+- Proton numbers: <InlineMath math="\text{O}=8" />, <InlineMath math="\text{Na}=11" />, <InlineMath math="\text{S}=16" />.
+- Relative atomic masses: <InlineMath math="\text{Na}=23" />, <InlineMath math="\text{Ba}=137" />.
+- Avogadro constant: <InlineMath math="6.02\times10^{23}\text{ mol}^{-1}" />.
+
+# Asked
+
+The mass of the dried precipitate, the number of electrons in one labelled sulfate ion, and the number of neutrons in all the sulfate ions of the precipitate.
+
+# Solution
+
+Picture a box of building blocks where every block has been swapped for a heavier copy of the same shape. The box still holds the same number of blocks, but **the scale reads more**, and the heavier blocks stay heavy wherever the box goes. The labelled sulfate ions behave like that box.
+
+> Isotopes change an atom's mass and neutrons, but never its protons or electrons, which depend only on the element and the charge.
+
+## The labelled mass sets the moles
+
+Each labelled atom counts at its nucleon number, so **use <InlineMath math="34" /> for sulfur and <InlineMath math="18" /> for each oxygen**, both in the salt and in the precipitate:
 
 <BlockMath math="\begin{aligned}
-p&=16+4(8)=48,\quad e=48+2=50\\
-M&=34+4(18)=106\text{ g mol}^{-1}\\
-n&=\frac{2.12}{106}=0.0200\text{ mol}\\
-N_e&=0.0200\times50\times6.02\times10^{23}=6.02\times10^{23}
+M(\text{Na}_2{}^{34}\text{S}^{18}\text{O}_4)&=2(23)+34+4(18)=152\\
+n&=\frac{3.04}{152}=0.0200\text{ mol}\\
+M(\text{Ba}^{34}\text{S}^{18}\text{O}_4)&=137+34+4(18)=243\\
+m&=0.0200\times243=4.86\text{ g}
 \end{aligned}" />
 
-So <InlineMath math="2.12\text{ g}" /> holds exactly one mole of electrons.
+Barium ions collect the labelled sulfate ions one to one, so the label travels into the solid. The ordinary <InlineMath math="233" /> for barium sulfate would only fit a precipitate without the tracer.
 
-# Why the other options are wrong
+## Electrons from the charge and neutrons from the label
 
-- <InlineMath math="46" /> takes electrons away for a negative charge, the wrong way round.
-- <InlineMath math="6.65\times10^{23}" /> uses the mass of ordinary sulfate, <InlineMath math="96" />. **These heavy isotopes make the ion weigh <InlineMath math="106" />**.
-- <InlineMath math="48" /> is the number of protons, which ignores the charge.
+The chart below compares one labelled sulfate ion with a natural one. Look at which bar changes and which bars stay equal.
+
+<Chart
+  title={<>Particles in one sulfate ion</>}
+  description={<>Labelled and natural sulfate ions have the same protons and electrons. Only the neutrons change, <InlineMath math="58" /> against <InlineMath math="48" />.</>}
+  bars="apart"
+  categories={["Protons", "Neutrons", "Electrons"]}
+  series={[
+    { label: "Labelled ion", mark: "bar", values: [48, 58, 50] },
+    { label: "Natural ion", mark: "bar", values: [48, 48, 50] },
+  ]}
+  valueLabel="Number per ion"
+/>
+
+Only the neutron bar moves, so **the label shows up in the neutrons alone**. The electrons follow the protons plus the charge. Count both per ion, then scale the neutrons up to all the ions in the precipitate:
+
+<BlockMath math="\begin{aligned}
+N(\text{e}^-)&=16+4(8)+2=50\\
+N(\text{n}^0)&=(34-16)+4(18-8)=58\\
+0.0200\times58\times6.02\times10^{23}&=6.98\times10^{23}
+\end{aligned}" />
+
+Each of the <InlineMath math="0.0200\text{ mol}" /> of sulfate ions carries <InlineMath math="58" /> neutrons, ten more than a natural ion.
+
+## Counts that lose part of the label
+
+- <InlineMath math="4.66\text{ g}" /> with <InlineMath math="5.78\times10^{23}" /> uses the ordinary masses and <InlineMath math="48" /> neutrons per ion, as if **the tracer were not there**.
+- <InlineMath math="48" /> electrons counts only the protons and forgets **the two extra electrons of the charge**.
+- <InlineMath math="3.37\times10^{23}" /> counts the neutrons of only one oxygen atom per ion, <InlineMath math="28" /> instead of <InlineMath math="58" />.
+
+# Answer
+
+The dried precipitate weighs **<InlineMath math="4.86\text{ g}" />**, one labelled sulfate ion has **<InlineMath math="50" /> electrons**, and all the sulfate ions in it hold **<InlineMath math="6.98\times10^{23}" /> neutrons**.

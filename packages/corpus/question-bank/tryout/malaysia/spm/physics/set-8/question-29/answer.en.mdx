@@ -1,0 +1,75 @@
+# Given
+
+A washing machine case is earthed through **a path of <InlineMath math="0.50\,\Omega" />**. The plug holds a <InlineMath math="13\text{ A}" /> fuse in the live wire, and the supply is <InlineMath math="240\text{ V}" />. A fault joins the live wire to the case, and the live wire up to the fault has <InlineMath math="0.30\,\Omega" />. A person touching the case adds a path to earth of <InlineMath math="1000\,\Omega" />. Earth is at <InlineMath math="0\text{ V}" />.
+
+# Asked
+
+The current through the fuse just after the fault, the current through the person before the fuse melts, and the current through the person with the earth wire loose, together with whether the fuse melts.
+
+# Solution
+
+Rain on a roof pours mostly down the wide drainpipe, and only a trickle soaks through a sponge lying beside it, because **the wide path takes nearly all the flow**. From the case, the earth wire is the drainpipe and the person is the sponge.
+
+> Resistances side by side share one voltage, and each carries that voltage divided by its own resistance. A fuse responds only to the total current in the live wire.
+
+## The current through the fuse
+
+The earth wire and the person sit side by side, and **that pair is in series with the live wire**:
+
+<BlockMath math="\begin{aligned}
+R&=0.30+\frac{0.50\times1000}{0.50+1000}=0.30+0.49975=0.79975\,\Omega\\
+I&=\frac{240}{0.79975}=300\text{ A}
+\end{aligned}" />
+
+That is more than twenty times the fuse rating, so **the fuse melts within a moment**.
+
+## The voltage on the case before the fuse melts
+
+Pushing that current through the earth wire needs a voltage across it, and **the person has the same voltage across them**:
+
+<BlockMath math="\begin{aligned}
+V&=300\times0.50=150\text{ V}\\
+I_p&=\frac{150}{1000}=0.150\text{ A}
+\end{aligned}" />
+
+The diagram below follows the fault current from the supply through the case to earth. Trace both branches that leave the case.
+
+<Mermaid
+  title={<>Where the fault current goes</>}
+  description={<>With the earth wire connected, almost all of the current takes the earth wire, and the case sits at about <InlineMath math="150\text{ V}" /> until the fuse melts. With the earth wire loose, only the person joins the case to earth.</>}
+  chart={`
+    flowchart TD
+      N0["Supply, 240 V"]
+      N1["Fuse and live wire, 0.30 Ω"]
+      N2["Metal case, about 150 V"]
+      N3["Earth wire, 0.50 Ω, about 300 A"]
+      N4["Person and wet floor, 1000 Ω, 0.150 A"]
+      N5["Earth, 0 V"]
+      N0 --> N1
+      N1 --> N2
+      N2 --> N3
+      N2 --> N4
+      N3 --> N5
+      N4 --> N5
+  `}
+/>
+
+**Both branches hang from the same <InlineMath math="150\text{ V}" /> on the case**, so a small current flows through the person alongside the huge current in the earth wire until the fuse melts.
+
+## The current with the earth wire loose
+
+With the earth wire loose, the only path from the case to earth runs through the person, so **the live wire and the person form one series circuit**:
+
+<BlockMath math="I=\frac{240}{0.30+1000}=0.240\text{ A}" />
+
+That current is far below <InlineMath math="13\text{ A}" />, so **the fuse does not melt and the shock simply goes on**. A current too small to trouble a fuse can still be very dangerous to a person.
+
+## Answers that misjudge the earth wire
+
+- <InlineMath math="0\text{ A}" /> assumes the earth wire holds the case at <InlineMath math="0\text{ V}" />, but **a large current through it leaves <InlineMath math="150\text{ V}" /> across it**.
+- <InlineMath math="480\text{ A}" /> leaves out the live wire's <InlineMath math="0.30\,\Omega" />, as if the fault sat right at the socket.
+- Saying the fuse melts with the earth wire loose mixes up its job, which is to stop currents large enough to overheat the wiring.
+
+# Answer
+
+**About <InlineMath math="300\text{ A}" /> flows through the fuse and <InlineMath math="0.150\text{ A}" /> through the person before it melts, while with the earth wire loose <InlineMath math="0.240\text{ A}" /> flows through the person and the fuse does not melt**.

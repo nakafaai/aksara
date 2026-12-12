@@ -1,55 +1,47 @@
-import { aiProgrammingData } from "#corpus/material/lesson/ai-ds/ai-programming/data";
-import { aiProgrammingNumpy } from "#corpus/material/lesson/ai-ds/ai-programming/numpy";
-import { aiProgrammingSyntax } from "#corpus/material/lesson/ai-ds/ai-programming/syntax";
-import { aiProgrammingTools } from "#corpus/material/lesson/ai-ds/ai-programming/tools";
-import { defineLessonMaterial } from "#corpus/material/schema";
+import type { LessonModule } from "#corpus/material/schema";
 
-export const lessonAiDsAiProgrammingMaterial = defineLessonMaterial({
+const lesson: LessonModule = {
   assetRoot: "material/lesson/ai-ds/ai-programming",
   domain: "ai-ds",
   key: "lesson.ai-ds.ai-programming",
   kind: "lesson",
   routeSlugs: {
-    de: "ki-programmierung",
     en: "ai-programming",
     id: "pemrograman-ai",
+    de: "ki-programmierung",
     ms: "pengaturcaraan-ai",
   },
   sections: [
-    aiProgrammingSyntax.arithmeticOperator,
-    aiProgrammingNumpy.arrayNumpy,
-    aiProgrammingNumpy.arrayOperationNumpy,
-    aiProgrammingNumpy.attributeDataTypeNumpy,
-    aiProgrammingSyntax.comparisonLogic,
-    aiProgrammingData.container,
-    aiProgrammingSyntax.controlFlow,
-    aiProgrammingData.dictionary,
-    aiProgrammingSyntax.escapeSequence,
-    aiProgrammingData.everythingObjectPython,
-    aiProgrammingTools.fileInputOutput,
-    aiProgrammingSyntax.function,
-    aiProgrammingData.immutableMutableIdentity,
-    aiProgrammingData.indexingSlicing,
-    aiProgrammingNumpy.indexingSlicingNumpy,
-    aiProgrammingData.iterable,
-    aiProgrammingTools.markdownCli,
-    aiProgrammingTools.mathFunction,
-    aiProgrammingData.numberAttributeMethod,
-    aiProgrammingData.numbers,
-    aiProgrammingSyntax.printFunction,
-    aiProgrammingSyntax.pythonStep1,
-    aiProgrammingData.stringFormatting,
-    aiProgrammingData.stringMethod,
-    aiProgrammingData.stringObject,
-    aiProgrammingSyntax.syntacticSugar,
-    aiProgrammingSyntax.variable,
+    "arithmetic-operator",
+    "array-numpy",
+    "array-operation-numpy",
+    "attribute-data-type-numpy",
+    "comparison-logic",
+    "container",
+    "control-flow",
+    "dictionary",
+    "escape-sequence",
+    "everything-object-python",
+    "file-input-output",
+    "function",
+    "immutable-mutable-identity",
+    "indexing-slicing",
+    "indexing-slicing-numpy",
+    "iterable",
+    "markdown-cli",
+    "math-function",
+    "number-attribute-method",
+    "numbers",
+    "print-function",
+    "python-step-1",
+    "string-formatting",
+    "string-method",
+    "string-object",
+    "syntactic-sugar",
+    "variable",
   ],
   slug: "ai-programming",
   translations: {
-    de: {
-      description: "Schreibe Python-Code mit sicheren Rechenregeln.",
-      title: "KI-Programmierung",
-    },
     en: {
       description: "Use Python arithmetic operators with correct precedence.",
       title: "AI Programming",
@@ -58,9 +50,15 @@ export const lessonAiDsAiProgrammingMaterial = defineLessonMaterial({
       description: "Gunakan operator aritmatika Python dengan urutan tepat.",
       title: "Pemrograman AI",
     },
+    de: {
+      description: "Schreibe Python-Code mit sicheren Rechenregeln.",
+      title: "KI-Programmierung",
+    },
     ms: {
       description: "Guna operator aritmetik Python dengan keutamaan betul.",
       title: "Pengaturcaraan AI",
     },
   },
-});
+};
+
+export default lesson;

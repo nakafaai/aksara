@@ -1,28 +1,67 @@
-# Every bond joins two atoms, so halve the count per atom
+# Given
 
-Each carbon in diamond makes four bonds, but **every bond is shared by the two atoms it joins**, so diamond holds two bonds per atom. Graphite's three bonds per atom give one and a half.
+**<InlineMath math="12.40\text{ g}" /> of a powder** is a mixture of diamond and rhombic sulfur. It is shaken with excess carbon disulfide, an organic solvent, and filtered, and **the dried solid on the filter paper weighs <InlineMath math="6.00\text{ g}" />**.
 
-<Chart
-  title={<>Bonds per carbon atom</>}
-  description={<>Diamond has <InlineMath math="2" /> bonds per carbon atom, graphite <InlineMath math="1.5" />.</>}
-  bars="apart"
-  categories={["Diamond", "Graphite"]}
-  series={[
-    { label: "Bonds per atom", mark: "bar", values: [2, 1.5] },
-  ]}
-  valueLabel="Bonds per atom"
+- Diamond: a giant covalent structure, each carbon atom bonded to four other carbon atoms.
+- Rhombic sulfur: <InlineMath math="\text{S}_8" /> molecules, each a ring of eight atoms with every sulfur atom bonded to its two neighbours.
+- <InlineMath math="\text{C}=12" />, <InlineMath math="\text{S}=32" />, Avogadro constant <InlineMath math="6.02\times10^{23}\text{ mol}^{-1}" />.
+
+# Asked
+
+The number of covalent bonds in the solid on the filter paper and in the substance that dissolved, and the number of covalent bonds that break as that substance dissolves.
+
+# Solution
+
+Stir sugar and sand into a glass of water. The sugar disappears and the sand stays, because **only small separate particles can drift off into a solvent**. Here the organic solvent plays the water, and it sorts the two solids the same way.
+
+> Each covalent bond joins two atoms, so counting bonds from every atom counts each bond twice unless you halve the total.
+
+## What stays on the filter paper
+
+**A giant covalent lattice cannot dissolve** in an organic solvent, while small <InlineMath math="\text{S}_8" /> molecules can. So the <InlineMath math="6.00\text{ g}" /> on the paper is diamond, and the missing <InlineMath math="6.40\text{ g}" /> is the sulfur that dissolved. The flowchart below follows each solid through the filter. Follow both branches down to the bond counts.
+
+<Mermaid
+  title={<>Following each solid through the filter</>}
+  description={<>The organic solvent carries off the sulfur molecules and leaves the diamond lattice behind, then the bonds in each part are counted.</>}
+  chart={`
+    flowchart TD
+      N0["Powder, 12.40 g"]
+      N1["Shaken with carbon disulfide, then filtered"]
+      N2["On the paper: diamond, 6.00 g"]
+      N3["In the solution: S₈ rings, 6.40 g"]
+      N4["0.500 mol C, 1.00 mol of C-C bonds"]
+      N5["0.0250 mol S₈, 0.200 mol of S-S bonds"]
+      N0 --> N1
+      N1 --> N2
+      N1 --> N3
+      N2 --> N4
+      N3 --> N5
+  `}
 />
 
+Diamond ends on the paper with <InlineMath math="1.00\text{ mol}" /> of bonds, and the sulfur rings end in the solution with <InlineMath math="0.200\text{ mol}" /> of bonds.
+
+## Each bond has two ends
+
+A carbon atom in diamond reaches four neighbours, but **each bond is shared by two atoms**, so diamond has two bonds per carbon atom. A ring of eight sulfur atoms closes with eight bonds, one per sulfur atom:
+
 <BlockMath math="\begin{aligned}
-n(\text{C})&=\tfrac{6.0}{12}=0.50\text{ mol}\\
-\text{diamond}&:\ 0.50\times\tfrac{4}{2}=1.0\text{ mol}=6.02\times10^{23}\\
-\text{graphite}&:\ 0.50\times\tfrac{3}{2}=0.75\text{ mol}=4.52\times10^{23}
+\text{C}:\ \tfrac{6.00}{12}\times2&=1.00\text{ mol}\ \Rightarrow\ 6.02\times10^{23}\\
+\text{S}_8:\ \tfrac{6.40}{256}\times8&=0.200\text{ mol}\ \Rightarrow\ 1.20\times10^{23}
 \end{aligned}" />
 
-Graphite's fourth electron is delocalised along the layer and forms no bond between two particular atoms, which is why graphite conducts.
+The paper holds <InlineMath math="6.02\times10^{23}" /> covalent bonds and the solution holds <InlineMath math="1.20\times10^{23}" />.
 
-# Why the other options are wrong
+## Dissolving keeps the rings whole
 
-- <InlineMath math="1.20\times10^{24}" /> counts every bond twice, once from each atom at its ends.
-- Equal counts ignore that a graphite atom makes three bonds, not four.
-- <InlineMath math="3.01\times10^{23}" /> halves the count twice. **Halve once, for the two ends of each bond**.
+The solvent only pulls whole <InlineMath math="\text{S}_8" /> rings away from each other. It overcomes **the weak forces between molecules** and breaks no covalent bond, which is why evaporating the solvent gives back the same sulfur.
+
+## Counts that swap or double the bonds
+
+- <InlineMath math="1.13\times10^{23}" /> with <InlineMath math="6.42\times10^{23}" /> swaps the solids and puts sulfur on the paper, though **diamond cannot dissolve**.
+- <InlineMath math="1.20\times10^{24}" /> with <InlineMath math="2.41\times10^{23}" /> counts each bond from both ends and so doubles both counts.
+- <InlineMath math="1.20\times10^{23}" /> bonds broken assumes the rings open, though dissolving only overcomes **the forces between molecules**.
+
+# Answer
+
+The diamond on the filter paper has **<InlineMath math="6.02\times10^{23}" /> covalent bonds**, the dissolved sulfur has **<InlineMath math="1.20\times10^{23}" />**, and **no covalent bonds** break as the sulfur dissolves.

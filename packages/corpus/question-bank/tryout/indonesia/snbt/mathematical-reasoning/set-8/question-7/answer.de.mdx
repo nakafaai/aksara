@@ -1,16 +1,28 @@
-Der Preis jedes Tickets steht fest, weil seine Nummer feststeht. Wählen können die Freunde nur, **wie sie die neun Tickets auf Käufe verteilen**, und diese Verteilung entscheidet über Rabatt und Servicegebühren. So gehst du vor: Bestimme den Preis jeder Nummer, finde die beste Zahl von Käufen und Rabatten und lege dann die Reihenfolge der Käufe fest.
+# Gegeben
 
-# Der Preis jeder Ticketnummer
+Nach <InlineMath math="147" /> verkauften Tickets **kaufen neun Freunde die Nummern <InlineMath math="148" /> bis <InlineMath math="156" />** direkt hintereinander (Nummern <InlineMath math="148" /> bis <InlineMath math="150" /> Early Bird zu <InlineMath math="\text{Rp}120{.}000" />, Nummern <InlineMath math="151" /> bis <InlineMath math="156" /> Presale zu <InlineMath math="\text{Rp}150{.}000" />). Jeder Kauf fasst höchstens <InlineMath math="4" /> Tickets, **genau <InlineMath math="4" /> Tickets erhalten <InlineMath math="10\%" /> Rabatt**, und pro Kauf fallen <InlineMath math="\text{Rp}5{.}000" /> Gebühr an.
+
+# Gesucht
+
+Wie niedrig kann der Gesamtbetrag einschließlich aller Servicegebühren für die neun Freunde höchstens gedrückt werden?
+
+# Lösung
+
+> Bilde möglichst viele Viererkäufe bei minimaler Gebührenzahl und lege den einzelnen Kauf ohne Rabatt genau auf das erste, billigste Ticket.
+
+## Der Preis jeder Ticketnummer
 
 Die Freunde bekommen die Tickets <InlineMath math="148" /> bis <InlineMath math="156" />. Die ersten drei, die Nummern <InlineMath math="148" />, <InlineMath math="149" /> und <InlineMath math="150" />, sind **noch Early Bird**. Die übrigen sechs, die Nummern <InlineMath math="151" /> bis <InlineMath math="156" />, sind Presale.
 
 <BlockMath math="3\cdot120{.}000+6\cdot150{.}000=360{.}000+900{.}000=1{.}260{.}000" />
 
-# Zahl der Käufe und Rabatte
+## Zahl der Käufe und Rabatte
 
-Ein Kauf enthält höchstens vier Tickets, für neun Tickets braucht es also mindestens <InlineMath math="3" /> Käufe. Der Rabatt gilt nur für Käufe mit genau vier Tickets, und bei neun Tickets **gibt es höchstens zwei Käufe mit vier Tickets**. Höchstens acht Tickets bekommen also Rabatt, und die beste Aufteilung ist <InlineMath math="4" />, <InlineMath math="4" /> und <InlineMath math="1" /> Ticket. Ein vierter Kauf brächte nur eine weitere Gebühr, aber keinen zusätzlichen Rabatt.
+Ein Kauf enthält höchstens vier Tickets, für neun Tickets braucht es also mindestens <InlineMath math="3" /> Käufe. Der Rabatt gilt nur für Käufe mit genau vier Tickets, und bei neun Tickets **gibt es höchstens zwei Käufe mit vier Tickets**.
 
-# Die Reihenfolge der Käufe
+Höchstens acht Tickets bekommen also Rabatt, weshalb <InlineMath math="4" />, <InlineMath math="4" /> und <InlineMath math="1" /> Ticket optimal sind. Ein vierter Kauf brächte nur eine weitere Gebühr, aber keinen zusätzlichen Rabatt.
+
+## Die Reihenfolge der Käufe
 
 Ein Ticket bekommt sicher keinen Rabatt. Der Rabatt beträgt zehn Prozent des Ticketpreises, also **sollte das billigste Ticket leer ausgehen**. Die billigsten Tickets kommen zuerst, das ist Nummer <InlineMath math="148" />. Der erste Kauf enthält also ein Ticket, danach folgen zwei Käufe mit je vier Tickets:
 
@@ -21,7 +33,14 @@ Ein Ticket bekommt sicher keinen Rabatt. Der Rabatt beträgt zehn Prozent des Ti
 \text{Summe: }&120{.}000+486{.}000+540{.}000+3\cdot5{.}000=1{.}161{.}000
 \end{aligned}" />
 
-Prüfe das auf einem zweiten Weg. Der Rabatt beträgt zehn Prozent aller Tickets außer Nummer <InlineMath math="148" />, also <InlineMath math="10\%\cdot(1{.}260{.}000-120{.}000)=114{.}000" />. Die Summe ist dann <InlineMath math="1{.}260{.}000-114{.}000+15{.}000=1{.}161{.}000" />, dasselbe Ergebnis.
+Prüfe das auf einem zweiten Weg: Ziehe zehn Prozent von allen Tickets außer Nummer <InlineMath math="148" /> ab und addiere anschließend die drei Servicegebühren.
+
+<BlockMath math="\begin{aligned}
+\text{Rabatt} &= 10\%\cdot(1{.}260{.}000-120{.}000)=114{.}000 \\
+\text{Gesamtbetrag} &= 1{.}260{.}000-114{.}000+15{.}000=1{.}161{.}000
+\end{aligned}" />
+
+Beide Wege führen auf denselben Betrag.
 
 Das Diagramm zeigt das in jedem der drei Käufe gezahlte Geld. **Nur der erste Kauf bekommt keinen Rabatt**, und er enthält das billigste Ticket.
 
@@ -34,7 +53,9 @@ Das Diagramm zeigt das in jedem der drei Käufe gezahlte Geld. **Nur der erste K
   valueLabel="Gezahltes Geld (Rupiah)"
 />
 
-# Die falschen Antworten
+Die drei Balken (<InlineMath math="\text{Rp}125{.}000" />, <InlineMath math="\text{Rp}491{.}000" /> und <InlineMath math="\text{Rp}545{.}000" />) bestätigen, dass alle sechs teureren Presale-Tickets in den beiden rabattierten Viererpaketen landen.
+
+## Die falschen Antworten
 
 Jede andere Antwort entsteht durch **einen naheliegenden Fehler**.
 
@@ -43,4 +64,6 @@ Jede andere Antwort entsteht durch **einen naheliegenden Fehler**.
 - <InlineMath math="\text{Rp}1{.}191{.}000" /> berechnet die Gebühr pro Ticket, <InlineMath math="9\cdot5{.}000=45{.}000" />, obwohl sie pro Kauf anfällt.
 - <InlineMath math="\text{Rp}1{.}275{.}000" /> teilt die Tickets auf drei Käufe mit je drei Tickets auf, sodass es gar keinen Rabatt gibt.
 
-Die Freunde zahlen also mindestens <InlineMath math="\text{Rp}1{.}161{.}000" />.
+# Antwort
+
+Die neun Freunde müssen mindestens **<InlineMath math="\text{Rp}1{.}161{.}000" />** bezahlen.

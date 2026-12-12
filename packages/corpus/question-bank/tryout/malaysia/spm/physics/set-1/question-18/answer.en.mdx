@@ -1,28 +1,30 @@
-# The angle at the second face
+# Given
 
-There are two steps. First, find the angle of refraction at the top face with Snell's law. Second, because the side face is perpendicular to the top face, **the normals of the two faces are perpendicular too**, so the angle of incidence at the side is <InlineMath math="90^\circ-r" />. Compare that angle with the critical angle of the glass.
+A ray in air strikes the top face of a rectangular glass block at an **angle of incidence of <InlineMath math="60^\circ" />**. It refracts into the glass and reaches the vertical side face, which is **perpendicular to the top face**. The refractive index of the glass is <InlineMath math="1.50" />.
 
-Change the angle of incidence in the lab and watch the side face. For every angle the ray meets it past the critical angle, so it reflects back into the glass.
+# Asked
 
-<GlassBlockLab
-  title={<>The ray through the glass block</>}
-  description={<>A ray strikes the top face of a glass block of refractive index <InlineMath math="1.50" />.</>}
-  labels={{
-    critical: <>Critical angle <InlineMath math="c" /></>,
-    incidence: <>Angle of incidence <InlineMath math="i" /></>,
-    incidenceName: "Angle of incidence",
-    next: <>Angle at the side face</>,
-    outcome: <>At the side face</>,
-    reflected: <>Total internal reflection</>,
-    refracted: <>Leaves the glass</>,
-    refraction: <>Angle of refraction <InlineMath math="r" /></>,
-    viewLabel: "A ray through a glass block",
-  }}
-  incidence={60}
-  index={1.5}
-/>
+What happens to the ray when it reaches the side face of the block.
 
-Follow the ray through the block. The two normals are perpendicular, so the angle at the side face is what is left of <InlineMath math="90^\circ" /> after the angle of refraction.
+# Solution
+
+Picture a torch beam slipping into a swimming pool through the surface and travelling on to the pool's vertical wall. Whether it escapes through the wall depends on **how steeply it hits that wall**, measured from the wall's own normal, not from the water surface.
+
+> Each face has its own normal, and the angle that matters is the angle to the normal of the face the ray is meeting. Total internal reflection happens when a ray going from glass to air meets a face at more than the critical angle.
+
+## Refraction at the top face
+
+Use Snell's law at the top face to find **the angle of refraction inside the glass**.
+
+<BlockMath math="\begin{aligned}
+n &= \frac{\sin i}{\sin r}\\
+\sin r &= \frac{\sin60^\circ}{1.50} = 0.5774\\
+r &= 35.26^\circ
+\end{aligned}" />
+
+## Angle at the side face
+
+Follow the ray through the block below. Look at the two normals and the right angle between them.
 
 <MathVisual
   title={<>The ray inside the glass block</>}
@@ -61,16 +63,46 @@ Follow the ray through the block. The two normals are perpendicular, so the angl
   }}
 />
 
+The side face is perpendicular to the top face, so **the two normals are perpendicular too**. The angle of incidence at the side face is what is left of <InlineMath math="90^\circ" /> after the angle of refraction.
+
 <BlockMath math="\begin{aligned}
-\sin r&=\frac{\sin60^\circ}{1.50}=0.577\ \Rightarrow\ r\approx35.3^\circ\\
-i_2&=90^\circ-35.3^\circ\approx54.7^\circ\\
-\sin c&=\frac1{1.50}\ \Rightarrow\ c\approx41.8^\circ
+i_2 &= 90^\circ-35.26^\circ = 54.74^\circ\approx55^\circ\\
+\sin c &= \frac1{1.50} = 0.6667\\
+c &= 41.81^\circ
 \end{aligned}" />
 
-The ray goes from glass towards air with <InlineMath math="i_2\approx55^\circ" />, larger than the critical angle of <InlineMath math="41.8^\circ" />. So total internal reflection occurs at the side face.
+The ray goes from glass towards air at about <InlineMath math="55^\circ" />, which is **larger than the critical angle** of about <InlineMath math="42^\circ" />, so total internal reflection occurs.
 
-# Why the other options are wrong
+## Every angle of incidence in the lab
 
-- <InlineMath math="35^\circ" /> is the angle of refraction at the top face, not the angle of incidence at the side face, because **the normals of the two faces are perpendicular**.
-- The ray does not leave at <InlineMath math="60^\circ" />, because the side of the block is not parallel to the original ray and the angle of incidence is past the critical angle.
-- <InlineMath math="30^\circ" /> is smaller than the critical angle, so if the angle really were <InlineMath math="30^\circ" />, the ray would leave.
+Change the angle of incidence in the lab and watch what happens at the side face each time.
+
+<GlassBlockLab
+  title={<>The ray through the glass block</>}
+  description={<>A ray strikes the top face of a glass block of refractive index <InlineMath math="1.50" />.</>}
+  labels={{
+    critical: <>Critical angle <InlineMath math="c" /></>,
+    incidence: <>Angle of incidence <InlineMath math="i" /></>,
+    incidenceName: "Angle of incidence",
+    next: <>Angle at the side face</>,
+    outcome: <>At the side face</>,
+    reflected: <>Total internal reflection</>,
+    refracted: <>Leaves the glass</>,
+    refraction: <>Angle of refraction <InlineMath math="r" /></>,
+    viewLabel: "A ray through a glass block",
+  }}
+  incidence={60}
+  index={1.5}
+/>
+
+Even at a grazing angle the angle of refraction cannot pass <InlineMath math="41.8^\circ" />, so the side face is always met at more than <InlineMath math="48^\circ" />. **The ray is reflected back into the glass for every angle**, not just for <InlineMath math="60^\circ" />.
+
+## Choices that use the wrong normal
+
+- An angle of about <InlineMath math="35^\circ" /> is the angle of refraction at the top face, not the angle of incidence at the side face, because **the normals of the two faces are perpendicular**.
+- Leaving at <InlineMath math="60^\circ" /> assumes the side face is parallel to the top face, as in a ray passing straight through a block, but here the faces meet at a right angle.
+- An angle of about <InlineMath math="30^\circ" /> subtracts the angle in air from <InlineMath math="90^\circ" />, and such a small angle would let the ray leave instead of reflecting.
+
+# Answer
+
+At the side face the ray strikes at about <InlineMath math="55^\circ" /> to the normal, above the critical angle, so **total internal reflection occurs**.

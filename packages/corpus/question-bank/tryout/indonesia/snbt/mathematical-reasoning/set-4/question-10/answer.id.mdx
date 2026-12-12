@@ -1,6 +1,18 @@
-Kita mencari <InlineMath math="3" /> penerima beasiswa dari <InlineMath math="6" /> calon. Rencananya: hitung <InlineMath math="W" /> dengan aturan dua nilai tertinggi, hitung nilai akhir, saring calon yang tidak memenuhi syarat, lalu urutkan. **Tiga aturan kecil menentukan hasilnya**: cara menghitung <InlineMath math="W" />, syarat setiap komponen, dan aturan nilai seri.
+# Diketahui
 
-# Nilai wawancara setiap calon
+Tabel memuat nilai tes tertulis <InlineMath math="T" />, tiga nilai pewawancara, rapor <InlineMath math="R" />, dan prestasi <InlineMath math="P" /> untuk **enam calon** (Ayu, Bayu, Citra, Dimas, Eka, Fajar). Nilai wawancara <InlineMath math="W" /> adalah rata-rata **dua nilai pewawancara tertinggi**. Beasiswa diberikan kepada **<InlineMath math="3" /> calon memenuhi syarat** (<InlineMath math="N\ge80" /> dan setiap komponen minimal <InlineMath math="65" />) dengan nilai akhir tertinggi, dan nilai seri diputus oleh <InlineMath math="T" /> lebih tinggi.
+
+# Ditanyakan
+
+Tiga calon yang menerima beasiswa tahun ini.
+
+# Penyelesaian
+
+> Saring semua calon dengan batas minimum setiap komponen sebelum mengurutkan nilai akhir, karena skor tertinggi sekalipun langsung gugur bila satu komponen kurang dari enam puluh lima.
+
+Kita hitung <InlineMath math="W" /> lalu nilai akhir setiap calon, terapkan **tiga aturan penentu seleksi** (rumus <InlineMath math="W" />, batas tiap komponen, dan pemutus seri), kemudian ambil tiga peringkat teratas.
+
+## Nilai wawancara setiap calon
 
 Nilai <InlineMath math="W" /> adalah rata-rata dua nilai tertinggi, jadi **nilai terendah dari tiap calon dibuang**:
 
@@ -13,11 +25,12 @@ W_{\text{Eka}} &= \tfrac{84+80}{2}=82\\
 W_{\text{Fajar}} &= \tfrac{82+82}{2}=82
 \end{aligned}" />
 
-# Nilai akhir setiap calon
+## Nilai akhir setiap calon
 
-Masukkan setiap nilai ke <InlineMath math="N=0{,}40T+0{,}25W+0{,}20R+0{,}15P" />:
+Hitung nilai akhir setiap calon menggunakan rumus berbobot berikut:
 
 <BlockMath math="\begin{aligned}
+N &= 0{,}40T+0{,}25W+0{,}20R+0{,}15P\\
 N_{\text{Ayu}} &= 34{,}4+20{,}25+16+12=82{,}65\\
 N_{\text{Bayu}} &= 36+16{,}25+17{,}6+13{,}5=83{,}35\\
 N_{\text{Citra}} &= 31{,}2+22{,}25+17{,}2+12=82{,}65\\
@@ -28,7 +41,7 @@ N_{\text{Fajar}} &= 33{,}6+20{,}5+17+11{,}4=82{,}5
 
 Semua nilai akhir paling sedikit <InlineMath math="80" />, jadi **syarat nilai akhir belum menyaring siapa pun**. Penyaringnya ada pada syarat komponen.
 
-# Menyaring calon yang tidak memenuhi syarat
+## Menyaring calon yang tidak memenuhi syarat
 
 Dimas punya nilai akhir tertinggi, tetapi <InlineMath math="P=62" /> di bawah <InlineMath math="65" />. Satu komponen yang kurang sudah cukup untuk **menggugurkan Dimas**.
 
@@ -49,11 +62,13 @@ Grafik berikut menggambar nilai akhir keenam calon. **Batang tertinggi milik Dim
   valueLabel="Nilai akhir"
 />
 
-# Mengurutkan dan memutus nilai seri
+Grafik memperlihatkan selisih tipis di antara lima calon yang lolos: Bayu (<InlineMath math="83{,}35" />) dan Eka (<InlineMath math="83" />) memimpin, sementara batang Ayu dan Citra sama tinggi di <InlineMath math="82{,}65" /> tepat di atas Fajar (<InlineMath math="82{,}5" />).
+
+## Mengurutkan dan memutus nilai seri
 
 Urutan calon yang lolos: Bayu <InlineMath math="83{,}35" />, Eka <InlineMath math="83" />, lalu Ayu dan Citra sama-sama <InlineMath math="82{,}65" />, dan Fajar <InlineMath math="82{,}5" />. Untuk tempat ketiga, **nilai seri diputus dengan nilai** <InlineMath math="T" />: Ayu punya <InlineMath math="86" />, Citra punya <InlineMath math="78" />, jadi Ayu yang didahulukan.
 
-# Mengapa pilihan lain keliru
+## Mengapa pilihan lain keliru
 
 Setiap pilihan yang salah muncul dari **satu aturan seleksi yang dibaca keliru**.
 
@@ -62,4 +77,6 @@ Setiap pilihan yang salah muncul dari **satu aturan seleksi yang dibaca keliru**
 - Bayu, Citra, dan Eka muncul kalau nilai seri Ayu dan Citra diputus terbalik atau tidak memakai nilai <InlineMath math="T" />.
 - Ayu, Citra, dan Eka muncul kalau "paling sedikit <InlineMath math="65" />" dibaca sebagai "lebih dari <InlineMath math="65" />", sehingga Bayu gugur.
 
-Jadi, penerima beasiswa tahun ini adalah Ayu, Bayu, dan Eka.
+# Jawaban
+
+Calon yang menerima beasiswa tahun ini adalah **Ayu, Bayu, dan Eka**.

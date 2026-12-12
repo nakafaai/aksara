@@ -1,10 +1,24 @@
-Gesucht ist die längste Wartezeit an dem Tag, an dem Schalter B Pause macht. Folge dem üblichen Plan bis 08:30 Uhr, stell den Plan während der Pause auf und zeig dann, dass **die Wartezeiten nach der Pause wieder sinken**, sodass der größte Wert rund um die Pause liegen muss.
+# Gegeben
 
-# Vor der Pause
+- **Normale Regeln und Ankünfte**: Schalter A braucht <InlineMath math="4" /> Minuten, Schalter B <InlineMath math="6" /> Minuten, <InlineMath math="10" /> Personen warten schon um 08:00 Uhr, danach kommt ab 08:03 Uhr alle <InlineMath math="3" /> Minuten eine Person.
+- **Pause von Schalter B**: Von 08:30 Uhr bis vor 08:45 Uhr beginnt Schalter B keine neue Bedienung, laufende Bedienungen werden aber zu Ende geführt.
+- **Schalter A arbeitet normal weiter** ohne jede Unterbrechung.
+
+# Gesucht
+
+Wie viele Minuten beträgt die längste Wartezeit an dem Tag, an dem Schalter B Pause macht?
+
+# Lösung
+
+> Während Schalter B pausiert, bedient nur Schalter A alle vier Minuten, während alle drei Minuten jemand ankommt, sodass die Wartezeit pro Person um eine Minute steigt, bis Schalter B zurückkehrt.
+
+Folge dem üblichen Plan bis 08:30 Uhr, stell den Plan während der Pause auf und zeig dann, dass **die Wartezeiten nach der Pause wieder sinken**, sodass der größte Wert rund um die Pause liegen muss.
+
+## Vor der Pause
 
 Bis 08:30 Uhr ändert sich nichts. Die Personen <InlineMath math="1" /> bis <InlineMath math="13" /> beginnen wie gewohnt, die längste Wartezeit bis dahin hat Person <InlineMath math="11" /> mit <InlineMath math="21" /> Minuten. Schalter B wird mit Person <InlineMath math="12" /> genau um 08:30 Uhr fertig und **darf dann bis 08:45 Uhr keine neue Bedienung beginnen**.
 
-# Der Plan rund um die Pause
+## Der Plan rund um die Pause
 
 Während der Pause nimmt nur Schalter A neue Personen an, alle <InlineMath math="4" /> Minuten. Ab 08:45 Uhr darf Schalter B wieder arbeiten, und **die vorderste Person geht weiterhin zu dem Schalter, der zuerst frei wird**. Die Wartezeit ist die Startzeit minus die Ankunftszeit.
 
@@ -38,7 +52,9 @@ Das Diagramm vergleicht die Wartezeiten an diesem Tag mit einem normalen Tag. **
   valueLabel="Wartezeit (Minuten)"
 />
 
-# Nach der Pause
+Sobald Schalter B um 08:45 Uhr mit Person <InlineMath math="18" /> übernimmt, knickt die Kurve sofort ab und erreicht den Gipfel von <InlineMath math="23" /> Minuten nicht mehr.
+
+## Nach der Pause
 
 Ab 08:44 Uhr sind beide Schalter wieder durchgehend beschäftigt. In je <InlineMath math="12" /> Minuten beginnt Schalter A <InlineMath math="3" /> Bedienungen und Schalter B <InlineMath math="2" />, es kommen aber nur <InlineMath math="4" /> Personen. Person <InlineMath math="n+5" /> beginnt also <InlineMath math="12" /> Minuten nach Person <InlineMath math="n" />, kommt aber <InlineMath math="15" /> Minuten später an, und deshalb **sinkt die Wartezeit alle fünf Nummern um drei Minuten**.
 
@@ -48,4 +64,6 @@ Die Personen <InlineMath math="18" /> bis <InlineMath math="22" /> warten <Inlin
 
 Die Antwort <InlineMath math="21" /> entsteht, wenn du die Pause übersiehst. Die Antwort <InlineMath math="33" /> entsteht, wenn Person <InlineMath math="14" /> bis 08:45 Uhr auf Schalter B wartet, obwohl Schalter A um 08:32 Uhr für sie frei ist. Die Antwort <InlineMath math="36" /> entsteht, wenn du die <InlineMath math="15" /> Minuten Pause einfach zur üblichen längsten Wartezeit addierst.
 
-Die längste Wartezeit an diesem Tag beträgt also <InlineMath math="23" /> Minuten.
+# Antwort
+
+**Die längste Wartezeit an diesem Tag beträgt <InlineMath math="23" /> Minuten**.

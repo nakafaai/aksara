@@ -1,8 +1,40 @@
-# The reaction distance eats into the braking room
+# Given
 
-At <InlineMath math="20\text{ m s}^{-1}" />: thinking distance <InlineMath math="20 \times 0.60 = 12" /> m, braking distance <InlineMath math="v^2 \div 2a = 400 \div 10 = 40" /> m, so the car stops in <InlineMath math="52" /> m.
+The driver has a **reaction time of <InlineMath math="0.60\text{ s}" />**, during which the car keeps its speed. At <InlineMath math="20\text{ m s}^{-1}" /> the brakes then give a constant deceleration of <InlineMath math="5.0\text{ m s}^{-2}" />. On another day the driver travels at <InlineMath math="30\text{ m s}^{-1}" /> with the same reaction time, and **on a wet road** the brakes manage only <InlineMath math="4.0\text{ m s}^{-2}" />.
 
-At <InlineMath math="30\text{ m s}^{-1}" /> the thinking distance alone is <InlineMath math="30 \times 0.60 = 18" /> m, which leaves **only <InlineMath math="34" /> m** for braking.
+# Asked
+
+The stopping distance at <InlineMath math="20\text{ m s}^{-1}" />, the deceleration needed to stop within it at <InlineMath math="30\text{ m s}^{-1}" />, and the speed at which the car reaches the hazard on the wet road.
+
+# Solution
+
+Imagine you must stop a shopping trolley before a line on the floor, but for the first moment you are still reading your phone. That moment of walking **eats into the room you had for stopping**, and the faster you walk, the bigger the bite.
+
+> Stopping distance is the thinking distance plus the braking distance. The thinking distance grows in step with the speed, but the braking distance grows with the square of the speed.
+
+## Stopping at the lower speed
+
+During the reaction time the car keeps its speed, and only then do the brakes take it from <InlineMath math="20\text{ m s}^{-1}" /> to rest.
+
+<BlockMath math="\begin{aligned}
+s_{\text{think}} &= 20\times0.60 = 12\text{ m}\\
+s_{\text{brake}} &= \frac{v^2}{2a} = \frac{20^2}{2\times5.0} = 40\text{ m}\\
+s_{\text{stop}} &= 12+40 = 52\text{ m}
+\end{aligned}" />
+
+The hazard must therefore be **at least <InlineMath math="52\text{ m}" /> away** for the car to stop in time.
+
+## Braking harder at the higher speed
+
+At <InlineMath math="30\text{ m s}^{-1}" /> the car covers more ground during the same reaction time, so less of the <InlineMath math="52\text{ m}" /> is left for braking.
+
+<BlockMath math="\begin{aligned}
+s_{\text{think}} &= 30\times0.60 = 18\text{ m}\\
+s_{\text{brake}} &= 52-18 = 34\text{ m}\\
+a &= \frac{v^2}{2s} = \frac{30^2}{2\times34} = 13.2\text{ m s}^{-2}
+\end{aligned}" />
+
+The chart below splits the stopping distance into its two parts at each speed. Compare the braking bars, since the faster car gets the shorter one.
 
 <Chart
   title={<>Thinking and Braking Distances</>}
@@ -16,12 +48,25 @@ At <InlineMath math="30\text{ m s}^{-1}" /> the thinking distance alone is <Inli
   description={<>At <InlineMath math="20\text{ m s}^{-1}" />: <InlineMath math="12\text{ m}" /> thinking and <InlineMath math="40\text{ m}" /> braking. At <InlineMath math="30\text{ m s}^{-1}" />: <InlineMath math="18\text{ m}" /> thinking leaves only <InlineMath math="34\text{ m}" /> to brake.</>}
 />
 
-Deceleration needed: <InlineMath math="a = v^2 \div 2s = 900 \div 68 = 13.2\text{ m s}^{-2}" />, more than two and a half times the original braking.
+The car is only one and a half times faster, yet it has **less room to brake**, so the brakes must work more than two and a half times as hard as before.
 
-**Wet road**: the car still covers <InlineMath math="18" /> m before the brakes act, leaving <InlineMath math="52 - 18 = 34" /> m of braking. Then <InlineMath math="v^2 = 30^2 - 2 \times 4.0 \times 34 = 628" />, so the car reaches the hazard at about <InlineMath math="25" /> m/s.
+## Arriving at the hazard on a wet road
 
-# Why the other options are wrong
+With a deceleration of only <InlineMath math="4.0\text{ m s}^{-2}" />, the car still covers <InlineMath math="18\text{ m}" /> before braking, then brakes over the remaining <InlineMath math="34\text{ m}" /> without stopping. Find its speed when those <InlineMath math="34\text{ m}" /> run out.
 
-- <InlineMath math="8.7\text{ m s}^{-2}" /> and <InlineMath math="22\text{ m s}^{-1}" /> leave out the **reaction distance** each time.
-- <InlineMath math="40\text{ m}" /> is the braking distance alone, without the <InlineMath math="12" /> m covered during the reaction time.
-- <InlineMath math="22\text{ m s}^{-1}" /> after a correct first part brakes over all <InlineMath math="52" /> m, forgetting the <InlineMath math="18" /> m before the brakes act.
+<BlockMath math="\begin{aligned}
+v^2 &= u^2-2as = 30^2-2(4.0)(34) = 628\\
+v &= \sqrt{628} = 25.1\text{ m s}^{-1}
+\end{aligned}" />
+
+The car reaches the hazard at **about <InlineMath math="25\text{ m s}^{-1}" />**, still most of its original speed.
+
+## Choices that misplace the reaction distance
+
+- <InlineMath math="52\text{ m}" />, <InlineMath math="8.7\text{ m s}^{-2}" /> and about <InlineMath math="22\text{ m s}^{-1}" /> let the brakes act over the whole <InlineMath math="52\text{ m}" /> at the higher speed, so **the reaction distance is left out** twice.
+- <InlineMath math="40\text{ m}" />, <InlineMath math="11.3\text{ m s}^{-2}" /> and about <InlineMath math="25\text{ m s}^{-1}" /> take the braking distance alone as the stopping distance, forgetting the <InlineMath math="12\text{ m}" /> covered during the reaction time.
+- <InlineMath math="52\text{ m}" />, <InlineMath math="13.2\text{ m s}^{-2}" /> and about <InlineMath math="22\text{ m s}^{-1}" /> get the first two parts right but brake on the wet road over all <InlineMath math="52\text{ m}" />, forgetting the <InlineMath math="18\text{ m}" /> before the brakes act.
+
+# Answer
+
+The stopping distance at <InlineMath math="20\text{ m s}^{-1}" /> is **<InlineMath math="52\text{ m}" />**, the brakes would need **<InlineMath math="13.2\text{ m s}^{-2}" />** at <InlineMath math="30\text{ m s}^{-1}" />, and on the wet road the car reaches the hazard at **about <InlineMath math="25\text{ m s}^{-1}" />**.

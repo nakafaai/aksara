@@ -1,14 +1,6 @@
 import { NodeServices } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
-import {
-  Array as Arr,
-  Effect,
-  FileSystem,
-  HashMap,
-  Option,
-  Path,
-  Record as Rec,
-} from "effect";
+import { Array as Arr, Effect, HashMap, Option, Record as Rec } from "effect";
 import {
   answerSection,
   checkExplanations,
@@ -17,7 +9,11 @@ import {
   holdsFigure,
   meetsKind,
 } from "#scripts/check/explanations";
-import { inDirectory, makeRepository } from "#scripts/check/fixture";
+import {
+  inDirectory,
+  makeRepository,
+  writeFiles,
+} from "#scripts/check/fixture";
 import { runGit } from "#scripts/git";
 
 /** A physics answer folder, a figure section of the real registry. */
@@ -27,8 +23,32 @@ const PHYSICS = "packages/corpus/question-bank/tryout/malaysia/spm/physics";
 const READING =
   "packages/corpus/question-bank/tryout/indonesia/snbt/literacy-in-english";
 
-const CHART =
-  '# Read the graph\n\n<Chart title="Speed" description="Speed over time." categories={["0", "1"]} series={[{ label: "v", mark: "line", values: [0, 2] }]} />\n';
+const CHART = Arr.join(
+  [
+    "# Given",
+    "",
+    'The object starts at **rest** with speed <InlineMath math="0" />.',
+    "",
+    "# Asked",
+    "",
+    "Read the speed at one second.",
+    "",
+    "# Solution",
+    "",
+    "Trace **the speed line** on the chart below.",
+    "",
+    '<Chart title={<>Speed</>} description={<>Speed over time.</>} categories={["Start", "End"]} series={[{ label: "Speed", mark: "line", values: [0, 2] }]} />',
+    "",
+    "At one second the line reaches two.",
+    "",
+    "> The height of a speed graph gives the speed directly at that moment.",
+    "",
+    "# Answer",
+    "",
+    'The speed is **<InlineMath math="2" />**.',
+  ],
+  "\n"
+);
 const TEXT_ONLY = '# Work it out\n\nThe speed is <InlineMath math="2" />.\n';
 const TABLE =
   "# Compare\n\n| Option | Verdict |\n| --- | --- |\n| A | wrong |\n";
@@ -41,21 +61,6 @@ const gitIn = (root: string, args: readonly string[]) =>
     ["-c", "user.name=Test", "-c", "user.email=test@example.com", ...args],
     { cwd: root }
   );
-
-/** Writes each file below root, creating its folders. */
-const writeFiles = Effect.fn("ExplanationsTest.writeFiles")(function* (
-  root: string,
-  files: Record<string, string>
-) {
-  const fileSystem = yield* FileSystem.FileSystem;
-  const path = yield* Path.Path;
-  for (const [file, source] of Rec.toEntries(files)) {
-    yield* fileSystem.makeDirectory(path.dirname(path.join(root, file)), {
-      recursive: true,
-    });
-    yield* fileSystem.writeFileString(path.join(root, file), source);
-  }
-});
 
 /** An explanations check over a fixture: the report alone or the whole gate. */
 type Check =
@@ -125,39 +130,34 @@ describe("explanationReport", () => {
     ["indonesia/snbt/literacy-in-english", "evidence" as const],
   ]);
 
-  it.effect(
-    "fails a changed answer that shows too little and only counts an untouched one",
-    () =>
-      Effect.gen(function* () {
-        const root = yield* makeRepository();
-        const files = {
-          [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: CHART,
-          [`${PHYSICS}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
-          [`${PHYSICS}/set-1/question-3/answer.en.mdx`]: TEXT_ONLY,
-          [`${PHYSICS}/set-1/question-3/question.en.mdx`]: TEXT_ONLY,
-          [`${READING}/set-1/question-1/answer.en.mdx`]: TABLE,
-          [`${READING}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
-        };
-        yield* writeFiles(root, files);
-        const listed = Rec.keys(files);
+  it.effect("fails every answer that shows less than its section asks", () =>
+    Effect.gen(function* () {
+      const root = yield* makeRepository();
+      const files = {
+        [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: CHART,
+        [`${PHYSICS}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
+        [`${PHYSICS}/set-1/question-3/answer.en.mdx`]: TEXT_ONLY,
+        [`${PHYSICS}/set-1/question-3/question.en.mdx`]: TEXT_ONLY,
+        [`${READING}/set-1/question-1/answer.en.mdx`]: TABLE,
+        [`${READING}/set-1/question-2/answer.en.mdx`]: TEXT_ONLY,
+      };
+      yield* writeFiles(root, files);
+      const listed = Rec.keys(files);
 
-        expect(
-          yield* inDirectory(
-            root,
-            failedFiles(explanationReport(listed, [listed[0] ?? ""], kinds))
-          )
-        ).toEqual([]);
-        expect(
-          yield* inDirectory(
-            root,
-            failedFiles(explanationReport(listed, listed, kinds))
-          )
-        ).toEqual([
-          `${PHYSICS}/set-1/question-2/answer.en.mdx`,
-          `${PHYSICS}/set-1/question-3/answer.en.mdx`,
-          `${READING}/set-1/question-2/answer.en.mdx`,
-        ]);
-      }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
+      expect(
+        yield* inDirectory(
+          root,
+          failedFiles(explanationReport(Arr.take(listed, 1), kinds))
+        )
+      ).toEqual([]);
+      expect(
+        yield* inDirectory(root, failedFiles(explanationReport(listed, kinds)))
+      ).toEqual([
+        `${PHYSICS}/set-1/question-2/answer.en.mdx`,
+        `${PHYSICS}/set-1/question-3/answer.en.mdx`,
+        `${READING}/set-1/question-2/answer.en.mdx`,
+      ]);
+    }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
   );
 
   it.effect("refuses an answer in a section no try-out declares", () =>
@@ -169,7 +169,7 @@ describe("explanationReport", () => {
 
       const error = yield* inDirectory(
         root,
-        explanationReport([file], [], kinds)
+        explanationReport([file], kinds)
       ).pipe(Effect.flip);
       expect(error).toMatchObject({ _tag: "ExplanationSectionError", file });
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
@@ -177,11 +177,11 @@ describe("explanationReport", () => {
 });
 
 describe("checkExplanations", () => {
-  it.effect("holds the answers a change adds to their section's kind", () =>
+  it.effect("holds every answer to its section's kind", () =>
     Effect.gen(function* () {
       const root = yield* makeRepository();
       yield* writeFiles(root, {
-        [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: TEXT_ONLY,
+        [`${PHYSICS}/set-1/question-1/answer.en.mdx`]: CHART,
       });
       yield* gitIn(root, ["add", "--", "."]);
       yield* gitIn(root, ["commit", "--quiet", "-m", "base"]);
@@ -199,6 +199,12 @@ describe("checkExplanations", () => {
       });
       expect(
         yield* inDirectory(root, failedFiles(checkExplanations("base")))
+      ).toEqual([`${PHYSICS}/set-1/question-3/answer.en.mdx`]);
+
+      yield* gitIn(root, ["add", "--", "."]);
+      yield* gitIn(root, ["commit", "--quiet", "-m", "short answer"]);
+      expect(
+        yield* inDirectory(root, failedFiles(checkExplanations("HEAD")))
       ).toEqual([`${PHYSICS}/set-1/question-3/answer.en.mdx`]);
     }).pipe(Effect.scoped, Effect.provide(NodeServices.layer))
   );

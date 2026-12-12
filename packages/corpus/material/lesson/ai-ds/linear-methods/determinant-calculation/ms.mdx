@@ -7,11 +7,15 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Memilih Kaedah Mengikut Saiz Matriks
+## Memilih Kaedah Kiraan
 
 [Definisi penentu](/ms/subjek/ai-ds/kaedah-linear-ai/definisi-penentu) membawa kepada beberapa kaedah pengiraan. <Highlight>Rumus langsung</Highlight> sudah cukup untuk matriks kecil. Bagi matriks padat yang besar, penghapusan atau pemfaktoran <InlineMath math="\mathrm{LU}" /> menukar matriks itu kepada bentuk segi tiga. Cara ini mengelakkan pertumbuhan faktorial yang berlaku pada kembangan kofaktor rekursif.
 
-## Kes Asas bagi Matriks Berperingkat Satu
+## Submatriks dan Kofaktor
+
+Setiap rumus penentu rekursif memecahkan matriks segi empat sama kepada blok lebih kecil sehingga tinggal satu nombor. Bermula daripada **kes peringkat satu**, kamu membuang satu baris dan satu lajur untuk membina submatriks lalu menggabungkan penentunya dengan tanda berselang-seli.
+
+### Kes Peringkat Satu
 
 Bagi matriks bersaiz <InlineMath math="1 \times 1" />, penentunya sangat mudah. Jika <InlineMath math="A \in \mathbb{R}^{1 \times 1}" /> dengan <InlineMath math="A = (a_{11})" />, maka:
 
@@ -19,9 +23,9 @@ Bagi matriks bersaiz <InlineMath math="1 \times 1" />, penentunya sangat mudah. 
 
 Bagi matriks <InlineMath math="1\times1" />, penentunya ialah **satu-satunya unsur** dalam matriks itu. Penentu matriks yang lebih besar pula dikurangkan kepada kes yang lebih kecil melalui kembangan atau penghapusan.
 
-## Konsep Submatriks
+### Konsep Submatriks
 
-Sebelum kita bincangkan kaedah kembangan kofaktor, kita perlu faham konsep **submatriks** dahulu. Bagi matriks <InlineMath math="A \in \mathbb{R}^{n \times n}" /> dan indeks <InlineMath math="i, j \in \{1, 2, \ldots, n\}" />, submatriks <InlineMath math="A_{ij}" /> ialah matriks bersaiz <InlineMath math="(n-1) \times (n-1)" /> yang terhasil apabila baris <InlineMath math="i" /> dan lajur <InlineMath math="j" /> dibuang daripada matriks <InlineMath math="A" />.
+Sebelum kita bincangkan kaedah kembangan kofaktor, kita perlu faham konsep **submatriks** dahulu. Bagi matriks <InlineMath math="A \in \mathbb{R}^{n \times n}" /> dan indeks <InlineMath math="i, j \in \{1, 2, \ldots, n\}" />, submatriks <InlineMath math="A_{ij}" /> mempunyai <InlineMath math="n-1" /> baris dan <InlineMath math="n-1" /> lajur selepas baris <InlineMath math="i" /> dan lajur <InlineMath math="j" /> dibuang daripada <InlineMath math="A" />.
 
 Lihat contoh bagi matriks <InlineMath math="3 \times 3" />. Katakan kita ada:
 
@@ -43,7 +47,7 @@ Untuk submatriks <InlineMath math="A_{23}" />, kita buang baris <InlineMath math
 
 Proses ini sama untuk setiap gabungan baris dan lajur yang dibuang.
 
-## Kembangan Kofaktor
+### Rumus Kofaktor Baris
 
 Kembangan kofaktor mengira penentu daripada minor yang lebih kecil. Kita boleh kembangkan di sepanjang mana-mana baris <InlineMath math="i" /> yang kita tetapkan:
 
@@ -70,7 +74,7 @@ Kita pilih **baris pertama** untuk kembangan:
 
 Kembangan boleh dibuat menggunakan mana-mana baris atau lajur. Setiap unsur sifar menjadikan satu sebutan kofaktor bernilai sifar. Jadi, baris atau lajur yang banyak sifarnya meninggalkan lebih sedikit sebutan untuk dikira.
 
-## Matriks Segi Tiga dan Matriks Pepenjuru
+## Segi Tiga dan Pepenjuru
 
 Bagi beberapa jenis matriks khas, pengiraan penentu menjadi sangat mudah. Bentuk matriks itu sudah menghapuskan kebanyakan sebutan sebelum kamu mengembangkan apa-apa, jadi kerjanya mengecil kepada **satu hasil darab** sahaja. Yang menjimatkan usaha kamu ialah mengenal pasti bentuk itu dahulu.
 
@@ -112,7 +116,14 @@ Penentunya ialah:
 
 > Bagi ketiga-tiga jenis matriks ini, penentunya sama dengan <Highlight>hasil darab semua unsur pepenjuru utama</Highlight>.
 
-Bagi <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" />, unsur di atas pepenjuru hanya mencondongkan lajur kedua ke sisi, iaitu satu ricihan. Tapak dan tingginya kekal <InlineMath math="3" /> dan <InlineMath math="2" />, jadi <InlineMath math="\det U=3\cdot2=6" />, iaitu hasil darab unsur pepenjuru.
+Lihat matriks segi tiga atas <InlineMath math="2 \times 2" /> ini yang unsur di atas pepenjurunya hanya mencondongkan lajur kedua ke sisi:
+
+<MathContainer>
+<BlockMath math="U = \begin{pmatrix} 3 & 3/2 \\ 0 & 2 \end{pmatrix}" />
+<BlockMath math="\det U = 3 \cdot 2 = 6" />
+</MathContainer>
+
+Oleh sebab tapak <InlineMath math="3" /> dan tinggi <InlineMath math="2" /> kekal sama, penentunya menyamai hasil darab unsur pepenjuru.
 
 <MathVisual
   title={<>Ricihan mengekalkan luas <InlineMath math="3\cdot2=6" /></>}
@@ -129,7 +140,13 @@ Bagi <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" />, unsur di at
   }}
 />
 
-## Matriks Permulaan
+Kedua-dua segi empat selari ungu hasil ricihan dan segi empat tepat kelabu pepenjurunya duduk atas tapak yang sama sepanjang <InlineMath math="3" /> dengan tinggi serenjang <InlineMath math="2" />. Itulah sebabnya semua unsur di atas pepenjuru utama gugur daripada nilai penentu.
+
+## Kaedah Penurunan Baris
+
+Menukar matriks padat kepada bentuk segi tiga menggantikan rekursi faktorial dengan **penghapusan baris kubik**. Jejak faktor penentu ringkas bagi setiap langkah baris permulaan, lalu baca <InlineMath math="\det A" /> terus daripada pepenjuru akhir.
+
+### Faktor Operasi Baris
 
 Matriks permulaan ialah matriks yang diperoleh daripada matriks identiti melalui satu operasi baris permulaan. Penentu matriks permulaan mudah dikira:
 
@@ -147,7 +164,14 @@ Matriks permulaan ialah matriks yang diperoleh daripada matriks identiti melalui
 
 Bagi pertukaran dan transveksi, indeksnya merujuk kepada **dua baris yang berbeza**, jadi <InlineMath math="i\neq j" />. Satu pertukaran baris menukar tanda penentu, manakala menambah gandaan satu baris kepada baris lain tidak mengubah nilai penentu.
 
-Ambil baris-baris bagi <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}" />, yang penentunya <InlineMath math="2\cdot3-1\cdot1=5" />. Apabila kita tolak separuh baris pertama daripada baris kedua, baris kedua bergerak di sepanjang garis yang selari dengan baris pertama. Jadi, segi empat selari itu mengekalkan tapak dan tingginya.
+Perhatikan baris-baris matriks <InlineMath math="2 \times 2" /> ini sebelum dan selepas menolak separuh baris pertama daripada baris kedua:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}" />
+<BlockMath math="\det A = 2 \cdot 3 - 1 \cdot 1 = 5" />
+</MathContainer>
+
+Penambahan baris ini menggerakkan baris kedua di sepanjang garis yang selari dengan baris pertama, jadi tapak dan tinggi serenjang segi empat selari kekal sama.
 
 <MathVisual
   title={<>Transveksi menggelongsorkan satu baris tanpa mengubah luas</>}
@@ -164,7 +188,9 @@ Ambil baris-baris bagi <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}"
   }}
 />
 
-## Penghapusan Gauss untuk Mengira Penentu
+Ikuti tembereng oren ketika bucu <InlineMath math="(1,3)" /> meluncur selari dengan baris tapak <InlineMath math="(2,1)" /> menuju <InlineMath math="(0,5/2)" />. Kerana tinggi serenjang di atas tapak tidak berubah, segi empat selari hijau kebiruan mengekalkan luas tepat <InlineMath math="5" />.
+
+### Petua Tanda Penghapusan
 
 Penghapusan Gauss, atau secara setara pemfaktoran <InlineMath math="\mathrm{LU}" />, mengubah matriks padat kepada **bentuk segi tiga atas**. Penentunya kemudian diperoleh daripada unsur pepenjuru dan operasi baris yang direkodkan.
 
@@ -188,7 +214,7 @@ Bagi matriks padat <InlineMath math="n \times n" />, penghapusan atau pemfaktora
 
 Bagi matriks besar yang tidak berstruktur, bilangan operasi **kubik** bagi penghapusan lebih rendah daripada pertumbuhan faktorial kembangan kofaktor rekursif.
 
-## Mengira Penentu Matriks Berperingkat Tiga dengan Penghapusan
+## Penurunan dan Tukar Baris
 
 Contoh berikut mengira penentu menggunakan penghapusan Gauss:
 
@@ -214,7 +240,9 @@ Oleh sebab ada **satu pertukaran baris** (<InlineMath math="p = 1" />):
 <BlockMath math="= -12" />
 </MathContainer>
 
-Putar dua kotak condong di bawah. Kotak kanan direntang oleh lajur-lajur <InlineMath math="A" />, manakala kotak kiri oleh lajur-lajur <InlineMath math="R" />, dan lajur yang sepadan diberi warna yang sama. Setiap langkah penghapusan menambah gandaan satu baris kepada baris lain, dan langkah ini mencondongkan kotak secara ricihan tanpa mengubah isi padunya. Satu-satunya pertukaran baris hanya menterbalikkan orientasi, jadi tandanya menjadi negatif. Oleh itu, kedua-dua kotak mempunyai isi padu <InlineMath math="12" />, dan pada kotak kiri kamu boleh membacanya sebagai tapak <InlineMath math="1\cdot2" /> darab tinggi <InlineMath math="6" />.
+Putar dua kotak condong di bawah. Kotak kanan direntang oleh lajur-lajur <InlineMath math="A" />, manakala kotak kiri oleh lajur-lajur <InlineMath math="R" />, dengan warna yang sama bagi lajur sepadan.
+
+Setiap langkah penghapusan menambah gandaan satu baris kepada baris lain sehingga hanya mericihkan kotak tanpa mengubah isi padu, manakala satu pertukaran baris membalikkan orientasinya. Kedua-dua kotak berisi padu <InlineMath math="12" />, yang pada kotak kiri terbaca daripada tapak <InlineMath math="1\cdot2" /> darab tinggi <InlineMath math="6" />.
 
 <MathVisual
   title={<>Isi padu yang sama sebelum dan selepas penghapusan</>}
@@ -267,3 +295,5 @@ Putar dua kotak condong di bawah. Kotak kanan direntang oleh lajur-lajur <Inline
     "r-col-3": <InlineMath math="r^3" />,
   }}
 />
+
+Pada kotak kiri, tepi ungu <InlineMath math="r^1" /> dan tepi hijau kebiruan <InlineMath math="r^2" /> terletak rata di sepanjang paksi tapak dengan luas <InlineMath math="1 \cdot 2 = 2" />, manakala tepi magenta <InlineMath math="r^3" /> naik ke ketinggian <InlineMath math="6" />. Mendarab panjang pepenjuru itu menghasilkan isi padu <InlineMath math="12" />, dan satu pertukaran baris memulihkan tanda negatif kepada <InlineMath math="-12" />.

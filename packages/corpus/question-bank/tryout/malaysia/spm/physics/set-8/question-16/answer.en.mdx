@@ -1,0 +1,60 @@
+# Given
+
+A hiker between **two parallel canyon walls** claps once and hears echoes <InlineMath math="1.2\text{ s}" /> and <InlineMath math="2.0\text{ s}" /> later, then a third echo **reflected once off each wall**. Sound travels at <InlineMath math="340\text{ m s}^{-1}" />, and two sounds less than <InlineMath math="0.10\text{ s}" /> apart are heard as one.
+
+# Asked
+
+The width of the canyon, the time of the third echo after the clap, and how far from the midpoint the hiker may stand for the first two echoes to merge.
+
+# Solution
+
+Shout down a well and the echo is **the trip down plus the trip back up**. Each of the first two echoes is a round trip to one wall, and the third echo is a squash ball that bounces off both walls before it comes back.
+
+> An echo time covers the distance to the wall and back, so halve it for the distance, and a step towards one wall changes both round trips at once.
+
+## Two walls and two round trips
+
+Halving each round trip gives the distance to each wall, and **the hiker stands between them**, so the two distances add to the width.
+
+<BlockMath math="\begin{aligned}
+d_1&=\frac{340\times1.2}{2}=204\text{ m}\\
+d_2&=\frac{340\times2.0}{2}=340\text{ m}\\
+W&=204+340=544\text{ m}
+\end{aligned}" />
+
+## The echo that visits both walls
+
+The third echo goes to the near wall, **across the whole canyon**, and back from the far wall, which is twice the width.
+
+<BlockMath math="t_3=\frac{204+544+340}{340}=\frac{1088}{340}=3.2\text{ s}" />
+
+## Stepping off the middle
+
+At the middle both echoes travel <InlineMath math="544\text{ m}" /> and arrive together. A step <InlineMath math="x" /> towards one wall **shortens one round trip by <InlineMath math="2x" /> and lengthens the other by <InlineMath math="2x" />**.
+
+<BlockMath math="\frac{4x}{340}<0.10\ \Rightarrow\ x<8.5\text{ m}" />
+
+The chart below shows the gap between the first two echoes as the hiker moves away from the middle. Find where the gap line crosses the limit.
+
+<Chart
+  title={<>Gap between the first two echoes as the hiker leaves the middle</>}
+  description={<>Distance from the middle along the bottom. Each metre moved changes the gap by <InlineMath math="4/340\text{ s}" />, so the gap reaches the <InlineMath math="0.10\text{ s}" /> limit at <InlineMath math="8.5\text{ m}" />.</>}
+  categories={["0 m", "5 m", "8.5 m", "10 m", "15 m", "20 m"]}
+  series={[
+    { label: "Gap between echoes", mark: "line", values: [0, 0.059, 0.1, 0.118, 0.176, 0.235] },
+    { label: "Limit for one sound", mark: "line", values: [0.1, 0.1, 0.1, 0.1, 0.1, 0.1] },
+  ]}
+  valueLabel="Gap (s)"
+/>
+
+The gap grows by <InlineMath math="4/340\text{ s}" /> for each metre and reaches <InlineMath math="0.10\text{ s}" /> at <InlineMath math="8.5\text{ m}" />, so **the hiker must stay within <InlineMath math="8.5\text{ m}" /> of the middle**.
+
+## Round trips counted twice or only once
+
+- The width <InlineMath math="1088\text{ m}" /> **adds the two round trips without halving them**, so every metre is counted twice.
+- The time <InlineMath math="0.8\text{ s}" /> is only the gap between the first two echoes, not an echo of its own.
+- The limit <InlineMath math="17\text{ m}" /> changes only one of the two round trips, which counts half of the difference.
+
+# Answer
+
+The canyon is **<InlineMath math="544\text{ m}" /> wide, the third echo is heard <InlineMath math="3.2\text{ s}" /> after the clap, and the hiker must stand less than <InlineMath math="8.5\text{ m}" /> from the middle**.

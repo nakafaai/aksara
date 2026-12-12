@@ -1,8 +1,68 @@
-# The cathode sets the electrons, the anode decides what they do
+# Given
 
-In both cells, <InlineMath math="1.08 \div 108 = 0.010" /> mol of silver is deposited, and <InlineMath math="\text{Ag}^+ + e^- \rightarrow \text{Ag}" /> takes one electron each: <InlineMath math="0.010" /> mol of electrons.
+Two separate cells each hold <InlineMath math="100\text{ cm}^3" /> of <InlineMath math="0.20\text{ mol dm}^{-3}" /> silver nitrate solution. Cell X has **carbon electrodes**, and cell Y has **silver electrodes**. Each cell runs until **<InlineMath math="1.08\text{ g}" /> of silver** has been deposited on its cathode, and the volumes stay the same. The relative atomic mass of silver is <InlineMath math="108" />, and one mole of gas occupies <InlineMath math="24\text{ dm}^3" /> at room conditions.
 
-**Cell X**: carbon is inert, and hydroxide ions or water are discharged in place of nitrate ions: <InlineMath math="2\text{H}_2\text{O} \rightarrow \text{O}_2 + 4\text{H}^+ + 4e^-" />. Oxygen: <InlineMath math="0.010 \div 4 = 0.0025" /> mol, or <InlineMath math="60\text{ cm}^3" />. The same reaction leaves <InlineMath math="0.010" /> mol of hydrogen ions in <InlineMath math="0.100\text{ dm}^3" />: <InlineMath math="0.10\text{ mol dm}^{-3}" />, pH <InlineMath math="1" />.
+# Asked
+
+The volume of oxygen and the final pH in cell X, and what happens to the silver anode and the concentration of the solution in cell Y.
+
+# Solution
+
+Picture two tanks drained by identical taps. One tank also has a hose that pours back exactly what drains out, and the other has none. In both cells the cathode drains silver ions, but **only the silver anode pours them back**.
+
+> An inert carbon anode discharges hydroxide ions and leaves hydrogen ions behind, while an active silver anode dissolves and replaces every silver ion the cathode takes.
+
+Run both cells from the question in the lab below with <InlineMath math="0.010" /> mol of electrons. Compare what each anode produces and how the pH changes.
+
+<ElectrolysisLab
+  title={<>Electrolysis of Silver Nitrate Solution</>}
+  description={<>Cell X uses carbon electrodes and cell Y uses silver electrodes, both in silver nitrate solution.</>}
+  cells={[{ electrode: "carbon", electrolyte: "silver-nitrate" }, { electrode: "silver", electrolyte: "silver-nitrate" }]}
+  electrons={0.01}
+  showProducts
+  labels={{
+    anode: "Anode",
+    atAnode: <>At the anode</>,
+    atCathode: <>At the cathode</>,
+    battery: "Battery",
+    cathode: "Cathode",
+    cells: [<>Cell X: carbon electrodes</>, <>Cell Y: silver electrodes</>],
+    electrons: <>Electrons passed</>,
+    ph: <>pH of the electrolyte</>,
+    trends: { falls: <>falls</>, rises: <>rises</>, steady: <>stays the same</> },
+    view: "Two electrolysis cells",
+  }}
+/>
+
+Silver coats both cathodes. In X oxygen bubbles off the carbon anode and the pH falls, while in Y the silver anode wears away and the pH stays the same.
+
+## Electrons from the silver deposited
+
+At each cathode **one electron turns one silver ion into a silver atom**, so the moles of electrons equal the moles of silver:
+
+<BlockMath math="\begin{aligned}
+n(\text{Ag})&=\frac{1.08}{108}=0.010\text{ mol}\\
+n(e^-)&=0.010\text{ mol}
+\end{aligned}" />
+
+## Oxygen and acid in cell X
+
+Carbon is inert, and **hydroxide ions are discharged in preference to nitrate ions**, so four electrons leave with each oxygen molecule:
+
+<BlockMath math="\begin{aligned}
+4\text{OH}^-&\rightarrow\text{O}_2+2\text{H}_2\text{O}+4e^-\\
+n(\text{O}_2)&=\frac{0.010}{4}=0.0025\text{ mol}\\
+V(\text{O}_2)&=0.0025\times24\,000=60\text{ cm}^3
+\end{aligned}" />
+
+Each hydroxide ion removed leaves its partner hydrogen ion from water, so <InlineMath math="0.010" /> mol of <InlineMath math="\text{H}^+" /> builds up in the <InlineMath math="0.100\text{ dm}^3" /> of solution:
+
+<BlockMath math="\begin{aligned}
+[\text{H}^+]&=\frac{0.010}{0.100}=0.10\text{ mol dm}^{-3}\\
+\text{pH}&=-\log0.10=1
+\end{aligned}" />
+
+The chart below sets the two anodes side by side for the same <InlineMath math="0.010" /> mol of electrons. Follow each branch to its product.
 
 <Mermaid
   title={<>One Cathode, Two Different Anodes</>}
@@ -16,10 +76,18 @@ In both cells, <InlineMath math="1.08 \div 108 = 0.010" /> mol of silver is depo
   `}
 />
 
-**Cell Y**: the silver anode itself dissolves, <InlineMath math="\text{Ag} \rightarrow \text{Ag}^+ + e^-" />, losing <InlineMath math="1.08" /> g. Every silver ion removed at the cathode is replaced at the anode, so the solution stays at <InlineMath math="0.20\text{ mol dm}^{-3}" />.
+Both branches start from one electron count. The chart writes the carbon anode as water giving oxygen and hydrogen ions, which is the same change as discharging hydroxide ions from water.
 
-# Why the other options are wrong
+## Silver anode in cell Y
 
-- <InlineMath math="120\text{ cm}^3" /> gives each oxygen molecule two electrons, but it takes **four**.
-- Discharging water at the anode releases hydrogen ions, so the solution turns acidic, **not alkaline**.
-- In Y the anode is where silver dissolves, so it gets lighter, and the silver ion concentration does not change.
+A silver anode **dissolves instead of making oxygen**, <InlineMath math="\text{Ag}\rightarrow\text{Ag}^++e^-" />, so it loses <InlineMath math="0.010" /> mol, which is <InlineMath math="1.08\text{ g}" />. The cathode removes <InlineMath math="0.010" /> mol of silver ions while the anode adds the same amount, so the solution stays at <InlineMath math="0.20\text{ mol dm}^{-3}" />.
+
+## Where the two anodes get mixed up
+
+- <InlineMath math="120\text{ cm}^3" /> of oxygen gives each oxygen molecule two electrons, yet **forming one oxygen molecule releases four**.
+- pH <InlineMath math="13" /> assumes hydroxide ions pile up, but the anode removes them and leaves hydrogen ions, so the solution turns acidic.
+- A silver anode that gains mass in a solution falling to <InlineMath math="0.10\text{ mol dm}^{-3}" /> treats Y like an inert cell, although its anode dissolves and refills the silver ions.
+
+# Answer
+
+In cell X **<InlineMath math="60\text{ cm}^3" /> of oxygen** forms and the solution falls to **pH <InlineMath math="1" />**, and in cell Y the silver anode **loses <InlineMath math="1.08\text{ g}" />** while the solution **stays at <InlineMath math="0.20\text{ mol dm}^{-3}" />**.

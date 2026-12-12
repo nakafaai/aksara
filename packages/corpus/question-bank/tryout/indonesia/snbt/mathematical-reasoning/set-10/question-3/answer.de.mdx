@@ -1,10 +1,22 @@
-Jede Aussage ändert genau eine Sache, also **lädst du für jede Änderung noch einmal von vorn**. Behalte die zwei wichtigen Regeln im Kopf: Das nächste Fahrzeug wartet, sobald die Länge oder die Masse nicht reicht, und eine Ladung genau an der Grenze ist noch erlaubt.
+# Gegeben
 
-# Die Ladung der ersten Fahrt
+Die Warteschlangenregel gilt weiter für die <InlineMath math="11" /> Fahrzeuge (zwei Lkw, zwei Autos, Pick-up, drei Autos, Lkw, dann zwei Busse) bei Deckgrenzen von **<InlineMath math="40\text{ m}" /> und <InlineMath math="30\text{ Tonnen}" />**, wobei das exakte Erreichen einer Grenze erlaubt bleibt.
+
+Der Hafenleiter prüft vier getrennte Fälle zur ursprünglichen ersten Fahrt, zum Wegfall des dritten Autos, zu einer Massegrenze von <InlineMath math="31\text{ Tonnen}" /> und zum Verschieben des neunten Lkw ans Ende.
+
+# Gesucht
+
+Welche der vier Aussagen über die Beladung der Fähre sind wahr und welche falsch?
+
+# Lösung
+
+> Simuliere die Beladung für jeden Fall einzeln ab Platz eins, weil schon eine einzige Änderung mitten in der Schlange alle folgenden Überfahrten verschieben kann.
+
+## Die Ladung der ersten Fahrt
 
 Die ersten zwei Lkw wiegen <InlineMath math="15+15=30\text{ Tonnen}" />. Das überschreitet die Grenze nicht, also **dürfen beide auffahren**. Das Auto auf Platz <InlineMath math="3" /> würde die Masse auf <InlineMath math="32\text{ Tonnen}" /> bringen, also legt die Fähre mit genau <InlineMath math="30\text{ Tonnen}" /> ab. Die erste Aussage ist wahr.
 
-# Das dritte Auto fährt nicht mit
+## Das dritte Auto fährt nicht mit
 
 Die Warteschlange lautet jetzt: zwei Lkw, dann ein Auto, der Pick-up, drei Autos, ein Lkw und zwei Busse. Die erste Fahrt sind weiterhin die zwei Lkw. Auf der zweiten Fahrt fahren vier Autos und der Pick-up auf, dann prüfst du den nächsten Lkw.
 
@@ -15,7 +27,7 @@ Die Warteschlange lautet jetzt: zwei Lkw, dann ein Auto, der Pick-up, drei Autos
 
 Das fehlende Auto macht <InlineMath math="5\text{ m}" /> frei, also **fährt der Lkw jetzt bei der zweiten Fahrt mit**. Der nächste Bus passt nicht, und die zwei Busse dürfen nicht zusammen fahren, weil <InlineMath math="32\text{ Tonnen}>30\text{ Tonnen}" /> gilt. Die Warteschlange ist nach <InlineMath math="4" /> Fahrten leer, nicht nach <InlineMath math="5" />. Die zweite Aussage ist falsch.
 
-# Die Massegrenze wird einunddreißig Tonnen
+## Die Massegrenze wird einunddreißig Tonnen
 
 Die erste Fahrt sind weiterhin die zwei Lkw, denn das nächste Auto ergibt <InlineMath math="32\text{ Tonnen}>31\text{ Tonnen}" />. Die zweite Fahrt sind weiterhin die sechs kleinen Fahrzeuge, denn die Spurlänge bleibt gleich und der nächste Lkw ergäbe <InlineMath math="41\text{ m}" />. Die Änderung zeigt sich bei der dritten Fahrt.
 
@@ -26,11 +38,13 @@ Die erste Fahrt sind weiterhin die zwei Lkw, denn das nächste Auto ergibt <Inli
 
 Lkw und Bus **dürfen jetzt zusammen fahren**, und der letzte Bus fährt allein. Die Warteschlange ist nach <InlineMath math="4" /> Fahrten leer. Die dritte Aussage ist wahr.
 
-# Der neunte Lkw rückt ans Ende
+## Der neunte Lkw rückt ans Ende
 
-Die Warteschlange lautet jetzt: zwei Lkw, sechs kleine Fahrzeuge, zwei Busse und zuletzt der Lkw. Die erste Fahrt sind die zwei Lkw, die zweite die sechs kleinen Fahrzeuge, denn der nächste Bus ergäbe eine Länge von <InlineMath math="31+12=43\text{ m}" />. Danach **passt kein Paar schwerer Fahrzeuge zusammen**: Zwei Busse wiegen <InlineMath math="32\text{ Tonnen}" />, ein Bus mit einem Lkw wiegt <InlineMath math="31\text{ Tonnen}" />. Bus, Bus und Lkw fahren jeweils allein, also braucht die Warteschlange weiterhin <InlineMath math="5" /> Fahrten. Die vierte Aussage ist falsch.
+Die Warteschlange besteht jetzt aus zwei Lkw, sechs kleinen Fahrzeugen, zwei Bussen und zuletzt dem Lkw. Die erste Fahrt nimmt die zwei Lkw mit, die zweite die sechs kleinen Fahrzeuge, denn der nächste Bus ergäbe <InlineMath math="31+12=43\text{ m}" />.
 
-Das Diagramm vergleicht die Anzahl der Fahrten für die ursprüngliche Schlange und jede Änderung. **Nur das fehlende dritte Auto und die Grenze von <InlineMath math="31" /> Tonnen sparen eine Fahrt**, während das Verschieben des Lkw nach hinten nichts ändert.
+Danach **passt kein Paar schwerer Fahrzeuge zusammen**, weil zwei Busse <InlineMath math="32\text{ Tonnen}" /> und ein Bus mit Lkw <InlineMath math="31\text{ Tonnen}" /> wiegen. Bus, Bus und Lkw fahren jeweils allein, also braucht die Warteschlange weiterhin <InlineMath math="5" /> Fahrten. Die vierte Aussage ist falsch.
+
+Das Diagramm vergleicht die Anzahl der Fahrten für die ursprüngliche Schlange und jede geprüfte Änderung.
 
 <Chart
   title={<>Anzahl der Fahrten für die ursprüngliche Schlange und jede Änderung</>}
@@ -41,4 +55,8 @@ Das Diagramm vergleicht die Anzahl der Fahrten für die ursprüngliche Schlange 
   valueLabel="Fahrten"
 />
 
-Die erste Aussage ist also **wahr**, die zweite **falsch**, die dritte **wahr** und die vierte **falsch**.
+An den Balken siehst du, dass **nur der Wegfall des dritten Autos und die Massegrenze von <InlineMath math="31\text{ Tonnen}" /> eine Fahrt einsparen**, während das Verschieben von Lkw <InlineMath math="9" /> ans Ende bei <InlineMath math="5" /> Fahrten bleibt.
+
+# Antwort
+
+**Die erste Aussage ist wahr, die zweite falsch, die dritte wahr und die vierte falsch**.

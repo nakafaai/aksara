@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Magnetfeld und Kraft auf Ströme",
+  description:
+    "Zeichne das Magnetfeld um einen Draht und eine Spule, und nutze F gleich BIL und die Linke-Hand-Regel, um einen Draht schweben und einen Motor drehen zu lassen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektromagnetismus",
+};
+
+## Magnete und Feldlinien
+
+Ein **Magnetfeld** ist der Raum um einen Magneten oder einen Strom, in dem magnetische Kräfte wirken. Jeder elektrische Strom erzeugt eines, und ein Strom in einem fremden Feld spürt eine Kraft. Für einen geraden Draht senkrecht zum Feld beträgt diese Kraft:
+
+<BlockMath math="F = B \cdot I \cdot L" />
+
+Dabei ist <InlineMath math="B" /> die magnetische Flussdichte in Tesla, <InlineMath math="I" /> die Stromstärke in Ampere und <InlineMath math="L" /> die Länge des Drahts im Feld in Metern. Später zeigen ein Schaubild und das Schwebedraht-Labor, wie diese Kraft mit dem Strom wächst, bis sie einen Draht anhebt.
+
+Feldlinien treten am Nordpol aus und am Südpol ein, und sie kreuzen sich nie. **Gleichnamige Pole stoßen sich ab, ungleichnamige ziehen sich an**, und wo die Linien dicht liegen, ist das Feld am stärksten. Eisenfeilspäne um einen Stabmagneten zeichnen genau dieses Muster nach.
+
+## Feld um einen geraden Draht
+
+Hans Christian Ørsted bemerkte 1820, dass eine Kompassnadel ausschlägt, wenn in einem nahen Draht Strom fließt. Die Feldlinien bilden **Kreise um den Draht**. Umfasse den Draht mit der rechten Hand, den Daumen in Stromrichtung, dann zeigen die gekrümmten Finger die Feldrichtung.
+
+Das Feld wird schwächer, je weiter du dich vom Draht entfernst, und stärker, je größer der Strom ist:
+
+<BlockMath math="B = \frac{\mu_0 \cdot I}{2\pi \cdot r}" />
+
+Dabei ist <InlineMath math="r" /> der Abstand vom Draht, und <InlineMath math="\mu_0" /> ist die magnetische Feldkonstante, <InlineMath math="4\pi \cdot 10^{-7}\text{ T m/A}" />. Wie schnell lässt das Feld nach, wenn du vom Draht zurücktrittst? Ändere Stromstärke und Abstand und lies das Feld in Mikrotesla ab.
+
+<MathVisual
+  title={<>Magnetfeld um einen langen geraden Draht</>}
+  description={
+    <>
+      <InlineMath math="B = \mu_0 I / (2\pi r)" /> in Mikrotesla für einen
+      Abstand <InlineMath math="r" /> in Zentimetern. Ein Strom von{" "}
+      <InlineMath math="5\text{ A}" /> ergibt{" "}
+      <InlineMath math="50\ \mu\text{T}" /> in <InlineMath math="2\text{ cm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 1, max: 10, value: 5, step: 0.5, label: "i" },
+      { name: "d", min: 1, max: 10, value: 2, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "field", kind: "function", appearance: "primary", formula: "20*i/x", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "d", y: "20*i/d", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tesla", formula: "20*i/d" },
+    ],
+  }}
+  labels={{
+    i: <>Stromstärke <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    d: <>Abstand <InlineMath math="r" /> in <InlineMath math="\text{cm}" /></>,
+    tesla: <>Flussdichte <InlineMath math="B" /> in <InlineMath math="\mu\text{T}" /></>,
+  }}
+/>
+
+Doppelter Abstand **halbiert das Feld**, weil <InlineMath math="B" /> wie <InlineMath math="1/r" /> abfällt. Prüfe den Startpunkt von Hand mit <InlineMath math="I = 5{,}0\text{ A}" /> und <InlineMath math="r = 0{,}020\text{ m}" />:
+
+<BlockMath math="B = \frac{4\pi \cdot 10^{-7} \cdot 5{,}0}{2\pi \cdot 0{,}020} = 5{,}0 \cdot 10^{-5}\text{ T}" />
+
+Das sind <InlineMath math="50\ \mu\text{T}" />, etwa so viel wie das Magnetfeld der Erde selbst. Deshalb kann ein Kompass neben einem stromführenden Kabel in die falsche Richtung zeigen.
+
+## Spulen und Elektromagnete
+
+Biegst du den Draht zu einem Kreis, addieren sich die Felder aller Teile in der Mitte, also bündelt eine Schleife das Feld. Wickelst du viele Schleifen zu einer langen **Spule**, wird das Feld darin stark und gleichmäßig, mit einem Nordpol an einem Ende wie bei einem Stabmagneten.
+
+Im Inneren einer langen Spule mit <InlineMath math="N" /> Windungen auf der Länge <InlineMath math="L" /> hängt das Feld nur von **Windungen pro Meter und Stromstärke** ab:
+
+<BlockMath math="B = \frac{\mu_0 \cdot N \cdot I}{L}" />
+
+Nimm <InlineMath math="500" /> Windungen auf einem <InlineMath math="0{,}25\text{ m}" /> langen Rohr mit <InlineMath math="2{,}0\text{ A}" />:
+
+<BlockMath math="B = \frac{4\pi \cdot 10^{-7} \cdot 500 \cdot 2{,}0}{0{,}25} = 5{,}0 \cdot 10^{-3}\text{ T}" />
+
+Das ist das Hundertfache des einzelnen Drahts. Schiebst du einen Weicheisenkern hinein, wird das Feld noch viel stärker. Schaltest du den Strom ab, verliert das Weicheisen seinen Magnetismus, und genau so lässt ein **Elektromagnet** am Schrottplatzkran seine Last fallen.
+
+## Kraft auf einen Leiter im Feld
+
+Elektrischer Strom besteht aus bewegten Ladungen, und eine Ladung <InlineMath math="q" />, die sich mit der Geschwindigkeit <InlineMath math="v" /> quer zum Feld bewegt, spürt die Lorentzkraft <InlineMath math="F = qvB" />. Addierst du diese Kraft über alle Ladungen in einem Drahtstück, erhältst du <InlineMath math="F = BIL" />.
+
+Stell dir vor, wie das kreisförmige Feld des Drahts auf das gerade Feld des Magneten trifft. Auf einer Seite verstärken sie sich, auf der anderen schwächen sie sich, und so entsteht ein **Katapultfeld**, das den Draht zur schwächeren Seite drückt. Die Richtung liefert die **Linke-Hand-Regel**: Zeigefinger entlang des Felds, Mittelfinger entlang des Stroms, Daumen in Richtung der Kraft.
+
+Erhöhe Flussdichte oder Stromstärke und beobachte die Kraft auf einen <InlineMath math="0{,}050\text{ m}" /> langen Draht.
+
+<MathVisual
+  title={<>Kraft auf einen stromdurchflossenen Draht gegen die Stromstärke</>}
+  description={
+    <>
+      <InlineMath math="F = B \cdot I \cdot L" /> für{" "}
+      <InlineMath math="L = 0{,}050\ \text{m}" />. Bei{" "}
+      <InlineMath math="B = 0{,}20\ \text{T}" /> und{" "}
+      <InlineMath math="I = 3{,}0\ \text{A}" /> wirken{" "}
+      <InlineMath math="0{,}030\ \text{N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 0.15 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "b", min: 0.05, max: 0.5, value: 0.2, step: 0.01, label: "b" },
+      { name: "c", min: 0, max: 6, value: 3, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "function", appearance: "primary", formula: "b*x*0.05", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "c", y: "b*c*0.05", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "newton", formula: "b*c*0.05" },
+    ],
+  }}
+  labels={{
+    b: <>Flussdichte <InlineMath math="B" /> in <InlineMath math="\text{T}" /></>,
+    c: <>Stromstärke <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    newton: <>Kraft <InlineMath math="F" /> in <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Die Kraft ist eine Gerade durch den Ursprung, also **verdoppelt doppeltes <InlineMath math="B" /> oder doppeltes <InlineMath math="I" /> den Schub** auf den Draht.
+
+### Ein Draht schwebt
+
+Kann dieser Schub einen Draht gegen die Schwerkraft halten? Der Draht schwebt, wenn **die magnetische Kraft nach oben seiner Gewichtskraft gleicht**:
+
+<BlockMath math="B \cdot I \cdot L = m \cdot g \quad \Longrightarrow \quad I = \frac{m \cdot g}{B \cdot L}" />
+
+Nimm einen <InlineMath math="6{,}0\text{ g}" /> schweren Draht, von dem <InlineMath math="20\text{ cm}" /> in einem nach Norden gerichteten Feld von <InlineMath math="0{,}15\text{ T}" /> liegen, mit <InlineMath math="g = 10\text{ N/kg}" />. Erhöhe im Labor den Strom nach Osten und finde den Punkt, an dem er schwebt.
+
+<CurrentBalanceLab
+  title={<>Einen Draht im Magnetfeld schweben lassen</>}
+  description={
+    <>
+      Ein <InlineMath math="6{,}0\ \text{g}" />-Draht verläuft Ost-West mit{" "}
+      <InlineMath math="20\ \text{cm}" /> in einem nach Norden gerichteten{" "}
+      <InlineMath math="0{,}15\ \text{T}" />-Feld.
+    </>
+  }
+  labels={{
+    current: <>Strom nach Osten</>,
+    currentName: "Strom nach Osten",
+    force: <>Magnetkraft</>,
+    needed: <>Strom zum Schweben</>,
+    viewLabel: "Ein stromdurchflossener Draht im Magnetfeld",
+    weight: <>Gewichtskraft des Drahts</>,
+  }}
+  field={0.15}
+  length={20}
+  mass={6}
+/>
+
+Rechne zuerst in Kilogramm und Meter um: <InlineMath math="0{,}0060\text{ kg}" /> und <InlineMath math="0{,}20\text{ m}" />. Die nötige Stromstärke beträgt
+
+<BlockMath math="I = \frac{0{,}0060 \cdot 10}{0{,}15 \cdot 0{,}20} = 2{,}0\text{ A}" />
+
+Bei <InlineMath math="2{,}0\text{ A}" /> ist die Magnetkraft <InlineMath math="0{,}060\text{ N}" />, genau die Gewichtskraft des Drahts. Wer vergisst, die Gramm umzurechnen, erhält einen tausendfach zu großen Strom.
+
+> Zeigt das Feld nach Norden, hebt ein Strom nach Osten den Draht senkrecht an, bis die Magnetkraft seine Gewichtskraft ausgleicht.
+
+### Drehende Motorspule
+
+Im **Gleichstrommotor** führen die beiden langen Seiten einer Spule Strom in entgegengesetzter Richtung, also drückt das Feld eine Seite nach oben und die andere nach unten, und die Spule dreht sich. Ein **Kommutator** polt den Strom jede halbe Umdrehung um, sodass der Schub die Spule immer in dieselbe Richtung weiterdreht.
+
+Der Motor dreht schneller bei größerer Stromstärke, stärkerem Magneten oder mehr Windungen, weil jede dieser Änderungen die Kraft auf jede Spulenseite erhöht.

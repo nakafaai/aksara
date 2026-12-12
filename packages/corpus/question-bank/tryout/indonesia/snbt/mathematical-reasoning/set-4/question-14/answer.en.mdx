@@ -1,6 +1,18 @@
-Each statement needs its own calculation from the same formulas. The plan: write the number of viewers and the profit as formulas in the price <InlineMath math="p" /> (in thousands of rupiah), then test each statement. Keep **ticket revenue and show profit** apart, because profit also includes snacks and the fixed cost.
+# Given
 
-# The formulas
+On a regular day, the **<InlineMath math="200" />-seat studio** sells <InlineMath math="120" /> tickets at <InlineMath math="\text{Rp}50{,}000" />, changing by <InlineMath math="16" /> viewers per <InlineMath math="\text{Rp}5{,}000" /> price step. Each viewer adds **<InlineMath math="\text{Rp}10{,}000" /> in snack profit**, and each show has a **<InlineMath math="\text{Rp}2{,}000{,}000" /> fixed cost**.
+
+# Asked
+
+Whether each of the four statements about ticket revenue and show profit across different prices is true or false.
+
+# Solution
+
+> Keep raw ticket revenue separate from show profit at every step, because the ten-thousand snack gain and two-million fixed cost shift the profit parabola's vertex.
+
+Express viewers and profit in terms of price <InlineMath math="p" /> (using thousand-rupiah units), then test each statement while separating **ticket revenue and show profit**.
+
+## The formulas
 
 Every <InlineMath math="5\text{ thousand}" /> down adds <InlineMath math="16" /> viewers, so the number of viewers is <InlineMath math="n=280-3.2p" />, at most <InlineMath math="200" />. **The snack gain can be merged with the ticket price**, because both are counted per viewer:
 
@@ -17,7 +29,9 @@ The chart below works out the show profit from that formula for prices from <Inl
   valueLabel="Profit (thousand rupiah)"
 />
 
-# The first statement
+The bars visibly confirm the asymmetry around <InlineMath math="40" /> thousand (<InlineMath math="30" /> thousand stands higher than <InlineMath math="50" /> thousand) and show profit flipping from a slight gain at <InlineMath math="80" /> thousand to a loss at <InlineMath math="85" /> thousand.
+
+## The first statement
 
 Compare the ticket revenue at the two prices:
 
@@ -28,7 +42,7 @@ p=45:\quad 45\times136 &= 6{,}120\text{ thousand}
 
 The price falls, but **the extra viewers more than make up** for the cut. The first statement is **true**.
 
-# The second statement
+## The second statement
 
 Compute the profit at both prices:
 
@@ -37,9 +51,15 @@ p=30:\quad (30+10)\times184-2{,}000 &= 5{,}360\text{ thousand}\\
 p=50:\quad (50+10)\times120-2{,}000 &= 5{,}200\text{ thousand}
 \end{aligned}" />
 
-The results differ. <InlineMath math="\text{Rp}30{,}000" /> and <InlineMath math="\text{Rp}50{,}000" /> are the same distance from <InlineMath math="\text{Rp}40{,}000" />, but **the profit peak isn't exactly at** <InlineMath math="\text{Rp}40{,}000" />. The peak sits midway between the roots of <InlineMath math="(p+10)(280-3.2p)" />, at <InlineMath math="\tfrac{-10+87.5}{2}=38.75" />, so the two prices aren't symmetric. The second statement is **false**.
+The results differ. <InlineMath math="\text{Rp}30{,}000" /> and <InlineMath math="\text{Rp}50{,}000" /> are the same distance from <InlineMath math="\text{Rp}40{,}000" />, but **the profit peak isn't exactly at** <InlineMath math="\text{Rp}40{,}000" />.
 
-# The third statement
+The peak sits midway between the roots <InlineMath math="p=-10" /> and <InlineMath math="p=87.5" /> of <InlineMath math="(p+10)(280-3.2p)" />:
+
+<BlockMath math="p_{\text{peak}}=\frac{-10+87.5}{2}=38.75" />
+
+Because the vertex sits at <InlineMath math="38.75" />, those two prices are not symmetric, so the second statement is **false**.
+
+## The third statement
 
 Every seat is filled when <InlineMath math="280-3.2p\ge200" />, that is, <InlineMath math="p\le25" />. **The highest price that fills the house** is <InlineMath math="\text{Rp}25{,}000" />:
 
@@ -50,7 +70,7 @@ p=50:\quad (50+10)\times120-2{,}000 &= 5{,}200\text{ thousand}
 
 A full studio isn't automatically the most profitable. The third statement is **true**.
 
-# The fourth statement
+## The fourth statement
 
 Test the prices around <InlineMath math="\text{Rp}80{,}000" />, since prices must be multiples of <InlineMath math="\text{Rp}5{,}000" />:
 
@@ -61,4 +81,6 @@ p=85:\quad n &= 280-272=8,\quad (95)(8)-2{,}000=-1{,}240\text{ thousand}
 
 At <InlineMath math="\text{Rp}80{,}000" /> the profit is still positive, while at <InlineMath math="\text{Rp}85{,}000" /> it's already a loss. Higher prices bring even fewer viewers or none, so **the profit stays negative**. The fourth statement is **true**.
 
-So the first statement is true, the second is false, the third is true, and the fourth is true.
+# Answer
+
+The verdicts for the four statements in order are **True, False, True, and True**.

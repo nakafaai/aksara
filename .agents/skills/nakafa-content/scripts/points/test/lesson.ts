@@ -21,6 +21,11 @@ export function lesson(...blocks: readonly string[]): string {
   ].join("\n\n")}\n`;
 }
 
+/** Writes one self-closing catalog element. */
+export function element(name: string): string {
+  return `<${name} title="${name}" description="A ${name}." />`;
+}
+
 /** Draws y = x^2 with the points computed from its formula. */
 export const COMPUTED_CURVE = `<FunctionChart
   title="Parabola"
@@ -124,4 +129,18 @@ export function literalFindings(source: string) {
 /** Returns the rule id of every literal finding in a lesson of these blocks. */
 export function literalRules(blocks: string) {
   return literalFindings(lesson(blocks)).map(({ rule }) => rule);
+}
+
+/** Writes one MathVisual whose line runs through the origin and the given point. */
+export function lineFigure(x: number, title = "A line") {
+  return `<MathVisual
+  title="${title}"
+  description="A line through the origin."
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -2, max: 2 }, y: { min: -2, max: 2 } },
+    view: { kind: "fit" },
+    objects: [{ id: "line", kind: "line", appearance: "primary", through: [{ x: 0, y: 0 }, { x: ${x}, y: 1 }] }],
+  }}
+/>`;
 }

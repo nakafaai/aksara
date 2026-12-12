@@ -1,6 +1,20 @@
+# Gegeben
+
+- **Tarifregeln je Abschnitt**: <InlineMath math="\text{Rp}6{.}000{,}00" /> für die erste Stunde, <InlineMath math="\text{Rp}4{.}000{,}00" /> für jede weitere Stunde, gedeckelt bei <InlineMath math="\text{Rp}30{.}000{,}00" /> pro Abschnitt, wobei jede angefangene Stunde voll zählt.
+- **Mitternachts- und Übernachtungsregel**: Das Überschreiten von 00.00 Uhr teilt den Aufenthalt in zwei Abschnitte und fügt eine ungedeckelte Übernachtungsgebühr von <InlineMath math="\text{Rp}10{.}000{,}00" /> hinzu.
+- **Vier zu prüfende Aussagen**: 08.20 bis 14.25 Uhr am selben Tag, genau <InlineMath math="\text{Rp}48{.}000{,}00" /> mit einer Übernachtung, 23.00 bis 23.00 Uhr am Folgetag sowie 22.40 bis 01.20 Uhr im Vergleich zu <InlineMath math="6\text{ h}" /> Tagesparken.
+
+# Gesucht
+
+Welche der vier Aussagen über die gesamte Parkgebühr nach den Regeln des Parkhauses sind wahr und welche falsch?
+
+# Lösung
+
+> Da jeder Parkabschnitt bei Division durch viertausend den Rest zweitausend lässt, ist die Summe zweier Abschnitte stets durch viertausend teilbar und schränkt mögliche Gesamtkosten sofort ein.
+
 Prüf jede Aussage einzeln. Dein wichtigstes Werkzeug ist **die Gebührenformel für einen Parkteil**, danach kommen der Schnitt um 00.00 Uhr und die Übernachtungsgebühr nach den Regeln dazu.
 
-# Die Gebühr eines Teils
+## Die Gebühr eines Teils
 
 Für einen Teil, der als <InlineMath math="k" /> Stunden zählt, kostet die erste Stunde <InlineMath math="\text{Rp}6{.}000" /> und jede der übrigen <InlineMath math="k-1" /> Stunden <InlineMath math="\text{Rp}4{.}000" />.
 
@@ -22,11 +36,13 @@ Das Diagramm zeigt die Gebühr eines Parkabschnitts für <InlineMath math="1" />
   valueLabel="Gebühr (Rupiah)"
 />
 
-# Die erste Aussage
+Jede einzelne Balkenhöhe von <InlineMath math="1" /> bis <InlineMath math="10" /> Stunden hat stets die Form eines Vielfachen von viertausend plus zweitausend Rupiah.
+
+## Die erste Aussage
 
 Von 08.20 Uhr bis 14.25 Uhr sind es <InlineMath math="6\text{ h }5\text{ min}" />. Diese zusätzlichen <InlineMath math="5\text{ min}" /> **haben schon die siebte Stunde angefangen**, also zählen <InlineMath math="7\text{ h}" /> und die Gebühr ist <InlineMath math="f(7)=\text{Rp}30{.}000" />. Die erste Aussage ist **wahr**. Rundest du auf <InlineMath math="6\text{ h}" /> ab, bekommst du <InlineMath math="\text{Rp}26{.}000" /> und urteilst falsch.
 
-# Die zweite Aussage
+## Die zweite Aussage
 
 Ein Auto, das genau einmal über 00.00 Uhr parkt, hat zwei Teile und eine Übernachtungsgebühr. Schau dir den Rest jeder Teilgebühr bei Division durch <InlineMath math="4{.}000" /> an. Die Gebühr <InlineMath math="4{.}000k+2{.}000" /> lässt immer den Rest <InlineMath math="2{.}000" />, und die Grenze <InlineMath math="30{.}000=4{.}000\cdot7+2{.}000" /> lässt ebenfalls <InlineMath math="2{.}000" />.
 
@@ -35,9 +51,11 @@ Ein Auto, das genau einmal über 00.00 Uhr parkt, hat zwei Teile und eine Übern
 &= 4{.}000(a+b+1)
 \end{aligned}" />
 
-Also ist **die Summe zweier Teile immer ein Vielfaches von <InlineMath math="4{.}000" />**. Für eine Gesamtgebühr von <InlineMath math="\text{Rp}48{.}000" /> müssten die zwei Teile zusammen <InlineMath math="48{.}000-10{.}000=38{.}000" /> ergeben, und <InlineMath math="38{.}000" /> ist kein Vielfaches von <InlineMath math="4{.}000" />. So ein Auto gibt es nicht, die zweite Aussage ist also **falsch**. Die nächstgelegenen möglichen Summen sind nur <InlineMath math="\text{Rp}46{.}000" /> und <InlineMath math="\text{Rp}50{.}000" />.
+Also ist **die Summe zweier Teile immer ein Vielfaches von <InlineMath math="4{.}000" />**. Für eine Gesamtgebühr von <InlineMath math="\text{Rp}48{.}000" /> müssten die zwei Teile <InlineMath math="48{.}000-10{.}000=38{.}000" /> ergeben, was kein Vielfaches von <InlineMath math="4{.}000" /> ist.
 
-# Die dritte Aussage
+So ein Auto gibt es nicht, die zweite Aussage ist also **falsch**. Die nächstgelegenen möglichen Summen sind nur <InlineMath math="\text{Rp}46{.}000" /> und <InlineMath math="\text{Rp}50{.}000" />.
+
+## Die dritte Aussage
 
 Dieses Auto parkt einmal über 00.00 Uhr, also **wird der Aufenthalt von <InlineMath math="24" /> Stunden in zwei Teile geschnitten**.
 
@@ -49,7 +67,7 @@ Dieses Auto parkt einmal über 00.00 Uhr, also **wird der Aufenthalt von <Inline
 
 Der erste Teil von 23.00 Uhr bis 00.00 Uhr dauert genau <InlineMath math="1\text{ h}" />, der zweite Teil von 00.00 Uhr bis 23.00 Uhr dauert <InlineMath math="23\text{ h}" />. Die Summe ist <InlineMath math="\text{Rp}46{.}000" />, die dritte Aussage ist also **wahr**. Auf <InlineMath math="\text{Rp}40{.}000" /> kommst du, wenn du die <InlineMath math="24" /> Stunden als einen einzigen Teil rechnest.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
 Das erste Auto hat zwei Teile. Der Teil von 22.40 Uhr bis 00.00 Uhr dauert <InlineMath math="1\text{ h }20\text{ min}" /> und zählt als <InlineMath math="2\text{ h}" />. Der Teil von 00.00 Uhr bis 01.20 Uhr dauert ebenfalls <InlineMath math="1\text{ h }20\text{ min}" /> und zählt als <InlineMath math="2\text{ h}" />.
 
@@ -60,4 +78,6 @@ Das erste Auto hat zwei Teile. Der Teil von 22.40 Uhr bis 00.00 Uhr dauert <Inli
 
 Wegen <InlineMath math="30{.}000>26{.}000" /> zahlt das Nachtauto tatsächlich mehr, obwohl es kürzer parkt. Die vierte Aussage ist **wahr**. Rechnest du das Nachtauto als einen Teil von <InlineMath math="3" /> Stunden ohne Übernachtung, kostet es nur <InlineMath math="\text{Rp}14{.}000" />, und **genau diese Falle** lässt die Aussage falsch aussehen.
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte wahr.
+# Antwort
+
+**Die erste, dritte und vierte Aussage sind wahr, während die zweite Aussage falsch ist**.

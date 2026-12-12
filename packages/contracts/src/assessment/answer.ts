@@ -41,6 +41,13 @@ function isPositiveDecimal(value: string) {
   return value !== "0" && !value.startsWith("-");
 }
 
+/** One canonical decimal strictly greater than zero, such as a tolerance. */
+export const PositiveDecimalSchema = DecimalSchema.check(
+  Schema.makeFilter(isPositiveDecimal, {
+    message: "Expected a positive tolerance.",
+  })
+);
+
 /**
  * Largest accepted distance from the exact value, inclusive. An absolute
  * tolerance `t` accepts `|answer - value| <= t`. A relative tolerance `r`
@@ -49,11 +56,7 @@ function isPositiveDecimal(value: string) {
  */
 export const ToleranceSchema = Schema.Struct({
   kind: Schema.Literals(["absolute", "relative"]),
-  value: DecimalSchema.check(
-    Schema.makeFilter(isPositiveDecimal, {
-      message: "Expected a positive tolerance.",
-    })
-  ),
+  value: PositiveDecimalSchema,
 }).check(
   Schema.makeFilter(
     ({ kind, value }) => kind === "absolute" || value.startsWith("0."),
@@ -264,11 +267,9 @@ function matchesNumberKey(key: NumberKey, answer: NumberAnswer) {
     return false;
   }
   const value = BigDecimal.fromStringUnsafe(key.value);
-  const distance = BigDecimal.abs(
-    BigDecimal.subtract(
-      answer.numerator,
-      BigDecimal.multiply(value, answer.denominator)
-    )
+  const distance = answer.numerator.pipe(
+    BigDecimal.subtract(BigDecimal.multiply(value, answer.denominator)),
+    BigDecimal.abs
   );
   if (key.tolerance === undefined) {
     return BigDecimal.isZero(distance);
@@ -276,7 +277,7 @@ function matchesNumberKey(key: NumberKey, answer: NumberAnswer) {
   const reach =
     key.tolerance.kind === "absolute"
       ? answer.denominator
-      : BigDecimal.multiply(BigDecimal.abs(value), answer.denominator);
+      : value.pipe(BigDecimal.abs, BigDecimal.multiply(answer.denominator));
   return BigDecimal.isLessThanOrEqualTo(
     distance,
     BigDecimal.multiply(BigDecimal.fromStringUnsafe(key.tolerance.value), reach)

@@ -1,11 +1,6 @@
 import { Schema } from "effect";
-
-import {
-  byIds,
-  cardFields,
-  type RichSlot,
-  TextSchema,
-} from "#contracts/visual/card";
+import type { RichSlot } from "#contracts/visual/card";
+import { byIds, cardFields, TextSchema } from "#contracts/visual/card";
 import { figure } from "#contracts/visual/entry";
 
 /** Props of `CarbonBudgetLab`: the air as a bathtub. */
@@ -98,11 +93,13 @@ function seaLevelRiseLab<E>(rich: RichSlot<E>) {
         year: Schema.optionalKey(TextSchema),
       }),
       mode: Schema.Literals(["adapt", "flood", "record", "scenario"]),
-      scenarios: Schema.optionalKey(
-        Schema.Array(
-          Schema.Literals(["ssp119", "ssp126", "ssp245", "ssp370", "ssp585"])
-        )
-      ),
+      scenarios: Schema.Literals([
+        "ssp119",
+        "ssp126",
+        "ssp245",
+        "ssp370",
+        "ssp585",
+      ]).pipe(Schema.Array, Schema.optionalKey),
     })
   );
 }

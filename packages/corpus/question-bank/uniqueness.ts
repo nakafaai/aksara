@@ -55,7 +55,10 @@ function sharedPrints(
   for (const print of prints) {
     const value = key(print);
     MutableHashMap.set(groups, value, [
-      ...Option.getOrElse(MutableHashMap.get(groups, value), () => []),
+      ...groups.pipe(
+        MutableHashMap.get(value),
+        Option.getOrElse(() => [])
+      ),
       print,
     ]);
   }

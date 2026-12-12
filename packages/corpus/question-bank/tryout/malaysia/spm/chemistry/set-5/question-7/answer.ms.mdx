@@ -1,26 +1,70 @@
-# Beg paling murah bukan nitrogen paling murah
+# Diberi
 
-Bahagian nitrogen dalam setiap formula menentukan berapa banyak beg itu berguna. **Dua atom nitrogen dalam setiap unit formula, tetapi jisimnya sangat berbeza**, jadi urea yang ringan membawa paling banyak. Membahagi harga dengan jisim nitrogen memberi kos satu kilogram nitrogen.
+Sebuah pendorong membakar hidrazin dengan dinitrogen tetroksida, <InlineMath math="2\text{N}_2\text{H}_4+\text{N}_2\text{O}_4\rightarrow3\text{N}_2+4\text{H}_2\text{O}" />, **sehingga satu bahan tindak balas habis**.
 
-<Chart
-  title={<>Kos satu kilogram nitrogen</>}
-  description={<>Urea <InlineMath math="\text{RM}\,5.14" />, ammonium nitrat <InlineMath math="\text{RM}\,5.43" />, ammonium sulfat <InlineMath math="\text{RM}\,5.66" />.</>}
-  bars="apart"
-  categories={["Urea", "Ammonium nitrat", "Ammonium sulfat"]}
-  series={[
-    { label: "Kos", mark: "bar", values: [5.14, 5.43, 5.66] },
-  ]}
-  valueLabel="Kos (RM per kg N)"
-/>
+- Tangki: **<InlineMath math="6.40\text{ kg}" /> hidrazin dan <InlineMath math="8.28\text{ kg}" /> dinitrogen tetroksida**.
+- Jisim atom relatif: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{N}=14" />, <InlineMath math="\text{O}=16" />.
+- Isi padu molar pada keadaan bilik: <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Ditanya
+
+Bahan tindak balas yang habis dahulu, jisim bahan tindak balas yang satu lagi yang berbaki, dan isi padu nitrogen yang terbentuk pada keadaan bilik.
+
+# Penyelesaian
+
+Bayangkan kamu membuat sandwic yang setiap satunya memerlukan dua keping roti dan sekeping keju. Seketul keju yang berat tidak memberitahu sama ada keju atau roti yang habis dahulu, kerana **sandwic mengira kepingan, bukan kilogram**. Pendorong itu juga mengira molekul dengan cara yang sama.
+
+> Bahan pengehad ditentukan dengan membandingkan bilangan mol mengikut nisbah dalam persamaan, bukan dengan membandingkan jisim.
+
+## Bilangan mol daripada setiap tangki
+
+Tukar **kedua-dua jisim kepada mol** dahulu, kemudian uji dinitrogen tetroksida dengan nisbah dua kepada satu:
 
 <BlockMath math="\begin{aligned}
-\text{urea}&:\ \tfrac{28}{60}\times50=23.3\text{ kg N},\ \tfrac{120}{23.3}=5.14\text{ RM per kg}\\
-\text{NH}_4\text{NO}_3&:\ \tfrac{28}{80}\times50=17.5\text{ kg N},\ \tfrac{95}{17.5}=5.43\text{ RM per kg}\\
-(\text{NH}_4)_2\text{SO}_4&:\ \tfrac{28}{132}\times50=10.6\text{ kg N},\ \tfrac{60}{10.6}=5.66\text{ RM per kg}
+n(\text{N}_2\text{H}_4)&=\frac{6400}{32}=200\text{ mol}\\
+n(\text{N}_2\text{O}_4)&=\frac{8280}{92}=90.0\text{ mol}\\
+n(\text{N}_2\text{H}_4)_\text{diperlukan}&=2\times90.0=180\text{ mol}<200\text{ mol}
 \end{aligned}" />
 
-# Kenapa pilihan lain salah
+Carta alir di bawah menjejak kedua-dua tangki ke dalam tindak balas. Cari tangki yang anak panahnya berakhir di kotak baki.
 
-- <InlineMath math="10.6\text{ kg}" /> memilih beg paling murah, tetapi nitrogennya paling mahal bagi setiap kilogram.
-- <InlineMath math="8.75\text{ kg}" /> mengira nitrogen ammonium sahaja. **Ion nitrat juga membawa satu atom nitrogen**.
-- <InlineMath math="11.7\text{ kg}" /> mengira satu nitrogen dalam urea, walhal <InlineMath math="\text{CO(NH}_2)_2" /> ada dua.
+<Mermaid
+  title={<>Dua tangki, satu had</>}
+  description={<>Mol daripada setiap tangki, nisbah yang menentukan bahan pengehad, dan nitrogen yang terbentuk.</>}
+  chart={`
+    flowchart LR
+      N0["6.40 kg N₂H₄: 200 mol"]
+      N1["8.28 kg N₂O₄: 90.0 mol"]
+      N2["90.0 mol N₂O₄ menggunakan 180 mol N₂H₄"]
+      N3["N₂H₄ berbaki: 20.0 mol, 0.640 kg"]
+      N4["N₂ terbentuk: 270 mol, 6.48 m³"]
+      N0 --> N2
+      N1 --> N2
+      N2 --> N3
+      N2 --> N4
+  `}
+/>
+
+Dinitrogen tetroksida habis selepas <InlineMath math="180\text{ mol}" /> hidrazin terbakar, jadi **<InlineMath math="20.0\text{ mol}" /> hidrazin kekal dalam tangkinya**.
+
+## Hidrazin yang berbaki dan nitrogen yang terbentuk
+
+**Dinitrogen tetroksida menentukan semua kuantiti hasil**, kerana bahan itu habis dahulu:
+
+<BlockMath math="\begin{aligned}
+m(\text{N}_2\text{H}_4)_\text{baki}&=(200-180)\times32=640\text{ g}=0.640\text{ kg}\\
+n(\text{N}_2)&=3\times90.0=270\text{ mol}\\
+V(\text{N}_2)&=270\times24=6480\text{ dm}^3=6.48\text{ m}^3
+\end{aligned}" />
+
+Kedua-dua tangki menyumbang atom nitrogen kepada hasil, <InlineMath math="360\text{ mol}" /> daripada hidrazin dan <InlineMath math="180\text{ mol}" /> daripada dinitrogen tetroksida. Jumlahnya <InlineMath math="540\text{ mol}" /> atom dalam <InlineMath math="270\text{ mol}" /> molekul nitrogen, dan ini menyemak isi padu tadi.
+
+## Bila jisim tangki mengelirukan
+
+- Hidrazin yang habis dengan <InlineMath math="7.20\text{ m}^3" /> mempercayai jisim, sedangkan **<InlineMath math="8.28\text{ kg}" /> dinitrogen tetroksida hanya <InlineMath math="90.0\text{ mol}" />**.
+- Baki hidrazin <InlineMath math="3.52\text{ kg}" /> memasangkan bahan tindak balas satu dengan satu dan mengabaikan dua molekul hidrazin yang diperlukan oleh setiap molekul tetroksida.
+- <InlineMath math="2.16\text{ m}^3" /> memberi setiap molekul tetroksida **satu molekul nitrogen sahaja, bukan tiga**.
+
+# Jawapan
+
+**Dinitrogen tetroksida** habis dahulu, dengan baki **<InlineMath math="0.640\text{ kg}" /> hidrazin**, dan **<InlineMath math="6.48\text{ m}^3" /> nitrogen** terbentuk pada keadaan bilik.

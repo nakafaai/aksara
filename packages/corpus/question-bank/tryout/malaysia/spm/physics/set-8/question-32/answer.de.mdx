@@ -1,0 +1,72 @@
+# Gegeben
+
+Eine Stromzange hat **eine Spule mit <InlineMath math="2000" /> Windungen auf ihren Eisenbacken** und zeigt den Effektivstrom in dieser Spule. Ein Leiter, der einmal durch die Zange läuft, ist die Primärspule mit einer Windung eines idealen Transformators. Ein Wasserkocher läuft am Wechselstromnetz mit <InlineMath math="240\text{ V}" /> über ein Kabel mit Außen-, Neutral- und Schutzleiter. Umschließt die Zange nur den Außenleiter, zeigt sie <InlineMath math="4{,}6\text{ mA}" />.
+
+# Gesucht
+
+Die Leistung des Wasserkochers, die Anzeige um Außen- und Neutralleiter, während ein Fehler von <InlineMath math="8{,}0\text{ k}\Omega" /> den Außenleiter mit dem geerdeten Gehäuse verbindet, und die Anzeige um eine Leitung eines Ladegeräts mit konstant <InlineMath math="6{,}0\text{ A}" />.
+
+# Lösung
+
+Eine Wippe ist im Gleichgewicht, wenn ein leichtes Kind weit außen sitzt und ein schwerer Erwachsener nah am Drehpunkt, und **ein Transformator gleicht Windungen und Strom genauso aus**. Die Seite mit mehr Windungen führt den kleineren Strom.
+
+> Die Spule auf der Zange reagiert nur auf den Nettostrom durch die Zange und nur, solange er sich ändert. Ein Strom, der durch die Zange zurückfließt oder sich nie ändert, gibt der Spule nichts zu melden.
+
+## Die Leistung des Wasserkochers
+
+Der Außenleiter ist eine Primärspule mit einer Windung, also **ist der Strom im Wasserkocher <InlineMath math="2000" />-mal so groß wie der Spulenstrom**:
+
+<BlockMath math="\begin{aligned}
+I_p&=\frac{N_sI_s}{N_p}=2000\times4{,}6\times10^{-3}=9{,}2\text{ A}\\
+P&=VI_p=240\times9{,}2=2{,}21\times10^{3}\text{ W}
+\end{aligned}" />
+
+## Die Anzeige um Außen und Neutralleiter
+
+Beim Tauziehen bewegt sich das Seil erst, wenn eine Mannschaft stärker zieht. Hin- und Rückstrom heben sich im Eisen auf, bis auf **den Strom, der über den Fehler in den Schutzleiter abfließt** und außerhalb der Zange heimkehrt:
+
+<BlockMath math="\begin{aligned}
+I_{\text{Fehler}}&=\frac{240}{8000}=0{,}030\text{ A}\\
+I_s&=\frac{1\times0{,}030}{2000}=1{,}50\times10^{-5}\text{ A}
+\end{aligned}" />
+
+Die Zange zeigt nur dieses kleine Leck, also **lautet die Anzeige <InlineMath math="15{,}0\,\mu\text{A}" />**. Ein Fehlerstromschutzschalter im Sicherungskasten überwacht genau diesen Unterschied.
+
+## Die Anzeige an der Ladeleitung
+
+Ein Fahrraddynamo lässt seine Lampe nur leuchten, solange sich das Rad dreht. Der konstante Strom des Ladegeräts magnetisiert die Zange zwar, doch **diese Magnetisierung ändert sich nie, also wird in der Spule kein Strom induziert**. Die Zange zeigt null.
+
+Das Diagramm unten stellt die drei Anordnungen nebeneinander. Folge jeder Kette vom Strom durch die Zange bis zur Anzeige.
+
+<Mermaid
+  title={<>Was die Zange in jedem Aufbau spürt</>}
+  description={<>Jede Kette beginnt mit dem Strom, der durch die Zange läuft, und endet am Messgerät. Nur ein sich ändernder Nettostrom durch die Zange erzeugt eine Anzeige, und das Gerät zeigt diesen Nettostrom geteilt durch <InlineMath math="2000" />.</>}
+  chart={`
+    flowchart TD
+      N0["Nur Außenleiter, 9,2 A"]
+      N1["Anzeige 4,6 mA"]
+      N2["Außenleiter 9,23 A hin, Neutralleiter 9,20 A zurück"]
+      N3["Netto 0,030 A durch die Zange"]
+      N4["Anzeige 15,0 µA"]
+      N5["Ladekabel, konstant 6,0 A"]
+      N6["Fluss in der Zange ändert sich nie"]
+      N7["Anzeige 0"]
+      N0 --> N1
+      N2 --> N3
+      N3 --> N4
+      N5 --> N6
+      N6 --> N7
+  `}
+/>
+
+**Nur ein sich ändernder Nettostrom durch die Zange erzeugt eine Anzeige**, deshalb nutzen Stromzangen für Gleichstrom eine andere Art von Sensor.
+
+## Antworten mit falschem Bild von der Zange
+
+- <InlineMath math="0\text{ A}" /> beim Fehler übersieht, dass der Leckstrom nie über den Neutralleiter zurückkommt.
+- <InlineMath math="4{,}6\text{ mA}" /> vergisst den Neutralleiter ganz, als umschlösse die Zange noch den Außenleiter allein.
+- <InlineMath math="3{,}00\text{ mA}" /> teilt den Ladestrom durch <InlineMath math="2000" />, als **würde der konstante Strom wie der Netzstrom steigen und fallen**.
+
+# Antwort
+
+Der Wasserkocher nimmt **<InlineMath math="2{,}21\text{ kW}" /> auf, die Zange zeigt um Außen- und Neutralleiter während des Fehlers <InlineMath math="15{,}0\,\mu\text{A}" /> und an der Ladeleitung <InlineMath math="0\text{ A}" />**.

@@ -1,6 +1,20 @@
-# Watch what happens to each inhibitor's effect as substrate floods in
+# Given
 
-An inhibitor that **shares the active site** with the substrate loses ground when substrate is plentiful, because substrate molecules win most of the encounters. An inhibitor that binds **elsewhere** changes the enzyme's shape, so extra substrate cannot undo it.
+An enzyme reaction is run at substrate concentrations from <InlineMath math="1" /> to <InlineMath math="40\text{ mM}" />, with each inhibitor at the same fixed concentration. **Without inhibitor the rate climbs from <InlineMath math="20" /> to <InlineMath math="91" />**, with inhibitor X from <InlineMath math="10" /> to <InlineMath math="83" />, and **with inhibitor Y only from <InlineMath math="10" /> to <InlineMath math="45" />**.
+
+# Asked
+
+Which of the statements I to IV about how inhibitors X and Y act are correct.
+
+# Solution
+
+Picture a crowded car park where some cars block parking bays. Bring in many more cars and they win most of the free bays, but a car park with its barrier jammed stays half empty however many cars arrive. **A competitive inhibitor blocks the active site, while a non-competitive one changes the enzyme itself**.
+
+> An inhibitor that competes for the active site loses its effect as substrate floods in, while one that binds elsewhere keeps the maximum rate low at any substrate concentration.
+
+## Following each inhibitor as substrate rises
+
+The chart below plots all three rates against substrate concentration. Follow how far each inhibited curve stays below the uninhibited one at the right-hand end.
 
 <Chart
   title={<>Rate of Reaction With and Without Inhibitors</>}
@@ -14,17 +28,30 @@ An inhibitor that **shares the active site** with the substrate loses ground whe
   description={<>Without inhibitor the rate rises to <InlineMath math="91" />. With X it rises to <InlineMath math="83" />, closing in on the uninhibited rate as substrate increases. With Y it levels off near <InlineMath math="45" />, about half the maximum.</>}
 />
 
-<BlockMath math="\text{X at }1\text{ mM}: \frac{10}{20}=50\%\text{ of normal},\qquad \text{X at }40\text{ mM}: \frac{83}{91}\approx91\%,\ \text{a fall of about }9\%" />
+The X curve closes in on the uninhibited curve, so **X competes with the substrate**, while the Y curve flattens near <InlineMath math="45" /> because Y binds elsewhere and changes the shape of the active site.
 
-- I: at <InlineMath math="1\text{ mM}" />, X halves the rate, but at <InlineMath math="40\text{ mM}" /> it lowers it by only about <InlineMath math="9\%" />. Its effect fades as substrate rises, as expected for a **competitive** inhibitor. Statement I is correct.
-- II: Y levels off near <InlineMath math="45" />, about half of <InlineMath math="91" />, and even <InlineMath math="40\text{ mM}" /> substrate cannot lift it. Statement II is correct.
-- III: <InlineMath math="91-83=8" />, and <InlineMath math="\tfrac{8}{91}\approx9\%" />. Statement III is correct.
-- IV: if Y used the active site, extra substrate would crowd it out as it does with X. Y's effect stays, so Y binds somewhere else and changes the enzyme's shape. Statement IV is wrong.
+## Measuring how much X still slows the enzyme
 
-So statements I, II and III are correct.
+At <InlineMath math="1\text{ mM}" /> X halves the rate, but at <InlineMath math="40\text{ mM}" /> **the fall is measured against the uninhibited rate of <InlineMath math="91" />**.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+1\text{ mM}&:\ \frac{10}{20}=50\%\text{ of normal}\\
+40\text{ mM}&:\ \frac{91-83}{91}=\frac{8}{91}\approx0.088\approx9\%\text{ fall}
+\end{aligned}" />
+
+## Judging each statement
+
+- I is correct. The effect of X **shrinks from a half to about a tenth**, which fits a competitive inhibitor.
+- II is correct. Y holds the rate near <InlineMath math="45" />, about half of <InlineMath math="91" />, and **even <InlineMath math="40\text{ mM}" /> substrate cannot lift it**.
+- III is correct. At <InlineMath math="40\text{ mM}" /> X lowers the rate by <InlineMath math="8" /> of <InlineMath math="91" />, **about <InlineMath math="9\%" />**.
+- IV is wrong. Substrate would push Y out if it sat in the active site, so **Y must bind somewhere else**.
+
+## Options that misread the inhibitors
 
 - I and II only rejects III, often after dividing <InlineMath math="8" /> by <InlineMath math="83" /> instead of by the **uninhibited rate**.
-- II and III only rejects I, missing that X's effect **shrinks from half to a tenth**.
+- II and III only rejects I, missing that the effect of X **shrinks from half to a tenth**.
 - I, II and IV only places Y on the active site, **although substrate cannot push it aside**.
+
+# Answer
+
+Statements **I, II and III are correct**, because X competes for the active site and fades to about a <InlineMath math="9\%" /> fall, while Y binds elsewhere and caps the rate near <InlineMath math="45" />.

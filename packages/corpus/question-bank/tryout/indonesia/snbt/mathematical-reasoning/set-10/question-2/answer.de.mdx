@@ -1,6 +1,18 @@
-Du suchst die Ladung für eine Überfahrt mit den höchsten Fahrgeldeinnahmen. Die schweren Fahrzeuge (Lkw und Busse) verbrauchen die Massegrenze am schnellsten, also gehst du so vor: **Unterscheide Fälle danach, welche schweren Fahrzeuge mitfahren**, fülle den restlichen Platz möglichst gut mit kleinen Fahrzeugen und vergleiche dann alle Fälle.
+# Gegeben
 
-# Welche schweren Fahrzeuge zusammen fahren können
+In der Schlange warten **<InlineMath math="3" /> Lkw, <InlineMath math="2" /> Busse, <InlineMath math="5" /> Autos und <InlineMath math="1" /> Pick-up**. Für eine Überfahrt darf der Mitarbeiter frei wählen, solange die Gesamtlänge höchstens <InlineMath math="40\text{ m}" /> und die Gesamtmasse höchstens <InlineMath math="30\text{ Tonnen}" /> beträgt.
+
+Die Maße und Tarife bleiben Autos (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ Tonnen}" />, <InlineMath math="\text{Rp}200{.}000{,}00" />), Pick-ups (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ Tonnen}" />, <InlineMath math="\text{Rp}250{.}000{,}00" />), Lkw (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ Tonnen}" />, <InlineMath math="\text{Rp}850{.}000{,}00" />) und Busse (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ Tonnen}" />, <InlineMath math="\text{Rp}750{.}000{,}00" />).
+
+# Gesucht
+
+Wie hoch sind die höchstmöglichen Fahrgeldeinnahmen einer einzelnen Überfahrt bei freier Fahrzeugwahl?
+
+# Lösung
+
+> Unterteile die möglichen Ladungen nach den schweren Fahrzeugen an Bord, weil Lkw und Busse die Massegrenze am schnellsten verbrauchen, und fülle den Rest mit Autos und Pick-up.
+
+## Welche schweren Fahrzeuge zusammen fahren können
 
 In der Warteschlange stehen <InlineMath math="3" /> Lkw, <InlineMath math="2" /> Busse, <InlineMath math="5" /> Autos und nur <InlineMath math="1" /> Pick-up. Prüfe zuerst die Paare schwerer Fahrzeuge.
 
@@ -12,11 +24,17 @@ In der Warteschlange stehen <InlineMath math="3" /> Lkw, <InlineMath math="2" />
 
 Eine Fahrt hat also kein schweres Fahrzeug, einen Bus, einen Lkw oder zwei Lkw. Zwei Lkw bringen die Masse schon auf genau <InlineMath math="30\text{ Tonnen}" />, also **passt kein weiteres Fahrzeug dazu**, und die Tarife ergeben <InlineMath math="2\cdot850{.}000=1{.}700{.}000" />.
 
-# Den restlichen Platz füllen
+## Den restlichen Platz füllen
 
-Fünf Autos und ein Pick-up brauchen zusammen <InlineMath math="5\cdot5+6=31\text{ m}" /> und wiegen <InlineMath math="13\text{ Tonnen}" />. Ohne schweres Fahrzeug passen alle, und die Tarife ergeben <InlineMath math="5\cdot200{.}000+250{.}000=1{.}250{.}000" />.
+Ohne schweres Fahrzeug passen alle fünf Autos und der Pick-up gleichzeitig innerhalb beider Deckgrenzen.
 
-Mit einem Lkw bleiben <InlineMath math="30\text{ m}" /> und <InlineMath math="15\text{ Tonnen}" /> frei. Alle sechs kleinen Fahrzeuge bräuchten <InlineMath math="31\text{ m}" />, also muss ein Auto stehen bleiben. Tauschst du ein Auto gegen den Pick-up, kostet das nur <InlineMath math="1\text{ m}" /> mehr und bringt <InlineMath math="50{.}000" /> mehr ein, also **nimm den Pick-up und vier Autos**. Für einen Lkw, vier Autos und den Pick-up sieht die Rechnung so aus.
+<BlockMath math="\begin{aligned}
+\text{Länge der sechs kleinen Fahrzeuge} &= 5\cdot5+6=31\text{ m}\\
+\text{Masse der sechs kleinen Fahrzeuge} &= 5\cdot2+3=13\text{ Tonnen}\\
+\text{Tarife ohne schwere Fahrzeuge} &= 5\cdot200{.}000+250{.}000=1{.}250{.}000
+\end{aligned}" />
+
+Mit einem Lkw bleiben <InlineMath math="30\text{ m}" /> und <InlineMath math="15\text{ Tonnen}" /> frei. Alle sechs kleinen Fahrzeuge bräuchten <InlineMath math="31\text{ m}" />, also bleibt ein Auto stehen. Tauschst du ein Auto gegen den Pick-up, kostet das nur <InlineMath math="1\text{ m}" /> mehr und bringt <InlineMath math="50{.}000" /> mehr ein, also **nimm den Pick-up und vier Autos**.
 
 <BlockMath math="\begin{aligned}
 \text{Länge} &= 10+4\cdot5+6=36\text{ m}\\
@@ -24,9 +42,11 @@ Mit einem Lkw bleiben <InlineMath math="30\text{ m}" /> und <InlineMath math="15
 \text{Tarife} &= 850{.}000+4\cdot200{.}000+250{.}000=1{.}900{.}000
 \end{aligned}" />
 
-Mit einem Bus bleiben <InlineMath math="28\text{ m}" /> und <InlineMath math="14\text{ Tonnen}" /> frei. Die beste kleine Ladung sind wieder vier Autos und der Pick-up (<InlineMath math="26\text{ m}" /> und <InlineMath math="11\text{ Tonnen}" />), also ergeben die Tarife <InlineMath math="750{.}000+1{.}050{.}000=1{.}800{.}000" />.
+Mit einem Bus bleiben <InlineMath math="28\text{ m}" /> und <InlineMath math="14\text{ Tonnen}" /> frei. Die beste kleine Ladung sind wieder vier Autos und der Pick-up (<InlineMath math="26\text{ m}" /> und <InlineMath math="11\text{ Tonnen}" />), mit folgender Gesamteinnahme.
 
-# Alle Fälle vergleichen
+<BlockMath math="\text{Tarife mit einem Bus} = 750{.}000+4\cdot200{.}000+250{.}000=1{.}800{.}000" />
+
+## Alle Fälle vergleichen
 
 | Schwere Fahrzeuge | Höchste Tarife |
 | :---: | :---: |
@@ -35,9 +55,7 @@ Mit einem Bus bleiben <InlineMath math="28\text{ m}" /> und <InlineMath math="14
 | ein Bus | <InlineMath math="\text{Rp}1{.}800{.}000{,}00" /> |
 | ein Lkw | <InlineMath math="\text{Rp}1{.}900{.}000{,}00" /> |
 
-Der Fall mit einem Lkw gewinnt. Ein Lkw, vier Autos und der Pick-up brauchen <InlineMath math="36\text{ m}\le40\text{ m}" /> und wiegen <InlineMath math="26\text{ Tonnen}\le30\text{ Tonnen}" />, also **sind beide Grenzen wirklich eingehalten**.
-
-Das Diagramm fasst die Tabelle zusammen. **Der Balken für einen Lkw ist der höchste**, weil ein Lkw noch Platz für vier Autos und den Pick-up lässt, während zwei Lkw die Massengrenze ausschöpfen.
+Der Fall mit einem Lkw gewinnt. Ein Lkw, vier Autos und der Pick-up brauchen <InlineMath math="36\text{ m}\le40\text{ m}" /> und wiegen <InlineMath math="26\text{ Tonnen}\le30\text{ Tonnen}" />, also **sind beide Grenzen wirklich eingehalten**. Das Diagramm fasst die vier Tabellenfälle zusammen.
 
 <Chart
   title={<>Höchste Fahrpreiseinnahme einer Fahrt nach mitfahrenden schweren Fahrzeugen</>}
@@ -48,7 +66,9 @@ Das Diagramm fasst die Tabelle zusammen. **Der Balken für einen Lkw ist der hö
   valueLabel="Einnahme (Rupiah)"
 />
 
-# Die falschen Antworten
+Im Diagramm ragt **der Balken für einen Lkw bei <InlineMath math="\text{Rp}1{.}900{.}000" /> am höchsten heraus**, weil ein Lkw noch Platz für vier Autos und den Pick-up lässt, während zwei Lkw sofort die Massegrenze schließen.
+
+## Die falschen Antworten
 
 Jede falsche Antwort **verletzt eine Grenze oder die vorhandene Fahrzeugzahl**.
 
@@ -57,4 +77,6 @@ Jede falsche Antwort **verletzt eine Grenze oder die vorhandene Fahrzeugzahl**.
 - <InlineMath math="\text{Rp}1{.}850{.}000{,}00" /> füllt die Lkw-Fahrt mit allen fünf Autos und übersieht, dass ein Auto gegen den Pick-up getauscht werden kann.
 - <InlineMath math="\text{Rp}2{.}100{.}000{,}00" /> vergisst, dass die Warteschlange nur einen Pick-up hat (ein Lkw und fünf Pick-ups). Derselbe Wert entsteht, wenn du die Länge ignorierst, denn ein Lkw, fünf Autos und der Pick-up bräuchten <InlineMath math="41\text{ m}" />.
 
-Die höchsten Fahrgeldeinnahmen einer Überfahrt betragen also <InlineMath math="\text{Rp}1{.}900{.}000{,}00" />, mit einem Lkw, vier Autos und einem Pick-up.
+# Antwort
+
+**Die höchsten Fahrgeldeinnahmen einer einzelnen Überfahrt betragen <InlineMath math="\text{Rp}1{.}900{.}000{,}00" /> mit einem Lkw, vier Autos und einem Pick-up**.

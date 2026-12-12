@@ -1,16 +1,32 @@
-Kamu perlu memeriksa kesepuluh jam mulai, dari pukul 07.00 sampai 16.00, dan membandingkan biayanya dengan hari tanpa mesin cuci. Mesin cuci tidak menambah biaya hanya jika <InlineMath math="3\text{ kWh}" /> itu akhirnya **dibayar oleh energi panel yang semula terbuang**. Jadi, yang menentukan adalah urutan jam, bukan hanya besar kelebihan panel pada jam itu.
+# Diketahui
 
-# Hari tanpa mesin cuci
+Selain pemakaian harian rumah Pak Hadi dengan baterai <InlineMath math="6\text{ kWh}" /> dan cadangan <InlineMath math="1\text{ kWh}" />, **mesin cuci berdaya <InlineMath math="3\text{ kWh}" />** harus dinyalakan selama **tepat <InlineMath math="1" /> jam** mulai pada salah satu jam bulat dari pukul 07.00 sampai pukul 16.00.
+
+# Ditanyakan
+
+Banyak pilihan jam mulai mesin cuci yang menjaga total biaya listrik PLN hari itu tetap sama dengan hari tanpa mesin cuci.
+
+# Penyelesaian
+
+> Beban tambahan hanya bebas biaya jika baterai tidak menyentuh cadangan saat pemakaian berlangsung dan surplus siang sesudahnya masih cukup mengisi baterai kembali hingga penuh.
+
+Kamu perlu memeriksa kesepuluh jam mulai, dari pukul 07.00 sampai 16.00, lalu membandingkan biayanya dengan hari tanpa mesin cuci. Mesin cuci tidak menambah biaya hanya jika <InlineMath math="3\text{ kWh}" /> itu akhirnya **dibayar oleh energi panel yang semula terbuang**.
+
+Jadi, yang menentukan adalah urutan jam, bukan hanya besar kelebihan panel pada jam itu.
+
+## Hari tanpa mesin cuci
 
 Selisih panel dikurangi pemakaian pada pukul 07.00 sampai 17.00 adalah <InlineMath math="-1,+1,+2,+3,+3,+2,+3,+1,-1,-1" /> dalam kWh. Dengan kapasitas <InlineMath math="6\text{ kWh}" /> dan cadangan <InlineMath math="1\text{ kWh}" />, isi baterai di akhir setiap jam adalah <InlineMath math="1,2,4,6,6,6,6,6,5,4" />. Energi terbuang pada setiap jam adalah <InlineMath math="0,0,0,1,3,2,3,1,0,0" />, dan **biaya tanpa mesin cuci** adalah
 
 <BlockMath math="1\cdot\text{Rp}1{.}000+8\cdot\text{Rp}2{.}500=\text{Rp}21{.}000" />
 
-# Aturan yang menentukan
+## Aturan yang menentukan
 
-Mesin cuci menambah kekurangan <InlineMath math="3\text{ kWh}" /> pada jam itu. Ada tiga kemungkinan. Jika baterai sedang di cadangan, kekurangan itu langsung dibeli. Jika baterai bisa menutupnya, isi baterai turun, dan **penurunan itu tidak merugikan hanya jika masih ada energi terbuang sesudahnya** untuk mengisi ulang baterai. Jika tidak ada energi terbuang lagi, baterai mencapai sore hari dengan isi lebih kecil dan pembelian malam bertambah.
+Mesin cuci menambah kekurangan <InlineMath math="3\text{ kWh}" /> pada jam itu, dengan tiga kemungkinan hasil. Jika baterai sedang di cadangan, kekurangan itu langsung dibeli dari PLN.
 
-# Pemeriksaan setiap jam mulai
+Jika baterai bisa menutupnya, isi baterai turun, dan **penurunan itu tidak merugikan hanya jika masih ada energi terbuang sesudahnya** untuk mengisi ulang baterai. Tanpa energi terbuang lagi, isi baterai sore menjadi lebih kecil dan pembelian malam bertambah.
+
+## Pemeriksaan setiap jam mulai
 
 | Jam mulai | Yang terjadi | Tambahan biaya |
 | :---: | :--- | :---: |
@@ -25,7 +41,9 @@ Mesin cuci menambah kekurangan <InlineMath math="3\text{ kWh}" /> pada jam itu. 
 | 15.00 | Baterai turun ke <InlineMath math="2" /> lalu <InlineMath math="1" />, malam membeli <InlineMath math="11\text{ kWh}" /> | <InlineMath math="3\cdot\text{Rp}2{.}500=\text{Rp}7{.}500" /> |
 | 16.00 | Baterai turun dari <InlineMath math="5" /> ke <InlineMath math="1" />, malam membeli <InlineMath math="11\text{ kWh}" /> | <InlineMath math="3\cdot\text{Rp}2{.}500=\text{Rp}7{.}500" /> |
 
-Pukul 09.00 adalah jam yang paling mudah terlewat. Baterai belum penuh dan panel pada jam itu tidak cukup, tetapi **kelebihan pukul 10.00 sampai 12.00 mengisi ulang baterai** sehingga sisa hari berjalan persis seperti semula. Sebaliknya, pukul 14.00 baterai memang penuh, tetapi energi terbuang sesudahnya hanya <InlineMath math="0\text{ kWh}" />, jadi kekurangan itu terbawa sampai malam.
+Pukul 09.00 adalah jam yang paling mudah terlewat. Baterai belum penuh dan panel pada jam itu tidak cukup, tetapi **kelebihan pukul 10.00 sampai 12.00 mengisi ulang baterai** sehingga sisa hari berjalan persis seperti semula.
+
+Sebaliknya, pukul 14.00 baterai memang penuh, tetapi energi terbuang sesudahnya hanya <InlineMath math="0\text{ kWh}" />, jadi kekurangan itu terbawa sampai malam.
 
 Grafik berikut merangkum tabel itu. **Lima batang di tengah kosong**, dari pukul 09.00 sampai 13.00, karena kelebihan panel sesudahnya masih mengisi ulang baterai. Batang di kiri dibayar dengan tarif siang, sedangkan batang di kanan menumpuk ke malam dengan tarif lebih mahal.
 
@@ -38,15 +56,23 @@ Grafik berikut merangkum tabel itu. **Lima batang di tengah kosong**, dari pukul
   valueLabel="Tambahan biaya (Rp)"
 />
 
-# Hasil dan pemeriksaan
+Jeda nol yang utuh dari pukul 09.00 hingga 13.00 memperlihatkan batas tepat jendela gratis, diapit oleh lonjakan biaya siang di sisi kiri dan tarif malam di sisi kanan.
 
-Jam mulai tanpa tambahan biaya adalah 09.00, 10.00, 11.00, 12.00, dan 13.00. Sebagai pemeriksaan, energi terbuang pada hari asli sesudah pukul 09.00 adalah <InlineMath math="1+3+2+3+1=10\text{ kWh}" />, jauh lebih banyak daripada <InlineMath math="1\text{ kWh}" /> yang diambil dari baterai, jadi **pengisian ulang itu memang terjadi**.
+## Hasil dan pemeriksaan
 
-# Hitungan yang sering keliru
+Jam mulai tanpa tambahan biaya adalah 09.00, 10.00, 11.00, 12.00, dan 13.00. Sebagai pemeriksaan, jumlah energi terbuang pada hari asli sesudah pukul 09.00 memenuhi perhitungan berikut.
+
+<BlockMath math="\text{energi terbuang setelah pukul 09.00} = 1+3+2+3+1=10\text{ kWh}" />
+
+Nilai ini jauh lebih banyak daripada <InlineMath math="1\text{ kWh}" /> yang diambil dari baterai, jadi **pengisian ulang itu memang terjadi**.
+
+## Hitungan yang sering keliru
 
 - Menjawab <InlineMath math="2" /> berarti hanya menghitung jam yang membuang tepat <InlineMath math="3\text{ kWh}" />, yaitu pukul 11.00 dan 13.00.
 - Menjawab <InlineMath math="3" /> berarti hanya menghitung jam dengan kelebihan panel paling sedikit <InlineMath math="3\text{ kWh}" />, yaitu pukul 10.00, 11.00, dan 13.00.
 - Menjawab <InlineMath math="4" /> biasanya melewatkan pukul 09.00 karena baterai belum penuh, padahal **baterai yang belum penuh tetap terisi ulang** oleh kelebihan sesudahnya.
 - Menjawab <InlineMath math="6" /> ikut menghitung pukul 08.00 atau 14.00, padahal pada pukul 08.00 baterai sudah di cadangan dan setelah pukul 14.00 tidak ada lagi energi terbuang.
 
-Jadi, ada <InlineMath math="5" /> pilihan jam mulai yang membuat total biaya PLN hari itu tidak bertambah.
+# Jawaban
+
+**Ada <InlineMath math="5" /> pilihan jam mulai yang membuat total biaya PLN hari itu sama dengan biaya tanpa mesin cuci**.

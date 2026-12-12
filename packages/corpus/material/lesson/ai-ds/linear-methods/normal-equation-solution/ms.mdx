@@ -25,7 +25,9 @@ Apabila <InlineMath math="A" /> kurang pangkat, vektor padanan <InlineMath math=
 
 <BlockMath math="\hat{x}+\ker(A)" />
 
-Ruang lajur <InlineMath math="A" /> ialah subruang tertutup berdimensi terhingga dalam <InlineMath math="\mathbb{R}^m" />. Oleh itu, <InlineMath math="b" /> mempunyai **unjuran ortogon yang unik** ke atas subruang itu. Sebarang <InlineMath math="\hat{x}" /> yang memenuhi <InlineMath math="A\hat{x}=\operatorname{proj}_{\operatorname{col}(A)}b" /> ialah penyelesaian kuasa dua terkecil.
+Ruang lajur <InlineMath math="A" /> ialah subruang tertutup berdimensi terhingga dalam <InlineMath math="\mathbb{R}^m" />. Oleh itu, <InlineMath math="b" /> mempunyai **unjuran ortogon yang unik** ke atas subruang itu, dan setiap penyelesaian kuasa dua terkecil <InlineMath math="\hat{x}" /> memenuhi
+
+<BlockMath math="A\hat{x} = \operatorname{proj}_{\operatorname{col}(A)} b" />
 
 Persamaan normal menyatakan geometri yang sama kerana
 
@@ -60,7 +62,11 @@ Songsangan pseudo dicirikan secara unik oleh empat identiti Penrose:
 <BlockMath math="(A^{\dagger}A)^T=A^{\dagger}A" />
 </MathContainer>
 
-Ambil <InlineMath math="\Sigma=\operatorname{diag}(2,\,0.5,\,0)" />. Songsangan pseudo menyongsangkan setiap nilai singular positif dan mengekalkan sifar: <InlineMath math="\Sigma^\dagger=\operatorname{diag}(0.5,\,2,\,0)" />. Nilai singular yang kecil menjadi unsur yang besar, dan sebab itulah nilai singular yang hampir sifar menjadikan <InlineMath math="x^\dagger" /> peka.
+Perhatikan matriks nilai singular pepenjuru dan songsangan pseudonya:
+
+<BlockMath math="\Sigma = \operatorname{diag}(2,\, 0.5,\, 0), \qquad \Sigma^\dagger = \operatorname{diag}(0.5,\, 2,\, 0)" />
+
+Songsangan pseudo menyongsangkan setiap nilai singular positif dan mengekalkan sifar tanpa berubah. Nilai singular yang kecil menjadi unsur yang besar, dan sebab itulah nilai singular yang hampir sifar menjadikan <InlineMath math="x^\dagger" /> peka.
 
 <ScatterDiagram
   title={<><InlineMath math="\Sigma" /> dan <InlineMath math="\Sigma^\dagger" /> unsur demi unsur</>}
@@ -89,7 +95,13 @@ Ambil <InlineMath math="\Sigma=\operatorname{diag}(2,\,0.5,\,0)" />. Songsangan 
   ]}
 />
 
-## Penyelesaian Terus dengan Penguraian QR
+Bandingkan pasangan titik pada indeks <InlineMath math="2" /> dan <InlineMath math="3" />. Nilai positif kecil <InlineMath math="0.5" /> melonjak menjadi <InlineMath math="2" /> apabila disongsangkan, manakala sifar tepat kekal pada <InlineMath math="0" /> supaya songsangan pseudo tidak meledak.
+
+## Pemfaktoran QR bagi Kuasa Dua Terkecil
+
+Daripada mengkuasadua matriks kepada <InlineMath math="A^TA" />, **pemfaktoran ortogon** memutarkan ruang reja tanpa mengubah panjang atau sudut vektor. Sifat tak berubah ini mengekalkan ketepatan berangka bagi data bersyarat buruk dan menurunkan terbitan umum serta contoh padanan polinomial kepada satu sistem segi tiga atas.
+
+### Penyelesaian Terus dengan Penguraian QR
 
 Untuk matriks berpangkat lajur penuh dengan <InlineMath math="m\ge n" />, gunakan penguraian <InlineMath math="\mathrm{QR}" /> nipis
 
@@ -105,11 +117,17 @@ Sebutan kedua tidak bergantung pada <InlineMath math="x" />. Oleh itu, titik min
 
 Cara ini menyelesaikan masalah kuasa dua terkecil asal secara terus. Kamu tidak perlu membentuk <InlineMath math="A^TA" /> dahulu dan kemudian menyelesaikan persamaan normal.
 
-## Contoh Lengkap Padanan Polinomial
+> Menyelesaikan dengan <InlineMath math="\mathrm{QR}" /> mencapai minimum kuasa dua terkecil yang tepat sama tanpa menguasaduakan nombor syarat. Satu pilihan ini mengekalkan kira-kira dua kali ganda digit tepat bagi data bersyarat buruk berbanding membentuk <InlineMath math="A^TA" />.
+
+### Contoh Lengkap Padanan Polinomial
 
 Faktor berangka dan pekali di bawah **dibundarkan kepada lima tempat perpuluhan**. Kesamaan matriks yang tepat berlaku sebelum pembundaran.
 
-Padankan <InlineMath math="y=at^2+bt+c" /> dengan tujuh cerapan. Matriks reka bentuk dan vektor cerapannya ialah
+Kita padankan tujuh cerapan dengan model kuadratik
+
+<BlockMath math="y = at^2 + bt + c" />
+
+Matriks reka bentuk dan vektor cerapannya ialah
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}9&-3&1\\4&-2&1\\1&-1&1\\0&0&1\\1&1&1\\4&2&1\\9&3&1\end{pmatrix}" />
@@ -165,6 +183,8 @@ Pengiraan ini memberi:
   }}
 />
 
+Lihat bagaimana lengkung hijau kebiruan melintas rapat melalui tujuh titik jingga. Jurang kecil teragih seimbang di atas dan di bawah parabola sehingga jumlah norma rejanya hanya <InlineMath math="0.41861" />.
+
 ## Memilih Kaedah Berangka
 
 | Kaedah | Anggaran kos matriks padat untuk <InlineMath math="m\ge n" /> | Kekuatan utama | Kelemahan utama |
@@ -209,3 +229,5 @@ Membentuk <InlineMath math="A^TA" /> menguasaduakan nombor syarat, iaitu <Inline
     },
   ]}
 />
+
+Perhatikan kecerunan siri persamaan normal yang dua kali ganda lebih curam. Setiap faktor sepuluh tambahan dalam <InlineMath math="\kappa(A)" /> mengancam satu digit dengan <InlineMath math="\mathrm{QR}" />, tetapi dua digit apabila membentuk <InlineMath math="A^TA" />, sekali gus cepat menghabiskan kepersisan ganda dua.

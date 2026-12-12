@@ -1,34 +1,54 @@
-# Die Bindungen der Kette zählen, dann ihr Wasser abziehen
+# Gegeben
 
-Jede Amidbindung entsteht, wenn eine Carboxygruppe der Säure auf eine Aminogruppe des Diamins trifft, und dabei wird ein Wassermolekül frei. **Eine gerade Kette aus <InlineMath math="1000" /> Monomeren hat eine Bindung weniger, als sie Monomere hat**, so wie eine Perlenkette eine Lücke weniger hat als Perlen.
+Naturkautschuk ist Poly(isopren) mit der **Wiederholungseinheit <InlineMath math="\text{C}_5\text{H}_8" />**. **Eine Platte Rohkautschuk von <InlineMath math="13{,}6\text{ g}" />** wird vulkanisiert und **nimmt <InlineMath math="0{,}640\text{ g}" /> zu, alles Schwefel**. Jedes Schwefelatom landet in einer **Quervernetzung aus genau zwei Schwefelatomen**, und jede Quervernetzung verbindet eine Isopreneinheit einer Kette mit einer Einheit einer anderen Kette. Es gilt H <InlineMath math="=1" />, C <InlineMath math="=12" />, S <InlineMath math="=32" /> und die Avogadro-Konstante <InlineMath math="6{,}02\times10^{23}\text{ mol}^{-1}" />.
 
-<Mermaid
-  title={<>Monomere, verbunden durch Amidbindungen</>}
-  description={<>Säure und Diamin wechseln sich entlang der Kette ab. Jeder Pfeil ist eine Amidbindung und ein abgegebenes Wassermolekül, und die Kette endet beim <InlineMath math="1000" />. Monomer.</>}
-  chart={"flowchart LR\n  A1[\"Hexandisäure\"] -->|Amidbindung, H2O frei| B1[\"Hexan-1,6-diamin\"]\n  B1 -->|Amidbindung, H2O frei| A2[\"Hexandisäure\"]\n  A2 -->|Amidbindung, H2O frei| B2[\"Hexan-1,6-diamin\"]\n  B2 -.-> Z[\"bis zum 1000. Monomer\"]"}
-/>
+# Gesucht
+
+Der Massenanteil an Schwefel im vulkanisierten Kautschuk, der Anteil der Isopreneinheiten mit einer Quervernetzung und die Zahl der gebildeten Quervernetzungen.
+
+# Lösung
+
+Stell dir eine Strickleiter vor. Jede Sprosse braucht zwei Knoten, einen an jedem Seil. Eine Quervernetzung ist diese Sprosse: **Sie verbraucht zwei Schwefelatome und berührt zwei Isopreneinheiten**, eine in jeder Kette. Die meisten Fehler entstehen, wenn Sprossen, Knoten und Seile durcheinandergeraten.
+
+> Ein Massenanteil bezieht sich auf das Endprodukt, also addierst du zuerst, was der Prozess hinzugefügt hat, und teilst erst dann.
+
+## Die Platte nach dem Schwefel wiegen
+
+Das Vulkanisieren fügt dem Kautschuk Schwefel hinzu, also **bezieht sich der Anteil auf die schwerere Platte**:
+
+<BlockMath math="\%\text{S}=\frac{0{,}640}{13{,}6+0{,}640}\times100=\frac{0{,}640}{14{,}24}\times100=4{,}49\%" />
+
+## Quervernetzungen und verbundene Einheiten zählen
+
+Jede Quervernetzung enthält **zwei Schwefelatome und hat zwei Enden**, eines an jeder Kette. Der Rohkautschuk hat <InlineMath math="M_r=68" /> pro Einheit:
 
 <BlockMath math="\begin{aligned}
-\text{Bindungen}&=1000-1=999\ \Rightarrow\ 999\ \text{H}_2\text{O}\\
-M_r&=500(146)+500(116)-999(18)\\
-&=73{.}000+58{.}000-17{.}982=113{.}018
+n(\text{S})&=\frac{0{,}640}{32}=0{,}0200\text{ mol},\quad n(\text{S-S})=\frac{0{,}0200}{2}=0{,}0100\text{ mol}\\
+N(\text{S-S})&=0{,}0100\times6{,}02\times10^{23}=6{,}02\times10^{21}\\
+n(\text{Einheiten})&=\frac{13{,}6}{68}=0{,}200\text{ mol},\quad\frac{2\times0{,}0100}{0{,}200}\times100=10{,}0\%
 \end{aligned}" />
 
+Schau dir die Balken im Diagramm unten an, umgerechnet auf hundert Isopreneinheiten. Vergleich die verbundenen Einheiten mit den Quervernetzungen und den Schwefelatomen.
+
 <Chart
-  title={<>Masse der Monomere, des Wassers und der Kette</>}
-  description={<>Die Monomere ergeben zusammen <InlineMath math="131{.}000" />. Das abgegebene Wasser macht <InlineMath math="17{.}982" /> aus, also bleiben <InlineMath math="113{.}018" /> für die Kette.</>}
+  title={<>In je hundert Isopreneinheiten</>}
+  description={<>Zehn von hundert Einheiten tragen eine Quervernetzung. Sie teilen sich fünf <InlineMath math="-\text{S-S}-" />-Brücken aus zehn Schwefelatomen.</>}
   bars="apart"
-  categories={["Monomere", "Abgegebenes Wasser", "Nylonkette"]}
+  categories={["Vernetzte Einheiten", "Freie Einheiten", "Brücken", "Schwefelatome"]}
   series={[
-    { label: "Relative Masse", mark: "bar", values: [131000, 17982, 113018] },
+    { label: "Anzahl", mark: "bar", values: [10, 90, 5, 10] },
   ]}
-  valueLabel="Relative Masse"
+  valueLabel="Anzahl"
 />
 
-Die Kette setzt also <InlineMath math="999" /> Wassermoleküle frei und hat eine relative Molekülmasse von <InlineMath math="113{.}018" />.
+Das Diagramm zeigt zehn verbundene Einheiten, die sich fünf Quervernetzungen aus zehn Schwefelatomen teilen. **Eine von zehn Einheiten zu verbinden** reicht schon, damit die Ketten nicht mehr aneinander vorbeigleiten, deshalb federt vulkanisierter Kautschuk zurück.
 
-# Warum die anderen Antworten falsch sind
+## Wo Sprossen und Knoten vertauscht werden
 
-- <InlineMath math="1000" /> Wassermoleküle gibt eines pro Monomer. Die beiden Kettenenden behalten ihre Gruppen, also gibt es eine Bindung weniger.
-- <InlineMath math="500" /> zählt ein Wassermolekül pro Monomerpaar. **Jede Bindung zwischen Nachbarn setzt Wasser frei, auch die zwischen einem Paar und dem nächsten**.
-- <InlineMath math="131{.}000" /> zählt das Wasser richtig, zieht seine Masse aber nie von den Monomeren ab.
+- <InlineMath math="4{,}71\%" /> teilt den Schwefel durch die rohen <InlineMath math="13{,}6\text{ g}" />, eine Platte, die **es nach dem Vulkanisieren nicht mehr gibt**.
+- <InlineMath math="5{,}00\%" /> gibt jeder Quervernetzung nur eine Isopreneinheit, obwohl jede Quervernetzung an zwei Ketten ein Ende hat.
+- <InlineMath math="1{,}20\times10^{22}" /> zählt jedes Schwefelatom als Quervernetzung, obwohl jede Quervernetzung zwei braucht.
+
+# Antwort
+
+Der vulkanisierte Kautschuk enthält **<InlineMath math="4{,}49\%" /> Schwefel nach Masse**, **<InlineMath math="10{,}0\%" /> der Isopreneinheiten** tragen eine Quervernetzung, und es entstehen **<InlineMath math="6{,}02\times10^{21}" /> Quervernetzungen**.

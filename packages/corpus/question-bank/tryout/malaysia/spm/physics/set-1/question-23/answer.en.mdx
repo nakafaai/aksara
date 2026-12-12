@@ -1,25 +1,20 @@
-# The force on each spring
+# Given
 
-The key is the force each spring feels. Spring P supports the whole <InlineMath math="20\text{ N}" /> load. **Springs Q and R share the load**, <InlineMath math="10\text{ N}" /> each, so they stretch by the same amount. The extension of the system is the extension of P plus the extension of the pair Q and R.
+Three identical springs each have a spring constant of <InlineMath math="200\text{ N m}^{-1}" />. **Spring P hangs from the ceiling**, and **springs Q and R hang in parallel** from its lower end. A load of <InlineMath math="20\text{ N}" /> hangs from the pair, and the masses of the springs are ignored.
 
-Change the load in the lab. Spring P carries the whole load, while Q and R share it, so each of them stretches half as much as P.
+# Asked
 
-<SpringChainLab
-  title={<>One spring above a parallel pair</>}
-  description={<>Three identical springs of <InlineMath math="200\text{ N m}^{-1}" /> carrying <InlineMath math="20\text{ N}" />.</>}
-  labels={{
-    load: <>Load</>,
-    loadName: "Load",
-    pair: <>Q and R each stretch</>,
-    top: <>P stretches</>,
-    total: <>Total extension</>,
-    viewLabel: "Three springs, one above a parallel pair",
-  }}
-  load={20}
-  stiffness={200}
-/>
+The total extension of the spring system.
 
-Write the force and the extension on each spring of the picture. Follow the load upwards: the pair shares it, then P carries all of it.
+# Solution
+
+Carry a heavy shopping bag by both handles, one in each hand, and each hand feels **only half the weight**. Hang the same bag from a single hook and that hook takes all of it. Springs share a load in exactly the same way.
+
+> Springs in series each carry the whole load, while springs in parallel share the load equally.
+
+## The force on each spring
+
+Follow the load upwards from the hook in the diagram below and note the force written on each spring.
 
 <MathVisual
   title={<>The force and the extension of each spring</>}
@@ -53,16 +48,50 @@ Write the force and the extension on each spring of the picture. Follow the load
   }}
 />
 
+The lower bar spreads the <InlineMath math="20\text{ N}" /> over Q and R, so **each of them carries <InlineMath math="10\text{ N}" />**. Spring P holds the bar, both springs and the load, so it carries the whole <InlineMath math="20\text{ N}" />.
+
+## Adding the extensions
+
+Hooke's law gives each extension from the force on that spring. Q and R stretch side by side, so the extension of the system is the extension of P plus **the extension of the pair, counted once**.
+
 <BlockMath math="\begin{aligned}
-x_P&=\frac{20}{200}=0.10\text{ m}=10\text{ cm}\\
-x_{QR}&=\frac{10}{200}=0.05\text{ m}=5\text{ cm}\\
-x&=10+5=15\text{ cm}
+x_P&=\frac{F}{k}=\frac{20}{200}=0.10\text{ m}=10\text{ cm}\\
+x_Q=x_R&=\frac{10}{200}=0.050\text{ m}=5.0\text{ cm}\\
+x&=x_P+x_Q=10+5.0=15\text{ cm}
 \end{aligned}" />
 
-Another way: the parallel pair acts like one spring of <InlineMath math="400\text{ N m}^{-1}" /> in series with P, giving <InlineMath math="\tfrac{20}{400}+\tfrac{20}{200}=0.15\text{ m}" />. So the total extension is <InlineMath math="15\text{ cm}" />.
+The same total follows if the pair is replaced by one stiffer spring of twice the spring constant, in series with P.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+k_{QR}&=200+200=400\text{ N m}^{-1}\\
+x&=\frac{20}{200}+\frac{20}{400}=0.15\text{ m}
+\end{aligned}" />
+
+Change the load in the lab below and compare how far P stretches with how far each of Q and R stretches.
+
+<SpringChainLab
+  title={<>One spring above a parallel pair</>}
+  description={<>Three identical springs of <InlineMath math="200\text{ N m}^{-1}" /> carrying <InlineMath math="20\text{ N}" />.</>}
+  labels={{
+    load: <>Load</>,
+    loadName: "Load",
+    pair: <>Q and R each stretch</>,
+    top: <>P stretches</>,
+    total: <>Total extension</>,
+    viewLabel: "Three springs, one above a parallel pair",
+  }}
+  load={20}
+  stiffness={200}
+/>
+
+At <InlineMath math="20\text{ N}" />, spring P stretches **twice as far as each spring of the pair**, and the total extension stays at <InlineMath math="15\text{ cm}" />.
+
+## Wrong ways to share the load
 
 - <InlineMath math="20\text{ cm}" /> assumes Q and R each carry <InlineMath math="20\text{ N}" />, but **the load is split** between the parallel pair.
-- <InlineMath math="30\text{ cm}" /> treats all three springs as being in series.
-- <InlineMath math="10\text{ cm}" /> counts spring P only and forgets the pair Q and R.
+- <InlineMath math="30\text{ cm}" /> treats all three springs as a series chain in which each one carries the whole load.
+- <InlineMath math="10\text{ cm}" /> counts spring P only and forgets that the pair Q and R also stretches.
+
+# Answer
+
+The total extension of the spring system is **<InlineMath math="15\text{ cm}" />, made of <InlineMath math="10\text{ cm}" /> from P and <InlineMath math="5.0\text{ cm}" /> from the pair**.

@@ -1,6 +1,18 @@
+# Given
+
+Kedai Kopi Senja sells coffee at **<InlineMath math="\text{Rp}20{,}000.00" />** (<InlineMath math="1" /> stamp) and **<InlineMath math="\text{Rp}15{,}000.00" /> on Wednesdays** (<InlineMath math="2" /> stamps). Once a card holds at least <InlineMath math="10" /> stamps, the next order is automatically free and earns no stamps. Dimas (a new customer) orders one cup daily for **<InlineMath math="28" /> consecutive days starting on Monday**.
+
+# Asked
+
+The total amount Dimas pays over those <InlineMath math="28" /> days.
+
+# Solution
+
+> A free cup triggers immediately on the first order after reaching ten stamps and earns no stamps, so landing a free cup on Wednesday wipes out that day's double stamps and discounted purchase.
+
 You're looking for the total Dimas pays over <InlineMath math="28" /> days. The plan: follow the card day by day to find **the days when his cup is free**, then add up the prices of the cups he pays for.
 
-# The first free cup
+## The first free cup
 
 Day <InlineMath math="1" /> is a Monday, so the Wednesdays are days <InlineMath math="3" />, <InlineMath math="10" />, <InlineMath math="17" /> and <InlineMath math="24" />. Monday and Tuesday give <InlineMath math="2" /> stamps, the Wednesday on day <InlineMath math="3" /> gives <InlineMath math="2" /> stamps, and days <InlineMath math="4" /> to <InlineMath math="9" /> give <InlineMath math="6" /> stamps.
 
@@ -8,9 +20,13 @@ Day <InlineMath math="1" /> is a Monday, so the Wednesdays are days <InlineMath 
 
 The card already holds <InlineMath math="10" /> stamps before day <InlineMath math="10" />, so **the cup on day <InlineMath math="10" /> is free**. That day is a Wednesday, so Dimas loses one chance at double stamps. His card is empty again.
 
-# The second free cup
+## The second free cup
 
-Days <InlineMath math="11" /> to <InlineMath math="16" /> give <InlineMath math="6" /> stamps, the Wednesday on day <InlineMath math="17" /> gives <InlineMath math="2" /> stamps, and days <InlineMath math="18" /> and <InlineMath math="19" /> give <InlineMath math="2" /> stamps. The card holds <InlineMath math="10" /> stamps again, so **the cup on day <InlineMath math="20" />, a Saturday, is free**. Days <InlineMath math="21" /> to <InlineMath math="28" /> give only <InlineMath math="1+1+1+2+4=9" /> stamps, not enough for a third free cup.
+Days <InlineMath math="11" /> to <InlineMath math="16" /> give <InlineMath math="6" /> stamps, the Wednesday on day <InlineMath math="17" /> gives <InlineMath math="2" /> stamps, and days <InlineMath math="18" /> and <InlineMath math="19" /> give <InlineMath math="2" /> stamps. The card holds <InlineMath math="10" /> stamps again, so **the cup on day <InlineMath math="20" />, a Saturday, is free**.
+
+Across days <InlineMath math="21" /> to <InlineMath math="28" />, the stamps earned fall short of a third free cup.
+
+<BlockMath math="\text{stamps on days }21\text{ to }28 = 1+1+1+2+4=9" />
 
 The chart below follows Dimas's card day by day. The bars **drop to <InlineMath math="0" /> exactly on day <InlineMath math="10" /> and day <InlineMath math="20" />**, the free-cup days, and by day <InlineMath math="28" /> the card holds only <InlineMath math="9" /> stamps.
 
@@ -23,13 +39,15 @@ The chart below follows Dimas's card day by day. The bars **drop to <InlineMath 
   valueLabel="Stamps"
 />
 
-# The total he pays
+Seeing the two drops to zero on day <InlineMath math="10" /> (Wednesday) and day <InlineMath math="20" /> (Saturday), followed by a final bar of <InlineMath math="9" />, confirms Dimas gets exactly two free cups and pays for the remaining <InlineMath math="26" />.
+
+## The total he pays
 
 Of the <InlineMath math="4" /> Wednesdays, **only <InlineMath math="3" /> are paid**. Of the other <InlineMath math="24" /> days, <InlineMath math="1" /> is free, so <InlineMath math="23" /> are paid.
 
 <BlockMath math="3\cdot15{,}000+23\cdot20{,}000=45{,}000+460{,}000=505{,}000" />
 
-# The tempting wrong options
+## The tempting wrong options
 
 Every other option comes from **one card rule that was missed**.
 
@@ -38,4 +56,6 @@ Every other option comes from **one card rule that was missed**.
 - <InlineMath math="\text{Rp}520{,}000" /> comes from forgetting the Wednesday price, so <InlineMath math="26" /> cups are paid at <InlineMath math="\text{Rp}20{,}000" />.
 - <InlineMath math="\text{Rp}540{,}000" /> comes from forgetting the free cups, which is <InlineMath math="4\cdot15{,}000+24\cdot20{,}000" />.
 
-So Dimas pays <InlineMath math="\text{Rp}505{,}000" /> in total.
+# Answer
+
+**Dimas pays a total of <InlineMath math="\text{Rp}505{,}000.00" /> over the <InlineMath math="28" /> days**.

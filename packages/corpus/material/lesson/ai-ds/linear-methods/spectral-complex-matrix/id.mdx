@@ -14,14 +14,16 @@ Teorema spektral kompleks mengarakterisasi dengan tepat kapan vektor eigen dapat
 Untuk <InlineMath math="A\in\mathbb{C}^{n\times n}" />, pernyataan berikut ekuivalen:
 
 1. Terdapat basis ortonormal bagi <InlineMath math="\mathbb{C}^n" /> yang terdiri atas vektor eigen <InlineMath math="A" />.
-2. Matriks tersebut normal: <InlineMath math="A^HA=AA^H" />.
+2. Matriks ini normal: <InlineMath math="A^HA=AA^H" />.
 3. Terdapat matriks uniter <InlineMath math="U" /> dan matriks diagonal <InlineMath math="\Lambda" /> sehingga <InlineMath math="A=U\Lambda U^H" />.
 
 Teorema ini lebih kuat daripada diagonalisabilitas biasa. Matriks yang dapat didiagonalkan mungkin memiliki basis vektor eigen berkondisi buruk, sedangkan <Highlight>basis uniter mempertahankan norma dan sudut</Highlight>.
 
+> Normalitas adalah sakelar aljabar yang menjaga komplemen ortogonal setiap vektor eigen tetap tertutup di bawah <InlineMath math="A" />. Begitu satu vektor eigen satuan dilepas, sisa ruang tetap tegak lurus dan terbelah secara berulang hingga tuntas.
+
 ## Pembuktian Arah Pertama
 
-Pertama, misalkan terdapat basis ortonormal yang terdiri dari vektor eigen. Kita akan menunjukkan secara langsung bahwa matriks tersebut normal.
+Pertama, misalkan terdapat basis ortonormal yang terdiri dari vektor eigen. Kita akan menunjukkan secara langsung bahwa matriks ini normal.
 
 Misalkan <InlineMath math="v_1, \ldots, v_n" /> adalah basis ortonormal yang terdiri dari vektor eigen matriks <InlineMath math="A" />. Untuk setiap <InlineMath math="j = 1, \ldots, n" /> berlaku <InlineMath math="Av_j = \lambda_j v_j" />.
 
@@ -32,9 +34,10 @@ Karena basis ortonormal, kita punya rangkaian perhitungan berikut:
 <BlockMath math="= \lambda_j v_i^H v_j = \lambda_j \delta_{ij}" />
 </MathContainer>
 
-Ini berarti <InlineMath math="A^H v_i = \overline{\lambda_i} v_i" />, sehingga:
+Ini berarti <InlineMath math="v_i" /> juga adalah vektor eigen adjoinnya:
 
 <MathContainer>
+<BlockMath math="A^H v_i = \overline{\lambda_i} v_i" />
 <BlockMath math="AA^H v_i = A(\overline{\lambda_i} v_i) = \overline{\lambda_i} \lambda_i v_i" />
 <BlockMath math="\begin{aligned}  &amp;= \lambda_i \overline{\lambda_i} v_i \\ &amp;= \lambda_i (A^H v_i) \\ &amp;= A^H (\lambda_i v_i) \\ &amp;= A^H A v_i \end{aligned}" />
 </MathContainer>
@@ -43,7 +46,7 @@ Karena ini berlaku untuk **semua vektor basis**, maka <InlineMath math="AA^H = A
 
 ## Pembuktian Normalitas ke Diagonalisasi
 
-Arah sebaliknya dibuktikan dengan **induksi pada ukuran matriks** <InlineMath math="n" />. Kasus dasar menangani ukuran terkecil yang memenuhi syarat, lalu langkah induksi mereduksi matriks <InlineMath math="n \times n" /> menjadi blok normal berukuran <InlineMath math="(n-1) \times (n-1)" />.
+Arah sebaliknya dibuktikan dengan **induksi pada ukuran matriks** <InlineMath math="n" />. Kasus dasar menangani ukuran terkecil yang memenuhi syarat, lalu langkah induksi mereduksi matriks <InlineMath math="n \times n" /> menjadi blok normal persegi berorde <InlineMath math="n - 1" />.
 
 ### Struktur Induksi Matematis
 
@@ -53,23 +56,26 @@ Buktinya disusun dengan induksi, jadi langkah berikut menetapkan kasus dasar, me
 Untuk <InlineMath math="n = 0" />, matriks kosong memenuhi pernyataan.
 
 **Hipotesis Induksi**
-Asumsikan pernyataan benar untuk semua matriks normal berukuran <InlineMath math="(n-1) \times (n-1)" />.
+Asumsikan pernyataan benar untuk semua matriks normal persegi berorde <InlineMath math="n - 1" />.
 
 **Langkah Induksi**
 Misalkan <InlineMath math="A \in \mathbb{C}^{n \times n}" /> normal. Berdasarkan teorema fundamental aljabar, terdapat nilai eigen <InlineMath math="\lambda_1 \in \mathbb{C}" /> dari <InlineMath math="A" />. Misalkan <InlineMath math="v_1 \in \mathbb{C}^n" /> adalah vektor eigen yang bersesuaian dengan <InlineMath math="v_1^H v_1 = 1" />.
 
-Kita punya <InlineMath math="Av_1 = \lambda_1 v_1" />. Lemma berikut menunjukkan bahwa <InlineMath math="A^H v_1 = \overline{\lambda_1} v_1" /> juga berlaku.
+Kita punya <InlineMath math="Av_1 = \lambda_1 v_1" />. Lemma berikut menunjukkan bahwa adjoinnya berbagi vektor eigen yang sama dengan nilai eigen konjugat:
+
+<BlockMath math="A^H v_1 = \overline{\lambda_1} v_1" />
 
 ### Mengapa Adjoin Memiliki Vektor Eigen yang Sama
 
-Misalkan <InlineMath math="B=A-\lambda_1I" />. Karena <InlineMath math="A" /> normal, <InlineMath math="B" /> juga normal. Dengan demikian,
+Misalkan <InlineMath math="B=A-\lambda_1I" />. Karena <InlineMath math="A" /> normal, <InlineMath math="B" /> juga normal, sehingga kita peroleh
 
 <MathContainer>
 <BlockMath math="\|B^Hv_1\|_2^2=v_1^HBB^Hv_1" />
 <BlockMath math="=v_1^HB^HBv_1=\|Bv_1\|_2^2=0" />
+<BlockMath math="B^H v_1 = 0 \iff A^H v_1 = \overline{\lambda_1} v_1" />
 </MathContainer>
 
-Maka <InlineMath math="B^Hv_1=0" />, yang tepat berarti <InlineMath math="A^Hv_1=\overline{\lambda_1}v_1" />. Langkah inilah yang membuat **komplemen ortogonal** dari <InlineMath math="v_1" /> bersifat invarian.
+Langkah inilah yang membuat **komplemen ortogonal** dari <InlineMath math="v_1" /> bersifat invarian.
 
 ### Pembentukan Subruang Invarian
 
@@ -77,7 +83,9 @@ Lengkapi <InlineMath math="v_1" /> menjadi basis ortonormal <InlineMath math="\m
 
 <BlockMath math="W = \operatorname{span}(v_2, \ldots, v_n)" />
 
-Di sini rentang dari vektor-vektor <InlineMath math="v_2, \ldots, v_n" /> adalah himpunan semua kombinasi linear dari vektor-vektor tersebut. Dengan kata lain, <InlineMath math="W" /> berisi semua vektor yang dapat ditulis sebagai <InlineMath math="a_2 v_2 + a_3 v_3 + \cdots + a_n v_n" /> dengan <InlineMath math="a_2, a_3, \ldots, a_n \in \mathbb{C}" />.
+Di sini <InlineMath math="W" /> memuat semua kombinasi linear kompleks dari vektor <InlineMath math="v_2, \ldots, v_n" />:
+
+<BlockMath math="w = a_2 v_2 + a_3 v_3 + \cdots + a_n v_n, \qquad a_2, \ldots, a_n \in \mathbb{C}" />
 
 Untuk setiap <InlineMath math="w \in W" />, berlaku:
 
@@ -94,7 +102,9 @@ Dengan kata lain, <InlineMath math="W" /> **invarian terhadap** <InlineMath math
 
 ### Transformasi Uniter dan Pemeliharaan Normalitas
 
-Misalkan <InlineMath math="T \in \mathbb{C}^{n \times n}" /> adalah matriks uniter dengan kolom <InlineMath math="v_1, \ldots, v_n" />. Maka <InlineMath math="T \cdot T^H = T \cdot T^{-1} = I" />.
+Misalkan <InlineMath math="T \in \mathbb{C}^{n \times n}" /> adalah matriks uniter dengan kolom <InlineMath math="v_1, \ldots, v_n" />, sehingga
+
+<BlockMath math="T \cdot T^H = T \cdot T^{-1} = I" />
 
 Dalam basis uniter ini, <InlineMath math="A" /> memiliki bentuk blok berikut:
 
@@ -117,9 +127,16 @@ Karena transformasi kesebangunan uniter **mempertahankan normalitas**, kita dapa
 <BlockMath math="= (T^H \cdot A \cdot T)^H \cdot (T^H \cdot A \cdot T)" />
 </MathContainer>
 
-Oleh karena itu matriks blok diagonal juga normal, yang berarti <InlineMath math="A'" /> juga normal.
+Jadi matriks blok diagonal ini juga normal, yang berarti <InlineMath math="A'" /> juga normal.
 
-Bukti ini memakai <InlineMath math="\|Ax\|_2=\|A^Hx\|_2" /> untuk matriks normal, karena <InlineMath math="\|Ax\|_2^2=x^HA^HAx=x^HAA^Hx=\|A^Hx\|_2^2" />. Ambil <InlineMath math="x=(2,1)" />. Matriks normal <InlineMath math="N=\begin{pmatrix}1&-1\\1&1\end{pmatrix}" /> memberi <InlineMath math="Nx=(1,3)" /> dan <InlineMath math="N^Tx=(3,-1)" />, keduanya sepanjang <InlineMath math="\sqrt{10}" />. Geseran <InlineMath math="J=\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> tidak normal, dan <InlineMath math="Jx=(3,1)" /> lebih pendek daripada <InlineMath math="J^Tx=(2,3)" />.
+Bukti ini bertumpu pada <InlineMath math="\|Ax\|_2=\|A^Hx\|_2" /> untuk setiap matriks normal:
+
+<MathContainer>
+<BlockMath math="\|Ax\|_2^2 = x^H A^H A x = x^H A A^H x = \|A^H x\|_2^2" />
+<BlockMath math="N = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}, \qquad J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}" />
+</MathContainer>
+
+Ambil <InlineMath math="x=(2,1)" />. Matriks normal <InlineMath math="N" /> memberi <InlineMath math="Nx=(1,3)" /> dan <InlineMath math="N^Tx=(3,-1)" />, keduanya sepanjang <InlineMath math="\sqrt{10}" />. Sebaliknya, geseran tak normal <InlineMath math="J" /> menghasilkan <InlineMath math="Jx=(3,1)" /> sepanjang <InlineMath math="\sqrt{10}" /> sedangkan <InlineMath math="J^Tx=(2,3)" /> memanjang hingga <InlineMath math="\sqrt{13}" />.
 
 <MathVisual
   title={<><InlineMath math="\|Nx\|_2=\|N^Tx\|_2" /> untuk matriks normal <InlineMath math="N" /></>}
@@ -153,9 +170,11 @@ Bukti ini memakai <InlineMath math="\|Ax\|_2=\|A^Hx\|_2" /> untuk matriks normal
   }}
 />
 
+Bandingkan kedua vektor hijau toska <InlineMath math="Nx" /> dan <InlineMath math="N^Tx" /> dengan pasangan geseran <InlineMath math="Jx" /> dan <InlineMath math="J^Tx" />. Kedua ujung hijau toska berhenti tepat di lingkaran abu-abu berjari-jari <InlineMath math="\sqrt{10}" />, sedangkan adjoin magenta <InlineMath math="J^Tx" /> menembus keluar karena <InlineMath math="J" /> tidak normal.
+
 ## Konstruksi Basis Ortonormal Lengkap
 
-Berdasarkan **hipotesis induksi**, terdapat basis ortonormal <InlineMath math="v'_2, \ldots, v'_n" /> yang terdiri atas vektor-vektor eigen <InlineMath math="A'" />. Misalkan <InlineMath math="S'" /> adalah matriks uniter dengan kolom tersebut.
+Berdasarkan **hipotesis induksi**, terdapat basis ortonormal <InlineMath math="v'_2, \ldots, v'_n" /> yang terdiri atas vektor-vektor eigen <InlineMath math="A'" />. Misalkan <InlineMath math="S'" /> adalah matriks uniter dengan kolom itu.
 
 <BlockMath math="S' \in \mathbb{C}^{(n-1) \times (n-1)}" />
 
@@ -179,7 +198,12 @@ Substitusi matriks <InlineMath math="S" /> ke transformasi kesebangunan memberik
 
 Kolom dari <InlineMath math="S" /> membentuk basis ortonormal dari vektor eigen matriks <InlineMath math="A" />.
 
-Ambil <InlineMath math="A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&5\end{pmatrix}" />. Langkah pertama memilih vektor eigen <InlineMath math="u_1=e_3" /> untuk <InlineMath math="\lambda=5" />. Karena <InlineMath math="A" /> normal, <InlineMath math="A" /> memetakan bidang <InlineMath math="u_1^\perp" /> ke dirinya sendiri, jadi konstruksi berlanjut di bidang itu dan menemukan <InlineMath math="u_2=\tfrac1{\sqrt2}(1,1,0)" /> untuk <InlineMath math="\lambda=3" /> dan <InlineMath math="u_3=\tfrac1{\sqrt2}(-1,1,0)" /> untuk <InlineMath math="\lambda=1" />.
+Perhatikan matriks normal <InlineMath math="3 \times 3" /> di bawah. Langkah pertama memilih <InlineMath math="u_1=e_3" /> untuk <InlineMath math="\lambda=5" />, dan karena <InlineMath math="A" /> memetakan <InlineMath math="u_1^\perp" /> ke dirinya sendiri, konstruksinya tuntas di dalam bidang itu:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 5 \end{pmatrix}" />
+<BlockMath math="u_2 = \frac{1}{\sqrt{2}}(1, 1, 0) \;\; (\lambda = 3), \qquad u_3 = \frac{1}{\sqrt{2}}(-1, 1, 0) \;\; (\lambda = 1)" />
+</MathContainer>
 
 <MathVisual
   title={<>Basis ortonormal dibangun satu vektor eigen demi satu</>}
@@ -206,6 +230,8 @@ Ambil <InlineMath math="A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&5\end{pmatrix}" />. L
     "third": <InlineMath math="u_3" />,
   }}
 />
+
+Amati bagaimana melepas vektor oranye <InlineMath math="u_1" /> membuat seluruh bidang ungu <InlineMath math="u_1^\perp" /> tetap invarian. Di dalam bidang itu, vektor hijau toska <InlineMath math="u_2" /> dan vektor magenta <InlineMath math="u_3" /> berdiri saling tegak lurus untuk melengkapi basis eigen ortonormal.
 
 ## Kasus Matriks Riil
 
@@ -245,7 +271,7 @@ Matriks <InlineMath math="R" /> bersifat real dan ortogonal, sehingga normal. Ni
 <BlockMath math="\begin{aligned} &amp;U=(u_+\quad u_-), \\ &amp;U^HRU=\operatorname{diag}(i,-i) \end{aligned}" />
 </MathContainer>
 
-Jadi, <InlineMath math="R" /> dapat didiagonalkan secara uniter pada <InlineMath math="\mathbb{C}" />, tetapi tidak dapat didiagonalkan dengan matriks ortogonal real. Pada <InlineMath math="\mathbb{R}" />, rotasi itu sendiri merupakan blok <InlineMath math="2\times2" /> yang diperlukan.
+Jadi, <InlineMath math="R" /> dapat didiagonalkan secara uniter pada <InlineMath math="\mathbb{C}" />, tetapi tidak dapat didiagonalkan dengan matriks ortogonal real. Pada <InlineMath math="\mathbb{R}" />, rotasi itu sendiri adalah blok <InlineMath math="2\times2" /> yang diperlukan.
 
 Matriks real normal <InlineMath math="A=0{,}9R(30^\circ)" /> tidak punya vektor eigen real, karena nilai eigennya <InlineMath math="0{,}9e^{\pm i\pi/6}" /> kompleks. Ikuti titik magenta di bawah: setiap perkalian dengan <InlineMath math="A" /> memutar titik sejauh <InlineMath math="30^\circ" />, yaitu argumen nilai eigen, dan memperpendek jaraknya ke titik asal dengan faktor <InlineMath math="0{,}9" />, yaitu modulusnya. Inilah arti geometri blok real <InlineMath math="2\times2" /> yang muncul di bentuk normal real.
 
@@ -281,3 +307,5 @@ Matriks real normal <InlineMath math="A=0{,}9R(30^\circ)" /> tidak punya vektor 
     "step-1": <InlineMath math="x_1=Ax_0" />,
   }}
 />
+
+Ikuti spiral magenta yang melingkar masuk dari <InlineMath math="x_0" />. Setiap langkah memutar sebesar <InlineMath math="30^\circ" /> dan menyusutkan panjang sebesar <InlineMath math="0{,}9" />, memperlihatkan mengapa blok real <InlineMath math="2 \times 2" /> dengan nilai eigen kompleks memutar vektor terus-menerus tanpa mengunci satu garis real pun.

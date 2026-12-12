@@ -1,0 +1,107 @@
+export const metadata = {
+  title: "Waktu Paruh dan Pemanfaatannya",
+  description:
+    "Definisikan waktu paruh, baca kurva peluruhan eksponensial, koreksi laju cacah dari radiasi latar, dan pilih isotop untuk alarm, alat ukur, serta medis.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Inti",
+};
+
+## Acak tetapi Teratur
+
+Satu inti meluruh pada saat yang acak. Sebuah sampel berisi miliaran inti, sehingga peluruhan acak itu terangkum menjadi pola yang teratur. **Waktu paruh** <InlineMath math="T_{1/2}" /> suatu isotop adalah waktu yang dibutuhkan agar setengah dari inti dalam sampel apa pun meluruh.
+
+Waktu paruh berkisar dari pecahan detik hingga miliaran tahun. Iodin-131 memiliki waktu paruh <InlineMath math="8" /> hari, karbon-14 sekitar <InlineMath math="5730" /> tahun, dan uranium-238 sekitar <InlineMath math="4{,}5" /> miliar tahun. **Aktivitas** sampel, yaitu jumlah peluruhan per sekon, juga berkurang setengahnya setiap satu waktu paruh.
+
+Dadu menjadi model yang baik. Lempar <InlineMath math="600" /> dadu lalu singkirkan setiap mata enam. Sekitar <InlineMath math="100" /> dadu tersingkir pada putaran pertama, dan jumlah yang tersisa berkurang dengan **pecahan yang sama** setiap putaran, persis seperti sampel yang meluruh.
+
+## Kurva Peluruhan
+
+Waktu paruh tidak pernah mengurangi jumlah yang tetap. **Peluruhan eksponensial** mengalikan sisa inti dengan setengah pada setiap selang <InlineMath math="T_{1/2}" />. Setelah dua waktu paruh, yang tersisa seperempat, bukan nol:
+
+<BlockMath math="N = N_0 \left(\frac{1}{2}\right)^{t / T_{1/2}}" />
+
+Ubah waktu paruh <InlineMath math="T" /> dan waktu yang berlalu <InlineMath math="t" /> di bawah untuk membandingkan isotop berumur pendek dan panjang.
+
+<MathVisual
+  title={<>Kurva Peluruhan Radioaktif</>}
+  description={
+    <>
+      Persentase inti yang belum meluruh terhadap waktu dalam hari, menyisakan{" "}
+      <InlineMath math="12{,}5\%" /> setelah tiga waktu paruh.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 40 }, y: { min: 0, max: 100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "h", min: 2, max: 16, value: 8, step: 1, label: "h" },
+      { name: "s", min: 0, max: 40, value: 24, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "decay", kind: "function", appearance: "primary", formula: "100*0.5^(x/h)", domain: { min: 0, max: 40 } },
+      { id: "now", kind: "marker", x: "s", y: "100*0.5^(s/h)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "remaining", formula: "100*0.5^(s/h)" },
+      { key: "halves", formula: "s/h" },
+    ],
+  }}
+  labels={{
+    h: <>Waktu paruh <InlineMath math="T" /> (hari)</>,
+    s: <>Waktu <InlineMath math="t" /> (hari)</>,
+    remaining: <>Persentase tersisa</>,
+    halves: <>Jumlah waktu paruh</>,
+  }}
+/>
+
+Untuk <InlineMath math="80\text{ g}" /> iodin-131, dua puluh empat hari sama dengan **tiga waktu paruh**, sehingga tersisa <InlineMath math="10\text{ g}" /> yang belum meluruh. Kurvanya mendekati nol dengan mulus tetapi tidak pernah benar-benar mencapainya.
+
+> Setiap waktu paruh memotong jumlah yang tersisa menjadi setengahnya lagi, berapa pun jumlah awalnya.
+
+## Koreksi Radiasi Latar
+
+Pencacah sungguhan selalu menangkap **radiasi latar**, yang tetap dan tidak meluruh. Sebelum menghitung waktu paruh, kurangkan radiasi latar dari setiap bacaan untuk mendapatkan **laju cacah terkoreksi** milik sampel. Ukur radiasi latar selama beberapa menit tanpa sumber, lalu pakai rata-ratanya agar koreksinya teliti. Coba langkah ini di lab berikut.
+
+<HalfLifeCounterLab
+  title={<>Mengukur Waktu Paruh dengan Koreksi Latar</>}
+  description={
+    <>
+      Pencacah merekam latar konstan <InlineMath math="20\text{ cacah menit}^{-1}" />,
+      laju awal <InlineMath math="520\text{ cacah menit}^{-1}" />, lalu{" "}
+      <InlineMath math="145\text{ cacah menit}^{-1}" /> setelah{" "}
+      <InlineMath math="12\text{ jam}" />.
+    </>
+  }
+  labels={{
+    end: <>Laju sampel setelah <InlineMath math="12\text{ jam}" /></>,
+    halfLife: <>Waktu paruh</>,
+    start: <>Laju sampel awal</>,
+    viewLabel: "Pencacah Geiger-Muller mengukur sumber radioaktif dengan koreksi radiasi latar",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+Mengurangkan <InlineMath math="20" /> cacah per menit mengubah bacaan menjadi <InlineMath math="500" /> dan <InlineMath math="125" />. Itu tepat dua kali pengurangan setengah dalam <InlineMath math="12" /> jam, jadi waktu paruhnya <InlineMath math="6{,}0" /> jam. Tanpa koreksi ini, hasilmu akan terlalu besar.
+
+## Memilih Isotop
+
+Isotop terbaik untuk suatu tugas bergantung pada dua sifat: **jenis radiasi**, yang menentukan daya tembusnya, dan **waktu paruh**, yang menentukan berapa lama sumber berguna dan berapa lama tetap berbahaya. Sumber yang dipakai di dalam tubuh perlu waktu paruh pendek, sedangkan sumber di alarm atau alat ukur sebaiknya bertahan bertahun-tahun.
+
+### Alarm Asap
+
+Alarm asap memakai amerisium-241, **pemancar alfa** dengan waktu paruh <InlineMath math="432" /> tahun. Partikel alfanya mengionkan udara di celah kecil dan menghasilkan arus lemah. Asap menyerap partikel itu, arus turun, dan alarm berbunyi. Waktu paruh yang panjang membuat sumbernya awet selama umur alarm.
+
+### Alat Ukur Ketebalan
+
+Pabrik kertas atau aluminium foil menaruh **sumber beta** di satu sisi lembaran dan detektor di sisi lainnya. Jika lembaran menebal, partikel beta yang lolos berkurang, lalu penggilingnya menyesuaikan diri. Alfa akan terhenti seluruhnya, sedangkan gamma akan lolos hampir tanpa berkurang.
+
+### Medis dan Penanggalan
+
+Rumah sakit mensterilkan alat dan mengobati kanker dengan **sinar gamma** dari kobalt-60. Perunut yang disuntikkan ke tubuh memakai pemancar gamma dengan waktu paruh beberapa jam, misalnya teknesium-99m, sehingga dosisnya cepat hilang.
+
+Arkeolog menentukan umur kayu dan tulang dengan mengukur sisa **karbon-14**. Makhluk hidup menyerapnya selama masih hidup. Setelah mati, jumlahnya berkurang setengah setiap <InlineMath math="5730" /> tahun, jadi kayu dengan seperempat karbon-14 awalnya berumur sekitar <InlineMath math="11{.}460" /> tahun.

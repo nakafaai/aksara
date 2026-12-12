@@ -1,26 +1,20 @@
-# Daya pemanas dari tahap pemanasan cairan
+# Diketahui
 
-Daya pemanas tidak diberikan, tetapi bisa dicari dari tahap ketika cairan K naik suhunya. **Daya yang sama** lalu dipakai selama tahap peleburan. Gunakan perubahan suhu <InlineMath math="20^\circ\text{C}" />, bukan suhu akhirnya, dan waktu dalam detik.
+Sebuah pemanas celup dengan **daya tetap** memanaskan <InlineMath math="0{,}20\text{ kg}" /> padatan K. Padatan K **melebur pada suhu tetap selama <InlineMath math="5{,}0\text{ menit}" />**. Cairan K lalu naik suhunya dari <InlineMath math="80^\circ\text{C}" /> ke <InlineMath math="100^\circ\text{C}" /> dalam <InlineMath math="2{,}0\text{ menit}" />. Kalor jenis cairan K adalah <InlineMath math="2000\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" />, dan tidak ada kalor yang hilang.
 
-Jalankan lab dan perhatikan bagian datar kurvanya. Daya pemanas didapat dari bagian yang miring, dan daya yang sama itu bekerja sepanjang waktu peleburan.
+# Ditanyakan
 
-<HeatingCurveLab
-  title={<>Kurva pemanasan K</>}
-  description={<><InlineMath math="0{,}20\text{ kg}" /> K melebur selama <InlineMath math="5{,}0\text{ menit}" />, lalu cairannya memanas dari <InlineMath math="80^\circ\text{C}" /> ke <InlineMath math="100^\circ\text{C}" /> dalam <InlineMath math="2{,}0\text{ menit}" />.</>}
-  labels={{
-    latent: <>Kalor lebur</>,
-    power: <>Daya pemanas</>,
-    viewLabel: "Kurva pemanasan zat K",
-  }}
-  finalTemperature={100}
-  liquidHeat={2000}
-  mass={0.2}
-  meltMinutes={5}
-  meltingPoint={80}
-  warmMinutes={2}
-/>
+Kalor lebur jenis K.
 
-Buat sketsa kurva pemanasan sejak peleburan dimulai. Pemanas yang sama bekerja di kedua bagian, jadi energi di tiap bagian sebanding dengan waktunya, <InlineMath math="300\text{ s}" /> dibandingkan <InlineMath math="120\text{ s}" />.
+# Penyelesaian
+
+Elemen ketel listrik memberi energi yang sama setiap detik, baik saat air sedang dipanaskan maupun saat mendidih. Ukur lamanya satu tahap dan kamu tahu **berapa banyak energi yang sudah masuk**, meskipun termometernya diam.
+
+> Daya pemanas adalah penghubung kedua tahap. Cari daya itu dari tahap yang bisa dihitung, yaitu cairan yang naik suhunya, lalu pakai daya yang sama untuk tahap peleburan yang suhunya tidak berubah.
+
+## Dua tahap pada satu kurva
+
+Kurva pemanasan berikut dimulai saat peleburan dimulai. Perhatikan bagian datar dan bagian miring, serta lamanya setiap bagian.
 
 <MathVisual
   title={<>Kurva pemanasan K</>}
@@ -46,16 +40,52 @@ Buat sketsa kurva pemanasan sejak peleburan dimulai. Pemanas yang sama bekerja d
   }}
 />
 
+Bagian datar berlangsung <InlineMath math="300\text{ s}" /> dan bagian miring <InlineMath math="120\text{ s}" />. **Pemanas yang sama bekerja di kedua bagian**, jadi energi pada setiap bagian sebanding dengan waktunya.
+
+## Daya dari tahap cairan
+
+Pakai perubahan suhu <InlineMath math="20^\circ\text{C}" />, **bukan suhu akhirnya**, dan waktu <InlineMath math="120\text{ s}" />.
+
 <BlockMath math="\begin{aligned}
-Q_1&=mc\Delta\theta=(0{,}20)(2000)(20)=8000\text{ J}\\
-P&=\frac{8000}{120}\approx66{,}7\text{ W}\\
-L&=\frac{Pt}{m}=\frac{(66{,}7)(300)}{0{,}20}=1{,}0\times10^{5}\text{ J kg}^{-1}
+Q_1 &= mc\Delta\theta = (0{,}20)(2000)(20) = 8000\text{ J}\\
+P &= \frac{Q_1}{t_1} = \frac{8000}{120} = 66{,}67\text{ W}
 \end{aligned}" />
 
-Cara singkatnya: peleburan berlangsung <InlineMath math="\tfrac{5{,}0}{2{,}0}=2{,}5" /> kali lebih lama, jadi menyerap <InlineMath math="2{,}5\times8000=20{.}000\text{ J}" />, lalu dibagi <InlineMath math="0{,}20\text{ kg}" />. Jadi, kalor lebur jenis K adalah <InlineMath math="1{,}0\times10^{5}\text{ J kg}^{-1}" />.
+## Kalor lebur dari tahap peleburan
 
-# Mengapa pilihan lain salah
+Daya yang sama bekerja selama <InlineMath math="300\text{ s}" /> saat K melebur. Bagi **energi yang diserap selama peleburan** dengan massanya.
 
-- <InlineMath math="2{,}0\times10^{4}\text{ J kg}^{-1}" /> adalah kalor total peleburan, <InlineMath math="20{.}000\text{ J}" />, yang **belum dibagi massa**.
-- <InlineMath math="1{,}6\times10^{4}\text{ J kg}^{-1}" /> membalik perbandingan waktu, sehingga memakai <InlineMath math="\tfrac{2}{5}" />, bukan <InlineMath math="\tfrac{5}{2}" />.
+<BlockMath math="\begin{aligned}
+Q_2 &= Pt_2 = (66{,}67)(300) = 2{,}0\times10^{4}\text{ J}\\
+l &= \frac{Q_2}{m} = \frac{2{,}0\times10^{4}}{0{,}20} = 1{,}0\times10^{5}\text{ J kg}^{-1}
+\end{aligned}" />
+
+Jalankan lab dan perhatikan bagian datar kurva bersama daya pemanas dan kalor lebur yang ditampilkan.
+
+<HeatingCurveLab
+  title={<>Kurva pemanasan K</>}
+  description={<><InlineMath math="0{,}20\text{ kg}" /> K melebur selama <InlineMath math="5{,}0\text{ menit}" />, lalu cairannya memanas dari <InlineMath math="80^\circ\text{C}" /> ke <InlineMath math="100^\circ\text{C}" /> dalam <InlineMath math="2{,}0\text{ menit}" />.</>}
+  labels={{
+    latent: <>Kalor lebur</>,
+    power: <>Daya pemanas</>,
+    viewLabel: "Kurva pemanasan zat K",
+  }}
+  finalTemperature={100}
+  liquidHeat={2000}
+  mass={0.2}
+  meltMinutes={5}
+  meltingPoint={80}
+  warmMinutes={2}
+/>
+
+Peleburan berlangsung dua setengah kali lebih lama daripada pemanasan cairan, jadi peleburan menyerap dua setengah kali <InlineMath math="8000\text{ J}" />. Perbandingan singkat itu memberi **<InlineMath math="2{,}0\times10^{4}\text{ J}" /> yang sama untuk peleburan** seperti perhitungan lengkap.
+
+## Pilihan yang keliru soal massa atau waktu
+
+- <InlineMath math="2{,}0\times10^{4}\text{ J kg}^{-1}" /> adalah kalor total peleburan yang **belum dibagi massa**.
+- <InlineMath math="1{,}6\times10^{4}\text{ J kg}^{-1}" /> membalik perbandingan waktu, seolah-olah peleburan hanya dua per lima waktu pemanasan.
 - <InlineMath math="5{,}0\times10^{5}\text{ J kg}^{-1}" /> memakai suhu akhir <InlineMath math="100^\circ\text{C}" /> sebagai perubahan suhu.
+
+# Jawaban
+
+Kalor lebur jenis K adalah **<InlineMath math="1{,}0\times10^{5}\text{ J kg}^{-1}" />, dari <InlineMath math="2{,}0\times10^{4}\text{ J}" /> yang diserap <InlineMath math="0{,}20\text{ kg}" /> K selama melebur**.

@@ -1,6 +1,38 @@
-# Cari energinya, bagi pada batas golongan, lalu ulangi untuk energi yang lebih kecil
+# Diketahui
 
-Unit itu memakai <InlineMath math="2{,}0 \times 8 \times 30 = 480" /> kWh. <InlineMath math="200" /> kWh pertama berharga <InlineMath math="200 \times 0{,}50 = 100" /> ringgit dan <InlineMath math="280" /> sisanya <InlineMath math="280 \times 0{,}60 = 168" />, jadi tagihannya RM <InlineMath math="268" />.
+Satu-satunya peralatan pada meteran adalah AC berdaya <InlineMath math="2{,}0\text{ kW}" />, dipakai <InlineMath math="8" /> jam sehari selama <InlineMath math="30" /> hari. Tarifnya RM <InlineMath math="0{,}50" /> per kWh untuk **<InlineMath math="200\text{ kWh}" /> pertama dalam sebulan** dan RM <InlineMath math="0{,}60" /> per kWh sesudahnya. Model inverter yang melakukan kerja yang sama memakai **energi <InlineMath math="35\%" /> lebih sedikit**.
+
+# Ditanyakan
+
+Tagihan bulanan sekarang dan penghematan bulanan dengan model inverter.
+
+# Penyelesaian
+
+Paket ponsel yang menagih lebih mahal setelah batas kuota terlewati bekerja dengan cara yang sama. Saat kamu mengurangi pemakaian, **bagian atas yang mahal terpotong lebih dulu**, sementara kuota murah di bawah tetap terpakai penuh. Jadi uang yang dihemat lebih besar daripada persentase yang sama dari tagihan.
+
+> Pada tarif bertingkat, bagi energi pada batas golongan sebelum dikalikan dengan tarif. Energi yang dihemat mengurangi golongan atas lebih dulu.
+
+## Tagihan sekarang
+
+Energi yang dipakai sebulan adalah daya dikali waktu, dan energi itu **dibagi pada <InlineMath math="200\text{ kWh}" />**:
+
+<BlockMath math="\begin{aligned}
+E &= Pt=2{,}0\times8\times30=480\text{ kWh}\\
+\text{Tagihan} &= 200\times0{,}50+280\times0{,}60\\
+&= 100+168=\text{RM }268
+\end{aligned}" />
+
+## Tagihan dengan model inverter
+
+Model inverter memakai <InlineMath math="65\%" /> energi, yang **masih di atas batas golongan**:
+
+<BlockMath math="\begin{aligned}
+E' &= 0{,}65\times480=312\text{ kWh}\\
+\text{Tagihan}' &= 200\times0{,}50+112\times0{,}60\\
+&= 100+67{,}20=\text{RM }167{,}20
+\end{aligned}" />
+
+Grafik di bawah menyusun setiap tagihan menurut dua golongannya. Bandingkan golongan pertama pada kedua batang, lalu golongan kedua.
 
 <Chart
   title={<>Tagihan dalam Dua Golongan</>}
@@ -14,10 +46,23 @@ Unit itu memakai <InlineMath math="2{,}0 \times 8 \times 30 = 480" /> kWh. <Inli
   description={<>Kedua unit membayar penuh RM <InlineMath math="100" /> untuk golongan pertama. Penghematan hanya datang dari golongan kedua yang lebih mahal.</>}
 />
 
-Model inverter memakai <InlineMath math="0{,}65 \times 480 = 312" /> kWh: RM <InlineMath math="100" /> ditambah <InlineMath math="112 \times 0{,}60 = 67{,}2" />, yaitu RM <InlineMath math="167{,}2" />. Penghematannya sekitar RM <InlineMath math="101" />, seluruhnya dari **golongan yang lebih mahal**.
+Golongan pertama tetap RM <InlineMath math="100" /> pada kedua batang, jadi **seluruh penghematan datang dari golongan yang lebih mahal**.
 
-# Kenapa pilihan lain salah
+## Penghematannya
 
-- RM <InlineMath math="240" /> menagih setiap kWh dengan tarif murah dan mengabaikan **golongan kedua**.
-- RM <InlineMath math="288" /> menagih setiap kWh dengan tarif mahal, sehingga <InlineMath math="200" /> kWh pertama terlalu mahal.
-- RM <InlineMath math="94" /> mengambil <InlineMath math="35\%" /> dari tagihan, padahal seluruh energi yang dihemat jatuh di golongan mahal, jadi hematnya lebih besar.
+Sebanyak <InlineMath math="168\text{ kWh}" /> yang dihemat seluruhnya jatuh di golongan bertarif RM <InlineMath math="0{,}60" />, dan ini **memberi penghematan yang sama** dengan mengurangkan kedua tagihan:
+
+<BlockMath math="\begin{aligned}
+\text{Hemat} &= 268-167{,}20=\text{RM }100{,}80\\
+&= 168\times0{,}60\approx\text{RM }101
+\end{aligned}" />
+
+## Jawaban yang mengabaikan golongan tarif
+
+- RM <InlineMath math="240" /> dengan RM <InlineMath math="84" /> menagih setiap kWh dengan tarif murah dan mengabaikan **golongan kedua**.
+- RM <InlineMath math="288" /> menagih setiap kWh dengan tarif mahal, sehingga <InlineMath math="200\text{ kWh}" /> pertama ditagih terlalu mahal.
+- RM <InlineMath math="94" /> mengambil <InlineMath math="35\%" /> dari tagihan, padahal seluruh energi yang dihemat jatuh di golongan mahal, jadi penghematannya lebih besar.
+
+# Jawaban
+
+Tagihan bulanannya **RM <InlineMath math="268" />, dan model inverter akan menghemat sekitar RM <InlineMath math="101" /> per bulan**.

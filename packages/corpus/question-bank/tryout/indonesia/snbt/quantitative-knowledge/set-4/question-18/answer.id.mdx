@@ -1,21 +1,37 @@
+# Diketahui
+
+Matriks <InlineMath math="A" /> memuat parameter real <InlineMath math="k" />, sedangkan <InlineMath math="B" /> tetap.
+
+<BlockMath math="A=\begin{pmatrix} k & 3 \\ 2 & k-1 \end{pmatrix},\qquad B=\begin{pmatrix} 1 & 3 \\ 2 & 0 \end{pmatrix}" />
+
+Kedua matriks **hanya berbeda pada diagonal utama**, sedangkan entri di luar diagonalnya sama. Empat pernyataan membahas invers <InlineMath math="A" />, sifat <InlineMath math="AB=BA" />, determinan jumlah, dan invers hasil kali untuk <InlineMath math="k=4" />.
+
+# Ditanyakan
+
+Benar atau salahnya setiap pernyataan tentang invers, determinan, dan hasil kali kedua matriks itu.
+
+# Penyelesaian
+
+> Urutan invers yang dibalik selalu benar, tetapi jika dua matriks dapat ditukar urutannya, urutan yang tidak dibalik juga benar. Periksa dulu sifat itu sebelum menyalahkan <InlineMath math="A^{-1}B^{-1}" />.
+
 Kamu perlu menilai empat pernyataan tentang matriks yang memuat parameter <InlineMath math="k" />. Sebelum menghitung, bandingkan dulu kedua matriks, karena ada **hubungan tersembunyi antara <InlineMath math="A" /> dan <InlineMath math="B" />** yang memutuskan dua pernyataan sekaligus.
 
-# Hubungan antara kedua matriks
+## Hubungan antara kedua matriks
 
 Kurangkan <InlineMath math="B" /> dari <InlineMath math="A" />.
 
 <BlockMath math="A-B=\begin{pmatrix} k-1 & 0 \\ 0 & k-1 \end{pmatrix}=(k-1)I" />
 
-Jadi <InlineMath math="A=B+(k-1)I" />, dengan <InlineMath math="I" /> matriks identitas. Matriks identitas dapat ditukar urutannya dengan matriks apa pun, sehingga **<InlineMath math="A" /> selalu bisa ditukar urutannya dengan <InlineMath math="B" />**.
+Jadi <InlineMath math="A" /> sama dengan <InlineMath math="B" /> ditambah kelipatan matriks identitas <InlineMath math="I" />. Matriks identitas dapat ditukar urutannya dengan matriks apa pun, sehingga **<InlineMath math="A" /> selalu bisa ditukar urutannya dengan <InlineMath math="B" />**.
 
 <BlockMath math="\begin{aligned}
 AB&=\bigl(B+(k-1)I\bigr)B=B^2+(k-1)B\\
 BA&=B\bigl(B+(k-1)I\bigr)=B^2+(k-1)B
 \end{aligned}" />
 
-Hasilnya sama untuk setiap <InlineMath math="k" />. Coba cek dengan <InlineMath math="k=0" />: <InlineMath math="AB" /> dan <InlineMath math="BA" /> sama-sama <InlineMath math="\begin{pmatrix} 6 & 0 \\ 0 & 6 \end{pmatrix}" />.
+Hasilnya sama untuk setiap <InlineMath math="k" />. Coba cek dengan <InlineMath math="k=0" />: <InlineMath math="AB" /> dan <InlineMath math="BA" /> sama-sama <InlineMath math="6I" />.
 
-# Pernyataan pertama dan kedua
+## Pernyataan pertama dan kedua
 
 Matriks tidak mempunyai invers jika determinannya <InlineMath math="0" />.
 
@@ -48,13 +64,13 @@ Grafik determinan sebagai fungsi <InlineMath math="k" /> memperlihatkan hasil it
   }}
 />
 
-Determinannya nol untuk <InlineMath math="k=3" /> dan <InlineMath math="k=-2" />, jadi ada **dua nilai, bukan satu**. Pernyataan pertama salah.
+Kedua titik potong pada gambar menunjukkan bahwa determinannya nol untuk <InlineMath math="k=3" /> dan <InlineMath math="k=-2" />, jadi ada **dua nilai, bukan satu**. Pernyataan pertama salah.
 
 Pernyataan kedua juga salah. Hubungan <InlineMath math="AB=BA" /> berlaku untuk setiap <InlineMath math="k" />, bukan hanya saat <InlineMath math="k=1" /> (ketika <InlineMath math="A=B" />). Contohnya <InlineMath math="k=0" /> tadi.
 
-# Pernyataan ketiga
+## Pernyataan ketiga
 
-Hitung kedua ruas sebagai fungsi <InlineMath math="k" />, dengan <InlineMath math="\det B=1\cdot0-3\cdot2=-6" />.
+Hitung kedua ruas sebagai fungsi <InlineMath math="k" />, dengan <InlineMath math="\det B=-6" />.
 
 <BlockMath math="\begin{aligned}
 \det(A+B)&=(k+1)(k-1)-6\cdot4=k^2-25\\
@@ -63,12 +79,14 @@ Hitung kedua ruas sebagai fungsi <InlineMath math="k" />, dengan <InlineMath mat
 
 Kedua ruas sama hanya jika <InlineMath math="-25=-k-12" />, yaitu <InlineMath math="k=13" />. Untuk <InlineMath math="k=0" />, ruas kiri <InlineMath math="-25" /> tetapi ruas kanan <InlineMath math="-12" />. **Determinan tidak bersifat menjumlah**, jadi pernyataan ketiga salah.
 
-# Pernyataan keempat
+## Pernyataan keempat
 
-Untuk <InlineMath math="k=4" />, <InlineMath math="\det A=16-4-6=6" /> dan <InlineMath math="\det B=-6" />, jadi kedua invers ada. Aturan umumnya <InlineMath math="(AB)^{-1}=B^{-1}A^{-1}" />, dengan urutan terbalik. Sementara itu, <InlineMath math="A^{-1}B^{-1}" /> adalah invers dari <InlineMath math="BA" />.
+Untuk <InlineMath math="k=4" />, <InlineMath math="\det A=6" /> dan <InlineMath math="\det B=-6" />, jadi kedua invers ada. Aturan umumnya <InlineMath math="(AB)^{-1}=B^{-1}A^{-1}" />, dengan urutan terbalik. Sementara itu, <InlineMath math="A^{-1}B^{-1}" /> adalah invers dari <InlineMath math="BA" />.
 
 <BlockMath math="A^{-1}B^{-1}=(BA)^{-1}=(AB)^{-1}" />
 
 Langkah terakhir sah karena <InlineMath math="BA=AB" />. Jadi **di soal ini urutan invers tidak berpengaruh**, dan pernyataan keempat benar. Siswa yang hanya mengingat bahwa urutan invers harus dibalik akan menganggapnya salah.
 
-Jadi, pernyataan pertama salah, kedua salah, ketiga salah, dan keempat benar.
+# Jawaban
+
+**Nilai <InlineMath math="k" /> yang membuat <InlineMath math="A" /> tak punya invers ada dua (salah), <InlineMath math="AB=BA" /> berlaku untuk setiap <InlineMath math="k" /> (salah), determinan jumlah hanya sama dengan jumlah determinan saat <InlineMath math="k=13" /> (salah), dan untuk <InlineMath math="k=4" /> berlaku <InlineMath math="(AB)^{-1}=A^{-1}B^{-1}" /> (benar)**.

@@ -1,6 +1,6 @@
 import { Schema } from "effect";
-
-import { cardFields, type RichSlot, TextSchema } from "#contracts/visual/card";
+import type { RichSlot } from "#contracts/visual/card";
+import { cardFields, TextSchema } from "#contracts/visual/card";
 import { answerAt, figure } from "#contracts/visual/entry";
 import { chartProps } from "#contracts/visual/mathematics/chart";
 
@@ -40,7 +40,7 @@ const SeriesCueSchema = Schema.Union([
 /** The colors of one series in a light and a dark theme; at least one theme is set. */
 const ThemeColorsSchema = Schema.Union([
   Schema.Struct({
-    dark: Schema.optionalKey(Schema.Array(TextSchema)),
+    dark: TextSchema.pipe(Schema.Array, Schema.optionalKey),
     light: Schema.Array(TextSchema),
   }),
   Schema.Struct({ dark: Schema.Array(TextSchema) }),

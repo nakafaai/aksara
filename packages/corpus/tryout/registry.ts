@@ -9,15 +9,18 @@ import {
   Schema,
 } from "effect";
 import { entranceTryoutSource } from "#corpus/tryout/germany/entrance/source";
+import { feststellungspruefungTryoutSource } from "#corpus/tryout/germany/feststellungspruefung/source";
 import { snbtTryoutSource } from "#corpus/tryout/indonesia/snbt/source";
 import { tkaTryoutSource } from "#corpus/tryout/indonesia/tka/source";
 import { spmTryoutSource } from "#corpus/tryout/malaysia/spm/source";
-import { type ExamSource, ExamSourceSchema } from "#corpus/tryout/schema";
+import type { ExamSource } from "#corpus/tryout/schema";
+import { ExamSourceSchema } from "#corpus/tryout/schema";
 
 const tryoutPrograms = [
   snbtTryoutSource,
   tkaTryoutSource,
   entranceTryoutSource,
+  feststellungspruefungTryoutSource,
   spmTryoutSource,
 ];
 
@@ -66,8 +69,9 @@ const validateTryoutRegistry = Effect.fn("AksaraCorpus.validateTryoutRegistry")(
 
     for (const source of sources) {
       const country = countrySignature(source);
-      const priorCountry = Option.getOrUndefined(
-        MutableHashMap.get(countries, source.countryKey)
+      const priorCountry = countries.pipe(
+        MutableHashMap.get(source.countryKey),
+        Option.getOrUndefined
       );
       if (priorCountry !== undefined && priorCountry !== country) {
         return yield* new TryoutRegistryConflictError({
@@ -77,8 +81,9 @@ const validateTryoutRegistry = Effect.fn("AksaraCorpus.validateTryoutRegistry")(
       }
       MutableHashMap.set(countries, source.countryKey, country);
 
-      const priorCountryCode = Option.getOrUndefined(
-        MutableHashMap.get(countryCodes, source.countryCode)
+      const priorCountryCode = countryCodes.pipe(
+        MutableHashMap.get(source.countryCode),
+        Option.getOrUndefined
       );
       if (
         priorCountryCode !== undefined &&

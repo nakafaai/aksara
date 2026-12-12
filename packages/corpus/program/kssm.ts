@@ -60,21 +60,29 @@ export const kssmProgramSource = {
   translations: [
     {
       appLocale: "en",
+      description:
+        "Malaysian KSSM curriculum for Form 4 and Form 5, with DSKP-aligned lessons in mathematics, additional mathematics, physics, chemistry, and biology.",
       publicSlug: "kssm",
       title: "KSSM Malaysia",
     },
     {
       appLocale: "id",
+      description:
+        "Kurikulum KSSM Malaysia untuk Tingkatan 4 dan 5 dengan pelajaran matematika, matematika tambahan, fisika, kimia, dan biologi sesuai DSKP.",
       publicSlug: "kssm",
       title: "KSSM Malaysia",
     },
     {
       appLocale: "de",
+      description:
+        "Malaysischer KSSM-Lehrplan für Form 4 und Form 5 mit DSKP-Lektionen in Mathematik, Erweiterter Mathematik, Physik, Chemie und Biologie.",
       publicSlug: "kssm",
       title: "KSSM Malaysia",
     },
     {
       appLocale: "ms",
+      description:
+        "Kurikulum KSSM Malaysia bagi Tingkatan 4 dan Tingkatan 5 dengan bahan selaras DSKP untuk matematik, matematik tambahan, fizik, kimia, dan biologi.",
       publicSlug: "kssm",
       title: "KSSM Malaysia",
     },

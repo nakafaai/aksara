@@ -1,3 +1,4 @@
+import type { Stream } from "effect";
 import {
   Array as Arr,
   Effect,
@@ -6,9 +7,9 @@ import {
   Option,
   Result,
   Schema,
-  Stream,
 } from "effect";
 
+import { hasKeyedRubrics } from "#contracts/assessment/fit";
 import { catalogLocaleBreach } from "#contracts/assessment/locales";
 import type { Paper } from "#contracts/assessment/paper";
 import {
@@ -16,11 +17,11 @@ import {
   verifyPaperStimuli,
 } from "#contracts/assessment/paper";
 import type { ExamProfile } from "#contracts/assessment/profile";
+import type { Rows } from "#contracts/assessment/rows";
 import {
   explanationIdentity,
-  indexRows,
+  indexRecords,
   placedHashes,
-  type Rows,
   stimulusIdentity,
 } from "#contracts/assessment/rows";
 import type { AssessmentRecord } from "#contracts/assessment/snapshot";
@@ -98,10 +99,13 @@ const verifyPapers = Effect.fn("AksaraContracts.verifyAssessmentPapers")(
       );
       const versions = Arr.getSomes(
         Arr.map(placed, ({ family, hash, language }) =>
-          Option.filter(
-            HashMap.get(rows.items, hash),
-            (version) =>
-              version.family === family && version.deliveryLanguage === language
+          rows.items.pipe(
+            HashMap.get(hash),
+            Option.filter(
+              (version) =>
+                version.family === family &&
+                version.deliveryLanguage === language
+            )
           )
         )
       );
@@ -144,7 +148,7 @@ function requiredExplanations(rows: Rows) {
         return [];
       }
       const placed = Arr.flatMap(
-        Option.toArray(HashMap.get(rows.papers, row.paper.id)),
+        rows.papers.pipe(HashMap.get(row.paper.id), Option.toArray),
         ({ paper }) => placedHashes(paper)
       );
       return Arr.flatMap(placed, (hash) =>
@@ -163,8 +167,9 @@ function requiredExplanations(rows: Rows) {
 const verifyItems = Effect.fn("AksaraContracts.verifyAssessmentItems")(
   function* (rows: Rows) {
     const placed = HashSet.fromIterable(
-      Arr.flatMap(Arr.fromIterable(HashMap.values(rows.papers)), ({ paper }) =>
-        placedHashes(paper)
+      Arr.flatMap(
+        rows.papers.pipe(HashMap.values, Arr.fromIterable),
+        ({ paper }) => placedHashes(paper)
       )
     );
     for (const version of HashMap.values(rows.items)) {
@@ -178,7 +183,10 @@ const verifyItems = Effect.fn("AksaraContracts.verifyAssessmentItems")(
           rows.stimuli,
           stimulusIdentity(version.stimulus)
         ), "stimulus", version.family);
-      yield* require(HashMap.has(rows.keys, version.hash), "key", version.hash);
+      yield* require(rows.keys.pipe(
+        HashMap.get(version.hash),
+        Option.exists((key) => hasKeyedRubrics(version, key))
+      ), "key", version.hash);
       yield* require(HashSet.has(
         placed,
         version.hash
@@ -190,11 +198,11 @@ const verifyItems = Effect.fn("AksaraContracts.verifyAssessmentItems")(
         identity
       ), "explanation", identity);
     }
-    const familiesWithVersions = HashSet.fromIterable(
-      Arr.map(
-        Arr.fromIterable(HashMap.values(rows.items)),
-        ({ family }) => family
-      )
+    const familiesWithVersions = rows.items.pipe(
+      HashMap.values,
+      Arr.fromIterable,
+      Arr.map(({ family }) => family),
+      HashSet.fromIterable
     );
     for (const id of HashMap.keys(rows.families)) {
       yield* require(HashSet.has(familiesWithVersions, id), "family", id);
@@ -270,7 +278,7 @@ export const verifyAssessmentClosure = Effect.fn(
   readonly activeAppLocales: ActiveAppLocaleList;
   readonly records: Stream.Stream<AssessmentRecord, E, R>;
 }) {
-  const rows = indexRows(yield* Stream.runCollect(input.records));
+  const rows = yield* indexRecords(input.records);
   yield* verifyCatalog(rows, input.activeAppLocales);
   yield* verifyPapers(rows);
   yield* verifyItems(rows);

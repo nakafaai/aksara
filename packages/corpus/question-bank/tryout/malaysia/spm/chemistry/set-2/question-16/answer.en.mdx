@@ -1,23 +1,71 @@
-# Apply the temperature change and the concentration change, one after the other
+# Given
 
-The cross disappears when the same amount of sulfur has formed in the same volume. **Halving the concentration halves the rate, so it doubles the time**, and the temperature effect is read from the chart.
+A **<InlineMath math="2.40\text{ g}" /> sample of only calcium carbonate and magnesium oxide** is added to **<InlineMath math="100\text{ cm}^3" /> of <InlineMath math="1.00\text{ mol dm}^{-3}" /> hydrochloric acid**. The graph of carbon dioxide collected levels off at **<InlineMath math="480\text{ cm}^3" />, first reached at <InlineMath math="120\text{ s}" />**. The volume of the solution stays <InlineMath math="100\text{ cm}^3" />, and the molar volume is <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Time for the Cross to Disappear</>}
-  categories={["30 °C", "35 °C", "40 °C", "45 °C", "50 °C"]}
-  series={[
-    { label: "Time (s)", mark: "line", values: [60, 45, 34, 26, 20] },
-  ]}
-  valueLabel="Time (s)"
-  description={<>With <InlineMath math="50\text{ cm}^3" /> of <InlineMath math="0.20\text{ mol dm}^{-3}" /> sodium thiosulfate, the times at <InlineMath math="30" />, <InlineMath math="35" />, <InlineMath math="40" />, <InlineMath math="45" /> and <InlineMath math="50^\circ\text{C}" /> are <InlineMath math="60" />, <InlineMath math="45" />, <InlineMath math="34" />, <InlineMath math="26" /> and <InlineMath math="20\text{ s}" />.</>}
+# Asked
+
+The percentage of calcium carbonate in the sample, the average rate of gas production, and the concentration of hydrochloric acid left in the solution.
+
+# Solution
+
+Think of two guests at a party, one who talks loudly and one who eats quietly. You can count the talker from the noise, yet the quiet guest still empties plates. **Only the carbonate fizzes**, but the magnesium oxide quietly uses up acid too.
+
+> An average rate spreads the total change over the total time it took, so read the final volume and the time at which the curve first goes flat.
+
+## Reading where the curve goes flat
+
+Watch the plunger in the lab below. It moves fast at first, slows down, and stops when the carbonate is used up.
+
+<GasRateLab
+  title={<>The sample fizzing into a gas syringe</>}
+  description={<>One run with granules. The plunger stops at <InlineMath math="0.0200\text{ mol}" /> of carbon dioxide, all that the carbonate can give.</>}
+  runs={[{ amount: 0.02, solid: "granules" }]}
+  showCurves
+  labels={{
+    final: <>final amount of carbon dioxide</>,
+    runs: [<>Sample in acid</>],
+    solids: { chips: <>chips</>, granules: <>granules</>, powder: <>powder</> },
+    time: "Time",
+    view: "Gas collection from the sample",
+  }}
 />
 
-- Temperature: at <InlineMath math="45^\circ\text{C}" />, the full-strength solution takes <InlineMath math="26\text{ s}" />.
-- Concentration: <InlineMath math="15\text{ cm}^3" /> made up to <InlineMath math="50\text{ cm}^3" /> is <InlineMath math="\dfrac{15}{50} = 0.30" /> of the original concentration, so the rate is <InlineMath math="0.30" /> times as fast and the time is <InlineMath math="\dfrac{1}{0.30}" /> times as long.
-- Expected time: <InlineMath math="26 \times \dfrac{50}{15} = 87\text{ s}" />.
+The graph in the question levels off at **<InlineMath math="480\text{ cm}^3" />, first reached at <InlineMath math="120\text{ s}" />**. Divide the whole volume by the whole time:
 
-# Why the other options are wrong
+<BlockMath math="\bar r=\frac{480\text{ cm}^3}{120\text{ s}}=4.00\text{ cm}^3\text{ s}^{-1}" />
 
-- <InlineMath math="26\text{ s}" /> uses the temperature effect only and **forgets that the solution was diluted**.
-- <InlineMath math="200\text{ s}" /> scales the <InlineMath math="30^\circ\text{C}" /> time, so it uses the dilution but forgets the higher temperature.
-- <InlineMath math="8\text{ s}" /> multiplies by <InlineMath math="0.30" /> instead of dividing, as if dilution sped the reaction up.
+The real rate is faster than this at the start and slower near the end, and the average smooths both out.
+
+## Only the carbonate fizzes
+
+Each carbonate gives **one carbon dioxide molecule**, so the final volume counts the carbonate directly:
+
+<BlockMath math="\begin{aligned}
+n(\text{CaCO}_3)&=n(\text{CO}_2)=\frac{480}{24\,000}=0.0200\text{ mol}\\
+m(\text{CaCO}_3)&=0.0200\times100=2.00\text{ g}\\
+\frac{2.00}{2.40}\times100\%&=83.3\%
+\end{aligned}" />
+
+The other <InlineMath math="0.400\text{ g}" /> of the sample is magnesium oxide.
+
+## The oxide still spends acid
+
+Magnesium oxide is a base, so it neutralises acid without any gas. **It never shows up on the graph, but it still empties the flask**:
+
+<BlockMath math="\begin{aligned}
+n(\text{MgO})&=\frac{0.400}{40}=0.0100\text{ mol}\\
+n(\text{HCl})'&=0.100-2\times0.0200-2\times0.0100=0.0400\text{ mol}\\
+c&=\frac{0.0400}{0.100}=0.400\text{ mol dm}^{-3}
+\end{aligned}" />
+
+Acid is still left when the gas stops, so the curve went flat because the carbonate ran out, not the acid.
+
+## Readings that drop a reactant or flip the rate
+
+- <InlineMath math="16.7\%" /> is **the share of magnesium oxide**, not of calcium carbonate.
+- <InlineMath math="0.250\text{ cm}^3\text{ s}^{-1}" /> puts **the time on top**, which gives seconds per cubic centimetre and is no rate at all.
+- <InlineMath math="0.600\text{ mol dm}^{-3}" /> **forgets the acid used by the oxide**, because only the carbonate shows on the graph.
+
+# Answer
+
+The sample is **<InlineMath math="83.3\%" /> calcium carbonate**, gas forms at an average of **<InlineMath math="4.00\text{ cm}^3\text{ s}^{-1}" />**, and **<InlineMath math="0.400\text{ mol dm}^{-3}" /> of hydrochloric acid** is left.

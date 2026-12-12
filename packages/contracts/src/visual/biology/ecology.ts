@@ -1,6 +1,6 @@
 import { Schema } from "effect";
-
-import { cardFields, type RichSlot, TextSchema } from "#contracts/visual/card";
+import type { RichSlot } from "#contracts/visual/card";
+import { cardFields, TextSchema } from "#contracts/visual/card";
 import { figure } from "#contracts/visual/entry";
 
 /**
@@ -51,8 +51,9 @@ function epidemicSpreadLab<E>(rich: RichSlot<E>) {
       measures: Schema.Array(
         Schema.Literals(["masks", "washing", "vaccinated", "distancing"])
       ),
-      routes: Schema.optionalKey(
-        Schema.Array(Schema.Literals(["air", "touch"]))
+      routes: Schema.Literals(["air", "touch"]).pipe(
+        Schema.Array,
+        Schema.optionalKey
       ),
     })
   );

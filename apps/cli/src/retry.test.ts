@@ -77,14 +77,10 @@ describe("publication transport retry", () => {
   it.effect("stops after three bounded retries", () =>
     Effect.gen(function* () {
       let attempts = 0;
-      const error = yield* runRetries(
-        retryTransport(
-          Effect.suspend(() => {
-            attempts += 1;
-            return Effect.fail(transportFailure());
-          })
-        ).pipe(Effect.flip)
-      );
+      const error = yield* Effect.suspend(() => {
+        attempts += 1;
+        return Effect.fail(transportFailure());
+      }).pipe(retryTransport, Effect.flip, runRetries);
 
       expect(error).toBeInstanceOf(PublicationTargetTransportError);
       expect(attempts).toBe(4);

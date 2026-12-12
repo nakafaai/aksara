@@ -1,6 +1,16 @@
-This orchard has **two harvest rules**: up to <InlineMath math="40" /> trees, each tree yields <InlineMath math="120\text{ kg}" />. Above <InlineMath math="40" /> trees, the yield per tree is <InlineMath math="120-2(n-40)=200-2n" /> kilograms. Test each statement with the rule that fits its number of trees.
+# Given
 
-# The harvest of sixty and forty trees
+Pak Darmo's orchard holds at most <InlineMath math="70" /> trees under **two harvest rules**: up to <InlineMath math="40" /> trees each yields <InlineMath math="120\text{ kg}" />, while above <InlineMath math="40" /> trees each extra tree lowers yield per tree by <InlineMath math="2\text{ kg}" /> to <InlineMath math="200-2n" /> kilograms. Oranges sell for <InlineMath math="\text{Rp}8{,}000" /> per kilogram and care costs <InlineMath math="\text{Rp}96{,}000" /> per tree.
+
+# Asked
+
+Determine whether each of the four statements about the orchard's harvest and profit is true or false.
+
+# Solution
+
+> Check each statement using the formula that fits its tree count range, and pay close attention to boundary wording like at least as well as how a price increase shifts the profit peak.
+
+## The harvest of sixty and forty trees
 
 With <InlineMath math="60" /> trees, each tree yields <InlineMath math="200-120=80\text{ kg}" />. With <InlineMath math="40" /> trees, the first rule applies, so <InlineMath math="120\text{ kg}" /> per tree.
 
@@ -11,18 +21,19 @@ With <InlineMath math="60" /> trees, each tree yields <InlineMath math="200-120=
 
 The totals are **exactly the same**, so the first statement is true. The twenty extra trees add nothing to the harvest.
 
-# The best number when the price rises
+## The best number when the price rises
 
-For <InlineMath math="n" /> of at least <InlineMath math="40" />, the profit at a price of <InlineMath math="p" /> rupiah per kilogram is <InlineMath math="p\cdot n(200-2n)-96{,}000n" />. Compare the two prices:
+For <InlineMath math="n" /> of at least <InlineMath math="40" />, the profit at a price of <InlineMath math="p" /> rupiah per kilogram equals sales minus care costs. Compare the two prices:
 
 <BlockMath math="\begin{aligned}
+\text{profit}&=p\cdot n(200-2n)-96{,}000n\\
 p=8{,}000: \ 16{,}000n(100-n)-96{,}000n&=16{,}000n(94-n)\\
 p=12{,}000: \ 24{,}000n(100-n)-96{,}000n&=24{,}000n(96-n)
 \end{aligned}" />
 
 Each peak sits halfway between its two zeros. At the old price the peak is <InlineMath math="\tfrac{94}{2}=47" /> trees. At the new price it's <InlineMath math="\tfrac{96}{2}=48" /> trees. **A higher price moves the best number**, because the care cost becomes a smaller part of the sales. The second statement is false.
 
-# Seventy trees and thirty trees
+## Seventy trees and thirty trees
 
 For <InlineMath math="70" /> trees, each tree yields <InlineMath math="200-140=60\text{ kg}" />. For <InlineMath math="30" /> trees, **the drop rule doesn't apply**, because <InlineMath math="30" /> hasn't passed <InlineMath math="40" />.
 
@@ -44,8 +55,12 @@ The chart below works out the profit at <InlineMath math="\text{Rp}8{,}000" /> w
   valueLabel="Profit (rupiah)"
 />
 
-# The yield per tree at sixty five
+Comparing the outer bars shows that <InlineMath math="70" /> trees still beats <InlineMath math="30" /> trees by <InlineMath math="\text{Rp}960{,}000" />.
+
+## The yield per tree at sixty five
 
 With exactly <InlineMath math="65" /> trees, the yield per tree is <InlineMath math="200-130=70\text{ kg}" />. That isn't less than <InlineMath math="70\text{ kg}" />. The words **at least sixty five** include <InlineMath math="65" /> itself, so the fourth statement is false. The yield per tree only drops below <InlineMath math="70\text{ kg}" /> from <InlineMath math="66" /> trees on.
 
-So the first statement is true, and the second, third and fourth statements are false.
+# Answer
+
+**The first statement is true, while the second, third, and fourth statements are false**.

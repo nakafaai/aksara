@@ -1,6 +1,20 @@
+# Gegeben
+
+- Die <InlineMath math="12" />-Tages-Nachfrage und alle drei Lagerregeln bleiben gleich: **Meldebestand <InlineMath math="60" /> Säcke**, **Bestellmenge <InlineMath math="150" /> Säcke** und **Lieferung am Morgen von Tag <InlineMath math="(d+3)" />**.
+- Nur der **Anfangsbestand am Morgen von Tag <InlineMath math="1" />** wird aus <InlineMath math="120, 110, 100, 85" /> oder <InlineMath math="80" /> Säcken gewählt.
+- Ziel sind **null entgangene Verkäufe** über alle <InlineMath math="12" /> Tage.
+
+# Gesucht
+
+Welcher Anfangsbestand verhindert jeglichen entgangenen Verkauf in diesen <InlineMath math="12" /> Tagen?
+
+# Lösung
+
+> Ein kleinerer Anfangsbestand kann die Bestellung früher auslösen, sodass Lieferungen genau vor Nachfragespitzen eintreffen.
+
 Gesucht ist der Anfangsbestand, bei dem jede Nachfrage bedient wird. Der Plan: Bestimme für jede Option **den Tag der ersten Bestellung**, denn er entscheidet, wann die Ware ankommt, und verfolge dann den Bestand bis Tag <InlineMath math="12" />.
 
-# Der Anfangsbestand bestimmt den Bestelltag
+## Der Anfangsbestand bestimmt den Bestelltag
 
 Der Laden bestellt erst, wenn der Bestand am Tagesende höchstens <InlineMath math="60" /> Säcke beträgt, und die Bestellung kommt drei Tage später an. Also **verzögert ein größerer Anfangsbestand die erste Bestellung sogar**. Der Bestand nach dem Verkauf der Tage <InlineMath math="1" />, <InlineMath math="2" /> und <InlineMath math="3" /> ist der Anfangsbestand minus <InlineMath math="20" />, <InlineMath math="45" /> und <InlineMath math="75" />.
 
@@ -12,7 +26,7 @@ Der Laden bestellt erst, wenn der Bestand am Tagesende höchstens <InlineMath ma
 | <InlineMath math="85" /> | Ende von Tag <InlineMath math="2" />, Bestand <InlineMath math="40" /> | Tag <InlineMath math="5" /> | <InlineMath math="10" /> an Tag <InlineMath math="4" /> |
 | <InlineMath math="80" /> | Ende von Tag <InlineMath math="1" />, Bestand <InlineMath math="60" /> | Tag <InlineMath math="4" /> | <InlineMath math="0" /> |
 
-# Bis zum zwölften Tag
+## Bis zum zwölften Tag
 
 Zwei Optionen sind noch im Rennen, also verfolgst du beide weiter. Mit dem Anfangsbestand <InlineMath math="100" /> beträgt der Bestand an den Tagen <InlineMath math="5" /> bis <InlineMath math="8" /> der Reihe nach <InlineMath math="120" />, <InlineMath math="80" />, <InlineMath math="50" /> und <InlineMath math="25" />. Die zweite Bestellung geht am Ende von Tag <InlineMath math="7" /> raus und kommt erst an Tag <InlineMath math="10" /> an, während Tag <InlineMath math="9" /> nach <InlineMath math="45" /> Säcken verlangt. **Dabei gehen <InlineMath math="45-25=20" /> Säcke verloren**.
 
@@ -31,7 +45,9 @@ Das Diagramm verfolgt den Bestand am Tagesende für die beiden verbliebenen Anfa
   valueLabel="Bestand (Säcke)"
 />
 
-# Die verlockenden falschen Optionen
+Das Diagramm bestätigt, dass ein Anfangsbestand von <InlineMath math="80" /> Säcken dank früherer Lieferungen an Tag <InlineMath math="4" /> und Tag <InlineMath math="9" /> an jedem Tag positiv bleibt.
+
+## Die verlockenden falschen Optionen
 
 Jede andere Option scheitert an **einem Tag, an dem die Bestellung noch nicht da ist**.
 
@@ -40,4 +56,6 @@ Jede andere Option scheitert an **einem Tag, an dem die Bestellung noch nicht da
 - <InlineMath math="100" /> Säcke überstehen die erste Runde, verlieren aber <InlineMath math="20" /> Säcke an Tag <InlineMath math="9" />.
 - <InlineMath math="85" /> Säcke verlieren <InlineMath math="10" /> Säcke an Tag <InlineMath math="4" /> und <InlineMath math="25" /> Säcke an Tag <InlineMath math="9" />.
 
-Der Anfangsbestand ohne entgangenen Verkauf ist also <InlineMath math="80" /> Säcke.
+# Antwort
+
+**Der Anfangsbestand ohne entgangenen Verkauf in den <InlineMath math="12" /> Tagen beträgt <InlineMath math="80" /> Säcke**.

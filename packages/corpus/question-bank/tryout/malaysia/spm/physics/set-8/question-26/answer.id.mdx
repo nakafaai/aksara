@@ -1,0 +1,63 @@
+# Diketahui
+
+Atap datar berukuran <InlineMath math="8{,}0\text{ m}" /> kali <InlineMath math="10\text{ m}" /> dengan massa <InlineMath math="1200\text{ kg}" />, dan **pengikatnya menahan paling besar <InlineMath math="30\text{ kN}" /> di luar beratnya**. Di atas atap, udara bergerak dengan <InlineMath math="v=1{,}5u" />, dengan <InlineMath math="u" /> kecepatan angin di tempat terbuka, dan <InlineMath math="\rho=1{,}2\text{ kg m}^{-3}" />. Tekanan di atas atap turun, dan saat **jendela yang menghadap angin pecah** tekanan di dalam naik, sebesar
+
+<BlockMath math="\Delta p_{\text{atap}}=\tfrac12\rho v^2,\qquad \Delta p_{\text{dalam}}=\tfrac12\rho u^2" />
+
+Gunakan <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Ditanyakan
+
+Selisih tekanan pada atap yang tepat mengangkatnya, serta kecepatan angin dalam kilometer per jam yang mengangkatnya saat semua jendela tertutup dan saat jendela itu pecah.
+
+# Penyelesaian
+
+Pegang secarik kertas di bawah bibir bawah lalu tiup melintasi permukaan atasnya, dan **kertas itu terangkat**, karena udara yang bergerak cepat menekan lebih lemah. Atap saat badai merasakan tarikan yang sama dari atas, dan jendela pecah yang menghadap angin menambah dorongan dari bawah.
+
+> Udara yang lebih cepat menekan lebih lemah. Atap terangkat saat tekanan di bawahnya melebihi tekanan di atasnya cukup besar untuk mengalahkan berat dan pengikatnya sekaligus.
+
+## Tekanan yang mengangkat atap
+
+Atap ditahan oleh **berat dan pengikatnya sekaligus**, yang tersebar pada luasnya:
+
+<BlockMath math="\begin{aligned}
+F &= 12\,000+30\,000=42\,000\text{ N}\\
+\Delta p &= \frac{42\,000}{8{,}0\times10}=525\text{ Pa}
+\end{aligned}" />
+
+## Kecepatan angin yang mengangkatnya
+
+Saat jendela tertutup, hanya **udara cepat di atas atap** yang menghasilkan selisih tekanan. Saat jendela pecah, dorongan dari dalam ikut ditambahkan:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\rho\,(1{,}5u)^2&=525\ \Rightarrow\ u^2=\frac{525}{0{,}6\times2{,}25}=389\ \Rightarrow\ u=19{,}7\text{ m s}^{-1}=71{,}0\text{ km h}^{-1}\\
+\tfrac12\rho u^2\,(2{,}25+1)&=525\ \Rightarrow\ u^2=\frac{525}{0{,}6\times3{,}25}=269\ \Rightarrow\ u=16{,}4\text{ m s}^{-1}=59{,}1\text{ km h}^{-1}
+\end{aligned}" />
+
+Kalikan setiap kecepatan dalam meter per detik dengan <InlineMath math="3{,}6" /> untuk mendapat kilometer per jam.
+
+Grafik di bawah memplot selisih tekanan terhadap kecepatan angin untuk kedua keadaan. Cari titik setiap kurva bertemu garis <InlineMath math="525\text{ Pa}" />.
+
+<Chart
+  title={<>Selisih tekanan pada atap terhadap kecepatan angin</>}
+  description={<>Kecepatan angin di tempat terbuka, dalam kilometer per jam, di sumbu bawah. Kedua kurva naik sebanding kuadrat kecepatan. Saat jendela pecah, dorongan dari dalam ikut ditambahkan, jadi kurva itu memotong garis <InlineMath math="525\text{ Pa}" /> lebih awal, sekitar <InlineMath math="59\text{ km h}^{-1}" /> alih-alih <InlineMath math="71\text{ km h}^{-1}" />.</>}
+  categories={["0", "10", "20", "30", "40", "50", "60", "70", "80"]}
+  series={[
+    { label: "Semua jendela tertutup", mark: "line", values: [0, 10, 42, 94, 167, 260, 375, 510, 667] },
+    { label: "Jendela menghadap angin pecah", mark: "line", values: [0, 15, 60, 135, 241, 376, 542, 737, 963] },
+    { label: "Dibutuhkan untuk mengangkat atap", mark: "line", values: [525, 525, 525, 525, 525, 525, 525, 525, 525] },
+  ]}
+  valueLabel="Selisih tekanan (Pa)"
+/>
+
+Kedua kurva tumbuh sebanding kuadrat kecepatan, tetapi **kurva jendela pecah naik lebih cepat**, jadi bertemu garis itu di sekitar <InlineMath math="59\text{ km h}^{-1}" />, bukan <InlineMath math="71\text{ km h}^{-1}" />.
+
+## Jawaban yang melewatkan atau membalik dorongan
+
+- <InlineMath math="375\text{ Pa}" /> melupakan berat atap, seolah **hanya pengikat yang menahannya**.
+- <InlineMath math="106\text{ km h}^{-1}" /> memakai kecepatan angin itu sendiri di atas atap dan melewatkan percepatan udara di tepi atap.
+- <InlineMath math="95{,}2\text{ km h}^{-1}" /> membiarkan jendela pecah menurunkan tekanan di dalam, yang terbalik untuk jendela yang menghadap angin.
+
+# Jawaban
+
+Atap terangkat pada **selisih tekanan <InlineMath math="525\text{ Pa}" />, dalam angin <InlineMath math="71{,}0\text{ km h}^{-1}" /> saat semua jendela tertutup dan <InlineMath math="59{,}1\text{ km h}^{-1}" /> setelah jendela yang menghadap angin pecah**.

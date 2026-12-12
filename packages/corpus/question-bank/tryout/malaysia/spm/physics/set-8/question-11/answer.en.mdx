@@ -1,0 +1,65 @@
+# Given
+
+A **rigid <InlineMath math="5.0\text{ L}" /> ball** starts with air at <InlineMath math="100\text{ kPa}" /> and <InlineMath math="27\text{ °C}" />. The pump barrel is <InlineMath math="30\text{ cm}" /> long and holds <InlineMath math="0.20\text{ L}" /> of outside air, and **the valve opens only when the barrel air is at a higher pressure than the ball**. The air stays at the outside temperature while pumped. On the hill the outside air is at <InlineMath math="90\text{ kPa}" /> and <InlineMath math="-3\text{ °C}" />.
+
+# Asked
+
+The number of strokes to reach <InlineMath math="160\text{ kPa}" /> at the start, how far the plunger moves on the last of those strokes before air enters, and the least number of strokes needed on the hill pitch.
+
+# Solution
+
+Think of a jar that already holds some sweets. To fill it you **only add the ones that are missing**. At a fixed temperature the product <InlineMath math="pV" /> counts the air, so the strokes only have to supply the missing part.
+
+> At constant temperature the product of pressure and volume measures the amount of air, and a fixed volume of gas has a pressure proportional to its kelvin temperature.
+
+## Counting the air
+
+The ball must go from <InlineMath math="500" /> to <InlineMath math="800\text{ kPa L}" />, and **each stroke brings <InlineMath math="20\text{ kPa L}" />**, which raises the ball by <InlineMath math="4\text{ kPa}" />.
+
+<BlockMath math="n=\frac{(160-100)\times5.0}{100\times0.20}=\frac{300}{20}=15" />
+
+## The last stroke starts with a squeeze
+
+After fourteen strokes the ball is at <InlineMath math="156\text{ kPa}" />, so **the barrel air must first be squeezed** from <InlineMath math="100" /> to <InlineMath math="156\text{ kPa}" /> before the valve opens.
+
+<BlockMath math="\begin{aligned}
+p_{14}&=100+14\times4=156\text{ kPa}\\
+\ell&=30\times\frac{100}{156}=19.2\text{ cm}\\
+x&=30-19.2=10.8\text{ cm}
+\end{aligned}" />
+
+## Up on the cold pitch
+
+With its volume fixed, the ball's pressure follows its **kelvin temperature**, and the pump now draws in thinner air.
+
+<BlockMath math="\begin{aligned}
+p&=160\times\frac{270}{300}=144\text{ kPa}\\
+\Delta p&=\frac{90\times0.20}{5.0}=3.6\text{ kPa per stroke}\\
+n&=\frac{160-144}{3.6}=4.4\ \Rightarrow\ 5\text{ strokes}
+\end{aligned}" />
+
+The chart below follows the ball pressure stroke by stroke on the hill. Find the first stroke on which each line passes the target.
+
+<Chart
+  title={<>Ball pressure on the hill pitch, stroke by stroke</>}
+  description={<>Strokes along the bottom, from none to five. With the thin hill air each stroke adds <InlineMath math="3.6\text{ kPa}" />, so the ball first passes the <InlineMath math="160\text{ kPa}" /> target on the fifth stroke. Pump air taken as <InlineMath math="100\text{ kPa}" /> would reach it one stroke sooner.</>}
+  categories={["0", "1", "2", "3", "4", "5"]}
+  series={[
+    { label: "Hill air at 90 kPa", mark: "line", values: [144, 147.6, 151.2, 154.8, 158.4, 162] },
+    { label: "Pump air taken as 100 kPa", mark: "line", values: [144, 148, 152, 156, 160, 164] },
+    { label: "Target", mark: "line", values: [160, 160, 160, 160, 160, 160] },
+  ]}
+  valueLabel="Pressure (kPa)"
+/>
+
+The hill air line reaches only <InlineMath math="158.4\text{ kPa}" /> after four strokes and passes the target on the fifth. **Only the line for <InlineMath math="100\text{ kPa}" /> air** reaches it one stroke sooner, and that air is not available on the hill.
+
+## Air that is already there and air that is thinner
+
+- The count of <InlineMath math="40" /> strokes **forgets the air already inside the ball**, as if it had started empty.
+- The distance <InlineMath math="19.2\text{ cm}" /> is the air column still left in the barrel, not the distance the plunger has moved.
+- Only <InlineMath math="4" /> strokes on the hill keeps <InlineMath math="100\text{ kPa}" /> for the pump air, although the thin hill air fills the barrel less densely.
+
+# Answer
+
+The ball needs **<InlineMath math="15" /> strokes, the plunger moves <InlineMath math="10.8\text{ cm}" /> on the last stroke before air enters, and the hill pitch needs at least <InlineMath math="5" /> strokes**.

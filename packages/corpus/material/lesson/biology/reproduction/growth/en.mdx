@@ -1,0 +1,165 @@
+export const metadata = {
+  title: "Growth Curves in Humans and Insects",
+  description:
+    "Measure growth with the right parameter, read the phases of a sigmoid growth curve, compare human growth spurts, and explain the staircase growth of insects.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Sexual Reproduction, Development and Growth in Humans and Animals",
+};
+
+## What Counts as Growth
+
+You're taller now than when you were five, and you'll never shrink back. **Growth** is a permanent, irreversible increase in cell number, size, volume and body mass, while cells also **differentiate and specialise** into types like muscle and nerve cells.
+
+> A human with an inner skeleton grows smoothly, fastest in infancy and again at puberty, while an insect inside a rigid exoskeleton grows in sudden steps at each moult, so the shape of a growth curve reveals how a body is built.
+
+The word **permanent** matters. If you drink a litre of water, your mass goes up by about a kilogram for a while, but that isn't growth, because the water leaves again. So to measure growth, pick something you can measure again and again. That's a **growth parameter**:
+
+| Parameter | Strength | Weakness |
+| :--- | :--- | :--- |
+| Height or length | Easy to measure without harming the organism | Doesn't show an increase in width or mass |
+| Fresh mass | Easy to weigh on a living organism | Changes with the water drunk and the food in the gut |
+| Dry mass | The most accurate, because all the water has been removed | The organism has to be dried, so it dies |
+
+## Sigmoid Growth Curve
+
+For people and living animals, we measure height and fresh mass. If you plot an animal's mass against its age over its whole life, you get an S-shaped curve called a **sigmoid growth curve**. In this graph, move the age and check the growth rate, which tells you how fast the mass is changing.
+
+<MathVisual
+  title={<>Sigmoid Growth Curve of an Animal</>}
+  description={
+    <>
+      Body mass as a percentage of the largest mass, against age as a
+      percentage of the lifespan. Move the age and read the mass and its
+      growth rate.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 100, value: 18, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "mass", kind: "function", appearance: "primary", formula: "100/(1 + exp(-(x - 18)/3.5)) - 20/(1 + exp(-(x - 100)/6))", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))", appearance: "warning" },
+    ],
+    labels: [
+      { key: "lag", objectId: "mass", at: { x: "4", y: "100/(1 + exp(-(4 - 18)/3.5)) - 20/(1 + exp(-(4 - 100)/6))" }, placement: "above" },
+      { key: "rapid", objectId: "mass", at: { x: "18", y: "100/(1 + exp(-(18 - 18)/3.5)) - 20/(1 + exp(-(18 - 100)/6))" }, placement: "right" },
+      { key: "slow", objectId: "mass", at: { x: "27", y: "100/(1 + exp(-(27 - 18)/3.5)) - 20/(1 + exp(-(27 - 100)/6))" }, placement: "below-right" },
+      { key: "mature", objectId: "mass", at: { x: "55", y: "100/(1 + exp(-(55 - 18)/3.5)) - 20/(1 + exp(-(55 - 100)/6))" }, placement: "above" },
+      { key: "ageing", objectId: "mass", at: { x: "88", y: "100/(1 + exp(-(88 - 18)/3.5)) - 20/(1 + exp(-(88 - 100)/6))" }, placement: "above" },
+      { key: "death", objectId: "mass", at: { x: "100", y: "100/(1 + exp(-(100 - 18)/3.5)) - 20/(1 + exp(-(100 - 100)/6))" }, placement: "below-left" },
+    ],
+    readouts: [
+      { key: "mass", formula: "100/(1 + exp(-(a - 18)/3.5)) - 20/(1 + exp(-(a - 100)/6))" },
+      { key: "rate", formula: "100exp(-(a - 18)/3.5)/(3.5(1 + exp(-(a - 18)/3.5))^2) - 20exp(-(a - 100)/6)/(6(1 + exp(-(a - 100)/6))^2)" },
+    ],
+  }}
+  labels={{
+    a: <>Age, percentage of the lifespan</>,
+    lag: <>Lag</>,
+    rapid: <>Rapid growth</>,
+    slow: <>Slow growth</>,
+    mature: <>Stationary</>,
+    ageing: <>Senescence</>,
+    death: <>Death</>,
+    mass: <>Mass, percentage of the largest mass</>,
+    rate: <>Growth rate, percentage per percentage of the lifespan</>,
+  }}
+/>
+
+Each part of the curve is a phase, and the growth rate tells you which phase is happening:
+
+| Phase | Shape of the curve | Why |
+| :--- | :--- | :--- |
+| Lag phase | Rises slowly | The body is still small, so few cells are dividing |
+| Rapid growth phase | Steepest | Many cells divide quickly |
+| Slow growth phase | Levels off | The growth rate falls as the body nears adult size |
+| Stationary phase | Flat | About as many new cells are made as cells die |
+| Senescence | Falls | Cells die faster than they're replaced, so mass drops |
+| Death phase | The curve ends | The organism dies |
+
+## Two Human Growth Spurts
+
+The human curve has **two rapid growth phases**, in infancy and at puberty. Many people think puberty is fastest, so check real data for boys: median length is <InlineMath math="49.9\text{ cm}" /> at birth and <InlineMath math="75.7\text{ cm}" /> at <InlineMath math="12" /> months, versus <InlineMath math="9.5\text{ cm}" /> a year at age <InlineMath math="13.5" />:
+
+<MathContainer>
+<BlockMath math="\text{first year} = 75.7 - 49.9 = 25.8\text{ cm}" />
+<BlockMath math="\frac{25.8\text{ cm a year}}{9.5\text{ cm a year}} \approx 2.7" />
+</MathContainer>
+
+So a baby grows almost three times as fast as a teenager at peak puberty. Check the data for girls too, against a puberty peak of about <InlineMath math="8.3\text{ cm}" /> a year:
+
+<MathContainer>
+<BlockMath math="\text{first year} = 74.0 - 49.1 = 24.9\text{ cm}" />
+<BlockMath math="\frac{24.9\text{ cm a year}}{8.3\text{ cm a year}} = 3" />
+</MathContainer>
+
+Same conclusion: **infancy is the fastest phase**.
+
+## Insects Grow in Steps
+
+Insects have no bones inside. Their support is on the outside, so **an insect cannot grow the way you do**, and its growth curve looks nothing like the smooth S-shape above.
+
+### Moulting and Instars
+
+Insects grow in a completely different way. An insect's body is wrapped in a hard **exoskeleton** made of chitin. The exoskeleton can't stretch, like a suit of armour that can't be let out. So the insect has to take it off. Shedding the exoskeleton is called **ecdysis**:
+
+1. A new, soft exoskeleton forms under the old one.
+2. The insect squeezes its muscles and takes in air so its body swells, and the old exoskeleton splits.
+3. The insect climbs out, and its body keeps swelling while the new exoskeleton is still soft.
+4. Within a few hours, the new exoskeleton hardens at a bigger size.
+
+The stage between two moults is called an **instar**. Body length jumps at each ecdysis, then stays almost the same through the instar. So a graph of body length against time looks like a flight of stairs, and it's called a **staircase growth curve**.
+
+### Metamorphosis
+
+Insects also change shape as they grow, which is **metamorphosis**. A grasshopper goes through **incomplete metamorphosis**: the egg hatches into a wingless nymph that moults five or six times before becoming a winged adult.
+
+A butterfly goes through **complete metamorphosis**: egg, larva or caterpillar, pupa, then adult. A monarch caterpillar goes through five instars and grows from about <InlineMath math="2\text{ mm}" /> to <InlineMath math="45\text{ mm}" /> long.
+
+Before you play the grasshopper in the model, make a prediction: does its mass also go up in steps, like its length?
+
+<MetamorphosisLab
+  title={<>A Grasshopper and a Butterfly Growing in Steps</>}
+  description={
+    <>
+      Pick an insect and play its life from egg to adult. Compare the length
+      graph with the mass graph beside it.
+    </>
+  }
+  insects={["grasshopper", "butterfly"]}
+  labels={{
+    insect: "Insect",
+    insects: { grasshopper: "Grasshopper", butterfly: "Butterfly" },
+    time: "Time",
+    stage: <>Stage</>,
+    instar: <>Instar</>,
+    moults: <>Moults so far</>,
+    length: <>Length</>,
+    mass: <>Mass</>,
+    stages: {
+      egg: "Egg",
+      nymph: "Nymph",
+      larva: "Larva",
+      pupa: "Pupa",
+      adult: "Adult",
+    },
+    parts: {
+      exoskeleton: "Exoskeleton",
+      exuvia: "Shed exoskeleton",
+      wingBud: "Wing bud",
+      wing: "Wing",
+      headCapsule: "Head capsule",
+      leaf: "Leaf",
+    },
+    view: "An insect on a leaf, with a ruler and growth graphs",
+  }}
+/>
+
+Its mass **doesn't** go up in steps. Inside the exoskeleton, the insect keeps eating and growing tissue, so mass rises throughout each instar while outside size jumps only at ecdysis.
+
+The caterpillar shows one more thing: its soft body can lengthen slightly during an instar, but **its hard head capsule only grows at ecdysis**. So the staircase shows up most clearly in hard parts.

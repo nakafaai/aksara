@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "Teori Tumbukan dan Faktor Laju",
+  description:
+    "Jelaskan tumbukan efektif dan energi aktivasi, kaitkan luas permukaan, konsentrasi, tekanan, dan suhu dengan tumbukan, lalu terapkan di dapur dan pabrik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Laju Reaksi",
+};
+
+## Tumbukan Efektif
+
+Partikel pereaksi baru menghasilkan produk saat mengalami **tumbukan efektif**, yaitu tumbukan dengan **orientasi tepat** dan energi kinetik minimal sebesar **energi aktivasi** <InlineMath math="E_a" />.
+
+Sebagian besar tumbukan dalam gas atau larutan hanya memantulkan partikel. Karena itu, setiap perubahan yang menaikkan **jumlah tumbukan efektif per detik** akan menaikkan laju.
+
+Di udara pada suhu kamar, setiap molekul ditumbuk miliaran kali setiap detik, sehingga fraksi tumbukan yang berhasil, bukan jumlah tumbukannya, yang menentukan seberapa cepat reaksi berlangsung.
+
+## Empat Faktor Laju
+
+Setiap faktor dalam tabel mengubah **seberapa sering partikel bertumbukan** atau **berapa banyak tumbukan yang cukup berenergi**, dan suhu mengubah keduanya sekaligus.
+
+| Faktor dinaikkan | Perubahan mikroskopis | Alasan laju meningkat |
+| :--- | :--- | :--- |
+| Luas permukaan | Lebih banyak bidang padat terbuka | Frekuensi tumbukan di permukaan meningkat |
+| Konsentrasi | Lebih banyak partikel per volume | Frekuensi tumbukan dalam larutan meningkat |
+| Tekanan gas | Molekul gas lebih rapat | Frekuensi tumbukan dalam wadah meningkat |
+| Suhu | Partikel lebih cepat dan berekor energi lebar | Lebih banyak tumbukan serta fraksi di atas energi aktivasi |
+
+> Menaikkan suhu tidak pernah menurunkan energi aktivasi, melainkan mendorong jauh lebih banyak partikel melampaui ambang energi yang sama.
+
+Ubah bentuk padatan, suhu, dan konsentrasi pada wadah reaksi 3D serta kurva distribusi energi berikut untuk melihat frekuensi tumbukan dan fraksi efektif di kanan <InlineMath math="E_a" />.
+
+<CollisionTheoryEnergyLab
+  title={<>Frekuensi Tumbukan dan Distribusi Energi</>}
+  description={
+    <>
+      Ganti bentuk padatan dari bongkah ke serbuk lalu geser suhu dan
+      konsentrasi untuk mengamati tumbukan partikel dan ekor energi efektif.
+    </>
+  }
+  surfaces={["lump", "granules", "powder"]}
+  temperature={{ min: 280, max: 380, value: 300 }}
+  concentration={{ min: 0.2, max: 2, value: 1 }}
+  labels={{
+    surface: "Bentuk padatan",
+    surfaces: {
+      lump: "Bongkah besar",
+      granules: "Butiran",
+      powder: "Serbuk halus",
+    },
+    temperature: "Suhu",
+    concentration: "Konsentrasi",
+    activationEnergy: <>Ambang aktivasi</>,
+    collisionFreq: <>Frekuensi tumbukan total</>,
+    effectiveRate: <>Laju tumbukan efektif</>,
+    parts: {
+      reactants: "Partikel pereaksi",
+      products: "Partikel produk",
+      activationLine: "Garis energi aktivasi",
+      shadedArea: "Partikel melewati ambang",
+      vessel: "Wadah reaksi",
+    },
+    view: "Wadah reaksi 3D bersama kurva distribusi energi kinetik menampilkan tumbukan di atas energi aktivasi",
+  }}
+/>
+
+Menambah volume asam berkonsentrasi molar sama tidak mengubah jumlah partikel per satuan volume, sehingga laju awal tetap sama walau volume gas total bisa naik bila asam sebelumnya terbatas.
+
+## Faktor dalam Keseharian
+
+Empat faktor yang sama menjelaskan pilihan sehari-hari di dapur, pertanian, dan pabrik, tempat orang **memperlambat reaksi yang tidak diinginkan** seperti pembusukan makanan atau mempercepat reaksi yang berguna seperti memasak dan membakar bahan bakar.
+
+### Memperlambat Reaksi
+
+Lemari es menjaga makanan tetap dingin, sehingga reaksi pembusukan oleh bakteri melambat dan susu tetap segar berhari-hari, bukan hanya beberapa jam. Sayuran utuh juga lebih awet daripada yang dipotong, karena **permukaan yang terbuka** ke udara lebih sedikit.
+
+### Mempercepat Reaksi
+
+Panci presto membuat air mendidih pada sekitar <InlineMath math="120^\circ\text{C}" />, sehingga makanan matang jauh lebih cepat daripada di panci terbuka. Ranting kecil lebih mudah terbakar daripada sebatang kayu besar, dan debu tepung halus di pabrik penggilingan bahkan dapat meledak, karena **luas permukaannya yang sangat besar** membuatnya terbakar hampir seketika.
+
+## Aturan Suhu
+
+Untuk banyak reaksi di sekitar suhu kamar, kenaikan sekitar <InlineMath math="10^\circ\text{C}" /> **kira-kira menggandakan laju**. Menghangatkan reaksi dari <InlineMath math="20^\circ\text{C}" /> ke <InlineMath math="40^\circ\text{C}" /> karena itu membuatnya sekitar empat kali lebih cepat:
+
+<BlockMath math="2 \times 2 = 4" />
+
+Ini hanya aturan praktis, tetapi menunjukkan alasan perubahan suhu kecil berdampak besar: fraksi partikel di atas energi aktivasi tumbuh jauh lebih cepat daripada kecepatan rerata partikel.
+
+Aturan yang sama menjelaskan alasan reaksi di laboratorium yang dingin saat musim hujan dapat berlangsung jauh lebih lama daripada reaksi yang sama pada hari yang panas.

@@ -1,12 +1,28 @@
+# Gegeben
+
+Die Tribüne hat **<InlineMath math="30" /> Reihen**, beginnend mit **<InlineMath math="19" /> Plätzen** in Reihe <InlineMath math="1" /> und jeweils <InlineMath math="2" /> Plätzen mehr pro Reihe. Die Preise sind <InlineMath math="\text{Rp}250{.}000{,}00" /> (A, Reihen <InlineMath math="1" /> bis <InlineMath math="6" />), <InlineMath math="\text{Rp}150{.}000{,}00" /> (B, Reihen <InlineMath math="7" /> bis <InlineMath math="16" />) und <InlineMath math="\text{Rp}100{.}000{,}00" /> (C, Reihen <InlineMath math="17" /> bis <InlineMath math="30" />), und verkauft werden **nur Plätze mit ungerader Nummer**.
+
+# Gesucht
+
+Die gesamten Ticketeinnahmen der Veranstalter, wenn alle Plätze mit ungerader Nummer verkauft sind.
+
+# Lösung
+
+> Weil jede Reihe eine ungerade Gesamtzahl an Plätzen hat, gibt es in jeder einzelnen Reihe einen ungeraden Platz mehr als gerade Plätze statt einer genauen Halbierung.
+
 Du musst die Plätze mit ungerader Nummer in jeder Kategorie zählen und dann mit dem Preis der Kategorie multiplizieren. Entscheidend ist: **Jede Reihe hat eine ungerade Anzahl Plätze, also gibt es immer einen Platz mit ungerader Nummer mehr als die Hälfte**.
 
-# Die Anzahl der Plätze in jeder Reihe
+## Die Anzahl der Plätze in jeder Reihe
 
-Reihe <InlineMath math="1" /> hat <InlineMath math="19" /> Plätze, und jede weitere Reihe hat <InlineMath math="2" /> mehr. Das ist eine arithmetische Folge, also hat Reihe <InlineMath math="n" /> genau <InlineMath math="19+2(n-1)=17+2n" /> Plätze. Die Zahl <InlineMath math="17+2n" /> ist **immer ungerade**.
+Reihe <InlineMath math="1" /> hat <InlineMath math="19" /> Plätze, und jede weitere Reihe hat <InlineMath math="2" /> mehr. Diese arithmetische Folge liefert eine Platzzahl pro Reihe, die **immer ungerade** ist.
 
-In einer Reihe mit <InlineMath math="s" /> Plätzen und ungeradem <InlineMath math="s" /> sind die ungeraden Nummern <InlineMath math="1,3,\ldots,s" />, also <InlineMath math="\tfrac{s+1}{2}" /> Stück. Für Reihe <InlineMath math="n" /> sind das <InlineMath math="\tfrac{17+2n+1}{2}=9+n" />.
+<BlockMath math="\text{Plätze in Reihe }n = 19+2(n-1)=17+2n" />
 
-# Plätze mit ungerader Nummer je Kategorie
+In einer Reihe mit ungeraden <InlineMath math="s" /> Plätzen sind die ungeraden Nummern <InlineMath math="1,3,\ldots,s" />, also <InlineMath math="\tfrac{s+1}{2}" /> Stück. Für Reihe <InlineMath math="n" /> ergibt sich daraus die folgende Formel.
+
+<BlockMath math="\text{ungerade Plätze in Reihe }n = \frac{17+2n+1}{2}=9+n" />
+
+## Plätze mit ungerader Nummer je Kategorie
 
 Die Anzahl <InlineMath math="9+n" /> pro Reihe ist ebenfalls eine arithmetische Folge. Addiere sie mit **Anzahl der Glieder mal Mittelwert aus erstem und letztem Glied**.
 
@@ -31,7 +47,9 @@ Das Diagramm zeigt die Anzahl der ungeraden Sitze in jeder Reihe. Die Balken ste
   valueLabel="Ungerade Sitze"
 />
 
-# Die Einnahmen
+Die gleichmäßige Treppe mit genau einem Sitz mehr pro Reihe bestätigt die Summen <InlineMath math="75" />, <InlineMath math="205" /> und <InlineMath math="455" /> der drei farbigen Abschnitte vor der Multiplikation mit den Preisen.
+
+## Die Einnahmen
 
 Multipliziere die Platzzahl jeder Kategorie mit ihrem Preis, denn **jede Kategorie hat ihren eigenen Preis**.
 
@@ -41,15 +59,23 @@ Multipliziere die Platzzahl jeder Kategorie mit ihrem Preis, denn **jede Kategor
 &= 95{.}000{.}000
 \end{aligned}" />
 
-# Kontrolle
+## Kontrolle
 
-Die ganze Tribüne hat <InlineMath math="\tfrac{30(19+77)}{2}=1{.}440" /> Plätze. In jeder Reihe sind die ungeraden Plätze die Hälfte plus ein halber Platz, also sind es insgesamt <InlineMath math="\tfrac{1{.}440+30}{2}=735" />. Das **stimmt mit** <InlineMath math="75+205+455=735" /> überein.
+Die ganze Tribüne hat <InlineMath math="1{.}440" /> Plätze. In jeder Reihe sind die ungeraden Plätze die Hälfte plus ein halber Platz, sodass die Gesamtzahl **mit der Summe der drei Kategorien übereinstimmt**.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+\text{Plätze insgesamt} &= \frac{30(19+77)}{2}=1{.}440\\
+\text{ungerade Plätze insgesamt} &= \frac{1{.}440+30}{2}=735\\
+75+205+455 &= 735
+\end{aligned}" />
+
+## Die falschen Antworten
 
 - <InlineMath math="\text{Rp}93{.}300{.}000{,}00" /> rechnet einen zusätzlichen Platz pro Kategorie, aber **der zusätzliche Platz entsteht in jeder Reihe**.
 - <InlineMath math="\text{Rp}92{.}800{.}000{,}00" /> ist die Hälfte der Einnahmen bei vollem Verkauf und übersieht, dass jede Reihe eine ungerade Platzzahl hat.
 - <InlineMath math="\text{Rp}91{.}100{.}000{,}00" /> zählt für Kategorie C nur <InlineMath math="30-17=13" /> Reihen, sodass **Reihe <InlineMath math="30" /> fehlt**.
 - <InlineMath math="\text{Rp}90{.}600{.}000{,}00" /> zählt die Plätze mit gerader Nummer, also <InlineMath math="\tfrac{s-1}{2}" /> pro Reihe.
 
-Die Einnahmen der Veranstalter aus dem Ticketverkauf betragen also <InlineMath math="\text{Rp}95{.}000{.}000{,}00" />.
+# Antwort
+
+**Die Einnahmen aus dem Verkauf aller Plätze mit ungerader Nummer betragen <InlineMath math="\text{Rp}95{.}000{.}000{,}00" />**.

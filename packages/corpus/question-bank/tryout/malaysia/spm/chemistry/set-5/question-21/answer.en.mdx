@@ -1,26 +1,58 @@
-# The chloride runs out a third of the way through, and the anode switches to oxygen
+# Given
 
-The solution holds only <InlineMath math="0.100\text{ mol}" /> of chloride ions, enough for <InlineMath math="0.10\text{ mol}" /> of the electrons. **Once the chloride is used up, hydroxide ions are discharged at the anode instead**, and each oxygen molecule takes four electrons, not two. At the cathode hydrogen forms the whole time. The sodium ions stay with the hydroxide ions left behind.
+**<InlineMath math="20.0\text{ cm}^3" /> of concentrated sodium chloride solution**, <InlineMath math="5.0\text{ mol dm}^{-3}" />, is electrolysed with carbon electrodes until **<InlineMath math="0.30\text{ mol}" /> of electrons** has passed. No gas dissolves, enough water remains, and the molar volume at room conditions is <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Gases from the electrolysis</>}
-  description={<>The anode gives <InlineMath math="0.050\text{ mol}" /> of chlorine and then <InlineMath math="0.050\text{ mol}" /> of oxygen, and the cathode <InlineMath math="0.15\text{ mol}" /> of hydrogen.</>}
-  bars="apart"
-  categories={["Chlorine", "Oxygen", "Hydrogen"]}
-  series={[
-    { label: "Amount", mark: "bar", values: [0.050, 0.050, 0.15] },
-  ]}
-  valueLabel="Amount (mol)"
-/>
+# Asked
+
+The total volume of gas collected at each electrode and the kind of solution left at the end.
+
+# Solution
+
+Picture a queue at a counter where one group is always served first. That group gets priority, but **once its last member leaves**, the next group in line is served. At the anode the chloride ions are that first group, and twenty cubic centimetres of brine holds only a few of them.
+
+> A preferred ion is discharged only while it is still in the solution, so count its moles before you count any gas.
+
+## Chloride runs out before the charge does
+
+The brine holds <InlineMath math="0.10\text{ mol}" /> of chloride ions, and **each chlorine molecule takes two electrons**. The first <InlineMath math="0.10\text{ mol}" /> of electrons therefore uses up all the chloride. The remaining <InlineMath math="0.20\text{ mol}" /> must still leave at the anode, so hydroxide ions from water are discharged and oxygen forms, four electrons per molecule.
+
+The working below follows the electrons through both anode stages and then to the cathode, where hydrogen forms the whole time.
 
 <BlockMath math="\begin{aligned}
-n(\text{Cl}^-)&=5.0\times0.0200=0.100\text{ mol}\Rightarrow0.050\text{ mol Cl}_2\ (0.10\text{ mol }e^-)\\
-4\text{OH}^-&\rightarrow\text{O}_2+2\text{H}_2\text{O}+4e^-:\ \tfrac{0.30-0.10}{4}=0.050\text{ mol O}_2\\
-V_{\text{anode}}&=(0.050+0.050)\times24=2.4\text{ dm}^3,\quad V_{\text{cathode}}=\tfrac{0.30}{2}\times24=3.6\text{ dm}^3
+n(\text{Cl}^-)&=0.0200\times5.0=0.10\text{ mol}\ \Rightarrow\ V(\text{Cl}_2)=\tfrac{0.10}{2}\times24=1.2\text{ dm}^3\\
+V(\text{O}_2)&=\tfrac{0.30-0.10}{4}\times24=1.2\text{ dm}^3,\quad V(\text{H}_2)=\tfrac{0.30}{2}\times24=3.6\text{ dm}^3\\
+n(\text{OH}^-)&=0.30-0.20=0.10\text{ mol}=n(\text{Na}^+)
 \end{aligned}" />
 
-# Why the other options are wrong
+The anode collects two portions of <InlineMath math="1.2\text{ dm}^3" />, chlorine then oxygen, so **<InlineMath math="2.4\text{ dm}^3" /> in total**. The cathode collects <InlineMath math="3.6\text{ dm}^3" /> of hydrogen.
 
-- <InlineMath math="3.6\text{ dm}^3" /> at the anode treats all the electrons as making chlorine, but only <InlineMath math="0.100\text{ mol}" /> of chloride is present.
-- <InlineMath math="1.2\text{ dm}^3" /> stops the anode gas when the chloride runs out. **The current keeps flowing and discharges hydroxide ions**.
-- The hydrogen ions removed at the cathode outnumber the hydroxide ions removed at the anode, so <InlineMath math="0.100\text{ mol}" /> of hydroxide ions stays in solution with the sodium ions.
+## The bend in the anode line
+
+The chart tracks the gas at both electrodes as the charge passes. Look at the anode line around <InlineMath math="0.10\text{ mol}" /> of electrons.
+
+<Chart
+  title={<>Gas collected as the charge passes</>}
+  description={<>The anode line bends at <InlineMath math="0.10\text{ mol}" /> of electrons, where the chloride is used up and oxygen, at four electrons a molecule, takes over at half the rate.</>}
+  categories={["0 mol", "0.05 mol", "0.1 mol", "0.15 mol", "0.2 mol", "0.25 mol", "0.3 mol"]}
+  series={[
+    { label: "Gas at the anode", mark: "line", values: [0.0, 0.6, 1.2, 1.5, 1.8, 2.1, 2.4] },
+    { label: "Gas at the cathode", mark: "line", values: [0.0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6] },
+  ]}
+  valueLabel="Gas volume (dm³)"
+/>
+
+The anode line bends there and climbs at **half its earlier slope**, because each oxygen molecule needs twice as many electrons as a chlorine molecule. The cathode line never bends, since hydrogen forms at the same rate throughout.
+
+## What stays in the beaker
+
+The cathode left <InlineMath math="0.30\text{ mol}" /> of hydroxide ions behind, and the oxygen stage used up <InlineMath math="0.20\text{ mol}" /> of them. That leaves <InlineMath math="0.10\text{ mol}" /> of hydroxide ions beside <InlineMath math="0.10\text{ mol}" /> of sodium ions, which is **a sodium hydroxide solution**.
+
+## Rows that count the chloride wrongly
+
+- An anode volume of <InlineMath math="3.6\text{ dm}^3" /> assumes chlorine forms for all the charge, from a solution that **never held that much chloride**.
+- An anode volume of <InlineMath math="1.2\text{ dm}^3" /> stops counting when the chloride runs out and ignores the oxygen from the other <InlineMath math="0.20\text{ mol}" /> of electrons.
+- An acidic solution counts only the oxygen stage and forgets that the cathode made more hydroxide ions.
+
+# Answer
+
+The anode collects **<InlineMath math="2.4\text{ dm}^3" /> of gas** and the cathode **<InlineMath math="3.6\text{ dm}^3" /> of hydrogen**, and the solution left is **sodium hydroxide**.

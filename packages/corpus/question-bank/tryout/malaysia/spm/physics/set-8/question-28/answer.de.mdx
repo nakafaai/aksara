@@ -1,0 +1,81 @@
+# Gegeben
+
+Ein Voltmeter an einer Autobatterie zeigt <InlineMath math="12{,}5\text{ V}" />, während **ein Ladegerät <InlineMath math="5{,}0\text{ A}" /> hineintreibt**, und <InlineMath math="11{,}8\text{ V}" />, während sie <InlineMath math="2{,}0\text{ A}" /> an eine Lampe liefert. EMK und Innenwiderstand der Batterie bleiben gleich. Das Ladegerät hat einen Innenwiderstand von <InlineMath math="0{,}50\,\Omega" />, seine Leitungen haben keinen. Ein Wechselrichter an der Batterie **schaltet sich unter <InlineMath math="10{,}0\text{ V}" />** Klemmenspannung ab.
+
+# Gesucht
+
+Der Innenwiderstand der Batterie, die EMK des Ladegeräts und die größte Leistung, die die Batterie an den Wechselrichter liefern kann, ohne dass er abschaltet.
+
+# Lösung
+
+Eine Tür mit schwergängigem Scharnier lässt sich schwer aufdrücken und schwingt sanft zurück, denn **die Schwergängigkeit wirkt immer gegen die Bewegung**. Der Innenwiderstand macht dasselbe mit der Batterie: Er hebt die Klemmenspannung, wenn Strom hineingedrückt wird, und senkt sie, wenn Strom herausfließt.
+
+> Die Klemmenspannung ist beim Laden die EMK plus der Spannungsabfall am Innenwiderstand und bei Abgabe von Strom die EMK minus diesen Abfall. Nur die Leistung an den Klemmen erreicht den Verbraucher.
+
+## EMK und Innenwiderstand der Batterie
+
+Die beiden Messwerte liefern **zwei Gleichungen für dieselben zwei Unbekannten**:
+
+<BlockMath math="\begin{aligned}
+E+5{,}0r&=12{,}5\\
+E-2{,}0r&=11{,}8\ \Rightarrow\ 7{,}0r=0{,}70,\quad r=0{,}10\,\Omega,\quad E=12{,}0\text{ V}
+\end{aligned}" />
+
+Das Diagramm unten legt beide Messwerte auf eine Linie der Klemmenspannung gegen den abgegebenen Strom. Achte darauf, wo die Linie die Abschaltgrenze des Wechselrichters kreuzt.
+
+<Chart
+  title={<>Klemmenspannung gegen den Strom aus der Batterie</>}
+  description={<>Stromstärke in Ampere auf der unteren Achse, negativ, solange die Batterie geladen wird, und positiv, solange sie Strom liefert. Beide Messwerte liegen auf einer Geraden durch die Quellenspannung von <InlineMath math="12{,}0\text{ V}" />, die pro entnommenem Ampere um <InlineMath math="0{,}10\text{ V}" /> fällt und die Abschaltgrenze des Wechselrichters von <InlineMath math="10{,}0\text{ V}" /> bei <InlineMath math="20\text{ A}" /> erreicht.</>}
+  categories={["-5", "0", "2", "5", "10", "15", "20", "25"]}
+  series={[
+    { label: "Klemmenspannung der Batterie", mark: "line", values: [12.5, 12.0, 11.8, 11.5, 11.0, 10.5, 10.0, 9.5] },
+    { label: "Abschaltgrenze", mark: "line", values: [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0] },
+  ]}
+  valueLabel="Spannung (V)"
+/>
+
+Beide Messwerte liegen auf einer Geraden, die von <InlineMath math="12{,}0\text{ V}" /> aus um <InlineMath math="0{,}10\text{ V}" /> pro Ampere fällt, und **sie trifft die Grenze von <InlineMath math="10{,}0\text{ V}" /> bei <InlineMath math="20\text{ A}" />**.
+
+## Die EMK des Ladegeräts
+
+Die Leitungen haben keinen Widerstand, also zeigen auch die Klemmen des Ladegeräts <InlineMath math="12{,}5\text{ V}" />, und **seine EMK muss um den eigenen inneren Abfall höher sein**:
+
+<BlockMath math="\begin{aligned}
+E_c &= 12{,}5+5{,}0\times0{,}50\\
+&= 15{,}0\text{ V}
+\end{aligned}" />
+
+## Die größte Leistung für den Wechselrichter
+
+Jedes zusätzliche Ampere senkt die Klemmenspannung um <InlineMath math="0{,}10\text{ V}" />, und **nur die Leistung an den Klemmen erreicht den Wechselrichter**:
+
+<BlockMath math="\begin{aligned}
+12{,}0-0{,}10\,I&\ge10{,}0\ \Rightarrow\ I\le20\text{ A}\\
+P&=10{,}0\times20=200\text{ W}
+\end{aligned}" />
+
+Das Diagramm unten verfolgt die Leistung am Wechselrichter, während der Strom wächst. Vergleiche sie mit der obersten Linie, die auch die Wärme in der Batterie mitzählt.
+
+<Chart
+  title={<>Leistung, die der Wechselrichter ziehen kann</>}
+  description={<>Aus der Batterie entnommener Strom in Ampere auf der unteren Achse. Die Leistung erreicht den Wechselrichter bei der Klemmenspannung, steigt also bis <InlineMath math="200\text{ W}" /> bei <InlineMath math="20\text{ A}" />, wo er abschaltet. Die oberste Linie, Quellenspannung mal Strom, zählt auch die Wärme in der Batterie mit.</>}
+  categories={["0", "5", "10", "15", "20", "25", "30"]}
+  series={[
+    { label: "Leistung am Wechselrichter", mark: "line", values: [0.0, 57.5, 110.0, 157.5, 200.0, null, null] },
+    { label: "Jenseits der Abschaltung", mark: "line", values: [null, null, null, null, 200.0, 237.5, 270.0] },
+    { label: "Quellenspannung mal Strom", mark: "line", values: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0] },
+  ]}
+  valueLabel="Leistung (W)"
+/>
+
+Die Leistung am Wechselrichter endet bei <InlineMath math="200\text{ W}" />, wenn er abschaltet, während **die zusätzlichen <InlineMath math="40\text{ W}" /> der oberen Linie Wärme in der Batterie sind**, die den Wechselrichter nie erreicht.
+
+## Antworten mit falsch gelesener Spannung
+
+- <InlineMath math="0{,}35\,\Omega" /> hält die Anzeige von <InlineMath math="12{,}5\text{ V}" /> für die EMK, doch **diese Anzeige wurde vom Ladestrom angehoben**.
+- <InlineMath math="14{,}5\text{ V}" /> geht von den <InlineMath math="12{,}0\text{ V}" /> der Batterie aus statt von den <InlineMath math="12{,}5\text{ V}" /> an den Klemmen.
+- <InlineMath math="240\text{ W}" /> multipliziert die EMK mit dem Strom und zählt die Wärme in der Batterie mit.
+
+# Antwort
+
+Der Innenwiderstand der Batterie beträgt **<InlineMath math="0{,}10\,\Omega" />, die EMK des Ladegeräts <InlineMath math="15{,}0\text{ V}" />, und die Batterie liefert höchstens <InlineMath math="200\text{ W}" /> an den Wechselrichter**.

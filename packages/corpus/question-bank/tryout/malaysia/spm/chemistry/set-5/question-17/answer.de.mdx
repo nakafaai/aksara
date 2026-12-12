@@ -1,21 +1,64 @@
-# Der Temperaturanstieg gibt die Enthalpieänderung, und warme Flüssigkeit schrumpft beim Abkühlen
+# Gegeben
 
-Das Wasser wird warm, also setzt das Lösen Wärme frei und **die Enthalpieänderung ist negativ**. Eine Flüssigkeit zieht sich beim Abkühlen zusammen, also enthält ein warm bis zur Marke gefüllter Kolben kalt weniger als <InlineMath math="250\text{ cm}^3" />. Dieselben <InlineMath math="0{,}100\text{ mol}" /> in weniger Volumen sind konzentrierter.
+Ein Teil der Natronlauge in einer offenen Flasche hat Kohlenstoffdioxid aufgenommen. **Eine Probe von <InlineMath math="25{,}0\text{ cm}^3" /> wird mit Salzsäure der Konzentration <InlineMath math="0{,}100\text{ mol dm}^{-3}" /> titriert**, mit zwei Indikatoren.
 
-<Mermaid
-  title={<>Warum der warme Kolben eine stärkere Lösung gibt</>}
-  description={<>Warm gefüllt, zieht sich die Lösung beim Abkühlen zusammen, also steckt dieselbe Stoffmenge in weniger als <InlineMath math="250\text{ cm}^3" />.</>}
-  chart={"flowchart LR\n  W[\"Warm bis zur Marke gefüllt\"] --> C[\"Kühlt ab und zieht sich zusammen\"]\n  C --> V[\"Volumen unter 250 cm3\"]\n  V --> H[\"Gleiche Stoffmenge in weniger Volumen: über 0,400 mol dm-3\"]"}
-/>
+- **Phenolphthalein** schlägt um, sobald das Hydroxid neutralisiert und das Carbonat zu Hydrogencarbonat geworden ist. Bürette von <InlineMath math="0{,}50" /> auf <InlineMath math="22{,}50\text{ cm}^3" />.
+- **Methylorange** schlägt um, sobald das Hydrogencarbonat zu Kohlenstoffdioxid geworden ist. Bürette von <InlineMath math="22{,}50" /> auf <InlineMath math="25{,}50\text{ cm}^3" />.
+- Molares Volumen bei Raumbedingungen: <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Gesucht
+
+Die Konzentration an Natriumcarbonat in der Flasche, die Konzentration des übrigen Natriumhydroxids und das Volumen Kohlenstoffdioxid bei Raumbedingungen, das jeder <InlineMath math="\text{dm}^3" /> der Lösung aufgenommen hat.
+
+# Lösung
+
+Stell dir einen Zug mit zwei Halten vor. Fahrgäste mit einer Karte für einen Halt steigen am ersten Halt alle aus, Fahrgäste mit einer Karte für zwei Halte bekommen dort nur einen Stempel. Am zweiten Halt **sitzen nur noch die Fahrgäste für zwei Halte im Zug**, also zählt dieser Halt genau sie. Die Carbonationen sind diese Fahrgäste.
+
+> Bei einer Titration mit zwei Indikatoren zählt das zweite Titrationsvolumen allein das Carbonat, das erste dagegen das Hydroxid plus ein Wasserstoffion für jedes Carbonation.
+
+## Die Bürette zweimal ablesen
+
+Jedes Titrationsvolumen läuft ab seinem eigenen Startwert, also **beginnt das zweite bei <InlineMath math="22{,}50\text{ cm}^3" /> und nicht bei null**:
 
 <BlockMath math="\begin{aligned}
-Q&=100\times4{,}2\times10{,}6=4452\text{ J}=4{,}452\text{ kJ}\\
-n(\text{NaOH})&=\tfrac{4{,}00}{40}=0{,}100\text{ mol}\\
-\Delta H&=-\tfrac{4{,}452}{0{,}100}=-44{,}5\text{ kJ mol}^{-1}
+V_1&=22{,}50-0{,}50=22{,}00\text{ cm}^3\\
+V_2&=25{,}50-22{,}50=3{,}00\text{ cm}^3
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Das zweite Volumen zählt das Carbonat
 
-- Ein Temperaturanstieg heißt, Wärme wird frei, also ist das Vorzeichen negativ, nicht positiv.
-- Eine verdünntere Lösung bräuchte mehr Volumen. **Abkühlen lässt die Flüssigkeit schrumpfen**.
-- <InlineMath math="-4{,}45\text{ kJ mol}^{-1}" /> teilt durch <InlineMath math="1{,}00\text{ mol}" /> statt <InlineMath math="0{,}100\text{ mol}" />, und das Volumen im Kolben hängt sehr wohl von der Temperatur ab.
+Nach dem Umschlag von Phenolphthalein ist jedes Carbonation zu einem Hydrogencarbonation geworden, und **jedes braucht genau ein weiteres Wasserstoffion**. Das Diagramm unten zeigt den pH-Wert der Probe beim Zutropfen der Säure. Vergleich den Abstand zwischen den beiden steilen Abfällen mit dem Volumen vor dem ersten Abfall.
+
+<Chart
+  title={<>pH-Wert der Probe beim Zutropfen der Säure</>}
+  description={<>Der erste Abfall bei etwa <InlineMath math="22{,}0\text{ cm}^3" /> ist der Umschlag von Phenolphthalein, der zweite bei etwa <InlineMath math="25{,}0\text{ cm}^3" /> der von Methylorange.</>}
+  categories={["0 cm³", "4 cm³", "8 cm³", "12 cm³", "16 cm³", "20 cm³", "21 cm³", "22 cm³", "23 cm³", "24 cm³", "25 cm³", "26 cm³", "28 cm³"]}
+  series={[
+    { label: "pH-Wert", mark: "line", values: [12.88, 12.71, 12.52, 12.28, 11.88, 10.53, 10.0, 8.33, 6.65, 6.05, 4.29, 2.71, 2.25] },
+  ]}
+  valueLabel="pH-Wert"
+/>
+
+Die beiden Abfälle liegen bei etwa <InlineMath math="22" /> und <InlineMath math="25\text{ cm}^3" />, also gehört das kurze Stück von <InlineMath math="3\text{ cm}^3" /> dazwischen allein dem Hydrogencarbonat.
+
+## Die zwei Aufgaben des ersten Volumens trennen
+
+**Das erste Volumen erledigt zwei Aufgaben zugleich**, es neutralisiert das Hydroxid und macht Carbonat zu Hydrogencarbonat. Zieh den Carbonatanteil ab und rechne dann jede Stoffmenge in eine Konzentration um:
+
+<BlockMath math="\begin{aligned}
+n(\text{CO}_3^{\,2-})&=0{,}100\times3{,}00=0{,}300\text{ mmol}\ \Rightarrow\ c=\tfrac{0{,}300}{25{,}0}=0{,}0120\text{ mol dm}^{-3}\\
+n(\text{OH}^-)&=0{,}100\times22{,}00-0{,}300=1{,}90\text{ mmol}\ \Rightarrow\ c=\tfrac{1{,}90}{25{,}0}=0{,}0760\text{ mol dm}^{-3}\\
+V(\text{CO}_2)&=0{,}0120\times24\,000=288\text{ cm}^3
+\end{aligned}" />
+
+Jedes Carbonation entstand aus einem Kohlenstoffdioxidmolekül, also hat jeder <InlineMath math="\text{dm}^3" /> der Lösung <InlineMath math="0{,}0120\text{ mol}" /> des Gases aufgenommen.
+
+## Falsch aufgeteilte Volumen
+
+- <InlineMath math="0{,}0880\text{ mol dm}^{-3}" /> Hydroxid hält das ganze erste Volumen für Hydroxid und vergisst, dass **auch das Carbonat dort ein Wasserstoffion aufnahm**.
+- <InlineMath math="0{,}0640\text{ mol dm}^{-3}" /> zieht das Carbonat zweimal vom ersten Volumen ab, als kämen beide seiner Wasserstoffionen vor dem Umschlag von Phenolphthalein.
+- <InlineMath math="0{,}00600\text{ mol dm}^{-3}" /> mit <InlineMath math="144\text{ cm}^3" /> halbiert das zweite Volumen, als lägen **beide Carbonatschritte nach dem ersten Farbumschlag**.
+
+# Antwort
+
+Die Flasche enthält **<InlineMath math="0{,}0120\text{ mol dm}^{-3}" /> Natriumcarbonat** und **<InlineMath math="0{,}0760\text{ mol dm}^{-3}" /> Natriumhydroxid**, und jeder <InlineMath math="\text{dm}^3" /> hat **<InlineMath math="288\text{ cm}^3" /> Kohlenstoffdioxid** aufgenommen.

@@ -23,7 +23,16 @@ Matriks kompleks <InlineMath math="A \in \mathbb{C}^{n \times n}" /> dipanggil n
 
 Syarat algebra ini menjadikan ruang eigen bagi nilai eigen yang berbeza saling ortogon. Atas <InlineMath math="\mathbb{C}" />, syarat ini juga membolehkan pempenjuruan uniter.
 
-Uji kenormalan dengan mengira <InlineMath math="\|A^HA-AA^H\|_F" />. Matriks simetri <InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dan putaran <InlineMath math="\begin{pmatrix}0&-1\\1&0\end{pmatrix}" /> memberikan <InlineMath math="0" />. Ricih <InlineMath math="\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> pula memberikan <InlineMath math="A^TA-AA^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />, jadi jurangnya ialah <InlineMath math="\sqrt2" /> dan matriks itu tidak normal.
+> Anggap sifat normal sebagai semakan kekemasan geometri matriks: apabila <InlineMath math="A" /> dan <InlineMath math="A^H" /> kalis tukar tertib, regangan dan putaran berlaku sepanjang paksi yang saling berserenjang tanpa ricih tersembunyi.
+
+Uji kenormalan dengan mengira jurang norma Frobenius <InlineMath math="\|A^HA-AA^H\|_F" /> bagi tiga matriks ujian ini:
+
+<MathContainer>
+<BlockMath math="A_{\text{sim}}=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A_{\text{put}}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad A_{\text{ricih}}=\begin{pmatrix}1&1\\0&1\end{pmatrix}" />
+<BlockMath math="A_{\text{ricih}}^T A_{\text{ricih}}-A_{\text{ricih}}A_{\text{ricih}}^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />
+</MathContainer>
+
+Matriks simetri dan putaran kedua-duanya memberikan jurang <InlineMath math="0" />. Ricih meninggalkan perbezaan bukan sifar bernorma <InlineMath math="\sqrt2" />, jadi ia gagal ujian kenormalan.
 
 <BarChart
   title={<>Sejauh mana <InlineMath math="A^HA" /> berbeza daripada <InlineMath math="AA^H" /></>}
@@ -36,6 +45,8 @@ Uji kenormalan dengan mengira <InlineMath math="\|A^HA-AA^H\|_F" />. Matriks sim
   ]}
   chartConfig={{ value: { label: "Jurang norma Frobenius", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Hanya matriks ricih yang naik melebihi sifar sehingga ketinggian <InlineMath math="\sqrt2" />. Dua bar sifar itu mengesahkan bahawa simetri dan putaran tulen tergolong dalam keluarga normal, manakala ricih merosakkan sifat kalis tukar tertib dengan transposnya.
 
 ## Sifat Istimewa Ruang Eigen Matriks Normal
 
@@ -65,7 +76,11 @@ Identiti ini juga membuktikan keortogonan. Jika <InlineMath math="Av=\lambda v" 
 <BlockMath math="=\overline{\mu}v^Hw\qquad\Longrightarrow\qquad v^Hw=0" />
 </MathContainer>
 
-Matriks simetri <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" /> ini normal. Nilai eigen <InlineMath math="4" /> dan <InlineMath math="2" /> berbeza, jadi ruang eigennya mesti berserenjang: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> memenuhi <InlineMath math="u_1^Tu_2=0" />. Selepas dinormalkan, kedua-duanya sudah pun membentuk asas ortonormal.
+Ambil contoh matriks simetri nyata yang terus memenuhi sifat normal:
+
+<BlockMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" />
+
+Nilai eigen <InlineMath math="4" /> dan <InlineMath math="2" /> berbeza, jadi ruang eigennya mesti berserenjang: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> memenuhi <InlineMath math="u_1^Tu_2=0" />. Selepas dinormalkan, kedua-duanya sudah pun membentuk asas ortonormal.
 
 <MathVisual
   title={<>Ruang eigen bagi <InlineMath math="4" /> dan <InlineMath math="2" /> saling berserenjang</>}
@@ -91,6 +106,8 @@ Matriks simetri <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" /> ini
     "second-image": <InlineMath math="Au_2=2u_2" />,
   }}
 />
+
+Segi empat sudut kelabu itu menunjukkan kesan geometri nilai eigen berbeza pada matriks normal: <InlineMath math="u_1" /> dan <InlineMath math="u_2" /> bertemu tepat pada <InlineMath math="90^\circ" />, lalu <InlineMath math="A" /> menskalakan setiap vektor unit secara terus sepanjang sinarnya sendiri dengan faktor <InlineMath math="4" /> dan <InlineMath math="2" />.
 
 ## Matriks Hermitian dan Uniter sebagai Contoh Matriks Normal
 
@@ -125,7 +142,9 @@ Vektor-vektor ini **ortonormal kerana** <InlineMath math="u_1^Hu_3=0" /> dan ked
 
 ### Matriks Uniter dan Nilai Eigen pada Bulatan Unit
 
-Matriks uniter mempunyai sifat <InlineMath math="A^H = A^{-1}" />. Untuk membuktikan bahawa matriks uniter juga normal, kita gantikan sifat ini ke dalam definisi dan dapat <InlineMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />.
+Matriks uniter mempunyai sifat <InlineMath math="A^H = A^{-1}" />. Menggantikannya ke dalam syarat kenormalan terus membuktikan bahawa setiap matriks uniter kalis tukar tertib dengan adjoinnya:
+
+<BlockMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />
 
 Nilai eigen matriks uniter mempunyai magnitud <InlineMath math="1" />, jadi nilai-nilai itu terletak pada **bulatan unit** dalam satah kompleks. Jika <InlineMath math="Av=\lambda v" /> dengan <InlineMath math="v\neq0" />, keuniteran mengekalkan norma:
 
@@ -166,3 +185,5 @@ Satah kompleks di bawah menunjukkan kedudukan nilai eigen bagi dua keluarga matr
     "down": <InlineMath math="e^{-i\pi/3}" />,
   }}
 />
+
+Perhatikan dua rumah geometri yang berbeza dalam satah kompleks ini: sifat Hermitian mengunci nilai eigen pada paksi nyata, manakala sifat uniter menguncinya pada bulatan unit. Matriks yang sekaligus Hermitian dan uniter hanya boleh meletakkan nilai eigennya pada <InlineMath math="1" /> atau <InlineMath math="-1" />, iaitu titik persilangan kedua-dua set itu.

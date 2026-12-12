@@ -1,26 +1,20 @@
-# Richtung des Unterschieds und gleiche Einheiten
+# Gegeben
 
-Es gibt zwei Entscheidungen. Erstens drückt das Gas das Wasser in seinem Schenkel **nach unten**, der Gasdruck liegt also um den Druck einer <InlineMath math="27{,}2\text{ cm}" /> hohen Wassersäule über dem Luftdruck. Zweitens musst du die Wassersäule in cm Hg umrechnen, bevor du sie zu <InlineMath math="76\text{ cm Hg}" /> addierst. Säulen mit gleichem Druck verhalten sich umgekehrt wie ihre Dichten.
+Ein Wassermanometer hängt mit einem Schenkel an einer Gasleitung, der andere ist zur Luft offen. Der **Wasserstand auf der Gasseite liegt <InlineMath math="27{,}2\text{ cm}" /> tiefer** als im offenen Schenkel. Der Luftdruck beträgt <InlineMath math="76\text{ cm Hg}" />, die Dichten von Wasser und Quecksilber sind <InlineMath math="1{,}0\text{ g cm}^{-3}" /> und <InlineMath math="13{,}6\text{ g cm}^{-3}" />.
 
-Ändere im Labor den Höhenunterschied. Eine Wassersäule ist <InlineMath math="13{,}6" />-mal so hoch wie eine Quecksilbersäule mit demselben Druck, also sind <InlineMath math="27{,}2\text{ cm}" /> Wasser nur <InlineMath math="2{,}0\text{ cm Hg}" />.
+# Gesucht
 
-<ManometerLab
-  title={<>Das Wassermanometer an der Gasleitung</>}
-  description={<>Die Gasseite steht <InlineMath math="27{,}2\text{ cm}" /> tiefer, bei einem Luftdruck von <InlineMath math="76\text{ cm Hg}" />.</>}
-  labels={{
-    difference: <>Höhenunterschied</>,
-    differenceName: "Höhenunterschied",
-    excess: <>Überdruck des Gases</>,
-    gas: <>Gasdruck</>,
-    viewLabel: "Ein U-Rohr-Manometer an einer Gasleitung",
-  }}
-  atmosphere={76}
-  difference={27.2}
-  liquidDensity={1}
-  referenceDensity={13.6}
-/>
+Der Druck des Gases in Zentimetern Quecksilbersäule.
 
-Lies das Manometer als Gleichgewicht auf der unteren Höhe. Links drückt das Gas, rechts drücken die Luft und die zusätzliche Wassersäule, also muss das Gas um genau diese Säule stärker sein.
+# Lösung
+
+Blas vorsichtig in einen Schenkel eines U-Rohrs mit Wasser, und das Wasser auf deiner Seite wird **nach unten gedrückt**, während es auf der anderen Seite steigt. Je stärker du bläst, desto größer der Unterschied. Die Gasleitung macht mit dem Manometer genau dasselbe.
+
+> Ein tieferer Flüssigkeitsstand auf der Gasseite bedeutet, dass der Gasdruck um den Druck der zusätzlichen Säule über dem Luftdruck liegt.
+
+## Welche Seite stärker drückt
+
+Lies das Manometer als Gleichgewicht auf der Höhe der tieferen Oberfläche. Die Zeichnung unten markiert diese Höhe, vergleiche also, was auf jeder Seite von oben drückt.
 
 <MathVisual
   title={<>Druckgleichgewicht auf der unteren Höhe</>}
@@ -55,15 +49,44 @@ Lies das Manometer als Gleichgewicht auf der unteren Höhe. Links drückt das Ga
   }}
 />
 
+Links drückt nur das Gas. Rechts drücken die Luft und **eine <InlineMath math="27{,}2\text{ cm}" /> hohe Wassersäule** zusammen, also muss der Gasdruck um genau diese Säule über dem Luftdruck liegen.
+
+## Von Wasser auf Quecksilber umrechnen
+
+Säulen mit gleichem Druck verhalten sich umgekehrt wie die Dichten ihrer Flüssigkeiten, eine Wassersäule ist also **<InlineMath math="13{,}6" />-mal so hoch** wie eine Quecksilbersäule mit demselben Druck. Rechne die Wassersäule zuerst um und addiere sie dann zum Luftdruck.
+
 <BlockMath math="\begin{aligned}
-h_{\text{Hg}}&=27{,}2\times\frac{1{,}0}{13{,}6}=2{,}0\text{ cm Hg}\\
+h_{\text{Hg}}\rho_{\text{Hg}}&=h_{\text{W}}\rho_{\text{W}}\\
+h_{\text{Hg}}&=\frac{27{,}2\times1{,}0}{13{,}6}=2{,}0\text{ cm Hg}\\
 p_{\text{Gas}}&=76+2{,}0=78\text{ cm Hg}
 \end{aligned}" />
 
-Der Gasdruck beträgt also <InlineMath math="78\text{ cm Hg}" />.
+Ändere im Labor unten den Höhenunterschied und beobachte den Überdruck des Gases.
 
-# Warum die anderen Antworten falsch sind
+<ManometerLab
+  title={<>Das Wassermanometer an der Gasleitung</>}
+  description={<>Die Gasseite steht <InlineMath math="27{,}2\text{ cm}" /> tiefer, bei einem Luftdruck von <InlineMath math="76\text{ cm Hg}" />.</>}
+  labels={{
+    difference: <>Höhenunterschied</>,
+    differenceName: "Höhenunterschied",
+    excess: <>Überdruck des Gases</>,
+    gas: <>Gasdruck</>,
+    viewLabel: "Ein U-Rohr-Manometer an einer Gasleitung",
+  }}
+  atmosphere={76}
+  difference={27.2}
+  liquidDensity={1}
+  referenceDensity={13.6}
+/>
 
-- <InlineMath math="74\text{ cm Hg}" /> zieht den Unterschied ab, doch ein tieferer Wasserstand auf der Gasseite heißt **größerer Gasdruck**.
-- <InlineMath math="103{,}2\text{ cm Hg}" /> addiert Zentimeter Wasser zu Zentimetern Quecksilber ohne Umrechnung.
+Bei <InlineMath math="27{,}2\text{ cm}" /> Unterschied beträgt der Überdruck **nur <InlineMath math="2{,}0\text{ cm Hg}" />**, der Gasdruck also <InlineMath math="78\text{ cm Hg}" />.
+
+## Das Manometer falsch gelesen
+
+- <InlineMath math="74\text{ cm Hg}" /> zieht den Unterschied ab, doch ein tieferer Wasserstand auf der Gasseite heißt **größerer Gasdruck** als der Luftdruck.
+- <InlineMath math="103{,}2\text{ cm Hg}" /> addiert <InlineMath math="27{,}2" /> Zentimeter Wasser zu <InlineMath math="76" /> Zentimetern Quecksilber ohne Umrechnung.
 - <InlineMath math="76\text{ cm Hg}" /> nimmt Luftdruck im Gas an, obwohl die Stände in beiden Schenkeln verschieden sind.
+
+# Antwort
+
+Der Druck des Gases beträgt **<InlineMath math="78\text{ cm Hg}" />, also <InlineMath math="2{,}0\text{ cm Hg}" /> mehr als der Luftdruck**.

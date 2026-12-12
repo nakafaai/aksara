@@ -7,41 +7,46 @@ export const metadata = {
     subject: "Metode Linear AI",
 };
 
-## Menurunkan Polinomial dari Persamaan Matriks
+## Dari Nilai Eigen ke Polinom
 
 Sebuah nilai eigen <InlineMath math="\lambda" /> dari matriks persegi <InlineMath math="A" /> memiliki vektor eigen tak nol <InlineMath math="v" /> yang memenuhi
 
 <BlockMath math="Av=\lambda v" />
 
-Dengan menyusun ulang persamaan, kita memperoleh <InlineMath math="(A-\lambda I)v=0" />. Solusi tak nol ada tepat ketika <InlineMath math="A-\lambda I" /> singular, sehingga <Highlight>determinannya harus nol</Highlight>. Polinom karakteristik mencatat syarat ini untuk semua skalar yang mungkin sekaligus.
+Saat persamaan disusun ulang menjadi <InlineMath math="(A-\lambda I)v=0" />, solusi tak nol hanya muncul bila <InlineMath math="A-\lambda I" /> singular, sehingga <Highlight>determinannya harus nol</Highlight>. Setiap nilai eigen <InlineMath math="\lambda\in\mathbb{K}" /> lalu memenuhi **persamaan karakteristik**:
 
-Misalkan <InlineMath math="A \in \mathbb{K}^{n \times n}" />. Kita dapat membentuk fungsi khusus:
+<BlockMath math="\det(A - \lambda \cdot I) = 0" />
+
+Untuk mencatat syarat ini bagi semua skalar <InlineMath math="t\in\mathbb{K}" /> sekaligus, bentuk **polinomial karakteristik** berderajat <InlineMath math="n" /> dari <InlineMath math="A \in \mathbb{K}^{n \times n}" />:
 
 <MathContainer>
 <BlockMath math="\chi_A(t) = \det(A - t \cdot I)" />
 <BlockMath math="\begin{aligned} \chi_A(t) &amp;= a_n \cdot t^n + a_{n-1} \cdot t^{n-1} \\ &amp;\quad{}+ \cdots + a_1 t + a_0 \end{aligned}" />
 </MathContainer>
 
-Polinom berderajat <InlineMath math="n" /> dalam <InlineMath math="t" /> dengan koefisien <InlineMath math="a_0,\ldots,a_n\in\mathbb{K}" /> ini disebut **polinom karakteristik** dari <InlineMath math="A" />. Polinom karakteristik ditulis dengan konvensi <InlineMath math="\det(A-tI)" />. Konvensi <InlineMath math="\det(tI-A)" /> juga sering digunakan. Kedua polinom hanya berbeda dengan faktor <InlineMath math="(-1)^n" />, sehingga akar kedua polinom tetap sama.
+Nilai eigen <InlineMath math="A" /> adalah akar dari <InlineMath math="\chi_A(t)" />. Di sini kita memakai konvensi <InlineMath math="\det(A-tI)" />. Konvensi <InlineMath math="\det(tI-A)" /> hanya berbeda faktor <InlineMath math="(-1)^n" />, sehingga akar keduanya tetap sama.
 
-## Jejak Matriks dan Koefisien Polinomial
+## Jejak dan Koefisien Polinom
 
-Misalkan <InlineMath math="A \in \mathbb{K}^{n \times n}" /> adalah matriks persegi. **Jejak** dari <InlineMath math="A" /> adalah jumlah dari elemen-elemen diagonal:
+Misalkan <InlineMath math="A \in \mathbb{K}^{n \times n}" /> adalah matriks persegi. **Jejak** dari <InlineMath math="A" /> adalah jumlah elemen diagonalnya:
 
 <BlockMath math="\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}" />
 
-Jejak matriks memiliki hubungan erat dengan koefisien polinomial karakteristik.
-
-Dalam polinomial karakteristik <InlineMath math="\chi_A(t)" /> dari <InlineMath math="A" />, koefisien-koefisiennya memiliki makna khusus:
+Pada polinomial karakteristik <InlineMath math="\chi_A(t)" />, koefisien tertinggi, kedua tertinggi, dan suku konstanta menyimpan invarian tetap matriks:
 
 <BlockMath math="\begin{aligned} &amp;a_n = (-1)^n, \\ &amp;a_{n-1} = (-1)^{n-1}\operatorname{tr}(A), \\ &amp;a_0 = \det A \end{aligned}" />
 
-Ini berarti:
+Artinya:
 - Koefisien tertinggi selalu <InlineMath math="(-1)^n" />
-- Koefisien kedua tertinggi terkait dengan jejak matriks
+- Koefisien kedua tertinggi memuat jejak matriks
 - **Suku konstanta** adalah determinan matriks
 
-Untuk matriks <InlineMath math="2\times2" />, <InlineMath math="\chi_A(t)=t^2-(\operatorname{tr}A)\,t+\det A" />. Dengan <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, jejaknya <InlineMath math="4" /> dan determinannya <InlineMath math="3" />, jadi <InlineMath math="\chi_A(t)=t^2-4t+3=(t-1)(t-3)" />.
+Untuk matriks <InlineMath math="2\times2" />, kamu bisa membaca jejak dan determinan langsung dari polinom kuadratnya. Matriks dengan jejak <InlineMath math="4" /> dan determinan <InlineMath math="3" /> berikut memberi:
+
+<MathContainer>
+<BlockMath math="\chi_A(t)=t^2-(\operatorname{tr}A)\,t+\det A" />
+<BlockMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad \chi_A(t)=t^2-4t+3=(t-1)(t-3)" />
+</MathContainer>
 
 <MathVisual
   title={<>Parabola <InlineMath math="\chi_A(t)=t^2-4t+3" /></>}
@@ -68,27 +73,25 @@ Untuk matriks <InlineMath math="2\times2" />, <InlineMath math="\chi_A(t)=t^2-(\
   }}
 />
 
-## Nilai Eigen sebagai Akar Polinomial
+Parabola ini merangkum ketiga invarian sekaligus: titik potong tegak kuning membaca <InlineMath math="\det A=3" />, puncak abu-abu berdiri tepat di tengah kedua akar pada setengah jejak <InlineMath math="t=2" />, dan kedua titik potong magenta mengunci nilai eigen <InlineMath math="1" /> serta <InlineMath math="3" />.
 
-Nilai <InlineMath math="\lambda \in \mathbb{K}" /> merupakan nilai eigen dari <InlineMath math="A" /> jika dan hanya jika <InlineMath math="\det(A - \lambda \cdot I) = 0" />.
+## Multiplisitas Nilai Eigen
 
-Jadi, nilai eigen merupakan **akar dari polinomial karakteristik**.
+Ketika sebuah nilai eigen <InlineMath math="\lambda" /> muncul berulang sebagai akar <InlineMath math="\chi_A(t)" />, **multiplisitas aljabar** <InlineMath math="\mu_A(\lambda)" /> menghitung berapa kali faktor <InlineMath math="(t-\lambda)" /> membagi polinomnya.
 
-Untuk <InlineMath math="t \in \mathbb{K}" />, perhatikan persamaan berikut.
+Sementara itu, multiplisitas geometrik <InlineMath math="\dim\operatorname{Eig}_A(\lambda)" /> menghitung banyaknya vektor eigen bebas linear dalam ruang eigen. Kedua ukuran ini selalu memenuhi batas
 
-<BlockMath math="\det(A - t \cdot I) = 0" />
+<BlockMath math="1 \leq \dim \operatorname{Eig}_A(\lambda) \leq \mu_A(\lambda) \leq n" />
 
-Persamaan ini disebut **persamaan karakteristik** dari <InlineMath math="A" />.
+> Multiplisitas geometrik setiap nilai eigen selalu lebih kecil atau sama dengan multiplisitas aljabarnya.
 
-## Multiplisitas Aljabar
+Bentuk Jordan memperlihatkan bahwa setiap vektor eigen bebas memerlukan setidaknya satu blok Jordan, sehingga jumlah vektor eigen bebas tidak pernah melampaui multiplisitas aljabar akarnya.
 
-Sekarang, bagaimana jika sebuah nilai eigen muncul beberapa kali sebagai akar polinomial karakteristik? Misalkan <InlineMath math="A \in \mathbb{K}^{n \times n}" /> dan <InlineMath math="\lambda \in \mathbb{K}" />. Multiplisitas dari akar <InlineMath math="t = \lambda" /> dari polinomial karakteristik <InlineMath math="\chi_A(t)" /> disebut **multiplisitas aljabar** <InlineMath math="\mu_A(\lambda)" /> dari nilai eigen <InlineMath math="\lambda" /> dari <InlineMath math="A" />. Kita katakan <InlineMath math="\lambda" /> adalah nilai eigen dengan multiplisitas <InlineMath math="\mu_A(\lambda)" /> dari <InlineMath math="A" />.
+Tiga matriks <InlineMath math="2\times2" /> berjejak <InlineMath math="4" /> dengan determinan <InlineMath math="3" />, <InlineMath math="4" />, dan <InlineMath math="5" /> memperlihatkan ketiga jenis akar yang mungkin:
 
-Untuk setiap nilai eigen <InlineMath math="\lambda" />, **multiplisitas aljabarnya memenuhi**
+<BlockMath math="A_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A_2=\begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad A_3=\begin{pmatrix}2&-1\\1&2\end{pmatrix}" />
 
-<BlockMath math="1 \leq \mu_A(\lambda) \leq n" />
-
-Tiga matriks <InlineMath math="2\times2" /> dengan jejak <InlineMath math="4" /> tetapi determinan <InlineMath math="3" />, <InlineMath math="4" />, dan <InlineMath math="5" /> memberi tiga bentuk akar. <InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> punya dua akar sederhana, <InlineMath math="\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> punya akar <InlineMath math="2" /> dengan multiplisitas aljabar <InlineMath math="2" />, dan <InlineMath math="\begin{pmatrix}2&-1\\1&2\end{pmatrix}" /> punya akar kompleks <InlineMath math="2\pm i" />.
+Di sini <InlineMath math="A_1" /> punya dua akar real sederhana, <InlineMath math="A_2" /> punya akar ganda <InlineMath math="2" /> dengan <InlineMath math="\mu_{A_2}(2)=2" />, dan <InlineMath math="A_3" /> punya pasangan kompleks konjugat <InlineMath math="2\pm i" />.
 
 <MathVisual
   title={<>Akar sederhana, akar ganda, dan tanpa akar real</>}
@@ -112,21 +115,11 @@ Tiga matriks <InlineMath math="2\times2" /> dengan jejak <InlineMath math="4" />
   }}
 />
 
-## Hubungan Multiplisitas Geometrik dan Aljabar
+Menaikkan <InlineMath math="\det A" /> dari <InlineMath math="3" /> ke <InlineMath math="4" /> lalu <InlineMath math="5" /> menggeser seluruh parabola lurus ke atas tanpa memindahkan sumbu simetrinya di <InlineMath math="t=2" />. Tepat saat puncaknya menyentuh sumbu (<InlineMath math="\det A=4" />), kedua akar menyatu menjadi akar ganda, dan dorongan lebih tinggi lagi mengubah nilai eigennya menjadi kompleks.
 
-Multiplisitas geometrik dan aljabar memenuhi batas berikut.
+## Menghitung Polinom Matriks
 
-Untuk nilai eigen <InlineMath math="\lambda" /> dari <InlineMath math="A \in \mathbb{K}^{n \times n}" />, multiplisitas geometrik dan aljabarnya memenuhi
-
-<BlockMath math="1 \leq \dim \operatorname{Eig}_A(\lambda) \leq \mu_A(\lambda) \leq n" />
-
-> Multiplisitas geometrik setiap nilai eigen selalu lebih kecil atau sama dengan multiplisitas aljabarnya.
-
-Multiplisitas geometrik **menghitung banyaknya vektor eigen bebas** dalam ruang eigen, sedangkan multiplisitas aljabar menghitung berapa kali akar tersebut muncul dalam polinom karakteristik. Bentuk Jordan menunjukkan bahwa setiap vektor eigen bebas memerlukan setidaknya satu blok Jordan, sehingga jumlah geometrik tidak dapat melebihi jumlah aljabar.
-
-## Menghitung Polinomial Karakteristik
-
-Definisi polinomial karakteristik sekarang dipakai pada matriks konkret, dan **hubungan antarkoefisien** berfungsi sebagai pemeriksa hasil. Ikuti setiap langkah determinan, lalu bandingkan akar yang diperoleh dengan trace dan determinan untuk memastikan polinomialnya benar.
+Sekarang terapkan definisi ini pada matriks konkret dan pakai **hubungan antarkoefisien** sebagai cek hitungan. Ikuti ekspansi determinannya langkah demi langkah, lalu cocokkan akar hasil akhirnya dengan jejak dan determinan.
 
 ### Matriks Orde Tiga
 
@@ -143,20 +136,20 @@ Polinomial karakteristiknya adalah:
 <BlockMath math="= -t^3 + 4t^2 - 4t - 26" />
 </MathContainer>
 
-Untuk <InlineMath math="\mathbb{K} = \mathbb{R}" />, <InlineMath math="\chi_A(t)" /> hanya memiliki akar <InlineMath math="\lambda_1 \approx -1{,}8003" /> dengan multiplisitas aljabar <InlineMath math="\mu_A(\lambda_1) = 1" />.
+Pada <InlineMath math="\mathbb{R}" />, <InlineMath math="\chi_A(t)" /> hanya memiliki satu akar real <InlineMath math="\lambda_1 \approx -1{,}8003" /> dengan <InlineMath math="\mu_A(\lambda_1) = 1" />. Pada <InlineMath math="\mathbb{C}" />, polinomnya terurai penuh menjadi tiga akar berbeda yang masing-masing bermultiplisitas aljabar <InlineMath math="1" />:
 
-Untuk <InlineMath math="\mathbb{K} = \mathbb{C}" />, <InlineMath math="\chi_A(t)" /> memiliki akar <InlineMath math="\lambda_1 \approx -1{,}8003" />, <InlineMath math="\lambda_2 \approx 2{,}9001 + 2{,}4559i" />, dan <InlineMath math="\lambda_3 \approx 2{,}9001 - 2{,}4559i" /> dengan multiplisitas aljabar masing-masing <InlineMath math="\mu_A(\lambda_1) = \mu_A(\lambda_2) = \mu_A(\lambda_3) = 1" />.
+<BlockMath math="\lambda_1 \approx -1{,}8003,\qquad \lambda_2 \approx 2{,}9001 + 2{,}4559i,\qquad \lambda_3 \approx 2{,}9001 - 2{,}4559i" />
 
-Akar tersebut lolos dua pemeriksaan berguna: jumlahnya sama dengan jejak matriks, sedangkan hasil kalinya sama dengan determinan.
+Ketiga akar ini lolos dua pemeriksaan berguna: jumlahnya sama dengan jejak matriks, sedangkan hasil kalinya sama dengan determinan.
 
 <MathContainer>
 <BlockMath math="\lambda_1+\lambda_2+\lambda_3=4=\operatorname{tr}(A)" />
 <BlockMath math="\lambda_1\lambda_2\lambda_3=-26=\det(A)" />
 </MathContainer>
 
-### Nilai Eigen Berulang pada Matriks Segitiga Atas
+### Akar Diagonal Berulang
 
-Matriks ini punya **dua entri diagonal yang sama**, yaitu <InlineMath math="1" />:
+Matriks segitiga atas ini punya **dua entri diagonal yang sama**, yaitu <InlineMath math="1" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}" />
 
@@ -168,65 +161,28 @@ Polinomial karakteristiknya adalah:
 <BlockMath math="= t^2 - 2 \cdot t + 1" />
 </MathContainer>
 
-Matriks ini memiliki akar <InlineMath math="\lambda = 1" /> dengan multiplisitas aljabar <InlineMath math="\mu_A(1) = 2" />. <InlineMath math="\lambda = 1" /> adalah satu-satunya nilai eigen dari <InlineMath math="A" />.
+Matriks ini hanya punya satu akar <InlineMath math="\lambda = 1" /> dengan multiplisitas aljabar <InlineMath math="\mu_A(1) = 2" />.
 
 <BlockMath math="(A-I)\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2y\\0\end{pmatrix}=0\iff y=0,\qquad E_A(1)=\operatorname{span}\left\{\begin{pmatrix}1\\0\end{pmatrix}\right\}" />
 
 Ruang eigen berdimensi **satu**, meskipun akar polinomial muncul dua kali.
 
-## Polinomial Karakteristik Transformasi Geometrik
+## Polinom Pemetaan Bidang
 
-Perhitungan yang sama kini diterapkan pada pemetaan yang umum di <InlineMath math="\mathbb{R}^2" />, sehingga hasil aljabar dan **makna geometrisnya** muncul bersamaan. Rotasi, refleksi, peregangan, dan geseran masing-masing menghasilkan polinomial yang akarnya menjelaskan pengaruh pemetaan itu terhadap arah.
+Bandingkan empat pemetaan linear yang akrab di <InlineMath math="\mathbb{R}^2" /> agar rumus aljabar dan **makna geometrisnya** langsung terhubung.
 
-### Rotasi
+| Transformasi | Matriks <InlineMath math="A" /> | Polinom karakteristik <InlineMath math="\chi_A(t)" /> | Nilai eigen dan multiplisitas |
+|---|---|---|---|
+| Rotasi sebesar <InlineMath math="\alpha" /> | <InlineMath math="\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}" /> | <InlineMath math="t^2-2\cos(\alpha)\,t+1" /> | Real hanya bila <InlineMath math="\sin\alpha=0" /> (<InlineMath math="\lambda=\pm 1" />) |
+| Refleksi terhadap sumbu <InlineMath math="x" /> | <InlineMath math="\begin{pmatrix}1&0\\0&-1\end{pmatrix}" /> | <InlineMath math="t^2-1" /> | <InlineMath math="\lambda_1=1" />, <InlineMath math="\lambda_2=-1" />, masing-masing bermultiplisitas <InlineMath math="1" /> |
+| Peregangan sebesar <InlineMath math="s" /> | <InlineMath math="\begin{pmatrix}s&0\\0&s\end{pmatrix}" /> | <InlineMath math="(s-t)^2=t^2-2st+s^2" /> | <InlineMath math="\lambda=s" /> dengan <InlineMath math="\mu_A(s)=2" /> |
+| Geseran (<InlineMath math="s\neq 0" />) | <InlineMath math="\begin{pmatrix}1&s\\0&1\end{pmatrix}" /> | <InlineMath math="(1-t)^2=t^2-2t+1" /> | <InlineMath math="\lambda=1" /> dengan <InlineMath math="\mu_A(1)=2" /> |
 
-Rotasi dinyatakan oleh matriks:
+Pada rotasi, diskriminannya <InlineMath math="-4\sin^2(\alpha)" /> menjelaskan mengapa hampir tidak ada arah real yang tetap. Titik terendah tiap parabola rotasi berada di <InlineMath math="t=\cos\alpha" /> dengan ketinggian
 
-<BlockMath math="A = \begin{pmatrix} \cos(\alpha) & -\sin(\alpha) \\ \sin(\alpha) & \cos(\alpha) \end{pmatrix}" />
+<BlockMath math="\chi_A(\cos\alpha)=1-\cos^2\alpha=\sin^2\alpha" />
 
-Polinomial karakteristiknya adalah:
-
-<BlockMath math="\begin{aligned} \chi_A(t) &amp;= (\cos(\alpha) - t)^2 + \sin(\alpha)^2 \\ &amp;= t^2 - 2 \cdot \cos(\alpha) \cdot t + 1 \end{aligned}" />
-
-**Diskriminannya** adalah <InlineMath math="-4\sin^2(\alpha)" />. Akarnya real tepat ketika <InlineMath math="\sin(\alpha)=0" />, sehingga, dalam satu putaran penuh, <InlineMath math="\alpha\equiv0" /> atau <InlineMath math="\alpha\equiv\pi\pmod{2\pi}" />.
-
-### Refleksi
-
-Matriks **refleksi terhadap** sumbu <InlineMath math="x" /> adalah:
-
-<BlockMath math="A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}" />
-
-Polinomial karakteristiknya adalah:
-
-<BlockMath math="\chi_A(t) = (1-t) \cdot (-1-t) = t^2 - 1" />
-
-Nilai eigen adalah <InlineMath math="\lambda_1 = 1" /> dan <InlineMath math="\lambda_2 = -1" /> dengan <InlineMath math="\mu_A(1) = \mu_A(-1) = 1" />.
-
-### Peregangan
-
-**Matriks peregangan** adalah:
-
-<BlockMath math="A = \begin{pmatrix} s & 0 \\ 0 & s \end{pmatrix}" />
-
-Polinomial karakteristiknya adalah:
-
-<BlockMath math="\chi_A(t) = (s-t)^2 = t^2 - 2 \cdot s \cdot t + s^2" />
-
-Nilai eigen adalah <InlineMath math="\lambda = s" /> dengan <InlineMath math="\mu_A(s) = 2" />.
-
-### Geseran
-
-**Untuk geseran** dengan <InlineMath math="s \neq 0" />, matriksnya adalah:
-
-<BlockMath math="A = \begin{pmatrix} 1 & s \\ 0 & 1 \end{pmatrix}" />
-
-Polinomial karakteristiknya adalah:
-
-<BlockMath math="\chi_A(t) = (1-t)^2 = t^2 - 2 \cdot t + 1" />
-
-Nilai eigen adalah <InlineMath math="\lambda = 1" /> dengan <InlineMath math="\mu_A(1) = 2" />.
-
-Bandingkan kelima parabola di bawah, satu untuk setiap sudut rotasi. Titik terendah tiap parabola ada di <InlineMath math="t=\cos\alpha" /> dengan nilai <InlineMath math="1-\cos^2\alpha=\sin^2\alpha" />. Hanya untuk <InlineMath math="\alpha=0" /> dan <InlineMath math="\alpha=\pi" /> nilai itu nol, sehingga parabolanya menyentuh sumbu <InlineMath math="t" /> di <InlineMath math="t=1" /> atau <InlineMath math="t=-1" />. Untuk sudut lain, parabolanya melayang di atas sumbu, akarnya kompleks, dan rotasi itu tidak mempertahankan satu arah pun.
+Bandingkan kelima parabola di bawah, satu untuk setiap sudut rotasi. Hanya saat <InlineMath math="\alpha=0" /> dan <InlineMath math="\alpha=\pi" /> nilai <InlineMath math="\sin^2\alpha" /> menjadi nol sehingga kurva menyentuh sumbu <InlineMath math="t" /> di <InlineMath math="t=1" /> atau <InlineMath math="t=-1" />.
 
 <MathVisual
   title={<>Polinom karakteristik rotasi <InlineMath math="t^2-2t\cos\alpha+1" /></>}
@@ -265,11 +221,17 @@ Bandingkan kelima parabola di bawah, satu untuk setiap sudut rotasi. Titik teren
   }}
 />
 
-## Sifat Matriks Serupa
+Hanya dua parabola terluar (<InlineMath math="\alpha=0" /> di <InlineMath math="t=1" /> dan <InlineMath math="\alpha=\pi" /> di <InlineMath math="t=-1" />) yang menyentuh sumbu mendatar, sesuai dengan dua rotasi bidang yang masih mempertahankan arah real. Untuk <InlineMath math="\alpha=\pi/3" />, <InlineMath math="\pi/2" />, dan <InlineMath math="2\pi/3" />, puncaknya tetap mengambang pada tinggi <InlineMath math="\sin^2\alpha" />, menegaskan secara geometris bahwa rotasi itu tidak memiliki vektor eigen real.
+
+## Invariansi Matriks Serupa
 
 Matriks serupa menggambarkan **transformasi linear yang sama** dalam basis berbeda. Karena itu, keduanya memiliki polinom karakteristik, nilai eigen, jejak, dan determinan yang sama.
 
-Misalkan <InlineMath math="S \in \mathbb{K}^{n \times n}" /> dapat diinversi dan <InlineMath math="B = S^{-1} \cdot A \cdot S" />. Maka:
+Misalkan <InlineMath math="S \in \mathbb{K}^{n \times n}" /> dapat diinversi dan definisikan matriks serupa:
+
+<BlockMath math="B = S^{-1} \cdot A \cdot S" />
+
+Kamu lalu dapat mereduksi polinom karakteristik <InlineMath math="B" /> langsung kembali ke <InlineMath math="A" />:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\chi_B(t) \\ &amp;= \det(B - t \cdot I) \\ &amp;= \det(S^{-1} \cdot A \cdot S - t \cdot S^{-1} \cdot I \cdot S) \end{aligned}" />

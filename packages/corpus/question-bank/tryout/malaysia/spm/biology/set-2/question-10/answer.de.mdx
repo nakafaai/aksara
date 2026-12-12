@@ -1,6 +1,31 @@
-# Blutgruppen bestimmen, dann mit dem Antikörper des Patienten abgleichen
+# Gegeben
 
-Rote Blutkörperchen verklumpen mit Anti-A-Serum, wenn sie Antigen A tragen, und mit Anti-B-Serum, wenn sie Antigen B tragen. Die Tabelle ergibt also:
+Das Blut von vier Spendern wird mit Anti-A-Serum und mit Anti-B-Serum gemischt, und **ein Haken bedeutet, dass die roten Blutkörperchen verklumpen**.
+
+W verklumpt nur mit Anti-A, X mit beiden Seren, Y mit keinem und Z nur mit Anti-B. **Ein Patient mit Blutgruppe B** braucht rote Blutkörperchen, und nur die Antikörper des Patienten zählen.
+
+# Gesucht
+
+Welche Spender dem Patienten sicher rote Blutkörperchen geben können.
+
+# Lösung
+
+Ein Wachmann mit dem Auftrag, jeden mit rotem Abzeichen aufzuhalten, lässt alle anderen durch, egal was sie sonst tragen. **Der Antikörper des Patienten ist der Wachmann**, und das Antigen des Spenders, das er erkennt, ist das rote Abzeichen.
+
+> Bestimme die Antigene jedes Spenders aus der Verklumpung und dann den Antikörper im Plasma des Patienten. Ein Spender ist nur sicher, wenn seine roten Blutkörperchen kein Antigen tragen, das dieser Antikörper angreift.
+
+## Blutgruppe jedes Spenders
+
+Ein rotes Blutkörperchen verklumpt mit Anti-A-Serum, wenn es **Antigen A** trägt, und mit Anti-B-Serum, wenn es **Antigen B** trägt.
+
+- W trägt nur Antigen A, also hat W Blutgruppe A.
+- X trägt die Antigene A und B, also hat X Blutgruppe AB.
+- Y trägt keines der Antigene, also hat Y Blutgruppe <InlineMath math="0" />.
+- Z trägt nur Antigen B, also hat Z Blutgruppe B.
+
+## Abgleich mit dem Antikörper des Patienten
+
+Ein Patient mit Blutgruppe B hat **Anti-A-Antikörper im Plasma**, also verklumpt jede Spenderzelle mit Antigen A. Das Diagramm gleicht jeden Spender mit diesem Antikörper ab.
 
 <Mermaid
   title={<>Jeden Spender am Anti-A des Patienten prüfen</>}
@@ -8,15 +33,14 @@ Rote Blutkörperchen verklumpen mit Anti-A-Serum, wenn sie Antigen A tragen, und
   chart={"flowchart LR\n  P[Patient Gruppe B: Anti-A im Plasma] --> W[W, Gruppe A: Antigen A, unsicher]\n  P --> X[X, Gruppe AB: Antigen A, unsicher]\n  P --> Y[Y, Gruppe 0: kein Antigen, sicher]\n  P --> Z[Z, Gruppe B: nur Antigen B, sicher]"}
 />
 
-- W trägt nur Antigen A: Blutgruppe A.
-- X trägt die Antigene A und B: Blutgruppe AB.
-- Y trägt keines der beiden Antigene: Blutgruppe <InlineMath math="0" />.
-- Z trägt nur Antigen B: Blutgruppe B.
+W und X tragen Antigen A und fallen aus, also **sind nur Y und Z sicher**.
 
-Der Patient hat Blutgruppe B, sein Plasma enthält also **Anti-A**. Rote Blutkörperchen eines Spenders sind nur sicher, wenn sie **kein Antigen A** tragen, sonst verklumpt das Anti-A des Patienten sie. W und X tragen Antigen A und sind unsicher. Y und Z tragen kein Antigen A und sind sicher. Der Patient kann also nur von Y und Z Blut erhalten.
+## Spenderauswahl mit falsch beurteilter Blutgruppe
 
-# Warum die anderen Antworten falsch sind
+- Nur Y nimmt den Universalspender, lehnt aber Z ab, obwohl **Zellen der Gruppe B kein Antigen A tragen**.
+- X und Z nimmt X und hält Gruppe AB für einen Universalspender, doch **Gruppe AB ist der Universalempfänger**.
+- W, Y und Z nimmt W, dessen **Antigen A vom Anti-A des Patienten verklumpt wird**.
 
-- Nur Y nimmt den Universalspender, verwirft aber Z, obwohl Blutkörperchen der Gruppe B kein Antigen A tragen.
-- X und Z nimmt X auf und hält Gruppe AB fälschlich für einen Universalspender. Gruppe AB ist der universelle **Empfänger**.
-- W, Y und Z nimmt W auf, dessen Antigen A vom Anti-A des Patienten verklumpt wird.
+# Antwort
+
+Der Patient kann rote Blutkörperchen sicher **nur von den Spendern Y und Z** erhalten, weil keiner von beiden Antigen A trägt.

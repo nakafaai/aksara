@@ -1,6 +1,16 @@
-You're looking for the latest moment Bayu can plug in the charger and still have <InlineMath math="55\%" /> at 16.00. The plan: list every rate that applies, then **count backwards from 16.00**, because the later the charger goes in, the lower the final battery.
+# Given
 
-# The rates that apply
+At 13.00 Bayu's battery is **<InlineMath math="25\%" />**, and he watches video continuously until 16.00 (draining <InlineMath math="20\%" /> per hour, or <InlineMath math="10\%" /> per hour in saving mode at <InlineMath math="20\%" /> or less). He plugs in the charger (<InlineMath math="40\%" /> per hour below <InlineMath math="80\%" />) sometime between 13.00 and 16.00 and keeps watching. The battery at 16.00 must be **at least <InlineMath math="55\%" />**.
+
+# Asked
+
+At most how many minutes after 13.00 can Bayu wait to plug in the charger and still reach at least <InlineMath math="55\%" /> by 16.00?
+
+# Solution
+
+> Work backwards from the 16.00 target to the <InlineMath math="20\%" /> power saving threshold, then balance the falling and climbing rates below <InlineMath math="20\%" /> to pin down the latest plug-in time.
+
+## The rates that apply
 
 Without the charger, video drains <InlineMath math="20\%" /> per hour. At <InlineMath math="20\%" /> or less, **power saving mode makes video drain only <InlineMath math="10\%" /> per hour**. While charging and watching, the battery changes by the charger's gain minus the video drain.
 
@@ -11,7 +21,7 @@ Without the charger, video drains <InlineMath math="20\%" /> per hour. At <Inlin
 
 The target of <InlineMath math="55\%" /> is below <InlineMath math="80\%" />, so the slower charging above <InlineMath math="80\%" /> plays no part.
 
-# When the battery must be back at twenty percent
+## When the battery must be back at twenty percent
 
 Above <InlineMath math="20\%" />, the battery rises <InlineMath math="20\%" /> per hour. Climbing from <InlineMath math="20\%" /> to <InlineMath math="55\%" /> takes this long.
 
@@ -19,7 +29,7 @@ Above <InlineMath math="20\%" />, the battery rises <InlineMath math="20\%" /> p
 
 So **by 14.15 the battery must already be back at <InlineMath math="20\%" />** while charging.
 
-# Falling and climbing back in saving mode
+## Falling and climbing back in saving mode
 
 Without the charger, the battery drops from <InlineMath math="25\%" /> to <InlineMath math="20\%" /> in <InlineMath math="\frac{5}{20}" /> of an hour, which is <InlineMath math="15" /> minutes. So at 13.15 the battery is at <InlineMath math="20\%" />, and there are <InlineMath math="60" /> minutes from 13.15 to 14.15.
 
@@ -33,11 +43,15 @@ d &= 45
 
 The charger has to go in at most <InlineMath math="45" /> minutes after 13.15, which is 14.00, or <InlineMath math="15+45=60" /> minutes after 13.00.
 
-# Checking by counting forwards
+## Checking by counting forwards
 
-Plug in at exactly 14.00. From 13.15 to 14.00 the battery loses <InlineMath math="10\%\cdot\frac{45}{60}=7.5\%" />, leaving <InlineMath math="12.5\%" />. It then climbs back to <InlineMath math="20\%" /> in <InlineMath math="\frac{7.5}{30}" /> of an hour, which is <InlineMath math="15" /> minutes, so it's at <InlineMath math="20\%" /> at exactly 14.15. From 14.15 to 16.00 there are <InlineMath math="105" /> minutes.
+Plug in at exactly 14.00. The battery falls until 14.00, climbs back to <InlineMath math="20\%" /> by 14.15, and then charges for the final <InlineMath math="105" /> minutes.
 
-<BlockMath math="20\%+20\%\cdot\frac{105}{60}=20\%+35\%=55\%" />
+<BlockMath math="\begin{aligned}
+\text{drop from 13.15 to 14.00} &: 10\%\cdot\frac{45}{60}=7.5\% \implies 20\%-7.5\%=12.5\% \\
+\text{climb back to } 20\% &: \frac{7.5}{30}\text{ h}=15\text{ min} \\
+\text{battery at 16.00} &: 20\%+20\%\cdot\frac{105}{60}=20\%+35\%=55\%
+\end{aligned}" />
 
 If you plug in later, the battery falls for longer and climbs for less time, so **the final battery has to end below <InlineMath math="55\%" />**. The phone doesn't die before charging either, since its lowest level is <InlineMath math="12.5\%" />.
 
@@ -54,8 +68,14 @@ The chart below follows Bayu's battery if the charger goes in at 14.00. The line
   valueLabel="Battery (%)"
 />
 
-# Common slips
+The curve bottoms out at <InlineMath math="12.5\%" /> at 14.00 and meets the flat <InlineMath math="55\%" /> line right at 16.00, confirming there is zero extra slack after 14.00.
 
-If you **ignore power saving mode**, the battery seems to fall and rise at <InlineMath math="20\%" /> per hour. Then the charger seems to be needed by 13.45, which is <InlineMath math="45" /> minutes, even though saving mode buys extra time. If you forget to subtract the video drain while charging, the battery seems to rise <InlineMath math="40\%" /> per hour and you allow far too much time.
+## Common slips
 
-So the charger has to be plugged in at most <InlineMath math="60" /> minutes after 13.00.
+If you **ignore power saving mode**, the battery seems to fall and rise at <InlineMath math="20\%" /> per hour. Then the charger seems to be needed by 13.45, which is <InlineMath math="45" /> minutes, even though saving mode buys extra time.
+
+If you forget to subtract the video drain while charging, the battery seems to rise <InlineMath math="40\%" /> per hour and you allow far too much time.
+
+# Answer
+
+Bayu must plug in the charger at most **<InlineMath math="60" /> minutes** after 13.00.

@@ -1,6 +1,20 @@
-Budi has two goals in order: first arrive as early as possible, then, among equally fast options, pay the least. So **work out the arrival time for every bus A Budi can take**, find the earliest arrival, and then compare the fares.
+# Given
 
-# Arrival time for each bus A
+- Budi reaches Terminal Kota at 21:45 and travels to Halte Kampus via bus A and bus B.
+- Bus A departs every <InlineMath math="18\text{ minutes}" /> from 21:00 (<InlineMath math="25\text{-minute}" /> ride, <InlineMath math="\text{Rp}5{,}000" />), and bus B departs every <InlineMath math="30\text{ minutes}" /> from 21:22 (<InlineMath math="15\text{-minute}" /> ride, <InlineMath math="\text{Rp}4{,}000" />).
+- Transferring takes at least <InlineMath math="4\text{ minutes}" /> on foot, waits up to <InlineMath math="15\text{ minutes}" /> earn a free transfer, and Budi **prioritizes earliest arrival first and lowest fare second**.
+
+# Asked
+
+Which bus A Budi chooses and what time he arrives at Halte Kampus.
+
+# Solution
+
+> List arrival times for eligible bus A departures after 21:45 to lock in the earliest arrival, then break any tie by comparing total fares.
+
+Budi ranks his criteria in strict order, putting **earliest arrival ahead of lowest fare**. We compute the arrival times for bus A departures after 21:45 first, then compare fares among the fastest ties.
+
+## Arrival time for each bus A
 
 The buses A Budi can take are the ones after 21:45: 21:54, 22:12, 22:30, and so on. Bus A reaches Halte Pasar <InlineMath math="25\text{ minutes}" /> after it leaves. Bus B has to leave at least <InlineMath math="4\text{ minutes}" /> after bus A arrives, and then takes <InlineMath math="15\text{ minutes}" /> to Halte Kampus.
 
@@ -12,7 +26,7 @@ The buses A Budi can take are the ones after 21:45: 21:54, 22:12, 22:30, and so 
 
 The 22:22 bus B can't be caught from the 21:54 bus A, because the gap is only <InlineMath math="3\text{ minutes}" />. Later buses A only arrive later. The earliest arrival is 23:07, and **two buses A give the same arrival time**.
 
-# The fare for the two equally fast options
+## The fare for the two equally fast options
 
 A rider doesn't pay for bus B if bus B leaves at most <InlineMath math="15\text{ minutes}" /> after bus A arrives.
 
@@ -31,11 +45,13 @@ The chart below compares the fares of the two equally fast options. **The later 
   valueLabel="Fare (rupiah)"
 />
 
-# Checking the choice
+The two bars show that **taking the next bus A saves <InlineMath math="\text{Rp}4{,}000" /> with zero delay at Halte Kampus**, because both departures feed into the same 22:52 bus B.
+
+## Checking the choice
 
 On the 22:12 bus A, Budi reaches Halte Pasar at 22:37, walks for at least <InlineMath math="4\text{ minutes}" />, boards the 22:52 bus B, and reaches Halte Kampus at 23:07. His wait is exactly <InlineMath math="15\text{ minutes}" />, and the rule **at most <InlineMath math="15\text{ minutes}" /> includes <InlineMath math="15" /> itself**, so the transfer is free.
 
-# Why the other options fail
+## Why the other options fail
 
 Each wrong option **ignores one rule or one of Budi's goals**.
 
@@ -44,4 +60,6 @@ Each wrong option **ignores one rule or one of Budi's goals**.
 - The 22:12 bus A arriving at 22:52 forgets that bus B still needs <InlineMath math="15\text{ minutes}" /> after leaving at 22:52.
 - The 22:48 bus A does give a free transfer, but Budi would only arrive at 23:37. That option puts the fare ahead of speed.
 
-So Budi takes the 22:12 bus A and reaches Halte Kampus at 23:07.
+# Answer
+
+Budi chooses to **board the 22:12 bus A and arrive at Halte Kampus at 23:07**.

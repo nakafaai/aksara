@@ -1,18 +1,34 @@
-Kamu mencari total menit terbanyak yang bisa dibeli dengan <InlineMath math="\text{Rp}45{.}000" /> untuk <InlineMath math="8" /> perjalanan. Hitung batas itu untuk setiap cara pembayaran, lalu ambil yang lebih besar. Pada paket langganan, kuncinya adalah **membagi durasi supaya setiap perjalanan memakai penuh menit gratisnya**.
+# Diketahui
 
-# Waktu terlama dengan tarif reguler
+- Anggaran Eko pada bulan Desember adalah <InlineMath math="\text{Rp}45{.}000" /> untuk tepat <InlineMath math="8" /> perjalanan dengan durasi bebas.
+- Tarif reguler membebankan <InlineMath math="\text{Rp}2{.}000" /> buka kunci per perjalanan ditambah <InlineMath math="\text{Rp}250" /> per menit.
+- Paket langganan berbiaya <InlineMath math="\text{Rp}30{.}000" />/bulan, gratis <InlineMath math="20\text{ menit}" /> pertama tiap perjalanan, dan **<InlineMath math="\text{Rp}500" /> per menit berbayar dengan batas biaya menit <InlineMath math="\text{Rp}30{.}000" />**.
+
+# Ditanyakan
+
+Total waktu bersepeda paling lama yang dapat diperoleh Eko tanpa melebihi anggaran <InlineMath math="\text{Rp}45{.}000" />.
+
+# Penyelesaian
+
+> Hitung batas maksimum menit untuk tarif reguler dan paket langganan secara terpisah, lalu pilih nilai terbesarnya dengan memaksimalkan menit gratis tiap perjalanan.
+
+Kita uji berapa total menit maksimal yang bisa dibeli anggaran <InlineMath math="\text{Rp}45{.}000" /> pada masing-masing cara bayar. Pada paket langganan, kuncinya adalah **mengatur durasi supaya kedelapan perjalanan menghabiskan penuh jatah gratisnya**.
+
+## Waktu terlama dengan tarif reguler
 
 Delapan perjalanan selalu membayar delapan kali biaya buka kunci. **Sisa anggaran setelah biaya buka kunci** dipakai untuk membayar menit.
 
 <BlockMath math="\begin{aligned} \text{sisa anggaran} &= 45{.}000-8\cdot 2{.}000=29{.}000 \\ \text{menit} &= 29{.}000:250=116 \end{aligned}" />
 
-# Waktu terlama dengan paket langganan
+## Waktu terlama dengan paket langganan
 
 Setelah biaya langganan, sisa anggaran dipakai untuk membayar menit berbayar.
 
 <BlockMath math="\begin{aligned} \text{sisa anggaran} &= 45{.}000-30{.}000=15{.}000 \\ \text{menit berbayar} &= 15{.}000:500=30 \end{aligned}" />
 
-Biaya menit <InlineMath math="\text{Rp}15{.}000" /> belum mencapai batas <InlineMath math="\text{Rp}30{.}000" />, jadi batas bulanan tidak memberi menit gratis tambahan di sini. Menit gratis datang dari setiap perjalanan: <InlineMath math="20\text{ menit}" /> pertama tiap perjalanan tidak dibayar. Menit gratis itu hanya terpakai penuh jika perjalanannya paling sedikit <InlineMath math="20\text{ menit}" />, jadi **setiap perjalanan harus berdurasi paling sedikit <InlineMath math="20\text{ menit}" />**.
+Biaya menit <InlineMath math="\text{Rp}15{.}000" /> belum mencapai batas <InlineMath math="\text{Rp}30{.}000" />, jadi batas bulanan tidak memberi menit gratis tambahan di sini.
+
+Menit gratis datang dari setiap perjalanan: <InlineMath math="20\text{ menit}" /> pertama tiap perjalanan tidak dibayar. Menit gratis itu hanya terpakai penuh jika perjalanannya paling sedikit <InlineMath math="20\text{ menit}" />, jadi **setiap perjalanan harus berdurasi paling sedikit <InlineMath math="20\text{ menit}" />**.
 
 <BlockMath math="\text{total terlama}=8\cdot 20+30=190" />
 
@@ -22,26 +38,36 @@ Grafik berikut membandingkan waktu terlama dari kedua cara bayar. **Batang paket
 
 <Chart
   title={<>Total waktu bersepeda terlama dengan anggaran <InlineMath math="\text{Rp}45{.}000" /> untuk <InlineMath math="8" /> perjalanan</>}
-  description={<>Dengan tarif reguler, waktu terlamanya <InlineMath math="116" /> menit. Dengan paket langganan, waktu terlamanya <InlineMath math="8\cdot 20+30=190" /> menit.</>}
+  description={<>Dengan tarif reguler, waktu terlamanya <InlineMath math="116" /> menit. Dengan paket langganan, waktu terlamanya <InlineMath math="190" /> menit.</>}
   categories={["Tarif reguler", "Paket langganan"]}
   bars="apart"
   series={[{ label: "Total waktu terlama (menit)", mark: "bar", values: [(45000 - 8 * 2000) / 250, 8 * 20 + (45000 - 30000) / 500] }]}
   valueLabel="Waktu (menit)"
 />
 
-# Membandingkan kedua cara
+Selisih tinggi batang ini memperlihatkan **keunggulan <InlineMath math="74\text{ menit}" /> bagi paket langganan**, berkat <InlineMath math="160\text{ menit}" /> gratis yang terkumpul dari kedelapan perjalanan.
+
+## Membandingkan kedua cara
 
 Paket langganan memberi <InlineMath math="190\text{ menit}" />, lebih lama daripada <InlineMath math="116\text{ menit}" /> dengan tarif reguler. Jadi Eko **memilih paket langganan**.
 
-Coba periksa contoh tadi. Menit berbayarnya hanya dari perjalanan <InlineMath math="50\text{ menit}" />, yaitu <InlineMath math="50-20=30" />, sehingga biayanya <InlineMath math="30{.}000+30\cdot 500=45{.}000" />, tepat sama dengan anggaran. Satu menit berbayar lagi akan membuat biayanya <InlineMath math="\text{Rp}45{.}500" />, melebihi anggaran.
+Coba periksa contoh tujuh perjalanan <InlineMath math="20\text{ menit}" /> dan satu perjalanan <InlineMath math="50\text{ menit}" />. Menit berbayarnya hanya <InlineMath math="50-20=30" />, sehingga total biayanya tepat menyentuh anggaran:
 
-# Jebakan pada pilihan lain
+<BlockMath math="30{.}000 + 30 \cdot 500 = 45{.}000" />
+
+Satu menit berbayar lagi akan membuat biayanya <InlineMath math="\text{Rp}45{.}500" />, melebihi anggaran.
+
+## Jebakan pada pilihan lain
 
 Setiap pilihan yang salah berasal dari **satu langkah yang keliru**.
 
 - <InlineMath math="116\text{ menit}" /> muncul jika tarif reguler yang dipilih, misalnya karena menit gratis hanya dihitung sekali sebulan sehingga paket langganan tampak hanya memberi <InlineMath math="20+30=50\text{ menit}" />.
-- <InlineMath math="184\text{ menit}" /> muncul jika kedelapan perjalanan dianggap harus sama panjang. Perjalanan <InlineMath math="23\text{ menit}" /> masih muat, tetapi <InlineMath math="24\text{ menit}" /> membuat biayanya <InlineMath math="30{.}000+8\cdot 4\cdot 500=46{.}000" />, sehingga hasilnya hanya <InlineMath math="8\cdot 23=184" />.
+- <InlineMath math="184\text{ menit}" /> muncul jika kedelapan perjalanan dianggap harus sama panjang. Perjalanan <InlineMath math="23\text{ menit}" /> masih muat (<InlineMath math="8\cdot 23=184" />), tetapi <InlineMath math="24\text{ menit}" /> melewati anggaran:
+
+  <BlockMath math="30{.}000 + 8 \cdot 4 \cdot 500 = 46{.}000" />
 - <InlineMath math="220\text{ menit}" /> muncul jika menit berbayar langganan dihitung dengan tarif <InlineMath math="\text{Rp}250" />, sehingga dapat <InlineMath math="15{.}000:250=60" /> menit berbayar.
 - <InlineMath math="250\text{ menit}" /> muncul jika biaya langganan lupa dihitung, sehingga seluruh <InlineMath math="\text{Rp}45{.}000" /> dipakai untuk <InlineMath math="90" /> menit berbayar.
 
-Jadi, total waktu bersepeda paling lama yang bisa didapat Eko adalah <InlineMath math="190\text{ menit}" />.
+# Jawaban
+
+Total waktu bersepeda paling lama yang dapat diperoleh Eko adalah **<InlineMath math="190\text{ menit}" />**.

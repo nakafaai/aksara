@@ -1,6 +1,18 @@
+# Gegeben
+
+Kedai Kopi Senja verkauft Kaffee für **<InlineMath math="\text{Rp}20{.}000{,}00" />** (<InlineMath math="1" /> Stempel) und **mittwochs für <InlineMath math="\text{Rp}15{.}000{,}00" />** (<InlineMath math="2" /> Stempel). Ab <InlineMath math="10" /> Stempeln ist die nächste Bestellung automatisch gratis und bringt keine Stempel. Dimas (Neukunde) bestellt **<InlineMath math="28" /> Tage in Folge ab Montag** je eine Tasse.
+
+# Gesucht
+
+Der Gesamtbetrag, den Dimas während dieser <InlineMath math="28" /> Tage bezahlt.
+
+# Lösung
+
+> Eine Gratistasse greift sofort bei der ersten Bestellung nach zehn Stempeln und bringt keinen Stempel ein, sodass eine Gratistasse am Mittwoch sowohl die Doppelstempel als auch den günstigeren Preis dieses Tages kostet.
+
 Gesucht ist der Betrag, den Dimas in <InlineMath math="28" /> Tagen insgesamt bezahlt. Der Plan: Verfolge die Karte Tag für Tag, finde **die Tage, an denen sein Kaffee gratis ist**, und addiere dann die Preise der bezahlten Tassen.
 
-# Die erste Gratistasse
+## Die erste Gratistasse
 
 Tag <InlineMath math="1" /> ist ein Montag, also fallen die Mittwoche auf die Tage <InlineMath math="3" />, <InlineMath math="10" />, <InlineMath math="17" /> und <InlineMath math="24" />. Montag und Dienstag bringen <InlineMath math="2" /> Stempel, der Mittwoch an Tag <InlineMath math="3" /> bringt <InlineMath math="2" /> Stempel, und die Tage <InlineMath math="4" /> bis <InlineMath math="9" /> bringen <InlineMath math="6" /> Stempel.
 
@@ -8,9 +20,13 @@ Tag <InlineMath math="1" /> ist ein Montag, also fallen die Mittwoche auf die Ta
 
 Die Karte hat schon vor Tag <InlineMath math="10" /> genau <InlineMath math="10" /> Stempel, also **ist die Tasse an Tag <InlineMath math="10" /> gratis**. Dieser Tag ist ein Mittwoch, Dimas verliert damit eine Chance auf doppelte Stempel. Seine Karte ist wieder leer.
 
-# Die zweite Gratistasse
+## Die zweite Gratistasse
 
-Die Tage <InlineMath math="11" /> bis <InlineMath math="16" /> bringen <InlineMath math="6" /> Stempel, der Mittwoch an Tag <InlineMath math="17" /> bringt <InlineMath math="2" /> Stempel, und die Tage <InlineMath math="18" /> und <InlineMath math="19" /> bringen <InlineMath math="2" /> Stempel. Die Karte hat wieder <InlineMath math="10" /> Stempel, also **ist die Tasse an Tag <InlineMath math="20" />, einem Samstag, gratis**. Die Tage <InlineMath math="21" /> bis <InlineMath math="28" /> bringen nur <InlineMath math="1+1+1+2+4=9" /> Stempel, zu wenig für eine dritte Gratistasse.
+Die Tage <InlineMath math="11" /> bis <InlineMath math="16" /> bringen <InlineMath math="6" /> Stempel, der Mittwoch an Tag <InlineMath math="17" /> bringt <InlineMath math="2" /> Stempel, und die Tage <InlineMath math="18" /> und <InlineMath math="19" /> bringen <InlineMath math="2" /> Stempel. Die Karte hat wieder <InlineMath math="10" /> Stempel, also **ist die Tasse an Tag <InlineMath math="20" />, einem Samstag, gratis**.
+
+Von Tag <InlineMath math="21" /> bis Tag <InlineMath math="28" /> reichen die gesammelten Stempel nicht mehr für eine dritte Gratistasse.
+
+<BlockMath math="\text{Stempel an den Tagen }21\text{ bis }28 = 1+1+1+2+4=9" />
 
 Das Diagramm verfolgt Dimas' Karte Tag für Tag. Die Balken **fallen genau an Tag <InlineMath math="10" /> und Tag <InlineMath math="20" /> auf <InlineMath math="0" />**, an den Tagen mit Gratistasse, und an Tag <InlineMath math="28" /> hat die Karte erst <InlineMath math="9" /> Stempel.
 
@@ -23,13 +39,15 @@ Das Diagramm verfolgt Dimas' Karte Tag für Tag. Die Balken **fallen genau an Ta
   valueLabel="Stempel"
 />
 
-# Der bezahlte Betrag
+Die beiden Rückgänge auf null an Tag <InlineMath math="10" /> (Mittwoch) und Tag <InlineMath math="20" /> (Samstag) samt dem Endstand von <InlineMath math="9" /> Stempeln belegen genau zwei Gratistassen und <InlineMath math="26" /> bezahlte Tassen.
+
+## Der bezahlte Betrag
 
 Von den <InlineMath math="4" /> Mittwochen **werden nur <InlineMath math="3" /> bezahlt**. Von den anderen <InlineMath math="24" /> Tagen ist <InlineMath math="1" /> gratis, also werden <InlineMath math="23" /> bezahlt.
 
 <BlockMath math="3\cdot15{.}000+23\cdot20{.}000=45{.}000+460{.}000=505{.}000" />
 
-# Die verlockenden falschen Optionen
+## Die verlockenden falschen Optionen
 
 Jede andere Option entsteht aus **einer übersehenen Kartenregel**.
 
@@ -38,4 +56,6 @@ Jede andere Option entsteht aus **einer übersehenen Kartenregel**.
 - <InlineMath math="\text{Rp}520{.}000" /> entsteht, wenn du den Mittwochspreis vergisst und <InlineMath math="26" /> Tassen zu <InlineMath math="\text{Rp}20{.}000" /> rechnest.
 - <InlineMath math="\text{Rp}540{.}000" /> entsteht, wenn du die Gratistassen vergisst, also <InlineMath math="4\cdot15{.}000+24\cdot20{.}000" />.
 
-Dimas bezahlt also insgesamt <InlineMath math="\text{Rp}505{.}000" />.
+# Antwort
+
+**Dimas bezahlt in den <InlineMath math="28" /> Tagen insgesamt <InlineMath math="\text{Rp}505{.}000{,}00" />**.

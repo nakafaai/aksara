@@ -1,14 +1,30 @@
+# Given
+
+The function below holds for every real number <InlineMath math="x" />.
+
+<BlockMath math="f(x)=\lvert x-1\rvert+\lvert 2x-8\rvert+\lvert 3x-39\rvert" />
+
+The sum runs over **all integers <InlineMath math="x" />** at which <InlineMath math="f(x)" /> reaches its minimum, so the minimum may occur at more than one point.
+
+# Asked
+
+The sum of all integers <InlineMath math="x" /> at which <InlineMath math="f(x)" /> is minimal.
+
+# Solution
+
+> The coefficients inside the absolute values are weights on the points, not factors you can drop. With weights <InlineMath math="1" />, <InlineMath math="2" />, and <InlineMath math="3" />, the pull to the left and to the right balances over the whole interval <InlineMath math="[4,13]" />.
+
 You need **every** value of <InlineMath math="x" /> that makes <InlineMath math="f" /> smallest, not just one. The plan is to write <InlineMath math="f" /> as a sum of distances from <InlineMath math="x" /> to a few points, check the slope of the graph on each piece, and then add up the integers on the lowest piece.
 
-# Rewriting as distances
+## Rewriting as distances
 
-Pull the coefficient of <InlineMath math="x" /> out of each absolute value, since <InlineMath math="\lvert cu\rvert=c\lvert u\rvert" /> for <InlineMath math="c>0" />.
+Pull the coefficient of <InlineMath math="x" /> out of each absolute value, since <InlineMath math="|cu|=c|u|" /> for <InlineMath math="c>0" />.
 
 <BlockMath math="f(x)=\lvert x-1\rvert+2\lvert x-4\rvert+3\lvert x-13\rvert" />
 
 The expression <InlineMath math="\lvert x-a\rvert" /> is the distance from <InlineMath math="x" /> to the point <InlineMath math="a" />. So <InlineMath math="f(x)" /> is the sum of the distances from <InlineMath math="x" /> to six points: the point <InlineMath math="1" /> once, the point <InlineMath math="4" /> twice and the point <InlineMath math="13" /> three times. The coefficient means the point **gets counted several times**.
 
-# The slope on each piece
+## The slope on each piece
 
 Each distance <InlineMath math="\lvert x-a\rvert" /> drops by <InlineMath math="1" /> per unit while <InlineMath math="x" /> is left of <InlineMath math="a" />, and grows by <InlineMath math="1" /> per unit while <InlineMath math="x" /> is right of <InlineMath math="a" />. The slope of <InlineMath math="f" /> is the sum of all those changes.
 
@@ -56,23 +72,33 @@ The graph of <InlineMath math="f" /> below shows that flat bottom. The slope cha
   }}
 />
 
-# Adding up the integers
+The flat stretch of the graph starts exactly at <InlineMath math="(4,30)" /> and ends exactly at <InlineMath math="(13,30)" />. Both endpoints are minimum points too, so every integer from <InlineMath math="4" /> to <InlineMath math="13" /> enters the sum.
+
+## Adding up the integers
 
 The integers in <InlineMath math="[4,13]" /> are <InlineMath math="4,5,\ldots,13" />, which is <InlineMath math="10" /> numbers. **Both ends count**, because the value there is <InlineMath math="30" /> too.
 
 <BlockMath math="4+5+\cdots+13=\frac{(4+13)\cdot 10}{2}=85" />
 
-# Checking
+## Checking
 
-Sort the six points: <InlineMath math="1,4,4,13,13,13" />. With an even number of points, the total distance is smallest at **every point between the two middle points**, here the third point <InlineMath math="4" /> and the fourth point <InlineMath math="13" />. That matches. Try a few values too: <InlineMath math="f(8)=7+8+15=30" />, while <InlineMath math="f(3)=34" /> and <InlineMath math="f(14)=36" /> are bigger.
+Sort the six points: <InlineMath math="1,4,4,13,13,13" />. With an even number of points, the total distance is smallest at **every point between the two middle points**, here the third point <InlineMath math="4" /> and the fourth point <InlineMath math="13" />. That matches.
 
-# The wrong options
+Try a few values inside and outside that interval too.
+
+<BlockMath math="f(8)=7+8+15=30,\qquad f(3)=34,\qquad f(14)=36" />
+
+The value at <InlineMath math="x=8" /> equals the minimum, while the values at <InlineMath math="x=3" /> and <InlineMath math="x=14" /> are bigger.
+
+## The wrong options
 
 Each other option comes from **points counted without their weights** or an interval that got cut short.
 
 - <InlineMath math="4" /> takes the median of the three points <InlineMath math="1" />, <InlineMath math="4" /> and <InlineMath math="13" /> without noticing that they're counted several times.
 - <InlineMath math="13" /> treats the point with the largest weight as the only place where the minimum happens.
 - <InlineMath math="17" /> only checks the corner points <InlineMath math="4" /> and <InlineMath math="13" /> and misses that the graph is flat between them.
-- <InlineMath math="68" /> is <InlineMath math="5+6+\cdots+12" />, which drops both ends of the interval.
+- <InlineMath math="68" /> is the sum of the integers from <InlineMath math="5" /> to <InlineMath math="12" /> only, which drops both ends of the interval.
 
-So the sum of all integers <InlineMath math="x" /> where <InlineMath math="f(x)" /> is smallest is <InlineMath math="85" />.
+# Answer
+
+**The sum of all integers <InlineMath math="x" /> where <InlineMath math="f(x)" /> is minimal, namely <InlineMath math="4" /> through <InlineMath math="13" />, is <InlineMath math="85" />**.

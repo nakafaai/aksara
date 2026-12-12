@@ -14,11 +14,13 @@ const readWorkflowSources = Effect.gen(function* () {
   const cli = yield* readSource(".github/workflows/cli.yml");
   const contracts = yield* readSource(".github/workflows/contracts.yml");
   const release = yield* readSource(".github/workflows/release.yml");
+  const turbo = yield* readSource("turbo.json");
   return {
     all: [cli, contracts, release],
     cli,
     contracts,
     release,
+    turbo,
   };
 });
 
@@ -27,12 +29,6 @@ export const workflowSourcesLayer = Layer.effect(
   WorkflowSourceSet,
   readWorkflowSources
 ).pipe(Layer.provide(NodeServices.layer));
-
-/** Declares one policy test on a layered test API that reads the shared workflow sources. */
-export function sourceTestsOf(it: Vitest.MethodsNonLive<WorkflowSourceSet>) {
-  return (name: string, check: (sources: WorkflowSources) => void) =>
-    it.effect(name, () => WorkflowSourceSet.pipe(Effect.map(check)));
-}
 
 /** Declares one policy test whose check is an Effect, such as a verifier that reads hashes. */
 export function sourceEffectTestsOf(

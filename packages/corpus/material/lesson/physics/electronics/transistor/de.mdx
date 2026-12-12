@@ -1,0 +1,163 @@
+export const metadata = {
+  title: "Transistor als Schalter und Verstärker",
+  description:
+    "Verknüpfe Basisstrom und Kollektorstrom, baue einen Dämmerungsschalter, berechne einen Arbeitspunkt und lies Wahrheitstabellen von Logikgattern.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektronik",
+};
+
+## Kleiner Strom steuert großen
+
+Ein **Transistor** ist ein Bauteil mit drei Anschlüssen, Emitter, Basis und Kollektor, in dem **ein winziger Basisstrom einen viel größeren Kollektorstrom steuert**. Das Verhältnis ist die Stromverstärkung <InlineMath math="\beta" />:
+
+<BlockMath math="I_C = \beta \cdot I_B, \qquad I_E = I_B + I_C" />
+
+Stell dir einen kleinen Hahn vor, der ein großes Schleusentor öffnet: Eine Drehung mit der Fingerspitze lenkt einen ganzen Fluss. Das Dämmerungslabor und das Labor zur Arbeitspunktschaltung nutzen später genau diese Steuerung.
+
+Wie folgt der Kollektorstrom dem Basisstrom? Ändere Stromverstärkung und Basisstrom und lies die beiden größeren Ströme ab.
+
+<MathVisual
+  title={<>Kollektorstrom gegen Basisstrom</>}
+  description={
+    <>
+      <InlineMath math="I_C = \beta \cdot I_B" /> mit <InlineMath math="I_B" />{" "}
+      in Mikroampere und <InlineMath math="I_C" /> in Milliampere. Bei{" "}
+      <InlineMath math="\beta = 100" /> und{" "}
+      <InlineMath math="50\ \mu\text{A}" /> gilt{" "}
+      <InlineMath math="I_C = 5{,}0\ \text{mA}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 30 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 50, max: 300, value: 100, step: 10, label: "b" },
+      { name: "c", min: 0, max: 100, value: 50, step: 5, label: "c" },
+    ],
+    objects: [
+      { id: "collector", kind: "function", appearance: "primary", formula: "b*x/1000", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "marker", x: "c", y: "b*c/1000", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "collector-current", formula: "b*c/1000" },
+      { key: "emitter-current", formula: "b*c/1000 + c/1000" },
+    ],
+  }}
+  labels={{
+    b: <>Stromverstärkung <InlineMath math="\beta" /></>,
+    c: <>Basisstrom <InlineMath math="I_B" /> in <InlineMath math="\mu\text{A}" /></>,
+    "collector-current": <>Kollektorstrom in <InlineMath math="\text{mA}" /></>,
+    "emitter-current": <>Emitterstrom in <InlineMath math="\text{mA}" /></>,
+  }}
+/>
+
+Mit <InlineMath math="\beta = 100" /> liefert ein Basisstrom von <InlineMath math="50\ \mu\text{A}" /> einen Kollektorstrom von <InlineMath math="5{,}0\text{ mA}" />. Achte auf die Einheiten: Basisströme liegen bei Mikroampere, Kollektorströme bei Milliampere. Der Emitter führt beide, deshalb ist **der Emitterstrom immer der größte** der drei.
+
+So arbeitet ein Transistor als **Verstärker**: Ein kleines, sich änderndes Signal an der Basis, etwa von einem Mikrofon, wird im Kollektorkreis zu einer großen Kopie seiner selbst.
+
+## Automatischer Lichtschalter
+
+Ein Transistor kann auch schalten. Unter etwa <InlineMath math="0{,}7\text{ V}" /> an der Basis bleibt ein Siliziumtransistor gesperrt, und es fließt kein Kollektorstrom. Darüber schaltet er durch, und Strom fließt durch die Last im Kollektorkreis.
+
+Ein Festwiderstand <InlineMath math="R" /> und ein **Fotowiderstand** liegen in Reihe an der Quelle und bilden einen **Spannungsteiler**, der die Basisspannung festlegt:
+
+<BlockMath math="U_B = \frac{R_{\text{LDR}}}{R + R_{\text{LDR}}} \cdot U" />
+
+Der Widerstand des Fotowiderstands steigt, wenn das Licht nachlässt. Sag voraus, in welche Richtung du die Helligkeit schieben musst, damit die Lampe angeht, und probier es aus.
+
+<TransistorSwitchLab
+  title={<>Automatischer Lichtschalter mit Transistor</>}
+  description={
+    <>
+      Ein <InlineMath math="10\ \text{k}\Omega" />-Festwiderstand über einem
+      Fotowiderstand steuert die Basis eines <InlineMath math="npn" />-Transistors
+      an <InlineMath math="6{,}0\ \text{V}" />.
+    </>
+  }
+  labels={{
+    base: <>Basisspannung</>,
+    ldr: <>Widerstand des Fotowiderstands</>,
+    light: <>Helligkeit</>,
+    lightName: "Helligkeit",
+    resistor: <>Festwiderstand <InlineMath math="R" /></>,
+    resistorName: "Festwiderstand",
+    switching: <>Schaltet ein unter</>,
+    viewLabel: "Automatische Lampenschaltung mit Transistor und Lichtsensor",
+  }}
+  resistor={10}
+  supply={6}
+  threshold={0.7}
+/>
+
+Bei Tageslicht ist der Fotowiderstand klein, also bleibt <InlineMath math="U_B" /> unter <InlineMath math="0{,}7\text{ V}" />, und die Lampe ist aus. Wird es dunkel, übernimmt der Fotowiderstand einen größeren Teil der <InlineMath math="6{,}0\text{ V}" />. Mit <InlineMath math="R = 10\text{ k}\Omega" /> überschreitet die Basis <InlineMath math="0{,}7\text{ V}" />, sobald der Fotowiderstand etwa <InlineMath math="1{,}3\text{ k}\Omega" /> übersteigt, und **die Lampe schaltet sich selbst ein**.
+
+> Ein Spannungsteiler mit dem Lichtsensor im unteren Zweig hebt die Basisspannung bei Dunkelheit an, sodass der Transistor oberhalb seiner Siliziumschwelle von selbst durchschaltet.
+
+## Arbeitspunkt berechnen
+
+Wenn du jeden Strom und jede Spannung rund um einen Transistor bestimmen sollst, geh in fester Reihenfolge vor: **zuerst der Basiskreis**, dann die Verstärkung, dann der Kollektorkreis.
+
+Nimm einen <InlineMath math="100\text{ k}\Omega" />-Basiswiderstand an <InlineMath math="4{,}7\text{ V}" />, einen <InlineMath math="1{,}0\text{ k}\Omega" />-Kollektorwiderstand an <InlineMath math="9{,}0\text{ V}" /> und <InlineMath math="\beta = 100" />. Ändere den Basiswiderstand im Labor und verfolge alle drei Anzeigen.
+
+<TransistorBiasLab
+  title={<>Ströme und Spannungen in der Transistorschaltung</>}
+  description={
+    <>
+      Ein <InlineMath math="100\ \text{k}\Omega" />-Basiswiderstand an{" "}
+      <InlineMath math="4{,}7\ \text{V}" /> und ein{" "}
+      <InlineMath math="1{,}0\ \text{k}\Omega" />-Kollektorwiderstand an{" "}
+      <InlineMath math="9{,}0\ \text{V}" /> mit <InlineMath math="\beta = 100" />.
+    </>
+  }
+  labels={{
+    base: <>Basiswiderstand</>,
+    baseCurrent: <>Basisstrom</>,
+    baseName: "Basiswiderstand",
+    collectorCurrent: <>Kollektorstrom</>,
+    collectorEmitter: <>Kollektor-Emitter-Spannung</>,
+    viewLabel: "Transistorschaltung mit Basis- und Kollektorkreis",
+  }}
+  base={100}
+  baseSupply={4.7}
+  collector={1}
+  collectorSupply={9}
+  gain={100}
+  threshold={0.7}
+/>
+
+Bei den Startwerten beansprucht die Basis-Emitter-Strecke <InlineMath math="0{,}7\text{ V}" />, also trägt der Basiswiderstand den Rest:
+
+<MathContainer>
+<BlockMath math="I_B = \frac{4{,}7 - 0{,}7}{100\,000} = 40\ \mu\text{A}, \qquad I_C = 100 \cdot 40\ \mu\text{A} = 4{,}0\text{ mA}" />
+<BlockMath math="U_{CE} = 9{,}0 - 4{,}0 \cdot 10^{-3} \cdot 1000 = 5{,}0\text{ V}" />
+</MathContainer>
+
+Prüfe den Kollektorkreis: <InlineMath math="4{,}0\text{ V}" /> am Widerstand plus <InlineMath math="5{,}0\text{ V}" /> am Transistor ergeben wieder die <InlineMath math="9{,}0\text{ V}" /> der Quelle. Wer die <InlineMath math="0{,}7\text{ V}" /> vergisst, erhält zu große Ströme, und das ist der häufigste Fehler.
+
+## Logikgatter aus Schaltern
+
+Die automatische Lampe ist ein vollständiges **elektronisches System**: ein Sensor als Eingang, eine Verarbeitung, die entscheidet, und ein Gerät als Ausgang. Muss die Verarbeitung nur zwischen an und aus wählen, schreibt man die beiden Zustände als <InlineMath math="1" /> und <InlineMath math="0" />, und die Schaltungen werden zu **Logikgattern**.
+
+### Ein Signal umkehren
+
+Betrachte die Lampenschaltung als Gatter. Licht am Eingang bedeutet, die Lampe ist aus, und Dunkelheit bedeutet, die Lampe ist an. Ein Gatter, dessen Ausgang immer das Gegenteil des Eingangs ist, heißt **NOT-Gatter**, und ein einziger Transistorschalter baut es.
+
+| Eingang | Ausgang NOT |
+| :---: | :---: |
+| <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> |
+
+### Zwei Eingänge zugleich
+
+Gatter mit zwei Eingängen vergleichen diese. Ein **AND-Gatter** gibt nur dann <InlineMath math="1" /> aus, wenn beide Eingänge <InlineMath math="1" /> sind, wie eine Lampe mit zwei Schaltern in Reihe. Ein **OR-Gatter** gibt <InlineMath math="1" /> aus, sobald mindestens ein Eingang <InlineMath math="1" /> ist, wie zwei Schalter parallel.
+
+| Eingang A | Eingang B | AND | OR |
+| :---: | :---: | :---: | :---: |
+| <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+
+Ein NAND-Gatter ist ein AND mit nachfolgendem NOT, ein NOR-Gatter ein OR mit nachfolgendem NOT. Ein **integrierter Schaltkreis** bringt Millionen, ja Milliarden solcher Transistorgatter auf einem kleinen Chip unter, und so trifft der Prozessor eines Handys seine Entscheidungen.

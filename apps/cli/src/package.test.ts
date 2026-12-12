@@ -5,19 +5,29 @@ import {
   Array as Arr,
   Effect,
   FileSystem,
+  Order,
   Path,
   Result,
   Schema,
+  String as Str,
   Stream,
 } from "effect";
 import { ChildProcess } from "effect/process";
-import {
-  isAllowedPackedFile,
-  REQUIRED_PACKED_FILES,
-  readPackageVersion,
-} from "#cli/package";
+import { readPackageVersion } from "#cli/package";
 
-/** An isolated npm smoke command returned a non-zero exit status. */
+/** The package tarball holds the runtime distribution and nothing else, in name order. */
+const PACKED_FILES = [
+  "LICENSE",
+  "NOTICE",
+  "README.md",
+  "dist/main.js",
+  "package.json",
+];
+
+/** The folder every entry of a package tarball sits under. */
+const PACKED_ROOT = "package/";
+
+/** An isolated smoke command returned a non-zero exit status. */
 class CliTestCommandError extends Schema.TaggedError<
   CliTestCommandError,
   { readonly brand: unique symbol }
@@ -29,14 +39,6 @@ class CliTestCommandError extends Schema.TaggedError<
 
 const packageRoot = `${import.meta.dirname}/..`;
 const distributionRoot = `${packageRoot}/dist/package`;
-const PackResultSchema = Schema.fromJsonString(
-  Schema.NonEmptyArray(
-    Schema.Struct({
-      filename: Schema.String,
-      files: Schema.Array(Schema.Struct({ path: Schema.String })),
-    })
-  )
-);
 
 /** Collects one isolated command without leaking a child process. */
 const readCommand = Effect.fn("AksaraCliTest.readCommand")(function* (
@@ -49,8 +51,8 @@ const readCommand = Effect.fn("AksaraCliTest.readCommand")(function* (
       const childProcess = yield* ChildProcess.make(command, args, { cwd });
       const [stdout, stderr, exitCode] = yield* Effect.all(
         [
-          Stream.mkString(Stream.decodeText(childProcess.stdout)),
-          Stream.mkString(Stream.decodeText(childProcess.stderr)),
+          childProcess.stdout.pipe(Stream.decodeText, Stream.mkString),
+          childProcess.stderr.pipe(Stream.decodeText, Stream.mkString),
           childProcess.exitCode,
         ],
         { concurrency: 3 }
@@ -78,14 +80,6 @@ const runCommand = Effect.fn("AksaraCliTest.runCommand")(function* (
 });
 
 describe("Aksara CLI package", () => {
-  it("allows only the runtime distribution files", () => {
-    for (const file of REQUIRED_PACKED_FILES) {
-      expect(isAllowedPackedFile(file)).toBe(true);
-    }
-    expect(isAllowedPackedFile("src/main.ts")).toBe(false);
-    expect(isAllowedPackedFile("vitest.config.ts")).toBe(false);
-  });
-
   it.effect("reads valid package metadata and reports typed failures", () =>
     Effect.gen(function* () {
       const fileSystem = yield* FileSystem.FileSystem;
@@ -136,35 +130,36 @@ describe("Aksara CLI package", () => {
           new URL(import.meta.resolve("effect/package.json"))
         );
         yield* runCommand("bun", ["run", "build"], packageRoot);
-        const packOutput = yield* runCommand(
-          "npm",
+        const tarballPath = (yield* runCommand(
+          "bun",
           [
+            "pm",
             "pack",
             "--ignore-scripts",
-            "--json",
-            "--pack-destination",
+            "--quiet",
+            "--destination",
             directory,
           ],
           distributionRoot
+        )).trim();
+        const entries = yield* runCommand(
+          "tar",
+          ["-tzf", tarballPath],
+          directory
         );
-        const [pack] = yield* Schema.decodeEffect(PackResultSchema)(packOutput);
-        const files = Arr.map(pack.files, ({ path: file }) => file);
-        const tarballPath = path.join(directory, pack.filename);
+        const files = Arr.flatMap(Str.split("\n")(entries), (entry) =>
+          Str.startsWith(PACKED_ROOT)(entry)
+            ? [entry.slice(PACKED_ROOT.length)]
+            : []
+        );
 
         yield* fileSystem.writeFileString(
           path.join(directory, "package.json"),
           '{"name":"aksara-cli-smoke","private":true}'
         );
         yield* runCommand(
-          "npm",
-          [
-            "install",
-            "--ignore-scripts",
-            "--no-audit",
-            "--no-fund",
-            "--package-lock=false",
-            tarballPath,
-          ],
+          "bun",
+          ["add", "--ignore-scripts", "--no-save", tarballPath],
           directory
         );
 
@@ -210,10 +205,7 @@ describe("Aksara CLI package", () => {
         const help = yield* runCommand(binary, ["--help"], directory);
         const version = yield* runCommand(binary, ["--version"], directory);
 
-        expect(
-          Arr.every(REQUIRED_PACKED_FILES, (file) => Arr.contains(files, file))
-        ).toBe(true);
-        expect(Arr.every(files, isAllowedPackedFile)).toBe(true);
+        expect(Arr.sort(files, Order.String)).toEqual(PACKED_FILES);
         expect(yield* Schema.decodeEffect(JsonTextSchema)(delegated)).toEqual({
           args: ["sentinel"],
           cwd: realNested,

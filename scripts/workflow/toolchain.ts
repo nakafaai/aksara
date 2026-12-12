@@ -1,5 +1,7 @@
-import { Array as Arr, Effect, type HashMap, Option } from "effect";
-import { isScalar, parseDocument, type YAMLMap } from "yaml";
+import type { HashMap } from "effect";
+import { Array as Arr, Effect, Option } from "effect";
+import type { YAMLMap } from "yaml";
+import { isScalar, parseDocument } from "yaml";
 import {
   environmentValues,
   mergeEnvironment,
@@ -33,9 +35,9 @@ const BUN_PACKAGE_JSON_INPUTS = [
   ["bun-download-url", "Workflows must download Bun only through package.json"],
 ] as const;
 const NODE_SETUP_PREFIX = "actions/setup-node@";
-/** The reviewed actions/setup-node v7.1.0 commit that reads the Node.js line from package.json. */
+/** The reviewed actions/setup-node v7.2.0 commit that reads the Node.js line from package.json. */
 export const NODE_SETUP_ACTION =
-  "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1";
+  "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce";
 /** Setup inputs that would replace the Node.js line which the root package.json owns. */
 const NODE_PACKAGE_JSON_INPUTS = [
   [

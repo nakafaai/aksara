@@ -1,6 +1,22 @@
-# The voltages add in series, but every cell carries the whole current
+# Given
 
-The two cells in series give <InlineMath math="3.0" /> V, so the bulb draws <InlineMath math="0.90 \div 3.0 = 0.30" /> A.
+The torch holds two identical <InlineMath math="1.5\text{ V}" /> cells **connected in series**, each marked <InlineMath math="2.0\text{ A h}" />. The bulb is rated <InlineMath math="0.90\text{ W}" /> at the full <InlineMath math="3.0\text{ V}" />, and the internal resistance is ignored. Each cell costs RM <InlineMath math="2.50" />.
+
+The rechargeable pack costs RM <InlineMath math="30" /> and holds the same energy. Mains electricity costs RM <InlineMath math="0.50" /> per kilowatt-hour, and **the charger is only <InlineMath math="80\%" /> efficient**.
+
+# Asked
+
+The cost of the energy from the cells per kilowatt-hour, and the number of full charges after which the rechargeable pack pays for itself.
+
+# Solution
+
+Drinking water bought in small bottles costs far more per litre than water from the tap. **Disposable cells are the small bottles of electricity**, so the same kilowatt-hour costs much more from them than from the mains.
+
+> In series the voltages add but the capacity in ampere-hours does not, because the same charge flows through each cell in turn.
+
+## Energy stored in the pair of cells
+
+The flowchart below follows the current through the two cells. Look at the last box, which shows that **both cells carry the same current**.
 
 <Mermaid
   title={<>Series Cells Add Voltage, Not Capacity</>}
@@ -9,18 +25,45 @@ The two cells in series give <InlineMath math="3.0" /> V, so the bulb draws <Inl
     flowchart LR
       N0["Series: 1.5 + 1.5 = 3.0 V"] --> N1["I = 0.90 ÷ 3.0 = 0.30 A"]
       N1 --> N2["Same current through each cell"]
-      N2 --> N3["t = 2.0 A h ÷ 0.30 A = 6.7 h"]
   `}
 />
 
-The **same current** flows through each cell, so each one gives up charge at <InlineMath math="0.30" /> A. A <InlineMath math="2.0" /> ampere-hour cell lasts <InlineMath math="2.0 \div 0.30 = 6.7" /> hours, and both cells run flat together.
+Both cells run flat together after <InlineMath math="2.0\text{ A h}" /> of charge has passed, so the pair delivers that charge at <InlineMath math="3.0\text{ V}" />. One ampere-hour is <InlineMath math="3600\text{ C}" />.
 
-**The price of the energy**: each cell stores <InlineMath math="2.0 \times 3600 \times 1.5 = 10\,800" /> J, so the pair holds <InlineMath math="21\,600" /> J, which is <InlineMath math="0.0060" /> kilowatt-hours. At RM <InlineMath math="5.00" /> that is about RM <InlineMath math="830" /> per kilowatt-hour, more than **a thousand times** the price of mains electricity.
+<BlockMath math="\begin{aligned}
+E&=QV=(2.0)(3600)(3.0)=21\,600\text{ J}\\
+&=\frac{21\,600}{3.6\times10^{6}}=0.0060\text{ kWh}
+\end{aligned}" />
 
-**The rechargeable pack**: one charge draws <InlineMath math="0.0060 \div 0.80 = 0.0075" /> kilowatt-hours, costing under one sen, so each charge saves almost the full RM <InlineMath math="5.00" /> of a new pair of cells. The pack pays for itself after <InlineMath math="30 \div 5.00 = 6" /> charges, because the **mains energy is almost free** by comparison.
+The pair holds only <InlineMath math="0.0060\text{ kWh}" />, **six thousandths of a kilowatt-hour**, for the price of two cells.
 
-# Why the other options are wrong
+## Price of a kilowatt hour from the cells
 
-- <InlineMath math="12" /> charges counts only one cell’s price saved each time, but a charge replaces **both cells**.
-- RM <InlineMath math="420" /> per kWh adds the capacities, which holds only for cells in **parallel**.
-- RM <InlineMath math="1700" /> per kWh counts the energy of one cell but the **price of both**.
+The two cells cost RM <InlineMath math="5.00" /> together. **Divide that price by the energy** they hold.
+
+<BlockMath math="\text{price}=\frac{5.00}{0.0060}=\text{RM }833\text{ per kWh}\approx\text{RM }830\text{ per kWh}" />
+
+That is **more than a thousand times** the mains price of RM <InlineMath math="0.50" /> per kilowatt-hour.
+
+## Charges for the pack to pay for itself
+
+Each full charge gives the same <InlineMath math="0.0060\text{ kWh}" />, but the charger wastes some energy, so **the mains must supply more than the pack stores**. Each charge then saves the price of a new pair of cells, less the charging cost.
+
+<BlockMath math="\begin{aligned}
+E_{\text{mains}}&=\frac{0.0060}{0.80}=0.0075\text{ kWh}\\
+\text{charging cost}&=(0.0075)(0.50)=\text{RM }0.00375\\
+\text{saving per charge}&=5.00-0.00375=\text{RM }4.996\\
+n&=\frac{30}{4.996}=6.0
+\end{aligned}" />
+
+A charge costs less than one sen, so each one saves almost the full RM <InlineMath math="5.00" />, and the pack pays for itself **after about six charges**.
+
+## Slips with series cells and prices
+
+- <InlineMath math="12" /> charges counts only one cell’s price as saved each time, but each charge replaces **both cells**.
+- About RM <InlineMath math="420" /> per kWh adds the two capacities to <InlineMath math="4.0\text{ A h}" />, which holds only for cells **in parallel**.
+- About RM <InlineMath math="1700" /> per kWh counts the energy at one cell’s <InlineMath math="1.5\text{ V}" /> but **the price of both cells**.
+
+# Answer
+
+Energy from the cells costs **about RM <InlineMath math="830" /> per kilowatt-hour, and the rechargeable pack pays for itself after about <InlineMath math="6" /> charges**.

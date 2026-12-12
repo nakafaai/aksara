@@ -1,6 +1,18 @@
-Jede Aussage prüft eine andere Regel des Ratenkaufs: die Reihenfolge der Raten, **den Zinssprung** nach einer Laufzeit von <InlineMath math="12" /> Monaten, das Runden und die vorzeitige Ablösung. Der Plan: Schreib die Rate zuerst als allgemeine Formel und beurteile dann jede Aussage mit ihrem eigenen Beweis.
+# Gegeben
 
-# Die Formel für die Rate
+Der Ratenkauf finanziert **<InlineMath math="\text{Rp}4{.}800{.}000{,}00" /> Kreditbetrag über <InlineMath math="3" /> bis <InlineMath math="24" /> Monate** mit festem Monatszins von <InlineMath math="1{,}5\%" /> für <InlineMath math="3" /> bis <InlineMath math="12" /> Monate und <InlineMath math="2{,}5\%" /> für <InlineMath math="13" /> bis <InlineMath math="24" /> Monate.
+
+Jede Monatsrate wird auf ein Vielfaches von <InlineMath math="\text{Rp}1{.}000{,}00" /> aufgerundet, und eine vorzeitige Ablösung verlangt nur die Restschuld plus <InlineMath math="3\%" /> Strafgebühr ohne künftige Zinsen.
+
+# Gesucht
+
+Welche der vier Aussagen zu den Laufzeitoptionen und zur vorzeitigen Ablösung sind wahr und welche falsch?
+
+# Lösung
+
+> Stelle zuerst die allgemeine Formel für die Monatsrate aus Laufzeit und Zinssatz auf, damit Monotonie, Zinssprung bei dreizehn Monaten, Rundungsdifferenz und Ablöseersparnis direkt beweisbar werden.
+
+## Die Formel für die Rate
 
 Die Laufzeit sei <InlineMath math="n" /> Monate und der Zins <InlineMath math="r" /> pro Monat. Die Zinsen gesamt sind <InlineMath math="4{.}800{.}000\cdot r\cdot n" />, also hängen **die Zinsen pro Monat nicht von der Laufzeit ab**, sobald du durch <InlineMath math="n" /> teilst.
 
@@ -11,11 +23,15 @@ Die Laufzeit sei <InlineMath math="n" /> Monate und der Zins <InlineMath math="r
 
 Für <InlineMath math="r=1{,}5\%" /> ist der zweite Summand <InlineMath math="72{.}000" />. Für <InlineMath math="r=2{,}5\%" /> ist er <InlineMath math="120{.}000" />.
 
-# Laufzeiten bis zwölf Monate
+## Laufzeiten bis zwölf Monate
 
-Bei <InlineMath math="3" /> bis <InlineMath math="12" /> Monaten bleiben die <InlineMath math="72{.}000" /> gleich, während <InlineMath math="\tfrac{4{.}800{.}000}{n}" /> kleiner wird, wenn <InlineMath math="n" /> wächst. Der kleinste Abstand zweier benachbarter Laufzeiten liegt zwischen <InlineMath math="11" /> und <InlineMath math="12" /> Monaten, nämlich <InlineMath math="\tfrac{4{.}800{.}000}{11}-\tfrac{4{.}800{.}000}{12}=36{.}363{,}63\ldots" />. Dieser Abstand liegt weit über <InlineMath math="1{.}000" />, also **kann das Aufrunden keine zwei Raten gleich machen**. Die erste Aussage ist wahr.
+Bei <InlineMath math="3" /> bis <InlineMath math="12" /> Monaten bleiben die <InlineMath math="72{.}000" /> gleich, während <InlineMath math="\tfrac{4{.}800{.}000}{n}" /> kleiner wird, wenn <InlineMath math="n" /> wächst. Der kleinste Abstand zweier benachbarter Laufzeiten liegt zwischen <InlineMath math="11" /> und <InlineMath math="12" /> Monaten.
 
-# Der Zinssprung bei dreizehn Monaten
+<BlockMath math="\frac{4{.}800{.}000}{11}-\frac{4{.}800{.}000}{12}=36{.}363{,}63\ldots" />
+
+Dieser Abstand liegt weit über <InlineMath math="1{.}000" />, also **kann das Aufrunden keine zwei Raten gleich machen**. Die erste Aussage ist wahr.
+
+## Der Zinssprung bei dreizehn Monaten
 
 Eine Laufzeit von <InlineMath math="13" /> Monaten hat schon <InlineMath math="2{,}5\%" /> Zinsen pro Monat.
 
@@ -24,9 +40,7 @@ Eine Laufzeit von <InlineMath math="13" /> Monaten hat schon <InlineMath math="2
 \text{Rate bei } 13 &= 369{.}230{,}76\ldots+120{.}000=489{.}230{,}76\ldots
 \end{aligned}" />
 
-Aufgerundet beträgt die Rate bei <InlineMath math="13" /> Monaten <InlineMath math="490{.}000" />. Die Laufzeit ist länger, aber **der Anstieg der Monatszinsen ist größer** als der Rückgang des Tilgungsanteils. Die zweite Aussage ist falsch.
-
-Das Diagramm zeigt die Rate für jede Laufzeit. Die Balken sinken bis <InlineMath math="12" /> Monate und **springen bei <InlineMath math="13" /> Monaten nach oben**, weil der Monatszins von <InlineMath math="1{,}5\%" /> auf <InlineMath math="2{,}5\%" /> wechselt.
+Aufgerundet beträgt die Rate bei <InlineMath math="13" /> Monaten <InlineMath math="490{.}000" />. Die Laufzeit ist länger, aber **der Anstieg der Monatszinsen ist größer** als der Rückgang des Tilgungsanteils. Die zweite Aussage ist falsch. Das Diagramm zeigt die gerundete Monatsrate für jede mögliche Laufzeit.
 
 <Chart
   title={<>Monatliche Rate nach Laufzeit</>}
@@ -37,20 +51,31 @@ Das Diagramm zeigt die Rate für jede Laufzeit. Die Balken sinken bis <InlineMat
   valueLabel="Rate (Rupiah)"
 />
 
-# Das Runden bei neun Monaten
+Die Balken machen den Sprung direkt sichtbar: **Die Raten fallen stetig bis Monat <InlineMath math="12" /> und springen bei Monat <InlineMath math="13" /> wieder hoch**, sobald der Zins von <InlineMath math="1{,}5\%" /> auf <InlineMath math="2{,}5\%" /> wechselt.
 
-Die Rate bei <InlineMath math="9" /> Monaten ist vor dem Runden <InlineMath math="\tfrac{4{.}800{.}000}{9}+72{.}000=605{.}333{,}33\ldots" /> und wird auf <InlineMath math="606{.}000" /> aufgerundet.
+## Das Runden bei neun Monaten
+
+Vergleiche neun aufgerundete Raten von <InlineMath math="606{.}000" /> mit der exakten Summe aus Kreditbetrag und Zinsen.
 
 <BlockMath math="\begin{aligned}
+\text{Rate vor dem Runden} &= \frac{4{.}800{.}000}{9}+72{.}000=605{.}333{,}33\ldots\\
 \text{Summe aller Raten} &= 9\cdot606{.}000=5{.}454{.}000\\
 \text{Kreditbetrag plus Zinsen} &= 4{.}800{.}000+648{.}000=5{.}448{.}000
 \end{aligned}" />
 
 Es bleibt ein Unterschied von <InlineMath math="6{.}000" />, weil **jede Rate aufgerundet wird**. Die dritte Aussage ist falsch.
 
-# Vorzeitige Ablösung
+## Vorzeitige Ablösung
 
-Vergleiche einen Monat, der noch nicht gelaufen ist. Laufen die Raten weiter, kostet dieser Monat eine Rate, also mindestens <InlineMath math="\tfrac{4{.}800{.}000}{n}+4{.}800{.}000\cdot r" />. Löst du vorzeitig ab, kostet dieser Monat nur seinen Tilgungsanteil plus Strafgebühr, also <InlineMath math="1{,}03\cdot\tfrac{4{.}800{.}000}{n}" />. Der Unterschied ist mindestens <InlineMath math="4{.}800{.}000\cdot r-0{,}03\cdot\tfrac{4{.}800{.}000}{n}" />.
+Vergleiche die Kosten eines noch offenen Monats bei normalem Weiterzahlen mit der vorzeitigen Ablösung seines Tilgungsanteils samt <InlineMath math="3\%" /> Strafgebühr.
+
+<BlockMath math="\begin{aligned}
+\text{Kosten beim Weiterzahlen} &\ge \frac{4{.}800{.}000}{n}+4{.}800{.}000\cdot r\\
+\text{Kosten bei Ablösung} &= 1{,}03\cdot\frac{4{.}800{.}000}{n}\\
+\text{Ersparnis pro Restmonat} &\ge 4{.}800{.}000\cdot r-0{,}03\cdot\frac{4{.}800{.}000}{n}
+\end{aligned}" />
+
+Die kleinstmöglichen Monatszinsen und die höchstmögliche monatliche Strafgebühr für <InlineMath math="n\ge3" /> stehen sich wie folgt gegenüber.
 
 <BlockMath math="\begin{aligned}
 4{.}800{.}000\cdot r &\ge 4{.}800{.}000\cdot1{,}5\%=72{.}000\\
@@ -59,4 +84,6 @@ Vergleiche einen Monat, der noch nicht gelaufen ist. Laufen die Raten weiter, ko
 
 Jeder vorzeitig abgelöste Monat spart also mindestens <InlineMath math="72{.}000-48{.}000=24{.}000" />. Weil **die Ersparnis für jede Laufzeit und jeden Restmonat positiv ist**, ist die Gesamtzahlung immer kleiner. Die vierte Aussage ist wahr.
 
-Die erste Aussage ist also **wahr**, die zweite **falsch**, die dritte **falsch** und die vierte **wahr**.
+# Antwort
+
+**Die erste Aussage ist wahr, die zweite falsch, die dritte falsch und die vierte wahr**.

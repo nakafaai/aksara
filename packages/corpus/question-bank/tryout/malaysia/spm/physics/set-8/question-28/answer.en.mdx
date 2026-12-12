@@ -1,0 +1,81 @@
+# Given
+
+A voltmeter across a car battery reads <InlineMath math="12.5\text{ V}" /> while **a charger drives <InlineMath math="5.0\text{ A}" /> into it**, and <InlineMath math="11.8\text{ V}" /> while it supplies <InlineMath math="2.0\text{ A}" /> to a lamp. The battery's e.m.f. and internal resistance stay the same. The charger has an internal resistance of <InlineMath math="0.50\,\Omega" />, and its leads have none. An inverter on the battery **switches off below <InlineMath math="10.0\text{ V}" />** across the terminals.
+
+# Asked
+
+The internal resistance of the battery, the e.m.f. of the charger, and the greatest power the battery can deliver to the inverter without it switching off.
+
+# Solution
+
+A door on a stiff hinge is harder to push open and gentler when it swings back, because **the stiffness always works against the motion**. Internal resistance does the same to a battery: it lifts the terminal reading while current is pushed in and lowers it while current flows out.
+
+> The terminal potential difference is the e.m.f. plus the drop across the internal resistance while charging, and the e.m.f. minus that drop while supplying current. Only the power at the terminals reaches the load.
+
+## Electromotive force and internal resistance of the battery
+
+The two readings give **two equations in the same two unknowns**:
+
+<BlockMath math="\begin{aligned}
+E+5.0r&=12.5\\
+E-2.0r&=11.8\ \Rightarrow\ 7.0r=0.70,\quad r=0.10\,\Omega,\quad E=12.0\text{ V}
+\end{aligned}" />
+
+The chart below puts both readings on one line of terminal reading against current out of the battery. Notice where the line crosses the inverter's floor.
+
+<Chart
+  title={<>Terminal reading against current out of the battery</>}
+  description={<>Current in amperes along the bottom, negative while the battery is being charged and positive while it supplies current. Both readings sit on one straight line through the e.m.f. of <InlineMath math="12.0\text{ V}" /> that falls <InlineMath math="0.10\text{ V}" /> for every ampere drawn, and it meets the inverter's <InlineMath math="10.0\text{ V}" /> floor at <InlineMath math="20\text{ A}" />.</>}
+  categories={["-5", "0", "2", "5", "10", "15", "20", "25"]}
+  series={[
+    { label: "Battery's terminal reading", mark: "line", values: [12.5, 12.0, 11.8, 11.5, 11.0, 10.5, 10.0, 9.5] },
+    { label: "Inverter cut-off", mark: "line", values: [10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0] },
+  ]}
+  valueLabel="Reading (V)"
+/>
+
+Both readings sit on one straight line falling <InlineMath math="0.10\text{ V}" /> per ampere from <InlineMath math="12.0\text{ V}" />, and **it meets the <InlineMath math="10.0\text{ V}" /> floor at <InlineMath math="20\text{ A}" />**.
+
+## Electromotive force of the charger
+
+The leads have no resistance, so the charger's terminals also read <InlineMath math="12.5\text{ V}" />, and **its e.m.f. must be higher by its own internal drop**:
+
+<BlockMath math="\begin{aligned}
+E_c &= 12.5+5.0\times0.50\\
+&= 15.0\text{ V}
+\end{aligned}" />
+
+## The greatest power to the inverter
+
+Every extra ampere pulls the terminals <InlineMath math="0.10\text{ V}" /> lower, and **only the terminal power reaches the inverter**:
+
+<BlockMath math="\begin{aligned}
+12.0-0.10\,I&\ge10.0\ \Rightarrow\ I\le20\text{ A}\\
+P&=10.0\times20=200\text{ W}
+\end{aligned}" />
+
+The chart below follows the power reaching the inverter as the current grows. Compare it with the top line, which also counts the heat inside the battery.
+
+<Chart
+  title={<>Power the inverter can draw</>}
+  description={<>Current drawn from the battery in amperes along the bottom. Power reaches the inverter at the terminal reading, so it climbs to <InlineMath math="200\text{ W}" /> at <InlineMath math="20\text{ A}" />, where the inverter switches off. The top line, e.m.f. times current, also counts the heat made inside the battery.</>}
+  categories={["0", "5", "10", "15", "20", "25", "30"]}
+  series={[
+    { label: "Power reaching the inverter", mark: "line", values: [0.0, 57.5, 110.0, 157.5, 200.0, null, null] },
+    { label: "Beyond the cut-off", mark: "line", values: [null, null, null, null, 200.0, 237.5, 270.0] },
+    { label: "E.m.f. times current", mark: "line", values: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0, 360.0] },
+  ]}
+  valueLabel="Power (W)"
+/>
+
+The inverter's power stops at <InlineMath math="200\text{ W}" /> when it cuts out, while **the extra <InlineMath math="40\text{ W}" /> on the top line is heat inside the battery** that never reaches the inverter.
+
+## Answers that misread a voltage
+
+- <InlineMath math="0.35\,\Omega" /> treats the <InlineMath math="12.5\text{ V}" /> reading as the e.m.f., but **that reading was pushed up by the charging current**.
+- <InlineMath math="14.5\text{ V}" /> starts from the battery's <InlineMath math="12.0\text{ V}" /> instead of the <InlineMath math="12.5\text{ V}" /> at the terminals.
+- <InlineMath math="240\text{ W}" /> multiplies the e.m.f. by the current and counts the heat made inside the battery.
+
+# Answer
+
+The battery's internal resistance is **<InlineMath math="0.10\,\Omega" />, the charger's e.m.f. is <InlineMath math="15.0\text{ V}" />, and the battery can deliver at most <InlineMath math="200\text{ W}" /> to the inverter**.

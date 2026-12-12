@@ -1,27 +1,89 @@
-# Die Nachweise nennen Kupfer(II)-nitrat, der Rückstand zählt sein Wasser, und das Trockenmittel entfernt das Wasser
+# Gegeben
 
-Der braune Ring zeigt Nitrat, die tiefblaue Lösung in überschüssigem Ammoniak Kupfer(II). Der schwarze Rückstand ist Kupfer(II)-oxid, <InlineMath math="0{,}0100\text{ mol}" />, also wiegen <InlineMath math="0{,}0100\text{ mol}" /> Y <InlineMath math="2{,}42\text{ g}" />. Die zusätzlichen <InlineMath math="54" /> in der molaren Masse sind drei Wassermoleküle. **Wasserfreies Calciumchlorid bindet das Kristallwasser**, also erreichen nur Stickstoffdioxid und Sauerstoff die Messung.
+Ein blaues Salzhydrat Y zeigt **kein Gas mit verdünnter Salpetersäure, keinen Niederschlag mit angesäuertem Silbernitrat oder Bariumchlorid, eine positive Ringprobe und einen blauen Niederschlag, der sich in überschüssigem Ammoniak** tiefblau löst.
 
-<Chart
-  title={<>Stoffmenge jedes Produkts aus Y</>}
-  description={<>Das Erhitzen gibt <InlineMath math="0{,}0200\text{ mol}" /> Stickstoffdioxid, <InlineMath math="0{,}0050\text{ mol}" /> Sauerstoff und <InlineMath math="0{,}0300\text{ mol}" /> Wasser, das das Calciumchlorid bindet.</>}
-  bars="apart"
-  categories={["Stickstoffdioxid", "Sauerstoff", "Wasser (gebunden)"]}
-  series={[
-    { label: "Stoffmenge", mark: "bar", values: [0.0200, 0.0050, 0.0300] },
-  ]}
-  valueLabel="Stoffmenge (mol)"
+- Erhitzen von <InlineMath math="2{,}42\text{ g}" /> Y bis zur Massenkonstanz hinterlässt **<InlineMath math="0{,}80\text{ g}" /> eines schwarzen Feststoffs**.
+- Die Gase strömen durch wasserfreies Calciumchlorid und werden dann bei Raumbedingungen gemessen, <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+- Relative Atommassen: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{N}=14" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Cu}=64" />.
+
+# Gesucht
+
+Die Formel von Y und das gemessene Gasvolumen.
+
+# Lösung
+
+Stell dir vor, du sortierst eine Tüte Münzen, indem du jede prüfst. Eine Münze, die eine Prüfung nicht besteht, kommt zur Seite, und nur die Münzen, die alle bestehen, bleiben. Die Ionennachweise sortieren Y genauso, und danach **dient der schwarze Rückstand als Waage** für die Formel.
+
+> Wasserfreies Calciumchlorid ist ein Trockenmittel, also erreicht der Wasserdampf das Messrohr nie, während Stickstoffdioxid und Sauerstoff einfach durchströmen.
+
+## Die Nachweise einzeln lesen
+
+Drei Nachweise zeigen keine Veränderung und **schließen Carbonat, Chlorid und Sulfat aus**. Der braune Ring ist der positive Nachweis für Nitrat, und ein blauer Niederschlag, der sich in überschüssigem Ammoniak tiefblau löst, gehört zu Kupfer(II). Das Flussdiagramm unten sammelt alle fünf Ergebnisse. Folge jedem Pfeil bis zum untersten Kasten.
+
+<Mermaid
+  title={<>Von den Nachweisen zum Salz</>}
+  description={<>Drei Nachweise schließen Ionen aus, zwei weisen Ionen nach.</>}
+  chart={`
+    flowchart TD
+      N0["Kein Gas mit Salpetersäure: kein Carbonat"]
+      N1["Kein Niederschlag mit Silbernitrat: kein Chlorid"]
+      N2["Kein Niederschlag mit Bariumchlorid: kein Sulfat"]
+      N3["Brauner Ring: Nitrat"]
+      N4["Blauer Niederschlag, tiefblau in überschüssigem Ammoniak: Kupfer(II)"]
+      N5["Y ist ein Kupfer(II)-nitrat-Hydrat"]
+      N0 --> N5
+      N1 --> N5
+      N2 --> N5
+      N3 --> N5
+      N4 --> N5
+  `}
 />
 
+Jeder Pfeil zeigt auf denselben Kasten, also ist Y ein Kupfer(II)-nitrat-Hydrat.
+
+## Der schwarze Rückstand wiegt die Formel
+
+Der schwarze Feststoff ist Kupfer(II)-oxid, und **jedes Kupferatom stammt aus einer Formeleinheit Y**:
+
 <BlockMath math="\begin{aligned}
-n(\text{CuO})&=\tfrac{0{,}80}{80}=0{,}0100\text{ mol}\Rightarrow M_r(\text{Y})=\tfrac{2{,}42}{0{,}0100}=242\\
-242-188&=54=3\times18\Rightarrow\text{Cu(NO}_3)_2\cdot3\text{H}_2\text{O}\\
-2\text{Cu(NO}_3)_2&\rightarrow2\text{CuO}+4\text{NO}_2+\text{O}_2\\
-V&=(0{,}0200+0{,}0050)\times24{.}000=600\text{ cm}^3
+n(\text{CuO})&=\frac{0{,}80}{80}=0{,}0100\text{ mol}=n(\text{Y})\\
+M(\text{Y})&=\frac{2{,}42}{0{,}0100}=242\\
+x&=\frac{242-188}{18}=3
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Das wasserfreie Nitrat macht <InlineMath math="188" /> der Formelmasse aus, die übrigen <InlineMath math="54" /> sind drei Wassermoleküle.
 
-- <InlineMath math="480\text{ cm}^3" /> zählt nur das Stickstoffdioxid. **Das Nitrat setzt auch ein Sauerstoffmolekül je zwei Kupferionen frei**.
-- <InlineMath math="1320\text{ cm}^3" /> zählt auch die <InlineMath math="0{,}0300\text{ mol}" /> Wasser mit, die das wasserfreie Calciumchlorid vor der Messung bindet.
-- Wasserfreies Kupfer(II)-nitrat wöge für <InlineMath math="0{,}0100\text{ mol}" /> Kupfer nur <InlineMath math="1{,}88\text{ g}" />, nicht <InlineMath math="2{,}42\text{ g}" />.
+## Welche Gase das Messrohr erreichen
+
+Starkes Erhitzen zerlegt das Nitrat in Kupfer(II)-oxid, Stickstoffdioxid und Sauerstoff, während **das Kristallwasser als Dampf entweicht**:
+
+<BlockMath math="\begin{aligned}
+2\text{Cu(NO}_3)_2&\rightarrow2\text{CuO}+4\text{NO}_2+\text{O}_2\\
+n(\text{NO}_2)&=2\times0{,}0100=0{,}0200\text{ mol},\quad n(\text{O}_2)=\frac{0{,}0100}{2}=0{,}00500\text{ mol}\\
+V&=(0{,}0200+0{,}00500)\times24\,000=600\text{ cm}^3
+\end{aligned}" />
+
+Das Diagramm unten zeigt, wohin die <InlineMath math="2{,}42\text{ g}" /> Y beim Erhitzen gehen. Such die Balken, die am Calciumchlorid vorbeikommen.
+
+<Chart
+  title={<>Wohin die Masse von Y beim Erhitzen geht</>}
+  description={<>Die vier Teile ergeben zusammen wieder <InlineMath math="2{,}42\text{ g}" />. Nur die letzten beiden kommen am Calciumchlorid vorbei.</>}
+  bars="apart"
+  categories={["Wasser", "Kupfer(II)-oxid", "Stickstoffdioxid", "Sauerstoff"]}
+  series={[
+    { label: "Masse (g)", mark: "bar", values: [0.54, 0.8, 0.92, 0.16] },
+  ]}
+  valueLabel="Masse (g)"
+/>
+
+Das Wasser bleibt im U-Rohr, und das Kupfer(II)-oxid bleibt als Rückstand zurück, also **werden nur Stickstoffdioxid und Sauerstoff gemessen**, insgesamt <InlineMath math="0{,}0250\text{ mol}" /> Gas.
+
+## Ergebnisse ohne ein Produkt oder mit Dampf
+
+- Wasserfreies <InlineMath math="\text{Cu(NO}_3)_2" /> lässt <InlineMath math="0{,}54\text{ g}" /> der Probe unerklärt, die Masse von **drei Wassermolekülen pro Formeleinheit**.
+- <InlineMath math="1320\text{ cm}^3" /> lässt den Dampf durch, obwohl das Calciumchlorid das Wasser aufnimmt.
+- <InlineMath math="480\text{ cm}^3" /> zählt nur das Stickstoffdioxid und **vergisst den freigesetzten Sauerstoff**.
+
+# Antwort
+
+Y ist **<InlineMath math="\text{Cu(NO}_3)_2\cdot3\text{H}_2\text{O}" />**, und bei Raumbedingungen werden **<InlineMath math="600\text{ cm}^3" />** Gas gemessen.

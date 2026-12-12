@@ -1,14 +1,33 @@
-The six teams have <InlineMath math="9+10+12+12+13+14=70" /> members in total, but counting seats isn't enough. **A team can't be split**, and the 08:30 limit caps the number of trips. The plan: find the trip limits, find how many teams fit on one trip, then try plans from the cheapest up.
+# Given
 
-# Trip limits up to half past eight
+Six competition teams wait at the station at 07:00 with <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, <InlineMath math="12" />, <InlineMath math="13" />, and <InlineMath math="14" /> members (<InlineMath math="70" /> people in total). **No team may be split**, multiple teams may share a trip, and every team must arrive by 08:30.
+
+The fleet has <InlineMath math="1" /> bus (<InlineMath math="30" /> seats, <InlineMath math="25" /> minutes, <InlineMath math="\text{Rp}150{,}000" />) and <InlineMath math="2" /> minibuses (<InlineMath math="14" /> seats, <InlineMath math="20" /> minutes, <InlineMath math="\text{Rp}65{,}000" />).
+
+# Asked
+
+What is the cheapest shuttle cost so all six teams arrive by 08:30 without splitting any team?
+
+# Solution
+
+> Find the maximum trips allowed before 08:30 and how many whole teams fit in each vehicle per trip, then compare feasible combinations that carry all six teams to pick the lowest cost.
+
+## Trip limits up to half past eight
 
 The bus leaves at 07:00 and 07:50 and arrives at 07:25 and 08:15. Its next departure, at 08:40, is too late. Each minibus leaves at 07:00 and 07:40, while the 08:20 departure only arrives at 08:40. So **there are at most two bus trips and four minibus trips**.
 
-# Teams per trip
+## Teams per trip
 
 Even the two smallest teams make <InlineMath math="9+10=19" /> people, more than the <InlineMath math="14" /> seats of a minibus. So **one minibus trip can carry only one team**.
 
-The three smallest teams make <InlineMath math="9+10+12=31" /> people, more than the <InlineMath math="30" /> seats of the bus. So one bus trip carries at most two teams. Any two teams fit on the bus, since the two largest make only <InlineMath math="13+14=27" /> people.
+For the <InlineMath math="30" />-seat bus, check the three smallest teams and the two largest teams:
+
+<BlockMath math="\begin{aligned}
+\text{three smallest teams} &: 9+10+12=31>30 \\
+\text{two largest teams} &: 13+14=27\le30
+\end{aligned}" />
+
+So one bus trip carries at most two teams, and any two teams fit on the bus.
 
 The chart below puts each team next to the minibus capacity. **Each bar fits on its own, but the two smallest bars alone make <InlineMath math="19" /> people**, so one minibus can only carry one team.
 
@@ -24,7 +43,9 @@ The chart below puts each team next to the minibus capacity. **Each bar fits on 
   valueLabel="People"
 />
 
-# The cheapest plan
+Because every team exceeds half the minibus capacity, the problem shifts cleanly from counting raw seats to counting whole teams per trip.
+
+## The cheapest plan
 
 Say there are <InlineMath math="b" /> bus trips and <InlineMath math="m" /> minibus trips. All six teams must travel, so <InlineMath math="2b+m\ge6" />, with <InlineMath math="b\le2" /> and <InlineMath math="m\le4" />. Try each value of <InlineMath math="b" />.
 
@@ -34,9 +55,11 @@ b=1 &: m\ge4, \quad \text{cost }150{,}000+4\times65{,}000=410{,}000 \\
 b=2 &: m\ge2, \quad \text{cost }2\times150{,}000+2\times65{,}000=430{,}000
 \end{aligned}" />
 
-So **one bus trip and four minibus trips** give the smallest cost, <InlineMath math="\text{Rp}410{,}000" />. One way to arrange it: the bus takes the teams of <InlineMath math="13" /> and <InlineMath math="14" /> (<InlineMath math="27" /> people), and four minibus trips take the teams of <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, and <InlineMath math="12" />. Check the times: the bus arrives at 07:25, and the minibuses arrive at 07:20 and 08:00. Everyone's on time.
+So **one bus trip and four minibus trips** give the smallest cost, <InlineMath math="\text{Rp}410{,}000" />.
 
-# The wrong options
+One way to arrange it: the bus takes the teams of <InlineMath math="13" /> and <InlineMath math="14" /> (<InlineMath math="27" /> people), and four minibus trips take the teams of <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, and <InlineMath math="12" />. The bus arrives at 07:25 and the minibuses arrive at 07:20 and 08:00, all on time.
+
+## The wrong options
 
 The cheaper options **only count seats** or forget the time limit.
 
@@ -45,4 +68,6 @@ The cheaper options **only count seats** or forget the time limit.
 - <InlineMath math="\text{Rp}365{,}000" /> uses <InlineMath math="2" /> bus trips and <InlineMath math="1" /> minibus trip (<InlineMath math="74" /> seats), but five teams on two bus trips put three teams on one of them.
 - <InlineMath math="\text{Rp}390{,}000" /> uses <InlineMath math="6" /> minibus trips, one team each, but the minibuses only have time for <InlineMath math="4" /> trips before 08:30.
 
-So the cheapest cost for the six teams is <InlineMath math="\text{Rp}410{,}000" />.
+# Answer
+
+**The cheapest shuttle cost for all six teams is <InlineMath math="\text{Rp}410{,}000" />**.

@@ -1,0 +1,62 @@
+# Given
+
+The scale's single spring obeys Hooke's law **up to an extension of <InlineMath math="15\text{ cm}" />**, and its marks read <InlineMath math="4.0\text{ N}" /> per <InlineMath math="1.0\text{ cm}" /> from <InlineMath math="0" /> to <InlineMath math="50\text{ N}" />. All its coils stretch by the same amount. The spring snaps exactly in the middle, and the two halves are fixed **side by side, sharing the load equally**, with the pointer moving by the extension of each half.
+
+# Asked
+
+The spring constant of the two halves together, the reading for a suitcase that truly weighs <InlineMath math="100\text{ N}" />, and the heaviest load before the halves stop obeying Hooke's law.
+
+# Solution
+
+Pull on a long chain of paper clips and every link opens a little, so a chain half as long **stretches half as far** under the same pull. The coils of a spring behave like those links, and that one idea settles both the stiffness and the limit of each half.
+
+> Cutting a spring in half doubles its spring constant, and springs side by side add their spring constants. The Hooke's law limit belongs to each coil, so a half spring reaches it at half the extension.
+
+## Stiffness of the repaired pair
+
+The old marks mean <InlineMath math="400\text{ N m}^{-1}" />. A half spring stretches half as far for the same force, and **side by side the halves add**, so the reading for <InlineMath math="100\text{ N}" /> follows from the old marks:
+
+<BlockMath math="\begin{aligned}
+k_1&=2\times400=800\text{ N m}^{-1},\qquad k=800+800=1600\text{ N m}^{-1}\\
+x&=\frac{100}{1600}=0.0625\text{ m}=6.25\text{ cm}\ \Rightarrow\ 6.25\times4.0=25\text{ N}
+\end{aligned}" />
+
+Keeping <InlineMath math="400\text{ N m}^{-1}" /> for each half would give only <InlineMath math="800\text{ N m}^{-1}" />, as if cutting a spring left each piece as soft as the whole.
+
+## A scale that reads a quarter
+
+The marks still assume the old spring, while the pair is **four times as stiff**. The <InlineMath math="100\text{ N}" /> suitcase stretches the pair only <InlineMath math="6.25\text{ cm}" />, so the pointer stops at <InlineMath math="25\text{ N}" />, a quarter of the true weight.
+
+## The limit of each half
+
+The whole spring reaches its limit at <InlineMath math="15\text{ cm}" />, so a half spring with **half the coils reaches it at <InlineMath math="7.5\text{ cm}" />**:
+
+<BlockMath math="\begin{aligned}
+F_{\text{half}} &= 800\times0.075=60\text{ N}\\
+F_{\max} &= 2\times60=120\text{ N}
+\end{aligned}" />
+
+The chart below sets force against extension for the whole spring and for the repaired pair. Look at where each line stops.
+
+<Chart
+  title={<>Force against extension before and after the repair</>}
+  description={<>Extension in centimetres along the bottom. The whole spring needs <InlineMath math="4.0\text{ N}" /> per centimetre and reaches its limit at <InlineMath math="15\text{ cm}" /> with <InlineMath math="60\text{ N}" />. The pair of halves needs four times as much force per centimetre and reaches its limit at <InlineMath math="7.5\text{ cm}" /> with <InlineMath math="120\text{ N}" />.</>}
+  categories={["0", "2.5", "5.0", "7.5", "10", "12.5", "15"]}
+  series={[
+    { label: "Whole spring", mark: "line", values: [0, 10, 20, 30, 40, 50, 60] },
+    { label: "Two halves side by side", mark: "line", values: [0, 40, 80, 120, null, null, null] },
+  ]}
+  valueLabel="Force (N)"
+/>
+
+The pair is four times as steep but stops at half the extension, so **it carries twice the load** of the old spring at its limit. At <InlineMath math="120\text{ N}" /> the pointer shows only <InlineMath math="30\text{ N}" />.
+
+## Where the wrong values come from
+
+- <InlineMath math="800\text{ N m}^{-1}" /> with <InlineMath math="50\text{ N}" /> keeps <InlineMath math="400\text{ N m}^{-1}" /> for each half, as if **a cut spring were as soft as the whole**.
+- <InlineMath math="240\text{ N}" /> allows each half the full <InlineMath math="15\text{ cm}" />, which would stretch every coil past its limit.
+- <InlineMath math="60\text{ N}" /> treats each half as weaker, carrying only <InlineMath math="30\text{ N}" /> before its limit.
+
+# Answer
+
+Together the halves have **a spring constant of <InlineMath math="1600\text{ N m}^{-1}" />, the <InlineMath math="100\text{ N}" /> suitcase reads <InlineMath math="25\text{ N}" />, and the scale can carry at most <InlineMath math="120\text{ N}" />** within Hooke's law.

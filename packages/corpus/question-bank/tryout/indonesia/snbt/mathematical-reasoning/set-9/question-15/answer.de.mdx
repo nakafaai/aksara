@@ -1,15 +1,27 @@
-Gesucht ist der Mindestschlaf am Montagabend der nächsten Woche. Diese Nacht muss ihr eigenes Ziel von <InlineMath math="480" /> Minuten erfüllen **und** die Schuld aus dieser Woche tilgen. Der Plan: Bestimm den effektiven Schlaf jeder Nacht, verfolge die Schuld Nacht für Nacht mit der Nullregel und addiere dann das Ziel einer Nacht. Alle Zeiten sind in Minuten.
+# Gegeben
 
-# Effektiver Schlaf in jeder Nacht
+Die App berechnet die Schlafschuld in der Folgewoche nach denselben Regeln weiter, mit einem **Tagesziel von <InlineMath math="480" /> Minuten effektivem Schlaf**. Die Schuld startet vor Montag bei null und sinkt nie unter null. Alle Zeiten unten sind in Minuten.
 
-Die Zeit im Bett reicht vom Einschlafen bis zum Aufwachen. Liegt die Schlafenszeit vor Mitternacht, zählst du zuerst bis 24.00 Uhr. Am Dienstag sind das <InlineMath math="30" /> Minuten bis 24.00 Uhr plus <InlineMath math="360" /> Minuten bis 06.00 Uhr, also <InlineMath math="390" /> Minuten. **Der Mittwoch beginnt erst nach Mitternacht**, er läuft also direkt von 00.20 bis 06.50 Uhr, das sind <InlineMath math="390" /> Minuten. Nach Abzug der Wachzeit ergibt sich Folgendes.
+# Gesucht
+
+Wie viele Minuten effektiven Schlaf braucht die Person am Montagabend der nächsten Woche mindestens, damit die Schlafschuld danach null ist?
+
+# Lösung
+
+> Bestimme den effektiven Schlaf jeder Nacht der ersten Woche, verfolge die Schlafschuld Nacht für Nacht mit der Nullgrenze und addiere dann die Restschuld vom Sonntagabend zum Ziel des nächsten Montags.
+
+## Effektiver Schlaf in jeder Nacht
+
+Die Zeit im Bett reicht vom Einschlafen bis zum Aufwachen. Liegt die Schlafenszeit vor Mitternacht, zählst du zuerst bis 24.00 Uhr.
+
+Am Dienstag sind das <InlineMath math="30" /> Minuten bis 24.00 Uhr plus <InlineMath math="360" /> Minuten bis 06.00 Uhr, also <InlineMath math="390" /> Minuten. **Der Mittwoch beginnt erst nach Mitternacht**, er läuft also direkt von 00.20 bis 06.50 Uhr, das sind <InlineMath math="390" /> Minuten. Nach Abzug der Wachzeit ergibt sich Folgendes.
 
 | Tag | Mo | Di | Mi | Do | Fr | Sa | So |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Im Bett | <InlineMath math="520" /> | <InlineMath math="390" /> | <InlineMath math="390" /> | <InlineMath math="540" /> | <InlineMath math="360" /> | <InlineMath math="630" /> | <InlineMath math="600" /> |
 | Effektiver Schlaf | <InlineMath math="500" /> | <InlineMath math="375" /> | <InlineMath math="380" /> | <InlineMath math="515" /> | <InlineMath math="360" /> | <InlineMath math="600" /> | <InlineMath math="560" /> |
 
-# Schlafschuld Nacht für Nacht
+## Schlafschuld Nacht für Nacht
 
 Jede Nacht ist die neue Schuld die alte Schuld plus <InlineMath math="480" /> minus den effektiven Schlaf. **Kommt etwas Negatives heraus, wird die Schuld auf null gesetzt**, weil zusätzlicher Schlaf nicht gespeichert wird.
 
@@ -25,13 +37,20 @@ Jede Nacht ist die neue Schuld die alte Schuld plus <InlineMath math="480" /> mi
 
 Nach dem Sonntagabend beträgt die Schuld <InlineMath math="90" /> Minuten. Nur der Montagabend fällt unter die Nullregel, deshalb verfallen dort <InlineMath math="20" /> Minuten.
 
-# Schlaf, der am nächsten Montagabend nötig ist
+## Nötiger Schlaf am nächsten Montagabend
 
 Damit die Schuld null wird, muss der effektive Schlaf das Ziel dieser Nacht und die ganze alte Schuld abdecken.
 
 <BlockMath math="90+480-x\le0\ \Rightarrow\ x\ge570" />
 
-Kontrolle: Mit <InlineMath math="570" /> Minuten ist die Schuld <InlineMath math="90+480-570=0" />. Mit <InlineMath math="569" /> Minuten bleibt noch <InlineMath math="1" /> Minute. Es braucht also **mindestens <InlineMath math="570" /> Minuten**, das sind <InlineMath math="9" /> Stunden <InlineMath math="30" /> Minuten.
+Prüfe die Grenzwerte:
+
+<BlockMath math="\begin{aligned}
+x=570 &: 90+480-570=0 \\
+x=569 &: 90+480-569=1
+\end{aligned}" />
+
+Es braucht also **mindestens <InlineMath math="570" /> Minuten**, das sind <InlineMath math="9" /> Stunden <InlineMath math="30" /> Minuten.
 
 Das Diagramm verfolgt die Schlafschuld bis zur Montagnacht der Folgewoche. **Die <InlineMath math="90" /> Minuten Schuld vom Sonntag verschwinden erst**, wenn die nächste Montagnacht <InlineMath math="570" /> Minuten effektiven Schlaf bringt.
 
@@ -44,11 +63,15 @@ Das Diagramm verfolgt die Schlafschuld bis zur Montagnacht der Folgewoche. **Die
   valueLabel="Schlafschuld (Minuten)"
 />
 
-# Fallen, die du vermeiden solltest
+Der Abfall des Balkens von <InlineMath math="90" /> Minuten am Sonntag auf <InlineMath math="0" /> am nächsten Montag zeigt den vollständigen Ausgleich aus Rückstand und Tagesziel.
+
+## Häufige Fehler
 
 Andere Antworten entstehen, wenn **die Schuld nur aus der Gesamtdifferenz berechnet wird** oder das Ziel vergessen wird.
 
 - Die Gesamtdifferenz <InlineMath math="7\times480-3{.}290=70" /> übersieht die Nullregel am Montagabend und führt zu <InlineMath math="480+70=550" /> Minuten.
 - Die Antwort <InlineMath math="90" /> tilgt nur die alte Schuld und vergisst, dass der nächste Montagabend selbst ein Ziel von <InlineMath math="480" /> Minuten hat.
 
-Die Person braucht am Montagabend der nächsten Woche also mindestens <InlineMath math="570" /> Minuten effektiven Schlaf.
+# Antwort
+
+**Die Person braucht am Montagabend der nächsten Woche mindestens <InlineMath math="570" /> Minuten effektiven Schlaf**.

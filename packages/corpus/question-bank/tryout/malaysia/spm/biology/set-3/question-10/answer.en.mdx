@@ -1,6 +1,20 @@
-# Compare the pressures on the two sides of each valve
+# Given
 
-The **bicuspid valve** lies between the atrium and the ventricle, so it is open only while the atrium is above the ventricle. The **semilunar valve** lies between the ventricle and the aorta, so it is open only while the ventricle is above the aorta.
+The pressures in the left atrium, left ventricle and aorta are measured every <InlineMath math="0.1\text{ s}" /> during one heartbeat. **Each valve opens only when the pressure behind it is higher than the pressure in front of it**.
+
+# Asked
+
+The two times at which both the bicuspid valve and the semilunar valve of the aorta are closed.
+
+# Solution
+
+Picture a waiting room with a one-way turnstile in and another one-way turnstile out. **When the room pushes harder than the entrance but less than the exit, nobody moves**. The left ventricle is that room, with the bicuspid valve as the way in and the semilunar valve as the way out.
+
+> Both valves are shut whenever the ventricle's pressure sits above the atrium's but below the aorta's.
+
+## The three pressure traces
+
+The line graph below shows the three pressures through the beat. Read it from left to right and watch where the ventricle line crosses the others.
 
 <Chart
   title={<>Pressures in the Left Side of the Heart</>}
@@ -14,6 +28,12 @@ The **bicuspid valve** lies between the atrium and the ventricle, so it is open 
   description={<>The ventricle rises above the atrium from <InlineMath math="0.2\text{ s}" /> and above the aorta only at <InlineMath math="0.3" /> and <InlineMath math="0.4\text{ s}" />. At <InlineMath math="0.5\text{ s}" /> it is above the atrium but below the aorta, and from <InlineMath math="0.6\text{ s}" /> it is below the atrium again.</>}
 />
 
+**The ventricle line sits between the other two at <InlineMath math="0.2\text{ s}" /> and again at <InlineMath math="0.5\text{ s}" />**.
+
+## Checking each time
+
+The table below compares **the pressures on both sides of each valve** at every time. Read it row by row.
+
 | Time (s) | Atrium above ventricle? | Ventricle above aorta? | Both valves closed? |
 | --- | --- | --- | --- |
 | <InlineMath math="0.1" /> | yes, <InlineMath math="1.4>1.1" /> | no | no |
@@ -23,12 +43,14 @@ The **bicuspid valve** lies between the atrium and the ventricle, so it is open 
 | <InlineMath math="0.5" /> | no, <InlineMath math="0.9<6.0" /> | no, <InlineMath math="6.0<12.5" /> | yes |
 | <InlineMath math="0.6" /> | yes, <InlineMath math="1.1>0.8" /> | no | no |
 
-At <InlineMath math="0.2\text{ s}" /> the ventricle is contracting but has not yet beaten the aorta, and at <InlineMath math="0.5\text{ s}" /> it is relaxing but is still above the atrium. In both moments the blood in the ventricle has **no way out**.
+At <InlineMath math="0.2\text{ s}" /> the ventricle is contracting but has not yet beaten the aorta, and at <InlineMath math="0.5\text{ s}" /> it is relaxing but is still above the atrium, so **its blood has no way out**.
 
-So both valves are closed at <InlineMath math="0.2\text{ s}" /> and <InlineMath math="0.5\text{ s}" />.
+## Answers that slip
 
-# Why the other options are wrong
+- <InlineMath math="0.3\text{ s}" /> and <InlineMath math="0.4\text{ s}" /> are the highest pressures, though **that is when the semilunar valve is open**.
+- <InlineMath math="0.1\text{ s}" /> and <InlineMath math="0.6\text{ s}" /> are moments when the atrium is above the ventricle, though that opens the bicuspid valve.
+- <InlineMath math="0.2\text{ s}" /> and <InlineMath math="0.6\text{ s}" /> checks only the semilunar valve at <InlineMath math="0.6\text{ s}" />, though the bicuspid valve has opened again by then.
 
-- <InlineMath math="0.3\text{ s}" /> and <InlineMath math="0.4\text{ s}" /> are the highest pressures, **but that is when the semilunar valve is open** and blood leaves for the aorta.
-- <InlineMath math="0.1\text{ s}" /> and <InlineMath math="0.6\text{ s}" /> are moments when the atrium is above the ventricle, **so the bicuspid valve is open**.
-- <InlineMath math="0.2\text{ s}" /> and <InlineMath math="0.6\text{ s}" /> checks only the semilunar valve at <InlineMath math="0.6\text{ s}" /> and forgets that the **bicuspid valve has opened again**.
+# Answer
+
+**Both valves are closed at <InlineMath math="0.2\text{ s}" /> and <InlineMath math="0.5\text{ s}" />**.

@@ -1,49 +1,79 @@
-# Setiap etena mengambil satu hidrogen dan menyisakan satu etana
+# Diketahui
 
-Etana tidak bereaksi. Etena mengadisi hidrogen, jadi dua volume gas menjadi satu. **Setiap sentimeter kubik etena mengecilkan total sebanyak satu sentimeter kubik**, sehingga penurunan volume sama dengan volume etena.
+**Campuran <InlineMath math="4{,}72\text{ g}" /> etil etanoat dan asam etanoat** direfluks dengan **<InlineMath math="50{,}0\text{ cm}^3" /> natrium hidroksida <InlineMath math="2{,}00\text{ mol dm}^{-3}" />** sampai semua esternya bereaksi. Campuran itu diencerkan menjadi <InlineMath math="250\text{ cm}^3" />, dan **sampel <InlineMath math="25{,}0\text{ cm}^3" /> butuh <InlineMath math="40{,}0\text{ cm}^3" /> asam klorida <InlineMath math="0{,}100\text{ mol dm}^{-3}" />** untuk menetralkan sisa basa. Ambil H <InlineMath math="=1" />, C <InlineMath math="=12" />, O <InlineMath math="=16" />, dan Na <InlineMath math="=23" />.
+
+# Ditanyakan
+
+Massa etil etanoat dalam campuran, massa natrium etanoat yang terbentuk, dan massa etanol yang terbentuk.
+
+# Penyelesaian
+
+Bayangkan sebungkus permen yang dibagikan ke teman-teman. Dengan menghitung sisa di bungkusnya, kamu tahu berapa yang sudah dibagikan, meskipun kamu tidak melihat siapa mengambil apa. Di sini **asam klorida menghitung sisa basa**, jadi basa yang diambil ester dan asam adalah selisihnya.
+
+> Kembalikan dulu sampel titrasi ke skala seluruh labu sebelum dikurangkan dari jumlah awal, kalau tidak setiap angka sesudahnya meleset sepuluh kali.
+
+Ikuti panah dari <InlineMath math="100\text{ mmol}" /> natrium hidroksida pada diagram berikut. Lihat ke mana tiap bagian pergi dan apa yang dihasilkannya.
+
+<Mermaid
+  title={<>Ke mana ion hidroksida pergi selama refluks</>}
+  description={<>Asam klorida hanya mengukur <InlineMath math="40{,}0\text{ mmol}" /> yang tersisa. Ester dan asam berbagi sisanya, dan keduanya mengubah bagian masing-masing menjadi natrium etanoat.</>}
+  chart={`
+    flowchart TD
+      N0["100 mmol NaOH"]
+      N1["40,0 mmol ke etil etanoat"]
+      N2["20,0 mmol ke asam etanoat"]
+      N3["Sisa 40,0 mmol: 4,00 mmol per porsi"]
+      N4["40,0 mmol etanol: 1,84 g"]
+      N5["60,0 mmol natrium etanoat: 4,92 g"]
+      N0 --> N1
+      N0 --> N2
+      N0 --> N3
+      N1 --> N4
+      N1 --> N5
+      N2 --> N5
+  `}
+/>
+
+Diagram itu menunjukkan basa terbagi tiga: <InlineMath math="40{,}0\text{ mmol}" /> ke ester, <InlineMath math="20{,}0\text{ mmol}" /> ke asam, dan <InlineMath math="40{,}0\text{ mmol}" /> tersisa. **Ester dan asam sama-sama menghasilkan natrium etanoat**, tetapi hanya ester yang menghasilkan etanol.
+
+## Basa yang dipakai campuran
+
+Sampel itu sepersepuluh labu, jadi kalikan asam klorida yang dipakai dengan sepuluh untuk mendapat **natrium hidroksida yang tersisa di seluruh labu**:
 
 <BlockMath math="\begin{aligned}
-\text{C}_2\text{H}_4+\text{H}_2&\rightarrow\text{C}_2\text{H}_6\\
-\text{penurunan}&=(30+40)-50=20\text{ cm}^3\\
-V(\text{C}_2\text{H}_4)&=20\text{ cm}^3
+n(\text{NaOH})_{\text{awal}}&=2{,}00\times\frac{50{,}0}{1000}=0{,}100\text{ mol}\\
+n(\text{NaOH})_{\text{sisa}}&=10\times0{,}100\times\frac{40{,}0}{1000}=0{,}0400\text{ mol}\\
+n(\text{NaOH})_{\text{terpakai}}&=0{,}100-0{,}0400=0{,}0600\text{ mol}
 \end{aligned}" />
 
-Putar kedua molekul: etana adalah etena yang ikatan rangkapnya terbuka dan tiap karbonnya mendapat satu atom hidrogen.
+## Membagi basa antara ester dan asam
 
-<MoleculeShapeLab
-  title={<>Etena menjadi etana</>}
-  description={<>Etena punya ikatan rangkap di antara dua atom karbonnya. Setelah mengadisi hidrogen, etana hanya punya ikatan tunggal.</>}
-  molecules={[
-    { id: "ethene", name: "etena" },
-    { id: "ethane", name: "etana" },
-  ]}
-  labels={{
-    atoms: <>Atom</>,
-    choose: "Pilih molekul",
-    fill: <>Model ruang terisi</>,
-    formula: <>Rumus</>,
-    mass: <>Massa molekul relatif</>,
-    shape: <>Sudut ikatan</>,
-    view: "Etena dan etana",
-  }}
-/>
+Misalkan <InlineMath math="x" /> mol ester dan <InlineMath math="y" /> mol asam. Masing-masing mengambil satu ion hidroksida per molekul, jadi **dua persamaan menyelesaikan dua bilangan yang dicari**:
 
-<Chart
-  title={<>Volume gas sebelum dan sesudah</>}
-  description={<>Sebelum: <InlineMath math="20\text{ cm}^3" /> etena, <InlineMath math="10\text{ cm}^3" /> etana, dan <InlineMath math="40\text{ cm}^3" /> hidrogen. Sesudah: tidak ada etena, <InlineMath math="30\text{ cm}^3" /> etana, dan <InlineMath math="20\text{ cm}^3" /> hidrogen, total <InlineMath math="50\text{ cm}^3" />.</>}
-  bars="apart"
-  categories={["Etena", "Etana", "Hidrogen"]}
-  series={[
-    { label: "Sebelum", mark: "bar", values: [20, 10, 40] },
-    { label: "Sesudah", mark: "bar", values: [0, 30, 20] },
-  ]}
-  valueLabel="Volume (cm³)"
-/>
+<BlockMath math="\begin{aligned}
+x+y&=0{,}0600\\
+88x+60y&=4{,}72\\
+88x+60(0{,}0600-x)&=4{,}72\quad\Rightarrow\quad28x=1{,}12,\ x=0{,}0400\text{ mol}\\
+m(\text{ester})&=0{,}0400\times88=3{,}52\text{ g}
+\end{aligned}" />
 
-Cek: tersisa <InlineMath math="30\text{ cm}^3" /> etana dan <InlineMath math="20\text{ cm}^3" /> hidrogen, total <InlineMath math="50\text{ cm}^3" />, sesuai pengukuran.
+Jadi asamnya <InlineMath math="0{,}0200\text{ mol}" />, dan massanya cocok: <InlineMath math="3{,}52+1{,}20=4{,}72\text{ g}" />.
 
-# Kenapa pilihan lain salah
+## Hasil tiap reaksi di labu
 
-- <InlineMath math="10\text{ cm}^3" /> membagi penurunan <InlineMath math="20\text{ cm}^3" /> antara etena dan hidrogen, padahal satu volume masing-masing menjadi satu volume etana, jadi penurunannya sama dengan etena saja.
-- <InlineMath math="30\text{ cm}^3" /> menganggap seluruh campuran adalah etena. Kalau begitu, <InlineMath math="30\text{ cm}^3" /> hidrogen bereaksi dan hanya <InlineMath math="40\text{ cm}^3" /> gas tersisa.
-- <InlineMath math="40\text{ cm}^3" /> menganggap semua hidrogen habis. **Hidrogen berlebih di sini**, dan <InlineMath math="20\text{ cm}^3" /> masih tersisa.
+**Setiap ion hidroksida yang bereaksi menghasilkan satu ion etanoat**, baik dari ester maupun dari asam. Hanya ester yang punya gugus etil, jadi hanya bagiannya yang menghasilkan etanol:
+
+<BlockMath math="\begin{aligned}
+m(\text{CH}_3\text{COONa})&=0{,}0600\times82=4{,}92\text{ g}\\
+m(\text{C}_2\text{H}_5\text{OH})&=0{,}0400\times46=1{,}84\text{ g}
+\end{aligned}" />
+
+## Bagian yang dilupakan tiap kekeliruan
+
+- <InlineMath math="5{,}28\text{ g}" /> ester memberikan seluruh <InlineMath math="0{,}0600\text{ mol}" /> kepada ester, sehingga massanya **lebih berat dari seluruh campuran <InlineMath math="4{,}72\text{ g}" />**.
+- <InlineMath math="3{,}28\text{ g}" /> natrium etanoat hanya menghitung bagian ester dan lupa garam yang terbentuk saat asam dinetralkan.
+- <InlineMath math="2{,}76\text{ g}" /> etanol membiarkan asam ikut melepas etanol, padahal asam etanoat tidak punya gugus etil.
+
+# Jawaban
+
+Campuran itu berisi **<InlineMath math="3{,}52\text{ g}" /> etil etanoat**, dan refluks menghasilkan **<InlineMath math="4{,}92\text{ g}" /> natrium etanoat** serta **<InlineMath math="1{,}84\text{ g}" /> etanol**.

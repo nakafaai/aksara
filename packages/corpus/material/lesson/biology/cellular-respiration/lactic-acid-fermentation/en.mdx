@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "Lactic Acid Fermentation",
+  description:
+    "See why sprinting muscles make lactic acid, how heavy breathing repays the oxygen debt, what really causes soreness a day later, and how bacteria turn milk into yogurt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Cellular Respiration",
+};
+
+## Sprinting Short of Oxygen
+
+When you sprint, your muscle fibres use ATP faster than your blood can deliver oxygen. So the fibres switch to making ATP without oxygen through **lactic acid fermentation** in the cytoplasm.
+
+One glucose becomes two molecules of lactic acid, and no carbon dioxide comes out:
+
+<MathContainer>
+<BlockMath math="\text{glucose} \rightarrow \text{lactic acid} + \text{energy } (150\text{ kJ})" />
+<BlockMath math="\mathrm{C_6H_{12}O_6} \rightarrow 2\mathrm{C_3H_6O_3}" />
+</MathContainer>
+
+That's far less energy. One mole of glucose releases only about <InlineMath math="150\text{ kJ}" /> and gives <InlineMath math="2" /> ATP per glucose, so glycolysis alone can sustain hard muscle work for only about a minute.
+
+As lactic acid builds up, the inside of the fibre turns more acidic and **the pH inside the fibre drops**. A low pH slows down enzymes, so lactic acid contributes to muscle fatigue.
+
+Yeast and plant roots ferment too, but they make ethanol instead, in [alcoholic fermentation](/en/subjects/biology/cellular-respiration/alcoholic-fermentation). The full oxygen path is in [aerobic respiration](/en/subjects/biology/cellular-respiration/aerobic-respiration).
+
+## Paying Back Oxygen Debt
+
+When you stop running, you keep breathing fast and deeply for a while. That extra oxygen pays back what the sprint ran short of, known as the **oxygen debt**.
+
+That oxygen goes to three jobs: **clearing the lactic acid**, rebuilding the muscle's store of ready energy, and reloading the oxygen held in muscle.
+
+### Clearing Lactic Acid
+
+Your blood carries the lactic acid to the **liver**. There, part of it is turned into glucose or glycogen, while the rest is turned back into pyruvic acid and oxidised to carbon dioxide and water.
+
+> Heavy breathing after a sprint is your body paying back its oxygen debt, not lactic acid lingering into the next day.
+
+### Shortfall and Debt
+
+In this muscle model, set the extra oxygen the sprint needs, then play it. Watch the lactic acid gauge climb while oxygen uptake stays below demand, and follow the arrow to the liver.
+
+<OxygenDebtLab
+  title={<>Muscle Fibres during and after a Sprint</>}
+  description={
+    <>
+      Rest until minute <InlineMath math="2" />, sprint until minute{" "}
+      <InlineMath math="8" />, then recover. At rest you take in{" "}
+      <InlineMath math="0.3" /> litres of oxygen a minute.
+    </>
+  }
+  demand={{ min: 1, max: 2.5, value: 2 }}
+  rest={0.3}
+  labels={{
+    demand: "Extra oxygen the sprint needs, litres a minute",
+    need: <>Oxygen your muscles need now</>,
+    uptake: <>Oxygen you take in now</>,
+    shortfall: <>Oxygen shortfall so far</>,
+    debt: <>Oxygen debt paid back so far</>,
+    lactic: <>Lactic acid in the fibres</>,
+    force: <>Force the muscle still gives</>,
+    time: "Time",
+    parts: {
+      fibre: "Muscle fibre",
+      capillary: "Capillary",
+      cell: "Red blood cell",
+      liver: "Lactic acid to the liver",
+    },
+    view: "A bundle of skeletal muscle fibres with capillaries between them",
+  }}
+/>
+
+At the start of the sprint, oxygen uptake rises slowly. The gap between the demand line and the uptake curve is the **oxygen shortfall**.
+
+After minute <InlineMath math="8" /> the sprint ends, yet oxygen uptake stays above the resting rate to repay the oxygen debt. Raise the demand and both areas grow. The curves here are simplified because real values vary from person to person.
+
+## Soreness a Day Later
+
+Sore muscles a day or two after hard exercise often get blamed on lactic acid. The timing doesn't fit: **lactic acid in the blood returns to its pre-exercise level within about an hour**, whereas soreness peaks <InlineMath math="24" /> to <InlineMath math="72" /> hours later.
+
+That late soreness comes from tiny tears in muscle fibres and the inflammation that follows, especially when a muscle stretches while contracting such as running downhill. When your legs ache on day two, the lactic acid was cleared long ago.
+
+## Lactobacillus in Milk
+
+*Lactobacillus* bacteria carry out lactic acid fermentation just like oxygen-starved muscle fibres. They turn milk sugar into lactic acid.
+
+The milk turns sour and thick because **the acid makes milk proteins set**, which is how yogurt and cheese are made.
+
+The same chemistry explains why yogurt keeps well. The acid lowers the pH so far that most bacteria that spoil milk cannot grow, and **no oxygen is needed** at any step, so the bacteria work inside a closed pot.

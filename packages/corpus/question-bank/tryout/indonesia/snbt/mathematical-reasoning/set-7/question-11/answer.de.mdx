@@ -1,10 +1,23 @@
-Jede Aussage vergleicht Wege, den Salzgehalt zu steuern, also braucht jede ihre eigene Rechnung. Der Plan: **Halte Salzmenge und Wassermenge immer getrennt**, denn der Salzgehalt ist Salz geteilt durch Wasser, und prüfe dann, was jeder Schritt hinzufügt oder wegnimmt.
+# Gegeben
 
-# Zweimal wenig oder einmal viel
+Ein volles **<InlineMath math="120\text{ Liter}" />**-Aquarium verliert täglich <InlineMath math="4\text{ Liter}" /> reines Wasser durch Verdunstung. Zum Nachfüllen gibt es nur **Süßwasser (<InlineMath math="0\text{ g/L}" />)** und **künstliches Meerwasser (<InlineMath math="35\text{ g/L}" />)**.
 
-Wenn <InlineMath math="20\text{ Liter}" /> entfernt werden, bleiben <InlineMath math="\frac{100}{120}=\frac56" /> des Salzes, und Auffüllen mit Süßwasser bringt kein Salz. Wenn <InlineMath math="40\text{ Liter}" /> entfernt werden, bleiben <InlineMath math="\frac{80}{120}=\frac23" /> des Salzes. **Zwei kleine Wechsel bedeuten, zweimal mit <InlineMath math="\frac56" /> zu multiplizieren**, nicht einmal mit <InlineMath math="\frac23" />.
+# Gesucht
 
-<BlockMath math="\left(\frac56\right)^2=\frac{25}{36}\neq\frac{24}{36}=\frac23" />
+Entscheide für jede der vier Aussagen über verschiedene Methoden zur Steuerung des Salzgehalts, ob sie wahr oder falsch ist.
+
+# Lösung
+
+> Trenne bei jeder Methode die Salzmenge vom Wasservolumen, damit sofort klar wird, ob der Salzgehalt multiplikativ schrumpft, konstant steigt oder durch einen Mittelwert begrenzt bleibt.
+
+## Zweimal wenig oder einmal viel
+
+Werden <InlineMath math="20\text{ Liter}" /> entfernt und mit Süßwasser aufgefüllt, bleiben <InlineMath math="\frac56" /> des Salzes, bei <InlineMath math="40\text{ Liter}" /> bleiben <InlineMath math="\frac23" />. **Zwei kleine Wechsel bedeuten, zweimal mit <InlineMath math="\frac56" /> zu multiplizieren**, nicht einmal mit <InlineMath math="\frac23" />.
+
+<BlockMath math="\begin{aligned}
+\frac{100}{120} &= \frac56,\qquad \frac{80}{120}=\frac23 \\
+\left(\frac56\right)^2 &= \frac{25}{36}\neq\frac{24}{36}=\frac23
+\end{aligned}" />
 
 Zum Beispiel ergibt ein Wechsel von <InlineMath math="40\text{ Liter}" /> ab <InlineMath math="42\text{ g/L}" /> genau <InlineMath math="28\text{ g/L}" />, zwei Wechsel von <InlineMath math="20\text{ Liter}" /> ergeben <InlineMath math="29\frac16\text{ g/L}" />. Die Ergebnisse unterscheiden sich. Die erste Aussage ist **falsch**.
 
@@ -19,7 +32,9 @@ Das Diagramm vergleicht beide Wege ab <InlineMath math="42\text{ g/L}" />. **Die
   valueLabel="Salzgehalt (g/L)"
 />
 
-# Verdunstung mit künstlichem Meerwasser ausgleichen
+Der Unterschied zwischen <InlineMath math="28\text{ g/L}" /> und <InlineMath math="29\frac16\text{ g/L}" /> verdeutlicht, dass ein großer Wechsel mehr Salz entfernt, weil der zweite kleine Wechsel bereits verdünntes Wasser abschöpft.
+
+## Verdunstung mit künstlichem Meerwasser ausgleichen
 
 Jeden Tag verdunsten <InlineMath math="4\text{ Liter}" /> Wasser ohne Salz. Auffüllen mit <InlineMath math="4\text{ Liter}" /> künstlichem Meerwasser bringt <InlineMath math="4\cdot35=140" /> Gramm Salz, und das Aquarium hat wieder <InlineMath math="120\text{ Liter}" />.
 
@@ -27,16 +42,21 @@ Jeden Tag verdunsten <InlineMath math="4\text{ Liter}" /> Wasser ohne Salz. Auff
 
 **Dieser Anstieg hängt nicht vom aktuellen Salzgehalt ab**, denn es kommen immer <InlineMath math="140" /> Gramm Salz dazu, und es geht kein Salz verloren. Der Salzgehalt steigt also jeden Tag um <InlineMath math="\frac76\text{ g/L}" />, jedes Mal gleich viel. Die zweite Aussage ist **wahr**.
 
-# Wiederholte Wechsel mit künstlichem Meerwasser
+## Wiederholte Wechsel mit künstlichem Meerwasser
 
 Wird ein Teil des Wassers durch Wasser mit <InlineMath math="35" /> ersetzt, ist der neue Salzgehalt ein gewichteter Mittelwert aus dem alten Salzgehalt und <InlineMath math="35" />. **Ein Mittelwert aus zwei Zahlen, die beide mindestens <InlineMath math="35" /> sind, kann nicht unter <InlineMath math="35" /> liegen**. Der Salzgehalt nähert sich <InlineMath math="35\text{ g/L}" /> nur von oben und fällt nie darunter. Die dritte Aussage ist **falsch**.
 
-# Ein Wechsel mit künstlichem Meerwasser
+## Ein Wechsel mit künstlichem Meerwasser
 
 Rechne mit dem Salz. Nach dem Entfernen von <InlineMath math="20\text{ Liter}" /> bleiben <InlineMath math="100\cdot42=4{.}200" /> Gramm Salz. **Künstliches Meerwasser bringt sein eigenes Salz mit**, nämlich <InlineMath math="20\cdot35=700" /> Gramm.
 
-<BlockMath math="\frac{4{.}200+700}{120}=\frac{4{.}900}{120}=40\frac56\text{ g/L}" />
+<BlockMath math="\begin{aligned}
+\text{mit künstlichem Meerwasser} &: \frac{4{.}200+700}{120}=\frac{4{.}900}{120}=40\frac56\text{ g/L} \\
+\text{mit Süßwasser} &: \frac{4{.}200}{120}=35\text{ g/L}
+\end{aligned}" />
 
-Das sind <InlineMath math="40\frac56\text{ g/L}" />, nicht <InlineMath math="35\text{ g/L}" />. Auf <InlineMath math="35" /> kommst du nur, wenn mit Süßwasser aufgefüllt wird, denn <InlineMath math="\frac{4{.}200}{120}=35" />. Die vierte Aussage ist **falsch**.
+Das sind <InlineMath math="40\frac56\text{ g/L}" />, nicht <InlineMath math="35\text{ g/L}" />. Auf <InlineMath math="35" /> kommst du nur, wenn mit Süßwasser aufgefüllt wird. Die vierte Aussage ist **falsch**.
 
-Die erste Aussage ist also falsch, die zweite wahr, die dritte falsch und die vierte falsch.
+# Antwort
+
+Die Bewertungen der vier Aussagen lauten der Reihe nach **falsch, wahr, falsch und falsch**.

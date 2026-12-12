@@ -1,17 +1,13 @@
 import { PublicPathSchema } from "@nakafa/aksara-contracts/ids";
-import {
-  type AppLocale,
-  AppLocaleSchema,
-} from "@nakafa/aksara-contracts/locale";
+import type { AppLocale } from "@nakafa/aksara-contracts/locale";
+import { AppLocaleSchema } from "@nakafa/aksara-contracts/locale";
 import {
   CurriculumRouteDraftSchema,
   curriculumNamespace,
   isRenderableCurriculumLevel,
 } from "@nakafa/aksara-contracts/program/curriculum";
-import {
-  type LearningProgram,
-  LearningProgramSchema,
-} from "@nakafa/aksara-contracts/program/spec";
+import type { LearningProgram } from "@nakafa/aksara-contracts/program/spec";
+import { LearningProgramSchema } from "@nakafa/aksara-contracts/program/spec";
 import { Array as Arr, Effect, HashMap, HashSet, Option, Schema } from "effect";
 import {
   curriculumSourcePath,
@@ -20,8 +16,8 @@ import {
 } from "#corpus/curriculum/ownership";
 import type { ProjectedCurriculumNode } from "#corpus/curriculum/projection";
 import { requireSourceLocale } from "#corpus/locale/source";
+import type { MaterialDomainDescriptor } from "#corpus/material/domain";
 import {
-  type MaterialDomainDescriptor,
   MaterialDomainDescriptorSchema,
   requireMaterialDomain,
 } from "#corpus/material/domain";
@@ -77,7 +73,10 @@ const projectCurriculumNodeRoute = Effect.fn(
   const material =
     materialKey === undefined
       ? undefined
-      : Option.getOrUndefined(HashMap.get(context.materialByKey, materialKey));
+      : context.materialByKey.pipe(
+          HashMap.get(materialKey),
+          Option.getOrUndefined
+        );
   const materialDescriptor =
     material === undefined
       ? undefined
@@ -126,6 +125,9 @@ const projectCurriculumNodeRoute = Effect.fn(
   return CurriculumRouteDraftSchema.make({
     appLocale,
     canonicalPath,
+    ...(nodeTranslation.description === undefined
+      ? {}
+      : { description: nodeTranslation.description }),
     displayGroupIconKey: node.displayGroupIconKey,
     displayGroupTitle: displayGroup?.title,
     iconKey: routeIcon(node, program, nodeDescriptor),

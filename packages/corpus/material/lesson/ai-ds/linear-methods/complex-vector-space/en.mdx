@@ -7,11 +7,13 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## What a Complex Number Contains
+## Parts of a Complex Number
 
-The imaginary unit <InlineMath math="i" /> satisfies <InlineMath math="i^2=-1" />. A complex number combines a real and an imaginary coordinate, so it can represent both scaling and rotation in one scalar.
+The imaginary unit <InlineMath math="i" /> satisfies <InlineMath math="i^2=-1" />. A complex number combines a real and an imaginary coordinate, so it can represent both scaling and rotation in one scalar:
 
-The set of complex numbers is defined as <InlineMath math="\mathbb{C} := \{z = x + iy : x, y \in \mathbb{R}\}" />. In every complex number <InlineMath math="z = x + iy" />, the part <InlineMath math="x = \text{Re}(z)" /> is called the **real part** and the part <InlineMath math="y = \text{Im}(z)" /> is called the **imaginary part**.
+<BlockMath math="\mathbb{C} := \{z = x + iy : x, y \in \mathbb{R}\}" />
+
+In every complex number <InlineMath math="z = x + iy" />, the part <InlineMath math="x = \text{Re}(z)" /> is called the **real part** and the part <InlineMath math="y = \text{Im}(z)" /> is called the **imaginary part**.
 
 Addition, subtraction, multiplication, and division by a nonzero number stay inside <InlineMath math="\mathbb C" />. With these operations, <InlineMath math="(\mathbb{C}, +, \cdot)" /> is a **field**, so its elements can serve as scalars for a vector space.
 
@@ -65,6 +67,8 @@ For <InlineMath math="z=3+4i" />, conjugation changes the sign of the imaginary 
   }}
 />
 
+Drag <InlineMath math="a" /> and <InlineMath math="b" /> to watch <InlineMath math="z" /> and <InlineMath math="\bar z" /> stay symmetric across the horizontal real axis while remaining pinned to the exact same gray circle. Changing the sign of the imaginary part flips orientation without ever changing the modulus readout.
+
 ## Fundamental Theorem of Algebra
 
 The fundamental theorem of algebra says that every nonconstant polynomial with complex coefficients has a complex root.
@@ -110,51 +114,53 @@ The polynomial <InlineMath math="p(z)=z^3-1" /> crosses the real axis only at <I
   }}
 />
 
-## Definition and Axioms of Complex Vector Space
+The three magenta roots divide the unit circle into three equal <InlineMath math="120^\circ" /> arcs forming an equilateral violet triangle. Only <InlineMath math="1" /> lies on the real line, yet moving into <InlineMath math="\mathbb C" /> reveals the conjugate pair that completes all three roots of degree three.
 
-A complex vector space uses numbers from <InlineMath math="\mathbb C" /> as scalars. The operations must be closed in the stated sets and obey the same algebraic compatibility rules as a real vector space.
+## Vector Space Axioms
 
-Addition on a set <InlineMath math="V" /> is defined by
+A complex vector space uses numbers from <InlineMath math="\mathbb C" /> as scalars. Both **vector addition** and **complex scalar multiplication** must stay closed in <InlineMath math="V" /> and obey the same algebraic compatibility rules as a real vector space:
 
+<MathContainer>
 <BlockMath math="+ : V \times V \to V : (x, y) \mapsto x + y" />
-
-Scalar multiplication on <InlineMath math="V" /> is defined by
-
 <BlockMath math="\cdot : \mathbb{C} \times V \to V : (\lambda, x) \mapsto \lambda \cdot x" />
+</MathContainer>
 
-The set <InlineMath math="V" /> with these two operations is a **complex vector space** if it satisfies the following axioms:
+> Every theorem proven purely from these eight axioms transfers directly from real vector spaces to complex ones without changing a single algebraic step.
+
+The set <InlineMath math="V" /> equipped with those two operations is a **complex vector space** when it satisfies all three axiom groups below.
 
 ### Vector Addition Axioms
 
-These four axioms test the addition operation on its own, so each one names the property that addition must have for every choice of vectors in <InlineMath math="V" />.
+These four axioms govern **vector addition** alone for every <InlineMath math="x, y, z \in V" />:
 
-1. **Associative**: <InlineMath math="(x + y) + z = x + (y + z)" /> for all <InlineMath math="x, y, z \in V" />
+| Axiom | Identity | Condition |
+| --- | --- | --- |
+| Associative | <InlineMath math="(x + y) + z = x + (y + z)" /> | Grouping sums never changes the result. |
+| Commutative | <InlineMath math="x + y = y + x" /> | Order of addition does not matter. |
+| Identity element | <InlineMath math="x + 0 = x = 0 + x" /> | A zero vector <InlineMath math="0 \in V" /> leaves every vector unchanged. |
+| Inverse element | <InlineMath math="x + (-x) = 0 = (-x) + x" /> | Every <InlineMath math="x \in V" /> has an additive inverse <InlineMath math="-x \in V" />. |
 
-2. **Commutative**: <InlineMath math="x + y = y + x" /> for all <InlineMath math="x, y \in V" />
+### Scalar Scaling Axioms
 
-3. **Identity Element**: There exists an element <InlineMath math="0 \in V" /> such that <InlineMath math="x + 0 = x = 0 + x" /> for all <InlineMath math="x \in V" />
+These two axioms keep **complex scalar multiplication** consistent for all <InlineMath math="\lambda, \mu \in \mathbb{C}" /> and <InlineMath math="x \in V" />:
 
-4. **Inverse Element**: For every <InlineMath math="x \in V" /> there exists an element <InlineMath math="-x \in V" /> such that <InlineMath math="x + (-x) = 0 = (-x) + x" />
-
-### Scalar Multiplication Axioms
-
-The two axioms here concern multiplication by a complex scalar, so each one keeps the scalar and the vector in their separate roles.
-
-5. **Associative multiplication**: <InlineMath math="(\lambda \mu) \cdot x = \lambda \cdot (\mu \cdot x)" /> for all <InlineMath math="\lambda, \mu \in \mathbb{C}, x \in V" />
-
-6. **Unit element**: <InlineMath math="1 \cdot x = x" /> for all <InlineMath math="x \in V" />
+| Axiom | Identity | Condition |
+| --- | --- | --- |
+| Associative scaling | <InlineMath math="(\lambda \mu) \cdot x = \lambda \cdot (\mu \cdot x)" /> | Multiplying scalars first matches scaling in two steps. |
+| Unit element | <InlineMath math="1 \cdot x = x" /> | The scalar <InlineMath math="1" /> leaves every vector fixed. |
 
 ### Distributive Axioms
 
-The two distributive laws connect scalar multiplication with vector addition and scalar addition. They allow a sum to be split before or after scaling.
+These two **distributive laws** connect complex scalar multiplication with vector addition and scalar addition for all <InlineMath math="\lambda, \mu \in \mathbb{C}" /> and <InlineMath math="x, y \in V" />:
 
-7. **Distributive over vector addition**: <InlineMath math="\lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y" /> for all <InlineMath math="\lambda \in \mathbb{C}, x, y \in V" />
-
-8. **Distributive over scalar addition**: <InlineMath math="(\lambda + \mu) \cdot x = \lambda \cdot x + \mu \cdot x" /> for all <InlineMath math="\lambda, \mu \in \mathbb{C}, x \in V" />
+| Axiom | Identity | Condition |
+| --- | --- | --- |
+| Over vector addition | <InlineMath math="\lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y" /> | A vector sum splits before or after scaling. |
+| Over scalar addition | <InlineMath math="(\lambda + \mu) \cdot x = \lambda \cdot x + \mu \cdot x" /> | A scalar sum distributes across one vector. |
 
 Elements <InlineMath math="x \in V" /> are called **vectors**, and elements <InlineMath math="\lambda \in \mathbb{C}" /> are called **scalars**.
 
-## Complex Scalar Multiplication in Two Dimensions
+## Scaling Complex Vectors
 
 The set <InlineMath math="V=\mathbb C^2" /> is a complex vector space with componentwise operations. For instance,
 
@@ -203,7 +209,9 @@ Multiplying by a complex scalar <InlineMath math="c=\sqrt2\,e^{i\theta}" /> turn
   }}
 />
 
-## Differences from Real Vector Spaces
+As you slide <InlineMath math="\arg c" />, the teal and orange segments stay perpendicular and stretch to length <InlineMath math="\sqrt2" />, rotating together around the origin. At <InlineMath math="\theta=\tfrac\pi4" /> both readouts equal <InlineMath math="1" />, confirming <InlineMath math="c=1+i" /> and reproducing <InlineMath math="(1+i,\,1-i)" />.
+
+## Real Versus Complex Spaces
 
 Purely algebraic results derived from the vector-space axioms work over both <InlineMath math="\mathbb R" /> and <InlineMath math="\mathbb C" />. Results that use order or a real-only inner product need their assumptions adjusted. For example, complex inner products use conjugation, and complex numbers have no field order compatible with their arithmetic.
 

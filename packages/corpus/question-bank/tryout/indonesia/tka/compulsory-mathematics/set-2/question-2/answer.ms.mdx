@@ -1,8 +1,22 @@
-# Tenaga bulan September
+# Diberi
 
-Soalan ini meminta harga eksport paling kecil yang menjadikan bil September tinggal caj tetap sahaja. Maksudnya, **kredit mesti menampung seluruh kos tenaga yang diambil daripada grid**. Kredit tidak boleh mengurangkan caj tetap, jadi caj tetap tidak termasuk dalam perkara yang perlu ditampung.
+Harga eksport ditukar kepada <InlineMath math="\text{Rp}b" /> setiap kWh, manakala peraturan lain kekal. September ada <InlineMath math="20" /> hari cerah dan <InlineMath math="10" /> hari mendung. Panel menjana <InlineMath math="14\text{ kWh}" /> pada hari cerah dan <InlineMath math="2\text{ kWh}" /> pada hari mendung, dengan penggunaan siang dan malam masing-masing <InlineMath math="4\text{ kWh}" />.
 
-Kira tenaga setiap hari dahulu, kerana tenaga keluar dan masuk direkodkan setiap hari. Hari cerah mengeksport <InlineMath math="14-4=10\text{ kWh}" /> dan mengambil <InlineMath math="4\text{ kWh}" /> daripada grid untuk waktu malam. Hari mendung tidak mengeksport apa-apa dan mengambil <InlineMath math="(4-2)+4=6\text{ kWh}" /> daripada grid, kerana penggunaan siangnya masih kurang <InlineMath math="2\text{ kWh}" />.
+Caj tetapnya <InlineMath math="\text{Rp}30{,}000" /> dan import dikenakan <InlineMath math="\text{Rp}1{,}500" /> setiap kWh. **Kredit hanya mengurangkan kos import dalam bulan yang sama**.
+
+# Ditanya
+
+Nilai <InlineMath math="b" /> paling kecil supaya bil September hanya sebanyak caj tetap.
+
+# Penyelesaian
+
+> Bil berhenti turun sebaik sahaja kredit menampung kos import, jadi harga eksport terkecil ialah titik apabila kredit tepat sama dengan kos import.
+
+Bayangkan kredit eksport sebagai air yang mengisi baldi kos import. Caj tetap berada dalam baldi lain yang tidak boleh diisi oleh kredit, jadi air hanya perlu memenuhkan baldi import. **Cari harga eksport yang membuatkan kredit September tepat memenuhkan baldi import itu**.
+
+## Tenaga bulan September
+
+Kira tenaga setiap hari dahulu, kerana tenaga keluar dan masuk direkodkan setiap hari. Hari cerah mengeksport lebihan siang <InlineMath math="10\text{ kWh}" /> dan mengambil <InlineMath math="4\text{ kWh}" /> daripada grid untuk waktu malam. **Hari mendung tidak mengeksport apa-apa dan mengambil <InlineMath math="6\text{ kWh}" /> daripada grid**, iaitu kekurangan siang <InlineMath math="2\text{ kWh}" /> ditambah penggunaan malam <InlineMath math="4\text{ kWh}" />.
 
 September mempunyai <InlineMath math="20" /> hari cerah dan <InlineMath math="10" /> hari mendung:
 
@@ -12,7 +26,7 @@ September mempunyai <InlineMath math="20" /> hari cerah dan <InlineMath math="10
 \text{kos import}&=140\cdot1{,}500=210{,}000
 \end{aligned}" />
 
-# Syarat bil sama dengan caj tetap
+## Syarat bil sama dengan caj tetap
 
 Dengan harga eksport <InlineMath math="\text{Rp}b" /> sekWh, kreditnya ialah <InlineMath math="200b" /> rupiah. Bil turun kepada caj tetap tepat apabila kredit **sekurang-kurangnya sama dengan** kos import. Jika kredit lebih besar, lebihannya hangus dan bil tidak turun lagi.
 
@@ -25,9 +39,9 @@ Lukis bil September sebagai fungsi harga eksport <InlineMath math="b" />. **Bil 
 
 <MathVisual
   title={<>Bil September mengikut harga eksport</>}
-  description={<>Paksi mendatar ialah harga eksport <InlineMath math="b" /> dalam rupiah sekWh, dan paksi tegak ialah bil September dalam ribu rupiah. Bagi <InlineMath math="b\le1{,}050" /> bilnya <InlineMath math="30+210-0.2b" /> ribu rupiah dan turun secara lurus. Graf mencapai caj tetap <InlineMath math="30" /> pada <InlineMath math="b=1{,}050" /> dan mendatar selepas itu. Pada harga sekarang <InlineMath math="b=800" />, bilnya <InlineMath math="80" /> ribu rupiah.</>}
+  description={<>Paksi mendatar ialah harga eksport <InlineMath math="b" /> dalam rupiah sekWh, dan paksi tegak ialah bil September dalam rupiah. Bagi <InlineMath math="b\le1{,}050" /> bilnya <InlineMath math="240{,}000-200b" /> rupiah dan turun secara lurus. Graf mencapai caj tetap <InlineMath math="30{,}000" /> pada <InlineMath math="b=1{,}050" /> dan mendatar selepas itu. Pada harga sekarang <InlineMath math="b=800" />, bilnya <InlineMath math="80{,}000" /> rupiah.</>}
   labels={{
-    corner: <InlineMath math="(1{.}050,\ 30)" />,
+    corner: <InlineMath math="(1{,}050,\ 30{,}000)" />,
     now: <>sekarang: <InlineMath math="b=800" /></>,
     fixed: <>caj tetap</>,
   }}
@@ -36,30 +50,37 @@ Lukis bil September sebagai fungsi harga eksport <InlineMath math="b" />. **Bil 
     frame: {
       kind: "cartesian",
       x: { min: -60, max: 1460 },
-      y: { min: -15, max: 265 },
+      y: { min: -15000, max: 265000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "falling", kind: "function", appearance: "primary", formula: "240 - 0.2x", domain: { min: 0, max: 1050 } },
-      { id: "fixed", kind: "function", appearance: "answer", formula: "30", domain: { min: 1050, max: 1400 } },
-      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30 } },
-      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80 } },
+      { id: "falling", kind: "function", appearance: "primary", formula: "240000 - 200x", domain: { min: 0, max: 1050 } },
+      { id: "fixed", kind: "function", appearance: "answer", formula: "30000", domain: { min: 1050, max: 1400 } },
+      { id: "corner", kind: "point", appearance: "answer", at: { x: 1050, y: 30000 } },
+      { id: "now", kind: "point", appearance: "secondary", at: { x: 800, y: 80000 } },
     ],
     labels: [
-      { key: "corner", objectId: "corner", at: { x: 1050, y: 30 }, placement: "below" },
-      { key: "now", objectId: "now", at: { x: 800, y: 80 }, placement: "above-right" },
-      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30 }, placement: "above" },
+      { key: "corner", objectId: "corner", at: { x: 1050, y: 30000 }, placement: "below" },
+      { key: "now", objectId: "now", at: { x: 800, y: 80000 }, placement: "above-right" },
+      { key: "fixed", objectId: "fixed", at: { x: 1300, y: 30000 }, placement: "above" },
     ],
   }}
 />
 
-Semak dengan <InlineMath math="b=1{,}050" />: kreditnya <InlineMath math="200\cdot1{,}050=210{,}000" />, sama tepat dengan kos import, jadi bilnya <InlineMath math="\text{Rp}30{,}000" />. Pada harga sekarang, <InlineMath math="\text{Rp}800" />, bilnya masih <InlineMath math="30{,}000+210{,}000-160{,}000=80{,}000" />.
+Semak dengan <InlineMath math="b=1{,}050" />. Kreditnya sama tepat dengan kos import, jadi bilnya hanya caj tetap. **Pada harga sekarang <InlineMath math="\text{Rp}800" />, bilnya masih <InlineMath math="\text{Rp}80{,}000" />**.
 
-Jadi, nilai <InlineMath math="b" /> paling kecil ialah <InlineMath math="\text{Rp}1{,}050" /> sekWh.
+<BlockMath math="\begin{aligned}
+200\cdot1{,}050&=210{,}000 \\
+30{,}000+210{,}000-200\cdot800&=80{,}000
+\end{aligned}" />
 
-# Mengapa pilihan lain salah
+## Perangkap dalam mengira kos yang perlu ditampung
 
 - <InlineMath math="\text{Rp}600" /> hanya menyemak satu hari cerah: <InlineMath math="10b\ge4\cdot1{,}500" />. **Hari mendung juga ada kos import** yang mesti ditampung oleh kredit.
 - <InlineMath math="\text{Rp}900" /> terlupa bahawa hari mendung mengambil kekurangan siang <InlineMath math="2\text{ kWh}" /> daripada grid, jadi tenaga yang diambil dikira <InlineMath math="30\cdot4=120\text{ kWh}" /> sahaja.
 - <InlineMath math="\text{Rp}1{,}000" /> menjumlahkan pengeluaran sebulan dahulu (<InlineMath math="300\text{ kWh}" />) lalu menganggap <InlineMath math="300-120=180\text{ kWh}" /> dieksport. Sebenarnya lebihan hari cerah tidak boleh menampung kekurangan hari mendung.
 - <InlineMath math="\text{Rp}1{,}200" /> membuat kredit menampung caj tetap juga: <InlineMath math="200b\ge240{,}000" />. Peraturan menyatakan kredit hanya mengurangkan kos import.
+
+# Jawapan
+
+**Nilai <InlineMath math="b" /> paling kecil ialah <InlineMath math="\text{Rp}1{,}050" /> setiap kWh**, kerana pada harga itu kredit daripada <InlineMath math="200\text{ kWh}" /> eksport tepat menampung kos import <InlineMath math="\text{Rp}210{,}000" />.

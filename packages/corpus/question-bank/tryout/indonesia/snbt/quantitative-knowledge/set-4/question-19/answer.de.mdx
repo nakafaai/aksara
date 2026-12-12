@@ -1,14 +1,34 @@
+# Gegeben
+
+Die folgende lineare Funktion enthält einen reellen Parameter <InlineMath math="m" />.
+
+<BlockMath math="f(x)=\left(m^2-8m+13\right)x+m-6" />
+
+Die Bedingung lautet **<InlineMath math="f\bigl(f(x)\bigr)=x" /> für jedes reelle <InlineMath math="x" />**, die Gleichheit muss also als Identität gelten, nicht nur für einzelne Werte von <InlineMath math="x" />.
+
+# Gesucht
+
+Das Produkt aller möglichen Werte von <InlineMath math="m" />.
+
+# Lösung
+
+> Die Steigung <InlineMath math="1" /> reicht nicht, damit <InlineMath math="f" /> zu <InlineMath math="x" /> zurückführt. Auch der konstante Summand muss null sein, denn jede Verschiebung wiederholt sich, wenn <InlineMath math="f" /> zweimal angewendet wird.
+
 Du suchst jedes <InlineMath math="m" />, für das <InlineMath math="f" /> nach zweimaliger Anwendung wieder bei <InlineMath math="x" /> landet. Der Plan: Schreib <InlineMath math="f(x)=ax+b" />, berechne <InlineMath math="f\bigl(f(x)\bigr)" />, vergleich die Koeffizienten mit <InlineMath math="x" /> und **prüf beide entstehenden Fälle mit ihrer eigenen Bedingung**.
 
-# Eine lineare Funktion verketten
+## Eine lineare Funktion verketten
 
-Setz <InlineMath math="a=m^2-8m+13" /> und <InlineMath math="b=m-6" />.
+Gib dem Koeffizienten von <InlineMath math="x" /> und dem konstanten Summanden einen Namen und bilde damit die Verkettung.
+
+<BlockMath math="a=m^2-8m+13,\qquad b=m-6" />
+
+Setzt du <InlineMath math="f" /> in sich selbst ein, entsteht die folgende Form.
 
 <BlockMath math="f\bigl(f(x)\bigr)=a(ax+b)+b=a^2x+(a+1)b" />
 
 Damit das für jedes <InlineMath math="x" /> gleich <InlineMath math="x" /> ist, **muss der Koeffizient von <InlineMath math="x" /> gleich <InlineMath math="1" /> und das konstante Glied gleich <InlineMath math="0" /> sein**: <InlineMath math="a^2=1" /> und <InlineMath math="(a+1)b=0" />. Aus <InlineMath math="a^2=1" /> folgen zwei Fälle, <InlineMath math="a=1" /> oder <InlineMath math="a=-1" />.
 
-# Der Fall mit Koeffizient eins
+## Der Fall mit Koeffizient eins
 
 Für <InlineMath math="a=1" /> wird die zweite Bedingung zu <InlineMath math="2b=0" />, also **muss auch <InlineMath math="b" /> gleich <InlineMath math="0" /> sein**. Die Funktion muss <InlineMath math="f(x)=x" /> sein.
 
@@ -20,9 +40,13 @@ m^2-8m+12&=0\\
 
 Für <InlineMath math="m=6" /> ist <InlineMath math="b=0" />, das passt. Für <InlineMath math="m=2" /> ist <InlineMath math="b=-4" />, dann gilt <InlineMath math="f(x)=x-4" /> und <InlineMath math="f\bigl(f(x)\bigr)=x-8" />. Der Wert <InlineMath math="m=2" /> fällt weg.
 
-# Der Fall mit Koeffizient minus eins
+## Der Fall mit Koeffizient minus eins
 
-Für <InlineMath math="a=-1" /> ist die zweite Bedingung <InlineMath math="(a+1)b=0\cdot b=0" /> **immer erfüllt**, egal wie groß <InlineMath math="b" /> ist. Zum Beispiel liefert <InlineMath math="f(x)=-x+b" /> das Ergebnis <InlineMath math="f\bigl(f(x)\bigr)=-(-x+b)+b=x" />.
+Für <InlineMath math="a=-1" /> ist die zweite Bedingung <InlineMath math="(a+1)b=0" /> **immer erfüllt**, egal wie groß <InlineMath math="b" /> ist. Zum Beispiel liefert <InlineMath math="f(x)=-x+b" /> das folgende Ergebnis.
+
+<BlockMath math="f\bigl(f(x)\bigr)=-(-x+b)+b=x" />
+
+Such jetzt die Werte von <InlineMath math="m" />, für die der Koeffizient <InlineMath math="-1" /> ist.
 
 <BlockMath math="\begin{aligned}
 m^2-8m+13&=-1\\
@@ -62,15 +86,17 @@ Der Graph zeigt die Bedingung <InlineMath math="f\bigl(f(x)\bigr)=x" /> von eine
   }}
 />
 
-# Das Produkt aller Werte
+Die drei passenden Geraden in der Abbildung bleiben bei einer Spiegelung an <InlineMath math="y=x" /> unverändert. Die Gerade für <InlineMath math="m=2" /> wird dabei dagegen zu <InlineMath math="y=x+4" />, also **gehen nur diese drei Werte von <InlineMath math="m" /> in das Produkt ein**.
+
+## Das Produkt aller Werte
 
 **Alle gültigen Werte von <InlineMath math="m" />** sind <InlineMath math="6" />, <InlineMath math="4+\sqrt2" /> und <InlineMath math="4-\sqrt2" />.
 
 <BlockMath math="6\cdot\left(4+\sqrt2\right)\left(4-\sqrt2\right)=6\cdot(16-2)=6\cdot14=84" />
 
-Prüf das Produkt der beiden Lösungen aus dem zweiten Fall mit Vieta: Die Lösungen von <InlineMath math="m^2-8m+14=0" /> haben das Produkt <InlineMath math="14" />, das passt.
+Prüf das Produkt der beiden Lösungen aus dem zweiten Fall mit Vieta: In der quadratischen Gleichung dieses Falls ist das Produkt der Lösungen gleich dem konstanten Summanden <InlineMath math="14" />, das passt.
 
-# Die verlockenden falschen Optionen
+## Die verlockenden falschen Optionen
 
 Jede andere Option entsteht durch **einen übersehenen Fall oder einen ungeprüften Kandidaten**.
 
@@ -79,4 +105,6 @@ Jede andere Option entsteht durch **einen übersehenen Fall oder einen ungeprüf
 - <InlineMath math="6" /> entsteht, wenn du den Fall <InlineMath math="a=-1" /> übersiehst.
 - <InlineMath math="12" /> entsteht, wenn du den Fall <InlineMath math="a=-1" /> übersiehst und zusätzlich <InlineMath math="m=2" /> behältst.
 
-Das Produkt aller möglichen Werte von <InlineMath math="m" /> ist also <InlineMath math="84" />.
+# Antwort
+
+**Die möglichen Werte von <InlineMath math="m" /> sind <InlineMath math="6" />, <InlineMath math="4+\sqrt2" /> und <InlineMath math="4-\sqrt2" />, und ihr Produkt ist <InlineMath math="84" />**.

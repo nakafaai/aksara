@@ -1,14 +1,28 @@
-# Alle Anordnungen zählen
+# Gegeben
+
+Sieben Personen, darunter Ana, Budi, Citra und Dimas, setzen sich **zufällig an einen runden Tisch** mit sieben Stühlen.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass Ana und Budi nebeneinander sitzen, Citra und Dimas aber nicht.
+
+# Lösung
+
+> Eine Bedingung zum Nebeneinandersitzen löst du, indem du die Personen zu einem Block zusammenfasst. Eine Bedingung zum Nicht-Nebeneinandersitzen löst du, indem du die Fälle mit Nebeneinandersitzen zählst und abziehst.
+
+Am runden Tisch zählst du Anordnungen mit einer Person als festem Bezugspunkt. **Zähl zuerst die Anordnungen mit Ana und Budi nebeneinander** und zieh dann die ab, in denen auch Citra und Dimas nebeneinander sitzen.
+
+## Alle Anordnungen zählen
 
 An einem runden Tisch zählt nur, wer neben wem sitzt. Also **legst du eine Person als Bezugspunkt fest** und ordnest die anderen um sie herum an. Für <InlineMath math="7" /> Personen gibt es <InlineMath math="(7-1)!=720" /> Anordnungen.
 
-# Ana und Budi nebeneinander
+## Ana und Budi nebeneinander
 
 Damit Ana und Budi sicher nebeneinander sitzen, **bündelst du beide zu einem Block**. Jetzt gibt es <InlineMath math="6" /> Einheiten am runden Tisch, und im Block können Ana und Budi noch die Plätze tauschen.
 
 <BlockMath math="(6-1)!\cdot2=120\cdot2=240" />
 
-# Citra und Dimas nebeneinander abziehen
+## Citra und Dimas nebeneinander abziehen
 
 Ein Teil dieser <InlineMath math="240" /> Anordnungen setzt auch Citra und Dimas nebeneinander. **Zähle die unerwünschten und ziehe sie ab**. Bündle Citra und Dimas zu einem zweiten Block, dann gibt es <InlineMath math="5" /> Einheiten, und jeder Block kann seine Reihenfolge tauschen.
 
@@ -29,19 +43,23 @@ Das Diagramm unten zeigt, woher die <InlineMath math="144" /> kommen. **Von den 
   D --> P["Wahrscheinlichkeit: 144/720 = 1/5"]`}
 />
 
-# Die Wahrscheinlichkeit
+Beachte, dass die Subtraktion innerhalb des Zweigs mit <InlineMath math="240" /> passiert, nicht von <InlineMath math="720" /> aus. **Die beiden Bedingungen wirken nacheinander**, also erfüllen die verbleibenden <InlineMath math="144" /> Anordnungen beide zugleich.
+
+## Die Wahrscheinlichkeit
 
 **Teile durch die Anzahl aller Anordnungen**:
 
 <BlockMath math="P=\frac{144}{720}=\frac15" />
 
-Die Wahrscheinlichkeit ist also <InlineMath math="\frac15" />.
-
-# Warum die anderen Antworten falsch sind
+## Fallen bei voneinander abhängigen Bedingungen
 
 Jede falsche Antwort **lässt einen Teil der Zählung aus**.
 
-- <InlineMath math="\frac29" /> multipliziert <InlineMath math="\frac13" /> mit <InlineMath math="\frac23" />, als ob sich die beiden Bedingungen nicht beeinflussen. Sitzen Ana und Budi aber schon nebeneinander, ändert sich die Wahrscheinlichkeit, dass Citra und Dimas nebeneinander sitzen, auf <InlineMath math="\frac{96}{240}=\frac25" />.
+- <InlineMath math="\frac29" /> multipliziert <InlineMath math="\frac13" /> mit <InlineMath math="\frac23" />, als ob sich die beiden Bedingungen nicht beeinflussen. Sitzen Ana und Budi aber schon nebeneinander, ändert sich die Wahrscheinlichkeit, dass Citra und Dimas nebeneinander sitzen, auf <InlineMath math="\frac25" />, also <InlineMath math="96" /> von <InlineMath math="240" /> Anordnungen.
 - <InlineMath math="\frac{4}{15}" /> vergisst, dass Citra und Dimas im Block die Plätze tauschen können, und zieht deshalb nur <InlineMath math="48" /> Anordnungen ab.
 - <InlineMath math="\frac13" /> benutzt nur die Bedingung für Ana und Budi, also <InlineMath math="\frac{240}{720}" />.
 - <InlineMath math="\frac35" /> teilt durch <InlineMath math="240" /> statt durch <InlineMath math="720" />. Das ist die Wahrscheinlichkeit, dass Citra und Dimas nicht nebeneinander sitzen, wenn Ana und Budi schon sicher nebeneinander sitzen.
+
+# Antwort
+
+**Die Wahrscheinlichkeit ist <InlineMath math="\frac15" />**, also <InlineMath math="144" /> passende von <InlineMath math="720" /> Anordnungen.

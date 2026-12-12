@@ -1,6 +1,18 @@
-You're comparing machine P's running hours on Monday and Tuesday under two maintenance rules. Both rules give <InlineMath math="1" /> maintenance hour for every <InlineMath math="5" /> running hours, but **the day boundary decides how many maintenance hours fall inside these two days**. The plan: trace both schedules hour by hour, then turn the difference in hours into good parts.
+# Given
 
-# The schedule under the old rule
+Machine P produces <InlineMath math="120" /> parts per hour with a <InlineMath math="5\%" /> fault rate and runs from 07:00 to 23:00 (<InlineMath math="16" /> hours daily) starting fresh from maintenance on Monday at 07:00.
+
+The **new maintenance rule** replaces <InlineMath math="5" /> running hours plus <InlineMath math="1" /> maintenance hour with <InlineMath math="10" /> running hours plus <InlineMath math="2" /> maintenance hours, while operating hours still carry over across days.
+
+# Asked
+
+Compared with the old rule, how does the number of good parts produced by machine P over Monday and Tuesday change?
+
+# Solution
+
+> Trace machine P's Monday and Tuesday schedules hour by hour under both maintenance rules to see how the day boundary splits the downtime, then convert the extra running hour into good parts.
+
+## The schedule under the old rule
 
 Under the old rule, P runs <InlineMath math="5" /> hours and then gets <InlineMath math="1" /> hour of maintenance, and **its hour count carries into the next day**.
 
@@ -11,7 +23,7 @@ Under the old rule, P runs <InlineMath math="5" /> hours and then gets <InlineMa
 
 The old rule gives <InlineMath math="14+13=27" /> running hours in total.
 
-# The schedule under the new rule
+## The schedule under the new rule
 
 Under the new rule, P runs <InlineMath math="10" /> hours and then gets <InlineMath math="2" /> hours of maintenance.
 
@@ -36,7 +48,9 @@ The chart below compares machine P's running hours under both rules. **The Monda
   valueLabel="Running hours"
 />
 
-# The difference in good parts
+That single extra running hour on Tuesday explains why the new rule pulls ahead over the two-day window even though both rules have the same long-run downtime ratio.
+
+## The difference in good parts
 
 Each running hour of P makes <InlineMath math="95\%\times120=114" /> good parts.
 
@@ -44,7 +58,7 @@ Each running hour of P makes <InlineMath math="95\%\times120=114" /> good parts.
 
 Check with Wednesday. The old rule gives <InlineMath math="13" /> hours, and the new rule gives <InlineMath math="2+10=12" /> hours, since its maintenance comes at 09:00 and 21:00. Over three days both give <InlineMath math="40" /> hours. So **the gap of <InlineMath math="114" /> comes from where maintenance falls against the day boundary**, not from the new rule doing less maintenance in the long run.
 
-# The wrong options
+## The wrong options
 
 Each other option **takes a shortcut that ignores the actual schedule**.
 
@@ -53,4 +67,6 @@ Each other option **takes a shortcut that ignores the actual schedule**.
 - An increase of <InlineMath math="228" /> assumes the old rule always uses <InlineMath math="3" /> maintenance hours a day, but Monday has only <InlineMath math="2" />.
 - An increase of <InlineMath math="342" /> counts maintenance events (<InlineMath math="5" /> and <InlineMath math="2" />) as if each one lasted <InlineMath math="1" /> hour.
 
-So under the new rule, machine P makes <InlineMath math="114" /> more good parts over Monday and Tuesday.
+# Answer
+
+**Machine P produces <InlineMath math="114" /> more good parts over Monday and Tuesday**.

@@ -1,18 +1,30 @@
+# Gegeben
+
+Die Zahl <InlineMath math="n" /> ist eine positive ganze Zahl, und gefragt ist, ob **<InlineMath math="n" /> durch <InlineMath math="12" /> teilbar ist**. Aussage (1) sagt, **<InlineMath math="n^2" /> ist durch <InlineMath math="24" /> teilbar**, und Aussage (2) sagt, **<InlineMath math="n^3" /> ist durch <InlineMath math="48" /> teilbar**.
+
+# Gesucht
+
+Welche Aussagen reichen, um zu entscheiden, ob <InlineMath math="n" /> durch <InlineMath math="12" /> teilbar ist.
+
+# Lösung
+
+> Primexponenten in einem Quadrat sind immer gerade und in einer dritten Potenz immer Vielfache von <InlineMath math="3" />, deshalb wächst eine Schranke wie <InlineMath math="2a\ge3" /> automatisch zu <InlineMath math="2a\ge4" />.
+
 Die Frage hat die Antwort ja oder nein. Eine Aussage reicht, wenn **jedes <InlineMath math="n" />, das sie erfüllt, dieselbe Antwort liefert**. Wegen <InlineMath math="12=2^2\cdot3" /> musst du wissen, ob <InlineMath math="n" /> mindestens zwei Faktoren <InlineMath math="2" /> und einen Faktor <InlineMath math="3" /> enthält. Verfolge also die Primfaktoren in jeder Aussage.
 
-# Die Primfaktoren aufschreiben
+## Die Primfaktoren aufschreiben
 
 Schreibe <InlineMath math="n=2^a\cdot3^b\cdot m" />, wobei <InlineMath math="m" /> weder durch <InlineMath math="2" /> noch durch <InlineMath math="3" /> teilbar ist. Dann ist <InlineMath math="n" /> genau dann durch <InlineMath math="12" /> teilbar, wenn <InlineMath math="a\ge2" /> und <InlineMath math="b\ge1" /> gilt. Beim Potenzieren **wird der Exponent jedes Primfaktors multipliziert**.
 
 <BlockMath math="n^2=2^{2a}\cdot3^{2b}\cdot m^2,\qquad n^3=2^{3a}\cdot3^{3b}\cdot m^3" />
 
-# Nur die erste Aussage
+## Nur die erste Aussage
 
 Wegen <InlineMath math="24=2^3\cdot3" /> bedeutet Aussage (1), dass <InlineMath math="2a\ge3" /> und <InlineMath math="2b\ge1" /> gilt. Die Zahl <InlineMath math="2a" /> ist immer gerade, und **eine gerade Zahl, die mindestens <InlineMath math="3" /> ist, ist mindestens <InlineMath math="4" />**. Also gilt <InlineMath math="a\ge2" />. Aus <InlineMath math="2b\ge1" /> mit ganzzahligem <InlineMath math="b" /> folgt <InlineMath math="b\ge1" />.
 
 Jedes <InlineMath math="n" />, das (1) erfüllt, ist durch <InlineMath math="12" /> teilbar, die Antwort ist also immer ja. Zum Beispiel liefert <InlineMath math="n=12" /> den Wert <InlineMath math="144=24\cdot6" />. Die Zahl <InlineMath math="n=6" /> erfüllt (1) nicht, weil <InlineMath math="36" /> nicht durch <InlineMath math="24" /> teilbar ist. Aussage (1) allein reicht.
 
-# Nur die zweite Aussage
+## Nur die zweite Aussage
 
 Wegen <InlineMath math="48=2^4\cdot3" /> bedeutet Aussage (2), dass <InlineMath math="3a\ge4" /> und <InlineMath math="3b\ge1" /> gilt. Für <InlineMath math="a=1" /> wäre der Exponent nur <InlineMath math="3" />, also kleiner als <InlineMath math="4" />. Deshalb **muss <InlineMath math="a" /> mindestens <InlineMath math="2" /> sein**. Aus <InlineMath math="3b\ge1" /> mit ganzzahligem <InlineMath math="b" /> folgt <InlineMath math="b\ge1" />.
 
@@ -33,8 +45,15 @@ Das Diagramm stellt beide Wege nebeneinander. Der Schlüssel steckt in den mittl
     K --> Y["n teilbar durch 12"]`}
 />
 
-# Warum die anderen Antworten verlocken
+Beide Wege im Diagramm treffen sich im selben Kasten, bevor sie die Folgerung erreichen, also **reicht jede Aussage ohne Hilfe der anderen**. Genau das unterscheidet diese Antwort von der Antwort, die beide Aussagen zusammen verlangt.
 
-Die Antwort, dass beide Aussagen zusammen nötig sind, entsteht, wenn du (1) nur als „<InlineMath math="n" /> ist gerade und durch <InlineMath math="3" /> teilbar“ oder (2) nur als „<InlineMath math="n" /> ist gerade“ liest. Diese Lesart **übersieht, dass ein Quadrat nur gerade Primexponenten hat** und eine dritte Potenz nur Exponenten, die Vielfache von <InlineMath math="3" /> sind. Die Antwort, dass keine Aussage reicht, entsteht, wenn du annimmst, dass <InlineMath math="n=6" /> passt, aber <InlineMath math="6" /> scheitert an beiden Aussagen.
+## Warum die anderen Antworten verlocken
 
-Aussage (1) allein reicht also, und auch Aussage (2) allein reicht, um sicher zu sein, dass <InlineMath math="n" /> durch <InlineMath math="12" /> teilbar ist.
+- Die Antwort, dass nur (1) reicht, entsteht, wenn du <InlineMath math="3a\ge4" /> als <InlineMath math="a\ge1{,}33" /> liest und auf <InlineMath math="a=1" /> abrundest, obwohl die kleinste passende ganze Zahl <InlineMath math="2" /> ist.
+- Die Antwort, dass nur (2) reicht, entsteht, wenn du meinst, <InlineMath math="n=6" /> erfülle (1), weil <InlineMath math="36>24" /> ist, obwohl die Bedingung Teilbarkeit verlangt und nicht Größe.
+- Die Antwort, dass beide Aussagen zusammen nötig sind, entsteht, wenn du (1) nur als „<InlineMath math="n" /> ist gerade und durch <InlineMath math="3" /> teilbar“ oder (2) nur als „<InlineMath math="n" /> ist gerade“ liest. Diese Lesart **übersieht, dass ein Quadrat nur gerade Primexponenten hat** und eine dritte Potenz nur Exponenten, die Vielfache von <InlineMath math="3" /> sind.
+- Die Antwort, dass keine Aussage reicht, entsteht, wenn du annimmst, dass <InlineMath math="n=6" /> passt, aber <InlineMath math="6" /> scheitert an beiden Aussagen.
+
+# Antwort
+
+**Aussage (1) allein reicht, und auch Aussage (2) allein reicht, um sicher zu sein, dass <InlineMath math="n" /> durch <InlineMath math="12" /> teilbar ist**.

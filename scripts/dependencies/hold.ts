@@ -2,8 +2,8 @@ import { Effect, Schema } from "effect";
 
 import type { BunRunner } from "#scripts/dependencies/command";
 import type { RootManifest } from "#scripts/dependencies/manifest";
+import type { DependencyHold } from "#scripts/dependencies/policy";
 import {
-  type DependencyHold,
   DependencyHoldSchema,
   declaredVersion,
 } from "#scripts/dependencies/policy";
@@ -21,7 +21,7 @@ const HoldReviewSchema = Schema.Struct({
 });
 
 /** One reviewed hold, read from the manifest and from the registry. */
-export type HoldReview = typeof HoldReviewSchema.Type;
+type HoldReview = typeof HoldReviewSchema.Type;
 
 /** Returns the manifest declaration that one reviewed hold reads. */
 function currentVersion(hold: DependencyHold, manifest: RootManifest) {

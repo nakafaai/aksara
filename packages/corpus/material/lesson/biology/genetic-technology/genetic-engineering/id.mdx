@@ -1,0 +1,146 @@
+export const metadata = {
+  title: "Rekayasa Genetika dan Bioteknologi",
+  description:
+    "Potong dan sambung gen dengan enzim restriksi dan ligase, buat insulin manusia dengan bakteri, hitung koloni yang tumbuh, dan timbang manfaat serta risiko tanaman GMO.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Teknologi Genetika",
+};
+
+## Alat Rekayasa Genetika
+
+Bayangkan kamu menggunting satu resep dari buku masak raksasa lalu menempelkannya ke buku saku kecil yang disalin koki cekatan sepanjang hari. **Rekayasa genetika** bekerja serupa dengan memindahkan satu gen berguna dari satu makhluk hidup ke makhluk hidup lain.
+
+Makhluk hidup yang DNA-nya diubah dengan cara ini disebut **organisme hasil rekayasa genetika (GMO)**, dan DNA gabungan dari dua sumber disebut **DNA rekombinan**. **Bioteknologi** adalah bidang lebih luas yang memakai makhluk hidup atau bagiannya untuk menghasilkan obat, pangan, atau bahan alami.
+
+Memindahkan gen memakai tiga alat utama. **Enzim restriksi** berperan seperti gunting molekuler yang memotong DNA di satu urutan basa tertentu. **DNA ligase** berperan seperti lem molekuler yang menyambung dua potongan. Jangan pernah tertukar: enzim restriksi memotong, sedangkan ligase menyambung.
+
+> Memotong gen sasaran dan plasmid memakai enzim restriksi yang sama menghasilkan ujung lengket yang saling cocok sebelum DNA ligase merekatkannya.
+
+Alat ketiganya adalah **vektor** pembawa gen masuk ke sel inang. Vektor paling umum adalah **plasmid**, cincin DNA kecil terpisah di dalam bakteri. [Bakteri](/id/materi/biologi/keanekaragaman-makhluk-hidup/bakteri) cocok jadi inang karena menyalin plasmid tiap membelah dan membaca gen manusia memakai kode genetik yang sama. Buka sel bakteri di bawah dan temukan plasmid di samping nukleoid kusut.
+
+<BacteriaStructureLab
+  title={<>Isi Sel Bakteri yang Menjadi Inang Gen Baru</>}
+  description={
+    <>
+      Sel bakteri berbentuk batang seperti Escherichia coli yang dibelah.
+      Nukleoid yang kusut menyimpan DNA utamanya, dan cincin kecil di
+      sampingnya adalah plasmid.
+    </>
+  }
+  labels={{
+    chooseMode: "Pilih tampilan",
+    focusLabel: "Perhatikan",
+    takeawayLabel: "Kenapa penting",
+    viewLabel: "Model sel bakteri dengan nukleoid dan plasmidnya",
+    items: [
+      {
+        tab: "Bentuk",
+        scene: { kind: "shape", bacillusLabel: "Basil" },
+        caption: <>Escherichia coli berbentuk basil, yaitu batang sepanjang sekitar <InlineMath math="2\ \mu\text{m}" />.</>,
+        focus: <>Satu bakteri hanyalah satu sel, jadi satu sel yang menerima gen baru bisa tumbuh menjadi satu koloni.</>,
+        takeaway: <>Setiap sel anak dari sel itu juga membawa gen baru tadi.</>,
+      },
+      {
+        tab: "Isi sel",
+        scene: { kind: "structure", nucleoidDnaLabel: "DNA nukleoid" },
+        caption: <>Nukleoid menyimpan kromosom utama. Cincin kecil di sampingnya adalah plasmid, dan butiran kecil itu ribosom.</>,
+        focus: <>Plasmid kecil dan terpisah, jadi gen bisa disisipkan ke dalamnya lalu cincin itu dimasukkan kembali ke sel.</>,
+        takeaway: <>Ribosom membaca gen pada plasmid dan membuat proteinnya.</>,
+      },
+    ],
+  }}
+/>
+
+Karena plasmid terpisah dari kromosom utama, ilmuwan bisa menyisipkan gen baru ke cincin itu tanpa mengganggu gen bertahan hidup bakteri. Begitu masuk ke sel, ribosom bakteri langsung membaca resep baru itu dan merakit proteinnya.
+
+## Membuat Insulin dari Bakteri
+
+Sebagian penderita diabetes tidak bisa membuat cukup **insulin**, hormon penurun kadar glukosa darah. Dahulu insulin harus diambil dari pankreas babi dan sapi. Kini **insulin manusia rekombinan** buatan bakteri punya urutan asam amino yang persis sama dengan insulin manusia.
+
+Merakit pabrik insulin mengikuti tiga alat tadi secara berurutan:
+
+1. Potong **gen insulin manusia** dari DNA manusia dengan enzim restriksi.
+2. Buka plasmid bakteri dengan **enzim restriksi yang sama** supaya kedua potongan menyisakan ujung lengket yang cocok.
+3. Campur gen dan plasmid agar ujung lengketnya berpasangan, lalu rekatkan sambungannya dengan **DNA ligase**.
+4. Masukkan plasmid rekombinan ke bakteri dan pilih sel yang benar-benar menerimanya.
+5. Tumbuhkan bakteri terpilih di fermentor besar, lalu ekstrak dan murnikan insulin manusia yang dihasilkan.
+
+Kalau seseorang memotong gen dengan satu enzim dan plasmid dengan enzim lain, ujung lengketnya tidak akan cocok sehingga gen gagal masuk ke cincin. Telusuri alur satu enzim di bawah.
+
+<Mermaid
+  title={<>Dari Gen Manusia sampai Insulin dalam Botol</>}
+  description={<>Urutan langkah yang mengubah satu gen manusia menjadi insulin buatan bakteri.</>}
+  chart={`flowchart TD
+    A["Gen insulin dipotong dari DNA manusia"] --> C["Gen disambung ke plasmid oleh ligase"]
+    B["Plasmid dipotong enzim yang sama"] --> C
+    C --> D["Plasmid rekombinan masuk ke bakteri"]
+    D --> E["Bakteri berkembang biak di fermentor"]
+    E --> F["Insulin diekstraksi dan dimurnikan"]`}
+/>
+
+Ikuti alurnya dari atas ke bawah: gen dan plasmid baru tersambung setelah keduanya dipotong oleh **enzim yang sama**, dan hanya bakteri yang mengambil plasmid rekombinan yang lanjut ke fermentor.
+
+## Membiakkan Bakteri
+
+Lima langkah itu menghasilkan pasokan melimpah karena bakteri membelah sangat cepat. Satu sel Escherichia coli membelah menjadi dua sekitar tiap <InlineMath math="20" /> menit pada <InlineMath math="37^\circ\text{C}" />, dan **setiap sel anak mewarisi salinan plasmid**. Geser penggeser waktu di bawah untuk melihat satu sel tumbuh menjadi koloni.
+
+<BinaryFissionLab
+  title={<>Satu Bakteri Rekombinan Menjadi Koloni</>}
+  description={
+    <>
+      Satu sel Escherichia coli di atas agar membelah kira-kira setiap{" "}
+      <InlineMath math="20" /> menit. Setiap sel baru membawa plasmid berisi
+      gen insulin.
+    </>
+  }
+  labels={{
+    cells: <>Sel</>,
+    generations: <>Generasi</>,
+    minutes: "Menit",
+    viewLabel: "Koloni Escherichia coli yang tumbuh lewat pembelahan biner",
+  }}
+/>
+
+Hitung jumlah sel dari satu bakteri rekombinan yang berlipat dua tiap <InlineMath math="20" /> menit setelah <InlineMath math="2" /> jam dan <InlineMath math="10" /> jam:
+
+<MathContainer>
+<BlockMath math="n = \frac{120\text{ menit}}{20\text{ menit}} = 6, \qquad N = 2^6 = 64" />
+<BlockMath math="n = \frac{600\text{ menit}}{20\text{ menit}} = 30, \qquad N = 2^{30} = 1{.}073{.}741{.}824 \approx 1{,}07 \times 10^9" />
+</MathContainer>
+
+Pada menit ke-<InlineMath math="120" />, model koloni memastikan tepat <InlineMath math="6" /> generasi dan <InlineMath math="64" /> sel. Dalam <InlineMath math="10" /> jam, satu sel berkembang menjadi lebih dari satu miliar pabrik mikroskopis. Jika fermentor dimulai dengan <InlineMath math="100" /> bakteri yang berlipat dua tiap <InlineMath math="30" /> menit, maka <InlineMath math="3" /> jam memberi <InlineMath math="6" /> kali lipat ganda dan <InlineMath math="100 \times 2^6 = 6{.}400" /> sel.
+
+## GMO dan Bioteknologi
+
+Rekayasa genetika bekerja jauh melampaui botol insulin. Penerapannya mencakup tanaman pangan, gizi, enzim industri, pembersihan lingkungan, dan terapi medis, sehingga **aturan biokeselamatan menimbang manfaat dan risikonya satu per satu**.
+
+### Tanaman dan Pangan GMO
+
+Saat suatu organisme diberi gen sifat baru, ia menjadi GMO, dan makanan darinya disebut **pangan hasil rekayasa genetika (GMF)**. GMO bukan hanya tanaman: bakteri, hewan, dan tumbuhan semuanya bisa direkayasa genetikanya.
+
+| GMO | Gen yang dimasukkan | Sifat baru |
+| :--- | :--- | :--- |
+| Jagung Bt dan kapas Bt | Gen racun dari Bacillus thuringiensis | Membunuh ulat pemakan tanaman sehingga semprotan insektisida berkurang |
+| Golden rice | Gen pembuat beta-karoten di bulir beras | Memasok vitamin A yang tidak ada pada beras biasa |
+| Kedelai tahan herbisida | Gen tahan satu jenis herbisida | Petani membasmi gulma tanpa merusak tanaman utama |
+| Salmon cepat tumbuh | Gen hormon pertumbuhan dari spesies salmon lain | Lebih cepat mencapai ukuran jual |
+| Bakteri penghasil insulin | Gen insulin manusia | Membuat insulin manusia di dalam fermentor |
+
+Manfaatnya meliputi **panen lebih tinggi, pestisida lebih sedikit, gizi lebih baik, dan obat lebih terjangkau**. Namun tiap kasus tetap wajib diuji cermat. Serbuk sari bisa membawa gen ke kerabat liar, hama bisa kebal terhadap racun Bt, dan protein baru harus diuji alergi sebelum dilepas lewat aturan seperti **Biosafety Act 2007**.
+
+### Bidang dan Terapi Gen
+
+Bioteknologi jauh lebih tua daripada rekayasa genetika. Membuat tempe memakai jamur atau yoghurt memakai bakteri sudah menggerakkan mikroba hidup, sementara rekayasa genetika adalah cabang modern yang lebih dulu mengubah DNA-nya.
+
+| Bidang | Contoh | Peran makhluk hidup |
+| :--- | :--- | :--- |
+| Kedokteran | Insulin dan vaksin hepatitis B | Bakteri atau ragi merakit protein manusia atau protein virus |
+| Pertanian | Tanaman GM dan kultur jaringan sawit | Tanaman membawa sifat baru atau diklon menjadi ribuan |
+| Industri | Enzim dalam deterjen | Mikroba membuat enzim pengurai noda protein dan lemak |
+| Lingkungan | Pembersihan tumpahan minyak | Bakteri mengurai minyak menjadi zat tidak berbahaya |
+| Forensik | Sidik DNA | DNA mengenali seseorang dari jejak darah atau rambut |
+
+Di bidang medis, **terapi gen** menyasar akar penyakit genetik dengan mengantar salinan gen sehat ke sel pasien, sering memakai virus jinak sebagai vektor. Karena gen yang dilepas ke alam tidak bisa ditarik balik dan profil DNA menyimpan rahasia keluarga, setiap penerapan harus dinilai berdasarkan bukti dan pengawasan ketat.
+
+Cara jejak DNA yang sangat kecil menjadi bukti dibahas di [PCR dan profil DNA](/id/materi/biologi/teknologi-genetika/pcr-dan-profil-dna).

@@ -1,7 +1,5 @@
-import {
-  type ContentFamily,
-  ContentFamilySchema,
-} from "@nakafa/aksara-contracts/content";
+import type { ContentFamily } from "@nakafa/aksara-contracts/content";
+import { ContentFamilySchema } from "@nakafa/aksara-contracts/content";
 import {
   ContentKeySchema,
   CorpusSourcePathSchema,
@@ -13,9 +11,9 @@ import {
   AppLocaleSchema,
   ArtifactLocaleSchema,
 } from "@nakafa/aksara-contracts/locale";
+import type { ContentHead } from "@nakafa/aksara-contracts/release/head";
 import {
   ArticleHeadSchema,
-  type ContentHead,
   MaterialHeadSchema,
   PageHeadSchema,
 } from "@nakafa/aksara-contracts/release/head";
@@ -187,18 +185,14 @@ export function catalogRoutes(
 }
 
 const CatalogTestInputSchema = Schema.Struct({
-  article: Schema.optionalKey(Schema.Array(ArticleHeadSchema)),
-  base: Schema.optionalKey(
-    Schema.NullOr(
-      Schema.Struct({
-        count: Schema.Finite,
-        digest: Sha256HashSchema,
-        releaseId: ReleaseIdSchema,
-      })
-    )
-  ),
-  material: Schema.optionalKey(Schema.Array(MaterialHeadSchema)),
-  page: Schema.optionalKey(Schema.Array(PageHeadSchema)),
+  article: ArticleHeadSchema.pipe(Schema.Array, Schema.optionalKey),
+  base: Schema.Struct({
+    count: Schema.Finite,
+    digest: Sha256HashSchema,
+    releaseId: ReleaseIdSchema,
+  }).pipe(Schema.NullOr, Schema.optionalKey),
+  material: MaterialHeadSchema.pipe(Schema.Array, Schema.optionalKey),
+  page: PageHeadSchema.pipe(Schema.Array, Schema.optionalKey),
 });
 
 export type CatalogTestInput = typeof CatalogTestInputSchema.Type;

@@ -1,29 +1,25 @@
 export const metadata = {
   title: "Skalarmultiplikation von Vektoren",
-  description: "Beschreibe, wie die Skalarmultiplikation Betrag und Richtung eines Vektors verändert, und wende sie in Rechnungen, Physik und Geometrie an.",
+  description:
+    "Beschreibe, wie die Skalarmultiplikation Betrag und Richtung eines Vektors verändert, und wende sie in Rechnungen, Physik und Geometrie an.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
-  dateModified: "2026-11-08",
+  dateModified: "2026-12-03",
   subject: "Vektoren und ihre Operationen",
 };
 
-## Wie ein reeller Faktor Betrag und Richtung verändert
+## Wirkung eines reellen Faktors
 
-Bei der Skalarmultiplikation wird eine reelle Zahl, der Skalar, mit einem Vektor <InlineMath math="\vec{v}" /> multipliziert. Der Betrag des Ergebnisvektors ist der ursprüngliche Betrag multipliziert mit **dem Betrag des Skalars**. Ist der ursprüngliche Vektor nicht null, bestimmt das Vorzeichen des Skalars, ob die Richtung gleich bleibt oder sich umkehrt.
+Wenn du einen Vektor mit einer reellen Zahl multiplizierst, entsteht ein neuer Vektor auf derselben Geraden. Sein Betrag ist der ursprüngliche Betrag mal **dem Betrag des Skalars**, und das Vorzeichen entscheidet bei Vektoren ungleich null über die Richtung.
 
-Ist <InlineMath math="k" /> ein reeller Skalar und <InlineMath math="\vec{v}" /> ein Vektor, schreiben wir die Skalarmultiplikation als <InlineMath math="k \cdot \vec{v}" />.
+Für einen reellen Skalar <InlineMath math="k" /> und einen Vektor <InlineMath math="\vec{v}" /> schreiben wir <InlineMath math="k \cdot \vec{v}" /> mit vier klaren Regeln:
 
-## Eigenschaften der Skalarmultiplikation von Vektoren
+1. Für <InlineMath math="k > 0" /> behält ein Vektor ungleich null seine Richtung.
+2. Für <InlineMath math="k < 0" /> kehrt ein Vektor ungleich null seine Richtung um.
+3. Für <InlineMath math="k = 0" /> entsteht immer der Nullvektor.
+4. Der neue Betrag ist stets der ursprüngliche Betrag multipliziert mit <InlineMath math="|k|" />.
 
-Die Skalarmultiplikation verändert einen Vektor nach den folgenden Regeln:
-
-1. Wenn <InlineMath math="k > 0" /> und der Ausgangsvektor nicht null ist, zeigt der Ergebnisvektor in dieselbe Richtung.
-2. Wenn <InlineMath math="k < 0" /> und der Ausgangsvektor nicht null ist, zeigt der Ergebnisvektor in die entgegengesetzte Richtung.
-3. Wenn <InlineMath math="k = 0" />, dann ist der resultierende Vektor ein Nullvektor.
-4. Der Betrag des Ergebnisvektors entsteht, indem der ursprüngliche Betrag mit <InlineMath math="|k|" /> multipliziert wird.
-
-
-Das Diagramm verwendet <InlineMath math="\vec v=(2,1)" />. **Endpunkt minus Anfangspunkt** ergibt für die drei Pfeile <InlineMath math="(2,1)" />, <InlineMath math="(4,2)" /> und <InlineMath math="(-2,-1)" />.
+Das Diagramm geht von <InlineMath math="\vec v=(2,1)" /> aus. **Endpunkt minus Anfangspunkt** liefert für die drei Pfeile <InlineMath math="(2,1)" />, <InlineMath math="(4,2)" /> und <InlineMath math="(-2,-1)" />.
 
 <ContentBlock>
   <MathVisual
@@ -55,22 +51,28 @@ Das Diagramm verwendet <InlineMath math="\vec v=(2,1)" />. **Endpunkt minus Anfa
   />
 </ContentBlock>
 
-## Darstellung der Skalarmultiplikation von Vektoren
+Alle drei Pfeile liegen parallel zur selben Steigung: <InlineMath math="2\vec v" /> streckt sich doppelt so weit in Richtung <InlineMath math="\vec v" />, während <InlineMath math="-\vec v" /> dieselbe Länge hält und exakt zurückzeigt.
 
-Der **Betrag des Skalars** bestimmt die neue Länge. Sein Vorzeichen entscheidet, ob die Richtung gleich bleibt oder sich umkehrt. Die Multiplikation mit null ergibt den Nullvektor, der keine Richtung besitzt.
+> Der Betrag eines Skalars steuert Streckung oder Stauchung des Pfeils, während das Plus- oder Minuszeichen allein über gleiche oder entgegengesetzte Richtung entscheidet.
 
-### Betrag und Richtung eines skalierten Vektors
+## Geometrie und Komponenten
 
-Geometrisch verändert die Multiplikation den Betrag eines Vektors um den Faktor <InlineMath math="|k|" />. Für einen Vektor ungleich null hängt die Richtung vom **Vorzeichen** von <InlineMath math="k" /> ab:
+Du kannst die Skalarmultiplikation aus zwei Blickwinkeln verstehen: geometrisch über **Betrag und Vorzeichen** am gezeichneten Pfeil sowie rechnerisch durch das gleichmäßige Multiplizieren jeder einzelnen Koordinate entlang aller Achsen.
 
-- Wenn <InlineMath math="k > 0" />, bleibt die Richtung des Vektors unverändert
-- Wenn <InlineMath math="k < 0" />, ist die Richtung des Vektors entgegengesetzt zum ursprünglichen Vektor
+### Betrag und Vorzeichen
 
-In beiden Fällen und auch für <InlineMath math="k=0" /> gilt für den Betrag:
+Geometrisch skaliert der Faktor <InlineMath math="k" /> die Pfeillänge um <InlineMath math="|k|" />. Bei einem Vektor ungleich null behält das **Vorzeichen von <InlineMath math="k" />** die Richtung für <InlineMath math="k > 0" /> bei und kehrt sie für <InlineMath math="k < 0" /> um.
+
+Für jedes reelle <InlineMath math="k" />, einschließlich <InlineMath math="k = 0" />, erfüllt der Betrag:
 
 <BlockMath math="|k \cdot \vec{v}| = |k| \cdot |\vec{v}|" />
 
-Der Betrag des Faktors bestimmt die Länge. <InlineMath math="\vec v = (4, 2)" /> hat die Länge <InlineMath math="2\sqrt5" />. Sowohl <InlineMath math="\tfrac12\vec v = (2, 1)" /> als auch <InlineMath math="-\tfrac12\vec v = (-2, -1)" /> haben die Länge <InlineMath math="\tfrac12 \cdot 2\sqrt5 = \sqrt5" />, und das Minuszeichen kehrt nur die Richtung um.
+Prüfe das an <InlineMath math="\vec v = (4, 2)" /> mit der Länge <InlineMath math="2\sqrt{5}" />. Ein halber Faktor liefert zwei gleich lange Pfeile in entgegengesetzte Richtungen:
+
+<MathContainer>
+  <BlockMath math="\frac{1}{2}\vec{v} = (2, 1), \qquad -\frac{1}{2}\vec{v} = (-2, -1)" />
+  <BlockMath math="\left|\pm\frac{1}{2}\vec{v}\right| = \frac{1}{2} \cdot 2\sqrt{5} = \sqrt{5}" />
+</MathContainer>
 
 <MathVisual
   title={<>Die Hälfte von <InlineMath math="\vec v" /> in beide Richtungen</>}
@@ -100,45 +102,40 @@ Der Betrag des Faktors bestimmt die Länge. <InlineMath math="\vec v = (4, 2)" /
   }}
 />
 
-### Einen Vektor komponentenweise skalieren
+Beide halbierten Pfeile sind genau halb so lang wie <InlineMath math="\vec v" /> und zeigen direkt, dass das Minuszeichen allein die Orientierung umdreht.
 
-Multipliziere **jede Komponente mit demselben Faktor**. Die Reihenfolge der Komponenten folgt weiterhin der Reihenfolge der Koordinatenachsen.
+### Komponenten skalieren
 
-Wenn <InlineMath math="\vec{v} = (v_1, v_2, v_3)" /> ein Vektor im <InlineMath math="3" />-dimensionalen Raum ist, dann:
+Rechnerisch multiplizierst du **jede Komponente mit demselben Faktor**, während die Reihenfolge der Achsen erhalten bleibt. Für einen Raumvektor <InlineMath math="\vec{v} = (v_1, v_2, v_3)" /> gilt:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} k \cdot \vec{v} &amp;= k(v_1, v_2, v_3) \\ &amp;= (k \cdot v_1, k \cdot v_2, k \cdot v_3) \end{aligned}" />
 </MathContainer>
 
-In Einheitsvektornotation:
+In Einheitsvektornotation verteilt sich derselbe Skalar genauso auf alle drei Terme:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} k \cdot \vec{v} &amp;= k(v_1\vec{i} + v_2\vec{j} + v_3\vec{k}) \\ &amp;= k \cdot v_1\vec{i} + k \cdot v_2\vec{j} + k \cdot v_3\vec{k} \end{aligned}" />
 </MathContainer>
 
-## Vektoren mit positiven und negativen Skalaren multiplizieren
+## Positiver und negativer Fall
 
-Ein Faktor größer als eins verlängert den Vektor, ein Faktor zwischen null und eins verkürzt ihn, und ein <Highlight>negativer Faktor dreht zusätzlich die Richtung um</Highlight>. Diese Richtungsaussagen gelten für einen **Ausgangsvektor ungleich null**. Der Nullvektor bleibt bei Multiplikation mit jedem Skalar null und hat keine definierte Richtung.
+Ein Faktor größer als eins verlängert den Pfeil, ein Faktor zwischen null und eins verkürzt ihn, und ein <Highlight>negativer Faktor kehrt die Richtung zusätzlich um</Highlight>. Diese Richtungsaussagen gelten für einen **Vektor ungleich null**, da der Nullvektor bei jedem Faktor null bleibt.
 
-### Mit einem positiven Skalar multiplizieren
+Multipliziere zunächst den Raumvektor <InlineMath math="\vec{a}" /> mit dem positiven Skalar <InlineMath math="2" />:
 
-Gegeben ist der Vektor <InlineMath math="\vec{a} = 2\vec{i} + 3\vec{j} + 5\vec{k}" />. Bestimme das Ergebnis der Multiplikation <InlineMath math="2\vec{a}" />.
+<MathContainer>
+  <BlockMath math="\vec{a} = 2\vec{i} + 3\vec{j} + 5\vec{k}" />
+  <BlockMath math="\begin{aligned} 2\vec{a} &amp;= 2(2\vec{i} + 3\vec{j} + 5\vec{k}) \\ &amp;= 4\vec{i} + 6\vec{j} + 10\vec{k} \end{aligned}" />
+</MathContainer>
 
-**Lösung**:
+Jede Koordinate verdoppelt sich, während alle Vorzeichen unverändert bleiben.
 
-<BlockMath math="\begin{aligned} 2\vec{a} &amp;= 2(2\vec{i} + 3\vec{j} + 5\vec{k}) \\ &amp;= 4\vec{i} + 6\vec{j} + 10\vec{k} \end{aligned}" />
-
-### Mit einem negativen Skalar multiplizieren
-
-Gegeben ist der Vektor <InlineMath math="\vec{v} = (4, -2, 3)" />. Bestimme das Ergebnis von <InlineMath math="-3\vec{v}" />.
-
-**Lösung**:
+Multipliziere danach <InlineMath math="\vec{v} = (4, -2, 3)" /> mit dem negativen Skalar <InlineMath math="-3" />:
 
 <BlockMath math="\begin{aligned} -3\vec{v} &amp;= -3(4, -2, 3) \\ &amp;= (-12, 6, -9) \end{aligned}" />
 
-Weil der Skalar negativ ist, zeigt der Ergebnisvektor in die entgegengesetzte Richtung.
-
-Im Raum gilt dieselbe Regel. <InlineMath math="-3\vec{v} = (-12, 6, -9)" /> zeigt genau entgegengesetzt zu <InlineMath math="\vec{v} = (4, -2, 3)" /> und ist 3-mal so lang.
+Alle drei Vorzeichen drehen sich um, sodass <InlineMath math="-3\vec{v}" /> genau entgegengesetzt zu <InlineMath math="\vec{v}" /> zeigt und im Raum dreimal so lang ist.
 
 <MathVisual
   title={<><InlineMath math="\vec v" /> und <InlineMath math="-3\vec v" /> im Raum</>}
@@ -164,93 +161,76 @@ Im Raum gilt dieselbe Regel. <InlineMath math="-3\vec{v} = (-12, 6, -9)" /> zeig
   }}
 />
 
-## Anwendungen der Skalarmultiplikation von Vektoren
+Dreh die dreidimensionale Ansicht und beobachte, wie beide Pfeile auf derselben Ursprungsgeraden liegen, jedoch im Längenverhältnis eins zu drei in entgegengesetzte Richtungen weisen.
 
-Die Skalarmultiplikation von Vektoren hat viele Anwendungen in der Physik und Mathematik, wie zum Beispiel:
+## Kraft Bewegung und Grafik
 
-1. **Kraft und Beschleunigung**: Wenn ein Objekt mit der Masse <InlineMath math="m" /> eine Beschleunigung <InlineMath math="\vec{a}" /> erfährt, dann beträgt die auf das Objekt wirkende Kraft <InlineMath math="\vec{F} = m\vec{a}" />.
+Die Skalarmultiplikation begegnet dir unmittelbar in physikalischen Gesetzen und geometrischen Transformationen:
 
-2. **Geschwindigkeit**: Bewegt sich ein Körper während der Zeit <InlineMath math="t" /> mit der konstanten Geschwindigkeit <InlineMath math="\vec{v}" />, dann ist seine Verschiebung <InlineMath math="\vec{s} = t\vec{v}" />.
+1. **Kraft und Beschleunigung**: Auf einen Körper der positiven Masse <InlineMath math="m" /> mit Beschleunigung <InlineMath math="\vec{a}" /> wirkt die Kraft <InlineMath math="\vec{F} = m\vec{a}" /> in derselben Richtung wie <InlineMath math="\vec{a}" />.
+2. **Gleichförmige Bewegung**: Bei konstanter Geschwindigkeit <InlineMath math="\vec{v}" /> über die Zeitspanne <InlineMath math="t" /> beträgt die Verschiebung <InlineMath math="\vec{s} = t\vec{v}" />.
+3. **Skalierung in der Computergrafik**: Multiplizierst du Ortsvektoren mit <InlineMath math="k" />, wächst oder schrumpft das Modell um den Ursprung. Um ein anderes Zentrum <InlineMath math="\vec{c}" /> verschiebst du jeden Punkt <InlineMath math="\vec{p}" />, skalierst und verschiebst zurück:
 
-3. **Skalierung in Computergrafiken**: Werden alle Ortsvektoren mit <InlineMath math="k" /> multipliziert, wird das Objekt um den Koordinatenursprung skaliert. Für eine Skalierung um ein anderes Zentrum <InlineMath math="\vec{c}" /> muss jeder Punkt <InlineMath math="\vec{p}" /> verschoben, skaliert und zurückverschoben werden: <InlineMath math="\vec{p}'=\vec{c}+k(\vec{p}-\vec{c})" />.
+<BlockMath math="\vec{p}' = \vec{c} + k(\vec{p} - \vec{c})" />
 
-## Übungsaufgaben
+Diese Formel hält das Zentrum <InlineMath math="\vec{c}" /> fest, während alle umliegenden Punkte gleichmäßig gestreckt oder gestaucht werden.
 
-Jede Aufgabe multipliziert einen Vektor mit einem oder zwei Skalaren. Multipliziere **jede Komponente mit demselben Faktor** und fasse die Ergebnisse zusammen, wenn zwei Skalare auftreten.
+## Kombination und Kollinearität
 
-1. Gegeben ist der Vektor <InlineMath math="\vec{a} = 3\vec{i} - 4\vec{j} + 2\vec{k}" />. Bestimme <InlineMath math="-2\vec{a}" />.
+In typischen Vektoraufgaben verbindet sich das Skalieren fast immer mit Linearkombinationen, **Betragsregeln** oder dem Nachweis kollinearer Punkte auf einer Geraden. Die folgenden zwei Gruppen führen dich Schritt für Schritt durch fünf zentrale Aufgabentypen.
 
-2. Gegeben sind die Vektoren <InlineMath math="\vec{u} = (2, -5, 1)" /> und <InlineMath math="\vec{v} = (-4, 3, 6)" />. Bestimme den Vektor <InlineMath math="2\vec{u} - 3\vec{v}" />.
+### Vielfache und Betrag
 
-3. Gegeben ist <InlineMath math="|\overrightarrow{BR}| = 3{,}4 \text{ cm}" />. Wenn <InlineMath math="\overrightarrow{BU} = 0{,}65 \cdot \overrightarrow{BR}" /> und <InlineMath math="\overrightarrow{UR} = 0{,}35 \cdot \overrightarrow{BR}" />, zeige, dass alle drei Vektoren dieselbe Richtung haben.
+Die ersten drei Fälle üben Vorzeichenwechsel, Kombinationen zweier Vektoren und das **Skalieren von Beträgen**.
 
-4. Der Vektor <InlineMath math="\vec{p}" /> hat den Betrag <InlineMath math="5 \text{ Einheiten}" />, und es gilt <InlineMath math="\vec{q} = 3\vec{p}" />. Bestimme den Betrag von <InlineMath math="\vec{q}" />.
-
-5. Die Punkte <InlineMath math="A(2, 3, -1)" /> und <InlineMath math="B(5, -2, 4)" /> sind gegeben. Der Punkt <InlineMath math="C" /> liegt auf der Geraden durch <InlineMath math="A" /> und <InlineMath math="B" />, wobei <InlineMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" /> gilt. Bestimme die Koordinaten von <InlineMath math="C" />.
-
-### Lösungen
-
-Jede Lösung multipliziert **alle Komponenten mit demselben Faktor** und fasst anschließend die Komponenten derselben Achse zusammen. Ein negativer Faktor mal eine negative Komponente ergibt eine positive Komponente. Einen Endpunkt erhältst du, indem du den Verschiebungsvektor zum Anfangspunkt addierst.
-
-**Aufgabe 1**. Gegeben ist der Vektor <InlineMath math="\vec{a} = 3\vec{i} - 4\vec{j} + 2\vec{k}" />. Für <InlineMath math="-2\vec{a}" /> multiplizierst du jede Komponente mit demselben negativen Skalar.
-
-<BlockMath math="\begin{aligned} -2\vec{a} &amp;= -2(3\vec{i} - 4\vec{j} + 2\vec{k}) \\ &amp;= -6\vec{i} + 8\vec{j} - 4\vec{k} \end{aligned}" />
-
-Damit ist <InlineMath math="-2\vec{a}" /> gleich <InlineMath math="-6\vec{i} + 8\vec{j} - 4\vec{k}" />.
-
-**Aufgabe 2**. Gegeben sind die Vektoren <InlineMath math="\vec{u} = (2, -5, 1)" /> und <InlineMath math="\vec{v} = (-4, 3, 6)" />. Für <InlineMath math="2\vec{u} - 3\vec{v}" /> berechnest du beide Vielfachen und subtrahierst anschließend die **entsprechenden Komponenten**.
-
-<BlockMath math="\begin{aligned} 2\vec{u} &amp;= 2(2, -5, 1) = (4, -10, 2) \\ 3\vec{v} &amp;= 3(-4, 3, 6) = (-12, 9, 18) \\ 2\vec{u} - 3\vec{v} &amp;= (4, -10, 2) - (-12, 9, 18) \\ &amp;= (4 - (-12), -10 - 9, 2 - 18) \\ &amp;= (4 + 12, -10 - 9, 2 - 18) \\ &amp;= (16, -19, -16) \end{aligned}" />
-
-Der Ergebnisvektor <InlineMath math="2\vec{u} - 3\vec{v}" /> hat also die Komponenten <InlineMath math="(16, -19, -16)" /> oder lautet in Einheitsvektorschreibweise <InlineMath math="16\vec{i} - 19\vec{j} - 16\vec{k}" />.
-
-**Aufgabe 3**. Gegeben ist <InlineMath math="|\overrightarrow{BR}| = 3{,}4 \text{ cm}" />. Wenn <InlineMath math="\overrightarrow{BU} = 0{,}65 \cdot \overrightarrow{BR}" /> und <InlineMath math="\overrightarrow{UR} = 0{,}35 \cdot \overrightarrow{BR}" />, zeige, dass alle drei Vektoren dieselbe Richtung haben.
-
-Es genügt zu zeigen, dass beide Teilvektoren **positive skalare Vielfache** desselben Referenzvektors sind.
-
-Wir wissen:
-
-- <InlineMath math="\overrightarrow{BU} = 0{,}65 \cdot \overrightarrow{BR}" />
-- <InlineMath math="\overrightarrow{UR} = 0{,}35 \cdot \overrightarrow{BR}" />
-
-Zunächst prüfen wir <InlineMath math="\overrightarrow{BU} + \overrightarrow{UR} = \overrightarrow{BR}" />:
-
-<BlockMath math="\begin{aligned} \overrightarrow{BU} + \overrightarrow{UR} &amp;= 0{,}65 \cdot \overrightarrow{BR} + 0{,}35 \cdot \overrightarrow{BR} \\ &amp;= (0{,}65 + 0{,}35) \cdot \overrightarrow{BR} \\ &amp;= 1 \cdot \overrightarrow{BR} \\ &amp;= \overrightarrow{BR} \end{aligned}" />
-
-Damit gilt <InlineMath math="\overrightarrow{BU} + \overrightarrow{UR} = \overrightarrow{BR}" />, passend zur Vektoraddition entlang der kollinearen Punkte <InlineMath math="B" />, <InlineMath math="U" /> und <InlineMath math="R" />.
-
-In <InlineMath math="\overrightarrow{BU} = 0{,}65 \cdot \overrightarrow{BR}" /> und <InlineMath math="\overrightarrow{UR} = 0{,}35 \cdot \overrightarrow{BR}" /> sind die Faktoren <InlineMath math="0{,}65" /> und <InlineMath math="0{,}35" /> positiv. Deshalb zeigen beide Vektoren in dieselbe Richtung wie der Referenzvektor <InlineMath math="\overrightarrow{BR}" />.
-
-Damit haben <InlineMath math="\overrightarrow{BR}" />, <InlineMath math="\overrightarrow{BU}" /> und <InlineMath math="\overrightarrow{UR}" /> dieselbe Richtung.
-
-**Aufgabe 4**. Der Vektor <InlineMath math="\vec{p}" /> hat den Betrag <InlineMath math="5 \text{ Einheiten}" />, und es gilt <InlineMath math="\vec{q} = 3\vec{p}" />. Den Betrag von <InlineMath math="\vec{q}" /> erhältst du, indem du den ursprünglichen Betrag mit dem **Betrag des Skalars** multiplizierst.
-
-Gegeben sind <InlineMath math="|\vec{p}| = 5 \text{ Einheiten}" /> und <InlineMath math="\vec{q} = 3\vec{p}" />.
-
-Für den Betrag von <InlineMath math="\vec{q}" /> verwenden wir die Betragsregel der Skalarmultiplikation:
-
-<BlockMath math="\begin{aligned} |\vec{q}| &amp;= |3\vec{p}| \\ &amp;= |3| \cdot |\vec{p}| \\ &amp;= 3 \cdot 5 \\ &amp;= 15 \end{aligned}" />
-
-Der Betrag von <InlineMath math="\vec{q}" /> ist somit <InlineMath math="15 \text{ Einheiten}" />.
-
-**Aufgabe 5**. Die Punkte <InlineMath math="A(2, 3, -1)" /> und <InlineMath math="B(5, -2, 4)" /> sind gegeben. Der Punkt <InlineMath math="C" /> liegt auf der Geraden durch <InlineMath math="A" /> und <InlineMath math="B" />, wobei <InlineMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" /> gilt. Bestimme die Koordinaten von <InlineMath math="C" />.
-
-Für die **Verschiebung vom Anfangspunkt** berechnen wir den Vektor <InlineMath math="\overrightarrow{AB}" />:
-
-<BlockMath math="\begin{aligned} \overrightarrow{AB} &amp;= B - A \\ &amp;= (5, -2, 4) - (2, 3, -1) \\ &amp;= (5-2, -2-3, 4-(-1)) \\ &amp;= (3, -5, 5) \end{aligned}" />
-
-Dann verwenden wir die Beziehung <InlineMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" />, um den Vektor <InlineMath math="\overrightarrow{AC}" /> zu bestimmen:
-
-<BlockMath math="\begin{aligned} \overrightarrow{AC} &amp;= 2\overrightarrow{AB} \\ &amp;= 2(3, -5, 5) \\ &amp;= (6, -10, 10) \end{aligned}" />
-
-Nun bestimmen wir die Koordinaten des Punktes <InlineMath math="C" />:
+1. Berechne für den gegebenen Raumvektor <InlineMath math="\vec{a}" /> das Vielfache <InlineMath math="-2\vec{a}" />, indem du jede Komponente mit <InlineMath math="-2" /> multiplizierst:
 
 <MathContainer>
-  <BlockMath math="\overrightarrow{AC} = C - A" />
-  <BlockMath math="(6, -10, 10) = C - (2, 3, -1)" />
-  <BlockMath math="C = (6, -10, 10) + (2, 3, -1)" />
-  <BlockMath math="C = (6+2, -10+3, 10+(-1))" />
-  <BlockMath math="C = (8, -7, 9)" />
+  <BlockMath math="\vec{a} = 3\vec{i} - 4\vec{j} + 2\vec{k}" />
+  <BlockMath math="\begin{aligned} -2\vec{a} &amp;= -2(3\vec{i} - 4\vec{j} + 2\vec{k}) \\ &amp;= -6\vec{i} + 8\vec{j} - 4\vec{k} \end{aligned}" />
 </MathContainer>
 
-Damit hat der Punkt <InlineMath math="C" /> die Koordinaten <InlineMath math="C(8, -7, 9)" />.
+Die mittlere Komponente wird positiv, weil minus mal minus plus ergibt.
+
+2. Bestimme für <InlineMath math="\vec{u} = (2, -5, 1)" /> und <InlineMath math="\vec{v} = (-4, 3, 6)" /> den Ausdruck <InlineMath math="2\vec{u} - 3\vec{v}" />, indem du zuerst beide Vielfachen bildest und danach passende Einträge subtrahierst:
+
+<BlockMath math="\begin{aligned} 2\vec{u} &amp;= 2(2, -5, 1) = (4, -10, 2) \\ 3\vec{v} &amp;= 3(-4, 3, 6) = (-12, 9, 18) \\ 2\vec{u} - 3\vec{v} &amp;= (4 - (-12), -10 - 9, 2 - 18) \\ &amp;= (16, -19, -16) \end{aligned}" />
+
+Das Ergebnis lautet <InlineMath math="(16, -19, -16)" /> beziehungsweise <InlineMath math="16\vec{i} - 19\vec{j} - 16\vec{k}" />.
+
+3. Hat <InlineMath math="\vec{p}" /> den Betrag <InlineMath math="5 \text{ Einheiten}" /> und gilt <InlineMath math="\vec{q} = 3\vec{p}" />, findest du den Betrag von <InlineMath math="\vec{q}" /> direkt ohne einzelne Komponenten:
+
+<BlockMath math="\begin{aligned} |\vec{q}| &amp;= |3\vec{p}| \\ &amp;= |3| \cdot |\vec{p}| \\ &amp;= 3 \cdot 5 = 15 \end{aligned}" />
+
+Damit hat <InlineMath math="\vec{q}" /> genau den Betrag <InlineMath math="15 \text{ Einheiten}" />.
+
+### Punkte auf einer Gerade
+
+Die nächsten beiden Fälle nutzen **positive skalare Vielfache**, um gleiche Richtungen nachzuweisen und einen weiteren Punkt auf derselben Geraden zu finden.
+
+1. Angenommen, <InlineMath math="\overrightarrow{BR}" /> hat die Länge <InlineMath math="3{,}4 \text{ cm}" /> und zwei Teilvektoren erfüllen diese Beziehungen:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{BU} = 0{,}65 \cdot \overrightarrow{BR}" />
+  <BlockMath math="\overrightarrow{UR} = 0{,}35 \cdot \overrightarrow{BR}" />
+</MathContainer>
+
+Addiere beide Gleichungen, um die kollineare Lage von <InlineMath math="B" />, <InlineMath math="U" /> und <InlineMath math="R" /> zu prüfen:
+
+<BlockMath math="\begin{aligned} \overrightarrow{BU} + \overrightarrow{UR} &amp;= (0{,}65 + 0{,}35) \cdot \overrightarrow{BR} \\ &amp;= 1 \cdot \overrightarrow{BR} = \overrightarrow{BR} \end{aligned}" />
+
+Da beide Faktoren (<InlineMath math="0{,}65" /> und <InlineMath math="0{,}35" />) positiv sind, zeigen <InlineMath math="\overrightarrow{BU}" /> und <InlineMath math="\overrightarrow{UR}" /> exakt in dieselbe Richtung wie <InlineMath math="\overrightarrow{BR}" />.
+
+2. Gegeben sind <InlineMath math="A(2, 3, -1)" /> und <InlineMath math="B(5, -2, 4)" /> sowie ein Punkt <InlineMath math="C" /> auf derselben Geraden mit:
+
+<BlockMath math="\overrightarrow{AC} = 2\overrightarrow{AB}" />
+
+Berechne zuerst den Verschiebungsvektor <InlineMath math="\overrightarrow{AB}" />, verdopple ihn und addiere ihn zum Anfangspunkt <InlineMath math="A" />:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{AB} = B - A = (5-2, -2-3, 4-(-1)) = (3, -5, 5)" />
+  <BlockMath math="\overrightarrow{AC} = 2(3, -5, 5) = (6, -10, 10)" />
+  <BlockMath math="C = A + \overrightarrow{AC} = (2+6, 3-10, -1+10) = (8, -7, 9)" />
+</MathContainer>
+
+So erhältst du unmittelbar <InlineMath math="C(8, -7, 9)" />, genau doppelt so weit von <InlineMath math="A" /> entfernt wie <InlineMath math="B" /> in derselben Richtung.

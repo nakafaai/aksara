@@ -1,10 +1,24 @@
-You're looking for the first person arriving after 08:00 who's served straight away. Persons <InlineMath math="1" /> and <InlineMath math="2" /> are served immediately too, but they came at 08:00, so they don't count. Look at **how fast the queue shrinks**, find the pattern in the waiting times, and then find when the wait first runs out.
+# Given
 
-# How fast the queue shrinks
+- **Initial queue at 08:00** holds persons <InlineMath math="1" /> to <InlineMath math="10" />, and from 08:03 onward one new person arrives every <InlineMath math="3" /> minutes (person <InlineMath math="11" />, <InlineMath math="12" />, and so on).
+- **Service times**: counter A takes <InlineMath math="4" /> minutes per person and counter B takes <InlineMath math="6" /> minutes per person, with counter A taking ties.
+- **Served immediately** means a waiting time of <InlineMath math="0" /> minutes for someone arriving after 08:00.
+
+# Asked
+
+Who is the first person arriving after 08:00 to be served immediately without waiting?
+
+# Solution
+
+> Because the two counters start five services every twelve minutes while only four people arrive, waiting time drops three minutes every five people until the first person hits zero.
+
+Persons <InlineMath math="1" /> and <InlineMath math="2" /> are served immediately too, but they came at 08:00, so they don't count. Look at **how fast the queue shrinks**, find the pattern in the waiting times, and then find when the wait first runs out.
+
+## How fast the queue shrinks
 
 While both counters stay busy, every <InlineMath math="12" /> minutes counter A starts <InlineMath math="12\div 4=3" /> services and counter B starts <InlineMath math="12\div 6=2" />. In those same <InlineMath math="12" /> minutes, <InlineMath math="12\div 3=4" /> people arrive. So **the queue shrinks by one person every <InlineMath math="12" /> minutes**, and at some point it has to empty.
 
-# The pattern in the waiting times
+## The pattern in the waiting times
 
 With the rule of the counter that frees up first, persons <InlineMath math="11" /> to <InlineMath math="15" /> start service at 08:24, 08:24, 08:28, 08:30 and 08:32. They arrived at 08:03, 08:06, 08:09, 08:12 and 08:15, so their waits are <InlineMath math="21" />, <InlineMath math="18" />, <InlineMath math="19" />, <InlineMath math="18" /> and <InlineMath math="17" /> minutes.
 
@@ -12,7 +26,7 @@ Five people later, the counters' schedule has moved on by exactly one <InlineMat
 
 <BlockMath math="\text{wait}(n+5)=\text{wait}(n)+12-15=\text{wait}(n)-3" />
 
-# When the wait first runs out
+## When the wait first runs out
 
 That pattern holds while both counters stay busy, which is until someone doesn't have to wait. So for each position, count the rounds until the wait runs out, and then **take the smallest number**.
 
@@ -24,7 +38,12 @@ That pattern holds while both counters stay busy, which is until someone doesn't
 | <InlineMath math="14" /> | <InlineMath math="18" /> | <InlineMath math="6" /> | <InlineMath math="44" /> |
 | <InlineMath math="15" /> | <InlineMath math="17" /> | <InlineMath math="6" /> | <InlineMath math="45" /> |
 
-The smallest number is <InlineMath math="42" />, since <InlineMath math="12+5\cdot 6=42" /> and <InlineMath math="18-3\cdot 6=0" />.
+The smallest number is <InlineMath math="42" />, reached six full rounds after person <InlineMath math="12" />.
+
+<BlockMath math="\begin{aligned}
+12+5\cdot 6&=42 \\
+18-3\cdot 6&=0
+\end{aligned}" />
 
 The chart below draws the waits of persons <InlineMath math="11" /> to <InlineMath math="44" />. The pattern repeats every five bars while dropping three minutes, and **the first bar to touch <InlineMath math="0" /> is person <InlineMath math="42" />**.
 
@@ -37,11 +56,20 @@ The chart below draws the waits of persons <InlineMath math="11" /> to <InlineMa
   valueLabel="Wait (minutes)"
 />
 
-# A direct check
+The five-bar wave steps steadily downward until person <InlineMath math="42" /> opens the very first gap down to zero.
 
-Person <InlineMath math="42" /> arrives <InlineMath math="3\cdot(42-10)=96" /> minutes after 08:00, at 09:36. Counter B starts serving person <InlineMath math="39" /> at 09:30, so **counter B frees up exactly at 09:36**, just as person <InlineMath math="42" /> arrives. Person <InlineMath math="41" /> still waits <InlineMath math="21-3\cdot 6=3" /> minutes, so nobody before number <InlineMath math="42" /> is served straight away.
+## A direct check
 
-# The wrong options
+Person <InlineMath math="42" /> arrives <InlineMath math="96" /> minutes after 08:00, at 09:36. Counter B starts serving person <InlineMath math="39" /> at 09:30, so **counter B frees up exactly at 09:36**, just as person <InlineMath math="42" /> arrives.
+
+<BlockMath math="\begin{aligned}
+3\cdot(42-10)&=96 \\
+21-3\cdot 6&=3
+\end{aligned}" />
+
+Person <InlineMath math="41" /> still waits <InlineMath math="3" /> minutes, so nobody before number <InlineMath math="42" /> is served straight away.
+
+## The wrong options
 
 Each other option comes from **guessing the pattern too quickly**.
 
@@ -50,4 +78,6 @@ Each other option comes from **guessing the pattern too quickly**.
 - Number <InlineMath math="46" /> comes from applying the pattern only to person <InlineMath math="11" />, who has the longest wait.
 - Number <InlineMath math="50" /> comes from letting a queue of <InlineMath math="10" /> shrink by one every <InlineMath math="12" /> minutes until it's gone after <InlineMath math="120" /> minutes, although two of those people are served right at 08:00.
 
-So the first person arriving after 08:00 who's served straight away is person <InlineMath math="42" />.
+# Answer
+
+**The first person arriving after 08:00 who is served immediately without waiting is person <InlineMath math="42" />**.

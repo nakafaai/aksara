@@ -55,7 +55,7 @@ function runStatus(
   const program = runStatusCommand.pipe(
     Effect.provideService(
       ConfigProvider.ConfigProvider,
-      ConfigProvider.fromUnknown(Rec.fromEntries(statusValues))
+      statusValues.pipe(Rec.fromEntries, ConfigProvider.fromUnknown)
     ),
     Effect.provideService(HttpClient.HttpClient, client)
   );
@@ -75,7 +75,7 @@ describe("status command", () => {
   it.effect("reads current state with publication credentials only", () =>
     Effect.gen(function* () {
       const captured = captureClient((incoming) =>
-        Effect.succeed(statusResponse(incoming))
+        incoming.pipe(statusResponse, Effect.succeed)
       );
 
       expect(yield* runStatus(captured.client)).toBeUndefined();
@@ -104,7 +104,7 @@ describe("status command", () => {
         yield* runStatusCommand.pipe(
           Effect.provideService(
             ConfigProvider.ConfigProvider,
-            ConfigProvider.fromUnknown(Rec.fromEntries(statusValues))
+            statusValues.pipe(Rec.fromEntries, ConfigProvider.fromUnknown)
           ),
           Effect.provideService(HttpClient.HttpClient, captured.client),
           Effect.flip

@@ -1,41 +1,43 @@
 export const metadata = {
   title: "Matrizen mit dem LU Verfahren und partieller Pivotisierung zerlegen",
-  description: "Faktorisiere eine quadratische Matrix als PA = LU, verfolge ein vollständiges Eliminationsbeispiel, löse wiederholte lineare Systeme und implementiere einen abgesicherten NumPy-Algorithmus.",
+  description: "Zerlege eine quadratische Matrix mit partieller Pivotisierung, verfolge ein Eliminationsbeispiel, löse wiederholte Systeme und schreibe NumPy-Code.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-09-12",
   subject: "Lineare Methoden der KI",
 };
 
-## Die Faktorisierung
+## Faktoren mit Pivotisierung
 
-Die <InlineMath math="\mathrm{LU}" />-Zerlegung speichert die Gauß-Elimination in zwei Dreiecksmatrizen. Mit partieller Pivotisierung wird eine invertierbare quadratische Matrix <InlineMath math="A \in \mathbb{R}^{n\times n}" /> faktorisiert als
+Die <InlineMath math="\mathrm{LU}" />-Zerlegung speichert die Gauß-Elimination in zwei Dreiecksmatrizen. Mit partieller Pivotisierung zerfällt eine invertierbare quadratische Matrix <InlineMath math="A \in \mathbb{R}^{n\times n}" /> in drei Faktoren.
 
 <BlockMath math="PA=LU" />
 
-Die drei Faktoren haben folgende Aufgaben:
+Jede Matrix übernimmt in dieser Zerlegung eine eigene Aufgabe.
 
-- <InlineMath math="P" /> eine Permutationsmatrix ist, welche die Zeilenvertauschungen erfasst
-- <InlineMath math="L" /> eine untere Dreiecksmatrix mit Einsen auf der Diagonalen ist
-- <InlineMath math="U" /> eine obere Dreiecksmatrix ist
+- <InlineMath math="P" /> ist eine Permutationsmatrix, welche die Zeilenvertauschungen erfasst
+- <InlineMath math="L" /> ist eine untere Dreiecksmatrix mit Einsen auf der Diagonalen
+- <InlineMath math="U" /> ist eine obere Dreiecksmatrix
 
 Im Eliminationsschritt <InlineMath math="k" /> wählt die partielle Pivotisierung in Spalte <InlineMath math="k" /> den betragsmäßig größten Eintrag auf oder unterhalb der Diagonalen. Dadurch wird <Highlight>eine Division durch einen Nullpivot vermieden</Highlight> und das Wachstum numerischer Fehler gewöhnlich begrenzt.
 
-Für eine Permutationsmatrix gilt <InlineMath math="P^{-1}=P^{\mathsf T}" />. Die Gleichheit <InlineMath math="P^{-1}=P" /> gilt nur für spezielle Permutationen, etwa eine einzelne Zeilenvertauschung. Bei einer zusammengesetzten Permutation kann sie falsch sein.
+Für jede Permutationsmatrix gilt <InlineMath math="P^{-1}=P^{\mathsf T}" />. Die einfachere Identität <InlineMath math="P^{-1}=P" /> gilt nur für spezielle Permutationen, etwa eine einzelne Zeilenvertauschung, und stimmt bei zusammengesetzten Vertauschungen im Allgemeinen nicht.
 
-## Wie die Elimination die Faktoren erzeugt
-
-Nach der Pivotwahl in Spalte <InlineMath math="k" /> wird jeder Eintrag darunter mit dem Multiplikator
+Nach der Pivotwahl in Spalte <InlineMath math="k" /> eliminierst du jeden Eintrag darunter mithilfe der Spaltenmultiplikatoren.
 
 <BlockMath math="\ell_{ik}=\frac{u_{ik}}{u_{kk}},\qquad i=k+1,\ldots,n" />
 
-Anschließend wenden wir die folgende Zeilenaktualisierung an.
+Danach wendest du die Zeilenaktualisierung auf die verbleibenden Spalten an.
 
 <BlockMath math="\begin{aligned} &amp;u_{ij}\leftarrow u_{ij}-\ell_{ik}u_{kj}, \\ &amp;j=k,\ldots,n \end{aligned}" />
 
-Diese Aktualisierung eliminiert den Eintrag unterhalb des Pivots. Die Multiplikatoren werden unterhalb der Diagonalen von <InlineMath math="L" /> gespeichert. Werden nach früheren Eliminationsschritten zwei Zeilen vertauscht, müssen auch die **bereits gefüllten Spalten** von <InlineMath math="L" /> vertauscht werden. Andernfalls gilt <InlineMath math="PA=LU" /> nicht mehr.
+Die Multiplikatoren landen unterhalb der Diagonalen von <InlineMath math="L" />. Werden nach früheren Eliminationsschritten zwei Zeilen vertauscht, müssen auch die **bereits gefüllten Spalten** von <InlineMath math="L" /> mitgetauscht werden, sonst gilt <InlineMath math="PA=LU" /> nicht mehr.
 
-Nimm das System <InlineMath math="2x+y=3" /> und <InlineMath math="4x+5y=9" />. Der Schritt <InlineMath math="R_2\leftarrow R_2-2R_1" /> speichert den Faktor <InlineMath math="\ell_{21}=2" /> in <InlineMath math="L" /> und lässt <InlineMath math="3y=3" /> für <InlineMath math="U" /> übrig, also <InlineMath math="L=\begin{pmatrix}1&0\\2&1\end{pmatrix}" /> und <InlineMath math="U=\begin{pmatrix}2&1\\0&3\end{pmatrix}" />. Die zweite Gerade dreht sich zu einer waagerechten Geraden, geht aber weiter durch dieselbe Lösung.
+Nimm das System <InlineMath math="2x+y=3" /> und <InlineMath math="4x+5y=9" />. Zieht man das Doppelte der ersten Zeile von der zweiten ab, landet der Faktor <InlineMath math="\ell_{21}=2" /> in <InlineMath math="L" /> und es bleibt <InlineMath math="3y=3" /> in <InlineMath math="U" />, was die beiden Dreiecksfaktoren liefert.
+
+<BlockMath math="L=\begin{pmatrix}1&0\\2&1\end{pmatrix},\qquad U=\begin{pmatrix}2&1\\0&3\end{pmatrix}" />
+
+Geometrisch dreht die Elimination die zweite Gerade in die Waagerechte, während der Schnittpunkt unverändert bleibt.
 
 <MathVisual
   title={<>Die Elimination dreht die zweite Gerade um die Lösung</>}
@@ -59,28 +61,26 @@ Nimm das System <InlineMath math="2x+y=3" /> und <InlineMath math="4x+5y=9" />. 
   }}
 />
 
-## Eine Matrix mit partieller Pivotisierung faktorisieren
+Die Elimination flacht die Steigung der zweiten Gleichung ab, ohne den magentafarbenen Schnittpunkt zu verschieben. Jeder Zeilenschritt erhält die Lösungsmenge und bringt die Matrix zugleich in Dreiecksform.
 
-Wir verfolgen **beide Zeilenvertauschungen**, damit die endgültige Permutation zu den Faktoren passt.
+## Beispiel mit Pivotisierung
+
+Verfolge **beide Zeilenvertauschungen** an diesem System, damit die endgültige Permutationsmatrix zu den gespeicherten Multiplikatoren passt.
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}0&2&1\\1&1&0\\2&1&1\end{pmatrix}" />
 <BlockMath math="b=\begin{pmatrix}7\\3\\7\end{pmatrix}" />
 </MathContainer>
 
-### Erster Pivot
-
-Der größte Betrag in der ersten Spalte ist <InlineMath math="2" />. **Vertausche die erste und dritte Zeile** und eliminiere dann den Eintrag der zweiten Zeile mit <InlineMath math="\ell_{21}=1/2" />. Die dritte Zeile beginnt bereits mit null.
+In der ersten Spalte steht der größte Betrag <InlineMath math="2" /> in Zeile drei. **Vertausche die erste und dritte Zeile** und eliminiere dann Zeile zwei mit <InlineMath math="\ell_{21}=1/2" />, da die dritte Zeile bereits mit null beginnt.
 
 <BlockMath math="\begin{pmatrix}2&amp;1&amp;1\\1&amp;1&amp;0\\0&amp;2&amp;1\end{pmatrix}\longrightarrow\begin{pmatrix}2&amp;1&amp;1\\0&amp;1/2&amp;-1/2\\0&amp;2&amp;1\end{pmatrix}" />
 
-### Zweiter Pivot
+In der zweiten Spalte liegt das größte Pivot vom Betrag <InlineMath math="2" /> in Zeile drei, also **vertausche die zweite und dritte Zeile** samt ihren Multiplikatoren in der ersten Spalte von <InlineMath math="L" />. Der letzte Multiplikator und das abschließende Diagonalelement vollenden die obere Dreiecksmatrix.
 
-Der nächste Pivot hat den Betrag <InlineMath math="2" /> und steht in Zeile drei. **Vertausche deshalb die zweite und dritte Zeile**, einschließlich ihrer bereits gespeicherten Multiplikatoren in der ersten Spalte von <InlineMath math="L" />. Für die letzte Zeile gilt danach <InlineMath math="\ell_{32}=(1/2)/2=1/4" />.
+<BlockMath math="\ell_{32}=\frac{1/2}{2}=\frac{1}{4},\qquad u_{33}=-\frac12-\frac14\cdot1=-\frac34" />
 
-<BlockMath math="u_{33}=-\frac12-\frac14\cdot1=-\frac34" />
-
-Damit ergeben sich die Faktoren
+Fasst du die protokollierten Vertauschungen, die Multiplikatoren und die letzten Zeilen zusammen, erhältst du die drei Faktoren.
 
 <MathContainer>
 <BlockMath math="P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}" />
@@ -88,46 +88,48 @@ Damit ergeben sich die Faktoren
 <BlockMath math="U=\begin{pmatrix}2&1&1\\0&2&1\\0&0&-\frac34\end{pmatrix}" />
 </MathContainer>
 
-Die Multiplikation der Faktoren bestätigt die Zerlegung:
+Die Multiplikation der beiden Dreiecksfaktoren bestätigt, dass sie die permutierte Matrix exakt wiederherstellen.
 
 <BlockMath math="LU=\begin{pmatrix}2&1&1\\0&2&1\\1&1&0\end{pmatrix}=PA" />
 
-## Ein lineares System lösen
+## Lösung mit Dreiecksmatrizen
 
-Aus <InlineMath math="PA=LU" /> wird die Gleichung <InlineMath math="Ax=b" /> zu
+Setzt du <InlineMath math="PA=LU" /> in das Gleichungssystem <InlineMath math="Ax=b" /> ein, entsteht die faktorisierte Form.
 
 <BlockMath math="LUx=Pb" />
 
-Wir lösen dieses System in **zwei Schritten** mit Dreiecksmatrizen.
+Statt die Ausgangsmatrix zu invertieren, löst du diese Gleichung in **zwei Dreiecksschritten**. Zuerst rechnest du durch die untere Dreiecksmatrix abwärts bis zum Zwischenvektor und arbeitest dich anschließend durch die obere Dreiecksmatrix aufwärts bis zu den gesuchten Koordinaten.
 
 ### Vorwärtssubstitution
 
-Zuerst lösen wir <InlineMath math="Ly=Pb" />. Hier gilt
+Löse zuerst <InlineMath math="Ly=Pb" />, indem du die rechte Seite permutierst und Zeile für Zeile nach unten rechnest.
 
 <MathContainer>
 <BlockMath math="Pb=\begin{pmatrix}7\\7\\3\end{pmatrix}" />
 <BlockMath math="y=\begin{pmatrix}7\\7\\-\frac94\end{pmatrix}" />
 </MathContainer>
 
-Für eine allgemeine untere Dreiecksmatrix lautet die Rekursion
+Für eine allgemeine untere Dreiecksmatrix ergibt sich jede Komponente schrittweise aus den schon bekannten Einträgen.
 
 <BlockMath math="\begin{aligned} &amp;y_i=\frac{1}{\ell_{ii}}\left(c_i-\sum_{j=1}^{i-1}\ell_{ij}y_j\right), \\ &amp;c=Pb \end{aligned}" />
 
-Die **Diagonaleinträge** dieses <InlineMath math="L" /> sind alle eins.
+Da alle **Diagonaleinträge** dieses <InlineMath math="L" /> gleich eins sind, braucht der Vorwärtsdurchlauf keine Division.
 
 ### Rückwärtssubstitution
 
-Anschließend lösen wir <InlineMath math="Ux=y" /> von der **letzten Zeile nach oben**:
+Anschließend löst du <InlineMath math="Ux=y" /> von der **letzten Zeile nach oben** und setzt jede neu berechnete Koordinate in die darüberliegenden Zeilen ein.
 
 <BlockMath math="x_i=\frac{1}{u_{ii}}\left(y_i-\sum_{j=i+1}^{n}u_{ij}x_j\right)" />
 
-Für das Beispiel erhalten wir
+Für das Beispiel liefert dieser Aufwärtsdurchlauf den Lösungsvektor.
 
 <BlockMath math="x=\begin{pmatrix}1\\2\\3\end{pmatrix}" />
 
 Direktes Einsetzen bestätigt <InlineMath math="Ax=b" />.
 
-Dreh die drei Ebenen des oberen Dreieckssystems <InlineMath math="Ux=y" /> unten. Die letzte Gleichung enthält nur <InlineMath math="x_3" />, deshalb liegt ihre violette Ebene flach auf der Höhe <InlineMath math="x_3=3" />. Die zweite Gleichung hat kein <InlineMath math="x_1" />, also verläuft ihre türkise Ebene parallel zur <InlineMath math="x_1" />-Achse. Das Rückwärtseinsetzen folgt genau dieser Reihenfolge: zuerst die Höhe, dann <InlineMath math="x_2=2" />, dann <InlineMath math="x_1=1" /> aus der gelben Ebene. Alle drei treffen sich genau im magentafarbenen Punkt <InlineMath math="x=(1,2,3)^T" />.
+Dreh die drei Ebenen des oberen Dreieckssystems <InlineMath math="Ux=y" />, um ihre Lage zu erkunden. Die letzte Gleichung enthält nur <InlineMath math="x_3" />, daher liegt ihre violette Ebene flach auf Höhe <InlineMath math="x_3=3" />, während die türkise Ebene kein <InlineMath math="x_1" /> enthält und parallel zu dieser Achse verläuft.
+
+Das Rückwärtseinsetzen folgt genau dieser geometrischen Kette. Zuerst legt die flache Ebene die Höhe fest, dann bestimmt die türkise Ebene <InlineMath math="x_2=2" />, und zuletzt liefert die gelbe Ebene <InlineMath math="x_1=1" /> am gemeinsamen Schnittpunkt <InlineMath math="x=(1,2,3)^T" />.
 
 <MathVisual
   title={<>Die drei Ebenen von <InlineMath math="Ux=y" /> treffen sich in <InlineMath math="x=(1,2,3)^T" /></>}
@@ -157,15 +159,17 @@ Dreh die drei Ebenen des oberen Dreieckssystems <InlineMath math="Ux=y" /> unten
   }}
 />
 
+Jede Dreiecksgleichung streicht eine Variable aus den übrigen Zeilen und zerlegt den dreidimensionalen Schnittpunkt in drei einfache Ableseschritte bis zum magentafarbenen Punkt.
+
 ## Aufwand und Wiederverwendung
 
-Eine dichte <InlineMath math="\mathrm{LU}" />-Faktorisierung benötigt ungefähr
+Eine dichte <InlineMath math="\mathrm{LU}" />-Faktorisierung wächst im führenden Term kubisch mit der Matrixgröße.
 
 <BlockMath math="\frac{2}{3}n^3+O(n^2)" />
 
-Gleitkommaoperationen, wenn Multiplikationen und Subtraktionen getrennt gezählt werden. Sobald die Faktoren vorliegen, benötigt jede neue rechte Seite nur <InlineMath math="O(n^2)" /> Arbeit für die beiden Substitutionen. Die **Wiederverwendung derselben** <InlineMath math="\mathrm{LU}" />-Faktoren vermeidet daher eine erneute Faktorisierung mit <InlineMath math="O(n^3)" /> Aufwand für jede rechte Seite.
+Diese Zahl zählt Gleitkommaoperationen, wenn Multiplikationen und Subtraktionen getrennt gerechnet werden. Sobald die Faktoren vorliegen, braucht jede neue rechte Seite nur <InlineMath math="O(n^2)" /> Arbeit für die beiden Substitutionen, sodass die **Wiederverwendung derselben** <InlineMath math="\mathrm{LU}" />-Faktoren eine erneute kubische Elimination vermeidet.
 
-Auch die Determinante folgt aus den Faktoren:
+Auch die Determinante folgt direkt aus den Diagonaleinträgen und dem Vorzeichen der Zeilenvertauschungen.
 
 <BlockMath math="\det(A)=\det(P)\prod_{i=1}^{n}u_{ii}" />
 
@@ -204,7 +208,13 @@ Für <InlineMath math="n=100" /> kostet die Zerlegung etwa <InlineMath math="\tf
   ]}
 />
 
-## Implementierung mit NumPy und Pivotprüfung
+Bei sechs rechten Seiten bleibt die Wiederverwendung unter einer Million Operationen, während wiederholtes Zerlegen über vier Millionen steigt. Genau dieser wachsende Abstand erklärt, warum numerische Bibliotheken Zerlegen und Lösen trennen.
+
+> Zerlege eine Matrix einmal und bewahre die Dreiecksmatrizen auf, sobald sich bei wiederholten Anfragen nur der rechte Vektor ändert.
+
+## NumPy mit Pivotprüfung
+
+Das folgende Skript setzt die partielle Pivotisierung mit expliziten Eingabeprüfungen, relativen Pivotschwellen und Zusicherungen für das Rechenbeispiel um.
 
 <CodeBlock data={[{
   language: "python",
@@ -292,10 +302,10 @@ assert np.allclose(A @ x, b)
 assert np.allclose(x, np.array([1, 2, 3], dtype=float))`
 }]} />
 
-Die Prüfungen gehören zum Beispiel, weil eine falsche **Faktorordnung** und fehlerhaftes Verbuchen von Zeilenvertauschungen häufige Implementierungsfehler sind.
+Die Prüfungen sichern **Faktorordnung** und Zeilenvertauschungen ab, da genau dort beim eigenen Code die häufigsten Fehler passieren.
 
-Die Pivottoleranz bezieht sich auf die Unendlichnorm der Matrix. Eine gleichmäßige Skalierung eines gut konditionierten Systems löst deshalb nicht allein wegen kleiner Einträge einen Fehler aus. Der Schwellenwert ist eine numerische Entscheidung und kein Beweis exakter Singularität.
+Die Pivottoleranz skaliert mit der Unendlichnorm der Matrix, sodass eine gleichmäßige Skalierung eines gut konditionierten Systems bei kleinen Einträgen keinen Fehlalarm auslöst. Der Schwellenwert ist eine numerische Sicherheitsgrenze und kein Beweis exakter Singularität.
 
-## Gültigkeitsbereich der Methode
+Dieser Löser bearbeitet nur **invertierbare quadratische Matrizen** und wertet einen numerischen Nullpivot als Fehler. Nutze <InlineMath math="\mathrm{QR}" /> für rechteckige Ausgleichsprobleme und greife bei rangdefizienten Systemen zu spaltenpivotisierter <InlineMath math="\mathrm{QR}" />-Zerlegung oder <InlineMath math="\mathrm{SVD}" />.
 
-Diese Implementierung löst nur Gleichungssysteme mit **invertierbaren quadratischen Matrizen** und behandelt einen numerischen Nullpivot als Fehler. Für rechteckige Ausgleichsprobleme eignet sich eine <InlineMath math="\mathrm{QR}" />-Zerlegung. Bei rangdefizienten Problemen sind eine <InlineMath math="\mathrm{QR}" />-Zerlegung mit Spaltenpivotisierung oder eine <InlineMath math="\mathrm{SVD}" /> erforderlich. Auch für eine singuläre quadratische Matrix kann eine <InlineMath math="\mathrm{PLU}" />-Faktorisierung existieren, doch dieses Lösungsverfahren kann damit keine eindeutige Lösung bestimmen.
+Auch für eine singuläre quadratische Matrix kann eine <InlineMath math="\mathrm{PLU}" />-Zerlegung existieren, doch die Rückwärtssubstitution liefert damit keine eindeutige Lösung.

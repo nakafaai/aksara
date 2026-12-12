@@ -1,0 +1,147 @@
+export const metadata = {
+  title: "How Soaps and Detergents Clean",
+  description:
+    "See how soap micelles lift grease, why hard water wastes soap as scum, how detergents are made from petroleum, and when to choose soap or detergent.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Consumer and Industrial Chemistry",
+};
+
+## How Soap Cleans
+
+Each soap anion carries a negatively charged **hydrophilic head** attracted to water and a long hydrocarbon **hydrophobic tail** attracted to grease. During washing, tails burrow into oily dirt while heads face the surrounding water, lifting grease into suspended droplets called **micelles**. Because every micelle carries a negative outer charge, droplets repel one another and rinse cleanly away.
+
+Switch between soft water and hard water across all four cleaning stages below to compare micelle formation against insoluble scum precipitation.
+
+<SoapMicelleEmulsionLab
+  title={<>Soap Micelle Action in Soft and Hard Water</>}
+  description={
+    <>
+      Step through the four cleaning stages and toggle between soft water and
+      hard water containing dissolved calcium and magnesium ions.
+    </>
+  }
+  stages={["greaseOnFabric", "tailInsertion", "micelleLift", "rinseAway"]}
+  waterTypes={["soft", "hard"]}
+  labels={{
+    stage: "Select cleaning stage",
+    waterType: "Select water type",
+    mechanism: <>Cleaning mechanism</>,
+    outcome: <>Water hardness effect</>,
+    view: "Soap micelle cleaning and hard water test",
+    stages: {
+      greaseOnFabric: {
+        name: "Grease on fabric",
+        mechanism: <>Water alone cannot wet non-polar grease clinging to cloth fibres.</>,
+      },
+      tailInsertion: {
+        name: "Tail insertion",
+        mechanism: <>Hydrophobic hydrocarbon tails dissolve into the grease droplet.</>,
+      },
+      micelleLift: {
+        name: "Micelle lift",
+        mechanism: <>Agitation lifts grease into micelles with outer negative heads.</>,
+      },
+      rinseAway: {
+        name: "Rinse away",
+        mechanism: <>Like-charged micelles repel each other and wash away in water.</>,
+      },
+    },
+    waterTypes: {
+      soft: {
+        name: "Soft water",
+        outcome: <>Soap ions stay free in solution and form lather immediately.</>,
+      },
+      hard: {
+        name: "Hard water",
+        outcome: <><InlineMath math="\mathrm{Ca^{2+}}" /> and <InlineMath math="\mathrm{Mg^{2+}}" /> precipitate soap as white insoluble scum.</>,
+      },
+    },
+    parts: {
+      fabric: "Cloth fibre",
+      greaseDrop: "Grease droplet",
+      hydrophilicHead: "Hydrophilic head",
+      hydrophobicTail: "Hydrophobic tail",
+      waterFlow: "Rinse water flow",
+    },
+  }}
+/>
+
+Watch the tails point inward in every micelle. **The grease ends up trapped in the centre**, surrounded by charged heads that keep each droplet spread through the rinse water.
+
+## Hard Water and Scum
+
+Do not assume soap and synthetic detergent work equally well in hard water. In **hard water**, calcium and magnesium ions bind soap anions into insoluble **scum**, wasting soap before cleaning begins. **Detergents** stay effective because their calcium and magnesium salts dissolve in water. Move slider <InlineMath math="c" /> below to measure soap lost as hardness increases.
+
+<MathVisual
+  title={<>Soap Wasted against Calcium Ion Concentration</>}
+  description={
+    <>
+      Each <InlineMath math="\mathrm{Ca^{2+}}" /> ion precipitates two stearate
+      ions, wasting <InlineMath math="2 \times 306 \times c" /> milligrams of
+      sodium stearate per litre for <InlineMath math="c" /> in{" "}
+      <InlineMath math="\text{mmol dm}^{-3}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: 0, max: 3.2 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0, max: 5, value: 2, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "wasted", kind: "function", appearance: "primary", formula: "0.612x", domain: { min: 0, max: 5 } },
+      { id: "now", kind: "marker", x: "c", y: "0.612c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "soap-lost", formula: "0.612c" },
+    ],
+  }}
+  labels={{
+    c: <><InlineMath math="\mathrm{Ca^{2+}}" /> (<InlineMath math="\text{mmol dm}^{-3}" />)</>,
+    "soap-lost": <>Soap lost (<InlineMath math="\text{g dm}^{-3}" />)</>,
+  }}
+/>
+
+At <InlineMath math="2.0\text{ mmol dm}^{-3}" /> of calcium ions, each litre of water wastes <InlineMath math="1.22\text{ g}" /> of soap before any lather appears:
+
+<BlockMath math="m(\text{soap lost}) = 2 \times 2.0 \times 306 = 1224\text{ mg} = 1.22\text{ g}" />
+
+Water softeners remove those ions before washing, either by adding sodium carbonate, which **precipitates the calcium as calcium carbonate**, or by passing the water through an ion exchange column.
+
+## Detergents
+
+Synthetic **detergents** copy the shape of a soap anion, a long hydrocarbon tail with a charged head, but they are made from petroleum instead of fats. They were developed when fats for soap ran short, and today they clean most of our clothes and dishes.
+
+### Making a Detergent
+
+A long chain alkylbenzene from crude oil reacts with concentrated sulfuric acid, and the sulfonic acid formed is then neutralised with sodium hydroxide:
+
+<BlockMath math="\mathrm{R{-}C_6H_4{-}SO_3H} + \mathrm{NaOH} \rightarrow \mathrm{R{-}C_6H_4{-}SO_3Na} + \mathrm{H_2O}" />
+
+The **sulfonate head** does not form a precipitate with calcium or magnesium ions, which is why detergent still lathers in hard water.
+
+### Detergent Additives
+
+Laundry detergents carry **extra ingredients** for specific jobs:
+
+| Additive | Job |
+| :--- | :--- |
+| Biological enzymes | Break down protein stains such as blood and egg |
+| Bleach | Removes coloured stains by oxidising them |
+| Optical whitener | Makes fabric look whiter in sunlight |
+| Fragrance | Gives clothes a pleasant smell |
+
+## Soap or Detergent
+
+Choose by **the water and the stain**. Soap is gentle and breaks down quickly in the environment, while detergent keeps working in hard or acidic water. Many shampoos and dishwashing liquids are detergents, while most bars for washing hands are still soap.
+
+| Property | Soap | Detergent |
+| :--- | :--- | :--- |
+| Raw material | Fats and oils | Petroleum |
+| In hard water | Forms scum | No scum |
+| In acidic water | Turns into insoluble fatty acids | Still cleans |
+| Breakdown by bacteria | Fast | Often slower |
+
+> Soap and detergent clean in the same way, with a water loving head and an oil loving tail. They differ in what happens when calcium or magnesium ions are present.

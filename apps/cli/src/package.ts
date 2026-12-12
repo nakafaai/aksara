@@ -1,14 +1,6 @@
-import { Array as Arr, Effect, FileSystem, Path, Schema } from "effect";
+import { Effect, FileSystem, Path, Schema } from "effect";
 
 const VERSION_PATTERN = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/u;
-
-export const REQUIRED_PACKED_FILES = [
-  "LICENSE",
-  "NOTICE",
-  "README.md",
-  "dist/main.js",
-  "package.json",
-];
 
 const PackageMetadataSchema = Schema.fromJsonString(
   Schema.Struct({
@@ -46,8 +38,3 @@ export const readPackageVersion = Effect.fn("AksaraCli.readPackageVersion")(
     );
   }
 );
-
-/** Keeps source, tests, and workspace-only files out of the npm tarball. */
-export function isAllowedPackedFile(path: string) {
-  return Arr.contains(REQUIRED_PACKED_FILES, path);
-}

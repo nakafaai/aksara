@@ -36,6 +36,8 @@ Bagi vektor kompleks, rumus yang sepadan ialah
 
 Dalam rumus ini, <InlineMath math="A" /> mesti Hermitian dan tentu positif. Tidak cukup sekadar mengatakan bahawa <InlineMath math="A" /> mempunyai unsur positif atau unsur pepenjuru positif.
 
+> Memilih matriks tentu positif <InlineMath math="A" /> membentuk semula seluruh geometri ruang vektor. Panjang, sudut tepat dan unjuran terpendek semuanya berubah mengikut hasil darab dalam <InlineMath math="\langle x, y \rangle_A" />.
+
 Hasil darab dalam Euclidean piawai diperoleh semula dengan <InlineMath math="A=I" />:
 
 <MathContainer>
@@ -59,7 +61,14 @@ Bagi vektor nyata bukan sifar, ketaksamaan ini memastikan sudut boleh ditakrifka
 
 Vektor dikatakan ortogon-<InlineMath math="A" /> apabila <InlineMath math="\langle x,y\rangle_A=0" />. Apabila <InlineMath math="A" /> berubah, geometrinya turut berubah, jadi vektor yang berserenjang dalam metrik Euclidean <Highlight>tidak semestinya berserenjang dalam metrik berpemberat</Highlight>.
 
-Dengan hasil darab dalam piawai, <InlineMath math="\langle x,y\rangle=3+2=5" />, <InlineMath math="\|x\|=\sqrt{10}" /> dan <InlineMath math="\|y\|=\sqrt5" />. Ketaksamaan Cauchy-Schwarz dipenuhi kerana <InlineMath math="5\le\sqrt{50}" />, dan <InlineMath math="\cos\theta=5/\sqrt{50}=1/\sqrt2" /> memberikan <InlineMath math="\theta=45^\circ" />.
+Bagi <InlineMath math="x=(3,1)" /> dan <InlineMath math="y=(1,2)" /> di bawah hasil darab dalam piawai, panjang dan sudutnya diberi oleh
+
+<MathContainer>
+<BlockMath math="\langle x, y \rangle = 3 + 2 = 5, \qquad \|x\| = \sqrt{10}, \qquad \|y\| = \sqrt{5}" />
+<BlockMath math="5 \le \sqrt{50}, \qquad \cos\theta = \frac{5}{\sqrt{50}} = \frac{1}{\sqrt{2}} \implies \theta = 45^\circ" />
+</MathContainer>
+
+Ketaksamaan Cauchy-Schwarz dipenuhi dengan tegas di sini, dan sudut antara kedua-dua vektor ialah <InlineMath math="45^\circ" />.
 
 <MathVisual
   title={<>Unjuran dan sudut antara <InlineMath math="x=(3,1)" /> dengan <InlineMath math="y=(1,2)" /></>}
@@ -86,7 +95,9 @@ Dengan hasil darab dalam piawai, <InlineMath math="\langle x,y\rangle=3+2=5" />,
   }}
 />
 
-## Membandingkan Sudut Euclidean dan Sudut Berpemberat
+Lihat tembereng kelabu yang jatuh dari hujung <InlineMath math="x" /> ke kaki magenta pada <InlineMath math="y" />. Tembereng itu bertemu <InlineMath math="y" /> pada sudut tepat, mengesahkan pekali unjuran serta lengkok sudut jingga <InlineMath math="45^\circ" />.
+
+### Membandingkan Sudut Euclidean dan Sudut Berpemberat
 
 Katakan
 
@@ -105,7 +116,11 @@ Nilai eigen yang positif mengesahkan bahawa <InlineMath math="A" /> simetri dan 
 
 Vektor koordinat yang sama itu berserenjang dalam geometri Euclidean, tetapi membentuk sudut <InlineMath math="60^\circ" /> dalam geometri-<InlineMath math="A" />.
 
-Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, kamu dapat <InlineMath math="\langle e_1,e_2\rangle_A=1" /> dan <InlineMath math="\|e_1\|_A=\|e_2\|_A=\sqrt2" />, jadi <InlineMath math="\cos\theta_A=\tfrac12" /> dan <InlineMath math="\theta_A=60^\circ" />. Apabila kita tulis <InlineMath math="A=LL^T" />, hasil darab dalam berpemberat bertukar menjadi hasil darab dalam biasa, <InlineMath math="\langle x,y\rangle_A=(L^Tx)^T(L^Ty)" />, jadi kamu boleh melukis sudut itu.
+Dengan pemfaktoran Cholesky <InlineMath math="A = LL^T" />, kita boleh memvisualkan sudut berpemberat ini sebagai sudut Euclidean biasa:
+
+<BlockMath math="\langle x, y \rangle_A = (L^T x)^T (L^T y)" />
+
+Penerapan <InlineMath math="L^T" /> memetakan <InlineMath math="e_1" /> dan <InlineMath math="e_2" /> kepada sepasang vektor Euclidean sepanjang <InlineMath math="\sqrt2" /> yang dipisahkan oleh <InlineMath math="60^\circ" />.
 
 <MathVisual
   title={<><InlineMath math="e_1" /> dan <InlineMath math="e_2" /> bertemu pada <InlineMath math="60^\circ" /> dalam geometri berpemberat</>}
@@ -132,7 +147,9 @@ Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, kamu dapat <
   }}
 />
 
-## Vektor Kompleks Ortogon dengan Konjugat
+Bandingkan pasangan sudut tepat kelabu <InlineMath math="(e_1, e_2)" /> dengan vektor ungu dan hijau kebiruan <InlineMath math="(L^Te_1, L^Te_2)" />. Pemetaan melalui <InlineMath math="L^T" /> membawa geometri berpemberat ke paparan Euclidean biasa supaya lengkok magenta <InlineMath math="60^\circ" /> jelas kelihatan.
+
+### Vektor Kompleks Ortogon dengan Konjugat
 
 Untuk hasil darab dalam piawai, ambil
 
@@ -160,7 +177,7 @@ Dengan <InlineMath math="A" /> yang sama seperti di atas, unjurkan <InlineMath m
 
 <BlockMath math="\operatorname{proj}^{A}_{e_1}(e_2)=\frac12e_1,\qquad r=\begin{pmatrix}-1/2\\1\end{pmatrix},\qquad e_1^TAr=2(-1/2)+1=0" />
 
-Putar atau zum paparan di bawah. Vektor <InlineMath math="e_1" /> dan <InlineMath math="e_2" /> terletak pada bulatan unit kelabu, jadi panjang Euclideannya ialah <InlineMath math="1" />, tetapi di bawah <InlineMath math="A" /> panjangnya ialah <InlineMath math="\sqrt2" />, kerana <InlineMath math="e_1^TAe_1=2" />. Reja jingga <InlineMath math="r" />, dari <InlineMath math="\tfrac12e_1" /> ke <InlineMath math="e_2" />, tidak kelihatan berserenjang dengan <InlineMath math="e_1" />, dan dari segi Euclidean memang tidak. Di bawah <InlineMath math="A" />, reja itu berserenjang, kerana <InlineMath math="e_1^TAr=2(-\tfrac12)+1=0" />.
+Dalam rajah di bawah, <InlineMath math="e_1" /> dan <InlineMath math="e_2" /> terletak pada bulatan unit kelabu dengan panjang Euclidean <InlineMath math="1" />, manakala di bawah <InlineMath math="A" /> panjangnya ialah <InlineMath math="\sqrt2" /> kerana <InlineMath math="e_1^TAe_1=2" />. Reja jingga <InlineMath math="r" /> dari <InlineMath math="\tfrac12e_1" /> ke <InlineMath math="e_2" /> kelihatan condong dari segi Euclidean, tetapi memenuhi <InlineMath math="e_1^TAr=0" /> di bawah <InlineMath math="A" />.
 
 <MathVisual
   title={<>Reja yang ortogon-<InlineMath math="A" /> terhadap <InlineMath math="e_1" /></>}
@@ -192,6 +209,8 @@ Putar atau zum paparan di bawah. Vektor <InlineMath math="e_1" /> dan <InlineMat
     "foot": <InlineMath math="\tfrac12e_1" />,
   }}
 />
+
+Lihat betapa condongnya tembereng jingga <InlineMath math="r" /> apabila bertemu vektor ungu <InlineMath math="e_1" /> dalam koordinat piawai. Kecondongan yang kelihatan ini membuktikan bahawa keortogonan sentiasa bergantung pada hasil darab dalam yang dipilih, bukan pada paksi koordinat semata-mata.
 
 ## Menulis Hasil Darab Dalam sebagai Matriks
 

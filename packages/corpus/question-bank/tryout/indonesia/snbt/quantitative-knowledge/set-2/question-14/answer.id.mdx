@@ -1,16 +1,33 @@
+# Diketahui
+
+Suku banyak <InlineMath math="P(x)" /> **bersisa <InlineMath math="3" /> jika dibagi <InlineMath math="x-1" />** dan **bersisa <InlineMath math="5" /> jika dibagi <InlineMath math="x-2" />**. Selain dua keterangan itu, tidak ada informasi lain tentang <InlineMath math="P" />.
+
+Empat pernyataan membahas sisa <InlineMath math="\left(P(x)\right)^2" /> oleh <InlineMath math="(x-1)(x-2)" />, nilai <InlineMath math="P(3)" />, sisa <InlineMath math="P(x+1)" /> oleh <InlineMath math="x^2-x" />, dan keberadaan suku banyak berderajat tiga dengan <InlineMath math="P(3)=0" />.
+
+# Ditanyakan
+
+Benar atau salahnya masing-masing dari keempat pernyataan tentang <InlineMath math="P(x)" /> itu.
+
+# Penyelesaian
+
+> Dua keterangan sisa hanya mengunci nilai <InlineMath math="P" /> di <InlineMath math="x=1" /> dan <InlineMath math="x=2" />. Setiap pernyataan yang memakai nilai di titik lain harus diuji dengan hasil bagi <InlineMath math="H(x)" /> yang masih bebas.
+
 Alat utamanya adalah **teorema sisa**: sisa pembagian suku banyak oleh <InlineMath math="x-a" /> sama dengan nilainya di <InlineMath math="x=a" />. Jadi <InlineMath math="P(1)=3" /> dan <InlineMath math="P(2)=5" />. Sisa pembagian oleh suku banyak berderajat dua paling tinggi berderajat satu, dan sisa itu ditentukan oleh nilai di kedua akar pembaginya.
 
-Pertama, cari sisa <InlineMath math="P(x)" /> oleh <InlineMath math="(x-1)(x-2)" />. Tulis <InlineMath math="P(x)=(x-1)(x-2)H(x)+px+q" /> dengan <InlineMath math="H(x)" /> hasil bagi, lalu masukkan <InlineMath math="x=1" /> dan <InlineMath math="x=2" />.
+Pertama, cari sisa <InlineMath math="P(x)" /> oleh <InlineMath math="(x-1)(x-2)" />. Tulis <InlineMath math="P(x)" /> sebagai hasil bagi <InlineMath math="H(x)" /> kali pembagi ditambah sisa berderajat satu, lalu masukkan <InlineMath math="x=1" /> dan <InlineMath math="x=2" />.
 
 <BlockMath math="\begin{aligned}
+P(x)&=(x-1)(x-2)H(x)+px+q\\
 p+q&=3\\
 2p+q&=5\\
 p=2,\quad q&=1
 \end{aligned}" />
 
-Jadi <InlineMath math="P(x)=(x-1)(x-2)H(x)+2x+1" />, dengan <InlineMath math="H(x)" /> suku banyak apa pun.
+Jadi setiap suku banyak yang memenuhi kedua keterangan berbentuk seperti berikut, dengan <InlineMath math="H(x)" /> suku banyak apa pun.
 
-# Sisa kuadrat suku banyak
+<BlockMath math="P(x)=(x-1)(x-2)H(x)+2x+1" />
+
+## Sisa kuadrat suku banyak
 
 Nilai <InlineMath math="\left(P(x)\right)^2" /> di <InlineMath math="x=1" /> adalah <InlineMath math="9" /> dan di <InlineMath math="x=2" /> adalah <InlineMath math="25" />. Sisanya berbentuk <InlineMath math="sx+t" />, jadi <InlineMath math="s+t=9" /> dan <InlineMath math="2s+t=25" />, sehingga <InlineMath math="s=16" /> dan <InlineMath math="t=-7" />. Sisanya **bukan <InlineMath math="(2x+1)^2" />**, karena bentuk itu berderajat dua dan masih bisa dibagi lagi.
 
@@ -18,11 +35,15 @@ Nilai <InlineMath math="\left(P(x)\right)^2" /> di <InlineMath math="x=1" /> ada
 
 Pernyataan pertama **benar**.
 
-# Nilai di titik tiga
+## Nilai di titik tiga
 
-Masukkan <InlineMath math="x=3" /> ke bentuk umum: <InlineMath math="P(3)=2\cdot1\cdot H(3)+7=2H(3)+7" />. Nilai ini bergantung pada <InlineMath math="H" />, jadi **nilai di luar titik satu dan dua tidak terkunci**. Untuk <InlineMath math="H(x)=0" />, <InlineMath math="P(3)=7" />. Untuk <InlineMath math="H(x)=1" />, <InlineMath math="P(x)=x^2-x+3" /> dan <InlineMath math="P(3)=9" />. Kedua suku banyak itu memenuhi keterangan soal, tetapi nilainya di <InlineMath math="3" /> berbeda. Pernyataan kedua **salah**.
+Masukkan <InlineMath math="x=3" /> ke bentuk umum itu.
 
-Grafik kedua contoh memperlihatkan alasannya. Garis <InlineMath math="y=2x+1" /> dan parabola <InlineMath math="y=x^2-x+3" /> **sama-sama melewati <InlineMath math="(1,3)" /> dan <InlineMath math="(2,5)" />**, tetapi di <InlineMath math="x=3" /> keduanya berpisah ke nilai yang berbeda.
+<BlockMath math="P(3)=2\cdot1\cdot H(3)+7=2H(3)+7" />
+
+Nilai ini bergantung pada <InlineMath math="H" />, jadi **nilai di luar titik satu dan dua tidak terkunci**. Untuk <InlineMath math="H(x)=0" />, <InlineMath math="P(3)=7" />. Untuk <InlineMath math="H(x)=1" />, suku banyaknya menjadi <InlineMath math="x^2-x+3" /> dan <InlineMath math="P(3)=9" />. Kedua suku banyak itu memenuhi keterangan soal, tetapi nilainya di <InlineMath math="3" /> berbeda. Pernyataan kedua **salah**.
+
+Grafik kedua contoh memperlihatkan alasannya. Garis <InlineMath math="y=2x+1" /> dan parabola untuk <InlineMath math="H(x)=1" /> **sama-sama melewati <InlineMath math="(1,3)" /> dan <InlineMath math="(2,5)" />**, tetapi di <InlineMath math="x=3" /> keduanya berpisah ke nilai yang berbeda.
 
 <MathVisual
   title={<>Dua suku banyak yang memenuhi kedua keterangan</>}
@@ -55,13 +76,19 @@ Grafik kedua contoh memperlihatkan alasannya. Garis <InlineMath math="y=2x+1" />
   }}
 />
 
-# Sisa setelah pergeseran
+Kedua kurva berimpit di dua titik yang diketahui, lalu terpisah sejauh <InlineMath math="2" /> di garis <InlineMath math="x=3" />. Mengganti <InlineMath math="H" /> hanya menggeser nilai di luar kedua titik itu, jadi keterangan soal tidak bisa menentukan <InlineMath math="P(3)" />.
 
-Misalkan <InlineMath math="G(x)=P(x+1)" />. Pembaginya <InlineMath math="x^2-x=x(x-1)" /> berakar <InlineMath math="0" /> dan <InlineMath math="1" />, jadi yang dibutuhkan adalah **nilai di akar pembagi yang baru**: <InlineMath math="G(0)=P(1)=3" /> dan <InlineMath math="G(1)=P(2)=5" />. Sisanya <InlineMath math="ux+v" /> dengan <InlineMath math="v=3" /> dan <InlineMath math="u+v=5" />, jadi <InlineMath math="u=2" /> dan sisanya <InlineMath math="2x+3" />. Pernyataan ketiga **benar**.
+## Sisa setelah pergeseran
 
-# Suku banyak berderajat tiga
+Misalkan <InlineMath math="G(x)=P(x+1)" />. Pembaginya <InlineMath math="x^2-x" />, yaitu <InlineMath math="x(x-1)" />, berakar <InlineMath math="0" /> dan <InlineMath math="1" />, jadi yang dibutuhkan adalah **nilai di akar pembagi yang baru**.
 
-Untuk kata "ada", **cukup satu contoh**. Dari <InlineMath math="P(3)=2H(3)+7=0" />, kamu butuh <InlineMath math="H(3)=-\tfrac72" />. Pilih <InlineMath math="H(x)=x-\tfrac{13}{2}" />, yang berderajat satu, sehingga <InlineMath math="P" /> berderajat tiga.
+<BlockMath math="G(0)=P(1)=3,\qquad G(1)=P(2)=5" />
+
+Sisanya <InlineMath math="ux+v" /> dengan <InlineMath math="v=3" /> dan <InlineMath math="u+v=5" />, jadi <InlineMath math="u=2" /> dan sisanya <InlineMath math="2x+3" />. Pernyataan ketiga **benar**.
+
+## Suku banyak berderajat tiga
+
+Untuk kata "ada", **cukup satu contoh**. Agar <InlineMath math="P(3)" />, yaitu <InlineMath math="2H(3)+7" />, bernilai nol, kamu butuh <InlineMath math="H(3)=-\tfrac72" />. Pilih <InlineMath math="H(x)=x-\tfrac{13}{2}" />, yang berderajat satu, sehingga <InlineMath math="P" /> berderajat tiga.
 
 <BlockMath math="\begin{aligned}
 P(x)&=(x-1)(x-2)\left(x-\tfrac{13}{2}\right)+2x+1\\
@@ -70,4 +97,6 @@ P(3)&=2\cdot1\cdot\left(-\tfrac72\right)+7=0
 
 Suku banyak ini juga memenuhi <InlineMath math="P(1)=3" /> dan <InlineMath math="P(2)=5" />, karena hasil kali di depannya nol di kedua titik itu. Pernyataan keempat **benar**.
 
-Jadi, pernyataan pertama benar, pernyataan kedua salah, pernyataan ketiga benar, dan pernyataan keempat benar.
+# Jawaban
+
+**Sisa <InlineMath math="\left(P(x)\right)^2" /> memang <InlineMath math="16x-7" /> (Benar), <InlineMath math="P(3)" /> tidak pasti <InlineMath math="7" /> (Salah), sisa <InlineMath math="P(x+1)" /> memang <InlineMath math="2x+3" /> (Benar), dan suku banyak berderajat tiga dengan <InlineMath math="P(3)=0" /> memang ada (Benar)**.

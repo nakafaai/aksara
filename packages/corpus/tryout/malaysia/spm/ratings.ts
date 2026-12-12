@@ -8,8 +8,14 @@ import type { SetRating } from "#corpus/tryout/level";
  * and two raters rated all 40 items of set 4 alone the same day (3.79 and
  * 4.01), and two raters rated all 40 items of set 5 alone the same day (4.17
  * and 3.67), and two raters rated all 40 items of set 6 alone the same day
- * (3.95 and 4.09) and then the one item rewritten after that (4 and 4). A
- * rewritten set replaces its entry with a rating of its new items.
+ * (3.95 and 4.09) and then the one item rewritten after that (4 and 4), and
+ * four raters rated all 40 items of set 7 alone on 20 Nov 2026, two with each
+ * of set 4's step-counting prompts (3.67 and 4.05, 3.74 and 3.71), and then the
+ * nine items rewritten after that (4.3 and 3.89, 4.22 and 3.9), and four raters
+ * rated all 40 items of set 8 alone the same day, two with each of those prompts
+ * (3.61 and 3.5, 4.0 and 3.85), and then the 14 items rewritten after that (4.07
+ * and 3.93, 4.21 and 4.0). A rewritten set replaces its entry with a rating of
+ * its new items.
  */
 export const physicsRatings: readonly SetRating[] = [
   { items: 40, level: 4.33, raters: 8 },
@@ -18,30 +24,43 @@ export const physicsRatings: readonly SetRating[] = [
   { items: 40, level: 3.9, raters: 2 },
   { items: 40, level: 3.92, raters: 2 },
   { items: 40, level: 4.04, raters: 2 },
+  { items: 40, level: 3.95, raters: 4 },
+  { items: 40, level: 3.99, raters: 4 },
 ];
 
 /**
- * The level rating of each SPM Kimia Paper 1 set, set 1 onward in order.
- * Eight raters rated all 40 items of set 1 alone on 15 Nov 2026, and two
- * raters rated all 40 items of set 2 alone on 16 Nov 2026 (3.41 and 3.60), and
- * two raters rated all 40 items of set 3 alone the same day (4.04 and 3.89), and
- * two raters rated all 40 items of set 4 alone (3.19 and 3.11), and two
- * raters rated all 40 items of set 5 alone (3.54 and 3.59), and two raters
- * rated all 40 items of set 6 alone (3.81 and 3.99), and four raters rated all
- * 40 items of set 7 alone after its fuller rewrite, two with each of set 4's
+ * The level rating of each SPM Kimia Paper 1 set, set 1 onward in order. Eight
+ * raters rated all 40 items of set 1 alone on 15 Nov 2026, and four raters
+ * rated all 40 items of set 2 alone on 20 Nov 2026 after its rewrite, two with
+ * each of set 4's step-counting prompts (3.91 and 3.86, 4.84 and 4.31), and
+ * then the one item rewritten after that (3.5 and 3.5, 4 and 3.5), and two
+ * raters rated all 40 items of set 3 alone on 16 Nov 2026 (4.04 and 3.89), and
+ * two raters rated all 40 items of set 4 alone (3.19 and 3.11) and again after
+ * every item was hardened, at 4.24 pooled, and two raters rated all 40 items of
+ * set 5 alone (3.54 and 3.59), and after set 5 was rewritten on 20 Nov 2026
+ * four raters rated all 40 of its items alone, two with each of set 4's
+ * step-counting prompts (3.65 and 3.61, 4.29 and 4.01), and then the nine items
+ * rewritten after that (3.9 and 3.83, 4.28 and 4.67), and two raters rated all
+ * 40 items of set 6 alone (3.81 and 3.99), and four raters rated all 40 items
+ * of set 7 alone after its fuller rewrite, two with each of set 4's
  * step-counting prompts (3.89 and 4.08, 4.39 and 3.69), and four raters rated
- * all 40 items of set 8 alone the same way (4.08 and 3.99, 4.45 and 4.05). A
- * rewritten set replaces its entry with a rating of its new items.
+ * all 40 items of set 8 alone the same way (4.08 and 3.99, 4.45 and 4.05), and
+ * four raters rated all 40 items of set 9 alone the same way (4.11 and 4.19,
+ * 3.77 and 4.38), and four raters rated all 40 items of set 10 alone the same
+ * way (3.98 and 3.98, 3.96 and 4.19). A rewritten set replaces its entry with a
+ * rating of its new items.
  */
 export const chemistryRatings: readonly SetRating[] = [
   { items: 40, level: 4.14, raters: 8 },
-  { items: 40, level: 3.51, raters: 2 },
+  { items: 40, level: 4.23, raters: 4 },
   { items: 40, level: 3.96, raters: 2 },
   { items: 40, level: 4.24, raters: 2 },
-  { items: 40, level: 3.56, raters: 2 },
+  { items: 40, level: 4.05, raters: 4 },
   { items: 40, level: 3.9, raters: 2 },
   { items: 40, level: 4.01, raters: 4 },
   { items: 40, level: 4.14, raters: 4 },
+  { items: 40, level: 4.11, raters: 4 },
+  { items: 40, level: 4.03, raters: 4 },
 ];
 
 /**

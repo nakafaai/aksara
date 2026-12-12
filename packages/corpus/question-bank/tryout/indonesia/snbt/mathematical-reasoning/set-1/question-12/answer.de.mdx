@@ -1,6 +1,18 @@
+# Gegeben
+
+Ein Kind nimmt den Sirup nach Plan (06.00, 12.00 und 18.00 Uhr) mit <InlineMath math="10\text{ mg}" /> pro kg, einer **Obergrenze von <InlineMath math="400\text{ mg}" />** pro Gabe und Abrundung auf <InlineMath math="50\text{ mg}" />-Vielfache. Kurz vor der Einnahme um 12.00 Uhr am zweiten Tag befinden sich **<InlineMath math="287{,}5\text{ mg}" /> im Körper**.
+
+# Gesucht
+
+Alle möglichen Körpergewichte des Kindes, die kurz vor der zweiten Mittagseinnahme zu <InlineMath math="287{,}5\text{ mg}" /> führen.
+
+# Lösung
+
+> Landet die Rückwärtsrechnung genau auf der Obergrenze von <InlineMath math="400\text{ mg}" /> pro Gabe, liefert jedes Körpergewicht ab dieser Schwelle nach oben denselben Wirkstoffspiegel.
+
 Diesmal ist die Menge des Medikaments bekannt und das Körpergewicht gesucht. Der Weg führt rückwärts: Drücke diese Menge mit der Dosis <InlineMath math="D" /> aus, bestimme <InlineMath math="D" /> und suche dann alle Körpergewichte, die zu dieser Dosis führen. Im letzten Schritt **sorgt die Grenze von** <InlineMath math="400\text{ mg}" /> **dafür, dass die Antwort keine einzelne Zahl ist**.
 
-# Die Menge in Abhängigkeit von der Dosis
+## Die Menge in Abhängigkeit von der Dosis
 
 Am ersten Tag beträgt die Menge nach der Abendeinnahme <InlineMath math="\tfrac{7}{4}D" />, denn nach der Morgeneinnahme sind es <InlineMath math="D" />, nach der Mittagseinnahme <InlineMath math="\tfrac{1}{2}D+D=\tfrac{3}{2}D" /> und nach der Abendeinnahme <InlineMath math="\tfrac{3}{4}D+D=\tfrac{7}{4}D" />. **Die** <InlineMath math="12" /> **Nachtstunden teilen diese Menge durch** <InlineMath math="4" />.
 
@@ -9,7 +21,7 @@ Am ersten Tag beträgt die Menge nach der Abendeinnahme <InlineMath math="\tfrac
 \text{kurz vor der zweiten Mittagseinnahme} &= \tfrac{1}{2}\cdot\tfrac{23}{16}D=\tfrac{23}{32}D
 \end{aligned}" />
 
-# Die eingenommene Dosis
+## Die eingenommene Dosis
 
 Setze das mit **der bekannten Menge** gleich.
 
@@ -18,9 +30,11 @@ Setze das mit **der bekannten Menge** gleich.
 D &= \frac{287{,}5\cdot32}{23}=\frac{9{.}200}{23}=400\text{ mg}
 \end{aligned}" />
 
-# Die möglichen Körpergewichte
+## Die möglichen Körpergewichte
 
-Die eingenommene Dosis ist immer ein Vielfaches von <InlineMath math="50\text{ mg}" />, weil <InlineMath math="2{,}5\text{ mL}" /> Sirup <InlineMath math="50\text{ mg}" /> enthalten, und es wird auf dieses Vielfache abgerundet. Liegt die erlaubte Dosis unter <InlineMath math="400\text{ mg}" />, nimmt das Kind höchstens <InlineMath math="350\text{ mg}" />. Also muss die erlaubte Dosis mindestens <InlineMath math="400\text{ mg}" /> betragen, das heißt <InlineMath math="10w\ge400" /> bei einem Körpergewicht von <InlineMath math="w\text{ kg}" />, also <InlineMath math="w\ge40" />.
+Die eingenommene Dosis ist immer ein Vielfaches von <InlineMath math="50\text{ mg}" />, weil <InlineMath math="2{,}5\text{ mL}" /> Sirup <InlineMath math="50\text{ mg}" /> enthalten, und es wird auf dieses Vielfache abgerundet. Liegt die erlaubte Dosis unter <InlineMath math="400\text{ mg}" />, nimmt das Kind höchstens <InlineMath math="350\text{ mg}" />.
+
+Also muss die erlaubte Dosis mindestens <InlineMath math="400\text{ mg}" /> betragen, das heißt <InlineMath math="10w\ge400" /> bei einem Körpergewicht von <InlineMath math="w\text{ kg}" />, woraus <InlineMath math="w\ge40" /> folgt.
 
 Umgekehrt **nimmt jedes Kind ab** <InlineMath math="40\text{ kg}" /> **genau** <InlineMath math="400\text{ mg}" />, wegen der Grenze pro Einnahme. Ein Kind mit <InlineMath math="40\text{ kg}" />, <InlineMath math="50\text{ kg}" /> oder <InlineMath math="70\text{ kg}" /> kommt auf dieselbe Menge, also lässt sich das Gewicht nicht genauer bestimmen.
 
@@ -38,15 +52,19 @@ Das Diagramm berechnet die Menge kurz vor der zweiten Mittagseinnahme für versc
   valueLabel="Menge (mg)"
 />
 
-# Kontrolle
+Alle Balken ab <InlineMath math="40\text{ kg}" /> bleiben auf der Linie von <InlineMath math="287{,}5\text{ mg}" /> stehen und belegen, dass es keine Obergrenze für das Körpergewicht gibt.
+
+## Kontrolle
 
 Bei einem Kind mit <InlineMath math="60\text{ kg}" /> beträgt die Dosis <InlineMath math="400\text{ mg}" />. Die Menge ist <InlineMath math="175\text{ mg}" /> **vor der zweiten Morgeneinnahme**, <InlineMath math="575\text{ mg}" /> danach und dann <InlineMath math="287{,}5\text{ mg}" /> vor der Mittagseinnahme. Bei einem Kind mit <InlineMath math="39\text{ kg}" /> beträgt die Dosis <InlineMath math="350\text{ mg}" />, und die Menge ist nur <InlineMath math="\tfrac{23}{32}\cdot350\approx251{,}6\text{ mg}" />.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 - Mindestens <InlineMath math="37{,}5\text{ kg}" /> nimmt an, dass die Dosis auf das nächstgelegene Vielfache von <InlineMath math="50\text{ mg}" /> gerundet wird, aber die Regel **rundet ab**. Ein Kind mit <InlineMath math="38\text{ kg}" /> nimmt nur <InlineMath math="350\text{ mg}" />.
 - Mindestens <InlineMath math="40\text{ kg}" />, aber unter <InlineMath math="45\text{ kg}" /> wendet die Regel für den Messlöffel richtig an, vergisst aber die Grenze von <InlineMath math="400\text{ mg}" />, durch die auch schwerere Kinder <InlineMath math="400\text{ mg}" /> nehmen.
 - Genau <InlineMath math="40\text{ kg}" /> löst einfach <InlineMath math="10w=400" /> und vergisst sowohl die Grenze pro Einnahme als auch die Regel für den Messlöffel.
 - Genau <InlineMath math="57{,}5\text{ kg}" /> vergisst den Rest vom ersten Tag, löst also <InlineMath math="\tfrac{1}{2}D=287{,}5" /> und verwendet <InlineMath math="D=575" /> ohne Grenze.
 
-Alle möglichen Körpergewichte des Kindes betragen also mindestens <InlineMath math="40\text{ kg}" />.
+# Antwort
+
+**Alle möglichen Körpergewichte des Kindes betragen mindestens <InlineMath math="40\text{ kg}" />**.

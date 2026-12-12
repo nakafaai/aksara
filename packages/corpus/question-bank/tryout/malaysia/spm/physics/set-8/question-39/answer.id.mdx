@@ -1,0 +1,66 @@
+# Diketahui
+
+Seorang pasien menelan iodin-131 dengan **aktivitas <InlineMath math="1{,}6\text{ GBq}" />**, dan waktu paruh iodin-131 adalah <InlineMath math="8{,}0" /> hari. Tanpa peluruhan, urine saja akan membuat iodin di dalam tubuh tinggal separuh tiap <InlineMath math="24" /> hari. Semua iodin yang keluar dari tubuh ditampung dalam tangki penampungan yang tertutup rapat. Pasien boleh pulang begitu aktivitas di dalam tubuh turun ke <InlineMath math="100\text{ MBq}" />.
+
+# Ditanyakan
+
+Waktu yang membuat aktivitas di dalam tubuh tinggal separuh, jumlah hari sampai pasien boleh pulang, dan aktivitas di tangki penampungan pada hari itu.
+
+# Penyelesaian
+
+Kolam karet anak yang sedikit bocor lebih cepat kosong di hari yang terik, karena **matahari ikut mengeringkannya**. Iodin keluar dari tubuh lewat peluruhan dan urine sekaligus.
+
+> Dua cara kehilangan iodin yang saling bebas mengalikan pecahannya. Peluruhan terus berlangsung di mana pun iodin berada, jadi iodin di tangki juga terus kehilangan aktivitas.
+
+## Waktu paruh di dalam tubuh
+
+Dalam <InlineMath math="24" /> hari, peluruhan saja membuat iodin tinggal separuh sebanyak tiga kali, dan **urine membuat sisanya tinggal separuh sekali lagi**:
+
+<BlockMath math="\begin{aligned}
+\left(\frac{1}{2}\right)^3\times\frac{1}{2}&=\frac{1}{16}=\left(\frac{1}{2}\right)^4\\
+T&=\frac{24}{4}=6{,}0\text{ hari}
+\end{aligned}" />
+
+## Hari pasien boleh pulang
+
+Lipat selembar kertas menjadi dua sebanyak empat kali, maka kertas itu enam belas kali lebih kecil. Aktivitas harus turun dari <InlineMath math="1600\text{ MBq}" /> ke <InlineMath math="100\text{ MBq}" />, jadi **dibutuhkan sejumlah bulat waktu paruh itu**:
+
+<BlockMath math="\begin{aligned}
+1600\times\left(\frac{1}{2}\right)^{n}&=100\ \Rightarrow\ 2^{n}=16,\quad n=4\\
+t&=4\times6{,}0=24
+\end{aligned}" />
+
+## Aktivitas di tangki
+
+Keluar dari tubuh tidak mematikan iodin, sama seperti memindahkan lilin ke ruangan lain tidak memadamkan apinya. **Semua iodin meluruh dengan waktu paruh <InlineMath math="8{,}0" /> hari** di mana pun ia berada:
+
+<BlockMath math="\begin{aligned}
+A_{\text{semua}}&=1600\times\left(\frac{1}{2}\right)^3=200\text{ MBq}\\
+A_{\text{tangki}}&=200-100=100\text{ MBq}
+\end{aligned}" />
+
+Grafik di bawah mengikuti aktivitas di dalam tubuh, di tangki, dan pada seluruh iodin setelah dosis. Bandingkan ketiga garis pada hari ke-<InlineMath math="24" />.
+
+<Chart
+  title={<>Iodin-131 di tubuh, di tangki, dan seluruhnya</>}
+  description={<>Hari setelah dosis di sumbu bawah. Aktivitas di tubuh berkurang separuh tiap <InlineMath math="6{,}0" /> hari dan mencapai <InlineMath math="100\text{ MBq}" /> pada hari ke-<InlineMath math="24" />. Seluruh iodin bersama-sama hanya berkurang separuh tiap <InlineMath math="8{,}0" /> hari, jadi pada hari itu jumlahnya masih <InlineMath math="200\text{ MBq}" />, dan separuh lainnya ada di tangki.</>}
+  categories={["0", "6", "12", "18", "24", "30"]}
+  series={[
+    { label: "Di dalam tubuh", mark: "line", values: [1600, 800, 400, 200, 100, 50] },
+    { label: "Seluruh iodin", mark: "line", values: [1600, 951, 566, 336, 200, 119] },
+    { label: "Di tangki penampung", mark: "line", values: [0, 151, 166, 136, 100, 69] },
+  ]}
+  valueLabel="Aktivitas (MBq)"
+/>
+
+Pada hari itu **tangki menyimpan aktivitas sebesar yang dibawa pulang pasien**, karena seluruh iodin bersama-sama baru tiga kali tinggal separuh.
+
+## Jawaban yang kehilangan jejak iodin
+
+- <InlineMath math="8{,}0" /> hari hanya menghitung peluruhan, seakan-akan tidak ada yang keluar dari tubuh, lalu berlanjut ke <InlineMath math="32" /> hari dan tangki yang kosong.
+- <InlineMath math="1{,}50\text{ GBq}" /> mengurangkan <InlineMath math="100\text{ MBq}" /> di tubuh dari dosis awal, seakan-akan **iodin di tangki berhenti meluruh**.
+- <InlineMath math="200\text{ MBq}" /> menaruh seluruh iodin yang tersisa di tangki dan melupakan separuh yang masih di dalam tubuh pasien.
+
+# Jawaban
+
+Aktivitas di dalam tubuh tinggal separuh tiap **<InlineMath math="6{,}0" /> hari, pasien boleh pulang setelah <InlineMath math="24" /> hari, dan tangki saat itu beraktivitas <InlineMath math="100\text{ MBq}" />**.

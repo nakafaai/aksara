@@ -1,0 +1,71 @@
+# Gegeben
+
+Die Heckscheibenheizung hat **zehn gleiche Streifen parallel**. Jeder Streifen ist eine Leiterbahn von <InlineMath math="1{,}20\text{ m}" /> Länge, <InlineMath math="1{,}0\text{ mm}" /> Breite und **<InlineMath math="12\ \mu\text{m}" /> Dicke**, mit dem spezifischen Widerstand <InlineMath math="2{,}0\times10^{-7}\,\Omega\text{ m}" />. Die Batterie hat die Quellenspannung <InlineMath math="12{,}5\text{ V}" />, und Batterie und Leitungen bringen zusammen **<InlineMath math="0{,}50\,\Omega" />** mit.
+
+Auf der Scheibe liegen <InlineMath math="25\text{ g}" /> Reif bei <InlineMath math="0^\circ\text{C}" />, und **nur <InlineMath math="60\%" /> der Wärme** gehen in das Schmelzen. Die spezifische Schmelzwärme von Eis ist <InlineMath math="3{,}34\times10^{5}\text{ J kg}^{-1}" />.
+
+# Gesucht
+
+Der Widerstand eines Streifens, die Leistung jedes Streifens und die Zeit, bis der ganze Reif geschmolzen ist.
+
+# Lösung
+
+Eine Batterie ist ein wenig wie ein Tank mit engem Auslass: **Ein Teil des Drucks geht schon beim Herauskommen verloren**. Hier halten Batterie und Leitungen einen Teil der <InlineMath math="12{,}5\text{ V}" /> zurück, also bekommen die Streifen nie alles davon ab.
+
+> Parallele Streifen teilen sich die Spannung am Gitter, nicht die Quellenspannung, also bestimme diese Spannung vor der Leistung eines Streifens.
+
+## Der Widerstand eines Streifens
+
+Die Bahn ist ein flaches Band, dessen Querschnitt **Breite mal Dicke** ist, und <InlineMath math="12\ \mu\text{m}" /> sind <InlineMath math="12\times10^{-6}\text{ m}" />:
+
+<BlockMath math="\begin{aligned}
+A&=1{,}0\times10^{-3}\times12\times10^{-6}=1{,}2\times10^{-8}\text{ m}^2\\
+R_1&=\frac{\rho L}{A}=\frac{2{,}0\times10^{-7}\times1{,}20}{1{,}2\times10^{-8}}=20\,\Omega,\qquad R_{10}=\frac{20}{10}=2{,}0\,\Omega
+\end{aligned}" />
+
+Ein Streifen hat <InlineMath math="20\,\Omega" />, und zehn nebeneinander ergeben **nur <InlineMath math="2{,}0\,\Omega" /> für das ganze Gitter**.
+
+## Die Leistung jedes Streifens
+
+Die <InlineMath math="0{,}50\,\Omega" /> von Batterie und Leitungen liegen in Reihe mit dem Gitter, also bestimme den Strom und dann **die Spannung an den Streifen**:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{12{,}5}{2{,}0+0{,}50}=5{,}0\text{ A},\qquad V=5{,}0\times2{,}0=10{,}0\text{ V}\\
+P_1&=\frac{V^2}{R_1}=\frac{10{,}0^2}{20}=5{,}0\text{ W}
+\end{aligned}" />
+
+Die Streifen sind parallel geschaltet, also liegt an jedem dieselbe Spannung von <InlineMath math="10{,}0\text{ V}" />. Die übrigen <InlineMath math="2{,}5\text{ V}" /> fallen in Batterie und Leitungen ab.
+
+## Den Reif schmelzen
+
+Das Diagramm unten teilt die Leistung der Batterie auf: in den Verlust in Batterie und Leitungen, den Teil, der Reif schmilzt, und den Rest. Achte darauf, wie viel der Batterieleistung wirklich beim Reif ankommt.
+
+<Chart
+  title={<>Wohin die Leistung der Batterie geht</>}
+  description={<>Die Batterie liefert insgesamt <InlineMath math="62{,}5\text{ W}" />. <InlineMath math="12{,}5\text{ W}" /> bleiben in Batterie und Leitungen, <InlineMath math="30\text{ W}" /> schmelzen Reif und <InlineMath math="20\text{ W}" /> wärmen Glas und Luft.</>}
+  bars="apart"
+  categories={["Batterie und Leitungen", "Streifen, in den Reif", "Streifen, in Glas und Luft"]}
+  series={[
+    { label: "Leistung", mark: "bar", values: [12.5, 30, 20] },
+  ]}
+  valueLabel="Leistung (W)"
+/>
+
+Die zehn Streifen liefern <InlineMath math="50\text{ W}" />, doch **nur <InlineMath math="30\text{ W}" /> davon schmelzen Reif**. Schmelzen braucht latente Wärme, obwohl der Reif bei <InlineMath math="0^\circ\text{C}" /> bleibt:
+
+<BlockMath math="\begin{aligned}
+Q&=mL=0{,}025\times3{,}34\times10^{5}=8350\text{ J}\\
+t&=\frac{8350}{0{,}60\times50}=278\text{ s}\approx280\text{ s}
+\end{aligned}" />
+
+Das sind etwa viereinhalb Minuten.
+
+## Antworten mit einem übersehenen Verlust
+
+- Eine Zeit von <InlineMath math="170\text{ s}" /> nutzt die ganzen <InlineMath math="50\text{ W}" />, als würde **keine Wärme das Glas** oder die Luft erwärmen.
+- Eine Leistung von <InlineMath math="7{,}8\text{ W}" /> mit den daraus folgenden <InlineMath math="180\text{ s}" /> legt die ganzen <InlineMath math="12{,}5\text{ V}" /> an jeden Streifen und vergisst die Spannung, die in Batterie und Leitungen abfällt.
+- Ein Widerstand von <InlineMath math="2{,}0\,\Omega" /> für einen Streifen ist der Widerstand des ganzen Gitters aus zehn Streifen.
+
+# Antwort
+
+Ein Streifen hat **<InlineMath math="20\,\Omega" />, jeder Streifen liefert <InlineMath math="5{,}0\text{ W}" />, und der Reif ist nach etwa <InlineMath math="280\text{ s}" /> geschmolzen**.

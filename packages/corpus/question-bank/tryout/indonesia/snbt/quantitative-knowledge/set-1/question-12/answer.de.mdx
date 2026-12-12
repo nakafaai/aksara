@@ -1,22 +1,34 @@
+# Gegeben
+
+Die Daten sind **fünf positive ganze Zahlen** mit **Mittelwert <InlineMath math="10" />**, **Median <InlineMath math="8" />** und **genau einem Modus, nämlich <InlineMath math="8" />**. Die Spannweite ist der größte Wert minus der kleinste Wert.
+
+# Gesucht
+
+Ob jede der vier Aussagen über die Spannweite und den größten Wert der Daten wahr oder falsch ist.
+
+# Lösung
+
+> Ein einziger Modus <InlineMath math="8" /> verlangt nur, dass <InlineMath math="8" /> am häufigsten vorkommt, ein anderer Wert darf also doppelt auftreten, solange <InlineMath math="8" /> öfter vorkommt.
+
 Eine Aussage mit „kann“ beweist du mit einem einzigen gültigen Datensatz. Eine Aussage mit „muss“ oder „kann nicht“ braucht einen Beweis für alle Datensätze, oder sie fällt durch **ein einziges Gegenbeispiel**. Übersetze also zuerst die Bedingungen und prüfe dann die vier Aussagen einzeln.
 
-# Die Bedingungen übersetzen
+## Die Bedingungen übersetzen
 
-Ordne die Daten als <InlineMath math="a\le b\le c\le d\le e" />. Ein Mittelwert von <InlineMath math="10" /> heißt, dass die Summe <InlineMath math="50" /> ist, und ein Median von <InlineMath math="8" /> heißt <InlineMath math="c=8" />.
+Ordne die Daten vom kleinsten zum größten Wert als <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" />, <InlineMath math="d" /> und <InlineMath math="e" />. Ein Mittelwert von <InlineMath math="10" /> heißt, dass die Summe <InlineMath math="50" /> ist, und ein Median von <InlineMath math="8" /> heißt <InlineMath math="c=8" />.
 
 <BlockMath math="a+b+d+e=42,\qquad a\le b\le8\le d\le e" />
 
 Ein einziger Modus <InlineMath math="8" /> heißt, dass **<InlineMath math="8" /> häufiger vorkommt als jeder andere Wert**. Kommt <InlineMath math="8" /> zweimal vor, darf jeder andere Wert nur einmal vorkommen. Kommt <InlineMath math="8" /> dreimal vor, darf ein anderer Wert noch zweimal vorkommen.
 
-# Die erste Aussage
+## Die erste Aussage
 
 Für eine große Spannweite machst du den kleinsten Wert möglichst klein und den größten möglichst groß. Die Daten <InlineMath math="1, 2, 8, 8, 31" /> haben die Summe <InlineMath math="50" />, den Median <InlineMath math="8" />, und <InlineMath math="8" /> kommt zweimal vor, jeder andere Wert einmal. Die Spannweite ist <InlineMath math="31-1=30" />. **Ein gültiges Beispiel reicht** für eine Aussage mit „kann“, also ist die erste Aussage wahr.
 
-# Die zweite Aussage
+## Die zweite Aussage
 
 Probiere die Daten <InlineMath math="8, 8, 8, 13, 13" />. Ihre Summe ist <InlineMath math="50" />, der Median ist <InlineMath math="8" />, und <InlineMath math="8" /> kommt dreimal vor, <InlineMath math="13" /> nur zweimal, also bleibt <InlineMath math="8" /> der einzige Modus. **Ein einziger Modus verbietet nicht, dass ein anderer Wert zweimal vorkommt**, solange <InlineMath math="8" /> häufiger ist. Die Spannweite ist <InlineMath math="13-8=5" />, also kleiner als <InlineMath math="6" />. Die zweite Aussage ist falsch.
 
-# Die dritte Aussage
+## Die dritte Aussage
 
 Nimm an, der größte Wert ist <InlineMath math="e\le12" />. Dann ist <InlineMath math="d\le12" />, und <InlineMath math="a" />, <InlineMath math="b" /> und <InlineMath math="c" /> sind höchstens <InlineMath math="8" />.
 
@@ -24,15 +36,22 @@ Nimm an, der größte Wert ist <InlineMath math="e\le12" />. Dann ist <InlineMat
 
 Die Summe kann <InlineMath math="50" /> nicht erreichen, also ist **diese Annahme unmöglich**. Der größte Wert ist mindestens <InlineMath math="13" />, und die dritte Aussage ist wahr. Das Beispiel <InlineMath math="8, 8, 8, 13, 13" /> zeigt, dass <InlineMath math="13" /> tatsächlich vorkommen kann.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
 Kommt <InlineMath math="8" /> genau zweimal vor, müssen alle anderen Werte verschieden sein. Für die beiden Achten gibt es zwei mögliche Plätze.
 
-Bei <InlineMath math="b=c=8" /> gilt <InlineMath math="a\le7" />, <InlineMath math="9\le d<e" /> und <InlineMath math="d+e=34-a" />. Wegen <InlineMath math="d<e" /> ist der größte Wert mehr als die Hälfte ihrer Summe, also <InlineMath math="e\ge\frac{35-a}{2}" />.
+Im ersten Fall sind die beiden Achten <InlineMath math="b" /> und <InlineMath math="c" />. Dann gilt <InlineMath math="a\le7" />, <InlineMath math="9\le d<e" />, und die Summe <InlineMath math="d+e" /> ist <InlineMath math="34-a" />. Wegen <InlineMath math="d<e" /> ist der größte Wert mehr als die Hälfte ihrer Summe.
 
-<BlockMath math="e-a\ge\frac{35-a}{2}-a=\frac{35-3a}{2}\ge\frac{35-21}{2}=7" />
+<BlockMath math="\begin{aligned}
+e&\ge\frac{35-a}{2}\\
+e-a&\ge\frac{35-a}{2}-a=\frac{35-3a}{2}\ge\frac{35-21}{2}=7
+\end{aligned}" />
 
-Bei <InlineMath math="c=d=8" /> gilt <InlineMath math="a<b\le7" /> und <InlineMath math="e=34-a-b\ge34-6-7=21" />, also <InlineMath math="e-a\ge21-6=15" />. In beiden Fällen ist **die Spannweite mindestens <InlineMath math="7" />**, und die Daten <InlineMath math="7, 8, 8, 13, 14" /> erreichen genau <InlineMath math="7" />. Die vierte Aussage ist wahr.
+Im zweiten Fall sind die beiden Achten <InlineMath math="c" /> und <InlineMath math="d" />, also gilt <InlineMath math="a<b\le7" />, und der größte Wert nimmt den Rest der Summe auf.
+
+<BlockMath math="e=34-a-b\ge34-6-7=21,\qquad e-a=34-2a-b\ge34-12-7=15" />
+
+In beiden Fällen ist **die Spannweite mindestens <InlineMath math="7" />**, und die Daten <InlineMath math="7, 8, 8, 13, 14" /> erreichen genau <InlineMath math="7" />. Die vierte Aussage ist wahr.
 
 Das Diagramm stellt die drei Beispieldatensätze nebeneinander, jeweils vom kleinsten zum größten Wert sortiert. Die Spannweite jedes Beispiels ist **der Abstand vom ersten zum fünften Balken**: <InlineMath math="30" />, <InlineMath math="5" /> und <InlineMath math="7" />.
 
@@ -49,4 +68,8 @@ Das Diagramm stellt die drei Beispieldatensätze nebeneinander, jeweils vom klei
   valueLabel="Wert"
 />
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte wahr.
+Im zweiten Beispiel ist der erste Balken <InlineMath math="8" /> hoch und der fünfte <InlineMath math="13" />, also **ist eine Spannweite von <InlineMath math="5" /> wirklich möglich**, und die zweite Aussage fällt. In allen drei Beispielen ist der fünfte Balken nie kürzer als <InlineMath math="13" />, passend zur dritten Aussage.
+
+# Antwort
+
+**Eine Spannweite von <InlineMath math="30" /> ist möglich (wahr), die Spannweite kann nie unter <InlineMath math="6" /> liegen (falsch), der größte Wert ist sicher größer als <InlineMath math="12" /> (wahr), und bei genau zwei Werten <InlineMath math="8" /> ist die Spannweite mindestens <InlineMath math="7" /> (wahr)**.

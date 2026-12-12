@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Verbundwerkstoffe und Schwefelsäure",
+  description:
+    "Verbinde Matrix und Verstärkung in Verbundwerkstoffen wie Stahlbeton und Glasfaser und folge dem Kontaktverfahren, das Schwefelsäure für Dünger herstellt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Industriell hergestellte Stoffe",
+};
+
+## Verbundwerkstoffe
+
+Diese Stoffe begegnen dir täglich in Tongeschirr (Keramik), Fenstern aus Kalk-Natron-Glas (Glas), Besteck aus Edelstahl (Legierung) und Brückenpfeilern aus Stahlbeton (Verbundwerkstoff).
+
+Ein **Verbundwerkstoff** kombiniert zwei oder mehr klar getrennte Stoffe, sodass das Gesamtergebnis jeden Einzelstoff übertrifft. Eine durchgehende **Matrix** umschließt und hält die **Verstärkung**. Nenne Stahlbeton nicht eine Legierung. Eine Legierung mischt Elemente auf Atomebene mit einem Metall als Hauptbestandteil, während Stahlbeton makroskopische Stahlstäbe in einer Betonmatrix einbettet.
+
+| Verbundwerkstoff | Bestandteile | Kombinierter Vorteil |
+| :--- | :--- | :--- |
+| Stahlbeton | Beton und Stahlstäbe | Hält Druck und Zug gleichermaßen aus |
+| Glasfaserverstärkter Kunststoff | Glasfasern und Polyesterharz | Leicht, fest, rostfrei |
+| Lichtwellenleiter | Glaskern und Glasmantel mit kleinerer Brechzahl | Führt Licht über große Strecken verlustarm |
+| Phototropes Glas | Glas und Silberchlorid | Dunkelt bei hellem Sonnenlicht umkehrbar nach |
+| Supraleiter | Metalloxidkeramik | Elektrischer Widerstand null unter kritischer Temperatur |
+
+> Ein Verbundwerkstoff behält die Stärken jedes Bestandteils, weil die Bestandteile getrennt bleiben, anders als bei einer Legierung, deren Atome sich mischen.
+
+## Stahlbeton
+
+Beton trägt hohe Drucklasten, reißt aber unter Zug, während Stahl starke Zugkräfte aufnimmt. Eingebettete Stahlstäbe im Beton liefern Brückenträger und Stützen, die **beide Kräfte zugleich** abfangen.
+
+Glasfaserverstärkter Kunststoff funktioniert genauso. Dünne Glasfasern **tragen die Last**, während die Kunststoffmatrix sie in Form hält und Wasser fernhält, deshalb nutzt man ihn für Bootsrümpfe und Helme.
+
+## Das Kontaktverfahren
+
+Düngemittel, Waschmittel, Batterien und Metallbeizen hängen von industrieller **Schwefelsäure** aus dem **Kontaktverfahren** ab. Verfolge unten alle vier Stufen der Anlage, von der katalytischen Oxidation am Vanadium(V)-oxid bis zur sicheren Absorption über Oleum.
+
+<ContactSulfuricTowerLab
+  title={<>Schwefelsäureanlage im Kontaktverfahren</>}
+  description={
+    <>
+      Durchlaufe Schwefelverbrennung, katalytische Oxidation an Vanadium(V)-oxid,
+      Oleumabsorption und kontrollierte Verdünnung zu Schwefelsäure.
+    </>
+  }
+  stages={["roasting", "catalyticOxidation", "oleumAbsorption", "dilution"]}
+  labels={{
+    stage: "Stufe des Kontaktverfahrens wählen",
+    equation: <>Stufengleichung</>,
+    conditions: <>Betriebsbedingungen</>,
+    view: "Kontaktkessel und Absorptionsturm",
+    stages: {
+      roasting: {
+        name: "Schwefelverbrennung",
+        equation: <><InlineMath math="\mathrm{S(s)} + \mathrm{O_2(g)} \rightarrow \mathrm{SO_2(g)}" /></>,
+        conditions: <>Trockene Luft verbrennt flüssigen Schwefel im Ofenbrenner.</>,
+      },
+      catalyticOxidation: {
+        name: "Katalytische Oxidation",
+        equation: <><InlineMath math="2\mathrm{SO_2(g)} + \mathrm{O_2(g)} \rightleftharpoons 2\mathrm{SO_3(g)}" /></>,
+        conditions: <><InlineMath math="450\ {}^\circ\text{C}" />, <InlineMath math="1\ \text{atm}" />, Vanadium(V)-oxid als Katalysator.</>,
+      },
+      oleumAbsorption: {
+        name: "Oleumbildung",
+        equation: <><InlineMath math="\mathrm{SO_3(g)} + \mathrm{H_2SO_4(l)} \rightarrow \mathrm{H_2S_2O_7(l)}" /></>,
+        conditions: <><InlineMath math="\mathrm{SO_3}" /> in konzentrierter Säure lösen, um Säurenebel zu vermeiden.</>,
+      },
+      dilution: {
+        name: "Kontrollierte Verdünnung",
+        equation: <><InlineMath math="\mathrm{H_2S_2O_7(l)} + \mathrm{H_2O(l)} \rightarrow 2\mathrm{H_2SO_4(l)}" /></>,
+        conditions: <>Dosiertes Wasser liefert sicher konzentrierte Schwefelsäure.</>,
+      },
+    },
+    parts: {
+      burner: "Schwefelbrenner",
+      vanadiumBed: "Vanadium(V)-oxid-Bett",
+      absorptionTower: "Absorptionsturm",
+      oleumTank: "Oleumtank",
+      acidPipe: "Schwefelsäureleitung",
+    },
+  }}
+/>
+
+Verfolge das Gas durch den Turm: Schwefel verbrennt zu Schwefeldioxid, der Katalysator macht daraus **Schwefeltrioxid**, und der Absorber verwandelt es in konzentrierte Säure.
+
+### Der Kontaktofen
+
+Im Kontaktofen verbinden sich Schwefeldioxid und Sauerstoff an **einem Vanadium(V)-oxid-Katalysator** bei etwa <InlineMath math="450\ {}^\circ\text{C}" /> und <InlineMath math="1" /> bis <InlineMath math="2\ \text{atm}" />:
+
+<BlockMath math="2\mathrm{SO_2(g)} + \mathrm{O_2(g)} \rightleftharpoons 2\mathrm{SO_3(g)} \qquad \Delta H = -197\ \text{kJ}" />
+
+Die Hinreaktion ist exotherm, eine tiefere Temperatur ergäbe also mehr Schwefeltrioxid, doch kalt arbeitet der Katalysator zu langsam. Strömt das Gas über mehrere Katalysatorschichten mit Kühlung dazwischen, reagiert fast das ganze Schwefeldioxid.
+
+### Absorption des Trioxids
+
+Schwefeltrioxid wird niemals direkt in Wasser eingeleitet, weil die stark exotherme Reaktion dichte, ätzende Schwefelsäurenebel bildet. Durch Lösen von <InlineMath math="\mathrm{SO_3}" /> in konzentrierter Schwefelsäure entsteht flüssiges **Oleum** (<InlineMath math="\mathrm{H_2S_2O_7}" />), das sich ruhig und sicher verdünnen lässt.
+
+<BlockMath math="\mathrm{SO_3} + \mathrm{H_2SO_4} \rightarrow \mathrm{H_2S_2O_7}, \qquad \mathrm{H_2S_2O_7} + \mathrm{H_2O} \rightarrow 2\mathrm{H_2SO_4}" />
+
+## Verwendung der Schwefelsäure
+
+Der größte Teil der Schwefelsäure landet in **Düngemitteln**. Ammoniak neutralisiert sie zu Ammoniumsulfat, das Pflanzen mit Stickstoff versorgt:
+
+<BlockMath math="2\mathrm{NH_3} + \mathrm{H_2SO_4} \rightarrow (\mathrm{NH_4})_2\mathrm{SO_4}" />
+
+Ein Mol Säure, <InlineMath math="98\ \text{g}" />, ergibt ein Mol Ammoniumsulfat mit der molaren Masse:
+
+<BlockMath math="M = 2 \cdot 18 + 96 = 132\ \text{g/mol}" />
+
+Der Rest der Säure geht in Waschmittel, Autobatterien und das Reinigen von Stahl vor dem Lackieren. Weil konzentrierte Schwefelsäure anderen Stoffen außerdem stark Wasser entzieht, trocknet sie Gase und verwandelt Zucker in schwarzen Kohlenstoff.

@@ -1,0 +1,95 @@
+export const metadata = {
+  title: "Reflection and Mirrors",
+  description:
+    "The law of reflection, images in a plane mirror, concave and convex mirrors with their everyday uses, and the mirror formula for real and virtual images.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Light and Optics",
+};
+
+## Law of Reflection
+
+When light strikes a smooth surface, it bounces off in a predictable way. The **law of reflection** states that the angle of incidence equals the angle of reflection, both measured from the normal.
+
+<BlockMath math="i = r" />
+
+The incident ray, the reflected ray and the normal also lie in the same flat plane. A rough surface still obeys the law at every point, but its normals point in many directions, so it scatters light instead of forming an image.
+
+A smooth surface gives **regular reflection** that forms clear images, while a rough surface gives diffuse reflection, so a page of a book stays visible from any angle.
+
+## Plane Mirror Images
+
+A flat mirror forms an image that is **virtual, upright and the same size** as the object. The image sits as far behind the mirror as the object sits in front of it, and it is laterally inverted, so your right hand appears as a left hand.
+
+A simple periscope uses two plane mirrors set at <InlineMath math="45^\circ" /> to turn the light twice.
+
+If you stand <InlineMath math="1.5\text{ m}" /> in front of a mirror, your image appears <InlineMath math="1.5\text{ m}" /> behind it, so it is <InlineMath math="3.0\text{ m}" /> away from you. Step back by <InlineMath math="1.0\text{ m}" /> and the gap between you and your image grows by <InlineMath math="2.0\text{ m}" />.
+
+> A plane mirror image always lies on the normal from the object, as far behind the mirror as the object is in front.
+
+## Curved Mirrors
+
+A **spherical mirror** is a piece cut from a reflecting sphere. Its focal length is half the radius of curvature, and the shape of the surface decides whether it gathers or spreads light. The **centre of curvature** lies at twice the focal length from the mirror, on the principal axis through the middle of the mirror.
+
+### Concave Mirrors
+
+A **concave mirror** curves inward like the inside of a spoon. It reflects parallel rays to a real focal point in front of the mirror. Far objects give real, inverted images, while an object inside the focal length gives a virtual, upright and magnified image, which is how a make-up mirror works.
+
+Torches and car headlamps place the bulb at the focal point to send out a parallel beam.
+
+### Convex Mirrors
+
+A **convex mirror** bulges outward like the back of a spoon. It spreads reflected rays, so it always forms a virtual, upright and diminished image. In exchange it shows a much wider field of view, which is why convex mirrors are used as car side mirrors and at blind road corners.
+
+Shop security mirrors use the same wide view to show a whole aisle at once.
+
+## Mirror Formula
+
+Curved mirrors follow the same formula as thin lenses, with real distances in front of the mirror counted as positive.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{u} + \frac{1}{v}" />
+
+Slide the object along the axis of a concave mirror with a focal length of <InlineMath math="10\text{ cm}" /> and watch the **real image** move.
+
+<MathVisual
+  title={<>Image Distance for a Concave Mirror</>}
+  description={
+    <>
+      Image distance <InlineMath math="v" /> against object distance{" "}
+      <InlineMath math="u" /> for a concave mirror with{" "}
+      <InlineMath math="f = 10\text{ cm}" />, for objects beyond the focal
+      point.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 62 }, y: { min: 0, max: 65 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 12, max: 60, value: 30, step: 1, label: "d" },
+    ],
+    objects: [
+      { id: "image", kind: "function", appearance: "primary", formula: "10*x/(x-10)", domain: { min: 12, max: 60 } },
+      { id: "equal", kind: "function", appearance: "reference", formula: "x", domain: { min: 12, max: 60 } },
+      { id: "drop", kind: "path", appearance: "construction", points: [{ x: "d", y: "0" }, { x: "d", y: "10*d/(d-10)" }] },
+      { id: "now", kind: "marker", x: "d", y: "10*d/(d-10)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "image-distance", formula: "10*d/(d-10)" },
+      { key: "magnification", formula: "10/(d-10)" },
+    ],
+  }}
+  labels={{
+    d: <>Object distance <InlineMath math="u" /> (cm)</>,
+    "image-distance": <>Image distance <InlineMath math="v" /> (cm)</>,
+    magnification: <>Magnification <InlineMath math="m" /></>,
+  }}
+/>
+
+An object <InlineMath math="30\text{ cm}" /> from the mirror gives an image at <InlineMath math="15\text{ cm}" /> with magnification <InlineMath math="0.5" />, so the image is real, inverted and half the size.
+
+<BlockMath math="\frac{1}{v} = \frac{1}{10} - \frac{1}{30} = \frac{1}{15}, \qquad m = \frac{15}{30} = 0.5" />
+
+The formula agrees with the curve. Where the curve crosses the reference line at <InlineMath math="u = 20\text{ cm}" />, object and image sit together at the **centre of curvature** and are equal in size.
+
+Move the object inside <InlineMath math="10\text{ cm}" /> and the image turns virtual, which is why the curve stops at the focal point.

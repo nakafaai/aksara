@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Energi dan Daya Listrik",
+  description:
+    "Hitung daya listrik dengan tiga rumus, catat energi dalam kilowatt jam, bandingkan efisiensi lampu, ramalkan pemanas pada tegangan rendah, dan pilih sekring.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Listrik",
+};
+
+## Energi yang Dikirim Tiap Detik
+
+**Daya listrik** adalah laju sebuah komponen memindahkan energi listrik, dalam joule per sekon atau watt. Daya sama dengan beda potensial dikali arus, dan energi yang terpakai adalah daya dikali waktu:
+
+<BlockMath math="P = VI, \qquad W = Pt" />
+
+Alat <InlineMath math="60\text{ W}" /> memindahkan <InlineMath math="60\text{ J}" /> setiap detik. Grafik nanti menunjukkan bagaimana daya pada resistor tumbuh saat arus naik, dan lab pemanas menguji apa yang terjadi pada pemanas yang dipasang di tegangan yang bukan untuknya.
+
+Dari mana <InlineMath math="P = VI" /> berasal? Setiap coulomb melepas <InlineMath math="V" /> joule, dan <InlineMath math="I" /> coulomb lewat setiap detik, jadi **<InlineMath math="VI" /> joule dipindahkan setiap detik**.
+
+## Tiga Bentuk Rumus Daya
+
+Hukum Ohm, <InlineMath math="V = IR" />, membuat satu rumus punya tiga bentuk. Ganti <InlineMath math="V" /> atau <InlineMath math="I" /> di dalam <InlineMath math="P = VI" />, lalu pilih bentuk yang cocok dengan besaran yang kamu ketahui:
+
+<BlockMath math="P = VI = I^2R = \frac{V^2}{R}" />
+
+Pakai <InlineMath math="I^2R" /> saat arusnya diketahui, misalnya pada rangkaian seri yang setiap resistornya dialiri satu arus yang sama. Pakai <InlineMath math="V^2/R" /> saat tegangannya diketahui, misalnya pada rangkaian paralel. Seberapa cepat kalor bertambah seiring arus? Ubah hambatan dan arusnya, lalu baca dayanya.
+
+<MathVisual
+  title={<>Daya pada Resistor terhadap Arus</>}
+  description={
+    <>
+      Kurva kuadrat <InlineMath math="P = I^2R" />. Pada resistor{" "}
+      <InlineMath math="10\ \Omega" />, arus <InlineMath math="2\text{ A}" />{" "}
+      melepas <InlineMath math="40\text{ W}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 2, max: 20, value: 10, step: 1, label: "r" },
+      { name: "c", min: 0, max: 3, value: 2, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "power", kind: "function", appearance: "primary", formula: "r*x^2", domain: { min: 0, max: 3 } },
+      { id: "now", kind: "marker", x: "c", y: "r*c^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "watt", formula: "r*c^2" },
+    ],
+  }}
+  labels={{
+    r: <>Hambatan <InlineMath math="R" /> dalam <InlineMath math="\Omega" /></>,
+    c: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    watt: <>Daya dalam <InlineMath math="\text{W}" /></>,
+  }}
+/>
+
+Kurvanya melengkung ke atas karena daya tumbuh sebanding dengan **kuadrat arus**. Pada <InlineMath math="1\text{ A}" />, resistor <InlineMath math="10\ \Omega" /> memberi <InlineMath math="10\text{ W}" />, dan pada <InlineMath math="2\text{ A}" /> memberi <InlineMath math="40\text{ W}" />, empat kali lipat, bukan dua kali lipat.
+
+## Tagihan Listrik dan Efisiensi
+
+Daya memberi tahu seberapa cepat energi mengalir. Dari situ muncul dua pertanyaan sehari-hari: berapa energi yang dipakai sebuah alat selama berjam-jam, dan **berapa bagian energi itu yang benar-benar berguna** untuk keperluanmu.
+
+### Menghitung Kilowatt Jam
+
+Joule terlalu kecil untuk ukuran rumah, jadi meteran listrik mencatat **kilowatt jam**. Satu kilowatt jam adalah energi yang dipakai alat <InlineMath math="1\text{ kW}" /> selama satu jam:
+
+<BlockMath math="1\text{ kWh} = 1000\text{ W} \times 3600\text{ s} = 3{,}6 \times 10^6\text{ J}" />
+
+Ketel <InlineMath math="2{,}0\text{ kW}" /> yang menyala <InlineMath math="6" /> menit, yaitu <InlineMath math="0{,}10" /> jam, memakai <InlineMath math="0{,}20\text{ kWh}" />. Dalam joule, nilainya <InlineMath math="2000\text{ W}" /> dikali <InlineMath math="360\text{ s}" />, atau <InlineMath math="7{,}2 \times 10^5\text{ J}" />, jumlah yang sama dalam satuan berbeda.
+
+### Keluaran Berguna Lampu
+
+Tidak ada alat yang mengubah seluruh masukannya menjadi bentuk yang kamu inginkan. **Efisiensi** adalah keluaran berguna sebagai bagian dari masukan:
+
+<BlockMath math="\text{efisiensi} = \frac{\text{daya keluaran berguna}}{\text{daya masukan}} \times 100\%" />
+
+Beri dua lampu masing-masing <InlineMath math="1\text{ W}" />. LED berefisiensi <InlineMath math="40\%" /> memancarkan <InlineMath math="0{,}40\text{ W}" /> cahaya, sedangkan lampu pijar yang efisiensinya sekitar <InlineMath math="5\%" /> hanya memancarkan <InlineMath math="0{,}05\text{ W}" />. Sisanya menjadi kalor, itulah sebabnya lampu pijar lama terlalu panas untuk disentuh.
+
+## Pemanas di Tegangan Rendah
+
+Label pemanas <InlineMath math="240\text{ V}" /> dan <InlineMath math="1000\text{ W}" /> hanya berlaku pada <InlineMath math="240\text{ V}" />. Colokkan ke sumber lain, maka **hambatannya yang tetap**, bukan dayanya. Jadi cari dulu hambatannya dari label:
+
+<BlockMath math="R = \frac{V^2}{P} = \frac{240^2}{1000} = 57{,}6\ \Omega" />
+
+Tebak daya pada setengah tegangan sebelum kamu menggeser slider. Apakah setengah daya kerjanya, atau lebih kecil lagi?
+
+<HeaterSupplyLab
+  title={<>Pemanas Air pada Setengah Tegangan Kerja</>}
+  description={
+    <>
+      Pemanas berlabel <InlineMath math="240\text{ V}" /> dan{" "}
+      <InlineMath math="1000\text{ W}" /> dinyalakan pada{" "}
+      <InlineMath math="120\text{ V}" /> selama <InlineMath math="2{,}0" />{" "}
+      jam.
+    </>
+  }
+  labels={{
+    energy: <>Energi dalam <InlineMath math="2{,}0" /> jam</>,
+    power: <>Daya</>,
+    resistance: <>Hambatan</>,
+    supply: <>Tegangan sumber</>,
+    supplyName: "Tegangan sumber",
+    viewLabel: "Pemanas air dihubungkan ke sumber tegangan",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+Pada <InlineMath math="120\text{ V}" />, elemen <InlineMath math="57{,}6\ \Omega" /> yang sama hanya memberi seperempat daya kerjanya:
+
+<BlockMath math="P = \frac{120^2}{57{,}6} = 250\text{ W}, \qquad W = 0{,}25\text{ kW} \times 2{,}0\text{ jam} = 0{,}50\text{ kWh}" />
+
+> Pada pemanas berhambatan tetap, daya sebanding dengan kuadrat tegangan sumber, jadi setengah tegangan hanya memberi seperempat daya kerjanya.
+
+## Memilih Sekring yang Aman
+
+**Sekring** adalah kawat tipis pada kabel fase yang meleleh dan memutus rangkaian saat arus menjadi terlalu besar. Batas arusnya harus berada **sedikit di atas arus normal**: cukup tinggi agar tidak putus saat dipakai biasa, cukup rendah agar putus saat ada gangguan.
+
+Ketel <InlineMath math="2000\text{ W}" /> pada <InlineMath math="240\text{ V}" /> menarik arus normal dari <InlineMath math="I = P/V" />:
+
+<BlockMath math="I = \frac{2000}{240} = 8{,}3\text{ A}" />
+
+Dari nilai sekring yang umum, misalnya <InlineMath math="3\text{ A}" />, <InlineMath math="5\text{ A}" />, <InlineMath math="10\text{ A}" />, dan <InlineMath math="13\text{ A}" />, pilih <InlineMath math="10\text{ A}" />. Sekring <InlineMath math="3\text{ A}" /> akan langsung putus begitu ketel dinyalakan. Sekring <InlineMath math="30\text{ A}" /> membiarkan arus gangguan memanaskan kabel jauh sebelum sekringnya meleleh.
+
+Sekring dipasang pada kabel fase supaya begitu sekring putus, alatnya ikut terlepas dari tegangan tinggi dan tidak lagi bertegangan.

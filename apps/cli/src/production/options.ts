@@ -1,17 +1,17 @@
 import { Effect, MutableList, Schema } from "effect";
 
 import type { ProductionCommand } from "#cli/production/arguments";
+import type { ProductionOption } from "#cli/production/error";
 import {
-  type ProductionOption,
   ProductionOptionSchema,
   productionArgumentsError,
 } from "#cli/production/error";
 
 const RawProductionOptionsSchema = Schema.Struct({
   rebuild: Schema.mutableKey(Schema.Boolean),
-  recoveryId: Schema.mutableKey(Schema.optionalKey(Schema.String)),
-  releaseId: Schema.mutableKey(Schema.optionalKey(Schema.String)),
-  scope: Schema.mutableKey(Schema.mutable(Schema.Array(Schema.String))),
+  recoveryId: Schema.String.pipe(Schema.optionalKey, Schema.mutableKey),
+  releaseId: Schema.String.pipe(Schema.optionalKey, Schema.mutableKey),
+  scope: Schema.String.pipe(Schema.Array, Schema.mutable, Schema.mutableKey),
 });
 
 /** Raw named options collected before domain decoding. */

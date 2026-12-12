@@ -1,0 +1,92 @@
+export const metadata = {
+  title: "Conduction Convection and Radiation",
+  description:
+    "How thermal energy moves by conduction, convection and infrared radiation, why a hot drink cools fastest at first, and how a vacuum flask and the Earth balance heat flow.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Heat",
+};
+
+## Three Ways Heat Travels
+
+Heat always flows from a hotter place to a colder one, but it can travel in **three different ways**. Conduction passes energy through a material, convection carries it with a moving fluid, and radiation sends it across empty space as infrared waves.
+
+A campfire shows all three at once. The metal skewer handle warms by conduction, hot air and sparks rise by convection, and your face feels the glow by radiation.
+
+## Conduction in Solids
+
+In **conduction**, energy passes from particle to particle while the material itself stays in place. Metals such as copper and aluminium are good thermal conductors, while wood, plastic, wool and air are poor conductors, also called **thermal insulators**.
+
+### Vibrating Particles
+
+When one end of a solid is heated, its particles vibrate harder and jostle their neighbours, which then jostle theirs. This **lattice vibration** passes energy along slowly in every solid. Liquids and gases conduct badly because their particles are much further apart and collide less often.
+
+You can compare conductors by fixing small wax beads along rods of copper, aluminium, iron and glass, then heating one end of each rod equally. The beads drop off first along the **best conductor**.
+
+### Free Electrons
+
+Metals conduct far better because they also contain **free electrons**. These electrons move quickly through the whole metal and carry energy from the hot end to the cold end much faster than vibrations alone. That is why a metal spoon in hot tea warms up far sooner than a wooden one.
+
+## Convection Currents
+
+Liquids and gases transfer heat mainly by **convection**. Fluid near a heater warms, expands and becomes less dense, so it rises. Cooler, denser fluid sinks to take its place and is heated in turn, setting up a circulating convection current.
+
+That is why a room heater sits near the floor and an air conditioner sits near the ceiling. A sea breeze is a convection current too, as air over warm land rises during the day and cooler air flows in from the sea.
+
+To see a convection current, drop a crystal of potassium permanganate to the bottom of a beaker of water near one side and heat gently just below it. A purple stream rises above the flame, crosses the top, and sinks on the far side.
+
+## Infrared Radiation
+
+Every object emits **infrared radiation**, and hotter objects emit more of it. Radiation needs no medium, so it carries the Sun's energy across the vacuum of space. A larger surface area also emits more radiation each second.
+
+Surfaces matter. Dull black surfaces are good absorbers and good emitters of infrared radiation, while shiny white or silver surfaces are poor absorbers and poor emitters because they reflect most of it.
+
+Place two identical cans of hot water side by side, one painted dull black and one shiny silver. After ten minutes the black can is cooler, because its surface emits infrared radiation faster.
+
+> An object stays at a constant temperature only when it loses energy at the same rate as it receives energy.
+
+## Cooling a Hot Drink
+
+A cup of tea loses heat by all three processes at once, and it loses heat faster when it is **much hotter than the room**. Slide the time control below to follow tea at <InlineMath math="80^\circ\text{C}" /> cooling in a room at <InlineMath math="20^\circ\text{C}" />.
+
+<MathVisual
+  title={<>Cooling Curve of a Cup of Tea</>}
+  description={
+    <>
+      Tea temperature against time in a room at{" "}
+      <InlineMath math="20^\circ\text{C}" />, starting from{" "}
+      <InlineMath math="80^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 60 }, y: { min: 0, max: 90 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 60, value: 20, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "tea", kind: "function", appearance: "warning", formula: "20 + 60exp(-x/20)", domain: { min: 0, max: 60 } },
+      { id: "room", kind: "function", appearance: "reference", formula: "20", domain: { min: 0, max: 60 } },
+      { id: "gap", kind: "path", appearance: "primary", points: [{ x: "a", y: "20" }, { x: "a", y: "20 + 60exp(-a/20)" }] },
+      { id: "now", kind: "marker", x: "a", y: "20 + 60exp(-a/20)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tea-reading", formula: "20 + 60exp(-a/20)" },
+      { key: "gap-reading", formula: "60exp(-a/20)" },
+    ],
+  }}
+  labels={{
+    a: <>Time <InlineMath math="a" /> (min)</>,
+    "tea-reading": <>Tea (<InlineMath math="^\circ\text{C}" />)</>,
+    "gap-reading": <>Above room (<InlineMath math="^\circ\text{C}" />)</>,
+  }}
+/>
+
+After <InlineMath math="20" /> minutes the tea is at about <InlineMath math="42^\circ\text{C}" />, still <InlineMath math="22^\circ\text{C}" /> above the room. The curve falls **steeply at first** and flattens later, because a smaller temperature gap drives a slower heat flow.
+
+## Keeping Heat In
+
+A **vacuum flask** blocks all three processes. The vacuum between its double walls stops conduction and convection, the silvered walls reflect infrared radiation back, and the stopper reduces convection and evaporation at the top.
+
+The Earth works as a balance too. It absorbs radiation from the Sun and emits infrared radiation back into space. Greenhouse gases absorb part of that outgoing infrared, so the Earth warms until its emission again matches what it receives.

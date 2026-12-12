@@ -1,6 +1,18 @@
-You're looking for the lowest cost for Sari's whole schedule. The plan: first write down the day number of every visit, then check how many visits a card can really cover **before it expires**, and finally compare with the ways that use a membership. Every price is written in thousands of rupiah, so <InlineMath math="580" /> means <InlineMath math="\text{Rp}580{,}000" />.
+# Given
 
-# Sari's visit days
+Sari has never been a member and plans an **<InlineMath math="8" />-week workout schedule** starting on Monday (day <InlineMath math="1" />): **Monday, Tuesday, Thursday, and Saturday** during weeks <InlineMath math="1" /> to <InlineMath math="4" /> (<InlineMath math="16" /> visits), then **Saturdays only** during weeks <InlineMath math="5" /> to <InlineMath math="8" /> (<InlineMath math="4" /> visits). Both <InlineMath math="10" />-visit cards and <InlineMath math="30" />-day memberships count the purchase day as day one.
+
+# Asked
+
+The lowest total cost Sari must pay to complete her entire <InlineMath math="8" />-week schedule.
+
+# Solution
+
+> List the exact day number of every visit first so you can see immediately how many sessions fit inside each thirty-day validity window before unused card entries expire.
+
+Map every visit's day number, check how many sessions each card covers **before it expires**, and compare that against membership plans. Prices use thousand-rupiah units so <InlineMath math="580" /> means <InlineMath math="\text{Rp}580{,}000" />.
+
+## Visit days in the schedule
 
 Day <InlineMath math="1" /> is a Monday, so Tuesday, Thursday, and Saturday of the first week are days <InlineMath math="2" />, <InlineMath math="4" />, and <InlineMath math="6" />. Each following week adds <InlineMath math="7" /> to the day numbers.
 
@@ -12,7 +24,7 @@ Day <InlineMath math="1" /> is a Monday, so Tuesday, Thursday, and Saturday of t
 
 That's <InlineMath math="20" /> visits. At first glance <InlineMath math="2" /> cards for <InlineMath math="500" /> look like enough, but the **card's validity period** hasn't been counted yet.
 
-# The first and the second card
+## The first and the second card
 
 The first card is bought on day <InlineMath math="1" /> and is valid until day <InlineMath math="30" />. It's used for the first <InlineMath math="10" /> visits, which end on day <InlineMath math="16" />, so nothing on it expires.
 
@@ -22,7 +34,9 @@ The second card is bought on the next visit, day <InlineMath math="18" />. The p
 
 The second card covers days <InlineMath math="18" />, <InlineMath math="20" />, <InlineMath math="22" />, <InlineMath math="23" />, <InlineMath math="25" />, <InlineMath math="27" />, <InlineMath math="34" />, and <InlineMath math="41" />, which is <InlineMath math="8" /> visits. Days <InlineMath math="48" /> and <InlineMath math="55" /> come too late, so **<InlineMath math="2" /> visits on the second card expire** and the last <InlineMath math="2" /> visits are paid with day tickets.
 
-Could the second card be bought later so it also covers day <InlineMath math="48" /> or <InlineMath math="55" />? Every visit the second card skips has to be paid with a day ticket, while its validity only shifts. From day <InlineMath math="18" /> to day <InlineMath math="55" /> there are <InlineMath math="10" /> visits, and any <InlineMath math="30" />-day span holds at most <InlineMath math="8" /> of them. So **at least <InlineMath math="2" /> visits still need day tickets**. A third card for those <InlineMath math="2" /> visits costs more (<InlineMath math="250" />) than <InlineMath math="2" /> day tickets (<InlineMath math="80" />).
+Could the second card be bought later to catch day <InlineMath math="48" /> or <InlineMath math="55" />? Any skipped earlier visit still requires a day ticket, while the card's <InlineMath math="30" />-day span merely shifts forward.
+
+Between day <InlineMath math="18" /> and day <InlineMath math="55" /> lie <InlineMath math="10" /> visits, and no <InlineMath math="30" />-day window contains more than <InlineMath math="8" /> of them. Thus **at least <InlineMath math="2" /> visits still need day tickets**, and paying <InlineMath math="80" /> for <InlineMath math="2" /> day tickets beats buying a third card for <InlineMath math="250" />:
 
 <BlockMath math="\begin{aligned}
 \text{two cards and two day tickets} &= 250+250+2 \cdot 40 \\
@@ -44,7 +58,9 @@ The chart below plots the day number of visits <InlineMath math="11" /> to <Inli
   valueLabel="Day number"
 />
 
-# Comparing with the other ways
+The bars make the exact one-day miss unmistakable: visits <InlineMath math="11" /> through <InlineMath math="18" /> finish on day <InlineMath math="41" /> under the day-<InlineMath math="47" /> cutoff, while visit <InlineMath math="19" /> lands on day <InlineMath math="48" />, forcing day tickets for the last two Saturdays.
+
+## Comparing with the other ways
 
 The ways that use a membership or only one card turn out **more expensive than** <InlineMath math="580" />:
 
@@ -56,7 +72,7 @@ The ways that use a membership or only one card turn out **more expensive than**
 
 A membership for days <InlineMath math="1" /> to <InlineMath math="30" /> covers every visit in weeks one to four, but the <InlineMath math="4" /> Saturdays after that still need day tickets. A membership just for those Saturdays doesn't pay off either, because <InlineMath math="350" /> is far more than <InlineMath math="4 \cdot 40=160" />.
 
-# The wrong options
+## The wrong options
 
 Each other option comes from **a rule that was skipped or misread**:
 
@@ -65,4 +81,6 @@ Each other option comes from **a rule that was skipped or misread**:
 - <InlineMath math="\text{Rp}610{,}000" /> uses a membership for the first <InlineMath math="4" /> weeks, then day tickets for each Saturday after that.
 - <InlineMath math="\text{Rp}650{,}000" /> skips the second card and pays the other <InlineMath math="10" /> visits with day tickets.
 
-So the lowest cost for Sari's whole schedule is <InlineMath math="\text{Rp}580{,}000" />.
+# Answer
+
+The minimum total cost for Sari's entire <InlineMath math="8" />-week schedule is **<InlineMath math="\text{Rp}580{,}000" />**.

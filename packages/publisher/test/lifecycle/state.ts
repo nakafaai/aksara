@@ -120,7 +120,10 @@ export function createLifecycleRows() {
 
   /** Returns release-owned staged rows, creating them on first write. */
   const forRelease = (releaseId: string) => {
-    const existing = Option.getOrUndefined(MutableHashMap.get(rows, releaseId));
+    const existing = rows.pipe(
+      MutableHashMap.get<string>(releaseId),
+      Option.getOrUndefined
+    );
     if (existing) {
       return existing;
     }
@@ -147,8 +150,9 @@ export function createLifecycleRows() {
     }
     const staged = forRelease(item.releaseId);
     const { change } = item;
-    const artifact = Option.getOrUndefined(
-      MutableHashMap.get(artifacts, change.artifactHash)
+    const artifact = artifacts.pipe(
+      MutableHashMap.get<string>(change.artifactHash),
+      Option.getOrUndefined
     );
     const projection = Option.getOrUndefined(
       Arr.findFirst(
@@ -227,8 +231,9 @@ export function createLifecycleRows() {
             head && change.operation === "upsert",
             "Expected one staged upsert rollback record."
           );
-          const artifact = Option.getOrUndefined(
-            MutableHashMap.get(artifacts, change.artifactHash)
+          const artifact = artifacts.pipe(
+            MutableHashMap.get<string>(change.artifactHash),
+            Option.getOrUndefined
           );
           const projection = Option.getOrUndefined(
             Arr.findFirst(

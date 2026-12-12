@@ -1,6 +1,18 @@
+# Gegeben
+
+Die Funktion <InlineMath math="S(n)" /> addiert alle positiven ganzen Zahlen von <InlineMath math="1" /> bis <InlineMath math="n" />, die **bei Division durch <InlineMath math="7" /> den Rest <InlineMath math="3" /> lassen**. Die Schranke ist <InlineMath math="S(n)>1{.}000" />, mit einem echten Größer-Zeichen.
+
+# Gesucht
+
+Die kleinste positive ganze Zahl <InlineMath math="n" />, für die <InlineMath math="S(n)" /> größer als <InlineMath math="1{.}000" /> ist.
+
+# Lösung
+
+> Der Wert <InlineMath math="S(n)" /> steigt wie eine Treppe und springt nur bei Zahlen mit dem Rest <InlineMath math="3" />, also liegt das kleinste <InlineMath math="n" /> immer genau auf einem dieser Glieder.
+
 Der Wert <InlineMath math="S(n)" /> wächst nur, wenn <InlineMath math="n" /> eine neue Zahl erreicht, die beim Teilen durch <InlineMath math="7" /> den Rest <InlineMath math="3" /> lässt. Der Plan: Schreib diese Zahlen als arithmetische Folge, bestimme, **wie viele Glieder die Summe über <InlineMath math="1{.}000" /> bringen**, und mach daraus einen Wert für <InlineMath math="n" />.
 
-# Die Zahlen mit dem Rest drei
+## Die Zahlen mit dem Rest drei
 
 Die kleinste positive Zahl, die beim Teilen durch <InlineMath math="7" /> den Rest <InlineMath math="3" /> lässt, ist <InlineMath math="3" /> selbst, denn <InlineMath math="3=7\cdot0+3" />. Also **ist das erste Glied <InlineMath math="3" /> und nicht <InlineMath math="10" />**. Jede weitere Zahl ist um <InlineMath math="7" /> größer, die Folge lautet also <InlineMath math="3" />, <InlineMath math="10" />, <InlineMath math="17" /> und so weiter.
 
@@ -9,7 +21,7 @@ u_k&=3+7(k-1)=7k-4\\
 S_k&=\frac{k}{2}\left(3+7k-4\right)=\frac{k(7k-1)}{2}
 \end{aligned}" />
 
-# Wie viele Glieder du brauchst
+## Wie viele Glieder du brauchst
 
 Du brauchst <InlineMath math="\tfrac{k(7k-1)}{2}>1{.}000" />, also <InlineMath math="k(7k-1)>2{.}000" />. Grob geschätzt gilt <InlineMath math="7k^2\approx2{.}000" />, also liegt <InlineMath math="k" /> bei etwa <InlineMath math="17" />. Prüfe die beiden Zahlen um diese Schätzung.
 
@@ -34,19 +46,21 @@ Das Diagramm zeigt die Summe der ersten <InlineMath math="k" /> Glieder rund um 
 
 Mit <InlineMath math="16" /> Gliedern reicht es nicht, mit <InlineMath math="17" /> Gliedern liegst du über <InlineMath math="1{.}000" />. Also **muss die Gliederzahl auf <InlineMath math="17" /> aufgerundet werden**.
 
-# Von der Gliederzahl zu n
+## Von der Gliederzahl zu n
 
 Die Summe <InlineMath math="S(n)" /> enthält das Glied Nummer <InlineMath math="17" /> erst, wenn <InlineMath math="n" /> mindestens so groß wie dieses Glied ist.
 
 <BlockMath math="u_{17}=7\cdot17-4=115" />
 
-Für <InlineMath math="n=114" /> zählen erst <InlineMath math="16" /> Glieder, also gilt <InlineMath math="S(114)=888" />. Für <InlineMath math="n=115" /> ist die Summe <InlineMath math="S(115)=1{.}003>1{.}000" />. **Gefragt ist <InlineMath math="n" />, nicht die Anzahl der Glieder**, die Antwort ist also <InlineMath math="115" />.
+Für <InlineMath math="n=114" /> zählen erst <InlineMath math="16" /> Glieder, also gilt <InlineMath math="S(114)=888" />. Für <InlineMath math="n=115" /> ist die Summe <InlineMath math="S(115)=1{.}003" /> und damit größer als <InlineMath math="1{.}000" />. **Gefragt ist <InlineMath math="n" />, nicht die Anzahl der Glieder**, die Antwort ist also <InlineMath math="115" />.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 - <InlineMath math="17" /> ist **die Anzahl der Glieder**, nicht der Wert von <InlineMath math="n" />.
 - <InlineMath math="87" /> entsteht, wenn der Faktor <InlineMath math="\tfrac12" /> in der Summenformel fehlt: <InlineMath math="k(7k-1)>1{.}000" /> liefert <InlineMath math="k=13" /> und <InlineMath math="u_{13}=87" />.
 - <InlineMath math="108" /> ist das Glied Nummer <InlineMath math="16" />, entstanden durch Abrunden von <InlineMath math="k" />, aber es gilt <InlineMath math="S(108)=888" />.
 - <InlineMath math="122" /> entsteht, wenn die Folge bei <InlineMath math="10" /> beginnt, denn dann ist das Glied Nummer <InlineMath math="17" /> gleich <InlineMath math="10+7\cdot16=122" />.
 
-Die kleinste positive ganze Zahl <InlineMath math="n" /> mit <InlineMath math="S(n)>1{.}000" /> ist also <InlineMath math="115" />.
+# Antwort
+
+**Die kleinste positive ganze Zahl mit <InlineMath math="S(n)>1{.}000" /> ist <InlineMath math="n=115" />**.

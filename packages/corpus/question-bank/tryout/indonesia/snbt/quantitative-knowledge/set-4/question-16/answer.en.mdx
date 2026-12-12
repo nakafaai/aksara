@@ -1,6 +1,22 @@
+# Given
+
+The circle <InlineMath math="L" /> has the equation below, and <InlineMath math="g" /> is an unknown straight line.
+
+<BlockMath math="x^2+y^2-4x+6y-12=0" />
+
+Statement (1) says that **<InlineMath math="g" /> passes through the point <InlineMath math="(5,1)" />**. Statement (2) says that **the slope of <InlineMath math="g" /> is negative**.
+
+# Asked
+
+Whether statement (1), statement (2), or both together are sufficient to guarantee that the line <InlineMath math="g" /> meets <InlineMath math="L" /> at two different points.
+
+# Solution
+
+> Information counts as sufficient only if every line that fits it gives the same answer. One line answering yes and another answering no already proves the information falls short.
+
 You need to decide whether the information always gives the same answer, yes or no. If one line still meets the circle at two points while another doesn't, the information isn't sufficient. Here's the plan: find the center and radius, check where the point <InlineMath math="(5,1)" /> sits, then **look at the tangent line at that point**.
 
-# Center and radius of the circle
+## Center and radius of the circle
 
 Complete the square in <InlineMath math="x" /> and in <InlineMath math="y" />.
 
@@ -9,11 +25,15 @@ x^2-4x+y^2+6y&=12\\
 (x-2)^2+(y+3)^2&=12+4+9=25
 \end{aligned}" />
 
-The center is <InlineMath math="M(2,-3)" /> and the radius is <InlineMath math="5" />. The point <InlineMath math="(5,1)" /> gives <InlineMath math="(5-2)^2+(1+3)^2=9+16=25" />, so **that point lies exactly on the circle**.
+The center is <InlineMath math="M(2,-3)" /> and the radius is <InlineMath math="5" />. Substitute the point <InlineMath math="(5,1)" /> into the completed-square form.
 
-# The tangent at that point
+<BlockMath math="(5-2)^2+(1+3)^2=9+16=25" />
 
-A line through a point on the circle meets the circle at two points, except the tangent at that point, which touches it only once. The tangent is **perpendicular to the radius** at the point of contact. The radius from <InlineMath math="M(2,-3)" /> to <InlineMath math="(5,1)" /> has slope <InlineMath math="\frac{1-(-3)}{5-2}=\frac43" />, so the tangent has slope <InlineMath math="-\frac34" />, because perpendicular slopes multiply to <InlineMath math="-1" />.
+The result equals the radius squared exactly, so **that point lies exactly on the circle**.
+
+## The tangent at that point
+
+A line through a point on the circle meets the circle at two points, except the tangent at that point, which touches it only once. The tangent is **perpendicular to the radius** at the point of contact. The radius from <InlineMath math="M(2,-3)" /> to <InlineMath math="(5,1)" /> has slope <InlineMath math="\tfrac43" />, so the tangent has slope <InlineMath math="-\frac34" />, because perpendicular slopes multiply to <InlineMath math="-1" />.
 
 <BlockMath math="\begin{aligned}
 y-1&=-\tfrac34(x-5)\\
@@ -23,15 +43,15 @@ y-1&=-\tfrac34(x-5)\\
 
 The distance equals the radius, so this line really only touches the circle.
 
-# Each statement alone
+## Each statement alone
 
-Statement (1) alone isn't sufficient. The tangent <InlineMath math="3x+4y-19=0" /> passes through <InlineMath math="(5,1)" /> but touches the circle at just one point, so the answer is no. The line <InlineMath math="y=1" /> also passes through <InlineMath math="(5,1)" /> and meets the circle at <InlineMath math="(5,1)" /> and <InlineMath math="(-1,1)" />, so the answer is yes. Passing through a point of the circle **doesn't guarantee two intersections**.
+Statement (1) alone isn't sufficient. The tangent found above passes through <InlineMath math="(5,1)" /> but touches the circle at just one point, so the answer is no. The line <InlineMath math="y=1" /> also passes through <InlineMath math="(5,1)" /> and meets the circle at <InlineMath math="(5,1)" /> and <InlineMath math="(-1,1)" />, so the answer is yes. Passing through a point of the circle **doesn't guarantee two intersections**.
 
-Statement (2) alone isn't sufficient either. The line <InlineMath math="x+y-20=0" /> has slope <InlineMath math="-1" /> and is <InlineMath math="\frac{21}{\sqrt2}" /> away from the center, more than <InlineMath math="5" />, so it misses the circle. A line with slope <InlineMath math="-1" /> through the center <InlineMath math="M" /> surely meets it at two points.
+Statement (2) alone isn't sufficient either. The line <InlineMath math="y=20-x" /> has slope <InlineMath math="-1" /> and is <InlineMath math="\frac{21}{\sqrt2}" /> away from the center, more than <InlineMath math="5" />, so it misses the circle. A line with slope <InlineMath math="-1" /> through the center <InlineMath math="M" /> surely meets it at two points.
 
-# Both statements together
+## Both statements together
 
-The tangent's slope is <InlineMath math="-\frac34" />, which is **negative too**. So the tangent satisfies both statements, and the answer for it is no. Meanwhile, the line through <InlineMath math="(5,1)" /> and <InlineMath math="(2,2)" /> has slope <InlineMath math="\frac{2-1}{2-5}=-\frac13" />, also negative. The point <InlineMath math="(2,2)" /> is on the circle, since <InlineMath math="0^2+5^2=25" />, so this line meets the circle at two different points and the answer is yes.
+The tangent's slope is <InlineMath math="-\frac34" />, which is **negative too**. So the tangent satisfies both statements, and the answer for it is no. Meanwhile, the line through <InlineMath math="(5,1)" /> and <InlineMath math="(2,2)" /> has slope <InlineMath math="-\tfrac13" />, also negative. The point <InlineMath math="(2,2)" /> is on the circle, since <InlineMath math="0^2+5^2=25" />, so this line meets the circle at two different points and the answer is yes.
 
 The figure below puts both lines on the circle. Both pass through <InlineMath math="(5,1)" /> and both have negative slope, but **the tangent only touches**, while the other line cuts the circle again at <InlineMath math="(2,2)" />.
 
@@ -66,6 +86,13 @@ The figure below puts both lines on the circle. Both pass through <InlineMath ma
   }}
 />
 
-Both lines satisfy statements (1) and (2), yet the answers differ. If you assume a point on the circle means two intersections, you'd pick statement (1) as sufficient. If you skip computing the tangent's slope, you'd think a negative slope rules out touching.
+Both lines in the figure satisfy statements (1) and (2), yet **the answers differ**, so even the two statements together aren't enough.
 
-So **statements (1) and (2) are not sufficient** to answer the question, even together.
+- The option that statement (1) alone is sufficient assumes every line through a point on the circle must cross it twice, but the tangent at <InlineMath math="(5,1)" /> only touches.
+- The option that statement (2) alone is sufficient forgets that a line with negative slope can lie far from the circle, like <InlineMath math="y=20-x" />.
+- The option that both statements together are sufficient comes from not computing the tangent's slope, so a negative slope seems to rule out touching.
+- The option that each statement alone is sufficient ignores that each statement already has one yes example and one no example.
+
+# Answer
+
+**Statements (1) and (2) are not sufficient, even together, because the tangent of slope <InlineMath math="-\tfrac34" /> at <InlineMath math="(5,1)" /> only touches the circle, while the line of slope <InlineMath math="-\tfrac13" /> through the same point cuts it at two points**.

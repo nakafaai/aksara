@@ -1,8 +1,37 @@
-# Zwei Änderungen zugleich
+# Gegeben
 
-Volumen und Temperatur ändern sich gleichzeitig, also nutzt du die allgemeine Gasgleichung <InlineMath math="\dfrac{p_1V_1}{T_1}=\dfrac{p_2V_2}{T_2}" />. Die Temperaturen müssen in **Kelvin** stehen, denn die Gasgesetze gelten für die absolute Temperatur: <InlineMath math="T_1=27+273=300\text{ K}" /> und <InlineMath math="T_2=127+273=400\text{ K}" />.
+Eine feste Gasmenge hat anfangs <InlineMath math="150\text{ kPa}" /> und <InlineMath math="27^\circ\text{C}" />. Sie wird **auf die Hälfte ihres Volumens zusammengedrückt** und gleichzeitig **auf <InlineMath math="127^\circ\text{C}" /> erwärmt**.
 
-Geh im Labor die Schritte vom Start über das Zusammendrücken bis zum Erwärmen durch. Das halbe Volumen verdoppelt den Druck, und das Erwärmen hebt ihn dann um das Verhältnis der Kelvintemperaturen.
+# Gesucht
+
+Der Enddruck des Gases.
+
+# Lösung
+
+Drück eine Fahrradpumpe mit verschlossenem Auslass zusammen, und der Griff drückt stärker zurück. Leg die Pumpe zusätzlich in die Sonne, und der Gegendruck wächst weiter. Hier **erhöhen beide Effekte den Druck**, also muss das Ergebnis deutlich über <InlineMath math="150\text{ kPa}" /> liegen.
+
+> Ändern sich Druck, Volumen und Temperatur zugleich, nimm die allgemeine Gasgleichung mit Temperaturen in Kelvin. Grad Celsius sind keine absoluten Temperaturen, also sind Verhältnisse daraus falsch.
+
+## Temperaturen in Kelvin
+
+Addiere zu jeder Celsiustemperatur <InlineMath math="273" />, denn **die Gasgesetze rechnen mit der absoluten Temperatur**.
+
+<BlockMath math="\begin{aligned}
+T_1 &= 27+273 = 300\text{ K}\\
+T_2 &= 127+273 = 400\text{ K}
+\end{aligned}" />
+
+## Enddruck aus der allgemeinen Gasgleichung
+
+Löse die allgemeine Gasgleichung nach <InlineMath math="p_2" /> auf, wobei <InlineMath math="V_2" /> die Hälfte von <InlineMath math="V_1" /> ist.
+
+<BlockMath math="\begin{aligned}
+\frac{p_1V_1}{T_1} &= \frac{p_2V_2}{T_2}\\
+p_2 &= p_1\cdot\frac{V_1}{V_2}\cdot\frac{T_2}{T_1}\\
+&= 150\times2\times\frac{400}{300} = 400\text{ kPa}
+\end{aligned}" />
+
+Geh im Labor die Schritte vom Start über das Zusammendrücken bis zum Erwärmen durch und beobachte den Druck nach jedem Schritt.
 
 <GasPistonLab
   title={<>Das Gas wird zusammengedrückt und erwärmt</>}
@@ -21,9 +50,9 @@ Geh im Labor die Schritte vom Start über das Zusammendrücken bis zum Erwärmen
   volumeRatio={0.5}
 />
 
-<BlockMath math="p_2=p_1\cdot\frac{V_1}{V_2}\cdot\frac{T_2}{T_1}=150\times2\times\frac{400}{300}=400\text{ kPa}" />
+Das Labor teilt die Änderung in **ein Zusammendrücken und danach ein Erwärmen**, also erscheint jeder Faktor der Gleichung als eigener Schritt.
 
-Nimm die beiden Änderungen nacheinander, dann siehst du jeden Faktor. Das Halbieren des Volumens bei <InlineMath math="300\text{ K}" /> verdoppelt den Druck auf <InlineMath math="300\text{ kPa}" />, danach multipliziert das Erwärmen von <InlineMath math="300" /> auf <InlineMath math="400\text{ K}" /> bei diesem Volumen ihn mit <InlineMath math="\tfrac43" />.
+Das Diagramm unten zeigt den Druck nach jedem Schritt. Vergleiche den Anstieg durch das Zusammendrücken mit dem Anstieg durch das Erwärmen.
 
 <Chart
   title={<>Der Druck nach jeder Änderung</>}
@@ -36,10 +65,14 @@ Nimm die beiden Änderungen nacheinander, dann siehst du jeden Faktor. Das Halbi
   valueLabel="Druck (kPa)"
 />
 
-Beide Änderungen erhöhen den Druck: Das Zusammendrücken verdoppelt ihn, das Erwärmen legt noch ein Drittel drauf. Der Enddruck des Gases beträgt also <InlineMath math="400\text{ kPa}" />.
+Das Halbieren des Volumens bei <InlineMath math="300\text{ K}" /> verdoppelt den Druck auf <InlineMath math="300\text{ kPa}" />. Das Erwärmen von <InlineMath math="300" /> auf <InlineMath math="400\text{ K}" /> bei diesem Volumen **legt dann noch ein Drittel drauf**, und es ergeben sich <InlineMath math="400\text{ kPa}" />.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit fehlendem Faktor oder Grad Celsius
 
 - <InlineMath math="200\text{ kPa}" /> berücksichtigt nur das Erwärmen und vergisst das Zusammendrücken.
 - <InlineMath math="100\text{ kPa}" /> dreht das Volumenverhältnis um, als ob ein kleineres Volumen den Druck senkte.
 - <InlineMath math="1410\text{ kPa}" /> rechnet mit Grad Celsius, doch **die Gasgesetze brauchen Kelvin**.
+
+# Antwort
+
+Der Enddruck des Gases beträgt **<InlineMath math="400\text{ kPa}" />, das Doppelte durch das Zusammendrücken und ein weiteres Drittel durch das Erwärmen**.

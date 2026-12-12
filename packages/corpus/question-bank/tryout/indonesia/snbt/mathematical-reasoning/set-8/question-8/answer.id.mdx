@@ -1,6 +1,16 @@
-Kamu mencari saat pertama **uang yang diterima panitia mencapai biaya produksi**, yaitu <InlineMath math="\text{Rp}100{.}000{.}000" />. Rencananya: hitung uang yang diterima panitia per tiket di setiap tahap, jumlahkan tahap demi tahap, lalu cari berapa tiket normal yang masih dibutuhkan.
+# Diketahui
 
-# Uang yang diterima per tiket
+Tiket terjual berurutan: <InlineMath math="150" /> early bird (<InlineMath math="\text{Rp}120{.}000" />), <InlineMath math="300" /> presale (<InlineMath math="\text{Rp}150{.}000" />), dan <InlineMath math="550" /> normal (<InlineMath math="\text{Rp}200{.}000" />). Untuk setiap tiket, **panitia menerima <InlineMath math="90\%" /> dari harga tahapnya** (tanpa dipengaruhi potongan maupun biaya layanan), dan **biaya produksi konser adalah <InlineMath math="\text{Rp}100{.}000{.}000" />**.
+
+# Ditanyakan
+
+Paling sedikit berapa tiket harus terjual agar total penerimaan panitia mencapai biaya produksi konser?
+
+# Penyelesaian
+
+> Hitung penerimaan bersih panitia (<InlineMath math="90\%" />) setelah dua tahap pertama habis terjual, lalu bagi sisa kekurangan biaya produksi dengan penerimaan per tiket normal dan bulatkan ke atas.
+
+## Uang yang diterima per tiket
 
 Panitia menerima <InlineMath math="90\%" /> dari harga tiket menurut tahapnya. Potongan dan biaya layanan menjadi urusan platform, jadi **keduanya tidak mengubah uang yang diterima panitia**.
 
@@ -10,7 +20,7 @@ Panitia menerima <InlineMath math="90\%" /> dari harga tiket menurut tahapnya. P
 \text{normal: } 90\%\cdot200{.}000&=180{.}000
 \end{aligned}" />
 
-# Jumlah setelah dua tahap pertama
+## Jumlah setelah dua tahap pertama
 
 Hitung dulu uang yang terkumpul ketika seluruh tiket early bird dan presale habis:
 
@@ -21,18 +31,24 @@ Hitung dulu uang yang terkumpul ketika seluruh tiket early bird dan presale habi
 
 Jumlah ini masih kurang dari <InlineMath math="100{.}000{.}000" />, jadi **titik balik modal ada di tahap normal**.
 
-# Tiket normal yang dibutuhkan
+## Tiket normal yang dibutuhkan
 
-Kekurangannya <InlineMath math="100{.}000{.}000-56{.}700{.}000=43{.}300{.}000" /> rupiah. Setiap tiket normal menambah <InlineMath math="180{.}000" /> rupiah, jadi banyak tiket normal <InlineMath math="k" /> harus memenuhi:
+Hitung kekurangan biaya produksi yang tersisa, lalu bagi dengan penerimaan <InlineMath math="180{.}000" /> rupiah per tiket normal untuk menemukan banyak tiket normal <InlineMath math="k" />.
 
 <BlockMath math="\begin{aligned}
+\text{kekurangan} &= 100{.}000{.}000-56{.}700{.}000=43{.}300{.}000 \\
 180{.}000k&\ge43{.}300{.}000\\
 k&\ge240\tfrac{5}{9}
 \end{aligned}" />
 
-Banyak tiket harus bulat, jadi **dibulatkan ke atas** menjadi <InlineMath math="k=241" />. Total tiket terjual <InlineMath math="450+241=691" />.
+Banyak tiket harus bulat, jadi **dibulatkan ke atas** menjadi <InlineMath math="k=241" />. Total tiket terjual <InlineMath math="450+241=691" />. Periksa kedua sisi batas pada tiket ke-<InlineMath math="690" /> dan ke-<InlineMath math="691" />.
 
-Coba cek kedua sisinya. Setelah <InlineMath math="690" /> tiket, panitia menerima <InlineMath math="56{.}700{.}000+240\cdot180{.}000=99{.}900{.}000" /> rupiah, masih kurang. Setelah <InlineMath math="691" /> tiket, panitia menerima <InlineMath math="56{.}700{.}000+241\cdot180{.}000=100{.}080{.}000" /> rupiah, sudah mencapai biaya produksi.
+<BlockMath math="\begin{aligned}
+690\text{ tiket} &: 56{.}700{.}000+240\cdot180{.}000=99{.}900{.}000 \\
+691\text{ tiket} &: 56{.}700{.}000+241\cdot180{.}000=100{.}080{.}000
+\end{aligned}" />
+
+Pada <InlineMath math="690" /> tiket penerimaan masih kurang <InlineMath math="\text{Rp}100{.}000" />, dan baru pada <InlineMath math="691" /> tiket biaya produksi tercapai.
 
 Grafik berikut mengikuti uang yang diterima panitia seiring tiket terjual. **Garisnya baru melewati garis biaya produksi di antara tiket ke-<InlineMath math="690" /> dan ke-<InlineMath math="691" />**, jauh di dalam tahap normal.
 
@@ -47,8 +63,16 @@ Grafik berikut mengikuti uang yang diterima panitia seiring tiket terjual. **Gar
   valueLabel="Uang (rupiah)"
 />
 
-# Jawaban yang sering keliru
+Kurva penerimaan tepat memotong garis <InlineMath math="\text{Rp}100{.}000{.}000" /> di langkah sempit antara titik <InlineMath math="690" /> tiket (<InlineMath math="\text{Rp}99{,}9" /> juta) dan <InlineMath math="691" /> tiket (<InlineMath math="\text{Rp}100{,}08" /> juta).
 
-Ada beberapa jalan pintas yang menghasilkan angka lain. Kalau bagian **sembilan puluh persen untuk panitia** terlupa, hasilnya <InlineMath math="635" /> tiket, karena <InlineMath math="63{.}000{.}000+185\cdot200{.}000=100{.}000{.}000" />. Kalau <InlineMath math="240\tfrac{5}{9}" /> dibulatkan ke bawah, hasilnya <InlineMath math="690" /> tiket, padahal uangnya belum cukup. Kalau potongan empat tiket ikut dikurangkan dari uang panitia, hasilnya terlalu besar, karena potongan itu ditanggung platform.
+## Jawaban yang sering keliru
 
-Jadi, paling sedikit <InlineMath math="691" /> tiket harus terjual.
+Ada beberapa jalan pintas yang menghasilkan angka lain. Kalau bagian **sembilan puluh persen untuk panitia** terlupa, titik balik modal keliru terbaca di <InlineMath math="635" /> tiket.
+
+<BlockMath math="63{.}000{.}000+185\cdot200{.}000=100{.}000{.}000" />
+
+Kalau <InlineMath math="240\tfrac{5}{9}" /> dibulatkan ke bawah, hasilnya <InlineMath math="690" /> tiket, padahal uangnya belum cukup. Kalau potongan empat tiket ikut dikurangkan dari uang panitia, hasilnya terlalu besar, karena potongan itu ditanggung platform.
+
+# Jawaban
+
+Paling sedikit **<InlineMath math="691" /> tiket** harus terjual agar pendapatan panitia menutup biaya produksi konser.

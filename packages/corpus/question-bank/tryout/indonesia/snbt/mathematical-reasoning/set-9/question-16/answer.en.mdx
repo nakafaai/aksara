@@ -1,6 +1,16 @@
-You're looking for the latest bedtime. Two averages matter: **the average effective sleep** sets how long the user must actually sleep, and **the average time awake** has to be added, because they're still lying in bed while awake. The plan: find both averages, add them to get the time in bed, then count back from 05:15. All times are in minutes.
+# Given
 
-# Average effective sleep
+On next Monday night, the user must **wake up at 05:15**. They want effective sleep at least equal to the recorded week's average effective sleep, and expect time awake to match that week's average time awake. All times below are in minutes.
+
+# Asked
+
+What is the latest bedtime that meets the user's goal?
+
+# Solution
+
+> Compute the weekly averages for effective sleep and time awake from the table, sum them to get required time in bed, then count backward across midnight from 05:15.
+
+## Average effective sleep
 
 Time in bed runs from bedtime to wake-up time, and if bedtime is before midnight, count up to 24:00 first. **Wednesday starts after midnight**, so 00:20 to 06:50 is only <InlineMath math="390" /> minutes. After taking off the time awake, the effective sleep each night is <InlineMath math="500" />, <InlineMath math="375" />, <InlineMath math="380" />, <InlineMath math="515" />, <InlineMath math="360" />, <InlineMath math="600" />, and <InlineMath math="560" />.
 
@@ -9,11 +19,11 @@ Time in bed runs from bedtime to wake-up time, and if bedtime is before midnight
 \text{average time awake} &= \frac{20+15+10+25+0+30+40}{7}=\frac{140}{7}=20
 \end{aligned}" />
 
-# Time in bed needed
+## Time in bed needed
 
 The user needs <InlineMath math="470" /> minutes of effective sleep and expects <InlineMath math="20" /> minutes awake, so **they need <InlineMath math="470+20=490" /> minutes in bed**, which is <InlineMath math="8" /> hours <InlineMath math="10" /> minutes.
 
-# Counting back from the wake-up time
+## Counting back from waking time
 
 From midnight to 05:15 there are <InlineMath math="5\times60+15=315" /> minutes. The rest has to come before midnight: <InlineMath math="490-315=175" /> minutes, or <InlineMath math="2" /> hours <InlineMath math="55" /> minutes. **Going back <InlineMath math="2" /> hours <InlineMath math="55" /> minutes from 24:00** gives 21:05.
 
@@ -31,7 +41,9 @@ The diagram below lays out that night from bedtime to wake-up. **The time before
     D -->|"minus 20 minutes awake"| E["Effective sleep 470 minutes"]`}
 />
 
-# The wrong options
+Following the chain backward confirms that subtracting <InlineMath math="175" /> minutes from midnight lands on 21:05 as the latest valid bedtime.
+
+## The wrong options
 
 Each other option **uses the wrong measure for how long to sleep** or forgets the time awake.
 
@@ -40,4 +52,6 @@ Each other option **uses the wrong measure for how long to sleep** or forgets th
 - 20:55 uses the <InlineMath math="8" />-hour target instead of the week's average, making <InlineMath math="480+20=500" /> minutes.
 - 21:25 forgets to add the time awake and only uses <InlineMath math="470" /> minutes.
 
-So the user has to go to bed by 21:05 at the latest.
+# Answer
+
+**The user must go to bed by 21:05 at the latest**.

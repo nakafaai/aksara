@@ -1,10 +1,26 @@
+# Given
+
+A player's score starts at <InlineMath math="0" /> and each win **adds only <InlineMath math="10" /> or <InlineMath math="14" />**, with no limit on how many wins of each type. The score never goes down.
+
+# Asked
+
+How many integers from <InlineMath math="1" /> to <InlineMath math="100" /> can never be a player's score.
+
+# Solution
+
+> The pattern of failing numbers for <InlineMath math="5" /> and <InlineMath math="7" /> only counts the even scores that fail, so the <InlineMath math="50" /> odd numbers have to be added separately.
+
 You're counting the numbers from <InlineMath math="1" /> to <InlineMath math="100" /> that can't be written as <InlineMath math="10a+14b" />, where <InlineMath math="a" /> and <InlineMath math="b" /> are whole numbers. The key is that <InlineMath math="10" /> and <InlineMath math="14" /> are **both even**. The plan: split odd and even scores, then turn the even scores into a smaller problem with <InlineMath math="5" /> and <InlineMath math="7" />.
 
-# Odd scores
+## Odd scores
 
-Every score has the form <InlineMath math="10a+14b=2(5a+7b)" />, so **every score is even**. That means none of the odd numbers from <InlineMath math="1" /> to <InlineMath math="100" /> can be a score. There are <InlineMath math="50" /> of them.
+A factor of <InlineMath math="2" /> comes out of every score.
 
-# Even scores
+<BlockMath math="10a+14b=2(5a+7b)" />
+
+So **every score is even**. That means none of the odd numbers from <InlineMath math="1" /> to <InlineMath math="100" /> can be a score. There are <InlineMath math="50" /> of them.
+
+## Even scores
 
 An even number <InlineMath math="2m" />, with <InlineMath math="1\le m\le50" />, is a score exactly when <InlineMath math="m=5a+7b" />. So you only need the values of <InlineMath math="m" /> that **can't be made from <InlineMath math="5" /> and <InlineMath math="7" />**.
 
@@ -18,9 +34,9 @@ Group the values of <InlineMath math="m" /> by their remainder when divided by <
 | <InlineMath math="3" /> | <InlineMath math="28" /> | <InlineMath math="3,\ 8,\ 13,\ 18,\ 23" /> |
 | <InlineMath math="4" /> | <InlineMath math="14" /> | <InlineMath math="4,\ 9" /> |
 
-That's <InlineMath math="4+1+5+2=12" /> values of <InlineMath math="m" /> that fail. The largest is <InlineMath math="23" />, which is still at most <InlineMath math="50" />, so **all twelve fall inside the range**. They match the even scores <InlineMath math="2,4,6,8,12,16,18,22,26,32,36,46" />.
+The last column holds <InlineMath math="4" />, <InlineMath math="1" />, <InlineMath math="5" />, and <InlineMath math="2" /> values, so <InlineMath math="12" /> values of <InlineMath math="m" /> fail. The largest is <InlineMath math="23" />, which is still at most <InlineMath math="50" />, so **all twelve fall inside the range**. They match the even scores <InlineMath math="2,4,6,8,12,16,18,22,26,32,36,46" />.
 
-The chart below splits the numbers <InlineMath math="1" /> to <InlineMath math="100" /> into three groups. The first two bars are impossible scores: **every odd number** and the <InlineMath math="12" /> even numbers whose half can't be made from <InlineMath math="5" /> and <InlineMath math="7" />.
+The chart below splits the numbers <InlineMath math="1" /> to <InlineMath math="100" /> into three groups.
 
 <Chart
   title={<>The numbers <InlineMath math="1" /> to <InlineMath math="100" /> by whether they can be a score</>}
@@ -31,12 +47,20 @@ The chart below splits the numbers <InlineMath math="1" /> to <InlineMath math="
   valueLabel="How many numbers"
 />
 
-# Adding up and checking
+The first two bars are the impossible scores, **every odd number** and the <InlineMath math="12" /> even numbers whose half can't be made from <InlineMath math="5" /> and <InlineMath math="7" />. The third bar, the <InlineMath math="38" /> even scores you can reach, stays out of the count.
+
+## Adding up and checking
+
+The impossible scores are all the odd numbers plus the even scores that fail.
 
 <BlockMath math="50+12=62" />
 
-Check the score <InlineMath math="46" />. Subtract <InlineMath math="14b" /> for <InlineMath math="b=0,1,2,3" />: what's left is <InlineMath math="46" />, <InlineMath math="32" />, <InlineMath math="18" />, and <InlineMath math="4" />, and none is a multiple of <InlineMath math="10" />. So <InlineMath math="46" /> really fails. On the other hand, <InlineMath math="48=2\cdot10+2\cdot14" /> works. The count of failing values of <InlineMath math="m" /> also matches the formula for two coprime numbers, <InlineMath math="\frac{(5-1)(7-1)}{2}=12" />.
+Check the score <InlineMath math="46" />. Subtract <InlineMath math="14b" /> for <InlineMath math="b=0,1,2,3" />: what's left is <InlineMath math="46" />, <InlineMath math="32" />, <InlineMath math="18" />, and <InlineMath math="4" />, and none is a multiple of <InlineMath math="10" />. So <InlineMath math="46" /> really fails. On the other hand, <InlineMath math="48=2\cdot10+2\cdot14" /> works. The count of failing values of <InlineMath math="m" /> also matches the formula for two coprime numbers.
+
+<BlockMath math="\frac{(5-1)(7-1)}{2}=\frac{4\cdot6}{2}=12" />
 
 The answer <InlineMath math="12" /> comes from **forgetting all the odd scores**. The answer <InlineMath math="50" /> comes from counting only the odd scores and assuming every even score is reachable.
 
-So there are <InlineMath math="62" /> whole numbers from <InlineMath math="1" /> to <InlineMath math="100" /> that can't be a score.
+# Answer
+
+**There are <InlineMath math="62" /> integers from <InlineMath math="1" /> to <InlineMath math="100" /> that can never be a player's score**.

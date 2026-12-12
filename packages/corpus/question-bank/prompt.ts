@@ -4,10 +4,8 @@ import { Array as Arr, Effect, FileSystem, Option, Path, Schema } from "effect";
 import { QuestionReadError } from "#corpus/question-bank/entries";
 import { itemVersions } from "#corpus/question-bank/item";
 import { setSourcePath } from "#corpus/question-bank/path";
-import {
-  type QuestionSet,
-  QuestionSourceSchema,
-} from "#corpus/question-bank/source";
+import type { QuestionSet } from "#corpus/question-bank/source";
+import { QuestionSourceSchema } from "#corpus/question-bank/source";
 
 /**
  * One task as a learner reads it in one language: the shared reading of its
@@ -55,7 +53,10 @@ export const readQuestionPrompts = Effect.fn(
     ({ language, path: prompt, reading, source }) =>
       Effect.gen(function* () {
         const stem = yield* read(prompt);
-        const shared = yield* Effect.forEach(Option.toArray(reading), read);
+        const shared = yield* reading.pipe(
+          Option.toArray,
+          Effect.forEach(read)
+        );
         return QuestionPromptSchema.make({
           language,
           path: prompt,

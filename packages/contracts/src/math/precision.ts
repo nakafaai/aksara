@@ -2,12 +2,13 @@ import { BigDecimal, Array as EffectArray, Record as Rec } from "effect";
 
 import type { PlanePoint, SpacePoint } from "#contracts/math/base";
 import type { AxisRange } from "#contracts/math/extent";
-import {
-  type AxisTraversal,
-  type InfinitePathKind,
-  infinitePathInterval,
+import type {
+  AxisTraversal,
+  InfinitePathKind,
 } from "#contracts/math/intersection";
-import { decimal, type ExactRatio, makeRatio } from "#contracts/math/rational";
+import { infinitePathInterval } from "#contracts/math/intersection";
+import type { ExactRatio } from "#contracts/math/rational";
+import { decimal, makeRatio } from "#contracts/math/rational";
 
 const FLOAT32_RESOLUTION = BigDecimal.fromStringUnsafe(
   "0.00000011920928955078125"
@@ -55,8 +56,9 @@ export function renderThreshold(
     extent = BigDecimal.max(extent, axisSpan(range));
   }
   for (const [left, right] of envelopePairs) {
-    const externalDelta = BigDecimal.abs(
-      BigDecimal.subtract(decimal(left), decimal(right))
+    const externalDelta = decimal(left).pipe(
+      BigDecimal.subtract(decimal(right)),
+      BigDecimal.abs
     );
     extent = BigDecimal.max(extent, externalDelta);
   }
@@ -85,9 +87,11 @@ export function axisEnvelopePairs(
 /** Subtracts two exact path parameters without dividing either ratio. */
 function ratioDifference(left: ExactRatio, right: ExactRatio) {
   return makeRatio(
-    BigDecimal.subtract(
-      BigDecimal.multiply(left.numerator, right.denominator),
-      BigDecimal.multiply(right.numerator, left.denominator)
+    left.numerator.pipe(
+      BigDecimal.multiply(right.denominator),
+      BigDecimal.subtract(
+        BigDecimal.multiply(right.numerator, left.denominator)
+      )
     ),
     BigDecimal.multiply(left.denominator, right.denominator)
   );
@@ -106,12 +110,13 @@ export function visiblePathResolvable(
   const parameterSpan = ratioDifference(interval.exit, interval.entry);
   let hasVisibleExtent = false;
   for (const axis of axes) {
-    const direction = BigDecimal.abs(
-      BigDecimal.subtract(decimal(axis.through), decimal(axis.start))
+    const direction = decimal(axis.through).pipe(
+      BigDecimal.subtract(decimal(axis.start)),
+      BigDecimal.abs
     );
-    const visibleNumerator = BigDecimal.multiply(
-      BigDecimal.abs(parameterSpan.numerator),
-      direction
+    const visibleNumerator = parameterSpan.numerator.pipe(
+      BigDecimal.abs,
+      BigDecimal.multiply(direction)
     );
     if (BigDecimal.isZero(visibleNumerator)) {
       continue;
@@ -162,17 +167,17 @@ export function polygonAltitudeUnresolved(
       z: BigDecimal.subtract(point.z, previous.z),
     };
     const cross = {
-      x: BigDecimal.subtract(
-        BigDecimal.multiply(baseline.y, offset.z),
-        BigDecimal.multiply(baseline.z, offset.y)
+      x: baseline.y.pipe(
+        BigDecimal.multiply(offset.z),
+        BigDecimal.subtract(BigDecimal.multiply(baseline.z, offset.y))
       ),
-      y: BigDecimal.subtract(
-        BigDecimal.multiply(baseline.z, offset.x),
-        BigDecimal.multiply(baseline.x, offset.z)
+      y: baseline.z.pipe(
+        BigDecimal.multiply(offset.x),
+        BigDecimal.subtract(BigDecimal.multiply(baseline.x, offset.z))
       ),
-      z: BigDecimal.subtract(
-        BigDecimal.multiply(baseline.x, offset.y),
-        BigDecimal.multiply(baseline.y, offset.x)
+      z: baseline.x.pipe(
+        BigDecimal.multiply(offset.y),
+        BigDecimal.subtract(BigDecimal.multiply(baseline.y, offset.x))
       ),
     };
     const crossSquared = BigDecimal.sumAll(
@@ -201,9 +206,9 @@ export function quadraticCurvatureUnresolved(
   domainSpan: BigDecimal.BigDecimal,
   threshold: RenderThreshold
 ) {
-  const curvature = BigDecimal.multiply(
-    BigDecimal.abs(decimal(coefficient)),
-    BigDecimal.multiply(domainSpan, domainSpan)
+  const curvature = decimal(coefficient).pipe(
+    BigDecimal.abs,
+    BigDecimal.multiply(BigDecimal.multiply(domainSpan, domainSpan))
   );
   return BigDecimal.isLessThan(curvature, BigDecimal.multiply(threshold, FOUR));
 }

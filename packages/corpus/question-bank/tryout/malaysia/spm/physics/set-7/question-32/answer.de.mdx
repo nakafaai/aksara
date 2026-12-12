@@ -1,0 +1,59 @@
+# Gegeben
+
+Die Legierung hat die **Dichte <InlineMath math="850\text{ kg m}^{-3}" />**, der Kanal ist <InlineMath math="4{,}0\text{ cm}" /> breit und <InlineMath math="1{,}0\text{ cm}" /> hoch. Auf <InlineMath math="10\text{ cm}" /> Länge wirkt ein **senkrechtes Feld von <InlineMath math="0{,}50\text{ T}" />**, und ein **Strom von <InlineMath math="500\text{ A}" /> fließt von Wand zu Wand quer durch die Flüssigkeit**. Nimm <InlineMath math="g=9{,}81\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Die Druckdifferenz der Pumpe, die Höhe der Legierungssäule, die sie in einem senkrechten Rohr trägt, und der Strom für eine Säule von <InlineMath math="4{,}5\text{ m}" />, wenn der Kanal <InlineMath math="2{,}0\text{ cm}" /> hoch wäre.
+
+# Lösung
+
+Stell dir die flüssige Legierung als Menge winziger Drähte vor, die quer im Kanal von Wand zu Wand liegen. Jeder führt Strom, und ein Strom im Magnetfeld **bekommt einen seitlichen Stoß**. Hier zeigt dieser Stoß entlang des Kanals, also wird die Flüssigkeit ganz ohne bewegte Teile geschoben.
+
+> Die Länge in <InlineMath math="F=BIL" /> ist die Strecke, die der Strom im Feld zurücklegt, hier die Kanalbreite, nicht die Länge des Feldbereichs.
+
+## Der Druck aus der magnetischen Kraft
+
+Die Kraft wirkt auf die Flüssigkeit im Kanal, also verteilt sie sich auf **den Querschnitt, durch den die Flüssigkeit strömt**, Breite mal Höhe:
+
+<BlockMath math="\begin{aligned}
+F&=BIw=0{,}50\times500\times0{,}040=10\text{ N}\\
+\Delta p&=\frac{F}{wh}=\frac{BI}{h}=\frac{0{,}50\times500}{0{,}010}=2{,}5\times10^{4}\text{ Pa}
+\end{aligned}" />
+
+Die Breite kürzt sich weg, also bleibt **nur die Kanalhöhe** unter dem Bruchstrich.
+
+## Die von der Pumpe getragene Säule
+
+Eine Säule der Legierung drückt an ihrem Fuß mit <InlineMath math="\rho gH" />, also trägt die Pumpe sie, solange **ihre Druckdifferenz diesem Wert gleicht**:
+
+<BlockMath math="H=\frac{\Delta p}{\rho g}=\frac{2{,}5\times10^{4}}{850\times9{,}81}=3{,}0\text{ m}" />
+
+## Der Strom für den höheren Kanal
+
+Das Diagramm unten zeigt die Säulenhöhe über dem Strom für beide Kanalhöhen. Achte darauf, welchen Strom jeder Kanal für eine Säule von <InlineMath math="4{,}5\text{ m}" /> braucht.
+
+<Chart
+  title={<>Gehaltene Säule gegen den Pumpenstrom</>}
+  description={<>Die Höhe wächst im gleichen Takt wie der Strom. Ein doppelt so hoher Kanal braucht für dieselbe Säule doppelt so viel Strom, also <InlineMath math="750\text{ A}" /> für <InlineMath math="4{,}5\text{ m}" /> im alten Kanal, aber <InlineMath math="1500\text{ A}" /> im neuen.</>}
+  categories={["0 A", "250 A", "500 A", "750 A", "1000 A", "1250 A", "1500 A"]}
+  series={[
+    { label: "Kanal 1,0 cm hoch", mark: "line", values: [0.0, 1.5, 3.0, 4.5, 6.0, 7.5, 8.99] },
+    { label: "Kanal 2,0 cm hoch", mark: "line", values: [0.0, 0.75, 1.5, 2.25, 3.0, 3.75, 4.5] },
+  ]}
+  valueLabel="Säulenhöhe (m)"
+/>
+
+Im höheren Kanal verteilt sich dieselbe Kraft auf **eine doppelt so große Fläche**, also muss sich der Strom verdoppeln. Löse die Druckformel nach dem Strom auf:
+
+<BlockMath math="I=\frac{\rho gHh}{B}=\frac{850\times9{,}81\times4{,}5\times0{,}020}{0{,}50}=1{,}50\times10^{3}\text{ A}" />
+
+## Antworten mit falscher Fläche oder Länge
+
+- Ein Druck von <InlineMath math="2{,}5\text{ kPa}" /> mit den daraus folgenden <InlineMath math="0{,}30\text{ m}" /> und <InlineMath math="7500\text{ A}" /> teilt durch **den Boden des Kanals** statt durch seinen Querschnitt.
+- Ein Druck von <InlineMath math="6{,}3\text{ kPa}" /> mit den daraus folgenden <InlineMath math="0{,}75\text{ m}" /> und <InlineMath math="3000\text{ A}" /> lässt den Strom die Höhe hinauf statt quer über die Breite fließen.
+- Ein Strom von <InlineMath math="750\text{ A}" /> behält die alte Kanalhöhe und vergisst, dass <InlineMath math="h" /> in <InlineMath math="\Delta p=BI/h" /> steht.
+
+# Antwort
+
+Die Pumpe erzeugt **<InlineMath math="25\text{ kPa}" />, genug für eine Legierungssäule von <InlineMath math="3{,}0\text{ m}" />, und ein Kanal von <InlineMath math="2{,}0\text{ cm}" /> Höhe braucht <InlineMath math="1500\text{ A}" />** für eine Säule von <InlineMath math="4{,}5\text{ m}" />.

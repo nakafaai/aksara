@@ -68,7 +68,7 @@ export function usesBunAlias(
       const name = match[1] ?? match[2];
       if (
         name !== undefined &&
-        Option.contains(HashMap.get(environment, name), "bun")
+        environment.pipe(HashMap.get(name), Option.contains("bun"))
       ) {
         return true;
       }

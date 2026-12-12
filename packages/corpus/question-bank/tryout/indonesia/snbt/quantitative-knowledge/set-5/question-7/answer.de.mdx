@@ -1,14 +1,24 @@
+# Gegeben
+
+Das Dreieck <InlineMath math="ABC" /> ist gleichseitig mit der Seite <InlineMath math="6\text{ cm}" />. Drei Kreise haben ihre Mittelpunkte in <InlineMath math="A" />, <InlineMath math="B" /> und <InlineMath math="C" />, jeder mit Radius <InlineMath math="6\text{ cm}" />, also **ist jeder Radius so lang wie die Dreiecksseite**.
+
+# Gesucht
+
+Der Flächeninhalt des Bereichs, der in allen drei Kreisen zugleich liegt.
+
+# Lösung
+
+> Ist der Radius so lang wie die Seite eines gleichseitigen Dreiecks, geht jeder Kreis durch die beiden anderen Ecken, und der gemeinsame Bereich ist immer das Dreieck mit drei gleichen angesetzten Kreisabschnitten.
+
 Gesucht ist der Flächeninhalt des Bereichs, der in allen drei Kreisen zugleich liegt. Der Plan: Erkenne zuerst die Form dieses Bereichs und zerlege ihn dann in **Teile, deren Flächen leicht zu berechnen sind**: ein Dreieck und einige Kreisabschnitte (die Fläche zwischen einem Bogen und seiner Sehne).
 
-# Die Form der Schnittfläche
+## Die Form der Schnittfläche
 
-Jeder Radius ist so lang wie eine Dreiecksseite, also geht der Kreis um <InlineMath math="A" /> durch <InlineMath math="B" /> und <InlineMath math="C" />, und bei den anderen beiden Kreisen ist es genauso. Das Dreieck <InlineMath math="ABC" /> liegt ganz in allen drei Kreisen. Jenseits der Seite <InlineMath math="BC" /> wird der Bereich vom Bogen <InlineMath math="BC" /> des Kreises um <InlineMath math="A" /> begrenzt. Jeder Punkt dieses Bogens ist höchstens <InlineMath math="6\text{ cm}" /> von <InlineMath math="B" /> und von <InlineMath math="C" /> entfernt, also liegt der Abschnitt jenseits von <InlineMath math="BC" /> auch in den anderen beiden Kreisen. Damit **besteht die Schnittfläche aus dem Dreieck <InlineMath math="ABC" /> und <InlineMath math="3" /> gleich großen Kreisabschnitten**.
+Jeder Radius ist so lang wie eine Dreiecksseite, also geht der Kreis um <InlineMath math="A" /> durch <InlineMath math="B" /> und <InlineMath math="C" />, und bei den anderen beiden Kreisen ist es genauso. Das Dreieck <InlineMath math="ABC" /> liegt ganz in allen drei Kreisen.
 
-# Die Fläche eines Kreisabschnitts
+Jenseits der Seite <InlineMath math="BC" /> wird der Bereich vom Bogen <InlineMath math="BC" /> des Kreises um <InlineMath math="A" /> begrenzt. Jeder Punkt dieses Bogens ist höchstens <InlineMath math="6\text{ cm}" /> von <InlineMath math="B" /> und von <InlineMath math="C" /> entfernt, also liegt der Abschnitt jenseits von <InlineMath math="BC" /> auch in den anderen beiden Kreisen. Damit **besteht die Schnittfläche aus dem Dreieck <InlineMath math="ABC" /> und <InlineMath math="3" /> gleich großen Kreisabschnitten**.
 
-Der Abschnitt jenseits der Seite <InlineMath math="BC" /> ist der Kreissektor um <InlineMath math="A" /> minus das Dreieck <InlineMath math="ABC" />. Der Sektorwinkel ist der Winkel im gleichseitigen Dreieck, also <InlineMath math="60^\circ" />, und damit **ist der Sektor ein Sechstel des Kreises**.
-
-Die Abbildung zeigt diesen Bereich. Sein Rand besteht aus drei Bögen, jeder vom Kreis um die gegenüberliegende Ecke, also ist **der Bereich das Dreieck in der Mitte plus drei gleiche Kreisabschnitte**.
+Die folgende Abbildung ist die Abbildung aus der Aufgabe, ergänzt um die Antwort. Der Rand des Bereichs besteht aus drei Bögen, jeder vom Kreis um die gegenüberliegende Ecke.
 
 <MathVisual
   title={<>Der Bereich innerhalb aller drei Kreise</>}
@@ -43,13 +53,19 @@ Die Abbildung zeigt diesen Bereich. Sein Rand besteht aus drei Bögen, jeder vom
   }}
 />
 
+Der Antwortbogen jenseits der Seite <InlineMath math="BC" /> hat seinen Mittelpunkt in <InlineMath math="A" />, die anderen beiden Bögen in <InlineMath math="B" /> und <InlineMath math="C" />. Die drei Abschnitte sind gleich, also **brauchst du nur die Fläche eines Abschnitts** und nimmst sie dann dreimal. Beide Flächen aus der Abbildung berechnet der nächste Schritt.
+
+## Die Fläche eines Kreisabschnitts
+
+Der Abschnitt jenseits der Seite <InlineMath math="BC" /> ist der Kreissektor um <InlineMath math="A" /> minus das Dreieck <InlineMath math="ABC" />. Der Sektorwinkel ist der Winkel im gleichseitigen Dreieck, also <InlineMath math="60^\circ" />, und damit **ist der Sektor ein Sechstel des Kreises**.
+
 <BlockMath math="\begin{aligned}
 A_{\text{Sektor}}&=\tfrac{60}{360}\cdot\pi\cdot6^2=6\pi\\
 A_{\text{Dreieck}}&=\tfrac{\sqrt3}{4}\cdot6^2=9\sqrt3\\
 A_{\text{Abschnitt}}&=6\pi-9\sqrt3
 \end{aligned}" />
 
-# Die Fläche des ganzen Bereichs
+## Die Fläche des ganzen Bereichs
 
 **Addiere das Dreieck und die <InlineMath math="3" /> Abschnitte**.
 
@@ -59,7 +75,7 @@ A&=9\sqrt3+3\left(6\pi-9\sqrt3\right)\\
 &=18\pi-18\sqrt3
 \end{aligned}" />
 
-# Probe auf einem zweiten Weg
+## Probe auf einem zweiten Weg
 
 Die <InlineMath math="3" /> Sektoren mit <InlineMath math="60^\circ" /> um <InlineMath math="A" />, <InlineMath math="B" /> und <InlineMath math="C" /> überdecken denselben Bereich. Jeder Sektor enthält das Dreieck <InlineMath math="ABC" />, also **wird das Dreieck <InlineMath math="3" />-mal gezählt** und muss <InlineMath math="2" />-mal abgezogen werden.
 
@@ -67,11 +83,13 @@ Die <InlineMath math="3" /> Sektoren mit <InlineMath math="60^\circ" /> um <Inli
 
 Das Ergebnis stimmt überein. Der Wert ist ungefähr <InlineMath math="56{,}5-31{,}2=25{,}3" /> und damit größer als die Dreiecksfläche <InlineMath math="9\sqrt3\approx15{,}6" />. Das passt, denn der Bereich enthält das Dreieck.
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 - <InlineMath math="\left(18\pi-27\sqrt3\right)\text{ cm}^2" /> addiert nur die <InlineMath math="3" /> Abschnitte und **vergisst das Dreieck in der Mitte**.
 - <InlineMath math="\left(18\pi-9\sqrt3\right)\text{ cm}^2" /> zieht das Dreieck nur einmal von den <InlineMath math="3" /> Sektoren ab, obwohl es <InlineMath math="3" />-mal gezählt wurde.
 - <InlineMath math="18\pi\text{ cm}^2" /> addiert nur die <InlineMath math="3" /> Sektoren, ohne die Überlappung abzuziehen.
 - <InlineMath math="\left(36\pi-18\sqrt3\right)\text{ cm}^2" /> benutzt den Sektorwinkel <InlineMath math="120^\circ" />, aber der Winkel im gleichseitigen Dreieck ist <InlineMath math="60^\circ" />.
 
-Der Flächeninhalt des Bereichs in allen drei Kreisen ist also <InlineMath math="\left(18\pi-18\sqrt3\right)\text{ cm}^2" />.
+# Antwort
+
+**Der Flächeninhalt des Bereichs in allen drei Kreisen ist <InlineMath math="\left(18\pi-18\sqrt3\right)\text{ cm}^2" />**.

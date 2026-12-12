@@ -1,28 +1,59 @@
-# Extend each trend one step down, then check what a trend cannot change
+# Given
 
-Down Group 1, each atom gains a filled shell, so the radius grows and the valence electron is held more weakly. **Some properties follow that trend, but the pH of a fully ionised alkali does not**.
+**<InlineMath math="0.620\text{ g}" /> of sodium oxide** and **<InlineMath math="0.400\text{ g}" /> of sulfur trioxide** are each added to water, giving sodium hydroxide and sulfuric acid. The two solutions are mixed and **made up to <InlineMath math="500\text{ cm}^3" />**. <InlineMath math="A_r" />: O <InlineMath math="16" />, Na <InlineMath math="23" />, S <InlineMath math="32" />, and <InlineMath math="\log2=0.30" />.
+
+# Asked
+
+The amounts of sodium hydroxide and sulfuric acid formed, and the pH of the final solution.
+
+# Solution
+
+Think of twenty hungry guests and five plates that each feed two people. Ten guests eat and ten stay hungry. A sulfuric acid molecule is one of those plates, because **each acid molecule neutralises two hydroxide ions**, and the hydroxide ions left hungry decide the pH.
+
+> The pH comes from the concentration of the ion left in excess, so divide the leftover moles by the final volume before you take the logarithm.
+
+## Two oxides with opposite natures
+
+Sodium oxide is a basic oxide and sulfur trioxide is an acidic oxide. **Each sodium oxide gives two sodium hydroxide**, because it carries two sodium ions, while each sulfur trioxide gives one sulfuric acid:
+
+<BlockMath math="\begin{aligned}
+n(\text{NaOH})&=2\times\frac{0.620}{62}=0.0200\text{ mol}\\
+n(\text{H}_2\text{SO}_4)&=\frac{0.400}{80}=0.00500\text{ mol}
+\end{aligned}" />
+
+The alkali holds <InlineMath math="0.0200\text{ mol}" /> of hydroxide ions, while the acid can supply only <InlineMath math="0.0100\text{ mol}" /> of hydrogen ions.
+
+## What the acid leaves behind
+
+The chart follows the pH as the sulfuric acid joins the alkali in four equal steps. Watch the last point, where all the acid has been added.
 
 <Chart
-  title={<>Properties of the First Three Group 1 Metals</>}
-  bars="apart"
-  categories={["Lithium", "Sodium", "Potassium"]}
+  title={<>pH as the sulfuric acid joins the alkali</>}
+  description={<>Each step adds a quarter of the acid to the <InlineMath math="500\text{ cm}^3" /> of alkali. The pH falls from <InlineMath math="12.6" /> but never reaches neutral, because the acid can take only half of the hydroxide.</>}
+  categories={["0 mmol", "1.25 mmol", "2.50 mmol", "3.75 mmol", "5.00 mmol"]}
   series={[
-    { label: "Melting point (°C)", mark: "bar", values: [181, 98, 63] },
-    { label: "Atomic radius (pm)", mark: "bar", values: [152, 186, 227] },
+    { label: "pH", mark: "line", values: [12.6, 12.54, 12.48, 12.4, 12.3] },
   ]}
-  valueLabel="Melting point (°C) and radius (pm)"
-  description={<>Lithium: melting point <InlineMath math="181^\circ\text{C}" />, radius <InlineMath math="152" /> pm. Sodium: <InlineMath math="98^\circ\text{C}" />, <InlineMath math="186" /> pm. Potassium: <InlineMath math="63^\circ\text{C}" />, <InlineMath math="227" /> pm.</>}
+  valueLabel="pH"
 />
 
-- I is correct: X is larger than potassium, so it loses its valence electron more easily and reacts more vigorously.
-- II is wrong: the melting point falls from <InlineMath math="181" /> to <InlineMath math="98" /> to <InlineMath math="63^\circ\text{C}" />, so X melts below potassium.
-- III is wrong: XOH is a strong alkali that ionises completely, so <InlineMath math="[\text{OH}^-] = 0.01\text{ mol dm}^{-3}" />, <InlineMath math="\text{pOH} = 2" /> and the pH is <InlineMath math="14 - 2 = 12" />, not <InlineMath math="13" />. A more reactive metal does not make a stronger alkali once both ionise completely.
-- IV is correct: X has one more occupied shell than potassium.
+The pH falls from <InlineMath math="12.6" /> but **never reaches neutral**, because the acid removes only half of the hydroxide. Work with the leftover in the full <InlineMath math="500\text{ cm}^3" />:
 
-So I and IV are correct.
+<BlockMath math="\begin{aligned}
+n(\text{OH}^-)'&=0.0200-2\times0.00500=0.0100\text{ mol}\\
+[\text{OH}^-]&=\frac{0.0100}{0.500}=0.0200\text{ mol dm}^{-3}\\
+\text{pOH}&=-\log0.0200=2-\log2=1.70\\
+\text{pH}&=14-1.70=12.3
+\end{aligned}" />
 
-# Why the other options are wrong
+A strongly alkaline pH fits, since twice as much hydroxide went in as the acid could cancel.
 
-- I and II only accepts II, **extending the melting point trend the wrong way**.
-- II and III only rejects the two statements that follow from the larger radius.
-- I, III and IV only accepts III, using the pH of a <InlineMath math="0.1\text{ mol dm}^{-3}" /> alkali for a solution ten times more dilute.
+## Where the pH goes astray
+
+- <InlineMath math="0.0100\text{ mol}" /> with pH <InlineMath math="7.0" /> gives **one sodium hydroxide per sodium oxide**, so the acid would cancel the alkali exactly.
+- pH <InlineMath math="12.6" /> **leaves out the acid** and is the pH of the sodium hydroxide alone in <InlineMath math="500\text{ cm}^3" />.
+- pH <InlineMath math="12.5" /> lets **each sulfuric acid take only one hydroxide ion**, so too much alkali seems to remain.
+
+# Answer
+
+The oxides give **<InlineMath math="0.0200\text{ mol}" /> of sodium hydroxide** and **<InlineMath math="0.00500\text{ mol}" /> of sulfuric acid**, and the final solution has **a pH of <InlineMath math="12.3" />**.

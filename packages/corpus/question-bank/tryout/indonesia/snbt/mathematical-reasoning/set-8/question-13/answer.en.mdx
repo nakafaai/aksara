@@ -1,13 +1,25 @@
-Citra's share is worked out section by section, so you need to know **who is in the car on each section of road**, morning and evening. Here's the plan: find the fuel cost per kilometre, work out Citra's morning share, then redo the evening share with Budi missing.
+# Given
 
-# Fuel cost per kilometre
+Pak Andi drives from km <InlineMath math="0" /> to the office at km <InlineMath math="60" />. Budi boards at km <InlineMath math="12" />, Citra at km <InlineMath math="24" />, and Dewi at km <InlineMath math="48" />. The **toll road** from km <InlineMath math="24" /> to km <InlineMath math="48" /> costs <InlineMath math="\text{Rp}24{,}000" /> each way, and fuel costs <InlineMath math="\text{Rp}13{,}000" /> per litre for <InlineMath math="10\text{ km}" />.
+
+Each section's fuel cost and the toll fee are split evenly among everyone in the car including Pak Andi. On Friday, all four ride together in the morning, then in the evening **Budi goes home on his own** while the other three ride back together.
+
+# Asked
+
+What is Citra's total share for the round trip on that Friday?
+
+# Solution
+
+> Work out the fuel cost per kilometre first, add Citra's morning shares across her road sections, then recompute those same sections for the evening return without Budi.
+
+## Fuel cost per kilometre
 
 One litre of fuel lasts <InlineMath math="10\text{ km}" />, so **fuel costs** <InlineMath math="\tfrac{13{,}000}{10}=1{,}300" /> rupiah per kilometre. Citra only rides from km <InlineMath math="24" /> to km <InlineMath math="60" />. The sections she covers are:
 
 - The toll road from km <InlineMath math="24" /> to km <InlineMath math="48" />: <InlineMath math="24\cdot1{,}300=31{,}200" /> rupiah of fuel plus the toll of <InlineMath math="24{,}000" /> rupiah.
 - Km <InlineMath math="48" /> to km <InlineMath math="60" />: <InlineMath math="12\cdot1{,}300=15{,}600" /> rupiah of fuel.
 
-# Citra's morning share
+## Morning share for Citra
 
 In the morning, Pak Andi, Budi and Citra are on the toll road. After km <InlineMath math="48" />, Dewi joins, so **the last section is split four ways**.
 
@@ -16,7 +28,7 @@ In the morning, Pak Andi, Budi and Citra are on the toll road. After km <InlineM
 &=10{,}400+8{,}000+3{,}900=22{,}300
 \end{aligned}" />
 
-# Citra's evening share
+## Evening share for Citra
 
 In the evening Budi isn't there, so **each section is split among fewer people**. From km <InlineMath math="60" /> to km <InlineMath math="48" />, the car holds Pak Andi, Citra and Dewi. On the toll road only Pak Andi and Citra are left, because Dewi got out at km <InlineMath math="48" />.
 
@@ -25,9 +37,15 @@ In the evening Budi isn't there, so **each section is split among fewer people**
 &=5{,}200+15{,}600+12{,}000=32{,}800
 \end{aligned}" />
 
-The total for Friday is <InlineMath math="22{,}300+32{,}800=55{,}100" /> rupiah.
+The total for Friday is <InlineMath math="22{,}300+32{,}800=55{,}100" /> rupiah. Check it against the whole evening cost (Dewi pays <InlineMath math="5{,}200" />, Citra pays <InlineMath math="32{,}800" />, and Pak Andi pays the rest including <InlineMath math="24\text{ km}" /> alone to his home):
 
-Check it with the whole evening cost, <InlineMath math="60\cdot1{,}300+24{,}000=102{,}000" /> rupiah. Dewi pays <InlineMath math="5{,}200" />, Citra <InlineMath math="32{,}800" />, and Pak Andi the rest: <InlineMath math="5{,}200+15{,}600+12{,}000" /> up to km <InlineMath math="24" />, then <InlineMath math="24\cdot1{,}300=31{,}200" /> alone to his home, so <InlineMath math="64{,}000" />. That adds up to <InlineMath math="5{,}200+32{,}800+64{,}000=102{,}000" />, a match.
+<BlockMath math="\begin{aligned}
+\text{evening total}&=60\cdot1{,}300+24{,}000=102{,}000\\
+\text{Andi's share}&=5{,}200+15{,}600+12{,}000+24\cdot1{,}300=64{,}000\\
+\text{sum}&=5{,}200+32{,}800+64{,}000=102{,}000
+\end{aligned}" />
+
+All three shares add up cleanly to the full evening trip cost.
 
 The chart below compares Citra's share on each section of road, morning and evening. **Every evening bar is taller**, because without Budi the same cost is split among fewer people.
 
@@ -43,7 +61,9 @@ The chart below compares Citra's share on each section of road, morning and even
   valueLabel="Citra's share (rupiah)"
 />
 
-# The wrong options
+The biggest jump happens on the toll-road fuel and toll fee, where the split drops from three people to two and adds <InlineMath math="\text{Rp}10{,}500" /> to Citra's evening bill.
+
+## The wrong options
 
 Each other option **forgets to update one part of the evening**.
 
@@ -52,4 +72,6 @@ Each other option **forgets to update one part of the evening**.
 - <InlineMath math="\text{Rp}51{,}100" /> still splits the toll three ways.
 - <InlineMath math="\text{Rp}53{,}800" /> still splits the fuel from km <InlineMath math="48" /> to km <InlineMath math="60" /> four ways.
 
-So Citra's total share for that Friday is <InlineMath math="\text{Rp}55{,}100" />.
+# Answer
+
+**Citra's total share for the Friday round trip is <InlineMath math="\text{Rp}55{,}100" />**.

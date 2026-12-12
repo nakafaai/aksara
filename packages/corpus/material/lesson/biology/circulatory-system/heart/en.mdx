@@ -1,0 +1,200 @@
+export const metadata = {
+  title: "Heart and Circulation",
+  description:
+    "Compare open, single and double circulation, follow blood through the four chambers of the heart, read one cardiac cycle, and calculate cardiac output.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Transport in Humans and Animals",
+};
+
+## Open and Closed Systems
+
+Every cell needs oxygen and food, yet only very small animals can rely on diffusion alone. Larger animals pump a fluid around the body. In an **open circulatory system**, as in insects, the fluid washes over the organs directly. In a **closed circulatory system**, blood stays inside vessels all the way.
+
+The blood itself is covered in [blood and blood groups](/en/subjects/biology/circulatory-system/blood-and-blood-groups), and its vessels in [blood vessels and lymph](/en/subjects/biology/circulatory-system/blood-vessels-and-lymph). Closed systems differ in how often blood passes through the heart on one trip around the body:
+
+| Animal | Type of system | Features |
+| :--- | :--- | :--- |
+| Insects | Open | Haemolymph bathes organs directly in the haemocoel |
+| Fish | Closed, single circulation | Two-chambered heart, blood passes heart once per loop |
+| Amphibians | Closed, incomplete double circulation | Three-chambered heart, partial mixing in the ventricle |
+| Humans | Closed, complete double circulation | Four-chambered heart, oxygenated and deoxygenated stay separate |
+
+In a fish, blood leaves the gills at low pressure and creeps on to the body. Mammals return blood to the heart after the lungs, so the heart pumps it a second time and it reaches the tissues fast and at high pressure. That is **double circulation**.
+
+> In double circulation, blood passes through the heart twice on every trip around the body, once on its way to the lungs and once on its way to the rest of the body.
+
+## Inside the Human Heart
+
+The human heart is a muscular pump with **four chambers**. The two atria receive blood and the two ventricles pump it out. The right side handles deoxygenated blood from the body, the left side handles oxygenated blood from the lungs, and a wall called the **septum** keeps them apart.
+
+Follow one trip. Blood from the body enters the right atrium through the vena cava, passes the tricuspid valve into the right ventricle and leaves through the pulmonary artery to the lungs. It returns through the pulmonary vein to the left atrium, passes the bicuspid valve into the left ventricle and leaves through the **aorta**.
+
+The left ventricle has the thickest wall because it pumps blood all around the body, while the right ventricle only pushes blood to the nearby lungs. Valves keep the flow going one way, and the **sinoatrial node**, the heart's own pacemaker, starts every beat.
+
+## The Cardiac Cycle
+
+Each heartbeat is one **cardiac cycle**. The atria contract first, then the ventricles contract in systole, and then the whole heart relaxes and refills in diastole.
+
+### Volumes in One Beat
+
+In the model, the left ventricle fills to <InlineMath math="120\text{ mL}" /> and empties to <InlineMath math="50\text{ mL}" /> on each beat. Play it and watch the volume and pressure readouts through the three phases.
+
+<HeartCycleLab
+  title={<>Beating Heart Cycle and Cardiac Output</>}
+  description={
+    <>
+      A heart beating at <InlineMath math="72" /> beats a minute fills the left
+      ventricle to <InlineMath math="120\text{ mL}" /> and empties to{" "}
+      <InlineMath math="50\text{ mL}" /> each beat.
+    </>
+  }
+  labels={{
+    aorta: <>Aortic pressure</>,
+    output: <>Cardiac output</>,
+    phase: <>Phase</>,
+    phases: {
+      atrial: <>Atrial systole</>,
+      diastole: <>Diastole</>,
+      ventricular: <>Ventricular systole</>,
+    },
+    pressure: <>Left ventricular pressure</>,
+    rate: "Heart rate",
+    stroke: <>Stroke volume</>,
+    view: "A human heart cut open from the front",
+    volume: <>Left ventricular volume</>,
+  }}
+  rate={72}
+  volumes={{ endDiastolic: 120, endSystolic: 50 }}
+/>
+
+The difference between the full and the emptied ventricle is the **stroke volume**. Multiplying it by the heart rate gives the cardiac output, the volume the heart pumps each minute:
+
+<BlockMath math="\text{Cardiac output} = \text{stroke volume} \times \text{heart rate}" />
+
+<MathContainer>
+<BlockMath math="\text{Stroke volume} = 120 - 50 = 70\text{ mL}" />
+<BlockMath math="70\text{ mL} \times 72\text{ min}^{-1} = 5{,}040\text{ mL min}^{-1} \approx 5.0\text{ L min}^{-1}" />
+</MathContainer>
+
+That is close to the whole blood volume of an adult, pumped round the body every minute at rest.
+
+### Pressures and Valves
+
+The graph follows the pressure in the left ventricle, the aorta and the left atrium through one beat. Slide the time marker and compare the ventricle curve with the aorta curve.
+
+<MathVisual
+  title={<>Pressures in One Cardiac Cycle</>}
+  description={
+    <>
+      Pressure model in units of <InlineMath math="2\text{ kPa}" /> against time
+      in <InlineMath math="0.1" /> second steps across one beat.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 8 }, y: { min: 0, max: 9 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 8, value: 3, step: 0.1, label: "s" },
+    ],
+    objects: [
+      { id: "ventricle", kind: "function", appearance: "primary", formula: "0.4 + 7.6exp(-((x - 3)/1.3)^4)", domain: { min: 0, max: 8 } },
+      { id: "aorta", kind: "function", appearance: "secondary", formula: "5.3 + 2.7exp(-((x - 3.2)/1.8)^2)", domain: { min: 0, max: 8 } },
+      { id: "atrium", kind: "function", appearance: "reference", formula: "0.3 + 0.5exp(-((x - 0.6)/0.4)^2)", domain: { min: 0, max: 8 } },
+      { id: "now", kind: "marker", x: "s", y: "0.4 + 7.6exp(-((s - 3)/1.3)^4)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "ventricle", formula: "2(0.4 + 7.6exp(-((s - 3)/1.3)^4))" },
+      { key: "aorta", formula: "2(5.3 + 2.7exp(-((s - 3.2)/1.8)^2))" },
+    ],
+  }}
+  labels={{
+    s: <>Time <InlineMath math="s" /> in tenths of a second</>,
+    ventricle: <>Left ventricular pressure in kPa</>,
+    aorta: <>Aortic pressure in kPa</>,
+  }}
+/>
+
+When ventricular pressure rises above atrial pressure, the bicuspid and tricuspid valves snap shut and make the first heart sound, **lub**. When the ventricles relax and their pressure falls below that of the aorta, the semilunar valves close and make the second sound, **dub**.
+
+## Heart Rate and Fitness
+
+**Cardiac output** depends on two settings at once, the stroke volume and the heart rate. Set both in the graph below, then check the output in cubic decimetres a minute.
+
+<MathVisual
+  title={<>Cardiac Output for a Stroke Volume and Heart Rate</>}
+  description={
+    <>
+      Cardiac output <InlineMath math="\dfrac{ah}{100}" /> in{" "}
+      <InlineMath math="\text{dm}^3\text{ min}^{-1}" /> against heart rate{" "}
+      <InlineMath math="h" /> (tens per minute) and stroke volume{" "}
+      <InlineMath math="a" /> (<InlineMath math="\text{cm}^3" />).
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 20 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 50, max: 100, value: 70, step: 5, label: "a" },
+      { name: "h", min: 5, max: 20, value: 7.2, step: 0.1, label: "h" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "a x/100", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "h", y: "a h/100", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "output", formula: "a h/100" },
+    ],
+  }}
+  labels={{
+    a: <>Stroke volume <InlineMath math="a" /></>,
+    h: <>Heart rate <InlineMath math="h" /> in tens a minute</>,
+    output: <>Cardiac output in cubic decimetres a minute</>,
+  }}
+/>
+
+A trained athlete's heart pushes out a larger stroke volume, about <InlineMath math="100\text{ cm}^3" />, so only <InlineMath math="50" /> beats a minute keep up the same <InlineMath math="5.0\text{ dm}^3\text{ min}^{-1}" /> at rest.
+
+During exercise, working muscles need more oxygen, so heart rate and stroke volume both rise. Afterwards, a **short recovery time** is a sign of a fit heart. Compare the two people below.
+
+<ScatterDiagram
+  title={<>Heart Rate after Exercise</>}
+  description={
+    <>
+      Heart rate each minute after a three-minute run for an athlete and a
+      rarely active student.
+    </>
+  }
+  xAxisLabel="Time after exercise (min)"
+  yAxisLabel="Beats per minute"
+  datasets={[
+    {
+      name: "Athlete",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0, y: 140 },
+        { x: 1, y: 112 },
+        { x: 2, y: 90 },
+        { x: 3, y: 76 },
+        { x: 4, y: 68 },
+        { x: 5, y: 64 },
+      ],
+    },
+    {
+      name: "Rarely exercises",
+      color: "var(--chart-3)",
+      points: [
+        { x: 0, y: 160 },
+        { x: 1, y: 146 },
+        { x: 2, y: 132 },
+        { x: 3, y: 118 },
+        { x: 4, y: 106 },
+        { x: 5, y: 96 },
+      ],
+    },
+  ]}
+/>
+
+Five minutes after the run, the less active student's heart still beats <InlineMath math="96" /> times a minute, while the athlete's has already settled to <InlineMath math="64" />.

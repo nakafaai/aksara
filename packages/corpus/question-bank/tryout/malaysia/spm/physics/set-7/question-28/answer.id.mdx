@@ -1,0 +1,70 @@
+# Diketahui
+
+Serangkaian **<InlineMath math="40" /> lampu identik tersusun seri** pada <InlineMath math="240\text{ V}" />, dan tiap lampu berhambatan tetap <InlineMath math="36\,\Omega" />. Tiap lampu memiliki **shunt <InlineMath math="1{,}5\,\Omega" />** yang mengalirkan arus begitu filamennya putus. Lampu yang menyala kepanasan di atas **<InlineMath math="1{,}25\text{ W}" />**, dan shunt di atas **<InlineMath math="0{,}050\text{ W}" />**.
+
+# Ditanyakan
+
+Arus saat <InlineMath math="3" /> filamen putus, jumlah filamen putus terbanyak tanpa ada bagian yang kepanasan, dan bagian yang lebih dulu kepanasan bila satu filamen lagi putus.
+
+# Penyelesaian
+
+Bayangkan barisan orang yang mengoper ember. Ganti satu orang yang lambat dengan penolong yang gesit, dan **seluruh barisan bergerak sedikit lebih cepat**. Lampu yang putus mengganti filamen <InlineMath math="36\,\Omega" /> dengan shunt <InlineMath math="1{,}5\,\Omega" />, jadi arus naik setiap kali ada filamen putus.
+
+> Setiap bagian dalam rangkaian seri dialiri arus yang sama, jadi bagian dengan arus aman terendah gagal lebih dulu, meskipun bagian itu salah satu yang padam.
+
+## Arus dengan tiga filamen putus
+
+Sekarang <InlineMath math="37" /> lampu menyala dan **<InlineMath math="3" /> shunt berbagi <InlineMath math="240\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+R&=37\times36+3\times1{,}5=1336{,}5\,\Omega\\
+I&=\frac{240}{1336{,}5}=0{,}180\text{ A}
+\end{aligned}" />
+
+## Arus aman untuk tiap bagian
+
+Tiap bagian punya batas dayanya sendiri, jadi ubah **tiap batas menjadi arus** dengan <InlineMath math="P=I^2R" />:
+
+<BlockMath math="\begin{aligned}
+I_{\text{lampu}}&=\sqrt{\frac{1{,}25}{36}}=0{,}186\text{ A}\\
+I_{\text{shunt}}&=\sqrt{\frac{0{,}050}{1{,}5}}=0{,}183\text{ A}
+\end{aligned}" />
+
+Shunt memiliki **arus aman yang lebih rendah**, walaupun daya yang dibawanya jauh lebih kecil.
+
+## Filamen keempat putus
+
+Grafik di bawah menunjukkan arus setelah tiap filamen putus, dengan dua arus aman sebagai garis datar. Cari batang grafik pertama yang naik melewati salah satu garis.
+
+<Chart
+  title={<>Arus dalam rangkaian saat filamen putus</>}
+  description={<>Tiap filamen yang putus menaikkan arus. Batas shunt, <InlineMath math="0{,}183\text{ A}" />, terlewati pada putusnya filamen keempat, sebelum batas lampu, <InlineMath math="0{,}186\text{ A}" />, terlewati pada filamen kelima.</>}
+  bars="apart"
+  categories={["0 putus", "1 putus", "2 putus", "3 putus", "4 putus", "5 putus"]}
+  series={[
+    { label: "Arus dalam rangkaian", mark: "bar", values: [0.1667, 0.1708, 0.1751, 0.1796, 0.1843, 0.1893] },
+    { label: "Arus yang membuat lampu kepanasan", mark: "line", values: [0.1863, 0.1863, 0.1863, 0.1863, 0.1863, 0.1863] },
+    { label: "Arus yang membuat shunt kepanasan", mark: "line", values: [0.1826, 0.1826, 0.1826, 0.1826, 0.1826, 0.1826] },
+  ]}
+  valueLabel="Arus (A)"
+/>
+
+Setelah <InlineMath math="3" /> filamen putus, batangnya masih di bawah kedua garis. Filamen keempat menaikkannya **melewati garis shunt tetapi belum melewati garis lampu**, dan dayanya membenarkan hal itu:
+
+<BlockMath math="\begin{aligned}
+I_4&=\frac{240}{36\times36+4\times1{,}5}=0{,}184\text{ A}\\
+P_{\text{lampu}}&=0{,}184^2\times36=1{,}22\text{ W}\le1{,}25\text{ W}\\
+P_{\text{shunt}}&=0{,}184^2\times1{,}5=0{,}051\text{ W}>0{,}050\text{ W}
+\end{aligned}" />
+
+Jadi paling banyak <InlineMath math="3" /> filamen boleh putus, dan putusnya filamen berikutnya membuat shunt kepanasan.
+
+## Jawaban yang hanya memperhatikan lampu terang
+
+- Arus <InlineMath math="0{,}167\text{ A}" /> mengabaikan tiga filamen yang putus dan memakai hambatan awal <InlineMath math="1440\,\Omega" />.
+- Empat filamen putus dengan lampu menyala yang kepanasan hanya memeriksa **lampu yang menyala** dan tidak pernah memeriksa shunt yang padam.
+- Tiga filamen putus dengan lampu menyala yang kepanasan benar jumlahnya tetapi menyalahkan bagian yang keliru, karena lampu masih punya sisa daya pada <InlineMath math="0{,}184\text{ A}" />.
+
+# Jawaban
+
+Dengan <InlineMath math="3" /> filamen putus, arusnya **<InlineMath math="0{,}180\text{ A}" />, paling banyak <InlineMath math="3" /> filamen boleh putus, dan putusnya filamen berikutnya membuat shunt kepanasan**.

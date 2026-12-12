@@ -10,12 +10,12 @@ import {
   Path,
   Schema,
 } from "effect";
+import type { Node } from "tsrs/ast";
 import {
   isCallExpression,
   isExportDeclaration,
   isImportDeclaration,
   isStringLiteral,
-  type Node,
   SyntaxKind,
 } from "tsrs/ast";
 import { parseInstalledManifest } from "#scripts/manifest";
@@ -26,7 +26,6 @@ export const EDGE_CONTRACT_EXPORTS = [
   "graph/family",
   "release/canonical",
   "release/snapshot/data",
-  "renderer/compatibility",
   "renderer/manifest",
   "transport/request",
   "transport/response",

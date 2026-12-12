@@ -1,14 +1,32 @@
+# Diketahui
+
+Sepuluh nilai tes yang diketahui adalah <InlineMath math="10" />, <InlineMath math="14" />, <InlineMath math="17" />, <InlineMath math="20" />, <InlineMath math="26" />, <InlineMath math="29" />, <InlineMath math="33" />, <InlineMath math="38" />, <InlineMath math="41" />, dan <InlineMath math="45" />. **Nilai siswa kesebelas <InlineMath math="t" /> belum diketahui**, jadi letaknya dalam urutan juga belum diketahui.
+
+Persentil dihitung dengan **posisi <InlineMath math="L=\tfrac{k(n+1)}{100}" />** dan interpolasi antara data ke-<InlineMath math="i" /> dan ke-<InlineMath math="(i+1)" />, dan **persentil ke-<InlineMath math="40" /> dari sebelas nilai itu adalah <InlineMath math="23{,}2" />**.
+
+# Ditanyakan
+
+Nilai <InlineMath math="t" /> yang membuat persentil ke-<InlineMath math="40" /> sama dengan <InlineMath math="23{,}2" />.
+
+# Penyelesaian
+
+> Nilai <InlineMath math="t" /> yang belum diketahui bisa menggeser data ke-<InlineMath math="4" /> dan ke-<InlineMath math="5" />. Setiap calon <InlineMath math="t" /> hanya sah kalau benar-benar jatuh di interval kasus yang menghasilkannya.
+
 Kamu belum tahu letak <InlineMath math="t" /> di antara data yang terurut, padahal letak itu menentukan data ke berapa yang dipakai rumus persentil. Rencananya, cari dulu posisi persentilnya, lalu **pecah menjadi kasus menurut letak <InlineMath math="t" />**, dan buang kasus yang hasilnya tidak cocok dengan syaratnya sendiri.
 
-# Posisi persentil
+## Posisi persentil
 
 Sekarang ada <InlineMath math="n=11" /> data, jadi untuk <InlineMath math="k=40" /> kamu dapat posisi berikut.
 
 <BlockMath math="L=\frac{40\cdot 12}{100}=4{,}8,\qquad i=4,\quad f=0{,}8" />
 
-Jadi <InlineMath math="P_{40}=y_{(4)}+0{,}8\left(y_{(5)}-y_{(4)}\right)" />. Kamu butuh **data ke-<InlineMath math="4" /> dan ke-<InlineMath math="5" /> setelah <InlineMath math="t" /> ikut diurutkan**.
+Jadi persentilnya diambil di antara dua data berikut.
 
-# Kasus menurut letak nilai yang hilang
+<BlockMath math="P_{40}=y_{(4)}+0{,}8\left(y_{(5)}-y_{(4)}\right)" />
+
+Kamu butuh **data ke-<InlineMath math="4" /> dan ke-<InlineMath math="5" /> setelah <InlineMath math="t" /> ikut diurutkan**.
+
+## Kasus menurut letak nilai yang hilang
 
 Tanpa <InlineMath math="t" />, empat data terkecil adalah <InlineMath math="10,14,17,20" /> dan data berikutnya <InlineMath math="26" />. Letak <InlineMath math="t" /> mengubah data ke-<InlineMath math="4" /> dan ke-<InlineMath math="5" />.
 
@@ -21,7 +39,7 @@ t\ge 26:&\quad y_{(4)}=20,\ y_{(5)}=26,\ P_{40}=20+0{,}8\cdot 6=24{,}8
 
 Kasus pertama dan keempat memberi nilai tetap yang bukan <InlineMath math="23{,}2" />, jadi **keduanya gugur**.
 
-# Memeriksa dua kasus sisanya
+## Memeriksa dua kasus sisanya
 
 Selesaikan setiap persamaan, lalu **periksa apakah hasilnya memenuhi syarat kasusnya sendiri**.
 
@@ -62,17 +80,25 @@ Grafik berikut memperlihatkan persentil ke-<InlineMath math="40" /> sebagai fung
   }}
 />
 
-# Pemeriksaan
+Grafik itu hanya bisa mencapai ketinggian <InlineMath math="23{,}2" /> di ruas curam antara <InlineMath math="t=20" /> dan <InlineMath math="t=26" />, karena ruas landai paling tinggi berhenti di <InlineMath math="20" />. Karena itu calon <InlineMath math="t=36" /> dari ruas landai pasti palsu.
 
-Dengan <InlineMath math="t=24" />, data terurutnya <InlineMath math="10,14,17,20,24,26,29,33,38,41,45" />. Data ke-<InlineMath math="4" /> adalah <InlineMath math="20" /> dan data ke-<InlineMath math="5" /> adalah <InlineMath math="24" />, jadi <InlineMath math="P_{40}=20+0{,}8\cdot 4=23{,}2" />. **Hasilnya cocok**.
+## Pemeriksaan
 
-# Pilihan yang keliru
+Dengan <InlineMath math="t=24" />, data terurutnya <InlineMath math="10,14,17,20,24,26,29,33,38,41,45" />. Data ke-<InlineMath math="4" /> adalah <InlineMath math="20" /> dan data ke-<InlineMath math="5" /> adalah <InlineMath math="24" />, jadi persentilnya dihitung seperti berikut.
+
+<BlockMath math="P_{40}=20+0{,}8\cdot 4=23{,}2" />
+
+**Hasilnya cocok** dengan nilai yang diketahui.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **aturan posisi yang diganti atau kasus yang tidak diperiksa**.
 
-- <InlineMath math="23{,}2" /> memakai aturan posisi lain, <InlineMath math="L=1+\tfrac{k(n-1)}{100}=5" />, sehingga persentilnya dianggap sama dengan data ke-<InlineMath math="5" />, yaitu <InlineMath math="t" /> sendiri.
+- <InlineMath math="23{,}2" /> memakai aturan posisi lain, yaitu <InlineMath math="1+\tfrac{k(n-1)}{100}" /> yang memberi posisi <InlineMath math="5" />, sehingga persentilnya dianggap sama dengan data ke-<InlineMath math="5" />, yaitu <InlineMath math="t" /> sendiri.
 - <InlineMath math="24{,}75" /> salah menghitung urutan, menganggap <InlineMath math="17" /> sebagai data ke-<InlineMath math="4" /> dan <InlineMath math="t" /> sebagai data ke-<InlineMath math="5" />.
-- <InlineMath math="28" /> memakai posisi <InlineMath math="L=\tfrac{kn}{100}=4{,}4" /> alih-alih <InlineMath math="\tfrac{k(n+1)}{100}" />.
+- <InlineMath math="28" /> memakai posisi <InlineMath math="\tfrac{kn}{100}" />, yaitu <InlineMath math="4{,}4" />, alih-alih <InlineMath math="\tfrac{k(n+1)}{100}" />.
 - <InlineMath math="36" /> berasal dari kasus <InlineMath math="17\le t\le 20" /> tanpa memeriksa bahwa <InlineMath math="36" /> tidak ada di interval itu.
 
-Jadi, nilai <InlineMath math="t" /> adalah <InlineMath math="24" />.
+# Jawaban
+
+**Nilai siswa kesebelas adalah <InlineMath math="t=24" />**.

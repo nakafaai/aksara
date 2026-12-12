@@ -1,6 +1,28 @@
-# Parallel currents add, so compare each total with the fuse
+# Given
 
-Each appliance draws <InlineMath math="I = P \div V" />: kettle <InlineMath math="2200 \div 240 = 9.17" /> A, toaster <InlineMath math="5.0" /> A, microwave <InlineMath math="3.33" /> A. In parallel their **currents add** through the fuse.
+The extension socket has a **<InlineMath math="13\text{ A}" /> fuse** and runs on a <InlineMath math="240\text{ V}" /> supply. The kettle is rated <InlineMath math="2.2\text{ kW}" />, the toaster <InlineMath math="1.2\text{ kW}" /> and the microwave oven <InlineMath math="0.80\text{ kW}" />, and the **appliances are connected in parallel**. The cable to the wall socket has a resistance of <InlineMath math="0.40\,\Omega" />.
+
+# Asked
+
+Which pairs of appliances blow the fuse, and how much power the cable wastes with the kettle and the microwave oven on together.
+
+# Solution
+
+Picture the cable as a single doorway that every appliance's current must pass through. Each appliance in parallel sends **its own stream through that doorway**, so the streams add up. The fuse checks the total, and the cable warms up with the square of that total.
+
+> Currents of appliances in parallel add up in the shared cable and fuse. The power wasted in a cable is <InlineMath math="I^2R" />, not <InlineMath math="IR" />, which is only the voltage it drops.
+
+## Current of each appliance
+
+Each appliance works at the full <InlineMath math="240\text{ V}" />, so its current is **its power divided by the voltage**.
+
+<BlockMath math="\begin{aligned}
+I_{\text{kettle}}&=\frac{2200}{240}=9.17\text{ A}\\
+I_{\text{toaster}}&=\frac{1200}{240}=5.00\text{ A}\\
+I_{\text{microwave}}&=\frac{800}{240}=3.33\text{ A}
+\end{aligned}" />
+
+The chart below adds these currents for every combination. Compare each bar with the <InlineMath math="13\text{ A}" /> rating of the fuse.
 
 <Chart
   title={<>Total Current of Each Combination</>}
@@ -13,12 +35,26 @@ Each appliance draws <InlineMath math="I = P \div V" />: kettle <InlineMath math
   description={<>Kettle and toaster <InlineMath math="14.2\text{ A}" />, kettle and microwave <InlineMath math="12.5\text{ A}" />, toaster and microwave <InlineMath math="8.3\text{ A}" />, all three <InlineMath math="17.5\text{ A}" />, against a <InlineMath math="13\text{ A}" /> fuse.</>}
 />
 
-Kettle and toaster: <InlineMath math="14.2" /> A, over <InlineMath math="13" /> A, so the fuse blows. Kettle and microwave: <InlineMath math="12.5" /> A, just under, so it holds. Toaster and microwave: <InlineMath math="8.3" /> A, safe.
+Only the **kettle with the toaster** passes <InlineMath math="13\text{ A}" /> among the pairs, at <InlineMath math="14.2\text{ A}" />. The kettle with the microwave oven draws <InlineMath math="12.5\text{ A}" /> and the toaster with the microwave oven <InlineMath math="8.3\text{ A}" />, so both pairs are safe.
 
-**The cable**: with the kettle and the microwave oven on, <InlineMath math="12.5" /> A flows through the cable, so it wastes <InlineMath math="I^2 R = 12.5^2 \times 0.40 = 63" /> W while dropping <InlineMath math="12.5 \times 0.40 = 5.0" /> V of the supply.
+## Power wasted in the cable
 
-# Why the other options are wrong
+With the kettle and the microwave oven on, the whole <InlineMath math="12.5\text{ A}" /> flows through the cable. The cable turns energy into heat at the rate **<InlineMath math="I^2R" />**.
 
-- The toaster and microwave together draw only <InlineMath math="8.3" /> A, so **not every pair** blows the fuse.
-- <InlineMath math="5\text{ W}" /> takes <InlineMath math="IR" />, which is the <InlineMath math="5.0" /> V drop, as if it were the power.
-- The kettle with the toaster already reaches <InlineMath math="14.2" /> A, so the fuse does not need all three.
+<BlockMath math="\begin{aligned}
+P_{\text{cable}}&=I^2R=12.5^2\times 0.40\\
+&=62.5\text{ W}\approx 63\text{ W}\\
+V_{\text{cable}}&=IR=12.5\times 0.40=5.0\text{ V}
+\end{aligned}" />
+
+The cable also drops <InlineMath math="5.0\text{ V}" />, but that is a voltage, **not a power**, and it must not be mistaken for the wasted watts.
+
+## Statements that misjudge the pairs or the cable
+
+- Saying that any two appliances blow the fuse ignores the **toaster with the microwave oven**, which together draw only <InlineMath math="8.3\text{ A}" />.
+- About <InlineMath math="5\text{ W}" /> takes <InlineMath math="IR" />, the <InlineMath math="5.0\text{ V}" /> drop, as if it were the power.
+- Saying that only all three blow the fuse misses that the kettle with the toaster already reaches <InlineMath math="14.2\text{ A}" />.
+
+# Answer
+
+The **kettle with the toaster blows the fuse, the kettle with the microwave oven does not, and the cable then wastes about <InlineMath math="63\text{ W}" />**.

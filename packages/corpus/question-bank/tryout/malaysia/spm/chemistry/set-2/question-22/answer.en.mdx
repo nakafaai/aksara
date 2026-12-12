@@ -1,31 +1,74 @@
-# Track the oxidation number of every changing atom
+# Given
 
-Iron(II) is oxidised only where its oxidation number rises from <InlineMath math="+2" /> to <InlineMath math="+3" />. Then find the atom that is reduced in each of those reactions, and read **the change for one atom**, not for the whole ion.
+**<InlineMath math="200\text{ cm}^3" /> of <InlineMath math="0.100\text{ mol dm}^{-3}" /> copper(II) sulfate** is electrolysed with carbon electrodes until **the cathode gains <InlineMath math="0.640\text{ g}" /> of copper**. The volume stays <InlineMath math="200\text{ cm}^3" />, and **water is oxidised at the anode**:
 
-The chart lines up each changing atom before and after its reaction.
+<BlockMath math="2\text{H}_2\text{O}\rightarrow\text{O}_2+4\text{H}^++4e^-" />
+
+After electrolysis, **a <InlineMath math="25.0\text{ cm}^3" /> portion** is treated with <InlineMath math="0.100\text{ mol dm}^{-3}" /> sodium hydroxide until all its hydrogen ions are neutralised and all its copper(II) ions are precipitated.
+
+# Asked
+
+The volume of oxygen formed at room conditions, the volume of sodium hydroxide the portion needs, and the concentration of copper(II) ions left after electrolysis.
+
+# Solution
+
+Think of a shop that swaps coins. Every copper(II) ion that leaves the solution takes two positive charges with it, and the anode hands back two hydrogen ions to replace them. So **the total positive charge in the solution never changes**, only the ions that carry it.
+
+> The electrons gained at the cathode equal the electrons lost at the anode, so count the electrons once and share them out with the coefficients of each half-equation.
+
+Compare the two bars for each ion in the chart below. See which ion falls, which one appears, and which one stays.
 
 <Chart
-  title={<>Oxidation numbers before and after each reaction</>}
-  description={<>Iron in I goes from <InlineMath math="+2" /> to <InlineMath math="+3" />, manganese in I from <InlineMath math="+7" /> to <InlineMath math="+2" />, iron in II from <InlineMath math="+2" /> to <InlineMath math="0" />, and chromium in III from <InlineMath math="+6" /> to <InlineMath math="+3" />.</>}
+  title={<>Ions in the electrolyte before and after electrolysis</>}
+  description={<>Each copper(II) ion that leaves is replaced by two hydrogen ions, so the positive charge still matches the sulfate, which never reacts.</>}
   bars="apart"
-  categories={["Fe in I", "Mn in I", "Fe in II", "Cr in III"]}
+  categories={["Cu²⁺", "H⁺", "SO₄²⁻"]}
   series={[
-    { label: "Before", mark: "bar", values: [2, 7, 2, 6] },
-    { label: "After", mark: "bar", values: [3, 2, 0, 3] },
+    { label: "Before", mark: "bar", values: [20.0, 0.0, 20.0] },
+    { label: "After", mark: "bar", values: [10.0, 20.0, 20.0] },
   ]}
-  valueLabel="Oxidation number"
+  valueLabel="Amount (mmol)"
 />
 
+The chart shows copper(II) ions dropping from <InlineMath math="20" /> to <InlineMath math="10\text{ mmol}" /> while hydrogen ions rise from <InlineMath math="0" /> to <InlineMath math="20\text{ mmol}" /> and sulfate stays at <InlineMath math="20\text{ mmol}" />. **Two hydrogen ions replace each copper(II) ion**, so the positive charge still balances the sulfate.
+
+## Electrons from the copper deposited
+
+The copper on the cathode fixes the electrons. The anode gives off one oxygen molecule for every **four electrons** and leaves four hydrogen ions behind:
+
 <BlockMath math="\begin{aligned}
-\text{I: }&\text{Fe}\ {+2}\rightarrow{+3},\quad \text{Mn}\ {+7}\rightarrow{+2}\ (\text{change }5)\\
-\text{II: }&\text{Fe}\ {+2}\rightarrow 0\ (\text{reduced}),\quad \text{Zn}\ 0\rightarrow{+2}\\
-\text{III: }&\text{Fe}\ {+2}\rightarrow{+3},\quad 2x-14=-2\Rightarrow x=+6\rightarrow{+3}\ (\text{change }3)
+n(\text{Cu})&=\frac{0.640}{64}=0.0100\text{ mol}\\
+n(e^-)&=2\times0.0100=0.0200\text{ mol}\\
+n(\text{O}_2)&=\frac{0.0200}{4}=0.00500\text{ mol},\quad V(\text{O}_2)=0.00500\times24\,000=120\text{ cm}^3\\
+n(\text{H}^+)&=4\times0.00500=0.0200\text{ mol}
 \end{aligned}" />
 
-In II, iron(II) gains electrons and is reduced, while zinc is oxidised. So iron(II) is oxidised in I and III, manganese changes by <InlineMath math="5" /> and each chromium by <InlineMath math="3" />.
+## Copper left in the solution
 
-# Why the other options are wrong
+The solution started with <InlineMath math="0.0200\text{ mol}" /> of copper(II) ions and **lost <InlineMath math="0.0100\text{ mol}" /> to the cathode**, so half of it is still there in the same volume:
 
-- Each Cr by <InlineMath math="6" /> counts the six electrons one dichromate ion gains as the change of one chromium atom. **The six electrons are shared by two chromium atoms**.
-- Adding II counts any change of iron(II) as oxidation, but in II iron(II) gains electrons and is reduced.
-- II only reads <InlineMath math="\text{Fe}^{2+}\rightarrow\text{Fe}" /> as oxidation because the charge disappears, when losing a positive charge means gaining electrons.
+<BlockMath math="\begin{aligned}
+n(\text{Cu}^{2+})_{\text{left}}&=0.100\times\frac{200}{1000}-0.0100=0.0100\text{ mol}\\
+[\text{Cu}^{2+}]&=\frac{0.0100}{0.200}=0.0500\text{ mol dm}^{-3}
+\end{aligned}" />
+
+## Alkali for one eighth of the solution
+
+Each hydrogen ion takes one hydroxide ion, and each copper(II) ion takes two to form copper(II) hydroxide. The portion is <InlineMath math="25.0" /> out of <InlineMath math="200\text{ cm}^3" />, so it holds **one eighth of every ion**:
+
+<BlockMath math="\begin{aligned}
+n(\text{OH}^-)&=\frac{0.0200+2\times0.0100}{8}=0.00500\text{ mol}\\
+V(\text{NaOH})&=\frac{0.00500}{0.100}=0.0500\text{ dm}^3=50.0\text{ cm}^3
+\end{aligned}" />
+
+The hydroxide matches the <InlineMath math="0.0400\text{ mol}" /> of positive charge the copper(II) ions carried before electrolysis, divided by eight. That agrees with the chart: the charge was only handed from one ion to another.
+
+## Where the electrolysis count goes wrong
+
+- <InlineMath math="240\text{ cm}^3" /> of oxygen gives one oxygen molecule per copper atom, but **one oxygen molecule needs four electrons** while one copper atom takes only two.
+- <InlineMath math="25.0\text{ cm}^3" /> of alkali counts only the hydrogen ions, or only the copper(II) ions, when the portion holds both.
+- <InlineMath math="75.0\text{ cm}^3" /> and <InlineMath math="0.100\text{ mol dm}^{-3}" /> keep all the copper(II) ions of the start, as if the cathode had taken no copper at all.
+
+# Answer
+
+Electrolysis gives **<InlineMath math="120\text{ cm}^3" /> of oxygen**, the portion needs **<InlineMath math="50.0\text{ cm}^3" /> of sodium hydroxide**, and the copper(II) ions left are **<InlineMath math="0.0500\text{ mol dm}^{-3}" />**.

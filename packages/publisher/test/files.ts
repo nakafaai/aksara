@@ -19,16 +19,17 @@ export function testFileLayer(seed: Iterable<readonly [string, string]>) {
         return `/test/aksara-spool-${temporaryDirectory}`;
       }),
     readDirectory: (root) =>
-      Effect.succeed(
-        Arr.map(
-          Arr.filter(MutableHashMap.keys(files), (path) =>
-            path.startsWith(`${root}/`)
-          ),
-          (path) => path.slice(root.length + 1)
-        )
+      files.pipe(
+        MutableHashMap.keys,
+        Arr.filter((path) => path.startsWith(`${root}/`)),
+        Arr.map((path) => path.slice(root.length + 1)),
+        Effect.succeed
       ),
     readFileString: (path) => {
-      const source = Option.getOrUndefined(MutableHashMap.get(files, path));
+      const source = files.pipe(
+        MutableHashMap.get(path),
+        Option.getOrUndefined
+      );
       if (source !== undefined) {
         return Effect.succeed(source);
       }

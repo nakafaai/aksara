@@ -7,13 +7,17 @@ dateModified: "2026-09-19",
 subject: "Metode Linear AI",
 };
 
-## Mengganti Basis dengan Vektor Eigen
+## Mengganti Basis Koordinat
 
-Diagonalisasi tidak mengubah <Highlight>transformasi linear</Highlight>nya. Basis koordinat diganti agar transformasi bekerja secara terpisah pada setiap arah vektor eigen. Dalam representasi diagonal, perkalian matriks cukup menskalakan setiap koordinat vektor eigen.
+Diagonalisasi tidak mengubah <Highlight>transformasi linear</Highlight>nya. Basis koordinat diganti agar transformasi bekerja terpisah pada setiap arah vektor eigen. Dalam representasi diagonal, perkalian matriks cukup menskalakan setiap koordinat vektor eigen.
 
-Untuk mendiagonalisasi matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" />, hitung nilai eigen dan ruang eigennya. Jika tersedia <InlineMath math="n" /> vektor eigen yang bebas linear, susun vektor tersebut menjadi matriks perubahan basis.
+Untuk mendiagonalisasi matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" />, hitung nilai eigen dan ruang eigennya. Jika kamu menemukan <InlineMath math="n" /> vektor eigen yang bebas linear, susun semua vektor itu menjadi kolom matriks perubahan basis.
 
-Dalam basis vektor eigen, matriks yang dapat didiagonalisasi hanya menskalakan koordinat. Untuk matriks pada contoh di bawah, tulis <InlineMath math="w=(2,3,3)" /> sebagai <InlineMath math="v_1+v_3" /> dengan <InlineMath math="v_1=(1,0,1)" /> di bidang <InlineMath math="E_A(1)" /> dan <InlineMath math="v_3=(1,3,2)" /> di <InlineMath math="E_A(-1)" />. Maka <InlineMath math="Aw=v_1-v_3=(0,-3,-1)" />: bagian di bidang tetap, bagian <InlineMath math="v_3" /> berbalik arah.
+Dalam basis vektor eigen, matriks yang dapat didiagonalisasi hanya menskalakan koordinat. Untuk matriks pada contoh di bawah, tulis <InlineMath math="w=(2,3,3)" /> sebagai <InlineMath math="v_1+v_3" /> dengan <InlineMath math="v_1=(1,0,1)" /> di bidang <InlineMath math="E_A(1)" /> dan <InlineMath math="v_3=(1,3,2)" /> di <InlineMath math="E_A(-1)" />. Saat kamu menerapkan <InlineMath math="A" />, hasilnya:
+
+<BlockMath math="Aw = v_1 - v_3 = (0, -3, -1)" />
+
+Komponen pada bidang tetap tidak berubah, sedangkan komponen <InlineMath math="v_3" /> berbalik arah.
 
 <MathVisual
   title={<><InlineMath math="Aw=v_1-v_3" /> dalam basis vektor eigen</>}
@@ -40,6 +44,8 @@ Dalam basis vektor eigen, matriks yang dapat didiagonalisasi hanya menskalakan k
   }}
 />
 
+Bandingkan ruas abu-abu <InlineMath math="w" /> dengan bayangan magenta <InlineMath math="Aw" /> terhadap bidang hijau toska. Memecah <InlineMath math="w" /> mengikuti arah vektor eigen menyederhanakan seluruh pemetaan linear menjadi dua pengali skalar sederhana, yaitu <InlineMath math="1" /> dan <InlineMath math="-1" />.
+
 ## Langkah Diagonalisasi
 
 Prosedur diagonalisasi terdiri dari tiga langkah berurutan:
@@ -53,7 +59,7 @@ Prosedur diagonalisasi terdiri dari tiga langkah berurutan:
    <BlockMath math="\sum_{i=1}^k \mu_A(\lambda_i) = n" />
    </MathContainer>
 
-   Jika polinomialnya tidak terurai, matriks tidak dapat didiagonalisasi atas medan tersebut.
+   Jika polinomialnya tidak terurai sepenuhnya, matriks tidak dapat didiagonalisasi atas medan ini.
 
 2. **Menghitung ruang eigen** untuk setiap nilai eigen dengan menyelesaikan sistem persamaan linear homogen:
 
@@ -61,13 +67,21 @@ Prosedur diagonalisasi terdiri dari tiga langkah berurutan:
 
    Di sini kita mencari setiap vektor yang dipetakan matriks <InlineMath math="A" /> menjadi kelipatan skalar dirinya sendiri. Nilai eigen <InlineMath math="\lambda_i" /> adalah faktor pengalinya. Jika <InlineMath math="\lambda_i" /> negatif, hasil perkalian <InlineMath math="Av" /> berbalik arah dari <InlineMath math="v" />, tetapi tetap berada pada garis yang sama.
 
-3. **Memeriksa kondisi diagonalisasi** dengan memverifikasi apakah multiplisitas aljabar sama dengan multiplisitas geometris untuk semua nilai eigen. Secara matematis, untuk semua <InlineMath math="i = 1, \ldots, k" /> harus berlaku <InlineMath math="\mu_A(\lambda_i) = \dim E_A(\lambda_i)" />.
+3. **Memeriksa kondisi diagonalisasi** dengan memastikan multiplisitas aljabar sama dengan multiplisitas geometris untuk setiap nilai eigen <InlineMath math="i = 1, \ldots, k" />:
 
-   Kondisi ini memastikan kita memiliki <Highlight>cukup vektor eigen independen untuk membentuk basis lengkap</Highlight>. Jika terpenuhi, vektor basis dari semua ruang eigen membentuk kolom matriks transformasi <InlineMath math="S" />, menghasilkan:
+   <BlockMath math="\mu_A(\lambda_i) = \dim E_A(\lambda_i)" />
+
+   Kondisi ini memastikan kamu punya <Highlight>cukup vektor eigen independen untuk membentuk basis lengkap</Highlight>. Jika terpenuhi, susun vektor basis dari semua ruang eigen sebagai kolom matriks <InlineMath math="S" /> sehingga diperoleh:
 
    <BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
 
-Langkah pertama memfaktorkan polinomial karakteristik. Untuk contoh di bawah, <InlineMath math="\chi_A(t)=(1-t)^2(-1-t)" /> memotong sumbu di <InlineMath math="t=-1" /> dan hanya menyentuhnya di <InlineMath math="t=1" />, jadi <InlineMath math="\mu_A(-1)=1" /> dan <InlineMath math="\mu_A(1)=2" />. Prosedurnya lalu butuh dua vektor eigen bebas untuk <InlineMath math="1" /> dan satu untuk <InlineMath math="-1" />.
+> Matriks persegi bisa didiagonalisasi atas suatu medan hanya jika setiap akar berulang menyediakan vektor eigen bebas sebanyak pangkat faktornya.
+
+Langkah pertama memfaktorkan polinomial karakteristik. Untuk matriks contoh di bawah, bentuk terfaktornya adalah:
+
+<BlockMath math="\chi_A(t) = (1 - t)^2(-1 - t)" />
+
+Grafiknya memotong sumbu mendatar di <InlineMath math="t=-1" /> dan hanya menyentuhnya di <InlineMath math="t=1" />, sehingga <InlineMath math="\mu_A(-1)=1" /> dan <InlineMath math="\mu_A(1)=2" />.
 
 <MathVisual
   title={<><InlineMath math="\chi_A(t)=(1-t)^2(-1-t)" /> untuk matriks contoh</>}
@@ -92,15 +106,17 @@ Langkah pertama memfaktorkan polinomial karakteristik. Untuk contoh di bawah, <I
   }}
 />
 
-## Contoh Aplikasi Prosedur
+Perhatikan sentuhan singgung pada akar oranye <InlineMath math="1" /> dibandingkan perpotongan bersih pada akar magenta <InlineMath math="-1" />. Akar ganda ini menetapkan target yang jelas: langkah berikutnya harus menghasilkan dua vektor eigen bebas untuk <InlineMath math="1" /> dan satu untuk <InlineMath math="-1" />.
 
-Perhatikan matriks:
+## Contoh Diagonalisasi Matriks
+
+Sekarang terapkan **prosedur diagonalisasi tiga langkah** pada sebuah matriks tiga kali tiga yang konkret. Kamu mulai dengan memfaktorkan polinomial karakteristik, lalu menyelesaikan setiap sistem homogen untuk mencari ruang eigennya, dan akhirnya membandingkan dimensi sebelum menyusun matriks perubahan basis:
 
 <BlockMath math="A = \begin{pmatrix} 0 & -1 & 1 \\ -3 & -2 & 3 \\ -2 & -2 & 3 \end{pmatrix}" />
 
-Terapkan prosedur diagonalisasi pada contoh konkret ini:
+### Akar dan Ruang Eigen
 
-1. Kita hitung dan faktorkan polinomial karakteristik:
+1. Hitung polinomial karakteristik lewat ekspansi determinannya:
 
    <BlockMath math="\begin{aligned} \chi_A(t) &amp;= \det(A - t \cdot I) \\ &amp;= -t^3 + t^2 + t - 1 \end{aligned}" />
 
@@ -108,9 +124,9 @@ Terapkan prosedur diagonalisasi pada contoh konkret ini:
 
    <BlockMath math="\chi_A(t) = (1 - t)^2 \cdot (-1 - t)" />
 
-   Faktor-faktor tersebut memberikan nilai eigen <InlineMath math="\lambda_1 = 1" /> dengan multiplisitas aljabar <InlineMath math="\mu_A(1) = 2" /> dan <InlineMath math="\lambda_2 = -1" /> dengan multiplisitas aljabar <InlineMath math="\mu_A(-1) = 1" />. Jumlah multiplisitasnya adalah <InlineMath math="2 + 1 = 3" />, sama dengan dimensi matriks.
+   Faktor-faktor ini memberi nilai eigen <InlineMath math="\lambda_1 = 1" /> dengan multiplisitas aljabar <InlineMath math="\mu_A(1) = 2" /> dan <InlineMath math="\lambda_2 = -1" /> dengan multiplisitas aljabar <InlineMath math="\mu_A(-1) = 1" />. Jumlah multiplisitasnya <InlineMath math="2 + 1 = 3" />, cocok dengan dimensi matriks.
 
-2. Kita tentukan ruang eigen untuk setiap nilai eigen:
+2. Tentukan ruang eigen untuk setiap nilai eigen lewat sistem homogennya:
 
    <MathContainer>
    <BlockMath math="\begin{aligned} E_A(1) &amp;= \ker(A - I) \\ &amp;= \operatorname{span}\left\{\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\right\} \end{aligned}" />
@@ -121,28 +137,33 @@ Terapkan prosedur diagonalisasi pada contoh konkret ini:
 
    <BlockMath math="\begin{aligned}x-y+z&=0\Rightarrow y=x+z\\-3x-y+3z&=0\Rightarrow -4x+2z=0\\z&=2x,\qquad y=3x\end{aligned}" />
 
-   Di sini kernel (ruang nol) adalah himpunan semua vektor yang dipetakan ke vektor nol oleh matriks, sedangkan rentang dari sekumpulan vektor adalah himpunan semua kombinasi linear dari vektor-vektor tersebut.
+   Kernel (ruang nol) memuat semua vektor yang dipetakan ke vektor nol oleh matriks, sedangkan rentang mengumpulkan semua kombinasi linear dari vektor basis pilihanmu.
 
-3. Kita periksa apakah kondisi diagonalisasi terpenuhi. Untuk nilai eigen <InlineMath math="\lambda_1 = 1" />, multiplisitas aljabarnya adalah <InlineMath math="2" /> dan ruang eigennya memiliki dimensi <InlineMath math="2" /> (dua vektor basis independen). Untuk nilai eigen <InlineMath math="\lambda_2 = -1" />, multiplisitas aljabarnya adalah <InlineMath math="1" /> dan ruang eigennya memiliki dimensi <InlineMath math="1" />.
+### Uji Multiplisitas
 
-   Karena <InlineMath math="\mu_A(1) = 2 = \dim E_A(1)" /> dan <InlineMath math="\mu_A(-1) = 1 = \dim E_A(-1)" />, kondisi diagonalisasi terpenuhi.
+Bandingkan setiap multiplisitas aljabar dengan **dimensi ruang eigennya**. Nilai eigen <InlineMath math="\lambda_1 = 1" /> punya multiplisitas aljabar <InlineMath math="2" /> dan dua vektor basis bebas, sedangkan <InlineMath math="\lambda_2 = -1" /> punya multiplisitas aljabar <InlineMath math="1" /> dan satu vektor basis:
 
-Sekarang kita dapat membentuk matriks transformasi <InlineMath math="S" /> dengan menyusun semua vektor eigen sebagai kolom, dan matriks diagonal <InlineMath math="\Lambda" /> dengan nilai eigen di diagonal utama:
+<MathContainer>
+<BlockMath math="\mu_A(1) = 2 = \dim E_A(1)" />
+<BlockMath math="\mu_A(-1) = 1 = \dim E_A(-1)" />
+</MathContainer>
+
+Kedua dimensinya cocok, jadi <InlineMath math="A" /> dapat didiagonalisasi. Susun ketiga vektor eigen sebagai kolom <InlineMath math="S" /> dan tuliskan nilai eigen pasangannya sepanjang diagonal utama <InlineMath math="\Lambda" />:
 
 <MathContainer>
 <BlockMath math="S = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 3 \\ 1 & 1 & 2 \end{pmatrix}" />
 <BlockMath math="\Lambda = \begin{pmatrix} 1 & & \\ & 1 & \\ & & -1 \end{pmatrix}" />
 </MathContainer>
 
-Kolom-kolom <InlineMath math="S" /> dan elemen diagonal <InlineMath math="\Lambda" /> yang bersesuaian harus tetap berada dalam **urutan yang sama**. Konstruksi ini valid karena:
+## Verifikasi dan Geometri
+
+Kolom <InlineMath math="S" /> dan elemen diagonal <InlineMath math="\Lambda" /> yang bersesuaian harus tetap berada dalam **urutan yang sama**. Kamu bisa mengonfirmasi konstruksi ini langsung:
 
 <BlockMath math="\det S = -2 \neq 0, \qquad S^{-1}AS = \Lambda" />
 
-Dengan demikian, matriks <InlineMath math="A" /> berhasil didiagonalisasi menjadi <InlineMath math="\Lambda" /> melalui transformasi <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />.
+Karena <InlineMath math="S" /> bisa dibalik, ketiga vektor eigen membentuk basis bagi <InlineMath math="\mathbb{R}^3" />, dan representasi matriks <InlineMath math="A" /> dalam basis baru ini adalah matriks diagonal <InlineMath math="\Lambda" />.
 
-Prosedur ini membuktikan kedua syarat sekaligus: vektor-vektor eigen membentuk basis, dan representasi matriks dalam basis tersebut berbentuk diagonal.
-
-Putar model untuk membedakan **kedua ruang eigen**. Setiap titik pada bidang hijau toska <InlineMath math="z=x+y" /> tetap karena nilai eigennya <InlineMath math="1" />. Vektor oranye <InlineMath math="v_3" /> berada di luar bidang itu dan dipetakan ke vektor magenta <InlineMath math="Av_3=-v_3" />. Gabungan arah tersebut merentang seluruh ruang.
+Putar model untuk membedakan **kedua ruang eigen**. Setiap titik pada bidang hijau toska <InlineMath math="z=x+y" /> tetap diam karena nilai eigennya <InlineMath math="1" />, sedangkan vektor oranye <InlineMath math="v_3" /> berada di luar bidang itu dan dipetakan ke vektor magenta <InlineMath math="Av_3=-v_3" />.
 
 <MathVisual
   title={<>Ruang eigen <InlineMath math="A" /> di ruang</>}
@@ -166,3 +187,5 @@ Putar model untuk membedakan **kedua ruang eigen**. Setiap titik pada bidang hij
     "av3": <InlineMath math="Av_3=-v_3" />,
   }}
 />
+
+Gabungan bidang hijau toska yang tetap dan garis oranye yang berbalik arah merentang seluruh <InlineMath math="\mathbb{R}^3" /> tanpa satu pun arah yang hilang. Secara geometris, <InlineMath math="A" /> bekerja sebagai pencerminan miring terhadap <InlineMath math="E_A(1)" /> sepanjang arah <InlineMath math="v_3" />, sehingga bentuk diagonalnya sangat menyederhanakan perhitungan.

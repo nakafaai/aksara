@@ -13,6 +13,8 @@ Built-in `print()` <Highlight>menulis representasi teks suatu nilai ke output st
 
 `print()` adalah built-in function, sama seperti `len()`, `abs()`, dan `round()`. Kamu dapat menggunakannya tanpa mengimpor modul tambahan.
 
+> Anggap `print()` seperti jendela inspeksi ke dalam program. Kamu bisa melihat nilai variabel apa pun di tengah eksekusi tanpa mengubah isi datanya.
+
 ## Sintaks Dasar Fungsi Print
 
 Sintaks lengkap fungsi print memiliki beberapa **parameter pengatur output** untuk mengontrol cara output ditampilkan.
@@ -91,6 +93,8 @@ Nilai `sep` menentukan karakter yang ditulis di antara dua objek, misalnya spasi
   ]}
   chartConfig={{ value: { label: "Banyak karakter", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Mengubah `sep` tidak menyentuh isi argumennya, tetapi langsung menggandakan tambahan panjangnya sesuai jumlah celah di antara argumen.
 
 ## Parameter End
 
@@ -186,9 +190,11 @@ Gambar ini menjalankan `print("A", "B", "C", sep="-")`, lalu `print("x", end=" "
   }}
 />
 
+Karena `end=" "` menggantikan karakter baris baru bawaan, panggilan kedua dan ketiga menyatu pada baris yang sama hingga bertemu baris baru terakhir.
+
 ## Menampilkan Berbagai Tipe Data
 
-`print()` menerima objek dari berbagai tipe dan mengambil **representasi string** yang mudah dibaca sebelum menulisnya. Class buatan sendiri dapat mengatur representasi tersebut melalui `__str__()`.
+`print()` menerima objek dari berbagai tipe dan mengambil **representasi string** yang mudah dibaca sebelum menulisnya. Class buatan sendiri dapat mengatur representasi ini melalui `__str__()`.
 
 <CodeBlock
   data={[
@@ -240,6 +246,8 @@ Satu pemanggilan `print()` dapat menerima nilai dari beberapa tipe, mengubah set
   ]}
   chartConfig={{ value: { label: "Banyak karakter", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
+
+Satu list kecil seperti `[1, 2]` sudah memakan enam karakter di layar karena kurung siku, koma, dan spasi ikut dicetak bersama angkanya.
 
 ## Teknik Formatting Output
 

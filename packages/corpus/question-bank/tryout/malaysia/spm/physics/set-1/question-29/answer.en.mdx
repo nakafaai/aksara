@@ -1,8 +1,67 @@
-# The total resistance changes, so the voltage split changes
+# Given
 
-A bulb's brightness follows its power, <InlineMath math="P=\dfrac{V^2}{R}" />. When <InlineMath math="L_3" /> breaks, only <InlineMath math="L_2" /> is left in the parallel branch, so **the total resistance rises and the current from the battery falls**. Compare the voltage across each bulb before and after.
+A <InlineMath math="6.0\text{ V}" /> battery with negligible internal resistance drives **bulb <InlineMath math="L_1" /> of <InlineMath math="4.0\,\Omega" /> in series with a parallel pair**, <InlineMath math="L_2" /> of <InlineMath math="6.0\,\Omega" /> and <InlineMath math="L_3" /> of <InlineMath math="12\,\Omega" />. The resistances stay constant, and then **the filament of <InlineMath math="L_3" /> breaks**.
 
-Break <InlineMath math="L_3" /> in the lab. The parallel part loses a path, so its resistance rises, the total current falls, and the share of the voltage moves toward <InlineMath math="L_2" />.
+# Asked
+
+How the brightness of bulbs <InlineMath math="L_1" /> and <InlineMath math="L_2" /> changes after the filament of <InlineMath math="L_3" /> breaks.
+
+# Solution
+
+Picture a road through a toll booth that then splits into two lanes. Close one lane and **fewer cars get through the booth** each minute, yet the lane still open carries more cars than before. Bulb <InlineMath math="L_1" /> is the booth, and <InlineMath math="L_2" /> is the lane that stays open.
+
+> A bulb's brightness follows its power, so compare the potential difference across each bulb before and after, not only the total current.
+
+## Before the filament breaks
+
+Combine the parallel pair first, then add <InlineMath math="L_1" /> and share the <InlineMath math="6.0\text{ V}" /> by **Ohm's law**.
+
+<BlockMath math="\begin{aligned}
+R_{\parallel}&=\frac{6.0\times12}{6.0+12}=4.0\,\Omega\\
+I&=\frac{6.0}{4.0+4.0}=0.75\text{ A}\\
+V_1&=0.75\times4.0=3.0\text{ V},\quad V_2=6.0-3.0=3.0\text{ V}
+\end{aligned}" />
+
+The <InlineMath math="6.0\text{ V}" /> splits equally, because <InlineMath math="L_1" /> and the parallel pair both have <InlineMath math="4.0\,\Omega" />.
+
+## After the filament breaks
+
+With <InlineMath math="L_3" /> broken, only <InlineMath math="L_2" /> is left in the branch, so the circuit becomes **two bulbs in series**.
+
+<BlockMath math="\begin{aligned}
+R&=4.0+6.0=10\,\Omega\\
+I&=\frac{6.0}{10}=0.60\text{ A}\\
+V_1&=0.60\times4.0=2.4\text{ V},\quad V_2=0.60\times6.0=3.6\text{ V}
+\end{aligned}" />
+
+The branch now has a larger resistance, so it takes the larger share of the <InlineMath math="6.0\text{ V}" />.
+
+## Comparing the power of each bulb
+
+Brightness follows power, so work out the power of each bulb from its potential difference before and after the break.
+
+<BlockMath math="\begin{aligned}
+P_1&=\frac{3.0^2}{4.0}=2.25\text{ W}\ \rightarrow\ \frac{2.4^2}{4.0}=1.44\text{ W}\\
+P_2&=\frac{3.0^2}{6.0}=1.5\text{ W}\ \rightarrow\ \frac{3.6^2}{6.0}=2.16\text{ W}
+\end{aligned}" />
+
+The chart below sets these powers side by side. Compare the two bars of each bulb.
+
+<Chart
+  title={<>Power of the bulbs before and after the break</>}
+  description={<>Bar chart of power. Bulb <InlineMath math="L_1" /> drops from <InlineMath math="2.25" /> to <InlineMath math="1.44\text{ W}" /> and bulb <InlineMath math="L_2" /> rises from <InlineMath math="1.5" /> to <InlineMath math="2.16\text{ W}" /> when the filament of <InlineMath math="L_3" /> breaks.</>}
+  bars="apart"
+  categories={["Bulb L1", "Bulb L2"]}
+  series={[
+    { label: "Before the break", mark: "bar", values: [2.25, 1.5] },
+    { label: "After the break", mark: "bar", values: [1.44, 2.16] },
+  ]}
+  valueLabel="Power (W)"
+/>
+
+The bar of <InlineMath math="L_1" /> falls while **the bar of <InlineMath math="L_2" /> rises**, so the two bulbs change in opposite directions.
+
+Break <InlineMath math="L_3" /> in the lab below and watch the glow of the other two bulbs.
 
 <BulbNetworkLab
   title={<>When the filament of L3 breaks</>}
@@ -18,29 +77,14 @@ Break <InlineMath math="L_3" /> in the lab. The parallel part loses a path, so i
   series={4}
 />
 
-<BlockMath math="\begin{aligned}
-\text{before: }&R_{\parallel}=\frac{6\times12}{6+12}=4.0\,\Omega,\ I=\frac{6.0}{8.0}=0.75\text{ A},\ V_1=3.0\text{ V},\ V_2=3.0\text{ V}\\
-\text{after: }&R=4.0+6.0=10\,\Omega,\ I=\frac{6.0}{10}=0.60\text{ A},\ V_1=2.4\text{ V},\ V_2=3.6\text{ V}
-\end{aligned}" />
+Bulb <InlineMath math="L_1" /> dims while <InlineMath math="L_2" /> glows brighter, just as the powers predict.
 
-Compare the power of each bulb before and after the break. The bar of <InlineMath math="L_1" /> falls and the bar of <InlineMath math="L_2" /> rises, because more of the <InlineMath math="6.0\text{ V}" /> now drops across the branch that holds <InlineMath math="L_2" />.
+## Judging by the total current alone
 
-<Chart
-  title={<>Power of the bulbs before and after the break</>}
-  description={<>Bar chart of power. Bulb <InlineMath math="L_1" /> drops from <InlineMath math="2.25" /> to <InlineMath math="1.44\text{ W}" /> and bulb <InlineMath math="L_2" /> rises from <InlineMath math="1.5" /> to <InlineMath math="2.16\text{ W}" /> when the filament of <InlineMath math="L_3" /> breaks.</>}
-  bars="apart"
-  categories={["Bulb L1", "Bulb L2"]}
-  series={[
-    { label: "Before the break", mark: "bar", values: [2.25, 1.5] },
-    { label: "After the break", mark: "bar", values: [1.44, 2.16] },
-  ]}
-  valueLabel="Power (W)"
-/>
+- Both dimmer looks only at the falling total current, but **the potential difference across <InlineMath math="L_2" /> rises** because <InlineMath math="L_1" /> now takes a smaller share.
+- Both brighter assumes that losing a bulb sends more current through every other bulb, but the total current falls from <InlineMath math="0.75\text{ A}" /> to <InlineMath math="0.60\text{ A}" />.
+- No change treats the parallel branch as if it were connected straight across the battery, but it is in series with <InlineMath math="L_1" />.
 
-The voltage across <InlineMath math="L_1" /> falls from <InlineMath math="3.0" /> to <InlineMath math="2.4\text{ V}" />, so its power drops from <InlineMath math="2.25" /> to <InlineMath math="1.44\text{ W}" />. The voltage across <InlineMath math="L_2" /> rises from <InlineMath math="3.0" /> to <InlineMath math="3.6\text{ V}" />, so its power rises from <InlineMath math="1.5" /> to <InlineMath math="2.16\text{ W}" />. So <InlineMath math="L_1" /> becomes dimmer and <InlineMath math="L_2" /> becomes brighter.
+# Answer
 
-# Why the other options are wrong
-
-- Both dimmer looks only at the falling total current, but **the voltage across <InlineMath math="L_2" /> actually rises** because <InlineMath math="L_1" /> takes a smaller share of the voltage.
-- Both brighter assumes losing one bulb sends more current to the others, but the total current falls.
-- No change treats the parallel branch as independent, but it is in series with <InlineMath math="L_1" />.
+After the filament of <InlineMath math="L_3" /> breaks, **<InlineMath math="L_1" /> becomes dimmer as its power falls to <InlineMath math="1.44\text{ W}" />, and <InlineMath math="L_2" /> becomes brighter as its power rises to <InlineMath math="2.16\text{ W}" />**.

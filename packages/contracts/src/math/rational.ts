@@ -44,16 +44,12 @@ export function affineRatio(
   parameter: ExactRatio
 ): ExactRatio {
   const origin = decimal(start);
-  return makeRatio(
-    BigDecimal.sum(
-      BigDecimal.multiply(origin, parameter.denominator),
-      BigDecimal.multiply(
-        BigDecimal.subtract(decimal(through), origin),
-        parameter.numerator
-      )
-    ),
-    parameter.denominator
+  const scaled = origin.pipe(BigDecimal.multiply(parameter.denominator));
+  const change = decimal(through).pipe(
+    BigDecimal.subtract(origin),
+    BigDecimal.multiply(parameter.numerator)
   );
+  return makeRatio(scaled.pipe(BigDecimal.sum(change)), parameter.denominator);
 }
 
 /** Creates the exact path parameter `(boundary - start) / (through - start)`. */

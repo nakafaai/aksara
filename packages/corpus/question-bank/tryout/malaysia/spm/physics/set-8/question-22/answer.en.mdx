@@ -1,0 +1,75 @@
+# Given
+
+The lane rises <InlineMath math="10\text{ cm}" /> for every <InlineMath math="1.0\text{ m}" /> along it. A <InlineMath math="0.080\text{ kg}" /> ball rests on a plunger held **pulled back <InlineMath math="10\text{ cm}" /> by <InlineMath math="10\text{ N}" />**, and the spring obeys Hooke's law. The ball leaves the plunger where the spring reaches its natural length, and **a resistive force of <InlineMath math="0.020\text{ N}" /> acts all the way**. The bumper is <InlineMath math="2.0\text{ m}" /> further up and scores only at <InlineMath math="1.0\text{ m s}^{-1}" /> or more. Take <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Asked
+
+The speed of the ball as it leaves the plunger, its speed at the bumper, and the least pull back that still scores.
+
+# Solution
+
+Squeeze a toy spring behind a marble and let go. The marble does not get all of the spring's energy, because it is **already climbing and rubbing** while the spring still pushes. Every metre of lane then charges the same toll, like a hill that slows a freewheeling cyclist by the same amount on each stretch.
+
+> Energy stored in the spring pays for the climb and the resistance over every metre the ball moves, including the stretch it rides on the plunger. Whatever is left is kinetic energy.
+
+## The cost of each metre
+
+The lane rises <InlineMath math="0.10\text{ m}" /> per metre, so each metre of travel costs the weight component **plus the resistive force**:
+
+<BlockMath math="\begin{aligned}
+F &= mg\times0.10+0.020\\
+&= 0.080\times10\times0.10+0.020=0.10\text{ N}
+\end{aligned}" />
+
+That is <InlineMath math="0.10\text{ J}" /> for every metre the ball moves.
+
+## Leaving the plunger
+
+The spring constant is <InlineMath math="100\text{ N m}^{-1}" />, and the ball pays the toll **over the <InlineMath math="0.10\text{ m}" /> it rides on the plunger** too:
+
+<BlockMath math="\begin{aligned}
+E_p &= \tfrac12kx^2=\tfrac12\times100\times0.10^2=0.50\text{ J}\\
+E_k &= 0.50-0.10\times0.10=0.49\text{ J}\\
+v &= \sqrt{\frac{2\times0.49}{0.080}}=3.50\text{ m s}^{-1}
+\end{aligned}" />
+
+## Reaching the bumper
+
+The <InlineMath math="2.0\text{ m}" /> to the bumper costs <InlineMath math="0.20\text{ J}" />, so **the ball keeps <InlineMath math="0.29\text{ J}" />**:
+
+<BlockMath math="v_b=\sqrt{\frac{2\times0.29}{0.080}}=2.69\text{ m s}^{-1}" />
+
+## The least pull that scores
+
+To score, the ball must still carry the kinetic energy of <InlineMath math="1.0\text{ m s}^{-1}" />, which is <InlineMath math="0.040\text{ J}" />, at the bumper. A pull of <InlineMath math="x" /> stores <InlineMath math="50x^2" /> joules, and **<InlineMath math="x" /> also appears on the cost side**, because the ball rides the plunger that far before its <InlineMath math="2.0\text{ m}" /> run:
+
+<BlockMath math="\begin{aligned}
+50x^2&=0.10\,(x+2.0)+0.040\\
+50x^2-0.10x-0.24&=0\ \Rightarrow\ x=\frac{0.10+\sqrt{0.010+48}}{100}=0.0703\text{ m}
+\end{aligned}" />
+
+The chart below follows the kinetic energy of the ball up the lane for both pulls. Compare where each line ends with the line the bumper needs.
+
+<Chart
+  title={<>Kinetic energy of the ball along the lane</>}
+  description={<>Distance up the lane in metres, measured from where the ball leaves the plunger. Each line falls by <InlineMath math="0.10\text{ J}" /> per metre. The <InlineMath math="10\text{ cm}" /> pull arrives with plenty to spare, while the <InlineMath math="7.03\text{ cm}" /> pull arrives with exactly the <InlineMath math="0.040\text{ J}" /> the bumper needs.</>}
+  categories={["0", "0.5", "1.0", "1.5", "2.0"]}
+  series={[
+    { label: "Pulled back 10 cm", mark: "line", values: [0.49, 0.44, 0.39, 0.34, 0.29] },
+    { label: "Pulled back 7.03 cm", mark: "line", values: [0.24, 0.19, 0.14, 0.09, 0.04] },
+    { label: "Needed to score", mark: "line", values: [0.04, 0.04, 0.04, 0.04, 0.04] },
+  ]}
+  valueLabel="Kinetic energy (J)"
+/>
+
+Both lines fall by <InlineMath math="0.10\text{ J}" /> per metre, and **the <InlineMath math="7.03\text{ cm}" /> pull arrives with exactly the <InlineMath math="0.040\text{ J}" /> needed**, while the full pull has plenty to spare.
+
+## Where the wrong values come from
+
+- <InlineMath math="3.54\text{ m s}^{-1}" /> and <InlineMath math="2.74\text{ m s}^{-1}" /> hand the whole <InlineMath math="0.50\text{ J}" /> to the ball, as if **the ride on the plunger were free**.
+- <InlineMath math="2.87\text{ m s}^{-1}" /> drops the resistive force after launch, but the rubbing does not stop when the spring lets go.
+- <InlineMath math="6.43\text{ cm}" /> leaves out the score speed and only brings the ball to rest at the bumper, while <InlineMath math="6.93\text{ cm}" /> drops the <InlineMath math="x" /> on the cost side.
+
+# Answer
+
+The ball leaves the plunger at **<InlineMath math="3.50\text{ m s}^{-1}" />, reaches the bumper at <InlineMath math="2.69\text{ m s}^{-1}" />, and needs a pull of at least <InlineMath math="7.03\text{ cm}" /> to score**.

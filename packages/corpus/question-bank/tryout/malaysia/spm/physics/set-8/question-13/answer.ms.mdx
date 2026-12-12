@@ -1,0 +1,83 @@
+# Diberi
+
+Pemancar T dan penerima R berjarak <InlineMath math="600\text{ km}" />, dan gelombang langit **dipantulkan sekali pada titik di tengah-tengah antara keduanya**. Pada waktu siang gelombang langit tiba <InlineMath math="0.50\text{ ms}" /> selepas gelombang bumi, dan gelombang radio bergerak pada <InlineMath math="3.0\times10^{8}\text{ m s}^{-1}" />. Lapisan hanya memantulkan gelombang yang mengenainya dengan **sudut tuju sekurang-kurangnya <InlineMath math="40°" />**, dan pada waktu malam ia naik ke <InlineMath math="400\text{ km}" />.
+
+# Ditanya
+
+Ketinggian lapisan pada waktu siang, apa yang berlaku kepada gelombang langit di R pada waktu malam, dan jarak paling dekat dari T di mana gelombang langit malam boleh sampai ke tanah.
+
+# Penyelesaian
+
+Lantunkan bola dari lantai kepada kawan dan bola itu turun satu cerun lalu naik cerun yang sama, jadi **titik lantunan berada di tengah-tengah antara kamu berdua**. Batu leper hanya melantun dari kolam apabila dilempar rendah dan menyerong, dan lapisan itu melayan gelombang radio dengan cara yang sama.
+
+> Sudut tuju diukur dari garis normal kepada lapisan, jadi lapisan yang lebih tinggi menjadikan gelombang ke penerima yang tetap lebih curam, bukan lebih landai.
+
+## Naik ke lapisan dan turun semula
+
+Dalam <InlineMath math="0.50\text{ ms}" /> gelombang radio bergerak <InlineMath math="150\text{ km}" /> lebih jauh, jadi gelombang langit melalui <InlineMath math="750\text{ km}" />. **Setiap kaki condong ialah <InlineMath math="375\text{ km}" /> di atas <InlineMath math="300\text{ km}" /> tanah**.
+
+<BlockMath math="\begin{aligned}
+\Delta s&=3.0\times10^{8}\times0.50\times10^{-3}=1.5\times10^{5}\text{ m}=150\text{ km}\\
+h&=\sqrt{375^2-300^2}=225\text{ km}
+\end{aligned}" />
+
+## Terlalu curam untuk dipantulkan
+
+Pada waktu malam gelombang yang ditujukan ke R naik <InlineMath math="400\text{ km}" /> sambil bergerak <InlineMath math="300\text{ km}" /> ke sisi. **Sudut tujunya jatuh di bawah had**, jadi ia menembusi lapisan dan hilang.
+
+<BlockMath math="\begin{aligned}
+\tan i&=\frac{300}{400}\ \Rightarrow\ i=36.9°<40°\\
+x&=2\times400\times\tan40°=671\text{ km}
+\end{aligned}" />
+
+Baris kedua memberi titik pendaratan terdekat, daripada gelombang paling curam yang masih dipantulkan tepat pada <InlineMath math="40°" />. Rajah di bawah menunjukkan lapisan pada waktu malam. Bandingkan gelombang yang ditujukan ke R dengan gelombang pada had.
+
+<MathVisual
+  title={<>Lapisan pada waktu malam</>}
+  description={<>Lapisan berada <InlineMath math="400\text{ km}" /> di atas. Gelombang yang dihalakan ke R tiba pada <InlineMath math="36.9°" /> dari garis tegak dan terus menembusinya. Gelombang yang tiba tepat pada <InlineMath math="40°" /> turun <InlineMath math="671\text{ km}" /> dari T, titik mendarat yang paling dekat.</>}
+  labels={{
+    t: <>T</>,
+    r: <>R</>,
+    span: <><InlineMath math="671\text{ km}" /></>,
+    limit: <><InlineMath math="40°" /></>,
+    through: <>menembusi</>,
+    layer: <>lapisan pada <InlineMath math="400\text{ km}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -1.6, max: 8.2 }, y: { min: -2, max: 5.4 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "ground", kind: "segment", appearance: "reference", from: { x: -0.8, y: 0 }, to: { x: 7.6, y: 0 } },
+      { id: "layer", kind: "segment", appearance: "secondary", from: { x: -0.8, y: 4 }, to: { x: 7.6, y: 4 } },
+      { id: "to-r", kind: "segment", appearance: "primary", from: { x: 0, y: 0 }, to: { x: 3, y: 4 } },
+      { id: "through", kind: "segment", appearance: "construction", from: { x: 3, y: 4 }, to: { x: 3.6, y: 4.8 } },
+      { id: "limit-ray", kind: "polyline", appearance: "highlight", vertices: [{ x: 0, y: 0 }, { x: 3.3565, y: 4 }, { x: 6.713, y: 0 }] },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 3.3565, y: 4 }, to: { x: 3.3565, y: 2.8 } },
+      { id: "limit", kind: "arc", appearance: "construction", center: { x: 3.3565, y: 4 }, radius: 0.7, startDegrees: 230, sweepDegrees: 40 },
+      { id: "span", kind: "segment", appearance: "construction", from: { x: 0, y: -1.2 }, to: { x: 6.713, y: -1.2 } },
+      { id: "t", kind: "point", appearance: "reference", at: { x: 0, y: 0 } },
+      { id: "r", kind: "point", appearance: "reference", at: { x: 6, y: 0 } },
+    ],
+    labels: [
+      { key: "t", objectId: "t", at: { x: 0, y: 0 }, placement: "left" },
+      { key: "r", objectId: "r", at: { x: 6, y: 0 }, placement: "below" },
+      { key: "span", objectId: "span", at: { x: 3.3565, y: -1.2 }, placement: "below" },
+      { key: "limit", objectId: "limit", at: { x: 3.1, y: 3.2 }, placement: "left" },
+      { key: "through", objectId: "through", at: { x: 3.6, y: 4.8 }, placement: "left" },
+      { key: "layer", objectId: "layer", at: { x: 6.4, y: 4 }, placement: "above" },
+    ],
+  }}
+/>
+
+Gelombang yang ditujukan ke R terus menembusi lapisan, manakala gelombang pada <InlineMath math="40°" /> mendarat <InlineMath math="671\text{ km}" /> dari T. **Tiada gelombang langit malam sampai ke R**, dan tiada yang mendarat lebih dekat ke T daripada <InlineMath math="671\text{ km}" />.
+
+## Separuh jarak dan pantulan yang tidak berlaku
+
+- Lapisan pada <InlineMath math="450\text{ km}" /> **meletakkan seluruh <InlineMath math="600\text{ km}" /> di bawah satu kaki <InlineMath math="750\text{ km}" />**, walaupun setiap kaki hanya merentasi separuh tanah.
+- Lengahan <InlineMath math="1.33\text{ ms}" /> daripada laluan <InlineMath math="1000\text{ km}" /> menganggap berlakunya pantulan yang dilarang oleh syarat <InlineMath math="40°" />.
+- Jarak <InlineMath math="336\text{ km}" /> berhenti pada titik di bawah pantulan, ketika gelombang masih tinggi di langit.
+
+# Jawapan
+
+Pada waktu siang lapisan berada **<InlineMath math="225\text{ km}" /> tinggi, pada waktu malam tiada gelombang langit sampai ke R, dan gelombang langit malam mendarat tidak lebih dekat daripada <InlineMath math="671\text{ km}" /> dari T**.

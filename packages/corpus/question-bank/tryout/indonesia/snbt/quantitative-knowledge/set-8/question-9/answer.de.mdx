@@ -1,6 +1,22 @@
+# Gegeben
+
+Gezählt werden Paare <InlineMath math="(x,y)" /> aus **ganzen Zahlen**, die die folgende Ungleichung erfüllen.
+
+<BlockMath math="x^2+y^2<2x+4y+20" />
+
+Das Zeichen ist ein **echtes Kleiner**, Gleichheit ist also nicht erlaubt.
+
+# Gesucht
+
+Die Anzahl der ganzzahligen Paare <InlineMath math="(x,y)" />, die die Ungleichung erfüllen.
+
+# Lösung
+
+> Eine quadratische Ungleichung, in der <InlineMath math="x^2" /> und <InlineMath math="y^2" /> denselben Koeffizienten haben, ist ein verkleideter Kreis, und die Gitterpunkte genau auf seinem Rand entscheiden über den Unterschied zwischen <InlineMath math="<" /> und <InlineMath math="\le" />.
+
 Du zählst Punkte mit ganzzahligen Koordinaten, die die Ungleichung erfüllen. Du gehst so vor: Ergänze quadratisch, damit ein Kreis sichtbar wird, verschiebe seinen Mittelpunkt in den Ursprung, zähle Zeile für Zeile und **denk daran, dass das echte Kleinerzeichen die Punkte genau auf dem Kreis ausschließt**.
 
-# Quadratische Ergänzung
+## Quadratische Ergänzung
 
 Bringe alle Terme mit <InlineMath math="x" /> und <InlineMath math="y" /> auf die linke Seite und ergänze dann quadratisch. Jedes Quadrat, das du bildest, fügt eine Konstante hinzu, also **muss dieselbe Konstante auch rechts addiert werden**.
 
@@ -12,7 +28,7 @@ x^2-2x+y^2-4y&<20\\
 
 Das ist das Innere des Kreises mit Mittelpunkt <InlineMath math="(1,2)" /> und Radius <InlineMath math="5" />. Setze <InlineMath math="u=x-1" /> und <InlineMath math="v=y-2" />. Jedes ganzzahlige Paar <InlineMath math="(x,y)" /> gehört zu genau einem ganzzahligen Paar <InlineMath math="(u,v)" />, also zählst du einfach die ganzzahligen Paare mit <InlineMath math="u^2+v^2<25" />.
 
-# Zeile für Zeile zählen
+## Zeile für Zeile zählen
 
 Suche zu jedem Wert von <InlineMath math="u" /> die ganzen Zahlen <InlineMath math="v" /> mit <InlineMath math="v^2<25-u^2" />.
 
@@ -29,7 +45,7 @@ Sieh dir die Zeile <InlineMath math="u=\pm3" /> an: Die Werte <InlineMath math="
 
 <BlockMath math="9+2\cdot9+2\cdot9+2\cdot7+2\cdot5=9+18+18+14+10=69" />
 
-# Kontrolle mit den Punkten auf dem Kreis
+## Kontrolle mit den Punkten auf dem Kreis
 
 Zähle auch die Punkte mit <InlineMath math="u^2+v^2\le25" />. Die Zeilen liefern <InlineMath math="11" /> für <InlineMath math="u=0" />, je <InlineMath math="9" /> für <InlineMath math="u=\pm1,\pm2,\pm3" />, je <InlineMath math="7" /> für <InlineMath math="u=\pm4" /> und je <InlineMath math="1" /> für <InlineMath math="u=\pm5" />, zusammen <InlineMath math="81" />. Genau <InlineMath math="12" /> Punkte **liegen auf dem Kreis**: <InlineMath math="(\pm5,0)" />, <InlineMath math="(0,\pm5)" />, <InlineMath math="(\pm3,\pm4)" /> und <InlineMath math="(\pm4,\pm3)" />. Die Differenz <InlineMath math="81-12=69" /> bestätigt die Zählung.
 
@@ -69,11 +85,15 @@ Der Kreis unten markiert die <InlineMath math="12" /> Gitterpunkte, die **genau 
   }}
 />
 
-# Die falschen Antworten
+Alle markierten Punkte liegen genau auf dem Rand, keiner im Inneren. Diese zwölf Punkte machen also den ganzen Unterschied zwischen den Anzahlen <InlineMath math="81" /> und <InlineMath math="69" /> aus, und die anderen Antworten entstehen, wenn nur ein Teil davon gestrichen wird.
+
+## Die falschen Antworten
 
 - <InlineMath math="61" /> entsteht, wenn **die Konstanten aus der quadratischen Ergänzung rechts nicht addiert werden** und du <InlineMath math="u^2+v^2<20" /> zählst.
 - <InlineMath math="73" /> entsteht, wenn nur die <InlineMath math="8" /> Punkte wie <InlineMath math="(3,4)" /> entfernt werden, während <InlineMath math="(\pm5,0)" /> und <InlineMath math="(0,\pm5)" /> mitgezählt bleiben.
 - <InlineMath math="77" /> entsteht, wenn nur die <InlineMath math="4" /> Punkte auf den Achsen entfernt und Punkte wie <InlineMath math="(3,4)" /> vergessen werden.
 - <InlineMath math="81" /> entsteht, wenn das echte Kleinerzeichen als kleiner oder gleich gelesen wird.
 
-Die Anzahl der ganzzahligen Paare <InlineMath math="(x,y)" />, die die Ungleichung erfüllen, ist also <InlineMath math="69" />.
+# Antwort
+
+**Es gibt <InlineMath math="69" /> ganzzahlige Paare <InlineMath math="(x,y)" />, die die Ungleichung erfüllen**.

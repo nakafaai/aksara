@@ -1,6 +1,18 @@
-Du suchst die niedrigsten Kosten für Saris ganzen Trainingsplan. Der Plan: Schreib zuerst die Tagesnummer jedes Besuchs auf, prüfe dann, wie viele Besuche eine Karte wirklich abdeckt, **bevor sie verfällt**, und vergleiche zum Schluss mit den Wegen über eine Mitgliedschaft. Alle Preise stehen in Tausend Rupiah, also bedeutet <InlineMath math="580" /> genau <InlineMath math="\text{Rp}580{.}000" />.
+# Gegeben
 
-# Saris Besuchstage
+Sari war noch nie Mitglied und plant einen **Trainingsplan über <InlineMath math="8" /> Wochen** mit Montag als Tag <InlineMath math="1" />: in den Wochen <InlineMath math="1" /> bis <InlineMath math="4" /> jeden **Montag, Dienstag, Donnerstag und Samstag** (<InlineMath math="16" /> Besuche) und in den Wochen <InlineMath math="5" /> bis <InlineMath math="8" /> **nur noch samstags** (<InlineMath math="4" /> Besuche). Sowohl <InlineMath math="10" />er-Karten als auch <InlineMath math="30" />-Tage-Mitgliedschaften zählen den Kauftag als ersten Tag.
+
+# Gesucht
+
+Die geringsten Gesamtkosten, die Sari für ihren gesamten Achtwochenplan zahlen muss.
+
+# Lösung
+
+> Nummeriere zuerst alle Besuchstage der Reihe nach durch, damit sofort sichtbar wird, wie viele Termine vor Ablauf der dreißig Tage wirklich in das Kartenfenster passen.
+
+Schreib alle Tagesnummern auf, prüfe die Reichweite jeder Karte **vor ihrem Verfall** und vergleiche das Ergebnis mit den Mitgliedschaftsoptionen. Alle Preise stehen in Tausend Rupiah, sodass <InlineMath math="580" /> genau <InlineMath math="\text{Rp}580{.}000" /> bedeutet.
+
+## Saris Besuchstage
 
 Tag <InlineMath math="1" /> ist ein Montag, also sind Dienstag, Donnerstag und Samstag der ersten Woche die Tage <InlineMath math="2" />, <InlineMath math="4" /> und <InlineMath math="6" />. Mit jeder weiteren Woche wächst die Tagesnummer um <InlineMath math="7" />.
 
@@ -12,7 +24,7 @@ Tag <InlineMath math="1" /> ist ein Montag, also sind Dienstag, Donnerstag und S
 
 Das sind <InlineMath math="20" /> Besuche. Auf den ersten Blick scheinen <InlineMath math="2" /> Karten für <InlineMath math="500" /> zu reichen, aber die **Gültigkeitsdauer der Karte** ist noch nicht berücksichtigt.
 
-# Die erste und die zweite Karte
+## Die erste und die zweite Karte
 
 Die erste Karte wird an Tag <InlineMath math="1" /> gekauft und gilt bis Tag <InlineMath math="30" />. Diese Karte wird für die ersten <InlineMath math="10" /> Besuche genutzt, die an Tag <InlineMath math="16" /> enden, also verfällt nichts.
 
@@ -22,7 +34,9 @@ Die zweite Karte wird beim nächsten Besuch gekauft, an Tag <InlineMath math="18
 
 Die zweite Karte deckt die Tage <InlineMath math="18" />, <InlineMath math="20" />, <InlineMath math="22" />, <InlineMath math="23" />, <InlineMath math="25" />, <InlineMath math="27" />, <InlineMath math="34" /> und <InlineMath math="41" /> ab, also <InlineMath math="8" /> Besuche. Die Tage <InlineMath math="48" /> und <InlineMath math="55" /> kommen zu spät, also **verfallen <InlineMath math="2" /> Besuche der zweiten Karte**, und die letzten <InlineMath math="2" /> Besuche laufen über Tagestickets.
 
-Könnte Sari die zweite Karte später kaufen, damit sie auch Tag <InlineMath math="48" /> oder <InlineMath math="55" /> abdeckt? Jeder Besuch, den die zweite Karte auslässt, kostet ein Tagesticket, während sich ihre Gültigkeit nur verschiebt. Von Tag <InlineMath math="18" /> bis Tag <InlineMath math="55" /> gibt es <InlineMath math="10" /> Besuche, und jede Spanne von <InlineMath math="30" /> Tagen enthält höchstens <InlineMath math="8" /> davon. Also **brauchen mindestens <InlineMath math="2" /> Besuche ein Tagesticket**. Eine dritte Karte für diese <InlineMath math="2" /> Besuche kostet mehr (<InlineMath math="250" />) als <InlineMath math="2" /> Tagestickets (<InlineMath math="80" />).
+Könnte Sari die zweite Karte später kaufen, damit sie Tag <InlineMath math="48" /> oder <InlineMath math="55" /> abdeckt? Jeder ausgelassene frühere Besuch kostet trotzdem ein Tagesticket, während sich das <InlineMath math="30" />-Tage-Fenster nur verschiebt.
+
+Von Tag <InlineMath math="18" /> bis Tag <InlineMath math="55" /> liegen <InlineMath math="10" /> Besuche, und keine Spanne von <InlineMath math="30" /> Tagen fasst mehr als <InlineMath math="8" /> davon. Also **brauchen mindestens <InlineMath math="2" /> Besuche ein Tagesticket**, und <InlineMath math="2" /> Tagestickets (<InlineMath math="80" />) sind deutlich günstiger als eine dritte Karte (<InlineMath math="250" />):
 
 <BlockMath math="\begin{aligned}
 \text{zwei Karten und zwei Tagestickets} &= 250+250+2 \cdot 40 \\
@@ -44,7 +58,9 @@ Das Diagramm zeigt die Tagesnummern der Besuche <InlineMath math="11" /> bis <In
   valueLabel="Tagesnummer"
 />
 
-# Vergleich mit den anderen Wegen
+Die Balken zeigen das knappe Verfehlen um genau einen Tag: Die Besuche <InlineMath math="11" /> bis <InlineMath math="18" /> enden an Tag <InlineMath math="41" /> unter der Grenze von Tag <InlineMath math="47" />, während Besuch <InlineMath math="19" /> auf Tag <InlineMath math="48" /> fällt und die letzten beiden Samstage auf Tagestickets zwingt.
+
+## Vergleich mit den anderen Wegen
 
 Die Wege mit Mitgliedschaft oder mit nur einer Karte sind **teurer als** <InlineMath math="580" />:
 
@@ -56,7 +72,7 @@ Die Wege mit Mitgliedschaft oder mit nur einer Karte sind **teurer als** <Inline
 
 Eine Mitgliedschaft für die Tage <InlineMath math="1" /> bis <InlineMath math="30" /> deckt alle Besuche der Wochen eins bis vier ab, aber die <InlineMath math="4" /> Samstage danach brauchen trotzdem Tagestickets. Eine Mitgliedschaft nur für diese Samstage lohnt sich auch nicht, denn <InlineMath math="350" /> ist viel mehr als <InlineMath math="4 \cdot 40=160" />.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einer übersehenen oder falsch gelesenen Regel**:
 
@@ -65,4 +81,6 @@ Jede andere Antwort entsteht aus **einer übersehenen oder falsch gelesenen Rege
 - <InlineMath math="\text{Rp}610{.}000" /> nimmt eine Mitgliedschaft für die ersten <InlineMath math="4" /> Wochen und danach Tagestickets für jeden Samstag.
 - <InlineMath math="\text{Rp}650{.}000" /> lässt die zweite Karte weg und bezahlt die übrigen <InlineMath math="10" /> Besuche mit Tagestickets.
 
-Die niedrigsten Kosten für Saris ganzen Plan sind also <InlineMath math="\text{Rp}580{.}000" />.
+# Antwort
+
+Die geringsten Gesamtkosten für Saris gesamten Trainingsplan betragen **<InlineMath math="\text{Rp}580{.}000" />**.

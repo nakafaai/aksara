@@ -1,8 +1,22 @@
+# Given
+
+The inequality below has **the same exponent <InlineMath math="x^2-2x" />** on base <InlineMath math="9" /> and on base <InlineMath math="3" />, and only **integer** values of <InlineMath math="x" /> count.
+
+<BlockMath math="9^{x^2-2x}-28\cdot3^{x^2-2x}+27\le0" />
+
+# Asked
+
+How many integers <InlineMath math="x" /> satisfy the inequality.
+
+# Solution
+
+> A double inequality on the exponent hides two conditions at once, and the lower one, which is easy to forget, is exactly what rules out <InlineMath math="x=1" />.
+
 The exponent <InlineMath math="x^2-2x" /> shows up twice, so this is really **a quadratic inequality in disguise**. The plan: replace <InlineMath math="3^{x^2-2x}" /> with one letter, solve the quadratic inequality, go back to the exponent, then solve two conditions on <InlineMath math="x" />.
 
-# Turning it into a quadratic inequality
+## Turning it into a quadratic inequality
 
-Let <InlineMath math="y=x^2-2x" /> and <InlineMath math="t=3^y" />, with <InlineMath math="t>0" />. Since <InlineMath math="9=3^2" />, you get <InlineMath math="9^y=\left(3^y\right)^2=t^2" />.
+Let <InlineMath math="y=x^2-2x" /> and <InlineMath math="t=3^y" />, with <InlineMath math="t>0" />. Since <InlineMath math="9=3^2" />, the term <InlineMath math="9^y" /> is the square of <InlineMath math="3^y" />, which is <InlineMath math="t^2" />.
 
 <BlockMath math="\begin{aligned}
 t^2-28t+27&\le0\\
@@ -12,13 +26,13 @@ t^2-28t+27&\le0\\
 
 A product of two factors is zero or negative only when <InlineMath math="t" /> lies **between the two zeros**, endpoints included.
 
-# Back to the exponent
+## Back to the exponent
 
 The function <InlineMath math="3^y" /> always increases, so the order of the <InlineMath math="t" /> values matches the order of the <InlineMath math="y" /> values. First write both bounds as powers of three: <InlineMath math="1=3^0" /> and <InlineMath math="27=3^3" />. **The bounds apply to the exponent, not to the numbers <InlineMath math="1" /> and <InlineMath math="27" /> themselves**.
 
 <BlockMath math="3^0\le3^{x^2-2x}\le3^3\iff0\le x^2-2x\le3" />
 
-# Two conditions on x
+## Two conditions on x
 
 This double inequality holds two conditions, and both must be true at once.
 
@@ -29,15 +43,19 @@ x^2-2x\ge0&\iff x(x-2)\ge0\iff x\le0\ \text{or}\ x\ge2
 
 The second condition **throws out the numbers between <InlineMath math="0" /> and <InlineMath math="2" />**. Where both hold is <InlineMath math="-1\le x\le0" /> or <InlineMath math="2\le x\le3" />. The integers there are <InlineMath math="-1" />, <InlineMath math="0" />, <InlineMath math="2" />, and <InlineMath math="3" />, so there are <InlineMath math="4" /> of them.
 
-# Checking the result
+## Checking the result
 
-For <InlineMath math="x=3" /> and <InlineMath math="x=-1" />, the exponent is <InlineMath math="3" /> and <InlineMath math="t=27" />: <InlineMath math="729-756+27=0" />, which works. For <InlineMath math="x=0" />, the exponent is <InlineMath math="0" /> and <InlineMath math="t=1" />: <InlineMath math="1-28+27=0" />, which works. For <InlineMath math="x=1" />, the exponent is <InlineMath math="-1" /> and <InlineMath math="t=\frac{1}{3}" />:
+For <InlineMath math="x=3" /> and <InlineMath math="x=-1" />, the exponent is <InlineMath math="3" /> and <InlineMath math="t=27" />. For <InlineMath math="x=0" />, the exponent is <InlineMath math="0" /> and <InlineMath math="t=1" />. For <InlineMath math="x=1" />, the exponent is <InlineMath math="-1" /> and <InlineMath math="t=\tfrac{1}{3}" />. Substitute these three values of <InlineMath math="t" /> into the left side.
 
-<BlockMath math="\frac{1}{9}-\frac{28}{3}+27=\frac{1-84+243}{9}=\frac{160}{9}>0" />
+<BlockMath math="\begin{aligned}
+t=27&:\quad 729-756+27=0\\
+t=1&:\quad 1-28+27=0\\
+t=\tfrac{1}{3}&:\quad \frac{1}{9}-\frac{28}{3}+27=\frac{1-84+243}{9}=\frac{160}{9}>0
+\end{aligned}" />
 
-So **<InlineMath math="x=1" /> really doesn't work**.
+The first two values give exactly zero, so they work, while the third is positive, so **<InlineMath math="x=1" /> really fails**.
 
-The graph of the exponent <InlineMath math="y=x^2-2x" /> below shows both conditions at once. The exponent has to sit **inside the band <InlineMath math="0\le y\le3" />**. The points at <InlineMath math="x=-1" />, <InlineMath math="0" />, <InlineMath math="2" />, and <InlineMath math="3" /> are in the band, while <InlineMath math="x=1" /> drops to <InlineMath math="y=-1" />, below it.
+The graph of the exponent <InlineMath math="y=x^2-2x" /> below shows both conditions at once.
 
 <MathVisual
   title={<>The exponent <InlineMath math="x^2-2x" /> and the band <InlineMath math="0\le y\le3" /></>}
@@ -68,11 +86,15 @@ The graph of the exponent <InlineMath math="y=x^2-2x" /> below shows both condit
   }}
 />
 
-# The tempting wrong options
+The exponent has to sit **inside the band <InlineMath math="0\le y\le3" />**. The points at <InlineMath math="x=-1" />, <InlineMath math="0" />, <InlineMath math="2" />, and <InlineMath math="3" /> are in the band, while <InlineMath math="x=1" /> drops to <InlineMath math="y=-1" />, below it. So exactly four integer points pass.
+
+## The tempting wrong options
 
 - <InlineMath math="5" /> **forgets the condition <InlineMath math="x^2-2x\ge0" />**, so <InlineMath math="x=1" /> gets counted.
 - <InlineMath math="10" /> converts the lower bound correctly but uses <InlineMath math="27" /> directly as the upper bound on the exponent, <InlineMath math="0\le x^2-2x\le27" />. Its integers are <InlineMath math="-4" /> to <InlineMath math="0" /> and <InlineMath math="2" /> to <InlineMath math="6" />.
 - <InlineMath math="8" /> uses the bounds on <InlineMath math="t" /> directly as bounds on the exponent, <InlineMath math="1\le x^2-2x\le27" />. Its integers are <InlineMath math="-4,-3,-2,-1,3,4,5,6" />.
 - <InlineMath math="11" /> makes the same slip and also drops the lower bound, so it counts every integer from <InlineMath math="-4" /> to <InlineMath math="6" />.
 
-So <InlineMath math="4" /> integers <InlineMath math="x" /> satisfy the inequality.
+# Answer
+
+**There are <InlineMath math="4" /> integers <InlineMath math="x" /> that satisfy the inequality, namely <InlineMath math="-1" />, <InlineMath math="0" />, <InlineMath math="2" />, and <InlineMath math="3" />**.

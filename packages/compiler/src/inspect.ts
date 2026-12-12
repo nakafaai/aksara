@@ -20,15 +20,13 @@ import {
   validateCompileRequest,
 } from "#compiler/engine";
 import { MdxCompilationError } from "#compiler/errors";
+import type { MetadataSourceRange } from "#compiler/metadata";
 import {
   AuthoredMetadataSchema,
-  type MetadataSourceRange,
   readMetadataDocument,
 } from "#compiler/metadata";
-import {
-  createSourcePolicy,
-  type SourcePolicyError,
-} from "#compiler/policy/source";
+import type { SourcePolicyError } from "#compiler/policy/source";
+import { createSourcePolicy } from "#compiler/policy/source";
 
 /** Lightweight source facts used before deciding whether code generation is needed. */
 const ContentSourceInspectionSchema = Schema.Struct({
@@ -49,20 +47,6 @@ type ContentSourceInspectionShape = typeof ContentSourceInspectionSchema.Type;
  * point exports (TS2883 in declaration emit).
  */
 export interface ContentSourceInspection extends ContentSourceInspectionShape {}
-
-const HistoricalContentSourceRequestSchema = Schema.Struct({
-  contentKey: ContentKeySchema,
-  rawMdx: Schema.String,
-});
-
-/** Decodes the minimal authenticated historical source-inspection request. */
-const decodeHistoricalContentSourceRequest = Effect.fn(
-  "AksaraCompiler.decodeHistoricalContentSourceRequest"
-)((input: unknown) =>
-  Schema.decodeUnknownEffect(HistoricalContentSourceRequestSchema)(input, {
-    onExcessProperty: "error",
-  })
-);
 
 /** Every expected failure surfaced by lightweight source inspection. */
 export type ContentSourceInspectionError =
@@ -115,40 +99,6 @@ function parseSource(request: {
     try: () => createProcessor({ format: "mdx" }).parse(request.rawMdx),
   });
 }
-
-/**
- * Reads authenticated historical metadata without applying today's authored
- * source policy. It preserves the exact body bytes for lossless conversion.
- */
-export const inspectHistoricalContentSource = Effect.fn(
-  "AksaraCompiler.inspectHistoricalContentSource"
-)((input: unknown) =>
-  decodeHistoricalContentSourceRequest(input).pipe(
-    Effect.flatMap((request) =>
-      Effect.gen(function* () {
-        yield* enforceContentByteLimit(
-          request.contentKey,
-          "rawMdx",
-          request.rawMdx,
-          MAX_RAW_MDX_BYTES
-        );
-        const tree = yield* parseSource(request);
-        const document = yield* readMetadataDocument(request.contentKey, tree);
-        const bodyMdx = yield* extractAuthoredBody(
-          request.contentKey,
-          request.rawMdx,
-          document.sourceRange
-        );
-        return {
-          bodyMdx,
-          contentKey: request.contentKey,
-          metadata: document.metadata,
-          sourceHash: yield* hashText(request.rawMdx),
-        };
-      })
-    )
-  )
-);
 
 /** Applies every authored-source policy before cache or publication reuse. */
 const validateSourcePolicy = Effect.fn(

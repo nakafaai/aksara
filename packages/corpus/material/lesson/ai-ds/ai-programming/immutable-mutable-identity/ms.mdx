@@ -11,7 +11,7 @@ export const metadata = {
 
 Dalam Python, senarai (list) ialah struktur data yang boleh diubah selepas ia dicipta. Mutasi mengubah senarai yang sedia ada. Umpukan pula mengikat nama.
 
-Apabila senarai diumpukkan kepada pemboleh ubah, <Highlight>pemboleh ubah itu merujuk kepada objek senarai tersebut</Highlight>. Umpukan tidak menyalin senarai. Jadi, pemboleh ubah atau bekas lain boleh merujuk kepada objek yang sama itu juga.
+Apabila senarai diumpukkan kepada pemboleh ubah, <Highlight>pemboleh ubah itu merujuk kepada objek senarai itu</Highlight>. Umpukan tidak menyalin senarai. Jadi, pemboleh ubah atau bekas lain boleh merujuk kepada objek yang sama itu juga.
 
 <CodeBlock
   data={[
@@ -31,7 +31,7 @@ print(list2)  # ['a', [0, [3, 4, 5], 2], True]`
   ]}
 />
 
-Perhatikan bahawa perubahan pada `list1` turut menjejaskan `list2`. Ini berlaku kerana `list2` tidak menyimpan salinan `list1`, sebaliknya menyimpan rujukan kepada objek senarai yang sama dalam memori.
+Perubahan pada `list1` turut menjejaskan `list2`. Ini berlaku kerana `list2` tidak menyimpan salinan `list1`, sebaliknya menyimpan rujukan kepada objek senarai yang sama dalam memori.
 
 Hirisan penuh mencipta **senarai luar yang baharu** yang mengandungi rujukan kepada unsur yang sama. Inilah salinan cetek (shallow copy). Menggantikan unsur luar tidak mengubah senarai asal, tetapi unsur boleh diubah yang bersarang masih dikongsi.
 
@@ -89,6 +89,8 @@ Senarai boleh berubah di tempatnya. Bermula daripada `nums = [1, 2, 3]`, `nums[0
   }}
 />
 
+Kedua-dua umpukan indeks dan `append` mengubah suai bekas `nums` yang sama, jadi sebarang rujukan kepada `nums` terus melihat kandungan baharunya.
+
 ## Identiti Jenis dan Nilai Objek
 
 Setiap objek Python mempunyai tiga ciri: **identiti, jenis dan nilai**.
@@ -107,6 +109,8 @@ Setiap objek Python mempunyai tiga ciri: **identiti, jenis dan nilai**.
         D --> D1[Data yang disimpan]
   `}
 />
+
+Memisahkan ketiga-tiga sifat ini memudahkan penjejakan pepijat: nilai boleh berubah bagi jenis boleh diubah, manakala identiti dan jenis objek kekal tetap sepanjang hayatnya.
 
 ### Identiti Objek
 
@@ -188,11 +192,13 @@ Jalankan `a = [1, 2]`, `b = a`, `c = a.copy()`, kemudian `b.append(3)`. Gambar i
   }}
 />
 
+Salinan eksplisit dengan `a.copy()` memutuskan pautan kongsi itu, jadi perubahan melalui `b` tidak merebak ke `c`.
+
 ## Objek Boleh Diubah dan Tidak Boleh Diubah
 
 Python mengelompokkan objeknya berdasarkan satu soalan, iaitu sama ada kandungannya boleh berubah selepas objek itu wujud. Objek tidak boleh diubah (immutable) seperti `int`, `str` atau `tuple` mengekalkan nilai yang sama sepanjang hayatnya, jadi operasi yang nampak seperti mengubahnya sebenarnya membina objek baharu. Objek boleh diubah (mutable) seperti `list`, `dict` atau `set` memegang kandungan yang boleh berubah, sementara objek itu sendiri kekal objek yang sama.
 
-Perbezaan ini penting sebaik sahaja dua nama merujuk kepada objek yang sama, kerana <Highlight>setiap nama nampak perubahan itu</Highlight> apabila objek tersebut boleh diubah.
+Perbezaan ini penting sebaik sahaja dua nama merujuk kepada objek yang sama, kerana <Highlight>setiap nama nampak perubahan itu</Highlight> apabila objek itu boleh diubah.
 
 ### Objek Tidak Boleh Diubah
 
@@ -330,3 +336,7 @@ Bandingkan `a = 5; b = a; a += 1` dengan `x = [5]; y = x; x[0] += 1`. Integer ti
   ]}
   chartConfig={{ value: { label: "Nilai", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Operator `+=` yang sama memberi kesan berbeza bergantung pada sifat kebolehubahan: integer memindahkan label nama kepada objek baharu, manakala unsur senarai dikemas kini dalam bekas kongsi.
+
+> Pemboleh ubah dalam Python bukan kotak penyimpan data, sebaliknya label yang dilekatkan pada objek dalam memori. Membezakan umpukan semula daripada mutasi mengelakkan kesan sampingan tersembunyi apabila data dikongsi.

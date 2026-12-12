@@ -1,27 +1,19 @@
 export const metadata = {
     title: "Anwendungen von Grenzwerten",
-    description: "Grenzwerte auf vereinfachte Gesundheits-, Wirtschafts-, Bevölkerungs-, Signal- und Reaktionsmodelle anwenden und die Aussagegrenzen jedes Modells prüfen.",
+    description: "Wende Grenzwerte auf vereinfachte Modelle aus Gesundheit, Wirtschaft, Bevölkerung, Signaltechnik und Chemie an und prüfe die Grenzen jedes Modells.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2026-08-22",
     dateModified: "2026-11-08",
     subject: "Grenzwerte",
 };
 
-## Ein vereinfachtes Modell aus dem Gesundheitsbereich
+## Grenzen im Gesundheitsmodell
 
-Grenzwerte können <Highlight>das langfristige Verhalten eines mathematischen Modells</Highlight> beschreiben. Im Gesundheitsbereich muss eine Formel mit verlässlichen Daten abgeglichen und geprüft werden, bevor sie eine reale Entscheidung unterstützen kann. Die folgende Formel zeigt, wie ein Grenzwert berechnet und der Gültigkeitsbereich eines Modells geprüft wird.
-
-### Den Gültigkeitsbereich prüfen
-
-Mit dieser bewusst vereinfachten Formel lässt sich prüfen, wie weit das Modell sinnvoll bleibt:
+Grenzwerte beschreiben <Highlight>das langfristige Verhalten eines mathematischen Modells</Highlight>. Im Gesundheitsbereich muss eine Formel mit verlässlichen Daten geprüft werden, bevor sie eine reale Entscheidung stützt. Das folgende vereinfachte Modell zeigt, wie du einen Grenzwert berechnest und zugleich den Gültigkeitsbereich prüfst:
 
 <BlockMath math="\begin{aligned} &amp;N(t) \\ &amp;= 285000 - \sqrt{t^2 - t + (190{,}68)^3} \end{aligned}" />
 
-Dabei wird <InlineMath math="N(t)" /> als modellierte Fallzahl gedeutet. <InlineMath math="t" /> ist eine nicht negative Eingabe, deren Einheit für das jeweilige Szenario festgelegt werden muss.
-
-Um zu prüfen, ob die Formel langfristig sinnvoll bleibt, berechnen wir:
-
-Bezeichne den Wurzelterm mit <InlineMath math="R(t)" />:
+Dabei steht <InlineMath math="N(t)" /> für eine modellierte Fallzahl und <InlineMath math="t" /> für eine nicht negative Eingabe, deren Einheit vom Szenario abhängt. Um das Langzeitverhalten zu testen, kürzt du den Wurzelterm mit <InlineMath math="R(t)" /> ab und bildest den Grenzwert für <InlineMath math="t \to \infty" />:
 
 <MathContainer>
   <BlockMath math="R(t)=\sqrt{t^2-t+(190{,}68)^3}" />
@@ -29,19 +21,17 @@ Bezeichne den Wurzelterm mit <InlineMath math="R(t)" />:
   <BlockMath math="\begin{aligned} &amp;\lim_{t\to\infty}N(t) \\ &amp;=\lim_{t\to\infty}(285000-R(t)) \end{aligned}" />
 </MathContainer>
 
-Für eine genaue Grenzwertberechnung klammern wir <InlineMath math="t^2" /> unter der Wurzel aus. Wegen <InlineMath math="t>0" /> ist die Wurzel daraus <InlineMath math="t" />:
+Klammere <InlineMath math="t^2" /> unter der Wurzel aus, um den Grenzwert exakt zu bestimmen. Wegen <InlineMath math="t>0" /> ist die Wurzel daraus gleich <InlineMath math="t" />:
 
 <BlockMath math="R(t)=t\sqrt{1-\frac1t+\frac{(190{,}68)^3}{t^2}}" />
 
-Der letzte Wurzelfaktor geht gegen <InlineMath math="1" />, während <InlineMath math="t\to\infty" /> gilt. Daher geht <InlineMath math="R(t)" /> gegen unendlich, und die **berechnete Fallzahl wird negativ**, sobald die Eingabe groß genug ist:
+Der Wurzelfaktor strebt gegen <InlineMath math="1" />, während <InlineMath math="t\to\infty" /> gilt. Daher wächst <InlineMath math="R(t)" /> über alle Grenzen, und die **berechnete Fallzahl wird negativ**, sobald die Eingabe groß genug ist:
 
 <BlockMath math="\lim_{t\to\infty}N(t)=-\infty" />
 
-> Eine negative Fallzahl bedeutet, dass die Formel außerhalb des **Gültigkeitsbereichs des Modells** verwendet wurde. Eine Fallzahl kann nicht negativ sein, daher ist die Formel nur sinnvoll, solange <InlineMath math="N(t) \geq 0" /> gilt. Diese vereinfachte Formel dient als mathematisches Rechenbeispiel. Sie ist keine epidemiologische Prognose und darf nicht als medizinische oder politische Empfehlung verwendet werden.
+> Eine negative Fallzahl zeigt, dass die Formel außerhalb ihres Gültigkeitsbereichs ausgewertet wurde. Weil reale Fallzahlen nie negativ sind, bleibt der Ausdruck nur für <InlineMath math="N(t) \geq 0" /> sinnvoll und dient rein als mathematische Übung, nicht als medizinische Empfehlung.
 
-### Eingaben mit einem nicht negativen Ergebnis
-
-Die Bedingung <InlineMath math="N(t)\ge0" /> lässt sich berechnen. Beide Seiten, die wir im nächsten Schritt quadrieren, sind nicht negativ:
+Die Bedingung <InlineMath math="N(t)\ge0" /> lässt sich direkt auflösen, weil beide quadrierten Seiten nicht negativ sind:
 
 <MathContainer>
 <BlockMath math="C=(190{,}68)^3" />
@@ -49,30 +39,29 @@ Die Bedingung <InlineMath math="N(t)\ge0" /> lässt sich berechnen. Beide Seiten
 <BlockMath math="\begin{aligned}N(t)\ge0&\iff\sqrt{t^2-t+C}\le285000\\&\iff t^2-t+C\le285000^2\\&\iff0\le t\le\frac{1+\sqrt{1+4(285000^2-C)}}2\end{aligned}" />
 </MathContainer>
 
-Für <InlineMath math="t\ge0" /> liegt die obere Grenze bei ungefähr <InlineMath math="284988{,}34" />. Der Beispielwert <InlineMath math="282367" /> liegt darunter. Diese Prüfung sichert nur ein **nicht negatives Ergebnis**, keine Übereinstimmung mit Daten.
+Für <InlineMath math="t\ge0" /> liegt die obere Grenze bei ungefähr <InlineMath math="284{.}988{,}34" />. Der Beispielwert <InlineMath math="282{.}367" /> liegt unter dieser Grenze. Diese Prüfung sichert nur ein **nicht negatives Ergebnis**, keine Übereinstimmung mit echten Daten.
 
-## Anwendung in den Wirtschaftswissenschaften
+## Wirtschaft und Bevölkerung
 
-Eine marginale Größe misst die Änderung durch eine zusätzliche Einheit. Der **Grenzwert** macht daraus eine momentane Rate, und genau das bedeutet der marginale Wert, sobald die zusätzliche Einheit beliebig klein wird.
+Bei den **Grenzkosten** schrumpft der Produktionsschritt gegen null, bis aus der Kostendifferenz pro Stück eine momentane Rate wird. Im Bevölkerungsmodell wächst stattdessen die Zeit, und die Einwohnerzahl nähert sich der Tragfähigkeit.
 
-### Grenzkostenanalyse
+### Grenzkosten als Limes
 
-In einem differenzierbaren Kostenmodell beschreiben **Grenzkosten**, wie schnell sich die Gesamtkosten im jeweiligen Augenblick mit der Produktionsmenge ändern. Sie werden durch die Ableitung definiert:
-
-**Mathematische Definition mit Grenzwerten**:
+In einem differenzierbaren Kostenmodell beschreiben **Grenzkosten**, wie schnell sich die Gesamtkosten augenblicklich mit der Produktionsmenge ändern. Ihre Grenzwertdefinition lässt die Mengenänderung gegen null schrumpfen:
 
 <BlockMath math="\begin{aligned} &amp;\text{Grenzkosten} \\ &amp;= \lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} \end{aligned}" />
 
 Die Größen in dieser Definition bedeuten:
+
 - <InlineMath math="C(x)" /> = Gesamtproduktionskostenfunktion für <InlineMath math="x \text{ Einheiten}" />
 - <InlineMath math="\Delta x" /> = kleine Änderung der Produktionsmenge
 - Der Grenzwert gibt die **augenblickliche Änderungsrate** der Kosten in Bezug auf die Produktion an
 
-Wird die Produktion in ganzen Einheiten gezählt, betragen die exakten Zusatzkosten der nächsten Einheit <InlineMath math="C(x+1)-C(x)" />. Die Ableitung <InlineMath math="C'(x)" /> nähert diese diskrete Änderung häufig an, beide Größen sind aber nicht automatisch identisch.
+Wird die Produktion in ganzen Einheiten gezählt, betragen die exakten Zusatzkosten der nächsten Einheit <InlineMath math="C(x+1)-C(x)" />. Die Ableitung <InlineMath math="C'(x)" /> nähert diesen diskreten Schritt häufig an, ist aber nicht automatisch identisch.
 
-### Bevölkerungswachstumsmodell
+### Logistische Sättigung
 
-Wähle positive Parameter <InlineMath math="K>0" />, <InlineMath math="A>0" /> und <InlineMath math="r>0" />. Ein vereinfachtes logistisches Bevölkerungsmodell hat dann die Form:
+Wähle positive Parameter <InlineMath math="K>0" />, <InlineMath math="A>0" /> und <InlineMath math="r>0" />. Ein vereinfachtes logistisches Bevölkerungsmodell lautet:
 
 <BlockMath math="P(t) = \frac{K}{1 + Ae^{-rt}}" />
 
@@ -80,13 +69,16 @@ Da <InlineMath math="e^{-rt} \to 0" /> für <InlineMath math="t \to \infty" /> g
 
 <BlockMath math="\lim_{t \to \infty} P(t) = \frac{K}{1+A(0)}=K" />
 
-Dabei ist <InlineMath math="K" /> ein Parameter des vereinfachten Modells. Die Tragfähigkeit einer realen Umwelt kann sich ändern. Der Grenzwert behauptet also nicht, dass jede gemessene Population dauerhaft bei einem festen Wert bleibt.
+Dabei ist <InlineMath math="K" /> ein Parameter des vereinfachten Modells. Die reale Tragfähigkeit einer Umwelt kann sich ändern, sodass der Grenzwert nicht behauptet, jede gemessene Population bleibe dauerhaft konstant.
 
-Wähle <InlineMath math="A=4" /> und die dimensionslosen Koordinaten <InlineMath math="u=rt" /> sowie <InlineMath math="q=P/K" />. Der Graph zeigt dann den **erreichten Anteil der Tragfähigkeit**:
+Setze <InlineMath math="A=4" /> und nutze die dimensionslosen Koordinaten <InlineMath math="u=rt" /> sowie <InlineMath math="q=P/K" /> für den **erreichten Anteil der Tragfähigkeit**:
 
-<BlockMath math="q(u)=\frac1{1+4e^{-u}}" />
+<MathContainer>
+  <BlockMath math="q(u)=\frac{1}{1+4e^{-u}}" />
+  <BlockMath math="q(\ln 4)=\frac{1}{1+4/4}=\frac{1}{2}" />
+</MathContainer>
 
-Bei <InlineMath math="u=0" /> ist <InlineMath math="q=1/5" />. Bei <InlineMath math="u=\ln4" /> gilt <InlineMath math="q=1/(1+4/4)=1/2" />. Die Kurve nähert sich <InlineMath math="q=1" />, ohne diesen Wert in endlicher Zeit zu erreichen.
+Die Kurve startet beim Wert <InlineMath math="\frac{1}{5}" /> für <InlineMath math="u=0" />, erreicht den Mittelpunkt <InlineMath math="\frac{1}{2}" /> bei <InlineMath math="u=\ln 4" /> und nähert sich der Geraden <InlineMath math="q=1" />, ohne sie in endlicher Zeit zu berühren.
 
 <MathVisual
   title={<>Population als Anteil der Kapazität</>}
@@ -114,67 +106,67 @@ Bei <InlineMath math="u=0" /> ist <InlineMath math="q=1/5" />. Bei <InlineMath m
   }}
 />
 
-## Anwendung in Technologie und Wissenschaft
+Diese S-Kurve steigt bei <InlineMath math="u = \ln 4" /> am steilsten an und flacht dann knapp unter der waagerechten Linie <InlineMath math="q = 1" /> ab. Das Abflachen zeigt, wie das Wachstum langsamer wird, je näher die Population der Tragfähigkeit <InlineMath math="K" /> kommt.
 
-Beim Filter ändern wir die Frequenz, bei der Reaktion die Zeit. Bestimme zuerst die **Variable der Annäherung**, damit die Bedeutung des Grenzwerts klar bleibt.
+## Filter und Reaktionsraten
 
-### Frequenzgang eines analogen Filters
+Beim Filter änderst du die Frequenz, bei der chemischen Reaktion die Zeit. Bestimme immer zuerst die **Variable der Annäherung**, damit klar bleibt, ob ein Tiefpassverhalten oder ein zeitlicher Zerfall beschrieben wird.
+
+### Analoger Tiefpassfilter
 
 Für ein **normiertes analoges Tiefpassmodell erster Ordnung** mit der Grenzkreisfrequenz <InlineMath math="\omega_c>0" /> lautet der Betrag des Frequenzgangs:
 
 <BlockMath math="|H(i\omega)|=\frac{1}{\sqrt{1+(\omega/\omega_c)^2}}" />
 
-Seine Grenzwerte zeigen das idealisierte Verhalten unmittelbar:
+Seine beiden Grenzwerte zeigen das idealisierte Verhalten an beiden Rändern:
 
 <MathContainer>
 <BlockMath math="\lim_{\omega \to 0}|H(i\omega)|=1" />
 <BlockMath math="\lim_{\omega \to \infty}|H(i\omega)|=0" />
 </MathContainer>
 
-Dieses analoge Modell überträgt sehr niedrige Frequenzen mit einer Verstärkung nahe eins und dämpft höhere Frequenzen zunehmend. An der Grenzkreisfrequenz ergibt Einsetzen:
+Dieses analoge Modell überträgt sehr niedrige Frequenzen mit einer Verstärkung nahe eins und dämpft höhere Frequenzen zunehmend. An der Grenzkreisfrequenz <InlineMath math="\omega = \omega_c" /> ergibt Einsetzen:
 
-<BlockMath math="|H(i\omega_c)|=\frac1{\sqrt{1+1^2}}=\frac1{\sqrt2}" />
+<BlockMath math="|H(i\omega_c)|=\frac{1}{\sqrt{1+1^2}}=\frac{1}{\sqrt{2}} \approx 0{,}707" />
 
-Die Verstärkung <InlineMath math="|H(i\omega)| = \frac{1}{\sqrt{1 + (\omega/\omega_c)^2}}" /> ist <InlineMath math="1" /> bei <InlineMath math="\omega = 0" />, <InlineMath math="\tfrac{1}{\sqrt2} \approx 0{,}707" /> bei der Grenzfrequenz <InlineMath math="\omega = \omega_c" /> und fällt mit wachsender Frequenz gegen <InlineMath math="0" />.
+Verfolge im Diagramm unten, wie die Verstärkung <InlineMath math="|H(i\omega)|" /> bei <InlineMath math="\omega = 0" /> mit <InlineMath math="1" /> beginnt, an der Grenzfrequenz auf <InlineMath math="0{,}707" /> sinkt und bei hohen Frequenzen gegen <InlineMath math="0" /> abfällt.
 
 <BarChart
   title={<>Verstärkung des Filters</>}
-  description={<>Balken von <InlineMath math="|H(i\omega)|" /> für <InlineMath math="\omega/\omega_c = 0;\ 0{,}5;\ 1;\ 2;\ 5;\ 10" />.</>}
+  description={<>Balken von <InlineMath math="|H(i\omega)|" /> für <InlineMath math="\omega/\omega_c" /> gleich <InlineMath math="0" />, <InlineMath math="0{,}5" />, <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="5" /> und <InlineMath math="10" />.</>}
   yAxisLabel="Verstärkung"
   data={[0, 0.5, 1, 2, 5, 10].map((x) => ({ name: String(x), value: 1 / Math.sqrt(1 + x ** 2) }))}
   chartConfig={{ value: { label: "Verstärkung", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-### Chemische Reaktionsgeschwindigkeit
+Sobald das Verhältnis <InlineMath math="\omega/\omega_c" /> über <InlineMath math="1" /> steigt, fallen die Balken steil bis unter <InlineMath math="0{,}1" /> bei Verhältnis <InlineMath math="10" /> ab. Dieser rasche Abfall zeigt, wie ein Tiefpassfilter hohe Frequenzen unterdrückt.
+
+### Chemischer Zerfall
 
 Für den **idealisierten Verbrauch erster Ordnung** eines Reaktanden <InlineMath math="A" /> gilt:
 
 <BlockMath math="[A](t)=[A]_0e^{-kt}, \qquad k>0" />
 
-Daraus folgt:
+Bilde den Grenzwert für beliebig große Zeiten:
 
 <BlockMath math="\lim_{t \to \infty}[A](t)=[A]_0\lim_{t \to \infty}e^{-kt}=0" />
 
-Diese Schlussfolgerung gehört zu diesem irreversiblen Modell erster Ordnung. Eine reversible Reaktion im Gleichgewicht benötigt im Allgemeinen ein anderes Modell und muss keine Reaktandenkonzentration von null haben.
+Diese Schlussfolgerung gilt nur für dieses irreversible Modell erster Ordnung. Eine reversible Reaktion im Gleichgewicht braucht im Allgemeinen ein anderes Modell und erreicht nicht zwingend null.
 
-## Fallzahl bei einem Impfziel berechnen
+## Impfziel und Modellgrenzen
 
-Dabei steht <InlineMath math="t" /> für die Zahl der geimpften Personen. Das folgende Modell berechnet mit <InlineMath math="N(t)" /> die Zahl der verbleibenden **positiven Fälle**:
+Kehre zur modellierten Zahl verbleibender **positiver Fälle** <InlineMath math="N(t)" /> mit <InlineMath math="t" /> geimpften Personen zurück und werte sie beim Zielwert <InlineMath math="t = 282{.}367 \text{ Menschen}" /> aus:
 
 <BlockMath math="\begin{aligned} &amp;N(t) \\ &amp;= 285000 - \sqrt{t^2 - t + (190{,}68)^3} \end{aligned}" />
 
-Wir berechnen <InlineMath math="N(282{.}367)" /> für ein Impfziel von <InlineMath math="282{.}367 \text{ Menschen}" />.
-
-### Daten und Annahmen
-
-Die Rechnung verwendet folgende Annahmen:
+Die Rechnung verwendet folgende Bevölkerungsannahmen:
 
 - Die Gesamtbevölkerung beträgt <InlineMath math="576{.}260 \text{ Menschen}" />.
 - Kinder machen <InlineMath math="21\%" /> und Erwachsene <InlineMath math="79\%" /> der Bevölkerung aus.
 - In jeder Altersgruppe beträgt der Anteil **positiver Fälle** <InlineMath math="30\%" />.
-- In diesem erfundenen Szenario sind berechtigte Erwachsene älter als <InlineMath math="18 \text{ Jahre}" /> und gehören nicht zur Gruppe positiver Fälle.
+- In diesem Szenario sind berechtigte Erwachsene älter als <InlineMath math="18 \text{ Jahre}" /> und gehören nicht zur Gruppe positiver Fälle.
 
-Aus diesen Annahmen folgen die folgenden Zahlen:
+Daraus ergeben sich die Personenzahlen und der prozentuale Zielanteil:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \text{Kinder} &amp;= 0{,}21 \times 576{.}260 \\ &amp;= 121{.}014{,}6 \\ &amp;\approx 121{.}015 \text{ Menschen} \end{aligned}" />
@@ -182,78 +174,52 @@ Aus diesen Annahmen folgen die folgenden Zahlen:
 <BlockMath math="\begin{aligned} &amp;\text{Positive Fälle insgesamt} \\ &amp;= 0{,}3 \times 576{.}260 \\ &amp;= 172{.}878 \text{ Menschen} \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\text{Positive Fälle unter Erwachsenen} \\ &amp;= 0{,}79 \times 0{,}30 \times 576{.}260 \\  &amp;= 136{.}573{,}62 \\ &amp;\approx 136{.}574 \text{ Menschen} \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\text{Berechtigte Erwachsene} \\ &amp;= 0{,}79 \times 0{,}70 \times 576{.}260 \\  &amp;= 318{.}671{,}78 \\ &amp;\approx 318{.}672 \text{ Menschen} \end{aligned}" />
-</MathContainer>
-
-Mit der ungerundeten Zahl der berechtigten Erwachsenen ergibt sich für den Zielanteil:
-
 <BlockMath math="\frac{282{.}367}{318{.}671{,}78}\times 100\% \approx 88{,}6\%" />
-
-Das Ziel entspricht in dieser Rechnung ungefähr <InlineMath math="88{,}6\%" /> der berechtigten Erwachsenen. Die vereinfachte Formel zeigt nur, wie die Funktion an diesem Zielwert ausgewertet wird. Sie kann kein reales Impfziel festlegen.
-
-### Berechnung
-
-Für die Fallzahl des Modells verwenden wir <InlineMath math="t=282{.}367" />:
-
-<MathContainer>
-  <BlockMath math="\begin{aligned} R_0 &amp;=(282367)^2-282367 +(190{,}68)^3 \end{aligned}" />
-
-  <BlockMath math="N(282367)=285000-\sqrt{R_0}" />
 </MathContainer>
 
-**Schritt 1** berechnet den konstanten Term.
+Das Ziel entspricht ungefähr <InlineMath math="88{,}6\%" /> der berechtigten Erwachsenen. Die vereinfachte Formel übt nur das Auswerten einer Funktion und legt kein reales Impfziel fest.
 
-<BlockMath math="\begin{aligned} &amp;(190{,}68)^3 \\ &amp;= 190{,}68 \times 190{,}68 \times 190{,}68 \\ &amp;\approx 6{.}932{.}907{,}88 \end{aligned}" />
-
-Der angezeigte Wert ist auf zwei Dezimalstellen gerundet. Die nächste Rechnung verwendet intern weiterhin den **ungerundeten Wert**.
-
-**Schritt 2** berechnet das Quadrat der Impfzahl.
-
-<BlockMath math="(282{.}367)^2 = 79{.}731{.}122{.}689" />
-
-**Schritt 3** fasst die Werte unter der Wurzel zusammen.
-
-<BlockMath math="\begin{aligned} &amp;79731122689-282367 \\ &amp;\quad{}+6932907{,}88 \\ &amp;=79737773229{,}88 \end{aligned}" />
-
-**Schritt 4** liefert das Endergebnis.
+Berechne <InlineMath math="N(282{.}367)" /> in vier Schritten und behalte intern stets den **ungerundeten Wert**:
 
 <MathContainer>
-  <BlockMath math="R_0\approx79737773229{,}88" />
-
-  <BlockMath math="N(282367)=285000-\sqrt{R_0}" />
-  <BlockMath math="\approx 285{.}000 - 282{.}378{,}78" />
-  <BlockMath math="= 2{.}621{,}22 \approx 2{.}621 \text{ Menschen}" />
+  <BlockMath math="(190{,}68)^3 \approx 6{.}932{.}907{,}88" />
+  <BlockMath math="(282{.}367)^2 = 79{.}731{.}122{.}689" />
+  <BlockMath math="R_0 = 79{.}731{.}122{.}689 - 282{.}367 + 6{.}932{.}907{,}88 \approx 79{.}737{.}773{.}229{,}88" />
+  <BlockMath math="N(282{.}367) = 285{.}000 - \sqrt{R_0} \approx 285{.}000 - 282{.}378{,}78 = 2{.}621{,}22 \approx 2{.}621 \text{ Menschen}" />
 </MathContainer>
 
-### Bedeutung des Ergebnisses
+Die Formel liefert etwa <InlineMath math="2{.}621" /> verbleibende Fälle, doch **die Anfangswerte passen nicht zusammen**: die Formel gibt <InlineMath math="N(0)\approx 282{.}367" />, während die Bevölkerungsannahmen nur <InlineMath math="172{.}878" /> Anfangsfälle liefern. Der Wert <InlineMath math="2{.}621 \text{ Fälle}" /> beantwortet also nur die Rechenaufgabe. Echte Entscheidungen brauchen zusätzlich geprüfte Daten zu:
 
-Wenn <InlineMath math="282{.}367" /> Personen geimpft sind, liefert die Formel ungefähr <InlineMath math="2{.}621" /> verbleibende Fälle. Dieses Ergebnis stammt nur aus der vereinfachten Formel. Für eine Prognose oder die Verteilung von Gesundheitsressourcen werden reale Daten benötigt.
+1. Aktuellen und erwarteten **Krankenhauskapazitäten**
+2. Verfügbarem **medizinischem Personal** und seiner Auslastung
+3. Der **Ressourcenverteilung** unter mehreren plausiblen Szenarien
+4. Unsicherheit und einer ehrlichen **öffentlichen Kommunikation**
 
-Die **Anfangswerte stimmen nicht überein**: Die Formel ergibt <InlineMath math="N(0)\approx282367" />, die Bevölkerungsannahmen ergeben hingegen <InlineMath math="172878" /> Anfangsfälle. Das Beispiel übt daher das Auswerten und Hinterfragen eines Modells. Das Formelergebnis darf nicht als Prognose für die beschriebene Bevölkerung gelesen werden.
+> Ein Grenzwert beschreibt das Verhalten einer Formel, nicht ob sie zur Wirklichkeit passt. Nenne immer Annahmen, Gültigkeitsbereich, Einheiten und Unsicherheit, wenn du ein Modellergebnis erklärst.
 
-## Grenzen von Formel und Modell
+## Modellgrenzwerte bestimmen
 
-Der Wert <InlineMath math="2{.}621 \text{ Fälle}" /> beantwortet die mathematische Frage zur vorgegebenen Formel. Eine reale Entscheidung bräuchte zusätzlich unabhängig geprüfte Erkenntnisse über:
+Übe das Bestimmen des **Zielwerts** an drei Anwendungsmodellen. Benenne zuerst die laufende Größe und berechne dann den Grenzwert.
 
-1. Aktuelle und erwartete **Krankenhauskapazitäten**
-2. Verfügbares **medizinisches Personal** und seine Auslastung
-3. Die **Ressourcenverteilung** unter mehreren plausiblen Szenarien
-4. Unsicherheit und eine ehrliche **öffentliche Kommunikation**
+1. Ein Pharmaunternehmen modelliert die kumulierte Impfstoffproduktion für <InlineMath math="t \geq 0" /> mit:
 
-> Ein Grenzwert beschreibt das Verhalten einer Formel. Ob die Formel zu den tatsächlichen Bedingungen passt, muss mit realen Daten geprüft werden. Nenne deshalb die Annahmen, den Gültigkeitsbereich, die Einheiten und die Unsicherheit des Modells, wenn du das berechnete Ergebnis erklärst.
+   <BlockMath math="P(t) = 50000(1 - e^{-0{,}1t})" />
 
-## Übungen
+   Bestimme die langfristige Produktionsgrenze, die das Modell vorhersagt.
 
-Jede Aufgabe gibt eine Situation vor und verlangt den Wert, dem sich eine Größe nähert. Bestimme zuerst die Größe und berechne dann den **Grenzwert**.
+2. Ein vereinfachtes Modell zählt alle Menschen, die sich bis zum Zeitpunkt <InlineMath math="t \geq 0" /> infiziert haben:
 
-1. Ein Pharmaunternehmen modelliert die kumulierte Impfstoffproduktion mit <InlineMath math="P(t) = 50000(1 - e^{-0{,}1t})" /> für <InlineMath math="t \geq 0" />. Bestimme die langfristige Produktionsgrenze, die das Modell vorhersagt.
+   <BlockMath math="I(t) = \frac{100000t}{t + 50}" />
 
-2. Die kumulierte Reichweite einer Nachricht in sozialen Medien wird durch <InlineMath math="I(t) = \frac{100000t}{t + 50}" /> für <InlineMath math="t \geq 0" /> modelliert. Berechne den Grenzwert für <InlineMath math="t \to \infty" /> und erkläre die vom Modell vorhergesagte langfristige Reichweite.
+   Berechne den Grenzwert für <InlineMath math="t \to \infty" /> und erkläre, was dieser Wert im Modell bedeutet.
 
-3. Die Gesamtkosten für die Produktion von <InlineMath math="x" /> Masken werden durch <InlineMath math="C(x) = 1000 + 5x + 0{,}01x^2" /> modelliert. Bestimme die Grenzkostenfunktion mit der Grenzwertdefinition und vergleiche sie anschließend mit den exakten Zusatzkosten beim Anstieg von <InlineMath math="x" /> auf <InlineMath math="x+1" /> Einheiten.
+3. Die Gesamtkosten für die Produktion von <InlineMath math="x" /> Masken lauten:
 
-### Lösungen
+   <BlockMath math="C(x) = 1000 + 5x + 0{,}01x^2" />
 
-**Aufgabe 1**. Die langfristige Grenze des Modells ergibt sich aus dem **Grenzwert** für <InlineMath math="t \to \infty" />:
+   Bestimme die Grenzkostenfunktion über den Grenzwert und vergleiche sie mit den exakten Zusatzkosten beim Schritt von <InlineMath math="x" /> auf <InlineMath math="x+1" /> Einheiten.
+
+**Aufgabe 1**. Die langfristige Grenze ergibt sich aus dem **Grenzwert** für <InlineMath math="t \to \infty" />:
 
 <MathContainer>
 <BlockMath math="\lim_{t \to \infty} P(t) = \lim_{t \to \infty} 50000(1 - e^{-0{,}1t})" />
@@ -261,9 +227,9 @@ Jede Aufgabe gibt eine Situation vor und verlangt den Wert, dem sich eine Größ
 <BlockMath math="\begin{aligned}  &amp;= 50000(1 - 0) \\ &amp;= 50000 \text{ Impfeinheiten} \end{aligned}" />
 </MathContainer>
 
-Die kumulierte Produktion nähert sich im Modell <InlineMath math="50{.}000" /> Impfstoffeinheiten. Für ein endliches <InlineMath math="t" /> erreicht sie diesen Wert nicht genau, weil <InlineMath math="e^{-0{,}1t}>0" /> für jedes endliche <InlineMath math="t" /> gilt.
+Die kumulierte Produktion nähert sich im Modell <InlineMath math="50{.}000" /> Impfstoffeinheiten. Für jedes endliche <InlineMath math="t" /> bleibt sie darunter, weil <InlineMath math="e^{-0{,}1t}>0" /> gilt.
 
-**Aufgabe 2**. Teile Zähler und Nenner durch <InlineMath math="t" />, um den **gegen null gehenden Term** zu erkennen. Die Division ist für <InlineMath math="t>0" /> zulässig, also in der Nähe dieses Grenzübergangs.
+**Aufgabe 2**. Teile Zähler und Nenner durch <InlineMath math="t" />, um den **gegen null gehenden Term** sichtbar zu machen. Die Division ist für <InlineMath math="t>0" /> zulässig:
 
 <MathContainer>
 <BlockMath math="\lim_{t \to \infty} I(t) = \lim_{t \to \infty} \frac{100000t}{t + 50}" />
@@ -271,47 +237,27 @@ Die kumulierte Produktion nähert sich im Modell <InlineMath math="50{.}000" /> 
 <BlockMath math="= \frac{100000}{1 + 0} = 100000 \text{ Menschen}" />
 </MathContainer>
 
-Innerhalb des Modells nähert sich die kumulierte Reichweite mit zunehmender Zeit <InlineMath math="100{.}000 \text{ Menschen}" />. Dieser Grenzwert ist ein modelliertes Sättigungsniveau, das nur unter den Annahmen des Modells gilt.
+Mit wachsender Zeit nähert sich die Gesamtzahl im Modell <InlineMath math="100{.}000 \text{ Menschen}" />. Vergleiche im Diagramm, wie groß der Abstand zu dieser Zahl zu den angegebenen Zeitpunkten bleibt.
 
-**Aufgabe 3**. Die Grenzkosten sind die Ableitung der Kostenfunktion und lassen sich mit der Grenzwertdefinition berechnen:
+**Aufgabe 3**. Die Grenzkosten entstehen als Ableitung der Kostenfunktion direkt über die Grenzwertdefinition:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\text{Grenzkosten} \\ &amp;= \lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} \end{aligned}" />
+<BlockMath math="\begin{aligned} C(x + \Delta x) &amp;= 1000 + 5(x + \Delta x) + 0{,}01(x + \Delta x)^2 \\ &amp;= 1000 + 5x + 5\Delta x + 0{,}01x^2 + 0{,}02x\Delta x + 0{,}01(\Delta x)^2 \end{aligned}" />
+<BlockMath math="C(x + \Delta x) - C(x) = 5\Delta x + 0{,}02x\Delta x + 0{,}01(\Delta x)^2" />
+<BlockMath math="\lim_{\Delta x \to 0} \frac{C(x + \Delta x) - C(x)}{\Delta x} = \lim_{\Delta x \to 0} (5 + 0{,}02x + 0{,}01\Delta x) = 5 + 0{,}02x" />
 </MathContainer>
 
-**Detaillierte Schritte**:
-
-<BlockMath math="\begin{aligned} C(x + \Delta x) &amp;= 1000 + 5(x + \Delta x) \\ &amp;\quad{}+ 0{,}01(x + \Delta x)^2 \end{aligned}" />
-
-Wir multiplizieren aus:
-
-<BlockMath math="(x + \Delta x)^2 = x^2 + 2x\Delta x + (\Delta x)^2" />
-
-Dann setzen wir den Ausdruck ein:
-
-<BlockMath math="\begin{aligned} &amp;C(x + \Delta x) \\ &amp;= 1000 + 5x \\ &amp;\quad{}+ 5\Delta x + 0{,}01x^2 \\ &amp;\quad{}+ 0{,}02x\Delta x + 0{,}01(\Delta x)^2 \end{aligned}" />
-
-Also,
+Die Grenzkostenfunktion lautet <InlineMath math="C'(x)=5+0{,}02x" /> Geldeinheiten pro Produktionseinheit. Vergleiche sie mit den exakten Zusatzkosten der nächsten ganzen Einheit:
 
 <MathContainer>
-<BlockMath math="\begin{aligned} &amp;C(x + \Delta x) - C(x) \\ &amp;= 5\Delta x \\ &amp;\quad{}+ 0{,}02x\Delta x + 0{,}01(\Delta x)^2 \end{aligned}" />
-<BlockMath math="\begin{aligned} &amp;\frac{C(x + \Delta x) - C(x)}{\Delta x} \\ &amp;= 5 + 0{,}02x + 0{,}01\Delta x \end{aligned}" />
-<BlockMath math="\begin{aligned} &amp;\lim_{\Delta x \to 0} (5 + 0{,}02x + 0{,}01\Delta x) \\ &amp;= 5 + 0{,}02x \end{aligned}" />
+<BlockMath math="C(x+1)-C(x) = 1000 + 5(x+1) + 0{,}01(x+1)^2 - (1000 + 5x + 0{,}01x^2)" />
+<BlockMath math="= 5{,}01 + 0{,}02x" />
 </MathContainer>
 
-Damit lautet die Grenzkostenfunktion <InlineMath math="C'(x)=5+0{,}02x" /> Geldeinheiten pro Produktionseinheit.
+Die Ableitung liegt um <InlineMath math="0{,}01" /> Geldeinheit unter dem exakten Zuwachs um eine Einheit. Der kleine Abstand bestätigt, dass Grenzkosten eine momentane Änderungsrate bilden und diskrete Zusatzkosten nur annähern.
 
-Die exakten Zusatzkosten der nächsten ganzen Einheit sind:
-
-<MathContainer>
-<BlockMath math="C(x+1)-C(x)" />
-<BlockMath math="\begin{aligned}  &amp;=1000 +5(x+1) \\ &amp;\quad{}+0{,}01(x+1)^2 \\ &amp;\quad{}-(1000+5x+0{,}01x^2) \end{aligned}" />
-<BlockMath math="=5{,}01+0{,}02x" />
-</MathContainer>
-
-Bei diesem Modell liegt die Ableitung um <InlineMath math="0{,}01" /> Geldeinheit unter dem exakten Zuwachs um eine Einheit. Der Vergleich zeigt, weshalb Grenzkosten eine momentane Änderungsrate sind und die diskreten Kosten der nächsten Einheit nur annähern.
-
-Aufgabe 2 als Diagramm: <InlineMath math="I(t) = \frac{100.000t}{t + 50}" /> kriecht auf <InlineMath math="100.000" /> zu. Bei <InlineMath math="t = 50" /> ist es die Hälfte, bei <InlineMath math="t = 200" /> sind es <InlineMath math="80.000" /> und bei <InlineMath math="t = 5.000" /> etwa <InlineMath math="99.010" />.
+Verfolge das Wachstum von <InlineMath math="I(t)" /> aus Aufgabe 2 im Diagramm unten: bei <InlineMath math="t = 50" /> liegt es bei der Hälfte, bei <InlineMath math="t = 200" /> bei <InlineMath math="80{.}000" /> und bei <InlineMath math="t = 5{.}000" /> nahe <InlineMath math="99{.}010" />.
 
 <BarChart
   title={<>Infektionen, die sich dem Grenzwert nähern</>}
@@ -320,3 +266,5 @@ Aufgabe 2 als Diagramm: <InlineMath math="I(t) = \frac{100.000t}{t + 50}" /> kri
   data={[50, 100, 200, 500, 1000, 5000].map((x) => ({ name: String(x), value: (100000 * x) / (x + 50) }))}
   chartConfig={{ value: { label: "Personen", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Die Balken nähern sich der Obergrenze von <InlineMath math="100{.}000" />. Für jeden endlichen Zeitpunkt mit <InlineMath math="t>0" /> bleibt der Abstand positiv, denn der Term <InlineMath math="50/t" /> im Nenner ist dann größer als null.

@@ -2,17 +2,17 @@ import type {
   compileExplanationDocument,
   compileReadingDocument,
 } from "@nakafa/aksara-compiler/assessment/document";
-import {
-  hashExamProfile,
-  type hashPaper,
-  type hashStimulusVersion,
+import type {
+  hashPaper,
+  hashStimulusVersion,
 } from "@nakafa/aksara-contracts/assessment/hash";
+import { hashExamProfile } from "@nakafa/aksara-contracts/assessment/hash";
 import type {
   verifyPaperPlaces,
   verifyPaperStimuli,
 } from "@nakafa/aksara-contracts/assessment/paper";
+import type { AssessmentRow } from "@nakafa/aksara-contracts/assessment/snapshot";
 import {
-  type AssessmentRow,
   AssessmentRowOrder,
   digestAssessmentRows,
   hashAssessmentRow,
@@ -26,8 +26,13 @@ import type {
 import { projectTryoutCatalog } from "@nakafa/aksara-corpus/tryout/catalog";
 import type { loadTryoutContent } from "@nakafa/aksara-corpus/tryout/content";
 import { makeExamProfile } from "@nakafa/aksara-corpus/tryout/profile";
-import type { FileSystem, Path } from "effect";
-import { Array as Arr, Effect, Option, type Schema, Stream } from "effect";
+import type { FileSystem, Path, Schema } from "effect";
+import { Array as Arr, Effect, Option, Stream } from "effect";
+import type { PartsReleaseError } from "#publisher/assessment/guard";
+import {
+  NAKAFA_SERVES_PARTS,
+  requireServableParts,
+} from "#publisher/assessment/guard";
 import type {
   AssembledItem,
   AssembleItemError,
@@ -53,19 +58,20 @@ function itemRows(item: AssembledItem): readonly AssessmentRow[] {
 }
 
 /** The checkout and the loaded try-out content that one snapshot publishes. */
-export interface AssessmentSnapshotInput {
+interface AssessmentSnapshotInput {
   readonly checkoutRoot: string;
   readonly content: TryoutContent;
 }
 
 /** One prepared assessment snapshot: its manifest and its replayable rows. */
-export interface PreparedAssessmentSnapshot {
+interface PreparedAssessmentSnapshot {
   readonly manifest: Extract<ContentSnapshotManifest, { family: "assessment" }>;
   readonly rows: Stream.Stream<ContentSnapshotRow>;
 }
 
 /** Every failure of preparing the assessment snapshot. */
-export type PrepareAssessmentSnapshotError =
+type PrepareAssessmentSnapshotError =
+  | PartsReleaseError
   | AssembleItemError
   | Schema.SchemaError
   | Effect.Error<ReturnType<typeof compileExplanationDocument>>
@@ -85,7 +91,8 @@ export type PrepareAssessmentSnapshotError =
  * Prepares the assessment snapshot of the active try-outs: the profile of
  * every track, the frozen paper of every set with its items, readings, keys,
  * and explanations, and the catalog that names the papers, as hashed rows in
- * canonical order with the digest over them.
+ * canonical order with the digest over them. It refuses items with parts
+ * until Nakafa production serves them (`assessment/guard`).
  */
 export const prepareAssessmentSnapshot: (
   input: AssessmentSnapshotInput
@@ -96,6 +103,7 @@ export const prepareAssessmentSnapshot: (
 > = Effect.fn("AksaraPublisher.prepareAssessmentSnapshot")(function* (
   input: AssessmentSnapshotInput
 ) {
+  yield* requireServableParts(input.content.sets, NAKAFA_SERVES_PARTS);
   const tracks = yield* Effect.forEach(
     Arr.flatMap(input.content.exams, (exam) =>
       Arr.map(exam.tracks, (track) => ({ exam, track }))

@@ -1,0 +1,65 @@
+# Given
+
+The buoy is a sealed upright cylinder <InlineMath math="1.2\text{ m}" /> tall, with a cross-sectional area of <InlineMath math="0.50\text{ m}^2" /> and a mass of <InlineMath math="150\text{ kg}" />. A cable <InlineMath math="4.0\text{ m}" /> long joins its base to an anchor on the bed, and **the cable does not stretch**. The water has a density of <InlineMath math="1000\text{ kg m}^{-3}" />, and <InlineMath math="g=10\text{ m s}^{-2}" />. A <InlineMath math="60\text{ kg}" /> worker later **climbs onto the buoy at a depth of <InlineMath math="4.8\text{ m}" />**.
+
+# Asked
+
+The water depth at which the cable first becomes tight, the tension at a depth of <InlineMath math="4.8\text{ m}" />, and the tension once the worker is aboard.
+
+# Solution
+
+A balloon tied to a chair by a long string bobs about with **the string hanging loose**, until it rises far enough to pull the string straight. After that, any more lift goes into the string. The buoy and its cable behave the same way as the reservoir fills.
+
+> A floating body displaces its own weight of water. Once a cable holds it down, the upthrust is set by how far it is held under, and the cable supplies whatever the weight does not.
+
+## When the cable goes tight
+
+Floating freely, the buoy sinks until **the water it displaces weighs <InlineMath math="1500\text{ N}" />**:
+
+<BlockMath math="\begin{aligned}
+d &= \frac{1500}{1000\times10\times0.50}=0.30\text{ m}\\
+D &= 4.0+0.30=4.3\text{ m}
+\end{aligned}" />
+
+## The tension in the deeper water
+
+The base cannot rise above <InlineMath math="4.0\text{ m}" />, so the buoy is **held <InlineMath math="0.80\text{ m}" /> under**, and the cable supplies the difference between upthrust and weight:
+
+<BlockMath math="\begin{aligned}
+U&=1000\times10\times0.50\times(4.8-4.0)=4000\text{ N}\\
+T&=4000-1500=2500\text{ N}
+\end{aligned}" />
+
+## The worker climbs aboard
+
+The cable does not stretch, so the buoy stays <InlineMath math="0.80\text{ m}" /> under and **the upthrust stays <InlineMath math="4000\text{ N}" />**. The worker's weight now does part of the cable's job:
+
+<BlockMath math="\begin{aligned}
+4000 &= 1500+600+T\\
+T &= 1900\text{ N}
+\end{aligned}" />
+
+The chart below follows the cable tension as the reservoir fills, with and without the worker. Read both lines at a depth of <InlineMath math="4.8\text{ m}" />.
+
+<Chart
+  title={<>Cable tension as the reservoir fills</>}
+  description={<>Water depth in metres along the bottom. The cable stays slack until the floating buoy is lifted to the end of it, and after that every extra <InlineMath math="0.10\text{ m}" /> of water adds <InlineMath math="500\text{ N}" /> of upthrust and of tension. With the worker aboard, the cable goes tight a little later and then carries <InlineMath math="600\text{ N}" /> less.</>}
+  categories={["4.0", "4.2", "4.4", "4.6", "4.8", "5.0", "5.2"]}
+  series={[
+    { label: "Buoy alone", mark: "line", values: [0, 0, 500, 1500, 2500, 3500, 4500] },
+    { label: "Worker aboard", mark: "line", values: [0, 0, 0, 900, 1900, 2900, 3900] },
+  ]}
+  valueLabel="Tension (N)"
+/>
+
+Each extra <InlineMath math="0.10\text{ m}" /> of water adds <InlineMath math="500\text{ N}" /> once the cable is tight, and **the worker's line sits <InlineMath math="600\text{ N}" /> lower**, still above zero, so the cable stays tight.
+
+## Answers that misplace the weights
+
+- <InlineMath math="4.0\text{ m}" /> treats the buoy as riding on top of the water instead of **floating partly under it**.
+- <InlineMath math="4000\text{ N}" /> gives the whole upthrust to the cable, forgetting that part of it holds up the buoy's own weight.
+- <InlineMath math="3100\text{ N}" /> pictures the worker hanging from the cable, yet the worker presses the buoy down along with the cable.
+
+# Answer
+
+The cable first goes tight at **a depth of <InlineMath math="4.3\text{ m}" />, its tension is <InlineMath math="2500\text{ N}" /> at <InlineMath math="4.8\text{ m}" />, and it falls to <InlineMath math="1900\text{ N}" /> with the worker aboard**.

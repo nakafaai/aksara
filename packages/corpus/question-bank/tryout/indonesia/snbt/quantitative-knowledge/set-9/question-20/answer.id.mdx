@@ -1,29 +1,50 @@
-Setiap suku hasil penjabaran berbentuk <InlineMath math="a^ib^jc^k" /> dengan <InlineMath math="i+j+k=10" />. Rencananya: hitung semua bentuk suku yang mungkin, lalu periksa **suku mana yang saling menghapus** saat kedua penjabaran dikurangkan.
+# Diketahui
 
-# Suku pada satu penjabaran
+Bentuk aljabar berikut dijabarkan lengkap, lalu **suku sejenisnya digabungkan**, sehingga suku yang koefisiennya menjadi nol hilang.
 
-Pada <InlineMath math="(a+b+c)^{10}" />, setiap pasangan pangkat <InlineMath math="(i,j,k)" /> dari bilangan cacah dengan <InlineMath math="i+j+k=10" /> muncul sebagai **satu suku dengan koefisien positif**. Untuk setiap <InlineMath math="i" />, pangkat <InlineMath math="j" /> bisa <InlineMath math="0" /> sampai <InlineMath math="10-i" />, jadi ada <InlineMath math="11-i" /> pilihan, dan <InlineMath math="k" /> ikut tertentu.
+<BlockMath math="(a+b+c)^{10}-(a-b-c)^{10}" />
+
+# Ditanyakan
+
+Banyak suku dengan koefisien tidak nol pada hasil penyederhanaan itu.
+
+# Penyelesaian
+
+> Mengganti <InlineMath math="b" /> dan <InlineMath math="c" /> dengan lawannya hanya membalik tanda suku yang pangkat <InlineMath math="b" /> dan <InlineMath math="c" />-nya berjumlah ganjil, dan justru suku itulah yang bertahan setelah pengurangan.
+
+Setiap suku hasil penjabaran berbentuk <InlineMath math="a^ib^jc^k" /> dengan jumlah pangkat <InlineMath math="i+j+k" /> sama dengan <InlineMath math="10" />. Rencananya: hitung semua bentuk suku yang mungkin, lalu periksa **suku mana yang saling menghapus** saat kedua penjabaran dikurangkan.
+
+## Suku pada satu penjabaran
+
+Pada <InlineMath math="(a+b+c)^{10}" />, setiap pasangan pangkat <InlineMath math="(i,j,k)" /> dari bilangan cacah berjumlah <InlineMath math="10" /> muncul sebagai **satu suku dengan koefisien positif**. Untuk setiap <InlineMath math="i" />, pangkat <InlineMath math="j" /> bisa <InlineMath math="0" /> sampai <InlineMath math="10-i" />, jadi ada <InlineMath math="11-i" /> pilihan, dan <InlineMath math="k" /> ikut tertentu.
 
 <BlockMath math="11+10+9+\dots+1=66=\binom{12}{2}" />
 
-# Tanda pada penjabaran kedua
+## Tanda pada penjabaran kedua
 
-Tulis <InlineMath math="(a-b-c)^{10}=\big(a+(-b)+(-c)\big)^{10}" />. Suku yang sepadan adalah <InlineMath math="a^i(-b)^j(-c)^k=(-1)^{j+k}a^ib^jc^k" /> dengan koefisien yang sama. Setelah dikurangkan, koefisien suku <InlineMath math="a^ib^jc^k" /> dikali <InlineMath math="1-(-1)^{j+k}" />.
+Penjabaran kedua sama dengan penjabaran pertama setelah <InlineMath math="b" /> dan <InlineMath math="c" /> diganti lawannya, jadi setiap suku hanya mendapat faktor tanda dengan koefisien yang sama.
+
+<BlockMath math="\begin{aligned}
+(a-b-c)^{10}&=\big(a+(-b)+(-c)\big)^{10}\\
+a^i(-b)^j(-c)^k&=(-1)^{j+k}a^ib^jc^k
+\end{aligned}" />
+
+Setelah dikurangkan, koefisien suku <InlineMath math="a^ib^jc^k" /> dikali <InlineMath math="1-(-1)^{j+k}" />.
 
 <BlockMath math="\begin{aligned}
 j+k\ \text{genap}&\;\Longrightarrow\;1-1=0\\
 j+k\ \text{ganjil}&\;\Longrightarrow\;1-(-1)=2
 \end{aligned}" />
 
-Jadi **suku bertahan hanya jika <InlineMath math="j+k" /> ganjil**. Karena <InlineMath math="j+k=10-i" /> dan <InlineMath math="10" /> genap, syarat itu sama dengan <InlineMath math="i" /> ganjil.
+Jadi **suku bertahan hanya jika <InlineMath math="j+k" /> ganjil**. Karena <InlineMath math="j+k" /> sama dengan <InlineMath math="10-i" /> dan <InlineMath math="10" /> genap, syarat itu sama dengan <InlineMath math="i" /> ganjil.
 
-# Menghitung suku yang bertahan
+## Menghitung suku yang bertahan
 
 Untuk <InlineMath math="i=1,3,5,7,9" />, banyak pilihan <InlineMath math="(j,k)" /> adalah <InlineMath math="11-i" />.
 
 <BlockMath math="10+8+6+4+2=30" />
 
-Grafik berikut menghitung suku menurut pangkat <InlineMath math="i" /> dari <InlineMath math="a" />. **Hanya batang pada <InlineMath math="i" /> ganjil yang bertahan**, dan jumlahnya <InlineMath math="10+8+6+4+2=30" />.
+Grafik berikut menghitung suku menurut pangkat <InlineMath math="i" /> dari <InlineMath math="a" />.
 
 <Chart
   title={<>Banyak suku <InlineMath math="a^ib^jc^k" /> menurut pangkat <InlineMath math="i" /></>}
@@ -37,8 +58,16 @@ Grafik berikut menghitung suku menurut pangkat <InlineMath math="i" /> dari <Inl
   valueLabel="Banyak suku"
 />
 
-Cek dengan sisi lain: suku dengan <InlineMath math="i" /> genap ada <InlineMath math="11+9+7+5+3+1=36" />, semuanya hilang, dan <InlineMath math="30+36=66" />, cocok dengan banyak suku awal.
+**Hanya batang pada <InlineMath math="i" /> ganjil yang bertahan**, dan tingginya turun dua demi dua dari <InlineMath math="10" /> sampai <InlineMath math="2" />. Setiap batang genap yang saling hapus satu lebih tinggi daripada batang ganjil di sebelah kanannya, jadi suku yang bertahan kurang dari separuh.
+
+Cek dengan sisi lain. Suku dengan <InlineMath math="i" /> genap semuanya hilang, dan banyaknya dihitung dengan cara yang sama.
+
+<BlockMath math="11+9+7+5+3+1=36\qquad 30+36=66" />
+
+Totalnya cocok dengan banyak suku awal.
 
 Jawaban <InlineMath math="66" /> muncul kalau kamu **lupa ada suku yang saling menghapus**. Jawaban <InlineMath math="36" /> muncul kalau kamu mengambil suku yang justru hilang, seolah kedua bentuk dijumlahkan. Jawaban <InlineMath math="33" /> muncul kalau kamu menganggap tepat separuh suku bertahan.
 
-Jadi, hasil penyederhanaan itu memuat <InlineMath math="30" /> suku.
+# Jawaban
+
+**Hasil penyederhanaan memuat <InlineMath math="30" /> suku dengan koefisien tidak nol, yaitu semua suku yang pangkat <InlineMath math="a" />-nya ganjil**.

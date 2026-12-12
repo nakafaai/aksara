@@ -1,4 +1,18 @@
-# The new sample space
+# Given
+
+Three fair six-sided dice are rolled together. **It is given that the product of the three faces is even**.
+
+# Asked
+
+The probability that at least one die shows a <InlineMath math="6" />.
+
+# Solution
+
+> In conditional probability, the given information shrinks the sample space, so the denominator changes too. An at least one event is usually easiest to count through its complement, which is none at all.
+
+First count the outcomes with an even product as the new sample space. **Then count the outcomes with at least one <InlineMath math="6" /> through the complement**, and make sure they all sit inside the new sample space.
+
+## The new sample space
 
 The phrase **given that the product is even** changes the sample space. You no longer count from all <InlineMath math="216" /> outcomes, only from the outcomes whose product is even.
 
@@ -6,7 +20,7 @@ A product of three numbers is odd only when all three are odd. Each die has <Inl
 
 <BlockMath math="\text{even product}=216-27=189" />
 
-# Counting outcomes with a six
+## Counting outcomes with a six
 
 First count the outcomes **without** a <InlineMath math="6" />: each die has <InlineMath math="5" /> choices, so there are <InlineMath math="5^3=125" />. The rest, <InlineMath math="216-125=91" /> outcomes, have at least one <InlineMath math="6" />.
 
@@ -29,9 +43,15 @@ The diagram below shows the sample space shrinking. **All <InlineMath math="91" 
 
 That makes sense: it's bigger than <InlineMath math="\tfrac{91}{216}" />, because knowing the product is even throws away outcomes that certainly have no <InlineMath math="6" />.
 
-So the probability is <InlineMath math="\tfrac{13}{27}" />.
+## Traps with the sample space and at least one
+
+The wrong options come from **not shrinking the sample space, or counting the at least one event wrongly**.
 
 - <InlineMath math="\tfrac{91}{216}" /> ignores the "even" information and still divides by <InlineMath math="216" />.
 - <InlineMath math="\tfrac{25}{63}" /> counts only outcomes with **exactly** one <InlineMath math="6" />, which is <InlineMath math="\tfrac{75}{189}" />.
 - <InlineMath math="\tfrac12" /> adds <InlineMath math="\tfrac16+\tfrac16+\tfrac16" />, but the three events aren't mutually exclusive.
 - <InlineMath math="\tfrac{19}{27}" /> thinks an even product means all three faces are even, so the sample space shrinks to <InlineMath math="27" /> outcomes.
+
+# Answer
+
+**The probability is <InlineMath math="\tfrac{13}{27}" />**. There are <InlineMath math="189" /> outcomes with an even product, and <InlineMath math="91" /> of them have at least one <InlineMath math="6" />.

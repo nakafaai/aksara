@@ -1,6 +1,18 @@
-Kamu mencari banyak perjalanan paling sedikit jika petugas bebas menyusun muatan. Rencananya begini: cari dulu **batas bawah**, yaitu banyak perjalanan yang pasti diperlukan, lalu tunjukkan satu rencana yang benar-benar mencapai batas itu.
+# Diketahui
 
-# Batas bawah dari jumlah panjang dan massa
+Seluruh <InlineMath math="11" /> kendaraan yang harus diseberangkan terdiri atas **<InlineMath math="3" /> truk (<InlineMath math="10\text{ m}" />, <InlineMath math="15\text{ ton}" />), <InlineMath math="2" /> bus (<InlineMath math="12\text{ m}" />, <InlineMath math="16\text{ ton}" />), <InlineMath math="5" /> mobil (<InlineMath math="5\text{ m}" />, <InlineMath math="2\text{ ton}" />), dan <InlineMath math="1" /> pikap (<InlineMath math="6\text{ m}" />, <InlineMath math="3\text{ ton}" />)**.
+
+Urutan antrean dibebaskan, tetapi setiap perjalanan tetap dibatasi panjang lajur paling banyak <InlineMath math="40\text{ m}" /> dan massa paling banyak <InlineMath math="30\text{ ton}" />.
+
+# Ditanyakan
+
+Paling sedikit berapa perjalanan yang diperlukan untuk menyeberangkan seluruh <InlineMath math="11" /> kendaraan jika petugas bebas menyusun muatan?
+
+# Penyelesaian
+
+> Buktikan dulu batas bawah jumlah perjalanan dari ketidakcocokan pasangan kendaraan berat, lalu bangun satu jadwal konkret yang mencapai angka itu tanpa melanggar batas dek.
+
+## Batas bawah dari jumlah panjang dan massa
 
 Hitung panjang dan massa seluruh <InlineMath math="11" /> kendaraan: <InlineMath math="3" /> truk, <InlineMath math="2" /> bus, <InlineMath math="5" /> mobil, dan <InlineMath math="1" /> pikap.
 
@@ -11,7 +23,7 @@ Hitung panjang dan massa seluruh <InlineMath math="11" /> kendaraan: <InlineMath
 
 Satu perjalanan membawa paling banyak <InlineMath math="40\text{ m}" /> dan <InlineMath math="30\text{ ton}" />. Karena <InlineMath math="85>2\cdot40" /> dan <InlineMath math="90=3\cdot30" />, jumlah ini hanya menunjukkan bahwa perlu paling sedikit <InlineMath math="3" /> perjalanan. Tetapi **kendaraan tidak bisa dipotong**, jadi angka <InlineMath math="3" /> belum tentu tercapai.
 
-# Kendaraan berat yang tidak bisa digabung
+## Kendaraan berat yang tidak bisa digabung
 
 Periksa pasangan kendaraan berat.
 
@@ -23,7 +35,7 @@ Periksa pasangan kendaraan berat.
 
 Misalkan cukup <InlineMath math="3" /> perjalanan. Kedua bus harus berada di dua perjalanan yang berbeda, dan **perjalanan yang membawa bus tidak bisa membawa truk**. Akibatnya ketiga truk harus masuk ke satu perjalanan yang tersisa, padahal tiga truk bermassa <InlineMath math="45\text{ ton}" />. Ini mustahil, jadi perlu paling sedikit <InlineMath math="4" /> perjalanan.
 
-# Rencana empat perjalanan
+## Rencana empat perjalanan
 
 Sekarang tunjukkan bahwa <InlineMath math="4" /> perjalanan memang cukup. Dua truk boleh berangkat bersama karena <InlineMath math="30\text{ ton}" /> tepat sama dengan batasnya.
 
@@ -34,9 +46,7 @@ Sekarang tunjukkan bahwa <InlineMath math="4" /> perjalanan memang cukup. Dua tr
 | ketiga | bus, tiga mobil | <InlineMath math="27\text{ m}" /> | <InlineMath math="22\text{ ton}" /> |
 | keempat | bus | <InlineMath math="12\text{ m}" /> | <InlineMath math="16\text{ ton}" /> |
 
-Setiap baris memenuhi kedua batas, dan **semua kendaraan terangkut tepat satu kali**: tiga truk, dua bus, lima mobil, dan satu pikap.
-
-Grafik berikut menggambar muatan keempat perjalanan itu. **Tidak ada batang yang melewati garis batasnya**, dan perjalanan pertama tepat menyentuh batas massa.
+Setiap baris memenuhi kedua batas, dan **semua kendaraan terangkut tepat satu kali**: tiga truk, dua bus, lima mobil, dan satu pikap. Grafik berikut menggambar panjang dan massa keempat perjalanan itu.
 
 <Chart
   title={<>Panjang lajur dan massa setiap perjalanan pada rencana empat perjalanan</>}
@@ -52,11 +62,15 @@ Grafik berikut menggambar muatan keempat perjalanan itu. **Tidak ada batang yang
   valueLabel="Nilai"
 />
 
-# Jawaban yang sering muncul
+Grafik memastikan **tidak ada batang panjang maupun massa yang melewati garis batasnya**, dan perjalanan pertama tepat menyentuh garis <InlineMath math="30\text{ ton}" /> sehingga jadwal empat perjalanan benar-benar sah.
+
+## Jawaban yang sering muncul
 
 Kedua jawaban ini **salah membaca syarat pemuatan**.
 
 - Jawaban <InlineMath math="3" /> hanya memakai jumlah panjang dan massa, lalu lupa bahwa bus tidak bisa digabung dengan bus atau truk.
 - Jawaban <InlineMath math="5" /> masih memakai aturan antre, padahal soal ini membebaskan urutan. Jawaban yang sama muncul jika muatan tepat <InlineMath math="30\text{ ton}" /> dianggap tidak boleh, karena setiap truk lalu harus berangkat tanpa truk lain.
 
-Jadi, paling sedikit diperlukan <InlineMath math="4" /> perjalanan untuk menyeberangkan seluruh kendaraan.
+# Jawaban
+
+**Paling sedikit diperlukan <InlineMath math="4" /> perjalanan untuk menyeberangkan seluruh <InlineMath math="11" /> kendaraan**.

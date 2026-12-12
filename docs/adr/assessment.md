@@ -65,10 +65,10 @@ keeps its learners).
 
 ### Interactions
 
-There are twelve kinds, aligned with QTI 3.0.1: `choice`, `matrix`, `match`,
+There are thirteen kinds, aligned with QTI 3.0.1: `choice`, `matrix`, `match`,
 `order`, `inlineChoice`, `textEntry`, `numericEntry`, `mathEntry`, `hotspot`,
-`gapMatch`, `graphPoint`, and `extendedText`. Upload and audio are planned and
-are not part of this decision.
+`gapMatch`, `graphPoint`, `extendedText`, and `sketch`. Upload and audio are
+planned and are not part of this decision.
 
 - Every interaction has an identifier and a label for screen readers, and none
   holds an answer key.
@@ -83,6 +83,17 @@ are not part of this decision.
   package: Nakafa ADR 0031 decides them in section 3 and gives answer evaluation
   to its `response` module in section 9. This package has no engine and tests
   none.
+- A `sketch` is a graph the learner draws on a plane that opens on a frame and
+  pans and zooms past it, with the points and asymptotes the item lets them
+  place. Its key lists the features the graph must show (zeros that cross or
+  touch, the y-intercept, turning points, inflection points, given points and
+  ends of the domain, asymptotes, where it rises or falls, and how it ends),
+  each as exact decimals and each a criterion of the item's rubric with the
+  feedback the learner reads when it is earned or missed. A
+  criterion may require earlier ones, so the shape is earned before any of its
+  points. Nakafa reads the features of the drawn strokes exactly, in the
+  plane's units with the key's tolerance for each kind of feature, and never
+  from pixels.
 - A field may sit inside a line of text only when its kind allows it: an inline
   choice, a text entry, a numeric entry, or a math entry. A gap match sits in the
   text once for each of its gaps. Every other kind sits as a block of its own.
@@ -102,9 +113,17 @@ The key counts the parts of every other kind, so the check of those belongs to
 the key-fit check below. The exam profile sets a default rule for every
 interaction kind, and an item may override it for one interaction. A default is
 `allOrNothing`, `perPart`, or `wrongParts`, never a rubric, so an extended text
-always carries its own. An exam scores its outcomes with one strategy: `irt`,
-`raw`, `penalized` (whole marks for a correct, a wrong, and a blank answer), or
-`composite` (a formula written out in every language).
+and a sketch always carry their own (`takesRubric`). Each criterion of a
+sketch's rubric is missed or earned: two levels, the lower worth no points. The
+key of a sketch checks exactly the criteria that its rubric scores
+(`hasKeyedRubrics`), so no feature is worth no points and no points go
+unchecked; the snapshot closure refuses a version whose key and rubric differ.
+A criterion of either rubric may carry `feedback`, the line the learner reads
+once it is scored (`earned` at its highest level, `missed` below it); it is
+required for a sketch and optional for an extended text.
+An exam scores its outcomes with one strategy: `irt`, `raw`, `penalized` (whole
+marks for a correct, a wrong, and a blank answer), or `composite` (a formula
+written out in every language).
 
 ### Keys
 
@@ -145,7 +164,8 @@ interaction.
   is not part of the task: the structure check of a family compares the sets, and
   the hash keeps the exact listing. A joint item names at least two of its
   interactions and sets no scoring override, so one rule scores it. An extended
-  text cannot join, because it needs a rubric override and a joint item has none.
+  text or a sketch cannot join, because each needs a rubric override and a joint
+  item has none.
   Its ceiling is the points of its first level (`jointCeiling`), not the sum of
   its interactions.
 - A version is immutable once published: a change is a new version. Its `hash`
@@ -215,15 +235,15 @@ interaction.
 
 ### Modules
 
-| Module | Owns |
-| --- | --- |
-| `document`, `inline`, `figure` | the Assessment Document, its inline nodes, the figure node over the Visual Catalog, and the image |
-| `interaction`, `choice`, `entry`, `graphic` | the twelve interactions |
-| `scoring` | rules, strategies, scales, the score ceiling of a rule, and the points of a wrong-parts table |
-| `key`, `explanation` | the answer key and the explanation of an item version, each a record of its own |
-| `item`, `stimulus`, `hash` | families, versions, shared readings, and their hashes |
-| `joint` | the joint rule of an item version: its levels, its ceiling, and the checks that it fits the version |
-| `profile`, `paper`, `tools` | exam profiles, frozen papers, and the tool registry |
+| Module                                                     | Owns                                                                                                         |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `document`, `inline`, `figure`                             | the Assessment Document, its inline nodes, the figure node over the Visual Catalog, and the image            |
+| `interaction`, `choice`, `entry`, `graphic`                | the twelve interactions                                                                                      |
+| `scoring`                                                  | rules, strategies, scales, the score ceiling of a rule, and the points of a wrong-parts table                |
+| `key`, `explanation`                                       | the answer key and the explanation of an item version, each a record of its own                              |
+| `item`, `stimulus`, `hash`                                 | families, versions, shared readings, and their hashes                                                        |
+| `joint`                                                    | the joint rule of an item version: its levels, its ceiling, and the checks that it fits the version          |
+| `profile`, `paper`, `tools`                                | exam profiles, frozen papers, and the tool registry                                                          |
 | `identity`, `scalar`, `part`, `fit`, `structure`, `record` | identifiers, shared scalars, and the checks that the other modules share, such as the size limit of a record |
 
 Every module has its own `./assessment/<module>` export except `scalar`,
@@ -239,27 +259,28 @@ Nakafa renderer and Tiptap share. The research behind this table (13 October
 processing templates, and the official examples. It could not open the ASI XSD,
 so every attribute name below needs an XSD check before any QTI XML is written.
 
-| Contract | QTI 3.0.1 |
-| --- | --- |
-| `choice` | `qti-choice-interaction` (`min-choices`, `max-choices`, `shuffle`) with `qti-simple-choice` |
-| `matrix` | `qti-match-interaction`: the statements are the first set, the columns the second |
-| `match` | `qti-match-interaction` with `qti-simple-match-set` and `match-max` on each `qti-simple-associable-choice` |
-| `order` | `qti-order-interaction` |
-| `inlineChoice` | `qti-inline-choice-interaction` |
-| `textEntry` | `qti-text-entry-interaction` (`expected-length`) |
-| `numericEntry` | `qti-text-entry-interaction` with a float response |
-| `mathEntry` | `qti-portable-custom-interaction`, because QTI has no interaction for a typed expression |
-| `hotspot` | `qti-hotspot-interaction` with `qti-hotspot-choice` (`shape`, `coords`) |
-| `gapMatch` | `qti-gap-match-interaction` with `qti-gap-text` (`match-max`) and `qti-gap` |
-| `graphPoint` | `qti-select-point-interaction` for points, `qti-portable-custom-interaction` for lines |
-| `extendedText` | `qti-extended-text-interaction` (`expected-lines`); QTI leaves its scoring to a person |
-| `allOrNothing` | the `match_correct` response processing template |
-| `perPart` | the `map_response` template with a `qti-mapping` (`qti-map-entry`, `default-value`, `lower-bound`) |
-| `wrongParts` | no standard template holds a table over the wrong parts: general response processing (Best Practices and Implementation Guide, section 3.4.2) |
-| `joint` | a composite item, which section 3.4.2 scores by general response processing, not by a standard template |
-| `rubric` | `qti-rubric-block` with `use="scoring"` and a float `SCORE` that a person sets |
-| score ceiling k | the float outcomes `SCORE` and `MAXSCORE` |
-| stimulus | `qti-assessment-stimulus` and `qti-assessment-stimulus-ref` |
+| Contract        | QTI 3.0.1                                                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `choice`        | `qti-choice-interaction` (`min-choices`, `max-choices`, `shuffle`) with `qti-simple-choice`                                                   |
+| `matrix`        | `qti-match-interaction`: the statements are the first set, the columns the second                                                             |
+| `match`         | `qti-match-interaction` with `qti-simple-match-set` and `match-max` on each `qti-simple-associable-choice`                                    |
+| `order`         | `qti-order-interaction`                                                                                                                       |
+| `inlineChoice`  | `qti-inline-choice-interaction`                                                                                                               |
+| `textEntry`     | `qti-text-entry-interaction` (`expected-length`)                                                                                              |
+| `numericEntry`  | `qti-text-entry-interaction` with a float response                                                                                            |
+| `mathEntry`     | `qti-portable-custom-interaction`, because QTI has no interaction for a typed expression                                                      |
+| `hotspot`       | `qti-hotspot-interaction` with `qti-hotspot-choice` (`shape`, `coords`)                                                                       |
+| `gapMatch`      | `qti-gap-match-interaction` with `qti-gap-text` (`match-max`) and `qti-gap`                                                                   |
+| `graphPoint`    | `qti-select-point-interaction` for points, `qti-portable-custom-interaction` for lines                                                        |
+| `extendedText`  | `qti-extended-text-interaction` (`expected-lines`); QTI leaves its scoring to a person                                                        |
+| `sketch`        | `qti-portable-custom-interaction`, because QTI has no interaction for a drawn graph                                                           |
+| `allOrNothing`  | the `match_correct` response processing template                                                                                              |
+| `perPart`       | the `map_response` template with a `qti-mapping` (`qti-map-entry`, `default-value`, `lower-bound`)                                            |
+| `wrongParts`    | no standard template holds a table over the wrong parts: general response processing (Best Practices and Implementation Guide, section 3.4.2) |
+| `joint`         | a composite item, which section 3.4.2 scores by general response processing, not by a standard template                                       |
+| `rubric`        | `qti-rubric-block` with `use="scoring"` and a float `SCORE` that a person sets                                                                |
+| score ceiling k | the float outcomes `SCORE` and `MAXSCORE`                                                                                                     |
+| stimulus        | `qti-assessment-stimulus` and `qti-assessment-stimulus-ref`                                                                                   |
 
 `max-choices="0"` is not used: its meaning is not confirmed by the sources read,
 so `maxChoices` is always a positive count.
@@ -274,12 +295,12 @@ Sources:
 
 ## Bounds
 
-| Bound | Value | Source |
-| --- | --- | --- |
-| Nesting of a document | 16 levels, `doc` being level 1 and a text node a level | Convex limits, section "Documents", row "Nesting depth": 16 |
-| Encoded record | 1 MiB (1,048,576 bytes) of UTF-8 JSON text | Convex limits, section "Documents", row "Size": 1 MiB |
-| Local identifier and kebab key | 128 characters | `tryout/key.ts`, the limit that try-out keys already use |
-| Family, profile, paper, stimulus, and asset identifier | 512 characters | `CONTENT_KEY_MAX_LENGTH` in `ids.ts` |
+| Bound                                                  | Value                                                  | Source                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------------------- |
+| Nesting of a document                                  | 16 levels, `doc` being level 1 and a text node a level | Convex limits, section "Documents", row "Nesting depth": 16 |
+| Encoded record                                         | 1 MiB (1,048,576 bytes) of UTF-8 JSON text             | Convex limits, section "Documents", row "Size": 1 MiB       |
+| Local identifier and kebab key                         | 128 characters                                         | `tryout/key.ts`, the limit that try-out keys already use    |
+| Family, profile, paper, stimulus, and asset identifier | 512 characters                                         | `CONTENT_KEY_MAX_LENGTH` in `ids.ts`                        |
 
 The Convex numbers are from https://docs.convex.dev/production/state/limits,
 read on 13 October 2026. Convex counts the nesting of objects and arrays, and a
@@ -343,7 +364,8 @@ compatibility layer.
   the compiler that writes a hash and the consumer that checks it share one
   encoding.
 - This contract leaves out upload and audio interactions, adaptive sections, and
-  a check that a key fits the item version it names. The publisher owns that
+  a check that a key fits the item version it names, apart from the sketch's
+  criteria against its rubric (`hasKeyedRubrics`). The publisher owns that
   check, and it includes the floor of a per-part rule and the bands of a
   wrong-parts table against the parts that the key counts. The accommodation
   vocabulary is the one in the
@@ -589,7 +611,18 @@ blueprint, the key of its set's reading, and its interaction in each language it
 is asked in, a `choice` of options that are correct or not, a `matrix` of
 statements in columns, or a `numericEntry` with its exact decimal value and an
 optional unit. Publication derives every identifier, the key, the
-prompt with its interaction placed after the stem, and the hashes. A reading is
+prompt with its interaction placed after the stem, and the hashes. An item of
+several `parts`, such as an Aufgabe of the Feststellungsprüfung with its
+Teilaufgaben or a C-Test text with its gaps, lists each part with the label its
+paper prints, its kind (`mathEntry`, `numericEntry`, `textEntry`, or
+`extendedText`), its points, and its key: an expression, a value, the accepted
+texts, or a rubric of criteria whose points add up to the part's. Its prompt
+places each part once with `<Field part="a" />`, inline for a typed part and on
+a line of its own for a written one. Publication gives each part its own
+interaction, key, and scoring override, named after the label (`part-a`), and
+its worked answer opens one `#` heading per part, such as `# Teil a: ...`. Until
+Nakafa production stores, grades, and renders every part, publication refuses
+a release that carries such an item (`NAKAFA_SERVES_PARTS`). A reading is
 its own file in the set, `<reading>/stimulus.<language>.mdx`, used by key; the
 migration moved each of the 159 readings out of the 887 prompts that copied it.
 The assessment vocabulary of MDX is Markdown, `InlineMath`, `BlockMath`,
@@ -601,11 +634,15 @@ Catalog, without metadata; headings of an explanation start at `#`.
 Each track carries one profile. SNBT scores by IRT on a scale of 0 to 1000 and
 reports its sections and their standard error; each TKA subject scores raw and
 reports its total. Every Nakafa try-out moves freely within a section, offers
-mark for review and no calculator, scores each interaction all or nothing, lets
+mark for review, scores each interaction all or nothing unless its item scores
+its parts, lets
 a sampled math verdict score, and has no break and no accommodation catalog. The
 write allowance is 5 seconds, a few seconds within one presence lease as Nakafa
 ADR 0013 bounds it, and the grace period is 75 seconds, one presence lease of
-Nakafa: 2.5 heartbeats of 30 seconds (`PRESENCE_INTERVAL`).
+Nakafa: 2.5 heartbeats of 30 seconds (`PRESENCE_INTERVAL`). A section offers
+no other tool unless its source names the aids its exam allows in `tools`, such
+as a scientific calculator and a formula sheet, which the profile lists after
+mark for review; its readiness records the same aids with their evidence.
 
 ## Rejected
 

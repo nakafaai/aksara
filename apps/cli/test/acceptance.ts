@@ -14,6 +14,7 @@ import {
 import { PublicationTargetTransportError } from "@nakafa/aksara-publisher/target/errors";
 import { encodeJsonText } from "@nakafa/aksara-utilities/text/json";
 import { Array as Arr, Effect, Redacted, Schema, Stream } from "effect";
+import { REPOSITORY_ROOT } from "#test/real";
 import {
   completedBundle,
   gitBundle,
@@ -31,8 +32,10 @@ const AcceptancePublicationCallsSchema = Schema.Struct({
   recoveryId: Schema.mutableKey(Schema.String),
   snapshotAttempts: Schema.mutableKey(Schema.Finite),
   snapshotFailures: Schema.mutableKey(Schema.Finite),
-  snapshotInputs: Schema.mutableKey(
-    Schema.mutable(Schema.Array(Schema.String))
+  snapshotInputs: Schema.String.pipe(
+    Schema.Array,
+    Schema.mutable,
+    Schema.mutableKey
   ),
   sourceRoot: Schema.mutableKey(Schema.String),
   target: Schema.mutableKey(Schema.Literals(["empty", "active", "candidate"])),
@@ -118,11 +121,14 @@ export function acceptancePublicationMock(calls: AcceptancePublicationCalls) {
         );
         calls.keyMatches =
           resolved ===
-          (yield* ed25519PublicKeyPem(
-            Redacted.value(signingKey.privateKeyPem)
+          (yield* signingKey.privateKeyPem.pipe(
+            Redacted.value,
+            ed25519PublicKeyPem
           ));
         const frozen = yield* gitBundle(prepared.manifest.releaseId);
-        const snapshot = yield* prepareProgramSnapshot().pipe(Effect.orDie);
+        const snapshot = yield* prepareProgramSnapshot({
+          checkoutRoot: REPOSITORY_ROOT,
+        }).pipe(Effect.orDie);
         const rows = yield* snapshot.rows.pipe(
           Stream.take(1),
           Stream.runCollect,

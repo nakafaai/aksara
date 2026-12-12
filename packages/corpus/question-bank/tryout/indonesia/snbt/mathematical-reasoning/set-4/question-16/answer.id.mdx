@@ -1,14 +1,28 @@
-Kita mencari harga dengan keuntungan terbesar pada hari libur. Rencananya: tulis banyak peminat hari libur, lalu bagi harga menjadi dua daerah, yaitu **daerah ketika kursi penuh dan daerah ketika kursi belum penuh**, cari harga terbaik di tiap daerah, dan bandingkan.
+# Diketahui
 
-# Banyak peminat dan banyak penonton
+Pada hari libur, **banyak peminat menonton menjadi <InlineMath math="1{,}5" /> kali** banyak penonton hari biasa (<InlineMath math="280-3{,}2p" /> dengan <InlineMath math="p" /> dalam satuan ribu rupiah, kelipatan <InlineMath math="\text{Rp}5{.}000" />). Banyak penonton tetap dibatasi **kapasitas <InlineMath math="200" /> kursi**, dengan keuntungan makanan <InlineMath math="\text{Rp}10{.}000" /> per penonton dan biaya tetap <InlineMath math="\text{Rp}2{.}000{.}000" />.
 
-Pada hari biasa banyak penonton <InlineMath math="280-3{,}2p" />, dengan <InlineMath math="p" /> dalam ribuan rupiah. Pada hari libur peminatnya <InlineMath math="1{,}5" /> kali lipat:
+# Ditanyakan
+
+Harga tiket dalam rupiah yang menghasilkan keuntungan pertunjukan terbesar pada hari libur.
+
+# Penyelesaian
+
+> Kapasitas dua ratus kursi memotong parabola keuntungan di sisi kiri, jadi pisahkan daerah kursi penuh dan daerah kursi belum penuh sebelum menentukan harga terbaik.
+
+Kita nyatakan banyak peminat hari libur, bagi rentang harga menjadi **daerah kursi penuh dan daerah belum penuh**, cari keuntungan tertinggi di tiap daerah, lalu bandingkan.
+
+## Banyak peminat dan banyak penonton
+
+Pada hari biasa banyak penonton <InlineMath math="280-3{,}2p" />, dengan <InlineMath math="p" /> memakai satuan ribu rupiah. Pada hari libur peminatnya <InlineMath math="1{,}5" /> kali lipat:
 
 <BlockMath math="m=1{,}5(280-3{,}2p)=420-4{,}8p" />
 
-Penonton yang benar-benar masuk adalah <InlineMath math="m" />, tetapi **paling banyak** <InlineMath math="200" />. Keuntungan tetap <InlineMath math="K=(p+10)\,n-2{.}000" /> ribu.
+Penonton yang benar-benar masuk adalah <InlineMath math="m" />, tetapi **paling banyak** <InlineMath math="200" /> kursi. Keuntungan pertunjukan (dalam satuan ribu rupiah) tetap memakai rumus:
 
-# Daerah ketika kursi penuh
+<BlockMath math="K=(p+10)\,n-2{.}000" />
+
+## Daerah ketika kursi penuh
 
 Kursi penuh kalau peminat paling sedikit <InlineMath math="200" />:
 
@@ -18,13 +32,21 @@ Kursi penuh kalau peminat paling sedikit <InlineMath math="200" />:
 p &\le 45{,}83\ldots
 \end{aligned}" />
 
-Di daerah ini <InlineMath math="n=200" /> tetap, jadi <InlineMath math="K=200(p+10)-2{.}000" /> **terus naik ketika harga naik**. Harga kelipatan <InlineMath math="5\text{ ribu}" /> tertinggi di daerah ini adalah <InlineMath math="45\text{ ribu}" />, dengan peminat <InlineMath math="420-216=204" /> dan penonton <InlineMath math="200" />:
+Di daerah ini <InlineMath math="n=200" /> tetap, sehingga rumus keuntungan **terus naik saat harga naik**:
+
+<BlockMath math="K=200(p+10)-2{.}000" />
+
+Harga kelipatan <InlineMath math="5\text{ ribu}" /> tertinggi di daerah ini adalah <InlineMath math="45\text{ ribu}" />, dengan peminat <InlineMath math="420-216=204" /> dan penonton <InlineMath math="200" />:
 
 <BlockMath math="K(45)=55\times200-2{.}000=9{.}000\text{ ribu}" />
 
-# Daerah ketika kursi belum penuh
+## Daerah ketika kursi belum penuh
 
-Mulai <InlineMath math="p=50" />, peminat kurang dari <InlineMath math="200" />, jadi <InlineMath math="K=(p+10)(420-4{,}8p)-2{.}000" />. Puncak rumus ini ada di tengah akar <InlineMath math="-10" /> dan <InlineMath math="87{,}5" />, yaitu <InlineMath math="38{,}75" />, sehingga **untuk harga di atas puncak keuntungan terus turun**. Yang terbaik di daerah ini adalah harga terendahnya:
+Mulai <InlineMath math="p=50" />, peminat kurang dari <InlineMath math="200" />, sehingga keuntungan mengikuti rumus kuadrat berikut:
+
+<BlockMath math="K=(p+10)(420-4{,}8p)-2{.}000" />
+
+Puncak rumus ini ada di tengah akar <InlineMath math="-10" /> dan <InlineMath math="87{,}5" />, yaitu <InlineMath math="38{,}75" />, sehingga **untuk harga di atas puncak keuntungan terus turun**. Yang terbaik di daerah ini adalah harga terendahnya:
 
 <BlockMath math="\begin{aligned}
 K(50) &= 60\times180-2{.}000=8{.}800\text{ ribu}\\
@@ -47,8 +69,14 @@ Grafik berikut membandingkan keuntungan hari libur dengan hari biasa. **Puncak h
   valueLabel="Keuntungan (ribu rupiah)"
 />
 
-# Memeriksa jebakan harga hari biasa
+Perbandingan batang memperlihatkan bagaimana batas kursi mendorong puncak hari libur ke kanan: batang hari libur naik lurus hingga <InlineMath math="\text{Rp}9{.}000{.}000" /> pada <InlineMath math="45" /> ribu, lalu menurun sejak <InlineMath math="50" /> ribu.
 
-Kalau batas kursi dilupakan, puncak <InlineMath math="38{,}75" /> sama seperti hari biasa, karena **mengalikan peminat dengan** <InlineMath math="1{,}5" /> tidak menggeser puncak. Itu menggiring ke harga <InlineMath math="\text{Rp}40{.}000" />. Padahal pada harga itu hanya <InlineMath math="200" /> dari <InlineMath math="228" /> peminat yang bisa masuk, dan keuntungannya <InlineMath math="50\times200-2{.}000=8{.}000\text{ ribu}" />, lebih kecil daripada pada <InlineMath math="\text{Rp}45{.}000" />.
+## Memeriksa jebakan harga hari biasa
 
-Jadi, harga tiket yang memberi keuntungan terbesar pada hari libur adalah <InlineMath math="\text{Rp}45{.}000" />.
+Kalau batas kursi dilupakan, puncak <InlineMath math="38{,}75" /> sama seperti hari biasa, karena **mengalikan peminat dengan** <InlineMath math="1{,}5" /> tidak menggeser puncak. Itu menggiring ke harga <InlineMath math="\text{Rp}40{.}000" />. Padahal pada harga itu hanya <InlineMath math="200" /> dari <InlineMath math="228" /> peminat yang bisa masuk, sehingga keuntungannya lebih kecil daripada pada <InlineMath math="\text{Rp}45{.}000" />:
+
+<BlockMath math="K(40)=50\times200-2{.}000=8{.}000\text{ ribu}" />
+
+# Jawaban
+
+Harga tiket yang memberi keuntungan pertunjukan terbesar pada hari libur adalah **<InlineMath math="\text{Rp}45{.}000" />**.

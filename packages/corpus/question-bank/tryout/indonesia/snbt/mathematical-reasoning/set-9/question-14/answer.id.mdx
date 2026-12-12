@@ -1,6 +1,16 @@
-Semua pernyataan memakai tidur efektif setiap malam, jadi hitung itu dulu, lalu nilai setiap pernyataan dengan buktinya sendiri. **Tidur efektif adalah waktu di tempat tidur dikurangi waktu terjaga**, dan semua waktu di bawah ini dalam menit.
+# Diketahui
 
-# Tidur efektif setiap malam
+Aplikasi pelacak tidur mencatat waktu di tempat tidur dan waktu terjaga selama Senin sampai Minggu. **Tidur efektif** adalah selisih keduanya dengan target <InlineMath math="8" /> jam (<InlineMath math="480" /> menit) per malam, sedangkan utang tidur mulai dari nol dan tidak pernah bernilai negatif. Semua waktu di bawah ini dalam menit.
+
+# Ditanyakan
+
+Tentukan nilai kebenaran dari keempat pernyataan mengenai tidur efektif dan utang tidur pengguna selama pekan itu.
+
+# Penyelesaian
+
+> Hitung dulu tidur efektif tiap malam dan jalankan pelacakan utang tidur secara berurutan agar aturan nol tidak terlewat, lalu uji setiap pernyataan langsung dari data itu.
+
+## Tidur efektif setiap malam
 
 Hitung waktu di tempat tidur dari jam mulai tidur sampai jam bangun. Kalau mulai sebelum tengah malam, hitung dulu sampai pukul 24.00. Hasilnya, dikurangi waktu terjaga, adalah sebagai berikut.
 
@@ -28,19 +38,27 @@ Grafik berikut menggambar tidur efektif setiap malam bersama utang tidurnya. **P
   valueLabel="Menit"
 />
 
-# Pernyataan pertama tentang rumus selisih
+Karena garis utang tertahan di nol pada Senin dan baru menanjak mulai Selasa, puncak utang mencapai <InlineMath math="290" /> menit di hari Jumat sebelum turun ke <InlineMath math="90" /> menit di akhir pekan.
 
-Rumus itu memberi <InlineMath math="7\times480-3{.}290=3{.}360-3{.}290=70" /> menit. Utang yang sebenarnya <InlineMath math="90" /> menit, karena **kelebihan <InlineMath math="20" /> menit pada Senin malam tidak boleh mengurangi utang yang belum ada**. Rumus selisih hanya benar kalau utang tidak pernah menyentuh nol saat ada kelebihan. Pernyataan pertama salah.
+## Pernyataan pertama tentang rumus selisih
 
-# Pernyataan kedua tentang median dan rata-rata
+Rumus selisih total memberikan:
+
+<BlockMath math="7\times480-3{.}290=3{.}360-3{.}290=70\text{ menit}" />
+
+Utang yang sebenarnya <InlineMath math="90" /> menit, karena **kelebihan <InlineMath math="20" /> menit pada Senin malam tidak boleh mengurangi utang yang belum ada**. Rumus selisih hanya benar kalau utang tidak pernah menyentuh nol saat ada kelebihan. Pernyataan pertama salah.
+
+## Pernyataan kedua tentang median dan rata-rata
 
 Rata-ratanya <InlineMath math="3{.}290:7=470" /> menit. Urutkan datanya: <InlineMath math="360, 375, 380, 500, 515, 560, 600" />. Ada tujuh data, jadi **median adalah data keempat**, yaitu <InlineMath math="500" /> menit. Karena <InlineMath math="500>470" />, pernyataan kedua benar.
 
-# Pernyataan ketiga tentang Selasa dan Rabu
+## Pernyataan ketiga tentang Selasa dan Rabu
 
-Selasa malam ia tidur 23.30 dan bangun 06.00, jadi di tempat tidur <InlineMath math="30+360=390" /> menit, dan tidur efektifnya <InlineMath math="390-15=375" /> menit. Rabu malam ia baru tidur 00.20 dan bangun 06.50, jadi di tempat tidur juga <InlineMath math="390" /> menit, tetapi terjaganya hanya <InlineMath math="10" /> menit, sehingga tidur efektifnya <InlineMath math="380" /> menit. **Tidur lebih larut tidak berarti tidur lebih sedikit**, karena ia juga bangun lebih siang. Pernyataan ketiga benar.
+Selasa malam ia tidur 23.30 dan bangun 06.00, jadi di tempat tidur <InlineMath math="30+360=390" /> menit, dan tidur efektifnya <InlineMath math="390-15=375" /> menit.
 
-# Pernyataan keempat tentang tambahan dua jam
+Rabu malam ia baru tidur 00.20 dan bangun 06.50, jadi di tempat tidur juga <InlineMath math="390" /> menit, tetapi terjaganya hanya <InlineMath math="10" /> menit, sehingga tidur efektifnya <InlineMath math="380" /> menit. **Tidur lebih larut tidak berarti tidur lebih sedikit**, karena ia juga bangun lebih siang. Pernyataan ketiga benar.
+
+## Pernyataan keempat tentang tambahan dua jam
 
 Tambahan <InlineMath math="2" /> jam membuat Jumat malam <InlineMath math="360+120=480" /> menit, tepat sama dengan target. Ulangi perhitungan utang dari Jumat.
 
@@ -52,4 +70,6 @@ Tambahan <InlineMath math="2" /> jam membuat Jumat malam <InlineMath math="360+1
 
 **Utang berhenti di nol** dan sisa kelebihan <InlineMath math="30" /> menit pada Minggu malam terbuang. Jadi utang setelah Minggu malam memang nol. Pernyataan keempat benar.
 
-Jadi, pernyataan pertama salah, pernyataan kedua benar, pernyataan ketiga benar, dan pernyataan keempat benar.
+# Jawaban
+
+**Pernyataan pertama salah, sedangkan pernyataan kedua, ketiga, dan keempat benar**.

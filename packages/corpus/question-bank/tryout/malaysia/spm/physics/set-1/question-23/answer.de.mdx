@@ -1,25 +1,20 @@
-# Die Kraft auf jede Feder
+# Gegeben
 
-Entscheidend ist die Kraft, die jede Feder spürt. Feder P trägt die ganze Last von <InlineMath math="20\text{ N}" />. **Die Federn Q und R teilen sich die Last**, je <InlineMath math="10\text{ N}" />, und dehnen sich gleich weit. Die Verlängerung des Systems ist die von P plus die des Paares Q und R.
+Drei gleiche Federn haben jeweils die Federkonstante <InlineMath math="200\text{ N m}^{-1}" />. **Feder P hängt an der Decke**, und **die Federn Q und R hängen parallel** an ihrem unteren Ende. An dem Paar hängt eine Last von <InlineMath math="20\text{ N}" />, die Massen der Federn werden vernachlässigt.
 
-Ändere im Labor die Last. Feder P trägt die ganze Last, Q und R teilen sie sich, also dehnt sich jede von ihnen halb so weit wie P.
+# Gesucht
 
-<SpringChainLab
-  title={<>Eine Feder über einem parallelen Paar</>}
-  description={<>Drei gleiche Federn mit <InlineMath math="200\text{ N m}^{-1}" /> tragen <InlineMath math="20\text{ N}" />.</>}
-  labels={{
-    load: <>Last</>,
-    loadName: "Last",
-    pair: <>Q und R dehnen sich je</>,
-    top: <>P dehnt sich</>,
-    total: <>Gesamte Dehnung</>,
-    viewLabel: "Drei Federn, eine über einem parallelen Paar",
-  }}
-  load={20}
-  stiffness={200}
-/>
+Die gesamte Verlängerung des Federsystems.
 
-Schreib an jede Feder im Bild ihre Kraft und ihre Verlängerung. Folge der Last nach oben: Das Paar teilt sie sich, dann trägt P sie ganz.
+# Lösung
+
+Trag eine schwere Einkaufstasche an beiden Henkeln, in jeder Hand einen, und jede Hand spürt **nur die Hälfte des Gewichts**. Hängst du dieselbe Tasche an einen einzigen Haken, trägt dieser alles. Federn teilen sich eine Last genauso.
+
+> Federn in Reihe tragen jede die ganze Last, parallele Federn teilen sich die Last zu gleichen Teilen.
+
+## Die Kraft auf jede Feder
+
+Folge in der Zeichnung unten der Last vom Haken aus nach oben und lies die Kraft ab, die an jeder Feder steht.
 
 <MathVisual
   title={<>Kraft und Verlängerung jeder Feder</>}
@@ -53,16 +48,50 @@ Schreib an jede Feder im Bild ihre Kraft und ihre Verlängerung. Folge der Last 
   }}
 />
 
+Die untere Stange verteilt die <InlineMath math="20\text{ N}" /> auf Q und R, also **trägt jede von ihnen <InlineMath math="10\text{ N}" />**. Feder P hält die Stange, beide Federn und die Last, also trägt sie die ganzen <InlineMath math="20\text{ N}" />.
+
+## Die Verlängerungen addieren
+
+Das hookesche Gesetz liefert jede Verlängerung aus der Kraft auf diese Feder. Q und R dehnen sich nebeneinander, also ist die Verlängerung des Systems die von P plus **die des Paares, einmal gezählt**.
+
 <BlockMath math="\begin{aligned}
-x_P&=\frac{20}{200}=0{,}10\text{ m}=10\text{ cm}\\
-x_{QR}&=\frac{10}{200}=0{,}05\text{ m}=5\text{ cm}\\
-x&=10+5=15\text{ cm}
+x_P&=\frac{F}{k}=\frac{20}{200}=0{,}10\text{ m}=10\text{ cm}\\
+x_Q=x_R&=\frac{10}{200}=0{,}050\text{ m}=5{,}0\text{ cm}\\
+x&=x_P+x_Q=10+5{,}0=15\text{ cm}
 \end{aligned}" />
 
-Anders gerechnet: Das parallele Paar wirkt wie eine Feder mit <InlineMath math="400\text{ N m}^{-1}" /> in Reihe mit P, also <InlineMath math="\tfrac{20}{400}+\tfrac{20}{200}=0{,}15\text{ m}" />. Die gesamte Verlängerung beträgt also <InlineMath math="15\text{ cm}" />.
+Dieselbe Summe ergibt sich, wenn man das Paar durch eine steifere Feder mit doppelter Federkonstante ersetzt, die mit P in Reihe hängt.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+k_{QR}&=200+200=400\text{ N m}^{-1}\\
+x&=\frac{20}{200}+\frac{20}{400}=0{,}15\text{ m}
+\end{aligned}" />
+
+Ändere im Labor unten die Last und vergleiche, wie weit sich P dehnt und wie weit sich Q und R jeweils dehnen.
+
+<SpringChainLab
+  title={<>Eine Feder über einem parallelen Paar</>}
+  description={<>Drei gleiche Federn mit <InlineMath math="200\text{ N m}^{-1}" /> tragen <InlineMath math="20\text{ N}" />.</>}
+  labels={{
+    load: <>Last</>,
+    loadName: "Last",
+    pair: <>Q und R dehnen sich je</>,
+    top: <>P dehnt sich</>,
+    total: <>Gesamte Dehnung</>,
+    viewLabel: "Drei Federn, eine über einem parallelen Paar",
+  }}
+  load={20}
+  stiffness={200}
+/>
+
+Bei <InlineMath math="20\text{ N}" /> dehnt sich Feder P **doppelt so weit wie jede Feder des Paares**, und die gesamte Verlängerung bleibt bei <InlineMath math="15\text{ cm}" />.
+
+## Falsch verteilte Last
 
 - <InlineMath math="20\text{ cm}" /> nimmt an, Q und R trügen je <InlineMath math="20\text{ N}" />, doch **die Last teilt sich** auf das parallele Paar auf.
-- <InlineMath math="30\text{ cm}" /> behandelt alle drei Federn als Reihenschaltung.
-- <InlineMath math="10\text{ cm}" /> zählt nur Feder P und vergisst das Paar Q und R.
+- <InlineMath math="30\text{ cm}" /> behandelt alle drei Federn als Reihe, in der jede die ganze Last trägt.
+- <InlineMath math="10\text{ cm}" /> zählt nur Feder P und vergisst, dass sich auch das Paar Q und R dehnt.
+
+# Antwort
+
+Die gesamte Verlängerung des Federsystems beträgt **<InlineMath math="15\text{ cm}" />, davon <InlineMath math="10\text{ cm}" /> von P und <InlineMath math="5{,}0\text{ cm}" /> vom Paar Q und R**.

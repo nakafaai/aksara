@@ -1,6 +1,33 @@
-# Tentukan di mana voltan mesti naik, kemudian tentukan saiz perintang bagi titik pensuisan
+# Diberi
 
-Apabila bilik panas, rintangan termistor berkurang dan bahagiannya daripada <InlineMath math="5.0" /> V berkurang. Input mesti **naik**, jadi ia mesti diambil merentasi perintang tetap, dengan termistor di atas.
+Termistor dan perintang tetap yang disambung bersiri merentasi <InlineMath math="5.0\text{ V}" /> membentuk pembahagi keupayaan, dan **voltan merentasi komponen bawah** disalurkan kepada litar logik yang membunyikan penggera apabila ia **naik kepada <InlineMath math="2.5\text{ V}" />**. Termistor ialah <InlineMath math="10\text{ k}\Omega" /> pada <InlineMath math="25^\circ\text{C}" />, <InlineMath math="8.0\text{ k}\Omega" /> pada <InlineMath math="30^\circ\text{C}" />, <InlineMath math="4.0\text{ k}\Omega" /> pada <InlineMath math="45^\circ\text{C}" /> dan <InlineMath math="2.0\text{ k}\Omega" /> pada <InlineMath math="60^\circ\text{C}" />. Penggera mesti mula berbunyi pada <InlineMath math="45^\circ\text{C}" />.
+
+# Ditanya
+
+Perintang tetap dan kedudukan termistor, suhu pensuisan dengan perintang dua kali lebih besar, dan ambang yang memulihkan <InlineMath math="45^\circ\text{C}" />.
+
+# Penyelesaian
+
+Dua orang kawan berkongsi sebungkus gula-gula mengikut saiz badan mereka. Jika seorang mengecil, **bahagian kawan yang seorang lagi bertambah**. Dalam pembahagi keupayaan, dua rintangan berkongsi voltan bekalan dengan cara yang sama, jadi apabila rintangan termistor yang panas mengecil, perintang tetap mendapat bahagian voltan yang lebih besar.
+
+> Dalam pembahagi keupayaan, setiap komponen mengambil bahagian voltan bekalan mengikut nisbah rintangannya. Output mesti diambil merentasi komponen yang bahagiannya bertambah apabila penggera patut berbunyi.
+
+## Kedudukan termistor
+
+Rintangan termistor berkurang apabila ia panas, jadi bahagian voltannya berkurang. Input mesti **naik apabila suhu naik**, jadi ia diambil merentasi perintang tetap di bawah, dengan termistor di atas. Output merentasi perintang tetap <InlineMath math="R" /> ialah
+
+<BlockMath math="V_{\text{out}}=5.0\times\frac{R}{R+R_T}" />
+
+## Menentukan perintang tetap
+
+Input ialah <InlineMath math="2.5\text{ V}" />, separuh bekalan, apabila **kedua-dua rintangan sama**, jadi perintang tetap mesti menyamai termistor pada <InlineMath math="45^\circ\text{C}" />:
+
+<BlockMath math="\begin{aligned}
+2.5 &= 5.0\times\frac{R}{R+4.0}\\
+R &= 4.0\text{ k}\Omega
+\end{aligned}" />
+
+Carta alir di bawah menjalankan reka bentuk ini daripada sifat termistor hingga nilai perintang. Kotak terakhirnya menyemak input pada suhu bilik.
 
 <Mermaid
   title={<>Mereka Bentuk Pembahagi Keupayaan</>}
@@ -14,12 +41,23 @@ Apabila bilik panas, rintangan termistor berkurang dan bahagiannya daripada <Inl
   `}
 />
 
-Input mencapai <InlineMath math="2.5" /> V apabila kedua-dua rintangan sama, jadi perintang tetap mesti menyamai termistor pada <InlineMath math="45^\circ\text{C}" />: <InlineMath math="4.0\text{ k}\Omega" />. Pada <InlineMath math="25^\circ\text{C}" /> inputnya <InlineMath math="5.0 \times 4.0 \div (10 + 4.0) = 1.4" /> V, jauh di bawah titik pencetus.
+Pada <InlineMath math="25^\circ\text{C}" /> input hanya <InlineMath math="1.4\text{ V}" />, jadi **penggera kekal senyap** dalam bilik biasa.
 
-**Perintang lebih besar, kemudian ambang baharu**: dengan perintang tetap <InlineMath math="8.0\text{ k}\Omega" />, input mencapai <InlineMath math="2.5" /> V apabila termistor juga <InlineMath math="8.0\text{ k}\Omega" />, pada <InlineMath math="30^\circ\text{C}" />, terlalu awal. Pada <InlineMath math="45^\circ\text{C}" /> input kini <InlineMath math="5.0 \times 8.0 \div (4.0 + 8.0) = 3.3" /> V, jadi ambang mesti dinaikkan kepada <InlineMath math="3.3" /> V.
+## Perintang dua kali lebih besar
 
-# Mengapa pilihan lain salah
+Dengan perintang tetap <InlineMath math="8.0\text{ k}\Omega" />, kedua-dua separuh sama apabila termistor juga <InlineMath math="8.0\text{ k}\Omega" />, iaitu pada <InlineMath math="30^\circ\text{C}" />. Penggera kini berbunyi **terlalu awal**. Supaya penggera mula berbunyi pada <InlineMath math="45^\circ\text{C}" /> semula, ambang mesti sama dengan input pada suhu itu:
 
-- Dengan termistor di bawah, input **berkurang** apabila bilik panas, jadi penggera hanya berbunyi apabila sejuk.
-- Perintang tetap yang lebih besar mengambil bahagian voltan yang lebih besar, jadi titik pencetus dicapai lebih awal, pada suhu yang lebih rendah, dan <InlineMath math="1.7\text{ V}" /> ialah bahagian termistor, bukan input.
+<BlockMath math="\begin{aligned}
+V_{\text{out}} &= 5.0\times\frac{8.0}{8.0+4.0}\\
+&= 3.3\text{ V}
+\end{aligned}" />
+
+## Jawapan yang menyongsangkan pembahagi
+
+- Dengan termistor di bawah, input **berkurang apabila bilik panas**, jadi penggera hanya berbunyi apabila sejuk.
+- <InlineMath math="60^\circ\text{C}" /> dengan <InlineMath math="1.7\text{ V}" /> terlupa bahawa perintang tetap yang lebih besar mengambil bahagian yang lebih besar dan bertukar lebih awal, dan <InlineMath math="1.7\text{ V}" /> ialah bahagian termistor, bukan input.
 - <InlineMath math="10\text{ k}\Omega" /> menyamai termistor pada <InlineMath math="25^\circ\text{C}" />, jadi penggera berbunyi pada suhu bilik.
+
+# Jawapan
+
+Litar memerlukan **perintang tetap <InlineMath math="4.0\text{ k}\Omega" /> dengan termistor di atas, perintang dua kali ganda akan mencetuskan penggera pada <InlineMath math="30^\circ\text{C}" />, dan ambang kemudian perlu <InlineMath math="3.3\text{ V}" />**.

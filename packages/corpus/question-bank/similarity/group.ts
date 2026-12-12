@@ -12,7 +12,7 @@ export function collect<Item>(
   key: string,
   item: Item
 ) {
-  const list = Option.getOrUndefined(MutableHashMap.get(map, key));
+  const list = map.pipe(MutableHashMap.get(key), Option.getOrUndefined);
   if (list === undefined) {
     const created = MutableList.make<Item>();
     MutableList.append(created, item);

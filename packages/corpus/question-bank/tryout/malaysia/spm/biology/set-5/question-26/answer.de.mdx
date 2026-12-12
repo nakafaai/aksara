@@ -1,29 +1,51 @@
-# Das Allel jedes Pollenkorns mit beiden Allelen des Griffels vergleichen
+# Gegeben
 
-Geprüft wird **Pollenkorn für Pollenkorn**. Ein Korn wird gestoppt, wenn sein einziges Allel einem der beiden Allele im Griffel entspricht. Jede Pflanze bildet ihre zwei Pollensorten in gleicher Zahl.
+Ein Gen für Selbstinkompatibilität hat die Allele <InlineMath math="S_1" />, <InlineMath math="S_2" />, <InlineMath math="S_3" /> und <InlineMath math="S_4" />, und jedes Pollenkorn trägt ein Allel. **Ein Pollenschlauch hört im Griffel auf zu wachsen, wenn sein Allel einem der beiden Allele der Pflanze entspricht, auf der er landet**. Blüten einer <InlineMath math="S_1S_2" />-Pflanze werden mit Pollen von drei verschiedenen Pflanzen bestäubt.
+
+# Gesucht
+
+Welche der vier Aussagen über das Wachstum der Pollenschläuche, Selbstbestäubung und Variation bei dieser Pflanze richtig sind.
+
+# Lösung
+
+Eine Tür mit zwei Schlössern öffnet sich nur für einen Schlüssel, der **in keines der beiden Schlösser passt**, also muss jeder Schlüssel einzeln geprüft werden. Jedes Pollenkorn trägt ein einziges Allel, und der Griffel vergleicht es mit seinen beiden eigenen Allelen.
+
+> Prüfe Pollenkorn für Pollenkorn, denn eine Pflanze bildet ihre zwei Pollensorten in gleicher Zahl, und nur Körner, deren Allel zu keinem Griffelallel passt, wachsen weiter.
+
+## Der Anteil des durchkommenden Pollens
+
+Nur Körner mit <InlineMath math="S_3" /> passen weder zu <InlineMath math="S_1" /> noch zu <InlineMath math="S_2" />, also **lässt jede Quelle keinen oder die Hälfte ihres Pollens durch**:
 
 <BlockMath math="S_1S_2: 0,\qquad S_1S_3: \tfrac{1}{2}\ (S_3),\qquad S_2S_3: \tfrac{1}{2}\ (S_3),\qquad \frac{0+\tfrac{1}{2}+\tfrac{1}{2}}{3}=\frac{1}{3}" />
+
+Das Diagramm unten zeigt den Anteil der Schläuche jeder Pollenquelle, die den Fruchtknoten erreichen. Vergleiche die drei Balken.
 
 <Chart
   title={<>Pollenschläuche am Fruchtknoten der Testpflanze</>}
   bars="apart"
-  categories={["Eigener Pollen", "Pollen mit einem gleichen Allel", "Pollen ohne gleiches Allel"]}
+  categories={["Eigener Pollen", "Pollen von S1S3", "Pollen von S2S3"]}
   series={[
-    { label: "Schläuche am Fruchtknoten", mark: "bar", values: [0, 50, 100] },
+    { label: "Schläuche am Fruchtknoten", mark: "bar", values: [0, 50, 50] },
   ]}
   valueLabel="Schläuche am Fruchtknoten (%)"
-  description={<>Bei der <InlineMath math="S_1S_2" />-Pflanze erreicht kein <InlineMath math="S_1S_2" />-Pollenschlauch den Fruchtknoten, die Hälfte der <InlineMath math="S_1S_3" />-Schläuche schafft es, und alle <InlineMath math="S_3S_4" />-Schläuche schaffen es.</>}
+  description={<>Bei der <InlineMath math="S_1S_2" />-Pflanze erreicht kein <InlineMath math="S_1S_2" />-Pollenschlauch den Fruchtknoten, während je die Hälfte der <InlineMath math="S_1S_3" />- und der <InlineMath math="S_2S_3" />-Schläuche es schafft.</>}
 />
 
-- I: Kein <InlineMath math="S_1S_2" />-Pollen kommt durch, je die Hälfte der <InlineMath math="S_1S_3" />- und der <InlineMath math="S_2S_3" />-Pollen kommt durch, weil nur ihre <InlineMath math="S_3" />-Körner zu keinem Allel passen. Im Mittel kommt eines von drei Körnern durch. Aussage I stimmt.
-- II: Eine <InlineMath math="S_1S_3" />-Pflanze bildet gleich viele <InlineMath math="S_1" />- und <InlineMath math="S_3" />-Pollen. Die <InlineMath math="S_1" />-Schläuche stoppen, weil <InlineMath math="S_1" /> zum Griffel passt, die <InlineMath math="S_3" />-Schläuche wachsen weiter. Aussage II stimmt.
-- III: Jedes eigene Pollenkorn trägt <InlineMath math="S_1" /> oder <InlineMath math="S_2" />, und beide passen zum Griffel, kein Schlauch erreicht also eine Samenanlage, und **es bilden sich keine Samen**. Aussage III ist falsch.
-- IV: Die Verhinderung der Selbstbefruchtung erzwingt Fremdbefruchtung, jeder Samen vereint also Allele zweier verschiedener Pflanzen. Aussage IV stimmt.
+**Von jeder Partnerpflanze kommt die Hälfte des Pollens durch**, vom eigenen Pollen dagegen nichts, im Mittel also eines von drei Körnern.
 
-Richtig sind also die Aussagen I, II und IV.
+## Jede Aussage im Check
 
-# Warum die anderen Antworten falsch sind
+- I stimmt, denn die drei Quellen lassen keines, die Hälfte und die Hälfte ihrer Körner durch, insgesamt ein Drittel.
+- II stimmt, denn die <InlineMath math="S_1" />-Schläuche einer <InlineMath math="S_1S_3" />-Pflanze stoppen, die <InlineMath math="S_3" />-Schläuche wachsen weiter.
+- III ist falsch, denn jedes eigene Korn trägt <InlineMath math="S_1" /> oder <InlineMath math="S_2" />, also **erreicht kein Schlauch eine Samenanlage, und es bilden sich keine Samen**.
+- IV stimmt, denn das Verhindern der Selbstbefruchtung erzwingt Fremdbefruchtung, sodass jeder Samen Allele zweier verschiedener Pflanzen vereint.
 
-- Nur II und IV verwirft I, meist weil **alle drei Pollenquellen als halb verträglich gezählt** werden, was die Hälfte ergibt.
-- Nur I, II und III gibt der selbstbestäubten Pflanze Samen, **obwohl jeder ihrer eigenen Schläuche gestoppt wird**.
-- Nur III und IV verwirft das Drittel und die Hälfte der <InlineMath math="S_1S_3" />-Pollen, **die durchkommt**.
+## Antworten mit falsch gezähltem Pollen
+
+- Nur II und IV verwirft I, oft nachdem **alle drei Quellen als halb verträglich gezählt** wurden, was die Hälfte ergibt.
+- Nur I, II und III gibt der selbstbestäubten Pflanze Samen, obwohl jeder ihrer eigenen Schläuche gestoppt wird.
+- Nur III und IV verwirft den Anteil von einem Drittel und die Hälfte des <InlineMath math="S_1S_3" />-Pollens, die durchkommt.
+
+# Antwort
+
+Richtig sind die Aussagen **I, II und IV**.

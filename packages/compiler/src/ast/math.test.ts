@@ -91,6 +91,7 @@ describe("MathVisual authored syntax", () => {
     "cameraFov",
     "rendererOnly",
     "data-test",
+    "footer",
   ])("rejects the unexpected %s component prop", (name) =>
     Effect.gen(function* () {
       const error = yield* rejectMathVisual(

@@ -1,10 +1,26 @@
+# Given
+
+**The six ordering rules** restrict all seven students across performance slots <InlineMath math="1" /> through <InlineMath math="7" />.
+
+# Asked
+
+The total number of distinct valid orderings satisfying all six rules.
+
+# Solution
+
+> Split the count into clean, non-overlapping cases so every legal ordering is counted once and none is missed.
+
 The question asks how many complete orders meet all six conditions. Guessing a pattern won't do. You need to split into cases until every order shows up exactly once, and then count.
 
 Start with Citra, because three conditions hold her in place. Eka can't take turn <InlineMath math="1" /> (condition 4) and Eka comes before Citra (condition 3), so Citra is in turn <InlineMath math="3" /> at the earliest. Dimas comes exactly two turns after Citra (condition 2) and can't go past turn <InlineMath math="7" />, so Citra is in turn <InlineMath math="5" /> at the latest.
 
 Case Citra in turn <InlineMath math="3" />. Dimas is in turn <InlineMath math="5" /> and Eka in turn <InlineMath math="2" />. The empty turns are <InlineMath math="1" />, <InlineMath math="4" />, <InlineMath math="6" />, and <InlineMath math="7" />. Galih and Hesti need two empty turns in a row, and the only pair is <InlineMath math="6" /> and <InlineMath math="7" />. Condition 5 bans them from turn <InlineMath math="7" />, so this case gives <InlineMath math="0" /> orders.
 
-Case Citra in turn <InlineMath math="4" />. Dimas is in turn <InlineMath math="6" />. If Eka is in turn <InlineMath math="2" />, the empty turns are <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="5" />, <InlineMath math="7" />, and no two of them are next to each other for Galih and Hesti. If Eka is in turn <InlineMath math="3" />, Galih and Hesti take turns <InlineMath math="1" /> and <InlineMath math="2" />, while Bayu and Fani take turns <InlineMath math="5" /> and <InlineMath math="7" />. Bayu is then in an odd turn for sure, so Fani must come right after him, in turn <InlineMath math="6" />, which Dimas already has, or in turn <InlineMath math="8" />, which doesn't exist. This case also gives <InlineMath math="0" /> orders.
+Case Citra in turn <InlineMath math="4" />. Dimas is in turn <InlineMath math="6" />. If Eka is in turn <InlineMath math="2" />, the empty turns are <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="5" />, <InlineMath math="7" />, and no two of them are next to each other for Galih and Hesti.
+
+If Eka is in turn <InlineMath math="3" />, Galih and Hesti take turns <InlineMath math="1" /> and <InlineMath math="2" />, while Bayu and Fani take turns <InlineMath math="5" /> and <InlineMath math="7" />.
+
+Bayu is then in an odd turn for sure, so Fani must come right after him, in turn <InlineMath math="6" />, which Dimas already has, or in turn <InlineMath math="8" />, which doesn't exist. This case also gives <InlineMath math="0" /> orders.
 
 Case Citra in turn <InlineMath math="5" />. Dimas is in turn <InlineMath math="7" />. Galih or Hesti can't take turn <InlineMath math="6" />, because both of its neighbors are filled. Eka can't either, because Eka must come before Citra. So **turn six belongs to Bayu or Fani**, and the case splits in two.
 
@@ -55,4 +71,6 @@ Recount from the case split:
 
 Two common wrong answers come from a lost case. You get <InlineMath math="5" /> if you forget that Galih and Hesti can swap places. You get <InlineMath math="8" /> if you assume turn <InlineMath math="6" /> always goes to Bayu and miss orders 9 and 10, where Bayu sits in the even turn <InlineMath math="4" />.
 
-So the number of presentation orders that meet all six conditions is <InlineMath math="10" />.
+# Answer
+
+So the number of presentation orders that meet all six conditions is **<InlineMath math="10" />**.

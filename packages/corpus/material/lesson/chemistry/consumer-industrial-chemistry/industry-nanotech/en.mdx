@@ -1,0 +1,120 @@
+export const metadata = {
+  title: "Industrial Chemistry and Nanotechnology",
+  description:
+    "Balance rate against yield in the Haber process, see why nanoparticles have huge surface areas, compare two cube sizes, and treat industrial waste with green technology.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Consumer and Industrial Chemistry",
+};
+
+## The Haber Process
+
+Large-scale industrial chemistry balances reaction rate against equilibrium yield using catalysts and controlled conditions. In the **Haber process**, nitrogen from air reacts reversibly with hydrogen over an iron catalyst to manufacture ammonia for fertilisers and nitric acid:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightleftharpoons 2\mathrm{NH_3(g)} \qquad \Delta H = -92\text{ kJ mol}^{-1}" />
+
+Adjust reactor pressure and temperature below to see why industrial plants operate near <InlineMath math="200\text{ atm}" /> and <InlineMath math="450^\circ\text{C}" /> with continuous recycling of unreacted gases.
+
+<HaberAmmoniaConverterLab
+  title={<>Haber Process Ammonia Converter and Recycle Loop</>}
+  description={
+    <>
+      Vary temperature and pressure across the iron catalyst bed to balance fast
+      reaction kinetics against exothermic equilibrium yield.
+    </>
+  }
+  pressure={{ min: 50, max: 350, value: 200 }}
+  temperature={{ min: 300, max: 600, value: 450 }}
+  labels={{
+    pressure: "Reactor pressure (atm)",
+    temperature: "Reactor temperature (°C)",
+    equilibriumYield: <>Equilibrium yield</>,
+    rateNote: <>Reaction rate and plant trade-off</>,
+    view: "Haber process converter with iron catalyst and recycle loop",
+    parts: {
+      compressor: "Gas compressor",
+      ironCatalystBed: "Iron catalyst bed",
+      coolingCondenser: "Cooling condenser",
+      liquidAmmonia: "Liquid ammonia outlet",
+      recyclePipe: "Unreacted gas recycle pipe",
+    },
+  }}
+/>
+
+Raising temperature speeds up collisions but shifts this exothermic equilibrium backwards, whereas raising pressure favours the two moles of ammonia product yet increases vessel cost. Liquefying ammonia in the condenser and **recycling unreacted nitrogen and hydrogen** raises overall conversion above ninety percent.
+
+## Choosing the Conditions
+
+Plants settle on **a compromise** of about <InlineMath math="200\text{ atm}" /> and <InlineMath math="450^\circ\text{C}" /> with an iron catalyst. A lower temperature would give more ammonia at equilibrium, but the reaction would be far too slow to pay for the plant.
+
+Each pass through the converter turns only about <InlineMath math="15\%" /> of the gas into ammonia. **The rest is not wasted**, because it returns to the converter again and again until almost all of it has reacted.
+
+> A catalyst speeds up the route to equilibrium but never moves the equilibrium, so it saves time and energy without raising the yield.
+
+## Nanotechnology
+
+**Nanotechnology** engineers materials between <InlineMath math="1" /> and <InlineMath math="100\text{ nm}" />. Never assume smaller particles have a smaller surface-area-to-volume ratio. For a cube of side <InlineMath math="L" />, the ratio grows inversely with size:
+
+<BlockMath math="\frac{\text{surface area}}{\text{volume}} = \frac{6L^2}{L^3} = \frac{6}{L}" />
+
+Slide the cube edge length below from <InlineMath math="100\text{ nm}" /> down to <InlineMath math="10\text{ nm}" /> and observe the ratio jump tenfold.
+
+<MathVisual
+  title={<>Surface Area to Volume Ratio against Particle Size</>}
+  description={
+    <>
+      For a cube of edge <InlineMath math="L" /> nanometres, the ratio equals{" "}
+      <InlineMath math="\dfrac{6}{L}\text{ nm}^{-1}" />. At{" "}
+      <InlineMath math="L = 10\text{ nm}" />, the reading is{" "}
+      <InlineMath math="0.6\text{ nm}^{-1}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 100 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 1, max: 100, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "ratio", kind: "function", appearance: "primary", formula: "6/x", domain: { min: 1, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "6/a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "surface", formula: "6/a" },
+    ],
+  }}
+  labels={{
+    a: <>Cube side <InlineMath math="L" /> (<InlineMath math="\text{nm}" />)</>,
+    surface: <>Area/volume (<InlineMath math="\text{nm}^{-1}" />)</>,
+  }}
+/>
+
+Exposing more atoms at the surface makes nanoparticles faster catalysts and stronger UV blockers. **Graphene**, a single-atom-thick carbon sheet, combines extreme strength with high electrical conductivity. Meanwhile, **green technology** cuts waste and energy demand through wastewater treatment, renewable energy, and cleaner industrial routes.
+
+### Comparing Two Cubes
+
+Compare a cube with edge <InlineMath math="20\text{ nm}" /> against a cube with edge <InlineMath math="2\ \mu\text{m}" />, which is <InlineMath math="2000\text{ nm}" />. Work in **the same unit** before dividing:
+
+<MathContainer>
+<BlockMath math="\frac{6}{20} = 0.3\text{ nm}^{-1}" />
+<BlockMath math="\frac{6}{2000} = 0.003\text{ nm}^{-1}" />
+</MathContainer>
+
+The nanocube's surface-area-to-volume ratio is **one hundred times larger**, matching its hundredfold smaller edge length.
+
+### Nanomaterials in Use
+
+Sunscreens use **titanium dioxide and zinc oxide nanoparticles**, which block ultraviolet light yet stay transparent on the skin. Silver nanoparticles in wound dressings and food containers kill bacteria because their large surface releases silver ions quickly.
+
+## Green Technology
+
+Green technology designs processes that **create less waste and treat what remains**. Factories recycle solvents, capture heat for reuse, and neutralise acidic effluent before it reaches a river. Slaked lime is a cheap base for that last job:
+
+<BlockMath math="\mathrm{Ca(OH)_2} + \mathrm{H_2SO_4} \rightarrow \mathrm{CaSO_4} + 2\mathrm{H_2O}" />
+
+The ratio is one to one, so <InlineMath math="7.4\text{ kg}" /> of calcium hydroxide (<InlineMath math="100\text{ mol}" /> at <InlineMath math="74\text{ g mol}^{-1}" />) neutralises <InlineMath math="100\text{ mol}" /> of sulfuric acid:
+
+<BlockMath math="m(\mathrm{H_2SO_4}) = 100 \times 98 = 9800\text{ g} = 9.8\text{ kg}" />
+
+Green chemistry also favours reactions with **a high atom economy**, where most of the atoms in the reactants end up in the useful product instead of in waste.

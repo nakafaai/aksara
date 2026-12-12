@@ -1,34 +1,71 @@
-# Concentration decides which ion discharges at the anode
+# Given
 
-At an inert anode, hydroxide ions are discharged before chloride ions, **unless the chloride ions are much more concentrated**. The same current flows through both cells in series.
+**<InlineMath math="120\text{ cm}^3" /> of chlorine** at room conditions reacts with **<InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="0.300\text{ mol dm}^{-3}" /> potassium bromide** until the chlorine is used up. Hexane takes up all the bromine, and the hexane layer then meets excess potassium iodide. **The first water layer** is titrated with <InlineMath math="0.100\text{ mol dm}^{-3}" /> silver nitrate until all its halide ions precipitate. Take Br as <InlineMath math="80" />, I as <InlineMath math="127" /> and the molar volume as <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<ElectrolysisLab
-  title={<>Two Cells in Series</>}
-  description={<>Cell I holds dilute and cell II concentrated sodium chloride solution, each with carbon electrodes, on one battery.</>}
-  cells={[{ electrode: "carbon", electrolyte: "sodium-chloride-dilute" }, { electrode: "carbon", electrolyte: "sodium-chloride-concentrated" }]}
-  electrons={0.04}
-  showProducts
-  labels={{
-    anode: "Anode",
-    atAnode: <>At the anode</>,
-    atCathode: <>At the cathode</>,
-    battery: "Battery",
-    cathode: "Cathode",
-    cells: [<>Cell I: dilute sodium chloride, carbon electrodes</>, <>Cell II: concentrated sodium chloride, carbon electrodes</>],
-    electrons: <>Electrons passed</>,
-    ph: <>pH of the electrolyte</>,
-    trends: { falls: <>falls</>, rises: <>rises</>, steady: <>stays the same</> },
-    view: "Two electrolysis cells in series with carbon electrodes in dilute and concentrated sodium chloride solution",
-  }}
+# Asked
+
+The mass of bromine freed by the chlorine, the mass of iodine freed by the bromine, and the volume of silver nitrate the first water layer needs.
+
+# Solution
+
+Think of a relay race. Chlorine hands the baton to bromine, and bromine runs on into the hexane to hand it to iodine. The runners who drop out, the chloride and bromide ions, **stay behind in the water layer** for the silver nitrate to count.
+
+> A more reactive halogen displaces a less reactive one only as far as its own moles allow, so the gas you bubble in, not the salt in the flask, sets how much halogen is freed.
+
+Follow each arrow in the diagram below from the first meeting of chlorine and bromide. Note which particles go to the water and which go to the hexane.
+
+<Mermaid
+  title={<>Where each halogen ends up</>}
+  description={<>Chlorine pushes bromine out of the water and into the hexane. The water layer keeps every halide ion, and the hexane carries the bromine on to the iodide.</>}
+  chart={`
+    flowchart TD
+      N0["5.00 mmol Cl₂ meets 15.0 mmol Br⁻"]
+      N1["Water layer: 10.0 mmol Cl⁻, 5.00 mmol Br⁻"]
+      N2["Hexane layer: 5.00 mmol Br₂, 0.800 g"]
+      N3["Shaken with KI: 5.00 mmol I₂, 1.27 g"]
+      N4["AgNO₃ meets 15.0 mmol halide: 150 cm³"]
+      N0 --> N1
+      N0 --> N2
+      N2 --> N3
+      N1 --> N4
+  `}
 />
 
-- Cell I, dilute: hydroxide ions are discharged, <InlineMath math="4\text{OH}^- \rightarrow \text{O}_2 + 2\text{H}_2\text{O} + 4e^-" />, so oxygen forms.
-- Cell II, concentrated: chloride ions are discharged, <InlineMath math="2\text{Cl}^- \rightarrow \text{Cl}_2 + 2e^-" />, so chlorine forms.
-- In cell II, <InlineMath math="2" /> mol of electrons give <InlineMath math="1" /> mol of <InlineMath math="\text{Cl}_2" />, so <InlineMath math="0.04" /> mol of electrons give <InlineMath math="0.02" /> mol.
-- Volume of chlorine: <InlineMath math="0.02 \times 24 = 0.48\text{ dm}^3" />.
+The diagram shows the run splitting into two paths. **The hexane carries <InlineMath math="5.00\text{ mmol}" /> of bromine** on to the iodide, while the water keeps <InlineMath math="10.0\text{ mmol}" /> of chloride and <InlineMath math="5.00\text{ mmol}" /> of bromide for the silver nitrate.
 
-# Why the other options are wrong
+## How far the chlorine gets
 
-- Chlorine in cell I and oxygen in cell II swaps the two cells, **as if dilution favoured chloride ions**.
-- <InlineMath math="0.96\text{ dm}^3" /> takes one mole of chlorine for every mole of electrons, forgetting that each <InlineMath math="\text{Cl}_2" /> needs two.
-- Chlorine at both anodes ignores the concentration effect in the dilute cell.
+The chlorine is the reagent that can run out. One chlorine molecule clears **two bromide ions** and frees one bromine molecule with <InlineMath math="M_r=160" />:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cl}_2)&=\frac{120}{24\,000}=0.00500\text{ mol}\\
+n(\text{Br}^-)&=0.300\times\frac{50.0}{1000}=0.0150\text{ mol}>2\times0.00500\\
+m(\text{Br}_2)&=0.00500\times160=0.800\text{ g}
+\end{aligned}" />
+
+## Bromine moves on to the iodide
+
+Bromine is non-polar, so **all <InlineMath math="0.00500\text{ mol}" /> of it moves into the hexane** and the ions stay in the water. There it frees one iodine molecule with <InlineMath math="M_r=254" /> for each bromine molecule:
+
+<BlockMath math="m(\text{I}_2)=0.00500\times254=1.27\text{ g}" />
+
+## Every halide in the first water layer
+
+That water layer never met the iodide. It holds the chloride made by the chlorine and **the bromide the chlorine never reached**, and silver nitrate precipitates both:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cl}^-)+n(\text{Br}^-)&=0.0100+0.00500=0.0150\text{ mol}\\
+V(\text{AgNO}_3)&=\frac{0.0150}{0.100}=0.150\text{ dm}^3=150\text{ cm}^3
+\end{aligned}" />
+
+The halide total equals the <InlineMath math="0.0150\text{ mol}" /> of bromide at the start. Each bromide ion that left as bromine was replaced by one chloride ion, so the count could not change.
+
+## Where the halogen relay breaks
+
+- <InlineMath math="50.0\text{ cm}^3" /> of silver nitrate counts only the leftover bromide and forgets **the chloride ions formed in the first step**.
+- <InlineMath math="1.20\text{ g}" /> of bromine turns every bromide ion into bromine, which would need half as much chlorine again as was bubbled in.
+- <InlineMath math="0.635\text{ g}" /> of iodine weighs the iodine as single atoms, but it forms as <InlineMath math="\text{I}_2" /> molecules.
+
+# Answer
+
+The chlorine frees **<InlineMath math="0.800\text{ g}" /> of bromine**, the bromine frees **<InlineMath math="1.27\text{ g}" /> of iodine**, and the first water layer needs **<InlineMath math="150\text{ cm}^3" /> of silver nitrate**.

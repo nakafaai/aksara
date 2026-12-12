@@ -12,10 +12,8 @@ import {
 import { Base64 } from "effect/encoding";
 import { ChildProcess, ChildProcessSpawner } from "effect/process";
 import { encodeJsonText } from "#contracts/text/json";
-import {
-  type ContractProofInput,
-  proveContractRelease,
-} from "#scripts/release/proof";
+import type { ContractProofInput } from "#scripts/release/proof";
+import { proveContractRelease } from "#scripts/release/proof";
 import { makeProcessHandle } from "#scripts/test/process";
 
 const SOURCE_SHA = "b".repeat(40);
@@ -126,8 +124,9 @@ function plainWords(args: ChildProcess.StandardCommand["args"]) {
 /** Reads the argument that follows one flag, or undefined when the flag has none. */
 function valueAfterFlag(args: readonly string[], flag: string) {
   const flagIndex = Arr.findFirstIndex(args, (arg) => arg === flag);
-  return Option.getOrUndefined(
-    Option.flatMap(flagIndex, (index) => Arr.get(args, index + 1))
+  return flagIndex.pipe(
+    Option.flatMap((index) => Arr.get(args, index + 1)),
+    Option.getOrUndefined
   );
 }
 

@@ -1,26 +1,58 @@
-# Das Chlorid ist nach einem Drittel verbraucht, und die Anode wechselt zu Sauerstoff
+# Gegeben
 
-Die Lösung enthält nur <InlineMath math="0{,}100\text{ mol}" /> Chloridionen, genug für <InlineMath math="0{,}10\text{ mol}" /> Elektronen. **Ist das Chlorid verbraucht, werden an der Anode Hydroxidionen entladen**, und jedes Sauerstoffmolekül braucht vier Elektronen, nicht zwei. An der Kathode entsteht die ganze Zeit Wasserstoff. Die Natriumionen bleiben mit den übrigen Hydroxidionen zurück.
+**<InlineMath math="20{,}0\text{ cm}^3" /> konzentrierte Natriumchloridlösung**, <InlineMath math="5{,}0\text{ mol dm}^{-3}" />, werden mit Kohleelektroden elektrolysiert, bis **<InlineMath math="0{,}30\text{ mol}" /> Elektronen** geflossen sind. Kein Gas löst sich, Wasser ist immer genug vorhanden, und das molare Volumen bei Raumbedingungen beträgt <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Gase der Elektrolyse</>}
-  description={<>Die Anode gibt <InlineMath math="0{,}050\text{ mol}" /> Chlor und danach <InlineMath math="0{,}050\text{ mol}" /> Sauerstoff, die Kathode <InlineMath math="0{,}15\text{ mol}" /> Wasserstoff.</>}
-  bars="apart"
-  categories={["Chlor", "Sauerstoff", "Wasserstoff"]}
-  series={[
-    { label: "Stoffmenge", mark: "bar", values: [0.050, 0.050, 0.15] },
-  ]}
-  valueLabel="Stoffmenge (mol)"
-/>
+# Gesucht
+
+Das gesamte Gasvolumen an jeder Elektrode und die Art der Lösung am Ende.
+
+# Lösung
+
+Stell dir eine Schlange an einem Schalter vor, an dem eine Gruppe immer zuerst bedient wird. Diese Gruppe hat Vorrang, aber **sobald ihr letztes Mitglied gegangen ist**, kommt die nächste Gruppe dran. An der Anode sind die Chloridionen diese erste Gruppe, und zwanzig Kubikzentimeter Salzlösung enthalten nur wenige davon.
+
+> Ein bevorzugtes Ion wird nur entladen, solange es noch in der Lösung ist, also zähl seine Stoffmenge, bevor du Gas zählst.
+
+## Das Chlorid ist vor der Ladung verbraucht
+
+Die Salzlösung enthält <InlineMath math="0{,}10\text{ mol}" /> Chloridionen, und **jedes Chlormolekül braucht zwei Elektronen**. Die ersten <InlineMath math="0{,}10\text{ mol}" /> Elektronen verbrauchen also das ganze Chlorid. Die übrigen <InlineMath math="0{,}20\text{ mol}" /> müssen trotzdem an der Anode abfließen, also werden Hydroxidionen aus dem Wasser entladen und Sauerstoff entsteht, vier Elektronen je Molekül.
+
+Die Rechnung unten verfolgt die Elektronen durch beide Abschnitte an der Anode und dann zur Kathode, wo die ganze Zeit Wasserstoff entsteht.
 
 <BlockMath math="\begin{aligned}
-n(\text{Cl}^-)&=5{,}0\times0{,}0200=0{,}100\text{ mol}\Rightarrow0{,}050\text{ mol Cl}_2\ (0{,}10\text{ mol }e^-)\\
-4\text{OH}^-&\rightarrow\text{O}_2+2\text{H}_2\text{O}+4e^-:\ \tfrac{0{,}30-0{,}10}{4}=0{,}050\text{ mol O}_2\\
-V_{\text{Anode}}&=(0{,}050+0{,}050)\times24=2{,}4\text{ dm}^3,\quad V_{\text{Kathode}}=\tfrac{0{,}30}{2}\times24=3{,}6\text{ dm}^3
+n(\text{Cl}^-)&=0{,}0200\times5{,}0=0{,}10\text{ mol}\ \Rightarrow\ V(\text{Cl}_2)=\tfrac{0{,}10}{2}\times24=1{,}2\text{ dm}^3\\
+V(\text{O}_2)&=\tfrac{0{,}30-0{,}10}{4}\times24=1{,}2\text{ dm}^3,\quad V(\text{H}_2)=\tfrac{0{,}30}{2}\times24=3{,}6\text{ dm}^3\\
+n(\text{OH}^-)&=0{,}30-0{,}20=0{,}10\text{ mol}=n(\text{Na}^+)
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Die Anode sammelt zweimal <InlineMath math="1{,}2\text{ dm}^3" />, erst Chlor und dann Sauerstoff, also **insgesamt <InlineMath math="2{,}4\text{ dm}^3" />**. Die Kathode sammelt <InlineMath math="3{,}6\text{ dm}^3" /> Wasserstoff.
 
-- <InlineMath math="3{,}6\text{ dm}^3" /> an der Anode lässt alle Elektronen Chlor bilden, doch es gibt nur <InlineMath math="0{,}100\text{ mol}" /> Chlorid.
-- <InlineMath math="1{,}2\text{ dm}^3" /> stoppt das Anodengas, wenn das Chlorid verbraucht ist. **Der Strom fließt weiter und entlädt Hydroxidionen**.
-- An der Kathode werden mehr Wasserstoffionen entfernt als an der Anode Hydroxidionen, also bleiben <InlineMath math="0{,}100\text{ mol}" /> Hydroxidionen mit den Natriumionen in Lösung.
+## Der Knick in der Anodenlinie
+
+Das Diagramm verfolgt das Gas an beiden Elektroden, während die Ladung fließt. Schau dir die Anodenlinie bei <InlineMath math="0{,}10\text{ mol}" /> Elektronen an.
+
+<Chart
+  title={<>Gesammeltes Gas, während die Ladung fließt</>}
+  description={<>Die Anodenlinie knickt bei <InlineMath math="0{,}10\text{ mol}" /> Elektronen ab, wo das Chlorid verbraucht ist und Sauerstoff mit vier Elektronen je Molekül halb so schnell übernimmt.</>}
+  categories={["0 mol", "0,05 mol", "0,1 mol", "0,15 mol", "0,2 mol", "0,25 mol", "0,3 mol"]}
+  series={[
+    { label: "Gas an der Anode", mark: "line", values: [0.0, 0.6, 1.2, 1.5, 1.8, 2.1, 2.4] },
+    { label: "Gas an der Kathode", mark: "line", values: [0.0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6] },
+  ]}
+  valueLabel="Gasvolumen (dm³)"
+/>
+
+Dort knickt die Anodenlinie ab und steigt nur noch mit **der halben Steigung**, weil jedes Sauerstoffmolekül doppelt so viele Elektronen braucht wie ein Chlormolekül. Die Kathodenlinie knickt nie, denn Wasserstoff entsteht die ganze Zeit gleich schnell.
+
+## Was im Becherglas bleibt
+
+Die Kathode hat <InlineMath math="0{,}30\text{ mol}" /> Hydroxidionen hinterlassen, und der Sauerstoffabschnitt hat <InlineMath math="0{,}20\text{ mol}" /> davon verbraucht. Übrig sind <InlineMath math="0{,}10\text{ mol}" /> Hydroxidionen neben <InlineMath math="0{,}10\text{ mol}" /> Natriumionen, also **eine Natronlauge**.
+
+## Zeilen mit falsch gezähltem Chlorid
+
+- Ein Anodenvolumen von <InlineMath math="3{,}6\text{ dm}^3" /> nimmt an, dass für die ganze Ladung Chlor entsteht, aus einer Lösung, die **nie so viel Chlorid enthielt**.
+- Ein Anodenvolumen von <InlineMath math="1{,}2\text{ dm}^3" /> hört auf zu zählen, sobald das Chlorid weg ist, und übersieht den Sauerstoff aus den restlichen <InlineMath math="0{,}20\text{ mol}" /> Elektronen.
+- Eine saure Lösung zählt nur den Sauerstoffabschnitt und vergisst, dass die Kathode mehr Hydroxidionen gebildet hat.
+
+# Antwort
+
+Die Anode sammelt **<InlineMath math="2{,}4\text{ dm}^3" /> Gas** und die Kathode **<InlineMath math="3{,}6\text{ dm}^3" /> Wasserstoff**, und zurück bleibt **Natronlauge**.

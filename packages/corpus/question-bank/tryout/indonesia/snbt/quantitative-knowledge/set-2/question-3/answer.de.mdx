@@ -1,6 +1,20 @@
+# Gegeben
+
+Die Exponentialfunktion <InlineMath math="f(x)=a\cdot b^{x}" /> hat reelle Konstanten <InlineMath math="a" /> und <InlineMath math="b" /> und ist **für jede reelle Zahl <InlineMath math="x" /> definiert**. Ihr Graph geht durch **die Punkte <InlineMath math="(1,12)" /> und <InlineMath math="(3,3)" />**.
+
+Die vier Aussagen betreffen die Anzahl möglicher Werte von <InlineMath math="b" />, die Schnittpunkte mit der Geraden <InlineMath math="y=10-x" />, die Beziehung <InlineMath math="f(p)=3f(q)" /> und das Monotonieverhalten von <InlineMath math="g(x)=f(x)+x" />.
+
+# Gesucht
+
+Der Wahrheitswert, wahr oder falsch, jeder der vier Aussagen über die Funktion <InlineMath math="f" />.
+
+# Lösung
+
+> Die Definition für alle reellen Zahlen schließt eine negative Basis aus, denn eine gebrochene Potenz einer negativen Zahl ist nicht reell. Sobald <InlineMath math="b" /> eindeutig ist, prüfst du jede Aussage an derselben Vorschrift.
+
 Bestimme zuerst <InlineMath math="a" /> und <InlineMath math="b" /> aus den beiden Punkten, denn alle vier Aussagen hängen **von der vollständigen Vorschrift** für <InlineMath math="f" /> ab. Danach beurteilst du jede Aussage mit einem Beweis oder einem Gegenbeispiel.
 
-# Die Konstanten bestimmen
+## Die Konstanten bestimmen
 
 Der Punkt <InlineMath math="(1,12)" /> liefert <InlineMath math="ab=12" />, der Punkt <InlineMath math="(3,3)" /> liefert <InlineMath math="ab^3=3" />. Teile die zweite Gleichung durch die erste.
 
@@ -9,17 +23,18 @@ Der Punkt <InlineMath math="(1,12)" /> liefert <InlineMath math="ab=12" />, der 
 b&=\frac12\ \text{oder}\ b=-\frac12
 \end{aligned}" />
 
-Der Kandidat <InlineMath math="b=-\tfrac12" /> fällt weg. Die Funktion <InlineMath math="f" /> **muss für jede reelle Zahl definiert sein**, auch für <InlineMath math="x=\tfrac12" />, aber <InlineMath math="\left(-\tfrac12\right)^{1/2}=\sqrt{-\tfrac12}" /> ist keine reelle Zahl. Also passt nur <InlineMath math="b=\tfrac12" />, dann ist <InlineMath math="a=\tfrac{12}{b}=24" />, und
+Der Kandidat <InlineMath math="b=-\tfrac12" /> fällt weg. Die Funktion <InlineMath math="f" /> **muss für jede reelle Zahl definiert sein**, auch für <InlineMath math="x=\tfrac12" />, aber <InlineMath math="\left(-\tfrac12\right)^{1/2}" /> ist die Wurzel aus einer negativen Zahl und damit nicht reell. Also passt nur <InlineMath math="b=\tfrac12" />, dann liefert <InlineMath math="ab=12" /> den Wert <InlineMath math="a=24" />, und
 
 <BlockMath math="f(x)=24\cdot\left(\tfrac12\right)^{x}=24\cdot2^{-x}" />
 
 Die erste Aussage ist **falsch**.
 
-# Schnittpunkte mit der Geraden
+## Schnittpunkte mit der Geraden
 
-Die Schnittpunkte des Graphen von <InlineMath math="f" /> mit der Geraden <InlineMath math="y=10-x" /> sind die Nullstellen von <InlineMath math="h(x)=24\cdot2^{-x}+x-10" />. Bestimme das Vorzeichen von <InlineMath math="h" /> an einigen Stellen.
+Die Schnittpunkte des Graphen von <InlineMath math="f" /> mit der Geraden <InlineMath math="y=10-x" /> sind die Nullstellen der Differenzfunktion <InlineMath math="h" /> in der ersten Zeile unten. Bestimme das Vorzeichen von <InlineMath math="h" /> an einigen Stellen.
 
 <BlockMath math="\begin{aligned}
+h(x)&=24\cdot2^{-x}+x-10\\
 h(0)&=24+0-10=14>0\\
 h(2)&=6+2-10=-2<0\\
 h(10)&=\tfrac{24}{1{.}024}+10-10=\tfrac{3}{128}>0
@@ -54,9 +69,11 @@ Der Graph zeigt beide Schnittpunkte. Den ersten siehst du sofort, zwischen <Inli
   }}
 />
 
+Im Bild ist die Kurve <InlineMath math="f" /> nach oben gekrümmt, während die Gerade überall gleich steil bleibt. Nach dem zweiten Schnittpunkt nahe <InlineMath math="x=10" /> bleibt die Kurve deshalb über der Geraden.
+
 Mehr als zwei sind auch unmöglich. Die Steigung von <InlineMath math="24\cdot2^{-x}" /> wächst ständig, von sehr steil bis fast flach, und der Term <InlineMath math="x-10" /> addiert eine feste Steigung. Die Steigung von <InlineMath math="h" /> wächst also immer, darum kann <InlineMath math="h" /> nur einmal fallen und dann steigen und hat höchstens zwei Nullstellen. Die zweite Aussage ist **wahr**.
 
-# Zwei Funktionswerte vergleichen
+## Zwei Funktionswerte vergleichen
 
 Aus <InlineMath math="f(p)=3f(q)" /> folgt nach Division durch <InlineMath math="f(q)" />:
 
@@ -66,9 +83,9 @@ q-p&=\log_2 3\\
 p-q&=-\log_2 3
 \end{aligned}" />
 
-Das passt, weil <InlineMath math="f" /> fällt: **Der größere Wert gehört zur kleineren Eingabe**, also ist <InlineMath math="p<q" /> und <InlineMath math="p-q" /> negativ. Aber <InlineMath math="{}^{2}\log3=\log_2 3>0" />. Die dritte Aussage ist **falsch**.
+Das passt, weil <InlineMath math="f" /> fällt: **Der größere Wert gehört zur kleineren Eingabe**, also ist <InlineMath math="p<q" /> und <InlineMath math="p-q" /> negativ. Aber <InlineMath math="{}^{2}\log3>0" />. Die dritte Aussage ist **falsch**.
 
-# Ob g immer fällt
+## Ob g immer fällt
 
 Um das Wort „immer“ zu widerlegen, reicht **ein Paar von Eingaben, bei dem <InlineMath math="g" /> steigt**. Nimm <InlineMath math="x=5" /> und <InlineMath math="x=10" />.
 
@@ -79,4 +96,6 @@ g(10)&=\tfrac{24}{1{.}024}+10=10+\tfrac{3}{128}
 
 Die Eingabe steigt von <InlineMath math="5" /> auf <InlineMath math="10" />, und der Wert von <InlineMath math="g" /> steigt ebenfalls, von <InlineMath math="\tfrac{23}{4}" /> auf mehr als <InlineMath math="10" />. Für große <InlineMath math="x" /> ist <InlineMath math="f(x)" /> fast null, also ist <InlineMath math="g(x)" /> fast gleich <InlineMath math="x" />, und das wächst immer weiter. Die vierte Aussage ist **falsch**.
 
-Die erste Aussage ist also falsch, die zweite wahr, die dritte falsch und die vierte falsch.
+# Antwort
+
+**Es gibt nur einen Wert für <InlineMath math="b" /> (falsch), der Graph von <InlineMath math="f" /> schneidet die Gerade <InlineMath math="y=10-x" /> genau zweimal (wahr), <InlineMath math="p-q" /> ist in Wahrheit <InlineMath math="-{}^{2}\log3" /> (falsch), und <InlineMath math="g" /> fällt nicht überall (falsch)**.

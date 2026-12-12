@@ -1,26 +1,65 @@
-# Ketten mit der Kettenmasse zählen, Kohlenstoff aber mit der Wiederholungseinheit
+# Gegeben
 
-Jede Kette ist ein Molekül der Masse <InlineMath math="28{.}000" />, also gibt es wenige Ketten. **Dem Kohlenstoff ist egal, wie die Einheiten verknüpft sind**: Polyethen ist <InlineMath math="(\text{CH}_2)_n" />, und je <InlineMath math="14\text{ g}" /> enthalten ein Mol Kohlenstoffatome, die je ein Kohlenstoffdioxidmolekül ergeben.
+Ein **Block Polystyrol von <InlineMath math="20{,}8\text{ g}" />**, Wiederholungseinheit <InlineMath math="\text{C}_8\text{H}_8" />, wird ohne Luft erhitzt und liefert Styrol, das ganz in Ethanol zu **<InlineMath math="250\text{ cm}^3" /> Lösung** gelöst wird. **Eine Portion von <InlineMath math="25{,}0\text{ cm}^3" />** entfärbt genau <InlineMath math="30{,}0\text{ cm}^3" /> Bromwasser mit <InlineMath math="0{,}500\text{ mol dm}^{-3}" />. Jedes Styrol addiert ein Brommolekül an seine Doppelbindung, und sonst reagiert nichts. H, C und Br sind <InlineMath math="1" />, <InlineMath math="12" /> und <InlineMath math="80" />.
 
-<Chart
-  title={<>Stoffmengen in der Tüte</>}
-  description={<>Die Tüte enthält <InlineMath math="2{,}5\times10^{-4}\text{ mol}" /> Ketten, aber <InlineMath math="0{,}50\text{ mol}" /> <InlineMath math="\text{CH}_2" />-Einheiten, die <InlineMath math="0{,}50\text{ mol}" /> Kohlenstoffdioxid ergeben.</>}
-  bars="apart"
-  categories={["CH₂-Einheiten", "Kohlenstoffdioxid"]}
-  series={[
-    { label: "Stoffmenge", mark: "bar", values: [0.50, 0.50] },
-  ]}
-  valueLabel="Stoffmenge (mol)"
+# Gesucht
+
+Der Anteil der Wiederholungseinheiten, der als Styrol zurückgewonnen wird, die Masse Styrol in den <InlineMath math="250\text{ cm}^3" /> Lösung und die Masse des Additionsprodukts in der titrierten Portion.
+
+# Lösung
+
+Denk daran, einen Löffel Suppe zu probieren, um das Salz im ganzen Topf zu beurteilen. Ist der Löffel **ein Zehntel des Topfes**, enthält der Topf das Zehnfache von dem, was im Löffel ist. Auf deiner Zunge landet trotzdem nur dieser eine Löffel.
+
+> Eine titrierte Portion steht erst nach dem Hochrechnen für die ganze Lösung, das im Kolben gebildete Produkt bleibt aber so groß wie die Portion.
+
+## Von der Portion zur ganzen Lösung
+
+Die Portion verbrauchte <InlineMath math="0{,}0150\text{ mol}" /> Brom, und jedes Styrol nimmt ein Brommolekül auf, also enthielt die Portion <InlineMath math="0{,}0150\text{ mol}" /> Styrol. **Diese Portion ist ein Zehntel der Lösung**. Das Diagramm rechnet von der Bürette zurück zum Block. Folge beiden Zweigen bis zur Ausbeute.
+
+<Mermaid
+  title={<>Von der Bürette rückwärts gerechnet</>}
+  description={<>Das Brom, das eine Probe verbraucht, legt das Styrol in der ganzen Lösung fest, das dann mit den Einheiten im Block verglichen wird.</>}
+  chart={`
+    flowchart TD
+      N0["Bromwasser: 30,0 cm³ × 0,500 = 0,0150 mol Br₂"]
+      N1["Probe von 25,0 cm³: 0,0150 mol Styrol"]
+      N2["Ganze 250 cm³: 0,150 mol Styrol, 15,6 g"]
+      N3["Block von 20,8 g: 0,200 mol Wiederholungseinheiten"]
+      N4["Zurückgewonnen: 75,0 %"]
+      N0 --> N1
+      N1 --> N2
+      N2 --> N4
+      N3 --> N4
+  `}
 />
 
+Die ganze Lösung enthält <InlineMath math="0{,}150\text{ mol}" /> Styrol, also <InlineMath math="15{,}6\text{ g}" /> bei <InlineMath math="M_r" /> von <InlineMath math="104" />.
+
+## Wie viel vom Schaum zurückkam
+
+Die Additionspolymerisation öffnet nur die Doppelbindung, also **hat eine Wiederholungseinheit dieselben Atome wie Styrol**. Die Rechnung vergleicht die Einheiten im Block mit dem zurückgewonnenen Styrol.
+
 <BlockMath math="\begin{aligned}
-n(\text{Ketten})&=\tfrac{7{,}0}{28{.}000}=2{,}5\times10^{-4}\text{ mol}\Rightarrow2{,}5\times10^{-4}\times6{,}02\times10^{23}=1{,}51\times10^{20}\\
-n(\text{CH}_2)&=\tfrac{7{,}0}{14}=0{,}50\text{ mol}\Rightarrow n(\text{CO}_2)=0{,}50\text{ mol}\\
-V&=0{,}50\times24=12{,}0\text{ dm}^3
+n(\text{C}_8\text{H}_8)&=\tfrac{20{,}8}{104}=0{,}200\text{ mol}\\
+\tfrac{0{,}150}{0{,}200}\times100\%&=75{,}0\%
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Von den <InlineMath math="0{,}200\text{ mol}" /> Einheiten im Block kamen <InlineMath math="0{,}150\text{ mol}" /> zurück, eine Ausbeute von <InlineMath math="75{,}0\%" />.
 
-- <InlineMath math="6{,}0\text{ dm}^3" /> zählt einen Kohlenstoff pro Etheneinheit, <InlineMath math="\text{C}_2\text{H}_4" />, die zwei hat.
-- <InlineMath math="1{,}51\times10^{23}" /> zählt die <InlineMath math="\text{CH}_2" />-Einheiten als Ketten. **Eine Kette ist ein Molekül aus tausend Etheneinheiten**.
-- <InlineMath math="24{,}0\text{ dm}^3" /> zählt jedes Kohlenstoffatom doppelt.
+## Nur die Portion traf auf Brom
+
+Das Produkt im Kolben stammt aus **nur <InlineMath math="0{,}0150\text{ mol}" /> Styrol**, denn nur die Portion wurde titriert. Jedes Styrol nimmt zwei Bromatome auf.
+
+<BlockMath math="M_r(\text{C}_8\text{H}_8\text{Br}_2)=104+2\times80=264,\quad m=0{,}0150\times264=3{,}96\text{ g}" />
+
+In der titrierten Portion entstehen <InlineMath math="3{,}96\text{ g}" /> Additionsprodukt.
+
+## Zeilen mit falsch hochgerechneter Menge
+
+- Die Zeile mit <InlineMath math="7{,}50\%" /> und <InlineMath math="1{,}56\text{ g}" /> vergisst den Faktor zehn und hält **die Portion für die ganze Lösung**.
+- Die Zeile mit <InlineMath math="39{,}6\text{ g}" /> rechnet das Produkt auf <InlineMath math="250\text{ cm}^3" /> hoch, obwohl nur die Portion Brom gesehen hat.
+- Die Zeile mit <InlineMath math="2{,}76\text{ g}" /> addiert nur ein Bromatom statt zwei.
+
+# Antwort
+
+**<InlineMath math="75{,}0\%" /> der Wiederholungseinheiten** kommen als Styrol zurück, die Lösung enthält **<InlineMath math="15{,}6\text{ g}" /> Styrol**, und in der titrierten Portion entstehen **<InlineMath math="3{,}96\text{ g}" /> Additionsprodukt**.

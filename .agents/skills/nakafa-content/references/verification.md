@@ -49,12 +49,13 @@ Format changed files, then run the repository gates appropriate to the change:
 ```sh
 bun run format
 bun run names
-bun run lines
 bun run jsdocs
 bun run locales
 bun run points
+bun run headings
 bun run explanations
 bun run boundaries
+bun run native
 bun run lint
 bun run typecheck
 bun run test
@@ -144,8 +145,10 @@ boundary before widening a rule. Preserve the following verification boundaries:
   `component-only-section`, and `thin-section-body` are blocking section-body
   defects; `thin-section-body` became blocking on 15 November 2026, when no
   lesson section stayed under the bar. The lesson outline rules
-  `lone-subsection`, `flat-outline`, and `crowded-outline` block too, and
-  [structure](structure.md#lesson-shape) owns their shape. The section-body
+  `lone-subsection`, `flat-outline`, `crowded-outline`, and `heading-anchor`
+  block too, and [structure](structure.md#lesson-shape) owns their shape. The
+  outline rules the corpus does not meet yet run in the
+  [outline gate](#outline-gate) on changed pages. The section-body
   bar is twenty-five prose words or one real representation, and list-item
   text counts as prose. Body-level demonstratives, possessives, Indonesian
   `-nya`, and English `it/that/they` stay a manual review item, because no rule
@@ -228,14 +231,35 @@ revision from ending with fewer interactive visuals than it started with. It
 parses each MDX file with the checker's own MDX tooling and reads the ESTree of
 every JSX attribute and every expression of the page, never raw text. The
 three findings, the thresholds, and the one scoped skip live in
-[computed and exact visuals](visuals.md#computed-and-exact-visuals). It also
-fails every lesson folder below the visual bar, fewer than three interactive
-visual cards, and lists them with their count, as the
-[every-lesson rule](visuals.md#interactive-visual-in-every-lesson) requires.
+[computed and exact visuals](visuals.md#computed-and-exact-visuals).
+
+It also holds every lesson folder that the change touched (or every lesson
+under `--all`) to the [scene bar](visuals.md#interactive-visual-in-every-lesson)
+and global custom visual uniqueness (Rule 18):
+
+- `[custom-scenes]`: counts distinct custom scenes across all sections of the
+  lesson, in the locale with the fewest. Fewer than three blocks; three or four
+  prints `[review: custom-scenes]` asking for five. A custom scene is every
+  Visual Catalog figure (`FIGURE_NAMES` in `@nakafa/aksara-contracts`) except
+  the standard visuals in `STANDARD_VISUALS` of `points/scene.ts`.
+- `[duplicate-scene-across-lessons]`: blocks any changed or new lesson that
+  reuses a custom visual component already owned by another lesson folder.
+- `[repeated-scene-in-lesson]`: blocks any changed or new lesson that renders
+  the same custom visual component more than once in the same locale as filler.
+
+A lesson or file the change never touched keeps its state until a revision
+touches it; `--all` audits every lesson and visual across the whole corpus. A
+change that only corrects figures (rule D26) does not revise a lesson either:
+when every touched file of a lesson is modified in place and reads the same
+once each `MathVisual`'s `scene` attribute is left out, and the lesson keeps
+every custom scene, the bar does not hold it. Any change to text, a title, a
+description, a label, a section, or the outline holds the lesson to
+every rule.
 
 ```sh
 bun run points
-bun run points --base <ref>
+bun run points -- --all
+bun run points -- --base <ref>
 node --conditions=aksara-source .agents/skills/nakafa-content/scripts/points/check.ts packages/corpus/material/lesson/mathematics/<topic> --base origin/main
 ```
 
@@ -261,6 +285,72 @@ names that only lay out, typeset, emphasize, or embed content, plus every
 lowercase HTML element, and counts every other name. A newly deployed visual
 counts without a change to the gate. A new text, layout, or media component
 joins `NON_VISUAL_COMPONENTS` in `points/visual.ts` with its test.
+
+## Outline gate
+
+`bun run headings` holds every lesson and article page that a change touched
+to the outline, heading, and repetition rules, and compares it with every page
+of its locale in the corpus, so a collision with an untouched lesson still
+fails.
+It reads the change from the merge base of `origin/main` and `HEAD`, as the
+points gate does, including untracked files. A page whose change only corrects
+its figures (rule D26, the same `correctsFiguresOnly` reading as the scene bar)
+keeps its findings until a revision touches it: it reads the same once each
+`MathVisual`'s `scene` attribute is left out. Any change to a heading, a
+sentence, a section, or a figure's words holds the page to every rule.
+
+```sh
+bun run headings
+bun run headings --strict-review
+bun run headings --base <ref>
+bun run headings --all
+```
+
+| Rule                               | Tier                                    | What it holds                                                                                                                                           |
+| ---------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `outline-budget`                   | block above 12 entries, review above 10 | H2 and H3 entries of a lesson page                                                                                                                      |
+| `section-count`                    | block above 8 H2, review below 4        | H2 sections of a lesson page                                                                                                                            |
+| `lone-subsection`                  | block                                   | any H2 with exactly 1 H3 (no exemption for solution headings in any locale)                                                                             |
+| `section-fanout`                   | block above 4 H3, review at 4           | H3 subsections under one H2                                                                                                                             |
+| `flat-sections`                    | block                                   | 4 or more H2 with no teaching H3                                                                                                                        |
+| `metadata-title-prefix`            | block                                   | `metadata.title` carries no curriculum, grade, chapter, or notes label (`Form Four`, `Tingkatan Lima`, `Form Vier`, `Notes`, `Nota`, `Catatan`, `KSSM`) |
+| `metadata-description-punctuation` | block                                   | `metadata.description` allows only commas and periods (no `:`, `;`, `()`, `[]`, `!`, `?`, `/`, quotes, dashes)                                          |
+| `metadata-description-prefix`      | block                                   | `metadata.description` carries no curriculum or chapter prefix (`Form X`, `Tingkatan X`, `Bab X`, `Chapter X`, `Nota`, `Kelas X`)                       |
+| `visual-missing-intro`             | block                                   | visual dropped directly under a heading with zero lead-in prose                                                                                         |
+| `visual-missing-takeaway`          | block                                   | visual followed directly by the next heading or end of file with zero takeaway prose                                                                    |
+| `back-to-back-visuals`             | block                                   | two visuals placed back-to-back with zero bridging prose                                                                                                |
+| `formula-without-intro`            | block                                   | displayed formula dumped directly under a heading with zero plain-language intuition before it                                                          |
+| `dangling-colon`                   | block                                   | prose paragraph ending in `:` followed by another plain paragraph                                                                                       |
+| `unit-scaling-hack`                | block                                   | axis-scaling workaround text in prose or visual text across all four locales                                                                            |
+| `stiff-formal-prose`               | block                                   | stiff textbook connectors (`tersebut`, `merupakan`, `yakni`, `adapun`, etc.) across all four locales                                                    |
+| `wall-of-text`                     | block above 85 words, review above 60   | dense single prose paragraph (lessons via `bun run headings` and try-out answers via `bun run explanations`)                                            |
+| `missing-blockquote`               | block                                   | lesson or try-out worked answer with zero authored blockquotes (`> ...`)                                                                                |
+| `bloated-inline-math`              | block                                   | equations, derivations, complex fractions, or long expressions inside `<InlineMath />` in prose                                                         |
+| `answer-heading-structure`         | block                                   | changed try-out answers via `bun run explanations`: exact four standard headings in order (`#` single, `##` under `# Bagian a`)                         |
+| `answer-heading-depth`             | block                                   | changed try-out answers via `bun run explanations`: sub-steps only inside `# Penyelesaian` / `## Penyelesaian`                                          |
+| `heading-title`                    | block when equal, review when contained | a heading that repeats the page title                                                                                                                   |
+| `generic-heading`                  | block                                   | a scaffold label alone, or a section about the visual                                                                                                   |
+| `title-unique`                     | block                                   | the page title, per locale                                                                                                                              |
+| `heading-unique`                   | block                                   | every heading, per locale, across lessons and articles, except an article's standard scientific section names                                           |
+| `heading-names-lesson`             | block                                   | a heading that is another page's title                                                                                                                  |
+| `shared-skeleton`                  | block                                   | the scaffold sections a lesson page ends with, shared with another page                                                                                 |
+| `repeated-sentence`                | block                                   | a sentence of 6 or more words, formulas aside, that another lesson page of the locale also has                                                          |
+| `repeated-paragraph`               | block                                   | a paragraph of 20 or more words sharing half its five-word runs with another lesson page's                                                              |
+| `heading-width`                    | review                                  | about 30 characters for an H2, 24 for an H3                                                                                                             |
+| `section-span`                     | review                                  | a leaf section above 300 words of text alone                                                                                                            |
+| `lesson-length`                    | review                                  | a page above 1,400 visible words                                                                                                                        |
+| `heading-density`                  | review                                  | more than 15 headings per 1,000 visible words                                                                                                           |
+| `heading-only-change`              | review                                  | a change that only renames the headings of a page that failed the rules                                                                                 |
+
+A page that no change touched keeps its findings until a change touches it,
+so the corpus rises to the rules one revision at a time; `--all` reports
+every page and measures how far the corpus is from the rules. Exit code `1`
+means a blocking finding, or any finding under `--strict-review`, which every
+lesson revision runs before review. Once `--all` reports no blocking finding,
+the gate runs `bun run headings --all` on every change, so the rules hold the
+whole corpus (decision D1). The rule code lives in
+`scripts/heading/` of this skill, so each rule moves into the voice gate once
+the corpus meets it.
 
 ## Acceptance review
 

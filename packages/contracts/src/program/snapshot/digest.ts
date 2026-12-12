@@ -10,15 +10,11 @@ import {
 
 import { DigestStream } from "#contracts/hash/stream";
 import type { ActiveAppLocaleList } from "#contracts/locale";
-import {
-  type CurriculumRoute,
-  curriculumNamespace,
-} from "#contracts/program/curriculum";
+import type { CurriculumRoute } from "#contracts/program/curriculum";
+import { curriculumNamespace } from "#contracts/program/curriculum";
 import { verifyProgramSnapshotRowHash } from "#contracts/program/snapshot/hash";
-import {
-  canonicalizeProgramSnapshotRow,
-  type ProgramSnapshotRow,
-} from "#contracts/program/snapshot/row";
+import type { ProgramSnapshotRow } from "#contracts/program/snapshot/row";
+import { canonicalizeProgramSnapshotRow } from "#contracts/program/snapshot/row";
 import type { ProgramCounts } from "#contracts/program/snapshot/spec";
 import type { LearningProgram } from "#contracts/program/spec";
 import { encodeJsonText } from "#contracts/text/json";
@@ -199,8 +195,9 @@ class ProgramDigestState {
   /** Adds one localized route after validating identity and ancestry. */
   #addCurriculum(record: Extract<ProgramSnapshotRow, { kind: "curriculum" }>) {
     const { row } = record;
-    const program = Option.getOrUndefined(
-      MutableHashMap.get(this.#programs, row.programKey)
+    const program = this.#programs.pipe(
+      MutableHashMap.get<string>(row.programKey),
+      Option.getOrUndefined
     );
     if (
       !Arr.contains(this.#activeAppLocales, row.appLocale) ||

@@ -1,6 +1,18 @@
-You're looking for the fewest weekly portions that give a net profit of at least <InlineMath math="600{,}000" />, with a fixed mix of dishes. Here's the plan: find the mix from the chart totals, turn it into one **bundle of portions**, find the profit of one bundle, then find how many bundles are enough.
+# Given
 
-# The mix of the three dishes
+Bu Rini wants **a weekly net profit of at least <InlineMath math="\text{Rp}600{,}000.00" />** with <InlineMath math="\text{Rp}350{,}000.00" /> weekly rent and five open days of <InlineMath math="\text{Rp}70{,}000.00" /> daily wages.
+
+The weekly portion ratio of chicken rice (<InlineMath math="4{,}000" /> profit), fried noodles (<InlineMath math="3{,}000" />), and orange ice (<InlineMath math="2{,}000" />) must match the chart's weekly totals exactly.
+
+# Asked
+
+What is the smallest total number of portions across all three dishes that must be sold in a week to hit the net-profit target?
+
+# Solution
+
+> Reduce the chart's weekly sales totals to the smallest whole-portion bundle that preserves the exact ratio, compute one bundle's profit, and find the fewest bundles needed to clear fixed costs plus the target.
+
+## The mix of the three dishes
 
 Add up the portions of each dish over the five days.
 
@@ -12,7 +24,7 @@ Add up the portions of each dish over the five days.
 
 The ratio is <InlineMath math="150:100:250=3:2:5" />. For the ratio to be **exactly the same**, weekly sales have to be made of whole bundles of <InlineMath math="3" /> chicken rice, <InlineMath math="2" /> fried noodles, and <InlineMath math="5" /> orange ice, which is <InlineMath math="10" /> portions per bundle.
 
-# Profit of one bundle and the fixed costs
+## Profit of one bundle and the fixed costs
 
 The profit per portion is <InlineMath math="4{,}000" />, <InlineMath math="3{,}000" />, and <InlineMath math="2{,}000" />. A week's rent and wages **don't depend on the number of portions**.
 
@@ -21,7 +33,7 @@ The profit per portion is <InlineMath math="4{,}000" />, <InlineMath math="3{,}0
 \text{rent and wages for a week} &= 350{,}000+5\cdot70{,}000=700{,}000
 \end{aligned}" />
 
-# How many bundles are enough
+## How many bundles are enough
 
 Say <InlineMath math="k" /> bundles are sold. The net profit has to be at least <InlineMath math="600{,}000" />.
 
@@ -31,9 +43,7 @@ Say <InlineMath math="k" /> bundles are sold. The net profit has to be at least 
 k &\ge 46.42\ldots
 \end{aligned}" />
 
-Bundles have to be whole, so **at least** <InlineMath math="47" /> bundles, which is <InlineMath math="47\cdot10=470" /> portions.
-
-The chart below works out the weekly net profit for portions in steps of ten. **The <InlineMath math="460" />-portion bar is still under the target line**, and the first bar past it is <InlineMath math="470" /> portions.
+Bundles have to be whole, so **at least** <InlineMath math="47" /> bundles, which is <InlineMath math="47\cdot10=470" /> portions. The chart below plots weekly net profit in steps of ten portions around the goal.
 
 <Chart
   title={<>Weekly net profit by number of portions sold</>}
@@ -48,16 +58,27 @@ The chart below works out the weekly net profit for portions in steps of ten. **
   valueLabel="Net profit (rupiah)"
 />
 
-# Checking
+The chart confirms that **<InlineMath math="460" /> portions still fall below the <InlineMath math="\text{Rp}600{,}000" /> target line**, making <InlineMath math="470" /> portions the first multiple of ten to clear the goal.
 
-With <InlineMath math="46" /> bundles, the net profit is <InlineMath math="46\cdot28{,}000-700{,}000=588{,}000" />, still short. With <InlineMath math="47" /> bundles, it's <InlineMath math="616{,}000\ge600{,}000" />. So **the forty-seventh bundle really is needed**.
+## Checking
 
-# Common wrong answers
+Compare weekly net profit directly for <InlineMath math="46" /> bundles and <InlineMath math="47" /> bundles.
+
+<BlockMath math="\begin{aligned}
+46\text{ bundles: } 46\cdot28{,}000-700{,}000 &= 588{,}000 < 600{,}000\\
+47\text{ bundles: } 47\cdot28{,}000-700{,}000 &= 616{,}000 \ge 600{,}000
+\end{aligned}" />
+
+This confirms **the forty-seventh bundle really is needed** to achieve the weekly target.
+
+## Common wrong answers
 
 These answers **break the dish ratio or miscount the fixed costs**.
 
 - The answer <InlineMath math="465" /> divides <InlineMath math="1{,}300{,}000" /> by the average profit of <InlineMath math="2{,}800" /> per portion. But <InlineMath math="465" /> portions can't be split exactly in the ratio <InlineMath math="3:2:5" />.
-- The answer <InlineMath math="434" /> uses the plain average profit per portion, <InlineMath math="\tfrac{4{,}000+3{,}000+2{,}000}{3}=3{,}000" />, even though orange ice sells the most.
+- The answer <InlineMath math="434" /> uses the plain average profit of <InlineMath math="3{,}000" /> per portion, even though orange ice sells the most.
 - The answer <InlineMath math="340" /> counts only the rent or only the wages, so the fixed cost becomes <InlineMath math="350{,}000" />.
 
-So at least <InlineMath math="470" /> portions have to be sold in a week.
+# Answer
+
+**At least <InlineMath math="470" /> portions across the three dishes must be sold in a week**.

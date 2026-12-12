@@ -6,11 +6,11 @@ import { documentProfile } from "#nakafa-content/voice/profile";
 
 const METADATA = 'export const metadata = { title: "Pembahasan Soal 4" };\n\n';
 
-it("blocks unwrapped math stacks in lessons and articles, not in bank documents", () => {
+it("blocks unwrapped math stacks uniformly across lessons, articles, questions, and answers", () => {
   const source = `${METADATA}<BlockMath math="x+2=5" />\n\n<BlockMath math="x=3" />\n\n<MathContainer>\nA condition belongs outside the formula cards.\n</MathContainer>`;
   for (const [file, count] of [
-    ["question.en.mdx", 0],
-    ["answer.en.mdx", 0],
+    ["question.en.mdx", 2],
+    ["answer.en.mdx", 2],
     ["/corpus/articles/topic/en.mdx", 2],
     ["en.mdx", 2],
   ] as const) {
@@ -268,4 +268,20 @@ it("does not invent adjacent duplicate words by removing an inline formula", () 
     ).map(({ line, rule }) => ({ line, rule })),
     [{ line: 5, rule: "duplicate-adjacent-word" }]
   );
+});
+
+it("blocks curriculum, grade, and notes labels in lesson titles across the voice gate", () => {
+  const source =
+    'export const metadata = { title: "Trigonometric Functions Notes for Form Five" };\n\n**Trigonometric functions** map angles on the unit circle.\n';
+  const issues = findDocumentIssues(
+    "en.mdx",
+    "en",
+    source,
+    parseLessonMdx(source)
+  );
+  const titleIssues = issues.filter(
+    ({ rule }) => rule === "metadata-title-prefix"
+  );
+  assert.equal(titleIssues.length, 1);
+  assert.ok(titleIssues.every(isBlockingLessonVoiceIssue));
 });

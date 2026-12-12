@@ -7,21 +7,15 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Kofaktor dan Dua Rumus Kembangan
+## Kofaktor dan Kembangan
 
-Kembangan Laplace menulis penentu sebagai hasil tambah unsur yang didarab dengan kofaktor masing-masing <Highlight>di sepanjang mana-mana satu baris atau lajur</Highlight>. Setiap kofaktor mengandungi penentu bagi matriks yang saiznya kurang satu.
+Kembangan Laplace menulis penentu sebagai hasil tambah unsur yang didarab dengan kofaktor masing-masing <Highlight>di sepanjang mana-mana satu baris atau lajur</Highlight>. Setiap kofaktor mengandungi penentu bagi matriks yang saiznya kurang satu, jadi memilih baris atau lajur yang sarat dengan sifar terus mengurangkan banyak kerja kiraan.
 
-Pilih baris atau lajur yang banyak unsur sifarnya. Sebutan yang sifar akan hilang, jadi lebih sedikit penentu kecil yang perlu kamu kira.
-
-## Mengembangkan Penentu di Sepanjang Baris atau Lajur
-
-Untuk matriks <InlineMath math="A \in \mathbb{R}^{n \times n}" />, penentu boleh dikira dengan dua cara:
-
-Katakan <InlineMath math="A_{ij}" /> ialah matriks <InlineMath math="(n-1) \times (n-1)" /> yang diperoleh dengan membuang baris <InlineMath math="i" /> dan lajur <InlineMath math="j" /> daripada <InlineMath math="A" />. Penentu minor ini bersama **tanda selang-seli** ialah kofaktor
+Bagi matriks segi empat sama <InlineMath math="A \in \mathbb{R}^{n \times n}" />, katakan <InlineMath math="A_{ij}" /> ialah submatriks segi empat sama bersaiz <InlineMath math="n - 1" /> yang diperoleh dengan membuang baris <InlineMath math="i" /> dan lajur <InlineMath math="j" />. Menggabungkan penentu minor dengan **tanda selang-seli** memberikan kofaktor:
 
 <BlockMath math="C_{ij}=(-1)^{i+j}\det A_{ij}" />
 
-Corak tanda untuk tiga baris dan tiga lajur ini menunjukkan bahawa setiap langkah ke kanan atau ke bawah menukar tanda.
+Corak papan catur untuk tiga baris dan tiga lajur ini menunjukkan bahawa setiap langkah ke kanan atau ke bawah membalikkan tanda.
 
 | | <InlineMath math="j=1" /> | <InlineMath math="j=2" /> | <InlineMath math="j=3" /> |
 |---|---|---|---|
@@ -29,15 +23,13 @@ Corak tanda untuk tiga baris dan tiga lajur ini menunjukkan bahawa setiap langka
 | <InlineMath math="i=2" /> | <InlineMath math="-" /> | <InlineMath math="+" /> | <InlineMath math="-" /> |
 | <InlineMath math="i=3" /> | <InlineMath math="+" /> | <InlineMath math="-" /> | <InlineMath math="+" /> |
 
-Kembangan di sepanjang mana-mana lajur <InlineMath math="j" /> yang dipilih memberikan
+Kembangan di sepanjang mana-mana lajur <InlineMath math="j" /> yang dipilih memberikan:
 
 <MathContainer>
 <BlockMath math="\det A = \sum_{i=1}^{n} (-1)^{i+j} \cdot a_{ij} \cdot \det A_{ij}" />
 </MathContainer>
 
-Rumus kembangan lajur ini benar untuk setiap <InlineMath math="j \in \{1, 2, \ldots, n\}" />.
-
-Penentu juga boleh dikira berdasarkan baris <InlineMath math="i" />:
+Rumus kembangan lajur ini benar untuk setiap <InlineMath math="j \in \{1, 2, \ldots, n\}" />. Kamu juga boleh mengembangkan di sepanjang mana-mana baris <InlineMath math="i" />:
 
 <MathContainer>
 <BlockMath math="\det A = \sum_{j=1}^{n} (-1)^{i+j} \cdot a_{ij} \cdot \det A_{ij}" />
@@ -45,9 +37,11 @@ Penentu juga boleh dikira berdasarkan baris <InlineMath math="i" />:
 
 Rumus kembangan baris ini benar untuk setiap <InlineMath math="i \in \{1, 2, \ldots, n\}" />.
 
-## Kembangan Kofaktor Mengikut Saiz Matriks
+> Kamu bebas mengembangkan penentu mengikut mana-mana baris atau lajur yang paling banyak mengandungi sifar, dan nilai akhirnya tidak pernah berubah.
 
-Petua kembangan ini berfungsi dengan cara yang sama untuk setiap saiz, tetapi **bilangan sebutannya bertambah dengan cepat**, jadi kes-kes di bawah menunjukkan perubahan jumlah kerja apabila matriks semakin besar.
+## Kembangan Mengikut Saiz
+
+Petua kofaktor bertindak seragam pada setiap saiz matriks, namun **bilangan sebutannya bertambah dengan cepat** apabila dimensi meningkat. Membandingkan kes dua kali dua dan tiga kali tiga memperlihatkan cara minor bersarang terurai langkah demi langkah.
 
 ### Matriks Dua Kali Dua
 
@@ -55,7 +49,7 @@ Untuk matriks bersaiz <InlineMath math="n = 2" />:
 
 <BlockMath math="A = \begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}" />
 
-**Kembangan berdasarkan baris pertama**:
+**Kembangan baris pertama** terus mengecil kepada dua hasil darab:
 
 <MathContainer>
 <BlockMath math="\det A = a_{11} \cdot \det(a_{22}) - a_{12} \cdot \det(a_{21})" />
@@ -68,31 +62,34 @@ Untuk matriks bersaiz <InlineMath math="n = 3" />:
 
 <BlockMath math="A = \begin{pmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{pmatrix}" />
 
-**Kembangan berdasarkan baris pertama**:
+**Kembangan baris pertama** menghasilkan tiga minor dua kali dua bertanda:
 
 <BlockMath math="\begin{aligned} \det A &amp;= a_{11} \cdot \det \begin{pmatrix} a_{22} &amp; a_{23} \\ a_{32} &amp; a_{33} \end{pmatrix} \\ &amp;\quad{}- a_{12} \cdot \det \begin{pmatrix} a_{21} &amp; a_{23} \\ a_{31} &amp; a_{33} \end{pmatrix} \\ &amp;\quad{}+ a_{13} \cdot \det \begin{pmatrix} a_{21} &amp; a_{22} \\ a_{31} &amp; a_{32} \end{pmatrix} \end{aligned}" />
 
-Selepas mengira penentu <InlineMath math="2 \times 2" />:
+Selepas mengira setiap penentu <InlineMath math="2 \times 2" />:
 
 <BlockMath math="\begin{aligned}  &amp;= a_{11} \cdot (a_{22} \cdot a_{33} - a_{23} \cdot a_{32}) \\ &amp;\quad{}- a_{12} \cdot (a_{21} \cdot a_{33} - a_{23} \cdot a_{31}) \\ &amp;\quad{}+ a_{13} \cdot (a_{21} \cdot a_{32} - a_{22} \cdot a_{31}) \end{aligned}" />
 
-Jika kita kembangkan sepenuhnya:
+Mengembangkan semua faktor memberi keenam-enam hasil darab tiga sebutan bertanda:
 
 <BlockMath math="\begin{aligned}  &amp;= a_{11} \cdot a_{22} \cdot a_{33} - a_{11} \cdot a_{23} \cdot a_{32} \\ &amp;\quad{}- a_{12} \cdot a_{21} \cdot a_{33} + a_{12} \cdot a_{23} \cdot a_{31} \\ &amp;\quad{}+ a_{13} \cdot a_{21} \cdot a_{32} - a_{13} \cdot a_{22} \cdot a_{31} \end{aligned}" />
 
 ## Petua Sarrus
 
-Kembangan di atas memberikan ungkapan yang sama dengan **petua Sarrus**. Untuk matriks <InlineMath math="3 \times 3" />, petua ini menambah hasil darab di sepanjang tiga pepenjuru yang menurun dan menolak hasil darab di sepanjang tiga pepenjuru yang menaik.
-
-Rumus Sarrus untuk matriks <InlineMath math="3 \times 3" />:
+Hasil kembangan penuh ini sepadan dengan **petua Sarrus**. Untuk matriks <InlineMath math="3 \times 3" />, petua ini menambah hasil darab sepanjang tiga pepenjuru menurun dan menolak hasil darab sepanjang tiga pepenjuru menaik:
 
 <BlockMath math="\begin{aligned} \det A &amp;= a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31} \\ &amp;\quad{}+a_{13}a_{21}a_{32}-a_{13}a_{22}a_{31} \\ &amp;\quad{}-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33} \end{aligned}" />
 
-Petua Sarrus menggunakan corak pepenjuru untuk menentukan sebutan yang ditambah dan sebutan yang ditolak.
+Jalan pintas pepenjuru ini hanya sah untuk matriks <InlineMath math="3 \times 3" />. Memanjangkan corak pepenjuru kepada matriks <InlineMath math="4 \times 4" /> atau lebih besar akan menggugurkan pilih atur yang sah dan memberi jawapan yang salah, jadi gunakan kembangan kofaktor atau penghapusan.
 
-Petua Sarrus hanya terpakai untuk matriks <InlineMath math="3 \times 3" />. Untuk matriks yang lebih besar, gunakan kembangan kofaktor atau kaedah berasaskan pemfaktoran. Jika corak pepenjuru itu dipanjangkan, petua yang terhasil tidak sah.
+Gunakan petua Sarrus pada matriks tiga kali tiga yang konkrit:
 
-Untuk <InlineMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" />, petua Sarrus memberikan <InlineMath math="2\cdot2\cdot2+1\cdot1\cdot1+0\cdot0\cdot0-(0\cdot2\cdot1+2\cdot1\cdot0+1\cdot0\cdot2)=9" />. Nilai itu ialah isi padu paralelepiped yang direntang oleh lajur <InlineMath math="a=(2,0,1)" />, <InlineMath math="b=(1,2,0)" /> dan <InlineMath math="c=(0,1,2)" />.
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" />
+<BlockMath math="\det A = (2\cdot 2\cdot 2 + 1\cdot 1\cdot 1 + 0\cdot 0\cdot 0) - (0\cdot 2\cdot 1 + 2\cdot 1\cdot 0 + 1\cdot 0\cdot 2) = 9" />
+</MathContainer>
+
+Nilai itu ialah isi padu paralelepiped yang direntang oleh lajur <InlineMath math="a=(2,0,1)" />, <InlineMath math="b=(1,2,0)" /> dan <InlineMath math="c=(0,1,2)" />.
 
 <MathVisual
   title={<>Paralelepiped dengan isi padu <InlineMath math="\det A=9" /></>}
@@ -122,18 +119,20 @@ Untuk <InlineMath math="A=\begin{pmatrix}2&1&0\\0&2&1\\1&0&2\end{pmatrix}" />, p
   }}
 />
 
-## Kerumitan Pengiraan
+Putarkan pepejal ini untuk melihat cara ketiga-tiga vektor lajur yang sedikit condong membentuk kotak tiga dimensi dengan isi padu <InlineMath math="9" />. Kembangan kofaktor dan petua Sarrus kedua-duanya mengukur isi padu bertanda yang sama daripada unsur <InlineMath math="A" />.
 
-Untuk matriks padat <InlineMath math="n \times n" />, pelaksanaan rekursif secara langsung menilai <InlineMath math="n" /> penentu bersaiz <InlineMath math="n-1" /> pada setiap aras. Jadi, jumlah kerjanya mengikut hubungan jadi semula (recurrence)
+## Kos Kembangan Faktorial
+
+Untuk matriks padat <InlineMath math="n \times n" />, pelaksanaan rekursif secara langsung menilai <InlineMath math="n" /> penentu bersaiz <InlineMath math="n-1" /> pada setiap aras, mengikut hubungan jadi semula:
 
 <MathContainer>
 <BlockMath math="T(n)=nT(n-1)+O(n)" />
 <BlockMath math="T(n)=\Theta(n!)" />
 </MathContainer>
 
-**Pertumbuhan faktorial** ini menjadikan kembangan Laplace rekursif tidak praktikal untuk matriks padat yang besar. Penghapusan Gauss atau pemfaktoran <InlineMath math="\mathrm{LU}" /> mengira penentu dalam <InlineMath math="O(n^3)" /> operasi aritmetik.
+**Pertumbuhan faktorial** ini menjadikan kembangan Laplace rekursif tidak praktikal untuk matriks padat yang besar. Penghapusan Gauss atau pemfaktoran <InlineMath math="\mathrm{LU}" /> mengira penentu yang tepat sama dalam <InlineMath math="O(n^3)" /> operasi aritmetik.
 
-Kembangan penuh menghasilkan <InlineMath math="n!" /> hasil darab, manakala penghapusan memerlukan kira-kira <InlineMath math="\tfrac23n^3" /> operasi. Walaupun setiap hasil darab dikira sebagai satu langkah sahaja, <InlineMath math="n!" /> sudah melepasi <InlineMath math="\tfrac23n^3" /> bermula dari <InlineMath math="n=5" />, iaitu <InlineMath math="120" /> berbanding kira-kira <InlineMath math="83" />.
+Kembangan penuh menghasilkan <InlineMath math="n!" /> hasil darab, manakala penghapusan memerlukan kira-kira <InlineMath math="\tfrac23n^3" /> operasi. Walaupun setiap hasil darab dikira sebagai satu langkah, <InlineMath math="n!" /> sudah melepasi <InlineMath math="\tfrac23n^3" /> bermula pada <InlineMath math="n=5" />, iaitu <InlineMath math="120" /> berbanding kira-kira <InlineMath math="83" />.
 
 <ScatterDiagram
   title={<><InlineMath math="n!" /> berbanding <InlineMath math="\tfrac23n^3" /></>}
@@ -170,19 +169,21 @@ Kembangan penuh menghasilkan <InlineMath math="n!" /> hasil darab, manakala peng
   ]}
 />
 
+Lihat jurang menegak pada <InlineMath math="n=7" />, apabila <InlineMath math="5040" /> jauh mengatasi <InlineMath math="229" />. Lonjakan ini menerangkan sebab kembangan Laplace cemerlang untuk pembuktian dan matriks kecil jarang, manakala pengiraan berangka padat sentiasa beralih kepada penghapusan.
+
 ## Menggunakan Unsur Sifar
 
-Apabila matriks mempunyai banyak unsur sifar, pilih baris atau lajur yang mengandungi **sebanyak mungkin sifar**. Setiap sebutan yang pekali terpilihnya <InlineMath math="a_{ij}" /> bernilai sifar akan hilang, jadi minornya tidak perlu dinilai langsung.
+Apabila matriks mempunyai banyak unsur sifar, pilih baris atau lajur yang mengandungi **sebanyak mungkin sifar**. Setiap sebutan yang pekalinya <InlineMath math="a_{ij}=0" /> lenyap, jadi minornya tidak perlu dinilai langsung.
 
-Katakan kita ada matriks:
+Uji strategi ini pada matriks yang mempunyai satu sifar pada baris pertama:
 
 <BlockMath math="A = \begin{pmatrix} 0 & 3 & 3 \\ 2 & 2 & 0 \\ 1 & 0 & 1 \end{pmatrix}" />
 
-**Kembangan berdasarkan baris pertama**:
+**Kembangan baris pertama** terus menggugurkan minor pertama:
 
 <BlockMath math="\begin{aligned} \det A &amp;= 0 \cdot \det(\ldots) - 3 \cdot \det \begin{pmatrix} 2 &amp; 0 \\ 1 &amp; 1 \end{pmatrix} \\ &amp;\quad{}+ 3 \cdot \det \begin{pmatrix} 2 &amp; 2 \\ 1 &amp; 0 \end{pmatrix} \end{aligned}" />
 
-Oleh sebab **unsur pertama ialah sifar**, pengiraannya menjadi:
+Oleh sebab **unsur pertama ialah sifar**, hanya dua minor yang tinggal:
 
 <MathContainer>
 <BlockMath math="\begin{aligned}  &amp;= -3 \cdot (2 \cdot 1 - 0 \cdot 1) \\ &amp;\quad{}+ 3 \cdot (2 \cdot 0 - 2 \cdot 1) \end{aligned}" />
@@ -190,9 +191,11 @@ Oleh sebab **unsur pertama ialah sifar**, pengiraannya menjadi:
 <BlockMath math="= -6 - 6 = -12" />
 </MathContainer>
 
-Dengan memilih baris atau lajur yang banyak sifarnya, kita dapat menjimatkan pengiraan.
+Mengembangkan matriks yang sama sepanjang lajur pertama memberi kofaktor <InlineMath math="C_{11}=2" />, <InlineMath math="C_{21}=-3" /> dan <InlineMath math="C_{31}=-6" /> dengan nilai penentu yang sama:
 
-Kembangan matriks yang sama di sepanjang lajur pertama memberikan kofaktor <InlineMath math="C_{11}=2" />, <InlineMath math="C_{21}=-3" /> dan <InlineMath math="C_{31}=-6" />, jadi <InlineMath math="\det A=0\cdot2+2\cdot(-3)+1\cdot(-6)=-12" />. Dalam paparan ini, setiap garis menunjukkan penentu apabila kamu menggantikan satu unsur lajur pertama dengan nilai <InlineMath math="v" /> dan mengekalkan unsur yang lain. Ketiga-tiga garis melalui titik magenta pada <InlineMath math="\det A=-12" />, dan kecerunan setiap garis sama dengan kofaktor unsur itu. Titik kelabu pada <InlineMath math="v=6" />, <InlineMath math="v=-2" /> dan <InlineMath math="v=-1" /> menandakan nilai yang menjadikan matriks itu singular.
+<BlockMath math="\det A = 0\cdot 2 + 2\cdot(-3) + 1\cdot(-6) = -12" />
+
+Dalam plot di bawah, setiap garis menjejak <InlineMath math="\det A" /> apabila kamu menggantikan satu unsur lajur pertama dengan pemboleh ubah <InlineMath math="v" /> sambil mengekalkan unsur lain. Semua garis melalui aras magenta <InlineMath math="\det A=-12" /> pada unsur asal matriks dan menyilang sifar pada titik singular kelabu <InlineMath math="v=6" />, <InlineMath math="v=-2" /> dan <InlineMath math="v=-1" />.
 
 <MathVisual
   title={<>Penentu ialah fungsi linear bagi setiap unsur lajur pertama</>}
@@ -225,17 +228,18 @@ Kembangan matriks yang sama di sepanjang lajur pertama memberikan kofaktor <Inli
   }}
 />
 
+Perhatikan bahawa ketiga-tiga garis benar-benar lurus dan kecerunan setiap satunya tepat sama dengan kofaktor unsurnya (<InlineMath math="2" />, <InlineMath math="-3" /> dan <InlineMath math="-6" />). Kembangan kofaktor dengan itu menyatakan penentu sebagai fungsi linear bagi mana-mana unsur tunggal, dengan kofaktor bertindak sebagai kadar perubahannya.
+
 ## Penentu bagi Transpos
 
-Kembangan Laplace juga memberikan sifat berikut:
+Oleh sebab kembangan baris dan lajur sentiasa sepadan, kembangan Laplace terus memberikan:
 
 <BlockMath math="\det A^T = \det A" />
 
 Maksudnya, penentu sesuatu matriks sama dengan **penentu transposnya**.
 
-Disebabkan **sifat transpos** ini, semua sifat penentu yang terpakai pada baris matriks <InlineMath math="A" /> juga terpakai pada lajur matriks <InlineMath math="A" />.
+Disebabkan **sifat transpos** ini, setiap petua penentu yang terpakai pada baris matriks <InlineMath math="A" /> juga terpakai dengan tepat sama pada lajurnya:
 
-Contohnya:
-- Jika dua baris sama, penentunya sifar, dan begitu juga jika dua lajur sama
-- Menukar dua baris akan menukar tanda penentu, dan begitu juga menukar dua lajur
-- Operasi baris permulaan dan operasi lajur permulaan yang sepadan mematuhi petua penentu yang serupa
+- Jika dua baris sama maka penentunya sifar, dan perkara yang sama berlaku jika dua lajur sama.
+- Menukar dua baris menterbalikkan tanda penentu, dan menukar dua lajur menterbalikkan tandanya juga.
+- Operasi baris permulaan dan operasi lajur permulaan mematuhi petua penskalaan dan ketakvarianan penentu yang serupa.

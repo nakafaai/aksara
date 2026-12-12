@@ -1,41 +1,66 @@
-# Dieselben Elektronen, zwei verschiedene Anoden
+# Gegeben
 
-In Reihe fließen durch beide Zellen dieselben <InlineMath math="0{,}10\text{ mol}" /> Elektronen. Die Kathoden verhalten sich gleich, die Anoden nicht: Eine Kupferanode geht in Lösung und ersetzt jedes Kupfer(II)-Ion, das verloren geht, während **eine Kohleanode nur Hydroxidionen entlädt**.
+Eine Zinkelektrode steht in **<InlineMath math="200\text{ cm}^3" /> Zinksulfatlösung der Konzentration <InlineMath math="0{,}250\text{ mol dm}^{-3}" />**, eine Kupferelektrode in **<InlineMath math="100\text{ cm}^3" /> Kupfer(II)-sulfatlösung der Konzentration <InlineMath math="0{,}500\text{ mol dm}^{-3}" />**, verbunden durch eine Salzbrücke. Nach einiger Zeit **sind die Kupfer(II)-Ionen auf <InlineMath math="0{,}400\text{ mol dm}^{-3}" /> gefallen**, und jedes Volumen bleibt gleich. Es gilt Zn <InlineMath math="=65" /> und die Avogadro-Konstante <InlineMath math="6{,}02\times10^{23}\text{ mol}^{-1}" />.
 
-Lass beide Zellen im Labor laufen und vergleich die beiden Lösungen.
+# Gesucht
 
-<ElectrolysisLab
-  title={<>Beide Zellen nach <InlineMath math="0{,}10\text{ mol}" /> Elektronen</>}
-  description={<>In P löst sich die Kupferanode so schnell auf, wie sich Kupfer abscheidet, also bleibt die Lösung blau. In Q scheidet sich Kupfer ab, während Sauerstoff entsteht, also gehen die Kupfer(II)-Ionen aus.</>}
-  cells={[
-    { electrode: "copper", electrolyte: "copper-sulfate" },
-    { electrode: "carbon", electrolyte: "copper-sulfate" },
-  ]}
-  electrons={0.1}
+Die Zahl der Elektronen, die durch den äußeren Stromkreis geflossen sind, die Konzentration der Zinkionen danach und die Masse, die die Zinkelektrode verloren hat.
+
+# Lösung
+
+Stell dir die blaue Kupferlösung als Tankanzeige vor. Die Aufgabe wiegt das Zink nicht, aber **der Rückgang der Kupfer(II)-Ionen zeigt, wie viel Ladung die Zelle geliefert hat**. Jedes Kupfer(II)-Ion, das zu Kupfer wurde, hat zwei Elektronen aufgenommen, und das Zink hat jedes davon geliefert.
+
+> In einer Zelle tauschen beide Halbzellen dieselben Elektronen, aber jede Halbzelle hat ihr eigenes Volumen, also rechne Stoffmenge in Konzentration mit dem Volumen des Becherglases um, in dem die Ionen sind.
+
+Schick im Labor unten <InlineMath math="0{,}0200\text{ mol}" /> Elektronen durch die Zelle. Achte darauf, was am Zink und was am Kupfer passiert.
+
+<ChemicalCellLab
+  title={<>Zwei Elektronen je Kupferion</>}
+  description={<>Jedes Kupfer(II)-Ion, das die blaue Lösung verlässt, nimmt zwei Elektronen auf, und jedes Zinkatom, das sich löst, liefert zwei. Die Menge <InlineMath math="0{,}0200\text{ mol}" /> erscheint als Produkte an beiden Elektroden.</>}
+  metals={["zinc", "copper"]}
+  electrons={0.02}
   showProducts
   labels={{
-    anode: "Anode",
-    atAnode: <>An der Anode</>,
-    atCathode: <>An der Kathode</>,
-    battery: "Batterie",
-    cathode: "Kathode",
-    cells: [<>Zelle P: Kupferelektroden</>, <>Zelle Q: Kohleelektroden</>],
+    atNegative: <>Am Minuspol</>,
+    atPositive: <>Am Pluspol</>,
     electrons: <>Geflossene Elektronen</>,
-    ph: <>pH-Wert des Elektrolyten</>,
-    trends: { falls: <>sinkt</>, rises: <>steigt</>, steady: <>bleibt gleich</> },
-    view: "Zwei Elektrolysezellen mit Kupfer(II)-sulfat in Reihe",
+    halfCells: <>Halbzellen</>,
+    view: "Galvanische Zelle aus Zink und Kupfer",
+    voltage: <>Zellspannung</>,
+    voltmeter: "V",
   }}
 />
 
+Das Labor zeigt Zinkatome, die sich am Minuspol lösen, während sich am Pluspol Kupfer abscheidet. **Für jedes Zinkatom und jedes Kupfer(II)-Ion wandern zwei Elektronen**, also verbindet dieselbe Zahl die beiden Bechergläser.
+
+## Elektronen aus der Kupferanzeige
+
+Die Kupfer(II)-Ionen sind in <InlineMath math="0{,}100\text{ dm}^3" /> um <InlineMath math="0{,}100\text{ mol dm}^{-3}" /> gefallen. Jedes davon **hat zwei Elektronen** aus dem Draht aufgenommen:
+
 <BlockMath math="\begin{aligned}
-n(\text{Cu})&=\frac{0{,}10}{2}=0{,}050\text{ mol}\Rightarrow m=0{,}050\times64=3{,}2\text{ g}\\
-n(\text{Cu}^{2+})\text{ in Q}&=0{,}50\times\frac{100}{1000}=0{,}050\text{ mol}
+n(\text{Cu}^{2+})_{\text{reduziert}}&=(0{,}500-0{,}400)\times0{,}100=0{,}0100\text{ mol}\\
+n(e^-)&=2\times0{,}0100=0{,}0200\text{ mol}\\
+N(e^-)&=0{,}0200\times6{,}02\times10^{23}=1{,}20\times10^{22}
 \end{aligned}" />
 
-Die <InlineMath math="0{,}050\text{ mol}" /> Kupfer, die sich in Q abscheiden, sind alle Kupfer(II)-Ionen der Lösung, und nichts ersetzt sie, also verschwindet das Blau. Die Anode von P verliert also <InlineMath math="3{,}2\text{ g}" />, und die Lösung in Q wird farblos, während an ihrer Anode Sauerstoff entsteht.
+## Zink als Elektronenlieferant
 
-# Warum die anderen Antworten falsch sind
+Jedes Zinkatom gibt zwei Elektronen ab, also **lösen sich halb so viele Zinkatome, wie Elektronen geflossen sind**. Sie kommen zu den Zinkionen, die schon im Becherglas mit <InlineMath math="200\text{ cm}^3" /> sind:
 
-- Das verblassende Blau in P vertauscht die Zellen: In P hält die Kupferanode die Menge der Kupfer(II)-Ionen gleich.
-- <InlineMath math="6{,}4\text{ g}" /> nimmt die <InlineMath math="0{,}10\text{ mol}" /> Elektronen als Stoffmenge Kupfer. **Jedes Kupfer(II)-Ion braucht zwei Elektronen**.
-- Q bleibt blau behandelt die Kohleanode wie die Kupferanode, obwohl in Q nichts die Kupfer(II)-Ionen ersetzt, die die Lösung verlassen.
+<BlockMath math="\begin{aligned}
+n(\text{Zn})&=\frac{0{,}0200}{2}=0{,}0100\text{ mol},\quad m(\text{Zn})=0{,}0100\times65=0{,}650\text{ g}\\
+n(\text{Zn}^{2+})&=0{,}250\times0{,}200+0{,}0100=0{,}0600\text{ mol}\\
+[\text{Zn}^{2+}]&=\frac{0{,}0600}{0{,}200}=0{,}300\text{ mol dm}^{-3}
+\end{aligned}" />
+
+Die Zinkionen steigen nur um <InlineMath math="0{,}0500\text{ mol dm}^{-3}" />, während die Kupfer(II)-Ionen um <InlineMath math="0{,}100\text{ mol dm}^{-3}" /> fallen. Die Stoffmengen ändern sich gleich, aber das Zinkbecherglas ist doppelt so groß.
+
+## Wo die zwei Bechergläser vertauscht werden
+
+- <InlineMath math="0{,}600\text{ mol dm}^{-3}" /> teilt die Zinkionen durch die <InlineMath math="100\text{ cm}^3" /> des Kupferbecherglases, obwohl **die Zinkionen in <InlineMath math="200\text{ cm}^3" /> sind**.
+- <InlineMath math="6{,}02\times10^{21}" /> Elektronen gibt jedem Kupfer(II)-Ion nur ein Elektron, obwohl es zwei braucht, um ein Kupferatom zu werden.
+- <InlineMath math="1{,}30\text{ g}" /> Zink lässt jedes Elektron ein ganzes Zinkatom kosten, obwohl ein Zinkatom zwei Elektronen abgibt.
+
+# Antwort
+
+Es sind **<InlineMath math="1{,}20\times10^{22}" /> Elektronen** geflossen, die Zinkionen haben danach **<InlineMath math="0{,}300\text{ mol dm}^{-3}" />**, und die Zinkelektrode verliert **<InlineMath math="0{,}650\text{ g}" />**.

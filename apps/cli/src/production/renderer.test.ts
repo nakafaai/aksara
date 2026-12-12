@@ -102,7 +102,7 @@ describe("production renderer", () => {
   it.effect("uses only the exact authenticated HTTPS endpoint", () =>
     Effect.gen(function* () {
       const captured = captureClient((request) =>
-        Effect.succeed(rendererResponse(request))
+        request.pipe(rendererResponse, Effect.succeed)
       );
 
       expect(
@@ -124,7 +124,7 @@ describe("production renderer", () => {
   ])("rejects unsafe endpoint %s", (endpoint) =>
     Effect.gen(function* () {
       const captured = captureClient((request) =>
-        Effect.succeed(rendererResponse(request))
+        request.pipe(rendererResponse, Effect.succeed)
       );
 
       expect(

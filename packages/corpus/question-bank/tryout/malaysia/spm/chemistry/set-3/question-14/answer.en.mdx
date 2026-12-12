@@ -1,8 +1,22 @@
-# Track the moles of hydrogen ions, not the pH
+# Given
 
-pH <InlineMath math="2.0" /> means <InlineMath math="[\text{H}^+] = 0.010\text{ mol dm}^{-3}" />, so <InlineMath math="100\text{ cm}^3" /> holds <InlineMath math="0.010 \times 0.100 = 0.0010" /> mol of hydrogen ions.
+A **<InlineMath math="100\text{ cm}^3" /> sample of waste water has pH <InlineMath math="2.0" />**, and its only acid is a strong monoprotic acid. One treatment adds distilled water until the pH is <InlineMath math="3.0" />. The other adds **<InlineMath math="50\text{ cm}^3" /> of <InlineMath math="0.010\text{ mol dm}^{-3}" /> sodium hydroxide** to a separate sample. The volumes add, and <InlineMath math="\log3=0.48" />.
 
-**Dilution**: pH <InlineMath math="3.0" /> needs <InlineMath math="0.0010\text{ mol dm}^{-3}" />, so the same <InlineMath math="0.0010" /> mol must fill <InlineMath math="1.0\text{ dm}^3" />. The sample is already <InlineMath math="100\text{ cm}^3" />, so add <InlineMath math="900\text{ cm}^3" />.
+# Asked
+
+The volume of water that gives pH <InlineMath math="3.0" />, and the pH after adding the alkali instead.
+
+# Solution
+
+Think of a spoonful of salt stirred into soup. Pouring in water makes the soup taste weaker but **leaves the same spoonful of salt**, while scooping some salt out changes the amount itself. Dilution and neutralisation treat the hydrogen ions in exactly these two ways.
+
+> Water only spreads the same hydrogen ions through more volume, while an alkali removes some of them, and in both cases the new volume sets the pH.
+
+## Moles of hydrogen ions
+
+A pH of <InlineMath math="2.0" /> means <InlineMath math="[\text{H}^+]=0.010\text{ mol dm}^{-3}" />, so the sample holds **<InlineMath math="0.0010\text{ mol}" /> of hydrogen ions**. Both treatments start from this amount.
+
+The flowchart below follows these hydrogen ions through both treatments. Compare where each path ends.
 
 <Mermaid
   title={<>Two Ways to Raise the pH</>}
@@ -16,10 +30,27 @@ pH <InlineMath math="2.0" /> means <InlineMath math="[\text{H}^+] = 0.010\text{ 
   `}
 />
 
-**Alkali**: <InlineMath math="0.050 \times 0.010 = 0.00050" /> mol of hydroxide removes half the hydrogen ions, leaving <InlineMath math="0.00050" /> mol in <InlineMath math="150\text{ cm}^3" />: <InlineMath math="[\text{H}^+] = 0.00050 \div 0.150 = \tfrac{1}{300}" />. So <InlineMath math="\text{pH} = \log 300 = 2 + 0.48 = 2.48" />.
+The flowchart shows dilution keeping all <InlineMath math="0.0010\text{ mol}" /> while the alkali **removes half of them**. Each path then needs its own final volume.
 
-# Why the other options are wrong
+## Dilution with water
+
+A pH of <InlineMath math="3.0" /> needs <InlineMath math="0.0010\text{ mol dm}^{-3}" />, so the same <InlineMath math="0.0010\text{ mol}" /> must fill **a total of <InlineMath math="1.0\text{ dm}^3" />**. The sample is already <InlineMath math="100\text{ cm}^3" />, so <InlineMath math="900\text{ cm}^3" /> of water is added.
+
+## Adding the alkali
+
+The alkali supplies <InlineMath math="0.00050\text{ mol}" /> of hydroxide from <InlineMath math="0.050\text{ dm}^3" />, which **removes half the hydrogen ions**. The rest are spread through <InlineMath math="150\text{ cm}^3" />:
+
+<BlockMath math="\begin{aligned}
+[\text{H}^+]&=\frac{0.00050}{0.150}=\frac{1}{300}\text{ mol dm}^{-3}\\
+\text{pH}&=\log300=2+0.48=2.48
+\end{aligned}" />
+
+## Volumes and values that slip
 
 - <InlineMath math="1000\text{ cm}^3" /> of water makes the total <InlineMath math="1100\text{ cm}^3" />, slightly **too much**, and pH <InlineMath math="2.30" /> forgets that the alkali adds volume.
 - <InlineMath math="100\text{ cm}^3" /> of water only halves the concentration, which gives pH <InlineMath math="2.3" />, not <InlineMath math="3.0" />.
 - pH <InlineMath math="7.0" /> needs equal moles of acid and alkali, but the alkali supplies only half.
+
+# Answer
+
+**Adding <InlineMath math="900\text{ cm}^3" /> of water gives pH <InlineMath math="3.0" />, and adding the alkali instead gives pH <InlineMath math="2.48" />**.

@@ -1,6 +1,18 @@
-Jede Aussage braucht ihre eigene Prüfung. Der Plan: Schreibe die Kosten der drei Pakete für eine Miete über <InlineMath math="3" /> Tage als Formel in der Gesamtstrecke <InlineMath math="x" /> km, und nutze diese Formel für die erste, zweite und vierte Aussage. Die dritte Aussage vergleicht zwei Mietdauern, also **musst du Rabatt und Kontingent für jede neu berechnen**.
+# Gegeben
 
-# Kostenformeln für drei Tage
+Ein Mieter vergleicht Paket A (<InlineMath math="\text{Rp}200{.}000" /> pro Tag plus <InlineMath math="\text{Rp}1{.}500" /> pro km), Paket B (<InlineMath math="\text{Rp}350{.}000" /> pro Tag, <InlineMath math="150\text{ km}" /> Kontingent pro Tag und <InlineMath math="\text{Rp}3{.}000" /> pro Mehrkilometer) und Paket C (<InlineMath math="\text{Rp}500{.}000" /> pro Tag ohne Kilometerlimit). Drei Aussagen prüfen eine **Kurzmiete über <InlineMath math="3" /> Tage** ohne Rabatt, während die dritte Aussage **Paket B für <InlineMath math="4" /> Tage und <InlineMath math="5" /> Tage** bei <InlineMath math="700\text{ km}" /> Gesamtstrecke mit dem <InlineMath math="20\%" />-Rabatt ab <InlineMath math="5" /> Tagen vergleicht.
+
+# Gesucht
+
+Der Wahrheitswert (wahr oder falsch) jeder der vier Aussagen zum Kostenvergleich.
+
+# Lösung
+
+> Schreibe die Dreitageskosten der drei Pakete zuerst als Funktion der Gesamtstrecke auf, denn der gemeinsame Schnittpunkt aller drei Linien klärt drei Aussagen auf einmal.
+
+Mit den Formeln für <InlineMath math="3" /> Tage in Abhängigkeit von der Strecke <InlineMath math="x" /> km prüfst du die erste, zweite und vierte Aussage direkt. Für die dritte Aussage **berechnest du Rabatt und Kontingent neu**, weil sich die Mietdauer ändert.
+
+## Kostenformeln für drei Tage
 
 Eine Miete über <InlineMath math="3" /> Tage liegt unter <InlineMath math="5" /> Tagen, also gibt es keinen Rabatt. Das Kontingent von Paket B beträgt <InlineMath math="3\times150=450\text{ km}" />. **Paket B berechnet Streckenkosten erst, wenn die Gesamtstrecke** <InlineMath math="450\text{ km}" /> **übersteigt**, darum hat seine Formel zwei Teile:
 
@@ -25,7 +37,9 @@ Das Diagramm zeichnet alle drei Formeln für Strecken von <InlineMath math="0" /
   valueLabel="Kosten (Rupiah)"
 />
 
-# Die erste Aussage
+Zwischen <InlineMath math="450\text{ km}" /> und <InlineMath math="600\text{ km}" /> verläuft die Linie von Paket B noch unterhalb von Paket C, und erst hinter <InlineMath math="600\text{ km}" /> überholt Paket B auch Paket A und liegt ganz oben.
+
+## Die erste Aussage
 
 Oberhalb des Kontingents vergleichst du <InlineMath math="A(x)" /> mit dem zweiten Teil von <InlineMath math="B(x)" />:
 
@@ -35,9 +49,16 @@ Oberhalb des Kontingents vergleichst du <InlineMath math="A(x)" /> mit dem zweit
 x &> 600
 \end{aligned}" />
 
-**Ab einer Strecke über** <InlineMath math="600\text{ km}" /> ist Paket A also günstiger als Paket B. Bei <InlineMath math="700\text{ km}" /> kostet Paket A zum Beispiel <InlineMath math="600{.}000+1{.}050{.}000=1{.}650{.}000" />, Paket B dagegen <InlineMath math="1{.}050{.}000+750{.}000=1{.}800{.}000" />. Die erste Aussage vergleicht nur Paket A mit Paket B, also ist sie **wahr**, auch wenn Paket C noch günstiger ist.
+**Ab einer Strecke über** <InlineMath math="600\text{ km}" /> ist Paket A also günstiger als Paket B. Bei <InlineMath math="700\text{ km}" /> ergeben sich zum Beispiel diese Werte:
 
-# Die zweite Aussage
+<BlockMath math="\begin{aligned}
+A(700) &= 600{.}000+1{.}050{.}000=1{.}650{.}000\\
+B(700) &= 1{.}050{.}000+750{.}000=1{.}800{.}000
+\end{aligned}" />
+
+Die erste Aussage vergleicht nur Paket A mit Paket B, also ist sie **wahr**, auch wenn Paket C noch günstiger ist.
+
+## Die zweite Aussage
 
 Das Wort „pasti“ (sicher) bedeutet: Ein einziges Gegenbeispiel reicht, um sie zu widerlegen. Nimm <InlineMath math="x=500" />, also mehr als <InlineMath math="450" />:
 
@@ -46,9 +67,16 @@ B(500) &= 1{.}050{.}000+3{.}000\times50=1{.}200{.}000\\
 A(500) &= 600{.}000+1{.}500\times500=1{.}350{.}000
 \end{aligned}" />
 
-Paket B mit <InlineMath math="1{.}200{.}000" /> ist günstiger als Paket C mit <InlineMath math="1{.}500{.}000" />. Paket B verliert erst gegen Paket C, wenn <InlineMath math="3{.}000x-300{.}000>1{.}500{.}000" /> gilt, also <InlineMath math="x>600" />. **Das Kontingent zu überschreiten macht Paket C noch nicht zum günstigsten**, und die zweite Aussage ist **falsch**.
+Paket B mit <InlineMath math="1{.}200{.}000" /> ist günstiger als Paket C mit <InlineMath math="1{.}500{.}000" />. Paket B verliert erst gegen Paket C, wenn diese Ungleichung gilt:
 
-# Die dritte Aussage
+<BlockMath math="\begin{aligned}
+3{.}000x-300{.}000 &> 1{.}500{.}000\\
+x &> 600
+\end{aligned}" />
+
+**Das Kontingent zu überschreiten macht Paket C noch nicht zum günstigsten**, und die zweite Aussage ist **falsch**.
+
+## Die dritte Aussage
 
 Eine Miete über <InlineMath math="4" /> Tage hat keinen Rabatt und ein Kontingent von <InlineMath math="600\text{ km}" />. Eine Miete über <InlineMath math="5" /> Tage bekommt den Rabatt und ein Kontingent von <InlineMath math="750\text{ km}" />:
 
@@ -59,7 +87,7 @@ B_{5\text{ Tage}} &= 0{,}8\times5\times350{.}000+0=1{.}400{.}000
 
 Der Rabatt von <InlineMath math="20\%" /> macht den Tagesanteil für <InlineMath math="5" /> Tage genauso groß wie für <InlineMath math="4" /> Tage, denn <InlineMath math="0{,}8\times5=4" />. Der fünfte Tag **bringt zusätzlich** <InlineMath math="150\text{ km}" /> **Kontingent**, sodass die Mehrstrecke verschwindet. Die dritte Aussage ist **wahr**.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
 Setze <InlineMath math="x=600" /> in die Formeln für <InlineMath math="3" /> Tage ein:
 
@@ -71,4 +99,6 @@ C(600) &= 1{.}500{.}000
 
 Alle drei sind **genau gleich**, also ist die vierte Aussage **wahr**. Das passt zur ersten und zweiten Aussage: Genau bei <InlineMath math="600\text{ km}" /> holen Paket A und Paket B beide Paket C ein.
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte wahr.
+# Antwort
+
+Die vier Aussagen sind der Reihe nach **wahr, falsch, wahr und wahr**.

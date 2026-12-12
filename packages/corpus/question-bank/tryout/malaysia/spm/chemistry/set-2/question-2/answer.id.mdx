@@ -1,28 +1,25 @@
-# Dua kelimpahan yang belum diketahui butuh dua persamaan
+# Diketahui
 
-Dengan tiga isotop dan satu kelimpahan diketahui, dua kelimpahan lain belum diketahui. **Satu persamaan datang dari jumlah persentase yang <InlineMath math="100" />, satu lagi dari rata-rata berbobot**.
+Spektrum massa klorin punya puncak pada massa isotop relatif <InlineMath math="35" /> dan <InlineMath math="37" /> dengan **tinggi <InlineMath math="100" /> dan <InlineMath math="33{,}3" />**. Campuran **<InlineMath math="2{,}40\text{ dm}^3" /> hidrogen dan <InlineMath math="3{,}60\text{ dm}^3" /> klorin** bereaksi di bawah cahaya sampai satu gas habis. **Gas yang tersisa** lalu dialirkan ke kalium iodida berlebih. Volume molar <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />, <InlineMath math="A_r(\text{I})=127" />, dan tetapan Avogadro <InlineMath math="6{,}02\times10^{23}\text{ mol}^{-1}" />.
 
-Misalkan <InlineMath math="x" /> persentase magnesium-25 dan <InlineMath math="y" /> persentase magnesium-26.
+# Ditanyakan
 
-- Persentase: <InlineMath math="x + y = 100 - 79 = 21" />.
-- Rata-rata berbobot: <InlineMath math="\dfrac{79(24) + 25x + 26y}{100} = 24{,}32" />, jadi <InlineMath math="25x + 26y = 2432 - 1896 = 536" />.
-- Kurangi dengan <InlineMath math="25(x + y) = 525" />: <InlineMath math="y = 536 - 525 = 11" />, dan <InlineMath math="x = 10" />.
+Massa atom relatif klorin, jumlah molekul <InlineMath math="\text{H}^{37}\text{Cl}" /> yang terbentuk, dan massa iodin yang dibebaskan.
 
-<Chart
-  title={<>Kelimpahan Isotop Magnesium</>}
-  bars="apart"
-  categories={["Magnesium-24", "Magnesium-25", "Magnesium-26"]}
-  series={[
-    { label: "Kelimpahan (%)", mark: "bar", values: [79, 10, 11] },
-  ]}
-  valueLabel="Kelimpahan (%)"
-  description={<>Magnesium-24 menyusun <InlineMath math="79\%" />, magnesium-25 <InlineMath math="10\%" />, dan magnesium-26 <InlineMath math="11\%" /> dari atomnya.</>}
-/>
+# Penyelesaian
+
+Bayangkan sekantong permen berisi tiga butir merah untuk setiap satu butir hijau. Kalau kamu mengambil segenggam tanpa melihat, kira-kira seperempatnya hijau. Hidrogen klorida mengambil atom klorin dari gas dengan cara acak yang sama, jadi **seperempat molekulnya membawa klorin-37**.
+
+> Tinggi puncak memberi kelimpahan hanya sebagai perbandingan, jadi bagi setiap tinggi dengan total tinggi sebelum memberi bobot pada massa.
+
+## Memberi bobot pada dua isotop
+
+Pilih klorin di lab berikut dan amati dua berkas ion. Ion klorin-35 yang lebih ringan berbelok pada lintasan yang lebih sempit, dan detektor menghitung tiga ion itu untuk setiap satu ion klorin-37.
 
 <MassSpectrometerLab
-  title={<>Magnesium dalam Spektrometer Massa</>}
-  description={<>Tiga isotop berbelok di tiga lintasan, dan tinggi puncak memberi kelimpahannya.</>}
-  samples={["magnesium"]}
+  title={<>Ion klorin di dalam medan magnet</>}
+  description={<>Ion klorin-35 yang lebih ringan berbelok di lintasan yang lebih sempit dari ion klorin-37, dan detektor menghitung tiga ion pertama untuk tiap satu ion kedua.</>}
+  samples={["chlorine"]}
   labels={{
     average: <>Massa atom relatif rata-rata</>,
     choose: "Pilih unsur",
@@ -35,8 +32,42 @@ Misalkan <InlineMath math="x" /> persentase magnesium-25 dan <InlineMath math="y
   }}
 />
 
-# Kenapa pilihan lain salah
+Tinggi <InlineMath math="100" /> dan <InlineMath math="33{,}3" /> adalah perbandingan tiga banding satu yang sama, jadi **tiga dari empat atom adalah klorin-35**. Kalikan setiap massa dengan puncaknya lalu bagi dengan total tinggi:
 
-- <InlineMath math="10\%" /> adalah kelimpahan magnesium-25: **dua variabel tertukar** di akhir.
-- <InlineMath math="21\%" /> menggabungkan kedua isotop yang lebih berat, seakan-akan magnesium-26 satu-satunya isotop lain.
-- <InlineMath math="5{,}5\%" /> membagi dua sisa <InlineMath math="11\%" />, seakan-akan harus dibagi lagi.
+<BlockMath math="A_r=\frac{35\times100+37\times33{,}3}{100+33{,}3}=\frac{4732{,}1}{133{,}3}=35{,}5" />
+
+Nilainya lebih dekat ke <InlineMath math="35" /> daripada ke <InlineMath math="37" />, memang begitu jika isotop yang lebih ringan lebih banyak.
+
+## Gas yang habis lebih dulu
+
+Volume gas yang sama berisi jumlah mol yang sama, jadi ubah kedua volume menjadi mol. Hidrogen dan klorin bereaksi **satu banding satu**, dan hidrogen jumlahnya lebih kecil:
+
+<BlockMath math="\begin{aligned}
+n(\text{H}_2)&=\frac{2{,}40}{24}=0{,}100\text{ mol}\\
+n(\text{Cl}_2)&=\frac{3{,}60}{24}=0{,}150\text{ mol}\\
+n(\text{HCl})&=2\times0{,}100=0{,}200\text{ mol}\\
+N(\text{H}^{37}\text{Cl})&=0{,}25\times0{,}200\times6{,}02\times10^{23}=3{,}01\times10^{22}
+\end{aligned}" />
+
+Isotop dari unsur yang sama bereaksi dengan cara yang sama, jadi hidrogen klorida mempertahankan bagian satu dari empat klorin-37 seperti pada gas asalnya.
+
+## Iodin dari sisa klorin
+
+Setiap molekul klorin yang tersisa membebaskan satu molekul iodin, dan **molekul iodin punya <InlineMath math="M_r=254" />**:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cl}_2)'&=0{,}150-0{,}100=0{,}0500\text{ mol}\\
+m(\text{I}_2)&=0{,}0500\times254=12{,}7\text{ g}
+\end{aligned}" />
+
+Iodin hanya berasal dari klorin berlebih, jadi massanya mengukur klorin yang tidak terpakai oleh hidrogen.
+
+## Tempat angka klorin meleset
+
+- <InlineMath math="36{,}0" /> merata-ratakan <InlineMath math="35" /> dan <InlineMath math="37" /> **seolah-olah kedua isotop sama banyak**.
+- <InlineMath math="4{,}52\times10^{22}" /> bersama <InlineMath math="0\text{ g}" /> iodin menganggap **klorin sebagai gas yang habis**, sehingga klorin-37 dihitung pada seluruh <InlineMath math="0{,}150\text{ mol}" /> dan tidak ada sisa untuk membebaskan iodin.
+- <InlineMath math="6{,}35\text{ g}" /> memakai <InlineMath math="127" />, massa **satu atom iodin**, untuk setiap molekul iodin.
+
+# Jawaban
+
+Massa atom relatif klorin adalah **<InlineMath math="35{,}5" />**, terbentuk **<InlineMath math="3{,}01\times10^{22}" /> molekul <InlineMath math="\text{H}^{37}\text{Cl}" />**, dan sisa klorin membebaskan **<InlineMath math="12{,}7\text{ g}" /> iodin**.

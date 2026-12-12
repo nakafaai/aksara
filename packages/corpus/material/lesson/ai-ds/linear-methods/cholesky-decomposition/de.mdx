@@ -7,7 +7,7 @@ export const metadata = {
     subject: "Lineare Methoden der KI",
 };
 
-## Warum kein Zeilentausch nötig ist
+## Positive Pivots ohne Tausch
 
 Sei <InlineMath math="A\in\mathbb{R}^{n\times n}" /> symmetrisch positiv definit, also
 
@@ -41,9 +41,18 @@ Wir definieren die diagonale Wurzelmatrix wie folgt.
 
 <BlockMath math="D^{\frac{1}{2}} = \begin{pmatrix} \sqrt{u_{11}} & & 0 \\ & \ddots & \\ 0 & & \sqrt{u_{nn}} \end{pmatrix}" />
 
-Diese Matrix erfüllt <InlineMath math="D^{\frac{1}{2}} \cdot D^{\frac{1}{2}} = D" />.
+Multiplizierst du diese Wurzelmatrix mit sich selbst, erhältst du wieder <InlineMath math="D" />:
 
-Für <InlineMath math="A=\begin{pmatrix}4&2\\2&5\end{pmatrix}" /> betrachte <InlineMath math="q(t)=(t,1)\,A\,(t,1)^T=4t^2+4t+5" />. Weil <InlineMath math="A" /> positiv definit ist, gilt <InlineMath math="q(t)>0" /> für jedes <InlineMath math="t" />. Das Minimum <InlineMath math="5-\tfrac{2^2}4=4" /> ist das zweite Pivotelement, also ist es positiv, und ein Zeilentausch ist nie nötig.
+<BlockMath math="D^{\frac{1}{2}} \cdot D^{\frac{1}{2}} = D" />
+
+Schau dir dieses positiv definite Beispiel und seinen quadratischen Schnitt entlang <InlineMath math="(t,1)^T" /> an:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}4&2\\2&5\end{pmatrix}" />
+<BlockMath math="q(t)=(t,1)\,A\,(t,1)^T=4t^2+4t+5" />
+</MathContainer>
+
+Weil <InlineMath math="A" /> positiv definit ist, gilt <InlineMath math="q(t)>0" /> für jedes <InlineMath math="t" />. Das Minimum beträgt <InlineMath math="4" /> und stimmt mit dem zweiten Pivot <InlineMath math="5 - 2^2/4" /> überein, sodass nie ein Zeilentausch nötig wird.
 
 <MathVisual
   title={<>Das zweite Pivotelement ist das Minimum von <InlineMath math="q(t)=4t^2+4t+5" /></>}
@@ -68,21 +77,32 @@ Für <InlineMath math="A=\begin{pmatrix}4&2\\2&5\end{pmatrix}" /> betrachte <Inl
   }}
 />
 
-## Ein eindeutiger Faktor mit positiver Diagonale
+Die gesamte Kurve schwebt deutlich über der Achse: Ihr magentafarbenes Minimum liegt auf Höhe <InlineMath math="4" />, genau eine Einheit unter dem gelben Starteintrag <InlineMath math="a_{22}=5" />. Da dieses Minimum die Null nie erreicht, bleibt die Elimination vor einem Nullpivot geschützt.
+
+## Aufbau des Choleskyfaktors
+
+Positive Pivots erlauben es dir, die Quadratwurzeln der Diagonale direkt in die untere Dreiecksmatrix zu ziehen und <InlineMath math="L \cdot D \cdot L^T" /> als **einziges symmetrisches Produkt** Spalte für Spalte aufzubauen.
+
+### Eindeutiger Faktor
 
 Jede reelle symmetrische positiv definite Matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" /> besitzt einen eindeutigen Cholesky-Faktor mit positiven Diagonaleinträgen:
 
+<MathContainer>
 <BlockMath math="A = L \cdot D \cdot L^T = \tilde{L} \cdot \tilde{L}^T" />
+<BlockMath math="\tilde{L} = L \cdot D^{\frac{1}{2}}" />
+</MathContainer>
 
-Dabei ist <InlineMath math="\tilde{L} = L \cdot D^{\frac{1}{2}}" /> eine invertierbare untere Dreiecksmatrix. Die positiven Quadratwurzeln der Pivots legen die Vorzeichen der Diagonale fest und <Highlight>machen den Faktor eindeutig</Highlight>.
+Die untere Dreiecksmatrix <InlineMath math="\tilde{L}" /> ist invertierbar. Die positiven Quadratwurzeln der Pivots legen die Vorzeichen entlang der Diagonale fest und <Highlight>machen den Faktor eindeutig</Highlight>.
 
-Die Berechnung der Matrix <InlineMath math="\tilde{L}" /> erfolgt mit:
+> Symmetrie halbiert Speicher und Rechenarbeit: Sobald die positive Diagonale und die Einträge darunter feststehen, liefert die Transponierte automatisch die obere Hälfte.
+
+Die untere Dreiecksmatrix <InlineMath math="\tilde{L}" /> hat diese Form:
 
 <BlockMath math="\tilde L=\begin{pmatrix}\tilde l_{11}&amp;0&amp;\cdots&amp;0\\\tilde l_{21}&amp;\tilde l_{22}&amp;\cdots&amp;0\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\\tilde l_{n1}&amp;\tilde l_{n2}&amp;\cdots&amp;\tilde l_{nn}\end{pmatrix}" />
 
-Diese Berechnung beruht auf der Beziehung <InlineMath math="\tilde{L} \cdot \tilde{L}^T = A" />. Der folgende Algorithmus erzeugt den Cholesky-Faktor.
+Vergleichst du die Einträge in <InlineMath math="\tilde{L} \cdot \tilde{L}^T = A" />, erhältst du ein direktes Rezept, das alle Einträge Spalte für Spalte berechnet.
 
-## Choleskyalgorithmus
+### Rekursionsformeln
 
 Gegeben sei eine positiv definite Matrix <InlineMath math="A \in \mathbb{R}^{n \times n}" />.
 
@@ -110,7 +130,7 @@ Nach dem Algorithmus erhalten wir den unteren Dreiecksfaktor von Cholesky:
 
 <BlockMath math="\tilde L=\begin{pmatrix}\tilde l_{11}&amp;0&amp;\cdots&amp;0\\\tilde l_{21}&amp;\tilde l_{22}&amp;\cdots&amp;0\\\vdots&amp;\vdots&amp;\ddots&amp;\vdots\\\tilde l_{n1}&amp;\tilde l_{n2}&amp;\cdots&amp;\tilde l_{nn}\end{pmatrix}" />
 
-## Eine positiv definite Matrix zweiter Ordnung faktorisieren
+## Beispiel einer kleinen Matrix
 
 Wir faktorisieren die Matrix
 
@@ -133,7 +153,11 @@ Damit gilt
 
 Ist der Faktor bekannt, lösen wir <InlineMath math="Ax=b" /> mit **zwei Dreieckssystemen** statt mit einer Inversen: zuerst <InlineMath math="\tilde Ly=b" />, danach <InlineMath math="\tilde L^Tx=y" />.
 
-Der Faktor <InlineMath math="L" /> aus diesem Beispiel bildet das Einheitsquadrat auf das Parallelogramm ab, das seine Spalten aufspannen. Achte in der Szene auf die Dreiecksform: Die erste Spalte <InlineMath math="\ell_1=(2,1)^T" /> darf schief stehen, aber die zweite Spalte <InlineMath math="\ell_2=(0,2)^T" /> zeigt gerade nach oben, weil der Eintrag oben rechts in <InlineMath math="L" /> null ist. Die Fläche des Parallelogramms ist <InlineMath math="\det L=2\cdot2=4" />, und weil <InlineMath math="A=LL^T" /> gilt, ist sie gleich <InlineMath math="\sqrt{\det A}=\sqrt{16}" />.
+Der Faktor <InlineMath math="L" /> bildet das Einheitsquadrat auf das Parallelogramm seiner Spalten ab. Achte in der Szene auf die Dreiecksform: Die erste Spalte <InlineMath math="\ell_1=(2,1)^T" /> steht schräg, während die zweite Spalte <InlineMath math="\ell_2=(0,2)^T" /> senkrecht nach oben zeigt, weil der Eintrag oben rechts in <InlineMath math="L" /> null ist.
+
+Wegen <InlineMath math="A=LL^T" /> entspricht der Flächeninhalt dieses Parallelogramms genau der Quadratwurzel von <InlineMath math="\det A" />:
+
+<BlockMath math="\det L = 2 \cdot 2 = 4 = \sqrt{16} = \sqrt{\det A}" />
 
 <MathVisual
   title={<>Der Faktor <InlineMath math="L" /> bildet das Einheitsquadrat ab</>}
@@ -161,7 +185,9 @@ Der Faktor <InlineMath math="L" /> aus diesem Beispiel bildet das Einheitsquadra
   }}
 />
 
-## Komplexität des Choleskyalgorithmus
+Die linke Kante des magentafarbenen Parallelogramms bleibt exakt auf der senkrechten Achse, und seine Fläche wächst auf <InlineMath math="4" />. Wendest du danach <InlineMath math="L^T" /> an, skaliert die Fläche erneut um den Faktor <InlineMath math="4" /> und erreicht wieder <InlineMath math="\det A = 16" />.
+
+## Aufwand der Zerlegung
 
 Der Cholesky-Algorithmus zur Berechnung des Cholesky-Faktors <InlineMath math="\tilde{L}" /> aus <InlineMath math="A \in \mathbb{R}^{n \times n}" /> erfordert:
 
@@ -204,3 +230,5 @@ Beide Kosten wachsen wie <InlineMath math="n^3" />, also verachtfacht eine Verdo
     },
   ]}
 />
+
+Der senkrechte Abstand zwischen beiden Kurven wächst rasant mit <InlineMath math="n" />: Bei <InlineMath math="n=600" /> braucht Cholesky <InlineMath math="72" /> Millionen Gleitkommaoperationen statt <InlineMath math="144" /> Millionen bei allgemeiner <InlineMath math="\mathrm{LU}" />. Die Symmetrie halbiert den Rechenaufwand also bei jeder Matrixgröße.

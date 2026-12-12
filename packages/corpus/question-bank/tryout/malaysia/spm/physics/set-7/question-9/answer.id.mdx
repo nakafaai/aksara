@@ -1,0 +1,95 @@
+# Diketahui
+
+Sebuah wahana bergerak dalam orbit lingkaran **tepat di atas permukaan** planet bulat yang tidak punya atmosfer. Periodenya <InlineMath math="1{,}5\text{ jam}" />, yaitu <InlineMath math="5400\text{ s}" />, dan kelajuannya <InlineMath math="3{,}0\text{ km s}^{-1}" />. Gunakan konstanta berikut.
+
+<BlockMath math="\begin{aligned}
+G&=6{,}67\times10^{-11}\text{ N m}^2\text{ kg}^{-2}\\
+\pi&=3{,}14
+\end{aligned}" />
+
+# Ditanyakan
+
+Massa jenis rata-rata planet, periode dan kelajuan untuk orbit lingkaran berjari-jari dua kali jari-jari planet, dan massa planet.
+
+# Penyelesaian
+
+Pelari yang berlari tepat di tepi lapangan bundar memberitahumu ukuran lapangan itu, karena satu putaran hanyalah kelajuan kali waktu putaran. **Putaran wahana itu mengukur planet** dengan cara yang sama, lalu gravitasi menghubungkan ukuran itu dengan massanya.
+
+> Untuk orbit yang nyaris menyentuh permukaan, periode saja sudah menentukan massa jenis planet, dan untuk orbit yang lebih lebar hukum ketiga Kepler mengubah periode sebanding jari-jari pangkat satu setengah.
+
+## Orbitnya mengukur planet
+
+Wahana itu nyaris menyentuh permukaan, jadi **jari-jari orbitnya adalah jari-jari planet**. Satu putaran <InlineMath math="2\pi R" /> dengan <InlineMath math="3000\text{ m s}^{-1}" /> butuh <InlineMath math="5400\text{ s}" />.
+
+<BlockMath math="\begin{aligned}
+R&=\frac{vT}{2\pi}=\frac{(3000)(5400)}{2(3{,}14)}\\
+&=2{,}58\times10^{6}\text{ m}
+\end{aligned}" />
+
+Diagram alir di bawah menunjukkan bagaimana orbit itu mengarah ke setiap besaran yang ditanyakan. Lihat besaran yang menjadi awal setiap cabang.
+
+<Mermaid
+  title={<>Dari satu orbit ke semua yang lain</>}
+  description={<>Periode dan kelajuan orbit yang nyaris menyentuh permukaan menentukan jari-jarinya lebih dulu. Massa jenis, massa, dan orbit yang lebih lebar semuanya menyusul dari situ.</>}
+  chart={`
+    flowchart TD
+      N0["T = 1,5 jam dan v = 3,0 km/s"]
+      N1["R = vT/2π = 2,58 × 10⁶ m"]
+      N2["ρ = 3π/(GT²) = 4,8 × 10³ kg/m³"]
+      N3["M = v²R/G = 3,5 × 10²³ kg"]
+      N4["r = 2R: T naik 2^1,5 kali menjadi 4,2 jam"]
+      N5["v turun √2 kali menjadi 2,1 km/s"]
+      N0 --> N1
+      N1 --> N2
+      N1 --> N3
+      N1 --> N4
+      N4 --> N5
+  `}
+/>
+
+Setiap cabang berangkat dari jari-jari, tetapi **cabang massa jenis akhirnya hanya butuh periode**, karena jari-jarinya saling menghilangkan di sana, seperti terlihat pada langkah berikutnya.
+
+## Massa jenis langsung dari periode
+
+Gravitasi menyediakan gaya sentripetal, dan massanya adalah volume planet kali massa jenisnya.
+
+<BlockMath math="\begin{aligned}
+\frac{GM}{R^2}&=\frac{4\pi^2R}{T^2}\\
+M&=\tfrac43\pi R^3\rho
+\end{aligned}" />
+
+Masukkan massa ke baris pertama dan **<InlineMath math="R" /> saling menghilangkan**, sehingga hanya periode yang tersisa.
+
+<BlockMath math="\begin{aligned}
+\rho&=\frac{3\pi}{GT^2}=\frac{3(3{,}14)}{(6{,}67\times10^{-11})(5400)^2}\\
+&=4{,}84\times10^{3}\text{ kg m}^{-3}\approx4{,}8\times10^{3}\text{ kg m}^{-3}
+\end{aligned}" />
+
+## Massa dari kelajuan
+
+Begitu <InlineMath math="R" /> diketahui, **gravitasi yang menyediakan gaya sentripetal** langsung memberi massa dari kelajuannya.
+
+<BlockMath math="\begin{aligned}
+\frac{GM}{R^2}&=\frac{v^2}{R}\\
+M&=\frac{v^2R}{G}=\frac{(3000)^2(2{,}58\times10^{6})}{6{,}67\times10^{-11}}\\
+&=3{,}48\times10^{23}\text{ kg}\approx3{,}5\times10^{23}\text{ kg}
+\end{aligned}" />
+
+## Dua kali lebih jauh
+
+Hukum ketiga Kepler memberi <InlineMath math="T^2\propto r^3" />, dan kelajuan orbit sebanding <InlineMath math="r^{-1/2}" />. **Menggandakan jari-jari tidak menggandakan periode**.
+
+<BlockMath math="\begin{aligned}
+T'&=1{,}5\times2^{1{,}5}=1{,}5\times2{,}828=4{,}24\text{ jam}\approx4{,}2\text{ jam}\\
+v'&=\frac{3{,}0}{\sqrt2}=2{,}12\text{ km s}^{-1}\approx2{,}1\text{ km s}^{-1}
+\end{aligned}" />
+
+## Pilihan yang salah menskalakan orbit
+
+- <InlineMath math="3{,}0\text{ jam}" /> dengan <InlineMath math="3{,}0\text{ km s}^{-1}" /> mempertahankan kelajuan dan **hanya menggandakan panjang lintasan**, padahal orbit yang lebih lebar lebih lambat.
+- <InlineMath math="12\text{ jam}" /> dengan <InlineMath math="0{,}75\text{ km s}^{-1}" /> menskalakan periode dengan pangkat tiga jari-jari dan kelajuan dengan kebalikan kuadratnya, yaitu pangkat tanpa akarnya.
+- <InlineMath math="1{,}2\times10^{3}\text{ kg m}^{-3}" /> dengan <InlineMath math="8{,}7\times10^{22}\text{ kg}" /> kehilangan faktor <InlineMath math="4" /> dari <InlineMath math="4\pi^2" /> dalam persamaan orbit, yang memperkecil massa jenis dan massa menjadi seperempat.
+
+# Jawaban
+
+Planet itu punya **massa jenis rata-rata <InlineMath math="4{,}8\times10^{3}\text{ kg m}^{-3}" /> dan massa <InlineMath math="3{,}5\times10^{23}\text{ kg}" />**, dan orbit berjari-jari dua kali jari-jarinya punya **periode <InlineMath math="4{,}2\text{ jam}" /> dan kelajuan <InlineMath math="2{,}1\text{ km s}^{-1}" />**.

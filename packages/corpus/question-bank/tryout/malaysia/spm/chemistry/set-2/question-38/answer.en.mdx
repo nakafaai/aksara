@@ -1,34 +1,65 @@
-# One bridge, two sulfur atoms, two linked units
+# Given
 
-Turn the sulfur into bridges first, then count the units the bridges touch. **Every bridge uses two sulfur atoms but links two units**, one on each chain, so the number of linked units equals the number of sulfur atoms.
+A **<InlineMath math="9.05\text{ g}" /> mixture of polyethene and PVC** burns completely. Each polyethene unit gives <InlineMath math="2\text{CO}_2+2\text{H}_2\text{O}" />, and **each PVC unit gives <InlineMath math="2\text{CO}_2+\text{H}_2\text{O}+\text{HCl}" />**. The hydrogen chloride is made up to <InlineMath math="250\text{ cm}^3" />, and **a <InlineMath math="25.0\text{ cm}^3" /> portion needs <InlineMath math="100\text{ cm}^3" /> of <InlineMath math="0.100\text{ mol dm}^{-3}" /> sodium hydroxide**. Take H as <InlineMath math="1" />, C as <InlineMath math="12" />, O as <InlineMath math="16" />, Cl as <InlineMath math="35.5" /> and the molar volume as <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Mermaid
-  title={<>A sulfur bridge between two chains</>}
-  description={<>Two sulfur atoms join a unit on the upper chain to a unit on the lower chain. One bridge links two units.</>}
-  chart={"flowchart LR\n  A1[\"isoprene unit\"] --- A2[\"linked unit\"] --- A3[\"isoprene unit\"]\n  B1[\"isoprene unit\"] --- B2[\"linked unit\"] --- B3[\"isoprene unit\"]\n  A2 --- S1((S)) --- S2((S)) --- B2"}
+# Asked
+
+The mass of PVC in the mixture, the volume of carbon dioxide formed at room conditions, and the mass of water formed.
+
+# Solution
+
+Think of a stadium where only one team's fans wave flags. Counting the flags tells you how many of those fans came, and the rest of the crowd supports the other team. Here **chlorine is the flag**: only PVC carries it, and each PVC unit sends out exactly one hydrogen chloride.
+
+> When only one part of a mixture gives a product you can titrate, that product counts that part alone, and the mass difference gives the other part.
+
+Choose each molecule in the lab below. Compare ethene with chloroethene, and see which atoms leave together as hydrogen chloride.
+
+<MoleculeShapeLab
+  title={<>The two monomers and hydrogen chloride</>}
+  description={<>Ethene and chloroethene are the monomers. Burning a PVC unit sends its chlorine away with one hydrogen as hydrogen chloride, the molecule the alkali titrates.</>}
+  molecules={[
+    { id: "ethene", name: "ethene" },
+    { id: "chloroethene", name: "chloroethene" },
+    { id: "hydrogen-chloride", name: "hydrogen chloride" },
+  ]}
+  labels={{
+    atoms: <>Atoms</>,
+    choose: "Choose a molecule",
+    fill: <>Space-filling model</>,
+    formula: <>Formula</>,
+    mass: <>Relative molecular mass</>,
+    shape: <>Bond angle</>,
+    view: "Monomers and hydrogen chloride",
+  }}
 />
+
+The lab shows that chloroethene differs from ethene by **one chlorine atom in place of a hydrogen**. On burning, that chlorine leaves with one hydrogen as hydrogen chloride, so a PVC unit has one hydrogen less for water.
+
+## Counting the PVC through its chlorine
+
+The flask holds ten portions, so scale the alkali up and **give one PVC unit to each hydrogen chloride**, with <InlineMath math="M_r=62.5" /> per unit:
 
 <BlockMath math="\begin{aligned}
-n(\text{C}_5\text{H}_8)&=\frac{68}{68}=1.0\text{ mol},\quad n(\text{S})=\frac{3.2}{32}=0.10\text{ mol}\\
-n(\text{cross-links})&=\frac{0.10}{2}=0.050\text{ mol}\\
-n(\text{linked units})&=2\times0.050=0.10\text{ mol}\ \Rightarrow\ \frac{0.10}{1.0}\times100\%=10\%
+n(\text{HCl})&=10\times0.100\times\frac{100}{1000}=0.100\text{ mol}\\
+m(\text{PVC})&=0.100\times62.5=6.25\text{ g}\\
+n(\text{PE units})&=\frac{9.05-6.25}{28}=\frac{2.80}{28}=0.100\text{ mol}
 \end{aligned}" />
 
-<Chart
-  title={<>Amounts in the vulcanised rubber</>}
-  description={<>The rubber holds <InlineMath math="1.0\text{ mol}" /> of isoprene units. The <InlineMath math="0.10\text{ mol}" /> of sulfur atoms make <InlineMath math="0.050\text{ mol}" /> of bridges, which link <InlineMath math="0.10\text{ mol}" /> of units.</>}
-  bars="apart"
-  categories={["Isoprene units", "Sulfur atoms", "Cross-links", "Linked units"]}
-  series={[
-    { label: "Amount", mark: "bar", values: [1.0, 0.10, 0.050, 0.10] },
-  ]}
-  valueLabel="Amount (mol)"
-/>
+## Carbon and hydrogen from two kinds of unit
 
-So <InlineMath math="10\%" /> of the units carry a cross-link. The bridges hold the chains in place, so the stretched rubber pulls back to its shape and is harder and stronger than natural rubber.
+**Both units hold two carbon atoms**, so each gives two carbon dioxide. A polyethene unit makes two water molecules, but a PVC unit makes only one because one hydrogen leaves with the chlorine:
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+n(\text{CO}_2)&=2\times0.100+2\times0.100=0.400\text{ mol},\quad V=0.400\times24=9.60\text{ dm}^3\\
+n(\text{H}_2\text{O})&=2\times0.100+1\times0.100=0.300\text{ mol},\quad m=0.300\times18=5.40\text{ g}
+\end{aligned}" />
 
-- <InlineMath math="5\%" /> counts one unit per bridge and forgets that each bridge has two ends, one on each chain.
-- <InlineMath math="20\%" /> treats every sulfur atom as a bridge with two ends. **A bridge needs a pair of sulfur atoms**, so there are only half as many.
-- The cross-links make the rubber harder, not softer, and most of its double bonds are still there. The percentage is right, but the effect is reversed.
+## Which polymer each slip mixes up
+
+- <InlineMath math="2.80\text{ g}" /> of PVC **swaps the two polymers**, because <InlineMath math="2.80\text{ g}" /> is the polyethene left after the PVC is taken away.
+- <InlineMath math="4.80\text{ dm}^3" /> with <InlineMath math="1.80\text{ g}" /> gives one carbon dioxide per unit and counts only the water from the PVC.
+- <InlineMath math="6.30\text{ g}" /> of water sends all three PVC hydrogens into water and forgets the one that leaves as hydrogen chloride.
+
+# Answer
+
+The mixture contains **<InlineMath math="6.25\text{ g}" /> of PVC**, and burning it forms **<InlineMath math="9.60\text{ dm}^3" /> of carbon dioxide** and **<InlineMath math="5.40\text{ g}" /> of water**.

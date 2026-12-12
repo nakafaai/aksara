@@ -1,8 +1,29 @@
-# Impulse first cancels the incoming momentum, then reverses it
+# Given
 
-Impulse is the **area under the force-time graph**: <InlineMath math="\tfrac{1}{2} \times 600 \times 0.030 = 9.0\text{ N s}" />, away from the wall.
+A <InlineMath math="0.40\text{ kg}" /> ball moves at <InlineMath math="15\text{ m s}^{-1}" /> towards a wall. The force from the wall rises steadily from zero to <InlineMath math="600\text{ N}" /> and falls back to zero, **a triangle on the force-time graph** lasting <InlineMath math="0.030\text{ s}" />. The force **points away from the wall**.
 
-Take away from the wall as positive. Momentum before: <InlineMath math="-0.40 \times 15 = -6.0\text{ kg m s}^{-1}" />. After: <InlineMath math="-6.0 + 9.0 = +3.0\text{ kg m s}^{-1}" />, so <InlineMath math="v = 3.0 \div 0.40 = 7.5\text{ m s}^{-1}" /> away from the wall.
+# Asked
+
+The velocity with which the ball leaves the wall, and the fraction of its kinetic energy lost in the impact.
+
+# Solution
+
+Think of catching a fast ball and throwing it straight back. Part of your push only **stops the ball**, and only what is left of the push sends it back the other way.
+
+> Impulse is the area under a force-time graph, and it equals the change in momentum. Momentum has a direction, so fix one direction as positive before adding anything.
+
+## Impulse and the momentum after the impact
+
+The graph is a triangle with a base of <InlineMath math="0.030\text{ s}" /> and a height of <InlineMath math="600\text{ N}" />. Take away from the wall as positive, so the incoming ball has **negative momentum** and the impulse is positive.
+
+<BlockMath math="\begin{aligned}
+J &= \tfrac{1}{2}\times600\times0.030 = 9.0\text{ N s}\\
+p_1 &= 0.40\times(-15) = -6.0\text{ kg m s}^{-1}\\
+p_2 &= p_1+J = -6.0+9.0 = +3.0\text{ kg m s}^{-1}\\
+v &= \frac{3.0}{0.40} = 7.5\text{ m s}^{-1}
+\end{aligned}" />
+
+The positive sign means the ball moves **away from the wall**. The flowchart below follows the same chain from the area of the graph to the energy. Look at the third box, where the impulse splits into a part that stops the ball and a part that sends it back.
 
 <Mermaid
   title={<>From the Graph to the Rebound</>}
@@ -16,10 +37,26 @@ Take away from the wall as positive. Momentum before: <InlineMath math="-0.40 \t
   `}
 />
 
-Kinetic energy before: <InlineMath math="\tfrac{1}{2} \times 0.40 \times 15^2 = 45" /> J. After: <InlineMath math="\tfrac{1}{2} \times 0.40 \times 7.5^2 = 11.25" /> J. Half the speed keeps only a quarter of the energy, so <InlineMath math="75\%" /> is lost.
+The first <InlineMath math="6.0\text{ N s}" /> of impulse only stops the ball, and the remaining <InlineMath math="3.0\text{ N s}" /> returns it at **half its arrival speed**.
 
-# Why the other options are wrong
+## Kinetic energy before and after
 
-- <InlineMath math="22.5\text{ m s}^{-1}" /> adds the impulse in the **same direction** as the incoming momentum instead of against it.
-- <InlineMath math="50\%" /> uses the ratio of speeds, but kinetic energy goes as the **square** of the speed.
-- <InlineMath math="15\text{ m s}^{-1}" /> would need an impulse of <InlineMath math="12\text{ N s}" />, twice the incoming momentum, not the <InlineMath math="9.0\text{ N s}" /> the graph gives.
+Compare the kinetic energy at <InlineMath math="15\text{ m s}^{-1}" /> with the kinetic energy at <InlineMath math="7.5\text{ m s}^{-1}" />.
+
+<BlockMath math="\begin{aligned}
+E_1 &= \tfrac{1}{2}(0.40)(15)^2 = 45\text{ J}\\
+E_2 &= \tfrac{1}{2}(0.40)(7.5)^2 = 11.25\text{ J}\\
+\frac{E_1-E_2}{E_1} &= \frac{45-11.25}{45} = 0.75
+\end{aligned}" />
+
+Half the speed keeps **only a quarter of the energy**, because kinetic energy depends on the square of the speed. The other <InlineMath math="75\%" /> becomes heat, sound and deformation.
+
+## Choices that misjudge the rebound
+
+- <InlineMath math="22.5\text{ m s}^{-1}" /> with no energy lost divides the impulse by the mass as if the ball started from rest, so it **forgets the incoming momentum** that the impulse must cancel first.
+- <InlineMath math="7.5\text{ m s}^{-1}" /> with <InlineMath math="50\%" /> lost takes the energy fraction from the ratio of the speeds, but kinetic energy goes as the square of the speed.
+- <InlineMath math="15\text{ m s}^{-1}" /> with no energy lost assumes a perfectly elastic bounce, which would need an impulse of <InlineMath math="12\text{ N s}" /> rather than the <InlineMath math="9.0\text{ N s}" /> under the graph.
+
+# Answer
+
+The ball leaves the wall at **<InlineMath math="7.5\text{ m s}^{-1}" /> away from the wall** and loses **<InlineMath math="75\%" /> of its kinetic energy** in the impact.

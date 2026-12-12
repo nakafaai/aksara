@@ -31,11 +31,14 @@ publishes once Nakafa's production renderer draws it.
 - Use a short list for parallel items that do not need cross-column comparison.
 - Use a Markdown table for exact mappings or repeated comparisons. Keep cells
   compact and explain nuanced reasoning outside the table.
-- Use a blockquote only for a real quotation or a clearly identified claim,
-  misconception, or source excerpt that the surrounding prose analyzes. Do not
-  turn ordinary emphasis into decorative quotations. Start with the actual
-  teaching message, without editorial prefixes such as `Quick check:`,
-  `Cek cepat:`, `Kurzer Check:`, `Kurze Kontrolle:`, or `Kurz geprüft:`.
+- Include at least one blockquote (`> ...`) in every lesson and every try-out
+  worked answer to call out a key concept, intuition, or warning a learner must
+  remember (`missing-blockquote` enforces this on changed lessons and answers).
+  State the teaching point straight away with **no editorial prefix and no
+  colon** (`blockquote-editorial-label` blocks labels such as `Ingat bahwa:`,
+  `Konsep kunci:`, `Catatan:`, `Tips:`, `Cek cepat:`, `Key concept:`, `Note:`,
+  `Remember:`, `Quick check:`, `Merke:`, `Hinweis:`, `Wichtig:`, `Tipp:`,
+  `Nota:`, and `Ingat:`). Real source quotations also stay valid blockquotes.
 - Use Mermaid for a sequence, flow, hierarchy, state change, or relationship
   that is materially harder to understand in prose. Do not convert a simple
   list or one-step process into a diagram. Write the chart as static text in
@@ -85,11 +88,15 @@ publishes once Nakafa's production renderer draws it.
   without changing the mathematical meaning. Confirm whether the owning
   component preserves the authored pose or explicitly fits finite content.
   The owning card composes its header, an optional toolbar, the scene body,
-  an actions band, and a footer of facts, separated by full-width lines. The
-  actions band holds the shared scene actions (Play, Reset, Full screen, and
-  Grid on a coordinate scene); the footer reads out what the scene shows as
-  labels and values in even columns, never as badges or coloured text. Do not
-  add a gizmo or overlay controls on the mathematical subject.
+  an actions band, and at most one optional footer band (structured key-value
+  readouts or a table owned by the component), separated by full-width lines.
+  The actions band holds the shared scene actions (Play, Pause, Stop, Reset,
+  Full screen, and Grid on a coordinate scene). Do not add a gizmo or overlay
+  controls on the mathematical subject. The toolbar and the actions band hold
+  only controls, each with its own short label: never a legend, a key such as
+  "A = {red objects}", a readout or a note. Write what the reader should try
+  in the header description, and never pass a plain-text `footer` prop on a
+  visual card: see [the card footer](#the-card-footer).
   Use the established EvilCharts components, tables, and diagrams when their
   axes, values, comparisons, or structure explain real data more clearly. The
   chart library's own renderer is a data display, not a hand-drawn
@@ -109,16 +116,43 @@ publishes once Nakafa's production renderer draws it.
   Verify eight vertices, twelve straight edges, four edges of each
   declared dimension, and a camera view that still reads as a cuboid after
   rotation.
-- Use the shared `CoordinateSystem` grid as a quiet spatial reference. Authored
-  frames have no grid override. Their ranges bound geometry and clipping,
-  independently of the camera's visible focus. Keep the subject dominant.
+- The coordinate world of a `MathVisual` has no edge. The X, Y and Z axes run
+  through the true origin and on past every view, the grid fills the whole
+  world in mathematical units and re-steps as the learner zooms, and every
+  unbounded object, a `line`, `ray`, `region` or `implicit` equation,
+  continues past the frame. The `frame` is only the region the first view
+  shows: frame what the figure teaches, never where it stops. A function
+  without a `domain` spans the frame along its input axis. Never describe a
+  figure as drawn up to a value ("drawn up to x = 4"): draw open regions and
+  lines whole, and say what they show. Authored frames have no grid override.
+  Keep the subject dominant.
+- A plane scene that draws a figure, an `arc`, `circle`, `implicit`,
+  `parametric` or `polar` curve, `polygon`, `ray` or `vector`, keeps one scale
+  on both axes, so its frame is between 0.7 and 2 times as wide as it is tall,
+  padding included. Frame the part the figure teaches, not a far point a
+  curve reaches: a frame stretched to hold the top of a parabola only shrinks
+  the arrows and points that the figure is about. A graph with no figure may
+  take any frame, because each of its axes scales on its own.
+- Never shade a part of the plane that lines cut out as a `polygon` closed
+  near the frame's edge: that edge is invented, and it turns an open region
+  into a closed one. Write it as `{ kind: "region", inequalities: [...] }`
+  and add a bound only where the mathematics has one, such as `x <= 7` for
+  an area under a graph up to 7, or draw the bound as a `segment`. The
+  contract rejects a polygon with an edge along a `line` or straight graph
+  that closes near the frame's edge on no line, ray, segment, graph or axis.
 - Reserve red `#dc2626`, green `#16a34a`, and blue `#2563eb` for the Cartesian
   X, Y, and Z axes respectively. Use other colors for mathematical subject
   objects, and keep each label the same color as its owning object. Keep
   authored color descriptions consistent with the rendered scene.
 - Every `MathVisual` label names its owning object's `objectId`. Its color comes
   from that object's appearance. Never duplicate a label color or infer its
-  owner from visual proximity.
+  owner from visual proximity. A label anchored in the scene shows at most 32
+  visible characters (letters, plus the glyphs of its math), so it names its
+  object without covering the figure; the contract refuses a longer one.
+  Readout and slider labels sit outside the scene and may say more. Shorten a
+  long label to the name the figure needs, `sea phages: nutrients recycled`
+  rather than `phages, sea bacteria: nutrients recycled`, and leave the story
+  to the card's words.
 - Place labels in open regions clear of every subject line, including their
   owning line. An anchor on the correct object does not prove that the rendered
   label is clear. Check the full label bounds, especially equations, against
@@ -130,6 +164,33 @@ publishes once Nakafa's production renderer draws it.
 - Render every locale sibling that changes learner-facing labels or prose around
   a visual. Longer localized text must not clip, overlap, obscure data, or
   detach from the representation it explains.
+
+## The card header talks like a teacher
+
+A card's title and description talk like a warm teacher showing the picture to
+one student: informal, plain words, short sentences. Say each idea so simply
+first that a young child could follow it, then give the term and the notation.
+Accuracy never drops. The voice gate checks this text like any other learning
+text.
+
+## The card footer
+
+A `VisualCard` holds at most one optional footer band owned by the component
+itself: either structured key-value readouts (`VisualCardFooter` with
+`VisualCardFacts` / `VisualFact`, or `MathVisual` `readouts`) or a full-width
+`VisualCardTable`. Never stack two footer bands and never pass a plain-text
+`footer={<>...</>}` prop on any Visual Catalog figure (`FIGURE_NAMES`): Nakafa
+renders none. The [lesson voice gate](verification.md#lesson-voice-gate)
+blocks every lesson, article, question, and answer whose visual card passes a
+`footer` prop (`banned-visual-footer`). Put what to look for in the card's
+`description` and surrounding prose, and keep every footer band strictly
+key-value or tabular.
+
+Every `MathVisual` slider declared in `scene.parameters` must visibly drive at
+least one object in `scene.objects` (a dynamic `function`, `parametric`,
+`marker`, `path`, `loop`, `region`, `implicit`, or `surface`). A slider that
+only updates footer readouts without changing the rendered visual is rejected
+by `@nakafa/aksara-contracts` (`formulaScopeIssues`).
 
 ## Math in visual text
 
@@ -200,22 +261,22 @@ graph teaches the wrong mathematics on an education platform.
   cosh cot csc exp floor ln log sec sign sin sinh sqrt tan tanh`, plus `min`,
   `max`, and `log_b(x)`. Angles are in radians.
 
-  | Scene | `kind` | Fields | Draws |
-  | --- | --- | --- | --- |
-  | plane | `function` | `formula`, optional `domain`, optional `inputAxis: "y"` | `y = f(x)`, or `x = f(y)` |
-  | plane | `parametric` | `x`, `y` in `t`, `parameter: { min, max }` | a curve traced by `t` |
-  | plane | `polar` | `radius` in `theta`, `angle: { min, max }` | `r = f(theta)` |
-  | plane | `implicit` | `equation`, such as `"x^2 + y^2 = 4"` | every point where it holds, such as a conic |
-  | plane | `region` | `inequalities`, such as `["x + y <= 10", "y > 0"]` | the shaded part where all hold; `<=` and `>=` edges solid, `<` and `>` dashed |
-  | space | `function` | `formula` in `x` and `y`, optional `domain: { x, y }` | the surface `z = f(x, y)` |
-  | space | `parametric` | `x`, `y`, `z` in `t`, `parameter` | a space curve, such as a helix |
-  | space | `surface` | `x`, `y`, `z` in `u` and `v`, `u`, `v` | a parametric surface, such as a sphere or torus |
-  | space | `revolution` | `axis`, `formula` (the radius, in that axis's variable), `domain` | the solid a profile sweeps around the axis |
-  | space | `prism` | `base` (coplanar corners), `offset` | the base moved along the offset |
-  | space | `pyramid` | `base`, `apex` | a pyramid or a cone of straight edges |
-  | plane | `marker` | `x`, `y` formulas | a point the sliders move, such as `(cos(a), sin(a))` |
-  | plane | `path` | `points`, at least two `{ x, y }` formula points | open segments through them, such as a moving radius |
-  | plane | `loop` | `points`, at least three formula points | a closed outline, such as a right triangle of angle `a` |
+  | Scene | `kind`       | Fields                                                            | Draws                                                                                         |
+  | ----- | ------------ | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+  | plane | `function`   | `formula`, optional `domain`, optional `inputAxis: "y"`           | `y = f(x)`, or `x = f(y)`                                                                     |
+  | plane | `parametric` | `x`, `y` in `t`, `parameter: { min, max }`                        | a curve traced by `t`                                                                         |
+  | plane | `polar`      | `radius` in `theta`, `angle: { min, max }`                        | `r = f(theta)`                                                                                |
+  | plane | `implicit`   | `equation`, such as `"x^2 + y^2 = 4"`                             | every point where it holds, such as a conic                                                   |
+  | plane | `region`     | `inequalities`, such as `["x + y <= 10", "y > 0"]`                | the shaded part where all hold, past the frame; `<=` and `>=` edges solid, `<` and `>` dashed |
+  | space | `function`   | `formula` in `x` and `y`, optional `domain: { x, y }`             | the surface `z = f(x, y)`                                                                     |
+  | space | `parametric` | `x`, `y`, `z` in `t`, `parameter`                                 | a space curve, such as a helix                                                                |
+  | space | `surface`    | `x`, `y`, `z` in `u` and `v`, `u`, `v`                            | a parametric surface, such as a sphere or torus                                               |
+  | space | `revolution` | `axis`, `formula` (the radius, in that axis's variable), `domain` | the solid a profile sweeps around the axis                                                    |
+  | space | `prism`      | `base` (coplanar corners), `offset`                               | the base moved along the offset                                                               |
+  | space | `pyramid`    | `base`, `apex`                                                    | a pyramid or a cone of straight edges                                                         |
+  | plane | `marker`     | `x`, `y` formulas                                                 | a point the sliders move, such as `(cos(a), sin(a))`                                          |
+  | plane | `path`       | `points`, at least two `{ x, y }` formula points                  | open segments through them, such as a moving radius                                           |
+  | plane | `loop`       | `points`, at least three formula points                           | a closed outline, such as a right triangle of angle `a`                                       |
 
   A scene's `parameters` add sliders: `{ name, min, max, value, step?,
   label? }`, with a one-letter name other than `e`, `t`, `u`, `v`, `x`, `y`,
@@ -228,6 +289,28 @@ graph teaches the wrong mathematics on an education platform.
   picture, each beside the rich label its key names. Labels, readouts, and
   slider labels read only the declared slider names. Exact points, segments,
   and polygons keep constant coordinates.
+- **A graph is a `function`, never a `parametric` curve.** When x changes at
+  one constant rate in t (`x: "t - 6"`, `x: "-2 + 0.02t"`), each x meets the
+  curve once: it is the graph `y = f(x)`. Write
+  `{ kind: "function", formula: "abs(x)", domain: { min: -6, max: 6 } }`, not
+  `{ kind: "parametric", x: "t - 6", y: "abs(t - 6)", parameter: { min: 0, max: 12 } }`.
+  A function reads as the graph it is, takes its domain in x, and lets the
+  scene scale each axis on its own; a parametric curve keeps one scale for
+  both. The contract rejects a parametric curve whose x is affine in t. Keep
+  `parametric` for curves that turn back on x, such as a circle, a cycloid or
+  a spiral.
+- **A strict boundary is dashed everywhere it is drawn.** A `region` draws
+  each `<` or `>` edge dashed by itself. A `line`, `ray`, `segment` or
+  straight `function` that runs along such an edge, to name it or carry its
+  label, takes `stroke: "dashed"`: its points are not solutions, and the
+  contract refuses it solid. Lines, rays, segments, polylines and graphs take
+  the same field wherever a dashed stroke means "not included"; leave it out
+  for a solid stroke.
+
+  ```tsx
+  { id: "budget", kind: "line", appearance: "secondary", stroke: "dashed", through: [{ x: 5, y: 0 }, { x: 0, y: 2 }] }
+  ```
+
 - **A smooth function renders smooth.** Draw a smooth curve as its formula
   object, which the renderer samples densely and only inside the frame, so no
   corner shows at the largest card size, including full screen.
@@ -263,7 +346,10 @@ graph teaches the wrong mathematics on an education platform.
   tuples counts. `interactive-visuals-fell` means a file has fewer interactive
   visuals than the same file at its merge base with `--base` (default
   `origin/main`), counted wherever the element is written, and a renamed file
-  is compared with the path Git pairs it with. Text, notation, code, emphasis,
+  is compared with the path Git pairs it with. A changed lesson section is
+  compared as its whole lesson in that locale: every section the lesson had
+  at the base against every section it has now, so a split or a visual moved
+  to a sibling section keeps its count. Text, notation, code, emphasis,
   layout, `Mermaid`, and video components never count, and a new file has
   nothing to compare with. The gate skips `ScatterDiagram`, because
   observations are data. It reads coordinates and typed lists, so a printed
@@ -283,10 +369,12 @@ perspective never changes the mathematical dimension of an authored object.
 
 Lessons and articles should not become uninterrupted walls of text when a
 meaningful structure or representation would reduce search and comparison
-effort. Tables, blockquotes, and Mermaid diagrams remain review decisions, not
-quotas, and none of them is added merely to make a document look more varied.
-A worked answer follows the visual-first rule of [solutions](solutions.md).
-Lessons also follow the interactive visual rule below.
+effort. Every lesson and try-out worked answer carries at least one core
+blockquote stating a key concept, intuition, or warning directly without a
+prefix label; tables and Mermaid diagrams remain review decisions chosen for
+their teaching job rather than added as decoration. A worked answer follows the
+visual-first rule of [solutions](solutions.md). Lessons also follow the
+interactive visual rule below.
 
 ## Interactive visual in every lesson
 
@@ -296,23 +384,40 @@ and remember a concept they can see and change, and they skim long text. The
 research in the [evidence basis](research.md) governs how the visual is
 designed: it carries a teaching job and never decorates.
 
-- Every lesson in every subject carries at least three interactive visual
-  cards in every locale, each modelling part of its concept: a 3D scene, a p5
-  animation, an interactive chart, or a formula-driven `MathVisual`, inside
-  its renderer-owned card. A Mermaid diagram, a table, a code block, or a
-  video never counts toward the three and is never added as filler, because
-  none of them lets the learner change, step through, rotate, or run the
-  idea. A learner never meets a
-  lesson of only text and formulas. The [points gate](#computed-and-exact-visuals)
-  lists every lesson below this bar.
+- Every lesson folder in every subject carries at least three distinct custom
+  scenes across its sections in every locale, and aims for five. A custom
+  scene is a Visual Catalog figure that Nakafa draws for a concept: a 3D
+  scene, a p5 sketch, or an animated lab, inside its renderer-owned card. Each
+  models part of the lesson's concept. `MathVisual`, the charts, Mermaid
+  diagrams, tables, code blocks, and videos come on top: they teach, but they
+  never count toward the three and are never added as filler. A learner never
+  meets a lesson of only text and formulas. The
+  [points gate](verification.md#points-gate) holds every changed lesson to
+  this bar.
 
 - The interaction answers a question the lesson asks: change a parameter and
   watch the result, step through a process, rotate a structure, or run a
   random experiment many times. A picture that only illustrates does not count.
-- The visual models this lesson's concept. Reusing a component is right when
-  its configuration teaches this lesson's question; the same component showing
-  the same kind of picture as a neighboring lesson is redundant, and the lesson
-  needs a visual of its own.
+- **Zero cross-lesson visual reuse and zero within-lesson filler repetition.**
+  Every lesson owns its own unique custom visual components. Never reuse a
+  custom 3D, p5, or animated lab component across two different lessons
+  (`duplicate-scene-across-lessons`), and never repeat the same custom lab
+  component more than once inside a single lesson as filler
+  (`repeated-scene-in-lesson`). When another lesson already owns a lab
+  component, build a new component designed specifically for this lesson's
+  concept and question.
+- **Plot true units directly, with zero axis-scaling hacks.** Never divide axis
+  values by `10`, `2`, or `100` and explain in prose or a caption that values
+  are "in tens", "dalam puluhan", "dalam satuan 2 kPa", or "satu kotak tegak
+  bernilai 10" (`unit-scaling-hack`). Plot the real physical or mathematical
+  quantities directly on properly framed axes so learners never convert grid
+  units mentally.
+- **Anchor every visual into the narrative.** Surround every visual with a
+  lead-in sentence that raises the exact question the visual answers
+  (`visual-missing-intro`) and a concrete takeaway paragraph right after it
+  interpreting what the learner saw (`visual-missing-takeaway`). Never stack
+  two visuals back-to-back with no bridging prose between them
+  (`back-to-back-visuals`).
 - Choose the technology by the teaching job. Geometry, graphs, vectors, fields,
   and 3D structures use the shared three.js foundation described above. Data
   exploration uses the established EvilCharts components. When no component in
@@ -327,8 +432,51 @@ designed: it carries a teaching job and never decorates.
   molecules, and machines must match their cited references in parts,
   proportions where stated, labels, and motion.
 - Every visual renders inside its renderer-owned card: a header with a title
-  and description, the scene with its actions, and a footer of facts that reads
-  out what the scene shows.
+  and description, an optional toolbar, the scene with its Play, Pause, Stop,
+  Reset, and Full screen actions, and at most one component-owned structured
+  key-value or tabular footer band ([the card footer](#the-card-footer)).
+- **Single-focus `VisualCardBody` (never mix 3D + charts or p5 + charts).**
+  `VisualCardBody` holds exactly one focused visual representation: a pure 3D
+  scene, a pure p5 simulation, a pure diagram, or a pure chart. Never draw a 2D
+  chart, graph, or curve panel inside a 3D WebGL scene or inside a p5 canvas,
+  and never hand-code bespoke `<svg>` mini-charts. When a 3D or p5 lab needs a
+  synchronized supporting chart (such as a p-V diagram, Boltzmann distribution,
+  reaction-rate curve, or SIR curve), render it with Nakafa's shared EvilCharts
+  components inside `VisualCardFooter` alongside structured readouts so learners
+  always know where to focus.
+- **Sharp GeoGebra-3D clarity for mathematical `CoordinateSystem` vs real-world
+  photorealism for science labs.** Keep mathematical `CoordinateSystem` and
+  `MathVisual` scenes crisp, bright, high-contrast, and easy to read in both
+  light and dark modes with **zero drop shadows** (`shadows={false}` on
+  `CoordinateSystem`): never cast fuzzy grey shadows behind curves, asymptotes,
+  vectors, or points, and never invent half-done manual XYZ axes instead of
+  `CoordinateSystem`. By contrast, every Chemistry, Physics, Biology, and
+  physical tabletop 3D scene or p5 simulation must look like real-world
+  scientific apparatus, anatomy, wildlife, flora, or physical phenomena, never
+  cartoonish toy shapes or raw spheres, cylinders, boxes, cones, or pills. Use
+  verified open-source `.glb`/`.gltf` assets (with provenance and license files)
+  or sculpted PBR geometry with procedural textures, seamless distance-faded
+  horizons (`useHorizonFade`, never a hard cut horizon edge), realistic
+  translucent borosilicate glassware with liquid meniscus and crisp labeled
+  reagent bottles (proper KaTeX or Unicode subscripts, never unlabeled mystery
+  bottles), balanced non-overlapping labels, and labeled curves in `MathVisual`.
+- **Absolute ban on raw 2D photographs or image planes inside 3D and p5 visuals.**
+  Never place raw `.jpg`, `.jpeg`, `.png`, `.webp`, `<img>`, picture frames, or
+  photo-textured planes inside a Three.js scene or p5 canvas (`useTexture`,
+  `TextureLoader`, `ImageLoader`, `loadImage`, or `data:image/` are banned in
+  content visuals outside the existing NASA Blue Marble Earth globe map). Web
+  reference photos exist strictly for studying real-world anatomy, proportions,
+  and coloration so you build real 3D models (verified open-source `.glb` meshes
+  or multi-part sculpted 3D PBR geometry).
+- **Body-scoped error isolation, zero retry flicker, and multi-loop visual
+  verification.** Runtime errors stay isolated inside `VisualCardBody` (never
+  replacing the card header, toolbar, actions, or footer and never causing
+  layout shift or flicker on Retry), and narrow mobile viewports (`320px` to
+  `412px`) fall back cleanly instead of throwing uncaught label-fit errors.
+  Follow deep-module and Vercel composition patterns with zero copy-paste
+  redundancy, and run multiple Playwright visual inspection loops across
+  desktop and mobile in light and dark modes until every frame is sharp, alive,
+  and error-free with working Play, Pause, Stop, and Reset controls.
 - The still frame teaches on its own, because a learner may pause the motion
   or read the page with reduced motion.
 - Be creative inside these limits. A good visual surprises the learner with a

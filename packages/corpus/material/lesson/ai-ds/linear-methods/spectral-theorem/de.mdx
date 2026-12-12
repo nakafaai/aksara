@@ -23,7 +23,16 @@ Eine komplexe Matrix <InlineMath math="A \in \mathbb{C}^{n \times n}" /> heißt 
 
 Diese algebraische Bedingung macht Eigenräume zu verschiedenen Eigenwerten orthogonal. Über <InlineMath math="\mathbb{C}" /> erlaubt sie außerdem eine unitäre Diagonalisierung.
 
-Prüfe die Normalität mit <InlineMath math="\|A^HA-AA^H\|_F" />. Die symmetrische Matrix <InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> und die Drehung <InlineMath math="\begin{pmatrix}0&-1\\1&0\end{pmatrix}" /> ergeben <InlineMath math="0" />. Die Scherung <InlineMath math="\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> ergibt <InlineMath math="A^TA-AA^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />, also ist der Abstand <InlineMath math="\sqrt2" /> und diese Matrix nicht normal.
+> Betrachte Normalität als geometrische Verträglichkeitsprüfung: Wenn <InlineMath math="A" /> und <InlineMath math="A^H" /> vertauschen, wirken Streckung und Drehung entlang paarweise senkrechter Achsen ohne versteckte Scherung.
+
+Prüfe die Normalität über den Frobeniusabstand <InlineMath math="\|A^HA-AA^H\|_F" /> an drei Beispielmatrizen:
+
+<MathContainer>
+<BlockMath math="A_{\text{sym}}=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A_{\text{rot}}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad A_{\text{scher}}=\begin{pmatrix}1&1\\0&1\end{pmatrix}" />
+<BlockMath math="A_{\text{scher}}^T A_{\text{scher}}-A_{\text{scher}}A_{\text{scher}}^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />
+</MathContainer>
+
+Die symmetrische Matrix und die Drehung liefern beide den Abstand <InlineMath math="0" />. Die Scherung hinterlässt eine von null verschiedene Differenz mit Norm <InlineMath math="\sqrt2" /> und ist daher nicht normal.
 
 <BarChart
   title={<>Wie weit <InlineMath math="A^HA" /> von <InlineMath math="AA^H" /> entfernt ist</>}
@@ -36,6 +45,8 @@ Prüfe die Normalität mit <InlineMath math="\|A^HA-AA^H\|_F" />. Die symmetrisc
   ]}
   chartConfig={{ value: { label: "Abstand in der Frobeniusnorm", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Nur die Scherung ragt mit der Höhe <InlineMath math="\sqrt2" /> über die Nulllinie hinaus. Die beiden leeren Säulen bestätigen, dass Symmetrie und reine Drehung zur normalen Familie gehören, während die Scherung die Vertauschbarkeit mit der Transponierten zerstört.
 
 ## Spezielle Eigenschaften von Eigenräumen normaler Matrizen
 
@@ -65,7 +76,11 @@ Diese Identität beweist zugleich die Orthogonalität. Gelten <InlineMath math="
 <BlockMath math="=\overline{\mu}v^Hw\qquad\Longrightarrow\qquad v^Hw=0" />
 </MathContainer>
 
-Die symmetrische Matrix <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" /> ist normal. Die Eigenwerte <InlineMath math="4" /> und <InlineMath math="2" /> sind verschieden, also müssen die Eigenräume senkrecht aufeinander stehen: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> und <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> erfüllen <InlineMath math="u_1^Tu_2=0" />. Normiert bilden sie sofort eine Orthonormalbasis.
+Betrachte diese symmetrische und damit normale Matrix:
+
+<BlockMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" />
+
+Die Eigenwerte <InlineMath math="4" /> und <InlineMath math="2" /> sind verschieden, also müssen die Eigenräume senkrecht aufeinander stehen: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> und <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> erfüllen <InlineMath math="u_1^Tu_2=0" />. Normiert bilden sie sofort eine Orthonormalbasis.
 
 <MathVisual
   title={<>Die Eigenräume zu <InlineMath math="4" /> und <InlineMath math="2" /> stehen senkrecht aufeinander</>}
@@ -91,6 +106,8 @@ Die symmetrische Matrix <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}
     "second-image": <InlineMath math="Au_2=2u_2" />,
   }}
 />
+
+Das kleine graue Quadrat zeigt die geometrische Wirkung verschiedener Eigenwerte bei normalen Matrizen: <InlineMath math="u_1" /> und <InlineMath math="u_2" /> stehen im <InlineMath math="90^\circ" />-Winkel aufeinander, und <InlineMath math="A" /> streckt jeden Einheitsvektor rein entlang seines eigenen Strahls um <InlineMath math="4" /> beziehungsweise <InlineMath math="2" />.
 
 ## Hermitesche und Unitäre Matrizen als Beispiele für Normalmatrizen
 
@@ -125,7 +142,9 @@ Die Vektoren sind **orthonormal, denn** <InlineMath math="u_1^Hu_3=0" /> und bei
 
 ### Unitäre Matrizen und Eigenwerte auf dem Einheitskreis
 
-Unitäre Matrizen erfüllen <InlineMath math="A^H = A^{-1}" />. Eingesetzt in die Definition der Normalität ergibt sich <InlineMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />.
+Unitäre Matrizen erfüllen <InlineMath math="A^H = A^{-1}" />. Setzt man diese Identität in die Definition der Normalität ein, vertauscht jede unitäre Matrix direkt mit ihrer Adjungierten:
+
+<BlockMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />
 
 Eigenwerte unitärer Matrizen haben den Betrag <InlineMath math="1" /> und liegen daher auf dem **Einheitskreis**. Gilt <InlineMath math="Av=\lambda v" /> mit <InlineMath math="v\neq0" />, bewahrt die unitäre Abbildung die Norm:
 
@@ -166,3 +185,5 @@ Die komplexe Ebene unten zeigt, wo die Eigenwerte zweier Familien normaler Matri
     "down": <InlineMath math="e^{-i\pi/3}" />,
   }}
 />
+
+Die beiden geometrischen Orte in der komplexen Ebene trennen die Familien klar: Hermitesche Symmetrie bindet Eigenwerte an die reelle Achse, während Unitarität sie auf dem Einheitskreis festhält. Eine zugleich hermitesche und unitäre Matrix kann daher nur die Eigenwerte <InlineMath math="1" /> oder <InlineMath math="-1" /> am Schnittpunkt beider Mengen besitzen.

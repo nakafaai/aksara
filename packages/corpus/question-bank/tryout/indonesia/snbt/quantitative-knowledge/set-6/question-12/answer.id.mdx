@@ -1,6 +1,20 @@
+# Diketahui
+
+Kata sandi terdiri atas **<InlineMath math="4" /> angka** dari <InlineMath math="0" /> sampai <InlineMath math="9" />, dan angka boleh berulang. Kata sandi **aman** jika tidak ada dua angka sama yang bersebelahan **dan angka pertama berbeda dengan angka terakhir**.
+
+Contohnya, <InlineMath math="1213" /> aman, sedangkan <InlineMath math="1223" /> dan <InlineMath math="1231" /> tidak aman.
+
+# Ditanyakan
+
+Benar atau salahnya empat pernyataan tentang banyak kata sandi aman, total maupun menurut banyak angka berbeda yang dipakai.
+
+# Penyelesaian
+
+> Syarat angka pertama berbeda dengan angka terakhir membuat keempat posisi bertetangga secara melingkar, sehingga pilihan untuk angka terakhir bergantung pada apakah angka ketiga mengulang angka pertama.
+
 Tulis kata sandi sebagai <InlineMath math="d_1d_2d_3d_4" />. Aturannya: <InlineMath math="d_1\ne d_2" />, <InlineMath math="d_2\ne d_3" />, <InlineMath math="d_3\ne d_4" />, dan <InlineMath math="d_4\ne d_1" />. Bayangkan keempat angka itu duduk melingkar, karena **angka terakhir juga bertetangga dengan angka pertama**. Setiap pernyataan dihitung sendiri, lalu hasilnya dicek silang.
 
-# Pernyataan pertama
+## Pernyataan pertama
 
 Angka <InlineMath math="d_1" /> punya <InlineMath math="10" /> pilihan, <InlineMath math="d_2" /> punya <InlineMath math="9" />, dan <InlineMath math="d_3" /> punya <InlineMath math="9" />. Banyak pilihan <InlineMath math="d_4" /> **bergantung pada apakah <InlineMath math="d_3" /> sama dengan <InlineMath math="d_1" />**, jadi pisahkan dua kasus.
 
@@ -10,17 +24,27 @@ d_3\ne d_1:\quad & 10\times9\times8\times8=5{.}760 \\
 \text{total}:\quad & 810+5{.}760=6{.}570
 \end{aligned}" />
 
-Pada kasus pertama, <InlineMath math="d_4" /> hanya dilarang sama dengan satu angka, jadi pilihannya <InlineMath math="9" />. Pada kasus kedua, <InlineMath math="d_3" /> harus beda dari <InlineMath math="d_1" /> dan <InlineMath math="d_2" /> (<InlineMath math="8" /> pilihan), lalu <InlineMath math="d_4" /> dilarang sama dengan dua angka berbeda (<InlineMath math="8" /> pilihan). Angka <InlineMath math="6{.}480=10\times9\times9\times8" /> muncul kalau <InlineMath math="d_4" /> selalu dianggap punya <InlineMath math="8" /> pilihan. Pernyataan pertama **salah**.
+Pada kasus pertama, <InlineMath math="d_4" /> hanya dilarang sama dengan satu angka, jadi pilihannya <InlineMath math="9" />. Pada kasus kedua, <InlineMath math="d_3" /> harus beda dari <InlineMath math="d_1" /> dan <InlineMath math="d_2" /> (<InlineMath math="8" /> pilihan), lalu <InlineMath math="d_4" /> dilarang sama dengan dua angka berbeda (<InlineMath math="8" /> pilihan).
 
-# Pernyataan kedua
+Angka <InlineMath math="6{.}480" /> muncul kalau <InlineMath math="d_4" /> selalu dianggap punya <InlineMath math="8" /> pilihan.
+
+<BlockMath math="10\times9\times9\times8=6{.}480" />
+
+Pernyataan pertama **salah**.
+
+## Pernyataan kedua
 
 Kalau hanya ada dua angka berbeda dan tetangga harus berbeda, **angkanya harus berselang-seling**, yaitu berbentuk <InlineMath math="abab" />. Angka <InlineMath math="a" /> punya <InlineMath math="10" /> pilihan dan <InlineMath math="b" /> punya <InlineMath math="9" />, jadi ada <InlineMath math="10\times9=90" /> kata sandi. Angka pertama <InlineMath math="a" /> dan angka terakhir <InlineMath math="b" /> berbeda, jadi semuanya aman. Pernyataan kedua **benar**.
 
-# Pernyataan ketiga
+## Pernyataan ketiga
 
-Kalau keempat angka berbeda, tidak ada dua angka sama di mana pun, jadi **semua kata sandi seperti ini otomatis aman**. Banyaknya <InlineMath math="10\times9\times8\times7=5{.}040" />. Pernyataan ketiga **benar**.
+Kalau keempat angka berbeda, tidak ada dua angka sama di mana pun, jadi **semua kata sandi seperti ini otomatis aman**. Banyaknya dihitung dengan aturan perkalian.
 
-# Pernyataan keempat
+<BlockMath math="10\times9\times8\times7=5{.}040" />
+
+Pernyataan ketiga **benar**.
+
+## Pernyataan keempat
 
 Dengan tepat tiga angka berbeda, ada satu angka yang muncul dua kali. Keduanya tidak boleh bertetangga dalam lingkaran, jadi **angka kembar itu harus menempati posisi pertama dan ketiga, atau posisi kedua dan keempat**.
 
@@ -40,6 +64,12 @@ Grafik berikut membagi semua kata sandi aman menurut banyak angka berbeda yang d
   valueLabel="Banyak kata sandi"
 />
 
-Cek silang dengan tiga pernyataan sebelumnya. Kata sandi aman tidak mungkin memuat hanya satu angka, jadi setiap kata sandi aman memuat dua, tiga, atau empat angka berbeda: <InlineMath math="90+1{.}440+5{.}040=6{.}570" />, tepat sama dengan total tadi. Pernyataan keempat **benar**.
+Batang empat angka berbeda jauh mendominasi, dan batang dua angka berbeda hampir tidak terlihat. Kata sandi aman tidak mungkin memuat hanya satu angka, jadi ketiga batang ini mencakup semua kata sandi aman dan jumlahnya harus sama dengan total pada pernyataan pertama.
 
-Jadi, pernyataan pertama salah, sedangkan pernyataan kedua, ketiga, dan keempat benar.
+<BlockMath math="90+1{.}440+5{.}040=6{.}570" />
+
+Hasilnya cocok, jadi pernyataan keempat **benar**.
+
+# Jawaban
+
+**Total <InlineMath math="6{.}480" /> salah karena totalnya <InlineMath math="6{.}570" />, sedangkan <InlineMath math="90" /> kata sandi dengan dua angka berbeda, <InlineMath math="5{.}040" /> dengan empat angka berbeda, dan <InlineMath math="1{.}440" /> dengan tiga angka berbeda semuanya benar**.

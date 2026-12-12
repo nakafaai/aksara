@@ -1,20 +1,40 @@
-The left side is a difference of two squares, so **turn the equation into a product of two factors**: <InlineMath math="(x-y)(x+y)=144" />. Let <InlineMath math="d=x-y" /> and <InlineMath math="e=x+y" />. Then <InlineMath math="x=\tfrac{d+e}{2}" /> and <InlineMath math="y=\tfrac{e-d}{2}" />, so every ordered pair <InlineMath math="(d,e)" /> with <InlineMath math="de=144" /> gives exactly one pair <InlineMath math="(x,y)" />, as long as the results are integers. The plan: find that integer condition, then count the factor pairs, including the negative ones.
+# Given
 
-# The parity condition
+The equation under study is the one below, with **<InlineMath math="x" /> and <InlineMath math="y" /> integers**.
+
+<BlockMath math="x^2-y^2=144" />
+
+What gets counted are **ordered pairs <InlineMath math="(x,y)" />**, so <InlineMath math="(13,5)" /> and <InlineMath math="(13,-5)" /> count as two different pairs.
+
+# Asked
+
+The number of integer pairs <InlineMath math="(x,y)" /> that satisfy the equation.
+
+# Solution
+
+> The factors <InlineMath math="x-y" /> and <InlineMath math="x+y" /> always have the same parity, because their difference <InlineMath math="2y" /> is even. That condition filters the divisor pairs of <InlineMath math="144" /> before you count them.
+
+The left side is a difference of two squares, so **turn the equation into a product of two factors**.
+
+<BlockMath math="(x-y)(x+y)=144" />
+
+Let <InlineMath math="d=x-y" /> and <InlineMath math="e=x+y" />. Then <InlineMath math="x=\tfrac{d+e}{2}" /> and <InlineMath math="y=\tfrac{e-d}{2}" />, so every ordered pair <InlineMath math="(d,e)" /> with <InlineMath math="de=144" /> gives exactly one pair <InlineMath math="(x,y)" />, as long as the results are integers. The plan: find that integer condition, then count the factor pairs, including the negative ones.
+
+## The parity condition
 
 The value <InlineMath math="x=\tfrac{d+e}{2}" /> is an integer only when <InlineMath math="d+e" /> is even, which means <InlineMath math="d" /> and <InlineMath math="e" /> are **both even or both odd**. They can't both be odd, because the product of two odd numbers is odd, but <InlineMath math="144" /> is even. So both are even: <InlineMath math="d=2m" /> and <InlineMath math="e=2n" /> with
 
 <BlockMath math="(2m)(2n)=144\ \Rightarrow\ mn=36,\quad x=m+n,\quad y=n-m" />
 
-# Counting the factor pairs
+## Counting the factor pairs
 
 The positive divisors of <InlineMath math="36" /> are <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="6" />, <InlineMath math="9" />, <InlineMath math="12" />, <InlineMath math="18" />, and <InlineMath math="36" />, so there are <InlineMath math="9" /> ordered pairs <InlineMath math="(m,n)" /> with both positive. **Negative factors are allowed too**: <InlineMath math="(-m)(-n)=36" />, which gives <InlineMath math="9" /> more pairs.
 
 <BlockMath math="9+9=18" />
 
-# Checking with a list of solutions
+## Checking with a list of solutions
 
-The positive pairs <InlineMath math="(m,n)" /> with <InlineMath math="m<n" /> give <InlineMath math="(x,y)" /> equal to <InlineMath math="(37,35)" />, <InlineMath math="(20,16)" />, <InlineMath math="(15,9)" />, and <InlineMath math="(13,5)" />. Each of these gives four pairs because the signs of <InlineMath math="x" /> and <InlineMath math="y" /> are free, so there are <InlineMath math="4\times4=16" />. The pair <InlineMath math="m=n=6" /> gives <InlineMath math="y=0" />, and here there are **only two pairs**, <InlineMath math="(12,0)" /> and <InlineMath math="(-12,0)" />, because <InlineMath math="0" /> and <InlineMath math="-0" /> are the same. The total is <InlineMath math="16+2=18" />, which matches.
+The positive pairs <InlineMath math="(m,n)" /> with <InlineMath math="m<n" /> give <InlineMath math="(x,y)" /> equal to <InlineMath math="(37,35)" />, <InlineMath math="(20,16)" />, <InlineMath math="(15,9)" />, and <InlineMath math="(13,5)" />. Each of these gives four pairs because the signs of <InlineMath math="x" /> and <InlineMath math="y" /> are free, so there are <InlineMath math="4\times4=16" />. The pair <InlineMath math="m=6" /> and <InlineMath math="n=6" /> gives <InlineMath math="y=0" />, and here there are **only two pairs**, <InlineMath math="(12,0)" /> and <InlineMath math="(-12,0)" />, because <InlineMath math="0" /> and <InlineMath math="-0" /> are the same. The total is <InlineMath math="16+2=18" />, which matches.
 
 The hyperbola below marks the lattice points in the first quadrant and the point <InlineMath math="(12,0)" />. Every point with <InlineMath math="y\ne0" /> **has three mirror images** in the other quadrants, while <InlineMath math="(12,0)" /> has only one, <InlineMath math="(-12,0)" />.
 
@@ -48,11 +68,15 @@ The hyperbola below marks the lattice points in the first quadrant and the point
   }}
 />
 
-# Common mistakes
+The highlighted point <InlineMath math="(12,0)" /> is the tip of the right branch, right on the axis of symmetry, so flipping it up or down creates no new point. Each of the other four points in the first quadrant turns into four points, so the total is <InlineMath math="4\times4+2" />, which is <InlineMath math="18" />.
+
+## Common mistakes
 
 - The result <InlineMath math="16" /> forgets the solutions with <InlineMath math="y=0" />.
 - The result <InlineMath math="20" /> counts <InlineMath math="(\pm12,0)" /> as four pairs.
 - The result <InlineMath math="30" /> uses all <InlineMath math="15" /> divisors of <InlineMath math="144" /> **without the parity condition**, but a pair like <InlineMath math="d=1" /> and <InlineMath math="e=144" /> gives <InlineMath math="x=\tfrac{145}{2}" />, which isn't an integer.
 - The result <InlineMath math="9" /> forgets that both factors can be negative.
 
-So <InlineMath math="18" /> pairs of integers <InlineMath math="(x,y)" /> satisfy the equation.
+# Answer
+
+**There are <InlineMath math="18" /> integer pairs <InlineMath math="(x,y)" /> that satisfy <InlineMath math="x^2-y^2=144" />**.

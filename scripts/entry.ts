@@ -36,7 +36,7 @@ export function runEntry<E>(
  * already reported.
  */
 function reportFailure(cause: Cause.Cause<unknown>, stream: FailureStream) {
-  const isReported = Runtime.getErrorReported(Cause.squash(cause));
+  const isReported = cause.pipe(Cause.squash, Runtime.getErrorReported);
   if (Cause.hasInterruptsOnly(cause) || !isReported) {
     return Effect.void;
   }

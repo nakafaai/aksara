@@ -7,41 +7,46 @@ export const metadata = {
     subject: "Linear Methods of AI",
 };
 
-## Deriving the Polynomial from the Matrix Equation
+## From Eigenvalue to Polynomial
 
 An eigenvalue <InlineMath math="\lambda" /> of a square matrix <InlineMath math="A" /> has a nonzero eigenvector <InlineMath math="v" /> satisfying
 
 <BlockMath math="Av=\lambda v" />
 
-Rearranging gives <InlineMath math="(A-\lambda I)v=0" />. A nonzero solution exists exactly when <InlineMath math="A-\lambda I" /> is singular, so <Highlight>its determinant must vanish</Highlight>. The characteristic polynomial records this condition for every possible scalar at once.
+Rearranging gives <InlineMath math="(A-\lambda I)v=0" />. A nonzero solution exists exactly when <InlineMath math="A-\lambda I" /> is singular, so <Highlight>its determinant must vanish</Highlight>, meaning every eigenvalue <InlineMath math="\lambda\in\mathbb{K}" /> solves the **characteristic equation**:
 
-Let <InlineMath math="A \in \mathbb{K}^{n \times n}" />. We can form a special function:
+<BlockMath math="\det(A - \lambda \cdot I) = 0" />
+
+To track this condition for every scalar <InlineMath math="t\in\mathbb{K}" /> at once, define the degree-<InlineMath math="n" /> **characteristic polynomial** of <InlineMath math="A \in \mathbb{K}^{n \times n}" />:
 
 <MathContainer>
 <BlockMath math="\chi_A(t) = \det(A - t \cdot I)" />
 <BlockMath math="\begin{aligned} \chi_A(t) &amp;= a_n \cdot t^n + a_{n-1} \cdot t^{n-1} \\ &amp;\quad{}+ \cdots + a_1 t + a_0 \end{aligned}" />
 </MathContainer>
 
-This degree-<InlineMath math="n" /> polynomial in <InlineMath math="t" />, with coefficients <InlineMath math="a_0,\ldots,a_n\in\mathbb{K}" />, is the **characteristic polynomial** of <InlineMath math="A" />. Here, <InlineMath math="\chi_A(t)" /> uses the convention <InlineMath math="\det(A-tI)" />. The equally common convention <InlineMath math="\det(tI-A)" /> differs by the factor <InlineMath math="(-1)^n" /> but has the same roots.
+The eigenvalues of <InlineMath math="A" /> are precisely the roots of <InlineMath math="\chi_A(t)" />. Here we use the convention <InlineMath math="\det(A-tI)" />. The equally common convention <InlineMath math="\det(tI-A)" /> differs only by the factor <InlineMath math="(-1)^n" /> and has the exact same roots.
 
-## Matrix Trace and Polynomial Coefficients
+## Trace and Coefficients
 
-Let <InlineMath math="A \in \mathbb{K}^{n \times n}" /> be a square matrix. The **trace** of <InlineMath math="A" /> is the sum of the diagonal elements:
+Let <InlineMath math="A \in \mathbb{K}^{n \times n}" /> be a square matrix. The **trace** of <InlineMath math="A" /> is the sum of its diagonal elements:
 
 <BlockMath math="\operatorname{tr}(A) = \sum_{i=1}^n a_{ii}" />
 
-The matrix trace has a close relationship with the coefficients of the characteristic polynomial.
-
-In the characteristic polynomial <InlineMath math="\chi_A(t)" /> of <InlineMath math="A" />, its coefficients have special meaning:
+In <InlineMath math="\chi_A(t)" />, the leading, second-highest, and constant coefficients encode fixed matrix invariants:
 
 <BlockMath math="\begin{aligned} &amp;a_n = (-1)^n, \\ &amp;a_{n-1} = (-1)^{n-1}\operatorname{tr}(A), \\ &amp;a_0 = \det A \end{aligned}" />
 
 This means:
 - The highest coefficient is always <InlineMath math="(-1)^n" />
-- The second highest coefficient is related to the matrix trace
+- The second highest coefficient carries the matrix trace
 - The **constant term** is the determinant of the matrix
 
-For a <InlineMath math="2\times2" /> matrix, <InlineMath math="\chi_A(t)=t^2-(\operatorname{tr}A)\,t+\det A" />. With <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, the trace is <InlineMath math="4" /> and the determinant is <InlineMath math="3" />, so <InlineMath math="\chi_A(t)=t^2-4t+3=(t-1)(t-3)" />.
+For any <InlineMath math="2\times2" /> matrix, you can read the trace and determinant directly off the quadratic. With trace <InlineMath math="4" /> and determinant <InlineMath math="3" />, this matrix yields:
+
+<MathContainer>
+<BlockMath math="\chi_A(t)=t^2-(\operatorname{tr}A)\,t+\det A" />
+<BlockMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad \chi_A(t)=t^2-4t+3=(t-1)(t-3)" />
+</MathContainer>
 
 <MathVisual
   title={<>The parabola <InlineMath math="\chi_A(t)=t^2-4t+3" /></>}
@@ -68,27 +73,25 @@ For a <InlineMath math="2\times2" /> matrix, <InlineMath math="\chi_A(t)=t^2-(\o
   }}
 />
 
-## Eigenvalues as Polynomial Roots
+The parabola packs all three invariants into one graph: the amber vertical intercept reads off <InlineMath math="\det A=3" />, the gray vertex sits halfway between the roots at half the trace <InlineMath math="t=2" />, and the two magenta crossings pin down the eigenvalues <InlineMath math="1" /> and <InlineMath math="3" />.
 
-The value <InlineMath math="\lambda \in \mathbb{K}" /> is an eigenvalue of <InlineMath math="A" /> if and only if <InlineMath math="\det(A - \lambda \cdot I) = 0" />.
+## Multiplicity of Eigenvalues
 
-The eigenvalues are the **roots of the characteristic polynomial**.
+When an eigenvalue <InlineMath math="\lambda" /> repeats as a root of <InlineMath math="\chi_A(t)" />, its **algebraic multiplicity** <InlineMath math="\mu_A(\lambda)" /> counts how many times the factor <InlineMath math="(t-\lambda)" /> divides the polynomial.
 
-For <InlineMath math="t \in \mathbb{K}" />, consider the following equation.
+Its geometric multiplicity <InlineMath math="\dim\operatorname{Eig}_A(\lambda)" /> counts linearly independent eigenvectors in the eigenspace. Both numbers always satisfy
 
-<BlockMath math="\det(A - t \cdot I) = 0" />
+<BlockMath math="1 \leq \dim \operatorname{Eig}_A(\lambda) \leq \mu_A(\lambda) \leq n" />
 
-This equation is the **characteristic equation** of <InlineMath math="A" />.
+> The geometric multiplicity of every eigenvalue is always less than or equal to its algebraic multiplicity.
 
-## Algebraic Multiplicity
+In Jordan form, every independent eigenvector needs at least one Jordan block, so the count of independent eigenvectors can never exceed the root's algebraic multiplicity.
 
-Now, what happens if an eigenvalue appears multiple times as a root of the characteristic polynomial? Let <InlineMath math="A \in \mathbb{K}^{n \times n}" /> and <InlineMath math="\lambda \in \mathbb{K}" />. The multiplicity of the root <InlineMath math="t = \lambda" /> of the characteristic polynomial <InlineMath math="\chi_A(t)" /> is called the **algebraic multiplicity** <InlineMath math="\mu_A(\lambda)" /> of the eigenvalue <InlineMath math="\lambda" /> of <InlineMath math="A" />. We say <InlineMath math="\lambda" /> is an eigenvalue with multiplicity <InlineMath math="\mu_A(\lambda)" /> of <InlineMath math="A" />.
+Three <InlineMath math="2\times2" /> matrices sharing trace <InlineMath math="4" /> with determinants <InlineMath math="3" />, <InlineMath math="4" />, and <InlineMath math="5" /> illustrate all three root outcomes:
 
-For every eigenvalue <InlineMath math="\lambda" />, its **algebraic multiplicity satisfies**
+<BlockMath math="A_1=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A_2=\begin{pmatrix}2&1\\0&2\end{pmatrix},\qquad A_3=\begin{pmatrix}2&-1\\1&2\end{pmatrix}" />
 
-<BlockMath math="1 \leq \mu_A(\lambda) \leq n" />
-
-Three <InlineMath math="2\times2" /> matrices with trace <InlineMath math="4" /> but determinants <InlineMath math="3" />, <InlineMath math="4" />, and <InlineMath math="5" /> give three kinds of roots. <InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> has two simple roots, <InlineMath math="\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> has the root <InlineMath math="2" /> with algebraic multiplicity <InlineMath math="2" />, and <InlineMath math="\begin{pmatrix}2&-1\\1&2\end{pmatrix}" /> has the complex roots <InlineMath math="2\pm i" />.
+Here <InlineMath math="A_1" /> has two simple real roots, <InlineMath math="A_2" /> has the double root <InlineMath math="2" /> with <InlineMath math="\mu_{A_2}(2)=2" />, and <InlineMath math="A_3" /> has the complex conjugate pair <InlineMath math="2\pm i" />.
 
 <MathVisual
   title={<>Simple roots, a double root, and no real root</>}
@@ -112,21 +115,11 @@ Three <InlineMath math="2\times2" /> matrices with trace <InlineMath math="4" />
   }}
 />
 
-## Relationship between Geometric and Algebraic Multiplicity
+Raising <InlineMath math="\det A" /> from <InlineMath math="3" /> to <InlineMath math="4" /> and <InlineMath math="5" /> shifts the entire parabola rigidly upward without moving its axis of symmetry at <InlineMath math="t=2" />. The instant the vertex grazes the axis (<InlineMath math="\det A=4" />), the two simple roots fuse into a double root, and lifting it any higher sends both eigenvalues into the complex plane.
 
-Geometric and algebraic multiplicity satisfy the following bound.
+## Concrete Matrix Expansions
 
-For an eigenvalue <InlineMath math="\lambda" /> of <InlineMath math="A \in \mathbb{K}^{n \times n}" />, its geometric and algebraic multiplicities satisfy
-
-<BlockMath math="1 \leq \dim \operatorname{Eig}_A(\lambda) \leq \mu_A(\lambda) \leq n" />
-
-> The geometric multiplicity of every eigenvalue is always less than or equal to its algebraic multiplicity.
-
-The geometric multiplicity **counts independent eigenvectors** in the eigenspace, whereas the algebraic multiplicity counts how many times the root occurs in the characteristic polynomial. Jordan form shows that every independent eigenvector requires at least one Jordan block, so the geometric count cannot exceed the algebraic count.
-
-## Computing Characteristic Polynomials
-
-The definition is applied to concrete matrices now, and the **coefficient identities** serve as checks on the expansion. Follow each determinant step by step, then compare the roots with the trace and the determinant to confirm that the polynomial is correct.
+Now apply the definition to concrete matrices and use the **coefficient identities** as a built-in arithmetic check. Follow each determinant expansion step by step, then verify the roots against the trace and determinant.
 
 ### Third Order Matrix
 
@@ -143,9 +136,9 @@ Its characteristic polynomial is:
 <BlockMath math="= -t^3 + 4t^2 - 4t - 26" />
 </MathContainer>
 
-For <InlineMath math="\mathbb{K} = \mathbb{R}" />, <InlineMath math="\chi_A(t)" /> only has the root <InlineMath math="\lambda_1 \approx -1.8003" /> with algebraic multiplicity <InlineMath math="\mu_A(\lambda_1) = 1" />.
+Over <InlineMath math="\mathbb{R}" />, <InlineMath math="\chi_A(t)" /> has just one real root <InlineMath math="\lambda_1 \approx -1.8003" /> with <InlineMath math="\mu_A(\lambda_1) = 1" />. Over <InlineMath math="\mathbb{C}" />, it splits into three distinct roots, each with algebraic multiplicity <InlineMath math="1" />:
 
-For <InlineMath math="\mathbb{K} = \mathbb{C}" />, <InlineMath math="\chi_A(t)" /> has roots <InlineMath math="\lambda_1 \approx -1.8003" />, <InlineMath math="\lambda_2 \approx 2.9001 + 2.4559i" />, and <InlineMath math="\lambda_3 \approx 2.9001 - 2.4559i" /> with algebraic multiplicities <InlineMath math="\mu_A(\lambda_1) = \mu_A(\lambda_2) = \mu_A(\lambda_3) = 1" /> respectively.
+<BlockMath math="\lambda_1 \approx -1.8003,\qquad \lambda_2 \approx 2.9001 + 2.4559i,\qquad \lambda_3 \approx 2.9001 - 2.4559i" />
 
 The roots pass two useful checks: their sum is the trace, and their product is the determinant.
 
@@ -154,9 +147,9 @@ The roots pass two useful checks: their sum is the trace, and their product is t
 <BlockMath math="\lambda_1\lambda_2\lambda_3=-26=\det(A)" />
 </MathContainer>
 
-### Repeated Eigenvalue in an Upper Triangular Matrix
+### Repeated Diagonal Root
 
-This matrix has the **same diagonal entry twice**, namely <InlineMath math="1" />:
+This upper triangular matrix has the **same diagonal entry twice**, namely <InlineMath math="1" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}" />
 
@@ -168,65 +161,28 @@ Its characteristic polynomial is:
 <BlockMath math="= t^2 - 2 \cdot t + 1" />
 </MathContainer>
 
-This matrix has the root <InlineMath math="\lambda = 1" /> with algebraic multiplicity <InlineMath math="\mu_A(1) = 2" />. <InlineMath math="\lambda = 1" /> is the only eigenvalue of <InlineMath math="A" />.
+This matrix has the single root <InlineMath math="\lambda = 1" /> with algebraic multiplicity <InlineMath math="\mu_A(1) = 2" />.
 
 <BlockMath math="(A-I)\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}2y\\0\end{pmatrix}=0\iff y=0,\qquad E_A(1)=\operatorname{span}\left\{\begin{pmatrix}1\\0\end{pmatrix}\right\}" />
 
 The eigenspace has **dimension <InlineMath math="1" />**, even though the polynomial root occurs twice.
 
-## Characteristic Polynomials of Geometric Transformations
+## Planar Map Polynomials
 
-The calculation now runs on familiar maps of <InlineMath math="\mathbb{R}^2" />, so the algebraic result and its **geometric meaning** appear together. Rotation, reflection, scaling, and shearing each produce a polynomial whose roots describe what that map does to directions.
+Compare four familiar linear maps in <InlineMath math="\mathbb{R}^2" /> side by side so the algebraic formula and its **geometric meaning** stay connected.
 
-### Rotation
+| Transformation | Matrix <InlineMath math="A" /> | Characteristic polynomial <InlineMath math="\chi_A(t)" /> | Eigenvalues and multiplicity |
+|---|---|---|---|
+| Rotation by <InlineMath math="\alpha" /> | <InlineMath math="\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}" /> | <InlineMath math="t^2-2\cos(\alpha)\,t+1" /> | Real only when <InlineMath math="\sin\alpha=0" /> (<InlineMath math="\lambda=\pm 1" />) |
+| Reflection across <InlineMath math="x" />-axis | <InlineMath math="\begin{pmatrix}1&0\\0&-1\end{pmatrix}" /> | <InlineMath math="t^2-1" /> | <InlineMath math="\lambda_1=1" />, <InlineMath math="\lambda_2=-1" />, each multiplicity <InlineMath math="1" /> |
+| Scaling by <InlineMath math="s" /> | <InlineMath math="\begin{pmatrix}s&0\\0&s\end{pmatrix}" /> | <InlineMath math="(s-t)^2=t^2-2st+s^2" /> | <InlineMath math="\lambda=s" /> with <InlineMath math="\mu_A(s)=2" /> |
+| Shear (<InlineMath math="s\neq 0" />) | <InlineMath math="\begin{pmatrix}1&s\\0&1\end{pmatrix}" /> | <InlineMath math="(1-t)^2=t^2-2t+1" /> | <InlineMath math="\lambda=1" /> with <InlineMath math="\mu_A(1)=2" /> |
 
-The rotation is represented by the matrix:
+For a rotation, the discriminant <InlineMath math="-4\sin^2(\alpha)" /> explains why almost no real direction survives. Each rotation parabola hits its lowest point at <InlineMath math="t=\cos\alpha" /> with height
 
-<BlockMath math="A = \begin{pmatrix} \cos(\alpha) & -\sin(\alpha) \\ \sin(\alpha) & \cos(\alpha) \end{pmatrix}" />
+<BlockMath math="\chi_A(\cos\alpha)=1-\cos^2\alpha=\sin^2\alpha" />
 
-Its characteristic polynomial is:
-
-<BlockMath math="\begin{aligned} \chi_A(t) &amp;= (\cos(\alpha) - t)^2 + \sin(\alpha)^2 \\ &amp;= t^2 - 2 \cdot \cos(\alpha) \cdot t + 1 \end{aligned}" />
-
-**Its discriminant** is <InlineMath math="-4\sin^2(\alpha)" />. The roots are real exactly when <InlineMath math="\sin(\alpha)=0" />, so, modulo a full turn, <InlineMath math="\alpha\equiv0" /> or <InlineMath math="\alpha\equiv\pi\pmod{2\pi}" />.
-
-### Reflection
-
-**Reflection across** the <InlineMath math="x" />-axis has the matrix:
-
-<BlockMath math="A = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}" />
-
-Its characteristic polynomial is:
-
-<BlockMath math="\chi_A(t) = (1-t) \cdot (-1-t) = t^2 - 1" />
-
-The eigenvalues are <InlineMath math="\lambda_1 = 1" /> and <InlineMath math="\lambda_2 = -1" /> with <InlineMath math="\mu_A(1) = \mu_A(-1) = 1" />.
-
-### Scaling
-
-**Scaling has** the matrix:
-
-<BlockMath math="A = \begin{pmatrix} s & 0 \\ 0 & s \end{pmatrix}" />
-
-Its characteristic polynomial is:
-
-<BlockMath math="\chi_A(t) = (s-t)^2 = t^2 - 2 \cdot s \cdot t + s^2" />
-
-The eigenvalue is <InlineMath math="\lambda = s" /> with <InlineMath math="\mu_A(s) = 2" />.
-
-### Shearing
-
-**For a shear** with <InlineMath math="s \neq 0" />, the matrix is:
-
-<BlockMath math="A = \begin{pmatrix} 1 & s \\ 0 & 1 \end{pmatrix}" />
-
-Its characteristic polynomial is:
-
-<BlockMath math="\chi_A(t) = (1-t)^2 = t^2 - 2 \cdot t + 1" />
-
-The eigenvalue is <InlineMath math="\lambda = 1" /> with <InlineMath math="\mu_A(1) = 2" />.
-
-Compare the five parabolas below, one for each rotation angle. The lowest point of each sits at <InlineMath math="t=\cos\alpha" /> with value <InlineMath math="1-\cos^2\alpha=\sin^2\alpha" />. Only for <InlineMath math="\alpha=0" /> and <InlineMath math="\alpha=\pi" /> is that value zero, so the parabola touches the <InlineMath math="t" />-axis at <InlineMath math="t=1" /> or <InlineMath math="t=-1" />. For every other angle, the parabola floats above the axis, its roots are complex, and the rotation keeps no direction at all.
+Compare the five parabolas below, one for each rotation angle. Only at <InlineMath math="\alpha=0" /> and <InlineMath math="\alpha=\pi" /> does <InlineMath math="\sin^2\alpha" /> reach zero, letting the curve touch the <InlineMath math="t" />-axis at <InlineMath math="t=1" /> or <InlineMath math="t=-1" />.
 
 <MathVisual
   title={<>Characteristic polynomial of a rotation <InlineMath math="t^2-2t\cos\alpha+1" /></>}
@@ -265,11 +221,17 @@ Compare the five parabolas below, one for each rotation angle. The lowest point 
   }}
 />
 
-## Properties of Similar Matrices
+Only the two outermost parabolas (<InlineMath math="\alpha=0" /> at <InlineMath math="t=1" /> and <InlineMath math="\alpha=\pi" /> at <InlineMath math="t=-1" />) graze the horizontal axis, matching the only planar rotations that preserve a real direction. For <InlineMath math="\alpha=\pi/3" />, <InlineMath math="\pi/2" />, and <InlineMath math="2\pi/3" />, the vertex stays suspended above zero at height <InlineMath math="\sin^2\alpha" />, confirming geometrically that those rotations have no real eigenvectors.
+
+## Invariance Under Similarity
 
 Similar matrices describe the **same linear transformation** in different bases. They therefore have the same characteristic polynomial, eigenvalues, trace, and determinant.
 
-Let <InlineMath math="S \in \mathbb{K}^{n \times n}" /> be invertible and <InlineMath math="B = S^{-1} \cdot A \cdot S" />. Then:
+Let <InlineMath math="S \in \mathbb{K}^{n \times n}" /> be invertible and define the similar matrix:
+
+<BlockMath math="B = S^{-1} \cdot A \cdot S" />
+
+You can then reduce the characteristic polynomial of <InlineMath math="B" /> directly back to <InlineMath math="A" />:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\chi_B(t) \\ &amp;= \det(B - t \cdot I) \\ &amp;= \det(S^{-1} \cdot A \cdot S - t \cdot S^{-1} \cdot I \cdot S) \end{aligned}" />

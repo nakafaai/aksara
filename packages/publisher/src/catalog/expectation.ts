@@ -1,20 +1,18 @@
 import { ContentFamilySchema } from "@nakafa/aksara-contracts/content";
-import {
-  type ContentKey,
-  ContentKeySchema,
-  type PublicPath,
-} from "@nakafa/aksara-contracts/ids";
-import {
-  type AppLocale,
-  type ArtifactLocale,
-  ArtifactLocaleSchema,
+import type { ContentKey, PublicPath } from "@nakafa/aksara-contracts/ids";
+import { ContentKeySchema } from "@nakafa/aksara-contracts/ids";
+import type {
+  AppLocale,
+  ArtifactLocale,
 } from "@nakafa/aksara-contracts/locale";
+import { ArtifactLocaleSchema } from "@nakafa/aksara-contracts/locale";
 import { decodeArticleRegistry } from "@nakafa/aksara-corpus/articles/registry";
 import { decodeMaterialRegistry } from "@nakafa/aksara-corpus/material/registry";
 import { decodePageRegistry } from "@nakafa/aksara-corpus/pages/registry";
 import type { FileSystem, Path } from "effect";
 import { Array as Arr, Effect, Schema } from "effect";
-import { type RouteTransition, RouteTransitionSchema } from "#publisher/routes";
+import type { RouteTransition } from "#publisher/routes";
+import { RouteTransitionSchema } from "#publisher/routes";
 
 const ExpectedCatalogHeadSchema = Schema.Struct({
   artifactLocale: ArtifactLocaleSchema,
@@ -64,13 +62,21 @@ function expectedRoute(route: {
 }
 
 /** Reads every authoritative body source into one independent inventory. */
-export const readContentCatalogExpectation: Effect.Effect<
+export const readContentCatalogExpectation: (
+  checkoutRoot: string
+) => Effect.Effect<
   ContentCatalogExpectation,
   ContentCatalogExpectationError,
   FileSystem.FileSystem | Path.Path
-> = Effect.gen(function* () {
+> = Effect.fn("AksaraPublisher.readContentCatalogExpectation")(function* (
+  checkoutRoot: string
+) {
   const [articles, materials, pages] = yield* Effect.all(
-    [decodeArticleRegistry(), decodeMaterialRegistry(), decodePageRegistry()],
+    [
+      decodeArticleRegistry(),
+      decodeMaterialRegistry({ checkoutRoot }),
+      decodePageRegistry(),
+    ],
     { concurrency: 3 }
   ).pipe(
     Effect.mapError((cause) => new ContentCatalogExpectationError({ cause }))
@@ -115,4 +121,4 @@ export const readContentCatalogExpectation: Effect.Effect<
     routes,
     totalCount: heads.length,
   } satisfies ContentCatalogExpectation;
-}).pipe(Effect.withSpan("AksaraPublisher.readContentCatalogExpectation"));
+});

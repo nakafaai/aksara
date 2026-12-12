@@ -1,6 +1,18 @@
+# Gegeben
+
+Ein Holzwürfel mit der Kantenlänge <InlineMath math="9\text{ cm}" /> wird von einem Zylinder durchbohrt, dessen **Achse durch die Mittelpunkte zweier gegenüberliegender Seiten geht**. Nach dem Bohren **wächst die Oberfläche samt Lochwand um <InlineMath math="40\pi\text{ cm}^2" />**, während der Radius des Lochs nicht angegeben ist.
+
+# Gesucht
+
+Das Volumen des Holzkörpers nach dem Bohren.
+
+# Lösung
+
+> Die quadratische Gleichung für den Radius liefert zwei Lösungen, aber nur die Lösung, bei der das Loch in eine Würfelseite passt, ist brauchbar. Die verworfene Lösung ergibt trotzdem ein positives Volumen, also darfst du die Größenprobe nicht überspringen.
+
 Das Volumen hängt vom Radius des Lochs ab, und dieser Radius steckt in der Angabe zur Oberfläche. Der Plan: Schreib die Änderung der Oberfläche als Gleichung in <InlineMath math="r" />, löse sie, **streich den Radius, bei dem das Loch nicht in den Würfel passt**, und berechne dann das Volumen.
 
-# Die Änderung der Oberfläche
+## Die Änderung der Oberfläche
 
 Der Radius des Lochs sei <InlineMath math="r" /> Zentimeter. Das Bohren verändert die Oberfläche auf zwei Arten. **Zwei Kreise fallen weg** aus zwei Seitenflächen des Würfels, jeder mit dem Flächeninhalt <InlineMath math="\pi r^2" />, und **die Lochwand kommt hinzu**, also der Mantel eines Zylinders mit der Höhe der Würfelkante und dem Flächeninhalt <InlineMath math="2\pi r\times9" />.
 
@@ -12,11 +24,15 @@ r^2-9r+20&=0\\
 
 Die zweite Zeile entsteht, wenn du beide Seiten durch <InlineMath math="-2\pi" /> teilst. Also ist <InlineMath math="r=4" /> oder <InlineMath math="r=5" />.
 
-# Den möglichen Radius wählen
+## Den möglichen Radius wählen
 
 Das Loch muss in eine Seitenfläche des Würfels passen, ein Quadrat mit <InlineMath math="9\text{ cm}" /> mal <InlineMath math="9\text{ cm}" />, also **muss der Durchmesser des Lochs kleiner als <InlineMath math="9\text{ cm}" /> sein**, das heißt <InlineMath math="r<4{,}5" />. Der Radius <InlineMath math="r=5" /> ergibt einen Durchmesser von <InlineMath math="10\text{ cm}" />, breiter als der Würfel selbst, und fällt deshalb weg. Übrig bleibt nur <InlineMath math="r=4" />.
 
-Beachte, dass der gestrichene Radius kein negatives Volumen liefert: <InlineMath math="729-225\pi" /> ist noch positiv, weil <InlineMath math="225\pi<225\times3{,}2=720" /> ist. Dieser Fehler **fällt also nur auf, wenn du prüfst, ob das Loch passt**.
+Beachte, dass der gestrichene Radius kein negatives Volumen liefert: <InlineMath math="729-225\pi" /> ist noch positiv, weil <InlineMath math="225\pi<720" /> ist.
+
+<BlockMath math="225\pi<225\times3{,}2=720" />
+
+Dieser Fehler **fällt also nur auf, wenn du prüfst, ob das Loch passt**.
 
 Die Würfelfläche zeigt den Grund. Der Kreis mit Radius <InlineMath math="4" /> **passt in das Quadrat <InlineMath math="9" /> mal <InlineMath math="9" />**, der Kreis mit Radius <InlineMath math="5" /> ragt über alle vier Seiten hinaus.
 
@@ -43,7 +59,9 @@ Die Würfelfläche zeigt den Grund. Der Kreis mit Radius <InlineMath math="4" />
   }}
 />
 
-# Das Volumen berechnen
+Der Kreis <InlineMath math="r=5" /> ragt an allen vier Seiten aus dem Quadrat heraus. Ein so breites Loch würde also die Kanten des Würfels durchschneiden und wäre kein ganzer Zylinder mehr. **Übrig bleibt nur der Kreis <InlineMath math="r=4" />**, und dieser Radius geht in die Volumenformel ein.
+
+## Das Volumen berechnen
 
 Das Volumen ist **das Würfelvolumen minus das Volumen des entfernten Zylinders**. Der Zylinder ist so hoch wie die Würfelkante, <InlineMath math="9\text{ cm}" />.
 
@@ -52,13 +70,17 @@ V&=9^3-\pi(4)^2(9)\\
 &=729-144\pi
 \end{aligned}" />
 
-Probe: Für <InlineMath math="r=4" /> ist die Änderung der Oberfläche <InlineMath math="-2\pi(16)+18\pi(4)=-32\pi+72\pi=40\pi" />, wie angegeben.
+Probe: Für <InlineMath math="r=4" /> passt die Änderung der Oberfläche zur Angabe.
 
-# Die falschen Antworten
+<BlockMath math="-2\pi(16)+18\pi(4)=-32\pi+72\pi=40\pi" />
+
+## Die falschen Antworten
 
 - <InlineMath math="(729-16\pi)\text{ cm}^3" /> entsteht, wenn du das Zylindervolumen nur als <InlineMath math="\pi r^2" /> schreibst und **vergisst, mit der Höhe zu multiplizieren**, also mit <InlineMath math="9\text{ cm}" />.
 - <InlineMath math="(729-36\pi)\text{ cm}^3" /> entsteht, wenn du <InlineMath math="4" /> für den Durchmesser hältst, sodass der Radius <InlineMath math="2" /> und das Zylindervolumen <InlineMath math="\pi(2)^2(9)" /> wird.
 - <InlineMath math="(729-72\pi)\text{ cm}^3" /> entsteht, wenn du den Flächeninhalt der Lochwand <InlineMath math="2\pi(4)(9)" /> abziehst statt des Zylindervolumens.
 - <InlineMath math="(729-225\pi)\text{ cm}^3" /> verwendet <InlineMath math="r=5" />, aber ein <InlineMath math="10\text{ cm}" /> breites Loch passt nicht in den Würfel.
 
-Das Volumen des Körpers nach dem Bohren ist also <InlineMath math="(729-144\pi)\text{ cm}^3" />.
+# Antwort
+
+**Mit einem Loch vom Radius <InlineMath math="4\text{ cm}" /> beträgt das Volumen des Körpers nach dem Bohren <InlineMath math="(729-144\pi)\text{ cm}^3" />**.

@@ -1,8 +1,22 @@
+# Given
+
+Mr Hadi's home uses solar panels and a battery with a **<InlineMath math="6\text{ kWh}" /> capacity**, a **<InlineMath math="1\text{ kWh}" /> minimum reserve**, and <InlineMath math="1\text{ kWh}" /> stored at 07.00. Hourly panel output and household use are given through 17.00, evening demand from 17.00 to 22.00 is <InlineMath math="11\text{ kWh}" />, and PLN charges <InlineMath math="\text{Rp}1{,}000.00" /> per kWh before 17.00 and <InlineMath math="\text{Rp}2{,}500.00" /> per kWh afterward.
+
+# Asked
+
+The total PLN electricity bill Mr Hadi's family pays for usage from 07.00 to 22.00 on that sunny day.
+
+# Solution
+
+> Surplus solar power above the battery ceiling is lost right away, so apply both the upper capacity cap and the lower reserve floor hour by hour before pricing any grid purchase.
+
 You're looking for the total PLN electricity cost from 07.00 to 22.00. Here's the plan: **follow the battery hour by hour** with the capacity and reserve rules, note the energy bought before 17.00 and after it, then multiply each part by its own tariff.
 
-# The battery hour by hour
+## The battery hour by hour
 
-For each hour, first work out the panel energy minus the energy the house uses. A positive difference is a surplus that goes into the battery. A negative difference is a shortfall taken from the battery. The battery **can only be charged up to its capacity** and **can only be drained down to the reserve**, so what you track is the battery level at the end of each hour.
+For each hour, first work out the panel energy minus the energy the house uses. A positive difference is a surplus that goes into the battery, while a negative difference is a shortfall taken from it.
+
+The battery **can only be charged up to its capacity** and **can only be drained down to the reserve**, so what you track is the battery level at the end of each hour.
 
 | Hour | Panel minus use (kWh) | Battery at end of hour (kWh) | Wasted (kWh) | Bought from PLN (kWh) |
 | :---: | :---: | :---: | :---: | :---: |
@@ -33,7 +47,9 @@ The battery chart below shows two key things. The battery line **sits on the cap
   valueLabel="Energy (kWh)"
 />
 
-# The evening demand
+Reading the flat plateau at <InlineMath math="6\text{ kWh}" /> and the drop to <InlineMath math="4\text{ kWh}" /> by 17.00 shows that only <InlineMath math="3\text{ kWh}" /> above the reserve line remains for the evening.
+
+## The evening demand
 
 At 17.00 the battery holds <InlineMath math="4\text{ kWh}" />. Of that, **only the part above the reserve may be used**.
 
@@ -42,7 +58,7 @@ At 17.00 the battery holds <InlineMath math="4\text{ kWh}" />. Of that, **only t
 \text{energy bought in the evening} &= 11-3=8\text{ kWh}
 \end{aligned}" />
 
-# The total cost
+## The total cost
 
 The energy bought before 17.00 is <InlineMath math="1\text{ kWh}" /> at the daytime tariff, and **the evening energy uses the higher tariff**.
 
@@ -51,15 +67,17 @@ The energy bought before 17.00 is <InlineMath math="1\text{ kWh}" /> at the dayt
 &= \text{Rp}1{,}000+\text{Rp}20{,}000=\text{Rp}21{,}000
 \end{aligned}" />
 
-# Checking with an energy balance
+## Checking with an energy balance
 
 Energy in has to equal energy out. In: the panel's <InlineMath math="30\text{ kWh}" />, PLN's <InlineMath math="9\text{ kWh}" />, and the battery's starting <InlineMath math="1\text{ kWh}" />. Out: the house's use of <InlineMath math="18+11=29\text{ kWh}" />, the wasted <InlineMath math="10\text{ kWh}" />, and the battery's final <InlineMath math="1\text{ kWh}" />. Both sides come to <InlineMath math="40\text{ kWh}" />, so **the hour-by-hour work is consistent**.
 
-# The wrong options
+## The wrong options
 
 - <InlineMath math="\text{Rp}1{,}000.00" /> comes from ignoring the <InlineMath math="6\text{ kWh}" /> capacity. The battery would seem to hold <InlineMath math="14\text{ kWh}" /> at 17.00, but **the midday surplus doesn't fit and is wasted**.
 - <InlineMath math="\text{Rp}17{,}500.00" /> comes from letting the battery run empty. The morning purchase disappears and the evening purchase becomes <InlineMath math="7\text{ kWh}" />.
 - <InlineMath math="\text{Rp}20{,}000.00" /> forgets to pay for the <InlineMath math="1\text{ kWh}" /> bought at 07.00-08.00.
 - <InlineMath math="\text{Rp}22{,}500.00" /> charges all <InlineMath math="9\text{ kWh}" /> at the evening tariff, including the energy bought in the morning.
 
-So Mr Hadi's family pays <InlineMath math="\text{Rp}21{,}000.00" /> in total for PLN electricity that day.
+# Answer
+
+**Mr Hadi's family pays <InlineMath math="\text{Rp}21{,}000.00" /> in total for PLN electricity on that day**.

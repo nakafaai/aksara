@@ -1,26 +1,57 @@
-# Hydrogen gives electrons away, so its electrode is the negative terminal
+# Given
 
-Hydrogen is oxidised, so its electrode releases electrons into the wire and **is the negative terminal**. Each hydrogen molecule gives two electrons and each oxygen molecule takes four, so the cell uses twice as much hydrogen as oxygen by volume. The overall change is hydrogen burning to water.
+An alkaline hydrogen-oxygen fuel cell runs at a **steady current of <InlineMath math="0.250\text{ A}" />**. Its cartridge holds **<InlineMath math="6.00\text{ dm}^3" /> of hydrogen** at room conditions, and it takes oxygen from **air that is <InlineMath math="20\%" /> oxygen** by volume. The Faraday constant is <InlineMath math="96\,500\text{ C mol}^{-1}" />, the molar volume is <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />, and water has <InlineMath math="M_r=18" />.
 
-<Chart
-  title={<>Gas used for <InlineMath math="0.20\text{ mol}" /> of electrons</>}
-  description={<>The cell uses <InlineMath math="2.4\text{ dm}^3" /> of hydrogen and <InlineMath math="1.2\text{ dm}^3" /> of oxygen.</>}
-  bars="apart"
-  categories={["Hydrogen", "Oxygen"]}
-  series={[
-    { label: "Volume", mark: "bar", values: [2.4, 1.2] },
-  ]}
-  valueLabel="Volume (dm³)"
-/>
+# Asked
+
+How long one cartridge lasts, the volume of air the cell uses in that time, and the mass of water produced overall.
+
+# Solution
+
+Think of a car with a full tank on a long, steady drive. The size of the tank and the steady pace decide **how long the trip lasts**. Here the hydrogen is the tank, the current is the pace, and the oxygen comes mixed into air like juice diluted with water.
+
+> The electrons that leave the hydrogen are the same electrons that reach the oxygen, so one electron count settles the time, the air and the water.
+
+## One electron count for the whole cell
+
+The cartridge holds <InlineMath math="0.250\text{ mol}" /> of hydrogen, and **each hydrogen molecule releases two electrons**, so <InlineMath math="0.500\text{ mol}" /> of electrons pass. The positive terminal takes the same electrons at four per oxygen molecule, which uses <InlineMath math="0.125\text{ mol}" /> or <InlineMath math="3.00\text{ dm}^3" /> of oxygen.
+
+The working below turns that electron count into the running time, the air drawn in and the water left.
 
 <BlockMath math="\begin{aligned}
-e^-&=\tfrac{19\,300}{96\,500}=0.20\text{ mol}\\
-\text{H}_2&=\tfrac{0.20}{2}=0.10\text{ mol}=2.4\text{ dm}^3,\quad\text{O}_2=\tfrac{0.20}{4}=0.050\text{ mol}=1.2\text{ dm}^3\\
-2\text{H}_2+\text{O}_2&\rightarrow2\text{H}_2\text{O}\Rightarrow0.10\text{ mol}=1.8\text{ g}
+t&=\tfrac{2\times0.250\times96\,500}{0.250}=193\,000\text{ s}=53.6\text{ h}\\
+5\times V(\text{O}_2)&=5\times\tfrac{0.500}{4}\times24=15.0\text{ dm}^3,\quad m(\text{H}_2\text{O})=(0.500-0.250)\times18=4.50\text{ g}
 \end{aligned}" />
 
-# Why the other options are wrong
+At **<InlineMath math="0.250\text{ C}" /> every second**, the charge lasts <InlineMath math="193\,000\text{ s}" />, about <InlineMath math="53.6\text{ h}" />. Air is only one fifth oxygen, so the cell draws in five times the oxygen volume, <InlineMath math="15.0\text{ dm}^3" /> of air.
 
-- The positive terminal is where oxygen takes electrons. **Hydrogen gives electrons, which makes its terminal negative**.
-- Equal volumes ignore that oxygen takes four electrons for every two that hydrogen gives.
-- <InlineMath math="4.8\text{ dm}^3" /> gives each hydrogen molecule one electron, but the half-equation shows two.
+## Water made and water used
+
+The negative terminal makes two water molecules per hydrogen molecule, but the positive terminal **uses up two water molecules** for every oxygen molecule. The chart compares the water at each terminal. Look at the bar for what is left over.
+
+<Chart
+  title={<>Water on each side of the cell</>}
+  description={<>The negative terminal makes twice the water the positive terminal consumes, so half of it is left.</>}
+  bars="apart"
+  categories={["Made at the negative terminal", "Used at the positive terminal", "Left over"]}
+  series={[
+    { label: "Water", mark: "bar", values: [9.0, 4.5, 4.5] },
+  ]}
+  valueLabel="Mass of water (g)"
+/>
+
+The negative terminal makes <InlineMath math="9.00\text{ g}" />, the positive terminal uses <InlineMath math="4.50\text{ g}" />, and **<InlineMath math="4.50\text{ g}" /> of water** is left. Adding the two half-equations so that the electrons cancel gives the overall reaction.
+
+<BlockMath math="2\text{H}_2+\text{O}_2\rightarrow2\text{H}_2\text{O}" />
+
+One water molecule forms for each hydrogen molecule, so <InlineMath math="0.250\text{ mol}" /> of hydrogen gives <InlineMath math="0.250\text{ mol}" /> of water, the same <InlineMath math="4.50\text{ g}" />.
+
+## Rows that miscount the electrons or the air
+
+- The <InlineMath math="26.8\text{ h}" /> row gives each hydrogen molecule **one electron instead of two**, which halves the charge.
+- The <InlineMath math="3.00\text{ dm}^3" /> row is the volume of pure oxygen, not of the air that carries it.
+- The <InlineMath math="9.00\text{ g}" /> row counts only the water made at the negative terminal and forgets the water used at the positive terminal.
+
+# Answer
+
+One cartridge lasts **about <InlineMath math="53.6\text{ h}" />**, the cell uses **<InlineMath math="15.0\text{ dm}^3" /> of air**, and **<InlineMath math="4.50\text{ g}" /> of water** forms overall.

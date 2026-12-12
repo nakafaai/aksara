@@ -1,10 +1,20 @@
-Gesucht ist die kleinste Absenkung durch das Wehr, die den Wasserstand die ganze Zeit unter <InlineMath math="300\text{ cm}" /> hält. Der Plan: Rechne den Teil aus, der nicht von <InlineMath math="g" /> abhängt, **schreib den Höchststand als Formel** in <InlineMath math="g" /> und suche dann die kleinste ganze Zahl, die diesen Höchststand unter <InlineMath math="300" /> hält.
+# Gegeben
 
-# Der Teil ohne Wehr
+Regenverlauf und Startstand von <InlineMath math="140\text{ cm}" /> bleiben unverändert, sodass **das Wehr weiterhin um 08.40 Uhr bei <InlineMath math="250\text{ cm}" /> öffnet**. Solange es offen ist, zieht es eine positive ganze Zahl **<InlineMath math="g\text{ cm}" /> pro Stunde** ab, und der Pegel muss stets unter **<InlineMath math="300\text{ cm}" />** bleiben.
+
+# Gesucht
+
+Wie groß ist die kleinste positive ganze Zahl <InlineMath math="g" /> in cm pro Stunde, damit der Status Awas zwischen 06.00 und 14.00 Uhr nie erreicht wird?
+
+# Lösung
+
+> Stelle den Höchststand um 11.00 Uhr ab dem Öffnen des Wehrs um 08.40 Uhr als lineare Formel in <InlineMath math="g" /> dar und wähle die kleinste ganze Zahl, die diesen Gipfel streng unter <InlineMath math="300\text{ cm}" /> hält.
+
+## Der Teil ohne Wehr
 
 Der Regen kommt <InlineMath math="2" /> Stunden später an, also sind die stündlichen Änderungen ab 06.00 Uhr <InlineMath math="+40" />, <InlineMath math="+30" />, <InlineMath math="+60" />, <InlineMath math="+90" />, <InlineMath math="+50" />, <InlineMath math="+20" />, <InlineMath math="+10" /> und <InlineMath math="-10" /> cm. Um 08.00 Uhr steht das Wasser bei <InlineMath math="210\text{ cm}" /> und erreicht um 08.40 Uhr <InlineMath math="250\text{ cm}" />. **Bis 08.40 Uhr spielt der Wert von <InlineMath math="g" /> keine Rolle**, denn erst dann öffnet das Wehr.
 
-# Der Höchststand als Formel
+## Der Höchststand als Formel
 
 Nach 08.40 Uhr sinkt jede Rate um <InlineMath math="g" />. Mit <InlineMath math="g=30" /> wird Awas noch erreicht, das gesuchte <InlineMath math="g" /> ist also größer als <InlineMath math="30" />. Für <InlineMath math="g" /> zwischen <InlineMath math="20" /> und <InlineMath math="50" /> steigt das Wasser von 10.00 Uhr bis 11.00 Uhr noch, weil <InlineMath math="50-g>0" />, und fällt von 11.00 Uhr bis 12.00 Uhr, weil <InlineMath math="20-g<0" />. Also **liegt der Höchststand um 11.00 Uhr**.
 
@@ -16,7 +26,7 @@ P &= 250+(60-g)\cdot\frac{20}{60}+(90-g)+(50-g) \\
 
 Der Term <InlineMath math="(60-g)\cdot\frac{20}{60}" /> ist der Anstieg von 08.40 Uhr bis 09.00 Uhr, der nur <InlineMath math="20" /> Minuten dauert.
 
-# Die Bedingung gegen Awas
+## Die Bedingung gegen Awas
 
 Awas beginnt bei <InlineMath math="300\text{ cm}" />, also **muss der Höchststand kleiner als <InlineMath math="300" /> sein, nicht gleich**.
 
@@ -43,12 +53,23 @@ Das Diagramm vergleicht den Wasserstand für beide Werte von <InlineMath math="g
   valueLabel="Wasserstand (cm)"
 />
 
-# Probe an den Werten neben der Grenze
+Um 11.00 Uhr klettert die Linie für <InlineMath math="g=47" /> mit <InlineMath math="300{,}3\text{ cm}" /> knapp über die <InlineMath math="300\text{ cm}" />-Marke, während <InlineMath math="g=48" /> bei <InlineMath math="298\text{ cm}" /> umkehrt und sicher darunter bleibt.
 
-Für <InlineMath math="g=48" /> liegt der Höchststand bei <InlineMath math="250+4+42+2=298\text{ cm}" />, unter <InlineMath math="300" />. Nach 11.00 Uhr fällt das Wasser, und falls es bis <InlineMath math="250\text{ cm}" /> sinkt, bleibt es dort stehen, also **wird der Höchststand von <InlineMath math="298\text{ cm}" /> nicht mehr überschritten**. Für <InlineMath math="g=47" /> liegt der Höchststand bei <InlineMath math="250+\frac{13}{3}+43+3=300\frac13\text{ cm}" />, Awas wird also erreicht.
+## Probe an den Werten neben der Grenze
 
-# Typische Fehler
+Vergleiche die Höchststände um 11.00 Uhr für <InlineMath math="g=48" /> und <InlineMath math="g=47" /> direkt miteinander.
+
+<BlockMath math="\begin{aligned}
+g=48 &: 250+4+42+2=298\text{ cm}<300\text{ cm} \\
+g=47 &: 250+\frac{13}{3}+43+3=300\frac13\text{ cm}\ge300\text{ cm}
+\end{aligned}" />
+
+Für <InlineMath math="g=48" /> fällt das Wasser nach 11.00 Uhr ab und bleibt höchstens bei <InlineMath math="250\text{ cm}" /> stehen, also **wird der Höchststand von <InlineMath math="298\text{ cm}" /> nicht mehr überschritten**, während <InlineMath math="g=47" /> bereits Awas auslöst.
+
+## Typische Fehler
 
 Legst du den Höchststand auf 10.00 Uhr, **vergisst du den Anstieg von 10.00 Uhr bis 11.00 Uhr** und bekommst einen zu kleinen Wert, nämlich <InlineMath math="46" />. Rundest du <InlineMath math="47\frac17" /> auf <InlineMath math="47" /> ab, liegt der Höchststand bei <InlineMath math="300\frac13\text{ cm}" />.
 
-Der kleinste Wert von <InlineMath math="g" /> ist also <InlineMath math="48" /> cm pro Stunde.
+# Antwort
+
+Der kleinste Wert von <InlineMath math="g" />, der den Status Awas verhindert, beträgt **<InlineMath math="48" /> cm pro Stunde**.

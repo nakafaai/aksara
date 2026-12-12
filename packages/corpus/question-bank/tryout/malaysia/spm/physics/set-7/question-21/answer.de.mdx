@@ -1,0 +1,77 @@
+# Gegeben
+
+Jolle und Crew haben eine **Gesamtmasse von <InlineMath math="200\text{ kg}" />**. Der Wind drückt mit <InlineMath math="400\text{ N}" /> **senkrecht auf das Segel**, und der Kiel verhindert seitliches Abrutschen. Bei <InlineMath math="30^\circ" /> zwischen Segel und Fahrtrichtung fährt die Jolle **gleichmäßig mit <InlineMath math="3{,}0\text{ m s}^{-1}" />**, und der Wasserwiderstand ist **proportional zum Quadrat der Geschwindigkeit**.
+
+Dann wird das Segel auf <InlineMath math="50^\circ" /> gefiert, und der Kiel hält eine **Seitenkraft von höchstens <InlineMath math="360\text{ N}" />** aus.
+
+# Gesucht
+
+Die Beschleunigung direkt nach dem Fieren, die Geschwindigkeit, mit der die Jolle schließlich gleichmäßig fährt, und der kleinste Segelwinkel, den der Kiel zulässt.
+
+# Lösung
+
+Schieb einen Einkaufswagen schräg von der Seite, und nur ein Teil deines Schubs rollt ihn nach vorn, der Rest drückt bloß seitlich auf die Räder. Der Wind am Segel teilt sich genauso auf, in **Vortrieb und Seitendruck**, und den Seitendruck muss der Kiel halten.
+
+> Der Wasserwiderstand hängt vom Tempo ab, und das Tempo kann nicht sprunghaft wechseln, also wirkt direkt nach einer Änderung des Vortriebs noch der alte Widerstand.
+
+## Die Windkraft zerlegen
+
+Bei <InlineMath math="30^\circ" /> Segelwinkel zeigt die Windkraft <InlineMath math="60^\circ" /> von der Fahrtrichtung weg. Zerlege sie **längs und quer zur Fahrtrichtung**:
+
+<BlockMath math="\begin{aligned}
+F_{\text{vor}}&=400\sin30^\circ=200\text{ N}\\
+F_{\text{seit}}&=400\cos30^\circ=346\text{ N}
+\end{aligned}" />
+
+Bei **gleichmäßiger Fahrt bleibt keine Kraft übrig**, also bremst das Wasser bei <InlineMath math="3{,}0\text{ m s}^{-1}" /> mit genau <InlineMath math="200\text{ N}" />. Damit liegt die Konstante in <InlineMath math="F=kv^2" /> fest:
+
+<BlockMath math="k=\frac{200}{3{,}0^2}=22{,}2\text{ N s}^2\text{ m}^{-2}" />
+
+## Der erste Moment nach dem Fieren
+
+Das Fieren hebt den Vortrieb sofort an, aber die Jolle fährt noch <InlineMath math="3{,}0\text{ m s}^{-1}" />. Also **bremst das Wasser noch mit den alten <InlineMath math="200\text{ N}" />**, und nur der Überschuss beschleunigt:
+
+<BlockMath math="\begin{aligned}
+F_{\text{vor}}&=400\sin50^\circ=306\text{ N}\\
+a&=\frac{306-200}{200}=0{,}53\text{ m s}^{-2}
+\end{aligned}" />
+
+## Die neue gleichmäßige Fahrt
+
+Die Jolle wird schneller, bis der Widerstand **auf den neuen Vortrieb angewachsen ist**, also auf <InlineMath math="306\text{ N}" />. Weil der Widerstand mit <InlineMath math="v^2" /> wächst, steigt das Tempo nur mit der Wurzel der Kraft:
+
+<BlockMath math="v=\sqrt{\frac{306}{22{,}2}}=3{,}7\text{ m s}^{-1}" />
+
+## Der engste Winkel für den Kiel
+
+Das Diagramm unten zeigt Vortrieb und Seitendruck über dem Segelwinkel, die Grenze des Kiels als waagerechte Linie. Achte auf den Winkel, bei dem der Seitendruck diese Linie trifft.
+
+<Chart
+  title={<>Vortrieb und Seitendruck beim Fieren des Segels</>}
+  description={<>Bei <InlineMath math="26^\circ" /> erreicht der Seitendruck die <InlineMath math="360\text{ N}" />, die der Kiel halten kann. Das Fieren von <InlineMath math="30^\circ" /> auf <InlineMath math="50^\circ" /> hebt den Vortrieb von <InlineMath math="200\text{ N}" /> auf <InlineMath math="306\text{ N}" />.</>}
+  categories={["20°", "26°", "30°", "40°", "50°", "60°"]}
+  series={[
+    { label: "Vortrieb", mark: "line", values: [136.8, 175.3, 200.0, 257.1, 306.4, 346.4] },
+    { label: "Seitendruck", mark: "line", values: [375.9, 359.5, 346.4, 306.4, 257.1, 200.0] },
+    { label: "Grenze des Kiels", mark: "line", values: [360, 360, 360, 360, 360, 360] },
+  ]}
+  valueLabel="Kraft (N)"
+/>
+
+Holst du das Segel dichter, **kippt mehr von der Windkraft zur Seite**. Der Seitendruck trifft die Linie bei <InlineMath math="360\text{ N}" /> nahe <InlineMath math="26^\circ" />, und ein engerer Winkel ließe die Jolle seitlich rutschen. Die Grenze folgt aus dem Seitenanteil:
+
+<BlockMath math="\begin{aligned}
+400\cos\alpha&\le360\\
+\cos\alpha&\le0{,}90\\
+\alpha&\ge25{,}8^\circ\approx26^\circ
+\end{aligned}" />
+
+## Antworten mit falsch gelesenen Segelkräften
+
+- Eine Beschleunigung von <InlineMath math="1{,}5\text{ m s}^{-2}" /> teilt die ganzen <InlineMath math="306\text{ N}" /> durch die Masse, als würde **das Wasser plötzlich nicht mehr bremsen**.
+- Eine Endgeschwindigkeit von <InlineMath math="4{,}6\text{ m s}^{-1}" /> rechnet das Tempo im Verhältnis der Kräfte hoch, was nur zu einem Widerstand proportional zu <InlineMath math="v" /> passt.
+- Ein Winkel von <InlineMath math="64^\circ" /> schreibt den Seitendruck als <InlineMath math="400\sin\alpha" />, doch dort erreicht der Vortrieb die <InlineMath math="360\text{ N}" />.
+
+# Antwort
+
+Direkt nach dem Fieren beschleunigt die Jolle mit **<InlineMath math="0{,}53\text{ m s}^{-2}" />, sie pendelt sich bei <InlineMath math="3{,}7\text{ m s}^{-1}" /> ein, und der Kiel erlaubt einen Segelwinkel von mindestens <InlineMath math="26^\circ" />**.

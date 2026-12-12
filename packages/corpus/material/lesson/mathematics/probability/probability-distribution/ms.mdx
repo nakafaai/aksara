@@ -7,58 +7,45 @@ export const metadata = {
   subject: "Kebarangkalian",
 };
 
-## Nilai yang Mungkin dan Kebarangkaliannya
+## Nilai Rawak dan Ruang Sampel
 
-Taburan kebarangkalian menyenaraikan nilai yang mungkin bagi satu kuantiti rawak dan <Highlight>memberikan satu kebarangkalian kepada setiap nilai</Highlight>. Untuk sebiji dadu, kuantiti itu mungkin nombor yang muncul. Untuk dua biji dadu, kuantiti itu mungkin hasil tambahnya. Taburan itu memberitahu kita nilai mana yang mungkin dan sejauh mana setiap satu berkemungkinan berlaku.
+Taburan kebarangkalian menyenaraikan nilai yang mungkin bagi satu kuantiti rawak dan <Highlight>memberikan satu kebarangkalian kepada setiap nilai</Highlight>. Untuk sebiji dadu, kuantiti itu boleh jadi nombor yang muncul. Untuk dua biji dadu, kuantiti itu boleh jadi hasil tambahnya, supaya kamu terus nampak jumlah yang paling kerap berlaku.
 
-## Ruang Sampel bagi Semua Kesudahan yang Mungkin
-
-Ruang sampel ialah set **setiap kesudahan asas** yang _boleh_ berlaku dalam satu eksperimen. Kita menulisnya dengan simbol <InlineMath math="\Omega" /> (Omega).
-
-Untuk satu lambungan dadu biasa yang ada <InlineMath math="6" /> sisi, kesudahan yang mungkin ialah <InlineMath math="1, 2, 3, 4, 5," /> dan <InlineMath math="6" />. Bersama-sama, kesudahan itu membentuk ruang sampel:
+Setiap kiraan bermula dengan ruang sampel, iaitu set **setiap kesudahan asas** yang _boleh_ berlaku dalam satu eksperimen, ditulis dengan simbol <InlineMath math="\Omega" /> (Omega). Bagi satu lambungan dadu biasa bersisi <InlineMath math="6" />, keenam-enam kesudahan yang mungkin membentuk ruang sampel:
 
 <BlockMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />
 
-Semuanya ada <InlineMath math="6" /> kesudahan yang mungkin di sini.
-## Peristiwa dan Kebarangkaliannya
+Semuanya ada <InlineMath math="6" /> kesudahan asas dalam ruang sampel ini.
 
-Peristiwa ialah **set kesudahan yang memenuhi satu syarat**. Kebarangkaliannya ialah hasil tambah kebarangkalian kesudahan-kesudahan itu. Apabila semua kesudahan asas sama boleh jadi, bahagikan bilangan kesudahan yang dikehendaki dengan jumlah bilangan kesudahan.
-### Peristiwa
+## Peristiwa dan Syarat Taburan
 
-Peristiwa ialah subset ruang sampel yang mengandungi kesudahan yang memenuhi syarat yang kita minati.
+Peristiwa menghimpunkan **kesudahan yang memenuhi satu syarat**. Kalau semua kesudahan sama mungkin, bahagikan bilangan yang memenuhi syarat dengan jumlah semua kesudahan, kemudian gunakan kebarangkalian itu untuk menyemak taburan.
 
-**Contoh**:
+### Mengira Kebarangkalian
 
-Untuk eksperimen dadu (<InlineMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />), pertimbangkan peristiwa "keputusannya genap." Kesudahan genap ialah <InlineMath math="2, 4," /> dan <InlineMath math="6" />, jadi peristiwa <InlineMath math="A" /> ialah:
+Peristiwa ialah subset ruang sampel yang mengandungi kesudahan yang memenuhi syarat tertentu. Untuk eksperimen sebiji dadu (<InlineMath math="\Omega = \{1, 2, 3, 4, 5, 6\}" />), peristiwa "keputusannya genap" mengumpul nombor <InlineMath math="2" />, <InlineMath math="4" />, dan <InlineMath math="6" />:
 
 <BlockMath math="A = \{2, 4, 6\}" />
 
-Ada <InlineMath math="3" /> kesudahan dalam peristiwa <InlineMath math="A" /> ini.
+Apabila semua kesudahan asas **sama boleh jadi**, kamu mengira kebarangkalian peristiwa dengan membahagikan bilangan kesudahan dalam peristiwa itu dengan jumlah bilangan kesudahan dalam ruang sampel:
 
-### Mengira Kebarangkalian Satu Peristiwa
+<MathContainer>
+  <BlockMath math="P(\text{Peristiwa}) = \frac{\text{Bilangan kesudahan dalam peristiwa itu}}{\text{Jumlah bilangan kesudahan dalam ruang sampel}}" />
+  <BlockMath math="P(A) = \frac{|A|}{|\Omega|}" />
+</MathContainer>
 
-Kebarangkalian mengukur **sejauh mana satu peristiwa berkemungkinan** berlaku.
-
-Apabila semua kesudahan asas sama boleh jadi, kebarangkalian ialah bilangan kesudahan yang dikehendaki dibahagi dengan jumlah bilangan kesudahan:
-
-<BlockMath math="P(\text{Peristiwa}) = \frac{\text{Bilangan kesudahan dalam peristiwa itu}}{\text{Jumlah bilangan kesudahan dalam ruang sampel}}" />
-
-Dengan simbol daripada contoh kita:
-
-<BlockMath math="P(A) = \frac{|A|}{|\Omega|}" />
-
-Di sini:
+Bagi contoh dadu tadi:
 
 - <InlineMath math="|A|" /> ialah bilangan kesudahan dalam peristiwa <InlineMath math="A" />, iaitu <InlineMath math="3" />.
-- <InlineMath math="|\Omega|" /> ialah jumlah bilangan kesudahan dalam ruang
-  sampel, iaitu <InlineMath math="6" />.
+- <InlineMath math="|\Omega|" /> ialah jumlah bilangan kesudahan dalam ruang sampel, iaitu <InlineMath math="6" />.
 
-Jadi kebarangkalian peristiwa "mendapat nombor genap" (peristiwa <InlineMath math="A" />) ialah:
+Jadi, kebarangkalian mendapat nombor genap ialah:
 
 <BlockMath math="P(A) = \frac{3}{6} = \frac{1}{2}" />
 
-Jadi peristiwa itu ada kebarangkalian <InlineMath math="1/2" />, atau <InlineMath math="50\%" />.
-## Peraturan bagi Taburan Kebarangkalian
+Dengan kata lain, peristiwa <InlineMath math="A" /> ada kebarangkalian <InlineMath math="\frac{1}{2}" />, atau <InlineMath math="50\%" />.
+
+### Dua Syarat Taburan
 
 Taburan kebarangkalian sah apabila kedua-dua peraturan ini benar untuk setiap nilai yang mungkin bagi pemboleh ubah rawak itu. Dua syarat ini memastikan kebarangkalian yang disenaraikan **bertambah menjadi gambaran lengkap** bagi semua kesudahan.
 
@@ -69,7 +56,14 @@ Taburan kebarangkalian sah apabila kedua-dua peraturan ini benar untuk setiap ni
 2.  Kebarangkalian semua nilai yang mungkin bertambah tepat menjadi <InlineMath math="1" />.
 
     <BlockMath math="\sum_{x \in \Omega} P(x) = 1" />
-## Melambung Sebiji Dadu
+
+> Tiada kebarangkalian yang bernilai negatif atau melebihi satu. Kalau jumlah semua baris dalam jadual kamu tidak tepat satu, bermakna ada kesudahan yang tertinggal atau terkira dua kali.
+
+## Taburan Satu dan Dua Dadu
+
+Bentuk taburan kebarangkalian berubah ketara apabila kamu beralih daripada sebiji dadu kepada hasil tambah dua biji dadu. Perbandingan ini menunjukkan beza antara **taburan seragam** sebiji dadu dengan taburan memuncak bagi dua biji dadu.
+
+### Taburan Sebiji Dadu
 
 Untuk sebiji dadu adil, setiap muka ada **kebarangkalian yang sama**. Taburannya ialah:
 
@@ -82,31 +76,23 @@ Untuk sebiji dadu adil, setiap muka ada **kebarangkalian yang sama**. Taburannya
 | <InlineMath math="5" />         | <InlineMath math="1/6" />              |
 | <InlineMath math="6" />         | <InlineMath math="1/6" />              |
 
-Mengapa semuanya <InlineMath math="1/6" />?
+Dadu itu ada <InlineMath math="6" /> muka yang sama boleh jadi, jadi setiap muka ada kebarangkalian <InlineMath math="\frac{1}{6}" />. Hasil tambah keenam-enam muka itu memenuhi syarat kedua:
 
-Dadu itu ada <InlineMath math="6" /> muka yang sama boleh jadi, jadi setiap muka ada kebarangkalian <InlineMath math="1/6" />. Hasil tambahnya <InlineMath math="1/6 + 1/6 + 1/6 + 1/6 + 1/6 + 1/6 = 6/6 = 1" />, seperti yang dikehendaki.
-## Melambung Dua Biji Dadu
+<BlockMath math="\frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} + \frac{1}{6} = \frac{6}{6} = 1" />
 
-Sekarang lambung **sebiji dadu merah dan sebiji dadu putih**. Apabila keputusannya disenaraikan sebagai pasangan tertib, terhasil <InlineMath math="36" /> kesudahan yang mungkin.
+### Jumlah Dua Biji Dadu
 
-Mengapa <InlineMath math="36" />?
+Sekarang lambung **sebiji dadu merah dan sebiji dadu putih**. Dadu merah ada <InlineMath math="6" /> kemungkinan dan dadu putih ada <InlineMath math="6" /> kemungkinan, jadi terbentuk <InlineMath math="6 \times 6 = 36" /> pasangan tertib.
 
-Dadu merah ada <InlineMath math="6" /> kemungkinan dan dadu putih ada <InlineMath math="6" /> kemungkinan, jadi terdapat <InlineMath math="6 \times 6 = 36" /> pasangan tertib.
-
-Pasangan yang terhasil boleh ditulis seperti ini:
+Beberapa pasangan pertama dan terakhir ditulis begini:
 
 - Dadu merah <InlineMath math="1" />, dadu putih <InlineMath math="1" /> memberikan <InlineMath math="(1, 1)" />.
 - Dadu merah <InlineMath math="1" />, dadu putih <InlineMath math="2" /> memberikan <InlineMath math="(1, 2)" />.
-- ... dan seterusnya sehingga ...
-- Dadu merah <InlineMath math="6" />, dadu putih <InlineMath math="6" /> memberikan <InlineMath math="(6, 6)" />.
+- Pasangan seterusnya mengikut susunan yang sama sehingga dadu merah <InlineMath math="6" /> dan dadu putih <InlineMath math="6" /> yang memberikan <InlineMath math="(6, 6)" />.
 
-Oleh sebab dadu itu adil dan tak bersandar, setiap pasangan tertib ada kebarangkalian <InlineMath math="1/36" />.
+Kerana kedua-dua dadu itu adil dan tak bersandar, setiap pasangan tertib ada kebarangkalian <InlineMath math="\frac{1}{36}" />. Warna dadu yang berbeza menjadikan <InlineMath math="3" /> merah dengan <InlineMath math="2" /> putih berlainan daripada <InlineMath math="2" /> merah dengan <InlineMath math="3" /> putih, maka <InlineMath math="(1, 2)" /> dan <InlineMath math="(2, 1)" /> ialah dua pasangan berasingan.
 
-**Bezakan <InlineMath math="(1, 2)" /> daripada <InlineMath math="(2, 1)" />**
-
-Oleh sebab dadu itu berlainan warna, <InlineMath math="3" /> merah dengan <InlineMath math="2" /> putih berbeza daripada <InlineMath math="2" /> merah dengan <InlineMath math="3" /> putih. Tertib itu merekodkan dadu mana yang menghasilkan setiap nombor.
-
-Setiap satu daripada <InlineMath math="36" /> titik ialah satu pasangan tertib (merah, putih). Enam pasangan pada garis <InlineMath math="\text{merah} + \text{putih} = 7" /> menjadikan <InlineMath math="7" /> hasil tambah yang paling berkemungkinan, dengan kebarangkalian <InlineMath math="\tfrac{6}{36} = \tfrac16" />.
+Pada grid di bawah, setiap satu daripada <InlineMath math="36" /> titik ialah satu pasangan tertib (merah, putih), dengan enam pasangan berjumlah <InlineMath math="7" /> ditanda sepanjang pepenjuru <InlineMath math="x + y = 7" />.
 
 <MathVisual
   title={<><InlineMath math="36" /> kesudahan dua biji dadu</>}
@@ -163,7 +149,7 @@ Setiap satu daripada <InlineMath math="36" /> titik ialah satu pasangan tertib (
   }}
 />
 
-Kalau pemboleh ubah rawak itu ialah _hasil tambah_ dua biji dadu, nilai terkecilnya <InlineMath math="1+1=2" /> dan nilai terbesarnya <InlineMath math="6+6=12" />. Hasil tambah yang berbeza mengandungi **bilangan pasangan tertib yang berbeza**, jadi kebarangkaliannya juga berbeza:
+Pepenjuru terpanjang pada grid itu melalui <InlineMath math="6" /> titik, menjadikan <InlineMath math="7" /> hasil tambah paling berkemungkinan dengan kebarangkalian <InlineMath math="\frac{6}{36}" /> atau <InlineMath math="\frac{1}{6}" />. Kalau pemboleh ubah rawak ialah _hasil tambah_ dua biji dadu, nilainya bermula daripada <InlineMath math="1+1=2" /> hingga <InlineMath math="6+6=12" />. Setiap hasil tambah mengandungi **bilangan pasangan tertib yang berbeza**, jadi kebarangkaliannya tersusun seperti berikut:
 
 | Hasil Tambah Nombor <InlineMath math="j" /> | Pasangan yang Mungkin                                          | Bilangan Pasangan       | Kebarangkalian <InlineMath math="P(j)" /> |
 | :------------------------------------- | :------------------------------------------------------------- | :---------------------- | :------------------------------------- |
@@ -179,7 +165,7 @@ Kalau pemboleh ubah rawak itu ialah _hasil tambah_ dua biji dadu, nilai terkecil
 | <InlineMath math="11" />               | <InlineMath math="(5,6)" />, <InlineMath math="(6,5)" />                             | <InlineMath math="2" /> | <InlineMath math="2/36" />             |
 | <InlineMath math="12" />               | <InlineMath math="(6,6)" />                                    | <InlineMath math="1" /> | <InlineMath math="1/36" />             |
 
-Hasil tambah <InlineMath math="7" /> paling berkemungkinan kerana <InlineMath math="6" /> pasangan tertib menghasilkannya, manakala hasil tambah <InlineMath math="2" /> dan <InlineMath math="12" /> masing-masing datang daripada satu pasangan sahaja. Perbezaan ini penting apabila satu permainan atau model menggunakan jumlah daripada kedua-dua dadu.
+Hasil tambah <InlineMath math="7" /> paling kerap muncul kerana <InlineMath math="6" /> pasangan menghasilkannya, manakala <InlineMath math="2" /> dan <InlineMath math="12" /> masing-masing datang daripada satu pasangan sahaja. Bandingkan tinggi setiap bar dalam carta di bawah.
 
 <BarChart
   title={<>Bilangan Kesudahan bagi Setiap Hasil Tambah Dadu</>}
@@ -188,9 +174,12 @@ Hasil tambah <InlineMath math="7" /> paling berkemungkinan kerana <InlineMath ma
   chartConfig={{ value: { label: "Bilangan pasangan", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
   yAxisLabel="Bilangan pasangan"
 />
-## Membandingkan Kesudahan dan Risiko
 
-Taburan kebarangkalian memasangkan setiap kesudahan yang mungkin dengan kebarangkaliannya. Nombor-nombor itu membantu beberapa perbandingan yang konkrit:
+Bentuk segi tiga simetri ini memuncak pada <InlineMath math="7" /> dengan <InlineMath math="6" /> pasangan, lalu menurun satu demi satu menuju kedua-dua hujungnya. Semakin dekat hasil tambah ke tengah, semakin banyak gabungan dadu yang membentukkannya.
+
+## Menilai Risiko dari Taburan
+
+Taburan kebarangkalian memasangkan setiap kesudahan yang mungkin dengan kebarangkaliannya. Nombor-nombor itu menyokong beberapa perbandingan yang konkrit:
 
 - **Bandingkan kesudahan**: Hasil tambah <InlineMath math="7" /> ada kebarangkalian lebih tinggi daripada hasil tambah <InlineMath math="12" />.
 - **Analisis permainan**: Dalam permainan yang menggunakan dadu, taburan menunjukkan langkah atau jumlah mana yang lebih kerap berlaku, walaupun keputusan satu lambungan tetap tidak pasti.
@@ -199,16 +188,15 @@ Taburan kebarangkalian memasangkan setiap kesudahan yang mungkin dengan kebarang
 
 Setiap kegunaan ini bergantung pada struktur yang sama: satu set kesudahan yang ditakrifkan dan <Highlight>kebarangkalian yang diberikan kepada setiap kesudahan</Highlight>.
 
-## Latihan
+## Taburan Tiga Lambungan Syiling
 
-Tiga keping duit syiling adil dilambung. Biar <InlineMath math="X" /> ialah **bilangan gambar**. Bina taburan kebarangkalian <InlineMath math="X" />, sahkan bahawa taburan itu sah, dan cari <InlineMath math="P(X \geq 2)" />. Mulakan dengan menyenaraikan ruang sampelnya supaya setiap kesudahan dikira sekali sahaja.
-### Penyelesaian
+Bina sendiri taburan bagi tiga keping duit syiling adil, dengan <InlineMath math="X" /> menyatakan **bilangan gambar**. Kamu akan menyusun taburan kebarangkalian <InlineMath math="X" />, menyemak keabsahannya, lalu mencari <InlineMath math="P(X \geq 2)" />.
 
-Kodkan gambar sebagai <InlineMath math="1" /> dan angka sebagai <InlineMath math="0" />. Tiga lambungan itu kemudian menghasilkan <InlineMath math="2^3=8" /> **tigaan tertib yang sama boleh jadi**:
+Kodkan gambar sebagai <InlineMath math="1" /> dan angka sebagai <InlineMath math="0" />. Tiga lambungan menghasilkan <InlineMath math="2^3=8" /> **tigaan tertib yang sama boleh jadi**:
 
 <BlockMath math="\Omega=\{(1,1,1),(1,1,0),(1,0,1),(0,1,1),(1,0,0),(0,1,0),(0,0,1),(0,0,0)\}" />
 
-Kira kesudahan yang mengandungi <InlineMath math="0,1,2" /> atau <InlineMath math="3" /> gambar:
+Kelompokkan kelapan-lapan kesudahan itu mengikut bilangan gambar dari <InlineMath math="0" /> hingga <InlineMath math="3" />:
 
 | Bilangan gambar <InlineMath math="x" /> | Kesudahan | Bilangan | <InlineMath math="P(X=x)" /> |
 | :--- | :--- | :--- | :--- |
@@ -217,17 +205,15 @@ Kira kesudahan yang mengandungi <InlineMath math="0,1,2" /> atau <InlineMath mat
 | <InlineMath math="2" /> | <InlineMath math="(1,1,0),(1,0,1),(0,1,1)" /> | <InlineMath math="3" /> | <InlineMath math="3/8" /> |
 | <InlineMath math="3" /> | <InlineMath math="(1,1,1)" /> | <InlineMath math="1" /> | <InlineMath math="1/8" /> |
 
-Setiap kebarangkalian terletak antara <InlineMath math="0" /> dan <InlineMath math="1" />, dan hasil tambahnya ialah
+Setiap kebarangkalian terletak antara <InlineMath math="0" /> dan <InlineMath math="1" />, dan hasil tambahnya tepat satu:
 
 <BlockMath math="\frac{1}{8}+\frac{3}{8}+\frac{3}{8}+\frac{1}{8}=\frac{8}{8}=1" />
 
-Jadi taburan itu sah. Sekurang-kurangnya dua gambar bermaksud <InlineMath math="X=2" /> atau <InlineMath math="X=3" />, jadi
+Jadi taburan itu sah. Sekurang-kurangnya dua gambar bermaksud <InlineMath math="X=2" /> atau <InlineMath math="X=3" />, maka:
 
 <BlockMath math="P(X \geq 2)=P(X=2)+P(X=3)=\frac{3}{8}+\frac{1}{8}=\frac{1}{2}" />
 
-Apabila ruang sampel disenaraikan dahulu, taburan itu boleh disemak: setiap satu daripada <InlineMath math="8" /> kesudahan muncul dalam _tepat satu baris_.
-
-Penyelesaian itu sebagai carta: bar <InlineMath math="\tfrac18, \tfrac38, \tfrac38, \tfrac18" /> bagi <InlineMath math="0" /> hingga <InlineMath math="3" /> gambar bertambah menjadi <InlineMath math="1" />, dan dua bar di kanan memberikan <InlineMath math="P(X \geq 2) = \tfrac12" />.
+Apabila ruang sampel disenaraikan dahulu, taburan itu mudah disemak: setiap satu daripada <InlineMath math="8" /> kesudahan muncul dalam _tepat satu baris_. Carta di bawah memaparkan kebarangkalian bagi <InlineMath math="0" /> hingga <InlineMath math="3" /> gambar.
 
 <BarChart
   title={<>Gambar dalam tiga lambungan duit syiling</>}
@@ -236,3 +222,5 @@ Penyelesaian itu sebagai carta: bar <InlineMath math="\tfrac18, \tfrac38, \tfrac
   data={[1, 3, 3, 1].map((c, x) => ({ name: String(x), value: c / 8 }))}
   chartConfig={{ value: { label: "Kebarangkalian", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+Keempat-empat bar simetri itu bernilai <InlineMath math="\frac{1}{8}" />, <InlineMath math="\frac{3}{8}" />, <InlineMath math="\frac{3}{8}" />, dan <InlineMath math="\frac{1}{8}" /> dengan jumlah tepat <InlineMath math="1" />. Dua bar di sebelah kanan (<InlineMath math="2" /> dan <InlineMath math="3" /> gambar) merangkumi separuh jumlah ketinggian carta, sepadan dengan <InlineMath math="P(X \geq 2)" /> bernilai <InlineMath math="\frac{1}{2}" />.

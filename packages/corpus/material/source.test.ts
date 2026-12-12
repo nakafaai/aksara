@@ -16,6 +16,7 @@ import {
   decodeMaterialSources,
   readMaterialDocument,
 } from "#corpus/material/source";
+import { CHECKOUT_ROOT } from "#corpus/test/root";
 
 /** Resolves the corpus root through the platform-neutral path service. */
 const resolveCorpusRoot = Effect.map(Path.Path, (path) =>
@@ -29,7 +30,9 @@ const loadMaterialFixtures = Effect.fn(
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
   const corpusRoot = yield* resolveCorpusRoot;
-  const entries = yield* decodeMaterialRegistry();
+  const entries = yield* decodeMaterialRegistry({
+    checkoutRoot: CHECKOUT_ROOT,
+  });
   const sources = yield* Effect.forEach(entries, (entry) =>
     Effect.gen(function* () {
       const absolutePath = path.resolve(corpusRoot, entry.sourcePath);
@@ -45,7 +48,7 @@ const loadMaterialFixtures = Effect.fn(
 function fileLayer(sources: HashMap.HashMap<string, string>) {
   return FileSystem.layerNoop({
     readFileString: (path) => {
-      const source = Option.getOrUndefined(HashMap.get(sources, path));
+      const source = sources.pipe(HashMap.get(path), Option.getOrUndefined);
       if (source !== undefined) {
         return Effect.succeed(source);
       }
@@ -79,7 +82,9 @@ layer(NodeServices.layer)("material source", (it) => {
     "composes every real lesson source without hiding section bodies",
     () =>
       Effect.gen(function* () {
-        const sources = yield* decodeMaterialSources();
+        const sources = yield* decodeMaterialSources({
+          checkoutRoot: CHECKOUT_ROOT,
+        });
 
         expect(Arr.every(sources, ({ sections }) => sections.length > 0)).toBe(
           true
@@ -114,16 +119,61 @@ layer(NodeServices.layer)("material source", (it) => {
           )
         ).toBe(true);
 
-        const entries = yield* decodeMaterialRegistry();
+        const evidenceByContentKey = HashMap.fromIterable(
+          Arr.flatMap(sources, ({ assetRoot, sections }) =>
+            Arr.map(
+              sections,
+              ({
+                evidenceUrls,
+                slug,
+              }): readonly [string, readonly string[] | undefined] => [
+                `${assetRoot}/${slug}`,
+                evidenceUrls,
+              ]
+            )
+          )
+        );
+        const entries = yield* decodeMaterialRegistry({
+          checkoutRoot: CHECKOUT_ROOT,
+        });
         expect(Arr.some(entries, (entry) => "evidenceUrls" in entry)).toBe(
           false
         );
+        const citedEntries = Arr.filter(
+          entries,
+          ({ route }) => route.evidenceUrls !== undefined
+        );
+        const uncitedEntries = Arr.filter(
+          entries,
+          ({ route }) => !("evidenceUrls" in route)
+        );
+        expect(citedEntries.length).toBeGreaterThan(0);
+        expect(uncitedEntries.length).toBeGreaterThan(0);
+        expect(citedEntries.length + uncitedEntries.length).toBe(
+          entries.length
+        );
+        expect(
+          Arr.every(entries, ({ route }) => {
+            const expected = evidenceByContentKey.pipe(
+              HashMap.get(route.contentKey),
+              Option.getOrUndefined
+            );
+            return expected === undefined
+              ? !("evidenceUrls" in route)
+              : Arr.every(
+                  expected,
+                  (url, index) => route.evidenceUrls?.[index] === url
+                ) && route.evidenceUrls?.length === expected.length;
+          })
+        ).toBe(true);
       })
   );
 
   it.effect("maps an invalid injected catalog to one typed failure", () =>
     Effect.gen(function* () {
-      const error = yield* decodeMaterialSources(null).pipe(Effect.flip);
+      const error = yield* decodeMaterialSources({ sources: null }).pipe(
+        Effect.flip
+      );
 
       expect(error._tag).toBe("MaterialCatalogError");
     })
@@ -146,8 +196,9 @@ layer(NodeServices.layer)("material source", (it) => {
             documents,
             ({ rawMdx, sourcePath }) =>
               rawMdx ===
-              Option.getOrUndefined(
-                HashMap.get(sourceByPath, path.resolve(corpusRoot, sourcePath))
+              sourceByPath.pipe(
+                HashMap.get(path.resolve(corpusRoot, sourcePath)),
+                Option.getOrUndefined
               )
           )
         ).toBe(true);

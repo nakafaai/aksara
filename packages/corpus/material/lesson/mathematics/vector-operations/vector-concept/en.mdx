@@ -1,22 +1,24 @@
 
 export const metadata = {
   title: "Vector Concept",
-    description: "Read vector magnitude and direction from a wind map, then represent each vector with notation and an arrow.",
+  description: "Read vector magnitude and direction from a wind map, then represent each vector with notation and an arrow.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-08",
   dateModified: "2026-11-08",
   subject: "Vector Operations",
 };
 
-## Wind Arrows Show Magnitude and Direction
+## Arrows on a Wind Map
 
 Imagine a weather map with arrows showing the wind at different locations. The direction of each arrow shows **where the wind is blowing**, while its length or thickness can show **how fast the wind is blowing**.
 
-The wind's velocity is a **vector** because it has both **magnitude** and **direction**. Its _magnitude_ is the wind speed, for example <InlineMath math="30 \text{ km/h}" />, and its _direction_ tells us where the wind is blowing.
+The wind's velocity is a **vector** because it carries both **magnitude** and **direction**. Its _magnitude_ is the wind speed, for example <InlineMath math="30 \text{ km/h}" />, and its _direction_ tells us where the wind blows. Without a direction, <InlineMath math="30 \text{ km/h}" /> is only a scalar quantity.
 
-## Drawing and Writing Vectors
+> Two winds blowing at the same speed in different directions represent two different vectors, because magnitude and direction together define a vector's identity.
 
-A vector is an abstract quantity, but we usually <Highlight>represent it with a directed line segment</Highlight>, or arrow.
+## Directed Line Segments
+
+A vector is an abstract quantity that we usually <Highlight>represent with a directed line segment</Highlight>, or straight arrow. Placing its initial and terminal points on a coordinate grid immediately fixes both length and orientation, as shown by the three **vector** arrows below.
 
 <MathVisual
   title={<>Three vectors as arrows</>}
@@ -46,11 +48,13 @@ A vector is an abstract quantity, but we usually <Highlight>represent it with a 
   }}
 />
 
+The three arrows on the coordinate grid above connect these starting and ending points:
+
 - **Vector** <InlineMath math="1" />: Direction of the vector from point <InlineMath math="(0, 0)" /> to point <InlineMath math="(6, 8)" />
 - **Vector** <InlineMath math="2" />: Direction of the vector from point <InlineMath math="(5, 2)" /> to point <InlineMath math="(1, 1)" />
 - **Vector** <InlineMath math="3" />: Direction of the vector from point <InlineMath math="(4, 7)" /> to point <InlineMath math="(2, 0)" />
 
-### Naming the Parts of a Vector
+### Parts of an Arrow
 
 An arrow's initial and terminal points determine its direction and length. The four terms below connect the directed segment with the vector it represents.
 
@@ -59,11 +63,17 @@ An arrow's initial and terminal points determine its direction and length. The f
 3.  **Magnitude**: The length of the arrow represents the size of the vector, also called its _vector length_. The magnitude of vector <InlineMath math="\overrightarrow{AB}" /> is denoted by <InlineMath math="|\overrightarrow{AB}|" />.
 4.  **Direction**: The direction pointed by the arrowhead.
 
-The magnitude is the length of the arrow. For the arrow from <InlineMath math="A(0, 0)" /> to <InlineMath math="B(6, 8)" />, the horizontal and vertical steps 6 and 8 form a right triangle with the arrow as its hypotenuse, so <InlineMath math="|\overrightarrow{AB}| = \sqrt{6^2 + 8^2} = 10" />.
+### Arrow Length on a Grid
+
+The magnitude is the length of the arrow. For the arrow from <InlineMath math="A(0, 0)" /> to <InlineMath math="B(6, 8)" />, the horizontal step <InlineMath math="6" /> and vertical step <InlineMath math="8" /> form a **right triangle** with the arrow as its hypotenuse:
+
+<BlockMath math="|\overrightarrow{AB}| = \sqrt{6^2 + 8^2} = 10" />
+
+The diagram below shows both perpendicular steps and the diagonal arrow <InlineMath math="\overrightarrow{AB}" /> side by side.
 
 <MathVisual
   title={<>The magnitude of <InlineMath math="\overrightarrow{AB}" /> is <InlineMath math="10" /></>}
-  description={<>The arrow from the initial point <InlineMath math="A(0, 0)" /> to the terminal point <InlineMath math="B(6, 8)" />, with steps 6 and 8 that give the length <InlineMath math="\sqrt{36 + 64} = 10" />.</>}
+  description={<>The arrow from the initial point <InlineMath math="A(0, 0)" /> to the terminal point <InlineMath math="B(6, 8)" />, with steps <InlineMath math="6" /> and <InlineMath math="8" /> that give the length <InlineMath math="\sqrt{36 + 64} = 10" />.</>}
   labels={{
     ab: <InlineMath math="|\overrightarrow{AB}| = 10" />,
     run: <InlineMath math="6" />,
@@ -93,17 +103,21 @@ The magnitude is the length of the arrow. For the arrow from <InlineMath math="A
   }}
 />
 
-### Vector Notation
+Stepping <InlineMath math="6" /> units right and <InlineMath math="8" /> units up always fixes the arrow's length at <InlineMath math="10" />, no matter where its initial point sits on the plane.
 
-There are several ways to write vectors:
+## Standard Vector Symbols
 
-1.  **Two Capital Letters with an Arrow Above**: Indicating the initial and terminal points. Example: <InlineMath math="\overrightarrow{AB}" />, meaning a vector from point <InlineMath math="A" /> to point <InlineMath math="B" />.
-2.  **One Lowercase Letter with an Arrow Above**: Example: <InlineMath math="\vec{a}" />.
-3.  **A Bold Lowercase Letter**: Examples: <InlineMath math="\mathbf{a}" /> or <InlineMath math="\mathbf{v}" />.
+There are three standard ways to write **vector notation** in equations and mathematical text:
 
-## Exercise
+1.  **Two Capital Letters with an Arrow Above**: Names the initial and terminal points in order. Example: <InlineMath math="\overrightarrow{AB}" />, meaning a vector from point <InlineMath math="A" /> to point <InlineMath math="B" />.
+2.  **One Lowercase Letter with an Arrow Above**: Common in handwriting or whenever naming both endpoints is unnecessary. Example: <InlineMath math="\vec{a}" />.
+3.  **A Bold Lowercase Letter**: Standard in printed textbooks and technical writing. Examples: <InlineMath math="\mathbf{a}" /> or <InlineMath math="\mathbf{v}" />.
 
-Do the drawings below represent a single vector arrow? Why or why not?
+Use two-letter notation when the starting and ending locations matter, and single-letter notation when only the displacement itself matters.
+
+## Valid Arrow Representations
+
+Compare the three drawings below to see which requirement breaks whenever a figure fails to represent a single vector arrow.
 
 <MathVisual
   title={<>Three shapes that are not single vectors</>}
@@ -140,7 +154,7 @@ As drawn, none of the shapes is a **standard representation** of one vector:
 2. **Shape <InlineMath math="2" />**: The broken line also represents a path with several segments. One vector arrow would connect its starting point directly to its ending point.
 3. **Shape <InlineMath math="3" />**: The line has arrowheads at both ends, so it does not choose one orientation. A single vector must have one initial point and one terminal point.
 
-A standard arrow representation of one vector must have these characteristics:
+A standard arrow representation of one vector must meet three criteria:
 
 - It is one straight line segment
 - It has one direction indicated by an arrowhead

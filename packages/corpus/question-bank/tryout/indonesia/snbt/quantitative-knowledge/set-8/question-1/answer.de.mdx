@@ -1,6 +1,18 @@
+# Gegeben
+
+Geteilt wird **die Summe zweier riesiger Potenzen**, nämlich <InlineMath math="2^{2026}" /> und <InlineMath math="11^{2027}" />. Der Teiler ist **<InlineMath math="13" />**, und <InlineMath math="11" /> liegt nur <InlineMath math="2" /> unter diesem Teiler.
+
+# Gesucht
+
+Der Rest, den <InlineMath math="2^{2026}+11^{2027}" /> bei Division durch <InlineMath math="13" /> lässt.
+
+# Lösung
+
+> Jeder noch so große Exponent wird handlich, sobald du eine Potenz mit Rest <InlineMath math="1" /> findest, denn ab dort laufen die Reste immer wieder durch denselben Kreis.
+
 Gesucht ist der Rest, den <InlineMath math="2^{2026}+11^{2027}" /> bei Division durch <InlineMath math="13" /> lässt. Die Potenzen sind viel zu groß zum direkten Ausrechnen, also gehst du so vor: Du suchst **das sich wiederholende Restmuster** der Zweierpotenzen, schreibst <InlineMath math="11" /> als negative Zahl mit demselben Rest und addierst dann beide Reste.
 
-# Das Restmuster der Zweierpotenzen
+## Das Restmuster der Zweierpotenzen
 
 Der Rest eines Produkts hängt nur von den Resten seiner Faktoren ab. Den Rest von <InlineMath math="2^{k+1}" /> bekommst du also, indem du den Rest von <InlineMath math="2^{k}" /> mit <InlineMath math="2" /> multiplizierst und davon wieder den Rest nimmst. Das Zeichen <InlineMath math="a\equiv b\pmod{13}" /> bedeutet, dass <InlineMath math="a" /> und <InlineMath math="b" /> bei Division durch <InlineMath math="13" /> denselben Rest lassen. Die Reste von <InlineMath math="2^{1}" /> bis <InlineMath math="2^{12}" /> sind der Reihe nach
 
@@ -27,7 +39,9 @@ Das Diagramm zeigt eine volle Runde des Restmusters. Der letzte Balken, Potenz <
   valueLabel="Rest"
 />
 
-# Elf als negative Zahl schreiben
+Der Balken für den Exponenten <InlineMath math="10" /> ist <InlineMath math="10" /> hoch, das ist also der Rest von <InlineMath math="2^{2026}" />. Der Balken für den Exponenten <InlineMath math="11" /> ist <InlineMath math="7" /> hoch, und diesen Wert brauchst du im nächsten Schritt für <InlineMath math="11^{2027}" />.
+
+## Elf als negative Zahl schreiben
 
 Die Zahl <InlineMath math="11" /> ist <InlineMath math="13-2" />, also gilt <InlineMath math="11\equiv-2\pmod{13}" />. Ersetzt du die Basis durch eine Zahl mit demselben Rest, ändert sich der Rest der Potenz nicht. Der Exponent <InlineMath math="2027" /> ist ungerade, und **ein ungerader Exponent behält das Minuszeichen**.
 
@@ -38,19 +52,28 @@ Die Zahl <InlineMath math="11" /> ist <InlineMath math="13-2" />, also gilt <Inl
 11^{2027}&\equiv-7\equiv-7+13=6\pmod{13}
 \end{aligned}" />
 
-# Addieren und prüfen
+## Addieren und prüfen
 
 Addiere beide Reste und ziehe dann <InlineMath math="13" /> ab, denn **ein Rest bei Division durch <InlineMath math="13" /> liegt zwischen <InlineMath math="0" /> und <InlineMath math="12" />**.
 
 <BlockMath math="2^{2026}+11^{2027}\equiv10+6=16\equiv16-13=3\pmod{13}" />
 
-Prüfe den Rest von <InlineMath math="11^{2027}" /> auf einem zweiten Weg. Wegen <InlineMath math="11^{12}\equiv(-2)^{12}=2^{12}\equiv1" /> gilt <InlineMath math="11^{2027}\equiv11^{11}" />. Außerdem ist <InlineMath math="11^{11}\cdot11=11^{12}\equiv1" /> und <InlineMath math="6\cdot11=66=5\cdot13+1" />. Also lässt <InlineMath math="11^{11}" /> tatsächlich den Rest <InlineMath math="6" />.
+Prüfe den Rest von <InlineMath math="11^{2027}" /> auf einem zweiten Weg. Wegen <InlineMath math="(-2)^{12}=2^{12}" /> wiederholen sich auch die Elferpotenzen alle <InlineMath math="12" /> Exponenten, also gilt <InlineMath math="11^{2027}\equiv11^{11}" />. Multipliziere <InlineMath math="11^{11}" /> und den vermuteten Rest <InlineMath math="6" /> jeweils mit <InlineMath math="11" />.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+11^{11}\cdot11&=11^{12}\equiv(-2)^{12}=2^{12}\equiv1\pmod{13}\\
+6\cdot11&=66=5\cdot13+1\equiv1\pmod{13}
+\end{aligned}" />
+
+Beide Produkte lassen den Rest <InlineMath math="1" />, also lässt <InlineMath math="11^{11}" /> tatsächlich den Rest <InlineMath math="6" />.
+
+## Die falschen Antworten
 
 - <InlineMath math="4" /> entsteht, wenn **das Minuszeichen verloren geht** und <InlineMath math="11" /> so behandelt wird, als hätte es denselben Rest wie <InlineMath math="2" />: <InlineMath math="10+7=17\equiv4" />.
 - <InlineMath math="6" /> entsteht, wenn du im Muster einen Schritt zu weit liest, also <InlineMath math="2^{11}\equiv7" /> und <InlineMath math="2^{12}\equiv1" /> nimmst: <InlineMath math="7-1=6" />.
 - <InlineMath math="8" /> entsteht, wenn du im Muster einen Schritt zu früh liest, also <InlineMath math="2^{9}\equiv5" /> und <InlineMath math="2^{10}\equiv10" /> nimmst: <InlineMath math="5-10=-5\equiv8" />.
-- <InlineMath math="10" /> entsteht, wenn du glaubst, das Muster wiederhole sich alle <InlineMath math="6" /> Potenzen. Doch <InlineMath math="2^{6}" /> lässt den Rest <InlineMath math="12" />, nicht <InlineMath math="1" />: <InlineMath math="2^{4}-2^{5}\equiv3-6=-3\equiv10" />.
+- <InlineMath math="10" /> entsteht, wenn du glaubst, das Muster wiederhole sich alle <InlineMath math="6" /> Potenzen. Doch <InlineMath math="2^{6}" /> lässt den Rest <InlineMath math="12" />, nicht <InlineMath math="1" />. Dieser Weg rechnet mit <InlineMath math="2^{4}-2^{5}" />, dessen Rest <InlineMath math="3-6=-3" /> ist, also <InlineMath math="10" />.
 
-Der Rest von <InlineMath math="2^{2026}+11^{2027}" /> bei Division durch <InlineMath math="13" /> ist also <InlineMath math="3" />.
+# Antwort
+
+**Der Rest von <InlineMath math="2^{2026}+11^{2027}" /> bei Division durch <InlineMath math="13" /> ist <InlineMath math="3" />**.

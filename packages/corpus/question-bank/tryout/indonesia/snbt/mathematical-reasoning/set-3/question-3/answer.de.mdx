@@ -1,6 +1,20 @@
-Dieses Auto steht von Samstagabend bis Montagmorgen im Parkhaus, es parkt also <InlineMath math="2" />-mal über 00.00 Uhr. Der Plan: **Schneide den Aufenthalt an jedem 00.00 Uhr**, berechne die Gebühr jedes Teils mit seiner Grenze und addiere dann die Übernachtungsgebühren.
+# Gegeben
 
-# Drei Parkteile
+- **Parkzeit**: Das Auto fährt am Samstag um 19.25 Uhr ein und am Montag um 08.10 Uhr aus und überschreitet damit <InlineMath math="2" />-mal 00.00 Uhr.
+- **Tarifregeln je Abschnitt**: <InlineMath math="\text{Rp}6{.}000{,}00" /> für die erste Stunde, <InlineMath math="\text{Rp}4{.}000{,}00" /> für jede weitere Stunde, gedeckelt bei <InlineMath math="\text{Rp}30{.}000{,}00" /> pro Abschnitt, wobei jede angefangene Stunde voll zählt.
+- **Mitternachts- und Übernachtungsregel**: Der Aufenthalt wird an jedem 00.00 Uhr geteilt, und pro Mitternacht kommt eine ungedeckelte Übernachtungsgebühr von <InlineMath math="\text{Rp}10{.}000{,}00" /> hinzu.
+
+# Gesucht
+
+Wie viele Tausend Rupiah beträgt die gesamte zu zahlende Parkgebühr einschließlich Übernachtungsgebühren?
+
+# Lösung
+
+> Die Obergrenze von dreißigtausend gilt nur für jeden einzelnen Tagesabschnitt, während beide Übernachtungsgebühren ungekürzt hinzukommen.
+
+Dieses Auto steht von Samstagabend bis Montagmorgen im Parkhaus, es parkt also <InlineMath math="2" />-mal über 00.00 Uhr. **Schneide den Aufenthalt an jedem 00.00 Uhr**, berechne die Gebühr jedes Teils mit seiner Grenze und addiere dann die Übernachtungsgebühren.
+
+## Drei Parkteile
 
 Die Mitternachtsregel schneidet den Aufenthalt um 00.00 Uhr am Sonntag und um 00.00 Uhr am Montag. So entstehen **<InlineMath math="3" /> Teile, die getrennt berechnet werden**, jeder wie ein neues Parken.
 
@@ -12,7 +26,7 @@ Die Mitternachtsregel schneidet den Aufenthalt um 00.00 Uhr am Sonntag und um 00
 
 Jede zusätzliche Minute fängt eine neue Stunde an, weil die Regel der angefangenen Stunde pro angefangene Stunde rechnet.
 
-# Die Gebühr jedes Teils
+## Die Gebühr jedes Teils
 
 Ein Teil, der als <InlineMath math="k" /> Stunden zählt, kostet <InlineMath math="6{.}000+4{.}000(k-1)" /> Rupiah, aber **höchstens <InlineMath math="\text{Rp}30{.}000" /> pro Teil**.
 
@@ -38,7 +52,9 @@ Das Diagramm vergleicht die Gebühr jedes Abschnitts vor und nach der Obergrenze
   valueLabel="Gebühr (Rupiah)"
 />
 
-# Übernachtungsgebühren und Summe
+Die größte Kürzung trifft den vollen <InlineMath math="24" />-Stunden-Sonntag, doch auch die <InlineMath math="9" /> Stunden am Montag erreichen schon das Limit von <InlineMath math="\text{Rp}30{.}000" />.
+
+## Übernachtungsgebühren und Summe
 
 Das Auto steht <InlineMath math="2" />-mal um 00.00 Uhr im Parkhaus, also betragen die Übernachtungsgebühren <InlineMath math="2\cdot\text{Rp}10{.}000" />. Nach der Übernachtungsregel **wird die Übernachtungsgebühr nicht gekappt**, sie kommt also voll dazu.
 
@@ -47,10 +63,12 @@ Das Auto steht <InlineMath math="2" />-mal um 00.00 Uhr im Parkhaus, also betrag
 &= 102{.}000\text{ Rupiah}
 \end{aligned}" />
 
-# Das Ergebnis prüfen
+## Das Ergebnis prüfen
 
 **Prüf das Ergebnis mit einer oberen Schranke**. Die drei Teile kosten höchstens <InlineMath math="3\cdot30{.}000=90{.}000" />, dazu <InlineMath math="20{.}000" /> für die Nächte, also höchstens <InlineMath math="110{.}000" />. Das Ergebnis <InlineMath math="102{.}000" /> liegt darunter, und der Abstand von <InlineMath math="8{.}000" /> kommt genau vom Samstagsteil, der <InlineMath math="8{.}000" /> unter seiner Grenze bleibt.
 
 Ein paar typische Fehler: Wer die Grenze beim Montagsteil vergisst, kommt auf <InlineMath math="110" /> Tausend. Wer die Übernachtungsgebühren vergisst, kommt auf <InlineMath math="82" /> Tausend, und wer alle Grenzen vergisst, auf <InlineMath math="178" /> Tausend.
 
-Die Gesamtgebühr beträgt also <InlineMath math="102" /> Tausend Rupiah.
+# Antwort
+
+**Die gesamte zu zahlende Parkgebühr einschließlich Übernachtungsgebühren beträgt <InlineMath math="102" /> Tausend Rupiah**.

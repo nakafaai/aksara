@@ -1,6 +1,20 @@
+# Given
+
+- **Per-part fee rules**: <InlineMath math="\text{Rp}6{,}000.00" /> for the first hour, <InlineMath math="\text{Rp}4{,}000.00" /> for each next hour, capped at <InlineMath math="\text{Rp}30{,}000.00" /> per part, with every started hour billed in full.
+- **Midnight and overnight rules**: crossing 00.00 splits the stay into two separate parts and adds an uncapped <InlineMath math="\text{Rp}10{,}000.00" /> overnight fee.
+- **Four claims to test**: 08.20 to 14.25 same day, a <InlineMath math="\text{Rp}48{,}000.00" /> one-midnight total, 23.00 to 23.00 next day, and 22.40 to 01.20 versus <InlineMath math="6\text{ h}" /> daytime parking.
+
+# Asked
+
+Which of the four statements about total parking fees under the building's rules are true and which are false?
+
+# Solution
+
+> Because every parking part leaves a remainder of two thousand when divided by four thousand, any two-part sum is always a multiple of four thousand, immediately restricting possible totals.
+
 Each statement needs its own check. Your main tool is **the fee formula for one parking part**, and then you add the cut at 00.00 and the overnight fee as the rules say.
 
-# The fee for one part
+## The fee for one part
 
 For one part that counts as <InlineMath math="k" /> hours, the first hour costs <InlineMath math="\text{Rp}6{,}000" /> and each of the other <InlineMath math="k-1" /> hours costs <InlineMath math="\text{Rp}4{,}000" />.
 
@@ -22,11 +36,13 @@ The chart below draws the fee of one parking part for <InlineMath math="1" /> to
   valueLabel="Fee (rupiah)"
 />
 
-# The first statement
+Every single bar height from <InlineMath math="1" /> to <InlineMath math="10" /> hours takes the form of a multiple of four thousand plus two thousand rupiah.
+
+## The first statement
 
 From 08.20 to 14.25 is <InlineMath math="6\text{ h }5\text{ min}" />. Those extra <InlineMath math="5\text{ min}" /> **have already started the seventh hour**, so it counts as <InlineMath math="7\text{ h}" /> and costs <InlineMath math="f(7)=\text{Rp}30{,}000" />. The first statement is **true**. If you round down to <InlineMath math="6\text{ h}" />, you get <InlineMath math="\text{Rp}26{,}000" /> and judge it wrongly.
 
-# The second statement
+## The second statement
 
 A car that passes 00.00 exactly once has two parts and one overnight fee. Look at the remainder of each part's fee when you divide by <InlineMath math="4{,}000" />. The fee <InlineMath math="4{,}000k+2{,}000" /> always leaves <InlineMath math="2{,}000" />, and the cap <InlineMath math="30{,}000=4{,}000\cdot7+2{,}000" /> leaves <InlineMath math="2{,}000" /> too.
 
@@ -35,9 +51,11 @@ A car that passes 00.00 exactly once has two parts and one overnight fee. Look a
 &= 4{,}000(a+b+1)
 \end{aligned}" />
 
-So **the two parts always add up to a multiple of <InlineMath math="4{,}000" />**. For a total of <InlineMath math="\text{Rp}48{,}000" />, the two parts would have to add up to <InlineMath math="48{,}000-10{,}000=38{,}000" />, and <InlineMath math="38{,}000" /> isn't a multiple of <InlineMath math="4{,}000" />. No such car exists, so the second statement is **false**. The nearest possible totals are only <InlineMath math="\text{Rp}46{,}000" /> and <InlineMath math="\text{Rp}50{,}000" />.
+So **the two parts always add up to a multiple of <InlineMath math="4{,}000" />**. For a total of <InlineMath math="\text{Rp}48{,}000" />, the two parts would have to sum to <InlineMath math="48{,}000-10{,}000=38{,}000" />, which isn't a multiple of <InlineMath math="4{,}000" />.
 
-# The third statement
+No such car exists, so the second statement is **false**. The nearest possible totals are only <InlineMath math="\text{Rp}46{,}000" /> and <InlineMath math="\text{Rp}50{,}000" />.
+
+## The third statement
 
 This car passes 00.00 once, so **its <InlineMath math="24" />-hour stay is cut into two parts**.
 
@@ -49,7 +67,7 @@ This car passes 00.00 once, so **its <InlineMath math="24" />-hour stay is cut i
 
 The first part, from 23.00 to 00.00, is exactly <InlineMath math="1\text{ h}" />, and the second part, from 00.00 to 23.00, is <InlineMath math="23\text{ h}" />. The total is <InlineMath math="\text{Rp}46{,}000" />, so the third statement is **true**. You'd get <InlineMath math="\text{Rp}40{,}000" /> if you treated the <InlineMath math="24" /> hours as one part.
 
-# The fourth statement
+## The fourth statement
 
 The first car has two parts. The part from 22.40 to 00.00 is <InlineMath math="1\text{ h }20\text{ min}" />, which counts as <InlineMath math="2\text{ h}" />. The part from 00.00 to 01.20 is also <InlineMath math="1\text{ h }20\text{ min}" />, which counts as <InlineMath math="2\text{ h}" />.
 
@@ -60,4 +78,6 @@ The first car has two parts. The part from 22.40 to 00.00 is <InlineMath math="1
 
 Since <InlineMath math="30{,}000>26{,}000" />, the night car really does pay more, even though it parks for a shorter time. The fourth statement is **true**. If you treat the night car as one <InlineMath math="3" />-hour part with no overnight fee, it costs only <InlineMath math="\text{Rp}14{,}000" />, and **that trap** makes the statement look false.
 
-So the first statement is true, the second is false, the third is true, and the fourth is true.
+# Answer
+
+**The first, third, and fourth statements are true, while the second statement is false**.

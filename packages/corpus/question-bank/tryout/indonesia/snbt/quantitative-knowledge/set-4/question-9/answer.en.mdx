@@ -1,18 +1,36 @@
+# Given
+
+The natural number <InlineMath math="d" /> is a **positive factor of <InlineMath math="3600" />**.
+
+Two conditions must hold together: **<InlineMath math="d" /> is divisible by <InlineMath math="6" />**, but **<InlineMath math="\tfrac{3600}{d}" /> is not divisible by <InlineMath math="6" />**. The answer is an integer.
+
+# Asked
+
+How many numbers <InlineMath math="d" /> meet both conditions.
+
+# Solution
+
+> A factor <InlineMath math="d" /> and its partner <InlineMath math="\tfrac{3600}{d}" /> split the same exponents, so their powers of <InlineMath math="2" /> always add up to <InlineMath math="4" /> and their powers of <InlineMath math="3" /> always add up to <InlineMath math="2" />.
+
 You're counting the divisors <InlineMath math="d" /> of <InlineMath math="3600" /> that meet two conditions at once: <InlineMath math="d" /> is divisible by <InlineMath math="6" />, and its partner <InlineMath math="\frac{3600}{d}" /> isn't. Here's the plan: break <InlineMath math="3600" /> into primes, turn both conditions into limits on the exponents, then count. The step people get wrong most often is **what not divisible by <InlineMath math="6" /> means**.
 
-# Prime factorization
+## Prime factorization
+
+Break <InlineMath math="3600" /> into primes through <InlineMath math="36" /> and <InlineMath math="100" />, then collect the powers with the same base.
 
 <BlockMath math="3600=36\cdot100=2^2\cdot3^2\cdot2^2\cdot5^2=2^4\cdot3^2\cdot5^2" />
 
-Every positive divisor of <InlineMath math="3600" /> has the form <InlineMath math="d=2^a\cdot3^b\cdot5^c" /> with <InlineMath math="0\le a\le4" />, <InlineMath math="0\le b\le2" />, and <InlineMath math="0\le c\le2" />. Its partner **uses the leftover exponents**: <InlineMath math="\frac{3600}{d}=2^{4-a}\cdot3^{2-b}\cdot5^{2-c}" />.
+Every positive divisor of <InlineMath math="3600" /> has the form <InlineMath math="d=2^a\cdot3^b\cdot5^c" /> with <InlineMath math="0\le a\le4" />, <InlineMath math="0\le b\le2" />, and <InlineMath math="0\le c\le2" />. Its partner **uses the leftover exponents**.
 
-# Translating both conditions
+<BlockMath math="\frac{3600}{d}=2^{4-a}\cdot3^{2-b}\cdot5^{2-c}" />
+
+## Translating both conditions
 
 A number is divisible by <InlineMath math="6" /> when it contains a factor <InlineMath math="2" /> and a factor <InlineMath math="3" />. So the first condition means <InlineMath math="a\ge1" /> and <InlineMath math="b\ge1" />.
 
 The second condition is the opposite: the partner of <InlineMath math="d" /> **is missing the factor <InlineMath math="2" /> or missing the factor <InlineMath math="3" />**. One missing factor is enough. That means <InlineMath math="4-a=0" /> or <InlineMath math="2-b=0" />, so <InlineMath math="a=4" /> or <InlineMath math="b=2" />.
 
-# Counting with the complement
+## Counting with the complement
 
 **Counting through the complement** is quicker than listing one by one. First count every <InlineMath math="d" /> divisible by <InlineMath math="6" />, then remove the ones whose partner is also divisible by <InlineMath math="6" />, which are those with <InlineMath math="a\le3" /> and <InlineMath math="b\le1" />.
 
@@ -58,10 +76,14 @@ The figure below maps every exponent pair <InlineMath math="(a,b)" /> that makes
   }}
 />
 
-Check it by counting directly. If <InlineMath math="a=4" />, there are <InlineMath math="2\cdot3=6" /> choices for <InlineMath math="b" /> and <InlineMath math="c" />. If <InlineMath math="a\le3" /> and <InlineMath math="b=2" />, there are <InlineMath math="3\cdot3=9" /> choices. That's <InlineMath math="6+9=15" /> in total. For example, <InlineMath math="d=48=2^4\cdot3" /> has partner <InlineMath math="75" />, which really isn't divisible by <InlineMath math="6" />.
+In the figure, the row <InlineMath math="b=2" /> holds four passing points and the column <InlineMath math="a=4" /> adds one more, namely <InlineMath math="(4,1)" />. **Five passing points times three choices of <InlineMath math="c" />** gives <InlineMath math="15" />, matching the complement count.
 
-# Traps to avoid
+Check it by counting directly. If <InlineMath math="a=4" />, there are <InlineMath math="2\cdot3=6" /> choices for <InlineMath math="b" /> and <InlineMath math="c" />. If <InlineMath math="a\le3" /> and <InlineMath math="b=2" />, there are <InlineMath math="3\cdot3=9" /> choices. That's <InlineMath math="6+9=15" /> in total. For example, <InlineMath math="d=48" /> has partner <InlineMath math="75" />, which really isn't divisible by <InlineMath math="6" />.
+
+## Traps to avoid
 
 **The most common mistake** is reading not divisible by <InlineMath math="6" /> as missing the factor <InlineMath math="2" /> and missing the factor <InlineMath math="3" />. That only counts <InlineMath math="a=4" /> with <InlineMath math="b=2" />, which gives <InlineMath math="3" />. Another mistake is forgetting the second condition and stopping at <InlineMath math="24" />.
 
-So the number of values of <InlineMath math="d" /> that work is <InlineMath math="15" />.
+# Answer
+
+**There are <InlineMath math="15" /> factors <InlineMath math="d" /> of <InlineMath math="3600" /> that are divisible by <InlineMath math="6" /> while their partners are not**.

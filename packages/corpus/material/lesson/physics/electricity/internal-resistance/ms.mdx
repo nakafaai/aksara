@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Daya Gerak Elektrik dan Rintangan Dalam",
+  description:
+    "Terangkan mengapa beza keupayaan terminal sel jatuh apabila arus mengalir, kemudian tentukan d.g.e. dan rintangan dalam daripada graf atau dua bacaan voltmeter.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrik",
+};
+
+## Tenaga yang Dibekalkan Sel
+
+**Daya gerak elektrik**, atau d.g.e. <InlineMath math="E" />, ialah tenaga yang diberikan oleh sel kepada setiap coulomb cas yang melaluinya. Sel sebenar juga mempunyai **rintangan dalam** <InlineMath math="r" />, jadi sebahagian tenaga itu sudah digunakan sebelum cas keluar dari sel:
+
+<BlockMath math="V = E - Ir, \qquad I = \frac{E}{R + r}" />
+
+Di sini <InlineMath math="V" /> ialah **beza keupayaan terminal** merentasi terminal sel dan <InlineMath math="R" /> ialah rintangan luar. Graf dan makmal sel nanti menunjukkan bagaimana voltan terminal jatuh apabila arus bertambah, dan bagaimana dua bacaan mendedahkan <InlineMath math="E" /> serta <InlineMath math="r" />.
+
+D.g.e. dan beza keupayaan berkongsi unit yang sama, iaitu volt, tetapi tugasnya bertentangan. D.g.e. ialah tenaga yang **diberikan kepada** setiap coulomb oleh sel. Beza keupayaan ialah tenaga yang **dilepaskan oleh** setiap coulomb dalam sesuatu komponen.
+
+## Voltan Hilang dalam Sel
+
+Bahan kimia dan elektrod di dalam sel menentang arus seperti perintang kecil yang tersembunyi dalam bekasnya. Setiap coulomb menggunakan <InlineMath math="Ir" /> joule untuk melaluinya, tenaga yang memanaskan sel dan tidak sampai ke litar kamu. Itulah **voltan hilang**.
+
+Apabila suis terbuka, tiada arus mengalir, jadi tiada voltan hilang dan voltmeter merentasi terminal membaca d.g.e. penuh. Sebaik arus mengalir, bacaan jatuh di bawah <InlineMath math="E" />. Ubah arus, d.g.e. dan rintangan dalam, kemudian ikuti voltan terminal.
+
+<MathVisual
+  title={<>Beza Keupayaan Terminal melawan Arus</>}
+  description={
+    <>
+      Bagi sel dengan <InlineMath math="E = 3.0\text{ V}" /> dan{" "}
+      <InlineMath math="r = 0.5\ \Omega" />, arus{" "}
+      <InlineMath math="0.5\text{ A}" /> memberi bacaan terminal{" "}
+      <InlineMath math="2.75\text{ V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: 0, max: 4.5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "a", min: 1.5, max: 4.5, value: 3, step: 0.1, label: "a" },
+      { name: "b", min: 0.1, max: 2, value: 0.5, step: 0.1, label: "b" },
+      { name: "c", min: 0, max: 4, value: 0.5, step: 0.05, label: "c" },
+    ],
+    objects: [
+      { id: "terminal", kind: "function", appearance: "primary", formula: "a - b*x", domain: { min: 0, max: 4 } },
+      { id: "now", kind: "marker", x: "c", y: "a - b*c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "voltage", formula: "a - b*c" },
+      { key: "lost", formula: "b*c" },
+    ],
+  }}
+  labels={{
+    a: <>D.g.e. <InlineMath math="E" /> dalam <InlineMath math="\text{V}" /></>,
+    b: <>Rintangan dalam <InlineMath math="r" /> dalam <InlineMath math="\Omega" /></>,
+    c: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    voltage: <>Beza keupayaan terminal dalam <InlineMath math="\text{V}" /></>,
+    lost: <>Beza keupayaan hilang <InlineMath math="Ir" /> dalam <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+Garis itu ialah <InlineMath math="V = E - Ir" /> dalam bentuk graf. Pintasannya pada paksi voltan ialah **d.g.e. sel itu**, dan kecerunannya <InlineMath math="-r" />. Pada <InlineMath math="0.5\text{ A}" />, sel kehilangan <InlineMath math="0.25\text{ V}" />, jadi tinggal <InlineMath math="2.75\text{ V}" />.
+
+## Dua Beban Mendedahkan Sel
+
+Kamu tidak boleh membuka sel dan mengukur <InlineMath math="r" /> dengan meter, tetapi **dua bacaan voltmeter dengan perintang luar yang berbeza** sudah memadai. Setiap bacaan memberi satu persamaan dengan dua kuantiti yang belum diketahui, <InlineMath math="E" /> dan <InlineMath math="r" />.
+
+### Dua Bacaan Voltmeter
+
+Dalam makmal, voltmeter membaca <InlineMath math="2.5\text{ V}" /> merentasi perintang <InlineMath math="5.0\ \Omega" /> dan <InlineMath math="2.0\text{ V}" /> merentasi perintang <InlineMath math="2.0\ \Omega" />. Tukar antara kedua-dua beban dan perhatikan arus serta voltan terminal berubah bersama.
+
+<InternalResistanceLab
+  title={<>Mencari DGE dan Rintangan Dalam daripada Dua Beban</>}
+  description={
+    <>
+      Voltmeter menunjukkan <InlineMath math="2.5\text{ V}" /> merentasi{" "}
+      <InlineMath math="5.0\ \Omega" /> dan <InlineMath math="2.0\text{ V}" />{" "}
+      merentasi <InlineMath math="2.0\ \Omega" />.
+    </>
+  }
+  labels={{
+    current: <>Arus</>,
+    emf: <>D.g.e. <InlineMath math="E" /></>,
+    internal: <>Rintangan dalam <InlineMath math="r" /></>,
+    resistor: "Perintang luar",
+    terminal: <>Voltan terminal</>,
+    viewLabel: "Sel kering dengan perintang luar dan voltmeter",
+  }}
+  readings={[
+    { resistance: 5, voltage: 2.5 },
+    { resistance: 2, voltage: 2 },
+  ]}
+  trial={1}
+/>
+
+Perintang yang lebih kecil menarik **arus lebih besar dan voltan hilang lebih besar**, jadi bacaan terminalnya lebih rendah. Perbezaan bacaan itulah yang membawa maklumat tentang <InlineMath math="r" />.
+
+### Selesaikan Persamaan
+
+Cari setiap arus dahulu dengan hukum Ohm pada perintang luar, <InlineMath math="I = V/R" />:
+
+<BlockMath math="I_1 = \frac{2.5}{5.0} = 0.50\text{ A}, \qquad I_2 = \frac{2.0}{2.0} = 1.0\text{ A}" />
+
+Arus tambahan <InlineMath math="0.50\text{ A}" /> menambah voltan hilang sebanyak <InlineMath math="0.50\text{ V}" />, jadi rintangan dalam dan kemudian d.g.e. boleh dikira:
+
+<MathContainer>
+<BlockMath math="r = \frac{2.5 - 2.0}{1.0 - 0.50} = 1.0\ \Omega" />
+<BlockMath math="E = V_1 + I_1 r = 2.5 + 0.50 \times 1.0 = 3.0\text{ V}" />
+</MathContainer>
+
+Semak dengan bacaan kedua: <InlineMath math="2.0 + 1.0 \times 1.0" /> juga memberi <InlineMath math="3.0\text{ V}" />. Kedua-dua beban bersetuju, jadi **d.g.e. ialah <InlineMath math="3.0\text{ V}" /> dan rintangan dalam ialah <InlineMath math="1.0\ \Omega" />**.
+
+> Membahagi kejatuhan voltan terminal dengan pertambahan arus memberi rintangan dalam, dan menambah semula voltan hilang kepada mana-mana bacaan memberi d.g.e.
+
+## Litar Pintas dan Sel Panas
+
+Berapakah arus terbesar yang boleh diberikan oleh sel ini? Sambungkan kedua-dua terminalnya dengan dawai tebal yang rintangannya hampir sifar. Maka <InlineMath math="R = 0" />, dan hanya rintangan dalam yang mengehadkan arus:
+
+<BlockMath math="I_{\text{maks}} = \frac{E}{r} = \frac{3.0}{1.0} = 3.0\text{ A}" />
+
+Semua tenaga kini bertukar menjadi haba **di dalam sel**, sebab itulah bateri yang dilitar pintas cepat menjadi panas. Bateri kereta memerlukan rintangan dalam yang sangat kecil, kerana motor penghidup menarik ratusan ampere untuk seketika.
+
+Cuba satu pasangan lagi sendiri. Sebuah sel membaca <InlineMath math="1.4\text{ V}" /> pada <InlineMath math="0.2\text{ A}" /> dan <InlineMath math="1.2\text{ V}" /> pada <InlineMath math="0.6\text{ A}" />. Kejatuhan <InlineMath math="0.2\text{ V}" /> bagi pertambahan <InlineMath math="0.4\text{ A}" /> memberi <InlineMath math="r = 0.5\ \Omega" />, dan menambah semula <InlineMath math="0.1\text{ V}" /> voltan hilang memberi <InlineMath math="E = 1.5\text{ V}" />.

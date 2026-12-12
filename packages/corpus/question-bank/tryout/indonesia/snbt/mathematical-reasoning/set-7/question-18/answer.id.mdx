@@ -1,6 +1,16 @@
-Kamu mencari banyak praktikum paling banyak dalam seminggu. Rencananya: potong setiap hari menjadi **blok JP yang berurutan tanpa istirahat** dan tanpa JP ke-<InlineMath math="1" />, hitung berapa pasangan JP yang tidak saling berbagi dalam setiap blok, lalu jumlahkan untuk kelima hari.
+# Diketahui
 
-# Memotong hari menjadi blok
+Hanya ada **satu laboratorium kimia**, dan setiap praktikum memerlukan **<InlineMath math="2" /> JP berurutan** pada hari yang sama tanpa terpotong istirahat serta tanpa tumpang tindih. **JP ke-<InlineMath math="1" /> tidak dapat dipakai** setiap hari, dengan Senin dan Selasa sampai Kamis masing-masing <InlineMath math="9" /> JP (dua istirahat) serta Jumat <InlineMath math="6" /> JP (satu istirahat).
+
+# Ditanyakan
+
+Paling banyak berapa praktikum yang dapat dijadwalkan di laboratorium kimia dari Senin sampai Jumat?
+
+# Penyelesaian
+
+> Buang JP pertama lalu pecah setiap hari di batas istirahat menjadi blok-blok JP utuh, kemudian hitung berapa pasang JP tidak tumpang tindih yang muat di masing-masing blok.
+
+## Memotong hari menjadi blok
 
 Praktikum tidak boleh terpotong istirahat, jadi **setiap istirahat memisahkan blok JP**. JP ke-<InlineMath math="1" /> juga dibuang karena laboratorium belum siap.
 
@@ -10,15 +20,17 @@ Praktikum tidak boleh terpotong istirahat, jadi **setiap istirahat memisahkan bl
 | Selasa, Rabu, Kamis | JP <InlineMath math="2" /> sampai <InlineMath math="3" />, JP <InlineMath math="4" /> sampai <InlineMath math="6" />, JP <InlineMath math="7" /> sampai <InlineMath math="9" /> | <InlineMath math="1+1+1=3" /> per hari |
 | Jumat | JP <InlineMath math="2" /> sampai <InlineMath math="4" />, JP <InlineMath math="5" /> sampai <InlineMath math="6" /> | <InlineMath math="1+1=2" /> |
 
-# Mengapa blok tiga JP hanya cukup untuk satu praktikum
+## Mengapa blok tiga JP hanya cukup untuk satu praktikum
 
 Dua praktikum tidak boleh memakai JP yang sama, jadi dua praktikum memerlukan <InlineMath math="4" /> JP berbeda dalam satu blok. **Blok berisi <InlineMath math="3" /> JP hanya cukup untuk satu praktikum**, dan satu JP sisanya terbuang. Secara umum, blok berisi <InlineMath math="n" /> JP memuat paling banyak <InlineMath math="\left\lfloor \frac{n}{2}\right\rfloor" /> praktikum.
 
-# Jumlah seminggu
+## Jumlah seminggu
+
+Jumlahkan praktikum dari Senin, tiga hari Selasa sampai Kamis, dan Jumat untuk memperoleh kapasitas mingguan.
 
 <BlockMath math="3+3\cdot3+2=3+9+2=14" />
 
-Sebagai pemeriksaan, **setiap blok di tabel memuat tepat satu praktikum**, dan banyak bloknya <InlineMath math="3+3\cdot3+2=14" />, jadi jadwal dengan <InlineMath math="14" /> praktikum memang dapat disusun.
+Sebagai pemeriksaan, **setiap blok di tabel memuat tepat satu praktikum**, dan seluruh <InlineMath math="14" /> blok itu terpisah penuh sehingga jadwal <InlineMath math="14" /> praktikum memang dapat disusun.
 
 Grafik berikut merangkum tabel itu per hari. **Senin sampai Kamis masing-masing memuat <InlineMath math="3" /> praktikum**, sedangkan Jumat hanya <InlineMath math="2" /> karena istirahatnya cuma satu.
 
@@ -31,11 +43,18 @@ Grafik berikut merangkum tabel itu per hari. **Senin sampai Kamis masing-masing 
   valueLabel="Banyak praktikum"
 />
 
-# Pilihan yang keliru
+Kelima batang memperlihatkan kapasitas harian yang seragam <InlineMath math="3" /> praktikum dari Senin sampai Kamis lalu turun menjadi <InlineMath math="2" /> pada Jumat, menjumlah tepat <InlineMath math="14" /> praktikum seminggu.
+
+## Pilihan yang keliru
 
 - <InlineMath math="12" /> melupakan hari Jumat dan hanya menghitung Senin sampai Kamis.
 - <InlineMath math="16" /> lupa bahwa **JP ke-<InlineMath math="1" /> tidak dapat dipakai**. Blok JP <InlineMath math="1" /> sampai <InlineMath math="4" /> pada hari Senin dan Jumat lalu tampak memuat dua praktikum.
-- <InlineMath math="18" /> mengabaikan istirahat dan hanya membagi dua JP yang dapat dipakai setiap hari: <InlineMath math="4+4\cdot3+2=18" />.
+- <InlineMath math="18" /> mengabaikan istirahat dan hanya membagi dua JP yang dapat dipakai setiap hari.
+
+  <BlockMath math="4+4\cdot3+2=18" />
+
 - <InlineMath math="21" /> membagi dua seluruh <InlineMath math="42" /> JP dalam seminggu tanpa memperhatikan istirahat dan JP ke-<InlineMath math="1" />.
 
-Jadi, paling banyak <InlineMath math="14" /> praktikum dapat dijadwalkan dalam seminggu.
+# Jawaban
+
+Paling banyak **<InlineMath math="14" /> praktikum** dapat dijadwalkan di laboratorium kimia dalam satu minggu.

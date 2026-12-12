@@ -7,31 +7,20 @@ export const metadata = {
    subject: "Limits",
 };
 
-## Finding a Limit from the Limits of Its Parts
+## Limit Rules and Base Cases
 
-The **limit rules** calculate the limit of a sum, difference, product, or quotient from the limits of its parts. Check that the component limits exist. For a quotient, <Highlight>the denominator limit must also be nonzero</Highlight>.
+The **limit rules** calculate the limit of a sum, difference, product, or quotient directly from the limits of its parts. Before splitting an expression, check that each component limit exists. For a quotient, <Highlight>the denominator limit must also be nonzero</Highlight>.
 
-## Basic Properties of Limits
+Every compound rule builds on two simplest cases, the **constant function** and the **identity function**. For any constant <InlineMath math="k" />, both limits can be read straight from the graph.
 
-Two rules cover the simplest cases, the limit of a **constant function** and the limit of the identity function. Both are read directly from the graph, and every other rule is built on top of them.
-
-### Constant Property
-
-The simplest property is the limit of a **constant function**. If <InlineMath math="k" /> is a constant, then:
-
+<MathContainer>
 <BlockMath math="\lim_{x \to c} k = k" />
-
-A constant does not change as <InlineMath math="x" /> approaches <InlineMath math="c" />, so its limit is the constant itself.
-
-### Identity Property
-
-For the identity function, the following holds:
-
 <BlockMath math="\lim_{x \to c} x = c" />
+</MathContainer>
 
-When <InlineMath math="x" /> approaches <InlineMath math="c" />, the value of function <InlineMath math="f(x) = x" /> also approaches <InlineMath math="c" />.
+A constant never changes as <InlineMath math="x" /> approaches <InlineMath math="c" />, so its limit stays <InlineMath math="k" />. For <InlineMath math="f(x) = x" />, the output always matches the input, so the limit approaches <InlineMath math="c" /> right alongside <InlineMath math="x" />.
 
-Compare the constant function <InlineMath math="y=3" /> and the identity function <InlineMath math="y=x" /> as <InlineMath math="x" /> approaches <InlineMath math="2" />. The constant function has **unchanging output**. For the identity function, **output follows input**.
+Compare the constant function <InlineMath math="y = 3" /> with the identity function <InlineMath math="y = x" /> as <InlineMath math="x" /> approaches <InlineMath math="2" />. The constant function keeps an **unchanging output**, while the identity function makes **output follow input**.
 
 | Input | Constant function | Identity function |
 | --- | --- | --- |
@@ -40,26 +29,30 @@ Compare the constant function <InlineMath math="y=3" /> and the identity functio
 | <InlineMath math="2.01" /> | <InlineMath math="3" /> | <InlineMath math="2.01" /> |
 | <InlineMath math="2.1" /> | <InlineMath math="3" /> | <InlineMath math="2.1" /> |
 
-## Arithmetic Operation Properties
+## Arithmetic Limit Rules
 
-Suppose <InlineMath math="\lim_{x \to c} f(x) = L" /> and <InlineMath math="\lim_{x \to c} g(x) = M" /> where <InlineMath math="L" /> and <InlineMath math="M" /> are real numbers. The rules then move the limit through a sum, a product, a **constant factor**, and a quotient, provided the denominator does not approach zero.
+When two functions have finite limits <InlineMath math="L" /> and <InlineMath math="M" />, apply the **arithmetic rules** to those values. For a quotient, the limit of the denominator must be nonzero.
 
-### Addition and Subtraction Properties
+<BlockMath math="\lim_{x \to c} f(x) = L, \quad \lim_{x \to c} g(x) = M" />
 
-The limit of the **sum** or **difference** of two functions equals the sum or difference of the **limits of each function**:
+### Sums and Differences
+
+The limit of the **sum** or **difference** of two functions equals the sum or difference of the **limits of each function**.
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) + g(x)] \\ &amp;= \lim_{x \to c} f(x) + \lim_{x \to c} g(x) \\ &amp;= L + M \end{aligned}" />
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) - g(x)] \\ &amp;= \lim_{x \to c} f(x) - \lim_{x \to c} g(x) \\ &amp;= L - M \end{aligned}" />
 </MathContainer>
 
-> A compound limit becomes several simpler limits that can be evaluated separately.
+> A compound limit breaks into smaller limits that you can evaluate one piece at a time.
 
-For example, as <InlineMath math="x\to2" />, the limits of <InlineMath math="x" /> and <InlineMath math="x+1" /> are <InlineMath math="2" /> and <InlineMath math="3" />. Applying the rule gives:
+As <InlineMath math="x \to 2" />, the limit of <InlineMath math="x" /> is <InlineMath math="2" /> and the limit of <InlineMath math="x + 1" /> is <InlineMath math="3" />. Splitting each term gives both the sum and the difference immediately.
 
 <BlockMath math="\begin{aligned}\lim_{x\to2}[x+(x+1)]&=2+3=5\\\lim_{x\to2}[x-(x+1)]&=2-3=-1\end{aligned}" />
 
-Watch the sum rule on two lines. As <InlineMath math="x \to 2" />, <InlineMath math="f(x) = \tfrac{x}{2} + 1" /> heads to <InlineMath math="2" /> and <InlineMath math="g(x) = 3 - x" /> heads to <InlineMath math="1" />. Their sum <InlineMath math="f(x) + g(x) = 4 - \tfrac{x}{2}" /> heads to <InlineMath math="3 = 2 + 1" />, exactly the sum of the two limits.
+On the two lines below, <InlineMath math="f" /> heads to <InlineMath math="2" /> and <InlineMath math="g" /> heads to <InlineMath math="1" /> as <InlineMath math="x \to 2" />. Their sum line comes from adding the two formulas directly.
+
+<BlockMath math="f(x) = \frac{x}{2} + 1, \quad g(x) = 3 - x, \quad f(x) + g(x) = 4 - \frac{x}{2}" />
 
 <MathVisual
   title={<>The limit of a sum is the sum of the limits</>}
@@ -95,17 +88,21 @@ Watch the sum rule on two lines. As <InlineMath math="x \to 2" />, <InlineMath m
   }}
 />
 
-### Multiplication Property
+Right at <InlineMath math="x = 2" />, height <InlineMath math="2" /> on line <InlineMath math="f" /> and height <InlineMath math="1" /> on line <InlineMath math="g" /> stack vertically to reach <InlineMath math="3" /> on <InlineMath math="f + g" />. That is why you can evaluate each line separately and add their limits.
 
-The limit of the **product** of two functions equals the product of the **limits of each function**:
+### Products and Scaling
+
+The limit of the **product** of two functions equals the product of the **limits of each function**.
 
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to c} [f(x) \cdot g(x)] \\ &amp;= \lim_{x \to c} f(x) \cdot \lim_{x \to c} g(x) \\ &amp;= L \cdot M \end{aligned}" />
 
-For example, as <InlineMath math="x\to2" />, the limits of <InlineMath math="x" /> and <InlineMath math="x+1" /> are <InlineMath math="2" /> and <InlineMath math="3" />. Applying the rule gives:
+As <InlineMath math="x \to 2" />, the limits of <InlineMath math="x" /> and <InlineMath math="x + 1" /> are <InlineMath math="2" /> and <InlineMath math="3" />, so the product limit multiplies them directly.
 
 <BlockMath math="\lim_{x\to2}x(x+1)=2\cdot3=6" />
 
-The product rule works the same way. The curve <InlineMath math="f(x)g(x) = (\tfrac{x}{2} + 1)(3 - x)" /> passes through <InlineMath math="(2, 2)" />, because the limits multiply: <InlineMath math="2 \cdot 1 = 2" />. The product curve is no longer a line, yet its limit still comes straight from the two factors.
+Multiplying the two lines from before produces a new parabola, yet its limit at <InlineMath math="x = 2" /> still matches the product <InlineMath math="2 \cdot 1 = 2" />.
+
+<BlockMath math="f(x)g(x) = \left(\frac{x}{2} + 1\right)(3 - x)" />
 
 <MathVisual
   title={<>The limit of a product is the product of the limits</>}
@@ -135,17 +132,17 @@ The product rule works the same way. The curve <InlineMath math="f(x)g(x) = (\tf
   }}
 />
 
-### Multiplication by Constant Property
+Even though the curve bends from straight lines into a parabola, <InlineMath math="fg" /> still passes straight through <InlineMath math="(2, 2)" />. You never have to expand a product when the limit of each factor is already clear.
 
-A **constant** can be factored out from the limit sign:
+When one factor is a **constant** <InlineMath math="k" />, the product rule simplifies into the **constant factor** rule, pulling <InlineMath math="k" /> outside the limit sign.
 
 <BlockMath math="\lim_{x \to c} [k \cdot f(x)] = k \cdot \lim_{x \to c} f(x) = k \cdot L" />
 
-With constant factor <InlineMath math="5" /> and <InlineMath math="x\to2" />, we obtain:
+With constant factor <InlineMath math="5" /> as <InlineMath math="x \to 2" />, we simply multiply the limit of <InlineMath math="x" /> by <InlineMath math="5" />.
 
 <BlockMath math="\lim_{x\to2}5x=5\lim_{x\to2}x=5\cdot2=10" />
 
-The constant factor stretches every height by the same amount. Near <InlineMath math="x = 2" /> the violet line <InlineMath math="y = x" /> approaches <InlineMath math="2" />, and the orange line <InlineMath math="y = 5x" /> approaches <InlineMath math="5 \cdot 2 = 10" />, five times as high at every input.
+A constant factor stretches every height by the same ratio. Near <InlineMath math="x = 2" />, the line <InlineMath math="y = x" /> approaches <InlineMath math="2" />, while <InlineMath math="y = 5x" /> approaches <InlineMath math="5 \cdot 2 = 10" />.
 
 <MathVisual
   title={<>A constant factor scales the limit</>}
@@ -176,161 +173,103 @@ The constant factor stretches every height by the same amount. Near <InlineMath 
   }}
 />
 
-### Division Property
+The vertical guide at <InlineMath math="x = 2" /> shows the jump from <InlineMath math="2" /> to <InlineMath math="10" />, exactly five times as tall. Factoring a coefficient outside the limit postpones that vertical scaling until the base limit is known.
 
-The limit of the **quotient** of two functions equals the quotient of the **limits of each function**, provided the limit of the denominator is **not zero**:
+### Quotient Limit Rule
+
+The limit of the **quotient** of two functions equals the quotient of the **limits of each function**, provided the denominator limit is **not zero**.
 
 <BlockMath math="\lim_{x \to c} \frac{f(x)}{g(x)} = \frac{\lim_{x \to c} f(x)}{\lim_{x \to c} g(x)} = \frac{L}{M}" />
 
-The quotient rule applies when <InlineMath math="M \neq 0" />.
-
-For example, as <InlineMath math="x\to2" />, the limits of <InlineMath math="x" /> and <InlineMath math="x+1" /> are <InlineMath math="2" /> and <InlineMath math="3" />. Applying the rule gives:
+This quotient rule requires <InlineMath math="M \neq 0" />. Since the denominator <InlineMath math="x + 1" /> approaches <InlineMath math="3" /> as <InlineMath math="x \to 2" />, we can divide the two limits directly.
 
 <BlockMath math="\lim_{x\to2}\frac{x}{x+1}=\frac23" />
 
-## Power and Root Properties
+## Power and Root Limit Rules
 
-A power or a root passes through the limit when the result stays **inside the domain**. That domain condition keeps the root defined, so a negative value under an even root stops the rule from applying.
-
-### Power Property
-
-The limit of a **function raised to a power** equals the **power** of the limit of the function:
+A power or a root passes through a limit whenever the result stays inside the function domain. For a positive integer exponent <InlineMath math="n" />, the **power rule** evaluates the inner limit first and then raises it to power <InlineMath math="n" />.
 
 <BlockMath math="\lim_{x \to c} [f(x)]^n = \left[\lim_{x \to c} f(x)\right]^n = L^n" />
 
-In this rule, <InlineMath math="n" /> is a positive integer.
-
-For the positive integer exponent <InlineMath math="3" />, calculate the limit from the inner limit:
+For a cube as <InlineMath math="x \to 2" />, find the limit of <InlineMath math="x + 1" /> first and then cube the result.
 
 <BlockMath math="\lim_{x\to2}(x+1)^3=(2+1)^3=27" />
 
-### Root Property
-
-The limit of the **root of a function** equals the **root** of the limit of the function:
+The matching **root rule** moves the limit inside the radical sign.
 
 <BlockMath math="\lim_{x \to c} \sqrt[n]{f(x)} = \sqrt[n]{\lim_{x \to c} f(x)} = \sqrt[n]{L}" />
 
-**Domain condition**: The root must be defined for inputs near the point being approached.
-- If <InlineMath math="n" /> is odd: the real root is defined for every real value of <InlineMath math="L" />
-- If <InlineMath math="n" /> is even: the function under the root must remain nonnegative near the point, and <InlineMath math="L \geq 0" />
+Before moving a limit under a radical, check the **domain condition** near the target point:
 
-For comparison, a cube root accepts negative real input, whereas a real square root does not:
+- If <InlineMath math="n" /> is odd, the real root is defined for every real value of <InlineMath math="L" />.
+- If <InlineMath math="n" /> is even, the expression inside the root must stay nonnegative near the point and satisfy <InlineMath math="L \geq 0" />.
+
+For comparison, a cube root accepts negative real inputs, whereas a real square root does not.
 
 <BlockMath math="\lim_{x\to-8}\sqrt[3]{x}=\sqrt[3]{-8}=-2" />
 
-## Examples of Applying Limit Properties
+## Polynomial to Radical Limits
 
-Each example applies **one rule at a time** and names it, so you can follow the same order on a similar expression. The last example shows what changes when a root is involved.
+Each worked example applies **one rule at a time** and names it, giving you the same sequence for polynomials, rational expressions, and radicals.
 
-### Limit of a Polynomial
-
-Calculate <InlineMath math="\lim_{x \to 2} (3x^2 + 5x - 1)" />.
-
-**Solution**:
-
-Using limit properties:
+For a **polynomial** as <InlineMath math="x \to 2" />, split the terms with the sum and difference rules, pull each coefficient outside with the constant factor rule, and substitute.
 
 <MathContainer>
 <BlockMath math="\begin{aligned} &amp;\lim_{x \to 2} (3x^2 + 5x - 1) \\ &amp;= \lim_{x \to 2} 3x^2 \\ &amp;\quad{}+ \lim_{x \to 2} 5x - \lim_{x \to 2} 1 \end{aligned}" />
 <BlockMath math="= 3 \lim_{x \to 2} x^2 + 5 \lim_{x \to 2} x - 1" />
-<BlockMath math="\begin{aligned}  &amp;= 3(2)^2 + 5(2) - 1 \\ &amp;= 12 + 10 - 1 \\ &amp;= 21 \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;= 3(2)^2 + 5(2) - 1 \\ &amp;= 12 + 10 - 1 \\ &amp;= 21 \end{aligned}" />
 </MathContainer>
 
-### Limit of a Rational Function
-
-Calculate <InlineMath math="\lim_{x \to 4} \frac{x\sqrt{x}}{x^2 + 3}" />.
-
-**Solution**:
-
-Using division and multiplication properties:
+For a **rational function** as <InlineMath math="x \to 4" />, confirm that the denominator limit is nonzero, then apply the quotient and product rules before substituting <InlineMath math="x = 4" />.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 4} \frac{x\sqrt{x}}{x^2 + 3} = \frac{\lim_{x \to 4} x\sqrt{x}}{\lim_{x \to 4} (x^2 + 3)}" />
 <BlockMath math="= \frac{\lim_{x \to 4} x \cdot \lim_{x \to 4} \sqrt{x}}{\lim_{x \to 4} x^2 + \lim_{x \to 4} 3}" />
+<BlockMath math="= \frac{4 \cdot \sqrt{4}}{4^2 + 3} = \frac{4 \cdot 2}{16 + 3} = \frac{8}{19} \approx 0.421" />
 </MathContainer>
 
-Now we substitute the value <InlineMath math="x = 4" />:
+For a **radical function** with even index <InlineMath math="n = 2" /> as <InlineMath math="x \to 0" />, evaluate the inner limit first to make sure the value under the square root is not negative.
 
 <MathContainer>
-<BlockMath math="\lim_{x\to4}\frac{x\sqrt{x}}{x^2+3}= \frac{4 \cdot \sqrt{4}}{4^2 + 3} = \frac{4 \cdot 2}{16 + 3} = \frac{8}{19}" />
+<BlockMath math="\lim_{x \to 0} (x^2 - 3x + 2) = 0^2 - 3(0) + 2 = 2" />
+<BlockMath math="\lim_{x \to 0} \sqrt{x^2 - 3x + 2} = \sqrt{\lim_{x \to 0} (x^2 - 3x + 2)} = \sqrt{2} \approx 1.414" />
 </MathContainer>
 
-In **decimal** form: <InlineMath math="\frac{8}{19} \approx 0.421" />
+Because <InlineMath math="2 > 0" />, the even-root domain condition holds, so moving the limit inside the square root is valid.
 
-### Limit of a Radical Function
+## Checking Mixed Limit Rules
 
-Calculate <InlineMath math="\lim_{x \to 0} \sqrt{x^2 - 3x + 2}" />.
+Work through these five expressions while naming the **limit rule** at each step, then compare your work with the steps right below each prompt.
 
-**Solution**:
-
-Using the root property (since <InlineMath math="n = 2" /> is even, we need to ensure the result inside the root is not negative):
+**Problem 1**. Split the quadratic polynomial as <InlineMath math="x \to 3" /> using the sum, difference, and constant factor rules.
 
 <MathContainer>
-<BlockMath math="\begin{aligned} &amp;\lim_{x \to 0} \sqrt{x^2 - 3x + 2} \\ &amp;= \sqrt{\lim_{x \to 0} (x^2 - 3x + 2)} \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;\lim_{x \to 3} (2x^2 - 4x + 1) \\ &amp;= 2\lim_{x \to 3} x^2 - 4\lim_{x \to 3} x + \lim_{x \to 3} 1 \end{aligned}" />
+<BlockMath math="\begin{aligned} &amp;= 2(3)^2 - 4(3) + 1 \\ &amp;= 18 - 12 + 1 = 7 \end{aligned}" />
 </MathContainer>
 
-Calculate the limit inside the root first:
-
-<MathContainer>
-<BlockMath math="\begin{aligned} \lim_{x \to 0} (x^2 - 3x + 2) &amp;= 0^2 - 3(0) + 2 \\ &amp;= 0 - 0 + 2 \\ &amp;= 2 \end{aligned}" />
-</MathContainer>
-
-Since <InlineMath math="2 > 0" />, we can use the root property:
-
-<BlockMath math="\lim_{x\to0}\sqrt{x^2-3x+2}= \sqrt{2} \approx 1.414" />
-
-## Exercises
-
-Each problem asks for a limit that uses one or more of the rules above. Write down the **rule used at every step**.
-
-1. Calculate <InlineMath math="\lim_{x \to 3} (2x^2 - 4x + 1)" />
-
-2. Calculate <InlineMath math="\lim_{x \to 1} \frac{3x + 2}{x^2 + 1}" />
-
-3. Calculate <InlineMath math="\lim_{x \to 4} \sqrt{x + 5}" />
-
-4. Calculate <InlineMath math="\lim_{x \to 2} (x + 1)^3" />
-
-5. Calculate <InlineMath math="\lim_{x \to 0} \frac{5x^2 + 3x}{2x + 1}" />
-
-### Worked Solutions
-
-**Problem 1**. Using **addition and multiplication** by constant properties:
-
-<MathContainer>
-<BlockMath math="\begin{aligned} &amp;\lim_{x \to 3} (2x^2 - 4x + 1) \\ &amp;= 2\lim_{x \to 3} x^2 \\ &amp;\quad{}- 4\lim_{x \to 3} x + \lim_{x \to 3} 1 \end{aligned}" />
-</MathContainer>
-
-Substitute <InlineMath math="x = 3" />:
-
-<MathContainer>
-<BlockMath math="\begin{aligned}  &amp;= 2(3)^2 - 4(3) + 1 \\ &amp;= 2(9) - 12 + 1 \\ &amp;= 18 - 12 + 1 \\ &amp;= 7 \end{aligned}" />
-</MathContainer>
-
-**Problem 2**. Using the division property:
+**Problem 2**. Apply the quotient rule as <InlineMath math="x \to 1" /> because the denominator limit equals <InlineMath math="2" />, which is nonzero.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 1} \frac{3x + 2}{x^2 + 1} = \frac{\lim_{x \to 1} (3x + 2)}{\lim_{x \to 1} (x^2 + 1)}" />
-<BlockMath math="= \frac{3(1) + 2}{1^2 + 1} = \frac{5}{2}" />
+<BlockMath math="= \frac{3(1) + 2}{1^2 + 1} = \frac{5}{2} = 2.5" />
 </MathContainer>
 
-In **decimal** form: <InlineMath math="\frac{5}{2} = 2.5" />
-
-**Problem 3**. Using the **root property**:
+**Problem 3**. Use the root rule as <InlineMath math="x \to 4" /> after checking that the inner expression approaches <InlineMath math="9" />, a positive value.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 4} \sqrt{x + 5} = \sqrt{\lim_{x \to 4} (x + 5)}" />
 <BlockMath math="= \sqrt{4 + 5} = \sqrt{9} = 3" />
 </MathContainer>
 
-**Problem 4**. Using the **power property**:
+**Problem 4**. Use the power rule to move the cube outside the limit as <InlineMath math="x \to 2" />.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 2} (x + 1)^3 = \left[\lim_{x \to 2} (x + 1)\right]^3" />
 <BlockMath math="= (2 + 1)^3 = 3^3 = 27" />
 </MathContainer>
 
-**Problem 5**. Using the **division property**:
+**Problem 5**. Apply the quotient rule as <InlineMath math="x \to 0" />. The numerator approaches <InlineMath math="0" />, while the denominator approaches <InlineMath math="1" />, so the quotient is well defined.
 
 <MathContainer>
 <BlockMath math="\lim_{x \to 0} \frac{5x^2 + 3x}{2x + 1} = \frac{\lim_{x \to 0} (5x^2 + 3x)}{\lim_{x \to 0} (2x + 1)}" />

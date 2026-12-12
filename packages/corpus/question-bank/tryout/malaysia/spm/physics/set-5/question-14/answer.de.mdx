@@ -1,6 +1,23 @@
-# Jede Verzögerung gibt eine Entfernung, die Änderung der Entfernung die Geschwindigkeit des Gewitters
+# Gegeben
 
-Das Licht kommt sofort an, die Verzögerung des Donners ist also seine Laufzeit, **nur in eine Richtung**: <InlineMath math="340 \times 6{,}0 = 2040" /> m, etwa <InlineMath math="2{,}0" /> km, dann <InlineMath math="340 \times 4{,}0 = 1360" /> m.
+- Der erste Donner kommt <InlineMath math="6{,}0\text{ s}" /> nach seinem Blitz an, und drei Minuten später kommt der zweite Donner <InlineMath math="4{,}0\text{ s}" /> nach seinem Blitz an.
+- Schall breitet sich mit <InlineMath math="340\text{ m s}^{-1}" /> aus, und das Licht kommt fast sofort an.
+- Die Gewitterfront bewegt sich mit **gleichbleibender Geschwindigkeit** gerade auf den Schüler zu oder von ihm weg.
+- Der Schüler geht danach mit <InlineMath math="1{,}5\text{ m s}^{-1}" /> direkt vom Gewitter weg.
+
+# Gesucht
+
+Wie lange nach dem zweiten Blitz die Verzögerung auf <InlineMath math="1{,}0\text{ s}" /> gefallen ist und wie viel später die Gewitterfront den gehenden Schüler erreicht.
+
+# Lösung
+
+Zähle die Sekunden zwischen Blitz und Knall. Jede Sekunde Verzögerung steht für <InlineMath math="340\text{ m}" /> Entfernung, also wirkt das Zählen wie ein **Maßband für das Gewitter**.
+
+> Der Blitz kommt sofort an, also ist die Donnerverzögerung die Laufzeit des Schalls in eine Richtung. Verzögerung mal Schallgeschwindigkeit ergibt die Entfernung zum Gewitter.
+
+## Geschwindigkeit der Gewitterfront
+
+Das Flussdiagramm macht aus jeder Verzögerung eine Entfernung und teilt die Änderung durch die <InlineMath math="180\text{ s}" /> zwischen den beiden Blitzen.
 
 <Mermaid
   title={<>Donnerverzögerungen messen die Entfernung</>}
@@ -14,16 +31,42 @@ Das Licht kommt sofort an, die Verzögerung des Donners ist also seine Laufzeit,
   `}
 />
 
-Das Gewitter kam in drei Minuten, also <InlineMath math="180" /> s, um <InlineMath math="680" /> m näher, es nähert sich also mit <InlineMath math="680 \div 180 = 3{,}8" /> m/s.
+Die Verzögerung ist kürzer geworden, also **bewegt sich das Gewitter auf den Schüler zu**. Berechne die beiden Entfernungen und die Geschwindigkeit.
 
-**Wann es ankommt**: Beim zweiten Blitz ist die Front noch <InlineMath math="1360" /> m entfernt, mit <InlineMath math="3{,}8" /> m/s kommt sie also nach <InlineMath math="1360 \div 3{,}78 = 360" /> s an, etwa **sechs Minuten**.
+<BlockMath math="\begin{aligned}
+d_1 &= 340\times6{,}0=2040\text{ m}\\
+d_2 &= 340\times4{,}0=1360\text{ m}\\
+v &= \frac{2040-1360}{180}=3{,}78\text{ m s}^{-1}
+\end{aligned}" />
 
-**Eine Sekunde Verzögerung**: Dann ist die Front <InlineMath math="340" /> m entfernt, sie muss also noch <InlineMath math="1360 - 340 = 1020" /> m näher kommen, was <InlineMath math="1020 \div 3{,}78 = 270" /> s dauert, etwa **viereinhalb Minuten**.
+## Zeit bis zu einer Sekunde Verzögerung
 
-**Weggehen**: Die Front ist <InlineMath math="340" /> m hinter ihm und holt mit <InlineMath math="3{,}78 - 1{,}5 = 2{,}3" /> m/s auf, sie erreicht den Schüler also nach <InlineMath math="340 \div 2{,}3 = 150" /> s, etwa **zweieinhalb Minuten**.
+Eine Verzögerung von einer Sekunde heißt, dass die Front nur noch <InlineMath math="340\text{ m}" /> entfernt ist. Ab dem zweiten Blitz muss sie die **verbleibende Strecke** mit <InlineMath math="3{,}78\text{ m s}^{-1}" /> zurücklegen.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+d_3 &= 340\times1{,}0=340\text{ m}\\
+t &= \frac{1360-340}{3{,}78}=\frac{1020}{3{,}78}=270\text{ s}
+\end{aligned}" />
 
-- Etwa <InlineMath math="1{,}5" /> Minuten teilt durch <InlineMath math="60" /> s, nimmt **drei Minuten** als eine und macht das Gewitter viel zu schnell.
-- Etwa <InlineMath math="1{,}0" /> Minute addiert die Gehgeschwindigkeit, doch Weggehen **verringert** die Annäherung.
-- Etwa <InlineMath math="1{,}5" /> Minuten später übersieht das **eigene Gehen** des Schülers.
+Das sind <InlineMath math="4{,}5" /> Minuten. Die Verzögerung fällt außerdem alle drei Minuten um <InlineMath math="2{,}0\text{ s}" />, also dauern die nächsten <InlineMath math="3{,}0\text{ s}" /> viereinhalb Minuten, was das Ergebnis bestätigt.
+
+## Vom Gewitter weggehen
+
+Der Schüler geht jetzt mit <InlineMath math="1{,}5\text{ m s}^{-1}" /> weg, also holt die Front nur mit der **Differenz der beiden Geschwindigkeiten** auf.
+
+<BlockMath math="\begin{aligned}
+v_{\text{rel}} &= 3{,}78-1{,}5=2{,}28\text{ m s}^{-1}\\
+t &= \frac{340}{2{,}28}=149\text{ s}
+\end{aligned}" />
+
+Die Gewitterfront erreicht den Schüler etwa <InlineMath math="2{,}5" /> Minuten später.
+
+## Antworten mit falscher Uhr oder falschem Gehen
+
+- Etwa <InlineMath math="1{,}5" /> Minuten und dann <InlineMath math="35\text{ s}" /> nimmt die drei Minuten als **eine Minute**, wodurch das Gewitter dreimal zu schnell wirkt.
+- Eingeholt nach etwa <InlineMath math="1{,}0" /> Minute addiert die Gehgeschwindigkeit, als ginge der Schüler **auf das Gewitter zu**.
+- Eingeholt nach etwa <InlineMath math="1{,}5" /> Minuten übersieht das **eigene Gehen des Schülers**.
+
+# Antwort
+
+Die Verzögerung fällt **etwa <InlineMath math="4{,}5" /> Minuten nach dem zweiten Blitz** auf <InlineMath math="1{,}0\text{ s}" />, und die Gewitterfront erreicht den gehenden Schüler dann **etwa <InlineMath math="2{,}5" /> Minuten später**.

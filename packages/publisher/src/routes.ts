@@ -1,14 +1,16 @@
 import { routeIdentity } from "@nakafa/aksara-contracts/content";
+import type { ReleaseId } from "@nakafa/aksara-contracts/ids";
 import {
   ContentKeySchema,
   PublicPathSchema,
-  type ReleaseId,
 } from "@nakafa/aksara-contracts/ids";
 import { AppLocaleSchema } from "@nakafa/aksara-contracts/locale";
+import type {
+  ContentRouteChange,
+  ContentRouteItem,
+} from "@nakafa/aksara-contracts/release/route/spec";
 import {
-  type ContentRouteChange,
   ContentRouteChangeSchema,
-  type ContentRouteItem,
   ContentRouteItemSchema,
 } from "@nakafa/aksara-contracts/release/route/spec";
 import { compareCodeUnits } from "@nakafa/aksara-contracts/text/order";
@@ -122,7 +124,10 @@ function addOwner(
   }
   const owner: RouteOwner = { ...version, publicPath: version.publicPath };
   const identity = routeIdentity(owner);
-  const existing = Option.getOrUndefined(MutableHashMap.get(owners, identity));
+  const existing = owners.pipe(
+    MutableHashMap.get(identity),
+    Option.getOrUndefined
+  );
   if (existing !== undefined) {
     return Effect.fail(
       new RoutePlanConflictError({
@@ -177,7 +182,7 @@ function routeChanges(state: RoutePlanState) {
     ([identity, current]) => {
       const change = finalChange(
         current,
-        Option.getOrUndefined(MutableHashMap.get(state.next, identity))
+        state.next.pipe(MutableHashMap.get(identity), Option.getOrUndefined)
       );
       return change === undefined ? [] : [{ change, identity }];
     }

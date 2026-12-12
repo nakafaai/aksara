@@ -1,6 +1,18 @@
-Andi and Bima meet when Andi has run exactly <InlineMath math="400\text{ m}" />, one full lap, more than Bima. So the thing to track is the **difference in distance** <InlineMath math="g" />, Andi's distance minus Bima's. The plan: see how <InlineMath math="g" /> changes while Andi runs and while he drinks, then find when <InlineMath math="g" /> first reaches <InlineMath math="400" />.
+# Given
 
-# The difference while both run
+On a **<InlineMath math="400\text{ m}" /> oval track**, Andi and Bima start together from line <InlineMath math="S" /> in the same direction for <InlineMath math="25" /> minutes (<InlineMath math="1{,}500" /> seconds). **Andi runs at <InlineMath math="5\text{ m/s}" />** and stops at <InlineMath math="S" /> for **<InlineMath math="50" /> seconds** to drink after every <InlineMath math="4" /> laps, while **Bima runs nonstop at <InlineMath math="4\text{ m/s}" />**.
+
+# Asked
+
+The second at which Andi and Bima meet for the first time after the start.
+
+# Solution
+
+> Track the gap between their total distances over time, since they first meet when that lead hits one full lap while accounting for the steep drop during Andi's drinking stop.
+
+Follow how the **distance difference <InlineMath math="g" />** (Andi's distance minus Bima's) evolves during running and drinking stretches, then find when <InlineMath math="g" /> first reaches <InlineMath math="400\text{ m}" />.
+
+## The difference while both run
 
 While both are running, Andi covers <InlineMath math="5\text{ m}" /> each second and Bima <InlineMath math="4\text{ m}" />, so **the difference grows by <InlineMath math="1\text{ m}" /> every second**. Andi finishes his first <InlineMath math="4" /> laps in:
 
@@ -11,7 +23,7 @@ g(320) &= 1{,}600 - 4 \cdot 320 = 320
 
 A difference of <InlineMath math="320" /> is still less than <InlineMath math="400" />, so they don't meet before Andi stops.
 
-# The difference while Andi drinks
+## The difference while Andi drinks
 
 For <InlineMath math="50" /> seconds Andi stands still at <InlineMath math="S" />, but Bima keeps running. So **the difference shrinks at Bima's speed**, not at Andi's:
 
@@ -19,7 +31,7 @@ For <InlineMath math="50" /> seconds Andi stands still at <InlineMath math="S" /
 
 The difference can't reach <InlineMath math="400" /> while Andi drinks, because it only gets smaller.
 
-# When the difference reaches one lap
+## When the difference reaches one lap
 
 From second <InlineMath math="370" /> both run again, and the difference grows by <InlineMath math="1\text{ m}" /> each second again. It still needs <InlineMath math="400-120=280" /> metres:
 
@@ -64,7 +76,9 @@ The figure below draws the distance difference <InlineMath math="g" /> against t
   }}
 />
 
-# The wrong options
+The polyline confirms why the meeting is delayed: the first climb stops short at <InlineMath math="320\text{ m}" /> at second <InlineMath math="320" />, the drinking break drags the gap down to <InlineMath math="120\text{ m}" />, and the second climb finally hits <InlineMath math="g=400" /> at second <InlineMath math="650" />.
+
+## The wrong options
 
 Each other option **handles the rest break wrongly**:
 
@@ -73,4 +87,6 @@ Each other option **handles the rest break wrongly**:
 - Second <InlineMath math="600" /> gets the difference right but leaves the <InlineMath math="50" />-second break out of the clock, giving <InlineMath math="320+280" />.
 - Second <InlineMath math="700" /> shrinks the difference at Andi's speed, <InlineMath math="5 \cdot 50=250" />, so it's left with <InlineMath math="70" /> and still needs <InlineMath math="330" /> metres.
 
-So Andi and Bima first meet at second <InlineMath math="650" /> after the start.
+# Answer
+
+Andi and Bima meet for the first time after the start at **second <InlineMath math="650" />**.

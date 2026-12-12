@@ -1,27 +1,73 @@
-# Ein reiner Stoff erstarrt bei einer Temperatur, ein verunreinigter über einen Bereich
+# Gegeben
 
-Ein flaches Stück der Abkühlungskurve ist Erstarren bei fester Temperatur. **Eine kurze Senke davor ist Unterkühlung**, und eine Kurve, die nur abknickt, ohne flaches Stück, gehört zu einer verunreinigten Probe.
+Kupfer hat <InlineMath math="A_r=63{,}5" /> und **nur zwei Isotope, <InlineMath math="^{63}\text{Cu}" /> und <InlineMath math="^{65}\text{Cu}" />**. **<InlineMath math="15{,}9\text{ g}" /> Kupfer(II)-oxid** werden in **<InlineMath math="3{,}60\text{ dm}^3" /> Wasserstoff** erhitzt, bis der Wasserstoff verbraucht ist. Das entstandene Kupfer kommt in <InlineMath math="100\text{ cm}^3" /> Silbernitratlösung mit <InlineMath math="2{,}20\text{ mol dm}^{-3}" />, bis **ein Reaktant verbraucht ist**. Das molare Volumen ist <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Gesucht
+
+Der Anteil der Kupferatome, die <InlineMath math="^{63}\text{Cu}" /> sind, in Prozent, die Masse des entstehenden Silbers und die Masse des Kupfers, das nicht reagiert.
+
+# Lösung
+
+Denk an einen Staffellauf, bei dem jeder Läufer nur weitertragen kann, was ihm übergeben wurde. Beim Silbernitrat kommt nur das Kupfer an, das der Wasserstoff tatsächlich erzeugt hat. **Jede Stufe beginnt mit dem, was die Stufe davor wirklich geliefert hat**.
+
+> Suche in einer Reaktionskette auf jeder Stufe neu nach dem limitierenden Reaktanten, denn der Überschuss einer Stufe bleibt zurück und geht nie in die nächste über.
+
+## Die zwei Isotope aufteilen
+
+Sei <InlineMath math="x" /> der Anteil von Kupfer-63. Der Mittelwert <InlineMath math="63{,}5" /> liegt **ein Viertel des Wegs von <InlineMath math="63" /> nach <InlineMath math="65" />**, also muss das leichtere Isotop überwiegen:
+
+<BlockMath math="\begin{aligned}
+63x+65(1-x)&=63{,}5\\
+65-2x&=63{,}5\\
+x&=0{,}750
+\end{aligned}" />
+
+Drei von vier Kupferatomen sind Kupfer-63, das sind <InlineMath math="75{,}0\%" />.
+
+## Der Wasserstoff begrenzt das Kupfer
+
+Rechne Oxid und Gas in Mol um. Ein Wasserstoffmolekül reduziert ein Kupfer(II)-oxid, und **vom Wasserstoff ist weniger da**:
+
+<BlockMath math="\begin{aligned}
+n(\text{CuO})&=\frac{15{,}9}{79{,}5}=0{,}200\text{ mol}\\
+n(\text{H}_2)&=\frac{3{,}60}{24}=0{,}150\text{ mol}\\
+n(\text{Cu})&=n(\text{H}_2)=0{,}150\text{ mol}
+\end{aligned}" />
+
+Also bleiben <InlineMath math="0{,}0500\text{ mol}" /> schwarzes Oxid unreduziert, und nur <InlineMath math="0{,}150\text{ mol}" /> Kupfer gehen weiter zum Silbernitrat.
+
+## Die Silberionen begrenzen die Verdrängung
+
+Jedes Kupferatom braucht zwei Silberionen. Das Kupfer bräuchte <InlineMath math="0{,}300\text{ mol}" />, die Lösung hat aber nur <InlineMath math="0{,}220\text{ mol}" />, also **gehen die Silberionen zuerst aus**:
+
+<BlockMath math="\begin{aligned}
+n(\text{Ag}^+)&=2{,}20\times0{,}100=0{,}220\text{ mol}\\
+m(\text{Ag})&=0{,}220\times108=23{,}8\text{ g}\\
+n(\text{Cu})_{\text{verbr}}&=\frac{0{,}220}{2}=0{,}110\text{ mol}\\
+m(\text{Cu})'&=(0{,}150-0{,}110)\times63{,}5=2{,}54\text{ g}
+\end{aligned}" />
+
+Das Diagramm verfolgt die Metalle auf dem Labortisch in jeder Stufe. Folge der Kupferlinie, die nach dem Wasserstoff steigt und dann fällt, sobald Silber entsteht.
 
 <Chart
-  title={<>Abkühlungskurven von reinem und verunreinigtem Q</>}
-  categories={["Minute 0", "Minute 1", "Minute 2", "Minute 3", "Minute 4", "Minute 5", "Minute 6", "Minute 7", "Minute 8", "Minute 9", "Minute 10", "Minute 11"]}
+  title={<>Metalle auf dem Tisch in jeder Stufe</>}
+  description={<>Kupfer entsteht, bis der Wasserstoff verbraucht ist, und wird dann großteils zu Silber, bis die Silberionen ausgehen.</>}
+  categories={["Vor dem Erhitzen", "Nach dem Wasserstoff", "Nach dem Silbernitrat"]}
   series={[
-    { label: "Reines Q", mark: "line", values: [95, 90, 85, 81, 78, 80, 80, 80, 80, 80, 74, 68] },
-    { label: "Q mit Verunreinigung", mark: "line", values: [95, 90, 84, 79, 76, 75, 74, 73, 72, 70, 66, 61] },
+    { label: "Kupfermetall", mark: "line", values: [0.0, 9.53, 2.54] },
+    { label: "Silbermetall", mark: "line", values: [0.0, 0.0, 23.8] },
   ]}
-  valueLabel="Temperatur (°C)"
-  description={<>Temperaturen in den Minuten <InlineMath math="0" /> bis <InlineMath math="11" />. Reines Q: <InlineMath math="95" />, <InlineMath math="90" />, <InlineMath math="85" />, <InlineMath math="81" />, <InlineMath math="78" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="74" />, <InlineMath math="68^\circ\text{C}" />. Q mit Verunreinigung: <InlineMath math="95" />, <InlineMath math="90" />, <InlineMath math="84" />, <InlineMath math="79" />, <InlineMath math="76" />, <InlineMath math="75" />, <InlineMath math="74" />, <InlineMath math="73" />, <InlineMath math="72" />, <InlineMath math="70" />, <InlineMath math="66" />, <InlineMath math="61^\circ\text{C}" />.</>}
+  valueLabel="Masse (g)"
 />
 
-- I ist falsch: Reines Q sinkt in Minute <InlineMath math="4" /> auf <InlineMath math="78^\circ\text{C}" />, bevor sich Kristalle bilden, steigt dann auf <InlineMath math="80^\circ\text{C}" /> und bleibt dort. Sein Erstarrungspunkt ist <InlineMath math="80^\circ\text{C}" />.
-- II stimmt: Auf dem Plateau ersetzen Teilchen, die beim Zusammenrücken zum Feststoff Wärme abgeben, die verlorene Wärme, also hält sich die Temperatur.
-- III stimmt: Verunreinigtes Q hält nie eine konstante Temperatur. Es sinkt langsam von etwa <InlineMath math="76" /> auf <InlineMath math="72^\circ\text{C}" />, unter <InlineMath math="80^\circ\text{C}" />, erstarrt also über einen tieferen Bereich.
-- IV ist falsch: Eine konstante Temperatur heißt, dass die mittlere kinetische Energie der Teilchen gleich bleibt.
+Die Kupferlinie endet bei <InlineMath math="2{,}54\text{ g}" /> und nicht bei null, weil **die Silberionen vor dem Kupfer verbraucht waren**. Aus demselben Grund bleibt die Silberlinie bei <InlineMath math="23{,}8\text{ g}" /> stehen.
 
-Richtig sind also II und III.
+## Fehler auf jeder Stufe der Kette
 
-# Warum die anderen Antworten falsch sind
+- <InlineMath math="25{,}0\%" /> ist **der Anteil von Kupfer-65**, dem schwereren und selteneren Isotop.
+- <InlineMath math="32{,}4\text{ g}" /> mit <InlineMath math="0\text{ g}" /> Kupfer lässt **das gesamte Kupfer reagieren**, was <InlineMath math="0{,}300\text{ mol}" /> Silberionen bräuchte, mehr als die Lösung enthält.
+- <InlineMath math="16{,}2\text{ g}" /> mit <InlineMath math="0\text{ g}" /> setzt **ein Silberatom pro Kupferatom** frei, doch jedes Kupferatom gibt zwei Elektronen ab und setzt zwei Silberatome frei.
 
-- Nur I und III nimmt I auf und **liest die Unterkühlungssenke als Erstarrungspunkt**.
-- Nur I, II und IV nimmt I und IV auf und übersieht, was die Verunreinigung bewirkt.
-- Nur III und IV nimmt IV auf, was der konstanten Temperatur auf dem Plateau widerspricht.
+# Antwort
+
+**<InlineMath math="75{,}0\%" /> der Kupferatome sind <InlineMath math="^{63}\text{Cu}" />**, es entstehen **<InlineMath math="23{,}8\text{ g}" /> Silber**, und **<InlineMath math="2{,}54\text{ g}" /> Kupfer** reagieren nicht.

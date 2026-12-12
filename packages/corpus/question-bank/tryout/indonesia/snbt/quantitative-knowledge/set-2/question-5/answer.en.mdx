@@ -1,6 +1,22 @@
-Both quantities are fixed by <InlineMath math="u_1=4" /> and the ratio <InlineMath math="r" />. The ratio is hidden in the rule <InlineMath math="u_{n+2}=u_{n+1}+u_n" />, and **the convergence condition** picks one of two candidate ratios. After that, compute <InlineMath math="P" /> and <InlineMath math="Q" /> exactly and compare them.
+# Given
 
-# Finding the ratio
+An infinite geometric sequence with real terms starts at **<InlineMath math="u_1=4" />**, and **its series converges**. Every term from the third on equals the sum of the two terms before it.
+
+<BlockMath math="u_{n+2}=u_{n+1}+u_n,\quad n\ge1" />
+
+The quantity <InlineMath math="P" /> is the infinite sum of the series, while <InlineMath math="Q" /> is the sum of its first three terms.
+
+# Asked
+
+The correct relationship between <InlineMath math="P" /> and <InlineMath math="Q" />, that is, which is larger or whether they are equal.
+
+# Solution
+
+> A negative ratio makes the partial sums swing above and below the infinite sum. So the sum of the first few terms can exceed the sum of the whole series.
+
+Both quantities are fixed by <InlineMath math="u_1=4" /> and the ratio <InlineMath math="r" />. The ratio is hidden in the rule that adds the two previous terms, and **the convergence condition** picks one of two candidate ratios. After that, compute <InlineMath math="P" /> and <InlineMath math="Q" /> exactly and compare them.
+
+## Finding the ratio
 
 Write <InlineMath math="u_n=4r^{n-1}" />. The ratio <InlineMath math="r" /> can't be <InlineMath math="0" />, because <InlineMath math="r=0" /> gives <InlineMath math="u_3=0" />, while <InlineMath math="u_2+u_1=4" />. Divide the rule by <InlineMath math="u_n=4r^{n-1}" />, which isn't zero.
 
@@ -10,9 +26,13 @@ r^2&=r+1\\
 r&=\frac{1+\sqrt5}{2}\ \text{or}\ r=\frac{1-\sqrt5}{2}
 \end{aligned}" />
 
-An infinite geometric series **converges only when <InlineMath math="|r|<1" />**. Since <InlineMath math="\sqrt5>2" />, the first candidate is more than <InlineMath math="\tfrac32" /> and drops out. The second candidate satisfies <InlineMath math="-1<\tfrac{1-\sqrt5}{2}<0" /> because <InlineMath math="2<\sqrt5<3" />. So <InlineMath math="r=\tfrac{1-\sqrt5}{2}" />, and the ratio is negative.
+An infinite geometric series **converges only when <InlineMath math="|r|<1" />**. Since <InlineMath math="\sqrt5>2" />, the first candidate is more than <InlineMath math="\tfrac32" /> and drops out. The second candidate passes, because <InlineMath math="\sqrt5" /> lies between <InlineMath math="2" /> and <InlineMath math="3" />.
 
-# Computing both quantities
+<BlockMath math="2<\sqrt5<3\ \Rightarrow\ -1<\frac{1-\sqrt5}{2}<0" />
+
+So <InlineMath math="r=\tfrac{1-\sqrt5}{2}" />, and the ratio is negative.
+
+## Computing both quantities
 
 For <InlineMath math="P" />, use the infinite-sum formula <InlineMath math="\tfrac{u_1}{1-r}" />. For <InlineMath math="Q" />, **replace <InlineMath math="r^2" /> with <InlineMath math="r+1" />** so you don't have to square a radical.
 
@@ -21,7 +41,7 @@ P&=\frac{4}{1-r}=\frac{4}{\frac{1+\sqrt5}{2}}=\frac{8}{1+\sqrt5}=\frac{8(\sqrt5-
 Q&=4\left(1+r+r^2\right)=4\left(2+2r\right)=8(1+r)=8\cdot\frac{3-\sqrt5}{2}=12-4\sqrt5
 \end{aligned}" />
 
-# Comparing the radicals
+## Comparing the radicals
 
 Find the difference, then compare two positive numbers through their squares.
 
@@ -30,7 +50,7 @@ Q-P&=12-4\sqrt5-2\sqrt5+2=14-6\sqrt5\\
 14^2=196&>180=\left(6\sqrt5\right)^2
 \end{aligned}" />
 
-So <InlineMath math="14>6\sqrt5" />, which means <InlineMath math="Q-P>0" />. Check it a second way. Since <InlineMath math="r<0" />, **the terms alternate in sign**, and <InlineMath math="u_4=4r^3" /> is negative. The rest of the series after the third term is <InlineMath math="\tfrac{u_4}{1-r}" />, which is also negative, so <InlineMath math="P=Q+\tfrac{u_4}{1-r}" /> is smaller than <InlineMath math="Q" />.
+So <InlineMath math="14>6\sqrt5" />, which means <InlineMath math="Q-P>0" />. Check it a second way. Since <InlineMath math="r<0" />, **the terms alternate in sign**, and <InlineMath math="u_4=4r^3" /> is negative. The rest of the series after the third term is <InlineMath math="\tfrac{u_4}{1-r}" />, which is also negative, so <InlineMath math="P" />, which is <InlineMath math="Q" /> plus that negative remainder, is smaller than <InlineMath math="Q" />.
 
 A chart of the partial sums shows that second reason. Since the ratio is negative, the sum **jumps up and down in turn** while closing in on <InlineMath math="P" />. The sum of the first three terms, <InlineMath math="Q" />, is one of the upward jumps, so it sits above the line <InlineMath math="P" />.
 
@@ -45,10 +65,14 @@ A chart of the partial sums shows that second reason. Since the ratio is negativ
   valueLabel="Value of the sum"
 />
 
-# Traps in the other options
+The point at <InlineMath math="n=3" /> sits above the flat <InlineMath math="P" /> line, and the later points swing ever closer to that line. Its distance from the line is about <InlineMath math="0.58" />, the value of <InlineMath math="14-6\sqrt5" />, positive just as the exact calculation says.
+
+## Traps in the other options
 
 - <InlineMath math="P>Q" /> comes from assuming an infinite sum is **always bigger than the sum of its first few terms**. That's only true when every term is positive.
 - <InlineMath math="P=Q" /> would mean the rest of the series, <InlineMath math="u_4+u_5+\cdots" />, is zero, but that rest equals <InlineMath math="\tfrac{u_4}{1-r}\ne0" />.
 - The not-enough-information option comes from thinking both candidates for <InlineMath math="r" /> are possible, but <InlineMath math="r=\tfrac{1+\sqrt5}{2}" /> makes the series diverge.
 
-So the quantity <InlineMath math="Q" /> is greater than the quantity <InlineMath math="P" />.
+# Answer
+
+**The quantity <InlineMath math="Q=12-4\sqrt5" /> is greater than <InlineMath math="P=2\sqrt5-2" />, so <InlineMath math="Q>P" />**.

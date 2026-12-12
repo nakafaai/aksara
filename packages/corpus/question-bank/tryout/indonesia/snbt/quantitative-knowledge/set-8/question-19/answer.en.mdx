@@ -1,8 +1,26 @@
+# Given
+
+The geometric sequence <InlineMath math="u_1,u_2,u_3,\dots" /> has a **real ratio**, with **<InlineMath math="u_3=-6" />** and **<InlineMath math="u_2+u_4=15" />**.
+
+Each statement must hold for **every sequence that meets both conditions**, not just for one of them.
+
+# Asked
+
+Whether each of four statements is true or false: the sum of the first <InlineMath math="5" /> terms, the existence of an infinite sum, the possibility of a positive ratio, and the possibility of a positive seventh term.
+
+# Solution
+
+> When the conditions allow two ratios, a statement with the word **must** has to survive in both sequences, while a statement with the words **there is** only needs one of them.
+
 These two conditions don't necessarily give just one sequence. Here's the plan: write <InlineMath math="u_2" /> and <InlineMath math="u_4" /> using <InlineMath math="u_3" /> and the ratio <InlineMath math="r" />, find every possible ratio, then **judge each statement on every sequence that fits**.
 
-# Finding the ratio
+## Finding the ratio
 
-In a geometric sequence you get the next term by multiplying by the ratio. So <InlineMath math="u_4=u_3r=-6r" /> and <InlineMath math="u_2=\tfrac{u_3}{r}=-\tfrac6r" />, with <InlineMath math="r\ne0" /> because <InlineMath math="u_3\ne0" />.
+In a geometric sequence you get the next term by multiplying by the ratio. So the terms just before and after <InlineMath math="u_3" /> can be written with <InlineMath math="r" />, where <InlineMath math="r\ne0" /> because <InlineMath math="u_3\ne0" />.
+
+<BlockMath math="u_4=u_3r=-6r\qquad u_2=\frac{u_3}{r}=-\frac6r" />
+
+Substitute both into the condition <InlineMath math="u_2+u_4=15" />, then divide both sides by <InlineMath math="-6" /> and multiply by <InlineMath math="2r" />.
 
 <BlockMath math="\begin{aligned}
 -\tfrac6r-6r&=15\\
@@ -34,7 +52,9 @@ The chart below puts both sequences side by side. **The first five bars mirror e
   valueLabel="Value of the term"
 />
 
-# The first statement
+The seventh bar of both sequences sits below the axis, and in both sequences the bars switch sign every step, the mark of a negative ratio. This observation is a first hint for the third and fourth statements, which are proved in general below.
+
+## The first statement
 
 Notice that **the first <InlineMath math="5" /> terms of the two sequences are the same numbers in reverse order**. So their sums must be equal.
 
@@ -42,16 +62,22 @@ Notice that **the first <InlineMath math="5" /> terms of the two sequences are t
 
 The first statement holds for both sequences, so it's true.
 
-# The second statement
+## The second statement
 
 A geometric sequence has an infinite sum only if <InlineMath math="|r|<1" />. The sequence with <InlineMath math="r=-\tfrac12" /> does have the infinite sum <InlineMath math="\tfrac{-24}{1+\frac12}=-16" />. But the sequence with <InlineMath math="r=-2" /> also meets both conditions, and its terms grow without limit. Since **a claim that must hold has to hold for every sequence**, the second statement is false.
 
-# The third statement
+## The third statement
 
 For <InlineMath math="r>0" />, you have <InlineMath math="r+\tfrac1r\ge2" />, because <InlineMath math="(r-1)^2\ge0" /> is the same as <InlineMath math="r^2+1\ge2r" />, and then you divide by the positive <InlineMath math="r" />. So <InlineMath math="r+\tfrac1r" /> **can't equal <InlineMath math="-\tfrac52" /> when <InlineMath math="r" /> is positive**. No sequence has a positive ratio, so the third statement is false.
 
-# The fourth statement
+## The fourth statement
 
-The seventh term is <InlineMath math="u_7=u_3r^4=-6r^4" />. An even power of a nonzero real number is always positive, so **<InlineMath math="u_7" /> is always negative**, whatever the sign of the ratio. It's <InlineMath math="-96" /> for <InlineMath math="r=-2" /> and <InlineMath math="-\tfrac38" /> for <InlineMath math="r=-\tfrac12" />. The fourth statement is false.
+The seventh term comes from multiplying <InlineMath math="u_3" /> by the ratio four more times.
 
-So the first statement is **true**, and the second, third, and fourth are **false**.
+<BlockMath math="u_7=u_3r^4=-6r^4" />
+
+An even power of a nonzero real number is always positive, so **<InlineMath math="u_7" /> is always negative**, whatever the sign of the ratio. It's <InlineMath math="-96" /> for <InlineMath math="r=-2" /> and <InlineMath math="-\tfrac38" /> for <InlineMath math="r=-\tfrac12" />. The fourth statement is false.
+
+# Answer
+
+**The statement that the first <InlineMath math="5" /> terms add up to <InlineMath math="-\tfrac{33}{2}" /> is true, while the statements that an infinite sum must exist, that a positive ratio is possible, and that the seventh term can be positive are all false**.

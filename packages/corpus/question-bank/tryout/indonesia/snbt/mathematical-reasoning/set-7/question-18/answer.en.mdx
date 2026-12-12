@@ -1,6 +1,16 @@
-You're looking for the largest number of lab sessions in a week. The plan: cut each day into **runs of consecutive periods with no break** and without period <InlineMath math="1" />, count how many non-overlapping pairs of periods fit in each run, then add up all five days.
+# Given
 
-# Cutting each day into runs
+There is **one chemistry lab**, and each session requires **<InlineMath math="2" /> consecutive periods** on the same day without crossing a break or overlapping another session. **Period <InlineMath math="1" /> is unavailable** every day, with Monday to Thursday having <InlineMath math="9" /> periods (two breaks) and Friday having <InlineMath math="6" /> periods (one break).
+
+# Asked
+
+What is the maximum number of lab sessions that can be scheduled from Monday through Friday?
+
+# Solution
+
+> Drop period one and split each day at its breaks into unbroken runs of periods, then count how many disjoint two-period blocks fit inside each run.
+
+## Cutting each day into runs
 
 A session can't be split by a break, so **every break separates two runs of periods**. Period <InlineMath math="1" /> is also dropped because the lab isn't ready.
 
@@ -10,15 +20,17 @@ A session can't be split by a break, so **every break separates two runs of peri
 | Tuesday, Wednesday, Thursday | periods <InlineMath math="2" /> to <InlineMath math="3" />, <InlineMath math="4" /> to <InlineMath math="6" />, <InlineMath math="7" /> to <InlineMath math="9" /> | <InlineMath math="1+1+1=3" /> per day |
 | Friday | periods <InlineMath math="2" /> to <InlineMath math="4" />, <InlineMath math="5" /> to <InlineMath math="6" /> | <InlineMath math="1+1=2" /> |
 
-# Why a run of three fits only one session
+## Why a run of three fits only one session
 
 Two sessions can't share a period, so two sessions need <InlineMath math="4" /> different periods in one run. **A run of <InlineMath math="3" /> periods fits only one session**, and the leftover period is wasted. In general, a run of <InlineMath math="n" /> periods fits at most <InlineMath math="\left\lfloor \frac{n}{2}\right\rfloor" /> sessions.
 
-# The weekly total
+## The weekly total
+
+Add Monday, the three midweek days (Tuesday to Thursday), and Friday to get the weekly maximum.
 
 <BlockMath math="3+3\cdot3+2=3+9+2=14" />
 
-As a check, **every run in the table holds exactly one session**, and there are <InlineMath math="3+3\cdot3+2=14" /> runs, so a timetable with <InlineMath math="14" /> sessions really can be built.
+As a check, **every run in the table holds exactly one session**, and all <InlineMath math="14" /> runs are completely disjoint so a <InlineMath math="14" />-session schedule really can be built.
 
 The chart below sums up that table by day. **Monday to Thursday each hold <InlineMath math="3" /> sessions**, while Friday holds only <InlineMath math="2" /> because it has just one break.
 
@@ -31,11 +43,18 @@ The chart below sums up that table by day. **Monday to Thursday each hold <Inlin
   valueLabel="Sessions"
 />
 
-# The wrong options
+The five bars confirm a flat daily cap of <InlineMath math="3" /> sessions from Monday to Thursday and <InlineMath math="2" /> on Friday, summing to <InlineMath math="14" /> sessions for the week.
+
+## The wrong options
 
 - <InlineMath math="12" /> forgets Friday and only counts Monday to Thursday.
 - <InlineMath math="16" /> forgets that **period <InlineMath math="1" /> can't be used**. The run of periods <InlineMath math="1" /> to <InlineMath math="4" /> on Monday and Friday then seems to fit two sessions.
-- <InlineMath math="18" /> ignores the breaks and just halves the usable periods of each day: <InlineMath math="4+4\cdot3+2=18" />.
+- <InlineMath math="18" /> ignores the breaks and just halves the usable periods of each day.
+
+  <BlockMath math="4+4\cdot3+2=18" />
+
 - <InlineMath math="21" /> halves all <InlineMath math="42" /> periods of the week without looking at breaks or period <InlineMath math="1" />.
 
-So at most <InlineMath math="14" /> lab sessions can be scheduled in a week.
+# Answer
+
+At most **<InlineMath math="14" /> lab sessions** can be scheduled in the chemistry lab in one week.

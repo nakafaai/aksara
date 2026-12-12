@@ -5,10 +5,12 @@ import {
   CorpusSourcePathSchema,
   PublicPathSchema,
 } from "@nakafa/aksara-contracts/ids";
+import type {
+  ActiveAppLocaleList,
+  AppLocale,
+} from "@nakafa/aksara-contracts/locale";
 import {
   ACTIVE_APP_LOCALES,
-  type ActiveAppLocaleList,
-  type AppLocale,
   AppLocaleSchema,
   ArtifactLocaleSchema,
 } from "@nakafa/aksara-contracts/locale";
@@ -29,15 +31,16 @@ import {
   contentHeadOrder,
   requireSourceLocale,
 } from "#corpus/locale/source";
+import type { MaterialDomainDescriptor } from "#corpus/material/domain";
 import {
   decodeMaterialDomains,
-  type MaterialDomainDescriptor,
   MaterialDomainDescriptorSchema,
   requireMaterialDomain,
 } from "#corpus/material/domain";
 import { materialLessonPath } from "#corpus/material/route";
 import type { LessonMaterialSource } from "#corpus/material/schema";
 import { LessonMaterialSourceSchema } from "#corpus/material/schema";
+import type { MaterialOrigin } from "#corpus/material/source";
 import { decodeMaterialSources } from "#corpus/material/source";
 
 export const MaterialEntrySchema = Schema.Struct({
@@ -132,6 +135,9 @@ export const projectMaterial = Effect.fn("AksaraCorpus.projectMaterial")(
         appLocale,
         artifactLocale: appLocale,
         contentKey,
+        ...(section.evidenceUrls === undefined
+          ? {}
+          : { evidenceUrls: section.evidenceUrls }),
         graph,
         materialKey: source.key,
         order: sectionIndex + 1,
@@ -229,12 +235,12 @@ export const validateMaterialEntries = Effect.fn(
 export const decodeMaterialRegistry = Effect.fn(
   "AksaraCorpus.decodeMaterialRegistry"
 )(function* (
-  input?: unknown,
+  origin: MaterialOrigin,
   domainDescriptors?: readonly MaterialDomainDescriptor[],
   appLocales: ActiveAppLocaleList = ACTIVE_APP_LOCALES
 ) {
   const descriptors = domainDescriptors ?? (yield* decodeMaterialDomains());
-  const sources = yield* decodeMaterialSources(input);
+  const sources = yield* decodeMaterialSources(origin);
   const bindings = yield* validateMaterialSources(sources, descriptors);
   const expanded = yield* Effect.forEach(bindings, (binding) =>
     expandMaterial(binding, appLocales)

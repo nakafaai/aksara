@@ -1,21 +1,32 @@
-Every statement depends on the capital-months, so work those out first. Ayu has <InlineMath math="40\cdot3+20\cdot9=300" />, Bima <InlineMath math="30\cdot6+40\cdot6=420" />, and Citra <InlineMath math="90\cdot8=720" />, for a total of <InlineMath math="1{,}440" />. The plan: judge each statement with these capital-months, and for every what-if, **recount the capital-months that change**.
+# Given
 
-# Bima's part and Ayu's part
+The owners' capital-months are **Ayu <InlineMath math="300" />**, **Bima <InlineMath math="420" />**, and **Citra <InlineMath math="720" />**, totaling <InlineMath math="1{,}440" />. Before profit is split by capital-months, Ayu always receives a fixed <InlineMath math="\text{Rp}12" /> million annual salary, followed by a <InlineMath math="10\%" /> reserve cut from the remainder.
+
+# Asked
+
+Determine whether each of the four statements about the coffee shop's profit split and what-if scenarios is true or false.
+
+# Solution
+
+> Test every scenario by recalculating the combined capital-months and separating the fixed salary, which never scales proportionally when net profit doubles.
+
+## Share of Bima and Ayu
 
 Ayu's first deposit is bigger, but **the profit is shared by capital-months, not by first deposits**. Ayu takes out <InlineMath math="20" /> million from April, while Bima adds <InlineMath math="10" /> million from July. That gives <InlineMath math="420>300" />, so Bima's part is bigger whatever the profit. The first statement is **true**.
 
-# Doubling the profit
+## Doubling the profit
 
-Ayu's salary stays at <InlineMath math="12" /> million, so **the salary doesn't double**. Compare with numbers. For a profit of <InlineMath math="252" /> million, the shared profit is <InlineMath math="0.9\cdot240=216" /> million and Ayu receives <InlineMath math="12+\frac{5}{24}\cdot216=57" /> million. For a profit of <InlineMath math="504" /> million, the calculation looks like this.
+Ayu's salary stays at <InlineMath math="12" /> million, so **the salary doesn't double**. Compare what Ayu receives when net profit is <InlineMath math="252" /> million versus when it doubles to <InlineMath math="504" /> million.
 
 <BlockMath math="\begin{aligned}
-\text{shared profit} &= 0.9\cdot(504-12)=0.9\cdot492=442.8 \\
-\text{Ayu's money} &= 12+\frac{5}{24}\cdot442.8=12+92.25=104.25
+\text{at } 252\text{ million} &: \text{shared}=0.9\cdot240=216,\quad \text{Ayu}=12+\frac{5}{24}\cdot216=57 \\
+\text{at } 504\text{ million} &: \text{shared}=0.9\cdot(504-12)=442.8 \\
+&\quad \text{Ayu}=12+\frac{5}{24}\cdot442.8=12+92.25=104.25
 \end{aligned}" />
 
 That's <InlineMath math="104.25" /> million, not <InlineMath math="2\cdot57=114" /> million. The second statement is **false**.
 
-# If Ayu keeps her money in
+## If Ayu keeps her money in
 
 Citra's part is her capital-months divided by **the capital-months of all the owners together**, so a change in someone else's capital affects her too. Without the withdrawal, Ayu has <InlineMath math="40\cdot12=480" />.
 
@@ -26,13 +37,13 @@ Citra's part is her capital-months divided by **the capital-months of all the ow
 
 Citra's part falls from <InlineMath math="\frac12" /> to <InlineMath math="\frac49" />. The third statement is **false**.
 
-# If Citra joins earlier
+## If Citra joins earlier
 
 Joining at the start of April means Citra's money works for <InlineMath math="9" /> months, so her capital-months are <InlineMath math="90\cdot9=810" />. **The top and the bottom of the fraction both grow by <InlineMath math="90" />**, so you have to recalculate the fraction.
 
 <BlockMath math="\frac{810}{300+420+810}=\frac{810}{1{,}530}=\frac{9}{17}" />
 
-Since <InlineMath math="9\cdot2=18>17" />, the fraction <InlineMath math="\frac{9}{17}" /> is more than a half. The fourth statement is **true**.
+Since <InlineMath math="9\cdot2=18" /> exceeds <InlineMath math="17" />, the fraction <InlineMath math="\frac{9}{17}" /> is indeed more than a half. The fourth statement is **true**.
 
 The chart below compares Citra's part in the actual case and in both what-ifs. **The second bar drops below the half line**, while the third bar rises above it.
 
@@ -49,4 +60,8 @@ The chart below compares Citra's part in the actual case and in both what-ifs. *
   valueLabel="Citra's part (%)"
 />
 
-So the first statement is true, the second is false, the third is false, and the fourth is true.
+Comparing the three bars confirms that Citra's share drops to <InlineMath math="44.4\%" /> if Ayu keeps her capital in, and climbs past the <InlineMath math="50\%" /> mark to <InlineMath math="52.9\%" /> if Citra enters in April.
+
+# Answer
+
+The verdicts for the four statements in order are **true, false, false, and true**.

@@ -1,0 +1,83 @@
+# Given
+
+The water surface in the full tower is **<InlineMath math="25\text{ m}" /> above the ground**. Floors are <InlineMath math="3.0\text{ m}" /> apart, so the floor <InlineMath math="3" /> taps are <InlineMath math="9.0\text{ m}" /> up. The washing machine needs a **gauge pressure of at least <InlineMath math="5.0\times10^{4}\text{ Pa}" />**, with <InlineMath math="\rho=1000\text{ kg m}^{-3}" /> and <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+The tank has a **cross-section of <InlineMath math="10\text{ m}^2" />** and its bottom is <InlineMath math="20\text{ m}" /> up. By evening <InlineMath math="30\text{ m}^3" /> has been drawn off.
+
+# Asked
+
+The gauge pressure at a floor <InlineMath math="3" /> tap with the tank full, the highest floor where the machine works then and in the evening, and the volume left in the tank when the machine on floor <InlineMath math="6" /> stops working.
+
+# Solution
+
+Dive to the bottom of a pool and your ears feel **all the water above you**. A tap feels the water standing between it and the surface in the tower, so only that height counts, not the length of the pipes.
+
+> A gauge reads only the pressure above atmospheric pressure, so it counts the water column alone, with no air pressure added on top.
+
+## The pressure on floor three
+
+The column above the floor <InlineMath math="3" /> tap runs **from the tap up to the surface in the tower**:
+
+<BlockMath math="\begin{aligned}
+h&=25-9.0=16\text{ m}\\
+p&=\rho gh=1000\times10\times16=1.6\times10^{5}\text{ Pa}
+\end{aligned}" />
+
+## The highest working floor with a full tank
+
+Turn the machine's pressure into the height of water that gives it:
+
+<BlockMath math="h_{\min}=\frac{5.0\times10^{4}}{1000\times10}=5.0\text{ m}" />
+
+So a tap works only while **the surface is at least <InlineMath math="5.0\text{ m}" /> above it**. With the surface at <InlineMath math="25\text{ m}" />, floor <InlineMath math="n" /> at <InlineMath math="3.0n" /> metres must satisfy:
+
+<BlockMath math="\begin{aligned}
+3.0n&\le25-5.0=20\\
+n&\le6.7\ \Rightarrow\ n=6
+\end{aligned}" />
+
+## The evening level
+
+Spreading <InlineMath math="30\text{ m}^3" /> over **a <InlineMath math="10\text{ m}^2" /> cross-section** lowers the surface by a few metres only:
+
+<BlockMath math="\begin{aligned}
+\Delta h&=\frac{30}{10}=3.0\text{ m}\\
+h_{\text{surface}}&=25-3.0=22\text{ m}
+\end{aligned}" />
+
+The chart below shows the water standing above each tap, with the tank full and in the evening. Compare each bar with the <InlineMath math="5.0\text{ m}" /> line the machine needs.
+
+<Chart
+  title={<>Water standing above each floor's tap</>}
+  description={<>The machine needs <InlineMath math="5.0\text{ m}" />. With the tank full, floor <InlineMath math="6" /> still has <InlineMath math="7.0\text{ m}" />. In the evening the surface is <InlineMath math="3.0\text{ m}" /> lower and floor <InlineMath math="5" /> is the last to clear the line.</>}
+  bars="apart"
+  categories={["Floor 3", "Floor 4", "Floor 5", "Floor 6", "Floor 7"]}
+  series={[
+    { label: "Tank full", mark: "bar", values: [16, 13, 10, 7, 4] },
+    { label: "Evening", mark: "bar", values: [13, 10, 7, 4, 1] },
+    { label: "Needed by the machine", mark: "line", values: [5, 5, 5, 5, 5] },
+  ]}
+  valueLabel="Water above the tap (m)"
+/>
+
+In the evening floor <InlineMath math="6" /> drops to <InlineMath math="4.0\text{ m}" />, below the line, while **floor <InlineMath math="5" /> still has <InlineMath math="7.0\text{ m}" />**. Taps up to <InlineMath math="17\text{ m}" /> work, so floor <InlineMath math="5" /> at <InlineMath math="15\text{ m}" /> is the highest.
+
+## When floor six stops
+
+The floor <InlineMath math="6" /> tap at <InlineMath math="18\text{ m}" /> needs the surface **at <InlineMath math="23\text{ m}" /> or higher**. The bottom of the tank is at <InlineMath math="20\text{ m}" />, so the water left at that moment is:
+
+<BlockMath math="\begin{aligned}
+h_{\text{surface}}&=18+5.0=23\text{ m}\\
+V&=(23-20)\times10=30\text{ m}^3
+\end{aligned}" />
+
+## Answers that misread the water tower
+
+- A pressure of <InlineMath math="2.6\times10^{5}\text{ Pa}" /> adds **atmospheric pressure**, which a gauge leaves out.
+- No working floor in the evening reads <InlineMath math="30\text{ m}^3" /> as a drop of <InlineMath math="30\text{ m}" />.
+- A volume of <InlineMath math="20\text{ m}^3" /> is the water already drawn off when floor <InlineMath math="6" /> stops, not the water left.
+- A volume of <InlineMath math="3.0\text{ m}^3" /> forgets to multiply the depth by the area of the tank.
+
+# Answer
+
+A floor <InlineMath math="3" /> tap reads **<InlineMath math="1.6\times10^{5}\text{ Pa}" />, the machine works up to floor <InlineMath math="6" /> with a full tank and up to floor <InlineMath math="5" /> in the evening, and <InlineMath math="30\text{ m}^3" /> is left when floor <InlineMath math="6" /> stops**.

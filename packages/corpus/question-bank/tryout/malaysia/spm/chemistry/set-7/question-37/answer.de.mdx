@@ -1,6 +1,39 @@
-# Teile die Kette durch eine Einheit, rechne die Zufuhr für den Umsatz hoch und cracke dann ein Hexan je Propen
+# Gegeben
 
-Jede Propeneinheit hat <InlineMath math="M_r=42" />, also enthält eine Kette <InlineMath math="84{.}000\div42=2000" /> Einheiten. Das Polymer sind <InlineMath math="1000\div42=23{,}8\text{ mol}" /> Einheiten. **Nur <InlineMath math="92\%" /> der Zufuhr polymerisieren**, also müssen <InlineMath math="23{,}8\div0{,}92=25{,}9\text{ mol}" /> Propen zugeführt werden, <InlineMath math="621\text{ dm}^3" />. **Jedes Hexan gibt ein Propen**, also werden <InlineMath math="25{,}9\text{ mol}" /> Hexan gecrackt, <InlineMath math="25{,}9\times86=2{,}23\text{ kg}" />.
+Polypropen ist das Additionspolymer von Propen, <InlineMath math="\text{CH}_2{=}\text{CHCH}_3" />, mit Ketten der **mittleren relativen Molekülmasse <InlineMath math="84\,000" />**. Eine Anlage stellt **<InlineMath math="1{,}00\text{ kg}" /> Polypropen** her, und **nur <InlineMath math="92\%" /> des zugeführten Propens** polymerisieren. Das Propen stammt aus dem Cracken von Hexan. <InlineMath math="\text{H}=1" />, <InlineMath math="\text{C}=12" />, das molare Volumen ist <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+<BlockMath math="\text{C}_6\text{H}_{14}\rightarrow\text{C}_3\text{H}_6+\text{C}_3\text{H}_8" />
+
+# Gesucht
+
+Die Zahl der Propeneinheiten in einer mittleren Kette, das zuzuführende Volumen Propen und die Masse Hexan, die gecrackt werden muss.
+
+# Lösung
+
+Stell dir eine Kette aus lauter gleichen Perlen vor. Die Masse der Kette geteilt durch die Masse einer Perle verrät, wie viele Perlen sie hat. Bei der Additionspolymerisation **wird jedes Propenmolekül zu einer Wiederholungseinheit** gleicher Masse, also zählt die Kettenmasse die Einheiten.
+
+> Wenn nur ein Teil eines Edukts umgesetzt wird, teilst du die Menge im Produkt durch den Umsatzanteil und erhältst die Menge, die zugeführt werden muss.
+
+## Einheiten in einer mittleren Kette
+
+Die Additionspolymerisation fügt keine Atome hinzu und entfernt keine, also **hat eine Wiederholungseinheit die Masse eines Propenmoleküls**.
+
+<BlockMath math="\begin{aligned}
+M_r(\text{C}_3\text{H}_6)&=3(12)+6(1)=42\\
+\text{Einheiten}&=\frac{84\,000}{42}=2000
+\end{aligned}" />
+
+## Zuzuführendes Propen
+
+Das Kilogramm Polymer enthält eine feste Zahl an Propeneinheiten, und **die Zufuhr muss größer sein**, weil <InlineMath math="8\%" /> davon nie polymerisieren.
+
+<BlockMath math="\begin{aligned}
+n_\text{Polymer}&=\frac{1000}{42}=23{,}81\text{ mol}\\
+n_\text{Zufuhr}&=\frac{23{,}81}{0{,}92}=25{,}88\text{ mol}\\
+V_{\text{C}_3\text{H}_6}&=25{,}88\times24=621\text{ dm}^3
+\end{aligned}" />
+
+Das Diagramm unten vergleicht das Propen im Polymer mit dem Propen, das zugeführt werden muss. Achte darauf, welcher Balken höher ist.
 
 <Chart
   title={<>Zugeführtes und verbrauchtes Propen</>}
@@ -13,13 +46,25 @@ Jede Propeneinheit hat <InlineMath math="M_r=42" />, also enthält eine Kette <I
   valueLabel="Stoffmenge (mol)"
 />
 
+Das Diagramm zeigt den Zufuhrbalken um das nicht umgesetzte Gas höher als den Polymerbalken. **Die Division durch <InlineMath math="0{,}92" />** macht die Zufuhr größer, nie kleiner.
+
+## Zu crackendes Hexan
+
+Die Crackgleichung liefert **aus jedem Hexan ein Propen und ein Propan**, also ist die Stoffmenge Hexan gleich der Stoffmenge des zugeführten Propens.
+
 <BlockMath math="\begin{aligned}
-n&=\tfrac{84{.}000}{42}=2000,\quad n(\text{C}_3\text{H}_6)=\tfrac{1000\div42}{0{,}92}=25{,}9\text{ mol}\\
-V&=25{,}9\times24=621\text{ dm}^3,\quad m(\text{C}_6\text{H}_{14})=25{,}9\times86=2{,}23\times10^3\text{ g}
+M_r(\text{C}_6\text{H}_{14})&=6(12)+14(1)=86\\
+m_{\text{C}_6\text{H}_{14}}&=25{,}88\times86=2{,}23\times10^{3}\text{ g}=2{,}23\text{ kg}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Es braucht mehr als die doppelte Polymermasse an Hexan, weil **die Hälfte jedes Hexans als Propan abgeht**.
 
-- <InlineMath math="571\text{ dm}^3" /> und <InlineMath math="2{,}05\text{ kg}" /> übersehen den Umsatz von <InlineMath math="92\%" />. **Es muss mehr Propen zugeführt werden, als im Polymer landet**.
-- <InlineMath math="1000" /> Einheiten teilt durch <InlineMath math="84" />, die doppelte Masse einer Propeneinheit.
-- <InlineMath math="1{,}11\text{ kg}" /> macht aus jedem Hexan zwei Propen, doch die Gleichung gibt ein Propen und ein Propan.
+## Wo die Polymerrechnung kippt
+
+- <InlineMath math="571\text{ dm}^3" /> und <InlineMath math="2{,}05\text{ kg}" /> übersehen den Umsatz, doch **es muss mehr Propen zugeführt werden, als im Polymer landet**.
+- <InlineMath math="1000" /> Einheiten teilt die Kettenmasse durch <InlineMath math="84" />, die doppelte Masse einer Propeneinheit.
+- <InlineMath math="1{,}11\text{ kg}" /> macht aus jedem Hexan zwei Propen, doch die Gleichung liefert ein Propen und ein Propan.
+
+# Antwort
+
+Eine mittlere Kette hat **<InlineMath math="2000" /> Propeneinheiten**, die Anlage muss **<InlineMath math="621\text{ dm}^3" /> Propen** zuführen und **<InlineMath math="2{,}23\text{ kg}" /> Hexan** cracken.

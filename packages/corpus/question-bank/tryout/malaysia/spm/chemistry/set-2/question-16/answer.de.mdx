@@ -1,23 +1,71 @@
-# Wende die Temperatur- und die Konzentrationsänderung nacheinander an
+# Gegeben
 
-Das Kreuz verschwindet, wenn im gleichen Volumen dieselbe Menge Schwefel entstanden ist. **Halbe Konzentration heißt halbe Geschwindigkeit, also doppelte Zeit**, und den Temperatureffekt liest du aus dem Diagramm.
+Eine **Probe von <InlineMath math="2{,}40\text{ g}" />, die nur Calciumcarbonat und Magnesiumoxid enthält**, kommt in **<InlineMath math="100\text{ cm}^3" /> Salzsäure mit <InlineMath math="1{,}00\text{ mol dm}^{-3}" />**. Der Graph des aufgefangenen Kohlenstoffdioxids wird bei **<InlineMath math="480\text{ cm}^3" /> flach, erstmals erreicht nach <InlineMath math="120\text{ s}" />**. Das Volumen der Lösung bleibt <InlineMath math="100\text{ cm}^3" />, und das molare Volumen ist <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Zeit bis das Kreuz verschwindet</>}
-  categories={["30 °C", "35 °C", "40 °C", "45 °C", "50 °C"]}
-  series={[
-    { label: "Zeit (s)", mark: "line", values: [60, 45, 34, 26, 20] },
-  ]}
-  valueLabel="Zeit (s)"
-  description={<>Mit <InlineMath math="50\text{ cm}^3" /> Natriumthiosulfatlösung der Konzentration <InlineMath math="0{,}20\text{ mol dm}^{-3}" /> betragen die Zeiten bei <InlineMath math="30" />, <InlineMath math="35" />, <InlineMath math="40" />, <InlineMath math="45" /> und <InlineMath math="50^\circ\text{C}" /> <InlineMath math="60" />, <InlineMath math="45" />, <InlineMath math="34" />, <InlineMath math="26" /> und <InlineMath math="20\text{ s}" />.</>}
+# Gesucht
+
+Der Anteil an Calciumcarbonat in der Probe in Prozent, die mittlere Geschwindigkeit der Gasbildung und die Konzentration der übrigen Salzsäure in der Lösung.
+
+# Lösung
+
+Stell dir zwei Gäste auf einer Feier vor, einer redet laut, der andere isst still. Den Redner zählst du am Lärm, doch der stille Gast leert trotzdem Teller. **Nur das Carbonat sprudelt**, aber das Magnesiumoxid verbraucht leise ebenfalls Säure.
+
+> Eine mittlere Geschwindigkeit verteilt die gesamte Änderung auf die gesamte Zeit. Lies darum das Endvolumen und die Zeit ab, bei der die Kurve zum ersten Mal flach wird.
+
+## Wo die Kurve flach wird
+
+Beobachte den Kolben im Labor unten. Er bewegt sich anfangs schnell, wird langsamer und bleibt stehen, wenn das Carbonat verbraucht ist.
+
+<GasRateLab
+  title={<>Die Probe schäumt in einen Kolbenprober</>}
+  description={<>Ein Lauf mit Körnern. Der Kolben bleibt bei <InlineMath math="0{,}0200\text{ mol}" /> Kohlenstoffdioxid stehen, mehr kann das Carbonat nicht liefern.</>}
+  runs={[{ amount: 0.02, solid: "granules" }]}
+  showCurves
+  labels={{
+    final: <>Endmenge an Kohlenstoffdioxid</>,
+    runs: [<>Probe in Säure</>],
+    solids: { chips: <>Stücke</>, granules: <>Körner</>, powder: <>Pulver</> },
+    time: "Zeit",
+    view: "Gassammlung aus der Probe",
+  }}
 />
 
-- Temperatur: Bei <InlineMath math="45^\circ\text{C}" /> braucht die unverdünnte Lösung <InlineMath math="26\text{ s}" />.
-- Konzentration: <InlineMath math="15\text{ cm}^3" />, auf <InlineMath math="50\text{ cm}^3" /> aufgefüllt, sind <InlineMath math="\dfrac{15}{50} = 0{,}30" /> der ursprünglichen Konzentration, also läuft die Reaktion <InlineMath math="0{,}30" />-mal so schnell und dauert <InlineMath math="\dfrac{1}{0{,}30}" />-mal so lange.
-- Erwartete Zeit: <InlineMath math="26 \times \dfrac{50}{15} = 87\text{ s}" />.
+Der Graph in der Aufgabe wird bei **<InlineMath math="480\text{ cm}^3" /> flach, erstmals erreicht nach <InlineMath math="120\text{ s}" />**. Teile das ganze Volumen durch die ganze Zeit:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\bar r=\frac{480\text{ cm}^3}{120\text{ s}}=4{,}00\text{ cm}^3\text{ s}^{-1}" />
 
-- <InlineMath math="26\text{ s}" /> nutzt nur den Temperatureffekt und **vergisst, dass die Lösung verdünnt wurde**.
-- <InlineMath math="200\text{ s}" /> skaliert die Zeit bei <InlineMath math="30^\circ\text{C}" />, berücksichtigt also die Verdünnung, vergisst aber die höhere Temperatur.
-- <InlineMath math="8\text{ s}" /> multipliziert mit <InlineMath math="0{,}30" />, statt zu teilen, als würde Verdünnen die Reaktion beschleunigen.
+Zu Beginn ist die echte Geschwindigkeit höher und gegen Ende niedriger, und der Mittelwert gleicht beides aus.
+
+## Nur das Carbonat sprudelt
+
+Jedes Carbonat liefert **ein Kohlenstoffdioxidmolekül**, also zählt das Endvolumen direkt das Carbonat:
+
+<BlockMath math="\begin{aligned}
+n(\text{CaCO}_3)&=n(\text{CO}_2)=\frac{480}{24\,000}=0{,}0200\text{ mol}\\
+m(\text{CaCO}_3)&=0{,}0200\times100=2{,}00\text{ g}\\
+\frac{2{,}00}{2{,}40}\times100\%&=83{,}3\%
+\end{aligned}" />
+
+Die übrigen <InlineMath math="0{,}400\text{ g}" /> der Probe sind Magnesiumoxid.
+
+## Das Oxid verbraucht trotzdem Säure
+
+Magnesiumoxid ist eine Base und neutralisiert Säure ohne Gas. **Im Graphen taucht es nie auf, leert den Kolben aber trotzdem**:
+
+<BlockMath math="\begin{aligned}
+n(\text{MgO})&=\frac{0{,}400}{40}=0{,}0100\text{ mol}\\
+n(\text{HCl})'&=0{,}100-2\times0{,}0200-2\times0{,}0100=0{,}0400\text{ mol}\\
+c&=\frac{0{,}0400}{0{,}100}=0{,}400\text{ mol dm}^{-3}
+\end{aligned}" />
+
+Als das Gas aufhört, ist noch Säure da. Die Kurve wurde also flach, weil das Carbonat ausging und nicht die Säure.
+
+## Ablesungen ohne Reaktant oder mit gekippter Rate
+
+- <InlineMath math="16{,}7\%" /> ist **der Anteil des Magnesiumoxids**, nicht des Calciumcarbonats.
+- <InlineMath math="0{,}250\text{ cm}^3\text{ s}^{-1}" /> setzt **die Zeit nach oben**, das ergibt Sekunden pro Kubikzentimeter und keine Geschwindigkeit.
+- <InlineMath math="0{,}600\text{ mol dm}^{-3}" /> **vergisst die Säure, die das Oxid verbraucht**, weil im Graphen nur das Carbonat sichtbar ist.
+
+# Antwort
+
+Die Probe besteht zu **<InlineMath math="83{,}3\%" /> aus Calciumcarbonat**, das Gas entsteht im Mittel mit **<InlineMath math="4{,}00\text{ cm}^3\text{ s}^{-1}" />**, und **Salzsäure mit <InlineMath math="0{,}400\text{ mol dm}^{-3}" />** bleibt übrig.

@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Perhitungan Kesetimbangan dengan K dan Q",
+  description:
+    "Isi tabel awal, perubahan, dan setimbang, hitung konsentrasi saat setimbang, cek hasilnya dengan Kc, dan bandingkan Q dengan K untuk menentukan arah pergeseran.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kesetimbangan Kimia",
+};
+
+## Tabel Perhitungan
+
+Nilai <InlineMath math="K_c" /> memberi kamu dua langkah praktis saat menghadapi soal kesetimbangan kimia. Kamu bisa menghitung **konsentrasi akhir setiap zat saat setimbang** dari jumlah mula-mula, atau memeriksa **arah pergeseran campuran** yang belum mencapai kesetimbangan.
+
+Untuk melacak berapa banyak zat yang habis dan terbentuk, pakai **tabel mula-mula, bereaksi, setimbang**. Bayangkan seperti catatan kas harian: saldo awal ditambah pemasukan atau dikurangi pengeluaran menghasilkan saldo akhir.
+
+Misalkan kamu memasukkan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{H_2}" /> dan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{I_2}" /> ke wadah <InlineMath math="1\text{ L}" /> dengan <InlineMath math="K_c = 64" /> untuk reaksi berikut.
+
+<BlockMath math="\mathrm{H_2}(g) + \mathrm{I_2}(g) \rightleftharpoons 2\mathrm{HI}(g)" />
+
+Karena volume wadah <InlineMath math="1\text{ L}" />, konsentrasi awal <InlineMath math="\mathrm{H_2}" /> dan <InlineMath math="\mathrm{I_2}" /> masing-masing <InlineMath math="1\text{ M}" />. Misalkan sebanyak <InlineMath math="x" /> bereaksi, maka <InlineMath math="\mathrm{HI}" /> yang terbentuk adalah <InlineMath math="2x" /> sesuai koefisiennya.
+
+| Zat | <InlineMath math="\mathrm{H_2}" /> | <InlineMath math="\mathrm{I_2}" /> | <InlineMath math="\mathrm{HI}" /> |
+| :--- | :--- | :--- | :--- |
+| Mula-mula | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
+| Bereaksi | <InlineMath math="-x" /> | <InlineMath math="-x" /> | <InlineMath math="+2x" /> |
+| Setimbang | <InlineMath math="1 - x" /> | <InlineMath math="1 - x" /> | <InlineMath math="2x" /> |
+
+## Mencari Nilai x
+
+Setelah tabel terisi, **tinggal satu besaran yang belum diketahui**, dan rumus <InlineMath math="K_c" /> menentukannya.
+
+Masukkan baris setimbang ke rumus <InlineMath math="K_c" />. Karena kedua ruas berbentuk kuadrat sempurna dan <InlineMath math="x" /> bernilai positif di antara <InlineMath math="0" /> dan <InlineMath math="1" />, kita langsung menarik akar kedua ruas.
+
+<MathContainer>
+<BlockMath math="\frac{(2x)^2}{(1 - x)^2} = 64 \implies \frac{2x}{1 - x} = 8" />
+<BlockMath math="2x = 8 - 8x \implies x = 0{,}8" />
+</MathContainer>
+
+Artinya, saat setimbang <InlineMath math="[\mathrm{H_2}]" /> dan <InlineMath math="[\mathrm{I_2}]" /> masing-masing <InlineMath math="0{,}2\text{ M}" />, sedangkan **<InlineMath math="[\mathrm{HI}] = 1{,}6\text{ M}" />**. Cek balik ke rumus aslinya untuk memastikan tidak ada salah hitung.
+
+<BlockMath math="K_c = \frac{1{,}6^2}{0{,}2 \times 0{,}2} = \frac{2{,}56}{0{,}04} = 64" />
+
+Bandingkan tinggi batang sebelum dan sesudah reaksi pada grafik berikut agar perubahan stoikiometrinya langsung terlihat.
+
+<Chart
+  title={<>Konsentrasi Mula-Mula dan Setimbang</>}
+  bars="apart"
+  categories={["Hidrogen", "Iodin", "Hidrogen iodida"]}
+  series={[
+    { label: "Mula-mula (M)", mark: "bar", values: [1, 1, 0] },
+    { label: "Setimbang (M)", mark: "bar", values: [0.2, 0.2, 1.6] },
+  ]}
+  valueLabel="Konsentrasi (M)"
+  valueRange={{ min: 0, max: 1.8 }}
+  description={
+    <>
+      Setiap <InlineMath math="0{,}8\text{ M}" /> hidrogen dan iodin yang habis
+      bereaksi membentuk <InlineMath math="1{,}6\text{ M}" /> hidrogen iodida,
+      cocok dengan perbandingan koefisien <InlineMath math="1 : 1 : 2" />.
+    </>
+  }
+/>
+
+Penurunan sebesar <InlineMath math="0{,}8\text{ M}" /> pada hidrogen dan iodin menghasilkan kenaikan tepat dua kali lipatnya, yaitu <InlineMath math="1{,}6\text{ M}" />, pada hidrogen iodida.
+
+## Reaksi Satu Banding Satu
+
+Jika semua koefisien bernilai satu, **jalan pintas akar kuadrat yang sama** bekerja lebih cepat lagi.
+
+Kita uji cara yang sama pada reaksi <InlineMath math="1 : 1" /> berikut. Masukkan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{A}" /> dan <InlineMath math="1\text{ mol}" /> <InlineMath math="\mathrm{B}" /> ke wadah <InlineMath math="1\text{ L}" /> saat nilai <InlineMath math="K_c = 4" />.
+
+<MathContainer>
+<BlockMath math="\mathrm{A}(g) + \mathrm{B}(g) \rightleftharpoons \mathrm{C}(g) + \mathrm{D}(g)" />
+<BlockMath math="\frac{x^2}{(1 - x)^2} = 4 \implies \frac{x}{1 - x} = 2 \implies x = \frac{2}{3} \approx 0{,}67" />
+</MathContainer>
+
+Saat setimbang, <InlineMath math="[\mathrm{C}]" /> dan <InlineMath math="[\mathrm{D}]" /> masing-masing <InlineMath math="0{,}67\text{ M}" />, sedangkan <InlineMath math="[\mathrm{A}]" /> dan <InlineMath math="[\mathrm{B}]" /> masing-masing <InlineMath math="0{,}33\text{ M}" />. Pengecekan rasio <InlineMath math="(2/3)^2 / (1/3)^2" /> langsung menghasilkan <InlineMath math="4" />.
+
+## Kuosien Reaksi
+
+Saat menghadapi campuran sembarang yang belum tentu setimbang, hitung **kuosien reaksi <InlineMath math="Q" />** memakai rumus yang persis sama dengan <InlineMath math="K_c" />, lalu bandingkan angkanya dengan <InlineMath math="K_c" /> untuk mengetahui arah pergeserannya.
+
+| Keadaan | Artinya | Arah pergeseran |
+| :--- | :--- | :--- |
+| <InlineMath math="Q < K" /> | produk masih terlalu sedikit | ke kanan, membentuk produk |
+| <InlineMath math="Q = K" /> | campuran sudah setimbang | tidak bergeser |
+| <InlineMath math="Q > K" /> | produk terlalu banyak | ke kiri, membentuk pereaksi |
+
+> Q memakai konsentrasi yang ada saat ini, sedangkan K memakai konsentrasi saat setimbang. Membandingkan keduanya menunjukkan arah yang masih harus ditempuh reaksi.
+
+### Neraca yang Miring
+
+Bayangkan <InlineMath math="Q" /> dan <InlineMath math="K" /> sebagai dua lengan neraca. Reaksi selalu berjalan ke arah yang **meratakan kembali lengan neraca**.
+
+Uji langsung perbandingan <InlineMath math="Q_c" /> terhadap <InlineMath math="K_c" /> pada wadah reaksi 3D berikut. Geser konsentrasi pereaksi dan produk untuk melihat neraca kuosien menentukan arah pergeseran secara spontan.
+
+<EquilibriumQuotientLab
+  title={<>Neraca Kuosien Reaksi terhadap Kc</>}
+  description={
+    <>
+      Ubah konsentrasi awal pereaksi dan produk pada{" "}
+      <InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /> dengan{" "}
+      <InlineMath math="K_c = 4" /> untuk memantau pergeseran hingga{" "}
+      <InlineMath math="Q_c = K_c" />.
+    </>
+  }
+  kc={4}
+  stoichiometry="oneToTwo"
+  reactant={{ min: 0.1, max: 4, value: 1 }}
+  product={{ min: 0, max: 4, value: 1 }}
+  labels={{
+    direction: <>Arah pergeseran</>,
+    directions: {
+      equilibrium: <>Sudah setimbang</>,
+      forward: <>Bergeser ke kanan</>,
+      reverse: <>Bergeser ke kiri</>,
+    },
+    equation: <><InlineMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g)" /></>,
+    kc: <>Tetapan <InlineMath math="K_c" /></>,
+    product: "Konsentrasi produk",
+    quotient: <>Kuosien <InlineMath math="Q_c" /></>,
+    reactant: "Konsentrasi pereaksi",
+    view: "Wadah reaksi dan neraca kuosien 3D",
+  }}
+/>
+
+Ketika kamu memperbesar produk hingga <InlineMath math="Q_c" /> melewati <InlineMath math="4" />, wadah segera mendorong reaksi balik ke kiri sampai neraca kembali rata. Ambil sistem <InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /> dengan <InlineMath math="K_c = 64" /> saat <InlineMath math="[\mathrm{H_2}]" /> dan <InlineMath math="[\mathrm{I_2}]" /> masing-masing <InlineMath math="0{,}5\text{ M}" />. Coba geser konsentrasi <InlineMath math="[\mathrm{HI}]" /> di bawah dan temukan titik saat <InlineMath math="Q" /> memotong garis mendatar <InlineMath math="K_c = 64" />.
+
+<MathVisual
+  title={<>Kuosien Reaksi terhadap Konsentrasi Hidrogen Iodida</>}
+  description={
+    <>
+      Saat <InlineMath math="[\mathrm{H_2}] = [\mathrm{I_2}] = 0{,}5\text{ M}" />,
+      kuosien mengikuti <InlineMath math="Q = 4[\mathrm{HI}]^2" />. Di titik{" "}
+      <InlineMath math="[\mathrm{HI}] = 2\text{ M}" />, nilai <InlineMath math="Q = 16" />{" "}
+      masih di bawah <InlineMath math="64" /> sehingga reaksi bergeser ke kanan.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 6, value: 2, step: 0.1, label: "d" },
+    ],
+    objects: [
+      { id: "quotient", kind: "function", appearance: "primary", formula: "4*x^2", domain: { min: 0, max: 6 } },
+      { id: "constant", kind: "function", appearance: "reference", formula: "64", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "d", y: "4*d^2", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "quotient-value", formula: "4*d^2" },
+    ],
+  }}
+  labels={{
+    d: <>Konsentrasi <InlineMath math="[\mathrm{HI}]" /> dalam <InlineMath math="\text{M}" /></>,
+    "quotient-value": <>Kuosien reaksi <InlineMath math="Q" /></>,
+  }}
+/>
+
+Saat <InlineMath math="[\mathrm{HI}]" /> tepat <InlineMath math="4\text{ M}" />, nilai <InlineMath math="Q" /> menyentuh <InlineMath math="64" /> dan sistem berhenti bergeser. Begitu <InlineMath math="[\mathrm{HI}]" /> melebihi <InlineMath math="4\text{ M}" />, kurva naik di atas garis <InlineMath math="64" /> sehingga reaksi berbalik ke kiri.
+
+### Cek Sintesis Amonia
+
+Coba terapkan pada sintesis amonia dengan <InlineMath math="K_c = 0{,}5" /> jika semua zat mula-mula <InlineMath math="1\text{ M}" />.
+
+<BlockMath math="Q = \frac{[\mathrm{NH_3}]^2}{[\mathrm{N_2}][\mathrm{H_2}]^3} = \frac{1^2}{1 \times 1^3} = 1" />
+
+Karena <InlineMath math="Q = 1" /> lebih besar dari <InlineMath math="K_c = 0{,}5" />, amonia terlalu banyak, sehingga **reaksi bergeser ke kiri** menguraikan sebagian amonia.

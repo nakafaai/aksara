@@ -7,11 +7,11 @@ export const metadata = {
     subject: "Metode Linear AI",
 };
 
-## Matriks Diagonal dan Sifat Khususnya
+## Membaca Diagonal Utama
 
-Untuk matriks diagonal dan segitiga, setiap nilai eigen dapat <Highlight>dibaca langsung dari diagonal utama</Highlight> beserta multiplisitas aljabarnya. Matriksnya dapat memiliki salah satu bentuk berikut:
+Untuk matriks diagonal dan segitiga, setiap nilai eigen bisa kamu <Highlight>baca langsung dari diagonal utama</Highlight> bersama multiplisitas aljabarnya.
 
-Tiga bentuk berikut masing-masing menunjukkan matriks diagonal, segitiga atas, dan segitiga bawah <InlineMath math="A \in \mathbb{K}^{n \times n}" />.
+Tiga bentuk di bawah masing-masing menunjukkan matriks diagonal, segitiga atas, dan segitiga bawah <InlineMath math="A \in \mathbb{K}^{n \times n}" />:
 
 <MathContainer>
 <BlockMath math="A = \begin{pmatrix} a_{11} & 0 & \cdots & 0 \\ 0 & a_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & a_{nn} \end{pmatrix}" />
@@ -19,15 +19,21 @@ Tiga bentuk berikut masing-masing menunjukkan matriks diagonal, segitiga atas, d
 <BlockMath math="A = \begin{pmatrix} a_{11} & 0 & \cdots & 0 \\ * & a_{22} & \ddots & \vdots \\ \vdots & \vdots & \ddots & 0 \\ * & * & \cdots & a_{nn} \end{pmatrix}" />
 </MathContainer>
 
-Pada ketiga bentuk tersebut, nilai eigen matriks adalah entri diagonal utama:
+Pada ketiga bentuk ini, nilai eigen matriks adalah entri diagonal utama:
 
 <BlockMath math="\lambda_1 = a_{11}, \ldots, \lambda_n = a_{nn}" />
 
-Mengapa hal ini benar? Karena <InlineMath math="\chi_A(t) = \det(A - t \cdot I) = (a_{11} - t) \cdots (a_{nn} - t)" /> dengan akar-akar <InlineMath math="a_{11}, \ldots, a_{nn}" />.
+Mengapa aturan ini berlaku? Polinomial karakteristiknya langsung terurai menjadi faktor-faktor diagonal:
 
-Dengan demikian, kita tidak memerlukan ekspansi determinan lengkap atau prosedur pencarian akar untuk matriks segitiga.
+<BlockMath math="\chi_A(t) = \det(A - t \cdot I) = (a_{11} - t) \cdots (a_{nn} - t)" />
 
-Matriks diagonal menskalakan setiap sumbu koordinat dengan entri diagonalnya sendiri. Untuk <InlineMath math="D=\operatorname{diag}(2,\tfrac12)" />, vektor <InlineMath math="e_1" /> dan <InlineMath math="e_2" /> adalah vektor eigen dengan nilai eigen <InlineMath math="2" /> dan <InlineMath math="\tfrac12" />, sedangkan vektor campuran seperti <InlineMath math="(1,1)" /> berubah arah.
+Akar-akarnya langsung <InlineMath math="a_{11}, \ldots, a_{nn}" />, jadi matriks segitiga tidak perlu ekspansi determinan penuh maupun prosedur pencarian akar.
+
+Matriks diagonal menskalakan setiap sumbu koordinat sesuai entri diagonalnya sendiri. Perhatikan matriks penskalaan berikut:
+
+<BlockMath math="D = \operatorname{diag}\!\left(2, \tfrac{1}{2}\right)" />
+
+Di sini <InlineMath math="e_1" /> dan <InlineMath math="e_2" /> menjadi vektor eigen dengan nilai eigen <InlineMath math="2" /> dan <InlineMath math="\tfrac{1}{2}" />, sedangkan vektor campuran seperti <InlineMath math="(1,1)" /> berubah arah.
 
 <MathVisual
   title={<><InlineMath math="D=\operatorname{diag}(2,\tfrac12)" /> meregangkan sumbu</>}
@@ -45,19 +51,21 @@ Matriks diagonal menskalakan setiap sumbu koordinat dengan entri diagonalnya sen
   }}
 />
 
-## Matriks Segitiga Atas dan Bawah
+Amati bagaimana persegi satuan abu-abu meregang lurus sepanjang sumbu menjadi persegi panjang ungu, sedangkan diagonal hijau toska <InlineMath math="(1,1)" /> miring ke bawah menuju panah magenta. Saat entri diagonal berbeda, hanya arah sumbu murni yang tetap berada pada garis asalnya.
 
-Matriks segitiga memiliki sifat yang sama dengan matriks diagonal. Baik matriks segitiga atas maupun segitiga bawah, nilai eigennya tetap merupakan entri diagonal utama.
+## Aturan Matriks Segitiga
 
-Saat menghitung <InlineMath math="\det(A - tI)" />, entri di atas atau di bawah diagonal utama tidak mengubah hasil determinan. Karena matriksnya berbentuk segitiga, determinannya sama dengan **perkalian semua entri diagonal**.
+Matriks segitiga punya jalan pintas yang persis sama dengan matriks diagonal. Baik pada matriks segitiga atas maupun segitiga bawah, nilai eigennya tetap entri pada diagonal utama.
 
-Sebagai contoh, entri di luar diagonal dapat berubah sementara **nilai eigen tetap sama**:
+Saat kamu menghitung <InlineMath math="\det(A - tI)" />, entri di atas atau di bawah diagonal utama tidak pernah masuk ke perkalian determinan. Pola segitiga ini mengubah determinannya langsung menjadi **perkalian semua entri diagonal**.
+
+Sebagai contoh, entri di luar diagonal dapat berubah bebas sementara **nilai eigen tetap sama**:
 
 <BlockMath math="T=\begin{pmatrix}2&4&1\\0&2&3\\0&0&-1\end{pmatrix},\qquad \chi_T(t)=(2-t)^2(-1-t)" />
 
-Jadi, <InlineMath math="2" /> muncul dua kali dan <InlineMath math="-1" /> sekali. Hasil ini menentukan nilai eigen, tetapi belum membuktikan bahwa matriks dapat didiagonalisasi.
+Di sini <InlineMath math="2" /> muncul dengan multiplisitas aljabar dua dan <InlineMath math="-1" /> dengan multiplisitas satu. Membaca entri diagonal memberi nilai eigen, tetapi belum cukup untuk membuktikan bahwa matriks dapat didiagonalisasi.
 
-Untuk <InlineMath math="T" /> di atas, nilai eigen <InlineMath math="2" /> dan <InlineMath math="-1" /> terbaca langsung dari diagonal. Putar adegan tiga dimensi ini: vektor <InlineMath math="e_1" /> hanya diregangkan dua kali di sumbunya sendiri, karena kolom pertama <InlineMath math="T" /> adalah <InlineMath math="(2,0,0)^T" />. Vektor <InlineMath math="v=(1,-1,1)^T" /> memenuhi <InlineMath math="Tv=-v" />, jadi bayangannya menunjuk tepat ke arah berlawanan. Entri <InlineMath math="4" />, <InlineMath math="1" />, dan <InlineMath math="3" /> di atas diagonal mengubah vektor eigennya, tapi tidak pernah mengubah nilai eigennya.
+Untuk <InlineMath math="T" /> di atas, putar adegan tiga dimensi ini untuk membandingkan arah eigennya. Vektor <InlineMath math="e_1" /> memanjang dua kali di sumbunya sendiri karena kolom pertama <InlineMath math="T" /> adalah <InlineMath math="(2,0,0)^T" />, sedangkan <InlineMath math="v=(1,-1,1)^T" /> memenuhi <InlineMath math="Tv=-v" /> dan berbalik arah penuh.
 
 <MathVisual
   title={<>Arah eigen matriks segitiga <InlineMath math="T" /></>}
@@ -87,17 +95,19 @@ Untuk <InlineMath math="T" /> di atas, nilai eigen <InlineMath math="2" /> dan <
   }}
 />
 
-## Menghitung Nilai Eigen Matriks yang Bukan Segitiga
+Perhatikan bahwa entri tak nol <InlineMath math="4" />, <InlineMath math="1" />, dan <InlineMath math="3" /> di atas diagonal memiringkan vektor eigen <InlineMath math="v" /> menjauh dari sumbu koordinat, tetapi faktor skala <InlineMath math="2" /> dan <InlineMath math="-1" /> tetap terkunci pada diagonal.
 
-Aturan diagonal hanya berlaku khusus untuk matriks segitiga. Begitu matriksnya tidak lagi segitiga, nilai eigennya tersembunyi di dalam polinomial karakteristik, sehingga pekerjaannya berpindah dari membaca entri diagonal menjadi **mencari akar**.
+## Matriks Bukan Segitiga
+
+Aturan diagonal hanya berlaku khusus untuk matriks segitiga. Begitu ada entri di kedua sisi diagonal, nilai eigennya tersembunyi di dalam polinomial karakteristik, sehingga pekerjaan berpindah dari membaca diagonal menjadi **mencari akar**.
 
 ### Nilai Eigen Kompleks
 
-Perhatikan matriks:
+Matriks rotasi dan peregangan dua kali dua memberi sepasang nilai eigen kompleks:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
 
-Polinomial karakteristiknya adalah:
+Polinomial karakteristiknya terurai menjadi:
 
 <MathContainer>
 <BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -1 \\ 1 & 1-t \end{pmatrix}" />
@@ -106,24 +116,11 @@ Polinomial karakteristiknya adalah:
 
 <BlockMath math="t^2-2t+2=0\iff(t-1)^2=-1\iff t=1\pm i" />
 
-**Akar polinomial karakteristik ini** adalah <InlineMath math="\lambda_1 = 1 + i" /> dan <InlineMath math="\lambda_2 = 1 - i" />.
+**Akar polinomial karakteristik ini** adalah <InlineMath math="\lambda_1 = 1 + i" /> dan <InlineMath math="\lambda_2 = 1 - i" />. Menuliskannya dalam bentuk polar langsung menyingkap geometrinya:
 
-### Nilai Eigen Nol
+<BlockMath math="1 \pm i = \sqrt{2}\,e^{\pm i\pi/4}" />
 
-Perhatikan matriks:
-
-<BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
-
-Polinomial karakteristiknya adalah:
-
-<MathContainer>
-<BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -i \\ i & 1-t \end{pmatrix}" />
-<BlockMath math="\begin{aligned}  &amp;= (1-t) \cdot (1-t) - i \cdot (-i) \\ &amp;= t^2 - 2t \end{aligned}" />
-</MathContainer>
-
-**Akar polinomial karakteristik ini** adalah <InlineMath math="\lambda_1 = 2" /> dan <InlineMath math="\lambda_2 = 0" />.
-
-Nilai eigen <InlineMath math="1\pm i=\sqrt2\,e^{\pm i\pi/4}" /> punya modulus <InlineMath math="\sqrt2" /> dan sudut <InlineMath math="45^\circ" />. Terapkan <InlineMath math="A" /> pada <InlineMath math="e_1" /> berulang kali, dan setiap langkah memutar vektor sebesar sudut itu dan meregangkannya sebesar modulus itu.
+Modulusnya <InlineMath math="\sqrt{2}" /> dan sudutnya <InlineMath math="45^\circ" />. Terapkan <InlineMath math="A" /> pada <InlineMath math="e_1" /> berulang kali, dan setiap langkah memutar vektor sebesar sudut itu sekaligus meregangkan panjangnya sebesar modulus itu.
 
 <MathVisual
   title={<>Pangkat <InlineMath math="A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}" /> memutar dan meregangkan</>}
@@ -148,7 +145,24 @@ Nilai eigen <InlineMath math="1\pm i=\sqrt2\,e^{\pm i\pi/4}" /> punya modulus <I
   }}
 />
 
-## Faktorisasi Polinomial Karakteristik
+Ikuti spiral magenta dari <InlineMath math="e_1" /> sampai <InlineMath math="A^4e_1 = (-4,0)" />. Empat putaran sebesar <InlineMath math="45^\circ" /> membalik vektor ke sumbu mendatar negatif, memperlihatkan secara visual mengapa pasangan kompleks konjugat tidak meninggalkan satu pun garis real yang tetap.
+
+### Nilai Eigen Nol
+
+Pada matriks Hermite kompleks berikut, salah satu nilai eigennya jatuh ke nol:
+
+<BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
+
+Polinomial karakteristiknya terurai menjadi:
+
+<MathContainer>
+<BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -i \\ i & 1-t \end{pmatrix}" />
+<BlockMath math="\begin{aligned}  &amp;= (1-t) \cdot (1-t) - i \cdot (-i) \\ &amp;= t^2 - 2t \end{aligned}" />
+</MathContainer>
+
+**Akar polinomial karakteristik ini** adalah <InlineMath math="\lambda_1 = 2" /> dan <InlineMath math="\lambda_2 = 0" />. Karena nol muncul sebagai nilai eigen, <InlineMath math="A" /> memetakan satu arah tak nol secara penuh menuju nol.
+
+## Faktorisasi Spektrum
 
 Ketika <InlineMath math="A \in \mathbb{C}^{n \times n}" /> memiliki nilai eigen <InlineMath math="\lambda_1, \ldots, \lambda_n" /> yang **dihitung menurut multiplisitas aljabar**, polinomial karakteristiknya dapat difaktorkan sebagai:
 
@@ -158,15 +172,15 @@ Misalkan <InlineMath math="\sigma(A)" /> menyatakan himpunan berhingga semua nil
 
 <BlockMath math="\sum_{\lambda \in \sigma(A)} \mu_A(\lambda) = n" />
 
-Dalam bentuk yang lebih kompak:
+Mengelompokkan akar yang berulang menghasilkan bentuk yang lebih ringkas:
 
 <BlockMath math="\chi_A(t) = \prod_{\lambda \in \sigma(A)} (\lambda - t)^{\mu_A(\lambda)}" />
 
-Sifat ini berlaku secara alami untuk nilai eigen kompleks dari matriks dengan entri real. Nilai eigen bisa berupa bilangan real atau berpasangan kompleks konjugat.
+Faktorisasi ini juga berlaku alami untuk matriks real begitu kamu mengizinkan bilangan kompleks, tempat nilai eigen tak real selalu muncul berpasangan kompleks konjugat.
 
-## Hubungan Determinan dan Jejak
+## Cek Determinan dan Jejak
 
-Jika polinomial karakteristik <InlineMath math="\chi_A(t)" /> terurai menjadi faktor linear di <InlineMath math="\mathbb{K}" />, matriks <InlineMath math="A" /> memiliki <InlineMath math="n" /> nilai eigen <InlineMath math="\lambda_1, \ldots, \lambda_n" /> di medan tersebut, dengan multiplisitas dihitung. Jumlah dan hasil kalinya memenuhi:
+Jika polinomial karakteristik <InlineMath math="\chi_A(t)" /> terurai menjadi faktor linear di <InlineMath math="\mathbb{K}" />, matriks <InlineMath math="A" /> punya <InlineMath math="n" /> nilai eigen <InlineMath math="\lambda_1, \ldots, \lambda_n" /> di medan ini, dengan multiplisitas dihitung. Hasil kali dan jumlahnya memenuhi:
 
 <MathContainer>
 <BlockMath math="\det A = \prod_{i=1}^n \lambda_i" />
@@ -175,32 +189,32 @@ Jika polinomial karakteristik <InlineMath math="\chi_A(t)" /> terurai menjadi fa
 
 **Determinan adalah hasil kali** semua nilai eigen, sementara **jejak adalah jumlah** semua nilai eigen.
 
-Verifikasi dengan contoh sebelumnya:
-
-Untuk matriks berikut dengan nilai eigen <InlineMath math="\lambda_1 = 1 + i" /> dan <InlineMath math="\lambda_2 = 1 - i" />:
+Uji kedua identitas ini pada contoh sebelumnya. Pertama, ambil matriks dengan nilai eigen <InlineMath math="\lambda_1 = 1 + i" /> dan <InlineMath math="\lambda_2 = 1 - i" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
 
-Kita dapat memeriksa nilai eigen melalui determinan dan jejak matriks:
+Membandingkan determinan dan jejak terhadap akar-akarnya menghasilkan:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \det A &amp;= 1 \cdot 1 - 1 \cdot (-1) \\ &amp;= 2 \\ &amp;= \lambda_1 \cdot \lambda_2 \end{aligned}" />
 <BlockMath math="\text{tr } A = 1 + 1 = 2 = \lambda_1 + \lambda_2" />
 </MathContainer>
 
-Untuk matriks berikut dengan nilai eigen <InlineMath math="\lambda_1 = 2" /> dan <InlineMath math="\lambda_2 = 0" />:
+Berikutnya, cek matriks dengan nilai eigen <InlineMath math="\lambda_1 = 2" /> dan <InlineMath math="\lambda_2 = 0" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
 
-Kita dapat memeriksa nilai eigen melalui determinan dan jejak matriks:
+Kedua invarian cocok lagi:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \det A &amp;= 1 \cdot 1 - i \cdot (-i) \\ &amp;= 0 \\ &amp;= \lambda_1 \cdot \lambda_2 \end{aligned}" />
 <BlockMath math="\text{tr } A = 1 + 1 = 2 = \lambda_1 + \lambda_2" />
 </MathContainer>
 
-Kedua identitas ini berguna untuk memeriksa hasil, tetapi belum menentukan semua nilai eigen matriks umum ketika <InlineMath math="n > 2" />. Salah satu akibat langsungnya adalah:
+> Setiap daftar nilai eigen yang benar selalu berjumlah sama dengan jejak dan berhasil kali sama dengan determinan. Ketidakcocokan langsung menandakan ada kesalahan hitung.
+
+Kedua identitas ini ampuh untuk memeriksa hasil dengan cepat, tetapi belum menentukan semua nilai eigen matriks umum ketika <InlineMath math="n > 2" />. Salah satu akibat langsungnya menghubungkan keterbalikan matriks dengan spektrumnya:
 
 <BlockMath math="\det A = 0 \quad \Longleftrightarrow \quad 0 \in \sigma(A)" />
 
-Jadi, matriks persegi singular tepat ketika nol merupakan salah satu nilai eigennya.
+Jadi, matriks persegi bersifat singular tepat ketika nol menjadi salah satu nilai eigennya.

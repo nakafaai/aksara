@@ -1,6 +1,45 @@
-# Compare braking force with the mass it must stop, not the induced current alone
+# Given
 
-Each plate cuts the field, so **eddy currents** are induced and, by Lenz’s law, oppose the swing. The force is proportional to thickness over resistivity, while the mass is proportional to thickness times density. The slowing is force over mass, so it goes as <InlineMath math="1 \div (\rho_{\text{e}} \times \text{density})" /> and the **thickness cancels**.
+Four plates swing through a strong magnetic field: **a thick and a thin solid aluminium plate**, a slotted aluminium plate, and a solid copper plate as thick as the first. Neither metal is attracted by a magnet.
+
+Aluminium has a resistivity of <InlineMath math="2.7\times10^{-8}\,\Omega\text{ m}" /> and a density of <InlineMath math="2700\text{ kg m}^{-3}" />. Copper has <InlineMath math="1.7\times10^{-8}\,\Omega\text{ m}" /> and <InlineMath math="8900\text{ kg m}^{-3}" />.
+
+The stem gives two rules, with <InlineMath math="t" /> the thickness and <InlineMath math="\rho_{\text{e}}" /> the resistivity: **the braking force follows the first**, and the slowing compares that force with the mass.
+
+<BlockMath math="\begin{aligned}
+F&\propto\frac{t}{\rho_{\text{e}}}\\
+\text{slowing}&\propto\frac{F}{m}
+\end{aligned}" />
+
+# Asked
+
+The statement that correctly describes how quickly the four plates come to rest.
+
+# Solution
+
+A loaded lorry needs much stronger brakes than a small car to stop in the same distance. **Stronger brakes only help if the mass to stop does not grow faster**, and the plates follow the same rule.
+
+> How fast a plate slows depends on the braking force for each kilogram of plate, not on the braking force alone.
+
+## Slowing for each kilogram of plate
+
+Each solid plate cuts the field, so eddy currents flow in it and, by Lenz’s law, oppose the swing. The mass of a plate of area <InlineMath math="A" /> is its density <InlineMath math="\rho_{\text{m}}" /> times its volume, so **the thickness appears in both the force and the mass**.
+
+<BlockMath math="\text{slowing}\propto\frac{F}{m}\propto\frac{t/\rho_{\text{e}}}{\rho_{\text{m}}tA}\propto\frac{1}{\rho_{\text{e}}\rho_{\text{m}}}" />
+
+The thickness cancels, so **the thick and thin aluminium plates slow equally fast**. The thin plate has half the braking force but also half the mass.
+
+## Aluminium against copper
+
+Copper has the lower resistivity, but it is more than three times as dense. **Compare the product of resistivity and density** for each metal.
+
+<BlockMath math="\begin{aligned}
+\text{aluminium: }\rho_{\text{e}}\rho_{\text{m}}&=(2.7\times10^{-8})(2700)=7.29\times10^{-5}\\
+\text{copper: }\rho_{\text{e}}\rho_{\text{m}}&=(1.7\times10^{-8})(8900)=1.513\times10^{-4}\\
+\frac{\text{slowing of copper}}{\text{slowing of aluminium}}&=\frac{7.29\times10^{-5}}{1.513\times10^{-4}}=0.48
+\end{aligned}" />
+
+The chart below compares the slowing for each kilogram of the three solid plates, with the thick aluminium plate set to <InlineMath math="1" />. Look at the two aluminium bars and then at the copper bar.
 
 <Chart
   title={<>Braking Force Against Mass to Be Stopped</>}
@@ -13,10 +52,18 @@ Each plate cuts the field, so **eddy currents** are induced and, by Lenz’s law
   description={<>The slowing goes as one over resistivity times density. Thickness cancels, so both aluminium plates match, while copper, three times denser, slows at about half the rate.</>}
 />
 
-For aluminium <InlineMath math="2.7 \times 10^{-8} \times 2700 = 7.3 \times 10^{-5}" />, for copper <InlineMath math="1.7 \times 10^{-8} \times 8900 = 1.5 \times 10^{-4}" />, so aluminium slows about twice as fast. The slots cut the current loops, so the slotted plate swings longest.
+Copper slows at less than half the rate of aluminium, so **both aluminium plates stop before the copper plate**, even though copper carries the larger currents.
 
-# Why the other options are wrong
+## The slotted plate
 
-- Copper first looks only at the larger current, but copper is over three times **as dense**, so it has more mass to stop.
-- The thin plate has half the current but also **half the mass**, so it slows exactly as fast.
-- Slots do not remove all braking, and the lightest plate is not first, because braking depends on **force per unit mass**.
+The slots cut across the paths of the eddy currents and leave only narrow strips for them to circulate in. The currents and the braking force fall sharply while the mass hardly changes, so **the slotted plate swings longest**. It is still slowed a little, just much less.
+
+## Where each statement goes wrong
+
+- Copper stopping first, with the thin aluminium plate after the thick one, looks only at the size of the currents, but copper has **much more mass to stop**, and the thin plate loses half its force with half its mass.
+- Copper stopping first, with the aluminium plates equal and the slotted plate last, gets two parts right but still judges copper by **its braking force alone**.
+- The thin plate stopping first because it is lightest ignores that **its braking force halves too**, and the slotted plate is still slowed a little by the currents in its strips.
+
+# Answer
+
+Of the four plates, **the two solid aluminium plates stop equally quickly and before the copper plate, while the slotted plate swings longest**.

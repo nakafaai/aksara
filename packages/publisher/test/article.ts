@@ -1,9 +1,7 @@
 import { NodeServices } from "@effect/platform-node";
 import { hashContentProjection } from "@nakafa/aksara-contracts/projection/hash";
-import {
-  type ArticleHead,
-  ArticleHeadSchema,
-} from "@nakafa/aksara-contracts/release/head";
+import type { ArticleHead } from "@nakafa/aksara-contracts/release/head";
+import { ArticleHeadSchema } from "@nakafa/aksara-contracts/release/head";
 import { createRendererManifest } from "@nakafa/aksara-contracts/renderer/manifest";
 import { decodeArticleRegistry } from "@nakafa/aksara-corpus/articles/registry";
 import {
@@ -24,8 +22,9 @@ import { testRendererDomains } from "#test/renderer";
 const ArticlePublicationInputSchema = Schema.Struct({
   heads: Schema.Array(ArticleHeadSchema),
   renderer: Schema.optionalKey(Schema.Unknown),
-  sources: Schema.optionalKey(
-    Schema.Array(Schema.Tuple([Schema.String, Schema.String]))
+  sources: Schema.Tuple([Schema.String, Schema.String]).pipe(
+    Schema.Array,
+    Schema.optionalKey
   ),
 });
 

@@ -7,27 +7,40 @@ export const metadata = {
    subject: "Kaedah Linear AI",
 };
 
-## Asas yang Memisahkan Arah Koordinat
+## Memisahkan Arah Koordinat
 
 Pempenjuruan menulis semula transformasi linear dalam <Highlight>asas vektor eigen</Highlight>. Dalam asas itu, setiap koordinat didarab dengan nilai eigennya sendiri, jadi koordinat tidak lagi bercampur antara satu sama lain.
 
-Matlamat utamanya ialah mencari asas yang membolehkan transformasi linear <InlineMath math="y = A \cdot x" /> diwakili oleh matriks pepenjuru <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />. Jika asas eigen boleh dipilih secara ortonormal, maka <InlineMath math="S^{-1} = S^T" /> bagi kes nyata dan <InlineMath math="S^{-1} = S^H" /> bagi kes kompleks.
-
-## Definisi Pempenjuruan
-
-Matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" /> dikatakan **boleh dipepenjurukan** jika matriks itu serupa dengan suatu matriks pepenjuru <InlineMath math="\Lambda \in \mathbb{K}^{n \times n}" />, iaitu jika wujud matriks <InlineMath math="S \in \mathbb{K}^{n \times n}" /> yang boleh disongsangkan dengan keadaan:
+Matlamat utamanya ialah mencari asas yang mengubah pemetaan linear <InlineMath math="y = Ax" /> kepada bentuk pepenjuru:
 
 <BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
 
-Ini setara dengan <InlineMath math="A = S\Lambda S^{-1}" />. Jadi, penggunaan berulang mempunyai bentuk:
+Jika asas eigen boleh dipilih secara ortonormal, songsangannya diringkaskan kepada <InlineMath math="S^{-1} = S^T" /> bagi kes nyata dan <InlineMath math="S^{-1} = S^H" /> bagi kes kompleks.
 
-Untuk setiap integer bukan negatif <InlineMath math="m" />:
+## Keserupaan dengan Pepenjuru
+
+Matriks yang boleh dipepenjurukan bertindak seperti **penskalaan koordinat tulen** sebaik kamu beralih ke asas vektor eigennya. Perbandingan antara definisi keserupaan dengan persamaan vektor eigen lajur demi lajur menunjukkan sebab matriks tukar asas <InlineMath math="S" /> mesti boleh disongsangkan.
+
+### Definisi Keserupaan
+
+Matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" /> dikatakan **boleh dipepenjurukan** jika serupa dengan suatu matriks pepenjuru <InlineMath math="\Lambda \in \mathbb{K}^{n \times n}" />, iaitu wujud matriks <InlineMath math="S \in \mathbb{K}^{n \times n}" /> yang boleh disongsangkan dengan keadaan:
+
+<BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
+
+Ini setara dengan <InlineMath math="A = S\Lambda S^{-1}" />. Apabila <InlineMath math="A" /> dinaikkan kepada sebarang kuasa integer bukan negatif <InlineMath math="m" />, setiap pasangan dalaman <InlineMath math="S^{-1}S" /> saling membatal:
 
 <BlockMath math="A^m = S\Lambda^m S^{-1}" />
 
 Oleh sebab <InlineMath math="\Lambda^m" /> diperoleh dengan menaikkan setiap unsur pepenjuru kepada kuasa <InlineMath math="m" />, pempenjuruan menukar masalah kuasa matriks kepada aritmetik skalar.
 
-Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, vektor eigen <InlineMath math="v_1=(1,1)" /> dan <InlineMath math="v_2=(-1,1)" /> menjadi lajur bagi <InlineMath math="S=\begin{pmatrix}1&-1\\1&1\end{pmatrix}" />, dan nilai eigen mengisi <InlineMath math="D=\operatorname{diag}(3,1)" />. Dalam asas <InlineMath math="v_1,v_2" />, matriks itu hanya meregangkan arah <InlineMath math="v_1" /> sebanyak tiga kali, dan inilah tepatnya <InlineMath math="A=SDS^{-1}" />.
+Perhatikan contoh matriks simetri <InlineMath math="2 \times 2" /> dengan vektor eigen <InlineMath math="v_1=(1,1)" /> dan <InlineMath math="v_2=(-1,1)" />:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad S = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
+<BlockMath math="D = \operatorname{diag}(3, 1), \qquad A = SDS^{-1}" />
+</MathContainer>
+
+Dalam asas <InlineMath math="v_1, v_2" />, matriks <InlineMath math="A" /> hanya meregangkan arah <InlineMath math="v_1" /> sebanyak tiga kali sambil mengekalkan <InlineMath math="v_2" />.
 
 <MathVisual
   title={<><InlineMath math="A=SDS^{-1}" /> meregangkan sel asas eigen</>}
@@ -56,23 +69,25 @@ Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, vektor eigen
   }}
 />
 
-## Syarat Asas Pempenjuruan
+Sel asas eigen kelabu bertukar menjadi segi empat selari ungu dengan regangan tiga kali ganda sepanjang arah hijau kebiruan <InlineMath math="v_1" />, manakala sisi jingga <InlineMath math="v_2" /> kekal pegun. Tiada putaran atau percampuran berlaku antara kedua-dua arah asas ini.
 
-Bilakah matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" /> boleh dipepenjurukan? Jawapannya, apabila kita boleh mencari asas bagi <InlineMath math="\mathbb{K}^n" /> yang terdiri sepenuhnya daripada vektor eigen <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> bagi <InlineMath math="A" /> dengan nilai eigen sepadan <InlineMath math="\lambda_1, \ldots, \lambda_n \in \mathbb{K}" />.
+### Syarat Asas Eigen
 
-Matriks pepenjuru <InlineMath math="\Lambda" /> ialah:
+Bilakah matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" /> boleh dipepenjurukan? Tepat apabila kamu dapat membina asas bagi <InlineMath math="\mathbb{K}^n" /> yang terdiri sepenuhnya daripada vektor eigen <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> milik <InlineMath math="A" /> dengan nilai eigen sepadan <InlineMath math="\lambda_1, \ldots, \lambda_n \in \mathbb{K}" />.
 
-<BlockMath math="\begin{aligned} \Lambda &amp;= \begin{pmatrix} \lambda_1 &amp; &amp; \\ &amp; \ddots &amp; \\ &amp; &amp; \lambda_n \end{pmatrix} \\ &amp;= \text{diag}(\lambda_1, \ldots, \lambda_n) \end{aligned}" />
+Matriks pepenjuru <InlineMath math="\Lambda" /> menyimpan nilai eigen itu, manakala <InlineMath math="S" /> meletakkan vektor eigen sebagai lajurnya:
 
-Matriks <InlineMath math="S" /> mempunyai vektor eigen sebagai lajurnya:
-
+<MathContainer>
+<BlockMath math="\Lambda = \begin{pmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{pmatrix} = \text{diag}(\lambda_1, \ldots, \lambda_n)" />
 <BlockMath math="S = (v_1 \quad \ldots \quad v_n)" />
+<BlockMath math="\Lambda = S^{-1}AS \iff AS = S\Lambda \iff Av_i = \lambda_i v_i \quad (i = 1, \ldots, n)" />
+</MathContainer>
 
-Jika <InlineMath math="A" /> boleh dipepenjurukan, maka lajur <InlineMath math="v_1, \ldots, v_n" /> bagi <InlineMath math="S" /> membentuk **asas vektor eigen**. Daripada <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" /> kita peroleh <InlineMath math="A \cdot S = S \cdot \Lambda" /> dan seterusnya <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" /> untuk <InlineMath math="i = 1, \ldots, n" />.
+Jika <InlineMath math="A" /> boleh dipepenjurukan, lajur matriks boleh songsang <InlineMath math="S" /> membentuk **asas vektor eigen** kerana pendaraban kiri dengan <InlineMath math="S" /> memadankan setiap lajur <InlineMath math="AS" /> kepada <InlineMath math="\lambda_i v_i" />.
 
-Sebaliknya, jika <InlineMath math="v_1, \ldots, v_n" /> ialah asas vektor eigen, maka <InlineMath math="S" /> boleh disongsangkan, dan daripada <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" /> untuk <InlineMath math="i = 1, \ldots, n" /> kita peroleh <InlineMath math="A \cdot S = S \cdot \Lambda" /> dan seterusnya <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />.
+Sebaliknya, apabila <InlineMath math="v_1, \ldots, v_n" /> membentuk asas vektor eigen, matriks lajur <InlineMath math="S" /> boleh disongsangkan, jadi mendarab <InlineMath math="AS = S\Lambda" /> dari kiri dengan <InlineMath math="S^{-1}" /> terus memulihkan bentuk pepenjuru <InlineMath math="\Lambda" />.
 
-## Matriks yang Tidak Boleh Dipepenjurukan
+## Matriks Ricihan Defektif
 
 Pertimbangkan matriks:
 
@@ -93,7 +108,11 @@ Rentang di atas mengandungi semua gandaan skalar bagi vektor yang dipaparkan dan
 | Identiti <InlineMath math="I_2" /> | <InlineMath math="2" /> | <InlineMath math="2" /> | Ya |
 | Matriks <InlineMath math="A" /> di atas | <InlineMath math="2" /> | <InlineMath math="1" /> | Tidak |
 
-Cuba cari arah kedua yang kekal di tempatnya dalam paparan ini. Segi empat sama unit kelabu ditolak ke sisi menjadi segi empat selari magenta: tepi bawahnya, sepanjang <InlineMath math="e_1" />, kekal di tempatnya, tetapi setiap vektor lain condong ke arah paksi-<InlineMath math="x" />, seperti <InlineMath math="e_2" /> yang menjadi <InlineMath math="Ae_2=(2,1)^T" />. Satu-satunya arah eigen ialah <InlineMath math="E_A(1)=\operatorname{span}\{e_1\}" />, dan itu tidak cukup untuk membentuk asas bagi satah.
+Cuba cari arah kedua yang kekal di tempatnya pada satah. Segi empat sama unit kelabu ditolak ke sisi menjadi segi empat selari magenta: tepi bawahnya sepanjang <InlineMath math="e_1" /> kekal pegun, manakala <InlineMath math="e_2" /> condong menjadi <InlineMath math="Ae_2=(2,1)^T" />, meninggalkan satu ruang eigen berdimensi satu sahaja:
+
+<BlockMath math="E_A(1) = \operatorname{span}\{e_1\}" />
+
+Satu garis tidak mencukupi untuk merentang seluruh <InlineMath math="\mathbb{R}^2" />, jadi tiada matriks asas eigen yang boleh disongsangkan.
 
 <MathVisual
   title={<>Ricihan <InlineMath math="A=\begin{pmatrix}1&2\\0&1\end{pmatrix}" /> hanya meninggalkan satu arah eigen</>}
@@ -124,7 +143,9 @@ Cuba cari arah kedua yang kekal di tempatnya dalam paparan ini. Segi empat sama 
   }}
 />
 
-## Keperluan untuk Pempenjuruan Matriks
+Setiap sinar menegak condong ke kanan mendekati paksi mendatar sehingga hanya <InlineMath math="e_1" /> ungu kekal sejajar dengan imejnya. Kerana ricihan ini memampatkan dua salinan algebra nilai eigen <InlineMath math="1" /> ke satu garis geometri, matriks ini gagal dipepenjurukan.
+
+## Medan dan Kegandaan
 
 Jika matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" /> boleh dipepenjurukan, maka polinomial ciri <InlineMath math="\chi_A(t)" /> bagi <InlineMath math="A" /> atas <InlineMath math="\mathbb{K}" /> boleh difaktorkan kepada faktor linear:
 
@@ -146,7 +167,9 @@ Nilai eigen yang berulang memerlukan semakan tambahan. Setiap nilai eigen mempun
 
 <BlockMath math="\dim E_A(\lambda_i) \leq \mu_A(\lambda_i)" />
 
-## Teorem Pencirian Pempenjuruan
+> Pempenjuruan gagal sebaik sahaja satu nilai eigen berulang mempunyai kurang vektor eigen tak bersandar berbanding kegandaan algebranya.
+
+## Kriteria Asas Eigen Penuh
 
 Bagi matriks <InlineMath math="A \in \mathbb{K}^{n \times n}" />, pernyataan-pernyataan berikut setara:
 
@@ -172,7 +195,14 @@ Bagi setiap <InlineMath math="i = 1, \ldots, k" />, katakan <InlineMath math="v_
 
 Vektor-vektor ini membentuk asas bagi <InlineMath math="\mathbb{K}^n" /> yang terdiri daripada vektor eigen <InlineMath math="A" />. Oleh itu, <InlineMath math="A" /> boleh dipepenjurukan.
 
-Ambil <InlineMath math="A=\begin{pmatrix}2&0&-1\\0&2&-1\\0&0&1\end{pmatrix}" /> dengan <InlineMath math="\chi_A(t)=(2-t)^2(1-t)" />. Ruang eigen <InlineMath math="E_A(2)" /> ialah satah <InlineMath math="z=0" /> yang berdimensi <InlineMath math="2" />, sama dengan kegandaan algebranya, dan <InlineMath math="E_A(1)" /> ialah garis yang melalui <InlineMath math="(1,1,1)" />. Dimensi <InlineMath math="2+1=3" /> memenuhi seluruh ruang, jadi <InlineMath math="A" /> boleh dipepenjurukan.
+Semak matriks <InlineMath math="3 \times 3" /> ini yang nilai eigen bergandanya <InlineMath math="2" /> menghasilkan ruang eigen dua dimensi yang penuh:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 0 & -1 \\ 0 & 2 & -1 \\ 0 & 0 & 1 \end{pmatrix}" />
+<BlockMath math="\chi_A(t) = (2-t)^2(1-t)" />
+</MathContainer>
+
+Di sini <InlineMath math="E_A(2)" /> ialah satah mendatar <InlineMath math="z=0" /> berdimensi <InlineMath math="2" />, tepat menyamai kegandaan algebranya, manakala <InlineMath math="E_A(1)" /> ialah garis melalui <InlineMath math="(1,1,1)" />. Kerana <InlineMath math="2+1=3" />, kedua-dua ruang eigen memenuhi seluruh <InlineMath math="\mathbb{R}^3" />, jadi <InlineMath math="A" /> boleh dipepenjurukan.
 
 <MathVisual
   title={<>Ruang eigen yang memenuhi <InlineMath math="\mathbb R^3" /></>}
@@ -199,3 +229,5 @@ Ambil <InlineMath math="A=\begin{pmatrix}2&0&-1\\0&2&-1\\0&0&1\end{pmatrix}" /> 
     "image": <InlineMath math="Aw" />,
   }}
 />
+
+Sebarang vektor <InlineMath math="w" /> terpecah bersih kepada komponen dalam satah ungu <InlineMath math="E_A(2)" /> yang memanjang dua kali ganda dan komponen pada garis hijau kebiruan <InlineMath math="E_A(1)" /> yang kekal, lalu mendarat terus pada imej jingga <InlineMath math="Aw=(3,1,1)" />. Kerana satah dan garis itu bersama-sama merentang tiga dimensi penuh, <InlineMath math="A" /> boleh dipepenjurukan sepenuhnya.

@@ -1,8 +1,20 @@
-# Fläche unter dem Graphen mit Vorzeichen
+# Gegeben
 
-Die Verschiebung ist die Fläche unter dem Geschwindigkeit-Zeit-Graphen, wobei **Fläche unterhalb der Zeitachse negativ zählt**. Jedes Intervall berechnest du nach seiner Form: ein Dreieck, wo sich die Geschwindigkeit gleichmäßig von null oder auf null ändert, ein Rechteck, wo sie konstant ist.
+Das Auto startet aus dem Stand und wird in den ersten <InlineMath math="4\text{ s}" /> gleichmäßig auf <InlineMath math="12\text{ m s}^{-1}" /> schneller. Es hält <InlineMath math="12\text{ m s}^{-1}" /> bis <InlineMath math="t=10\text{ s}" /> und bremst dann gleichmäßig bis zum Stillstand bei <InlineMath math="t=13\text{ s}" />. Von <InlineMath math="t=13" /> bis <InlineMath math="15\text{ s}" /> **fährt es rückwärts** und wird dabei gleichmäßig auf <InlineMath math="6\text{ m s}^{-1}" /> schneller.
 
-Starte das Labor und beobachte das Auto. Jede schattierte Fläche ist die Verschiebung in diesem Abschnitt, und die letzte liegt unter der Achse, weil das Auto rückwärts fährt.
+# Gesucht
+
+Die Verschiebung des Autos gegenüber seinem Startpunkt bei <InlineMath math="t=15\text{ s}" />.
+
+# Lösung
+
+Geh in einem Flur zehn Schritte vorwärts und dann zwei zurück. Deine Beine haben zwölf Schritte gemacht, doch du stehst nur **acht Schritte von der Tür entfernt**. Die Verschiebung zählt diesen Endabstand, nicht die Mühe.
+
+> Die Verschiebung ist die Fläche unter dem Geschwindigkeit-Zeit-Graphen mit Vorzeichen. Fläche oberhalb der Zeitachse zählt positiv, Fläche darunter negativ.
+
+## Fläche jedes Abschnitts
+
+Starte das Labor und beobachte das Auto. Jede schattierte Fläche ist die Verschiebung eines Abschnitts, und die letzte füllt sich unterhalb der Achse, während das Auto zurückfährt.
 
 <MotionAreaLab
   title={<>Das Auto und die Flächen unter seinem Graphen</>}
@@ -21,7 +33,9 @@ Starte das Labor und beobachte das Auto. Jede schattierte Fläche ist die Versch
   ]}
 />
 
-Skizziere zuerst den Graphen aus der Tabelle. Jedes schattierte Stück ist ein Intervall, und das Stück unter der Zeitachse ist die Rückwärtsbewegung.
+Im Labor sinkt die Anzeige der Verschiebung im letzten Abschnitt, während die zurückgelegte Strecke weiter steigt. **Rückwärtsfahren zieht Fläche ab**, statt sie hinzuzufügen.
+
+Die Skizze unten setzt die vier Abschnitte in einen Geschwindigkeit-Zeit-Graphen. Achte auf die Form jedes Stücks, denn eine gleichmäßige Änderung von null oder auf null ergibt ein Dreieck und eine konstante Geschwindigkeit ein Rechteck.
 
 <MathVisual
   title={<>Die vier Flächen unter dem Geschwindigkeit-Zeit-Graphen</>}
@@ -56,6 +70,8 @@ Skizziere zuerst den Graphen aus der Tabelle. Jedes schattierte Stück ist ein I
   }}
 />
 
+Die drei Stücke über der Achse sind Dreieck, Rechteck und Dreieck, das Stück unter der Achse ist ein kleines Dreieck. Berechne jede Fläche mit ihrem Vorzeichen.
+
 <BlockMath math="\begin{aligned}
 s_1&=\tfrac12(4)(12)=24\text{ m}\\
 s_2&=(6)(12)=72\text{ m}\\
@@ -63,10 +79,23 @@ s_3&=\tfrac12(3)(12)=18\text{ m}\\
 s_4&=-\tfrac12(2)(6)=-6\text{ m}
 \end{aligned}" />
 
-Zusammen sind das <InlineMath math="24+72+18-6=108\text{ m}" />. Das Auto fuhr <InlineMath math="114\text{ m}" /> vorwärts und dann <InlineMath math="6\text{ m}" /> zurück. Die Verschiebung beträgt also <InlineMath math="108\text{ m}" /> vom Start aus, in der ursprünglichen Fahrtrichtung.
+## Flächen mit Vorzeichen addieren
 
-# Warum die anderen Antworten falsch sind
+Addiere die vier Flächen und behalte das Minuszeichen der letzten.
+
+<BlockMath math="\begin{aligned}
+s &= 24+72+18+(-6)\\
+&= 108\text{ m}
+\end{aligned}" />
+
+Das Auto fährt <InlineMath math="114\text{ m}" /> vorwärts und dann <InlineMath math="6\text{ m}" /> zurück, also steht es am Ende **<InlineMath math="108\text{ m}" /> vor seinem Startpunkt** in der ursprünglichen Fahrtrichtung.
+
+## Antworten ohne Vorzeichen oder mit falscher Form
 
 - <InlineMath math="120\text{ m}" /> ist die **zurückgelegte Strecke**, weil die <InlineMath math="6\text{ m}" /> rückwärts positiv addiert werden.
-- <InlineMath math="102\text{ m}" /> entsteht, wenn die Rückwärtsfahrt als Rechteck <InlineMath math="2\times6=12\text{ m}" /> gerechnet wird, obwohl das Tempo gleichmäßig von null steigt.
-- <InlineMath math="126\text{ m}" /> entsteht, wenn die Bremsphase als Rechteck <InlineMath math="3\times12=36\text{ m}" /> gerechnet wird.
+- <InlineMath math="102\text{ m}" /> rechnet die Rückwärtsfahrt als Rechteck mit <InlineMath math="12\text{ m}" />, obwohl das Tempo dort gleichmäßig von null steigt.
+- <InlineMath math="126\text{ m}" /> rechnet die Bremsphase als Rechteck mit <InlineMath math="36\text{ m}" />, obwohl die Geschwindigkeit dort gleichmäßig auf null fällt.
+
+# Antwort
+
+Bei <InlineMath math="t=15\text{ s}" /> steht das Auto **<InlineMath math="108\text{ m}" /> von seinem Startpunkt entfernt**, in der ursprünglichen Fahrtrichtung.

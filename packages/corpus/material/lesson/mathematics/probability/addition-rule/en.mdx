@@ -7,83 +7,71 @@ export const metadata = {
   subject: "Probability",
 };
 
-## Counting Outcomes That Belong to Either Event
+## What Or Means in Probability
 
-Suppose we ask everyone in a class how they traveled to school. We then choose one student at random and ask for the probability that the student came by **bicycle OR motorcycle**.
+The addition rule calculates the probability that at least one of two events occurs in a single trial. Suppose you ask everyone in a class how they traveled to school, choose one student at random, and look for the probability that the student came by **bicycle or motorcycle**.
 
-The word **"OR"** joins the two events. The addition rule calculates the probability that event <InlineMath math="A" /> occurs, event <InlineMath math="B" /> occurs, or both occur when an overlap is possible.
+The word **"or"** joins the two events into one combined outcome set. The addition rule finds the probability that event <InlineMath math="A" /> occurs, event <InlineMath math="B" /> occurs, or both occur when an overlap is possible.
 
-Two cases determine which formula to use:
+Two cases decide which formula you use:
 
 1.  The events cannot happen in the same trial. These are **mutually exclusive** events.
 2.  The events can happen in the same trial. These events are **not mutually exclusive**.
 
-The difference is whether the two events have an overlap.
+The difference comes down to whether the two events share any outcome.
 
-## Mutually Exclusive Events
+## Disjoint and Overlapping Cases
 
-Mutually exclusive events, also called _disjoint_ events, **cannot occur together** in a single trial.
+With **no shared outcomes**, you can add the probabilities directly. When an outcome belongs to both events, both terms include its chance, so you need to subtract it once.
 
-If event <InlineMath math="A" /> occurs, event <InlineMath math="B" /> does not occur, and vice versa.
+### Events Without Overlap
 
-**Examples**:
+Mutually exclusive events, also called _disjoint_ events, **cannot occur together** in a single trial. If event <InlineMath math="A" /> happens, event <InlineMath math="B" /> cannot happen, and vice versa.
 
-1.  One coin toss produces either "Heads" or "Tails," never both at once.
-2.  Zain traveled to school by motorcycle **OR** by bicycle, assuming each student used one mode of transport.
+You can spot disjoint events in everyday trials like these:
 
-Rolling two dice: The event "the sum is <InlineMath math="7" />" **OR** the event "getting doubles (same number on both dice)".
+1.  One coin toss lands on "Heads" or "Tails", never both at once.
+2.  Zain traveled to school by motorcycle or by bicycle, assuming each student used exactly one mode of transport.
+
+Now roll two dice and compare the event "the sum is <InlineMath math="7" />" with the event "getting doubles (the same number on both dice)".
 
 | Event | Outcome pairs |
 | --- | --- |
 | Sum is <InlineMath math="7" /> | <InlineMath math="(1,6)" />, <InlineMath math="(2,5)" />, <InlineMath math="(3,4)" />, <InlineMath math="(4,3)" />, <InlineMath math="(5,2)" />, <InlineMath math="(6,1)" /> |
 | Doubles | <InlineMath math="(1,1)" />, <InlineMath math="(2,2)" />, <InlineMath math="(3,3)" />, <InlineMath math="(4,4)" />, <InlineMath math="(5,5)" />, <InlineMath math="(6,6)" /> |
 
-No ordered pair belongs to both groups, so the events are mutually exclusive.
-
-If events <InlineMath math="A" /> and <InlineMath math="B" /> are mutually exclusive, their intersection is empty. The probability of "A OR B" is therefore the sum of their individual probabilities.
+No ordered pair belongs to both groups, so the events are mutually exclusive. Because their intersection is empty, you find the probability of "<InlineMath math="A" /> or <InlineMath math="B" />" by adding the two individual probabilities:
 
 <BlockMath math="P(A \text{ or } B) = P(A) + P(B)" />
 
-**Worked example**:
+Compute the result for the two-dice experiment above:
 
-For the two-dice experiment above:
+- For a sum of <InlineMath math="7" />, <InlineMath math="P(S=7)" /> covers <InlineMath math="6" /> pairs out of <InlineMath math="36" /> total, giving <InlineMath math="\frac{6}{36}" />.
+- For doubles, <InlineMath math="P(\text{Doubles})" /> also covers <InlineMath math="6" /> pairs out of <InlineMath math="36" /> total, giving <InlineMath math="\frac{6}{36}" />.
 
-- Probability of sum being <InlineMath math="7" /> (<InlineMath math="P(S=7)" />): there are <InlineMath math="6" /> pairs out of <InlineMath math="36" /> total, so the probability is <InlineMath math="6/36" />
-- Probability of getting doubles (<InlineMath math="P(\text{Doubles})" />): there are <InlineMath math="6" /> pairs out of <InlineMath math="36" /> total, so the probability is <InlineMath math="6/36" />
-
-The probability of obtaining a sum of <InlineMath math="7" /> OR doubles is:
+Add both probabilities directly to get the probability of a sum of <InlineMath math="7" /> or doubles:
 
 <BlockMath math="\begin{aligned}P(S=7\text{ or Doubles}) &= P(S=7)+P(\text{Doubles}) \\ &= \frac{6}{36}+\frac{6}{36} \\ &= \frac{12}{36}=\frac{1}{3}\end{aligned}" />
 
-## Not Mutually Exclusive Events
+### Why Overlap Counts Twice
 
-Events that are not mutually exclusive **can occur together** in one trial, so their outcome sets overlap.
+Events that are not mutually exclusive **can occur together** in one trial, so their outcome sets overlap. For instance, when you draw one card from a standard deck, drawing an Ace and drawing a Heart (<InlineMath math="\heartsuit" />) overlap at the Ace of Hearts (<InlineMath math="A\heartsuit" />).
 
-**Examples**:
-
-1.  Draw one card from a standard deck. The events "drawing an Ace" and "drawing a Heart (<InlineMath math="\heartsuit" />)" overlap at the Ace of Hearts (<InlineMath math="A\heartsuit" />).
-
-Rolling two dice: The event "the sum is <InlineMath math="8" />" **OR** the event "getting doubles".
+Now change the two-dice target to the event "the sum is <InlineMath math="8" />" or the event "getting doubles".
 
 | Event | Outcome pairs |
 | --- | --- |
 | Sum is <InlineMath math="8" /> | <InlineMath math="(2,6)" />, <InlineMath math="(3,5)" />, <InlineMath math="(4,4)" />, <InlineMath math="(5,3)" />, <InlineMath math="(6,2)" /> |
 | Doubles | <InlineMath math="(1,1)" />, <InlineMath math="(2,2)" />, <InlineMath math="(3,3)" />, <InlineMath math="(4,4)" />, <InlineMath math="(5,5)" />, <InlineMath math="(6,6)" /> |
 
-The pair <InlineMath math="(4,4)" /> belongs to both groups. The events are therefore **not mutually exclusive**.
+The pair <InlineMath math="(4,4)" /> appears in both groups, so the events are **not mutually exclusive**. Adding <InlineMath math="P(A) + P(B)" /> directly counts the intersection twice: once inside <InlineMath math="A" /> and once inside <InlineMath math="B" />.
 
-**Why simple addition is not enough**
+Check the counts for the "sum is <InlineMath math="8" /> or doubles" example:
 
-Adding <InlineMath math="P(A) + P(B)" /> would count the intersection twice: once as part of <InlineMath math="A" /> and once as part of <InlineMath math="B" />.
+- The sum of <InlineMath math="8" /> has <InlineMath math="5" /> pairs, so <InlineMath math="P(S=8)" /> equals <InlineMath math="\frac{5}{36}" />.
+- Doubles have <InlineMath math="6" /> pairs, so <InlineMath math="P(\text{Doubles})" /> equals <InlineMath math="\frac{6}{36}" />.
 
-For the "sum is <InlineMath math="8" /> OR doubles" example:
-
-- <InlineMath math="P(S=8)" />: there are <InlineMath math="5" /> pairs, so the probability is <InlineMath math="5/36" />
-- <InlineMath math="P(\text{Doubles})" /> is <InlineMath math="6" /> pairs, namely <InlineMath math="6/36" />
-
-Direct addition gives <InlineMath math="5/36 + 6/36 = 11/36" />, but the pair <InlineMath math="(4,4)" /> appears in both groups. Subtracting its probability once removes the duplicate count.
-
-On the grid of two dice, the doubles run along one diagonal and the sums of <InlineMath math="8" /> along another. They cross at <InlineMath math="(4, 4)" />, a double whose sum is <InlineMath math="8" />. Counting both lists would count that dot twice, so <InlineMath math="P = \frac{6}{36} + \frac{5}{36} - \frac{1}{36} = \frac{10}{36}" />.
+Direct addition produces <InlineMath math="\frac{11}{36}" />, yet <InlineMath math="(4,4)" /> was counted twice. On the two-dice grid below, doubles sit along one diagonal and sums of <InlineMath math="8" /> along another, crossing right at <InlineMath math="(4, 4)" />.
 
 <MathVisual
   title={<>Doubles and sums of eight share one outcome</>}
@@ -139,7 +127,7 @@ On the grid of two dice, the doubles run along one diagonal and the sums of <Inl
   }}
 />
 
-The same count as a diagram: <InlineMath math="5" /> doubles that are not sums of <InlineMath math="8" />, <InlineMath math="4" /> sums of <InlineMath math="8" /> that are not doubles, and <InlineMath math="1" /> outcome in both. The union holds <InlineMath math="5 + 1 + 4 = 10" /> outcomes, exactly what the formula gives.
+The crossing dot at <InlineMath math="(4, 4)" /> shows there are only <InlineMath math="10" /> colored outcomes on the grid, not <InlineMath math="11" />. The two-circle diagram below splits the same count into <InlineMath math="5" /> doubles outside sum <InlineMath math="8" />, <InlineMath math="4" /> sums of <InlineMath math="8" /> that aren't doubles, and <InlineMath math="1" /> shared outcome in the middle.
 
 <MathVisual
   title={<>The overlap counted once</>}
@@ -169,42 +157,50 @@ The same count as a diagram: <InlineMath math="5" /> doubles that are not sums o
   }}
 />
 
-## Formula for Not Mutually Exclusive Events
+Summing the three non-overlapping regions gives <InlineMath math="10" /> distinct outcomes:
 
-For events <InlineMath math="A" /> and <InlineMath math="B" /> that are not mutually exclusive, the way to calculate the probability of "A OR B" is:
+<BlockMath math="5 + 1 + 4 = 10" />
+
+The circle diagram makes clear why you remove one copy of the center region after adding the two full circles together.
+
+### General Overlap Formula
+
+When events <InlineMath math="A" /> and <InlineMath math="B" /> can happen together, find the probability of "<InlineMath math="A" /> or <InlineMath math="B" />" by subtracting the intersection probability once:
 
 <BlockMath math="P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)" />
 
-The term <InlineMath math="P(A \text{ and } B)" /> is the probability of the intersection, where <InlineMath math="A" /> and <InlineMath math="B" /> occur together. Subtracting it once <Highlight>corrects the double count</Highlight>.
+The term <InlineMath math="P(A \text{ and } B)" /> is the probability that <InlineMath math="A" /> and <InlineMath math="B" /> happen at the same time. Subtracting it once <Highlight>corrects the double count</Highlight>.
 
-**Worked example**:
+> Never count the same outcome twice in a single trial. Whenever a pair satisfies both conditions at once, subtract its shared probability once so every member of the union counts cleanly.
 
-Continue with the "sum is <InlineMath math="8" /> OR doubles" example:
+Apply this formula to the "sum is <InlineMath math="8" /> or doubles" example:
 
-- <InlineMath math="P(S=8) = 5/36" />
-- <InlineMath math="P(\text{Doubles}) = 6/36" />
-- The probability of the event "sum is <InlineMath math="8" /> AND doubles" (<InlineMath math="P(S=8 \text{ and Doubles})" />) is just one outcome: the pair <InlineMath math="(4, 4)" />. So its probability is <InlineMath math="1/36" />.
+- For a sum of <InlineMath math="8" />, <InlineMath math="P(S=8)" /> equals <InlineMath math="\frac{5}{36}" />.
+- For doubles, <InlineMath math="P(\text{Doubles})" /> equals <InlineMath math="\frac{6}{36}" />.
+- The overlap "sum is <InlineMath math="8" /> and doubles" holds only one pair, <InlineMath math="(4, 4)" />, so <InlineMath math="P(S=8 \text{ and Doubles})" /> equals <InlineMath math="\frac{1}{36}" />.
 
-The probability of getting a sum of <InlineMath math="8" /> OR doubles is:
+Substitute all three fractions into the general addition rule:
 
 <BlockMath math="\begin{aligned}P(S=8\text{ or Doubles}) &= P(S=8)+P(\text{Doubles}) \\ &\quad-P(S=8\text{ and Doubles}) \\ &= \frac{5}{36}+\frac{6}{36}-\frac{1}{36} \\ &= \frac{10}{36}=\frac{5}{18}\end{aligned}" />
 
-**How mathematics uses "OR"**
+In mathematics, "<InlineMath math="A" /> or <InlineMath math="B" />" covers three possibilities: only <InlineMath math="A" />, only <InlineMath math="B" />, or both when an overlap exists. This is an **inclusive** "or", unlike everyday phrasing that sometimes forces you to choose just one option.
 
-In mathematics, "<InlineMath math="A" /> or <InlineMath math="B" />" includes three possibilities: only <InlineMath math="A" />, only <InlineMath math="B" />, or both when an overlap exists. This is an **inclusive** use of "or," unlike everyday expressions that may require choosing exactly one alternative.
+## Choosing the Addition Formula
 
-## When to Use Which Formula
-
-The two formulas differ in one question, whether the events can happen in the **same trial**. The table matches each answer to the formula it selects.
+The two formulas differ on one question, namely whether the events can happen in the **same trial**. The table matches each answer to the formula you need.
 
 | Can the events happen in the same trial? | Formula |
 | --- | --- |
 | No, the events cannot overlap | <InlineMath math="P(A \text{ or } B) = P(A) + P(B)" /> |
 | Yes, the events overlap | <InlineMath math="P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)" /> |
 
-The second formula subtracts the overlap because the outcomes that belong to both events were counted twice, once for <InlineMath math="A" /> and once for <InlineMath math="B" />.
+The second formula subtracts the overlap because shared outcomes enter both <InlineMath math="A" /> and <InlineMath math="B" />. Once events overlap, you can't simply stack their probability bars on top of each other.
 
-With an overlap the bars no longer stack. Doubles have <InlineMath math="\frac{6}{36}" /> and sums of <InlineMath math="8" /> have <InlineMath math="\frac{5}{36}" />, but <InlineMath math="(4, 4)" /> belongs to both, so either one has <InlineMath math="\frac{6}{36} + \frac{5}{36} - \frac{1}{36} = \frac{10}{36}" />.
+In the two-dice case, doubles carry <InlineMath math="\frac{6}{36}" /> and sums of <InlineMath math="8" /> carry <InlineMath math="\frac{5}{36}" />, while <InlineMath math="(4, 4)" /> sits inside both:
+
+<BlockMath math="P(S=8 \text{ or Doubles}) = \frac{6}{36} + \frac{5}{36} - \frac{1}{36} = \frac{10}{36}" />
+
+Compare all four bar heights in the chart below.
 
 <BarChart
   title={<>Adding two overlapping events</>}
@@ -214,26 +210,30 @@ With an overlap the bars no longer stack. Doubles have <InlineMath math="\frac{6
   chartConfig={{ value: { label: "Probability", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Exercise
+The "either" bar stops at <InlineMath math="\frac{10}{36}" />, shorter by exactly one "both" bar (<InlineMath math="\frac{1}{36}" />) than stacking the first two bars (<InlineMath math="\frac{11}{36}" />). That missing sliver is the overlap subtraction you just performed.
 
-In a class of <InlineMath math="30" /> students, <InlineMath math="18" /> belong to the mathematics club, <InlineMath math="14" /> belong to the science club, and <InlineMath math="8" /> belong to both clubs. One student is selected at random.
+## Applying to School Club Data
+
+Test the rule on this class survey. In a class of <InlineMath math="30" /> students, <InlineMath math="18" /> belong to the mathematics club, <InlineMath math="14" /> belong to the science club, and <InlineMath math="8" /> belong to both clubs. One student is selected at random.
 
 1.  What is the probability that the selected student belongs to the mathematics club **or** the science club?
 2.  What is the probability that the student belongs to neither club?
 
-### Worked Solution
-
-**Problem 1**. Let <InlineMath math="M" /> be the event “belongs to the mathematics club” and <InlineMath math="S" /> the event “belongs to the science club.” The <InlineMath math="8" /> students in both clubs are included in both counts, so adding <InlineMath math="18+14" /> would count them twice. The general addition rule removes that duplicate count:
+**Problem 1**. Let <InlineMath math="M" /> be the event "belongs to the mathematics club" and <InlineMath math="S" /> the event "belongs to the science club". The <InlineMath math="8" /> students in both clubs appear in both counts, so adding <InlineMath math="18+14" /> counts them twice. The general addition rule removes that duplicate count:
 
 <MathContainer>
   <BlockMath math="n(M \cup S)=n(M)+n(S)-n(M \cap S)=18+14-8=24" />
   <BlockMath math="P(M \cup S)=\frac{24}{30}=\frac{4}{5}" />
 </MathContainer>
 
-**Problem 2**. There are <InlineMath math="30-24=6" /> students outside both clubs. Therefore,
+**Problem 2**. There are <InlineMath math="30-24=6" /> students outside both clubs, so the complement probability is:
 
 <BlockMath math="P(\text{neither club})=\frac{6}{30}=\frac{1}{5}" />
 
-The two probabilities add to <InlineMath math="4/5+1/5=1" />, which checks that the class has been divided into two complementary groups: students in at least one club and students in neither club.
+The two probabilities sum to one:
+
+<BlockMath math="\frac{4}{5}+\frac{1}{5}=1" />
+
+This check verifies that the whole class splits cleanly into two complementary groups: students in at least one club and students in neither club.
 
 The **overlap must be subtracted exactly once** because it was already included in _both original counts_. This **complement check** is a quick way to catch an omitted or duplicated group _before accepting the result_.

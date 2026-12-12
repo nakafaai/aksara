@@ -1,11 +1,26 @@
-# Two equations for three numbers
+# Given
+
+Coupon A costs <InlineMath math="\text{Rp}50{,}000" />, coupon B <InlineMath math="\text{Rp}30{,}000" />, and coupon C <InlineMath math="\text{Rp}20{,}000" />. Exactly <InlineMath math="120" /> coupons were sold for <InlineMath math="\text{Rp}4{,}200{,}000" />. **Each type sold at least one coupon**, and **more A coupons than B coupons were sold**.
+
+# Asked
+
+The fewest C coupons that could have been sold.
+
+# Solution
+
+> When there are fewer equations than unknowns, the answer is not computed directly but chosen by the conditions, here whole numbers, at least one of each, and a strict more than.
+
+Picture a box of <InlineMath math="120" /> coupons. Swapping three B coupons for one A coupon and two C coupons changes neither the count nor the income, so many mixes are possible. **Your job is to describe every mix with one number, then let the conditions of the question pick the mix with the fewest C coupons**.
+
+## Two equations for three numbers
 
 Let <InlineMath math="a" />, <InlineMath math="b" />, and <InlineMath math="c" /> be the numbers of A, B, and C coupons sold. The question gives two equations, but there are three numbers. **Two equations alone don't pin down one answer**, so the other conditions have to choose it.
 
-Write both equations with prices in thousands of rupiah, then subtract <InlineMath math="20" /> times the first equation from the second so that <InlineMath math="c" /> disappears:
+Write the coupon-count equation and the income equation. Both sides of the income equation can be divided by <InlineMath math="1{,}000" /> without changing its solutions. Then subtract <InlineMath math="20" /> times the first equation from the income equation so that <InlineMath math="c" /> disappears.
 
 <BlockMath math="\begin{aligned}
 a+b+c&=120 \\
+50{,}000a+30{,}000b+20{,}000c&=4{,}200{,}000 \\
 50a+30b+20c&=4{,}200 \\
 30a+10b&=4{,}200-2{,}400=1{,}800 \\
 b&=180-3a
@@ -17,7 +32,7 @@ Put this into the first equation to get <InlineMath math="c" />:
 
 Now both <InlineMath math="b" /> and <InlineMath math="c" /> are fixed by <InlineMath math="a" />.
 
-# Conditions that limit the A coupons
+## Conditions that limit the A coupons
 
 There are three conditions. Every type sells at least one coupon, and there are **more** A coupons than B coupons. All the numbers also have to be whole numbers.
 
@@ -29,7 +44,7 @@ a>b&\iff a>180-3a\iff 4a>180\iff a>45
 
 The last inequality is **strict**. For <InlineMath math="a=45" /> you get <InlineMath math="b=45" />, so the A coupons aren't more, just equal. The smallest whole number that meets every condition is <InlineMath math="a=46" />.
 
-# The fewest C coupons
+## The fewest C coupons
 
 The formula <InlineMath math="c=2a-60" /> grows as <InlineMath math="a" /> grows, so <InlineMath math="c" /> is smallest when <InlineMath math="a" /> is smallest, at <InlineMath math="a=46" />:
 
@@ -72,13 +87,25 @@ Draw <InlineMath math="b" /> and <InlineMath math="c" /> as functions of <Inline
   }}
 />
 
-Check it: <InlineMath math="46+42+32=120" /> and <InlineMath math="50\cdot46+30\cdot42+20\cdot32=2{,}300+1{,}260+640=4{,}200" /> thousand rupiah. The condition <InlineMath math="46>42" /> holds too, so **this sale really can happen**.
+The line for <InlineMath math="c" /> keeps rising to the right, so **the first valid point to the right of the crossing is its lowest point**. Check the mix <InlineMath math="a=46" />, <InlineMath math="b=42" />, and <InlineMath math="c=32" /> in both equations.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+46+42+32&=120 \\
+50{,}000\cdot46+30{,}000\cdot42+20{,}000\cdot32&=2{,}300{,}000+1{,}260{,}000+640{,}000 \\
+&=4{,}200{,}000
+\end{aligned}" />
 
-- <InlineMath math="30" /> comes from <InlineMath math="a=45" />. Then <InlineMath math="a=b=45" />, but the A coupons must be **more**, not equal.
+The condition <InlineMath math="46>42" /> holds too, so **this sale really can happen**.
+
+## Traps in the strict more than condition
+
+The wrong options come from misreading the strict condition <InlineMath math="a>b" /> or from answering a number that was not asked for.
+
+- <InlineMath math="30" /> comes from <InlineMath math="a=45" />. Then A and B both sell <InlineMath math="45" /> coupons, but the A coupons must be **more**, not equal.
 - <InlineMath math="2" /> comes from forgetting the condition <InlineMath math="a>b" />, which lets <InlineMath math="a" /> drop to <InlineMath math="31" />.
 - <InlineMath math="46" /> is the number of A coupons, not C coupons.
 - <InlineMath math="58" /> is the **largest** possible number of C coupons, at <InlineMath math="a=59" />, but the question asks for the smallest.
 
-So the fewest C coupons sold is <InlineMath math="32" />.
+# Answer
+
+**At least <InlineMath math="32" /> C coupons were sold**, which happens when <InlineMath math="46" /> A coupons and <InlineMath math="42" /> B coupons are sold.

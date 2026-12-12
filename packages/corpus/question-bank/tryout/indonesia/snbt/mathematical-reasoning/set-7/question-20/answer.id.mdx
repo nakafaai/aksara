@@ -1,16 +1,28 @@
-Kamu mencari saat jumlah waktu JP Raka pertama kali mencapai <InlineMath math="22" /> jam. Rencananya: ubah target ke menit, jumlahkan waktu JP hari demi hari dengan lama JP yang berbeda setiap hari, lalu cari menit tepatnya pada hari terakhir **dengan memperhatikan istirahat**.
+# Diketahui
 
-# Waktu JP setiap hari
+Raka mengikuti seluruh JP sejak JP pertama Senin dan **hanya menjumlahkan waktu JP** (tanpa pembuka dan istirahat). Senin memiliki <InlineMath math="9" /> JP à <InlineMath math="40" /> menit, sedangkan Selasa sampai Kamis masing-masing <InlineMath math="9" /> JP à <InlineMath math="45" /> menit dengan literasi <InlineMath math="15" /> menit serta istirahat pertama <InlineMath math="15" /> menit setelah JP ke-<InlineMath math="3" />. Target jumlah waktu JP adalah **<InlineMath math="22" /> jam**.
 
-Target <InlineMath math="22" /> jam sama dengan <InlineMath math="22\cdot60=1{.}320" /> menit. **Lama JP berbeda menurut hari**, jadi hitung setiap hari dengan barisnya sendiri.
+# Ditanyakan
+
+Pada hari dan pukul berapa jumlah waktu JP Raka pertama kali mencapai <InlineMath math="22" /> jam?
+
+# Penyelesaian
+
+> Ubah target <InlineMath math="22" /> jam ke menit, jumlahkan total JP utuh hari Senin sampai Rabu, lalu ukur sisa menit di hari Kamis sambil tetap melompati jam istirahat pertama.
+
+## Waktu JP setiap hari
+
+Target <InlineMath math="22" /> jam sama dengan <InlineMath math="22\cdot60=1{.}320" /> menit. **Lama JP berbeda menurut hari**, jadi hitung setiap hari lalu jumlahkan sampai akhir Rabu.
 
 <BlockMath math="\begin{aligned}
 \text{Senin} &= 9\cdot40=360\text{ menit} \\
 \text{Selasa} &= 9\cdot45=405\text{ menit} \\
-\text{Rabu} &= 9\cdot45=405\text{ menit}
+\text{Rabu} &= 9\cdot45=405\text{ menit} \\
+\text{Senin sampai Rabu} &= 360+405+405=1{.}170\text{ menit} \\
+\text{sisa yang dibutuhkan} &= 1{.}320-1{.}170=150\text{ menit}
 \end{aligned}" />
 
-Sampai akhir hari Rabu, jumlahnya <InlineMath math="360+405+405=1{.}170" /> menit. Masih kurang <InlineMath math="1{.}320-1{.}170=150" /> menit, jadi target tercapai pada hari Kamis.
+Karena masih kurang <InlineMath math="150" /> menit, target pasti tercapai pada hari Kamis.
 
 Grafik berikut menumpuk waktu JP Raka sampai akhir setiap hari. **Garis <InlineMath math="22" /> jam berada di antara batang Rabu dan Kamis**, jadi targetnya tercapai di tengah hari Kamis.
 
@@ -26,17 +38,23 @@ Grafik berikut menumpuk waktu JP Raka sampai akhir setiap hari. **Garis <InlineM
   valueLabel="Waktu JP (menit)"
 />
 
-# Menit tepatnya pada hari Kamis
+Batang kumulatif Rabu berhenti di <InlineMath math="1{.}170" /> menit dan batang Kamis melampaui garis <InlineMath math="1{.}320" /> menit, memastikan kita cukup melacak <InlineMath math="150" /> menit pertama di hari Kamis.
+
+## Menit tepatnya pada hari Kamis
 
 Hari Kamis JP ke-<InlineMath math="1" /> mulai pukul 07.15. JP ke-<InlineMath math="1" /> sampai ke-<InlineMath math="3" /> memberi <InlineMath math="3\cdot45=135" /> menit dan selesai pukul 09.30. **Istirahat pukul 09.30 sampai 09.45 tidak menambah waktu JP**, jadi sisa <InlineMath math="150-135=15" /> menit diambil dari JP ke-<InlineMath math="4" /> yang mulai pukul 09.45.
 
-Target tercapai <InlineMath math="15" /> menit setelah pukul 09.45, yaitu pukul 10.00. Sebagai pemeriksaan, <InlineMath math="1{.}170+135+15=1{.}320" /> menit, tepat <InlineMath math="22" /> jam.
+Target tercapai <InlineMath math="15" /> menit setelah pukul 09.45, yaitu pukul 10.00. Periksa kembali jumlah menitnya.
 
-# Pilihan yang keliru
+<BlockMath math="1{.}170+135+15=1{.}320\text{ menit}=22\text{ jam}" />
+
+## Pilihan yang keliru
 
 - Kamis pukul 09.00 muncul kalau **semua JP dianggap <InlineMath math="45" /> menit**, termasuk hari Senin. Jumlah sampai Rabu menjadi <InlineMath math="1{.}215" /> menit dan sisanya <InlineMath math="105" /> menit.
 - Kamis pukul 09.45 muncul kalau istirahat pertama lupa dilewati, sehingga <InlineMath math="150" /> menit langsung ditambahkan ke pukul 07.15.
 - Kamis pukul 10.15 muncul kalau istirahat pertama dianggap <InlineMath math="30" /> menit, padahal <InlineMath math="30" /> menit adalah lama istirahat kedua.
 - Kamis pukul 10.30 adalah akhir JP ke-<InlineMath math="4" />, padahal target sudah tercapai di tengah JP itu.
 
-Jadi, jumlah waktu JP Raka pertama kali mencapai <InlineMath math="22" /> jam pada hari Kamis pukul 10.00.
+# Jawaban
+
+Jumlah waktu JP Raka pertama kali mencapai <InlineMath math="22" /> jam pada **Kamis pukul 10.00**.

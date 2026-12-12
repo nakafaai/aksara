@@ -1,26 +1,77 @@
-# Turn the pH back into a hydrogen ion concentration
+# Given
 
-pH is <InlineMath math="-\log[\text{H}^+]" />, so <InlineMath math="[\text{H}^+] = 10^{-\text{pH}}" />. Each ethanoic acid molecule that ionises gives **one hydrogen ion**, so the hydrogen ion concentration is the concentration of ionised molecules.
+**<InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="0.400\text{ mol dm}^{-3}" /> copper(II) sulfate** is mixed with **<InlineMath math="40.0\text{ cm}^3" /> of <InlineMath math="0.600\text{ mol dm}^{-3}" /> sodium carbonate**, and copper(II) carbonate precipitates. The **filtrate holds the sodium carbonate left over** and is poured into excess dilute hydrochloric acid. The precipitate is heated to copper(II) oxide, dissolved in dilute sulfuric acid and crystallised, giving **<InlineMath math="4.24\text{ g}" /> of <InlineMath math="\text{CuSO}_4\cdot5\text{H}_2\text{O}" />**.
 
-<Chart
-  title={<>pH of Two Acids at Two Concentrations</>}
-  bars="apart"
-  categories={["0.100 mol dm⁻³", "0.010 mol dm⁻³"]}
-  series={[
-    { label: "Hydrochloric acid", mark: "bar", values: [1.0, 2.0] },
-    { label: "Ethanoic acid", mark: "bar", values: [2.87, 3.37] },
-  ]}
-  valueLabel="pH"
-  description={<>pH values. Hydrochloric acid: <InlineMath math="1.00" /> at <InlineMath math="0.100\text{ mol dm}^{-3}" /> and <InlineMath math="2.00" /> at <InlineMath math="0.010\text{ mol dm}^{-3}" />. Ethanoic acid: <InlineMath math="2.87" /> and <InlineMath math="3.37" />.</>}
+# Asked
+
+The mass of copper(II) carbonate formed, the volume of carbon dioxide the filtrate gives at room conditions, and the percentage yield of the crystals.
+
+# Solution
+
+Think of <InlineMath math="24" /> tea bags and <InlineMath math="20" /> cups, one bag per cup. Twenty bags go into cups and four stay in the box. The copper ions are the cups and the carbonate ions are the tea bags, so **the leftover carbonate stays in the filtrate** while the precipitate stays on the filter paper.
+
+> Once a precipitate is filtered off, the filtrate holds only the dissolved excess, so a later reaction of the filtrate never sees the precipitated ions.
+
+## Copper ions run out in the beaker
+
+The two salts react one for one, and **the copper ions are fewer**:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cu}^{2+})&=0.400\times0.0500=0.0200\text{ mol}\\
+n(\text{CO}_3^{2-})&=0.600\times0.0400=0.0240\text{ mol}\\
+m(\text{CuCO}_3)&=0.0200\times123.5=2.47\text{ g}
+\end{aligned}" />
+
+The flowchart follows the carbonate through the filter. Look at the branch that stays behind in the filtrate.
+
+<Mermaid
+  title={<>Carbonate split between filter paper and filtrate</>}
+  description={<>The copper ions carry <InlineMath math="20.0\text{ mmol}" /> of carbonate into the precipitate. The rest stays in the filtrate and is the only carbonate the acid ever meets.</>}
+  chart={`
+    flowchart TD
+      N0["20.0 mmol Cu²⁺"]
+      N1["24.0 mmol CO₃²⁻"]
+      N2["20.0 mmol CuCO₃: 2.47 g"]
+      N3["4.00 mmol CO₃²⁻ in the filtrate"]
+      N4["4.00 mmol CO₂: 96.0 cm³"]
+      N5["20.0 mmol CuO"]
+      N6["At most 20.0 mmol CuSO₄·5H₂O: 4.99 g"]
+      N0 --> N2
+      N1 --> N2
+      N1 --> N3
+      N3 --> N4
+      N2 --> N5
+      N5 --> N6
+  `}
 />
 
-- <InlineMath math="[\text{H}^+] = 10^{-2.87} = 0.00135\text{ mol dm}^{-3}" />.
-- Percentage ionised: <InlineMath math="\dfrac{0.00135}{0.100} \times 100\% = 1.35\%" />.
+Only **the dissolved <InlineMath math="4.00\text{ mmol}" /> of carbonate** reaches the acid, and one carbonate ion gives one carbon dioxide molecule:
 
-Hydrochloric acid at the same concentration has pH <InlineMath math="1.00" />, so <InlineMath math="[\text{H}^+] = 0.100\text{ mol dm}^{-3}" />: it is fully ionised. That is the difference between a strong and a weak acid.
+<BlockMath math="\begin{aligned}
+n(\text{CO}_2)&=0.0240-0.0200=0.00400\text{ mol}\\
+V(\text{CO}_2)&=0.00400\times24\,000=96.0\text{ cm}^3
+\end{aligned}" />
 
-# Why the other options are wrong
+The coefficient two in the equation belongs to the acid, not to the gas.
 
-- <InlineMath math="2.87\%" /> **reads the pH itself as a percentage**.
-- <InlineMath math="13.5\%" /> divides by <InlineMath math="0.0100" /> instead of <InlineMath math="0.100" />, using the more dilute solution's concentration.
-- <InlineMath math="0.135\%" /> drops a factor of <InlineMath math="10" />, dividing by <InlineMath math="1.00" /> instead of <InlineMath math="0.100" />.
+## Following the copper into the crystals
+
+Heating, dissolving and crystallising keep every copper atom, so **each copper(II) carbonate can become one crystal unit**:
+
+<BlockMath math="\begin{aligned}
+M_r(\text{CuSO}_4\cdot5\text{H}_2\text{O})&=63.5+32+64+5\times18=249.5\\
+m_{\max}&=0.0200\times249.5=4.99\text{ g}\\
+\frac{4.24}{4.99}\times100\%&=85.0\%
+\end{aligned}" />
+
+The five waters matter. Without them the ceiling would be <InlineMath math="3.19\text{ g}" />, less than the student actually collected.
+
+## Results built on the wrong reactant
+
+- <InlineMath math="2.96\text{ g}" /> with <InlineMath math="0\text{ cm}^3" /> and <InlineMath math="70.8\%" /> lets **all the carbonate precipitate**, which needs more copper than the solution supplied.
+- <InlineMath math="48.0\text{ cm}^3" /> **divides by the coefficient of the acid**, though one carbonate ion gives one carbon dioxide molecule.
+- <InlineMath math="576\text{ cm}^3" /> sends **all the carbonate to the acid**, forgetting that most of it left in the precipitate.
+
+# Answer
+
+**<InlineMath math="2.47\text{ g}" /> of copper(II) carbonate** forms, the filtrate gives **<InlineMath math="96.0\text{ cm}^3" /> of carbon dioxide**, and the crystals are **an <InlineMath math="85.0\%" /> yield**.

@@ -17,9 +17,15 @@ Dalam model ini, <InlineMath math="X\in\mathbb{R}^{m\times p}" /> adalah matriks
 
 <BlockMath math="\varepsilon\sim\mathcal N(0,\sigma^2I_m),\qquad \sigma^2>0" />
 
-Asumsi kedua adalah <InlineMath math="X" /> memiliki rank kolom penuh. Dengan kedua asumsi tersebut, vektor observasi <InlineMath math="y" /> mengikuti <InlineMath math="\mathcal N(X\beta,\sigma^2I_m)" />. Rataan vektor <InlineMath math="y" /> adalah <InlineMath math="X\beta" />, sedangkan matriks kovariansnya adalah <InlineMath math="\sigma^2I_m" />.
+Asumsi kedua adalah <InlineMath math="X" /> memiliki rank kolom penuh. Dengan kedua asumsi ini, vektor observasi <InlineMath math="y" /> mengikuti <InlineMath math="\mathcal N(X\beta,\sigma^2I_m)" />. Rataan vektor <InlineMath math="y" /> adalah <InlineMath math="X\beta" />, sedangkan matriks kovariansnya adalah <InlineMath math="\sigma^2I_m" />.
 
-Ambil tiga pengamatan dari contoh berbobot di akhir pelajaran ini, <InlineMath math="(0,1)" />, <InlineMath math="(1,2)" />, dan <InlineMath math="(2,5)" />, dengan bobot sama. Kuadrat terkecil biasa memberi <InlineMath math="\hat\beta=(X^TX)^{-1}X^Ty=(\tfrac23,2)" /> dengan residu <InlineMath math="\tfrac13" />, <InlineMath math="-\tfrac23" />, dan <InlineMath math="\tfrac13" />. Dalam model <InlineMath math="y=X\beta+\varepsilon" />, residu ini menaksir galat <InlineMath math="\varepsilon" />, dan jumlah kuadratnya <InlineMath math="\tfrac23" />.
+> Geometri saja sudah cukup untuk menemukan garis terdekat, tetapi model derau adalah kunci yang mengubah residu menjadi batang ketidakpastian dan interval kepercayaan. Tanpa asumsi eksplisit pada <InlineMath math="\varepsilon" />, galat baku tidak punya makna probabilistik.
+
+Ambil tiga pengamatan dari contoh berbobot di akhir pelajaran ini, <InlineMath math="(0,1)" />, <InlineMath math="(1,2)" />, dan <InlineMath math="(2,5)" />, dengan bobot sama. Kuadrat terkecil biasa menghasilkan:
+
+<BlockMath math="\hat\beta=(X^TX)^{-1}X^Ty=\begin{pmatrix}\tfrac23\\2\end{pmatrix}" />
+
+Residunya adalah <InlineMath math="\tfrac13" />, <InlineMath math="-\tfrac23" />, dan <InlineMath math="\tfrac13" />. Dalam model <InlineMath math="y=X\beta+\varepsilon" />, residu ini menaksir galat <InlineMath math="\varepsilon" />, dan jumlah kuadratnya <InlineMath math="\tfrac23" />.
 
 <ScatterDiagram
   title={<>Garis kuadrat terkecil <InlineMath math="y=\tfrac23+2t" /> dan residunya</>}
@@ -42,6 +48,8 @@ Ambil tiga pengamatan dari contoh berbobot di akhir pelajaran ini, <InlineMath m
   showResiduals
 />
 
+Perhatikan ketiga ruas residu vertikal di atas dan di bawah garis oranye: selisih positif di kedua ujung (masing-masing <InlineMath math="\tfrac13" />) menyeimbangkan selisih negatif di tengah (<InlineMath math="-\tfrac23" />), menghasilkan jumlah kuadrat residu minimum sebesar <InlineMath math="\tfrac23" />.
+
 ## Informasi Fisher dan Kovarians Penduga
 
 Dengan mengabaikan konstanta yang tidak bergantung pada <InlineMath math="\beta" />, log-likelihood-nya adalah
@@ -56,7 +64,7 @@ Score, Hessian, dan informasi Fisher-nya adalah
 <BlockMath math="\mathcal I(\beta)=-\mathbb E[\nabla^2\ell(\beta)]=\frac1{\sigma^2}X^TX" />
 </MathContainer>
 
-Jadi <InlineMath math="X^TX" /> sendiri merupakan informasi Fisher hanya pada kasus yang sudah distandardisasi, yaitu <InlineMath math="\sigma^2=1" />. Penyelesaian persamaan score memberikan
+Jadi <InlineMath math="X^TX" /> sendiri adalah informasi Fisher hanya pada kasus yang sudah distandardisasi, yaitu <InlineMath math="\sigma^2=1" />. Penyelesaian persamaan score memberikan
 
 <MathContainer>
 <BlockMath math="\hat\beta=(X^TX)^{-1}X^Ty" />
@@ -75,7 +83,14 @@ Elemen diagonal <InlineMath math="c_{jj}" /> adalah varians <InlineMath math="\h
 
 <BlockMath math="\rho_{jk}=\frac{c_{jk}}{\sqrt{c_{jj}c_{kk}}}" />
 
-Untuk data yang sama, <InlineMath math="(X^TX)^{-1}=\tfrac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix}" /> dan <InlineMath math="\hat\sigma^2=\tfrac{2/3}{3-2}=\tfrac23" />. Kovarians penduga <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /> memberi galat baku <InlineMath math="\sqrt{5/9}\approx0.75" /> untuk intersep dan <InlineMath math="\sqrt{1/3}\approx0.58" /> untuk kemiringan.
+Untuk ketiga titik data yang sama, invers matriks Gram dan taksiran varians residunya adalah:
+
+<MathContainer>
+<BlockMath math="(X^TX)^{-1}=\frac16\begin{pmatrix}5&-3\\-3&3\end{pmatrix}" />
+<BlockMath math="\hat\sigma^2=\frac{2/3}{3-2}=\frac23" />
+</MathContainer>
+
+Kovarians penduga <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /> memberi galat baku <InlineMath math="\sqrt{5/9}\approx0.75" /> untuk intersep dan <InlineMath math="\sqrt{1/3}\approx0.58" /> untuk kemiringan.
 
 <MathVisual
   title={<>Galat baku dari <InlineMath math="\hat\sigma^2(X^TX)^{-1}" /></>}
@@ -98,7 +113,9 @@ Untuk data yang sama, <InlineMath math="(X^TX)^{-1}=\tfrac16\begin{pmatrix}5&-3\
   }}
 />
 
-## Interval Kepercayaan Saat Varians Belum Diketahui
+Bandingkan kedua ruas silang di sekitar <InlineMath math="\hat\beta" />: ruas ungu mendatar lebih lebar daripada ruas hijau toska tegak. Artinya, dari tiga titik ini, taksiran intersep (<InlineMath math="\approx0.75" />) memiliki ketidakpastian yang lebih besar daripada kemiringan (<InlineMath math="\approx0.58" />).
+
+### Interval Kepercayaan Saat Varians Belum Diketahui
 
 Jika <InlineMath math="\sigma^2" /> belum diketahui dan <InlineMath math="m>p" />, estimasikan dari residual:
 
@@ -108,11 +125,11 @@ Pada model Gaussian, interval kepercayaan dua sisi yang eksak sebesar <InlineMat
 
 <BlockMath math="\hat\beta_j\pm t_{m-p,\,1-\alpha/2}\,s\sqrt{[(X^TX)^{-1}]_{jj}}" />
 
-Interval ini merupakan pernyataan tentang prosedur dalam **pengambilan sampel berulang**. Artinya bukan peluang bahwa satu parameter tetap berada di dalam interval yang sudah dihitung.
+Interval ini adalah pernyataan tentang prosedur dalam **pengambilan sampel berulang**. Artinya bukan peluang bahwa satu parameter tetap berada di dalam interval yang sudah dihitung.
 
-## Komputasi Stabil dari Dekomposisi Ortogonal
+### Komputasi Stabil dari Dekomposisi Ortogonal
 
-Misalkan <InlineMath math="X=QR" /> merupakan dekomposisi <InlineMath math="\mathrm{QR}" /> tereduksi, dengan <InlineMath math="Q" /> berkolom ortonormal dan <InlineMath math="R" /> segitiga atas yang tidak singular. Maka
+Misalkan <InlineMath math="X=QR" /> adalah dekomposisi <InlineMath math="\mathrm{QR}" /> tereduksi, dengan <InlineMath math="Q" /> berkolom ortonormal dan <InlineMath math="R" /> segitiga atas yang tidak singular. Maka
 
 <MathContainer>
 <BlockMath math="\hat\beta=R^{-1}Q^Ty" />
@@ -139,7 +156,11 @@ Solusi kuadrat terkecil tergeneralisasi, informasi Fisher, dan kovarians penduga
 <BlockMath math="\operatorname{Cov}(\hat\beta_{\mathrm{GLS}})=(X^T\Omega^{-1}X)^{-1}" />
 </MathContainer>
 
-Untuk galat independen dengan varians <InlineMath math="\sigma_i^2" />, gunakan <InlineMath math="\Omega=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_m^2)" />. Fungsi objektifnya menjadi
+Untuk galat independen dengan varians masing-masing <InlineMath math="\sigma_i^2" />, matriks kovariansnya berbentuk diagonal:
+
+<BlockMath math="\Omega=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_m^2)" />
+
+Fungsi objektifnya pun menyederhana menjadi:
 
 <BlockMath math="\sum_{i=1}^m\frac{(y_i-x_i^T\beta)^2}{\sigma_i^2}" />
 
@@ -178,9 +199,11 @@ Penyelesaian sistem persamaan normal berbobot memberikan
 <BlockMath math="\operatorname{Cov}(\hat\beta_{\mathrm{GLS}})=\begin{pmatrix}\frac89&-\frac23\\-\frac23&1\end{pmatrix}" />
 </MathContainer>
 
-Pembobotan memiliki makna probabilistik jika <InlineMath math="\Omega" /> benar-benar menggambarkan kovarians galat. Bobot yang keliru dapat menghasilkan galat baku yang menyesatkan. Interval kepercayaan Gaussian tersebut juga hanya eksak jika nilai rata-rata mengikuti model <InlineMath math="X\beta" />, kovarians galat dimodelkan dengan benar, dan galat berdistribusi normal.
+Pembobotan memiliki makna probabilistik jika <InlineMath math="\Omega" /> benar-benar menggambarkan kovarians galat. Bobot yang keliru dapat menghasilkan galat baku yang menyesatkan. Interval kepercayaan Gaussian ini juga hanya eksak jika nilai rata-rata mengikuti model <InlineMath math="X\beta" />, kovarians galat dimodelkan dengan benar, dan galat berdistribusi normal.
 
-Bandingkan dua garis untuk data contoh ini. Ruas abu-abu di setiap titik menunjukkan simpangan baku <InlineMath math="\sigma_i" />, yaitu <InlineMath math="1" />, <InlineMath math="1" />, dan <InlineMath math="2" />. Kuadrat terkecil biasa memperlakukan ketiga titik sama rata dan memberi garis kuning <InlineMath math="y=\tfrac23+2t" />. Versi berbobot memberi titik ketiga bobot <InlineMath math="1/4" /> karena variansnya empat kali lebih besar, jadi garis magenta <InlineMath math="y=\tfrac79+\tfrac53t" /> lebih landai dan lebih mengikuti dua titik pertama.
+Bandingkan dua garis untuk data contoh ini. Ruas abu-abu di setiap titik menunjukkan simpangan baku <InlineMath math="\sigma_i" />, yaitu <InlineMath math="1" />, <InlineMath math="1" />, dan <InlineMath math="2" />.
+
+Kuadrat terkecil biasa memperlakukan ketiga titik sama rata dan menghasilkan garis kuning <InlineMath math="y=\tfrac23+2t" />. Versi berbobot memberi titik ketiga bobot <InlineMath math="1/4" /> karena variansnya empat kali lebih besar, sehingga garis magenta <InlineMath math="y=\tfrac79+\tfrac53t" /> lebih landai dan lebih dekat mengikuti dua titik pertama.
 
 <MathVisual
   title={<>Garis kuadrat terkecil biasa dan berbobot</>}
@@ -209,3 +232,5 @@ Bandingkan dua garis untuk data contoh ini. Ruas abu-abu di setiap titik menunju
     "weighted": <InlineMath math="y=\tfrac79+\tfrac53t" />,
   }}
 />
+
+Amati batang abu-abu yang tinggi di <InlineMath math="t=2" /> sebagai penanda pengukuran ketiga yang jauh lebih berderau. Pengecilan bobot menarik garis magenta mendekati dua titik yang lebih presisi di kiri sambil membiarkan jarak ke titik berderau di kanan melebar.

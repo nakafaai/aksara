@@ -1,34 +1,48 @@
-# Ggl dan hambatan dalam lebih dulu
+# Diketahui
 
-Arus pada tiap percobaan didapat dari tegangan jepit dan hambatan luar, <InlineMath math="I=\dfrac VR" />. Lalu, dua pasang bacaan memberi dua persamaan <InlineMath math="V=E-Ir" />. **Arus baru hanya bisa dihitung setelah <InlineMath math="E" /> dan <InlineMath math="r" /> diketahui**, karena tegangan jepit ikut berubah saat hambatan luar diganti.
+Voltmeter di antara kutub sebuah sel menunjukkan <InlineMath math="2{,}5\text{ V}" /> dengan hambatan <InlineMath math="5{,}0\,\Omega" />. Dengan hambatan <InlineMath math="2{,}0\,\Omega" />, **bacaannya turun menjadi <InlineMath math="2{,}0\text{ V}" />**. Hambatan itu lalu diganti dengan **hambatan <InlineMath math="1{,}0\,\Omega" />**.
 
-Ganti hambatan di lab. Tegangan jepit turun saat arus membesar, dan dua bacaan itu menentukan ggl dan hambatan dalam.
+# Ditanyakan
 
-<InternalResistanceLab
-  title={<>Elemen di balik dua bacaan</>}
-  description={<>Voltmeter membaca <InlineMath math="2{,}5\text{ V}" /> pada <InlineMath math="5{,}0\,\Omega" /> dan <InlineMath math="2{,}0\text{ V}" /> pada <InlineMath math="2{,}0\,\Omega" />.</>}
-  labels={{
-    current: <>Arus</>,
-    emf: <>Ggl <InlineMath math="E" /></>,
-    internal: <>Hambatan dalam <InlineMath math="r" /></>,
-    resistor: "Hambatan luar",
-    terminal: <>Tegangan jepit</>,
-    viewLabel: "Elemen dengan hambatan dan voltmeter",
-  }}
-  readings={[
-    { resistance: 5, voltage: 2.5 },
-    { resistance: 2, voltage: 2 },
-  ]}
-  trial={1}
-/>
+Arus dalam rangkaian saat hambatan <InlineMath math="1{,}0\,\Omega" /> dipasang.
+
+# Penyelesaian
+
+Saat mobil distarter, lampu depannya **meredup sesaat**. Motor starter menarik arus besar, dan sebagian tegangan aki terpakai di dalam aki itu sendiri. Sel berperilaku sama, jadi makin besar arus yang diberikan, makin kecil tegangan yang sampai ke kutubnya.
+
+> Tegangan jepit sel nyata berubah mengikuti beban, dan hanya ggl dan hambatan dalam yang tetap.
+
+## Arus pada tiap percobaan
+
+Voltmeter membaca beda potensial pada hambatan luar, jadi **hukum Ohm memberi tiap arus**.
 
 <BlockMath math="\begin{aligned}
-I_1&=\frac{2{,}5}{5{,}0}=0{,}50\text{ A},\quad I_2=\frac{2{,}0}{2{,}0}=1{,}0\text{ A}\\
-2{,}5&=E-0{,}50r,\quad 2{,}0=E-1{,}0r\ \Rightarrow\ r=1{,}0\,\Omega,\ E=3{,}0\text{ V}\\
-I_3&=\frac{E}{R+r}=\frac{3{,}0}{1{,}0+1{,}0}=1{,}5\text{ A}
+I_1&=\frac{V_1}{R_1}=\frac{2{,}5}{5{,}0}=0{,}50\text{ A}\\
+I_2&=\frac{V_2}{R_2}=\frac{2{,}0}{2{,}0}=1{,}0\text{ A}
 \end{aligned}" />
 
-Plot kedua bacaan sebagai tegangan jepit terhadap arus. Keduanya terletak pada garis <InlineMath math="V=E-Ir" />, yang memotong sumbu tegangan di <InlineMath math="E" /> dan turun sebesar <InlineMath math="r" /> untuk tiap ampere. Garis <InlineMath math="V=(1{,}0)\,I" /> dari resistor baru memotongnya di arus yang baru.
+Saat arus menjadi dua kali lipat, tegangan jepit turun <InlineMath math="0{,}50\text{ V}" />. Tegangan yang hilang itu terpakai di dalam sel.
+
+## Ggl dan hambatan dalam
+
+Tiap bacaan memenuhi <InlineMath math="E=V+Ir" />. Samakan kedua ungkapan untuk <InlineMath math="E" /> agar **hambatan dalam ditemukan lebih dulu**, lalu ggl.
+
+<BlockMath math="\begin{aligned}
+E&=2{,}5+0{,}50r\\
+E&=2{,}0+1{,}0r\\
+2{,}5+0{,}50r&=2{,}0+1{,}0r\ \Rightarrow\ r=1{,}0\,\Omega\\
+E&=2{,}5+0{,}50(1{,}0)=3{,}0\text{ V}
+\end{aligned}" />
+
+Sel itu memiliki ggl <InlineMath math="3{,}0\text{ V}" /> dan hambatan dalam <InlineMath math="1{,}0\,\Omega" />.
+
+## Arus dengan hambatan baru
+
+Dengan hambatan <InlineMath math="1{,}0\,\Omega" />, ggl mendorong arus melalui **hambatan luar dan hambatan dalam sekaligus**.
+
+<BlockMath math="I_3=\frac{E}{R+r}=\frac{3{,}0}{1{,}0+1{,}0}=1{,}5\text{ A}" />
+
+Grafik di bawah memplot tegangan jepit terhadap arus. Cari titik tempat garis sel bertemu garis hambatan baru.
 
 <MathVisual
   title={<>Tegangan jepit terhadap arus</>}
@@ -64,10 +78,36 @@ Plot kedua bacaan sebagai tegangan jepit terhadap arus. Keduanya terletak pada g
   }}
 />
 
-Jadi, arus dengan hambatan <InlineMath math="1{,}0\,\Omega" /> adalah <InlineMath math="1{,}5\text{ A}" />.
+Kedua garis berpotongan di <InlineMath math="1{,}5\text{ A}" />, dengan tegangan jepit <InlineMath math="1{,}5\text{ V}" />.
 
-# Mengapa pilihan lain salah
+Ganti di antara ketiga hambatan di lab berikut dan perhatikan titik kerja bergeser sepanjang garis sel.
 
-- <InlineMath math="3{,}0\text{ A}" /> membagi ggl dengan hambatan luar saja, padahal **hambatan dalam ikut dilalui arus**.
-- <InlineMath math="2{,}5\text{ A}" /> memakai tegangan jepit pertama, <InlineMath math="2{,}5\text{ V}" />, seolah-olah tegangan jepit tidak berubah.
-- <InlineMath math="2{,}0\text{ A}" /> memakai tegangan jepit kedua, <InlineMath math="2{,}0\text{ V}" />, dengan anggapan yang sama.
+<InternalResistanceLab
+  title={<>Elemen di balik dua bacaan</>}
+  description={<>Voltmeter membaca <InlineMath math="2{,}5\text{ V}" /> pada <InlineMath math="5{,}0\,\Omega" /> dan <InlineMath math="2{,}0\text{ V}" /> pada <InlineMath math="2{,}0\,\Omega" />.</>}
+  labels={{
+    current: <>Arus</>,
+    emf: <>Ggl <InlineMath math="E" /></>,
+    internal: <>Hambatan dalam <InlineMath math="r" /></>,
+    resistor: "Hambatan luar",
+    terminal: <>Tegangan jepit</>,
+    viewLabel: "Elemen dengan hambatan dan voltmeter",
+  }}
+  readings={[
+    { resistance: 5, voltage: 2.5 },
+    { resistance: 2, voltage: 2 },
+  ]}
+  trial={1}
+/>
+
+Tegangan jepit turun saat hambatan mengecil, sementara **ggl dan hambatan dalam tetap sama** untuk setiap hambatan.
+
+## Melupakan hambatan di dalam sel
+
+- <InlineMath math="3{,}0\text{ A}" /> membagi ggl dengan hambatan luar saja, padahal **arus juga melewati hambatan dalam**.
+- <InlineMath math="2{,}5\text{ A}" /> membagi tegangan jepit pertama, <InlineMath math="2{,}5\text{ V}" />, dengan <InlineMath math="1{,}0\,\Omega" />, seolah-olah tegangan jepit tidak pernah berubah.
+- <InlineMath math="2{,}0\text{ A}" /> memakai anggapan yang sama dengan tegangan jepit kedua, <InlineMath math="2{,}0\text{ V}" />.
+
+# Jawaban
+
+Dengan hambatan <InlineMath math="1{,}0\,\Omega" />, **arus sebesar <InlineMath math="1{,}5\text{ A}" /> mengalir dalam rangkaian**.

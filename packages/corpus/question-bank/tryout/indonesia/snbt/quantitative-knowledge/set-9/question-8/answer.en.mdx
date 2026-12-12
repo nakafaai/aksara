@@ -1,24 +1,40 @@
+# Given
+
+The real numbers <InlineMath math="x" /> and <InlineMath math="y" /> always satisfy **the starting condition <InlineMath math="|x|>|y|" />**. Statement (1) says <InlineMath math="x+y>0" />, and statement (2) says <InlineMath math="x^2y>0" />.
+
+# Asked
+
+Which statements are enough to settle whether <InlineMath math="xy>0" />.
+
+# Solution
+
+> The sign of <InlineMath math="x+y" /> always follows the number with the larger absolute value, so statement (1) only reveals the sign of <InlineMath math="x" /> and says nothing about the sign of <InlineMath math="y" />.
+
 A statement is sufficient when **the answer is always the same**, always "yes" or always "no", for every pair <InlineMath math="x,y" /> that satisfies it. Don't forget that the condition <InlineMath math="|x|>|y|" /> from the start of the question holds the whole time. That condition decides the answer.
 
-# Statement one alone
+## Statement one alone
 
-First, show that <InlineMath math="x" /> must be positive. Suppose <InlineMath math="x\le0" />. Then <InlineMath math="|x|=-x" />, and from <InlineMath math="|y|<|x|" /> you get <InlineMath math="y\le|y|<-x" />, so <InlineMath math="x+y<0" />. That contradicts statement (1). So **statement (1) together with the starting condition forces <InlineMath math="x>0" />**.
+First, show that <InlineMath math="x" /> must be positive. Suppose <InlineMath math="x\le0" />. Then <InlineMath math="|x|=-x" />, and the starting condition gives this chain.
 
-The sign of <InlineMath math="y" /> is still free. The pair <InlineMath math="x=2,\ y=1" /> meets every condition and gives <InlineMath math="xy=2>0" />, so the answer is yes. The pair <InlineMath math="x=2,\ y=-1" /> also fits, since <InlineMath math="x+y=1>0" /> and <InlineMath math="|2|>|-1|" />, but <InlineMath math="xy=-2" />, so the answer is no. Statement (1) alone isn't sufficient.
+<BlockMath math="y\le|y|<|x|=-x\;\Longrightarrow\;x+y<0" />
 
-# Statement two alone
+That contradicts statement (1). So **statement (1) together with the starting condition forces <InlineMath math="x>0" />**.
 
-For <InlineMath math="x^2y>0" />, the factor <InlineMath math="x^2" /> can't be zero, and since <InlineMath math="x^2" /> is positive, **<InlineMath math="y" /> must be positive**. The sign of <InlineMath math="x" /> is still free. The pair <InlineMath math="x=2,\ y=1" /> gives yes. The pair <InlineMath math="x=-2,\ y=1" /> satisfies <InlineMath math="x^2y=4>0" /> and <InlineMath math="|-2|>|1|" />, but <InlineMath math="xy=-2" />, so the answer is no. Statement (2) alone isn't sufficient.
+The sign of <InlineMath math="y" /> is still free. The pair <InlineMath math="(2,1)" /> meets every condition and gives <InlineMath math="xy=2" />, so the answer is yes. The pair <InlineMath math="(2,-1)" /> also fits, since <InlineMath math="x+y=1" /> and <InlineMath math="|2|>|-1|" />, but <InlineMath math="xy=-2" />, so the answer is no. Statement (1) alone isn't sufficient.
 
-# Both statements together
+## Statement two alone
+
+For <InlineMath math="x^2y>0" />, the factor <InlineMath math="x^2" /> can't be zero, and since <InlineMath math="x^2" /> is positive, **<InlineMath math="y" /> must be positive**. The sign of <InlineMath math="x" /> is still free. The pair <InlineMath math="(2,1)" /> gives yes. The pair <InlineMath math="(-2,1)" /> satisfies <InlineMath math="x^2y=4" /> and <InlineMath math="|-2|>|1|" />, but <InlineMath math="xy=-2" />, so the answer is no. Statement (2) alone isn't sufficient.
+
+## Both statements together
 
 Statement (1) with the starting condition gives <InlineMath math="x>0" />, and statement (2) gives <InlineMath math="y>0" />. The product of two positive numbers is always positive, so <InlineMath math="xy>0" /> for every pair that fits. The answer is **always yes**, so the two statements together are sufficient.
 
-# Why the starting condition matters
+## The starting condition rules out the counterexample
 
-Without <InlineMath math="|x|>|y|" />, the two statements together wouldn't be enough. The pair <InlineMath math="x=-1,\ y=2" /> satisfies <InlineMath math="x+y=1>0" /> and <InlineMath math="x^2y=2>0" />, but <InlineMath math="xy=-2" />. This pair breaks <InlineMath math="|x|>|y|" />, so it isn't allowed. If you **forget the starting condition**, you'll pick the option that says neither statement is enough.
+Without <InlineMath math="|x|>|y|" />, the two statements together wouldn't be enough. The pair <InlineMath math="(-1,2)" /> satisfies <InlineMath math="x+y=1" /> and <InlineMath math="x^2y=2" />, but <InlineMath math="xy=-2" />. This pair breaks <InlineMath math="|x|>|y|" />, so it isn't allowed. If you **forget the starting condition**, you'll pick the option that says neither statement is enough.
 
-The figure below marks the pairs that satisfy the starting condition and both statements at once. **That region lies entirely in the first quadrant**, so <InlineMath math="xy" /> is always positive. The point <InlineMath math="(2,-1)" /> only satisfies statement (1), and the point <InlineMath math="(-2,1)" /> only satisfies statement (2).
+The figure below marks the pairs that satisfy the starting condition and both statements at once.
 
 <MathVisual
   title={<>Pairs that satisfy <InlineMath math="|x|>|y|" />, statement (1), and statement (2)</>}
@@ -46,4 +62,8 @@ The figure below marks the pairs that satisfy the starting condition and both st
   }}
 />
 
-So the two statements together are sufficient to answer the question, but neither statement alone is.
+**That region lies entirely in the first quadrant**, so <InlineMath math="xy" /> is always positive. The points <InlineMath math="(2,-1)" /> and <InlineMath math="(-2,1)" /> fall outside it because each satisfies only one statement, and they are exactly the pairs that defeated each statement on its own.
+
+# Answer
+
+**The two statements together are sufficient because they force both <InlineMath math="x" /> and <InlineMath math="y" /> to be positive, but neither statement alone is**.

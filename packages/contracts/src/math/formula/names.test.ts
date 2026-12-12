@@ -10,7 +10,10 @@ describe("formulaNames", () => {
     assert.isTrue(Result.isSuccess(node));
     if (Result.isSuccess(node)) {
       assert.deepStrictEqual(
-        Arr.sort(Arr.fromIterable(formulaNames(node.success)), Order.String),
+        formulaNames(node.success).pipe(
+          Arr.fromIterable,
+          Arr.sort(Order.String)
+        ),
         ["a", "b", "theta", "x", "y"]
       );
     }

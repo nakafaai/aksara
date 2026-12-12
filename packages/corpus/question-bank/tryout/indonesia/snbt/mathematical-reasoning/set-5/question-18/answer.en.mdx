@@ -1,18 +1,40 @@
-You're looking for the most protein from a package that costs at most <InlineMath math="\text{Rp}30{,}000" /> and holds at most <InlineMath math="600\text{ kcal}" />. The plan: first set aside the rice and the one portion of vegetables that have to be there, then **compare the packages by their portions of grilled chicken**.
+# Given
 
-# The money and the calories left
+- Raka has at most <InlineMath math="\text{Rp}30{,}000" /> and must keep the meal at most <InlineMath math="600\text{ kcal}" />.
+- The meal requires <InlineMath math="1" /> portion of red rice (<InlineMath math="\text{Rp}5{,}000" />, <InlineMath math="200\text{ kcal}" />, <InlineMath math="4\text{ g}" /> protein) and at least <InlineMath math="1" /> portion of vegetables (<InlineMath math="\text{Rp}3{,}000" />, <InlineMath math="40\text{ kcal}" />, <InlineMath math="2\text{ g}" /> protein).
+- Extra choices are **grilled chicken (<InlineMath math="\text{Rp}12{,}000" />, <InlineMath math="150\text{ kcal}" />, <InlineMath math="24\text{ g}" />) and grilled tempeh (<InlineMath math="\text{Rp}4{,}000" />, <InlineMath math="100\text{ kcal}" />, <InlineMath math="10\text{ g}" />)**.
+
+# Asked
+
+The maximum amount of protein Raka can get from one lunch package.
+
+# Solution
+
+> Subtract the required rice and vegetables from both the budget and calorie cap first, then compare extra combinations by chicken count.
+
+We deduct the mandatory rice and vegetable portion up front, then **rank the feasible extra combinations by grilled chicken portions** within the remaining budget and calorie allowance.
+
+## The money and the calories left
 
 **Rice and one portion of vegetables** cost <InlineMath math="\text{Rp}8{,}000" />, hold <InlineMath math="240\text{ kcal}" /> and give <InlineMath math="6\text{ g}" /> of protein. That leaves <InlineMath math="\text{Rp}22{,}000" /> and <InlineMath math="360\text{ kcal}" />.
 
-# The packages by portions of chicken
+## The packages by portions of chicken
 
 Two portions of chicken cost <InlineMath math="\text{Rp}24{,}000" />, more than the money left, so **there is at most one portion of chicken**.
 
 | Extras | Cost of the extras | Calories of the extras | Protein of the package |
 | :---: | :---: | :---: | :---: |
-| <InlineMath math="1" /> chicken and <InlineMath math="2" /> tempeh | <InlineMath math="\text{Rp}20{,}000" /> | <InlineMath math="350\text{ kcal}" /> | <InlineMath math="6+24+20=50\text{ g}" /> |
-| <InlineMath math="1" /> chicken, <InlineMath math="1" /> tempeh and <InlineMath math="2" /> vegetables | <InlineMath math="\text{Rp}22{,}000" /> | <InlineMath math="330\text{ kcal}" /> | <InlineMath math="6+24+10+4=44\text{ g}" /> |
-| <InlineMath math="3" /> tempeh and <InlineMath math="1" /> vegetables | <InlineMath math="\text{Rp}15{,}000" /> | <InlineMath math="340\text{ kcal}" /> | <InlineMath math="6+30+2=38\text{ g}" /> |
+| <InlineMath math="1" /> chicken and <InlineMath math="2" /> tempeh | <InlineMath math="\text{Rp}20{,}000" /> | <InlineMath math="350\text{ kcal}" /> | <InlineMath math="50\text{ g}" /> |
+| <InlineMath math="1" /> chicken, <InlineMath math="1" /> tempeh and <InlineMath math="2" /> vegetables | <InlineMath math="\text{Rp}22{,}000" /> | <InlineMath math="330\text{ kcal}" /> | <InlineMath math="44\text{ g}" /> |
+| <InlineMath math="3" /> tempeh and <InlineMath math="1" /> vegetables | <InlineMath math="\text{Rp}15{,}000" /> | <InlineMath math="340\text{ kcal}" /> | <InlineMath math="38\text{ g}" /> |
+
+Adding the base <InlineMath math="6\text{ g}" /> of protein to the extras confirms each total in the table:
+
+<BlockMath math="\begin{aligned}
+1\text{ chicken}, 2\text{ tempeh} &: 6 + 24 + 20 = 50\text{ g} \\
+1\text{ chicken}, 1\text{ tempeh}, 2\text{ vegetables} &: 6 + 24 + 10 + 4 = 44\text{ g} \\
+3\text{ tempeh}, 1\text{ vegetables} &: 6 + 30 + 2 = 38\text{ g}
+\end{aligned}" />
 
 With one portion of chicken, a third tempeh brings the extra calories to <InlineMath math="450\text{ kcal}" />, so it doesn't fit. After one chicken and two tempeh only <InlineMath math="10\text{ kcal}" /> are left, so **nothing else can be added**. With no chicken there are at most three portions of tempeh, and the protein is at most <InlineMath math="38\text{ g}" />.
 
@@ -27,7 +49,9 @@ The chart below compares the protein of the three packages in that table. **The 
   valueLabel="Protein (g)"
 />
 
-# The tempting wrong options
+The bar comparison shows that **one chicken with two tempeh reaches <InlineMath math="50\text{ g}" /> of protein comfortably ahead of every alternative**, while still keeping <InlineMath math="\text{Rp}2{,}000" /> under Raka's budget.
+
+## The tempting wrong options
 
 Every other option comes from **a weaker package or an incomplete count**.
 
@@ -36,4 +60,6 @@ Every other option comes from **a weaker package or an incomplete count**.
 - <InlineMath math="44\text{ g}" /> comes from spending exactly <InlineMath math="\text{Rp}30{,}000" /> on one chicken, one tempeh and three portions of vegetables.
 - <InlineMath math="38\text{ g}" /> comes from finding chicken too expensive, so that only tempeh and vegetables are bought.
 
-So the most protein Raka can get is <InlineMath math="50\text{ g}" />.
+# Answer
+
+The maximum protein Raka can obtain from one lunch package is **<InlineMath math="50\text{ g}" />**.

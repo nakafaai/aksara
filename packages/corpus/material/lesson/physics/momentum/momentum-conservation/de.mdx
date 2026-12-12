@@ -1,0 +1,141 @@
+export const metadata = {
+  title: "Impuls und Stöße",
+  description:
+    "Definiere den Impuls als Masse mal Geschwindigkeit, nutze seine Erhaltung bei elastischen und unelastischen Stößen und löse Kugel und Rückstoß.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kraft und Bewegung I",
+};
+
+## Impuls eines Körpers
+
+Ein langsamer Lastwagen und ein schneller Tennisball sind beide schwer zu stoppen, aber aus verschiedenen Gründen. Der **Impuls** verbindet beide Faktoren als Produkt aus Masse und Geschwindigkeit:
+
+<BlockMath math="p = m \cdot v" />
+
+Seine Einheit ist <InlineMath math="\text{kg} \cdot \text{m/s}" />. Der Impuls ist ein **Vektor** und zeigt in Richtung der Geschwindigkeit. Ein <InlineMath math="1200\ \text{kg}" />-Auto mit <InlineMath math="15\ \text{m/s}" /> trägt <InlineMath math="18{.}000\ \text{kg} \cdot \text{m/s}" />, dasselbe Auto im Rückwärtsgang bei gleichem Tempo trägt den negativen Wert.
+
+## Der Impulserhaltungssatz
+
+Der **Impulserhaltungssatz** besagt, dass der Gesamtimpuls eines Systems konstant bleibt, solange keine resultierende äußere Kraft wirkt. Bei einem Stoß oder einer Explosion sind die Kräfte zwischen den Körpern nach dem dritten Gesetz gleich groß und entgegengesetzt, sodass der eine Körper genau den Impuls gewinnt, den der andere verliert.
+
+<BlockMath math="m_1 \cdot u_1 + m_2 \cdot u_2 = m_1 \cdot v_1 + m_2 \cdot v_2" />
+
+Dabei stehen <InlineMath math="u" /> für die Geschwindigkeiten vor dem Ereignis und <InlineMath math="v" /> für die danach. Lege vor dem Einsetzen eine **positive Richtung** fest und gib Geschwindigkeiten in Gegenrichtung ein negatives Vorzeichen.
+
+## Elastisch oder unelastisch
+
+Der Impuls bleibt bei jedem Stoß erhalten, die Bewegungsenergie aber nicht immer. Beim **elastischen Stoß** prallen die Körper voneinander ab, und auch die gesamte Bewegungsenergie bleibt erhalten. Stoßen zwei gleich schwere Wagen elastisch, bleibt der bewegte stehen, und der ruhende fährt mit der vollen Geschwindigkeit weiter.
+
+Beim **unelastischen Stoß** wird ein Teil der Bewegungsenergie zu Wärme, Schall und Verformung. Im Extremfall, dem **vollkommen unelastischen Stoß**, haften die Körper aneinander und bewegen sich mit einer gemeinsamen Geschwindigkeit. Das Diagramm unten zeigt Wagen A, der auf Wagen B trifft und an ihm hängen bleibt.
+
+<MathVisual
+  title={<>Geschwindigkeiten zweier Wagen beim unelastischen Stoß</>}
+  description={
+    <>
+      Wagen A (<InlineMath math="1\ \text{kg}" />,{" "}
+      <InlineMath math="2\ \text{m/s}" />) trifft bei{" "}
+      <InlineMath math="t = 2\ \text{s}" /> auf ruhenden Wagen B mit Masse{" "}
+      <InlineMath math="m" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: -0.3, max: 2.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0.5, max: 3, value: 1, step: 0.1, label: "m" },
+    ],
+    objects: [
+      { id: "trolley-b", kind: "path", appearance: "secondary", points: [{ x: "0", y: "0" }, { x: "2", y: "0" }, { x: "2", y: "2/(1 + m)" }, { x: "5", y: "2/(1 + m)" }] },
+      { id: "trolley-a", kind: "path", appearance: "primary", points: [{ x: "0", y: "2" }, { x: "2", y: "2" }, { x: "2", y: "2/(1 + m)" }, { x: "5", y: "2/(1 + m)" }] },
+    ],
+    labels: [
+      { key: "trolley-a", objectId: "trolley-a", at: { x: 1, y: 2 }, placement: "above" },
+      { key: "trolley-b", objectId: "trolley-b", at: { x: 1, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "common", formula: "2/(1 + m)" },
+      { key: "before", formula: "1 * 2" },
+      { key: "after", formula: "(1 + m) * 2/(1 + m)" },
+    ],
+  }}
+  labels={{
+    m: <>Masse von Wagen B in kg</>,
+    "trolley-a": <>Wagen A</>,
+    "trolley-b": <>Wagen B</>,
+    common: <>Gemeinsame Geschwindigkeit in <InlineMath math="\text{m/s}" /></>,
+    before: <>Gesamtimpuls vorher</>,
+    after: <>Gesamtimpuls nachher</>,
+  }}
+/>
+
+Die gemeinsame Geschwindigkeit sinkt, je schwerer Wagen B ist, doch der **Gesamtimpuls bleibt** bei <InlineMath math="2\ \text{kg} \cdot \text{m/s}" />. Dieselbe Regel gilt für Autos. Ein <InlineMath math="1200\ \text{kg}" />-Auto mit <InlineMath math="15\ \text{m/s}" />, das sich mit einem stehenden <InlineMath math="800\ \text{kg}" />-Auto verhakt, ergibt:
+
+<BlockMath math="v = \frac{1200 \cdot 15}{1200 + 800} = 9{,}0\ \text{m/s}" />
+
+Die Bewegungsenergie sinkt von <InlineMath math="135{.}000\ \text{J}" /> auf <InlineMath math="81{.}000\ \text{J}" />, also gehen <InlineMath math="54{.}000\ \text{J}" /> in verbeultes Blech, Wärme und Schall.
+
+## Stöße und Explosionen
+
+Derselbe Satz löst zwei klassische Laborfälle. Im ersten trifft eine Kugel einen Block, und beide bewegen sich gemeinsam weiter. Im zweiten ruhen Gewehr und Kugel zunächst und fliegen dann in einer kleinen **Explosion** auseinander, die wie ein rückwärts abgespielter Stoß wirkt.
+
+### Kugel im Holzblock
+
+Bleibt eine Kugel in einem Holzblock stecken, ist **der Impuls beim Einschlag erhalten**, obwohl der größte Teil der Bewegungsenergie zu Wärme und Schall wird. Danach bremst die Bodenreibung den gleitenden Block bis zum Stillstand ab.
+
+> Nutze die Impulserhaltung für das gemeinsame Tempo direkt nach dem Einschlag und danach die Reibung für Verzögerung und Rutschweg.
+
+<BulletBlockLab
+  title={<>Kugel bleibt im Holzblock stecken und rutscht aus</>}
+  description={
+    <>
+      Eine <InlineMath math="20\ \text{g}" />-Kugel mit{" "}
+      <InlineMath math="300\ \text{m/s}" /> dringt in einen ruhenden{" "}
+      <InlineMath math="1{,}98\ \text{kg}" />-Block ein, der gegen{" "}
+      <InlineMath math="4{,}0\ \text{N}" /> Reibung rutscht.
+    </>
+  }
+  blockMass={1.98}
+  bulletMass={20}
+  friction={4}
+  labels={{
+    deceleration: <>Verzögerung</>,
+    distance: <>Rutschweg</>,
+    lost: <>Energieverlust beim Stoß</>,
+    velocity: <>Tempo nach dem Stoß</>,
+    viewLabel: "Eine Kugel trifft einen Holzblock auf dem Boden",
+  }}
+  speed={300}
+/>
+
+Rechne die Kugelmasse zuerst in <InlineMath math="0{,}020\ \text{kg}" /> um. Die Gesamtmasse beträgt <InlineMath math="2{,}0\ \text{kg}" />, das gemeinsame Tempo <InlineMath math="3{,}0\ \text{m/s}" />, die Verzögerung <InlineMath math="2{,}0\ \text{m/s}^2" />, und der Block **rutscht** <InlineMath math="2{,}25\ \text{m}" /> weit.
+
+### Rückstoß beim Gewehr
+
+Vor dem Schuss ist der Gesamtimpuls null. Danach sind **Kugelimpuls nach vorn und Gewehrimpuls nach hinten** gleich groß und entgegengesetzt, ihre Summe bleibt also null. Vergleiche die beiden Impulse im Labor.
+
+<RecoilLab
+  title={<>Rückstoß eines Gewehrs und Schulterkraft</>}
+  description={
+    <>
+      Ein <InlineMath math="4{,}0\ \text{kg}" />-Gewehr feuert eine{" "}
+      <InlineMath math="20\ \text{g}" />-Kugel mit{" "}
+      <InlineMath math="400\ \text{m/s}" /> ab, und die Schulter bremst es auf{" "}
+      <InlineMath math="4{,}0\ \text{cm}" /> ab.
+    </>
+  }
+  bulletMass={20}
+  labels={{
+    energy: <>Bewegungsenergie des Gewehrs</>,
+    force: <>Bremskraft der Schulter</>,
+    momentum: <>Impuls beider Körper</>,
+    velocity: <>Rückstoßgeschwindigkeit</>,
+    viewLabel: "Ein Gewehr feuert eine Kugel ab und stößt zurück",
+  }}
+  rifleMass={4}
+  speed={400}
+  stop={4}
+/>
+
+Beide tragen <InlineMath math="8{,}0\ \text{kg} \cdot \text{m/s}" />, doch das viel schwerere Gewehr bewegt sich nur mit <InlineMath math="2{,}0\ \text{m/s}" /> zurück. Es trägt daher **weit weniger Bewegungsenergie** als die Kugel, und ein fester Anschlag an der Schulter genügt, um es abzufangen.

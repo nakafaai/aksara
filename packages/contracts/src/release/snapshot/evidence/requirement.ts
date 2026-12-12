@@ -1,11 +1,10 @@
-import { Effect, Schema, type Stream } from "effect";
+import type { Stream } from "effect";
+import { Effect, Schema } from "effect";
 
 import type { Sha256Hash } from "#contracts/ids";
 import type { ContentSnapshotRow } from "#contracts/release/snapshot/data";
-import {
-  type ContentSnapshotKind,
-  ContentSnapshotKindSchema,
-} from "#contracts/release/snapshot/scope";
+import type { ContentSnapshotKind } from "#contracts/release/snapshot/scope";
+import { ContentSnapshotKindSchema } from "#contracts/release/snapshot/scope";
 
 /** Signed snapshot evidence differs from its authenticated row stream. */
 export class SnapshotEvidenceError extends Schema.TaggedError<
@@ -18,7 +17,7 @@ export class SnapshotEvidenceError extends Schema.TaggedError<
   field: Schema.String,
 }) {}
 
-/** Creates a fresh structured-row replay for one verification pass. */
+/** Streams the structured rows that one verification pass reads once. */
 export type SnapshotRowSource<E, R> = Stream.Stream<ContentSnapshotRow, E, R>;
 
 /** Fails with one field-level mismatch without exposing row bodies. */

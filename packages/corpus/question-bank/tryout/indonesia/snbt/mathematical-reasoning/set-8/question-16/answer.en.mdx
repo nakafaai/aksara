@@ -1,10 +1,22 @@
-You're finding where Eko gets in from the size of Budi's share. That spot is unknown, so **split the ordinary road into possible locations**, work out Budi's share for each one, then find the one that can give <InlineMath math="\text{Rp}23{,}420" />. Fuel costs <InlineMath math="1{,}300" /> rupiah per kilometre.
+# Given
 
-# The possible locations
+On the morning route from km <InlineMath math="0" /> to km <InlineMath math="60" />, Budi boards at km <InlineMath math="12" />, Citra at km <InlineMath math="24" />, and Dewi at km <InlineMath math="48" />. Fuel costs <InlineMath math="\text{Rp}1{,}300" /> per kilometre and the toll from km <InlineMath math="24" /> to km <InlineMath math="48" /> is <InlineMath math="\text{Rp}24{,}000" />.
+
+Starting next month, Eko boards on an **ordinary road section** (not the toll road) and rides to the office, making **Budi's morning share <InlineMath math="\text{Rp}23{,}420" />**.
+
+# Asked
+
+At which kilometre marker does Eko get in?
+
+# Solution
+
+> Split the ordinary road into three possible boarding ranges for Eko, rule out the outer ranges by checking Budi's share there, then solve the linear equation in the middle range.
+
+## The possible locations
 
 Eko gets in before the toll road or after it. The ordinary road runs from km <InlineMath math="0" /> to <InlineMath math="24" /> and from km <InlineMath math="48" /> to <InlineMath math="60" />, so there are **three possible locations**: before Budi gets in, between Budi and Citra, or after the toll road.
 
-# Eko gets in at km twelve or earlier
+## Eko gets in at km twelve or earlier
 
 If Eko gets in at km <InlineMath math="12" /> or earlier, he's in the car the whole time Budi is. Budi shares km <InlineMath math="12" /> to <InlineMath math="24" /> with Pak Andi and Eko, the toll road with four people, and the last section with five:
 
@@ -12,15 +24,20 @@ If Eko gets in at km <InlineMath math="12" /> or earlier, he's in the car the wh
 
 That's always <InlineMath math="22{,}120" />, not <InlineMath math="23{,}420" />, so **this case is ruled out**.
 
-# Eko gets in after the toll road
+## Eko gets in after the toll road
 
-If Eko gets in at km <InlineMath math="48" /> or later, Budi pays as usual up to km <InlineMath math="48" />, which is <InlineMath math="7{,}800+10{,}400+8{,}000=26{,}200" />. That's already more than <InlineMath math="23{,}420" />, and the last section still adds to it. So **this case is ruled out too**.
+If Eko gets in at km <InlineMath math="48" /> or later, Budi pays as usual up to km <InlineMath math="48" />:
 
-# Eko gets in between Budi and Citra
+<BlockMath math="7{,}800+10{,}400+8{,}000=26{,}200" />
 
-Say Eko gets in at km <InlineMath math="e" />, with <InlineMath math="e" /> between <InlineMath math="12" /> and <InlineMath math="24" />. From km <InlineMath math="12" /> to <InlineMath math="e" />, Budi shares with Pak Andi. From km <InlineMath math="e" /> to <InlineMath math="24" />, Budi shares with Pak Andi and Eko. After that, **his share is the same as in the first case**, <InlineMath math="7{,}800+6{,}000+3{,}120=16{,}920" />.
+That's already more than <InlineMath math="23{,}420" />, and the last section still adds to it. So **this case is ruled out too**.
+
+## Eko gets in between Budi and Citra
+
+Say Eko gets in at km <InlineMath math="e" />, with <InlineMath math="e" /> between <InlineMath math="12" /> and <InlineMath math="24" />. From km <InlineMath math="12" /> to <InlineMath math="e" />, Budi shares with Pak Andi. From km <InlineMath math="e" /> to <InlineMath math="24" />, Budi shares with Pak Andi and Eko. After km <InlineMath math="24" />, **his share matches the first case** at <InlineMath math="16{,}920" /> rupiah:
 
 <BlockMath math="\begin{aligned}
+\text{share after km }24&=7{,}800+6{,}000+3{,}120=16{,}920\\
 \frac{1{,}300(e-12)}{2}+\frac{1{,}300(24-e)}{3}+16{,}920&=23{,}420\\
 650(e-12)+\frac{1{,}300(24-e)}{3}&=6{,}500\\
 1{,}950(e-12)+1{,}300(24-e)&=19{,}500\\
@@ -44,8 +61,16 @@ The chart below draws Budi's share for each place Eko could get in between km <I
   valueLabel="Budi's share (rupiah)"
 />
 
-# Checking the answer
+The straight line meets the target right at the midpoint between km <InlineMath math="12" /> and km <InlineMath math="24" />, confirming km <InlineMath math="18" /> as the unique boarding point.
 
-Put in <InlineMath math="e=18" />. The section from km <InlineMath math="12" /> to <InlineMath math="18" /> costs <InlineMath math="6\cdot1{,}300=7{,}800" />, split two ways into <InlineMath math="3{,}900" />. The section from km <InlineMath math="18" /> to <InlineMath math="24" /> also costs <InlineMath math="7{,}800" />, split three ways into <InlineMath math="2{,}600" />. Budi's share is <InlineMath math="3{,}900+2{,}600+16{,}920=23{,}420" />, **exactly the given amount**.
+## Checking the answer
 
-So Eko gets in at km <InlineMath math="18" />.
+Put in <InlineMath math="e=18" />. The section from km <InlineMath math="12" /> to <InlineMath math="18" /> costs <InlineMath math="6\cdot1{,}300=7{,}800" />, split two ways into <InlineMath math="3{,}900" />. The section from km <InlineMath math="18" /> to <InlineMath math="24" /> also costs <InlineMath math="7{,}800" />, split three ways into <InlineMath math="2{,}600" />:
+
+<BlockMath math="\text{Budi's share}=3{,}900+2{,}600+16{,}920=23{,}420" />
+
+The total matches **the given amount exactly**.
+
+# Answer
+
+**Eko gets in at km <InlineMath math="18" />**.

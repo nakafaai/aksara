@@ -1,8 +1,22 @@
-The question asks for the smallest number of fans. Three conditions work at once: all the fans **together have to move the whole air volume within <InlineMath math="2" /> minutes**, the number of fans is a whole number, and both end walls get the same number of fans.
+# Given
 
-# The air volume
+The greenhouse stands on a <InlineMath math="12\text{ m}\times7\text{ m}" /> plot with brick walls <InlineMath math="1.5\text{ m}" /> high and a half cylinder roof <InlineMath math="7\text{ m}" /> in diameter and <InlineMath math="12\text{ m}" /> long. One fan moves <InlineMath math="1{,}200\text{ m}^3" /> of air per hour, and <InlineMath math="\pi" /> is approximated by <InlineMath math="\tfrac{22}{7}" />.
 
-The air space is made of two stacked parts. The lower part is a cuboid as tall as the walls. The upper part is a **half cylinder** with radius half the diameter, <InlineMath math="r=\frac{7}{2}=3.5\text{ m}" />, and length <InlineMath math="12\text{ m}" />.
+**The fans must replace all the air at least once every <InlineMath math="2" /> minutes**, with the same number of fans on both end walls.
+
+# Asked
+
+The smallest number of fans to install.
+
+# Solution
+
+> When a quotient isn't a whole number and the result also has to split evenly, round up first, then keep going up until the split works.
+
+Three conditions work at once here. **All the fans together have to move the whole air volume within <InlineMath math="2" /> minutes**, the number of fans is a whole number, and both end walls get the same number of fans. Find the volume first, then what one fan moves, and only then apply both rounding conditions.
+
+## The air volume
+
+The air space is made of two stacked parts. The lower part is a cuboid as tall as the walls. The upper part is a **half cylinder** with radius half the diameter, that is <InlineMath math="3.5\text{ m}" />, and length <InlineMath math="12\text{ m}" />.
 
 <BlockMath math="\begin{aligned}
 V_{\text{cuboid}}&=12\cdot7\cdot1.5=126\text{ m}^3 \\
@@ -41,13 +55,15 @@ The end cross-section shows both parts of the air space. **The rectangle at the 
   }}
 />
 
-# Air moved by one fan
+The air space totals <InlineMath math="357\text{ m}^3" />, and almost two thirds of it sits under the curved roof. **The cuboid at the bottom still counts, because the space as tall as the walls holds air too**.
+
+## Air moved by one fan
 
 The fan's airflow is given per hour, but the condition is per <InlineMath math="2" /> minutes. Match the units first. One hour is <InlineMath math="60" /> minutes, so **<InlineMath math="2" /> minutes is <InlineMath math="\frac{1}{30}" /> of an hour**.
 
 <BlockMath math="\frac{1{,}200\text{ m}^3}{30}=40\text{ m}^3\text{ every }2\text{ minutes}" />
 
-# The number of fans
+## The number of fans
 
 With <InlineMath math="n" /> fans, the air moved in <InlineMath math="2" /> minutes is <InlineMath math="40n" />. That has to be at least <InlineMath math="357" />.
 
@@ -60,11 +76,13 @@ The smallest whole number that works is <InlineMath math="9" />. But the fans ar
 
 Check: <InlineMath math="10" /> fans move <InlineMath math="400\text{ m}^3" /> in <InlineMath math="2" /> minutes, enough for <InlineMath math="357\text{ m}^3" />. The next even number down, <InlineMath math="8" /> fans, moves only <InlineMath math="320\text{ m}^3" />.
 
-# Why the other options are wrong
+## Traps with rounding and splitting the fans
 
 - <InlineMath math="9" /> fans are enough for the volume, but <InlineMath math="9" /> **can't be split equally** between two end walls.
 - <InlineMath math="8" /> fans come from rounding <InlineMath math="8.925" /> down. Even a small shortfall means the air isn't replaced within <InlineMath math="2" /> minutes, so you have to round up.
 - <InlineMath math="6" /> fans come from counting only the roof volume, <InlineMath math="231\text{ m}^3" />. The space as tall as the brick walls holds air too.
 - <InlineMath math="5" /> is the number of fans on **one** end wall, not the total.
 
-So the smallest number of fans to install is <InlineMath math="10" /> fans.
+# Answer
+
+**The smallest number of fans is <InlineMath math="10" />**, that is <InlineMath math="5" /> fans on each end wall, which together move <InlineMath math="400\text{ m}^3" /> every <InlineMath math="2" /> minutes.

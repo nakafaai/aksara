@@ -25,7 +25,9 @@ Hat <InlineMath math="A" /> keinen vollen Spaltenrang, bleibt der angepasste Vek
 
 <BlockMath math="\hat{x}+\ker(A)" />
 
-Der Spaltenraum von <InlineMath math="A" /> ist ein endlichdimensionaler abgeschlossener Unterraum von <InlineMath math="\mathbb{R}^m" />. Deshalb besitzt <InlineMath math="b" /> eine **eindeutige orthogonale Projektion** auf diesen Raum. Jedes <InlineMath math="\hat{x}" /> mit <InlineMath math="A\hat{x}=\operatorname{proj}_{\operatorname{col}(A)}b" /> ist eine Ausgleichslösung.
+Der Spaltenraum von <InlineMath math="A" /> ist ein endlichdimensionaler abgeschlossener Unterraum von <InlineMath math="\mathbb{R}^m" />. Deshalb besitzt <InlineMath math="b" /> eine **eindeutige orthogonale Projektion** auf diesen Raum, und jede Ausgleichslösung <InlineMath math="\hat{x}" /> erfüllt
+
+<BlockMath math="A\hat{x} = \operatorname{proj}_{\operatorname{col}(A)} b" />
 
 Die Normalgleichung beschreibt dieselbe Geometrie, denn
 
@@ -60,7 +62,11 @@ Die Pseudoinverse wird durch die vier Penrose-Identitäten eindeutig bestimmt:
 <BlockMath math="(A^{\dagger}A)^T=A^{\dagger}A" />
 </MathContainer>
 
-Nimm <InlineMath math="\Sigma=\operatorname{diag}(2,\,0{,}5,\,0)" />. Die Pseudoinverse invertiert jeden positiven Singulärwert und lässt die Null stehen: <InlineMath math="\Sigma^\dagger=\operatorname{diag}(0{,}5,\,2,\,0)" />. Ein kleiner Singulärwert wird zu einem großen Eintrag, deshalb machen Singulärwerte nahe null <InlineMath math="x^\dagger" /> empfindlich.
+Betrachte eine diagonale Singulärwertmatrix und ihre Pseudoinverse:
+
+<BlockMath math="\Sigma = \operatorname{diag}(2,\, 0{,}5,\, 0), \qquad \Sigma^\dagger = \operatorname{diag}(0{,}5,\, 2,\, 0)" />
+
+Die Pseudoinverse invertiert jeden positiven Singulärwert und lässt die Null unverändert. Ein kleiner Singulärwert wird zu einem großen Eintrag, deshalb machen Singulärwerte nahe null <InlineMath math="x^\dagger" /> empfindlich.
 
 <ScatterDiagram
   title={<><InlineMath math="\Sigma" /> und <InlineMath math="\Sigma^\dagger" /> Eintrag für Eintrag</>}
@@ -89,7 +95,13 @@ Nimm <InlineMath math="\Sigma=\operatorname{diag}(2,\,0{,}5,\,0)" />. Die Pseudo
   ]}
 />
 
-## Direkte Lösung mit der Zerlegung mit QR
+Vergleiche die Paare an den Indizes <InlineMath math="2" /> und <InlineMath math="3" />. Der kleine positive Wert <InlineMath math="0{,}5" /> springt beim Invertieren auf <InlineMath math="2" />, während die exakte Null auf <InlineMath math="0" /> bleibt, sodass die Pseudoinverse nicht explodiert.
+
+## Ausgleichsrechnung mit QR
+
+Statt die Matrix zu <InlineMath math="A^TA" /> zu quadrieren, dreht eine **orthogonale Zerlegung** den Residuenraum ohne Längen oder Winkel zu verzerren. Diese geometrische Invarianz bewahrt die Genauigkeit bei schlecht konditionierten Daten und führt sowohl die Herleitung als auch die konkrete Polynomanpassung auf ein Dreieckssystem zurück.
+
+### Direkte Lösung mit der Zerlegung mit QR
 
 Für eine Matrix mit vollem Spaltenrang und <InlineMath math="m\ge n" /> verwendet man die dünne <InlineMath math="\mathrm{QR}" />-Zerlegung
 
@@ -105,11 +117,17 @@ Der zweite Term hängt nicht von <InlineMath math="x" /> ab. Daher erhält man d
 
 Dieser Weg löst das ursprüngliche Ausgleichsproblem direkt. Man bildet nicht zuerst <InlineMath math="A^TA" />, um anschließend die Normalgleichung zu lösen.
 
-## Beispiel einer Polynomanpassung
+> Mit <InlineMath math="\mathrm{QR}" /> findest du exakt dasselbe Ausgleichsminimum, ohne die Konditionszahl zu quadrieren. Allein dieser Schritt rettet bei schlecht konditionierten Daten rund doppelt so viele genaue Stellen wie das Bilden von <InlineMath math="A^TA" />.
+
+### Beispiel einer Polynomanpassung
 
 Die folgenden numerischen Faktoren und Koeffizienten sind **auf fünf Nachkommastellen gerundet**. Die exakten Matrixgleichungen gelten vor dem Runden.
 
-Wir passen <InlineMath math="y=at^2+bt+c" /> an sieben Messwerte an. Die Designmatrix und der Beobachtungsvektor lauten
+Wir passen sieben Messwerte an das quadratische Modell an:
+
+<BlockMath math="y = at^2 + bt + c" />
+
+Die Designmatrix und der Beobachtungsvektor lauten
 
 <MathContainer>
 <BlockMath math="A=\begin{pmatrix}9&-3&1\\4&-2&1\\1&-1&1\\0&0&1\\1&1&1\\4&2&1\\9&3&1\end{pmatrix}" />
@@ -165,6 +183,8 @@ Damit gilt
   }}
 />
 
+Sieh dir an, wie die türkise Kurve eng durch die sieben orangen Messwerte läuft. Kleine Abweichungen verteilen sich ausgewogen über und unter der Parabel, sodass die gesamte Residualnorm bei nur <InlineMath math="0{,}41861" /> liegt.
+
 ## Wahl des numerischen Verfahrens
 
 | Verfahren | Ungefähre Kosten für dichte Matrizen mit <InlineMath math="m\ge n" /> | Hauptvorteil | Wichtigste Einschränkung |
@@ -209,3 +229,5 @@ Das Bilden von <InlineMath math="A^TA" /> quadriert die Konditionszahl, <InlineM
     },
   ]}
 />
+
+Achte auf die doppelt so steile Steigung der Normalgleichungs-Reihe. Jede weitere Zehnerpotenz in <InlineMath math="\kappa(A)" /> gefährdet bei <InlineMath math="\mathrm{QR}" /> eine Stelle, beim Bilden von <InlineMath math="A^TA" /> jedoch zwei Stellen und zehrt doppelte Genauigkeit rasch auf.

@@ -1,6 +1,18 @@
-You're looking for how many water jugs are still on the van when it reaches station <InlineMath math="4" />. The van unloads station by station, so **its load shrinks in station order**. Here's the plan: find each station's water from its planned cups, turn it into whole jugs per station, then take the jugs off the van one station at a time.
+# Given
 
-# Water for each station
+A delivery van starts with **<InlineMath math="80" /> water jugs (<InlineMath math="19\text{ litres}" /> each)** and visits the stations in order from station <InlineMath math="1" />. Each planned cup holds <InlineMath math="200\text{ ml}" /> (<InlineMath math="0.2\text{ litres}" />), and each station requires its own whole jugs.
+
+At each stop, the crew unloads all jugs needed by that station or every jug left on the van if the remaining stock falls short.
+
+# Asked
+
+How many water jugs does station <InlineMath math="4" /> receive from the delivery van?
+
+# Solution
+
+> Compute the water volume and whole-jug requirement for stations one through four separately, then subtract each station's delivery in sequence until the van reaches station four.
+
+## Water for each station
 
 Planned cups are the expected use plus a <InlineMath math="10\%" /> reserve, and **runners at stations <InlineMath math="3" /> to <InlineMath math="5" /> take two cups**. Each cup holds <InlineMath math="200\text{ ml}=0.2\text{ litres}" />.
 
@@ -11,7 +23,7 @@ Planned cups are the expected use plus a <InlineMath math="10\%" /> reserve, and
 \text{station 4} &= 1.1\cdot2{,}200\cdot0.2=2{,}420\cdot0.2=484\text{ litres}
 \end{aligned}" />
 
-# Whole jugs for each station
+## Whole jugs for each station
 
 Jugs don't move between stations, so **each station rounds its own need up**.
 
@@ -22,7 +34,7 @@ Jugs don't move between stations, so **each station rounds its own need up**.
 | <InlineMath math="3" /> | <InlineMath math="501.6\text{ litres}" /> | <InlineMath math="26.4" /> | <InlineMath math="27" /> |
 | <InlineMath math="4" /> | <InlineMath math="484\text{ litres}" /> | <InlineMath math="25.47\ldots" /> | <InlineMath math="26" /> |
 
-# The van's load up to the fourth station
+## Delivery load up to the fourth station
 
 Take the jugs off the van each time it leaves a station.
 
@@ -32,9 +44,7 @@ Take the jugs off the van each time it leaves a station.
 \text{after station 3} &= 52-27=25
 \end{aligned}" />
 
-Station <InlineMath math="4" /> needs <InlineMath math="26" /> jugs, but the van only has <InlineMath math="25" /> left. The question says **all the remaining jugs are unloaded at that station**, so station <InlineMath math="4" /> gets <InlineMath math="25" /> jugs and is <InlineMath math="1" /> jug short.
-
-The chart below compares the jugs on the van when it reaches each station with the jugs that station needs. **Station <InlineMath math="4" /> is the first where the need bar is taller**, so it only gets the remaining <InlineMath math="25" /> jugs.
+Station <InlineMath math="4" /> needs <InlineMath math="26" /> jugs, but the van only has <InlineMath math="25" /> left. The question says **all the remaining jugs are unloaded at that station**, so station <InlineMath math="4" /> gets <InlineMath math="25" /> jugs and is <InlineMath math="1" /> jug short. The chart below compares the van's arriving load with each station's demand.
 
 <Chart
   title={<>Jugs on the delivery van and each station's need</>}
@@ -48,11 +58,17 @@ The chart below compares the jugs on the van when it reaches each station with t
   valueLabel="Jugs"
 />
 
-# Checking
+The bars show that **station <InlineMath math="4" /> is the first stop where demand overtakes the van's remaining load**, so it receives all <InlineMath math="25" /> leftover jugs.
 
-The jugs unloaded add up to <InlineMath math="14+14+27+25=80" />, **exactly the van's starting load**. Station <InlineMath math="5" /> gets no jugs from this van.
+## Checking
 
-# The wrong options
+Adding the jugs unloaded across the first four stops reproduces **the van's exact starting load**.
+
+<BlockMath math="14+14+27+25=80" />
+
+Because the van empties completely at station four, station <InlineMath math="5" /> gets no jugs from this run.
+
+## The wrong options
 
 Each wrong option **gets the jugs needed per station wrong**.
 
@@ -61,4 +77,6 @@ Each wrong option **gets the jugs needed per station wrong**.
 - <InlineMath math="23" /> jugs fills every cup in the boxes, such as <InlineMath math="1{,}400" /> cups at station <InlineMath math="1" />, but only the planned cups get filled.
 - <InlineMath math="13" /> jugs forgets that runners at stations <InlineMath math="3" /> and <InlineMath math="4" /> take <InlineMath math="2" /> cups, so station <InlineMath math="4" /> seems to need only <InlineMath math="13" /> jugs.
 
-So station <InlineMath math="4" /> gets <InlineMath math="25" /> jugs from the van.
+# Answer
+
+**Station <InlineMath math="4" /> receives <InlineMath math="25" /> water jugs from the delivery van**.

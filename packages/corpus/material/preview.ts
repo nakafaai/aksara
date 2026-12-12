@@ -2,10 +2,8 @@ import { CorpusSourcePathSchema } from "@nakafa/aksara-contracts/ids";
 import { ACTIVE_APP_LOCALES } from "@nakafa/aksara-contracts/locale";
 import { Array as Arr, Effect, HashSet, MutableList, Schema } from "effect";
 import { appLocaleCode } from "#corpus/locale/source";
-import {
-  decodeMaterialDomains,
-  type MaterialDomainDescriptor,
-} from "#corpus/material/domain";
+import type { MaterialDomainDescriptor } from "#corpus/material/domain";
+import { decodeMaterialDomains } from "#corpus/material/domain";
 import {
   MaterialEntrySchema,
   MaterialRegistryError,
@@ -13,6 +11,7 @@ import {
   validateMaterialEntries,
   validateMaterialSources,
 } from "#corpus/material/registry";
+import type { MaterialOrigin } from "#corpus/material/source";
 import { decodeMaterialSources } from "#corpus/material/source";
 
 /** Projects every selected body and validates base and locale-owned metadata together. */
@@ -20,12 +19,12 @@ export const decodeMaterialPreviewEntries = Effect.fn(
   "AksaraCorpus.decodeMaterialPreviewEntries"
 )(function* (
   sourcePaths: readonly (typeof CorpusSourcePathSchema.Type)[],
-  input?: unknown,
+  origin: MaterialOrigin,
   domainDescriptors?: readonly MaterialDomainDescriptor[]
 ) {
   const selected = HashSet.fromIterable(sourcePaths);
   const descriptors = domainDescriptors ?? (yield* decodeMaterialDomains());
-  const sources = yield* decodeMaterialSources(input);
+  const sources = yield* decodeMaterialSources(origin);
   const bindings = yield* validateMaterialSources(sources, descriptors);
   const projected = MutableList.make<unknown>();
   for (const binding of bindings) {
@@ -75,12 +74,12 @@ export const decodeMaterialPreviewEntry = Effect.fn(
   "AksaraCorpus.decodeMaterialPreviewEntry"
 )(function* (
   sourcePath: typeof CorpusSourcePathSchema.Type,
-  input?: unknown,
+  origin: MaterialOrigin,
   domainDescriptors?: readonly MaterialDomainDescriptor[]
 ) {
   const [entry] = yield* decodeMaterialPreviewEntries(
     [sourcePath],
-    input,
+    origin,
     domainDescriptors
   );
   return entry;

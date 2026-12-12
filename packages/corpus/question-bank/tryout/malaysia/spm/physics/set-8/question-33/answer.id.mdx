@@ -1,0 +1,76 @@
+# Diketahui
+
+Tiga batang panjang, lurus, dan sejajar terletak berjajar, **masing-masing <InlineMath math="0{,}20\text{ m}" /> dari yang berikutnya**. Batang tengah membawa <InlineMath math="3000\text{ A}" /> ke sel, dan tiap batang luar membawa separuhnya kembali. Penyangga setiap <InlineMath math="2{,}0\text{ m}" /> menahan gaya magnet pada satu bentang dan sanggup menahan paling besar <InlineMath math="1000\text{ N}" />. Kawat lurus panjang berarus <InlineMath math="I" /> menghasilkan medan ini pada jarak <InlineMath math="d" />:
+
+<BlockMath math="B=2{,}0\times10^{-7}\,\frac{I}{d}" />
+
+Di batang lain, medan ini tegak lurus terhadap batang itu.
+
+# Ditanyakan
+
+Gaya magnet total pada bentang <InlineMath math="2{,}0\text{ m}" /> batang tengah, gaya total pada satu bentang batang luar, dan arus tengah terbesar saat gangguan sebelum gaya pada satu bentang melebihi kemampuan penyangga.
+
+# Penyelesaian
+
+Dua teman yang menarik lengan seorang anak sama kuat ke arah berlawanan membuat **anak itu tetap berdiri di tempat**, dan batang tengah terjepit di antara dua dorongan yang sama dengan cara serupa.
+
+> Arus berlawanan saling menolak dan arus searah saling menarik, dengan gaya yang membesar bersama kedua arus dan mengecil bersama jarak. Tiap batang merasakan gaya dari dua batang lainnya, dengan arahnya diperhitungkan.
+
+## Gaya pada batang tengah
+
+Tiap batang luar membawa <InlineMath math="1500\text{ A}" /> berlawanan dengan arus tengah, dan **arus berlawanan saling menolak**. Dorongan dari satu batang luar adalah:
+
+<BlockMath math="\begin{aligned}
+F&=\left(2{,}0\times10^{-7}\times\frac{1500}{0{,}20}\right)\times3000\times2{,}0=9{,}0\text{ N}
+\end{aligned}" />
+
+Batang A mendorong batang tengah ke arah C, dan batang C mendorongnya balik ke arah A sama kuat, jadi **gaya total pada satu bentang batang tengah nol**.
+
+## Gaya pada batang luar
+
+Batang A didorong menjauh oleh batang tengah, yang arusnya mengalir ke arah sebaliknya. Batang C membawa arus searah dengan A, jadi **batang C menarik A kembali ke arah tengah**, hanya lebih lemah:
+
+<BlockMath math="\begin{aligned}
+F_{\text{B}}&=\left(2{,}0\times10^{-7}\times\frac{3000}{0{,}20}\right)\times1500\times2{,}0=9{,}0\text{ N}\\
+F_{\text{C}}&=\left(2{,}0\times10^{-7}\times\frac{1500}{0{,}40}\right)\times1500\times2{,}0=2{,}25\text{ N}\\
+F&=9{,}0-2{,}25=6{,}75\text{ N}
+\end{aligned}" />
+
+Grafik di bawah menjabarkan setiap dorongan dan tarikan pada tiap batang, dengan gaya ke kanan dihitung positif. Bandingkan gaya total dengan dorongan terpisah pada tiap batang.
+
+<Chart
+  title={<>Dorongan dan tarikan pada tiap batang</>}
+  description={<>Gaya dalam newton pada bentang <InlineMath math="2{,}0\text{ m}" />, positif ke kanan, untuk batang A, B dan C dari kiri ke kanan. Pada batang tengah, dua dorongan itu sama besar dan berlawanan. Pada batang luar, dorongan dari batang tengah mengalahkan tarikan dari batang yang jauh, menyisakan <InlineMath math="6{,}75\text{ N}" /> ke arah luar.</>}
+  bars="apart"
+  categories={["Batang A", "Batang B, tengah", "Batang C"]}
+  series={[
+    { label: "Dari batang A", mark: "bar", values: [0.0, 9.0, -2.25] },
+    { label: "Dari batang B", mark: "bar", values: [-9.0, 0.0, 9.0] },
+    { label: "Dari batang C", mark: "bar", values: [2.25, -9.0, 0.0] },
+    { label: "Gaya total", mark: "bar", values: [-6.75, 0.0, 6.75] },
+  ]}
+  valueLabel="Gaya (N)"
+/>
+
+**Pada tiap batang luar, dorongan dari batang tengah mengalahkan tarikan dari batang yang jauh**, sedangkan dua dorongan pada batang tengah saling meniadakan dengan tepat.
+
+## Arus terbesar saat gangguan
+
+Gandakan sisi ubin persegi dan kamu butuh cat empat kali lipat. Saat gangguan setiap arus membesar dengan faktor yang sama, jadi **gaya pada batang membesar sebanding dengan kuadrat arus**. Batang luar membawa satu-satunya gaya yang tidak nol, jadi batang itulah yang menentukan batas:
+
+<BlockMath math="\begin{aligned}
+\frac{F}{6{,}75}&=\left(\frac{I}{3000}\right)^2\le\frac{1000}{6{,}75}=148\\
+I&\le3000\times\sqrt{148}=3{,}65\times10^{4}\text{ A}
+\end{aligned}" />
+
+Nilai itu sekitar dua belas kali arus normal, jadi **penyangga menyisakan ruang yang lebar untuk gangguan**.
+
+## Jawaban yang melupakan arah gaya
+
+- <InlineMath math="18{,}0\text{ N}" /> menjumlahkan dua dorongan pada batang tengah tanpa arahnya, lalu memberi <InlineMath math="22{,}4\text{ kA}" />.
+- <InlineMath math="9{,}00\text{ N}" /> melupakan tarikan dari batang yang jauh dan membawa kekeliruan itu ke <InlineMath math="31{,}6\text{ kA}" />.
+- <InlineMath math="11{,}25\text{ N}" /> membiarkan batang yang jauh ikut mendorong, seakan **tiap pasangan arus saling tolak**, dan berujung pada <InlineMath math="28{,}3\text{ kA}" />.
+
+# Jawaban
+
+Gaya total pada satu bentang **<InlineMath math="0\text{ N}" /> pada batang tengah dan <InlineMath math="6{,}75\text{ N}" /> ke luar pada batang luar, dan batang tengah bisa membawa sampai <InlineMath math="36{,}5\text{ kA}" /> saat gangguan**.

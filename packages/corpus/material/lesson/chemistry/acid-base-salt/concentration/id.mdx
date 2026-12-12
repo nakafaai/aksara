@@ -1,0 +1,128 @@
+export const metadata = {
+  title: "Konsentrasi Larutan dan Larutan Baku",
+  description:
+    "Hitung konsentrasi dalam gram dan mol per liter, siapkan larutan baku di labu takar, dan encerkan larutan stok memakai rumus pengenceran.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Asam, Basa, dan Garam",
+};
+
+## Zat Terlarut per Liter
+
+**Konsentrasi** menyatakan banyaknya zat terlarut dalam <InlineMath math="1\text{ L}" /> larutan. Kimiawan menuliskannya sebagai konsentrasi massa dalam <InlineMath math="\text{g/L}" />, atau sebagai **molaritas** dalam <InlineMath math="\text{M}" />, yang menghitung jumlah partikel alih-alih gram. Molaritas membagi jumlah mol zat terlarut dengan volume larutan:
+
+<BlockMath math="M = \frac{n}{V}" />
+
+Di sini <InlineMath math="n" /> adalah jumlah mol zat terlarut dan <InlineMath math="V" /> adalah volume larutan dalam liter. Ubah volume dalam <InlineMath math="\text{mL}" /> dengan membaginya dengan <InlineMath math="1000" /> lebih dulu, karena volume yang masih dalam <InlineMath math="\text{mL}" /> membuat molaritas seribu kali terlalu kecil.
+
+## Dari Gram ke Mol
+
+Bagaimana gram per liter berubah menjadi mol per liter? Setiap mol zat terlarut bermassa sebesar massa molarnya dalam gram, jadi kamu cukup **membagi konsentrasi massa dengan massa molar**:
+
+<BlockMath math="\text{molaritas} = \frac{\text{konsentrasi massa}}{\text{massa molar}}" />
+
+Larutan natrium hidroksida yang memuat <InlineMath math="8{,}0\text{ g/L}" />, dengan massa molar <InlineMath math="40\text{ g/mol}" />, karena itu memiliki molaritas berikut:
+
+<BlockMath math="M = \frac{8{,}0}{40} = 0{,}20\text{ M}" />
+
+Cek dengan arah sebaliknya. Mengalikan jumlah mol dalam setiap liter dengan massa molar harus mengembalikan massa awal:
+
+<BlockMath math="0{,}20 \times 40 = 8{,}0\text{ g}" />
+
+## Membuat Larutan Baku
+
+**Larutan baku** punya konsentrasi yang diketahui persis. Larutan ini disiapkan di dalam **labu takar**, yang satu tanda teranya menampung satu volume tepat, misalnya <InlineMath math="250{,}0\text{ mL}" />.
+
+### Mengisi Labu Takar
+
+Setiap langkah berikut menjaga agar tidak ada butir zat terlarut yang sudah ditimbang hilang atau terencerkan dengan jumlah yang salah:
+
+1. Timbang padatan dengan teliti di dalam botol timbang.
+2. Larutkan sampai habis di gelas kimia dengan sedikit akuades.
+3. Tuang larutan ke labu takar, lalu bilas gelas kimia dan masukkan air bilasannya juga.
+4. Tambahkan akuades sampai dasar meniskus tepat menyentuh **tanda tera**.
+5. Tutup labu lalu bolak-balikkan beberapa kali agar konsentrasinya sama di semua bagian.
+
+> Membilas gelas kimia ke dalam labu takar adalah kunci agar larutan tetap baku. Zat terlarut yang tertinggal di kaca membuat konsentrasi sebenarnya lebih rendah daripada hasil hitunganmu.
+
+### Molaritas di dalam Labu
+
+Misalnya kamu melarutkan <InlineMath math="2{,}0\text{ g}" /> natrium hidroksida, massa molar <InlineMath math="40\text{ g/mol}" />, lalu mengencerkannya sampai <InlineMath math="250\text{ mL}" />. **Ubah massa ke mol dan volume ke liter lebih dulu** agar satuan <InlineMath math="\text{mL}" /> dan <InlineMath math="\text{L}" /> tidak tertukar:
+
+<MathContainer>
+<BlockMath math="n = \frac{2{,}0}{40} = 0{,}050\text{ mol}" />
+<BlockMath math="V = \frac{250}{1000} = 0{,}250\text{ L}" />
+<BlockMath math="M = \frac{0{,}050}{0{,}250} = 0{,}20\text{ M}" />
+</MathContainer>
+
+Cek jawabannya lewat konsentrasi massa. Empat bagian <InlineMath math="250\text{ mL}" /> memenuhi <InlineMath math="1\text{ L}" />, jadi isi labu setara dengan <InlineMath math="8{,}0\text{ g/L}" />, larutan yang sama yang tadi kamu ubah menjadi <InlineMath math="0{,}20\text{ M}" />.
+
+## Mengencerkan Larutan Stok
+
+Laboratorium menyimpan asam dan basa sebagai **larutan stok** pekat, lalu mengencerkannya saat butuh larutan yang lebih encer. Penambahan air mengubah konsentrasi dengan cara yang bisa diramalkan secara tepat.
+
+Saat akuades ditambahkan ke larutan stok, **jumlah mol zat terlarut tetap sama** sementara volume total bertambah. Kekekalan mol ini melahirkan **rumus pengenceran**:
+
+<BlockMath math="M_1V_1 = M_2V_2" />
+
+Apa yang terjadi pada konsentrasi saat air terus ditambahkan ke <InlineMath math="50\text{ mL}" /> asam klorida <InlineMath math="1{,}0\text{ M}" />? Geser volume akhirnya dan amati kedua angka bacaannya.
+
+<MathVisual
+  title={<>Mengencerkan Stok Asam Klorida</>}
+  description={
+    <>
+      Air ditambahkan ke <InlineMath math="50\text{ mL}" /> asam klorida{" "}
+      <InlineMath math="1{,}0\text{ M}" /> sampai volume akhirnya mencapai{" "}
+      <InlineMath math="f" />, sehingga konsentrasinya turun mengikuti{" "}
+      <InlineMath math="50 / f" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 520 }, y: { min: 0, max: 1.1 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "f", min: 50, max: 500, value: 200, step: 10, label: "f" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "50 / x", domain: { min: 50, max: 500 } },
+      { id: "stock", kind: "point", appearance: "secondary", at: { x: 50, y: 1 } },
+      { id: "target", kind: "point", appearance: "answer", at: { x: 500, y: 0.1 } },
+      { id: "now", kind: "marker", x: "f", y: "50 / f", appearance: "warning" },
+    ],
+    labels: [
+      { key: "stock", objectId: "stock", at: { x: 50, y: 1 }, placement: "right" },
+      { key: "target", objectId: "target", at: { x: 500, y: 0.1 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "concentration", formula: "50 / f" },
+      { key: "moles", formula: "(50 / f) * (f / 1000)" },
+    ],
+  }}
+  labels={{
+    f: <>Volume akhir <InlineMath math="f" /> dalam <InlineMath math="\text{mL}" /></>,
+    stock: <>Stok, <InlineMath math="1{,}0\text{ M}" /></>,
+    target: <><InlineMath math="0{,}10\text{ M}" /></>,
+    concentration: <>Konsentrasi dalam <InlineMath math="\text{M}" /></>,
+    moles: <>Jumlah mol asam dalam <InlineMath math="\text{mol}" /></>,
+  }}
+/>
+
+Konsentrasi turun mengikuti kurva dan menjadi setengahnya setiap kali volume menjadi dua kali lipat, tetapi angka mol tidak pernah bergeser dari <InlineMath math="0{,}050\text{ mol}" />. Air hanya menyebarkan partikel asam yang sama ke ruang yang lebih luas dan tidak pernah membuang satu pun.
+
+Untuk menyiapkan <InlineMath math="500\text{ mL}" /> asam klorida <InlineMath math="0{,}10\text{ M}" /> dari stok <InlineMath math="1{,}0\text{ M}" />, hitung **volume stok** <InlineMath math="V_1" /> yang harus diambil:
+
+<BlockMath math="V_1 = \frac{M_2V_2}{M_1} = \frac{0{,}10 \times 500}{1{,}0} = 50\text{ mL}" />
+
+Ukur <InlineMath math="50\text{ mL}" /> asam pekat lalu tambahkan akuades hingga mencapai <InlineMath math="500\text{ mL}" />, titik ujung kurva di atas. Cek kesamaan mol sebelum dan sesudah pengenceran:
+
+<MathContainer>
+<BlockMath math="n_1 = 1{,}0 \times 0{,}050 = 0{,}050\text{ mol}" />
+<BlockMath math="n_2 = 0{,}10 \times 0{,}500 = 0{,}050\text{ mol}" />
+</MathContainer>
+
+Terapkan pola yang sama untuk basa pekat. Membuat <InlineMath math="500\text{ mL}" /> natrium hidroksida <InlineMath math="0{,}40\text{ M}" /> dari stok <InlineMath math="2{,}0\text{ M}" /> membutuhkan volume stok sebanyak ini:
+
+<BlockMath math="V_1 = \frac{0{,}40 \times 500}{2{,}0} = 100\text{ mL}" />
+
+Baik <InlineMath math="100\text{ mL}" /> larutan pekat awal maupun <InlineMath math="500\text{ mL}" /> larutan encer akhir menyimpan tepat <InlineMath math="0{,}20\text{ mol}" /> natrium hidroksida, jadi langkah penyiapannya sudah benar.

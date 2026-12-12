@@ -1,6 +1,16 @@
-You're looking for the smallest yearly deposit, in steps of half a million rupiah, that makes the balance at the end of year <InlineMath math="6" /> at least <InlineMath math="150" /> million rupiah. The plan: add up the six factors, find the yearly money needed, then **decide whether the matching fund hits its cap** before you find the deposit. All amounts below are in millions of rupiah.
+# Given
 
-# The sum of six factors
+An employee deposits an equal amount at the start of each year for <InlineMath math="6" /> years in **multiples of <InlineMath math="\text{Rp}500{,}000" />**, aiming for a year-<InlineMath math="6" /> ending balance of at least <InlineMath math="150" /> million rupiah. The matching fund is <InlineMath math="50\%" /> capped at <InlineMath math="4" /> million per year, compounding at <InlineMath math="10\%" /> via the table. All amounts below are in millions of rupiah.
+
+# Asked
+
+What is the smallest yearly deposit that achieves a balance of at least <InlineMath math="\text{Rp}150{,}000{,}000" /> at the end of year <InlineMath math="6" />?
+
+# Solution
+
+> Sum the first six table growth factors to determine the required total annual inflow, verify whether the matching fund hits its four-million cap, then pick the smallest half-million multiple that meets the target.
+
+## The sum of six factors
 
 The year <InlineMath math="1" /> deposit grows <InlineMath math="6" /> times, the year <InlineMath math="2" /> deposit grows <InlineMath math="5" /> times, and so on, down to the year <InlineMath math="6" /> deposit, which grows <InlineMath math="1" /> time. So **the balance is the yearly money times the sum of the first six factors**.
 
@@ -8,11 +18,11 @@ The year <InlineMath math="1" /> deposit grows <InlineMath math="6" /> times, th
 
 Let <InlineMath math="T" /> be the money going in each year. The condition is <InlineMath math="8.488\,T\ge150" />. Since <InlineMath math="17\times8.488=144.296" /> is still short, the yearly money has to be more than <InlineMath math="17" />.
 
-# Whether the matching fund hits its cap
+## Whether the matching fund hits its cap
 
-If the deposit <InlineMath math="d" /> is below <InlineMath math="8" />, the match is <InlineMath math="\tfrac12 d" /> and <InlineMath math="T=1.5d<12" />, which is too small. So the deposit is at least <InlineMath math="8" />, and **the match stays at <InlineMath math="4" />** for any deposit above that. The yearly money is <InlineMath math="T=d+4" />.
+If the deposit <InlineMath math="d" /> is below <InlineMath math="8" />, the match is <InlineMath math="\tfrac12 d" /> so <InlineMath math="T=1.5d" />, which stays below <InlineMath math="12" /> and is too small. So the deposit is at least <InlineMath math="8" />, and **the match stays at <InlineMath math="4" />** for any deposit above that. The yearly money is <InlineMath math="T=d+4" />.
 
-# The smallest deposit
+## The smallest deposit
 
 Try the half-million steps around that bound.
 
@@ -38,13 +48,17 @@ The chart below works out the balance at the end of year <InlineMath math="6" />
   valueLabel="Balance (million rupiah)"
 />
 
-# The wrong options
+The linear climb from <InlineMath math="148.5" /> million to <InlineMath math="152.8" /> million between <InlineMath math="13.5" /> and <InlineMath math="14" /> million confirms <InlineMath math="\text{Rp}14{,}000{,}000" /> as the first valid half-million step above the line.
+
+## The wrong options
 
 Each other option **skips one condition in the rules**.
 
 - <InlineMath math="\text{Rp}12{,}000{,}000" /> forgets the cap on the matching fund and uses <InlineMath math="T=1.5d" />, so <InlineMath math="18\times8.488" /> seems to be reached with <InlineMath math="d=12" />.
 - <InlineMath math="\text{Rp}13{,}500{,}000" /> rounds <InlineMath math="d\approx13.67" /> down, but then the balance is only <InlineMath math="148.54" />.
-- <InlineMath math="\text{Rp}15{,}500{,}000" /> treats the deposits as made at the end of the year, so it uses the factor sum <InlineMath math="1+1.1+1.21+1.331+1.464+1.611=7.716" />.
+- <InlineMath math="\text{Rp}15{,}500{,}000" /> treats the deposits as made at the end of the year, using the factor sum from <InlineMath math="1" /> to <InlineMath math="1.611" />, which equals <InlineMath math="7.716" />.
 - <InlineMath math="\text{Rp}21{,}000{,}000" /> forgets the growth and asks for <InlineMath math="6(d+4)\ge150" />.
 
-So the smallest yearly deposit that meets the employee's goal is <InlineMath math="\text{Rp}14{,}000{,}000" />.
+# Answer
+
+**The smallest yearly deposit that meets the employee's goal is <InlineMath math="\text{Rp}14{,}000{,}000" />**.

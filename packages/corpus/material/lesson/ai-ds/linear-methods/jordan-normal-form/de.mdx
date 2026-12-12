@@ -7,31 +7,39 @@ export const metadata = {
   subject: "Lineare Methoden der KI",
 };
 
-## Wenn eine Diagonalisierung nicht möglich ist
+## Grenzen der Diagonalisierung
 
-Für eine Diagonalisierung braucht man eine Basis, die vollständig aus Eigenvektoren besteht. Eine solche Basis existiert nicht immer. Ein schwächeres Ergebnis bleibt jedoch erhalten: Zerfällt das charakteristische Polynom von <InlineMath math="A \in \mathbb{K}^{n \times n}" /> über <InlineMath math="\mathbb{K}" /> in Linearfaktoren, so transformiert eine invertierbare Matrix <InlineMath math="S" /> die Matrix <InlineMath math="A" /> in eine obere Dreiecksmatrix.
+Für eine Diagonalisierung brauchst du eine Basis, die vollständig aus Eigenvektoren besteht, doch eine solche Basis existiert nicht immer. Ein schwächeres Ergebnis bleibt erhalten: Zerfällt das charakteristische Polynom von <InlineMath math="A \in \mathbb{K}^{n \times n}" /> über <InlineMath math="\mathbb{K}" /> in Linearfaktoren, verwandelt eine invertierbare Matrix <InlineMath math="S" /> die Matrix <InlineMath math="A" /> in eine obere Dreiecksmatrix:
 
 <MathContainer>
 <BlockMath math="R=S^{-1}AS" />
 <BlockMath math="R=\begin{pmatrix}\lambda_1&*&\cdots&*\\0&\lambda_2&\cdots&*\\\vdots&\ddots&\ddots&\vdots\\0&\cdots&0&\lambda_n\end{pmatrix}" />
 </MathContainer>
 
-Die Diagonaleinträge sind die Eigenwerte, jeweils entsprechend ihrer algebraischen Vielfachheit wiederholt. Über <InlineMath math="\mathbb{C}" /> zerfällt jedes charakteristische Polynom. Über <InlineMath math="\mathbb{R}" /> kann diese Voraussetzung bei nicht reellen Eigenwerten scheitern.
+Die Diagonaleinträge sind die Eigenwerte, wiederholt entsprechend ihrer algebraischen Vielfachheit. Über <InlineMath math="\mathbb{C}" /> zerfällt jedes charakteristische Polynom, während diese Bedingung über <InlineMath math="\mathbb{R}" /> bei nicht reellen Eigenwerten scheitern kann.
 
 Die Jordan-Normalform beschreibt diese Dreiecksform genauer. Sie erfasst die Eigenwerte und zeigt, <Highlight>wie viele Eigenvektoren für eine Basis fehlen</Highlight>.
 
-## Ein Jordanblock
+## Jordanblöcke und Ketten
 
-Ein Jordan-Block der Größe <InlineMath math="s" /> zum Eigenwert <InlineMath math="\lambda" /> lautet
+Liefert ein Eigenwert zu wenige unabhängige Eigenvektoren, ersetzt die Jordan-Normalform beliebige obere Dreieckseinträge durch eine **minimale Superdiagonalstruktur**. Jeder fehlende Eigenvektor erweitert einen gewöhnlichen Eigenvektor zu einer verknüpften Kette verallgemeinerter Vektoren mit klar vorhersagbarer Wirkung unter Matrixmultiplikation.
+
+### Ein Jordanblock
+
+Ein Jordan-Block der Größe <InlineMath math="s" /> zum Eigenwert <InlineMath math="\lambda" /> hat die Form:
 
 <MathContainer>
 <BlockMath math="J_s(\lambda)=\begin{pmatrix}\lambda&1&0&\cdots&0\\0&\lambda&1&\ddots&\vdots\\\vdots&\ddots&\ddots&\ddots&0\\0&\cdots&0&\lambda&1\\0&\cdots&\cdots&0&\lambda\end{pmatrix}" />
 <BlockMath math="J_s(\lambda)=\lambda I_s+N_s,\qquad N_s^s=0" />
 </MathContainer>
 
-Die **nilpotente Matrix** <InlineMath math="N_s" /> besitzt Einsen auf der Superdiagonalen und sonst nur Nullen. Ein Block der Größe <InlineMath math="1" /> ist einfach <InlineMath math="(\lambda)" />. Ein größerer Block zeigt, dass ein Eigenvektor durch verallgemeinerte Eigenvektoren ergänzt werden muss.
+Die **nilpotente Matrix** <InlineMath math="N_s" /> trägt Einsen auf der Superdiagonalen und sonst nur Nullen. Ein Block der Größe <InlineMath math="1" /> ist einfach <InlineMath math="(\lambda)" />, während ein größerer Block anzeigt, dass ein Eigenvektor durch verallgemeinerte Eigenvektoren ergänzt werden muss.
 
-Der Block <InlineMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> hat den einzigen Eigenwert <InlineMath math="2" />, aber nur eine Eigenrichtung. Der Vektor <InlineMath math="e_2" /> geht nicht nach <InlineMath math="2e_2" />, sondern nach <InlineMath math="2e_2+e_1" />, also gilt <InlineMath math="(J-2I)e_2=e_1" /> und <InlineMath math="e_2" /> ist ein verallgemeinerter Eigenvektor.
+Sieh dir den zweireihigen Jordanblock zum Eigenwert <InlineMath math="2" /> an:
+
+<BlockMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" />
+
+Diese Matrix besitzt den einzigen Eigenwert <InlineMath math="2" />, aber nur eine Eigenrichtung. Statt <InlineMath math="e_2" /> einfach auf <InlineMath math="2e_2" /> abzubilden, schickt sie <InlineMath math="e_2" /> nach <InlineMath math="2e_2+e_1" />, sodass <InlineMath math="(J-2I)e_2=e_1" /> gilt und <InlineMath math="e_2" /> ein verallgemeinerter Eigenvektor ist.
 
 <MathVisual
   title={<>Ein Jordanblock <InlineMath math="J_2(2)" /> addiert <InlineMath math="e_1" /></>}
@@ -62,24 +70,26 @@ Der Block <InlineMath math="J=\begin{pmatrix}2&1\\0&2\end{pmatrix}" /> hat den e
   }}
 />
 
-## Verallgemeinerte Eigenvektorketten
+Achte auf die graue waagerechte Strecke zwischen <InlineMath math="2e_2" /> und dem magentafarbenen Bild <InlineMath math="Je_2" />. Genau dieser seitliche Schub entlang des echten Eigenvektors <InlineMath math="e_1" /> ist die geometrische Wirkung der Eins auf der Superdiagonalen.
 
-Die Vektoren <InlineMath math="v_1,\ldots,v_s" /> bilden eine Jordan-Kette zu <InlineMath math="\lambda" />, wenn
+### Eigenvektorketten
+
+Die Vektoren <InlineMath math="v_1,\ldots,v_s" /> bilden eine Jordan-Kette zu <InlineMath math="\lambda" />, wenn sie die Gleichungen erfüllen:
 
 <MathContainer>
 <BlockMath math="(A-\lambda I)v_1=0" />
 <BlockMath math="\begin{aligned} &amp;(A-\lambda I)v_{j+1}=v_j, \\ &amp;j=1,\ldots,s-1 \end{aligned}" />
 </MathContainer>
 
-Der **erste Vektor** ist ein gewöhnlicher Eigenvektor. Dabei gilt <InlineMath math="v_1\neq0" />. Die Rekursion garantiert dann die lineare Unabhängigkeit der Kettenvektoren. Jeder folgende Vektor wird durch <InlineMath math="A-\lambda I" /> auf seinen Vorgänger abgebildet. In der geordneten Basis <InlineMath math="(v_1,\ldots,v_s)" /> wird die Einschränkung von <InlineMath math="A" /> auf diese Kette durch <InlineMath math="J_s(\lambda)" /> dargestellt.
+Der **erste Vektor** ist ein gewöhnlicher Eigenvektor mit <InlineMath math="v_1\neq0" />, und die Rekursion erzwingt anschließend die lineare Unabhängigkeit aller Kettenvektoren. Jede Anwendung von <InlineMath math="A-\lambda I" /> schiebt einen Vektor um einen Schritt rückwärts, sodass die Einschränkung von <InlineMath math="A" /> in der geordneten Basis <InlineMath math="(v_1,\ldots,v_s)" /> genau als <InlineMath math="J_s(\lambda)" /> wirkt.
 
-## Die vollständige Jordanform
+## Vollständige Jordanform
 
-Das charakteristische Polynom von <InlineMath math="A" /> habe die folgende Form.
+Zerfalle das charakteristische Polynom von <InlineMath math="A" /> in Linearfaktoren:
 
 <BlockMath math="\chi_A(t)=\prod_{i=1}^{k}(\lambda_i-t)^{a_i}" />
 
-Zerfällt dieses Polynom über <InlineMath math="\mathbb{K}" /> mit den verschiedenen Eigenwerten <InlineMath math="\lambda_1,\ldots,\lambda_k" />, existiert eine invertierbare Matrix <InlineMath math="S" /> mit der folgenden Blockdiagonalform. Fasse Blöcke zum selben Eigenwert zusammen:
+Mit den verschiedenen Eigenwerten <InlineMath math="\lambda_1,\ldots,\lambda_k" /> über <InlineMath math="\mathbb{K}" /> existiert eine invertierbare Matrix <InlineMath math="S" />, die <InlineMath math="A" /> in Blockdiagonalform überführt und alle Blöcke desselben Eigenwerts bündelt:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} &amp;D_i=\operatorname{diag}\bigl(J_{s_{i1}}(\lambda_i), \\ &amp;\ldots,J_{s_{iq_i}}(\lambda_i)\bigr) \\ &amp;i=1,\ldots,k \end{aligned}" />
@@ -87,7 +97,7 @@ Zerfällt dieses Polynom über <InlineMath math="\mathbb{K}" /> mit den verschie
   <BlockMath math="\begin{aligned} &amp;S^{-1}AS=J \\ &amp;=\operatorname{diag}(D_1,\ldots,D_k) \end{aligned}" />
 </MathContainer>
 
-Für jeden Eigenwert erfüllen die Blockgrößen
+Für jeden Eigenwert summieren sich die Blockgrößen zur algebraischen Vielfachheit:
 
 <BlockMath math="s_{i1}+\cdots+s_{iq_i}=a_i" />
 
@@ -99,30 +109,32 @@ Die **Anzahl der Blöcke** zu <InlineMath math="\lambda_i" /> entspricht der geo
 | Wie viele linear unabhängige Eigenvektoren gehören zu <InlineMath math="\lambda_i" />? | Einer für jeden Jordan-Block zu <InlineMath math="\lambda_i" />. |
 | Warum entscheidet ein mehrfacher Eigenwert noch nicht über die Diagonalisierbarkeit? | Dieselbe algebraische Vielfachheit kann auf Blöcke unterschiedlicher Größe verteilt sein. |
 
-## Jordanblöcke aus einer Matrix ablesen
+> Jeder Jordanblock größer als eins steht für fehlende Eigenvektoren. Die Anzahl der Blöcke zu einem Eigenwert liefert exakt die geometrische Vielfachheit, während die Summe ihrer Größen die algebraische Vielfachheit ergibt.
 
-Betrachten wir
+## Blockgrößen ablesen
+
+Beginne mit einer oberen Dreiecksmatrix, deren Jordanblöcke bereits direkt auf der Diagonale stehen:
 
 <BlockMath math="A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&2\end{pmatrix}=J_2(1)\oplus J_1(2)" />
 
-Das charakteristische Polynom ist
+Ihr charakteristisches Polynom lautet:
 
 <BlockMath math="\chi_A(t)=(1-t)^2(2-t)" />
 
-Für <InlineMath math="\lambda=1" /> gilt
+Die Prüfung für <InlineMath math="\lambda=1" /> ergibt einen eindimensionalen Eigenraum:
 
 <MathContainer>
 <BlockMath math="A-I=\begin{pmatrix}0&1&0\\0&0&0\\0&0&1\end{pmatrix}" />
 <BlockMath math="\ker(A-I)=\operatorname{span}\left\{\begin{pmatrix}1\\0\\0\end{pmatrix}\right\}" />
 </MathContainer>
 
-Der Eigenwert <InlineMath math="1" /> hat die algebraische Vielfachheit <InlineMath math="2" />, aber **nur einen linear unabhängigen Eigenvektor**. Deshalb ist <InlineMath math="A" /> nicht diagonalisierbar. Wir betrachten die beiden folgenden Vektoren.
+Der Eigenwert <InlineMath math="1" /> hat die algebraische Vielfachheit <InlineMath math="2" />, aber **nur einen linear unabhängigen Eigenvektor**, weshalb <InlineMath math="A" /> nicht diagonalisierbar ist. Ergänze diesen Eigenvektor um einen verallgemeinerten Eigenvektor:
 
 <BlockMath math="v_1=\begin{pmatrix}1\\0\\0\end{pmatrix},\qquad v_2=\begin{pmatrix}0\\1\\0\end{pmatrix}" />
 
-Die beiden Vektoren bilden eine Jordankette, denn <InlineMath math="(A-I)v_1=0" /> und <InlineMath math="(A-I)v_2=v_1" />. Der Eigenwert <InlineMath math="2" /> liefert den separaten Block <InlineMath math="J_1(2)" />.
+Beide Vektoren bilden eine Jordankette, denn <InlineMath math="(A-I)v_1=0" /> und <InlineMath math="(A-I)v_2=v_1" />, während der Eigenwert <InlineMath math="2" /> den eigenen Block <InlineMath math="J_1(2)" /> liefert.
 
-Angenommen, der Eigenwert <InlineMath math="\lambda" /> hat Jordanblöcke der Größen <InlineMath math="3" /> und <InlineMath math="1" />. Jeder Block der Größe <InlineMath math="s" /> trägt <InlineMath math="\min(k,s)" /> zu <InlineMath math="\dim\ker(A-\lambda I)^k" /> bei, also lauten die Dimensionen <InlineMath math="2,3,4,4" />. Der erste Wert zählt die Blöcke, und die Folge wächst nicht mehr ab <InlineMath math="4=\mu_A(\lambda)" />.
+Angenommen, ein Eigenwert <InlineMath math="\lambda" /> hat allgemein Jordanblöcke der Größen <InlineMath math="3" /> und <InlineMath math="1" />. Jeder Block der Größe <InlineMath math="s" /> trägt <InlineMath math="\min(k,s)" /> zu <InlineMath math="\dim\ker(A-\lambda I)^k" /> bei, sodass die Folge <InlineMath math="2,3,4,4" /> entsteht.
 
 <BarChart
   title={<><InlineMath math="\dim\ker(A-\lambda I)^k" /> für Blöcke der Größen <InlineMath math="3" /> und <InlineMath math="1" /></>}
@@ -137,23 +149,27 @@ Angenommen, der Eigenwert <InlineMath math="\lambda" /> hat Jordanblöcke der Gr
   chartConfig={{ value: { label: "Kerndimension", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
 
-## Matrixpotenzen aus Jordanblöcken
+Lies die Sprünge von Balken zu Balken ab: Bei <InlineMath math="k=1" /> starten <InlineMath math="2" /> Blöcke, bei <InlineMath math="k=2" /> und <InlineMath math="k=3" /> wächst nur noch <InlineMath math="1" /> Block weiter, und bei <InlineMath math="4=\mu_A(\lambda)" /> endet der Anstieg. Diese Differenzen bestimmen alle Blockgrößen eindeutig.
 
-Die Darstellung <InlineMath math="J_s(\lambda)=\lambda I+N" /> mit <InlineMath math="N^s=0" /> macht Potenzen explizit berechenbar:
+## Potenzen von Jordanblöcken
 
-Für ganze Zahlen <InlineMath math="m\ge0" /> und <InlineMath math="\lambda\neq0" />:
+Die Zerlegung <InlineMath math="J_s(\lambda)=\lambda I+N" /> mit <InlineMath math="N^s=0" /> liefert für jede ganze Zahl <InlineMath math="m\ge0" /> und <InlineMath math="\lambda\neq0" /> eine geschlossene Binomialformel:
 
 <BlockMath math="J_s(\lambda)^m=\sum_{j=0}^{\min(m,s-1)}\binom{m}{j}\lambda^{m-j}N^j" />
 
-Für <InlineMath math="\lambda=0" /> verwendest du direkt <InlineMath math="J_s(0)^m=N^m" /> mit <InlineMath math="N^0=I" />. Zum Beispiel wächst der Superdiagonaleintrag mit jeder Multiplikation:
+Für <InlineMath math="\lambda=0" /> verwendest du direkt <InlineMath math="J_s(0)^m=N^m" /> mit <InlineMath math="N^0=I" />. Bei einem zweireihigen Block mit <InlineMath math="\lambda=1" /> wächst der Superdiagonaleintrag mit jeder Potenz:
 
 <BlockMath math="\begin{pmatrix}1&1\\0&1\end{pmatrix}^2=\begin{pmatrix}1&2\\0&1\end{pmatrix},\qquad \begin{pmatrix}1&1\\0&1\end{pmatrix}^3=\begin{pmatrix}1&3\\0&1\end{pmatrix}" />
 
-Die Formel erklärt, warum Potenzen einer nicht diagonalisierbaren Matrix neben Eigenwertpotenzen auch **Polynomfaktoren** in <InlineMath math="m" /> enthalten. Sie liefert die exakten Matrixpotenzen, die zur Analyse von Rekursionen und Differentialgleichungen benötigt werden.
+Diese Formel erklärt, warum Potenzen einer nicht diagonalisierbaren Matrix neben Eigenwertpotenzen auch **Polynomfaktoren** in <InlineMath math="m" /> tragen, die exakte Rekursionen und Differentialgleichungen steuern.
 
-Die Jordan-Form dient vor allem der exakten algebraischen Klassifikation. Sie reagiert sehr empfindlich auf kleine numerische Störungen. Numerische Software berechnet deshalb gewöhnlich eine Schur-Zerlegung, weil sie auf diese Störungen stabiler reagiert.
+Die Jordan-Form dient vor allem der exakten algebraischen Klassifikation. Weil kleine Rundungsstörungen einen Jordanblock in verschiedene Eigenwerte aufspalten können, nutzt numerische Software für stabile Berechnungen eine Schur-Zerlegung.
 
-Folg den magentafarbenen Punkten unten ab <InlineMath math="x_0=e_2" />. Mit <InlineMath math="J_2(0{,}8)^m=\begin{pmatrix}0{,}8^m&m\cdot0.8^{m-1}\\0&0{,}8^m\end{pmatrix}" /> sind beide Eigenwerte <InlineMath math="0{,}8<1" />, also klingt am Ende alles auf null ab. Trotzdem wächst die erste Komponente zuerst bis <InlineMath math="2{,}048" /> bei <InlineMath math="m=4" /> und <InlineMath math="m=5" />, wegen des Faktors <InlineMath math="m" /> aus dem Jordan-Block. Die Diagonalmatrix <InlineMath math="0{,}8I" /> schrumpft <InlineMath math="e_2" /> nur gerade nach unten, wie die grauen Punkte.
+Um den Polynomfaktor direkt zu sehen, folge den magentafarbenen Iterierten ab <InlineMath math="x_0=e_2" /> unter den Potenzen eines schrumpfenden Jordanblocks:
+
+<BlockMath math="J_2(0{,}8)^m=\begin{pmatrix}0{,}8^m & m\cdot 0{,}8^{m-1} \\ 0 & 0{,}8^m\end{pmatrix}" />
+
+Beide Eigenwerte betragen <InlineMath math="0{,}8<1" />, sodass die Folge letztlich gegen null abklingt. Dennoch treibt der lineare Faktor <InlineMath math="m" /> die erste Koordinate bei <InlineMath math="m=4" /> und <InlineMath math="m=5" /> zuerst bis auf <InlineMath math="2{,}048" />, während die Diagonalmatrix <InlineMath math="0{,}8I" /> den Vektor <InlineMath math="e_2" /> entlang der grauen Punkte gerade nach unten schrumpft.
 
 <MathVisual
   title={<>Die Iterierten <InlineMath math="x_m=J_2(0{,}8)^me_2" /> wachsen, bevor sie abklingen</>}
@@ -199,3 +215,5 @@ Folg den magentafarbenen Punkten unten ab <InlineMath math="x_0=e_2" />. Mit <In
     "plain-6": <InlineMath math="(0{,}8I)^me_2" />,
   }}
 />
+
+Vergleiche den weiten magentafarbenen Bogen mit dem senkrechten grauen Abstieg. Selbst wenn jeder Eigenwert echt im Einheitskreis liegt, erzeugt ein nichtdiagonaler Jordanblock ein deutliches vorübergehendes Anwachsen, bevor der exponentielle Zerfall übernimmt.

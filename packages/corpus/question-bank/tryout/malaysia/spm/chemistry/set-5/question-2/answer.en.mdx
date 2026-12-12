@@ -1,26 +1,60 @@
-# The solid's slope gives the heater's power, and both trends fix when melting starts and ends
+# Given
 
-The power is unknown, so get it from the part of the graph where only the solid warms: <InlineMath math="20^\circ\text{C}" /> a minute in <InlineMath math="12.8\text{ g}" /> of solid. **The flat stretch does not start or end on a grid point**. The solid's line reaches <InlineMath math="80^\circ\text{C}" /> half a minute after the reading at <InlineMath math="2\text{ min}" />, and the liquid's line leaves <InlineMath math="80^\circ\text{C}" /> three quarters of a minute before the reading at <InlineMath math="9\text{ min}" />. During melting the heat pulls molecules apart against their attraction, so their kinetic energy, and the temperature, stay constant.
+**<InlineMath math="12.8\text{ g}" /> of solid naphthalene**, <InlineMath math="\text{C}_{10}\text{H}_8" />, takes all the heat from a heater of **steady but unknown power**. The solid's specific heat capacity is <InlineMath math="1.30\text{ J g}^{-1}\,^\circ\text{C}^{-1}" />, with <InlineMath math="\text{H}=1" /> and <InlineMath math="\text{C}=12" />.
+
+- From minute <InlineMath math="0" /> to minute <InlineMath math="3" /> the solid warms from <InlineMath math="20" /> to <InlineMath math="80^\circ\text{C}" />.
+- **The first drop of liquid appears at minute <InlineMath math="3" /> and the last crystal disappears at minute <InlineMath math="9" />**, with the temperature fixed at <InlineMath math="80^\circ\text{C}" />.
+- The liquid then rises <InlineMath math="15.3^\circ\text{C}" /> per minute.
+
+# Asked
+
+The energy needed to melt one mole of naphthalene, and what happens to its molecules while it melts.
+
+# Solution
+
+Picture a tap with no label on it. Time how long it takes to fill a bucket of known size and you know its flow, which then tells you how much water ran during any other stretch. Here **the warming solid is the known bucket** that measures the heater.
+
+> While a pure substance melts, its temperature stays fixed, so the heat taken in loosens the particles from each other instead of speeding them up.
+
+## Timing the flat stretch
+
+The question gives both ends of the melting, minute <InlineMath math="3" /> and minute <InlineMath math="9" />, so **melting lasts six minutes**. The chart below spreads the heater's energy over the three stages. Compare the length of the melting bar with the bar for the warming solid.
 
 <Chart
-  title={<>Melting time read three ways</>}
-  description={<>Counting only the flat grid points gives <InlineMath math="5.0\text{ min}" />, extending both trends to <InlineMath math="80^\circ\text{C}" /> gives <InlineMath math="5.75\text{ min}" />, and joining the last point below to the first point above gives <InlineMath math="7.0\text{ min}" />.</>}
+  title={<>Heater energy in each stage</>}
+  description={<>The heater gives <InlineMath math="332.8\text{ J}" /> every minute, so each bar is that rate times the minutes the naphthalene spends in the stage.</>}
   bars="apart"
-  categories={["Grid points 3 to 8", "Trends meet 80 °C", "Last below to first above"]}
+  categories={["Solid warming", "Melting", "Liquid warming"]}
   series={[
-    { label: "Time", mark: "bar", values: [5.0, 5.75, 7.0] },
+    { label: "Energy (J)", mark: "bar", values: [998.4, 1996.8, 665.6] },
   ]}
-  valueLabel="Time (min)"
+  valueLabel="Energy (J)"
 />
 
+The melting bar is twice the solid bar because melting runs twice as long, six minutes against three. That gives <InlineMath math="1996.8\text{ J}" /> for the whole sample.
+
+## From the heater rate to one mole
+
+The solid rises <InlineMath math="20^\circ\text{C}" /> each minute, so **mass times specific heat capacity times that rise** is the heater's output per minute. Six minutes of that output, divided by the moles in the sample, gives the molar energy:
+
 <BlockMath math="\begin{aligned}
-P&=12.8\times1.30\times\tfrac{70-30}{2}=332.8\text{ J min}^{-1}\\
-t_1&=2+\tfrac{80-70}{20}=2.50\text{ min},\quad t_2=9-\tfrac{91.5-80}{106.8-91.5}=8.25\text{ min}\\
-\Delta H&=\tfrac{332.8\times(8.25-2.50)}{12.8\div128}=19\,100\text{ J mol}^{-1}=19.1\text{ kJ mol}^{-1}
+P&=12.8\times1.30\times20=332.8\text{ J min}^{-1}\\
+n&=\frac{12.8}{128}=0.100\text{ mol}\\
+\Delta H&=\frac{332.8\times(9-3)}{0.100}=19\,968\text{ J mol}^{-1}=20.0\text{ kJ mol}^{-1}
 \end{aligned}" />
 
-# Why the other options are wrong
+The rounded value, <InlineMath math="20.0\text{ kJ mol}^{-1}" />, matches the energy in the melting bar shared over <InlineMath math="0.100\text{ mol}" />.
 
-- <InlineMath math="16.6\text{ kJ mol}^{-1}" /> counts only the grid points at <InlineMath math="80^\circ\text{C}" />, from <InlineMath math="3" /> to <InlineMath math="8\text{ min}" />, and misses the melting that happens before and after them.
-- A constant temperature means the average kinetic energy is constant. **The heat raises the potential energy of the molecules as they separate**.
-- <InlineMath math="23.3\text{ kJ mol}^{-1}" /> times the whole gap from <InlineMath math="2" /> to <InlineMath math="9\text{ min}" />, which includes warming the solid and the liquid.
+## What the molecules do on the flat line
+
+**The temperature does not move while this energy goes in**, so the average kinetic energy of the molecules stays the same. The energy goes into overcoming the forces of attraction between the molecules, which lets them leave their fixed places in the crystal.
+
+## Slips with the clock and the slope
+
+- <InlineMath math="23.3\text{ kJ mol}^{-1}" /> counts the seven readings at <InlineMath math="80^\circ\text{C}" /> as seven minutes, but **seven fence posts have only six gaps** between them.
+- <InlineMath math="15.3\text{ kJ mol}^{-1}" /> takes the liquid's slope with the solid's specific heat capacity, which undercounts the heater because the liquid stores heat differently.
+- <InlineMath math="20.0\text{ kJ mol}^{-1}" /> with faster molecules has the right number, but faster molecules would show as **a rising temperature**, which the flat line rules out.
+
+# Answer
+
+Melting naphthalene needs **<InlineMath math="20.0\text{ kJ mol}^{-1}" />**, and while it melts **the forces of attraction between molecules are overcome while their average kinetic energy stays the same**.

@@ -1,10 +1,24 @@
-Kamu perlu total panen dari kedua jadwal selama <InlineMath math="0\le t\le24" />, lalu selisihnya. Kuncinya, **jadwal lama bisa menghabiskan kultur kecil sebelum sempat tumbuh**, sedangkan jadwal baru memberi waktu tumbuh lebih lama.
+# Diketahui
 
-# Jadwal pada informasi
+- **Populasi awal** adalah <InlineMath math="20" /> juta sel, mengganda <InlineMath math="2" /> kali lipat setiap jam dengan kapasitas tabung <InlineMath math="960" /> juta sel selama <InlineMath math="0\le t\le24" />.
+- **Jadwal pada informasi**: panen setiap <InlineMath math="3" /> jam sebesar <InlineMath math="200" /> juta sel (atau seluruh bakteri bila paling banyak <InlineMath math="200" /> juta sel, lalu kultur habis).
+- **Jadwal baru**: panen setiap <InlineMath math="6" /> jam sebesar <InlineMath math="400" /> juta sel (atau seluruh bakteri bila paling banyak <InlineMath math="400" /> juta sel, lalu kultur habis).
+
+# Ditanyakan
+
+Berapa juta sel selisih total panen jadwal baru dikurangi total panen jadwal pada informasi selama <InlineMath math="0\le t\le24" />?
+
+# Penyelesaian
+
+> Menunda panen dari setiap tiga jam menjadi setiap enam jam menyelamatkan kultur kecil agar sempat memenuhi tabung, bukan langsung habis di panen pertama.
+
+Hitung total panen kedua jadwal selama <InlineMath math="0\le t\le24" />, lalu cari selisihnya. Kuncinya, **jadwal lama bisa menghabiskan kultur kecil sebelum sempat tumbuh**, sedangkan jadwal baru memberi waktu tumbuh lebih lama.
+
+## Jadwal pada informasi
 
 Dari <InlineMath math="20" />, <InlineMath math="3" /> kali penggandaan sampai <InlineMath math="t=3" /> memberi <InlineMath math="20\to40\to80\to160" />. Saat panen, banyak bakteri <InlineMath math="160" />, yang paling banyak <InlineMath math="200" />. Menurut aturan panen, **semua <InlineMath math="160" /> diambil dan kultur habis**. Kultur yang habis tidak tumbuh lagi, jadi total panen jadwal lama hanya <InlineMath math="160" /> juta sel.
 
-# Jadwal baru
+## Jadwal baru
 
 Panen pertama ada pada <InlineMath math="t=6" />, sesudah <InlineMath math="6" /> kali penggandaan. Jangan lupa **kapasitas tabung dicek pada setiap penggandaan**.
 
@@ -30,13 +44,17 @@ Grafik berikut menumpuk hasil panen kedua jadwal sampai <InlineMath math="t=24" 
   valueLabel="Total panen (juta sel)"
 />
 
-# Selisih kedua jadwal
+Jarak antara kedua garis terus melebar setiap enam jam sampai mencapai puncak pada <InlineMath math="t=24" />.
+
+## Selisih kedua jadwal
+
+Kurangkan total panen jadwal pada informasi dari total panen jadwal baru selama <InlineMath math="24" /> jam.
 
 <BlockMath math="1{.}600-160=1{.}440" />
 
 Hasil ini masuk akal: jadwal lama **menguras kultur pada panen pertama**, sedangkan jadwal baru membiarkan kultur tumbuh sampai tabung penuh sebelum dipanen.
 
-# Mengapa pilihan lain keliru
+## Mengapa pilihan lain keliru
 
 Setiap pilihan lain **salah menghitung salah satu jadwal**.
 
@@ -45,4 +63,6 @@ Setiap pilihan lain **salah menghitung salah satu jadwal**.
 - <InlineMath math="1{.}040" /> muncul kalau panen pada <InlineMath math="t=24" /> tidak dihitung, sehingga jadwal baru hanya <InlineMath math="3\cdot400=1{.}200" />.
 - <InlineMath math="0" /> muncul kalau kedua jadwal dianggap selalu memanen penuh, yaitu <InlineMath math="8\cdot200" /> dan <InlineMath math="4\cdot400" />.
 
-Jadi, total panen jadwal baru lebih banyak <InlineMath math="1{.}440" /> juta sel daripada jadwal pada informasi.
+# Jawaban
+
+**Total panen dengan jadwal baru dikurangi total panen dengan jadwal pada informasi selama <InlineMath math="0\le t\le24" /> adalah <InlineMath math="1{.}440" /> juta sel**.

@@ -13,7 +13,11 @@ Cramer's rule solves a linear system directly from determinants when its coeffic
 
 It expresses each solution component as <Highlight>a ratio of two determinants</Highlight>. For large systems, Gaussian elimination requires much less computation.
 
-## Adjugate Matrix
+## Adjugate and Inverse
+
+The **adjugate matrix** packages every cofactor into a single transposed array so multiplying by <InlineMath math="A" /> yields a scalar multiple of the identity, giving a closed formula for <InlineMath math="A^{-1}" />.
+
+### Adjugate Matrix
 
 The **adjugate matrix** connects the determinant to both the inverse formula and Cramer's rule.
 
@@ -43,7 +47,15 @@ Write each minor determinant as <InlineMath math="c_{ij}" />. The alternating si
 
 Each element is calculated by taking the determinant of the corresponding submatrix, then given a sign based on the checkerboard pattern <InlineMath math="(-1)^{i+j}" />.
 
-Take <InlineMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />. Its adjugate is <InlineMath math="\tilde A=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}" />, and <InlineMath math="\det A=3\cdot2-1\cdot1=5" />. Each row of <InlineMath math="\tilde A" /> is perpendicular to the other column of <InlineMath math="A" />, which is why the product <InlineMath math="\tilde AA" /> has zeros off the diagonal.
+Take a concrete <InlineMath math="2 \times 2" /> matrix along with its adjugate and determinant:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />
+<BlockMath math="\tilde A=\begin{pmatrix}2&-1\\-1&3\end{pmatrix}" />
+<BlockMath math="\det A = 3\cdot2 - 1\cdot1 = 5" />
+</MathContainer>
+
+Each row of <InlineMath math="\tilde A" /> is perpendicular to the other column of <InlineMath math="A" />, which is why the product <InlineMath math="\tilde AA" /> has zeros off the diagonal.
 
 <MathVisual
   title={<>Rows of <InlineMath math="\tilde A" /> against the columns of <InlineMath math="A" /></>}
@@ -73,7 +85,9 @@ Take <InlineMath math="A=\begin{pmatrix}3&1\\1&2\end{pmatrix}" />. Its adjugate 
   }}
 />
 
-## Adjugate Matrix Identity
+Look at the two right angles in the plane: magenta <InlineMath math="r_1" /> stands perpendicular to teal <InlineMath math="a_2" />, and orange <InlineMath math="r_2" /> stands perpendicular to violet <InlineMath math="a_1" />. Because the mismatched dot products vanish while both matched dot products equal <InlineMath math="5" />, multiplying <InlineMath math="\tilde A" /> by <InlineMath math="A" /> produces <InlineMath math="5I" />.
+
+### Adjugate Identity
 
 The adjugate satisfies the **following identity** with the original matrix:
 
@@ -87,7 +101,7 @@ In other words:
 
 A diagonal entry of the product is a **Laplace expansion along the same row**, so it equals the determinant. An off-diagonal entry uses a different row. That expansion is the determinant of a matrix with two equal rows, so it is zero.
 
-## Matrix Inverse Formula
+### Inverse Formula
 
 From this identity, we can derive the **matrix inverse formula** using the adjugate matrix.
 
@@ -126,11 +140,13 @@ Compute each entry of the **numerator matrix**:
   <BlockMath math="= \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I" />
 </MathContainer>
 
-## Solving a Linear System with Determinants
+## Column Replacement Formula
 
-Let <InlineMath math="A \in \mathbb{R}^{n \times n}" /> be an invertible matrix and <InlineMath math="a^1, a^2, \ldots, a^n \in \mathbb{R}^n" /> be the columns of <InlineMath math="A" />. For vector <InlineMath math="b \in \mathbb{R}^n" />, the solution <InlineMath math="x \in \mathbb{R}^n" /> of the linear equation system <InlineMath math="A \cdot x = b" /> is given by:
+Swapping one column of <InlineMath math="A" /> for the right-hand vector <InlineMath math="b" /> isolates a **single unknown** directly as a determinant ratio, and Laplace expansion proves why that shortcut always matches <InlineMath math="A^{-1}b" />.
 
-Write <InlineMath math="A_j(b)" /> for the matrix with column <InlineMath math="j" /> replaced by <InlineMath math="b" />:
+### Determinant Ratio
+
+Let <InlineMath math="A \in \mathbb{R}^{n \times n}" /> be an invertible matrix with columns <InlineMath math="a^1, a^2, \ldots, a^n \in \mathbb{R}^n" />. For any vector <InlineMath math="b \in \mathbb{R}^n" />, write <InlineMath math="A_j(b)" /> for the matrix obtained by replacing column <InlineMath math="j" /> with <InlineMath math="b" />:
 
 <MathContainer>
   <BlockMath math="A_j(b)=(a^1\;\ldots\;a^{j-1}\;b\;a^{j+1}\;\ldots\;a^n)" />
@@ -138,11 +154,20 @@ Write <InlineMath math="A_j(b)" /> for the matrix with column <InlineMath math="
   <BlockMath math="x_j=\frac{\det A_j(b)}{\det A}" />
 </MathContainer>
 
+> Replacing column <InlineMath math="j" /> with the right-hand side shears the base parallelepiped along the remaining columns, so the ratio of signed volumes directly isolates <InlineMath math="x_j" />.
+
 Cramer's formula applies for <InlineMath math="j = 1, 2, \ldots, n" />.
 
-To calculate the <InlineMath math="j" />-th component of solution <InlineMath math="x" />, we **replace the** <InlineMath math="j" />-th column of matrix <InlineMath math="A" /> with vector <InlineMath math="b" />, then calculate the determinant of this modified matrix and divide it by the determinant of the original matrix <InlineMath math="A" />.
+To calculate the <InlineMath math="j" />-th component of solution <InlineMath math="x" />, **replace the** <InlineMath math="j" />-th column of matrix <InlineMath math="A" /> with vector <InlineMath math="b" />, compute the determinant of that modified matrix, and divide by <InlineMath math="\det A" />.
 
-Here is the idea in the plane, for the system <InlineMath math="2x_1+x_2=5" /> and <InlineMath math="x_1+3x_2=5" />. Its columns are <InlineMath math="a^1=(2,1)^T" /> and <InlineMath math="a^2=(1,3)^T" />, with <InlineMath math="b=(5,5)^T" />, so <InlineMath math="x_1=\det A_1(b)/\det A=10/5=2" /> and <InlineMath math="x_2=\det A_2(b)/\det A=5/5=1" />. In the scene, the gray parallelogram spanned by <InlineMath math="a^1" /> and <InlineMath math="a^2" /> has area <InlineMath math="5" />. Replacing <InlineMath math="a^1" /> with <InlineMath math="b" /> gives the magenta parallelogram with area <InlineMath math="10" />. The amber parallelogram spanned by <InlineMath math="2a^1" /> and <InlineMath math="a^2" /> has the same base <InlineMath math="a^2" /> and the same height, so its area is also <InlineMath math="10" />, and that factor <InlineMath math="2" /> is exactly <InlineMath math="x_1" />.
+See the geometry in the plane for <InlineMath math="2x_1+x_2=5" /> and <InlineMath math="x_1+3x_2=5" />, whose columns are <InlineMath math="a^1=(2,1)^T" /> and <InlineMath math="a^2=(1,3)^T" /> with <InlineMath math="b=(5,5)^T" />:
+
+<MathContainer>
+<BlockMath math="x_1 = \frac{\det A_1(b)}{\det A} = \frac{10}{5} = 2" />
+<BlockMath math="x_2 = \frac{\det A_2(b)}{\det A} = \frac{5}{5} = 1" />
+</MathContainer>
+
+In the scene below, the gray parallelogram spanned by <InlineMath math="a^1" /> and <InlineMath math="a^2" /> has area <InlineMath math="5" />. Replacing <InlineMath math="a^1" /> with <InlineMath math="b" /> creates the magenta parallelogram of area <InlineMath math="10" />, matching the amber parallelogram spanned by <InlineMath math="2a^1" /> and <InlineMath math="a^2" />.
 
 <MathVisual
   title={<>Cramer's rule as a ratio of areas</>}
@@ -176,7 +201,9 @@ Here is the idea in the plane, for the system <InlineMath math="2x_1+x_2=5" /> a
   }}
 />
 
-## Proving the Solution Formula
+Because the magenta and amber parallelograms share the same base <InlineMath math="a^2" /> and reach the same perpendicular height, shearing <InlineMath math="2a^1" /> along <InlineMath math="a^2" /> to reach <InlineMath math="b" /> leaves the area fixed at <InlineMath math="10" />. Dividing by the gray base area <InlineMath math="5" /> recovers the stretch factor <InlineMath math="x_1 = 2" />.
+
+### Laplace Proof
 
 The proof of Cramer's rule uses **[Laplace expansion](/en/subjects/ai-ds/linear-methods/laplace-expansion)** and the adjugate identity.
 
@@ -193,7 +220,7 @@ For <InlineMath math="j = 1, \ldots, n" />:
 
 The final equality follows from Laplace expansion along the <InlineMath math="j" />-th column.
 
-## Solving a Three Variable System by Determinants
+## Three Variable Example
 
 Solve the following system by replacing **one column** of <InlineMath math="A" /> at a time:
 
@@ -228,7 +255,7 @@ Check the three numerator determinants by expanding their first rows. Then subst
 <BlockMath math="A\begin{pmatrix}30\\25\\35\end{pmatrix}=\begin{pmatrix}30+25-35\\30-25+35\\-30+25+35\end{pmatrix}=\begin{pmatrix}20\\40\\30\end{pmatrix}=b" />
 </MathContainer>
 
-Each equation of the system is a plane in space. Because <InlineMath math="\det A=-4\neq0" />, the three planes meet in exactly one point, and Cramer's rule puts it at <InlineMath math="x_1=-120/(-4)=30" />, <InlineMath math="x_2=-100/(-4)=25" />, and <InlineMath math="x_3=-140/(-4)=35" />.
+Each equation of the system defines a plane in space. Because <InlineMath math="\det A=-4" /> is nonzero, the three planes meet in exactly one point, and Cramer's rule places it at <InlineMath math="x_1=30" />, <InlineMath math="x_2=25" />, and <InlineMath math="x_3=35" />.
 
 <MathVisual
   title={<>Three planes meet at <InlineMath math="(30,25,35)" /></>}
@@ -252,7 +279,9 @@ Each equation of the system is a plane in space. Because <InlineMath math="\det 
   }}
 />
 
-## Solution Properties for Integer Matrices
+All three colored planes slice cleanly through the single magenta point <InlineMath math="(30,25,35)" /> without becoming parallel or overlapping along a line. Visually, a nonzero determinant guarantees that three planes lock onto one unique crossing in space.
+
+## Integer Matrix Solutions
 
 If <InlineMath math="A \in \mathbb{Z}^{n \times n}" /> is invertible and <InlineMath math="b \in \mathbb{Z}^n" />, then the entries of <InlineMath math="A^{-1}" /> and the solution <InlineMath math="x" /> of <InlineMath math="A \cdot x = b" /> **are rational**. Before reduction, they can all be written over the common denominator <InlineMath math="|\det A|" />. Each reduced denominator therefore divides <InlineMath math="|\det A|" />.
 

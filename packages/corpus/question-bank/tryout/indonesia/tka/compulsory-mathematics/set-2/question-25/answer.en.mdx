@@ -1,12 +1,24 @@
-This is a conditional probability. You already know "both students are from the same club", so **the sample space shrinks** to the same-club pairs only. The grade X column isn't used, because only one grade XI student and one grade XII student are chosen.
+# Given
 
-# All possible pairs
+Grade XI has <InlineMath math="4" /> Robotik, <InlineMath math="6" /> Jurnalistik, and <InlineMath math="2" /> Paduan Suara members. Grade XII has <InlineMath math="5" /> Robotik, <InlineMath math="2" /> Jurnalistik, and <InlineMath math="3" /> Paduan Suara members. One grade XI student and one grade XII student are chosen at random, and **you know both are from the same club**.
 
-One grade XI student is chosen from <InlineMath math="4+6+2=12" /> students and one grade XII student from <InlineMath math="5+2+3=10" /> students. The two choices are independent, so by the multiplication rule **every pair is equally likely**.
+# Asked
+
+The probability that both are Robotik members.
+
+# Solution
+
+> Information you already know shrinks the sample space, so a conditional probability divides by the cases that meet the condition, not by all cases.
+
+This is a conditional probability. You already know both students are from the same club, so **the sample space shrinks** to the same club pairs only. The grade X column isn't used, because only grade XI and XII students are chosen.
+
+## All possible pairs
+
+One grade XI student is chosen from <InlineMath math="12" /> students and one grade XII student from <InlineMath math="10" /> students. The two choices are independent, so by the multiplication rule **every pair is equally likely**.
 
 <BlockMath math="12\cdot10=120\text{ pairs}" />
 
-# Same-club pairs
+## Pairs from the same club
 
 Count same-club pairs club by club, multiplying the number of grade XI and grade XII students in that club. The three clubs don't overlap, so **add the results**.
 
@@ -30,7 +42,9 @@ This chart shows the new sample space. **Only these three bars are left once you
   valueLabel="Number of pairs"
 />
 
-# The conditional probability
+**Robotik alone holds more than half of the same club pairs**, because <InlineMath math="20" /> is more than half of <InlineMath math="38" />.
+
+## The conditional probability
 
 Of the <InlineMath math="38" /> pairs that meet the condition, <InlineMath math="20" /> are Robotik pairs. **The denominator is <InlineMath math="38" />**, not <InlineMath math="120" />.
 
@@ -38,11 +52,13 @@ Of the <InlineMath math="38" /> pairs that meet the condition, <InlineMath math=
 
 That makes sense: Robotik has the most same-club pairs, so its probability is above one half.
 
-# Why the other options are wrong
+## Traps with the denominator and counting pairs
 
 - <InlineMath math="\frac16" /> is <InlineMath math="\frac{20}{120}" />. It divides by all pairs, even though the "same club" condition is already known.
 - <InlineMath math="\frac{19}{60}" /> is <InlineMath math="\frac{38}{120}" />, the probability of the condition itself, not the probability asked for.
-- <InlineMath math="\frac{9}{22}" /> adds student counts, <InlineMath math="\frac{4+5}{9+8+5}" />, as if only one person were chosen. Pairs are counted by **multiplying**, not adding.
-- <InlineMath math="\frac{18}{37}" /> picks any two grade XI or XII students in one club, <InlineMath math="\frac{\binom92}{\binom92+\binom82+\binom52}=\frac{36}{74}" />. The question requires exactly one grade XI student and one grade XII student.
+- <InlineMath math="\frac{9}{22}" /> adds student counts, that is <InlineMath math="9" /> Robotik students out of <InlineMath math="22" /> students in the three clubs, as if only one person were chosen. Pairs are counted by **multiplying**, not adding.
+- <InlineMath math="\frac{18}{37}" /> picks any two grade XI or XII students in one club, so Robotik gets <InlineMath math="36" /> of <InlineMath math="74" /> pairs. The question requires exactly one grade XI student and one grade XII student.
 
-So the probability that both are Robotik members is <InlineMath math="\frac{10}{19}" />.
+# Answer
+
+**The probability that both are Robotik members is <InlineMath math="\frac{10}{19}" />**, that is <InlineMath math="20" /> Robotik pairs out of <InlineMath math="38" /> same club pairs.

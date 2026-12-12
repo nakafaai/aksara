@@ -1,10 +1,20 @@
-You're looking for the first year in which the balance reaches <InlineMath math="135" /> million rupiah. The plan: find what goes in during each phase, write the year-end balance with factors from the table, then check year by year. The deposit changes partway through, and **the matching fund changes too because of its cap**. All amounts below are in millions of rupiah.
+# Given
 
-# Money going in during each phase
+An employee deposits <InlineMath math="\text{Rp}6{,}000{,}000" /> at the start of years <InlineMath math="1" /> to <InlineMath math="3" />, then raises the deposit to <InlineMath math="\text{Rp}12{,}000{,}000" /> from year <InlineMath math="4" /> onward. The **matching fund** adds <InlineMath math="50\%" /> up to <InlineMath math="\text{Rp}4{,}000{,}000" /> per year, and the balance compounds at <InlineMath math="10\%" /> per year using the table. All amounts below are in millions of rupiah.
+
+# Asked
+
+At the end of which year does the pension balance first reach at least <InlineMath math="\text{Rp}135{,}000{,}000" />?
+
+# Solution
+
+> Find the total yearly contribution for each phase after checking the matching cap, then compute year-end balances from the table factors around the one hundred thirty five million threshold.
+
+## Money going in during each phase
 
 In years <InlineMath math="1" /> to <InlineMath math="3" />, a deposit of <InlineMath math="6" /> gets a match of <InlineMath math="3" />, so <InlineMath math="9" /> goes in. From year <InlineMath math="4" />, a deposit of <InlineMath math="12" /> should get <InlineMath math="6" />, but **the cap cuts the match to <InlineMath math="4" />**, so <InlineMath math="16" /> goes in.
 
-# The balance at the end of years seven and eight
+## The balance at the end of years seven and eight
 
 Money paid in at the start of year <InlineMath math="k" /> grows to the end of year <InlineMath math="n" /> by the factor <InlineMath math="(1.1)^{n-k+1}" />. At the end of year <InlineMath math="7" />, the first three deposits have grown <InlineMath math="7" />, <InlineMath math="6" />, and <InlineMath math="5" /> times, and the next four have grown <InlineMath math="4" />, <InlineMath math="3" />, <InlineMath math="2" />, and <InlineMath math="1" /> times.
 
@@ -36,7 +46,9 @@ The chart below draws each year-end balance using the factors from the table. **
   valueLabel="Balance (million rupiah)"
 />
 
-# A year by year check
+The steeper climb from year <InlineMath math="4" /> onward brings the balance close in year <InlineMath math="7" /> (<InlineMath math="129.668" /> million) before decisively clearing the <InlineMath math="135" /> million line in year <InlineMath math="8" />.
+
+## A year by year check
 
 Second route: each year, add the money going in, then multiply by <InlineMath math="1.1" />. The numbers are rounded to two decimal places.
 
@@ -53,11 +65,13 @@ B_8 &\approx (129.66+16)\times1.1\approx160.22
 
 Same result, so **both routes agree**: year <InlineMath math="7" /> is still short and year <InlineMath math="8" /> is enough.
 
-# Traps to avoid
+## Traps to avoid
 
 Other answers show up when **the cap or the growth is forgotten**.
 
-- Without the cap, <InlineMath math="18" /> would go in from year <InlineMath math="4" />, so <InlineMath math="B_7=47.988+18\times5.105=139.878" /> and year <InlineMath math="7" /> would look like the answer.
+- Without the cap, <InlineMath math="18" /> would go in from year <InlineMath math="4" />, adding <InlineMath math="18\times5.105" /> so the year <InlineMath math="7" /> balance reaches <InlineMath math="139.878" /> million and year <InlineMath math="7" /> would look like the answer.
 - Without growth, the balance is just the money paid in, <InlineMath math="27+16(n-3)" />, which only reaches <InlineMath math="135" /> in year <InlineMath math="10" />.
 
-So the pension balance first reaches at least <InlineMath math="\text{Rp}135{,}000{,}000" /> at the end of year <InlineMath math="8" />.
+# Answer
+
+**The pension balance first reaches at least <InlineMath math="\text{Rp}135{,}000{,}000" /> at the end of year <InlineMath math="8" />**.

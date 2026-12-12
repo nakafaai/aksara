@@ -1,15 +1,29 @@
-# Eine Zelle ablesen
+# Gegeben
 
-**Der <InlineMath math="V" />-Achsenabschnitt ist die Quellenspannung, <InlineMath math="1{,}5\text{ V}" />, der <InlineMath math="I" />-Achsenabschnitt der Kurzschlussstrom, also <InlineMath math="r=1{,}5/3{,}0=0{,}50\,\Omega" />**.
+Der Graph von <InlineMath math="V" /> gegen <InlineMath math="I" /> für eine Zelle ist eine Gerade, die **die <InlineMath math="V" />-Achse bei <InlineMath math="1{,}5\text{ V}" /> und die <InlineMath math="I" />-Achse bei <InlineMath math="3{,}0\text{ A}" /> schneidet**. Drei solche Zellen liegen in Reihe an einem Widerstand von <InlineMath math="2{,}0\,\Omega" />, und **eine Zelle ist verkehrt herum eingesetzt**.
 
-# Eine verkehrte Zelle zieht ihre Spannung ab, addiert aber ihren Widerstand
+# Gesucht
 
-**Die verkehrte Zelle arbeitet gegen eine der anderen**, also ist die Gesamtquellenspannung <InlineMath math="1{,}5+1{,}5-1{,}5=1{,}5\text{ V}" />. Ihr Innenwiderstand liegt weiter im Stromweg, also addieren sich alle drei Widerstände.
+Die Stromstärke im Widerstand und die Spannung an ihm.
+
+# Lösung
+
+Stell dir drei Freunde vor, die ein liegengebliebenes Auto schieben, wobei einer aus Versehen von vorn drückt. **Sein Druck hebt den Druck eines Helfers auf**, und trotzdem steht er im Weg. Eine verkehrte Zelle ist wie dieser Freund: Ihre Quellenspannung arbeitet gegen die anderen, doch der Strom muss trotzdem durch sie hindurch.
+
+> Eine verkehrte Zelle nimmt ihre Quellenspannung weg, aber nie ihren Innenwiderstand, denn der Strom fließt weiter durch sie.
+
+## Eine Zelle aus ihrem Graphen ablesen
+
+Die Gerade folgt <InlineMath math="V=E-Ir" />. **Der Schnitt mit der <InlineMath math="V" />-Achse ist die Quellenspannung**, dort fließt kein Strom, und der Schnitt mit der <InlineMath math="I" />-Achse ist der Kurzschlussstrom, dort ist die Klemmenspannung null:
 
 <BlockMath math="\begin{aligned}
-I&=\frac{1{,}5}{2{,}0+3(0{,}50)}=0{,}43\text{ A}\\
-V&=0{,}43\times2{,}0=0{,}86\text{ V}
+E&=1{,}5\text{ V}\\
+r&=\frac{E}{I_{\text{kurz}}}=\frac{1{,}5}{3{,}0}=0{,}50\,\Omega
 \end{aligned}" />
+
+## Drei Zellen mit einer verkehrten
+
+Das Diagramm unten vergleicht die drei Zellen, wenn alle richtig herum stecken und wenn eine verkehrt ist. Achte darauf, welche Balken sich ändern und welche gleich bleiben.
 
 <Chart
   title={<>Die drei Zellen in Reihe</>}
@@ -23,8 +37,20 @@ V&=0{,}43\times2{,}0=0{,}86\text{ V}
   valueLabel="Wert"
 />
 
-# Warum die anderen Antworten falsch sind
+Die Quellenspannung fällt von <InlineMath math="4{,}5\text{ V}" /> auf <InlineMath math="1{,}5\text{ V}" />, weil **die verkehrte Zelle eine der anderen aufhebt**, während der Innenwiderstand bei <InlineMath math="1{,}5\,\Omega" /> bleibt. Setz beide Werte in den Stromkreis ein:
 
-- <InlineMath math="1{,}29\text{ A}" /> **übergeht die verkehrte Zelle und rechnet mit <InlineMath math="4{,}5\text{ V}" />**.
-- <InlineMath math="0{,}50\text{ A}" /> lässt den Innenwiderstand der verkehrten Zelle weg.
-- <InlineMath math="0{,}75\text{ A}" /> übergeht alle Innenwiderstände.
+<BlockMath math="\begin{aligned}
+E_{\text{ges}}&=1{,}5+1{,}5-1{,}5=1{,}5\text{ V}\\
+I&=\frac{E_{\text{ges}}}{R+3r}=\frac{1{,}5}{2{,}0+3(0{,}50)}=0{,}4286\text{ A}\approx0{,}43\text{ A}\\
+V&=IR=0{,}4286\times2{,}0=0{,}857\text{ V}\approx0{,}86\text{ V}
+\end{aligned}" />
+
+## Falsch gezählte Zellen und Widerstände
+
+- <InlineMath math="1{,}29\text{ A}" /> mit <InlineMath math="2{,}57\text{ V}" /> **übergeht die verkehrte Zelle** und rechnet mit <InlineMath math="4{,}5\text{ V}" />.
+- <InlineMath math="0{,}50\text{ A}" /> mit <InlineMath math="1{,}00\text{ V}" /> lässt den Innenwiderstand der verkehrten Zelle weg, als würde das Umdrehen auch ihren Widerstand entfernen.
+- <InlineMath math="0{,}75\text{ A}" /> mit <InlineMath math="1{,}50\text{ V}" /> übergeht alle Innenwiderstände.
+
+# Antwort
+
+Im Widerstand fließt ein Strom von **<InlineMath math="0{,}43\text{ A}" />**, und an ihm liegt eine Spannung von **<InlineMath math="0{,}86\text{ V}" />**.

@@ -1,6 +1,20 @@
-You're looking for the first instalment after which Ani's total interest is **greater than**, not just equal to, a full year of Rencana Tetap interest. Find that limit from Rencana Tetap, write Rencana Menurun's interest for each month, and add it up until the limit is passed.
+# Given
 
-# Rencana Tetap's total interest
+- **Ani's loan** is <InlineMath math="\text{Rp}12{,}000{,}000.00" /> over <InlineMath math="12" /> months with no early payoff, repaying <InlineMath math="\tfrac{1}{12}" /> of the initial principal each month.
+- **Rencana Tetap** charges <InlineMath math="1\%" /> of the initial principal each month across all <InlineMath math="12" /> months.
+- **Rencana Menurun** charges <InlineMath math="2\%" /> of the remaining principal before that month's instalment is paid.
+
+# Asked
+
+After which monthly instalment does Ani's cumulative interest under Rencana Menurun first exceed the full-year interest under Rencana Tetap?
+
+# Solution
+
+> Rencana Menurun starts at double the monthly interest of Rencana Tetap and tapers down, so its cumulative sum ties the yearly benchmark in month nine before passing it.
+
+Find the first instalment after which Ani's total interest is **greater than**, not just equal to, a full year of Rencana Tetap interest. Compute that limit from Rencana Tetap, write Rencana Menurun's interest for each month, and add it up until the limit is passed.
+
+## Total interest of Rencana Tetap
 
 Rencana Tetap always charges <InlineMath math="1\%" /> of the original principal, so **its interest is the same every month**.
 
@@ -9,15 +23,18 @@ Rencana Tetap always charges <InlineMath math="1\%" /> of the original principal
 12\cdot 120{,}000&=1{,}440{,}000
 \end{aligned}" />
 
-# Rencana Menurun's interest each month
+## Monthly interest of Rencana Menurun
 
-The principal part is <InlineMath math="12{,}000{,}000\div 12=1{,}000{,}000" /> each month. Before the instalment of month <InlineMath math="k" /> is paid, <InlineMath math="k-1" /> principal parts are already paid off, so the remaining principal is <InlineMath math="13-k" /> million rupiah. **Interest is charged on what's left before the payment**, so month one's interest is charged on <InlineMath math="12" /> million.
+The principal part is <InlineMath math="1{,}000{,}000" /> rupiah each month. Before the instalment of month <InlineMath math="k" /> is paid, <InlineMath math="k-1" /> principal parts are already paid off, so the remaining principal is <InlineMath math="13-k" /> million rupiah. **Interest is charged on what's left before the payment**, so month one's interest is charged on <InlineMath math="12" /> million.
 
-<BlockMath math="\text{interest in month }k=2\%\cdot (13-k)\cdot 1{,}000{,}000=20{,}000\,(13-k)" />
+<BlockMath math="\begin{aligned}
+\text{monthly principal}&=\frac{12{,}000{,}000}{12}=1{,}000{,}000 \\
+\text{interest in month }k&=2\%\cdot (13-k)\cdot 1{,}000{,}000=20{,}000\,(13-k)
+\end{aligned}" />
 
 The interest goes <InlineMath math="240{,}000" />, <InlineMath math="220{,}000" />, <InlineMath math="200{,}000" />, and so on, dropping by <InlineMath math="20{,}000" /> each month.
 
-# The interest added up to a given month
+## The interest added up to a given month
 
 Those amounts form an arithmetic sequence, so the sum of the first <InlineMath math="k" /> terms is **the number of terms times the average of the first and last term**.
 
@@ -42,15 +59,25 @@ The chart below stacks up Rencana Menurun's interest month by month. **Bar <Inli
   valueLabel="Interest (rupiah)"
 />
 
-# Greater means not equal
+The bars grow by a smaller step each month as the interest drops, so it takes until the tenth instalment to rise strictly above the <InlineMath math="1{,}440{,}000" /> rupiah line.
+
+## Greater means not equal
 
 After the ninth instalment, Ani's total interest is exactly <InlineMath math="1{,}440{,}000" />, **equal to, but not yet greater than**, Rencana Tetap's total. After the tenth instalment it's <InlineMath math="1{,}500{,}000" />, and only now is it greater.
 
-# Checking
+## Checking
 
-Add months one to nine directly: <InlineMath math="240+220+200+180+160+140+120+100+80" /> thousand rupiah. **That direct sum** is <InlineMath math="1{,}440" /> thousand rupiah, the same as the formula. Month ten's interest of <InlineMath math="60" /> thousand brings the total to <InlineMath math="1{,}500" /> thousand.
+Add months one to nine directly, then add month ten's interest of <InlineMath math="60{,}000" /> rupiah.
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+S_9&=240{,}000+220{,}000+200{,}000+180{,}000+160{,}000 \\
+&\quad +140{,}000+120{,}000+100{,}000+80{,}000=1{,}440{,}000 \\
+S_{10}&=1{,}440{,}000+60{,}000=1{,}500{,}000
+\end{aligned}" />
+
+**That direct sum** matches the series formula exactly.
+
+## The wrong options
 
 Each other option comes from **misreading one condition**.
 
@@ -59,4 +86,6 @@ Each other option comes from **misreading one condition**.
 - The twelfth month comes from comparing only the full-year totals, <InlineMath math="1{,}560{,}000" /> and <InlineMath math="1{,}440{,}000" />.
 - "Never" comes from charging interest on the principal left after the payment, which makes a full year's interest only <InlineMath math="1{,}320{,}000" />.
 
-So Ani's total interest first becomes greater after the tenth instalment.
+# Answer
+
+**Ani's total interest first becomes greater than Rencana Tetap's full-year interest after the tenth instalment**.

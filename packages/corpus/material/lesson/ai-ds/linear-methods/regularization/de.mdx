@@ -19,7 +19,7 @@ Die **Singulärwertzerlegung** erklärt die Verstärkung. In der Ausgleichslösu
 
 ## Problem nach Tikhonov
 
-Die Tikhonov-Regularisierung wägt **Datentreue** gegen eine gewählte Vorstellung plausibler Parameter ab:
+Die Tikhonov-Regularisierung wägt **Datentreue** gegen eine gewählte Vorstellung plausibler Parameter ab.
 
 Minimiere für <InlineMath math="\alpha>0" />:
 
@@ -33,7 +33,9 @@ Dabei ist <InlineMath math="x_0" /> ein Referenzwert und <InlineMath math="L" />
 
 Der Strafterm fügt eine ausdrückliche Modellannahme über die Lösung hinzu und kann die numerische Kondition des Optimierungsproblems verbessern. Die Beobachtungsdaten enthalten weiterhin dieselben Informationen.
 
-## Erweitertes Ausgleichsproblem
+> Regularisierung erschafft keine neuen Messdaten. Sie tauscht eine gezielte Schrumpfung Richtung <InlineMath math="x_0" /> gegen deutlich geringere Empfindlichkeit gegenüber winzigen verrauschten Singulärwerten ein.
+
+### Erweitertes Ausgleichsproblem
 
 Das regularisierte Problem lässt sich als folgendes Ausgleichsproblem schreiben:
 
@@ -49,7 +51,7 @@ Diese Normalgleichung hat genau dann eine **eindeutige Lösung**, wenn die folge
 
 Für die gewöhnliche Ridge-Regularisierung mit <InlineMath math="L=I" /> gilt diese Bedingung für jedes <InlineMath math="\alpha>0" />, denn <InlineMath math="A^TA+\alpha^2I" /> ist positiv definit.
 
-## Spektrale Filterung
+### Spektrale Filterung
 
 Für <InlineMath math="L=I" /> und <InlineMath math="x_0=0" /> sei <InlineMath math="A=U\Sigma V^T" />. Dann gilt
 
@@ -76,7 +78,9 @@ Der Faktor <InlineMath math="\phi_i(\alpha)" /> entscheidet, wie viel von Kompon
   chartConfig={{ value: { label: "Filterfaktor", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-## Gerechnetes Sensitivitätsbeispiel
+Sieh dir an, wie stark die Balken abfallen, sobald <InlineMath math="\alpha" /> den Wert <InlineMath math="\sigma_2 = 0{,}1" /> überschreitet. Bei <InlineMath math="\alpha = 0{,}01" /> passiert fast der gesamte schwache Anteil, während bei <InlineMath math="\alpha = 0{,}5" /> nahezu alles gedämpft wird.
+
+### Gerechnetes Sensitivitätsbeispiel
 
 Wir betrachten
 
@@ -105,7 +109,13 @@ Vergleiche den zweiten Parameter vor und nach derselben Datenänderung. Der erst
 
 <BlockMath math="\Delta x_2=\frac{(1/10)(1/100)}{(1/10)^2+(1/5)^2}=\frac{1/1000}{1/20}=\frac1{50}" />
 
-In diesem Beispiel schrumpft jede Komponente für sich: <InlineMath math="x_{\alpha,1}=\frac{1}{1+\alpha^2}" /> und <InlineMath math="x_{\alpha,2}=\frac{0{,}02}{0{,}01+\alpha^2}" />. Folg den magentafarbenen Punkten von <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" /> nach unten: Sobald <InlineMath math="\alpha" /> den Wert <InlineMath math="0{,}1" /> erreicht, ist die zweite Komponente schon auf die Hälfte gefallen, während sich die erste kaum bewegt hat. Das liegt daran, dass <InlineMath math="\sigma_2=0{,}1" /> klein ist, also wird die instabile Richtung zuerst zur Referenz <InlineMath math="x_0=0" /> gezogen. Der gelbe Kreis zeigt die Länge von <InlineMath math="x_{0{,}2}=(25/26,0{,}4)^T" />, so siehst du, wie stark die Strafe die Lösung schon verkürzt hat.
+In diesem Beispiel schrumpft jede Komponente unabhängig gemäß
+
+<BlockMath math="x_{\alpha,1} = \frac{1}{1 + \alpha^2}, \qquad x_{\alpha,2} = \frac{0{,}02}{0{,}01 + \alpha^2}" />
+
+Folge den magentafarbenen Punkten von <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" /> nach unten. Schon bei <InlineMath math="\alpha = 0{,}1" /> fällt die instabile zweite Komponente auf die Hälfte, während sich die erste kaum bewegt.
+
+Der gelbe Kreis markiert die Länge von <InlineMath math="x_{0{,}2}=(25/26,0{,}4)^T" /> und zeigt, wie stark die Strafe die Lösung Richtung <InlineMath math="x_0 = 0" /> verkürzt.
 
 <MathVisual
   title={<>Die Tikhonov-Lösung <InlineMath math="x_\alpha" /> für mehrere Werte von <InlineMath math="\alpha" /></>}
@@ -144,6 +154,8 @@ In diesem Beispiel schrumpft jede Komponente für sich: <InlineMath math="x_{\al
   }}
 />
 
+Verfolge die magentafarbenen Punkte von <InlineMath math="x_{\mathrm{LS}}" /> Richtung <InlineMath math="x_0" />. Zuerst bricht die empfindliche vertikale Komponente stark ein, während die stabile horizontale Komponente nahe <InlineMath math="1" /> bleibt, bis <InlineMath math="\alpha" /> viel größer wird.
+
 ## Wahl des Regularisierungsparameters
 
 Es gibt **keinen universell besten Wert** für <InlineMath math="\alpha" />. Er hängt vom Rauschniveau, von der Parameterskalierung, von der Strafe und vom Zweck des Modells ab.
@@ -157,7 +169,11 @@ Es gibt **keinen universell besten Wert** für <InlineMath math="\alpha" />. Er 
 
 Ein kleines <InlineMath math="\alpha" /> betont die Datentreue und kann Rauschverstärkung bestehen lassen. Ein großes <InlineMath math="\alpha" /> betont die Strafe und kann die Lösung zu stark glätten oder schrumpfen. Auch Parameterspalten und Strafzeilen müssen sinnvoll skaliert sein. Andernfalls lässt sich der Zahlenwert von <InlineMath math="\alpha" /> kaum interpretieren.
 
-Für <InlineMath math="A=\operatorname{diag}(1,0{,}1)" /> und <InlineMath math="b=(1,0{,}2)" /> ist die Lösung <InlineMath math="x_\alpha=\bigl(\tfrac1{1+\alpha^2},\tfrac{0{,}02}{0{,}01+\alpha^2}\bigr)" />. Ein größeres <InlineMath math="\alpha" /> verkleinert <InlineMath math="x_\alpha" /> und vergrößert das Residuum, also tauscht jede Wahl das eine gegen das andere.
+Für dasselbe Diagonalsystem mit <InlineMath math="b=(1,0{,}2)" /> lautet die regularisierte Familie
+
+<BlockMath math="A = \operatorname{diag}(1, 0{,}1), \qquad x_\alpha = \left(\frac{1}{1+\alpha^2}, \frac{0{,}02}{0{,}01+\alpha^2}\right)" />
+
+Ein größeres <InlineMath math="\alpha" /> verkleinert <InlineMath math="x_\alpha" /> und vergrößert das Residuum, sodass jede Wahl beides gegeneinander abwägt.
 
 <ScatterDiagram
   title={<>Residuum gegen Lösungsgröße</>}
@@ -180,15 +196,17 @@ Für <InlineMath math="A=\operatorname{diag}(1,0{,}1)" /> und <InlineMath math="
   ]}
 />
 
+Folge der Kurve von oben links nach unten rechts. Am Knick nahe <InlineMath math="\alpha = 0{,}2" /> erkauft ein kleiner Zuwachs im Residuum einen großen Rückgang der Lösungsnorm, bevor stärkere Strafen die Datenanpassung verschlechtern.
+
 ## Allgemeine Gewichte und Nebenbedingungen
 
-Eine Diagonalmatrix <InlineMath math="L=\operatorname{diag}(\omega_1,\ldots,\omega_n)" /> erzeugt parameterspezifische Strafen:
+Eine diagonale Gewichtsmatrix <InlineMath math="L" /> mit Einträgen <InlineMath math="\omega_1,\ldots,\omega_n" /> erzeugt parameterspezifische Strafen:
 
 <BlockMath math="\|L(x-x_0)\|_2^2=\sum_{i=1}^n\omega_i^2(x_i-x_{0i})^2" />
 
 Ein größeres <InlineMath math="\omega_i" /> bedeutet eine stärkere Schrumpfung in Richtung <InlineMath math="x_{0i}" />. Wähle die Gewichte anhand der Einheiten und konkreter Vorinformationen, etwa der plausiblen Skala jedes Parameters oder einer erwarteten glatten Änderung zwischen benachbarten Parametern. Die Schwierigkeit einer Schätzung reicht als Begründung nicht aus.
 
-Eine Gleichung wie <InlineMath math="x_i=c" /> sollte als **ausdrückliche Gleichungsnebenbedingung** modelliert werden, wenn sie exakt gelten muss. Schranken wie <InlineMath math="l_i\le x_i\le u_i" /> erfordern ein beschränktes Ausgleichsproblem. Eine extrem große Strafe kann eine Gleichung annähern, ersetzt aber keine exakte Nebenbedingung und kann die numerische Skalierung verschlechtern.
+Eine Gleichung wie <InlineMath math="x_i=c" /> sollte als **ausdrückliche Gleichungsnebenbedingung** modelliert werden, wenn sie exakt gelten muss. Zweiseitige Schranken zwischen <InlineMath math="l_i" /> und <InlineMath math="u_i" /> erfordern ein beschränktes Ausgleichsproblem. Eine extrem große Strafe kann eine Gleichung annähern, ersetzt aber keine exakte Nebenbedingung und kann die numerische Skalierung verschlechtern.
 
 ## Das erweiterte System stabil lösen
 

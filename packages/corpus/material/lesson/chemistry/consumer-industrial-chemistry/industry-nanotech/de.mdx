@@ -1,0 +1,120 @@
+export const metadata = {
+  title: "Industriechemie und Nanotechnologie",
+  description:
+    "Wäge Geschwindigkeit und Ausbeute bei der Ammoniaksynthese ab, sieh, warum Nanoteilchen riesige Oberflächen haben, und behandle Industrieabfälle mit grüner Technologie.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Verbraucher- und Industriechemie",
+};
+
+## Die Ammoniaksynthese
+
+Die Großchemie balanciert Reaktionsgeschwindigkeit und Gleichgewichtsausbeute über Katalysatoren und kontrollierte Betriebsbedingungen. Im **Haber-Bosch-Verfahren** reagiert Luftstickstoff umkehrbar mit Wasserstoff an einem Eisenkatalysator zu Ammoniak für Düngemittel und Salpetersäure:
+
+<BlockMath math="\mathrm{N_2(g)} + 3\mathrm{H_2(g)} \rightleftharpoons 2\mathrm{NH_3(g)} \qquad \Delta H = -92\ \text{kJ/mol}" />
+
+Stell unten Reaktordruck und Temperatur ein, um zu erkennen, warum Anlagen nahe <InlineMath math="200\ \text{atm}" /> und <InlineMath math="450\ {}^\circ\text{C}" /> mit ständiger Rückführung nicht umgesetzter Gase arbeiten.
+
+<HaberAmmoniaConverterLab
+  title={<>Haber-Bosch-Ammoniakreaktor und Kreislaufführung</>}
+  description={
+    <>
+      Variiere Temperatur und Druck am Eisenkatalysatorbett, um schnelle Kinetik
+      gegen die exotherme Gleichgewichtsausbeute abzuwägen.
+    </>
+  }
+  pressure={{ min: 50, max: 350, value: 200 }}
+  temperature={{ min: 300, max: 600, value: 450 }}
+  labels={{
+    pressure: "Reaktordruck (atm)",
+    temperature: "Reaktortemperatur (°C)",
+    equilibriumYield: <>Gleichgewichtsausbeute</>,
+    rateNote: <>Reaktionsgeschwindigkeit und Anlagenkompromiss</>,
+    view: "Haber-Bosch-Reaktor mit Eisenkatalysator und Rückführung",
+    parts: {
+      compressor: "Gaskompressor",
+      ironCatalystBed: "Eisenkatalysatorbett",
+      coolingCondenser: "Kühlkondensator",
+      liquidAmmonia: "Flüssigammoniak-Ablauf",
+      recyclePipe: "Rückführungsleitung",
+    },
+  }}
+/>
+
+Höhere Temperatur beschleunigt Teilchenstöße, verschiebt dieses exotherme Gleichgewicht jedoch rückwärts, während hoher Druck die zwei Mol Ammoniak begünstigt, aber die Behälterkosten steigert. Durch Verflüssigen im Kondensator und **Rückführen von unverbrauchtem Stickstoff und Wasserstoff** steigt der Gesamtumsatz über neunzig Prozent.
+
+## Die Bedingungen wählen
+
+Anlagen wählen **einen Kompromiss** von etwa <InlineMath math="200\ \text{atm}" /> und <InlineMath math="450\ {}^\circ\text{C}" /> mit einem Eisenkatalysator. Eine tiefere Temperatur ergäbe im Gleichgewicht mehr Ammoniak, doch die Reaktion liefe viel zu langsam, um die Anlage zu bezahlen.
+
+Bei jedem Durchgang durch den Reaktor werden nur etwa <InlineMath math="15\ \%" /> des Gases zu Ammoniak. **Der Rest geht nicht verloren**, denn er kehrt immer wieder in den Reaktor zurück, bis fast alles reagiert hat.
+
+> Ein Katalysator beschleunigt den Weg ins Gleichgewicht, verschiebt das Gleichgewicht aber nie. Er spart also Zeit und Energie, ohne die Ausbeute zu erhöhen.
+
+## Nanotechnologie
+
+Die **Nanotechnologie** nutzt Strukturen zwischen <InlineMath math="1" /> und <InlineMath math="100\ \text{nm}" />. Vermute niemals, kleinere Teilchen hätten ein kleineres Verhältnis von Oberfläche zu Volumen. Für einen Würfel mit Kantenlänge <InlineMath math="L" /> wächst das Verhältnis umgekehrt proportional zur Größe:
+
+<BlockMath math="\frac{\text{Oberfläche}}{\text{Volumen}} = \frac{6L^2}{L^3} = \frac{6}{L}" />
+
+Verschiebe die Kantenlänge unten von <InlineMath math="100\ \text{nm}" /> auf <InlineMath math="10\ \text{nm}" /> und beobachte, wie sich das Verhältnis verzehnfacht.
+
+<MathVisual
+  title={<>Verhältnis von Oberfläche zu Volumen gegen die Teilchengröße</>}
+  description={
+    <>
+      Für einen Würfel mit Kante <InlineMath math="L" /> in Nanometern gilt{" "}
+      <InlineMath math="\dfrac{6}{L}\ \text{nm}^{-1}" />. Bei{" "}
+      <InlineMath math="L = 10\ \text{nm}" /> liegt der Wert bei{" "}
+      <InlineMath math="0{,}6\ \text{nm}^{-1}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 100 }, y: { min: 0, max: 6.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 1, max: 100, value: 10, step: 1, label: "a" },
+    ],
+    objects: [
+      { id: "ratio", kind: "function", appearance: "primary", formula: "6/x", domain: { min: 1, max: 100 } },
+      { id: "now", kind: "marker", x: "a", y: "6/a", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "surface", formula: "6/a" },
+    ],
+  }}
+  labels={{
+    a: <>Würfelkante <InlineMath math="L" /> (<InlineMath math="\text{nm}" />)</>,
+    surface: <>Fläche/Volumen (<InlineMath math="\text{nm}^{-1}" />)</>,
+  }}
+/>
+
+Mehr freie Oberflächenatome machen Nanopartikel zu schnelleren Katalysatoren und wirksameren UV-Filtern. **Graphen**, eine ein Atom dicke Kohlenstoffschicht, verbindet hohe Festigkeit mit starker elektrischer Leitfähigkeit. Zugleich senkt die **grüne Technologie** Abfall und Energiebedarf durch Abwasserreinigung, erneuerbare Energie und sauberere Produktionswege.
+
+### Zwei Würfel im Vergleich
+
+Vergleiche einen Würfel mit der Kante <InlineMath math="20\ \text{nm}" /> mit einem Würfel der Kante <InlineMath math="2\ \mu\text{m}" />, also <InlineMath math="2000\ \text{nm}" />. Rechne vor dem Teilen **in derselben Einheit**:
+
+<MathContainer>
+<BlockMath math="\frac{6}{20} = 0{,}3\ \text{nm}^{-1}" />
+<BlockMath math="\frac{6}{2000} = 0{,}003\ \text{nm}^{-1}" />
+</MathContainer>
+
+Das Oberflächen-zu-Volumen-Verhältnis des Nanowürfels ist **hundertmal so groß**, passend zu seiner hundertmal kleineren Kante.
+
+### Nanomaterialien nutzen
+
+Sonnencremes enthalten **Nanoteilchen aus Titandioxid und Zinkoxid**, die UV-Strahlung abhalten und trotzdem auf der Haut durchsichtig bleiben. Silbernanoteilchen in Wundauflagen und Lebensmitteldosen töten Bakterien, weil ihre große Oberfläche rasch Silberionen abgibt.
+
+## Grüne Technologie
+
+Grüne Technologie plant Verfahren, die **weniger Abfall erzeugen und den Rest behandeln**. Fabriken gewinnen Lösemittel zurück, nutzen Abwärme erneut und neutralisieren saures Abwasser, bevor es einen Fluss erreicht. Gelöschter Kalk ist dafür eine billige Base:
+
+<BlockMath math="\mathrm{Ca(OH)_2} + \mathrm{H_2SO_4} \rightarrow \mathrm{CaSO_4} + 2\mathrm{H_2O}" />
+
+Das Verhältnis ist eins zu eins, also neutralisieren <InlineMath math="7{,}4\ \text{kg}" /> Calciumhydroxid (<InlineMath math="100\ \text{mol}" /> bei <InlineMath math="74\ \text{g/mol}" />) genau <InlineMath math="100\ \text{mol}" /> Schwefelsäure:
+
+<BlockMath math="m(\mathrm{H_2SO_4}) = 100 \cdot 98 = 9800\ \text{g} = 9{,}8\ \text{kg}" />
+
+Grüne Chemie bevorzugt außerdem Reaktionen mit **hoher Atomökonomie**, bei denen die meisten Atome der Edukte im nützlichen Produkt landen statt im Abfall.

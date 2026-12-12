@@ -77,7 +77,6 @@ bun run deprecations
 bun run security:audit
 bun run names
 bun run jsdocs
-bun run lines
 bun run locales
 bun run points
 bun run workflows
@@ -97,7 +96,7 @@ bun run verify:consumer
   enforces it. Content identities such as lesson, article, curriculum, page,
   and question-bank source folders keep their exact names. `AGENTS.md` lists
   every convention the check allows.
-- Keep handwritten TypeScript modules at or below 300 non-JSDoc lines.
+- Keep handwritten TypeScript modules focused at a target of 300 non-JSDoc lines or less, with the organization-wide hard limit of 500 non-JSDoc lines enforced by `bun run native`. Before splitting a module, identify its Module, Interface, Implementation, Seam, Depth, Leverage, and Locality, and decompose by real capability into deep modules that pass the deletion test rather than cutting files mechanically.
 - Document stable callable declarations with useful JSDoc.
 - Maintain 100% per-file statement, branch, function, and line coverage for
   production modules under `packages/*/src`. Repository and package scripts are

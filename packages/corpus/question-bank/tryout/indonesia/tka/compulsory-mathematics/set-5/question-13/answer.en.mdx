@@ -1,6 +1,18 @@
-# The result of the dilation
+# Given
 
-The question asks for the area of the part of the final triangle that the original triangle doesn't cover. So you need two things: **the area of the final triangle**, and **where the original triangle sits** relative to it.
+Triangle <InlineMath math="ABC" /> has vertices <InlineMath math="A(1,1)" />, <InlineMath math="B(3,1)" />, and <InlineMath math="C(1,4)" />. It is **dilated about <InlineMath math="A" /> with scale factor <InlineMath math="-3" />, then rotated <InlineMath math="180^\circ" /> about <InlineMath math="A" />**, giving triangle <InlineMath math="A''B''C''" />.
+
+# Asked
+
+The area inside triangle <InlineMath math="A''B''C''" /> that triangle <InlineMath math="ABC" /> does not cover.
+
+# Solution
+
+> A negative scale factor and a <InlineMath math="180^\circ" /> rotation about the same centre cancel each other's flip. Before subtracting areas, check where the original triangle sits relative to the final one.
+
+Find the image of each vertex using the vectors from <InlineMath math="A" />. **The area of the final triangle and the position of the original triangle** decide the uncovered area.
+
+## The result of the dilation
 
 A dilation with centre <InlineMath math="A" /> and factor <InlineMath math="-3" /> multiplies every vector from <InlineMath math="A" /> by <InlineMath math="-3" />. The point <InlineMath math="A" /> itself doesn't move:
 
@@ -9,9 +21,9 @@ A dilation with centre <InlineMath math="A" /> and factor <InlineMath math="-3" 
 \vec{AC}=(0,3)&\ \Rightarrow\ -3(0,3)=(0,-9),\quad C'=(1,-8)
 \end{aligned}" />
 
-The minus sign puts triangle <InlineMath math="AB'C'" /> on the opposite side of <InlineMath math="A" />. At this stage it only touches <InlineMath math="ABC" /> at the point <InlineMath math="A" />.
+**The minus sign puts triangle <InlineMath math="AB'C'" /> on the opposite side of <InlineMath math="A" />**. At this stage it only touches <InlineMath math="ABC" /> at the point <InlineMath math="A" />.
 
-# The result of the rotation
+## The result of the rotation
 
 A <InlineMath math="180^\circ" /> rotation about <InlineMath math="A" /> reverses every vector from <InlineMath math="A" />:
 
@@ -66,7 +78,9 @@ This rotation **reverses again the direction that the negative factor reversed**
   }}
 />
 
-# The area you want
+The picture shows that **the final triangle <InlineMath math="AB''C''" /> covers the whole of triangle <InlineMath math="ABC" />**, while the dilation alone lands on the other side of <InlineMath math="A" />.
+
+## The area you want
 
 Triangle <InlineMath math="ABC" /> has a right angle at <InlineMath math="A" /> with legs <InlineMath math="2" /> and <InlineMath math="3" />. Every side is multiplied by <InlineMath math="3" />, so **the area is multiplied by <InlineMath math="3^2=9" />**:
 
@@ -79,11 +93,15 @@ Both triangles share the right angle at <InlineMath math="A" /> with legs pointi
 
 <BlockMath math="27-3=24" />
 
-So the area inside triangle <InlineMath math="A''B''C''" /> not covered by triangle <InlineMath math="ABC" /> is <InlineMath math="24" /> square units.
+## Traps with the negative factor and the area scale
 
-# Why the other options are wrong
+Each other option **misreads where the triangle sits or scales the area wrongly**.
 
 - <InlineMath math="27" /> is the whole area of the final triangle. You get it if you think the factor <InlineMath math="-3" /> leaves the final triangle **on the opposite side** of <InlineMath math="ABC" />, but the <InlineMath math="180^\circ" /> rotation brings it back, so <InlineMath math="ABC" /> is covered.
 - <InlineMath math="6" /> multiplies the area by <InlineMath math="3" />, giving <InlineMath math="9-3" />. Area changes by the square of the scale factor.
 - <InlineMath math="48" /> forgets the <InlineMath math="\frac12" /> in the triangle area: <InlineMath math="6\cdot9-2\cdot3" />.
 - <InlineMath math="78" /> multiplies the area by <InlineMath math="3^3=27" />, giving <InlineMath math="81-3" />. The cube is for volume, not area.
+
+# Answer
+
+**The uncovered area is <InlineMath math="24" /> square units**, which is the <InlineMath math="27" /> of the final triangle minus the <InlineMath math="3" /> of triangle <InlineMath math="ABC" />.

@@ -1,6 +1,18 @@
-Soal ini menghitung banyak panitia <InlineMath math="4" /> orang. Karena kedudukan semua anggota sama, urutan memilih tidak penting, jadi yang dipakai adalah **kombinasi**. Rani tidak ikut, sehingga calon anggota tinggal <InlineMath math="10" /> orang: <InlineMath math="5" /> laki-laki dan <InlineMath math="5" /> perempuan.
+# Diketahui
 
-# Syarat laki-laki dan perempuan
+Kelas berisi <InlineMath math="5" /> siswa laki-laki, termasuk Andi dan Budi, serta <InlineMath math="6" /> siswa perempuan, termasuk Rani. Panitia <InlineMath math="4" /> orang yang berkedudukan sama harus memuat paling sedikit satu laki-laki dan satu perempuan, **tanpa Rani**, dan **tidak memuat Andi dan Budi sekaligus**.
+
+# Ditanyakan
+
+Banyak cara membentuk panitia itu.
+
+# Penyelesaian
+
+> Saat dua larangan dibuang dari total yang sama, cek dulu apakah sebagian kasusnya sudah terbuang oleh larangan pertama, supaya tidak ada yang dibuang dua kali.
+
+Kedudukan semua anggota sama, jadi urutan memilih tidak penting dan yang dipakai adalah **kombinasi**. Rani tidak ikut, sehingga calon anggota tinggal <InlineMath math="10" /> orang, yaitu <InlineMath math="5" /> laki-laki dan <InlineMath math="5" /> perempuan. Terapkan syarat jenis kelamin dulu, lalu syarat Andi dan Budi.
+
+## Syarat laki-laki dan perempuan
 
 Cara paling cepat adalah komplemen: hitung semua panitia dari <InlineMath math="10" /> orang, lalu buang panitia yang **semuanya laki-laki** atau **semuanya perempuan**.
 
@@ -10,7 +22,7 @@ Cara paling cepat adalah komplemen: hitung semua panitia dari <InlineMath math="
 210-5-5&=200
 \end{aligned}" />
 
-# Syarat Andi dan Budi
+## Syarat Andi dan Budi
 
 Dari <InlineMath math="200" /> panitia itu, buang yang memuat Andi dan Budi sekaligus. Kalau keduanya masuk, dua kursi lain diisi dari <InlineMath math="8" /> orang sisanya, yaitu <InlineMath math="3" /> laki-laki dan <InlineMath math="5" /> perempuan.
 
@@ -46,11 +58,13 @@ Diagram berikut merangkum cara pengecekan itu. **Setiap panitia masuk tepat satu
 
 Pada baris pertama, calon tinggal <InlineMath math="3" /> laki-laki dan <InlineMath math="5" /> perempuan, dan panitia semua perempuan harus dibuang. Pada baris kedua, sudah ada satu laki-laki, jadi tiga anggota lain cukup tidak semuanya laki-laki.
 
-# Kenapa pilihan lain salah
+## Jebakan membuang kasus dua kali
 
 - <InlineMath math="172" /> membuang semua <InlineMath math="\binom82=28" /> panitia yang memuat Andi dan Budi. Tiga di antaranya sudah terbuang sebagai panitia semua laki-laki, jadi **terbuang dua kali**.
 - <InlineMath math="180" /> hanya membuang satu kelompok satu jenis kelamin, <InlineMath math="210-5-25" />. Panitia semua laki-laki dan panitia semua perempuan sama-sama dilarang.
 - <InlineMath math="200" /> lupa syarat Andi dan Budi.
 - <InlineMath math="277" /> masih mengikutkan Rani, sehingga calonnya <InlineMath math="11" /> orang.
 
-Jadi, banyak cara membentuk panitia itu adalah <InlineMath math="175" />.
+# Jawaban
+
+**Banyak cara membentuk panitia itu adalah <InlineMath math="175" />**, yaitu <InlineMath math="200" /> panitia campuran dikurangi <InlineMath math="25" /> panitia yang memuat Andi dan Budi sekaligus.

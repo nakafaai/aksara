@@ -1,8 +1,27 @@
+# Diketahui
+
+Seorang pelanggan baru di Kedai Kopi Senja sudah menikmati **<InlineMath math="17" /> cangkir** (termasuk cangkir gratis) dengan **total pembayaran tepat <InlineMath math="\text{Rp}240{.}000{,}00" />**. Harga per cangkir <InlineMath math="\text{Rp}15{.}000{,}00" /> (<InlineMath math="2" /> cap) pada hari Rabu dan <InlineMath math="\text{Rp}20{.}000{,}00" /> (<InlineMath math="1" /> cap) pada hari lain, dengan cangkir gratis otomatis begitu kartu mencapai <InlineMath math="10" /> cap.
+
+# Ditanyakan
+
+Banyak cangkir kopi susu yang dibayar pelanggan itu pada hari Rabu.
+
+# Penyelesaian
+
+> Sisa cap pada kartu tidak boleh negatif sekaligus tidak boleh menumpuk melampaui ambang penukaran otomatis, sehingga kombinasi pembayaran yang sah hanya menyisakan satu nilai.
+
 Kamu mencari banyak cangkir hari Rabu yang dibayar pelanggan itu. Rencananya: daftar dulu semua cara membayar tepat <InlineMath math="\text{Rp}240{.}000" />, lalu buang cara yang **tidak cocok dengan isi kartu**.
 
-# Cara membayar tepat dua ratus empat puluh ribu rupiah
+## Cara membayar tepat dua ratus empat puluh ribu rupiah
 
-Misalkan ia membayar <InlineMath math="w" /> cangkir pada hari Rabu dan <InlineMath math="n" /> cangkir pada hari lain. Dalam ribuan rupiah, <InlineMath math="15w+20n=240" />, sehingga <InlineMath math="3w+4n=48" />. Karena <InlineMath math="4n" /> dan <InlineMath math="48" /> habis dibagi <InlineMath math="4" />, **nilai <InlineMath math="w" /> harus kelipatan <InlineMath math="4" />**. Cangkir gratisnya <InlineMath math="17-w-n" />, dan cap yang terkumpul <InlineMath math="2w+n" />.
+Misalkan ia membayar <InlineMath math="w" /> cangkir pada hari Rabu dan <InlineMath math="n" /> cangkir pada hari lain. Total pembayarannya memenuhi persamaan berikut.
+
+<BlockMath math="\begin{aligned}
+15{.}000w+20{.}000n &= 240{.}000\\
+3w+4n &= 48
+\end{aligned}" />
+
+Karena <InlineMath math="4n" /> dan <InlineMath math="48" /> habis dibagi <InlineMath math="4" />, **nilai <InlineMath math="w" /> harus kelipatan <InlineMath math="4" />**. Cangkir gratisnya <InlineMath math="17-w-n" />, dan cap yang terkumpul <InlineMath math="2w+n" />.
 
 | <InlineMath math="w" /> | <InlineMath math="n" /> | Cangkir gratis | Cap terkumpul | Cap tersisa di kartu |
 | :---: | :---: | :---: | :---: | :---: |
@@ -12,9 +31,11 @@ Misalkan ia membayar <InlineMath math="w" /> cangkir pada hari Rabu dan <InlineM
 | <InlineMath math="12" /> | <InlineMath math="3" /> | <InlineMath math="2" /> | <InlineMath math="27" /> | <InlineMath math="27-20=7" /> |
 | <InlineMath math="16" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="32" /> | <InlineMath math="32-10=22" /> |
 
-# Syarat dari isi kartu
+## Syarat dari isi kartu
 
-Setiap cangkir gratis menghapus <InlineMath math="10" /> cap, jadi cap tersisa tidak mungkin negatif. Tiga baris pertama gugur. Kartu juga tidak dapat menumpuk cap, karena **begitu berisi <InlineMath math="10" /> cap, pesanan berikutnya langsung gratis**. Sebelum pesanan gratis, kartu berisi paling banyak <InlineMath math="9+2=11" /> cap, sehingga cap tersisa tidak mungkin <InlineMath math="22" />. Baris terakhir juga gugur.
+Setiap cangkir gratis menghapus <InlineMath math="10" /> cap, jadi cap tersisa tidak mungkin negatif, sehingga tiga baris pertama gugur.
+
+Kartu juga tidak dapat menumpuk cap, karena **begitu berisi <InlineMath math="10" /> cap, pesanan berikutnya langsung gratis**. Sebelum pesanan gratis, kartu berisi paling banyak <InlineMath math="9+2=11" /> cap, sehingga cap tersisa tidak mungkin <InlineMath math="22" /> dan baris terakhir juga gugur.
 
 Grafik berikut membandingkan cap yang didapat dengan cap yang dipakai pada setiap baris tabel. **Pada tiga baris pertama, batang cap yang dipakai lebih tinggi**, padahal kartu tidak bisa memakai cap yang belum ada.
 
@@ -34,11 +55,13 @@ Hanya baris <InlineMath math="w=12" /> yang cocok. Urutannya memang ada: <Inline
 
 <BlockMath math="12\cdot15{.}000+3\cdot20{.}000=180{.}000+60{.}000=240{.}000" />
 
-# Pilihan yang keliru
+## Pilihan yang keliru
 
 Setiap pilihan lain memenuhi persamaan uangnya, tetapi **gagal pada syarat kartu**.
 
 - <InlineMath math="0" />, <InlineMath math="4" />, dan <InlineMath math="8" /> membutuhkan cangkir gratis lebih banyak daripada yang dapat dibayar oleh capnya.
 - <InlineMath math="16" /> muncul kalau kamu hanya memeriksa bahwa <InlineMath math="32" /> cap cukup untuk <InlineMath math="1" /> cangkir gratis. Dengan <InlineMath math="16" /> cangkir hari Rabu, kartu sudah penuh setelah cangkir kelima, sehingga dalam <InlineMath math="17" /> cangkir pasti ada lebih dari <InlineMath math="1" /> cangkir gratis.
 
-Jadi, pelanggan itu membayar <InlineMath math="12" /> cangkir pada hari Rabu.
+# Jawaban
+
+**Banyak cangkir yang dibayar pelanggan itu pada hari Rabu adalah <InlineMath math="12" /> cangkir**.

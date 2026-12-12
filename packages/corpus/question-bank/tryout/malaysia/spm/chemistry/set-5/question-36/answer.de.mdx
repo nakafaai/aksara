@@ -1,26 +1,52 @@
-# Zurück heißt vom Produkt zum selben Gipfel klettern
+# Gegeben
 
-Der Katalysator senkt den Gipfel auf <InlineMath math="58\text{ kJ mol}^{-1}" /> über den Edukten, und die Produkte liegen <InlineMath math="98\text{ kJ mol}^{-1}" /> darunter. **Die Rückreaktion beginnt bei den Produkten, also klettert sie die ganzen <InlineMath math="58+98" />**. Die freigesetzte Wärme hängt nur davon ab, wie viel Wasserstoffperoxid zerfällt, nicht vom Katalysator.
+Kohlenstoffmonoxid und Stickstoffmonoxid reagieren an Platin und Rhodium, zwei zu zwei, mit **<InlineMath math="\Delta H=-746\text{ kJ}" /> für die Gleichung wie geschrieben**. Die unkatalysierte Aktivierungsenergie der Hinreaktion beträgt <InlineMath math="250\text{ kJ}" />, und **der Katalysator senkt sie um <InlineMath math="60\%" />**. Abgas mit **<InlineMath math="3{,}60\text{ dm}^3" /> Kohlenstoffmonoxid und <InlineMath math="2{,}40\text{ dm}^3" /> Stickstoffmonoxid** bei Raumbedingungen reagiert, bis ein Gas verbraucht ist. Das molare Volumen beträgt <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Gesucht
+
+Die Aktivierungsenergie der Rückreaktion am Katalysator, die frei werdende Wärme und das Volumen Kohlenstoffmonoxid, das unverbraucht austritt.
+
+# Lösung
+
+Denk an einen Wanderweg über einen Hügel hinab in ein tiefes Tal. Ein Tunnel durch den Hügel verkürzt **den Aufstieg auf dem Hinweg**, aber wer wieder hinaus will, muss die ganze Tiefe des Tals und den Rest des Hügels hinaufsteigen.
+
+> Die Aktivierungsenergie der Rückreaktion ist die Barriere der Hinreaktion plus die Tiefe des Energieabfalls, und die Enthalpieänderung einer Gleichung gilt für die darin geschriebenen Stoffmengen.
+
+## Was der Katalysator vom Berg übrig lässt
+
+Senkt man <InlineMath math="250\text{ kJ}" /> um <InlineMath math="60\%" />, bleiben <InlineMath math="100\text{ kJ}" /> zu erklimmen. **Der Rückweg startet bei den Produkten**, die <InlineMath math="746\text{ kJ}" /> tiefer liegen. Das Diagramm zeichnet beide Energieprofile. Vergleich die beiden Gipfel und wo die Produkte enden.
 
 <Chart
-  title={<>Energieprofil des Zerfalls</>}
-  description={<>Bezogen auf die Edukte bei <InlineMath math="0" /> liegt der Gipfel ohne Katalysator bei <InlineMath math="75" />, mit Katalysator bei <InlineMath math="58" />, die Produkte bei <InlineMath math="-98\text{ kJ mol}^{-1}" />.</>}
-  categories={["Edukte", "Übergang", "Produkte"]}
+  title={<>Energieprofil mit und ohne Katalysator</>}
+  description={<>Beide Wege starten bei den Edukten und enden <InlineMath math="746\text{ kJ}" /> tiefer. Der katalysierte Gipfel liegt <InlineMath math="100\text{ kJ}" /> über den Edukten, der Rückweg von den Produkten verlangt also <InlineMath math="846\text{ kJ}" />.</>}
+  categories={["Edukte", "Früh", "Anstieg", "Gipfel", "Nach dem Gipfel", "Abstieg", "Spät", "Auslauf", "Produkte"]}
   series={[
-    { label: "Ohne Katalysator", mark: "line", values: [0, 75, -98] },
-    { label: "Mit Katalysator", mark: "line", values: [0, 58, -98] },
+    { label: "Ohne Katalysator", mark: "line", values: [0, 40, 150, 250, 100, -300, -600, -730, -746] },
+    { label: "Auf Platin und Rhodium", mark: "line", values: [0, 15, 60, 100, -60, -380, -640, -735, -746] },
   ]}
-  valueLabel="Energie (kJ mol⁻¹)"
+  valueLabel="Energie (kJ)"
 />
 
+Der katalysierte Gipfel liegt <InlineMath math="100\text{ kJ}" /> über den Edukten, also braucht der Aufstieg von den Produkten <InlineMath math="846\text{ kJ}" />. **Ein Katalysator senkt beide Richtungen um denselben Betrag**, also sinkt die Rückbarriere genauso wie die Hinbarriere.
+
+## Welches Gas zuerst ausgeht
+
+Das Abgas bringt <InlineMath math="0{,}150\text{ mol}" /> Kohlenstoffmonoxid und <InlineMath math="0{,}100\text{ mol}" /> Stickstoffmonoxid, die eins zu eins reagieren. **Das Stickstoffmonoxid ist zuerst verbraucht**, und die Enthalpieänderung gilt für zwei Mol davon. Die Rechnung unten sammelt Barriere, Wärme und übriges Gas.
+
 <BlockMath math="\begin{aligned}
-E_a(\text{Rück})&=58+98=156\text{ kJ mol}^{-1}\\
-n(\text{H}_2\text{O}_2)&=0{,}100\times2{,}0=0{,}20\text{ mol}\\
-Q&=0{,}20\times98=19{,}6\text{ kJ}
+E_a(\text{Pt})&=0{,}40\times250=100\text{ kJ}\ \Rightarrow\ E_a(\leftarrow)=100+746=846\text{ kJ}\\
+n(\text{NO})&=\tfrac{2{,}40}{24}=0{,}100<n(\text{CO})=\tfrac{3{,}60}{24}=0{,}150\ \Rightarrow\ Q=\tfrac{0{,}100}{2}\times746=37{,}3\text{ kJ}\\
+V(\text{CO})&=(0{,}150-0{,}100)\times24=1{,}20\text{ dm}^3
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Es reagiert nur die Hälfte der geschriebenen Menge, also werden <InlineMath math="37{,}3\text{ kJ}" /> frei. Jedes Stickstoffmonoxid hat ein Kohlenstoffmonoxid mitgenommen, also bleiben <InlineMath math="0{,}0500\text{ mol}" /> oder <InlineMath math="1{,}20\text{ dm}^3" /> Kohlenstoffmonoxid übrig.
 
-- <InlineMath math="17\text{ kJ mol}^{-1}" /> ist, um wie viel der Katalysator den Gipfel senkt, nicht die Aktivierungsenergie der Rückreaktion.
-- <InlineMath math="9{,}8\text{ kJ}" /> halbiert die Wärme, als gehörten <InlineMath math="98\text{ kJ}" /> zu zwei Mol. **Der Wert gilt pro Mol Wasserstoffperoxid**.
-- <InlineMath math="173\text{ kJ mol}^{-1}" /> nimmt den Gipfel ohne Katalysator, doch gefragt ist die katalysierte Reaktion.
+## Zeilen mit falsch gelesener Barriere oder Gleichung
+
+- Die Zeile mit <InlineMath math="996\text{ kJ}" /> nennt die unkatalysierte Rückbarriere, die zum **blanken Auspuffrohr** gehört und nicht zum Katalysator.
+- Die Zeile mit <InlineMath math="74{,}6\text{ kJ}" /> liest die Enthalpieänderung je Mol Stickstoffmonoxid statt je zwei Mol.
+- Die Zeile mit <InlineMath math="2{,}40\text{ dm}^3" /> paart jedes Stickstoffmonoxid mit einem halben Kohlenstoffmonoxid, ein Verhältnis, das die Gleichung nie geschrieben hat.
+
+# Antwort
+
+Die Aktivierungsenergie der Rückreaktion am Katalysator beträgt **<InlineMath math="846\text{ kJ}" />**, es werden **<InlineMath math="37{,}3\text{ kJ}" /> Wärme** frei, und **<InlineMath math="1{,}20\text{ dm}^3" /> Kohlenstoffmonoxid** treten unverbraucht aus.

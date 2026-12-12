@@ -1,6 +1,22 @@
+# Gegeben
+
+Die Folge <InlineMath math="a_1,a_2,a_3,\ldots" /> gehorcht für jede ganze Zahl <InlineMath math="n\ge3" /> der folgenden Regel.
+
+<BlockMath math="a_n=3a_{n-1}-2a_{n-2}" />
+
+Gegeben sind nur **<InlineMath math="a_1=2" /> und <InlineMath math="a_3=11" />**, also musst du das zweite Glied zuerst bestimmen.
+
+# Gesucht
+
+Der Wert der Summe der ersten zehn Glieder der Folge, von <InlineMath math="a_1" /> bis <InlineMath math="a_{10}" />.
+
+# Lösung
+
+> Diese rekursive Regel versteckt eine geometrische Folge in den Differenzen benachbarter Glieder. Sobald du diese Differenzen kennst, ist jedes Glied das Dreifache einer Zweierpotenz minus eins.
+
 Du brauchst die Summe der ersten zehn Glieder, aber das zweite Glied ist nicht gegeben. Der Plan: Bestimme <InlineMath math="a_2" /> aus <InlineMath math="a_3" />, mach aus der Regel der Folge eine Regel für **die Differenz benachbarter Glieder**, stell eine Formel für das <InlineMath math="n" />-te Glied auf und addiere dann.
 
-# Das zweite Glied
+## Das zweite Glied
 
 Die Regel für <InlineMath math="n=3" /> verbindet <InlineMath math="a_3" />, <InlineMath math="a_2" /> und <InlineMath math="a_1" />. **Das zweite Glied ist nicht direkt gegeben**, also löst du diese Gleichung nach <InlineMath math="a_2" /> auf.
 
@@ -10,7 +26,7 @@ a_3 &= 3a_2-2a_1 \\
 a_2 &= 5
 \end{aligned}" />
 
-# Das Muster der Differenzen
+## Das Muster der Differenzen
 
 Zieh auf beiden Seiten der Regel <InlineMath math="a_{n-1}" /> ab.
 
@@ -21,9 +37,9 @@ a_n-a_{n-1} &= 2a_{n-1}-2a_{n-2} \\
 
 Das heißt: **Jede Differenz ist doppelt so groß wie die vorige**. Die erste Differenz ist <InlineMath math="a_2-a_1=3" />, die Differenzen sind also <InlineMath math="3,6,12,24,\ldots" />, eine geometrische Folge mit dem Quotienten <InlineMath math="2" />.
 
-# Eine Formel für jedes Glied
+## Eine Formel für jedes Glied
 
-Das <InlineMath math="n" />-te Glied ist <InlineMath math="a_1" /> plus die ersten <InlineMath math="n-1" /> Differenzen. **Die geometrische Summe** <InlineMath math="1+2+\cdots+2^{m-1}" /> ist <InlineMath math="2^m-1" />.
+Das <InlineMath math="n" />-te Glied ist <InlineMath math="a_1" /> plus die ersten <InlineMath math="n-1" /> Differenzen. **Die Summe der ersten <InlineMath math="m" /> Glieder der geometrischen Folge** <InlineMath math="1,2,4,\ldots" /> ist <InlineMath math="2^m-1" />.
 
 <BlockMath math="\begin{aligned}
 a_n &= 2+3\left(1+2+\cdots+2^{n-2}\right) \\
@@ -44,7 +60,9 @@ Ein Diagramm der ersten zehn Glieder zeigt das Wachstum. Jeder Balken ist **unge
   valueLabel="Wert des Glieds"
 />
 
-# Die Summe von zehn Gliedern
+Schon der letzte Balken allein, <InlineMath math="1{.}535" />, ist mehr als die Hälfte der ganzen Summe, und genau das ist eine der Fallen. Die richtige Summe enthält auch die übrigen neun Balken und liegt deshalb knapp unter dem Doppelten des letzten Balkens.
+
+## Die Summe von zehn Gliedern
 
 Jedes Glied besteht aus einem Teil <InlineMath math="3\cdot 2^{n-1}" /> und **einem Teil <InlineMath math="-1" />, der zehnmal vorkommt**.
 
@@ -54,11 +72,11 @@ Jedes Glied besteht aus einem Teil <InlineMath math="3\cdot 2^{n-1}" /> und **ei
 &= 3{.}069-10=3{.}059
 \end{aligned}" />
 
-# Probe
+## Probe
 
 Schreib die zehn Glieder **mit der ursprünglichen Regel** auf: <InlineMath math="2,5,11,23,47,95,191,383,767,1{.}535" />. Die laufenden Summen sind <InlineMath math="2,7,18,41,88,183,374,757,1{.}524,3{.}059" />, das Ergebnis passt also.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einem falsch erkannten Muster oder einem vergessenen letzten Schritt**.
 
@@ -67,4 +85,6 @@ Jede andere Antwort entsteht aus **einem falsch erkannten Muster oder einem verg
 - <InlineMath math="3{.}069" /> vergisst den Teil <InlineMath math="-1" /> in jedem Glied.
 - <InlineMath math="6{.}131" /> benutzt <InlineMath math="2^{11}-1" /> in der geometrischen Summe, als gäbe es elf Glieder.
 
-Die Summe der ersten zehn Glieder der Folge ist also <InlineMath math="3{.}059" />.
+# Antwort
+
+**Die Summe der ersten zehn Glieder der Folge ist <InlineMath math="3{.}069-10=3{.}059" />**.

@@ -1,6 +1,20 @@
-Setiap pernyataan diuji dengan aturan paketnya sendiri. Pakai waktu per GB yang sama untuk semuanya: <InlineMath math="1\text{ GB}=8{.}000" /> megabit, jadi **<InlineMath math="1\text{ GB}" /> butuh <InlineMath math="200" /> detik pada <InlineMath math="40\text{ Mbps}" /> dan <InlineMath math="1{.}000" /> detik pada <InlineMath math="8\text{ Mbps}" />**.
+# Diketahui
 
-# Mulai tengah malam atau siang hari
+- Paket Kilat menyediakan kuota utama <InlineMath math="100\text{ GB}" /> pada <InlineMath math="40\text{ Mbps}" /> dan turun menjadi <InlineMath math="8\text{ Mbps}" /> saat kuota habis.
+- Jam malam pukul 00.00 sampai 06.00 selalu <InlineMath math="40\text{ Mbps}" /> tanpa memotong kuota utama.
+- Satu Booster berisi **<InlineMath math="20\text{ GB}" /> berkecepatan <InlineMath math="40\text{ Mbps}" /> dan selalu terpakai lebih dulu**, dengan <InlineMath math="1\text{ GB} = 8{.}000" /> megabit.
+
+# Ditanyakan
+
+Nilai kebenaran (Benar atau Salah) dari keempat pernyataan tentang waktu unduh, jam malam, Booster, dan kecepatan rata-rata paket Kilat.
+
+# Penyelesaian
+
+> Pakai konversi waktu per gigabita yang sama untuk menguji setiap skenario secara terpisah sesuai urutan aturan paket.
+
+Kita evaluasi tiap pernyataan memakai patokan konversi yang sama, yaitu <InlineMath math="1\text{ GB} = 8{.}000" /> megabit, sehingga **<InlineMath math="1\text{ GB}" /> memakan <InlineMath math="200" /> detik pada <InlineMath math="40\text{ Mbps}" /> dan <InlineMath math="1{.}000" /> detik pada <InlineMath math="8\text{ Mbps}" />**.
+
+## Mulai tengah malam atau siang hari
 
 Mulai pukul 13.00, hanya <InlineMath math="5\text{ GB}" /> yang cepat, dan **sisanya melambat** karena kuota utama habis. Mulai pukul 00.00, seluruh berkas cepat dan tidak memotong kuota.
 
@@ -23,15 +37,17 @@ Grafik berikut membandingkan lama unduh berkas <InlineMath math="15\text{ GB}" /
   valueLabel="Lama unduh (detik)"
 />
 
-# Berkas besar pada jam malam
+Perbandingan kedua batang menegaskan bahwa **menggeser unduhan ke pukul 00.00 memangkas durasi sebesar <InlineMath math="8{.}000" /> detik**, atau lebih dari <InlineMath math="2" /> jam penuh.
+
+## Berkas besar pada jam malam
 
 Jam malam hanya berlangsung <InlineMath math="6" /> jam, yaitu <InlineMath math="21{.}600" /> detik. Dalam waktu itu, **paling banyak <InlineMath math="21{.}600 : 200 = 108\text{ GB}" />** yang bisa diunduh. Berkas <InlineMath math="120\text{ GB}" /> butuh <InlineMath math="24{.}000" /> detik, jadi <InlineMath math="12\text{ GB}" /> terakhir diunduh sesudah pukul 06.00 dan memotong kuota utama. Pernyataan ini Salah.
 
-# Booster dan kuota utama
+## Booster dan kuota utama
 
 Menurut aturan, **Booster selalu dipakai lebih dulu**. Unduhan <InlineMath math="15\text{ GB}" /> seluruhnya diambil dari Booster yang berisi <InlineMath math="20\text{ GB}" />, sehingga Booster tersisa <InlineMath math="5\text{ GB}" /> dan kuota utama tetap <InlineMath math="10\text{ GB}" />. Angka <InlineMath math="5\text{ GB}" /> muncul kalau kuota utama dianggap terpakai lebih dulu. Pernyataan ini Salah.
 
-# Kecepatan rata-rata
+## Kecepatan rata-rata
 
 Kecepatan rata-rata adalah **data total dibagi waktu total**, bukan rata-rata dari dua kecepatan. Misalkan berkasnya <InlineMath math="2\text{ GB}" />, jadi setiap separuhnya <InlineMath math="1\text{ GB}" />:
 
@@ -42,4 +58,6 @@ Kecepatan rata-rata adalah **data total dibagi waktu total**, bukan rata-rata da
 
 Hasilnya sama untuk ukuran berkas berapa pun, karena data dan waktu sama-sama berlipat. Bagian lambat memakan waktu jauh lebih lama, jadi rata-ratanya dekat ke <InlineMath math="8\text{ Mbps}" />, bukan <InlineMath math="24\text{ Mbps}" />. Pernyataan ini Salah.
 
-Jadi, pernyataan pertama Benar, sedangkan pernyataan kedua, ketiga, dan keempat Salah.
+# Jawaban
+
+Urutan kebenaran keempat pernyataan berturut-turut adalah **Benar, Salah, Salah, Salah**.

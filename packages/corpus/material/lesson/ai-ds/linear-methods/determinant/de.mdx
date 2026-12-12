@@ -7,7 +7,7 @@ export const metadata = {
     subject: "Lineare Methoden der KI",
 };
 
-## Volumenänderung und Orientierung einer linearen Abbildung
+## Volumen und Orientierung
 
 Die Determinante einer quadratischen Matrix misst die <Highlight>orientierte Volumenskalierung</Highlight> ihrer linearen Abbildung. Ihr Betrag gibt den Volumenfaktor an, ihr Vorzeichen zeigt, ob die Orientierung erhalten oder umgekehrt wird.
 
@@ -47,11 +47,11 @@ Der türkisfarbene Einheitswürfel wird durch die folgende Matrix zum orangefarb
 Die Grundkantenlänge wird <InlineMath math="2" />, beide senkrechten Höhen bleiben <InlineMath math="1" />. Das Volumen wächst deshalb von <InlineMath math="1" /> auf <InlineMath math="2" />. Die Länge einer schrägen Kante ist keine senkrechte Höhe.
 
 
-## Drei bestimmende Eigenschaften der Determinante
+## Drei definierende Axiome
 
 Genau eine Determinantenfunktion erfüllt die folgenden **drei Eigenschaften**. Jede Eigenschaft legt ein Verhalten dieser Funktion fest: ihre Reaktion auf eine Zeilenoperation, das Ergebnis bei zwei gleichen Zeilen und den Wert, den die Einheitsmatrix liefern muss. Zusammen bestimmen sie die Determinante vollständig.
 
-### Lineare Eigenschaft in jeder Zeile
+### Multilinearität
 
 Die Determinante ist **in jeder Zeile linear, solange die übrigen Zeilen fest bleiben**. Diese Eigenschaft heißt Multilinearität.
 
@@ -66,7 +66,7 @@ Wenn wir eine Zeile mit einem Skalar multiplizieren:
 <BlockMath math="= \lambda \cdot \det \begin{pmatrix} a_1 \\ \vdots \\ a_i \\ \vdots \\ a_n \end{pmatrix}" />
 </MathContainer>
 
-### Alternierende Eigenschaft
+### Alternierendes Zeichen
 
 Die Determinante ist **alternierend**: Sind zwei Zeilen gleich, ist ihr Wert null.
 
@@ -74,7 +74,7 @@ Die Determinante ist **alternierend**: Sind zwei Zeilen gleich, ist ihr Wert nul
 
 Gleichbedeutend damit kehrt ein Tausch zweier Zeilen das Vorzeichen der Determinante um. Gleiche Zeilen blieben bei einem Tausch unverändert, zugleich müsste die Determinante ihr Vorzeichen wechseln. Daher kann ihr Wert nur null sein.
 
-### Normalisierungseigenschaft
+### Normierung auf eins
 
 Die Determinante wird **normalisiert**, sodass die Determinante der Identitätsmatrix immer <InlineMath math="1" /> ist:
 
@@ -82,7 +82,7 @@ Die Determinante wird **normalisiert**, sodass die Determinante der Identitätsm
 
 Dabei ist <InlineMath math="I" /> die Einheitsmatrix passender Größe. Multilinearität, Alternierung und diese Normierung <Highlight>bestimmen die Determinante eindeutig</Highlight>.
 
-## Matrixoperationen und Determinante
+## Wirkung von Zeilenoperationen
 
 Wenn wir die **gesamte Matrix** mit einem Skalar <InlineMath math="\lambda" /> multiplizieren, trägt jede Zeile einen Faktor zur Determinante bei:
 
@@ -101,7 +101,11 @@ Das Addieren eines Vielfachen einer Zeile zu einer anderen Zeile verändert die 
 <BlockMath math="= \det \begin{pmatrix} \vdots \\ a_j \\ \vdots \\ a_i \\ \vdots \end{pmatrix}" />
 </MathContainer>
 
-In zwei Dimensionen gilt <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. Nimm <InlineMath math="A=I" />: Werden beide Zeilen mit <InlineMath math="\lambda" /> multipliziert, wird das Einheitsquadrat zu einem Quadrat der Seitenlänge <InlineMath math="\lambda" /> mit dem Flächeninhalt <InlineMath math="\lambda^2" />, ein Faktor <InlineMath math="\lambda" /> für jede Zeile.
+In zwei Dimensionen quadriert das Skalieren der gesamten Matrix den Faktor:
+
+<BlockMath math="\det(\lambda A) = \lambda^2 \det A" />
+
+Nimm <InlineMath math="A=I" />: Werden beide Zeilen mit <InlineMath math="\lambda" /> multipliziert, wird das Einheitsquadrat zu einem Quadrat der Seitenlänge <InlineMath math="\lambda" /> mit dem Flächeninhalt <InlineMath math="\lambda^2" />, also ein Faktor <InlineMath math="\lambda" /> für jede Zeile.
 
 <MathVisual
   title={<><InlineMath math="\det(\lambda I)=\lambda^2" /> in der Ebene</>}
@@ -127,7 +131,9 @@ In zwei Dimensionen gilt <InlineMath math="\det(\lambda A)=\lambda^2\det A" />. 
   }}
 />
 
-## Beziehung zur Matrixinvertibilität
+Ziehst du <InlineMath math="\lambda" /> auf <InlineMath math="2" />, wächst das violette Quadrat auf die vierfache Fläche des grauen Einheitsquadrats, während <InlineMath math="\lambda=0{,}5" /> die Fläche auf <InlineMath math="0{,}25" /> schrumpft. Weil jede Zeile ihren eigenen Faktor <InlineMath math="\lambda" /> beisteuert, wächst die Fläche in der Ebene quadratisch.
+
+## Determinante null und Rang
 
 Die Determinante entscheidet, ob eine quadratische Matrix <InlineMath math="A" /> invertierbar ist. Die folgenden Bedingungen sind äquivalent:
 
@@ -143,7 +149,11 @@ Die Determinante entscheidet, ob eine quadratische Matrix <InlineMath math="A" /
 
 Sind die Zeilen linear abhängig, ist eine Zeile eine Linearkombination der übrigen. Die Multilinearität zerlegt die Determinante dann in Terme mit wiederholten Zeilen, die wegen der alternierenden Eigenschaft alle null sind.
 
-Für <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" /> spannen die Spalten <InlineMath math="(1,2)" /> und <InlineMath math="(k,4)" /> ein Parallelogramm mit dem Flächeninhalt <InlineMath math="|4-2k|" /> auf. Bei <InlineMath math="k=2" /> zeigen beide Spalten in dieselbe Richtung, der Flächeninhalt ist <InlineMath math="0" />, und <InlineMath math="A" /> hat keine Inverse.
+Prüfe diesen Zusammenbruch an einer parametrischen <InlineMath math="2 \times 2" />-Matrix:
+
+<BlockMath math="A = \begin{pmatrix} 1 & k \\ 2 & 4 \end{pmatrix}" />
+
+Die Spalten <InlineMath math="(1,2)" /> und <InlineMath math="(k,4)" /> spannen ein Parallelogramm mit dem Flächeninhalt <InlineMath math="|4-2k|" /> auf. Bei <InlineMath math="k=2" /> liegen beide Spalten auf derselben Geraden, die Fläche fällt auf <InlineMath math="0" />, und <InlineMath math="A" /> besitzt keine Inverse.
 
 <MathVisual
   title={<>Die Spalten von <InlineMath math="\begin{pmatrix}1&k\\2&4\end{pmatrix}" /> fallen bei <InlineMath math="k=2" /> zusammen</>}
@@ -170,7 +180,9 @@ Für <InlineMath math="A=\begin{pmatrix}1&k\\2&4\end{pmatrix}" /> spannen die Sp
   }}
 />
 
-## Multiplikationseigenschaften und ähnliche Matrizen
+Zieh <InlineMath math="k" /> sanft über <InlineMath math="2" /> hinweg: Das violette Parallelogramm klappt exakt zu einer Strecke zusammen, sobald die Determinante <InlineMath math="0" /> erreicht. Danach öffnet sich das Parallelogramm mit umgekehrter Orientierung, sodass die Determinante negativ wird.
+
+## Produkte und Ähnlichkeit
 
 Die Determinante eines Matrixprodukts ist gleich dem Produkt der beiden Determinanten:
 
@@ -198,7 +210,7 @@ Verwendet die Gauß-Elimination nur Zeilenadditionen und <InlineMath math="p" />
 
 Wird eine Zeile zusätzlich skaliert, muss dieser Faktor gesondert berücksichtigt werden. Mit klar angegebenen Operationen liefert die Dreiecksform ein praktisches Verfahren zur Determinantenberechnung.
 
-## Häufige Fehler bei der Determinante
+## Warum Summen nicht teilen
 
 Die Determinante ist **im Allgemeinen nicht additiv**. Das folgende Beispiel widerlegt eine Additionsregel.
 

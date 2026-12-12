@@ -1,0 +1,69 @@
+# Diberi
+
+Sebuah penyesuai sesalur kuasa dengan **d.g.e. <InlineMath math="9.0\text{ V}" /> dan rintangan dalam <InlineMath math="10\,\Omega" />** membekalkan panel penggera melalui diod <InlineMath math="D_1" />. Bateri sandaran <InlineMath math="7.5\text{ V}" /> dengan rintangan dalam yang boleh diabaikan membekalkan panel yang sama melalui diod <InlineMath math="D_2" />. Kedua-dua diod menghala ke panel. Diod yang dipincang ke depan mempunyai <InlineMath math="0.70\text{ V}" /> merentasinya, dan panel bertindak sebagai perintang tetap <InlineMath math="40\,\Omega" />.
+
+# Ditanya
+
+Arus melalui panel, arus yang dibekalkan bateri sandaran, dan arus panel terbesar yang membolehkan bateri masih tidak membekalkan apa-apa.
+
+# Penyelesaian
+
+Dua tangki air hujan mengisi satu palung taman melalui injap sehala, dan **injap dari tangki yang lebih rendah hanya terbuka apabila aras palung turun di bawah tangki itu**. Diod ialah injap itu, dan voltan panel ialah aras palung.
+
+> Diod hanya mengalirkan arus apabila bahagian bekalannya lebih daripada <InlineMath math="0.70\text{ V}" /> di atas panel. Teka diod mana yang mengalirkan arus, kemudian semak tekaan itu dengan voltan panel.
+
+## Menguji penyesuai bersendirian
+
+Oleh sebab <InlineMath math="9.0\text{ V}" /> lebih tinggi daripada <InlineMath math="7.5\text{ V}" />, mudah untuk membiarkan penyesuai bekerja bersendirian. **Tekaan itu menetapkan voltan panel** yang perlu dibandingkan dengan aras yang diperlukan <InlineMath math="D_2" />:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{9.0-0.70}{10+40}=0.166\text{ A}\\
+V&=0.166\times40=6.64\text{ V}\\
+V_2&=7.5-0.70=6.80\text{ V}
+\end{aligned}" />
+
+Panel akan berada di bawah aras yang menghidupkan <InlineMath math="D_2" />, jadi **bateri tidak boleh kekal tidak aktif**.
+
+## Arus apabila bateri turut membekal
+
+Bangku kecil di bawah rak yang melendut menanggung sebahagian beban apabila rak turun menyentuhnya. Apabila <InlineMath math="D_2" /> mengalirkan arus, **bateri menahan panel pada <InlineMath math="6.80\text{ V}" />**, dan penyesuai membekalkan apa yang dibenarkan oleh <InlineMath math="10\,\Omega" />nya sendiri:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{6.80}{40}=0.170\text{ A}\\
+I_1&=\frac{9.0-0.70-6.80}{10}=0.150\text{ A},\qquad I_2=0.170-0.150=0.0200\text{ A}
+\end{aligned}" />
+
+## Arus terbesar daripada penyesuai bersendirian
+
+Penunggang basikal yang semakin letih kekal di hadapan pejalan kaki yang tetap hanya selagi dia masih lebih laju. Penyesuai menahan panel pada <InlineMath math="8.30-10I" /> volt, dan **bateri kekal tidak aktif selagi nilai itu sekurang-kurangnya <InlineMath math="6.80\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+8.30-10I&\ge6.80\\
+I&\le0.150\text{ A}
+\end{aligned}" />
+
+Carta di bawah memplot voltan yang boleh ditahan oleh setiap laluan bekalan pada panel melawan arus panel. Cari tempat garis penyesuai turun ke aras bateri.
+
+<Chart
+  title={<>Voltan yang dapat dikekalkan oleh setiap laluan pada panel</>}
+  description={<>Arus panel dalam ampere di sepanjang paksi bawah. Garis penyesuai menurun apabila arusnya bertambah, garis bateri kekal pada <InlineMath math="6.80\text{ V}" />, dan garis panel sendiri naik. Garis penyesuai bertemu garis panel pada <InlineMath math="6.64\text{ V}" />, di bawah aras bateri, jadi bateri turut membekalkan arus dan panel berada pada <InlineMath math="6.80\text{ V}" />. Penyesuai mampu bersendirian hanya di sebelah kiri <InlineMath math="0.150\text{ A}" />.</>}
+  categories={["0.00", "0.05", "0.10", "0.15", "0.20", "0.25"]}
+  series={[
+    { label: "Penyesuai melalui diodnya", mark: "line", values: [8.3, 7.8, 7.3, 6.8, 6.3, 5.8] },
+    { label: "Bateri melalui diodnya", mark: "line", values: [6.8, 6.8, 6.8, 6.8, 6.8, 6.8] },
+    { label: "Voltan yang diperlukan panel", mark: "line", values: [0.0, 2.0, 4.0, 6.0, 8.0, 10.0] },
+  ]}
+  valueLabel="Voltan (V)"
+/>
+
+**Di sebelah kiri <InlineMath math="0.150\text{ A}" /> penyesuai mampu bekerja bersendirian**, dan oleh sebab dua susutan diod saling membatalkan, had itu hanyalah beza <InlineMath math="1.5\text{ V}" /> antara bekalan dibahagi <InlineMath math="10\,\Omega" />.
+
+## Jawapan yang meninggalkan satu diod
+
+- <InlineMath math="0.166\text{ A}" /> tanpa arus daripada bateri ialah tekaan penyesuai sahaja, yang menjadikan panel terlalu rendah untuk memastikan <InlineMath math="D_2" /> kekal mati.
+- <InlineMath math="0.188\text{ A}" />, <InlineMath math="0.108\text{ A}" /> dan <InlineMath math="0.0800\text{ A}" /> meninggalkan <InlineMath math="0.70\text{ V}" /> merentasi <InlineMath math="D_2" />, seolah-olah **diod bateri tidak mengambil apa-apa voltan**.
+- <InlineMath math="0.220\text{ A}" /> bermula daripada <InlineMath math="9.0-6.80" /> dan meninggalkan diod penyesuai sendiri daripada laluannya.
+
+# Jawapan
+
+Panel menarik **<InlineMath math="0.170\text{ A}" />, bateri membekalkan <InlineMath math="0.0200\text{ A}" />, dan panel boleh menarik sehingga <InlineMath math="0.150\text{ A}" /> tanpa bantuan bateri**.

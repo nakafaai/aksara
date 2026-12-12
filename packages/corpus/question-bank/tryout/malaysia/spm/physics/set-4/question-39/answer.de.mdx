@@ -1,6 +1,38 @@
-# Eine Spaltung, alle Kerne, der nutzbare Anteil, dann die Zeit
+# Gegeben
 
-Eine Spaltung setzt <InlineMath math="0{,}20 \times 1{,}66 \times 10^{-27} \times (3{,}0 \times 10^8)^2 = 3{,}0 \times 10^{-11}" /> J frei. Ein Kilogramm enthält <InlineMath math="1000 \div 235 \times 6{,}02 \times 10^{23} = 2{,}56 \times 10^{24}" /> Kerne, setzt also <InlineMath math="7{,}7 \times 10^{13}" /> J frei.
+Jede Spaltung eines Uran-235-Kerns wandelt **<InlineMath math="0{,}20\text{ u}" /> Masse in Energie um**, wobei <InlineMath math="1\text{ u}=1{,}66\times10^{-27}\text{ kg}" />. Ein Mol Uran-235 hat die Masse <InlineMath math="235\text{ g}" /> und enthält <InlineMath math="6{,}02\times10^{23}" /> Kerne. Das Kraftwerk liefert <InlineMath math="1{,}0\text{ GW}" /> elektrische Leistung und wandelt **nur <InlineMath math="30\%" /> der Spaltungsenergie** in elektrische Energie um. Verwende <InlineMath math="c=3{,}0\times10^8\text{ m s}^{-1}" /> in
+
+<BlockMath math="E=mc^2" />
+
+# Gesucht
+
+Wie lange <InlineMath math="1{,}0\text{ kg}" /> Uran-235 das Kraftwerk betreiben kann.
+
+# Lösung
+
+Ein winziger Massenverlust pro Kern klingt nach nichts, doch ein Kilogramm enthält **Billionen mal Billionen Kerne**. Multipliziere die kleine Energie pro Spaltung mit dieser riesigen Zahl, behalte nur den Anteil, der zu Strom wird, und teile durch das Tempo, in dem das Kraftwerk ihn verbraucht.
+
+> Bei der Spaltung verlorene Masse wird über die Masse-Energie-Beziehung zu Energie, also mal dem Quadrat der Lichtgeschwindigkeit. Der Wirkungsgrad des Kraftwerks behält davon nur einen Teil als elektrische Energie.
+
+## Energie aus einer Spaltung
+
+Der Massenverlust von <InlineMath math="0{,}20\text{ u}" /> wird in Kilogramm umgerechnet und dann **mit dem Quadrat der Lichtgeschwindigkeit multipliziert**:
+
+<BlockMath math="\begin{aligned}
+E_1 &= 0{,}20\times1{,}66\times10^{-27}\times(3{,}0\times10^8)^2\\
+&= 2{,}99\times10^{-11}\text{ J}
+\end{aligned}" />
+
+## Energie aus einem Kilogramm
+
+Ein Kilogramm sind <InlineMath math="1000\div235" /> Mol, es enthält also **etwa viermal so viele Kerne wie ein Mol**:
+
+<BlockMath math="\begin{aligned}
+N &= \frac{1000}{235}\times6{,}02\times10^{23}=2{,}56\times10^{24}\\
+E &= 2{,}56\times10^{24}\times2{,}99\times10^{-11}=7{,}65\times10^{13}\text{ J}
+\end{aligned}" />
+
+Das Flussdiagramm unten verbindet die Energie pro Spaltung mit der Zahl der Kerne. Folge beiden Zweigen zur Gesamtenergie und dann weiter bis zur Zeit.
 
 <Mermaid
   title={<>Von einer Spaltung über ein Kilogramm zu Stunden</>}
@@ -14,10 +46,23 @@ Eine Spaltung setzt <InlineMath math="0{,}20 \times 1{,}66 \times 10^{-27} \time
   `}
 />
 
-Nur <InlineMath math="30\%" />, <InlineMath math="2{,}3 \times 10^{13}" /> J, werden zu **elektrischer Energie**. Bei <InlineMath math="1{,}0 \times 10^9" /> W reicht das <InlineMath math="2{,}3 \times 10^4" /> s, etwa <InlineMath math="6{,}4" /> Stunden.
+Von der Gesamtenergie des Kilogramms werden nur <InlineMath math="30\%" /> genutzt, also **wird der größte Teil nie zu Strom**.
 
-# Warum die anderen Antworten falsch sind
+## Die Laufzeit
 
-- Etwa <InlineMath math="21" /> Stunden macht die ganze Spaltungsenergie zu Strom und übersieht den **Wirkungsgrad** von <InlineMath math="30\%" />.
+Nur **der elektrische Anteil** betreibt das Kraftwerk mit <InlineMath math="1{,}0\times10^9\text{ W}" />:
+
+<BlockMath math="\begin{aligned}
+E_{\text{el}} &= 0{,}30\times7{,}65\times10^{13}=2{,}30\times10^{13}\text{ J}\\
+t &= \frac{2{,}30\times10^{13}}{1{,}0\times10^9}=2{,}30\times10^4\text{ s}\approx6{,}4\text{ h}
+\end{aligned}" />
+
+## Antworten ohne Wirkungsgrad oder ohne Molmasse
+
+- Etwa <InlineMath math="21" /> Stunden macht die ganze Spaltungsenergie zu Strom und übersieht **den Wirkungsgrad von <InlineMath math="30\%" />**.
 - Etwa <InlineMath math="71" /> Stunden teilt durch den Wirkungsgrad, als fügten die Verluste Energie hinzu, statt sie zu verschwenden.
-- Etwa <InlineMath math="1500" /> Stunden zählt ein Kilogramm als <InlineMath math="1000" /> Mol und vergisst, dass ein Mol Uran-235 <InlineMath math="235" /> g wiegt.
+- Etwa <InlineMath math="1500" /> Stunden zählt ein Kilogramm als <InlineMath math="1000" /> Mol und vergisst, dass ein Mol Uran-235 die Masse <InlineMath math="235\text{ g}" /> hat.
+
+# Antwort
+
+Ein Kilogramm Uran-235 betreibt das Kraftwerk **etwa <InlineMath math="6{,}4" /> Stunden** lang.

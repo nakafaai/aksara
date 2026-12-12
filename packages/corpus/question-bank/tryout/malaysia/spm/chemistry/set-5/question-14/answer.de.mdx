@@ -1,26 +1,68 @@
-# Die kleinere Stoffmenge bestimmt den Niederschlag, die größere bleibt in Lösung
+# Gegeben
 
-Die Ionen verbinden sich eins zu eins, also **ist das Carbonat, die kleinere Menge, zuerst verbraucht**. Die übrigen <InlineMath math="0{,}0020\text{ mol}" /> Kupfer(II)-Ionen färben das Filtrat blau.
+Natronlauge mit <InlineMath math="0{,}500\text{ mol dm}^{-3}" /> wird in kleinen Portionen zu **<InlineMath math="50{,}0\text{ cm}^3" /> Zinksulfatlösung mit <InlineMath math="0{,}200\text{ mol dm}^{-3}" />** gegeben. Zuerst fällt Zinkhydroxid aus, und **erst wenn jedes Zinkion ausgefallen ist**, löst weitere Lauge den Niederschlag als Zinkationen.
 
-<Chart
-  title={<>Stoffmengen vor und nach dem Mischen</>}
-  description={<>Kupfer(II)-Ionen <InlineMath math="0{,}0200\text{ mol}" />, Carbonationen <InlineMath math="0{,}0180\text{ mol}" />, Niederschlag <InlineMath math="0{,}0180\text{ mol}" />.</>}
-  bars="apart"
-  categories={["Kupfer(II)-Ionen", "Carbonationen", "Niederschlag"]}
-  series={[
-    { label: "Stoffmenge", mark: "bar", values: [0.0200, 0.0180, 0.0180] },
-  ]}
-  valueLabel="Stoffmenge (mol)"
-/>
+- Das Ausfällen braucht zwei Hydroxidionen pro Zinkion, das Auflösen zwei weitere pro Zinkhydroxid.
+- Relative Atommassen: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Zn}=65" />.
+
+# Gesucht
+
+Die größte Masse an Niederschlag, die Masse, die nach <InlineMath math="60{,}0\text{ cm}^3" /> Lauge übrig ist, und das Gesamtvolumen Lauge, das den ganzen Niederschlag gerade auflöst.
+
+# Lösung
+
+Stell dir vor, du füllst einen Sandkasten Eimer für Eimer und schaufelst ihn danach mit denselben Eimern wieder aus. Der Haufen ist **genau im Moment des Wechsels vom Füllen zum Ausschaufeln am größten**, und das Leeren braucht so viele Eimer wie das Füllen.
+
+> Baut ein Reagenz erst einen Niederschlag auf und löst ihn dann wieder, zählt das Gesamtvolumen beide Abschnitte, und jeder Abschnitt hat sein eigenes Stoffmengenverhältnis.
+
+## Den Niederschlag aufbauen
+
+**Jedes Zinkion nimmt zwei Hydroxidionen auf**, also wächst der Feststoff, bis alles Zink ausgefallen ist:
 
 <BlockMath math="\begin{aligned}
-n(\text{Cu}^{2+})&=0{,}0500\times0{,}400=0{,}0200\text{ mol}\\
-n(\text{CO}_3^{2-})&=0{,}0600\times0{,}300=0{,}0180\text{ mol}\\
-m(\text{CuCO}_3)&=0{,}0180\times124=2{,}23\text{ g}
+n(\text{Zn}^{2+})&=0{,}200\times0{,}0500=0{,}0100\text{ mol}\\
+n(\text{OH}^-)&=2\times0{,}0100=0{,}0200\text{ mol}\ \Rightarrow\ V=\frac{0{,}0200}{0{,}500}=40{,}0\text{ cm}^3\\
+m_\text{max}&=0{,}0100\times99=0{,}990\text{ g}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Den Niederschlag wieder lösen
 
-- <InlineMath math="2{,}48\text{ g}" /> rechnet mit den Kupfer(II)-Ionen, obwohl nicht genug Carbonat für alle da ist.
-- Ein farbloses Filtrat bräuchte, dass jedes Kupfer(II)-Ion ausfällt. **Einige bleiben übrig, und die färben die Lösung**.
-- <InlineMath math="2{,}48\text{ g}" /> mit blauem Filtrat widerspricht sich: Fiele alles Kupfer aus, könnte nichts das Filtrat färben.
+<InlineMath math="60{,}0\text{ cm}^3" /> Lauge bringen <InlineMath math="0{,}0300\text{ mol}" /> Hydroxid, also **<InlineMath math="0{,}0100\text{ mol}" /> mehr, als das Ausfällen verbraucht hat**. Die zweite Gleichung braucht zwei Hydroxidionen pro Zinkhydroxid:
+
+<BlockMath math="\begin{aligned}
+n(\text{Zn(OH)}_2)_\text{gelöst}&=\frac{0{,}0300-0{,}0200}{2}=0{,}00500\text{ mol}\\
+m_\text{übrig}&=(0{,}0100-0{,}00500)\times99=0{,}495\text{ g}
+\end{aligned}" />
+
+## Das Gesamtvolumen zählt beide Abschnitte
+
+**Beide Abschnitte schöpfen aus derselben Bürette**, je <InlineMath math="0{,}0200\text{ mol}" /> Hydroxid:
+
+<BlockMath math="\begin{aligned}
+n(\text{OH}^-)_\text{gesamt}&=0{,}0200+2\times0{,}0100=0{,}0400\text{ mol}\\
+V_\text{gesamt}&=\frac{0{,}0400}{0{,}500}=0{,}0800\text{ dm}^3=80{,}0\text{ cm}^3
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Masse des Niederschlags gegen das zugegebene Laugenvolumen. Lies den Gipfel, den Wert bei <InlineMath math="60\text{ cm}^3" /> und den Punkt ab, an dem die Linie null erreicht.
+
+<Chart
+  title={<>Masse des Niederschlags beim Zugeben der Lauge</>}
+  description={<>Die Masse steigt bis <InlineMath math="0{,}990\text{ g}" /> bei <InlineMath math="40{,}0\text{ cm}^3" />, fällt über <InlineMath math="0{,}495\text{ g}" /> bei <InlineMath math="60{,}0\text{ cm}^3" /> zurück und ist bei <InlineMath math="80{,}0\text{ cm}^3" /> verschwunden.</>}
+  categories={["0 cm³", "10 cm³", "20 cm³", "30 cm³", "40 cm³", "50 cm³", "60 cm³", "70 cm³", "80 cm³", "90 cm³", "100 cm³"]}
+  series={[
+    { label: "Zinkhydroxid", mark: "line", values: [0.0, 0.247, 0.495, 0.742, 0.99, 0.743, 0.495, 0.248, 0.0, 0, 0] },
+  ]}
+  valueLabel="Masse (g)"
+/>
+
+Die Linie steigt bis <InlineMath math="0{,}990\text{ g}" /> bei <InlineMath math="40{,}0\text{ cm}^3" />, fällt über <InlineMath math="0{,}495\text{ g}" /> bei <InlineMath math="60{,}0\text{ cm}^3" /> und erreicht bei <InlineMath math="80{,}0\text{ cm}^3" /> null. Anstieg und Abfall brauchen **gleich viel Lauge**.
+
+## Ablesungen mit vermischten Abschnitten
+
+- <InlineMath math="0\text{ g}" /> mit <InlineMath math="60{,}0\text{ cm}^3" /> lässt ein Hydroxidion jedes Zinkhydroxid lösen, sodass **der Kolben zu früh klar wird**.
+- <InlineMath math="0{,}743\text{ g}" /> liest vier Hydroxidionen aus der Zinkatformel, obwohl zwei davon schon im Niederschlag steckten.
+- <InlineMath math="40{,}0\text{ cm}^3" /> nennt das Volumen am Gipfel, wo der Niederschlag **am größten und noch nicht weg** ist.
+
+# Antwort
+
+Der Niederschlag erreicht höchstens **<InlineMath math="0{,}990\text{ g}" />**, nach <InlineMath math="60{,}0\text{ cm}^3" /> Lauge sind noch **<InlineMath math="0{,}495\text{ g}" />** übrig, und insgesamt **<InlineMath math="80{,}0\text{ cm}^3" />** Lauge lösen alles gerade auf.

@@ -1,6 +1,20 @@
-The question asks for the image of point <InlineMath math="C" />. Two things are still unknown: **where <InlineMath math="C" /> itself is**, and the values of <InlineMath math="a" /> and <InlineMath math="b" />. Find both first, then map <InlineMath math="C" />.
+# Given
 
-# Where point C is
+Triangle <InlineMath math="ABC" /> has a right angle at <InlineMath math="C" />, with <InlineMath math="A(-2,1)" /> and <InlineMath math="B(8,1)" />. The point <InlineMath math="C" /> lies on the line <InlineMath math="x=6" /> and **is below the line <InlineMath math="AB" />**.
+
+The triangle is reflected in the line <InlineMath math="x=a" />, then the result is reflected in the line <InlineMath math="y=b" />. After both reflections, the image of <InlineMath math="A" /> lands exactly on <InlineMath math="B" />.
+
+# Asked
+
+The image of <InlineMath math="C" /> after both reflections.
+
+# Solution
+
+> Two reflections in perpendicular lines always equal a half turn about the point where the lines cross, so you only need to find that centre.
+
+Two things are still unknown, **where <InlineMath math="C" /> itself is** and the values of <InlineMath math="a" /> and <InlineMath math="b" />. Find both first, then map <InlineMath math="C" />.
+
+## Where point C is
 
 Point <InlineMath math="C" /> lies on the line <InlineMath math="x=6" />, so write it as <InlineMath math="C(6,y)" />. The right angle is at <InlineMath math="C" />, so the hypotenuse is <InlineMath math="AB=10" />. **Use Pythagoras**, <InlineMath math="AC^2+BC^2=AB^2" />:
 
@@ -14,7 +28,7 @@ BC^2&=(6-8)^2+(y-1)^2=4+(y-1)^2 \\
 
 So <InlineMath math="y-1=4" /> or <InlineMath math="y-1=-4" />, which gives <InlineMath math="y=5" /> or <InlineMath math="y=-3" />. Two points make a right angle: <InlineMath math="(6,5)" /> and <InlineMath math="(6,-3)" />. Line <InlineMath math="AB" /> is <InlineMath math="y=1" />, and the question says <InlineMath math="C" /> is below it. So <InlineMath math="C(6,-3)" />.
 
-# The mirror lines from A going to B
+## The mirror lines from A going to B
 
 Reflecting in <InlineMath math="x=a" /> turns <InlineMath math="x" /> into <InlineMath math="2a-x" /> and keeps <InlineMath math="y" />. Reflecting in <InlineMath math="y=b" /> turns <InlineMath math="y" /> into <InlineMath math="2b-y" /> and keeps <InlineMath math="x" />. Doing them one after the other:
 
@@ -29,13 +43,17 @@ That's the same as a **<InlineMath math="180^\circ" /> rotation about <InlineMat
 
 The centre of the rotation is <InlineMath math="(3,1)" />, exactly the midpoint of <InlineMath math="AB" />.
 
-# The image of point C
+## The image of point C
 
 Put <InlineMath math="C(6,-3)" /> into <InlineMath math="(2a-x,\ 2b-y)" /> with <InlineMath math="a=3" /> and <InlineMath math="b=1" />:
 
 <BlockMath math="C''=(6-6,\ 2-(-3))=(0,5)" />
 
-Check it with a picture. A half turn about the midpoint of <InlineMath math="AB" /> swaps <InlineMath math="A" /> and <InlineMath math="B" />, so <InlineMath math="ACBC''" /> is a parallelogram. Its angle at <InlineMath math="C" /> is a right angle, so it's a **rectangle**, and <InlineMath math="C''=A+B-C=(-2+8-6,\ 1+1+3)=(0,5)" />. Same answer.
+Check it with a picture. A half turn about the midpoint of <InlineMath math="AB" /> swaps <InlineMath math="A" /> and <InlineMath math="B" />, so <InlineMath math="ACBC''" /> is a parallelogram. Its angle at <InlineMath math="C" /> is a right angle, so it's a **rectangle**, so you can compute the fourth corner directly.
+
+<BlockMath math="C''=A+B-C=(-2+8-6,\ 1+1+3)=(0,5)" />
+
+Same answer.
 
 <MathVisual
   title={<>Triangle <InlineMath math="ABC" /> and its image</>}
@@ -80,11 +98,15 @@ Check it with a picture. A half turn about the midpoint of <InlineMath math="AB"
   }}
 />
 
-So the image of point <InlineMath math="C" /> after both reflections is <InlineMath math="(0,5)" />.
+**The image of <InlineMath math="C" /> is the fourth corner of the rectangle <InlineMath math="ACBC''" />**, that is <InlineMath math="(0,5)" />, opposite <InlineMath math="C" /> across <InlineMath math="M(3,1)" />.
 
-# Why the other options are wrong
+## Traps with where C is and the reflection rule
 
 - <InlineMath math="(0,-3)" /> can come from two slips. You used <InlineMath math="C(6,5)" />, which is above <InlineMath math="AB" />, or you stopped after the first reflection in <InlineMath math="x=3" />. **You need both the below-<InlineMath math="AB" /> condition and the second reflection**.
 - <InlineMath math="(-1,-2)" /> treats the two reflections as a <InlineMath math="90^\circ" /> clockwise rotation about <InlineMath math="(3,1)" />. Reflections in two perpendicular lines give a rotation through twice the angle between them, <InlineMath math="2\cdot90^\circ=180^\circ" />.
 - <InlineMath math="(4,5)" /> comes from a sign slip when finding <InlineMath math="a" />. The equation is <InlineMath math="2a-(-2)=8" />, so <InlineMath math="2a+2=8" /> and <InlineMath math="a=3" />, not <InlineMath math="2a-2=8" />, which gives <InlineMath math="a=5" />.
 - <InlineMath math="(12,-1)" /> adds <InlineMath math="(2a,2b)=(6,2)" /> to the coordinates of <InlineMath math="C" />. The correct rule is <InlineMath math="(2a-x,\ 2b-y)" />: you subtract the coordinates of <InlineMath math="C" /> from <InlineMath math="2a" /> and <InlineMath math="2b" />, you don't add them.
+
+# Answer
+
+**The image of <InlineMath math="C" /> after both reflections is <InlineMath math="(0,5)" />**, with <InlineMath math="C(6,-3)" /> and the half turn centred at <InlineMath math="(3,1)" />.

@@ -1,6 +1,18 @@
-Kita mencari banyak kantong terkecil agar sisa ikan pada akhir bulan keenam cukup. Rencananya: hitung dari belakang. Cari dulu banyak ikan yang harus tersisa setelah penjualan, lalu banyak ikan hidup yang dibutuhkan pada akhir bulan keempat, lalu banyak benih, dan terakhir **bulatkan ke atas menjadi kantong utuh**.
+# Diketahui
 
-# Bagian ikan yang bertahan dari bulan keempat ke bulan keenam
+Benih lele dijual per kantong berisi **<InlineMath math="500" /> ekor** dengan tingkat kelangsungan hidup mengikuti tabel (<InlineMath math="76\%" /> hidup pada akhir bulan keempat dan <InlineMath math="70\%" /> pada akhir bulan keenam). Pada akhir bulan keempat, pembudidaya menjual **<InlineMath math="1{.}520" /> ekor** secara acak tanpa mengubah peluang hidup ikan yang tersisa, dan pada akhir bulan keenam ia ingin masih memiliki minimal **<InlineMath math="2{.}800" /> ekor**.
+
+# Ditanyakan
+
+Jumlah kantong benih paling sedikit yang harus ditebar pada awal musim.
+
+# Penyelesaian
+
+> Hitung mundur dari target akhir bulan keenam dengan rasio kelangsungan hidup bersyarat antara bulan keempat dan keenam, bukan tujuh puluh persen langsung dari sisa ikan.
+
+Kita tentukan dulu banyak ikan yang harus tersisa sesudah penjualan, tambahkan ikan yang dijual untuk mendapatkan kebutuhan akhir bulan keempat, lalu **bulatkan ke atas menjadi kantong utuh**.
+
+## Bagian ikan yang bertahan dari bulan keempat ke bulan keenam
 
 Persentase di tabel dihitung dari benih. Dari akhir bulan keempat ke akhir bulan keenam, ikan hidup turun dari <InlineMath math="76\%" /> menjadi <InlineMath math="70\%" /> benih. Artinya, dari setiap <InlineMath math="76" /> ikan yang hidup pada akhir bulan keempat, <InlineMath math="70" /> ekor masih hidup pada akhir bulan keenam:
 
@@ -8,7 +20,7 @@ Persentase di tabel dihitung dari benih. Dari akhir bulan keempat ke akhir bulan
 
 Penjualan tidak mengubah peluang hidup ikan lain, jadi **bagian ini berlaku untuk ikan yang tersisa** setelah penjualan. Bagian ini bukan <InlineMath math="70\%" /> dari sisa ikan, karena <InlineMath math="70\%" /> dihitung dari benih awal.
 
-# Banyak ikan yang dibutuhkan pada akhir bulan keempat
+## Banyak ikan yang dibutuhkan pada akhir bulan keempat
 
 Misalkan <InlineMath math="S" /> adalah sisa ikan setelah penjualan. Sisa itu harus cukup untuk menghasilkan <InlineMath math="2{.}800" /> ekor:
 
@@ -19,7 +31,7 @@ S &\ge 2{.}800\times\frac{38}{35}=3{.}040
 
 Sebelum penjualan, **ikan yang dijual harus ditambahkan kembali**, jadi ikan hidup harus paling sedikit <InlineMath math="3{.}040+1{.}520=4{.}560" /> ekor.
 
-# Banyak benih dan banyak kantong
+## Banyak benih dan banyak kantong
 
 Ikan hidup pada akhir bulan keempat adalah <InlineMath math="76\%" /> dari benih <InlineMath math="N" />:
 
@@ -30,7 +42,7 @@ N &\ge 6{.}000
 
 Satu kantong berisi <InlineMath math="500" /> ekor, jadi dibutuhkan paling sedikit <InlineMath math="6{.}000\div500=12" /> kantong. Hasil baginya kebetulan bulat, tetapi **kantong harus utuh**, jadi kalau hasilnya pecahan pun tetap dibulatkan ke atas.
 
-# Memeriksa dua kemungkinan terdekat
+## Memeriksa dua kemungkinan terdekat
 
 Cek dengan <InlineMath math="12" /> kantong dan <InlineMath math="11" /> kantong:
 
@@ -55,6 +67,10 @@ Grafik berikut mengikuti banyak ikan dari kedua pilihan itu. **Garis <InlineMath
   valueLabel="Banyak ikan"
 />
 
+Grafik menegaskan batas minimumnya: kurva <InlineMath math="12" /> kantong menyentuh garis target <InlineMath math="2{.}800" /> ekor tepat pada bulan keenam, sedangkan kurva <InlineMath math="11" /> kantong sudah turun di bawah target segera sesudah penjualan bulan keempat.
+
 Kesalahan yang sering muncul: memakai <InlineMath math="70\%" /> dari sisa ikan memberi <InlineMath math="15" /> kantong, menganggap banyak ikan yang mati tetap <InlineMath math="6\%" /> dari benih memberi <InlineMath math="13" /> kantong, dan melupakan penjualan memberi <InlineMath math="8" /> kantong.
 
-Jadi, pembudidaya harus menebar paling sedikit <InlineMath math="12" /> kantong benih.
+# Jawaban
+
+Pembudidaya harus menebar paling sedikit **<InlineMath math="12" /> kantong benih**.

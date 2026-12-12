@@ -1,27 +1,69 @@
-# Each magnesium atom ends in one of two products, so set up two equations
+# Given
 
-If every atom became the oxide, the product would weigh <InlineMath math="1.20\text{ g}" />, and if every atom became the nitride, <InlineMath math="1.00\text{ g}" />. **The measured mass sits between, and where it sits tells the split**. Let <InlineMath math="x" /> moles of magnesium form the oxide and <InlineMath math="y" /> moles form the nitride.
+An orange-red lead oxide is heated in dry hydrogen **until only lead is left**, and the water formed is carried out of the tube.
 
-<Chart
-  title={<>Mass of product from <InlineMath math="0.72\text{ g}" /> of magnesium</>}
-  description={<>All oxide would give <InlineMath math="1.20\text{ g}" />, all nitride <InlineMath math="1.00\text{ g}" />, and the measured product is <InlineMath math="1.16\text{ g}" />.</>}
-  bars="apart"
-  categories={["All oxide", "Measured", "All nitride"]}
-  series={[
-    { label: "Mass", mark: "bar", values: [1.20, 1.16, 1.00] },
-  ]}
-  valueLabel="Mass (g)"
-/>
+- Empty tube <InlineMath math="25.40\text{ g}" />, tube and oxide <InlineMath math="32.25\text{ g}" />, tube and lead <InlineMath math="31.61\text{ g}" />.
+- **The oxide contains only lead(II) and lead(IV) ions**.
+- Relative atomic masses: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{O}=16" />, <InlineMath math="\text{Pb}=207" />.
+
+# Asked
+
+The empirical formula of the oxide, the mass of water formed, and the fraction of the lead ions that are lead(IV).
+
+# Solution
+
+Picture weighing a school bag, then weighing it again after you take out your water bottle. **The difference is the bottle**, even though you never weighed it on its own. The tube works like that bag, and the oxygen is the bottle.
+
+> The positive charges of the metal ions must exactly balance the negative charges of the oxide ions, whatever mix of oxidation states the metal uses.
+
+## Masses from the table
+
+Subtract **the empty tube from each reading** to get the oxide and the lead, then compare moles:
 
 <BlockMath math="\begin{aligned}
-n(\text{Mg})&=\tfrac{0.72}{24}=0.030\text{ mol}\\
-40x+\tfrac{100}{3}y&=1.16,\quad x+y=0.030\\
-y&=0.0060\text{ mol Mg}\Rightarrow\tfrac{0.0060}{0.030}=20\%\\
-m(\text{Mg}_3\text{N}_2)&=\tfrac{0.0060}{3}\times100=0.20\text{ g}
+m(\text{oxide})&=32.25-25.40=6.85\text{ g}\\
+m(\text{Pb})&=31.61-25.40=6.21\text{ g},\quad m(\text{O})=6.85-6.21=0.640\text{ g}\\
+\text{Pb}:\text{O}&=\frac{6.21}{207}:\frac{0.640}{16}=0.0300:0.0400=3:4\ \Rightarrow\ \text{Pb}_3\text{O}_4
 \end{aligned}" />
 
-# Why the other options are wrong
+## Each oxygen leaves as one water molecule
 
-- <InlineMath math="3.3\%" /> treats the missing <InlineMath math="0.04\text{ g}" /> as the nitride, but the nitride's own mass is not the shortfall.
-- <InlineMath math="0.60\text{ g}" /> forgets that one formula unit of nitride holds three magnesium atoms.
-- <InlineMath math="6.7\%" /> compares formula units of nitride, <InlineMath math="0.0020\text{ mol}" />, with magnesium atoms. **Count magnesium atoms on both sides**.
+**One oxygen atom ends up in one water molecule**, so the water has the moles of the oxygen atoms but the mass of whole molecules:
+
+<BlockMath math="\begin{aligned}
+n(\text{H}_2\text{O})&=n(\text{O})=0.0400\text{ mol}\\
+m(\text{H}_2\text{O})&=0.0400\times18=0.720\text{ g}
+\end{aligned}" />
+
+The tube loses only <InlineMath math="0.640\text{ g}" />, the oxygen, while the water carried away also holds hydrogen from the gas stream.
+
+## Sharing the charge over three lead ions
+
+Four oxide ions carry a charge of <InlineMath math="8-" />, so the three lead ions must share <InlineMath math="8+" />. Let **<InlineMath math="x" /> be the number of lead(IV) ions** in one formula unit:
+
+<BlockMath math="4x+2(3-x)=8\ \Rightarrow\ x=1\ \Rightarrow\ \frac{x}{3}=\frac{1}{3}" />
+
+The chart below sets the amounts in the sample side by side. Compare the lead(IV) bar with the bar for all the lead atoms.
+
+<Chart
+  title={<>Lead and oxygen in the sample</>}
+  description={<>Amounts in millimoles: <InlineMath math="30" /> lead and <InlineMath math="40" /> oxygen, and the lead splits into <InlineMath math="20" /> lead(II) and <InlineMath math="10" /> lead(IV) ions.</>}
+  bars="apart"
+  categories={["Lead atoms", "Oxygen atoms", "Lead(II) ions", "Lead(IV) ions"]}
+  series={[
+    { label: "Amount (mmol)", mark: "bar", values: [30, 40, 20, 10] },
+  ]}
+  valueLabel="Amount (mmol)"
+/>
+
+The lead(IV) bar is a third of the lead bar, so **one lead ion in three is lead(IV)**. That matches red lead written as <InlineMath math="2\text{PbO}\cdot\text{PbO}_2" />.
+
+## Slips with the tube and the charges
+
+- <InlineMath math="0.640\text{ g}" /> of water is really the oxygen removed and forgets **the hydrogen in each water molecule**.
+- <InlineMath math="1.44\text{ g}" /> treats <InlineMath math="0.0400" /> as moles of <InlineMath math="\text{O}_2" /> molecules and so doubles the water.
+- <InlineMath math="\tfrac{2}{3}" /> swaps the charges, which gives <InlineMath math="10+" /> on three lead ions, **too much positive charge** for four oxide ions.
+
+# Answer
+
+The oxide is **<InlineMath math="\text{Pb}_3\text{O}_4" />**, **<InlineMath math="0.720\text{ g}" /> of water** forms, and **one third** of the lead ions are lead(IV).

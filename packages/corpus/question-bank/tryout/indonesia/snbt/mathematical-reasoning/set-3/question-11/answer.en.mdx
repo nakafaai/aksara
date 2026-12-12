@@ -1,12 +1,26 @@
-You're looking for the smallest starting population that never runs out. Surviving the first harvest isn't enough: **the population has to survive every harvest after that too**. The plan: find the rule for one <InlineMath math="3" />-hour cycle, then find when the population grows from one cycle to the next.
+# Given
 
-# The rule for one cycle
+- **The starting population** is a whole number of million cells, doubling every hour up to the tank's <InlineMath math="960" /> million cell limit.
+- **Harvest every <InlineMath math="3" /> hours** removes <InlineMath math="200" /> million cells right after doubling at <InlineMath math="t=3, 6, 9, \ldots" />.
+- **Extinction rule**: if at most <InlineMath math="200" /> million cells remain at harvest time, all are removed and the culture ends.
+
+# Asked
+
+What is the smallest whole-number starting population in million cells so the culture in the tank never runs out?
+
+# Solution
+
+> For the culture to survive indefinitely, the count after one three-hour cycle must exceed where it started, not merely stay positive after the first harvest.
+
+Surviving the first harvest isn't enough: **the population has to survive every harvest after that too**. Find the rule for one <InlineMath math="3" />-hour cycle, then find when the population grows from one cycle to the next.
+
+## The rule for one cycle
 
 While the tank isn't full, the population <InlineMath math="P" /> doubles <InlineMath math="3" /> times before the harvest, so it becomes <InlineMath math="8P" />. If <InlineMath math="8P>200" />, the harvest **takes exactly <InlineMath math="200" /> and leaves the rest**.
 
 <BlockMath math="P_{\text{new}} = 8P-200" />
 
-# When the population grows
+## When the population grows
 
 The population grows from cycle to cycle when <InlineMath math="P_{\text{new}}>P" />. **This is the deciding condition**, because a population that shrinks keeps shrinking until it runs out.
 
@@ -18,7 +32,7 @@ P &> \tfrac{200}{7}
 
 The value <InlineMath math="\tfrac{200}{7}" /> lies between <InlineMath math="28" /> and <InlineMath math="29" />, so the smallest whole number that works is <InlineMath math="29" />.
 
-# Check both sides of the boundary
+## Check both sides of the boundary
 
 Try <InlineMath math="28" />, just below the boundary.
 
@@ -52,8 +66,12 @@ The chart below follows the population after each harvest for both starting popu
   valueLabel="Bacteria (million cells)"
 />
 
-# The first harvest trap
+A difference of just one million cells at the start splits two opposite outcomes: extinction in cycle two or steady growth up to the <InlineMath math="760" /> million plateau.
+
+## The first harvest trap
 
 If you only check that the first harvest doesn't wipe out the culture, the condition is <InlineMath math="8P>200" />, which means <InlineMath math="P\ge26" />. But <InlineMath math="26" /> leaves <InlineMath math="8" />, then <InlineMath math="64" />, and **runs out at the second harvest**. The answer <InlineMath math="25" /> is wrong too, because exactly <InlineMath math="200" /> at the first harvest is taken completely.
 
-So the smallest starting population that keeps the culture alive forever is <InlineMath math="29" /> million cells.
+# Answer
+
+**The smallest starting population that keeps the culture alive indefinitely is <InlineMath math="29" /> million cells**.

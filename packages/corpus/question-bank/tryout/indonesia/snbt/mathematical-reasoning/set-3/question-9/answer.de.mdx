@@ -1,6 +1,20 @@
-Jede Aussage braucht ihre eigene Rechnung. Ein praktisches Werkzeug: In einem Zyklus von <InlineMath math="3" /> Stunden verdoppelt sich die Population <InlineMath math="P" /> <InlineMath math="3" />-mal, also auf das <InlineMath math="2\cdot2\cdot2=8" />-Fache, und danach wird geerntet. **Solange der Behälter nicht voll ist, macht ein Zyklus aus <InlineMath math="P" /> also <InlineMath math="8P-200" />**. Wird der Behälter mitten im Zyklus voll, bleibt die Zahl zuerst bei <InlineMath math="960" /> stehen.
+# Gegeben
 
-# Die erste Aussage
+- **Wachstums- und Kapazitätsregel**: Die Bakterienzahl (in Millionen Zellen) verdoppelt sich stündlich und ist auf höchstens <InlineMath math="960" /> Millionen Zellen begrenzt, der Überschuss stirbt ab.
+- **Ernteregel**: Zu jedem <InlineMath math="t=3, 6, 9, \ldots" /> direkt nach der Verdopplung werden <InlineMath math="200" /> Millionen Zellen entnommen, oder alle Zellen bei höchstens <InlineMath math="200" /> Millionen, sodass die Kultur erlischt.
+- **Vier zu prüfende Aussagen**: Anfangspopulation <InlineMath math="40" />, Gesamternte bei <InlineMath math="52" /> gegen <InlineMath math="26" />, Anfangspopulation <InlineMath math="25" /> sowie der Vergleich zweier Anfangspopulationen bei <InlineMath math="t=9" />.
+
+# Gesucht
+
+Welche der vier Aussagen über die Bakterienzahl und die Ernte im Behälter sind wahr und welche falsch?
+
+# Lösung
+
+> Da der Behälter die Population vor jeder Zweihundert-Millionen-Ernte bei neunhundertsechzig Millionen Zellen deckelt, rasten große Kulturen stets bei siebenhundertsechzig Millionen Zellen ein.
+
+Jede Aussage braucht ihre eigene Rechnung. In einem Zyklus von <InlineMath math="3" /> Stunden verdoppelt sich die Population <InlineMath math="P" /> <InlineMath math="3" />-mal, also auf das <InlineMath math="2\cdot2\cdot2=8" />-Fache, und danach wird geerntet. **Solange der Behälter nicht voll ist, macht ein Zyklus aus <InlineMath math="P" /> also <InlineMath math="8P-200" />**. Wird der Behälter mitten im Zyklus voll, bleibt die Zahl zuerst bei <InlineMath math="960" /> stehen.
+
+## Die erste Aussage
 
 Starte bei <InlineMath math="40" /> und rechne Stunde für Stunde.
 
@@ -12,7 +26,7 @@ t=9 &: \ 760\to960\to960\to960, \ 960-200=760
 
 Im dritten Zyklus liegt <InlineMath math="760\cdot2=1{.}520" /> schon über der Kapazität, also **bleibt die Population bis zur Ernte bei <InlineMath math="960" />**. Jeder spätere Zyklus beginnt ebenfalls bei <InlineMath math="760" /> und endet deshalb wieder bei <InlineMath math="760" />. Die erste Aussage ist **wahr**.
 
-# Die zweite Aussage
+## Die zweite Aussage
 
 Mit der Anfangspopulation <InlineMath math="26" /> nimmt die erste Ernte <InlineMath math="200" /> von <InlineMath math="208" />, übrig bleiben <InlineMath math="8" />. Bei <InlineMath math="t=6" /> sind es erst <InlineMath math="64" />, also höchstens <InlineMath math="200" />, darum **werden alle <InlineMath math="64" /> genommen und die Kultur ist erloschen**. Zusammen sind das <InlineMath math="200+64=264" />.
 
@@ -20,15 +34,15 @@ Mit der Anfangspopulation <InlineMath math="52" /> lässt die erste Ernte <Inlin
 
 Wegen <InlineMath math="2\cdot264=528\ne800" /> ist die zweite Aussage **falsch**. Eine Ernte fester Größe verdoppelt sich nicht, nur weil sich die Anfangspopulation verdoppelt.
 
-# Die dritte Aussage
+## Die dritte Aussage
 
 Von <InlineMath math="25" /> aus sind es bei <InlineMath math="t=3" /> genau <InlineMath math="25\cdot8=200" />. Die Ernteregel sagt: **Sind es höchstens <InlineMath math="200" />, wird alles genommen**, also auch bei genau <InlineMath math="200" />. Die Kultur erlischt also bei der ersten Ernte, und die dritte Aussage ist **wahr**.
 
-# Die vierte Aussage
+## Die vierte Aussage
 
-Um ein „immer“ zu widerlegen, reicht ein Gegenbeispiel. Vergleich die Anfangspopulationen <InlineMath math="40" /> und <InlineMath math="100" />. Für <InlineMath math="40" /> hat die erste Aussage schon <InlineMath math="760" /> bei <InlineMath math="t=9" /> gezeigt. Für <InlineMath math="100" /> lässt die erste Ernte <InlineMath math="800-200=600" /> übrig, bei <InlineMath math="t=6" /> ist der Behälter voll und <InlineMath math="760" /> bleiben, und bei <InlineMath math="t=9" /> bleiben wieder <InlineMath math="760" />.
+Um ein „immer“ zu widerlegen, reicht ein Gegenbeispiel wie die Anfangspopulationen <InlineMath math="40" /> und <InlineMath math="100" />. Für <InlineMath math="40" /> hat die erste Aussage schon <InlineMath math="760" /> bei <InlineMath math="t=9" /> gezeigt.
 
-Beide Anfangspopulationen liefern dasselbe Ergebnis, weil **die Kapazität des Behälters den Unterschied am Anfang auslöscht**. Die vierte Aussage ist **falsch**.
+Für <InlineMath math="100" /> lässt die erste Ernte <InlineMath math="800-200=600" /> übrig, bei <InlineMath math="t=6" /> ist der Behälter voll und <InlineMath math="760" /> bleiben, und bei <InlineMath math="t=9" /> bleiben wieder <InlineMath math="760" />. Beide Anfangspopulationen liefern dasselbe Ergebnis, weil **die Kapazität des Behälters den Unterschied am Anfang auslöscht**.
 
 Das Diagramm verfolgt die Population nach jeder Ernte für beide Anfangspopulationen. **Beide Linien treffen sich bei <InlineMath math="t=6" /> bei <InlineMath math="760" />** und trennen sich nie wieder.
 
@@ -43,4 +57,8 @@ Das Diagramm verfolgt die Population nach jeder Ernte für beide Anfangspopulati
   valueLabel="Bakterien (Millionen Zellen)"
 />
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte falsch.
+Da sowohl <InlineMath math="100" /> als auch <InlineMath math="40" /> bei <InlineMath math="t=9" /> exakt denselben Wert <InlineMath math="760" /> erreichen, ist die vierte Aussage **falsch**.
+
+# Antwort
+
+**Die erste und dritte Aussage sind wahr, während die zweite und vierte Aussage falsch sind**.

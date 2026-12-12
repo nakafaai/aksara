@@ -207,8 +207,10 @@ export const verifySelectedFingerprint = Effect.fn(
   const changed = Arr.findFirst(
     actual.files,
     (file) =>
-      Option.getOrUndefined(HashMap.get(expectedByPath, file.sourcePath)) !==
-      file.hash
+      expectedByPath.pipe(
+        HashMap.get(file.sourcePath),
+        Option.getOrUndefined
+      ) !== file.hash
   );
   if (Option.isSome(changed)) {
     return yield* new PreviewRepositoryError({

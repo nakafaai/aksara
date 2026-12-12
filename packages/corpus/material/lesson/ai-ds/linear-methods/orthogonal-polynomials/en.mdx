@@ -39,6 +39,8 @@ Suppose <InlineMath math="p_0,\ldots,p_n" /> are mutually orthogonal. The degree
 
 Because cross terms vanish, <Highlight>each coefficient can be computed independently</Highlight>. This is the functional analogue of resolving a vector along perpendicular coordinate axes.
 
+> Orthogonality lets you raise a polynomial approximation one degree at a time without recomputing earlier coefficients. Because every new basis polynomial is perpendicular to the previous ones, every earlier coordinate stays permanently fixed.
+
 ## Building the Sequence Step by Step
 
 Applying Gram-Schmidt to <InlineMath math="1,x,x^2,\ldots" /> produces a monic orthogonal sequence <InlineMath math="\pi_k" />. Under a positive inner product it satisfies
@@ -60,7 +62,7 @@ The three-term recurrence and <InlineMath math="\beta_k" /> apply for <InlineMat
 
 Multiplication by <InlineMath math="x" /> raises the degree by one. Orthogonality removes every component below <InlineMath math="\pi_{k-1}" />, so the recurrence needs only **three terms**.
 
-## Chebyshev Polynomials of the First Kind
+### Chebyshev Polynomials of the First Kind
 
 On <InlineMath math="[-1,1]" />, choose
 
@@ -109,7 +111,9 @@ Since <InlineMath math="|T_k(x)|\le1" /> on <InlineMath math="[-1,1]" /> and the
   }}
 />
 
-## Legendre Polynomials
+Drag <InlineMath math="\theta" /> across the interval and watch the magenta point trace <InlineMath math="T_3" /> without ever escaping the band between <InlineMath math="-1" /> and <InlineMath math="1" />. Equal-height oscillations like these spread approximation error evenly instead of letting spikes form near the endpoints.
+
+### Legendre Polynomials
 
 For the unweighted inner product on <InlineMath math="[-1,1]" />,
 
@@ -157,6 +161,8 @@ With the weight <InlineMath math="1" /> on <InlineMath math="[-1,1]" />, Gram-Sc
   }}
 />
 
+Notice that all four Legendre curves meet at <InlineMath math="(1,1)" /> while crossing the horizontal axis <InlineMath math="k" /> times inside <InlineMath math="[-1,1]" />. Those distinct interior crossings are the exact sample points that power Gauss-Legendre quadrature below.
+
 ## Changing the Interval of Orthogonal Polynomials
 
 To map the interval <InlineMath math="[-1,1]" /> to <InlineMath math="[a,b]" />, use the following **affine change of variables**.
@@ -181,7 +187,7 @@ Let <InlineMath math="p_n" /> be the degree-<InlineMath math="n" /> polynomial o
 
 <BlockMath math="\int_a^b f(x)w(x)\,dx\approx\sum_{i=1}^n w_i f(x_i)" />
 
-The rule is **exact for every polynomial** of degree at most <InlineMath math="2n-1" />. Legendre roots produce Gauss-Legendre quadrature for the weight <InlineMath math="w(x)=1" />. Chebyshev roots produce Gauss-Chebyshev quadrature for <InlineMath math="w(x)=1/\sqrt{1-x^2}" />.
+The rule is **exact for every polynomial** of degree at most <InlineMath math="2n-1" />. Legendre roots produce Gauss-Legendre quadrature for weight <InlineMath math="1" />, while Chebyshev roots produce Gauss-Chebyshev quadrature for weight <InlineMath math="1/\sqrt{1-x^2}" />.
 
 For two Gauss-Legendre nodes, <InlineMath math="P_2(x)=0" /> gives <InlineMath math="x=\pm1/\sqrt3" /> and both weights are <InlineMath math="1" />. Check the quadratic integral directly:
 
@@ -194,7 +200,9 @@ For two Gauss-Legendre nodes, <InlineMath math="P_2(x)=0" /> gives <InlineMath m
 
 Always match the polynomial family, inner product, approximation objective, and quadrature weight. Changing one of them changes the problem being solved.
 
-The two-point Gauss rule uses the roots <InlineMath math="\pm\tfrac1{\sqrt3}" /> of <InlineMath math="P_2" /> as nodes, both with weight <InlineMath math="1" />. It integrates every cubic exactly: for <InlineMath math="f(x)=x^3+x^2" />, <InlineMath math="f(\tfrac1{\sqrt3})+f(-\tfrac1{\sqrt3})=\tfrac23=\int_{-1}^1f(x)\,dx" />.
+The two-point Gauss rule uses the roots <InlineMath math="\pm\tfrac1{\sqrt3}" /> of <InlineMath math="P_2" /> as nodes, both with weight <InlineMath math="1" />. It integrates every cubic exactly, as <InlineMath math="f(x)=x^3+x^2" /> illustrates:
+
+<BlockMath math="f\!\left(\frac{1}{\sqrt{3}}\right) + f\!\left(-\frac{1}{\sqrt{3}}\right) = \frac{2}{3} = \int_{-1}^{1} f(x)\,dx" />
 
 <MathVisual
   title={<>Gauss nodes at the roots of <InlineMath math="P_2" /></>}
@@ -213,3 +221,5 @@ The two-point Gauss rule uses the roots <InlineMath math="\pm\tfrac1{\sqrt3}" />
     ],
   }}
 />
+
+Look at the two orange sample heights directly above the magenta roots of <InlineMath math="P_2" />. Because the two nodes sit symmetrically around zero, the odd <InlineMath math="x^3" /> contributions cancel out and the sum of just two function evaluations matches the exact integral <InlineMath math="\tfrac23" />.

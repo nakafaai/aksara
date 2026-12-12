@@ -1,10 +1,20 @@
-Gesucht ist das erste Jahr, in dem der Kontostand <InlineMath math="135" /> Millionen Rupiah erreicht. Der Plan: Bestimm, was in jeder Phase eingezahlt wird, schreib den Stand am Jahresende mit den Faktoren aus der Tabelle und prüf dann Jahr für Jahr. Die Einzahlung ändert sich unterwegs, und **wegen der Grenze ändert sich auch der Zuschuss**. Alle Beträge unten sind in Millionen Rupiah.
+# Gegeben
 
-# Was in jeder Phase eingezahlt wird
+Ein Angestellter zahlt zu Beginn der Jahre <InlineMath math="1" /> bis <InlineMath math="3" /> je <InlineMath math="\text{Rp}6{.}000{.}000{,}00" /> ein und erhöht die Einzahlung ab Jahr <InlineMath math="4" /> auf <InlineMath math="\text{Rp}12{.}000{.}000{,}00" />. Der **Zuschuss** beträgt <InlineMath math="50\%" />, höchstens <InlineMath math="\text{Rp}4{.}000{.}000{,}00" /> pro Jahr, bei <InlineMath math="10\%" /> Zinseszins gemäß Tabelle. Alle Beträge unten sind in Millionen Rupiah.
+
+# Gesucht
+
+Am Ende welchen Jahres erreicht der Kontostand erstmals mindestens <InlineMath math="\text{Rp}135{.}000{.}000{,}00" />?
+
+# Lösung
+
+> Bestimme zunächst den jährlichen Gesamtzufluss jeder Phase unter Beachtung der Zuschussgrenze und berechne dann die Jahresendstände mit den Tabellenfaktoren rund um die Schwelle von hundertfünfunddreißig Millionen.
+
+## Was in jeder Phase eingezahlt wird
 
 In den Jahren <InlineMath math="1" /> bis <InlineMath math="3" /> bekommt eine Einzahlung von <InlineMath math="6" /> einen Zuschuss von <InlineMath math="3" />, also kommen <InlineMath math="9" /> hinein. Ab Jahr <InlineMath math="4" /> sollte eine Einzahlung von <InlineMath math="12" /> genau <InlineMath math="6" /> bekommen, aber **die Grenze kappt den Zuschuss auf <InlineMath math="4" />**, also kommen <InlineMath math="16" /> hinein.
 
-# Der Stand am Ende von Jahr sieben und acht
+## Der Stand am Ende von Jahr sieben und acht
 
 Geld vom Anfang von Jahr <InlineMath math="k" /> wächst bis zum Ende von Jahr <InlineMath math="n" /> mit dem Faktor <InlineMath math="(1{,}1)^{n-k+1}" />. Am Ende von Jahr <InlineMath math="7" /> sind die ersten drei Einzahlungen <InlineMath math="7" />-, <InlineMath math="6" />- und <InlineMath math="5" />-mal gewachsen, die nächsten vier <InlineMath math="4" />-, <InlineMath math="3" />-, <InlineMath math="2" />- und <InlineMath math="1" />-mal.
 
@@ -36,7 +46,9 @@ Das Diagramm zeigt jeden Kontostand am Jahresende mit den Faktoren aus der Tabel
   valueLabel="Kontostand (Millionen Rupiah)"
 />
 
-# Kontrolle Jahr für Jahr
+Der steilere Anstieg ab Jahr <InlineMath math="4" /> bringt den Stand in Jahr <InlineMath math="7" /> dicht ans Ziel (<InlineMath math="129{,}668" /> Millionen), bevor er die Marke von <InlineMath math="135" /> Millionen in Jahr <InlineMath math="8" /> klar übersteigt.
+
+## Kontrolle Jahr für Jahr
 
 Zweiter Weg: Addiere jedes Jahr das eingezahlte Geld und multipliziere dann mit <InlineMath math="1{,}1" />. Die Zahlen sind auf zwei Nachkommastellen gerundet.
 
@@ -53,11 +65,13 @@ B_8 &\approx (129{,}66+16)\times1{,}1\approx160{,}22
 
 Das Ergebnis ist dasselbe, **beide Wege stimmen überein**: Jahr <InlineMath math="7" /> reicht noch nicht, Jahr <InlineMath math="8" /> reicht.
 
-# Fallen, die du vermeiden solltest
+## Häufige Fehler
 
 Andere Antworten entstehen, wenn **die Grenze oder das Wachstum vergessen wird**.
 
-- Ohne Grenze kämen ab Jahr <InlineMath math="4" /> jeweils <InlineMath math="18" /> hinein, dann wäre <InlineMath math="B_7=47{,}988+18\times5{,}105=139{,}878" />, und Jahr <InlineMath math="7" /> sähe wie die Antwort aus.
+- Ohne Grenze kämen ab Jahr <InlineMath math="4" /> jeweils <InlineMath math="18" /> hinein, sodass der zusätzliche Beitrag <InlineMath math="18\times5{,}105" /> den Stand in Jahr <InlineMath math="7" /> auf <InlineMath math="139{,}878" /> Millionen hebt und Jahr <InlineMath math="7" /> als Antwort erscheint.
 - Ohne Wachstum ist der Stand nur die Summe der Einzahlungen, <InlineMath math="27+16(n-3)" />, und die erreicht <InlineMath math="135" /> erst in Jahr <InlineMath math="10" />.
 
-Der Kontostand erreicht also am Ende von Jahr <InlineMath math="8" /> zum ersten Mal mindestens <InlineMath math="\text{Rp}135{.}000{.}000{,}00" />.
+# Antwort
+
+**Der Kontostand erreicht am Ende von Jahr <InlineMath math="8" /> erstmals mindestens <InlineMath math="\text{Rp}135{.}000{.}000{,}00" />**.

@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Lenses and the Lens Formula",
+  description:
+    "Convex and concave lenses, ray diagrams and image properties for every object position, the thin lens formula with magnification, and lens power in dioptres.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Light and Optics",
+};
+
+## Convex and Concave Lenses
+
+A **convex lens** is thicker in the middle and bends parallel rays inward so they meet at its **focal point** <InlineMath math="F" />. A **concave lens** is thinner in the middle and spreads parallel rays out, so they only appear to come from a focal point on the same side as the light.
+
+The distance from the optical centre to the focal point is the **focal length** <InlineMath math="f" />. A fatter, more curved lens bends light more strongly and has a shorter focal length.
+
+Three **standard rays** locate any image in a ray diagram. A ray parallel to the axis refracts through the focal point, a ray through the optical centre passes straight on, and a ray through the focal point on the near side leaves parallel to the axis. Where the rays meet, or appear to meet, the image forms.
+
+## Images from a Convex Lens
+
+Image position and magnification obey the **lens formula**, with <InlineMath math="u" /> as the object distance and <InlineMath math="v" /> as the image distance.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{u} + \frac{1}{v}, \qquad m = \frac{v}{u}" />
+
+Move the object in the ray diagram with <InlineMath math="f = 2" /> units below to watch the real image change size.
+
+<MathVisual
+  title={<>Ray Diagram for a Convex Lens</>}
+  description={
+    <>
+      An object <InlineMath math="1" /> unit tall stands at distance{" "}
+      <InlineMath math="u" /> left of the lens. The real image forms where the
+      parallel and centre rays meet.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -9, max: 11 }, y: { min: -4.5, max: 2.5 } },
+    view: { kind: "fit", padding: 0.04 },
+    parameters: [
+      { name: "o", min: 2.5, max: 8, value: 6, step: 0.1, label: "o" },
+    ],
+    objects: [
+      { id: "lens", kind: "segment", appearance: "reference", from: { x: 0, y: -4 }, to: { x: 0, y: 2 } },
+      { id: "focus-near", kind: "point", appearance: "construction", at: { x: -2, y: 0 } },
+      { id: "focus-far", kind: "point", appearance: "construction", at: { x: 2, y: 0 } },
+      { id: "object", kind: "path", appearance: "warning", points: [{ x: "-o", y: "0" }, { x: "-o", y: "1" }] },
+      { id: "image", kind: "path", appearance: "answer", points: [{ x: "2o/(o - 2)", y: "0" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "parallel-ray", kind: "path", appearance: "primary", points: [{ x: "-o", y: "1" }, { x: "0", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+      { id: "centre-ray", kind: "path", appearance: "secondary", points: [{ x: "-o", y: "1" }, { x: "2o/(o - 2)", y: "-2/(o - 2)" }] },
+    ],
+    labels: [
+      { key: "focus", objectId: "focus-far", at: { x: 2, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "distance", formula: "2o/(o - 2)" },
+      { key: "magnification", formula: "2/(o - 2)" },
+    ],
+  }}
+  labels={{
+    o: <>Object distance <InlineMath math="u" /></>,
+    focus: <InlineMath math="F" />,
+    distance: <>Image distance <InlineMath math="v" /></>,
+    magnification: <>Magnification <InlineMath math="m" /></>,
+  }}
+/>
+
+A convex lens does **not always form an inverted image**. Whenever <InlineMath math="u < f" />, the image becomes virtual and upright like a magnifying glass. For <InlineMath math="u = 15\text{ cm}" /> and <InlineMath math="f = 10\text{ cm}" />, the formula places the image behind the lens.
+
+<MathContainer>
+<BlockMath math="\frac{1}{v} = \frac{1}{10} - \frac{1}{15} = \frac{1}{30}" />
+<BlockMath math="v = 30\text{ cm}, \qquad m = \frac{30}{15} = 2" />
+</MathContainer>
+
+> The moment an object crosses the focal point of a convex lens, its image flips from real and inverted behind the lens to virtual and upright in front.
+
+## Three Object Zones
+
+The **object position** decides what kind of image a convex lens makes. Test all three zones directly on the 3D optical bench below.
+
+<ConvexLensLab
+  title={<>Convex Lens on an Optical Bench</>}
+  description={
+    <>
+      An object arrow stands before a convex lens of focal length{" "}
+      <InlineMath math="10\text{ cm}" />. Drag the object distance or select a
+      preset position.
+    </>
+  }
+  labels={{
+    distance: <>Object distance <InlineMath math="u" /></>,
+    distanceName: "Object distance",
+    image: <>Image distance</>,
+    magnification: <>Magnification</>,
+    nature: <>Image</>,
+    noImage: <>No image</>,
+    presets: "Object positions",
+    real: <>Real, inverted</>,
+    viewLabel: "A convex lens on an optical bench",
+    virtual: <>Virtual, upright</>,
+  }}
+  focal={10}
+  object={15}
+  presets={[6, 15, 25]}
+/>
+
+Those three presets highlight **three roles of one convex lens**. At <InlineMath math="6\text{ cm}" /> it works as a magnifying glass, at <InlineMath math="15\text{ cm}" /> it matches the projector result <InlineMath math="v = 30\text{ cm}" />, and at <InlineMath math="25\text{ cm}" /> it shrinks the real image like a camera.
+
+- Beyond <InlineMath math="2f" />, the image is real, inverted and diminished.
+- Between <InlineMath math="f" /> and <InlineMath math="2f" />, the image is real, inverted and magnified.
+- Inside <InlineMath math="f" />, the image is virtual, upright and magnified.
+
+A concave lens behaves more simply. Wherever the object stands, it always forms a **virtual, upright and diminished** image on the same side as the object, which is why concave lenses correct short sight.
+
+## Using the Lens Formula
+
+The same formula answers every thin lens question once you choose a sign rule. Here real distances are positive and a concave lens has a **negative focal length**.
+
+### A Real Image Check
+
+An object stands <InlineMath math="30\text{ cm}" /> from a convex lens with <InlineMath math="f = 20\text{ cm}" />. The formula gives the **image position** and size.
+
+<MathContainer>
+<BlockMath math="\frac{1}{v} = \frac{1}{20} - \frac{1}{30} = \frac{1}{60}" />
+<BlockMath math="v = 60\text{ cm}, \qquad m = \frac{60}{30} = 2" />
+</MathContainer>
+
+The image is real, inverted and twice as tall as the object. Because the object lies between <InlineMath math="f" /> and <InlineMath math="2f" />, this is the arrangement a slide projector uses.
+
+### Focal Length from Graph
+
+Plotting <InlineMath math="1/v" /> against <InlineMath math="1/u" /> gives a straight line of gradient <InlineMath math="-1" />. Both intercepts equal the **lens power** <InlineMath math="P = 1/f" /> in dioptres, where <InlineMath math="f" /> must be in metres rather than centimetres.
+
+<MathVisual
+  title={<>Graph of the Lens Formula</>}
+  description={
+    <>
+      The line <InlineMath math="1/v = P - 1/u" /> with distances in metres.
+      Change <InlineMath math="P" /> and watch both intercepts move together.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 11 }, y: { min: 0, max: 11 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "p", min: 4, max: 10, value: 5, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "lens-line", kind: "function", appearance: "primary", formula: "p - x", domain: { min: 0, max: 10 } },
+      { id: "intercept-y", kind: "marker", x: "0", y: "p", appearance: "answer" },
+      { id: "intercept-x", kind: "marker", x: "p", y: "0", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "focal", formula: "100/p" },
+    ],
+  }}
+  labels={{
+    p: <>Lens power <InlineMath math="P" /> in D</>,
+    focal: <>Focal length in cm</>,
+  }}
+/>
+
+An intercept of <InlineMath math="5\text{ m}^{-1}" /> yields a focal length of <InlineMath math="0.20\text{ m}" /> or <InlineMath math="20\text{ cm}" />, while a concave lens carries negative power.
+
+A convex lens of focal length <InlineMath math="25\text{ cm}" /> has a **power of four dioptres**, after converting the focal length to <InlineMath math="0.25\text{ m}" />.
+
+<BlockMath math="P = \frac{1}{0.25} = 4\text{ D}" />
+
+Opticians write a concave spectacle lens of focal length <InlineMath math="50\text{ cm}" /> as <InlineMath math="-2\text{ D}" />. Thin lenses placed in contact add their powers, so a <InlineMath math="+4\text{ D}" /> lens touching a <InlineMath math="-2\text{ D}" /> lens acts like a single <InlineMath math="+2\text{ D}" /> lens with a focal length of <InlineMath math="50\text{ cm}" />.

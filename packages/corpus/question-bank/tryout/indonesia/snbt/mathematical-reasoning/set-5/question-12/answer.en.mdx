@@ -1,6 +1,20 @@
-You're looking for the smallest extra amount of cans that makes the balance after the third week's deposit big enough for a <InlineMath math="\text{Rp}100{,}000" /> withdrawal. The plan: work out the balance after the first <InlineMath math="2" /> weeks, find the balance you need with the **<InlineMath math="\text{Rp}10{,}000" /> minimum left over**, turn that into a value for the third deposit, and then into a weight of cans.
+# Given
 
-# The balance after two weeks
+- Rina starts with <InlineMath math="\text{Rp}0" /> and brings <InlineMath math="3.8\text{ kg}" /> of plastic bottles (<InlineMath math="\text{Rp}4{,}000/\text{kg}" />) plus <InlineMath math="2.3\text{ kg}" /> of cans (<InlineMath math="\text{Rp}12{,}000/\text{kg}" />) each week.
+- Each weight rounds down to a multiple of <InlineMath math="0.5\text{ kg}" />, and the <InlineMath math="10\%" /> handling fee is capped at <InlineMath math="\text{Rp}6{,}000" /> per deposit.
+- In week three, she adds extra cans only so she can **withdraw <InlineMath math="\text{Rp}100{,}000" /> and keep at least <InlineMath math="\text{Rp}10{,}000" />**.
+
+# Asked
+
+The smallest extra weight of cans Rina must add to her third week's deposit.
+
+# Solution
+
+> Tally the two-week savings, find the shortfall to the withdrawal target, and translate that gap into the total can weight needed.
+
+We first accumulate Rina's balance over the opening <InlineMath math="2" /> weeks, then set the **target balance of <InlineMath math="\text{Rp}110{,}000" />** so the withdrawal still satisfies the floor rule. From the missing balance, we solve for the third deposit's value and extra can weight.
+
+## The balance after two weeks
 
 Each week, **the counted weights are rounded down** to a multiple of <InlineMath math="0.5\text{ kg}" />:
 
@@ -12,13 +26,13 @@ Each week, **the counted weights are rounded down** to a multiple of <InlineMath
 
 A value of <InlineMath math="38{,}000" /> is below <InlineMath math="60{,}000" />, so the fee is exactly <InlineMath math="10\%" />. After <InlineMath math="2" /> weeks the balance is <InlineMath math="2 \cdot 34{,}200 = 68{,}400" />.
 
-# The balance you need
+## The balance you need
 
 <InlineMath math="\text{Rp}100{,}000" /> is already a multiple of <InlineMath math="\text{Rp}20{,}000" />, but after the withdrawal **at least <InlineMath math="\text{Rp}10{,}000" /> has to stay in the account**. So the balance after the third deposit has to be at least <InlineMath math="110{,}000" />, and the third deposit has to add at least:
 
 <BlockMath math="110{,}000 - 68{,}400 = 41{,}600" />
 
-# The value of the third deposit
+## The value of the third deposit
 
 Call the value of the third deposit <InlineMath math="V" />. As long as <InlineMath math="V" /> is at most <InlineMath math="60{,}000" />, it adds <InlineMath math="0.9V" /> to the balance:
 
@@ -51,11 +65,13 @@ The chart below works out the balance after the third week's deposit for three p
   valueLabel="Balance (rupiah)"
 />
 
-# The extra weight of cans
+The three bars confirm that **the balance only clears <InlineMath math="\text{Rp}110{,}000" /> at <InlineMath math="3.0\text{ kg}" /> of counted cans**, since <InlineMath math="2.5\text{ kg}" /> stops short at <InlineMath math="\text{Rp}108{,}000" />.
+
+## The extra weight of cans
 
 A counted weight of <InlineMath math="3.0\text{ kg}" /> needs **all the cans on the scale** to weigh at least <InlineMath math="3.0\text{ kg}" />. Rina already brings <InlineMath math="2.3\text{ kg}" />, so she has to add at least <InlineMath math="3.0-2.3=0.7\text{ kg}" />.
 
-# The wrong options
+## The wrong options
 
 Each other option **forgets one rule**:
 
@@ -64,4 +80,6 @@ Each other option **forgets one rule**:
 - <InlineMath math="0.4\text{ kg}" /> brings the cans up to <InlineMath math="2.7\text{ kg}" />, but that weight is rounded down to <InlineMath math="2.5\text{ kg}" />.
 - <InlineMath math="1.0\text{ kg}" /> adds cans in steps of <InlineMath math="0.5\text{ kg}" />, but the rounding applies to the total can weight, not to the extra part.
 
-So Rina needs to add at least <InlineMath math="0.7\text{ kg}" /> of cans to her third week's deposit.
+# Answer
+
+The smallest extra weight of cans Rina needs to add in week three is **<InlineMath math="0.7\text{ kg}" />**.

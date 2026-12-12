@@ -1,19 +1,23 @@
 export const metadata = {
 title: "Grundlegendes Verfahren zur Diagonalisierung",
-description: "Das dreistufige Verfahren zur Matrixdiagonalisierung: Eigenwerte berechnen, Eigenräume bestimmen und die Diagonalisierbarkeit prüfen.",
+description: "Wende das dreistufige Verfahren zur Matrixdiagonalisierung an, berechne Eigenwerte und Eigenräume und prüfe die Diagonalisierbarkeit.",
 authors: [{ name: "Nabil Akbarazzima Fatih" }],
 datePublished: "2026-08-22",
 dateModified: "2026-09-19",
 subject: "Lineare Methoden der KI",
 };
 
-## Eine Basis aus Eigenvektoren wählen
+## Koordinatenbasis wechseln
 
 Die Diagonalisierung verändert nicht die <Highlight>lineare Transformation selbst</Highlight>. Sie wechselt die Koordinatenbasis so, dass die Transformation entlang jeder Eigenvektorrichtung getrennt wirkt. In der Diagonaldarstellung reduziert sich die Matrixmultiplikation auf die Skalierung der einzelnen Eigenvektorkoordinaten.
 
-Zur Diagonalisierung einer Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> bestimmen wir ihre Eigenwerte und Eigenräume. Gibt es <InlineMath math="n" /> linear unabhängige Eigenvektoren, bilden diese Vektoren die Spalten einer Basiswechselmatrix.
+Zur Diagonalisierung einer Matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> bestimmst du ihre Eigenwerte und Eigenräume. Findest du <InlineMath math="n" /> linear unabhängige Eigenvektoren, bildest du aus ihnen die Spalten einer Basiswechselmatrix.
 
-In einer Basis aus Eigenvektoren skaliert eine diagonalisierbare Matrix nur die Koordinaten. Für die Matrix im Beispiel weiter unten schreibe <InlineMath math="w=(2,3,3)" /> als <InlineMath math="v_1+v_3" /> mit <InlineMath math="v_1=(1,0,1)" /> in der Ebene <InlineMath math="E_A(1)" /> und <InlineMath math="v_3=(1,3,2)" /> in <InlineMath math="E_A(-1)" />. Dann gilt <InlineMath math="Aw=v_1-v_3=(0,-3,-1)" />: Der Anteil in der Ebene bleibt, der Anteil <InlineMath math="v_3" /> klappt um.
+In einer Basis aus Eigenvektoren skaliert eine diagonalisierbare Matrix nur die Koordinaten. Für die Matrix im Beispiel weiter unten schreibe <InlineMath math="w=(2,3,3)" /> als <InlineMath math="v_1+v_3" /> mit <InlineMath math="v_1=(1,0,1)" /> in der Ebene <InlineMath math="E_A(1)" /> und <InlineMath math="v_3=(1,3,2)" /> in <InlineMath math="E_A(-1)" />. Wendest du <InlineMath math="A" /> an, entsteht:
+
+<BlockMath math="Aw = v_1 - v_3 = (0, -3, -1)" />
+
+Der Anteil in der Ebene bleibt unverändert, während der Anteil <InlineMath math="v_3" /> seine Richtung umkehrt.
 
 <MathVisual
   title={<><InlineMath math="Aw=v_1-v_3" /> in der Eigenvektorbasis</>}
@@ -40,6 +44,8 @@ In einer Basis aus Eigenvektoren skaliert eine diagonalisierbare Matrix nur die 
   }}
 />
 
+Vergleiche die graue Strecke <InlineMath math="w" /> mit dem magentafarbenen Bild <InlineMath math="Aw" /> relativ zur türkisen Ebene. Zerlegst du <InlineMath math="w" /> entlang der Eigenvektorrichtungen, reduziert sich die gesamte lineare Abbildung auf zwei einfache Skalarfaktoren, <InlineMath math="1" /> und <InlineMath math="-1" />.
+
 ## Diagonalisierungsschritte
 
 Das Verfahren besteht aus drei aufeinander aufbauenden Schritten:
@@ -55,19 +61,27 @@ Das Verfahren besteht aus drei aufeinander aufbauenden Schritten:
 
    Zerfällt das Polynom nicht vollständig, ist die Matrix über diesem Körper nicht diagonalisierbar.
 
-2. **Eigenräume bestimmen**. Für jeden Eigenwert lösen wir das homogene lineare System:
+2. **Eigenräume bestimmen**. Für jeden Eigenwert löst du das homogene lineare System:
 
    <BlockMath math="(A - \lambda_i \cdot I) \cdot v = 0" />
 
    Gesucht sind alle Vektoren, die die Matrix <InlineMath math="A" /> auf ein skalares Vielfaches ihrer selbst abbildet. Der Faktor ist der Eigenwert <InlineMath math="\lambda_i" />. Ein negativer Faktor kehrt die Richtung um, lässt den Vektor aber auf derselben Geraden.
 
-3. **Diagonalisierbarkeit prüfen**. Für jeden Eigenwert muss die algebraische Multiplizität mit der geometrischen Multiplizität übereinstimmen. Für alle <InlineMath math="i = 1, \ldots, k" /> muss also <InlineMath math="\mu_A(\lambda_i) = \dim E_A(\lambda_i)" /> gelten.
+3. **Diagonalisierbarkeit prüfen**. Für jeden Eigenwert <InlineMath math="i = 1, \ldots, k" /> muss die algebraische Multiplizität mit der geometrischen Multiplizität übereinstimmen:
 
-   Diese Bedingung stellt sicher, dass wir <Highlight>genügend unabhängige Eigenvektoren</Highlight> haben, um eine vollständige Basis zu bilden. Wenn erfüllt, bilden die Basisvektoren aller Eigenräume die Spalten der Transformationsmatrix <InlineMath math="S" /> und ergeben:
+   <BlockMath math="\mu_A(\lambda_i) = \dim E_A(\lambda_i)" />
+
+   Diese Bedingung stellt sicher, dass du <Highlight>genügend unabhängige Eigenvektoren</Highlight> für eine vollständige Basis erhältst. Trifft sie zu, bilden die Basisvektoren aller Eigenräume die Spalten von <InlineMath math="S" /> und liefern:
 
    <BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
 
-Der erste Schritt zerlegt das charakteristische Polynom. Für das Beispiel weiter unten schneidet <InlineMath math="\chi_A(t)=(1-t)^2(-1-t)" /> die Achse bei <InlineMath math="t=-1" /> und berührt sie bei <InlineMath math="t=1" /> nur, also <InlineMath math="\mu_A(-1)=1" /> und <InlineMath math="\mu_A(1)=2" />. Das Verfahren braucht dann zwei unabhängige Eigenvektoren zu <InlineMath math="1" /> und einen zu <InlineMath math="-1" />.
+> Eine quadratische Matrix lässt sich über einem Körper genau dann diagonalisieren, wenn jede mehrfache Nullstelle ebenso viele unabhängige Eigenvektoren liefert wie ihr Exponent angibt.
+
+Der erste Schritt zerlegt das charakteristische Polynom. Für die Beispielmatrix weiter unten lautet die faktorisierte Form:
+
+<BlockMath math="\chi_A(t) = (1 - t)^2(-1 - t)" />
+
+Der Graph schneidet die waagerechte Achse bei <InlineMath math="t=-1" /> und berührt sie bei <InlineMath math="t=1" /> nur, woraus <InlineMath math="\mu_A(-1)=1" /> und <InlineMath math="\mu_A(1)=2" /> folgen.
 
 <MathVisual
   title={<><InlineMath math="\chi_A(t)=(1-t)^2(-1-t)" /> für die Beispielmatrix</>}
@@ -92,57 +106,64 @@ Der erste Schritt zerlegt das charakteristische Polynom. Für das Beispiel weite
   }}
 />
 
-## Beispielanwendung des Verfahrens
+Achte auf die Berührung an der orangen Nullstelle <InlineMath math="1" /> im Gegensatz zum glatten Schnitt an der magentafarbenen Nullstelle <InlineMath math="-1" />. Diese doppelte Nullstelle setzt das genaue Ziel: Im nächsten Schritt brauchst du zwei unabhängige Eigenvektoren zu <InlineMath math="1" /> und einen zu <InlineMath math="-1" />.
 
-Betrachten wir die Matrix:
+## Konkretes Matrixbeispiel
+
+Wende nun das **dreistufige Diagonalisierungsverfahren** auf eine konkrete Matrix mit drei Zeilen und drei Spalten an. Zuerst zerlegst du das charakteristische Polynom, dann berechnest du die zugehörigen Eigenräume und prüfst schließlich die Dimensionen vor dem Zusammenbau der Basiswechselmatrix:
 
 <BlockMath math="A = \begin{pmatrix} 0 & -1 & 1 \\ -3 & -2 & 3 \\ -2 & -2 & 3 \end{pmatrix}" />
 
-Nun führen wir die drei Schritte durch:
+### Eigenwerte und Räume
 
-1. Wir berechnen das charakteristische Polynom:
+1. Berechne das charakteristische Polynom über die Determinante:
 
    <BlockMath math="\begin{aligned} \chi_A(t) &amp;= \det(A - t \cdot I) \\ &amp;= -t^3 + t^2 + t - 1 \end{aligned}" />
 
-   Nach Faktorisierung erhalten wir:
+   Nach Faktorisierung entsteht:
 
    <BlockMath math="\chi_A(t) = (1 - t)^2 \cdot (-1 - t)" />
 
    Damit ist <InlineMath math="\lambda_1 = 1" /> ein Eigenwert mit algebraischer Multiplizität <InlineMath math="\mu_A(1) = 2" /> und <InlineMath math="\lambda_2 = -1" /> ein Eigenwert mit algebraischer Multiplizität <InlineMath math="\mu_A(-1) = 1" />. Die Summe <InlineMath math="2 + 1 = 3" /> stimmt mit der Matrixdimension überein.
 
-2. Für jeden Eigenwert bestimmen wir den zugehörigen Eigenraum:
+2. Bestimme für jeden Eigenwert den zugehörigen Eigenraum:
 
    <MathContainer>
    <BlockMath math="\begin{aligned} E_A(1) &amp;= \ker(A - I) \\ &amp;= \operatorname{span}\left\{\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}, \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}\right\} \end{aligned}" />
    <BlockMath math="\begin{aligned} E_A(-1) &amp;= \ker(A + I) \\ &amp;= \operatorname{span}\left\{\begin{pmatrix} 1 \\ 3 \\ 2 \end{pmatrix}\right\} \end{aligned}" />
    </MathContainer>
 
-   Für den Eigenwert <InlineMath math="1" /> liefert jede Zeile von <InlineMath math="A-I" /> dieselbe **Ebenengleichung** <InlineMath math="z=x+y" />. Für den Eigenwert <InlineMath math="-1" /> lösen wir die ersten beiden Gleichungen in <InlineMath math="(A+I)v=0" />:
+   Für den Eigenwert <InlineMath math="1" /> liefert jede Zeile von <InlineMath math="A-I" /> dieselbe **Ebenengleichung** <InlineMath math="z=x+y" />. Für den Eigenwert <InlineMath math="-1" /> löst du die ersten beiden Gleichungen in <InlineMath math="(A+I)v=0" />:
 
    <BlockMath math="\begin{aligned}x-y+z&=0\Rightarrow y=x+z\\-3x-y+3z&=0\Rightarrow -4x+2z=0\\z&=2x,\qquad y=3x\end{aligned}" />
 
-   Der Kern oder Nullraum enthält alle Vektoren, die auf den Nullvektor abgebildet werden. Die lineare Hülle einer Vektormenge umfasst dagegen alle Linearkombinationen dieser Vektoren.
+   Der Kern (Nullraum) enthält alle Vektoren, die auf den Nullvektor abgebildet werden, während die lineare Hülle alle Linearkombinationen der gewählten Basisvektoren sammelt.
 
-3. Wir prüfen, ob die Diagonalisierungsbedingungen erfüllt sind. Für den Eigenwert <InlineMath math="\lambda_1 = 1" /> beträgt seine algebraische Multiplizität <InlineMath math="2" /> und sein Eigenraum hat die Dimension <InlineMath math="2" /> (zwei unabhängige Basisvektoren). Für den Eigenwert <InlineMath math="\lambda_2 = -1" /> beträgt seine algebraische Multiplizität <InlineMath math="1" /> und sein Eigenraum hat die Dimension <InlineMath math="1" />.
+### Vielfachheiten prüfen
 
-   Da <InlineMath math="\mu_A(1) = 2 = \dim E_A(1)" /> und <InlineMath math="\mu_A(-1) = 1 = \dim E_A(-1)" /> gelten, sind beide Bedingungen erfüllt.
+Vergleiche nun jede algebraische Multiplizität mit der **Dimension des Eigenraums**. Der Eigenwert <InlineMath math="\lambda_1 = 1" /> hat die algebraische Multiplizität <InlineMath math="2" /> und zwei unabhängige Basisvektoren, während <InlineMath math="\lambda_2 = -1" /> die algebraische Multiplizität <InlineMath math="1" /> und einen Basisvektor besitzt:
 
-Jetzt können wir die Transformationsmatrix <InlineMath math="S" /> bilden, indem wir alle Eigenvektoren als Spalten anordnen, und die Diagonalmatrix <InlineMath math="\Lambda" /> mit Eigenwerten auf der Hauptdiagonale:
+<MathContainer>
+<BlockMath math="\mu_A(1) = 2 = \dim E_A(1)" />
+<BlockMath math="\mu_A(-1) = 1 = \dim E_A(-1)" />
+</MathContainer>
+
+Beide Dimensionen passen zusammen, sodass <InlineMath math="A" /> diagonalisierbar ist. Ordne alle drei Eigenvektoren als Spalten in <InlineMath math="S" /> an und trage die passenden Eigenwerte auf der Hauptdiagonale von <InlineMath math="\Lambda" /> ein:
 
 <MathContainer>
 <BlockMath math="S = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 3 \\ 1 & 1 & 2 \end{pmatrix}" />
 <BlockMath math="\Lambda = \begin{pmatrix} 1 & & \\ & 1 & \\ & & -1 \end{pmatrix}" />
 </MathContainer>
 
-Die Spalten von <InlineMath math="S" /> und die zugehörigen Diagonaleinträge von <InlineMath math="\Lambda" /> müssen in **derselben Reihenfolge** bleiben. Hier ist die Konstruktion gültig, denn:
+## Prüfung und Raumgeometrie
+
+Die Spalten von <InlineMath math="S" /> und die zugehörigen Diagonaleinträge von <InlineMath math="\Lambda" /> müssen in **derselben Reihenfolge** bleiben. Du kannst die Konstruktion direkt überprüfen:
 
 <BlockMath math="\det S = -2 \neq 0, \qquad S^{-1}AS = \Lambda" />
 
-Somit wird die Matrix <InlineMath math="A" /> zu <InlineMath math="\Lambda" /> diagonalisiert, und zwar durch die Transformation <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />.
+Weil <InlineMath math="S" /> invertierbar ist, bilden die Eigenvektoren eine Basis von <InlineMath math="\mathbb{R}^3" />, und die Matrixdarstellung von <InlineMath math="A" /> in dieser Basis ist die Diagonalmatrix <InlineMath math="\Lambda" />.
 
-Das Verfahren weist damit beide Voraussetzungen nach: Die Eigenvektoren bilden eine Basis, und die Matrixdarstellung in dieser Basis ist diagonal.
-
-Drehe das Modell, um die **beiden Eigenräume** zu unterscheiden. Jeder Punkt der türkisen Ebene <InlineMath math="z=x+y" /> bleibt wegen des Eigenwerts <InlineMath math="1" /> fest. Der orange Vektor <InlineMath math="v_3" /> liegt außerhalb der Ebene und wird auf den magentafarbenen Vektor <InlineMath math="Av_3=-v_3" /> abgebildet. Zusammen spannen diese Richtungen den ganzen Raum auf.
+Drehe das Modell, um die **beiden Eigenräume** zu unterscheiden. Jeder Punkt auf der türkisen Ebene <InlineMath math="z=x+y" /> bleibt wegen des Eigenwerts <InlineMath math="1" /> fest, während der orange Vektor <InlineMath math="v_3" /> außerhalb der Ebene liegt und auf den magentafarbenen Vektor <InlineMath math="Av_3=-v_3" /> abgebildet wird.
 
 <MathVisual
   title={<>Die Eigenräume von <InlineMath math="A" /> im Raum</>}
@@ -166,3 +187,5 @@ Drehe das Modell, um die **beiden Eigenräume** zu unterscheiden. Jeder Punkt de
     "av3": <InlineMath math="Av_3=-v_3" />,
   }}
 />
+
+Zusammen spannen die feste türkise Ebene und die gespiegelte orange Gerade den gesamten Raum <InlineMath math="\mathbb{R}^3" /> ohne fehlende Richtung auf. Geometrisch wirkt <InlineMath math="A" /> wie eine schiefe Spiegelung an <InlineMath math="E_A(1)" /> entlang von <InlineMath math="v_3" />, weshalb die Diagonalisierung ihre Wirkung so stark vereinfacht.

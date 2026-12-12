@@ -1,0 +1,71 @@
+# Given
+
+The body makes **<InlineMath math="600\text{ W}" /> of excess heat**, all carried away by evaporating sweat, and **only <InlineMath math="75\%" /> of the sweat evaporates**. The latent heat of vaporisation is <InlineMath math="2.4\times10^{6}\text{ J kg}^{-1}" />. The cyclist has mass <InlineMath math="70\text{ kg}" /> and <InlineMath math="c=3500\text{ J kg}^{-1}\text{ °C}^{-1}" />. The drink matches the sweat's mass and is warmed from <InlineMath math="10\text{ °C}" /> to <InlineMath math="37\text{ °C}" />, with <InlineMath math="c_{\text{water}}=4200\text{ J kg}^{-1}\text{ °C}^{-1}" />.
+
+# Asked
+
+The sweat produced in one hour, the rise in body temperature if no sweat evaporated, the minutes of the excess used to warm the drink, and the rise if only half the usual sweat evaporated.
+
+# Solution
+
+A wet towel on a washing line cools as it dries, because **evaporating water carries heat away**. Water that simply drips off the towel takes no heat with it. Sweat on a cyclist behaves the same way.
+
+> Only sweat that evaporates removes latent heat, so find the evaporated mass from the energy first and then scale up to the total sweat that includes the drips.
+
+## The heat to remove in one hour
+
+The excess runs for <InlineMath math="3600\text{ s}" />, so **the heat to carry away** in that hour is a single product.
+
+<BlockMath math="Q=600\times3600=2.16\times10^{6}\text{ J}" />
+
+## How much sweat one hour needs
+
+Evaporation removes latent heat, so the evaporated mass follows from the energy. **That mass is only the three quarters that evaporates**, so divide by <InlineMath math="0.75" /> to get all the sweat.
+
+<BlockMath math="\begin{aligned}
+m_{\text{evap}}&=\frac{2.16\times10^{6}}{2.4\times10^{6}}=0.90\text{ kg}\\
+m_{\text{sweat}}&=\frac{0.90}{0.75}=1.2\text{ kg}
+\end{aligned}" />
+
+The chart below splits the hour's sweat into the part that evaporates and the part that drips off. Compare the evaporating bar with the total.
+
+<Chart
+  title={<>Sweat in one hour of riding</>}
+  description={<>The cyclist makes <InlineMath math="1.2\text{ kg}" /> of sweat. Only <InlineMath math="0.90\text{ kg}" /> evaporates and carries the heat away, and <InlineMath math="0.30\text{ kg}" /> drips off.</>}
+  bars="apart"
+  categories={["Produced", "Evaporates", "Drips off"]}
+  series={[
+    { label: "Sweat", mark: "bar", values: [1.2, 0.9, 0.3] },
+  ]}
+  valueLabel="Mass of sweat (kg)"
+/>
+
+Only the <InlineMath math="0.90\text{ kg}" /> bar carries heat away, while **the <InlineMath math="0.30\text{ kg}" /> that drips off** still has to be made, so the skin produces <InlineMath math="1.2\text{ kg}" /> in all.
+
+## If the cooling failed
+
+With no evaporation, the whole <InlineMath math="2.16\times10^{6}\text{ J}" /> stays in the <InlineMath math="70\text{ kg}" /> body. **The rise follows the heat left behind**, so half the usual evaporation leaves half the energy in the body.
+
+<BlockMath math="\begin{aligned}
+\Delta\theta&=\frac{2.16\times10^{6}}{(70)(3500)}=8.82\text{ °C}\approx8.8\text{ °C}\\
+\Delta\theta'&=\frac{1.08\times10^{6}}{(70)(3500)}=4.41\text{ °C}\approx4.4\text{ °C}
+\end{aligned}" />
+
+## The price of a cold drink
+
+The cyclist drinks back **all <InlineMath math="1.2\text{ kg}" />**, the drips included, and the body warms it by <InlineMath math="27\text{ °C}" />.
+
+<BlockMath math="\begin{aligned}
+Q_{\text{drink}}&=(1.2)(4200)(37-10)=1.361\times10^{5}\text{ J}\\
+t&=\frac{1.361\times10^{5}}{600}=227\text{ s}\approx3.8\text{ min}
+\end{aligned}" />
+
+## Choices that miss the drips or the hour
+
+- <InlineMath math="0.90\text{ kg}" /> with <InlineMath math="2.8\text{ min}" /> treats the evaporated sweat as all the sweat and **forgets the drips**.
+- <InlineMath math="0.68\text{ kg}" /> with <InlineMath math="2.1\text{ min}" /> multiplies by <InlineMath math="0.75" /> instead of dividing, so the sweat shrinks when it should grow.
+- <InlineMath math="0.15\text{ °C}" /> and <InlineMath math="0.074\text{ °C}" /> work with one minute instead of one hour, sixty times too little heat.
+
+# Answer
+
+In one hour the cyclist produces **<InlineMath math="1.2\text{ kg}" /> of sweat**, the body would warm by **<InlineMath math="8.8\text{ °C}" /> with no evaporation** and by **<InlineMath math="4.4\text{ °C}" /> with half the usual evaporation**, and warming the drink uses **<InlineMath math="3.8\text{ min}" /> of the excess**.

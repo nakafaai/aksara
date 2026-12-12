@@ -1,6 +1,28 @@
-# Subtract the control funnel’s water, then compare the two values
+# Given
 
-The heater gives <InlineMath math="60 \times 300 = 18\,000" /> J. The room melts <InlineMath math="14" /> g in each funnel, so the heater alone melts <InlineMath math="48" /> g, and <InlineMath math="L = 18\,000 \div 0.048 = 3.8 \times 10^5" /> J/kg.
+Two identical funnels are filled with crushed ice at <InlineMath math="0^\circ\text{C}" />. **A <InlineMath math="60\text{ W}" /> immersion heater is buried in one of them** and switched on for <InlineMath math="5.0" /> minutes. In that time <InlineMath math="62\text{ g}" /> of water drips from the heated funnel and **<InlineMath math="14\text{ g}" /> drips from the other funnel**, which has no heater. The accepted specific latent heat of fusion of ice is <InlineMath math="3.34 \times 10^5\text{ J kg}^{-1}" />.
+
+# Asked
+
+The value this experiment gives for the specific latent heat of fusion of ice, and the rate at which the heater was really giving heat to the ice.
+
+# Solution
+
+Two ice cubes on a warm table both melt, even if you aim a hairdryer at only one of them. To know what the hairdryer did, **take away what the warm room did anyway**.
+
+> The control funnel measures the melting the room causes on its own. Only the extra melting in the heated funnel belongs to the energy from the heater.
+
+## Energy from the heater and the ice it melted
+
+The heater delivers its power times the time, and the room melts the same <InlineMath math="14\text{ g}" /> in each funnel, so the heater's own share is **the difference between the two masses**.
+
+<BlockMath math="\begin{aligned}
+E &= Pt = 60\times 300 = 18\,000\text{ J}\\
+m &= 62 - 14 = 48\text{ g} = 0.048\text{ kg}\\
+L &= \frac{E}{m} = \frac{18\,000}{0.048} = 3.75\times 10^5\text{ J kg}^{-1}
+\end{aligned}" />
+
+The flowchart sets the correct route beside a route that skips the control funnel. Compare the value of <InlineMath math="L" /> with the branch marked as having no control.
 
 <Mermaid
   title={<>The Control Funnel Removes the Room’s Share</>}
@@ -10,17 +32,29 @@ The heater gives <InlineMath math="60 \times 300 = 18\,000" /> J. The room melts
       N0["Heater energy: 60 × 300 = 18 000 J"] --> N2["L = 18 000 ÷ 0.048 = 3.8 × 10⁵ J kg⁻¹"]
       N1["Melted by the heater: 62 − 14 = 48 g"] --> N2
       N0 --> N3["Without the control: 18 000 ÷ 0.062 = 2.9 × 10⁵"]
-      N2 --> N4["Too low by (3.75 − 2.90) ÷ 3.75 = 23%"]
-      N3 --> N4
+      N1 --> N5["Real rate: 0.048 × 3.34 × 10⁵ ÷ 300 = 53 W"]
   `}
 />
 
-Without the control, the whole <InlineMath math="62" /> g would be put down to the heater, giving <InlineMath math="2.9 \times 10^5" /> J/kg. That is <InlineMath math="(3.75 - 2.90) \div 3.75 = 23\%" /> **below the better value**.
+Skipping the control funnel gives <InlineMath math="2.9 \times 10^5\text{ J kg}^{-1}" />, because the room's <InlineMath math="14\text{ g}" /> is then **wrongly charged to the heater**.
 
-**The heater’s real output**: melting <InlineMath math="48" /> g truly needs <InlineMath math="0.048 \times 3.34 \times 10^5 = 16\,000" /> J, delivered in <InlineMath math="300" /> s, so the ice really received <InlineMath math="53" /> W. About <InlineMath math="7" /> W of the heater’s output **escaped elsewhere**.
+## Heat that really reached the ice
 
-# Why the other options are wrong
+With the accepted value, melting <InlineMath math="48\text{ g}" /> needs less energy than the heater's rating suggests. Divide that energy by **the <InlineMath math="300\text{ s}" /> it took**.
 
-- <InlineMath math="2.9 \times 10^5" /> and <InlineMath math="69\text{ W}" /> put the room’s melting down to the heater, ignoring the **control funnel**.
-- <InlineMath math="60\text{ W}" /> is only the heater’s **rating**, not what reached the ice.
-- <InlineMath math="1.3 \times 10^6" /> and <InlineMath math="16\text{ W}" /> use the **control funnel’s** <InlineMath math="14" /> g instead of the heater’s share.
+<BlockMath math="\begin{aligned}
+Q &= mL = 0.048\times 3.34\times 10^5 = 16\,030\text{ J}\\
+P &= \frac{Q}{t} = \frac{16\,030}{300} = 53.4\text{ W}
+\end{aligned}" />
+
+The ice received about <InlineMath math="53\text{ W}" />, so about <InlineMath math="7\text{ W}" /> of the heater's output **went somewhere else**, such as into the funnel and the air. That loss is why the experiment's value of <InlineMath math="L" /> came out too high.
+
+## Choices that misplace the room or the rating
+
+- <InlineMath math="2.9 \times 10^5\text{ J kg}^{-1}" /> with <InlineMath math="69\text{ W}" /> charges the room's melting to the heater and ignores the **control funnel**.
+- <InlineMath math="3.8 \times 10^5\text{ J kg}^{-1}" /> with <InlineMath math="60\text{ W}" /> takes the heater's **rating** as the power that reached the ice.
+- <InlineMath math="1.3 \times 10^6\text{ J kg}^{-1}" /> with <InlineMath math="16\text{ W}" /> uses the **control funnel's <InlineMath math="14\text{ g}" />** as the mass melted by the heater.
+
+# Answer
+
+The experiment gives **about <InlineMath math="3.8 \times 10^5\text{ J kg}^{-1}" />** for the specific latent heat of fusion of ice, and the heater was really giving heat to the ice at **about <InlineMath math="53\text{ W}" />**.

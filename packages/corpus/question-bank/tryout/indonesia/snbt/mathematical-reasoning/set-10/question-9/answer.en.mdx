@@ -1,6 +1,18 @@
-You're looking for the number of boxes of cups for all five stations. The key is rule two: **each station gets its own whole boxes**. So here's the plan: find the planned cups at each station, round up to whole boxes station by station, then add the boxes of all five stations.
+# Given
 
-# Planned cups at each station
+The five half-marathon water stations expect <InlineMath math="1{,}200" />, <InlineMath math="1{,}180" />, <InlineMath math="1{,}140" />, <InlineMath math="1{,}100" />, and <InlineMath math="1{,}050" /> runners, with **<InlineMath math="1" /> cup per runner at stations <InlineMath math="1" /> and <InlineMath math="2" /> and <InlineMath math="2" /> cups per runner at stations <InlineMath math="3" /> through <InlineMath math="5" />**.
+
+Each station plans for expected use plus a <InlineMath math="10\%" /> reserve and receives whole boxes of <InlineMath math="100" /> cups that cannot be shared across stations.
+
+# Asked
+
+How many boxes of cups must the organisers provide for all five water stations?
+
+# Solution
+
+> Compute each station's planned cups with the ten percent reserve, round every station's need up to whole boxes independently, and sum the five station counts.
+
+## Planned cups at each station
 
 At stations <InlineMath math="1" /> and <InlineMath math="2" /> each runner takes <InlineMath math="1" /> cup, while at stations <InlineMath math="3" /> to <InlineMath math="5" /> **each runner takes two cups**. The <InlineMath math="10\%" /> reserve makes the planned cups equal to <InlineMath math="110\%" /> of the expected use.
 
@@ -12,7 +24,7 @@ At stations <InlineMath math="1" /> and <InlineMath math="2" /> each runner take
 \text{station 5} &= 1.1\cdot(2\cdot1{,}050)=1.1\cdot2{,}100=2{,}310
 \end{aligned}" />
 
-# Whole boxes for each station
+## Whole boxes for each station
 
 One box holds <InlineMath math="100" /> cups, and its contents can't be shared with another station. So each station needs its planned cups divided by <InlineMath math="100" />, **rounded up**, even when the extra is tiny.
 
@@ -28,7 +40,7 @@ One box holds <InlineMath math="100" /> cups, and its contents can't be shared w
 \text{total boxes} &= 14+13+26+25+24=102
 \end{aligned}" />
 
-The chart below compares each station's planned cups with the whole boxes it gets. **The gap in every pair of bars is less than one box**, so no station can drop a box.
+The chart below compares each station's planned cups against the total cups packed into its whole boxes.
 
 <Chart
   title={<>Planned cups and cups in whole boxes at each station</>}
@@ -42,11 +54,13 @@ The chart below compares each station's planned cups with the whole boxes it get
   valueLabel="Cups"
 />
 
-# Checking the leftover cups
+Across every pair of bars, **the gap between planned cups and boxed cups stays below <InlineMath math="100" /> cups**, confirming that upward rounding adds no spare box at any station.
+
+## Checking the leftover cups
 
 Each station's box count is the smallest possible exactly when its leftover cups are fewer than one box. The leftovers are <InlineMath math="80" />, <InlineMath math="2" />, <InlineMath math="92" />, <InlineMath math="80" />, and <InlineMath math="90" /> cups. All of them are under <InlineMath math="100" />, so **no station can drop a box**.
 
-# The wrong options
+## The wrong options
 
 Each wrong option **breaks one rule about packing or using cups**.
 
@@ -55,4 +69,6 @@ Each wrong option **breaks one rule about packing or using cups**.
 - <InlineMath math="90" /> boxes forgets the <InlineMath math="10\%" /> reserve.
 - <InlineMath math="65" /> boxes forgets that runners at stations <InlineMath math="3" /> to <InlineMath math="5" /> take <InlineMath math="2" /> cups.
 
-So the organisers have to provide <InlineMath math="102" /> boxes of cups for the five stations.
+# Answer
+
+**The organisers must provide <InlineMath math="102" /> boxes of cups for the five stations**.

@@ -23,7 +23,16 @@ A complex matrix <InlineMath math="A \in \mathbb{C}^{n \times n}" /> is called n
 
 This algebraic condition makes eigenspaces for distinct eigenvalues orthogonal. Over <InlineMath math="\mathbb{C}" />, it also allows a unitary diagonalization.
 
-Test normality by computing <InlineMath math="\|A^HA-AA^H\|_F" />. The symmetric matrix <InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> and the rotation <InlineMath math="\begin{pmatrix}0&-1\\1&0\end{pmatrix}" /> give <InlineMath math="0" />. The shear <InlineMath math="\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> gives <InlineMath math="A^TA-AA^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />, so the gap is <InlineMath math="\sqrt2" /> and that matrix is not normal.
+> Think of normality as a symmetry check on the matrix's own geometry: when <InlineMath math="A" /> and <InlineMath math="A^H" /> commute, stretching and rotating happen along mutually perpendicular axes with no hidden shear.
+
+Test normality by computing the Frobenius norm gap <InlineMath math="\|A^HA-AA^H\|_F" /> for three test matrices:
+
+<MathContainer>
+<BlockMath math="A_{\text{sym}}=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A_{\text{rot}}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad A_{\text{shear}}=\begin{pmatrix}1&1\\0&1\end{pmatrix}" />
+<BlockMath math="A_{\text{shear}}^T A_{\text{shear}}-A_{\text{shear}}A_{\text{shear}}^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />
+</MathContainer>
+
+The symmetric matrix and the rotation both give a gap of <InlineMath math="0" />. The shear leaves a nonzero commutator of norm <InlineMath math="\sqrt2" />, so it fails the normality test.
 
 <BarChart
   title={<>How far <InlineMath math="A^HA" /> is from <InlineMath math="AA^H" /></>}
@@ -36,6 +45,8 @@ Test normality by computing <InlineMath math="\|A^HA-AA^H\|_F" />. The symmetric
   ]}
   chartConfig={{ value: { label: "Frobenius norm gap", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Only the shear rises above zero, reaching height <InlineMath math="\sqrt2" />. Both zero-height bars confirm that symmetry and pure rotation belong to the normal family, while shearing breaks commutativity with the transpose.
 
 ## Special Properties of Eigenspaces of Normal Matrices
 
@@ -65,7 +76,11 @@ This identity also proves orthogonality. If <InlineMath math="Av=\lambda v" /> a
 <BlockMath math="=\overline{\mu}v^Hw\qquad\Longrightarrow\qquad v^Hw=0" />
 </MathContainer>
 
-The symmetric matrix <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" /> is normal. The eigenvalues <InlineMath math="4" /> and <InlineMath math="2" /> differ, so the eigenspaces must be perpendicular: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> and <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> satisfy <InlineMath math="u_1^Tu_2=0" />. Once normalized, they are already an orthonormal basis.
+Consider this symmetric, hence normal, matrix:
+
+<BlockMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" />
+
+Its eigenvalues <InlineMath math="4" /> and <InlineMath math="2" /> differ, so the eigenspaces must be perpendicular: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> and <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> satisfy <InlineMath math="u_1^Tu_2=0" />. Once normalized, they are already an orthonormal basis.
 
 <MathVisual
   title={<>The eigenspaces for <InlineMath math="4" /> and <InlineMath math="2" /> are perpendicular</>}
@@ -91,6 +106,8 @@ The symmetric matrix <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" /
     "second-image": <InlineMath math="Au_2=2u_2" />,
   }}
 />
+
+The gray corner square shows why distinct eigenvalues are so powerful for normal matrices: <InlineMath math="u_1" /> and <InlineMath math="u_2" /> meet at a clean <InlineMath math="90^\circ" /> angle, and <InlineMath math="A" /> scales each unit vector purely along its own ray by <InlineMath math="4" /> and <InlineMath math="2" />.
 
 ## Hermitian and Unitary Matrices as Examples of Normal Matrices
 
@@ -125,7 +142,9 @@ The vectors are **orthonormal because** <InlineMath math="u_1^Hu_3=0" /> and bot
 
 ### Unitary Matrices and Eigenvalues on the Unit Circle
 
-Unitary matrices have the property <InlineMath math="A^H = A^{-1}" />. To prove that unitary matrices are also normal, we substitute into the definition and get <InlineMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />.
+Unitary matrices have the property <InlineMath math="A^H = A^{-1}" />. Substituting this identity directly into the normality condition confirms that every unitary matrix commutes with its adjoint:
+
+<BlockMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />
 
 Eigenvalues of unitary matrices have magnitude <InlineMath math="1" />, so they lie on the **unit circle** in the complex plane. If <InlineMath math="Av=\lambda v" /> with <InlineMath math="v\neq0" />, unitarity preserves the norm:
 
@@ -166,3 +185,5 @@ The complex plane below shows where the eigenvalues of two families of normal ma
     "down": <InlineMath math="e^{-i\pi/3}" />,
   }}
 />
+
+Notice the two distinct geometric homes in the complex plane: Hermitian symmetry locks eigenvalues onto the real axis, while unitarity locks them onto the unit circle. A matrix that is both Hermitian and unitary can only place its eigenvalues at <InlineMath math="1" /> or <InlineMath math="-1" />, the two points where those sets intersect.

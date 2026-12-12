@@ -1,0 +1,79 @@
+# Diberi
+
+Pemanas <InlineMath math="240\text{ V}" /> mempunyai **gegelung <InlineMath math="60\,\Omega" /> dan <InlineMath math="40\,\Omega" />** serta **fius <InlineMath math="13\text{ A}" />** pada palamnya. LOW menyambung kedua-dua gegelung secara sesiri, MEDIUM menggunakan gegelung <InlineMath math="40\,\Omega" /> sahaja, dan HIGH menyambung kedua-duanya secara selari. Kemudian **gegelung <InlineMath math="40\,\Omega" /> terbakar putus** dan tidak lagi mengalirkan arus.
+
+# Ditanya
+
+Kuasa pada LOW sebelum kerosakan, kuasa terbesar selepas kerosakan, rintangan terkecil gegelung pengganti supaya HIGH tidak memutuskan fius, dan kuasa pada LOW dengan gegelung pengganti itu.
+
+# Penyelesaian
+
+Tiada sesiapa dapat menyeberangi jambatan yang sudah runtuh. Gegelung yang terbakar putus berbuat begitu kepada arus: **setiap laluan melaluinya menjadi mati**, dan hanya laluan yang mengelakkannya masih dapat memanaskan.
+
+> Daripada bekalan voltan yang tetap, kuasa bertambah apabila jumlah rintangan berkurang, dan arus berubah setiap kali rintangan berubah.
+
+## Kuasa pada LOW sebelum kerosakan
+
+LOW menyambung dua gegelung **secara sesiri**, jadi rintangannya dijumlahkan:
+
+<BlockMath math="\begin{aligned}
+R_L&=60+40=100\,\Omega\\
+P_L&=\frac{240^2}{100}=576\text{ W}
+\end{aligned}" />
+
+## Kuasa terbesar selepas kerosakan
+
+Carta alir di bawah mengikuti setiap kedudukan suis selepas gegelung <InlineMath math="40\,\Omega" /> rosak, dan kemudian selepas pembaikan. Cari kedudukan yang masih mempunyai laluan lengkap.
+
+<Mermaid
+  title={<>Apa yang masih boleh dilakukan suis</>}
+  description={<>Gegelung yang putus mematikan LOW dan MEDIUM sepenuhnya. Selepas dibaiki, HIGH menarik tepat <InlineMath math="13\text{ A}" /> dan LOW memberi <InlineMath math="665\text{ W}" />.</>}
+  chart={`
+    flowchart TD
+      N0["Gegelung 40 Ω terbakar putus"]
+      N1["LOW: satu laluan melalui kedua-dua gegelung, 0 W"]
+      N2["MEDIUM: hanya gegelung yang terbakar, 0 W"]
+      N3["HIGH: cabang 60 Ω sahaja, 960 W"]
+      N4["Pasang gegelung 26.7 Ω"]
+      N5["HIGH: 18.5 Ω semuanya, 13 A, 3.1 kW"]
+      N6["LOW: 86.7 Ω semuanya, 665 W"]
+      N0 --> N1
+      N0 --> N2
+      N0 --> N3
+      N1 --> N4
+      N2 --> N4
+      N3 --> N4
+      N4 --> N5
+      N4 --> N6
+  `}
+/>
+
+LOW mengalirkan arus melalui kedua-dua gegelung dalam satu laluan dan MEDIUM hanya menggunakan gegelung yang terbakar, jadi **kedua-duanya tidak memberi apa-apa**. HIGH masih ada cabang <InlineMath math="60\,\Omega" />, dan cabang itu sahaja menentukan kuasa terbesar:
+
+<BlockMath math="P_{\max}=\frac{240^2}{60}=960\text{ W}" />
+
+## Gegelung pengganti yang terkecil
+
+Pada HIGH, fius membenarkan **paling banyak <InlineMath math="13\text{ A}" /> bagi kedua-dua cabang bersama**, dan cabang <InlineMath math="60\,\Omega" /> sudah mengambil sebahagiannya:
+
+<BlockMath math="\begin{aligned}
+I_{60}&=\frac{240}{60}=4.0\text{ A}\\
+I_R&\le13-4.0=9.0\text{ A}\\
+R&\ge\frac{240}{9.0}=26.7\,\Omega
+\end{aligned}" />
+
+## LOW dengan gegelung baharu
+
+LOW kini mempunyai **jumlah rintangan yang lebih kecil daripada dahulu**, jadi lebih banyak arus mengalir dan kuasanya naik:
+
+<BlockMath math="P_L'=\frac{240^2}{60+26.7}=665\text{ W}" />
+
+## Jawapan yang terlupa arus turut berubah
+
+- Kuasa terbesar <InlineMath math="1.44\text{ kW}" /> ialah kuasa MEDIUM daripada gegelung yang **tidak lagi mengalirkan arus**.
+- Gegelung pengganti <InlineMath math="18.5\,\Omega" />, berserta <InlineMath math="734\text{ W}" /> yang terhasil daripadanya, membiarkan gegelung baharu membawa seluruh <InlineMath math="13\text{ A}" /> dan terlupa <InlineMath math="4.0\text{ A}" /> dalam gegelung yang satu lagi.
+- Kuasa LOW <InlineMath math="499\text{ W}" /> mengekalkan arus lama <InlineMath math="2.4\text{ A}" /> dalam <InlineMath math="I^2R" />, sedangkan arus naik apabila rintangan berkurang.
+
+# Jawapan
+
+LOW memberi **<InlineMath math="576\text{ W}" /> sebelum kerosakan, pemanas memberi paling banyak <InlineMath math="960\text{ W}" /> selepasnya, gegelung baharu memerlukan sekurang-kurangnya <InlineMath math="26.7\,\Omega" />, dan LOW kemudian memberi <InlineMath math="665\text{ W}" />**.

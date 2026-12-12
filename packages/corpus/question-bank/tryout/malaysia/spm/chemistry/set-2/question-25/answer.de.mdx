@@ -1,36 +1,74 @@
-# Die Kupfer(II)-Ionen bestimmen, wie weit die Zelle läuft
+# Gegeben
 
-Die Zelle hört auf, wenn die Kupfer(II)-Ionen verbraucht sind, also **legt ihre Stoffmenge die Elektronen fest**. Diese Elektronen stammen aus Zinkatomen, die in Lösung gehen, und die neuen Zinkionen kommen zu den Zinkionen dazu, die schon in der Halbzelle waren.
+Unreines Kupfer mit Zink und Silber ist die Anode in **<InlineMath math="500\text{ cm}^3" /> Kupfer(II)-sulfatlösung der Konzentration <InlineMath math="0{,}500\text{ mol dm}^{-3}" />**, reines Kupfer die Kathode. Kupfer und Zink lösen sich an der Anode, Silber fällt als Anodenschlamm ab, und **nur Kupfer scheidet sich ab**. Die Anode verliert <InlineMath math="7{,}00\text{ g}" />, **die Kathode nimmt <InlineMath math="6{,}40\text{ g}" /> zu**, und <InlineMath math="0{,}650\text{ g}" /> Zink lösen sich. Es gilt Cu <InlineMath math="=64" /> und Zn <InlineMath math="=65" />.
 
-Lass die Zelle im Labor laufen: Am Minuspol löst sich Zink auf, am Pluspol scheidet sich Kupfer ab, beides für dieselben <InlineMath math="0{,}030\text{ mol}" /> Elektronen.
+# Gesucht
 
-<ChemicalCellLab
-  title={<>Die Zink-Kupfer-Zelle bis zum Ende</>}
-  description={<>Die Zinkplatte löst sich auf, und die Kupferplatte wächst, bis die Kupfer(II)-Ionen, <InlineMath math="0{,}015\text{ mol}" />, verbraucht sind.</>}
-  metals={["zinc", "copper"]}
-  electrons={0.03}
+Die Masse des Kupfers, das sich von der Anode löst, die Masse des Anodenschlamms und die Endkonzentration der Kupfer(II)-Ionen.
+
+# Lösung
+
+Stell dir ein Drehkreuz vor, das jede Person zählt, die hindurchgeht. Die Kathode ist dieses Drehkreuz: Nur Kupfer landet auf ihr, also **zählt ihre Zunahme jedes Elektron, das durch den Stromkreis geflossen ist**. Jedes dieser Elektronen kam von der Anode, aber Kupfer musste sich die Arbeit mit Zink teilen.
+
+> Bei der Raffination legt die Zunahme der Kathode die Elektronen fest, während der Verlust der Anode eine Mischung aus gelösten Metallen und abgefallenem Schlamm ist, die du auseinandernehmen musst.
+
+Schick im Labor unten <InlineMath math="0{,}200\text{ mol}" /> Elektronen durch die Zelle. Es zeigt den Vergleichsfall, eine Anode aus reinem Kupfer.
+
+<ElectrolysisLab
+  title={<>Dieselbe Ladung durch reines Kupfer</>}
+  description={<>Bei <InlineMath math="0{,}200\text{ mol}" /> Elektronen würde eine Anode aus reinem Kupfer genau die <InlineMath math="6{,}40\text{ g}" /> verlieren, die die Kathode gewinnt, und die Kupfer(II)-Ionen blieben konstant.</>}
+  cells={[{ electrode: "copper", electrolyte: "copper-sulfate" }]}
+  electrons={0.2}
   showProducts
   labels={{
-    atNegative: <>Am Minuspol</>,
-    atPositive: <>Am Pluspol</>,
+    anode: "Anode",
+    atAnode: <>An der Anode</>,
+    atCathode: <>An der Kathode</>,
+    battery: "Batterie",
+    cathode: "Kathode",
+    cells: [<>Kupfer(II)-sulfat-Lösung, Kupferelektroden</>],
     electrons: <>Geflossene Elektronen</>,
-    halfCells: <>Halbzellen</>,
-    view: "Galvanische Zelle aus Zink und Kupfer",
-    voltage: <>Zellspannung</>,
-    voltmeter: "V",
+    ph: <>pH-Wert des Elektrolyten</>,
+    trends: { falls: <>sinkt</>, rises: <>steigt</>, steady: <>bleibt gleich</> },
+    view: "Kupferraffination durch Elektrolyse",
   }}
 />
 
+Das Labor zeigt, dass die reine Anode genau so viel verliert, wie die Kathode gewinnt, und das Blau bleibt gleich. **Die unreine Anode ändert beides**, weil Zink einen Teil der Elektronen liefert und Silber ohne Elektronen abfällt.
+
+## Elektronen von Kupfer und Zink
+
+Die Zunahme der Kathode liefert die gesamten Elektronen. Zink ist unedler als Kupfer und löst sich mit, also **liefert Kupfer nur die Elektronen, die das Zink nicht liefert**:
+
 <BlockMath math="\begin{aligned}
-n(\text{Cu}^{2+})&=0{,}30\times\frac{50{,}0}{1000}=0{,}015\text{ mol}\Rightarrow m(\text{Cu})=0{,}015\times64=0{,}96\text{ g}\\
-n(e^-)&=2\times0{,}015=0{,}030\text{ mol}\Rightarrow n(\text{Zn gelöst})=0{,}015\text{ mol}\\
-[\text{Zn}^{2+}]&=\frac{0{,}10\times0{,}0500+0{,}015}{0{,}0500}=\frac{0{,}020}{0{,}0500}=0{,}40\text{ mol dm}^{-3}
+n(e^-)&=2\times\frac{6{,}40}{64}=0{,}200\text{ mol}\\
+n(e^-)_{\text{Zn}}&=2\times\frac{0{,}650}{65}=0{,}0200\text{ mol}\\
+n(\text{Cu})_{\text{gelöst}}&=\frac{0{,}200-0{,}0200}{2}=0{,}0900\text{ mol},\quad m=0{,}0900\times64=5{,}76\text{ g}
 \end{aligned}" />
 
-Die Kupferelektrode nimmt also um <InlineMath math="0{,}96\text{ g}" /> zu, und die Zinkionen erreichen <InlineMath math="0{,}40\text{ mol dm}^{-3}" />.
+## Woraus der Massenverlust besteht
 
-# Warum die anderen Antworten falsch sind
+Die <InlineMath math="7{,}00\text{ g}" /> haben die Anode auf drei Wegen verlassen: Kupfer und Zink gingen in Lösung, Silber fiel auf den Boden. **Alles, was nicht Kupfer oder Zink ist, ist Anodenschlamm**:
 
-- <InlineMath math="0{,}30\text{ mol dm}^{-3}" /> zählt nur die neuen Zinkionen, <InlineMath math="\tfrac{0{,}015}{0{,}0500}" />, und vergisst die <InlineMath math="0{,}0050\text{ mol}" />, die schon in der Halbzelle waren.
-- <InlineMath math="1{,}92\text{ g}" /> und <InlineMath math="0{,}70\text{ mol dm}^{-3}" /> nehmen die <InlineMath math="0{,}030\text{ mol}" /> Elektronen als Stoffmenge von Kupfer und Zink. **Jedes Atom gibt oder nimmt zwei Elektronen**.
-- Zinkionen, die bei <InlineMath math="0{,}10\text{ mol dm}^{-3}" /> bleiben, behandeln die Zinkhalbzelle als Zuschauer, obwohl jedes Elektron im Stromkreis von einem Zinkatom stammt, das dort zum Ion wird.
+<BlockMath math="m(\text{Schlamm})=7{,}00-5{,}76-0{,}650=0{,}590\text{ g}" />
+
+## Warum das Blau leicht verblasst
+
+Die Anode gab <InlineMath math="0{,}0900\text{ mol}" /> Kupfer(II)-Ionen ab, die Kathode nahm <InlineMath math="0{,}100\text{ mol}" /> heraus. **Die fehlenden <InlineMath math="0{,}0100\text{ mol}" /> sind der Anteil des Zinks**, an deren Stelle jetzt Zinkionen in der Lösung stehen:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cu}^{2+})&=0{,}500\times\frac{500}{1000}+0{,}0900-0{,}100=0{,}240\text{ mol}\\
+[\text{Cu}^{2+}]&=\frac{0{,}240}{0{,}500}=0{,}480\text{ mol dm}^{-3}
+\end{aligned}" />
+
+Der kleine Rückgang passt ins Bild: Das Zink lieferte nur ein Zehntel der Elektronen, also sinken die Kupfer(II)-Ionen nur wenig.
+
+## Wo die unreine Anode täuscht
+
+- <InlineMath math="6{,}40\text{ g}" /> gelöstes Kupfer und gleichbleibende <InlineMath math="0{,}500\text{ mol dm}^{-3}" /> behandeln die Anode als **reines Kupfer** wie im Labor.
+- <InlineMath math="0{,}500\text{ mol dm}^{-3}" /> zu den richtigen Massen vergisst, dass Zink einen Teil der Elektronen geliefert hat, also weniger Kupfer in Lösung ging als herauskam.
+- <InlineMath math="1{,}24\text{ g}" /> Schlamm zählt das Zink zum Silber, doch Zinkionen sind gelöst und liegen nicht unter der Anode.
+
+# Antwort
+
+**<InlineMath math="5{,}76\text{ g}" /> Kupfer** lösen sich von der Anode, **<InlineMath math="0{,}590\text{ g}" /> Anodenschlamm** entstehen, und die Kupfer(II)-Ionen enden bei **<InlineMath math="0{,}480\text{ mol dm}^{-3}" />**.

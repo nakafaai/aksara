@@ -1,6 +1,18 @@
-Setiap pernyataan perlu diuji sendiri. Rencananya: tulis dulu biaya ketiga paket untuk sewa <InlineMath math="3" /> hari sebagai rumus jarak total <InlineMath math="x" /> km, lalu pakai rumus itu untuk pernyataan pertama, kedua, dan keempat. Pernyataan ketiga membandingkan dua masa sewa, jadi **diskon dan jatah harus dihitung ulang** untuk masing-masing.
+# Diketahui
 
-# Rumus biaya sewa tiga hari
+Seorang penyewa membandingkan biaya Paket A (<InlineMath math="\text{Rp}200{.}000" /> per hari dan <InlineMath math="\text{Rp}1{.}500" /> per km), Paket B (<InlineMath math="\text{Rp}350{.}000" /> per hari, jatah <InlineMath math="150\text{ km}" /> per hari, dan <InlineMath math="\text{Rp}3{.}000" /> per km kelebihan), serta Paket C (<InlineMath math="\text{Rp}500{.}000" /> per hari tanpa batas jarak). Tiga pernyataan menguji **sewa singkat <InlineMath math="3" /> hari** (tanpa diskon), sedangkan pernyataan ketiga membandingkan **sewa Paket B selama <InlineMath math="4" /> hari dan <InlineMath math="5" /> hari** untuk jarak total <InlineMath math="700\text{ km}" /> dengan diskon <InlineMath math="20\%" /> mulai <InlineMath math="5" /> hari.
+
+# Ditanyakan
+
+Nilai kebenaran (benar atau salah) dari keempat pernyataan tentang perbandingan biaya sewa ketiga paket.
+
+# Penyelesaian
+
+> Ubah biaya sewa tiga hari menjadi fungsi jarak total agar satu titik pertemuan ketiga garis langsung menuntaskan tiga pernyataan pertama dan terakhir sekaligus.
+
+Untuk menguji keempat pernyataan secara rapi, kita susun dulu rumus biaya sewa <InlineMath math="3" /> hari dalam peubah jarak <InlineMath math="x" /> km. Khusus pernyataan ketiga yang membandingkan dua lama sewa, **diskon dan jatah dihitung ulang** secara terpisah.
+
+## Rumus biaya sewa tiga hari
 
 Sewa <InlineMath math="3" /> hari belum mencapai <InlineMath math="5" /> hari, jadi tidak ada diskon. Jatah Paket B adalah <InlineMath math="3\times150=450\text{ km}" />. **Paket B baru dikenai biaya jarak setelah jarak total melewati** <InlineMath math="450\text{ km}" />, jadi rumusnya punya dua bagian:
 
@@ -25,7 +37,9 @@ Grafik berikut menggambar ketiga rumus itu untuk jarak <InlineMath math="0" /> s
   valueLabel="Biaya (rupiah)"
 />
 
-# Pernyataan pertama
+Amati posisi garis di antara <InlineMath math="450\text{ km}" /> dan <InlineMath math="600\text{ km}" />: garis Paket B masih berada di bawah garis Paket C, lalu tepat setelah <InlineMath math="600\text{ km}" /> garis Paket B menyalip garis Paket A ke posisi paling atas.
+
+## Pernyataan pertama
 
 Untuk jarak di atas jatah, bandingkan <InlineMath math="A(x)" /> dengan bagian kedua <InlineMath math="B(x)" />:
 
@@ -35,9 +49,16 @@ Untuk jarak di atas jatah, bandingkan <InlineMath math="A(x)" /> dengan bagian k
 x &> 600
 \end{aligned}" />
 
-Jadi, **untuk jarak lebih dari** <InlineMath math="600\text{ km}" />, Paket A lebih murah daripada Paket B. Contohnya pada <InlineMath math="700\text{ km}" />: Paket A <InlineMath math="600{.}000+1{.}050{.}000=1{.}650{.}000" />, sedangkan Paket B <InlineMath math="1{.}050{.}000+750{.}000=1{.}800{.}000" />. Pernyataan pertama hanya membandingkan Paket A dan Paket B, jadi pernyataan ini **benar** walaupun Paket C lebih murah lagi.
+Jadi, **untuk jarak lebih dari** <InlineMath math="600\text{ km}" />, Paket A lebih murah daripada Paket B. Contohnya pada jarak <InlineMath math="700\text{ km}" />:
 
-# Pernyataan kedua
+<BlockMath math="\begin{aligned}
+A(700) &= 600{.}000+1{.}050{.}000=1{.}650{.}000\\
+B(700) &= 1{.}050{.}000+750{.}000=1{.}800{.}000
+\end{aligned}" />
+
+Pernyataan pertama hanya membandingkan Paket A dan Paket B, jadi pernyataan ini **benar** walaupun Paket C lebih murah lagi.
+
+## Pernyataan kedua
 
 Kata "pasti" berarti satu contoh yang gagal sudah cukup untuk menyalahkannya. Ambil <InlineMath math="x=500" />, yang lebih dari <InlineMath math="450" />:
 
@@ -46,9 +67,16 @@ B(500) &= 1{.}050{.}000+3{.}000\times50=1{.}200{.}000\\
 A(500) &= 600{.}000+1{.}500\times500=1{.}350{.}000
 \end{aligned}" />
 
-Paket B <InlineMath math="1{.}200{.}000" /> lebih murah daripada Paket C <InlineMath math="1{.}500{.}000" />. Paket B baru kalah dari Paket C kalau <InlineMath math="3{.}000x-300{.}000>1{.}500{.}000" />, yaitu <InlineMath math="x>600" />. Jadi, **melewati jatah belum membuat Paket C termurah**, dan pernyataan kedua **salah**.
+Paket B sebesar <InlineMath math="\text{Rp}1{.}200{.}000" /> masih lebih murah daripada Paket C sebesar <InlineMath math="\text{Rp}1{.}500{.}000" />. Paket B baru kalah dari Paket C ketika syarat berikut terpenuhi:
 
-# Pernyataan ketiga
+<BlockMath math="\begin{aligned}
+3{.}000x-300{.}000 &> 1{.}500{.}000\\
+x &> 600
+\end{aligned}" />
+
+Jadi, **melewati jatah belum membuat Paket C termurah**, dan pernyataan kedua **salah**.
+
+## Pernyataan ketiga
 
 Sewa <InlineMath math="4" /> hari tanpa diskon, dengan jatah <InlineMath math="600\text{ km}" />. Sewa <InlineMath math="5" /> hari mendapat diskon, dengan jatah <InlineMath math="750\text{ km}" />:
 
@@ -59,7 +87,7 @@ B_{5\text{ hari}} &= 0{,}8\times5\times350{.}000+0=1{.}400{.}000
 
 Diskon <InlineMath math="20\%" /> membuat tarif harian <InlineMath math="5" /> hari sama dengan tarif <InlineMath math="4" /> hari, karena <InlineMath math="0{,}8\times5=4" />. Hari kelima juga **menambah jatah** <InlineMath math="150\text{ km}" /> sehingga kelebihan jarak hilang. Pernyataan ketiga **benar**.
 
-# Pernyataan keempat
+## Pernyataan keempat
 
 Masukkan <InlineMath math="x=600" /> ke rumus sewa <InlineMath math="3" /> hari:
 
@@ -71,4 +99,6 @@ C(600) &= 1{.}500{.}000
 
 Ketiganya **tepat sama besar**, jadi pernyataan keempat **benar**. Hasil ini cocok dengan pernyataan pertama dan kedua: tepat di <InlineMath math="600\text{ km}" /> Paket A dan Paket B sama-sama menyamai Paket C.
 
-Jadi, pernyataan pertama benar, pernyataan kedua salah, pernyataan ketiga benar, dan pernyataan keempat benar.
+# Jawaban
+
+Urutan kebenaran keempat pernyataan berturut-turut adalah **Benar, Salah, Benar, dan Benar**.

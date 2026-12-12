@@ -1,19 +1,78 @@
-# Bestimme das begrenzende Edukt vor der Ausbeute
+# Gegeben
 
-Ein schwerlösliches Salz entsteht durch **Fällung aus zwei löslichen Salzen** und wird dann filtriert, gespült und getrocknet. Die Ausbeute muss am zuerst verbrauchten Edukt gemessen werden.
+Eine **Antazidtablette von <InlineMath math="1{,}00\text{ g}" />** enthält Magnesiumcarbonat und Magnesiumhydroxid, und **der Rest reagiert nicht**. Sie kommt in **<InlineMath math="50{,}0\text{ cm}^3" /> Salzsäure mit <InlineMath math="0{,}500\text{ mol dm}^{-3}" />** und liefert **<InlineMath math="120\text{ cm}^3" /> Kohlenstoffdioxid** bei Raumbedingungen. Die Lösung wird auf <InlineMath math="250\text{ cm}^3" /> aufgefüllt, und **eine Portion von <InlineMath math="25{,}0\text{ cm}^3" /> braucht <InlineMath math="25{,}0\text{ cm}^3" /> Natronlauge mit <InlineMath math="0{,}0200\text{ mol dm}^{-3}" />**.
+
+# Gesucht
+
+Die Massen an Magnesiumcarbonat und Magnesiumhydroxid in der Tablette und die Masse des entstehenden Magnesiumchlorids.
+
+# Lösung
+
+Stell dir <InlineMath math="25" /> Münzen vor, die für drei Dinge draufgehen: eine Busfahrt mit Ticket, Münzen, die noch in der Tasche sind, und einen Snack ohne Beleg. Der Snack kostete, was die anderen zwei übrig lassen. **Die Säure ist das Budget**, das Gas zeigt den Anteil des Carbonats, die Titration den Rest, und das Hydroxid nahm den übrigen Teil.
+
+> Speist ein Reaktant mehrere Reaktionen, musst du jeden Anteil verbuchen, denn die messbaren Anteile legen den nicht messbaren fest.
+
+## Das Gas legt das Carbonat fest
+
+Nur das Carbonat sprudelt, und **ein Carbonat liefert ein Kohlenstoffdioxid**, während es zwei Säuremoleküle verbraucht:
+
+<BlockMath math="\begin{aligned}
+n(\text{MgCO}_3)&=n(\text{CO}_2)=\frac{120}{24\,000}=0{,}00500\text{ mol}\\
+m(\text{MgCO}_3)&=0{,}00500\times84=0{,}420\text{ g}\\
+n(\text{HCl})_{\text{MgCO}_3}&=2\times0{,}00500=0{,}0100\text{ mol}
+\end{aligned}" />
+
+Das ist der erste Anteil der Säure, gemessen über das Gas.
+
+## Die Titration findet die unbenutzte Säure
+
+Die Portion ist ein Zehntel des Kolbens, und ihr Natriumhydroxid entspricht derselben Stoffmenge Säure. **Rechne auf den ganzen Kolben hoch**:
+
+<BlockMath math="\begin{aligned}
+n(\text{NaOH})&=0{,}0200\times0{,}0250=0{,}000500\text{ mol}\\
+n(\text{HCl})'&=10\times0{,}000500=0{,}00500\text{ mol}
+\end{aligned}" />
+
+Das ist der zweite Anteil, die Säure, die nichts in der Tablette berührt hat.
+
+## Das Hydroxid nimmt den Rest
+
+Das Flussdiagramm teilt die <InlineMath math="25{,}0\text{ mmol}" /> Säure in drei Zweige. Achte auf den Zweig, den weder das Gas noch die Titration misst.
 
 <Mermaid
-  title={<>Welcher Stoff den Niederschlag begrenzt</>}
-  description={<>Die Sulfationen sind zuerst verbraucht, sie bestimmen also die Masse an Blei(II)-sulfat, und die Ausbeute vergleicht die trockene Masse mit dieser Grenze.</>}
-  chart={"flowchart LR\n  A[Pb2+: 0,0100 mol] --> C[Mischen]\n  B[SO4 2-: 0,00750 mol, zuerst verbraucht] --> C\n  C --> D[Höchstens 0,00750 mol PbSO4, 2,27 g]\n  D --> E[2,05 g erhalten, Ausbeute 90,2 %]"}
+  title={<>Wie sich die Salzsäure aufteilt</>}
+  description={<>Die Säure teilt sich dreifach. Das Gas misst einen Zweig, die Titration einen anderen, und das Hydroxid nimmt, was dazwischen liegt.</>}
+  chart={`
+    flowchart TD
+      N0["25,0 mmol HCl zugegeben"]
+      N1["10,0 mmol an MgCO₃: 120 cm³ CO₂"]
+      N2["10,0 mmol an Mg(OH)₂"]
+      N3["5,00 mmol übrig: 25,0 cm³ NaOH pro Portion"]
+      N4["10,0 mmol MgCl₂: 0,950 g"]
+      N0 --> N1
+      N0 --> N2
+      N0 --> N3
+      N1 --> N4
+      N2 --> N4
+  `}
 />
 
-- Stoffmenge <InlineMath math="\text{Pb}^{2+}" />: <InlineMath math="0{,}500 \times \dfrac{20{,}0}{1000} = 0{,}0100\text{ mol}" />. Stoffmenge <InlineMath math="\text{SO}_4^{2-}" />: <InlineMath math="0{,}500 \times \dfrac{15{,}0}{1000} = 0{,}00750\text{ mol}" />.
-- Blei- und Sulfationen reagieren <InlineMath math="1 : 1" />, also ist das Sulfat zuerst verbraucht: höchstens <InlineMath math="0{,}00750 \times 303 = 2{,}27\text{ g}" /> Blei(II)-sulfat.
-- Ausbeute: <InlineMath math="\dfrac{2{,}05}{2{,}27} \times 100\,\% = 90{,}2\,\%" />.
+**Das Hydroxid hat verbraucht, was die anderen zwei Zweige nicht nahmen**, zwei Säuremoleküle pro Formeleinheit. Beide Verbindungen bringen dann je ein Magnesium in jedes Magnesiumchlorid:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+n(\text{HCl})_{\text{Mg(OH)}_2}&=0{,}0250-0{,}0100-0{,}00500=0{,}0100\text{ mol}\\
+m(\text{Mg(OH)}_2)&=\frac{0{,}0100}{2}\times58=0{,}290\text{ g}\\
+m(\text{MgCl}_2)&=(0{,}00500+0{,}00500)\times95=0{,}950\text{ g}
+\end{aligned}" />
 
-- Titration liefert **lösliche** Natrium-, Kalium- und Ammoniumsalze, kein schwerlösliches.
-- <InlineMath math="67{,}7\,\%" /> hält die Blei(II)-Ionen für begrenzend, <InlineMath math="\dfrac{2{,}05}{3{,}03}" />, obwohl es mehr davon gibt als Sulfationen.
-- <InlineMath math="111\,\%" /> teilt die erwartete durch die erhaltene Masse. Eine Ausbeute über <InlineMath math="100\,\%" /> ist unmöglich.
+Zusammen wiegen die beiden Verbindungen <InlineMath math="0{,}710\text{ g}" />, also bleibt Platz für den nicht reagierenden Füllstoff der Tablette.
+
+## Aufteilungen jenseits des Säurebudgets
+
+- <InlineMath math="0{,}840\text{ g}" /> mit <InlineMath math="0\text{ g}" /> legt **die ganze verbrauchte Säure auf das Carbonat**, was den <InlineMath math="120\text{ cm}^3" /> Gas widerspricht.
+- <InlineMath math="0{,}580\text{ g}" /> mit <InlineMath math="1{,}43\text{ g}" /> gibt **jedem Hydroxid nur ein Säuremolekül**, und dann wiegen beide Verbindungen so viel wie die ganze Tablette, ohne Platz für Füllstoff.
+- <InlineMath math="0{,}475\text{ g}" /> zählt **nur das Magnesium aus dem Carbonat**, obwohl auch das Hydroxid Magnesiumchlorid bildet.
+
+# Antwort
+
+Die Tablette enthält **<InlineMath math="0{,}420\text{ g}" /> Magnesiumcarbonat** und **<InlineMath math="0{,}290\text{ g}" /> Magnesiumhydroxid**, und es entstehen **<InlineMath math="0{,}950\text{ g}" /> Magnesiumchlorid**.

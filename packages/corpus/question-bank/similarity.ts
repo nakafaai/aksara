@@ -9,14 +9,10 @@ import {
   Record as Rec,
   Schema,
 } from "effect";
-import {
-  type InteractionSource,
-  itemVersions,
-} from "#corpus/question-bank/item";
-import {
-  type QuestionPrompt,
-  readQuestionPrompts,
-} from "#corpus/question-bank/prompt";
+import type { TaskSource } from "#corpus/question-bank/item";
+import { itemVersions } from "#corpus/question-bank/item";
+import type { QuestionPrompt } from "#corpus/question-bank/prompt";
+import { readQuestionPrompts } from "#corpus/question-bank/prompt";
 import {
   FormulaPairsSchema,
   formulaPairs,
@@ -24,8 +20,8 @@ import {
   MATH_ATTRIBUTE_PATTERN,
 } from "#corpus/question-bank/similarity/formula";
 import { collect, pairs } from "#corpus/question-bank/similarity/group";
+import type { Print } from "#corpus/question-bank/similarity/print";
 import {
-  type Print,
   PrintSchema,
   score,
   shingles,
@@ -101,19 +97,17 @@ function paragraphs(rawMdx: string) {
 
 /**
  * Lists every option, column, and statement a learner reads with the prompt. A
- * numeric entry shows only its unit, which is no wording of its own.
+ * numeric entry shows only its unit, which is no wording of its own, and the
+ * parts of an item word themselves in the prompt.
  */
-function labels(interaction: InteractionSource): readonly string[] {
-  if (interaction.kind === "numericEntry") {
+function labels(task: TaskSource): readonly string[] {
+  if (task.kind === "numericEntry" || task.kind === "parts") {
     return [];
   }
-  if (interaction.kind === "matrix") {
-    return [
-      ...interaction.columns,
-      ...Arr.map(interaction.statements, ({ label }) => label),
-    ];
+  if (task.kind === "matrix") {
+    return [...task.columns, ...Arr.map(task.statements, ({ label }) => label)];
   }
-  return Arr.map(interaction.options, ({ label }) => label);
+  return Arr.map(task.options, ({ label }) => label);
 }
 
 /** Names the set directory that owns one question directory. */
@@ -127,7 +121,10 @@ function units(prompts: readonly QuestionPrompt[]) {
   for (const prompt of prompts) {
     const key = `${setOf(prompt.source.sourceRoot)}\n${prompt.language}`;
     MutableHashMap.set(groups, key, [
-      ...Option.getOrElse(MutableHashMap.get(groups, key), () => []),
+      ...groups.pipe(
+        MutableHashMap.get(key),
+        Option.getOrElse(() => [])
+      ),
       prompt,
     ]);
   }
@@ -141,16 +138,19 @@ function units(prompts: readonly QuestionPrompt[]) {
       MutableHashMap.set(
         counts,
         part,
-        Option.getOrElse(MutableHashMap.get(counts, part), () => 0) + 1
+        counts.pipe(
+          MutableHashMap.get(part),
+          Option.getOrElse(() => 0)
+        ) + 1
       );
     }
     /** A paragraph is shared unless exactly one prompt in the set uses it. */
     const isShared = (part: string) =>
-      Option.getOrUndefined(MutableHashMap.get(counts, part)) !== 1;
+      counts.pipe(MutableHashMap.get(part), Option.getOrUndefined) !== 1;
     return Arr.map(read, ({ list, prompt }): Omit<Unit, "id"> => {
       const answers = Arr.flatMap(
         itemVersions(prompt.source.item.versions),
-        ({ interaction }) => labels(interaction)
+        ({ task }) => labels(task)
       );
       const own = Arr.filter(list, (part) => !isShared(part));
       return {
@@ -216,7 +216,7 @@ function itemMatches(
 /** One passage shared inside a set, with the questions that share it. */
 const PassageSchema = Schema.Struct({
   locale: Schema.String,
-  members: Schema.mutable(Schema.Array(Schema.String)),
+  members: Schema.String.pipe(Schema.Array, Schema.mutable),
   print: PrintSchema,
   set: Schema.String,
 });

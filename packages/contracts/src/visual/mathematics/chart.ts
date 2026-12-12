@@ -1,7 +1,8 @@
 import { Array as Arr, Schema } from "effect";
 
 import { hasDistinctIds } from "#contracts/assessment/identity";
-import { cardFields, type RichSlot, TextSchema } from "#contracts/visual/card";
+import type { RichSlot } from "#contracts/visual/card";
+import { cardFields, TextSchema } from "#contracts/visual/card";
 import { figure } from "#contracts/visual/entry";
 
 /**
@@ -13,7 +14,7 @@ import { figure } from "#contracts/visual/entry";
 const ChartSeriesSchema = Schema.Struct({
   label: TextSchema,
   mark: Schema.Literals(["bar", "line"]),
-  values: Schema.NonEmptyArray(Schema.NullOr(Schema.Finite)),
+  values: Schema.Finite.pipe(Schema.NullOr, Schema.NonEmptyArray),
 });
 
 /** The part of the value axis that a chart shows, from its minimum to its maximum. */

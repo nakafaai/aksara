@@ -1,0 +1,163 @@
+export const metadata = {
+  title: "Transistor sebagai Sakelar dan Penguat",
+  description:
+    "Pakai penguatan arus untuk menghubungkan arus basis dan kolektor, buat sakelar lampu otomatis, hitung rangkaian bias, dan baca tabel kebenaran gerbang logika.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektronika",
+};
+
+## Arus Kecil Mengatur Arus Besar
+
+**Transistor** adalah komponen berkaki tiga, yaitu emitor, basis, dan kolektor, tempat **arus basis yang kecil mengatur arus kolektor yang jauh lebih besar**. Perbandingannya adalah penguatan arus <InlineMath math="\beta" />:
+
+<BlockMath math="I_C = \beta I_B, \qquad I_E = I_B + I_C" />
+
+Bayangkan keran kecil yang membuka pintu air raksasa: satu putaran ujung jari mengendalikan aliran sungai. Lab lampu otomatis dan lab rangkaian bias nanti memakai kendali yang persis sama.
+
+Bagaimana arus kolektor mengikuti arus basis? Ubah penguatan arus dan arus basisnya, lalu baca kedua arus yang lebih besar.
+
+<MathVisual
+  title={<>Arus Kolektor terhadap Arus Basis</>}
+  description={
+    <>
+      <InlineMath math="I_C = \beta I_B" /> dengan <InlineMath math="I_B" />{" "}
+      dalam mikroampere dan <InlineMath math="I_C" /> dalam miliampere. Pada{" "}
+      <InlineMath math="\beta = 100" /> dan <InlineMath math="50\ \mu\text{A}" />,{" "}
+      <InlineMath math="I_C = 5{,}0\ \text{mA}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 30 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 50, max: 300, value: 100, step: 10, label: "b" },
+      { name: "c", min: 0, max: 100, value: 50, step: 5, label: "c" },
+    ],
+    objects: [
+      { id: "collector", kind: "function", appearance: "primary", formula: "b*x/1000", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "marker", x: "c", y: "b*c/1000", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "collector-current", formula: "b*c/1000" },
+      { key: "emitter-current", formula: "b*c/1000 + c/1000" },
+    ],
+  }}
+  labels={{
+    b: <>Penguatan arus <InlineMath math="\beta" /></>,
+    c: <>Arus basis <InlineMath math="I_B" /> dalam <InlineMath math="\mu\text{A}" /></>,
+    "collector-current": <>Arus kolektor dalam <InlineMath math="\text{mA}" /></>,
+    "emitter-current": <>Arus emitor dalam <InlineMath math="\text{mA}" /></>,
+  }}
+/>
+
+Dengan <InlineMath math="\beta = 100" />, arus basis <InlineMath math="50\ \mu\text{A}" /> memberi arus kolektor <InlineMath math="5{,}0\text{ mA}" />. Perhatikan satuannya: arus basis dalam mikroampere, sedangkan arus kolektor dalam miliampere. Emitor membawa keduanya, jadi **arus emitor selalu yang terbesar** di antara ketiganya.
+
+Begitulah transistor bekerja sebagai **penguat**: sinyal kecil yang berubah di basis, misalnya dari mikrofon, menjadi salinan besar dirinya di rangkaian kolektor.
+
+## Sakelar Lampu Otomatis
+
+Transistor juga bisa bekerja sebagai sakelar. Di bawah sekitar <InlineMath math="0{,}7\text{ V}" /> pada basis, transistor silikon tetap mati dan tidak ada arus kolektor. Di atas nilai itu, transistor menyala dan arus mengalir melalui beban kolektor.
+
+Resistor tetap <InlineMath math="R" /> dan **resistor peka cahaya** atau LDR tersusun seri pada sumber tegangan, membentuk **pembagi tegangan** yang menentukan tegangan basis:
+
+<BlockMath math="V_B = \frac{R_{\text{LDR}}}{R + R_{\text{LDR}}} \, V" />
+
+Hambatan LDR naik saat cahaya meredup. Tebak ke arah mana tingkat cahaya harus digeser agar lampu menyala, lalu coba.
+
+<TransistorSwitchLab
+  title={<>Sakelar Lampu Otomatis Berbasis Transistor</>}
+  description={
+    <>
+      Resistor tetap <InlineMath math="10\ \text{k}\Omega" /> di atas LDR
+      mengatur tegangan basis transistor <InlineMath math="npn" /> pada sumber{" "}
+      <InlineMath math="6{,}0\ \text{V}" />.
+    </>
+  }
+  labels={{
+    base: <>Tegangan basis</>,
+    ldr: <>Hambatan LDR</>,
+    light: <>Tingkat cahaya</>,
+    lightName: "Tingkat cahaya",
+    resistor: <>Resistor tetap <InlineMath math="R" /></>,
+    resistorName: "Resistor tetap",
+    switching: <>Menyala di bawah</>,
+    viewLabel: "Rangkaian sakelar lampu otomatis dengan transistor",
+  }}
+  resistor={10}
+  supply={6}
+  threshold={0.7}
+/>
+
+Saat siang, hambatan LDR rendah, jadi <InlineMath math="V_B" /> tetap di bawah <InlineMath math="0{,}7\text{ V}" /> dan lampunya mati. Saat hari gelap, LDR mengambil bagian yang lebih besar dari <InlineMath math="6{,}0\text{ V}" />. Dengan <InlineMath math="R = 10\text{ k}\Omega" />, basis melewati <InlineMath math="0{,}7\text{ V}" /> begitu hambatan LDR melampaui sekitar <InlineMath math="1{,}3\text{ k}\Omega" />, dan **lampu menyala dengan sendirinya**.
+
+> Pembagi tegangan dengan sensor cahaya di cabang bawah menaikkan tegangan basis saat gelap, sehingga transistor menyala otomatis begitu melewati ambang silikonnya.
+
+## Menghitung Rangkaian Bias
+
+Saat kamu harus mencari setiap arus dan tegangan di sekitar transistor, kerjakan dengan urutan tetap: **loop basis dulu**, lalu penguatan, lalu loop kolektor.
+
+Ambil resistor basis <InlineMath math="100\text{ k}\Omega" /> pada <InlineMath math="4{,}7\text{ V}" />, resistor kolektor <InlineMath math="1{,}0\text{ k}\Omega" /> pada <InlineMath math="9{,}0\text{ V}" />, dan <InlineMath math="\beta = 100" />. Ubah resistor basis di lab dan ikuti ketiga bacaannya.
+
+<TransistorBiasLab
+  title={<>Arus dan Tegangan pada Rangkaian Bias Transistor</>}
+  description={
+    <>
+      Resistor basis <InlineMath math="100\ \text{k}\Omega" /> pada{" "}
+      <InlineMath math="4{,}7\ \text{V}" /> dan resistor kolektor{" "}
+      <InlineMath math="1{,}0\ \text{k}\Omega" /> pada{" "}
+      <InlineMath math="9{,}0\ \text{V}" /> dengan{" "}
+      <InlineMath math="\beta = 100" />.
+    </>
+  }
+  labels={{
+    base: <>Resistor basis</>,
+    baseCurrent: <>Arus basis</>,
+    baseName: "Resistor basis",
+    collectorCurrent: <>Arus kolektor</>,
+    collectorEmitter: <>Tegangan kolektor-emitor</>,
+    viewLabel: "Rangkaian bias transistor npn dengan dua sumber tegangan",
+  }}
+  base={100}
+  baseSupply={4.7}
+  collector={1}
+  collectorSupply={9}
+  gain={100}
+  threshold={0.7}
+/>
+
+Pada nilai awal, sambungan basis-emitor mengambil <InlineMath math="0{,}7\text{ V}" />, jadi resistor basis menanggung sisanya:
+
+<MathContainer>
+<BlockMath math="I_B = \frac{4{,}7 - 0{,}7}{100\,000} = 40\ \mu\text{A}, \qquad I_C = 100 \times 40\ \mu\text{A} = 4{,}0\text{ mA}" />
+<BlockMath math="V_{CE} = 9{,}0 - (4{,}0 \times 10^{-3})(1000) = 5{,}0\text{ V}" />
+</MathContainer>
+
+Cek loop kolektor: <InlineMath math="4{,}0\text{ V}" /> pada resistor ditambah <InlineMath math="5{,}0\text{ V}" /> pada transistor kembali menjadi sumber <InlineMath math="9{,}0\text{ V}" />. Lupa mengurangkan <InlineMath math="0{,}7\text{ V}" /> adalah kesalahan yang paling sering, dan hasilnya setiap arus jadi terlalu besar.
+
+## Gerbang Logika dari Sakelar
+
+Lampu otomatis tadi adalah **sistem elektronika** yang lengkap: sensor masukan, pemroses yang memutuskan, dan perangkat keluaran. Saat pemroses hanya perlu memilih antara menyala dan mati, kedua keadaan itu ditulis <InlineMath math="1" /> dan <InlineMath math="0" />, dan rangkaian sakelarnya menjadi **gerbang logika**.
+
+### Membalik Sebuah Sinyal
+
+Lihat rangkaian lampu tadi sebagai gerbang. Ada cahaya di masukan berarti lampu mati, dan gelap berarti lampu menyala. Gerbang yang keluarannya selalu kebalikan dari masukannya disebut **gerbang NOT**, dan satu sakelar transistor sudah cukup untuk membuatnya.
+
+| Masukan | Keluaran NOT |
+| :---: | :---: |
+| <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> |
+
+### Dua Masukan Sekaligus
+
+Gerbang dengan dua masukan membandingkan keduanya. **Gerbang AND** memberi <InlineMath math="1" /> hanya jika kedua masukan bernilai <InlineMath math="1" />, seperti lampu yang butuh dua sakelar seri. **Gerbang OR** memberi <InlineMath math="1" /> jika paling sedikit satu masukan bernilai <InlineMath math="1" />, seperti dua sakelar paralel.
+
+| Masukan A | Masukan B | AND | OR |
+| :---: | :---: | :---: | :---: |
+| <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="0" /> |
+| <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="1" /> |
+
+Gerbang NAND adalah AND yang diikuti NOT, dan gerbang NOR adalah OR yang diikuti NOT. **Rangkaian terpadu** atau IC memuat jutaan, bahkan miliaran, gerbang transistor seperti ini di satu cip kecil, dan dengan cara itulah prosesor ponsel mengambil keputusan.

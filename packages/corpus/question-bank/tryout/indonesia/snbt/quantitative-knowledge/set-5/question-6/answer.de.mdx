@@ -1,12 +1,24 @@
+# Gegeben
+
+Sieben Personen sitzen an einem runden Tisch mit sieben Stühlen. Zwei Sitzordnungen gelten als gleich, wenn **jede Person dieselben Nachbarn links und rechts hat**, eine Drehung aller Personen ergibt also keine neue Ordnung. Es gibt zwei Verbote: **Ani sitzt nicht neben Budi**, und **Citra sitzt nicht neben Dodi**.
+
+# Gesucht
+
+Die Anzahl der Sitzordnungen im Kreis, die beide Verbote einhalten.
+
+# Lösung
+
+> Eine Sitzordnung, die beide Verbote bricht, fliegt mit jeder Gruppe von Regelbrechern raus, also musst du sie einmal zurückholen, sonst ist sie doppelt entfernt.
+
 Du zählst Sitzordnungen am runden Tisch, die zwei verbotene Paare zugleich vermeiden. Die erlaubten Ordnungen direkt zu zählen ist mühsam, also lautet der Plan: Zähle alle Sitzordnungen, zieh die ab, die eine Regel verletzen, und nutze **das Prinzip von Inklusion und Exklusion**, damit keine Ordnung doppelt abgezogen wird.
 
-# Alle Sitzordnungen im Kreis
+## Alle Sitzordnungen im Kreis
 
 Zwei Sitzordnungen gelten als gleich, wenn jede Person dieselben Nachbarn links und rechts hat. Das heißt, **wenn alle gemeinsam weiterrücken, entsteht keine neue Sitzordnung**. Setz deshalb Ani als festen Bezugspunkt auf einen Stuhl und verteile die anderen <InlineMath math="6" /> Personen auf die übrigen <InlineMath math="6" /> Stühle.
 
 <BlockMath math="(7-1)!=6!=720" />
 
-# Sitzordnungen, die eine Regel verletzen
+## Sitzordnungen mit Regelverstoß
 
 Sitzen Ani und Budi nebeneinander, **fasst du sie zu einem Block zusammen**. Dann sitzen <InlineMath math="6" /> Einheiten im Kreis, und im Block gibt es <InlineMath math="2" /> Reihenfolgen (Ani links oder rechts von Budi). Für Citra und Dodi gilt dasselbe. Sitzen beide Paare nebeneinander, hast du zwei Blöcke und <InlineMath math="3" /> weitere Personen, also <InlineMath math="5" /> Einheiten.
 
@@ -16,7 +28,7 @@ Sitzen Ani und Budi nebeneinander, **fasst du sie zu einem Block zusammen**. Dan
 \text{beide Paare nebeneinander}&=(5-1)!\times2\times2=96
 \end{aligned}" />
 
-# Inklusion und Exklusion
+## Inklusion und Exklusion
 
 Eine Sitzordnung, in der beide Paare nebeneinandersitzen, steckt in der ersten Gruppe und noch einmal in der zweiten. Deshalb **musst du die Ordnungen mit beiden Verstößen einmal wieder dazuzählen**.
 
@@ -36,7 +48,9 @@ Das Diagramm stellt alle Zahlen der Inklusion und Exklusion nebeneinander. Die b
   valueLabel="Anzahl der Sitzordnungen"
 />
 
-# Probe auf einem zweiten Weg
+Vergleiche den ersten Balken mit dem letzten. Sie unterscheiden sich um <InlineMath math="384" />, nicht um <InlineMath math="480" />, weil die <InlineMath math="96" /> Ordnungen des vierten Balkens nur einmal abgezogen werden dürfen. **Das Zurückholen des vierten Balkens** lässt <InlineMath math="336" /> statt <InlineMath math="240" /> übrig.
+
+## Probe auf einem zweiten Weg
 
 Zähl in Schritten. Es gibt <InlineMath math="720-240=480" /> Ordnungen, in denen Ani und Budi nicht nebeneinandersitzen. Von den <InlineMath math="240" /> Ordnungen mit Citra und Dodi nebeneinander haben <InlineMath math="96" /> auch Ani und Budi nebeneinander, also halten <InlineMath math="240-96=144" /> Ani und Budi getrennt. Diese ziehst du von den <InlineMath math="480" /> ab.
 
@@ -44,4 +58,6 @@ Zähl in Schritten. Es gibt <InlineMath math="720-240=480" /> Ordnungen, in dene
 
 Das Ergebnis stimmt überein. **Typische Fehler** sind, die <InlineMath math="96" /> nicht wieder dazuzuzählen, was <InlineMath math="720-480=240" /> ergibt, mit <InlineMath math="7!" /> zu rechnen, obwohl Drehungen als gleich gelten, oder den Faktor <InlineMath math="2" /> für die Reihenfolge im Block zu vergessen.
 
-Es gibt also <InlineMath math="336" /> erlaubte Sitzordnungen.
+# Antwort
+
+**Es gibt <InlineMath math="336" /> Sitzordnungen am runden Tisch, bei denen Ani nicht neben Budi und Citra nicht neben Dodi sitzt**.

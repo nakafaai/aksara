@@ -37,7 +37,7 @@ function acceptProgram(client: HttpClient.HttpClient) {
   return runAcceptCommand({ command: "accept", recoveryId, releaseId }).pipe(
     Effect.provideService(
       ConfigProvider.ConfigProvider,
-      ConfigProvider.fromUnknown(Rec.fromEntries(acceptValues))
+      acceptValues.pipe(Rec.fromEntries, ConfigProvider.fromUnknown)
     ),
     Effect.provideService(HttpClient.HttpClient, client)
   );
@@ -49,7 +49,7 @@ describe("accept command", () => {
     () =>
       Effect.gen(function* () {
         const captured = captureClient((incoming) =>
-          Effect.succeed(acceptResponse(incoming))
+          incoming.pipe(acceptResponse, Effect.succeed)
         );
 
         expect(yield* acceptProgram(captured.client)).toEqual({

@@ -1,0 +1,83 @@
+# Diketahui
+
+Permukaan air di menara yang penuh berada **<InlineMath math="25\text{ m}" /> di atas tanah**. Tiap lantai berjarak <InlineMath math="3{,}0\text{ m}" />, jadi keran lantai <InlineMath math="3" /> berada <InlineMath math="9{,}0\text{ m}" /> di atas tanah. Mesin cuci butuh **tekanan terukur paling sedikit <InlineMath math="5{,}0\times10^{4}\text{ Pa}" />**, dengan <InlineMath math="\rho=1000\text{ kg m}^{-3}" /> dan <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+Tangki itu punya **penampang <InlineMath math="10\text{ m}^2" />** dan dasarnya <InlineMath math="20\text{ m}" /> di atas tanah. Menjelang sore, <InlineMath math="30\text{ m}^3" /> air sudah terpakai.
+
+# Ditanyakan
+
+Tekanan terukur di keran lantai <InlineMath math="3" /> saat tangki penuh, lantai tertinggi tempat mesin cuci bekerja saat itu dan saat sore, serta volume air yang tersisa ketika mesin cuci di lantai <InlineMath math="6" /> berhenti bekerja.
+
+# Penyelesaian
+
+Menyelamlah ke dasar kolam dan telingamu merasakan **semua air di atasmu**. Keran juga merasakan air yang berdiri antara keran itu dan permukaan air di menara, jadi hanya ketinggian itu yang dihitung, bukan panjang pipanya.
+
+> Manometer hanya membaca tekanan di atas tekanan atmosfer, jadi yang dihitung hanya kolom air tanpa tambahan tekanan udara.
+
+## Tekanan di lantai tiga
+
+Kolom air di atas keran lantai <InlineMath math="3" /> diukur **dari keran sampai permukaan air di menara**:
+
+<BlockMath math="\begin{aligned}
+h&=25-9{,}0=16\text{ m}\\
+p&=\rho gh=1000\times10\times16=1{,}6\times10^{5}\text{ Pa}
+\end{aligned}" />
+
+## Lantai tertinggi yang bekerja saat tangki penuh
+
+Ubah tekanan yang dibutuhkan mesin menjadi tinggi air yang menghasilkannya:
+
+<BlockMath math="h_{\min}=\frac{5{,}0\times10^{4}}{1000\times10}=5{,}0\text{ m}" />
+
+Jadi keran hanya bekerja selama **permukaan air paling sedikit <InlineMath math="5{,}0\text{ m}" /> di atasnya**. Dengan permukaan pada <InlineMath math="25\text{ m}" />, lantai <InlineMath math="n" /> pada ketinggian <InlineMath math="3{,}0n" /> meter harus memenuhi:
+
+<BlockMath math="\begin{aligned}
+3{,}0n&\le25-5{,}0=20\\
+n&\le6{,}7\ \Rightarrow\ n=6
+\end{aligned}" />
+
+## Permukaan air saat sore
+
+Menyebarkan <InlineMath math="30\text{ m}^3" /> pada **penampang <InlineMath math="10\text{ m}^2" />** hanya menurunkan permukaan beberapa meter:
+
+<BlockMath math="\begin{aligned}
+\Delta h&=\frac{30}{10}=3{,}0\text{ m}\\
+h_{\text{permukaan}}&=25-3{,}0=22\text{ m}
+\end{aligned}" />
+
+Grafik di bawah menunjukkan tinggi air di atas tiap keran, saat tangki penuh dan saat sore. Bandingkan tiap batang grafik dengan garis <InlineMath math="5{,}0\text{ m}" /> yang dibutuhkan mesin.
+
+<Chart
+  title={<>Air yang berdiri di atas keran tiap lantai</>}
+  description={<>Mesin cuci butuh <InlineMath math="5{,}0\text{ m}" />. Dengan tangki penuh, lantai <InlineMath math="6" /> masih mendapat <InlineMath math="7{,}0\text{ m}" />. Pada sore hari permukaan air <InlineMath math="3{,}0\text{ m}" /> lebih rendah dan lantai <InlineMath math="5" /> menjadi lantai terakhir yang melewati garis.</>}
+  bars="apart"
+  categories={["Lantai 3", "Lantai 4", "Lantai 5", "Lantai 6", "Lantai 7"]}
+  series={[
+    { label: "Tangki penuh", mark: "bar", values: [16, 13, 10, 7, 4] },
+    { label: "Sore hari", mark: "bar", values: [13, 10, 7, 4, 1] },
+    { label: "Kebutuhan mesin cuci", mark: "line", values: [5, 5, 5, 5, 5] },
+  ]}
+  valueLabel="Air di atas keran (m)"
+/>
+
+Saat sore lantai <InlineMath math="6" /> turun menjadi <InlineMath math="4{,}0\text{ m}" />, di bawah garis, sedangkan **lantai <InlineMath math="5" /> masih punya <InlineMath math="7{,}0\text{ m}" />**. Keran sampai ketinggian <InlineMath math="17\text{ m}" /> masih bekerja, jadi lantai <InlineMath math="5" /> pada <InlineMath math="15\text{ m}" /> adalah yang tertinggi.
+
+## Saat lantai enam berhenti
+
+Keran lantai <InlineMath math="6" /> pada <InlineMath math="18\text{ m}" /> butuh permukaan air **pada <InlineMath math="23\text{ m}" /> atau lebih tinggi**. Dasar tangki ada pada <InlineMath math="20\text{ m}" />, jadi air yang tersisa saat itu adalah:
+
+<BlockMath math="\begin{aligned}
+h_{\text{permukaan}}&=18+5{,}0=23\text{ m}\\
+V&=(23-20)\times10=30\text{ m}^3
+\end{aligned}" />
+
+## Jawaban yang salah membaca menara air
+
+- Tekanan <InlineMath math="2{,}6\times10^{5}\text{ Pa}" /> menambahkan **tekanan atmosfer**, yang tidak dihitung manometer.
+- Tidak ada lantai yang bekerja saat sore membaca <InlineMath math="30\text{ m}^3" /> sebagai penurunan <InlineMath math="30\text{ m}" />.
+- Volume <InlineMath math="20\text{ m}^3" /> adalah air yang sudah terpakai saat lantai <InlineMath math="6" /> berhenti, bukan air yang tersisa.
+- Volume <InlineMath math="3{,}0\text{ m}^3" /> lupa mengalikan kedalaman dengan luas tangki.
+
+# Jawaban
+
+Keran lantai <InlineMath math="3" /> membaca **<InlineMath math="1{,}6\times10^{5}\text{ Pa}" />, mesin cuci bekerja sampai lantai <InlineMath math="6" /> saat tangki penuh dan sampai lantai <InlineMath math="5" /> saat sore, dan tersisa <InlineMath math="30\text{ m}^3" /> air ketika lantai <InlineMath math="6" /> berhenti**.

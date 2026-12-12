@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Condensation Polymerisation",
+  description:
+    "Join monomers with two reactive ends into nylon and terylene, spot amide and ester links, account for the water lost, and see proteins as natural polyamides.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Polymer",
+};
+
+## Losing Small Molecules
+
+Not every polymer grows by opening a double bond. In **condensation polymerisation**, monomers carry two reactive functional groups at opposite ends, and every bond formed between them ejects a small byproduct molecule such as water, <InlineMath math="\mathrm{H_2O}" />. This step-growth pathway produces strong synthetic fibres used in ropes, sails, and crease-resistant clothing.
+
+| Feature | Addition | Condensation |
+| :--- | :--- | :--- |
+| Monomer needs | A carbon double bond | Two reactive groups |
+| Kinds of monomer | Usually one | Usually two |
+| By-product | None | Water or another small molecule |
+| Examples | Polyethene, PVC | Nylon, terylene, proteins |
+
+## Nylon and Terylene
+
+Both fibres are made from **two different monomers** that each carry a reactive group at both ends, so every new link leaves a free group ready to react again and the chain keeps growing in both directions.
+
+### Amide Links in Nylon
+
+**Nylon-6,6** is a polyamide built from hexanedioic acid and hexane-1,6-diamine. Each carboxyl group (<InlineMath math="\mathrm{-COOH}" />) reacts with an amine group (<InlineMath math="\mathrm{-NH_2}" />) to forge an **amide linkage** (<InlineMath math="\mathrm{-CONH-}" />) while releasing water:
+
+<BlockMath math="n\,\mathrm{HOOC(CH_2)_4COOH} + n\,\mathrm{H_2N(CH_2)_6NH_2} \rightarrow \mathrm{-[OC(CH_2)_4CONH(CH_2)_6NH]_n-} + 2n\,\mathrm{H_2O}" />
+
+This nylon was first made in <InlineMath math="1935" /> and soon replaced silk in stockings and parachutes, because its many amide links hold the chains together in **tough, smooth fibres**.
+
+### Ester Links in Terylene
+
+Replacing the diamine with a diol produces **terylene**, a polyester held together by **ester linkages** (<InlineMath math="\mathrm{-COO-}" />), again eliminating water at every junction. Inspect both alternating chains below and spot where each water molecule breaks away.
+
+<CondensationNylonLab
+  title={<>Amide and Ester Linkages in Condensation Polymers</>}
+  description={
+    <>
+      Compare nylon-6,6 and terylene to see two bifunctional monomers alternate
+      along the chain while releasing water molecules at each junction.
+    </>
+  }
+  polymers={["nylon66", "terylene"]}
+  labels={{
+    polymer: "Condensation polymer",
+    polymers: {
+      nylon66: {
+        name: "Nylon-6,6",
+        linkage: <>Amide link <InlineMath math="\mathrm{-CONH-}" /></>,
+        byproduct: <>Water, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+      terylene: {
+        name: "Terylene",
+        linkage: <>Ester link <InlineMath math="\mathrm{-COO-}" /></>,
+        byproduct: <>Water, <InlineMath math="\mathrm{H_2O}" /></>,
+      },
+    },
+    parts: {
+      monomerA: "Diamine or diol",
+      monomerB: "Dicarboxylic acid",
+      esterOrAmideLink: "Amide or ester link",
+      waterByproduct: "Water eliminated",
+      polymerChain: "Alternating chain",
+    },
+    byproduct: <>Small molecule lost</>,
+    linkage: <>Linkage formed</>,
+    view: "3D condensation polymerisation model",
+  }}
+/>
+
+Look closely at the alternating blocks: condensation polymers always contain two distinct monomer units stitched together by amide or ester links, and the eliminated water molecules explain why condensation chains weigh less than the starting reagents.
+
+## Mass and Atom Economy
+
+Assuming a condensation polymer weighs the same as its starting monomers is a classic accounting error. One mole of hexanedioic acid weighs <InlineMath math="146\text{ g}" /> and one mole of hexane-1,6-diamine weighs <InlineMath math="116\text{ g}" />, totalling <InlineMath math="262\text{ g}" />. Because two moles of water (<InlineMath math="36\text{ g}" />) escape per repeating unit, only <InlineMath math="226\text{ g}" /> remains in the nylon chain. Compare the **polymer mass yield** of addition and condensation below.
+
+<MathVisual
+  title={<>Mass of Polymer from Addition and Condensation Polymerisation</>}
+  description={
+    <>
+      Addition polymerisation turns all the monomer mass into polymer.
+      Condensation polymerisation of nylon gives{" "}
+      <InlineMath math="\dfrac{226}{262} \approx 86.3\%" /> of the monomer mass,
+      and the rest is water.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1000 }, y: { min: 0, max: 1050 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0, max: 1000, value: 524, step: 1, label: "m" },
+    ],
+    objects: [
+      { id: "addition", kind: "function", appearance: "secondary", formula: "x", domain: { min: 0, max: 1000 } },
+      { id: "condensation", kind: "function", appearance: "primary", formula: "226x/262", domain: { min: 0, max: 1000 } },
+      { id: "now", kind: "marker", x: "m", y: "226m/262", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "nylon", formula: "226m/262" },
+      { key: "water", formula: "36m/262" },
+    ],
+  }}
+  labels={{
+    m: <>Monomer mass (<InlineMath math="\text{g}" />)</>,
+    nylon: <>Nylon mass (<InlineMath math="\text{g}" />)</>,
+    water: <>Water eliminated (<InlineMath math="\text{g}" />)</>,
+  }}
+/>
+
+Check the starting slider at <InlineMath math="524\text{ g}" />, which represents two moles of each monomer:
+
+<MathContainer>
+<BlockMath math="m(\text{nylon}) = 2 \times 226 = 452\text{ g}, \quad m(\mathrm{H_2O}) = 2 \times 36 = 72\text{ g}" />
+<BlockMath math="452\text{ g} + 72\text{ g} = 524\text{ g}" />
+</MathContainer>
+
+Mass is still conserved overall once you count the eliminated water. The exact same **atom economy** check applies when sourcing monomers: dehydrating bio-ethanol from sugar cane into ethene releases water, lowering atom economy compared with <InlineMath math="100\%" /> addition polymerisation:
+
+<BlockMath math="\text{Atom economy} = \frac{28}{46} \times 100\% = 60.9\%" />
+
+## Proteins and Starch
+
+Living cells build condensation polymers too. Amino acids join through **the same amide link** as nylon, called a peptide link in biology, and release one water molecule for every link formed.
+
+Starch forms in the same way from glucose units. Digestion runs the reaction backwards: enzymes add water across each link and **hydrolyse** the polymer back into its monomers.
+
+> Condensation polymerisation loses a small molecule at every new link, so the polymer always weighs less than the monomers that made it.

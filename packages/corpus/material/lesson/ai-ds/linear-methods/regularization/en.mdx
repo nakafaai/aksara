@@ -19,7 +19,7 @@ The **singular value decomposition** explains the amplification. In the minimum-
 
 ## Tikhonov Problem
 
-Tikhonov regularization balances **data fit** against a chosen notion of plausible parameters:
+Tikhonov regularization balances **data fit** against a chosen notion of plausible parameters.
 
 For <InlineMath math="\alpha>0" />, minimize:
 
@@ -33,7 +33,9 @@ Here <InlineMath math="x_0" /> is a reference estimate, <InlineMath math="L" /> 
 
 The penalty adds an explicit modeling assumption about the solution and can improve the numerical conditioning of the optimization problem. The observations still contain the same information.
 
-## Augmented Least Squares Form
+> Regularization never invents new measurements. It trades a controlled pull toward your reference <InlineMath math="x_0" /> for a sharp drop in sensitivity along tiny, noise-prone singular values.
+
+### Augmented Least Squares Form
 
 The regularized problem can be written as the following least-squares problem:
 
@@ -49,7 +51,7 @@ This normal equation has a **unique solution** exactly when the following condit
 
 For standard ridge regularization with <InlineMath math="L=I" />, this condition holds for every <InlineMath math="\alpha>0" /> because <InlineMath math="A^TA+\alpha^2I" /> is positive definite.
 
-## Spectral Filtering
+### Spectral Filtering
 
 For <InlineMath math="L=I" /> and <InlineMath math="x_0=0" />, write <InlineMath math="A=U\Sigma V^T" />. Then
 
@@ -76,7 +78,9 @@ The factor <InlineMath math="\phi_i(\alpha)" /> decides how much of component <I
   chartConfig={{ value: { label: "Filter factor", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
 
-## Worked Sensitivity Example
+Notice how sharply the bars drop once <InlineMath math="\alpha" /> crosses <InlineMath math="\sigma_2 = 0.1" />. At <InlineMath math="\alpha = 0.01" /> almost the full weak component passes through, while by <InlineMath math="\alpha = 0.5" /> the filter damps out nearly all of it.
+
+### Worked Sensitivity Example
 
 Consider
 
@@ -105,7 +109,13 @@ Compare the second parameter before and after the same data change. The first pa
 
 <BlockMath math="\Delta x_2=\frac{(1/10)(1/100)}{(1/10)^2+(1/5)^2}=\frac{1/1000}{1/20}=\frac1{50}" />
 
-In this example each component shrinks on its own: <InlineMath math="x_{\alpha,1}=\frac{1}{1+\alpha^2}" /> and <InlineMath math="x_{\alpha,2}=\frac{0.02}{0.01+\alpha^2}" />. Follow the magenta points down from <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" />: as soon as <InlineMath math="\alpha" /> reaches <InlineMath math="0.1" />, the second component has dropped by half, while the first has barely moved. That happens because <InlineMath math="\sigma_2=0.1" /> is small, so the unstable direction is pulled toward the reference <InlineMath math="x_0=0" /> first. The amber circle has the length of <InlineMath math="x_{0.2}=(25/26,0.4)^T" />, which marks how far the penalty has already shortened the solution.
+In this example each component shrinks independently according to
+
+<BlockMath math="x_{\alpha,1} = \frac{1}{1 + \alpha^2}, \qquad x_{\alpha,2} = \frac{0.02}{0.01 + \alpha^2}" />
+
+Follow the magenta points down from <InlineMath math="x_{\mathrm{LS}}=(1,2)^T" />. By <InlineMath math="\alpha = 0.1" />, the unstable second coordinate has already dropped by half while the first has barely moved.
+
+The amber circle marks the length of <InlineMath math="x_{0.2}=(25/26,0.4)^T" />, showing how strongly the penalty shortens the solution toward <InlineMath math="x_0 = 0" />.
 
 <MathVisual
   title={<>The Tikhonov solution <InlineMath math="x_\alpha" /> for several values of <InlineMath math="\alpha" /></>}
@@ -144,6 +154,8 @@ In this example each component shrinks on its own: <InlineMath math="x_{\alpha,1
   }}
 />
 
+Trace the magenta dots from <InlineMath math="x_{\mathrm{LS}}" /> toward <InlineMath math="x_0" />. The fragile vertical coordinate drops dramatically first, while the strong horizontal coordinate stays close to <InlineMath math="1" /> until <InlineMath math="\alpha" /> grows much larger.
+
 ## Choosing the Regularization Parameter
 
 There is **no universally best** <InlineMath math="\alpha" />. It depends on the noise level, parameter scaling, penalty, and purpose of the model.
@@ -157,7 +169,11 @@ There is **no universally best** <InlineMath math="\alpha" />. It depends on the
 
 A small <InlineMath math="\alpha" /> prioritizes fitting the data, so noise can still be amplified. A large <InlineMath math="\alpha" /> prioritizes the penalty, which can make the fitted solution too smooth or shrink it too strongly. Scale the parameter columns and penalty rows consistently so the numerical value of <InlineMath math="\alpha" /> has a clear meaning.
 
-For <InlineMath math="A=\operatorname{diag}(1,0.1)" /> and <InlineMath math="b=(1,0.2)" />, the solution is <InlineMath math="x_\alpha=\bigl(\tfrac1{1+\alpha^2},\tfrac{0.02}{0.01+\alpha^2}\bigr)" />. Growing <InlineMath math="\alpha" /> shrinks <InlineMath math="x_\alpha" /> and raises the residual, so every choice trades one against the other.
+For the same diagonal system with <InlineMath math="b=(1,0.2)" />, the regularized family is
+
+<BlockMath math="A = \operatorname{diag}(1, 0.1), \qquad x_\alpha = \left(\frac{1}{1+\alpha^2}, \frac{0.02}{0.01+\alpha^2}\right)" />
+
+Growing <InlineMath math="\alpha" /> shrinks <InlineMath math="x_\alpha" /> and raises the residual, so every choice trades one against the other.
 
 <ScatterDiagram
   title={<>Residual against solution size</>}
@@ -180,15 +196,17 @@ For <InlineMath math="A=\operatorname{diag}(1,0.1)" /> and <InlineMath math="b=(
   ]}
 />
 
+Scan the curve from top left to bottom right. Around the bend near <InlineMath math="\alpha = 0.2" />, a small increase in residual buys a steep drop in solution size before heavier penalties start hurting data fit.
+
 ## General Weights and Constraints
 
-A diagonal matrix <InlineMath math="L=\operatorname{diag}(\omega_1,\ldots,\omega_n)" /> gives parameter-specific penalties:
+A diagonal weight matrix <InlineMath math="L" /> with entries <InlineMath math="\omega_1,\ldots,\omega_n" /> gives parameter-specific penalties:
 
 <BlockMath math="\|L(x-x_0)\|_2^2=\sum_{i=1}^n\omega_i^2(x_i-x_{0i})^2" />
 
 Larger <InlineMath math="\omega_i" /> means stronger shrinkage toward <InlineMath math="x_{0i}" />. Choose weights from the units and prior knowledge such as each parameter's plausible scale or an expected smooth change between neighboring parameters. Difficulty in estimating a coefficient is not enough to determine its weight.
 
-An equality such as <InlineMath math="x_i=c" /> should be modeled as an **explicit equality constraint** when it must hold exactly. Bounds such as <InlineMath math="l_i\le x_i\le u_i" /> require constrained least squares. An extremely large penalty can approximate an equality, but it is not a replacement for an exact constraint and can worsen numerical scaling.
+An equality such as <InlineMath math="x_i=c" /> should be modeled as an **explicit equality constraint** when it must hold exactly. Two-sided bounds between <InlineMath math="l_i" /> and <InlineMath math="u_i" /> require constrained least squares. An extremely large penalty can approximate an equality, but it is not a replacement for an exact constraint and can worsen numerical scaling.
 
 ## Solving the Extended System Stably
 

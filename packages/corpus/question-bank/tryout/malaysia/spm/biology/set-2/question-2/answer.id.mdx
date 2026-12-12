@@ -1,6 +1,66 @@
-# Kalibrasi skala okuler, lalu sesuaikan untuk lensa baru
+# Diketahui
 
-Satu skala mikrometer objektif (mikrometer meja) bernilai <InlineMath math="\frac{1\text{ mm}}{100}=0.01\text{ mm}=10\,\mu\text{m}" />. Dengan lensa objektif <InlineMath math="\times10" />, <InlineMath math="40" /> skala okuler menutupi <InlineMath math="10" /> skala mikrometer meja, jadi
+Sebuah mikrometer objektif sepanjang <InlineMath math="1\text{ mm}" /> dibagi menjadi <InlineMath math="100" /> skala yang sama. **Dengan lensa objektif <InlineMath math="\times10" />, <InlineMath math="40" /> skala okuler berimpit dengan <InlineMath math="10" /> skala mikrometer objektif**. Dengan lensa objektif <InlineMath math="\times40" />, sebuah sel **panjangnya <InlineMath math="32" /> skala okuler**, dan seorang siswa menggambarnya sepanjang <InlineMath math="60\text{ mm}" />.
+
+# Ditanyakan
+
+Perbesaran gambar itu.
+
+# Penyelesaian
+
+Penggaris yang tercetak di kaca teropongmu tetap sama besar apa pun yang kamu lihat. Saat kamu memperbesar, tiap tanda di penggaris itu mencakup bagian pemandangan yang lebih kecil. Skala okuler bekerja sama, karena **skala itu tetap sementara spesimennya membesar**.
+
+> Skala okuler harus dikalibrasi dengan mikrometer objektif untuk tiap lensa objektif. Lensa objektif yang lebih kuat membuat tiap skala okuler mencakup panjang sebenarnya yang lebih kecil.
+
+## Kalibrasi pada perbesaran rendah
+
+Satu skala mikrometer objektif adalah seperseratus milimeter. Empat puluh skala okuler cocok dengan sepuluh skala mikrometer, dan ini menetapkan **panjang sebenarnya satu skala okuler** pada <InlineMath math="\times10" />.
+
+<BlockMath math="\begin{aligned}
+1\text{ skala mikrometer} &= \frac{1000\,\mu\text{m}}{100} = 10\,\mu\text{m}\\
+40\text{ skala okuler} &= 10\times 10\,\mu\text{m} = 100\,\mu\text{m}\\
+1\text{ skala okuler} &= \frac{100\,\mu\text{m}}{40} = 2{,}5\,\mu\text{m}
+\end{aligned}" />
+
+## Kalibrasi ulang pada perbesaran tinggi
+
+Ganti lensa objektif di lab di bawah dan perhatikan skala okuler tetap di tempatnya sementara sel membesar melintasinya.
+
+<MicroscopeLab
+  title={<>Skala Okuler di Dua Lensa Objektif</>}
+  description={<>Di <InlineMath math="\times10" />, satu skala bernilai <InlineMath math="2{,}5\,\mu\text{m}" />. Ganti ke <InlineMath math="\times40" /> dan skala yang sama jadi empat kali lebih halus.</>}
+  labels={{
+    across: <>Sel melintang medan</>,
+    cell: <>Panjang satu sel</>,
+    division: <>Satu skala okuler</>,
+    field: <>Diameter medan pandang</>,
+    magnification: <>Perbesaran total</>,
+    objective: "Pilih lensa objektif",
+    span: <>Panjang sel dalam skala</>,
+    view: "Mikroskop cahaya",
+    views: { eyepiece: "Lensa okuler", stand: "Mikroskop" },
+  }}
+  cell={20}
+  eyepiece={10}
+  graticule={{ eyepiece: 40, micrometer: 10 }}
+  objectives={[10, 40]}
+  specimen="onion"
+/>
+
+Lensa objektif <InlineMath math="\times40" /> memperbesar empat kali lebih kuat, jadi **tiap skala hanya mencakup seperempatnya** dari sel.
+
+<BlockMath math="\begin{aligned}
+1\text{ skala okuler} &= \frac{2{,}5\,\mu\text{m}}{4} = 0{,}625\,\mu\text{m}\\
+\text{panjang sel} &= 32\times 0{,}625\,\mu\text{m} = 20\,\mu\text{m}
+\end{aligned}" />
+
+## Perbesaran gambar
+
+Samakan satuan gambar dan sel sebelum membagi, karena **perbesaran tidak bersatuan**.
+
+<BlockMath math="\text{perbesaran} = \frac{60\,000\,\mu\text{m}}{20\,\mu\text{m}} = 3000" />
+
+Diagram alir di bawah menelusuri ulang seluruh rantai dari mikrometer sampai gambar. Periksa langkah yang ditandai dengan pembagian empat.
 
 <Mermaid
   title={<>Dari Mikrometer Objektif ke Gambar</>}
@@ -8,20 +68,14 @@ Satu skala mikrometer objektif (mikrometer meja) bernilai <InlineMath math="\fra
   chart={"flowchart LR\n  A[40 skala = 100 µm pada ×10] --> B[1 skala = 2.5 µm]\n  B -->|objektif ×40: ÷4| C[1 skala = 0.625 µm]\n  C -->|32 skala| D[sel = 20 µm]\n  D -->|gambar 60 mm| E[perbesaran ×3000]"}
 />
 
-<BlockMath math="40\text{ skala okuler}=10\times10\,\mu\text{m}=100\,\mu\text{m},\qquad 1\text{ skala okuler}=2.5\,\mu\text{m}." />
+Hanya **skala hasil kalibrasi ulang, <InlineMath math="0{,}625\,\mu\text{m}" />**, yang mengubah <InlineMath math="32" /> skala itu menjadi panjang sel yang sebenarnya.
 
-Skala okuler ada di dalam lensa okuler, jadi ukurannya tidak berubah saat lensa objektif diganti, tetapi bayangan spesimennya berubah. Lensa objektif <InlineMath math="\times40" /> memperbesar **empat kali lagi**, jadi satu skala okuler kini menutupi bagian spesimen yang **empat kali lebih kecil**:
+## Jawaban yang melewatkan kalibrasi ulang
 
-<BlockMath math="1\text{ skala okuler}=\frac{2.5\,\mu\text{m}}{4}=0.625\,\mu\text{m},\qquad \text{panjang sel}=32\times0.625\,\mu\text{m}=20\,\mu\text{m}." />
+- <InlineMath math="\times750" /> tetap memakai kalibrasi <InlineMath math="\times10" />, yaitu <InlineMath math="2{,}5\,\mu\text{m}" /> per skala, sehingga sel menjadi <InlineMath math="80\,\mu\text{m}" />.
+- <InlineMath math="\times400" /> adalah perbesaran **mikroskop**, bukan perbesaran gambar.
+- <InlineMath math="\times187{,}5" /> mengalikan dengan empat, bukan membagi, sehingga satu skala menjadi <InlineMath math="10\,\mu\text{m}" /> dan sel menjadi <InlineMath math="320\,\mu\text{m}" />.
 
-Perbesaran gambar membandingkan gambar dengan sel aslinya dalam satuan yang sama, dan <InlineMath math="60\text{ mm}=60\,000\,\mu\text{m}" />:
+# Jawaban
 
-<BlockMath math="\text{perbesaran}=\frac{60\,000\,\mu\text{m}}{20\,\mu\text{m}}=3000." />
-
-Jadi, perbesaran gambar itu adalah <InlineMath math="\times3000" />.
-
-# Kenapa pilihan lain salah
-
-- <InlineMath math="\times750" /> tetap memakai kalibrasi <InlineMath math="\times10" />, yaitu <InlineMath math="2.5\,\mu\text{m}" /> per skala, sehingga selnya menjadi <InlineMath math="80\,\mu\text{m}" />.
-- <InlineMath math="\times400" /> adalah perbesaran mikroskop, **bukan perbesaran gambar**.
-- <InlineMath math="\times187.5" /> mengalikan dengan <InlineMath math="4" />, bukan membagi, sehingga satu skala menjadi <InlineMath math="10\,\mu\text{m}" /> dan selnya <InlineMath math="320\,\mu\text{m}" />.
+Gambar sel itu punya **perbesaran <InlineMath math="\times3000" />**.

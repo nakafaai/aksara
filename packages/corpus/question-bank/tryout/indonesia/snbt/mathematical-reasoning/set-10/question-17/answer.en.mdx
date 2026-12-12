@@ -1,6 +1,18 @@
-You're looking for the first day when the running net profit reaches <InlineMath math="1{,}500{,}000" />. The rent is paid in one go every Monday, so **the daily net profit isn't the same every day**. Here's the plan: find each day's gross profit from the chart, subtract the wage and the rent on the right days, then add up day by day until the total reaches the capital.
+# Given
 
-# Gross profit each day
+Bu Rini opens the canteen on Monday of week one with **<InlineMath math="\text{Rp}1{,}500{,}000.00" /> in equipment capital**. Profit per portion is <InlineMath math="\text{Rp}4{,}000.00" /> for chicken rice, <InlineMath math="\text{Rp}3{,}000.00" /> for fried noodles, and <InlineMath math="\text{Rp}2{,}000.00" /> for orange ice, with weekly sales repeating the chart.
+
+The <InlineMath math="\text{Rp}70{,}000.00" /> helper wage is deducted every open afternoon, while the full <InlineMath math="\text{Rp}350{,}000.00" /> weekly rent is deducted every Monday morning.
+
+# Asked
+
+On which day and week does the cumulative net profit first reach the <InlineMath math="\text{Rp}1{,}500{,}000.00" /> equipment capital?
+
+# Solution
+
+> Compute each day's gross profit from the chart, subtract the daily wage every day and the full weekly rent on Mondays, then accumulate the running total day by day until it clears the equipment capital.
+
+## Gross profit each day
 
 The profit per portion is <InlineMath math="4{,}000" /> for chicken rice, <InlineMath math="3{,}000" /> for fried noodles, and <InlineMath math="2{,}000" /> for orange ice. Multiply by the portions in the chart and add up **all three dishes on the same day**.
 
@@ -12,7 +24,7 @@ The profit per portion is <InlineMath math="4{,}000" /> for chicken rice, <Inlin
 \text{Friday} &= 25\cdot4{,}000+15\cdot3{,}000+60\cdot2{,}000=265{,}000
 \end{aligned}" />
 
-# Net profit each day
+## Net profit each day
 
 Every day loses the <InlineMath math="70{,}000" /> wage, and **only Monday also loses the rent** of <InlineMath math="350{,}000" />.
 
@@ -21,12 +33,13 @@ Every day loses the <InlineMath math="70{,}000" /> wage, and **only Monday also 
 \text{Tuesday} &= 325{,}000-70{,}000=255{,}000\\
 \text{Wednesday} &= 190{,}000-70{,}000=120{,}000\\
 \text{Thursday} &= 290{,}000-70{,}000=220{,}000\\
-\text{Friday} &= 265{,}000-70{,}000=195{,}000
+\text{Friday} &= 265{,}000-70{,}000=195{,}000\\
+\text{weekly total} &= -90{,}000+255{,}000+120{,}000+220{,}000+195{,}000=700{,}000
 \end{aligned}" />
 
-One week gives a net profit of <InlineMath math="-90{,}000+255{,}000+120{,}000+220{,}000+195{,}000=700{,}000" />.
+One complete week therefore adds <InlineMath math="700{,}000" /> in net profit.
 
-# The running total day by day
+## The running total day by day
 
 | Day | Week one | Week two | Week three |
 | :---: | :---: | :---: | :---: |
@@ -36,9 +49,7 @@ One week gives a net profit of <InlineMath math="-90{,}000+255{,}000+120{,}000+2
 | Thursday | <InlineMath math="505{,}000" /> | <InlineMath math="1{,}205{,}000" /> | |
 | Friday | <InlineMath math="700{,}000" /> | <InlineMath math="1{,}400{,}000" /> | |
 
-On Monday of week three, the rent makes the total **drop from** <InlineMath math="1{,}400{,}000" /> to <InlineMath math="1{,}310{,}000" />, still below the capital. On Tuesday of week three, the total is <InlineMath math="1{,}565{,}000\ge1{,}500{,}000" />.
-
-The chart below follows the running net profit day by day. **The line dips every Monday because of the rent**, and only passes the capital line on Tuesday of week three.
+On Monday of week three, the rent makes the total **drop from** <InlineMath math="1{,}400{,}000" /> to <InlineMath math="1{,}310{,}000" />, still below the capital. On Tuesday of week three, the total is <InlineMath math="1{,}565{,}000\ge1{,}500{,}000" />. The chart below traces the running balance from opening day.
 
 <Chart
   title={<>The canteen's running net profit since the first day</>}
@@ -51,11 +62,13 @@ The chart below follows the running net profit day by day. **The line dips every
   valueLabel="Running net profit (rupiah)"
 />
 
-# Checking
+The curve clearly shows **a dip every Monday from the upfront rent payment**, pushing the first crossing above <InlineMath math="\text{Rp}1{,}500{,}000" /> to Tuesday of week three.
+
+## Checking
 
 Every Friday total is a multiple of <InlineMath math="700{,}000" />, the net profit of one week. After two weeks the total is <InlineMath math="1{,}400{,}000" />, so the capital **must come back during week three**, and the table shows the day is Tuesday.
 
-# The wrong options
+## The wrong options
 
 Each wrong option **handles the rent or the wage wrongly in the total**.
 
@@ -64,4 +77,6 @@ Each wrong option **handles the rent or the wage wrongly in the total**.
 - Wednesday of week two forgets the daily wage.
 - Monday of week three spreads the rent evenly over the days, or uses the average of <InlineMath math="140{,}000" /> a day. But the full rent is paid every Monday, so that Monday's total is only <InlineMath math="1{,}310{,}000" />.
 
-So the running net profit first reaches the equipment capital on Tuesday of week three.
+# Answer
+
+**The cumulative net profit first reaches the equipment capital on Tuesday of week three**.

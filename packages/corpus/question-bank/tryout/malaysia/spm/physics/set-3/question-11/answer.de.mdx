@@ -1,6 +1,29 @@
-# Mit Absolutdruck und Kelvin rechnen, dann zurückrechnen
+# Gegeben
 
-Das Druckgesetz <InlineMath math="p \propto T" /> braucht den **Absolutdruck**, <InlineMath math="220 + 100 = 320" /> kPa, und Temperaturen in Kelvin: <InlineMath math="300" /> K und <InlineMath math="330" /> K.
+Vor der Fahrt zeigt das Reifenmanometer <InlineMath math="220\text{ kPa}" /> bei <InlineMath math="27^\circ\text{C}" />, und **ein Reifenmanometer zeigt den Druck über dem Luftdruck** von <InlineMath math="100\text{ kPa}" />. Nach der Fahrt hat die Luft <InlineMath math="57^\circ\text{C}" />, und das Reifenvolumen **bleibt gleich**. Danach lässt der Fahrer bei <InlineMath math="57^\circ\text{C}" /> Luft ab, bis das Manometer <InlineMath math="220\text{ kPa}" /> zeigt, und der Reifen kühlt wieder auf <InlineMath math="27^\circ\text{C}" /> ab.
+
+# Gesucht
+
+Die Anzeige nach der Fahrt und die Anzeige, nachdem im heißen Zustand Luft abgelassen wurde und der Reifen abgekühlt ist.
+
+# Lösung
+
+Denk an eine Flasche Limonade, die im heißen Auto liegt. Das Gas darin drückt beim Erwärmen stärker auf den Deckel, weil es sich nicht ausdehnen kann. Ein Reifen auf langer Fahrt verhält sich genauso, doch **das Manometer verschweigt einen Teil davon**, weil es die Luft ignoriert, die von außen drückt.
+
+> Das Gesetz von Amontons, nach dem Druck durch Temperatur konstant bleibt, gilt nur für den absoluten Druck und die Temperatur in Kelvin. Rechne die Manometeranzeige zuerst in den absoluten Druck um und erst am Ende zurück.
+
+## Druck nach der Fahrt
+
+Addiere den Luftdruck zur Anzeige und rechne beide Temperaturen in Kelvin um. Wende dann das Gesetz von Amontons **bei konstantem Volumen** an.
+
+<BlockMath math="\begin{aligned}
+p_1 &= 220+100 = 320\text{ kPa}\\
+T_1 &= 27+273 = 300\text{ K},\quad T_2 = 57+273 = 330\text{ K}\\
+p_2 &= p_1\times\frac{T_2}{T_1} = 320\times\frac{330}{300} = 352\text{ kPa}\\
+p_{\text{Anz}} &= 352-100 = 252\text{ kPa}
+\end{aligned}" />
+
+Das Flussdiagramm unten zeigt dieselben Schritte als eine Kette. Prüf, dass der Manometerwert nur im ersten Kästchen hineingeht und erst im letzten wieder herauskommt.
 
 <Mermaid
   title={<>Überdruck zu Absolutdruck und zurück</>}
@@ -13,12 +36,26 @@ Das Druckgesetz <InlineMath math="p \propto T" /> braucht den **Absolutdruck**, 
   `}
 />
 
-Nach der Fahrt: <InlineMath math="320 \times 330 \div 300 = 352" /> kPa absolut. Das Messgerät zeigt den Überdruck gegenüber der Atmosphäre: <InlineMath math="352 - 100 = 252" /> kPa.
+Die Anzeige steigt um <InlineMath math="32\text{ kPa}" />, also **um etwa <InlineMath math="15\,\%" />**, während der absolute Druck nur um <InlineMath math="10\,\%" /> steigt.
 
-**Luft im heißen Zustand abgelassen**: Eine Anzeige von <InlineMath math="220" /> kPa bei <InlineMath math="330" /> K sind absolut <InlineMath math="320" /> kPa. Abkühlen bei festem Volumen auf <InlineMath math="300" /> K ergibt <InlineMath math="320 \times 300 \div 330 = 291" /> kPa absolut, das Manometer zeigt also nur <InlineMath math="191" /> kPa, deutlich unter dem Ausgangswert.
+## Luft ablassen bei heißem Reifen
 
-# Warum die anderen Antworten falsch sind
+Bei <InlineMath math="330\text{ K}" /> lässt der Fahrer Luft ab, bis das Manometer <InlineMath math="220\text{ kPa}" /> zeigt, also einen absoluten Druck von <InlineMath math="320\text{ kPa}" />. **Die verbliebene Luft** kühlt dann bei konstantem Volumen ab.
 
-- <InlineMath math="465\text{ kPa}" /> nimmt das Verhältnis der **Celsius**-Temperaturen, doch der Druck ist proportional zur Temperatur in Kelvin.
-- <InlineMath math="242\text{ kPa}" /> und <InlineMath math="200\text{ kPa}" /> wenden das Druckgesetz auf die Anzeige an und lassen die <InlineMath math="100" /> kPa der Atmosphäre weg.
-- <InlineMath math="352\text{ kPa}" /> und <InlineMath math="291\text{ kPa}" /> sind Absolutdrücke, doch das Manometer zeigt den Druck über dem Atmosphärendruck.
+<BlockMath math="\begin{aligned}
+p_3 &= 220+100 = 320\text{ kPa bei }330\text{ K}\\
+p_4 &= 320\times\frac{300}{330} = 290{,}9\text{ kPa}\\
+p_{\text{Anz}} &= 290{,}9-100 = 190{,}9\text{ kPa} \approx 191\text{ kPa}
+\end{aligned}" />
+
+Der Reifen landet **deutlich unter den <InlineMath math="220\text{ kPa}" />** vom Anfang, darum stellt man den Reifendruck bei kalten Reifen ein.
+
+## Antworten mit vermischtem Überdruck und Absolutdruck
+
+- <InlineMath math="465\text{ kPa}" /> und dann <InlineMath math="220\text{ kPa}" /> nehmen das Verhältnis der **Celsius-Temperaturen**, doch der Druck ist zur Kelvin-Temperatur proportional.
+- <InlineMath math="242\text{ kPa}" /> und dann <InlineMath math="200\text{ kPa}" /> wenden das Gesetz auf die Anzeige an und lassen die <InlineMath math="100\text{ kPa}" /> des Luftdrucks weg.
+- <InlineMath math="352\text{ kPa}" /> und dann <InlineMath math="291\text{ kPa}" /> sind die absoluten Drücke, doch das Manometer zeigt nur den Teil über dem Luftdruck.
+
+# Antwort
+
+Das Manometer zeigt nach der Fahrt **<InlineMath math="252\text{ kPa}" />** und nach dem Abkühlen auf <InlineMath math="27^\circ\text{C}" /> **etwa <InlineMath math="191\text{ kPa}" />**.

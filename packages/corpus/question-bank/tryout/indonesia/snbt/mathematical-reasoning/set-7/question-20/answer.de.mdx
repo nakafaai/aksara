@@ -1,16 +1,28 @@
-Gesucht ist der Zeitpunkt, an dem Rakas gesamte Unterrichtszeit zum ersten Mal <InlineMath math="22" /> Stunden erreicht. Der Plan: Rechne das Ziel in Minuten um, addiere die Unterrichtszeit Tag für Tag mit der Stundenlänge des jeweiligen Tages und finde dann die genaue Minute am letzten Tag, **wobei du die Pause beachtest**.
+# Gegeben
 
-# Unterrichtszeit an jedem Tag
+Raka besucht ab Montag Stunde <InlineMath math="1" /> alle Stunden und **zählt nur die reine Unterrichtszeit** (ohne Tagesbeginn und Pausen). Montag hat <InlineMath math="9" /> Stunden à <InlineMath math="40" /> Minuten, Dienstag bis Donnerstag je <InlineMath math="9" /> Stunden à <InlineMath math="45" /> Minuten nach <InlineMath math="15" /> Minuten Lesen sowie <InlineMath math="15" /> Minuten erster Pause nach Stunde <InlineMath math="3" />. Das Ziel beträgt **<InlineMath math="22" /> Stunden**.
 
-Das Ziel von <InlineMath math="22" /> Stunden sind <InlineMath math="22\cdot60=1{.}320" /> Minuten. **Die Stundenlänge hängt vom Tag ab**, also rechnest du jeden Tag mit seiner eigenen Zeile.
+# Gesucht
+
+An welchem Tag und um wie viel Uhr erreicht Rakas gesamte Unterrichtszeit erstmals <InlineMath math="22" /> Stunden?
+
+# Lösung
+
+> Rechne die <InlineMath math="22" /> Stunden in Minuten um, summiere die vollen Unterrichtsminuten von Montag bis Mittwoch und zähle dann die fehlenden Minuten am Donnerstag über die erste Pause hinweg ab.
+
+## Unterrichtszeit an jedem Tag
+
+Das Ziel von <InlineMath math="22" /> Stunden sind <InlineMath math="22\cdot60=1{.}320" /> Minuten. **Die Stundenlänge hängt vom Tag ab**, also berechnest du jeden Tag und summierst bis Mittwochabend.
 
 <BlockMath math="\begin{aligned}
 \text{Montag} &= 9\cdot40=360\text{ min} \\
 \text{Dienstag} &= 9\cdot45=405\text{ min} \\
-\text{Mittwoch} &= 9\cdot45=405\text{ min}
+\text{Mittwoch} &= 9\cdot45=405\text{ min} \\
+\text{Montag bis Mittwoch} &= 360+405+405=1{.}170\text{ min} \\
+\text{noch fehlend} &= 1{.}320-1{.}170=150\text{ min}
 \end{aligned}" />
 
-Bis zum Ende des Mittwochs sind es <InlineMath math="360+405+405=1{.}170" /> Minuten. Es fehlen noch <InlineMath math="1{.}320-1{.}170=150" /> Minuten, das Ziel wird also am Donnerstag erreicht.
+Da noch <InlineMath math="150" /> Minuten fehlen, wird das Ziel am Donnerstag erreicht.
 
 Das Diagramm summiert Rakas Unterrichtszeit bis zum Ende jedes Tages. **Die Linie für <InlineMath math="22" /> Stunden liegt zwischen den Balken für Mittwoch und Donnerstag**, also wird das Ziel im Laufe des Donnerstags erreicht.
 
@@ -26,17 +38,23 @@ Das Diagramm summiert Rakas Unterrichtszeit bis zum Ende jedes Tages. **Die Lini
   valueLabel="Unterrichtszeit (Minuten)"
 />
 
-# Die genaue Minute am Donnerstag
+Der Mittwochsbalken endet bei <InlineMath math="1{.}170" /> Minuten, während erst der Donnerstag die <InlineMath math="1{.}320" />-Minuten-Marke überschreitet, sodass nur noch die ersten <InlineMath math="150" /> Unterrichtsminuten am Donnerstag zu verfolgen sind.
+
+## Die genaue Minute am Donnerstag
 
 Am Donnerstag beginnt Stunde <InlineMath math="1" /> um 07.15 Uhr. Die Stunden <InlineMath math="1" /> bis <InlineMath math="3" /> bringen <InlineMath math="3\cdot45=135" /> Minuten und enden um 09.30 Uhr. **Die Pause von 09.30 Uhr bis 09.45 Uhr bringt keine Unterrichtszeit**, also kommen die restlichen <InlineMath math="150-135=15" /> Minuten aus Stunde <InlineMath math="4" />, die um 09.45 Uhr beginnt.
 
-Das Ziel ist <InlineMath math="15" /> Minuten nach 09.45 Uhr erreicht, also um 10.00 Uhr. Zur Probe: <InlineMath math="1{.}170+135+15=1{.}320" /> Minuten, genau <InlineMath math="22" /> Stunden.
+Das Ziel ist <InlineMath math="15" /> Minuten nach 09.45 Uhr erreicht, also um 10.00 Uhr. Prüfe die Gesamtminuten direkt nach.
 
-# Die falschen Antworten
+<BlockMath math="1{.}170+135+15=1{.}320\text{ min}=22\text{ h}" />
+
+## Die falschen Antworten
 
 - Donnerstag 09.00 Uhr entsteht, wenn **jede Stunde als <InlineMath math="45" /> Minuten gezählt wird**, auch am Montag. Bis Mittwoch sind es dann <InlineMath math="1{.}215" /> Minuten, und es bleiben <InlineMath math="105" /> Minuten.
 - Donnerstag 09.45 Uhr entsteht, wenn du vergisst, die erste Pause zu überspringen. Dann werden die <InlineMath math="150" /> Minuten direkt zu 07.15 Uhr addiert.
 - Donnerstag 10.15 Uhr entsteht, wenn die erste Pause mit <InlineMath math="30" /> Minuten gerechnet wird, obwohl <InlineMath math="30" /> Minuten die Länge der zweiten Pause ist.
 - Donnerstag 10.30 Uhr ist das Ende von Stunde <InlineMath math="4" />, aber das Ziel ist schon mitten in dieser Stunde erreicht.
 
-Rakas gesamte Unterrichtszeit erreicht also zum ersten Mal am Donnerstag um 10.00 Uhr <InlineMath math="22" /> Stunden.
+# Antwort
+
+Rakas gesamte Unterrichtszeit erreicht erstmals am **Donnerstag um 10.00 Uhr** genau <InlineMath math="22" /> Stunden.

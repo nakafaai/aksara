@@ -1,49 +1,79 @@
-# Each ethene takes one hydrogen and leaves one ethane
+# Given
 
-Ethane does not react. Ethene adds hydrogen, so two volumes of gas become one. **Every cubic centimetre of ethene shrinks the total by one cubic centimetre**, which makes the decrease equal to the ethene.
+A **<InlineMath math="4.72\text{ g}" /> mixture of ethyl ethanoate and ethanoic acid** is refluxed with **<InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="2.00\text{ mol dm}^{-3}" /> sodium hydroxide** until all the ester has reacted. The mixture is made up to <InlineMath math="250\text{ cm}^3" />, and **a <InlineMath math="25.0\text{ cm}^3" /> portion needs <InlineMath math="40.0\text{ cm}^3" /> of <InlineMath math="0.100\text{ mol dm}^{-3}" /> hydrochloric acid** to neutralise the alkali left. Take H as <InlineMath math="1" />, C as <InlineMath math="12" />, O as <InlineMath math="16" /> and Na as <InlineMath math="23" />.
+
+# Asked
+
+The mass of ethyl ethanoate in the mixture, the mass of sodium ethanoate formed, and the mass of ethanol formed.
+
+# Solution
+
+Think of a bag of sweets shared out among friends. Counting what is left in the bag tells you how many were handed out, even if you never watched who took what. Here **the hydrochloric acid counts the alkali left over**, so the alkali that the ester and the acid took is the difference.
+
+> Scale a titration portion back up to the whole flask before you subtract it from the starting amount, or every later number is ten times off.
+
+Follow the arrows from the <InlineMath math="100\text{ mmol}" /> of sodium hydroxide in the diagram below. See where each share goes and what it produces.
+
+<Mermaid
+  title={<>Where the hydroxide ions go during the reflux</>}
+  description={<>The hydrochloric acid measures only the <InlineMath math="40.0\text{ mmol}" /> left over. The ester and the acid share the rest, and both send their share into sodium ethanoate.</>}
+  chart={`
+    flowchart TD
+      N0["100 mmol NaOH"]
+      N1["40.0 mmol to ethyl ethanoate"]
+      N2["20.0 mmol to ethanoic acid"]
+      N3["40.0 mmol left: 4.00 mmol per portion"]
+      N4["40.0 mmol ethanol: 1.84 g"]
+      N5["60.0 mmol sodium ethanoate: 4.92 g"]
+      N0 --> N1
+      N0 --> N2
+      N0 --> N3
+      N1 --> N4
+      N1 --> N5
+      N2 --> N5
+  `}
+/>
+
+The diagram shows the alkali split three ways: <InlineMath math="40.0\text{ mmol}" /> to the ester, <InlineMath math="20.0\text{ mmol}" /> to the acid and <InlineMath math="40.0\text{ mmol}" /> left. **Both the ester and the acid send their share into sodium ethanoate**, but only the ester gives ethanol.
+
+## Alkali used by the mixture
+
+The portion is a tenth of the flask, so multiply its hydrochloric acid by ten to get **the sodium hydroxide left in the whole flask**:
 
 <BlockMath math="\begin{aligned}
-\text{C}_2\text{H}_4+\text{H}_2&\rightarrow\text{C}_2\text{H}_6\\
-\text{decrease}&=(30+40)-50=20\text{ cm}^3\\
-V(\text{C}_2\text{H}_4)&=20\text{ cm}^3
+n(\text{NaOH})_{\text{start}}&=2.00\times\frac{50.0}{1000}=0.100\text{ mol}\\
+n(\text{NaOH})_{\text{left}}&=10\times0.100\times\frac{40.0}{1000}=0.0400\text{ mol}\\
+n(\text{NaOH})_{\text{used}}&=0.100-0.0400=0.0600\text{ mol}
 \end{aligned}" />
 
-Turn the two molecules: ethane is ethene with its double bond opened and one hydrogen atom added to each carbon.
+## Splitting the alkali between ester and acid
 
-<MoleculeShapeLab
-  title={<>Ethene becomes ethane</>}
-  description={<>Ethene has a double bond between its two carbon atoms. After it adds hydrogen, ethane has only single bonds.</>}
-  molecules={[
-    { id: "ethene", name: "ethene" },
-    { id: "ethane", name: "ethane" },
-  ]}
-  labels={{
-    atoms: <>Atoms</>,
-    choose: "Choose a molecule",
-    fill: <>Space-filling model</>,
-    formula: <>Formula</>,
-    mass: <>Relative molecular mass</>,
-    shape: <>Bond angle</>,
-    view: "Ethene and ethane",
-  }}
-/>
+Let <InlineMath math="x" /> be the moles of ester and <InlineMath math="y" /> the moles of acid. Each takes one hydroxide ion per molecule, so **two equations settle the two unknowns**:
 
-<Chart
-  title={<>Gas volumes before and after</>}
-  description={<>Before: <InlineMath math="20\text{ cm}^3" /> ethene, <InlineMath math="10\text{ cm}^3" /> ethane and <InlineMath math="40\text{ cm}^3" /> hydrogen. After: no ethene, <InlineMath math="30\text{ cm}^3" /> ethane and <InlineMath math="20\text{ cm}^3" /> hydrogen, <InlineMath math="50\text{ cm}^3" /> in all.</>}
-  bars="apart"
-  categories={["Ethene", "Ethane", "Hydrogen"]}
-  series={[
-    { label: "Before", mark: "bar", values: [20, 10, 40] },
-    { label: "After", mark: "bar", values: [0, 30, 20] },
-  ]}
-  valueLabel="Volume (cm³)"
-/>
+<BlockMath math="\begin{aligned}
+x+y&=0.0600\\
+88x+60y&=4.72\\
+88x+60(0.0600-x)&=4.72\quad\Rightarrow\quad28x=1.12,\ x=0.0400\text{ mol}\\
+m(\text{ester})&=0.0400\times88=3.52\text{ g}
+\end{aligned}" />
 
-Check it: <InlineMath math="30\text{ cm}^3" /> of ethane and <InlineMath math="20\text{ cm}^3" /> of hydrogen are left, <InlineMath math="50\text{ cm}^3" /> in all, as measured.
+So the acid is <InlineMath math="0.0200\text{ mol}" />, and the masses check: <InlineMath math="3.52+1.20=4.72\text{ g}" />.
 
-# Why the other options are wrong
+## What each reaction leaves in the flask
 
-- <InlineMath math="10\text{ cm}^3" /> splits the <InlineMath math="20\text{ cm}^3" /> decrease between ethene and hydrogen, but one volume of each becomes one volume of ethane, so the loss equals the ethene alone.
-- <InlineMath math="30\text{ cm}^3" /> treats the whole mixture as ethene. Then <InlineMath math="30\text{ cm}^3" /> of hydrogen would react and only <InlineMath math="40\text{ cm}^3" /> of gas would remain.
-- <InlineMath math="40\text{ cm}^3" /> assumes all the hydrogen is used up. **Hydrogen is in excess here**, and <InlineMath math="20\text{ cm}^3" /> of it is left over.
+**Every hydroxide ion that reacted made one ethanoate ion**, from the ester or from the acid. Only the ester carries an ethyl group, so only its share gives ethanol:
+
+<BlockMath math="\begin{aligned}
+m(\text{CH}_3\text{COONa})&=0.0600\times82=4.92\text{ g}\\
+m(\text{C}_2\text{H}_5\text{OH})&=0.0400\times46=1.84\text{ g}
+\end{aligned}" />
+
+## Which share each slip forgets
+
+- <InlineMath math="5.28\text{ g}" /> of ester hands all <InlineMath math="0.0600\text{ mol}" /> to the ester, which is **heavier than the whole <InlineMath math="4.72\text{ g}" /> mixture**.
+- <InlineMath math="3.28\text{ g}" /> of sodium ethanoate counts only the ester's share and forgets the salt the acid forms on neutralisation.
+- <InlineMath math="2.76\text{ g}" /> of ethanol lets the acid release ethanol too, yet ethanoic acid has no ethyl group to give.
+
+# Answer
+
+The mixture held **<InlineMath math="3.52\text{ g}" /> of ethyl ethanoate**, and the reflux forms **<InlineMath math="4.92\text{ g}" /> of sodium ethanoate** and **<InlineMath math="1.84\text{ g}" /> of ethanol**.

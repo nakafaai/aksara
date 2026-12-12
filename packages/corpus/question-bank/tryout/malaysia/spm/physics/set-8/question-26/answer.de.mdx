@@ -1,0 +1,63 @@
+# Gegeben
+
+Das Flachdach misst <InlineMath math="8{,}0\text{ m}" /> mal <InlineMath math="10\text{ m}" /> und hat die Masse <InlineMath math="1200\text{ kg}" />, und **seine Befestigung hält zusätzlich zum Gewicht höchstens <InlineMath math="30\text{ kN}" />**. Über dem Dach strömt die Luft mit <InlineMath math="v=1{,}5u" />, wobei <InlineMath math="u" /> die Windgeschwindigkeit im Freien ist, und <InlineMath math="\rho=1{,}2\text{ kg m}^{-3}" />. Der Druck über dem Dach sinkt, und wenn **das Fenster zum Wind zerbricht**, steigt der Druck innen, und zwar um
+
+<BlockMath math="\Delta p_{\text{Dach}}=\tfrac12\rho v^2,\qquad \Delta p_{\text{innen}}=\tfrac12\rho u^2" />
+
+Nimm <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Der Druckunterschied am Dach, der es gerade anhebt, und die Windgeschwindigkeiten in Kilometern pro Stunde, bei denen es mit geschlossenen Fenstern und mit zerbrochenem Fenster abhebt.
+
+# Lösung
+
+Halte einen Papierstreifen unter deine Unterlippe und blase über seine Oberseite, und **der Streifen hebt sich**, weil schnell strömende Luft weniger drückt. Ein Dach im Sturm spürt denselben Zug von oben, und ein zerbrochenes Fenster zum Wind fügt einen Druck von unten hinzu.
+
+> Schnellere Luft drückt weniger. Ein Dach hebt ab, wenn der Druck darunter den Druck darüber so weit übersteigt, dass er Gewicht und Befestigung zusammen überwindet.
+
+## Der Druck zum Anheben des Dachs
+
+Das Dach wird von **Gewicht und Befestigung zusammen** gehalten, verteilt auf seine Fläche:
+
+<BlockMath math="\begin{aligned}
+F &= 12\,000+30\,000=42\,000\text{ N}\\
+\Delta p &= \frac{42\,000}{8{,}0\times10}=525\text{ Pa}
+\end{aligned}" />
+
+## Die Windgeschwindigkeiten zum Abheben
+
+Bei geschlossenen Fenstern erzeugt nur **die schnelle Luft über dem Dach** den Unterschied. Bei zerbrochenem Fenster kommt der Druck von innen dazu:
+
+<BlockMath math="\begin{aligned}
+\tfrac12\rho\,(1{,}5u)^2&=525\ \Rightarrow\ u^2=\frac{525}{0{,}6\times2{,}25}=389\ \Rightarrow\ u=19{,}7\text{ m s}^{-1}=71{,}0\text{ km h}^{-1}\\
+\tfrac12\rho u^2\,(2{,}25+1)&=525\ \Rightarrow\ u^2=\frac{525}{0{,}6\times3{,}25}=269\ \Rightarrow\ u=16{,}4\text{ m s}^{-1}=59{,}1\text{ km h}^{-1}
+\end{aligned}" />
+
+Multipliziere jede Geschwindigkeit in Metern pro Sekunde mit <InlineMath math="3{,}6" />, um Kilometer pro Stunde zu erhalten.
+
+Das Diagramm unten zeigt den Druckunterschied gegen die Windgeschwindigkeit für beide Fälle. Suche, wo jede Kurve die Linie bei <InlineMath math="525\text{ Pa}" /> trifft.
+
+<Chart
+  title={<>Druckunterschied am Dach gegen die Windgeschwindigkeit</>}
+  description={<>Windgeschwindigkeit im freien Gelände in Kilometern pro Stunde auf der unteren Achse. Beide Kurven wachsen mit dem Quadrat der Geschwindigkeit. Mit zerbrochenem Fenster kommt der Druck von innen hinzu, also erreicht diese Kurve die Linie von <InlineMath math="525\text{ Pa}" /> früher, bei etwa <InlineMath math="59\text{ km h}^{-1}" /> statt <InlineMath math="71\text{ km h}^{-1}" />.</>}
+  categories={["0", "10", "20", "30", "40", "50", "60", "70", "80"]}
+  series={[
+    { label: "Alle Fenster zu", mark: "line", values: [0, 10, 42, 94, 167, 260, 375, 510, 667] },
+    { label: "Fenster zum Wind zerbrochen", mark: "line", values: [0, 15, 60, 135, 241, 376, 542, 737, 963] },
+    { label: "Nötig zum Abheben", mark: "line", values: [525, 525, 525, 525, 525, 525, 525, 525, 525] },
+  ]}
+  valueLabel="Druckunterschied (Pa)"
+/>
+
+Beide Kurven wachsen mit dem Quadrat der Geschwindigkeit, doch **die Kurve mit zerbrochenem Fenster steigt schneller**, also trifft sie die Linie schon bei etwa <InlineMath math="59\text{ km h}^{-1}" /> statt bei <InlineMath math="71\text{ km h}^{-1}" />.
+
+## Antworten mit fehlendem oder umgedrehtem Druck
+
+- <InlineMath math="375\text{ Pa}" /> lässt das Gewicht des Dachs weg, als würde **nur die Befestigung es halten**.
+- <InlineMath math="106\text{ km h}^{-1}" /> nimmt über dem Dach die Windgeschwindigkeit selbst und übergeht die Beschleunigung der Luft an der Dachkante.
+- <InlineMath math="95{,}2\text{ km h}^{-1}" /> lässt das zerbrochene Fenster den Innendruck senken, was bei einem Fenster zum Wind genau falsch herum ist.
+
+# Antwort
+
+Das Dach hebt **bei einem Druckunterschied von <InlineMath math="525\text{ Pa}" /> ab, bei geschlossenen Fenstern in einem Wind von <InlineMath math="71{,}0\text{ km h}^{-1}" /> und mit zerbrochenem Fenster zum Wind schon bei <InlineMath math="59{,}1\text{ km h}^{-1}" />**.

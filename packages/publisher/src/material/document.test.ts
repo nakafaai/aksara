@@ -1,3 +1,4 @@
+import { NodeServices } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
 import { decodeMaterialRegistry } from "@nakafa/aksara-corpus/material/registry";
 import {
@@ -19,12 +20,16 @@ import {
   MaterialTestFixtures,
   materialTestLayer,
 } from "#test/material/spec";
+import { authoredCheckoutRoot, inspectMetadata } from "#test/metadata";
+import { CHECKOUT_ROOT } from "#test/root";
 
 /** Requires the reviewed English material registry fixture. */
 const requireEnglishEntry = Effect.fn(
   "MaterialDocumentTest.requireEnglishEntry"
 )(function* () {
-  const entries = yield* decodeMaterialRegistry();
+  const entries = yield* decodeMaterialRegistry({
+    checkoutRoot: CHECKOUT_ROOT,
+  }).pipe(Effect.provide(NodeServices.layer));
   return yield* Effect.fromOption(
     Arr.findFirst(entries, ({ sourcePath }) => sourcePath === englishPath)
   );
@@ -116,16 +121,17 @@ layer(materialTestLayer)("material document", (it) => {
       Effect.gen(function* () {
         const fixture = yield* MaterialTestFixtures;
         const entry = yield* requireEnglishEntry();
-        const absolutePath = yield* Effect.fromNullishOr(
-          Option.getOrUndefined(HashMap.get(fixture.absolutePaths, englishPath))
+        const absolutePath = yield* fixture.absolutePaths.pipe(
+          HashMap.get(englishPath),
+          Option.getOrUndefined,
+          Effect.fromNullishOr
         );
-        const authored = yield* Effect.fromNullishOr(
-          Option.getOrUndefined(
-            MutableHashMap.get(
-              MutableHashMap.fromIterable(fixture.sources),
-              absolutePath
-            )
-          )
+        const authored = yield* MutableHashMap.fromIterable(
+          fixture.sources
+        ).pipe(
+          MutableHashMap.get(absolutePath),
+          Option.getOrUndefined,
+          Effect.fromNullishOr
         );
         /** Adds one search title line to the authored lesson metadata. */
         const withSearchTitle = (title: string) =>
@@ -172,6 +178,63 @@ layer(materialTestLayer)("material document", (it) => {
           _tag: "MaterialMetadataError",
           sourcePath: entry.sourcePath,
         });
+      })
+  );
+
+  it.effect(
+    "projects optional route evidence URLs onto the signed material projection",
+    () =>
+      Effect.gen(function* () {
+        const fixture = yield* MaterialTestFixtures;
+        const entry = yield* requireEnglishEntry();
+        const evidenceUrls = ["https://example.edu/reviewed-evidence"] as const;
+        const { evidenceUrls: _omitted, ...uncitedRoute } = entry.route;
+        const uncitedEntry = { ...entry, route: uncitedRoute };
+        const citedEntry = {
+          ...entry,
+          route: { ...uncitedRoute, evidenceUrls },
+        };
+        const [uncited, cited] = yield* Effect.forEach(
+          [uncitedEntry, citedEntry],
+          (candidate) =>
+            inspectMaterialDocument(
+              fixture.checkoutRoot,
+              fixture.rendererManifest,
+              candidate
+            ).pipe(Effect.provide([testFileLayer(fixture.sources), Path.layer]))
+        );
+
+        expect("evidenceUrls" in (uncited?.projection ?? {})).toBe(false);
+        expect(cited?.projection.evidenceUrls).toEqual(evidenceUrls);
+        expect(cited?.projectionHash).not.toBe(uncited?.projectionHash);
+      })
+  );
+});
+
+layer(NodeServices.layer)("authored material metadata", (it) => {
+  it.effect(
+    "decodes every registry material's metadata, publication dates included",
+    () =>
+      Effect.gen(function* () {
+        const checkoutRoot = yield* authoredCheckoutRoot;
+        const entries = yield* decodeMaterialRegistry({ checkoutRoot });
+        const rejected = yield* Effect.forEach(
+          entries,
+          (entry) =>
+            Effect.gen(function* () {
+              const source = yield* loadMaterialDocument(checkoutRoot, entry);
+              const { metadata } = yield* inspectMetadata(source);
+              return yield* makeMaterialProjection(source, metadata).pipe(
+                Effect.as(Option.none<string>()),
+                Effect.catchTag("MaterialMetadataError", ({ sourcePath }) =>
+                  Effect.succeedSome(sourcePath)
+                )
+              );
+            }),
+          { concurrency: 16 }
+        );
+
+        expect(Arr.getSomes(rejected)).toEqual([]);
       })
   );
 });

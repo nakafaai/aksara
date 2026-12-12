@@ -1,3 +1,17 @@
+# Gegeben
+
+Fünf reelle Zahlen <InlineMath math="x_1" /> bis <InlineMath math="x_5" /> sind **der Größe nach sortiert**, ihr Median ist also <InlineMath math="x_3" />.
+
+Aussage (1) besagt, dass <InlineMath math="x_2" />, <InlineMath math="x_3" /> und <InlineMath math="x_4" /> eine **arithmetische Folge** bilden. Aussage (2) besagt, dass **der größte Wert weiter vom Median entfernt ist** als der kleinste Wert.
+
+# Gesucht
+
+Die Aussagen, die ausreichen, um zu entscheiden, ob der Mittelwert der fünf Werte größer als ihr Median ist.
+
+# Lösung
+
+> Jede Aussage steuert nur ein Paar von Abweichungen, Aussage (1) das Paar neben dem Median und Aussage (2) das Paar an den beiden Enden. Solange ein Paar noch frei ist, lässt sich immer ein Gegenbeispiel bauen.
+
 Du kannst die Frage in eine Frage nach einem Vorzeichen verwandeln. Schreibe den Abstand jedes Werts zum Median: <InlineMath math="a=x_3-x_1" />, <InlineMath math="b=x_3-x_2" />, <InlineMath math="c=x_4-x_3" /> und <InlineMath math="d=x_5-x_3" />. Alle vier sind nichtnegativ, weil die Daten sortiert sind. **Mittelwert minus Median ist der Mittelwert der Abweichungen vom Median**, also
 
 <BlockMath math="\begin{aligned}
@@ -5,15 +19,17 @@ Du kannst die Frage in eine Frage nach einem Vorzeichen verwandeln. Schreibe den
 &=\frac{(c-b)+(d-a)}{5}
 \end{aligned}" />
 
-Der Mittelwert ist also genau dann größer als der Median, wenn <InlineMath math="(c-b)+(d-a)>0" /> gilt. Aussage (1) bedeutet <InlineMath math="c=b" />, Aussage (2) bedeutet <InlineMath math="d>a" />.
+Der Mittelwert ist also genau dann größer als der Median, wenn der Zähler dieses Bruchs positiv ist. Aussage (1) bedeutet <InlineMath math="c=b" />, Aussage (2) bedeutet <InlineMath math="d>a" />.
 
-# Erste Aussage allein
+## Erste Aussage allein
 
 Aus <InlineMath math="c=b" /> wird die Differenz zu <InlineMath math="\tfrac{d-a}{5}" />, und **das Vorzeichen von <InlineMath math="d-a" /> ist noch unbekannt**. Die Daten <InlineMath math="2,\ 9,\ 10,\ 11,\ 19" /> erfüllen Aussage (1) mit dem Mittelwert <InlineMath math="\tfrac{51}{5}>10" />, die Antwort ist also ja. Die Daten <InlineMath math="1,\ 9,\ 10,\ 11,\ 12" /> erfüllen Aussage (1) ebenfalls, haben aber den Mittelwert <InlineMath math="\tfrac{43}{5}<10" />, die Antwort ist also nein. Aussage (1) allein reicht nicht aus.
 
-# Zweite Aussage allein
+## Zweite Aussage allein
 
-Aus <InlineMath math="d>a" /> ist der Term <InlineMath math="d-a" /> positiv, aber <InlineMath math="c-b" /> kann negativ sein und den Mittelwert nach unten ziehen. **Ein weiter entferntes oberes Ende garantiert also keinen Mittelwert über dem Median**. Die Daten <InlineMath math="2,\ 10,\ 10,\ 10,\ 19" /> erfüllen Aussage (2), denn <InlineMath math="19-10=9>8=10-2" />, und ihr Mittelwert ist <InlineMath math="\tfrac{51}{5}>10" />. Die Daten <InlineMath math="2,\ 8,\ 10,\ 10,\ 19" /> erfüllen Aussage (2) ebenfalls, haben aber den Mittelwert <InlineMath math="\tfrac{49}{5}<10" />. Aussage (2) allein reicht nicht aus.
+Aus <InlineMath math="d>a" /> ist der Term <InlineMath math="d-a" /> positiv, aber <InlineMath math="c-b" /> kann negativ sein und den Mittelwert nach unten ziehen. **Ein weiter entferntes oberes Ende garantiert also keinen Mittelwert über dem Median**.
+
+Die Daten <InlineMath math="2,\ 10,\ 10,\ 10,\ 19" /> erfüllen Aussage (2), denn der größte Wert ist <InlineMath math="9" /> vom Median entfernt, weiter als die <InlineMath math="8" /> des kleinsten Werts, und ihr Mittelwert ist <InlineMath math="\tfrac{51}{5}>10" />. Die Daten <InlineMath math="2,\ 8,\ 10,\ 10,\ 19" /> erfüllen Aussage (2) ebenfalls, haben aber den Mittelwert <InlineMath math="\tfrac{49}{5}<10" />. Aussage (2) allein reicht nicht aus.
 
 Das Diagramm stellt beide Beispiele zu Aussage (2) nebeneinander. Oberes und unteres Ende sind gleich, aber im zweiten Beispiel **sinkt <InlineMath math="x_2" /> von <InlineMath math="10" /> auf <InlineMath math="8" />**. Das reicht, um den Mittelwert von <InlineMath math="\tfrac{51}{5}" /> auf <InlineMath math="\tfrac{49}{5}" /> zu drücken, unter den Median <InlineMath math="10" />.
 
@@ -30,7 +46,9 @@ Das Diagramm stellt beide Beispiele zu Aussage (2) nebeneinander. Oberes und unt
   valueLabel="Wert"
 />
 
-# Beide Aussagen zusammen
+Nur der Balken <InlineMath math="x_2" /> unterscheidet die beiden Datensätze. Senkst du ihn um <InlineMath math="2" />, wird <InlineMath math="c-b" /> zu <InlineMath math="-2" /> und wiegt schwerer als <InlineMath math="d-a=1" />. Aussage (2) gilt also weiterhin, und trotzdem fällt der Mittelwert unter den Median.
+
+## Beide Aussagen zusammen
 
 Verbinde <InlineMath math="c=b" /> und <InlineMath math="d>a" />. Der Term <InlineMath math="c-b" /> **fällt weg, weil er null ist**, und der verbleibende Term ist positiv.
 
@@ -38,4 +56,6 @@ Verbinde <InlineMath math="c=b" /> und <InlineMath math="d>a" />. Der Term <Inli
 
 Für jede Datenreihe, die beide Aussagen erfüllt, ist der Mittelwert sicher größer als der Median. Die Antwort ist immer ja.
 
-**Beide Aussagen zusammen reichen also aus**, aber keine Aussage allein reicht, um die Frage zu beantworten.
+# Antwort
+
+**Beide Aussagen zusammen reichen aus, um einen Mittelwert über dem Median zu garantieren, aber Aussage (1) allein und Aussage (2) allein reichen nicht**.

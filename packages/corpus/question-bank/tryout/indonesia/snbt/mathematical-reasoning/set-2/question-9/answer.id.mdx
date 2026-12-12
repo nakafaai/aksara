@@ -1,6 +1,20 @@
-Kamu mencari cicilan pertama yang membuat total bunga Ani **lebih besar**, bukan sekadar sama, daripada total bunga Rencana Tetap selama setahun. Rencananya, hitung batasnya dari Rencana Tetap, tulis bunga Rencana Menurun setiap bulan, lalu jumlahkan sampai batas itu terlewati.
+# Diketahui
 
-# Total bunga Rencana Tetap
+- **Pinjaman Ani** sebesar <InlineMath math="\text{Rp}12{.}000{.}000{,}00" /> selama <InlineMath math="12" /> bulan tanpa pelunasan dipercepat, dengan cicilan pokok <InlineMath math="\tfrac{1}{12}" /> dari pokok awal setiap bulan.
+- **Rencana Tetap** mengenakan bunga <InlineMath math="1\%" /> dari pokok awal setiap bulan selama <InlineMath math="12" /> bulan penuh.
+- **Rencana Menurun** mengenakan bunga <InlineMath math="2\%" /> dari sisa pokok sebelum cicilan bulan berjalan dibayar.
+
+# Ditanyakan
+
+Setelah cicilan bulan keberapa total bunga yang sudah dibayar Ani pada Rencana Menurun pertama kali lebih besar daripada total bunga setahun Rencana Tetap?
+
+# Penyelesaian
+
+> Bunga Rencana Menurun turun setiap bulan tetapi awalnya dua kali lipat bunga Rencana Tetap, sehingga jumlah kumulatifnya sempat menyamai batas tepat di bulan kesembilan sebelum benar-benar melampauinya.
+
+Cari cicilan pertama yang membuat total bunga Ani **lebih besar**, bukan sekadar sama, daripada total bunga Rencana Tetap selama setahun. Hitung batasnya dari Rencana Tetap, tulis bunga Rencana Menurun setiap bulan, lalu jumlahkan sampai batas itu terlewati.
+
+## Total bunga Rencana Tetap
 
 Bunga Rencana Tetap selalu <InlineMath math="1\%" /> dari pokok awal, jadi **bunganya sama setiap bulan**.
 
@@ -9,15 +23,18 @@ Bunga Rencana Tetap selalu <InlineMath math="1\%" /> dari pokok awal, jadi **bun
 12\cdot 120{.}000&=1{.}440{.}000
 \end{aligned}" />
 
-# Bunga Rencana Menurun setiap bulan
+## Bunga Rencana Menurun setiap bulan
 
-Cicilan pokok setiap bulan <InlineMath math="12{.}000{.}000 : 12=1{.}000{.}000" />. Sebelum cicilan bulan ke-<InlineMath math="k" /> dibayar, sudah ada <InlineMath math="k-1" /> cicilan pokok yang lunas, jadi sisa pokoknya <InlineMath math="13-k" /> juta rupiah. **Bunga dihitung dari sisa sebelum pembayaran**, jadi bunga bulan pertama dihitung dari <InlineMath math="12" /> juta.
+Cicilan pokok setiap bulan adalah <InlineMath math="1{.}000{.}000" /> rupiah. Sebelum cicilan bulan ke-<InlineMath math="k" /> dibayar, sudah ada <InlineMath math="k-1" /> cicilan pokok yang lunas, jadi sisa pokoknya <InlineMath math="13-k" /> juta rupiah. **Bunga dihitung dari sisa sebelum pembayaran**, jadi bunga bulan pertama dihitung dari <InlineMath math="12" /> juta.
 
-<BlockMath math="\text{bunga bulan ke-}k=2\%\cdot (13-k)\cdot 1{.}000{.}000=20{.}000\,(13-k)" />
+<BlockMath math="\begin{aligned}
+\text{cicilan pokok}&=\frac{12{.}000{.}000}{12}=1{.}000{.}000 \\
+\text{bunga bulan ke-}k&=2\%\cdot (13-k)\cdot 1{.}000{.}000=20{.}000\,(13-k)
+\end{aligned}" />
 
 Bunganya <InlineMath math="240{.}000" />, <InlineMath math="220{.}000" />, <InlineMath math="200{.}000" />, dan seterusnya, turun <InlineMath math="20{.}000" /> setiap bulan.
 
-# Jumlah bunga sampai bulan tertentu
+## Jumlah bunga sampai bulan tertentu
 
 Bunga itu membentuk barisan aritmetika, jadi jumlah <InlineMath math="k" /> suku pertamanya adalah **banyak suku kali rata-rata suku pertama dan suku terakhir**.
 
@@ -42,15 +59,25 @@ Grafik berikut menumpuk bunga Rencana Menurun bulan demi bulan. **Batang ke-<Inl
   valueLabel="Bunga (rupiah)"
 />
 
-# Lebih besar berarti tidak sama
+Kenaikan batang melambat setiap bulan karena bunga makin kecil, sehingga butuh sampai cicilan kesepuluh untuk benar-benar melampaui garis <InlineMath math="1{.}440{.}000" /> rupiah.
+
+## Lebih besar berarti tidak sama
 
 Setelah cicilan bulan kesembilan, total bunga Ani tepat <InlineMath math="1{.}440{.}000" />, **sama dengan, belum lebih besar dari** total bunga Rencana Tetap. Setelah cicilan bulan kesepuluh, totalnya <InlineMath math="1{.}500{.}000" />, dan baru di sini lebih besar.
 
-# Pemeriksaan
+## Pemeriksaan
 
-Jumlahkan langsung bunga bulan pertama sampai kesembilan: <InlineMath math="240+220+200+180+160+140+120+100+80" /> ribu rupiah. **Hasil penjumlahan langsung** itu <InlineMath math="1{.}440" /> ribu rupiah, sama dengan rumus tadi. Bunga bulan kesepuluh <InlineMath math="60" /> ribu rupiah membuat totalnya <InlineMath math="1{.}500" /> ribu rupiah.
+Jumlahkan langsung bunga bulan pertama sampai kesembilan, lalu tambahkan bunga bulan kesepuluh sebesar <InlineMath math="60{.}000" /> rupiah.
 
-# Pilihan yang keliru
+<BlockMath math="\begin{aligned}
+S_9&=240{.}000+220{.}000+200{.}000+180{.}000+160{.}000 \\
+&\quad +140{.}000+120{.}000+100{.}000+80{.}000=1{.}440{.}000 \\
+S_{10}&=1{.}440{.}000+60{.}000=1{.}500{.}000
+\end{aligned}" />
+
+**Hasil penjumlahan langsung** itu tepat sama dengan rumus deret tadi.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain berasal dari **satu syarat yang dibaca keliru**.
 
@@ -59,4 +86,6 @@ Setiap pilihan lain berasal dari **satu syarat yang dibaca keliru**.
 - Bulan kedua belas muncul jika hanya total setahun yang dibandingkan, yaitu <InlineMath math="1{.}560{.}000" /> dan <InlineMath math="1{.}440{.}000" />.
 - Pilihan tidak pernah muncul jika bunga dihitung dari sisa pokok sesudah pembayaran, karena total bunganya setahun hanya <InlineMath math="1{.}320{.}000" />.
 
-Jadi, total bunga Ani pertama kali lebih besar setelah cicilan bulan kesepuluh.
+# Jawaban
+
+**Total bunga yang sudah dibayar Ani pertama kali lebih besar daripada total bunga Rencana Tetap setelah cicilan bulan kesepuluh**.

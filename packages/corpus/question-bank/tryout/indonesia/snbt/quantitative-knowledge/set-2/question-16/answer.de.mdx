@@ -1,6 +1,20 @@
+# Gegeben
+
+Die Ecken des Vierecks <InlineMath math="ABCD" /> liegen **der Reihe nach auf einem Kreis**, und es gilt **<InlineMath math="AB=AD" />**. Der Winkel <InlineMath math="\angle BAD" /> misst <InlineMath math="(2x+12)^\circ" />, der Winkel <InlineMath math="\angle BCD" /> misst <InlineMath math="(3x+18)^\circ" />.
+
+Die Größe <InlineMath math="P" /> ist der Winkel <InlineMath math="\angle ACB" />, die Größe <InlineMath math="Q" /> ist <InlineMath math="(2x-7)^\circ" />.
+
+# Gesucht
+
+Die richtige Beziehung zwischen der Größe von <InlineMath math="\angle ACB" /> und <InlineMath math="(2x-7)^\circ" />.
+
+# Lösung
+
+> Ein Sehnenviereck liefert zwei Werkzeuge zugleich, nämlich gegenüberliegende Winkel mit der Summe <InlineMath math="180^\circ" />, um <InlineMath math="x" /> zu finden, und Umfangswinkel über demselben Bogen, um einen Winkel von <InlineMath math="D" /> nach <InlineMath math="C" /> zu übertragen.
+
 Es gibt zwei Schritte. Bestimme zuerst <InlineMath math="x" /> aus den gegenüberliegenden Winkeln, damit du <InlineMath math="Q" /> kennst. Bestimme dann <InlineMath math="\angle ACB" /> über das gleichschenklige Dreieck und Umfangswinkel. Die genaue Lage von <InlineMath math="C" /> ist nicht gegeben, aber sie **ändert die Größe von <InlineMath math="\angle ACB" /> nicht**, wie du gleich siehst.
 
-# Gegenüberliegende Winkel
+## Gegenüberliegende Winkel
 
 In einem Sehnenviereck **ergeben zwei gegenüberliegende Winkel zusammen <InlineMath math="180^\circ" />**. Die Winkel bei <InlineMath math="A" /> und <InlineMath math="C" /> liegen einander gegenüber.
 
@@ -10,9 +24,9 @@ In einem Sehnenviereck **ergeben zwei gegenüberliegende Winkel zusammen <Inline
 x&=30
 \end{aligned}" />
 
-Also ist <InlineMath math="\angle BAD=72^\circ" />, <InlineMath math="\angle BCD=108^\circ" /> und <InlineMath math="Q=(2\times30-7)^\circ=53^\circ" />.
+Also ist <InlineMath math="\angle BAD=72^\circ" />, <InlineMath math="\angle BCD=108^\circ" /> und <InlineMath math="Q" /> ist <InlineMath math="(2\times30-7)^\circ" />, also <InlineMath math="53^\circ" />.
 
-# Umfangswinkel über demselben Bogen
+## Umfangswinkel über demselben Bogen
 
 Das Dreieck <InlineMath math="ABD" /> ist gleichschenklig, weil <InlineMath math="AB=AD" /> gilt, also sind seine beiden Basiswinkel gleich.
 
@@ -32,6 +46,7 @@ Die Abbildung zeigt beide Umfangswinkel. Der Winkel <InlineMath math="ACB" /> be
     d: <InlineMath math="D" />,
     atc: <InlineMath math="54^\circ" />,
     atd: <InlineMath math="54^\circ" />,
+    anglea: <InlineMath math="72^\circ" />,
   }}
   scene={{
     space: "plane",
@@ -39,31 +54,40 @@ Die Abbildung zeigt beide Umfangswinkel. Der Winkel <InlineMath math="ACB" /> be
     view: { kind: "fit", padding: 0.06 },
     objects: [
       { id: "circle", kind: "circle", appearance: "reference", center: { x: 0, y: 0 }, radius: 5 },
-      { id: "quad", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 5 }, { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, { x: 0, y: -5 }, { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }] },
-      { id: "chord-ac", kind: "segment", appearance: "highlight", from: { x: 0, y: 5 }, to: { x: 0, y: -5 } },
+      { id: "quad", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 5 }, { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, { x: 3, y: -4 }, { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }] },
+      { id: "chord-ac", kind: "segment", appearance: "highlight", from: { x: 0, y: 5 }, to: { x: 3, y: -4 } },
       { id: "chord-db", kind: "segment", appearance: "secondary", from: { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, to: { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) } },
     ],
     labels: [
       { key: "a", objectId: "quad", at: { x: 0, y: 5 }, placement: "above" },
       { key: "b", objectId: "quad", at: { x: -5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, placement: "left" },
-      { key: "c", objectId: "quad", at: { x: 0, y: -5 }, placement: "below" },
+      { key: "c", objectId: "quad", at: { x: 3, y: -4 }, placement: "below" },
       { key: "d", objectId: "quad", at: { x: 5 * Math.cos(Math.PI / 10), y: -5 * Math.sin(Math.PI / 10) }, placement: "right" },
-      { key: "atc", objectId: "chord-ac", at: { x: 0, y: -4 }, placement: "left" },
+      { key: "atc", objectId: "chord-ac", at: { x: 2.7, y: -3.1 }, placement: "left" },
       { key: "atd", objectId: "chord-db", at: { x: 5 * Math.cos(Math.PI / 10) - 1, y: -5 * Math.sin(Math.PI / 10) }, placement: "below-left" },
+      { key: "anglea", objectId: "quad", at: { x: 0, y: 5 }, placement: "below" },
     ],
   }}
 />
 
-Prüfe das mit dem Winkel bei <InlineMath math="C" />. Aus demselben Grund gilt <InlineMath math="\angle ACD=\angle ABD=54^\circ" />, und <InlineMath math="54^\circ+54^\circ=108^\circ=\angle BCD" />. Das passt.
+Die hervorgehobene Strecke <InlineMath math="AC" /> und die Sehne <InlineMath math="BD" /> tragen die beiden mit <InlineMath math="54^\circ" /> beschrifteten Winkel. Verschiebst du <InlineMath math="C" /> auf dem Bogen <InlineMath math="BD" />, ändert sich die Sehne <InlineMath math="AB" /> nicht, also bleibt der Winkel bei <InlineMath math="C" /> bei <InlineMath math="54^\circ" />.
 
-# Die beiden Größen vergleichen
+Prüfe das mit dem Winkel bei <InlineMath math="C" />. Aus demselben Grund ist der Winkel <InlineMath math="ACD" /> gleich dem Winkel <InlineMath math="ABD" />, und die beiden Teile des Winkels bei <InlineMath math="C" /> müssen zusammen <InlineMath math="108^\circ" /> ergeben.
+
+<BlockMath math="\angle ACB+\angle ACD=54^\circ+54^\circ=108^\circ=\angle BCD" />
+
+Das passt.
+
+## Die beiden Größen vergleichen
 
 Du erhältst <InlineMath math="P=54^\circ" /> und <InlineMath math="Q=53^\circ" />, also <InlineMath math="P>Q" />. Der Unterschied ist klein, aber **beide Werte stehen exakt fest**, also ist der Vergleich sicher.
 
-# Fallen in den anderen Antworten
+## Fallen in den anderen Antworten
 
 - <InlineMath math="Q>P" /> entsteht, wenn du <InlineMath math="\angle ACB" /> für die Hälfte von <InlineMath math="\angle BAD" /> hältst, also <InlineMath math="36^\circ" />. Diese Halbierungsregel **gilt für einen Mittelpunktswinkel**, nicht für zwei Umfangswinkel.
 - <InlineMath math="P=Q" /> würde <InlineMath math="\angle ACB=53^\circ" /> verlangen, aber das gleichschenklige Dreieck erzwingt <InlineMath math="54^\circ" />.
 - Die Antwort, die Angaben reichten nicht, entsteht, wenn du glaubst, <InlineMath math="\angle ACB" /> ändere sich, wenn <InlineMath math="C" /> wandert. Umfangswinkel über der Sehne <InlineMath math="AB" /> sind immer gleich groß.
 
-Die Größe <InlineMath math="P" /> ist also größer als die Größe <InlineMath math="Q" />.
+# Antwort
+
+**Der Winkel <InlineMath math="\angle ACB" /> misst <InlineMath math="54^\circ" />, mehr als <InlineMath math="Q=53^\circ" />, also gilt <InlineMath math="P>Q" />**.

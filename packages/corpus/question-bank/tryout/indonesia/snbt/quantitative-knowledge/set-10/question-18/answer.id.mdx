@@ -1,18 +1,36 @@
-Ada dua syarat: semua vokal berkumpul, dan huruf pertama serta terakhir konsonan. Rencananya, ikat semua vokal menjadi satu **blok**, atur isi blok, tentukan tempat blok yang masih boleh, lalu atur konsonan di tempat sisanya. Ingat juga bahwa kata ini punya **huruf kembar**, jadi menukar dua huruf yang sama tidak menghasilkan susunan baru.
+# Diketahui
 
-# Huruf pada kata itu
+Kesepuluh huruf kata STATISTIKA disusun ulang, dan susunannya tidak harus bermakna. Susunan dihitung hanya jika **keempat vokal berdampingan dalam satu kelompok** dan **huruf pertama serta terakhirnya konsonan**.
+
+Kata itu memuat **huruf kembar**, yaitu S dua kali, T tiga kali, A dua kali, dan I dua kali.
+
+# Ditanyakan
+
+Banyak susunan huruf STATISTIKA yang memenuhi kedua syarat itu.
+
+# Penyelesaian
+
+> Setiap kelompok huruf kembar harus dibagi dengan faktorialnya sendiri, baik di dalam blok vokal maupun di antara konsonan. Satu pembagian yang terlewat langsung melipatgandakan hasil.
+
+Ada dua syarat: semua vokal berkumpul, dan huruf pertama serta terakhir konsonan. Rencananya, ikat semua vokal menjadi satu **blok**, atur isi blok, tentukan tempat blok yang masih boleh, lalu atur konsonan di tempat sisanya.
+
+Ingat juga bahwa kata ini punya **huruf kembar**, jadi menukar dua huruf yang sama tidak menghasilkan susunan baru.
+
+## Huruf pada kata itu
 
 Kata STATISTIKA punya <InlineMath math="10" /> huruf. **Vokalnya A, A, I, I**, yaitu <InlineMath math="4" /> huruf. Konsonannya S, S, T, T, T, K, yaitu <InlineMath math="6" /> huruf. Jadi huruf S muncul <InlineMath math="2" /> kali, T muncul <InlineMath math="3" /> kali, A muncul <InlineMath math="2" /> kali, dan I muncul <InlineMath math="2" /> kali.
 
-# Susunan di dalam blok
+## Susunan di dalam blok
 
 Keempat vokal disusun di dalam blok. Karena A kembar dan I kembar, **bagi dengan banyak cara menukar huruf yang sama**.
 
 <BlockMath math="\frac{4!}{2!\,2!}=\frac{24}{4}=6" />
 
-# Letak blok dan konsonan
+## Letak blok dan konsonan
 
-Anggap blok sebagai satu benda. Sekarang ada <InlineMath math="7" /> benda dalam satu baris: blok dan enam konsonan. Huruf pertama dan terakhir harus konsonan, jadi **blok tidak boleh berada di tempat pertama atau terakhir**. Blok hanya boleh di tempat kedua sampai keenam, jadi ada <InlineMath math="5" /> pilihan. Keenam konsonan mengisi enam tempat sisanya, dengan S kembar dua dan T kembar tiga.
+Anggap blok sebagai satu benda. Sekarang ada <InlineMath math="7" /> benda dalam satu baris: blok dan enam konsonan. Huruf pertama dan terakhir harus konsonan, jadi **blok tidak boleh berada di tempat pertama atau terakhir**.
+
+Blok hanya boleh di tempat kedua sampai keenam, jadi ada <InlineMath math="5" /> pilihan. Keenam konsonan mengisi enam tempat sisanya, dengan S kembar dua dan T kembar tiga.
 
 <BlockMath math="\begin{aligned}
 \text{susunan konsonan} &= \frac{6!}{2!\,3!}=\frac{720}{12}=60 \\
@@ -30,11 +48,17 @@ Diagram berikut merangkum ketiga pilihan yang dikalikan. **Letak blok dibatasi l
     K["Konsonan S, S, T, T, T, K: 6!/(2! 3!) = 60"] --> T`}
 />
 
-# Pemeriksaan
+Ketiga cabang diagram itu tidak saling memengaruhi, jadi hasilnya boleh langsung dikalikan. Cabang tengah dengan <InlineMath math="5" /> pilihan adalah satu-satunya tempat syarat huruf ujung dipakai, dan mengabaikannya menaikkan faktor itu menjadi <InlineMath math="7" />.
 
-Tanpa syarat huruf awal dan akhir, ketujuh benda bisa disusun dengan <InlineMath math="\tfrac{7!}{2!\,3!}=420" /> cara. Blok bisa berada di setiap tempat dengan banyak susunan yang sama, jadi **tepat <InlineMath math="5" /> dari <InlineMath math="7" /> bagian** membuat blok tidak di ujung. Hasilnya <InlineMath math="420\cdot\tfrac{5}{7}\cdot 6=300\cdot 6=1{.}800" />, sama dengan hitungan tadi.
+## Pemeriksaan
 
-# Pilihan yang keliru
+Tanpa syarat huruf awal dan akhir, ketujuh benda bisa disusun dengan <InlineMath math="\tfrac{7!}{2!\,3!}=420" /> cara. Blok bisa berada di setiap tempat dengan banyak susunan yang sama, jadi **tepat <InlineMath math="5" /> dari <InlineMath math="7" /> bagian** membuat blok tidak di ujung.
+
+<BlockMath math="420\cdot\tfrac{5}{7}\cdot 6=300\cdot 6=1{.}800" />
+
+Hasilnya sama dengan hitungan tadi.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **satu syarat atau satu huruf kembar yang terlewat**.
 
@@ -43,4 +67,6 @@ Setiap pilihan lain muncul dari **satu syarat atau satu huruf kembar yang terlew
 - <InlineMath math="7{.}200" /> menyusun vokal dengan <InlineMath math="4!=24" /> cara, tanpa memperhitungkan A dan I yang kembar.
 - <InlineMath math="10{.}800" /> lupa membagi dengan <InlineMath math="3!" /> untuk huruf T yang kembar tiga.
 
-Jadi, ada <InlineMath math="1{.}800" /> susunan yang memenuhi kedua syarat itu.
+# Jawaban
+
+**Ada <InlineMath math="1{.}800" /> susunan huruf STATISTIKA dengan semua vokal berdampingan serta diawali dan diakhiri konsonan**.

@@ -1,6 +1,22 @@
-The variance is the mean of the squared deviations, so you need **the sum of the squared deviations** and the number of data values. The plan: find <InlineMath math="x" /> from the condition on the mean, turn the standard deviation into a variance, find the sum of squared deviations of the old data, add the deviations of the two new values, then divide by the new number of values.
+# Given
 
-# Finding x
+The original data set has <InlineMath math="10" /> numbers with mean <InlineMath math="15" /> and **standard deviation <InlineMath math="2" />**, which is the square root of its variance.
+
+Two new numbers, <InlineMath math="x" /> and <InlineMath math="2x" />, are added, and **the mean of the new data stays <InlineMath math="15" />**.
+
+# Asked
+
+The variance of the new data set of <InlineMath math="12" /> numbers.
+
+# Solution
+
+> As long as the mean doesn't change, the deviation of every old value doesn't change either. The old values contribute their variance times their count, and the two new values add their own share.
+
+The variance is the mean of the squared deviations, so you need **the sum of the squared deviations** and the number of data values.
+
+The plan: find <InlineMath math="x" /> from the condition on the mean, turn the standard deviation into a variance, find the sum of squared deviations of the old data, add the deviations of the two new values, then divide by the new number of values.
+
+## Finding x
 
 The old data add up to <InlineMath math="10\times15=150" />. The new data hold <InlineMath math="12" /> numbers with mean <InlineMath math="15" />, so they add up to <InlineMath math="12\times15=180" />. That means **the two new values must add up to <InlineMath math="2\times15=30" />**.
 
@@ -11,11 +27,11 @@ x&=10
 
 The two new values are <InlineMath math="10" /> and <InlineMath math="20" />.
 
-# Deviations of the old data
+## Deviations of the old data
 
 The problem gives the standard deviation <InlineMath math="2" />, so **the old variance is <InlineMath math="2^2=4" />**, not <InlineMath math="2" />. The mean stays at <InlineMath math="15" />, so the deviation of every old value stays the same. The sum of squared deviations of the old data is the variance times the number of values: <InlineMath math="10\times4=40" />.
 
-# The new variance
+## The new variance
 
 Add the squared deviations of the two new values, then **divide by the new count**, which is <InlineMath math="12" />.
 
@@ -35,13 +51,17 @@ The chart below shows where that total of <InlineMath math="90" /> comes from. T
   valueLabel="Squared deviation"
 />
 
-Check it with real data. Five copies of <InlineMath math="13" /> and five copies of <InlineMath math="17" /> have mean <InlineMath math="15" /> and variance <InlineMath math="4" />, so their standard deviation is <InlineMath math="2" />. After adding <InlineMath math="10" /> and <InlineMath math="20" />, the sum of squared deviations is <InlineMath math="10\times4+25+25=90" />, and the variance is <InlineMath math="\tfrac{90}{12}=\tfrac{15}{2}" />.
+The three bars add up to <InlineMath math="90" />, and the old-data bar stays at <InlineMath math="40" /> because the mean didn't move. The divisor is the count of all the data, <InlineMath math="12" />, not the count of the old data.
 
-# Traps in the other options
+Check it with real data. Five copies of <InlineMath math="13" /> and five copies of <InlineMath math="17" /> have mean <InlineMath math="15" /> and variance <InlineMath math="4" />, so their standard deviation is <InlineMath math="2" />. After adding <InlineMath math="10" /> and <InlineMath math="20" />, the sum of squared deviations is again <InlineMath math="40+25+25" />, which is <InlineMath math="90" />, and the variance is <InlineMath math="\tfrac{90}{12}=\tfrac{15}{2}" />.
+
+## Traps in the other options
 
 - <InlineMath math="\tfrac{55}{4}" /> uses <InlineMath math="x+2x=15" />, so <InlineMath math="x=5" /> and the new values are <InlineMath math="5" /> and <InlineMath math="10" />. That gives <InlineMath math="\tfrac{40+100+25}{12}" />, but with those values the mean isn't <InlineMath math="15" /> anymore.
 - <InlineMath math="9" /> divides <InlineMath math="90" /> by <InlineMath math="10" />, **the old number of values**, instead of <InlineMath math="12" />.
 - <InlineMath math="\tfrac{49}{6}" /> adds <InlineMath math="\tfrac{50}{12}" /> to the old variance <InlineMath math="4" /> without redividing <InlineMath math="40" /> by <InlineMath math="12" />.
 - <InlineMath math="\tfrac{35}{6}" /> uses the standard deviation <InlineMath math="2" /> as the variance, so the old sum of squared deviations wrongly becomes <InlineMath math="20" /> and the result is <InlineMath math="\tfrac{20+50}{12}" />.
 
-So the variance of the new data is <InlineMath math="\tfrac{15}{2}" />.
+# Answer
+
+**The variance of the new data set of <InlineMath math="12" /> numbers is <InlineMath math="\tfrac{15}{2}" />**.

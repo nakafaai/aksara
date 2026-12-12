@@ -1,6 +1,18 @@
-Du suchst die kleinste Menge Lösung, die weggegossen werden muss. Eine Lösung mit <InlineMath math="1{.}500\text{ ppm}" /> ist für die fünfte Woche zu stark, und **der Tank fasst nur** <InlineMath math="200" /> Liter. Der Plan: Bestimme die Stammlösung A im Tank, prüfe, ob Wasser allein reicht, und berechne dann, wie viel du weggießen musst, bevor der Tank mit Wasser aufgefüllt wird.
+# Gegeben
 
-# Stammlösung A im Tank
+Der <InlineMath math="200" />-Liter-Tank enthält **<InlineMath math="180" /> Liter Lösung mit <InlineMath math="1{.}500\text{ ppm}" /> für die fünfte Woche** (passender Bereich <InlineMath math="1{.}150" /> bis <InlineMath math="1{.}250\text{ ppm}" />, Grenzen eingeschlossen).
+
+Herr Darto gibt keine Stammlösung hinzu, sondern gießt eine ganze Literzahl ab und füllt anschließend sauberes Wasser bis höchstens <InlineMath math="200" /> Liter nach.
+
+# Gesucht
+
+Wie viele ganze Liter Lösung müssen mindestens weggegossen werden, damit die Lösung im Tank passend wird?
+
+# Lösung
+
+> Prüfe zuerst, dass bloßes Auffüllen bis zum Rand noch zu konzentriert bleibt, und löse dann eine Ungleichung für die ganzzahlige Ablassmenge, damit der volle Tank unter die Obergrenze der fünften Woche fällt.
+
+## Stammlösung A im Tank
 
 Die Stammlösung A ist **die Konzentration geteilt durch** <InlineMath math="200" />, mal das Volumen.
 
@@ -8,11 +20,15 @@ Die Stammlösung A ist **die Konzentration geteilt durch** <InlineMath math="200
 \text{Stammlösung A} &= \frac{1{.}500}{200}\cdot180=7{,}5\cdot180=1{.}350\text{ ml}
 \end{aligned}" />
 
-# Wasser allein reicht nicht
+## Wasser allein reicht nicht
 
-Der passende Bereich der fünften Woche reicht von <InlineMath math="1{.}150" /> bis <InlineMath math="1{.}250\text{ ppm}" />. Das größte mögliche Volumen sind <InlineMath math="200" /> Liter, also ist die niedrigste Konzentration ohne Weggießen <InlineMath math="\tfrac{1{.}350}{200}\cdot200=1{.}350\text{ ppm}" />. Das liegt noch über <InlineMath math="1{.}250\text{ ppm}" />, also **muss zuerst ein Teil der Lösung weg**.
+Der passende Bereich der fünften Woche reicht von <InlineMath math="1{.}150" /> bis <InlineMath math="1{.}250\text{ ppm}" />. Da das größte mögliche Volumen <InlineMath math="200" /> Liter sind, ergibt sich ohne Weggießen folgende niedrigste Konzentration.
 
-# Wie viel weggegossen wird
+<BlockMath math="\text{Konzentration ohne Weggießen} = \frac{1{.}350}{200}\cdot200=1{.}350\text{ ppm}" />
+
+Das liegt noch über <InlineMath math="1{.}250\text{ ppm}" />, also **muss zuerst ein Teil der Lösung weg**.
+
+## Wie viel weggegossen wird
 
 Herr Darto gießt <InlineMath math="x" /> Liter weg. Der Rest hat weiterhin <InlineMath math="1{.}500\text{ ppm}" />, enthält also <InlineMath math="7{,}5(180-x)" /> ml Stammlösung A. Damit möglichst wenig weggegossen wird, **füllst du den Tank bis ganz oben mit Wasser**, denn mehr Wasser macht die Lösung schwächer.
 
@@ -23,9 +39,7 @@ Herr Darto gießt <InlineMath math="x" /> Liter weg. Der Rest hat weiterhin <Inl
 x &\ge 13\tfrac{1}{3}
 \end{aligned}" />
 
-Weggegossen wird in ganzen Litern, also mindestens <InlineMath math="14" /> Liter.
-
-Das Diagramm berechnet die Konzentration des vollen Tanks, nachdem ein Teil der Lösung abgelassen wurde. **Der Balken für <InlineMath math="13" /> Liter liegt noch über der Obergrenze**, und der erste Balken darunter gehört zu <InlineMath math="14" /> Litern.
+Weggegossen wird in ganzen Litern, also mindestens <InlineMath math="14" /> Liter. Das Diagramm zeigt die Konzentration des vollen Tanks nach dem Ablassen von <InlineMath math="10" /> bis <InlineMath math="16" /> Litern Lösung.
 
 <Chart
   title={<>Konzentration des vollen Tanks nach abgelassener Lösung</>}
@@ -40,11 +54,13 @@ Das Diagramm berechnet die Konzentration des vollen Tanks, nachdem ein Teil der 
   valueLabel="Konzentration (ppm)"
 />
 
-# Kontrolle beider Grenzen
+Die Balken belegen, dass **<InlineMath math="13" /> Liter noch knapp über der <InlineMath math="1{.}250\text{ ppm}" />-Linie liegen**, sodass erst <InlineMath math="14" /> Liter als erste ganze Zahl unter die Obergrenze sinken.
+
+## Kontrolle beider Grenzen
 
 Mit <InlineMath math="x=14" /> beträgt die Konzentration <InlineMath math="7{,}5\cdot166=1{.}245\text{ ppm}" />. Das liegt unter <InlineMath math="1{.}250" /> und über <InlineMath math="1{.}150" />, also **passt die Lösung**. Mit <InlineMath math="x=13" /> sind es <InlineMath math="7{,}5\cdot167=1{.}252{,}5\text{ ppm}" />, noch zu stark.
 
-# Häufige falsche Antworten
+## Häufige falsche Antworten
 
 Diese Antworten **übersehen Fassungsvermögen, Bereich oder Rundung**.
 
@@ -53,4 +69,6 @@ Diese Antworten **übersehen Fassungsvermögen, Bereich oder Rundung**.
 - Die Antwort <InlineMath math="13" /> rundet <InlineMath math="13\tfrac{1}{3}" /> ab.
 - Die Antwort <InlineMath math="30" /> füllt nur wieder auf <InlineMath math="180" /> Liter auf, statt den Tank ganz zu füllen.
 
-Herr Darto muss also mindestens <InlineMath math="14" /> Liter Lösung weggießen.
+# Antwort
+
+**Herr Darto muss mindestens <InlineMath math="14" /> Liter Lösung weggießen**.

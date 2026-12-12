@@ -1,6 +1,20 @@
+# Given
+
+A committee of **<InlineMath math="4" /> people** is chosen from <InlineMath math="5" /> boys and <InlineMath math="4" /> girls.
+
+Andi and Budi, two of the boys, **may not be on the same committee**. The committee must also include **at least one boy and at least one girl**.
+
+# Asked
+
+The number of ways to form a four-person committee that meets both conditions.
+
+# Solution
+
+> When two restrictions are removed one after the other, look for committees that break both at once. Those committees were already removed in the first step and must not be subtracted again.
+
 There are two restrictions: the committee can't be all one gender, and Andi can't be with Budi. **The order of members doesn't matter**, so you use combinations. The plan: count the mixed committees, then remove the mixed committees that contain both Andi and Budi.
 
-# Mixed committees
+## Mixed committees
 
 From <InlineMath math="9" /> students, there are <InlineMath math="\binom94=126" /> committees of four. Remove **the committees with only one gender**, the all-boy and the all-girl ones.
 
@@ -8,7 +22,7 @@ From <InlineMath math="9" /> students, there are <InlineMath math="\binom94=126"
 \binom94-\binom54-\binom44&=126-5-1=120
 \end{aligned}" />
 
-# Committees with Andi and Budi
+## Committees with Andi and Budi
 
 If Andi and Budi are both in, the other two members come from the remaining <InlineMath math="7" /> students: <InlineMath math="\binom72=21" /> committees. But <InlineMath math="\binom32=3" /> of them are all boys, namely Andi, Budi, and two of the other three boys. Those three committees were **already removed in the first step**, so don't remove them twice. The mixed committees with both Andi and Budi number <InlineMath math="21-3=18" />.
 
@@ -26,17 +40,23 @@ The chart below splits the <InlineMath math="21" /> committees with both Andi an
   valueLabel="Number of committees"
 />
 
-# The final count
+The left bar is already gone along with the all-boy committees, so the only bars still subtracted from <InlineMath math="120" /> are the two on the right, <InlineMath math="12" /> and <InlineMath math="6" />. The two-girls bar is the one most often forgotten.
+
+## The final count
+
+Subtract those <InlineMath math="18" /> committees from all the mixed committees.
 
 <BlockMath math="120-18=102" />
 
-Check it in the other order: **remove the Andi and Budi pair first**. Committees without the pair Andi and Budi number <InlineMath math="126-21=105" />. Among them, the all-boy committees without both of them number <InlineMath math="5-3=2" />, and there's <InlineMath math="1" /> all-girl committee. So <InlineMath math="105-2-1=102" />, the same.
+Check it in the other order: **remove the Andi and Budi pair first**. Committees without the pair Andi and Budi number <InlineMath math="126-21=105" />. Among them, the all-boy committees without both of them number <InlineMath math="5-3=2" />, and there's <InlineMath math="1" /> all-girl committee. So the committees that meet every condition number <InlineMath math="105-2-1" />, which is <InlineMath math="102" />, the same as before.
 
-# Traps in the other options
+## Traps in the other options
 
 - <InlineMath math="120" /> forgets the Andi and Budi rule.
 - <InlineMath math="108" /> only removes the Andi and Budi committees whose other two members are one boy and one girl, <InlineMath math="3\times4=12" /> committees, and **forgets the committees of Andi, Budi, and two girls**, which number <InlineMath math="\binom42=6" />.
 - <InlineMath math="105" /> handles the Andi and Budi rule but forgets that there must be at least one boy and one girl.
 - <InlineMath math="99" /> subtracts all <InlineMath math="21" /> committees with Andi and Budi, including the three all-boy committees that were already removed.
 
-So there are <InlineMath math="102" /> ways to form the committee.
+# Answer
+
+**There are <InlineMath math="102" /> ways to form a four-person committee that has both boys and girls and doesn't include Andi together with Budi**.

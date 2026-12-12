@@ -1,22 +1,69 @@
-# Dark blue means iron(II) ions, pink means hydroxide ions
+# Given
 
-Potassium hexacyanoferrate(III) turns dark blue with <InlineMath math="\text{Fe}^{2+}" /> ions, so **dark blue shows the iron is rusting**. Phenolphthalein turns pink with <InlineMath math="\text{OH}^-" /> ions, which form where oxygen gains electrons.
+A **<InlineMath math="0.890\text{ g}" /> mixture of magnesium and zinc** reacts completely with **<InlineMath math="100\text{ cm}^3" /> of <InlineMath math="0.500\text{ mol dm}^{-3}" /> silver nitrate**, and the **silver formed weighs <InlineMath math="4.32\text{ g}" />**. After filtering, excess sodium chloride is added to the whole filtrate. Take Mg as <InlineMath math="24" />, Cl as <InlineMath math="35.5" />, Zn as <InlineMath math="65" />, Ag as <InlineMath math="108" /> and the Avogadro constant as <InlineMath math="6.02\times10^{23}\text{ mol}^{-1}" />.
 
-<Mermaid
-  title={<>Which Metal Gives Up Electrons</>}
-  description={<>The more electropositive metal of each pair is oxidised. X lets iron lose electrons and rust faster, while Y loses electrons itself and protects the iron.</>}
-  chart={"flowchart TB\n  A[Iron with X: much dark blue] --> B[Iron loses electrons: Fe to Fe2+]\n  B --> C[X is less electropositive than iron]\n  D[Iron with Y: pink, no blue] --> E[Y loses electrons, iron does not]\n  E --> F[Y is more electropositive than iron]"}
+# Asked
+
+The mass of zinc in the mixture, the number of electrons transferred, and the mass of silver chloride precipitated.
+
+# Solution
+
+Picture two kinds of coin worth the same, one light and one heavy. A purse of known mass and a known number of coins tells you how many of each it holds. Here **both metals give two silver atoms per atom**, so the silver fixes the number of metal atoms and the mass <InlineMath math="0.890\text{ g}" /> decides the split.
+
+> When two metals push out the same product in the same ratio, the product gives the total moles of metal, and only the mixture's mass can tell the two metals apart.
+
+Read the chart below from left to right. Find where the curved line of silver formed meets the flat line of silver weighed.
+
+<Chart
+  title={<>Silver formed against the zinc in the mixture</>}
+  description={<>Each point is a <InlineMath math="0.890\text{ g}" /> mixture with a different mass of zinc, the rest magnesium. The flat line is the silver actually weighed.</>}
+  categories={["0 g", "0.130 g", "0.260 g", "0.390 g", "0.520 g", "0.650 g", "0.780 g"]}
+  series={[
+    { label: "Silver formed", mark: "line", values: [8.01, 7.27, 6.53, 5.8, 5.06, 4.32, 3.58] },
+    { label: "Silver weighed", mark: "line", values: [4.32, 4.32, 4.32, 4.32, 4.32, 4.32, 4.32] },
+  ]}
+  valueLabel="Silver (g)"
 />
 
-- I is correct: with X, much dark blue forms, so iron gives up electrons faster. X must be less electropositive than iron.
-- II is correct: with Y there is no blue, so iron does not lose electrons. Y gives them up instead, so Y is more electropositive.
-- III is correct: Y loses electrons, <InlineMath math="\text{Y} \rightarrow \text{Y}^{n+} + ne^-" />, so Y is oxidised.
-- IV is wrong: in the first tube iron is the more electropositive metal, so iron is oxidised, not X.
+The chart shows that more zinc in the same <InlineMath math="0.890\text{ g}" /> means less silver, because a gram of zinc holds fewer atoms than a gram of magnesium. **The two lines cross at <InlineMath math="0.650\text{ g}" /> of zinc**, which leaves <InlineMath math="0.240\text{ g}" /> for the magnesium.
 
-So I, II and III are correct.
+## Splitting the mixture with two equations
 
-# Why the other options are wrong
+Let <InlineMath math="x" /> be the moles of magnesium and <InlineMath math="y" /> the moles of zinc. The silver gives the **total moles of metal**, and the mass of the mixture gives the second equation:
 
-- I and II only leaves out III, the oxidation of Y that protects the iron.
-- II and IV only accepts IV, which reverses the roles in the first tube.
-- I, III and IV only rejects II and accepts IV. **The metal that rusts in place of iron is always the more electropositive one**.
+<BlockMath math="\begin{aligned}
+n(\text{Ag})&=\frac{4.32}{108}=0.0400\text{ mol}\quad\Rightarrow\quad x+y=\frac{0.0400}{2}=0.0200\\
+24x+65y&=0.890\\
+24(0.0200-y)+65y&=0.890\quad\Rightarrow\quad41y=0.410,\ y=0.0100\text{ mol}\\
+m(\text{Zn})&=0.0100\times65=0.650\text{ g}
+\end{aligned}" />
+
+So the mixture holds <InlineMath math="0.0100\text{ mol}" /> of each metal. The check works: <InlineMath math="0.240+0.650=0.890\text{ g}" />.
+
+## Counting the electrons
+
+Each metal atom loses two electrons and **each silver ion gains one**, so the electrons equal the moles of silver formed:
+
+<BlockMath math="\begin{aligned}
+n(e^-)&=2\times0.0200=0.0400\text{ mol}\\
+N(e^-)&=0.0400\times6.02\times10^{23}=2.41\times10^{22}
+\end{aligned}" />
+
+## Silver ions still in the filtrate
+
+The silver nitrate held <InlineMath math="0.0500\text{ mol}" /> of silver ions and <InlineMath math="0.0400\text{ mol}" /> became metal. **Only the dissolved silver ions meet the chloride**, one silver chloride each, with <InlineMath math="M_r=143.5" />:
+
+<BlockMath math="\begin{aligned}
+n(\text{Ag}^+)_{\text{left}}&=0.500\times\frac{100}{1000}-0.0400=0.0100\text{ mol}\\
+m(\text{AgCl})&=0.0100\times143.5=1.44\text{ g}
+\end{aligned}" />
+
+## Why the mixture fools you
+
+- <InlineMath math="0.240\text{ g}" /> is the mass of the magnesium, so it answers **the other metal** in the mixture.
+- <InlineMath math="1.20\times10^{22}" /> electrons gives each metal atom only one electron, yet magnesium and zinc both form <InlineMath math="2+" /> ions.
+- <InlineMath math="7.18\text{ g}" /> of silver chloride precipitates all <InlineMath math="0.0500\text{ mol}" /> of silver ions, as if none had already turned into silver metal.
+
+# Answer
+
+The mixture contains **<InlineMath math="0.650\text{ g}" /> of zinc**, **<InlineMath math="2.41\times10^{22}" /> electrons** are transferred, and **<InlineMath math="1.44\text{ g}" /> of silver chloride** precipitates.

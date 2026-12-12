@@ -17,6 +17,8 @@ Dua matriks <InlineMath math="A, B \in \mathbb{K}^{n \times n}" /> dikatakan **s
 
 Matriks <InlineMath math="S" /> ialah matriks perubahan asas yang menghubungkan kedua-dua perwakilan itu.
 
+> Bayangkan <InlineMath math="S" /> sebagai penterjemah antara dua bahasa koordinat. Kamu menukar input dengan <InlineMath math="S" />, menjalankan <InlineMath math="A" />, kemudian menterjemahkan hasilnya kembali dengan <InlineMath math="S^{-1}" />, jadi tindakan geometrinya kekal sama.
+
 ## Transformasi Asas dan Perwakilan Koordinat
 
 Matriks serupa mewakili transformasi linear yang sama dalam dua asas yang berbeza. Katakan <InlineMath math="e_1, \ldots, e_n \in \mathbb{K}^n" /> ialah asas kanonik dan <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> ialah satu lagi asas bagi <InlineMath math="\mathbb{K}^n" />.
@@ -64,7 +66,14 @@ Dalam asas <InlineMath math="v_1, \ldots, v_n" />, transformasi linear <InlineMa
 
 Matriks serupa mewakili satu transformasi linear terhadap asas yang berbeza bagi <InlineMath math="\mathbb{K}^n" />.
 
-Dengan <InlineMath math="A=\operatorname{diag}(2,3)" /> dan lajur <InlineMath math="s_1=(1,0)" />, <InlineMath math="s_2=(1,1)" />, kamu dapat <InlineMath math="As_1=(2,0)=2s_1" /> dan <InlineMath math="As_2=(2,3)=-s_1+3s_2" />. Koordinat kedua-dua imej ini dalam asas <InlineMath math="s_1,s_2" /> ialah lajur-lajur <InlineMath math="B=\begin{pmatrix}2&-1\\0&3\end{pmatrix}" />.
+Ambil <InlineMath math="A=\operatorname{diag}(2,3)" /> dengan lajur asas <InlineMath math="s_1=(1,0)" /> dan <InlineMath math="s_2=(1,1)" />. Menerapkan <InlineMath math="A" /> pada kedua-dua vektor asas dan menulis imejnya dalam asas baharu menghasilkan
+
+<MathContainer>
+<BlockMath math="As_1 = (2, 0) = 2s_1, \qquad As_2 = (2, 3) = -s_1 + 3s_2" />
+<BlockMath math="B = \begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix}" />
+</MathContainer>
+
+Koordinat kedua-dua imej ini dalam asas <InlineMath math="s_1,s_2" /> membentuk lajur-lajur <InlineMath math="B" />.
 
 <MathVisual
   title={<>Membaca lajur <InlineMath math="B" /> daripada imej <InlineMath math="s_1" /> dan <InlineMath math="s_2" /></>}
@@ -89,6 +98,8 @@ Dengan <InlineMath math="A=\operatorname{diag}(2,3)" /> dan lajur <InlineMath ma
     "second": <InlineMath math="As_2=-s_1+3s_2" />,
   }}
 />
+
+Perhatikan sisi hijau kebiruan meregang lurus sepanjang <InlineMath math="s_1" />, manakala sisi magenta condong ke kiri daripada <InlineMath math="s_2" />. Anjakan ke kiri inilah yang menghasilkan unsur luar pepenjuru <InlineMath math="-1" /> dalam <InlineMath math="B" /> walaupun <InlineMath math="A" /> ialah matriks pepenjuru.
 
 ## Contoh Lengkap Perubahan Asas
 
@@ -119,7 +130,11 @@ Apabila ditukar semula, kita dapat **vektor output yang sama**:
 
 <BlockMath math="S\begin{pmatrix}1\\3\end{pmatrix}=\begin{pmatrix}1+3\\3\end{pmatrix}=\begin{pmatrix}4\\3\end{pmatrix}=Ax" />
 
-Grid kelabu di bawah dibina daripada lajur <InlineMath math="s_1=(1,0)^T" /> dan <InlineMath math="s_2=(1,1)^T" />, jadi setiap titik persilangan mempunyai koordinat nombor bulat dalam asas baharu. Segmen oren <InlineMath math="x" /> berakhir di <InlineMath math="1\cdot s_1+1\cdot s_2" />, sepadan dengan <InlineMath math="\xi=(1,1)^T" />. Segmen magenta <InlineMath math="Ax=(4,3)^T" /> dicapai melalui laluan ambar <InlineMath math="1\cdot s_1+3\cdot s_2" />, sepadan dengan <InlineMath math="B\xi=(1,3)^T" />. Segmen-segmen itu tetap sama. Yang berubah hanyalah cara kamu membaca koordinatnya.
+Grid kelabu di bawah mengikut lajur <InlineMath math="s_1=(1,0)^T" /> dan <InlineMath math="s_2=(1,1)^T" />, jadi setiap titik persilangan mempunyai koordinat nombor bulat dalam asas baharu. Kedua-dua vektor terurai dengan kemas sepanjang grid ini:
+
+<BlockMath math="x = 1 \cdot s_1 + 1 \cdot s_2, \qquad Ax = 1 \cdot s_1 + 3 \cdot s_2" />
+
+Segmen oren <InlineMath math="x" /> sepadan dengan <InlineMath math="\xi=(1,1)^T" />, dan segmen magenta <InlineMath math="Ax" /> sepadan dengan <InlineMath math="B\xi=(1,3)^T" /> sepanjang laluan ambar.
 
 <MathVisual
   title={<>Vektor yang sama dibaca dalam asas <InlineMath math="s_1,s_2" /></>}
@@ -161,6 +176,8 @@ Grid kelabu di bawah dibina daripada lajur <InlineMath math="s_1=(1,0)^T" /> dan
   }}
 />
 
+Ikut laluan ambar satu langkah sepanjang <InlineMath math="s_1" /> dan tiga langkah sepanjang <InlineMath math="s_2" />. Kamu tiba tepat di hujung vektor magenta <InlineMath math="Ax" />, membuktikan bahawa hanya bacaan koordinat berubah manakala vektor geometrinya kekal tetap.
+
 ## Sifat Tak Varian bagi Matriks Serupa
 
 Oleh sebab matriks serupa menerangkan transformasi yang sama dalam koordinat yang berbeza, matriks itu <Highlight>mengekalkan sifat transformasi yang tidak bergantung pada asas</Highlight>. Matriks serupa mempunyai polinomial ciri, penentu, surih, pangkat, nilai eigen bersama kegandaan algebranya, polinomial minimum dan saiz blok Jordan yang sama.
@@ -182,7 +199,7 @@ Matriks serupa **tidak** semestinya mempunyai unsur, koordinat vektor eigen, nor
 <BlockMath math="= \det(S^{-1}) \cdot \det(A) \cdot \det(S)" />
 </MathContainer>
 
-Oleh sebab <InlineMath math="\det(S^{-1}) = \frac{1}{\det(S)}" />, maka:
+Oleh sebab <InlineMath math="\det(S^{-1})" /> ialah salingan bagi <InlineMath math="\det(S)" />, kedua-dua faktor itu saling memansuhkan:
 
 <MathContainer>
 <BlockMath math="\det(B) = \frac{1}{\det(S)} \cdot \det(A) \cdot \det(S)" />
@@ -191,7 +208,11 @@ Oleh sebab <InlineMath math="\det(S^{-1}) = \frac{1}{\det(S)}" />, maka:
 
 ### Kesepadanan Nilai Eigen
 
-Jika <InlineMath math="v \in \mathbb{K}^n" /> ialah vektor eigen bagi <InlineMath math="A" /> dengan nilai eigen <InlineMath math="\lambda \in \mathbb{K}" />, iaitu <InlineMath math="A \cdot v = \lambda \cdot v" />, maka <InlineMath math="w = S^{-1} \cdot v" /> ialah vektor eigen bagi <InlineMath math="B" /> dengan **nilai eigen yang sama**:
+Andaikan <InlineMath math="v \in \mathbb{K}^n" /> ialah vektor eigen bagi <InlineMath math="A" /> dengan nilai eigen <InlineMath math="\lambda \in \mathbb{K}" />. Mentakrifkan vektor terubah <InlineMath math="w" /> memberi
+
+<BlockMath math="A \cdot v = \lambda \cdot v, \qquad w = S^{-1} \cdot v" />
+
+Maka <InlineMath math="w" /> ialah vektor eigen bagi <InlineMath math="B" /> dengan **nilai eigen yang sama**:
 
 <MathContainer>
 <BlockMath math="B \cdot w = S^{-1} \cdot A \cdot S \cdot w" />
@@ -202,7 +223,11 @@ Jika <InlineMath math="v \in \mathbb{K}^n" /> ialah vektor eigen bagi <InlineMat
 
 Keserupaan matriks mengekalkan spektrum. Apabila asas berubah, koordinat vektor eigen berubah daripada <InlineMath math="v" /> kepada <InlineMath math="S^{-1}v" />, tetapi kedua-dua vektor koordinat itu mewakili arah geometri yang sama.
 
-<InlineMath math="A=\operatorname{diag}(2,3)" /> dan <InlineMath math="B=\begin{pmatrix}2&-1\\0&3\end{pmatrix}" /> berkongsi polinomial ciri <InlineMath math="t^2-5t+6=(t-2)(t-3)" />. Satu lengkung ini membawa semua sifat tak varian sekali gus: punca-puncanya ialah nilai eigen, pekali <InlineMath math="-5" /> ialah negatif surih, dan sebutan pemalar <InlineMath math="6" /> ialah penentu.
+Kedua-dua <InlineMath math="A" /> dan <InlineMath math="B" /> daripada contoh tadi menghasilkan polinomial ciri yang sama:
+
+<BlockMath math="p(t) = t^2 - 5t + 6 = (t - 2)(t - 3)" />
+
+Satu lengkung ini membawa semua sifat tak varian sekali gus. Punca-puncanya ialah nilai eigen, pekali <InlineMath math="-5" /> ialah negatif surih, dan sebutan pemalar <InlineMath math="6" /> ialah penentu.
 
 <MathVisual
   title={<>Satu polinomial untuk <InlineMath math="A" /> dan <InlineMath math="B" /></>}
@@ -225,3 +250,5 @@ Keserupaan matriks mengekalkan spektrum. Apabila asas berubah, koordinat vektor 
     "intercept": <InlineMath math="\det A=\det B=6" />,
   }}
 />
+
+Oleh sebab <InlineMath math="A" /> dan <InlineMath math="B" /> mengikut parabola yang sama, perubahan asas tidak dapat menganjakkan punca magenta pada <InlineMath math="2" /> dan <InlineMath math="3" /> ataupun pintasan ambar pada <InlineMath math="6" />. Semua sifat tak varian yang bebas daripada asas kekal terikat pada lengkung ini.

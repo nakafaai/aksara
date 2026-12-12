@@ -1,0 +1,71 @@
+# Gegeben
+
+Der Körper erzeugt **<InlineMath math="600\text{ W}" /> überschüssige Wärme**, die ganz durch verdunstenden Schweiß abgeführt wird, und **nur <InlineMath math="75\%" /> des Schweißes verdunsten**. Die spezifische Verdampfungswärme beträgt <InlineMath math="2{,}4\times10^{6}\text{ J kg}^{-1}" />. Der Radfahrer hat <InlineMath math="70\text{ kg}" /> und <InlineMath math="c=3500\text{ J kg}^{-1}\text{ °C}^{-1}" />. Das Getränk hat die Masse des Schweißes und wird von <InlineMath math="10\text{ °C}" /> auf <InlineMath math="37\text{ °C}" /> erwärmt, mit <InlineMath math="c_{\text{Wasser}}=4200\text{ J kg}^{-1}\text{ °C}^{-1}" />.
+
+# Gesucht
+
+Die Schweißmenge in einer Stunde, der Anstieg der Körpertemperatur ohne jede Verdunstung, die Minuten des Überschusses für das Erwärmen des Getränks und der Anstieg, wenn nur die Hälfte des üblichen Schweißes verdunstet.
+
+# Lösung
+
+Ein nasses Handtuch auf der Wäscheleine kühlt beim Trocknen ab, denn **verdunstendes Wasser trägt Wärme fort**. Wasser, das nur vom Handtuch tropft, nimmt keine Wärme mit. Schweiß auf einem Radfahrer verhält sich genauso.
+
+> Nur verdunstender Schweiß führt Verdampfungswärme ab, also bestimm zuerst die verdunstete Masse aus der Energie und rechne dann auf den gesamten Schweiß samt Tropfen hoch.
+
+## Die Wärme einer Stunde
+
+Der Überschuss dauert <InlineMath math="3600\text{ s}" />, also ist **die abzuführende Wärme** dieser Stunde ein einziges Produkt.
+
+<BlockMath math="Q=600\times3600=2{,}16\times10^{6}\text{ J}" />
+
+## Wie viel Schweiß eine Stunde braucht
+
+Verdunstung führt Verdampfungswärme ab, also folgt die verdunstete Masse aus der Energie. **Diese Masse sind nur die drei Viertel, die verdunsten**, also teil durch <InlineMath math="0{,}75" />, um den ganzen Schweiß zu bekommen.
+
+<BlockMath math="\begin{aligned}
+m_{\text{verd}}&=\frac{2{,}16\times10^{6}}{2{,}4\times10^{6}}=0{,}90\text{ kg}\\
+m_{\text{Schweiß}}&=\frac{0{,}90}{0{,}75}=1{,}2\text{ kg}
+\end{aligned}" />
+
+Das Diagramm unten teilt den Schweiß der Stunde in den verdunstenden und den abtropfenden Teil. Vergleiche den Balken der Verdunstung mit der Gesamtmenge.
+
+<Chart
+  title={<>Schweiß in einer Stunde Radfahren</>}
+  description={<>Es entstehen <InlineMath math="1{,}2\text{ kg}" /> Schweiß. Nur <InlineMath math="0{,}90\text{ kg}" /> verdunsten und tragen die Wärme fort, <InlineMath math="0{,}30\text{ kg}" /> tropfen ab.</>}
+  bars="apart"
+  categories={["Gebildet", "Verdunstet", "Tropft ab"]}
+  series={[
+    { label: "Schweiß", mark: "bar", values: [1.2, 0.9, 0.3] },
+  ]}
+  valueLabel="Schweißmasse (kg)"
+/>
+
+Nur der Balken mit <InlineMath math="0{,}90\text{ kg}" /> trägt Wärme fort, während **die abtropfenden <InlineMath math="0{,}30\text{ kg}" />** trotzdem gebildet werden müssen, also produziert die Haut insgesamt <InlineMath math="1{,}2\text{ kg}" />.
+
+## Wenn die Kühlung ausfiele
+
+Ohne Verdunstung bleiben die ganzen <InlineMath math="2{,}16\times10^{6}\text{ J}" /> im Körper mit <InlineMath math="70\text{ kg}" />. **Der Anstieg folgt der zurückbleibenden Wärme**, also lässt die halbe übliche Verdunstung die halbe Energie im Körper.
+
+<BlockMath math="\begin{aligned}
+\Delta\theta&=\frac{2{,}16\times10^{6}}{(70)(3500)}=8{,}82\text{ °C}\approx8{,}8\text{ °C}\\
+\Delta\theta'&=\frac{1{,}08\times10^{6}}{(70)(3500)}=4{,}41\text{ °C}\approx4{,}4\text{ °C}
+\end{aligned}" />
+
+## Der Preis eines kalten Getränks
+
+Der Radfahrer trinkt **die ganzen <InlineMath math="1{,}2\text{ kg}" />** nach, die Tropfen eingeschlossen, und der Körper erwärmt sie um <InlineMath math="27\text{ °C}" />.
+
+<BlockMath math="\begin{aligned}
+Q_{\text{Getränk}}&=(1{,}2)(4200)(37-10)=1{,}361\times10^{5}\text{ J}\\
+t&=\frac{1{,}361\times10^{5}}{600}=227\text{ s}\approx3{,}8\text{ min}
+\end{aligned}" />
+
+## Antworten ohne Tropfen oder ohne die volle Stunde
+
+- <InlineMath math="0{,}90\text{ kg}" /> mit <InlineMath math="2{,}8\text{ min}" /> hält den verdunsteten Schweiß für den ganzen Schweiß und **vergisst die Tropfen**.
+- <InlineMath math="0{,}68\text{ kg}" /> mit <InlineMath math="2{,}1\text{ min}" /> multipliziert mit <InlineMath math="0{,}75" />, statt zu teilen, sodass der Schweiß schrumpft, obwohl er wachsen müsste.
+- <InlineMath math="0{,}15\text{ °C}" /> und <InlineMath math="0{,}074\text{ °C}" /> rechnen mit einer Minute statt einer Stunde, also mit sechzigmal zu wenig Wärme.
+
+# Antwort
+
+In einer Stunde bildet der Radfahrer **<InlineMath math="1{,}2\text{ kg}" /> Schweiß**, der Körper würde sich **ohne Verdunstung um <InlineMath math="8{,}8\text{ °C}" />** und **mit halber Verdunstung um <InlineMath math="4{,}4\text{ °C}" />** erwärmen, und das Erwärmen des Getränks kostet **<InlineMath math="3{,}8\text{ min}" /> des Überschusses**.

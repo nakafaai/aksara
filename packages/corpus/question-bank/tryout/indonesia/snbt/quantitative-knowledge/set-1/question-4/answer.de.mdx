@@ -1,21 +1,45 @@
+# Gegeben
+
+Die Funktion <InlineMath math="f" /> ist ein Quotient aus zwei linearen Termen.
+
+<BlockMath math="f(x)=\frac{3x-1}{x+1}" />
+
+Die Funktion ist für **alle reellen Zahlen außer <InlineMath math="-1" />** definiert, und <InlineMath math="f^{-1}" /> ist ihre Umkehrfunktion.
+
+Die vier Aussagen prüfen die Formel für <InlineMath math="f\circ f" />, die Wertemenge von <InlineMath math="f\circ f" />, die Anzahl der gemeinsamen Punkte der Graphen von <InlineMath math="f" /> und <InlineMath math="f^{-1}" /> sowie den Definitionsbereich von <InlineMath math="f^{-1}" />.
+
+# Gesucht
+
+Ob jede der vier Aussagen über <InlineMath math="f\circ f" /> und <InlineMath math="f^{-1}" /> wahr oder falsch ist.
+
+# Lösung
+
+> Beim Vereinfachen eines Doppelbruchs kann eine Bedingung aus dem inneren Schritt verschwinden, etwa <InlineMath math="x\neq-1" />, obwohl sie für <InlineMath math="f\circ f" /> weiter gilt.
+
 Jede Aussage braucht ihre eigene Prüfung, und zwei davon hängen an **den Zahlen, die aus einem Definitionsbereich herausfallen**. Der Plan: Stelle <InlineMath math="f\circ f" /> mit Definitionsbereich auf, bestimme die Wertemenge, bestimme <InlineMath math="f^{-1}" /> mit Definitionsbereich und suche dann die Schnittpunkte der Graphen von <InlineMath math="f" /> und <InlineMath math="f^{-1}" />.
 
-# Die Verkettung aufstellen
+## Die Verkettung aufstellen
 
-Der Wert <InlineMath math="f(f(x))" /> existiert nur, wenn <InlineMath math="f(x)" /> existiert und <InlineMath math="f(x)" /> wieder in <InlineMath math="f" /> eingesetzt werden darf. Du brauchst also **<InlineMath math="x\neq-1" /> und <InlineMath math="f(x)\neq-1" />**. Die zweite Bedingung scheitert nur bei <InlineMath math="x=0" />, denn <InlineMath math="3x-1=-(x+1)" /> liefert <InlineMath math="x=0" />.
+Der Wert <InlineMath math="f(f(x))" /> existiert nur, wenn <InlineMath math="f(x)" /> existiert und <InlineMath math="f(x)" /> wieder in <InlineMath math="f" /> eingesetzt werden darf. Du brauchst also **<InlineMath math="x\neq-1" /> und <InlineMath math="f(x)\neq-1" />**. Die zweite Bedingung scheitert nur bei <InlineMath math="x=0" />, denn genau dort ist der Zähler <InlineMath math="3x-1" /> das Negative des Nenners.
 
 <BlockMath math="\begin{aligned}
 f(f(x))&=\frac{3\cdot\frac{3x-1}{x+1}-1}{\frac{3x-1}{x+1}+1}=\frac{3(3x-1)-(x+1)}{(3x-1)+(x+1)}\\
 &=\frac{8x-4}{4x}=\frac{2x-1}{x}
 \end{aligned}" />
 
-Diese Formel stimmt, aber nur für <InlineMath math="x\neq-1" /> und <InlineMath math="x\neq0" />. Die erste Aussage schließt <InlineMath math="x=-1" /> ein, wo <InlineMath math="f(-1)" /> nicht definiert ist. Die Formel liefert dort <InlineMath math="\frac{-3}{-1}=3" />, aber <InlineMath math="f(f(-1))" /> existiert nicht. Also ist **die erste Aussage falsch**.
+Diese Formel stimmt, aber nur für <InlineMath math="x\neq-1" /> und <InlineMath math="x\neq0" />. Die erste Aussage schließt <InlineMath math="x=-1" /> ein, wo <InlineMath math="f(-1)" /> nicht definiert ist. Die Formel liefert dort den Wert <InlineMath math="3" />, aber <InlineMath math="f(f(-1))" /> existiert nicht. Also ist **die erste Aussage falsch**.
 
-# Die Wertemenge der Verkettung bestimmen
+## Die Wertemenge der Verkettung bestimmen
 
-Schreibe <InlineMath math="f(f(x))=2-\frac1x" />. Wegen <InlineMath math="x\neq0" /> ist <InlineMath math="\frac1x" /> nie null, also ist das Ergebnis nie <InlineMath math="2" />. Wegen <InlineMath math="x\neq-1" /> tritt auch <InlineMath math="2-\frac{1}{-1}=3" /> nie auf, denn nur <InlineMath math="x=-1" /> liefert <InlineMath math="3" />. Jeder andere Wert <InlineMath math="y" /> wird von <InlineMath math="x=\frac{1}{2-y}" /> erreicht, und diese Zahl ist für <InlineMath math="y\neq2" /> und <InlineMath math="y\neq3" /> weder <InlineMath math="0" /> noch <InlineMath math="-1" />. Also besteht **die Wertemenge von <InlineMath math="f\circ f" /> aus allen reellen Zahlen außer <InlineMath math="2" /> und <InlineMath math="3" />**, und die zweite Aussage ist wahr.
+Schreibe <InlineMath math="f(f(x))=2-\frac1x" />. Wegen <InlineMath math="x\neq0" /> ist <InlineMath math="\frac1x" /> nie null, also ist das Ergebnis nie <InlineMath math="2" />. Wegen <InlineMath math="x\neq-1" /> tritt auch der Wert <InlineMath math="3" /> nie auf, denn nur <InlineMath math="x=-1" /> liefert <InlineMath math="3" />.
 
-# Die Umkehrfunktion und ihren Definitionsbereich bestimmen
+Jeder andere Wert <InlineMath math="y" /> wird von diesem <InlineMath math="x" /> erreicht.
+
+<BlockMath math="2-\frac1x=y\quad\Rightarrow\quad x=\frac{1}{2-y}" />
+
+Diese Zahl ist für <InlineMath math="y\neq2" /> und <InlineMath math="y\neq3" /> weder <InlineMath math="0" /> noch <InlineMath math="-1" />. Also besteht **die Wertemenge von <InlineMath math="f\circ f" /> aus allen reellen Zahlen außer <InlineMath math="2" /> und <InlineMath math="3" />**, und die zweite Aussage ist wahr.
+
+## Die Umkehrfunktion und ihren Definitionsbereich bestimmen
 
 Schreibe <InlineMath math="y=f(x)" /> und löse nach <InlineMath math="x" /> auf.
 
@@ -25,9 +49,15 @@ x(y-3)&=-1-y\\
 x&=\frac{y+1}{3-y}
 \end{aligned}" />
 
-Also ist <InlineMath math="f^{-1}(x)=\frac{x+1}{3-x}" />. Der Definitionsbereich der Umkehrfunktion **ist die Wertemenge der ursprünglichen Funktion**. Den Wert <InlineMath math="3" /> erreicht <InlineMath math="f" /> nie, weil <InlineMath math="3x-1=3x+3" /> unmöglich ist. Dagegen wird <InlineMath math="-1" /> erreicht, nämlich <InlineMath math="f(0)=-1" />, also existiert <InlineMath math="f^{-1}(-1)=0" />. Der Definitionsbereich von <InlineMath math="f^{-1}" /> sind alle reellen Zahlen außer <InlineMath math="3" />, also ist die vierte Aussage falsch.
+Benennst du die Variable um, erhältst du die Formel der Umkehrfunktion.
 
-# Die Schnittpunkte der Graphen finden
+<BlockMath math="f^{-1}(x)=\frac{x+1}{3-x}" />
+
+Der Definitionsbereich der Umkehrfunktion **ist die Wertemenge der ursprünglichen Funktion**.
+
+Den Wert <InlineMath math="3" /> erreicht <InlineMath math="f" /> nie, weil <InlineMath math="y=3" /> verlangen würde, dass <InlineMath math="3x-1" /> gleich <InlineMath math="3x+3" /> ist, und das ist unmöglich. Dagegen wird <InlineMath math="-1" /> erreicht, nämlich <InlineMath math="f(0)=-1" />, also existiert <InlineMath math="f^{-1}(-1)=0" />. Der Definitionsbereich von <InlineMath math="f^{-1}" /> sind alle reellen Zahlen außer <InlineMath math="3" />, also ist die vierte Aussage falsch.
+
+## Die Schnittpunkte der Graphen finden
 
 Ein Schnittpunkt erfüllt <InlineMath math="f(x)=f^{-1}(x)" /> mit <InlineMath math="x\neq-1" /> und <InlineMath math="x\neq3" />. Multipliziere über Kreuz.
 
@@ -39,7 +69,7 @@ Ein Schnittpunkt erfüllt <InlineMath math="f(x)=f^{-1}(x)" /> mit <InlineMath m
 4(x-1)^2&=0
 \end{aligned}" />
 
-Die einzige Lösung ist <InlineMath math="x=1" />, und <InlineMath math="f(1)=\frac22=1" />. Die beiden Graphen **schneiden sich genau im Punkt <InlineMath math="(1,1)" />**, also ist die dritte Aussage wahr.
+Die einzige Lösung ist <InlineMath math="x=1" />, und <InlineMath math="f(1)=1" />, weil Zähler und Nenner beide <InlineMath math="2" /> sind. Die beiden Graphen **schneiden sich genau im Punkt <InlineMath math="(1,1)" />**, also ist die dritte Aussage wahr.
 
 Die Graphen beider Funktionen zeigen dasselbe Ergebnis. Der Graph von <InlineMath math="f^{-1}" /> ist das Spiegelbild des Graphen von <InlineMath math="f" /> an der Geraden <InlineMath math="y=x" />. Die doppelte Nullstelle von <InlineMath math="4(x-1)^2=0" /> sieht man daran, dass **beide Kurven die Gerade <InlineMath math="y=x" /> nur in einem Punkt berühren** und nicht auf die andere Seite wechseln.
 
@@ -75,8 +105,19 @@ Die Graphen beider Funktionen zeigen dasselbe Ergebnis. Der Graph von <InlineMat
   }}
 />
 
-# Die Ergebnisse prüfen
+Im Bild treffen sich die beiden Kurven nur in <InlineMath math="(1,1)" /> auf der Spiegelachse. Der linke Ast von <InlineMath math="f" /> bleibt immer über der Geraden <InlineMath math="y=3" />, der rechte Ast von <InlineMath math="f^{-1}" /> immer unter <InlineMath math="y=-1" />, also gibt es keinen weiteren Treffpunkt, und **die dritte Aussage ist wahr**.
 
-Teste die Formel der Verkettung bei <InlineMath math="x=2" />. Direkt gerechnet ist <InlineMath math="f(2)=\frac53" /> und <InlineMath math="f\left(\frac53\right)=\frac{4}{\frac83}=\frac32" />. Die Formel <InlineMath math="\frac{2x-1}{x}" /> liefert ebenfalls <InlineMath math="\frac32" />, also **passt die Formel an einer erlaubten Stelle**. Teste auch die Umkehrfunktion: <InlineMath math="f^{-1}(2)=\frac{2+1}{3-2}=3" />, und tatsächlich ist <InlineMath math="f(3)=\frac{8}{4}=2" />.
+## Die Ergebnisse prüfen
 
-Die erste Aussage ist also falsch, die zweite wahr, die dritte wahr und die vierte falsch.
+Teste die Formel der Verkettung bei <InlineMath math="x=2" /> und danach die Umkehrfunktion bei <InlineMath math="2" />.
+
+<BlockMath math="\begin{aligned}
+f(2)&=\frac53,\qquad f\left(\frac53\right)=\frac{4}{\frac83}=\frac32=\frac{2\cdot2-1}{2}\\
+f^{-1}(2)&=\frac{2+1}{3-2}=3,\qquad f(3)=\frac{8}{4}=2
+\end{aligned}" />
+
+Direktes Rechnen und die Formel für <InlineMath math="f\circ f" /> liefern beide <InlineMath math="\frac32" />, also **passt die Formel an einer erlaubten Stelle**, und <InlineMath math="f^{-1}" /> macht <InlineMath math="f" /> wirklich rückgängig.
+
+# Antwort
+
+**Die Verkettungsformel für jedes <InlineMath math="x\neq0" /> ist falsch, die Wertemenge von <InlineMath math="f\circ f" /> ohne <InlineMath math="2" /> und <InlineMath math="3" /> ist wahr, genau ein Schnittpunkt bei <InlineMath math="(1,1)" /> ist wahr, und der Definitionsbereich von <InlineMath math="f^{-1}" /> ohne <InlineMath math="-1" /> ist falsch**.

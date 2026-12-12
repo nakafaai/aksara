@@ -1,4 +1,3 @@
-import { NodeServices } from "@effect/platform-node";
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, Exit, Schema } from "effect";
 
@@ -16,15 +15,12 @@ import {
 } from "#corpus/curriculum/schema";
 import { singaporeMoeCurriculum } from "#corpus/curriculum/singapore-moe/source";
 import { unitedStatesCurriculum } from "#corpus/curriculum/united-states/source";
-import { importCorpusModules } from "#corpus/test/imports";
-
-/** Builds complete localized translations for one real curriculum node shape. */
-function translations(prefix: string) {
-  return {
-    en: { routeSlug: `${prefix}-en`, title: `${prefix} EN` },
-    id: { routeSlug: `${prefix}-id`, title: `${prefix} ID` },
-  };
-}
+import {
+  citedOutcomes,
+  hubCurriculumWithDescription,
+  INVALID_HUB_DESCRIPTIONS,
+  curriculumTranslations as translations,
+} from "#corpus/test/curriculum";
 
 describe("curriculum schema", () => {
   it.effect("defines every structure level and a nested material leaf", () =>
@@ -34,31 +30,27 @@ describe("curriculum schema", () => {
         level: "lesson",
         materialKeys: ["lesson.mathematics.function-concept"],
         order: 1,
+        outcomes: citedOutcomes,
       });
       const nodes = [
-        classNode({
-          key: "class-node",
-          order: 1,
-          translations: translations("class"),
-        }),
-        subjectNode({
-          key: "subject-node",
-          order: 2,
-          translations: translations("subject"),
-        }),
-        courseNode({
-          key: "course-node",
-          order: 3,
-          translations: translations("course"),
-        }),
-        stageNode({
-          key: "stage-node",
-          order: 4,
-          translations: translations("stage"),
-        }),
+        ...Arr.map(
+          [
+            [classNode, "class"],
+            [subjectNode, "subject"],
+            [courseNode, "course"],
+            [stageNode, "stage"],
+          ] as const,
+          ([make, name], index) =>
+            make({
+              key: `${name}-node`,
+              order: index + 1,
+              translations: translations(name),
+            })
+        ),
         unitNode({
           children: [leaf],
           key: "unit-node",
+          levelBand: "upper-secondary",
           order: 5,
           translations: translations("unit"),
         }),
@@ -102,6 +94,7 @@ describe("curriculum schema", () => {
             level: "lesson",
             materialKeys: [],
             order: 1,
+            outcomes: citedOutcomes,
           },
         ],
       });
@@ -114,22 +107,115 @@ describe("curriculum schema", () => {
     })
   );
 
+  it.effect("rejects a mapping without an official citation", () =>
+    Effect.sync(() => {
+      const mapping = {
+        key: "uncited-material",
+        level: "lesson",
+        materialKeys: ["lesson.mathematics.matrix"],
+        order: 1,
+      };
+      /** Decodes a tree holding only the given mapping. */
+      const decode = (node: object) =>
+        Schema.decodeUnknownExit(CurriculumSourceSchema)({
+          programKey: "merdeka",
+          tree: [node],
+        });
+
+      expect(Exit.isFailure(decode(mapping))).toBe(true);
+      expect(Exit.isFailure(decode({ ...mapping, outcomes: [] }))).toBe(true);
+      expect(
+        Arr.every(
+          ["matriks.pdf", "http://buku.example.id/matriks.pdf"],
+          (url) =>
+            Exit.isFailure(
+              decode({
+                ...mapping,
+                outcomes: [{ citation: "Buku Matematika", code: "Bab 1", url }],
+              })
+            )
+        )
+      ).toBe(true);
+      expect(
+        Exit.isSuccess(decode({ ...mapping, outcomes: citedOutcomes }))
+      ).toBe(true);
+    })
+  );
+
+  it.effect("requires every material inside exactly one level band", () =>
+    Effect.gen(function* () {
+      const leaf = materialNode({
+        key: "banded-material",
+        level: "lesson",
+        materialKeys: ["lesson.mathematics.matrix"],
+        order: 1,
+        outcomes: citedOutcomes,
+      });
+      const [unbanded, nested] = yield* Effect.all([
+        defineCurriculum({
+          programKey: "merdeka",
+          tree: [
+            unitNode({
+              children: [leaf],
+              key: "unbanded-unit",
+              order: 1,
+              translations: translations("unbanded"),
+            }),
+          ],
+        }).pipe(Effect.flip),
+        defineCurriculum({
+          programKey: "merdeka",
+          tree: [
+            classNode({
+              children: [
+                unitNode({
+                  children: [leaf],
+                  key: "nested-unit",
+                  levelBand: "lower-secondary",
+                  order: 1,
+                  translations: translations("nested"),
+                }),
+              ],
+              key: "banded-class",
+              levelBand: "upper-secondary",
+              order: 1,
+              translations: translations("banded"),
+            }),
+          ],
+        }).pipe(Effect.flip),
+      ]);
+
+      expect(unbanded).toMatchObject({
+        _tag: "CurriculumLevelBandError",
+        nodeKey: "banded-material",
+        reason: "missing",
+      });
+      expect(nested).toMatchObject({
+        _tag: "CurriculumLevelBandError",
+        nodeKey: "nested-unit",
+        reason: "nested",
+      });
+    })
+  );
+
   it.effect("reports duplicate identities anywhere in a recursive tree", () =>
     Effect.gen(function* () {
-      const child = unitNode({
-        key: "duplicate-node",
-        order: 1,
-        translations: translations("child"),
-      });
-      const parent = unitNode({
-        children: [child],
-        key: "duplicate-node",
-        order: 1,
-        translations: translations("parent"),
-      });
       const error = yield* defineCurriculum({
         programKey: "merdeka",
-        tree: [parent],
+        tree: [
+          unitNode({
+            children: [
+              unitNode({
+                key: "duplicate-node",
+                order: 1,
+                translations: translations("child"),
+              }),
+            ],
+            key: "duplicate-node",
+            order: 1,
+            translations: translations("parent"),
+          }),
+        ],
       }).pipe(Effect.flip);
 
       expect(error).toMatchObject({
@@ -158,20 +244,49 @@ describe("curriculum schema", () => {
     })
   );
 
-  it.effect("loads every authored curriculum registry module", () =>
-    Effect.gen(function* () {
-      const files = yield* importCorpusModules("curriculum/**/*.ts", [
-        "curriculum/context.ts",
-        "curriculum/material.ts",
-        "curriculum/node.ts",
-        "curriculum/ownership.ts",
-        "curriculum/projection.ts",
-        "curriculum/route.ts",
-        "curriculum/schema.ts",
-        "curriculum/source.ts",
-      ]);
+  it.effect(
+    "accepts optional hub descriptions and rejects empty, overlong, or multiline values",
+    () =>
+      Effect.gen(function* () {
+        const description =
+          "Core mathematics topics for Class 10 under Kurikulum Merdeka.";
+        const base = translations("math");
+        const curriculum = yield* defineCurriculum({
+          programKey: "merdeka",
+          tree: [
+            subjectNode({
+              key: "class-10-math",
+              order: 1,
+              translations: {
+                en: { ...base.en, description },
+                id: { ...base.id, description: "x".repeat(220) },
+              },
+            }),
+            subjectNode({
+              key: "class-10-physics",
+              order: 2,
+              translations: translations("physics"),
+            }),
+          ],
+        });
+        const [described, plain] = curriculum.tree;
+        expect(
+          described && "translations" in described
+            ? described.translations.en?.description
+            : undefined
+        ).toBe(description);
+        expect(
+          plain && "translations" in plain
+            ? "description" in (plain.translations.en ?? {})
+            : true
+        ).toBe(false);
 
-      expect(files).toHaveLength(40);
-    }).pipe(Effect.provide(NodeServices.layer))
+        const decode = Schema.decodeUnknownExit(CurriculumSourceSchema);
+        expect(
+          Arr.every(INVALID_HUB_DESCRIPTIONS, (value) =>
+            Exit.isFailure(decode(hubCurriculumWithDescription(value)))
+          )
+        ).toBe(true);
+      })
   );
 });

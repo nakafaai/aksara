@@ -1,14 +1,28 @@
-# Counting all arrangements
+# Given
+
+Seven people, including Ana, Budi, Citra and Dimas, sit **at random around a round table** with seven chairs.
+
+# Asked
+
+The probability that Ana and Budi sit side by side but Citra and Dimas don't.
+
+# Solution
+
+> Handle a side by side condition by tying the people into one block. Handle a not side by side condition by counting the side by side cases and subtracting them.
+
+At a round table you count arrangements with one person fixed as the reference. **First count the arrangements with Ana and Budi side by side**, then remove those where Citra and Dimas are side by side too.
+
+## Counting all arrangements
 
 At a round table, all that matters is who sits next to whom. So **fix one person as the reference point** and arrange the rest around them. For <InlineMath math="7" /> people there are <InlineMath math="(7-1)!=720" /> arrangements.
 
-# Ana and Budi side by side
+## Ana and Budi side by side
 
 To make sure Ana and Budi sit together, **tie them into one block**. Now there are <InlineMath math="6" /> units at the round table, and inside the block Ana and Budi can still swap seats.
 
 <BlockMath math="(6-1)!\cdot2=120\cdot2=240" />
 
-# Removing Citra and Dimas side by side
+## Removing Citra and Dimas side by side
 
 Some of those <InlineMath math="240" /> arrangements also put Citra and Dimas together. **Count the ones you don't want and subtract them**. Tie Citra and Dimas into a second block, so there are <InlineMath math="5" /> units, and each block can swap its order.
 
@@ -29,19 +43,23 @@ The diagram below shows where <InlineMath math="144" /> comes from. **From the s
   D --> P["Probability: 144/720 = 1/5"]`}
 />
 
-# The probability
+Notice that the subtraction happens inside the branch of <InlineMath math="240" />, not from <InlineMath math="720" />. **The two conditions act one after the other**, so the <InlineMath math="144" /> arrangements that remain satisfy both at once.
+
+## The probability
 
 **Divide by the number of all arrangements**:
 
 <BlockMath math="P=\frac{144}{720}=\frac15" />
 
-So the probability is <InlineMath math="\frac15" />.
-
-# Why the other options are wrong
+## Traps with conditions that affect each other
 
 Each wrong option **skips one part of the count**.
 
-- <InlineMath math="\frac29" /> multiplies <InlineMath math="\frac13" /> by <InlineMath math="\frac23" />, as if the two conditions didn't affect each other. But once Ana and Budi sit side by side, the chance that Citra and Dimas sit together changes to <InlineMath math="\frac{96}{240}=\frac25" />.
+- <InlineMath math="\frac29" /> multiplies <InlineMath math="\frac13" /> by <InlineMath math="\frac23" />, as if the two conditions didn't affect each other. But once Ana and Budi sit side by side, the chance that Citra and Dimas sit together changes to <InlineMath math="\frac25" />, that is <InlineMath math="96" /> out of <InlineMath math="240" /> arrangements.
 - <InlineMath math="\frac{4}{15}" /> forgets that Citra and Dimas can swap seats inside their block, so it removes only <InlineMath math="48" /> arrangements.
 - <InlineMath math="\frac13" /> uses only the Ana and Budi condition, which is <InlineMath math="\frac{240}{720}" />.
 - <InlineMath math="\frac35" /> divides by <InlineMath math="240" /> instead of <InlineMath math="720" />. That's the chance Citra and Dimas aren't together when Ana and Budi are already known to be together.
+
+# Answer
+
+**The probability is <InlineMath math="\frac15" />**, that is <InlineMath math="144" /> suitable arrangements out of <InlineMath math="720" />.

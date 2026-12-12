@@ -1,6 +1,40 @@
-# Der Wert aus dem Stoffmengenverhältnis, die Unsicherheit aus beiden Volumina
+# Gegeben
 
-Titer: <InlineMath math="24{,}80 - 1{,}25 = 23{,}55\text{ cm}^3" />. Säure: <InlineMath math="0{,}100 \times 0{,}02355 = 2{,}355 \times 10^{-3}" /> mol. **Jede Bariumhydroxid-Einheit setzt zwei Hydroxidionen frei**, braucht also zwei Säuremoleküle: Die Lauge enthielt <InlineMath math="1{,}178 \times 10^{-3}" /> mol in <InlineMath math="0{,}02500\text{ dm}^3" />, also <InlineMath math="0{,}0471\text{ mol dm}^{-3}" />.
+Eine Pipette liefert **<InlineMath math="25{,}00\text{ cm}^3" /> Bariumhydroxidlösung** mit einer Unsicherheit von <InlineMath math="\pm 0{,}06\text{ cm}^3" />. Die Bürette zeigt am Anfang <InlineMath math="1{,}25\text{ cm}^3" /> und am Ende <InlineMath math="24{,}80\text{ cm}^3" />, und **jede Bürettenablesung ist um <InlineMath math="\pm 0{,}05\text{ cm}^3" /> unsicher**. Die Salzsäure hat <InlineMath math="0{,}100\text{ mol dm}^{-3}" /> und gilt als exakt, und ein <InlineMath math="\text{Ba(OH)}_2" /> reagiert mit zwei <InlineMath math="\text{HCl}" />.
+
+# Gesucht
+
+Die Konzentration der Bariumhydroxidlösung samt ihrer absoluten Unsicherheit.
+
+# Lösung
+
+Stell dir vor, du misst einen Tisch mit einem Lineal, das an beiden Enden ein wenig danebenliegt. Jedes Ende bringt seinen eigenen kleinen Fehler mit, und **die Fehler häufen sich an, statt sich aufzuheben**. Die Konzentration entsteht hier aus zwei gemessenen Volumina, also landen beide Fehler im Endwert.
+
+> Wird ein Ergebnis durch Multiplizieren oder Dividieren von Messwerten gebildet, addierst du die prozentualen Unsicherheiten, und ein Bürettentiter trägt den Fehler zweier Ablesungen.
+
+## Vom Titer zur Konzentration
+
+Zieh die Ablesungen voneinander ab, um den Titer zu erhalten, und nutze dann das **Stoffmengenverhältnis zwei zu eins** von Säure zu Lauge.
+
+<BlockMath math="\begin{aligned}
+V_\text{Titer}&=24{,}80-1{,}25=23{,}55\text{ cm}^3\\
+n(\text{HCl})&=0{,}100\times0{,}02355=2{,}355\times10^{-3}\text{ mol}\\
+n(\text{Ba(OH)}_2)&=\tfrac{1}{2}\times2{,}355\times10^{-3}=1{,}178\times10^{-3}\text{ mol}\\
+c&=\frac{1{,}178\times10^{-3}}{0{,}02500}=0{,}0471\text{ mol dm}^{-3}
+\end{aligned}" />
+
+## Von zwei Volumina zu einer Unsicherheit
+
+Pipettenvolumen und Titer stehen beide in der Rechnung, also **addieren sich ihre prozentualen Unsicherheiten**. Der Titer stammt aus zwei Ablesungen, seine Unsicherheit ist daher <InlineMath math="\pm 0{,}10\text{ cm}^3" />.
+
+<BlockMath math="\begin{aligned}
+\text{Pipette}&=\frac{0{,}06}{25{,}00}\times100\%=0{,}24\%\\
+\text{Titer}&=\frac{0{,}10}{23{,}55}\times100\%=0{,}42\%\\
+\text{gesamt}&=0{,}24\%+0{,}42\%=0{,}66\%\\
+\Delta c&=0{,}66\%\times0{,}0471=0{,}0003\text{ mol dm}^{-3}
+\end{aligned}" />
+
+Das Diagramm stellt die drei Prozentwerte nebeneinander. Vergleich den Balken der Konzentration mit den beiden Messbalken.
 
 <Chart
   title={<>Prozentuale Unsicherheit jeder Messung</>}
@@ -13,10 +47,14 @@ Titer: <InlineMath math="24{,}80 - 1{,}25 = 23{,}55\text{ cm}^3" />. Säure: <In
   description={<>Pipette <InlineMath math="0{,}24\%" />, Titer <InlineMath math="0{,}42\%" /> und Konzentration <InlineMath math="0{,}66\%" />.</>}
 />
 
-Die Konzentration nutzt beide Volumina, also addieren sich ihre prozentualen Unsicherheiten. Pipette: <InlineMath math="\tfrac{0{,}06}{25{,}00} \times 100\% = 0{,}24\%" />. Titer: zwei Ablesungen, <InlineMath math="\pm 0{,}10\text{ cm}^3" />, also <InlineMath math="\tfrac{0{,}10}{23{,}55} \times 100\% = 0{,}42\%" />. Zusammen <InlineMath math="0{,}66\%" />, und <InlineMath math="0{,}66\% \times 0{,}0471 = 0{,}0003\text{ mol dm}^{-3}" />.
+Der Konzentrationsbalken ist **so hoch wie die beiden anderen zusammen**, weil keiner der Volumenfehler wegfallen darf. Das ergibt <InlineMath math="\pm 0{,}0003\text{ mol dm}^{-3}" /> bei einem Wert von <InlineMath math="0{,}0471\text{ mol dm}^{-3}" />.
 
-# Warum die anderen Antworten falsch sind
+## Wo Verhältnis oder Fehlerbilanz kippen
 
-- <InlineMath math="0{,}0942" /> nimmt ein Säuremolekül je Bariumhydroxid an, doch jede Einheit **enthält zwei Hydroxidionen**.
-- <InlineMath math="\pm 0{,}0002" /> nutzt nur die <InlineMath math="0{,}42\%" /> des Titers und lässt die Pipette weg.
-- <InlineMath math="\pm 0{,}0001" /> zieht die Prozente voneinander ab, <InlineMath math="0{,}42 - 0{,}24 = 0{,}18\%" />, doch Unsicherheiten addieren sich immer.
+- <InlineMath math="0{,}0942\text{ mol dm}^{-3}" /> setzt ein Säuremolekül je Bariumhydroxid an und übersieht, dass **jede Einheit zwei Hydroxidionen freisetzt**.
+- <InlineMath math="\pm 0{,}0002" /> nimmt nur die <InlineMath math="0{,}42\%" /> des Titers und lässt die Pipette weg.
+- <InlineMath math="\pm 0{,}0001" /> zieht den Prozentwert der Pipette von dem des Titers ab, doch Unsicherheiten heben sich nie auf.
+
+# Antwort
+
+Die Konzentration des Bariumhydroxids beträgt **<InlineMath math="(0{,}0471 \pm 0{,}0003)\text{ mol dm}^{-3}" />**.

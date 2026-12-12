@@ -1,6 +1,22 @@
+# Gegeben
+
+Gegeben ist eine Bruchungleichung, deren Zähler und Nenner Produkte aus mehreren Faktoren sind.
+
+<BlockMath math="\frac{\left(x^2-12x+36\right)\left(x^2+2x-3\right)(x-7)}{\left(x^2+7x+12\right)(x-9)}\le0" />
+
+Das Zeichen ist **<InlineMath math="\le" />**, also zählt auch jedes <InlineMath math="x" />, für das der Bruch genau null ist. Addiert werden nur die **ganzen Zahlen**, für die der Bruch definiert ist.
+
+# Gesucht
+
+Die Summe aller ganzen Zahlen <InlineMath math="x" />, die die Ungleichung erfüllen.
+
+# Lösung
+
+> Wer einen Faktor kürzt, der oben und unten im Bruch steht, hebt die Bedingung des Nenners nicht auf, deshalb bleibt <InlineMath math="x=-3" /> verboten, obwohl die gekürzte Form dort definiert ist.
+
 Du suchst alle ganzen Zahlen, für die der Bruch null oder negativ ist, und addierst sie dann. Es gibt zwei Fallen: Ein Faktor **steht im Zähler und im Nenner**, und ein Faktor ist ein Quadrat. Der Plan: Alles faktorisieren, die Bedingungen des Nenners notieren, die Vorzeichen untersuchen und dann die ganzen Zahlen einsammeln.
 
-# Faktorisieren und Bedingungen notieren
+## Faktorisieren und Bedingungen notieren
 
 Faktorisiere jeden quadratischen Term.
 
@@ -14,9 +30,11 @@ Der Nenner darf nicht null sein, also gilt <InlineMath math="x\neq-3" />, <Inlin
 
 <BlockMath math="\frac{(x-6)^2(x-1)(x-7)}{(x+4)(x-9)}\le0,\qquad x\neq-3" />
 
-# Die Vorzeichen untersuchen
+## Die Vorzeichen untersuchen
 
-Der Faktor <InlineMath math="(x-6)^2" /> ist nie negativ. Bei <InlineMath math="x=6" /> ist er null, also hat der ganze Bruch den Wert <InlineMath math="0" />, und <InlineMath math="0\le0" /> ist wahr. Damit ist **<InlineMath math="x=6" /> eine einzelne Lösung für sich**. Für <InlineMath math="x\neq6" /> ist dieser Faktor positiv, und das Vorzeichen des Bruchs hängt nur von <InlineMath math="\frac{(x-1)(x-7)}{(x+4)(x-9)}" /> ab.
+Der Faktor <InlineMath math="(x-6)^2" /> ist nie negativ. Bei <InlineMath math="x=6" /> ist er null, also hat der ganze Bruch den Wert <InlineMath math="0" />, und <InlineMath math="0\le0" /> ist wahr. Damit ist **<InlineMath math="x=6" /> eine einzelne Lösung für sich**. Für <InlineMath math="x\neq6" /> ist dieser Faktor positiv, und das Vorzeichen des Bruchs hängt nur von den vier übrigen Faktoren ab.
+
+<BlockMath math="\frac{(x-1)(x-7)}{(x+4)(x-9)}" />
 
 Die kritischen Stellen sind <InlineMath math="-4" />, <InlineMath math="1" />, <InlineMath math="7" /> und <InlineMath math="9" />. Prüfe das Vorzeichen in jedem Intervall.
 
@@ -30,7 +48,7 @@ Die kritischen Stellen sind <InlineMath math="-4" />, <InlineMath math="1" />, <
 
 Die Nullstellen des Zählers, <InlineMath math="1" /> und <InlineMath math="7" />, gehören dazu, weil <InlineMath math="\le" /> den Wert null erlaubt. Die Nullstellen des Nenners, <InlineMath math="-4" /> und <InlineMath math="9" />, gehören nicht dazu. Die Lösungsmenge ist <InlineMath math="-4<x\le1" /> oder <InlineMath math="7\le x<9" />, dazu <InlineMath math="x=6" /> und ohne <InlineMath math="x=-3" />.
 
-# Die ganzen Zahlen einsammeln
+## Die ganzen Zahlen einsammeln
 
 Im Intervall <InlineMath math="-4<x\le1" /> liegen <InlineMath math="-3, -2, -1, 0, 1" />, aber **<InlineMath math="-3" /> fällt weg**, weil dort der Nenner null ist. Im Intervall <InlineMath math="7\le x<9" /> liegen <InlineMath math="7" /> und <InlineMath math="8" />. Dazu kommt <InlineMath math="6" />.
 
@@ -76,14 +94,28 @@ Der Zahlenstrahl unten fasst alle Bedingungen zusammen. Die dicken Stücke sind 
   }}
 />
 
+Das Bild lässt sieben Lösungspunkte übrig, vier auf dem linken Stück, den Punkt <InlineMath math="6" />, der **allein außerhalb beider Stücke steht**, und zwei auf dem rechten Stück. Genau diese sieben Zahlen addierst du.
+
 <BlockMath math="(-2)+(-1)+0+1+6+7+8=19" />
 
-# Das Ergebnis prüfen
+## Das Ergebnis prüfen
 
-Teste die drei heikelsten Zahlen. Bei <InlineMath math="x=-3" /> ist der ursprüngliche Nenner <InlineMath math="(9-21+12)(-12)=0" />, der Bruch ist also nicht definiert. Bei <InlineMath math="x=6" /> ist der Zähler <InlineMath math="0" />, also ist der Bruch <InlineMath math="0" />. Bei <InlineMath math="x=4" /> liefert die gekürzte Form <InlineMath math="\frac{4\cdot3\cdot(-3)}{8\cdot(-5)}=\frac{9}{10}>0" />, also sind **die Zahlen zwischen <InlineMath math="1" /> und <InlineMath math="7" /> außer <InlineMath math="6" /> wirklich keine Lösungen**.
+Teste die drei heikelsten Zahlen. Bei <InlineMath math="x=-3" /> ist der ursprüngliche Nenner null, der Bruch ist also nicht definiert. Bei <InlineMath math="x=6" /> ist der Zähler <InlineMath math="0" />, also ist der Bruch <InlineMath math="0" />. Bei <InlineMath math="x=4" /> ist die gekürzte Form positiv.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+x=-3:&\quad (9-21+12)(-3-9)=0\cdot(-12)=0\\
+x=4:&\quad \frac{4\cdot3\cdot(-3)}{8\cdot(-5)}=\frac{9}{10}>0
+\end{aligned}" />
 
-Die Antwort <InlineMath math="24" /> entsteht, wenn du die Nullstellen des Nenners, <InlineMath math="-4" /> und <InlineMath math="9" />, mitzählst. Die Antwort <InlineMath math="16" /> entsteht, wenn du **<InlineMath math="-3" /> nach dem Kürzen von <InlineMath math="x+3" /> weiter mitzählst**. Die Antwort <InlineMath math="13" /> entsteht, wenn du <InlineMath math="(x-6)^2" /> als immer positiv behandelst und dadurch <InlineMath math="x=6" /> verlierst. Die Antwort <InlineMath math="5" /> entsteht, wenn du <InlineMath math="\le" /> als <InlineMath math="<" /> liest und dadurch <InlineMath math="1" />, <InlineMath math="6" /> und <InlineMath math="7" /> wegfallen.
+Das Ergebnis bei <InlineMath math="x=4" /> zeigt, dass **die Zahlen zwischen <InlineMath math="1" /> und <InlineMath math="7" /> außer <InlineMath math="6" /> wirklich keine Lösungen**.
 
-Die Summe aller ganzen Zahlen, die die Ungleichung erfüllen, ist also <InlineMath math="19" />.
+## Die falschen Antworten
+
+- Die Antwort <InlineMath math="24" /> entsteht, wenn du die Nullstellen des Nenners, <InlineMath math="-4" /> und <InlineMath math="9" />, mitzählst.
+- Die Antwort <InlineMath math="16" /> entsteht, wenn du **<InlineMath math="-3" /> nach dem Kürzen von <InlineMath math="x+3" /> weiter mitzählst**.
+- Die Antwort <InlineMath math="13" /> entsteht, wenn du <InlineMath math="(x-6)^2" /> als immer positiv behandelst und dadurch <InlineMath math="x=6" /> verlierst.
+- Die Antwort <InlineMath math="5" /> entsteht, wenn du <InlineMath math="\le" /> als <InlineMath math="<" /> liest und dadurch <InlineMath math="1" />, <InlineMath math="6" /> und <InlineMath math="7" /> wegfallen.
+
+# Antwort
+
+**Die Summe aller ganzen Zahlen, die die Ungleichung erfüllen, ist <InlineMath math="19" />**.

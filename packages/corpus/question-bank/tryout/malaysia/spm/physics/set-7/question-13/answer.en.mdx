@@ -1,0 +1,71 @@
+# Given
+
+A <InlineMath math="512\text{ Hz}" /> fork vibrates over a tube as the water drains. Loud sounds come at **air columns of <InlineMath math="15.5\text{ cm}" /> and then <InlineMath math="49.5\text{ cm}" />**, measured from the water to the rim. Each time there is **a node at the water and an antinode a short distance above the rim**.
+
+# Asked
+
+The speed of sound in the air, the air column at the first loud sound with a <InlineMath math="384\text{ Hz}" /> fork, and the number of loud sounds the <InlineMath math="512\text{ Hz}" /> fork gives as the column grows from zero to <InlineMath math="100\text{ cm}" />.
+
+# Solution
+
+Blow across the top of a bottle while you drink from it, and the note drops as the air space grows. The bottle hums loudest only at **certain air lengths**, and those lengths are evenly spaced. The tube over the water is that bottle, with the fork doing the blowing.
+
+> Neighbouring resonance lengths of a tube closed at one end differ by exactly half a wavelength, whatever the end correction, so take the wavelength from their difference and never from the first length alone.
+
+## Half a wavelength between loud sounds
+
+Going from one loud sound to the next adds one more loop to the column, so **the gap between the two lengths is exactly half a wavelength**, wherever the antinode sits.
+
+<BlockMath math="\begin{aligned}
+\tfrac{\lambda}{2}&=49.5-15.5=34.0\text{ cm}\\
+\lambda&=68.0\text{ cm}=0.680\text{ m}\\
+v&=f\lambda=(512)(0.680)=348.2\text{ m s}^{-1}\approx348\text{ m s}^{-1}
+\end{aligned}" />
+
+## The bit of column above the rim
+
+A quarter wavelength is <InlineMath math="17.0\text{ cm}" />, yet the first loud column was only <InlineMath math="15.5\text{ cm}" />. **The missing piece is the end correction** between the rim and the antinode, and it belongs to the tube, not to the fork.
+
+<BlockMath math="e=\tfrac{\lambda}{4}-L_1=17.0-15.5=1.5\text{ cm}" />
+
+## A lower fork over the same tube
+
+The <InlineMath math="384\text{ Hz}" /> fork has a longer wavelength, but the column still leaves room for **the same <InlineMath math="1.5\text{ cm}" /> above the rim**.
+
+<BlockMath math="\begin{aligned}
+\lambda'&=\frac{348.2}{384}=0.9068\text{ m}\\
+\tfrac{\lambda'}{4}&=22.67\text{ cm}\\
+L'&=22.67-1.5=21.17\text{ cm}\approx21.2\text{ cm}
+\end{aligned}" />
+
+## Counting loud sounds up to a metre
+
+Each new loud sound with the <InlineMath math="512\text{ Hz}" /> fork needs **only half a wavelength more**, <InlineMath math="34.0\text{ cm}" />, so check where the fourth one would fall.
+
+<BlockMath math="L_4=15.5+3(34.0)=117.5\text{ cm}" />
+
+The chart below lists the air column at each loud sound for both forks. Look at which of the <InlineMath math="512\text{ Hz}" /> bars stay below <InlineMath math="100\text{ cm}" />.
+
+<Chart
+  title={<>Air column at each loud sound</>}
+  description={<>Both forks share the same <InlineMath math="1.5\text{ cm}" /> end correction. The <InlineMath math="512\text{ Hz}" /> columns are <InlineMath math="34.0\text{ cm}" /> apart, the <InlineMath math="384\text{ Hz}" /> columns <InlineMath math="45.3\text{ cm}" /> apart.</>}
+  bars="apart"
+  categories={["First", "Second", "Third"]}
+  series={[
+    { label: "512 Hz fork", mark: "bar", values: [15.5, 49.5, 83.5] },
+    { label: "384 Hz fork", mark: "bar", values: [21.2, 66.5, 111.8] },
+  ]}
+  valueLabel="Air column (cm)"
+/>
+
+All three <InlineMath math="512\text{ Hz}" /> bars, up to <InlineMath math="83.5\text{ cm}" />, fit below the metre while the fourth column of <InlineMath math="117.5\text{ cm}" /> does not, so **the fork gives three loud sounds**. The <InlineMath math="384\text{ Hz}" /> bars start at the <InlineMath math="21.2\text{ cm}" /> found above.
+
+## Choices that drop the end correction or a loop
+
+- <InlineMath math="317\text{ m s}^{-1}" /> with <InlineMath math="20.7\text{ cm}" /> treats <InlineMath math="15.5\text{ cm}" /> as **a full quarter wavelength**, leaving the end correction out and then scaling the first column with the wave.
+- <InlineMath math="22.7\text{ cm}" /> forgets the <InlineMath math="1.5\text{ cm}" /> that stays above the rim.
+- Two loud sounds spaces them a whole wavelength apart, although each new one needs only half a wavelength more.
+
+# Answer
+
+Sound travels **at <InlineMath math="348\text{ m s}^{-1}" /> in the air**, the <InlineMath math="384\text{ Hz}" /> fork first sounds loud at **an air column of <InlineMath math="21.2\text{ cm}" />**, and the <InlineMath math="512\text{ Hz}" /> fork gives **three loud sounds** up to <InlineMath math="100\text{ cm}" />.

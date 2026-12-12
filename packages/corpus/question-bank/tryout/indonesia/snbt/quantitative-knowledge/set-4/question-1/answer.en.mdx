@@ -1,6 +1,20 @@
+# Given
+
+Two natural numbers <InlineMath math="a" /> and <InlineMath math="b" /> have a **sum of <InlineMath math="112" />**.
+
+They are also tied together by **GCD plus LCM equal to <InlineMath math="392" />**. Nothing says which of the two is larger.
+
+# Asked
+
+The difference between the two numbers, that is, the larger one minus the smaller one.
+
+# Solution
+
+> When you write <InlineMath math="a=dm" /> and <InlineMath math="b=dn" /> with <InlineMath math="d" /> as the GCD, the pair <InlineMath math="m" /> and <InlineMath math="n" /> must be coprime, because without that condition the formula LCM equals <InlineMath math="dmn" /> breaks down.
+
 You're looking for two natural numbers whose sum is <InlineMath math="112" /> and whose GCD plus LCM is <InlineMath math="392" />. (The prompt writes GCD as FPB and LCM as KPK.) Here's the plan: write both numbers as multiples of their GCD, test every possible GCD, then **throw out any pair whose cofactors aren't coprime**.
 
-# Writing both numbers through their GCD
+## Writing both numbers through their GCD
 
 Let the GCD of the two numbers be <InlineMath math="d" />. Since <InlineMath math="d" /> divides both <InlineMath math="a" /> and <InlineMath math="b" />, you can write <InlineMath math="a=dm" /> and <InlineMath math="b=dn" /> for natural numbers <InlineMath math="m" /> and <InlineMath math="n" />. Here **<InlineMath math="m" /> and <InlineMath math="n" /> must be coprime**, which means their GCD is <InlineMath math="1" />. If they still shared a factor, that factor would join the GCD and make it bigger than <InlineMath math="d" />.
 
@@ -11,11 +25,15 @@ d(m+n)&=112\\
 d+dmn=d(1+mn)&=392
 \end{aligned}" />
 
-# Finding the possible GCD values
+## Finding the possible GCD values
 
 The first equation shows that <InlineMath math="d" /> divides <InlineMath math="112" />, and the second shows that <InlineMath math="d" /> divides <InlineMath math="392" />. So **<InlineMath math="d" /> has to divide the GCD of <InlineMath math="112" /> and <InlineMath math="392" />**, which is <InlineMath math="56" />. The candidates for <InlineMath math="d" /> are <InlineMath math="1, 2, 4, 7, 8, 14, 28, 56" />.
 
-For each candidate you know the sum <InlineMath math="m+n=\frac{112}{d}" /> and the product <InlineMath math="mn=\frac{392}{d}-1" />. The numbers <InlineMath math="m" /> and <InlineMath math="n" /> are the roots of <InlineMath math="t^2-(m+n)t+mn=0" />, so they're whole numbers only when the discriminant <InlineMath math="(m+n)^2-4mn" /> is a perfect square.
+For each candidate, the sum and product of <InlineMath math="m" /> and <InlineMath math="n" /> are known right away, and the two numbers are the roots of the quadratic below.
+
+<BlockMath math="m+n=\frac{112}{d},\qquad mn=\frac{392}{d}-1,\qquad t^2-(m+n)t+mn=0" />
+
+Those roots are whole numbers only when the discriminant <InlineMath math="(m+n)^2-4mn" /> is a perfect square.
 
 | <InlineMath math="d" /> | <InlineMath math="m+n" /> | <InlineMath math="mn" /> | Discriminant | Result |
 | :---: | :---: | :---: | :---: | :---: |
@@ -28,7 +46,7 @@ For each candidate you know the sum <InlineMath math="m+n=\frac{112}{d}" /> and 
 | <InlineMath math="28" /> | <InlineMath math="4" /> | <InlineMath math="13" /> | <InlineMath math="-36" /> | none |
 | <InlineMath math="56" /> | <InlineMath math="2" /> | <InlineMath math="6" /> | <InlineMath math="-20" /> | none |
 
-# Filtering with the coprime condition
+## Filtering with the coprime condition
 
 Two candidates pass the discriminant test. For <InlineMath math="d=8" />, the pair <InlineMath math="m=6" /> and <InlineMath math="n=8" /> are both even, so **this pair breaks the coprime condition**. The numbers would be <InlineMath math="48" /> and <InlineMath math="64" />, but their GCD is <InlineMath math="16" />, not <InlineMath math="8" />, and their LCM is <InlineMath math="192" />, so GCD plus LCM is <InlineMath math="208" />, not <InlineMath math="392" />.
 
@@ -54,7 +72,9 @@ The diagram below sums up the filtering. Of the eight candidate GCDs, only two p
     B -->|"5 and 11 coprime"| D["35 and 77, difference 42"]`}
 />
 
-# The tempting wrong options
+Follow the <InlineMath math="d=8" /> branch in the diagram. It passes the discriminant test but ends in the discarded box, so **passing the discriminant test alone doesn't prove a pair is valid**. Only the <InlineMath math="d=7" /> branch reaches the pair <InlineMath math="35" /> and <InlineMath math="77" />.
+
+## The tempting wrong options
 
 Each other option comes from **one skipped step** along that route.
 
@@ -63,4 +83,6 @@ Each other option comes from **one skipped step** along that route.
 - <InlineMath math="2" /> is <InlineMath math="8-6" /> from the pair you should have thrown out, also not multiplied by the GCD.
 - <InlineMath math="0" /> comes from assuming the GCD of the two numbers equals the GCD of <InlineMath math="112" /> and <InlineMath math="392" />, which is <InlineMath math="56" />, so both numbers would be <InlineMath math="56" />. But for <InlineMath math="56" /> and <InlineMath math="56" />, GCD plus LCM is only <InlineMath math="112" />.
 
-So the difference between the two numbers is <InlineMath math="42" />.
+# Answer
+
+**The two numbers are <InlineMath math="35" /> and <InlineMath math="77" />, so their difference is <InlineMath math="42" />**.

@@ -5,9 +5,11 @@ import { ChildProcessSpawner } from "effect/process";
 export function makeProcessHandle(output: string, exitCode = 0) {
   const bytes = new TextEncoder().encode(output);
   const stdout = output.length === 0 ? Stream.empty : Stream.make(bytes);
+  const code = ChildProcessSpawner.ExitCode(exitCode);
   return ChildProcessSpawner.makeHandle({
     all: stdout,
-    exitCode: Effect.succeed(ChildProcessSpawner.ExitCode(exitCode)),
+    exitCode: Effect.succeed(code),
+    exitStatus: Effect.succeed({ _tag: "Exited", code }),
     getInputFd: () => Sink.drain,
     getOutputFd: () => Stream.empty,
     isRunning: Effect.succeed(false),

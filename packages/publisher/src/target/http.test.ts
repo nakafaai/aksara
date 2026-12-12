@@ -233,9 +233,9 @@ describe("HTTP publication target", () => {
     Effect.gen(function* () {
       const stalled = HttpClient.make(() => Effect.never);
       const target = yield* makeTarget(stalled, "1 millis");
-      const fiber = yield* Effect.forkChild(
-        reject(target.verify(transportRelease))
-      );
+      const fiber = yield* target
+        .verify(transportRelease)
+        .pipe(reject, Effect.forkChild);
       yield* TestClock.adjust(1);
       const error = yield* Fiber.join(fiber);
       expect(error).toMatchObject({

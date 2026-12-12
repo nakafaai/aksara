@@ -7,21 +7,19 @@ export const metadata = {
   subject: "Linear Methods of AI",
 };
 
-## Linear in the Model Parameters
+## Parameters and Design Matrix
 
 A linear model relates a known input <InlineMath math="t \in \mathbb{R}^k" /> to an observed response <InlineMath math="y \in \mathbb{R}^d" /> through unknown parameters <InlineMath math="x \in \mathbb{R}^n" />:
 
 <BlockMath math="y=h(t)x,\qquad h(t)\in\mathbb{R}^{d\times n}" />
 
-The important word is **linear in the parameters**. For fixed <InlineMath math="t" />, the map from <InlineMath math="x" /> to <InlineMath math="y" /> is linear. The dependence on <InlineMath math="t" /> may contain powers, logarithms, sines, or other nonlinear basis functions.
+The key requirement is **linear in the parameters**. For any fixed <InlineMath math="t" />, the map from <InlineMath math="x" /> to <InlineMath math="y" /> is linear, even when the dependence on <InlineMath math="t" /> involves powers, logarithms, sines, or other nonlinear basis functions.
 
-## From measurements to a design matrix
-
-Suppose we collect <InlineMath math="M" /> input-response pairs <InlineMath math="(t_i,y_i)" /> and model each observation as
+When you collect <InlineMath math="M" /> input-response pairs <InlineMath math="(t_i,y_i)" />, model each observation as:
 
 <BlockMath math="y_i=h(t_i)x+\varepsilon_i,\qquad i=1,\ldots,M" />
 
-The error <InlineMath math="\varepsilon_i" /> contains measurement noise and model mismatch. Stacking all responses and model blocks gives
+The error <InlineMath math="\varepsilon_i" /> captures measurement noise and model mismatch. Stacking all responses and model blocks yields the matrix equation:
 
 <MathContainer>
 <BlockMath math="b=\begin{pmatrix}y_1\\\vdots\\y_M\end{pmatrix}\in\mathbb{R}^{Md}" />
@@ -29,17 +27,23 @@ The error <InlineMath math="\varepsilon_i" /> contains measurement noise and mod
 <BlockMath math="b=Ax+\varepsilon" />
 </MathContainer>
 
-The matrix <InlineMath math="A" /> is the **design matrix**. When the observations do not satisfy one parameter vector exactly, estimate <InlineMath math="x" /> with least squares or another residual model. The data determine the parameters uniquely when <InlineMath math="A" /> has full column rank. The condition number of <InlineMath math="A" /> separately measures the numerical sensitivity of that estimate.
+The matrix <InlineMath math="A" /> is the **design matrix**. When no single parameter vector matches every observation exactly, estimate <InlineMath math="x" /> with least squares or another residual model. Full column rank guarantees a unique estimate, while the condition number of <InlineMath math="A" /> separately tracks its numerical sensitivity.
 
-## Basis functions create many model shapes
+> A linear model can draw curves, waves, and twisted surfaces in the input variables. Linearity refers strictly to how the unknown parameters combine to form the prediction.
 
-Let <InlineMath math="\phi_1(t),\ldots,\phi_n(t)" /> be known basis functions. A scalar-response model can be written as
+## Basis Functions and Outputs
+
+By swapping the known basis functions in each row of the design matrix, you can model straight lines, curves, periodic waves, and multi-variable interactions while keeping **exact parameter linearity**. The same matrix framework scales naturally from one scalar measurement per input to multiple simultaneous outputs.
+
+### Scalar Basis Shapes
+
+Let <InlineMath math="\phi_1(t),\ldots,\phi_n(t)" /> be known basis functions. A scalar-response model writes the prediction as an inner product with <InlineMath math="x" />:
 
 <BlockMath math="\begin{aligned} y(t) &amp;=\sum_{j=1}^{n}x_j\phi_j(t) \\ &amp;=\begin{pmatrix}\phi_1(t)&amp;\cdots&amp;\phi_n(t)\end{pmatrix}x \end{aligned}" />
 
-Different choices of basis functions create different shapes while preserving linearity in <InlineMath math="x" />.
+Different basis choices generate very different shapes while preserving linearity in <InlineMath math="x" />.
 
-An affine line:
+An **affine line**:
 
 <BlockMath math="\begin{aligned} y&=a+bt\\&=\begin{pmatrix}1&t\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}\end{aligned}" />
 
@@ -55,9 +59,9 @@ An interaction between two inputs:
 
 <BlockMath math="\begin{aligned} y&=a+bt+cs+dts\\&=\begin{pmatrix}1&t&s&ts\end{pmatrix}\begin{pmatrix}a\\b\\c\\d\end{pmatrix}\end{aligned}" />
 
-Terms such as <InlineMath math="t^p" />, <InlineMath math="\sin(jt)" />, and <InlineMath math="ts" /> may be nonlinear in the inputs. They are known coefficients once the inputs are observed, so <Highlight>the model remains linear in its unknown parameters</Highlight>.
+Terms such as <InlineMath math="t^p" />, <InlineMath math="\sin(jt)" />, and <InlineMath math="ts" /> may be nonlinear in the inputs. Once the inputs are observed, those terms become known numbers, so <Highlight>the model remains linear in its unknown parameters</Highlight>.
 
-Take the observations <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> and the basis <InlineMath math="1,t" />. Each observed input gives one row of the design matrix.
+Take the observations <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> with the affine basis <InlineMath math="1,t" />. Each input builds one row of the design matrix:
 
 <MathContainer>
 <BlockMath math="\begin{pmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}1\\3\\5\end{pmatrix}" />
@@ -65,9 +69,13 @@ Take the observations <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> and the basi
 <BlockMath math="a+2b=1+2(2)=5" />
 </MathContainer>
 
-The third observation agrees with the first two: one parameter vector <InlineMath math="(a,b)=(1,2)" /> explains all three values.
+The third observation agrees with the first two, so one parameter vector <InlineMath math="(a,b)=(1,2)" /> explains all three measurements.
 
-Rotate the surface of the interaction model <InlineMath math="y=1+\tfrac t2+\tfrac s2+\tfrac{ts}2" /> below. Every violet line keeps <InlineMath math="s" /> fixed and every teal line keeps <InlineMath math="t" /> fixed, and each one is straight. The twist comes only from the term <InlineMath math="\tfrac{ts}2" />, which makes the slope in <InlineMath math="t" /> equal to <InlineMath math="\tfrac12+\tfrac s2" />. All four coefficients still enter linearly, so least squares can fit them with the design-matrix row <InlineMath math="(1,t,s,ts)" />.
+Next, inspect a curved two-input interaction surface defined by:
+
+<BlockMath math="y = 1 + \frac{t}{2} + \frac{s}{2} + \frac{ts}{2}" />
+
+Rotate the surface below: every violet line holds <InlineMath math="s" /> fixed and every teal line holds <InlineMath math="t" /> fixed, and every slice stays straight. The twist comes purely from <InlineMath math="\tfrac{ts}{2}" />, which makes the slope in <InlineMath math="t" /> depend on <InlineMath math="s" />.
 
 <MathVisual
   title={<>The interaction model <InlineMath math="y=1+\tfrac t2+\tfrac s2+\tfrac{ts}2" /></>}
@@ -107,7 +115,9 @@ Rotate the surface of the interaction model <InlineMath math="y=1+\tfrac t2+\tfr
   }}
 />
 
-The model <InlineMath math="y=a+bt" /> has the rows <InlineMath math="(1,t_i)" />. The first two observations give <InlineMath math="a=1" /> and <InlineMath math="a+b=3" />, so <InlineMath math="b=2" />, and the third observation <InlineMath math="1+2\cdot2=5" /> lands exactly on the line.
+Even though the surface twists in three dimensions, all four coefficients still enter linearly, so least squares fits them using the design-matrix row <InlineMath math="(1,t,s,ts)" />.
+
+Returning to the simpler affine example <InlineMath math="y=a+bt" /> with rows <InlineMath math="(1,t_i)" />, the first two points pin down <InlineMath math="a=1" /> and <InlineMath math="b=2" />, and the third point <InlineMath math="(2,5)" /> lands directly on that line.
 
 <ScatterDiagram
   title={<>Three observations on the line <InlineMath math="y=1+2t" /></>}
@@ -130,27 +140,29 @@ The model <InlineMath math="y=a+bt" /> has the rows <InlineMath math="(1,t_i)" /
   showResiduals
 />
 
-## Multiple responses
+Every point rests directly on the fitted line with zero residual bar, confirming that the overdetermined three-row design matrix is exact for <InlineMath math="(a,b)=(1,2)" />.
 
-If every input produces several responses, place their parameter vectors in a matrix <InlineMath math="B" />. For a row of basis values <InlineMath math="\phi(t)^{\mathsf T}" />,
+### Multiple Responses
+
+If every input produces several responses, collect their parameter vectors as columns of a matrix <InlineMath math="B" />. For a row of basis values <InlineMath math="\phi(t)^{\mathsf T}" />, the prediction becomes:
 
 <BlockMath math="y(t)^{\mathsf T}=\phi(t)^{\mathsf T}B" />
 
-**Each column** of <InlineMath math="B" /> describes one response. This is still a linear model because every output is a linear combination of the same known basis values.
+**Each column** of <InlineMath math="B" /> describes one response. This stays a linear model because every output is a linear combination of the same known basis values.
 
-## The Ideal Gas Law
+## Ideal Gas Law Example
+
+In physics, the ideal gas law links pressure <InlineMath math="p" />, volume <InlineMath math="V" />, temperature <InlineMath math="T" />, and amount of substance <InlineMath math="n" /> through the gas constant <InlineMath math="R" />:
 
 <BlockMath math="pV=nRT" />
 
-At known temperature <InlineMath math="T" /> and volume <InlineMath math="V" />, solving for pressure gives
+At known temperature <InlineMath math="T" /> and volume <InlineMath math="V" />, solving for pressure gives:
 
 <BlockMath math="p=\frac{RT}{V}n" />
 
-Pressure <InlineMath math="p" /> is linear in the **unknown amount of substance** <InlineMath math="n" />, measured in moles. The quantity <InlineMath math="n" /> is not itself the number of molecules. The number of specified entities is <InlineMath math="N=nN_A" />.
+Pressure <InlineMath math="p" /> is linear in the **unknown amount of substance** <InlineMath math="n" />, measured in moles. The quantity <InlineMath math="n" /> is not the molecule count itself, since the number of specified entities is <InlineMath math="N=nN_A" />.
 
-Repeated pressure measurements at several known <InlineMath math="(T_i,V_i)" /> values yield one design-matrix row <InlineMath math="RT_i/V_i" /> per observation.
-
-Five measurements at different <InlineMath math="(T_i,V_i)" /> give five rows <InlineMath math="RT_i/V_i" />, here with <InlineMath math="R=8.314\ \mathrm{kPa\,L/(mol\,K)}" />, temperatures in kelvin, and volumes in liters. For a gas with <InlineMath math="n=2\ \mathrm{mol}" />, every pressure is twice its design entry, so the points line up on one line through the origin.
+Repeated pressure measurements at known <InlineMath math="(T_i,V_i)" /> pairs produce one design-matrix row <InlineMath math="RT_i/V_i" /> per observation. With <InlineMath math="R=8.314\ \mathrm{kPa\,L/(mol\,K)}" />, temperatures in kelvin, and volumes in liters, a gas with <InlineMath math="n=2\ \mathrm{mol}" /> produces pressures equal to twice each design entry.
 
 <ScatterDiagram
   title={<>Pressure is linear in the amount <InlineMath math="n" /></>}
@@ -174,26 +186,28 @@ Five measurements at different <InlineMath math="(T_i,V_i)" /> give five rows <I
   regressionLineStyle={{ color: "var(--chart-4)" }}
 />
 
-## Local linearization of a nonlinear model
+All five distinct <InlineMath math="(T_i,V_i)" /> states collapse onto a single line through the origin with slope <InlineMath math="2" />. Rewriting the ratio <InlineMath math="RT_i/V_i" /> as a known basis feature turns a multi-variable physical law into a clean one-parameter linear model.
 
-A genuinely nonlinear parameter model has the form
+## Local Linearization
+
+A genuinely nonlinear parameter model takes the form:
 
 <BlockMath math="y=g(t,x)" />
 
-In this model, parameters may occur inside exponentials, powers, or products with one another. Near a current parameter value <InlineMath math="x_0" />, a **first-order Taylor approximation** gives
+Here parameters can sit inside exponentials, powers, or products with one another. Near a reference vector <InlineMath math="x_0" />, a **first-order Taylor approximation** linearizes the dependence:
 
 <BlockMath math="g(t,x) \approx g(t,x_0) +J_xg(t,x_0)(x-x_0)" />
 
-The Jacobian <InlineMath math="J_xg(t,x_0)" /> is known after choosing <InlineMath math="x_0" />, so the correction <InlineMath math="x-x_0" /> appears linearly. This approximation is accurate only near <InlineMath math="x_0" />. Iterative methods such as Gauss-Newton repeatedly update the linearization point.
+Once <InlineMath math="x_0" /> is fixed, the Jacobian <InlineMath math="J_xg(t,x_0)" /> is known and the step <InlineMath math="x-x_0" /> enters linearly. Because this approximation holds only close to <InlineMath math="x_0" />, iterative methods such as Gauss-Newton repeatedly recompute the linearization point.
 
-## Checks before fitting
+## Checking Before Fitting
 
-Before interpreting fitted parameters, verify that:
+Before interpreting fitted parameters, verify five essentials:
 
-- the design matrix columns represent the intended basis functions and units
-- the data contain enough **independent information** for the parameters, typically <InlineMath math="\operatorname{rank}(A)=n" />
-- feature scales and the condition number do not make the solve numerically fragile
-- the chosen residual loss matches the noise and outlier assumptions
-- a local linearization is checked again against the original nonlinear model
+- The design matrix columns match the intended basis functions and physical units.
+- The data supply enough **independent information** for all parameters, typically <InlineMath math="\operatorname{rank}(A)=n" />.
+- Feature scales and the condition number keep the numerical solve stable.
+- The chosen residual loss aligns with your noise and outlier assumptions.
+- Any local linearization is rechecked against the original nonlinear model.
 
-A flexible basis can fit many shapes, but flexibility alone does not guarantee identifiability, numerical stability, or useful predictions.
+A flexible basis can approximate many shapes, yet flexibility alone never guarantees identifiability, numerical stability, or reliable predictions.

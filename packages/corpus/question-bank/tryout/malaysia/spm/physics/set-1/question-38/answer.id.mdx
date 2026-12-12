@@ -1,31 +1,38 @@
-# Buang latar belakang dulu
+# Diketahui
 
-Pencacah juga menghitung radiasi latar belakang yang tidak meluruh. **Hanya kecepatan cacah sampel yang berkurang setengah tiap waktu paruh**, jadi kurangkan dulu latar belakang dari kedua bacaan.
+Sebuah pencacah Geiger-Muller mencatat **cacah latar belakang <InlineMath math="20" /> cacah per menit**. Dengan sampel di depannya, pencacah mencatat <InlineMath math="520" /> cacah per menit, dan **<InlineMath math="12\text{ jam}" /> kemudian <InlineMath math="145" /> cacah per menit**.
 
-Jalankan lab. Kurangi kedua bacaan dengan cacah latar dulu, lalu hitung berapa kali laju cacah sampel itu sendiri menjadi setengah dari <InlineMath math="500" /> ke <InlineMath math="125" />.
+# Ditanyakan
 
-<HalfLifeCounterLab
-  title={<>Cacahan dari sampel saja</>}
-  description={<>Latar <InlineMath math="20\text{ cacah menit}^{-1}" />, lalu <InlineMath math="520" /> dan, <InlineMath math="12\text{ jam}" /> kemudian, <InlineMath math="145\text{ cacah menit}^{-1}" />.</>}
-  labels={{
-    end: <>Laju cacah sampel setelah <InlineMath math="12\text{ jam}" /></>,
-    halfLife: <>Waktu paruh</>,
-    start: <>Laju cacah sampel di awal</>,
-    viewLabel: "Pencacah Geiger-Muller dan sampel",
-  }}
-  background={20}
-  first={520}
-  later={145}
-  time={12}
-/>
+Waktu paruh sampel radioaktif itu.
+
+# Penyelesaian
+
+Timbangan dapur yang ada mangkuk kosong di atasnya tidak menunjukkan nol, jadi kamu **menolkan timbangan** sebelum menuang tepung. Pencacah Geiger-Muller bekerja dengan cara yang sama, dan cacah latar belakang berperan sebagai mangkuk itu.
+
+> Hanya laju cacah dari sampel yang berkurang setengah tiap waktu paruh, jadi kurangkan latar belakang dari setiap bacaan sebelum menghitung berapa kali laju itu menjadi setengah.
+
+## Membuang latar belakang
+
+Kurangkan <InlineMath math="20" /> cacah per menit dari kedua bacaan untuk mendapat **laju cacah sampel itu sendiri**.
 
 <BlockMath math="\begin{aligned}
 \text{awal: }&520-20=500\text{ cacah per menit}\\
-\text{sesudah }12\text{ jam: }&145-20=125\text{ cacah per menit}\\
-500\to250\to125:\ &2\text{ waktu paruh}\ \Rightarrow\ T_{1/2}=\frac{12}{2}=6{,}0\text{ jam}
+\text{sesudah }12\text{ jam: }&145-20=125\text{ cacah per menit}
 \end{aligned}" />
 
-Plot kedua laju cacah terhadap waktu. Kurva yang tercatat melandai mendekati latar <InlineMath math="20" /> cacah per menit, sedangkan kurva yang sudah dikoreksi menjadi setengah tiap <InlineMath math="6{,}0" /> jam.
+Laju cacah sampel itu sendiri turun dari <InlineMath math="500" /> menjadi <InlineMath math="125" /> cacah per menit.
+
+## Menghitung waktu paruh
+
+Bagi dua <InlineMath math="500" /> sampai mencapai <InlineMath math="125" />, lalu bagi <InlineMath math="12\text{ jam}" /> **sama rata ke setiap waktu paruh**.
+
+<BlockMath math="\begin{aligned}
+500\to250\to125&:\ 2\text{ waktu paruh}\\
+T_{1/2}&=\frac{12}{2}=6{,}0\text{ jam}
+\end{aligned}" />
+
+Grafik di bawah memplot kedua laju cacah terhadap waktu. Bandingkan kurva yang tercatat dengan kurva yang sudah dikoreksi.
 
 <MathVisual
   title={<>Laju cacah dengan dan tanpa latar</>}
@@ -63,10 +70,33 @@ Plot kedua laju cacah terhadap waktu. Kurva yang tercatat melandai mendekati lat
   }}
 />
 
-Perbandingannya tepat <InlineMath math="\tfrac{125}{500}=\tfrac14" />, jadi dua waktu paruh berlalu dalam <InlineMath math="12" /> jam. Jadi, waktu paruh sampel adalah <InlineMath math="6{,}0" /> jam.
+Kurva yang tercatat melandai di cacah latar belakang <InlineMath math="20" /> cacah per menit, sedangkan kurva yang dikoreksi menjadi setengah tiap <InlineMath math="6{,}0\text{ jam}" />.
 
-# Mengapa pilihan lain salah
+Jalankan lab berikut dan perhatikan laju cacah sampel itu sendiri setelah latar belakang dibuang.
 
-- <InlineMath math="6{,}5" /> jam memakai bacaan mentah <InlineMath math="520" /> dan <InlineMath math="145" />, yang **masih memuat latar belakang**, sehingga perbandingannya bukan seperempat.
-- <InlineMath math="24" /> jam mengalikan <InlineMath math="12" /> jam dengan banyaknya waktu paruh, padahal seharusnya dibagi.
-- <InlineMath math="3{,}0" /> jam menganggap ada empat waktu paruh, seolah-olah cacah turun menjadi seperenambelasnya.
+<HalfLifeCounterLab
+  title={<>Cacahan dari sampel saja</>}
+  description={<>Latar <InlineMath math="20\text{ cacah menit}^{-1}" />, lalu <InlineMath math="520" /> dan, <InlineMath math="12\text{ jam}" /> kemudian, <InlineMath math="145\text{ cacah menit}^{-1}" />.</>}
+  labels={{
+    end: <>Laju cacah sampel setelah <InlineMath math="12\text{ jam}" /></>,
+    halfLife: <>Waktu paruh</>,
+    start: <>Laju cacah sampel di awal</>,
+    viewLabel: "Pencacah Geiger-Muller dan sampel",
+  }}
+  background={20}
+  first={520}
+  later={145}
+  time={12}
+/>
+
+Laju cacah sampel turun dari <InlineMath math="500" /> menjadi <InlineMath math="125" /> cacah per menit dalam <InlineMath math="12\text{ jam}" />, yaitu dua waktu paruh yang masing-masing <InlineMath math="6{,}0\text{ jam}" />.
+
+## Keliru memakai bacaan mentah
+
+- <InlineMath math="6{,}5\text{ jam}" /> memakai bacaan mentah <InlineMath math="520" /> dan <InlineMath math="145" /> yang **masih memuat latar belakang**, sehingga perbandingannya bukan seperempat.
+- <InlineMath math="24\text{ jam}" /> mengalikan <InlineMath math="12\text{ jam}" /> dengan jumlah waktu paruh, padahal seharusnya membagi.
+- <InlineMath math="3{,}0\text{ jam}" /> menganggap empat waktu paruh berlalu, seolah-olah laju cacah turun menjadi seperenam belas.
+
+# Jawaban
+
+Sampel itu memiliki **waktu paruh <InlineMath math="6{,}0\text{ jam}" />**.

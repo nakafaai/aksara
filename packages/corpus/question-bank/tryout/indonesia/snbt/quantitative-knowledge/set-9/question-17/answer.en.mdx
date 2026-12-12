@@ -1,14 +1,41 @@
+# Given
+
+A total of <InlineMath math="200" /> students sit a Mathematics exam and a Physics exam. Statement (1) gives <InlineMath math="60\%" /> of students passing Mathematics and **<InlineMath math="75\%" /> of those who passed Mathematics** also passing Physics.
+
+Statement (2) gives <InlineMath math="70\%" /> of students passing Physics and <InlineMath math="15\%" /> passing neither, **both as percentages of all students**.
+
+# Asked
+
+Which statements are enough to find how many students passed both exams.
+
+# Solution
+
+> Statement (2) fixes how many students are in each exam and outside both, yet the overlap can still shift along with the number who passed Mathematics.
+
 A statement is sufficient when **the number of students who passed both exams has only one possible value**. The key is the base of each percentage: a percent of all students, or a percent of only some of them.
 
-# Statement one alone
+## Statement one alone
 
 The number who passed Mathematics is <InlineMath math="60\%\cdot200=120" />. The second percentage **is taken of the students who passed Mathematics**, not of all students. Students who passed Mathematics and also passed Physics are exactly the students who passed both exams.
+
+The chart below follows statement (1) step by step.
+
+<Chart
+  title={<>Statement (1) as two filters</>}
+  description={<>Of the <InlineMath math="200" /> students, <InlineMath math="60\%" />, or <InlineMath math="120" />, passed Mathematics. Of those <InlineMath math="120" />, <InlineMath math="75\%" />, or <InlineMath math="90" />, also passed Physics, and they're the ones who passed both exams.</>}
+  categories={["All students", "Passed Mathematics", "Passed both"]}
+  bars="apart"
+  series={[{ label: "Number of students", mark: "bar", values: [200, (60 / 100) * 200, (75 / 100) * (60 / 100) * 200] }]}
+  valueLabel="Number of students"
+/>
+
+The <InlineMath math="75\%" /> **is taken of the second bar**, the <InlineMath math="120" /> students who passed Mathematics, not of all <InlineMath math="200" /> students. Taken of the first bar it would give <InlineMath math="150" />, more than the number who passed Mathematics, so that reading is impossible.
 
 <BlockMath math="75\%\cdot120=\frac{3}{4}\cdot120=90" />
 
 There's only one value, so statement (1) alone is sufficient.
 
-# Statement two alone
+## Statement two alone
 
 The number who passed Physics is <InlineMath math="70\%\cdot200=140" />, and the number who passed neither is <InlineMath math="15\%\cdot200=30" />. So <InlineMath math="200-30=170" /> students passed at least one exam. If <InlineMath math="M" /> students passed Mathematics, **the inclusion-exclusion principle** gives
 
@@ -23,19 +50,12 @@ The value of <InlineMath math="M" /> is unknown. The two situations below both s
 
 Statement (2) alone isn't sufficient.
 
-The chart below follows statement (1) step by step. The <InlineMath math="75\%" /> **is taken of the second bar**, the <InlineMath math="120" /> students who passed Mathematics, not of all <InlineMath math="200" /> students.
+## Both statements together
 
-<Chart
-  title={<>Statement (1) as two filters</>}
-  description={<>Of the <InlineMath math="200" /> students, <InlineMath math="60\%" />, or <InlineMath math="120" />, passed Mathematics. Of those <InlineMath math="120" />, <InlineMath math="75\%" />, or <InlineMath math="90" />, also passed Physics, and they're the ones who passed both exams.</>}
-  categories={["All students", "Passed Mathematics", "Passed both"]}
-  bars="apart"
-  series={[{ label: "Number of students", mark: "bar", values: [200, (60 / 100) * 200, (75 / 100) * (60 / 100) * 200] }]}
-  valueLabel="Number of students"
-/>
+The two statements don't contradict each other: the first situation in the table satisfies both. But statement (1) **is already sufficient on its own**, so statement (2) isn't needed.
 
-# Both statements together
+The trap appears if you read <InlineMath math="75\%" /> as a percent of all students. With that reading, statement (1) only tells you how many passed each exam, and you'd think the two statements must be combined.
 
-The two statements don't contradict each other: the first situation in the table satisfies both. But statement (1) **is already sufficient on its own**, so statement (2) isn't needed. The trap appears if you read <InlineMath math="75\%" /> as a percent of all students. With that reading, statement (1) only tells you how many passed each exam, and you'd think the two statements must be combined.
+# Answer
 
-So statement (1) alone is sufficient to answer the question, but statement (2) alone isn't.
+**Statement (1) alone is sufficient because it gives <InlineMath math="90" /> students who passed both exams directly, but statement (2) alone is not**.

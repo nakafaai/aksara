@@ -1,0 +1,64 @@
+# Given
+
+Electrons leave a cathode at <InlineMath math="0\text{ V}" /> almost at rest and are pulled through **six dynodes at <InlineMath math="+100\text{ V}" />, <InlineMath math="+200\text{ V}" /> and so on up to <InlineMath math="+600\text{ V}" />**, then to an anode at <InlineMath math="+700\text{ V}" />. Every electron that strikes a dynode knocks out <InlineMath math="3" /> electrons, which leave almost at rest. The anode only collects electrons.
+
+In faint light <InlineMath math="5.0\times10^{6}" /> electrons leave the cathode each second. An electron has a mass of <InlineMath math="9.11\times10^{-31}\text{ kg}" /> and a charge of <InlineMath math="1.6\times10^{-19}\text{ C}" />.
+
+# Asked
+
+The speed at which an electron strikes the sixth dynode, the number of electrons reaching the anode for each electron that leaves the cathode, and the current into the anode.
+
+# Solution
+
+A ball that stops dead on each step of a staircase lands on every step at the same speed, because **each fall starts again from rest**. The electrons hop from dynode to dynode in just this way.
+
+> An electron gains kinetic energy equal to its charge times the voltage it falls through since it last stood still. Each dynode multiplies the number of electrons, and the current is the charge arriving each second.
+
+## The speed at the sixth dynode
+
+An electron that strikes the sixth dynode was knocked out of the fifth almost at rest, so **it has fallen through only <InlineMath math="100\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+\frac{1}{2}mv^2&=e\,(600-500)=1.6\times10^{-19}\times100=1.6\times10^{-17}\text{ J}\\
+v&=\sqrt{\frac{2\times1.6\times10^{-17}}{9.11\times10^{-31}}}=5.93\times10^{6}\text{ m s}^{-1}
+\end{aligned}" />
+
+## The number reaching the anode
+
+A rumour spreads fast when each person who hears it tells three new people. One electron becomes <InlineMath math="3" /> at the first dynode, <InlineMath math="3^2" /> at the second, and so on, so **the count triples six times**:
+
+<BlockMath math="N=3^6=729" />
+
+## The current into the anode
+
+A current is charge counted per second, like water counted in buckets per minute. **Every electron that reaches the anode carries <InlineMath math="1.6\times10^{-19}\text{ C}" />**:
+
+<BlockMath math="\begin{aligned}
+n&=5.0\times10^{6}\times729=3.65\times10^{9}\text{ s}^{-1}\\
+I&=3.65\times10^{9}\times1.6\times10^{-19}=5.83\times10^{-10}\text{ A}
+\end{aligned}" />
+
+The chart below counts the electrons arriving each second at every stage. Compare each bar with the one before it.
+
+<Chart
+  title={<>Electrons arriving each second at each stage</>}
+  description={<>Every bar stands three times as tall as the one before it, because every electron that lands on a dynode knocks out three. The anode collects <InlineMath math="3.65\times10^{9}" /> electrons each second and adds no tripling of its own.</>}
+  bars="apart"
+  categories={["Dynode 1", "Dynode 2", "Dynode 3", "Dynode 4", "Dynode 5", "Dynode 6", "Anode"]}
+  series={[
+    { label: "Electrons arriving", mark: "bar", values: [5, 15, 45, 135, 405, 1215, 3645] },
+  ]}
+  valueLabel="Electrons per second (millions)"
+/>
+
+**The count grows by a factor of three at each dynode** and stops growing at the anode, which turns a cathode current far too small to measure into one a sensitive meter can read.
+
+## Answers that miscount the hops
+
+- <InlineMath math="1.45\times10^{7}\text{ m s}^{-1}" /> uses the full <InlineMath math="600\text{ V}" /> from the cathode, but **no electron makes that whole journey**.
+- <InlineMath math="18" /> adds three at each dynode and forgets that every new electron does its own knocking.
+- <InlineMath math="2187" /> counts the anode as a seventh tripling, yet the anode only collects.
+
+# Answer
+
+An electron strikes the sixth dynode at **<InlineMath math="5.93\times10^{6}\text{ m s}^{-1}" />, <InlineMath math="729" /> electrons reach the anode for each one from the cathode, and <InlineMath math="5.83\times10^{-10}\text{ A}" /> flows into the anode**.

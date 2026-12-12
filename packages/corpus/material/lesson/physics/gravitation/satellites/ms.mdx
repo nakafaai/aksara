@@ -1,0 +1,115 @@
+export const metadata = {
+  title: "Orbit Satelit dan Halaju Lepas",
+  description:
+    "Laju dan tempoh orbit satelit buatan manusia, satelit geopegun dan bukan geopegun, serta halaju lepas yang diperlukan untuk meninggalkan medan graviti planet.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Kegravitian",
+};
+
+## Laju Orbit Bulat
+
+Satelit kekal dalam orbit bulat apabila graviti membekalkan **daya memusat** yang tepat untuk terus membelokkan lintasannya mengelilingi planet. Menyamakan <InlineMath math="GMm/r^2" /> dengan <InlineMath math="mv^2/r" /> memberikan laju orbit.
+
+<BlockMath math="v = \sqrt{\frac{GM}{r}}" />
+
+Jisim satelit itu sendiri terhapus, jadi teleskop yang berat dan cubesat yang kecil bergerak dengan laju yang sama dalam orbit yang sama. Jejari orbit yang lebih besar bermakna tarikan lebih lemah, laju linear lebih rendah, dan tempoh orbit jauh lebih panjang.
+
+> Jejari orbit sentiasa sama dengan jejari planet ditambah ketinggian satelit di atas tanah.
+
+## Jejari dan Tempoh Orbit
+
+Satu pusingan merentasi satu lilitan penuh pada laju orbit, jadi **tempoh orbit** boleh diperoleh terus. Menggabungkannya dengan rumus laju menunjukkan bahawa <InlineMath math="T" /> bertambah mengikut <InlineMath math="r^{3/2}" />, tepat seperti ramalan Hukum Kepler Ketiga.
+
+<BlockMath math="T = \frac{2\pi r}{v}" />
+
+### Satelit X dan Y
+
+Sentiasa tambahkan jejari planet <InlineMath math="R" /> kepada ketinggian <InlineMath math="h" /> sebelum menggantikannya ke dalam rumus orbit. Bandingkan dua satelit yang mengorbit Bumi pada ketinggian <InlineMath math="3R" /> dan <InlineMath math="R" /> dalam model di bawah, dengan **tempoh X** sebagai nilai yang diberikan.
+
+<OrbitRadiusLab
+  title={<>Dua Orbit Satelit Mengelilingi Bumi</>}
+  description={
+    <>
+      Satelit X mengorbit pada ketinggian <InlineMath math="3R" /> dengan tempoh{" "}
+      <InlineMath math="8.0\text{ jam}" />, manakala satelit Y berada pada
+      ketinggian <InlineMath math="R" />.
+    </>
+  }
+  labels={{
+    knownName: "Satelit X",
+    knownRadius: <>Jejari orbit X</>,
+    otherName: "Satelit Y",
+    otherPeriod: <>Tempoh orbit Y</>,
+    otherRadius: <>Jejari orbit Y</>,
+    viewLabel: "Dua satelit mengorbit Bumi pada ketinggian berbeza",
+  }}
+  knownHeight={3}
+  knownPeriod={8}
+  otherHeight={1}
+/>
+
+Oleh sebab X berada pada <InlineMath math="4R" /> dan Y pada <InlineMath math="2R" /> dari pusat Bumi, mengurangkan jejari orbit kepada separuh memendekkan tempoh dengan faktor <InlineMath math="2\sqrt{2}" />, lalu tempoh Y ialah kira-kira <InlineMath math="2.8\text{ jam}" />. Di sini hanya **nisbah jejari** yang menentukan jawapan.
+
+### Satu Pusingan Stesen
+
+Stesen Angkasa Antarabangsa terbang <InlineMath math="400\text{ km}" /> di atas tanah, jadi jejari orbitnya ialah <InlineMath math="6.77 \times 10^{6}\text{ m}" />. Bagi Bumi, hasil darab <InlineMath math="GM" /> bernilai <InlineMath math="3.98 \times 10^{14}\text{ m}^3\text{ s}^{-2}" />, jadi laju dan tempohnya boleh dikira.
+
+<MathContainer>
+<BlockMath math="v = \sqrt{\frac{3.98 \times 10^{14}}{6.77 \times 10^{6}}} = 7.67 \times 10^{3}\text{ m s}^{-1}" />
+<BlockMath math="T = \frac{2\pi (6.77 \times 10^{6})}{7.67 \times 10^{3}} = 5.55 \times 10^{3}\text{ s}" />
+</MathContainer>
+
+Tempoh itu kira-kira <InlineMath math="92" /> minit, jadi anak kapalnya melihat **kira-kira enam belas kali matahari terbit** setiap hari.
+
+## Satelit Geopegun
+
+**Satelit geopegun** mengorbit di atas khatulistiwa dalam arah yang sama dengan putaran Bumi, dengan tempoh satu hari. Oleh itu satelit kekal di atas satu titik di permukaan Bumi, dan piring penerima tidak perlu dipusingkan. Satelit televisyen dan kaji cuaca menggunakan orbit ini.
+
+Menyusun semula Hukum Kepler Ketiga dengan <InlineMath math="T = 86{,}400\text{ s}" /> menetapkan jejari orbitnya.
+
+<BlockMath math="r = \sqrt[3]{\frac{GMT^2}{4\pi^2}} = \sqrt[3]{\frac{(3.98 \times 10^{14})(86{,}400)^2}{4\pi^2}} = 4.22 \times 10^{7}\text{ m}" />
+
+Selepas ditolak jejari Bumi, satelit berada kira-kira <InlineMath math="36{,}000\text{ km}" /> di atas khatulistiwa. **Satelit bukan geopegun** seperti stesen angkasa dan satelit navigasi menggunakan jejari lain, jadi satelit itu bergerak merentasi langit dan stesen bumi hanya dapat menjejakinya sepanjang sebahagian pusingan.
+
+## Halaju Lepas
+
+**Halaju lepas** ialah laju pelancaran minimum dari jarak <InlineMath math="r" /> untuk meninggalkan medan graviti planet tanpa sebarang tujahan tambahan.
+
+<BlockMath math="v_{\text{lepas}} = \sqrt{\frac{2GM}{r}}" />
+
+Pada sebarang jarak, halaju lepas ialah <InlineMath math="\sqrt{2}" /> kali laju orbit bulat. Di permukaan Bumi, orbit bulat memerlukan <InlineMath math="7.91\text{ km s}^{-1}" />, manakala terlepas dari Bumi memerlukan <InlineMath math="11.2\text{ km s}^{-1}" />. Gelongsorkan kawalan jarak di bawah untuk membandingkan kedua-dua lengkung dari permukaan hingga ke angkasa.
+
+<MathVisual
+  title={<>Laju Orbit dan Halaju Lepas</>}
+  description={
+    <>
+      Jarak dari pusat Bumi dalam jejari Bumi <InlineMath math="R" /> melawan
+      laju dalam <InlineMath math="\text{km s}^{-1}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 7 }, y: { min: 0, max: 12 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 1, max: 7, value: 1, step: 0.1, label: "n" },
+    ],
+    objects: [
+      { id: "orbit", kind: "function", appearance: "primary", formula: "7.906/sqrt(x)", domain: { min: 1, max: 7 } },
+      { id: "escape", kind: "function", appearance: "warning", formula: "7.906sqrt(2)/sqrt(x)", domain: { min: 1, max: 7 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "n", y: "0" }, { x: "n", y: "7.906sqrt(2)/sqrt(n)" }] },
+    ],
+    readouts: [
+      { key: "orbit-speed", formula: "7.906/sqrt(n)" },
+      { key: "escape-speed", formula: "7.906sqrt(2)/sqrt(n)" },
+    ],
+  }}
+  labels={{
+    n: <>Jarak dalam <InlineMath math="R" /></>,
+    "orbit-speed": <>Laju orbit (<InlineMath math="\text{km s}^{-1}" />)</>,
+    "escape-speed": <>Halaju lepas (<InlineMath math="\text{km s}^{-1}" />)</>,
+  }}
+/>
+
+Pada <InlineMath math="n = 2" /> lengkung orbit memberikan laju <InlineMath math="5.59\text{ km s}^{-1}" />, iaitu sama dengan <InlineMath math="7.91/\sqrt{2}" />. Jasad yang lebih kecil mempunyai halaju lepas yang jauh lebih rendah. Halaju lepas Bulan hanya <InlineMath math="2.37\text{ km s}^{-1}" />, maka molekul gas yang laju terlepas ke angkasa dan Bulan **tidak dapat mengekalkan atmosfera**.

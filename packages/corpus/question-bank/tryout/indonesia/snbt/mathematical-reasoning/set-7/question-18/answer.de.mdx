@@ -1,6 +1,16 @@
-Gesucht ist die größte Zahl an Praktika in einer Woche. Der Plan: Zerlege jeden Tag in **Folgen aufeinanderfolgender Stunden ohne Pause** und ohne Stunde <InlineMath math="1" />, zähle, wie viele Stundenpaare ohne Überschneidung in jede Folge passen, und addiere dann alle fünf Tage.
+# Gegeben
 
-# Jeden Tag in Folgen zerlegen
+Die Schule besitzt **ein Chemielabor**, und jedes Praktikum braucht **<InlineMath math="2" /> aufeinanderfolgende Stunden** am selben Tag ohne Unterbrechung durch eine Pause und ohne Überschneidung. **Stunde <InlineMath math="1" /> ist täglich gesperrt**, bei <InlineMath math="9" /> Stunden (zwei Pausen) von Montag bis Donnerstag und <InlineMath math="6" /> Stunden (eine Pause) am Freitag.
+
+# Gesucht
+
+Wie viele Praktika lassen sich von Montag bis Freitag höchstens im Chemielabor einplanen?
+
+# Lösung
+
+> Streiche Stunde eins, zerlege jeden Tag an den Pausen in zusammenhängende Stundenblöcke und zähle für jeden Block die maximale Zahl disjunkter Zweierblöcke.
+
+## Jeden Tag in Folgen zerlegen
 
 Ein Praktikum darf nicht durch eine Pause geteilt werden, also **trennt jede Pause zwei Folgen von Stunden**. Stunde <InlineMath math="1" /> fällt ebenfalls weg, weil das Labor noch nicht bereit ist.
 
@@ -10,15 +20,17 @@ Ein Praktikum darf nicht durch eine Pause geteilt werden, also **trennt jede Pau
 | Dienstag, Mittwoch, Donnerstag | Stunden <InlineMath math="2" /> bis <InlineMath math="3" />, <InlineMath math="4" /> bis <InlineMath math="6" />, <InlineMath math="7" /> bis <InlineMath math="9" /> | <InlineMath math="1+1+1=3" /> pro Tag |
 | Freitag | Stunden <InlineMath math="2" /> bis <InlineMath math="4" />, <InlineMath math="5" /> bis <InlineMath math="6" /> | <InlineMath math="1+1=2" /> |
 
-# Warum eine Folge aus drei Stunden nur ein Praktikum fasst
+## Warum eine Folge aus drei Stunden nur ein Praktikum fasst
 
 Zwei Praktika dürfen keine Stunde teilen, sie brauchen also <InlineMath math="4" /> verschiedene Stunden in einer Folge. **Eine Folge aus <InlineMath math="3" /> Stunden fasst nur ein Praktikum**, die übrige Stunde bleibt ungenutzt. Allgemein fasst eine Folge aus <InlineMath math="n" /> Stunden höchstens <InlineMath math="\left\lfloor \frac{n}{2}\right\rfloor" /> Praktika.
 
-# Die Summe der Woche
+## Die Summe der Woche
+
+Addiere Montag, die drei Tage Dienstag bis Donnerstag sowie Freitag zur wöchentlichen Höchstzahl.
 
 <BlockMath math="3+3\cdot3+2=3+9+2=14" />
 
-Zur Probe: **Jede Folge in der Tabelle fasst genau ein Praktikum**, und es gibt <InlineMath math="3+3\cdot3+2=14" /> Folgen, ein Plan mit <InlineMath math="14" /> Praktika lässt sich also wirklich aufstellen.
+Zur Probe: **Jede Folge in der Tabelle fasst genau ein Praktikum**, und alle <InlineMath math="14" /> Folgen sind klar getrennt, sodass ein Plan mit <InlineMath math="14" /> Praktika wirklich aufgeht.
 
 Das Diagramm fasst die Tabelle nach Tagen zusammen. **Montag bis Donnerstag haben je <InlineMath math="3" /> Praktika**, Freitag nur <InlineMath math="2" />, weil es nur eine Pause gibt.
 
@@ -31,11 +43,18 @@ Das Diagramm fasst die Tabelle nach Tagen zusammen. **Montag bis Donnerstag habe
   valueLabel="Praktika"
 />
 
-# Die falschen Antworten
+Die fünf Balken zeigen konstant <InlineMath math="3" /> Praktika von Montag bis Donnerstag und <InlineMath math="2" /> am Freitag, was zusammen genau <InlineMath math="14" /> Praktika pro Woche ergibt.
+
+## Die falschen Antworten
 
 - <InlineMath math="12" /> vergisst den Freitag und zählt nur Montag bis Donnerstag.
 - <InlineMath math="16" /> vergisst, dass **Stunde <InlineMath math="1" /> nicht nutzbar ist**. Dann scheint die Folge der Stunden <InlineMath math="1" /> bis <InlineMath math="4" /> am Montag und Freitag zwei Praktika zu fassen.
-- <InlineMath math="18" /> übersieht die Pausen und halbiert einfach die nutzbaren Stunden jedes Tages: <InlineMath math="4+4\cdot3+2=18" />.
+- <InlineMath math="18" /> übersieht die Pausen und halbiert einfach die nutzbaren Stunden jedes Tages.
+
+  <BlockMath math="4+4\cdot3+2=18" />
+
 - <InlineMath math="21" /> halbiert alle <InlineMath math="42" /> Stunden der Woche, ohne auf Pausen oder Stunde <InlineMath math="1" /> zu achten.
 
-In einer Woche lassen sich also höchstens <InlineMath math="14" /> Praktika einplanen.
+# Antwort
+
+In einer Woche lassen sich höchstens **<InlineMath math="14" /> Praktika** im Chemielabor einplanen.

@@ -1,13 +1,32 @@
-# Ikuti dua kelompok itu hari demi hari
+# Diketahui
 
-Antibiotik hanya menyingkirkan bakteri yang bisa dibunuhnya, jadi dua kelompok itu berubah secara **berbeda**. Lacak masing-masing, lalu bandingkan.
+Sebuah infeksi tenggorokan berisi <InlineMath math="1\,000\,000" /> bakteri yang bisa dibunuh suatu antibiotik dan <InlineMath math="100" /> bakteri resisten. **Setiap hari pengobatan membunuh <InlineMath math="99\%" /> bakteri yang bisa dibunuh** dan tidak membunuh bakteri resisten, dan tidak ada bakteri yang membelah. Pasien berhenti setelah <InlineMath math="2" /> hari.
 
-<BlockMath math="\begin{aligned}
-\text{bisa dibunuh}&: 1\,000\,000\xrightarrow{\times0.01}10\,000\xrightarrow{\times0.01}100\\
-\text{resisten}&: 100\to100\to100
-\end{aligned}" />
+# Ditanyakan
 
-Setelah <InlineMath math="2" /> hari, <InlineMath math="100" /> dari <InlineMath math="200" /> bakteri yang hidup resisten, jadi <InlineMath math="\frac{100}{200}=50\%" />.
+Berapa persen bakteri yang masih hidup setelah <InlineMath math="2" /> hari yang resisten.
+
+# Penyelesaian
+
+Bayangkan kamu menyemprot halaman rumput dengan herbisida yang membunuh gulma biasa tetapi tidak membunuh satu jenis gulma yang tangguh. Setelah dua kali semprot, **jumlah gulma tangguh tidak bertambah**, tetapi gulma itu kini membentuk separuh dari yang tersisa, karena hampir semua di sekitarnya sudah mati.
+
+> Antibiotik menyeleksi bakteri resisten, karena antibiotik membunuh bakteri yang peka dan membiarkan bakteri resisten membentuk bagian yang makin besar dari bakteri yang hidup.
+
+## Mengikuti bakteri yang bisa dibunuh
+
+Setiap hari hanya menyisakan <InlineMath math="1\%" /> bakteri yang bisa dibunuh, dan perhitungan di bawah mengikutinya selama dua hari.
+
+<BlockMath math="\begin{aligned} N_{1} &= 1\,000\,000\times0{,}01 = 10\,000 \\ N_{2} &= 10\,000\times0{,}01 = 100 \end{aligned}" />
+
+Bakteri resisten tetap <InlineMath math="100" /> sepanjang waktu, jadi setelah dua hari **kedua kelompok sama besar**.
+
+## Mencari bagian bakteri resisten
+
+Bakteri yang hidup adalah jumlah kedua kelompok, dan bagian resisten adalah pecahannya dari jumlah itu.
+
+<BlockMath math="\begin{aligned} \text{yang hidup} &= 100 + 100 = 200 \\ \text{bagian resisten} &= \frac{100}{200}\times100\% = 50\% \end{aligned}" />
+
+Grafik di bawah mengikuti bagian bakteri resisten dari awal pengobatan sampai hari <InlineMath math="2" />.
 
 <Chart
   title={<>Bagian Bakteri Resisten Selama Pengobatan</>}
@@ -19,10 +38,14 @@ Setelah <InlineMath math="2" /> hari, <InlineMath math="100" /> dari <InlineMath
   description={<>Bagian bakteri resisten sekitar <InlineMath math="0{,}01" /> persen di awal, sekitar <InlineMath math="0{,}99" /> persen setelah satu hari, dan <InlineMath math="50" /> persen setelah dua hari, saat <InlineMath math="100" /> bakteri yang bisa dibunuh tersisa bersama <InlineMath math="100" /> bakteri resisten.</>}
 />
 
-Berhenti terlalu cepat meninggalkan populasi yang separuhnya bakteri resisten, dan bakteri itu bisa berkembang biak menjadi infeksi yang tidak bisa diobati antibiotik itu. Jadi, <InlineMath math="50\%" /> bakteri yang masih hidup resisten.
+Bagian itu naik dari sekitar <InlineMath math="0{,}01\%" /> ke <InlineMath math="50\%" /> dalam dua hari, jadi berhenti terlalu cepat menyisakan **infeksi yang separuhnya bakteri resisten**, yang bisa berkembang biak menjadi infeksi yang tidak bisa diobati antibiotik itu.
 
-# Kenapa pilihan lain salah
+## Kekeliruan soal bakteri resisten
 
-- <InlineMath math="0.01\%" /> adalah bagian **sebelum** pengobatan, <InlineMath math="\frac{100}{1\,000\,100}" />.
-- <InlineMath math="1\%" /> kira-kira bagian setelah satu hari, <InlineMath math="\frac{100}{10\,100}" />.
-- <InlineMath math="99\%" /> menganggap semua bakteri yang bisa dibunuh sudah mati, padahal <InlineMath math="100" /> di antaranya masih hidup setelah dua hari.
+- <InlineMath math="0{,}01\%" /> adalah bagian resisten **sebelum pengobatan dimulai**, saat <InlineMath math="100" /> bakteri resisten berada di antara lebih dari sejuta bakteri.
+- <InlineMath math="1\%" /> kira-kira bagian **setelah satu hari saja**, saat <InlineMath math="100" /> bakteri resisten berada bersama <InlineMath math="10\,000" /> bakteri yang bisa dibunuh.
+- <InlineMath math="99\%" /> menganggap hampir semua bakteri yang bisa dibunuh sudah mati, padahal **<InlineMath math="100" /> di antaranya masih hidup** setelah dua hari.
+
+# Jawaban
+
+**Sebanyak <InlineMath math="50\%" /> bakteri yang masih hidup resisten**, karena <InlineMath math="100" /> bakteri resisten tersisa bersama <InlineMath math="100" /> bakteri yang bisa dibunuh.

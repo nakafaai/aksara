@@ -1,25 +1,56 @@
-# Die Elektronen des Magnesiums legen die Ladung jedes Metallions fest, und die Masse legt das Metall fest
+# Gegeben
 
-Das Magnesium sind <InlineMath math="0{,}0150\text{ mol}" />, und **jedes Magnesiumatom gibt zwei Elektronen ab**, insgesamt <InlineMath math="0{,}0300\text{ mol}" />. Sie reduzieren <InlineMath math="0{,}0100\text{ mol}" /> Metallionen, also nimmt jedes Ion drei Elektronen auf und <InlineMath math="n=3" />. Die molare Masse des Metalls ist <InlineMath math="1{,}97\div0{,}0100=197" />, also Gold.
+**<InlineMath math="100\text{ cm}^3" /> Abfalllösung** enthalten Gold(III)-chlorid und Salzsäure. Überschüssiges Zinkpulver reagiert, bis nichts mehr passiert, drei Zinkatome auf zwei Gold(III)-Ionen und ein Zinkatom auf zwei Wasserstoffionen. Insgesamt **lösen sich <InlineMath math="1{,}30\text{ g}" /> Zink**, und **<InlineMath math="120\text{ cm}^3" /> Wasserstoff** werden bei Raumbedingungen aufgefangen. Das Volumen bleibt <InlineMath math="100\text{ cm}^3" />, Zn ist <InlineMath math="65" />, Au ist <InlineMath math="197" />, und das molare Volumen beträgt <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Stoffmengen bei der Rückgewinnung</>}
-  description={<>Die <InlineMath math="0{,}0150\text{ mol}" /> Magnesium geben <InlineMath math="0{,}0300\text{ mol}" /> Elektronen an <InlineMath math="0{,}0100\text{ mol}" /> Metallionen ab.</>}
-  bars="apart"
-  categories={["Magnesiumatome", "Elektronen", "Metallionen"]}
-  series={[
-    { label: "Stoffmenge", mark: "bar", values: [0.0150, 0.0300, 0.0100] },
-  ]}
-  valueLabel="Stoffmenge (mol)"
-/>
+# Gesucht
+
+Die Masse des zurückgewonnenen Golds, die Konzentration der Salzsäure im Abfall und die Konzentration der Zinkionen am Ende.
+
+# Lösung
+
+Denk an ein Portemonnaie, das zwei Rechnungen bezahlt. Kennst du **den Betrag einer Rechnung**, ging der Rest des Geldes an die andere. Das Zink bezahlt Säure und Gold, und der Wasserstoff ist die Quittung für die Säure.
+
+> Speist ein Stoff zwei Reaktionen, teilst du die Gesamtmenge mit einem Produkt auf, das nur zu einer der beiden gehört.
+
+## Der Wasserstoff misst die Säure
+
+Die <InlineMath math="120\text{ cm}^3" /> Gas sind <InlineMath math="5{,}00\times10^{-3}\text{ mol}" /> Wasserstoff, und **jedes Wasserstoffmolekül hat zwei Wasserstoffionen** und ein Zinkatom verbraucht. Die Rechnung unten teilt das Zink auf und liefert alle drei Größen.
 
 <BlockMath math="\begin{aligned}
-n&=\tfrac{2\times\tfrac{0{,}36}{24}}{0{,}0100}=\tfrac{0{,}0300}{0{,}0100}=3\\
-M&=\tfrac{1{,}97}{0{,}0100}=197\ (\text{Au})
+n(\text{H}^+)&=2\times\tfrac{120}{24\,000}=0{,}0100\text{ mol}\ \Rightarrow\ c(\text{HCl})=\tfrac{0{,}0100}{0{,}100}=0{,}100\text{ mol dm}^{-3}\\
+n(\text{Au})&=\tfrac{2}{3}\times(0{,}0200-0{,}00500)=0{,}0100\text{ mol}=1{,}97\text{ g},\quad c(\text{Zn}^{2+})=\tfrac{0{,}0200}{0{,}100}=0{,}200\text{ mol dm}^{-3}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Der Abfall enthielt <InlineMath math="0{,}0100\text{ mol}" /> Säure in <InlineMath math="0{,}100\text{ dm}^3" />, also **<InlineMath math="0{,}100\text{ mol dm}^{-3}" />**. Die übrigen <InlineMath math="0{,}0150\text{ mol}" /> Zink reduzierten Gold und lieferten <InlineMath math="0{,}0100\text{ mol}" /> oder <InlineMath math="1{,}97\text{ g}" /> Gold.
 
-- <InlineMath math="n=2" /> tauscht je Magnesiumatom ein Metallion. **Zähle Elektronen, nicht Atome**.
-- Die relative Atommasse von Platin ist <InlineMath math="195" />, doch die Daten ergeben <InlineMath math="197" />.
-- Platin bildet oft <InlineMath math="\text{Pt}^{4+}" />, doch die Elektronenbilanz gibt die Ladung <InlineMath math="+3" /> und die Masse <InlineMath math="197" />.
+## Wohin das Zink geht
+
+Das Diagramm teilt das gelöste Zink auf seine zwei Partner auf. Folge beiden Zweigen bis nach unten.
+
+<Mermaid
+  title={<>Wohin das Zink geht</>}
+  description={<>Der Wasserstoff legt den Anteil der Säure fest. Der Rest reduziert Gold, und beide Wege enden als Zinkionen.</>}
+  chart={`
+    flowchart TD
+      N0["1,30 g Zn: 0,0200 mol"]
+      N1["0,00500 mol Zn zu H⁺: 120 cm³ H₂"]
+      N2["0,0150 mol Zn zu Au³⁺: 0,0100 mol Au, 1,97 g"]
+      N3["0,0200 mol Zn²⁺ in 100 cm³"]
+      N0 --> N1
+      N0 --> N2
+      N1 --> N3
+      N2 --> N3
+  `}
+/>
+
+Drei Zinkatome geben sechs Elektronen ab, genau so viele, wie zwei Gold(III)-Ionen brauchen. Beide Zweige enden als Zinkionen, also zählt **jedes gelöste Zinkatom** in den <InlineMath math="0{,}200\text{ mol dm}^{-3}" /> am Ende mit, egal welchen Partner es traf.
+
+## Zeilen mit falsch aufgeteiltem Zink
+
+- Die Säure mit <InlineMath math="0{,}0500\text{ mol dm}^{-3}" /> zählt **ein Wasserstoffion je Wasserstoffmolekül** statt zwei.
+- Die Zeile mit <InlineMath math="3{,}94\text{ g}" /> gibt jedem gelösten Zinkatom ein eigenes Goldatom, doch ein Zinkatom trägt zwei Elektronen und ein Goldion braucht drei.
+- Die Zeile mit <InlineMath math="2{,}63\text{ g}" /> schickt das ganze Zink zum Gold und übersieht den Anteil der Säure.
+
+# Antwort
+
+Es werden **<InlineMath math="1{,}97\text{ g}" /> Gold** zurückgewonnen, der Abfall enthielt **Salzsäure mit <InlineMath math="0{,}100\text{ mol dm}^{-3}" />**, und die Zinkionenkonzentration am Ende beträgt **<InlineMath math="0{,}200\text{ mol dm}^{-3}" />**.

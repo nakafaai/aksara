@@ -1,6 +1,20 @@
-Bakterien sterben wegen des vollen Behälters nur dann, wenn **die Verdopplung mehr als <InlineMath math="960" /> Millionen Zellen ergibt**. Genau <InlineMath math="960" /> tötet noch keine Zelle. Der Plan: Verfolge die Population Stunde für Stunde, mit einer Ernte direkt nach der Verdopplung bei jedem <InlineMath math="t" />, das ein Vielfaches von <InlineMath math="3" /> ist.
+# Gegeben
 
-# Die ersten drei Zyklen
+- **Die Anfangspopulation** bei <InlineMath math="t=0" /> beträgt <InlineMath math="30" /> Millionen Zellen und verdoppelt sich jede Stunde.
+- **Die Kapazität des Behälters** liegt bei höchstens <InlineMath math="960" /> Millionen Zellen, jeder Überschuss stirbt ab.
+- **Regelmäßige Ernte**: Zu jedem <InlineMath math="t=3, 6, 9, \ldots" /> direkt nach der Verdopplung werden <InlineMath math="200" /> Millionen Zellen entnommen.
+
+# Gesucht
+
+Zu welchem Zeitpunkt sterben erstmals Bakterien wegen des vollen Behälters?
+
+# Lösung
+
+> Genau neunhundertsechzig Millionen Zellen zu erreichen tötet noch nichts, sodass das erste Überlaufen erst eine Stunde später eintritt, wenn die Verdopplung die Grenze überschreitet.
+
+Bakterien sterben wegen des vollen Behälters nur dann, wenn **die Verdopplung mehr als <InlineMath math="960" /> Millionen Zellen ergibt**. Genau <InlineMath math="960" /> tötet noch keine Zelle. Verfolge die Population Stunde für Stunde, mit einer Ernte direkt nach der Verdopplung bei jedem <InlineMath math="t" />, das ein Vielfaches von <InlineMath math="3" /> ist.
+
+## Die ersten drei Zyklen
 
 Starte bei <InlineMath math="30" />. In einer Erntestunde **kommt zuerst die Verdopplung und dann die Ernte**.
 
@@ -12,7 +26,7 @@ t=7,8,9 &: \ 120\to240\to480\to960, \ 960-200=760
 
 Jede Ernte nimmt <InlineMath math="200" />, weil in diesem Moment mehr als <InlineMath math="200" /> Zellen da sind, die Kultur erlischt also nicht.
 
-# Wann der Behälter zum ersten Mal überläuft
+## Wann der Behälter zum ersten Mal überläuft
 
 Bei <InlineMath math="t=9" /> füllt die Verdopplung <InlineMath math="480\to960" /> den Behälter genau. **Genau voll heißt noch nicht übergelaufen**, es stirbt also noch keine Zelle, und die Ernte senkt die Zahl dann auf <InlineMath math="760" />.
 
@@ -32,7 +46,9 @@ Das Diagramm zeigt das Ergebnis jeder stündlichen Verdopplung, bevor Kapazität
   valueLabel="Bakterien (Millionen Zellen)"
 />
 
-# Warum die anderen Antworten falsch sind
+Der Überstand über der Linie bei <InlineMath math="t=10" /> zeigt die <InlineMath math="560" /> Millionen Zellen, die bei diesem ersten Überlaufen absterben.
+
+## Warum die anderen Antworten falsch sind
 
 Jede andere Antwort **vergisst die Ernte, liest die Grenze falsch oder dreht die Reihenfolge um**.
 
@@ -41,4 +57,6 @@ Jede andere Antwort **vergisst die Ernte, liest die Grenze falsch oder dreht die
 - <InlineMath math="t=9" /> entsteht, wenn ein genau voller Behälter schon als übergelaufen gilt.
 - Die Antwort, dass nie Bakterien sterben, entsteht, wenn vor der Verdopplung geerntet wird. Bei <InlineMath math="t=3" /> wären es dann erst <InlineMath math="120" />, also höchstens <InlineMath math="200" />, alles würde genommen und die Kultur wäre sofort erloschen.
 
-Bakterien sterben also zum ersten Mal wegen des vollen Behälters bei <InlineMath math="t=10" />.
+# Antwort
+
+**Bakterien sterben erstmals wegen des vollen Behälters bei <InlineMath math="t=10" />**.

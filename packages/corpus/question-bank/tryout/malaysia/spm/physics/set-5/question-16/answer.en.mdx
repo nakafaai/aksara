@@ -1,6 +1,30 @@
-# Add up each person’s delays, radio and sound, then compare
+# Given
 
-The wavelength is <InlineMath math="3.0 \times 10^8 \div 98.0 \times 10^6 = 3.06" /> m. The presenter hears the pip after the sound crosses <InlineMath math="10" /> m: <InlineMath math="10 \div 340 = 29.4" /> ms.
+- The moment the pip is broadcast, the studio loudspeaker plays it to a presenter standing <InlineMath math="10\text{ m}" /> away.
+- The listener is <InlineMath math="30\text{ km}" /> from the transmitter and hears the pip from a radio <InlineMath math="2.0\text{ m}" /> from her ear.
+- Radio waves travel at <InlineMath math="3.0\times10^8\text{ m s}^{-1}" /> and **sound at only <InlineMath math="340\text{ m s}^{-1}" />**.
+
+# Asked
+
+Who hears the pip first and by about how much, and how far from the loudspeaker the presenter would have to stand to hear it at the same moment as the listener.
+
+# Solution
+
+A text message reaches a friend across town almost at once, but a shout across a hall takes a noticeable moment. Here the radio wave plays the text message and the sound in the air plays the shout, so **metres of air count for more** than kilometres of radio path.
+
+> Each person's delay is the sum of the travel times along their own path. Radio waves cross kilometres in microseconds, while sound needs milliseconds for every few metres.
+
+## Delay for each person
+
+Divide each distance by its speed. The presenter has only a sound path, while the listener has a radio path followed by a short sound path.
+
+<BlockMath math="\begin{aligned}
+t_{\text{presenter}} &= \frac{10}{340}=29.4\times10^{-3}\text{ s}=29.4\text{ ms}\\
+t_{\text{radio}} &= \frac{30\,000}{3.0\times10^8}=1.0\times10^{-4}\text{ s}=0.10\text{ ms}\\
+t_{\text{listener}} &= 0.10+\frac{2.0}{340}\times10^3=0.10+5.88=5.98\text{ ms}
+\end{aligned}" />
+
+The chart sets the two totals side by side. Compare the tall bar of the presenter with the short bar of the listener.
 
 <Chart
   title={<>Radio Is Fast, Sound Is Slow</>}
@@ -13,12 +37,26 @@ The wavelength is <InlineMath math="3.0 \times 10^8 \div 98.0 \times 10^6 = 3.06
   description={<>The presenter waits for sound to cross ten metres of air, while the distant listener waits a tenth of a millisecond for the radio wave and then for sound to cross only two metres.</>}
 />
 
-The listener waits <InlineMath math="30\,000 \div 3.0 \times 10^8 = 0.10" /> ms for the radio wave, then <InlineMath math="2.0 \div 340 = 5.9" /> ms for the sound, <InlineMath math="6.0" /> ms in all. She hears it **first**, by about <InlineMath math="23" /> ms, even though she is thirty kilometres away.
+The listener hears the pip **first**, even though she is thirty kilometres away.
 
-**Hearing it together**: the listener’s total delay is <InlineMath math="6.0" /> ms, and sound covers <InlineMath math="340 \times 6.0 \times 10^{-3} = 2.0" /> m in that time, so the presenter would have to stand about <InlineMath math="2.0" /> m from the loudspeaker, **as close as the listener sits to her radio**.
+<BlockMath math="\Delta t = 29.4-5.98=23.4\text{ ms}" />
 
-# Why the other options are wrong
+The frequency of <InlineMath math="98.0\text{ MHz}" /> changes neither delay, because every radio wave travels at the same speed.
 
-- The presenter first counts only the **radio delay** and forgets the sound in the studio.
-- About <InlineMath math="7.8\text{ m}" /> is how much **closer** the presenter must move, not the distance from the loudspeaker.
-- About <InlineMath math="29\text{ ms}" /> ignores the <InlineMath math="2.0" /> m of **air between the radio and the listener**.
+## Distance for hearing it together
+
+The presenter must hear the pip after the same <InlineMath math="5.98\text{ ms}" />. In that time sound covers **only about two metres**.
+
+<BlockMath math="d = 340\times5.98\times10^{-3}=2.03\text{ m}" />
+
+That is about <InlineMath math="2.0\text{ m}" />, almost exactly as close as the listener sits to her radio.
+
+## Choices that drop one of the paths
+
+- The presenter first by about <InlineMath math="0.1\text{ ms}" /> with <InlineMath math="0.03\text{ m}" /> counts only the **radio delay** and treats both sound paths as instant.
+- About <InlineMath math="29\text{ ms}" /> with <InlineMath math="0.03\text{ m}" /> ignores the <InlineMath math="2.0\text{ m}" /> of **air between the radio and the listener**.
+- About <InlineMath math="7.8\text{ m}" /> is roughly how much **closer** the presenter must move, not the distance from the loudspeaker.
+
+# Answer
+
+The **listener hears the pip first, by about <InlineMath math="23\text{ ms}" />**, and the presenter would have to stand **about <InlineMath math="2.0\text{ m}" /> from the loudspeaker** to hear it at the same moment.

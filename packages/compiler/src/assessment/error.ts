@@ -1,3 +1,4 @@
+import { LocalIdSchema } from "@nakafa/aksara-contracts/assessment/identity";
 import {
   ContentKeySchema,
   CorpusSourcePathSchema,
@@ -11,10 +12,11 @@ import { Schema } from "effect";
  * absolute HTTPS address, `math` an empty formula, `props` the props of a
  * figure that its catalog schema refuses, `answer` a figure that shows answer
  * state where a learner reads before answering, `placement` a block where only
- * text may sit or text where only blocks may sit, and `document` a document
- * that its contract refuses as a whole.
+ * text may sit or text where only blocks may sit, `stack` a bare formula
+ * directly after another instead of both inside one MathContainer, and
+ * `document` a document that its contract refuses as a whole.
  */
-export const AssessmentSourceReasonSchema = Schema.Literals([
+const AssessmentSourceReasonSchema = Schema.Literals([
   "answer",
   "document",
   "element",
@@ -23,8 +25,9 @@ export const AssessmentSourceReasonSchema = Schema.Literals([
   "math",
   "placement",
   "props",
+  "stack",
 ]);
-export type AssessmentSourceReason = typeof AssessmentSourceReasonSchema.Type;
+type AssessmentSourceReason = typeof AssessmentSourceReasonSchema.Type;
 
 /** One authored element cannot become part of an Assessment Document. */
 export class AssessmentSourceError extends Schema.TaggedError<
@@ -46,13 +49,29 @@ export const AssessmentSiteSchema = Schema.Struct({
 export type AssessmentSite = typeof AssessmentSiteSchema.Type;
 
 /**
- * A document being converted, and whether its figures may show answer state:
- * `shown` in an explanation, `hidden` in a prompt, a reading, or an option
- * label, which a learner reads before answering.
+ * One field that a prompt places with `<Field part="a" />`: the label of the
+ * part it answers, the interaction it places, and whether that interaction
+ * may sit inside a line of text, as a text, number, or math entry may. Every
+ * field may also sit as a block of its own.
  */
-export const BlockSiteSchema = Schema.Struct({
+const FieldSchema = Schema.Struct({
+  inline: Schema.Boolean,
+  interaction: LocalIdSchema,
+  part: Schema.String.check(Schema.isNonEmpty()),
+});
+export type Field = typeof FieldSchema.Type;
+
+/**
+ * A document being converted, whether its figures may show answer state, and
+ * the fields it may place. Figures show answer state in an explanation
+ * (`shown`) and never in a prompt, a reading, or an option label (`hidden`),
+ * which a learner reads before answering. Only the prompt of an item with
+ * parts places fields.
+ */
+const BlockSiteSchema = Schema.Struct({
   ...AssessmentSiteSchema.fields,
   answers: Schema.Literals(["hidden", "shown"]),
+  fields: Schema.Array(FieldSchema),
 });
 export type BlockSite = typeof BlockSiteSchema.Type;
 

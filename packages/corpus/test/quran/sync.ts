@@ -100,7 +100,7 @@ export function sourceClient(
         Effect.andThen(Effect.never)
       );
     }
-    const bytes = Option.getOrUndefined(HashMap.get(sources, request.url));
+    const bytes = sources.pipe(HashMap.get(request.url), Option.getOrUndefined);
     if (bytes === undefined) {
       return Effect.die(`Unexpected source request: ${request.url}`);
     }
@@ -131,7 +131,7 @@ export function replaceQuranSyncSource(
   return HashMap.set(sources, url, bytes);
 }
 
-export interface QuranSyncTestOptions {
+interface QuranSyncTestOptions {
   /** Overrides one filesystem operation for typed failure coverage. */
   readonly configureFileSystem?: (
     fileSystem: FileSystem.FileSystem

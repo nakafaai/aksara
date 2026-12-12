@@ -1,0 +1,144 @@
+export const metadata = {
+  title: "Total Internal Reflection",
+  description:
+    "The critical angle and total internal reflection from glass, water and diamond, a light beam trapped in a glass block, and uses in optical fibres, periscopes and mirages.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Light and Optics",
+};
+
+## From Dense to Less Dense
+
+When light goes from a denser medium into a less dense one, it speeds up and bends away from the normal, so the angle of refraction is always **larger than the angle of incidence**. As the angle of incidence grows, the refracted ray swings closer and closer to the surface.
+
+Some light is always reflected back at the boundary as well. While the refracted ray is still escaping, this reflected part is weak. A laser beam leaving a glass block at a steep angle shows both rays at once, a bright refracted beam outside and a faint reflected beam inside.
+
+## The Critical Angle
+
+At the **critical angle** <InlineMath math="c" />, the refracted ray grazes along the surface at <InlineMath math="90^\circ" />. Beyond it no light escapes at all and the boundary reflects every ray back, which is **total internal reflection**.
+
+<BlockMath math="\sin c = \frac{1}{n}" />
+
+Total internal reflection only happens from high index to low index, never when light enters glass from air. For glass with <InlineMath math="n = 1.5" />, the critical angle is <InlineMath math="41.8^\circ" />. Push the angle past it in the model below.
+
+<MathVisual
+  title={<>From Glass into Air past the Critical Angle</>}
+  description={
+    <>
+      The ray starts inside glass of index <InlineMath math="1.5" />. The blue
+      ray refracts into air, while the teal ray reflects back into the glass.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 4.5 }, y: { min: -4.5, max: 4.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 0, max: 80, value: 30, step: 1, label: "i" },
+    ],
+    objects: [
+      { id: "surface", kind: "segment", appearance: "reference", from: { x: -4.5, y: 0 }, to: { x: 4.5, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 0, y: -4.5 }, to: { x: 0, y: 4.5 } },
+      { id: "incident", kind: "path", appearance: "warning", points: [{ x: "-4sin(i pi/180)", y: "-4cos(i pi/180)" }, { x: "0", y: "0" }] },
+      { id: "reflected", kind: "path", appearance: "secondary", points: [{ x: "0", y: "0" }, { x: "4sin(i pi/180)", y: "-4cos(i pi/180)" }] },
+      { id: "refracted", kind: "path", appearance: "primary", points: [{ x: "0", y: "0" }, { x: "4min(1, 1.5sin(i pi/180))", y: "4sqrt(1 - min(1, 1.5sin(i pi/180))^2)" }] },
+    ],
+    labels: [
+      { key: "air", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "above" },
+      { key: "glass", objectId: "surface", at: { x: -3.5, y: 0 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "critical", formula: "asin(1/1.5) 180/pi" },
+      { key: "out", formula: "asin(min(1, 1.5sin(i pi/180))) 180/pi" },
+    ],
+  }}
+  labels={{
+    i: <>Angle of incidence <InlineMath math="i" /> in degrees</>,
+    air: <>Air</>,
+    glass: <>Glass</>,
+    critical: <>Critical angle <InlineMath math="c" /></>,
+    out: <>Angle of refraction in air</>,
+  }}
+/>
+
+A high refractive index yields a small critical angle, trapping light easily and giving diamonds their **bright sparkle**. Compare three materials side by side.
+
+<Chart
+  title={<>Critical Angles of Three Materials</>}
+  bars="apart"
+  categories={["Water", "Glass", "Diamond"]}
+  series={[
+    {
+      label: "Critical angle (°)",
+      mark: "bar",
+      values: [(Math.asin(1 / 1.33) * 180) / Math.PI, (Math.asin(1 / 1.5) * 180) / Math.PI, (Math.asin(1 / 2.42) * 180) / Math.PI],
+    },
+  ]}
+  valueLabel="Critical angle (°)"
+  description={
+    <>
+      From <InlineMath math="\sin c = 1/n" />: water{" "}
+      <InlineMath math="48.8^\circ" />, glass <InlineMath math="41.8^\circ" />,
+      and diamond <InlineMath math="24.4^\circ" />.
+    </>
+  }
+/>
+
+Water has the largest critical angle of the three. A ray inside water that meets the surface at <InlineMath math="60^\circ" /> is beyond <InlineMath math="48.8^\circ" />, so it is totally reflected back into the water.
+
+## Trapped in a Glass Block
+
+Now aim a laser into the top face of a rectangular glass brick. Because the top and side faces are perpendicular, the refracted beam heads straight into the **side wall**.
+
+> Because the top and side faces of a glass block meet at right angles, the angle of incidence at the side wall is always ninety degrees minus the first angle of refraction.
+
+<GlassBlockLab
+  title={<>A Ray Trapped Inside a Glass Block</>}
+  description={
+    <>
+      A beam strikes the top face of a glass block with refractive index{" "}
+      <InlineMath math="1.50" /> and heads towards its side face.
+    </>
+  }
+  labels={{
+    critical: <>Critical angle <InlineMath math="c" /></>,
+    incidence: <>Angle of incidence <InlineMath math="i" /></>,
+    incidenceName: "Angle of incidence",
+    next: <>Angle at the side face</>,
+    outcome: <>At the side face</>,
+    reflected: <>Total internal reflection</>,
+    refracted: <>Leaves the glass</>,
+    refraction: <>Angle of refraction <InlineMath math="r" /></>,
+    viewLabel: "A ray passing through a glass block",
+  }}
+  incidence={60}
+  index={1.5}
+/>
+
+At <InlineMath math="n = 1.50" />, the side-face angle always beats <InlineMath math="41.8^\circ" />, so **the beam reflects completely back inside the glass**, whatever angle you choose at the top.
+
+Check the default setting. A ray entering the top at <InlineMath math="60^\circ" /> refracts to <InlineMath math="35.3^\circ" />, so it meets the side wall at <InlineMath math="54.7^\circ" />.
+
+<BlockMath math="\sin r = \frac{\sin 60^\circ}{1.5} = 0.577, \qquad 90^\circ - 35.3^\circ = 54.7^\circ" />
+
+That side angle is well above the critical angle, so the ray stays trapped.
+
+## Using Total Reflection
+
+Total internal reflection loses almost no light, so it often beats a silvered mirror. Engineers use it wherever light must be **guided or turned** without fading.
+
+### Optical Fibres
+
+An **optical fibre** is a thin strand of very pure glass. Light entering one end strikes the wall beyond the critical angle again and again, so it zigzags along the fibre even around gentle bends.
+
+Each fibre has a glass core wrapped in cladding of lower refractive index, so the reflections happen at the core boundary and scratches on the outside leak no light. Fibres carry internet data across oceans and let doctors look inside the body with an endoscope.
+
+### Prism Periscopes
+
+A right-angled glass prism turns a ray through <InlineMath math="90^\circ" /> because the ray meets the long face at <InlineMath math="45^\circ" />, which is larger than the critical angle of glass. Two such prisms in a tube make a **prism periscope**, which gives a brighter image than one built with mirrors.
+
+### Mirages
+
+On a hot day, the air just above a road is hotter and less dense than the air higher up. Light from the sky bends more and more as it passes down through the layers, until it is **totally reflected** upward.
+
+Your eye sees the sky below the horizon, and your brain takes it for a pool of water on the road.

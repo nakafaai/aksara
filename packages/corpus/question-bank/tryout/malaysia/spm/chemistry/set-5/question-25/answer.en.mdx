@@ -1,26 +1,64 @@
-# Average the oxidation number over the sulfur atoms, then use the two-to-one ratio
+# Given
 
-The oxygen atoms and the charge fix the total for the sulfur atoms, and **dividing by the number of sulfur atoms gives an average**, which need not be a whole number. Iodine is reduced from <InlineMath math="0" /> to <InlineMath math="-1" />, and two thiosulfate ions react with each iodine molecule.
+An etching bath holds **<InlineMath math="2.00\text{ dm}^3" /> of <InlineMath math="0.500\text{ mol dm}^{-3}" /> iron(III) chloride**, kept acidic with hydrochloric acid. Each copper atom reacts with two iron(III) ions. After **<InlineMath math="12.8\text{ g}" /> of copper** is etched, **<InlineMath math="2.00\text{ mol dm}^{-3}" /> hydrogen peroxide** oxidises every iron(II) ion back, using one peroxide molecule and two hydrogen ions per two iron(II) ions. The volume stays constant and Cu is <InlineMath math="64" />.
 
-<Chart
-  title={<>Oxidation numbers before and after</>}
-  description={<>Sulfur averages <InlineMath math="+2" /> in thiosulfate and <InlineMath math="+2.5" /> in tetrathionate. Iodine goes from <InlineMath math="0" /> to <InlineMath math="-1" />.</>}
-  bars="apart"
-  categories={["S₂O₃²⁻", "S₄O₆²⁻", "I₂", "I⁻"]}
-  series={[
-    { label: "Oxidation number", mark: "bar", values: [2, 2.5, 0, -1] },
-  ]}
-  valueLabel="Oxidation number"
-/>
+# Asked
+
+The iron(III) concentration just before regeneration, the volume of hydrogen peroxide solution needed, and the fall in hydrogen ion concentration.
+
+# Solution
+
+Think of a rechargeable torch. Using it **drains the charge**, and plugging it in restores it, but the electricity for recharging is spent each time. Etching drains the iron(III), the peroxide recharges it, and the acid is what gets spent.
+
+> Each equation has its own mole ratio, so carry the iron(II) count from the etching step into the regeneration step instead of reusing the copper count.
+
+## Etching uses two iron ions per copper atom
+
+The fresh bath has <InlineMath math="1.00\text{ mol}" /> of iron(III) ions and the copper is <InlineMath math="0.200\text{ mol}" />. A copper atom gives up two electrons, but **each iron(III) ion accepts only one**, so the etching uses <InlineMath math="0.400\text{ mol}" /> of iron(III).
 
 <BlockMath math="\begin{aligned}
-\text{S}_2\text{O}_3^{2-}&:\ 2x-6=-2\Rightarrow x=+2\\
-\text{S}_4\text{O}_6^{2-}&:\ 4x-12=-2\Rightarrow x=+2.5\\
-n(\text{I}_2)&=\tfrac{0.0200\times0.10}{2}=0.0010\text{ mol}\Rightarrow\tfrac{0.0010}{0.0250}=0.040\text{ mol dm}^{-3}
+n(\text{Fe}^{3+})\text{ left}&=1.00-2\times0.200=0.600\text{ mol}\\
+c(\text{Fe}^{3+})&=\tfrac{0.600}{2.00}=0.300\text{ mol dm}^{-3}
 \end{aligned}" />
 
-# Why the other options are wrong
+The chart tracks the metal ions in the bath at each stage. Follow the iron(III) bar down and back up.
 
-- <InlineMath math="0.080\text{ mol dm}^{-3}" /> reacts one thiosulfate ion with each iodine molecule.
-- <InlineMath math="+4" /> to <InlineMath math="+5" /> gives all the sulfur's charge to one atom. **Share the total over the two or four sulfur atoms**.
-- <InlineMath math="0.020\text{ mol dm}^{-3}" /> halves the iodine twice, as if four thiosulfate ions took each molecule.
+<Chart
+  title={<>Metal ions in the bath</>}
+  description={<>Amounts of iron(III), iron(II) and copper(II) ions in the fresh bath, after the copper is etched, and after the peroxide. The peroxide brings the iron(III) back, but the copper(II) stays.</>}
+  bars="apart"
+  categories={["Fresh bath", "After etching", "After peroxide"]}
+  series={[
+    { label: "Iron(III) ions", mark: "bar", values: [1.0, 0.6, 1.0] },
+    { label: "Iron(II) ions", mark: "bar", values: [0, 0.4, 0] },
+    { label: "Copper(II) ions", mark: "bar", values: [0, 0.2, 0.2] },
+  ]}
+  valueLabel="Amount (mol)"
+/>
+
+After etching, the bath holds <InlineMath math="0.600\text{ mol}" /> of iron(III), which is **<InlineMath math="0.300\text{ mol dm}^{-3}" />**, and <InlineMath math="0.400\text{ mol}" /> of iron(II) waiting to be oxidised. The copper(II) ions stay in the bath after the peroxide.
+
+## One peroxide molecule for two iron ions
+
+A peroxide molecule accepts two electrons, so it takes **one electron from each of two iron(II) ions**. The working below turns the iron(II) into the volume of peroxide solution.
+
+<BlockMath math="\begin{aligned}
+n(\text{H}_2\text{O}_2)&=\tfrac{0.400}{2}=0.200\text{ mol}\\
+V&=\tfrac{0.200}{2.00}=0.100\text{ dm}^3=100\text{ cm}^3
+\end{aligned}" />
+
+The bath needs **<InlineMath math="100\text{ cm}^3" />** of the peroxide solution.
+
+## The acid is a reactant too
+
+The regeneration equation spends two hydrogen ions for every two iron(II) ions, which is **one hydrogen ion per iron(II) ion**. That is <InlineMath math="0.400\text{ mol}" /> of hydrogen ions spread over <InlineMath math="2.00\text{ dm}^3" />, so the hydrogen ion concentration falls by <InlineMath math="0.200\text{ mol dm}^{-3}" />.
+
+## Rows that misread a mole ratio
+
+- The <InlineMath math="0.400\text{ mol dm}^{-3}" /> row swaps **one iron(III) ion per copper atom**, which also halves the peroxide and the acid after it.
+- The <InlineMath math="200\text{ cm}^3" /> row gives every iron(II) ion its own peroxide molecule.
+- A fall of <InlineMath math="0.400\text{ mol dm}^{-3}" /> reads the two hydrogen ions as two for each iron(II) ion.
+
+# Answer
+
+The iron(III) concentration before regeneration is **<InlineMath math="0.300\text{ mol dm}^{-3}" />**, **<InlineMath math="100\text{ cm}^3" /> of hydrogen peroxide solution** is needed, and the hydrogen ion concentration falls by **<InlineMath math="0.200\text{ mol dm}^{-3}" />**.

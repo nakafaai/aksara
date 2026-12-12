@@ -1,6 +1,34 @@
-# Only the pressure difference pushes on the window, so invert the force limit to find the outside pressure
+# Given
 
-The cabin air pushes out and the outside air pushes in, so the window feels the **pressure difference**, <InlineMath math="55" /> kPa, outwards. The net force is <InlineMath math="55\,000 \times 0.060 = 3300" /> N.
+The cabin is kept at <InlineMath math="80\text{ kPa}" />, and while cruising the outside air is at <InlineMath math="25\text{ kPa}" />. The window has an area of <InlineMath math="0.060\text{ m}^2" /> and **withstands a net force of at most <InlineMath math="4.0\text{ kN}" />**.
+
+The outside pressure is <InlineMath math="100\text{ kPa}" /> at sea level and **halves for every <InlineMath math="5.5\text{ km}" /> of height**. With the height <InlineMath math="h" /> in kilometres, that rule reads as follows.
+
+<BlockMath math="p_{\text{out}}=100\times\left(\tfrac{1}{2}\right)^{h/5.5}\text{ kPa}" />
+
+The second case lowers the cabin pressure to <InlineMath math="75\text{ kPa}" />.
+
+# Asked
+
+The greatest height the aircraft can reach before the window reaches its limit with the cabin at <InlineMath math="80\text{ kPa}" />, and the greatest height with the cabin at <InlineMath math="75\text{ kPa}" />.
+
+# Solution
+
+A sealed packet of crisps puffs up on a mountain road, because the air inside pushes out harder than the thin air outside pushes in. **The window feels the same push**, and it grows as the aircraft climbs into thinner air.
+
+> The window feels only the difference between the cabin pressure and the outside pressure, so a lower cabin pressure lets the aircraft climb higher before the window reaches its limit.
+
+## Force on the window while cruising
+
+The cabin air pushes out and the outside air pushes in, so **the net force comes from the pressure difference** times the area of the window.
+
+<BlockMath math="\begin{aligned}
+F&=(p_{\text{in}}-p_{\text{out}})A\\
+&=(80\,000-25\,000)(0.060)\\
+&=3300\text{ N}
+\end{aligned}" />
+
+The chart below plots this net outward force for a cabin at <InlineMath math="80\text{ kPa}" /> as the outside pressure falls. Look for the outside pressure at which the line reaches <InlineMath math="4.0\text{ kN}" />.
 
 <Chart
   title={<>Thinner Air Outside Pushes the Window Harder Outwards</>}
@@ -12,14 +40,50 @@ The cabin air pushes out and the outside air pushes in, so the window feels the 
   description={<>With the cabin held steady, the net outward force on the window grows as the outside pressure falls, and it reaches the design limit at about thirteen kilopascals.</>}
 />
 
-The window can take <InlineMath math="4000 \div 0.060 = 66\,700" /> Pa of difference. With <InlineMath math="80" /> kPa inside, the outside must stay **at least** <InlineMath math="80 - 66.7 = 13" /> kPa.
+The force grows as the outside air thins and **reaches the limit at about <InlineMath math="13\text{ kPa}" /> outside**, so the cruising force of <InlineMath math="3.3\text{ kN}" /> is still safe.
 
-**How high that is**: the outside pressure may fall by a factor of <InlineMath math="100 \div 13.3 = 7.5" />, just under <InlineMath math="2^3 = 8" />, so just under **three halvings**: <InlineMath math="2.9 \times 5.5 = 16" /> km.
+## Lowest safe outside pressure
 
-**A lower cabin pressure**: the window still takes at most <InlineMath math="66.7" /> kPa of difference, so the outside may fall to <InlineMath math="75 - 66.7 = 8.3" /> kPa. That is a factor of <InlineMath math="12" />, about <InlineMath math="3.6" /> halvings, or <InlineMath math="3.6 \times 5.5 = 20" /> km, **higher than before**.
+Turn the force limit into the largest pressure difference the window can take. **The outside pressure may fall only until the difference reaches that value**.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+\Delta p_{\max}&=\frac{F_{\max}}{A}=\frac{4000}{0.060}=66\,667\text{ Pa}=66.67\text{ kPa}\\
+p_{\text{out}}&=80-66.67=13.33\text{ kPa}
+\end{aligned}" />
 
-- Still <InlineMath math="16\text{ km}" /> ignores that the window responds to the **difference** in pressure, not to the outside pressure alone.
-- <InlineMath math="13\text{ km}" /> adds the drop in cabin pressure to the outside limit, but a lower cabin pressure **lowers** the outside limit.
-- <InlineMath math="41\text{ km}" /> and <InlineMath math="66\text{ km}" /> count each factor as that many halvings, but each halving **divides by two**.
+With the cabin at <InlineMath math="80\text{ kPa}" />, the outside pressure must stay **at least <InlineMath math="13.33\text{ kPa}" />**.
+
+## Height with the cabin at its usual pressure
+
+Each <InlineMath math="5.5\text{ km}" /> halves the outside pressure, so count **how many halvings** <InlineMath math="n" /> bring <InlineMath math="100\text{ kPa}" /> down to <InlineMath math="13.33\text{ kPa}" />.
+
+<BlockMath math="\begin{aligned}
+2^{n}&=\frac{100}{13.33}=7.50\\
+n&=\frac{\log7.50}{\log2}=2.91\\
+h&=(2.91)(5.5)=16.0\text{ km}
+\end{aligned}" />
+
+Just under three halvings, so the aircraft can climb to **about <InlineMath math="16\text{ km}" />** before the window reaches its limit.
+
+## Height with the lower cabin pressure
+
+The window still takes the same largest difference of <InlineMath math="66.67\text{ kPa}" />. With only <InlineMath math="75\text{ kPa}" /> inside, **the outside pressure may fall further** before that difference is reached.
+
+<BlockMath math="\begin{aligned}
+p_{\text{out}}&=75-66.67=8.33\text{ kPa}\\
+2^{n}&=\frac{100}{8.33}=12.0\\
+n&=\frac{\log12.0}{\log2}=3.58\\
+h&=(3.58)(5.5)=19.7\text{ km}\approx20\text{ km}
+\end{aligned}" />
+
+Lowering the cabin pressure by <InlineMath math="5\text{ kPa}" /> raises the ceiling **from about <InlineMath math="16\text{ km}" /> to about <InlineMath math="20\text{ km}" />**.
+
+## Slips with the pressure difference
+
+- Still about <InlineMath math="16\text{ km}" /> ignores that the window responds to **the difference in pressure**, not to the outside pressure alone.
+- About <InlineMath math="13\text{ km}" /> raises the outside limit by the <InlineMath math="5\text{ kPa}" /> cut, but a lower cabin pressure **lets the outside pressure fall further**.
+- About <InlineMath math="41\text{ km}" /> then <InlineMath math="66\text{ km}" /> multiplies the pressure ratios <InlineMath math="7.5" /> and <InlineMath math="12" /> by <InlineMath math="5.5\text{ km}" />, but each <InlineMath math="5.5\text{ km}" /> **only halves the pressure once**.
+
+# Answer
+
+The aircraft can fly **up to about <InlineMath math="16\text{ km}" /> with the cabin at <InlineMath math="80\text{ kPa}" />, and up to about <InlineMath math="20\text{ km}" /> with the cabin at <InlineMath math="75\text{ kPa}" />**.

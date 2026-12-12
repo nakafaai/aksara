@@ -29,7 +29,7 @@ export const reviewedHoldReleases: Readonly<Record<string, readonly string[]>> =
   );
 
 /** The releases that Bun lists for every routine declaration in the approved manifest. */
-export const reviewedReleases: Readonly<Record<string, readonly string[]>> = {
+const reviewedReleases: Readonly<Record<string, readonly string[]>> = {
   esbuild: ["0.28.2"],
   "source-map-js": ["1.2.2"],
   yaml: ["2.9.1"],
@@ -57,7 +57,7 @@ export function makeRunner(
       return Effect.succeed(update);
     }
     const spec = Option.getOrThrow(Arr.get(args, 1));
-    return Effect.succeed(Option.getOrThrow(Rec.get(answers, spec)));
+    return Rec.get(answers, spec).pipe(Option.getOrThrow, Effect.succeed);
   };
 }
 

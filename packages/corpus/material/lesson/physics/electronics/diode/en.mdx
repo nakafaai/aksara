@@ -1,0 +1,114 @@
+export const metadata = {
+  title: "Semiconductor Diodes and Rectification",
+  description:
+    "See how doping makes n-type and p-type silicon, why a diode conducts one way, and how a diode bridge and a capacitor turn alternating current into direct current.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electronics",
+};
+
+## Doping Pure Silicon
+
+A **diode** is a component that lets current flow one way only. It's made from silicon with two differently treated halves. Pure silicon conducts poorly, so makers add tiny amounts of other atoms, a process called **doping**, to give it charge carriers.
+
+Adding phosphorus gives **n-type silicon**, where extra free electrons carry the current. Adding boron gives **p-type silicon**, where missing electrons, called **holes**, act as positive carriers. The current against voltage graph and the rectifier bench further down show what one-way conduction does in a circuit.
+
+A common mistake is to think n-type silicon is negatively charged. Each phosphorus atom brings one extra electron but also one extra proton in its nucleus, so **both doped crystals stay neutral overall**. The names describe the majority carriers, not the charge of the crystal.
+
+## Where Two Halves Meet
+
+Join p-type and n-type silicon and the free electrons near the boundary fill the nearby holes. That leaves a thin region with no free carriers, the **depletion layer**, which acts like a barrier. Which way the battery pushes decides whether the barrier shrinks or grows.
+
+### Forward Bias Conducts
+
+Connect the p side to the positive terminal and the barrier shrinks. Almost nothing flows at first, then the current shoots up once a silicon diode reaches about <InlineMath math="0.7\text{ V}" />. Slide the forward voltage and watch where the curve takes off.
+
+<MathVisual
+  title={<>Current Curve of a Silicon Diode in Forward Bias</>}
+  description={
+    <>
+      Diode model <InlineMath math="I = 0.0001\,e^{V/0.05}" /> in mA. At{" "}
+      <InlineMath math="0.4\text{ V}" /> current stays below{" "}
+      <InlineMath math="0.3\text{ mA}" />, and by{" "}
+      <InlineMath math="0.7\text{ V}" /> it passes <InlineMath math="100\text{ mA}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.72 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 0.72, value: 0.6, step: 0.01, label: "d" },
+    ],
+    objects: [
+      { id: "diode", kind: "function", appearance: "primary", formula: "0.0001*exp(x/0.05)", domain: { min: 0, max: 0.72 } },
+      { id: "now", kind: "marker", x: "d", y: "0.0001*exp(d/0.05)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "0.0001*exp(d/0.05)" },
+    ],
+  }}
+  labels={{
+    d: <>Forward-bias voltage in <InlineMath math="\text{V}" /></>,
+    current: <>Diode current in <InlineMath math="\text{mA}" /></>,
+  }}
+/>
+
+The current stays below <InlineMath math="0.3\text{ mA}" /> at <InlineMath math="0.4\text{ V}" />, yet passes <InlineMath math="100\text{ mA}" /> by <InlineMath math="0.7\text{ V}" />. That sharp **turn-on voltage** is why a silicon diode in a circuit always takes about <InlineMath math="0.7\text{ V}" /> for itself.
+
+### Reverse Bias Blocks
+
+Connect the p side to the negative terminal and the depletion layer widens, so **almost no current flows**. The diode behaves like a one-way valve in a water pipe: a backward push only seals it tighter.
+
+A **light-emitting diode** works the same way, but when it's forward-biased its electrons and holes meet and give off energy as light. That's why an LED put in backwards simply stays dark.
+
+## Rectifying the Current
+
+Mains electricity alternates, while phone chargers and radios need direct current. **Rectification** converts one into the other. One diode passes only the positive half of each cycle, giving **half-wave rectification**. A bridge of four diodes flips the negative halves over as well, giving **full-wave rectification**.
+
+Compare the three modes on a <InlineMath math="12\text{ V}" />, <InlineMath math="50\text{ Hz}" /> supply. Which diodes light up in each half-cycle, and how does the output on the oscilloscope change?
+
+<RectifierDiodeLab
+  title={<>Diode Rectifier Bench and Oscilloscope</>}
+  description={
+    <>
+      Compare half-wave, four-diode full-wave bridge, and capacitor-smoothed
+      rectification on a <InlineMath math="12\text{ V}" /> alternating supply
+      at <InlineMath math="50\text{ Hz}" />.
+    </>
+  }
+  frequency={{ max: 100, min: 25, value: 50 }}
+  modes={["halfWave", "fullWave", "smoothed"]}
+  peakVoltage={12}
+  labels={{
+    conduction: <>Active diode path</>,
+    frequency: "AC frequency (Hz)",
+    inputWave: <>AC input waveform</>,
+    mode: "Rectifier mode",
+    modes: {
+      fullWave: "Full-wave bridge",
+      halfWave: "Half-wave",
+      smoothed: "Capacitor smoothed",
+    },
+    outputWave: <>DC output waveform</>,
+    parts: {
+      acSource: "AC supply",
+      capacitor: "Smoothing capacitor",
+      diodeBridge: "Diode bridge",
+      loadResistor: "Load resistor",
+      oscilloscope: "Oscilloscope",
+    },
+    ripple: <>Ripple factor</>,
+    view: "Three-dimensional diode rectifier circuit bench with a live oscilloscope",
+  }}
+/>
+
+On a <InlineMath math="50\text{ Hz}" /> supply, half-wave rectification gives <InlineMath math="50" /> pulses each second, and the full-wave bridge gives <InlineMath math="100" />, because **it uses both halves of every cycle**. Both outputs are direct, since they never change sign, but they still rise and fall.
+
+## Smoothing the Ripple
+
+A **capacitor** connected across the load smooths those bumps. It charges up to the peak voltage, then releases its stored charge into the load while the rectified voltage falls, filling the valleys between peaks.
+
+> A four-diode bridge flips the negative half-cycles to double the pulse rate, and a capacitor across the load charges at each peak and discharges into the valleys to smooth the ripple.
+
+A larger capacitor, or a smaller current drawn by the load, means the voltage drops less between peaks. Full-wave output also smooths more easily, because the next peak arrives after <InlineMath math="0.01\text{ s}" /> instead of <InlineMath math="0.02\text{ s}" />, giving the capacitor **half as long to discharge**.

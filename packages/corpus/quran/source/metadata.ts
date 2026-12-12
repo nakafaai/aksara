@@ -86,8 +86,9 @@ export const parseQuranMetadata = Effect.fn("AksaraCorpus.parseQuranMetadata")(
       const numberOfVerses = Number(attribute(row, "ayas"));
       const order = Number(attribute(row, "order"));
       const start = Number(attribute(row, "start"));
-      const localizedName = Option.getOrUndefined(
-        MutableHashMap.get(localizedNames, number)
+      const localizedName = localizedNames.pipe(
+        MutableHashMap.get(number),
+        Option.getOrUndefined
       );
       if (
         !(name && meaning && transliteration && localizedName) ||

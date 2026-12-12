@@ -1,19 +1,33 @@
+# Given
+
+Every triangle in question has **integer side lengths in centimeters** and a **perimeter of <InlineMath math="24\text{ cm}" />**.
+
+Congruent triangles **count once**, so reordering the sides doesn't make a new triangle. The four statements concern the number of triangles, a possible longest side of <InlineMath math="12\text{ cm}" />, the number of obtuse triangles, and the triangles whose longest side is <InlineMath math="11\text{ cm}" />.
+
+# Asked
+
+Whether each statement about this collection of triangles is true or false.
+
+# Solution
+
+> The type of the largest angle depends on comparing the square of the longest side with the sum of the squares of the other two, so sharing a longest side doesn't guarantee sharing a triangle type.
+
 You need to list every triangle with whole-number sides and perimeter <InlineMath math="24\text{ cm}" />, then sort them by their largest angle. Here's the plan: bound the longest side with **the strict triangle inequality**, list all the triangles, then test each statement against that list.
 
-# Bounding the longest side
+## Bounding the longest side
 
-Write the sides as <InlineMath math="a\le b\le c" /> with <InlineMath math="a+b+c=24" />. Three segments form a triangle only when the two shorter ones add up to **more than** the longest. If they add up to exactly the same length, the three segments collapse into one straight line.
+Write the sides as <InlineMath math="a\le b\le c" /> adding up to <InlineMath math="24" />. Three segments form a triangle only when the two shorter ones add up to **more than** the longest. If they add up to exactly the same length, the three segments collapse into one straight line.
 
 <BlockMath math="\begin{aligned}
 a+b>c\quad&\Rightarrow\quad24-c>c\quad\Rightarrow\quad c<12\\
 3c\ge a+b+c=24\quad&\Rightarrow\quad c\ge8
 \end{aligned}" />
 
-So <InlineMath math="c" /> can only be <InlineMath math="8, 9, 10, 11" />. The second statement is false: for <InlineMath math="c=12" />, the rest is <InlineMath math="a+b=12=c" />, so the shape is flat and isn't a triangle.
+So <InlineMath math="c" /> can only be <InlineMath math="8, 9, 10, 11" />. The second statement is false: for <InlineMath math="c=12" />, the rest is <InlineMath math="a+b=c" />, so the shape is flat and isn't a triangle.
 
-# Listing every triangle
+## Listing every triangle
 
-For each <InlineMath math="c" />, find the pairs <InlineMath math="a\le b\le c" /> with <InlineMath math="a+b=24-c" />. The largest angle sits opposite the longest side, so **compare <InlineMath math="c^2" /> with <InlineMath math="a^2+b^2" />**: bigger means obtuse, equal means right, smaller means acute.
+For each <InlineMath math="c" />, find the pairs <InlineMath math="a\le b\le c" /> that add up to <InlineMath math="24-c" />. The largest angle sits opposite the longest side, so **compare <InlineMath math="c^2" /> with <InlineMath math="a^2+b^2" />**: bigger means obtuse, equal means right, smaller means acute.
 
 | Sides | <InlineMath math="c^2" /> | <InlineMath math="a^2+b^2" /> | Type |
 | :---: | :---: | :---: | :---: |
@@ -45,9 +59,11 @@ The chart below sums up the table by longest side. There are <InlineMath math="1
   valueLabel="Number of triangles"
 />
 
-# Judging each statement
+Obtuse bars appear only in the columns <InlineMath math="c=10" /> and <InlineMath math="c=11" />, because an obtuse angle needs a longest side that is large compared with the other two. **Those five obtuse bars answer the third statement directly**, while the acute bar in the <InlineMath math="c=11" /> column decides the fourth.
 
-The first statement is true: the list has <InlineMath math="5+4+2+1=12" /> triangles for <InlineMath math="c=11, 10, 9, 8" />. If you also counted <InlineMath math="c=12" />, you'd pick up fake triangles such as <InlineMath math="6, 6, 12" />.
+## Judging each statement
+
+The first statement is true: the list has <InlineMath math="12" /> triangles, namely <InlineMath math="5" />, <InlineMath math="4" />, <InlineMath math="2" />, and <InlineMath math="1" /> for <InlineMath math="c=11, 10, 9, 8" />. If you also counted <InlineMath math="c=12" />, you'd pick up fake triangles such as <InlineMath math="6, 6, 12" />.
 
 The second statement is false, as the condition <InlineMath math="c<12" /> already showed.
 
@@ -55,4 +71,6 @@ The third statement is true. The obtuse triangles are <InlineMath math="(3, 10, 
 
 The fourth statement is false. Triangle <InlineMath math="(2, 11, 11)" /> has longest side <InlineMath math="11\text{ cm}" />, but <InlineMath math="121<4+121" />, so it's acute. One counterexample is enough to break a claim about every triangle.
 
-So the first statement is true, the second is false, the third is true, and the fourth is false.
+# Answer
+
+**There are <InlineMath math="12" /> triangles (true), the longest side can't be <InlineMath math="12\text{ cm}" /> (false), exactly <InlineMath math="5" /> triangles are obtuse (true), and not every triangle with longest side <InlineMath math="11\text{ cm}" /> is obtuse, because <InlineMath math="2, 11, 11" /> is acute (false)**.

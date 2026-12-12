@@ -1,10 +1,9 @@
 import { Schema } from "effect";
-
+import type { RichSlot } from "#contracts/visual/card";
 import {
   byIds,
   cardFields,
   factSchema,
-  type RichSlot,
   TextSchema,
 } from "#contracts/visual/card";
 import { answerAt, figure } from "#contracts/visual/entry";
@@ -133,7 +132,7 @@ function subatomicParticlePropertiesLab<E>(rich: RichSlot<E>) {
         modes: byIds(
           PROPERTY_MODES,
           Schema.Struct({
-            facts: Schema.Array(factSchema(rich)),
+            facts: rich.pipe(factSchema, Schema.Array),
             summary: rich,
             tab: TextSchema,
           })
@@ -164,7 +163,7 @@ function subatomicParticlesLab<E>(rich: RichSlot<E>) {
           DISCOVERY_MODES,
           Schema.Struct({
             description: rich,
-            facts: Schema.Array(factSchema(rich)),
+            facts: rich.pipe(factSchema, Schema.Array),
             tab: TextSchema,
           })
         ),

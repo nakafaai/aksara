@@ -1,9 +1,7 @@
 import { NodeServices } from "@effect/platform-node";
 import { expect, layer } from "@effect/vitest";
-import {
-  type CorpusSourcePath,
-  CorpusSourcePathSchema,
-} from "@nakafa/aksara-contracts/ids";
+import type { CorpusSourcePath } from "@nakafa/aksara-contracts/ids";
+import { CorpusSourcePathSchema } from "@nakafa/aksara-contracts/ids";
 import {
   Array as Arr,
   Effect,
@@ -54,7 +52,7 @@ function discoverReal(
 function sourceLayer(sources: HashMap.HashMap<string, string>) {
   return FileSystem.layerNoop({
     readFileString: (path) => {
-      const source = Option.getOrUndefined(HashMap.get(sources, path));
+      const source = sources.pipe(HashMap.get(path), Option.getOrUndefined);
       if (source !== undefined) {
         return Effect.succeed(source);
       }
@@ -110,7 +108,7 @@ layer(NodeServices.layer)("source dependencies", (it) => {
           "packages/corpus/articles/politics/dynastic-politics/asian-values/source.ts"
         );
         const materialSource = CorpusSourcePathSchema.make(
-          "packages/corpus/material/lesson/ai-ds/ai-programming/source.ts"
+          "packages/corpus/material/source.ts"
         );
         const corpusSources = yield* loadCorpusSources();
         const [article, material] = yield* Effect.all([
@@ -128,22 +126,14 @@ layer(NodeServices.layer)("source dependencies", (it) => {
         expect(material).toEqual(
           expect.arrayContaining([
             materialSource,
-            "packages/corpus/material/lesson/ai-ds/ai-programming/data.ts",
-            "packages/corpus/material/lesson/ai-ds/ai-programming/numpy.ts",
-            "packages/corpus/material/lesson/ai-ds/ai-programming/syntax.ts",
-            "packages/corpus/material/lesson/ai-ds/ai-programming/tools.ts",
             "packages/corpus/material/schema.ts",
             "packages/corpus/material/description.ts",
             "packages/corpus/route/schema.ts",
           ])
         );
         expect(
-          Arr.some(
-            material,
-            (path) =>
-              path.includes("/ai-programming/") && !path.endsWith("source.ts")
-          )
-        ).toBe(true);
+          Arr.some(material, (path) => path.includes("/material/lesson/"))
+        ).toBe(false);
       })
   );
 

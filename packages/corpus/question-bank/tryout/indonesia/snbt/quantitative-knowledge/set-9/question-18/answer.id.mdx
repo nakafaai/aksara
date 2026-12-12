@@ -1,8 +1,26 @@
-Pada lingkaran, pasangan <InlineMath math="10" /> dan <InlineMath math="1" /> juga bersebelahan, dan itulah satu-satunya beda dengan deretan lurus. Rencananya: hitung dulu himpunan renggang pada deretan lurus, lalu **pisahkan kasus berdasarkan bilangan <InlineMath math="1" />** supaya pasangan <InlineMath math="10" /> dan <InlineMath math="1" /> tertangani.
+# Diketahui
 
-# Menghitung pada deretan lurus
+Bilangan <InlineMath math="1" /> sampai <InlineMath math="10" /> ditulis melingkar seperti angka jam, jadi **<InlineMath math="10" /> bersebelahan dengan <InlineMath math="1" />**. Himpunan bagian disebut renggang jika tidak memuat dua bilangan yang bersebelahan, dan **himpunan kosong ikut dihitung**.
 
-Misalkan <InlineMath math="L(n)" /> adalah banyak himpunan renggang dari <InlineMath math="1,2,\dots,n" /> yang berjajar lurus. Lihat bilangan terakhir <InlineMath math="n" />. Kalau <InlineMath math="n" /> tidak dipilih, sisanya himpunan renggang dari <InlineMath math="n-1" /> bilangan pertama. Kalau <InlineMath math="n" /> dipilih, bilangan <InlineMath math="n-1" /> tidak boleh dipilih, jadi sisanya himpunan renggang dari <InlineMath math="n-2" /> bilangan pertama. **Kedua kasus tidak tumpang tindih**, jadi <InlineMath math="L(n)=L(n-1)+L(n-2)" />.
+# Ditanyakan
+
+Banyak himpunan bagian dari <InlineMath math="\{1,2,3,\dots,10\}" /> yang renggang.
+
+# Penyelesaian
+
+> Hitungan deretan lurus tumbuh seperti barisan Fibonacci, karena bilangan terakhir hanya bisa dipilih atau dilewati, dan kedua pilihan itu menyisakan deretan yang lebih pendek.
+
+Pada lingkaran, pasangan <InlineMath math="10" /> dan <InlineMath math="1" /> juga bersebelahan, dan itulah satu-satunya beda dengan deretan lurus.
+
+Rencananya: hitung dulu himpunan renggang pada deretan lurus, lalu **pisahkan kasus berdasarkan bilangan <InlineMath math="1" />** supaya pasangan <InlineMath math="10" /> dan <InlineMath math="1" /> tertangani.
+
+## Menghitung pada deretan lurus
+
+Misalkan <InlineMath math="L(n)" /> adalah banyak himpunan renggang dari <InlineMath math="1,2,\dots,n" /> yang berjajar lurus. Lihat bilangan terakhir <InlineMath math="n" />.
+
+Kalau <InlineMath math="n" /> tidak dipilih, sisanya himpunan renggang dari <InlineMath math="n-1" /> bilangan pertama. Kalau <InlineMath math="n" /> dipilih, bilangan <InlineMath math="n-1" /> tidak boleh dipilih, jadi sisanya himpunan renggang dari <InlineMath math="n-2" /> bilangan pertama. **Kedua kasus tidak tumpang tindih**, jadi banyaknya memenuhi hubungan berikut.
+
+<BlockMath math="L(n)=L(n-1)+L(n-2)" />
 
 Mulai dari <InlineMath math="L(1)=2" />, yaitu himpunan kosong dan <InlineMath math="\{1\}" />, dan <InlineMath math="L(2)=3" />.
 
@@ -10,23 +28,9 @@ Mulai dari <InlineMath math="L(1)=2" />, yaitu himpunan kosong dan <InlineMath m
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | <InlineMath math="L(n)" /> | <InlineMath math="2" /> | <InlineMath math="3" /> | <InlineMath math="5" /> | <InlineMath math="8" /> | <InlineMath math="13" /> | <InlineMath math="21" /> | <InlineMath math="34" /> | <InlineMath math="55" /> | <InlineMath math="89" /> | <InlineMath math="144" /> |
 
-# Memisahkan kasus bilangan satu
+## Memisahkan kasus bilangan satu
 
-Kalau <InlineMath math="1" /> tidak dipilih, bilangan <InlineMath math="2" /> sampai <InlineMath math="10" /> tinggal berjajar lurus, karena satu-satunya penghubung ujungnya adalah <InlineMath math="1" />. Banyaknya <InlineMath math="L(9)=89" />.
-
-Kalau <InlineMath math="1" /> dipilih, **kedua tetangganya, <InlineMath math="2" /> dan <InlineMath math="10" />, tidak boleh dipilih**. Sisanya <InlineMath math="3" /> sampai <InlineMath math="9" />, tujuh bilangan berjajar lurus, dengan banyak <InlineMath math="L(7)=34" />.
-
-<BlockMath math="89+34=123" />
-
-# Memeriksa dengan jalan lain
-
-Hitungan deretan lurus <InlineMath math="L(10)=144" /> ikut memuat himpunan yang berisi <InlineMath math="1" /> dan <InlineMath math="10" /> sekaligus, **yang tidak sah pada lingkaran**. Pada himpunan seperti itu, <InlineMath math="2" /> dan <InlineMath math="9" /> tidak boleh dipilih, dan bilangan <InlineMath math="3" /> sampai <InlineMath math="8" /> bebas asal tetap renggang, jadi banyaknya <InlineMath math="L(6)=21" />.
-
-<BlockMath math="144-21=123" />
-
-Hasilnya sama.
-
-Diagram berikut merangkum pembagian kasus pada bilangan <InlineMath math="1" />. Setiap cabang **memutus lingkaran menjadi barisan lurus**, sehingga hitungan barisan lurus bisa dipakai langsung.
+Diagram berikut merangkum pembagian kasus pada bilangan <InlineMath math="1" />.
 
 <Mermaid
   title={<>Membagi himpunan renggang pada lingkaran menurut bilangan <InlineMath math="1" /></>}
@@ -38,11 +42,29 @@ Diagram berikut merangkum pembagian kasus pada bilangan <InlineMath math="1" />.
     B --> T`}
 />
 
-# Pilihan yang menjebak
+Setiap cabang **memutus lingkaran menjadi barisan lurus**. Cabang tanpa <InlineMath math="1" /> menyisakan sembilan bilangan, sedangkan cabang dengan <InlineMath math="1" /> menyisakan tujuh bilangan, sehingga tabel <InlineMath math="L(n)" /> di atas bisa dipakai langsung untuk keduanya.
+
+Kalau <InlineMath math="1" /> tidak dipilih, bilangan <InlineMath math="2" /> sampai <InlineMath math="10" /> tinggal berjajar lurus, karena satu-satunya penghubung ujungnya adalah <InlineMath math="1" />. Banyaknya <InlineMath math="L(9)=89" />.
+
+Kalau <InlineMath math="1" /> dipilih, **kedua tetangganya, <InlineMath math="2" /> dan <InlineMath math="10" />, tidak boleh dipilih**. Sisanya <InlineMath math="3" /> sampai <InlineMath math="9" />, tujuh bilangan berjajar lurus, dengan banyak <InlineMath math="L(7)=34" />.
+
+<BlockMath math="89+34=123" />
+
+## Memeriksa dengan jalan lain
+
+Hitungan deretan lurus <InlineMath math="L(10)=144" /> ikut memuat himpunan yang berisi <InlineMath math="1" /> dan <InlineMath math="10" /> sekaligus, **yang tidak sah pada lingkaran**. Pada himpunan seperti itu, <InlineMath math="2" /> dan <InlineMath math="9" /> tidak boleh dipilih, dan bilangan <InlineMath math="3" /> sampai <InlineMath math="8" /> bebas asal tetap renggang, jadi banyaknya <InlineMath math="L(6)=21" />.
+
+<BlockMath math="144-21=123" />
+
+Hasilnya sama.
+
+## Pilihan yang menjebak
 
 - <InlineMath math="144" /> menghitung seolah bilangan berjajar lurus, **lupa bahwa <InlineMath math="10" /> dan <InlineMath math="1" /> bersebelahan**.
 - <InlineMath math="89" /> hanya menghitung kasus <InlineMath math="1" /> tidak dipilih. Angka ini juga muncul dari <InlineMath math="144-55" />, yaitu lupa bahwa <InlineMath math="2" /> dan <InlineMath math="9" /> ikut terlarang.
 - <InlineMath math="80" /> mengurangkan semua <InlineMath math="2^6=64" /> himpunan bagian dari <InlineMath math="3" /> sampai <InlineMath math="8" />, padahal himpunan itu juga harus renggang.
 - <InlineMath math="68" /> ikut melarang <InlineMath math="2" /> dan <InlineMath math="10" /> pada kasus <InlineMath math="1" /> tidak dipilih, sehingga menghitung <InlineMath math="34+34" />.
 
-Jadi, banyak himpunan bagian yang renggang adalah <InlineMath math="123" />.
+# Jawaban
+
+**Banyak himpunan bagian dari <InlineMath math="\{1,2,3,\dots,10\}" /> yang renggang adalah <InlineMath math="123" />**.

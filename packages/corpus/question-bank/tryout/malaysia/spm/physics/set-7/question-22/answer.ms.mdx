@@ -1,0 +1,93 @@
+# Diberi
+
+Kereta dan pokok **berjarak <InlineMath math="10.0\text{ m}" />**, jadi setiap separuh tali merentang <InlineMath math="5.0\text{ m}" /> di sepanjang garis itu. Tolakan <InlineMath math="400\text{ N}" /> **berserenjang di titik tengah** mengalihkan titik itu <InlineMath math="0.50\text{ m}" /> ke sisi, dengan **setiap separuh tali kekal lurus**. Kereta hanya bergerak apabila **tarikan padanya mencapai <InlineMath math="2500\text{ N}" />**.
+
+# Ditanya
+
+Tegangan tali, tolakan ke sisi terkecil yang melepaskan kereta ketika titik tengah <InlineMath math="0.50\text{ m}" /> ke sisi, dan jarak ke sisi terbesar yang masih membolehkan tolakan <InlineMath math="400\text{ N}" /> melepaskan kereta.
+
+# Penyelesaian
+
+Sidai tuala basah pada tali jemuran yang tegang, dan tali itu tetap melendut sedikit. Tali yang lebih tegang kurang melendut tetapi **tertarik jauh lebih kuat**, dan itulah helah pemandu ini: tolakan kecil ke sisi menjadi tarikan besar di sepanjang tali.
+
+> Kedua-dua separuh tali menahan tolakan itu bersama, jadi tolakan sama dengan dua kali komponen ke sisi tegangan, bukan sekali.
+
+## Sudut setiap separuh tali
+
+Setiap separuh tali bermula di titik tengah hingga satu hujung, **<InlineMath math="0.50\text{ m}" /> ke sisi bagi <InlineMath math="5.0\text{ m}" /> di sepanjang garis**:
+
+<BlockMath math="\begin{aligned}
+\tan\theta&=\frac{0.50}{5.0}=0.10\\
+\theta&=5.71^\circ,\quad \sin\theta=0.0995
+\end{aligned}" />
+
+## Tegangan tali
+
+Makmal meja daya di bawah memodelkan titik tengah itu, dengan setiap gram mewakili <InlineMath math="10\text{ N}" />. Perhatikan bagaimana dua tarikan <InlineMath math="201\text{ g}" /> yang hampir bertentangan mengimbangi tali ke sisi yang hanya <InlineMath math="40\text{ g}" />.
+
+<ForceTableResultantLab
+  title={<>Titik tengah tali pada meja daya</>}
+  description={<>Setiap gram mewakili <InlineMath math="10\text{ N}" />. Dua separuh tali, <InlineMath math="201\text{ g}" /> setiap satu dan <InlineMath math="5.7^\circ" /> dari garis lurus, mengimbangi tolakan <InlineMath math="40\text{ g}" />. Putar tali tolakan dan cincin itu tergelincir dari tengah.</>}
+  pulls={[
+    { angle: 354.29, mass: 201 },
+    { angle: 185.71, mass: 201 },
+    { angle: 90, mass: 40 },
+  ]}
+  labels={{
+    angle: <>Sudut tali tolakan</>,
+    angleName: "Sudut tali tolakan",
+    direction: <>Arah <InlineMath math="\vec R" /></>,
+    resultant: <>Paduan <InlineMath math="R" /></>,
+    sumX: <>Jumlah di sepanjang <InlineMath math="0^\circ" /></>,
+    sumY: <>Jumlah di sepanjang <InlineMath math="90^\circ" /></>,
+    viewLabel: "Meja daya dengan dua separuh tali dan tolakan",
+  }}
+/>
+
+Dua tarikan besar itu hampir bertentangan, jadi **hanya komponen ke sisi yang kecil** daripada kedua-duanya yang mengimbangi tolakan. Keseimbangan bagi kedua-dua separuh memberi tegangan:
+
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=400\\
+T&=\frac{400}{2\times0.0995}=2.01\times10^{3}\text{ N}\approx2.0\text{ kN}
+\end{aligned}" />
+
+Tali menarik kereta dengan **lima kali ganda tolakan**, tetapi nilai itu masih kurang daripada <InlineMath math="2500\text{ N}" /> yang diperlukan kereta.
+
+## Tolakan yang melepaskan kereta
+
+Dengan lendutan yang sama, sudutnya tidak berubah, jadi tolakan mesti naik **mengikut nisbah yang sama dengan tarikan** pada kereta:
+
+<BlockMath math="F_{\min}=2\times2500\times0.0995=497.5\text{ N}\approx500\text{ N}" />
+
+## Kurang lendutan melepaskan kereta
+
+Carta di bawah menunjukkan tegangan yang dihasilkan oleh tolakan tetap <InlineMath math="400\text{ N}" /> apabila titik tengah beralih lebih jauh. Bandingkan garis tegangan dengan garis <InlineMath math="2.5\text{ kN}" />.
+
+<Chart
+  title={<>Tegangan tali bagi tolakan tetap apabila lenturan bertambah</>}
+  description={<>Dengan tolakan <InlineMath math="400\text{ N}" />, tegangan berkurang apabila titik tengah bergerak keluar. Tegangan itu mencapai <InlineMath math="2.5\text{ kN}" /> yang diperlukan kereta hanya sehingga <InlineMath math="0.40\text{ m}" />.</>}
+  categories={["0.20 m", "0.30 m", "0.40 m", "0.50 m", "0.60 m", "0.80 m"]}
+  series={[
+    { label: "Tegangan tali", mark: "line", values: [5.0, 3.34, 2.51, 2.01, 1.68, 1.27] },
+    { label: "Tarikan untuk melepaskan kereta", mark: "line", values: [2.5, 2.5, 2.5, 2.5, 2.5, 2.5] },
+  ]}
+  valueLabel="Daya (kN)"
+/>
+
+Tegangan **berkurang apabila lendutan bertambah**, dan tegangan itu kekal sekurang-kurangnya <InlineMath math="2.5\text{ kN}" /> hanya hingga kira-kira <InlineMath math="0.40\text{ m}" />. Had ini datang daripada komponen ke sisi terkecil yang masih mengubah <InlineMath math="400\text{ N}" /> menjadi <InlineMath math="2500\text{ N}" />:
+
+<BlockMath math="\begin{aligned}
+\sin\theta'&\le\frac{400}{2\times2500}=0.080\\
+\theta'&\le4.59^\circ\\
+d&=5.0\tan4.59^\circ=0.40\text{ m}
+\end{aligned}" />
+
+## Jawapan yang salah mengira separuh tali
+
+- Tegangan <InlineMath math="4.0\text{ kN}" />, berserta jarak <InlineMath math="0.81\text{ m}" />, membiarkan **satu separuh tali sahaja** menahan tolakan.
+- Tolakan <InlineMath math="250\text{ N}" /> untuk melepaskan kereta membuat silap yang sama, kerana tolakan itu melenturkan kedua-dua separuh serentak.
+- Jarak <InlineMath math="0.62\text{ m}" /> menaikkan <InlineMath math="0.50\text{ m}" /> mengikut nisbah tarikan, sedangkan titik tengah yang lebih jauh menjadikan tali lebih kendur dan tarikannya lebih lemah.
+
+# Jawapan
+
+Tegangan tali ialah **<InlineMath math="2.0\text{ kN}" />, tolakan <InlineMath math="500\text{ N}" /> melepaskan kereta, dan titik tengah boleh berada paling jauh <InlineMath math="0.40\text{ m}" /> ke sisi**.

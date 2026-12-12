@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@effect/vitest";
 import { Array as Arr, Effect, HashMap, Option, Schema } from "effect";
-import { type ItemSource, ItemSourceSchema } from "#corpus/question-bank/item";
+import type { ItemSource } from "#corpus/question-bank/item";
+import { ItemSourceSchema } from "#corpus/question-bank/item";
 import {
   QUESTION_BANK_ROOT,
   SetPathSchema,
@@ -33,6 +34,14 @@ const matrix: ItemSource = {
 
 const seedlings: ItemSource = {
   versions: { id: { kind: "numericEntry", unit: "bibit", value: "48" } },
+};
+const growth: ItemSource = {
+  versions: {
+    id: {
+      kind: "parts",
+      parts: [{ kind: "numericEntry", label: "a", points: 1, value: "48" }],
+    },
+  },
 };
 
 const QuestionSchema = Schema.Struct({
@@ -73,14 +82,12 @@ function scan(
       ...Arr.flatMap(questions, ({ item = TEST_ITEM, prompt, reading }, n) =>
         questionFiles(
           n + 1,
-          Option.match(
-            Option.flatMap(Option.fromUndefinedOr(reading), (text) =>
-              HashMap.get(keys, text)
-            ),
-            {
+          Option.fromUndefinedOr(reading).pipe(
+            Option.flatMap((text) => HashMap.get(keys, text)),
+            Option.match({
               onNone: () => item,
               onSome: (stimulus) => ({ ...item, stimulus }),
-            }
+            })
           ),
           prompt,
           path
@@ -188,6 +195,11 @@ describe("scanQuestionSimilarity", () => {
             {
               item: seedlings,
               prompt: "Berapa bibit yang tumbuh setelah tiga bulan?",
+              reading: otherPassage,
+            },
+            {
+              item: growth,
+              prompt: 'Hitung pertumbuhan bibit.\n\n<Field part="a" />',
               reading: otherPassage,
             },
           ],

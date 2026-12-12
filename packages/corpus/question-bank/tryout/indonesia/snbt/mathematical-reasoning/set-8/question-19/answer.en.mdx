@@ -1,12 +1,26 @@
-You want the chance that two donors **can give blood to each other**, so the match has to work in both directions. Here's the plan: work out when a two way match is possible, count the pairs that have it, then divide by the number of all pairs.
+# Given
 
-# When two people match both ways
+Two distinct donors are chosen at random from the <InlineMath math="40" /> donors: <InlineMath math="9" /> <InlineMath math="\mathrm{A}^+" />, <InlineMath math="8" /> <InlineMath math="\mathrm{B}^+" />, <InlineMath math="3" /> <InlineMath math="\mathrm{AB}^+" />, <InlineMath math="14" /> <InlineMath math="\mathrm{O}^+" />, <InlineMath math="1" /> <InlineMath math="\mathrm{A}^-" />, <InlineMath math="2" /> <InlineMath math="\mathrm{B}^-" />, <InlineMath math="1" /> <InlineMath math="\mathrm{AB}^-" />, and <InlineMath math="2" /> <InlineMath math="\mathrm{O}^-" />.
 
-Start with the ABO rule. An O donor can give to an A patient, but an A donor can't give to an O patient. In the same way A and B can give to AB, but AB can't give back to A or B. Groups A and B don't match in either direction. So **two different ABO groups never match both ways**, and both people need the same ABO group.
+The requirement is **two-way compatibility** under both the ABO and rhesus rules.
+
+# Asked
+
+What is the probability that the two chosen donors can give blood to each other?
+
+# Solution
+
+> Establish when two people can donate to each other in both directions, count all unordered pairs that meet that condition, and divide by the total number of donor pairs.
+
+## When two people match both ways
+
+Start with the ABO rule. An O donor can give to an A patient, but an A donor can't give to an O patient. In the same way A and B can give to AB, but AB can't give back to A or B.
+
+Groups A and B don't match in either direction. So **two different ABO groups never match both ways**, and both people need the same ABO group.
 
 The rhesus rule works the same way. Rhesus negative can give to rhesus positive, but not the other way round. So the rhesus has to match too. In short, two donors match both ways exactly when their blood groups are identical.
 
-# Counting the pairs
+## Counting the pairs
 
 The number of ways to choose two of the <InlineMath math="40" /> donors, ignoring order, is <InlineMath math="\binom{40}{2}=780" />. Count the pairs with the same group, group by group:
 
@@ -32,13 +46,17 @@ The chart below counts the same-group pairs for each blood group. **Group <Inlin
   valueLabel="Pairs"
 />
 
-# The wrong options
+The <InlineMath math="\mathrm{O}^+" /> bar towers at <InlineMath math="91" /> pairs because pair counts grow quadratically with group size, bringing the combined total to <InlineMath math="160" /> matching pairs.
+
+## The wrong options
 
 Each other option uses **the wrong condition or the wrong count**.
 
 - <InlineMath math="\tfrac{607}{780}" /> reads the condition as a match in at least one direction. <InlineMath math="607" /> pairs match one way or the other, but the question asks for both directions at once.
-- <InlineMath math="\tfrac{48}{65}" /> only asks for the same rhesus, <InlineMath math="\tfrac{\binom{34}{2}+\binom{6}{2}}{780}=\tfrac{576}{780}" />, and forgets the ABO rule.
+- <InlineMath math="\tfrac{48}{65}" /> only asks for the same rhesus from <InlineMath math="34" /> positive and <InlineMath math="6" /> negative donors, giving <InlineMath math="\tfrac{576}{780}" />, and forgets the ABO rule.
 - <InlineMath math="\tfrac{16}{39}" /> counts ordered pairs on top, <InlineMath math="320" />, but unordered pairs below, <InlineMath math="780" />.
 - <InlineMath math="\tfrac{18}{65}" /> only asks for the same ABO group, <InlineMath math="\tfrac{216}{780}" />, and forgets the rhesus rule.
 
-So the probability that the two donors can give blood to each other is <InlineMath math="\tfrac{8}{39}" />.
+# Answer
+
+**The probability that the two donors can give blood to each other is <InlineMath math="\tfrac{8}{39}" />**.

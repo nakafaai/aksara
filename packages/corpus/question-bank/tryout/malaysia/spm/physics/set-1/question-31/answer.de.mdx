@@ -1,8 +1,50 @@
-# Widerstand aus Länge und Querschnitt
+# Gegeben
 
-Der Widerstand eines Drahts ist proportional zur Länge und umgekehrt proportional zur Querschnittsfläche, <InlineMath math="R\propto\dfrac{l}{A}" />. Die Fläche wächst mit dem **Quadrat des Durchmessers**, der doppelte Durchmesser ergibt also die vierfache Fläche.
+Ein Nichromdraht liegt an einer Quelle mit **fester Spannung**. Er wird durch einen Nichromdraht ersetzt, der **doppelt so lang ist und den doppelten Durchmesser hat**. Die Temperatur des Drahts ändert sich nicht.
 
-Ändere im Labor Länge und Durchmesser. Der Widerstand wächst mit der Länge und sinkt mit der Querschnittsfläche, die mit dem Quadrat des Durchmessers geht.
+# Gesucht
+
+Wie die im zweiten Draht umgesetzte Leistung im Vergleich zu der im ersten Draht ausfällt.
+
+# Lösung
+
+Wasser fließt leichter durch einen kurzen, weiten Schlauch als durch einen langen, engen. Die doppelte Länge erschwert den Weg, doch die doppelte Weite **schafft viermal so viel Platz**, also wird der neue Draht insgesamt zum leichteren Weg für die Ladungen.
+
+> Bei fester Spannung ist die Leistung umgekehrt proportional zum Widerstand, ein Draht mit kleinerem Widerstand setzt also mehr Leistung um.
+
+## Der Widerstand des neuen Drahts
+
+Der Widerstand ist proportional zur Länge und umgekehrt proportional zur Querschnittsfläche. Die Fläche wächst mit dem **Quadrat des Durchmessers**, der doppelte Durchmesser ergibt also die vierfache Fläche.
+
+<BlockMath math="\begin{aligned}
+R&=\frac{\rho l}{A},\quad A=\frac{\pi d^2}{4}\\
+\frac{R_2}{R_1}&=\frac{l_2}{l_1}\times\left(\frac{d_1}{d_2}\right)^2=2\times\frac14=\frac12
+\end{aligned}" />
+
+Der zweite Draht hat den halben Widerstand des ersten.
+
+## Die Leistung bei fester Spannung
+
+Die Quelle hält <InlineMath math="V" /> konstant, vergleiche die Leistungen also mit **der Formel aus Spannung und Widerstand**.
+
+<BlockMath math="\frac{P_2}{P_1}=\frac{V^2/R_2}{V^2/R_1}=\frac{R_1}{R_2}=2" />
+
+Das Diagramm unten zeigt jede Größe des zweiten Drahts als Vielfaches des ersten. Lies die Balken von links nach rechts als Kette der Begründung.
+
+<Chart
+  title={<>Der zweite Draht im Vergleich zum ersten</>}
+  description={<>Balkendiagramm des zweiten Drahts als Vielfache des ersten: Länge <InlineMath math="2" />, Querschnittsfläche <InlineMath math="4" />, Widerstand <InlineMath math="0{,}5" /> und Leistung <InlineMath math="2" />, bei derselben Spannung.</>}
+  bars="apart"
+  categories={["L\u00e4nge", "Querschnittsfl\u00e4che", "Widerstand", "Leistung"]}
+  series={[
+    { label: "Zweiter Draht", mark: "bar", values: [2, 4, 0.5, 2] },
+  ]}
+  valueLabel="Vielfaches des ersten Drahts"
+/>
+
+Doppelte Länge und vierfache Fläche ergeben zusammen den halben Widerstand, und **der halbe Widerstand liefert die doppelte Leistung**.
+
+Ändere im Labor unten Länge und Durchmesser des zweiten Drahts und beobachte das Widerstandsverhältnis und das Leistungsverhältnis.
 
 <WireResistanceLab
   title={<>Ein längerer, dickerer Nickelchromdraht</>}
@@ -20,28 +62,14 @@ Der Widerstand eines Drahts ist proportional zur Länge und umgekehrt proportion
   lengthRatio={2}
 />
 
-<BlockMath math="\begin{aligned}
-\frac{R_2}{R_1}&=\frac{l_2}{l_1}\cdot\frac{A_1}{A_2}=2\times\frac14=\frac12\\
-\frac{P_2}{P_1}&=\frac{V^2/R_2}{V^2/R_1}=\frac{R_1}{R_2}=2
-\end{aligned}" />
+Sind Länge und Durchmesser beide doppelt so groß wie beim ersten Draht, steht das Leistungsverhältnis bei <InlineMath math="2" />. Würde man nur die Länge verdoppeln, sänke die Leistung dagegen auf die Hälfte.
 
-Verfolge jeden Faktor als Vielfaches des ersten Drahts. Doppelte Länge verdoppelt den Widerstand, vierfache Fläche viertelt ihn, und die Leistung verhält sich umgekehrt zum Widerstand.
+## Nur einen Faktor beachtet
 
-<Chart
-  title={<>Der zweite Draht im Vergleich zum ersten</>}
-  description={<>Balkendiagramm des zweiten Drahts als Vielfache des ersten: Länge <InlineMath math="2" />, Querschnittsfläche <InlineMath math="4" />, Widerstand <InlineMath math="0{,}5" /> und Leistung <InlineMath math="2" />, bei derselben Spannung.</>}
-  bars="apart"
-  categories={["L\u00e4nge", "Querschnittsfl\u00e4che", "Widerstand", "Leistung"]}
-  series={[
-    { label: "Zweiter Draht", mark: "bar", values: [2, 4, 0.5, 2] },
-  ]}
-  valueLabel="Vielfaches des ersten Drahts"
-/>
+- Gleiche Leistung nimmt an, die Fläche verdopple sich nur mit dem Durchmesser, doch sie wächst mit dem **Quadrat des Durchmessers**.
+- Halbe Leistung nutzt <InlineMath math="P=I^2R" />, als bliebe der Strom gleich, doch fest ist die Spannung.
+- Vierfache Leistung berücksichtigt nur die größere Fläche und vergisst, dass die doppelte Länge den Widerstand verdoppelt.
 
-Die Spannung bleibt fest, also ist die Leistung umgekehrt proportional zum Widerstand, <InlineMath math="P=\dfrac{V^2}{R}" />. Der Widerstand halbiert sich, die Leistung verdoppelt sich. Der zweite Draht setzt also doppelt so viel Leistung um wie der erste.
+# Antwort
 
-# Warum die anderen Antworten falsch sind
-
-- Gleich nimmt an, die Fläche verdopple sich nur, doch sie wächst mit dem **Quadrat des Durchmessers**.
-- Halb nutzt <InlineMath math="P=I^2R" />, als bliebe der Strom gleich, doch fest ist die Spannung.
-- Vierfach berücksichtigt nur die Fläche und vergisst die doppelte Länge.
+Der zweite Draht setzt **doppelt so viel Leistung um wie der erste**.

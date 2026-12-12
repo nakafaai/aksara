@@ -1,4 +1,5 @@
-import { type CompileOptions, compile, runSync } from "@mdx-js/mdx";
+import type { CompileOptions } from "@mdx-js/mdx";
+import { compile, runSync } from "@mdx-js/mdx";
 import { ContentTreeSchema } from "@nakafa/aksara-contracts/tree";
 import {
   Array as Arr,
@@ -77,10 +78,13 @@ function referenceName(type: unknown): string {
   if (type === FRAGMENT) {
     return "fragment";
   }
-  return Option.match(MutableHashMap.get(placeholderNames, type), {
-    onNone: () => String(type),
-    onSome: (name) => name,
-  });
+  return placeholderNames.pipe(
+    MutableHashMap.get(type),
+    Option.match({
+      onNone: () => String(type),
+      onSome: (name) => name,
+    })
+  );
 }
 
 /** Normalizes one prop value, so that nested reference calls become elements too. */

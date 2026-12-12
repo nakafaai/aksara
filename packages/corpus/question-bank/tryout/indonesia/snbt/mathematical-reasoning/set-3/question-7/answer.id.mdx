@@ -1,10 +1,26 @@
-Setiap buku boleh diperpanjang atau tidak, dan pilihan untuk satu buku tidak memengaruhi buku lain. Jadi rencananya, **bandingkan dua pilihan untuk setiap jenis buku**, ambil yang lebih murah, lalu jumlahkan untuk semua buku.
+# Diketahui
 
-# Dua kemungkinan keterlambatan
+- **Pinjaman Lina**: <InlineMath math="4" /> buku biasa dan <InlineMath math="2" /> buku referensi dipinjam pada tanggal sama dan dikembalikan bersamaan <InlineMath math="23" /> hari sesudah batas pengembalian awal.
+- **Aturan perpanjangan**: setiap buku boleh diperpanjang sendiri-sendiri dengan biaya <InlineMath math="\text{Rp}3{.}000{,}00" /> untuk memundurkan batasnya <InlineMath math="7" /> hari.
+- **Tarif dan batas denda per buku**: masa tenggang <InlineMath math="3" /> hari, buku biasa <InlineMath math="\text{Rp}1{.}000{,}00" /> per hari (batas <InlineMath math="\text{Rp}20{.}000{,}00" />), dan buku referensi <InlineMath math="\text{Rp}2{.}500{,}00" /> per hari (batas <InlineMath math="\text{Rp}40{.}000{,}00" />).
+
+# Ditanyakan
+
+Berapa total biaya paling kecil yang mungkin dibayar Lina, yaitu biaya perpanjangan ditambah denda?
+
+# Penyelesaian
+
+> Perpanjangan hanya menguntungkan jika potongan dendanya melebihi biaya tiga ribu rupiah, jadi buku yang dendanya tetap mentok di batas justru lebih murah bila tidak diperpanjang.
+
+Setiap buku boleh diperpanjang atau tidak, dan pilihan untuk satu buku tidak memengaruhi buku lain. Jadi **bandingkan dua pilihan untuk setiap jenis buku**, ambil yang lebih murah, lalu jumlahkan untuk semua buku.
+
+## Dua kemungkinan keterlambatan
 
 Tanpa perpanjangan, setiap buku terlambat <InlineMath math="23" /> hari. Dengan perpanjangan, batasnya mundur <InlineMath math="7" /> hari, jadi buku itu terlambat <InlineMath math="23-7=16" /> hari dan ada **biaya perpanjangan <InlineMath math="\text{Rp}3{.}000" />**. Kedua keterlambatan itu lebih dari <InlineMath math="3" /> hari, jadi masa tenggang tidak menolong, dan semua harinya didenda.
 
-# Pilihan untuk buku biasa
+## Pilihan untuk buku biasa
+
+Bandingkan biaya satu buku biasa jika dibiarkan terlambat <InlineMath math="23" /> hari dengan biaya perpanjangan ditambah denda <InlineMath math="16" /> hari.
 
 <BlockMath math="\begin{aligned}
 \text{tanpa perpanjangan} &= \min(23\cdot1{.}000,\,20{.}000) = 20{.}000 \\
@@ -13,7 +29,9 @@ Tanpa perpanjangan, setiap buku terlambat <InlineMath math="23" /> hari. Dengan 
 
 Tanpa perpanjangan, denda <InlineMath math="23{.}000" /> dipotong batas menjadi <InlineMath math="20{.}000" />. Dengan perpanjangan, biayanya <InlineMath math="19{.}000" />, jadi **buku biasa sebaiknya diperpanjang** dan menghemat <InlineMath math="\text{Rp}1{.}000" /> per buku.
 
-# Pilihan untuk buku referensi
+## Pilihan untuk buku referensi
+
+Lakukan perbandingan yang sama untuk satu buku referensi yang batas dendanya <InlineMath math="\text{Rp}40{.}000" />.
 
 <BlockMath math="\begin{aligned}
 \text{tanpa perpanjangan} &= \min(23\cdot2{.}500,\,40{.}000) = 40{.}000 \\
@@ -36,7 +54,11 @@ Grafik berikut menaruh kedua pilihan untuk setiap jenis buku berdampingan. **Pil
   valueLabel="Biaya per buku (rupiah)"
 />
 
-# Total biaya terkecil
+Kontras kedua pasangan batang ini menunjukkan bahwa keputusan optimal harus dipisahkan menurut jenis buku, bukan disamaratakan.
+
+## Total biaya terkecil
+
+Gabungkan pilihan termurah untuk <InlineMath math="4" /> buku biasa yang diperpanjang dan <InlineMath math="2" /> buku referensi yang dibiarkan tanpa perpanjangan.
 
 <BlockMath math="\begin{aligned}
 \text{total} &= 4\cdot19{.}000+2\cdot40{.}000 \\
@@ -44,9 +66,16 @@ Grafik berikut menaruh kedua pilihan untuk setiap jenis buku berdampingan. **Pil
 &= 156{.}000\text{ rupiah}
 \end{aligned}" />
 
-Coba cek dengan dua cara yang serba sama. Memperpanjang semua buku memberi <InlineMath math="4\cdot19{.}000+2\cdot43{.}000=162{.}000" />, dan tidak memperpanjang sama sekali memberi <InlineMath math="4\cdot20{.}000+2\cdot40{.}000=160{.}000" />. Keduanya lebih mahal, jadi **pilihan campuran memang yang termurah**.
+Coba cek dengan dua cara yang serba sama, yaitu memperpanjang semua buku atau tidak memperpanjang satu pun.
 
-# Mengapa pilihan lain keliru
+<BlockMath math="\begin{aligned}
+\text{perpanjang semua} &= 4\cdot19{.}000+2\cdot43{.}000 = 162{.}000 \\
+\text{tanpa perpanjangan} &= 4\cdot20{.}000+2\cdot40{.}000 = 160{.}000
+\end{aligned}" />
+
+Keduanya lebih mahal, jadi **pilihan campuran memang yang termurah**.
+
+## Mengapa pilihan lain keliru
 
 Setiap pilihan lain **memakai keputusan perpanjangan yang sama untuk semua buku** atau salah membaca satu aturan.
 
@@ -55,4 +84,6 @@ Setiap pilihan lain **memakai keputusan perpanjangan yang sama untuk semua buku*
 - <InlineMath math="\text{Rp}162{.}000" /> adalah biaya kalau semua buku diperpanjang, termasuk buku referensi yang dendanya tidak turun.
 - <InlineMath math="\text{Rp}207{.}000" /> muncul kalau batas denda per buku diabaikan dan tidak ada buku yang diperpanjang.
 
-Jadi, total biaya paling kecil yang mungkin dibayar Lina adalah <InlineMath math="\text{Rp}156{.}000" />.
+# Jawaban
+
+**Total biaya paling kecil yang mungkin dibayar Lina adalah <InlineMath math="\text{Rp}156{.}000{,}00" />**.

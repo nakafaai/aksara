@@ -1,26 +1,70 @@
-# The cheapest bag is not the cheapest nitrogen
+# Given
 
-Each formula's nitrogen share sets how much of the bag is useful. **Two nitrogen atoms in each formula unit, but very different masses**, so the light urea carries the most. Dividing each price by its nitrogen gives the cost of one kilogram of nitrogen.
+A thruster burns hydrazine with dinitrogen tetroxide, <InlineMath math="2\text{N}_2\text{H}_4+\text{N}_2\text{O}_4\rightarrow3\text{N}_2+4\text{H}_2\text{O}" />, **until one reactant runs out**.
 
-<Chart
-  title={<>Cost of one kilogram of nitrogen</>}
-  description={<>Urea <InlineMath math="\text{RM}\,5.14" />, ammonium nitrate <InlineMath math="\text{RM}\,5.43" />, ammonium sulfate <InlineMath math="\text{RM}\,5.66" />.</>}
-  bars="apart"
-  categories={["Urea", "Ammonium nitrate", "Ammonium sulfate"]}
-  series={[
-    { label: "Cost", mark: "bar", values: [5.14, 5.43, 5.66] },
-  ]}
-  valueLabel="Cost (RM per kg N)"
-/>
+- Tanks: **<InlineMath math="6.40\text{ kg}" /> of hydrazine and <InlineMath math="8.28\text{ kg}" /> of dinitrogen tetroxide**.
+- Relative atomic masses: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{N}=14" />, <InlineMath math="\text{O}=16" />.
+- Molar volume at room conditions: <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Asked
+
+Which reactant runs out first, what mass of the other reactant is left, and what volume of nitrogen forms at room conditions.
+
+# Solution
+
+Picture making sandwiches that each need two slices of bread and one slice of cheese. A heavy block of cheese does not tell you whether the cheese or the bread runs out, because **sandwiches count slices, not kilograms**. The thruster counts molecules in the same way.
+
+> The limiting reactant is found by comparing moles against the ratio in the equation, never by comparing masses.
+
+## Moles from each tank
+
+Convert **both masses to moles** first, then test the tetroxide against the two to one ratio:
 
 <BlockMath math="\begin{aligned}
-\text{urea}&:\ \tfrac{28}{60}\times50=23.3\text{ kg N},\ \tfrac{120}{23.3}=5.14\text{ RM per kg}\\
-\text{NH}_4\text{NO}_3&:\ \tfrac{28}{80}\times50=17.5\text{ kg N},\ \tfrac{95}{17.5}=5.43\text{ RM per kg}\\
-(\text{NH}_4)_2\text{SO}_4&:\ \tfrac{28}{132}\times50=10.6\text{ kg N},\ \tfrac{60}{10.6}=5.66\text{ RM per kg}
+n(\text{N}_2\text{H}_4)&=\frac{6400}{32}=200\text{ mol}\\
+n(\text{N}_2\text{O}_4)&=\frac{8280}{92}=90.0\text{ mol}\\
+n(\text{N}_2\text{H}_4)_\text{needed}&=2\times90.0=180\text{ mol}<200\text{ mol}
 \end{aligned}" />
 
-# Why the other options are wrong
+The flowchart below follows both tanks into the reaction. Find the tank whose arrow ends in a leftover box.
 
-- <InlineMath math="10.6\text{ kg}" /> picks the cheapest bag, but its nitrogen costs the most per kilogram.
-- <InlineMath math="8.75\text{ kg}" /> counts only the ammonium nitrogen. **The nitrate ion carries a nitrogen atom too**.
-- <InlineMath math="11.7\text{ kg}" /> counts one nitrogen in urea, though <InlineMath math="\text{CO(NH}_2)_2" /> has two.
+<Mermaid
+  title={<>Two tanks, one limit</>}
+  description={<>Moles from each tank, the ratio that picks the limiting one, and the nitrogen that forms.</>}
+  chart={`
+    flowchart LR
+      N0["6.40 kg N₂H₄: 200 mol"]
+      N1["8.28 kg N₂O₄: 90.0 mol"]
+      N2["90.0 mol N₂O₄ uses 180 mol N₂H₄"]
+      N3["N₂H₄ left: 20.0 mol, 0.640 kg"]
+      N4["N₂ formed: 270 mol, 6.48 m³"]
+      N0 --> N2
+      N1 --> N2
+      N2 --> N3
+      N2 --> N4
+  `}
+/>
+
+The tetroxide is used up after <InlineMath math="180\text{ mol}" /> of hydrazine has burnt, so **<InlineMath math="20.0\text{ mol}" /> of hydrazine stays in its tank**.
+
+## Leftover hydrazine and nitrogen formed
+
+**The tetroxide sets every product amount**, since it runs out first:
+
+<BlockMath math="\begin{aligned}
+m(\text{N}_2\text{H}_4)_\text{left}&=(200-180)\times32=640\text{ g}=0.640\text{ kg}\\
+n(\text{N}_2)&=3\times90.0=270\text{ mol}\\
+V(\text{N}_2)&=270\times24=6480\text{ dm}^3=6.48\text{ m}^3
+\end{aligned}" />
+
+Both tanks feed nitrogen atoms into the product, <InlineMath math="360\text{ mol}" /> from the hydrazine and <InlineMath math="180\text{ mol}" /> from the tetroxide. Together that is <InlineMath math="540\text{ mol}" /> of atoms in <InlineMath math="270\text{ mol}" /> of nitrogen molecules, which checks the volume.
+
+## Where the tank masses mislead
+
+- Hydrazine running out with <InlineMath math="7.20\text{ m}^3" /> trusts the masses, but **<InlineMath math="8.28\text{ kg}" /> of tetroxide is only <InlineMath math="90.0\text{ mol}" />**.
+- <InlineMath math="3.52\text{ kg}" /> of hydrazine left pairs the reactants one to one and ignores the two hydrazine molecules each tetroxide needs.
+- <InlineMath math="2.16\text{ m}^3" /> gives each tetroxide **one nitrogen molecule instead of three**.
+
+# Answer
+
+**Dinitrogen tetroxide** runs out first, leaving **<InlineMath math="0.640\text{ kg}" /> of hydrazine**, and **<InlineMath math="6.48\text{ m}^3" /> of nitrogen** forms at room conditions.

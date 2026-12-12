@@ -7,27 +7,40 @@ export const metadata = {
    subject: "Linear Methods of AI",
 };
 
-## A Basis That Separates the Coordinate Directions
+## Uncoupling Coordinates
 
 Diagonalization rewrites a linear transformation in a <Highlight>basis of eigenvectors</Highlight>. In that basis, each coordinate is multiplied by its own eigenvalue, so the coordinates stop mixing with one another.
 
-The main goal is to find a basis in which the linear transformation <InlineMath math="y = A \cdot x" /> is represented by the diagonal matrix <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />. If the eigenbasis can be chosen orthonormally, then <InlineMath math="S^{-1} = S^T" /> in the real case and <InlineMath math="S^{-1} = S^H" /> in the complex case.
-
-## Definition of Diagonalization
-
-A matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> is called **diagonalizable** if it is similar to some diagonal matrix <InlineMath math="\Lambda \in \mathbb{K}^{n \times n}" />, that is, if there exists an invertible matrix <InlineMath math="S \in \mathbb{K}^{n \times n}" /> such that:
+The main goal is to find a basis in which the linear map <InlineMath math="y = Ax" /> takes diagonal form:
 
 <BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
 
-Equivalently, <InlineMath math="A = S\Lambda S^{-1}" />. Repeated application then has the form:
+When the eigenbasis is orthonormal, the inverse simplifies to <InlineMath math="S^{-1} = S^T" /> in the real case and <InlineMath math="S^{-1} = S^H" /> in the complex case.
 
-For every nonnegative integer <InlineMath math="m" />:
+## Similarity to a Diagonal
+
+A diagonalizable matrix acts like pure **coordinate scaling** once you switch to its eigenvector basis. Comparing the similarity definition with the column-by-column eigenvector equations shows why invertibility of the change-of-basis matrix <InlineMath math="S" /> is the deciding condition.
+
+### Similarity Definition
+
+A matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> is called **diagonalizable** if it is similar to some diagonal matrix <InlineMath math="\Lambda \in \mathbb{K}^{n \times n}" />, meaning an invertible matrix <InlineMath math="S \in \mathbb{K}^{n \times n}" /> satisfies:
+
+<BlockMath math="\Lambda = S^{-1} \cdot A \cdot S" />
+
+Equivalently, <InlineMath math="A = S\Lambda S^{-1}" />. Raising <InlineMath math="A" /> to any nonnegative integer power <InlineMath math="m" /> cancels every inner <InlineMath math="S^{-1}S" /> pair:
 
 <BlockMath math="A^m = S\Lambda^m S^{-1}" />
 
 Because <InlineMath math="\Lambda^m" /> is obtained by raising each diagonal entry to the power <InlineMath math="m" />, diagonalization turns a matrix-power problem into scalar arithmetic.
 
-For <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, the eigenvectors <InlineMath math="v_1=(1,1)" /> and <InlineMath math="v_2=(-1,1)" /> become the columns of <InlineMath math="S=\begin{pmatrix}1&-1\\1&1\end{pmatrix}" />, and the eigenvalues fill <InlineMath math="D=\operatorname{diag}(3,1)" />. In the basis <InlineMath math="v_1,v_2" />, the matrix only stretches the direction <InlineMath math="v_1" /> by three, which is exactly <InlineMath math="A=SDS^{-1}" />.
+Examine a concrete <InlineMath math="2 \times 2" /> symmetric matrix with eigenvectors <InlineMath math="v_1=(1,1)" /> and <InlineMath math="v_2=(-1,1)" />:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad S = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
+<BlockMath math="D = \operatorname{diag}(3, 1), \qquad A = SDS^{-1}" />
+</MathContainer>
+
+In the basis <InlineMath math="v_1, v_2" />, the matrix stretches the direction <InlineMath math="v_1" /> by three while keeping <InlineMath math="v_2" /> unchanged.
 
 <MathVisual
   title={<><InlineMath math="A=SDS^{-1}" /> stretches the eigenbasis cell</>}
@@ -56,23 +69,25 @@ For <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" />, the eigenvecto
   }}
 />
 
-## Basic Conditions for Diagonalization
+The gray eigenbasis cell turns into the violet parallelogram by stretching three times along the teal direction <InlineMath math="v_1" /> while keeping the orange edge <InlineMath math="v_2" /> pinned in place. No rotation or mixing occurs between those two basis directions.
 
-When can a matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> be diagonalized? The answer is when we can find a basis of <InlineMath math="\mathbb{K}^n" /> that consists entirely of eigenvectors <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> of <InlineMath math="A" /> with corresponding eigenvalues <InlineMath math="\lambda_1, \ldots, \lambda_n \in \mathbb{K}" />.
+### Eigenbasis Equivalence
 
-The diagonal matrix <InlineMath math="\Lambda" /> is:
+When can a matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> be diagonalized? Exactly when you can form a basis of <InlineMath math="\mathbb{K}^n" /> consisting entirely of eigenvectors <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> of <InlineMath math="A" /> with corresponding eigenvalues <InlineMath math="\lambda_1, \ldots, \lambda_n \in \mathbb{K}" />.
 
-<BlockMath math="\begin{aligned} \Lambda &amp;= \begin{pmatrix} \lambda_1 &amp; &amp; \\ &amp; \ddots &amp; \\ &amp; &amp; \lambda_n \end{pmatrix} \\ &amp;= \text{diag}(\lambda_1, \ldots, \lambda_n) \end{aligned}" />
+The diagonal matrix <InlineMath math="\Lambda" /> holds those eigenvalues and <InlineMath math="S" /> holds the eigenvectors as its columns:
 
-The matrix <InlineMath math="S" /> has the eigenvectors as its columns:
-
+<MathContainer>
+<BlockMath math="\Lambda = \begin{pmatrix} \lambda_1 & & \\ & \ddots & \\ & & \lambda_n \end{pmatrix} = \text{diag}(\lambda_1, \ldots, \lambda_n)" />
 <BlockMath math="S = (v_1 \quad \ldots \quad v_n)" />
+<BlockMath math="\Lambda = S^{-1}AS \iff AS = S\Lambda \iff Av_i = \lambda_i v_i \quad (i = 1, \ldots, n)" />
+</MathContainer>
 
-If <InlineMath math="A" /> is diagonalizable, then the columns <InlineMath math="v_1, \ldots, v_n" /> of <InlineMath math="S" /> form a **basis of eigenvectors**. From <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" /> we obtain <InlineMath math="A \cdot S = S \cdot \Lambda" /> and thus <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" /> for <InlineMath math="i = 1, \ldots, n" />.
+If <InlineMath math="A" /> is diagonalizable, the columns of the invertible matrix <InlineMath math="S" /> form a **basis of eigenvectors**, because multiplying on the left by <InlineMath math="S" /> matches each column of <InlineMath math="AS" /> to <InlineMath math="\lambda_i v_i" />.
 
-Conversely, if <InlineMath math="v_1, \ldots, v_n" /> is a basis of eigenvectors, then <InlineMath math="S" /> is invertible and from <InlineMath math="A \cdot v_i = \lambda_i \cdot v_i" /> for <InlineMath math="i = 1, \ldots, n" /> we obtain <InlineMath math="A \cdot S = S \cdot \Lambda" /> and thus <InlineMath math="\Lambda = S^{-1} \cdot A \cdot S" />.
+Conversely, whenever <InlineMath math="v_1, \ldots, v_n" /> is a basis of eigenvectors, the column matrix <InlineMath math="S" /> is invertible, so multiplying <InlineMath math="AS = S\Lambda" /> on the left by <InlineMath math="S^{-1}" /> recovers the diagonal form <InlineMath math="\Lambda" />.
 
-## A Matrix That Cannot Be Diagonalized
+## Defective Shear Matrix
 
 Consider the matrix:
 
@@ -93,7 +108,11 @@ The span shown above contains all scalar multiples of the displayed vector and h
 | Identity <InlineMath math="I_2" /> | <InlineMath math="2" /> | <InlineMath math="2" /> | Yes |
 | Matrix <InlineMath math="A" /> above | <InlineMath math="2" /> | <InlineMath math="1" /> | No |
 
-Try to find a second direction that stays put in this scene. The gray unit square is pushed sideways into the magenta parallelogram: its bottom edge, along <InlineMath math="e_1" />, stays in place, but every other vector tilts toward the <InlineMath math="x" />-axis, like <InlineMath math="e_2" />, which becomes <InlineMath math="Ae_2=(2,1)^T" />. The only eigendirection is <InlineMath math="E_A(1)=\operatorname{span}\{e_1\}" />, and that is not enough for a basis of the plane.
+Try to find a second invariant direction in the plane. The gray unit square shears sideways into the magenta parallelogram: its bottom edge along <InlineMath math="e_1" /> stays fixed, while <InlineMath math="e_2" /> tilts onto <InlineMath math="Ae_2=(2,1)^T" />, leaving only a one-dimensional eigenspace:
+
+<BlockMath math="E_A(1) = \operatorname{span}\{e_1\}" />
+
+One line cannot span <InlineMath math="\mathbb{R}^2" />, so no invertible eigenbasis matrix exists.
 
 <MathVisual
   title={<>The shear <InlineMath math="A=\begin{pmatrix}1&2\\0&1\end{pmatrix}" /> leaves only one eigendirection</>}
@@ -124,7 +143,9 @@ Try to find a second direction that stays put in this scene. The gray unit squar
   }}
 />
 
-## Requirements for Matrix Diagonalization
+Every vertical ray tilts right toward the horizontal axis, leaving only violet <InlineMath math="e_1" /> aligned with its image. Because the shear collapses two algebraic copies of eigenvalue <InlineMath math="1" /> onto a single geometric line, it cannot be diagonalized.
+
+## Splitting and Multiplicities
 
 If a matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" /> is diagonalizable, then the characteristic polynomial <InlineMath math="\chi_A(t)" /> of <InlineMath math="A" /> over <InlineMath math="\mathbb{K}" /> factors into linear factors:
 
@@ -146,7 +167,9 @@ Repeated eigenvalues require an additional check. Each eigenvalue has algebraic 
 
 <BlockMath math="\dim E_A(\lambda_i) \leq \mu_A(\lambda_i)" />
 
-## Diagonalization Characterization Theorem
+> Diagonalization fails the moment even one repeated eigenvalue has fewer independent eigenvectors than its algebraic multiplicity.
+
+## Diagonalizability Criterion
 
 For a matrix <InlineMath math="A \in \mathbb{K}^{n \times n}" />, the following statements are equivalent:
 
@@ -172,7 +195,14 @@ For each <InlineMath math="i = 1, \ldots, k" />, let <InlineMath math="v_1^{(i)}
 
 These vectors form a basis of <InlineMath math="\mathbb{K}^n" /> consisting of eigenvectors of <InlineMath math="A" />. Therefore, <InlineMath math="A" /> is diagonalizable.
 
-Take <InlineMath math="A=\begin{pmatrix}2&0&-1\\0&2&-1\\0&0&1\end{pmatrix}" /> with <InlineMath math="\chi_A(t)=(2-t)^2(1-t)" />. The eigenspace <InlineMath math="E_A(2)" /> is the plane <InlineMath math="z=0" /> of dimension <InlineMath math="2" />, equal to its algebraic multiplicity, and <InlineMath math="E_A(1)" /> is the line through <InlineMath math="(1,1,1)" />. The dimensions <InlineMath math="2+1=3" /> fill the whole space, so <InlineMath math="A" /> is diagonalizable.
+Check a <InlineMath math="3 \times 3" /> matrix whose repeated eigenvalue <InlineMath math="2" /> supplies a full two-dimensional eigenspace:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 0 & -1 \\ 0 & 2 & -1 \\ 0 & 0 & 1 \end{pmatrix}" />
+<BlockMath math="\chi_A(t) = (2-t)^2(1-t)" />
+</MathContainer>
+
+Here <InlineMath math="E_A(2)" /> is the horizontal plane <InlineMath math="z=0" /> of dimension <InlineMath math="2" />, matching its algebraic multiplicity, while <InlineMath math="E_A(1)" /> is the line through <InlineMath math="(1,1,1)" />. Because <InlineMath math="2+1=3" />, the eigenspaces span all of <InlineMath math="\mathbb{R}^3" /> and <InlineMath math="A" /> is diagonalizable.
 
 <MathVisual
   title={<>Eigenspaces that fill <InlineMath math="\mathbb R^3" /></>}
@@ -199,3 +229,5 @@ Take <InlineMath math="A=\begin{pmatrix}2&0&-1\\0&2&-1\\0&0&1\end{pmatrix}" /> w
     "image": <InlineMath math="Aw" />,
   }}
 />
+
+Any vector <InlineMath math="w" /> splits cleanly into a piece in the violet plane <InlineMath math="E_A(2)" /> that doubles in length and a piece along the teal line <InlineMath math="E_A(1)" /> that stays unchanged, landing directly on the orange image <InlineMath math="Aw=(3,1,1)" />. Because the plane and line together span all three dimensions, <InlineMath math="A" /> diagonalizes completely.

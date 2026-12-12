@@ -1,10 +1,26 @@
+# Given
+
+- **Opening stock of <InlineMath math="120" /> sacks**, **order size of <InlineMath math="150" /> sacks**, **<InlineMath math="3" />-day lead time**, and the <InlineMath math="12" />-day demand table stay fixed.
+- The shop changes only the **reorder point** from <InlineMath math="60" /> sacks to a new threshold.
+- The new reorder point must produce **zero lost sales** over all <InlineMath math="12" /> days.
+
+# Asked
+
+What is the smallest reorder point that prevents any lost sales over those <InlineMath math="12" /> days?
+
+# Solution
+
+> Preventing the first shortage on day <InlineMath math="5" /> immediately sets a floor on the reorder point, and simulating the remaining days tests whether that floor suffices through day twelve.
+
 You're looking for the smallest reorder point that lets every request be served. The plan: first find **the day by which the first order has to be placed** so that day <InlineMath math="5" /> is safe, then check whether that reorder point also saves the days after it.
 
-# The first order has to come earlier
+## The first order has to come earlier
 
-Under the given rules, the stock at the end of days <InlineMath math="1" /> to <InlineMath math="4" /> is <InlineMath math="100" />, <InlineMath math="75" />, <InlineMath math="45" /> and <InlineMath math="25" />. Day <InlineMath math="5" /> asks for <InlineMath math="35" /> sacks, so the goods have to arrive on the morning of day <InlineMath math="5" />. That means **the order has to be placed by the end of day <InlineMath math="2" />**, when the stock is <InlineMath math="75" /> sacks. An order is only placed when the stock is at most the reorder point, so the reorder point is at least <InlineMath math="75" />.
+Under the given rules, the stock at the end of days <InlineMath math="1" /> to <InlineMath math="4" /> is <InlineMath math="100" />, <InlineMath math="75" />, <InlineMath math="45" /> and <InlineMath math="25" />. Day <InlineMath math="5" /> asks for <InlineMath math="35" /> sacks, so the goods have to arrive on the morning of day <InlineMath math="5" />.
 
-# Checking the days after it
+That means **the order has to be placed by the end of day <InlineMath math="2" />**, when the stock is <InlineMath math="75" /> sacks. An order is only placed when the stock is at most the reorder point, so the reorder point is at least <InlineMath math="75" />.
+
+## Checking the days after it
 
 With a reorder point of <InlineMath math="75" />, the first order arrives on day <InlineMath math="5" />.
 
@@ -28,7 +44,9 @@ The chart below follows the end-of-day stock with a reorder point of <InlineMath
   valueLabel="Stock (sacks)"
 />
 
-# The tempting wrong options
+The chart confirms no day runs short with a <InlineMath math="75" />-sack reorder point, since hitting zero at the end of day <InlineMath math="9" /> happens only after the full request is filled.
+
+## The tempting wrong options
 
 Every other option also serves every request, but **it isn't the smallest**, because it comes from a wrong way of estimating.
 
@@ -37,4 +55,6 @@ Every other option also serves every request, but **it isn't the smallest**, bec
 - <InlineMath math="120" /> sacks is the demand of days <InlineMath math="8" /> to <InlineMath math="10" />, <InlineMath math="25+45+50" />.
 - <InlineMath math="125" /> sacks is the largest demand of three days in a row, <InlineMath math="45+50+30" />.
 
-So the smallest reorder point with no lost sales is <InlineMath math="75" /> sacks.
+# Answer
+
+**The smallest reorder point with no lost sales is <InlineMath math="75" /> sacks**.

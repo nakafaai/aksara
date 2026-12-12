@@ -1,10 +1,22 @@
-You're looking for the largest total distance that still fits the <InlineMath math="\text{Rp}1{,}900{,}000" /> budget. The plan: check every rental length starting at <InlineMath math="4" /> days, work out the furthest distance for each package, and take the largest. **A longer rental can actually buy more distance**, so don't stop at <InlineMath math="4" /> days.
+# Given
 
-# Why a longer rental can help
+A group needs a car for at least **<InlineMath math="4" /> days** with a maximum budget of **<InlineMath math="\text{Rp}1{,}900{,}000" />**. They may rent longer than <InlineMath math="4" /> days and choose Package A, B, or C as long as total cost stays within budget, and distance counts in **whole kilometres**.
+
+# Asked
+
+The greatest whole-kilometre total distance the group can drive within their budget.
+
+# Solution
+
+> Because a five-day rental unlocks the twenty-percent daily-rate discount and Package B adds extra mileage allowance each day, booking extra days can actually stretch the same budget further.
+
+Check every rental length from <InlineMath math="4" /> days upward, compute each package's furthest feasible distance, and pick the peak. **Renting beyond four days** can unlock more distance, so test all viable durations.
+
+## Why a longer rental adds distance
 
 Adding a day does add to the day charge. But from <InlineMath math="5" /> days on, **the day rate is discounted** by <InlineMath math="20\%" />, and every rental day of Package B **adds** <InlineMath math="150\text{ km}" /> of allowance. Together these can outweigh the extra cost, so every rental length has to be checked.
 
-# The furthest distance for each rental length
+## The furthest distance for each rental length
 
 For Package A, divide what's left of the budget after the day charge by <InlineMath math="1{,}500" />. For Package B, divide what's left by <InlineMath math="3{,}000" /> and then add the allowance. Here's the calculation for <InlineMath math="6" /> days with Package B:
 
@@ -24,7 +36,11 @@ Distances count in whole kilometres, so **the excess is rounded down** to <Inlin
 | <InlineMath math="6" /> days | <InlineMath math="626\text{ km}" /> | <InlineMath math="973\text{ km}" /> | costs <InlineMath math="2{,}400{,}000" />, over budget |
 | <InlineMath math="7" /> days | <InlineMath math="520\text{ km}" /> | day charge <InlineMath math="1{,}960{,}000" />, over budget | over budget |
 
-From <InlineMath math="7" /> days on, Package B's day charge is already <InlineMath math="0.8\times7\times350{,}000=1{,}960{,}000" />, more than the budget. Package A keeps getting worse because its day charge keeps rising. So **the largest distance comes from Package B** for <InlineMath math="6" /> days, namely <InlineMath math="973\text{ km}" />.
+From <InlineMath math="7" /> days onward, Package B's day charge alone hits <InlineMath math="\text{Rp}1{,}960{,}000" />, already above budget:
+
+<BlockMath math="0.8\times7\times350{,}000=1{,}960{,}000" />
+
+Package A also shrinks as its day charge keeps climbing. So **the largest distance comes from Package B** for <InlineMath math="6" /> days, namely <InlineMath math="973\text{ km}" />.
 
 The chart below sums up that table. **Package B's bar keeps rising up to <InlineMath math="6" /> days**, then disappears at <InlineMath math="7" /> days because the day charge alone is already over budget.
 
@@ -40,7 +56,9 @@ The chart below sums up that table. **Package B's bar keeps rising up to <Inline
   valueLabel="Distance (km)"
 />
 
-# Checking the budget limit
+The tallest bar sits clearly at Package B for <InlineMath math="6" /> days at <InlineMath math="973\text{ km}" />, whereas Package A declines after <InlineMath math="5" /> days and Package B drops out at <InlineMath math="7" /> days once its day charge breaks the budget.
+
+## Checking the budget limit
 
 Check the cost of Package B for <InlineMath math="6" /> days at the answer and one kilometre beyond it:
 
@@ -53,4 +71,6 @@ So <InlineMath math="973\text{ km}" /> still fits the budget, while **one more k
 
 Common slips: stopping at <InlineMath math="4" /> days gives <InlineMath math="766\text{ km}" />, stopping at <InlineMath math="5" /> days gives <InlineMath math="916\text{ km}" />, and rounding <InlineMath math="73.3" /> up gives <InlineMath math="974\text{ km}" />, which breaks the budget.
 
-So the furthest total distance the group can drive is <InlineMath math="973\text{ km}" />.
+# Answer
+
+The furthest total distance the group can drive within budget is **<InlineMath math="973\text{ km}" />** on a <InlineMath math="6" />-day Package B rental.

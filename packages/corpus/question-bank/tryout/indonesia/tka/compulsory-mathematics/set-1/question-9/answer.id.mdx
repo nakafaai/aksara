@@ -1,6 +1,26 @@
-# Kapan sebuah pangkat bernilai satu
+# Diketahui
 
-Soal ini meminta jumlah semua penyelesaian, jadi kamu harus menemukan **semua** nilai <InlineMath math="x" />, tidak boleh ada yang terlewat atau kelebihan. Sebut bilangan pokoknya <InlineMath math="B=x^2-7x+11" /> dan pangkatnya <InlineMath math="E=x-1" />.
+Persamaan berikut berlaku untuk <InlineMath math="x" /> real.
+
+<BlockMath math="\left(x^2-7x+11\right)^{x-1}=1" />
+
+Pada soal ini, **pangkat dari bilangan negatif hanya boleh bilangan bulat**, dan bentuk <InlineMath math="0^b" /> **hanya didefinisikan untuk <InlineMath math="b>0" />**.
+
+# Ditanyakan
+
+Jumlah semua bilangan real <InlineMath math="x" /> yang memenuhi persamaan.
+
+# Penyelesaian
+
+> Pangkat yang bernilai satu punya beberapa pintu masuk, dan setiap pintu membawa syaratnya sendiri, sehingga calon yang lolos dari persamaannya belum tentu lolos dari syarat pintunya.
+
+Bayangkan tiga pintu menuju angka <InlineMath math="1" />. Bilangan pokoknya <InlineMath math="1" />, pangkatnya <InlineMath math="0" />, atau bilangan pokoknya <InlineMath math="-1" /> dengan pangkat genap. **Buka setiap pintu, kumpulkan calonnya, lalu buang calon yang melanggar syarat pintunya sendiri**.
+
+## Kapan sebuah pangkat bernilai satu
+
+Soal ini meminta jumlah semua penyelesaian, jadi kamu harus menemukan **semua** nilai <InlineMath math="x" />, tidak boleh ada yang terlewat atau kelebihan. Sebut bilangan pokoknya <InlineMath math="B" /> dan pangkatnya <InlineMath math="E" />.
+
+<BlockMath math="B=x^2-7x+11,\qquad E=x-1" />
 
 Bentuk <InlineMath math="B^E" /> bernilai <InlineMath math="1" /> hanya dengan tiga cara:
 
@@ -28,7 +48,9 @@ Pohon berikut memetakan ketiga kasus sampai ke setiap calon penyelesaian. **Seti
 
 Kalau <InlineMath math="B" /> positif dan bukan <InlineMath math="1" />, pangkatnya harus <InlineMath math="0" />. Kalau <InlineMath math="B" /> negatif, aturan soal hanya mengizinkan pangkat bulat, dan pangkat bulat dari bilangan negatif selain <InlineMath math="-1" /> tidak pernah sama dengan <InlineMath math="1" /> kecuali pangkatnya nol. Jadi **ketiga kasus di tabel sudah mencakup semua kemungkinan**.
 
-# Bilangan pokok satu
+## Bilangan pokok satu
+
+Samakan bilangan pokok dengan <InlineMath math="1" />, lalu faktorkan persamaan kuadratnya.
 
 <BlockMath math="\begin{aligned}
 x^2-7x+11&=1 \\
@@ -38,13 +60,17 @@ x^2-7x+10&=0 \\
 
 Didapat <InlineMath math="x=2" /> dan <InlineMath math="x=5" />. Pangkatnya <InlineMath math="1" /> dan <InlineMath math="4" />, dan <InlineMath math="1" /> dipangkatkan berapa pun tetap <InlineMath math="1" />. Keduanya **diterima**.
 
-# Pangkat nol
+## Pangkat nol
+
+Pangkat nol hanya terjadi di satu nilai <InlineMath math="x" />, dan di nilai itu bilangan pokoknya harus dicek tidak nol.
 
 <BlockMath math="x-1=0\iff x=1,\qquad B(1)=1-7+11=5\ne0" />
 
 Hasilnya <InlineMath math="5^0=1" />, jadi <InlineMath math="x=1" /> **diterima**. Syarat <InlineMath math="B\ne0" /> perlu dicek karena <InlineMath math="0^0" /> tidak didefinisikan.
 
-# Bilangan pokok minus satu
+## Bilangan pokok minus satu
+
+Samakan bilangan pokok dengan <InlineMath math="-1" />, lalu periksa apakah pangkat setiap calon genap.
 
 <BlockMath math="\begin{aligned}
 x^2-7x+11&=-1 \\
@@ -58,11 +84,15 @@ Penyelesaiannya <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath ma
 
 <BlockMath math="1+2+3+5=11" />
 
-# Kenapa pilihan lain salah
+## Jebakan kasus yang terlewat atau berlebih
+
+Setiap pilihan yang keliru lahir dari pintu yang tidak dibuka atau dari calon yang tidak dicek syarat pintunya.
 
 - <InlineMath math="7" /> hanya memakai kasus bilangan pokok satu, yaitu <InlineMath math="2+5" />.
 - <InlineMath math="8" /> memakai bilangan pokok satu dan pangkat nol, tetapi **lupa kasus bilangan pokok <InlineMath math="-1" />**.
 - <InlineMath math="10" /> lupa kasus pangkat nol, yaitu <InlineMath math="2+5+3" />.
 - <InlineMath math="15" /> ikut menghitung <InlineMath math="x=4" />, padahal pangkatnya ganjil sehingga hasilnya <InlineMath math="-1" />.
 
-Jadi, jumlah semua nilai <InlineMath math="x" /> yang memenuhi adalah <InlineMath math="11" />.
+# Jawaban
+
+**Jumlah semua nilai <InlineMath math="x" /> yang memenuhi adalah <InlineMath math="11" />**, dari penyelesaian <InlineMath math="1" />, <InlineMath math="2" />, <InlineMath math="3" />, dan <InlineMath math="5" />.

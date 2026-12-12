@@ -1,6 +1,18 @@
-Kamu mencari rencana perjalanan termurah untuk <InlineMath math="100" /> peserta. Ada dua hal yang dibatasi: **jumlah kursi harus cukup**, dan **setiap perjalanan harus tiba paling lambat pukul 08.30**. Rencananya: hitung dulu berapa perjalanan yang masih sempat, lalu cari kombinasi termurah di antara perjalanan itu.
+# Diketahui
 
-# Perjalanan yang masih tiba tepat waktu
+Tersedia <InlineMath math="1" /> bus (kapasitas <InlineMath math="30" /> orang, <InlineMath math="25" /> menit sekali jalan, biaya <InlineMath math="\text{Rp}150{.}000{,}00" /> per perjalanan) dan <InlineMath math="2" /> minibus (kapasitas <InlineMath math="14" /> orang, <InlineMath math="20" /> menit sekali jalan, biaya <InlineMath math="\text{Rp}65{.}000{,}00" /> per perjalanan).
+
+**Semua kendaraan siap di stasiun pukul 07.00** untuk mengangkut <InlineMath math="100" /> peserta agar seluruhnya tiba di gedung paling lambat pukul 08.30. Biaya hanya dihitung untuk perjalanan dari stasiun ke gedung.
+
+# Ditanyakan
+
+Berapa biaya antar-jemput paling murah agar <InlineMath math="100" /> peserta tiba paling lambat pukul 08.30?
+
+# Penyelesaian
+
+> Tentukan dulu jumlah maksimum perjalanan bus dan minibus yang masih sempat tiba paling lambat pukul 08.30, lalu uji kombinasi perjalanan yang memenuhi seratus kursi untuk menemukan biaya terendah.
+
+## Perjalanan yang masih tiba tepat waktu
 
 Satu kendaraan bolak-balik, jadi jarak antara dua keberangkatannya adalah dua kali waktu tempuh. Bus berangkat setiap <InlineMath math="50" /> menit, dan minibus setiap <InlineMath math="40" /> menit.
 
@@ -15,7 +27,7 @@ Satu kendaraan bolak-balik, jadi jarak antara dua keberangkatannya adalah dua ka
 
 Jadi **bus paling banyak melakukan dua perjalanan**, dan setiap minibus juga paling banyak dua perjalanan. Karena ada dua minibus, perjalanan minibus paling banyak <InlineMath math="4" />.
 
-# Kombinasi termurah
+## Kombinasi termurah
 
 Misalkan ada <InlineMath math="b" /> perjalanan bus dan <InlineMath math="m" /> perjalanan minibus, dengan <InlineMath math="b\le2" /> dan <InlineMath math="m\le4" />. Kursinya harus cukup: <InlineMath math="30b+14m\ge100" />. Coba setiap nilai <InlineMath math="b" />.
 
@@ -45,7 +57,9 @@ Grafik berikut menghitung kursi beberapa susunan perjalanan yang masih tiba tepa
   valueLabel="Banyak kursi"
 />
 
-# Pilihan yang keliru
+Dari grafik terlihat bahwa hanya rencana dengan <InlineMath math="2" /> perjalanan bus yang bisa melampaui garis <InlineMath math="100" /> peserta, dan tambahan <InlineMath math="3" /> perjalanan minibus sudah mencukupi tanpa perlu perjalanan keempat.
+
+## Pilihan yang keliru
 
 Pilihan lain **melupakan batas waktu atau tidak mencari kombinasi termurah**.
 
@@ -54,4 +68,6 @@ Pilihan lain **melupakan batas waktu atau tidak mencari kombinasi termurah**.
 - <InlineMath math="\text{Rp}520{.}000{,}00" /> memakai <InlineMath math="8" /> perjalanan minibus karena biaya per kursinya lebih murah, padahal itu tidak sempat dan juga tidak termurah.
 - <InlineMath math="\text{Rp}560{.}000{,}00" /> memakai semua perjalanan yang sempat, padahal satu perjalanan minibus tidak diperlukan.
 
-Jadi, biaya antar-jemput paling murah agar <InlineMath math="100" /> peserta tiba paling lambat pukul 08.30 adalah <InlineMath math="\text{Rp}495{.}000{,}00" />.
+# Jawaban
+
+**Biaya antar-jemput paling murah agar <InlineMath math="100" /> peserta tiba paling lambat pukul 08.30 adalah <InlineMath math="\text{Rp}495{.}000{,}00" />**.

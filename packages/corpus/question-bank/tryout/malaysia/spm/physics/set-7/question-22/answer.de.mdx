@@ -1,0 +1,93 @@
+# Gegeben
+
+Auto und Baum sind **<InlineMath math="10{,}0\text{ m}" /> voneinander entfernt**, also überspannt jede Seilhälfte <InlineMath math="5{,}0\text{ m}" /> entlang dieser Linie. Ein Schub von <InlineMath math="400\text{ N}" /> **senkrecht auf die Seilmitte** verschiebt sie um <InlineMath math="0{,}50\text{ m}" /> zur Seite, und **jede Hälfte bleibt gerade**. Das Auto bewegt sich erst, wenn **der Zug daran <InlineMath math="2500\text{ N}" /> erreicht**.
+
+# Gesucht
+
+Die Seilkraft, der kleinste seitliche Schub, der das Auto bei <InlineMath math="0{,}50\text{ m}" /> Auslenkung befreit, und die größte seitliche Auslenkung der Mitte, bei der ein Schub von <InlineMath math="400\text{ N}" /> das Auto noch befreit.
+
+# Lösung
+
+Häng ein nasses Handtuch auf eine straffe Wäscheleine, und die Leine hängt trotzdem ein wenig durch. Eine straffere Leine hängt weniger durch, **zieht aber viel stärker**, und genau diesen Trick nutzt der Fahrer: Ein kleiner Schub zur Seite wird zu einem großen Zug entlang des Seils.
+
+> Beide Seilhälften halten den Schub gemeinsam, also ist der Schub doppelt so groß wie der Seitenanteil der Seilkraft, nicht einfach.
+
+## Der Winkel jeder Seilhälfte
+
+Jede Hälfte läuft von der Mitte zu einem Ende, **<InlineMath math="0{,}50\text{ m}" /> zur Seite auf <InlineMath math="5{,}0\text{ m}" /> entlang der Linie**:
+
+<BlockMath math="\begin{aligned}
+\tan\theta&=\frac{0{,}50}{5{,}0}=0{,}10\\
+\theta&=5{,}71^\circ,\quad \sin\theta=0{,}0995
+\end{aligned}" />
+
+## Die Seilkraft
+
+Das Kräftetisch-Labor unten bildet die Seilmitte nach, jedes Gramm steht für <InlineMath math="10\text{ N}" />. Achte darauf, wie zwei fast entgegengesetzte Züge von <InlineMath math="201\text{ g}" /> einen seitlichen Faden von nur <InlineMath math="40\text{ g}" /> ausgleichen.
+
+<ForceTableResultantLab
+  title={<>Die Seilmitte auf dem Kräftetisch</>}
+  description={<>Jedes Gramm steht für <InlineMath math="10\text{ N}" />. Die beiden Seilhälften, je <InlineMath math="201\text{ g}" /> und <InlineMath math="5{,}7^\circ" /> neben der Geraden, halten dem Schub von <InlineMath math="40\text{ g}" /> die Waage. Dreh die Schubschnur, und der Ring rutscht aus der Mitte.</>}
+  pulls={[
+    { angle: 354.29, mass: 201 },
+    { angle: 185.71, mass: 201 },
+    { angle: 90, mass: 40 },
+  ]}
+  labels={{
+    angle: <>Winkel der Schubschnur</>,
+    angleName: "Winkel der Schubschnur",
+    direction: <>Richtung von <InlineMath math="\vec R" /></>,
+    resultant: <>Resultierende <InlineMath math="R" /></>,
+    sumX: <>Summe entlang <InlineMath math="0^\circ" /></>,
+    sumY: <>Summe entlang <InlineMath math="90^\circ" /></>,
+    viewLabel: "Kräftetisch mit beiden Seilhälften und dem Schub",
+  }}
+/>
+
+Die beiden großen Züge zeigen fast gegeneinander, also gleichen **nur ihre kleinen Seitenanteile** den Schub aus. Das Gleichgewicht für beide Hälften liefert die Seilkraft:
+
+<BlockMath math="\begin{aligned}
+2T\sin\theta&=400\\
+T&=\frac{400}{2\times0{,}0995}=2{,}01\times10^{3}\text{ N}\approx2{,}0\text{ kN}
+\end{aligned}" />
+
+Das Seil zieht mit **dem Fünffachen des Schubs** am Auto, doch das reicht noch nicht für die nötigen <InlineMath math="2500\text{ N}" />.
+
+## Der befreiende Schub
+
+Bei gleichem Durchhang bleibt der Winkel gleich, also muss der Schub **im selben Verhältnis wachsen wie der Zug** am Auto:
+
+<BlockMath math="F_{\min}=2\times2500\times0{,}0995=497{,}5\text{ N}\approx500\text{ N}" />
+
+## Weniger Durchhang befreit das Auto
+
+Das Diagramm unten zeigt die Seilkraft bei einem festen Schub von <InlineMath math="400\text{ N}" />, während die Mitte weiter hinauswandert. Vergleiche die Linie der Seilkraft mit der Linie bei <InlineMath math="2{,}5\text{ kN}" />.
+
+<Chart
+  title={<>Seilspannung bei gleichem Schub und wachsendem Durchhang</>}
+  description={<>Bei <InlineMath math="400\text{ N}" /> Schub sinkt die Spannung, je weiter die Mitte ausweicht. Die <InlineMath math="2{,}5\text{ kN}" /> für das Auto erreicht sie nur bis <InlineMath math="0{,}40\text{ m}" />.</>}
+  categories={["0,20 m", "0,30 m", "0,40 m", "0,50 m", "0,60 m", "0,80 m"]}
+  series={[
+    { label: "Seilspannung", mark: "line", values: [5.0, 3.34, 2.51, 2.01, 1.68, 1.27] },
+    { label: "Zug, der das Auto befreit", mark: "line", values: [2.5, 2.5, 2.5, 2.5, 2.5, 2.5] },
+  ]}
+  valueLabel="Kraft (kN)"
+/>
+
+Die Seilkraft **sinkt mit wachsendem Durchhang** und bleibt nur bis etwa <InlineMath math="0{,}40\text{ m}" /> bei mindestens <InlineMath math="2{,}5\text{ kN}" />. Die Grenze ergibt sich aus dem kleinsten Seitenanteil, der <InlineMath math="400\text{ N}" /> noch in <InlineMath math="2500\text{ N}" /> verwandelt:
+
+<BlockMath math="\begin{aligned}
+\sin\theta'&\le\frac{400}{2\times2500}=0{,}080\\
+\theta'&\le4{,}59^\circ\\
+d&=5{,}0\tan4{,}59^\circ=0{,}40\text{ m}
+\end{aligned}" />
+
+## Antworten mit falsch gezählten Seilhälften
+
+- Eine Seilkraft von <InlineMath math="4{,}0\text{ kN}" /> und damit eine Auslenkung von <InlineMath math="0{,}81\text{ m}" /> lassen **eine Seilhälfte allein** den Schub halten.
+- Ein befreiender Schub von <InlineMath math="250\text{ N}" /> macht denselben Fehler, denn der Schub biegt beide Hälften zugleich.
+- Eine Auslenkung von <InlineMath math="0{,}62\text{ m}" /> rechnet <InlineMath math="0{,}50\text{ m}" /> im Verhältnis der Züge hoch, doch eine weiter ausgelenkte Mitte macht das Seil schlaffer und den Zug schwächer.
+
+# Antwort
+
+Die Seilkraft beträgt **<InlineMath math="2{,}0\text{ kN}" />, ein Schub von <InlineMath math="500\text{ N}" /> befreit das Auto, und die Mitte darf höchstens <InlineMath math="0{,}40\text{ m}" /> zur Seite ausgelenkt sein**.

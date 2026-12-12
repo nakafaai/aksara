@@ -1,6 +1,21 @@
-The question asks for the first term, in order, whose value is more than <InlineMath math="1{,}000" />. The sequence is **geometric**, so you get each next term by multiplying by the ratio <InlineMath math="r" />, not by adding a difference. The minus signs in the data will matter a lot.
+# Given
 
-# The ratio from two groups of terms
+A **geometric sequence** with real terms satisfies the two facts below.
+
+- The sum of the first three terms is <InlineMath math="-21" />.
+- The sum of the fourth, fifth and sixth terms is <InlineMath math="168" />.
+
+# Asked
+
+The term with the smallest index whose value is more than <InlineMath math="1{,}000" />.
+
+# Solution
+
+> In a geometric sequence with a negative ratio the signs alternate, so the first term past a positive limit has to be found among the positive terms only.
+
+The sequence is **geometric**, so you get each next term by multiplying by the ratio <InlineMath math="r" />, not by adding a difference. Find <InlineMath math="r" /> from the two known sums first, then the first term, and watch the minus signs in the data.
+
+## The ratio from two groups of terms
 
 Write the <InlineMath math="n" />th term as <InlineMath math="u_n=ar^{n-1}" />. The next three terms are the first three terms, each multiplied by <InlineMath math="r^3" />.
 
@@ -12,7 +27,7 @@ r^3&=-8\ \Rightarrow\ r=-2
 
 The only real number whose cube is <InlineMath math="-8" /> is <InlineMath math="-2" />. So **the ratio is negative, and the signs of the terms alternate**.
 
-# The first term
+## The first term
 
 Put <InlineMath math="r=-2" /> into the sum of the first three terms.
 
@@ -22,9 +37,16 @@ a(1-2+4)&=-21 \\
 3a&=-21\ \Rightarrow\ a=-7
 \end{aligned}" />
 
-Check: <InlineMath math="-7+14-28=-21" /> and <InlineMath math="56-112+224=168" />. **Both sums match the data**.
+Check both sums with the terms you get.
 
-# The first term above one thousand
+<BlockMath math="\begin{aligned}
+u_1+u_2+u_3&=-7+14-28=-21 \\
+u_4+u_5+u_6&=56-112+224=168
+\end{aligned}" />
+
+**Both sums match the data**.
+
+## The first term above one thousand
 
 The terms are <InlineMath math="u_n=-7(-2)^{n-1}" />. For odd <InlineMath math="n" />, <InlineMath math="(-2)^{n-1}" /> is positive, so <InlineMath math="u_n" /> is negative. **Only the even-numbered terms are positive**. Now look at the terms close to <InlineMath math="1{,}000" />.
 
@@ -48,11 +70,13 @@ Draw the first ten terms. **The bars alternate between pointing down and up whil
 
 The <InlineMath math="8" />th term is still <InlineMath math="896" />, and the <InlineMath math="9" />th term is negative. So the first term above <InlineMath math="1{,}000" /> is the <InlineMath math="10" />th term, <InlineMath math="3{,}584" />.
 
-# Why the other options are wrong
+## Traps with signs and the type of sequence
 
 - <InlineMath math="1{,}792" /> comes from taking the first term as <InlineMath math="a=7" />. Then the <InlineMath math="9" />th term turns positive, but <InlineMath math="3a=-21" /> makes <InlineMath math="a" /> negative.
 - <InlineMath math="1{,}536" /> comes from ignoring every minus sign in the data, which gives <InlineMath math="r=2" /> and <InlineMath math="7a=21" />, so <InlineMath math="a=3" />. Its <InlineMath math="10" />th term is <InlineMath math="3\cdot2^{9}=1{,}536" />.
 - <InlineMath math="1{,}001" /> is what you get if you treat the sequence as arithmetic. From <InlineMath math="3a+3d=-21" /> and <InlineMath math="3a+12d=168" /> you'd get <InlineMath math="d=21" /> and <InlineMath math="a=-28" />, and the <InlineMath math="50" />th term would be <InlineMath math="1{,}001" />. **The question says the sequence is geometric**, so a fixed difference doesn't apply.
 - <InlineMath math="-1{,}792" /> is the first term whose size passes <InlineMath math="1{,}000" />. But a negative number isn't more than <InlineMath math="1{,}000" />.
 
-So the first term with a value above <InlineMath math="1{,}000" /> is <InlineMath math="3{,}584" />.
+# Answer
+
+**The first term with a value above <InlineMath math="1{,}000" /> is <InlineMath math="3{,}584" />**, the <InlineMath math="10" />th term of the sequence <InlineMath math="-7" />, <InlineMath math="14" />, <InlineMath math="-28" />, and so on.

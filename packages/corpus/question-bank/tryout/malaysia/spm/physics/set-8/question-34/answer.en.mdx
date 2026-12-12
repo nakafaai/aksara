@@ -1,0 +1,77 @@
+# Given
+
+An aluminium ring rests on a coil around a vertical iron rod, and a switch joins the coil to a d.c. supply. In the first trial **the flux through the ring rises steadily** from zero to <InlineMath math="3.0\times10^{-4}\text{ Wb}" /> in <InlineMath math="15\text{ ms}" />. The average e.m.f. round a loop is:
+
+<BlockMath math="\varepsilon=\frac{\Delta\Phi}{\Delta t}" />
+
+The ring has a mean radius of <InlineMath math="2.5\text{ cm}" />, a cross-sectional area of <InlineMath math="8.0\text{ mm}^2" /> and a mass of <InlineMath math="3.4\text{ g}" />. Aluminium has a resistivity of <InlineMath math="2.8\times10^{-8}\,\Omega\text{ m}" />. The coil pushes the ring up with <InlineMath math="2.5\text{ mN}" /> for every ampere in the ring.
+
+In the second trial the flux rises to the same value in <InlineMath math="60\text{ ms}" />. Take <InlineMath math="g=10\text{ m s}^{-2}" /> and ignore the effect of the ring's own current on the flux.
+
+# Asked
+
+The average current in the ring in the first trial, the charge that flows round the ring in the second trial, and whether the ring leaves the coil in the second trial.
+
+# Solution
+
+Picture the ring as a metal hula hoop, **a single loop that current can run round**. Its resistance is tiny, so even a small e.m.f. drives a large current through it.
+
+> The charge that flows depends only on the change in flux and the resistance, not on how fast the change happens. Whether the ring lifts depends on the force at each moment, and that force follows the current.
+
+## The current in the first trial
+
+The ring is **one turn of thick wire** whose length is its circumference:
+
+<BlockMath math="\begin{aligned}
+R&=\frac{\rho\,(2\pi r)}{A}=\frac{2.8\times10^{-8}\times2\pi\times0.025}{8.0\times10^{-6}}=5.50\times10^{-4}\,\Omega\\
+I&=\frac{\Delta\Phi/\Delta t}{R}=\frac{3.0\times10^{-4}/0.015}{5.50\times10^{-4}}=36.4\text{ A}
+\end{aligned}" />
+
+A tiny e.m.f. drives this large current because **a thick aluminium loop has almost no resistance**.
+
+## The charge in the second trial
+
+Fill a bucket from a tap opened wide or just a trickle, and the bucket ends up holding the same water. A slower rise gives a smaller current that flows for longer, so **the two changes cancel exactly**:
+
+<BlockMath math="\begin{aligned}
+Q&=I\,\Delta t=\frac{\Delta\Phi}{R\,\Delta t}\,\Delta t=\frac{\Delta\Phi}{R}\\
+Q&=\frac{3.0\times10^{-4}}{5.50\times10^{-4}}=0.55\text{ C}
+\end{aligned}" />
+
+**The same <InlineMath math="0.55\text{ C}" /> flows in both trials**, because the flux changes by the same amount through the same resistance.
+
+## Whether the ring leaves the coil
+
+Pull up on a heavy shopping bag with less force than its weight, and it stays on the floor however long you pull. The second rise is four times slower, so the current is a quarter, and **the push must beat the weight**:
+
+<BlockMath math="\begin{aligned}
+I_2&=\frac{36.4}{4}=9.09\text{ A}\\
+F_2&=2.5\times9.09=22.7\text{ mN}\\
+W&=mg=3.4\times10^{-3}\times10=34\text{ mN}
+\end{aligned}" />
+
+The chart below compares the coil's upward push in both trials with the ring's weight. Check which bar rises above the weight line.
+
+<Chart
+  title={<>Upward push against the ring's weight</>}
+  description={<>Forces in millinewtons while the flux rises. In the first trial the push is almost three times the ring's weight, so the ring jumps. In the second trial the same charge flows, but the push stays below the weight the whole time, so the ring never lifts.</>}
+  bars="apart"
+  categories={["First trial, 15 ms", "Second trial, 60 ms"]}
+  series={[
+    { label: "Upward push from the coil", mark: "bar", values: [90.9, 22.7] },
+    { label: "Weight of the ring", mark: "line", values: [34, 34] },
+  ]}
+  valueLabel="Force (mN)"
+/>
+
+The first push is almost three times the weight, while **the second push stays below the weight the whole time**, so the ring stays on the coil and only presses on it a little less.
+
+## Answers that confuse charge with push
+
+- <InlineMath math="18.2\text{ A}" /> puts the diameter into <InlineMath math="2\pi r" />, which halves the current, and the charge then halves to <InlineMath math="0.27\text{ C}" />.
+- <InlineMath math="2.2\text{ C}" /> keeps <InlineMath math="36.4\text{ A}" /> for the whole <InlineMath math="60\text{ ms}" />, but a four times slower change gives only a quarter of the e.m.f.
+- A jump as high as before reads the equal charge as an equal kick, but **the push must first beat the weight** before it can lift the ring.
+
+# Answer
+
+**About <InlineMath math="36.4\text{ A}" /> flows in the first trial, <InlineMath math="0.55\text{ C}" /> flows in the second, and the ring stays on the coil in the second trial**.

@@ -1,6 +1,52 @@
+# Gegeben
+
+Der Körper besteht aus **einem Kegel und einer Halbkugel mit gemeinsamer Grundfläche**, beide mit Radius <InlineMath math="r" />, und auch die Höhe des Kegels ist <InlineMath math="r" />.
+
+Der Körper wird vollständig in das Wasser eines **aufrechten Zylinders mit Radius <InlineMath math="2r" />** getaucht, ohne dass Wasser überläuft. Die Größe <InlineMath math="P" /> ist der Anstieg des Wasserspiegels, und <InlineMath math="Q=\tfrac{r}{4}" />.
+
+# Gesucht
+
+Die richtige Beziehung zwischen dem Anstieg <InlineMath math="P" /> des Wassers und <InlineMath math="Q=\tfrac{r}{4}" />.
+
+# Lösung
+
+> Der Anstieg des Wassers hängt nur vom eingetauchten Volumen und von der Grundfläche des Zylinders ab. Weil das Volumen mit <InlineMath math="r^3" /> und die Grundfläche mit <InlineMath math="r^2" /> wächst, ist ihr Quotient immer ein festes Vielfaches von <InlineMath math="r" />.
+
 Ein Körper, der untertaucht, drückt das Wasser nach oben. **Das Volumen des gestiegenen Wassers ist gleich dem Volumen des Körpers**, weil das Wasser dem Körper Platz machen muss. Der Plan: Berechne das Volumen des Körpers und teile es durch die Grundfläche des Zylinders, dann hast du den Anstieg.
 
-# Das Volumen des Körpers
+## Das Volumen des Körpers
+
+Geh von der Abbildung der Aufgabe aus. Der zusammengesetzte Körper ist <InlineMath math="2r" /> breit und liegt am Boden eines Zylinders, der <InlineMath math="4r" /> breit ist, vollständig unter der Wasseroberfläche.
+
+<MathVisual
+  title={<>Querschnitt des Zylinders mit Wasser und des zusammengesetzten Körpers</>}
+  description={<>Ein aufrechter Zylinder mit Radius <InlineMath math="2r" /> enthält Wasser. Der zusammengesetzte Körper besteht aus einem Kegel der Höhe <InlineMath math="r" /> auf einer Halbkugel mit Radius <InlineMath math="r" />, beide mit derselben Grundfläche, und liegt vollständig unter Wasser.</>}
+  labels={{
+    tube: <InlineMath math="2r" />,
+    radius: <InlineMath math="r" />,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 5 }, y: { min: -0.5, max: 8.5 } },
+    view: { kind: "fit", padding: 0.05 },
+    objects: [
+      { id: "wall-left", kind: "segment", appearance: "reference", from: { x: -4, y: 0 }, to: { x: -4, y: 8 } },
+      { id: "wall-right", kind: "segment", appearance: "reference", from: { x: 4, y: 0 }, to: { x: 4, y: 8 } },
+      { id: "floor", kind: "segment", appearance: "reference", from: { x: -4, y: 0 }, to: { x: 4, y: 0 } },
+      { id: "water", kind: "segment", appearance: "secondary", from: { x: -4, y: 6.5 }, to: { x: 4, y: 6.5 } },
+      { id: "cone", kind: "polygon", appearance: "primary", vertices: [{ x: -2, y: 2 }, { x: 2, y: 2 }, { x: 0, y: 4 }] },
+      { id: "bowl", kind: "arc", appearance: "primary", center: { x: 0, y: 2 }, radius: 2, startDegrees: 180, sweepDegrees: 180 },
+      { id: "tube-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "solid-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 2 }, to: { x: 2, y: 2 } },
+    ],
+    labels: [
+      { key: "tube", objectId: "tube-radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "radius", objectId: "solid-radius", at: { x: 1, y: 2 }, placement: "above" },
+    ],
+  }}
+/>
+
+Die beiden Maße in der Abbildung haben verschiedene Aufgaben. Der Radius <InlineMath math="r" /> legt das Volumen des Körpers fest, der Radius <InlineMath math="2r" /> die Fläche der angehobenen Wasserschicht, deshalb darfst du sie nicht vertauschen.
 
 Der Körper besteht **aus einem Kegel und einer Halbkugel**. Das Volumen eines Kegels ist ein Drittel von Grundfläche mal Höhe, und das Volumen einer Halbkugel ist die Hälfte des Kugelvolumens <InlineMath math="\tfrac{4}{3}\pi r^3" />.
 
@@ -10,7 +56,7 @@ V_{\text{Halbkugel}} &= \tfrac{1}{2}\cdot\tfrac{4}{3}\pi r^3=\tfrac{2}{3}\pi r^3
 V_{\text{Körper}} &= \tfrac{1}{3}\pi r^3+\tfrac{2}{3}\pi r^3=\pi r^3
 \end{aligned}" />
 
-# Der Anstieg des Wassers
+## Der Anstieg des Wassers
 
 Das gestiegene Wasser bildet eine zylinderförmige Schicht mit Radius <InlineMath math="2r" /> und Höhe <InlineMath math="h" />, dem gesuchten Anstieg. Achte darauf, dass **der Radius des Zylinders <InlineMath math="2r" /> ist, nicht <InlineMath math="r" />**, seine Grundfläche ist also <InlineMath math="4\pi r^2" />.
 
@@ -29,6 +75,7 @@ Der Querschnitt des Zylinders zeigt diesen Vergleich. Der Körper mit Volumen <I
   description={<>Der Zylinder hat den Radius <InlineMath math="2r" />, gezeichnet mit <InlineMath math="r=2" />. Darin liegt der Körper: ein Kegel der Höhe <InlineMath math="r" /> auf einer Halbkugel mit Radius <InlineMath math="r" />. Die aufsteigende Wasserschicht, <InlineMath math="\tfrac{r}{4}" /> dick, ist nahe der Oberfläche markiert.</>}
   labels={{
     tube: <InlineMath math="2r" />,
+    radius: <InlineMath math="r" />,
     rise: <InlineMath math="\tfrac{r}{4}" />,
   }}
   scene={{
@@ -42,20 +89,25 @@ Der Querschnitt des Zylinders zeigt diesen Vergleich. Der Körper mit Volumen <I
       { id: "rise", kind: "polygon", appearance: "answer", vertices: [{ x: -4, y: 6 }, { x: 4, y: 6 }, { x: 4, y: 6.5 }, { x: -4, y: 6.5 }] },
       { id: "cone", kind: "polygon", appearance: "primary", vertices: [{ x: -2, y: 2 }, { x: 2, y: 2 }, { x: 0, y: 4 }] },
       { id: "bowl", kind: "arc", appearance: "primary", center: { x: 0, y: 2 }, radius: 2, startDegrees: 180, sweepDegrees: 180 },
-      { id: "radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "water", kind: "segment", appearance: "secondary", from: { x: -4, y: 6.5 }, to: { x: 4, y: 6.5 } },
+      { id: "tube-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "solid-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 2 }, to: { x: 2, y: 2 } },
     ],
     labels: [
-      { key: "tube", objectId: "radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "tube", objectId: "tube-radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "radius", objectId: "solid-radius", at: { x: 1, y: 2 }, placement: "above" },
       { key: "rise", objectId: "rise", at: { x: 4, y: 6.25 }, placement: "right" },
     ],
   }}
 />
 
-# Probe mit Zahlen
+Die markierte Schicht in der Abbildung reicht über die ganze Breite <InlineMath math="4r" /> des Zylinders, der Körper ist aber nur <InlineMath math="2r" /> breit. Weil die Grundfläche viermal so groß ist wie die Grundfläche des Körpers, bleibt die Wasserschicht nur ein Viertel des Radius dick.
+
+## Probe mit Zahlen
 
 Nimm <InlineMath math="r=4\text{ cm}" />. Das Volumen des Körpers ist <InlineMath math="\pi\cdot 64=64\pi\text{ cm}^3" />, die Grundfläche des Zylinders <InlineMath math="\pi\cdot 8^2=64\pi\text{ cm}^2" />. Der Anstieg ist <InlineMath math="\tfrac{64\pi}{64\pi}=1\text{ cm}" />, und tatsächlich ist <InlineMath math="\tfrac{4}{4}=1" />. Die Beziehung gilt **für jedes <InlineMath math="r" />**, weil beide Größen proportional zu <InlineMath math="r" /> sind.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einer verwechselten Volumenformel oder einem falschen Radius**.
 
@@ -63,4 +115,6 @@ Jede andere Antwort entsteht aus **einer verwechselten Volumenformel oder einem 
 - <InlineMath math="Q>P" /> entsteht, wenn der Kegel vergessen wird. Dann zählt nur die Halbkugel, und der Anstieg ist <InlineMath math="\tfrac{r}{6}" />.
 - Die Antwort „Angaben reichen nicht“ entsteht, wenn du meinst, den Wert von <InlineMath math="r" /> zu brauchen. Aber <InlineMath math="P" /> und <InlineMath math="Q" /> sind für jedes <InlineMath math="r" /> beide gleich <InlineMath math="\tfrac{r}{4}" />.
 
-Der Anstieg des Wassers <InlineMath math="P" /> ist also gleich <InlineMath math="Q=\tfrac{r}{4}" />.
+# Antwort
+
+**Das Wasser steigt um <InlineMath math="\tfrac{r}{4}" />, also ist <InlineMath math="P" /> gleich <InlineMath math="Q" />**.

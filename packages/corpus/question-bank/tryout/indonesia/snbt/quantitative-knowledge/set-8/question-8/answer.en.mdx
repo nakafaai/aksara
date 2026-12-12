@@ -1,6 +1,20 @@
+# Given
+
+The current ages of Ani, Budi, and Cici are positive. The question is a plain yes or no, namely whether Ani is older than Cici.
+
+Statement (1) says **Ani's and Budi's ages add up to twice Cici's age**. Statement (2) says **<InlineMath math="6" /> years ago Budi was three times as old as Cici**, so both must already have been born at that time.
+
+# Asked
+
+Whether statement (1), statement (2), or both together are enough to decide whether Ani is older than Cici.
+
+# Solution
+
+> A sentence about someone's age in the past quietly guarantees that the person was already born then, and a hidden bound like that can turn an answer that looks uncertain into a definite one.
+
 Write the current ages of Ani, Budi, and Cici as <InlineMath math="A" />, <InlineMath math="B" />, and <InlineMath math="C" />. A piece of information is enough if **every situation it allows gives the same yes or no**. Here's the plan: test statement (1) alone, statement (2) alone, then both together, and watch what statement (2) quietly says about the ages.
 
-# Statement one alone
+## Statement one alone
 
 Statement (1) means <InlineMath math="A+B=2C" />, so <InlineMath math="C" /> is the average of <InlineMath math="A" /> and <InlineMath math="B" />. The average of two numbers lies between them, so **Ani is older than Cici exactly when Ani is older than Budi**, and that isn't fixed.
 
@@ -9,16 +23,20 @@ Statement (1) means <InlineMath math="A+B=2C" />, so <InlineMath math="C" /> is 
 
 Statement (1) alone isn't enough.
 
-# Statement two alone
+## Statement two alone
 
-Statement (2) means <InlineMath math="B-6=3(C-6)" />, that is, <InlineMath math="B=3C-12" />. This equation **doesn't mention Ani's age at all**.
+Statement (2) compares Budi's and Cici's ages by going back <InlineMath math="6" /> years from today.
+
+<BlockMath math="B-6=3(C-6)\quad\Longrightarrow\quad B=3C-12" />
+
+This equation **doesn't mention Ani's age at all**.
 
 - Answer yes: <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=20" />.
 - Answer no: <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=5" />.
 
 Statement (2) alone isn't enough.
 
-# Both statements together
+## Both statements together
 
 Substitute <InlineMath math="B=3C-12" /> into <InlineMath math="A=2C-B" />.
 
@@ -29,15 +47,16 @@ A>C&\iff12-C>C\iff C<6
 
 Now look at the hidden condition. Statement (2) talks about Cici's age <InlineMath math="6" /> years ago, so **Cici had already been born then**, which means <InlineMath math="C-6\ge0" />, or <InlineMath math="C\ge6" />. So <InlineMath math="C<6" /> is impossible, and Ani is never older than Cici. The answer is always no.
 
-An example that fits both is <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=4" />. Check: <InlineMath math="4+12=16=2\cdot8" /> and <InlineMath math="12-6=6=3(8-6)" />. Ani really is younger than Cici.
+An example that fits both is <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=4" />. Substitute it into both statements to check.
+
+<BlockMath math="\begin{aligned}
+A+B&=4+12=16=2\cdot8\\
+B-6&=12-6=6=3(8-6)
+\end{aligned}" />
+
+Ani really is younger than Cici.
 
 If you only ask for positive current ages, you might pick <InlineMath math="C=5" />, <InlineMath math="B=3" />, <InlineMath math="A=7" />, which makes Ani older. But <InlineMath math="6" /> years ago Budi and Cici would have been <InlineMath math="-3" /> and <InlineMath math="-1" />, so neither had been born. That situation isn't allowed, so it can't be a yes example.
-
-# The verdict on each option
-
-Statement (1) alone and statement (2) alone each fall short, because each has a yes example and a no example. **Together they're enough**, because the condition <InlineMath math="C\ge6" /> forces the answer no. The option saying neither is enough comes from missing that hidden condition.
-
-So both statements together are enough to answer the question, but neither statement alone is.
 
 The figure below maps Cici's age <InlineMath math="C" /> across and Ani's age <InlineMath math="A" /> up. Both statements force <InlineMath math="A=12-C" />, and the condition <InlineMath math="C\ge6" /> leaves **only the part of that line below the line <InlineMath math="A=C" />**, where Ani is younger.
 
@@ -69,3 +88,13 @@ The figure below maps Cici's age <InlineMath math="C" /> across and Ani's age <I
     ],
   }}
 />
+
+The allowed part of the line starts exactly at <InlineMath math="(6,6)" /> and runs downward to the right, so not a single point rises above the line <InlineMath math="A=C" />. The crossed-out left part is the only place where Ani would be older, and that part breaks the condition that Cici was already born.
+
+## The verdict on each option
+
+Statement (1) alone and statement (2) alone each fall short, because each has a yes example and a no example. **Together they're enough**, because the condition <InlineMath math="C\ge6" /> forces the answer no. The option saying neither is enough comes from missing that hidden condition.
+
+# Answer
+
+**Both statements together are enough to show that Ani is not older than Cici, but neither statement (1) alone nor statement (2) alone is enough**.

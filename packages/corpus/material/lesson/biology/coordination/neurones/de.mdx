@@ -1,0 +1,180 @@
+export const metadata = {
+  title: "Neuronen und Synapsen",
+  description:
+    "Verfolge ein Signal vom Rezeptor zum Effektor, vergleiche drei Arten von Nervenzellen, berechne die Laufzeit von Impulsen und teste vier Stoffe an der Synapse.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Koordination und Reaktion beim Menschen",
+};
+
+## Vom Reiz zur Reaktion
+
+Berührst du einen heißen Topf, zuckt deine Hand zurück, bevor du den Schmerz spürst. Jede solche Reaktion folgt einer Kette: **Reiz, Rezeptor, Koordinationszentrum, Effektor, Reaktion**. Der Rezeptor erfasst die Änderung, Gehirn oder Rückenmark entscheiden, und ein Effektor wie ein Muskel oder eine Drüse führt es aus.
+
+Zwei Systeme übertragen diese Botschaften. Das **Nervensystem** sendet elektrische Impulse in wenigen Millisekunden über Nerven. Seine Schaltzentrale, das **Zentralnervensystem**, besteht aus Gehirn und Rückenmark. Das **periphere Nervensystem** umfasst die Hirnnerven und Rückenmarksnerven, die es mit jedem Rezeptor und Effektor verbinden.
+
+Das zweite System, Hormone im Blut, wirkt langsamer, aber länger. Es folgt bei [Hormone und Hormondrüsen](/de/faecher/biologie/koordination/hormone-und-hormondruesen), die Abkürzung, die deine Hand vom Topf wegzieht, bei [Reflexe und Reaktionszeit](/de/faecher/biologie/koordination/reflexe-und-reaktionszeit).
+
+## Drei Arten von Nervenzellen
+
+Eine **Nervenzelle**, auch Neuron genannt, leitet Impulse. Die drei Arten unterscheiden sich darin, wohin sie den Impuls tragen:
+
+| Nervenzelle | Richtung des Impulses | Lage |
+| :--- | :--- | :--- |
+| Sensorische Nervenzelle | Vom Rezeptor zum Zentralnervensystem | Zellkörper außerhalb des Rückenmarks |
+| Zwischennervenzelle | Innerhalb des Zentralnervensystems | Gehirn und Rückenmark |
+| Motorische Nervenzelle | Vom Zentralnervensystem zum Effektor | Zellkörper im Rückenmark |
+
+Jede Nervenzelle hat **Dendriten**, die Signale aufnehmen, einen **Zellkörper** mit dem Kern und ein langes **Axon**, das den Impuls weiterleitet. Viele Axone sind von einer fetthaltigen **Myelinscheide** umhüllt, die an kleinen Lücken, den Ranvierschen Schnürringen, unterbrochen ist. Die Scheide isoliert das Axon und verändert so das Tempo des Impulses.
+
+## Wie schnell Impulse laufen
+
+Ein Impuls ist eine Welle elektrischer Veränderung, die über die Axonmembran läuft. Sein Tempo hängt von **zwei Merkmalen des Axons** ab, der Myelinscheide und der Dicke, und beide zählen am meisten in langen Nerven wie denen in deinen Beinen.
+
+> Myelin macht einen Impuls nicht stärker, sondern schneller, weil er von Schnürring zu Schnürring springt, statt jedes Stück Membran zu passieren.
+
+### Myelin und Schnürringe
+
+Im Modell unten läuft ein Impuls einen Meter weit durch zwei gleich dicke Fasern, eine mit **Myelinscheide** und eine ohne. Starte beide und schau, welcher Impuls zuerst ankommt.
+
+<NeuronImpulseLab
+  title={<>Impulsvergleich im myelinisierten und marklosen Axon</>}
+  description={
+    <>
+      Ein Impuls durchläuft <InlineMath math="1{,}0\ \text{m}" /> auf zwei
+      Fasern mit <InlineMath math="10\ \mu\text{m}" /> Durchmesser, einmal mit
+      und einmal ohne Myelinscheide.
+    </>
+  }
+  fibres={[
+    { diameter: 10, myelinated: true, name: "Myelinisiert" },
+    { diameter: 10, myelinated: false, name: "Marklos" },
+  ]}
+  labels={{
+    fibre: "Nervenfaser",
+    parts: {
+      axon: "Axon",
+      dendrite: "Dendrit",
+      myelin: "Myelinscheide",
+      node: "Ranvierscher Schnürring",
+      soma: "Zellkörper",
+      terminal: "Endknöpfchen",
+    },
+    potential: <>Membranpotenzial</>,
+    speed: <>Leitungsgeschwindigkeit</>,
+    time: <>Zeit für einen Meter</>,
+    view: "Motorische Nervenzelle mit Dendriten, Zellkörper, Myelinscheide und Endknöpfchen",
+  }}
+  length={1}
+/>
+
+Beide Fasern sind <InlineMath math="10\ \mu\text{m}" /> dick, doch die myelinisierte leitet den Impuls über <InlineMath math="1{,}0\ \text{m}" /> in <InlineMath math="0{,}017\ \text{s}" />, die marklose braucht <InlineMath math="0{,}29\ \text{s}" />. Bei gleicher Dicke macht **Myelin den Impuls etwa siebzehnmal schneller**.
+
+### Axondicke und Tempo
+
+Auch die **Dicke des Axons** zählt. Das Diagramm unten zeigt das Tempo des Impulses gegen den Axondurchmesser für beide Faserarten. Verschiebe die Markierung und vergleiche beide Geschwindigkeiten bei jeder Dicke.
+
+<MathVisual
+  title={<>Leitungsgeschwindigkeit in myelinisierten und marklosen Axonen</>}
+  description={
+    <>
+      Geschwindigkeit in Einheiten von <InlineMath math="10\ \text{m/s}" />{" "}
+      gegen Durchmesser <InlineMath math="d" /> in Mikrometern:{" "}
+      <InlineMath math="0{,}6d" /> myelinisiert und{" "}
+      <InlineMath math="0{,}11\sqrt{d}" /> marklos.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 12.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 1, max: 20, value: 10, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "myelinated", kind: "function", appearance: "primary", formula: "0.6x", domain: { min: 0, max: 20 } },
+      { id: "unmyelinated", kind: "function", appearance: "secondary", formula: "0.11sqrt(x)", domain: { min: 0, max: 20 } },
+      { id: "now", kind: "marker", x: "d", y: "0.6d", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "myelinated", formula: "6d" },
+      { key: "unmyelinated", formula: "1.1sqrt(d)" },
+    ],
+  }}
+  labels={{
+    d: <>Axondurchmesser <InlineMath math="d" /> in Mikrometern</>,
+    myelinated: <>Geschwindigkeit im myelinisierten Axon in m/s</>,
+    unmyelinated: <>Geschwindigkeit im marklosen Axon in m/s</>,
+  }}
+/>
+
+Die Linie für myelinisierte Axone steigt steil, die Kurve für marklose bleibt flach. Ein dickes myelinisiertes motorisches Axon leitet mit etwa <InlineMath math="80\ \text{m/s}" />, also braucht ein Signal vom Rückenmark zu einem <InlineMath math="0{,}80\ \text{m}" /> entfernten Fußmuskel nur:
+
+<BlockMath math="t = \frac{d}{v} = \frac{0{,}80\ \text{m}}{80\ \text{m/s}} = 0{,}010\ \text{s} = 10\ \text{ms}" />
+
+Ohne Myelin bräuchte derselbe Weg deutlich mehr als eine Zehntelsekunde. Deshalb sind die langen Nerven zu Armen und Beinen **dick und myelinisiert**, denn für Gleichgewicht und Flucht zählt jede Millisekunde.
+
+## Über den synaptischen Spalt
+
+Nervenzellen berühren sich nicht. Eine **Synapse** ist die Verbindung zweier Nervenzellen mit einem schmalen Spalt dazwischen, dem synaptischen Spalt. Ein elektrischer Impuls kann ihn nicht überspringen, also überquert das Signal ihn als chemischer Stoff:
+
+1. Der Impuls erreicht das präsynaptische Endknöpfchen und öffnet Calciumkanäle.
+2. Calciumionen lassen **Vesikel** mit der Membran verschmelzen, die Acetylcholin in den Spalt abgeben.
+3. Acetylcholin diffundiert durch den Spalt und bindet an Rezeptoren der nächsten Nervenzelle.
+4. Die Bindung löst in der postsynaptischen Zelle einen neuen Impuls aus.
+5. Das Enzym Acetylcholinesterase baut Acetylcholin ab, sodass das Signal sauber endet.
+
+Überträgerstoff wird nur auf der präsynaptischen Seite ausgeschüttet, und Rezeptoren sitzen nur auf der postsynaptischen Seite. Darum **läuft ein Impuls nur in eine Richtung über die Synapse**, und Signale fließen im Nervensystem stets richtig herum.
+
+## Wirkstoffe an der Synapse
+
+Viele Arzneien und Gifte wirken an Synapsen, indem sie einen dieser fünf Schritte verändern. Stelle im Modell unten die Impulsrate ein, gib nacheinander jeden **Wirkstoff** dazu und beobachte das Acetylcholin im Spalt und die Antwort der nächsten Zelle.
+
+<SynapseLab
+  title={<>Cholinerge Synapse und Wirkung von Stoffen</>}
+  description={
+    <>
+      Ändere die Impulsrate und füge Nikotin, Curare, Organophosphat oder
+      Botulinumtoxin hinzu, um die Wirkung auf Acetylcholin und die nächste
+      Nervenzelle zu beobachten.
+    </>
+  }
+  drugs={["nicotine", "curare", "organophosphate", "botulinum"]}
+  labels={{
+    drug: "Wirkstoff",
+    drugs: {
+      botulinum: "Botulinumtoxin",
+      curare: "Curare",
+      nicotine: "Nikotin",
+      organophosphate: "Organophosphat",
+    },
+    fires: <>Löst neuen Impuls aus</>,
+    none: "Kein Wirkstoff",
+    parts: {
+      channel: <>Calciumkanal</>,
+      cleft: <>Synaptischer Spalt</>,
+      enzyme: <>Acetylcholinesterase</>,
+      mitochondrion: <>Mitochondrium</>,
+      receptor: <>Acetylcholinrezeptor</>,
+      transporter: <>Cholintransporter</>,
+      vesicle: <>Synaptisches Vesikel</>,
+    },
+    potential: <>Postsynaptisches Potenzial</>,
+    rate: "Impulse pro Sekunde",
+    response: <>Antwort der nächsten Zelle</>,
+    rests: <>Bleibt in Ruhe</>,
+    transmitter: <>Acetylcholin im Spalt</>,
+    view: "Cholinerge Synapse zwischen Endknöpfchen und postsynaptischer Membran",
+  }}
+/>
+
+Jeder Wirkstoff **greift an einem anderen Schritt an**:
+
+| Wirkstoff | Veränderter Schritt | Folge |
+| :--- | :--- | :--- |
+| Nikotin | Bindet an Acetylcholinrezeptoren anstelle des Überträgerstoffs | Die nächste Zelle feuert leichter |
+| Curare | Blockiert die Acetylcholinrezeptoren | Kein neuer Impuls, die Muskeln erschlaffen |
+| Organophosphat | Hemmt die Acetylcholinesterase | Acetylcholin staut sich, die Muskeln bleiben verkrampft |
+| Botulinumtoxin | Verhindert, dass Vesikel Acetylcholin freisetzen | Nichts überquert den Spalt, die Muskeln sind gelähmt |
+
+Manche Pflanzenschutzmittel enthalten Organophosphate. Deshalb tragen Landwirte beim Spritzen Handschuhe und Atemschutz, denn schon kleine Mengen können die Synapsen der Atemmuskeln stören.

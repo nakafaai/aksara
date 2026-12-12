@@ -2,14 +2,14 @@
 
 export const metadata = {
   title: "Vector Subtraction",
-    description: "Subtract vectors geometrically and by components, then apply the result to displacement problems.",
+  description: "Subtract vectors geometrically and by components, then apply the result to displacement problems.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
   dateModified: "2026-11-08",
   subject: "Vector and Operations",
 };
 
-## Subtracting a Vector by Adding Its Opposite
+## Adding the Opposite Vector
 
 Vector subtraction gives the <Highlight>difference between two vectors</Highlight>. When we subtract <InlineMath math="\vec{b}" /> from <InlineMath math="\vec{a}" />, we obtain the vector that must be added to <InlineMath math="\vec{b}" /> to produce <InlineMath math="\vec{a}" />.
 
@@ -17,18 +17,24 @@ Mathematically, vector subtraction is defined as:
 
 <BlockMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />
 
-In other words, subtracting <InlineMath math="\vec{b}" /> from <InlineMath math="\vec{a}" /> is equivalent to adding <InlineMath math="\vec{a}" /> to the negative of <InlineMath math="\vec{b}" />.
+In other words, subtracting <InlineMath math="\vec{b}" /> from <InlineMath math="\vec{a}" /> is equivalent to adding <InlineMath math="\vec{a}" /> to the **opposite vector** of <InlineMath math="\vec{b}" />.
 
-## Geometric Vector Subtraction
+> Subtraction order always matters: swapping the two arrows keeps the exact same length, yet turns the resulting arrow a full one hundred eighty degrees around.
 
-The following four steps show two equivalent constructions of <InlineMath math="\vec{a} - \vec{b}" />:
+## Two Ways to Subtract
+
+You can compute a vector difference from **two matching viewpoints**. Geometrically, the difference appears either by joining arrow tips or by adding the reversed arrow. Algebraically, you subtract corresponding coordinate entries axis by axis.
+
+### Tip to Tip Construction
+
+The following four steps show two equivalent geometric constructions of <InlineMath math="\vec{a} - \vec{b}" />:
 
 1. Draw <InlineMath math="\vec{a}" /> and <InlineMath math="\vec{b}" /> with the same initial point.
-2. Draw the arrow from the endpoint of <InlineMath math="\vec{b}" /> to the endpoint of <InlineMath math="\vec{a}" />. That arrow is <InlineMath math="\vec{a} - \vec{b}" />.
+2. Draw the arrow from the endpoint of <InlineMath math="\vec{b}" /> to the endpoint of <InlineMath math="\vec{a}" />. That arrow represents <InlineMath math="\vec{a} - \vec{b}" />.
 3. For the second construction, reverse <InlineMath math="\vec{b}" /> to form <InlineMath math="-\vec{b}" />, then translate it so its initial point meets the endpoint of <InlineMath math="\vec{a}" />.
-4. Draw the arrow from the common origin to the final endpoint. It is <InlineMath math="\vec{a}+(-\vec{b})=\vec{a}-\vec{b}" />.
+4. Draw the arrow from the common origin to the final endpoint to reach the same difference <InlineMath math="\vec{a} - \vec{b}" />.
 
-The visualization shows both constructions. The two arrows labeled <InlineMath math="a-b" /> have the same components, length, and direction even though they **begin at different points**.
+The visualization shows both constructions side by side. The two arrows labeled <InlineMath math="\vec{a} - \vec{b}" /> share the same components, length, and direction even though they **begin at different points**.
 
 <MathVisual
   title={<>Two constructions of <InlineMath math="\vec{a} - \vec{b}" /></>}
@@ -66,41 +72,29 @@ The visualization shows both constructions. The two arrows labeled <InlineMath m
   }}
 />
 
-## Algebraic Vector Subtraction
+Notice that the upper green arrow from the tip of <InlineMath math="\vec{b}" /> to the tip of <InlineMath math="\vec{a}" /> is parallel and equal in length to the green arrow from the origin to <InlineMath math="(2, 0, -1)" />. Both produce the exact same displacement.
 
-Algebraically, subtract **corresponding components**. Suppose we have two vectors:
+### Componentwise Formula
 
-<MathContainer>
-  <BlockMath math="\vec{a} = (a_1, a_2, a_3)" />
-  <BlockMath math="\vec{b} = (b_1, b_2, b_3)" />
-</MathContainer>
-
-Then vector subtraction <InlineMath math="\vec{a} - \vec{b}" /> can be calculated as:
-
-<BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2, a_3 - b_3)" />
-
-For two-dimensional vectors, the equation becomes:
-
-<BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2)" />
-
-## Example of Vector Subtraction Calculation
-
-Suppose there are two vectors:
+Algebraically, subtract **corresponding components**. For two spatial vectors <InlineMath math="\vec{a} = (a_1, a_2, a_3)" /> and <InlineMath math="\vec{b} = (b_1, b_2, b_3)" />, the difference is computed coordinate by coordinate in three or two dimensions:
 
 <MathContainer>
-  <BlockMath math="\vec{a} = (3, 4)" />
-  <BlockMath math="\vec{b} = (1, 2)" />
+  <BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2, a_3 - b_3)" />
+  <BlockMath math="\vec{a} - \vec{b} = (a_1 - b_1, a_2 - b_2)" />
 </MathContainer>
 
-Subtract <InlineMath math="\vec{a} - \vec{b}" /> component by component:
+Now test the formula on <InlineMath math="\vec{a} = (3, 4)" /> and <InlineMath math="\vec{b} = (1, 2)" /> in both orders:
 
-<BlockMath math="\begin{aligned} \vec{a} - \vec{b} &amp;= (3, 4) - (1, 2) \\ &amp;= (3-1, 4-2) \\ &amp;= (2, 2) \end{aligned}" />
+<MathContainer>
+  <BlockMath math="\begin{aligned} \vec{a} - \vec{b} &amp;= (3, 4) - (1, 2) \\ &amp;= (3-1, 4-2) \\ &amp;= (2, 2) \end{aligned}" />
+  <BlockMath math="\begin{aligned} \vec{b} - \vec{a} &amp;= (1, 2) - (3, 4) \\ &amp;= (1-3, 2-4) \\ &amp;= (-2, -2) \end{aligned}" />
+</MathContainer>
 
-While vector subtraction <InlineMath math="\vec{b} - \vec{a}" /> is:
+Both results carry opposite signs in every coordinate. In general, **reversing the order** of subtraction yields the opposite vector:
 
-<BlockMath math="\begin{aligned} \vec{b} - \vec{a} &amp;= (1, 2) - (3, 4) \\ &amp;= (1-3, 2-4) \\ &amp;= (-2, -2) \end{aligned}" />
+<BlockMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />
 
-Notice that <InlineMath math="\vec{a} - \vec{b} \neq \vec{b} - \vec{a}" /> in general. For a nonzero difference, **reversing the order** reverses the direction: <InlineMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />.
+The diagram below shows the difference <InlineMath math="(2, 2)" /> both from the origin and linking the tips of <InlineMath math="\vec{b}" /> and <InlineMath math="\vec{a}" />.
 
 <MathVisual
   title={<><InlineMath math="\vec{a} - \vec{b} = (2, 2)" /></>}
@@ -134,57 +128,45 @@ Notice that <InlineMath math="\vec{a} - \vec{b} \neq \vec{b} - \vec{a}" /> in ge
   }}
 />
 
-## Applications of Vector Subtraction
+The arrow from <InlineMath math="(1, 2)" /> to <InlineMath math="(3, 4)" /> steps <InlineMath math="2" /> units right and <InlineMath math="2" /> units up, matching the green arrow <InlineMath math="(2, 2)" /> drawn from the origin.
+
+## Order and Sign Identities
+
+Rewriting subtraction as adding the opposite lets every addition rule carry over. Subtracting a vector from itself always leaves the zero vector, while swapping the two vectors flips the sign of the result, so keep the **order of the two vectors** in mind:
+
+<MathContainer>
+  <BlockMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />
+  <BlockMath math="\vec{a} - \vec{a} = \vec{0}" />
+  <BlockMath math="\vec{a} - \vec{0} = \vec{a}" />
+  <BlockMath math="\vec{0} - \vec{a} = -\vec{a}" />
+  <BlockMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />
+</MathContainer>
+
+These five identities simplify vector expressions cleanly before you substitute numerical coordinates.
+
+## Displacement from Positions
 
 Vector subtraction appears whenever we compare two vector quantities:
 
-1. **Calculating Displacement**: If <InlineMath math="\vec{a}" /> is the final position and <InlineMath math="\vec{b}" /> is the initial position, then <InlineMath math="\vec{a} - \vec{b}" /> is the displacement vector.
+1. **Calculating Displacement**: If <InlineMath math="\vec{p}_2" /> is the final position and <InlineMath math="\vec{p}_1" /> is the initial position, then <InlineMath math="\vec{p}_2 - \vec{p}_1" /> is the displacement vector.
+2. **Calculating Distance**: In a game, subtracting the bird's position from the target's position gives the direction toward the target, and the magnitude of that difference gives the straight-line distance.
+3. **Comparing Velocities**: In physics, the velocity of object <InlineMath math="A" /> relative to object <InlineMath math="B" /> comes from <InlineMath math="\vec{v}_A - \vec{v}_B" />, so reversing the order reverses the relative velocity.
 
-2. **Calculating Distance**: In a game, subtracting the bird's position from the target's position gives the direction toward the target. The magnitude of that difference vector gives the straight-line distance.
-
-3. **Comparing Velocities**: In physics, the velocity of object <InlineMath math="A" /> relative to object <InlineMath math="B" /> is <InlineMath math="\vec{v}_{A/B}=\vec{v}_A-\vec{v}_B" />. Reversing the order reverses the relative-velocity vector.
-
-## Vector Subtraction to Find Displacement
-
-The displacement between two positions is <Highlight>found by subtracting the initial position vector</Highlight> from the final position vector.
-
-Suppose an object moves from initial position <InlineMath math="\vec{p}_1" /> to final position <InlineMath math="\vec{p}_2" />. The displacement vector of the object is:
+For an object moving from initial position <InlineMath math="\vec{p}_1" /> to final position <InlineMath math="\vec{p}_2" />, its displacement vector is:
 
 <BlockMath math="\vec{d} = \vec{p}_2 - \vec{p}_1" />
 
-This vector points from the initial position to the final position. Its magnitude is the straight-line distance between those positions, which may be shorter than the path actually traveled.
+This vector points from the initial position to the final position. Its magnitude is the straight-line distance between those two spots, which may be shorter than the path actually traveled.
 
-## Properties of Vector Subtraction
-
-The rule <InlineMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" /> turns a subtraction into an addition, so you can reuse every rule you already know for adding vectors. Subtracting a vector from itself always gives the zero vector. Reversing the two vectors reverses the sign of the result, so keep the **order of the two vectors** in mind.
-
-1. <InlineMath math="\vec{a} - \vec{b} = \vec{a} + (-\vec{b})" />
-2. <InlineMath math="\vec{a} - \vec{a} = \vec{0}" /> (zero vector)
-3. <InlineMath math="\vec{a} - \vec{0} = \vec{a}" />
-4. <InlineMath math="\vec{0} - \vec{a} = -\vec{a}" />
-5. <InlineMath math="\vec{a} - \vec{b} = -(\vec{b} - \vec{a})" />
-
-## Finding a Displacement by Vector Subtraction
-
-A monkey is at position <InlineMath math="(3, 4)" /> and wants to get a banana located at position <InlineMath math="(2, 1)" />. Determine the displacement vector of the monkey to reach the banana.
-
-**Solution**:
-
-Monkey's position: <InlineMath math="\vec{m} = (3, 4)" />
-
-Banana's position: <InlineMath math="\vec{p} = (2, 1)" />
-
-Displacement vector of the monkey to the banana:
+As a concrete example, suppose a monkey stands at <InlineMath math="\vec{m} = (3, 4)" /> and wants to reach a banana at <InlineMath math="\vec{p} = (2, 1)" />. Subtract the **initial position from the destination** to find the displacement vector:
 
 <BlockMath math="\begin{aligned} \vec{d} &amp;= \vec{p} - \vec{m} \\ &amp;= (2, 1) - (3, 4) \\ &amp;= (2-3, 1-4) \\ &amp;= (-1, -3) \end{aligned}" />
 
-The monkey needs to move <InlineMath math="1 \text{ unit}" /> in the negative <InlineMath math="x" />-axis direction and <InlineMath math="3 \text{ units}" /> in the negative <InlineMath math="y" />-axis direction to reach the banana.
-
-The magnitude of the displacement vector can be calculated using the Pythagorean theorem:
+The monkey needs to move <InlineMath math="1 \text{ unit}" /> in the negative <InlineMath math="x" />-axis direction and <InlineMath math="3 \text{ units}" /> in the negative <InlineMath math="y" />-axis direction. The straight-line distance follows from the Pythagorean theorem:
 
 <BlockMath math="\begin{aligned} |\vec{d}| &amp;= \sqrt{(-1)^2 + (-3)^2} \\ &amp;= \sqrt{1 + 9} \\ &amp;= \sqrt{10} \\ &amp;\approx 3.16 \end{aligned}" />
 
-Draw both positions from the origin. The displacement <InlineMath math="\vec{d} = \vec{p} - \vec{m} = (-1, -3)" /> is the arrow from the monkey at <InlineMath math="(3, 4)" /> to the banana at <InlineMath math="(2, 1)" />, and its length is <InlineMath math="\sqrt{10} \approx 3.16" />.
+Watch how both position vectors from the origin and the displacement arrow from the monkey to the banana form one closed triangle below.
 
 <MathVisual
   title={<>Displacement from the monkey to the banana</>}
@@ -213,3 +195,5 @@ Draw both positions from the origin. The displacement <InlineMath math="\vec{d} 
     ],
   }}
 />
+
+The green arrow <InlineMath math="\vec{d}" /> runs straight from <InlineMath math="(3, 4)" /> to <InlineMath math="(2, 1)" /> over roughly <InlineMath math="3.16 \text{ units}" />. Reversing the subtraction to <InlineMath math="\vec{m} - \vec{p}" /> points the arrow back from the banana to the monkey.

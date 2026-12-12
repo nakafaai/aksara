@@ -1,11 +1,13 @@
 import { MaterialDomainSchema } from "@nakafa/aksara-contracts/material/domain";
-import { MaterialKeySchema } from "@nakafa/aksara-contracts/projection/material";
 import {
-  isHttpsUrl,
+  MaterialEvidenceUrlsSchema,
+  MaterialKeySchema,
+} from "@nakafa/aksara-contracts/projection/material";
+import {
   isLowerKebab,
   isLowerKebabPath,
 } from "@nakafa/aksara-contracts/text/syntax";
-import { Effect, HashSet, Schema } from "effect";
+import { Schema } from "effect";
 import { localizedSourceMapSchema } from "#corpus/locale/source";
 import { MaterialCardDescriptionSchema } from "#corpus/material/description";
 import { PublicRouteSegmentSchema } from "#corpus/route/schema";
@@ -39,36 +41,17 @@ const LocaleDescriptionMapSchema = localizedSourceMapSchema(
   LocalizedDescriptionSchema
 );
 
-const LessonEvidenceUrlSchema = Schema.String.pipe(
-  Schema.check(
-    Schema.makeFilter(isHttpsUrl, {
-      description:
-        "HTTPS claim-matched evidence URL reviewed for one lesson section.",
-      identifier: "LessonEvidenceUrl",
-      message: "Invalid lesson evidence URL.",
-    })
-  )
-);
-
-const LessonEvidenceUrlsSchema = Schema.NonEmptyArray(
-  LessonEvidenceUrlSchema
-).pipe(
-  Schema.check(
-    Schema.makeFilter(
-      (urls) => HashSet.size(HashSet.fromIterable(urls)) === urls.length,
-      {
-        description: "Unique evidence URLs reviewed for one lesson section.",
-        identifier: "LessonEvidenceUrls",
-        message: "Duplicate lesson evidence URL.",
-      }
-    )
-  )
-);
-
-/** One ordered localized lesson section in a material source. */
-const LessonMaterialSectionSchema = Schema.Struct({
-  evidenceUrls: Schema.optionalKey(LessonEvidenceUrlsSchema),
+/** What one section's `section.ts` authors: its evidence and its localized routes. */
+export const LessonSectionModuleSchema = Schema.Struct({
+  evidenceUrls: Schema.optionalKey(MaterialEvidenceUrlsSchema),
   routeSlugs: localizedSourceMapSchema(PublicRouteSegmentSchema),
+});
+/** The authored form of one section, which each section's `section.ts` declares. */
+export type LessonSection = typeof LessonSectionModuleSchema.Encoded;
+
+/** One ordered localized lesson section in a material source: its module and its folder name. */
+const LessonMaterialSectionSchema = Schema.Struct({
+  ...LessonSectionModuleSchema.fields,
   slug: MaterialSlugSchema,
 });
 export type LessonMaterialSection = typeof LessonMaterialSectionSchema.Type;
@@ -85,30 +68,15 @@ export const LessonMaterialSourceSchema = Schema.Struct({
   translations: LocaleDescriptionMapSchema,
 });
 export type LessonMaterialSource = typeof LessonMaterialSourceSchema.Type;
-type LessonMaterialSourceInput = typeof LessonMaterialSourceSchema.Encoded;
 
-/** One authored lesson material failed strict source decoding. */
-export class LessonMaterialError extends Schema.TaggedError<
-  LessonMaterialError,
-  { readonly brand: unique symbol }
->()("LessonMaterialError", {
-  cause: Schema.Unknown,
-  materialKey: Schema.String,
-}) {}
-
-/** Lazily decodes one authored lesson material at its source-module seam. */
-export const defineLessonMaterial = Effect.fn(
-  "AksaraCorpus.defineLessonMaterial"
-)(function* (input: LessonMaterialSourceInput) {
-  return yield* Schema.decodeEffect(LessonMaterialSourceSchema)(input, {
-    onExcessProperty: "error",
-  }).pipe(
-    Effect.mapError(
-      (cause) =>
-        new LessonMaterialError({
-          cause,
-          materialKey: input.key,
-        })
-    )
-  );
+/**
+ * What one lesson's `source.ts` authors: everything but the sections' own
+ * routes and evidence, which sit in each section's `section.ts`, and the order
+ * of its section folders.
+ */
+export const LessonModuleSchema = Schema.Struct({
+  ...LessonMaterialSourceSchema.fields,
+  sections: Schema.Array(MaterialSlugSchema),
 });
+/** The authored form of one lesson, which each lesson's `source.ts` declares. */
+export type LessonModule = typeof LessonModuleSchema.Encoded;

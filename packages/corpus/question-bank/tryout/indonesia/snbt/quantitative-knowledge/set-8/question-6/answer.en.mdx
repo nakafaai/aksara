@@ -1,17 +1,33 @@
+# Given
+
+A <InlineMath math="2\times10" /> board is covered completely by <InlineMath math="10" /> dominoes of size <InlineMath math="1\times2" /> with no overlaps. A **vertical** domino covers two squares in one column, and a **horizontal** domino covers two squares in one row.
+
+Only tilings with **more vertical dominoes than horizontal ones** count.
+
+# Asked
+
+The number of ways to tile the board so that there are more vertical dominoes than horizontal ones.
+
+# Solution
+
+> On a board two squares tall, a horizontal domino never appears alone, so count the blocks rather than the individual dominoes.
+
 You're counting the ways to cover the <InlineMath math="2\times10" /> board with more vertical dominoes than horizontal ones. Here's the plan: first show that **horizontal dominoes always come in pairs**, turn each covering into a row of blocks, then count the cases that meet the condition.
 
-# Horizontal dominoes always come in pairs
+## Horizontal dominoes always come in pairs
 
-Look at the leftmost column that isn't fully covered yet. Suppose its top cell is covered by a horizontal domino, which reaches into this column and the one to its right. The bottom cell of that column can't take a vertical domino, because the top cell is already used. It can't take a horizontal domino reaching left either, because the columns on the left are already full. So the bottom cell is **covered by a horizontal domino on the same two columns**.
+Look at the leftmost column that isn't fully covered yet. Suppose its top cell is covered by a horizontal domino, which reaches into this column and the one to its right.
+
+The bottom cell of that column can't take a vertical domino, because the top cell is already used. It can't take a horizontal domino reaching left either, because the columns on the left are already full. So the bottom cell is **covered by a horizontal domino on the same two columns**.
 
 That means every covering is a row of two kinds of blocks, from left to right:
 
 - one vertical domino, <InlineMath math="1" /> column wide,
 - two stacked horizontal dominoes, <InlineMath math="2" /> columns wide.
 
-# Counting the cases that work
+## Counting the cases that work
 
-Say there are <InlineMath math="k" /> vertical dominoes and <InlineMath math="m" /> horizontal blocks, so there are <InlineMath math="2m" /> horizontal dominoes. The blocks must fill a width of <InlineMath math="10" />, so <InlineMath math="k+2m=10" />. The condition in the question is <InlineMath math="k>2m=10-k" />, which means <InlineMath math="k>5" />. Since <InlineMath math="2m=10-k" /> is even, **the number of vertical dominoes must be even too**, so <InlineMath math="k" /> can only be <InlineMath math="6" />, <InlineMath math="8" />, or <InlineMath math="10" />.
+Say there are <InlineMath math="k" /> vertical dominoes and <InlineMath math="m" /> horizontal blocks, so there are <InlineMath math="2m" /> horizontal dominoes. The blocks must fill a width of <InlineMath math="10" />, so <InlineMath math="k+2m=10" />. The question requires <InlineMath math="k>2m" />, and <InlineMath math="2m=10-k" />, so <InlineMath math="k>10-k" />, which means <InlineMath math="k>5" />. Since <InlineMath math="2m=10-k" /> is even, **the number of vertical dominoes must be even too**, so <InlineMath math="k" /> can only be <InlineMath math="6" />, <InlineMath math="8" />, or <InlineMath math="10" />.
 
 In each case there are <InlineMath math="k+m" /> blocks in a row, and you just choose the positions of the <InlineMath math="m" /> horizontal blocks among them.
 
@@ -21,11 +37,21 @@ k=8,\ m=1&:\quad \binom{9}{1}=9\\
 k=10,\ m=0&:\quad \binom{10}{0}=1
 \end{aligned}" />
 
-That's <InlineMath math="28+9+1=38" /> ways.
+Add the three cases to get the number of tilings that meet the condition.
 
-# Checking against all cases
+<BlockMath math="28+9+1=38" />
 
-Count the cases that don't meet the condition as well: <InlineMath math="k=0" /> gives <InlineMath math="\binom{5}{5}=1" />, <InlineMath math="k=2" /> gives <InlineMath math="\binom{6}{4}=15" />, and <InlineMath math="k=4" /> gives <InlineMath math="\binom{7}{3}=35" />. All cases together make <InlineMath math="1+15+35+28+9+1=89" />. The number of coverings of a <InlineMath math="2\times n" /> board satisfies <InlineMath math="T_n=T_{n-1}+T_{n-2}" />, because the first column is covered either by one vertical domino or by one horizontal block. That sequence is <InlineMath math="1,2,3,5,8,13,21,34,55,89" /> for <InlineMath math="n=1" /> to <InlineMath math="n=10" />. **The total of <InlineMath math="89" /> matches**, so the case split is complete.
+## Checking against all cases
+
+Count the cases that don't meet the condition as well: <InlineMath math="k=0" /> gives <InlineMath math="\binom{5}{5}=1" />, <InlineMath math="k=2" /> gives <InlineMath math="\binom{6}{4}=15" />, and <InlineMath math="k=4" /> gives <InlineMath math="\binom{7}{3}=35" />. All cases together add up as follows.
+
+<BlockMath math="1+15+35+28+9+1=89" />
+
+The number of coverings of a <InlineMath math="2\times n" /> board follows the rule below, because the first column is covered either by one vertical domino or by one horizontal block.
+
+<BlockMath math="T_n=T_{n-1}+T_{n-2}" />
+
+That sequence is <InlineMath math="1,2,3,5,8,13,21,34,55,89" /> for <InlineMath math="n=1" /> to <InlineMath math="n=10" />. **The total of <InlineMath math="89" /> matches**, so the case split is complete.
 
 The chart below splits all <InlineMath math="89" /> coverings by the number of vertical dominoes <InlineMath math="k" />. Only **the three bars on the right**, <InlineMath math="k=6" />, <InlineMath math="8" />, and <InlineMath math="10" />, meet the condition, and they add up to <InlineMath math="38" />.
 
@@ -41,8 +67,14 @@ The chart below splits all <InlineMath math="89" /> coverings by the number of v
   valueLabel="Number of coverings"
 />
 
-# Common mistakes
+The three bars on the left actually hold most of the tilings, <InlineMath math="51" /> of the <InlineMath math="89" />. That is why the answer is much smaller than the total, and only the bars of heights <InlineMath math="28" />, <InlineMath math="9" />, and <InlineMath math="1" /> are added.
 
-If you treat horizontal dominoes as free to go anywhere, you might choose the places of the <InlineMath math="6" /> vertical dominoes among <InlineMath math="10" /> columns and get <InlineMath math="\binom{10}{6}=210" />, but **the leftover columns have to pair up into blocks <InlineMath math="2" /> wide**. If you forget that <InlineMath math="k" /> is even, you might look for the impossible cases <InlineMath math="k=7" /> or <InlineMath math="k=9" />. If you answer <InlineMath math="89" />, you haven't used the condition about having more vertical dominoes.
+## Common mistakes
 
-So there are <InlineMath math="38" /> ways to cover the board with more vertical dominoes than horizontal ones.
+If you treat horizontal dominoes as free to go anywhere, you might choose the places of the <InlineMath math="6" /> vertical dominoes among <InlineMath math="10" /> columns and get <InlineMath math="\binom{10}{6}=210" />, but **the leftover columns have to pair up into blocks <InlineMath math="2" /> wide**.
+
+If you forget that <InlineMath math="k" /> is even, you might look for the impossible cases <InlineMath math="k=7" /> or <InlineMath math="k=9" />. If you answer <InlineMath math="89" />, you haven't used the condition about having more vertical dominoes.
+
+# Answer
+
+**There are <InlineMath math="38" /> ways to tile the <InlineMath math="2\times10" /> board with more vertical dominoes than horizontal ones**.

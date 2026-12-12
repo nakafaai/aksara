@@ -1,10 +1,22 @@
+# Diketahui
+
+Pertemuan dihadiri Ani dan <InlineMath math="6" /> orang lain. **Setiap pasangan berjabat tangan paling banyak sekali**, dan tidak ada yang menyalami dirinya sendiri. Ani menanyai keenam orang lain tentang banyak jabat tangan mereka, dan **keenam jawabannya semuanya berbeda**.
+
+# Ditanyakan
+
+Banyak orang yang berjabat tangan dengan Ani.
+
+# Penyelesaian
+
+> Orang yang menyalami semua orang dan orang yang tidak menyalami siapa pun tidak mungkin hadir bersamaan, dan pengamatan itu memaksa seluruh susunan jabat tangan.
+
 Setiap orang di ruangan bisa berjabat tangan dengan paling banyak <InlineMath math="6" /> orang lain, jadi setiap jawaban adalah salah satu bilangan <InlineMath math="0" /> sampai <InlineMath math="6" />. Rencananya, tentukan dulu jawaban mana yang mungkin muncul, lalu **pasangkan orang dengan jawaban terbesar dan orang dengan jawaban terkecil** sampai jabat tangan Ani terlihat.
 
-# Jawaban yang mungkin
+## Jawaban yang mungkin
 
 Ada <InlineMath math="7" /> nilai, dari <InlineMath math="0" /> sampai <InlineMath math="6" />, dan <InlineMath math="6" /> jawaban berbeda. Jawaban <InlineMath math="0" /> dan <InlineMath math="6" /> tidak bisa muncul bersama: orang yang menjawab <InlineMath math="6" /> sudah berjabat tangan dengan semua orang, termasuk orang yang mengaku tidak pernah berjabat tangan. Jadi **ada dua kasus**: jawabannya <InlineMath math="0" /> sampai <InlineMath math="5" />, atau <InlineMath math="1" /> sampai <InlineMath math="6" />. Sebut orang yang menjawab <InlineMath math="k" /> sebagai <InlineMath math="P_k" />.
 
-# Kasus jawaban nol sampai lima
+## Kasus jawaban nol sampai lima
 
 Orang <InlineMath math="P_5" /> tidak berjabat tangan dengan <InlineMath math="P_0" />, jadi <InlineMath math="5" /> jabat tangannya harus dengan semua orang lain, termasuk Ani. Lalu <InlineMath math="P_1" /> sudah penuh dengan <InlineMath math="P_5" /> saja. Orang <InlineMath math="P_4" /> tidak bisa memakai <InlineMath math="P_0" /> dan <InlineMath math="P_1" />, jadi ia harus berjabat tangan dengan semua sisanya. Langkah yang sama berlanjut sampai semua jawaban terpenuhi.
 
@@ -19,7 +31,7 @@ Orang <InlineMath math="P_5" /> tidak berjabat tangan dengan <InlineMath math="P
 
 **Setiap baris dipaksa oleh baris sebelumnya**, jadi tidak ada pilihan lain. Ani berjabat tangan dengan <InlineMath math="P_5" />, <InlineMath math="P_4" />, dan <InlineMath math="P_3" />, yaitu <InlineMath math="3" /> orang.
 
-# Kasus jawaban satu sampai enam
+## Kasus jawaban satu sampai enam
 
 Sekarang <InlineMath math="P_6" /> berjabat tangan dengan semua orang, termasuk Ani, sehingga <InlineMath math="P_1" /> sudah penuh dengan <InlineMath math="P_6" /> saja. Orang <InlineMath math="P_5" /> tidak bisa memakai <InlineMath math="P_1" />, jadi ia berjabat tangan dengan semua sisanya. Pola yang sama berlanjut.
 
@@ -45,13 +57,21 @@ Grafik berikut memperlihatkan banyak jabat tangan setiap orang pada kasus pertam
   valueLabel="Banyak jabat tangan"
 />
 
-# Pemeriksaan dengan paritas
+Bandingkan batang Ani dengan keenam batang lainnya. Tiga batang tertinggi, milik <InlineMath math="P_3" />, <InlineMath math="P_4" />, dan <InlineMath math="P_5" />, adalah tepat orang yang menyalami Ani, jadi **tinggi batang Ani sama dengan banyak orang berjawaban besar**.
 
-Setiap jabat tangan dihitung oleh <InlineMath math="2" /> orang, jadi **jumlah semua jawaban harus genap**. Kasus pertama memberi <InlineMath math="0+1+2+3+4+5+3=18" />, dan kasus kedua memberi <InlineMath math="1+2+3+4+5+6+3=24" />. Keduanya genap.
+## Pemeriksaan dengan paritas
 
-# Mengapa pilihan lain salah
+Setiap jabat tangan dihitung oleh <InlineMath math="2" /> orang, jadi **jumlah semua jawaban harus genap**. Jumlah jawaban pada kasus pertama dan kasus kedua adalah sebagai berikut.
+
+<BlockMath math="\begin{aligned}0+1+2+3+4+5+3&=18\\1+2+3+4+5+6+3&=24\end{aligned}" />
+
+Keduanya genap.
+
+## Mengapa pilihan lain salah
 
 - <InlineMath math="0" /> dan <InlineMath math="6" /> muncul kalau Ani dianggap memegang satu nilai yang tidak dipakai orang lain. Paritas menolaknya: <InlineMath math="15+6=21" /> dan <InlineMath math="21+0=21" /> sama-sama ganjil.
 - <InlineMath math="1" /> dan <InlineMath math="5" /> lolos uji paritas karena ganjil, tetapi tabel di atas memaksa tepat <InlineMath math="3" /> orang berjabat tangan dengan Ani. **Berhenti di uji paritas tidak cukup** untuk memilih satu bilangan.
 
-Jadi, banyak orang yang berjabat tangan dengan Ani adalah <InlineMath math="3" />.
+# Jawaban
+
+**Ani berjabat tangan dengan tepat <InlineMath math="3" /> orang**.

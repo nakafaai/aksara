@@ -2,10 +2,8 @@ import { Effect, MutableHashMap, Option, Schema, Stream } from "effect";
 import { compareContentHeads, routeIdentity } from "#contracts/content";
 import { PublicPathSchema } from "#contracts/ids";
 import { digestProjections } from "#contracts/projection/digest";
-import {
-  type ContentProjection,
-  ContentProjectionSchema,
-} from "#contracts/projection/spec";
+import type { ContentProjection } from "#contracts/projection/spec";
+import { ContentProjectionSchema } from "#contracts/projection/spec";
 import { ReleaseCountSchema } from "#contracts/release/count";
 import {
   ReleaseCountMismatchFields,
@@ -82,8 +80,9 @@ const decodeProjection = Effect.fn("AksaraContracts.decodeProjection")(
     state.previous = Option.some(projection);
     const { appLocale, publicPath } = projection;
     const identity = routeIdentity({ appLocale, publicPath });
-    const firstIndex = Option.getOrUndefined(
-      MutableHashMap.get(state.firstIndexByRoute, identity)
+    const firstIndex = state.firstIndexByRoute.pipe(
+      MutableHashMap.get(identity),
+      Option.getOrUndefined
     );
     if (firstIndex !== undefined) {
       return yield* new ProjectionRouteError({

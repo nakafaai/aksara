@@ -1,0 +1,487 @@
+# Teil a
+
+## Gegeben
+
+Gegeben ist die auf <InlineMath math="\mathbb{R}" /> definierte **Funktionenschar <InlineMath math="f_a" />** mit dem Graphen <InlineMath math="G_a" />:
+
+<BlockMath math="f_a(x)=\left(x^2-a\right)e^{x},\quad a\in\mathbb{R}" />
+
+## Gesucht
+
+Untersuche das Verhalten von <InlineMath math="f_a(x)" /> für <InlineMath math="x\to+\infty" /> und <InlineMath math="x\to-\infty" />, und begründe, von welcher Seite sich <InlineMath math="G_a" /> für <InlineMath math="x\to-\infty" /> der <InlineMath math="x" />-Achse nähert.
+
+## Lösung
+
+Stell dir ein Tauziehen vor: Zwei Faktoren ziehen an <InlineMath math="f_a(x)" />, und das Produkt bewegt sich dorthin, wo der stärkere Faktor zieht.
+
+Nach rechts ziehen beide in dieselbe Richtung. Für <InlineMath math="x\to+\infty" /> wachsen sowohl <InlineMath math="x^2-a" /> als auch <InlineMath math="e^{x}" /> über jede Grenze, also strebt das Produkt nach <InlineMath math="+\infty" />.
+
+Nach links tritt der Fall „unendlich mal null“ auf: <InlineMath math="x^2-a" /> wächst, während <InlineMath math="e^{x}" /> gegen <InlineMath math="0" /> schrumpft. **Hier gewinnt die e-Funktion gegen jedes Polynom**, sodass <InlineMath math="f_a(x)\to 0" /> gilt und die <InlineMath math="x" />-Achse links waagrechte Asymptote ist.
+
+> Eine fallende Exponentialfunktion drückt jedes Polynom auf null, aber das Vorzeichen weit außen entscheidet allein der Polynomfaktor.
+
+Für die Seite der Annäherung prüfst du das Vorzeichen weit links. Sobald <InlineMath math="x" /> kleiner als <InlineMath math="-\sqrt{|a|}" /> ist, gilt:
+
+<BlockMath math="x^2>|a|\ge a \implies x^2-a>0" />
+
+Zusammen mit <InlineMath math="e^{x}>0" /> bleibt <InlineMath math="f_a(x)" /> weit links stets positiv.
+
+## Antwort
+
+Für jedes <InlineMath math="a\in\mathbb{R}" /> nähert sich <InlineMath math="G_a" /> der <InlineMath math="x" />-Achse für <InlineMath math="x\to-\infty" /> **immer von oben**, mit den Grenzwerten:
+
+<BlockMath math="\lim_{x\to+\infty} f_a(x)=+\infty,\qquad \lim_{x\to-\infty} f_a(x)=0" />
+
+# Teil b
+
+## Gegeben
+
+Wir untersuchen **Nullstellen und Vorzeichen** der Schar <InlineMath math="f_a" /> in Abhängigkeit vom Parameter <InlineMath math="a\in\mathbb{R}" />.
+
+## Gesucht
+
+Bestimme Anzahl und Lage der Nullstellen, alle Werte von <InlineMath math="a" /> mit <InlineMath math="f_a(x)\ge 0" /> für alle <InlineMath math="x" /> sowie den Wert von <InlineMath math="a" />, für den <InlineMath math="G_a" /> die <InlineMath math="x" />-Achse berührt.
+
+## Lösung
+
+Ein Produkt verschwindet nur dann, wenn mindestens ein Faktor null ist. **Die e-Funktion wird nie null**, weil <InlineMath math="e^{x}>0" /> für alle <InlineMath math="x" /> gilt. Daher entscheidet allein der quadratische Faktor:
+
+<BlockMath math="f_a(x)=0 \iff x^2-a=0 \iff x^2=a" />
+
+Wie viele reelle Lösungen entstehen, hängt vom Vorzeichen von <InlineMath math="a" /> ab:
+
+| Fall | Nullstellen | Was der Graph tut |
+| --- | --- | --- |
+| <InlineMath math="a>0" /> | <InlineMath math="x=-\sqrt{a}" /> und <InlineMath math="x=\sqrt{a}" /> | schneidet die <InlineMath math="x" />-Achse zweimal |
+| <InlineMath math="a=0" /> | nur <InlineMath math="x=0" /> | berührt die <InlineMath math="x" />-Achse im Ursprung |
+| <InlineMath math="a<0" /> | keine | bleibt streng über der Achse |
+
+Für <InlineMath math="a=0" /> entsteht <InlineMath math="f_0(x)=x^2 e^{x}" />, ein überall nichtnegativer Ausdruck. Die Nullstelle <InlineMath math="x=0" /> ist doppelt und hat <InlineMath math="f_0'(0)=0" />, **also berührt <InlineMath math="G_0" /> die <InlineMath math="x" />-Achse im Ursprung**.
+
+Für <InlineMath math="a<0" /> gilt <InlineMath math="x^2-a>0" /> überall, sodass gar keine Nullstelle existiert. Zusammen mit dem Berührfall <InlineMath math="a=0" /> bleibt <InlineMath math="f_a(x)\ge 0" /> genau für <InlineMath math="a\le 0" />.
+
+<MathVisual
+  title={<>Drei Graphen, drei Fälle</>}
+  description={<><InlineMath math="a=1" /> schneidet die <InlineMath math="x" />-Achse bei <InlineMath math="-1" /> und <InlineMath math="1" />, <InlineMath math="a=0" /> berührt sie im Ursprung, <InlineMath math="a=-2" /> bleibt ganz darüber. Links schmiegen sich alle von oben an die Achse.</>}
+  labels={{
+    one: <><InlineMath math="a=1" /></>,
+    zero: <><InlineMath math="a=0" /></>,
+    neg: <><InlineMath math="a=-2" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 1.5 }, y: { min: -1.6, max: 2.4 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g1", kind: "function", appearance: "primary", formula: "(x^2 - 1) exp(x)" },
+      { id: "g0", kind: "function", appearance: "secondary", formula: "x^2 exp(x)" },
+      { id: "gm2", kind: "function", appearance: "highlight", formula: "(x^2 + 2) exp(x)" },
+      { id: "z1", kind: "point", appearance: "answer", at: { x: -1, y: 0 } },
+      { id: "z2", kind: "point", appearance: "answer", at: { x: 1, y: 0 } },
+      { id: "touch", kind: "point", appearance: "answer", at: { x: 0, y: 0 } },
+    ],
+    labels: [
+      { key: "one", objectId: "g1", at: { x: 0.5, y: -0.75 * Math.exp(0.5) }, placement: "right" },
+      { key: "zero", objectId: "g0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above" },
+      { key: "neg", objectId: "gm2", at: { x: 0, y: 2 }, placement: "left" },
+    ],
+  }}
+/>
+
+Der Vergleich der drei Kurven zeigt den Übergang unmittelbar: Nur für <InlineMath math="a>0" /> taucht der Graph zwischen <InlineMath math="-\sqrt{a}" /> und <InlineMath math="\sqrt{a}" /> unter die Achse ab.
+
+## Antwort
+
+Es gibt **zwei Nullstellen für <InlineMath math="a>0" />** (bei <InlineMath math="-\sqrt{a}" /> und <InlineMath math="\sqrt{a}" />), **eine doppelte Berührstelle <InlineMath math="x=0" /> für <InlineMath math="a=0" />** und **keine Nullstelle für <InlineMath math="a<0" />**. Nirgends negativ ist <InlineMath math="f_a" /> genau für **<InlineMath math="a\le 0" />**.
+
+# Teil c
+
+## Gegeben
+
+Gesucht ist das **Extremwertverhalten** der Funktionenschar <InlineMath math="f_a" /> für alle reellen <InlineMath math="a" />.
+
+## Gesucht
+
+Bestimme in Abhängigkeit von <InlineMath math="a" /> die <InlineMath math="x" />-Koordinaten und Arten aller Extrempunkte und begründe, wann kein Extrempunkt existiert.
+
+## Lösung
+
+Mit der Produktregel berechnest du die erste Ableitung:
+
+<BlockMath math="\begin{aligned}
+f_a'(x) &= 2x\cdot e^{x}+\left(x^2-a\right)e^{x} \\
+&= \left(x^2+2x-a\right)e^{x}
+\end{aligned}" />
+
+Da <InlineMath math="e^{x}>0" /> gilt, **übernimmt <InlineMath math="f_a'" /> genau das Vorzeichen der Parabel <InlineMath math="x^2+2x-a" />**. Die Gleichung <InlineMath math="f_a'(x)=0" /> schneidet also die Parabel <InlineMath math="y=x^2+2x" /> mit Scheitel <InlineMath math="(-1\mid -1)" /> gegen die waagrechte Höhe <InlineMath math="y=a" />.
+
+<MathVisual
+  title={<>Wie oft die Höhe <InlineMath math="a" /> die Parabel trifft</>}
+  description={<>Die Ableitung ist null, wo <InlineMath math="x^2+2x=a" /> gilt. Die Linie <InlineMath math="y=1" /> trifft die Parabel zweimal, <InlineMath math="y=-1" /> berührt sie im Scheitel <InlineMath math="(-1\mid-1)" />, <InlineMath math="y=-2" /> verfehlt sie.</>}
+  labels={{
+    parabola: <><InlineMath math="y=x^2+2x" /></>,
+    one: <><InlineMath math="a=1" /></>,
+    saddle: <><InlineMath math="a=-1" /></>,
+    none: <><InlineMath math="a=-2" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4, max: 2 }, y: { min: -2.6, max: 3 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "p", kind: "function", appearance: "primary", formula: "x^2 + 2x" },
+      { id: "l1", kind: "line", appearance: "secondary", through: [{ x: 0, y: 1 }, { x: 1, y: 1 }] },
+      { id: "lm1", kind: "line", appearance: "warning", through: [{ x: 0, y: -1 }, { x: 1, y: -1 }] },
+      { id: "lm2", kind: "line", appearance: "construction", through: [{ x: 0, y: -2 }, { x: 1, y: -2 }] },
+      { id: "s1", kind: "point", appearance: "answer", at: { x: -1 - Math.SQRT2, y: 1 } },
+      { id: "s2", kind: "point", appearance: "answer", at: { x: Math.SQRT2 - 1, y: 1 } },
+      { id: "v", kind: "point", appearance: "warning", at: { x: -1, y: -1 } },
+    ],
+    labels: [
+      { key: "parabola", objectId: "p", at: { x: 0.5, y: 1.25 }, placement: "right" },
+      { key: "one", objectId: "l1", at: { x: -3.5, y: 1 }, placement: "above" },
+      { key: "saddle", objectId: "lm1", at: { x: -3.5, y: -1 }, placement: "above" },
+      { key: "none", objectId: "lm2", at: { x: -3.5, y: -2 }, placement: "above" },
+    ],
+  }}
+/>
+
+Zwei Schnittpunkte erzeugen Extremstellen, ein bloßes Berühren nur einen Sattelpunkt. Die quadratische Gleichung liefert:
+
+<BlockMath math="x^2+2x-a=0 \iff x=-1\pm\sqrt{1+a}" />
+
+Für <InlineMath math="a>-1" /> gibt es **zwei Extrempunkte**. Da die Parabel nach oben geöffnet ist, wechselt <InlineMath math="f_a'" /> bei der linken Stelle <InlineMath math="x_1" /> von plus nach minus (Hochpunkt) und bei der rechten Stelle <InlineMath math="x_2" /> von minus nach plus (Tiefpunkt).
+
+Für <InlineMath math="a=-1" /> entsteht eine doppelte Nullstelle ohne Vorzeichenwechsel:
+
+<BlockMath math="f_{-1}'(x)=(x+1)^2 e^{x}\ge 0" />
+
+Bei <InlineMath math="x=-1" /> liegt deshalb nur ein **Sattelpunkt**.
+
+Für <InlineMath math="a<-1" /> zeigt quadratische Ergänzung ein streng positives Vorzeichen überall:
+
+<BlockMath math="x^2+2x-a=(x+1)^2-(1+a)>0 \implies f_a'(x)>0" />
+
+Damit steigt <InlineMath math="G_a" /> streng monoton und besitzt keinen Extrempunkt.
+
+## Antwort
+
+Für **<InlineMath math="a>-1" />** hat <InlineMath math="G_a" /> einen **Hochpunkt bei <InlineMath math="x_1" />** und einen **Tiefpunkt bei <InlineMath math="x_2" />**:
+
+<BlockMath math="x_1=-1-\sqrt{1+a},\qquad x_2=-1+\sqrt{1+a}" />
+
+Für **<InlineMath math="a\le -1" />** existieren **keine Extrempunkte** (bei <InlineMath math="a=-1" /> liegt nur ein Sattelpunkt bei <InlineMath math="x=-1" />).
+
+# Teil d
+
+## Gegeben
+
+Gesucht ist ein **Parameterwert <InlineMath math="a\in\mathbb{R}" />**, bei dem ein Wendepunkt von <InlineMath math="G_a" /> direkt auf der <InlineMath math="x" />-Achse liegt.
+
+## Gesucht
+
+Bestimme diesen Wert von <InlineMath math="a" />, weise den Krümmungswechsel nach, prüfe den zweiten Wendepunkt und gib die Wendetangente <InlineMath math="t(x)" /> an.
+
+## Lösung
+
+Ein Wendepunkt auf der <InlineMath math="x" />-Achse erfüllt gleichzeitig zwei Bedingungen: Der Graph liegt auf der Achse und seine zweite Ableitung verschwindet. Leite <InlineMath math="f_a'" /> erneut mit der Produktregel ab:
+
+<BlockMath math="\begin{aligned}
+f_a''(x) &= (2x+2)e^{x}+\left(x^2+2x-a\right)e^{x} \\
+&= \left(x^2+4x+2-a\right)e^{x}
+\end{aligned}" />
+
+Teile beide Gleichungen <InlineMath math="f_a(x)=0" /> und <InlineMath math="f_a''(x)=0" /> durch <InlineMath math="e^{x}>0" /> und subtrahiere sie voneinander, um <InlineMath math="a" /> zu eliminieren:
+
+<BlockMath math="\begin{aligned}
+x^2-a &= 0 \\
+x^2+4x+2-a &= 0 \\
+\Rightarrow\quad 4x+2 &= 0 \\
+x &= -\tfrac{1}{2},\quad a=x^2=\tfrac{1}{4}
+\end{aligned}" />
+
+Prüfe nun den Vorzeichenwechsel von <InlineMath math="f_{1/4}''" /> sowie die Höhe des zweiten Wendepunkts:
+
+<BlockMath math="f_{1/4}''(x)=\left(x+\tfrac{1}{2}\right)\left(x+\tfrac{7}{2}\right)e^{x},\qquad f_{1/4}\!\left(-\tfrac{7}{2}\right)=12\,e^{-7/2}>0" />
+
+Bei <InlineMath math="x=-\tfrac{1}{2}" /> liegt eine einfache Nullstelle von <InlineMath math="f_{1/4}''" />, **die Krümmung wechselt also wirklich**, und der zweite Wendepunkt bei <InlineMath math="x=-\tfrac{7}{2}" /> liegt oberhalb der Achse. Die Steigung in <InlineMath math="W\left(-\tfrac{1}{2}\mid 0\right)" /> liefert die Tangente:
+
+<BlockMath math="f_{1/4}'\!\left(-\tfrac{1}{2}\right)=\left(\tfrac{1}{4}-1-\tfrac{1}{4}\right)e^{-1/2}=-e^{-1/2} \implies t(x)=-e^{-1/2}\left(x+\tfrac{1}{2}\right)" />
+
+<MathVisual
+  title={<>Die Wendetangente für <InlineMath math="a=\tfrac14" /></>}
+  description={<><InlineMath math="G_{1/4}" /> wechselt bei <InlineMath math="W(-\tfrac12\mid0)" /> seine Krümmung, genau auf der <InlineMath math="x" />-Achse. Die Tangente dort hat die Steigung <InlineMath math="-e^{-1/2}\approx-0{,}61" />. Der zweite Wendepunkt bei <InlineMath math="x=-\tfrac72" /> liegt über der Achse.</>}
+  labels={{
+    w: <><InlineMath math="W" /></>,
+    t: <><InlineMath math="t" /></>,
+    w2: <>zweiter Wendepunkt</>,
+    g: <><InlineMath math="G_{1/4}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 1.5 }, y: { min: -1.6, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g", kind: "function", appearance: "primary", formula: "(x^2 - 0.25) exp(x)" },
+      { id: "t", kind: "line", appearance: "answer", through: [{ x: -0.5, y: 0 }, { x: 0.5, y: -Math.exp(-0.5) }] },
+      { id: "w", kind: "point", appearance: "highlight", at: { x: -0.5, y: 0 } },
+      { id: "w2", kind: "point", appearance: "reference", at: { x: -3.5, y: 12 * Math.exp(-3.5) } },
+    ],
+    labels: [
+      { key: "w", objectId: "w", at: { x: -0.5, y: 0 }, placement: "above-right" },
+      { key: "t", objectId: "t", at: { x: -1.5, y: Math.exp(-0.5) }, placement: "left" },
+      { key: "w2", objectId: "w2", at: { x: -3.5, y: 12 * Math.exp(-3.5) }, placement: "above" },
+      { key: "g", objectId: "g", at: { x: 0.75, y: 0.3125 * Math.exp(0.75) }, placement: "left" },
+    ],
+  }}
+/>
+
+Im Bild siehst du beides vereint: Die Tangente durchschneidet <InlineMath math="G_{1/4}" /> im Wendepunkt <InlineMath math="W" /> direkt auf der Achse, während der linke Wendepunkt klar darüber liegt.
+
+## Antwort
+
+Der eindeutige Parameterwert ist **<InlineMath math="a=\tfrac{1}{4}" />** mit dem Wendepunkt <InlineMath math="W\left(-\tfrac{1}{2}\mid 0\right)" /> und der Wendetangente **<InlineMath math="t(x)=-e^{-1/2}\left(x+\tfrac{1}{2}\right)" />**.
+
+# Teil e
+
+## Gegeben
+
+Für den **Bereich <InlineMath math="a>-1" />** erfüllen die Extremstellen von <InlineMath math="G_a" /> die Ableitungsbedingung aus Teil c:
+
+<BlockMath math="x^2+2x-a=0" />
+
+## Gesucht
+
+Bestimme die Ortskurve aller Extrempunkte, begründe, welcher Kurvenpunkt herausfällt, und gib an, auf welchem Teil der Kurve die Hochpunkte liegen.
+
+## Lösung
+
+Stell dir vor, jedes Scharmitglied stellt an seinen Extrempunkten eine kleine Lampe auf. Die Ortskurve ist der Weg aller Lampen, und du findest ihn, **indem du den Parameter <InlineMath math="a" /> hinauswirfst**.
+
+Löse die Bedingung aus Teil c nach <InlineMath math="a" /> auf und setze das Ergebnis in den Funktionsterm ein, sodass sich der quadratische Anteil vollständig weghebt:
+
+<BlockMath math="\begin{aligned}
+a &= x^2+2x \\
+y &= \left(x^2-a\right)e^{x}=\left(x^2-x^2-2x\right)e^{x}=-2x\,e^{x}
+\end{aligned}" />
+
+Prüfe auch die Rückrichtung. Zu jedem <InlineMath math="x\neq -1" /> gehört ein Parameter oberhalb von <InlineMath math="-1" />, sodass <InlineMath math="G_a" /> dort tatsächlich einen Extrempunkt besitzt:
+
+<BlockMath math="a=(x+1)^2-1>-1" />
+
+**Nur <InlineMath math="x=-1" /> fällt heraus**. Dort gehört <InlineMath math="a=-1" /> dazu, und <InlineMath math="G_{-1}" /> hat bei <InlineMath math="\left(-1\mid\tfrac{2}{e}\right)" /> lediglich einen Sattelpunkt. Da die Hochpunktstelle <InlineMath math="x_1" /> immer kleiner als <InlineMath math="-1" /> bleibt, liegen alle Hochpunkte auf dem linken Ast <InlineMath math="x<-1" />.
+
+<MathVisual
+  title={<>Alle Extrempunkte auf einer Kurve</>}
+  description={<>Die Ortskurve <InlineMath math="y=-2x\,e^{x}" /> trägt die Hochpunkte und Tiefpunkte von <InlineMath math="G_0" /> und <InlineMath math="G_1" />. Hochpunkte liegen links von <InlineMath math="x=-1" />, Tiefpunkte rechts davon. Der Punkt <InlineMath math="(-1\mid\tfrac{2}{e})" /> gehört zum Sattelpunkt von <InlineMath math="G_{-1}" />.</>}
+  labels={{
+    o: <>Ortskurve</>,
+    h0: <><InlineMath math="H_0" /></>,
+    t0: <><InlineMath math="T_0" /></>,
+    h1: <><InlineMath math="H_1" /></>,
+    t1: <><InlineMath math="T_1" /></>,
+    s: <>Sattelpunkt von <InlineMath math="G_{-1}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 1 }, y: { min: -1.6, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "o", kind: "function", appearance: "answer", formula: "-2x exp(x)" },
+      { id: "g0", kind: "function", appearance: "construction", formula: "x^2 exp(x)" },
+      { id: "g1", kind: "function", appearance: "construction", formula: "(x^2 - 1) exp(x)" },
+      { id: "h0", kind: "point", appearance: "highlight", at: { x: -2, y: 4 * Math.exp(-2) } },
+      { id: "t0", kind: "point", appearance: "highlight", at: { x: 0, y: 0 } },
+      { id: "h1", kind: "point", appearance: "highlight", at: { x: -1 - Math.SQRT2, y: 2 * (1 + Math.SQRT2) * Math.exp(-1 - Math.SQRT2) } },
+      { id: "t1", kind: "point", appearance: "highlight", at: { x: Math.SQRT2 - 1, y: -2 * (Math.SQRT2 - 1) * Math.exp(Math.SQRT2 - 1) } },
+      { id: "s", kind: "point", appearance: "warning", at: { x: -1, y: 2 * Math.exp(-1) } },
+    ],
+    labels: [
+      { key: "o", objectId: "o", at: { x: 0.25, y: -0.5 * Math.exp(0.25) }, placement: "right" },
+      { key: "h0", objectId: "h0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above-left" },
+      { key: "t0", objectId: "t0", at: { x: 0, y: 0 }, placement: "above-right" },
+      { key: "h1", objectId: "h1", at: { x: -1 - Math.SQRT2, y: 2 * (1 + Math.SQRT2) * Math.exp(-1 - Math.SQRT2) }, placement: "below-left" },
+      { key: "t1", objectId: "t1", at: { x: Math.SQRT2 - 1, y: -2 * (Math.SQRT2 - 1) * Math.exp(Math.SQRT2 - 1) }, placement: "left" },
+      { key: "s", objectId: "s", at: { x: -1, y: 2 * Math.exp(-1) }, placement: "above" },
+    ],
+  }}
+/>
+
+Damit trennt der ausgeschlossene Sattelpunkt bei <InlineMath math="x=-1" /> die Kurve sauber in den Hochpunkt-Ast links und den Tiefpunkt-Ast rechts.
+
+## Antwort
+
+Alle Extrempunkte liegen auf der Ortskurve **<InlineMath math="y=-2x\,e^{x}" /> ohne den Punkt <InlineMath math="\left(-1\mid\tfrac{2}{e}\right)" />** (Sattelpunkt von <InlineMath math="G_{-1}" />). Die Hochpunkte bilden genau den Teil **<InlineMath math="x<-1" />**.
+
+# Teil f
+
+## Gegeben
+
+Für den **Bereich <InlineMath math="a>-1" />** bilden der Hochpunkt <InlineMath math="H_a" />, sein Lotfußpunkt <InlineMath math="L_a" /> auf der <InlineMath math="x" />-Achse und der Ursprung <InlineMath math="O" /> ein rechtwinkliges Dreieck.
+
+## Gesucht
+
+Bestimme den Wert von <InlineMath math="a" /> mit global maximalem Flächeninhalt dieses Dreiecks sowie den exakten maximalen Inhalt.
+
+## Lösung
+
+Hier zahlt sich Teil e aus. Nenne die Hochpunktstelle <InlineMath math="u" /> mit <InlineMath math="u<-1" />, dann **liest du die Höhe direkt an der Ortskurve ab**:
+
+<BlockMath math="u=-1-\sqrt{1+a},\qquad y=-2u\,e^{u}" />
+
+Da <InlineMath math="u<0" /> ist, beträgt die Grundseite <InlineMath math="|u|=-u" />. Die Flächenfunktion und ihre Ableitung lauten:
+
+<BlockMath math="\begin{aligned}
+D(u) &= \tfrac{1}{2}(-u)\left(-2u\,e^{u}\right)=u^2 e^{u},\quad u<-1 \\
+D'(u) &= \left(2u+u^2\right)e^{u}=u(u+2)e^{u}
+\end{aligned}" />
+
+Die Nullstellen von <InlineMath math="D'" /> sind <InlineMath math="u=0" /> und <InlineMath math="u=-2" />. Der Kandidat <InlineMath math="u=0" /> fällt weg, **weil Hochpunkte nur im Bereich <InlineMath math="u<-1" /> liegen**.
+
+Für <InlineMath math="u<-2" /> gilt <InlineMath math="D'(u)>0" />, und zwischen <InlineMath math="-2" /> und <InlineMath math="-1" /> gilt <InlineMath math="D'(u)<0" />. Damit entsteht bei <InlineMath math="u=-2" /> ein lokales Maximum.
+
+Für das globale Maximum prüfst du beide Ränder und vergleichst sie mit <InlineMath math="D(-2)" />:
+
+<BlockMath math="\lim_{u\to-\infty} D(u)=0,\qquad \lim_{u\to -1} D(u)=\tfrac{1}{e}\approx 0{,}37,\qquad D(-2)=\tfrac{4}{e^2}\approx 0{,}54" />
+
+Beide Randwerte bleiben strikt unter <InlineMath math="D(-2)" />, also liegt ein globales Maximum vor.
+
+Rechne <InlineMath math="u=-2" /> zurück in <InlineMath math="a" />:
+
+<BlockMath math="-1-\sqrt{1+a}=-2 \implies \sqrt{1+a}=1 \implies a=0" />
+
+<MathVisual
+  title={<>Das Dreieck unter dem Hochpunkt</>}
+  description={<>Für <InlineMath math="a=0" /> hat das Dreieck <InlineMath math="O\,L_0\,H_0" /> die Ecken <InlineMath math="(0\mid0)" />, <InlineMath math="(-2\mid0)" /> und <InlineMath math="(-2\mid\tfrac{4}{e^2})" /> und den Inhalt <InlineMath math="\tfrac{4}{e^2}\approx0{,}54" />. Zum Vergleich <InlineMath math="a=3" /> mit <InlineMath math="H_3(-3\mid\tfrac{6}{e^3})" /> und nur <InlineMath math="\tfrac{9}{e^3}\approx0{,}45" />.</>}
+  labels={{
+    h0: <><InlineMath math="H_0" /></>,
+    h3: <><InlineMath math="H_3" /></>,
+    area: <><InlineMath math="\tfrac{4}{e^2}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.2, max: 0.6 }, y: { min: -0.9, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g0", kind: "function", appearance: "primary", formula: "x^2 exp(x)" },
+      { id: "g3", kind: "function", appearance: "construction", formula: "(x^2 - 3) exp(x)" },
+      { id: "tri3", kind: "polygon", appearance: "secondary", vertices: [{ x: 0, y: 0 }, { x: -3, y: 0 }, { x: -3, y: 6 * Math.exp(-3) }] },
+      { id: "tri0", kind: "polygon", appearance: "answer", vertices: [{ x: 0, y: 0 }, { x: -2, y: 0 }, { x: -2, y: 4 * Math.exp(-2) }] },
+      { id: "h0", kind: "point", appearance: "answer", at: { x: -2, y: 4 * Math.exp(-2) } },
+      { id: "h3", kind: "point", appearance: "secondary", at: { x: -3, y: 6 * Math.exp(-3) } },
+    ],
+    labels: [
+      { key: "h0", objectId: "h0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above" },
+      { key: "h3", objectId: "h3", at: { x: -3, y: 6 * Math.exp(-3) }, placement: "above-left" },
+      { key: "area", objectId: "tri0", at: { x: -4 / 3, y: 4 * Math.exp(-2) / 3 }, placement: "center" },
+    ],
+  }}
+/>
+
+Der Vergleich mit <InlineMath math="a=3" /> macht die Balance greifbar: Weiter links gewinnt das Dreieck zwar Breite, verliert aber schneller an Höhe.
+
+## Antwort
+
+Der globale maximale Flächeninhalt wird für **<InlineMath math="a=0" />** erreicht und beträgt exakt **<InlineMath math="\tfrac{4}{e^2}" />** (ungefähr <InlineMath math="0{,}54" />).
+
+# Teil g
+
+## Gegeben
+
+Für **positives <InlineMath math="a>0" />** schließt <InlineMath math="G_a" /> zwischen seinen beiden Nullstellen <InlineMath math="-\sqrt{a}" /> und <InlineMath math="\sqrt{a}" /> eine Fläche mit der <InlineMath math="x" />-Achse ein.
+
+## Gesucht
+
+Berechne den exakten Flächeninhalt <InlineMath math="A(a)" />.
+
+## Lösung
+
+Weil beim Ableiten eines Produkts aus quadratischem Polynom und <InlineMath math="e^{x}" /> wieder dieselbe Bauart entsteht, wählst du einen quadratischen Produktansatz und vergleichst die Koeffizienten:
+
+<BlockMath math="\begin{aligned}
+F_a(x) &= \left(x^2+bx+c\right)e^{x} \\
+F_a'(x) &= \left(x^2+(b+2)x+b+c\right)e^{x}\overset{!}{=}\left(x^2-a\right)e^{x} \\
+b &= -2,\quad c=2-a \implies F_a(x)=\left(x^2-2x+2-a\right)e^{x}
+\end{aligned}" />
+
+Zwischen <InlineMath math="-\sqrt{a}" /> und <InlineMath math="\sqrt{a}" /> gilt <InlineMath math="x^2<a" />, also liegt **die Fläche unter der <InlineMath math="x" />-Achse**. Der gesuchte Inhalt ist daher das Negative des Integrals. Setze zur Abkürzung <InlineMath math="s" /> für <InlineMath math="\sqrt{a}" />:
+
+<BlockMath math="\begin{aligned}
+\int_{-s}^{s} f_a(x)\,dx &= F_a(s)-F_a(-s) \\
+&= (2-2s)\,e^{s}-(2+2s)\,e^{-s} \\
+A(a) &= -\int_{-s}^{s} f_a(x)\,dx=2\left(\sqrt{a}-1\right)e^{\sqrt{a}}+2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}
+\end{aligned}" />
+
+Ein rascher Test mit <InlineMath math="a=1" /> ergibt <InlineMath math="A(1)\approx 1{,}47" />, positiv wie für jeden Flächeninhalt nötig.
+
+## Antwort
+
+Der eingeschlossene Flächeninhalt lautet exakt:
+
+<BlockMath math="A(a)=2\left(\sqrt{a}-1\right)e^{\sqrt{a}}+2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+# Teil h
+
+## Gegeben
+
+Für **positives <InlineMath math="a>0" />** begrenzen <InlineMath math="G_a" /> und die <InlineMath math="x" />-Achse links von der kleineren Nullstelle <InlineMath math="-\sqrt{a}" /> eine nach links unbegrenzte Fläche mit Inhalt <InlineMath math="B(a)" />.
+
+## Gesucht
+
+Zeige, dass <InlineMath math="B(a)" /> endlich ist, bestimme alle <InlineMath math="a>0" /> mit <InlineMath math="B(a)=A(a)" /> und begründe, für welche <InlineMath math="a>0" /> die Ungleichung <InlineMath math="B(a)>A(a)" /> gilt.
+
+## Lösung
+
+Eine Fläche, die nach links nie aufhört, berechnest du als uneigentliches Integral über eine bewegliche Grenze <InlineMath math="r" />. Links von <InlineMath math="-\sqrt{a}" /> liegt <InlineMath math="G_a" /> oberhalb der Achse, also gilt mit der Stammfunktion aus Teil g:
+
+<BlockMath math="\begin{aligned}
+B(a) &= \lim_{r\to-\infty}\int_{r}^{-\sqrt{a}} f_a(x)\,dx \\
+&= \lim_{r\to-\infty}\left(F_a(-\sqrt{a})-F_a(r)\right)
+\end{aligned}" />
+
+Für <InlineMath math="r\to-\infty" /> drückt <InlineMath math="e^{r}" /> das quadratische Polynom auf null, sodass <InlineMath math="F_a(r)\to 0" /> folgt:
+
+<BlockMath math="B(a)=F_a(-\sqrt{a})=\left(a+2\sqrt{a}+2-a\right)e^{-\sqrt{a}}=2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+**Der Inhalt ist also für jedes <InlineMath math="a>0" /> endlich**. Vergleiche jetzt <InlineMath math="B(a)" /> direkt mit <InlineMath math="A(a)" />, indem du ihre Differenz bildest:
+
+<BlockMath math="B(a)-A(a)=2\left(1-\sqrt{a}\right)e^{\sqrt{a}}" />
+
+Da <InlineMath math="e^{\sqrt{a}}" /> positiv ist, verschwindet die Differenz genau bei <InlineMath math="a=1" />. Positiv wird der Faktor <InlineMath math="1-\sqrt{a}" /> genau für <InlineMath math="a<1" />, zusammen mit <InlineMath math="a>0" /> also für <InlineMath math="0<a<1" />.
+
+<MathVisual
+  title={<>Zwei gleich große Flächen für <InlineMath math="a=1" /></>}
+  description={<>Zwischen <InlineMath math="-1" /> und <InlineMath math="1" /> liegt die Fläche unter der Achse, ihr Inhalt ist <InlineMath math="A(1)=\tfrac{4}{e}" />. Links von <InlineMath math="-1" /> reicht die Fläche über der Achse unendlich weit und hat trotzdem nur <InlineMath math="B(1)=\tfrac{4}{e}\approx1{,}47" />.</>}
+  labels={{
+    a: <><InlineMath math="A(1)=\tfrac{4}{e}" /></>,
+    b: <><InlineMath math="B(1)=\tfrac{4}{e}" /></>,
+    z1: <><InlineMath math="-1" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -6, max: 1.6 }, y: { min: -2, max: 2 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "mid", kind: "region", appearance: "secondary", inequalities: ["y <= 0", "y >= (x^2 - 1) exp(x)"] },
+      { id: "left", kind: "region", appearance: "answer", inequalities: ["y >= 0", "y <= (x^2 - 1) exp(x)", "x <= -1"] },
+      { id: "g1", kind: "function", appearance: "primary", formula: "(x^2 - 1) exp(x)" },
+      { id: "z1", kind: "point", appearance: "reference", at: { x: -1, y: 0 } },
+      { id: "z2", kind: "point", appearance: "reference", at: { x: 1, y: 0 } },
+    ],
+    labels: [
+      { key: "a", objectId: "mid", at: { x: 0, y: -0.45 }, placement: "below" },
+      { key: "b", objectId: "left", at: { x: -2.5, y: 0.12 }, placement: "above" },
+      { key: "z1", objectId: "z1", at: { x: -1, y: 0 }, placement: "above-right" },
+    ],
+  }}
+/>
+
+Bei <InlineMath math="a=1" /> kippt das Gleichgewicht: Für <InlineMath math="0<a<1" /> überwiegt der unbegrenzte linke Ausläufer, und für <InlineMath math="a>1" /> überholt ihn die endliche Mulde zwischen den Nullstellen.
+
+## Antwort
+
+Die unbegrenzte Fläche hat den endlichen Inhalt:
+
+<BlockMath math="B(a)=2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+Es gilt **<InlineMath math="B(a)=A(a)" /> genau für <InlineMath math="a=1" />** (beide gleich <InlineMath math="\tfrac{4}{e}" />) und **<InlineMath math="B(a)>A(a)" /> genau für <InlineMath math="0<a<1" />**.

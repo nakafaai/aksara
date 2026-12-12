@@ -1,12 +1,37 @@
-# Find the immune share first, then the vaccinated share
+# Given
 
-An infected person can pass the disease only to people who are **not immune**. If a fraction <InlineMath math="p" /> of the population is immune, each case causes <InlineMath math="5(1-p)" /> new cases on average.
+With no immunity, **each person with disease D infects <InlineMath math="5" /> others on average**. An outbreak dies out when each case infects fewer than <InlineMath math="1" /> other person. The vaccine makes <InlineMath math="90\%" /> of the people who receive it immune and does nothing for the rest.
 
-<BlockMath math="5(1-p)<1\quad\Longrightarrow\quad 1-p<\tfrac{1}{5}\quad\Longrightarrow\quad p>0.8" />
+# Asked
 
-So at least <InlineMath math="80\%" /> of the population must be immune. The vaccine makes only <InlineMath math="90\%" /> of those vaccinated immune, so the vaccinated fraction <InlineMath math="v" /> must satisfy:
+The smallest percentage of the population that must be vaccinated so that an outbreak of D dies out.
 
-<BlockMath math="0.9\,v\ge0.8\quad\Longrightarrow\quad v\ge\frac{0.8}{0.9}\approx0.889" />
+# Solution
+
+A spark in dry grass spreads only to the blades that can still burn. **Wet enough of the field and each spark lights fewer than one new blade**, so the fire goes out by itself. Immune people are the wet grass, and an imperfect vaccine wets only part of what it touches.
+
+> Find the share that must be immune first, then scale it up because the vaccine protects only nine in ten of the people who receive it.
+
+## The share that must be immune
+
+A case can infect only people who are **not immune**. If a fraction <InlineMath math="p" /> is immune, each case causes <InlineMath math="5(1-p)" /> new cases:
+
+<BlockMath math="\begin{aligned}
+5(1-p)&<1\\
+1-p&<\tfrac{1}{5}\\
+p&>0.8
+\end{aligned}" />
+
+## The share that must be vaccinated
+
+Only <InlineMath math="90\%" /> of the vaccinated fraction <InlineMath math="v" /> become immune, so **that immune share must still reach <InlineMath math="0.8" />**:
+
+<BlockMath math="\begin{aligned}
+0.9\,v&\ge0.8\\
+v&\ge\tfrac{0.8}{0.9}\approx0.889
+\end{aligned}" />
+
+The line graph below follows the new cases caused by one infected person as more people are vaccinated. Compare the falling line with the flat line at one.
 
 <Chart
   title={<>New Cases from One Infected Person at Each Vaccination Level</>}
@@ -19,12 +44,14 @@ So at least <InlineMath math="80\%" /> of the population must be immune. The vac
   description={<>One infected person causes <InlineMath math="5" /> new cases with no vaccination, falling to <InlineMath math="1.4" /> at <InlineMath math="80\%" /> coverage, about <InlineMath math="1.0" /> at <InlineMath math="89\%" /> and <InlineMath math="0.5" /> at <InlineMath math="100\%" />. The line crosses one at about <InlineMath math="89\%" />.</>}
 />
 
-The chart shows the average number of new cases falling as more people are vaccinated. It drops below one only when coverage passes about <InlineMath math="89\%" />.
+**The new cases fall below one only when vaccination passes about <InlineMath math="89\%" />**.
 
-So at least <InlineMath math="89\%" /> of the population must be vaccinated.
+## Answers that slip
 
-# Why the other options are wrong
+- <InlineMath math="80\%" /> is the share that must be immune, though **one vaccinated person in ten stays unprotected**.
+- <InlineMath math="72\%" /> multiplies <InlineMath math="0.8\times0.9" />, though a weaker vaccine needs more people vaccinated, not fewer.
+- <InlineMath math="20\%" /> is <InlineMath math="\tfrac{1}{5}" />, though that is the share that may stay non-immune.
 
-- <InlineMath math="80\%" /> is the share that must be immune, **but one vaccinated person in ten stays unprotected**.
-- <InlineMath math="72\%" /> multiplies <InlineMath math="0.8\times0.9" /> instead of dividing, which **lowers the coverage** when an imperfect vaccine needs more of it.
-- <InlineMath math="20\%" /> is <InlineMath math="\tfrac{1}{5}" />, the share that may stay non-immune, **not the share that must be vaccinated**.
+# Answer
+
+**At least <InlineMath math="89\%" /> of the population must be vaccinated**.

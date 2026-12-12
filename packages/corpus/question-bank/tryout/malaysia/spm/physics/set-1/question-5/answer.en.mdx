@@ -1,8 +1,43 @@
-# Each ball's arrival time
+# Given
 
-Work out each arrival time from the moment ball A is thrown. For ball A, take upwards as positive: its final displacement is <InlineMath math="-15\text{ m}" />. Ball B only starts falling at <InlineMath math="t=1.0\text{ s}" />, so **its fall time must have one second added**.
+Ball A is **thrown vertically upwards at <InlineMath math="10\text{ m s}^{-1}" />** from the edge of a cliff <InlineMath math="15\text{ m}" /> above the sea. Ball B is **released from rest at the same point <InlineMath math="1.0\text{ s}" /> later**. Air resistance is ignored and <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-Play the lab and follow both clocks. Ball A spends time going up and coming back before it even starts the drop that ball B makes.
+# Asked
+
+Which ball reaches the surface of the sea first, and how much earlier it arrives.
+
+# Solution
+
+Picture two friends on a balcony. One tosses a key up into the air, and a second later the other simply lets go of a key. The tossed key must climb and turn around before it heads down, so **an early start can still finish last**.
+
+> Time both balls on one clock that starts when ball A is thrown, and keep one direction as positive through each whole motion. A ball that lands below its launch point ends with a negative displacement when upwards is positive.
+
+## Arrival time of ball A
+
+Take upwards as positive. Ball A ends <InlineMath math="15\text{ m}" /> below the cliff edge, so its displacement is <InlineMath math="-15\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+s &= ut-\tfrac12 gt^2\\
+-15 &= 10t-5t^2\\
+t^2-2t-3 &= 0\\
+(t-3)(t+1) &= 0
+\end{aligned}" />
+
+**The negative root <InlineMath math="t=-1\text{ s}" /> is rejected**, because time on this clock starts at the throw. Ball A lands at <InlineMath math="t=3.0\text{ s}" />.
+
+## Arrival time of ball B
+
+Ball B falls <InlineMath math="15\text{ m}" /> from rest, then **one second is added** because it starts when the clock already reads <InlineMath math="1.0\text{ s}" />.
+
+<BlockMath math="\begin{aligned}
+15 &= \tfrac12(10)\,t_B^2\\
+t_B &= \sqrt{3.0} = 1.73\text{ s}\\
+t &= 1.0+1.73 = 2.73\text{ s}
+\end{aligned}" />
+
+## Both balls on one clock
+
+Play the lab and follow both clocks. Watch where ball A is at the moment ball B is let go.
 
 <CliffThrowLab
   title={<>Two balls from the cliff</>}
@@ -19,12 +54,9 @@ Play the lab and follow both clocks. Ball A spends time going up and coming back
   speed={10}
 />
 
-<BlockMath math="\begin{aligned}
-\text{A: }-15&=10t-5t^2\ \Rightarrow\ t^2-2t-3=0\ \Rightarrow\ t=3.0\text{ s}\\
-\text{B: }15&=5t_B^2\ \Rightarrow\ t_B=\sqrt3\approx1.73\text{ s},\quad t=1.0+1.73=2.73\text{ s}
-\end{aligned}" />
+Ball A spends its first second climbing, so it is still above the cliff when ball B starts to drop. The lab gives the **difference between the two arrival times** directly.
 
-The height-time graph shows why ball B wins although it starts later. Ball A first climbs for one second, while ball B's curve only begins at the cliff top at <InlineMath math="t=1.0\text{ s}" />.
+The height-time graph below draws both balls on one time axis. Look at the two curves at <InlineMath math="t=1.0\text{ s}" />.
 
 <MathVisual
   title={<>Height above the sea for both balls</>}
@@ -57,10 +89,16 @@ The height-time graph shows why ball B wins although it starts later. Ball A fir
   }}
 />
 
-The negative root <InlineMath math="t=-1\text{ s}" /> in ball A's equation is rejected. Ball B arrives at <InlineMath math="2.73\text{ s}" /> and ball A at <InlineMath math="3.0\text{ s}" />. So ball B reaches the sea first, about <InlineMath math="0.27\text{ s}" /> earlier.
+At <InlineMath math="t=1.0\text{ s}" /> ball A is momentarily at rest at <InlineMath math="20\text{ m}" />, while ball B starts from rest at <InlineMath math="15\text{ m}" />. **Ball A has <InlineMath math="5.0\text{ m}" /> further to fall**, so it lands later.
 
-# Why the other options are wrong
+<BlockMath math="\Delta t = 3.0-2.73 = 0.27\text{ s}" />
 
-- Ball A first assumes ball A falls straight away, but ball A **rises for one second** before coming down.
-- <InlineMath math="1.27\text{ s}" /> compares B's fall time of <InlineMath math="1.73\text{ s}" /> with <InlineMath math="3.0\text{ s}" /> without the one-second delay.
-- Arriving together assumes both balls take the same time after passing the cliff edge, but their speeds there differ.
+## Choices that lose track of the clock
+
+- Ball A arriving first assumes the ball thrown first lands first, but ball A **climbs for one second** before it starts down.
+- Ball B arriving <InlineMath math="1.27\text{ s}" /> earlier compares B's fall time of <InlineMath math="1.73\text{ s}" /> with <InlineMath math="3.0\text{ s}" /> and forgets that B starts <InlineMath math="1.0\text{ s}" /> late.
+- Arriving together pictures both balls falling from rest at the same height, but at <InlineMath math="t=1.0\text{ s}" /> ball A is <InlineMath math="5.0\text{ m}" /> higher.
+
+# Answer
+
+**Ball B reaches the sea first, about <InlineMath math="0.27\text{ s}" /> earlier** than ball A.

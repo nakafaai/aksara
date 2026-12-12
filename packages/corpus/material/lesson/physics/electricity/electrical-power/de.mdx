@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Elektrische Energie und Leistung",
+  description:
+    "Berechne Leistung auf drei Arten, zähle Kilowattstunden, vergleiche Lampen, sag einen Heizer an kleinerer Spannung voraus und wähle eine Sicherung.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrizität",
+};
+
+## Energie in jeder Sekunde
+
+Die **elektrische Leistung** ist die Rate, mit der ein Bauteil elektrische Energie umsetzt, in Joule pro Sekunde oder Watt. Sie ist Spannung mal Stromstärke, und die umgesetzte Energie ist Leistung mal Zeit:
+
+<BlockMath math="P = U \cdot I, \qquad W = P \cdot t" />
+
+Ein <InlineMath math="60\text{ W}" />-Gerät setzt in jeder Sekunde <InlineMath math="60\text{ J}" /> um. Später zeigt ein Schaubild, wie die Leistung in einem Widerstand mit der Stromstärke wächst, und das Heizerlabor prüft, was mit einem Heizer an einer Spannung passiert, für die er nicht gebaut ist.
+
+Woher kommt <InlineMath math="P = U \cdot I" />? Jedes Coulomb gibt <InlineMath math="U" /> Joule ab, und in jeder Sekunde kommen <InlineMath math="I" /> Coulomb vorbei, also **werden in jeder Sekunde <InlineMath math="U \cdot I" /> Joule umgesetzt**.
+
+## Drei Formen der Leistung
+
+Mit dem ohmschen Gesetz, <InlineMath math="U = R \cdot I" />, bekommt eine Formel drei Gestalten. Ersetze <InlineMath math="U" /> oder <InlineMath math="I" /> in <InlineMath math="P = U \cdot I" /> und nimm die Form, die zu deinen bekannten Größen passt:
+
+<BlockMath math="P = U \cdot I = I^2 \cdot R = \frac{U^2}{R}" />
+
+Nimm <InlineMath math="I^2 \cdot R" />, wenn die Stromstärke bekannt ist, etwa in Reihe, wo alle Widerstände denselben Strom führen. Nimm <InlineMath math="U^2/R" />, wenn die Spannung bekannt ist, etwa parallel. Wie schnell wächst die Wärme mit dem Strom? Ändere Widerstand und Stromstärke und lies die Leistung ab.
+
+<MathVisual
+  title={<>Leistung in einem Widerstand gegen die Stromstärke</>}
+  description={
+    <>
+      Quadratische Kurve <InlineMath math="P = I^2 \cdot R" />. An{" "}
+      <InlineMath math="10\ \Omega" /> liefern <InlineMath math="2\text{ A}" />{" "}
+      genau <InlineMath math="40\text{ W}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 3 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 2, max: 20, value: 10, step: 1, label: "r" },
+      { name: "c", min: 0, max: 3, value: 2, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "power", kind: "function", appearance: "primary", formula: "r*x^2", domain: { min: 0, max: 3 } },
+      { id: "now", kind: "marker", x: "c", y: "r*c^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "watt", formula: "r*c^2" },
+    ],
+  }}
+  labels={{
+    r: <>Widerstand <InlineMath math="R" /> in <InlineMath math="\Omega" /></>,
+    c: <>Stromstärke <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+    watt: <>Leistung in <InlineMath math="\text{W}" /></>,
+  }}
+/>
+
+Die Kurve biegt sich nach oben, weil die Leistung mit dem **Quadrat der Stromstärke** wächst. Bei <InlineMath math="1\text{ A}" /> liefert der <InlineMath math="10\ \Omega" />-Widerstand <InlineMath math="10\text{ W}" />, bei <InlineMath math="2\text{ A}" /> dagegen <InlineMath math="40\text{ W}" />, also das Vierfache und nicht das Doppelte.
+
+## Stromrechnung und Wirkungsgrad
+
+Die Leistung sagt dir, wie schnell Energie fließt. Daraus folgen zwei Alltagsfragen: Wie viel Energie braucht ein Gerät über Stunden, und **welcher Anteil dieser Energie erledigt wirklich die Aufgabe**, die du willst?
+
+### Kilowattstunden zählen
+
+Joule sind für einen Haushalt winzig, deshalb zählt der Stromzähler in **Kilowattstunden**. Eine Kilowattstunde ist die Energie, die ein <InlineMath math="1\text{ kW}" />-Gerät in einer Stunde umsetzt:
+
+<BlockMath math="1\text{ kWh} = 1000\text{ W} \cdot 3600\text{ s} = 3{,}6 \cdot 10^6\text{ J}" />
+
+Ein <InlineMath math="2{,}0\text{ kW}" />-Wasserkocher, der <InlineMath math="6" /> Minuten läuft, also <InlineMath math="0{,}10\text{ h}" />, braucht <InlineMath math="0{,}20\text{ kWh}" />. In Joule sind das <InlineMath math="2000\text{ W}" /> mal <InlineMath math="360\text{ s}" />, also <InlineMath math="7{,}2 \cdot 10^5\text{ J}" />, dieselbe Menge in einer anderen Einheit.
+
+### Nutzlicht von Lampen
+
+Kein Gerät wandelt seine ganze Aufnahme in die gewünschte Form um. Der **Wirkungsgrad** ist der Nutzen als Anteil der Aufnahme:
+
+<BlockMath math="\eta = \frac{\text{nutzbare Leistung}}{\text{aufgenommene Leistung}} \cdot 100\ \%" />
+
+Gib zwei Lampen je <InlineMath math="1\text{ W}" />. Eine LED mit <InlineMath math="40\ \%" /> Wirkungsgrad strahlt <InlineMath math="0{,}40\text{ W}" /> Licht ab, eine Glühlampe mit etwa <InlineMath math="5\ \%" /> nur <InlineMath math="0{,}05\text{ W}" />. Der Rest wird zu Wärme, deshalb ist eine alte Glühlampe zu heiß zum Anfassen.
+
+## Heizer an kleinerer Spannung
+
+Die Angabe <InlineMath math="240\text{ V}" /> und <InlineMath math="1000\text{ W}" /> auf einem Heizer gilt nur bei <InlineMath math="240\text{ V}" />. Steckst du ihn an eine andere Quelle, bleibt **sein Widerstand fest**, nicht seine Leistung. Bestimme deshalb zuerst den Widerstand aus der Angabe:
+
+<BlockMath math="R = \frac{U^2}{P} = \frac{240^2}{1000} = 57{,}6\ \Omega" />
+
+Sag die Leistung bei halber Spannung voraus, bevor du den Regler bewegst. Ist es die halbe Nennleistung oder noch weniger?
+
+<HeaterSupplyLab
+  title={<>Heizer an halber Nennspannung</>}
+  description={
+    <>
+      Ein Heizer für <InlineMath math="240\text{ V}" /> und{" "}
+      <InlineMath math="1000\text{ W}" /> läuft{" "}
+      <InlineMath math="2{,}0" /> Stunden lang an{" "}
+      <InlineMath math="120\text{ V}" />.
+    </>
+  }
+  labels={{
+    energy: <>Energie in <InlineMath math="2{,}0" /> Stunden</>,
+    power: <>Leistung</>,
+    resistance: <>Widerstand</>,
+    supply: <>Versorgungsspannung</>,
+    supplyName: "Versorgungsspannung",
+    viewLabel: "Ein Wasserheizer an einer Stromversorgung",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+An <InlineMath math="120\text{ V}" /> liefert dasselbe <InlineMath math="57{,}6\ \Omega" />-Heizelement nur ein Viertel der Nennleistung:
+
+<BlockMath math="P = \frac{120^2}{57{,}6} = 250\text{ W}, \qquad W = 0{,}25\text{ kW} \cdot 2{,}0\text{ h} = 0{,}50\text{ kWh}" />
+
+> Bei festem Heizwiderstand wächst die Leistung mit dem Quadrat der Spannung, sodass halbe Spannung nur ein Viertel der Nennleistung liefert.
+
+## Passende Sicherung wählen
+
+Eine **Sicherung** ist ein dünner Draht in der Außenleitung, der schmilzt und den Stromkreis trennt, wenn die Stromstärke gefährlich groß wird. Ihr Nennwert muss **knapp über dem normalen Strom** liegen: hoch genug, damit sie im Alltag hält, niedrig genug, damit sie bei einem Fehler auslöst.
+
+Ein <InlineMath math="2000\text{ W}" />-Wasserkocher an <InlineMath math="240\text{ V}" /> zieht seinen normalen Strom nach <InlineMath math="I = P/U" />:
+
+<BlockMath math="I = \frac{2000}{240} = 8{,}3\text{ A}" />
+
+Aus üblichen Nennwerten wie <InlineMath math="3\text{ A}" />, <InlineMath math="5\text{ A}" />, <InlineMath math="10\text{ A}" /> und <InlineMath math="13\text{ A}" /> wählst du <InlineMath math="10\text{ A}" />. Eine <InlineMath math="3\text{ A}" />-Sicherung würde schon beim Einschalten auslösen. Eine <InlineMath math="30\text{ A}" />-Sicherung ließe einen Fehlerstrom das Kabel überhitzen, lange bevor sie schmilzt.
+
+Die Sicherung sitzt in der Außenleitung, damit das Gerät nach dem Auslösen von der hohen Spannung getrennt ist und nicht unter Spannung bleibt.

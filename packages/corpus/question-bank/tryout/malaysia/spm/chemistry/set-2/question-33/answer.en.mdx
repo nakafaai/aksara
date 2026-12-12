@@ -1,31 +1,67 @@
-# Extend the cooling line back to the moment of mixing
+# Given
 
-The cup starts losing heat as soon as the reaction warms it, so the first reading after mixing is already too low. **Draw the cooling line back to minute <InlineMath math="2.0" />** to get the temperature the mixture would have reached with no heat loss.
+**<InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="1.00\text{ mol dm}^{-3}" /> sulfuric acid** is mixed with **<InlineMath math="50.0\text{ cm}^3" /> of <InlineMath math="1.50\text{ mol dm}^{-3}" /> sodium hydroxide** in a plastic cup. The **heat of neutralisation is <InlineMath math="-57.2\text{ kJ mol}^{-1}" /> of water formed**. The mixture then reacts with excess magnesium ribbon. Take Mg as <InlineMath math="24" />, the specific heat capacity of the solution as <InlineMath math="4.2\text{ J g}^{-1}\,^\circ\text{C}^{-1}" /> and its density as <InlineMath math="1.0\text{ g cm}^{-3}" />.
 
-The second line runs the cooling back half a minute, at the same <InlineMath math="0.4^\circ\text{C}" /> per half minute.
+# Asked
+
+The temperature rise on mixing, the heat released, and the mass of magnesium that dissolves.
+
+# Solution
+
+Think of matching a hundred left gloves with seventy-five right gloves. Only seventy-five pairs form, and twenty-five left gloves stay in the box. Here **each hydrogen ion pairs with one hydroxide ion to make one water molecule**, so the smaller crowd decides the water and the heat, and the spare hydrogen ions are left for the magnesium.
+
+> The heat of neutralisation is counted per mole of water formed, so find the water from the ion that runs out, not from the moles of acid.
+
+Compare the bars before and after mixing in the chart below. Look at which ion disappears and which one is left over.
 
 <Chart
-  title={<>Cooling line extended to the mixing time</>}
-  description={<>After mixing, the readings fall by <InlineMath math="0.4^\circ\text{C}" /> every half minute. Extended back to minute <InlineMath math="2.0" />, the line meets <InlineMath math="42.0^\circ\text{C}" />, which is <InlineMath math="14.0^\circ\text{C}" /> above the starting <InlineMath math="28.0^\circ\text{C}" />.</>}
-  categories={["0", "0.5", "1.0", "1.5", "2.0", "2.5", "3.0", "3.5", "4.0", "4.5", "5.0"]}
+  title={<>Ions in the cup before and after mixing</>}
+  description={<>Sodium and sulfate ions are spectators and keep their amounts. The hydroxide ions vanish into water, while <InlineMath math="25.0\text{ mmol}" /> of hydrogen ions are still there.</>}
+  bars="apart"
+  categories={["H⁺", "OH⁻", "Na⁺", "SO₄²⁻"]}
   series={[
-    { label: "Readings", mark: "line", values: [28.0, 28.0, 28.0, 28.0, null, 41.6, 41.2, 40.8, 40.4, 40.0, 39.6] },
-    { label: "Cooling line extended", mark: "line", values: [null, null, null, null, 42.0, 41.6, 41.2, 40.8, 40.4, 40.0, 39.6] },
+    { label: "Before mixing", mark: "bar", values: [100.0, 75.0, 75.0, 50.0] },
+    { label: "After mixing", mark: "bar", values: [25.0, 0.0, 75.0, 50.0] },
   ]}
-  valueLabel="Temperature (°C)"
+  valueLabel="Amount (mmol)"
 />
 
+The chart shows all <InlineMath math="75.0\text{ mmol}" /> of hydroxide ions gone while **<InlineMath math="25.0\text{ mmol}" /> of hydrogen ions remain**. Sodium and sulfate ions keep their amounts because they do not react.
+
+## Which ion runs out
+
+Sulfuric acid is diprotic, so **each molecule gives two hydrogen ions**. The hydroxide ions are fewer, so they set the water formed:
+
 <BlockMath math="\begin{aligned}
-\Delta\theta&=42.0-28.0=14.0^\circ\text{C}\\
-Q&=50\times4.2\times14.0=2940\text{ J}=2.94\text{ kJ}\\
-n(\text{H}_2\text{O})&=\frac{25}{1000}\times2.0=0.050\text{ mol}\\
-\Delta H&=-\frac{2.94}{0.050}=-58.8\text{ kJ mol}^{-1}
+n(\text{H}^+)&=2\times1.00\times\frac{50.0}{1000}=0.100\text{ mol}\\
+n(\text{OH}^-)&=1.50\times\frac{50.0}{1000}=0.0750\text{ mol}\\
+n(\text{H}_2\text{O})&=0.0750\text{ mol}
 \end{aligned}" />
 
-So the heat of neutralisation is <InlineMath math="-58.8\text{ kJ mol}^{-1}" />.
+## Heat spread through the whole cup
 
-# Why the other options are wrong
+Each mole of water releases <InlineMath math="57.2\text{ kJ}" />. **That heat warms both solutions together**, <InlineMath math="100\text{ cm}^3" /> or <InlineMath math="100\text{ g}" /> in all:
 
-- <InlineMath math="-57.1\text{ kJ mol}^{-1}" /> uses the highest reading, <InlineMath math="41.6^\circ\text{C}" />, which the cup had already cooled to by the time it was read.
-- <InlineMath math="+58.8\text{ kJ mol}^{-1}" /> drops the sign. **Neutralisation gives out heat, so its heat change is negative**.
-- <InlineMath math="-117.6\text{ kJ mol}^{-1}" /> divides by <InlineMath math="0.025" />, the volume in cubic decimetres, and forgets to multiply by the concentration, <InlineMath math="2.0\text{ mol dm}^{-3}" />.
+<BlockMath math="\begin{aligned}
+Q&=0.0750\times57.2=4.29\text{ kJ}=4290\text{ J}\\
+\Delta T&=\frac{4290}{100\times4.2}=10.2^\circ\text{C}
+\end{aligned}" />
+
+## What the magnesium finds
+
+The spare hydrogen ions attack the ribbon, and **each magnesium atom needs two of them** to become <InlineMath math="\text{Mg}^{2+}" /> and release one hydrogen molecule:
+
+<BlockMath math="\begin{aligned}
+n(\text{H}^+)_{\text{left}}&=0.100-0.0750=0.0250\text{ mol}\\
+m(\text{Mg})&=\frac{0.0250}{2}\times24=0.300\text{ g}
+\end{aligned}" />
+
+## Where the acid gets miscounted
+
+- <InlineMath math="6.81^\circ\text{C}" />, <InlineMath math="2.86\text{ kJ}" /> and <InlineMath math="0\text{ g}" /> treat sulfuric acid as giving **one hydrogen ion per molecule**, so the acid runs out first and nothing is left for the magnesium.
+- <InlineMath math="0.600\text{ g}" /> of magnesium lets one hydrogen ion dissolve a whole magnesium atom, which leaves the charges unbalanced.
+- <InlineMath math="20.4^\circ\text{C}" /> heats only the <InlineMath math="50\text{ g}" /> of acid, yet the heat spreads through all <InlineMath math="100\text{ g}" /> of mixture.
+
+# Answer
+
+The temperature rises by **<InlineMath math="10.2^\circ\text{C}" />**, the mixing releases **<InlineMath math="4.29\text{ kJ}" />**, and **<InlineMath math="0.300\text{ g}" /> of magnesium** dissolves.

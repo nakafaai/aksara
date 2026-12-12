@@ -1,17 +1,17 @@
 export const metadata = {
     title: "Eigenwerte von Diagonalmatrizen und Dreiecksmatrizen",
-    description: "Eigenwerte aus den Diagonaleinträgen von Diagonal- und Dreiecksmatrizen ablesen und mit Determinante und Spur prüfen.",
+    description: "Eigenwerte aus den Diagonaleinträgen von Diagonalmatrizen und Dreiecksmatrizen ablesen und mit Determinante und Spur prüfen.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2026-08-22",
     dateModified: "2026-09-19",
     subject: "Lineare Methoden der KI",
 };
 
-## Diagonalmatrizen und ihre besonderen Eigenschaften
+## Hauptdiagonale ablesen
 
-Bei Diagonal- und Dreiecksmatrizen lässt sich jeder Eigenwert zusammen mit seiner algebraischen Multiplizität <Highlight>direkt von der Hauptdiagonale ablesen</Highlight>. Die Matrix kann eine der folgenden Formen haben:
+Bei Diagonal- und Dreiecksmatrizen lässt sich jeder Eigenwert zusammen mit seiner algebraischen Multiplizität <Highlight>direkt von der Hauptdiagonale ablesen</Highlight>.
 
-Die drei folgenden Formen zeigen eine Diagonal-, eine obere Dreiecks- und eine untere Dreiecksmatrix <InlineMath math="A \in \mathbb{K}^{n \times n}" />.
+Die drei folgenden Formen zeigen eine Diagonal-, eine obere Dreiecks- und eine untere Dreiecksmatrix <InlineMath math="A \in \mathbb{K}^{n \times n}" />:
 
 <MathContainer>
 <BlockMath math="A = \begin{pmatrix} a_{11} & 0 & \cdots & 0 \\ 0 & a_{22} & \cdots & 0 \\ \vdots & \vdots & \ddots & \vdots \\ 0 & 0 & \cdots & a_{nn} \end{pmatrix}" />
@@ -23,11 +23,17 @@ Bei allen drei Formen sind die Eigenwerte die Einträge der Hauptdiagonale:
 
 <BlockMath math="\lambda_1 = a_{11}, \ldots, \lambda_n = a_{nn}" />
 
-Warum ist das wahr? Da <InlineMath math="\chi_A(t) = \det(A - t \cdot I) = (a_{11} - t) \cdots (a_{nn} - t)" /> mit Wurzeln <InlineMath math="a_{11}, \ldots, a_{nn}" />.
+Warum gilt das? Das charakteristische Polynom zerfällt direkt in die Diagonalterme:
 
-Damit sind für eine Dreiecksmatrix weder eine vollständige Determinantenentwicklung noch ein Verfahren zur Nullstellensuche nötig.
+<BlockMath math="\chi_A(t) = \det(A - t \cdot I) = (a_{11} - t) \cdots (a_{nn} - t)" />
 
-Eine Diagonalmatrix skaliert jede Koordinatenachse mit ihrem eigenen Diagonaleintrag. Für <InlineMath math="D=\operatorname{diag}(2,\tfrac12)" /> sind <InlineMath math="e_1" /> und <InlineMath math="e_2" /> Eigenvektoren zu den Eigenwerten <InlineMath math="2" /> und <InlineMath math="\tfrac12" />, während ein gemischter Vektor wie <InlineMath math="(1,1)" /> seine Richtung ändert.
+Die Nullstellen sind direkt <InlineMath math="a_{11}, \ldots, a_{nn}" />, sodass eine Dreiecksmatrix weder eine vollständige Determinantenentwicklung noch eine Nullstellensuche braucht.
+
+Eine Diagonalmatrix skaliert jede Koordinatenachse mit ihrem eigenen Diagonaleintrag. Betrachte die Skalierungsmatrix:
+
+<BlockMath math="D = \operatorname{diag}\!\left(2, \tfrac{1}{2}\right)" />
+
+Hier sind <InlineMath math="e_1" /> und <InlineMath math="e_2" /> Eigenvektoren zu den Eigenwerten <InlineMath math="2" /> und <InlineMath math="\tfrac{1}{2}" />, während ein gemischter Vektor wie <InlineMath math="(1,1)" /> seine Richtung ändert.
 
 <MathVisual
   title={<><InlineMath math="D=\operatorname{diag}(2,\tfrac12)" /> streckt die Achsen</>}
@@ -45,19 +51,21 @@ Eine Diagonalmatrix skaliert jede Koordinatenachse mit ihrem eigenen Diagonalein
   }}
 />
 
-## Obere und untere Dreiecksmatrizen
+Sieh, wie das graue Einheitsquadrat entlang der Achsen zum violetten Rechteck gedehnt wird, während die türkise Diagonale <InlineMath math="(1,1)" /> auf den magentafarbenen Pfeil herunterkippt. Bei ungleichen Diagonaleinträgen behalten nur die reinen Achsenrichtungen ihre Gerade.
 
-Dreiecksmatrizen haben die gleichen Eigenschaften wie Diagonalmatrizen. Sowohl für obere als auch für untere Dreiecksmatrizen sind die Eigenwerte immer noch die Einträge der Hauptdiagonale.
+## Regel für Dreiecksmatrizen
 
-Dies liegt daran, dass bei der Berechnung von <InlineMath math="\det(A - tI)" /> die Einträge oberhalb oder unterhalb der Hauptdiagonale keinen Einfluss auf die Determinantenberechnung haben. Die Dreiecksstruktur ermöglicht die Berechnung der Determinante als **Produkt diagonaler Einträge**.
+Dreiecksmatrizen teilen genau diese Abkürzung mit Diagonalmatrizen. Sowohl bei oberen als auch bei unteren Dreiecksmatrizen bleiben die Eigenwerte die Einträge der Hauptdiagonale.
 
-Zum Beispiel können sich Einträge außerhalb der Diagonale ändern, während die **Eigenwerte gleich bleiben**:
+Wenn du <InlineMath math="\det(A - tI)" /> berechnest, gehen Einträge oberhalb oder unterhalb der Hauptdiagonale nicht in die Determinante ein. Durch die Dreiecksstruktur wird die Determinante direkt zum **Produkt der Diagonaleinträge**.
+
+Zum Beispiel können sich Einträge außerhalb der Diagonale frei ändern, während die **gleichen Eigenwerte** bestehen bleiben:
 
 <BlockMath math="T=\begin{pmatrix}2&4&1\\0&2&3\\0&0&-1\end{pmatrix},\qquad \chi_T(t)=(2-t)^2(-1-t)" />
 
-Damit tritt <InlineMath math="2" /> zweimal und <InlineMath math="-1" /> einmal auf. Das bestimmt die Eigenwerte, beweist aber noch keine Diagonalisierbarkeit.
+Hier tritt <InlineMath math="2" /> mit algebraischer Multiplizität zwei und <InlineMath math="-1" /> mit Multiplizität eins auf. Das Ablesen der Diagonale liefert die Eigenwerte, beweist allein aber noch keine Diagonalisierbarkeit.
 
-Für <InlineMath math="T" /> oben kannst du die Eigenwerte <InlineMath math="2" /> und <InlineMath math="-1" /> direkt auf der Diagonale ablesen. Dreh diese dreidimensionale Szene: Der Vektor <InlineMath math="e_1" /> wird nur entlang seiner eigenen Achse verdoppelt, weil die erste Spalte von <InlineMath math="T" /> gleich <InlineMath math="(2,0,0)^T" /> ist. Der Vektor <InlineMath math="v=(1,-1,1)^T" /> erfüllt <InlineMath math="Tv=-v" />, also zeigt sein Bild genau in die Gegenrichtung. Die Einträge <InlineMath math="4" />, <InlineMath math="1" /> und <InlineMath math="3" /> oberhalb der Diagonale ändern die Eigenvektoren, aber nie die Eigenwerte.
+Für <InlineMath math="T" /> oben drehe diese dreidimensionale Szene, um die Eigenrichtungen zu vergleichen. Der Vektor <InlineMath math="e_1" /> verdoppelt sich auf seiner eigenen Achse, weil die erste Spalte von <InlineMath math="T" /> gleich <InlineMath math="(2,0,0)^T" /> ist, während <InlineMath math="v=(1,-1,1)^T" /> die Gleichung <InlineMath math="Tv=-v" /> erfüllt und genau umklappt.
 
 <MathVisual
   title={<>Eigenrichtungen der Dreiecksmatrix <InlineMath math="T" /></>}
@@ -87,13 +95,15 @@ Für <InlineMath math="T" /> oben kannst du die Eigenwerte <InlineMath math="2" 
   }}
 />
 
-## Eigenwerte nicht dreieckiger Matrizen berechnen
+Achte darauf, wie die Einträge <InlineMath math="4" />, <InlineMath math="1" /> und <InlineMath math="3" /> oberhalb der Diagonale den Eigenvektor <InlineMath math="v" /> von den Koordinatenachsen wegkippen, die Skalierungsfaktoren <InlineMath math="2" /> und <InlineMath math="-1" /> jedoch fest auf der Diagonale bleiben.
 
-Die Diagonalregel gilt speziell für Dreiecksmatrizen. Sobald die Matrix nicht mehr dreieckig ist, verbergen sich die Eigenwerte im charakteristischen Polynom, sodass die Arbeit vom Ablesen der Diagonaleinträge zum **Bestimmen der Wurzeln** wechselt.
+## Nichtdreieckige Matrizen
+
+Die Diagonalregel gilt ausschließlich für Dreiecksmatrizen. Sobald Einträge auf beiden Seiten der Diagonale stehen, verbergen sich die Eigenwerte im charakteristischen Polynom, sodass die Arbeit vom Ablesen der Diagonale zum **Bestimmen der Wurzeln** wechselt.
 
 ### Komplexe Eigenwerte
 
-Betrachte die Matrix:
+Betrachte die Drehstreckungsmatrix:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
 
@@ -106,24 +116,11 @@ Ihr charakteristisches Polynom lautet:
 
 <BlockMath math="t^2-2t+2=0\iff(t-1)^2=-1\iff t=1\pm i" />
 
-**Die Nullstellen dieses charakteristischen Polynoms** sind <InlineMath math="\lambda_1 = 1 + i" /> und <InlineMath math="\lambda_2 = 1 - i" />.
+**Die Nullstellen dieses charakteristischen Polynoms** sind <InlineMath math="\lambda_1 = 1 + i" /> und <InlineMath math="\lambda_2 = 1 - i" />. In Polarform tritt die Geometrie direkt hervor:
 
-### Eigenwerte gleich null
+<BlockMath math="1 \pm i = \sqrt{2}\,e^{\pm i\pi/4}" />
 
-Betrachte die Matrix:
-
-<BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
-
-Ihr charakteristisches Polynom lautet:
-
-<MathContainer>
-<BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -i \\ i & 1-t \end{pmatrix}" />
-<BlockMath math="\begin{aligned}  &amp;= (1-t) \cdot (1-t) - i \cdot (-i) \\ &amp;= t^2 - 2t \end{aligned}" />
-</MathContainer>
-
-**Die Nullstellen dieses charakteristischen Polynoms** sind <InlineMath math="\lambda_1 = 2" /> und <InlineMath math="\lambda_2 = 0" />.
-
-Die Eigenwerte <InlineMath math="1\pm i=\sqrt2\,e^{\pm i\pi/4}" /> haben den Betrag <InlineMath math="\sqrt2" /> und den Winkel <InlineMath math="45^\circ" />. Wendest du <InlineMath math="A" /> immer wieder auf <InlineMath math="e_1" /> an, dreht jeder Schritt den Vektor um diesen Winkel und streckt ihn um diesen Betrag.
+Ihr Betrag ist <InlineMath math="\sqrt{2}" /> und ihr Winkel <InlineMath math="45^\circ" />. Wendest du <InlineMath math="A" /> wiederholt auf <InlineMath math="e_1" /> an, dreht jeder Schritt den Vektor um diesen Winkel und streckt ihn um diesen Betrag.
 
 <MathVisual
   title={<>Potenzen von <InlineMath math="A=\begin{pmatrix}1&-1\\1&1\end{pmatrix}" /> drehen und strecken</>}
@@ -148,7 +145,24 @@ Die Eigenwerte <InlineMath math="1\pm i=\sqrt2\,e^{\pm i\pi/4}" /> haben den Bet
   }}
 />
 
-## Charakteristische Polynomfaktorisierung
+Verfolge die magentafarbene Spirale von <InlineMath math="e_1" /> bis <InlineMath math="A^4e_1 = (-4,0)" />. Vier Drehungen um <InlineMath math="45^\circ" /> legen den Vektor auf die negative waagerechte Achse und zeigen unmittelbar, warum ein komplex konjugiertes Paar keine reelle Gerade fest lässt.
+
+### Eigenwerte gleich null
+
+Sieh dir nun eine komplexe hermitesche Matrix an:
+
+<BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
+
+Ihr charakteristisches Polynom lautet:
+
+<MathContainer>
+<BlockMath math="\chi_A(t) = \det \begin{pmatrix} 1-t & -i \\ i & 1-t \end{pmatrix}" />
+<BlockMath math="\begin{aligned}  &amp;= (1-t) \cdot (1-t) - i \cdot (-i) \\ &amp;= t^2 - 2t \end{aligned}" />
+</MathContainer>
+
+**Die Nullstellen dieses charakteristischen Polynoms** sind <InlineMath math="\lambda_1 = 2" /> und <InlineMath math="\lambda_2 = 0" />. Weil null als Eigenwert vorkommt, bildet <InlineMath math="A" /> eine ganze von null verschiedene Richtung direkt auf den Nullvektor ab.
+
+## Spektrum und Faktorisierung
 
 Hat <InlineMath math="A \in \mathbb{C}^{n \times n}" /> die **mit algebraischer Multiplizität gezählten** Eigenwerte <InlineMath math="\lambda_1, \ldots, \lambda_n" />, dann faktorisiert das charakteristische Polynom als:
 
@@ -158,15 +172,15 @@ Mit <InlineMath math="\sigma(A)" /> bezeichnen wir die endliche Menge der versch
 
 <BlockMath math="\sum_{\lambda \in \sigma(A)} \mu_A(\lambda) = n" />
 
-In kompakterer Form:
+Fasst du mehrfache Nullstellen zusammen, ergibt sich die kompakte Form:
 
 <BlockMath math="\chi_A(t) = \prod_{\lambda \in \sigma(A)} (\lambda - t)^{\mu_A(\lambda)}" />
 
-Diese Eigenschaft gilt natürlich für komplexe Eigenwerte von Matrizen mit reellen Einträgen. Eigenwerte können reelle Zahlen oder komplex konjugierte Paare sein.
+Diese Faktorisierung gilt ebenso für reelle Matrizen, sobald du komplexe Zahlen zulässt, wobei nichtreelle Eigenwerte immer in komplex konjugierten Paaren auftreten.
 
-## Beziehung zwischen Determinante und Spur
+## Spur und Determinante prüfen
 
-Wenn das charakteristische Polynom <InlineMath math="\chi_A(t)" /> über <InlineMath math="\mathbb{K}" /> in Linearfaktoren zerfällt, besitzt die Matrix <InlineMath math="A" /> dort <InlineMath math="n" /> Eigenwerte <InlineMath math="\lambda_1, \ldots, \lambda_n" />, mit Vielfachheiten gezählt. Für ihre Summe und ihr Produkt gilt:
+Wenn das charakteristische Polynom <InlineMath math="\chi_A(t)" /> über <InlineMath math="\mathbb{K}" /> in Linearfaktoren zerfällt, besitzt die Matrix <InlineMath math="A" /> dort <InlineMath math="n" /> Eigenwerte <InlineMath math="\lambda_1, \ldots, \lambda_n" />, mit Vielfachheiten gezählt. Für ihr Produkt und ihre Summe gilt:
 
 <MathContainer>
 <BlockMath math="\det A = \prod_{i=1}^n \lambda_i" />
@@ -175,31 +189,31 @@ Wenn das charakteristische Polynom <InlineMath math="\chi_A(t)" /> über <Inline
 
 **Die Determinante ist das Produkt** aller Eigenwerte und **die Spur ist die Summe** aller Eigenwerte.
 
-Prüfen wir anhand unserer vorherigen Beispiele:
-
-Für die folgende Matrix mit den Eigenwerten <InlineMath math="\lambda_1 = 1 + i" /> und <InlineMath math="\lambda_2 = 1 - i" />:
+Prüfe beide Identitäten an unseren vorigen Beispielen. Nimm zuerst die Matrix mit den Eigenwerten <InlineMath math="\lambda_1 = 1 + i" /> und <InlineMath math="\lambda_2 = 1 - i" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -1 \\ 1 & 1 \end{pmatrix}" />
 
-Mit Determinante und Spur prüfen wir die Eigenwerte:
+Der Abgleich von Determinante und Spur mit diesen Nullstellen liefert:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \det A &amp;= 1 \cdot 1 - 1 \cdot (-1) \\ &amp;= 2 \\ &amp;= \lambda_1 \cdot \lambda_2 \end{aligned}" />
 <BlockMath math="\text{tr } A = 1 + 1 = 2 = \lambda_1 + \lambda_2" />
 </MathContainer>
 
-Für die folgende Matrix mit den Eigenwerten <InlineMath math="\lambda_1 = 2" /> und <InlineMath math="\lambda_2 = 0" />:
+Prüfe danach die Matrix mit den Eigenwerten <InlineMath math="\lambda_1 = 2" /> und <InlineMath math="\lambda_2 = 0" />:
 
 <BlockMath math="A = \begin{pmatrix} 1 & -i \\ i & 1 \end{pmatrix}" />
 
-Mit Determinante und Spur prüfen wir die Eigenwerte:
+Beide Invarianten stimmen erneut überein:
 
 <MathContainer>
 <BlockMath math="\begin{aligned} \det A &amp;= 1 \cdot 1 - i \cdot (-i) \\ &amp;= 0 \\ &amp;= \lambda_1 \cdot \lambda_2 \end{aligned}" />
 <BlockMath math="\text{tr } A = 1 + 1 = 2 = \lambda_1 + \lambda_2" />
 </MathContainer>
 
-Diese beiden Identitäten eignen sich zur Ergebniskontrolle, bestimmen für eine allgemeine Matrix mit <InlineMath math="n > 2" /> aber noch nicht alle Eigenwerte. Eine unmittelbare Folgerung lautet:
+> Jede gültige Liste von Eigenwerten summiert sich zur Spur und multipliziert sich zur Determinante. Jede Abweichung entlarvt einen Rechenfehler sofort.
+
+Diese beiden Identitäten eignen sich zur schnellen Kontrolle, bestimmen für eine allgemeine Matrix mit <InlineMath math="n > 2" /> aber noch nicht alle Eigenwerte. Eine unmittelbare Folgerung verknüpft die Invertierbarkeit direkt mit dem Spektrum:
 
 <BlockMath math="\det A = 0 \quad \Longleftrightarrow \quad 0 \in \sigma(A)" />
 

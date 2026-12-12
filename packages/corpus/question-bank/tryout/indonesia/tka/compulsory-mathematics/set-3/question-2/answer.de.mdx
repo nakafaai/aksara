@@ -1,33 +1,49 @@
-Gefragt ist, wie viele Tickets in Fajars Bestellung sind. Nimm an, sie enthält <InlineMath math="e" /> Early-Bird-Tickets und <InlineMath math="r" /> reguläre Tickets. Die Angabe **beide Ticketarten sind dabei** heißt <InlineMath math="e\ge1" /> und <InlineMath math="r\ge1" />, und die Bestellgrenze liefert <InlineMath math="e+r\le9" />.
+# Gegeben
 
-# Die Zahlungsgleichung
+*Early-Bird*-Tickets kosten <InlineMath math="\text{Rp}90{.}000" />, reguläre Tickets <InlineMath math="\text{Rp}150{.}000" />. Jede vollständige Gruppe von <InlineMath math="5" /> Tickets in einer Bestellung bekommt <InlineMath math="\text{Rp}90{.}000" /> Rabatt, jede Bestellung kostet <InlineMath math="\text{Rp}25{.}000" /> Servicegebühr, und eine Bestellung umfasst höchstens <InlineMath math="9" /> Tickets.
 
-Sei <InlineMath math="g" /> die Zahl der Gruppenrabatte. Fajar zahlt die Ticketpreise minus die Rabatte plus eine Servicegebühr. Damit die Zahlen klein bleiben, rechnest du alle Beträge in Tausend Rupiah.
+Eine Bestellung von Fajar enthält *Early-Bird*-Tickets **und** reguläre Tickets, und Fajar zahlt dafür <InlineMath math="\text{Rp}745{.}000" />, Rabatt und Servicegebühr eingerechnet.
+
+# Gesucht
+
+Die Anzahl der Tickets in Fajars Bestellung.
+
+# Lösung
+
+> Wenn die Zahl der Rabatte von der Ticketzahl abhängt, zerlege die Aufgabe nach Rabattfällen und streiche jeden Fall, dessen Ergebnis seiner eigenen Bedingung widerspricht.
+
+Fajars Zahlung hängt von drei unbekannten Zahlen ab, den *Early-Bird*-Tickets, den regulären Tickets und den Rabatten. **Die Zahl der Rabatte wird selbst von der Ticketzahl bestimmt**, also prüfst du jede mögliche Rabattzahl einzeln.
+
+Nimm an, sie enthält <InlineMath math="e" /> Early-Bird-Tickets und <InlineMath math="r" /> reguläre Tickets. Die Angabe **beide Ticketarten sind dabei** heißt <InlineMath math="e\ge1" /> und <InlineMath math="r\ge1" />, und die Bestellgrenze liefert <InlineMath math="e+r\le9" />.
+
+## Die Zahlungsgleichung
+
+Sei <InlineMath math="g" /> die Zahl der Gruppenrabatte. Fajar zahlt die Ticketpreise minus die Rabatte plus eine Servicegebühr. In Rupiah lautet die Gleichung so.
 
 <BlockMath math="\begin{aligned}
-90e+150r-90g+25&=745 \\
-90e+150r-90g&=720
+90{.}000e+150{.}000r-90{.}000g+25{.}000&=745{.}000 \\
+90{.}000e+150{.}000r-90{.}000g&=720{.}000
 \end{aligned}" />
 
 Wegen <InlineMath math="e+r\le9" /> **bekommt diese Bestellung höchstens einen Rabatt**. Also ist <InlineMath math="g=0" /> bei <InlineMath math="e+r\le4" /> und <InlineMath math="g=1" /> bei <InlineMath math="5\le e+r\le9" />. Beide Fälle musst du prüfen.
 
-# Der Fall ohne Rabatt
+## Der Fall ohne Rabatt
 
-Bei <InlineMath math="g=0" /> teilst du beide Seiten durch <InlineMath math="30" />.
+Bei <InlineMath math="g=0" /> teilst du beide Seiten durch <InlineMath math="30{.}000" />.
 
 <BlockMath math="\begin{aligned}
-90e+150r&=720 \\
+90{.}000e+150{.}000r&=720{.}000 \\
 3e+5r&=24
 \end{aligned}" />
 
 Mit <InlineMath math="e,r\ge1" /> ist das einzige ganzzahlige Paar <InlineMath math="e=3" /> und <InlineMath math="r=3" />, also <InlineMath math="6" /> Tickets. Dieser Fall verlangt aber höchstens <InlineMath math="4" /> Tickets. **Der Fall widerspricht sich selbst**, du streichst ihn.
 
-# Der Fall mit einem Rabatt
+## Der Fall mit einem Rabatt
 
-Bei <InlineMath math="g=1" /> bringst du den Rabatt auf die rechte Seite und teilst durch <InlineMath math="30" />.
+Bei <InlineMath math="g=1" /> bringst du den Rabatt auf die rechte Seite und teilst durch <InlineMath math="30{.}000" />.
 
 <BlockMath math="\begin{aligned}
-90e+150r&=810 \\
+90{.}000e+150{.}000r&=810{.}000 \\
 3e+5r&=27 \\
 3e&=27-5r
 \end{aligned}" />
@@ -80,17 +96,17 @@ Zeichne beide Gleichungen in der <InlineMath math="(e,\ r)" />-Ebene. **Das gef�
   }}
 />
 
-Fajars Bestellung enthält also <InlineMath math="4" /> Early-Bird-Tickets und <InlineMath math="3" /> reguläre Tickets, zusammen <InlineMath math="7" /> Tickets. Das liegt zwischen <InlineMath math="5" /> und <InlineMath math="9" />, sie bekommt also wirklich einen Rabatt.
-
 Zur Kontrolle rechnest du die Zahlung nach:
 
 <BlockMath math="4\cdot90{.}000+3\cdot150{.}000-90{.}000+25{.}000=360{.}000+450{.}000-65{.}000=745{.}000" />
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Rabatt und Ticketart
 
 - <InlineMath math="3" /> ist nur die Zahl der regulären Tickets, ohne die Early-Bird-Tickets.
 - <InlineMath math="4" /> ist nur die Zahl der Early-Bird-Tickets, ohne die regulären.
 - <InlineMath math="6" /> entsteht, wenn du den Gruppenrabatt vergisst. Eine Bestellung mit <InlineMath math="6" /> Tickets **hat Anspruch auf einen Rabatt**, das Paar <InlineMath math="(3,3)" /> zahlt also in Wahrheit <InlineMath math="\text{Rp}655{.}000" />.
 - <InlineMath math="9" /> kommt von <InlineMath math="9" /> Early-Bird-Tickets allein. Der Betrag passt, aber dann fehlt das reguläre Ticket, obwohl laut Aufgabe beide Arten dabei sind.
 
-Fajars Bestellung enthält also <InlineMath math="7" /> Tickets.
+# Antwort
+
+**Fajars Bestellung enthält <InlineMath math="7" /> Tickets**, nämlich <InlineMath math="4" /> *Early-Bird*-Tickets und <InlineMath math="3" /> reguläre Tickets mit einem Gruppenrabatt.

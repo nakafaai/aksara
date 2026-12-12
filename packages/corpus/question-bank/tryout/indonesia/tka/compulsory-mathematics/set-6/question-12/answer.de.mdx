@@ -1,6 +1,22 @@
-# Was jede Ansicht verlangt
+# Gegeben
 
-Gefragt ist die **kleinste** Anzahl Würfel, also suchst du eine Anordnung, die alle drei Ansichten mit möglichst wenigen Würfeln erfüllt. Jede Ansicht stellt ihre eigene Bedingung:
+Einheitswürfel werden senkrecht auf einem Raster von <InlineMath math="3\times3" /> Feldern gestapelt, mit vorderer, mittlerer und hinterer Reihe sowie linker, mittlerer und rechter Spalte. **Die Draufsicht zeigt sieben belegte und zwei leere Felder, hinten links und vorne in der Mitte**.
+
+Die Vorderansicht gibt den höchsten Stapel jeder Spalte an: links <InlineMath math="3" />, Mitte <InlineMath math="2" />, rechts <InlineMath math="3" />. Die Seitenansicht gibt den höchsten Stapel jeder Reihe an: vorne <InlineMath math="3" />, Mitte <InlineMath math="3" />, hinten <InlineMath math="2" />.
+
+# Gesucht
+
+Die kleinste mögliche Anzahl Würfel.
+
+# Lösung
+
+> Bei Ansichtsaufgaben kann ein hoher Stapel eine Spaltenbedingung und eine Reihenbedingung zugleich erfüllen. Für möglichst wenige Würfel legst du die höchsten Bedingungen auf dasselbe Feld und gibst jedem anderen Feld nur einen Würfel.
+
+Schreib zuerst auf, was jede Ansicht verlangt. **Dann stellst du die hohen Stapel auf Felder, die eine Spalten- und eine Reihenbedingung zugleich erfüllen**, und prüfst, dass es nicht mit weniger geht.
+
+## Was jede Ansicht verlangt
+
+Du suchst eine Anordnung, die alle drei Ansichten mit **möglichst wenigen Würfeln** erfüllt. Jede Ansicht stellt ihre eigene Bedingung:
 
 - Draufsicht: Die sieben Felder mit ■ tragen mindestens einen Würfel, die zwei Felder mit □ sind leer.
 - Vorderansicht: In der linken Spalte steht ein Stapel der Höhe <InlineMath math="3" />, in der mittleren einer der Höhe <InlineMath math="2" />, in der rechten einer der Höhe <InlineMath math="3" />.
@@ -8,9 +24,11 @@ Gefragt ist die **kleinste** Anzahl Würfel, also suchst du eine Anordnung, die 
 
 Außerdem darf kein Stapel höher sein, als es seine Spalten- oder Reihenansicht erlaubt.
 
-# Ein Stapel für zwei Bedingungen
+## Ein Stapel für zwei Bedingungen
 
-Der Trick: **Ein hoher Stapel kann eine Spaltenbedingung und eine Reihenbedingung zugleich erfüllen**. Ein Stapel der Höhe <InlineMath math="3" /> vorne rechts erfüllt die rechte Spalte und die vordere Reihe. Ein Stapel der Höhe <InlineMath math="3" /> in der Mitte links erfüllt die linke Spalte und die mittlere Reihe. Ein Stapel der Höhe <InlineMath math="2" /> hinten in der Mitte erfüllt die mittlere Spalte und die hintere Reihe. Alle anderen Felder mit ■ brauchen nur einen Würfel.
+Der Trick: **Ein hoher Stapel kann eine Spaltenbedingung und eine Reihenbedingung zugleich erfüllen**.
+
+Ein Stapel der Höhe <InlineMath math="3" /> vorne rechts erfüllt die rechte Spalte und die vordere Reihe. Ein Stapel der Höhe <InlineMath math="3" /> in der Mitte links erfüllt die linke Spalte und die mittlere Reihe. Ein Stapel der Höhe <InlineMath math="2" /> hinten in der Mitte erfüllt die mittlere Spalte und die hintere Reihe. Alle anderen Felder mit ■ brauchen nur einen Würfel.
 
 | Reihe | Links | Mitte | Rechts |
 | :---: | :---: | :---: | :---: |
@@ -63,13 +81,23 @@ Schreibe die Höhe jedes Stapels in den Grundriss von oben. **Die drei Felder in
   }}
 />
 
+Addier die Höhen aller Stapel auf diesem Plan:
+
 <BlockMath math="3+3+2+1+1+1+1=12" />
 
-Weniger geht nicht. Die drei hohen Stapel müssen da sein, und kein anderes Feld kann zwei solche Bedingungen zugleich erfüllen, weil die Felder vorne in der Mitte und hinten links leer sind. Die übrigen vier Felder mit ■ brauchen je mindestens einen Würfel.
+Weniger geht nicht. Es gibt vier Bedingungen der Höhe <InlineMath math="3" />, nämlich linke Spalte, rechte Spalte, vordere Reihe und mittlere Reihe, und ein Stapel steht nur in einer Spalte und einer Reihe. **Du brauchst also mindestens zwei Stapel der Höhe <InlineMath math="3" />**.
 
-Die kleinste mögliche Anzahl ist also <InlineMath math="12" />.
+Mittlere Spalte und hintere Reihe erlauben nur die Höhe <InlineMath math="2" />, also kann dort keiner der beiden Stapel der Höhe <InlineMath math="3" /> stehen. Diese beiden Linien brauchen mindestens einen weiteren Stapel der Höhe <InlineMath math="2" />, und die übrigen vier Felder mit ■ brauchen je einen Würfel.
+
+## Fallen beim Lesen der Ansichten und Zählen der Stapel
+
+Die falschen Antworten entstehen, wenn du **eine Ansicht übersiehst, einen Stapel doppelt zählst oder die größte Anordnung suchst**.
 
 - <InlineMath math="8" /> übersieht die Draufsicht, sodass vier Felder mit ■ leer bleiben dürften.
 - <InlineMath math="16" /> addiert die Zahlen der Vorder- und der Seitenansicht, als könnte kein Stapel doppelt zählen.
 - <InlineMath math="18" /> ist die **größte** mögliche Anzahl, bei der jeder Stapel so hoch ist, wie Spalte und Reihe es erlauben.
 - <InlineMath math="21" /> nimmt an, dass auf allen sieben Feldern mit ■ Stapel der Höhe <InlineMath math="3" /> stehen.
+
+# Antwort
+
+**Die kleinste mögliche Anzahl ist <InlineMath math="12" />**. Zwei Stapel der Höhe <InlineMath math="3" /> und ein Stapel der Höhe <InlineMath math="2" /> erfüllen alle Bedingungen von Vorder- und Seitenansicht, und die übrigen vier belegten Felder brauchen je nur einen Würfel.

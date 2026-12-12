@@ -1,0 +1,94 @@
+export const metadata = {
+  title: "Pemantulan dan Cermin",
+  description:
+    "Hukum pemantulan, bayangan pada cermin datar, cermin cekung dan cembung beserta pemakaiannya sehari-hari, serta persamaan cermin untuk bayangan nyata dan maya.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Cahaya dan Optika",
+};
+
+## Hukum Pemantulan
+
+Saat cahaya mengenai permukaan yang licin, cahaya dipantulkan dengan cara yang dapat diramalkan. **Hukum pemantulan** menyatakan bahwa sudut datang sama dengan sudut pantul, keduanya diukur dari garis normal.
+
+<BlockMath math="i = r" />
+
+Sinar datang, sinar pantul, dan garis normal juga terletak pada satu bidang datar. Permukaan kasar tetap mematuhi hukum ini di setiap titik, tetapi garis normalnya mengarah ke banyak arah, sehingga permukaan itu menghamburkan cahaya alih-alih membentuk bayangan.
+
+Permukaan licin menghasilkan **pemantulan teratur** yang membentuk bayangan jelas, sedangkan permukaan kasar menghasilkan pemantulan baur, sehingga halaman buku tetap terlihat dari sudut mana pun.
+
+## Bayangan Cermin Datar
+
+Cermin datar membentuk bayangan yang **maya, tegak, dan sama besar** dengan benda. Bayangan berada sejauh benda di belakang cermin, dan bayangan itu tertukar kiri dan kanan, sehingga tangan kananmu tampak sebagai tangan kiri.
+
+Periskop sederhana memakai dua cermin datar yang dipasang miring <InlineMath math="45^\circ" /> untuk membelokkan cahaya dua kali.
+
+Jika kamu berdiri <InlineMath math="1{,}5\text{ m}" /> di depan cermin, bayanganmu tampak <InlineMath math="1{,}5\text{ m}" /> di belakangnya, jadi jaraknya <InlineMath math="3{,}0\text{ m}" /> darimu. Mundurlah <InlineMath math="1{,}0\text{ m}" />, dan jarak antara kamu dan bayanganmu bertambah <InlineMath math="2{,}0\text{ m}" />.
+
+> Bayangan pada cermin datar selalu terletak pada garis normal dari benda, sejauh benda itu berada di depan cermin.
+
+## Cermin Lengkung
+
+**Cermin sferis** adalah potongan dari bola yang memantulkan cahaya. Jarak fokusnya setengah dari jari-jari kelengkungan, dan bentuk permukaannya menentukan apakah cermin mengumpulkan atau menyebarkan cahaya. **Pusat kelengkungan** terletak sejauh dua kali jarak fokus dari cermin, pada sumbu utama yang melalui tengah cermin.
+
+### Cermin Cekung
+
+**Cermin cekung** melengkung ke dalam seperti sisi dalam sendok. Cermin ini memantulkan sinar sejajar ke titik fokus nyata di depan cermin. Benda yang jauh menghasilkan bayangan nyata dan terbalik, sedangkan benda di dalam jarak fokus menghasilkan bayangan maya, tegak, dan diperbesar, seperti pada cermin rias.
+
+Senter dan lampu mobil menempatkan bola lampu di titik fokus untuk memancarkan berkas sejajar.
+
+### Cermin Cembung
+
+**Cermin cembung** menggembung ke luar seperti punggung sendok. Cermin ini menyebarkan sinar pantul, jadi selalu membentuk bayangan maya, tegak, dan diperkecil. Sebagai gantinya, cermin ini memperlihatkan bidang pandang yang jauh lebih luas, dan karena itu cermin cembung dipakai sebagai spion mobil dan di tikungan jalan yang tidak terlihat.
+
+Cermin pengawas di toko memakai pandangan luas yang sama untuk memperlihatkan seluruh lorong sekaligus.
+
+## Persamaan Cermin
+
+Cermin lengkung mengikuti persamaan yang sama dengan lensa tipis, dengan jarak nyata di depan cermin bernilai positif.
+
+<BlockMath math="\frac{1}{f} = \frac{1}{u} + \frac{1}{v}" />
+
+Geser benda di sepanjang sumbu cermin cekung berjarak fokus <InlineMath math="10\text{ cm}" /> dan perhatikan **bayangan nyata** bergerak.
+
+<MathVisual
+  title={<>Jarak Bayangan pada Cermin Cekung</>}
+  description={
+    <>
+      Jarak bayangan <InlineMath math="v" /> terhadap jarak benda{" "}
+      <InlineMath math="u" /> untuk cermin cekung dengan{" "}
+      <InlineMath math="f = 10\text{ cm}" />, bagi benda di luar titik fokus.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 62 }, y: { min: 0, max: 65 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 12, max: 60, value: 30, step: 1, label: "d" },
+    ],
+    objects: [
+      { id: "image", kind: "function", appearance: "primary", formula: "10*x/(x-10)", domain: { min: 12, max: 60 } },
+      { id: "equal", kind: "function", appearance: "reference", formula: "x", domain: { min: 12, max: 60 } },
+      { id: "drop", kind: "path", appearance: "construction", points: [{ x: "d", y: "0" }, { x: "d", y: "10*d/(d-10)" }] },
+      { id: "now", kind: "marker", x: "d", y: "10*d/(d-10)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "image-distance", formula: "10*d/(d-10)" },
+      { key: "magnification", formula: "10/(d-10)" },
+    ],
+  }}
+  labels={{
+    d: <>Jarak benda <InlineMath math="u" /> (cm)</>,
+    "image-distance": <>Jarak bayangan <InlineMath math="v" /> (cm)</>,
+    magnification: <>Perbesaran <InlineMath math="m" /></>,
+  }}
+/>
+
+Benda yang berjarak <InlineMath math="30\text{ cm}" /> dari cermin menghasilkan bayangan pada <InlineMath math="15\text{ cm}" /> dengan perbesaran <InlineMath math="0{,}5" />, jadi bayangannya nyata, terbalik, dan setengah ukuran benda.
+
+<BlockMath math="\frac{1}{v} = \frac{1}{10} - \frac{1}{30} = \frac{1}{15}, \qquad m = \frac{15}{30} = 0{,}5" />
+
+Persamaan itu sesuai dengan kurva. Di titik kurva memotong garis acuan, yaitu <InlineMath math="u = 20\text{ cm}" />, benda dan bayangan sama-sama berada di **pusat kelengkungan** dan sama besar.
+
+Geser benda ke dalam jarak <InlineMath math="10\text{ cm}" />, maka bayangan menjadi maya, dan karena itulah kurva berhenti di titik fokus.

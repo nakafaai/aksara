@@ -7,11 +7,15 @@ export const metadata = {
     subject: "Metode Linear AI",
 };
 
-## Memilih Metode Berdasarkan Ukuran Matriks
+## Memilih Metode Hitung
 
 [Definisi determinan](/id/materi/ai-ds/metode-linear-ai/definisi-determinan) menghasilkan beberapa cara perhitungan. <Highlight>Rumus langsung</Highlight> cukup untuk matriks kecil. Pada matriks padat berukuran besar, eliminasi atau faktorisasi <InlineMath math="\mathrm{LU}" /> mengubah matriks menjadi bentuk segitiga dan menghindari pertumbuhan faktorial pada ekspansi kofaktor rekursif.
 
-## Kasus Dasar Matriks Ordo Satu
+## Submatriks dan Kofaktor
+
+Setiap rumus determinan rekursif memecah matriks persegi menjadi blok yang lebih kecil hingga tersisa satu bilangan. Mulai dari **kasus dasar ordo satu**, kamu menghapus satu baris dan satu kolom untuk membentuk submatriks lalu menggabungkan determinannya dengan tanda berselang-seling.
+
+### Kasus Ordo Satu
 
 Untuk matriks berukuran <InlineMath math="1 \times 1" />, determinan sangat sederhana. Jika <InlineMath math="A \in \mathbb{R}^{1 \times 1}" /> dengan <InlineMath math="A = (a_{11})" />, maka:
 
@@ -19,9 +23,9 @@ Untuk matriks berukuran <InlineMath math="1 \times 1" />, determinan sangat sede
 
 Untuk matriks <InlineMath math="1\times1" />, determinannya sama dengan **satu-satunya elemen** matriks. Determinan matriks yang lebih besar dapat dihitung dengan mereduksinya ke kasus yang lebih kecil melalui ekspansi atau eliminasi.
 
-## Konsep Submatriks
+### Konsep Submatriks
 
-Sebelum membahas metode ekspansi kofaktor, kita perlu memahami konsep **submatriks**. Untuk matriks <InlineMath math="A \in \mathbb{R}^{n \times n}" /> dan indeks <InlineMath math="i, j \in \{1, 2, \ldots, n\}" />, submatriks <InlineMath math="A_{ij}" /> adalah matriks berukuran <InlineMath math="(n-1) \times (n-1)" /> yang diperoleh dengan menghilangkan baris <InlineMath math="i" /> dan kolom <InlineMath math="j" /> dari matriks <InlineMath math="A" />.
+Sebelum membahas metode ekspansi kofaktor, kita perlu memahami konsep **submatriks**. Untuk matriks <InlineMath math="A \in \mathbb{R}^{n \times n}" /> dan indeks <InlineMath math="i, j \in \{1, 2, \ldots, n\}" />, submatriks <InlineMath math="A_{ij}" /> memiliki <InlineMath math="n-1" /> baris dan <InlineMath math="n-1" /> kolom setelah baris <InlineMath math="i" /> dan kolom <InlineMath math="j" /> dihilangkan dari <InlineMath math="A" />.
 
 Lihat contoh untuk matriks <InlineMath math="3 \times 3" />. Misalkan kita memiliki:
 
@@ -43,7 +47,7 @@ Untuk submatriks <InlineMath math="A_{23}" />, kita menghilangkan baris ke-<Inli
 
 Proses ini berlaku untuk semua kombinasi baris dan kolom yang dihilangkan.
 
-## Ekspansi Kofaktor
+### Rumus Ekspansi Kofaktor
 
 Ekspansi kofaktor menghitung determinan dari minor yang berukuran lebih kecil. Kita dapat mengembangkan determinan menurut sembarang baris tetap <InlineMath math="i" />:
 
@@ -112,7 +116,14 @@ Determinannya adalah:
 
 > Pada ketiga jenis matriks ini, determinan sama dengan <Highlight>perkalian semua elemen diagonal utama</Highlight>.
 
-Untuk <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" />, entri di atas diagonal hanya menggeser kolom kedua ke samping. Alas dan tingginya tetap <InlineMath math="3" /> dan <InlineMath math="2" />, jadi <InlineMath math="\det U=3\cdot2=6" />, yaitu hasil kali entri diagonalnya.
+Perhatikan matriks segitiga atas <InlineMath math="2 \times 2" /> berikut yang entri di atas diagonalnya hanya menggeser kolom kedua ke samping:
+
+<MathContainer>
+<BlockMath math="U = \begin{pmatrix} 3 & 3/2 \\ 0 & 2 \end{pmatrix}" />
+<BlockMath math="\det U = 3 \cdot 2 = 6" />
+</MathContainer>
+
+Karena alas <InlineMath math="3" /> dan tinggi <InlineMath math="2" /> tidak berubah, determinannya tepat sama dengan hasil kali entri diagonalnya.
 
 <MathVisual
   title={<>Pergeseran menjaga luas <InlineMath math="3\cdot2=6" /></>}
@@ -129,7 +140,13 @@ Untuk <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" />, entri di a
   }}
 />
 
-## Matriks Elementer
+Baik jajar genjang ungu hasil geseran maupun persegi panjang abu-abu diagonalnya berdiri pada alas yang sama sepanjang <InlineMath math="3" /> dengan tinggi tegak lurus <InlineMath math="2" />. Karena itulah semua entri di atas diagonal utama tidak memengaruhi determinan.
+
+## Metode Reduksi Baris
+
+Mengubah matriks padat menjadi bentuk segitiga mengganti rekursi faktorial dengan **eliminasi baris kubik**. Catat faktor determinan sederhana dari setiap operasi baris elementer, lalu baca <InlineMath math="\det A" /> langsung dari diagonal akhir.
+
+### Faktor Operasi Baris
 
 Matriks elementer adalah matriks yang diperoleh dari matriks identitas dengan satu operasi baris elementer. Determinan matriks elementer memiliki nilai yang mudah dihitung:
 
@@ -147,7 +164,14 @@ Matriks elementer adalah matriks yang diperoleh dari matriks identitas dengan sa
 
 Untuk pertukaran dan transveksi, indeks menunjuk **dua baris yang berbeda**, yaitu <InlineMath math="i\neq j" />. Satu pertukaran baris mengubah tanda determinan, sedangkan penambahan kelipatan satu baris ke baris lain tidak mengubah determinan.
 
-Ambil baris-baris <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}" />, yang determinannya <InlineMath math="2\cdot3-1\cdot1=5" />. Mengurangkan setengah baris pertama dari baris kedua menggeser baris kedua sepanjang garis yang sejajar dengan baris pertama, jadi jajar genjangnya tetap punya alas dan tinggi yang sama.
+Amati baris-baris matriks <InlineMath math="2 \times 2" /> berikut sebelum dan sesudah mengurangi setengah baris pertama dari baris kedua:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}" />
+<BlockMath math="\det A = 2 \cdot 3 - 1 \cdot 1 = 5" />
+</MathContainer>
+
+Penambahan baris ini menggeser baris kedua di sepanjang garis sejajar baris pertama, sehingga alas dan tinggi tegak lurus jajar genjang tetap sama.
 
 <MathVisual
   title={<>Transveksi menggeser baris tanpa mengubah luas</>}
@@ -164,7 +188,9 @@ Ambil baris-baris <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}" />, 
   }}
 />
 
-## Eliminasi Gauss untuk Perhitungan Determinan
+Ikuti ruas oranye saat sudut <InlineMath math="(1,3)" /> meluncur sejajar dengan baris alas <InlineMath math="(2,1)" /> menuju <InlineMath math="(0,5/2)" />. Karena tinggi terhadap alas tidak berubah, jajar genjang hijau toska mempertahankan luas tepat <InlineMath math="5" />.
+
+### Aturan Tanda Eliminasi
 
 Eliminasi Gauss, atau faktorisasi <InlineMath math="\mathrm{LU}" /> yang setara, mengubah matriks padat menjadi **bentuk segitiga atas**. Determinannya kemudian diperoleh dari elemen diagonal dan operasi baris yang dicatat.
 
@@ -182,13 +208,13 @@ Sehingga:
 <BlockMath math="\det A = (-1)^p \cdot r_{11} \cdot r_{22} \cdot \ldots \cdot r_{nn}" />
 </MathContainer>
 
-Jika suatu algoritma mengalikan baris dengan faktor skala selama eliminasi, faktor tersebut juga harus dicatat dan dikeluarkan dari hasil akhir. Dalam komputasi numerik, pivoting parsial biasanya digunakan untuk menghindari pivot nol dan mengurangi pengaruh galat pembulatan.
+Jika suatu algoritma mengalikan baris dengan faktor skala selama eliminasi, faktor itu juga harus dicatat dan dikeluarkan dari hasil akhir. Dalam komputasi numerik, pivoting parsial biasanya digunakan untuk menghindari pivot nol dan mengurangi pengaruh galat pembulatan.
 
 Untuk matriks padat berukuran <InlineMath math="n \times n" />, eliminasi atau faktorisasi <InlineMath math="\mathrm{LU}" /> memerlukan sekitar <InlineMath math="\frac{2}{3}n^3 + O(n^2)" /> operasi titik mengambang. Perkalian elemen diagonal yang dihasilkan hanya memerlukan tambahan kerja sebesar <InlineMath math="O(n)" />. Ekspansi kofaktor rekursif yang naif dapat tumbuh seperti <InlineMath math="O(n!)" />.
 
 Untuk matriks besar yang tidak terstruktur, jumlah **operasi kubik** pada eliminasi lebih rendah daripada pertumbuhan faktorial pada ekspansi kofaktor rekursif.
 
-## Menghitung Determinan Ordo Tiga dengan Eliminasi
+## Reduksi dengan Tukar Baris
 
 Contoh berikut menghitung determinan dengan eliminasi Gauss:
 
@@ -214,7 +240,9 @@ Karena ada **satu pertukaran baris** (<InlineMath math="p = 1" />):
 <BlockMath math="= -12" />
 </MathContainer>
 
-Putar kedua balok miring di bawah. Balok kanan direntang oleh kolom-kolom <InlineMath math="A" />, sedangkan balok kiri oleh kolom-kolom <InlineMath math="R" />, dengan warna yang sama untuk kolom yang bersesuaian. Tiap langkah eliminasi menambahkan kelipatan satu baris ke baris lain, dan itu hanya menggeser balok tanpa mengubah volumenya. Satu pertukaran baris cuma membalik orientasi, sehingga tandanya menjadi negatif. Jadi kedua balok bervolume <InlineMath math="12" />, dan di balok kiri kamu bisa membacanya sebagai alas <InlineMath math="1\cdot2" /> kali tinggi <InlineMath math="6" />.
+Putar kedua balok miring di bawah. Balok kanan direntang oleh kolom-kolom <InlineMath math="A" />, sedangkan balok kiri oleh kolom-kolom <InlineMath math="R" />, dengan warna yang sama untuk kolom bersesuaian.
+
+Tiap langkah eliminasi menambahkan kelipatan satu baris ke baris lain sehingga hanya menggeser balok tanpa mengubah volume, sementara satu pertukaran baris membalik orientasinya. Kedua balok bervolume <InlineMath math="12" />, yang di balok kiri terbaca dari alas <InlineMath math="1\cdot2" /> kali tinggi <InlineMath math="6" />.
 
 <MathVisual
   title={<>Volume yang sama sebelum dan sesudah eliminasi</>}
@@ -267,3 +295,5 @@ Putar kedua balok miring di bawah. Balok kanan direntang oleh kolom-kolom <Inlin
     "r-col-3": <InlineMath math="r^3" />,
   }}
 />
+
+Pada balok kiri, rusuk ungu <InlineMath math="r^1" /> dan rusuk hijau toska <InlineMath math="r^2" /> rata di sumbu alas dengan luas <InlineMath math="1 \cdot 2 = 2" />, lalu rusuk magenta <InlineMath math="r^3" /> naik setinggi <InlineMath math="6" />. Mengalikan panjang diagonal ini memberi volume <InlineMath math="12" />, dan satu tukar baris mengembalikan tanda negatif menjadi <InlineMath math="-12" />.

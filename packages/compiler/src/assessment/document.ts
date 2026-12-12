@@ -6,57 +6,70 @@ import { Array as Arr, Effect, HashSet, Schema } from "effect";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { blockChildren } from "#compiler/assessment/block";
+import type { BlockSite } from "#compiler/assessment/error";
+import { AssessmentSiteSchema, sourceError } from "#compiler/assessment/error";
 import {
-  AssessmentSiteSchema,
-  type BlockSite,
-  sourceError,
-} from "#compiler/assessment/error";
+  FIELD_COMPONENT,
+  requirePlacedFields,
+} from "#compiler/assessment/field";
 import { MDX_PROVIDER_SOURCE } from "#compiler/config";
 import { MdxCompilationError } from "#compiler/errors";
 import { createSourcePolicy } from "#compiler/policy/source";
 import { evaluateContentTree } from "#compiler/tree/evaluate";
 
 /**
- * The components an assessment source may use: the two formula components, a
- * highlight, the two layouts that group blocks, and every figure of the Visual
- * Catalog. Every other element is Markdown, so one authored document has one
- * form, and the document holds exactly what its source says.
+ * The components an assessment source may use: the formula components and
+ * container, a highlight, the layouts that group blocks, and every figure of
+ * the Visual Catalog. Every other element is Markdown, so one authored
+ * document has one form, and the document holds exactly what its source says.
  */
-export const ASSESSMENT_COMPONENTS = [
+const ASSESSMENT_COMPONENTS = [
   "BlockMath",
   "ContentBlock",
+  "ContentGrid",
   "ContentStack",
   "Highlight",
   "InlineMath",
+  "MathContainer",
   ...FIGURE_NAMES,
 ];
 
+/**
+ * The components a prompt may use: those of every assessment source, and the
+ * `Field` that places each part of an item with parts.
+ */
+const PROMPT_COMPONENTS = [...ASSESSMENT_COMPONENTS, FIELD_COMPONENT];
+
 /** One authored assessment source: a prompt, a shared reading, or an explanation. */
-export const AssessmentSourceSchema = Schema.Struct({
+const AssessmentSourceSchema = Schema.Struct({
   ...AssessmentSiteSchema.fields,
   rawMdx: Schema.String,
 });
 export type AssessmentSource = typeof AssessmentSourceSchema.Type;
 
 /**
- * Compiles one trusted assessment source into the blocks of a document. The
- * MDX is evaluated once, under the same source policy as every other authored
- * document, and its element tree becomes the nodes of the Assessment Document.
- * The source holds no module code, not even metadata: a document is data.
+ * Compiles one trusted assessment source into the blocks of a document, with
+ * the components it may use and the fields it may place. The MDX is evaluated
+ * once, under the same source policy as every other authored document, and
+ * its element tree becomes the nodes of the Assessment Document. The source
+ * holds no module code, not even metadata: a document is data.
  */
 const compileBlocks = Effect.fn("AksaraCompiler.compileBlocks")(function* (
   source: AssessmentSource,
-  answers: BlockSite["answers"]
+  answers: BlockSite["answers"],
+  fields: BlockSite["fields"],
+  components: readonly string[]
 ) {
   const site: BlockSite = {
     answers,
     contentKey: source.contentKey,
+    fields,
     sourcePath: source.sourcePath,
   };
   const policy = createSourcePolicy(
     source.contentKey,
     source.sourcePath,
-    HashSet.fromIterable(ASSESSMENT_COMPONENTS)
+    HashSet.fromIterable(components)
   );
   const file = yield* Effect.tryPromise({
     catch: (cause) =>
@@ -81,7 +94,7 @@ const compileBlocks = Effect.fn("AksaraCompiler.compileBlocks")(function* (
   yield* policy.validate();
   const tree = yield* evaluateContentTree({
     compiledCode: String(file),
-    componentNames: ASSESSMENT_COMPONENTS,
+    componentNames: components,
     contentKey: source.contentKey,
     sourcePath: source.sourcePath,
   });
@@ -94,11 +107,23 @@ const compileBlocks = Effect.fn("AksaraCompiler.compileBlocks")(function* (
 
 /**
  * Compiles the prompt of an item into its blocks. A learner reads it before
- * answering, so its figures hold no answer state.
+ * answering, so its figures hold no answer state. The prompt of an item with
+ * parts places each field exactly once, where its `Field` stands; the prompt
+ * of a single interaction places none, because publication puts that
+ * interaction after it.
  */
 export const compileAssessmentBlocks = Effect.fn(
   "AksaraCompiler.compileAssessmentBlocks"
-)((source: AssessmentSource) => compileBlocks(source, "hidden"));
+)(function* (source: AssessmentSource, fields: BlockSite["fields"]) {
+  const blocks = yield* compileBlocks(
+    source,
+    "hidden",
+    fields,
+    PROMPT_COMPONENTS
+  );
+  yield* requirePlacedFields(blocks, fields, source);
+  return blocks;
+});
 
 /**
  * Compiles a source that places no interaction into its document, which the
@@ -108,7 +133,12 @@ const compileDocument = Effect.fn("AksaraCompiler.compileDocument")(function* (
   source: AssessmentSource,
   answers: BlockSite["answers"]
 ) {
-  const content = yield* compileBlocks(source, answers);
+  const content = yield* compileBlocks(
+    source,
+    answers,
+    [],
+    ASSESSMENT_COMPONENTS
+  );
   const site = { contentKey: source.contentKey, sourcePath: source.sourcePath };
   return yield* Schema.decodeEffect(ContentDocumentSchema)(
     { content, type: "doc" },

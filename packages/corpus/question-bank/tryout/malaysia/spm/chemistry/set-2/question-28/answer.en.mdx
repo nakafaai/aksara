@@ -1,38 +1,67 @@
-# Name each compound in turn, then count the bromine
+# Given
 
-X is propan-1-ol. Over hot porcelain it loses a water molecule, and the double bond forms between the end carbon and its neighbour, so Y is propene. **Bromine adds across that double bond**, one bromine atom to each of its two carbon atoms.
+**<InlineMath math="6.00\text{ g}" /> of ethanoic acid** and **<InlineMath math="2.30\text{ g}" /> of ethanol** are heated with a few drops of concentrated sulfuric acid. The esterification is reversible, and the **yield of ester is <InlineMath math="70.0\%" />** of the greatest amount the limiting reactant could give. Take H as <InlineMath math="1" />, C as <InlineMath math="12" />, O as <InlineMath math="16" /> and the Avogadro constant as <InlineMath math="6.02\times10^{23}\text{ mol}^{-1}" />.
 
-Turn both molecules in the lab: the double bond of propene sits between carbon <InlineMath math="1" /> and carbon <InlineMath math="2" />, exactly where the hydroxyl group and a hydrogen atom left.
+# Asked
 
-<MoleculeShapeLab
-  title={<>From propan-1-ol to propene</>}
-  description={<>Propan-1-ol has its hydroxyl group on carbon <InlineMath math="1" />. Propene has its double bond between carbon <InlineMath math="1" /> and carbon <InlineMath math="2" />, where the bromine atoms add.</>}
-  molecules={[
-    { id: "propanol", name: "propan-1-ol" },
-    { id: "propene", name: "propene" },
+The mass of ethyl ethanoate formed, the mass of ethanoic acid left, and the number of water molecules formed.
+
+# Solution
+
+Think of pairing dancers at a party. With a hundred of one kind and fifty of the other, at most fifty pairs can form. Here only seventy percent of those pairs actually take the floor, so **the yield applies to the pairs, and each reactant loses only what really paired up**.
+
+> A percentage yield shrinks the product and the reactants used by the same factor, so subtract from each reactant only the amount that actually reacted.
+
+Compare the three bars for each substance in the chart below. See how the actual yield sits between the start and a full yield.
+
+<Chart
+  title={<>Amounts in the flask before and after</>}
+  description={<>At a full yield the ethanol would vanish. At the real yield some of each reactant stays behind.</>}
+  bars="apart"
+  categories={["Ethanoic acid", "Ethanol", "Ethyl ethanoate", "Water"]}
+  series={[
+    { label: "At the start", mark: "bar", values: [100.0, 50.0, 0.0, 0.0] },
+    { label: "Full yield", mark: "bar", values: [50.0, 0.0, 50.0, 50.0] },
+    { label: "Actual yield", mark: "bar", values: [65.0, 15.0, 35.0, 35.0] },
   ]}
-  labels={{
-    atoms: <>Atoms</>,
-    choose: "Choose a molecule",
-    fill: <>Space-filling model</>,
-    formula: <>Formula</>,
-    mass: <>Relative molecular mass</>,
-    shape: <>Bond angle</>,
-    view: "Propan-1-ol and propene",
-  }}
+  valueLabel="Amount (mmol)"
 />
 
+The chart shows that at the actual yield **neither reactant reaches zero**: <InlineMath math="65.0\text{ mmol}" /> of acid and <InlineMath math="15.0\text{ mmol}" /> of ethanol stay in the flask beside <InlineMath math="35.0\text{ mmol}" /> each of ester and water.
+
+## Which reactant sets the ceiling
+
+Acid and ethanol react one to one, so the smaller amount, **the ethanol, is the limiting reactant**:
+
 <BlockMath math="\begin{aligned}
-\text{CH}_3\text{CH}_2\text{CH}_2\text{OH}&\rightarrow\text{CH}_3\text{CH{=}CH}_2+\text{H}_2\text{O}\\
-\text{CH}_3\text{CH{=}CH}_2+\text{Br}_2&\rightarrow\text{CH}_3\text{CHBrCH}_2\text{Br}\\
-M_r(\text{C}_3\text{H}_6\text{Br}_2)&=3(12)+6(1)+2(80)=202\\
-\%\,\text{Br}&=\frac{160}{202}\times100\%=79.2\%
+n(\text{CH}_3\text{COOH})&=\frac{6.00}{60}=0.100\text{ mol}\\
+n(\text{C}_2\text{H}_5\text{OH})&=\frac{2.30}{46}=0.0500\text{ mol}\\
+n(\text{ester})_{\max}&=0.0500\text{ mol}
 \end{aligned}" />
 
-So Z is 1,2-dibromopropane, with <InlineMath math="79.2\%" /> bromine by mass.
+## The yield cuts every product equally
 
-# Why the other options are wrong
+The flask stops at <InlineMath math="70.0\%" /> of that ceiling. **Water forms molecule for molecule with the ester**, so both are <InlineMath math="0.0350\text{ mol}" />, and the ester has <InlineMath math="M_r=88" />:
 
-- 1-bromopropane at <InlineMath math="65.0\%" /> treats step 2 as substitution, swapping one hydrogen for one bromine. **An alkene takes the whole bromine molecule by addition**.
-- 1,3-dibromopropane puts the bromine on both end carbons, but the two atoms add to the two carbon atoms of the double bond, carbon <InlineMath math="1" /> and carbon <InlineMath math="2" />.
-- <InlineMath math="39.6\%" /> counts only one bromine atom, <InlineMath math="\tfrac{80}{202}" />, in a product that holds two.
+<BlockMath math="\begin{aligned}
+n(\text{ester})&=0.700\times0.0500=0.0350\text{ mol},\quad m=0.0350\times88=3.08\text{ g}\\
+N(\text{H}_2\text{O})&=0.0350\times6.02\times10^{23}=2.11\times10^{22}
+\end{aligned}" />
+
+## Acid that stays in the flask
+
+Only the acid that met an ethanol molecule is used, so **<InlineMath math="0.0350\text{ mol}" /> of acid is gone** and the rest remains:
+
+<BlockMath math="m(\text{CH}_3\text{COOH})_{\text{left}}=(0.100-0.0350)\times60=3.90\text{ g}" />
+
+The ethanol that never reacted took no acid with it, which is why <InlineMath math="0.0150\text{ mol}" /> of ethanol is also left beside the acid.
+
+## Where the yield gets lost
+
+- <InlineMath math="4.40\text{ g}" /> of ester, <InlineMath math="3.00\text{ g}" /> of acid and <InlineMath math="3.01\times10^{22}" /> water molecules describe **a reaction that went all the way**, ignoring the <InlineMath math="70.0\%" /> yield.
+- <InlineMath math="6.16\text{ g}" /> of ester takes the acid as limiting, which makes more ester than the ethanol has chains for.
+- <InlineMath math="3.00\text{ g}" /> of acid left beside <InlineMath math="3.08\text{ g}" /> of ester subtracts acid for all <InlineMath math="0.0500\text{ mol}" /> of ethanol, which undoes the yield just applied.
+
+# Answer
+
+The flask gives **<InlineMath math="3.08\text{ g}" /> of ethyl ethanoate**, **<InlineMath math="3.90\text{ g}" /> of ethanoic acid** is left, and **<InlineMath math="2.11\times10^{22}" /> water molecules** form.

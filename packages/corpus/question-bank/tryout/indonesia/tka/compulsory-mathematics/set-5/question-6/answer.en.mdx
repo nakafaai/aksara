@@ -1,10 +1,26 @@
-# How to read the inverse of a split function
+# Given
+
+The function <InlineMath math="f" />, defined for all real numbers, has the two formulas below, and **<InlineMath math="f" /> has an inverse <InlineMath math="f^{-1}" />**.
+
+<BlockMath math="f(x)=\begin{cases}\dfrac{x}{2}+4, & x<2 \\[4pt] 3x-1, & x\ge2\end{cases}" />
+
+# Asked
+
+The value of <InlineMath math="f^{-1}\left(f^{-1}(11)\right)" />.
+
+# Solution
+
+> With a split function, every inverse result has to be checked against the condition of its branch. A candidate that breaks its branch condition goes, however neat the working looks.
+
+This value uses the inverse twice, so work from the inside out. **Find <InlineMath math="f^{-1}(11)" /> first**, then use the result as the input of the second inverse.
+
+## How to read the inverse of a split function
 
 The question uses the inverse twice. The meaning of <InlineMath math="f^{-1}(k)" /> is simple: find the <InlineMath math="x" /> that makes <InlineMath math="f(x)=k" />. Since <InlineMath math="f" /> has two formulas, every candidate <InlineMath math="x" /> **has to be checked against the condition of its own branch**. The first formula only works for <InlineMath math="x<2" />, the second only for <InlineMath math="x\ge2" />.
 
 There's a quick check. The first branch gives values below <InlineMath math="\frac22+4=5" />, and the second branch gives values from <InlineMath math="3\cdot2-1=5" /> upward. So an output of <InlineMath math="5" /> or more comes from the second branch, and an output below <InlineMath math="5" /> comes from the first.
 
-# The first step
+## The first step
 
 Find <InlineMath math="x" /> with <InlineMath math="f(x)=11" />. Try both formulas:
 
@@ -13,9 +29,9 @@ Find <InlineMath math="x" /> with <InlineMath math="f(x)=11" />. Try both formul
 3x-1=11\ &\Rightarrow\ x=4,\ \text{and }4\ge2\ \text{(accepted)}
 \end{aligned}" />
 
-So <InlineMath math="f^{-1}(11)=4" />. Check: <InlineMath math="f(4)=3\cdot4-1=11" />. **This <InlineMath math="4" /> is the input of the second step**.
+So <InlineMath math="f^{-1}(11)=4" />. Check: <InlineMath math="f(4)=11" /> with the second formula. **This <InlineMath math="4" /> is the input of the second step**.
 
-# The second step
+## The second step
 
 Now find <InlineMath math="x" /> with <InlineMath math="f(x)=4" />:
 
@@ -60,13 +76,17 @@ Draw both branches of <InlineMath math="f" /> with the lines <InlineMath math="y
   }}
 />
 
-So <InlineMath math="f^{-1}(4)=0" />. Check: <InlineMath math="f(0)=\frac02+4=4" />. This time **it's the second branch that gets rejected**, the opposite of the first step.
+So <InlineMath math="f^{-1}(4)=0" />. Check: <InlineMath math="f(0)=4" /> with the first formula. This time **it's the second branch that gets rejected**, the opposite of the first step.
 
-So <InlineMath math="f^{-1}\left(f^{-1}(11)\right)=0" />.
+## Traps with branches and the direction of the inverse
 
-# Why the other options are wrong
+Each other option **uses the wrong branch or goes the wrong way**.
 
 - <InlineMath math="\frac53" /> uses the second formula in the second step without checking. But <InlineMath math="\frac53<2" />, so that formula **doesn't apply** there.
 - <InlineMath math="4" /> stops after one inverse. That's only <InlineMath math="f^{-1}(11)" />, not <InlineMath math="f^{-1}" /> of it.
 - <InlineMath math="20" /> always uses the first branch: <InlineMath math="11\to14\to20" />. Neither value satisfies <InlineMath math="x<2" />.
-- <InlineMath math="95" /> computes <InlineMath math="f\left(f(11)\right)=f(32)=95" />. That's <InlineMath math="f" /> composed with itself, not the inverse.
+- <InlineMath math="95" /> computes <InlineMath math="f\left(f(11)\right)" />, which is <InlineMath math="f(32)" />, equal to <InlineMath math="95" />. That's <InlineMath math="f" /> composed with itself, not the inverse.
+
+# Answer
+
+**The value of <InlineMath math="f^{-1}\left(f^{-1}(11)\right)" /> is <InlineMath math="0" />**. The first step gives <InlineMath math="4" /> from the second branch, and the second step gives <InlineMath math="0" /> from the first branch.

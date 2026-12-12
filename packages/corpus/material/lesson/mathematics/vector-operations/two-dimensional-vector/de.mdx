@@ -1,43 +1,55 @@
-
-
 export const metadata = {
   title: "Zweidimensionaler Vektor",
-    description: "Stelle zweidimensionale Vektoren in der Koordinatenebene dar und berechne ihre Komponenten sowie ihren Betrag.",
+  description:
+    "Stelle zweidimensionale Vektoren in der Koordinatenebene dar und berechne ihre Komponenten sowie ihren Betrag.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
-  dateModified: "2026-11-08",
+  dateModified: "2026-12-03",
   subject: "Vektoren und ihre Operationen",
 };
 
-## Vektoren aus waagerechten und senkrechten Anteilen zusammensetzen
+## Ebene Achsen und Basis
 
-Im kartesischen Koordinatensystem lässt sich jeder Punkt einer Ebene durch ein Zahlenpaar <InlineMath math="(x, y)" /> beschreiben. Dabei gibt <InlineMath math="x" /> die horizontale und <InlineMath math="y" /> die vertikale Position an. Der Koordinatenursprung ist <InlineMath math="O(0, 0)" />.
+Im kartesischen Koordinatensystem beschreibt ein Zahlenpaar <InlineMath math="(x, y)" /> jeden Punkt der Ebene, wobei <InlineMath math="x" /> die waagerechte Lage, <InlineMath math="y" /> die senkrechte Lage und <InlineMath math="O(0, 0)" /> den Ursprung angibt.
 
-Zeichnen wir eine gerichtete Strecke vom Ursprung <InlineMath math="O" /> zu einem anderen Punkt, etwa <InlineMath math="Q(x, y)" />, erhalten wir einen **Vektor**. Er wird als <InlineMath math="\overrightarrow{OQ}" /> geschrieben. Sein **Betrag** ist die Länge der Strecke. Seine **Richtung** verläuft vom Anfangspunkt zur Pfeilspitze.
+Zeichnest du eine gerichtete Strecke vom Ursprung <InlineMath math="O" /> zu <InlineMath math="Q(x, y)" />, entsteht der **Vektor** <InlineMath math="\overrightarrow{OQ}" />. Sein **Betrag** ist die Streckenlänge, und seine **Richtung** weist vom Fußpunkt zur Pfeilspitze.
 
-Zur Beschreibung der beiden Achsen verwenden wir **Einheitsvektoren**. Sie haben den Betrag <InlineMath math="1 \text{ Einheit}" />.
+Zwei **Einheitsvektoren** der Länge <InlineMath math="1 \text{ Einheit}" /> legen die positiven Achsenrichtungen fest:
 
-- <InlineMath math="\mathbf{i}" /> ist der Einheitsvektor entlang der positiven <InlineMath math="x" />-Achse (horizontal).
-- <InlineMath math="\mathbf{j}" /> ist der Einheitsvektor entlang der positiven <InlineMath math="y" />-Achse (vertikal).
+- <InlineMath math="\mathbf{i}" /> ist der waagerechte Einheitsvektor entlang der positiven <InlineMath math="x" />-Achse.
+- <InlineMath math="\mathbf{j}" /> ist der senkrechte Einheitsvektor entlang der positiven <InlineMath math="y" />-Achse.
 
-Der Vektor <InlineMath math="\overrightarrow{OQ}" /> setzt sich aus einer horizontalen Verschiebung um <InlineMath math="x" /> und einer vertikalen Verschiebung um <InlineMath math="y" /> zusammen. Mit Einheitsvektoren schreiben wir:
+Jeder ebene Vektor entsteht aus einer waagerechten Verschiebung <InlineMath math="x" /> und einer senkrechten Verschiebung <InlineMath math="y" />:
 
 <BlockMath math="\overrightarrow{OQ} = x\mathbf{i} + y\mathbf{j}" />
 
-## Komponenten und Betrag
+> Jeder Pfeil in der Ebene zerfällt in einen waagerechten und einen senkrechten Schritt im rechten Winkel, sodass genau zwei Zahlen seine Richtung und Länge bestimmen.
 
-Die Werte <InlineMath math="x" /> und <InlineMath math="y" /> in <InlineMath math="\overrightarrow{OQ} = x\mathbf{i} + y\mathbf{j}" /> heißen **Komponenten** des Vektors.
+## Komponenten und Pfeillänge
 
-- <InlineMath math="x" /> ist die **horizontale skalare Komponente**. Die zugehörige Vektorprojektion auf die <InlineMath math="x" />-Achse ist <InlineMath math="x\mathbf{i}" />.
-- <InlineMath math="y" /> ist die **vertikale skalare Komponente**. Die zugehörige Vektorprojektion auf die <InlineMath math="y" />-Achse ist <InlineMath math="y\mathbf{j}" />.
+Die beiden Vorfaktoren vor <InlineMath math="\mathbf{i}" /> und <InlineMath math="\mathbf{j}" /> liefern dir alles, um **Richtung und Betrag** eines ebenen Pfeils zu berechnen. Zuerst siehst du die Projektion auf beide Achsen und danach den Umgang mit negativen Vorzeichen.
 
-Ein Vektor mit diesen beiden Komponenten ist ein **zweidimensionaler Vektor**.
+### Projektion und Betrag
 
-Die **Länge** oder der **Betrag** von <InlineMath math="\overrightarrow{OQ}" />, geschrieben als <InlineMath math="|\overrightarrow{OQ}|" />, ist der Abstand vom Ursprung <InlineMath math="O" /> zum Endpunkt <InlineMath math="Q" />. Ist <InlineMath math="Q(x,y)" /> der Endpunkt und <InlineMath math="R(x,0)" /> die Projektion von <InlineMath math="Q" /> auf die <InlineMath math="x" />-Achse, liefert das rechtwinklige Dreieck <InlineMath math="ORQ" /> <Highlight>mit dem Satz des Pythagoras</Highlight> den Betrag:
+Die Zahlen <InlineMath math="x" /> und <InlineMath math="y" /> in <InlineMath math="\overrightarrow{OQ}" /> heißen **skalare Komponenten** des zweidimensionalen Vektors:
+
+- <InlineMath math="x" /> ist die **waagerechte Komponente** mit der Vektorprojektion <InlineMath math="x\mathbf{i}" /> auf die <InlineMath math="x" />-Achse.
+- <InlineMath math="y" /> ist die **senkrechte Komponente** mit der Vektorprojektion <InlineMath math="y\mathbf{j}" /> auf die <InlineMath math="y" />-Achse.
+
+Die Länge <InlineMath math="|\overrightarrow{OQ}|" /> ist der Abstand vom Ursprung <InlineMath math="O" /> nach <InlineMath math="Q(x, y)" />. Mit der Projektion <InlineMath math="R(x, 0)" /> auf der <InlineMath math="x" />-Achse liefert das rechtwinklige Dreieck <InlineMath math="ORQ" /> den Betrag <Highlight>mit dem Satz des Pythagoras</Highlight>:
 
 <BlockMath math="|\overrightarrow{OQ}| = \sqrt{x^2 + y^2}" />
 
-Komponenten können negativ sein. Bei <InlineMath math="\overrightarrow{OR} = -3\mathbf{i} + 2\mathbf{j}" /> zeigt die waagerechte Komponente nach links, entlang <InlineMath math="-\mathbf{i}" />, und die senkrechte nach oben. Der Betrag nutzt Quadrate, also ändern die Vorzeichen ihn nicht: <InlineMath math="|\overrightarrow{OR}| = \sqrt{(-3)^2 + 2^2} = \sqrt{13}" />.
+### Negative Komponenten
+
+Komponenten sind negativ, sobald der Pfeil nach links oder nach unten läuft. Betrachte <InlineMath math="\overrightarrow{OR}" /> mit negativer waagerechter und positiver senkrechter Komponente:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{OR} = -3\mathbf{i} + 2\mathbf{j}" />
+  <BlockMath math="|\overrightarrow{OR}| = \sqrt{(-3)^2 + 2^2} = \sqrt{9 + 4} = \sqrt{13}" />
+</MathContainer>
+
+Der Anteil <InlineMath math="-3\mathbf{i}" /> zeigt nach links entlang der negativen Achse, doch das **Quadrieren beider Komponenten** hält den Betrag stets positiv.
 
 <MathVisual
   title={<>Ein Vektor mit einer negativen Komponente</>}
@@ -68,9 +80,11 @@ Komponenten können negativ sein. Bei <InlineMath math="\overrightarrow{OR} = -3
   }}
 />
 
-## Zweidimensionalen Vektor visualisieren
+Der Pfeil <InlineMath math="\overrightarrow{OR}" /> zeigt in den zweiten Quadranten, während die beiden Katheten der Längen <InlineMath math="3" /> und <InlineMath math="2" /> eine Hypotenuse der Länge <InlineMath math="\sqrt{13}" /> bilden.
 
-Die folgende Darstellung verbindet den Vektor mit seinen Komponenten und seinem Betrag in der kartesischen Ebene:
+## Projektionen grafisch lesen
+
+Die folgende Darstellung verbindet den ebenen Vektor bis <InlineMath math="Q(4, 3)" /> direkt mit seinen beiden Achsenprojektionen und seinem Betrag.
 
 <MathVisual
   title={<><InlineMath math="\overrightarrow{OQ} = 4\mathbf{i} + 3\mathbf{j}" /> und seine Komponenten</>}
@@ -101,27 +115,27 @@ Die folgende Darstellung verbindet den Vektor mit seinen Komponenten und seinem 
   }}
 />
 
-Der Vektor liegt in der <InlineMath math="xy" />-Ebene, daher ist seine <InlineMath math="z" />-Komponente <InlineMath math="0" />.
+Der Pfeil liegt vollständig in der <InlineMath math="xy" />-Ebene, sodass seine <InlineMath math="z" />-Komponente <InlineMath math="0" /> ist. Im Gitter liest du alle drei Dreiecksseiten unmittelbar ab:
 
-In der Darstellung gilt:
+- Der Hauptpfeil <InlineMath math="\overrightarrow{OQ}" /> startet bei <InlineMath math="O(0, 0)" /> und endet bei <InlineMath math="Q(4, 3)" />.
+- Die waagerechte Kathete bildet die Projektion <InlineMath math="4\mathbf{i}" /> auf der <InlineMath math="x" />-Achse.
+- Die senkrechte Kathete bildet die Projektion <InlineMath math="3\mathbf{j}" /> auf der <InlineMath math="y" />-Achse.
 
-- Der Vektor <InlineMath math="\overrightarrow{OQ}" /> (orange) hat den Anfangspunkt <InlineMath math="O(0,0)" /> und den Endpunkt <InlineMath math="Q(4,3)" />
-- Die <InlineMath math="x" />-Komponente (türkis) ist die Projektion des Vektors <InlineMath math="\overrightarrow{OQ}" /> auf die <InlineMath math="x" />-Achse, also <InlineMath math="4\mathbf{i}" />
-- Die <InlineMath math="y" />-Komponente (gelb) ist die Projektion des Vektors <InlineMath math="\overrightarrow{OQ}" /> auf die <InlineMath math="y" />-Achse, also <InlineMath math="3\mathbf{j}" />
-
-Berechne den **Betrag des Vektors** aus den beiden Komponenten im Diagramm:
+Aus beiden zueinander senkrechten Katheten berechnest du den **Betrag des Vektors**:
 
 <BlockMath math="\begin{aligned}|\overrightarrow{OQ}|&amp;=\sqrt{4^2+3^2}\\&amp;=\sqrt{16+9}\\&amp;=5\end{aligned}" />
 
-Für die **Länge eins** teilst du jede Komponente durch den Betrag des Vektors. Die Richtung bleibt erhalten, weil der Divisor positiv ist:
+## Normieren auf Länge eins
+
+Um den Pfeil auf die **Länge eins** zu verkürzen, ohne ihn zu drehen, teilst du jede Komponente durch den positiven Betrag <InlineMath math="5" />:
 
 <BlockMath math="\hat{u}=\frac{\overrightarrow{OQ}}{|\overrightarrow{OQ}|}=\frac{4\mathbf{i}+3\mathbf{j}}{5}=\frac45\mathbf{i}+\frac35\mathbf{j}" />
 
-Die neuen Komponenten stehen im selben Verhältnis wie die ursprünglichen Komponenten. Mit Pythagoras prüfen wir den Betrag des Einheitsvektors:
+Die skalierten Komponenten bewahren exakt das Verhältnis vier zu drei des ursprünglichen Pfeils. Prüfe den Betrag von <InlineMath math="\hat{u}" /> über Pythagoras nach:
 
 <BlockMath math="|\hat{u}|=\sqrt{\left(\frac45\right)^2+\left(\frac35\right)^2}=\sqrt{\frac{16}{25}+\frac9{25}}=\sqrt1=1" />
 
-Das Teilen durch <InlineMath math="5" /> verkürzt <InlineMath math="\overrightarrow{OQ}" /> auf die Länge <InlineMath math="1" />, ohne ihn zu drehen. Der Einheitsvektor <InlineMath math="\hat{u} = \tfrac45\mathbf{i} + \tfrac35\mathbf{j}" /> endet auf dem Kreis mit Radius <InlineMath math="1" />, auf demselben Strahl von <InlineMath math="O" /> wie <InlineMath math="Q(4, 3)" />.
+Das Teilen durch <InlineMath math="5" /> zieht die Pfeilspitze entlang desselben Strahls von <InlineMath math="O" /> nach <InlineMath math="Q(4, 3)" /> zurück, bis <InlineMath math="\hat{u}" /> genau auf dem Kreis mit Radius <InlineMath math="1" /> landet.
 
 <MathVisual
   title={<>Der Einheitsvektor <InlineMath math="\hat{u}" /> entlang <InlineMath math="\overrightarrow{OQ}" /></>}
@@ -147,3 +161,5 @@ Das Teilen durch <InlineMath math="5" /> verkürzt <InlineMath math="\overrighta
     ],
   }}
 />
+
+Der grüne Pfeil <InlineMath math="\hat{u}" /> deckt sich exakt mit dem Schaft von <InlineMath math="\overrightarrow{OQ}" /> und endet direkt auf dem Einheitskreis, sodass Richtung und Länge eins sofort sichtbar werden.

@@ -1,6 +1,20 @@
+# Gegeben
+
+Ein Kurier läuft im Straßengitter von <InlineMath math="A(0,0)" /> nach <InlineMath math="B(6,4)" /> auf einem kürzesten Weg, jeder Schritt geht also ein Stück nach rechts oder nach oben. Der Kurier **muss über <InlineMath math="P(2,1)" /> gehen**.
+
+**Das Straßenstück** von <InlineMath math="(3,2)" /> nach <InlineMath math="(4,2)" /> ist gesperrt, aber **beide Kreuzungen dürfen weiter benutzt werden**.
+
+# Gesucht
+
+Die Anzahl der verschiedenen kürzesten Wege, die der Kurier wählen kann.
+
+# Lösung
+
+> Verboten ist genau ein bestimmter Schritt, nämlich der Schritt nach rechts von <InlineMath math="(3,2)" /> nach <InlineMath math="(4,2)" />. Abgezogen werden also nur die Wege, die diesen Schritt wirklich machen.
+
 Zähle zuerst alle Wege über <InlineMath math="P" /> und ziehe dann die Wege ab, die das gesperrte Straßenstück benutzen. Gesperrt ist **ein Straßenstück, keine Kreuzung**, ein Weg, der nur durch <InlineMath math="(3,2)" /> oder <InlineMath math="(4,2)" /> führt, bleibt also erlaubt.
 
-# Wege über den Punkt P
+## Wege über den Punkt P
 
 Ein kürzester Weg von einem Punkt zu einem anderen besteht aus Schritten nach rechts und nach oben, und die Anzahl solcher Wege ist **die Anzahl der Möglichkeiten, die Plätze der Schritte nach oben zu wählen**. Jeder erste Teil passt zu jedem zweiten Teil, also multiplizierst du.
 
@@ -10,7 +24,7 @@ P\to B&:\ 4 \text{ rechts},\ 3 \text{ hoch},\quad \binom{7}{3}=35\\
 \text{über } P&:\ 3\cdot 35=105
 \end{aligned}" />
 
-# Wege über das gesperrte Stück
+## Wege über das gesperrte Stück
 
 Ein Weg benutzt das gesperrte Stück, wenn er von <InlineMath math="(3,2)" /> direkt nach <InlineMath math="(4,2)" /> geht. Teile so einen Weg in drei Abschnitte und **multipliziere die Anzahlen der einzelnen Abschnitte**.
 
@@ -47,6 +61,8 @@ Die Abbildung markiert die gesperrte Straße und einen Weg, der weiterhin erlaub
   }}
 />
 
+Der Weg in der Abbildung ist erlaubt, weil er bei <InlineMath math="(3,2)" /> nach oben geht. Verboten sind genau die Wege, die **an diesem Punkt nach rechts abbiegen**, und ihre Anzahl zählst du, indem du an beiden Enden der Sperrung teilst.
+
 <BlockMath math="\begin{aligned}
 A\to P&:\ 3\\
 P\to(3,2)&:\ 1 \text{ rechts},\ 1 \text{ hoch},\quad \binom{2}{1}=2\\
@@ -56,12 +72,28 @@ P\to(3,2)&:\ 1 \text{ rechts},\ 1 \text{ hoch},\quad \binom{2}{1}=2\\
 
 Erlaubt sind also <InlineMath math="105-36=69" /> Wege.
 
-# Probe auf einem anderen Weg
+## Probe auf einem anderen Weg
 
-Teile die Wege über <InlineMath math="P" /> danach ein, ob sie durch <InlineMath math="(3,2)" /> führen. Durch <InlineMath math="(3,2)" /> führen <InlineMath math="3\cdot 2\cdot\binom{5}{2}=60" /> Wege, also meiden <InlineMath math="105-60=45" /> Wege diesen Punkt, und die sind alle erlaubt. Von <InlineMath math="(3,2)" /> aus **muss ein erlaubter Weg zuerst nach <InlineMath math="(3,3)" /> hoch**, dann gibt es <InlineMath math="\binom{4}{1}=4" /> Wege bis <InlineMath math="B" />, also <InlineMath math="3\cdot 2\cdot 4=24" /> erlaubte Wege durch <InlineMath math="(3,2)" />. Zusammen sind das <InlineMath math="45+24=69" />, wie oben.
+Teile die Wege über <InlineMath math="P" /> danach ein, ob sie durch <InlineMath math="(3,2)" /> führen. Ein Weg, der diesen Punkt meidet, ist immer erlaubt. Ein Weg durch ihn ist nur erlaubt, wenn er **zuerst nach <InlineMath math="(3,3)" /> hochgeht** und dann auf <InlineMath math="\binom{4}{1}=4" /> Arten nach <InlineMath math="B" /> kommt.
 
-# Die anderen Antworten prüfen
+<BlockMath math="\begin{aligned}
+\text{durch } (3,2)&:\ 3\cdot 2\cdot\binom{5}{2}=60\\
+\text{ohne } (3,2)&:\ 105-60=45\\
+\text{durch } (3,2) \text{, dann hoch}&:\ 3\cdot 2\cdot\binom{4}{1}=24\\
+\text{erlaubt}&:\ 45+24=69
+\end{aligned}" />
 
-Die Antwort <InlineMath math="105" /> **übersieht die Sperrung**. Die Antwort <InlineMath math="36" /> bleibt bei der Zahl der Wege stehen, die wegfallen. Die Antwort <InlineMath math="45" /> entsteht, wenn auch die Kreuzung <InlineMath math="(3,2)" /> als gesperrt gilt, oder wenn alle <InlineMath math="10\cdot 6=60" /> Wege ab <InlineMath math="A" /> über das gesperrte Stück abgezogen werden, auch die, die nicht über <InlineMath math="P" /> führen. Die Antwort <InlineMath math="51" /> entsteht, wenn die Kreuzung <InlineMath math="(4,2)" /> als gesperrt gilt, sodass <InlineMath math="3\cdot 3\cdot 6=54" /> Wege wegfallen.
+Das Ergebnis stimmt mit oben überein.
 
-Der Kurier kann also aus <InlineMath math="69" /> verschiedenen kürzesten Wegen wählen.
+## Die anderen Antworten prüfen
+
+Die falschen Antworten entstehen, wenn du das Abziehen vergisst, zu früh aufhörst oder mehr als ein Straßenstück sperrst.
+
+- Die Antwort <InlineMath math="105" /> **übersieht die Sperrung**.
+- Die Antwort <InlineMath math="36" /> bleibt bei der Zahl der Wege stehen, die wegfallen.
+- Die Antwort <InlineMath math="45" /> entsteht, wenn auch die Kreuzung <InlineMath math="(3,2)" /> als gesperrt gilt, oder wenn alle <InlineMath math="10\cdot 6=60" /> Wege ab <InlineMath math="A" /> über das gesperrte Stück abgezogen werden, auch die, die nicht über <InlineMath math="P" /> führen.
+- Die Antwort <InlineMath math="51" /> entsteht, wenn die Kreuzung <InlineMath math="(4,2)" /> als gesperrt gilt, sodass <InlineMath math="54" /> Wege wegfallen.
+
+# Antwort
+
+**Der Kurier kann aus <InlineMath math="69" /> verschiedenen kürzesten Wegen wählen, die über <InlineMath math="P" /> führen und die gesperrte Straße nicht benutzen**.

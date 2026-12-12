@@ -1,6 +1,18 @@
+# Diketahui
+
+Segi empat <InlineMath math="ABCD" /> terletak pada lingkaran, dan **diagonal <InlineMath math="AC" /> dan <InlineMath math="BD" /> saling tegak lurus** di titik <InlineMath math="P" />. Panjang yang diketahui adalah <InlineMath math="AC=11\text{ cm}" />, <InlineMath math="AP=3\text{ cm}" />, dan <InlineMath math="BP=4\text{ cm}" />, sedangkan **<InlineMath math="PD" /> belum diketahui**.
+
+# Ditanyakan
+
+Panjang jari-jari lingkaran yang melalui keempat titik sudut itu.
+
+# Penyelesaian
+
+> Diagonal sepanjang <InlineMath math="11\text{ cm}" /> belum tentu diameter. Pusat lingkaran hanya bisa dipastikan dari perpotongan garis sumbu dua tali busur.
+
 Jari-jari baru bisa dihitung setelah kamu tahu letak pusat lingkaran, dan letak pusat bergantung pada keempat potongan diagonal. Rencananya: **lengkapi potongan diagonal dengan teorema tali busur berpotongan**, cari pusat lingkaran dengan garis sumbu tali busur, lalu hitung jaraknya ke salah satu titik sudut.
 
-# Melengkapi potongan diagonal
+## Melengkapi potongan diagonal
 
 Dari <InlineMath math="AC=11\text{ cm}" /> dan <InlineMath math="AP=3\text{ cm}" /> diperoleh <InlineMath math="PC=8\text{ cm}" />. Untuk <InlineMath math="PD" />, pakai **teorema dua tali busur yang berpotongan**: hasil kali potongan pada satu tali busur sama dengan hasil kali potongan pada tali busur lainnya. Teorema ini berlaku karena segitiga <InlineMath math="APB" /> dan <InlineMath math="DPC" /> sebangun, sebab sudut keliling yang menghadap busur yang sama besarnya sama.
 
@@ -10,9 +22,9 @@ AP\cdot PC&=BP\cdot PD\\
 PD&=6\text{ cm}
 \end{aligned}" />
 
-Jadi <InlineMath math="BD=4+6=10\text{ cm}" />.
+Jadi <InlineMath math="BD=10\text{ cm}" />.
 
-# Menentukan letak pusat lingkaran
+## Menentukan letak pusat lingkaran
 
 Pasang sumbu koordinat dengan <InlineMath math="P" /> sebagai titik asal, <InlineMath math="AC" /> pada sumbu <InlineMath math="x" />, dan <InlineMath math="BD" /> pada sumbu <InlineMath math="y" />. Ini boleh karena kedua diagonal saling tegak lurus. Titik-titiknya menjadi <InlineMath math="A(-3,0)" />, <InlineMath math="C(8,0)" />, <InlineMath math="B(0,4)" />, dan <InlineMath math="D(0,-6)" />.
 
@@ -44,9 +56,10 @@ Gambar berikut memperlihatkan letak pusat itu. Kedua garis putus adalah sumbu ta
     view: { kind: "fit", padding: 0.04 },
     objects: [
       { id: "circle", kind: "circle", appearance: "reference", center: { x: 5 / 2, y: -1 }, radius: Math.sqrt(125) / 2 },
+      { id: "quad", kind: "polygon", appearance: "primary", vertices: [{ x: -3, y: 0 }, { x: 0, y: 4 }, { x: 8, y: 0 }, { x: 0, y: -6 }] },
       { id: "bisector-ac", kind: "line", appearance: "construction", through: [{ x: 5 / 2, y: 0 }, { x: 5 / 2, y: 1 }] },
       { id: "bisector-bd", kind: "line", appearance: "construction", through: [{ x: 0, y: -1 }, { x: 1, y: -1 }] },
-      { id: "diagonal-ac", kind: "segment", appearance: "primary", from: { x: -3, y: 0 }, to: { x: 8, y: 0 } },
+      { id: "diagonal-ac", kind: "segment", appearance: "secondary", from: { x: -3, y: 0 }, to: { x: 8, y: 0 } },
       { id: "diagonal-bd", kind: "segment", appearance: "secondary", from: { x: 0, y: 4 }, to: { x: 0, y: -6 } },
       { id: "radius", kind: "segment", appearance: "answer", from: { x: 5 / 2, y: -1 }, to: { x: -3, y: 0 } },
       { id: "point-p", kind: "point", appearance: "reference", at: { x: 0, y: 0 } },
@@ -63,7 +76,9 @@ Gambar berikut memperlihatkan letak pusat itu. Kedua garis putus adalah sumbu ta
   }}
 />
 
-# Menghitung jari-jari
+Gambar ini dimulai dari segi empat pada soal, lalu menambahkan kedua garis sumbu. **Ruas berwarna jawaban dari <InlineMath math="O" /> ke <InlineMath math="A" /> adalah jari-jari yang dicari**, dan ruas itu miring karena <InlineMath math="O" /> tidak terletak pada <InlineMath math="AC" />.
+
+## Menghitung jari-jari
 
 Jari-jari adalah **jarak dari pusat ke titik sudut mana pun**, karena semua titik sudut terletak pada lingkaran. Pakai teorema Pythagoras untuk <InlineMath math="OA" />.
 
@@ -72,13 +87,20 @@ R^2&=\left(\tfrac52+3\right)^2+(-1-0)^2=\tfrac{121}{4}+\tfrac44=\tfrac{125}{4}\\
 R&=\frac{\sqrt{125}}{2}=\frac{5\sqrt5}{2}
 \end{aligned}" />
 
-Pemeriksaan: jarak ke <InlineMath math="B" /> juga sama, karena <InlineMath math="OB^2=\left(\tfrac52\right)^2+(-1-4)^2=\tfrac{25}{4}+25=\tfrac{125}{4}" />. Rumus khusus untuk diagonal yang tegak lurus juga cocok: <InlineMath math="AP^2+BP^2+CP^2+DP^2=9+16+64+36=125=4R^2" />.
+Pemeriksaan: jarak ke <InlineMath math="B" /> juga sama, dan rumus khusus untuk diagonal yang tegak lurus juga cocok.
 
-# Pilihan yang keliru
+<BlockMath math="\begin{aligned}
+OB^2&=\left(\tfrac52\right)^2+(-1-4)^2=\tfrac{25}{4}+25=\tfrac{125}{4}\\
+AP^2+BP^2+CP^2+DP^2&=9+16+64+36=125=4R^2
+\end{aligned}" />
+
+## Pilihan yang keliru
 
 - <InlineMath math="\frac{11}{2}\text{ cm}" /> muncul jika diagonal <InlineMath math="AC" /> **dianggap diameter**, padahal pusatnya berjarak <InlineMath math="1\text{ cm}" /> dari garis <InlineMath math="AC" />.
-- <InlineMath math="\frac{\sqrt{221}}{2}\text{ cm}" /> muncul jika kedua diagonal dianggap sisi siku-siku sebuah segitiga yang sisi miringnya diameter, yaitu <InlineMath math="(2R)^2=11^2+10^2" />.
-- <InlineMath math="\frac{5\sqrt{10}}{2}\text{ cm}" /> muncul jika jumlah keempat kuadrat potongan disamakan dengan <InlineMath math="2R^2" />, bukan <InlineMath math="4R^2" />.
+- <InlineMath math="\tfrac{\sqrt{221}}{2}\text{ cm}" /> muncul jika kedua diagonal dianggap sisi siku-siku sebuah segitiga yang sisi miringnya diameter, yaitu <InlineMath math="(2R)^2=11^2+10^2" />.
+- <InlineMath math="\tfrac{5\sqrt{10}}{2}\text{ cm}" /> muncul jika jumlah keempat kuadrat potongan disamakan dengan <InlineMath math="2R^2" />, bukan <InlineMath math="4R^2" />.
 - <InlineMath math="5\sqrt5\text{ cm}" /> muncul jika jumlah keempat kuadrat potongan, yaitu <InlineMath math="125" />, langsung dianggap <InlineMath math="R^2" />.
 
-Jadi, panjang jari-jari lingkaran itu adalah <InlineMath math="\frac{5\sqrt5}{2}\text{ cm}" />.
+# Jawaban
+
+**Jari-jari lingkaran luar segi empat <InlineMath math="ABCD" /> adalah <InlineMath math="\tfrac{5\sqrt5}{2}\text{ cm}" />**.

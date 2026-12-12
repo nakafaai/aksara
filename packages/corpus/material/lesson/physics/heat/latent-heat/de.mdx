@@ -1,0 +1,75 @@
+export const metadata = {
+  title: "Latente Wärme und Phasenübergänge",
+  description:
+    "Schmelzen, Sieden, Kondensieren und Erstarren im Teilchenmodell, spezifische latente Wärme an einer Erwärmungskurve und der Unterschied zwischen Verdunsten und Sieden.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wärme",
+};
+
+## Aggregatzustände wechseln
+
+Eis schmilzt im Getränk, Wasser siedet im Kessel, und Dampf kondensiert an einer kalten Fensterscheibe. Jedes Mal handelt es sich um einen **Phasenübergang**, bei dem sich die Teilchen neu anordnen, ohne dass sich der Stoff selbst ändert.
+
+Beim Schmelzen gewinnen die Teilchen eines Festkörpers genug Energie, um ihre festen Plätze zu verlassen und aneinander vorbeizugleiten. Beim Sieden verlassen Teilchen die Flüssigkeit vollständig und verteilen sich als Gas. Kondensieren und Erstarren laufen dieselben Schritte rückwärts ab, und die Teilchen geben diese Energie wieder ab.
+
+Reines Wasser schmilzt bei <InlineMath math="0^\circ\text{C}" /> und siedet bei <InlineMath math="100^\circ\text{C}" /> unter Normaldruck.
+
+## Spezifische latente Wärme
+
+Beim Schmelzen oder Sieden steigt die Thermometeranzeige nicht weiter, obwohl der Heizer weiterläuft. Die gesamte zugeführte Energie löst Bindungen zwischen den Teilchen als **latente Wärme**, also darfst du auf einem flachen Plateau niemals <InlineMath math="Q = mc\Delta\theta" /> verwenden.
+
+<BlockMath math="Q = m \cdot l" />
+
+> Beim Schmelzen oder Sieden reiner Stoffe bricht zugeführte Wärme Bindungen zwischen Teilchen auf, statt ihre mittlere Bewegungsenergie zu steigern.
+
+### Schmelzen und Verdampfen
+
+Die **spezifische Schmelzwärme** ist die Energie, die <InlineMath math="1\text{ kg}" /> eines Festkörpers am Schmelzpunkt schmilzt, bei Eis etwa <InlineMath math="3{,}34 \cdot 10^{5}\text{ J kg}^{-1}" />. Die spezifische Verdampfungswärme gilt entsprechend für das Sieden, bei Wasser etwa <InlineMath math="2{,}26 \cdot 10^{6}\text{ J kg}^{-1}" />.
+
+Verdampfen braucht viel mehr Energie, weil sich die Teilchen vollständig trennen müssen. Deshalb sind Verbrühungen durch Dampf so gefährlich. Kondensieren <InlineMath math="0{,}010\text{ kg}" /> Dampf auf der Haut, wird diese Wärme frei, noch bevor das Wasser abkühlt.
+
+<BlockMath math="Q = 0{,}010 \cdot 2{,}26 \cdot 10^{6} = 2{,}26 \cdot 10^{4}\text{ J}" />
+
+Das ist fast neunmal so viel wie die <InlineMath math="2{.}650\text{ J}" />, die dasselbe Wasser beim Abkühlen von <InlineMath math="100^\circ\text{C}" /> auf <InlineMath math="37^\circ\text{C}" /> abgibt.
+
+### Das Schmelzplateau
+
+Beobachte einen Heizer mit konstanter Leistung, der <InlineMath math="0{,}20\text{ kg}" /> des festen Stoffes K bei <InlineMath math="80^\circ\text{C}" /> <InlineMath math="5{,}0\text{ Minuten}" /> lang schmilzt und die Flüssigkeit danach in <InlineMath math="2{,}0\text{ Minuten}" /> auf <InlineMath math="100^\circ\text{C}" /> erwärmt. Der **flache Abschnitt** der Kurve zeigt das Schmelzen.
+
+<HeatingCurveLab
+  title={<>Schmelzplateau und Flüssigkeitserwärmung von Stoff K</>}
+  description={
+    <>
+      Bestimme zuerst die Heizleistung aus dem ansteigenden Flüssigkeitsstück
+      und nutze dieselbe Leistung über das fünfminütige Schmelzplateau.
+    </>
+  }
+  labels={{
+    latent: <>Spezifische Schmelzwärme</>,
+    power: <>Heizleistung</>,
+    viewLabel: "Becherglas mit Tauchsieder beim Schmelzen von Stoff K samt Erwärmungskurve",
+  }}
+  finalTemperature={100}
+  liquidHeat={2000}
+  mass={0.2}
+  meltMinutes={5}
+  meltingPoint={80}
+  warmMinutes={2}
+/>
+
+Beim Erwärmen nimmt die flüssige Probe K <InlineMath math="8{.}000\text{ J}" /> in <InlineMath math="120\text{ s}" /> auf, das ergibt <InlineMath math="66{,}7\text{ W}" />. In <InlineMath math="300\text{ s}" /> Schmelzen liefert derselbe Heizer <InlineMath math="20{.}000\text{ J}" />, also beträgt die spezifische Schmelzwärme von K <InlineMath math="1{,}0 \cdot 10^5\text{ J kg}^{-1}" />.
+
+## Verdunsten kühlt
+
+Eine Flüssigkeit kann auch unterhalb ihres Siedepunkts zu Gas werden. Beim **Verdunsten** entweichen die energiereichsten Teilchen nahe der Oberfläche in die Luft. Die zurückbleibenden Teilchen haben im Mittel weniger Bewegungsenergie, deshalb kühlt die Flüssigkeit ab.
+
+So kühlt Schweiß deine Haut, und ein nasses Tuch um einen Tonkrug hält Trinkwasser kühl. Verdunsten geht schneller, wenn die Flüssigkeit wärmer ist, ihre Oberfläche größer ist und Wind die entwichenen Teilchen fortträgt.
+
+Deshalb frierst du auch, wenn du an einem windigen Tag aus dem Schwimmbecken steigst. Der Wind beschleunigt das Verdunsten auf deiner nassen Haut, und das entweichende Wasser trägt Energie von deinem Körper fort.
+
+## Sieden oder Verdunsten
+
+Beide Vorgänge verwandeln eine Flüssigkeit in Gas, unterscheiden sich aber in drei Punkten. **Sieden** geschieht nur am Siedepunkt, in der ganzen Flüssigkeit und mit Dampfblasen, die sich im Inneren bilden. Verdunsten geschieht bei jeder Temperatur, nur an der Oberfläche und ohne Blasen.
+
+Ein Heizer muss ständig Energie liefern, damit das Sieden weitergeht. Verdunsten holt sich seine Energie aus der Flüssigkeit und ihrer Umgebung, und genau deshalb kühlt es beide ab.

@@ -1,38 +1,67 @@
-# Jede Verbindung der Reihe nach benennen, dann das Brom zählen
+# Gegeben
 
-X ist Propan-1-ol. Über heißem Porzellan verliert es ein Wassermolekül, und die Doppelbindung bildet sich zwischen dem Endkohlenstoff und seinem Nachbarn, also ist Y Propen. **Brom lagert sich an diese Doppelbindung an**, je ein Bromatom an jedes ihrer zwei Kohlenstoffatome.
+**<InlineMath math="6{,}00\text{ g}" /> Ethansäure** und **<InlineMath math="2{,}30\text{ g}" /> Ethanol** werden mit einigen Tropfen konzentrierter Schwefelsäure erhitzt. Die Veresterung ist umkehrbar, und die **Ausbeute an Ester beträgt <InlineMath math="70{,}0\%" />** der größten Menge, die der limitierende Reaktionspartner liefern könnte. Es gilt H <InlineMath math="=1" />, C <InlineMath math="=12" />, O <InlineMath math="=16" /> und die Avogadro-Konstante <InlineMath math="6{,}02\times10^{23}\text{ mol}^{-1}" />.
 
-Dreh beide Moleküle im Labor: Die Doppelbindung von Propen liegt zwischen Kohlenstoff <InlineMath math="1" /> und Kohlenstoff <InlineMath math="2" />, genau dort, wo die Hydroxygruppe und ein Wasserstoffatom abgegangen sind.
+# Gesucht
 
-<MoleculeShapeLab
-  title={<>Von Propan-1-ol zu Propen</>}
-  description={<>Propan-1-ol trägt seine Hydroxygruppe an Kohlenstoff <InlineMath math="1" />. Propen hat seine Doppelbindung zwischen Kohlenstoff <InlineMath math="1" /> und Kohlenstoff <InlineMath math="2" />, wo sich die Bromatome anlagern.</>}
-  molecules={[
-    { id: "propanol", name: "Propan-1-ol" },
-    { id: "propene", name: "Propen" },
+Die Masse des gebildeten Ethylethanoats, die Masse der übrigen Ethansäure und die Zahl der gebildeten Wassermoleküle.
+
+# Lösung
+
+Stell dir Tanzpaare auf einem Fest vor. Bei hundert Leuten der einen Gruppe und fünfzig der anderen entstehen höchstens fünfzig Paare. Hier betreten nur siebzig Prozent dieser Paare wirklich die Tanzfläche, also **gilt die Ausbeute für die Paare, und jeder Partner verliert nur, was sich wirklich gepaart hat**.
+
+> Die prozentuale Ausbeute verkleinert das Produkt und die verbrauchten Edukte um denselben Faktor, also ziehst du von jedem Edukt nur die Menge ab, die tatsächlich reagiert hat.
+
+Vergleich im Diagramm unten die drei Balken für jeden Stoff. Schau, wie die tatsächliche Ausbeute zwischen dem Anfang und der vollen Ausbeute liegt.
+
+<Chart
+  title={<>Stoffmengen im Kolben vorher und nachher</>}
+  description={<>Bei voller Ausbeute wäre das Ethanol weg. Bei der echten Ausbeute bleibt von beiden Edukten etwas übrig.</>}
+  bars="apart"
+  categories={["Essigsäure", "Ethanol", "Ethylethanoat", "Wasser"]}
+  series={[
+    { label: "Am Anfang", mark: "bar", values: [100.0, 50.0, 0.0, 0.0] },
+    { label: "Volle Ausbeute", mark: "bar", values: [50.0, 0.0, 50.0, 50.0] },
+    { label: "Echte Ausbeute", mark: "bar", values: [65.0, 15.0, 35.0, 35.0] },
   ]}
-  labels={{
-    atoms: <>Atome</>,
-    choose: "Molekül wählen",
-    fill: <>Kalottenmodell</>,
-    formula: <>Formel</>,
-    mass: <>Relative Molekülmasse</>,
-    shape: <>Bindungswinkel</>,
-    view: "Propan-1-ol und Propen",
-  }}
+  valueLabel="Stoffmenge (mmol)"
 />
 
+Das Diagramm zeigt, dass bei der tatsächlichen Ausbeute **kein Edukt auf null fällt**: <InlineMath math="65{,}0\text{ mmol}" /> Säure und <InlineMath math="15{,}0\text{ mmol}" /> Ethanol bleiben im Kolben, neben je <InlineMath math="35{,}0\text{ mmol}" /> Ester und Wasser.
+
+## Welcher Partner die Obergrenze setzt
+
+Säure und Ethanol reagieren eins zu eins, also ist die kleinere Stoffmenge, **das Ethanol, der limitierende Reaktionspartner**:
+
 <BlockMath math="\begin{aligned}
-\text{CH}_3\text{CH}_2\text{CH}_2\text{OH}&\rightarrow\text{CH}_3\text{CH{=}CH}_2+\text{H}_2\text{O}\\
-\text{CH}_3\text{CH{=}CH}_2+\text{Br}_2&\rightarrow\text{CH}_3\text{CHBrCH}_2\text{Br}\\
-M_r(\text{C}_3\text{H}_6\text{Br}_2)&=3(12)+6(1)+2(80)=202\\
-\%\,\text{Br}&=\frac{160}{202}\times100\%=79{,}2\%
+n(\text{CH}_3\text{COOH})&=\frac{6{,}00}{60}=0{,}100\text{ mol}\\
+n(\text{C}_2\text{H}_5\text{OH})&=\frac{2{,}30}{46}=0{,}0500\text{ mol}\\
+n(\text{Ester})_{\max}&=0{,}0500\text{ mol}
 \end{aligned}" />
 
-Z ist also 1,2-Dibrompropan, mit <InlineMath math="79{,}2\%" /> Brom nach Masse.
+## Die Ausbeute kürzt jedes Produkt gleich
 
-# Warum die anderen Antworten falsch sind
+Der Kolben bleibt bei <InlineMath math="70{,}0\%" /> dieser Obergrenze stehen. **Wasser entsteht Molekül für Molekül mit dem Ester**, also sind beide <InlineMath math="0{,}0350\text{ mol}" />, und der Ester hat <InlineMath math="M_r=88" />:
 
-- 1-Brompropan mit <InlineMath math="65{,}0\%" /> behandelt Schritt 2 als Substitution, ein Wasserstoff gegen ein Brom. **Ein Alken nimmt das ganze Brommolekül durch Addition auf**.
-- 1,3-Dibrompropan setzt das Brom an beide Endkohlenstoffe, doch die zwei Atome lagern sich an die beiden Kohlenstoffatome der Doppelbindung an, Kohlenstoff <InlineMath math="1" /> und Kohlenstoff <InlineMath math="2" />.
-- <InlineMath math="39{,}6\%" /> zählt nur ein Bromatom, <InlineMath math="\tfrac{80}{202}" />, in einem Produkt, das zwei enthält.
+<BlockMath math="\begin{aligned}
+n(\text{Ester})&=0{,}700\times0{,}0500=0{,}0350\text{ mol},\quad m=0{,}0350\times88=3{,}08\text{ g}\\
+N(\text{H}_2\text{O})&=0{,}0350\times6{,}02\times10^{23}=2{,}11\times10^{22}
+\end{aligned}" />
+
+## Säure im Kolben
+
+Verbraucht wird nur die Säure, die ein Ethanolmolekül getroffen hat, also **sind <InlineMath math="0{,}0350\text{ mol}" /> Säure weg**, und der Rest bleibt:
+
+<BlockMath math="m(\text{CH}_3\text{COOH})_{\text{Rest}}=(0{,}100-0{,}0350)\times60=3{,}90\text{ g}" />
+
+Das Ethanol, das nicht reagiert hat, hat keine Säure mitgenommen, deshalb bleiben auch <InlineMath math="0{,}0150\text{ mol}" /> Ethanol neben der Säure übrig.
+
+## Wo die Ausbeute verloren geht
+
+- <InlineMath math="4{,}40\text{ g}" /> Ester, <InlineMath math="3{,}00\text{ g}" /> Säure und <InlineMath math="3{,}01\times10^{22}" /> Wassermoleküle beschreiben **eine vollständig abgelaufene Reaktion** und übergehen die Ausbeute von <InlineMath math="70{,}0\%" />.
+- <InlineMath math="6{,}16\text{ g}" /> Ester nimmt die Säure als limitierend, was mehr Ester ergibt, als das Ethanol Ketten hat.
+- <InlineMath math="3{,}00\text{ g}" /> Säure neben <InlineMath math="3{,}08\text{ g}" /> Ester zieht Säure für alle <InlineMath math="0{,}0500\text{ mol}" /> Ethanol ab und hebt damit die gerade angewandte Ausbeute wieder auf.
+
+# Antwort
+
+Der Kolben liefert **<InlineMath math="3{,}08\text{ g}" /> Ethylethanoat**, **<InlineMath math="3{,}90\text{ g}" /> Ethansäure** bleiben übrig, und **<InlineMath math="2{,}11\times10^{22}" /> Wassermoleküle** entstehen.

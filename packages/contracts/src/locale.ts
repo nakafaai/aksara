@@ -55,13 +55,16 @@ const canonicalLanguageTag = Option.liftThrowable((tag: string) =>
  * Intl rewrites names that form, so the author can correct it.
  */
 function contentLanguageIssue(tag: string) {
-  return Option.match(Option.flatMap(canonicalLanguageTag(tag), Arr.head), {
-    onNone: () => "Expected a well-formed BCP 47 language tag.",
-    onSome: (canonical) =>
-      canonical === tag
-        ? undefined
-        : `Expected the canonical language tag "${canonical}".`,
-  });
+  return canonicalLanguageTag(tag).pipe(
+    Option.flatMap(Arr.head),
+    Option.match({
+      onNone: () => "Expected a well-formed BCP 47 language tag.",
+      onSome: (canonical) =>
+        canonical === tag
+          ? undefined
+          : `Expected the canonical language tag "${canonical}".`,
+    })
+  );
 }
 
 /**

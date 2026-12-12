@@ -1,10 +1,22 @@
+# Gegeben
+
+An einem Treffen nehmen Ani und <InlineMath math="6" /> weitere Personen teil. **Jedes Paar gibt sich höchstens einmal die Hand**, und niemand gibt sich selbst die Hand. Ani fragt die sechs anderen nach der Zahl ihrer Händedrücke, und **alle sechs Antworten sind verschieden**.
+
+# Gesucht
+
+Die Anzahl der Personen, die Ani die Hand gegeben haben.
+
+# Lösung
+
+> Jemand, der allen die Hand gegeben hat, und jemand, der niemandem die Hand gegeben hat, können nicht gleichzeitig da sein, und diese Beobachtung erzwingt das ganze Muster der Händedrücke.
+
 Jede Person im Raum kann höchstens <InlineMath math="6" /> anderen die Hand geben, also ist jede Antwort eine der Zahlen <InlineMath math="0" /> bis <InlineMath math="6" />. Der Plan: Bestimme zuerst, welche Antworten vorkommen können, und **stell dann die Person mit der größten Antwort der Person mit der kleinsten Antwort gegenüber**, bis Anis Handschläge sichtbar werden.
 
-# Die möglichen Antworten
+## Die möglichen Antworten
 
 Es gibt <InlineMath math="7" /> Werte von <InlineMath math="0" /> bis <InlineMath math="6" /> und <InlineMath math="6" /> verschiedene Antworten. Die Antworten <InlineMath math="0" /> und <InlineMath math="6" /> können nicht zusammen vorkommen: Wer <InlineMath math="6" /> antwortet, hat allen die Hand gegeben, auch der Person, die behauptet, niemandem die Hand gegeben zu haben. Also **gibt es zwei Fälle**: Die Antworten sind <InlineMath math="0" /> bis <InlineMath math="5" /> oder <InlineMath math="1" /> bis <InlineMath math="6" />. Nenne die Person mit der Antwort <InlineMath math="k" /> einfach <InlineMath math="P_k" />.
 
-# Der Fall mit den Antworten null bis fünf
+## Der Fall mit den Antworten null bis fünf
 
 Person <InlineMath math="P_5" /> hat <InlineMath math="P_0" /> nicht die Hand gegeben, also gehen alle <InlineMath math="5" /> Handschläge an alle anderen, Ani eingeschlossen. Damit ist <InlineMath math="P_1" /> mit <InlineMath math="P_5" /> schon voll. Person <InlineMath math="P_4" /> kann <InlineMath math="P_0" /> und <InlineMath math="P_1" /> nicht nutzen, also muss sie allen Übrigen die Hand geben. Derselbe Schritt wiederholt sich, bis jede Antwort erfüllt ist.
 
@@ -19,7 +31,7 @@ Person <InlineMath math="P_5" /> hat <InlineMath math="P_0" /> nicht die Hand ge
 
 **Jede Zeile ist durch die Zeilen davor erzwungen**, es gibt also keine andere Wahl. Ani hat <InlineMath math="P_5" />, <InlineMath math="P_4" /> und <InlineMath math="P_3" /> die Hand gegeben, also <InlineMath math="3" /> Personen.
 
-# Der Fall mit den Antworten eins bis sechs
+## Der Fall mit den Antworten eins bis sechs
 
 Jetzt hat <InlineMath math="P_6" /> allen die Hand gegeben, Ani eingeschlossen, also ist <InlineMath math="P_1" /> mit <InlineMath math="P_6" /> schon voll. Person <InlineMath math="P_5" /> kann <InlineMath math="P_1" /> nicht nutzen und gibt deshalb allen Übrigen die Hand. Das Muster setzt sich fort.
 
@@ -45,13 +57,21 @@ Das Diagramm zeigt, wie viele Hände jede Person im ersten Fall geschüttelt hat
   valueLabel="Händedrücke"
 />
 
-# Probe mit der Parität
+Vergleiche Anis Balken mit den sechs anderen. Die drei höchsten Balken, die von <InlineMath math="P_3" />, <InlineMath math="P_4" /> und <InlineMath math="P_5" />, gehören genau den Personen, die Ani die Hand gegeben haben, also **entspricht die Höhe von Anis Balken der Zahl der Personen mit großen Antworten**.
 
-Jeder Handschlag wird von <InlineMath math="2" /> Personen gezählt, also **muss die Summe aller Antworten gerade sein**. Der erste Fall ergibt <InlineMath math="0+1+2+3+4+5+3=18" />, der zweite <InlineMath math="1+2+3+4+5+6+3=24" />. Beide Summen sind gerade.
+## Probe mit der Parität
 
-# Warum die anderen Antworten falsch sind
+Jeder Handschlag wird von <InlineMath math="2" /> Personen gezählt, also **muss die Summe aller Antworten gerade sein**. Die Summen im ersten und im zweiten Fall lauten so.
+
+<BlockMath math="\begin{aligned}0+1+2+3+4+5+3&=18\\1+2+3+4+5+6+3&=24\end{aligned}" />
+
+Beide Summen sind gerade.
+
+## Warum die anderen Antworten falsch sind
 
 - <InlineMath math="0" /> und <InlineMath math="6" /> entstehen, wenn du annimmst, dass Ani den einen Wert hat, den sonst niemand benutzt. Die Parität schließt sie aus: <InlineMath math="15+6=21" /> und <InlineMath math="21+0=21" /> sind beide ungerade.
 - <InlineMath math="1" /> und <InlineMath math="5" /> bestehen den Paritätstest, weil sie ungerade sind, aber die Tabellen oben erzwingen genau <InlineMath math="3" /> Handschläge mit Ani. **Beim Paritätstest stehen zu bleiben reicht nicht**, um eine Zahl auszuwählen.
 
-Ani hat also <InlineMath math="3" /> Personen die Hand gegeben.
+# Antwort
+
+**Ani hat genau <InlineMath math="3" /> Personen die Hand gegeben**.

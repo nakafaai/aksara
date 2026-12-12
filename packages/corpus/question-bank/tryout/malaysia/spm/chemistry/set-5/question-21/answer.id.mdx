@@ -1,26 +1,58 @@
-# Kloridanya habis pada sepertiga jalan, dan anode beralih ke oksigen
+# Diketahui
 
-Larutan hanya berisi <InlineMath math="0{,}100\text{ mol}" /> ion klorida, cukup untuk <InlineMath math="0{,}10\text{ mol}" /> elektron. **Setelah klorida habis, ion hidroksida yang dilepaskan di anode**, dan tiap molekul oksigen memerlukan empat elektron, bukan dua. Di katode, hidrogen terbentuk terus-menerus. Ion natrium tetap bersama ion hidroksida yang tersisa.
+**<InlineMath math="20{,}0\text{ cm}^3" /> larutan natrium klorida pekat**, <InlineMath math="5{,}0\text{ mol dm}^{-3}" />, dielektrolisis dengan elektrode karbon sampai **<InlineMath math="0{,}30\text{ mol}" /> elektron** telah mengalir. Tidak ada gas yang larut, air selalu cukup, dan volume molar pada keadaan ruang adalah <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Chart
-  title={<>Gas dari elektrolisis</>}
-  description={<>Anode memberi <InlineMath math="0{,}050\text{ mol}" /> klorin, lalu <InlineMath math="0{,}050\text{ mol}" /> oksigen, dan katode <InlineMath math="0{,}15\text{ mol}" /> hidrogen.</>}
-  bars="apart"
-  categories={["Klorin", "Oksigen", "Hidrogen"]}
-  series={[
-    { label: "Jumlah zat", mark: "bar", values: [0.050, 0.050, 0.15] },
-  ]}
-  valueLabel="Jumlah zat (mol)"
-/>
+# Ditanyakan
+
+Volume total gas yang terkumpul di tiap elektrode dan jenis larutan yang tersisa di akhir.
+
+# Penyelesaian
+
+Bayangkan antrean di loket yang selalu melayani satu kelompok lebih dulu. Kelompok itu didahulukan, tetapi **begitu anggota terakhirnya pergi**, kelompok berikutnya yang dilayani. Di anode, ion klorida adalah kelompok pertama itu, dan dua puluh sentimeter kubik air garam hanya memuat sedikit ion klorida.
+
+> Ion yang didahulukan hanya dilepaskan selama ia masih ada di larutan, jadi hitung molnya sebelum kamu menghitung gas.
+
+## Klorida habis sebelum muatan habis
+
+Air garam itu memuat <InlineMath math="0{,}10\text{ mol}" /> ion klorida, dan **tiap molekul klorin butuh dua elektron**. Jadi, <InlineMath math="0{,}10\text{ mol}" /> elektron pertama menghabiskan seluruh klorida. Sisa <InlineMath math="0{,}20\text{ mol}" /> elektron tetap harus keluar di anode, maka ion hidroksida dari air dilepaskan dan oksigen terbentuk, empat elektron per molekul.
+
+Perhitungan di bawah mengikuti elektron melalui kedua tahap di anode, lalu ke katode, tempat hidrogen terbentuk sepanjang waktu.
 
 <BlockMath math="\begin{aligned}
-n(\text{Cl}^-)&=5{,}0\times0{,}0200=0{,}100\text{ mol}\Rightarrow0{,}050\text{ mol Cl}_2\ (0{,}10\text{ mol }e^-)\\
-4\text{OH}^-&\rightarrow\text{O}_2+2\text{H}_2\text{O}+4e^-:\ \tfrac{0{,}30-0{,}10}{4}=0{,}050\text{ mol O}_2\\
-V_{\text{anode}}&=(0{,}050+0{,}050)\times24=2{,}4\text{ dm}^3,\quad V_{\text{katode}}=\tfrac{0{,}30}{2}\times24=3{,}6\text{ dm}^3
+n(\text{Cl}^-)&=0{,}0200\times5{,}0=0{,}10\text{ mol}\ \Rightarrow\ V(\text{Cl}_2)=\tfrac{0{,}10}{2}\times24=1{,}2\text{ dm}^3\\
+V(\text{O}_2)&=\tfrac{0{,}30-0{,}10}{4}\times24=1{,}2\text{ dm}^3,\quad V(\text{H}_2)=\tfrac{0{,}30}{2}\times24=3{,}6\text{ dm}^3\\
+n(\text{OH}^-)&=0{,}30-0{,}20=0{,}10\text{ mol}=n(\text{Na}^+)
 \end{aligned}" />
 
-# Kenapa pilihan lain salah
+Anode mengumpulkan dua porsi <InlineMath math="1{,}2\text{ dm}^3" />, klorin dulu lalu oksigen, jadi **totalnya <InlineMath math="2{,}4\text{ dm}^3" />**. Katode mengumpulkan <InlineMath math="3{,}6\text{ dm}^3" /> hidrogen.
 
-- <InlineMath math="3{,}6\text{ dm}^3" /> di anode menganggap semua elektron menghasilkan klorin, padahal hanya ada <InlineMath math="0{,}100\text{ mol}" /> klorida.
-- <InlineMath math="1{,}2\text{ dm}^3" /> menghentikan gas anode saat klorida habis. **Arus terus mengalir dan melepaskan ion hidroksida**.
-- Ion hidrogen yang diambil di katode lebih banyak daripada ion hidroksida yang diambil di anode, jadi <InlineMath math="0{,}100\text{ mol}" /> ion hidroksida tetap dalam larutan bersama ion natrium.
+## Tekukan pada garis anode
+
+Grafik ini melacak gas di kedua elektrode selama muatan mengalir. Lihat garis anode di sekitar <InlineMath math="0{,}10\text{ mol}" /> elektron.
+
+<Chart
+  title={<>Gas yang terkumpul saat muatan mengalir</>}
+  description={<>Garis anode berbelok di <InlineMath math="0{,}10\text{ mol}" /> elektron, saat klorida habis dan oksigen, empat elektron per molekul, mengambil alih dengan laju separuhnya.</>}
+  categories={["0 mol", "0,05 mol", "0,1 mol", "0,15 mol", "0,2 mol", "0,25 mol", "0,3 mol"]}
+  series={[
+    { label: "Gas di anode", mark: "line", values: [0.0, 0.6, 1.2, 1.5, 1.8, 2.1, 2.4] },
+    { label: "Gas di katode", mark: "line", values: [0.0, 0.6, 1.2, 1.8, 2.4, 3.0, 3.6] },
+  ]}
+  valueLabel="Volume gas (dm³)"
+/>
+
+Garis anode menekuk di situ dan naik dengan **setengah kemiringan semula**, karena tiap molekul oksigen butuh elektron dua kali lebih banyak daripada molekul klorin. Garis katode tidak pernah menekuk, karena hidrogen terbentuk dengan laju yang sama sepanjang waktu.
+
+## Yang tersisa di gelas kimia
+
+Katode meninggalkan <InlineMath math="0{,}30\text{ mol}" /> ion hidroksida, dan tahap oksigen memakai <InlineMath math="0{,}20\text{ mol}" /> di antaranya. Tersisa <InlineMath math="0{,}10\text{ mol}" /> ion hidroksida bersama <InlineMath math="0{,}10\text{ mol}" /> ion natrium, yaitu **larutan natrium hidroksida**.
+
+## Baris yang salah menghitung klorida
+
+- Volume <InlineMath math="3{,}6\text{ dm}^3" /> di anode menganggap klorin terbentuk untuk seluruh muatan, dari larutan yang **tidak pernah memuat klorida sebanyak itu**.
+- Volume <InlineMath math="1{,}2\text{ dm}^3" /> di anode berhenti menghitung saat klorida habis dan mengabaikan oksigen dari sisa <InlineMath math="0{,}20\text{ mol}" /> elektron.
+- Larutan asam hanya menghitung tahap oksigen dan lupa bahwa katode membuat ion hidroksida lebih banyak.
+
+# Jawaban
+
+Anode mengumpulkan **<InlineMath math="2{,}4\text{ dm}^3" /> gas** dan katode **<InlineMath math="3{,}6\text{ dm}^3" /> hidrogen**, sedangkan larutan yang tersisa adalah **natrium hidroksida**.

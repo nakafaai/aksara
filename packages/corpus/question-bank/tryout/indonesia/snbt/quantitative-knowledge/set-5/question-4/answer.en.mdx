@@ -1,8 +1,24 @@
-The two sides of <InlineMath math="2^{x^2-1}=3^{x+1}" /> have different bases, so **you can't just set the exponents equal**. The plan: take the logarithm base <InlineMath math="2" /> of both sides to bring the exponents down, find every solution <InlineMath math="x" />, then work out <InlineMath math="2^x" /> for each one and add.
+# Given
 
-# Turning it into a quadratic equation
+The equation below sets two powers equal that have **different bases**, <InlineMath math="2" /> and <InlineMath math="3" />.
 
-The logarithm base <InlineMath math="2" /> of <InlineMath math="2^{x^2-1}" /> is <InlineMath math="x^2-1" />, and the logarithm of <InlineMath math="3^{x+1}" /> is <InlineMath math="(x+1)\cdot{}^{2}\log3" />. Notice that <InlineMath math="x^2-1=(x+1)(x-1)" /> shares a factor with the right side. **Don't divide both sides by <InlineMath math="x+1" />**, because that factor can be zero. Move everything to one side and factor instead.
+<BlockMath math="2^{x^2-1}=3^{x+1}" />
+
+Its solutions are taken over all real <InlineMath math="x" />, and for each solution you work out <InlineMath math="2^x" />.
+
+# Asked
+
+The sum of <InlineMath math="2^x" /> over all real solutions of the equation.
+
+# Solution
+
+> A factor that shows up on both sides, like <InlineMath math="x+1" /> here, gets moved across and factored out, because dividing by it quietly throws away the root that makes it zero.
+
+The two sides of the equation have different bases, so **you can't just set the exponents equal**. The plan: take the logarithm base <InlineMath math="2" /> of both sides to bring the exponents down, find every solution <InlineMath math="x" />, then work out <InlineMath math="2^x" /> for each one and add.
+
+## Turning it into a quadratic equation
+
+The logarithm base <InlineMath math="2" /> of <InlineMath math="2^{x^2-1}" /> is <InlineMath math="x^2-1" />, and the logarithm of <InlineMath math="3^{x+1}" /> is <InlineMath math="(x+1)\cdot{}^{2}\log3" />. Notice that <InlineMath math="x^2-1" /> can be written as <InlineMath math="(x+1)(x-1)" />, which shares a factor with the right side. **Don't divide both sides by <InlineMath math="x+1" />**, because that factor can be zero. Move everything to one side and factor instead.
 
 <BlockMath math="\begin{aligned}
 x^2-1&=(x+1)\cdot{}^{2}\log3\\
@@ -10,7 +26,7 @@ x^2-1&=(x+1)\cdot{}^{2}\log3\\
 (x+1)\left(x-1-{}^{2}\log3\right)&=0
 \end{aligned}" />
 
-So <InlineMath math="x=-1" /> or <InlineMath math="x=1+{}^{2}\log3" />. For <InlineMath math="x=-1" />, both sides equal <InlineMath math="2^0=3^0=1" />, so this root is valid.
+So <InlineMath math="x=-1" /> or <InlineMath math="x=1+{}^{2}\log3" />. For <InlineMath math="x=-1" />, the two sides are <InlineMath math="2^0=1" /> and <InlineMath math="3^0=1" />, so this root is valid.
 
 Graphing both sides after taking logarithms shows why there are two roots. The parabola <InlineMath math="y=x^2-1" /> and the line <InlineMath math="y=(x+1)\,{}^{2}\log3" /> **meet twice**, and one of the meetings is at <InlineMath math="x=-1" />, where both sides are zero. Dividing by <InlineMath math="x+1" /> throws that point away.
 
@@ -42,7 +58,9 @@ Graphing both sides after taking logarithms shows why there are two roots. The p
   }}
 />
 
-# Working out two to the power x
+The two answer points on the graph are the two solutions. The left point at <InlineMath math="x=-1" /> is just as valid as the right one, so **you work out <InlineMath math="2^x" /> for both roots**, not only for the root that survives a division.
+
+## Working out two to the power x
 
 For the second root, use the rule that **a base raised to a logarithm with that same base gives back the number inside the logarithm**, so <InlineMath math="2^{{}^{2}\log3}=3" />.
 
@@ -52,19 +70,25 @@ For the second root, use the rule that **a base raised to a logarithm with that 
 \tfrac12+6&=\tfrac{13}{2}
 \end{aligned}" />
 
-# Checking the second root
+## Checking the second root
 
-The second root satisfies <InlineMath math="2^{x-1}=2^{{}^{2}\log3}=3" />. Use that on the left side.
+The second root satisfies <InlineMath math="x-1={}^{2}\log3" />, so the following holds.
+
+<BlockMath math="2^{x-1}=2^{{}^{2}\log3}=3" />
+
+Use that on the left side.
 
 <BlockMath math="2^{x^2-1}=2^{(x-1)(x+1)}=\left(2^{x-1}\right)^{x+1}=3^{x+1}" />
 
 The left side matches the right side, so **both roots are valid and both go into the sum**.
 
-# Why the other options are wrong
+## Why the other options are wrong
 
 - <InlineMath math="6" /> comes from dividing both sides by <InlineMath math="x+1" />, which **loses the root <InlineMath math="x=-1" />**.
 - <InlineMath math="3" /> is <InlineMath math="2^{a+b}" /> for the sum of the roots <InlineMath math="a+b={}^{2}\log3" />, but <InlineMath math="2^a+2^b" /> isn't the same as <InlineMath math="2^{a+b}" />.
-- <InlineMath math="\tfrac92" /> comes from setting the exponents equal as if the bases matched: <InlineMath math="x^2-1=x+1" /> gives <InlineMath math="x=2" /> or <InlineMath math="x=-1" />, then <InlineMath math="4+\tfrac12" />.
+- <InlineMath math="\tfrac92" /> comes from setting the exponents equal as if the bases matched, so <InlineMath math="x^2-1" /> is set equal to <InlineMath math="x+1" />, which gives <InlineMath math="x=2" /> or <InlineMath math="x=-1" />, then <InlineMath math="4+\tfrac12" />.
 - <InlineMath math="\tfrac72" /> comes from forgetting the <InlineMath math="1" /> in the second root, which gives <InlineMath math="x={}^{2}\log3" /> and <InlineMath math="3+\tfrac12" />.
 
-So the sum of <InlineMath math="2^x" /> over all solutions of the equation is <InlineMath math="\tfrac{13}{2}" />.
+# Answer
+
+**The sum of <InlineMath math="2^x" /> over the two solutions <InlineMath math="x=-1" /> and <InlineMath math="x=1+{}^{2}\log3" /> is <InlineMath math="\tfrac{13}{2}" />**.

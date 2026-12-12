@@ -1,10 +1,24 @@
-# Alle Möglichkeiten zu ziehen
+# Gegeben
+
+Eine Schublade enthält <InlineMath math="5" /> Paar Socken, jedes Paar mit einem anderen Muster, also <InlineMath math="10" /> Socken. Rina zieht ohne hinzusehen **<InlineMath math="4" /> Socken gleichzeitig** und zufällig.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass unter den vier Socken mindestens ein Paar mit gleichem Muster ist.
+
+# Lösung
+
+> Wenn die Worte mindestens eins eine Aufgabe in viele Fälle zerlegen, zähle das Gegenereignis mit nur einem Fall und ziehe es von eins ab.
+
+Stell dir vor, du greifst im Dunkeln in die Schublade und ziehst vier Socken heraus. Manche Züge enthalten ein Paar, manche zwei Paare und manche gar kein Paar. **Der letzte Fall ist am leichtesten zu zählen, also fang dort an**.
+
+## Alle Möglichkeiten zu ziehen
 
 Die vier Socken werden gleichzeitig gezogen, die Reihenfolge spielt also keine Rolle. **Die Anzahl der Möglichkeiten, <InlineMath math="4" /> aus <InlineMath math="10" /> zu wählen**, ist:
 
 <BlockMath math="C(10,4)=\frac{10\cdot9\cdot8\cdot7}{4\cdot3\cdot2\cdot1}=210" />
 
-# Über das Gegenereignis
+## Über das Gegenereignis
 
 Mindestens ein Paar umfasst genau ein Paar und genau zwei Paare. Einfacher ist es, **das Gegenteil zu zählen**: gar kein Paar, also haben alle vier Socken verschiedene Muster.
 
@@ -26,15 +40,15 @@ Das Diagramm unten zeigt den Ablauf. **Alle Möglichkeiten zerfallen in zwei Gru
   C --> D["Wahrscheinlichkeit: 130/210 = 13/21"]`}
 />
 
-# Die gesuchte Wahrscheinlichkeit
+Das Diagramm zeigt, warum der Umweg schneller ist. **Sobald die Züge ohne Paar gezählt sind, bleiben automatisch alle Züge mit einem Paar übrig**, ob mit einem oder zwei Paaren, ohne dass du sie einzeln zählen musst.
+
+## Die gesuchte Wahrscheinlichkeit
 
 **Ziehe von eins ab**:
 
 <BlockMath math="P(\text{mindestens ein Paar})=1-\frac{8}{21}=\frac{13}{21}" />
 
-Die Wahrscheinlichkeit ist also <InlineMath math="\frac{13}{21}" />.
-
-# Warum die anderen Antworten falsch sind
+## Fallen durch zu frühes Aufhören oder doppeltes Zählen
 
 Jede falsche Antwort **hört zu früh auf oder zählt etwas doppelt**.
 
@@ -42,3 +56,7 @@ Jede falsche Antwort **hört zu früh auf oder zählt etwas doppelt**.
 - <InlineMath math="\frac47" /> zählt nur genau ein Paar, also <InlineMath math="120" /> Möglichkeiten, und vergisst die <InlineMath math="10" /> Möglichkeiten mit zwei Paaren.
 - <InlineMath math="\frac23" /> wählt ein Paar und dann zwei beliebige der übrigen <InlineMath math="8" /> Socken, also <InlineMath math="5\cdot28=140" />. Ziehungen mit zwei Paaren werden dabei doppelt gezählt.
 - <InlineMath math="\frac{41}{42}" /> vergisst, dass jedes gewählte Muster zwei Socken zur Auswahl hat, und zählt deshalb nur <InlineMath math="5" /> Möglichkeiten ohne Paar.
+
+# Antwort
+
+**Die Wahrscheinlichkeit beträgt <InlineMath math="\frac{13}{21}" />**, also <InlineMath math="130" /> der <InlineMath math="210" /> Züge, die mindestens ein Paar enthalten.

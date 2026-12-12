@@ -1,12 +1,22 @@
-Kamu mencari urutan tiga kegiatan yang membuat baterai pukul 16.30 paling tinggi. Rencananya: pahami dulu **kapan pemakaian paling hemat dan kapan pengisian paling cepat**, hitung urutan terbaik, lalu bandingkan dengan semua urutan lain.
+# Diketahui
 
-# Mengapa urutan berpengaruh
+Pukul 13.00 baterai ponsel Nara **<InlineMath math="22\%" />**. Hingga pukul 16.30 ia akan bermain gim <InlineMath math="1" /> jam (laju penuh <InlineMath math="30\%" /> per jam), membaca <InlineMath math="1" /> jam (laju penuh <InlineMath math="10\%" /> per jam), dan mengisi daya <InlineMath math="1{,}5" /> jam tanpa dipakai (siaga <InlineMath math="4\%" /> per jam, pengisi daya <InlineMath math="40\%" /> per jam di bawah <InlineMath math="80\%" />). **Mode hemat daya memotong laju gim dan membaca menjadi setengahnya** saat baterai <InlineMath math="20\%" /> atau kurang.
+
+# Ditanyakan
+
+Berapa persen baterai tertinggi yang bisa dicapai Nara pada pukul 16.30 dengan memilih urutan ketiga blok kegiatan itu?
+
+# Penyelesaian
+
+> Taruh pemakaian baterai sebelum pengisian daya agar gim dan membaca berjalan lebih lama dalam mode hemat daya di bawah <InlineMath math="20\%" />, selama baterai tidak menyentuh nol di tengah jalan.
+
+## Mengapa urutan berpengaruh
 
 Dua aturan membuat urutan penting. Pertama, **mode hemat daya memotong laju gim dan membaca menjadi setengahnya**, tetapi hanya saat baterai <InlineMath math="20\%" /> atau kurang. Jadi, gim dan membaca lebih murah kalau dikerjakan saat baterai sudah rendah. Kedua, pengisi daya menambah <InlineMath math="40\%" /> per jam hanya selama baterai di bawah <InlineMath math="80\%" />, jadi pengisian paling cepat saat baterai rendah.
 
 Kedua aturan itu menunjuk ke arah yang sama: **habiskan baterai dulu, isi daya paling akhir**. Kamu tetap perlu memeriksa bahwa ponsel tidak mati di tengah jalan.
 
-# Gim dan membaca lebih dulu
+## Gim dan membaca lebih dulu
 
 Mulai dengan gim. Baterai turun dari <InlineMath math="22\%" /> ke <InlineMath math="20\%" /> dengan laju penuh <InlineMath math="30\%" /> per jam. Begitu baterai <InlineMath math="20\%" />, **mode hemat daya menyala dan laju gim menjadi <InlineMath math="15\%" /> per jam**. Misalkan <InlineMath math="t" /> adalah waktu sampai baterai <InlineMath math="20\%" />.
 
@@ -17,7 +27,7 @@ t &= \frac{22-20}{30}\text{ jam}=\frac{1}{15}\text{ jam}=4\text{ menit} \\
 
 Membaca berlangsung seluruhnya dalam mode hemat daya dengan laju <InlineMath math="5\%" /> per jam, jadi baterai turun dari <InlineMath math="6\%" /> ke <InlineMath math="1\%" />. Ponsel tidak sempat mati. Kalau membaca dikerjakan sebelum gim, hasilnya tetap <InlineMath math="1\%" />: membaca membawa baterai ke <InlineMath math="16\%" />, lalu gim dengan laju hemat <InlineMath math="15\%" /> per jam membawanya ke <InlineMath math="1\%" />.
 
-# Mengisi daya paling akhir
+## Mengisi daya paling akhir
 
 Saat diisi tanpa dipakai, ponsel berada dalam keadaan siaga. Jadi, **baterai bertambah <InlineMath math="40\%-4\%=36\%" /> per jam**. Mode hemat daya tidak mengubah laju siaga.
 
@@ -25,7 +35,7 @@ Saat diisi tanpa dipakai, ponsel berada dalam keadaan siaga. Jadi, **baterai ber
 
 Baterai tetap di bawah <InlineMath math="80\%" /> sepanjang pengisian, jadi laju <InlineMath math="40\%" /> per jam berlaku penuh selama <InlineMath math="1{,}5" /> jam itu.
 
-# Membandingkan semua urutan
+## Membandingkan semua urutan
 
 Pengisian <InlineMath math="1{,}5" /> jam selalu menambah <InlineMath math="54\%" />, karena di urutan mana pun baterai tidak mencapai <InlineMath math="80\%" /> saat diisi. **Yang membedakan hanyalah seberapa banyak gim dan membaca terjadi dalam mode hemat daya**.
 
@@ -50,11 +60,15 @@ Grafik berikut merangkum tabel itu. **Dua batang tertinggi sama-sama menaruh pen
   valueLabel="Baterai (%)"
 />
 
-# Pilihan yang keliru
+Dari kelima batang itu, selisih antara urutan terbaik (<InlineMath math="55\%" />) dan mengisi daya lebih dulu (<InlineMath math="36\%" />) mencapai <InlineMath math="19\%" />, seluruhnya berasal dari penghematan daya saat baterai berada di bawah <InlineMath math="20\%" />.
+
+## Pilihan yang keliru
 
 - <InlineMath math="36\%" /> muncul kalau kamu **mengisi daya lebih dulu**. Nilai ini juga muncul kalau mode hemat daya diabaikan: gim dan membaca dengan laju penuh menghabiskan <InlineMath math="40\%" />, lebih dari <InlineMath math="22\%" />, sehingga urutan terbaik tampak membuat ponsel mati.
 - <InlineMath math="40\%" /> adalah hasil urutan membaca, isi daya, lalu gim.
 - <InlineMath math="50\%" /> adalah hasil urutan gim, isi daya, lalu membaca.
 - <InlineMath math="61\%" /> muncul kalau kamu lupa bahwa ponsel siaga tetap memakai <InlineMath math="4\%" /> per jam saat diisi, sehingga tambahannya dihitung <InlineMath math="40\%\cdot1{,}5=60\%" />.
 
-Jadi, baterai pukul 16.30 paling tinggi <InlineMath math="55\%" />, dicapai dengan bermain gim dan membaca lebih dulu, lalu mengisi daya paling akhir.
+# Jawaban
+
+Baterai ponsel Nara pukul 16.30 paling tinggi adalah **<InlineMath math="55\%" />**, dicapai saat gim dan membaca dikerjakan sebelum mengisi daya.

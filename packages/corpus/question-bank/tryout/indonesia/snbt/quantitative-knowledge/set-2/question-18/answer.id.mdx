@@ -1,6 +1,20 @@
+# Diketahui
+
+Panitia **beranggotakan <InlineMath math="4" /> orang** dipilih dari <InlineMath math="5" /> siswa laki-laki dan <InlineMath math="4" /> siswa perempuan.
+
+Andi dan Budi, dua di antara siswa laki-laki itu, **tidak boleh berada dalam panitia yang sama**. Panitia juga harus memuat **paling sedikit satu laki-laki dan paling sedikit satu perempuan**.
+
+# Ditanyakan
+
+Banyak cara membentuk panitia empat orang yang memenuhi kedua syarat itu.
+
+# Penyelesaian
+
+> Saat dua larangan dibuang berturut-turut, periksa panitia yang melanggar keduanya sekaligus. Panitia seperti itu sudah terbuang pada langkah pertama dan tidak boleh dikurangkan lagi.
+
 Ada dua larangan: panitia tidak boleh berisi satu jenis kelamin saja, dan Andi tidak boleh bersama Budi. **Urutan anggota tidak penting**, jadi kamu memakai kombinasi. Rencananya: hitung panitia campuran, lalu buang panitia campuran yang memuat Andi dan Budi sekaligus.
 
-# Panitia campuran
+## Panitia campuran
 
 Dari <InlineMath math="9" /> siswa, semua panitia empat orang ada <InlineMath math="\binom94=126" />. Buang **panitia yang hanya berisi satu jenis kelamin**, yaitu yang semuanya laki-laki dan yang semuanya perempuan.
 
@@ -8,7 +22,7 @@ Dari <InlineMath math="9" /> siswa, semua panitia empat orang ada <InlineMath ma
 \binom94-\binom54-\binom44&=126-5-1=120
 \end{aligned}" />
 
-# Panitia yang memuat Andi dan Budi
+## Panitia yang memuat Andi dan Budi
 
 Jika Andi dan Budi sama-sama masuk, dua anggota lain dipilih dari <InlineMath math="7" /> siswa sisanya: <InlineMath math="\binom72=21" /> panitia. Tetapi <InlineMath math="\binom32=3" /> di antaranya berisi laki-laki semua, yaitu Andi, Budi, dan dua dari tiga siswa laki-laki lain. Ketiga panitia itu **sudah dibuang pada langkah pertama**, jadi jangan dibuang dua kali. Panitia campuran yang memuat Andi dan Budi ada <InlineMath math="21-3=18" />.
 
@@ -26,17 +40,23 @@ Grafik berikut membagi <InlineMath math="21" /> panitia yang memuat Andi dan Bud
   valueLabel="Banyak panitia"
 />
 
-# Hasil akhir
+Batang kiri sudah hilang bersama panitia laki-laki semua, jadi yang masih dikurangkan dari <InlineMath math="120" /> hanyalah dua batang kanan, <InlineMath math="12" /> dan <InlineMath math="6" />. Batang dua perempuan itulah yang paling sering terlupa.
+
+## Hasil akhir
+
+Kurangkan <InlineMath math="18" /> panitia itu dari semua panitia campuran.
 
 <BlockMath math="120-18=102" />
 
-Cek dengan urutan lain: **buang pasangan Andi dan Budi lebih dulu**. Panitia tanpa pasangan Andi dan Budi ada <InlineMath math="126-21=105" />. Di antaranya, panitia laki-laki semua yang tidak memuat keduanya ada <InlineMath math="5-3=2" />, dan panitia perempuan semua ada <InlineMath math="1" />. Jadi <InlineMath math="105-2-1=102" />, sama.
+Cek dengan urutan lain: **buang pasangan Andi dan Budi lebih dulu**. Panitia tanpa pasangan Andi dan Budi ada <InlineMath math="126-21=105" />. Di antaranya, panitia laki-laki semua yang tidak memuat keduanya ada <InlineMath math="5-3=2" />, dan panitia perempuan semua ada <InlineMath math="1" />. Jadi panitia yang memenuhi semua syarat ada <InlineMath math="105-2-1" />, yaitu <InlineMath math="102" />, sama seperti tadi.
 
-# Jebakan pada pilihan lain
+## Jebakan pada pilihan lain
 
 - <InlineMath math="120" /> lupa larangan Andi dan Budi.
 - <InlineMath math="108" /> hanya membuang panitia Andi dan Budi yang dua anggota lainnya satu laki-laki dan satu perempuan, <InlineMath math="3\times4=12" /> panitia, dan **lupa panitia Andi, Budi, dan dua perempuan**, yaitu <InlineMath math="\binom42=6" /> panitia.
 - <InlineMath math="105" /> menangani larangan Andi dan Budi tetapi lupa syarat paling sedikit satu laki-laki dan satu perempuan.
 - <InlineMath math="99" /> mengurangkan seluruh <InlineMath math="21" /> panitia yang memuat Andi dan Budi, termasuk tiga panitia laki-laki semua yang sudah dibuang sebelumnya.
 
-Jadi, banyak cara membentuk panitia itu adalah <InlineMath math="102" />.
+# Jawaban
+
+**Ada <InlineMath math="102" /> cara membentuk panitia empat orang yang memuat laki-laki dan perempuan serta tidak memuat Andi bersama Budi**.

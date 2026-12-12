@@ -1,8 +1,24 @@
+# Given
+
+Angle <InlineMath math="XAY" /> measures **<InlineMath math="12^\circ" />**. Point <InlineMath math="P_1" /> is on ray <InlineMath math="AY" /> with <InlineMath math="AP_1=1" /> unit, and then <InlineMath math="P_2" />, <InlineMath math="P_3" />, and so on are placed alternately on rays <InlineMath math="AX" /> and <InlineMath math="AY" />.
+
+Every segment <InlineMath math="P_kP_{k+1}" /> is also **<InlineMath math="1" /> unit long**, and every new point **must be farther from <InlineMath math="A" />** than the previous point on the same ray. The process stops when no new point can be made.
+
+# Asked
+
+How many segments of length <InlineMath math="1" /> unit can be drawn, including <InlineMath math="AP_1" />.
+
+# Solution
+
+> The base angles of the isosceles triangles along the zigzag grow by <InlineMath math="12^\circ" /> at every step, and the zigzag stops just before that base angle reaches <InlineMath math="90^\circ" />.
+
 Each new segment forms an isosceles triangle with the segment before it. The plan: find the pattern in the base angles of those triangles, work out **when a new point can no longer be made**, and then count the segments.
 
-# The pattern in the base angles
+## The pattern in the base angles
 
-Triangle <InlineMath math="AP_1P_2" /> is isosceles because <InlineMath math="AP_1=P_1P_2" />, with apex <InlineMath math="P_1" />. So both base angles are <InlineMath math="12^\circ" />. The next triangle, <InlineMath math="P_1P_2P_3" />, has its apex at <InlineMath math="P_2" />, and its base angle at <InlineMath math="P_1" /> is an exterior angle of triangle <InlineMath math="AP_1P_2" />. The rule: **an exterior angle of a triangle equals the sum of the two interior angles that aren't next to it**.
+Triangle <InlineMath math="AP_1P_2" /> is isosceles because <InlineMath math="AP_1=P_1P_2" />, with apex <InlineMath math="P_1" />. So both base angles are <InlineMath math="12^\circ" />.
+
+The next triangle, <InlineMath math="P_1P_2P_3" />, has its apex at <InlineMath math="P_2" />, and its base angle at <InlineMath math="P_1" /> is an exterior angle of triangle <InlineMath math="AP_1P_2" />. The rule: **an exterior angle of a triangle equals the sum of the two interior angles that aren't next to it**.
 
 <BlockMath math="\begin{aligned}
 \text{base angle of triangle } P_1P_2P_3&=12^\circ+12^\circ=24^\circ\\
@@ -11,9 +27,11 @@ Triangle <InlineMath math="AP_1P_2" /> is isosceles because <InlineMath math="AP
 
 The second row uses triangle <InlineMath math="AP_2P_3" />, whose angle at <InlineMath math="A" /> is <InlineMath math="12^\circ" /> and whose angle at <InlineMath math="P_3" /> is <InlineMath math="24^\circ" />. Each step adds <InlineMath math="12^\circ" />, so the <InlineMath math="k" />-th triangle, with apex <InlineMath math="P_k" />, has base angles of <InlineMath math="12k^\circ" />.
 
-# When a new point can still be made
+## When a new point can still be made
 
-The new point is the second place where the circle centred at the apex with radius <InlineMath math="1" /> meets the ray. That point is farther from <InlineMath math="A" /> than the old point only if **the base angle of the triangle is acute**. If the base angle is <InlineMath math="90^\circ" /> or more, the second intersection lands on the old point or closer to <InlineMath math="A" />. The angle sum shows the same thing: two base angles of <InlineMath math="90^\circ" /> or more can't fit inside <InlineMath math="180^\circ" />.
+The new point is the second place where the circle centred at the apex with radius <InlineMath math="1" /> meets the ray. That point is farther from <InlineMath math="A" /> than the old point only if **the base angle of the triangle is acute**. If the base angle is <InlineMath math="90^\circ" /> or more, the second intersection lands on the old point or closer to <InlineMath math="A" />.
+
+The angle sum shows the same thing: two base angles of <InlineMath math="90^\circ" /> or more can't fit inside <InlineMath math="180^\circ" />.
 
 <BlockMath math="\begin{aligned}
 12k&<90\\
@@ -21,7 +39,11 @@ k&<7.5\\
 k&\le 7
 \end{aligned}" />
 
-The seventh triangle has base angles of <InlineMath math="84^\circ" /> and an apex angle of <InlineMath math="180^\circ-2\cdot 84^\circ=12^\circ" />, so it exists. The eighth triangle would need base angles of <InlineMath math="96^\circ" />, which is impossible.
+The seventh triangle has base angles of <InlineMath math="84^\circ" />, so its apex angle is still positive and the triangle exists.
+
+<BlockMath math="180^\circ-2\cdot 84^\circ=12^\circ" />
+
+The eighth triangle would need base angles of <InlineMath math="96^\circ" />, which is impossible.
 
 The figure below draws every segment at its true size. Each new segment **stands steeper on the ray it starts from**. The last segment, <InlineMath math="P_7P_8" />, is already almost perpendicular to <InlineMath math="AX" />, because its base angle is <InlineMath math="84^\circ" />, so there's no room for an eighth triangle.
 
@@ -64,12 +86,21 @@ The figure below draws every segment at its true size. Each new segment **stands
   }}
 />
 
-# Counting the segments
+Look at the zigzag's turning points on ray <InlineMath math="AX" />. Their distance from <InlineMath math="A" /> keeps growing, but by less each time because the segments get steeper. After <InlineMath math="P_8" /> the next segment would have to lean backward, so **no farther point exists**.
+
+## Counting the segments
 
 The first segment <InlineMath math="AP_1" /> doesn't form a new triangle. After that, **every triangle adds exactly one segment**, from <InlineMath math="P_1P_2" /> to <InlineMath math="P_7P_8" />. The number of segments is <InlineMath math="1+7=8" />.
 
-# Checking the other options
+## Checking the other options
 
-The option <InlineMath math="7" /> counts only the triangles and **forgets the first segment** <InlineMath math="AP_1" />. The option <InlineMath math="9" /> counts the points <InlineMath math="A,P_1,\ldots,P_8" /> instead of the segments. The option <InlineMath math="15" /> only requires the base angle to be less than <InlineMath math="180^\circ" />, so <InlineMath math="12k<180" /> gives <InlineMath math="14" /> triangles. The option <InlineMath math="4" /> assumes the base angles double, going <InlineMath math="12^\circ" />, <InlineMath math="24^\circ" />, <InlineMath math="48^\circ" />, then <InlineMath math="96^\circ" />, but each step only adds <InlineMath math="12^\circ" />.
+The wrong options come from miscounting at the ends of the zigzag or from a wrong angle pattern.
 
-So <InlineMath math="8" /> segments of length <InlineMath math="1\text{ unit}" /> can be drawn.
+- The option <InlineMath math="7" /> counts only the triangles and **forgets the first segment** <InlineMath math="AP_1" />.
+- The option <InlineMath math="9" /> counts the points <InlineMath math="A,P_1,\ldots,P_8" /> instead of the segments.
+- The option <InlineMath math="15" /> only requires the base angle to be less than <InlineMath math="180^\circ" />, so <InlineMath math="12k<180" /> gives <InlineMath math="14" /> triangles and <InlineMath math="15" /> segments.
+- The option <InlineMath math="4" /> assumes the base angles double, going <InlineMath math="12^\circ" />, <InlineMath math="24^\circ" />, <InlineMath math="48^\circ" />, then <InlineMath math="96^\circ" />, but each step only adds <InlineMath math="12^\circ" />.
+
+# Answer
+
+**Exactly <InlineMath math="8" /> segments of length <InlineMath math="1" /> unit can be drawn, namely <InlineMath math="AP_1" /> plus the seven segments from <InlineMath math="P_1P_2" /> to <InlineMath math="P_7P_8" />**.

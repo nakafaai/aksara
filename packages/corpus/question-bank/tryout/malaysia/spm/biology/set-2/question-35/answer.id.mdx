@@ -1,10 +1,32 @@
-# Penggandaan adalah pangkat dua, dan keunggulan awal juga pangkat dua
+# Diketahui
 
-Setelah <InlineMath math="n" /> siklus, sebuah sampel punya jumlah awalnya dikali <InlineMath math="2^{n}" />. Y butuh **lebih dari** sejuta:
+Fragmen DNA yang sama disalin dengan PCR dari dua sampel. Sampel X mulai dengan <InlineMath math="10" /> salinan dan sampel Y dengan <InlineMath math="1280" /> salinan, dan **setiap siklus menggandakan jumlah salinan** di tiap sampel.
 
-<BlockMath math="1280\times2^{n}>1\,000\,000\ \Rightarrow\ 2^{n}>781.25,\qquad 2^{9}=512\ \text{(kurang)},\quad 2^{10}=1024\ \text{(cukup)}." />
+# Ditanyakan
 
-Jadi, Y melewati sejuta setelah <InlineMath math="10" /> siklus. X mulai dengan <InlineMath math="\frac{1280}{10}=128=2^{7}" /> kali lebih sedikit salinan, jadi butuh tepat <InlineMath math="7" /> penggandaan lagi untuk menyusul: <InlineMath math="10\times2^{17}=1\,310\,720" />, sama dengan Y setelah <InlineMath math="10" /> siklus.
+Setelah berapa siklus sampel Y pertama kali memuat lebih dari <InlineMath math="1\,000\,000" /> salinan dan berapa siklus lebih banyak dari Y yang dibutuhkan sampel X untuk melewati jumlah yang sama.
+
+# Penyelesaian
+
+Bayangkan kamu melipat selembar kertas menjadi dua berulang kali. Tiap lipatan menggandakan ketebalan, jadi kertas yang mulai <InlineMath math="128" /> kali lebih tipis hanya butuh **tujuh lipatan lagi** untuk menyusul, karena tujuh kali penggandaan menghasilkan <InlineMath math="128" />. Salinan PCR bertambah dengan cara yang sama.
+
+> Pada PCR tiap siklus menggandakan DNA, jadi setelah <InlineMath math="n" /> siklus sebuah sampel memuat jumlah awalnya dikali <InlineMath math="2^{n}" />.
+
+## Kapan Y melewati sejuta
+
+Sampel Y butuh lebih dari sejuta salinan, jadi perhitungan di bawah mencari pangkat dua terkecil yang cukup besar.
+
+<BlockMath math="\begin{aligned} 1280\times2^{n} &> 1\,000\,000 \\ 2^{n} &> 781{,}25 \\ 2^{9} &= 512 < 781{,}25 \\ 2^{10} &= 1024 > 781{,}25 \end{aligned}" />
+
+Sembilan siklus hanya memberi <InlineMath math="655\,360" /> salinan, jadi **Y pertama kali melewati sejuta setelah <InlineMath math="10" /> siklus**.
+
+## Seberapa jauh X tertinggal
+
+Sampel X mulai dengan salinan yang lebih sedikit, dan perhitungan di bawah mengubah keunggulan awal Y menjadi jumlah penggandaan.
+
+<BlockMath math="\begin{aligned} \frac{1280}{10} &= 128 = 2^{7} \\ 10\times2^{17} &= 1\,310\,720 \\ 17-10 &= 7 \end{aligned}" />
+
+Grafik di bawah mengikuti kedua sampel dari siklus <InlineMath math="8" /> sampai siklus <InlineMath math="17" /> terhadap garis sejuta.
 
 <Chart
   title={<>Salinan Setelah Setiap Siklus</>}
@@ -18,10 +40,14 @@ Jadi, Y melewati sejuta setelah <InlineMath math="10" /> siklus. X mulai dengan 
   description={<>Sampel Y, mulai dari <InlineMath math="1280" /> salinan, pertama melewati sejuta setelah siklus <InlineMath math="10" /> dengan <InlineMath math="1{.}310{.}720" /> salinan. Sampel X, mulai dari <InlineMath math="10" />, baru melewatinya setelah siklus <InlineMath math="17" />, tujuh siklus kemudian.</>}
 />
 
-Jadi, Y butuh <InlineMath math="10" /> siklus, dan X butuh <InlineMath math="7" /> lagi.
+X mencapai tepat jumlah yang dimiliki Y setelah <InlineMath math="10" /> siklus, jadi **X butuh <InlineMath math="7" /> siklus lebih banyak** daripada Y.
 
-# Kenapa pilihan lain salah
+## Kekeliruan soal penggandaan
 
-- <InlineMath math="9" /> siklus hanya memberi Y <InlineMath math="655\,360" /> salinan, yang **masih di bawah** sejuta.
-- <InlineMath math="128" /> siklus lagi menganggap keunggulan awal sebagai jumlah siklus, padahal setiap siklus hanya menggandakan, jadi selisih <InlineMath math="128" /> kali tertutup dalam <InlineMath math="7" /> siklus.
-- <InlineMath math="1270" /> lagi adalah selisih jumlah salinan awal, bukan selisih siklus.
+- Y setelah <InlineMath math="9" /> siklus berhenti satu siklus terlalu cepat, saat Y baru punya <InlineMath math="655\,360" /> salinan, yaitu **masih di bawah sejuta**.
+- <InlineMath math="128" /> siklus lagi menganggap keunggulan <InlineMath math="128" /> kali lipat sebagai jumlah siklus, padahal **tujuh penggandaan sudah menghasilkan <InlineMath math="128" />**.
+- <InlineMath math="1270" /> siklus lagi mengurangkan jumlah salinan awal, yaitu **selisih salinan, bukan selisih siklus**.
+
+# Jawaban
+
+Sampel Y pertama kali memuat lebih dari sejuta salinan **setelah <InlineMath math="10" /> siklus, dan X butuh <InlineMath math="7" /> siklus lebih banyak**.

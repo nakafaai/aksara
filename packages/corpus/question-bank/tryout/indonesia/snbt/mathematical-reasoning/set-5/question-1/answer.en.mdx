@@ -1,6 +1,18 @@
-You're looking for the smallest number of visits that makes a new membership truly cheaper. Here's the plan: find the cheapest cost without a membership for <InlineMath math="n" /> visits, work out the cost of a new membership, then compare the two with a **strict cheaper-than condition**. To keep the numbers short, every price is written in thousands of rupiah, so <InlineMath math="250" /> means <InlineMath math="\text{Rp}250{,}000" />.
+# Given
 
-# Cheapest cost without a membership
+Dimas has **never been a member** and holds no cards. All **<InlineMath math="n" /> visits** fall inside one **<InlineMath math="30" />-day period**. Prices are <InlineMath math="\text{Rp}40{,}000" /> per day ticket, <InlineMath math="\text{Rp}250{,}000" /> per <InlineMath math="10" />-visit card (valid <InlineMath math="30" /> days), and <InlineMath math="\text{Rp}350{,}000" /> per <InlineMath math="30" />-day membership plus a **<InlineMath math="\text{Rp}100{,}000" /> registration fee** for new members.
+
+# Asked
+
+The smallest number of visits <InlineMath math="n" /> for which a new membership (including registration) costs strictly less than the cheapest non-member option.
+
+# Solution
+
+> Benchmark a new membership against the optimal card-plus-ticket mix rather than day tickets alone, and require a strict cost saving instead of an even tie.
+
+Find the cheapest non-member cost for <InlineMath math="n" /> visits first, add the registration fee for a new membership, and apply the **strict cheaper-than condition**. Prices use thousand-rupiah units so <InlineMath math="250" /> stands for <InlineMath math="\text{Rp}250{,}000" />.
+
+## Cheapest cost without a membership
 
 All of Dimas's visits fall inside a single <InlineMath math="30" />-day period. A card bought on the first visit stays valid until the end of that period, so **no visit on the card expires**. One visit on a card costs <InlineMath math="25" />, cheaper than a <InlineMath math="40" /> day ticket.
 
@@ -14,13 +26,13 @@ When <InlineMath math="n" /> is a little above <InlineMath math="10" />, the che
 
 So for <InlineMath math="11 \le n \le 16" /> the cheapest cost without a membership is <InlineMath math="250+40(n-10)" />, and from <InlineMath math="n=17" /> on it's <InlineMath math="500" /> (<InlineMath math="2" /> cards).
 
-# Cost of a new membership
+## Cost of a new membership
 
 Dimas has never been a member, so he **has to pay the registration fee** on top of the membership price:
 
 <BlockMath math="350+100=450" />
 
-# Comparing the two costs
+## Comparing the two costs
 
 The membership is cheaper when the cost without it is more than <InlineMath math="450" />. Solve that inequality:
 
@@ -31,9 +43,15 @@ n-10 &> 5 \\
 n &> 15
 \end{aligned}" />
 
-At <InlineMath math="n=15" /> both costs are equal: <InlineMath math="250+40 \cdot 5=450" />. An **equal cost isn't cheaper yet**, so <InlineMath math="n=15" /> doesn't work. At <InlineMath math="n=16" /> the cost without a membership is <InlineMath math="250+40 \cdot 6=490" />, which is <InlineMath math="40" /> more than the membership. From <InlineMath math="n=17" /> on it's <InlineMath math="500" />, still more than <InlineMath math="450" />.
+Check the three visit counts around the boundary, <InlineMath math="n=14" />, <InlineMath math="n=15" />, and <InlineMath math="n=16" />:
 
-Check from the other side: at <InlineMath math="n=14" /> the cost without a membership is <InlineMath math="250+40 \cdot 4=410" />, still cheaper than the membership. So the switch really happens between <InlineMath math="15" /> and <InlineMath math="16" />.
+<BlockMath math="\begin{aligned}
+n=14:\quad 250+40 \cdot 4 &= 410 < 450 \\
+n=15:\quad 250+40 \cdot 5 &= 450 = 450 \\
+n=16:\quad 250+40 \cdot 6 &= 490 > 450
+\end{aligned}" />
+
+At <InlineMath math="n=15" /> both choices tie, and **an equal cost isn't cheaper yet**. Starting at <InlineMath math="n=16" />, going without a membership costs <InlineMath math="40" /> more, and from <InlineMath math="n=17" /> on it caps at <InlineMath math="500" />, still above <InlineMath math="450" />.
 
 The chart below compares both costs for <InlineMath math="11" /> to <InlineMath math="18" /> visits. **The bar for <InlineMath math="n=15" /> just touches the membership line**, and only the bar for <InlineMath math="n=16" /> goes past it.
 
@@ -49,13 +67,20 @@ The chart below compares both costs for <InlineMath math="11" /> to <InlineMath 
   valueLabel="Cost (thousand rupiah)"
 />
 
-# The wrong options
+The bar at <InlineMath math="n=15" /> stops flush with the <InlineMath math="450" /> thousand line, whereas <InlineMath math="n=16" /> is the first bar to rise past it at <InlineMath math="490" /> thousand before levelling off at <InlineMath math="500" /> thousand.
+
+## The wrong options
 
 Each other option comes from **one skipped step**:
 
 - <InlineMath math="15" /> visits treats an equal cost as already cheaper.
-- <InlineMath math="13" /> visits forgets the registration fee and compares with <InlineMath math="350" />: <InlineMath math="250+40 \cdot 3=370" /> is already above <InlineMath math="350" />.
+- <InlineMath math="13" /> visits forgets the registration fee and compares against <InlineMath math="350" /> thousand:
+
+  <BlockMath math="250+40 \cdot 3=370 > 350" />
+
 - <InlineMath math="12" /> visits only compares with day tickets: <InlineMath math="40 \cdot 12=480" /> is above <InlineMath math="450" />, but cards are much cheaper.
 - <InlineMath math="11" /> visits only uses whole cards, so <InlineMath math="11" /> visits seem to need <InlineMath math="2" /> cards for <InlineMath math="500" />, when <InlineMath math="1" /> card and <InlineMath math="1" /> day ticket cost just <InlineMath math="290" />.
 
-So Dimas needs at least <InlineMath math="16" /> visits in that period for a new membership to be cheaper.
+# Answer
+
+The smallest number of visits that makes a new membership strictly cheaper is **<InlineMath math="16" /> visits**.

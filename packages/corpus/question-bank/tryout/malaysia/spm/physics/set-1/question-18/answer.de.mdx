@@ -1,28 +1,30 @@
-# Der Winkel an der zweiten Fläche
+# Gegeben
 
-Es gibt zwei Schritte. Erstens bestimmst du mit dem Brechungsgesetz den Brechungswinkel an der Oberseite. Zweitens steht die Seitenfläche senkrecht auf der Oberseite, also **stehen auch die Lote beider Flächen senkrecht aufeinander**, und der Einfallswinkel an der Seite ist <InlineMath math="90^\circ-r" />. Diesen Winkel vergleichst du mit dem Grenzwinkel des Glases.
+Ein Lichtstrahl in Luft trifft die Oberseite eines quaderförmigen Glasblocks unter einem **Einfallswinkel von <InlineMath math="60^\circ" />**. Er wird ins Glas gebrochen und erreicht die senkrechte Seitenfläche, die **senkrecht auf der Oberseite steht**. Die Brechzahl des Glases ist <InlineMath math="1{,}50" />.
 
-Ändere im Labor den Einfallswinkel und beobachte die Seitenfläche. Bei jedem Winkel trifft der Strahl sie über dem Grenzwinkel, also wird er ins Glas zurückgeworfen.
+# Gesucht
 
-<GlassBlockLab
-  title={<>Der Strahl durch den Glasblock</>}
-  description={<>Ein Strahl trifft die Oberseite eines Glasblocks mit der Brechzahl <InlineMath math="1{,}50" />.</>}
-  labels={{
-    critical: <>Grenzwinkel <InlineMath math="c" /></>,
-    incidence: <>Einfallswinkel <InlineMath math="i" /></>,
-    incidenceName: "Einfallswinkel",
-    next: <>Winkel an der Seitenfläche</>,
-    outcome: <>An der Seitenfläche</>,
-    reflected: <>Totalreflexion</>,
-    refracted: <>Verlässt das Glas</>,
-    refraction: <>Brechungswinkel <InlineMath math="r" /></>,
-    viewLabel: "Ein Strahl durch einen Glasblock",
-  }}
-  incidence={60}
-  index={1.5}
-/>
+Was mit dem Strahl an der Seitenfläche des Blocks geschieht.
 
-Verfolge den Strahl durch den Block. Die beiden Lote stehen senkrecht aufeinander, also ist der Winkel an der Seitenfläche der Rest von <InlineMath math="90^\circ" /> nach dem Brechungswinkel.
+# Lösung
+
+Stell dir einen Taschenlampenstrahl vor, der durch die Wasseroberfläche in ein Schwimmbecken fällt und weiter zur senkrechten Beckenwand läuft. Ob er durch die Wand entkommt, hängt davon ab, **wie schräg er auf diese Wand trifft**, gemessen vom Lot der Wand selbst, nicht von der Wasseroberfläche.
+
+> Jede Fläche hat ihr eigenes Lot, und entscheidend ist der Winkel zum Lot der Fläche, auf die der Strahl gerade trifft. Totalreflexion tritt auf, wenn ein Strahl von Glas zu Luft eine Fläche unter mehr als dem Grenzwinkel trifft.
+
+## Brechung an der Oberseite
+
+Nutze das Brechungsgesetz an der Oberseite, um **den Brechungswinkel im Glas** zu bestimmen.
+
+<BlockMath math="\begin{aligned}
+n &= \frac{\sin i}{\sin r}\\
+\sin r &= \frac{\sin60^\circ}{1{,}50} = 0{,}5774\\
+r &= 35{,}26^\circ
+\end{aligned}" />
+
+## Winkel an der Seitenfläche
+
+Verfolge den Strahl unten durch den Block. Achte auf die beiden Lote und den rechten Winkel zwischen ihnen.
 
 <MathVisual
   title={<>Der Strahl im Glasblock</>}
@@ -61,16 +63,46 @@ Verfolge den Strahl durch den Block. Die beiden Lote stehen senkrecht aufeinande
   }}
 />
 
+Die Seitenfläche steht senkrecht auf der Oberseite, also **stehen auch die beiden Lote senkrecht aufeinander**. Der Einfallswinkel an der Seitenfläche ist der Rest von <InlineMath math="90^\circ" /> nach dem Brechungswinkel.
+
 <BlockMath math="\begin{aligned}
-\sin r&=\frac{\sin60^\circ}{1{,}50}=0{,}577\ \Rightarrow\ r\approx35{,}3^\circ\\
-i_2&=90^\circ-35{,}3^\circ\approx54{,}7^\circ\\
-\sin c&=\frac1{1{,}50}\ \Rightarrow\ c\approx41{,}8^\circ
+i_2 &= 90^\circ-35{,}26^\circ = 54{,}74^\circ\approx55^\circ\\
+\sin c &= \frac1{1{,}50} = 0{,}6667\\
+c &= 41{,}81^\circ
 \end{aligned}" />
 
-Der Strahl läuft von Glas zu Luft mit <InlineMath math="i_2\approx55^\circ" />, also mehr als der Grenzwinkel von <InlineMath math="41{,}8^\circ" />. An der Seitenfläche tritt also Totalreflexion auf.
+Der Strahl läuft unter etwa <InlineMath math="55^\circ" /> von Glas zu Luft, also **mehr als der Grenzwinkel** von etwa <InlineMath math="42^\circ" />, und es tritt Totalreflexion auf.
 
-# Warum die anderen Antworten falsch sind
+## Jeder Einfallswinkel im Labor
 
-- <InlineMath math="35^\circ" /> ist der Brechungswinkel an der Oberseite, nicht der Einfallswinkel an der Seite, denn **die Lote beider Flächen stehen senkrecht aufeinander**.
-- Der Strahl tritt nicht unter <InlineMath math="60^\circ" /> aus, denn die Seite verläuft nicht parallel zum ursprünglichen Strahl, und der Einfallswinkel liegt über dem Grenzwinkel.
-- <InlineMath math="30^\circ" /> ist kleiner als der Grenzwinkel, bei <InlineMath math="30^\circ" /> würde der Strahl also austreten.
+Ändere im Labor den Einfallswinkel und beobachte jedes Mal, was an der Seitenfläche passiert.
+
+<GlassBlockLab
+  title={<>Der Strahl durch den Glasblock</>}
+  description={<>Ein Strahl trifft die Oberseite eines Glasblocks mit der Brechzahl <InlineMath math="1{,}50" />.</>}
+  labels={{
+    critical: <>Grenzwinkel <InlineMath math="c" /></>,
+    incidence: <>Einfallswinkel <InlineMath math="i" /></>,
+    incidenceName: "Einfallswinkel",
+    next: <>Winkel an der Seitenfläche</>,
+    outcome: <>An der Seitenfläche</>,
+    reflected: <>Totalreflexion</>,
+    refracted: <>Verlässt das Glas</>,
+    refraction: <>Brechungswinkel <InlineMath math="r" /></>,
+    viewLabel: "Ein Strahl durch einen Glasblock",
+  }}
+  incidence={60}
+  index={1.5}
+/>
+
+Selbst bei streifendem Einfall kann der Brechungswinkel <InlineMath math="41{,}8^\circ" /> nicht überschreiten, also trifft der Strahl die Seitenfläche immer unter mehr als <InlineMath math="48^\circ" />. **Der Strahl wird bei jedem Einfallswinkel ins Glas zurückgeworfen**, nicht nur bei <InlineMath math="60^\circ" />.
+
+## Antworten mit dem falschen Lot
+
+- Ein Winkel von etwa <InlineMath math="35^\circ" /> ist der Brechungswinkel an der Oberseite, nicht der Einfallswinkel an der Seitenfläche, denn **die Lote beider Flächen stehen senkrecht aufeinander**.
+- Austritt unter <InlineMath math="60^\circ" /> nimmt an, die Seitenfläche liege parallel zur Oberseite wie bei einem Strahl quer durch den Block, doch hier treffen sich die Flächen im rechten Winkel.
+- Ein Winkel von etwa <InlineMath math="30^\circ" /> zieht den Winkel in Luft von <InlineMath math="90^\circ" /> ab, und ein so kleiner Winkel würde den Strahl austreten lassen, statt ihn zu reflektieren.
+
+# Antwort
+
+An der Seitenfläche trifft der Strahl unter etwa <InlineMath math="55^\circ" /> zum Lot auf, also über dem Grenzwinkel, und es **tritt Totalreflexion auf**.

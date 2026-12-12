@@ -1,8 +1,24 @@
+# Given
+
+The quadratic equation below has **two distinct real roots** <InlineMath math="\alpha" /> and <InlineMath math="\beta" />, while the value of <InlineMath math="k" /> is unknown.
+
+<BlockMath math="x^2-3x+k=0" />
+
+Another quadratic has the roots <InlineMath math="\alpha+\frac{1}{\beta}" /> and <InlineMath math="\beta+\frac{1}{\alpha}" />, and **the product of these new roots is <InlineMath math="\frac{16}{3}" />**.
+
+# Asked
+
+The other quadratic equation, the one with roots <InlineMath math="\alpha+\frac{1}{\beta}" /> and <InlineMath math="\beta+\frac{1}{\alpha}" />, written with whole-number coefficients.
+
+# Solution
+
+> The value <InlineMath math="k=3" /> also fits the product condition, yet it leaves the original equation without real roots, so test the discriminant before computing the new sum.
+
 To build the new quadratic equation, you need **the sum and the product of its roots**. The product is given, but the sum depends on <InlineMath math="k" />. The plan: write the product of the new roots in terms of <InlineMath math="k" />, find <InlineMath math="k" />, throw out any value that breaks the real-roots condition, then find the sum of the new roots.
 
-# The product of the new roots
+## The product of the new roots
 
-By Vieta's formulas for <InlineMath math="x^2-3x+k=0" />, the sum of the roots is <InlineMath math="\alpha+\beta=3" /> and the product is <InlineMath math="\alpha\beta=k" />. Multiply the two new roots term by term. **The two middle terms are always <InlineMath math="1" />**, because <InlineMath math="\alpha\cdot\frac{1}{\alpha}=1" /> and <InlineMath math="\frac{1}{\beta}\cdot\beta=1" />.
+By Vieta's formulas for the original equation, the sum of the roots is <InlineMath math="\alpha+\beta=3" /> and the product is <InlineMath math="\alpha\beta=k" />. Multiply the two new roots term by term. **The two middle terms are always <InlineMath math="1" />**, because each one is a root times its own reciprocal.
 
 <BlockMath math="\begin{aligned}
 \left(\alpha+\frac{1}{\beta}\right)\left(\beta+\frac{1}{\alpha}\right)&=\alpha\beta+1+1+\frac{1}{\alpha\beta}\\
@@ -18,9 +34,9 @@ k+2+\frac{1}{k}&=\frac{16}{3}\\
 (3k-1)(k-3)&=0
 \end{aligned}" />
 
-So <InlineMath math="k=\frac{1}{3}" /> or <InlineMath math="k=3" />.
+There are two candidates, <InlineMath math="k=\tfrac{1}{3}" /> or <InlineMath math="k=3" />.
 
-# The real distinct roots condition
+## The real distinct roots condition
 
 The question says <InlineMath math="\alpha" /> and <InlineMath math="\beta" /> are two distinct real roots. That means **the discriminant must be positive**.
 
@@ -29,9 +45,9 @@ k=3&\;\Longrightarrow\;D=9-4\cdot3=-3<0\\
 k=\tfrac{1}{3}&\;\Longrightarrow\;D=9-\tfrac{4}{3}=\tfrac{23}{3}>0
 \end{aligned}" />
 
-For <InlineMath math="k=3" /> the roots aren't real, so that value goes. Only <InlineMath math="k=\frac{1}{3}" /> is left.
+For <InlineMath math="k=3" /> the roots aren't real, so that value goes. Only <InlineMath math="k=\tfrac{1}{3}" /> is left.
 
-Graphing both candidates shows the difference. The parabola for <InlineMath math="k=3" /> **floats above the <InlineMath math="x" />-axis**, so it has no real roots. The parabola for <InlineMath math="k=\tfrac13" /> crosses the axis at two points, which are <InlineMath math="\alpha" /> and <InlineMath math="\beta" />.
+Graphing both candidates shows why one of them drops out.
 
 <MathVisual
   title={<>The parabola <InlineMath math="y=x^2-3x+k" /> for both candidates of <InlineMath math="k" /></>}
@@ -57,9 +73,11 @@ Graphing both candidates shows the difference. The parabola for <InlineMath math
   }}
 />
 
-# The sum of the new roots
+The parabola for <InlineMath math="k=3" /> **floats above the <InlineMath math="x" />-axis**, so it has no real roots. Only the parabola for <InlineMath math="k=\tfrac13" /> crosses the axis at the two points <InlineMath math="\alpha" /> and <InlineMath math="\beta" />, so the next steps use <InlineMath math="\alpha\beta=\tfrac13" />.
 
-You can join the two fractions because <InlineMath math="\frac{1}{\alpha}+\frac{1}{\beta}=\frac{\alpha+\beta}{\alpha\beta}" />. So **the new sum is the old sum plus the old sum divided by the old product**.
+## The sum of the new roots
+
+The two reciprocals combine into a single fraction over <InlineMath math="\alpha\beta" />. So **the new sum is the old sum plus the old sum divided by the old product**.
 
 <BlockMath math="\begin{aligned}
 \left(\alpha+\frac{1}{\beta}\right)+\left(\beta+\frac{1}{\alpha}\right)&=(\alpha+\beta)+\frac{\alpha+\beta}{\alpha\beta}\\
@@ -67,19 +85,38 @@ You can join the two fractions because <InlineMath math="\frac{1}{\alpha}+\frac{
 &=12
 \end{aligned}" />
 
-# Building the equation
+## Building the equation
 
-The quadratic with root sum <InlineMath math="12" /> and root product <InlineMath math="\frac{16}{3}" /> is <InlineMath math="x^2-12x+\frac{16}{3}=0" />. **Multiply by <InlineMath math="3" />** so every coefficient is a whole number.
+A quadratic with root sum <InlineMath math="12" /> and root product <InlineMath math="\frac{16}{3}" /> is <InlineMath math="x^2" /> minus the sum times <InlineMath math="x" />, plus the product. **Multiply by <InlineMath math="3" />** so every coefficient is a whole number.
+
+<BlockMath math="\begin{aligned}
+x^2-12x+\frac{16}{3}&=0\\
+3x^2-36x+16&=0
+\end{aligned}" />
+
+Check it another way. Since <InlineMath math="\alpha\beta=\tfrac13" />, the reciprocal of each root is three times the other root, so **the new roots are just four times the old ones**.
+
+<BlockMath math="\begin{aligned}
+\frac{1}{\beta}&=\frac{\alpha}{\alpha\beta}=3\alpha\;\Longrightarrow\;\alpha+\frac{1}{\beta}=4\alpha\\
+\text{sum}&=4(\alpha+\beta)=4\cdot3=12\\
+\text{product}&=16\alpha\beta=16\cdot\frac{1}{3}=\frac{16}{3}
+\end{aligned}" />
+
+This sum and product match the ones used above.
+
+## The tempting wrong options
+
+All four traps keep the same product <InlineMath math="\frac{16}{3}" />, so they differ only in the root sum they compute.
+
+| Option | Mistake that produces it |
+| :--- | :--- |
+| <InlineMath math="3x^2-12x+16=0" /> | Uses <InlineMath math="k=3" />, giving the sum <InlineMath math="3+1=4" />, but that value **breaks the real-roots condition**. |
+| <InlineMath math="3x^2-18x+16=0" /> | Treats the sum of the reciprocals as the reciprocal of the product, <InlineMath math="3" />, so the sum becomes <InlineMath math="6" />. |
+| <InlineMath math="3x^2-27x+16=0" /> | Adds only the reciprocals, <InlineMath math="9" />, and forgets to add <InlineMath math="\alpha+\beta=3" />. |
+| <InlineMath math="3x^2+36x+16=0" /> | Has the wrong sign, although the <InlineMath math="x" /> coefficient of an equation with root sum <InlineMath math="S" /> is <InlineMath math="-S" />. |
+
+# Answer
+
+**The other quadratic has root sum <InlineMath math="12" /> and root product <InlineMath math="\frac{16}{3}" />**, so the equation is
 
 <BlockMath math="3x^2-36x+16=0" />
-
-Check it another way. Since <InlineMath math="\alpha\beta=\frac{1}{3}" />, you get <InlineMath math="\frac{1}{\beta}=\frac{\alpha}{\alpha\beta}=3\alpha" />, so the first new root is <InlineMath math="\alpha+3\alpha=4\alpha" />. In the same way, the second new root is <InlineMath math="4\beta" />. Their sum is <InlineMath math="4\cdot3=12" /> and their product is <InlineMath math="16\cdot\frac{1}{3}=\frac{16}{3}" />, matching the result above.
-
-# The tempting wrong options
-
-- <InlineMath math="3x^2-12x+16=0" /> uses <InlineMath math="k=3" />, which gives the sum <InlineMath math="3+\frac{3}{3}=4" />. That value **breaks the real-roots condition**.
-- <InlineMath math="3x^2-18x+16=0" /> assumes <InlineMath math="\frac{1}{\alpha}+\frac{1}{\beta}=\frac{1}{\alpha\beta}=3" />, so the sum comes out as <InlineMath math="6" />.
-- <InlineMath math="3x^2-27x+16=0" /> only adds <InlineMath math="\frac{1}{\alpha}+\frac{1}{\beta}=\frac{3}{1/3}=9" /> and forgets to add <InlineMath math="\alpha+\beta=3" />.
-- <InlineMath math="3x^2+36x+16=0" /> has the wrong sign. An equation with root sum <InlineMath math="S" /> is written <InlineMath math="x^2-Sx+P=0" />, so the <InlineMath math="x" /> coefficient must be negative.
-
-So the other quadratic equation is <InlineMath math="3x^2-36x+16=0" />.

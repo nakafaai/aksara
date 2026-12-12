@@ -1,6 +1,28 @@
-# One clap interval is one round trip
+# Given
 
-From the first clap to the twenty-sixth there are <InlineMath math="25" /> gaps in <InlineMath math="10.0" /> s, so each interval is <InlineMath math="0.40" /> s. In that time each clap's sound goes to the wall **and back**: <InlineMath math="2 \times 68 = 136" /> m. Speed: <InlineMath math="136 \div 0.40 = 340\text{ m s}^{-1}" />.
+The student stands <InlineMath math="68\text{ m}" /> from a wall and claps so that **each clap sounds together with the echo of the clap before**. From the first clap to the twenty-sixth, the stopwatch shows <InlineMath math="10.0\text{ s}" />. The second wall is <InlineMath math="85\text{ m}" /> away, and in the afternoon sound travels at <InlineMath math="352\text{ m s}^{-1}" /> while the student **keeps the same clap rate**.
+
+# Asked
+
+The speed of sound, the clap rate needed at the second wall, and when each afternoon echo arrives compared with the next clap.
+
+# Solution
+
+Think of a fence with twenty-six posts in a row. There are only twenty-five gaps between them, and counting claps works the same way, because **the gaps, not the claps, measure the time**.
+
+> When each clap lands on the echo of the one before, the time between claps equals the time for sound to reach the wall and come back. The number of gaps is always one fewer than the number of claps.
+
+## Speed of sound at the first wall
+
+From the first clap to the twenty-sixth there are <InlineMath math="25" /> gaps. In one gap the sound travels **to the wall and back**.
+
+<BlockMath math="\begin{aligned}
+t &= \frac{10.0}{25} = 0.40\text{ s}\\
+d &= 2\times68 = 136\text{ m}\\
+v &= \frac{136}{0.40} = 340\text{ m s}^{-1}
+\end{aligned}" />
+
+The speed of sound that day is **<InlineMath math="340\text{ m s}^{-1}" />**. The flowchart below links the clap count, the round trip and the second wall. Follow it to the last box, where the farther wall sets a longer interval.
 
 <Mermaid
   title={<>Clap Interval Equals Echo Time</>}
@@ -14,12 +36,36 @@ From the first clap to the twenty-sixth there are <InlineMath math="25" /> gaps 
   `}
 />
 
-At the second wall the round trip is <InlineMath math="170" /> m, which takes <InlineMath math="170 \div 340 = 0.50" /> s, so the student must clap **more slowly**, <InlineMath math="2.0" /> times per second.
+A farther wall means a longer round trip, so the student must clap **more slowly** there.
 
-**A warmer afternoon**: the echo now needs only <InlineMath math="170 \div 352 = 0.483" /> s, but the claps still come every <InlineMath math="0.50" /> s. Each echo therefore arrives <InlineMath math="0.50 - 0.483 = 0.017" /> s, or <InlineMath math="17" /> ms, before the next clap. Faster sound brings the echo back sooner.
+## Clap rate at the second wall
 
-# Why the other options are wrong
+The round trip is now <InlineMath math="170\text{ m}" /> at the **same speed of sound**.
 
-- <InlineMath math="354\text{ m s}^{-1}" /> divides by the twenty-six claps, but twenty-six claps enclose only **twenty-five gaps**.
-- <InlineMath math="2.5" /> claps per second keeps the old rate, but a farther wall makes the echo come later.
-- An echo **after** the next clap would need slower sound, but at <InlineMath math="352\text{ m s}^{-1}" /> the round trip takes less than <InlineMath math="0.50" /> s.
+<BlockMath math="\begin{aligned}
+t &= \frac{2\times85}{340} = 0.50\text{ s}\\
+f &= \frac{1}{0.50} = 2.0\text{ claps per second}
+\end{aligned}" />
+
+The student claps **<InlineMath math="2.0" /> times per second**, one clap every <InlineMath math="0.50\text{ s}" />.
+
+## Echo timing on a warmer afternoon
+
+The student keeps the gap of <InlineMath math="0.50\text{ s}" />, but the **faster sound** needs less time for the round trip.
+
+<BlockMath math="\begin{aligned}
+t_{\text{echo}} &= \frac{170}{352} = 0.483\text{ s}\\
+\Delta t &= 0.500-0.483 = 0.017\text{ s} = 17\text{ ms}
+\end{aligned}" />
+
+Each echo arrives **<InlineMath math="17\text{ ms}" /> before the next clap**, because faster sound brings the echo back sooner.
+
+## Choices that miscount the gaps or reverse the timing
+
+- <InlineMath math="354\text{ m s}^{-1}" /> with about <InlineMath math="2.1" /> claps per second divides <InlineMath math="10.0\text{ s}" /> by twenty-six, but twenty-six claps enclose only **twenty-five gaps**.
+- <InlineMath math="2.5" /> claps per second keeps the old rate, although the farther wall makes every round trip take longer.
+- <InlineMath math="2.0" /> claps per second with the echo <InlineMath math="17\text{ ms}" /> after the next clap reverses the timing, since faster sound finishes the round trip in less than <InlineMath math="0.50\text{ s}" />.
+
+# Answer
+
+The speed of sound is **<InlineMath math="340\text{ m s}^{-1}" />**, the student must clap **<InlineMath math="2.0" /> times per second** at the second wall, and in the afternoon each echo arrives **<InlineMath math="17\text{ ms}" /> before the next clap**.

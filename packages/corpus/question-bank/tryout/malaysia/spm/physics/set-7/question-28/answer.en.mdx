@@ -1,0 +1,70 @@
+# Given
+
+A string of **<InlineMath math="40" /> identical bulbs in series** runs on <InlineMath math="240\text{ V}" />, and each bulb has a constant <InlineMath math="36\,\Omega" />. Each bulb holds a **<InlineMath math="1.5\,\Omega" /> shunt** that carries the current once its filament breaks. A lit bulb overheats above **<InlineMath math="1.25\text{ W}" />**, and a shunt above **<InlineMath math="0.050\text{ W}" />**.
+
+# Asked
+
+The current with <InlineMath math="3" /> filaments broken, the greatest number of breaks with no part overheating, and which part overheats first after one more break.
+
+# Solution
+
+Picture a line of people passing buckets. Swap one slow person for a quick helper and **the whole line moves a little faster**. A broken bulb swaps a <InlineMath math="36\,\Omega" /> filament for a <InlineMath math="1.5\,\Omega" /> shunt, so the current rises with every break.
+
+> Every part of a series string carries the same current, so the part with the lowest safe current fails first, even when it is one of the dark ones.
+
+## The current with three breaks
+
+Now <InlineMath math="37" /> lit bulbs and **<InlineMath math="3" /> shunts share the <InlineMath math="240\text{ V}" />**:
+
+<BlockMath math="\begin{aligned}
+R&=37\times36+3\times1.5=1336.5\,\Omega\\
+I&=\frac{240}{1336.5}=0.180\text{ A}
+\end{aligned}" />
+
+## The safe current for each part
+
+Each part has its own power limit, so turn **each limit into a current** with <InlineMath math="P=I^2R" />:
+
+<BlockMath math="\begin{aligned}
+I_{\text{bulb}}&=\sqrt{\frac{1.25}{36}}=0.186\text{ A}\\
+I_{\text{shunt}}&=\sqrt{\frac{0.050}{1.5}}=0.183\text{ A}
+\end{aligned}" />
+
+The shunt has the **lower safe current**, although it carries far less power.
+
+## The fourth break
+
+The chart below shows the current after each break, with the two safe currents as flat lines. Look for the first bar that rises above a line.
+
+<Chart
+  title={<>Current in the string as filaments break</>}
+  description={<>Each broken filament raises the current. The shunt limit, <InlineMath math="0.183\text{ A}" />, is passed at the fourth break, before the bulb limit, <InlineMath math="0.186\text{ A}" />, is passed at the fifth.</>}
+  bars="apart"
+  categories={["0 broken", "1 broken", "2 broken", "3 broken", "4 broken", "5 broken"]}
+  series={[
+    { label: "Current in the string", mark: "bar", values: [0.1667, 0.1708, 0.1751, 0.1796, 0.1843, 0.1893] },
+    { label: "Current that overheats a lit bulb", mark: "line", values: [0.1863, 0.1863, 0.1863, 0.1863, 0.1863, 0.1863] },
+    { label: "Current that overheats a shunt", mark: "line", values: [0.1826, 0.1826, 0.1826, 0.1826, 0.1826, 0.1826] },
+  ]}
+  valueLabel="Current (A)"
+/>
+
+After <InlineMath math="3" /> breaks the bar is still below both lines. The fourth break lifts it **above the shunt line but not yet above the bulb line**, and the powers confirm it:
+
+<BlockMath math="\begin{aligned}
+I_4&=\frac{240}{36\times36+4\times1.5}=0.184\text{ A}\\
+P_{\text{bulb}}&=0.184^2\times36=1.22\text{ W}\le1.25\text{ W}\\
+P_{\text{shunt}}&=0.184^2\times1.5=0.051\text{ W}>0.050\text{ W}
+\end{aligned}" />
+
+So at most <InlineMath math="3" /> filaments may break, and the next break overheats a shunt.
+
+## Answers that watch only the bright bulbs
+
+- A current of <InlineMath math="0.167\text{ A}" /> ignores the three breaks and uses the first resistance of <InlineMath math="1440\,\Omega" />.
+- Four breaks with a lit bulb overheating checks **only the lit bulbs** and never the dark shunts.
+- Three breaks with a lit bulb overheating gets the count right but blames the wrong part, since the bulbs still have spare power at <InlineMath math="0.184\text{ A}" />.
+
+# Answer
+
+With <InlineMath math="3" /> filaments broken the current is **<InlineMath math="0.180\text{ A}" />, at most <InlineMath math="3" /> filaments may break, and the next break overheats a shunt**.

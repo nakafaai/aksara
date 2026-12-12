@@ -2,9 +2,10 @@ import {
   TypeScriptParser,
   TypeScriptSourceError,
 } from "@nakafa/aksara-utilities/typescript/parse";
-import { Array as Arr, Effect, type FileSystem } from "effect";
+import type { FileSystem } from "effect";
+import { Array as Arr, Effect } from "effect";
+import type { Expression, Node, SourceFile } from "tsrs/ast";
 import {
-  type Expression,
   isArrowFunction,
   isCallExpression,
   isConstructorDeclaration,
@@ -22,8 +23,6 @@ import {
   isPropertySignatureDeclaration,
   isSetAccessorDeclaration,
   isVariableDeclaration,
-  type Node,
-  type SourceFile,
 } from "tsrs/ast";
 
 import {
@@ -152,7 +151,9 @@ function missingDeclaration(
   }
   const line =
     sourceFile.getLineAndCharacterOfPosition(node.getStart()).line + 1;
-  return [`${file}:${line} ${name}`];
+  return [
+    `${file}:${line}: ${name} lacks useful JSDoc; add a leading /** ... */ summary of at least ${MINIMUM_DOCUMENTATION_WORDS} words explaining what it does (excluding @tags)`,
+  ];
 }
 
 /** Collects stable callable declarations that lack useful JSDoc. */

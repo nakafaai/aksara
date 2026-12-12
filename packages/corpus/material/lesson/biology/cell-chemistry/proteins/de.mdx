@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Proteine und Polypeptidfaltung in Zellen",
+  description:
+    "Verfolge die Bildung von Peptidbindungen, vergleiche Primärstruktur, Sekundärstruktur, Tertiärstruktur und Quartärstruktur und trenne Denaturierung von Hydrolyse.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Chemische Zusammensetzung der Zelle",
+};
+
+## Aminosäuren und Peptidbindung
+
+Stell dir eine Kette aus bunten Perlen vor, die zu einer ganz bestimmten Form gefaltet ist, und genau diese Form entscheidet, was sie kann. Das ist ein Protein. Die Perlen sind **Aminosäuren**. In Proteinen kommen <InlineMath math="20" /> gängige Aminosäuren vor. Jede hat eine Aminogruppe, eine Carboxygruppe und einen Rest R, der für jede Sorte anders ist.
+
+Zwei Aminosäuren verbinden sich durch Kondensation: eine Carboxygruppe reagiert mit der nächsten Aminogruppe, ein Wassermolekül wird frei, und eine **Peptidbindung** entsteht. So bildet sich ein Dipeptid und später ein Polypeptid. Bei der Verdauung hydrolysieren Enzyme wie Pepsin diese Peptidbindungen wieder.
+
+<BlockMath math="\text{Aminosäure} + \text{Aminosäure} \rightleftharpoons \text{Dipeptid} + \text{Wasser}" />
+
+Jede Aminosäurekette startet also als gerade Abfolge, zusammengehalten durch feste kovalente Peptidbindungen, bevor die räumliche Faltung einsetzt.
+
+## Vier Ebenen der Faltung
+
+Eine Polypeptidkette bleibt nicht gerade. Sie faltet sich auf **vier Ebenen**, und jede Ebene wird von anderen Bindungen zusammengehalten:
+
+| Ebene | Was passiert | Bindungen, die sie halten |
+| :--- | :--- | :--- |
+| Primärstruktur | Die Reihenfolge der Aminosäuren in der Kette | Peptidbindungen |
+| Sekundärstruktur | Die Kette windet sich zu einer Alpha-Helix oder faltet sich zu einem Beta-Faltblatt | Wasserstoffbrücken |
+| Tertiärstruktur | Die ganze Kette faltet sich zu einer räumlichen Form | Wasserstoffbrücken, Ionenbindungen, Disulfidbrücken und hydrophobe Wechselwirkungen zwischen den Resten R |
+| Quartärstruktur | Zwei oder mehr Ketten lagern sich zu einem Protein zusammen | Dieselben Bindungen wie bei der Tertiärstruktur |
+
+Das Hämoglobin in deinen roten Blutkörperchen reicht bis zur Quartärstruktur. Ein Hämoglobinmolekül besteht aus zwei Alpha-Ketten und zwei Beta-Ketten mit je etwa <InlineMath math="150" /> Aminosäuren. Bau im Modell das Hämoglobin Ebene für Ebene auf. Koch es dann oder gib starke Säure dazu und vergleiche, was verloren geht und was bleibt.
+
+<ProteinFoldLab
+  title={<>Hämoglobin Ebene für Ebene</>}
+  description={
+    <>
+      Eine Kette aus Aminosäuren wird zu Helices, dann zu einer Faltung, dann
+      zu einem Molekül aus vier Ketten. Ändere die Bedingungen und beobachte
+      Form und Peptidbindungen.
+    </>
+  }
+  levels={["primary", "secondary", "tertiary", "quaternary"]}
+  conditions={["normal", "heated", "acid"]}
+  labels={{
+    level: "Strukturebene",
+    levels: {
+      primary: "Primärstruktur",
+      secondary: "Sekundärstruktur",
+      tertiary: "Tertiärstruktur",
+      quaternary: "Quartärstruktur",
+    },
+    condition: "Bedingungen",
+    conditions: {
+      normal: "Körpertemperatur",
+      heated: "Gekocht",
+      acid: "Starke Säure",
+    },
+    holds: <>Bindungen, die diese Form halten</>,
+    bonds: {
+      peptide: <>Peptidbindungen</>,
+      hydrogen: <>Wasserstoffbrücken</>,
+      ionic: <>Ionenbindungen</>,
+      hydrophobic: <>hydrophobe Wechselwirkungen</>,
+    },
+    peptide: <>Peptidbindungen, die noch halten</>,
+    works: <>Kann noch Sauerstoff tragen</>,
+    yes: <>ja</>,
+    no: <>nein</>,
+    parts: {
+      chain: "Polypeptidkette",
+      helix: "Alpha-Helix",
+      sheet: "Beta-Faltblatt",
+      haem: "Hämgruppe",
+    },
+    view: "Ein Hämoglobinmolekül, Ebene für Ebene aufgebaut",
+  }}
+/>
+
+Beim Kochen oder in starker Säure entfalten sich die vier Ketten und verlieren ihre Sauerstofftaschen, während sämtliche kovalenten Peptidbindungen der Primärstruktur unversehrt bleiben.
+
+## Denaturierung und Hydrolyse
+
+Die Form eines Proteins hängt an schwachen Bindungen. Ändern sich Temperatur, pH-Wert oder die Chemikalien um das Protein herum, werden diese Bindungen gestört, und das Protein verliert seine Form. Das Protein ist **denaturiert** und kann seine Aufgabe nicht mehr erfüllen.
+
+Flüssiges Eiklar wird in der heißen Pfanne weiß und fest, weil das Albumin darin denaturiert. Diese Änderung lässt sich nicht rückgängig machen, auch wenn sich manche andere Proteine wieder richtig falten, sobald die Bedingungen wieder normal sind.
+
+Denaturierung und Hydrolyse werden oft verwechselt. Genau deshalb liefert dir ein gekochtes Ei beim Verdauen trotzdem Aminosäuren.
+
+> Die Denaturierung zerstört die räumliche Faltung eines Proteins, ohne eine einzige Peptidbindung zu brechen, während die Hydrolyse diese Peptidbindungen bis zu freien Aminosäuren spaltet.
+
+## Bindungen zählen und Aufgaben
+
+Peptidbindungen zählst du nach demselben Prinzip wie glykosidische Bindungen, nur dass jede getrennte Polypeptidkette an ihrem Ende nicht mit der nächsten Kette verknüpft ist. Ein Protein aus <InlineMath math="n" /> Aminosäuren in <InlineMath math="c" /> getrennten Ketten enthält deshalb **<InlineMath math="n - c" /> Peptidbindungen**, und die vollständige Hydrolyse aller Ketten verbraucht genau so viele Wassermoleküle.
+
+Weitere Querverbindungen wie Disulfidbrücken stabilisieren die Tertiär- und Quartärstruktur, ohne die Zahl der Peptidbindungen zu erhöhen, sodass das getrennte Zählen der Ketten jede Hydrolyserechnung zuverlässig macht.
+
+### Bindungen im Insulin
+
+Rechne ein Beispiel durch. Insulin, das Hormon, das deinen Blutzuckerspiegel regelt, hat zwei Ketten: Kette A mit <InlineMath math="21" /> Aminosäuren und Kette B mit <InlineMath math="30" /> Aminosäuren.
+
+Disulfidbrücken halten die beiden Ketten zusammen. Wie viele Peptidbindungen hat Insulin? Eine Kette aus <InlineMath math="n" /> Aminosäuren hat <InlineMath math="n - 1" /> Peptidbindungen:
+
+<BlockMath math="(21 - 1) + (30 - 1) = 20 + 29 = 49" />
+
+Die Disulfidbrücken zählen nicht mit, weil sie die Reste R der beiden Ketten verbinden und keine Aminogruppe mit einer Carboxygruppe. Prüf es anders: <InlineMath math="51" /> Aminosäuren in <InlineMath math="2" /> Ketten ergeben <InlineMath math="51 - 2 = 49" /> Peptidbindungen. Die vollständige Hydrolyse eines Insulinmoleküls verbraucht also **<InlineMath math="49" /> Wassermoleküle**.
+
+### Hämoglobin nach Kochen
+
+Jetzt bist du dran. Eine Alpha-Kette des menschlichen Hämoglobins hat <InlineMath math="141" /> Aminosäuren, eine Beta-Kette <InlineMath math="146" />. Wie viele Peptidbindungen hat ein Hämoglobinmolekül? Und wie viele Peptidbindungen sind noch da, nachdem das Hämoglobin gekocht wurde?
+
+Hämoglobin hat zwei Alpha-Ketten und zwei Beta-Ketten, also zählst du jede Sorte doppelt:
+
+<BlockMath math="2(141 - 1) + 2(146 - 1) = 280 + 290 = 570" />
+
+Ein Hämoglobinmolekül hat <InlineMath math="570" /> Peptidbindungen. Kochen denaturiert das Hämoglobin, aber **die Peptidbindungen brechen nicht**, also sind alle <InlineMath math="570" /> noch da. Verloren gehen die Faltung und der Zusammenhalt der vier Ketten, deshalb kann das Hämoglobin keinen Sauerstoff mehr tragen.
+
+Prüf das Ergebnis über die Gesamtzahl der Aminosäuren in allen vier Ketten:
+
+<MathContainer>
+<BlockMath math="2 \cdot 141 + 2 \cdot 146 = 574" />
+<BlockMath math="574 - 4 = 570" />
+</MathContainer>
+
+Proteine erledigen in deinem Körper viele Aufgaben. Enzyme beschleunigen Reaktionen, Insulin regelt den Blutzucker, Hämoglobin trägt Sauerstoff, und Antikörper bekämpfen Erreger. Keratin und Kollagen bilden Strukturen, während Aktin und Myosin Muskeln bewegen. Jede Aufgabe hängt davon ab, dass **das Protein die richtige Form hat**.

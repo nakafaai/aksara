@@ -71,8 +71,9 @@ function decodeRoute(
     ),
     Effect.flatMap((item) => {
       const identity = routeIdentity(item.change);
-      const firstIndex = Option.getOrUndefined(
-        MutableHashMap.get(firstRouteIndex, identity)
+      const firstIndex = firstRouteIndex.pipe(
+        MutableHashMap.get(identity),
+        Option.getOrUndefined
       );
       if (firstIndex !== undefined) {
         return Effect.fail(

@@ -1,12 +1,24 @@
-Hier geht es um eine bedingte Wahrscheinlichkeit. Du weißt bereits, dass beide Schüler aus demselben Klub kommen, also **schrumpft der Ergebnisraum** auf die Paare aus demselben Klub. Die Spalte der Klasse X brauchst du nicht, denn gewählt werden nur ein Schüler der Klasse XI und einer der Klasse XII.
+# Gegeben
 
-# Alle möglichen Paare
+In Klasse XI sind <InlineMath math="4" /> Schüler bei Robotik, <InlineMath math="6" /> bei Jurnalistik und <InlineMath math="2" /> bei Paduan Suara. In Klasse XII sind <InlineMath math="5" /> bei Robotik, <InlineMath math="2" /> bei Jurnalistik und <InlineMath math="3" /> bei Paduan Suara. Ein Schüler der Klasse XI und einer der Klasse XII werden zufällig gewählt, und **du weißt, dass beide aus demselben Klub kommen**.
 
-Ein Schüler der Klasse XI wird aus <InlineMath math="4+6+2=12" /> Schülern gewählt, einer der Klasse XII aus <InlineMath math="5+2+3=10" /> Schülern. Beide Wahlen sind unabhängig, nach der Produktregel ist also **jedes Paar gleich wahrscheinlich**.
+# Gesucht
+
+Die Wahrscheinlichkeit, dass beide im Robotik-Klub sind.
+
+# Lösung
+
+> Bereits bekannte Information verkleinert den Ergebnisraum, also teilt eine bedingte Wahrscheinlichkeit durch die Fälle, die die Bedingung erfüllen, nicht durch alle Fälle.
+
+Hier geht es um eine bedingte Wahrscheinlichkeit. Du weißt bereits, dass beide Schüler aus demselben Klub kommen, also **schrumpft der Ergebnisraum** auf diese Paare. Die Spalte der Klasse X brauchst du nicht, denn gewählt werden nur Schüler der Klassen XI und XII.
+
+## Alle möglichen Paare
+
+Ein Schüler der Klasse XI wird aus <InlineMath math="12" /> Schülern gewählt, einer der Klasse XII aus <InlineMath math="10" /> Schülern. Beide Wahlen sind unabhängig, nach der Produktregel ist also **jedes Paar gleich wahrscheinlich**.
 
 <BlockMath math="12\cdot10=120\text{ Paare}" />
 
-# Paare aus demselben Klub
+## Paare aus demselben Klub
 
 Zähle die Paare Klub für Klub, indem du die Anzahl der Schüler aus Klasse XI und Klasse XII in diesem Klub multiplizierst. Die drei Klubs überschneiden sich nicht, also **addierst du die Ergebnisse**.
 
@@ -30,7 +42,9 @@ Dieses Diagramm zeigt den neuen Ergebnisraum. **Nur diese drei Balken bleiben, s
   valueLabel="Anzahl der Paare"
 />
 
-# Die bedingte Wahrscheinlichkeit
+**Robotik allein enthält mehr als die Hälfte der Paare aus demselben Klub**, denn <InlineMath math="20" /> ist mehr als die Hälfte von <InlineMath math="38" />.
+
+## Die bedingte Wahrscheinlichkeit
 
 Von den <InlineMath math="38" /> Paaren, die die Bedingung erfüllen, sind <InlineMath math="20" /> Robotik-Paare. **Der Nenner ist <InlineMath math="38" />**, nicht <InlineMath math="120" />.
 
@@ -38,11 +52,13 @@ Von den <InlineMath math="38" /> Paaren, die die Bedingung erfüllen, sind <Inli
 
 Das passt: Robotik hat die meisten Paare aus demselben Klub, also liegt die Wahrscheinlichkeit über einem Halb.
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Nenner und Paarzählung
 
 - <InlineMath math="\frac16" /> ist <InlineMath math="\frac{20}{120}" />. Hier wird durch alle Paare geteilt, obwohl die Bedingung „gleicher Klub“ schon bekannt ist.
 - <InlineMath math="\frac{19}{60}" /> ist <InlineMath math="\frac{38}{120}" />, die Wahrscheinlichkeit der Bedingung selbst, nicht die gesuchte.
-- <InlineMath math="\frac{9}{22}" /> addiert Schülerzahlen, <InlineMath math="\frac{4+5}{9+8+5}" />, als würde nur eine Person gewählt. Paare zählst du durch **Multiplizieren**, nicht durch Addieren.
-- <InlineMath math="\frac{18}{37}" /> wählt zwei beliebige Schüler der Klassen XI und XII aus einem Klub, <InlineMath math="\frac{\binom92}{\binom92+\binom82+\binom52}=\frac{36}{74}" />. Verlangt ist aber genau ein Schüler der Klasse XI und einer der Klasse XII.
+- <InlineMath math="\frac{9}{22}" /> addiert Schülerzahlen, also <InlineMath math="9" /> Robotik-Schüler von <InlineMath math="22" /> Schülern der drei Klubs, als würde nur eine Person gewählt. Paare zählst du durch **Multiplizieren**, nicht durch Addieren.
+- <InlineMath math="\frac{18}{37}" /> wählt zwei beliebige Schüler der Klassen XI und XII aus einem Klub, sodass Robotik <InlineMath math="36" /> von <InlineMath math="74" /> Paaren erhält. Verlangt ist aber genau ein Schüler der Klasse XI und einer der Klasse XII.
 
-Die Wahrscheinlichkeit, dass beide im Robotik-Klub sind, beträgt also <InlineMath math="\frac{10}{19}" />.
+# Antwort
+
+**Die Wahrscheinlichkeit, dass beide im Robotik-Klub sind, beträgt <InlineMath math="\frac{10}{19}" />**, also <InlineMath math="20" /> Robotik-Paare von <InlineMath math="38" /> Paaren aus demselben Klub.

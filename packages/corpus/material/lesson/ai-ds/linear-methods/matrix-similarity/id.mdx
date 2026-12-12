@@ -17,6 +17,8 @@ Dua matriks <InlineMath math="A, B \in \mathbb{K}^{n \times n}" /> dikatakan **s
 
 Matriks <InlineMath math="S" /> adalah matriks perubahan basis yang menghubungkan kedua representasi.
 
+> Bayangkan <InlineMath math="S" /> sebagai penerjemah antarbahasa koordinat. Kamu mengubah masukan dengan <InlineMath math="S" />, menjalankan <InlineMath math="A" />, lalu menerjemahkan hasilnya kembali dengan <InlineMath math="S^{-1}" />, sehingga aksi geometrisnya tetap utuh.
+
 ## Transformasi Basis dan Representasi Koordinat
 
 Matriks yang serupa mewakili transformasi linear yang sama dalam dua basis berbeda. Misalkan <InlineMath math="e_1, \ldots, e_n \in \mathbb{K}^n" /> adalah basis kanonik dan <InlineMath math="v_1, \ldots, v_n \in \mathbb{K}^n" /> adalah basis lain dari <InlineMath math="\mathbb{K}^n" />.
@@ -47,14 +49,14 @@ Sekarang pertimbangkan transformasi linear <InlineMath math="y = A \cdot x" />. 
 <BlockMath math="\eta = \begin{pmatrix} \eta_1 \\ \vdots \\ \eta_n \end{pmatrix} = S^{-1} \cdot y" />
 </MathContainer>
 
-Oleh karena itu:
+Dari hubungan di atas, kita peroleh:
 
 <MathContainer>
 <BlockMath math="S \cdot \eta = y = A \cdot x" />
 <BlockMath math="= A \cdot S \cdot \xi" />
 </MathContainer>
 
-**Hubungan koordinat** tersebut juga dapat ditulis sebagai berikut.
+**Hubungan koordinat** itu juga dapat ditulis dalam bentuk berikut.
 
 <BlockMath math="\eta = S^{-1} \cdot A \cdot S \cdot \xi" />
 
@@ -64,7 +66,14 @@ Dalam basis <InlineMath math="v_1, \ldots, v_n" />, transformasi linear <InlineM
 
 Jadi, matriks serupa merepresentasikan satu transformasi linear terhadap basis yang berbeda dari <InlineMath math="\mathbb{K}^n" />.
 
-Dengan <InlineMath math="A=\operatorname{diag}(2,3)" /> dan kolom <InlineMath math="s_1=(1,0)" />, <InlineMath math="s_2=(1,1)" />, kamu dapat <InlineMath math="As_1=(2,0)=2s_1" /> dan <InlineMath math="As_2=(2,3)=-s_1+3s_2" />. Koordinat kedua bayangan ini dalam basis <InlineMath math="s_1,s_2" /> adalah kolom <InlineMath math="B=\begin{pmatrix}2&-1\\0&3\end{pmatrix}" />.
+Ambil <InlineMath math="A=\operatorname{diag}(2,3)" /> dengan kolom basis <InlineMath math="s_1=(1,0)" /> dan <InlineMath math="s_2=(1,1)" />. Menerapkan <InlineMath math="A" /> pada kedua vektor basis dan menuliskannya dalam basis baru menghasilkan
+
+<MathContainer>
+<BlockMath math="As_1 = (2, 0) = 2s_1, \qquad As_2 = (2, 3) = -s_1 + 3s_2" />
+<BlockMath math="B = \begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix}" />
+</MathContainer>
+
+Koordinat kedua bayangan ini dalam basis <InlineMath math="s_1,s_2" /> membentuk kolom-kolom <InlineMath math="B" />.
 
 <MathVisual
   title={<>Kolom <InlineMath math="B" /> dibaca dari bayangan <InlineMath math="s_1" /> dan <InlineMath math="s_2" /></>}
@@ -89,6 +98,8 @@ Dengan <InlineMath math="A=\operatorname{diag}(2,3)" /> dan kolom <InlineMath ma
     "second": <InlineMath math="As_2=-s_1+3s_2" />,
   }}
 />
+
+Perhatikan bahwa sisi hijau toska meregang lurus searah <InlineMath math="s_1" />, sedangkan sisi magenta condong ke kiri dari <InlineMath math="s_2" />. Pergeseran ke kiri inilah yang memunculkan entri luar diagonal <InlineMath math="-1" /> pada <InlineMath math="B" /> meski <InlineMath math="A" /> diagonal.
 
 ## Contoh Perubahan Basis Terurai
 
@@ -119,7 +130,11 @@ Mengubah kembali koordinat menghasilkan **vektor keluaran yang sama**:
 
 <BlockMath math="S\begin{pmatrix}1\\3\end{pmatrix}=\begin{pmatrix}1+3\\3\end{pmatrix}=\begin{pmatrix}4\\3\end{pmatrix}=Ax" />
 
-Grid abu-abu di bawah dibangun dari kolom <InlineMath math="s_1=(1,0)^T" /> dan <InlineMath math="s_2=(1,1)^T" />, jadi setiap titik potongnya punya koordinat bulat terhadap basis baru. Ruas oranye <InlineMath math="x" /> berakhir di titik <InlineMath math="1\cdot s_1+1\cdot s_2" />, sesuai <InlineMath math="\xi=(1,1)^T" />. Ruas magenta <InlineMath math="Ax=(4,3)^T" /> dicapai lewat jalur kuning <InlineMath math="1\cdot s_1+3\cdot s_2" />, sesuai <InlineMath math="B\xi=(1,3)^T" />. Ruasnya sama, cuma cara membaca koordinatnya yang berbeda.
+Grid abu-abu di bawah mengikuti kolom <InlineMath math="s_1=(1,0)^T" /> dan <InlineMath math="s_2=(1,1)^T" />, sehingga setiap titik potongnya punya koordinat bulat dalam basis baru. Kedua vektor terurai rapi sepanjang grid ini:
+
+<BlockMath math="x = 1 \cdot s_1 + 1 \cdot s_2, \qquad Ax = 1 \cdot s_1 + 3 \cdot s_2" />
+
+Ruas oranye <InlineMath math="x" /> cocok dengan <InlineMath math="\xi=(1,1)^T" />, sedangkan ruas magenta <InlineMath math="Ax" /> cocok dengan <InlineMath math="B\xi=(1,3)^T" /> di sepanjang jalur kuning.
 
 <MathVisual
   title={<>Vektor yang sama dibaca dalam basis <InlineMath math="s_1,s_2" /></>}
@@ -161,11 +176,13 @@ Grid abu-abu di bawah dibangun dari kolom <InlineMath math="s_1=(1,0)^T" /> dan 
   }}
 />
 
+Ikuti jalur kuning satu langkah searah <InlineMath math="s_1" /> dan tiga langkah searah <InlineMath math="s_2" />. Kamu tiba tepat di ujung vektor magenta <InlineMath math="Ax" />, membuktikan bahwa hanya cara membaca koordinatnya yang berubah sementara vektor geometrisnya tetap diam.
+
 ## Sifat Invarian Matriks Serupa
 
 Karena matriks serupa menjelaskan transformasi yang sama dalam koordinat berbeda, <Highlight>sifat yang tidak bergantung pada basis tetap terjaga</Highlight>. Keduanya memiliki polinomial karakteristik, determinan, jejak, peringkat, nilai eigen beserta multiplisitas aljabar, polinomial minimal, dan ukuran blok Jordan yang sama.
 
-Namun, keduanya tidak harus memiliki entri, koordinat vektor eigen, norma Euklides, sifat simetris, atau ortogonalitas yang sama. Sifat-sifat tersebut dapat bergantung pada basis yang dipilih. Perubahan basis uniter atau ortogonal mempertahankan lebih banyak struktur geometris daripada transformasi keserupaan umum.
+Namun, keduanya tidak harus memiliki entri, koordinat vektor eigen, norma Euklides, sifat simetris, atau ortogonalitas yang sama. Sifat-sifat ini dapat bergantung pada basis yang dipilih. Perubahan basis uniter atau ortogonal mempertahankan lebih banyak struktur geometris daripada transformasi keserupaan umum.
 
 | Dipertahankan oleh keserupaan | Tidak selalu dipertahankan |
 | --- | --- |
@@ -182,7 +199,7 @@ Namun, keduanya tidak harus memiliki entri, koordinat vektor eigen, norma Euklid
 <BlockMath math="= \det(S^{-1}) \cdot \det(A) \cdot \det(S)" />
 </MathContainer>
 
-Karena <InlineMath math="\det(S^{-1}) = \frac{1}{\det(S)}" />, maka:
+Karena <InlineMath math="\det(S^{-1})" /> adalah kebalikan dari <InlineMath math="\det(S)" />, kedua faktor ini saling meniadakan:
 
 <MathContainer>
 <BlockMath math="\det(B) = \frac{1}{\det(S)} \cdot \det(A) \cdot \det(S)" />
@@ -191,7 +208,11 @@ Karena <InlineMath math="\det(S^{-1}) = \frac{1}{\det(S)}" />, maka:
 
 ### Korespondensi Nilai Eigen
 
-Jika <InlineMath math="v \in \mathbb{K}^n" /> adalah vektor eigen dari <InlineMath math="A" /> dengan nilai eigen <InlineMath math="\lambda \in \mathbb{K}" />, sehingga <InlineMath math="A \cdot v = \lambda \cdot v" />, maka <InlineMath math="w = S^{-1} \cdot v" /> adalah vektor eigen dari <InlineMath math="B" /> dengan **nilai eigen yang sama**:
+Misalkan <InlineMath math="v \in \mathbb{K}^n" /> adalah vektor eigen dari <InlineMath math="A" /> dengan nilai eigen <InlineMath math="\lambda \in \mathbb{K}" />. Mendefinisikan vektor hasil transformasi <InlineMath math="w" /> memberi
+
+<BlockMath math="A \cdot v = \lambda \cdot v, \qquad w = S^{-1} \cdot v" />
+
+Maka <InlineMath math="w" /> adalah vektor eigen dari <InlineMath math="B" /> dengan **nilai eigen yang sama**:
 
 <MathContainer>
 <BlockMath math="B \cdot w = S^{-1} \cdot A \cdot S \cdot w" />
@@ -202,7 +223,11 @@ Jika <InlineMath math="v \in \mathbb{K}^n" /> adalah vektor eigen dari <InlineMa
 
 Keserupaan matriks mempertahankan spektrum. Ketika basis berubah, koordinat vektor eigen berubah dari <InlineMath math="v" /> menjadi <InlineMath math="S^{-1}v" />, tetapi keduanya mewakili arah geometris yang sama.
 
-<InlineMath math="A=\operatorname{diag}(2,3)" /> dan <InlineMath math="B=\begin{pmatrix}2&-1\\0&3\end{pmatrix}" /> punya polinomial karakteristik yang sama, <InlineMath math="t^2-5t+6=(t-2)(t-3)" />. Satu kurva ini membawa semua invarian sekaligus: akarnya adalah nilai eigen, koefisien <InlineMath math="-5" /> adalah lawan jejaknya, dan suku tetap <InlineMath math="6" /> adalah determinannya.
+Baik <InlineMath math="A" /> maupun <InlineMath math="B" /> dari contoh tadi menghasilkan polinomial karakteristik yang sama:
+
+<BlockMath math="p(t) = t^2 - 5t + 6 = (t - 2)(t - 3)" />
+
+Satu kurva ini membawa semua invarian penting sekaligus. Akarnya adalah nilai eigen, koefisien <InlineMath math="-5" /> adalah lawan jejaknya, dan suku tetap <InlineMath math="6" /> adalah determinannya.
 
 <MathVisual
   title={<>Satu polinomial untuk <InlineMath math="A" /> dan <InlineMath math="B" /></>}
@@ -225,3 +250,5 @@ Keserupaan matriks mempertahankan spektrum. Ketika basis berubah, koordinat vekt
     "intercept": <InlineMath math="\det A=\det B=6" />,
   }}
 />
+
+Karena <InlineMath math="A" /> dan <InlineMath math="B" /> menggambar parabola yang persis sama, perubahan basis tidak bisa menggeser titik potong magenta di <InlineMath math="2" /> dan <InlineMath math="3" /> ataupun titik kuning di <InlineMath math="6" />. Semua invarian yang bebas dari pilihan basis terkunci pada kurva ini.

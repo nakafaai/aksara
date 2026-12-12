@@ -1,10 +1,6 @@
 import { Array as Arr, Option, Schema } from "effect";
-
-import {
-  type SamplePoint,
-  SamplePointSchema,
-  type SampleRange,
-} from "#contracts/math/formula/box";
+import type { SamplePoint, SampleRange } from "#contracts/math/formula/box";
+import { SamplePointSchema } from "#contracts/math/formula/box";
 
 /** Cells along each side of a sampled surface. */
 export const MESH_CELLS = 96;
@@ -15,7 +11,7 @@ export const MESH_CELLS = 96;
  */
 export const SampleGridSchema = Schema.Struct({
   columns: Schema.Int,
-  points: Schema.Array(Schema.Option(SamplePointSchema)),
+  points: SamplePointSchema.pipe(Schema.Option, Schema.Array),
   rows: Schema.Int,
 });
 export type SampleGrid = typeof SampleGridSchema.Type;

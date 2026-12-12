@@ -7,13 +7,13 @@ export const metadata = {
     subject: "Derivative Functions",
 };
 
-## Why Trigonometric Derivatives Use Radians
+## Why Radians Are Required
 
 Trigonometric functions use the same [sum, product, quotient, and chain rules](/en/subjects/mathematics/derivative-function/properties-of-derivative-function) as algebraic functions. What changes is the set of basic derivatives we start from.
 
-The formulas below assume that angles are measured in **radians**. If an angle is measured in degrees, the chain rule introduces the additional factor <InlineMath math="\pi/180" />.
+The formulas below assume that angles are measured in **radians**. In radians, an angle equals arc length on a unit circle, so small angles match their sine closely and keep the sine derivative equal to <InlineMath math="\cos x" />. Measuring angles in degrees forces the chain rule to add a factor of <InlineMath math="\pi/180" /> each time.
 
-## Basic Trigonometric Derivatives
+## Six Basic Trig Formulas
 
 The sine and cosine formulas <Highlight>follow from [the limit definition of the derivative](/en/subjects/mathematics/derivative-function/concept-of-derivative-function)</Highlight>. The remaining four can then be derived from trigonometric identities together with the product or quotient rule.
 
@@ -28,6 +28,10 @@ The table pairs each function with its derivative and the condition under which 
 | <InlineMath math="\sec x" /> | <InlineMath math="\sec x\tan x" /> | <InlineMath math="\cos x\ne0" /> |
 | <InlineMath math="\csc x" /> | <InlineMath math="-\csc x\cot x" /> | <InlineMath math="\sin x\ne0" /> |
 
+Notice that tangent and secant share the restriction <InlineMath math="\cos x \ne 0" />, whereas cotangent and cosecant break wherever <InlineMath math="\sin x = 0" />. Checking those vertical asymptotes before differentiating prevents applying a simplified derivative at excluded angles.
+
+> Every co-function in this table carries a minus sign in its derivative. Cosine, cotangent, and cosecant all differentiate with a negative leading sign, while sine, tangent, and secant stay positive.
+
 ## Connecting Sine to Its Slope
 
 For <InlineMath math="f(x)=\sin x" />, the derivative <InlineMath math="f'(x)=\cos x" /> gives the **slope of the sine curve**. At <InlineMath math="x=0" />, the sine slope is <InlineMath math="1" />. At the sine maximum <InlineMath math="x=\pi/2" />, the slope becomes <InlineMath math="0" />.
@@ -40,9 +44,9 @@ For <InlineMath math="f(x)=\sin x" />, the derivative <InlineMath math="f'(x)=\c
   chartConfig={{ value: { label: "Slope of sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-On <InlineMath math="-\pi/2<x<\pi/2" />, cosine is positive, so sine increases. On <InlineMath math="\pi/2<x<\pi" />, cosine is negative, so sine decreases. A **zero derivative** at the maximum means the tangent is horizontal.
+Between <InlineMath math="-\pi/2" /> and <InlineMath math="\pi/2" />, cosine is positive, so sine climbs upward. Between <InlineMath math="\pi/2" /> and <InlineMath math="\pi" />, cosine turns negative, so sine falls back down. A **zero derivative** at the peak marks a flat horizontal tangent.
 
-Now the heights of <InlineMath math="\sin x" /> at the same angles: <InlineMath math="0" />, <InlineMath math="\tfrac12" />, about <InlineMath math="0.866" />, <InlineMath math="1" />, then back down. The bars rise exactly where the cosine bars are positive and fall where they are negative.
+Now inspect the heights of <InlineMath math="\sin x" /> at the same angles: <InlineMath math="0" />, <InlineMath math="\tfrac12" />, about <InlineMath math="0.866" />, <InlineMath math="1" />, and back down. The bars rise exactly where the cosine bars stay positive and drop wherever cosine turns negative.
 
 <BarChart
   title={<>Heights of <InlineMath math="\sin x" /> from <InlineMath math="0" /> to <InlineMath math="\pi" /></>}
@@ -52,128 +56,46 @@ Now the heights of <InlineMath math="\sin x" /> at the same angles: <InlineMath 
   chartConfig={{ value: { label: "sin x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Applying the Rules to Trigonometric Functions
+Both charts move in lockstep across the interval. At <InlineMath math="x = \pi/2" />, the sine bar reaches its summit of <InlineMath math="1" /> right where the cosine bar shrinks to zero.
+
+## Rules on Trig Expressions
 
 The examples below combine these formulas with familiar derivative rules. Identify the outer rule first, then **differentiate the angle** and multiply, because the derivative of <InlineMath math="\sin u" /> is <InlineMath math="\cos u" /> multiplied by the derivative of <InlineMath math="u" />.
 
-### Combination of Algebra and Trigonometry
+### Sums with Algebra
 
-Find the derivative of <InlineMath math="y = 2 \sin x + 5x" />.
-
-**Solution**:
-
-We can differentiate this function term by term using the sum rule.
+Start with <InlineMath math="y = 2 \sin x + 5x" />. Differentiate each term separately using the **sum rule**.
 
 <MathContainer>
-    <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
-    <BlockMath math="y' = 2(\cos x) + 5(1)" />
-    <BlockMath math="y' = 2 \cos x + 5" />
+  <BlockMath math="y' = \frac{d}{dx}(2 \sin x) + \frac{d}{dx}(5x)" />
+  <BlockMath math="y' = 2(\cos x) + 5(1)" />
+  <BlockMath math="y' = 2 \cos x + 5" />
 </MathContainer>
 
-### Using the Product Rule
-
-Find the derivative of <InlineMath math="y = 2 \sin x \tan x" />.
-
-**Solution**:
-
-Use the product rule <InlineMath math="y' = u'v + uv'" />.
-
-Let <InlineMath math="u = 2 \sin x" /> and <InlineMath math="v = \tan x" />.
-
-Then <InlineMath math="u' = 2 \cos x" /> and <InlineMath math="v' = \sec^2 x" />.
+The same term-by-term approach handles subtraction, as in <InlineMath math="f(x) = 4x^3 - 5 \cos x" />. Watch the double negative when differentiating <InlineMath math="-5 \cos x" />.
 
 <MathContainer>
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
-    <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
+  <BlockMath math="f'(x) = \frac{d}{dx}(4x^3) - 5\frac{d}{dx}(\cos x)" />
+  <BlockMath math="f'(x) = 12x^2 - 5(-\sin x) = 12x^2 + 5 \sin x" />
 </MathContainer>
 
-### Using the Quotient Rule
+### Products of Trig Terms
 
-On its domain <InlineMath math="\sin x \ne 0" />, find the derivative of <InlineMath math="y = \frac{1 + \cos x}{\sin x}" />.
-
-**Solution**:
-
-Use the quotient rule <InlineMath math="y' = \frac{u'v - uv'}{v^2}" />.
-
-Let <InlineMath math="u = 1 + \cos x" /> and <InlineMath math="v = \sin x" />.
-
-Then <InlineMath math="u' = -\sin x" /> and <InlineMath math="v' = \cos x" />.
-
-Compute the numerator first:
+Next, differentiate <InlineMath math="y = 2 \sin x \tan x" /> using the **product rule** <InlineMath math="y' = u'v + uv'" />. Set <InlineMath math="u = 2 \sin x" /> and <InlineMath math="v = \tan x" />, so <InlineMath math="u' = 2 \cos x" /> and <InlineMath math="v' = \sec^2 x" />.
 
 <MathContainer>
-  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
-
-  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
-  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
-  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)(\tan x) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="\begin{aligned} y' &amp;= (2 \cos x)\left(\frac{\sin x}{\cos x}\right) \\ &amp;\quad{}+ (2 \sin x)(\sec^2 x) \end{aligned}" />
+  <BlockMath math="y' = 2 \sin x + 2 \sin x \sec^2 x" />
 </MathContainer>
-    Use the Pythagorean identity:
 
-<BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
-    Factor the expression:
+Apply the same product rule to <InlineMath math="f(x) = \sin x \cos x" /> with <InlineMath math="u = \sin x" /> and <InlineMath math="v = \cos x" />, giving <InlineMath math="u' = \cos x" /> and <InlineMath math="v' = -\sin x" />.
 
 <MathContainer>
-  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
-  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+  <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) + (\sin x)(-\sin x) \\ &amp;= \cos^2 x - \sin^2 x \\ &amp;= \cos(2x) \end{aligned}" />
 </MathContainer>
 
-The simplified formula is valid only on the original domain, so values with <InlineMath math="\sin x=0" /> remain excluded even if the final expression appears defined there.
-
-## Exercises
-
-Each problem asks for the first derivative of a trigonometric expression, and **the second one is a product**. Choose the rule that matches the structure.
-
-1. Find the first derivative of <InlineMath math="f(x) = 4x^3 - 5 \cos x" />.
-2. Find the first derivative of <InlineMath math="f(x) = \sin x \cos x" />.
-
-### Answer Key
-
-1.  **Solution**:
-
-    Use the subtraction rule to differentiate each term separately.
-
-    **Step 1**: Differentiate the first term
-
-    The derivative of <InlineMath math="4x^3" /> using the power rule is <InlineMath math="3 \cdot 4x^{3-1} = 12x^2" />.
-
-    **Step 2**: Differentiate the second term
-
-    The derivative of <InlineMath math="-5 \cos x" /> is <InlineMath math="-5(-\sin x) = 5 \sin x" />.
-
-    **Step 3**: Combine the results
-
-    <BlockMath math="f'(x) = 12x^2 + 5 \sin x" />
-
-    So, the derivative of the function is <InlineMath math="12x^2 + 5 \sin x" />.
-
-2.  **Solution**:
-
-    Use the product rule, <InlineMath math="f'(x) = u'v + uv'" />.
-
-    **Step 1**: Determine <InlineMath math="u" />, <InlineMath math="v" />, <InlineMath math="u'" />, and <InlineMath math="v'" />
-
-    Let <InlineMath math="u = \sin x" /> and <InlineMath math="v = \cos x" />.
-
-    Then, <InlineMath math="u' = \cos x" /> and <InlineMath math="v' = -\sin x" />.
-
-    **Step 2**: Apply the Product Rule
-
-    <MathContainer>
-        <BlockMath math="\begin{aligned} f'(x) &amp;= (\cos x)(\cos x) \\ &amp;\quad{}+ (\sin x)(-\sin x) \end{aligned}" />
-        <BlockMath math="f'(x) = \cos^2 x - \sin^2 x" />
-    </MathContainer>
-
-    **Step 3**: Use a Trigonometric Identity (Optional)
-
-    The result can also be simplified using the double angle identity, <InlineMath math="\cos(2x) = \cos^2 x - \sin^2 x" />.
-
-    <BlockMath math="f'(x) = \cos(2x)" />
-
-    So, the derivative of the function is <InlineMath math="\cos(2x)" />.
-
-Exercise 2 as a chart: the derivative <InlineMath math="\cos 2x" /> of <InlineMath math="\sin x \cos x = \tfrac12 \sin 2x" /> is positive up to <InlineMath math="x = \tfrac{\pi}{4}" /> and negative after it, so <InlineMath math="\sin x \cos x" /> reaches its largest value <InlineMath math="\tfrac12" /> at <InlineMath math="\tfrac{\pi}{4}" />.
+The double-angle identity simplifies the result cleanly to <InlineMath math="\cos(2x)" />. Inspecting its bars from <InlineMath math="0" /> to <InlineMath math="\pi/2" /> shows where <InlineMath math="\sin x \cos x" /> rises and falls.
 
 <BarChart
   title={<>Values of <InlineMath math="\cos 2x" /></>}
@@ -182,3 +104,30 @@ Exercise 2 as a chart: the derivative <InlineMath math="\cos 2x" /> of <InlineMa
   data={[["0", 0], ["π/8", 1 / 8], ["π/4", 1 / 4], ["3π/8", 3 / 8], ["π/2", 1 / 2]].map(([name, k]) => ({ name, value: Math.round(1000 * Math.cos(2 * k * Math.PI)) / 1000 }))}
   chartConfig={{ value: { label: "cos 2x", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
+
+The derivative bars stay positive up to <InlineMath math="x = \pi/4" /> and flip negative right after, proving that <InlineMath math="\sin x \cos x" /> hits its maximum value of <InlineMath math="\tfrac12" /> at <InlineMath math="x = \pi/4" />.
+
+### Quotients of Trig Terms
+
+On the domain <InlineMath math="\sin x \ne 0" />, differentiate the following **trigonometric quotient**.
+
+<BlockMath math="y = \frac{1 + \cos x}{\sin x}" />
+
+Apply the quotient rule with <InlineMath math="u = 1 + \cos x" /> and <InlineMath math="v = \sin x" />, giving <InlineMath math="u' = -\sin x" /> and <InlineMath math="v' = \cos x" />.
+
+<MathContainer>
+  <BlockMath math="\begin{aligned} N &amp;=(-\sin x)(\sin x) \\ &amp;\quad{}-(1+\cos x)(\cos x) \end{aligned}" />
+  <BlockMath math="y'=\frac{N}{(\sin x)^2}" />
+  <BlockMath math="y' = \frac{-\sin^2 x - (\cos x + \cos^2 x)}{\sin^2 x}" />
+  <BlockMath math="y' = \frac{-(\sin^2 x + \cos^2 x) - \cos x}{\sin^2 x}" />
+</MathContainer>
+
+Replace <InlineMath math="\sin^2 x + \cos^2 x" /> with <InlineMath math="1" /> and rewrite the denominator with the Pythagorean identity, then factor and cancel <InlineMath math="1 + \cos x" />.
+
+<MathContainer>
+  <BlockMath math="y' = \frac{-1 - \cos x}{1 - \cos^2 x}" />
+  <BlockMath math="y' = \frac{-(1 + \cos x)}{(1 - \cos x)(1 + \cos x)}" />
+  <BlockMath math="y' = \frac{-1}{1 - \cos x} = \frac{1}{\cos x - 1}" />
+</MathContainer>
+
+The simplified formula stays valid only on the original domain, so values with <InlineMath math="\sin x = 0" /> remain excluded even when the reduced expression looks defined there.

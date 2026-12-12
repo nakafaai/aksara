@@ -1,27 +1,73 @@
-# Die Klammer spürt nur den Überdruck, und das Druckgesetz braucht Kelvin
+# Gegeben
 
-Die Deckelfläche ist <InlineMath math="5{,}0 \times 10^{-3}" /> Quadratmeter, <InlineMath math="150" /> N bedeuten also einen **Überdruck** von <InlineMath math="30" /> kPa gegenüber der Außenluft, innen absolut <InlineMath math="130" /> kPa.
+Ein Glas mit trockener Luft wird bei <InlineMath math="27^\circ\text{C}" /> und einem Luftdruck von <InlineMath math="100\text{ kPa}" /> verschlossen, und sein Volumen bleibt gleich. Die Klammer am Deckel gibt nach, wenn **die resultierende Kraft der Luft nach außen auf den Deckel <InlineMath math="150\text{ N}" /> erreicht**.
+
+Das gefragte Glas hat einen **Deckel mit <InlineMath math="100\text{ cm}^2" /> Fläche** und ist genauso verschlossen. Dieser Deckel wird bei der Temperatur des Nachgebens wieder festgeklemmt, mit der Luft innen bei Luftdruck, und das Glas kühlt dann auf <InlineMath math="27^\circ\text{C}" /> ab.
+
+# Gesucht
+
+Die Temperatur, bei der die Klammer am Glas mit dem Deckel von <InlineMath math="100\text{ cm}^2" /> nachgibt, und die resultierende Kraft der Luft nach innen auf diesen wieder verschlossenen Deckel, wenn das Glas auf <InlineMath math="27^\circ\text{C}" /> abgekühlt ist.
+
+# Lösung
+
+Ein Marmeladenglas aus dem Kühlschrank lässt sich schwer öffnen, weil die Luft außen den Deckel stärker hinunterdrückt, als die Luft innen ihn hochdrückt. **Der Deckel spürt nur den Unterschied** zwischen diesen beiden Kräften.
+
+> Ein Deckel spürt nur den Unterschied zwischen Innen- und Außendruck, mal seiner Fläche. Das Druckgesetz bei konstantem Volumen gilt nur mit dem absoluten Druck und der Temperatur in Kelvin.
+
+## Druck beim Nachgeben der Klammer
+
+Rechne die Deckelfläche in Quadratmeter um. Die <InlineMath math="150\text{ N}" /> sind **die Überkraft gegenüber der Außenluft**, legen also den Überdruck fest, und dann kommt der Außendruck wieder dazu.
+
+<BlockMath math="\begin{aligned}
+A &= 100\text{ cm}^2 = 1{,}0\times 10^{-2}\text{ m}^2\\
+\Delta p &= \frac{F}{A} = \frac{150}{1{,}0\times 10^{-2}} = 15\text{ kPa}\\
+p &= 100 + 15 = 115\text{ kPa}
+\end{aligned}" />
+
+## Temperatur aus dem Druckgesetz
+
+Das Volumen ist fest, also bleibt der Druck geteilt durch die Temperatur in Kelvin gleich. Starte bei **<InlineMath math="27^\circ\text{C}" />, also <InlineMath math="300\text{ K}" />**.
+
+<BlockMath math="\begin{aligned}
+\frac{p_1}{T_1} &= \frac{p_2}{T_2}\\
+T_2 &= 300\times\frac{115}{100} = 345\text{ K}\\
+\theta &= 345 - 273 = 72^\circ\text{C}
+\end{aligned}" />
+
+Das Flussdiagramm verfolgt diese Kette für den großen Deckel. Achte auf den Schritt, in dem der Außendruck wieder addiert wird, bevor das Druckgesetz zum Einsatz kommt.
 
 <Mermaid
   title={<>Von der Klammerkraft zur Temperatur</>}
   description={<>Die Klammer spürt nur den Unterschied zwischen Innen- und Außendruck. Der Außendruck dazu gibt den Druck der Luft, das Gesetz von Amontons in Kelvin die Temperatur.</>}
   chart={`
     flowchart LR
-      N0["Fläche: 50 cm² = 5,0 × 10⁻³ m²"] --> N1["Überdruck: 150 ÷ 5,0 × 10⁻³ = 30 kPa"]
-      N1 --> N2["Innen: 100 + 30 = 130 kPa"]
-      N2 --> N3["T = 300 × 130 ÷ 100 = 390 K"]
-      N3 --> N4["390 − 273 = 117 °C"]
+      N0["Fläche: 100 cm² = 1,0 × 10⁻² m²"] --> N1["Überdruck: 150 ÷ 1,0 × 10⁻² = 15 kPa"]
+      N1 --> N2["Innen: 100 + 15 = 115 kPa"]
+      N2 --> N3["T = 300 × 115 ÷ 100 = 345 K"]
+      N3 --> N4["345 − 273 = 72 °C"]
   `}
 />
 
-Bei konstantem Volumen bleibt <InlineMath math="p \div T" /> in Kelvin gleich: <InlineMath math="T = 300 \times 130 \div 100 = 390" /> K, das sind <InlineMath math="117^\circ\text{C}" />.
+Der kleine Deckel mit <InlineMath math="50\text{ cm}^2" /> bräuchte <InlineMath math="30\text{ kPa}" /> Überdruck und <InlineMath math="117^\circ\text{C}" />, also **gibt ein größerer Deckel früher nach**, bei einer niedrigeren Temperatur.
 
-**Der größere Deckel**: Dieselben <InlineMath math="150" /> N auf <InlineMath math="1{,}0 \times 10^{-2}" /> Quadratmetern sind nur <InlineMath math="15" /> kPa Überdruck, die Luft muss also nur <InlineMath math="115" /> kPa erreichen, bei <InlineMath math="300 \times 1{,}15 = 345" /> K, das sind <InlineMath math="72^\circ\text{C}" />. **Ein größerer Deckel gibt früher nach**.
+## Kraft auf den wieder verschlossenen Deckel
 
-**Das wieder verschlossene Glas kühlt ab**: Die Luft wird bei <InlineMath math="100" /> kPa und <InlineMath math="345" /> K eingeschlossen, bei <InlineMath math="300" /> K hat sie also <InlineMath math="100 \times 300 \div 345 = 87" /> kPa. Die Außenluft überwiegt um <InlineMath math="13" /> kPa auf <InlineMath math="0{,}010\text{ m}^2" />, eine Nettokraft nach innen von etwa <InlineMath math="130" /> N, **weniger** als die Grenze der Klammer, weil das Glas nur von <InlineMath math="72^\circ\text{C}" /> abkühlte.
+Der Deckel kommt bei <InlineMath math="345\text{ K}" /> wieder drauf, mit der Luft innen bei <InlineMath math="100\text{ kPa}" />. Beim Abkühlen auf <InlineMath math="300\text{ K}" /> bei festem Volumen **fällt der Druck der eingeschlossenen Luft unter den Außendruck**.
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+p_3 &= 100\times\frac{300}{345} = 86{,}96\text{ kPa}\\
+\Delta p &= 100 - 86{,}96 = 13{,}04\text{ kPa}\\
+F &= \Delta p\,A = (13{,}04\times 10^3)(1{,}0\times 10^{-2}) = 130\text{ N}
+\end{aligned}" />
 
-- <InlineMath math="150\text{ N}" /> setzt den Druck nach innen gleich der Grenze der Klammer, doch er hängt davon ab, wie weit das Glas **abkühlt**.
-- <InlineMath math="345^\circ\text{C}" /> vergisst, **aus Kelvin zurückzurechnen**.
-- <InlineMath math="65\text{ N}" /> nimmt die Fläche des **kleineren Deckels**.
+Jetzt gewinnt die Außenluft und drückt den Deckel **mit etwa <InlineMath math="130\text{ N}" /> nach innen**. Das ist weniger als <InlineMath math="150\text{ N}" />, weil das Abkühlen die <InlineMath math="100\text{ kPa}" /> mit dem Verhältnis <InlineMath math="300/345" /> verkleinert und so nur etwa <InlineMath math="13\text{ kPa}" /> wegnimmt.
+
+## Antworten ohne Druckunterschied oder ohne Kelvin
+
+- <InlineMath math="72^\circ\text{C}" /> mit <InlineMath math="150\text{ N}" /> setzt den Druck nach innen gleich der Grenze der Klammer, doch er hängt davon ab, **wie weit die eingeschlossene Luft abkühlt**.
+- <InlineMath math="345^\circ\text{C}" /> mit <InlineMath math="130\text{ N}" /> lässt die Temperatur **in Kelvin** stehen und nennt sie Grad Celsius.
+- <InlineMath math="72^\circ\text{C}" /> mit <InlineMath math="65\text{ N}" /> multipliziert den Druckunterschied mit der **Fläche des kleinen Deckels von <InlineMath math="50\text{ cm}^2" />** statt mit <InlineMath math="100\text{ cm}^2" />.
+
+# Antwort
+
+Die Klammer am Glas mit dem größeren Deckel gibt bei **<InlineMath math="72^\circ\text{C}" />** nach, und nach dem Wiederverschließen und Abkühlen auf <InlineMath math="27^\circ\text{C}" /> drückt die Luft diesen Deckel mit **etwa <InlineMath math="130\text{ N}" />** nach innen.

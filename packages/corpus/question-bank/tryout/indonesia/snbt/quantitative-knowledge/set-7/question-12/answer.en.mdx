@@ -1,8 +1,27 @@
+# Given
+
+There are <InlineMath math="20" /> students with whole-number scores. The scores <InlineMath math="5" />, <InlineMath math="6" />, <InlineMath math="7" />, <InlineMath math="8" />, and <InlineMath math="9" /> have frequencies <InlineMath math="3" />, <InlineMath math="5" />, <InlineMath math="6" />, <InlineMath math="4" />, and <InlineMath math="2" />. The four statements **change the data in different ways**, so the mean, median, and mode are recomputed for each one.
+
+# Asked
+
+Whether each of the four statements about changes in the mean, median, and mode is true or false.
+
+# Solution
+
+> The median depends on the position of the middle data, not on how large the values at the ends are. As long as the middle position still lands in the block of <InlineMath math="7" />s, the median stays <InlineMath math="7" />, whatever is added outside that block.
+
 Each statement changes the data in a different way, so each one needs its own recount. Here's the plan: compute the mean, median, and mode of the original data first, then **track the position of the middle value after every change**, because the median depends on positions, not on how big the values are.
 
-# Statistics of the original data
+## Statistics of the original data
 
-The sum of all scores is <InlineMath math="3(5)+5(6)+6(7)+4(8)+2(9)=15+30+42+32+18=137" />, so the mean is <InlineMath math="\frac{137}{20}=6.85" />. The cumulative frequencies show which positions each score occupies.
+The sum of all scores <InlineMath math="\Sigma" /> and the mean <InlineMath math="\bar x" /> come from the frequency table.
+
+<BlockMath math="\begin{aligned}
+\Sigma&=3(5)+5(6)+6(7)+4(8)+2(9)=15+30+42+32+18=137\\
+\bar x&=\frac{137}{20}=6.85
+\end{aligned}" />
+
+The cumulative frequencies show which positions each score occupies.
 
 | Score | <InlineMath math="5" /> | <InlineMath math="6" /> | <InlineMath math="7" /> | <InlineMath math="8" /> | <InlineMath math="9" /> |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -10,19 +29,19 @@ The sum of all scores is <InlineMath math="3(5)+5(6)+6(7)+4(8)+2(9)=15+30+42+32+
 
 There are <InlineMath math="20" /> values, so **the median is the average of the <InlineMath math="10" />th and <InlineMath math="11" />th values**. Both are <InlineMath math="7" />, so the median is <InlineMath math="7" />. The mode is also <InlineMath math="7" />, because its frequency <InlineMath math="6" /> is the largest.
 
-# Correcting a nine to a five
+## Correcting a nine to a five
 
-The sum drops by <InlineMath math="9-5=4" /> while the number of values stays <InlineMath math="20" />, so **the mean drops by <InlineMath math="\frac{4}{20}=0.2" />**, from <InlineMath math="6.85" /> to <InlineMath math="6.65" />. The frequency of <InlineMath math="5" /> becomes <InlineMath math="4" /> and that of <InlineMath math="9" /> becomes <InlineMath math="1" />, so the score <InlineMath math="7" /> now fills positions <InlineMath math="10" /> to <InlineMath math="15" />. The <InlineMath math="10" />th and <InlineMath math="11" />th values are still <InlineMath math="7" />, so the median doesn't change. The first statement is **true**.
+The sum drops by <InlineMath math="9-5=4" /> while the number of values stays <InlineMath math="20" />, so **the mean drops by <InlineMath math="\tfrac{4}{20}=0.2" />**, from <InlineMath math="6.85" /> to <InlineMath math="6.65" />. The frequency of <InlineMath math="5" /> becomes <InlineMath math="4" /> and that of <InlineMath math="9" /> becomes <InlineMath math="1" />, so the score <InlineMath math="7" /> now fills positions <InlineMath math="10" /> to <InlineMath math="15" />. The <InlineMath math="10" />th and <InlineMath math="11" />th values are still <InlineMath math="7" />, so the median doesn't change. The first statement is **true**.
 
-# One extra student
+## One extra student
 
 With one extra student there are <InlineMath math="21" /> values, an odd number. **When the number of values is odd, the median is the single value right in the middle**, here the <InlineMath math="11" />th value. That value is one student's score, so it's a whole number and can't be <InlineMath math="6.5" />. The second statement is **false**.
 
-# Two new students scoring six
+## Two new students scoring six
 
 The frequency of <InlineMath math="6" /> rises to <InlineMath math="7" />, which beats the frequency of <InlineMath math="7" />, still <InlineMath math="6" />, so the mode changes to <InlineMath math="6" />. But now there are <InlineMath math="22" /> values, the score <InlineMath math="6" /> ends at position <InlineMath math="10" />, and the score <InlineMath math="7" /> fills positions <InlineMath math="11" /> to <InlineMath math="16" />. The median is the average of the <InlineMath math="11" />th and <InlineMath math="12" />th values, still <InlineMath math="7" />. **Only the mode changes**, so the third statement is **false**.
 
-# New students scoring eight
+## New students scoring eight
 
 Adding scores of <InlineMath math="8" /> doesn't shift the positions of the score <InlineMath math="7" />, which still fills positions <InlineMath math="9" /> to <InlineMath math="14" />. The median stays <InlineMath math="7" /> as long as the middle position doesn't go past position <InlineMath math="14" />. There are <InlineMath math="n=20+k" /> values, and **the middle position depends on whether <InlineMath math="n" /> is even or odd**.
 
@@ -31,7 +50,7 @@ n \text{ even}&: \ \tfrac n2+1\le14 \;\Longrightarrow\; n\le26 \;\Longrightarrow
 n \text{ odd}&: \ \tfrac{n+1}{2}\le14 \;\Longrightarrow\; n\le27 \;\Longrightarrow\; k\le7
 \end{aligned}" />
 
-For <InlineMath math="k=7" /> there are <InlineMath math="27" /> values, and the median is the <InlineMath math="14" />th value, which is still <InlineMath math="7" />. For <InlineMath math="k=8" /> there are <InlineMath math="28" /> values, and the median becomes <InlineMath math="\frac{7+8}{2}=7.5" />. So the median stays <InlineMath math="7" /> for <InlineMath math="k\le7" />, not only for <InlineMath math="k\le6" />. The fourth statement is **false**.
+For <InlineMath math="k=7" /> there are <InlineMath math="27" /> values, and the median is the <InlineMath math="14" />th value, which is still <InlineMath math="7" />. For <InlineMath math="k=8" /> there are <InlineMath math="28" /> values, and the median becomes <InlineMath math="\tfrac{7+8}{2}=7.5" />. So the median stays <InlineMath math="7" /> for <InlineMath math="k\le7" />, not only for <InlineMath math="k\le6" />. The fourth statement is **false**.
 
 The chart below compares the original data with the data after <InlineMath math="7" /> students scoring <InlineMath math="8" /> join. The bars for <InlineMath math="5" />, <InlineMath math="6" />, and <InlineMath math="7" /> **don't move**, so the score <InlineMath math="7" /> still fills positions <InlineMath math="9" /> to <InlineMath math="14" />, and position <InlineMath math="14" /> of <InlineMath math="27" /> values is still a <InlineMath math="7" />.
 
@@ -47,4 +66,8 @@ The chart below compares the original data with the data after <InlineMath math=
   valueLabel="Frequency"
 />
 
-So the first statement is true, while the second, third, and fourth are false.
+The second bar at score <InlineMath math="8" /> jumps from <InlineMath math="4" /> to <InlineMath math="11" />, yet **the three bars on the left still add up to <InlineMath math="14" />**. So the <InlineMath math="14" />th value is still <InlineMath math="7" />, and one more student would push the median to <InlineMath math="7.5" />.
+
+# Answer
+
+**The correction from <InlineMath math="9" /> to <InlineMath math="5" /> is true, a median of <InlineMath math="6.5" /> with one extra student is false, both mode and median changing with two <InlineMath math="6" />s is false, and the limit <InlineMath math="k\le6" /> for added <InlineMath math="8" />s is false because the real limit is <InlineMath math="k\le7" />**.

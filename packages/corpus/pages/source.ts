@@ -3,12 +3,10 @@ import {
   GitCommitShaSchema,
 } from "@nakafa/aksara-contracts/ids";
 import { Effect, FileSystem, Path, Schema } from "effect";
+import { marketingPageSources } from "#corpus/pages/marketing";
 import type { PageEntry } from "#corpus/pages/registry";
-import {
-  definePageSource,
-  type PageSourceInput,
-  PageSourceSchema,
-} from "#corpus/pages/schema";
+import type { PageSourceInput } from "#corpus/pages/schema";
+import { definePageSource, PageSourceSchema } from "#corpus/pages/schema";
 
 /** Reviewed Nakafa implementation that must be live before developer publication. */
 export const NAKAFA_AGENT_IMPLEMENTATION_SHA = GitCommitShaSchema.make(
@@ -19,6 +17,16 @@ export const NAKAFA_AGENT_IMPLEMENTATION_SHA = GitCommitShaSchema.make(
 const DEVELOPER_PAGE_KEY = "developers";
 
 const pageSourceInputs: readonly PageSourceInput[] = [
+  {
+    pageKey: "about",
+    publicPaths: {
+      de: "ueber-uns",
+      en: "about",
+      id: "tentang",
+      ms: "tentang-kami",
+    },
+    sourceRoot: "pages/about",
+  },
   {
     pageKey: "data-processing-agreement",
     publicPaths: {
@@ -79,6 +87,7 @@ const pageSourceInputs: readonly PageSourceInput[] = [
     },
     sourceRoot: "pages/terms",
   },
+  ...marketingPageSources,
 ];
 
 /** An injected public page source catalog failed strict decoding. */

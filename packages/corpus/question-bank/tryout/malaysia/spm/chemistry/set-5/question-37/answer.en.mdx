@@ -1,26 +1,65 @@
-# Count chains with the chain's mass, but count carbon with the repeating unit
+# Given
 
-Each chain is a molecule of mass <InlineMath math="28\,000" />, so the chains are few. **The carbon does not care how the units are joined**: polyethene is <InlineMath math="(\text{CH}_2)_n" />, and every <InlineMath math="14\text{ g}" /> of it holds one mole of carbon atoms, each of which becomes one carbon dioxide molecule.
+A **<InlineMath math="20.8\text{ g}" /> block of polystyrene**, repeating unit <InlineMath math="\text{C}_8\text{H}_8" />, is heated without air to give styrene, which is all dissolved in ethanol to make **<InlineMath math="250\text{ cm}^3" /> of solution**. A **<InlineMath math="25.0\text{ cm}^3" /> portion** decolourises exactly <InlineMath math="30.0\text{ cm}^3" /> of <InlineMath math="0.500\text{ mol dm}^{-3}" /> bromine water. Each styrene adds one bromine molecule across its double bond, and nothing else reacts. H, C and Br are <InlineMath math="1" />, <InlineMath math="12" /> and <InlineMath math="80" />.
 
-<Chart
-  title={<>Amounts in the bag</>}
-  description={<>The bag holds <InlineMath math="2.5\times10^{-4}\text{ mol}" /> of chains but <InlineMath math="0.50\text{ mol}" /> of <InlineMath math="\text{CH}_2" /> units, which give <InlineMath math="0.50\text{ mol}" /> of carbon dioxide.</>}
-  bars="apart"
-  categories={["CH₂ units", "Carbon dioxide"]}
-  series={[
-    { label: "Amount", mark: "bar", values: [0.50, 0.50] },
-  ]}
-  valueLabel="Amount (mol)"
+# Asked
+
+The percentage of repeating units recovered as styrene, the mass of styrene in the <InlineMath math="250\text{ cm}^3" /> of solution, and the mass of addition product formed in the titrated portion.
+
+# Solution
+
+Think of tasting one spoonful from a pot of soup to judge the salt in the whole pot. If the spoonful is **one tenth of the pot**, the pot holds ten times whatever the spoonful holds. The spoonful itself, though, is all that ever touched your tongue.
+
+> A titrated portion speaks for the whole solution only after you scale it up, but the product formed in the flask stays at the size of the portion.
+
+## From the portion to the whole solution
+
+The portion used <InlineMath math="0.0150\text{ mol}" /> of bromine, and each styrene takes one bromine molecule, so the portion held <InlineMath math="0.0150\text{ mol}" /> of styrene. **That portion is one tenth of the solution**. The diagram works back from the burette to the block. Follow both branches into the recovery.
+
+<Mermaid
+  title={<>Working back from the burette</>}
+  description={<>The bromine one portion uses fixes the styrene in the whole solution, which is then compared with the units in the block.</>}
+  chart={`
+    flowchart TD
+      N0["Bromine water: 30.0 cm³ × 0.500 = 0.0150 mol Br₂"]
+      N1["Portion of 25.0 cm³: 0.0150 mol styrene"]
+      N2["Whole 250 cm³: 0.150 mol styrene, 15.6 g"]
+      N3["Block of 20.8 g: 0.200 mol repeating units"]
+      N4["Recovered: 75.0%"]
+      N0 --> N1
+      N1 --> N2
+      N2 --> N4
+      N3 --> N4
+  `}
 />
 
+The whole solution holds <InlineMath math="0.150\text{ mol}" /> of styrene, which is <InlineMath math="15.6\text{ g}" /> at <InlineMath math="M_r" /> <InlineMath math="104" />.
+
+## How much of the foam came back
+
+Addition polymerisation only opens the double bond, so **a repeating unit has the same atoms as styrene**. The working compares the units in the block with the styrene recovered.
+
 <BlockMath math="\begin{aligned}
-n(\text{chains})&=\tfrac{7.0}{28\,000}=2.5\times10^{-4}\text{ mol}\Rightarrow2.5\times10^{-4}\times6.02\times10^{23}=1.51\times10^{20}\\
-n(\text{CH}_2)&=\tfrac{7.0}{14}=0.50\text{ mol}\Rightarrow n(\text{CO}_2)=0.50\text{ mol}\\
-V&=0.50\times24=12.0\text{ dm}^3
+n(\text{C}_8\text{H}_8)&=\tfrac{20.8}{104}=0.200\text{ mol}\\
+\tfrac{0.150}{0.200}\times100\%&=75.0\%
 \end{aligned}" />
 
-# Why the other options are wrong
+Of the <InlineMath math="0.200\text{ mol}" /> of units in the block, <InlineMath math="0.150\text{ mol}" /> came back, a recovery of <InlineMath math="75.0\%" />.
 
-- <InlineMath math="6.0\text{ dm}^3" /> counts one carbon for each ethene unit, <InlineMath math="\text{C}_2\text{H}_4" />, which has two.
-- <InlineMath math="1.51\times10^{23}" /> counts the <InlineMath math="\text{CH}_2" /> units as chains. **A chain is one molecule made of a thousand ethene units**.
-- <InlineMath math="24.0\text{ dm}^3" /> counts each carbon atom twice.
+## Only the portion met the bromine
+
+The product in the flask comes from **only <InlineMath math="0.0150\text{ mol}" /> of styrene**, because only the portion was titrated. Each styrene picks up two bromine atoms.
+
+<BlockMath math="M_r(\text{C}_8\text{H}_8\text{Br}_2)=104+2\times80=264,\quad m=0.0150\times264=3.96\text{ g}" />
+
+The titrated portion forms <InlineMath math="3.96\text{ g}" /> of the addition product.
+
+## Rows that scale the wrong amount
+
+- The row with <InlineMath math="7.50\%" /> and <InlineMath math="1.56\text{ g}" /> forgets the factor of ten and treats **the portion as the whole solution**.
+- The <InlineMath math="39.6\text{ g}" /> row scales the product up to <InlineMath math="250\text{ cm}^3" />, though only the portion met the bromine.
+- The <InlineMath math="2.76\text{ g}" /> row adds one bromine atom instead of two.
+
+# Answer
+
+**<InlineMath math="75.0\%" /> of the repeating units** come back as styrene, the solution holds **<InlineMath math="15.6\text{ g}" /> of styrene**, and **<InlineMath math="3.96\text{ g}" /> of addition product** forms in the titrated portion.

@@ -1,26 +1,77 @@
-# Ubah pH kembali menjadi konsentrasi ion hidrogen
+# Diketahui
 
-pH adalah <InlineMath math="-\log[\text{H}^+]" />, jadi <InlineMath math="[\text{H}^+] = 10^{-\text{pH}}" />. Tiap molekul asam etanoat yang terionisasi memberi **satu ion hidrogen**, jadi konsentrasi ion hidrogen sama dengan konsentrasi molekul yang terionisasi.
+**<InlineMath math="50{,}0\text{ cm}^3" /> tembaga(II) sulfat <InlineMath math="0{,}400\text{ mol dm}^{-3}" />** dicampur dengan **<InlineMath math="40{,}0\text{ cm}^3" /> natrium karbonat <InlineMath math="0{,}600\text{ mol dm}^{-3}" />**, dan tembaga(II) karbonat mengendap. **Filtratnya berisi sisa natrium karbonat** dan dituang ke asam klorida encer berlebih. Endapan dipanaskan menjadi tembaga(II) oksida, dilarutkan dalam asam sulfat encer lalu dikristalkan, menghasilkan **<InlineMath math="4{,}24\text{ g}" /> <InlineMath math="\text{CuSO}_4\cdot5\text{H}_2\text{O}" />**.
 
-<Chart
-  title={<>pH Dua Asam pada Dua Konsentrasi</>}
-  bars="apart"
-  categories={["0,100 mol dm⁻³", "0,010 mol dm⁻³"]}
-  series={[
-    { label: "Asam klorida", mark: "bar", values: [1.0, 2.0] },
-    { label: "Asam etanoat", mark: "bar", values: [2.87, 3.37] },
-  ]}
-  valueLabel="pH"
-  description={<>Nilai pH. Asam klorida: <InlineMath math="1{,}00" /> pada <InlineMath math="0{,}100\text{ mol dm}^{-3}" /> dan <InlineMath math="2{,}00" /> pada <InlineMath math="0{,}010\text{ mol dm}^{-3}" />. Asam etanoat: <InlineMath math="2{,}87" /> dan <InlineMath math="3{,}37" />.</>}
+# Ditanyakan
+
+Massa tembaga(II) karbonat yang terbentuk, volume karbon dioksida dari filtrat pada kondisi kamar, dan persentase hasil kristal.
+
+# Penyelesaian
+
+Bayangkan <InlineMath math="24" /> kantong teh dan <InlineMath math="20" /> cangkir, satu kantong per cangkir. Dua puluh kantong masuk ke cangkir dan empat tetap di kotak. Ion tembaga adalah cangkirnya dan ion karbonat adalah kantong tehnya, jadi **sisa karbonat tetap di filtrat** sementara endapan tertahan di kertas saring.
+
+> Setelah endapan disaring, filtrat hanya berisi kelebihan yang terlarut, jadi reaksi berikutnya pada filtrat tidak pernah bertemu ion yang sudah mengendap.
+
+## Ion tembaga habis di gelas kimia
+
+Kedua garam bereaksi satu banding satu, dan **ion tembaga lebih sedikit**:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cu}^{2+})&=0{,}400\times0{,}0500=0{,}0200\text{ mol}\\
+n(\text{CO}_3^{2-})&=0{,}600\times0{,}0400=0{,}0240\text{ mol}\\
+m(\text{CuCO}_3)&=0{,}0200\times123{,}5=2{,}47\text{ g}
+\end{aligned}" />
+
+Diagram alir berikut mengikuti karbonat melewati saringan. Perhatikan cabang yang tertinggal di filtrat.
+
+<Mermaid
+  title={<>Karbonat terbagi antara kertas saring dan filtrat</>}
+  description={<>Ion tembaga membawa <InlineMath math="20{,}0\text{ mmol}" /> karbonat ke dalam endapan. Sisanya tetap di filtrat dan hanya karbonat itu yang pernah bertemu asam.</>}
+  chart={`
+    flowchart TD
+      N0["20,0 mmol Cu²⁺"]
+      N1["24,0 mmol CO₃²⁻"]
+      N2["20,0 mmol CuCO₃: 2,47 g"]
+      N3["4,00 mmol CO₃²⁻ di filtrat"]
+      N4["4,00 mmol CO₂: 96,0 cm³"]
+      N5["20,0 mmol CuO"]
+      N6["Paling banyak 20,0 mmol CuSO₄·5H₂O: 4,99 g"]
+      N0 --> N2
+      N1 --> N2
+      N1 --> N3
+      N3 --> N4
+      N2 --> N5
+      N5 --> N6
+  `}
 />
 
-- <InlineMath math="[\text{H}^+] = 10^{-2{,}87} = 0{,}00135\text{ mol dm}^{-3}" />.
-- Persentase yang terionisasi: <InlineMath math="\dfrac{0{,}00135}{0{,}100} \times 100\% = 1{,}35\%" />.
+Hanya **<InlineMath math="4{,}00\text{ mmol}" /> karbonat yang terlarut** yang sampai ke asam, dan satu ion karbonat memberi satu molekul karbon dioksida:
 
-Asam klorida pada konsentrasi yang sama punya pH <InlineMath math="1{,}00" />, jadi <InlineMath math="[\text{H}^+] = 0{,}100\text{ mol dm}^{-3}" />: terionisasi sempurna. Itulah beda asam kuat dan asam lemah.
+<BlockMath math="\begin{aligned}
+n(\text{CO}_2)&=0{,}0240-0{,}0200=0{,}00400\text{ mol}\\
+V(\text{CO}_2)&=0{,}00400\times24\,000=96{,}0\text{ cm}^3
+\end{aligned}" />
 
-# Kenapa pilihan lain salah
+Koefisien dua dalam persamaan itu milik asam, bukan milik gas.
 
-- <InlineMath math="2{,}87\%" /> **membaca nilai pH sebagai persentase**.
-- <InlineMath math="13{,}5\%" /> membagi dengan <InlineMath math="0{,}0100" />, bukan <InlineMath math="0{,}100" />, memakai konsentrasi larutan yang lebih encer.
-- <InlineMath math="0{,}135\%" /> meleset faktor <InlineMath math="10" />, membagi dengan <InlineMath math="1{,}00" />, bukan <InlineMath math="0{,}100" />.
+## Mengikuti tembaga ke dalam kristal
+
+Pemanasan, pelarutan, dan kristalisasi mempertahankan setiap atom tembaga, jadi **setiap tembaga(II) karbonat bisa menjadi satu satuan kristal**:
+
+<BlockMath math="\begin{aligned}
+M_r(\text{CuSO}_4\cdot5\text{H}_2\text{O})&=63{,}5+32+64+5\times18=249{,}5\\
+m_{\max}&=0{,}0200\times249{,}5=4{,}99\text{ g}\\
+\frac{4{,}24}{4{,}99}\times100\%&=85{,}0\%
+\end{aligned}" />
+
+Lima molekul air itu penting. Tanpa air kristal, batas maksimumnya hanya <InlineMath math="3{,}19\text{ g}" />, lebih kecil daripada yang benar-benar dikumpulkan siswa.
+
+## Hasil dari pereaksi yang keliru
+
+- <InlineMath math="2{,}96\text{ g}" /> bersama <InlineMath math="0\text{ cm}^3" /> dan <InlineMath math="70{,}8\%" /> membiarkan **seluruh karbonat mengendap**, padahal itu butuh tembaga lebih banyak daripada yang tersedia.
+- <InlineMath math="48{,}0\text{ cm}^3" /> **membagi dengan koefisien asam**, padahal satu ion karbonat memberi satu molekul karbon dioksida.
+- <InlineMath math="576\text{ cm}^3" /> mengirim **seluruh karbonat ke asam**, lupa bahwa sebagian besar sudah keluar dalam endapan.
+
+# Jawaban
+
+Terbentuk **<InlineMath math="2{,}47\text{ g}" /> tembaga(II) karbonat**, filtrat memberi **<InlineMath math="96{,}0\text{ cm}^3" /> karbon dioksida**, dan persentase hasil kristalnya **<InlineMath math="85{,}0\%" />**.

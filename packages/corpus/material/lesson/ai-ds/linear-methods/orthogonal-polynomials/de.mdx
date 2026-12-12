@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Orthogonale Polynome",
-  description: "Chebyshev- und Legendre-Basen entstehen aus gewichteten Skalarprodukten. Sie werden für Funktionsprojektionen, Intervalltransformationen und die Gauß-Quadratur verwendet.",
+  description: "Polynombasen nach Chebyshev und Legendre entstehen aus gewichteten Skalarprodukten. Sie dienen für Funktionsprojektionen, Intervallwechsel und die Quadratur nach Gauß.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-09-13",
@@ -39,6 +39,8 @@ Seien <InlineMath math="p_0,\ldots,p_n" /> paarweise orthogonal. Die Projektion 
 
 Da alle Kreuzterme verschwinden, <Highlight>kann jeder Koeffizient unabhängig berechnet werden</Highlight>. Dies ist das funktionale Gegenstück zur Zerlegung eines Vektors entlang senkrechter Koordinatenachsen.
 
+> Durch Orthogonalität kannst du eine Polynomapproximation Grad für Grad verfeinern, ohne frühere Koeffizienten neu zu berechnen. Weil jedes neue Basispolynom senkrecht auf den vorherigen steht, bleibt jede frühere Koordinate dauerhaft fest.
+
 ## Die Folge Schritt für Schritt aufbauen
 
 Die Anwendung von Gram-Schmidt auf <InlineMath math="1,x,x^2,\ldots" /> erzeugt eine Folge monischer orthogonaler Polynome <InlineMath math="\pi_k" />. Für ein positives Skalarprodukt gilt
@@ -60,7 +62,7 @@ Die Dreitermrekursion und <InlineMath math="\beta_k" /> gelten für <InlineMath 
 
 Die Multiplikation mit <InlineMath math="x" /> erhöht den Grad um eins. Die Orthogonalität entfernt alle Komponenten unterhalb von <InlineMath math="\pi_{k-1}" />, deshalb enthält die Rekursionsformel nur **drei Terme**.
 
-## Polynome nach Tschebyschow erster Art
+### Polynome nach Tschebyschow erster Art
 
 Wähle auf <InlineMath math="[-1,1]" />
 
@@ -109,7 +111,9 @@ Da <InlineMath math="|T_k(x)|\le1" /> auf <InlineMath math="[-1,1]" /> gilt und 
   }}
 />
 
-## Polynome nach Legendre
+Ziehe <InlineMath math="\theta" /> über das Intervall und beobachte, wie der magentafarbene Punkt <InlineMath math="T_3" /> abfährt, ohne je den Bereich zwischen <InlineMath math="-1" /> und <InlineMath math="1" /> zu verlassen. Gleich hohe Schwingungen verteilen den Fehler gleichmäßig statt Spitzen am Rand zu erzeugen.
+
+### Polynome nach Legendre
 
 Für das ungewichtete Skalarprodukt auf <InlineMath math="[-1,1]" />,
 
@@ -157,6 +161,8 @@ Mit dem Gewicht <InlineMath math="1" /> auf <InlineMath math="[-1,1]" /> liefert
   }}
 />
 
+Sieh dir an, wie alle vier Legendre-Kurven sich in <InlineMath math="(1,1)" /> treffen und die waagerechte Achse genau <InlineMath math="k" />-mal in <InlineMath math="[-1,1]" /> schneiden. Genau diese inneren Nullstellen liefern die Stützstellen der Gauß-Legendre-Quadratur weiter unten.
+
 ## Das Intervall orthogonaler Polynome ändern
 
 Um das Intervall <InlineMath math="[-1,1]" /> auf <InlineMath math="[a,b]" /> abzubilden, verwenden wir die folgende **affine Variablentransformation**.
@@ -181,7 +187,7 @@ Sei <InlineMath math="p_n" /> das orthogonale Polynom vom Grad <InlineMath math=
 
 <BlockMath math="\int_a^b f(x)w(x)\,dx\approx\sum_{i=1}^n w_i f(x_i)" />
 
-Die Regel ist **für jedes Polynom** bis zum Grad <InlineMath math="2n-1" /> exakt. Legendre-Nullstellen liefern die Gauß-Legendre-Quadratur für das Gewicht <InlineMath math="w(x)=1" />. Chebyshev-Nullstellen liefern die Gauß-Chebyshev-Quadratur für <InlineMath math="w(x)=1/\sqrt{1-x^2}" />.
+Die Regel ist **für jedes Polynom** bis zum Grad <InlineMath math="2n-1" /> exakt. Legendre-Nullstellen liefern die Gauß-Legendre-Quadratur für das Gewicht <InlineMath math="1" />, während Chebyshev-Nullstellen die Gauß-Chebyshev-Quadratur für das Gewicht <InlineMath math="1/\sqrt{1-x^2}" /> ergeben.
 
 Bei zwei Gauß-Legendre-Knoten liefert <InlineMath math="P_2(x)=0" /> die Werte <InlineMath math="x=\pm1/\sqrt3" />. Beide Gewichte sind <InlineMath math="1" />. Prüfe das quadratische Integral direkt:
 
@@ -194,7 +200,9 @@ Bei zwei Gauß-Legendre-Knoten liefert <InlineMath math="P_2(x)=0" /> die Werte 
 
 Polynomfamilie, Skalarprodukt, Approximationsziel und Quadraturgewicht müssen zusammenpassen. Wird eines davon geändert, ändert sich das gelöste Problem.
 
-Die Gauß-Regel mit zwei Punkten nimmt die Nullstellen <InlineMath math="\pm\tfrac1{\sqrt3}" /> von <InlineMath math="P_2" /> als Knoten, beide mit dem Gewicht <InlineMath math="1" />. Sie integriert jedes kubische Polynom exakt: Für <InlineMath math="f(x)=x^3+x^2" /> gilt <InlineMath math="f(\tfrac1{\sqrt3})+f(-\tfrac1{\sqrt3})=\tfrac23=\int_{-1}^1f(x)\,dx" />.
+Die Gauß-Regel mit zwei Punkten nimmt die Nullstellen <InlineMath math="\pm\tfrac1{\sqrt3}" /> von <InlineMath math="P_2" /> als Knoten, beide mit dem Gewicht <InlineMath math="1" />. Sie integriert jedes kubische Polynom exakt, wie das Beispiel <InlineMath math="f(x)=x^3+x^2" /> zeigt:
+
+<BlockMath math="f\!\left(\frac{1}{\sqrt{3}}\right) + f\!\left(-\frac{1}{\sqrt{3}}\right) = \frac{2}{3} = \int_{-1}^{1} f(x)\,dx" />
 
 <MathVisual
   title={<>Gauß-Knoten in den Nullstellen von <InlineMath math="P_2" /></>}
@@ -213,3 +221,5 @@ Die Gauß-Regel mit zwei Punkten nimmt die Nullstellen <InlineMath math="\pm\tfr
     ],
   }}
 />
+
+Achte auf die beiden orangen Funktionswerte direkt über den magentafarbenen Nullstellen von <InlineMath math="P_2" />. Da beide Knoten symmetrisch zum Ursprung liegen, heben sich die ungeraden <InlineMath math="x^3" />-Anteile auf, sodass schon zwei Auswertungen das exakte Integral <InlineMath math="\tfrac23" /> treffen.

@@ -1,14 +1,28 @@
+# Diketahui
+
+Kerucut tegak berjari-jari alas <InlineMath math="6\text{ cm}" /> dan tinggi <InlineMath math="8\text{ cm}" />. Bola di dalamnya **menyinggung alas dan selimut kerucut**, seperti pada penampang di soal.
+
+Bidang sejajar alas yang **menyinggung titik teratas bola** memotong kerucut menjadi kerucut kecil di atas dan kerucut terpancung di bawah.
+
+# Ditanyakan
+
+Perbandingan volume ruang di kerucut terpancung yang tidak ditempati bola dengan volume bola.
+
+# Penyelesaian
+
+> Penampang melalui sumbu mengubah soal ruang menjadi soal bidang, yaitu lingkaran dalam segitiga sama kaki. Untuk volume, faktor skala panjang harus dipangkatkan tiga.
+
 Ruang kosong yang ditanyakan adalah **volume kerucut terpancung dikurangi volume bola**. Rencananya: cari jari-jari bola dari penampang kerucut, lalu cari volume kerucut kecil dengan kesebangunan, lalu kurangkan.
 
-# Jari-jari bola
+## Jari-jari bola
 
-Potong kerucut tepat melalui sumbunya. Penampangnya segitiga sama kaki dengan alas <InlineMath math="12" />, tinggi <InlineMath math="8" />, dan kaki <InlineMath math="\sqrt{6^2+8^2}=10" />. Bola terpotong menjadi **lingkaran dalam segitiga penampang itu**, jadi jari-jari bola sama dengan luas segitiga dibagi setengah kelilingnya.
+Potong kerucut tepat melalui sumbunya. Penampangnya segitiga sama kaki dengan alas <InlineMath math="12" />, tinggi <InlineMath math="8" />, dan kaki <InlineMath math="\sqrt{6^2+8^2}" />, yaitu <InlineMath math="10" />. Bola terpotong menjadi **lingkaran dalam segitiga penampang itu**, jadi jari-jari bola sama dengan luas segitiga dibagi setengah kelilingnya.
 
 <BlockMath math="r=\frac{\tfrac12\times12\times8}{\tfrac12(12+10+10)}=\frac{48}{16}=3" />
 
-# Kerucut kecil di atas bola
+## Kerucut kecil di atas bola
 
-Titik teratas bola berada pada ketinggian <InlineMath math="2r=6" />, jadi kerucut kecil di atasnya tingginya <InlineMath math="8-6=2" />. Kerucut kecil sebangun dengan kerucut besar dengan faktor skala <InlineMath math="k=\tfrac28=\tfrac14" />, dan **volume berskala pangkat tiga dari faktor skala**.
+Titik teratas bola berada pada ketinggian <InlineMath math="2r=6" />, jadi kerucut kecil di atasnya tingginya <InlineMath math="8-6=2" />. Kerucut kecil sebangun dengan kerucut besar dengan faktor skala <InlineMath math="k" /> sebesar <InlineMath math="\tfrac28" />, yaitu <InlineMath math="\tfrac14" />, dan **volume berskala pangkat tiga dari faktor skala**.
 
 Penampang melalui sumbu kerucut memperlihatkan potongannya. Bola menjadi lingkaran dalam segitiga, titik teratasnya di ketinggian <InlineMath math="6" />, dan **segitiga kecil di atas garis potong** adalah penampang kerucut kecil dengan tinggi <InlineMath math="2" />.
 
@@ -27,6 +41,7 @@ Penampang melalui sumbu kerucut memperlihatkan potongannya. Bola menjadi lingkar
     view: { kind: "fit", padding: 0.06 },
     objects: [
       { id: "cone", kind: "polygon", appearance: "reference", vertices: [{ x: -6, y: 0 }, { x: 6, y: 0 }, { x: 0, y: 8 }] },
+      { id: "axis", kind: "segment", appearance: "construction", from: { x: 0, y: 0 }, to: { x: 0, y: 8 } },
       { id: "top-cone", kind: "polygon", appearance: "highlight", vertices: [{ x: -3 / 2, y: 6 }, { x: 3 / 2, y: 6 }, { x: 0, y: 8 }] },
       { id: "ball", kind: "circle", appearance: "primary", center: { x: 0, y: 3 }, radius: 3 },
       { id: "radius", kind: "segment", appearance: "construction", from: { x: 0, y: 3 }, to: { x: 3, y: 3 } },
@@ -41,14 +56,16 @@ Penampang melalui sumbu kerucut memperlihatkan potongannya. Bola menjadi lingkar
   }}
 />
 
+Segitiga kecil yang disorot tingginya hanya <InlineMath math="2" />, seperempat tinggi segitiga besar. Karena itu volume kerucut kecil adalah <InlineMath math="\left(\tfrac14\right)^3" /> kali volume kerucut besar, seperti dihitung berikut.
+
 <BlockMath math="\begin{aligned}
 V_{\text{besar}}&=\tfrac13\pi\times6^2\times8=96\pi\\
 V_{\text{kecil}}&=\left(\tfrac14\right)^3\times96\pi=\tfrac{3}{2}\pi
 \end{aligned}" />
 
-Cek langsung: jari-jari kerucut kecil <InlineMath math="\tfrac64=\tfrac32" />, sehingga volumenya <InlineMath math="\tfrac13\pi\times\tfrac94\times2=\tfrac32\pi" />. Hasilnya sama.
+Cek langsung: jari-jari kerucut kecil <InlineMath math="\tfrac64=\tfrac32" />, sehingga volumenya <InlineMath math="\tfrac13\pi\times\tfrac94\times2" />, yaitu <InlineMath math="\tfrac32\pi" />, sama dengan hasil lewat skala.
 
-# Ruang kosong di kerucut terpancung
+## Ruang kosong di kerucut terpancung
 
 Bola terletak di antara ketinggian <InlineMath math="0" /> dan <InlineMath math="6" />, jadi **seluruh bola ada di dalam kerucut terpancung**.
 
@@ -59,11 +76,13 @@ V_{\text{kosong}}&=\tfrac{189}{2}\pi-36\pi=\tfrac{117}{2}\pi\\
 \frac{V_{\text{kosong}}}{V_{\text{bola}}}&=\frac{117}{72}=\frac{13}{8}
 \end{aligned}" />
 
-# Jebakan pada pilihan lain
+## Jebakan pada pilihan lain
 
-- <InlineMath math="1:1" /> memakai skala panjang <InlineMath math="\tfrac14" /> untuk volume, sehingga kerucut kecil keliru menjadi <InlineMath math="24\pi" /> dan ruang kosongnya <InlineMath math="96\pi-24\pi-36\pi=36\pi" />, sama dengan volume bola.
+- <InlineMath math="1:1" /> memakai skala panjang <InlineMath math="\tfrac14" /> untuk volume, sehingga kerucut kecil keliru menjadi <InlineMath math="24\pi" /> dan ruang kosongnya <InlineMath math="96\pi-24\pi-36\pi" />, yaitu <InlineMath math="36\pi" />, sama dengan volume bola.
 - <InlineMath math="3:2" /> memakai skala luas <InlineMath math="\left(\tfrac14\right)^2" /> untuk volume, sehingga kerucut kecil keliru menjadi <InlineMath math="6\pi" /> dan ruang kosongnya <InlineMath math="54\pi" />.
 - <InlineMath math="5:3" /> memakai **seluruh kerucut**, bukan hanya kerucut terpancung, sehingga ruang kosongnya <InlineMath math="96\pi-36\pi=60\pi" />.
 - <InlineMath math="21:8" /> lupa mengurangkan volume bola dan membandingkan <InlineMath math="\tfrac{189}{2}\pi" /> dengan <InlineMath math="36\pi" />.
 
-Jadi, perbandingan volume ruang kosong di kerucut terpancung dengan volume bola adalah <InlineMath math="13:8" />.
+# Jawaban
+
+**Volume ruang kosong di kerucut terpancung dan volume bola berbanding <InlineMath math="13:8" />**.

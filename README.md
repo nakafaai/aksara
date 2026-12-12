@@ -74,7 +74,7 @@ See:
 ## Requirements
 
 - Node 26
-- Bun 1.4.4
+- Bun 1.4.5
 
 The exact supported runtime and package-manager versions live in
 [`package.json`](package.json). Install the frozen workspace from the repository
@@ -107,11 +107,11 @@ bun run lint
 bun run deprecations
 bun run names
 bun run jsdocs
-bun run lines
 bun run boundaries
 bun run locales
 bun run points
 bun run visuals
+bun run headings
 bun run workflows
 bun run native
 bun run typecheck

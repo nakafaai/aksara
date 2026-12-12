@@ -1,6 +1,20 @@
-You're looking for a download time that passes through two speed changes: the main quota runs out partway through, and then the night hours start at 00.00. The plan: turn each speed into **seconds per GB**, then split the download into three parts by speed.
+# Given
 
-# Time for one GB
+- At 21.30, Bu Ani has <InlineMath math="6\text{ GB}" /> of main quota left and buys no Booster.
+- She starts downloading a <InlineMath math="15\text{ GB}" /> file right at 21.30.
+- The speed is **<InlineMath math="40\text{ Mbps}" /> with main quota or during the 00.00 to 06.00 night window**, and <InlineMath math="8\text{ Mbps}" /> otherwise, using <InlineMath math="1\text{ GB} = 1{,}000\text{ MB}" /> and <InlineMath math="1\text{ MB} = 8\text{ megabits}" />.
+
+# Asked
+
+The total time from the start of the download until the file finishes.
+
+# Solution
+
+> Convert both speeds into seconds per gigabyte, then split the download at the two moments when the speed switches.
+
+This transfer crosses two speed boundaries, first when the main quota empties and again when the night window opens at 00.00. We express both rates in **seconds per GB** and track the three resulting segments in sequence.
+
+## Time for one GB
 
 A size of <InlineMath math="1\text{ GB}" /> is <InlineMath math="1{,}000 \cdot 8 = 8{,}000" /> **megabits**. So downloading <InlineMath math="1\text{ GB}" /> takes:
 
@@ -9,7 +23,7 @@ A size of <InlineMath math="1\text{ GB}" /> is <InlineMath math="1{,}000 \cdot 8
 \text{at } 8\text{ Mbps} &: \frac{8{,}000}{8} = 1{,}000 \text{ s}
 \end{aligned}" />
 
-# The fast part and the slow part
+## The fast part and the slow part
 
 The remaining <InlineMath math="6\text{ GB}" /> of quota goes fast, in <InlineMath math="6 \cdot 200 = 1{,}200" /> seconds, which is <InlineMath math="20" /> minutes, until 21.50. After that the main quota is gone and **the speed drops to <InlineMath math="8\text{ Mbps}" />**. From 21.50 to 00.00 there are <InlineMath math="130" /> minutes:
 
@@ -18,7 +32,7 @@ The remaining <InlineMath math="6\text{ GB}" /> of quota goes fast, in <InlineMa
 \text{slow download} &= \frac{7{,}800}{1{,}000} = 7.8\text{ GB}
 \end{aligned}" />
 
-# The part after midnight
+## The part after midnight
 
 From 00.00, **the night hours bring the speed back to <InlineMath math="40\text{ Mbps}" />** even though the main quota is used up. What's left and how long it takes:
 
@@ -27,7 +41,14 @@ From 00.00, **the night hours bring the speed back to <InlineMath math="40\text{
 \text{time} &= 1.2 \cdot 200 = 240 \text{ s} = 4 \text{ min}
 \end{aligned}" />
 
-So the whole download takes <InlineMath math="20 + 130 + 4 = 154" /> minutes, and the file is done at 00.04. Check the data: <InlineMath math="6 + 7.8 + 1.2 = 15\text{ GB}" />, the size of the file.
+Add the duration and data across all three segments to confirm both totals:
+
+<BlockMath math="\begin{aligned}
+\text{total time} &= 20 + 130 + 4 = 154\text{ min} \\
+\text{total data} &= 6 + 7.8 + 1.2 = 15\text{ GB}
+\end{aligned}" />
+
+The file finishes at 00.04 and the three pieces match the full <InlineMath math="15\text{ GB}" /> size.
 
 The chart below splits the file by speed. **The slow part takes <InlineMath math="130" /> minutes for <InlineMath math="7.8\text{ GB}" />**, while the two fast parts need only <InlineMath math="20" /> and <InlineMath math="4" /> minutes.
 
@@ -40,7 +61,9 @@ The chart below splits the file by speed. **The slow part takes <InlineMath math
   valueLabel="Data (GB)"
 />
 
-# The wrong options
+The bars make clear that **more than half the file comes down during the slow stretch from 21.50 to 00.00**, which explains why those <InlineMath math="130" /> minutes dominate the <InlineMath math="154" />-minute total.
+
+## The wrong options
 
 Each other option **misses one of the speed changes**:
 
@@ -49,4 +72,6 @@ Each other option **misses one of the speed changes**:
 - <InlineMath math="174" /> minutes takes the rest at midnight as <InlineMath math="15-7.8=7.2\text{ GB}" />, forgetting to subtract the <InlineMath math="6\text{ GB}" /> that already went fast.
 - <InlineMath math="250" /> minutes downloads everything at <InlineMath math="8\text{ Mbps}" />.
 
-So Bu Ani needs <InlineMath math="154" /> minutes to download the file.
+# Answer
+
+Bu Ani needs **<InlineMath math="154" /> minutes** to finish downloading the file.

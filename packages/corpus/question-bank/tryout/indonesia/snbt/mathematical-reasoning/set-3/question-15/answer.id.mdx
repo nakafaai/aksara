@@ -1,14 +1,31 @@
+# Diketahui
+
+- Tinggi vertikal tangga **sebesar <InlineMath math="H=288\text{ cm}" />** dengan tinggi tiap anak tangga <InlineMath math="R=\tfrac{288}{n}" /> (boleh pecahan) dan banyak pijakan <InlineMath math="n-1" />.
+- Tangga yang sah wajib memenuhi **aturan tanjakan <InlineMath math="15\le R\le18" />** dan **aturan langkah <InlineMath math="62\le2R+T\le66" />** sekaligus.
+- Diberikan **empat pernyataan** tentang banyak anak tangga, lebar pijakan, dan panjang horizontal tangga.
+
+# Ditanyakan
+
+Pernyataan mana saja yang benar dan mana yang salah?
+
+# Penyelesaian
+
+> Satu rancangan tangga hanya sah jika lolos aturan tanjakan dan aturan langkah secara bersamaan, sehingga gagal di salah satu syarat langsung menggugurkannya.
+
 Setiap pernyataan diperiksa dengan dua aturan yang sama, tetapi **jebakannya berbeda-beda**. Untuk <InlineMath math="n" /> anak tangga, hitung dulu <InlineMath math="R=\tfrac{288}{n}" />, cek aturan tanjakan, lalu cek aturan langkah <InlineMath math="62\le2R+T\le66" />.
 
-# Pernyataan pertama
+## Pernyataan pertama
 
-Dengan <InlineMath math="18" /> anak tangga, <InlineMath math="R=\tfrac{288}{18}=16" />, jadi aturan tanjakan terpenuhi. Sekarang cek aturan langkah untuk <InlineMath math="T=28" />.
+Dengan <InlineMath math="18" /> anak tangga, aturan tanjakan terpenuhi. Sekarang cek tinggi anak tangga dan aturan langkah untuk <InlineMath math="T=28" />.
 
-<BlockMath math="2\cdot16+28=60<62" />
+<BlockMath math="\begin{aligned}
+R &= \frac{288}{18} = 16 \\
+2\cdot16+28 &= 60 < 62
+\end{aligned}" />
 
 Langkahnya **terlalu pendek untuk batas bawah aturan langkah**. Lebar yang diizinkan untuk <InlineMath math="R=16" /> adalah <InlineMath math="30\le T\le34" />, jadi pijakan <InlineMath math="28\text{ cm}" /> memang tidak bisa dipakai. Pernyataan pertama **benar**.
 
-# Pernyataan kedua
+## Pernyataan kedua
 
 Dengan <InlineMath math="19" /> anak tangga, <InlineMath math="R=\tfrac{288}{19}" />, sekitar <InlineMath math="15{,}16" />. Nilai ini bukan bilangan bulat, tetapi informasi menyebut bahwa **<InlineMath math="R" /> boleh berupa pecahan**, dan nilainya ada di antara <InlineMath math="15" /> dan <InlineMath math="18" />.
 
@@ -19,11 +36,18 @@ Dengan <InlineMath math="19" /> anak tangga, <InlineMath math="R=\tfrac{288}{19}
 
 Misalnya <InlineMath math="T=32" /> ada di dalam rentang itu, jadi rancangan seperti itu ada. Pernyataan kedua **benar**.
 
-# Pernyataan ketiga
+## Pernyataan ketiga
 
-Coba aturan langkah dulu: <InlineMath math="R=\tfrac{288}{20}=14{,}4" />, jadi <InlineMath math="2R+T=28{,}8+34=62{,}8" />, yang memenuhi aturan langkah. Namun **aturan tanjakan gagal**, karena <InlineMath math="14{,}4<15" />. Satu aturan yang gagal sudah cukup untuk menolak rancangan, jadi pernyataan ketiga **salah**.
+Coba hitung tinggi anak tangga dan aturan langkah untuk <InlineMath math="n=20" /> serta <InlineMath math="T=34" />.
 
-# Pernyataan keempat
+<BlockMath math="\begin{aligned}
+R &= \frac{288}{20} = 14{,}4 \\
+2R+T &= 28{,}8+34 = 62{,}8
+\end{aligned}" />
+
+Nilai <InlineMath math="62{,}8" /> memenuhi aturan langkah. Namun **aturan tanjakan gagal**, karena <InlineMath math="14{,}4<15" />. Satu aturan yang gagal sudah cukup untuk menolak rancangan, jadi pernyataan ketiga **salah**.
+
+## Pernyataan keempat
 
 Dengan <InlineMath math="16" /> anak tangga, <InlineMath math="R=18" />, dan <InlineMath math="2\cdot18+28=64" /> ada di antara <InlineMath math="62" /> dan <InlineMath math="66" />, jadi kedua aturan terpenuhi. Untuk panjangnya, ingat bahwa **lantai atas tidak dihitung sebagai pijakan**, jadi ada <InlineMath math="16-1=15" /> pijakan.
 
@@ -46,4 +70,8 @@ Grafik berikut menaruh nilai <InlineMath math="2R+T" /> keempat rancangan di ant
   valueLabel="Panjang langkah (cm)"
 />
 
-Jadi, pernyataan pertama benar, kedua benar, ketiga salah, dan keempat benar.
+Grafik ini menunjukkan bahwa lolos pita <InlineMath math="62" /> sampai <InlineMath math="66" /> saja belum cukup, sebab rancangan pernyataan ketiga tetap gugur pada aturan tanjakan.
+
+# Jawaban
+
+**Pernyataan pertama benar, pernyataan kedua benar, pernyataan ketiga salah, dan pernyataan keempat benar**.

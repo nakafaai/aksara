@@ -1,0 +1,65 @@
+# Diketahui
+
+**Bola kaku <InlineMath math="5{,}0\text{ L}" />** mula-mula berisi udara <InlineMath math="100\text{ kPa}" /> dan <InlineMath math="27\text{ °C}" />. Tabung pompa panjangnya <InlineMath math="30\text{ cm}" /> dan memuat <InlineMath math="0{,}20\text{ L}" /> udara luar, dan **katup hanya terbuka bila tekanan udara di tabung lebih tinggi dari bola**. Udara tetap pada suhu luar selama dipompa. Di bukit, udara luar bertekanan <InlineMath math="90\text{ kPa}" /> dan bersuhu <InlineMath math="-3\text{ °C}" />.
+
+# Ditanyakan
+
+Jumlah pompaan untuk mencapai <InlineMath math="160\text{ kPa}" /> di awal, jarak gerak pengisap pada pompaan terakhir sebelum udara masuk, dan jumlah pompaan paling sedikit di lapangan bukit.
+
+# Penyelesaian
+
+Bayangkan toples yang sudah berisi beberapa permen. Untuk memenuhinya kamu **hanya menambah yang kurang**. Pada suhu tetap, hasil kali <InlineMath math="pV" /> menghitung jumlah udara, jadi pompaan hanya perlu memasok bagian yang kurang.
+
+> Pada suhu tetap, hasil kali tekanan dan volume mengukur jumlah udara, dan gas bervolume tetap memiliki tekanan yang sebanding dengan suhu kelvinnya.
+
+## Menghitung udara
+
+Bola harus naik dari <InlineMath math="500" /> ke <InlineMath math="800\text{ kPa L}" />, dan **setiap pompaan membawa <InlineMath math="20\text{ kPa L}" />**, yang menaikkan tekanan bola <InlineMath math="4\text{ kPa}" />.
+
+<BlockMath math="n=\frac{(160-100)\times5{,}0}{100\times0{,}20}=\frac{300}{20}=15" />
+
+## Pompaan terakhir diawali pemampatan
+
+Setelah empat belas pompaan bola bertekanan <InlineMath math="156\text{ kPa}" />, jadi **udara di tabung harus dimampatkan dulu** dari <InlineMath math="100" /> ke <InlineMath math="156\text{ kPa}" /> sebelum katup terbuka.
+
+<BlockMath math="\begin{aligned}
+p_{14}&=100+14\times4=156\text{ kPa}\\
+\ell&=30\times\frac{100}{156}=19{,}2\text{ cm}\\
+x&=30-19{,}2=10{,}8\text{ cm}
+\end{aligned}" />
+
+## Di lapangan bukit yang dingin
+
+Dengan volume tetap, tekanan bola mengikuti **suhu kelvinnya**, dan pompa kini mengisap udara yang lebih tipis.
+
+<BlockMath math="\begin{aligned}
+p&=160\times\frac{270}{300}=144\text{ kPa}\\
+\Delta p&=\frac{90\times0{,}20}{5{,}0}=3{,}6\text{ kPa per pompaan}\\
+n&=\frac{160-144}{3{,}6}=4{,}4\ \Rightarrow\ 5\text{ pompaan}
+\end{aligned}" />
+
+Diagram di bawah mengikuti tekanan bola tiap pompaan di bukit. Cari pompaan pertama yang membuat tiap garis melewati target.
+
+<Chart
+  title={<>Tekanan bola di lapangan bukit, langkah demi langkah</>}
+  description={<>Langkah pompa di sumbu bawah, dari nol sampai lima. Dengan udara bukit yang tipis tiap langkah menambah <InlineMath math="3{,}6\text{ kPa}" />, jadi bola baru melewati target <InlineMath math="160\text{ kPa}" /> pada langkah kelima. Udara pompa yang dianggap <InlineMath math="100\text{ kPa}" /> akan mencapainya satu langkah lebih cepat.</>}
+  categories={["0", "1", "2", "3", "4", "5"]}
+  series={[
+    { label: "Udara bukit 90 kPa", mark: "line", values: [144, 147.6, 151.2, 154.8, 158.4, 162] },
+    { label: "Udara pompa dianggap 100 kPa", mark: "line", values: [144, 148, 152, 156, 160, 164] },
+    { label: "Target", mark: "line", values: [160, 160, 160, 160, 160, 160] },
+  ]}
+  valueLabel="Tekanan (kPa)"
+/>
+
+Garis udara bukit hanya mencapai <InlineMath math="158{,}4\text{ kPa}" /> setelah empat pompaan dan melewati target pada pompaan kelima. **Hanya garis udara <InlineMath math="100\text{ kPa}" />** yang mencapainya satu pompaan lebih awal, dan udara itu tidak tersedia di bukit.
+
+## Udara yang sudah ada dan udara yang lebih tipis
+
+- Hitungan <InlineMath math="40" /> pompaan **melupakan udara yang sudah ada di dalam bola**, seolah-olah bola mulai kosong.
+- Jarak <InlineMath math="19{,}2\text{ cm}" /> adalah kolom udara yang masih tersisa di tabung, bukan jarak gerak pengisap.
+- Hanya <InlineMath math="4" /> pompaan di bukit mempertahankan <InlineMath math="100\text{ kPa}" /> untuk udara pompa, padahal udara bukit yang tipis mengisi tabung dengan kurang padat.
+
+# Jawaban
+
+Bola memerlukan **<InlineMath math="15" /> pompaan, pengisap bergerak <InlineMath math="10{,}8\text{ cm}" /> pada pompaan terakhir sebelum udara masuk, dan lapangan bukit memerlukan paling sedikit <InlineMath math="5" /> pompaan**.

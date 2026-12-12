@@ -1,6 +1,22 @@
-# Beide Entfernungen auf die Linse beziehen, dann ein virtuelles Bild im Nahpunkt ansetzen
+# Gegeben
 
-Die Linse sitzt <InlineMath math="2{,}0" /> cm vor dem Auge, die Seite ist also <InlineMath math="23" /> cm und ihr Nahpunkt <InlineMath math="73" /> cm **von der Linse** entfernt. Das Bild muss virtuell sein, auf derselben Seite wie die Seite.
+- Die Frau ist weitsichtig, ihr Nahpunkt liegt <InlineMath math="75\text{ cm}" /> vor dem Auge, und ferne Gegenstände sieht sie ohne Brille scharf.
+- Sie will eine Seite lesen, die sie <InlineMath math="25\text{ cm}" /> vor dem Auge hält, und die Brillengläser sitzen <InlineMath math="2{,}0\text{ cm}" /> vor dem Auge.
+- Die Linse muss ein Bild der Seite **im Nahpunkt** erzeugen.
+
+# Gesucht
+
+Die Brechkraft der Linse, die sie braucht, und der größte Abstand vom Auge, bei dem sie eine Seite durch die Brille noch scharf sieht.
+
+# Lösung
+
+Eine Lesebrille für Weitsichtige wirkt wie ein Helfer, der die Seite dorthin zurückträgt, wo das Auge scharf stellen kann. Die Linse zeigt dem Auge eine **virtuelle Kopie der Seite**, die weiter weg liegt als die Seite selbst.
+
+> Die Linsengleichung rechnet mit Abständen von der Linse, nicht vom Auge. Zieh den Abstand zwischen Linse und Auge von jedem Abstand ab, bevor du ihn verwendest.
+
+## Abstände von der Linse
+
+Das Flussdiagramm verschiebt beide Abstände zur Linse und wendet dann die Linsengleichung an.
 
 <Mermaid
   title={<>Jede Entfernung von der Linse aus messen</>}
@@ -14,14 +30,42 @@ Die Linse sitzt <InlineMath math="2{,}0" /> cm vor dem Auge, die Seite ist also 
   `}
 />
 
-Dann ist <InlineMath math="\tfrac{1}{f} = \tfrac{1}{23} - \tfrac{1}{73}" />, also <InlineMath math="f = 33{,}6" /> cm. Die Brennweite ist positiv, die Linse also eine **Sammellinse** mit der Brechkraft <InlineMath math="100 \div 33{,}6 = +3{,}0" /> Dioptrien.
+Das Bild muss **virtuell** sein, auf derselben Seite wie die Buchseite, also ist seine Weite nach der Vorzeichenregel negativ.
 
-**Wie groß die Schrift wirkt**: Das Bild ist <InlineMath math="73 \div 23 = 3{,}2" />-mal so groß wie die Schrift und liegt in ihrem Nahpunkt, genau dort, wo sie die Seite sonst halten müsste. Die Schrift wirkt also **etwa dreimal so groß**.
+<BlockMath math="\begin{aligned}
+u &= 25-2{,}0=23\text{ cm}\\
+v &= -(75-2{,}0)=-73\text{ cm}
+\end{aligned}" />
 
-**Die fernste Seite**: Ihr Auge kann entspannt sehr ferne Dinge scharf sehen, die fernste Seite ist also die, deren Bild **im Unendlichen** liegt, eine Seite im Brennpunkt, <InlineMath math="33{,}6" /> cm von der Linse. Das sind <InlineMath math="33{,}6 + 2{,}0 = 36" /> cm vom Auge.
+## Brechkraft der Linse
 
-# Warum die anderen Antworten falsch sind
+Setze beide Abstände in Metern in die Linsengleichung ein. Die Brechkraft ist der Kehrwert der Brennweite **in Metern**.
 
-- <InlineMath math="+2{,}7\text{ D}" /> und <InlineMath math="38\text{ cm}" /> messen vom Auge und übersehen den **Abstand zur Linse**.
-- <InlineMath math="34\text{ cm}" /> hört beim Brennpunkt auf und vergisst den **Abstand zum Auge**.
-- <InlineMath math="75\text{ cm}" /> ist ihr Nahpunkt ohne Brille, doch eine Seite jenseits des Brennpunkts gibt durch die Linse ein **reelles Bild**, mit dem sie nichts anfangen kann.
+<BlockMath math="\begin{aligned}
+P=\frac{1}{f} &= \frac{1}{u}+\frac{1}{v}=\frac{1}{0{,}23}-\frac{1}{0{,}73}\\
+&= 4{,}348-1{,}370=2{,}978\text{ D}\\
+f &= \frac{1}{2{,}978}=0{,}336\text{ m}
+\end{aligned}" />
+
+Die Brechkraft ist positiv, also braucht sie eine Sammellinse von etwa <InlineMath math="+3{,}0\text{ D}" />.
+
+## Am weitesten entfernte lesbare Seite
+
+Sie sieht ferne Gegenstände scharf, also kann ihr Auge höchstens paralleles Licht scharf stellen. Die entfernteste Seite schickt **paralleles Licht** aus der Linse, und das geschieht, wenn die Seite im Brennpunkt liegt.
+
+<BlockMath math="\begin{aligned}
+u_{\max} &= f=33{,}6\text{ cm von der Linse}\\
+d &= 33{,}6+2{,}0=35{,}6\text{ cm vom Auge}
+\end{aligned}" />
+
+Eine Seite, die weiter als etwa <InlineMath math="36\text{ cm}" /> vom Auge entfernt ist, liegt jenseits des Brennpunkts. Die Linse macht das Licht dann konvergent, und das Auge kann es nicht auf der Netzhaut scharf stellen.
+
+## Antworten mit falschem Bezugspunkt
+
+- <InlineMath math="+2{,}7\text{ D}" /> mit <InlineMath math="38\text{ cm}" /> misst vom Auge aus und übersieht den **Abstand zur Linse**.
+- <InlineMath math="+3{,}0\text{ D}" /> mit <InlineMath math="34\text{ cm}" /> hört am Brennpunkt auf und vergisst, den **Abstand zum Auge** zu addieren.
+- <InlineMath math="+3{,}0\text{ D}" /> mit <InlineMath math="75\text{ cm}" /> nimmt ihren Nahpunkt ohne Brille, doch durch die Linse schickt eine Seite jenseits des Brennpunkts **konvergentes Licht**, das sie nicht scharf stellen kann.
+
+# Antwort
+
+Sie braucht eine Linse mit einer **Brechkraft von etwa <InlineMath math="+3{,}0\text{ D}" />**, und durch die Brille sieht sie eine Seite bis **etwa <InlineMath math="36\text{ cm}" /> vor dem Auge** scharf.

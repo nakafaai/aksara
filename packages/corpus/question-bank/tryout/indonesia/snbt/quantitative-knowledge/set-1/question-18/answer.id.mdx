@@ -1,6 +1,22 @@
+# Diketahui
+
+Bilangan <InlineMath math="N" /> adalah hasil kali enam faktorial pertama.
+
+<BlockMath math="N=1!\cdot2!\cdot3!\cdot4!\cdot5!\cdot6!" />
+
+Faktor positif <InlineMath math="N" /> yang dihitung harus **kuadrat sempurna** sekaligus **habis dibagi <InlineMath math="12" />**.
+
+# Ditanyakan
+
+Banyak faktor positif <InlineMath math="N" /> yang kuadrat sempurna dan habis dibagi <InlineMath math="12" />.
+
+# Penyelesaian
+
+> Kuadrat sempurna yang habis dibagi <InlineMath math="3" /> pasti habis dibagi <InlineMath math="9" />, jadi syarat habis dibagi <InlineMath math="12" /> diam-diam berubah menjadi syarat habis dibagi <InlineMath math="36" />.
+
 Faktor <InlineMath math="N" /> paling mudah dihitung lewat **pangkat setiap faktor prima**. Rencananya: faktorkan <InlineMath math="N" /> menjadi bilangan prima, tulis syarat kuadrat sempurna dan syarat habis dibagi <InlineMath math="12" /> sebagai syarat pangkat, lalu hitung banyak pilihan pangkatnya.
 
-# Memfaktorkan bilangan N
+## Memfaktorkan bilangan N
 
 Faktorkan setiap faktorial, lalu jumlahkan pangkat setiap bilangan prima.
 
@@ -11,7 +27,7 @@ N&=2^{1+1+3+3+4}\cdot3^{1+1+1+2}\cdot5^{1+1}=2^{12}\cdot3^5\cdot5^2
 
 **Faktor <InlineMath math="5" /> muncul dua kali**, yaitu di <InlineMath math="5!" /> dan di <InlineMath math="6!" />.
 
-# Menulis syarat pangkat
+## Menulis syarat pangkat
 
 Setiap faktor positif <InlineMath math="N" /> berbentuk <InlineMath math="d=2^p\cdot3^q\cdot5^r" /> dengan <InlineMath math="0\le p\le12" />, <InlineMath math="0\le q\le5" />, dan <InlineMath math="0\le r\le2" />. Bilangan <InlineMath math="d" /> kuadrat sempurna jika **semua pangkatnya genap**. Karena <InlineMath math="12=2^2\cdot3" />, bilangan <InlineMath math="d" /> habis dibagi <InlineMath math="12" /> jika <InlineMath math="p\ge2" /> dan <InlineMath math="q\ge1" />.
 
@@ -37,18 +53,29 @@ Grafik berikut membandingkan semua pilihan pangkat dengan pilihan yang lolos ked
   valueLabel="Banyak pilihan"
 />
 
-# Menghitung banyak faktor
+Batang <InlineMath math="q" /> menyusut paling tajam, dari <InlineMath math="6" /> menjadi <InlineMath math="2" />, karena **syarat genap dan syarat memuat faktor <InlineMath math="3" /> bekerja pada pangkat yang sama**. Tinggi ketiga batang yang lolos itulah yang dikalikan pada langkah berikutnya.
+
+## Menghitung banyak faktor
 
 Setiap pilihan <InlineMath math="p" />, <InlineMath math="q" />, dan <InlineMath math="r" /> memberi satu faktor yang berbeda, jadi **banyaknya adalah hasil kali banyak pilihan**.
 
 <BlockMath math="6\cdot2\cdot2=24" />
 
-# Memeriksa hasil
+## Memeriksa hasil
 
-Kuadrat sempurna yang memuat faktor <InlineMath math="3" /> pasti memuat <InlineMath math="3^2" />, jadi kuadrat yang habis dibagi <InlineMath math="12" /> pasti habis dibagi <InlineMath math="36" />. Faktor seperti itu berbentuk <InlineMath math="36\cdot e" />, dengan <InlineMath math="e" /> kuadrat sempurna yang membagi <InlineMath math="\frac{N}{36}=2^{10}\cdot3^3\cdot5^2" />. Banyak pilihan <InlineMath math="e" /> adalah <InlineMath math="6\cdot2\cdot2=24" />, **sama dengan hitungan tadi**.
+Kuadrat sempurna yang memuat faktor <InlineMath math="3" /> pasti memuat <InlineMath math="3^2" />, jadi kuadrat yang habis dibagi <InlineMath math="12" /> pasti habis dibagi <InlineMath math="36" />. Faktor seperti itu berbentuk <InlineMath math="36\cdot e" />, dengan <InlineMath math="e" /> kuadrat sempurna yang membagi hasil bagi <InlineMath math="N" /> oleh <InlineMath math="36" />.
 
-# Pilihan yang keliru
+<BlockMath math="\frac{N}{36}=2^{10}\cdot3^3\cdot5^2" />
 
-Pilihan <InlineMath math="20" /> muncul jika faktornya dianggap harus habis dibagi <InlineMath math="12^2=144" />, sehingga <InlineMath math="p\ge4" />. Pilihan <InlineMath math="28" /> hanya memastikan faktor <InlineMath math="3" /> dan **lupa bahwa <InlineMath math="12" /> juga memerlukan <InlineMath math="2^2" />**, sehingga <InlineMath math="p=0" /> ikut terhitung. Pilihan <InlineMath math="36" /> menghitung faktor kuadrat dari <InlineMath math="\frac{N}{12}" />, padahal yang harus dikeluarkan adalah <InlineMath math="36" />. Pilihan <InlineMath math="42" /> menghitung semua faktor kuadrat sempurna tanpa syarat habis dibagi <InlineMath math="12" />.
+Banyak pilihan <InlineMath math="e" /> adalah <InlineMath math="6\cdot2\cdot2=24" />, **sama dengan hitungan tadi**.
 
-Jadi, banyak faktor positif <InlineMath math="N" /> yang merupakan kuadrat sempurna dan habis dibagi <InlineMath math="12" /> adalah <InlineMath math="24" />.
+## Pilihan yang keliru
+
+- Pilihan <InlineMath math="20" /> muncul jika faktornya dianggap harus habis dibagi <InlineMath math="12^2=144" />, sehingga <InlineMath math="p\ge4" />.
+- Pilihan <InlineMath math="28" /> hanya memastikan faktor <InlineMath math="3" /> dan **lupa bahwa <InlineMath math="12" /> juga memerlukan <InlineMath math="2^2" />**, sehingga <InlineMath math="p=0" /> ikut terhitung.
+- Pilihan <InlineMath math="36" /> menghitung faktor kuadrat dari <InlineMath math="\frac{N}{12}" />, padahal yang harus dikeluarkan adalah <InlineMath math="36" />.
+- Pilihan <InlineMath math="42" /> menghitung semua faktor kuadrat sempurna tanpa syarat habis dibagi <InlineMath math="12" />.
+
+# Jawaban
+
+**Banyak faktor positif <InlineMath math="N" /> yang kuadrat sempurna dan habis dibagi <InlineMath math="12" /> adalah <InlineMath math="24" />**.

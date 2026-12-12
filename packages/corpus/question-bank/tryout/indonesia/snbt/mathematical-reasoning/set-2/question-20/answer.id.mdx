@@ -1,6 +1,20 @@
-Kamu mencari jarak antarbaris terbesar yang masih memberi paling sedikit <InlineMath math="336" /> bibit. Rencananya, hitung banyak baris yang dibutuhkan, bagi baris itu ke dua bagian tanam, lalu cari jarak terbesar yang memuat baris sebanyak itu di setiap bagian. **Saluran membuat baris harus dibagi ke dua pita yang terpisah**.
+# Diketahui
 
-# Banyak baris yang dibutuhkan
+- **Target tanam Pak Darto** paling sedikit <InlineMath math="336" /> bibit di lahan <InlineMath math="24\text{ m}\times 15\text{ m}" /> yang terbagi menjadi dua bagian tanam selebar <InlineMath math="7\text{ m}" /> oleh saluran <InlineMath math="1\text{ m}" />.
+- **Jarak dalam baris tetap <InlineMath math="0{,}8\text{ m}" />**, batas minimal <InlineMath math="1\text{ m}" /> dari tepi lahan dan <InlineMath math="0{,}5\text{ m}" /> dari tepi saluran.
+- **Jarak antarbaris** boleh diubah seragam untuk semua baris menjadi kelipatan <InlineMath math="5\text{ cm}" />.
+
+# Ditanyakan
+
+Berapa jarak antarbaris terbesar yang memenuhi keinginan Pak Darto?
+
+# Penyelesaian
+
+> Karena saluran membelah lahan menjadi dua pita terpisah selebar lima koma lima meter, enam baris di tiap pita hanya menyediakan lima celah untuk dibagi rata.
+
+Hitung banyak baris yang dibutuhkan, bagi baris itu ke dua bagian tanam, lalu cari jarak terbesar yang memuat baris sebanyak itu di setiap bagian. **Saluran membuat baris harus dibagi ke dua pita yang terpisah**.
+
+## Banyak baris yang dibutuhkan
 
 Jarak dalam baris tidak berubah, jadi **setiap baris tetap memuat <InlineMath math="28" /> bibit** pada ruas <InlineMath math="22\text{ m}" />.
 
@@ -8,11 +22,15 @@ Jarak dalam baris tidak berubah, jadi **setiap baris tetap memuat <InlineMath ma
 
 Pak Darto butuh paling sedikit <InlineMath math="12" /> baris.
 
-# Baris di setiap bagian tanam
+## Baris di setiap bagian tanam
 
-Kedua bagian tanam sama lebar dan aturannya sama, jadi dengan jarak antarbaris yang sama keduanya memuat baris sama banyak. Total <InlineMath math="12" /> baris berarti **setiap bagian harus memuat paling sedikit <InlineMath math="6" /> baris**. Baris hanya boleh berada pada pita <InlineMath math="7-1-0{,}5=5{,}5" /> meter.
+Kedua bagian tanam sama lebar dan aturannya sama, jadi dengan jarak antarbaris yang sama keduanya memuat baris sama banyak. Total <InlineMath math="12" /> baris berarti **setiap bagian harus memuat paling sedikit <InlineMath math="6" /> baris**, dan lebar pita tanam yang tersedia dihitung dari pengurangan dua batas tepi.
 
-# Jarak terbesar
+<BlockMath math="7-1-0{,}5=5{,}5" />
+
+Jadi setiap bagian menyediakan pita selebar <InlineMath math="5{,}5\text{ m}" />.
+
+## Jarak terbesar
 
 Enam baris pada satu pita berarti ada **<InlineMath math="5" /> jarak di antara baris pertama dan keenam**, dan kelima jarak itu harus muat di pita <InlineMath math="5{,}5\text{ m}" />.
 
@@ -37,11 +55,20 @@ Grafik berikut menghitung banyak bibit untuk setiap jarak antarbaris dari <Inlin
   valueLabel="Banyak bibit"
 />
 
-# Pemeriksaan
+Karena jumlah baris harus bulat di kedua pita, begitu jarak bertambah sedikit ke <InlineMath math="115\text{ cm}" /> kedua bagian langsung kehilangan masing-masing satu baris sekaligus.
 
-Dengan <InlineMath math="d=1{,}1" />, setiap pita memuat <InlineMath math="\lfloor 5{,}5:1{,}1\rfloor+1=6" /> baris, jadi totalnya <InlineMath math="2\cdot 6\cdot 28=336" /> bibit, pas memenuhi. Dengan kelipatan berikutnya, <InlineMath math="d=1{,}15" />, setiap pita hanya memuat <InlineMath math="\lfloor 5{,}5:1{,}15\rfloor+1=4+1=5" /> baris, jadi totalnya <InlineMath math="280" /> bibit. Jadi **<InlineMath math="110\text{ cm}" /> adalah batas terakhir yang masih cukup**.
+## Pemeriksaan
 
-# Pilihan yang keliru
+Uji langsung jarak <InlineMath math="d=1{,}1\text{ m}" /> dan kelipatan berikutnya <InlineMath math="d=1{,}15\text{ m}" /> pada pita <InlineMath math="5{,}5\text{ m}" />.
+
+<BlockMath math="\begin{aligned}
+d=1{,}1\text{ m}&:\ \left\lfloor\frac{5{,}5}{1{,}1}\right\rfloor+1=6 \quad\Rightarrow\quad 2\cdot 6\cdot 28=336 \\
+d=1{,}15\text{ m}&:\ \left\lfloor\frac{5{,}5}{1{,}15}\right\rfloor+1=4+1=5 \quad\Rightarrow\quad 2\cdot 5\cdot 28=280
+\end{aligned}" />
+
+Jadi **<InlineMath math="110\text{ cm}" /> adalah batas terakhir yang masih cukup**.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul karena **satu batas jarak terlupa**.
 
@@ -50,4 +77,6 @@ Setiap pilihan lain muncul karena **satu batas jarak terlupa**.
 - <InlineMath math="130\text{ cm}" /> muncul jika batas <InlineMath math="1\text{ m}" /> dari tepi lahan diabaikan, sehingga pitanya <InlineMath math="6{,}5\text{ m}" />.
 - <InlineMath math="140\text{ cm}" /> muncul jika kedua batas diabaikan, sehingga seluruh lebar <InlineMath math="7\text{ m}" /> dipakai.
 
-Jadi, jarak antarbaris terbesar yang memenuhi keinginan Pak Darto adalah <InlineMath math="110\text{ cm}" />.
+# Jawaban
+
+**Jarak antarbaris terbesar yang memenuhi keinginan Pak Darto adalah <InlineMath math="110\text{ cm}" />**.

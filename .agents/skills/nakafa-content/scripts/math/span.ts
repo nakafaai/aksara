@@ -1,5 +1,5 @@
 /** One range of a text whose numbers stay text. */
-export interface TextSpan {
+interface TextSpan {
   readonly end: number;
   readonly start: number;
 }

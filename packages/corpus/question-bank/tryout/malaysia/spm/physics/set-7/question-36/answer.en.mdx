@@ -1,0 +1,78 @@
+# Given
+
+The finger is in series with a **<InlineMath math="22\text{ k}\Omega" /> resistor** between the <InlineMath math="9.0\text{ V}" /> supply and the base, and the emitter goes to the negative terminal. The LED, needing <InlineMath math="2.0\text{ V}" />, sits in series with **<InlineMath math="350\,\Omega" />** between the supply and the collector. The base-emitter voltage is <InlineMath math="0.70\text{ V}" />.
+
+The collector current is **<InlineMath math="200" /> times the base current until the transistor is fully on**, and then the collector-emitter voltage is zero. A wet finger has <InlineMath math="50\text{ k}\Omega" /> and a dry finger <InlineMath math="2.0\text{ M}\Omega" />.
+
+# Asked
+
+The collector current with the wet finger, the collector current with the dry finger, and the largest finger resistance that still lights the LED at full brightness.
+
+# Solution
+
+Open a tap all the way and, once it is wide open, **the pipe decides how much water flows**, not the tap. A transistor multiplies the base current in the same way, but only up to what the collector side can carry.
+
+> The base-emitter junction always keeps its <InlineMath math="0.70\text{ V}" />, so only the rest of the supply drives current through the finger and the base resistor.
+
+## The ceiling on the collector current
+
+Fully on, the transistor has **no voltage across it**, so the <InlineMath math="350\,\Omega" /> resistor gets everything the LED leaves over:
+
+<BlockMath math="\begin{aligned}
+I_{C,\max}&=\frac{9.0-2.0}{350}=0.020\text{ A}=20\text{ mA}
+\end{aligned}" />
+
+## The wet finger
+
+The finger is simply **one more resistor in the base path**, in series with the <InlineMath math="22\text{ k}\Omega" /> one:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{9.0-0.70}{(50+22)\times10^{3}}=1.15\times10^{-4}\text{ A},\qquad 200\,I_B=23\text{ mA}
+\end{aligned}" />
+
+The <InlineMath math="23\text{ mA}" /> asked for is more than the <InlineMath math="20\text{ mA}" /> ceiling, so the transistor is **fully on** and the collector current is <InlineMath math="20\text{ mA}" />.
+
+## The dry finger
+
+With the dry finger the base path holds <InlineMath math="2.022\text{ M}\Omega" />, so **the base current is tiny**:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{8.3}{2.022\times10^{6}}=4.10\times10^{-6}\text{ A}\\
+I_C&=200\times4.10\times10^{-6}=8.2\times10^{-4}\text{ A}=0.82\text{ mA}
+\end{aligned}" />
+
+That is far below the ceiling, so the LED only glows dimly.
+
+## The driest finger that still works
+
+The chart below plots the collector current against the finger resistance, with and without the ceiling. Look for the point where the two lines part.
+
+<Chart
+  title={<>Collector current against finger resistance</>}
+  description={<>Up to a finger of <InlineMath math="61\text{ k}\Omega" /> the transistor is fully on and the current sits at the <InlineMath math="20\text{ mA}" /> ceiling. Drier fingers let it fall away.</>}
+  categories={["0 kΩ", "20 kΩ", "40 kΩ", "61 kΩ", "80 kΩ", "100 kΩ", "150 kΩ", "200 kΩ"]}
+  series={[
+    { label: "Collector current", mark: "line", values: [20.0, 20.0, 20.0, 20.0, 16.27, 13.61, 9.65, 7.48] },
+    { label: "Without the ceiling", mark: "line", values: [75.45, 39.52, 26.77, 20.0, 16.27, 13.61, 9.65, 7.48] },
+  ]}
+  valueLabel="Collector current (mA)"
+/>
+
+Up to <InlineMath math="61\text{ k}\Omega" /> the current sits **at the <InlineMath math="20\text{ mA}" /> ceiling**, and drier fingers let it fall. The corner comes from the base current that just reaches full brightness:
+
+<BlockMath math="\begin{aligned}
+I_B&=\frac{20\text{ mA}}{200}=100\ \mu\text{A},\qquad R=\frac{8.3}{100\times10^{-6}}=83\text{ k}\Omega\\
+R_f&=83-22=61\text{ k}\Omega
+\end{aligned}" />
+
+The <InlineMath math="83\text{ k}\Omega" /> is the whole base path, so the finger gets only what is left after the fixed resistor.
+
+## Answers that miss the ceiling or the junction
+
+- A wet-finger current of <InlineMath math="23\text{ mA}" /> asks for more than **the collector circuit can carry**.
+- A dry-finger current of <InlineMath math="0.89\text{ mA}" /> leaves out the <InlineMath math="0.70\text{ V}" /> that the base-emitter junction keeps.
+- A largest resistance of <InlineMath math="83\text{ k}\Omega" /> gives the finger the share of the <InlineMath math="22\text{ k}\Omega" /> resistor as well.
+
+# Answer
+
+The collector current is **<InlineMath math="20\text{ mA}" /> with the wet finger and <InlineMath math="0.82\text{ mA}" /> with the dry finger, and full brightness holds up to a finger resistance of <InlineMath math="61\text{ k}\Omega" />**.

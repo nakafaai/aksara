@@ -1,0 +1,63 @@
+# Gegeben
+
+Ein Fass mit <InlineMath math="1{,}0\text{ m}" /> Höhe ist voll Wasser, und Deckel und Boden haben je die Fläche <InlineMath math="0{,}20\text{ m}^2" />. Ein dünnes Rohr ist durch den Deckel eingedichtet, und Wasser wird hineingegossen. **Die Befestigung des Deckels hält höchstens <InlineMath math="12\text{ kN}" />** nach außen und **die des Bodens höchstens <InlineMath math="13\text{ kN}" />**. Der Luftdruck wirkt außen und auf das Wasser im Rohr. Nimm <InlineMath math="1000\text{ kg m}^{-3}" /> für Wasser und <InlineMath math="g=10\text{ m s}^{-2}" />.
+
+# Gesucht
+
+Was zuerst nachgibt, Deckel oder Boden, wie hoch das Wasser im Rohr dann über dem Deckel steht und welche Kraft der Überdruck dann auf den Deckel ausübt.
+
+# Lösung
+
+Deine Ohren spüren den Druck wachsen, wenn du abtauchst, und zwar **genauso in einem engen Brunnen** wie im offenen Meer. Wasserdruck hängt nur von der Tiefe unter der freien Oberfläche ab, und hier ist diese Oberfläche der Wasserspiegel im dünnen Rohr.
+
+> Der Druck in einer Flüssigkeit hängt nur von der Tiefe unter ihrer freien Oberfläche ab, nicht von der Breite des Gefäßes. Ein dünnes Rohr kann deshalb eine große Kraft auf einen breiten Deckel oder Boden erzeugen.
+
+## Die Bruchhöhe jeder Befestigung
+
+Der Deckel liegt <InlineMath math="h" /> unter dem Wasserspiegel im Rohr, **der Boden <InlineMath math="1{,}0\text{ m}" /> tiefer**. Setzt man jede Kraft gleich ihrer eigenen Grenze, erhält man zwei Bruchhöhen:
+
+<BlockMath math="\begin{aligned}
+0{,}20\times1000\times10\times h&=12000\ \Rightarrow\ h=6{,}0\text{ m}\\
+0{,}20\times1000\times10\times(h+1{,}0)&=13000\ \Rightarrow\ h=6{,}5-1{,}0=5{,}5\text{ m}
+\end{aligned}" />
+
+Beide Höhen werden über dem Deckel gemessen, also sind <InlineMath math="6{,}5\text{ m}" /> die Säule über dem Boden, und nur <InlineMath math="5{,}5\text{ m}" /> davon stehen im Rohr.
+
+## Die stärkere Befestigung gibt zuerst nach
+
+Das Diagramm unten verfolgt die Kraft auf Deckel und Boden, während sich das Rohr füllt. Suche die Höhe, bei der jede Kraftlinie ihre eigene Grenze trifft.
+
+<Chart
+  title={<>Welche Befestigung zuerst an ihre Grenze kommt</>}
+  description={<>Höhe des Wassers im Rohr über dem Deckel, in Metern, auf der unteren Achse. Die Linie des Bodens liegt immer <InlineMath math="2\text{ kN}" /> über der des Deckels, weil über dem Boden zusätzlich <InlineMath math="1{,}0\text{ m}" /> Wasser steht. Sie erreicht ihre Grenze von <InlineMath math="13\text{ kN}" /> bei <InlineMath math="5{,}5\text{ m}" />, bevor die Linie des Deckels bei <InlineMath math="6{,}0\text{ m}" /> die <InlineMath math="12\text{ kN}" /> erreicht.</>}
+  categories={["0 m", "1 m", "2 m", "3 m", "4 m", "5 m", "5,5 m", "6 m", "6,5 m"]}
+  series={[
+    { label: "Kraft auf den Boden", mark: "line", values: [2, 4, 6, 8, 10, 12, 13.0, 14, 15.0] },
+    { label: "Kraft auf den Deckel", mark: "line", values: [0, 2, 4, 6, 8, 10, 11.0, 12, 13.0] },
+    { label: "Grenze des Bodens", mark: "line", values: [13, 13, 13, 13, 13, 13, 13, 13, 13] },
+    { label: "Grenze des Deckels", mark: "line", values: [12, 12, 12, 12, 12, 12, 12, 12, 12] },
+  ]}
+  valueLabel="Kraft (kN)"
+/>
+
+Die Linie des Bodens liegt stets <InlineMath math="2\text{ kN}" /> über der des Deckels, also **erreicht der Boden seine Grenze bei <InlineMath math="5{,}5\text{ m}" />**, einen halben Meter vor dem Deckel. Seine stärkere Befestigung gleicht den zusätzlichen Meter Wasser nicht aus.
+
+## Die Kraft auf den Deckel in diesem Moment
+
+Wenn der Boden nachgibt, hält der Deckel noch, und **sein Überdruck stammt nur von der Säule von <InlineMath math="5{,}5\text{ m}" />** im Rohr:
+
+<BlockMath math="\begin{aligned}
+F&=1000\times10\times5{,}5\times0{,}20=11000\text{ N}=11\text{ kN}
+\end{aligned}" />
+
+Das liegt <InlineMath math="1\text{ kN}" /> unter der Grenze des Deckels.
+
+## Antworten ohne den zusätzlichen Meter
+
+- Der Deckel bei <InlineMath math="6{,}0\text{ m}" /> mit <InlineMath math="12\text{ kN}" /> prüft nur den Deckel und vergisst, dass **der Boden einen Meter Wasser mehr trägt**.
+- <InlineMath math="6{,}5\text{ m}" /> liest die Säule über dem Boden als Höhe über dem Deckel.
+- <InlineMath math="13\text{ kN}" /> auf dem Deckel hält den Druck überall für gleich, doch der zusätzliche Meter Tiefe bringt seine eigenen <InlineMath math="10\text{ kPa}" /> nur am Boden.
+
+# Antwort
+
+**Der Boden gibt zuerst nach, wenn das Wasser <InlineMath math="5{,}5\text{ m}" /> über dem Deckel steht, und der Deckel wird dann mit <InlineMath math="11\text{ kN}" /> nach außen gedrückt**.

@@ -1,107 +1,14 @@
+import { mathematicsStandards } from "#corpus/curriculum/kssm/documents";
+import { kssmForm4MathematicsFoundationNodes } from "#corpus/curriculum/kssm/form4/mathematics/foundations";
+import {
+  kssmForm4CombinedProbabilityUnit,
+  kssmForm4UngroupedDispersionUnit,
+} from "#corpus/curriculum/kssm/form4/mathematics/statistics";
 import { materialNode, unitNode } from "#corpus/curriculum/schema";
 
 /** The KSSM Form 4 Mathematics chapters, in the order of their DSKP. */
 export const kssmForm4MathematicsTopicNodes = [
-  unitNode({
-    children: [
-      materialNode({
-        key: "form-4-mathematics-quadratic-functions-and-equations-in-one-variable-quadratic-function",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.quadratic-function"],
-        order: 10,
-      }),
-    ],
-    key: "form-4-mathematics-quadratic-functions-and-equations-in-one-variable",
-    materialCard: {
-      de: {
-        description: "Zeichne Parabeln und löse quadratische Gleichungen.",
-        title: "Quadratische Funktionen und Gleichungen in einer Variablen",
-      },
-      en: {
-        description: "Sketch parabolas and solve quadratic equations.",
-        title: "Quadratic Functions and Equations in One Variable",
-      },
-      id: {
-        description: "Gambar parabola dan selesaikan persamaan kuadrat.",
-        title: "Fungsi dan Persamaan Kuadrat Satu Variabel",
-      },
-      ms: {
-        description: "Lakar parabola dan selesaikan persamaan kuadratik.",
-        title: "Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah",
-      },
-    },
-    order: 10,
-    translations: {
-      de: {
-        routeSlug: "quadratische-funktionen-und-gleichungen-in-einer-variablen",
-        title: "Quadratische Funktionen und Gleichungen in einer Variablen",
-      },
-      en: {
-        routeSlug: "quadratic-functions-and-equations-in-one-variable",
-        title: "Quadratic Functions and Equations in One Variable",
-      },
-      id: {
-        routeSlug: "fungsi-dan-persamaan-kuadrat-satu-variabel",
-        title: "Fungsi dan Persamaan Kuadrat Satu Variabel",
-      },
-      ms: {
-        routeSlug: "fungsi-dan-persamaan-kuadratik-dalam-satu-pemboleh-ubah",
-        title: "Fungsi dan Persamaan Kuadratik dalam Satu Pemboleh Ubah",
-      },
-    },
-  }),
-  unitNode({
-    key: "form-4-mathematics-number-bases",
-    order: 20,
-    translations: {
-      de: { routeSlug: "zahlensysteme", title: "Zahlensysteme" },
-      en: { routeSlug: "number-bases", title: "Number Bases" },
-      id: { routeSlug: "basis-bilangan", title: "Basis Bilangan" },
-      ms: { routeSlug: "asas-nombor", title: "Asas Nombor" },
-    },
-  }),
-  unitNode({
-    key: "form-4-mathematics-logical-reasoning",
-    order: 30,
-    translations: {
-      de: { routeSlug: "logisches-schliessen", title: "Logisches Schließen" },
-      en: { routeSlug: "logical-reasoning", title: "Logical Reasoning" },
-      id: { routeSlug: "penalaran-logis", title: "Penalaran Logis" },
-      ms: { routeSlug: "penaakulan-logik", title: "Penaakulan Logik" },
-    },
-  }),
-  unitNode({
-    key: "form-4-mathematics-operations-on-sets",
-    order: 40,
-    translations: {
-      de: { routeSlug: "mengenoperationen", title: "Mengenoperationen" },
-      en: { routeSlug: "operations-on-sets", title: "Operations on Sets" },
-      id: { routeSlug: "operasi-himpunan", title: "Operasi Himpunan" },
-      ms: { routeSlug: "operasi-set", title: "Operasi Set" },
-    },
-  }),
-  unitNode({
-    key: "form-4-mathematics-network-in-graph-theory",
-    order: 50,
-    translations: {
-      de: {
-        routeSlug: "netzwerke-in-der-graphentheorie",
-        title: "Netzwerke in der Graphentheorie",
-      },
-      en: {
-        routeSlug: "network-in-graph-theory",
-        title: "Network in Graph Theory",
-      },
-      id: {
-        routeSlug: "jaringan-dalam-teori-graf",
-        title: "Jaringan dalam Teori Graf",
-      },
-      ms: {
-        routeSlug: "rangkaian-dalam-teori-graf",
-        title: "Rangkaian dalam Teori Graf",
-      },
-    },
-  }),
+  ...kssmForm4MathematicsFoundationNodes,
   unitNode({
     children: [
       materialNode({
@@ -109,6 +16,12 @@ export const kssmForm4MathematicsTopicNodes = [
         level: "lesson",
         materialKeys: ["lesson.mathematics.linear-equation-inequality"],
         order: 10,
+        outcomes: [
+          {
+            code: "Tingkatan 4, Standard Kandungan 6.1 hingga 6.2, Standard Pembelajaran 6.1.1 hingga 6.2.4",
+            ...mathematicsStandards,
+          },
+        ],
       }),
     ],
     key: "form-4-mathematics-linear-inequalities-in-two-variables",
@@ -151,7 +64,39 @@ export const kssmForm4MathematicsTopicNodes = [
     },
   }),
   unitNode({
+    children: [
+      materialNode({
+        key: "form-4-mathematics-graphs-of-motion-motion-graph",
+        level: "lesson",
+        materialKeys: ["lesson.mathematics.motion-graph"],
+        order: 10,
+        outcomes: [
+          {
+            code: "Tingkatan 4, Standard Kandungan 7.1 hingga 7.2",
+            ...mathematicsStandards,
+          },
+        ],
+      }),
+    ],
     key: "form-4-mathematics-graphs-of-motion",
+    materialCard: {
+      de: {
+        description: "Lies Geschwindigkeit und Weg aus Diagrammen ab.",
+        title: "Bewegungsdiagramme",
+      },
+      en: {
+        description: "Read speed and distance from motion graphs.",
+        title: "Graphs of Motion",
+      },
+      id: {
+        description: "Baca kelajuan dan jarak dari grafik gerak.",
+        title: "Grafik Gerak",
+      },
+      ms: {
+        description: "Baca laju dan jarak daripada graf gerakan.",
+        title: "Graf Gerakan",
+      },
+    },
     order: 70,
     translations: {
       de: { routeSlug: "bewegungsdiagramme", title: "Bewegungsdiagramme" },
@@ -160,104 +105,42 @@ export const kssmForm4MathematicsTopicNodes = [
       ms: { routeSlug: "graf-gerakan", title: "Graf Gerakan" },
     },
   }),
+  kssmForm4UngroupedDispersionUnit,
+  kssmForm4CombinedProbabilityUnit,
   unitNode({
     children: [
       materialNode({
-        key: "form-4-mathematics-measures-of-dispersion-for-ungrouped-data-statistics-foundations",
+        key: "form-4-mathematics-consumer-mathematics-financial-management-financial-planning",
         level: "lesson",
-        materialKeys: ["lesson.mathematics.statistics-foundations"],
+        materialKeys: ["lesson.mathematics.financial-planning"],
         order: 10,
+        outcomes: [
+          {
+            code: "Tingkatan 4, Standard Kandungan 10.1",
+            ...mathematicsStandards,
+          },
+        ],
       }),
     ],
-    key: "form-4-mathematics-measures-of-dispersion-for-ungrouped-data",
-    materialCard: {
-      de: {
-        description: "Miss, wie weit ungruppierte Daten streuen.",
-        title: "Streuungsmaße für Einzeldaten",
-      },
-      en: {
-        description: "Measure how widely ungrouped data spread out.",
-        title: "Measures of Dispersion for Ungrouped Data",
-      },
-      id: {
-        description: "Ukur seberapa menyebar data tunggal.",
-        title: "Ukuran Penyebaran Data Tunggal",
-      },
-      ms: {
-        description: "Ukur sejauh mana data tak terkumpul tersebar.",
-        title: "Sukatan Serakan Data Tak Terkumpul",
-      },
-    },
-    order: 80,
-    translations: {
-      de: {
-        routeSlug: "streuungsmasse-fuer-einzeldaten",
-        title: "Streuungsmaße für Einzeldaten",
-      },
-      en: {
-        routeSlug: "measures-of-dispersion-for-ungrouped-data",
-        title: "Measures of Dispersion for Ungrouped Data",
-      },
-      id: {
-        routeSlug: "ukuran-penyebaran-data-tunggal",
-        title: "Ukuran Penyebaran Data Tunggal",
-      },
-      ms: {
-        routeSlug: "sukatan-serakan-data-tak-terkumpul",
-        title: "Sukatan Serakan Data Tak Terkumpul",
-      },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "form-4-mathematics-probability-of-combined-events-probability",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.probability"],
-        order: 10,
-      }),
-    ],
-    key: "form-4-mathematics-probability-of-combined-events",
-    materialCard: {
-      de: {
-        description: "Berechne die Chance zweier Ereignisse zusammen.",
-        title: "Wahrscheinlichkeit verknüpfter Ereignisse",
-      },
-      en: {
-        description: "Find the chance of two events happening together.",
-        title: "Probability of Combined Events",
-      },
-      id: {
-        description: "Hitung peluang dua kejadian yang terjadi bersamaan.",
-        title: "Peluang Kejadian Majemuk",
-      },
-      ms: {
-        description: "Cari kebarangkalian dua peristiwa berlaku bersama.",
-        title: "Kebarangkalian Peristiwa Bergabung",
-      },
-    },
-    order: 90,
-    translations: {
-      de: {
-        routeSlug: "wahrscheinlichkeit-verknuepfter-ereignisse",
-        title: "Wahrscheinlichkeit verknüpfter Ereignisse",
-      },
-      en: {
-        routeSlug: "probability-of-combined-events",
-        title: "Probability of Combined Events",
-      },
-      id: {
-        routeSlug: "peluang-kejadian-majemuk",
-        title: "Peluang Kejadian Majemuk",
-      },
-      ms: {
-        routeSlug: "kebarangkalian-peristiwa-bergabung",
-        title: "Kebarangkalian Peristiwa Bergabung",
-      },
-    },
-  }),
-  unitNode({
     key: "form-4-mathematics-consumer-mathematics-financial-management",
+    materialCard: {
+      de: {
+        description: "Stelle ein Budget auf und plane ein Sparziel.",
+        title: "Finanzplanung",
+      },
+      en: {
+        description: "Build a budget and plan a savings goal.",
+        title: "Financial Management",
+      },
+      id: {
+        description: "Susun anggaran dan rencanakan target tabungan.",
+        title: "Pengelolaan Keuangan",
+      },
+      ms: {
+        description: "Bina belanjawan dan rancang sasaran simpanan.",
+        title: "Pengurusan Kewangan",
+      },
+    },
     order: 100,
     translations: {
       de: {

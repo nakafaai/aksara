@@ -1,281 +1,188 @@
-import { merdekaClass11StatisticsRegressionUnit } from "#corpus/curriculum/merdeka/topics/class-11/statistics";
+import {
+  mathematicsBookXI,
+  merdekaLearningOutcomes,
+} from "#corpus/curriculum/merdeka/documents";
+import { merdekaClass11BivariateDataUnit } from "#corpus/curriculum/merdeka/topics/class-11/statistics";
 import { materialNode, unitNode } from "#corpus/curriculum/schema";
 
+/** Kurikulum Merdeka Kelas 11 Matematika, Bab 2 Komposisi Fungsi dan Fungsi Invers. */
+const merdekaClass11CompositionUnit = unitNode({
+  children: [
+    materialNode({
+      key: "class-11-mathematics-function-composition-inverse-function-material",
+      level: "lesson",
+      materialKeys: [
+        "lesson.mathematics.function-composition-inverse-function",
+      ],
+      order: 10,
+      outcomes: [
+        {
+          code: "Matematika, Fase F, elemen Aljabar dan Fungsi",
+          ...merdekaLearningOutcomes,
+        },
+        {
+          code: "Bab 2 Komposisi Fungsi dan Fungsi Invers",
+          ...mathematicsBookXI,
+        },
+      ],
+    }),
+  ],
+  key: "class-11-mathematics-function-composition-inverse-function",
+  materialCard: {
+    de: {
+      description: "Verknüpfe Funktionen mit passenden Definitionsbereichen.",
+      title: "Funktionskomposition und Umkehrfunktion",
+    },
+    en: {
+      description: "Operate on functions and domains.",
+      title: "Function Composition and Inverses",
+    },
+    id: {
+      description: "Operasikan fungsi dan domainnya.",
+      title: "Komposisi Fungsi dan Fungsi Invers",
+    },
+    ms: {
+      description: "Lakukan operasi pada fungsi dan domainnya.",
+      title: "Fungsi Gubahan dan Fungsi Songsang",
+    },
+  },
+  order: 20,
+  translations: {
+    de: {
+      routeSlug: "funktionskomposition-und-umkehrfunktion",
+      title: "Funktionskomposition und Umkehrfunktion",
+    },
+    en: {
+      routeSlug: "function-composition-inverse-function",
+      title: "Function Composition and Inverses",
+    },
+    id: {
+      routeSlug: "komposisi-fungsi-dan-fungsi-invers",
+      title: "Komposisi Fungsi dan Fungsi Invers",
+    },
+    ms: {
+      routeSlug: "fungsi-gubahan-dan-fungsi-songsang",
+      title: "Fungsi Gubahan dan Fungsi Songsang",
+    },
+  },
+});
+
+/** Kurikulum Merdeka Kelas 11 Matematika, Bab 3 Transformasi Fungsi. */
+const merdekaClass11FunctionTransformationUnit = unitNode({
+  children: [
+    materialNode({
+      key: "class-11-mathematics-function-transformation-material",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.function-transformation"],
+      order: 10,
+      outcomes: [
+        {
+          code: "Matematika, Fase F, elemen Aljabar dan Fungsi",
+          ...merdekaLearningOutcomes,
+        },
+        { code: "Bab 3 Transformasi Fungsi", ...mathematicsBookXI },
+      ],
+    }),
+  ],
+  key: "class-11-mathematics-function-transformation",
+  materialCard: {
+    de: {
+      description: "Verschiebe, strecke und spiegle Funktionsgraphen.",
+      title: "Funktionstransformationen",
+    },
+    en: {
+      description: "Shift, stretch, and reflect function graphs.",
+      title: "Function Transformations",
+    },
+    id: {
+      description: "Geser, regang, dan cerminkan grafik fungsi.",
+      title: "Transformasi Fungsi",
+    },
+    ms: {
+      description: "Gerakkan, regangkan dan pantulkan graf fungsi.",
+      title: "Transformasi Fungsi",
+    },
+  },
+  order: 30,
+  translations: {
+    de: {
+      routeSlug: "funktionstransformationen",
+      title: "Funktionstransformationen",
+    },
+    en: {
+      routeSlug: "function-transformation",
+      title: "Function Transformations",
+    },
+    id: { routeSlug: "transformasi-fungsi", title: "Transformasi Fungsi" },
+    ms: { routeSlug: "transformasi-fungsi", title: "Transformasi Fungsi" },
+  },
+});
+
+/** Kurikulum Merdeka Kelas 11 Matematika, Bab 4 Lingkaran, with arcs and sectors (Bab 4A). */
+const merdekaClass11CircleUnit = unitNode({
+  children: [
+    materialNode({
+      key: "class-11-mathematics-circle-material",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.circle"],
+      order: 10,
+      outcomes: [
+        {
+          code: "Matematika, Fase F, elemen Geometri",
+          ...merdekaLearningOutcomes,
+        },
+        { code: "Bab 4 Lingkaran", ...mathematicsBookXI },
+      ],
+    }),
+    materialNode({
+      key: "class-11-mathematics-circle-arc-sector-material",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.circle-arc-sector"],
+      order: 20,
+      outcomes: [
+        {
+          code: "Matematika, Fase F, elemen Geometri",
+          ...merdekaLearningOutcomes,
+        },
+        {
+          code: "Bab 4 Lingkaran, A Lingkaran dan Busur Lingkaran",
+          ...mathematicsBookXI,
+        },
+      ],
+    }),
+  ],
+  key: "class-11-mathematics-circle",
+  materialCard: {
+    de: {
+      description: "Verbinde Winkel, Bögen und Sektoren am Kreis.",
+      title: "Kreis",
+    },
+    en: {
+      description: "Relate angles, arcs, and sectors of circles.",
+      title: "Circles",
+    },
+    id: {
+      description: "Hubungkan sudut, busur, dan juring lingkaran.",
+      title: "Lingkaran",
+    },
+    ms: {
+      description: "Kaitkan sudut, lengkok dan sektor bulatan.",
+      title: "Bulatan",
+    },
+  },
+  order: 40,
+  translations: {
+    de: { routeSlug: "kreis", title: "Kreis" },
+    en: { routeSlug: "circle", title: "Circles" },
+    id: { routeSlug: "lingkaran", title: "Lingkaran" },
+    ms: { routeSlug: "bulatan", title: "Bulatan" },
+  },
+});
+
+/** The units of Kelas 11 Matematika, in the chapter order of its revised book. */
 export const merdekaClass11MathematicsTopicNodes = [
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-mathematics-circle-material",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.circle"],
-        order: 10,
-      }),
-    ],
-    key: "class-11-mathematics-circle",
-    materialCard: {
-      de: {
-        description: "Vergleiche Mittelpunkts- und Umfangswinkel.",
-        title: "Kreis",
-      },
-      en: {
-        description: "Relate central and inscribed angles.",
-        title: "Circles",
-      },
-      id: {
-        description: "Hubungkan sudut pusat dan keliling.",
-        title: "Lingkaran",
-      },
-      ms: {
-        description: "Kaitkan sudut di pusat dengan sudut di lilitan.",
-        title: "Bulatan",
-      },
-    },
-    order: 10,
-    translations: {
-      de: { routeSlug: "kreis", title: "Kreis" },
-      en: { routeSlug: "circle", title: "Circles" },
-      id: { routeSlug: "lingkaran", title: "Lingkaran" },
-      ms: { routeSlug: "bulatan", title: "Bulatan" },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-mathematics-complex-number-material",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.complex-number"],
-        order: 10,
-      }),
-    ],
-    key: "class-11-mathematics-complex-number",
-    materialCard: {
-      de: {
-        description: "Addiere komplexe Zahlen und deute sie geometrisch.",
-        title: "Komplexe Zahlen",
-      },
-      en: {
-        description: "Add complex numbers with geometry.",
-        title: "Complex Numbers",
-      },
-      id: {
-        description: "Jumlahkan bilangan kompleks lewat geometri.",
-        title: "Bilangan Kompleks",
-      },
-      ms: {
-        description: "Tambah nombor kompleks secara geometri.",
-        title: "Nombor Kompleks",
-      },
-    },
-    order: 20,
-    translations: {
-      de: { routeSlug: "komplexe-zahlen", title: "Komplexe Zahlen" },
-      en: { routeSlug: "complex-number", title: "Complex Numbers" },
-      id: { routeSlug: "bilangan-kompleks", title: "Bilangan Kompleks" },
-      ms: { routeSlug: "nombor-kompleks", title: "Nombor Kompleks" },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-mathematics-function-composition-inverse-function-material",
-        level: "lesson",
-        materialKeys: [
-          "lesson.mathematics.function-composition-inverse-function",
-        ],
-        order: 10,
-      }),
-    ],
-    key: "class-11-mathematics-function-composition-inverse-function",
-    materialCard: {
-      de: {
-        description: "Verknüpfe Funktionen mit passenden Definitionsbereichen.",
-        title: "Funktionskomposition und Umkehrfunktion",
-      },
-      en: {
-        description: "Operate on functions and domains.",
-        title: "Function Composition and Inverses",
-      },
-      id: {
-        description: "Operasikan fungsi dan domainnya.",
-        title: "Komposisi dan Invers Fungsi",
-      },
-      ms: {
-        description: "Lakukan operasi pada fungsi dan domainnya.",
-        title: "Fungsi Gubahan dan Fungsi Songsang",
-      },
-    },
-    order: 30,
-    translations: {
-      de: {
-        routeSlug: "funktionskomposition-und-umkehrfunktion",
-        title: "Funktionskomposition und Umkehrfunktion",
-      },
-      en: {
-        routeSlug: "function-composition-inverse-function",
-        title: "Function Composition and Inverses",
-      },
-      id: {
-        routeSlug: "fungsi-komposisi-dan-fungsi-invers",
-        title: "Komposisi dan Invers Fungsi",
-      },
-      ms: {
-        routeSlug: "fungsi-gubahan-dan-fungsi-songsang",
-        title: "Fungsi Gubahan dan Fungsi Songsang",
-      },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-mathematics-function-modeling-material",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.function-modeling"],
-        order: 10,
-      }),
-    ],
-    key: "class-11-mathematics-function-modeling",
-    materialCard: {
-      de: {
-        description: "Modelliere das Verhalten von Betragsfunktionen.",
-        title: "Funktionsmodellierung",
-      },
-      en: {
-        description: "Model absolute value behavior.",
-        title: "Function Modeling",
-      },
-      id: {
-        description: "Modelkan perilaku nilai mutlak.",
-        title: "Pemodelan Fungsi",
-      },
-      ms: {
-        description: "Modelkan kelakuan nilai mutlak.",
-        title: "Pemodelan Fungsi",
-      },
-    },
-    order: 40,
-    translations: {
-      de: {
-        routeSlug: "funktionsmodellierung",
-        title: "Funktionsmodellierung",
-      },
-      en: { routeSlug: "function-modeling", title: "Function Modeling" },
-      id: { routeSlug: "fungsi-dan-pemodelannya", title: "Pemodelan Fungsi" },
-      ms: { routeSlug: "pemodelan-fungsi", title: "Pemodelan Fungsi" },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-mathematics-geometric-transformation-material",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.geometric-transformation"],
-        order: 10,
-      }),
-    ],
-    key: "class-11-mathematics-geometric-transformation",
-    materialCard: {
-      de: {
-        description: "Verbinde geometrische Transformationen mit Matrizen.",
-        title: "Geometrische Transformationen",
-      },
-      en: {
-        description: "Combine transformations with matrices.",
-        title: "Geometric Transformations",
-      },
-      id: {
-        description: "Gabungkan transformasi dengan matriks.",
-        title: "Transformasi Geometri",
-      },
-      ms: {
-        description: "Gabungkan transformasi dengan matriks.",
-        title: "Transformasi Geometri",
-      },
-    },
-    order: 50,
-    translations: {
-      de: {
-        routeSlug: "geometrische-transformationen",
-        title: "Geometrische Transformationen",
-      },
-      en: {
-        routeSlug: "geometric-transformation",
-        title: "Geometric Transformations",
-      },
-      id: {
-        routeSlug: "transformasi-geometri",
-        title: "Transformasi Geometri",
-      },
-      ms: {
-        routeSlug: "transformasi-geometri",
-        title: "Transformasi Geometri",
-      },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-mathematics-matrix-material",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.matrix"],
-        order: 10,
-      }),
-    ],
-    key: "class-11-mathematics-matrix",
-    materialCard: {
-      de: {
-        description: "Berechne Determinanten mithilfe von Minoren.",
-        title: "Matrizen",
-      },
-      en: {
-        description: "Compute determinants from minors.",
-        title: "Matrices",
-      },
-      id: { description: "Hitung determinan dari minor.", title: "Matriks" },
-      ms: { description: "Kira penentu daripada minor.", title: "Matriks" },
-    },
-    order: 60,
-    translations: {
-      de: { routeSlug: "matrizen", title: "Matrizen" },
-      en: { routeSlug: "matrix", title: "Matrices" },
-      id: { routeSlug: "matriks", title: "Matriks" },
-      ms: { routeSlug: "matriks", title: "Matriks" },
-    },
-  }),
-  unitNode({
-    children: [
-      materialNode({
-        key: "class-11-mathematics-polynomial-material",
-        level: "lesson",
-        materialKeys: ["lesson.mathematics.polynomial"],
-        order: 10,
-      }),
-    ],
-    key: "class-11-mathematics-polynomial",
-    materialCard: {
-      de: {
-        description: "Fasse gleichartige Terme in Polynomen zusammen.",
-        title: "Polynome",
-      },
-      en: {
-        description: "Combine like terms in polynomials.",
-        title: "Polynomials",
-      },
-      id: {
-        description: "Gabungkan suku sejenis polinomial.",
-        title: "Polinomial",
-      },
-      ms: {
-        description: "Gabungkan sebutan serupa dalam polinomial.",
-        title: "Polinomial",
-      },
-    },
-    order: 70,
-    translations: {
-      de: { routeSlug: "polynome", title: "Polynome" },
-      en: { routeSlug: "polynomial", title: "Polynomials" },
-      id: { routeSlug: "polinomial", title: "Polinomial" },
-      ms: { routeSlug: "polinomial", title: "Polinomial" },
-    },
-  }),
-  merdekaClass11StatisticsRegressionUnit,
+  merdekaClass11BivariateDataUnit,
+  merdekaClass11CompositionUnit,
+  merdekaClass11FunctionTransformationUnit,
+  merdekaClass11CircleUnit,
 ];

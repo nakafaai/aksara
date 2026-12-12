@@ -1,17 +1,37 @@
-# Size <InlineMath math="R" /> for normal brightness
+# Given
 
-Each lamp draws <InlineMath math="3.0/6.0=0.50\text{ A}" /> and has resistance <InlineMath math="6.0^2/3.0=12\,\Omega" />. The pair draws <InlineMath math="1.0\text{ A}" /> at <InlineMath math="6.0\text{ V}" />, and **the internal resistance takes its share of the remaining <InlineMath math="6.0\text{ V}" />**.
+Two identical lamps, **each rated <InlineMath math="6.0\text{ V}" /> and <InlineMath math="3.0\text{ W}" />**, are in parallel, and the pair is in series with a resistor <InlineMath math="R" /> across a battery of e.m.f. <InlineMath math="12\text{ V}" /> and **internal resistance <InlineMath math="1.0\,\Omega" />**. Both lamps light normally, and the lamp resistance stays constant. Then one filament breaks.
 
-<BlockMath math="12-6.0=1.0\times(R+1.0)\ \Rightarrow\ R=5.0\,\Omega" />
+# Asked
 
-# One lamp left
+The value of <InlineMath math="R" />, and the power the remaining lamp dissipates after the other filament breaks.
 
-**The remaining lamp is now alone in series with <InlineMath math="R" /> and the internal resistance**. The total resistance rises, but the lamp now takes the whole current instead of half of it.
+# Solution
+
+Think of two garden hoses fed from one tap through a narrow pipe. Close one hose and **the narrow pipe no longer carries twice the flow**, so less pressure is lost along it and the other hose sprays harder. The resistor and the battery's internal resistance play the narrow pipe here.
+
+> A lamp's rating holds only at its rated voltage, so when the circuit changes, keep the lamp's resistance and work out the new current from the e.m.f.
+
+## Choosing R for normal brightness
+
+Normal brightness means each lamp runs at its rated values. Find **the current and resistance of one lamp**, then let the resistor and the internal resistance share the remaining <InlineMath math="6.0\text{ V}" />:
 
 <BlockMath math="\begin{aligned}
-I&=\frac{12}{12+5.0+1.0}=0.667\text{ A}\\
-P&=0.667^2\times12=5.3\text{ W}
+I_L&=\frac{P}{V}=\frac{3.0}{6.0}=0.50\text{ A},\qquad R_L=\frac{V^2}{P}=\frac{6.0^2}{3.0}=12\,\Omega\\
+E&=V+I(R+r)\ \Rightarrow\ 12=6.0+1.0(R+1.0)\\
+R&=5.0\,\Omega
 \end{aligned}" />
+
+## The lamp left on its own
+
+With one filament broken, **the remaining <InlineMath math="12\,\Omega" /> lamp is alone in series** with <InlineMath math="R" /> and the internal resistance. The total resistance rises, yet this lamp now carries the whole current instead of half of it:
+
+<BlockMath math="\begin{aligned}
+I&=\frac{E}{R_L+R+r}=\frac{12}{12+5.0+1.0}=0.6667\text{ A}\\
+P&=I^2R_L=(0.6667)^2\times12=5.33\text{ W}\approx5.3\text{ W}
+\end{aligned}" />
+
+The chart below shows the power in one lamp before and after the failure. Compare the second bar with the lamp's <InlineMath math="3.0\text{ W}" /> rating.
 
 <Chart
   title={<>Power in a lamp before and after</>}
@@ -24,8 +44,14 @@ P&=0.667^2\times12=5.3\text{ W}
   valueLabel="Power (W)"
 />
 
-# Why the other options are wrong
+The remaining lamp now dissipates about <InlineMath math="5.3\text{ W}" />, **almost twice its rating**, so it glows far brighter than normal. Its voltage has risen from <InlineMath math="6.0\text{ V}" /> to <InlineMath math="8.0\text{ V}" />, because the resistor and the internal resistance now take only <InlineMath math="4.0\text{ V}" />.
 
-- <InlineMath math="3.0\text{ W}" /> **assumes the remaining lamp carries on unchanged**.
-- <InlineMath math="6.0\,\Omega" /> forgets the internal resistance, and its <InlineMath math="4.8\text{ W}" /> carries that slip.
-- <InlineMath math="4.0\,\Omega" /> counts the internal resistance twice.
+## Resistor and power slips
+
+- <InlineMath math="5.0\,\Omega" /> with <InlineMath math="3.0\text{ W}" /> **assumes the remaining lamp carries on unchanged**, although its voltage rises to <InlineMath math="8.0\text{ V}" />.
+- <InlineMath math="6.0\,\Omega" /> with <InlineMath math="4.8\text{ W}" /> forgets the internal resistance when sizing <InlineMath math="R" />, and the power carries that slip.
+- <InlineMath math="4.0\,\Omega" /> with <InlineMath math="6.0\text{ W}" /> counts the internal resistance twice.
+
+# Answer
+
+The resistor is **<InlineMath math="R=5.0\,\Omega" />**, and after one filament breaks the remaining lamp dissipates **<InlineMath math="5.3\text{ W}" />**.

@@ -7,11 +7,15 @@ export const metadata = {
     subject: "Lineare Methoden der KI",
 };
 
-## Das Rechenverfahren an die Matrixgröße anpassen
+## Verfahren nach Matrixgröße
 
 Aus der [Definition der Determinante](/de/faecher/ki-und-data-science/lineare-methoden-der-ki/determinante) folgen mehrere Rechenverfahren. <Highlight>Direkte Formeln</Highlight> genügen für kleine Matrizen. Bei großen dichten Matrizen führen die Elimination oder eine <InlineMath math="\mathrm{LU}" />-Zerlegung zur Dreiecksform und vermeiden das faktorielle Wachstum einer rekursiven Kofaktorentwicklung.
 
-## Grundlegender Fall einer Matrix erster Ordnung
+## Entwicklung nach Kofaktoren
+
+Jede rekursive Determinantenformel zerlegt eine quadratische Matrix schrittweise in kleinere Blöcke, bis einzelne Zahlen übrig bleiben. Ausgehend vom **Grundfall erster Ordnung** streichst du jeweils eine Zeile und eine Spalte zu Untermatrizen und setzt ihre Determinanten mit wechselnden Vorzeichen zusammen.
+
+### Matrix erster Ordnung
 
 Für Matrizen der Größe <InlineMath math="1 \times 1" /> ist die Determinante sehr einfach. Wenn <InlineMath math="A \in \mathbb{R}^{1 \times 1}" /> mit <InlineMath math="A = (a_{11})" />, dann:
 
@@ -19,9 +23,9 @@ Für Matrizen der Größe <InlineMath math="1 \times 1" /> ist die Determinante 
 
 Bei einer <InlineMath math="1\times1" />-Matrix ist die Determinante gleich ihrem **einzigen Eintrag**. Größere Matrizen werden durch Entwicklung oder Elimination auf kleinere Fälle zurückgeführt.
 
-## Konzept der Submatrix
+### Untermatrizen bilden
 
-Vor der Kofaktorentwicklung benötigen wir den Begriff der **Untermatrix**. Für <InlineMath math="A \in \mathbb{R}^{n \times n}" /> und <InlineMath math="i, j \in \{1, 2, \ldots, n\}" /> entsteht die Untermatrix <InlineMath math="A_{ij}" /> der Größe <InlineMath math="(n-1) \times (n-1)" />, indem Zeile <InlineMath math="i" /> und Spalte <InlineMath math="j" /> aus <InlineMath math="A" /> entfernt werden.
+Vor der Kofaktorentwicklung benötigen wir den Begriff der **Untermatrix**. Für <InlineMath math="A \in \mathbb{R}^{n \times n}" /> und <InlineMath math="i, j \in \{1, 2, \ldots, n\}" /> entsteht die Untermatrix <InlineMath math="A_{ij}" /> mit <InlineMath math="n-1" /> Zeilen und <InlineMath math="n-1" /> Spalten, indem du Zeile <InlineMath math="i" /> und Spalte <InlineMath math="j" /> aus <InlineMath math="A" /> entfernst.
 
 Betrachten wir ein Beispiel für eine <InlineMath math="3 \times 3" />-Matrix. Angenommen, wir haben:
 
@@ -43,7 +47,7 @@ Für die Submatrix <InlineMath math="A_{23}" /> entfernen wir Zeile <InlineMath 
 
 Dieser Vorgang gilt für alle Kombinationen von Zeilen und Spalten, die entfernt werden.
 
-## Kofaktorentwicklung
+### Kofaktorformel
 
 Die Kofaktorentwicklung berechnet die Determinante aus kleineren Minoren. Wir können nach einer beliebigen festen Zeile <InlineMath math="i" /> entwickeln:
 
@@ -70,7 +74,7 @@ Wir wählen die **erste Zeile** zur Erweiterung:
 
 Die Entwicklung kann nach jeder Zeile oder Spalte erfolgen. Jeder Nulleintrag setzt einen Kofaktorterm auf null, sodass bei einer Zeile oder Spalte mit vielen Nullen weniger Terme berechnet werden müssen.
 
-## Dreieckige und diagonale Matrizen
+## Dreiecksmatrizen direkt
 
 Für einige spezielle Matrizentypen wird die Determinantenberechnung sehr einfach. Die Form der Matrix entfernt die meisten Terme, bevor du überhaupt entwickelst, sodass nur **ein einziges Produkt** übrig bleibt. Wer die Form zuerst erkennt, spart sich den größten Teil der Rechnung.
 
@@ -112,7 +116,14 @@ Ihre Determinante ist:
 
 > Für alle drei Matrizentypen ist die Determinante gleich <Highlight>dem Produkt aller Hauptdiagonalelemente</Highlight>.
 
-Bei <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" /> schiebt der Eintrag oberhalb der Diagonale nur die zweite Spalte zur Seite. Grundseite und Höhe bleiben <InlineMath math="3" /> und <InlineMath math="2" />, also gilt <InlineMath math="\det U=3\cdot2=6" />, das Produkt der Diagonaleinträge.
+Schau dir eine obere dreieckige <InlineMath math="2 \times 2" />-Matrix an, deren Eintrag über der Diagonale nur die zweite Spalte zur Seite schiebt:
+
+<MathContainer>
+<BlockMath math="U = \begin{pmatrix} 3 & 3/2 \\ 0 & 2 \end{pmatrix}" />
+<BlockMath math="\det U = 3 \cdot 2 = 6" />
+</MathContainer>
+
+Weil Grundseite <InlineMath math="3" /> und Höhe <InlineMath math="2" /> gleich bleiben, entspricht die Determinante dem Produkt der Diagonaleinträge.
 
 <MathVisual
   title={<>Die Scherung erhält den Flächeninhalt <InlineMath math="3\cdot2=6" /></>}
@@ -129,7 +140,13 @@ Bei <InlineMath math="U=\begin{pmatrix}3&3/2\\0&2\end{pmatrix}" /> schiebt der E
   }}
 />
 
-## Elementarmatrizen
+Das violette gescherte Parallelogramm und das graue diagonale Rechteck stehen auf derselben Grundseite der Länge <InlineMath math="3" /> und erreichen dieselbe senkrechte Höhe <InlineMath math="2" />. Deshalb fällt jeder Eintrag über der Hauptdiagonale aus der Determinante heraus.
+
+## Berechnung mit Elimination
+
+Wer eine dichte Matrix in Dreiecksform bringt, ersetzt faktorielle Rekursion durch **kubische Zeilenelimination**. Verfolgst du den einfachen Determinantenfaktor jedes elementaren Zeilenschritts, liest du <InlineMath math="\det A" /> direkt von der fertigen Diagonale ab.
+
+### Elementare Faktoren
 
 Elementarmatrizen sind Matrizen, die aus der Identitätsmatrix mit einer elementaren Zeilenoperation erhalten werden. Die Determinanten elementarer Matrizen haben leicht zu berechnende Werte:
 
@@ -147,7 +164,14 @@ Elementarmatrizen sind Matrizen, die aus der Identitätsmatrix mit einer element
 
 Bei Vertauschungen und Transvektionen bezeichnen die Indizes **zwei verschiedene Zeilen**, also <InlineMath math="i\neq j" />. Eine einzelne Zeilenvertauschung wechselt das Vorzeichen der Determinante. Das Addieren eines Vielfachen einer Zeile zu einer anderen lässt die Determinante dagegen unverändert.
 
-Nimm die Zeilen von <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}" />, deren Determinante <InlineMath math="2\cdot3-1\cdot1=5" /> ist. Ziehst du die halbe erste Zeile von der zweiten ab, wandert die zweite Zeile entlang einer Geraden parallel zur ersten Zeile. Das Parallelogramm behält also Grundseite und Höhe.
+Betrachte die Zeilen einer <InlineMath math="2 \times 2" />-Matrix, bevor und nachdem du die halbe erste Zeile von der zweiten abziehst:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 3 \end{pmatrix}" />
+<BlockMath math="\det A = 2 \cdot 3 - 1 \cdot 1 = 5" />
+</MathContainer>
+
+Diese Zeilenaddition schiebt die zweite Zeile entlang einer Parallelen zur ersten Zeile, sodass das Parallelogramm Grundseite und senkrechte Höhe beibehält.
 
 <MathVisual
   title={<>Eine Transvektion verschiebt eine Zeile, ohne den Flächeninhalt zu ändern</>}
@@ -164,7 +188,9 @@ Nimm die Zeilen von <InlineMath math="A=\begin{pmatrix}2&1\\1&3\end{pmatrix}" />
   }}
 />
 
-## Gaußsche Eliminierung zur Determinantenberechnung
+Folge der orangen Strecke, während die Ecke <InlineMath math="(1,3)" /> parallel zur Grundzeile <InlineMath math="(2,1)" /> auf <InlineMath math="(0,5/2)" /> gleitet. Weil der senkrechte Abstand zur Grundseite unverändert bleibt, behält das türkise Parallelogramm exakt die Fläche <InlineMath math="5" />.
+
+### Vorzeichenregel Gauß
 
 Die Gauß-Elimination, beziehungsweise eine äquivalente <InlineMath math="\mathrm{LU}" />-Zerlegung, überführt eine dichte Matrix in **obere Dreiecksform**. Die Determinante folgt dann aus den Diagonaleinträgen und den erfassten Zeilenoperationen.
 
@@ -188,7 +214,7 @@ Für eine dichte <InlineMath math="n \times n" />-Matrix benötigt die Eliminati
 
 Bei großen unstrukturierten Matrizen wächst die Operationszahl der Elimination **kubisch** und damit langsamer als die faktorielle Operationszahl der rekursiven Kofaktorentwicklung.
 
-## Eine Determinante dritter Ordnung durch Elimination berechnen
+## Reduktion mit Zeilentausch
 
 Das folgende Beispiel zeigt die Determinantenberechnung mit Gauß-Elimination:
 
@@ -214,7 +240,9 @@ Da es **einen Zeilentausch** gibt (<InlineMath math="p = 1" />):
 <BlockMath math="= -12" />
 </MathContainer>
 
-Dreh die beiden schiefen Spate unten. Der rechte wird von den Spalten von <InlineMath math="A" /> aufgespannt, der linke von den Spalten von <InlineMath math="R" />, wobei zusammengehörige Spalten dieselbe Farbe haben. Jeder Eliminationsschritt addiert ein Vielfaches einer Zeile zu einer anderen, und das schert den Spat, ohne sein Volumen zu ändern. Die eine Zeilenvertauschung dreht nur die Orientierung um, deshalb wird das Vorzeichen negativ. Beide Spate haben also das Volumen <InlineMath math="12" />, und im linken kannst du es als Grundfläche <InlineMath math="1\cdot2" /> mal Höhe <InlineMath math="6" /> ablesen.
+Dreh die beiden schiefen Spate unten. Der rechte Spat wird von den Spalten von <InlineMath math="A" /> aufgespannt, der linke von den Spalten von <InlineMath math="R" />, wobei zusammengehörige Spalten dieselbe Farbe tragen.
+
+Jeder Eliminationsschritt addiert ein Vielfaches einer Zeile zu einer anderen und schert den Spat ohne Volumenänderung, während der eine Zeilentausch nur die Orientierung umkehrt. Beide Spate halten Volumen <InlineMath math="12" />, links ablesbar als Grundfläche <InlineMath math="1\cdot2" /> mal Höhe <InlineMath math="6" />.
 
 <MathVisual
   title={<>Dasselbe Volumen vor und nach der Elimination</>}
@@ -267,3 +295,5 @@ Dreh die beiden schiefen Spate unten. Der rechte wird von den Spalten von <Inlin
     "r-col-3": <InlineMath math="r^3" />,
   }}
 />
+
+Im linken Spat liegen die violette Kante <InlineMath math="r^1" /> und die türkise Kante <InlineMath math="r^2" /> flach auf den Grundachsen mit der Fläche <InlineMath math="1 \cdot 2 = 2" />, während die magentafarbene Kante <InlineMath math="r^3" /> bis auf Höhe <InlineMath math="6" /> ansteigt. Das Produkt dieser Diagonallängen ergibt Volumen <InlineMath math="12" />, und der einzelne Zeilentausch liefert das Vorzeichen <InlineMath math="-12" />.

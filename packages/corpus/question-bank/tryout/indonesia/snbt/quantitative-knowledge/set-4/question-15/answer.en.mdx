@@ -1,14 +1,32 @@
+# Given
+
+<InlineMath math="17" /> identical candies are shared out **completely** among <InlineMath math="4" /> siblings: the eldest, the second, the third, and the youngest.
+
+There are three conditions: each child gets **at least <InlineMath math="2" />** candies, the youngest gets **at most <InlineMath math="4" />**, and the eldest gets **more than the youngest**.
+
+# Asked
+
+The number of ways to share out the candies.
+
+# Solution
+
+> A condition that compares two children can't go straight into stars and bars. Fix one child's share first, and the comparison turns into an ordinary minimum.
+
 You're counting the ways to share identical candies under three conditions at once. The eldest's condition depends on the youngest's share, so here's the plan: **split into cases by the youngest's share**, count each case with stars and bars, then add.
 
-# Stars and bars
+## Stars and bars
 
 Sharing <InlineMath math="N" /> identical candies among <InlineMath math="3" /> children, with no minimum, is the same as lining up <InlineMath math="N" /> stars and <InlineMath math="2" /> bars. Stars before the first bar go to the first child, stars between the bars to the second, and stars after the second bar to the third. The number of arrangements is **choosing the positions of <InlineMath math="2" /> bars out of <InlineMath math="N+2" /> spots**, which is <InlineMath math="\binom{N+2}{2}" />.
 
 If there's a minimum share, hand out the minimums first, then share the rest freely.
 
-# Cases by the youngest's share
+## Cases sorted by what the youngest gets
 
-The youngest gets <InlineMath math="y" /> candies with <InlineMath math="2\le y\le4" />. The eldest has to get **more than <InlineMath math="y" />**, so at least <InlineMath math="y+1" />. The second and third children get at least <InlineMath math="2" /> each. After the minimums, the candies left for those three children number <InlineMath math="N=17-y-(y+1)-2-2=12-2y" />.
+The youngest gets <InlineMath math="y" /> candies with <InlineMath math="2\le y\le4" />. The eldest has to get **more than <InlineMath math="y" />**, so at least <InlineMath math="y+1" />. The second and third children get at least <InlineMath math="2" /> each. After the minimums, the number of candies left for those three children is as follows.
+
+<BlockMath math="N=17-y-(y+1)-2-2=12-2y" />
+
+Put each value of <InlineMath math="y" /> into that leftover and count each case with stars and bars.
 
 <BlockMath math="\begin{aligned}
 y=2:\quad N=8,&\quad\binom{10}{2}=45\\
@@ -31,9 +49,11 @@ The chart below compares each case with and without the eldest's condition. That
   valueLabel="Number of ways"
 />
 
-Check the case <InlineMath math="y=4" /> another way. The eldest gets at least <InlineMath math="5" />, the two middle children at least <InlineMath math="2" />, and those three share <InlineMath math="13" />. The <InlineMath math="4" /> leftover candies shared freely among <InlineMath math="3" /> children give <InlineMath math="15" /> ways, matching the count above. Without the eldest's condition, the three cases total <InlineMath math="55+45+36=136" />, so <InlineMath math="88" /> is smaller, just as it should be.
+In the chart, the gap within each pair of bars grows from <InlineMath math="10" /> to <InlineMath math="17" /> and then <InlineMath math="21" /> ways. Without the eldest's condition, the right-hand bars add up to <InlineMath math="136" />, so **that condition removes <InlineMath math="48" /> ways** and leaves <InlineMath math="88" />.
 
-# The tempting wrong options
+Check the case <InlineMath math="y=4" /> another way. The eldest gets at least <InlineMath math="5" />, the two middle children at least <InlineMath math="2" />, and those three share <InlineMath math="13" />. The <InlineMath math="4" /> leftover candies shared freely among <InlineMath math="3" /> children give <InlineMath math="15" /> ways, matching the count above.
+
+## The tempting wrong options
 
 Each other option comes from **reading one condition too loosely or too strictly**.
 
@@ -42,4 +62,6 @@ Each other option comes from **reading one condition too loosely or too strictly
 - <InlineMath math="95" /> comes from ignoring the youngest's limit of at most <InlineMath math="4" />, which adds the cases <InlineMath math="y=5" /> and <InlineMath math="y=6" />.
 - <InlineMath math="73" /> comes from reading at most <InlineMath math="4" /> as fewer than <InlineMath math="4" />, which loses the case <InlineMath math="y=4" />.
 
-So there are <InlineMath math="88" /> ways to share the candies.
+# Answer
+
+**There are <InlineMath math="88" /> ways to share the <InlineMath math="17" /> candies among the four children**.

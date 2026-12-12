@@ -1,6 +1,20 @@
-Kamu mencari biaya Booster paling sedikit agar <InlineMath math="62\text{ GB}" /> selesai diunduh dalam <InlineMath math="12" /> jam. Rencananya: ubah kecepatan menjadi waktu per GB, lalu hitung waktu unduh untuk setiap banyak Booster, **dimulai dari tanpa Booster**.
+# Diketahui
 
-# Waktu unduh setiap GB
+- Pada pukul 07.00, sisa kuota utama Pak Bayu tinggal <InlineMath math="6\text{ GB}" /> dan ia mulai mengunduh berkas <InlineMath math="62\text{ GB}" />.
+- Unduhan harus selesai paling lambat pukul 19.00 pada hari yang sama, sehingga batas waktunya <InlineMath math="12" /> jam tanpa jam malam.
+- Satu Booster seharga **<InlineMath math="\text{Rp}15{.}000" /> menambah <InlineMath math="20\text{ GB}" /> berkecepatan <InlineMath math="40\text{ Mbps}" />** (sisanya <InlineMath math="8\text{ Mbps}" />).
+
+# Ditanyakan
+
+Biaya Booster paling sedikit agar berkas <InlineMath math="62\text{ GB}" /> selesai diunduh paling lambat pukul 19.00.
+
+# Penyelesaian
+
+> Ubah kedua kecepatan ke detik per gigabita, lalu uji durasi unduh mulai dari nol Booster sampai batas dua belas jam terpenuhi.
+
+Kita perlu tahu berapa banyak Booster minimal agar <InlineMath math="62\text{ GB}" /> tuntas dalam <InlineMath math="12" /> jam siang hari. Kita konversi dulu kecepatan ke waktu per GB, lalu **menguji bertahap mulai dari tanpa Booster**.
+
+## Waktu unduh setiap GB
 
 Kecepatan <InlineMath math="40\text{ Mbps}" /> sama dengan <InlineMath math="5\text{ MB}" /> per detik, dan <InlineMath math="8\text{ Mbps}" /> sama dengan <InlineMath math="1\text{ MB}" /> per detik. Satu GB berisi <InlineMath math="1{.}000\text{ MB}" />.
 
@@ -11,7 +25,7 @@ Kecepatan <InlineMath math="40\text{ Mbps}" /> sama dengan <InlineMath math="5\t
 
 Waktu yang tersedia <InlineMath math="12" /> jam, yaitu <InlineMath math="43{.}200" /> detik. Unduhan berlangsung pukul 07.00 sampai 19.00, jadi **jam malam tidak ikut membantu**.
 
-# Tanpa Booster dan dengan satu Booster
+## Tanpa Booster dan dengan satu Booster
 
 Tanpa Booster, hanya <InlineMath math="6\text{ GB}" /> yang berkecepatan penuh, dan <InlineMath math="56\text{ GB}" /> sisanya berkecepatan turun.
 
@@ -37,13 +51,19 @@ Grafik berikut menghitung lama unduh untuk <InlineMath math="0" />, <InlineMath 
   valueLabel="Lama unduh (detik)"
 />
 
-# Pilihan yang keliru
+Dari ketiga batang tampak bahwa **satu Booster langsung menekan lama unduh ke <InlineMath math="41{.}200" /> detik di bawah garis <InlineMath math="43{.}200" /> detik**, sehingga tambahan Booster kedua hanya memboroskan biaya.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **satu bagian aturan yang terlewat**.
 
 - <InlineMath math="\text{Rp}0" /> muncul kalau penurunan kecepatan terlupa, sehingga <InlineMath math="62\cdot200=12{.}400" /> detik tampak cukup.
-- <InlineMath math="\text{Rp}30{.}000" /> muncul kalau sisa kuota utama <InlineMath math="6\text{ GB}" /> terlupa. Satu Booster lalu tampak memerlukan <InlineMath math="20\cdot200+42\cdot1{.}000=46{.}000" /> detik, lebih dari <InlineMath math="12" /> jam.
+- <InlineMath math="\text{Rp}30{.}000" /> muncul kalau sisa kuota utama <InlineMath math="6\text{ GB}" /> terlupa, sehingga satu Booster tampak melebihi <InlineMath math="12" /> jam:
+
+  <BlockMath math="20 \cdot 200 + 42 \cdot 1{.}000 = 46{.}000\text{ detik}" />
 - <InlineMath math="\text{Rp}45{.}000" /> muncul kalau seluruh <InlineMath math="56\text{ GB}" /> di luar kuota utama dianggap harus berkecepatan penuh, yaitu <InlineMath math="3" /> Booster.
 - <InlineMath math="\text{Rp}60{.}000" /> muncul kalau seluruh <InlineMath math="62\text{ GB}" /> dianggap harus ditutup Booster, yaitu <InlineMath math="4" /> Booster.
 
-Jadi, biaya Booster paling sedikit adalah <InlineMath math="\text{Rp}15{.}000" />.
+# Jawaban
+
+Biaya Booster paling sedikit agar unduhan selesai tepat waktu adalah **<InlineMath math="\text{Rp}15{.}000" />**.

@@ -1,14 +1,30 @@
-Keran K hanya bisa mengalirkan air yang ada. Jadi **cari dulu kapan tandon kosong**, lalu hitung berapa menit keran K benar-benar mengalirkan <InlineMath math="50\text{ liter}" /> per menit. Untuk tahu kapan tandon kosong, kamu perlu tahu isi tandon saat pompa terakhir mati, dan isi itu dibatasi oleh kapasitas <InlineMath math="6{.}000\text{ liter}" />.
+# Diketahui
 
-# Isi tandon saat pompa terakhir mati
+- Tandon berkapasitas <InlineMath math="6{.}000\text{ liter}" /> berisi <InlineMath math="1{.}000\text{ liter}" /> pukul 05.00, dilengkapi pipa luapan dan aturan bahwa **saat tandon kosong keran K hanya mengalirkan air yang sedang masuk**.
+- Pompa P mengisi <InlineMath math="60\text{ liter/menit}" /> (05.00 sampai 07.00) dan pompa Q mengisi <InlineMath math="80\text{ liter/menit}" /> (05.40 sampai 06.40).
+- Keran K terbuka dari pukul 05.20 sampai 10.00 dengan debit keluar <InlineMath math="50\text{ liter/menit}" />.
+
+# Ditanyakan
+
+Jumlah liter air yang benar-benar mengalir keluar melalui keran K dari pukul 05.20 sampai 10.00.
+
+# Penyelesaian
+
+> Tentukan kapan tandon menjadi kosong setelah pompa terakhir mati, lalu kalikan debit keran dengan durasi aliran yang benar-benar berisi air.
+
+Keran K tidak dapat mengalirkan air ketika tandon sudah kering dan semua pompa mati. Jadi kita **cari dulu saat tandon tepat kosong** dengan memperhatikan batas kapasitas <InlineMath math="6{.}000\text{ liter}" />, lalu menghitung lama aliran aktif keran K.
+
+## Isi tandon saat pompa terakhir mati
 
 Isi tandon berubah sebesar debit masuk dikurangi debit keluar, yang disebut debit bersih. Hitung per potongan waktu, karena **debit bersih berganti setiap kali ada alat yang mulai atau berhenti**.
 
 <BlockMath math="\begin{aligned} \text{05.00 sampai 05.20: } 1{.}000+60\cdot 20 &= 2{.}200 \\ \text{05.20 sampai 05.40: } 2{.}200+(60-50)\cdot 20 &= 2{.}400 \\ \text{05.40 sampai 06.40: } 2{.}400+(60+80-50)\cdot 60 &= 7{.}800 \end{aligned}" />
 
-Angka <InlineMath math="7{.}800" /> lebih besar daripada kapasitas, jadi tandon sudah penuh sebelum pukul 06.40 dan kelebihannya terbuang lewat pipa luapan. Isi sebenarnya pada pukul 06.40 adalah <InlineMath math="6{.}000\text{ liter}" />. Dari 06.40 sampai 07.00 debit bersihnya <InlineMath math="60-50=10\text{ liter/menit}" />, masih positif, sehingga tandon tetap penuh. Jadi pada pukul 07.00, saat pompa P mati, **tandon berisi tepat <InlineMath math="6{.}000\text{ liter}" />**.
+Angka <InlineMath math="7{.}800" /> lebih besar daripada kapasitas, jadi tandon sudah penuh sebelum pukul 06.40 dan kelebihannya terbuang lewat pipa luapan. Isi sebenarnya pada pukul 06.40 adalah <InlineMath math="6{.}000\text{ liter}" />.
 
-# Kapan tandon kosong
+Dari 06.40 sampai 07.00 debit bersihnya <InlineMath math="60-50=10\text{ liter/menit}" />, masih positif, sehingga tandon tetap penuh. Jadi pada pukul 07.00, saat pompa P mati, **tandon berisi tepat <InlineMath math="6{.}000\text{ liter}" />**.
+
+## Kapan tandon kosong
 
 Setelah pukul 07.00 tidak ada air yang masuk, dan keran K mengeluarkan <InlineMath math="50\text{ liter}" /> per menit.
 
@@ -26,25 +42,35 @@ Grafik berikut menumpuk air yang keluar lewat keran K. **Garisnya berhenti naik 
   valueLabel="Air keluar (liter)"
 />
 
-# Air yang keluar lewat keran
+Garis yang mendatar sejak pukul 09.00 menegaskan bahwa **satu jam terakhir pembukaan keran tidak menambah satu liter pun**, karena tandon sudah kosong dan tidak ada pompa yang menyala.
+
+## Air yang keluar lewat keran
 
 Keran K **benar-benar mengalirkan air dari pukul 05.20 sampai 09.00**, yaitu selama <InlineMath math="220\text{ menit}" />.
 
 <BlockMath math="50\cdot 220=11{.}000" />
 
-# Pemeriksaan dengan neraca air
+## Pemeriksaan dengan neraca air
 
-Semua air yang pernah ada di tandon harus pergi ke salah satu tujuan: keluar lewat keran K, terbuang lewat pipa luapan, atau tetap di tandon. Kedua sisi neraca ini **harus sama besar**. Air yang ada adalah isi awal ditambah air dari kedua pompa, <InlineMath math="1{.}000+60\cdot 120+80\cdot 60=13{.}000\text{ liter}" />. Air yang terbuang adalah <InlineMath math="7{.}800-6{.}000=1{.}800\text{ liter}" /> sampai pukul 06.40, ditambah <InlineMath math="10\cdot 20=200\text{ liter}" /> sampai pukul 07.00, jadi <InlineMath math="2{.}000\text{ liter}" />. Pada pukul 10.00 tandon kosong.
+Semua air yang pernah ada di tandon harus pergi ke salah satu tujuan: keluar lewat keran K, terbuang lewat pipa luapan, atau tetap di tandon. Kedua sisi neraca ini **harus sama besar**.
 
-<BlockMath math="11{.}000+2{.}000+0=13{.}000" />
+Hitung total air yang tersedia dari isi awal ditambah kedua pompa, lalu hitung air yang terbuang sampai pukul 07.00:
 
-Neracanya cocok.
+<BlockMath math="\begin{aligned}
+\text{air tersedia} &= 1{.}000 + 60 \cdot 120 + 80 \cdot 60 = 13{.}000\text{ liter} \\
+\text{air terbuang} &= (7{.}800 - 6{.}000) + 10 \cdot 20 = 2{.}000\text{ liter} \\
+\text{neraca pukul 10.00} &: 11{.}000 + 2{.}000 + 0 = 13{.}000\text{ liter}
+\end{aligned}" />
 
-# Jebakan yang perlu dihindari
+Pada pukul 10.00 tandon kosong dan kedua sisi neraca tepat cocok.
+
+## Jebakan yang perlu dihindari
 
 Ada **dua batas yang mudah terlupa**, yaitu kapasitas dan tandon kosong.
 
 - Jika keran K dianggap mengalir selama <InlineMath math="280\text{ menit}" /> penuh dari 05.20 sampai 10.00, hasilnya <InlineMath math="14{.}000\text{ liter}" />. Ini melupakan bahwa tandon kosong pukul 09.00.
 - Jika air berlebih dianggap tetap tersimpan, isi pukul 07.00 menjadi <InlineMath math="8{.}000\text{ liter}" />, tandon baru kosong pukul 09.40, dan hasilnya <InlineMath math="50\cdot 260=13{.}000\text{ liter}" />. Ini melupakan pipa luapan.
 
-Jadi, air yang benar-benar mengalir keluar melalui keran K pada hari itu adalah <InlineMath math="11{.}000\text{ liter}" />.
+# Jawaban
+
+Total air yang benar-benar mengalir keluar melalui keran K adalah **<InlineMath math="11{.}000\text{ liter}" />** (isian **<InlineMath math="11000" />**).

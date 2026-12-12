@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Orthogonale und unitäre Matrizen",
-    description: "Vergleiche orthogonale und unitäre Matrizen über die Erhaltung von Skalarprodukten, ihre Determinanten- und Eigenwertstruktur, Rotationen und Spiegelungen.",
+    description: "Vergleiche orthogonale und unitäre Matrizen über die Erhaltung von Skalarprodukten, ihre Struktur aus Determinanten und Eigenwerten, Rotationen sowie Spiegelungen.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-09-12",
@@ -44,6 +44,8 @@ Alle ihre Singulärwerte sind gleich <InlineMath math="1" />. Somit gilt
 <BlockMath math="\|Q\|_2=1,\qquad\kappa_2(Q)=1" />
 
 Die Multiplikation mit einer solchen Matrix verstärkt relative Fehler in der euklidischen Norm nicht. Deshalb beruhen <InlineMath math="\mathrm{QR}" />-Faktorisierungen auf Householder-Spiegelungen und Givens-Rotationen.
+
+> Orthogonale und unitäre Abbildungen wirken wie starre Bewegungen im Vektorraum. Sie drehen oder spiegeln Vektoren ohne Streckung, halten die Konditionszahl bei <InlineMath math="1" /> und begrenzen Rundungsfehler.
 
 ## Determinanten und Orientierung
 
@@ -103,7 +105,9 @@ Zeichne die Eigenwerte der beiden Beispiele weiter unten als komplexe Zahlen. Di
   }}
 />
 
-## Rotationsbeispiel
+Jeder gezeichnete Eigenwert liegt direkt auf dem grauen Einheitskreis. Das magentafarbene Paar von <InlineMath math="R(60^\circ)" /> liegt symmetrisch zur reellen Achse beim Winkel <InlineMath math="60^\circ" />, während die türkisen Eigenwerte von <InlineMath math="H" /> genau bei <InlineMath math="1" /> und <InlineMath math="-1" /> sitzen.
+
+### Rotationsbeispiel
 
 Eine Drehung der Ebene gegen den Uhrzeigersinn um <InlineMath math="\alpha" /> ist
 
@@ -158,7 +162,9 @@ Dreh die Szene und prüf, was die Drehung erhält. Die Spitzen von <InlineMath m
   }}
 />
 
-## Spiegelungsbeispiel
+Vergleiche das ursprüngliche rechtwinklige Paar <InlineMath math="(x, y)" /> mit seinem gedrehten Bild <InlineMath math="(R(\alpha)x, R(\alpha)y)" />. Alle vier Spitzen bleiben auf dem Kreis mit Radius <InlineMath math="\sqrt5" />, und der rechte Winkel dreht sich starr mit.
+
+### Spiegelungsbeispiel
 
 Für einen Einheitsvektor <InlineMath math="u\in\mathbb{R}^n" /> definieren wir die Householder-Matrix
 
@@ -173,7 +179,11 @@ Die Matrix <InlineMath math="H" /> spiegelt einen Vektor an der zu <InlineMath m
 
 Aus den beiden Identitäten folgt <InlineMath math="H^TH=I" />. In Richtung <InlineMath math="u" /> hat die Matrix den Eigenwert <InlineMath math="-1" />. Jeder zu <InlineMath math="u" /> senkrechte Vektor hat den Eigenwert <InlineMath math="1" />. Deshalb ist <InlineMath math="\det H=-1" />.
 
-Nimm in der Ebene <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Dann ist <InlineMath math="uu^T=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}" />, also schickt <InlineMath math="H=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}" /> den Punkt <InlineMath math="(x,y)" /> nach <InlineMath math="(-y,-x)" />. Die Spiegelachse <InlineMath math="y=-x" /> steht senkrecht auf <InlineMath math="u" />, und das Dreieck kommt mit umgekehrter Orientierung zurück.
+Nimm in der Ebene <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Das äußere Produkt und die Householder-Matrix lauten
+
+<BlockMath math="uu^T = \frac{1}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}, \qquad H = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}" />
+
+Damit schickt <InlineMath math="H" /> den Punkt <InlineMath math="(x,y)" /> an der zu <InlineMath math="u" /> senkrechten Spiegelachse <InlineMath math="y=-x" /> nach <InlineMath math="(-y,-x)" />, und das Dreieck kehrt mit umgekehrter Orientierung zurück.
 
 <MathVisual
   title={<>Die Householder-Spiegelung für <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" /></>}
@@ -199,6 +209,8 @@ Nimm in der Ebene <InlineMath math="u=\tfrac1{\sqrt2}(1,1)" />. Dann ist <Inline
     "flipped": <InlineMath math="Hu=-u" />,
   }}
 />
+
+Beobachte, wie der türkise Normalenvektor <InlineMath math="u" /> direkt über die graue Gerade <InlineMath math="y = -x" /> auf den orangen Vektor <InlineMath math="Hu = -u" /> kippt. Alle Seitenlängen des violetten Dreiecks bleiben im magentafarbenen Bild erhalten, während sich die Orientierung umkehrt.
 
 ## Gleichwertige Prüfungen und Folgen
 

@@ -7,30 +7,24 @@ export const metadata = {
     subject: "Kaedah Linear AI",
 };
 
-## Apabila Fungsi yang Lebih Ringkas Sudah Memadai
+## Mengukur Ralat Fungsi
 
-Sesuatu fungsi mungkin <Highlight>terlalu lama untuk dinilai</Highlight>, atau terlalu rumit untuk pengiraan seterusnya. Kita boleh memilih kelas fungsi yang lebih ringkas, kemudian mencari fungsi dalam kelas itu yang paling hampir dengan fungsi asal.
+Sesuatu fungsi mungkin <Highlight>terlalu lama untuk dinilai</Highlight> atau terlalu rumit untuk pengiraan seterusnya. Kamu boleh memilih kelas fungsi yang lebih ringkas lalu mencari fungsi yang paling hampir dengan fungsi asal sepanjang satu selang.
 
-Katakan <InlineMath math="C([a,b])" /> mewakili ruang vektor nyata bagi fungsi selanjar pada <InlineMath math="[a,b]" />. Kita mengukur ralat merentasi seluruh selang.
-
-Andaikan <InlineMath math="a&lt;b" /> supaya panjang selang itu positif.
-
-## Hasil Darab Dalam dan Ralat pada Suatu Selang
-
-Untuk <InlineMath math="f,g\in C([a,b])" />, takrifkan
+Katakan <InlineMath math="C([a,b])" /> mewakili ruang vektor nyata bagi fungsi selanjar pada <InlineMath math="[a,b]" /> dengan <InlineMath math="a&lt;b" />. Untuk mengukur jumlah ralat merentasi selang itu, takrifkan hasil darab dalam dan norma bagi <InlineMath math="f,g\in C([a,b])" />:
 
 <MathContainer>
 <BlockMath math="\langle f,g\rangle=\int_a^b f(x)g(x)\,dx" />
 <BlockMath math="\begin{aligned} \|f\|_2 &amp;=\sqrt{\langle f,f\rangle} \\ &amp;=\left(\int_a^b|f(x)|^2\,dx\right)^{1/2} \end{aligned}" />
 </MathContainer>
 
-Hasil darab dalam ini menjadikan <InlineMath math="C([a,b])" /> suatu ruang hasil darab dalam. Norma yang dipaparkan ialah norma <InlineMath math="L^2" />. Bahagikan norma itu dengan punca kuasa dua panjang selang, dan kamu dapat **nilai punca min kuasa dua**:
+Hasil darab dalam ini menjadikan <InlineMath math="C([a,b])" /> suatu ruang hasil darab dalam, dengan norma yang dipaparkan ialah norma <InlineMath math="L^2" />. Bahagikan norma itu dengan punca kuasa dua panjang selang, dan kamu dapat **nilai punca min kuasa dua**:
 
 <BlockMath math="\operatorname{RMS}(f)=\frac{1}{\sqrt{b-a}}\|f\|_2" />
 
-Kuantiti <InlineMath math="\|f-g\|_2" /> menggabungkan ralat di sepanjang selang. Ralat positif dan negatif tidak boleh saling membatalkan, kerana beza itu dikuasaduakan di dalam kamiran.
+Kuantiti <InlineMath math="\|f-g\|_2" /> menggabungkan ralat di sepanjang selang. Ralat positif dan negatif tidak boleh saling membatalkan kerana bezanya dikuasaduakan di dalam kamiran.
 
-## Penghampiran Terbaik sebagai Unjuran Ortogon
+## Unjuran dalam Ruang Fungsi
 
 Katakan <InlineMath math="S\subset C([a,b])" /> ialah subruang berdimensi terhingga. Penghampiran terbaik bagi <InlineMath math="f" /> dalam <InlineMath math="S" /> ialah fungsi unik <InlineMath math="g\in S" /> yang memenuhi
 
@@ -40,20 +34,23 @@ Secara geometri, <InlineMath math="g" /> ialah **unjuran ortogon** <InlineMath m
 
 <BlockMath math="\begin{aligned} &amp;\langle f-g,s\rangle=0 \\ &amp;\text{untuk setiap }s\in S \end{aligned}" />
 
-Jika <InlineMath math="\{\phi_0,\ldots,\phi_n\}" /> ialah asas bagi <InlineMath math="S" /> dan <InlineMath math="g=\sum_{j=0}^n c_j\phi_j" />, syarat keortogonan ini menjadi persamaan normal
+Apabila <InlineMath math="\{\phi_0,\ldots,\phi_n\}" /> ialah asas bagi <InlineMath math="S" />, kembangkan <InlineMath math="g" /> sebagai gabungan linear fungsi asas itu:
+
+<BlockMath math="g=\sum_{j=0}^n c_j\phi_j" />
+
+Apabila kembangan ini digantikan ke dalam syarat keortogonan, kamu terus mendapat persamaan normal bagi pekalinya:
 
 <BlockMath math="\begin{aligned} &amp;\sum_{j=0}^n\langle\phi_j,\phi_i\rangle c_j=\langle f,\phi_i\rangle, \\ &amp;i=0,\ldots,n \end{aligned}" />
 
-## Menghampirkan Fungsi Kuadratik dengan Garis Lurus
+## Garis Terbaik bagi Parabola
 
-Hampirkan <InlineMath math="f(x)=x^2" /> pada <InlineMath math="[-1,1]" /> dengan fungsi dalam <InlineMath math="S=\operatorname{span}\{1,x\}" />. Tulis <InlineMath math="g(x)=c_0+c_1x" />. Keortogonan terhadap dua fungsi asas itu memberi
+Hampirkan <InlineMath math="f(x)=x^2" /> pada <InlineMath math="[-1,1]" /> dengan fungsi dalam <InlineMath math="S=\operatorname{span}\{1,x\}" /> berbentuk <InlineMath math="g(x)=c_0+c_1x" />. Keortogonan terhadap dua fungsi asas itu memberi
 
 <MathContainer>
 <BlockMath math="\int_{-1}^{1}\left(x^2-c_0-c_1x\right)\,dx=0" />
 <BlockMath math="\int_{-1}^{1}x\left(x^2-c_0-c_1x\right)\,dx=0" />
-</MathContainer>
-
 <BlockMath math="\frac23-2c_0=0,\qquad -\frac23c_1=0\quad\Longrightarrow\quad c_0=\frac13,\ c_1=0" />
+</MathContainer>
 
 Kamiran **sebutan ganjil** menjadi sifar pada selang simetri. Persamaan kedua memberi <InlineMath math="c_1=0" />, dan persamaan pertama memberi <InlineMath math="c_0=1/3" />. Oleh itu
 
@@ -94,7 +91,13 @@ Garis terbaik ialah garis mengufuk. Kesimpulan ini bukan tekaan: simetri <Inline
   }}
 />
 
-## Ruang Penghampiran Polinomial
+Apabila kamu menyeret <InlineMath math="m" /> menjauhi <InlineMath math="0" />, bacaan ralat serta-merta naik melalui sebutan <InlineMath math="\frac23m^2" /> kerana mencondongkan garis hanya mengecilkan jurang pada satu hujung sambil membesarkan hujung bertentangan. Menetapkan <InlineMath math="c\approx 0.33" /> dan <InlineMath math="m=0" /> menurunkan bacaan ke nilai terendahnya pada <InlineMath math="8/45" /> (kira-kira <InlineMath math="0.178" />).
+
+## Ruang Asas Penghampiran
+
+Bergantung pada sama ada fungsi sasaran kamu licin pada selang terhingga atau berulang secara berkala, pilih **ruang asas berdimensi terhingga** yang sepadan. Dua keluarga piawai meliputi kebanyakan kes: polinomial algebra dan hasil tambah trigonometri.
+
+### Ruang Polinomial
 
 Untuk polinomial algebra berdarjah paling tinggi <InlineMath math="n" />, gunakan
 
@@ -102,7 +105,11 @@ Untuk polinomial algebra berdarjah paling tinggi <InlineMath math="n" />, gunaka
 
 Apabila <InlineMath math="n" /> bertambah, ruang penghampiran menjadi lebih besar, jadi ralat <InlineMath math="L^2" /> yang paling kecil **tidak boleh bertambah**. Dalam pengiraan, asas polinomial ortogon selalunya lebih baik daripada kuasa mentah, kerana asas ini menghasilkan sistem yang bersyarat lebih baik.
 
-Ambil <InlineMath math="f(x)=e^x" /> pada <InlineMath math="[-1,1]" />. Dengan asas ortogon <InlineMath math="1" />, <InlineMath math="x" />, <InlineMath math="\tfrac12(3x^2-1)" />, unjuran ke atas <InlineMath math="P_0" />, <InlineMath math="P_1" /> dan <InlineMath math="P_2" /> ialah <InlineMath math="\sinh 1" />, <InlineMath math="\sinh 1+\tfrac3ex" />, dan garis itu ditambah <InlineMath math="\tfrac52\bigl(e-\tfrac7e\bigr)\cdot\tfrac12(3x^2-1)" />. Setiap ruang yang lebih besar mengandungi ruang yang lebih kecil, jadi ralatnya hanya boleh mengecil.
+Ambil <InlineMath math="f(x)=e^x" /> pada <InlineMath math="[-1,1]" /> dengan asas ortogon <InlineMath math="1" />, <InlineMath math="x" /> dan <InlineMath math="\tfrac12(3x^2-1)" />. Unjurannya ke atas <InlineMath math="P_0" />, <InlineMath math="P_1" /> dan <InlineMath math="P_2" /> bertingkat sebutan demi sebutan:
+
+<BlockMath math="\begin{aligned} g_0(x) &amp;= \sinh 1 \\ g_1(x) &amp;= \sinh 1 + \frac{3}{e}x \\ g_2(x) &amp;= g_1(x) + \frac{5}{2}\left(e-\frac{7}{e}\right)\frac{3x^2-1}{2} \end{aligned}" />
+
+Oleh sebab setiap ruang yang lebih besar mengandungi ruang sebelumnya, menaikkan darjah hanya boleh mengecilkan ralat keseluruhan.
 
 <MathVisual
   title={<>Penghampiran terbaik bagi <InlineMath math="e^x" /> dalam <InlineMath math="P_0" />, <InlineMath math="P_1" /> dan <InlineMath math="P_2" /></>}
@@ -120,7 +127,9 @@ Ambil <InlineMath math="f(x)=e^x" /> pada <InlineMath math="[-1,1]" />. Dengan a
   }}
 />
 
-## Ruang Penghampiran Trigonometri
+Garis ambar mendatar dalam <InlineMath math="P_0" /> jauh tersasar pada kedua-dua hujung <InlineMath math="e^x" />, garis ungu dalam <InlineMath math="P_1" /> menangkap kecerunan naiknya, dan parabola magenta dalam <InlineMath math="P_2" /> melekap hampir tepat pada lengkung kelabu sepanjang <InlineMath math="[-1,1]" />. Oleh sebab asasnya ortogon, menaikkan darjah sekadar menambah satu sebutan baharu tanpa mengira semula pekali terdahulu.
+
+### Ruang Trigonometri
 
 Untuk tempoh <InlineMath math="\omega>0" />, ruang <InlineMath math="T_n(\omega)" /> terdiri daripada semua fungsi yang berbentuk seperti berikut, dengan pekali nyata <InlineMath math="a_i,b_i" />:
 
@@ -139,7 +148,11 @@ Dalam satu tempoh penuh, fungsi asas sinus dan kosinus ini **saling ortogon**. O
 
 > <Highlight>Penghampiran terbaik ialah unjuran ortogon</Highlight> yang ditakrifkan oleh ruang fungsi, selang dan norma yang dipilih. Rupa yang kelihatan serupa sahaja tidak cukup untuk menentukannya.
 
-Dengan tempoh <InlineMath math="\omega=2\pi" />, fungsi asasnya ialah <InlineMath math="\cos(ix)" /> dan <InlineMath math="\sin(ix)" />. Untuk <InlineMath math="f(x)=x" /> pada <InlineMath math="[-\pi,\pi]" />, setiap <InlineMath math="a_i" /> ialah <InlineMath math="0" /> kerana <InlineMath math="f" /> fungsi ganjil, dan <InlineMath math="b_i=\tfrac1\pi\int_{-\pi}^{\pi}x\sin(ix)\,dx=\tfrac{2(-1)^{i+1}}i" />. Semakin banyak sebutan ditambah, semakin hampir hasil tambah itu dengan garis, kecuali berhampiran lompatan pada <InlineMath math="\pm\pi" />.
+Dengan tempoh <InlineMath math="\omega=2\pi" />, fungsi asasnya ialah <InlineMath math="\cos(ix)" /> dan <InlineMath math="\sin(ix)" />. Bagi fungsi ganjil <InlineMath math="f(x)=x" /> pada <InlineMath math="[-\pi,\pi]" />, setiap <InlineMath math="a_i=0" />, manakala pekali sinusnya mengikut
+
+<BlockMath math="b_i=\frac{1}{\pi}\int_{-\pi}^{\pi}x\sin(ix)\,dx=\frac{2(-1)^{i+1}}{i}" />
+
+Penambahan sebutan merapatkan hasil tambah trigonometri ke garis lurusnya, kecuali berhampiran lompatan pada <InlineMath math="\pm\pi" />.
 
 <MathVisual
   title={<>Unjuran <InlineMath math="x" /> ke atas <InlineMath math="T_1(2\pi)" /> dan <InlineMath math="T_3(2\pi)" /></>}
@@ -155,3 +168,5 @@ Dengan tempoh <InlineMath math="\omega=2\pi" />, fungsi asasnya ialah <InlineMat
     ],
   }}
 />
+
+Di bahagian tengah <InlineMath math="[-\pi,\pi]" />, lengkung ungu tiga sebutan mengikut garis kelabu <InlineMath math="f(x)=x" /> jauh lebih rapat berbanding gelombang sinus tunggal <InlineMath math="2\sin x" />. Berhampiran <InlineMath math="\pm\pi" />, kedua-dua lengkung tertarik balik ke sifar kerana setiap fungsi asas sinus bernilai sifar tepat pada sempadan lompatan berkalanya.

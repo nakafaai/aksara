@@ -1,0 +1,66 @@
+# Diketahui
+
+Tritium di dalam papan tanda meluruh seperti berikut:
+
+<BlockMath math="{}^{3}_{1}\text{H}\rightarrow{}^{3}_{2}\text{He}+{}^{\ 0}_{-1}e+\bar{\nu}" />
+
+Satu atom tritium bermassa **<InlineMath math="3{,}016049\text{ u}" />** dan satu atom helium-3 **<InlineMath math="3{,}016029\text{ u}" />**. Rata-rata **<InlineMath math="30\%" /> energi tiap peluruhan** sampai ke fosfor. Waktu paruhnya <InlineMath math="12{,}3" /> tahun, dan papan tanda diisi **<InlineMath math="6{,}15" /> tahun yang lalu** dengan <InlineMath math="3{,}7\times10^{11}\text{ Bq}" />. Papan tanda diganti saat daya **turun menjadi seperdelapan** nilai awalnya, dengan <InlineMath math="1\text{ u}=1{,}66\times10^{-27}\text{ kg}" /> dan <InlineMath math="c=3{,}0\times10^{8}\text{ m s}^{-1}" />.
+
+# Ditanyakan
+
+Energi yang dilepaskan tiap peluruhan, daya yang sampai ke fosfor sekarang, dan berapa tahun lagi papan tanda bisa dipakai sebelum harus diganti.
+
+# Penyelesaian
+
+Lipat selembar kertas jadi dua, lalu jadi dua lagi. Kertas itu menyusut **dengan pecahan yang sama tiap kali**, bukan dengan jumlah yang sama, dan peluruhan radioaktif juga begitu, jadi setengah waktu paruh tidak berarti seperempatnya sudah hilang.
+
+> Massa atom sudah menghitung elektronnya, jadi untuk peluruhan beta negatif ini massa yang hilang cukup selisih kedua massa atom.
+
+## Energi satu peluruhan
+
+Atom helium-3 sedikit lebih ringan, dan **massa yang hilang itu menjadi energi**:
+
+<BlockMath math="\begin{aligned}
+\Delta m&=3{,}016049-3{,}016029=0{,}000020\text{ u}=3{,}32\times10^{-32}\text{ kg}\\
+E&=\Delta m\,c^2=3{,}32\times10^{-32}\times(3{,}0\times10^{8})^2=2{,}988\times10^{-15}\text{ J}\approx3{,}0\times10^{-15}\text{ J}
+\end{aligned}" />
+
+## Daya yang sampai ke fosfor sekarang
+
+Rentang <InlineMath math="6{,}15" /> tahun adalah **tepat setengah waktu paruh**, jadi aktivitas turun dengan faktor <InlineMath math="(1/2)^{0{,}5}=0{,}707" />, bukan menjadi tiga perempat:
+
+<BlockMath math="\begin{aligned}
+A&=3{,}7\times10^{11}\times\left(\tfrac12\right)^{6{,}15/12{,}3}=2{,}616\times10^{11}\text{ Bq}\\
+P&=0{,}30\times2{,}988\times10^{-15}\times2{,}616\times10^{11}=2{,}345\times10^{-4}\text{ W}\approx2{,}3\times10^{-4}\text{ W}
+\end{aligned}" />
+
+Pertahankan energi yang belum dibulatkan di sini, karena <InlineMath math="3{,}0\times10^{-15}\text{ J}" /> yang sudah dibulatkan jatuh tepat di batas antara <InlineMath math="2{,}3" /> dan <InlineMath math="2{,}4" />.
+
+## Sisa umur papan tanda
+
+Grafik di bawah mengikuti daya yang sampai ke fosfor seiring bertambahnya umur papan tanda, dengan batas penggantian sebagai garis datar. Cari titik tempat kurva bertemu garis itu.
+
+<Chart
+  title={<>Daya yang sampai ke fosfor saat papan menua</>}
+  description={<>Dayanya menjadi separuh tiap <InlineMath math="12{,}3" /> tahun. Sekarang, <InlineMath math="6{,}15" /> tahun setelah diisi, dayanya <InlineMath math="0{,}71" /> dari awal, dan mencapai seperdelapan, batas penggantian, <InlineMath math="36{,}9" /> tahun setelah diisi.</>}
+  categories={["0 tahun", "6,15 tahun", "12,3 tahun", "24,6 tahun", "36,9 tahun"]}
+  series={[
+    { label: "Daya ke fosfor", mark: "line", values: [0.332, 0.235, 0.166, 0.083, 0.041] },
+    { label: "Batas penggantian", mark: "line", values: [0.041, 0.041, 0.041, 0.041, 0.041] },
+  ]}
+  valueLabel="Daya (mW)"
+/>
+
+Seperdelapan berarti **tiga kali paruh**, yang dicapai kurva <InlineMath math="36{,}9" /> tahun setelah pengisian. Papan tanda itu sudah berumur <InlineMath math="6{,}15" /> tahun:
+
+<BlockMath math="t=3\times12{,}3-6{,}15=30{,}75\approx31\text{ tahun}" />
+
+## Jawaban yang tergelincir pada kurva peluruhan
+
+- Energi <InlineMath math="1{,}0\times10^{-23}\text{ J}" />, beserta <InlineMath math="7{,}8\times10^{-13}\text{ W}" /> yang mengikutinya, lupa **mengkuadratkan kelajuan cahaya**.
+- Daya <InlineMath math="2{,}5\times10^{-4}\text{ W}" /> menganggap daya turun lurus menjadi tiga perempat setelah setengah waktu paruh.
+- Sisa <InlineMath math="37" /> tahun menghitung tiga waktu paruh dari hari ini, bukan dari hari pengisian.
+
+# Jawaban
+
+Tiap peluruhan melepaskan **<InlineMath math="3{,}0\times10^{-15}\text{ J}" />, fosfor kini menerima <InlineMath math="2{,}3\times10^{-4}\text{ W}" />, dan papan tanda masih bisa dipakai sekitar <InlineMath math="31" /> tahun lagi**.

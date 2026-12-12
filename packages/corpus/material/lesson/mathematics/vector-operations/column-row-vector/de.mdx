@@ -1,31 +1,34 @@
 export const metadata = {
-   title: "Spaltenvektoren und Zeilenvektoren",
-  description: "Schreibe Spalten- und Zeilenvektoren, transponiere sie und nutze Einheitsvektoren im kartesischen Koordinatensystem.",
-   authors: [{ name: "Nabil Akbarazzima Fatih" }],
-   datePublished: "2026-08-22",
-   dateModified: "2026-11-08",
-   subject: "Vektoren und ihre Operationen",
+  title: "Spaltenvektoren und Zeilenvektoren",
+  description:
+    "Schreibe Spaltenvektoren und Zeilenvektoren, transponiere sie und nutze Einheitsvektoren im kartesischen Koordinatensystem.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-08-22",
+  dateModified: "2026-12-03",
+  subject: "Vektoren und ihre Operationen",
 };
 
-## Vektorkomponenten untereinander oder nebeneinander schreiben
+## Senkrecht oder waagerecht
 
-Ein Vektor besitzt einen Betrag und eine Richtung. In Koordinatenrechnungen ordnen wir seine Komponenten meist als **Spaltenvektor** oder als **Zeilenvektor** an. Ein Pfeil oder eine gleichwertige Schreibweise kann denselben Vektor ebenfalls darstellen.
+Ein Vektor besitzt einen Betrag und eine Richtung. In Koordinatenrechnungen ordnest du seine Komponenten als **Spaltenvektor** oder als **Zeilenvektor** an, neben der Darstellung als Pfeil.
 
-Bei einem Spaltenvektor <Highlight>stehen die Komponenten untereinander</Highlight>. Bei einem Zeilenvektor stehen sie nebeneinander.
+Bei einem Spaltenvektor <Highlight>stehen die Komponenten untereinander</Highlight>. Bei einem Zeilenvektor stehen dieselben Komponenten nebeneinander.
 
-## Notation von Spaltenvektoren und Zeilenvektoren
+## Klammern und Reihenfolge
 
-Ein Vektor lässt sich als Spalte oder als Zeile schreiben, und beide Formen tragen dieselben Komponenten in derselben Reihenfolge. Runde und eckige Klammern sind gleichermaßen zulässig.
+Beide Formen tragen dieselben Zahlen in derselben Reihenfolge und unterscheiden sich nur durch ihre Ausrichtung. Runde und eckige Klammern sind gleichermaßen üblich.
 
-In zwei Dimensionen stehen die Komponenten in der Zeile <InlineMath math="(3 \; 4)" /> oder <InlineMath math="[3 \; 4]" />. Als Spalte behalten sie dieselbe Reihenfolge:
+In zwei Dimensionen behält die Zeile <InlineMath math="(3 \; 4)" /> oder <InlineMath math="[3 \; 4]" /> als Spalte genau dieselbe Reihenfolge.
 
 <BlockMath math="\begin{pmatrix} 3 \\ 4 \end{pmatrix} = \begin{bmatrix} 3 \\ 4 \end{bmatrix}" />
 
-In drei Dimensionen wird aus der Zeile <InlineMath math="(2 \; 1 \; 3)" /> oder <InlineMath math="[2 \; 1 \; 3]" /> die folgende Spalte. **Die Reihenfolge der Komponenten bleibt gleich**, auch wenn sich ihre Anordnung ändert.
+In drei Dimensionen wird aus der Zeile <InlineMath math="(2 \; 1 \; 3)" /> oder <InlineMath math="[2 \; 1 \; 3]" /> die folgende Spalte. **Die Reihenfolge der Komponenten bleibt gleich**, auch wenn sich die Ausrichtung ändert.
 
 <BlockMath math="\begin{pmatrix} 2 \\ 1 \\ 3 \end{pmatrix} = \begin{bmatrix} 2 \\ 1 \\ 3 \end{bmatrix}" />
 
-Beide Schreibweisen beschreiben denselben Pfeil. <InlineMath math="(3 \; 4)" /> als Zeile und <InlineMath math="\begin{pmatrix} 3 \\ 4 \end{pmatrix}" /> als Spalte bedeuten beide: <InlineMath math="3" /> nach rechts, dann <InlineMath math="4" /> nach oben. Der Pfeil vom Ursprung zu <InlineMath math="(3, 4)" /> hat die Länge <InlineMath math="\sqrt{3^2 + 4^2} = 5" />.
+Beide Schreibweisen beschreiben denselben Pfeil. Ob als Zeile <InlineMath math="(3 \; 4)" /> oder als Spalte geschrieben, der Vektor geht <InlineMath math="3" /> nach rechts und <InlineMath math="4" /> nach oben, sodass der Pfeil vom Ursprung zu <InlineMath math="(3, 4)" /> nach Pythagoras eine feste Länge besitzt.
+
+<BlockMath math="\sqrt{3^2 + 4^2} = 5" />
 
 <MathVisual
   title={<>Ein Vektor, zwei Schreibweisen</>}
@@ -53,9 +56,11 @@ Beide Schreibweisen beschreiben denselben Pfeil. <InlineMath math="(3 \; 4)" /> 
   }}
 />
 
-## Gleichwertige Komponentendarstellungen
+Das rechtwinklige Dreieck in der Ebene verknüpft die beiden Komponenten unmittelbar mit der Pfeillänge. Ein Schritt um <InlineMath math="3" /> nach rechts und <InlineMath math="4" /> nach oben ergibt unabhängig von den Klammern immer die Diagonale der Länge <InlineMath math="5" />.
 
-Ein Vektor mit denselben Komponenten lässt sich auf mehrere nützliche Arten darstellen:
+## Gleichwertige Schreibweisen
+
+Ein dreidimensionaler Vektor mit denselben Komponenten lässt sich in drei gleichwertigen Formen angeben:
 
 1. Mit runden Klammern:
 
@@ -69,9 +74,11 @@ Ein Vektor mit denselben Komponenten lässt sich auf mehrere nützliche Arten da
 
    <BlockMath math="2\mathbf{i} + \mathbf{j} + 3\mathbf{k}" />
 
-Alle drei Ausdrücke beschreiben **denselben Vektor**. Die ersten beiden stellen seine Komponenten als Spalte dar. Der dritte Ausdruck zerlegt den Vektor in die kartesischen Einheitsvektoren. Die Bedeutung senkrechter Striche ergibt sich aus dem Kontext: <InlineMath math="\det A" /> oder <InlineMath math="|A|" /> kann die Determinante einer quadratischen Matrix bezeichnen, <InlineMath math="|x|" /> den Betrag eines Skalars und <InlineMath math="\lVert \vec{v} \rVert" /> den Betrag, also die Norm, eines Vektors.
+Alle drei Ausdrücke beschreiben **denselben Vektor**. Die ersten beiden zeigen seine Komponenten als Spalte, während der dritte ihn nach kartesischen Einheitsvektoren zerlegt.
 
-Ein Vektor speichert nur eine Änderung, keinen Startpunkt. Der Pfeil von <InlineMath math="(0, 0)" /> nach <InlineMath math="(3, 4)" /> und der Pfeil von <InlineMath math="(2, -1)" /> nach <InlineMath math="(5, 3)" /> gehen beide <InlineMath math="3" /> nach rechts und <InlineMath math="4" /> nach oben, beide sind also der Vektor <InlineMath math="(3 \; 4)" />, als Zeile oder als Spalte geschrieben.
+Die Bedeutung senkrechter Striche liest du am Zusammenhang ab. So steht <InlineMath math="\det A" /> oder <InlineMath math="|A|" /> für die Determinante einer quadratischen Matrix, <InlineMath math="|x|" /> für den Betrag eines Skalars und <InlineMath math="\lVert \vec{v} \rVert" /> für Betrag oder Norm eines Vektors.
+
+Ein Vektor speichert nur eine Verschiebung, keinen Startpunkt. Der Pfeil von <InlineMath math="(0, 0)" /> nach <InlineMath math="(3, 4)" /> und der Pfeil von <InlineMath math="(2, -1)" /> nach <InlineMath math="(5, 3)" /> gehen beide <InlineMath math="3" /> nach rechts und <InlineMath math="4" /> nach oben, also sind beide der Vektor <InlineMath math="(3 \; 4)" />.
 
 <MathVisual
   title={<>Gleiche Vektoren mit verschiedenen Startpunkten</>}
@@ -97,30 +104,32 @@ Ein Vektor speichert nur eine Änderung, keinen Startpunkt. Der Pfeil von <Inlin
   }}
 />
 
-## Einheitsvektoren im kartesischen Koordinatensystem
+Beide Pfeile verlaufen parallel und gleich lang, obwohl ihre Fußpunkte an getrennten Stellen liegen. Stimmen waagerechter und senkrechter Schritt überein, stellen beide denselben Vektor dar.
 
-Für die kartesische Standardbasis wählen wir einen Einheitsvektor in **positiver Richtung jeder Achse**. Auch in negativer Richtung gibt es einen Einheitsvektor. Er ist der Gegenvektor des gewählten Basisvektors.
+> Die Spaltenform oder Zeilenform ändert nur die Matrixgestalt auf dem Papier, während Verschiebung und Länge des Pfeils identisch bleiben.
 
-Ein Einheitsvektor hat den Betrag <InlineMath math="1 \text{ Einheit}" /> und zeigt in eine bestimmte Richtung. Im kartesischen Koordinatensystem gibt es für jede Achse einen solchen Basisvektor.
+## Kartesische Basisvektoren
 
-### Einheitsvektoren im zweidimensionalen kartesischen Koordinatensystem
+Für die kartesische Standardbasis wählst du einen Einheitsvektor der Länge <InlineMath math="1 \text{ Einheit}" /> in **positiver Richtung jeder Achse**. In negativer Richtung existiert ebenfalls ein Einheitsvektor, nämlich der Gegenvektor dieses Basisvektors.
 
-Die Ebene hat zwei Basisrichtungen, und jeder Einheitsvektor hat die Länge eins. Die Tabelle zeigt beide Einheitsvektoren als Zeilenvektor.
+### Basis in der Ebene
+
+Die Ebene besitzt zwei zueinander senkrechte Basisrichtungen mit der Länge eins. Die Tabelle fasst beide Einheitsvektoren als Zeilenvektor zusammen.
 
 | Richtung | Zeilenvektor |
 | --- | --- |
 | horizontal, entlang der <InlineMath math="x" />-Achse | <InlineMath math="(1 \; 0)" /> |
 | vertikal, entlang der <InlineMath math="y" />-Achse | <InlineMath math="(0 \; 1)" /> |
 
-Dieselben zwei Einheitsvektoren behalten als Spaltenvektor die **Reihenfolge ihrer Komponenten**:
+Als Spaltenvektoren behalten beide ebenen Einheitsvektoren genau die **gleiche Reihenfolge ihrer Komponenten**:
 
 <BlockMath math="\begin{pmatrix} 1 \\ 0 \end{pmatrix} \qquad \begin{pmatrix} 0 \\ 1 \end{pmatrix}" />
 
-Die erste Matrix ist der horizontale Einheitsvektor, und die zweite Matrix ist der vertikale Einheitsvektor.
+Die erste Spalte zeigt waagerecht entlang der <InlineMath math="x" />-Achse, die zweite senkrecht entlang der <InlineMath math="y" />-Achse.
 
-### Einheitsvektoren im dreidimensionalen kartesischen Koordinatensystem
+### Basis im Raum
 
-Der Raum ergänzt eine **dritte Basisrichtung**. Jeder der drei Einheitsvektoren zeigt entlang einer Achse und hat die Länge eins. Die Tabelle zeigt sie als Zeilenvektor.
+Der Raum ergänzt eine **dritte Basisrichtung** entlang der <InlineMath math="z" />-Achse. Jeder dieser drei Einheitsvektoren zeigt entlang seiner Koordinatenachse und hat die Länge eins.
 
 | Richtung | Zeilenvektor |
 | --- | --- |
@@ -128,17 +137,17 @@ Der Raum ergänzt eine **dritte Basisrichtung**. Jeder der drei Einheitsvektoren
 | entlang der <InlineMath math="y" />-Achse | <InlineMath math="(0 \; 1 \; 0)" /> |
 | entlang der <InlineMath math="z" />-Achse | <InlineMath math="(0 \; 0 \; 1)" /> |
 
-Dieselben drei Einheitsvektoren behalten als Spaltenvektor die Reihenfolge ihrer Komponenten:
+In Spaltenform bewahren alle drei Basisvektoren dieselbe Reihenfolge ihrer Einträge:
 
 <BlockMath math="\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \qquad \begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \qquad \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}" />
 
-Die erste Matrix ist der Einheitsvektor entlang der <InlineMath math="x" />-Achse, die zweite entlang der <InlineMath math="y" />-Achse und die dritte entlang der <InlineMath math="z" />-Achse.
+Die erste Spalte liegt entlang der <InlineMath math="x" />-Achse, die zweite entlang der <InlineMath math="y" />-Achse und die dritte entlang der <InlineMath math="z" />-Achse.
 
-Im Raum hat ein Vektor drei Komponenten. <InlineMath math="(2 \; 1 \; 3)" /> bedeutet <InlineMath math="2\vec{i} + \vec{j} + 3\vec{k}" />: <InlineMath math="2" /> in x-Richtung, <InlineMath math="1" /> in y-Richtung, <InlineMath math="3" /> in z-Richtung. Der Weg der drei Schritte endet an der Pfeilspitze. Dreh die Szene, um die Schritte von allen Seiten zu sehen.
+Im Raum bedeutet <InlineMath math="(2 \; 1 \; 3)" /> die Summe <InlineMath math="2\vec{i} + \vec{j} + 3\vec{k}" />, also <InlineMath math="2" /> in <InlineMath math="x" />-Richtung, <InlineMath math="1" /> in <InlineMath math="y" />-Richtung und <InlineMath math="3" /> in <InlineMath math="z" />-Richtung. Dreh die Szene, um den dreistufigen Weg von allen Seiten zu verfolgen.
 
 <MathVisual
-  title={<>Ein Vektor im Raum und seine Einheitsvektor-Schritte</>}
-  description={<>Der Vektor <InlineMath math="(2 \; 1 \; 3)" /> vom Ursprung mit dem Weg <InlineMath math="2" /> in x-, <InlineMath math="1" /> in y- und <InlineMath math="3" /> in z-Richtung.</>}
+  title={<>Ein Vektor im Raum und seine Einheitsvektorschritte</>}
+  description={<>Der Vektor <InlineMath math="(2 \; 1 \; 3)" /> vom Ursprung mit dem Weg <InlineMath math="2" /> entlang der <InlineMath math="x" />-Achse, <InlineMath math="1" /> entlang der <InlineMath math="y" />-Achse und <InlineMath math="3" /> entlang der <InlineMath math="z" />-Achse.</>}
   labels={{
     v: <InlineMath math="(2 \; 1 \; 3)" />,
   }}
@@ -156,38 +165,42 @@ Im Raum hat ein Vektor drei Komponenten. <InlineMath math="(2 \; 1 \; 3)" /> bed
   }}
 />
 
-## Beziehung zwischen Spaltenvektoren und Zeilenvektoren
+Der geknickte Streckenzug endet genau an der Spitze des Hauptpfeils. Damit siehst du direkt, dass sich jeder Raumvektor eindeutig in drei Achsenschritte zerlegen lässt.
 
-Spalten- und Zeilenvektoren hängen über das **Transponieren** zusammen. Dabei wird aus einer Zeile eine Spalte oder aus einer Spalte eine Zeile.
+## Wechsel durch Transponieren
 
-Ist <InlineMath math="\vec{a} = (a_1 \; a_2 \; \ldots \; a_n)" /> ein Zeilenvektor, dann ist seine Transponierte ein Spaltenvektor:
+Spalten- und Zeilenvektoren gehen durch das **Transponieren** ineinander über, indem Zeilen zu Spalten oder Spalten zu Zeilen werden und die Reihenfolge der Einträge erhalten bleibt.
+
+Beginne mit einem Zeilenvektor <InlineMath math="\vec{a}" /> aus <InlineMath math="n" /> Komponenten:
+
+<BlockMath math="\vec{a} = (a_1 \; a_2 \; \ldots \; a_n)" />
+
+Seine Transponierte wandelt <InlineMath math="\vec{a}" /> in einen Spaltenvektor um:
 
 <BlockMath math="\vec{a}^T = \begin{pmatrix} a_1 \\ a_2 \\ \vdots \\ a_n \end{pmatrix}" />
 
-Betrachte umgekehrt den Spaltenvektor:
+Betrachte umgekehrt einen Spaltenvektor <InlineMath math="\vec{b}" /> mit <InlineMath math="m" /> Komponenten:
 
 <BlockMath math="\vec{b} = \begin{pmatrix} b_1 \\ b_2 \\ \vdots \\ b_m \end{pmatrix}" />
 
-Seine Transponierte ist ein Zeilenvektor:
+Das Transponieren legt die Einträge von <InlineMath math="\vec{b}" /> wieder als Zeilenvektor nebeneinander:
 
 <BlockMath math="\vec{b}^T = (b_1 \; b_2 \; \ldots \; b_m)" />
 
-## Anwendungen von Spaltenvektoren und Zeilenvektoren
+## Form bei Matrixprodukten
 
-Die Unterscheidung ist besonders bei Operationen der linearen Algebra wichtig, etwa bei der Matrixmultiplikation. In der Vektorrechnung, der Physik und anderen wissenschaftlichen Anwendungen muss die gewählte Form zur jeweiligen Rechnung passen.
+Die gewählte Form legt bei Matrixmultiplikationen sowohl die Zulässigkeit als auch die **Form des Produkts** fest. Eine einheitliche Schreibweise hält Dimensionen in numerischer Programmierung, Bildverarbeitung und künstlicher Intelligenz passend zusammen.
 
-In der Informatik stellen Spalten- und Zeilenvektoren zum Beispiel Daten und Variablen in der numerischen Programmierung, der Bildverarbeitung und der künstlichen Intelligenz dar.
-
-Zeilen- und Spaltenform bestimmen die **Form des Produkts**. Wir verwenden die beiden bereits bekannten Komponenten:
+Nimm einen Zeilenvektor <InlineMath math="r" /> und einen Spaltenvektor <InlineMath math="c" /> mit demselben Komponentenpaar:
 
 <BlockMath math="r=\begin{pmatrix}3&amp;4\end{pmatrix},\qquad c=\begin{pmatrix}3\\4\end{pmatrix}" />
 
-Zeile mal Spalte ergibt einen einzelnen Wert, denn das Ergebnis hat die Größe <InlineMath math="1\times1" />:
+Zeile mal Spalte liefert einen einzelnen Zahlenwert, weil das Ergebnis die Größe <InlineMath math="1\times1" /> hat:
 
 <BlockMath math="rc=3\cdot3+4\cdot4=9+16=25" />
 
-Spalte mal Zeile ergibt eine Matrix der Größe <InlineMath math="2\times2" />. Jeder Spalteneintrag wird mit beiden Zeileneinträgen multipliziert:
+Spalte mal Zeile ergibt dagegen eine Matrix der Größe <InlineMath math="2\times2" />, weil jeder Spalteneintrag beide Zeileneinträge multipliziert:
 
 <BlockMath math="cr=\begin{pmatrix}3\cdot3&amp;3\cdot4\\4\cdot3&amp;4\cdot4\end{pmatrix}=\begin{pmatrix}9&amp;12\\12&amp;16\end{pmatrix}" />
 
-Die Komponentenwerte sind gleich. Die umgekehrte Reihenfolge der Multiplikation ergibt aber Objekte unterschiedlicher Größe.
+Trotz gleicher Komponentenwerte liefert die umgekehrte Reihenfolge zwei mathematische Objekte ganz unterschiedlicher Größe.

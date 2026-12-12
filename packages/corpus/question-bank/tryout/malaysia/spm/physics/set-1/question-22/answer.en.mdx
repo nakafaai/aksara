@@ -1,26 +1,20 @@
-# The direction of friction while the block rises
+# Given
 
-While the block moves up, the component of weight along the plane and **the friction both point down the plane**, because friction always opposes the motion. Both slow the block down.
+A block of mass <InlineMath math="5.0\text{ kg}" /> is moving **up a plane inclined at <InlineMath math="30^\circ" />** and is released at <InlineMath math="7.0\text{ m s}^{-1}" />. The **frictional force is <InlineMath math="10\text{ N}" />** and <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-Play the lab. On the way up, the weight along the slope and the friction both point down the slope, so they add to slow the block.
+# Asked
 
-<InclineSlideLab
-  title={<>The block slides up the slope</>}
-  description={<>A <InlineMath math="5.0\text{ kg}" /> block leaves at <InlineMath math="7.0\text{ m s}^{-1}" /> up a <InlineMath math="30^\circ" /> slope with <InlineMath math="10\text{ N}" /> of friction.</>}
-  labels={{
-    along: <>Weight along the slope</>,
-    deceleration: <>Deceleration</>,
-    distance: <>Distance up the slope</>,
-    viewLabel: "A block sliding up an inclined plane",
-  }}
-  angle={30}
-  friction={10}
-  gravity={10}
-  mass={5}
-  speed={7}
-/>
+The distance the block travels up the plane after it is released until it momentarily stops.
 
-Add the forces along the plane to the picture, drawn to scale. The two downhill arrows add up to <InlineMath math="35\text{ N}" />, and that total sets the deceleration.
+# Solution
+
+Shove a heavy box up a loading ramp and let go. It keeps sliding for a short way and then stops, because **the slope and the rubbing surface** both work against it. The stronger the two together, the sooner it stops.
+
+> Friction always acts against the direction of motion, so on the way up it points down the slope, alongside the component of weight.
+
+## Forces along the plane
+
+The diagram below draws the forces along the plane to scale. Look at which way each arrow points while the block is still rising.
 
 <MathVisual
   title={<>Forces along the plane while the block rises</>}
@@ -52,16 +46,53 @@ Add the forces along the plane to the picture, drawn to scale. The two downhill 
   }}
 />
 
+Both arrows point down the plane, so they **add instead of cancelling**. The component of weight perpendicular to the plane is balanced by the normal force and does not change the motion along the slope. Add the two forces and divide by the mass.
+
 <BlockMath math="\begin{aligned}
-mg\sin30^\circ&=(5.0)(10)(0.5)=25\text{ N}\\
-a&=\frac{25+10}{5.0}=7.0\text{ m s}^{-2}\ \text{(deceleration)}\\
-s&=\frac{u^2}{2a}=\frac{7.0^2}{2(7.0)}=3.5\text{ m}
+F&=mg\sin30^\circ+f\\
+&=(5.0)(10)(0.50)+10\\
+&=35\text{ N}\\
+a&=\frac{F}{m}=\frac{35}{5.0}=7.0\text{ m s}^{-2}
 \end{aligned}" />
 
-The component perpendicular to the plane is balanced by the normal force, so it does not enter. So the block travels <InlineMath math="3.5\text{ m}" /> up before it momentarily stops.
+The block loses <InlineMath math="7.0\text{ m s}^{-1}" /> of speed every second, so it cannot climb far.
 
-# Why the other options are wrong
+## Distance until the block stops
 
-- <InlineMath math="8.2\text{ m}" /> subtracts friction from the weight component, as if friction helped the block up, but **friction opposes the motion**.
-- <InlineMath math="2.3\text{ m}" /> uses <InlineMath math="\cos30^\circ" />, the component perpendicular to the plane.
-- <InlineMath math="4.9\text{ m}" /> ignores friction.
+The block stops when its velocity reaches zero. Take up the slope as positive, so the acceleration is negative, and use **the equation of motion without time**.
+
+<BlockMath math="\begin{aligned}
+v^2&=u^2+2as\\
+0&=7.0^2+2(-7.0)s\\
+s&=\frac{49}{14}=3.5\text{ m}
+\end{aligned}" />
+
+Run the lab below and watch the distance up the slope as the deceleration brings the block to rest.
+
+<InclineSlideLab
+  title={<>The block slides up the slope</>}
+  description={<>A <InlineMath math="5.0\text{ kg}" /> block leaves at <InlineMath math="7.0\text{ m s}^{-1}" /> up a <InlineMath math="30^\circ" /> slope with <InlineMath math="10\text{ N}" /> of friction.</>}
+  labels={{
+    along: <>Weight along the slope</>,
+    deceleration: <>Deceleration</>,
+    distance: <>Distance up the slope</>,
+    viewLabel: "A block sliding up an inclined plane",
+  }}
+  angle={30}
+  friction={10}
+  gravity={10}
+  mass={5}
+  speed={7}
+/>
+
+The block comes to rest **<InlineMath math="3.5\text{ m}" /> up the slope**, the same distance as the calculation.
+
+## Slips with the forces along the slope
+
+- <InlineMath math="8.2\text{ m}" /> subtracts friction from the weight component, as if friction helped the block climb, but **friction opposes the motion**.
+- <InlineMath math="2.3\text{ m}" /> uses <InlineMath math="\cos30^\circ" />, the component of weight perpendicular to the plane, as the force along it.
+- <InlineMath math="4.9\text{ m}" /> ignores friction and keeps only the <InlineMath math="25\text{ N}" /> weight component.
+
+# Answer
+
+After it is released, the block travels **<InlineMath math="3.5\text{ m}" /> up the plane** before it momentarily stops.

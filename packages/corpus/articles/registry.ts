@@ -4,12 +4,14 @@ import {
   CorpusSourcePathSchema,
   PublicPathSchema,
 } from "@nakafa/aksara-contracts/ids";
+import type {
+  ActiveAppLocaleList,
+  AppLocale,
+  AppLocaleCode,
+} from "@nakafa/aksara-contracts/locale";
 import {
   ACTIVE_APP_LOCALES,
-  type ActiveAppLocaleList,
   APP_LOCALE_CODES,
-  type AppLocale,
-  type AppLocaleCode,
   AppLocaleSchema,
 } from "@nakafa/aksara-contracts/locale";
 import {
@@ -30,7 +32,8 @@ import {
   Order,
   Schema,
 } from "effect";
-import { ArticleRootSchema, type ArticleSource } from "#corpus/articles/schema";
+import type { ArticleSource } from "#corpus/articles/schema";
+import { ArticleRootSchema } from "#corpus/articles/schema";
 import { decodeArticleSources } from "#corpus/articles/source";
 import {
   appLocaleCode,
@@ -230,8 +233,9 @@ export const validateArticleSources = Effect.fn(
   for (const source of sources) {
     const { category: sourceCategory, slug: sourceSlug } = source;
     const { key } = sourceCategory;
-    const category = Option.getOrUndefined(
-      MutableHashMap.get(categoryByKey, key)
+    const category = categoryByKey.pipe(
+      MutableHashMap.get<string>(key),
+      Option.getOrUndefined
     );
     yield* validateCategory(category, sourceCategory);
     MutableHashMap.set(categoryByKey, key, sourceCategory);
@@ -256,8 +260,9 @@ export const validateArticleRoutes = Effect.fn(
   >();
   for (const { route } of entries) {
     const identity = `${route.appLocale}\0${route.publicPath}`;
-    const existing = Option.getOrUndefined(
-      MutableHashMap.get(contentKeyByRoute, identity)
+    const existing = contentKeyByRoute.pipe(
+      MutableHashMap.get<string>(identity),
+      Option.getOrUndefined
     );
     if (existing !== undefined && existing !== route.contentKey) {
       return yield* new ArticleRouteCollisionError({

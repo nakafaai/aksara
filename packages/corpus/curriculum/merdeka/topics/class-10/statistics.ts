@@ -1,6 +1,70 @@
+import {
+  mathematicsBookX,
+  merdekaLearningOutcomes,
+} from "#corpus/curriculum/merdeka/documents";
 import { materialNode, unitNode } from "#corpus/curriculum/schema";
 
-/** The Kurikulum Merdeka class 10 mathematics unit `probability`. */
+/** Kurikulum Merdeka Kelas 10 Matematika, Bab 6 Representasi dan Interpretasi Data. */
+export const merdekaClass10DataUnit = unitNode({
+  children: [
+    materialNode({
+      key: "class-10-mathematics-statistics-foundations-material",
+      level: "lesson",
+      materialKeys: ["lesson.mathematics.statistics-foundations"],
+      order: 10,
+      outcomes: [
+        {
+          code: "Matematika, Fase E, elemen Analisis Data dan Peluang",
+          ...merdekaLearningOutcomes,
+        },
+        {
+          code: "Bab 6 Representasi dan Interpretasi Data",
+          ...mathematicsBookX,
+        },
+      ],
+    }),
+  ],
+  key: "class-10-mathematics-statistics-foundations",
+  materialCard: {
+    de: {
+      description: "Wähle passende Lageparameter für einen Datensatz.",
+      title: "Daten darstellen und interpretieren",
+    },
+    en: {
+      description: "Choose the right center for data.",
+      title: "Representing and Interpreting Data",
+    },
+    id: {
+      description: "Pilih ukuran pusat data yang tepat.",
+      title: "Representasi dan Interpretasi Data",
+    },
+    ms: {
+      description: "Pilih sukatan kecenderungan memusat yang sesuai.",
+      title: "Perwakilan dan Tafsiran Data",
+    },
+  },
+  order: 60,
+  translations: {
+    de: {
+      routeSlug: "daten-darstellen-und-interpretieren",
+      title: "Daten darstellen und interpretieren",
+    },
+    en: {
+      routeSlug: "representing-and-interpreting-data",
+      title: "Representing and Interpreting Data",
+    },
+    id: {
+      routeSlug: "representasi-dan-interpretasi-data",
+      title: "Representasi dan Interpretasi Data",
+    },
+    ms: {
+      routeSlug: "perwakilan-dan-tafsiran-data",
+      title: "Perwakilan dan Tafsiran Data",
+    },
+  },
+});
+
+/** Kurikulum Merdeka Kelas 10 Matematika, Bab 7 Peluang. */
 export const merdekaClass10ProbabilityUnit = unitNode({
   children: [
     materialNode({
@@ -8,6 +72,7 @@ export const merdekaClass10ProbabilityUnit = unitNode({
       level: "lesson",
       materialKeys: ["lesson.mathematics.probability"],
       order: 10,
+      outcomes: [{ code: "Bab 7 Peluang", ...mathematicsBookX }],
     }),
   ],
   key: "class-10-mathematics-probability",
@@ -16,10 +81,7 @@ export const merdekaClass10ProbabilityUnit = unitNode({
       description: "Nutze die Additionsregel für Wahrscheinlichkeiten.",
       title: "Wahrscheinlichkeit",
     },
-    en: {
-      description: "Use addition rules for chance.",
-      title: "Probability",
-    },
+    en: { description: "Use addition rules for chance.", title: "Probability" },
     id: {
       description: "Gunakan aturan penjumlahan peluang.",
       title: "Peluang",
@@ -29,49 +91,11 @@ export const merdekaClass10ProbabilityUnit = unitNode({
       title: "Kebarangkalian",
     },
   },
-  order: 30,
+  order: 70,
   translations: {
     de: { routeSlug: "wahrscheinlichkeit", title: "Wahrscheinlichkeit" },
     en: { routeSlug: "probability", title: "Probability" },
     id: { routeSlug: "peluang", title: "Peluang" },
     ms: { routeSlug: "kebarangkalian", title: "Kebarangkalian" },
-  },
-});
-
-/** The Kurikulum Merdeka class 10 mathematics unit `statistics-foundations`. */
-export const merdekaClass10StatisticsFoundationsUnit = unitNode({
-  children: [
-    materialNode({
-      key: "class-10-mathematics-statistics-foundations-material",
-      level: "lesson",
-      materialKeys: ["lesson.mathematics.statistics-foundations"],
-      order: 10,
-    }),
-  ],
-  key: "class-10-mathematics-statistics-foundations",
-  materialCard: {
-    de: {
-      description: "Wähle passende Lageparameter für einen Datensatz.",
-      title: "Statistik",
-    },
-    en: {
-      description: "Choose the right center for data.",
-      title: "Statistics",
-    },
-    id: {
-      description: "Pilih ukuran pusat data yang tepat.",
-      title: "Statistika",
-    },
-    ms: {
-      description: "Pilih sukatan kecenderungan memusat yang sesuai.",
-      title: "Statistik",
-    },
-  },
-  order: 60,
-  translations: {
-    de: { routeSlug: "grundlagen-der-statistik", title: "Statistik" },
-    en: { routeSlug: "statistics-foundations", title: "Statistics" },
-    id: { routeSlug: "statistika-dasar", title: "Statistika" },
-    ms: { routeSlug: "statistik", title: "Statistik" },
   },
 });

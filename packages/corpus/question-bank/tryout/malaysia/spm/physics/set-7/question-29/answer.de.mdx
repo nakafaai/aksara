@@ -1,0 +1,79 @@
+# Gegeben
+
+Ein Heizgerät an <InlineMath math="240\text{ V}" /> hat **Heizwendeln mit <InlineMath math="60\,\Omega" /> und <InlineMath math="40\,\Omega" />** und eine **Sicherung von <InlineMath math="13\text{ A}" />** im Stecker. LOW schaltet die Wendeln in Reihe, MEDIUM nutzt nur die Wendel mit <InlineMath math="40\,\Omega" />, und HIGH schaltet beide parallel. Dann **brennt die <InlineMath math="40\,\Omega" />-Wendel durch** und leitet nicht mehr.
+
+# Gesucht
+
+Die Leistung auf LOW vor dem Defekt, die größte Leistung nach dem Defekt, der kleinste Widerstand einer Ersatzwendel, bei dem HIGH die Sicherung nicht auslöst, und die Leistung auf LOW mit dieser Ersatzwendel.
+
+# Lösung
+
+Über eine eingestürzte Brücke kommt niemand. Eine durchgebrannte Wendel wirkt genauso auf den Strom: **Jeder Weg durch sie ist tot**, und heizen kann nur noch ein Weg, der sie umgeht.
+
+> Bei fester Netzspannung steigt die Leistung, wenn der Gesamtwiderstand sinkt, und der Strom ändert sich jedes Mal mit dem Widerstand.
+
+## Die Leistung auf LOW vor dem Defekt
+
+LOW schaltet die Wendeln **in Reihe**, also addieren sich die Widerstände:
+
+<BlockMath math="\begin{aligned}
+R_L&=60+40=100\,\Omega\\
+P_L&=\frac{240^2}{100}=576\text{ W}
+\end{aligned}" />
+
+## Die größte Leistung nach dem Defekt
+
+Das Flussdiagramm unten verfolgt jede Schalterstellung, nachdem die <InlineMath math="40\,\Omega" />-Wendel ausgefallen ist, und danach die Reparatur. Achte auf die Stellungen, die noch einen geschlossenen Weg haben.
+
+<Mermaid
+  title={<>Was der Schalter noch kann</>}
+  description={<>Die kaputte Wendel legt LOW und MEDIUM ganz lahm. Nach der Reparatur zieht HIGH genau <InlineMath math="13\text{ A}" />, und LOW gibt <InlineMath math="665\text{ W}" />.</>}
+  chart={`
+    flowchart TD
+      N0["Die 40-Ω-Wendel brennt durch"]
+      N1["LOW: ein Weg durch beide Wendeln, 0 W"]
+      N2["MEDIUM: nur die kaputte Wendel, 0 W"]
+      N3["HIGH: nur der 60-Ω-Zweig, 960 W"]
+      N4["Neue Wendel mit 26,7 Ω"]
+      N5["HIGH: 18,5 Ω gesamt, 13 A, 3,1 kW"]
+      N6["LOW: 86,7 Ω gesamt, 665 W"]
+      N0 --> N1
+      N0 --> N2
+      N0 --> N3
+      N1 --> N4
+      N2 --> N4
+      N3 --> N4
+      N4 --> N5
+      N4 --> N6
+  `}
+/>
+
+LOW führt durch beide Wendeln in einer Linie, und MEDIUM nutzt nur die kaputte Wendel, also **liefern beide nichts**. HIGH behält den Zweig mit <InlineMath math="60\,\Omega" />, und dieser Zweig allein bestimmt die größte Leistung:
+
+<BlockMath math="P_{\max}=\frac{240^2}{60}=960\text{ W}" />
+
+## Die kleinste Ersatzwendel
+
+Auf HIGH lässt die Sicherung **höchstens <InlineMath math="13\text{ A}" /> für beide Zweige zusammen** durch, und der Zweig mit <InlineMath math="60\,\Omega" /> nimmt schon einen Teil davon:
+
+<BlockMath math="\begin{aligned}
+I_{60}&=\frac{240}{60}=4{,}0\text{ A}\\
+I_R&\le13-4{,}0=9{,}0\text{ A}\\
+R&\ge\frac{240}{9{,}0}=26{,}7\,\Omega
+\end{aligned}" />
+
+## LOW mit der neuen Wendel
+
+LOW hat jetzt einen **kleineren Gesamtwiderstand als vorher**, also fließt mehr Strom, und die Leistung steigt:
+
+<BlockMath math="P_L'=\frac{240^2}{60+26{,}7}=665\text{ W}" />
+
+## Antworten ohne den neuen Strom
+
+- Eine größte Leistung von <InlineMath math="1{,}44\text{ kW}" /> ist die MEDIUM-Leistung der Wendel, die **nicht mehr leitet**.
+- Eine Ersatzwendel von <InlineMath math="18{,}5\,\Omega" /> mit den daraus folgenden <InlineMath math="734\text{ W}" /> lässt die neue Wendel die ganzen <InlineMath math="13\text{ A}" /> tragen und vergisst die <InlineMath math="4{,}0\text{ A}" /> in der anderen Wendel.
+- Eine LOW-Leistung von <InlineMath math="499\text{ W}" /> behält den alten Strom von <InlineMath math="2{,}4\text{ A}" /> in <InlineMath math="I^2R" />, doch der Strom steigt, wenn der Widerstand sinkt.
+
+# Antwort
+
+LOW lieferte **vor dem Defekt <InlineMath math="576\text{ W}" />, danach gibt das Gerät höchstens <InlineMath math="960\text{ W}" />, die neue Wendel braucht mindestens <InlineMath math="26{,}7\,\Omega" />, und LOW liefert dann <InlineMath math="665\text{ W}" />**.

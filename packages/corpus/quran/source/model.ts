@@ -60,14 +60,17 @@ const ParsedMetadataSchema = Schema.Struct({
   pages: Schema.Array(MarkerSchema),
   rukus: Schema.Array(MarkerSchema),
   sajdas: Schema.HashMap(Schema.Finite, QuranSajdaSchema),
-  surahs: Schema.Array(Schema.toEncoded(SurahMetadataSchema)),
+  surahs: SurahMetadataSchema.pipe(Schema.toEncoded, Schema.Array),
 });
 export type ParsedMetadata = typeof ParsedMetadataSchema.Type;
 
 export const RawSourcesSchema = Schema.Struct({
   arabic: Schema.String,
   metadata: Schema.String,
-  responseTranslations: localizedSourceMapSchema(Schema.Array(Schema.String)),
+  responseTranslations: Schema.String.pipe(
+    Schema.Array,
+    localizedSourceMapSchema
+  ),
   tafsir: Schema.Array(Schema.String),
   translations: localizedSourceMapSchema(Schema.String),
 });

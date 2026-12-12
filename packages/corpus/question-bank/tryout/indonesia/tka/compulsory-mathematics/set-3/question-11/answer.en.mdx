@@ -1,8 +1,20 @@
-When the paper is folded, the corner <InlineMath math="A" /> lands on <InlineMath math="P" />. That means **every point on the fold line is the same distance from <InlineMath math="A" /> as from <InlineMath math="P" />**. So <InlineMath math="EA=EP" /> and <InlineMath math="FA=FP" />. Use the coordinates <InlineMath math="A(0,0)" />, <InlineMath math="B(40,0)" />, <InlineMath math="C(40,24)" /> and <InlineMath math="D(0,24)" />.
+# Given
 
-# Where P is
+A rectangular sheet <InlineMath math="ABCD" /> has <InlineMath math="AB=40\text{ cm}" /> and <InlineMath math="BC=24\text{ cm}" />. The point <InlineMath math="E" /> lies on side <InlineMath math="AB" /> with <InlineMath math="BE=15\text{ cm}" />. The sheet is folded so that <InlineMath math="A" /> lands exactly on a point <InlineMath math="P" /> on side <InlineMath math="DC" />, with **the fold line <InlineMath math="EF" /> and the point <InlineMath math="F" /> also on side <InlineMath math="DC" />**.
 
-Since <InlineMath math="BE=15" />, <InlineMath math="AE=40-15=25" />, so <InlineMath math="E(25,0)" />. Let <InlineMath math="P(p,24)" />. From <InlineMath math="EP=EA=25" />, use Pythagoras for the first time.
+# Asked
+
+The length of <InlineMath math="EF" />.
+
+# Solution
+
+> A fold line is always the perpendicular bisector of the segment from a point to its image, so a condition on where the fold ends can rule out one of the possible images.
+
+When the paper is folded, <InlineMath math="A" /> lands on <InlineMath math="P" />, so **every point on the fold line is the same distance from <InlineMath math="A" /> as from <InlineMath math="P" />**. Use the coordinates <InlineMath math="A(0,0)" />, <InlineMath math="B(40,0)" />, <InlineMath math="C(40,24)" /> and <InlineMath math="D(0,24)" />, and find where <InlineMath math="P" /> is before working out <InlineMath math="EF" />.
+
+## Where P is
+
+Since <InlineMath math="BE=15" />, the length <InlineMath math="AE" /> is <InlineMath math="25" />, so <InlineMath math="E(25,0)" />. Let <InlineMath math="P(p,24)" />. The fold makes <InlineMath math="EP" /> equal to <InlineMath math="EA" />, which is <InlineMath math="25" />, so use Pythagoras for the first time.
 
 <BlockMath math="\begin{aligned}
 (p-25)^2+24^2&=25^2 \\
@@ -12,7 +24,7 @@ p&=32\ \text{ or }\ p=18
 
 **There are two possible places for <InlineMath math="P" />**, and both are on side <InlineMath math="DC" />. The condition on <InlineMath math="F" /> decides.
 
-# The case you drop
+## The case you drop
 
 The point <InlineMath math="F(f,24)" /> is on the line <InlineMath math="DC" /> and satisfies <InlineMath math="FA=FP" />.
 
@@ -21,15 +33,29 @@ f^2+24^2&=(p-f)^2 \\
 576&=p^2-2pf\ \Rightarrow\ f=\frac{p^2-576}{2p}
 \end{aligned}" />
 
-For <InlineMath math="p=32" />: <InlineMath math="f=\frac{1024-576}{64}=7" />, so <InlineMath math="F(7,24)" /> is on side <InlineMath math="DC" />. For <InlineMath math="p=18" />: <InlineMath math="f=\frac{324-576}{36}=-7" />, which is off the paper, to the left of <InlineMath math="D" />. The fold for <InlineMath math="P(18,24)" /> ends on side <InlineMath math="AD" />, not on <InlineMath math="DC" />. **The case <InlineMath math="p=18" /> breaks the condition in the question**, so <InlineMath math="P(32,24)" />.
+Put in both possible values of <InlineMath math="p" />.
 
-# The length of the fold
+<BlockMath math="\begin{aligned}
+p=32&:\ f=\frac{1024-576}{64}=7 \\
+p=18&:\ f=\frac{324-576}{36}=-7
+\end{aligned}" />
+
+For <InlineMath math="p=32" />, the point <InlineMath math="F(7,24)" /> is on side <InlineMath math="DC" />. For <InlineMath math="p=18" />, <InlineMath math="f" /> is negative, which is off the paper, to the left of <InlineMath math="D" />. The fold for <InlineMath math="P(18,24)" /> ends on side <InlineMath math="AD" />, not on <InlineMath math="DC" />. **The case <InlineMath math="p=18" /> breaks the condition in the question**, so <InlineMath math="P(32,24)" />.
+
+## The length of the fold
 
 Now <InlineMath math="E(25,0)" /> and <InlineMath math="F(7,24)" />. Use Pythagoras a second time, with a horizontal gap of <InlineMath math="18" /> and a vertical gap of <InlineMath math="24" />.
 
 <BlockMath math="EF=\sqrt{(25-7)^2+24^2}=\sqrt{324+576}=\sqrt{900}=30" />
 
-Check: <InlineMath math="FA=\sqrt{7^2+24^2}=25" /> and <InlineMath math="FP=32-7=25" />. **The distances match**, so <InlineMath math="F" /> really is on the fold line.
+Check that <InlineMath math="F" /> is the same distance from <InlineMath math="A" /> as from <InlineMath math="P" />.
+
+<BlockMath math="\begin{aligned}
+FA&=\sqrt{7^2+24^2}=25 \\
+FP&=32-7=25
+\end{aligned}" />
+
+**The distances match**, so <InlineMath math="F" /> really is on the fold line.
 
 <MathVisual
   title={<>The fold on sheet <InlineMath math="ABCD" /></>}
@@ -76,11 +102,15 @@ Check: <InlineMath math="FA=\sqrt{7^2+24^2}=25" /> and <InlineMath math="FP=32-7
   }}
 />
 
-# Why the other options are wrong
+**The segment <InlineMath math="AP" /> is perpendicular to the fold <InlineMath math="EF" /> and is cut in half by it**, so the fold is the perpendicular bisector of <InlineMath math="AP" />. That is why <InlineMath math="E" /> and <InlineMath math="F" /> are each the same distance from <InlineMath math="A" /> as from <InlineMath math="P" />.
 
-- <InlineMath math="26\text{ cm}" /> assumes <InlineMath math="DF=BE=15" />, as if the fold went through the centre of the rectangle, like when <InlineMath math="A" /> is folded onto <InlineMath math="C" />. That gives <InlineMath math="\sqrt{10^2+24^2}=26" />.
+## Traps with where the fold lies
+
+- <InlineMath math="26\text{ cm}" /> assumes <InlineMath math="DF" /> equals <InlineMath math="BE" />, that is <InlineMath math="15" />, as if the fold went through the centre of the rectangle, like when <InlineMath math="A" /> is folded onto <InlineMath math="C" />. With a horizontal gap of <InlineMath math="10" /> and a vertical gap of <InlineMath math="24" />, that gives <InlineMath math="26" />.
 - <InlineMath math="40\text{ cm}" /> uses <InlineMath math="P(18,24)" /> and draws the segment to <InlineMath math="F(-7,24)" />, which is off the paper. It's also the length of <InlineMath math="AP" /> for <InlineMath math="P(32,24)" />, but <InlineMath math="AP" /> isn't the fold.
 - <InlineMath math="25\text{ cm}" /> stops at <InlineMath math="EA=EP" /> and never works out <InlineMath math="EF" />.
 - <InlineMath math="31.25\text{ cm}" /> is the fold length for <InlineMath math="P(18,24)" />, which cuts <InlineMath math="AD" /> at a point <InlineMath math="18.75" /> from <InlineMath math="A" />. **That fold doesn't end on side <InlineMath math="DC" />**, so it doesn't fit the question.
 
-So the fold <InlineMath math="EF" /> is <InlineMath math="30\text{ cm}" /> long.
+# Answer
+
+**The fold <InlineMath math="EF" /> is <InlineMath math="30\text{ cm}" /> long**, from <InlineMath math="E(25,0)" /> to <InlineMath math="F(7,24)" /> with <InlineMath math="P(32,24)" />.

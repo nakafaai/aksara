@@ -1,12 +1,24 @@
+# Given
+
+The ordered triple <InlineMath math="(a,b,c)" /> holds three positive integers with **sum <InlineMath math="30" />**, **each number at most <InlineMath math="15" />**, and **all three different**. Order matters, so <InlineMath math="(1,14,15)" /> and <InlineMath math="(15,14,1)" /> are two different triples.
+
+# Asked
+
+The number of ordered triples <InlineMath math="(a,b,c)" /> that meet all three conditions, written as an integer.
+
+# Solution
+
+> The triple <InlineMath math="(10,10,10)" /> sits in all three repeated-number groups, so subtracting <InlineMath math="3\cdot7" /> with no correction removes that single triple three times.
+
 You're counting ordered triples, so the order of the numbers matters. Count in three layers: **every positive triple with sum <InlineMath math="30" />**, then throw out the ones that break the limit <InlineMath math="15" />, then throw out the ones with a repeated number.
 
-# Counting every positive triple
+## Counting every positive triple
 
 Picture <InlineMath math="30" /> units in a row. Between them there are <InlineMath math="29" /> gaps. Choosing <InlineMath math="2" /> gaps to cut at splits the row into three positive parts, <InlineMath math="a" />, <InlineMath math="b" />, and <InlineMath math="c" />. Each choice of gaps gives **exactly one ordered triple**, and each triple comes from exactly one choice.
 
 <BlockMath math="\binom{29}{2}=\frac{29\cdot28}{2}=406" />
 
-# Throwing out triples above the limit
+## Throwing out triples above the limit
 
 Count the triples with <InlineMath math="a\ge16" />. Write <InlineMath math="a=a'+15" /> with <InlineMath math="a'\ge1" />, so the condition becomes <InlineMath math="a'+b+c=15" /> with all three positive.
 
@@ -16,7 +28,7 @@ The same holds for <InlineMath math="b\ge16" /> and <InlineMath math="c\ge16" />
 
 <BlockMath math="406-3\cdot91=406-273=133" />
 
-# Throwing out triples with a repeated number
+## Throwing out triples with a repeated number
 
 Count the triples with <InlineMath math="a=b" />. The condition becomes <InlineMath math="2a+c=30" />, with <InlineMath math="1\le c\le15" />.
 
@@ -43,12 +55,18 @@ The diagram below sums up the three layers of counting. Each arrow throws out on
     B -->|"remove 19 with a repeat"| C["114 triples"]`}
 />
 
-# Checking the result
+The second arrow removes only <InlineMath math="19" /> triples, not <InlineMath math="21" />, because <InlineMath math="(10,10,10)" /> is a single triple and **must not be removed more than once**. The <InlineMath math="114" /> at the far right is the answer.
+
+## Checking the result
 
 Three different numbers can be ordered in <InlineMath math="3!=6" /> ways. So the number of ordered triples you want must be a multiple of <InlineMath math="6" />. The result is <InlineMath math="114=6\cdot19" />, so **there are <InlineMath math="19" /> sets of three different numbers** that work, such as <InlineMath math="\{1,14,15\}" /> and <InlineMath math="\{9,10,11\}" />.
 
-# Common slips
+## Common slips
 
-The answer <InlineMath math="406" /> comes from forgetting the limit <InlineMath math="15" />. The answer <InlineMath math="133" /> comes from forgetting that the numbers must be different. The answer <InlineMath math="112" /> comes from subtracting <InlineMath math="3\cdot7=21" /> repeated triples directly, so **<InlineMath math="(10,10,10)" /> gets removed three times**. That answer also fails because <InlineMath math="112" /> isn't a multiple of <InlineMath math="6" />.
+- The answer <InlineMath math="406" /> comes from forgetting the limit <InlineMath math="15" />.
+- The answer <InlineMath math="133" /> comes from forgetting that the numbers must be different.
+- The answer <InlineMath math="112" /> comes from subtracting <InlineMath math="3\cdot7=21" /> repeated triples directly, so **<InlineMath math="(10,10,10)" /> gets removed three times**. That answer also fails because <InlineMath math="112" /> isn't a multiple of <InlineMath math="6" />.
 
-So the number of ordered triples that meet all three conditions is <InlineMath math="114" />.
+# Answer
+
+**The number of ordered triples that meet all three conditions is <InlineMath math="114" />**.

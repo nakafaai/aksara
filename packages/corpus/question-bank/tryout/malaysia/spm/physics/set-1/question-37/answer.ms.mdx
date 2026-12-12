@@ -1,29 +1,36 @@
-# Daripada arus pangkalan kepada voltan pengumpul-pemancar
+# Diberi
 
-Ada tiga langkah yang berantai. Pertama, voltan merentasi perintang pangkalan ialah voltan bekalan **ditolak <InlineMath math="0.70\text{ V}" /> antara pangkalan dengan pemancar**, jadi arus pangkalan dikira daripada <InlineMath math="4.0\text{ V}" />. Kedua, arus pengumpul ialah <InlineMath math="100" /> kali arus pangkalan. Ketiga, bekalan <InlineMath math="9.0\text{ V}" /> dikongsi antara perintang pengumpul dengan transistor.
+Dalam litar transistor <InlineMath math="npn" />, **pangkalan disambung melalui <InlineMath math="100\text{ k}\Omega" /> kepada bekalan <InlineMath math="4.7\text{ V}" />** dan pemancar berada pada <InlineMath math="0\text{ V}" />. Beza keupayaan pangkalan-pemancar ialah <InlineMath math="0.70\text{ V}" />. **Pengumpul disambung melalui <InlineMath math="1.0\text{ k}\Omega" /> kepada bekalan <InlineMath math="9.0\text{ V}" />**, dan arus pengumpul ialah <InlineMath math="100" /> kali arus pangkalan.
 
-Ubah perintang tapak dalam makmal. Arus tapak menentukan arus pengumpul, dan voltan yang tinggal merentasi transistor ialah baki yang tidak diambil oleh perintang pengumpul.
+# Ditanya
 
-<TransistorBiasLab
-  title={<>Arus dalam litar transistor</>}
-  description={<>Perintang tapak <InlineMath math="100\text{ k}\Omega" /> pada <InlineMath math="4.7\text{ V}" /> dan perintang pengumpul <InlineMath math="1.0\text{ k}\Omega" /> pada <InlineMath math="9.0\text{ V}" />.</>}
-  labels={{
-    base: <>Perintang tapak</>,
-    baseCurrent: <>Arus tapak</>,
-    baseName: "Perintang tapak",
-    collectorCurrent: <>Arus pengumpul</>,
-    collectorEmitter: <>Voltan pengumpul-pengeluar</>,
-    viewLabel: "Litar transistor npn",
-  }}
-  base={100}
-  baseSupply={4.7}
-  collector={1}
-  collectorSupply={9}
-  gain={100}
-  threshold={0.7}
-/>
+Beza keupayaan antara pengumpul dengan pemancar.
 
-Tulis setiap nilai pada litar sebaik sahaja kamu menemuinya. Gelung tapak memberi <InlineMath math="I_B" />, transistor menggandakannya menjadi <InlineMath math="I_C" />, dan gelung pengumpul membahagikan <InlineMath math="9.0\text{ V}" /> itu.
+# Penyelesaian
+
+Transistor berfungsi seperti pili pada paip air utama, iaitu pusingan kecil pada pangkalan **mengawal aliran yang jauh lebih besar** melalui pengumpul. Semakin besar aliran itu, semakin banyak bekalan <InlineMath math="9.0\text{ V}" /> digunakan merentasi perintang pengumpul, dan semakin sedikit yang tinggal merentasi transistor.
+
+> Perintang pengumpul dan transistor berkongsi bekalan pengumpul, jadi voltan merentasi transistor ialah baki yang ditinggalkan oleh perintang.
+
+## Arus pangkalan
+
+Pangkalan berada <InlineMath math="0.70\text{ V}" /> di atas pemancar, jadi perintang pangkalan **hanya mendapat <InlineMath math="4.0\text{ V}" /> daripada bekalan <InlineMath math="4.7\text{ V}" />**.
+
+<BlockMath math="I_B=\frac{4.7-0.70}{100\times10^3}=4.0\times10^{-5}\text{ A}" />
+
+Arus pangkalan hanya <InlineMath math="40\ \mu\text{A}" />, satu aliran yang sangat kecil.
+
+## Arus pengumpul dan bekalan yang dikongsi
+
+Transistor menggandakan arus pangkalan sebanyak <InlineMath math="100" /> kali. Arus pengumpul mengalir melalui perintang <InlineMath math="1.0\text{ k}\Omega" />, dan **baki <InlineMath math="9.0\text{ V}" /> itu** berada merentasi transistor.
+
+<BlockMath math="\begin{aligned}
+I_C&=100\times4.0\times10^{-5}=4.0\times10^{-3}\text{ A}\\
+V_R&=I_CR_C=(4.0\times10^{-3})(1.0\times10^3)=4.0\text{ V}\\
+V_{CE}&=9.0-4.0=5.0\text{ V}
+\end{aligned}" />
+
+Rajah di bawah menulis setiap nilai pada litar. Ikut rajah itu daripada gelung pangkalan hingga ke gelung pengumpul.
 
 <MathVisual
   title={<>Arus dan voltan dalam litar transistor</>}
@@ -71,16 +78,37 @@ Tulis setiap nilai pada litar sebaik sahaja kamu menemuinya. Gelung tapak member
   }}
 />
 
-<BlockMath math="\begin{aligned}
-I_B&=\frac{4.7-0.70}{100\times10^3}=4.0\times10^{-5}\text{ A}\\
-I_C&=100\times4.0\times10^{-5}=4.0\times10^{-3}\text{ A}\\
-V_{CE}&=9.0-(4.0\times10^{-3})(1.0\times10^3)=9.0-4.0=5.0\text{ V}
-\end{aligned}" />
+Gelung pengumpul membahagikan <InlineMath math="9.0\text{ V}" /> kepada <InlineMath math="4.0\text{ V}" /> merentasi perintang dan <InlineMath math="5.0\text{ V}" /> merentasi transistor.
 
-Jadi, beza keupayaan antara pengumpul dengan pemancar ialah <InlineMath math="5.0\text{ V}" />.
+Ubah perintang pangkalan dalam makmal di bawah dan perhatikan perubahan arus serta voltan pengumpul-pemancar.
 
-# Kenapa pilihan lain salah
+<TransistorBiasLab
+  title={<>Arus dalam litar transistor</>}
+  description={<>Perintang tapak <InlineMath math="100\text{ k}\Omega" /> pada <InlineMath math="4.7\text{ V}" /> dan perintang pengumpul <InlineMath math="1.0\text{ k}\Omega" /> pada <InlineMath math="9.0\text{ V}" />.</>}
+  labels={{
+    base: <>Perintang tapak</>,
+    baseCurrent: <>Arus tapak</>,
+    baseName: "Perintang tapak",
+    collectorCurrent: <>Arus pengumpul</>,
+    collectorEmitter: <>Voltan pengumpul-pengeluar</>,
+    viewLabel: "Litar transistor npn",
+  }}
+  base={100}
+  baseSupply={4.7}
+  collector={1}
+  collectorSupply={9}
+  gain={100}
+  threshold={0.7}
+/>
 
-- <InlineMath math="4.0\text{ V}" /> ialah voltan merentasi perintang pengumpul, bukan antara pengumpul dengan pemancar.
+Pada <InlineMath math="100\text{ k}\Omega" />, makmal membaca <InlineMath math="5.0\text{ V}" /> antara pengumpul dengan pemancar. Perintang pangkalan yang lebih kecil menaikkan kedua-dua arus dan meninggalkan voltan yang lebih kecil merentasi transistor.
+
+## Voltan yang dibaca dari tempat yang salah
+
+- <InlineMath math="4.0\text{ V}" /> ialah voltan merentasi perintang pengumpul, bukan voltan antara pengumpul dengan pemancar.
 - <InlineMath math="4.3\text{ V}" /> menggunakan <InlineMath math="4.7\text{ V}" /> penuh untuk arus pangkalan, sedangkan **<InlineMath math="0.70\text{ V}" /> sudah digunakan** antara pangkalan dengan pemancar.
 - <InlineMath math="9.0\text{ V}" /> menganggap tiada arus pengumpul, jadi tiada voltan merentasi perintang pengumpul.
+
+# Jawapan
+
+Beza keupayaan antara pengumpul dengan pemancar ialah **<InlineMath math="5.0\text{ V}" />, iaitu bahagian bekalan <InlineMath math="9.0\text{ V}" /> yang ditinggalkan oleh perintang pengumpul**.

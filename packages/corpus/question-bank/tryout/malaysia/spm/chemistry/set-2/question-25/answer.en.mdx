@@ -1,36 +1,74 @@
-# The copper(II) ions decide how far the cell runs
+# Given
 
-The cell stops when the copper(II) ions run out, so **their amount fixes the electrons**. Those electrons come from zinc atoms dissolving, and the new zinc ions join the zinc ions that were already in the half-cell.
+Impure copper containing zinc and silver is the anode in **<InlineMath math="500\text{ cm}^3" /> of <InlineMath math="0.500\text{ mol dm}^{-3}" /> copper(II) sulfate**, with pure copper as the cathode. Copper and zinc dissolve at the anode, silver falls as sludge, and **only copper is deposited**. The anode loses <InlineMath math="7.00\text{ g}" />, **the cathode gains <InlineMath math="6.40\text{ g}" />**, and <InlineMath math="0.650\text{ g}" /> of zinc dissolves. Take Cu as <InlineMath math="64" /> and Zn as <InlineMath math="65" />.
 
-Run the cell in the lab: zinc wears away at the negative terminal while copper coats the positive terminal, both for the same <InlineMath math="0.030\text{ mol}" /> of electrons.
+# Asked
 
-<ChemicalCellLab
-  title={<>The zinc and copper cell running to the end</>}
-  description={<>The zinc plate dissolves and the copper plate grows until the copper(II) ions, <InlineMath math="0.015\text{ mol}" />, are used up.</>}
-  metals={["zinc", "copper"]}
-  electrons={0.03}
+The mass of copper dissolved from the anode, the mass of sludge formed, and the final concentration of copper(II) ions.
+
+# Solution
+
+Think of a ticket gate that counts every person who walks through. The cathode is that gate: only copper lands on it, so **its gain counts every electron that went round the circuit**. Each of those electrons was released at the anode, but copper had to share the job with zinc.
+
+> In purification the cathode gain fixes the electrons, while the anode loss is a mixture of dissolved metals and fallen sludge that must be split apart.
+
+Pass <InlineMath math="0.200\text{ mol}" /> of electrons through the cell in the lab below. It shows the comparison case, an anode of pure copper.
+
+<ElectrolysisLab
+  title={<>The same charge through pure copper</>}
+  description={<>With <InlineMath math="0.200\text{ mol}" /> of electrons, a pure copper anode would lose exactly the <InlineMath math="6.40\text{ g}" /> the cathode gains, and the copper(II) ions would hold steady.</>}
+  cells={[{ electrode: "copper", electrolyte: "copper-sulfate" }]}
+  electrons={0.2}
   showProducts
   labels={{
-    atNegative: <>At the negative terminal</>,
-    atPositive: <>At the positive terminal</>,
+    anode: "Anode",
+    atAnode: <>At the anode</>,
+    atCathode: <>At the cathode</>,
+    battery: "Battery",
+    cathode: "Cathode",
+    cells: [<>Copper(II) sulfate solution, copper electrodes</>],
     electrons: <>Electrons passed</>,
-    halfCells: <>Half-cells</>,
-    view: "Chemical cell of zinc and copper",
-    voltage: <>Cell voltage</>,
-    voltmeter: "V",
+    ph: <>pH of the electrolyte</>,
+    trends: { falls: <>falls</>, rises: <>rises</>, steady: <>stays the same</> },
+    view: "Electrolytic purification of copper",
   }}
 />
 
+The lab shows the pure anode losing exactly what the cathode gains while the blue colour holds steady. **The impure anode breaks both**, because zinc takes part of the electrons and silver drops off without carrying any.
+
+## Electrons shared by copper and zinc
+
+The cathode gain gives the total electrons. Zinc is more reactive than copper and dissolves too, so **copper supplies only the electrons zinc does not**:
+
 <BlockMath math="\begin{aligned}
-n(\text{Cu}^{2+})&=0.30\times\frac{50.0}{1000}=0.015\text{ mol}\Rightarrow m(\text{Cu})=0.015\times64=0.96\text{ g}\\
-n(e^-)&=2\times0.015=0.030\text{ mol}\Rightarrow n(\text{Zn}\text{ dissolved})=0.015\text{ mol}\\
-[\text{Zn}^{2+}]&=\frac{0.10\times0.0500+0.015}{0.0500}=\frac{0.020}{0.0500}=0.40\text{ mol dm}^{-3}
+n(e^-)&=2\times\frac{6.40}{64}=0.200\text{ mol}\\
+n(e^-)_{\text{Zn}}&=2\times\frac{0.650}{65}=0.0200\text{ mol}\\
+n(\text{Cu})_{\text{dissolved}}&=\frac{0.200-0.0200}{2}=0.0900\text{ mol},\quad m=0.0900\times64=5.76\text{ g}
 \end{aligned}" />
 
-So the copper electrode gains <InlineMath math="0.96\text{ g}" />, and the zinc ions reach <InlineMath math="0.40\text{ mol dm}^{-3}" />.
+## What the lost mass is made of
 
-# Why the other options are wrong
+The <InlineMath math="7.00\text{ g}" /> left the anode three ways: copper and zinc went into solution and silver fell to the bottom. **Whatever is not copper or zinc is the sludge**:
 
-- <InlineMath math="0.30\text{ mol dm}^{-3}" /> counts only the new zinc ions, <InlineMath math="\tfrac{0.015}{0.0500}" />, and forgets the <InlineMath math="0.0050\text{ mol}" /> already in the half-cell.
-- <InlineMath math="1.92\text{ g}" /> and <InlineMath math="0.70\text{ mol dm}^{-3}" /> take the <InlineMath math="0.030\text{ mol}" /> of electrons as moles of copper and of zinc. **Each atom gives or takes two electrons**.
-- Zinc ions staying at <InlineMath math="0.10\text{ mol dm}^{-3}" /> treats the zinc half-cell as a spectator, though every electron in the circuit comes from a zinc atom turning into an ion there.
+<BlockMath math="m(\text{sludge})=7.00-5.76-0.650=0.590\text{ g}" />
+
+## Why the blue fades a little
+
+The anode added <InlineMath math="0.0900\text{ mol}" /> of copper(II) ions while the cathode removed <InlineMath math="0.100\text{ mol}" />. **The missing <InlineMath math="0.0100\text{ mol}" /> is the zinc's share**, now replaced in the solution by zinc ions:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cu}^{2+})&=0.500\times\frac{500}{1000}+0.0900-0.100=0.240\text{ mol}\\
+[\text{Cu}^{2+}]&=\frac{0.240}{0.500}=0.480\text{ mol dm}^{-3}
+\end{aligned}" />
+
+The small drop fits the picture: the zinc took only a tenth of the electrons, so the copper(II) ions fall by only a little.
+
+## Where the impure anode misleads
+
+- <InlineMath math="6.40\text{ g}" /> of copper dissolved and a steady <InlineMath math="0.500\text{ mol dm}^{-3}" /> treat the anode as **pure copper**, as in the lab.
+- <InlineMath math="0.500\text{ mol dm}^{-3}" /> with the right masses forgets that zinc took a share of the electrons, so less copper entered than left.
+- <InlineMath math="1.24\text{ g}" /> of sludge adds the zinc to the silver, yet zinc ions are dissolved, not lying under the anode.
+
+# Answer
+
+**<InlineMath math="5.76\text{ g}" /> of copper** dissolves from the anode, **<InlineMath math="0.590\text{ g}" /> of sludge** forms, and the copper(II) ions end at **<InlineMath math="0.480\text{ mol dm}^{-3}" />**.

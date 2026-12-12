@@ -1,6 +1,20 @@
+# Gegeben
+
+- Die Grundregeln des Lagers nutzen **Anfangsbestand <InlineMath math="120" /> Säcke**, **Meldebestand <InlineMath math="60" /> Säcke**, **Bestellmenge <InlineMath math="150" /> Säcke** und **Lieferung am Morgen von Tag <InlineMath math="(d+3)" />**.
+- Jede Aussage ändert **höchstens eine Vorgabe**, während alle übrigen Regeln und die Nachfragetabelle unverändert bleiben.
+- **Vier Aussagen** prüfen die zweite Bestellung, eine Bestellmenge von <InlineMath math="100" /> Säcken, <InlineMath math="2" /> Tage Lieferzeit und eine Nachfrage von <InlineMath math="35" /> Säcken an Tag <InlineMath math="9" />.
+
+# Gesucht
+
+Welche der vier Aussagen sind wahr und welche sind falsch?
+
+# Lösung
+
+> Da jede Aussage höchstens einen Parameter des Grundfalls ändert, genügt es, den Bestand ab dem ersten Tag neu zu verfolgen, an dem sich die Änderung auswirkt.
+
 Jede Aussage musst du prüfen, indem du den Bestand Tag für Tag verfolgst. Der Maßstab ist der Verlauf nach den gegebenen Regeln, vor allem **wann der Bestand nach jeder Lieferung zum ersten Mal auf <InlineMath math="60" /> Säcke oder weniger fällt**.
 
-# Der Verlauf nach den gegebenen Regeln
+## Der Verlauf nach den gegebenen Regeln
 
 | Tag | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="3" /> | <InlineMath math="4" /> | <InlineMath math="5" /> | <InlineMath math="6" /> | <InlineMath math="7" /> | <InlineMath math="8" /> | <InlineMath math="9" /> | <InlineMath math="10" /> | <InlineMath math="11" /> | <InlineMath math="12" /> |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -8,11 +22,11 @@ Jede Aussage musst du prüfen, indem du den Bestand Tag für Tag verfolgst. Der 
 
 Die erste Bestellung geht am Ende von Tag <InlineMath math="3" /> raus und kommt an Tag <InlineMath math="6" /> an. Der entgangene Verkauf beträgt <InlineMath math="10" /> Säcke an Tag <InlineMath math="5" /> und <InlineMath math="40" /> Säcke an Tag <InlineMath math="10" />, also **insgesamt <InlineMath math="50" /> Säcke**.
 
-# Die erste Aussage zur zweiten Bestellung
+## Die erste Aussage zur zweiten Bestellung
 
 Nach der Lieferung an Tag <InlineMath math="6" /> beträgt der Bestand am Tagesende <InlineMath math="110" />, <InlineMath math="80" /> und dann <InlineMath math="55" />. **Er fällt erst am Ende von Tag <InlineMath math="8" /> unter <InlineMath math="60" />**, also geht die zweite Bestellung dann raus und kommt an Tag <InlineMath math="8+3=11" /> an. Die erste Aussage ist wahr.
 
-# Die zweite Aussage zur Bestellmenge
+## Die zweite Aussage zur Bestellmenge
 
 Mit Bestellungen von <InlineMath math="100" /> Säcken beträgt der Bestand nach der Lieferung an Tag <InlineMath math="6" /> nur <InlineMath math="60" /> Säcke, also **geht die nächste Bestellung sofort am Ende von Tag <InlineMath math="6" /> raus** und kommt an Tag <InlineMath math="9" /> an. Der Bestand reicht an den Tagen <InlineMath math="9" /> und <InlineMath math="10" />, und der entgangene Verkauf beträgt nur <InlineMath math="10" /> Säcke an Tag <InlineMath math="5" /> und <InlineMath math="20" /> Säcke an Tag <InlineMath math="11" />.
 
@@ -20,11 +34,11 @@ Mit Bestellungen von <InlineMath math="100" /> Säcken beträgt der Bestand nach
 
 Der gesamte entgangene Verkauf ist sogar kleiner, die zweite Aussage ist also falsch.
 
-# Die dritte Aussage zur Wartezeit
+## Die dritte Aussage zur Wartezeit
 
 Mit zwei Tagen Wartezeit kommt die Bestellung vom Ende von Tag <InlineMath math="3" /> an Tag <InlineMath math="5" /> an, solange noch <InlineMath math="25" /> Säcke da sind. Die zweite Bestellung geht am Ende von Tag <InlineMath math="8" /> mit <InlineMath math="45" /> Säcken im Bestand raus, was **genau für die Nachfrage an Tag <InlineMath math="9" /> reicht**, und kommt an Tag <InlineMath math="10" /> an. Es entgeht kein Verkauf, die dritte Aussage ist also falsch.
 
-# Die vierte Aussage zur Nachfrage an Tag neun
+## Die vierte Aussage zur Nachfrage an Tag neun
 
 Die zweite Bestellung geht weiterhin am Ende von Tag <InlineMath math="8" /> raus und kommt an Tag <InlineMath math="11" /> an. Der Bestand am Ende von Tag <InlineMath math="9" /> wird <InlineMath math="55-35=20" /> Säcke, während Tag <InlineMath math="10" /> nach <InlineMath math="50" /> Säcken verlangt. **Es entgehen immer noch <InlineMath math="30" /> Säcke**, die vierte Aussage ist also falsch.
 
@@ -39,4 +53,8 @@ Das Diagramm vergleicht die entgangenen Verkäufe insgesamt bei den gegebenen Re
   valueLabel="Säcke"
 />
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte falsch und die vierte falsch.
+Alle vier Balken bestätigen, dass nur die erste Aussage zum Ausgangsfall passt, während jedes geänderte Szenario die jeweilige Behauptung widerlegt.
+
+# Antwort
+
+**Die erste Aussage ist wahr, während die zweite, dritte und vierte Aussage falsch sind**.

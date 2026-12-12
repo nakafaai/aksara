@@ -30,7 +30,7 @@ const DeclaredUpdatesSchema = Schema.Struct({
 });
 
 /** The type of the declared versions that one routine update writes. */
-export type DeclaredUpdates = typeof DeclaredUpdatesSchema.Type;
+type DeclaredUpdates = typeof DeclaredUpdatesSchema.Type;
 
 /** A dependency policy check failed: a reviewed hold drifted or the manifest is not valid. */
 export class DependencyPolicyError extends Schema.TaggedError<

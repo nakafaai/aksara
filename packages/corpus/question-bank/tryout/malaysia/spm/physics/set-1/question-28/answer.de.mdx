@@ -1,34 +1,48 @@
-# Zuerst Quellenspannung und Innenwiderstand
+# Gegeben
 
-Den Strom in jedem Versuch liefern Klemmenspannung und äußerer Widerstand, <InlineMath math="I=\dfrac VR" />. Die zwei Messpaare ergeben dann zwei Gleichungen <InlineMath math="V=E-Ir" />. **Den neuen Strom kannst du erst berechnen, wenn <InlineMath math="E" /> und <InlineMath math="r" /> bekannt sind**, weil sich die Klemmenspannung mit dem äußeren Widerstand ändert.
+Ein Voltmeter an den Polen einer Zelle zeigt mit einem <InlineMath math="5{,}0\,\Omega" />-Widerstand <InlineMath math="2{,}5\text{ V}" />. Mit einem <InlineMath math="2{,}0\,\Omega" />-Widerstand **sinkt die Anzeige auf <InlineMath math="2{,}0\text{ V}" />**. Danach wird **ein <InlineMath math="1{,}0\,\Omega" />-Widerstand** eingesetzt.
 
-Wechsle im Labor den Widerstand. Die Klemmenspannung sinkt, wenn der Strom steigt, und die zwei Messwerte legen Quellenspannung und Innenwiderstand fest.
+# Gesucht
 
-<InternalResistanceLab
-  title={<>Die Zelle hinter den zwei Messwerten</>}
-  description={<>Das Voltmeter zeigt <InlineMath math="2{,}5\text{ V}" /> an <InlineMath math="5{,}0\,\Omega" /> und <InlineMath math="2{,}0\text{ V}" /> an <InlineMath math="2{,}0\,\Omega" />.</>}
-  labels={{
-    current: <>Strom</>,
-    emf: <>Quellenspannung <InlineMath math="E" /></>,
-    internal: <>Innenwiderstand <InlineMath math="r" /></>,
-    resistor: "Äußerer Widerstand",
-    terminal: <>Klemmenspannung</>,
-    viewLabel: "Eine Zelle mit Widerstand und Voltmeter",
-  }}
-  readings={[
-    { resistance: 5, voltage: 2.5 },
-    { resistance: 2, voltage: 2 },
-  ]}
-  trial={1}
-/>
+Die Stromstärke im Stromkreis mit dem <InlineMath math="1{,}0\,\Omega" />-Widerstand.
+
+# Lösung
+
+Beim Anlassen eines Autos werden die Scheinwerfer **kurz dunkler**. Der Anlasser zieht einen großen Strom, und ein Teil der Batteriespannung geht in der Batterie selbst verloren. Eine Zelle verhält sich genauso. Je mehr Strom sie liefert, desto weniger Spannung kommt an ihren Polen an.
+
+> Die Klemmenspannung einer echten Zelle hängt von der Last ab, fest bleiben nur Quellenspannung und Innenwiderstand.
+
+## Der Strom in jedem Versuch
+
+Das Voltmeter misst die Spannung am äußeren Widerstand, also **liefert das ohmsche Gesetz jeden Strom**.
 
 <BlockMath math="\begin{aligned}
-I_1&=\frac{2{,}5}{5{,}0}=0{,}50\text{ A},\quad I_2=\frac{2{,}0}{2{,}0}=1{,}0\text{ A}\\
-2{,}5&=E-0{,}50r,\quad 2{,}0=E-1{,}0r\ \Rightarrow\ r=1{,}0\,\Omega,\ E=3{,}0\text{ V}\\
-I_3&=\frac{E}{R+r}=\frac{3{,}0}{1{,}0+1{,}0}=1{,}5\text{ A}
+I_1&=\frac{V_1}{R_1}=\frac{2{,}5}{5{,}0}=0{,}50\text{ A}\\
+I_2&=\frac{V_2}{R_2}=\frac{2{,}0}{2{,}0}=1{,}0\text{ A}
 \end{aligned}" />
 
-Trag die beiden Messungen als Klemmenspannung über der Stromstärke ein. Sie liegen auf der Geraden <InlineMath math="V=E-Ir" />, die die Spannungsachse bei <InlineMath math="E" /> schneidet und pro Ampere um <InlineMath math="r" /> fällt. Die Gerade <InlineMath math="V=(1{,}0)\,I" /> des neuen Widerstands schneidet sie bei der neuen Stromstärke.
+Beim doppelten Strom ist die Klemmenspannung um <InlineMath math="0{,}50\text{ V}" /> gesunken. Diese fehlende Spannung fällt in der Zelle ab.
+
+## Quellenspannung und Innenwiderstand
+
+Jede Messung erfüllt <InlineMath math="E=V+Ir" />. Setze die beiden Ausdrücke für <InlineMath math="E" /> gleich, dann erhältst du **zuerst den Innenwiderstand** und danach die Quellenspannung.
+
+<BlockMath math="\begin{aligned}
+E&=2{,}5+0{,}50r\\
+E&=2{,}0+1{,}0r\\
+2{,}5+0{,}50r&=2{,}0+1{,}0r\ \Rightarrow\ r=1{,}0\,\Omega\\
+E&=2{,}5+0{,}50(1{,}0)=3{,}0\text{ V}
+\end{aligned}" />
+
+Die Zelle hat eine Quellenspannung von <InlineMath math="3{,}0\text{ V}" /> und einen Innenwiderstand von <InlineMath math="1{,}0\,\Omega" />.
+
+## Der Strom mit dem neuen Widerstand
+
+Mit dem <InlineMath math="1{,}0\,\Omega" />-Widerstand treibt die Quellenspannung den Strom durch **äußeren und inneren Widerstand zusammen**.
+
+<BlockMath math="I_3=\frac{E}{R+r}=\frac{3{,}0}{1{,}0+1{,}0}=1{,}5\text{ A}" />
+
+Das Diagramm unten zeigt die Klemmenspannung über der Stromstärke. Such den Punkt, an dem die Gerade der Zelle die Gerade des neuen Widerstands trifft.
 
 <MathVisual
   title={<>Klemmenspannung über der Stromstärke</>}
@@ -64,10 +78,36 @@ Trag die beiden Messungen als Klemmenspannung über der Stromstärke ein. Sie li
   }}
 />
 
-Mit dem <InlineMath math="1{,}0\,\Omega" />-Widerstand fließen also <InlineMath math="1{,}5\text{ A}" />.
+Die beiden Geraden schneiden sich bei <InlineMath math="1{,}5\text{ A}" />, die Klemmenspannung beträgt dort <InlineMath math="1{,}5\text{ V}" />.
 
-# Warum die anderen Antworten falsch sind
+Wechsle im Labor unten zwischen den drei Widerständen und beobachte, wie der Arbeitspunkt entlang der Geraden der Zelle wandert.
+
+<InternalResistanceLab
+  title={<>Die Zelle hinter den zwei Messwerten</>}
+  description={<>Das Voltmeter zeigt <InlineMath math="2{,}5\text{ V}" /> an <InlineMath math="5{,}0\,\Omega" /> und <InlineMath math="2{,}0\text{ V}" /> an <InlineMath math="2{,}0\,\Omega" />.</>}
+  labels={{
+    current: <>Strom</>,
+    emf: <>Quellenspannung <InlineMath math="E" /></>,
+    internal: <>Innenwiderstand <InlineMath math="r" /></>,
+    resistor: "Äußerer Widerstand",
+    terminal: <>Klemmenspannung</>,
+    viewLabel: "Eine Zelle mit Widerstand und Voltmeter",
+  }}
+  readings={[
+    { resistance: 5, voltage: 2.5 },
+    { resistance: 2, voltage: 2 },
+  ]}
+  trial={1}
+/>
+
+Die Klemmenspannung sinkt mit kleinerem Widerstand, während **Quellenspannung und Innenwiderstand für jeden Widerstand gleich bleiben**.
+
+## Den Widerstand in der Zelle vergessen
 
 - <InlineMath math="3{,}0\text{ A}" /> teilt die Quellenspannung nur durch den äußeren Widerstand, doch **der Strom fließt auch durch den Innenwiderstand**.
-- <InlineMath math="2{,}5\text{ A}" /> nimmt die erste Klemmenspannung, <InlineMath math="2{,}5\text{ V}" />, als bliebe die Klemmenspannung gleich.
-- <InlineMath math="2{,}0\text{ A}" /> nimmt die zweite Klemmenspannung, <InlineMath math="2{,}0\text{ V}" />, mit derselben Annahme.
+- <InlineMath math="2{,}5\text{ A}" /> teilt die erste Klemmenspannung von <InlineMath math="2{,}5\text{ V}" /> durch <InlineMath math="1{,}0\,\Omega" />, als bliebe die Klemmenspannung immer gleich.
+- <InlineMath math="2{,}0\text{ A}" /> macht dieselbe Annahme mit der zweiten Klemmenspannung von <InlineMath math="2{,}0\text{ V}" />.
+
+# Antwort
+
+Mit dem <InlineMath math="1{,}0\,\Omega" />-Widerstand **fließt im Stromkreis ein Strom von <InlineMath math="1{,}5\text{ A}" />**.

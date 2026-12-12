@@ -1,10 +1,28 @@
-Kamu mencari banyak responden baru terkecil yang membuat persentase keseluruhan Pasar X mencapai <InlineMath math="52\%" />. Ada dua syarat yang harus dipenuhi bersama: **syarat persentase**, dan **syarat bahwa banyak orang selalu bilangan bulat**.
+# Diketahui
 
-# Keadaan Pasar X sekarang
+- Saat ini Pasar X memiliki <InlineMath math="200" /> responden: <InlineMath math="40" /> muda (<InlineMath math="80\%" /> QRIS) dan <InlineMath math="160" /> berusia <InlineMath math="30\text{ tahun}" /> ke atas (<InlineMath math="30\%" /> QRIS).
+- Petugas menambah <InlineMath math="n" /> responden baru berusia di bawah <InlineMath math="30\text{ tahun}" /> di Pasar X dengan **tepat <InlineMath math="80\%" /> di antaranya memilih QRIS**.
+- Target persentase keseluruhan pemilih QRIS di Pasar X adalah **paling sedikit <InlineMath math="52\%" />**.
 
-Pemilih QRIS di Pasar X adalah <InlineMath math="40\cdot 80\%+160\cdot 30\%=32+48=80" /> orang dari <InlineMath math="200" /> responden, yaitu <InlineMath math="40\%" />. Misalkan ada <InlineMath math="n" /> responden baru. **Pemilih QRIS baru adalah <InlineMath math="80\%" /> dari <InlineMath math="n" />**, yaitu <InlineMath math="0{,}8n" /> orang.
+# Ditanyakan
 
-# Syarat persentase
+Jumlah paling sedikit responden baru yang harus ditambahkan agar target <InlineMath math="52\%" /> tercapai dengan jumlah orang yang bulat.
+
+# Penyelesaian
+
+> Selesaikan pertidaksamaan persentase keseluruhan untuk mendapatkan batas bawah jumlah responden baru, lalu naikkan ke kelipatan lima terkecil agar jumlah pemilih QRIS baru bulat.
+
+Ada dua syarat yang wajib dipenuhi serentak, yaitu **syarat target <InlineMath math="52\%" />** dan **syarat jumlah orang yang harus bilangan bulat**. Kita hitung batas pertidaksamaannya dulu, baru menerapkan syarat kelipatan.
+
+## Keadaan Pasar X sekarang
+
+Hitung jumlah pemilih QRIS di Pasar X sebelum ada tambahan responden:
+
+<BlockMath math="40 \cdot 80\% + 160 \cdot 30\% = 32 + 48 = 80" />
+
+Jadi saat ini ada <InlineMath math="80" /> pemilih QRIS dari <InlineMath math="200" /> responden (<InlineMath math="40\%" />). Misalkan ada <InlineMath math="n" /> responden baru. **Pemilih QRIS baru adalah <InlineMath math="80\%" /> dari <InlineMath math="n" />**, yaitu <InlineMath math="0{,}8n" /> orang.
+
+## Syarat persentase
 
 Persentase keseluruhan yang baru adalah seluruh pemilih QRIS dibagi seluruh responden. Kedua ruas boleh dikali <InlineMath math="100(200+n)" /> karena bilangan itu positif, sehingga **arah tanda pertidaksamaan tidak berubah**.
 
@@ -12,11 +30,15 @@ Persentase keseluruhan yang baru adalah seluruh pemilih QRIS dibagi seluruh resp
 
 Dari syarat ini saja, <InlineMath math="n" /> paling sedikit <InlineMath math="86" />.
 
-# Syarat bilangan bulat
+## Syarat bilangan bulat
 
-Banyak pemilih QRIS baru, <InlineMath math="0{,}8n=\frac{4n}{5}" />, harus bilangan bulat karena menghitung orang. Itu hanya terjadi jika **<InlineMath math="n" /> kelipatan <InlineMath math="5" />**. Untuk <InlineMath math="n=86" />, banyak pemilih QRIS baru adalah <InlineMath math="68{,}8" /> orang, jadi tidak mungkin. Kelipatan <InlineMath math="5" /> terkecil yang paling sedikit <InlineMath math="86" /> adalah <InlineMath math="90" />.
+Nyatakan banyak pemilih QRIS baru dalam bentuk pecahan sederhana:
 
-Grafik berikut menghitung persentase keseluruhan Pasar X untuk banyak responden baru yang merupakan kelipatan <InlineMath math="5" />. **Batang <InlineMath math="85" /> masih sedikit di bawah garis target**, dan batang <InlineMath math="90" /> adalah yang pertama melewatinya.
+<BlockMath math="0{,}8n = \frac{4n}{5}" />
+
+Karena menghitung orang, nilai ini harus bilangan bulat, dan itu hanya terjadi jika **<InlineMath math="n" /> kelipatan <InlineMath math="5" />**. Untuk <InlineMath math="n=86" />, banyak pemilih QRIS baru adalah <InlineMath math="68{,}8" /> orang, jadi tidak mungkin. Kelipatan <InlineMath math="5" /> terkecil yang paling sedikit <InlineMath math="86" /> adalah <InlineMath math="90" />.
+
+Grafik berikut menghitung persentase keseluruhan Pasar X untuk banyak responden baru dalam kelipatan <InlineMath math="5" />. **Batang <InlineMath math="85" /> masih sedikit di bawah garis target**, dan batang <InlineMath math="90" /> adalah yang pertama melewatinya.
 
 <Chart
   title={<>Persentase keseluruhan pemilih QRIS di Pasar X menurut banyak responden baru</>}
@@ -31,7 +53,9 @@ Grafik berikut menghitung persentase keseluruhan Pasar X untuk banyak responden 
   valueLabel="Pemilih QRIS (%)"
 />
 
-# Pemeriksaan hasil
+Kenaikan bertahap per kelipatan <InlineMath math="5" /> ini memastikan **<InlineMath math="90" /> adalah jumlah valid pertama yang melampaui <InlineMath math="52\%" /> (<InlineMath math="52{,}4\%" />)**, sedangkan kelipatan sebelumnya tertahan di <InlineMath math="51{,}9\%" />.
+
+## Pemeriksaan hasil
 
 Bandingkan <InlineMath math="n=90" /> dengan kelipatan <InlineMath math="5" /> sebelumnya, <InlineMath math="n=85" />. Untuk membandingkan pecahan dengan <InlineMath math="52\%" />, **kalikan silang supaya tidak perlu membagi**.
 
@@ -39,11 +63,13 @@ Bandingkan <InlineMath math="n=90" /> dengan kelipatan <InlineMath math="5" /> s
 
 Dengan <InlineMath math="90" /> responden baru, persentasenya sekitar <InlineMath math="52{,}4\%" />, sudah mencapai target. Dengan <InlineMath math="85" /> responden baru, persentasenya sekitar <InlineMath math="51{,}9\%" />, belum mencapai target.
 
-# Jebakan yang perlu dihindari
+## Jebakan yang perlu dihindari
 
 Ada **dua jawaban yang sering muncul** karena satu syarat terlewat.
 
 - Jawaban <InlineMath math="86" /> hanya memakai syarat persentase. Dengan <InlineMath math="86" /> responden baru, tepat <InlineMath math="80\%" /> dari mereka adalah <InlineMath math="68{,}8" /> orang, yang tidak mungkin.
 - Jawaban <InlineMath math="85" /> muncul jika <InlineMath math="85{,}71\ldots" /> dibulatkan ke bawah. Hasil pemeriksaan menunjukkan <InlineMath math="85" /> belum cukup.
 
-Jadi, paling sedikit <InlineMath math="90" /> responden baru harus ditambahkan.
+# Jawaban
+
+Paling sedikit **<InlineMath math="90" /> responden baru** harus ditambahkan di Pasar X.

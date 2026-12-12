@@ -1,12 +1,8 @@
 import { hashContentProjection } from "@nakafa/aksara-contracts/projection/hash";
-import {
-  type PageHead,
-  PageHeadSchema,
-} from "@nakafa/aksara-contracts/release/head";
-import {
-  type PublicationScope,
-  PublicationScopeSchema,
-} from "@nakafa/aksara-contracts/release/snapshot/scope";
+import type { PageHead } from "@nakafa/aksara-contracts/release/head";
+import { PageHeadSchema } from "@nakafa/aksara-contracts/release/head";
+import type { PublicationScope } from "@nakafa/aksara-contracts/release/snapshot/scope";
+import { PublicationScopeSchema } from "@nakafa/aksara-contracts/release/snapshot/scope";
 import {
   Array as Arr,
   Context,
@@ -25,8 +21,9 @@ const PagePublicationInputSchema = Schema.Struct({
   rebuild: Schema.optional(Schema.Boolean),
   renderer: Schema.optionalKey(Schema.Unknown),
   scope: Schema.optional(PublicationScopeSchema),
-  sources: Schema.optionalKey(
-    Schema.Array(Schema.Tuple([Schema.String, Schema.String]))
+  sources: Schema.Tuple([Schema.String, Schema.String]).pipe(
+    Schema.Array,
+    Schema.optionalKey
   ),
 });
 

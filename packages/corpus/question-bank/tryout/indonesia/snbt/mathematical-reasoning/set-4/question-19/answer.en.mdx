@@ -1,10 +1,26 @@
-You're looking for the smallest number of patterned rolls for Rina's room. The plan: count the full strips and the short ones, find **the patterned cut length** of each, then pack those cuts into rolls.
+# Given
 
-# The strips needed
+Rina chooses **patterned wallpaper** (<InlineMath math="50\text{ cm}\times1{,}000\text{ cm}" /> per roll, rounded up to a multiple of <InlineMath math="64\text{ cm}" /> after adding <InlineMath math="10\text{ cm}" /> for trimming) for all walls of her **<InlineMath math="240\text{ cm}" />-high room** (widths <InlineMath math="410\text{ cm}" />, <InlineMath math="310\text{ cm}" />, <InlineMath math="410\text{ cm}" />, and <InlineMath math="310\text{ cm}" />), including a <InlineMath math="200\text{ cm}" /> door spanning two strips.
 
-Each wall is counted on its own, so a wall <InlineMath math="410\text{ cm}" /> wide needs <InlineMath math="9" /> strips and a wall <InlineMath math="310\text{ cm}" /> wide needs <InlineMath math="7" /> strips. That makes <InlineMath math="9+7+9+7=32" /> strips. Two of them sit above the door, so **there are <InlineMath math="30" /> full strips and <InlineMath math="2" /> short ones**.
+# Asked
 
-# The patterned cut lengths
+The minimum whole number of patterned wallpaper rolls Rina must buy.
+
+# Solution
+
+> Roll leftovers cannot be spliced into a full strip, yet a single roll's leftover can still supply shorter cuts needed above a doorway.
+
+Count the full and short strips first, compute **the patterned cut length** of each, and pack every cut into the fewest rolls possible.
+
+## The strips needed
+
+Each wall is counted on its own, so a wall <InlineMath math="410\text{ cm}" /> wide needs <InlineMath math="9" /> strips and a wall <InlineMath math="310\text{ cm}" /> wide needs <InlineMath math="7" /> strips:
+
+<BlockMath math="9+7+9+7=32\text{ strips}" />
+
+Two of them sit above the door, so **there are <InlineMath math="30" /> full strips and <InlineMath math="2" /> short ones**.
+
+## The patterned cut lengths
 
 A full strip needs <InlineMath math="240+10=250\text{ cm}" />, which rounds up to a multiple of <InlineMath math="64" /> as <InlineMath math="256\text{ cm}" />. A short strip covers <InlineMath math="240-200=40\text{ cm}" />, needs <InlineMath math="40+10=50\text{ cm}" />, and rounds up to <InlineMath math="64\text{ cm}" />.
 
@@ -12,7 +28,7 @@ A full strip needs <InlineMath math="240+10=250\text{ cm}" />, which rounds up t
 
 So **one roll only gives <InlineMath math="3" /> full strips**, with <InlineMath math="1{,}000-768=232\text{ cm}" /> left over.
 
-# Packing the cuts into rolls
+## Packing the cuts into rolls
 
 Thirty full strips need <InlineMath math="30:3=10" /> rolls. The two short strips need <InlineMath math="2\cdot64=128\text{ cm}" />, and that **fits in the <InlineMath math="232\text{ cm}" /> left on one of the rolls**. So no extra roll is needed.
 
@@ -31,8 +47,14 @@ The chart below shows what each of the ten rolls holds. **Both short strips come
   valueLabel="Length (cm)"
 />
 
-# The tempting wrong answers
+The bars make the roll packing clear: every roll leaves <InlineMath math="232\text{ cm}" /> unused after three full strips, and roll ten easily absorbs the two short doorway strips (<InlineMath math="128\text{ cm}" />) with <InlineMath math="104\text{ cm}" /> still to spare.
 
-The answer <InlineMath math="8" /> comes from forgetting the pattern rounding, so that a roll seems to give <InlineMath math="4" /> strips. The answer <InlineMath math="11" /> comes from ignoring the door and counting all <InlineMath math="32" /> strips as full ones. The answer <InlineMath math="9" /> comes from counting strips from the perimeter of the room, which gives <InlineMath math="29" />, although **strips may not go around a corner**. The answer <InlineMath math="7" /> comes from dividing the wall area by the area of one roll.
+## The tempting wrong answers
 
-So Rina has to buy at least <InlineMath math="10" /> patterned rolls.
+The answer <InlineMath math="8" /> comes from forgetting the pattern rounding so a roll seems to yield <InlineMath math="4" /> strips, while <InlineMath math="11" /> ignores the door and treats all <InlineMath math="32" /> strips as full length.
+
+The answer <InlineMath math="9" /> counts strips from the room perimeter (<InlineMath math="29" /> strips), even though **strips may not go around a corner**, and <InlineMath math="7" /> merely divides total wall area by roll area.
+
+# Answer
+
+Rina must buy at least **<InlineMath math="10" /> rolls of patterned wallpaper**.

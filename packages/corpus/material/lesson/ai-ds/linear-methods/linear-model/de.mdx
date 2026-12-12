@@ -7,21 +7,19 @@ export const metadata = {
   subject: "Lineare Methoden der KI",
 };
 
-## Linearität in den Modellparametern
+## Parameter und Designmatrix
 
 Ein lineares Modell verbindet eine bekannte Eingabe <InlineMath math="t \in \mathbb{R}^k" /> mit einer beobachteten Antwort <InlineMath math="y \in \mathbb{R}^d" /> über unbekannte Parameter <InlineMath math="x \in \mathbb{R}^n" />:
 
 <BlockMath math="y=h(t)x,\qquad h(t)\in\mathbb{R}^{d\times n}" />
 
-Entscheidend ist die Formulierung **linear in den Parametern**. Bei festem <InlineMath math="t" /> ist die Abbildung von <InlineMath math="x" /> nach <InlineMath math="y" /> linear. Die Abhängigkeit von <InlineMath math="t" /> darf Potenzen, Logarithmen, Sinusfunktionen oder andere nichtlineare Basisfunktionen enthalten.
+Entscheidend ist die Eigenschaft **linear in den Parametern**. Bei festem <InlineMath math="t" /> ist die Abbildung von <InlineMath math="x" /> nach <InlineMath math="y" /> linear, selbst wenn die Abhängigkeit von <InlineMath math="t" /> Potenzen, Logarithmen, Sinusfunktionen oder andere nichtlineare Basisfunktionen enthält.
 
-## Von Messungen zur Designmatrix
-
-Wir erfassen <InlineMath math="M" /> Eingabe-Antwort-Paare <InlineMath math="(t_i,y_i)" /> und modellieren jede Beobachtung als
+Wenn du <InlineMath math="M" /> Eingabe-Antwort-Paare <InlineMath math="(t_i,y_i)" /> sammelst, modellierst du jede Beobachtung als:
 
 <BlockMath math="y_i=h(t_i)x+\varepsilon_i,\qquad i=1,\ldots,M" />
 
-Der Fehler <InlineMath math="\varepsilon_i" /> enthält Messrauschen und Modellabweichungen. Durch Stapeln aller Antworten und Modellblöcke erhält man
+Der Fehler <InlineMath math="\varepsilon_i" /> fasst Messrauschen und Modellabweichungen zusammen. Stapelst du alle Antworten und Modellblöcke, entsteht die Matrixgleichung:
 
 <MathContainer>
 <BlockMath math="b=\begin{pmatrix}y_1\\\vdots\\y_M\end{pmatrix}\in\mathbb{R}^{Md}" />
@@ -29,17 +27,23 @@ Der Fehler <InlineMath math="\varepsilon_i" /> enthält Messrauschen und Modella
 <BlockMath math="b=Ax+\varepsilon" />
 </MathContainer>
 
-Die Matrix <InlineMath math="A" /> heißt **Designmatrix**. Lassen sich die Beobachtungen nicht durch einen einzigen Parametervektor exakt erfüllen, schätzt man <InlineMath math="x" /> mit kleinsten Quadraten oder einem anderen Residualmodell. Die Daten bestimmen die Parameter eindeutig, wenn <InlineMath math="A" /> vollen Spaltenrang hat. Die Konditionszahl von <InlineMath math="A" /> beschreibt getrennt davon, wie empfindlich diese Schätzung auf kleine Änderungen der Daten reagiert.
+Die Matrix <InlineMath math="A" /> heißt **Designmatrix**. Erfüllt kein einzelner Parametervektor alle Beobachtungen exakt, schätzt du <InlineMath math="x" /> mit kleinsten Quadraten oder einem anderen Residualmodell. Voller Spaltenrang garantiert eine eindeutige Schätzung, während die Konditionszahl von <InlineMath math="A" /> getrennt deren numerische Empfindlichkeit misst.
 
-## Basisfunktionen erzeugen verschiedene Modellformen
+> Ein lineares Modell kann Kurven, Wellen und verdrehte Flächen über den Eingabevariablen darstellen. Linearität bezieht sich allein darauf, wie sich die unbekannten Parameter zur Vorhersage verbinden.
 
-Seien <InlineMath math="\phi_1(t),\ldots,\phi_n(t)" /> bekannte Basisfunktionen. Ein Modell mit skalarer Antwort lässt sich schreiben als
+## Basisfunktionen und Ausgaben
+
+Indem du die bekannten Basisfunktionen in jeder Zeile der Designmatrix austauschst, beschreibst du Geraden, Kurven, periodische Wellen und Wechselwirkungen bei **exakter Parameterlinearität**. Derselbe Matrixrahmen erweitert sich nahtlos von einer einzelnen skalaren Messung pro Eingabe auf mehrere gleichzeitige Ausgaben.
+
+### Skalare Modellformen
+
+Seien <InlineMath math="\phi_1(t),\ldots,\phi_n(t)" /> bekannte Basisfunktionen. Ein Modell mit skalarer Antwort schreibt die Vorhersage als Skalarprodukt mit <InlineMath math="x" />:
 
 <BlockMath math="\begin{aligned} y(t) &amp;=\sum_{j=1}^{n}x_j\phi_j(t) \\ &amp;=\begin{pmatrix}\phi_1(t)&amp;\cdots&amp;\phi_n(t)\end{pmatrix}x \end{aligned}" />
 
-Verschiedene Basisfunktionen erzeugen verschiedene Formen, ohne die Linearität in <InlineMath math="x" /> aufzugeben.
+Verschiedene Basisfunktionen erzeugen sehr verschiedene Formen, ohne die Linearität in <InlineMath math="x" /> aufzugeben.
 
-Eine affine Gerade:
+Eine **affine Gerade**:
 
 <BlockMath math="\begin{aligned} y&=a+bt\\&=\begin{pmatrix}1&t\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}\end{aligned}" />
 
@@ -55,9 +59,9 @@ Eine Wechselwirkung zweier Eingaben:
 
 <BlockMath math="\begin{aligned} y&=a+bt+cs+dts\\&=\begin{pmatrix}1&t&s&ts\end{pmatrix}\begin{pmatrix}a\\b\\c\\d\end{pmatrix}\end{aligned}" />
 
-Terme wie <InlineMath math="t^p" />, <InlineMath math="\sin(jt)" /> und <InlineMath math="ts" /> dürfen in den Eingaben nichtlinear sein. Nach der Beobachtung der Eingaben sind sie bekannte Koeffizienten. Das Modell bleibt daher <Highlight>in seinen unbekannten Parametern linear</Highlight>.
+Terme wie <InlineMath math="t^p" />, <InlineMath math="\sin(jt)" /> und <InlineMath math="ts" /> dürfen in den Eingaben nichtlinear sein. Sobald die Eingaben vorliegen, sind sie bekannte Zahlen, sodass das Modell <Highlight>in seinen unbekannten Parametern linear</Highlight> bleibt.
 
-Betrachte die Beobachtungen <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> und die Basis <InlineMath math="1,t" />. Jede beobachtete Eingabe liefert eine Zeile der Designmatrix.
+Betrachte die Beobachtungen <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> mit der affinen Basis <InlineMath math="1,t" />. Jede Eingabe baut eine Zeile der Designmatrix:
 
 <MathContainer>
 <BlockMath math="\begin{pmatrix}1&amp;0\\1&amp;1\\1&amp;2\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}1\\3\\5\end{pmatrix}" />
@@ -65,9 +69,13 @@ Betrachte die Beobachtungen <InlineMath math="(t,y)=(0,1),(1,3),(2,5)" /> und di
 <BlockMath math="a+2b=1+2(2)=5" />
 </MathContainer>
 
-Die dritte Beobachtung stimmt mit den ersten beiden überein. Ein Parametervektor <InlineMath math="(a,b)=(1,2)" /> erklärt alle drei Werte.
+Die dritte Beobachtung passt zu den ersten beiden, sodass ein Parametervektor <InlineMath math="(a,b)=(1,2)" /> alle drei Messwerte erklärt.
 
-Dreh die Fläche des Wechselwirkungsmodells <InlineMath math="y=1+\tfrac t2+\tfrac s2+\tfrac{ts}2" /> unten. Jede violette Gerade hält <InlineMath math="s" /> fest und jede türkise Gerade hält <InlineMath math="t" /> fest, und alle sind gerade. Die Verdrehung kommt nur vom Term <InlineMath math="\tfrac{ts}2" />, der die Steigung in <InlineMath math="t" /> zu <InlineMath math="\tfrac12+\tfrac s2" /> macht. Alle vier Koeffizienten gehen trotzdem linear ein, also kann die Methode der kleinsten Quadrate sie mit der Zeile <InlineMath math="(1,t,s,ts)" /> der Designmatrix schätzen.
+Sieh dir als Nächstes eine gewundene Wechselwirkungsfläche zweier Eingaben an:
+
+<BlockMath math="y = 1 + \frac{t}{2} + \frac{s}{2} + \frac{ts}{2}" />
+
+Drehe die Fläche unten: Jede violette Gerade hält <InlineMath math="s" /> fest und jede türkise Gerade hält <InlineMath math="t" /> fest, und jeder Schnitt bleibt gerade. Die Verdrehung entsteht allein durch <InlineMath math="\tfrac{ts}{2}" />, wodurch die Steigung in <InlineMath math="t" /> von <InlineMath math="s" /> abhängt.
 
 <MathVisual
   title={<>Das Wechselwirkungsmodell <InlineMath math="y=1+\tfrac t2+\tfrac s2+\tfrac{ts}2" /></>}
@@ -107,7 +115,9 @@ Dreh die Fläche des Wechselwirkungsmodells <InlineMath math="y=1+\tfrac t2+\tfr
   }}
 />
 
-Das Modell <InlineMath math="y=a+bt" /> hat die Zeilen <InlineMath math="(1,t_i)" />. Die ersten beiden Beobachtungen liefern <InlineMath math="a=1" /> und <InlineMath math="a+b=3" />, also <InlineMath math="b=2" />, und die dritte Beobachtung <InlineMath math="1+2\cdot2=5" /> liegt genau auf der Geraden.
+Obwohl sich die Fläche im Raum verdreht, gehen alle vier Koeffizienten weiterhin linear ein, sodass die Methode der kleinsten Quadrate sie über die Designmatrixzeile <InlineMath math="(1,t,s,ts)" /> schätzt.
+
+Zurück zum einfacheren affinen Beispiel <InlineMath math="y=a+bt" /> mit den Zeilen <InlineMath math="(1,t_i)" />: Die ersten beiden Punkte legen <InlineMath math="a=1" /> und <InlineMath math="b=2" /> fest, und der dritte Punkt <InlineMath math="(2,5)" /> landet direkt auf dieser Geraden.
 
 <ScatterDiagram
   title={<>Drei Beobachtungen auf der Geraden <InlineMath math="y=1+2t" /></>}
@@ -130,29 +140,29 @@ Das Modell <InlineMath math="y=a+bt" /> hat die Zeilen <InlineMath math="(1,t_i)
   showResiduals
 />
 
-## Mehrere Antworten
+Jeder Punkt ruht ohne Residuumsbalken exakt auf der angepassten Geraden und bestätigt, dass die dreizeilige Designmatrix für <InlineMath math="(a,b)=(1,2)" /> genau aufgeht.
 
-Liefert jede Eingabe mehrere Antworten, ordnet man ihre Parametervektoren in einer Matrix <InlineMath math="B" /> an. Für eine Zeile von Basiswerten <InlineMath math="\phi(t)^{\mathsf T}" /> gilt
+### Mehrere Antworten
+
+Liefert jede Eingabe mehrere Antworten, sammelst du ihre Parametervektoren als Spalten einer Matrix <InlineMath math="B" />. Für eine Zeile von Basiswerten <InlineMath math="\phi(t)^{\mathsf T}" /> lautet die Vorhersage:
 
 <BlockMath math="y(t)^{\mathsf T}=\phi(t)^{\mathsf T}B" />
 
-**Jede Spalte** von <InlineMath math="B" /> beschreibt eine Antwort. Auch dies ist ein lineares Modell, weil jede Ausgabe eine lineare Kombination derselben bekannten Basiswerte ist.
+**Jede Spalte** von <InlineMath math="B" /> beschreibt eine Antwort. Das bleibt ein lineares Modell, weil jede Ausgabe eine lineare Kombination derselben bekannten Basiswerte ist.
 
-## Das ideale Gasgesetz
+## Beispiel ideales Gasgesetz
 
-Das ideale Gasgesetz lautet
+In der Physik verknüpft das ideale Gasgesetz Druck <InlineMath math="p" />, Volumen <InlineMath math="V" />, Temperatur <InlineMath math="T" /> und Stoffmenge <InlineMath math="n" /> über die Gaskonstante <InlineMath math="R" />:
 
 <BlockMath math="pV=nRT" />
 
-Bei bekannter Temperatur <InlineMath math="T" /> und bekanntem Volumen <InlineMath math="V" /> ergibt das Auflösen nach dem Druck
+Bei bekannter Temperatur <InlineMath math="T" /> und bekanntem Volumen <InlineMath math="V" /> liefert das Auflösen nach dem Druck:
 
 <BlockMath math="p=\frac{RT}{V}n" />
 
-Der Druck <InlineMath math="p" /> hängt linear von der **unbekannten Stoffmenge** <InlineMath math="n" /> ab, die in Mol gemessen wird. Die Größe <InlineMath math="n" /> ist nicht selbst die Anzahl der Moleküle. Die Anzahl der angegebenen Teilchen ist <InlineMath math="N=nN_A" />.
+Der Druck <InlineMath math="p" /> hängt linear von der **unbekannten Stoffmenge** <InlineMath math="n" /> in Mol ab. Die Größe <InlineMath math="n" /> ist nicht selbst die Teilchenzahl, denn die Anzahl der Teilchen beträgt <InlineMath math="N=nN_A" />.
 
-Wiederholte Druckmessungen bei mehreren bekannten Werten <InlineMath math="(T_i,V_i)" /> liefern für jede Beobachtung eine Designmatrixzeile <InlineMath math="RT_i/V_i" />.
-
-Fünf Messungen bei verschiedenen <InlineMath math="(T_i,V_i)" /> ergeben fünf Zeilen <InlineMath math="RT_i/V_i" />, hier mit <InlineMath math="R=8{,}314\ \mathrm{kPa\,L/(mol\,K)}" />, Temperaturen in Kelvin und Volumina in Litern. Für ein Gas mit <InlineMath math="n=2\ \mathrm{mol}" /> ist jeder Druck doppelt so groß wie sein Designeintrag. Deshalb liegen die Punkte auf einer Geraden durch den Ursprung.
+Wiederholte Druckmessungen bei bekannten Paaren <InlineMath math="(T_i,V_i)" /> ergeben pro Beobachtung eine Designmatrixzeile <InlineMath math="RT_i/V_i" />. Mit <InlineMath math="R=8{,}314\ \mathrm{kPa\,L/(mol\,K)}" />, Temperaturen in Kelvin und Volumina in Litern liefert ein Gas mit <InlineMath math="n=2\ \mathrm{mol}" /> genau das Doppelte jedes Designeintrags.
 
 <ScatterDiagram
   title={<>Der Druck ist linear in der Stoffmenge <InlineMath math="n" /></>}
@@ -176,26 +186,28 @@ Fünf Messungen bei verschiedenen <InlineMath math="(T_i,V_i)" /> ergeben fünf 
   regressionLineStyle={{ color: "var(--chart-4)" }}
 />
 
-## Lokale Linearisierung eines nichtlinearen Modells
+Alle fünf verschiedenen <InlineMath math="(T_i,V_i)" />-Zustände fallen auf eine einzige Ursprungsgerade mit Steigung <InlineMath math="2" />. Durch das Zusammenfassen von <InlineMath math="RT_i/V_i" /> zu einem bekannten Basismerkmal wird ein physikalisches Gesetz mit mehreren Größen zu einem sauberen Einparametermodell.
 
-Ein tatsächlich nichtlineares Parametermodell hat die Form
+## Lokale Linearisierung
+
+Ein tatsächlich nichtlineares Parametermodell hat die Form:
 
 <BlockMath math="y=g(t,x)" />
 
-In diesem Modell können Parameter in Exponentialfunktionen, Potenzen oder Produkten miteinander auftreten. In der Nähe eines aktuellen Parameterwerts <InlineMath math="x_0" /> liefert eine **Taylor-Näherung erster Ordnung**
+Hier stehen Parameter etwa in Exponentialfunktionen, Potenzen oder Produkten miteinander. Nahe einem Referenzvektor <InlineMath math="x_0" /> linearisiert eine **Taylor-Näherung erster Ordnung** diese Abhängigkeit:
 
 <BlockMath math="g(t,x) \approx g(t,x_0) +J_xg(t,x_0)(x-x_0)" />
 
-Die Jacobi-Matrix <InlineMath math="J_xg(t,x_0)" /> ist nach der Wahl von <InlineMath math="x_0" /> bekannt. Dadurch tritt die Korrektur <InlineMath math="x-x_0" /> linear auf. Diese Näherung ist lokal und keine exakte Umwandlung des nichtlinearen Modells. Iterative Verfahren wie Gauss-Newton aktualisieren den Linearisierungspunkt wiederholt.
+Sobald <InlineMath math="x_0" /> feststeht, ist die Jacobi-Matrix <InlineMath math="J_xg(t,x_0)" /> bekannt und der Schritt <InlineMath math="x-x_0" /> tritt linear auf. Weil diese Näherung nur nahe <InlineMath math="x_0" /> gilt, aktualisieren iterative Verfahren wie Gauss-Newton den Linearisierungspunkt wiederholt.
 
 ## Prüfungen vor der Anpassung
 
-Vor der Interpretation angepasster Parameter sollte man prüfen, dass:
+Vor der Interpretation geschätzter Parameter prüfe fünf Punkte:
 
-- die Spalten der Designmatrix die vorgesehenen Basisfunktionen und Einheiten darstellen
-- die Daten genügend **unabhängige Information** für die Parameter enthalten, typischerweise <InlineMath math="\operatorname{rank}(A)=n" />
-- Merkmalsskalen und Konditionszahl die Lösung nicht numerisch empfindlich machen
-- die gewählte Residualfunktion zu den Annahmen über Rauschen und Ausreißer passt
-- eine lokale Linearisierung anschließend am ursprünglichen nichtlinearen Modell geprüft wird
+- Die Spalten der Designmatrix entsprechen den gewünschten Basisfunktionen und physikalischen Einheiten.
+- Die Daten liefern genügend **unabhängige Information** für alle Parameter, typischerweise <InlineMath math="\operatorname{rank}(A)=n" />.
+- Merkmalsskalen und Konditionszahl halten die numerische Lösung stabil.
+- Die gewählte Residualfunktion passt zu deinen Annahmen über Rauschen und Ausreißer.
+- Jede lokale Linearisierung wird am ursprünglichen nichtlinearen Modell gegengeprüft.
 
-Eine flexible Basis kann viele Formen anpassen. Flexibilität allein garantiert jedoch weder Identifizierbarkeit noch numerische Stabilität oder nützliche Vorhersagen.
+Eine flexible Basis kann viele Formen nachbilden, doch Flexibilität allein garantiert weder Identifizierbarkeit noch numerische Stabilität oder verlässliche Vorhersagen.

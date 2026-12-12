@@ -1,6 +1,22 @@
-# Den Grenzwinkel in jeder Umgebung bestimmen, dann den Strahl daran prüfen
+# Gegeben
 
-In Luft ist <InlineMath math="\sin c = 1 \div 2{,}42" />, also <InlineMath math="c = 24^\circ" />, und der <InlineMath math="30^\circ" />-Strahl wird totalreflektiert. Deshalb funkelt ein Diamant.
+Diamant hat die Brechzahl <InlineMath math="2{,}42" />, und ein Strahl in ihm trifft unter <InlineMath math="30^\circ" /> auf eine Fläche. Dann wird der Diamant **in Wasser mit der Brechzahl <InlineMath math="1{,}33" /> gelegt**, dessen Oberfläche parallel zu dieser Fläche liegt. An einer Grenzfläche gilt die Beziehung unten:
+
+<BlockMath math="n_1\sin\theta_1=n_2\sin\theta_2" />
+
+# Gesucht
+
+Der Grenzwinkel von Diamant gegen Luft und was mit demselben Strahl unter Wasser geschieht.
+
+# Lösung
+
+Denk an einen Zaun, den ein Hund nicht in einem Satz überspringt, wohl aber mit einer Stufe dazwischen. **Das Wasser ist diese Stufe** für den Strahl, der den Diamanten verlässt. Ob der Strahl danach die Wasseroberfläche passiert, ist eine zweite, eigene Prüfung.
+
+> Der Grenzwinkel hängt von den Stoffen auf beiden Seiten ab, also prüfst du jede Grenzfläche mit ihrem eigenen Grenzwinkel.
+
+## Die Diamantfläche in Luft und in Wasser
+
+Wasser vergrößert den Grenzwinkel der Diamantfläche, weil **der Sprung der Brechzahl kleiner ist**. Das Flussdiagramm unten prüft den Strahl unter <InlineMath math="30^\circ" /> an der Fläche in beiden Stoffen. Vergleich die beiden Zweige.
 
 <Mermaid
   title={<>Der Grenzwinkel hängt vom äußeren Medium ab</>}
@@ -14,12 +30,31 @@ In Luft ist <InlineMath math="\sin c = 1 \div 2{,}42" />, also <InlineMath math=
   `}
 />
 
-Unter Wasser hängt der Grenzwinkel von **beiden** Brechzahlen ab: <InlineMath math="\sin c = 1{,}33 \div 2{,}42" />, also <InlineMath math="c = 33^\circ" />. Jetzt liegt <InlineMath math="30^\circ" /> darunter und der Strahl tritt aus: <InlineMath math="\sin \theta = 2{,}42 \times \sin 30^\circ \div 1{,}33 = 0{,}91" />, er verlässt den Diamanten unter <InlineMath math="66^\circ" />.
+**In Luft bleibt der Strahl gefangen, in Wasser entkommt er**, wie die Schritte unten zeigen:
 
-**Die Wasseroberfläche**: Bei parallelen Flächen trifft der Strahl die Wasseroberfläche unter denselben <InlineMath math="66^\circ" />. Der Grenzwinkel von Wasser ist <InlineMath math="\sin^{-1}(1 \div 1{,}33) = 49^\circ" />, der Strahl wird dort also totalreflektiert. Durch parallele Schichten bleibt <InlineMath math="n \sin\theta" /> bei <InlineMath math="2{,}42 \times \sin 30^\circ = 1{,}21" />, größer als eins, der Strahl erreicht die Luft also nie.
+<BlockMath math="\begin{aligned}
+\sin c_{\text{Luft}}&=\tfrac{1}{2{,}42},\quad c_{\text{Luft}}=24^\circ\\
+\sin c_{\text{Wasser}}&=\tfrac{1{,}33}{2{,}42},\quad c_{\text{Wasser}}=33^\circ\\
+\sin\theta&=\tfrac{2{,}42\times\sin30^\circ}{1{,}33}=0{,}91,\quad\theta=66^\circ
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Die Wasseroberfläche
 
-- Wasser hebt den Grenzwinkel der Diamantfläche auf <InlineMath math="33^\circ" />, der <InlineMath math="30^\circ" />-Strahl **verlässt** den Diamanten also.
-- Der Austritt in die Luft übersieht die Wasseroberfläche, an der <InlineMath math="66^\circ" /> jenseits des Grenzwinkels von Wasser, <InlineMath math="49^\circ" />, liegen.
-- <InlineMath math="16^\circ" /> dreht das Verhältnis der Brechzahlen um und bricht den Strahl zum Lot hin.
+Bei parallelen Flächen trifft der Strahl die Wasseroberfläche unter denselben <InlineMath math="66^\circ" />, also **jenseits des Grenzwinkels von Wasser**:
+
+<BlockMath math="\begin{aligned}
+\sin c&=\tfrac{1}{1{,}33},\quad c=49^\circ\\
+n\sin\theta&=2{,}42\times\sin30^\circ=1{,}21>1
+\end{aligned}" />
+
+Durch parallele Schichten bleibt <InlineMath math="n\sin\theta" /> bei <InlineMath math="1{,}21" />, also erreicht der Strahl nie die Luft.
+
+## Antworten mit Fehlern
+
+- Im Diamanten gefangen zu bleiben übersieht, dass **Wasser den Grenzwinkel auf <InlineMath math="33^\circ" /> hebt**.
+- In die Luft zu entkommen übersieht die Wasseroberfläche, obwohl <InlineMath math="66^\circ" /> über ihrem Grenzwinkel von <InlineMath math="49^\circ" /> liegen.
+- <InlineMath math="16^\circ" /> drehen das Verhältnis der Brechzahlen um, obwohl der Strahl vom Lot weg gebrochen wird.
+
+# Antwort
+
+**Der Grenzwinkel von Diamant gegen Luft beträgt <InlineMath math="24^\circ" />, und unter Wasser verlässt der Strahl den Diamanten unter <InlineMath math="66^\circ" />, wird dann aber an der Wasseroberfläche totalreflektiert**.

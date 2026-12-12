@@ -1,14 +1,35 @@
-Die sechs Teams haben zusammen <InlineMath math="9+10+12+12+13+14=70" /> Mitglieder, aber Sitzplätze zu zählen reicht nicht. **Ein Team darf nicht aufgeteilt werden**, und die Grenze 08.30 Uhr begrenzt die Zahl der Fahrten. Der Plan: Bestimm die Grenzen für die Fahrten, dann wie viele Teams in eine Fahrt passen, und probier danach die Pläne vom günstigsten an.
+# Gegeben
 
-# Grenzen für die Fahrten bis halb neun
+Sechs Teams warten um 07.00 Uhr am Bahnhof mit <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" />, <InlineMath math="12" />, <InlineMath math="13" /> und <InlineMath math="14" /> Mitgliedern (zusammen <InlineMath math="70" /> Personen). **Kein Team darf getrennt werden**, mehrere Teams dürfen sich eine Fahrt teilen, und alle müssen bis 08.30 Uhr ankommen.
 
-Der Bus fährt um 07.00 Uhr und 07.50 Uhr ab und kommt um 07.25 Uhr und 08.15 Uhr an. Die nächste Abfahrt um 08.40 Uhr ist zu spät. Jeder Kleinbus fährt um 07.00 Uhr und 07.40 Uhr ab, die Abfahrt um 08.20 Uhr kommt erst um 08.40 Uhr an. Also gibt es **höchstens zwei Busfahrten und vier Kleinbusfahrten**.
+Verfügbar sind <InlineMath math="1" /> Bus (<InlineMath math="30" /> Plätze, <InlineMath math="25" /> Minuten, <InlineMath math="\text{Rp}150{.}000{,}00" />) und <InlineMath math="2" /> Kleinbusse (<InlineMath math="14" /> Plätze, <InlineMath math="20" /> Minuten, <InlineMath math="\text{Rp}65{.}000{,}00" />).
 
-# Teams pro Fahrt
+# Gesucht
+
+Wie hoch sind die geringsten Shuttlekosten für alle sechs Teams bei Ankunft bis 08.30 Uhr ohne Teamteilung?
+
+# Lösung
+
+> Bestimme die maximale Fahrtenzahl bis 08.30 Uhr sowie die Höchstzahl ganzer Teams je Fahrzeugfahrt und prüfe dann alle gültigen Kombinationen für sechs Teams auf die niedrigsten Kosten.
+
+## Grenzen für die Fahrten bis halb neun
+
+Der Bus fährt um 07.00 Uhr und 07.50 Uhr ab und kommt um 07.25 Uhr und 08.15 Uhr an. Die nächste Abfahrt um 08.40 Uhr ist zu spät.
+
+Jeder Kleinbus fährt um 07.00 Uhr und 07.40 Uhr ab, die Abfahrt um 08.20 Uhr kommt erst um 08.40 Uhr an. Also gibt es **höchstens zwei Busfahrten und vier Kleinbusfahrten**.
+
+## Teams pro Fahrt
 
 Schon die zwei kleinsten Teams haben <InlineMath math="9+10=19" /> Personen, mehr als die <InlineMath math="14" /> Plätze eines Kleinbusses. Also **kann eine Kleinbusfahrt nur ein Team mitnehmen**.
 
-Die drei kleinsten Teams haben <InlineMath math="9+10+12=31" /> Personen, mehr als die <InlineMath math="30" /> Plätze des Busses. Eine Busfahrt nimmt also höchstens zwei Teams mit. Zwei beliebige Teams passen in den Bus, denn die zwei größten haben nur <InlineMath math="13+14=27" /> Personen.
+Prüfe für den Bus mit <InlineMath math="30" /> Plätzen die drei kleinsten und die zwei größten Teams:
+
+<BlockMath math="\begin{aligned}
+\text{drei kleinste Teams} &: 9+10+12=31>30 \\
+\text{zwei größte Teams} &: 13+14=27\le30
+\end{aligned}" />
+
+Eine Busfahrt nimmt also höchstens zwei Teams mit, und zwei beliebige Teams passen immer in den Bus.
 
 Das Diagramm stellt jedes Team neben die Kapazität des Kleinbusses. **Jeder Balken passt allein hinein, aber schon die zwei kleinsten Balken ergeben <InlineMath math="19" /> Personen**, also kann ein Kleinbus nur ein Team befördern.
 
@@ -24,7 +45,9 @@ Das Diagramm stellt jedes Team neben die Kapazität des Kleinbusses. **Jeder Bal
   valueLabel="Personen"
 />
 
-# Der günstigste Plan
+Da jedes Team größer als die halbe Kleinbuskapazität ist, zählt für die Planung nicht mehr die reine Platzzahl, sondern die Zahl ganzer Teams pro Fahrt.
+
+## Der günstigste Plan
 
 Angenommen, es gibt <InlineMath math="b" /> Busfahrten und <InlineMath math="m" /> Kleinbusfahrten. Alle sechs Teams müssen fahren, also <InlineMath math="2b+m\ge6" /> mit <InlineMath math="b\le2" /> und <InlineMath math="m\le4" />. Probier jeden Wert von <InlineMath math="b" /> aus.
 
@@ -34,9 +57,11 @@ b=1 &: m\ge4, \quad \text{Kosten }150{.}000+4\times65{.}000=410{.}000 \\
 b=2 &: m\ge2, \quad \text{Kosten }2\times150{.}000+2\times65{.}000=430{.}000
 \end{aligned}" />
 
-Also liefern **eine Busfahrt und vier Kleinbusfahrten** die kleinsten Kosten, nämlich <InlineMath math="\text{Rp}410{.}000{,}00" />. Eine mögliche Aufteilung: Der Bus nimmt die Teams mit <InlineMath math="13" /> und <InlineMath math="14" /> Personen (<InlineMath math="27" /> Personen), und vier Kleinbusfahrten nehmen die Teams mit <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" /> und <InlineMath math="12" /> Personen. Prüf die Zeiten: Der Bus kommt um 07.25 Uhr an, die Kleinbusse um 07.20 Uhr und 08.00 Uhr. Alle sind rechtzeitig da.
+Also liefern **eine Busfahrt und vier Kleinbusfahrten** die kleinsten Kosten, nämlich <InlineMath math="\text{Rp}410{.}000{,}00" />.
 
-# Die falschen Antworten
+Eine mögliche Aufteilung: Der Bus nimmt die Teams mit <InlineMath math="13" /> und <InlineMath math="14" /> Personen (<InlineMath math="27" /> Personen), und vier Kleinbusfahrten nehmen die Teams mit <InlineMath math="9" />, <InlineMath math="10" />, <InlineMath math="12" /> und <InlineMath math="12" /> Personen. Der Bus kommt um 07.25 Uhr an, die Kleinbusse um 07.20 Uhr und 08.00 Uhr, alle rechtzeitig.
+
+## Die falschen Antworten
 
 Die billigeren Antworten **zählen nur Sitzplätze** oder vergessen die Zeitgrenze.
 
@@ -45,4 +70,6 @@ Die billigeren Antworten **zählen nur Sitzplätze** oder vergessen die Zeitgren
 - <InlineMath math="\text{Rp}365{.}000{,}00" /> nimmt <InlineMath math="2" /> Busfahrten und <InlineMath math="1" /> Kleinbusfahrt (<InlineMath math="74" /> Plätze), aber fünf Teams auf zwei Busfahrten bringen drei Teams in einen Bus.
 - <InlineMath math="\text{Rp}390{.}000{,}00" /> nimmt <InlineMath math="6" /> Kleinbusfahrten, ein Team pro Fahrt, aber die Kleinbusse schaffen vor 08.30 Uhr nur <InlineMath math="4" /> Fahrten.
 
-Am günstigsten kostet die Fahrt der sechs Teams also <InlineMath math="\text{Rp}410{.}000{,}00" />.
+# Antwort
+
+**Die geringsten Shuttlekosten für alle sechs Teams betragen <InlineMath math="\text{Rp}410{.}000{,}00" />**.

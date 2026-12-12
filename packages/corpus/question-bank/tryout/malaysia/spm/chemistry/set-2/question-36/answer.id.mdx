@@ -1,31 +1,70 @@
-# Cari yang habis di percobaan II, lalu sebarkan kalornya ke larutan yang lebih besar
+# Diketahui
 
-Percobaan I memberi tahu kalor tiap mol: <InlineMath math="0{,}010\text{ mol}" /> ion tembaga(II) memberi <InlineMath math="2100\text{ J}" />, jadi reaksinya memberi <InlineMath math="210\text{ kJ}" /> per mol. Di percobaan II, **seng habis duluan**, karena hanya <InlineMath math="0{,}010\text{ mol}" /> seng bertemu <InlineMath math="0{,}040\text{ mol}" /> ion tembaga(II).
+**<InlineMath math="50{,}0\text{ cm}^3" /> perak nitrat <InlineMath math="0{,}500\text{ mol dm}^{-3}" />** dicampur dengan **<InlineMath math="50{,}0\text{ cm}^3" /> natrium klorida <InlineMath math="0{,}400\text{ mol dm}^{-3}" />**, dan **suhunya naik <InlineMath math="3{,}12^\circ\text{C}" />**. Endapan disaring, lalu filtratnya diaduk dengan serbuk tembaga berlebih. Ambil Cl <InlineMath math="=35{,}5" />, Ag <InlineMath math="=108" />, kalor jenis larutan <InlineMath math="4{,}2\text{ J g}^{-1}\,^\circ\text{C}^{-1}" />, dan massa jenisnya <InlineMath math="1{,}0\text{ g cm}^{-3}" />.
+
+# Ditanyakan
+
+Massa perak klorida yang terbentuk saat pencampuran, kalor pengendapan, dan massa perak yang didesak tembaga.
+
+# Penyelesaian
+
+Bayangkan bus dengan empat puluh kursi dan lima puluh orang di halte. Empat puluh orang naik dan sepuluh lainnya menunggu bus berikutnya. Di sini **ion klorida adalah kursinya**: ion itu membawa <InlineMath math="0{,}0200\text{ mol}" /> ion perak ke dalam endapan, dan sisanya tetap di filtrat untuk tembaga.
+
+> Kalor pengendapan dihitung per mol endapan yang benar-benar terbentuk, jadi bagi kalornya dengan ion yang habis, bukan dengan ion yang berlebih.
+
+## Ion yang menentukan endapan
+
+Ion perak dan ion klorida bereaksi satu banding satu. **Klorida jumlahnya lebih kecil**, jadi klorida yang menentukan perak klorida, dengan <InlineMath math="M_r=143{,}5" />:
 
 <BlockMath math="\begin{aligned}
-\text{I}:\ n(\text{Cu}^{2+})&=\frac{50}{1000}\times0{,}20=0{,}010\text{ mol},\ Q=50\times4{,}2\times10{,}0=2100\text{ J}\\
-\text{II}:\ n(\text{Cu}^{2+})&=\frac{100}{1000}\times0{,}40=0{,}040\text{ mol},\ n(\text{Zn})=\frac{0{,}65}{65}=0{,}010\text{ mol}\\
-Q_{\text{II}}&=0{,}010\times210{.}000=2100\text{ J}\\
-\Delta\theta_{\text{II}}&=\frac{2100}{100\times4{,}2}=5{,}0^\circ\text{C}
+n(\text{Ag}^+)&=0{,}500\times\frac{50{,}0}{1000}=0{,}0250\text{ mol}\\
+n(\text{Cl}^-)&=0{,}400\times\frac{50{,}0}{1000}=0{,}0200\text{ mol}\\
+m(\text{AgCl})&=0{,}0200\times143{,}5=2{,}87\text{ g}
 \end{aligned}" />
 
-Diagram ini menunjukkan kenaikan suhu dari tiap cara membaca percobaan II. Hanya yang terakhir memakai seng dan larutan yang benar-benar ada.
+## Kalor per mol endapan
 
-<Chart
-  title={<>Kenaikan suhu untuk tiap cara membaca percobaan II</>}
-  description={<>Seng berlebih dengan <InlineMath math="50\text{ g}" /> larutan memberi <InlineMath math="40^\circ\text{C}" />, seng berlebih dengan <InlineMath math="100\text{ g}" /> memberi <InlineMath math="20^\circ\text{C}" />, seng pembatas dengan <InlineMath math="50\text{ g}" /> memberi <InlineMath math="10^\circ\text{C}" />, dan seng pembatas dengan <InlineMath math="100\text{ g}" /> memberi <InlineMath math="5^\circ\text{C}" />, yaitu kasus sebenarnya.</>}
-  bars="apart"
-  categories={["Seng berlebih, 50 g", "Seng berlebih, 100 g", "Seng pembatas, 50 g", "Seng pembatas, 100 g"]}
-  series={[
-    { label: "Kenaikan suhu", mark: "bar", values: [40, 20, 10, 5] },
-  ]}
-  valueLabel="Kenaikan suhu (°C)"
+Suhu campuran <InlineMath math="100\text{ g}" /> itu naik <InlineMath math="3{,}12^\circ\text{C}" />. **Bagi dengan <InlineMath math="0{,}0200\text{ mol}" /> yang benar-benar mengendap**:
+
+<BlockMath math="\begin{aligned}
+Q&=100\times4{,}2\times3{,}12=1310\text{ J}=1{,}31\text{ kJ}\\
+\Delta H&=-\frac{1{,}31}{0{,}0200}=-65{,}5\text{ kJ mol}^{-1}
+\end{aligned}" />
+
+## Tembaga bertemu sisa perak di filtrat
+
+Alirkan <InlineMath math="0{,}00500\text{ mol}" /> elektron melalui sel tembaga dan perak di lab berikut. Sel itu menjalankan pertukaran yang sama dengan serbuk tembaga di filtrat.
+
+<ChemicalCellLab
+  title={<>Tembaga memberi elektron ke ion perak</>}
+  description={<>Tembaga dalam larutan ion tembaga(II) dan perak dalam larutan ion perak, dihubungkan jembatan garam. Tiap atom tembaga yang larut mengirim dua elektron, cukup untuk dua atom perak.</>}
+  metals={["copper", "silver"]}
+  electrons={0.005}
+  showProducts
+  labels={{
+    atNegative: <>Di kutub negatif</>,
+    atPositive: <>Di kutub positif</>,
+    electrons: <>Elektron yang mengalir</>,
+    halfCells: <>Setengah sel</>,
+    view: "Sel kimia tembaga dan perak",
+    voltage: <>Tegangan sel</>,
+    voltmeter: "V",
+  }}
 />
 
-Jadi suhunya naik <InlineMath math="5^\circ\text{C}" />.
+Lab itu menunjukkan setiap atom tembaga memberi dua elektron dan **setiap ion perak hanya menerima satu**. Jadi <InlineMath math="0{,}00500\text{ mol}" /> ion perak yang tersisa di filtrat mengendapkan atom perak dalam jumlah yang sama, sementara tembaga yang larut hanya separuhnya:
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+n(\text{Ag}^+)_{\text{sisa}}&=0{,}0250-0{,}0200=0{,}00500\text{ mol}\\
+m(\text{Ag})&=0{,}00500\times108=0{,}540\text{ g}
+\end{aligned}" />
 
-- <InlineMath math="20^\circ\text{C}" /> membiarkan semua <InlineMath math="0{,}040\text{ mol}" /> ion tembaga(II) bereaksi, seolah seng masih berlebih. **Di sini <InlineMath math="0{,}65\text{ g}" /> seng hanya <InlineMath math="0{,}010\text{ mol}" />**.
-- <InlineMath math="40^\circ\text{C}" /> membuat kesalahan yang sama dan juga tetap memakai <InlineMath math="50\text{ g}" /> larutan, padahal sekarang <InlineMath math="100\text{ g}" />.
-- <InlineMath math="10^\circ\text{C}" /> sadar bahwa seng membatasi kalor menjadi <InlineMath math="2100\text{ J}" />, tetapi menyebarkannya ke <InlineMath math="50\text{ g}" />, bukan <InlineMath math="100\text{ g}" />.
+## Tempat sisa perak bersembunyi
+
+- <InlineMath math="3{,}59\text{ g}" /> bersama <InlineMath math="-52{,}4\text{ kJ mol}^{-1}" /> dan <InlineMath math="0\text{ g}" /> mengendapkan setiap ion perak, padahal itu butuh **klorida lebih banyak daripada yang dituang**.
+- <InlineMath math="0{,}270\text{ g}" /> perak memakai perbandingan dua banding satu secara terbalik dan memberi perak jumlah mol tembaga.
+- <InlineMath math="-1{,}31\text{ kJ mol}^{-1}" /> berhenti sebelum membagi dengan mol, jadi nilainya adalah kalor dalam kilojoule dengan satuan yang salah.
+
+# Jawaban
+
+Pencampuran membentuk **<InlineMath math="2{,}87\text{ g}" /> perak klorida**, kalor pengendapannya **<InlineMath math="-65{,}5\text{ kJ mol}^{-1}" />**, dan tembaga mendesak **<InlineMath math="0{,}540\text{ g}" /> perak**.

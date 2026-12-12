@@ -1,10 +1,22 @@
-Kita mencari jarak total terbesar yang masih muat dalam anggaran <InlineMath math="\text{Rp}1{.}900{.}000" />. Rencananya: periksa setiap lama sewa mulai <InlineMath math="4" /> hari, hitung jarak terjauh untuk setiap paket, lalu ambil yang paling besar. **Sewa yang lebih lama bisa justru menambah jarak**, jadi jangan berhenti di <InlineMath math="4" /> hari.
+# Diketahui
 
-# Mengapa sewa lebih lama bisa membantu
+Sebuah rombongan membutuhkan mobil minimal **<InlineMath math="4" /> hari** dengan batas anggaran **<InlineMath math="\text{Rp}1{.}900{.}000" />**. Mereka bebas menyewa lebih dari <InlineMath math="4" /> hari dan memilih Paket A, B, atau C selama total biaya tidak melewati anggaran, dengan jarak dihitung dalam **kilometer bulat**.
+
+# Ditanyakan
+
+Jarak total terjauh dalam kilometer yang masih bisa ditempuh rombongan sesuai batas anggaran ini.
+
+# Penyelesaian
+
+> Diskon dua puluh persen mulai hari kelima dan tambahan jatah harian Paket B membuat masa sewa lebih panjang bisa menghasilkan jarak lebih jauh pada anggaran yang sama.
+
+Kita periksa setiap lama sewa mulai <InlineMath math="4" /> hari, hitung jarak terjauh setiap paket, lalu pilih nilai terbesar. **Menyewa lebih dari empat hari** justru bisa menguntungkan, jadi jangan berhenti pada <InlineMath math="4" /> hari.
+
+## Mengapa sewa lebih lama menambah jarak
 
 Menambah hari memang menambah tarif harian. Namun, mulai <InlineMath math="5" /> hari **tarif harian didiskon** <InlineMath math="20\%" />, dan setiap hari sewa Paket B **menambah jatah** <InlineMath math="150\text{ km}" />. Dua hal ini bisa lebih besar daripada tambahan biayanya, jadi setiap lama sewa perlu dihitung.
 
-# Jarak terjauh untuk setiap lama sewa
+## Jarak terjauh untuk setiap lama sewa
 
 Untuk Paket A, sisa anggaran setelah tarif harian dibagi <InlineMath math="1{.}500" />. Untuk Paket B, sisa anggaran dibagi <InlineMath math="3{.}000" /> lalu ditambah jatahnya. Contoh perhitungan untuk sewa <InlineMath math="6" /> hari dengan Paket B:
 
@@ -24,7 +36,11 @@ Karena jarak dihitung dalam kilometer bulat, **kelebihan dibulatkan ke bawah** m
 | <InlineMath math="6" /> hari | <InlineMath math="626\text{ km}" /> | <InlineMath math="973\text{ km}" /> | biaya <InlineMath math="2{.}400{.}000" />, melebihi anggaran |
 | <InlineMath math="7" /> hari | <InlineMath math="520\text{ km}" /> | tarif harian <InlineMath math="1{.}960{.}000" />, melebihi anggaran | melebihi anggaran |
 
-Mulai <InlineMath math="7" /> hari, tarif harian Paket B sudah <InlineMath math="0{,}8\times7\times350{.}000=1{.}960{.}000" />, lebih dari anggaran. Paket A juga makin buruk karena tarif hariannya terus naik. Jadi, **jarak terbesar diperoleh dengan Paket B** selama <InlineMath math="6" /> hari, yaitu <InlineMath math="973\text{ km}" />.
+Mulai <InlineMath math="7" /> hari, tarif harian Paket B sudah melebihi anggaran sebesar <InlineMath math="\text{Rp}1{.}960{.}000" />:
+
+<BlockMath math="0{,}8\times7\times350{.}000=1{.}960{.}000" />
+
+Paket A juga makin kecil jaraknya karena tarif hariannya terus naik. Jadi, **jarak terbesar diperoleh dengan Paket B** selama <InlineMath math="6" /> hari, yaitu <InlineMath math="973\text{ km}" />.
 
 Grafik berikut merangkum tabel itu. **Batang Paket B terus naik sampai <InlineMath math="6" /> hari**, lalu hilang pada <InlineMath math="7" /> hari karena biaya harinya saja sudah melewati anggaran.
 
@@ -40,7 +56,9 @@ Grafik berikut merangkum tabel itu. **Batang Paket B terus naik sampai <InlineMa
   valueLabel="Jarak (km)"
 />
 
-# Memeriksa batas anggaran
+Puncak batang tertinggi tepat berada pada Paket B selama <InlineMath math="6" /> hari di angka <InlineMath math="973\text{ km}" />, sementara batang Paket A sudah turun sejak hari kelima dan Paket B pada <InlineMath math="7" /> hari tidak lagi muat anggaran.
+
+## Memeriksa batas anggaran
 
 Cek biaya Paket B selama <InlineMath math="6" /> hari untuk jawaban itu dan untuk satu kilometer sesudahnya:
 
@@ -53,4 +71,6 @@ Jadi, <InlineMath math="973\text{ km}" /> masih masuk anggaran, sedangkan **satu
 
 Kesalahan yang sering muncul: berhenti di sewa <InlineMath math="4" /> hari memberi <InlineMath math="766\text{ km}" />, berhenti di <InlineMath math="5" /> hari memberi <InlineMath math="916\text{ km}" />, dan membulatkan <InlineMath math="73{,}3" /> ke atas memberi <InlineMath math="974\text{ km}" /> yang melebihi anggaran.
 
-Jadi, jarak total terjauh yang dapat ditempuh rombongan itu adalah <InlineMath math="973\text{ km}" />.
+# Jawaban
+
+Jarak total terjauh yang dapat ditempuh rombongan dengan anggaran itu adalah **<InlineMath math="973\text{ km}" />** melalui sewa Paket B selama <InlineMath math="6" /> hari.

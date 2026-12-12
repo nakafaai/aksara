@@ -1,27 +1,73 @@
-# Zat murni membeku pada satu suhu, zat tidak murni dalam satu rentang
+# Diketahui
 
-Bagian datar pada kurva pendinginan adalah pembekuan pada suhu tetap. **Penurunan sesaat sebelumnya adalah pendinginan lewat**, dan kurva yang hanya melengkung tanpa bagian datar milik sampel tidak murni.
+Tembaga punya <InlineMath math="A_r=63{,}5" /> dan **hanya dua isotop, <InlineMath math="^{63}\text{Cu}" /> dan <InlineMath math="^{65}\text{Cu}" />**. **<InlineMath math="15{,}9\text{ g}" /> tembaga(II) oksida** dipanaskan dalam **<InlineMath math="3{,}60\text{ dm}^3" /> hidrogen** sampai hidrogen habis. Tembaga yang terbentuk dimasukkan ke <InlineMath math="100\text{ cm}^3" /> perak nitrat <InlineMath math="2{,}20\text{ mol dm}^{-3}" /> sampai **salah satu pereaksi habis**. Volume molar <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Ditanyakan
+
+Persentase atom tembaga yang berupa <InlineMath math="^{63}\text{Cu}" />, massa perak yang terbentuk, dan massa tembaga yang tidak bereaksi.
+
+# Penyelesaian
+
+Bayangkan lomba lari estafet, dan setiap pelari hanya bisa membawa apa yang diserahkan pelari sebelumnya. Tembaga yang sampai ke perak nitrat hanyalah tembaga yang sempat dibuat hidrogen, jadi **setiap tahap dimulai dari hasil nyata tahap sebelumnya**.
+
+> Dalam rangkaian reaksi, cari lagi pereaksi pembatas di setiap tahap, karena zat berlebih yang tertinggal di satu tahap tidak ikut ke tahap berikutnya.
+
+## Membagi dua isotop
+
+Misalkan <InlineMath math="x" /> adalah fraksi tembaga-63. Rata-rata <InlineMath math="63{,}5" /> terletak **seperempat jalan dari <InlineMath math="63" /> ke <InlineMath math="65" />**, jadi isotop yang lebih ringan pasti lebih banyak:
+
+<BlockMath math="\begin{aligned}
+63x+65(1-x)&=63{,}5\\
+65-2x&=63{,}5\\
+x&=0{,}750
+\end{aligned}" />
+
+Tiga dari empat atom tembaga adalah tembaga-63, yaitu <InlineMath math="75{,}0\%" />.
+
+## Hidrogen membatasi tembaga
+
+Ubah oksida dan gas menjadi mol. Satu molekul hidrogen mereduksi satu tembaga(II) oksida, dan **hidrogen jumlahnya lebih kecil**:
+
+<BlockMath math="\begin{aligned}
+n(\text{CuO})&=\frac{15{,}9}{79{,}5}=0{,}200\text{ mol}\\
+n(\text{H}_2)&=\frac{3{,}60}{24}=0{,}150\text{ mol}\\
+n(\text{Cu})&=n(\text{H}_2)=0{,}150\text{ mol}
+\end{aligned}" />
+
+Jadi <InlineMath math="0{,}0500\text{ mol}" /> oksida hitam tidak tereduksi, dan hanya <InlineMath math="0{,}150\text{ mol}" /> tembaga yang lanjut ke perak nitrat.
+
+## Ion perak membatasi pendesakan
+
+Setiap atom tembaga butuh dua ion perak. Tembaga itu butuh <InlineMath math="0{,}300\text{ mol}" />, tetapi larutan hanya punya <InlineMath math="0{,}220\text{ mol}" />, jadi **ion perak habis lebih dulu**:
+
+<BlockMath math="\begin{aligned}
+n(\text{Ag}^+)&=2{,}20\times0{,}100=0{,}220\text{ mol}\\
+m(\text{Ag})&=0{,}220\times108=23{,}8\text{ g}\\
+n(\text{Cu})_{\text{pakai}}&=\frac{0{,}220}{2}=0{,}110\text{ mol}\\
+m(\text{Cu})'&=(0{,}150-0{,}110)\times63{,}5=2{,}54\text{ g}
+\end{aligned}" />
+
+Grafik berikut melacak logam di meja pada setiap tahap. Ikuti garis tembaga yang naik setelah hidrogen, lalu turun ketika perak muncul.
 
 <Chart
-  title={<>Kurva Pendinginan Q Murni dan Q Tidak Murni</>}
-  categories={["Menit 0", "Menit 1", "Menit 2", "Menit 3", "Menit 4", "Menit 5", "Menit 6", "Menit 7", "Menit 8", "Menit 9", "Menit 10", "Menit 11"]}
+  title={<>Logam di meja pada tiap tahap</>}
+  description={<>Tembaga muncul saat hidrogen habis, lalu sebagian besar berubah menjadi perak sampai ion perak habis.</>}
+  categories={["Sebelum pemanasan", "Setelah hidrogen", "Setelah perak nitrat"]}
   series={[
-    { label: "Q murni", mark: "line", values: [95, 90, 85, 81, 78, 80, 80, 80, 80, 80, 74, 68] },
-    { label: "Q dengan pengotor", mark: "line", values: [95, 90, 84, 79, 76, 75, 74, 73, 72, 70, 66, 61] },
+    { label: "Logam tembaga", mark: "line", values: [0.0, 9.53, 2.54] },
+    { label: "Logam perak", mark: "line", values: [0.0, 0.0, 23.8] },
   ]}
-  valueLabel="Suhu (°C)"
-  description={<>Suhu pada menit <InlineMath math="0" /> sampai <InlineMath math="11" />. Q murni: <InlineMath math="95" />, <InlineMath math="90" />, <InlineMath math="85" />, <InlineMath math="81" />, <InlineMath math="78" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="80" />, <InlineMath math="74" />, <InlineMath math="68^\circ\text{C}" />. Q dengan pengotor: <InlineMath math="95" />, <InlineMath math="90" />, <InlineMath math="84" />, <InlineMath math="79" />, <InlineMath math="76" />, <InlineMath math="75" />, <InlineMath math="74" />, <InlineMath math="73" />, <InlineMath math="72" />, <InlineMath math="70" />, <InlineMath math="66" />, <InlineMath math="61^\circ\text{C}" />.</>}
+  valueLabel="Massa (g)"
 />
 
-- I salah: Q murni turun ke <InlineMath math="78^\circ\text{C}" /> pada menit ke-<InlineMath math="4" /> sebelum kristal terbentuk, lalu naik ke <InlineMath math="80^\circ\text{C}" /> dan tetap. Titik bekunya <InlineMath math="80^\circ\text{C}" />.
-- II benar: di bagian datar, partikel yang melepas kalor saat saling menarik membentuk padatan mengganti kalor yang hilang, jadi suhunya tetap.
-- III benar: Q tidak murni tidak pernah bertahan di suhu tetap. Suhunya turun pelan dari sekitar <InlineMath math="76" /> ke <InlineMath math="72^\circ\text{C}" />, di bawah <InlineMath math="80^\circ\text{C}" />, jadi membeku dalam rentang yang lebih rendah.
-- IV salah: suhu yang tetap berarti energi kinetik rata-rata partikel tidak berubah.
+Garis tembaga berakhir di <InlineMath math="2{,}54\text{ g}" />, bukan nol, karena **ion perak habis sebelum tembaganya habis**. Garis perak berhenti di <InlineMath math="23{,}8\text{ g}" /> dengan alasan yang sama.
 
-Jadi, II dan III benar.
+## Kekeliruan di tiap tahap rangkaian
 
-# Kenapa pilihan lain salah
+- <InlineMath math="25{,}0\%" /> memberi **bagian tembaga-65**, isotop yang lebih berat dan lebih sedikit.
+- <InlineMath math="32{,}4\text{ g}" /> bersama <InlineMath math="0\text{ g}" /> tembaga membiarkan **seluruh tembaga bereaksi**, padahal itu butuh <InlineMath math="0{,}300\text{ mol}" /> ion perak, lebih dari isi larutan.
+- <InlineMath math="16{,}2\text{ g}" /> bersama <InlineMath math="0\text{ g}" /> membebaskan **satu atom perak per atom tembaga**, padahal setiap atom tembaga melepas dua elektron dan membebaskan dua atom perak.
 
-- I dan III saja menerima I, **membaca penurunan pendinginan lewat sebagai titik beku**.
-- I, II, dan IV saja menerima I dan IV serta melewatkan pengaruh pengotor.
-- III dan IV saja menerima IV, yang bertentangan dengan suhu tetap di bagian datar.
+# Jawaban
+
+**<InlineMath math="75{,}0\%" /> atom tembaga adalah <InlineMath math="^{63}\text{Cu}" />**, terbentuk **<InlineMath math="23{,}8\text{ g}" /> perak**, dan **<InlineMath math="2{,}54\text{ g}" /> tembaga** tidak bereaksi.

@@ -1,6 +1,37 @@
-# Compare kinetic energy with the depth of the potential well, per kilogram
+# Given
 
-Per kilogram the surface sits <InlineMath math="GM \div R = 2.82 \times 10^6" /> J deep, so escape needs <InlineMath math="\tfrac{1}{2}v^2 = 2.82 \times 10^6" />, <InlineMath math="v = 2.4" /> km/s.
+The Moon has a mass of <InlineMath math="7.35 \times 10^{22}\text{ kg}" /> and a radius of <InlineMath math="1.74 \times 10^6\text{ m}" />, and **it has no air**. The gravitational potential energy of a mass <InlineMath math="m" /> at a distance <InlineMath math="r" /> from the Moon's centre and the gravitational constant are as follows.
+
+<BlockMath math="\begin{aligned}
+E_p &= -\frac{GMm}{r}\\
+G &= 6.67\times 10^{-11}\text{ N m}^2\text{ kg}^{-2}
+\end{aligned}" />
+
+A probe is **launched straight up at <InlineMath math="2.0\text{ km s}^{-1}" />**.
+
+# Asked
+
+How high above the surface the probe rises, and how fast it moves as it passes <InlineMath math="2000\text{ km}" /> above the surface on the way up.
+
+# Solution
+
+Roll a marble up the inside of a bowl whose sides get flatter towards the rim. The marble slows quickly near the bottom and only gently higher up, so **it climbs further than a steady slope would let it**.
+
+> Far from the surface the field weakens, so a constant <InlineMath math="g" /> underestimates the height. Use energy per kilogram with the potential <InlineMath math="-GM/r" />, and measure every <InlineMath math="r" /> from the Moon's centre.
+
+## Depth of the potential well
+
+Work per kilogram so the mass of the probe drops out. The surface lies <InlineMath math="GM/R" /> below zero, and **the probe brings its kinetic energy per kilogram** to climb out with.
+
+<BlockMath math="\begin{aligned}
+GM &= (6.67\times 10^{-11})(7.35\times 10^{22}) = 4.902\times 10^{12}\\
+\frac{GM}{R} &= \frac{4.902\times 10^{12}}{1.74\times 10^6} = 2.817\times 10^6\text{ J kg}^{-1}\\
+\tfrac12 v^2 &= \tfrac12(2000)^2 = 2.000\times 10^6\text{ J kg}^{-1}
+\end{aligned}" />
+
+The kinetic energy is **smaller than the depth of the well**, so the probe cannot escape and must stop at some height.
+
+The flowchart compares the probe with the escape condition and then climbs to the turning point. Follow the lower branch, which belongs to this probe.
 
 <Mermaid
   title={<>Energy per Kilogram Decides Escape and Height</>}
@@ -15,12 +46,40 @@ Per kilogram the surface sits <InlineMath math="GM \div R = 2.82 \times 10^6" />
   `}
 />
 
-At <InlineMath math="2.0" /> km/s the probe has only <InlineMath math="2.0 \times 10^6" /> J per kilogram, so it stops where <InlineMath math="GM \div r = 0.82 \times 10^6" />, at <InlineMath math="r = 6.0 \times 10^6" /> m, about <InlineMath math="4300" /> km up. Gravity **weakens as it climbs**, so it rises far higher than a constant <InlineMath math="g" /> would allow.
+Escape would need <InlineMath math="2.4\text{ km s}^{-1}" />, more than the probe has, which is why **the lower branch ends at a turning point** instead of going on for ever.
 
-**Passing <InlineMath math="2000\text{ km}" />**: there <InlineMath math="r = 3.74 \times 10^6" /> m and <InlineMath math="GM \div r = 1.31 \times 10^6" /> J per kilogram, so the probe has climbed <InlineMath math="2.82 \times 10^6 - 1.31 \times 10^6 = 1.51 \times 10^6" /> J per kilogram up the well. What is left is <InlineMath math="\tfrac{1}{2}v^2 = 0.49 \times 10^6" />, so <InlineMath math="v = 1.0" /> km/s, **half** its launch speed.
+## Highest point of the climb
 
-# Why the other options are wrong
+At the top the kinetic energy is zero, so energy conservation per kilogram fixes **the radius <InlineMath math="r" /> of the turning point**.
 
-- About <InlineMath math="1200\text{ km}" /> uses the surface value of <InlineMath math="g" /> all the way up, but the field **falls with distance**.
-- <InlineMath math="0.70\text{ km s}^{-1}" /> drops the **half** in the kinetic energy.
-- About <InlineMath math="6000\text{ km}" /> is the distance from the Moon’s **centre**, not the height above the surface.
+<BlockMath math="\begin{aligned}
+\tfrac12 v^2 - \frac{GM}{R} &= 0 - \frac{GM}{r}\\
+\frac{GM}{r} &= 2.817\times 10^6 - 2.000\times 10^6 = 8.17\times 10^5\\
+r &= \frac{4.902\times 10^{12}}{8.17\times 10^5} = 6.000\times 10^6\text{ m}\\
+h &= 6.000\times 10^6 - 1.74\times 10^6 = 4.26\times 10^6\text{ m}
+\end{aligned}" />
+
+The probe rises about <InlineMath math="4300\text{ km}" /> above the surface. Gravity **weakens as the probe climbs**, so this is far higher than the <InlineMath math="1200\text{ km}" /> a constant surface <InlineMath math="g" /> would give.
+
+## Speed at two thousand kilometres
+
+At <InlineMath math="2000\text{ km}" /> above the surface, <InlineMath math="r" /> is the Moon's radius plus <InlineMath math="2.00\times 10^6\text{ m}" />. The same energy balance now leaves **some kinetic energy unused**.
+
+<BlockMath math="\begin{aligned}
+r &= 1.74\times 10^6 + 2.00\times 10^6 = 3.74\times 10^6\text{ m}\\
+\frac{GM}{r} &= \frac{4.902\times 10^{12}}{3.74\times 10^6} = 1.311\times 10^6\text{ J kg}^{-1}\\
+\tfrac12 v^2 &= 2.000\times 10^6 - 2.817\times 10^6 + 1.311\times 10^6 = 4.94\times 10^5\\
+v &= \sqrt{9.88\times 10^5} = 994\text{ m s}^{-1}
+\end{aligned}" />
+
+The probe passes at about <InlineMath math="1.0\text{ km s}^{-1}" />, half its launch speed, so at that point it keeps only **a quarter of its kinetic energy**.
+
+## Choices that misjudge the field or the energy
+
+- About <InlineMath math="1200\text{ km}" /> uses the **surface value of <InlineMath math="g" /> all the way up**, but the field falls with distance, so the probe in fact climbs past <InlineMath math="2000\text{ km}" />.
+- About <InlineMath math="4300\text{ km}" /> with <InlineMath math="0.70\text{ km s}^{-1}" /> drops the **half in the kinetic energy** when it turns the leftover energy back into speed.
+- About <InlineMath math="6000\text{ km}" /> with <InlineMath math="1.0\text{ km s}^{-1}" /> gives the distance from the Moon's **centre**, not the height above the surface.
+
+# Answer
+
+The probe rises **about <InlineMath math="4300\text{ km}" /> above the surface**, and it passes <InlineMath math="2000\text{ km}" /> on the way up at **about <InlineMath math="1.0\text{ km s}^{-1}" />**.

@@ -1,6 +1,18 @@
-Gesucht ist die größte Breite zweier Wände, die <InlineMath math="4" /> Rollen Mustertapete noch decken. Der Plan: Zähle die Bahnen aus <InlineMath math="4" /> Rollen, teile sie auf die zwei Wände auf und rechne das in eine Breite um. Entscheidend ist, dass **der Rest einer Rolle nicht an den Rest einer anderen angesetzt werden kann**.
+# Gegeben
 
-# Die Bahnen aus vier Rollen
+Herr Hadi hat **<InlineMath math="4" /> Rollen Mustertapete** (<InlineMath math="50\text{ cm}\times1{.}000\text{ cm}" /> pro Rolle, nach <InlineMath math="10\text{ cm}" /> Beschnitt auf Vielfache von <InlineMath math="64\text{ cm}" /> aufgerundet) für **zwei gleich breite Wände** von **<InlineMath math="240\text{ cm}" /> Höhe** ohne Türen und Fenster, mit ganzzahliger Breite in cm.
+
+# Gesucht
+
+Die größte mögliche Breite (in cm) jeder Wand, für die diese vier Rollen ausreichen.
+
+# Lösung
+
+> Reststücke verschiedener Rollen dürfen nicht zu einer weiteren ganzen Bahn gestückelt werden, also zähle erst die vollen Bahnen je Rolle und teile sie dann gleichmäßig auf beide Wände auf.
+
+Ermittle die Gesamtzahl ganzer Bahnen aus <InlineMath math="4" /> Rollen, halbiere sie für die zwei Wände und bestimme daraus **die maximal abdeckbare Wandbreite** bei <InlineMath math="50\text{ cm}" /> Bahnbreite.
+
+## Die Bahnen aus vier Rollen
 
 Der Zuschnitt für eine <InlineMath math="240\text{ cm}" /> hohe Wand ist <InlineMath math="240+10=250\text{ cm}" />, aufgerundet auf ein Vielfaches von <InlineMath math="64" /> sind das <InlineMath math="256\text{ cm}" />. Eine Rolle ergibt <InlineMath math="3" /> Bahnen, denn <InlineMath math="3\cdot256=768" /> passt und <InlineMath math="4\cdot256=1{.}024" /> nicht.
 
@@ -8,7 +20,7 @@ Der Zuschnitt für eine <InlineMath math="240\text{ cm}" /> hohe Wand ist <Inlin
 
 Von jeder Rolle bleiben <InlineMath math="232\text{ cm}" />, weniger als ein Zuschnitt, also **ergeben die vier Reste keine dreizehnte Bahn**.
 
-# Die Breite jeder Wand
+## Die Breite jeder Wand
 
 Zwei gleich breite Wände bekommen je <InlineMath math="12:2=6" /> Bahnen. Jede Wand wird für sich gezählt, also braucht eine Wand von <InlineMath math="w\text{ cm}" /> Breite <InlineMath math="w:50" /> Bahnen, aufgerundet. Sechs Bahnen decken höchstens <InlineMath math="6\cdot50=300\text{ cm}" />, und **eine Wand von <InlineMath math="301\text{ cm}" /> Breite braucht schon eine siebte Bahn**.
 
@@ -26,7 +38,9 @@ Das Diagramm zählt die Bahnen, die eine Wand bei verschiedenen Breiten braucht.
   valueLabel="Bahnen"
 />
 
-# Die verlockenden falschen Optionen
+Die Stufen im Diagramm bestätigen die exakte Grenze: Bis <InlineMath math="300\text{ cm}" /> bleibt der Bedarf auf der Linie bei <InlineMath math="6" /> Bahnen und überschreitet sie sofort, sobald die Wand breiter als <InlineMath math="300\text{ cm}" /> wird.
+
+## Die verlockenden falschen Optionen
 
 Jede andere Option geht mit der Tapete **freier um, als die Regeln erlauben**.
 
@@ -35,4 +49,6 @@ Jede andere Option geht mit der Tapete **freier um, als die Regeln erlauben**.
 - <InlineMath math="400\text{ cm}" /> entsteht, wenn du das Aufrunden für das Muster vergisst und eine Rolle scheinbar <InlineMath math="4" /> Bahnen ergibt.
 - <InlineMath math="416\text{ cm}" /> entsteht, wenn du die Fläche von vier Rollen durch die Fläche der beiden Wände teilst.
 
-Die größte Breite jeder Wand ist also <InlineMath math="300\text{ cm}" />.
+# Antwort
+
+Die größte mögliche Breite jeder der beiden Wände beträgt **<InlineMath math="300\text{ cm}" />**.

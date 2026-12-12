@@ -1,4 +1,5 @@
-import { describe, expect, it } from "@effect/vitest";
+import { NodeServices } from "@effect/platform-node";
+import { expect, layer } from "@effect/vitest";
 import { Array as Arr, Effect, Option, Stream } from "effect";
 import { examProgramSources } from "#corpus/program/exam";
 import { schoolProgramSources } from "#corpus/program/school";
@@ -6,11 +7,14 @@ import {
   prepareProgramSnapshot,
   streamProgramRows,
 } from "#corpus/program/snapshot";
+import { CHECKOUT_ROOT } from "#corpus/test/root";
 
-describe("program snapshot preparation", () => {
+layer(NodeServices.layer)("program snapshot preparation", (it) => {
   it.effect("prepares exact programs and localized curriculum routes", () =>
     Effect.gen(function* () {
-      const prepared = yield* prepareProgramSnapshot();
+      const prepared = yield* prepareProgramSnapshot({
+        checkoutRoot: CHECKOUT_ROOT,
+      });
       const rows = yield* Stream.runCollect(prepared.rows);
 
       const programRows = Arr.filter(rows, (row) => row.kind === "program");
@@ -22,11 +26,11 @@ describe("program snapshot preparation", () => {
         activeAppLocales: ["en", "id", "de", "ms"],
         curriculumRowCount: curriculumRows.length,
         format: "localized-program-snapshot",
-        programRowCount: 7,
-        rowCount: curriculumRows.length + 7,
+        programRowCount: 9,
+        rowCount: curriculumRows.length + 9,
         sitemapCount: Arr.filter(curriculumRows, ({ row }) => row.sitemap)
           .length,
-        slugCount: 28,
+        slugCount: 36,
       });
       for (const appLocale of prepared.manifest.activeAppLocales) {
         expect(
@@ -90,6 +94,20 @@ describe("program snapshot preparation", () => {
           ms: "amerika-syarikat",
         },
         { de: "kssm", en: "kssm", id: "kssm", key: "kssm", ms: "kssm" },
+        {
+          de: "gymnasiale-oberstufe",
+          en: "gymnasiale-oberstufe",
+          id: "gymnasiale-oberstufe",
+          key: "gymnasiale-oberstufe",
+          ms: "gymnasiale-oberstufe",
+        },
+        {
+          de: "studienkolleg",
+          en: "studienkolleg",
+          id: "studienkolleg",
+          key: "studienkolleg",
+          ms: "studienkolleg",
+        },
         { de: "tka", en: "tka", id: "tka", key: "tka", ms: "tka" },
         { de: "snbt", en: "snbt", id: "snbt", key: "snbt", ms: "snbt" },
       ]);
@@ -106,12 +124,13 @@ describe("program snapshot preparation", () => {
     () =>
       Effect.gen(function* () {
         const [first, second, firstRows] = yield* Effect.all([
-          prepareProgramSnapshot(),
-          prepareProgramSnapshot(),
-          Stream.runCollect(streamProgramRows()),
+          prepareProgramSnapshot({ checkoutRoot: CHECKOUT_ROOT }),
+          prepareProgramSnapshot({ checkoutRoot: CHECKOUT_ROOT }),
+          Stream.runCollect(streamProgramRows(CHECKOUT_ROOT)),
         ]);
         const replayRows = yield* Stream.runCollect(first.rows);
         const error = yield* prepareProgramSnapshot({
+          checkoutRoot: CHECKOUT_ROOT,
           programInput: [{ invented: true }],
         }).pipe(Effect.flip);
 
@@ -125,8 +144,11 @@ describe("program snapshot preparation", () => {
   it.effect("derives counts when source control adds another program", () =>
     Effect.gen(function* () {
       const firstExam = yield* Effect.fromNullishOr(examProgramSources[0]);
-      const base = yield* prepareProgramSnapshot();
+      const base = yield* prepareProgramSnapshot({
+        checkoutRoot: CHECKOUT_ROOT,
+      });
       const expanded = yield* prepareProgramSnapshot({
+        checkoutRoot: CHECKOUT_ROOT,
         programInput: [
           ...schoolProgramSources,
           ...examProgramSources,
@@ -162,10 +184,10 @@ describe("program snapshot preparation", () => {
 
       expect(expanded.manifest).toMatchObject({
         curriculumRowCount: base.manifest.curriculumRowCount,
-        programRowCount: 8,
+        programRowCount: 10,
         rowCount: base.manifest.rowCount + 1,
         sitemapCount: base.manifest.sitemapCount,
-        slugCount: 32,
+        slugCount: 40,
       });
     })
   );

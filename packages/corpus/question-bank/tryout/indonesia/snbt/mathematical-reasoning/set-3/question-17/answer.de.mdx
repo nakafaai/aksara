@@ -1,6 +1,20 @@
+# Gegeben
+
+- Der Anfangsbestand am Morgen von Tag <InlineMath math="1" /> beträgt **<InlineMath math="120" /> Säcke**, bei einer <InlineMath math="12" />-Tages-Nachfrage von <InlineMath math="20, 25, 30, 20, 35, 40, 30, 25, 45, 50, 30, 20" /> Säcken.
+- Täglich wird so viel Nachfrage bedient, wie Bestand da ist, und **unbediente Nachfrage wird zu entgangenem Verkauf**.
+- Der Laden bestellt am Ende von Tag <InlineMath math="d" /> genau **<InlineMath math="150" /> Säcke**, wenn **der Tagesendbestand höchstens <InlineMath math="60" /> Säcke beträgt** und keine Bestellung unterwegs ist, mit Lieferung am Morgen von Tag <InlineMath math="(d+3)" />.
+
+# Gesucht
+
+Wie viele Säcke gehen in diesen <InlineMath math="12" /> Tagen insgesamt als entgangener Verkauf verloren?
+
+# Lösung
+
+> Da jede Bestellung erst drei Tage nach dem Erreichen der <InlineMath math="60" />-Sack-Grenze ankommt, entstehen Engpässe nur in der zweitägigen Wartezeit bis zur Lieferung.
+
 Du musst den Bestand Tag für Tag verfolgen. Drei Dinge zählen gleichzeitig: **Bestellt wird nur, wenn der Bestand am Tagesende höchstens <InlineMath math="60" /> beträgt und keine Bestellung mehr unterwegs ist**, eine Bestellung kommt drei Tage später an, und Nachfrage, die nicht bedient werden kann, geht einfach verloren.
 
-# Der erste Zyklus
+## Der erste Zyklus
 
 Der Bestand am Tagesende ist der Morgenbestand minus der Verkäufe des Tages.
 
@@ -17,7 +31,7 @@ Am Ende von Tag <InlineMath math="3" /> ist der Bestand <InlineMath math="45\le6
 \text{Tag }5 &: \ \text{Nachfrage }35,\ \text{verkauft }25,\ \text{verloren }10
 \end{aligned}" />
 
-# Der zweite Zyklus
+## Der zweite Zyklus
 
 Am Morgen von Tag <InlineMath math="6" /> wird der Bestand <InlineMath math="0+150=150" />.
 
@@ -51,14 +65,26 @@ Das Diagramm fasst den Bestand am Ende jedes Tages zusammen. **Entgangene Verkä
   valueLabel="Säcke"
 />
 
-# Die letzten Tage und die Summe
+Das Diagramm zeigt, dass beide Balken für entgangene Verkäufe (<InlineMath math="10" /> Säcke an Tag <InlineMath math="5" /> und <InlineMath math="40" /> Säcke an Tag <InlineMath math="10" />) genau vor den beiden Lieferungen auftreten.
+
+## Die letzten Tage und die Summe
 
 Am Morgen von Tag <InlineMath math="11" /> wird der Bestand <InlineMath math="150" />. Nach Tag <InlineMath math="11" /> bleiben <InlineMath math="120" />, nach Tag <InlineMath math="12" /> bleiben <InlineMath math="100" />, also **geht kein Verkauf mehr verloren**.
 
 <BlockMath math="\text{verlorene Verkäufe}=10+40=50\text{ Säcke}" />
 
-Prüf das auf einem zweiten Weg. Die gesamte Nachfrage beträgt <InlineMath math="370" /> Säcke, verfügbar waren <InlineMath math="120+150+150=420" /> Säcke, und am Ende bleiben <InlineMath math="100" /> Säcke übrig. Verkauft wurden also <InlineMath math="420-100=320" /> Säcke, und <InlineMath math="370-320=50" /> Säcke gingen verloren, genau wie oben.
+Prüf das auf einem zweiten Weg über die Bestandsbilanz: Die gesamte Nachfrage beträgt <InlineMath math="370" /> Säcke, und am Ende bleiben <InlineMath math="100" /> Säcke übrig.
+
+<BlockMath math="\begin{aligned}
+\text{verfügbar} &= 120+150+150 = 420 \\
+\text{verkauft} &= 420-100 = 320 \\
+\text{verloren} &= 370-320 = 50
+\end{aligned}" />
+
+Das Ergebnis von <InlineMath math="50" /> Säcken stimmt mit der Rechnung Tag für Tag überein.
 
 Lässt du Fehlmengen später nachliefern, kommst du auf <InlineMath math="60" /> Säcke, und zählst du die ganze Nachfrage eines knappen Tages als verloren, auf <InlineMath math="85" /> Säcke. Beides passt nicht zur Verkaufsregel.
 
-Die verlorenen Verkäufe in den <InlineMath math="12" /> Tagen betragen also insgesamt <InlineMath math="50" /> Säcke.
+# Antwort
+
+**Die entgangenen Verkäufe in den <InlineMath math="12" /> Tagen betragen insgesamt <InlineMath math="50" /> Säcke**.

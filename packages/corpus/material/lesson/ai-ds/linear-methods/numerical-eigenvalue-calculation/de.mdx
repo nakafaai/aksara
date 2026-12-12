@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Numerische Berechnung von Eigenwerten",
-  description: "Berechne Eigenwerte mit Potenziteration, verschobener inverser Iteration und dem QR-Algorithmus. Lerne Konvergenzannahmen, Residuenprüfungen und die Verfahrenswahl kennen.",
+  description: "Berechne Eigenwerte mit Potenziteration, verschobener inverser Iteration und QR-Algorithmus. Prüfe Konvergenzannahmen, Residuen und die passende Verfahrenswahl.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
   dateModified: "2026-09-01",
@@ -22,7 +22,11 @@ Der benötigte Teil des Spektrums und die Matrixstruktur bestimmen das passende 
 - Der <InlineMath math="\mathrm{QR}" />-Algorithmus berechnet das vollständige Spektrum einer dichten Matrix.
 - Lanczos- und Arnoldi-Verfahren zielen auf einen kleinen Teil des Spektrums einer großen dünn besetzten Matrix.
 
-## Potenziteration
+## Dominanten Eigenwert berechnen
+
+Wenn nur der betragsgrößte Eigenwert gefragt ist, verstärkt **wiederholte Matrixmultiplikation** die Komponente entlang des dominanten Eigenvektors gegenüber allen kleineren Eigenwerten. Das Normieren in jedem Schritt verhindert Überlauf und macht diese Verstärkung zu einer klaren Iteration, die sich Schritt für Schritt nachrechnen lässt.
+
+### Ablauf der Potenziteration
 
 Die folgenden Formeln verwenden reelle Matrizen und Iterierte. Bei komplexen Iterierten ersetzt du die Transponierte im Rayleigh-Quotienten durch die konjugiert Transponierte. Für <InlineMath math="z_k=0" /> ist keine Normierung möglich. Prüfe, ob der vorherige Vektor ein Eigenvektor zum Eigenwert null ist.
 
@@ -54,7 +58,13 @@ Eine skalierungsbewusste Bedingung lautet
 
 Dabei ist <InlineMath math="\tau" /> die geforderte Toleranz. Ein kleines Residuum bestätigt, dass <Highlight>das berechnete Paar die Eigenwertgleichung annähernd erfüllt</Highlight>. Welcher benachbarte Eigenwert gefunden wurde, muss getrennt geprüft werden.
 
-Im Beispiel weiter unten erfüllen die Schätzungen <InlineMath math="\mu_k" /> für <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> die Gleichung <InlineMath math="3-\mu_k=\tfrac2{9^k+1}" />. Der Fehler wird bei jedem Schritt ungefähr durch <InlineMath math="9=(\lambda_1/\lambda_2)^2" /> geteilt, weil der Rayleigh-Quotient einer symmetrischen Matrix die Konvergenzrate der Vektoren verdoppelt.
+> Verlass dich nie allein auf eine stabil wirkende Eigenwertschätzung. Miss vor dem Abbruch immer das Eigenpaarresiduum <InlineMath math="\|Aq_k - \mu_k q_k\|_2" /> relativ zur Größe von <InlineMath math="A" />.
+
+Im Beispiel weiter unten gelten für die symmetrische Matrix und ihren Rayleigh-Fehler
+
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad 3 - \mu_k = \frac{2}{9^k + 1}" />
+
+Bei jedem Schritt sinkt der Fehler ungefähr um den Faktor <InlineMath math="9" /> (das Quadrat von <InlineMath math="\lambda_1 / \lambda_2" />), weil der Rayleigh-Quotient einer symmetrischen Matrix die Konvergenzrate der Vektoren verdoppelt.
 
 <BarChart
   title={<>Der Fehler <InlineMath math="3-\mu_k" /> fällt pro Schritt etwa um den Faktor <InlineMath math="9" /></>}
@@ -70,7 +80,9 @@ Im Beispiel weiter unten erfüllen die Schätzungen <InlineMath math="\mu_k" /> 
   chartConfig={{ value: { label: "Fehler der Schätzung", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
 />
 
-## Beispiel zur Potenziteration
+Sieh dir an, wie der Balken von <InlineMath math="1" /> bei <InlineMath math="k = 0" /> auf <InlineMath math="0{,}2" /> bei <InlineMath math="k = 1" /> fällt und ab <InlineMath math="k = 3" /> fast verschwindet. Dieser Faktor neun pro Schritt zeigt die quadratische Beschleunigung des symmetrischen Rayleigh-Quotienten.
+
+### Beispiel zur Potenziteration
 
 Betrachte
 
@@ -105,7 +117,11 @@ Der andere Eigenwert ist <InlineMath math="1" />. Der erwartete **Konvergenzfakt
 | <InlineMath math="1" /> | <InlineMath math="14/5" /> | <InlineMath math="3/5" /> |
 | <InlineMath math="2" /> | <InlineMath math="122/41" /> | <InlineMath math="9/41" /> |
 
-Für diese Matrix zeigt die Iterierte <InlineMath math="q_k" /> in Richtung <InlineMath math="(3^k+1,3^k-1)^T" />, und ihre Rayleigh-Schätzung ist <InlineMath math="\mu_k=q_k^TAq_k=3-\frac{2}{9^k+1}" />. Folg den magentafarbenen Punkten unten: <InlineMath math="\mu_0=2" />, <InlineMath math="\mu_1=14/5" />, dann <InlineMath math="\mu_2=122/41" />. Der Abstand zur violetten Linie <InlineMath math="3" /> schrumpft pro Schritt um einen Faktor, der sich <InlineMath math="9" /> nähert, dem Quadrat des Faktors <InlineMath math="1/3" /> für die Richtung. Deshalb liegt die Schätzung des Eigenwerts schon sehr nah an <InlineMath math="3" />, obwohl <InlineMath math="q_k" /> noch leicht daneben zeigt.
+Für diese Matrix zeigt die Iterierte <InlineMath math="q_k" /> in Richtung <InlineMath math="(3^k+1,3^k-1)^T" />, und ihre Rayleigh-Schätzung folgt
+
+<BlockMath math="\mu_k = q_k^T A q_k = 3 - \frac{2}{9^k + 1}" />
+
+Folge den magentafarbenen Punkten unten: <InlineMath math="\mu_0=2" />, <InlineMath math="\mu_1=14/5" />, dann <InlineMath math="\mu_2=122/41" />. Der Abstand zur violetten Linie <InlineMath math="3" /> schrumpft pro Schritt um einen Faktor nahe <InlineMath math="9" />, das Quadrat des Faktors <InlineMath math="1/3" /> für die Richtung.
 
 <MathVisual
   title={<>Rayleigh-Schätzungen steigen bis <InlineMath math="\lambda_1=3" /></>}
@@ -135,9 +151,11 @@ Für diese Matrix zeigt die Iterierte <InlineMath math="q_k" /> in Richtung <Inl
   }}
 />
 
+Achte darauf, wie eng die magentafarbenen Punkte schon nach zwei Schritten an der violetten Linie <InlineMath math="\lambda_1 = 3" /> liegen. Genau dieser schnelle Anstieg erklärt, warum <InlineMath math="\mu_k" /> bereits konvergiert wirkt, obwohl der Vektor <InlineMath math="q_k" /> noch leicht abweicht.
+
 ## Verschobene inverse
 
-Wähle eine Verschiebung, die **kein Eigenwert** ist. Die Konvergenz zu einer Eigenrichtung verlangt einen eindeutig nächsten Eigenwert und einen Startkoeffizienten ungleich null in seiner Eigenbasisrichtung. Gleiche Abstände können die Konvergenz zu einer Richtung verhindern. Iteration
+Wähle eine Verschiebung, die **kein Eigenwert** ist. Die Konvergenz zu einer Eigenrichtung verlangt einen eindeutig nächsten Eigenwert und einen Startkoeffizienten ungleich null in seiner Eigenbasisrichtung. Gleiche Abstände können die Konvergenz zu einer Richtung verhindern.
 
 Die Potenziteration bevorzugt den größten Betrag. Um einen Eigenwert nahe der Verschiebung <InlineMath math="\sigma" /> zu finden, wiederholt man
 
@@ -163,6 +181,8 @@ Nimm für dieselbe Matrix mit den Eigenwerten <InlineMath math="3" /> und <Inlin
   ]}
   chartConfig={{ value: { label: "Verstärkungsfaktor", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
 />
+
+Vergleiche beide Balken direkt. Die Verschiebung <InlineMath math="\sigma = 0{,}9" /> dicht neben <InlineMath math="1" /> hebt diesen Balken auf <InlineMath math="10" />, während der Balken für <InlineMath math="3" /> unter <InlineMath math="0{,}5" /> fällt und die dominante Eigenrichtung umkehrt.
 
 ## Algorithmus mit QR für das vollständige Spektrum
 

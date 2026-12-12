@@ -1,10 +1,20 @@
-Soal ini punya dua tahap. Tahap pertama mencari berat biji dark paling kecil untuk <InlineMath math="108" /> kantong, dan tahap kedua menghitung kantong light dari sisa biji. Bagian yang licin ada di tahap pertama: **banyak batch ikut naik ketika berat biji naik**, padahal setiap batch mengambil kopi uji rasa.
+# Diketahui
 
-# Perkiraan awal tanpa uji rasa
+Tersedia <InlineMath math="50\text{ kg}" /> biji hijau yang dipanggang dalam bilangan bulat kilogram (maksimal <InlineMath math="12\text{ kg}" /> per batch, uji rasa <InlineMath math="200\text{ g}" /> per batch). **Biji dipakai lebih dahulu untuk pesanan <InlineMath math="108" /> kantong dark** (susut <InlineMath math="25\%" />) dengan biji hijau sesedikit mungkin, lalu seluruh sisanya dipanggang menjadi light (susut <InlineMath math="16\%" />) dalam kantong penuh <InlineMath math="250\text{ g}" />.
+
+# Ditanyakan
+
+Berapa kantong kopi light yang dapat dijual dari sisa biji hijau itu?
+
+# Penyelesaian
+
+> Cari dulu berat biji hijau minimum untuk memenuhi pesanan dark dengan selalu memperbarui banyak batch dan uji rasanya, lalu hitung berapa kantong penuh light yang dihasilkan seluruh biji tersisa.
+
+## Perkiraan awal tanpa uji rasa
 
 Pesanan itu butuh <InlineMath math="108\times250=27{.}000\text{ g}" /> kopi dark. Satu kilogram biji dark menjadi <InlineMath math="75\%\times1{.}000=750\text{ g}" />, jadi tanpa uji rasa cukup <InlineMath math="27{.}000:750=36\text{ kg}" />. Angka ini **baru batas bawah**, karena uji rasa belum dikurangkan.
 
-# Berat biji dark paling kecil
+## Berat biji dark paling kecil
 
 Sekarang periksa berat di sekitar batas itu, dengan banyak batch yang benar. Ingat, satu batch memuat paling banyak <InlineMath math="12\text{ kg}" />.
 
@@ -33,7 +43,9 @@ Grafik berikut menghitung kantong dark untuk beberapa berat biji hijau. **Batang
   valueLabel="Banyak kantong"
 />
 
-# Kantong light dari sisa biji
+Loncatan dari <InlineMath math="107" /> ke <InlineMath math="110" /> kantong di antara <InlineMath math="37\text{ kg}" /> dan <InlineMath math="38\text{ kg}" /> memastikan bahwa minimal <InlineMath math="38\text{ kg}" /> biji hijau wajib dipakai untuk pesanan dark.
+
+## Kantong light dari sisa biji
 
 Sisa biji hijau adalah <InlineMath math="50-38=12\text{ kg}" />. **Berat ini pas untuk satu batch**, jadi uji rasanya hanya <InlineMath math="200\text{ g}" />.
 
@@ -41,11 +53,13 @@ Sisa biji hijau adalah <InlineMath math="50-38=12\text{ kg}" />. **Berat ini pas
 
 Kopi light mengisi <InlineMath math="39" /> kantong penuh, dan sisa <InlineMath math="130\text{ g}" /> tidak dijual. Cek ulang tahap pertama: <InlineMath math="110\ge108" />, jadi pesanan dark terpenuhi, sedangkan <InlineMath math="37\text{ kg}" /> memang gagal karena <InlineMath math="107<108" />.
 
-# Jebakan yang perlu dihindari
+## Jebakan yang perlu dihindari
 
 Jawaban lain muncul kalau **banyak batch tidak dihitung ulang**.
 
 - Lupa uji rasa membuat dark cukup <InlineMath math="36\text{ kg}" />, sisa <InlineMath math="14\text{ kg}" /> menjadi <InlineMath math="2" /> batch light dan <InlineMath math="11{.}760-400=11{.}360" /> gram, yaitu <InlineMath math="45" /> kantong.
 - Memakai <InlineMath math="3" /> batch untuk <InlineMath math="37\text{ kg}" /> membuat dark tampak cukup, sisa <InlineMath math="13\text{ kg}" /> menjadi <InlineMath math="2" /> batch light dan <InlineMath math="10{.}920-400=10{.}520" /> gram, yaitu <InlineMath math="42" /> kantong.
 
-Jadi, kopi light yang dapat dijual sebanyak <InlineMath math="39" /> kantong.
+# Jawaban
+
+**Banyak kopi light yang dapat dijual adalah <InlineMath math="39" /> kantong**.

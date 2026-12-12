@@ -1,6 +1,20 @@
-# Only the pressure difference holds the cup, and it shrinks where the air is thinner
+# Given
 
-The cup’s area is <InlineMath math="\pi \times 0.030^2 = 2.83 \times 10^{-3}" /> square metres. At sea level the **difference** is <InlineMath math="80" /> kPa, a force of <InlineMath math="226" /> N, enough to hold <InlineMath math="226 \div 9.8 = 23" /> kg.
+A suction hook on a smooth ceiling has a cup of radius <InlineMath math="3.0\text{ cm}" />, and **the air left inside the cup is at <InlineMath math="20\text{ kPa}" />**. The atmospheric pressure is <InlineMath math="100\text{ kPa}" /> at sea level and <InlineMath math="70\text{ kPa}" /> at a mountain hut, where the hook is taken unchanged. Take <InlineMath math="g=9.8\text{ N kg}^{-1}" /> and ignore the hook's mass.
+
+# Asked
+
+The greatest mass the hook can hold in the mountain hut, and the lowest atmospheric pressure at which it could still hold a <InlineMath math="10\text{ kg}" /> bag.
+
+# Solution
+
+Think of a door held shut by a crowd pushing from one side and a few people from the other. **Only the difference between the two pushes keeps it shut**. The air outside the cup is the crowd, and on a mountain the crowd is smaller.
+
+> A suction cup is held by the difference between the outside and inside pressures, so thinner air outside weakens it.
+
+## The hold at sea level and in the hut
+
+The cup's area turns **each pressure difference into a force**. The flowchart below compares the two places. Follow both branches from the area.
 
 <Mermaid
   title={<>The Air Outside Does the Holding</>}
@@ -14,12 +28,29 @@ The cup’s area is <InlineMath math="\pi \times 0.030^2 = 2.83 \times 10^{-3}" 
   `}
 />
 
-In the hut the air outside presses with only <InlineMath math="70" /> kPa, while the air inside is still at <InlineMath math="20" /> kPa. The difference falls to <InlineMath math="50" /> kPa, a force of <InlineMath math="141" /> N, so the hook holds only <InlineMath math="14" /> kg.
+**The difference falls from <InlineMath math="80\text{ kPa}" /> to <InlineMath math="50\text{ kPa}" />**, so the hold shrinks:
 
-**The lowest pressure for the bag**: a <InlineMath math="10" /> kg bag weighs <InlineMath math="98" /> N, which needs a pressure difference of <InlineMath math="98 \div 2.83 \times 10^{-3} = 35" /> kPa across the cup. The air inside stays at <InlineMath math="20" /> kPa, so the air outside must be at least <InlineMath math="20 + 35 = 55" /> kPa.
+<BlockMath math="\begin{aligned}
+A&=\pi\times0.030^2=2.827\times10^{-3}\text{ m}^2\\
+F&=(70-20)\times10^3\times2.827\times10^{-3}=141.4\text{ N}\\
+m&=\tfrac{141.4}{9.8}=14\text{ kg}
+\end{aligned}" />
 
-# Why the other options are wrong
+## The lowest pressure for the bag
 
-- <InlineMath math="23\text{ kg}" /> keeps the sea-level hold, but the thinner air outside pushes the cup on **less hard**.
-- <InlineMath math="20\text{ kg}" /> and <InlineMath math="35\text{ kPa}" /> ignore the <InlineMath math="20" /> kPa of **air left inside** the cup.
-- <InlineMath math="35\text{ kPa}" /> is the pressure **difference**, not the pressure outside.
+The bag's weight sets **the pressure difference needed**, and the air inside stays at <InlineMath math="20\text{ kPa}" />:
+
+<BlockMath math="\begin{aligned}
+\Delta p&=\tfrac{10\times9.8}{2.827\times10^{-3}}=3.47\times10^4\text{ Pa}\\
+p_{\text{out}}&=20+34.7=55\text{ kPa}
+\end{aligned}" />
+
+## Answers that slip
+
+- <InlineMath math="23\text{ kg}" /> keeps the sea level hold, though **thinner air outside pushes the cup on less hard**.
+- <InlineMath math="20\text{ kg}" /> and <InlineMath math="35\text{ kPa}" /> ignore the air left inside the cup, though it pushes back with <InlineMath math="20\text{ kPa}" />.
+- <InlineMath math="35\text{ kPa}" /> is the pressure difference, though the question asks for the pressure outside.
+
+# Answer
+
+**The hook can hold about <InlineMath math="14\text{ kg}" /> in the mountain hut, and it still holds the bag down to about <InlineMath math="55\text{ kPa}" />**.

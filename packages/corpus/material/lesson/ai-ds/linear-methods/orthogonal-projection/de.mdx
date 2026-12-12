@@ -38,6 +38,8 @@ Sei <InlineMath math="g=P_Sf" /> und <InlineMath math="\varphi\in S" /> beliebig
 
 Gleichheit gilt nur für <InlineMath math="\varphi=g" />. Damit sind sowohl die Optimalität als auch die Eindeutigkeit bewiesen.
 
+> Das Lot von <InlineMath math="f" /> auf <InlineMath math="S" /> trifft immer den eindeutig nächsten Punkt in <InlineMath math="S" />. Jeder andere Kandidat in <InlineMath math="S" /> addiert einen zusätzlichen quadratischen Abstand im Unterraum und kann die orthogonale Projektion nicht unterbieten.
+
 ## Formel für eine orthonormale Basis
 
 Ist <InlineMath math="\varphi_1,\ldots,\varphi_n" /> eine orthonormale Basis von <InlineMath math="S" />, dann gilt
@@ -55,7 +57,7 @@ Für eine reelle Matrix <InlineMath math="Q\in\mathbb{R}^{m\times n}" /> mit ort
 
 Die Matrix <InlineMath math="P" /> projiziert Vektoren aus <InlineMath math="\mathbb{R}^m" /> auf <InlineMath math="\operatorname{col}(Q)" />.
 
-## Einen Vektor auf einen eindimensionalen Unterraum projizieren
+### Einen Vektor auf einen eindimensionalen Unterraum projizieren
 
 Die beiden Vektoren sind
 
@@ -110,7 +112,9 @@ Daher gilt
   }}
 />
 
-## Konstruktion aus einer beliebigen Basis
+Ziehe <InlineMath math="s" /> Richtung <InlineMath math="1" /> und sieh zu, wie die magentafarbene Strecke schrumpft, bis sie die graue Gerade am orangen Punkt <InlineMath math="g" /> senkrecht trifft. Genau dort erreicht die Anzeige ihren Minimalwert <InlineMath math="5" />.
+
+### Konstruktion aus einer beliebigen Basis
 
 Sei <InlineMath math="\psi_1,\ldots,\psi_n" /> eine beliebige Basis von <InlineMath math="S" /> und
 
@@ -123,7 +127,11 @@ Die Orthogonalitätsbedingungen ergeben das **Gram-System**
 <BlockMath math="G\alpha=c" />
 </MathContainer>
 
-In diesem System gilt <InlineMath math="G_{ki}=\langle\psi_i,\psi_k\rangle" /> und <InlineMath math="c_k=\langle f,\psi_k\rangle" />. Da die Basisvektoren linear unabhängig sind, gilt
+Die Einträge der Gram-Matrix und der rechten Seite lauten
+
+<BlockMath math="G_{ki} = \langle \psi_i, \psi_k \rangle, \qquad c_k = \langle f, \psi_k \rangle" />
+
+Da die Basisvektoren linear unabhängig sind, gilt
 
 <BlockMath math="\begin{aligned} &amp;z^TGz=\left\|\sum_{i=1}^nz_i\psi_i\right\|^2>0 \\ &amp;\text{für }z\ne0 \end{aligned}" />
 
@@ -135,7 +143,7 @@ Sind die Spalten einer Matrix <InlineMath math="A" /> mit vollem Spaltenrang die
 
 Die Matrix <InlineMath math="P" /> ist derselbe orthogonale Projektor. Die Formel gibt die algebraische Form des Projektors an. Berechne die Projektion numerisch mit <InlineMath math="\mathrm{QR}" /> oder <InlineMath math="\mathrm{SVD}" />, weil die Bildung von <InlineMath math="A^TA" /> die Konditionszahl quadriert.
 
-## Beispiel aus einem Funktionenraum
+### Beispiel aus einem Funktionenraum
 
 Projiziere <InlineMath math="f(x)=x^2" /> auf <InlineMath math="S=\operatorname{span}\{1,x\}" /> bezüglich
 
@@ -157,7 +165,7 @@ Damit gilt
 
 Der lineare Term verschwindet, weil <InlineMath math="x^3" /> auf dem symmetrischen Intervall **ungerade** ist.
 
-Die schraffierte Fläche zeigt den Fehler, den die Projektion übrig lässt. Seine quadrierte Norm <InlineMath math="\int_{-1}^1\bigl(x^2-\tfrac13\bigr)^2dx=\tfrac8{45}" /> ist unter allen Funktionen <InlineMath math="c_0+c_1x" /> die kleinste.
+Die schraffierte Fläche zeigt den Fehler, den die Projektion übrig lässt. Seine quadrierte Norm <InlineMath math="\tfrac{8}{45}" /> ist unter allen linearen Funktionen <InlineMath math="c_0+c_1x" /> die kleinste.
 
 <MathVisual
   title={<><InlineMath math="x^2" /> und die Projektion <InlineMath math="\tfrac13" /> auf <InlineMath math="\operatorname{span}\{1,x\}" /></>}
@@ -175,6 +183,8 @@ Die schraffierte Fläche zeigt den Fehler, den die Projektion übrig lässt. Sei
   }}
 />
 
+Sieh dir an, wie die magentafarbenen Flächen an den Rändern über der orangen Linie <InlineMath math="\tfrac13" /> und um <InlineMath math="0" /> darunter liegen. Jede schiefe Gerade würde diese Symmetrie stören und den gesamten quadratischen Fehler vergrößern.
+
 ## Eigenschaften eines orthogonalen Projektors
 
 | Eigenschaft | Bedeutung |
@@ -186,7 +196,11 @@ Die schraffierte Fläche zeigt den Fehler, den die Projektion übrig lässt. Sei
 
 Auch ein schiefer Projektor kann <InlineMath math="P^2=P" /> erfüllen. Da er nicht symmetrisch sein muss, kennzeichnet die Bedingung <InlineMath math="P^T=P" /> <Highlight>den euklidischen orthogonalen Projektor</Highlight>.
 
-Für <InlineMath math="u=(2,1)" /> ist der Projektor <InlineMath math="P=\tfrac{uu^T}{u^Tu}=\tfrac15\begin{pmatrix}4&2\\2&1\end{pmatrix}" />. Dann liegt <InlineMath math="Pf=(2,1)" /> auf <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> auf <InlineMath math="S^\perp" />, und es gilt <InlineMath math="P(Pf)=Pf" />, weil sich ein Vektor, der schon in <InlineMath math="S" /> liegt, nicht bewegt.
+Für <InlineMath math="u=(2,1)" /> lautet der orthogonale Rang-eins-Projektor
+
+<BlockMath math="P = \frac{uu^T}{u^Tu} = \frac{1}{5}\begin{pmatrix} 4 & 2 \\ 2 & 1 \end{pmatrix}" />
+
+Dann liegt <InlineMath math="Pf=(2,1)" /> auf <InlineMath math="S" />, <InlineMath math="(I-P)f=(-1,2)" /> auf <InlineMath math="S^\perp" />, und es gilt <InlineMath math="P(Pf)=Pf" />, weil sich ein Vektor, der schon in <InlineMath math="S" /> liegt, nicht bewegt.
 
 <MathVisual
   title={<><InlineMath math="P" /> und <InlineMath math="I-P" /> zerlegen <InlineMath math="f=(1,3)" /></>}
@@ -214,3 +228,5 @@ Für <InlineMath math="u=(2,1)" /> ist der Projektor <InlineMath math="P=\tfrac{
     "qf": <InlineMath math="(I-P)f" />,
   }}
 />
+
+Die orange Komponente <InlineMath math="Pf" /> auf <InlineMath math="S" /> und die magentafarbene Komponente <InlineMath math="(I-P)f" /> auf <InlineMath math="S^\perp" /> stehen genau im rechten Winkel zueinander. Zusammen ergeben sie wieder exakt den ursprünglichen grauen Vektor <InlineMath math="f" />.

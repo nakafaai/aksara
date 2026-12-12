@@ -1,30 +1,61 @@
-# The volume's uncertainty, not the mass's, decides what you can claim
+# Given
 
-The metal's volume is the rise in level, <InlineMath math="31.0-25.0=6.0\text{ cm}^3" />. Each reading can be off by <InlineMath math="0.5\text{ cm}^3" />, so **the rise carries both errors**, <InlineMath math="\pm 1.0\text{ cm}^3" />, which is <InlineMath math="16.7\%" /> of it. The balance adds only <InlineMath math="0.02\%" />.
+The density of one metal block is measured twice by displacement, and **every cylinder reading is uncertain by <InlineMath math="\pm0.5\text{ cm}^3" />**.
+
+- Measurement I: <InlineMath math="54.32\pm0.01\text{ g}" />, water level from <InlineMath math="25.0" /> to <InlineMath math="31.0\text{ cm}^3" />.
+- Measurement II: **<InlineMath math="135.8\pm0.5\text{ g}" /> on a kitchen balance**, water level from <InlineMath math="50.0" /> to <InlineMath math="65.0\text{ cm}^3" />.
+
+The chart gives zinc <InlineMath math="7.14" />, iron <InlineMath math="7.87" />, nickel <InlineMath math="8.91" />, copper <InlineMath math="8.96" />, silver <InlineMath math="10.5" /> and lead <InlineMath math="11.3\text{ g cm}^{-3}" />.
+
+# Asked
+
+The percentage uncertainty in the density from Measurement II, and the metals in the chart that the block can still be made of.
+
+# Solution
+
+Picture checking how much a child has grown with two pencil marks on a door frame. Each mark can be a little off, and **both errors end up in the gap between the marks**. A measuring cylinder works the same way, since the volume of the metal is the gap between two water levels.
+
+> When quantities are divided, their percentage uncertainties add, and a block must fit every window it is measured in, so the narrowest window decides.
+
+## The small piece gives a wide window
+
+In Measurement I the volume is only <InlineMath math="6.0\pm1.0\text{ cm}^3" />, so **the small volume carries a <InlineMath math="16.7\%" /> uncertainty**, while <InlineMath math="\pm0.01\text{ g}" /> on the mass barely counts. The density <InlineMath math="9.05\text{ g cm}^{-3}" /> could lie anywhere from <InlineMath math="7.54" /> to <InlineMath math="10.56\text{ g cm}^{-3}" />, wide enough for iron, nickel, copper and silver.
+
+## The larger piece wins despite a cruder balance
+
+Measurement II uses a rougher balance, yet its volume grows to <InlineMath math="15.0\pm1.0\text{ cm}^3" />, only <InlineMath math="6.7\%" />. The <InlineMath math="\pm0.5\text{ g}" /> on <InlineMath math="135.8\text{ g}" /> adds just <InlineMath math="0.37\%" />, so **the volume term still dominates**. Add the two percentages and apply them to the density:
+
+<BlockMath math="\begin{aligned}
+\rho&=\tfrac{135.8}{65.0-50.0}=9.05\text{ g cm}^{-3},\quad \tfrac{1.0}{15.0}\times100+\tfrac{0.5}{135.8}\times100=6.67\%+0.37\%=7.0\%\\
+\rho&=9.05\pm0.64\text{ g cm}^{-3}:\quad 8.42\le\rho\le9.69
+\end{aligned}" />
+
+The new window, from <InlineMath math="8.42" /> to <InlineMath math="9.69\text{ g cm}^{-3}" />, is less than half as wide as the first one.
+
+## Which metals fit the narrow window
+
+The chart below plots each metal's density on one line and the lowest and highest allowed density as two flat lines. Look for the metals whose points sit between the flat lines.
 
 <Chart
-  title={<>Measured range</>}
-  description={<>The measured density runs from <InlineMath math="7.54\text{ g cm}^{-3}" /> to <InlineMath math="10.56\text{ g cm}^{-3}" />. Iron, copper and silver lie inside it, zinc below it.</>}
-  bars="apart"
-  categories={["Zinc", "Iron", "Copper", "Silver"]}
+  title={<>Metal densities against the second window</>}
+  description={<>The two flat lines mark the lowest and highest density Measurement II allows. Only nickel and copper sit between them.</>}
+  categories={["Zinc", "Iron", "Nickel", "Copper", "Silver", "Lead"]}
   series={[
-    { label: "Density", mark: "bar", values: [7.14, 7.87, 8.96, 10.5] },
-    { label: "Lowest", mark: "line", values: [7.54, 7.54, 7.54, 7.54] },
-    { label: "Highest", mark: "line", values: [10.56, 10.56, 10.56, 10.56] },
+    { label: "Metal density", mark: "line", values: [7.14, 7.87, 8.91, 8.96, 10.5, 11.3] },
+    { label: "Lowest allowed", mark: "line", values: [8.42, 8.42, 8.42, 8.42, 8.42, 8.42] },
+    { label: "Highest allowed", mark: "line", values: [9.69, 9.69, 9.69, 9.69, 9.69, 9.69] },
   ]}
   valueLabel="Density (g cm⁻³)"
 />
 
-<BlockMath math="\begin{aligned}
-\rho&=\frac{54.32}{6.0}=9.05\text{ g cm}^{-3}\\
-\frac{1.0}{6.0}\times100\%&=16.7\%\\
-9.05\pm16.7\%&\Rightarrow 7.54\text{ to }10.56\text{ g cm}^{-3}
-\end{aligned}" />
+Only nickel at <InlineMath math="8.91" /> and copper at <InlineMath math="8.96\text{ g cm}^{-3}" /> fall inside. **Their densities differ by less than a tenth of the uncertainty**, so this method cannot tell the two metals apart.
 
-So the cylinder cannot tell the three metals apart. A density bottle or a burette would.
+## Readings that misjudge the window
 
-# Why the other options are wrong
+- <InlineMath math="3.7\%" /> charges only one water reading, as if the starting level were exact, and so **halves the volume uncertainty**.
+- Copper only trusts the central value <InlineMath math="9.05" /> more than a window of <InlineMath math="\pm0.64\text{ g cm}^{-3}" /> allows.
+- Iron, nickel, copper or silver keeps the wide window of Measurement I, but **the block must fit both windows at once**.
 
-- <InlineMath math="8.3\%" /> counts one reading of the cylinder, though the rise needs two.
-- Copper alone ignores the uncertainty. **Any density from <InlineMath math="7.54" /> to <InlineMath math="10.56\text{ g cm}^{-3}" /> fits the data**.
-- <InlineMath math="1.75\text{ g cm}^{-3}" /> divides by the final reading, <InlineMath math="31.0\text{ cm}^3" />, which includes the water.
+# Answer
+
+The density from Measurement II has a percentage uncertainty of **<InlineMath math="7.0\%" />**, so the block can only be **nickel or copper**.

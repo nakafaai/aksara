@@ -1,27 +1,20 @@
-
-
 export const metadata = {
   title: "Vektor Satuan dari Suatu Vektor",
-  description: "Normalkan vektor tak nol hingga panjangnya 1, pastikan vektor satuan tetap searah dengan vektor semula, lalu kenali vektor basis Kartesius standar.",
+  description:
+    "Normalkan vektor tak nol hingga panjangnya 1, pastikan vektor satuan tetap searah dengan vektor semula, lalu kenali vektor basis Kartesius standar.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-12",
-  dateModified: "2026-09-12",
+  dateModified: "2026-12-03",
   subject: "Vektor dan Operasinya",
 };
 
-## Vektor Berpanjang Satu untuk Menunjukkan Arah
+## Rumus Normalisasi Arah
 
-Vektor satuan memiliki panjang <InlineMath math="1 \text{ satuan}" />. Karena panjangnya sudah ditetapkan, vektor ini hanya menunjukkan arah. Vektor satuan yang searah dengan suatu vektor tak nol diperoleh dengan <Highlight>membagi vektor tersebut dengan panjangnya</Highlight>.
-
-## Rumus dan Arah Vektor Satuan
-
-Perhatikan vektor <InlineMath math="\overrightarrow{PQ}" /> yang berada pada sistem koordinat Kartesius. Vektor satuan dari <InlineMath math="\overrightarrow{PQ}" /> didefinisikan sebagai vektor <InlineMath math="\overrightarrow{PQ}" /> dibagi dengan panjangnya.
+Vektor satuan selalu memiliki panjang tepat <InlineMath math="1 \text{ satuan}" />, sehingga ia menyimpan informasi arah murni tanpa membawa panjang awal. Untuk memperoleh vektor satuan yang searah dengan vektor tak nol <InlineMath math="\overrightarrow{PQ}" />, kamu <Highlight>membagi vektor itu dengan panjangnya sendiri</Highlight>:
 
 <BlockMath math="\mathbf{u}_{PQ} = \frac{\overrightarrow{PQ}}{|\overrightarrow{PQ}|}" />
 
-Penyebut <InlineMath math="|\overrightarrow{PQ}|" /> adalah panjang vektor <InlineMath math="\overrightarrow{PQ}" /> dan harus **lebih besar dari nol**. Vektor nol tidak memiliki vektor satuan karena pembagian dengan nol tidak terdefinisi.
-
-Vektor satuan searah dengan vektor asal, tetapi panjangnya selalu <InlineMath math="1 \text{ satuan}" />.
+Penyebut <InlineMath math="|\overrightarrow{PQ}|" /> wajib **lebih besar dari nol**. Vektor nol tidak memiliki vektor satuan karena pembagian dengan nol tidak terdefinisi, sementara setiap vektor tak nol menghasilkan panah searah sepanjang satu.
 
 <MathVisual
   title={<>Vektor dan Vektor Satuan</>}
@@ -45,27 +38,28 @@ Vektor satuan searah dengan vektor asal, tetapi panjangnya selalu <InlineMath ma
   }}
 />
 
-## Menghitung Vektor Satuan
+Panah jingga <InlineMath math="\hat{v}" /> menumpang tepat di atas jalur <InlineMath math="v" /> dari <InlineMath math="(0, 0)" /> ke <InlineMath math="(3, 4)" />, lalu berhenti pada <InlineMath math="(0{,}6, 0{,}8)" /> saat panjangnya tepat satu.
 
-Membagi vektor tak nol dengan panjangnya mempertahankan **arah vektor** dan menghasilkan panjang satu. Vektor yang semula lebih panjang dari satu menjadi lebih pendek. Vektor yang panjangnya kurang dari satu justru diperbesar.
+> Normalisasi tidak memutar vektor sedikit pun. Proses ini hanya menyusutkan vektor yang lebih panjang dari satu atau memanjangkan vektor yang lebih pendek dari satu hingga panjangnya tepat satu.
 
-1. Tentukan vektor asal
-2. Hitung panjang vektor tersebut
-3. Bagi vektor dengan panjangnya
+## Langkah Menghitung di Ruang
 
-Gunakan vektor <InlineMath math="\vec{v} = (3, 6, 4)" />.
+Membagi vektor tak nol dengan panjangnya menjaga **arah panah tetap sama** sambil menormalkan panjangnya ke satu. Ikuti tiga langkah berurutan ini pada setiap soal:
 
-Pertama, hitung panjangnya:
+1. Tulis komponen vektor asal dengan jelas.
+2. Hitung panjang vektor memakai akar jumlah kuadrat komponen.
+3. Bagi setiap komponen vektor dengan panjangnya.
+
+Terapkan langkah itu pada vektor ruang <InlineMath math="\vec{v} = (3, 6, 4)" />. Pertama, hitung panjang <InlineMath math="\vec{v}" />:
 
 <BlockMath math="\begin{aligned} |\vec{v}| &amp;= \sqrt{3^2 + 6^2 + 4^2} \\ &amp;= \sqrt{9 + 36 + 16} \\ &amp;= \sqrt{61} \end{aligned}" />
 
-Kemudian, **bagi vektor dengan panjang tersebut**:
+Kemudian **bagi setiap komponen dengan akar enam puluh satu**:
 
-<BlockMath math="\hat{v} = \frac{\vec{v}}{|\vec{v}|} = \frac{(3, 6, 4)}{\sqrt{61}}" />
-
-Vektor satuannya adalah:
-
-<BlockMath math="\hat{v} = \left(\frac{3}{\sqrt{61}}, \frac{6}{\sqrt{61}}, \frac{4}{\sqrt{61}}\right)" />
+<MathContainer>
+  <BlockMath math="\hat{v} = \frac{\vec{v}}{|\vec{v}|} = \frac{(3, 6, 4)}{\sqrt{61}}" />
+  <BlockMath math="\hat{v} = \left(\frac{3}{\sqrt{61}}, \frac{6}{\sqrt{61}}, \frac{4}{\sqrt{61}}\right)" />
+</MathContainer>
 
 <ContentBlock>
   <MathVisual
@@ -96,28 +90,32 @@ Vektor satuannya adalah:
   />
 </ContentBlock>
 
-## Panjang dan Komponen Vektor Satuan
+Di ruang tiga dimensi, panah pendek <InlineMath math="\hat{v}" /> tetap berimpit lurus sepanjang panah panjang <InlineMath math="v" />, hanya panjangnya dibagi dengan <InlineMath math="\sqrt{61}" />.
 
-Ciri utama vektor satuan adalah panjangnya satu, dan panjang itu mengikat nilai komponen-komponennya. **Jumlah kuadrat semua komponennya** sama dengan satu, dan persamaan itulah yang dipakai saat mengubah vektor menjadi vektor satuannya.
+## Bukti Panjang dan Basis Sumbu
 
-### Panjang Vektor Satuan
+Ciri pengenal vektor satuan adalah panjang tepat satu yang mengikat seluruh komponennya. **Jumlah kuadrat semua komponen** selalu sama dengan satu, dan aturan yang sama membangun tiga basis standar pada sumbu ruang.
 
-Vektor satuan memiliki panjang <InlineMath math="1" />. Untuk contoh ini, jumlahkan dahulu kuadrat ketiga koordinatnya. Panjang tidak negatif, jadi ambil **akar kuadrat positif** pada langkah terakhir.
+### Uji Panjang Sama Satu
+
+Untuk mengecek hasil normalisasi <InlineMath math="\hat{v}" />, jumlahkan kuadrat ketiga komponennya lalu ambil **akar kuadrat positif** pada langkah terakhir:
 
 <MathContainer>
   <BlockMath math="\begin{aligned} &amp;|\hat{v}|^2 \\ &amp;=\left(\frac{3}{\sqrt{61}}\right)^2+\left(\frac{6}{\sqrt{61}}\right)^2 \\ &amp;\quad+\left(\frac{4}{\sqrt{61}}\right)^2 \\ &amp;=\frac{9+36+16}{61} \\ &amp;=\frac{61}{61} \\ &amp;=1 \end{aligned}" />
   <BlockMath math="|\hat{v}|=\sqrt{1}=1" />
 </MathContainer>
 
-### Vektor Satuan pada Sumbu Koordinat
+Pengecekan ini memastikan tidak ada salah hitung akar atau tanda saat kamu menormalkan vektor.
 
-Dalam sistem koordinat tiga dimensi, terdapat tiga vektor satuan standar yang menunjuk ke **arah positif setiap sumbu** koordinat:
+### Tiga Basis Sumbu Ruang
 
-- <InlineMath math="\hat{\imath}" /> adalah vektor satuan pada arah positif sumbu <InlineMath math="x" />
-- <InlineMath math="\hat{\jmath}" /> adalah vektor satuan pada arah positif sumbu <InlineMath math="y" />
-- <InlineMath math="\hat{k}" /> adalah vektor satuan pada arah positif sumbu <InlineMath math="z" />
+Dalam ruang tiga dimensi, tiga vektor satuan standar menunjuk sepanjang **arah positif setiap sumbu**:
 
-Setiap vektor di <InlineMath math="\mathbb{R}^3" /> dapat dinyatakan sebagai kombinasi linear dari ketiga vektor satuan ini.
+- <InlineMath math="\hat{\imath}" /> menunjuk searah sumbu <InlineMath math="x" /> positif.
+- <InlineMath math="\hat{\jmath}" /> menunjuk searah sumbu <InlineMath math="y" /> positif.
+- <InlineMath math="\hat{k}" /> menunjuk searah sumbu <InlineMath math="z" /> positif.
+
+Setiap vektor di <InlineMath math="\mathbb{R}^3" /> dapat ditulis sebagai kombinasi linear dari ketiga vektor basis ini.
 
 <MathVisual
   title={<>Vektor Satuan Standar</>}
@@ -144,17 +142,13 @@ Setiap vektor di <InlineMath math="\mathbb{R}^3" /> dapat dinyatakan sebagai kom
   }}
 />
 
-## Menyatakan Arah dengan Vektor Satuan
+Ketiga panah bertemu di titik asal dengan sudut saling tegak lurus <InlineMath math="90^\circ" /> dan panjang masing-masing tepat satu, membentuk kerangka pengukur bagi seluruh vektor ruang.
 
-Vektor satuan **memisahkan arah dari besar**, sehingga arah bisa dinyatakan sendiri. Dengan cara itu, dua gaya yang arahnya sama tetap bisa dibedakan dari besar masing-masing.
+## Memisahkan Arah pada Gaya
 
-### Menunjukkan Arah
+Vektor satuan **memisahkan arah dari besar** dalam fisika, sehingga kamu bisa mengolah arah gaya, kecepatan, atau percepatan secara tersendiri. Misalkan sebuah gaya memiliki komponen <InlineMath math="3\text{ N}" /> searah sumbu <InlineMath math="x" /> positif dan <InlineMath math="-4\text{ N}" /> pada sumbu <InlineMath math="y" />, dengan tanda negatif menunjukkan arah berlawanan sumbu positif.
 
-Vektor satuan menyatakan arah dengan besar <InlineMath math="1" />. Dalam fisika, vektor ini dapat menyatakan arah gaya, kecepatan, atau percepatan secara terpisah dari besarnya. Besar aslinya tetap ditulis sebagai **faktor tersendiri**, sehingga arah dan panjang vektor bisa kamu olah satu per satu.
-
-### Perhitungan Fisika
-
-Misalkan gaya memiliki komponen <InlineMath math="3\text{ N}" /> pada arah positif sumbu <InlineMath math="x" /> dan <InlineMath math="-4\text{ N}" /> pada sumbu <InlineMath math="y" />. Tanda negatif menyatakan arah berlawanan dengan sumbu positif. **Besar gaya** diperoleh dari kedua komponen:
+Hitung dahulu besar gaya lalu bagi setiap komponen untuk mendapatkan arah satuannya:
 
 <MathContainer>
   <BlockMath math="\vec F=(3\hat\imath-4\hat\jmath)\text{ N}" />
@@ -162,6 +156,6 @@ Misalkan gaya memiliki komponen <InlineMath math="3\text{ N}" /> pada arah posit
   <BlockMath math="\hat F=\frac{\vec F}{|\vec F|}=\frac35\hat\imath-\frac45\hat\jmath" />
 </MathContainer>
 
-Vektor satuan tidak memiliki satuan newton karena satuan pembilang dan penyebut saling membatalkan. Mengalikan arah dengan besar gaya mengembalikan kedua komponen semula:
+Vektor satuan <InlineMath math="\hat F" /> tidak membawa satuan newton karena satuan di pembilang dan penyebut saling meniadakan. Mengalikan kembali arah satuan ini dengan besar <InlineMath math="5\text{ N}" /> memulihkan vektor gaya semula:
 
 <BlockMath math="5\text{ N}\left(\frac35\hat\imath-\frac45\hat\jmath\right)=(3\hat\imath-4\hat\jmath)\text{ N}" />

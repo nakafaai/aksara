@@ -1,6 +1,20 @@
+# Given
+
+A courier walks the road grid from <InlineMath math="A(0,0)" /> to <InlineMath math="B(6,4)" /> along a shortest path, so each step goes one segment right or up. The courier **must pass through <InlineMath math="P(2,1)" />**.
+
+**The road segment** from <InlineMath math="(3,2)" /> to <InlineMath math="(4,2)" /> is closed, but **both of its intersections can still be used**.
+
+# Asked
+
+The number of different shortest paths the courier can choose.
+
+# Solution
+
+> What's forbidden is one particular step, the right turn from <InlineMath math="(3,2)" /> to <InlineMath math="(4,2)" />, so you subtract only the paths that actually take that step.
+
 First count every path through <InlineMath math="P" />, then subtract the paths that use the closed road. What's closed is **a road segment, not an intersection**, so a path that only passes through <InlineMath math="(3,2)" /> or <InlineMath math="(4,2)" /> is still allowed.
 
-# Paths through point P
+## Paths through point P
 
 A shortest path from one point to another is a list of steps right and up, and the number of such paths equals **the number of ways to choose where the up steps go**. Every first part can join every second part, so multiply.
 
@@ -10,7 +24,7 @@ P\to B&:\ 4 \text{ right},\ 3 \text{ up},\quad \binom{7}{3}=35\\
 \text{through } P&:\ 3\cdot 35=105
 \end{aligned}" />
 
-# Paths that use the closed road
+## Paths that use the closed road
 
 A path uses the closed road when it steps from <InlineMath math="(3,2)" /> straight to <InlineMath math="(4,2)" />. Split such a path into three parts and **multiply the number of ways for each part**.
 
@@ -47,6 +61,8 @@ The figure below marks the closed road and one path that's still allowed. That p
   }}
 />
 
+The path in the figure is safe because it goes up at <InlineMath math="(3,2)" />. The forbidden paths are the ones that **turn right exactly at that point**, and you count them by splitting at both ends of the closed road.
+
 <BlockMath math="\begin{aligned}
 A\to P&:\ 3\\
 P\to(3,2)&:\ 1 \text{ right},\ 1 \text{ up},\quad \binom{2}{1}=2\\
@@ -56,12 +72,28 @@ P\to(3,2)&:\ 1 \text{ right},\ 1 \text{ up},\quad \binom{2}{1}=2\\
 
 The number of allowed paths is <InlineMath math="105-36=69" />.
 
-# Checking another way
+## Checking another way
 
-Split the paths through <InlineMath math="P" /> by whether they pass through <InlineMath math="(3,2)" />. There are <InlineMath math="3\cdot 2\cdot\binom{5}{2}=60" /> paths through <InlineMath math="(3,2)" />, so <InlineMath math="105-60=45" /> paths avoid it, and all of those are safe. From <InlineMath math="(3,2)" />, a safe path **has to go up to <InlineMath math="(3,3)" /> first**, then reach <InlineMath math="B" /> in <InlineMath math="\binom{4}{1}=4" /> ways, so <InlineMath math="3\cdot 2\cdot 4=24" /> safe paths pass through <InlineMath math="(3,2)" />. The total is <InlineMath math="45+24=69" />, the same as before.
+Split the paths through <InlineMath math="P" /> by whether they pass through <InlineMath math="(3,2)" />. A path that avoids that point is always safe. A path through it is safe only if it **goes up to <InlineMath math="(3,3)" /> first**, then reaches <InlineMath math="B" /> in <InlineMath math="\binom{4}{1}=4" /> ways.
 
-# Checking the other options
+<BlockMath math="\begin{aligned}
+\text{through } (3,2)&:\ 3\cdot 2\cdot\binom{5}{2}=60\\
+\text{avoiding it}&:\ 105-60=45\\
+\text{through it, then up}&:\ 3\cdot 2\cdot\binom{4}{1}=24\\
+\text{safe}&:\ 45+24=69
+\end{aligned}" />
 
-The option <InlineMath math="105" /> **ignores the closed road**. The option <InlineMath math="36" /> stops at the number of paths to remove. The option <InlineMath math="45" /> comes from treating the intersection <InlineMath math="(3,2)" /> as closed too, or from subtracting all <InlineMath math="10\cdot 6=60" /> paths from <InlineMath math="A" /> that use that road, including the ones that skip <InlineMath math="P" />. The option <InlineMath math="51" /> comes from treating the intersection <InlineMath math="(4,2)" /> as closed, which removes <InlineMath math="3\cdot 3\cdot 6=54" /> paths.
+The total is the same as before.
 
-So the courier can choose from <InlineMath math="69" /> different shortest paths.
+## Checking the other options
+
+The wrong options come from forgetting to subtract, stopping too early, or closing more than one road segment.
+
+- The option <InlineMath math="105" /> **ignores the closed road**.
+- The option <InlineMath math="36" /> stops at the number of paths to remove.
+- The option <InlineMath math="45" /> comes from treating the intersection <InlineMath math="(3,2)" /> as closed too, or from subtracting all <InlineMath math="10\cdot 6=60" /> paths from <InlineMath math="A" /> that use that road, including the ones that skip <InlineMath math="P" />.
+- The option <InlineMath math="51" /> comes from treating the intersection <InlineMath math="(4,2)" /> as closed, which removes <InlineMath math="54" /> paths.
+
+# Answer
+
+**The courier can choose from <InlineMath math="69" /> different shortest paths that pass through <InlineMath math="P" /> without using the closed road**.

@@ -1,17 +1,19 @@
 export const metadata = {
   title: "Peluang Kejadian Saling Lepas",
-  description: "Dua kejadian saling lepas jika tidak mungkin terjadi bersamaan, sehingga P(A ∪ B) = P(A) + P(B). Pelajari ciri, contoh dua dadu, dan latihannya.",
+  description: "Dua kejadian saling lepas tidak mungkin terjadi bersamaan, sehingga peluang gabungannya langsung dijumlahkan. Pelajari ciri, komplemen, dan contoh dua dadu.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-21",
   dateModified: "2026-11-08",
   subject: "Peluang",
 };
 
-## Kejadian Saling Lepas dan Rumus Peluangnya
+## Aturan Jumlah Tanpa Irisan
 
 Dua kejadian <InlineMath math="A" /> dan <InlineMath math="B" /> **saling lepas** jika keduanya tidak mungkin terjadi bersamaan dalam satu percobaan. Irisannya kosong, <InlineMath math="A \cap B = \varnothing" />, sehingga <InlineMath math="P(A \cap B) = 0" />. Untuk kejadian saling lepas, peluang <InlineMath math="A" /> atau <InlineMath math="B" /> cukup dijumlahkan:
 
 <BlockMath math="P(A \cup B) = P(A) + P(B)" />
+
+Diagram Venn di bawah memisahkan hasil dadu <InlineMath math="A = \{1, 2\}" /> dan <InlineMath math="B = \{5, 6\}" /> ke dalam dua lingkaran yang tidak bersentuhan.
 
 <MathVisual
   title={<>Diagram Venn dua kejadian saling lepas</>}
@@ -56,9 +58,17 @@ Dua kejadian <InlineMath math="A" /> dan <InlineMath math="B" /> **saling lepas*
   }}
 />
 
-Pada dadu itu, <InlineMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{4}{6} = \frac{2}{3}" />. Periksa dengan mendaftar: <InlineMath math="A \cup B = \{1, 2, 5, 6\}" /> memuat <InlineMath math="4" /> dari <InlineMath math="6" /> hasil.
+Karena kedua lingkaran terpisah total, setiap titik di dalamnya terhitung tepat satu kali, sehingga peluang gabungannya langsung dijumlahkan:
 
-## Mengenali Kejadian Saling Lepas
+<BlockMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{4}{6} = \frac{2}{3}" />
+
+Hitung langsung anggotanya pada ruang sampel dadu: himpunan <InlineMath math="A \cup B = \{1, 2, 5, 6\}" /> tepat berisi <InlineMath math="4" /> mata dadu dari <InlineMath math="6" /> kemungkinan.
+
+## Ciri dan Alasan Penjumlahan
+
+Sebelum menjumlahkan peluang dua kejadian, pastikan dulu **irisannya benar-benar kosong**. Uji kecocokan hasil bersama berikut memperlihatkan cara mengenali kejadian saling lepas dan mengapa jumlah peluangnya berlaku pasti.
+
+### Menguji Irisan Kosong
 
 Tanyakan satu hal: adakah satu hasil yang memenuhi **kedua kejadian sekaligus**? Jika tidak ada, kedua kejadian saling lepas. Setiap percobaan dalam tabel ini punya hasil dasar yang sama mungkin.
 
@@ -70,23 +80,41 @@ Tanyakan satu hal: adakah satu hasil yang memenuhi **kedua kejadian sekaligus**?
 | Kartu remi | King atau queen | <InlineMath math="\frac4{52}+\frac4{52}=\frac2{13}" /> |
 | Kartu remi | Merah atau keriting | <InlineMath math="\frac{26}{52}+\frac{13}{52}=\frac34" /> |
 
-Baris terakhir saling lepas karena semua kartu keriting berwarna hitam. Sebaliknya, kartu merah dan kartu king **tidak** saling lepas, karena king hati dan king wajik termasuk keduanya. Kejadian seperti itu memakai rumus pada [kejadian tidak saling lepas](/id/materi/matematika/peluang/dua-kejadian-a-dan-b-tidak-saling-lepas).
+Baris terakhir saling lepas karena semua kartu keriting berwarna hitam. Sebaliknya, kartu merah dan kartu king **tidak** saling lepas, karena king hati dan king wajik termasuk keduanya. Kejadian yang beririsan memakai rumus pada [kejadian tidak saling lepas](/id/materi/matematika/peluang/dua-kejadian-a-dan-b-tidak-saling-lepas).
 
-## Mengapa Peluangnya Boleh Langsung Dijumlahkan
+### Alasan Boleh Dijumlahkan
 
-Untuk dua kejadian apa pun yang irisannya kosong berlaku <InlineMath math="P(A \cup B) = P(A) + P(B)" />, karena tidak ada hasil yang terhitung dua kali. Pada ruang sampel yang setiap hasilnya sama mungkin, alasannya bisa dihitung langsung: banyak anggota gabungan adalah jumlah banyak anggota kedua kejadian.
+Untuk dua kejadian apa pun yang irisannya kosong, <InlineMath math="P(A \cup B) = P(A) + P(B)" /> berlaku karena tidak ada hasil yang terhitung dua kali. Pada ruang sampel yang setiap hasilnya sama mungkin, banyak anggota gabungan sama persis dengan jumlah banyak anggota kedua kejadian:
 
 <BlockMath math="n(A \cup B) = n(A) + n(B) \quad\Longrightarrow\quad P(A \cup B) = \frac{n(A) + n(B)}{n(S)} = P(A) + P(B)" />
 
-Rumus ini adalah kasus khusus [aturan penjumlahan](/id/materi/matematika/peluang/aturan-penjumlahan) umum <InlineMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" /> dengan <InlineMath math="P(A \cap B) = 0" />. Aturan yang sama berlaku untuk lebih dari dua kejadian, asalkan **setiap pasangannya saling lepas**: <InlineMath math="P(A_1 \cup A_2 \cup A_3) = P(A_1) + P(A_2) + P(A_3)" />.
+Rumus ini adalah kasus khusus [aturan penjumlahan](/id/materi/matematika/peluang/aturan-penjumlahan) umum saat <InlineMath math="P(A \cap B) = 0" />, dan aturan yang sama meluas ke tiga kejadian asalkan **setiap pasangannya saling lepas**:
 
-## Kejadian dan Komplemennya
+<MathContainer>
+  <BlockMath math="P(A \cup B) = P(A) + P(B) - P(A \cap B)" />
+  <BlockMath math="P(A_1 \cup A_2 \cup A_3) = P(A_1) + P(A_2) + P(A_3)" />
+</MathContainer>
 
-Kejadian <InlineMath math="A" /> dan komplemennya <InlineMath math="A^c" /> (bukan <InlineMath math="A" />) selalu saling lepas, dan **gabungan keduanya adalah seluruh ruang sampel**. Karena itu <InlineMath math="P(A) + P(A^c) = P(S) = 1" />, atau
+> Syarat mutlak penjumlahan langsung adalah irisan kosong pada setiap pasangan kejadian. Begitu satu hasil memenuhi dua syarat sekaligus, rumus penjumlahan sederhana meleset dan perlu dikurangi irisannya.
 
-<BlockMath math="P(A^c) = 1 - P(A)" />
+## Komplemen dan Contoh Dadu
 
-Rumus komplemen ini menghemat hitungan saat kejadian yang ditanyakan punya banyak hasil. Peluang dadu tidak menghasilkan mata <InlineMath math="6" /> adalah <InlineMath math="1 - \frac{1}{6} = \frac{5}{6}" />, tanpa perlu menjumlahkan lima peluang. Periksa dengan mendaftar: hasil selain <InlineMath math="6" /> adalah <InlineMath math="\{1, 2, 3, 4, 5\}" />, yaitu <InlineMath math="5" /> dari <InlineMath math="6" /> hasil.
+Dua penerapan langsung dari sifat saling lepas muncul saat kamu menghitung **kejadian komplemen** dan membandingkan jumlah mata dua dadu yang berada di garis diagonal terpisah.
+
+### Kejadian dan Komplemen
+
+Kejadian <InlineMath math="A" /> dan komplemennya <InlineMath math="A^c" /> (bukan <InlineMath math="A" />) selalu saling lepas, dan **gabungan keduanya mengisi seluruh ruang sampel**. Hubungan ini langsung menghasilkan rumus komplemen:
+
+<MathContainer>
+  <BlockMath math="P(A) + P(A^c) = P(S) = 1" />
+  <BlockMath math="P(A^c) = 1 - P(A)" />
+</MathContainer>
+
+Rumus komplemen menghemat hitungan saat kejadian yang ditanyakan punya banyak hasil. Tanpa menjumlahkan lima peluang satu per satu, peluang dadu tidak menghasilkan mata <InlineMath math="6" /> langsung dihitung sebagai:
+
+<BlockMath math="P(\text{bukan } 6) = 1 - \frac{1}{6} = \frac{5}{6}" />
+
+Hasil selain <InlineMath math="6" /> adalah <InlineMath math="\{1, 2, 3, 4, 5\}" />, tepat <InlineMath math="5" /> dari <InlineMath math="6" /> sisi dadu. Diagram di bawah menunjukkan bagaimana satu lingkaran dan daerah luarnya membagi seluruh ruang sampel tanpa tumpang tindih.
 
 <MathVisual
   title={<>Kejadian A dan komplemennya</>}
@@ -128,13 +156,17 @@ Rumus komplemen ini menghemat hitungan saat kejadian yang ditanyakan punya banya
   }}
 />
 
-## Contoh Jumlah Mata Dua Dadu
+Lingkaran <InlineMath math="A" /> hanya menampung angka <InlineMath math="6" />, sedangkan kelima titik di luarnya mengisi sisa persegi panjang <InlineMath math="S" />. Tidak ada satu pun angka dadu yang berada di kedua daerah maupun terlewat di luar persegi panjang.
 
-Dua dadu dilempar bersamaan. Tentukan peluang jumlah mata kedua dadu <InlineMath math="7" /> atau <InlineMath math="11" />.
+### Jumlah Tujuh dan Sebelas
 
-Ruang sampelnya punya <InlineMath math="6 \times 6 = 36" /> pasangan yang sama mungkin. Jumlah <InlineMath math="7" /> muncul dari <InlineMath math="6" /> pasangan, dan jumlah <InlineMath math="11" /> dari <InlineMath math="2" /> pasangan. Satu lemparan tidak mungkin berjumlah <InlineMath math="7" /> dan <InlineMath math="11" /> sekaligus, jadi kedua kejadian **saling lepas**:
+Dua dadu dilempar bersamaan, lalu kamu mencari peluang jumlah mata kedua dadu bernilai <InlineMath math="7" /> atau <InlineMath math="11" />. Ruang sampelnya punya <InlineMath math="6 \times 6 = 36" /> pasangan yang sama mungkin, dengan <InlineMath math="6" /> pasangan berjumlah <InlineMath math="7" /> dan <InlineMath math="2" /> pasangan berjumlah <InlineMath math="11" />.
+
+Satu lemparan tidak mungkin berjumlah <InlineMath math="7" /> sekaligus <InlineMath math="11" />, jadi kedua kejadian **saling lepas**:
 
 <BlockMath math="P(7 \text{ atau } 11) = \frac{6}{36} + \frac{2}{36} = \frac{8}{36} = \frac{2}{9}" />
+
+Plot kisi di bawah menempatkan kedua kumpulan pasangan pada dua ruas garis yang sejajar dan terpisah jauh.
 
 <MathVisual
   title={<>Pasangan dua dadu yang berjumlah <InlineMath math="7" /> atau <InlineMath math="11" /></>}
@@ -166,15 +198,15 @@ Ruang sampelnya punya <InlineMath math="6 \times 6 = 36" /> pasangan yang sama m
   }}
 />
 
-Periksa dengan mendaftar. Jumlah <InlineMath math="7" /> berasal dari <InlineMath math="(1, 6)" />, <InlineMath math="(2, 5)" />, <InlineMath math="(3, 4)" />, <InlineMath math="(4, 3)" />, <InlineMath math="(5, 2)" />, <InlineMath math="(6, 1)" />, dan jumlah <InlineMath math="11" /> dari <InlineMath math="(5, 6)" />, <InlineMath math="(6, 5)" />. Tidak ada pasangan yang muncul di kedua daftar, dan totalnya <InlineMath math="8" /> pasangan dari <InlineMath math="36" />.
+Verifikasi setiap pasangan pada kedua garis itu: jumlah <InlineMath math="7" /> memuat <InlineMath math="(1, 6)" />, <InlineMath math="(2, 5)" />, <InlineMath math="(3, 4)" />, <InlineMath math="(4, 3)" />, <InlineMath math="(5, 2)" />, <InlineMath math="(6, 1)" />, sedangkan jumlah <InlineMath math="11" /> memuat <InlineMath math="(5, 6)" /> dan <InlineMath math="(6, 5)" />. Kedua garis tidak pernah berpotongan, dengan total tepat <InlineMath math="8" /> pasangan dari <InlineMath math="36" />.
 
-## Saling Lepas Tidak Sama dengan Saling Bebas
+## Beda dengan Saling Bebas
 
-Istilah saling lepas dan saling bebas sering tertukar. **Saling lepas** berarti kedua kejadian tidak bisa terjadi bersamaan. [Saling bebas](/id/materi/matematika/kombinatorik/peluang-kejadian-majemuk-saling-bebas) didefinisikan dengan <InlineMath math="P(A \cap B) = P(A)\,P(B)" />. Jika <InlineMath math="P(A) > 0" />, definisi ini sama dengan mengatakan bahwa terjadinya <InlineMath math="A" /> tidak mengubah peluang <InlineMath math="B" />.
+Istilah saling lepas dan saling bebas sering tertukar. **Saling lepas** berarti kedua kejadian tidak bisa terjadi bersamaan, sedangkan [saling bebas](/id/materi/matematika/kombinatorik/peluang-kejadian-majemuk-saling-bebas) didefinisikan oleh <InlineMath math="P(A \cap B) = P(A)\,P(B)" />. Jika <InlineMath math="P(A) > 0" />, saling bebas berarti terjadinya <InlineMath math="A" /> tidak mengubah peluang <InlineMath math="B" />.
 
-Jika <InlineMath math="P(A) > 0" /> dan <InlineMath math="P(B) > 0" />, kejadian saling lepas **tidak mungkin** saling bebas. Irisannya berpeluang <InlineMath math="0" />, padahal <InlineMath math="P(A)\,P(B) > 0" />. Pada dadu, mengetahui bahwa <InlineMath math="A" /> terjadi membuat peluang bersyarat <InlineMath math="P(B \mid A) = 0" />, padahal <InlineMath math="P(B) = \frac{1}{3}" />, jadi kedua kejadian saling memengaruhi.
+Saat <InlineMath math="P(A) > 0" /> dan <InlineMath math="P(B) > 0" />, dua kejadian saling lepas **tidak mungkin** saling bebas. Irisannya berpeluang <InlineMath math="0" />, padahal hasil kali <InlineMath math="P(A)\,P(B) > 0" />. Pada contoh dadu di awal, mengetahui <InlineMath math="A" /> terjadi memaksa peluang bersyarat <InlineMath math="P(B \mid A) = 0" />, padahal peluang awal <InlineMath math="P(B)" /> bernilai <InlineMath math="\frac{1}{3}" />, sehingga keduanya jelas saling memengaruhi.
 
-## Kesalahan yang Sering Terjadi
+Perhatikan kekeliruan yang paling sering muncul dan cara cepat mengeceknya:
 
 | Kesalahan | Mengapa salah | Cara memeriksa |
 | --- | --- | --- |
@@ -184,32 +216,39 @@ Jika <InlineMath math="P(A) > 0" /> dan <InlineMath math="P(B) > 0" />, kejadian
 | Menjumlahkan tiga kejadian yang hanya sebagian saling lepas | Rumus jumlah butuh setiap pasangan saling lepas | Periksa semua pasangan, bukan hanya satu |
 | Mendapat peluang gabungan lebih dari <InlineMath math="1" /> | Itu tanda peluang kejadian yang beririsan dijumlahkan, sehingga irisannya terhitung dua kali | Kejadian saling lepas tidak pernah memberi jumlah lebih dari <InlineMath math="1" /> |
 
-## Latihan Soal
+## Menerapkan pada Dadu dan Kartu
 
-Pastikan dulu irisannya kosong, lalu **periksa jawabanmu dengan mendaftar hasil**.
+Uji aturan penjumlahan saling lepas pada empat kasus berikut. Pastikan dulu irisannya kosong, lalu **periksa jawabanmu dengan mendaftar hasil**.
 
 1. Sebuah dadu dilempar sekali dengan <InlineMath math="A = \{1, 2\}" /> dan <InlineMath math="B = \{5, 6\}" />. Tentukan <InlineMath math="P(A \cup B)" /> dan peluang kedua kejadian tidak terjadi.
-
-2. Satu kartu diambil dari <InlineMath math="52" /> kartu remi. Tentukan peluang terambil king atau queen.
-
+2. Dari setumpuk <InlineMath math="52" /> kartu remi yang dikocok, kamu mengambil satu kartu. Tentukan peluang terambil king atau queen.
 3. Dua dadu dilempar. Tentukan peluang jumlah matanya <InlineMath math="2" /> atau <InlineMath math="12" />.
-
 4. Kejadian <InlineMath math="A" /> dan <InlineMath math="B" /> saling lepas dengan <InlineMath math="P(A) = 0{,}3" /> dan <InlineMath math="P(B) = 0{,}5" />. Tentukan <InlineMath math="P(A \cup B)" />, peluang tidak satu pun terjadi, dan apakah keduanya saling bebas.
 
-### Pembahasan
+**Soal 1**. Irisan <InlineMath math="A" /> dan <InlineMath math="B" /> kosong, sehingga peluang gabungannya langsung dijumlahkan. Hasil di luar gabungan adalah <InlineMath math="\{3, 4\}" />, cocok dengan perhitungan komplemen:
 
-**Soal 1**. Irisannya kosong, jadi <InlineMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{2}{3}" />. Hasil di luar <InlineMath math="A \cup B" /> adalah <InlineMath math="\{3, 4\}" />, sehingga peluang kedua kejadian tidak terjadi adalah <InlineMath math="\frac{2}{6} = \frac{1}{3}" />. Periksa dengan komplemen: <InlineMath math="1 - \frac{2}{3} = \frac{1}{3}" />.
+<MathContainer>
+  <BlockMath math="P(A \cup B) = \frac{2}{6} + \frac{2}{6} = \frac{2}{3}" />
+  <BlockMath math="P((A \cup B)^c) = 1 - \frac{2}{3} = \frac{1}{3}" />
+</MathContainer>
 
-**Soal 2**. Satu kartu tidak mungkin king sekaligus queen, jadi
+**Soal 2**. Satu kartu tidak mungkin king sekaligus queen, sehingga peluangnya:
 
 <BlockMath math="P = \frac{4}{52} + \frac{4}{52} = \frac{8}{52} = \frac{2}{13}" />
 
-Periksa: ada <InlineMath math="8" /> kartu yang memenuhi, yaitu <InlineMath math="4" /> king dan <InlineMath math="4" /> queen.
+Periksa jumlah kartunya: ada <InlineMath math="8" /> kartu yang memenuhi, yaitu <InlineMath math="4" /> king dan <InlineMath math="4" /> queen.
 
-**Soal 3**. Jumlah <InlineMath math="2" /> hanya dari <InlineMath math="(1, 1)" />, dan jumlah <InlineMath math="12" /> hanya dari <InlineMath math="(6, 6)" />. Kedua kejadian saling lepas:
+**Soal 3**. Jumlah <InlineMath math="2" /> hanya datang dari <InlineMath math="(1, 1)" />, sedangkan jumlah <InlineMath math="12" /> hanya dari <InlineMath math="(6, 6)" />. Kedua kejadian saling lepas:
 
 <BlockMath math="P = \frac{1}{36} + \frac{1}{36} = \frac{2}{36} = \frac{1}{18}" />
 
-Periksa: <InlineMath math="2" /> dari <InlineMath math="36" /> pasangan memenuhi.
+Tepat <InlineMath math="2" /> dari <InlineMath math="36" /> pasangan memenuhi syarat.
 
-**Soal 4**. Karena saling lepas, <InlineMath math="P(A \cup B) = 0{,}3 + 0{,}5 = 0{,}8" />, dan peluang tidak satu pun terjadi adalah <InlineMath math="1 - 0{,}8 = 0{,}2" />. Keduanya **tidak saling bebas**, karena <InlineMath math="P(A \cap B) = 0" /> sedangkan <InlineMath math="P(A)\,P(B) = 0{,}15" />. Periksa: <InlineMath math="0{,}8 + 0{,}2 = 1" />.
+**Soal 4**. Karena saling lepas, peluang gabungan dan peluang tidak satu pun terjadi dihitung langsung:
+
+<MathContainer>
+  <BlockMath math="P(A \cup B) = 0{,}3 + 0{,}5 = 0{,}8" />
+  <BlockMath math="P((A \cup B)^c) = 1 - 0{,}8 = 0{,}2" />
+</MathContainer>
+
+Keduanya **tidak saling bebas**, karena <InlineMath math="P(A \cap B) = 0" /> sedangkan <InlineMath math="P(A)\,P(B) = 0{,}15" />. Pemeriksaan komplemen <InlineMath math="0{,}8 + 0{,}2 = 1" /> menutup seluruh ruang sampel.

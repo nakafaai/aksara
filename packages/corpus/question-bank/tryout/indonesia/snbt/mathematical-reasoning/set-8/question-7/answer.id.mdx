@@ -1,16 +1,28 @@
-Harga setiap tiket sudah pasti karena nomor urutnya pasti. Yang bisa diatur hanya **cara membagi sembilan tiket ke dalam transaksi**, karena pembagian itu menentukan potongan dan biaya layanan. Rencananya: tentukan harga setiap nomor, cari banyak transaksi dan potongan terbaik, lalu atur urutan transaksinya.
+# Diketahui
 
-# Harga setiap nomor tiket
+Setelah <InlineMath math="147" /> tiket terjual, **sembilan sahabat membeli nomor <InlineMath math="148" /> sampai <InlineMath math="156" />** secara berturut-turut (nomor <InlineMath math="148" /> sampai <InlineMath math="150" /> early bird <InlineMath math="\text{Rp}120{.}000" />, nomor <InlineMath math="151" /> sampai <InlineMath math="156" /> presale <InlineMath math="\text{Rp}150{.}000" />). Satu transaksi memuat paling banyak <InlineMath math="4" /> tiket, **potongan <InlineMath math="10\%" /> berlaku khusus untuk transaksi tepat <InlineMath math="4" /> tiket**, dan tiap transaksi dikenai biaya layanan <InlineMath math="\text{Rp}5{.}000" />.
+
+# Ditanyakan
+
+Berapa total rupiah paling sedikit yang harus dibayar sembilan sahabat itu termasuk seluruh biaya layanan?
+
+# Penyelesaian
+
+> Bentuk sebanyak mungkin transaksi empat tiket dengan biaya layanan seminimal mungkin, lalu letakkan transaksi tunggal tanpa potongan pada tiket paling awal yang harganya termurah.
+
+## Harga setiap nomor tiket
 
 Mereka mendapat tiket nomor <InlineMath math="148" /> sampai <InlineMath math="156" />. Tiga tiket pertama, nomor <InlineMath math="148" />, <InlineMath math="149" />, dan <InlineMath math="150" />, **masih early bird**. Enam sisanya, nomor <InlineMath math="151" /> sampai <InlineMath math="156" />, sudah presale.
 
 <BlockMath math="3\cdot120{.}000+6\cdot150{.}000=360{.}000+900{.}000=1{.}260{.}000" />
 
-# Banyak transaksi dan potongan
+## Banyak transaksi dan potongan
 
-Satu transaksi paling banyak berisi empat tiket, jadi sembilan tiket butuh paling sedikit <InlineMath math="3" /> transaksi. Potongan hanya untuk transaksi yang berisi tepat empat tiket, dan dalam sembilan tiket **paling banyak ada dua transaksi berisi empat tiket**. Jadi paling banyak delapan tiket mendapat potongan, dan pembagian terbaik adalah <InlineMath math="4" />, <InlineMath math="4" />, dan <InlineMath math="1" /> tiket. Transaksi keempat hanya menambah biaya layanan tanpa menambah potongan.
+Satu transaksi paling banyak berisi empat tiket, jadi sembilan tiket butuh paling sedikit <InlineMath math="3" /> transaksi. Potongan hanya berlaku untuk transaksi yang berisi tepat empat tiket, sehingga dalam sembilan tiket **paling banyak ada dua transaksi berisi empat tiket**.
 
-# Urutan transaksi
+Artinya paling banyak delapan tiket mendapat potongan, dan pembagian terbaik adalah <InlineMath math="4" />, <InlineMath math="4" />, dan <InlineMath math="1" /> tiket. Transaksi keempat hanya menambah biaya layanan tanpa menambah potongan.
+
+## Urutan transaksi
 
 Satu tiket pasti tidak mendapat potongan. Potongannya sepuluh persen dari harga tiket, jadi **tiket termurah yang sebaiknya tidak mendapat potongan**. Tiket termurah ada di awal, yaitu nomor <InlineMath math="148" />. Maka transaksi pertama berisi satu tiket, lalu dua transaksi berisi empat tiket:
 
@@ -21,7 +33,14 @@ Satu tiket pasti tidak mendapat potongan. Potongannya sepuluh persen dari harga 
 \text{total: }&120{.}000+486{.}000+540{.}000+3\cdot5{.}000=1{.}161{.}000
 \end{aligned}" />
 
-Coba cek dengan cara lain. Potongannya sepuluh persen dari semua tiket kecuali nomor <InlineMath math="148" />, yaitu <InlineMath math="10\%\cdot(1{.}260{.}000-120{.}000)=114{.}000" />. Maka totalnya <InlineMath math="1{.}260{.}000-114{.}000+15{.}000=1{.}161{.}000" />, sama.
+Coba cek dengan cara lain: hitung potongan sepuluh persen untuk seluruh tiket selain nomor <InlineMath math="148" />, lalu kurangkan dari harga kotor dan tambahkan tiga biaya layanan.
+
+<BlockMath math="\begin{aligned}
+\text{potongan} &= 10\%\cdot(1{.}260{.}000-120{.}000)=114{.}000 \\
+\text{total bayar} &= 1{.}260{.}000-114{.}000+15{.}000=1{.}161{.}000
+\end{aligned}" />
+
+Hasilnya sama persis.
 
 Grafik berikut menggambar uang yang dibayar pada ketiga transaksi itu. **Hanya transaksi pertama yang tidak dapat potongan**, dan isinya justru tiket termurah.
 
@@ -34,7 +53,9 @@ Grafik berikut menggambar uang yang dibayar pada ketiga transaksi itu. **Hanya t
   valueLabel="Uang dibayar (rupiah)"
 />
 
-# Pilihan yang keliru
+Ketiga batang (<InlineMath math="\text{Rp}125{.}000" />, <InlineMath math="\text{Rp}491{.}000" />, dan <InlineMath math="\text{Rp}545{.}000" />) mengonfirmasi bahwa seluruh enam tiket presale yang lebih mahal berhasil masuk ke dua transaksi berpotongan <InlineMath math="10\%" />.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **satu kesalahan yang mudah terjadi**.
 
@@ -43,4 +64,6 @@ Setiap pilihan lain muncul dari **satu kesalahan yang mudah terjadi**.
 - <InlineMath math="\text{Rp}1{.}191{.}000" /> menghitung biaya layanan per tiket, <InlineMath math="9\cdot5{.}000=45{.}000" />, padahal biaya itu per transaksi.
 - <InlineMath math="\text{Rp}1{.}275{.}000" /> membagi tiket menjadi tiga transaksi berisi tiga tiket, sehingga tidak ada potongan sama sekali.
 
-Jadi, total uang paling sedikit yang mereka bayar adalah <InlineMath math="\text{Rp}1{.}161{.}000" />.
+# Jawaban
+
+Total uang paling sedikit yang harus dibayar sembilan sahabat itu adalah **<InlineMath math="\text{Rp}1{.}161{.}000" />**.

@@ -1,12 +1,26 @@
-You're looking for the smallest number of trips that makes the subscription cheaper. Compare the total cost of both options for each number of trips. What decides it here is **the monthly cap on minute charges, which makes the subscription stop getting more expensive**.
+# Given
 
-# The cost of one trip
+- In December, every trip Dita takes lasts exactly <InlineMath math="40\text{ minutes}" />.
+- The regular tariff charges <InlineMath math="\text{Rp}2{,}000" /> to unlock plus <InlineMath math="\text{Rp}250" /> per minute.
+- The subscription costs <InlineMath math="\text{Rp}30{,}000" />/month with <InlineMath math="20" /> free minutes per trip, <InlineMath math="\text{Rp}500" /> per extra minute, and **a monthly minute-charge cap of <InlineMath math="\text{Rp}30{,}000" />**.
+
+# Asked
+
+The minimum number of December trips Dita must take so that the subscription costs strictly less than the regular tariff.
+
+# Solution
+
+> Work out the per-trip cost for each plan, spot where the monthly cap flattens the subscription line, and find the first trip count where the regular cost overtakes it.
+
+We compare how total spending rises across repeated <InlineMath math="40\text{-minute}" /> trips. The turning point comes from **the monthly minute-charge cap that flattens the subscription cost**.
+
+## The cost of one trip
 
 On the regular tariff, one <InlineMath math="40\text{-minute}" /> trip pays the unlock fee and every minute. On the subscription, the first <InlineMath math="20\text{ minutes}" /> are free, so **only <InlineMath math="20\text{ minutes}" /> are paid**.
 
 <BlockMath math="\begin{aligned} \text{regular per trip} &= 2{,}000+250\cdot 40=12{,}000 \\ \text{subscription minute charge per trip} &= 500\cdot(40-20)=10{,}000 \end{aligned}" />
 
-# The subscription stops growing
+## The subscription stops growing
 
 The minute charges grow by <InlineMath math="\text{Rp}10{,}000" /> per trip until they reach the <InlineMath math="\text{Rp}30{,}000" /> cap. That happens exactly on the third trip, because <InlineMath math="3\cdot 10{,}000=30{,}000" />. **From the third trip on, the subscription total stays at <InlineMath math="30{,}000+30{,}000=\text{Rp}60{,}000" />**, however many more trips she takes.
 
@@ -32,7 +46,9 @@ The chart below draws both totals from that table. The subscription line **goes 
   valueLabel="Total cost (rupiah)"
 />
 
-# The condition for cheaper
+The crossing point shows that **both options tie at exactly <InlineMath math="5" /> trips (<InlineMath math="\text{Rp}60{,}000" />)**, so the subscription becomes strictly cheaper starting at <InlineMath math="6" /> trips.
+
+## The condition for cheaper
 
 The subscription has to be **strictly cheaper**, not just equal. For <InlineMath math="n" /> trips with <InlineMath math="n\ge 3" />, the condition is:
 
@@ -40,15 +56,17 @@ The subscription has to be **strictly cheaper**, not just equal. For <InlineMath
 
 The smallest whole number above <InlineMath math="5" /> is <InlineMath math="6" />. For <InlineMath math="n" /> below <InlineMath math="3" />, the table shows the regular tariff is still much cheaper. At <InlineMath math="5" /> trips, both cost <InlineMath math="\text{Rp}60{,}000" />.
 
-# Checking the result
+## Checking the result
 
 With <InlineMath math="6" /> trips, the regular tariff costs <InlineMath math="\text{Rp}72{,}000" /> and the subscription <InlineMath math="\text{Rp}60{,}000" />, so the subscription is <InlineMath math="\text{Rp}12{,}000" /> cheaper. After that, the regular cost keeps rising while the subscription stays put, so **the subscription stays cheaper for any number above six**.
 
-# Traps to avoid
+## Traps to avoid
 
 There are **two answers that come up often** from a skipped step.
 
 - The answer <InlineMath math="5" /> treats "equal" as good enough. At <InlineMath math="5" /> trips the costs are equal, not cheaper.
 - The answer <InlineMath math="16" /> ignores the cap. Without it, each subscription trip is only <InlineMath math="\text{Rp}2{,}000" /> cheaper, so it takes more than <InlineMath math="30{,}000\div 2{,}000=15" /> trips to cover the fee.
 
-So Dita needs at least <InlineMath math="6" /> trips in December for the subscription to be cheaper.
+# Answer
+
+Dita must take at least **<InlineMath math="6" /> trips** in December for the subscription to be cheaper than the regular tariff.

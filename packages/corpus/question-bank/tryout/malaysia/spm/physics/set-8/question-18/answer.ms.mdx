@@ -1,0 +1,89 @@
+# Diberi
+
+Mug kosong itu selebar <InlineMath math="8.0\text{ cm}" /> dan setinggi <InlineMath math="6.0\text{ cm}" />, dan cincin terletak <InlineMath math="5.2\text{ cm}" /> dari dinding dekat. Garis penglihatan **menyentuh bibir dekat dan bertemu sudut jauh**, dan **mata kekal pegun** semasa air berindeks biasan <InlineMath math="4/3" /> dituang. Sudut diukur dari garis tegak.
+
+# Ditanya
+
+Sudut garis penglihatan di dalam air, kedalaman air yang mula-mula membolehkan cincin dilihat, dan titik paling dekat di dasar yang boleh dilihat apabila mug penuh.
+
+# Penyelesaian
+
+Penyedut minuman yang berdiri dalam segelas air **kelihatan patah pada permukaan**. Garis penglihatan membengkok dengan cara yang sama, dan bahagian yang membengkok mendarat lebih dekat ke dinding dekat apabila air naik.
+
+> Bahagian garis penglihatan di udara tidak berubah selagi mata dan bibir mug kekal, dan hanya bahagian di dalam air membengkok ke arah garis tegak.
+
+## Pembiasan di permukaan
+
+Garis penglihatan mug kosong ialah sisi terpanjang segi tiga <InlineMath math="6" />, <InlineMath math="8" />, <InlineMath math="10" />. **Hukum Snell di permukaan** memberi sudutnya di dalam air.
+
+<BlockMath math="\begin{aligned}
+\sin\theta&=\frac{8.0}{10}=0.80\ \Rightarrow\ \theta=53.1°\\
+\sin r&=\frac{0.80}{4/3}=0.60\ \Rightarrow\ r=36.9°\approx37°
+\end{aligned}" />
+
+## Satu garis penglihatan dalam dua bahagian
+
+Dengan air sedalam <InlineMath math="h" />, bahagian udara bergerak <InlineMath math="\tfrac43" /> ke sisi bagi setiap sentimeter ia turun, dan **bahagian air hanya bergerak <InlineMath math="\tan37°=0.75" />**. Titik pendaratan mesti sampai ke cincin.
+
+<BlockMath math="\begin{aligned}
+x&=\tfrac43(6.0-h)+0.75h=8.0-\tfrac{7}{12}h\\
+8.0-\tfrac{7}{12}h&=5.2\ \Rightarrow\ h=4.8\text{ cm}
+\end{aligned}" />
+
+Rajah di bawah menunjukkan garis penglihatan pada kedalaman itu. Ikut garis dari mata melepasi bibir mug hingga ke titik pembiasan di permukaan.
+
+<MathVisual
+  title={<>Garis penglihatan sebaik cincin kelihatan</>}
+  description={<>Garis penglihatan dari mata mengekalkan arahnya di udara, pada <InlineMath math="53°" /> kepada garis tegak, dan membengkok kepada <InlineMath math="37°" /> di permukaan air. Kini ia berakhir pada cincin, bukan di sudut jauh.</>}
+  labels={{
+    ring: <>cincin</>,
+    surface: <>permukaan air</>,
+    "air-angle": <><InlineMath math="53°" /></>,
+    "water-angle": <><InlineMath math="37°" /></>,
+    depth: <><InlineMath math="4.8\text{ cm}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5.6, max: 10.6 }, y: { min: -1.2, max: 10 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "mug", kind: "polyline", appearance: "secondary", vertices: [{ x: 0, y: 6 }, { x: 0, y: 0 }, { x: 8, y: 0 }, { x: 8, y: 6 }] },
+      { id: "surface", kind: "segment", appearance: "reference", from: { x: 0, y: 4.8 }, to: { x: 8, y: 4.8 } },
+      { id: "air-ray", kind: "segment", appearance: "primary", from: { x: -4, y: 9 }, to: { x: 1.6, y: 4.8 } },
+      { id: "water-ray", kind: "segment", appearance: "primary", from: { x: 1.6, y: 4.8 }, to: { x: 5.2, y: 0 } },
+      { id: "old-ray", kind: "segment", appearance: "construction", from: { x: 1.6, y: 4.8 }, to: { x: 8, y: 0 } },
+      { id: "normal", kind: "segment", appearance: "construction", from: { x: 1.6, y: 6 }, to: { x: 1.6, y: 3.6 } },
+      { id: "air-angle", kind: "arc", appearance: "construction", center: { x: 1.6, y: 4.8 }, radius: 0.9, startDegrees: 90, sweepDegrees: 53.13 },
+      { id: "water-angle", kind: "arc", appearance: "construction", center: { x: 1.6, y: 4.8 }, radius: 0.9, startDegrees: 270, sweepDegrees: 36.87 },
+      { id: "ring", kind: "point", appearance: "highlight", at: { x: 5.2, y: 0 } },
+      { id: "depth", kind: "segment", appearance: "construction", from: { x: 9, y: 0 }, to: { x: 9, y: 4.8 } },
+    ],
+    labels: [
+      { key: "ring", objectId: "ring", at: { x: 5.2, y: 0 }, placement: "below" },
+      { key: "surface", objectId: "surface", at: { x: 6.4, y: 4.8 }, placement: "above" },
+      { key: "air-angle", objectId: "air-angle", at: { x: 1.1, y: 5.8 }, placement: "left" },
+      { key: "water-angle", objectId: "water-angle", at: { x: 1.95, y: 3.75 }, placement: "right" },
+      { key: "depth", objectId: "depth", at: { x: 9, y: 2.4 }, placement: "right" },
+    ],
+  }}
+/>
+
+Garis itu kekal <InlineMath math="53°" /> di udara dan membengkok kepada <InlineMath math="37°" /> di dalam air, jadi **ia kini berakhir pada cincin**, bukan pada sudut jauh.
+
+## Penuh hingga ke bibir
+
+Apabila mug penuh, garis memasuki air **tepat di bibir mug** dan bergerak pada <InlineMath math="37°" /> hingga ke dasar.
+
+<BlockMath math="x_0=6.0\times0.75=4.5\text{ cm}" />
+
+Jalur dasar yang lebih dekat ke dinding dekat kekal terlindung di sebalik bibir mug.
+
+## Sudut dan sisi yang tertukar
+
+- Sudut <InlineMath math="53°" /> **ialah sudut garis di udara**, sebelum ia sampai ke air.
+- Kedalaman <InlineMath math="3.8\text{ cm}" /> menggunakan <InlineMath math="\sin r=0.60" /> sedangkan gerakan ke sisi memerlukan <InlineMath math="\tan r=0.75" />.
+- Jarak <InlineMath math="3.5\text{ cm}" /> mengukur titik yang sama dari dinding jauh, bukan dari dinding dekat.
+
+# Jawapan
+
+Di dalam air garis penglihatan bergerak pada **<InlineMath math="37°" /> dari garis tegak, cincin mula kelihatan pada kedalaman <InlineMath math="4.8\text{ cm}" />, dan apabila mug penuh titik terdekat yang kelihatan ialah <InlineMath math="4.5\text{ cm}" /> dari dinding dekat**.

@@ -1,43 +1,55 @@
-
-
 export const metadata = {
   title: "Vektor Dua Dimensi",
-  description: "Nyatakan vektor dua dimensi melalui komponennya, lalu hitung panjang dan vektor satuannya pada bidang koordinat.",
+  description:
+    "Nyatakan vektor dua dimensi melalui komponennya, lalu hitung panjang dan vektor satuannya pada bidang koordinat.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2025-04-11",
-  dateModified: "2026-11-08",
+  dateModified: "2026-12-03",
   subject: "Vektor dan Operasinya",
 };
 
-## Vektor pada Bidang Koordinat Kartesius
+## Sumbu Kartesius dan Basis
 
-Pada sistem koordinat Kartesius, setiap titik pada bidang dapat dinyatakan dengan pasangan bilangan <InlineMath math="(x, y)" />. Nilai <InlineMath math="x" /> menunjukkan posisi horizontal, sedangkan <InlineMath math="y" /> menunjukkan posisi vertikal. Titik asal koordinat adalah <InlineMath math="O(0, 0)" />.
+Pada sistem koordinat Kartesius, setiap titik di bidang dinyatakan oleh pasangan bilangan <InlineMath math="(x, y)" />, dengan <InlineMath math="x" /> sebagai posisi mendatar, <InlineMath math="y" /> sebagai posisi tegak, dan <InlineMath math="O(0, 0)" /> sebagai titik asal.
 
-Jika kita menggambar ruas garis berarah dari titik asal <InlineMath math="O" /> ke titik lain, misalnya <InlineMath math="Q(x, y)" />, kita memperoleh sebuah **vektor**. Vektor ini ditulis sebagai <InlineMath math="\overrightarrow{OQ}" />. **Besar** vektor adalah panjang ruas garisnya, sedangkan **arahnya** bergerak dari titik awal menuju ujung panah.
+Jika kamu menarik ruas berarah dari <InlineMath math="O" /> menuju titik <InlineMath math="Q(x, y)" />, kamu membentuk **vektor** <InlineMath math="\overrightarrow{OQ}" />. **Besar** vektor adalah panjang ruasnya, sedangkan **arah** mengarah dari pangkal ke ujung panah.
 
-Dua **vektor satuan** menyatakan arah kedua sumbu koordinat. Setiap vektor satuan memiliki panjang <InlineMath math="1 \text{ satuan}" />.
+Dua **vektor satuan** sepanjang <InlineMath math="1 \text{ satuan}" /> menetapkan arah positif kedua sumbu:
 
-- <InlineMath math="\mathbf{i}" /> adalah vektor satuan searah sumbu <InlineMath math="x" /> positif (horizontal).
-- <InlineMath math="\mathbf{j}" /> adalah vektor satuan searah sumbu <InlineMath math="y" /> positif (vertikal).
+- <InlineMath math="\mathbf{i}" /> adalah vektor satuan mendatar searah sumbu <InlineMath math="x" /> positif.
+- <InlineMath math="\mathbf{j}" /> adalah vektor satuan tegak searah sumbu <InlineMath math="y" /> positif.
 
-Vektor <InlineMath math="\overrightarrow{OQ}" /> dapat dinyatakan sebagai kombinasi dari pergerakan horizontal sejauh <InlineMath math="x" /> dan pergerakan vertikal sejauh <InlineMath math="y" />. Dalam bentuk vektor satuan, kita tulis:
+Setiap vektor bidang dapat ditulis sebagai gabungan langkah mendatar <InlineMath math="x" /> dan langkah tegak <InlineMath math="y" />:
 
 <BlockMath math="\overrightarrow{OQ} = x\mathbf{i} + y\mathbf{j}" />
 
-## Komponen dan Panjang Vektor
+> Setiap panah di bidang datar dapat dipecah menjadi satu langkah mendatar dan satu langkah tegak yang saling tegak lurus, sehingga posisi dan panjangnya langsung terbaca dari dua bilangan saja.
 
-Nilai <InlineMath math="x" /> dan <InlineMath math="y" /> pada vektor <InlineMath math="\overrightarrow{OQ} = x\mathbf{i} + y\mathbf{j}" /> disebut **komponen** vektor.
+## Komponen dan Panjang Bidang
 
-- <InlineMath math="x" /> adalah **komponen skalar horizontal**. Proyeksi vektor yang bersesuaian pada sumbu <InlineMath math="x" /> adalah <InlineMath math="x\mathbf{i}" />.
-- <InlineMath math="y" /> adalah **komponen skalar vertikal**. Proyeksi vektor yang bersesuaian pada sumbu <InlineMath math="y" /> adalah <InlineMath math="y\mathbf{j}" />.
+Dua bilangan di depan basis <InlineMath math="\mathbf{i}" /> dan <InlineMath math="\mathbf{j}" /> menyimpan seluruh informasi arah dan **panjang panah**. Di bawah ini kamu melihat cara memproyeksikan vektor ke kedua sumbu lalu menangani komponen yang bernilai negatif.
 
-Vektor yang memiliki dua komponen seperti ini disebut **vektor berdimensi dua**.
+### Proyeksi dan Pythagoras
 
-**Panjang** atau **besar** vektor <InlineMath math="\overrightarrow{OQ}" />, ditulis sebagai <InlineMath math="|\overrightarrow{OQ}|" />, adalah jarak dari titik asal <InlineMath math="O" /> ke titik ujung <InlineMath math="Q" />. Jika <InlineMath math="Q(x,y)" /> adalah titik ujung dan <InlineMath math="R(x,0)" /> adalah proyeksi <InlineMath math="Q" /> pada sumbu <InlineMath math="x" />, segitiga siku-siku <InlineMath math="ORQ" /> memberikan besar vektor <Highlight>melalui teorema Pythagoras</Highlight>:
+Nilai <InlineMath math="x" /> dan <InlineMath math="y" /> pada <InlineMath math="\overrightarrow{OQ}" /> disebut **komponen skalar** vektor dua dimensi:
+
+- <InlineMath math="x" /> adalah **komponen mendatar** dengan proyeksi vektor <InlineMath math="x\mathbf{i}" /> pada sumbu <InlineMath math="x" />.
+- <InlineMath math="y" /> adalah **komponen tegak** dengan proyeksi vektor <InlineMath math="y\mathbf{j}" /> pada sumbu <InlineMath math="y" />.
+
+Panjang atau besar <InlineMath math="|\overrightarrow{OQ}|" /> adalah jarak dari <InlineMath math="O" /> ke <InlineMath math="Q(x, y)" />. Dengan <InlineMath math="R(x, 0)" /> sebagai proyeksi <InlineMath math="Q" /> pada sumbu <InlineMath math="x" />, segitiga siku-siku <InlineMath math="ORQ" /> memberi panjangnya <Highlight>melalui teorema Pythagoras</Highlight>:
 
 <BlockMath math="|\overrightarrow{OQ}| = \sqrt{x^2 + y^2}" />
 
-Komponen bisa bernilai negatif. Pada <InlineMath math="\overrightarrow{OR} = -3\mathbf{i} + 2\mathbf{j}" /> komponen mendatarnya mengarah ke kiri, searah <InlineMath math="-\mathbf{i}" />, dan komponen tegaknya mengarah ke atas. Panjangnya memakai kuadrat, jadi tanda tidak mengubahnya: <InlineMath math="|\overrightarrow{OR}| = \sqrt{(-3)^2 + 2^2} = \sqrt{13}" />.
+### Arah Sumbu Negatif
+
+Komponen vektor bebas bernilai negatif saat arahnya menuju kiri atau bawah. Ambil vektor ruang bidang <InlineMath math="\overrightarrow{OR}" /> dengan komponen mendatar negatif dan tegak positif:
+
+<MathContainer>
+  <BlockMath math="\overrightarrow{OR} = -3\mathbf{i} + 2\mathbf{j}" />
+  <BlockMath math="|\overrightarrow{OR}| = \sqrt{(-3)^2 + 2^2} = \sqrt{9 + 4} = \sqrt{13}" />
+</MathContainer>
+
+Komponen <InlineMath math="-3\mathbf{i}" /> mengarah ke kiri sepanjang sumbu negatif, namun **pengkuadratan dalam rumus panjang** memastikan besar vektor tetap positif.
 
 <MathVisual
   title={<>Vektor dengan komponen negatif</>}
@@ -68,9 +80,11 @@ Komponen bisa bernilai negatif. Pada <InlineMath math="\overrightarrow{OR} = -3\
   }}
 />
 
-## Visualisasi Vektor Dua Dimensi
+Panah <InlineMath math="\overrightarrow{OR}" /> miring masuk ke kuadran kedua, sementara kedua kaki segitiga sepanjang <InlineMath math="3" /> dan <InlineMath math="2" /> membentuk sisi miring tepat <InlineMath math="\sqrt{13}" />.
 
-Visualisasi berikut menghubungkan vektor, komponen-komponennya, dan besarnya pada bidang Kartesius:
+## Membaca Proyeksi pada Bidang
+
+Diagram berikut menghubungkan vektor bidang menuju <InlineMath math="Q(4, 3)" /> dengan kedua proyeksi sumbu dan panjangnya secara langsung.
 
 <MathVisual
   title={<><InlineMath math="\overrightarrow{OQ} = 4\mathbf{i} + 3\mathbf{j}" /> dan komponennya</>}
@@ -101,27 +115,27 @@ Visualisasi berikut menghubungkan vektor, komponen-komponennya, dan besarnya pad
   }}
 />
 
-Vektor berada pada bidang <InlineMath math="xy" />, sehingga komponen <InlineMath math="z" />-nya bernilai <InlineMath math="0" />.
+Seluruh panah berada rata di bidang <InlineMath math="xy" /> sehingga komponen <InlineMath math="z" /> bernilai <InlineMath math="0" />. Kamu dapat membaca tiga bagian segitiga komponen secara berurutan:
 
-Pada visualisasi di atas:
+- Panah utama <InlineMath math="\overrightarrow{OQ}" /> berangkat dari <InlineMath math="O(0, 0)" /> dan berakhir di <InlineMath math="Q(4, 3)" />.
+- Komponen mendatar adalah proyeksi pada sumbu <InlineMath math="x" />, yaitu <InlineMath math="4\mathbf{i}" />.
+- Komponen tegak adalah proyeksi pada sumbu <InlineMath math="y" />, yaitu <InlineMath math="3\mathbf{j}" />.
 
-- Vektor <InlineMath math="\overrightarrow{OQ}" /> (oranye) memiliki titik awal <InlineMath math="O(0,0)" /> dan titik akhir <InlineMath math="Q(4,3)" />
-- Komponen-<InlineMath math="x" /> (tosca) adalah proyeksi vektor <InlineMath math="\overrightarrow{OQ}" /> pada sumbu-<InlineMath math="x" />, yaitu <InlineMath math="4\mathbf{i}" />
-- Komponen-<InlineMath math="y" /> (kuning) adalah proyeksi vektor <InlineMath math="\overrightarrow{OQ}" /> pada sumbu-<InlineMath math="y" />, yaitu <InlineMath math="3\mathbf{j}" />
-
-Kita hitung **panjang vektor** dari kedua komponen yang tampak pada diagram:
+Dari dua kaki segitiga siku-siku ini, kamu langsung menghitung **panjang vektor**:
 
 <BlockMath math="\begin{aligned}|\overrightarrow{OQ}|&amp;=\sqrt{4^2+3^2}\\&amp;=\sqrt{16+9}\\&amp;=5\end{aligned}" />
 
-Untuk memperoleh **panjang satu**, bagi setiap komponen dengan panjang vektor. Arah tetap sama karena pembaginya positif:
+## Menormalkan ke Panjang Satu
+
+Untuk memperoleh vektor satuan dengan **panjang tepat satu** tanpa mengubah arah panah, bagi setiap komponen dengan panjang vektor <InlineMath math="5" />. Arah tidak berbalik karena pembaginya positif:
 
 <BlockMath math="\hat{u}=\frac{\overrightarrow{OQ}}{|\overrightarrow{OQ}|}=\frac{4\mathbf{i}+3\mathbf{j}}{5}=\frac45\mathbf{i}+\frac35\mathbf{j}" />
 
-Kedua komponen baru membentuk rasio yang sama dengan komponen semula. Kita periksa panjang vektor satuan dengan Pythagoras:
+Kedua komponen baru mempertahankan perbandingan empat banding tiga yang sama seperti vektor aslinya. Periksa panjang <InlineMath math="\hat{u}" /> kembali dengan teorema Pythagoras:
 
 <BlockMath math="|\hat{u}|=\sqrt{\left(\frac45\right)^2+\left(\frac35\right)^2}=\sqrt{\frac{16}{25}+\frac9{25}}=\sqrt1=1" />
 
-Membagi dengan <InlineMath math="5" /> mengecilkan <InlineMath math="\overrightarrow{OQ}" /> menjadi panjang <InlineMath math="1" /> tanpa memutarnya. Vektor satuan <InlineMath math="\hat{u} = \tfrac45\mathbf{i} + \tfrac35\mathbf{j}" /> berakhir pada lingkaran berjari-jari <InlineMath math="1" />, pada sinar yang sama dari <InlineMath math="O" /> seperti <InlineMath math="Q(4, 3)" />.
+Membagi dengan <InlineMath math="5" /> menyusutkan panah <InlineMath math="\overrightarrow{OQ}" /> sampai ujung <InlineMath math="\hat{u}" /> menyentuh lingkaran berjari-jari <InlineMath math="1" /> tepat di sinar yang sama menuju <InlineMath math="Q(4, 3)" />.
 
 <MathVisual
   title={<>Vektor satuan <InlineMath math="\hat{u}" /> searah <InlineMath math="\overrightarrow{OQ}" /></>}
@@ -147,3 +161,5 @@ Membagi dengan <InlineMath math="5" /> mengecilkan <InlineMath math="\overrighta
     ],
   }}
 />
+
+Panah hijau <InlineMath math="\hat{u}" /> menempel persis di atas garis panah <InlineMath math="\overrightarrow{OQ}" /> dan berhenti tepat di tepi lingkaran satuan, mengonfirmasi bahwa arahnya sama persis dengan panjang satu.

@@ -97,9 +97,11 @@ Setiap putaran `for item in [3, 8, 1, 6]` memanggil `next()` sekali dan memberi 
   chartConfig={{ value: { label: "Total berjalan", colors: { light: ["var(--chart-5)"], dark: ["var(--chart-5)"] } } }}
 />
 
+Loop `for` tidak membaca seluruh urutan sekaligus, melainkan menarik satu item tiap putaran lewat `next()` sampai sumbernya habis.
+
 ## Operator Keanggotaan
 
-Operator `in` dan `not in` memeriksa apakah suatu objek **memuat nilai tertentu**. Cara pemeriksaannya bergantung pada tipe objek tersebut: list menelusuri elemennya, dictionary mencari pada daftar kunci, dan string mencari potongan teks.
+Operator `in` dan `not in` memeriksa apakah suatu objek **memuat nilai tertentu**. Cara pemeriksaannya bergantung pada tipe objeknya: list menelusuri elemennya, dictionary mencari pada daftar kunci, dan string mencari potongan teks.
 
 ### Penggunaan Operator in dan not in
 
@@ -176,11 +178,11 @@ Pemeriksaan terakhir hanya menunjukkan dua penanda. Cara itu belum cukup untuk m
 
 ## Fungsi any dan all
 
-Built-in `any()` dan `all()` menerima iterable lalu menguji truthiness setiap item, yaitu apakah Python menganggap item tersebut benar atau salah dalam konteks Boolean. Kedua fungsi <Highlight>berhenti segera setelah return value dapat ditentukan</Highlight>, sehingga ekspresi generator dapat menghindari pembuatan list perantara yang tidak diperlukan.
+Built-in `any()` dan `all()` menerima iterable lalu menguji truthiness setiap item, yaitu apakah Python menganggap item itu benar atau salah dalam konteks Boolean. Kedua fungsi <Highlight>berhenti segera setelah return value dapat ditentukan</Highlight>, sehingga ekspresi generator dapat menghindari pembuatan list perantara yang tidak diperlukan.
 
 ### Fungsi Any
 
-`any()` mengembalikan `True` setelah menemukan **item pertama yang dianggap benar**. Return value menjadi `False` jika semua item dianggap salah atau iterable tersebut kosong.
+`any()` mengembalikan `True` setelah menemukan **item pertama yang dianggap benar**. Return value menjadi `False` jika semua item dianggap salah atau iterable itu kosong.
 
 <CodeBlock
   data={[
@@ -215,7 +217,7 @@ if any(numbers):
 
 ### Fungsi All
 
-`all()` mengembalikan `False` setelah menemukan **item pertama yang dianggap salah**. Jika iterasi selesai tanpa item tersebut, return value menjadi `True`. Pada iterable kosong, tidak ada item yang melanggar kondisi sehingga `all()` juga mengembalikan `True`.
+`all()` mengembalikan `False` setelah menemukan **item pertama yang dianggap salah**. Jika iterasi selesai tanpa item semacam itu, return value menjadi `True`. Pada iterable kosong, tidak ada item yang melanggar kondisi sehingga `all()` juga mengembalikan `True`.
 
 <CodeBlock
   data={[
@@ -275,7 +277,7 @@ Periksa daftar `[3, 8, 1, 6]` terhadap syarat `v > 5`. Dua titik magenta, <Inlin
     ],
   }}
   labels={{
-    "limit": "v > 5",
+    limit: <InlineMath math="v > 5" />,
     "value-a": "3",
     "value-b": "8",
     "value-c": "1",
@@ -283,13 +285,15 @@ Periksa daftar `[3, 8, 1, 6]` terhadap syarat `v > 5`. Dua titik magenta, <Inlin
   }}
 />
 
+Begitu `any()` menyentuh angka `8`, pemeriksaan berhenti dengan hasil `True`, sedangkan `all()` langsung berhenti dengan `False` pada angka pertama `3`.
+
 ## Positional Unpacking
 
 Dalam pemanggilan fungsi, asterisk di depan iterable (`*`) mengembangkannya menjadi **argumen posisi**. Jumlah argumen yang dihasilkan tetap harus sesuai dengan yang diterima fungsi.
 
 ### Pemanggilan Tanpa Unpacking
 
-Jika `coordinates` diberikan langsung kepada fungsi, **seluruh list diterima sebagai satu argumen**. Padahal, `math.hypot()` mengharapkan setiap koordinat sebagai argumen tersendiri. Mengakses setiap indeks secara manual dapat bekerja untuk jumlah koordinat yang tetap, tetapi pemanggil harus mengulang cara data tersebut disusun.
+Jika `coordinates` diberikan langsung kepada fungsi, **seluruh list diterima sebagai satu argumen**. Padahal, `math.hypot()` mengharapkan setiap koordinat sebagai argumen tersendiri. Mengakses setiap indeks secara manual dapat bekerja untuk jumlah koordinat yang tetap, tetapi pemanggil harus mengulang cara data ini disusun.
 
 <CodeBlock
   data={[
@@ -433,3 +437,7 @@ Nama berbintang mengambil semua elemen yang tidak diambil nama lain, dan selalu 
     "tail": <code>last</code>,
   }}
 />
+
+Pola bintang menjaga kode tetap fleksibel saat panjang urutan berubah, karena nama tetap mengambil posisi yang pasti sementara target berbintang menyerap seluruh sisanya.
+
+> Protokol iterable menyatukan loop `for`, pengujian `any()` dan `all()`, hingga unpacking bintang. Begitu sebuah objek mendukung iterasi, seluruh alat Python itu langsung bekerja padanya.

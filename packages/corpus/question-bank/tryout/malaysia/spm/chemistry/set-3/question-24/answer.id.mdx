@@ -1,8 +1,68 @@
-# Katode menentukan jumlah elektron, anode menentukan akibatnya
+# Diketahui
 
-Di kedua sel, <InlineMath math="1{,}08 \div 108 = 0{,}010" /> mol perak mengendap, dan <InlineMath math="\text{Ag}^+ + e^- \rightarrow \text{Ag}" /> memakai satu elektron per atom: <InlineMath math="0{,}010" /> mol elektron.
+Dua sel terpisah masing-masing berisi <InlineMath math="100\text{ cm}^3" /> larutan perak nitrat <InlineMath math="0{,}20\text{ mol dm}^{-3}" />. Sel X memakai **elektrode karbon**, dan sel Y memakai **elektrode perak**. Tiap sel dielektrolisis sampai **<InlineMath math="1{,}08\text{ g}" /> perak** mengendap di katodenya, dan volume larutan tidak berubah. Massa atom relatif perak <InlineMath math="108" />, dan satu mol gas menempati <InlineMath math="24\text{ dm}^3" /> pada keadaan ruang.
 
-**Sel X**: karbon inert, dan ion hidroksida atau air dilepaskan menggantikan ion nitrat: <InlineMath math="2\text{H}_2\text{O} \rightarrow \text{O}_2 + 4\text{H}^+ + 4e^-" />. Oksigen: <InlineMath math="0{,}010 \div 4 = 0{,}0025" /> mol, atau <InlineMath math="60\text{ cm}^3" />. Reaksi yang sama meninggalkan <InlineMath math="0{,}010" /> mol ion hidrogen dalam <InlineMath math="0{,}100\text{ dm}^3" />: <InlineMath math="0{,}10\text{ mol dm}^{-3}" />, pH <InlineMath math="1" />.
+# Ditanyakan
+
+Volume oksigen dan pH akhir di sel X, serta apa yang terjadi pada anode perak dan konsentrasi larutan di sel Y.
+
+# Penyelesaian
+
+Bayangkan dua tangki yang dikuras oleh keran yang sama. Satu tangki juga punya selang yang mengisi kembali persis sebanyak air yang keluar, sedangkan tangki lainnya tidak. Di kedua sel, katode menguras ion perak, tetapi **hanya anode perak yang mengisinya kembali**.
+
+> Anode karbon yang inert melepaskan muatan ion hidroksida dan meninggalkan ion hidrogen, sedangkan anode perak yang aktif larut dan mengganti setiap ion perak yang diambil katode.
+
+Jalankan kedua sel dari soal di lab bawah dengan <InlineMath math="0{,}010" /> mol elektron. Bandingkan hasil di tiap anode dan perubahan pH-nya.
+
+<ElectrolysisLab
+  title={<>Elektrolisis Larutan Perak Nitrat</>}
+  description={<>Sel X memakai elektrode karbon dan sel Y memakai elektrode perak, keduanya dalam larutan perak nitrat.</>}
+  cells={[{ electrode: "carbon", electrolyte: "silver-nitrate" }, { electrode: "silver", electrolyte: "silver-nitrate" }]}
+  electrons={0.01}
+  showProducts
+  labels={{
+    anode: "Anode",
+    atAnode: <>Di anode</>,
+    atCathode: <>Di katode</>,
+    battery: "Baterai",
+    cathode: "Katode",
+    cells: [<>Sel X: elektrode karbon</>, <>Sel Y: elektrode perak</>],
+    electrons: <>Elektron yang mengalir</>,
+    ph: <>pH elektrolit</>,
+    trends: { falls: <>turun</>, rises: <>naik</>, steady: <>tetap</> },
+    view: "Dua sel elektrolisis",
+  }}
+/>
+
+Perak melapisi kedua katode. Di X gas oksigen keluar di anode karbon dan pH turun, sedangkan di Y anode perak makin terkikis dan pH tetap.
+
+## Elektron dari perak yang mengendap
+
+Di tiap katode, **satu elektron mengubah satu ion perak menjadi satu atom perak**, jadi mol elektron sama dengan mol perak:
+
+<BlockMath math="\begin{aligned}
+n(\text{Ag})&=\frac{1{,}08}{108}=0{,}010\text{ mol}\\
+n(e^-)&=0{,}010\text{ mol}
+\end{aligned}" />
+
+## Oksigen dan asam di sel X
+
+Karbon bersifat inert, dan **ion hidroksida lebih mudah dilepaskan muatannya daripada ion nitrat**, jadi empat elektron keluar bersama tiap molekul oksigen:
+
+<BlockMath math="\begin{aligned}
+4\text{OH}^-&\rightarrow\text{O}_2+2\text{H}_2\text{O}+4e^-\\
+n(\text{O}_2)&=\frac{0{,}010}{4}=0{,}0025\text{ mol}\\
+V(\text{O}_2)&=0{,}0025\times24\,000=60\text{ cm}^3
+\end{aligned}" />
+
+Tiap ion hidroksida yang lepas meninggalkan pasangan ion hidrogennya dari air, jadi <InlineMath math="0{,}010" /> mol <InlineMath math="\text{H}^+" /> menumpuk dalam <InlineMath math="0{,}100\text{ dm}^3" /> larutan:
+
+<BlockMath math="\begin{aligned}
+[\text{H}^+]&=\frac{0{,}010}{0{,}100}=0{,}10\text{ mol dm}^{-3}\\
+\text{pH}&=-\log0{,}10=1
+\end{aligned}" />
+
+Bagan di bawah menyandingkan kedua anode untuk <InlineMath math="0{,}010" /> mol elektron yang sama. Ikuti tiap cabang sampai ke hasilnya.
 
 <Mermaid
   title={<>Satu Katode, Dua Anode yang Berbeda</>}
@@ -16,10 +76,18 @@ Di kedua sel, <InlineMath math="1{,}08 \div 108 = 0{,}010" /> mol perak mengenda
   `}
 />
 
-**Sel Y**: anode perak sendiri larut, <InlineMath math="\text{Ag} \rightarrow \text{Ag}^+ + e^-" />, kehilangan <InlineMath math="1{,}08" /> g. Tiap ion perak yang diambil di katode diganti di anode, jadi larutannya tetap <InlineMath math="0{,}20\text{ mol dm}^{-3}" />.
+Kedua cabang berangkat dari satu hitungan elektron. Bagan itu menulis anode karbon sebagai air yang menghasilkan oksigen dan ion hidrogen, yang sama saja dengan melepas muatan ion hidroksida dari air.
 
-# Kenapa pilihan lain salah
+## Anode perak di sel Y
 
-- <InlineMath math="120\text{ cm}^3" /> memberi tiap molekul oksigen dua elektron, padahal butuh **empat**.
-- Pelepasan air di anode menghasilkan ion hidrogen, jadi larutannya menjadi asam, **bukan basa**.
-- Di Y anode adalah tempat perak larut, jadi anodenya makin ringan, dan konsentrasi ion perak tidak berubah.
+Anode perak **larut dan tidak menghasilkan oksigen**, <InlineMath math="\text{Ag}\rightarrow\text{Ag}^++e^-" />, jadi anode kehilangan <InlineMath math="0{,}010" /> mol, yaitu <InlineMath math="1{,}08\text{ g}" />. Katode mengambil <InlineMath math="0{,}010" /> mol ion perak sementara anode menambah jumlah yang sama, jadi larutan tetap <InlineMath math="0{,}20\text{ mol dm}^{-3}" />.
+
+## Di mana kedua anode tertukar
+
+- <InlineMath math="120\text{ cm}^3" /> oksigen memberi tiap molekul oksigen dua elektron, padahal **pembentukan satu molekul oksigen melepas empat**.
+- pH <InlineMath math="13" /> menganggap ion hidroksida menumpuk, padahal anode justru membuangnya dan meninggalkan ion hidrogen, jadi larutan menjadi asam.
+- Anode perak yang bertambah massanya dalam larutan yang turun ke <InlineMath math="0{,}10\text{ mol dm}^{-3}" /> memperlakukan Y seperti sel inert, padahal anodenya larut dan mengisi kembali ion perak.
+
+# Jawaban
+
+Di sel X terbentuk **<InlineMath math="60\text{ cm}^3" /> oksigen** dan larutan turun ke **pH <InlineMath math="1" />**, sedangkan di sel Y anode perak **berkurang <InlineMath math="1{,}08\text{ g}" />** dan larutan **tetap <InlineMath math="0{,}20\text{ mol dm}^{-3}" />**.

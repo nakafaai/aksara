@@ -1,0 +1,127 @@
+# Given
+
+The adult is <InlineMath math="1.70\text{ m}" /> tall with eyes at <InlineMath math="1.60\text{ m}" />, and the flat mirror is **the shortest one that just shows the whole adult**. The child is <InlineMath math="1.10\text{ m}" /> tall with eyes at <InlineMath math="1.00\text{ m}" />, and the mirror is then **moved straight down by the least distance** that lets the child see their feet.
+
+# Asked
+
+How far the mirror moves down, the highest point of the adult's body the adult can then see, and the length of the shortest mirror that serves both people without being moved.
+
+# Solution
+
+Bounce a ball off a wall to a friend who stands as far from the wall as you do, and **it hits the wall halfway between you**. Light leaves a mirror at the angle it arrived, so the same halfway rule fixes where each edge of the mirror must be.
+
+> The ray from a point of the body to the eye meets the mirror halfway in height between that point and the eye, so a mirror edge shifted by some distance moves the visible point twice as far.
+
+## The halfway rule
+
+For the adult the top edge sits halfway between head and eyes, and **the bottom edge halfway between feet and eyes**. The child sees their feet only if the bottom edge is no higher than half the child's eye height.
+
+<BlockMath math="\begin{aligned}
+y_1&=\frac{1.70+1.60}{2}=1.65\text{ m},\qquad y_2=\frac{1.60}{2}=0.80\text{ m}\\
+\frac{1.00}{2}&=0.50\text{ m},\qquad 0.80-0.50=0.30\text{ m}
+\end{aligned}" />
+
+## What the adult loses at the top
+
+The top edge drops to <InlineMath math="1.35\text{ m}" />. Running the halfway rule backwards, **the visible point slides twice as far as the mirror**.
+
+<BlockMath math="h=2\times1.35-1.60=1.10\text{ m}" />
+
+The figure below shows the lowered mirror from the side. Follow the ray of the child to the bottom edge and the ray of the adult to the top edge.
+
+<MathVisual
+  title={<>The lowered mirror, seen from the side</>}
+  description={<>Heights in metres, the floor at the bottom. The child's ray hits the lower edge at <InlineMath math="0.50\text{ m}" /> and just reaches the child's feet. The adult's ray hits the top edge, now at <InlineMath math="1.35\text{ m}" />, and comes back to the adult's body <InlineMath math="1.10\text{ m}" /> above the floor.</>}
+  labels={{
+    mirror: <>mirror</>,
+    adult: <>adult</>,
+    child: <>child</>,
+    seen: <><InlineMath math="1.10\text{ m}" /></>,
+    edge: <><InlineMath math="0.50\text{ m}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -1.2, max: 2.6 }, y: { min: -0.3, max: 2.1 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "floor", kind: "segment", appearance: "reference", from: { x: 0, y: 0 }, to: { x: 2.2, y: 0 } },
+      { id: "wall", kind: "segment", appearance: "reference", from: { x: 0, y: 0 }, to: { x: 0, y: 2 } },
+      { id: "mirror", kind: "polygon", appearance: "secondary", vertices: [{ x: -0.06, y: 0.5 }, { x: 0, y: 0.5 }, { x: 0, y: 1.35 }, { x: -0.06, y: 1.35 }] },
+      { id: "adult", kind: "segment", appearance: "secondary", from: { x: 1.6, y: 0 }, to: { x: 1.6, y: 1.7 } },
+      { id: "child", kind: "segment", appearance: "secondary", from: { x: 0.9, y: 0 }, to: { x: 0.9, y: 1.1 } },
+      { id: "adult-ray", kind: "polyline", appearance: "highlight", vertices: [{ x: 1.6, y: 1.6 }, { x: 0, y: 1.35 }, { x: 1.6, y: 1.1 }] },
+      { id: "child-ray", kind: "polyline", appearance: "primary", vertices: [{ x: 0.9, y: 1 }, { x: 0, y: 0.5 }, { x: 0.9, y: 0 }] },
+      { id: "seen", kind: "point", appearance: "highlight", at: { x: 1.6, y: 1.1 } },
+      { id: "edge", kind: "segment", appearance: "construction", from: { x: -0.4, y: 0 }, to: { x: -0.4, y: 0.5 } },
+    ],
+    labels: [
+      { key: "mirror", objectId: "mirror", at: { x: -0.06, y: 0.95 }, placement: "left" },
+      { key: "adult", objectId: "adult", at: { x: 1.6, y: 1.7 }, placement: "above" },
+      { key: "child", objectId: "child", at: { x: 0.9, y: 1.1 }, placement: "above" },
+      { key: "seen", objectId: "seen", at: { x: 1.6, y: 1.1 }, placement: "right" },
+      { key: "edge", objectId: "edge", at: { x: -0.4, y: 0.25 }, placement: "left" },
+    ],
+  }}
+/>
+
+The child's ray just reaches the feet, while the adult's ray from the top edge comes back to the body only <InlineMath math="1.10\text{ m}" /> above the floor. **The adult loses the top <InlineMath math="0.60\text{ m}" />** of the body.
+
+## One mirror for two people
+
+Each person needs **their own strip of wall**, set by the halfway rule. A shared mirror must cover both strips.
+
+<BlockMath math="\begin{aligned}
+\text{adult}&:\ 0.80\text{ m to }1.65\text{ m},\qquad \text{child}:\ 0.50\text{ m to }\frac{1.10+1.00}{2}=1.05\text{ m}\\
+L&=1.65-0.50=1.15\text{ m}
+\end{aligned}" />
+
+The figure below sets the two strips side by side. Compare where each strip starts and ends.
+
+<MathVisual
+  title={<>One mirror that serves both</>}
+  description={<>Heights in metres. Each person's rays to their own head and feet mark the strip of wall that person needs. The adult's strip runs from <InlineMath math="0.80" /> to <InlineMath math="1.65\text{ m}" /> and the child's from <InlineMath math="0.50" /> to <InlineMath math="1.05\text{ m}" />, so a shared mirror must cover <InlineMath math="0.50" /> to <InlineMath math="1.65\text{ m}" />.</>}
+  labels={{
+    mirror: <>shared mirror</>,
+    adult: <>adult</>,
+    child: <>child</>,
+    high: <><InlineMath math="1.65\text{ m}" /></>,
+    low: <><InlineMath math="0.50\text{ m}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -1.2, max: 2.6 }, y: { min: -0.3, max: 2.1 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "floor", kind: "segment", appearance: "reference", from: { x: 0, y: 0 }, to: { x: 2.2, y: 0 } },
+      { id: "wall", kind: "segment", appearance: "reference", from: { x: 0, y: 0 }, to: { x: 0, y: 2 } },
+      { id: "mirror", kind: "polygon", appearance: "secondary", vertices: [{ x: -0.06, y: 0.5 }, { x: 0, y: 0.5 }, { x: 0, y: 1.65 }, { x: -0.06, y: 1.65 }] },
+      { id: "adult", kind: "segment", appearance: "secondary", from: { x: 1.6, y: 0 }, to: { x: 1.6, y: 1.7 } },
+      { id: "child", kind: "segment", appearance: "secondary", from: { x: 0.9, y: 0 }, to: { x: 0.9, y: 1.1 } },
+      { id: "adult-head", kind: "polyline", appearance: "highlight", vertices: [{ x: 1.6, y: 1.7 }, { x: 0, y: 1.65 }, { x: 1.6, y: 1.6 }] },
+      { id: "adult-feet", kind: "polyline", appearance: "highlight", vertices: [{ x: 1.6, y: 0 }, { x: 0, y: 0.8 }, { x: 1.6, y: 1.6 }] },
+      { id: "child-head", kind: "polyline", appearance: "primary", vertices: [{ x: 0.9, y: 1.1 }, { x: 0, y: 1.05 }, { x: 0.9, y: 1 }] },
+      { id: "child-feet", kind: "polyline", appearance: "primary", vertices: [{ x: 0.9, y: 0 }, { x: 0, y: 0.5 }, { x: 0.9, y: 1 }] },
+      { id: "high", kind: "point", appearance: "reference", at: { x: 0, y: 1.65 } },
+      { id: "low", kind: "point", appearance: "reference", at: { x: 0, y: 0.5 } },
+    ],
+    labels: [
+      { key: "mirror", objectId: "mirror", at: { x: -0.06, y: 1.1 }, placement: "left" },
+      { key: "adult", objectId: "adult", at: { x: 1.6, y: 1.7 }, placement: "above" },
+      { key: "child", objectId: "child", at: { x: 0.9, y: 1.1 }, placement: "above" },
+      { key: "high", objectId: "high", at: { x: 0, y: 1.65 }, placement: "above" },
+      { key: "low", objectId: "low", at: { x: 0, y: 0.5 }, placement: "below" },
+    ],
+  }}
+/>
+
+The strips start at different heights, so the shared mirror runs from the child's <InlineMath math="0.50\text{ m}" /> to the adult's <InlineMath math="1.65\text{ m}" />, and **it is <InlineMath math="1.15\text{ m}" /> long**.
+
+## Halves applied to the wrong things
+
+- The height <InlineMath math="1.40\text{ m}" /> **lowers the visible point only by the mirror's own <InlineMath math="0.30\text{ m}" />**, although it slides twice as far.
+- The length <InlineMath math="0.85\text{ m}" /> takes the half height of the adult, which leaves the child's feet out because the two strips start at different heights.
+- The move <InlineMath math="0.60\text{ m}" /> takes the whole gap between the two pairs of eyes, although the edge sits at half the eye height and needs only half that move.
+
+# Answer
+
+The mirror moves down **<InlineMath math="0.30\text{ m}" />, the adult can then see up to <InlineMath math="1.10\text{ m}" /> above the floor, and the shortest shared mirror is <InlineMath math="1.15\text{ m}" /> long**.

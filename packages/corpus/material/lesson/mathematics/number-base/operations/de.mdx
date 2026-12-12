@@ -1,0 +1,200 @@
+export const metadata = {
+  title: "Addieren und Subtrahieren in Zahlensystemen",
+  description:
+    "Addiere und subtrahiere direkt zur Basis zwei bis neun mit Übertrag und Entbündeln und finde die Basis, die eine Aufgabe versteckt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Zahlensysteme",
+};
+
+## Übertrag bei vollem Stab
+
+Du kannst direkt zur Basis <InlineMath math="b" /> addieren und subtrahieren, ohne vorher ins Zehnersystem umzurechnen. Es läuft wie die schriftliche Addition, die du kennst, nur die Grenze ändert sich: **Übertrag eine Eins nach links, sobald eine Spalte <InlineMath math="b" /> erreicht**, nicht zehn.
+
+Beim Subtrahieren ist eine Eins aus der linken Spalte <InlineMath math="b" /> wert. Verschieb unten die Basis <InlineMath math="b" /> und die Spaltensumme <InlineMath math="s" />, um zu sehen, wann eine Spalte <InlineMath math="1" /> überträgt und welche Ziffer stehen bleibt.
+
+<MathVisual
+  title={<>Wann eine Spalte zur Basis <InlineMath math="b" /> überträgt</>}
+  description={
+    <>
+      Nach rechts steht die Basis <InlineMath math="b" />, nach oben die
+      Spaltensumme <InlineMath math="s" />. Das schraffierte Band zeigt Summen
+      von <InlineMath math="b" /> bis <InlineMath math="2b - 1" />, bei denen
+      die Spalte <InlineMath math="1" /> nach links schickt.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 4, max: 10 }, y: { min: 0, max: 12 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "b", min: 5, max: 9, value: 5, step: 1, label: "base" },
+      { name: "s", min: 0, max: 9, value: 7, step: 1, label: "sum" },
+    ],
+    objects: [
+      { id: "carry-band", kind: "region", appearance: "construction", inequalities: ["y >= x", "y <= 2x - 1", "x >= 2"] },
+      { id: "threshold", kind: "function", appearance: "primary", formula: "x", domain: { min: 2, max: 10 } },
+      { id: "state", kind: "marker", appearance: "answer", x: "b", y: "s" },
+    ],
+    labels: [
+      { key: "threshold-label", objectId: "threshold", at: { x: 7, y: 7 }, placement: "below-right" },
+    ],
+    readouts: [
+      { key: "digit", formula: "s - b * floor(s / b)" },
+      { key: "carry", formula: "floor(s / b)" },
+    ],
+  }}
+  labels={{
+    base: <>Basis <InlineMath math="b" /></>,
+    sum: <>Spaltensumme <InlineMath math="s" /></>,
+    "threshold-label": <InlineMath math="s = b" />,
+    digit: <>Ziffer in dieser Spalte</>,
+    carry: <>Übertrag nach links</>,
+  }}
+/>
+
+Starte bei Basis <InlineMath math="5" /> mit der Spaltensumme <InlineMath math="7" />. Der Punkt liegt im schraffierten Übertragsband über <InlineMath math="s = b" />, also schickt die Spalte <InlineMath math="1" /> nach links und schreibt <InlineMath math="7 - 5 = 2" />.
+
+Schieb nun die Basis auf <InlineMath math="8" />, ohne die Summe zu ändern. Dieselbe <InlineMath math="7" /> rutscht unter <InlineMath math="s = b" />, also gibt es keinen Übertrag, und du schreibst direkt <InlineMath math="7" />. **Die Basis setzt genau die Grenze, ab der ein Übertrag beginnt**.
+
+> In jeder Basis schickt jeder Übertrag eine volle Gruppe nach links, und jedes Entbündeln zerlegt eine linke Gruppe in <InlineMath math="b" /> Einheiten.
+
+## Spaltenweise addieren
+
+Die schriftliche Addition wendet diese Übertragsregel auf jede Spalte an. Addier von rechts samt Übertrag aus der vorigen Spalte: Ist die Summe kleiner als <InlineMath math="b" />, schreib sie hin. Erreicht sie <InlineMath math="b" /> oder mehr, **schreibst du die Summe minus <InlineMath math="b" /> und überträgst <InlineMath math="1" />**.
+
+Bei zwei Zahlen ist der Übertrag nie größer als <InlineMath math="1" />, denn die größte mögliche Spaltensumme bleibt immer unter <InlineMath math="2b" />.
+
+<BlockMath math="(b - 1) + (b - 1) + 1 = 2b - 1" />
+
+### Überträge in Folge
+
+Rechne <InlineMath math="4675_8 + 2307_8" />. Alle Ziffern stehen zur Basis acht, die Grenze jeder Spalte ist also <InlineMath math="8" />. Die kleine Zeile oben hält den Übertrag fest, der in jede Spalte geht.
+
+<BlockMath math="\begin{array}{rcccc} & {\scriptstyle 1} & {\scriptstyle 1} & {\scriptstyle 1} & \\ & 4 & 6 & 7 & 5 \\ + & 2 & 3 & 0 & 7 \\ \hline & 7 & 2 & 0 & 4 \end{array}" />
+
+| Spalte | Spaltensumme | Zur Basis acht | Schreiben | Übertrag |
+| :--- | :--- | :--- | :--- | :--- |
+| Einer | <InlineMath math="5 + 7 = 12" /> | <InlineMath math="12 = 1 \cdot 8 + 4" /> | <InlineMath math="4" /> | <InlineMath math="1" /> |
+| Achter | <InlineMath math="7 + 0 + 1 = 8" /> | <InlineMath math="8 = 1 \cdot 8 + 0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| Spalte <InlineMath math="8^2" /> | <InlineMath math="6 + 3 + 1 = 10" /> | <InlineMath math="10 = 1 \cdot 8 + 2" /> | <InlineMath math="2" /> | <InlineMath math="1" /> |
+| Spalte <InlineMath math="8^3" /> | <InlineMath math="4 + 2 + 1 = 7" /> | <InlineMath math="7 < 8" /> | <InlineMath math="7" /> | <InlineMath math="0" /> |
+
+Schau auf die Achterspalte. Ohne Übertrag bräuchte <InlineMath math="7 + 0" /> keinen eigenen Übertrag. Der Übertrag aus den Einern macht sie genau <InlineMath math="8" />, sodass ein Übertrag **über zwei Stellen läuft** und <InlineMath math="7204_8" /> entsteht.
+
+Gewohnheiten aus dem Zehnersystem schleichen sich am ehesten in der Einerspalte ein. Bei der Summe <InlineMath math="12" /> liegt es nahe, <InlineMath math="2" /> zu schreiben, doch hier gilt die Grenze <InlineMath math="8" />, also schreibst du <InlineMath math="4" />.
+
+<BlockMath math="12 = 1 \cdot 8 + 4" />
+
+Ein schneller Test fängt diesen Fehler ab: **Jede Ziffer des Ergebnisses ist kleiner als die Basis**.
+
+### Probe im Zehnersystem
+
+Rechne alle drei Zahlen ins Zehnersystem um und prüf, ob die Summe passt.
+
+<BlockMath math="\begin{aligned} 4675_8 &= 4 \cdot 512 + 6 \cdot 64 + 7 \cdot 8 + 5 = 2{.}493 \\ 2307_8 &= 2 \cdot 512 + 3 \cdot 64 + 0 \cdot 8 + 7 = 1{.}223 \\ 7204_8 &= 7 \cdot 512 + 2 \cdot 64 + 0 \cdot 8 + 4 = 3{.}716 \end{aligned}" />
+
+Weil <InlineMath math="2{.}493 + 1{.}223 = 3{.}716" /> ist, **stimmt die Summe zur Basis acht**. Diese Probe fängt einen vergessenen Übertrag ab, denn ohne ihn fehlt dem Ergebnis ein ganzer Stellenwert.
+
+Probier eine Aufgabe zur Basis fünf, wo Überträge schnell kommen: Berechne <InlineMath math="2434_5 + 1213_5" />. Addier die Spalten von rechts mit der Grenze <InlineMath math="5" />.
+
+<BlockMath math="\begin{array}{rcccc} & {\scriptstyle 1} & {\scriptstyle 1} & {\scriptstyle 1} & \\ & 2 & 4 & 3 & 4 \\ + & 1 & 2 & 1 & 3 \\ \hline & 4 & 2 & 0 & 2 \end{array}" />
+
+Notier jede Spalte von rechts nach links und mach die Probe über das Zehnersystem.
+
+<BlockMath math="\begin{aligned} 4 + 3 &= 7 = 12_5 & &\text{(schreib } 2\text{, Übertrag } 1\text{)} \\ 3 + 1 + 1 &= 5 = 10_5 & &\text{(schreib } 0\text{, Übertrag } 1\text{)} \\ 4 + 2 + 1 &= 7 = 12_5 & &\text{(schreib } 2\text{, Übertrag } 1\text{)} \\ 2 + 1 + 1 &= 4 \end{aligned}" />
+
+Also ist **<InlineMath math="2434_5 + 1213_5 = 4202_5" />**. Im Zehnersystem passt es: <InlineMath math="369 + 183 = 552" />.
+
+<BlockMath math="4202_5 = 500 + 50 + 0 + 2 = 552" />
+
+## Entbündeln beim Subtrahieren
+
+Beim Subtrahieren läuft der Abakus andersherum. Ist die obere Ziffer einer Spalte kleiner als die untere, **nimmst du eine Perle vom linken Stab und tauschst sie gegen <InlineMath math="b" /> Perlen** in dieser Spalte. Rechne <InlineMath math="1302_5 - 244_5" />.
+
+<BlockMath math="\begin{array}{rcccc} & 1 & 3 & 0 & 2 \\ - & & 2 & 4 & 4 \\ \hline & 1 & 0 & 0 & 3 \end{array}" />
+
+Die Einerspalte verlangt <InlineMath math="2 - 4" />, also muss sie entbündeln. Der Fünferstab ist leer, darum kommt die Perle vom dritten Stab: <InlineMath math="3" /> wird zu <InlineMath math="2" />, der Fünferstab erhält fünf Perlen und gibt eine weiter. Es bleiben <InlineMath math="4" /> Fünfer und <InlineMath math="2 + 5 = 7" /> Einer.
+
+| Spalte | Nach dem Entbündeln | Subtraktion | Ergebnis |
+| :--- | :--- | :--- | :--- |
+| Einer | <InlineMath math="2 + 5 = 7" /> | <InlineMath math="7 - 4" /> | <InlineMath math="3" /> |
+| Fünfer | <InlineMath math="0 + 5 - 1 = 4" /> | <InlineMath math="4 - 4" /> | <InlineMath math="0" /> |
+| Spalte <InlineMath math="5^2" /> | <InlineMath math="3 - 1 = 2" /> | <InlineMath math="2 - 2" /> | <InlineMath math="0" /> |
+| Spalte <InlineMath math="5^3" /> | <InlineMath math="1" /> | <InlineMath math="1 - 0" /> | <InlineMath math="1" /> |
+
+Also ist <InlineMath math="1302_5 - 244_5 = 1003_5" />. Prüf durch Zurückaddieren von <InlineMath math="1003_5 + 244_5" /> zur Basis fünf und über das Zehnersystem.
+
+<BlockMath math="\begin{aligned} 1003_5 + 244_5 &= 1302_5 \\ 202 - 74 &= 128 = 1003_5 \end{aligned}" />
+
+Zwei Fehler tauchen hier oft auf. Zählt das Entbündeln als zehn, werden die Einer <InlineMath math="12 - 4 = 8" />, eine Ziffer, die es zur Basis fünf nicht gibt: **Entbündeln bringt immer <InlineMath math="b" />**.
+
+Verkleinerst du die abgebende Ziffer nicht, entsteht <InlineMath math="1103_5" /> (<InlineMath math="153" /> statt <InlineMath math="128" />). Zurückaddieren fängt beide Fehler gleichzeitig ab.
+
+Jetzt eine Subtraktion mit zweimal Entbündeln zur Basis acht: Berechne <InlineMath math="5032_8 - 1647_8" />. Subtrahier die Spalten von rechts, und jedes Entbündeln bringt <InlineMath math="8" />.
+
+<BlockMath math="\begin{array}{rcccc} & 5 & 0 & 3 & 2 \\ - & 1 & 6 & 4 & 7 \\ \hline & 3 & 1 & 6 & 3 \end{array}" />
+
+Bei den Einern ist <InlineMath math="2 < 7" />, also holst du eine Perle aus der Achterspalte, sodass dort <InlineMath math="2" /> bleibt. Weil <InlineMath math="2 < 4" /> und die Spalte <InlineMath math="8^2" /> leer ist, holst du eine Perle aus <InlineMath math="8^3" />: <InlineMath math="5" /> wird zu <InlineMath math="4" /> und in <InlineMath math="8^2" /> bleiben <InlineMath math="7" />.
+
+<BlockMath math="\begin{aligned} 2 + 8 - 7 &= 3 & &\text{(Einer)} \\ 2 + 8 - 4 &= 6 & &\text{(Achter)} \\ 7 - 6 &= 1 & &\text{(Spalte } 8^2\text{)} \\ 4 - 1 &= 3 & &\text{(Spalte } 8^3\text{)} \end{aligned}" />
+
+Also ist **<InlineMath math="5032_8 - 1647_8 = 3163_8" />**. Probe über das Zehnersystem: <InlineMath math="2{.}586 - 935 = 1{.}651" />.
+
+<BlockMath math="3163_8 = 1{.}536 + 64 + 48 + 3 = 1{.}651" />
+
+## Die versteckte Basis finden
+
+Manchmal nennt eine Aufgabe die Basis nicht und du sollst sie finden. Schreib die Zahl in ausführlicher Schreibweise mit dem Buchstaben <InlineMath math="b" /> als Basis und lös die Gleichung. Nimm <InlineMath math="123_b = 38" />.
+
+<BlockMath math="\begin{aligned} 1 \cdot b^2 + 2 \cdot b + 3 &= 38 \\ b^2 + 2b - 35 &= 0 \\ (b + 7)(b - 5) &= 0 \end{aligned}" />
+
+Lös diese quadratische Gleichung durch [Faktorisieren einer quadratischen Gleichung](/de/faecher/mathematik/quadratische-funktionen/faktorisieren-quadratischer-gleichungen) und du erhältst <InlineMath math="b = -7" /> und <InlineMath math="b = 5" />. **Eine Basis ist eine ganze Zahl größer als die größte Ziffer** (hier <InlineMath math="3" />), also ist <InlineMath math="b = 5" />.
+
+<MathVisual
+  title={<>Zwei Lösungen, eine Basis</>}
+  description={
+    <>
+      Die Kurve zeigt <InlineMath math="b^2 + 2b - 35" />, und gültige Basen
+      liegen nur im schraffierten Bereich rechts der gestrichelten Linie{" "}
+      <InlineMath math="b = 3" />. Verschieb <InlineMath math="b" /> und lies
+      den Wert von <InlineMath math="123_b" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -8.5, max: 6.5 }, y: { min: -42, max: 20 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [{ name: "b", min: 4, max: 6, value: 4, step: 1, label: "b" }],
+    objects: [
+      { id: "valid", kind: "region", appearance: "construction", inequalities: ["x > 3"] },
+      { id: "curve", kind: "function", appearance: "primary", formula: "x^2 + 2x - 35" },
+      { id: "rejected", kind: "point", appearance: "warning", at: { x: -7, y: 0 } },
+      { id: "root", kind: "point", appearance: "answer", at: { x: 5, y: 0 } },
+      { id: "now", kind: "marker", appearance: "highlight", x: "b", y: "b^2 + 2b - 35" },
+    ],
+    labels: [
+      { key: "rejected", objectId: "rejected", at: { x: -7, y: 0 }, placement: "above" },
+      { key: "root", objectId: "root", at: { x: 5, y: 0 }, placement: "above-left" },
+    ],
+    readouts: [{ key: "value", formula: "b^2 + 2b + 3" }],
+  }}
+  labels={{
+    b: <>Basis <InlineMath math="b" /></>,
+    rejected: <InlineMath math="b = -7" />,
+    root: <InlineMath math="b = 5" />,
+    value: <>Wert von <InlineMath math="123_b" /></>,
+  }}
+/>
+
+Verschieb <InlineMath math="b" /> von <InlineMath math="4" /> auf <InlineMath math="6" />. Der Wert von <InlineMath math="123_b" /> springt von <InlineMath math="27" /> auf <InlineMath math="38" /> und <InlineMath math="51" />, und der Punkt berührt die Achse genau bei <InlineMath math="38" />. Die Lösung <InlineMath math="-7" /> liegt außerhalb des schraffierten Bereichs und fällt weg.
+
+Bevor du eine Lösung als Basis nimmst, **vergleichst du sie mit der größten Ziffer**. Eine versteckte Basis kann auch in einer Summe wie <InlineMath math="45_b + 36_b = 103_b" /> stecken. Schreib jede Zahl in ausführlicher Schreibweise mit der Basis <InlineMath math="b" />.
+
+<BlockMath math="\begin{aligned} (4b + 5) + (3b + 6) &= b^2 + 0 \cdot b + 3 \\ 7b + 11 &= b^2 + 3 \\ b^2 - 7b - 8 &= 0 \\ (b - 8)(b + 1) &= 0 \end{aligned}" />
+
+Die Lösungen sind <InlineMath math="b = 8" /> und <InlineMath math="b = -1" />. Die Basis muss größer sein als die größte Ziffer <InlineMath math="6" />, also ist <InlineMath math="b = 8" />. Prüf durch direktes Addieren zur Basis acht.
+
+<BlockMath math="\begin{aligned} 5 + 6 &= 11 = 13_8 & &\text{(schreib } 3\text{, Übertrag } 1\text{)} \\ 4 + 3 + 1 &= 8 = 10_8 \end{aligned}" />
+
+Heraus kommt <InlineMath math="103_8" />, genau die rechte Seite.

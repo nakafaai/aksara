@@ -11,7 +11,7 @@ export const metadata = {
 
 Untuk <InlineMath math="A\in\mathbb{R}^{n\times n}" />, empat pernyataan berikut setara antara satu sama lain:
 
-1. Wujud asas ortonormal bagi <InlineMath math="\mathbb{R}^n" /> yang terdiri daripada vektor eigen <InlineMath math="A" />.
+1. Ruang <InlineMath math="\mathbb{R}^n" /> mempunyai asas ortonormal yang terbina sepenuhnya daripada vektor eigen nyata bagi <InlineMath math="A" />.
 2. Matriks itu normal dan polinomial cirinya <InlineMath math="\chi_A(t)" /> terfaktor sepenuhnya kepada faktor linear atas <InlineMath math="\mathbb{R}" />.
 3. Wujud matriks ortogon nyata <InlineMath math="Q" /> dan matriks pepenjuru nyata <InlineMath math="\Lambda" /> dengan keadaan <InlineMath math="A=Q\Lambda Q^T" />.
 4. Matriks itu simetri: <InlineMath math="A^T=A" />.
@@ -20,6 +20,8 @@ Kesetaraan ini menerangkan kenapa ada syarat tambahan berbanding [matriks normal
 
 Bukti ini menghubungkan keempat-empat pernyataan secara terus. Vektor dalam asas eigen ortonormal terus menjadi lajur <InlineMath math="Q" />. Daripada <InlineMath math="A=Q\Lambda Q^T" /> dengan <InlineMath math="\Lambda" /> pepenjuru nyata, kita peroleh <InlineMath math="A^T=A" />. Sebaliknya, teorem spektrum nyata menjamin setiap matriks simetri nyata boleh dipepenjurukan secara ortogon. Akhir sekali, jika matriks normal nyata hanya mempunyai nilai eigen nyata, pempenjuruan uniter kompleksnya memenuhi <InlineMath math="A^H=A" />. Oleh sebab <InlineMath math="A" /> nyata, syarat ini sebenarnya ialah <InlineMath math="A^T=A" />.
 
+> Atas nombor nyata, sifat normal sahaja belum cukup untuk membina paksi eigen yang berserenjang: putaran ialah matriks normal tetapi memutarkan setiap vektor bukan sifar keluar dari garisnya. Simetri nyata ialah syarat yang mengekalkan nilai eigen serta asas eigen ortogon di dalam <InlineMath math="\mathbb{R}^n" />.
+
 | Kelas matriks | Medan | Bentuk spektrum yang terjamin |
 | --- | --- | --- |
 | Normal kompleks | <InlineMath math="\mathbb{C}" /> | Pempenjuruan uniter. Nilai eigen mungkin kompleks |
@@ -27,7 +29,11 @@ Bukti ini menghubungkan keempat-empat pernyataan secara terus. Vektor dalam asas
 | Simetri nyata | <InlineMath math="\mathbb{R}" /> | Pempenjuruan ortogon dengan nilai eigen nyata |
 | Ortogon nyata | <InlineMath math="\mathbb{R}" /> | Secara umum, bentuk spektrumnya mengandungi blok putaran nyata. Bentuk pepenjuru nyata wujud hanya apabila semua nilai eigen nyata |
 
-Matriks simetri <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> ialah matriks normal, dengan nilai eigen nyata <InlineMath math="3" /> dan <InlineMath math="-1" /> serta vektor eigen ortonormal <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. Matriks ini memetakan bulatan unit kepada elips yang paksinya terletak sepanjang vektor eigen itu.
+Ambil satu matriks simetri nyata dengan unsur luar pepenjuru bukan sifar:
+
+<BlockMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" />
+
+Oleh sebab simetri, <InlineMath math="A" /> ialah matriks normal dengan nilai eigen nyata <InlineMath math="3" /> dan <InlineMath math="-1" /> serta vektor eigen ortonormal <InlineMath math="\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="\tfrac1{\sqrt2}(1,-1)" />. Matriks ini memetakan bulatan unit kepada elips yang paksinya terletak sepanjang vektor eigen itu.
 
 <MathVisual
   title={<><InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> memetakan bulatan unit kepada elips</>}
@@ -45,13 +51,19 @@ Matriks simetri <InlineMath math="A=\begin{pmatrix}1&2\\2&1\end{pmatrix}" /> ial
   }}
 />
 
+Perhatikan sudut tegak tempat segmen hijau kebiruan dan segmen jingga bersilang. Pasangan paksi yang berserenjang ini ialah tanda geometri bagi simetri nyata: bulatan unit diregangkan sebanyak <InlineMath math="|3|=3" /> sepanjang satu paksi eigen dan dipantulkan dengan faktor <InlineMath math="|-1|=1" /> sepanjang paksi yang berserenjang dengannya.
+
 ## Matriks Normal tanpa Asas Eigen Nyata
 
 Ambil putaran dengan sudut <InlineMath math="\alpha" /> yang bukan gandaan integer bagi <InlineMath math="\pi" />:
 
 <BlockMath math="R_\alpha=\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}" />
 
-Matriks ini ortogon, jadi <InlineMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" /> dan oleh itu ia normal. Polinomial cirinya ialah
+Matriks ini ortogon, jadi ia kalis tukar tertib dengan transposnya dan bersifat normal:
+
+<BlockMath math="R_\alpha^TR_\alpha=I=R_\alpha R_\alpha^T" />
+
+Polinomial cirinya ialah
 
 <MathContainer>
 <BlockMath math="\chi_{R_\alpha}(t)=(t-\cos\alpha)^2+\sin^2\alpha" />
@@ -97,6 +109,8 @@ Apabila <InlineMath math="\alpha=\pi/2" />, vektor hijau kebiruan <InlineMath ma
   }}
 />
 
+Apabila kamu menggerakkan <InlineMath math="\alpha" />, vektor jingga berpusing di sepanjang bulatan kelabu sambil mengekalkan panjang asalnya. Ia hanya sejajar semula dengan garis hijau kebiruan bagi <InlineMath math="v" /> pada <InlineMath math="\alpha=0" /> dan <InlineMath math="\alpha=\pi" />, mengesahkan bahawa sudut lain tidak meninggalkan arah tak berubah nyata.
+
 ## Matriks yang Boleh Dipepenjurukan tetapi Tidak Normal
 
 Cuba pula matriks ini atas <InlineMath math="\mathbb{R}" />:
@@ -130,7 +144,14 @@ Pendaraban secara terus juga menunjukkan bahawa <InlineMath math="A" /> tidak no
 
 Contoh ini memisahkan dua idea tadi: pempenjuruan biasa membenarkan sebarang matriks vektor eigen <InlineMath math="S" /> yang boleh disongsangkan, manakala <Highlight>pempenjuruan ortogon memerlukan asas eigen ortonormal</Highlight>, dan oleh itu matriksnya mesti simetri nyata.
 
-Matriks <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> mempunyai nilai eigen berbeza <InlineMath math="1" /> dan <InlineMath math="2" />, jadi ia boleh dipepenjurukan, dan vektor eigennya ialah <InlineMath math="(1,0)" /> dan <InlineMath math="(1,1)" />. Kedua-dua vektor itu bertemu pada sudut <InlineMath math="45^\circ" />, bukan <InlineMath math="90^\circ" />: <InlineMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix}" /> berbeza daripada <InlineMath math="AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />, jadi <InlineMath math="A" /> tidak normal dan tiada asas eigen ortonormal.
+Lihat satu lagi matriks segi tiga atas dengan nilai eigen berbeza <InlineMath math="1" /> dan <InlineMath math="2" />:
+
+<MathContainer>
+<BlockMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" />
+<BlockMath math="A^TA=\begin{pmatrix}1&1\\1&5\end{pmatrix},\qquad AA^T=\begin{pmatrix}2&2\\2&4\end{pmatrix}" />
+</MathContainer>
+
+Vektor eigennya <InlineMath math="(1,0)" /> dan <InlineMath math="(1,1)" /> membolehkan <InlineMath math="A" /> dipepenjurukan, namun kedua-duanya bertemu pada sudut <InlineMath math="45^\circ" />, bukan <InlineMath math="90^\circ" />. Oleh sebab <InlineMath math="A^TA \neq AA^T" />, <InlineMath math="A" /> tidak normal dan tiada asas eigen ortonormal.
 
 <MathVisual
   title={<>Vektor eigen bagi <InlineMath math="\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> membentuk sudut <InlineMath math="45^\circ" /></>}
@@ -148,3 +169,5 @@ Matriks <InlineMath math="A=\begin{pmatrix}1&1\\0&2\end{pmatrix}" /> mempunyai n
     ],
   }}
 />
+
+Lihat lengkok kuning ambar <InlineMath math="45^\circ" /> di antara dua garis eigen itu. Pempenjuruan biasa hanya memerlukan bilangan garis tak berubah yang cukup dan tak bersandar linear untuk merentangi satah, manakala simetri nyata memaksa garis eigen itu bertemu pada sudut tegak.

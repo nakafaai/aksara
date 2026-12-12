@@ -1,26 +1,70 @@
-# Der billigste Sack ist nicht der billigste Stickstoff
+# Gegeben
 
-Der Stickstoffanteil jeder Formel bestimmt, wie viel vom Sack nützt. **Je zwei Stickstoffatome pro Formeleinheit, aber sehr verschiedene Massen**, also trägt der leichte Harnstoff am meisten. Der Preis geteilt durch den Stickstoff gibt die Kosten eines Kilogramms Stickstoff.
+Ein Triebwerk verbrennt Hydrazin mit Distickstofftetroxid, <InlineMath math="2\text{N}_2\text{H}_4+\text{N}_2\text{O}_4\rightarrow3\text{N}_2+4\text{H}_2\text{O}" />, **bis ein Reaktant aufgebraucht ist**.
 
-<Chart
-  title={<>Kosten eines Kilogramms Stickstoff</>}
-  description={<>Harnstoff <InlineMath math="\text{RM}{.}5{,}14" />, Ammoniumnitrat <InlineMath math="\text{RM}{.}5{,}43" />, Ammoniumsulfat <InlineMath math="\text{RM}{.}5{,}66" />.</>}
-  bars="apart"
-  categories={["Harnstoff", "Ammoniumnitrat", "Ammoniumsulfat"]}
-  series={[
-    { label: "Kosten", mark: "bar", values: [5.14, 5.43, 5.66] },
-  ]}
-  valueLabel="Kosten (RM pro kg N)"
-/>
+- Tanks: **<InlineMath math="6{,}40\text{ kg}" /> Hydrazin und <InlineMath math="8{,}28\text{ kg}" /> Distickstofftetroxid**.
+- Relative Atommassen: <InlineMath math="\text{H}=1" />, <InlineMath math="\text{N}=14" />, <InlineMath math="\text{O}=16" />.
+- Molares Volumen bei Raumbedingungen: <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Gesucht
+
+Welcher Reaktant zuerst aufgebraucht ist, welche Masse des anderen übrig bleibt und welches Volumen Stickstoff bei Raumbedingungen entsteht.
+
+# Lösung
+
+Stell dir vor, du machst Sandwiches, die je zwei Scheiben Brot und eine Scheibe Käse brauchen. Ein schwerer Käseblock sagt dir nicht, ob Käse oder Brot zuerst ausgeht, denn **Sandwiches zählen Scheiben, keine Kilogramm**. Das Triebwerk zählt genauso Moleküle.
+
+> Den limitierenden Reaktanten findest du, indem du Stoffmengen mit dem Verhältnis der Gleichung vergleichst, nie durch einen Vergleich der Massen.
+
+## Stoffmengen aus jedem Tank
+
+Rechne **beide Massen zuerst in Stoffmengen um** und prüfe dann das Tetroxid am Verhältnis zwei zu eins:
 
 <BlockMath math="\begin{aligned}
-\text{Harnstoff}&:\ \tfrac{28}{60}\times50=23{,}3\text{ kg N},\ \tfrac{120}{23{,}3}=5{,}14\text{ RM pro kg}\\
-\text{NH}_4\text{NO}_3&:\ \tfrac{28}{80}\times50=17{,}5\text{ kg N},\ \tfrac{95}{17{,}5}=5{,}43\text{ RM pro kg}\\
-(\text{NH}_4)_2\text{SO}_4&:\ \tfrac{28}{132}\times50=10{,}6\text{ kg N},\ \tfrac{60}{10{,}6}=5{,}66\text{ RM pro kg}
+n(\text{N}_2\text{H}_4)&=\frac{6400}{32}=200\text{ mol}\\
+n(\text{N}_2\text{O}_4)&=\frac{8280}{92}=90{,}0\text{ mol}\\
+n(\text{N}_2\text{H}_4)_\text{benötigt}&=2\times90{,}0=180\text{ mol}<200\text{ mol}
 \end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Das Flussdiagramm unten verfolgt beide Tanks in die Reaktion. Such den Tank, dessen Pfeil in einem Kasten für den Rest endet.
 
-- <InlineMath math="10{,}6\text{ kg}" /> nimmt den billigsten Sack, doch sein Stickstoff ist pro Kilogramm am teuersten.
-- <InlineMath math="8{,}75\text{ kg}" /> zählt nur den Ammonium-Stickstoff. **Auch das Nitration trägt ein Stickstoffatom**.
-- <InlineMath math="11{,}7\text{ kg}" /> zählt einen Stickstoff im Harnstoff, obwohl <InlineMath math="\text{CO(NH}_2)_2" /> zwei hat.
+<Mermaid
+  title={<>Zwei Tanks, eine Grenze</>}
+  description={<>Mol aus jedem Tank, das Verhältnis, das den begrenzenden bestimmt, und der Stickstoff, der entsteht.</>}
+  chart={`
+    flowchart LR
+      N0["6,40 kg N₂H₄: 200 mol"]
+      N1["8,28 kg N₂O₄: 90,0 mol"]
+      N2["90,0 mol N₂O₄ verbrauchen 180 mol N₂H₄"]
+      N3["N₂H₄ übrig: 20,0 mol, 0,640 kg"]
+      N4["N₂ gebildet: 270 mol, 6,48 m³"]
+      N0 --> N2
+      N1 --> N2
+      N2 --> N3
+      N2 --> N4
+  `}
+/>
+
+Das Tetroxid ist aufgebraucht, nachdem <InlineMath math="180\text{ mol}" /> Hydrazin verbrannt sind, also **bleiben <InlineMath math="20{,}0\text{ mol}" /> Hydrazin im Tank**.
+
+## Übriges Hydrazin und gebildeter Stickstoff
+
+**Das Tetroxid legt jede Produktmenge fest**, weil es zuerst ausgeht:
+
+<BlockMath math="\begin{aligned}
+m(\text{N}_2\text{H}_4)_\text{übrig}&=(200-180)\times32=640\text{ g}=0{,}640\text{ kg}\\
+n(\text{N}_2)&=3\times90{,}0=270\text{ mol}\\
+V(\text{N}_2)&=270\times24=6480\text{ dm}^3=6{,}48\text{ m}^3
+\end{aligned}" />
+
+Beide Tanks liefern Stickstoffatome ins Produkt, <InlineMath math="360\text{ mol}" /> aus dem Hydrazin und <InlineMath math="180\text{ mol}" /> aus dem Tetroxid. Zusammen sind das <InlineMath math="540\text{ mol}" /> Atome in <InlineMath math="270\text{ mol}" /> Stickstoffmolekülen, was das Volumen bestätigt.
+
+## Wo die Tankmassen täuschen
+
+- Hydrazin als zuerst verbrauchter Stoff mit <InlineMath math="7{,}20\text{ m}^3" /> vertraut den Massen, doch **<InlineMath math="8{,}28\text{ kg}" /> Tetroxid sind nur <InlineMath math="90{,}0\text{ mol}" />**.
+- <InlineMath math="3{,}52\text{ kg}" /> übriges Hydrazin paart die Reaktanten eins zu eins und übersieht die zwei Hydrazinmoleküle, die jedes Tetroxidmolekül braucht.
+- <InlineMath math="2{,}16\text{ m}^3" /> gibt jedem Tetroxidmolekül **nur ein Stickstoffmolekül statt drei**.
+
+# Antwort
+
+**Distickstofftetroxid** ist zuerst aufgebraucht, es bleiben **<InlineMath math="0{,}640\text{ kg}" /> Hydrazin** übrig, und es entstehen **<InlineMath math="6{,}48\text{ m}^3" /> Stickstoff** bei Raumbedingungen.

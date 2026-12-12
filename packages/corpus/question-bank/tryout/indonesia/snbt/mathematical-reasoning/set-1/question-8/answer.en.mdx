@@ -1,20 +1,35 @@
+# Given
+
+A parcel is sent to the **Outside Java zone** (<InlineMath math="\text{Rp}5{,}000.00" /> admin fee, <InlineMath math="\text{Rp}30{,}000.00" /> first kilogram, <InlineMath math="\text{Rp}20{,}000.00" /> per extra kilogram) in a **<InlineMath math="56\times40\times30\text{ cm}" />** box for a total shipping fee of **<InlineMath math="\text{Rp}235{,}000.00" />**.
+
+# Asked
+
+All possible actual weights of the parcel that produce a shipping fee of <InlineMath math="\text{Rp}235{,}000.00" />.
+
+# Solution
+
+> Once a box's volume weight already sits inside the target billed-weight band, the lower bound on actual weight disappears because any lighter parcel is billed on volume weight anyway.
+
 This time the cost is known and the actual weight is what you're after, so **run the courier rules backwards**: from the cost to the billed weight, from the billed weight to the starting weight, then from the starting weight to the actual weight, keeping an eye on the volume weight.
 
-# The billed weight from the cost
+## The billed weight from the cost
 
-For the Outside Java zone, the cost at billed weight <InlineMath math="w" /> is <InlineMath math="5{,}000+30{,}000+20{,}000(w-1)=20{,}000w+15{,}000" /> rupiah. **The admin fee has to come off too** before you divide by the rate.
+For the Outside Java zone, write the cost formula in billed weight <InlineMath math="w" /> and set it equal to <InlineMath math="235{,}000" />. **The admin fee has to come off too** before you divide by the rate.
 
 <BlockMath math="\begin{aligned}
+5{,}000+30{,}000+20{,}000(w-1) &= 20{,}000w+15{,}000\\
 20{,}000w+15{,}000 &= 235{,}000\\
 20{,}000w &= 220{,}000\\
 w &= 11
 \end{aligned}" />
 
-# The starting weights that give this billed weight
+## The starting weights that give this billed weight
 
-A billed weight of <InlineMath math="11\text{ kg}" /> comes from two possibilities. A starting weight above <InlineMath math="10.3\text{ kg}" /> up to <InlineMath math="11\text{ kg}" /> rounds up to <InlineMath math="11\text{ kg}" />. A starting weight above <InlineMath math="11\text{ kg}" /> up to <InlineMath math="11.3\text{ kg}" /> has its excess dropped, so it stays at <InlineMath math="11\text{ kg}" />. So **the starting weight must be more than** <InlineMath math="10.3\text{ kg}" /> **and at most** <InlineMath math="11.3\text{ kg}" />.
+A billed weight of <InlineMath math="11\text{ kg}" /> comes from two possibilities. A starting weight above <InlineMath math="10.3\text{ kg}" /> up to <InlineMath math="11\text{ kg}" /> rounds up to <InlineMath math="11\text{ kg}" />.
 
-# The role of the volume weight
+A starting weight above <InlineMath math="11\text{ kg}" /> up to <InlineMath math="11.3\text{ kg}" /> has its excess dropped, so it stays at <InlineMath math="11\text{ kg}" />. So **the starting weight must be more than** <InlineMath math="10.3\text{ kg}" /> **and at most** <InlineMath math="11.3\text{ kg}" />.
+
+## The role of the volume weight
 
 The box's volume weight is
 
@@ -57,15 +72,19 @@ The figure below puts both cases together. The horizontal axis is the actual wei
   }}
 />
 
-# Checking the answer
+Because the flat segment at <InlineMath math="11.2" /> never drops to the lower line at <InlineMath math="10.3" />, only the exit point at <InlineMath math="11.3\text{ kg}" /> caps the parcel's actual weight.
+
+## Checking the answer
 
 A parcel with an actual weight of <InlineMath math="2\text{ kg}" /> has a starting weight of <InlineMath math="11.2\text{ kg}" />, a billed weight of <InlineMath math="11\text{ kg}" />, and a cost of <InlineMath math="\text{Rp}235{,}000" />. A <InlineMath math="11.3\text{ kg}" /> parcel is also billed at <InlineMath math="11\text{ kg}" />. A <InlineMath math="11.4\text{ kg}" /> parcel is already billed at <InlineMath math="12\text{ kg}" /> and **costs more**, namely <InlineMath math="\text{Rp}255{,}000" />.
 
-# The wrong options
+## The wrong options
 
 - More than <InlineMath math="10\text{ kg}" /> and at most <InlineMath math="11\text{ kg}" /> uses plain rounding up and forgets the volume weight.
 - More than <InlineMath math="10.3\text{ kg}" /> and at most <InlineMath math="11.3\text{ kg}" /> uses the rounding rule correctly but **forgets the volume weight**, which bills even a light parcel at <InlineMath math="11\text{ kg}" />.
 - At most <InlineMath math="11.2\text{ kg}" /> forgets that an actual weight a little above the volume weight, up to <InlineMath math="11.3\text{ kg}" />, still rounds to <InlineMath math="11\text{ kg}" />.
 - More than <InlineMath math="11.2\text{ kg}" /> and at most <InlineMath math="11.3\text{ kg}" /> assumes the actual weight has to be the billed one, but the volume weight can be billed too.
 
-So the parcel's actual weight can be anything, as long as it's at most <InlineMath math="11.3\text{ kg}" />.
+# Answer
+
+**The parcel's actual weight can be any positive value as long as it is at most <InlineMath math="11.3\text{ kg}" />**.

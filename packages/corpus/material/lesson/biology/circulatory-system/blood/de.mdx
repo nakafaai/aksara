@@ -1,0 +1,98 @@
+export const metadata = {
+  title: "Blut und Blutgruppen",
+  description:
+    "Benenne die Bestandteile des Blutes, verfolge die Gerinnung bis zum Wundverschluss, bestimme ABO und Rhesus auf der Platte und finde passende Spender.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Stofftransport bei Mensch und Tier",
+};
+
+## Plasma und Blutzellen
+
+Stell dir eine Stadt mit einem Liefernetz vor, das nie stillsteht. Dein **Blutkreislauf** arbeitet genauso: Das Herz pumpt **Blut** durch Gefäße, damit Sauerstoff und Nährstoffe jede Zelle erreichen und Kohlenstoffdioxid und Harnstoff abtransportiert werden. Blut ist eine Flüssigkeit, das **Plasma**, in der Zellen schwimmen.
+
+Wie das Herz dieses Blut pumpt, steht bei [Herz und Kreislauf](/de/faecher/biologie/blutkreislauf/herz-und-kreislauf), die Gefäße, die es tragen, bei [Blutgefäße und Lymphe](/de/faecher/biologie/blutkreislauf/blutgefaesse-und-lymphe). Plasma macht rund <InlineMath math="55\ \%" /> des Blutes aus, der Rest sind Zellen und Zellbruchstücke:
+
+| Bestandteil | Bau | Aufgabe |
+| :--- | :--- | :--- |
+| Rote Blutkörperchen | Bikonkave Scheiben ohne Zellkern | Tragen Sauerstoff mit Hämoglobin |
+| Weiße Blutkörperchen | Mit Zellkern, größer als rote | Bekämpfen Erreger durch Phagozytose und Antikörper |
+| Blutplättchen | Kleine Zellbruchstücke | Starten die Blutgerinnung |
+| Plasma | Hellgelbe Flüssigkeit, rund <InlineMath math="90\ \%" /> Wasser | Transportiert gelöste Stoffe und Wärme |
+
+Ein **rotes Blutkörperchen** hat keinen Zellkern und ist eine auf beiden Seiten eingedellte Scheibe. So bleibt mehr Platz für Hämoglobin, und die große Oberfläche lässt Sauerstoff schnell hineindiffundieren. Weiße Blutkörperchen sind größer, aber viel seltener, und Blutplättchen sind nur kleine Zellbruchstücke.
+
+## Wie sich Wunden schließen
+
+Wird ein Gefäß verletzt, muss die Blutung stoppen, bevor zu viel Blut verloren geht, doch in gesunden Gefäßen darf Blut nie gerinnen. Die **Blutgerinnung** löst das mit einer Kette von Schritten, die nur an einer Wunde beginnt:
+
+| Schritt | Was passiert |
+| :--- | :--- |
+| Plättchen reagieren | Blutplättchen haften an der verletzten Wand und setzen Thromboplastin frei |
+| Thrombin entsteht | Thromboplastin wandelt mit Calciumionen und Vitamin K Prothrombin in Thrombin um |
+| Fibrin entsteht | Thrombin wandelt lösliches Fibrinogen in unlösliche Fibrinfäden um |
+| Gerinnsel schließt | Das Fibrinnetz fängt rote Blutkörperchen ein und verschließt die Wunde |
+
+Jeder Schritt ermöglicht den nächsten, ein einziger fehlender Faktor stoppt also die ganze Kette. Menschen mit **Hämophilie** fehlt ein Gerinnungsfaktor, und schon ein kleiner Schnitt kann lange bluten. Zu wenig Vitamin K verlangsamt die Gerinnung auf dieselbe Weise.
+
+## ABO und Rhesusfaktor
+
+Rote Blutkörperchen tragen Merkmale auf ihrer Oberfläche, die **Antigene**, und das Plasma enthält **Antikörper**, die fremde Antigene angreifen. Das ABO-System unterscheidet mit den Antigenen A und B vier Blutgruppen, und das Rhesussystem fügt ein drittes Merkmal hinzu.
+
+### Antigene der Blutgruppen
+
+Dein Plasma enthält nie den Antikörper, der zu deinem eigenen Antigen passt, sonst würden deine roten Blutkörperchen verklumpen. Lies jede Zeile von links nach rechts:
+
+| Gruppe | Antigen | Antikörper | Kann empfangen von |
+| :--- | :--- | :--- | :--- |
+| A | A | Anti-B | A, O |
+| B | B | Anti-A | B, O |
+| AB | A und B | Keine | A, B, AB, O |
+| O | Keines | Anti-A und Anti-B | Nur O |
+
+Treffen rote Blutkörperchen eines Spenders auf einen passenden Antikörper, **agglutinieren** sie, sie verkleben zu Klumpen, die kleine Gefäße verstopfen können. Gruppe O hat weder Antigen A noch B und passt deshalb zu jeder Gruppe, Gruppe AB hat weder Anti-A noch Anti-B und kann von jeder Gruppe empfangen.
+
+### Der Rhesusfaktor
+
+Ein weiteres Merkmal, das **Rhesusantigen** oder Antigen D, sitzt auf den roten Blutkörperchen rhesuspositiver Menschen. Rhesusnegativen fehlt es, und sie bilden Anti-D-Antikörper erst, wenn ihr Blut auf rhesuspositive Zellen trifft, etwa nach einer Transfusion oder der Geburt eines rhesuspositiven Babys.
+
+### Blutgruppe bestimmen
+
+Im Schulversuch werden Blutstropfen auf einer weißen Platte mit drei Testseren gemischt: Anti-A, Anti-B und Anti-D. Wähle unten jede Probe und beobachte, in welchen Mulden es verklumpt.
+
+<BloodTypingLab
+  title={<>Blutgruppentest auf der Porzellanplatte</>}
+  description={
+    <>
+      Drei Blutproben werden mit Anti-A-, Anti-B- und Anti-D-Serum gemischt und
+      eine Minute später auf Verklumpung geprüft.
+    </>
+  }
+  labels={{
+    clumped: <>Verklumpt</>,
+    group: <>Blutgruppe</>,
+    groups: { A: <>A</>, AB: <>AB</>, B: <>B</>, O: <>O</> },
+    sample: "Probe",
+    sera: { a: <>Anti-A</>, b: <>Anti-B</>, d: <>Anti-D</> },
+    smooth: <>Glatt ohne Klumpen</>,
+    time: <>Zeit nach dem Mischen</>,
+    view: "Weiße Porzellanplatte mit Bluttropfen und Antiseren",
+  }}
+  samples={[
+    { group: "A", name: "Ali", rhesus: "positive" },
+    { group: "O", name: "Mei", rhesus: "negative" },
+    { group: "AB", name: "Ravi", rhesus: "positive" },
+  ]}
+/>
+
+Meis Blut bleibt in allen drei Mulden glatt, es trägt also weder Antigen A noch B noch D und ist O negativ. Ravis Blut verklumpt in allen drei und ist AB positiv. **Ein Klumpen zeigt, dass das Antigen da ist**, also ist Alis Probe, die nur mit Anti-A und Anti-D verklumpt, A positiv.
+
+> Bluttropfen verklumpen genau dort, wo das Antiserum auf das passende Antigen der roten Blutkörperchen trifft, und zeigen ABO- sowie Rhesusgruppe direkt an.
+
+## Spender und Empfänger
+
+Vor einer Transfusion prüft man die roten Blutkörperchen des Spenders gegen das Plasma des Patienten. Ein Patient mit Gruppe B trägt Anti-A, er kann also sicher **Gruppe B oder O** erhalten, aber nie A oder AB.
+
+Probier noch einen Fall. Ein Patient mit A negativ trägt Anti-B, und ein rhesusnegativer Patient sollte keine rhesuspositiven Zellen bekommen. Sichere Spender sind deshalb **A negativ und O negativ**.
+
+Kliniken machen trotzdem vor jeder Konserve eine Kreuzprobe und mischen einen Tropfen Spenderzellen mit dem Plasma des Patienten, denn auch seltenere Blutgruppensysteme können Reaktionen auslösen.

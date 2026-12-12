@@ -1,6 +1,18 @@
-You're looking for the largest width of two walls that <InlineMath math="4" /> patterned rolls still cover. The plan: count the strips that <InlineMath math="4" /> rolls give, split them between the two walls, then turn that into a width. The key is that **the leftover of one roll can't be joined to the leftover of another**.
+# Given
 
-# The strips from four rolls
+Mr. Hadi has **<InlineMath math="4" /> rolls of patterned wallpaper** (<InlineMath math="50\text{ cm}\times1{,}000\text{ cm}" /> per roll, cuts rounded up to multiples of <InlineMath math="64\text{ cm}" /> after adding <InlineMath math="10\text{ cm}" />) for **two equally wide walls** standing **<InlineMath math="240\text{ cm}" /> high** with no doors or windows, and integer width in cm.
+
+# Asked
+
+The greatest width (in cm) of each wall that the four rolls can cover.
+
+# Solution
+
+> Leftover ends from separate rolls can never be stitched into another full strip, so count whole strips per roll first before splitting them evenly between the two walls.
+
+Find how many complete strips <InlineMath math="4" /> rolls supply, divide them equally between the two walls, and translate that count into **the maximum coverable wall width** using <InlineMath math="50\text{ cm}" /> strips.
+
+## The strips from four rolls
 
 The cut for a wall <InlineMath math="240\text{ cm}" /> high is <InlineMath math="240+10=250\text{ cm}" />, which rounds up to a multiple of <InlineMath math="64" /> as <InlineMath math="256\text{ cm}" />. One roll gives <InlineMath math="3" /> strips, because <InlineMath math="3\cdot256=768" /> fits and <InlineMath math="4\cdot256=1{,}024" /> doesn't.
 
@@ -8,7 +20,7 @@ The cut for a wall <InlineMath math="240\text{ cm}" /> high is <InlineMath math=
 
 Each roll has <InlineMath math="232\text{ cm}" /> left, shorter than one cut, so **the four leftovers don't make a thirteenth strip**.
 
-# The width of each wall
+## The width of each wall
 
 Two walls of equal width get <InlineMath math="12:2=6" /> strips each. Each wall is counted on its own, so a wall <InlineMath math="w\text{ cm}" /> wide needs <InlineMath math="w:50" /> strips, rounded up. Six strips cover at most <InlineMath math="6\cdot50=300\text{ cm}" />, and **a wall <InlineMath math="301\text{ cm}" /> wide already needs a seventh strip**.
 
@@ -26,7 +38,9 @@ The chart below counts the strips one wall needs for a range of widths. **The ba
   valueLabel="Strips"
 />
 
-# The tempting wrong options
+The step pattern on the chart confirms the sharp cutoff: required strips stay flat on the <InlineMath math="6" />-strip budget line up to <InlineMath math="300\text{ cm}" />, then jump past the limit as soon as the width exceeds <InlineMath math="300\text{ cm}" />.
+
+## The tempting wrong options
 
 Every other option treats the wallpaper **more freely than the rules allow**.
 
@@ -35,4 +49,6 @@ Every other option treats the wallpaper **more freely than the rules allow**.
 - <InlineMath math="400\text{ cm}" /> comes from forgetting the pattern rounding, so that a roll seems to give <InlineMath math="4" /> strips.
 - <InlineMath math="416\text{ cm}" /> comes from dividing the area of four rolls by the area of the two walls.
 
-So the largest width of each wall is <InlineMath math="300\text{ cm}" />.
+# Answer
+
+The maximum possible width for each of Mr. Hadi's walls is **<InlineMath math="300\text{ cm}" />**.

@@ -1,0 +1,177 @@
+export const metadata = {
+  title: "Hukum Kedua Termodinamik dan Enjin Haba",
+  description:
+    "Kira perubahan entropi, kecekapan enjin haba, had Carnot dan prestasi peti sejuk, kemudian kaitkan kecekapan loji janakuasa dengan pemanasan iklim.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Termodinamik",
+};
+
+## Arah Aliran Haba
+
+**Hukum kedua termodinamik** menyatakan bahawa haba mengalir dengan sendirinya hanya dari objek panas ke objek sejuk. Akibatnya, tiada enjin yang bekerja dalam kitaran boleh menukar semua haba yang diserapnya kepada kerja. Enjin terbaik yang mungkin, enjin Carnot, bekerja antara suhu panas <InlineMath math="T_h" /> dan suhu sejuk <InlineMath math="T_c" />, kedua-duanya dalam kelvin, dengan kecekapan:
+
+<BlockMath math="\eta_{\text{Carnot}} = 1 - \frac{T_c}{T_h}" />
+
+Dalam makmal peleburan ais di bawah nanti, kamu melihat air suam dan ais mencapai satu suhu bersama, aliran sehala yang dikunci oleh hukum kedua.
+
+Hukum pertama hanya mengira jumlah tenaga, bukan arahnya. Celup sudu sejuk ke dalam sup panas, dan sudu itu menjadi hangat manakala sup menyejuk sedikit. Sudu itu tidak pernah menjadi makin sejuk sambil memanaskan sup, walaupun tenaga tetap terabadi dalam kedua-dua arah. Hukum kedua memilih arahnya, dan biasanya dinyatakan dalam dua bentuk yang setara:
+
+- Pernyataan Clausius: tiada enjin yang bekerja dalam kitaran boleh mempunyai pemindahan haba dari objek sejuk ke objek panas sebagai satu-satunya hasil.
+- Pernyataan Kelvin-Planck: tiada enjin yang bekerja dalam kitaran boleh menukar semua haba daripada satu sumber kepada kerja tanpa membebaskan sebahagiannya ke tempat yang lebih sejuk.
+
+Proses semula jadi seperti sudu yang menjadi hangat ialah **proses tak berbalik**: proses itu tidak boleh diterbalikkan tanpa bantuan dari luar. Proses berbalik ialah had unggul yang berlaku sangat perlahan, sehingga arahnya boleh diterbalikkan pada setiap langkah.
+
+## Entropi dan Tenaga Tersebar
+
+Arah proses boleh dikira dengan satu kuantiti baharu, **entropi** <InlineMath math="S" />. Apabila haba <InlineMath math="Q" /> masuk ke dalam objek yang suhunya <InlineMath math="T" /> hampir tidak berubah, entropi objek itu bertambah sebanyak:
+
+<BlockMath math="\Delta S = \frac{Q}{T}" />
+
+Haba yang keluar memberi <InlineMath math="Q" /> negatif, jadi entropinya berkurang. Dalam bahasa entropi, hukum kedua menyatakan bahawa dalam sistem terpencil, **jumlah entropi tidak pernah berkurang**. Proses tak berbalik menaikkannya, dan proses berbalik mengekalkannya.
+
+Contohnya, haba <InlineMath math="600\text{ J}" /> mengalir dari objek besar bersuhu <InlineMath math="400\text{ K}" /> ke objek besar bersuhu <InlineMath math="300\text{ K}" />.
+
+<MathContainer>
+<BlockMath math="\Delta S_{\text{panas}} = \frac{-600}{400} = -1.5\text{ J/K}" />
+<BlockMath math="\Delta S_{\text{sejuk}} = \frac{+600}{300} = +2\text{ J/K}" />
+<BlockMath math="\Delta S_{\text{jumlah}} = -1.5 + 2 = +0.5\text{ J/K}" />
+</MathContainer>
+
+Jumlahnya positif, jadi aliran ini berlaku dengan sendirinya. Jika arahnya diterbalikkan, jumlahnya menjadi <InlineMath math="-0.5\text{ J/K}" />, dan hukum kedua melarangnya. Perhatikan juga maksudnya: haba yang sama menambah lebih banyak entropi pada objek yang lebih sejuk. Apabila haba sudah tersebar ke tempat yang lebih sejuk, **tenaganya lebih sukar digunakan** untuk melakukan kerja.
+
+Perhatikan aliran sehala itu dalam cawan berpenebat di bawah, apabila <InlineMath math="50\text{ g}" /> ais pada <InlineMath math="0^\circ\text{C}" /> dijatuhkan ke dalam <InlineMath math="200\text{ g}" /> air suam pada <InlineMath math="50^\circ\text{C}" />.
+
+<IceMeltingLab
+  title={<>Aliran Haba Sehala Semasa Ais Melebur</>}
+  description={
+    <>
+      Tekan Main untuk melihat <InlineMath math="50\text{ g}" /> ais pada{" "}
+      <InlineMath math="0^\circ\text{C}" /> melebur dalam{" "}
+      <InlineMath math="200\text{ g}" /> air suam pada{" "}
+      <InlineMath math="50^\circ\text{C}" /> dalam cawan berpenebat hingga
+      kedua-duanya mencapai satu suhu.
+    </>
+  }
+  iceMass={50}
+  waterMass={200}
+  waterTemperature={50}
+  latentHeat={336000}
+  specificHeat={4200}
+  labels={{
+    final: <>Suhu akhir</>,
+    given: <>Haba yang boleh dibebaskan air hingga <InlineMath math="0^\circ\text{C}" /></>,
+    melt: <>Haba untuk meleburkan ais</>,
+    viewLabel: "Cawan berpenebat berisi air suam dan kiub ais yang melebur, termometer dan dua bar haba",
+  }}
+/>
+
+Air suam membebaskan <InlineMath math="21{,}840\text{ J}" /> semasa menyejuk daripada <InlineMath math="50^\circ\text{C}" /> (<InlineMath math="323\text{ K}" />) kepada <InlineMath math="24^\circ\text{C}" /> (<InlineMath math="297\text{ K}" />): <InlineMath math="16{,}800\text{ J}" /> meleburkan ais pada <InlineMath math="273\text{ K}" />, dan baki <InlineMath math="5{,}040\text{ J}" /> memanaskan air leburan itu hingga <InlineMath math="24^\circ\text{C}" />. Tenaga tetap seimbang andai air suam <InlineMath math="24^\circ\text{C}" /> membekukan semula kiub ais sambil memanaskan dirinya balik kepada <InlineMath math="50^\circ\text{C}" />.
+
+Namun peleburan dan pemanasan ais menambah entropi <InlineMath math="+61.5 + 17.7 = +79.2\text{ J/K}" />, manakala penyejukan air suam hanya mengurangkan <InlineMath math="70.5\text{ J/K}" />, meninggalkan kenaikan bersih <InlineMath math="+8.7\text{ J/K}" />. Menterbalikkan proses ini akan menurunkan jumlah entropi sebanyak <InlineMath math="8.7\text{ J/K}" />, jadi campuran berhenti pada <InlineMath math="24^\circ\text{C}" /> dan kekal di situ.
+
+## Sebahagian Haba Menjadi Kerja
+
+**Enjin haba** menyerap haba <InlineMath math="Q_h" /> daripada sumber panas, menukar sebahagiannya kepada kerja <InlineMath math="W" />, dan membebaskan bakinya, <InlineMath math="Q_c" />, ke tempat yang lebih sejuk, kemudian mengulanginya dalam kitaran. Tenaga dalam kembali kepada nilai asal setiap kitaran, jadi <InlineMath math="Q_h = W + Q_c" />. Loji janakuasa stim ialah enjin haba yang sangat besar: dandang membekalkan <InlineMath math="Q_h" />, turbin dan penjana menghasilkan <InlineMath math="W" /> sebagai elektrik, dan pemeluwap membuang <InlineMath math="Q_c" />.
+
+### Kecekapan Enjin Haba
+
+**Kecekapan** ialah bahagian haba yang masuk yang menjadi kerja:
+
+<BlockMath math="\eta = \frac{W}{Q_h} = 1 - \frac{Q_c}{Q_h}" />
+
+Ambil contoh loji arang batu biasa yang setiap saat menerima haba <InlineMath math="Q_h = 1000\text{ MJ}" />, menghasilkan elektrik <InlineMath math="W = 380\text{ MJ}" /> dan menyalurkan <InlineMath math="Q_c = 620\text{ MJ}" /> ke pemeluwapnya. Kecekapannya sama, sama ada dikira daripada kerja atau daripada haba buangan:
+
+<MathContainer>
+  <BlockMath math="380/1000 = 0.38 = 38\%" />
+  <BlockMath math="1 - 620/1000 = 0.38" />
+</MathContainer>
+
+Loji stim nuklear dengan masukan <InlineMath math="1000\text{ MJ}" /> yang sama menghasilkan <InlineMath math="W = 330\text{ MJ}" /> dan <InlineMath math="Q_c = 670\text{ MJ}" />, jadi kecekapannya <InlineMath math="33\%" />. Pada kedua-dua loji, **sebahagian besar haba tidak menjadi elektrik**.
+
+> Tiada enjin haba yang menukar semua haba yang diterimanya kepada kerja, kerana sebahagian haba itu sentiasa perlu mengalir ke tempat yang lebih sejuk.
+
+### Had daripada Suhu Sumber
+
+Carnot membuktikan bahawa enjin berbalik yang bekerja antara dua suhu tertentu ialah enjin yang paling cekap, dan kecekapannya hanya bergantung pada kedua-dua suhu itu. Kitarannya terdiri daripada dua proses isoterma dan dua proses adiabatik. Dalam loji arang batu tadi, stimnya <InlineMath math="540^\circ\text{C} = 813\text{ K}" /> dan pemeluwapnya <InlineMath math="30^\circ\text{C} = 303\text{ K}" />:
+
+<BlockMath math="\eta_{\text{Carnot}} = 1 - \frac{303}{813} = 0.627 = 62.7\%" />
+
+Loji sebenar mencapai <InlineMath math="38\%" />, lebih kurang enam persepuluh daripada hadnya, kerana geseran, kebocoran haba dan langkah yang tak berbalik. Malah enjin sempurna pada suhu-suhu ini tetap mesti membebaskan <InlineMath math="(1000)(303/813) = 372.7\text{ MJ}" /> setiap saat. Stim daripada reaktor uranium lebih sejuk, <InlineMath math="285^\circ\text{C} = 558\text{ K}" />, jadi **hadnya lebih rendah**, <InlineMath math="1 - 303/558 = 45.7\%" />.
+
+<MathVisual
+  title={<>Had Carnot dan Suhu Stim</>}
+  description={
+    <>
+      Lengkung ialah had Carnot dalam peratus bagi setiap suhu stim dalam
+      kelvin. Dua titik di bawahnya ialah kecekapan loji arang batu dan uranium
+      di atas. Gerakkan suhu pemeluwap.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 300, max: 1000 }, y: { min: 0, max: 80 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 273, max: 330, value: 303, step: 1, label: "c" },
+    ],
+    objects: [
+      { id: "limit", kind: "function", appearance: "primary", formula: "100*(1 - c/x)", domain: { min: 330, max: 1000 } },
+      { id: "uranium-limit", kind: "marker", x: "558", y: "100*(1 - c/558)", appearance: "answer" },
+      { id: "coal-limit", kind: "marker", x: "813", y: "100*(1 - c/813)", appearance: "answer" },
+      { id: "uranium-real", kind: "point", appearance: "reference", at: { x: 558, y: 33 } },
+      { id: "coal-real", kind: "point", appearance: "reference", at: { x: 813, y: 38 } },
+    ],
+    labels: [
+      { key: "uranium-plant", objectId: "uranium-real", at: { x: 558, y: 33 }, placement: "below" },
+      { key: "coal-plant", objectId: "coal-real", at: { x: 813, y: 38 }, placement: "below" },
+    ],
+    readouts: [
+      { key: "uranium-bound", formula: "100*(1 - c/558)" },
+      { key: "coal-bound", formula: "100*(1 - c/813)" },
+    ],
+  }}
+  labels={{
+    c: <>Suhu pemeluwap <InlineMath math="T_c" /> dalam <InlineMath math="\text{K}" /></>,
+    "uranium-plant": <>Uranium, sebenar</>,
+    "coal-plant": <>Arang batu, sebenar</>,
+    "uranium-bound": <>Had Carnot bagi stim uranium, dalam peratus</>,
+    "coal-bound": <>Had Carnot bagi stim arang batu, dalam peratus</>,
+  }}
+/>
+
+Suhu mesti dalam kelvin. Jika Celsius dimasukkan, hasilnya <InlineMath math="1 - 30/540 = 94.4\%" />, jauh melebihi had sebenar. Kecekapan <InlineMath math="100\%" /> memerlukan <InlineMath math="T_c = 0\text{ K}" />, suhu yang tidak boleh dicapai.
+
+## Pam Haba dan Peti Sejuk
+
+Terbalikkan enjin haba, dan kamu mendapat **pam haba**: kerja <InlineMath math="W" /> digunakan untuk mengambil haba <InlineMath math="Q_c" /> dari tempat sejuk dan membebaskan <InlineMath math="Q_h = Q_c + W" /> ke tempat panas. Hukum kedua tetap dipatuhi, kerana aliran ke arah panas itu dibayar dengan kerja. Peti sejuk dan penyaman udara memakai cara ini untuk menyejukkan, manakala pam haba pemanas memakainya untuk memanaskan bilik. Prestasinya diukur dengan **pekali prestasi**:
+
+<MathContainer>
+<BlockMath math="\text{COP}_R = \frac{Q_c}{W}" />
+<BlockMath math="\text{COP}_{hp} = \frac{Q_h}{W} = \text{COP}_R + 1" />
+</MathContainer>
+
+Katakan pemampat peti sejuk menggunakan kerja <InlineMath math="100\text{ J}" /> untuk mengeluarkan haba <InlineMath math="300\text{ J}" /> dari dalam peti. Pekali prestasi dan haba yang keluar ke dapur menjadi:
+
+<MathContainer>
+  <BlockMath math="\text{COP}_R = 300/100 = 3" />
+  <BlockMath math="300 + 100 = 400\text{ J}" />
+</MathContainer>
+
+Jika haba <InlineMath math="400\text{ J}" /> itulah yang kamu mahu, contohnya untuk memanaskan bilik, maka <InlineMath math="\text{COP}_{hp} = 4" />.
+
+Enjin Carnot yang diterbalikkan memberi hadnya, <InlineMath math="\text{COP}_R = T_c/(T_h - T_c)" />. Bagi ruang beku <InlineMath math="-18^\circ\text{C} = 255\text{ K}" /> dalam dapur <InlineMath math="30^\circ\text{C} = 303\text{ K}" />, hadnya <InlineMath math="255/48 = 5.31" />, jadi peti sejuk tadi berada di bawah had, seperti yang dikehendaki hukum kedua. Makin besar beza suhunya, makin kecil had itu. Itulah sebabnya pam haba perlu bekerja lebih keras apabila udara luar sangat sejuk.
+
+## Enjin dan Iklim yang Memanas
+
+Kembali kepada loji arang batu tadi. Setiap saat, haba buangan <InlineMath math="620\text{ MJ}" /> mengalir ke sungai, laut atau udara melalui menara penyejuk, dan setiap jam loji itu membakar lebih kurang <InlineMath math="150" /> tan arang batu. Haba buangan memanaskan persekitaran berhampiran loji.
+
+Iklim bumi secara keseluruhan memanas terutamanya kerana gas rumah hijau: menurut [laporan sintesis IPCC 2023](https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/), aktiviti manusia melalui pelepasan gas rumah hijau telah menaikkan suhu permukaan bumi lebih kurang <InlineMath math="1.1^\circ\text{C}" /> berbanding tahun 1850 hingga 1900.
+
+Hukum kedua menghubungkan kedua-duanya. Setiap loji yang membakar bahan api mesti membebaskan haba, jadi **kecekapan menentukan berapa banyak bahan api** dibakar, dan berapa banyak karbon dioksida dilepaskan, bagi setiap joule elektrik. Jika loji tadi mencapai <InlineMath math="45\%" />, elektrik <InlineMath math="380\text{ MW}" /> yang sama hanya memerlukan haba <InlineMath math="380/0.45 = 844.4\text{ MW}" />:
+
+<BlockMath math="1 - \frac{844.4}{1000} = 0.156" />
+
+Itu bermakna <InlineMath math="15.6\%" /> kurang arang batu, lebih kurang <InlineMath math="23" /> tan dijimatkan setiap jam. Had Carnot bagi stim ini, <InlineMath math="62.7\%" />, masih di atas <InlineMath math="45\%" />, jadi hukum kedua membenarkannya, dan stim yang lebih panas akan menaikkan had itu lagi.
+
+Penyejuk mematuhi peraturan yang sama dari arah sebaliknya. Penyaman udara dengan <InlineMath math="\text{COP}_R = 3" /> memindahkan haba <InlineMath math="3\text{ J}" /> bagi setiap <InlineMath math="1\text{ J}" /> elektrik, dan elektrik itu sering dihasilkan oleh enjin haba yang membebaskan haba dan karbon dioksida. Bahan penyejuknya juga penting: banyak penyaman udara dan peti sejuk memakai hidrofluorokarbon (HFC), gas rumah hijau yang pengeluarannya dikurangkan secara berperingkat di bawah [Pindaan Kigali kepada Protokol Montreal](https://ozone.unep.org/treaties/montreal-protocol/amendments/kigali-amendment-2016-amendment-montreal-protocol-agreed).

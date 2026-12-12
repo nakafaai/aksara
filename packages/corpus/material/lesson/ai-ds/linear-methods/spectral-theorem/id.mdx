@@ -9,7 +9,7 @@ export const metadata = {
 
 ## Matriks Normal
 
-Teorema spektral kompleks menyatakan bahwa sebuah matriks dapat didiagonalisasi menggunakan basis ortonormal yang terdiri atas vektor eigen <Highlight>tepat ketika matriks tersebut normal</Highlight>. Dalam bentuk matriks,
+Teorema spektral kompleks menyatakan bahwa sebuah matriks dapat didiagonalisasi menggunakan basis ortonormal yang terdiri atas vektor eigen <Highlight>tepat ketika matriks itu normal</Highlight>. Dalam bentuk matriks,
 
 <InlineMath math="A" /> normal jika dan hanya jika memiliki dekomposisi berikut dengan <InlineMath math="U" /> uniter dan <InlineMath math="\Lambda" /> diagonal:
 
@@ -23,7 +23,16 @@ Matriks kompleks <InlineMath math="A \in \mathbb{C}^{n \times n}" /> disebut nor
 
 Kondisi aljabar ini membuat ruang eigen untuk nilai eigen yang berbeda saling ortogonal. Untuk matriks dengan entri bilangan kompleks, kondisi ini juga memungkinkan diagonalisasi uniter.
 
-Uji normalitas dengan menghitung <InlineMath math="\|A^HA-AA^H\|_F" />. Matriks simetris <InlineMath math="\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dan rotasi <InlineMath math="\begin{pmatrix}0&-1\\1&0\end{pmatrix}" /> memberi <InlineMath math="0" />. Geseran <InlineMath math="\begin{pmatrix}1&1\\0&1\end{pmatrix}" /> memberi <InlineMath math="A^TA-AA^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />, jadi jaraknya <InlineMath math="\sqrt2" /> dan matriks itu tidak normal.
+> Anggap sifat normal sebagai uji kerapian geometri matriks: ketika <InlineMath math="A" /> dan <InlineMath math="A^H" /> saling komutatif, peregangan dan rotasi bekerja di sepanjang sumbu yang saling tegak lurus tanpa geseran tersembunyi.
+
+Uji normalitas dengan menghitung selisih norma Frobenius <InlineMath math="\|A^HA-AA^H\|_F" /> pada tiga contoh matriks berikut:
+
+<MathContainer>
+<BlockMath math="A_{\text{sim}}=\begin{pmatrix}2&1\\1&2\end{pmatrix},\qquad A_{\text{rot}}=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad A_{\text{geser}}=\begin{pmatrix}1&1\\0&1\end{pmatrix}" />
+<BlockMath math="A_{\text{geser}}^T A_{\text{geser}}-A_{\text{geser}}A_{\text{geser}}^T=\begin{pmatrix}-1&0\\0&1\end{pmatrix}" />
+</MathContainer>
+
+Matriks simetris dan rotasi sama-sama memberi selisih <InlineMath math="0" />. Geseran menyisakan selisih tak nol bernorma <InlineMath math="\sqrt2" />, sehingga gagal memenuhi syarat normal.
 
 <BarChart
   title={<>Seberapa jauh <InlineMath math="A^HA" /> dari <InlineMath math="AA^H" /></>}
@@ -36,6 +45,8 @@ Uji normalitas dengan menghitung <InlineMath math="\|A^HA-AA^H\|_F" />. Matriks 
   ]}
   chartConfig={{ value: { label: "Selisih norma Frobenius", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Hanya matriks geseran yang menjulang di atas nol hingga tinggi <InlineMath math="\sqrt2" />. Dua batang bernilai nol menegaskan bahwa simetri dan rotasi murni termasuk matriks normal, sedangkan geseran merusak sifat komutatif dengan transposnya.
 
 ## Sifat Khusus Ruang Eigen Matriks Normal
 
@@ -65,7 +76,11 @@ Identitas ini juga membuktikan ortogonalitas. Jika <InlineMath math="Av=\lambda 
 <BlockMath math="=\overline{\mu}v^Hw\qquad\Longrightarrow\qquad v^Hw=0" />
 </MathContainer>
 
-Matriks simetris <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" /> normal. Nilai eigen <InlineMath math="4" /> dan <InlineMath math="2" /> berbeda, jadi ruang eigennya harus saling tegak lurus: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> memenuhi <InlineMath math="u_1^Tu_2=0" />. Setelah dinormalkan, keduanya langsung menjadi basis ortonormal.
+Ambil contoh matriks simetris real yang langsung memenuhi sifat normal:
+
+<BlockMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" />
+
+Nilai eigen <InlineMath math="4" /> dan <InlineMath math="2" /> berbeda, jadi ruang eigennya harus saling tegak lurus: <InlineMath math="u_1=\tfrac1{\sqrt2}(1,1)" /> dan <InlineMath math="u_2=\tfrac1{\sqrt2}(-1,1)" /> memenuhi <InlineMath math="u_1^Tu_2=0" />. Setelah dinormalkan, keduanya langsung menjadi basis ortonormal.
 
 <MathVisual
   title={<>Ruang eigen untuk <InlineMath math="4" /> dan <InlineMath math="2" /> saling tegak lurus</>}
@@ -91,6 +106,8 @@ Matriks simetris <InlineMath math="A=\begin{pmatrix}3&1\\1&3\end{pmatrix}" /> no
     "second-image": <InlineMath math="Au_2=2u_2" />,
   }}
 />
+
+Persegi sudut abu-abu itu memperlihatkan kekuatan nilai eigen berbeda pada matriks normal: <InlineMath math="u_1" /> dan <InlineMath math="u_2" /> bertemu tepat di sudut <InlineMath math="90^\circ" />, lalu <InlineMath math="A" /> meregangkan tiap vektor satuan murni sepanjang garisnya masing-masing sebesar <InlineMath math="4" /> dan <InlineMath math="2" />.
 
 ## Matriks Hermitian dan Uniter sebagai Contoh Normal
 
@@ -125,7 +142,9 @@ Kedua vektor itu **ortonormal karena** <InlineMath math="u_1^Hu_3=0" /> dan norm
 
 ### Matriks Uniter dan Nilai Eigen pada Lingkaran Satuan
 
-Matriks uniter memiliki sifat <InlineMath math="A^H = A^{-1}" />. Substitusi ke definisi normal menghasilkan <InlineMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />.
+Matriks uniter memiliki sifat <InlineMath math="A^H = A^{-1}" />. Substitusi sifat ini ke syarat normalitas langsung membuktikan bahwa setiap matriks uniter komutatif dengan adjoinnya:
+
+<BlockMath math="A \cdot A^H = A \cdot A^{-1} = I = A^{-1} \cdot A = A^H \cdot A" />
 
 Nilai eigen matriks uniter memiliki modulus <InlineMath math="1" />, sehingga terletak pada **lingkaran satuan** di bidang kompleks. Jika <InlineMath math="Av=\lambda v" /> dengan <InlineMath math="v\neq0" />, sifat uniter mempertahankan norma:
 
@@ -166,3 +185,5 @@ Bidang kompleks di bawah menunjukkan di mana nilai eigen dua keluarga matriks no
     "down": <InlineMath math="e^{-i\pi/3}" />,
   }}
 />
+
+Amati dua rumah geometri yang terpisah di bidang kompleks ini: sifat Hermitian mengunci nilai eigen di sumbu real, sedangkan sifat uniter menguncinya di lingkaran satuan. Matriks yang sekaligus Hermitian dan uniter hanya bisa menaruh nilai eigennya di <InlineMath math="1" /> atau <InlineMath math="-1" />, tepat di perpotongan kedua himpunan itu.

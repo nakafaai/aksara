@@ -1,26 +1,60 @@
-# The titration gives the molar mass, the molar mass gives the acid, and the acid names the ester
+# Given
 
-A monoprotic acid reacts one to one with sodium hydroxide, so the moles of alkali are the moles of acid. **Its molar mass, <InlineMath math="74" />, fits only <InlineMath math="n=2" />**, propanoic acid. With methanol it gives methyl propanoate, <InlineMath math="\text{C}_2\text{H}_5\text{COOCH}_3" />, whose name starts with the alcohol part.
+A breath analyser draws **<InlineMath math="50.0\text{ cm}^3" /> of breath** over a platinum electrode, where all the ethanol is oxidised to ethanoic acid, releasing <InlineMath math="x" /> electrons per molecule. The legal limit is **<InlineMath math="35\ \mu\text{g}" /> of ethanol per <InlineMath math="100\text{ cm}^3" />** of breath. The charges recorded are P <InlineMath math="0.0965\text{ C}" />, Q <InlineMath math="0.193\text{ C}" /> and R <InlineMath math="0.150\text{ C}" />, with H, C and O at <InlineMath math="1" />, <InlineMath math="12" /> and <InlineMath math="16" /> and the Faraday constant <InlineMath math="96\,500\text{ C mol}^{-1}" />.
 
-<Chart
-  title={<>Masses in the esterification</>}
-  description={<>The acid is <InlineMath math="0.74\text{ g}" />, a full yield of ester would be <InlineMath math="0.88\text{ g}" />, and <InlineMath math="75\%" /> of it is <InlineMath math="0.66\text{ g}" />.</>}
-  bars="apart"
-  categories={["Acid", "Ester, full yield", "Ester, 75% yield"]}
-  series={[
-    { label: "Mass", mark: "bar", values: [0.74, 0.88, 0.66] },
-  ]}
-  valueLabel="Mass (g)"
-/>
+# Asked
+
+The value of <InlineMath math="x" />, which drivers are over the limit, and the mass of ethanol in <InlineMath math="100\text{ cm}^3" /> of driver Q's breath.
+
+# Solution
+
+Think of a turnstile that clicks as people pass through. If you know **how many clicks each visitor makes**, the click total tells you how many visitors came. Each ethanol molecule here makes a fixed number of electron clicks, and the meter counts the charge.
+
+> Scale the sample to the same volume as the legal limit before comparing, because a half-size sample shows only half the ethanol.
+
+## Balance the electrode reaction first
+
+On the left there are eight hydrogen atoms, six in ethanol and two in water, and ethanoic acid keeps only four. So **four hydrogen ions leave**, and four electrons must go with them to balance the charge.
+
+<BlockMath math="\text{C}_2\text{H}_5\text{OH}+\text{H}_2\text{O}\rightarrow\text{CH}_3\text{COOH}+4\text{H}^++4e^-" />
+
+That gives <InlineMath math="x=4" />, so every ethanol molecule sends four electrons through the meter.
+
+## From the meter reading to micrograms
+
+The working below turns driver Q's charge into the ethanol in <InlineMath math="100\text{ cm}^3" /> of breath, using the ethanol mass of <InlineMath math="46" />.
 
 <BlockMath math="\begin{aligned}
-n&=0.0250\times0.20=0.0050\text{ mol}\Rightarrow M_r=\tfrac{0.37}{0.0050}=74\\
-14n+46&=74\Rightarrow n=2:\ \text{C}_2\text{H}_5\text{COOH}\\
-m(\text{C}_2\text{H}_5\text{COOCH}_3)&=\tfrac{0.74}{74}\times88\times0.75=0.66\text{ g}
+n(e^-)&=\tfrac{0.193}{96\,500}=2.00\times10^{-6}\text{ mol},\quad n(\text{C}_2\text{H}_5\text{OH})=\tfrac{2.00\times10^{-6}}{4}=5.00\times10^{-7}\text{ mol}\\
+m&=2\times5.00\times10^{-7}\times46=4.60\times10^{-5}\text{ g}=46.0\ \mu\text{g}
 \end{aligned}" />
 
-# Why the other options are wrong
+Q's <InlineMath math="50.0\text{ cm}^3" /> sample held <InlineMath math="23.0\ \mu\text{g}" />, and the factor of two **doubles the sample to the limit's volume**, giving <InlineMath math="46.0\ \mu\text{g}" /> in every <InlineMath math="100\text{ cm}^3" />.
 
-- <InlineMath math="\text{CH}_3\text{COOH}" /> has a molar mass of <InlineMath math="60" />, which does not match the titration.
-- Propyl methanoate swaps the parts. **The alcohol, methanol, gives the methyl part of the name**.
-- <InlineMath math="0.88\text{ g}" /> is the mass at a full yield and leaves out the <InlineMath math="75\%" />.
+## Three drivers against one line
+
+The same steps turn P's charge into <InlineMath math="23.0\ \mu\text{g}" /> and R's into <InlineMath math="35.8\ \mu\text{g}" /> per <InlineMath math="100\text{ cm}^3" />. The chart sets each driver beside the limit. Compare each ethanol bar with the limit bar next to it.
+
+<Chart
+  title={<>Each driver against the limit</>}
+  description={<>Q is well over the line, and R crosses it by less than a microgram.</>}
+  bars="apart"
+  categories={["Driver P", "Driver Q", "Driver R"]}
+  series={[
+    { label: "Ethanol in breath", mark: "bar", values: [23.0, 46.0, 35.8] },
+    { label: "Legal limit", mark: "bar", values: [35, 35, 35] },
+  ]}
+  valueLabel="Ethanol per 100 cm³ (µg)"
+/>
+
+Q is well over the line, and **R crosses it by less than a microgram**, while P stays below. Drivers Q and R are over the limit.
+
+## Rows that skip a step in the scaling
+
+- The <InlineMath math="x=2" /> row loses two hydrogen atoms in the balance, which doubles every ethanol mass and makes **all three drivers look guilty**.
+- The row with nobody over and <InlineMath math="23.0\ \mu\text{g}" /> compares the <InlineMath math="50.0\text{ cm}^3" /> sample directly with a limit written per <InlineMath math="100\text{ cm}^3" />.
+- The <InlineMath math="60.0\ \mu\text{g}" /> row weighs the product, ethanoic acid with a mass of <InlineMath math="60" />, instead of the ethanol.
+
+# Answer
+
+The value of <InlineMath math="x" /> is **<InlineMath math="4" />**, **drivers Q and R** are over the limit, and driver Q's breath holds **<InlineMath math="46.0\ \mu\text{g}" /> of ethanol** in <InlineMath math="100\text{ cm}^3" />.

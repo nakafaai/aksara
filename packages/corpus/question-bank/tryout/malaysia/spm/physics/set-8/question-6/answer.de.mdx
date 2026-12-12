@@ -1,0 +1,66 @@
+# Gegeben
+
+Ein Lastwagen mit <InlineMath math="20\text{ m s}^{-1}" /> **bremst gleichmäßig mit <InlineMath math="10\text{ m s}^{-2}" />, bis er steht**. Eine ungesicherte Kiste steht <InlineMath math="14\text{ m}" /> hinter der Rückwand des Führerhauses, und die Reibung kann sie **höchstens mit <InlineMath math="4{,}0\text{ m s}^{-2}" /> abbremsen**, ihre Verzögerung, sobald sie rutscht.
+
+# Gesucht
+
+Der Bremsweg des Lastwagens, die Zeit vom Bremsbeginn bis zum Aufprall der Kiste am Führerhaus und die Geschwindigkeit der Kiste relativ zum Lastwagen in diesem Moment.
+
+# Lösung
+
+Wenn ein Bus scharf bremst, rutscht eine Tasche auf dem Sitz nach vorn, weil **der Sitz sie nur begrenzt festhalten kann**. Die Kiste ist diese Tasche, und sobald der Lastwagen steht, bewegt sich nur noch sie.
+
+> Ein Körper, der steht, bremst nicht weiter, also muss die Relativbewegung in dem Moment geteilt werden, in dem der Lastwagen zur Ruhe kommt.
+
+## Der Lastwagen steht nach zwei Sekunden
+
+Der Lastwagen verliert pro Sekunde <InlineMath math="10\text{ m s}^{-1}" />, also **steht er nach <InlineMath math="2{,}0\text{ s}" />**. In dieser Zeit kann die nur durch Reibung gebremste Kiste seiner Verzögerung nicht folgen.
+
+<BlockMath math="\begin{aligned}
+s_L&=\frac{u^2}{2a}=\frac{20^2}{2\times10}=20\text{ m}\\
+s_C&=20\times2{,}0-\tfrac12\times4{,}0\times2{,}0^2=32\text{ m}\\
+v_C&=20-4{,}0\times2{,}0=12\text{ m s}^{-1}
+\end{aligned}" />
+
+Die Kiste hat <InlineMath math="32-20=12\text{ m}" /> auf den Lastwagen gutgemacht, also **weniger als die Lücke von <InlineMath math="14\text{ m}" />**, und hat das Führerhaus noch nicht erreicht.
+
+## Die letzten zwei Meter
+
+Ab <InlineMath math="2{,}0\text{ s}" /> steht der Lastwagen still, und **nur die Kiste bewegt sich**. Sie muss die letzten <InlineMath math="2\text{ m}" /> zurücklegen, während sie von <InlineMath math="12\text{ m s}^{-1}" /> aus langsamer wird.
+
+<BlockMath math="\begin{aligned}
+12\tau-2\tau^2&=2\\
+\tau&=3-2\sqrt2=0{,}172\text{ s}\\
+t&=2{,}0+0{,}172=2{,}17\text{ s}\approx2{,}2\text{ s}
+\end{aligned}" />
+
+## Wie hart die Kiste aufprallt
+
+Im letzten Stück verliert die Kiste noch etwas Geschwindigkeit, und **der Lastwagen steht**, also ist ihre Geschwindigkeit zugleich die Geschwindigkeit relativ zum Lastwagen.
+
+<BlockMath math="v=12-4{,}0\times0{,}172=11{,}3\text{ m s}^{-1}\approx11\text{ m s}^{-1}" />
+
+Das Diagramm unten stellt die Geschwindigkeiten von Lastwagen und Kiste nebeneinander. Achte auf den Abstand der beiden Linien, nachdem die Linie des Lastwagens null erreicht hat.
+
+<Chart
+  title={<>Geschwindigkeit von Lkw und Kiste beim Bremsen</>}
+  description={<>Die Geschwindigkeit des Lkw fällt bei <InlineMath math="2{,}0\text{ s}" /> auf null und bleibt dort. Die Kiste wird sanfter langsamer und hat noch <InlineMath math="11{,}3\text{ m s}^{-1}" />, wenn sie bei <InlineMath math="2{,}17\text{ s}" /> das Fahrerhaus erreicht. Die Fläche zwischen den beiden Linien ist die Strecke, die die Kiste über die Ladefläche rutscht.</>}
+  categories={["0 s", "0,5 s", "1 s", "1,5 s", "2 s", "2,17 s"]}
+  series={[
+    { label: "Lkw", mark: "line", values: [20.0, 15.0, 10.0, 5.0, 0.0, 0.0] },
+    { label: "Kiste", mark: "line", values: [20.0, 18.0, 16.0, 14.0, 12.0, 11.3] },
+  ]}
+  valueLabel="Geschwindigkeit (m/s)"
+/>
+
+Die Linie des Lastwagens liegt ab <InlineMath math="2{,}0\text{ s}" /> bei null, während die Kiste bei <InlineMath math="2{,}17\text{ s}" /> noch <InlineMath math="11{,}3\text{ m s}^{-1}" /> hat. **Die Fläche zwischen den Linien ist das Rutschen um <InlineMath math="14\text{ m}" />** auf der Ladefläche.
+
+## Bremsen ohne Ende
+
+- Das Paar <InlineMath math="2{,}2\text{ s}" /> und <InlineMath math="13\text{ m s}^{-1}" /> **behält die relative Verzögerung von <InlineMath math="6\text{ m s}^{-2}" /> die ganze Zeit bei**, als würde der Lastwagen unter null weiterbremsen.
+- Das Paar <InlineMath math="1{,}7\text{ s}" /> und <InlineMath math="17\text{ m s}^{-1}" /> lässt die Reibung weg, als behielte die Kiste auf der Ladefläche ihre volle Geschwindigkeit.
+- Der Weg <InlineMath math="40\text{ m}" /> vergisst die Zwei in <InlineMath math="u^2/2a" />.
+
+# Antwort
+
+Der Lastwagen steht nach **<InlineMath math="20\text{ m}" />, die Kiste trifft das Führerhaus etwa <InlineMath math="2{,}2\text{ s}" /> nach Bremsbeginn, und sie bewegt sich dann mit <InlineMath math="11\text{ m s}^{-1}" /> relativ zum Lastwagen**.

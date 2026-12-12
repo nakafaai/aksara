@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Gasgesetze und absolute Temperatur",
+  description:
+    "Gasdruck im kinetischen Teilchenmodell, die Gesetze von Boyle, Charles und Gay-Lussac, absoluter Nullpunkt und Kelvinskala, mit Rechnungen zu Spritze und Reifendruck.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Wärme",
+};
+
+## Teilchen und Gasdruck
+
+Ein eingeschlossenes Gas erzeugt **Gasdruck**, weil Milliarden schneller Moleküle jede Sekunde gegen die Gefäßwände prallen. Jeder Stoß drückt auf die Wand, und die gesamte Kraft pro Quadratmeter ist der Druck.
+
+Der Druck steigt, wenn die Moleküle häufiger oder heftiger auf die Wände treffen. Presst du das Gas in einen kleineren Raum, werden die Stöße häufiger, und erwärmst du es, bewegen sich die Moleküle schneller, sodass jeder Stoß heftiger wird.
+
+Druck wird in Pascal gemessen, wobei <InlineMath math="1\text{ Pa}" /> eine Kraft von einem Newton auf jeden Quadratmeter bedeutet. Die Luft um dich herum drückt mit etwa <InlineMath math="101\text{ kPa}" />, dem **Luftdruck** auf Meereshöhe.
+
+## Drei Gasgesetze
+
+Hält man eine Größe konstant, verknüpfen **drei klassische Gesetze** den Druck <InlineMath math="p" />, das Volumen <InlineMath math="V" /> und die absolute Temperatur <InlineMath math="T" />.
+
+| Gesetz | Konstante Größe | Zusammenhang |
+| :--- | :--- | :--- |
+| Gesetz von Boyle | Temperatur | Druck umgekehrt proportional zum Volumen |
+| Gesetz von Charles | Druck | Volumen proportional zur Kelvintemperatur |
+| Gesetz von Gay-Lussac | Volumen | Druck proportional zur Kelvintemperatur |
+
+<MathContainer>
+<BlockMath math="p_1 \cdot V_1 = p_2 \cdot V_2" />
+<BlockMath math="\frac{V_1}{T_1} = \frac{V_2}{T_2}" />
+<BlockMath math="\frac{p_1}{T_1} = \frac{p_2}{T_2}" />
+</MathContainer>
+
+Wechsle unten zwischen den drei Gasgesetzen und verändere Kolbenvolumen und Heiztemperatur, um zu beobachten, wie Stoßrate und Manometerdruck in Echtzeit reagieren.
+
+<GasLawThermalLab
+  title={<>Gasgesetze und Teilchenstöße im Zylinder</>}
+  description={
+    <>
+      Wähle Boyle, Charles oder Gay-Lussac und verstelle Temperatur oder
+      Volumen, um Wandstöße im Teilchenbild mit dem Gasdruck zu verknüpfen.
+    </>
+  }
+  laws={["boyle", "charles", "gayLussac"]}
+  temperature={{ min: 200, max: 600, value: 300 }}
+  volume={{ min: 1, max: 8, value: 4 }}
+  labels={{
+    law: "Gasgesetz",
+    laws: {
+      boyle: {
+        name: "Gesetz von Boyle",
+        relation: <>Bei fester Temperatur bleibt das Produkt aus Druck und Volumen konstant.</>,
+      },
+      charles: {
+        name: "Gesetz von Charles",
+        relation: <>Bei festem Druck wächst das Volumen proportional zur Kelvintemperatur.</>,
+      },
+      gayLussac: {
+        name: "Gesetz von Gay-Lussac",
+        relation: <>Bei festem Volumen steigt der Druck proportional zur Kelvintemperatur.</>,
+      },
+    },
+    temperature: "Gastemperatur",
+    volume: "Zylindervolumen",
+    constant: <>Konstant gehalten</>,
+    collisions: <>Wandstoßrate</>,
+    pressure: <>Gasdruck</>,
+    parts: {
+      piston: "Beweglicher Kolben",
+      cylinder: "Gaszylinder",
+      gauge: "Manometer",
+      heater: "Heizplatte",
+      molecules: "Gasmoleküle",
+    },
+    view: "3D-Kolbenzylinder mit Manometer, Heizplatte und bewegten Gasmolekülen",
+  }}
+/>
+
+Wird ein Gas bei konstanter Temperatur auf ein Drittel seines Volumens zusammengedrückt, verdreifacht sich die **Stoßhäufigkeit** pro Wandfläche und damit auch der Druck.
+
+## Absoluter Nullpunkt
+
+Trägst du das Gasvolumen bei konstantem Druck gegen die Celsiustemperatur auf und verlängerst die Gerade nach hinten, erreicht jedes ideale Gas bei <InlineMath math="-273^\circ\text{C}" /> das Volumen null. Dieser Punkt legt den **absoluten Nullpunkt** fest, also <InlineMath math="0\text{ K}" />.
+
+<BlockMath math="T = \theta + 273" />
+
+> Jede Gasgesetzrechnung verlangt absolute Kelvintemperaturen, denn null Grad Celsius markiert nur den Gefrierpunkt von Wasser, keinen Stillstand der Teilchen.
+
+Ziehe den Temperaturregler unten und vergleiche Celsiuswert, Kelvintemperatur und Gasvolumen entlang der Geraden von Charles.
+
+<MathVisual
+  title={<>Gesetz von Charles und Extrapolation zum Nullpunkt</>}
+  description={
+    <>
+      Gasvolumen in <InlineMath math="\text{cm}^3" /> über der
+      Celsiustemperatur, mit gestrichelter Extrapolation auf null bei{" "}
+      <InlineMath math="-273^\circ\text{C}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -300, max: 120 }, y: { min: 0, max: 420 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0, max: 100, value: 27, step: 1, label: "c" },
+    ],
+    objects: [
+      { id: "extrapolation", kind: "function", appearance: "construction", formula: "x + 273", domain: { min: -273, max: 0 } },
+      { id: "measured", kind: "function", appearance: "primary", formula: "x + 273", domain: { min: 0, max: 100 } },
+      { id: "zero", kind: "point", appearance: "answer", at: { x: -273, y: 0 } },
+      { id: "state", kind: "marker", x: "c", y: "c + 273", appearance: "warning" },
+    ],
+    labels: [
+      { key: "zero", objectId: "zero", at: { x: -273, y: 0 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "volume", formula: "c + 273" },
+      { key: "kelvin", formula: "c + 273" },
+    ],
+  }}
+  labels={{
+    c: <>Temperatur <InlineMath math="\theta" /> (<InlineMath math="^\circ\text{C}" />)</>,
+    zero: <>Absoluter Nullpunkt</>,
+    volume: <>Volumen (<InlineMath math="\text{cm}^3" />)</>,
+    kelvin: <>Kelvin (<InlineMath math="\text{K}" />)</>,
+  }}
+/>
+
+Echte Gase verflüssigen sich, bevor sie <InlineMath math="0\text{ K}" /> erreichen, doch die lineare Extrapolation legt die universelle Kelvinskala fest, die in der gesamten Thermodynamik gilt.
+
+Am absoluten Nullpunkt hätten die Teilchen die **kleinstmögliche Bewegungsenergie**, deshalb gibt es keine Temperatur unter <InlineMath math="0\text{ K}" />. Kelvintemperaturen sind darum nie negativ.
+
+## Gasgesetze anwenden
+
+Jede Gasgesetzaufgabe beginnt mit der Frage, welche Größe konstant bleibt, denn sie entscheidet, welches der drei Gesetze gilt. Rechne danach jede Temperatur in **Kelvin** um, bevor du einsetzt, und verwende auf beiden Seiten der Gleichung dieselben Einheiten für Druck und Volumen.
+
+### Spritze zusammendrücken
+
+Eine verschlossene Spritze enthält <InlineMath math="120\text{ cm}^3" /> Luft bei <InlineMath math="100\text{ kPa}" />. Du drückst den Kolben langsam hinein, sodass die Temperatur konstant bleibt, bis das Volumen <InlineMath math="40\text{ cm}^3" /> beträgt.
+
+<BlockMath math="p_2 = \frac{p_1 \cdot V_1}{V_2} = \frac{100 \cdot 120}{40} = 300\text{ kPa}" />
+
+Ein Drittel des Volumens ergibt den **dreifachen Druck**, genau wie das Gesetz von Boyle vorhersagt.
+
+### Heißer Reifen
+
+Die Luft in einem starren Reifen hat <InlineMath math="150\text{ kPa}" /> bei <InlineMath math="27^\circ\text{C}" />, also <InlineMath math="300\text{ K}" />. Nach der Fahrt hat sie sich auf <InlineMath math="127^\circ\text{C}" /> erwärmt, also <InlineMath math="400\text{ K}" />.
+
+<BlockMath math="p_2 = \frac{p_1 \cdot T_2}{T_1} = \frac{150 \cdot 400}{300} = 200\text{ kPa}" />
+
+Wer versehentlich mit Celsius rechnet, erhält fälschlich <InlineMath math="706\text{ kPa}" />, und genau deshalb kommt die **Umrechnung in Kelvin** immer zuerst.

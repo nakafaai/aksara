@@ -1,6 +1,20 @@
-Gesucht ist der günstigste Weg, genau <InlineMath math="16" /> Tickets zu kaufen. Halte zwei Dinge auseinander: **Der Ticketpreis hängt an der laufenden Nummer**, die Rabatte und die Servicegebühren hängen davon ab, wie du den Kauf auf Bestellungen aufteilst.
+# Gegeben
 
-# Preis der sechzehn Tickets
+*Early-Bird*-Tickets kosten <InlineMath math="\text{Rp}90{.}000" /> für die laufenden Nummern <InlineMath math="1" /> bis <InlineMath math="300" />, reguläre Tickets <InlineMath math="\text{Rp}150{.}000" />. Jede vollständige Gruppe von <InlineMath math="5" /> Tickets in einer Bestellung bekommt <InlineMath math="\text{Rp}90{.}000" /> Rabatt, jede Bestellung kostet <InlineMath math="\text{Rp}25{.}000" /> Servicegebühr, und eine Bestellung umfasst höchstens <InlineMath math="9" /> Tickets.
+
+**Nachdem <InlineMath math="294" /> Tickets verkauft sind, kauft eine Gruppe genau <InlineMath math="16" /> Tickets** in mehreren direkt aufeinanderfolgenden Bestellungen.
+
+# Gesucht
+
+Die geringsten Gesamtkosten für diese <InlineMath math="16" /> Tickets.
+
+# Lösung
+
+> Eine weitere Bestellung lohnt sich nur, solange jede neue Bestellung einen Rabatt bringt, der größer ist als ihre Servicegebühr.
+
+Halte in dieser Aufgabe zwei Dinge auseinander. **Der Ticketpreis hängt an der laufenden Nummer**, Rabatte und Servicegebühren hängen davon ab, wie du den Kauf auf Bestellungen aufteilst. Berechne zuerst die Ticketpreise und suche dann die günstigste Zahl an Bestellungen.
+
+## Preis der sechzehn Tickets
 
 Es sind schon <InlineMath math="294" /> Tickets verkauft, also bekommt die Gruppe die Nummern <InlineMath math="295" /> bis <InlineMath math="310" />. Die Nummern <InlineMath math="295" /> bis <InlineMath math="300" /> sind noch Early-Bird-Tickets, das sind <InlineMath math="300-294=6" /> Stück. Die übrigen <InlineMath math="16-6=10" /> Tickets kosten den regulären Preis.
 
@@ -11,9 +25,9 @@ Es sind schon <InlineMath math="294" /> Tickets verkauft, also bekommt die Grupp
 
 Diese Nummern ändern sich nicht, egal auf wie viele Bestellungen du aufteilst. Also **sparen kannst du nur über die Gruppenrabatte und die Servicegebühren**.
 
-# Die günstigste Zahl an Bestellungen
+## Die günstigste Zahl an Bestellungen
 
-Eine Bestellung umfasst höchstens <InlineMath math="9" /> Tickets. Zwei vollständige Gruppen bräuchten <InlineMath math="10" /> Tickets, also **bekommt eine Bestellung höchstens einen Rabatt**. Damit gibt es nie mehr Rabatte als Bestellungen und auch nie mehr als <InlineMath math="\left\lfloor \frac{16}{5} \right\rfloor=3" />. Wegen <InlineMath math="16>9" /> brauchst du mindestens zwei Bestellungen.
+Eine Bestellung umfasst höchstens <InlineMath math="9" /> Tickets. Zwei vollständige Gruppen bräuchten <InlineMath math="10" /> Tickets, also **bekommt eine Bestellung höchstens einen Rabatt**. Damit gibt es nie mehr Rabatte als Bestellungen und auch nie mehr als <InlineMath math="3" />, die Zahl der vollständigen Gruppen in <InlineMath math="16" /> Tickets. Wegen <InlineMath math="16>9" /> brauchst du mindestens zwei Bestellungen.
 
 | Bestellungen | Beispiel | Rabatte | Servicegebühren | Änderung der Kosten |
 | :---: | :---: | :---: | :---: | :---: |
@@ -44,11 +58,13 @@ Vergleiche die Gesamtkosten für jede Anzahl von Bestellungen. **Der Balken sink
 
 Prüf die Grenzen: Jede Bestellung hat höchstens <InlineMath math="9" /> Tickets, und jede enthält eine vollständige Gruppe. Alle Regeln sind erfüllt.
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Bestellanzahl und Ticketnummern
 
 - <InlineMath math="\text{Rp}1{.}910{.}000" /> nimmt so wenige Bestellungen wie möglich, also zwei mit zwei Rabatten. **Weniger Bestellungen sind nicht automatisch billiger**.
 - <InlineMath math="\text{Rp}1{.}820{.}000" /> zählt drei Rabatte aus <InlineMath math="\left\lfloor \frac{16}{5} \right\rfloor" />, aber nur zwei Bestellungen. Bei zwei Bestellungen passt in jede nur eine vollständige Gruppe.
 - <InlineMath math="\text{Rp}1{.}785{.}000" /> zählt sieben Early-Bird-Tickets, als gehörte Ticket <InlineMath math="294" /> zum Kauf. Das ist schon verkauft, es sind also nur noch sechs übrig.
 - <InlineMath math="\text{Rp}2{.}205{.}000" /> rechnet alle Tickets zum regulären Preis und vergisst die sechs noch freien Early-Bird-Tickets.
 
-Die geringsten Gesamtkosten betragen also <InlineMath math="\text{Rp}1{.}845{.}000" />.
+# Antwort
+
+**Die geringsten Gesamtkosten betragen <InlineMath math="\text{Rp}1{.}845{.}000" />**, mit drei Bestellungen, zum Beispiel <InlineMath math="5" />, <InlineMath math="5" /> und <InlineMath math="6" /> Tickets, die drei Gruppenrabatte bekommen.

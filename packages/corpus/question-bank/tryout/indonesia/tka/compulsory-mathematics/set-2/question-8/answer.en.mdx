@@ -1,8 +1,22 @@
-# Splitting into three groups
+# Given
+
+A whole number from <InlineMath math="1" /> to <InlineMath math="100" /> is chosen if it is divisible by <InlineMath math="4" /> or by <InlineMath math="6" />, **but not by both**.
+
+# Asked
+
+The sum of all the chosen numbers.
+
+# Solution
+
+> The condition not divisible by both removes the overlap completely, so an overlap counted in two groups has to be subtracted twice.
+
+Picture two baskets, one for multiples of <InlineMath math="4" /> and one for multiples of <InlineMath math="6" />. A number like <InlineMath math="12" /> lands in both baskets, yet this question doesn't want to choose it at all. **Add up both baskets, then take those doubled numbers out of each one**.
+
+## Splitting into three groups
 
 The chosen numbers are divisible by <InlineMath math="4" /> only or by <InlineMath math="6" /> only. The numbers divisible by both are the multiples of <InlineMath math="12" />, because <InlineMath math="12" /> is the **least common multiple** of <InlineMath math="4" /> and <InlineMath math="6" />. So you need three sums: multiples of <InlineMath math="4" />, multiples of <InlineMath math="6" />, and multiples of <InlineMath math="12" />.
 
-# Three arithmetic series
+## Three arithmetic series
 
 Each group is an arithmetic series. **Its sum is the number of terms times the average of the first and last terms**.
 
@@ -12,7 +26,7 @@ Each group is an arithmetic series. **Its sum is the number of terms times the a
 12+24+\dots+96&=\tfrac{8}{2}(12+96)=432
 \end{aligned}" />
 
-# Removing the multiples of twelve twice
+## Removing the multiples of twelve twice
 
 The multiples of <InlineMath math="12" /> show up in the sum for <InlineMath math="4" /> and again in the sum for <InlineMath math="6" />. Since they mustn't be chosen at all, **subtract their sum twice**, not once.
 
@@ -55,9 +69,9 @@ A Venn diagram shows why you subtract twice. **Only the two crescents outside th
   }}
 />
 
-So the sum of all the chosen numbers is <InlineMath math="1{,}252" />.
+**The two crescents add up to <InlineMath math="868" /> and <InlineMath math="384" />**, and together they match the result of subtracting twice.
 
-# Why the other options are wrong
+## Traps with numbers divisible by both
 
 Most wrong options come from **how the numbers divisible by both are handled**.
 
@@ -65,3 +79,7 @@ Most wrong options come from **how the numbers divisible by both are handled**.
 - <InlineMath math="1{,}684" /> removes the multiples of <InlineMath math="12" /> only once. That's the sum of numbers divisible by <InlineMath math="4" /> or <InlineMath math="6" />, including those divisible by both.
 - <InlineMath math="1{,}636" /> assumes the numbers divisible by both are the multiples of <InlineMath math="4\cdot6=24" />. But <InlineMath math="12" /> and <InlineMath math="36" /> are divisible by both <InlineMath math="4" /> and <InlineMath math="6" /> too.
 - <InlineMath math="868" /> counts only the numbers divisible by <InlineMath math="4" /> but not by <InlineMath math="6" />, and forgets the opposite group.
+
+# Answer
+
+**The sum of all the chosen numbers is <InlineMath math="1{,}252" />**, that is <InlineMath math="868" /> from multiples of <InlineMath math="4" /> only plus <InlineMath math="384" /> from multiples of <InlineMath math="6" /> only.

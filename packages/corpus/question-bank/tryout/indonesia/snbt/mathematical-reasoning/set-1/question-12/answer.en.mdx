@@ -1,6 +1,18 @@
+# Given
+
+A child takes syrup on schedule (06.00, 12.00, and 18.00) under the rule of <InlineMath math="10\text{ mg}" /> per kg, a **<InlineMath math="400\text{ mg}" /> maximum per dose**, and rounding down to <InlineMath math="50\text{ mg}" /> multiples. Just before the 12.00 dose on day two, the **body holds <InlineMath math="287.5\text{ mg}" />**.
+
+# Asked
+
+All possible body weights of the child consistent with having <InlineMath math="287.5\text{ mg}" /> of the drug just before the second midday dose.
+
+# Solution
+
+> Whenever working backward lands right on the <InlineMath math="400\text{ mg}" /> per-dose cap, every body weight at or above that cutoff produces the exact same drug level.
+
 This time the amount of the drug is known and the body weight is what you're after. Work backwards: write that amount in terms of the dose <InlineMath math="D" />, find <InlineMath math="D" />, then find every body weight that gives that dose. In the last step, **the** <InlineMath math="400\text{ mg}" /> **cap means the answer isn't a single number**.
 
-# The amount in terms of the dose
+## The amount in terms of the dose
 
 On the first day the amount after the evening dose is <InlineMath math="\tfrac{7}{4}D" />, because after the morning dose it's <InlineMath math="D" />, after the midday dose <InlineMath math="\tfrac{1}{2}D+D=\tfrac{3}{2}D" />, and after the evening dose <InlineMath math="\tfrac{3}{4}D+D=\tfrac{7}{4}D" />. **The** <InlineMath math="12" /> **night hours divide that amount by** <InlineMath math="4" />.
 
@@ -9,7 +21,7 @@ On the first day the amount after the evening dose is <InlineMath math="\tfrac{7
 \text{just before the second midday dose} &= \tfrac{1}{2}\cdot\tfrac{23}{16}D=\tfrac{23}{32}D
 \end{aligned}" />
 
-# The dose taken
+## The dose taken
 
 Set this equal to **the known amount**.
 
@@ -18,9 +30,11 @@ Set this equal to **the known amount**.
 D &= \frac{287.5\cdot32}{23}=\frac{9{,}200}{23}=400\text{ mg}
 \end{aligned}" />
 
-# The possible body weights
+## The possible body weights
 
-The dose taken is always a multiple of <InlineMath math="50\text{ mg}" />, since <InlineMath math="2.5\text{ mL}" /> of syrup holds <InlineMath math="50\text{ mg}" />, and it's rounded down to that multiple. If the allowed dose is under <InlineMath math="400\text{ mg}" />, the child takes at most <InlineMath math="350\text{ mg}" />. So the allowed dose has to be at least <InlineMath math="400\text{ mg}" />, which means <InlineMath math="10w\ge400" /> for a body weight of <InlineMath math="w\text{ kg}" />, so <InlineMath math="w\ge40" />.
+The dose taken is always a multiple of <InlineMath math="50\text{ mg}" />, since <InlineMath math="2.5\text{ mL}" /> of syrup holds <InlineMath math="50\text{ mg}" />, and it's rounded down to that multiple. If the allowed dose is under <InlineMath math="400\text{ mg}" />, the child takes at most <InlineMath math="350\text{ mg}" />.
+
+So the allowed dose has to be at least <InlineMath math="400\text{ mg}" />, which means <InlineMath math="10w\ge400" /> for a body weight of <InlineMath math="w\text{ kg}" />, giving <InlineMath math="w\ge40" />.
 
 The other way round, **every child of** <InlineMath math="40\text{ kg}" /> **or more takes exactly** <InlineMath math="400\text{ mg}" /> because of the per-dose cap. A child of <InlineMath math="40\text{ kg}" />, <InlineMath math="50\text{ kg}" />, or <InlineMath math="70\text{ kg}" /> ends up with the same amount, so the weight can't be pinned down any further.
 
@@ -38,15 +52,19 @@ The chart below works out the amount just before the second midday dose for a ra
   valueLabel="Amount (mg)"
 />
 
-# Checking the answer
+Every bar from <InlineMath math="40\text{ kg}" /> onward levels off right on the <InlineMath math="287.5\text{ mg}" /> line, confirming there is no upper limit on the child's body weight.
+
+## Checking the answer
 
 For a <InlineMath math="60\text{ kg}" /> child, the dose is <InlineMath math="400\text{ mg}" />. The amount is <InlineMath math="175\text{ mg}" /> **before the second morning dose**, <InlineMath math="575\text{ mg}" /> after it, and then <InlineMath math="287.5\text{ mg}" /> before the midday dose. For a <InlineMath math="39\text{ kg}" /> child, the dose is <InlineMath math="350\text{ mg}" /> and the amount is only <InlineMath math="\tfrac{23}{32}\cdot350\approx251.6\text{ mg}" />.
 
-# The wrong options
+## The wrong options
 
 - At least <InlineMath math="37.5\text{ kg}" /> assumes the dose is rounded to the nearest multiple of <InlineMath math="50\text{ mg}" />, but the rule **rounds down**. A <InlineMath math="38\text{ kg}" /> child takes only <InlineMath math="350\text{ mg}" />.
 - At least <InlineMath math="40\text{ kg}" /> but under <InlineMath math="45\text{ kg}" /> uses the measuring-spoon rule correctly but forgets the <InlineMath math="400\text{ mg}" /> cap, which makes heavier children take <InlineMath math="400\text{ mg}" /> too.
 - Exactly <InlineMath math="40\text{ kg}" /> just solves <InlineMath math="10w=400" /> and forgets both the per-dose cap and the measuring-spoon rule.
 - Exactly <InlineMath math="57.5\text{ kg}" /> forgets what's left from the first day, so it solves <InlineMath math="\tfrac{1}{2}D=287.5" /> and uses <InlineMath math="D=575" /> with no cap.
 
-So every possible body weight of the child is at least <InlineMath math="40\text{ kg}" />.
+# Answer
+
+**All possible body weights of the child are at least <InlineMath math="40\text{ kg}" />**.

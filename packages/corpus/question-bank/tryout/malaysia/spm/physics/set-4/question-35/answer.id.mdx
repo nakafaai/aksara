@@ -1,6 +1,33 @@
-# Tentukan di mana tegangan harus naik, lalu tentukan resistor untuk titik peralihan
+# Diketahui
 
-Saat ruangan menghangat, hambatan termistor turun dan bagiannya dari <InlineMath math="5{,}0" /> V ikut turun. Masukan harus **naik**, jadi harus diambil pada resistor tetap, dengan termistor di atas.
+Termistor dan resistor tetap yang dirangkai seri pada <InlineMath math="5{,}0\text{ V}" /> membentuk pembagi tegangan, dan **tegangan pada komponen bawah** diteruskan ke rangkaian logika yang membunyikan alarm saat tegangan itu **naik ke <InlineMath math="2{,}5\text{ V}" />**. Termistor bernilai <InlineMath math="10\text{ k}\Omega" /> pada <InlineMath math="25^\circ\text{C}" />, <InlineMath math="8{,}0\text{ k}\Omega" /> pada <InlineMath math="30^\circ\text{C}" />, <InlineMath math="4{,}0\text{ k}\Omega" /> pada <InlineMath math="45^\circ\text{C}" />, dan <InlineMath math="2{,}0\text{ k}\Omega" /> pada <InlineMath math="60^\circ\text{C}" />. Alarm harus mulai berbunyi pada <InlineMath math="45^\circ\text{C}" />.
+
+# Ditanyakan
+
+Resistor tetap dan posisi termistor, suhu peralihan dengan resistor dua kali lebih besar, dan ambang yang mengembalikan <InlineMath math="45^\circ\text{C}" />.
+
+# Penyelesaian
+
+Dua teman berbagi sebungkus permen sesuai ukuran badan mereka. Jika yang satu mengecil, **bagian teman yang lain bertambah**. Pada pembagi tegangan, dua hambatan berbagi tegangan sumber dengan cara yang sama, jadi saat hambatan termistor yang hangat mengecil, resistor tetap mendapat bagian tegangan yang lebih besar.
+
+> Pada pembagi tegangan, setiap komponen mengambil bagian tegangan sumber sebanding dengan hambatannya. Keluaran harus diambil pada komponen yang bagiannya bertambah saat alarm seharusnya berbunyi.
+
+## Posisi termistor
+
+Hambatan termistor turun saat hangat, jadi bagian tegangannya turun. Masukan harus **naik saat suhu naik**, jadi diambil pada resistor tetap di bawah, dengan termistor di atas. Keluaran pada resistor tetap <InlineMath math="R" /> adalah
+
+<BlockMath math="V_{\text{out}}=5{,}0\times\frac{R}{R+R_T}" />
+
+## Menentukan resistor tetap
+
+Masukan bernilai <InlineMath math="2{,}5\text{ V}" />, setengah tegangan sumber, saat **kedua hambatan sama**, jadi resistor tetap harus sama dengan termistor pada <InlineMath math="45^\circ\text{C}" />:
+
+<BlockMath math="\begin{aligned}
+2{,}5 &= 5{,}0\times\frac{R}{R+4{,}0}\\
+R &= 4{,}0\text{ k}\Omega
+\end{aligned}" />
+
+Diagram alir di bawah menjalankan rancangan ini dari sifat termistor sampai nilai resistor. Kotak terakhirnya memeriksa masukan pada suhu ruang.
 
 <Mermaid
   title={<>Merancang Pembagi Tegangan</>}
@@ -14,12 +41,23 @@ Saat ruangan menghangat, hambatan termistor turun dan bagiannya dari <InlineMath
   `}
 />
 
-Masukan mencapai <InlineMath math="2{,}5" /> V saat kedua hambatan sama, jadi resistor tetap harus sama dengan termistor pada <InlineMath math="45^\circ\text{C}" />: <InlineMath math="4{,}0\text{ k}\Omega" />. Pada <InlineMath math="25^\circ\text{C}" /> masukannya <InlineMath math="5{,}0 \times 4{,}0 \div (10 + 4{,}0) = 1{,}4" /> V, jauh di bawah titik picu.
+Pada <InlineMath math="25^\circ\text{C}" /> masukannya hanya <InlineMath math="1{,}4\text{ V}" />, jadi **alarm tetap diam** di ruangan biasa.
 
-**Resistor lebih besar, lalu ambang baru**: dengan resistor tetap <InlineMath math="8{,}0\text{ k}\Omega" />, masukan mencapai <InlineMath math="2{,}5" /> V saat termistor juga <InlineMath math="8{,}0\text{ k}\Omega" />, pada <InlineMath math="30^\circ\text{C}" />, terlalu awal. Pada <InlineMath math="45^\circ\text{C}" /> masukannya kini <InlineMath math="5{,}0 \times 8{,}0 \div (4{,}0 + 8{,}0) = 3{,}3" /> V, jadi ambang harus dinaikkan ke <InlineMath math="3{,}3" /> V.
+## Resistor dua kali lebih besar
 
-# Kenapa pilihan lain salah
+Dengan resistor tetap <InlineMath math="8{,}0\text{ k}\Omega" />, kedua bagian sama saat termistor juga <InlineMath math="8{,}0\text{ k}\Omega" />, yaitu pada <InlineMath math="30^\circ\text{C}" />. Alarm kini berbunyi **terlalu awal**. Supaya alarm mulai berbunyi pada <InlineMath math="45^\circ\text{C}" /> lagi, ambang harus sama dengan masukan pada suhu itu:
 
-- Dengan termistor di bawah masukan **turun** saat ruangan menghangat, jadi alarm hanya berbunyi saat dingin.
-- Resistor tetap yang lebih besar mengambil bagian tegangan lebih besar, jadi titik picu tercapai lebih awal, pada suhu lebih rendah, dan <InlineMath math="1{,}7\text{ V}" /> adalah bagian termistor, bukan masukan.
+<BlockMath math="\begin{aligned}
+V_{\text{out}} &= 5{,}0\times\frac{8{,}0}{8{,}0+4{,}0}\\
+&= 3{,}3\text{ V}
+\end{aligned}" />
+
+## Jawaban yang membalik pembagi tegangan
+
+- Dengan termistor di bawah, masukan **turun saat ruangan menghangat**, jadi alarm hanya berbunyi saat dingin.
+- <InlineMath math="60^\circ\text{C}" /> dengan <InlineMath math="1{,}7\text{ V}" /> lupa bahwa resistor tetap yang lebih besar mengambil bagian lebih besar dan beralih lebih awal, dan <InlineMath math="1{,}7\text{ V}" /> adalah bagian termistor, bukan masukan.
 - <InlineMath math="10\text{ k}\Omega" /> sama dengan termistor pada <InlineMath math="25^\circ\text{C}" />, jadi alarm berbunyi pada suhu ruang.
+
+# Jawaban
+
+Rangkaian butuh **resistor tetap <InlineMath math="4{,}0\text{ k}\Omega" /> dengan termistor di atas, resistor dua kali lipat akan memicu alarm pada <InlineMath math="30^\circ\text{C}" />, dan ambangnya lalu harus <InlineMath math="3{,}3\text{ V}" />**.

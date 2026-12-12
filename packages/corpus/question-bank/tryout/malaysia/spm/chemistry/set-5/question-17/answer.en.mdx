@@ -1,21 +1,64 @@
-# The rise in temperature gives the enthalpy change, and the warm liquid shrinks as it cools
+# Given
 
-The water warms, so dissolving releases heat and **the enthalpy change is negative**. A liquid contracts as it cools, so a flask filled to the mark while warm holds less than <InlineMath math="250\text{ cm}^3" /> once cold. The same <InlineMath math="0.100\text{ mol}" /> in a smaller volume is more concentrated.
+Some sodium hydroxide in an open bottle has taken in carbon dioxide. A **<InlineMath math="25.0\text{ cm}^3" /> sample is titrated with <InlineMath math="0.100\text{ mol dm}^{-3}" /> hydrochloric acid** using two indicators.
 
-<Mermaid
-  title={<>Why the warm flask gives a stronger solution</>}
-  description={<>Filled while warm, the solution contracts as it cools, so the same moles sit in less than <InlineMath math="250\text{ cm}^3" />.</>}
-  chart={"flowchart LR\n  W[\"Warm: filled to the mark\"] --> C[\"Cools and contracts\"]\n  C --> V[\"Volume below 250 cm3\"]\n  V --> H[\"Same moles in less volume: above 0.400 mol dm-3\"]"}
-/>
+- **Phenolphthalein** changes once hydroxide is neutralised and carbonate has become hydrogencarbonate. Burette from <InlineMath math="0.50" /> to <InlineMath math="22.50\text{ cm}^3" />.
+- **Methyl orange** changes once hydrogencarbonate has become carbon dioxide. Burette from <InlineMath math="22.50" /> to <InlineMath math="25.50\text{ cm}^3" />.
+- Molar volume at room conditions: <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
+
+# Asked
+
+The concentration of sodium carbonate in the bottle, the concentration of sodium hydroxide left, and the volume of carbon dioxide at room conditions taken in by each <InlineMath math="\text{dm}^3" /> of the solution.
+
+# Solution
+
+Picture a train with two stops. Passengers with a one-stop ticket all leave at the first stop, while passengers with a two-stop ticket only get a stamp there. At the second stop **only the two-stop passengers remain**, so counting that stop counts them exactly. Carbonate ions are the two-stop passengers here.
+
+> In a two-indicator titration the second titre counts the carbonate on its own, while the first titre counts the hydroxide plus one hydrogen ion for every carbonate ion.
+
+## Reading the burette twice
+
+Each titre runs from its own start reading, so **the second titre starts at <InlineMath math="22.50\text{ cm}^3" />, not at zero**:
 
 <BlockMath math="\begin{aligned}
-Q&=100\times4.2\times10.6=4452\text{ J}=4.452\text{ kJ}\\
-n(\text{NaOH})&=\tfrac{4.00}{40}=0.100\text{ mol}\\
-\Delta H&=-\tfrac{4.452}{0.100}=-44.5\text{ kJ mol}^{-1}
+V_1&=22.50-0.50=22.00\text{ cm}^3\\
+V_2&=25.50-22.50=3.00\text{ cm}^3
 \end{aligned}" />
 
-# Why the other options are wrong
+## The second titre counts the carbonate
 
-- A temperature rise means heat is released, so the sign is negative, not positive.
-- A less concentrated solution would need the volume to grow. **Cooling makes the liquid shrink**.
-- <InlineMath math="-4.45\text{ kJ mol}^{-1}" /> divides by <InlineMath math="1.00\text{ mol}" /> instead of <InlineMath math="0.100\text{ mol}" />, and the flask's volume does depend on temperature.
+After phenolphthalein changes, every carbonate ion has become one hydrogencarbonate ion, and **each needs exactly one more hydrogen ion**. The chart below shows the pH of the sample as the acid goes in. Compare the gap between the two steep falls with the volume before the first fall.
+
+<Chart
+  title={<>pH of the sample as the acid goes in</>}
+  description={<>The first fall near <InlineMath math="22.0\text{ cm}^3" /> is where phenolphthalein changes, the second near <InlineMath math="25.0\text{ cm}^3" /> is where methyl orange changes.</>}
+  categories={["0 cm³", "4 cm³", "8 cm³", "12 cm³", "16 cm³", "20 cm³", "21 cm³", "22 cm³", "23 cm³", "24 cm³", "25 cm³", "26 cm³", "28 cm³"]}
+  series={[
+    { label: "pH", mark: "line", values: [12.88, 12.71, 12.52, 12.28, 11.88, 10.53, 10.0, 8.33, 6.65, 6.05, 4.29, 2.71, 2.25] },
+  ]}
+  valueLabel="pH"
+/>
+
+The two falls sit near <InlineMath math="22" /> and <InlineMath math="25\text{ cm}^3" />, so the short stretch of <InlineMath math="3\text{ cm}^3" /> between them belongs to the hydrogencarbonate alone.
+
+## Separating the two jobs of the first titre
+
+**The first titre did two jobs at once**, neutralising the hydroxide and turning carbonate into hydrogencarbonate. Take the carbonate out of it, then turn each amount into a concentration:
+
+<BlockMath math="\begin{aligned}
+n(\text{CO}_3^{\,2-})&=0.100\times3.00=0.300\text{ mmol}\ \Rightarrow\ c=\tfrac{0.300}{25.0}=0.0120\text{ mol dm}^{-3}\\
+n(\text{OH}^-)&=0.100\times22.00-0.300=1.90\text{ mmol}\ \Rightarrow\ c=\tfrac{1.90}{25.0}=0.0760\text{ mol dm}^{-3}\\
+V(\text{CO}_2)&=0.0120\times24\,000=288\text{ cm}^3
+\end{aligned}" />
+
+Each carbonate ion came from one carbon dioxide molecule, so every <InlineMath math="\text{dm}^3" /> of the solution took in <InlineMath math="0.0120\text{ mol}" /> of the gas.
+
+## Titres split the wrong way
+
+- <InlineMath math="0.0880\text{ mol dm}^{-3}" /> of hydroxide calls the whole first titre hydroxide and forgets that **carbonate also took a hydrogen ion there**.
+- <InlineMath math="0.0640\text{ mol dm}^{-3}" /> takes the carbonate off the first titre twice, as if both of its hydrogen ions came before phenolphthalein changed.
+- <InlineMath math="0.00600\text{ mol dm}^{-3}" /> with <InlineMath math="144\text{ cm}^3" /> halves the second titre, as if **both carbonate steps came after the first colour change**.
+
+# Answer
+
+The bottle holds **<InlineMath math="0.0120\text{ mol dm}^{-3}" /> of sodium carbonate** and **<InlineMath math="0.0760\text{ mol dm}^{-3}" /> of sodium hydroxide**, and each <InlineMath math="\text{dm}^3" /> has taken in **<InlineMath math="288\text{ cm}^3" /> of carbon dioxide**.

@@ -1,6 +1,20 @@
+# Given
+
+The symbol <InlineMath math="n!" /> is the product of all natural numbers from <InlineMath math="1" /> to <InlineMath math="n" />.
+
+The divisor is <InlineMath math="6^{12}\cdot 10^{6}" />, and the target is **the smallest <InlineMath math="n" />** for which <InlineMath math="n!" /> is **divisible** by it.
+
+# Asked
+
+The smallest natural number <InlineMath math="n" /> for which <InlineMath math="n!" /> is divisible by <InlineMath math="6^{12}\cdot 10^{6}" />.
+
+# Solution
+
+> Multiples of <InlineMath math="9" /> and <InlineMath math="27" /> contribute more than one factor of <InlineMath math="3" />, so the count of a prime in <InlineMath math="n!" /> can jump, and that jump is what fixes the smallest <InlineMath math="n" />.
+
 The divisor is built from a few primes, so first break it into prime powers. Then count how many times each prime appears in <InlineMath math="n!" />. The answer is decided by **the prime that is satisfied last**, which isn't necessarily the largest prime.
 
-# The prime factorization of the divisor
+## The prime factorization of the divisor
 
 Use <InlineMath math="6=2\cdot 3" /> and <InlineMath math="10=2\cdot 5" />.
 
@@ -8,7 +22,7 @@ Use <InlineMath math="6=2\cdot 3" /> and <InlineMath math="10=2\cdot 5" />.
 
 So <InlineMath math="n!" /> needs **at least <InlineMath math="18" /> factors of <InlineMath math="2" />, <InlineMath math="12" /> factors of <InlineMath math="3" />, and <InlineMath math="6" /> factors of <InlineMath math="5" />**.
 
-# Counting prime factors in a factorial
+## Counting prime factors in a factorial
 
 Every multiple of <InlineMath math="p" /> from <InlineMath math="1" /> to <InlineMath math="n" /> gives one factor of <InlineMath math="p" />. Every multiple of <InlineMath math="p^2" /> gives one extra factor, every multiple of <InlineMath math="p^3" /> one more, and so on. The symbol <InlineMath math="\lfloor y\rfloor" /> means the greatest integer not exceeding <InlineMath math="y" />. With it, the number of factors of <InlineMath math="p" /> in <InlineMath math="n!" /> is
 
@@ -16,7 +30,7 @@ Every multiple of <InlineMath math="p" /> from <InlineMath math="1" /> to <Inlin
 
 This shows that numbers like <InlineMath math="9" /> or <InlineMath math="27" /> **give more than one factor of <InlineMath math="3" />**.
 
-# The condition for each prime
+## The condition for each prime
 
 Find the smallest <InlineMath math="n" /> that works for each prime on its own.
 
@@ -44,10 +58,26 @@ The chart below counts the factors of <InlineMath math="3" /> and <InlineMath ma
   valueLabel="Number of factors"
 />
 
-# Checking the result
+At <InlineMath math="n=25" /> and <InlineMath math="n=26" />, the bars for the factor <InlineMath math="5" /> are already high enough, but the bars for the factor <InlineMath math="3" /> are still below the line at <InlineMath math="12" />. So **the factor <InlineMath math="3" /> is the last condition to be met**, and it decides the answer.
 
-For <InlineMath math="n=27" />, the number of factors of <InlineMath math="2" /> is <InlineMath math="13+6+3+1=23\ge 18" />, there are <InlineMath math="13\ge 12" /> factors of <InlineMath math="3" />, and <InlineMath math="5+1=6" /> factors of <InlineMath math="5" />. For <InlineMath math="n=26" />, there are **only <InlineMath math="10" /> factors of <InlineMath math="3" />**, so <InlineMath math="26!" /> isn't divisible yet.
+## Checking the result
 
-Common traps: answering <InlineMath math="25" /> because the largest prime <InlineMath math="5" /> seems to decide, answering <InlineMath math="20" /> because <InlineMath math="2^{18}" /> has the biggest exponent, or answering <InlineMath math="36" /> because you think you need <InlineMath math="12" /> multiples of <InlineMath math="3" /> and forget that <InlineMath math="9" />, <InlineMath math="18" />, and <InlineMath math="27" /> give extra factors.
+For <InlineMath math="n=27" />, all three prime requirements are met.
 
-So the smallest natural number is <InlineMath math="n=27" />.
+<BlockMath math="\begin{aligned}
+\text{factor } 2&:\ 13+6+3+1=23\ge 18\\
+\text{factor } 3&:\ 9+3+1=13\ge 12\\
+\text{factor } 5&:\ 5+1=6\ge 6
+\end{aligned}" />
+
+For <InlineMath math="n=26" />, there are **only <InlineMath math="10" /> factors of <InlineMath math="3" />**, so <InlineMath math="26!" /> isn't divisible yet.
+
+Three wrong answers come up often because the wrong condition is used to decide <InlineMath math="n" />.
+
+- The answer <InlineMath math="25" /> comes from thinking the largest prime <InlineMath math="5" /> decides.
+- The answer <InlineMath math="20" /> comes from looking only at the biggest exponent, in <InlineMath math="2^{18}" />.
+- The answer <InlineMath math="36" /> comes from thinking you need <InlineMath math="12" /> multiples of <InlineMath math="3" /> and forgetting that <InlineMath math="9" />, <InlineMath math="18" />, and <InlineMath math="27" /> give extra factors.
+
+# Answer
+
+**The smallest natural number <InlineMath math="n" /> for which <InlineMath math="n!" /> is divisible by <InlineMath math="6^{12}\cdot 10^{6}" /> is <InlineMath math="27" />**.

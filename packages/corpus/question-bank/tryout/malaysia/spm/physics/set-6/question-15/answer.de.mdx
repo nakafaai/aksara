@@ -1,6 +1,40 @@
-# Die Verzögerung fügt eine eigene Phasenverschiebung hinzu, die umgekehrte Kopie ist nicht mehr gegenläufig
+# Gegeben
 
-Die Periode des Brummens ist <InlineMath math="5{,}0" /> ms, eine Verzögerung von <InlineMath math="1{,}0" /> ms ist also **ein Fünftel Periode**, eine Phasenverschiebung von <InlineMath math="72^\circ" />. Mit der Umkehr um <InlineMath math="180^\circ" /> liegt die Kopie <InlineMath math="108^\circ" /> neben dem Brummen.
+Ein Kopfhörer mit Geräuschunterdrückung nimmt ein gleichmäßiges Brummen von <InlineMath math="200\text{ Hz}" /> auf und spielt eine umgekehrte Kopie mit gleicher Amplitude ins Ohr. **Das Umkehren verschiebt die Phase um <InlineMath math="180^\circ" />**, und **die Elektronik verzögert die Kopie um <InlineMath math="1{,}0\text{ ms}" />**. Zwei Wellen gleicher Frequenz und Amplitude <InlineMath math="A" /> mit der Phasendifferenz <InlineMath math="\phi" /> addieren sich zu einer Welle mit der folgenden Amplitude.
+
+<BlockMath math="A_R = 2A\cos\frac{\phi}{2}" />
+
+# Gesucht
+
+Was die Person hört, wenn die verzögerte, umgekehrte Kopie auf das Brummen trifft.
+
+# Lösung
+
+Zwei Kinder, die eine Schaukel von entgegengesetzten Seiten anschieben, heben sich nur auf, wenn sie genau im selben Moment drücken. Drückt eines etwas zu spät, **hilft ein Teil jedes Stoßes der Schaukel**, statt gegen sie zu arbeiten.
+
+> Umkehr und Verzögerung verschieben beide die Phase der Kopie. Auslöschung braucht eine Gesamtdifferenz von genau <InlineMath math="180^\circ" />, also verdirbt jede Verzögerung sie, die gegenüber der Periode nicht winzig ist.
+
+## Phasenverschiebung durch die Verzögerung
+
+Bestimme zuerst die Periode des Brummens, dann den Anteil der Periode, den die Verzögerung ausmacht. Eine ganze Periode entspricht **<InlineMath math="360^\circ" /> Phase**.
+
+<BlockMath math="\begin{aligned}
+T &= \frac{1}{f} = \frac{1}{200} = 5{,}0\text{ ms}\\
+\frac{1{,}0\text{ ms}}{5{,}0\text{ ms}} &= \frac15\\
+\Delta\phi_\text{Verz} &= \frac15\times 360^\circ = 72^\circ
+\end{aligned}" />
+
+## Gesamte Phasendifferenz und neue Amplitude
+
+Die Umkehr verschiebt die Kopie um <InlineMath math="180^\circ" />, und die Verzögerung nimmt <InlineMath math="72^\circ" /> davon zurück, also sind die beiden Wellen **nicht mehr genau gegenläufig**.
+
+<BlockMath math="\begin{aligned}
+\phi &= 180^\circ - 72^\circ = 108^\circ\\
+A_R &= 2A\cos\frac{108^\circ}{2} = 2A\cos 54^\circ\\
+&= 2(0{,}588)A = 1{,}18A
+\end{aligned}" />
+
+Das Flussdiagramm verfolgt das Brummen von seiner Periode bis zu dem, was im Ohr ankommt. Achte auf den Schritt, der Umkehr und Verzögerung verbindet.
 
 <Mermaid
   title={<>Eine kleine Verzögerung verdirbt die Auslöschung</>}
@@ -14,10 +48,14 @@ Die Periode des Brummens ist <InlineMath math="5{,}0" /> ms, eine Verzögerung v
   `}
 />
 
-Die beiden Wellen addieren sich zu <InlineMath math="2A\cos 54^\circ = 1{,}18A" />, das Brummen ist also **lauter als vorher**, etwa <InlineMath math="1{,}2" />-mal seine Amplitude. Auslöschung verlangt eine Verzögerung weit unter der Periode.
+Die Summe ist **lauter als das Brummen allein**, also fügt der Kopfhörer mit dieser Verzögerung Lärm hinzu, statt ihn zu entfernen. Auslöschung braucht eine Verzögerung, die viel kürzer ist als die Periode von <InlineMath math="5{,}0\text{ ms}" />.
 
-# Warum die anderen Antworten falsch sind
+## Aussagen mit falsch eingeschätzter Phase
 
-- Eine genau umgekehrte Kopie löscht nur aus, wenn sie **im Takt** ankommt, und die Verzögerung bringt sie aus dem Takt.
-- Ein Fünftel der Amplitude hält den Verzögerungsanteil für die **Größe** des Ergebnisses, doch das Ergebnis folgt aus der Phasendifferenz.
-- <InlineMath math="1{,}6" />-mal nimmt nur die Verzögerung und vergisst die **Umkehr**, die <InlineMath math="180^\circ" /> hinzufügt.
+- Die Aussage, eine genau umgekehrte Kopie lösche bei jeder Verzögerung aus, vergisst, dass die Kopie auch **im Takt** ankommen muss, und <InlineMath math="1{,}0\text{ ms}" /> verschieben sie um ein Fünftel der Periode.
+- Die Aussage, das Brummen sinke auf ein Fünftel seiner Amplitude, macht den Verzögerungsanteil zur **Größe des Ergebnisses**, doch diese Größe folgt aus der Phasendifferenz.
+- Die Aussage mit dem <InlineMath math="1{,}6" />-Fachen der Amplitude nimmt nur die <InlineMath math="72^\circ" /> der Verzögerung und vergisst **die Umkehr um <InlineMath math="180^\circ" />**.
+
+# Antwort
+
+Die Person hört **das Brummen lauter werden, auf etwa das <InlineMath math="1{,}2" />-Fache seiner Amplitude**, weil die verzögerte, umgekehrte Kopie um <InlineMath math="108^\circ" /> gegen das Brummen phasenverschoben ist.

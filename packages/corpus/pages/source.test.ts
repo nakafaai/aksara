@@ -85,12 +85,34 @@ layer(Path.layer)("public page source", (it) => {
         const injected = yield* decodePageSources([pageSource()]);
 
         expect(Arr.map(defaults, ({ pageKey }) => pageKey)).toEqual([
+          "about",
           "data-processing-agreement",
           "developers",
           "imprint",
           "privacy-policy",
           "security-policy",
           "terms-of-service",
+          "features-3d-labs",
+          "features-ai-tutor",
+          "features-curriculum",
+          "features-for-parents",
+          "features-practice",
+          "features-tryout",
+          "school-classroom",
+          "school-exams",
+          "school-insight",
+          "school-parents",
+          "school-reports",
+          "school-security",
+          "nakafa-school-vs-google-classroom",
+          "nakafa-school-vs-quizizz",
+          "nakafa-vs-brilliant",
+          "nakafa-vs-cerebrum",
+          "nakafa-vs-colearn",
+          "nakafa-vs-khan-academy",
+          "nakafa-vs-pahamify",
+          "nakafa-vs-quipper",
+          "nakafa-vs-ruangguru",
         ]);
         expect(injected).toEqual([pageSource()]);
       })
@@ -179,8 +201,9 @@ layer(Path.layer)("public page source", (it) => {
           ["ms", "Sumber untuk Pembangun"]
         );
         for (const { rawMdx, route } of documents) {
-          const expectedTitle = Option.getOrUndefined(
-            HashMap.get(expectedTitles, route.appLocale)
+          const expectedTitle = expectedTitles.pipe(
+            HashMap.get(route.appLocale),
+            Option.getOrUndefined
           );
           expect(expectedTitle).toBeDefined();
           expect(rawMdx).toContain(`title: "${expectedTitle}"`);
@@ -190,12 +213,13 @@ layer(Path.layer)("public page source", (it) => {
   );
 
   it.effect(
-    "keeps every locale of each legal page in the English block order",
+    "keeps every locale of the about page and each legal page in the English block order",
     () =>
       Effect.gen(function* () {
         const corpusRoot = yield* resolveCorpusRoot;
         const registry = yield* decodePageRegistry();
         for (const pageKey of [
+          "about",
           "data-processing-agreement",
           "imprint",
           "privacy-policy",

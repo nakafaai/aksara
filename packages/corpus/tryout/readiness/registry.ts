@@ -2,6 +2,8 @@ import { Array as Arr, Effect, MutableHashMap, Option, Schema } from "effect";
 
 import type { QuestionSet } from "#corpus/question-bank/source";
 import { tuDarmstadtEntranceReadiness } from "#corpus/tryout/germany/entrance/readiness/darmstadt";
+import { kaiserslauternEntranceReadiness } from "#corpus/tryout/germany/entrance/readiness/kaiserslautern";
+import { tuDarmstadtFspReadiness } from "#corpus/tryout/germany/feststellungspruefung/readiness/darmstadt";
 import { snbtReadiness } from "#corpus/tryout/indonesia/snbt/readiness";
 import { tkaAdvancedMathematicsReadiness } from "#corpus/tryout/indonesia/tka/readiness/advanced";
 import { tkaCompulsoryMathematicsReadiness } from "#corpus/tryout/indonesia/tka/readiness/compulsory";
@@ -21,6 +23,8 @@ const readinessPrograms = [
   tkaEnglishReadiness,
   tkaAdvancedMathematicsReadiness,
   tuDarmstadtEntranceReadiness,
+  kaiserslauternEntranceReadiness,
+  tuDarmstadtFspReadiness,
   spmPhysicsReadiness,
   spmChemistryReadiness,
   spmBiologyReadiness,
@@ -72,8 +76,9 @@ export const validateAssessmentReadinessEntries = Effect.fn(
   for (const source of sources) {
     for (const track of source.tracks) {
       const identity = readinessIdentity({ ...source, trackKey: track.key });
-      const selected = Option.getOrUndefined(
-        MutableHashMap.get(available, identity)
+      const selected = available.pipe(
+        MutableHashMap.get(identity),
+        Option.getOrUndefined
       );
       if (selected === undefined) {
         return yield* new AssessmentReadinessRegistryError({
@@ -85,8 +90,11 @@ export const validateAssessmentReadinessEntries = Effect.fn(
       MutableHashMap.remove(available, identity);
     }
   }
-  const orphan = Option.getOrUndefined(
-    Arr.head(Arr.fromIterable(MutableHashMap.values(available)))
+  const orphan = available.pipe(
+    MutableHashMap.values,
+    Arr.fromIterable,
+    Arr.head,
+    Option.getOrUndefined
   );
   if (orphan !== undefined) {
     return yield* new AssessmentReadinessRegistryError({

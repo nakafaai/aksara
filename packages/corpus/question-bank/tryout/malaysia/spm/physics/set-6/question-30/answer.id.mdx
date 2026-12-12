@@ -1,25 +1,59 @@
-# Secara seri GGL dan hambatan dalam dijumlahkan, secara paralel hanya hambatannya yang terbagi
+# Diketahui
 
-Secara seri sel-sel memberi <InlineMath math="4{,}5" /> V dengan <InlineMath math="1{,}5\,\Omega" /> di dalam, jadi <InlineMath math="I = 4{,}5 \div 3{,}5 = 1{,}29" /> A dan lampu memakai <InlineMath math="1{,}29^2 \times 2{,}0 = 3{,}3" /> W.
+Tiga sel identik, masing-masing dengan GGL <InlineMath math="1{,}5\text{ V}" /> dan **hambatan dalam <InlineMath math="0{,}50\,\Omega" />**, menyalakan lampu berhambatan tetap <InlineMath math="2{,}0\,\Omega" />.
+
+# Ditanyakan
+
+Daya lampu saat ketiga sel dirangkai paralel, dan saat dua sel paralel dirangkai seri dengan sel ketiga.
+
+# Penyelesaian
+
+Dua pompa taman yang dipasang berdampingan memberi dorongan sama seperti satu pompa, tetapi masing-masing bekerja lebih ringan. **Dipasang berurutan, dorongannya bertambah**. Sel berlaku sama: paralel membagi hambatan dalam, seri menambah GGL.
+
+> Daya lampu mengikuti arus, dan arus bergantung pada total dorongan serta total hambatan di dalam sel.
+
+## Ketiga sel paralel
+
+Tiga jalur yang sama memotong **hambatan dalam menjadi sepertiga**, sedangkan GGL tetap seperti satu sel:
+
+<BlockMath math="\begin{aligned}
+r&=\tfrac{0{,}50}{3}=0{,}167\,\Omega\\
+I&=\tfrac{1{,}5}{0{,}167+2{,}0}=0{,}692\text{ A}\\
+P&=0{,}692^2\times2{,}0=0{,}96\text{ W}
+\end{aligned}" />
+
+## Pasangan paralel seri dengan sel ketiga
+
+Pasangan paralel bekerja sebagai **satu sel <InlineMath math="1{,}5\text{ V}" /> dengan <InlineMath math="0{,}25\,\Omega" /> di dalamnya**, dan sel ketiga menambah dorongan serta hambatannya sendiri:
+
+<BlockMath math="\begin{aligned}
+E&=1{,}5+1{,}5=3{,}0\text{ V},\qquad r=0{,}25+0{,}50=0{,}75\,\Omega\\
+I&=\tfrac{3{,}0}{0{,}75+2{,}0}=1{,}09\text{ A}\\
+P&=1{,}09^2\times2{,}0=2{,}4\text{ W}
+\end{aligned}" />
+
+Diagram alir berikut punya dua baris, paralel di atas dan susunan campuran di bawah. Baca tiap baris dari kiri ke kanan.
 
 <Mermaid
-  title={<>Seri Menjumlahkan Semuanya, Paralel Membagi Hambatan</>}
-  description={<>Secara seri GGL dan hambatan dalam sama-sama dijumlahkan. Secara paralel GGL tetap seperti satu sel, sedangkan hambatan dalam turun menjadi sepertiga.</>}
+  title={<>Paralel Membagi, Seri Menambah</>}
+  description={<>Secara paralel GGL tetap seperti satu sel sedangkan hambatan dalam turun menjadi sepertiga. Susunan campuran memasang pasangan paralel seri dengan satu sel, jadi GGL menjadi dua kali.</>}
   chart={`
     flowchart LR
-      N0["Seri: 4,5 V, dalam 1,5 Ω"] --> N1["I = 4,5 ÷ (1,5 + 2,0) = 1,29 A"]
-      N1 --> N2["P = 1,29² × 2,0 = 3,3 W"]
-      N3["Paralel: 1,5 V, dalam 0,50 ÷ 3 = 0,17 Ω"] --> N4["I = 1,5 ÷ (0,17 + 2,0) = 0,69 A"]
-      N4 --> N5["P = 0,69² × 2,0 = 0,96 W"]
+      N0["Paralel: 1,5 V, dalam 0,50 ÷ 3 = 0,17 Ω"] --> N1["I = 1,5 ÷ (0,17 + 2,0) = 0,69 A"]
+      N1 --> N2["P = 0,69² × 2,0 = 0,96 W"]
+      N3["Campuran: 3,0 V, dalam 0,25 + 0,50 = 0,75 Ω"] --> N4["I = 3,0 ÷ (0,75 + 2,0) = 1,09 A"]
+      N4 --> N5["P = 1,09² × 2,0 = 2,4 W"]
   `}
 />
 
-Secara paralel GGL tetap <InlineMath math="1{,}5" /> V tetapi hambatan dalam **turun menjadi sepertiga**, <InlineMath math="0{,}17\,\Omega" />. Maka <InlineMath math="I = 1{,}5 \div 2{,}17 = 0{,}69" /> A dan lampu memakai <InlineMath math="0{,}96" /> W.
+**Susunan campuran memberi lampu dua setengah kali daya susunan paralel**.
 
-**Susunan campuran**: pasangan paralel bertindak sebagai satu sel <InlineMath math="1{,}5" /> V dengan <InlineMath math="0{,}25\,\Omega" /> di dalam. Diseri dengan sel ketiga menjadi <InlineMath math="3{,}0" /> V dan <InlineMath math="0{,}75\,\Omega" />, jadi <InlineMath math="I = 3{,}0 \div 2{,}75 = 1{,}09" /> A dan <InlineMath math="P = I^2 R = 2{,}4" /> W, di antara dua susunan lainnya.
+## Jawaban yang meleset
 
-# Kenapa pilihan lain salah
+- <InlineMath math="1{,}1\text{ W}" /> dan <InlineMath math="4{,}5\text{ W}" /> mengabaikan hambatan dalam, padahal **tiap sel menghambat arus yang melewatinya**.
+- <InlineMath math="0{,}37\text{ W}" /> dan <InlineMath math="1{,}5\text{ W}" /> menjumlahkan hambatan dalam pada paralel juga, padahal jalur paralel membagi arus.
+- <InlineMath math="2{,}0\text{ W}" /> memberi pasangan paralel hambatan penuh <InlineMath math="0{,}50\,\Omega" />, padahal dua jalur sama membuatnya setengah.
 
-- <InlineMath math="1{,}1\text{ W}" /> dan <InlineMath math="4{,}5\text{ W}" /> melupakan **hambatan dalam** sel.
-- <InlineMath math="0{,}37\text{ W}" /> dan <InlineMath math="1{,}5\text{ W}" /> menjumlahkan hambatan dalam pada paralel juga, padahal jalur paralel **berbagi** arus.
-- <InlineMath math="2{,}0\text{ W}" /> memberi pasangan paralel <InlineMath math="0{,}50\,\Omega" /> penuh, padahal dua jalur sama **membaginya dua**.
+# Jawaban
+
+**Lampu mengambil sekitar <InlineMath math="0{,}96\text{ W}" /> dengan sel paralel, dan sekitar <InlineMath math="2{,}4\text{ W}" /> dengan susunan campuran**.

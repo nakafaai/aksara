@@ -1,10 +1,26 @@
-# Das mittlere Glied aus der ersten Bedingung
+# Gegeben
+
+Eine arithmetische Folge, deren **Glieder alle ganze Zahlen sind**, erfüllt zwei Bedingungen.
+
+<BlockMath math="u_3+u_7=34\qquad u_2\cdot u_4=112" />
+
+# Gesucht
+
+Die Summe der ersten <InlineMath math="10" /> Glieder der Folge.
+
+# Lösung
+
+> Die Bedingung der ganzen Zahlen ist keine Verzierung, denn die quadratische Gleichung für die Differenz liefert zwei Kandidaten, und nur diese Bedingung wählt einen davon aus.
+
+Stell dir eine Treppe vor, deren Stufen immer um gleich viel steigen. Stufe <InlineMath math="3" /> und Stufe <InlineMath math="7" /> sind gleich weit von Stufe <InlineMath math="5" /> entfernt, also ist ihre mittlere Höhe genau die Höhe von Stufe <InlineMath math="5" />. **Beginn bei diesem mittleren Glied und lass dann die Produktbedingung die Differenz bestimmen**.
+
+## Das mittlere Glied aus der ersten Bedingung
 
 Die Glieder <InlineMath math="u_3" /> und <InlineMath math="u_7" /> sind gleich weit von <InlineMath math="u_5" /> entfernt. In einer arithmetischen Folge gilt: **Zwei Glieder, die gleich weit von einem Glied entfernt sind, haben dieses Glied als Mittelwert**:
 
 <BlockMath math="u_3+u_7=2u_5=34\quad\Rightarrow\quad u_5=17" />
 
-# Die Differenz aus der zweiten Bedingung
+## Die Differenz aus der zweiten Bedingung
 
 Schreib die anderen Glieder mit der Differenz <InlineMath math="b" />: <InlineMath math="u_2=17-3b" /> und <InlineMath math="u_4=17-b" />.
 
@@ -15,11 +31,19 @@ Schreib die anderen Glieder mit der Differenz <InlineMath math="b" />: <InlineMa
 (b-3)(3b-59)&=0
 \end{aligned}" />
 
-Also ist <InlineMath math="b=3" /> oder <InlineMath math="b=\frac{59}{3}" />. In der Aufgabe steht, dass **alle Glieder ganze Zahlen sind**, also fällt <InlineMath math="b=\frac{59}{3}" /> weg und <InlineMath math="b=3" />.
+Diese quadratische Gleichung liefert zwei Kandidaten für die Differenz.
 
-# Zehn Glieder addieren
+<BlockMath math="b=3\qquad\text{oder}\qquad b=\tfrac{59}{3}" />
 
-Das erste Glied ist <InlineMath math="a=u_5-4b=17-12=5" />. Die Folge lautet <InlineMath math="5,8,11,14,17,20,23,26,29,32" />.
+In der Aufgabe steht, dass **alle Glieder ganze Zahlen sind**. Mit der Differenz <InlineMath math="\frac{59}{3}" /> wäre das vierte Glied <InlineMath math="-\frac{8}{3}" />, also fällt dieser Kandidat weg und die Differenz ist <InlineMath math="b=3" />.
+
+## Zehn Glieder addieren
+
+Das erste Glied bekommst du, wenn du vom fünften Glied vier Schritte zurückgehst.
+
+<BlockMath math="a=u_5-4b=17-12=5" />
+
+Die Folge lautet <InlineMath math="5,8,11,14,17,20,23,26,29,32" />.
 
 <BlockMath math="S_{10}=\frac{10}{2}\,(2\cdot5+9\cdot3)=5\cdot37=185" />
 
@@ -37,13 +61,24 @@ Die Balken unten sind die zehn Glieder. Paare den ersten Balken mit dem letzten,
   valueLabel="Wert des Glieds"
 />
 
-Probe: <InlineMath math="u_3+u_7=11+23=34" /> und <InlineMath math="u_2\cdot u_4=8\cdot14=112" />. **Beides passt**.
+Die Mittelwertlinie teilt jedes Balkenpaar gerecht, also ist **die Summe der zehn Balken zehnmal die Höhe dieser Linie**. Prüf auch beide Bedingungen der Aufgabe an dieser Folge.
 
-Die Summe der ersten <InlineMath math="10" /> Glieder ist also <InlineMath math="185" />.
+<BlockMath math="\begin{aligned}
+u_3+u_7&=11+23=34 \\
+u_2\cdot u_4&=8\cdot14=112
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+**Beides passt**.
 
-- <InlineMath math="\frac{805}{3}" /> kommt von <InlineMath math="b=\frac{59}{3}" />, deren **Glieder keine ganzen Zahlen sind**.
+## Fallen mit gebrochener Differenz und Summenformel
+
+Die falschen Optionen nehmen den verworfenen Kandidaten, zählen die Schritte der Differenz falsch oder hören vor dem Addieren auf.
+
+- <InlineMath math="\frac{805}{3}" /> kommt von der Differenz <InlineMath math="\frac{59}{3}" />, die **einige Glieder zu Brüchen macht**.
 - <InlineMath math="200" /> benutzt <InlineMath math="10b" /> in der Summenformel. Das Glied <InlineMath math="u_{10}" /> ist <InlineMath math="a+9b" />, richtig ist also <InlineMath math="9b" />.
 - <InlineMath math="153" /> ist die Summe der ersten <InlineMath math="9" /> Glieder.
 - <InlineMath math="32" /> ist das Glied <InlineMath math="u_{10}" />, nicht die Summe.
+
+# Antwort
+
+**Die Summe der ersten <InlineMath math="10" /> Glieder der Folge ist <InlineMath math="185" />**, also die Summe der Glieder von <InlineMath math="5" /> bis <InlineMath math="32" /> mit der Differenz <InlineMath math="3" />.

@@ -1,33 +1,28 @@
-import { Array as Arr, type BigDecimal, Schema } from "effect";
-
-import {
-  type PlanePoint,
-  type SceneAxis,
-  SceneAxisSchema,
-  type SpacePoint,
-} from "#contracts/math/base";
+import type { BigDecimal } from "effect";
+import { Array as Arr, Schema } from "effect";
+import type { PlanePoint, SceneAxis, SpacePoint } from "#contracts/math/base";
+import { SceneAxisSchema } from "#contracts/math/base";
 import type { AxisRange } from "#contracts/math/extent";
+import type { InfinitePathKind } from "#contracts/math/intersection";
 import {
   AxisTraversalSchema,
-  type InfinitePathKind,
   infinitePathInterval,
 } from "#contracts/math/intersection";
 import type { PlaneMathFrame } from "#contracts/math/plane";
-import {
-  type RenderThreshold,
-  visiblePathResolvable,
-} from "#contracts/math/precision";
+import type { RenderThreshold } from "#contracts/math/precision";
+import { visiblePathResolvable } from "#contracts/math/precision";
+import type { ExactRatio } from "#contracts/math/rational";
 import {
   affineRatio,
-  type ExactRatio,
   ExactRatioSchema,
   numberRatio,
 } from "#contracts/math/rational";
 import type { SpaceMathFrame } from "#contracts/math/space";
 
-export const ScenePathSchema = Schema.mutable(
-  Schema.Array(Schema.Union([Schema.Finite, Schema.String]))
-);
+export const ScenePathSchema = Schema.Union([
+  Schema.Finite,
+  Schema.String,
+]).pipe(Schema.Array, Schema.mutable);
 export type ScenePath = typeof ScenePathSchema.Type;
 
 /** One ordered exact coordinate projected from a complete visual scene. */

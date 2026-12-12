@@ -1,25 +1,20 @@
-# The direction of acceleration from the scale reading
+# Given
 
-The scale reads the normal force <InlineMath math="R" /> pushing the student up. The student's weight is <InlineMath math="mg=600\text{ N}" />, so the net upward force is <InlineMath math="R-mg" />. A reading larger than the weight means **the acceleration points upwards**.
+A student of mass <InlineMath math="60\text{ kg}" /> stands on a scale inside a lift, and **the scale reads <InlineMath math="720\text{ N}" />**, more than the student's weight. Take <InlineMath math="g=10\text{ m s}^{-2}" />.
 
-Try all four motions in the lab. The scale reads more than the weight whenever the acceleration points up, whichever way the lift is moving.
+# Asked
 
-<LiftScaleLab
-  title={<>A student on scales in a lift</>}
-  description={<>A <InlineMath math="60\text{ kg}" /> student whose scale reads <InlineMath math="720\text{ N}" />.</>}
-  labels={{
-    acceleration: <>Acceleration</>,
-    cases: { downFaster: <>Down, speeding up</>, downSlower: <>Down, slowing down</>, upFaster: <>Up, speeding up</>, upSlower: <>Up, slowing down</> },
-    motion: "Motion of the lift",
-    reading: <>Scale reading</>,
-    viewLabel: "A student on scales inside a lift",
-  }}
-  gravity={10}
-  mass={60}
-  reading={720}
-/>
+Which motion of the lift could produce this scale reading.
 
-Draw the two forces on the student to scale. The upward arrow is longer, so the net force and the acceleration point up, whichever way the lift is moving.
+# Solution
+
+Picture a lift going down that brakes just before the ground floor. Your knees bend slightly and you **feel heavier for a moment**. The floor must push you harder than usual to slow you down, and the scale measures exactly that push.
+
+> A scale in a lift reveals the direction of the acceleration, never the direction in which the lift is moving.
+
+## The net force on the student
+
+Two forces act on the student, the normal force <InlineMath math="R" /> from the scale upwards and the weight <InlineMath math="mg" /> downwards. The diagram below draws both to scale, so compare the lengths of the two arrows.
 
 <MathVisual
   title={<>Forces on the student in the lift</>}
@@ -50,12 +45,43 @@ Draw the two forces on the student to scale. The upward arrow is longer, so the 
   }}
 />
 
-<BlockMath math="a=\frac{R-mg}{m}=\frac{720-600}{60}=2\text{ m s}^{-2}\ \text{upwards}" />
+The upward arrow is longer, so **the net force points upwards**. Newton's second law turns this net force into the acceleration.
 
-An upward acceleration does not tell you the direction of motion. The lift may be moving up and speeding up, or moving down and slowing down. Among the options, only moving down while slowing at <InlineMath math="2\text{ m s}^{-2}" /> fits. So the lift could be moving downwards with its speed decreasing at <InlineMath math="2\text{ m s}^{-2}" />.
+<BlockMath math="\begin{aligned}
+a&=\frac{R-mg}{m}\\
+&=\frac{720-600}{60}\\
+&=2\text{ m s}^{-2}\ \text{upwards}
+\end{aligned}" />
 
-# Why the other options are wrong
+The lift therefore accelerates upwards at <InlineMath math="2\text{ m s}^{-2}" />. This value fixes the size of the acceleration, but it does not yet say which way the lift moves.
 
-- Moving up while slowing means a downward acceleration, which would make the scale read <InlineMath math="480\text{ N}" />.
-- Moving down while speeding up also means **a downward acceleration**, not an upward one.
-- <InlineMath math="12\text{ m s}^{-2}" /> comes from <InlineMath math="720/60" />, the scale reading divided by the mass without subtracting the weight.
+## Two motions with the same acceleration
+
+An upward acceleration fits two different motions. In the lab below, try all four motions of the lift and watch which ones push the reading above the weight.
+
+<LiftScaleLab
+  title={<>A student on scales in a lift</>}
+  description={<>A <InlineMath math="60\text{ kg}" /> student whose scale reads <InlineMath math="720\text{ N}" />.</>}
+  labels={{
+    acceleration: <>Acceleration</>,
+    cases: { downFaster: <>Down, speeding up</>, downSlower: <>Down, slowing down</>, upFaster: <>Up, speeding up</>, upSlower: <>Up, slowing down</> },
+    motion: "Motion of the lift",
+    reading: <>Scale reading</>,
+    viewLabel: "A student on scales inside a lift",
+  }}
+  gravity={10}
+  mass={60}
+  reading={720}
+/>
+
+The reading rises to <InlineMath math="720\text{ N}" /> only when the lift is **moving up and speeding up** or **moving down and slowing down**. Of the options, only the second motion appears, slowing at <InlineMath math="2\text{ m s}^{-2}" />.
+
+## Motions that do not match the reading
+
+- Moving up while slowing at <InlineMath math="2\text{ m s}^{-2}" /> is a downward acceleration, so the scale would read **less than the weight**, only <InlineMath math="480\text{ N}" />.
+- Moving down while speeding up is also a downward acceleration, so the student would feel lighter, not heavier.
+- A rate of <InlineMath math="12\text{ m s}^{-2}" /> comes from dividing the reading of <InlineMath math="720\text{ N}" /> by the mass without first subtracting the weight.
+
+# Answer
+
+At that moment the lift could be **moving downwards with its speed decreasing at <InlineMath math="2\text{ m s}^{-2}" />**.

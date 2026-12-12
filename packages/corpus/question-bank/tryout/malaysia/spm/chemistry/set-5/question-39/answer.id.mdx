@@ -1,26 +1,61 @@
-# Hitung parasetamol yang sudah diminum, lalu periksa batas mana yang tercapai lebih dulu
+# Diketahui
 
-Sirup flu juga obat parasetamol, jadi dua dosisnya ikut dihitung, yaitu <InlineMath math="240\text{ mg}" /> dan dua dari empat dosis. Batas harian <InlineMath math="1080\text{ mg}" /> menyisakan <InlineMath math="840\text{ mg}" />. **Tetapi hanya tersisa dua dosis, masing-masing paling banyak <InlineMath math="270\text{ mg}" />**, jadi jumlah dosis menghentikan anak itu pada <InlineMath math="540\text{ mg}" /> lagi, jauh di bawah batas harian.
+Seorang anak **<InlineMath math="18\text{ kg}" />** boleh minum parasetamol di bawah tiga batas: paling banyak <InlineMath math="15\text{ mg}" /> per kilogram dalam satu dosis, **paling banyak empat dosis obat parasetamol apa pun** dalam <InlineMath math="24" /> jam, dan paling banyak <InlineMath math="60\text{ mg}" /> per kilogram dalam <InlineMath math="24" /> jam. Anak itu sudah minum **dua dosis <InlineMath math="7{,}5\text{ mL}" />** sirup flu yang berisi <InlineMath math="80\text{ mg}" /> di tiap <InlineMath math="5{,}0\text{ mL}" />.
+
+Sirup biasa berisi <InlineMath math="120\text{ mg}" /> di tiap <InlineMath math="5{,}0\text{ mL}" />, dan H, C, N, dan O adalah <InlineMath math="1" />, <InlineMath math="12" />, <InlineMath math="14" />, dan <InlineMath math="16" />.
+
+# Ditanyakan
+
+Volume sirup biasa terbanyak yang masih boleh diminum dalam <InlineMath math="24" /> jam ini, dan total mol parasetamol yang diminum seluruhnya.
+
+# Penyelesaian
+
+Bayangkan paket telepon dengan tiga batas sekaligus, yaitu batas per panggilan, batas jumlah panggilan, dan batas total sehari. **Batas mana pun yang tercapai lebih dulu** mengakhiri panggilan hari itu, walaupun batas lain masih tersisa. Batas obat bekerja dengan cara yang sama.
+
+> Saat beberapa batas berlaku bersamaan, hitung apa yang masih diizinkan tiap batas dan ambil yang terkecil.
+
+## Tiga batas untuk satu anak
+
+Pada <InlineMath math="18\text{ kg}" />, anak itu boleh mendapat <InlineMath math="270\text{ mg}" /> dalam satu dosis dan <InlineMath math="1080\text{ mg}" /> sehari, dalam paling banyak empat dosis. **Ketiga batas berlaku bersamaan**, jadi masing-masing harus diperiksa.
+
+## Yang sudah dipakai sirup flu
+
+Tiap dosis <InlineMath math="7{,}5\text{ mL}" /> adalah satu setengah kali <InlineMath math="5{,}0\text{ mL}" />, jadi berisi <InlineMath math="120\text{ mg}" />, dan anak itu sudah minum <InlineMath math="240\text{ mg}" />. **Hitungan dosis mencakup semua obat parasetamol**, jadi hanya dua dosis yang tersisa. Grafik ini membandingkan sisa di bawah tiap batas. Bandingkan dua batang terakhir.
 
 <Chart
-  title={<>Parasetamol dibanding batas harian</>}
-  description={<>Anak itu meminum <InlineMath math="240\text{ mg}" /> dalam sirup flu dan paling banyak <InlineMath math="540\text{ mg}" /> lagi, di bawah batas <InlineMath math="1080\text{ mg}" />.</>}
+  title={<>Jatah parasetamol hari itu</>}
+  description={<>Batas harian masih menyisakan <InlineMath math="840\text{ mg}" />, tetapi dua dosis yang masing-masing paling banyak <InlineMath math="270\text{ mg}" /> membatasi sirup biasa di <InlineMath math="540\text{ mg}" />.</>}
   bars="apart"
-  categories={["Sirup flu diminum", "Dua dosis lagi", "Batas harian"]}
+  categories={["Batas harian", "Diminum sebagai sirup flu", "Sisa menurut batas harian", "Sisa dalam dua dosis lagi"]}
   series={[
-    { label: "Parasetamol", mark: "bar", values: [240, 540, 1080] },
+    { label: "Parasetamol", mark: "bar", values: [1080, 240, 840, 540] },
   ]}
   valueLabel="Parasetamol (mg)"
 />
 
+Batas harian masih menyisakan <InlineMath math="840\text{ mg}" />, tetapi dua dosis yang masing-masing paling banyak <InlineMath math="270\text{ mg}" /> hanya mengizinkan <InlineMath math="540\text{ mg}" />. **Batas yang lebih ketat menentukan**.
+
+## Mengubah jatah menjadi sirup dan mol
+
+Massa molekul relatif parasetamol dihitung dari rumusnya.
+
+<BlockMath math="M_r(\text{C}_8\text{H}_9\text{NO}_2)=8\times12+9\times1+14+2\times16=151" />
+
+Perhitungan di bawah mengubah **jatah <InlineMath math="540\text{ mg}" /> itu** menjadi sirup biasa dan menjumlahkan mol hari itu.
+
 <BlockMath math="\begin{aligned}
-\text{sirup flu}&=2\times7{,}5\times\tfrac{80}{5{,}0}=240\text{ mg},\quad\text{sisa harian}=18\times60-240=840\text{ mg}\\
-\text{dua dosis tersisa}&=2\times18\times15=540\text{ mg}<840\text{ mg}\Rightarrow V=540\times\tfrac{5{,}0}{120}=22{,}5\text{ mL}\\
-n&=\tfrac{0{,}240+0{,}540}{151}=5{,}17\times10^{-3}\text{ mol}
+2\times270&=540\text{ mg}<1080-240=840\text{ mg}\ \Rightarrow\ V=\tfrac{540}{120}\times5{,}0=22{,}5\text{ mL}\\
+n&=\tfrac{0{,}240+0{,}540}{151}=\tfrac{0{,}780}{151}=5{,}17\times10^{-3}\text{ mol}
 \end{aligned}" />
 
-# Kenapa pilihan lain salah
+Anak itu boleh minum <InlineMath math="22{,}5\text{ mL}" /> sirup biasa, dan hari itu berakhir dengan <InlineMath math="780\text{ mg}" /> parasetamol.
 
-- <InlineMath math="35{,}0\text{ mL}" /> memenuhi batas massa harian. **Itu memerlukan lebih dari empat dosis seluruhnya**, karena satu dosis paling banyak <InlineMath math="270\text{ mg}" />.
-- <InlineMath math="45{,}0\text{ mL}" /> lupa bahwa sirup flu sudah berisi parasetamol.
-- <InlineMath math="3{,}58\times10^{-3}\text{ mol}" /> hanya menghitung sirup biasa dan melewatkan <InlineMath math="240\text{ mg}" /> yang diminum sebelumnya.
+## Baris yang melewatkan satu batas
+
+- Baris <InlineMath math="45{,}0\text{ mL}" /> berangkat dari **batas harian penuh**, seakan belum ada obat yang diminum.
+- Baris <InlineMath math="35{,}0\text{ mL}" /> mengisi sisa <InlineMath math="840\text{ mg}" />, yang butuh satu dosis di atas <InlineMath math="270\text{ mg}" /> atau dosis kelima.
+- Baris <InlineMath math="3{,}58\times10^{-3}\text{ mol}" /> hanya menghitung sirup biasa dan lupa sirup flu.
+
+# Jawaban
+
+Anak itu masih boleh minum paling banyak **<InlineMath math="22{,}5\text{ mL}" /> sirup biasa**, sehingga total hari itu menjadi **<InlineMath math="5{,}17\times10^{-3}\text{ mol}" /> parasetamol**.

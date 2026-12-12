@@ -1,24 +1,51 @@
-You need to rebuild the profit formula with the fertiliser rule, find its peak, then **check whether that peak fits in the orchard**. The orchard holds at most <InlineMath math="70" /> trees, and that limit is what changes the answer.
+# Given
 
-# The profit formula with fertiliser
+Pak Darmo's orchard holds at most <InlineMath math="70" /> trees, yielding <InlineMath math="120\text{ kg}" /> per tree up to <InlineMath math="40" /> trees, sold at <InlineMath math="\text{Rp}8{,}000" /> per kilogram, with <InlineMath math="\text{Rp}96{,}000" /> care cost per tree.
 
-For <InlineMath math="n" /> trees with <InlineMath math="n" /> at least <InlineMath math="40" />, the yield per tree becomes <InlineMath math="120-(n-40)=160-n" /> kilograms. The cost per tree is now **care plus fertiliser**, <InlineMath math="96{,}000+24{,}000=120{,}000" /> rupiah. So:
+With a **special fertiliser**, each tree above <InlineMath math="40" /> lowers yield per tree by only <InlineMath math="1\text{ kg}" /> and adds <InlineMath math="\text{Rp}24{,}000" /> in cost per tree.
+
+# Asked
+
+How many trees give the largest profit with this fertiliser, and what is that profit?
+
+# Solution
+
+> Rebuild the profit formula under the new yield drop and fertiliser cost, locate its parabolic peak, then check whether that peak fits inside the orchard's maximum tree count.
+
+## The profit formula with fertiliser
+
+For <InlineMath math="n" /> trees with <InlineMath math="n" /> at least <InlineMath math="40" />, the cost per tree becomes **care plus fertiliser** at <InlineMath math="120{,}000" /> rupiah, while yield per tree drops by <InlineMath math="1\text{ kg}" /> for each tree above <InlineMath math="40" />:
 
 <BlockMath math="\begin{aligned}
+\text{yield per tree}&=120-(n-40)=160-n\\
 \text{profit}&=8{,}000\cdot n(160-n)-120{,}000n\\
 &=8{,}000n(160-n-15)\\
 &=8{,}000n(145-n)
 \end{aligned}" />
 
-For <InlineMath math="n" /> at most <InlineMath math="40" />, each tree yields <InlineMath math="120\text{ kg}" />, so the profit is <InlineMath math="(960{,}000-120{,}000)n=840{,}000n" />. That keeps rising up to <InlineMath math="n=40" />, so the largest profit must come from <InlineMath math="n" /> of at least <InlineMath math="40" />.
+For <InlineMath math="n" /> at most <InlineMath math="40" />, each tree yields <InlineMath math="120\text{ kg}" />, so the profit is:
 
-# The peak and the orchard limit
+<BlockMath math="\text{profit}=(960{,}000-120{,}000)n=840{,}000n" />
 
-The expression <InlineMath math="8{,}000n(145-n)" /> is zero at <InlineMath math="n=0" /> and <InlineMath math="n=145" />, so its peak sits exactly halfway, at <InlineMath math="n=72.5" />. But the orchard only holds <InlineMath math="70" /> trees, so **the peak lies outside the orchard limit**. Before the peak, the profit keeps rising as you add trees. So among <InlineMath math="40" /> to <InlineMath math="70" /> trees, the largest profit is at <InlineMath math="70" /> trees:
+That keeps rising up to <InlineMath math="n=40" />, so the largest profit must come from <InlineMath math="n" /> of at least <InlineMath math="40" />.
+
+## The peak and the orchard limit
+
+The expression <InlineMath math="8{,}000n(145-n)" /> is zero at <InlineMath math="n=0" /> and <InlineMath math="n=145" />, so its peak sits exactly halfway, at <InlineMath math="n=72.5" />. But the orchard only holds <InlineMath math="70" /> trees, so **the peak lies outside the orchard limit**.
+
+Before the peak, the profit keeps rising as you add trees. So among <InlineMath math="40" /> to <InlineMath math="70" /> trees, the largest profit is at <InlineMath math="70" /> trees:
 
 <BlockMath math="8{,}000\cdot70\cdot(145-70)=8{,}000\cdot70\cdot75=42{,}000{,}000" />
 
-Check one tree fewer: <InlineMath math="8{,}000\cdot69\cdot76=41{,}952{,}000" />, which is smaller. Also check per tree: with <InlineMath math="70" /> trees, each tree yields <InlineMath math="90\text{ kg}" />, so it earns <InlineMath math="90\cdot8{,}000-120{,}000=600{,}000" /> rupiah, and <InlineMath math="70\cdot600{,}000=42{,}000{,}000" />.
+Check one tree fewer and also verify per tree (at <InlineMath math="70" /> trees, each tree yields <InlineMath math="90\text{ kg}" />):
+
+<BlockMath math="\begin{aligned}
+n=69: \quad 8{,}000\cdot69\cdot76&=41{,}952{,}000\\
+\text{profit per tree}&=90\cdot8{,}000-120{,}000=600{,}000\\
+\text{total profit}&=70\cdot600{,}000=42{,}000{,}000
+\end{aligned}" />
+
+At <InlineMath math="69" /> trees the profit is indeed lower, and the per-tree calculation confirms <InlineMath math="\text{Rp}42{,}000{,}000" />.
 
 The chart below works out the profit with the special fertiliser for <InlineMath math="40" /> to <InlineMath math="70" /> trees. **The bars keep rising up to the orchard limit**, because the formula only peaks at <InlineMath math="72.5" /> trees.
 
@@ -31,7 +58,9 @@ The chart below works out the profit with the special fertiliser for <InlineMath
   valueLabel="Profit (rupiah)"
 />
 
-# The wrong options
+Because the bars never turn downward before <InlineMath math="70" /> trees, the orchard's physical capacity sets the best choice.
+
+## The wrong options
 
 Each other option misses one condition.
 
@@ -40,4 +69,6 @@ Each other option misses one condition.
 - <InlineMath math="70" /> trees with <InlineMath math="\text{Rp}43{,}680{,}000" /> forgets the fertiliser cost, giving <InlineMath math="8{,}000\cdot70\cdot78" />.
 - <InlineMath math="47" /> trees is the best choice without fertiliser, which no longer holds once the yield rule changes.
 
-So with the special fertiliser, the largest profit comes from <InlineMath math="70" /> trees and is <InlineMath math="\text{Rp}42{,}000{,}000" />.
+# Answer
+
+**With the special fertiliser, the largest profit comes from <InlineMath math="70" /> trees at <InlineMath math="\text{Rp}42{,}000{,}000" />**.

@@ -1,10 +1,22 @@
-Gesucht sind die guten Teile vom Dienstag allein. Die Falle: **die Betriebsstunden von Maschine P werden vom Montag übernommen**, deshalb liegen ihre Wartungen am Dienstag anders als am Montag. Der Plan: Verfolge den Plan jeder Maschine, bestimm ihre Betriebsstunden am Dienstag und multipliziere mit den guten Teilen pro Stunde.
+# Gegeben
 
-# Gute Teile pro Stunde
+Die Fabrik betreibt Maschine P (<InlineMath math="120" /> Teile pro Stunde, <InlineMath math="5\%" /> Ausschuss, <InlineMath math="1" /> Stunde Wartung nach je <InlineMath math="5" /> Betriebsstunden) und Maschine Q (<InlineMath math="90" /> Teile pro Stunde, <InlineMath math="10\%" /> Ausschuss, <InlineMath math="1" /> Stunde Wartung nach je <InlineMath math="7" /> Betriebsstunden) in **zwei Tagesschichten** von 07.00 bis 23.00 Uhr (<InlineMath math="16" /> Stunden).
+
+Am Montag um 07.00 Uhr sind beide Maschinen frisch gewartet, **Betriebsstunden laufen über Tagesgrenzen weiter**, und nur gute Teile zählen.
+
+# Gesucht
+
+Wie viele gute Teile stellen Maschine P und Maschine Q am Dienstag zusammen her?
+
+# Lösung
+
+> Berechne für jede Maschine die Zahl guter Teile pro Stunde, verfolge die vom Montag in den Dienstag übertragenen Betriebsstunden für die Dienstagszeiten und multipliziere dann beide Werte.
+
+## Gute Teile pro Stunde
 
 Fehlerhafte Teile werden aussortiert, also **zählen nur gute Teile**. Maschine P macht <InlineMath math="120" /> Teile pro Stunde, davon sind <InlineMath math="5\%" /> fehlerhaft, also <InlineMath math="95\%\times120=114" /> gute Teile pro Stunde. Maschine Q macht <InlineMath math="90" /> Teile pro Stunde, davon <InlineMath math="10\%" /> fehlerhaft, also <InlineMath math="90\%\times90=81" /> gute Teile pro Stunde.
 
-# Der Plan von Maschine P ab Montag
+## Der Plan von Maschine P ab Montag
 
 Maschine P läuft <InlineMath math="5" /> Stunden und wird dann <InlineMath math="1" /> Stunde gewartet. Am Montag läuft sie von 07.00 bis 12.00 Uhr, wird gewartet, läuft von 13.00 bis 18.00 Uhr, wird gewartet und läuft dann von 19.00 bis 23.00 Uhr. Das sind <InlineMath math="14" /> Betriebsstunden, und **um 23.00 Uhr hat sie schon <InlineMath math="4" /> Stunden auf die nächste Wartung angesammelt**.
 
@@ -31,13 +43,17 @@ Das Diagramm teilt die <InlineMath math="16" /> Schichtstunden am Dienstag für 
   valueLabel="Stunden"
 />
 
-# Gute Teile am Dienstag
+Das Diagramm verdeutlicht die um <InlineMath math="1" /> Stunde verschobene Aufteilung bei Maschine P, sodass am Dienstag <InlineMath math="13" /> Laufstunden für P und <InlineMath math="14" /> für Q zusammenkommen.
+
+## Gute Teile am Dienstag
+
+Multipliziere die Dienstags-Betriebsstunden jeder Maschine mit ihren guten Teilen pro Stunde und addiere beide Werte:
 
 <BlockMath math="13\times114+14\times81=1{.}482+1{.}134=2{.}616" />
 
 Prüf die Stunden, denn **jede Maschine muss genau <InlineMath math="16" /> Schichtstunden füllen**. Maschine P nutzt am Dienstag <InlineMath math="13" /> Betriebsstunden und <InlineMath math="3" /> Wartungsstunden, zusammen <InlineMath math="16" /> Schichtstunden. Maschine Q nutzt <InlineMath math="14+2=16" /> Stunden. Beides passt.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede andere Antwort **übergeht eine Regel der Fabrik**.
 
@@ -46,4 +62,6 @@ Jede andere Antwort **übergeht eine Regel der Fabrik**.
 - <InlineMath math="2{.}820" /> vergisst, die fehlerhaften Teile auszusortieren, <InlineMath math="13\times120+14\times90" />.
 - <InlineMath math="3{.}120" /> vergisst die Wartungszeit, <InlineMath math="16\times(114+81)" />.
 
-Am Dienstag stellen die beiden Maschinen also <InlineMath math="2{.}616" /> gute Teile her.
+# Antwort
+
+**Am Dienstag stellen Maschine P und Maschine Q zusammen <InlineMath math="2{.}616" /> gute Teile her**.

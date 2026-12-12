@@ -89,6 +89,8 @@ Eine Liste kann sich an Ort und Stelle ändern. Ausgehend von `nums = [1, 2, 3]`
   }}
 />
 
+Sowohl die Indexzuweisung als auch `append` ändern denselben Behälter `nums`, sodass jede Referenz auf `nums` sofort den aktualisierten Inhalt sieht.
+
 ## Identität Typ und Wert eines Objekts
 
 Jedes Python-Objekt besitzt drei Merkmale: **Identität, Typ und Wert**.
@@ -107,6 +109,8 @@ Jedes Python-Objekt besitzt drei Merkmale: **Identität, Typ und Wert**.
         D --> D1[Gespeicherte Daten]
   `}
 />
+
+Diese drei Eigenschaften sauber zu trennen erleichtert die Fehlersuche: Werte dürfen sich bei veränderlichen Typen ändern, während Identität und Typ eines Objekts lebenslang fest bleiben.
 
 ### Objektidentität
 
@@ -188,9 +192,13 @@ Führ `a = [1, 2]`, `b = a`, `c = a.copy()` und dann `b.append(3)` aus. Dieses B
   }}
 />
 
+Eine explizite Kopie über `a.copy()` löst die gemeinsame Bindung, sodass Änderungen über `b` niemals auf `c` überspringen.
+
 ## Veränderliche und unveränderliche Objekte
 
-Python teilt seine Objekte nach einer einzigen Frage ein, nämlich ob sich der Inhalt nach der Erstellung noch ändern lässt. Ein unveränderliches Objekt wie ein `int`, ein `str` oder ein `tuple` behält sein Leben lang denselben Wert, eine Operation, die wie eine Änderung aussieht, erzeugt deshalb ein neues Objekt. Ein veränderliches Objekt wie eine `list`, ein `dict` oder ein `set` trägt einen Inhalt, der sich ändern kann, während das Objekt dasselbe bleibt.
+Python teilt seine Objekte nach einer einzigen Frage ein, nämlich ob sich der Inhalt nach der Erstellung noch ändern lässt.
+
+Ein unveränderliches Objekt wie ein `int`, ein `str` oder ein `tuple` behält sein Leben lang denselben Wert, eine Operation, die wie eine Änderung aussieht, erzeugt deshalb ein neues Objekt. Ein veränderliches Objekt wie eine `list`, ein `dict` oder ein `set` trägt einen Inhalt, der sich ändern kann, während das Objekt dasselbe bleibt.
 
 Dieser Unterschied wirkt, sobald zwei Namen auf dasselbe Objekt zeigen, denn bei einem veränderlichen Objekt <Highlight>sieht jeder Name die Änderung</Highlight>.
 
@@ -330,3 +338,7 @@ Vergleiche `a = 5; b = a; a += 1` mit `x = [5]; y = x; x[0] += 1`. Ganze Zahlen 
   ]}
   chartConfig={{ value: { label: "Wert", colors: { light: ["var(--chart-4)"], dark: ["var(--chart-4)"] } } }}
 />
+
+Derselbe Operator `+=` wirkt je nach Veränderlichkeit verschieden: Ganze Zahlen versetzen den Namen auf ein neues Objekt, während Listenelemente direkt im geteilten Behälter geändert werden.
+
+> Eine Variable in Python ist keine Kiste für Daten, sondern ein Etikett an einem Objekt im Speicher. Wer Neuzuweisung von Mutation trennt, vermeidet verborgene Nebenwirkungen bei geteilten Daten.

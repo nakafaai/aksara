@@ -1,6 +1,16 @@
-Du vergleichst die Einnahmen der Veranstalter bei zwei Aufteilungen der Preisstufen. Am sichersten ist es, **den Preis jeder Ticketnummer** in beiden Aufteilungen zu vergleichen, die Unterschiede zu addieren und zum Schluss den Anteil zu nehmen, den die Veranstalter wirklich erhalten.
+# Gegeben
 
-# Die Grenzen, die sich verschieben
+Verkauft werden **<InlineMath math="1{.}000" /> Tickets**, bisher aufgeteilt in Early Bird <InlineMath math="1" /> bis <InlineMath math="150" /> (<InlineMath math="\text{Rp}120{.}000" />), Presale <InlineMath math="151" /> bis <InlineMath math="450" /> (<InlineMath math="\text{Rp}150{.}000" />) und Normal <InlineMath math="451" /> bis <InlineMath math="1{.}000" /> (<InlineMath math="\text{Rp}200{.}000" />). Im alternativen Plan reicht **Early Bird bis Nummer <InlineMath math="200" />**, Presale umfasst die nächsten <InlineMath math="300" /> Tickets, Normal den Rest, und **die Veranstalter erhalten <InlineMath math="90\%" />** jedes Ticketpreises.
+
+# Gesucht
+
+Wie verändern sich die Einnahmen der Veranstalter bei Ausverkauf aller <InlineMath math="1{.}000" /> Tickets durch diese andere Aufteilung?
+
+# Lösung
+
+> Verfolge beide verschobenen Stufengrenzen, um alle günstiger gewordenen Ticketnummern zu erfassen, und multipliziere die gesamte Preisdifferenz mit dem <InlineMath math="90\%" />-Anteil der Veranstalter.
+
+## Verschobene Stufengrenzen
 
 In der neuen Aufteilung umfasst Early Bird die Nummern <InlineMath math="1" /> bis <InlineMath math="200" />. Presale hat weiterhin <InlineMath math="300" /> Tickets, beginnt aber jetzt bei Nummer <InlineMath math="201" /> und endet deshalb bei Nummer <InlineMath math="500" />. Normal umfasst die Nummern <InlineMath math="501" /> bis <InlineMath math="1{.}000" />. **Auch die zweite Grenze verschiebt sich** also, nicht nur die erste.
 
@@ -26,7 +36,9 @@ Das Diagramm vergleicht den Preis jeder Gruppe von Ticketnummern bei beiden Auft
   valueLabel="Preis pro Ticket (Rupiah)"
 />
 
-# Die Änderung der Einnahmen
+Allein die beiden abgesunkenen Balkenpaare bei den Nummern <InlineMath math="151" /> bis <InlineMath math="200" /> (<InlineMath math="-\text{Rp}30{.}000" />) und <InlineMath math="451" /> bis <InlineMath math="500" /> (<InlineMath math="-\text{Rp}50{.}000" />) erzeugen den gesamten Umsatzrückgang.
+
+## Die Änderung der Einnahmen
 
 Nur zwei Gruppen ändern ihren Preis, und jede enthält <InlineMath math="50" /> Tickets. Die Summe der Ticketpreise sinkt um:
 
@@ -39,9 +51,16 @@ Die Veranstalter erhalten nur <InlineMath math="90\%" /> jedes Ticketpreises, al
 
 <BlockMath math="90\%\cdot4{.}000{.}000=3{.}600{.}000" />
 
-Prüfe das mit der Summe aller Ticketpreise. Die jetzige Aufteilung ergibt <InlineMath math="150\cdot120{.}000+300\cdot150{.}000+550\cdot200{.}000=173{.}000{.}000" /> Rupiah. Die neue Aufteilung ergibt <InlineMath math="200\cdot120{.}000+300\cdot150{.}000+500\cdot200{.}000=169{.}000{.}000" /> Rupiah. Der Unterschied beträgt <InlineMath math="4{.}000{.}000" /> Rupiah, genau wie bei der Rechnung nach Gruppen.
+Prüfe das direkt über die Gesamtsumme aller Ticketpreise in beiden Plänen.
 
-# Die falschen Antworten
+<BlockMath math="\begin{aligned}
+\text{aktuelle Aufteilung} &: 150\cdot120{.}000+300\cdot150{.}000+550\cdot200{.}000=173{.}000{.}000 \\
+\text{neue Aufteilung} &: 200\cdot120{.}000+300\cdot150{.}000+500\cdot200{.}000=169{.}000{.}000
+\end{aligned}" />
+
+Der Unterschied beträgt genau <InlineMath math="4{.}000{.}000" /> Rupiah und stimmt mit der Gruppenrechnung überein.
+
+## Die falschen Antworten
 
 Jede andere Antwort lässt einen Teil der Rechnung weg.
 
@@ -50,4 +69,6 @@ Jede andere Antwort lässt einen Teil der Rechnung weg.
 - Ein Rückgang um <InlineMath math="\text{Rp}2{.}250{.}000" /> zählt nur die Tickets <InlineMath math="451" /> bis <InlineMath math="500" /> und nimmt davon <InlineMath math="90\%" />.
 - Ein Rückgang um <InlineMath math="\text{Rp}4{.}000{.}000" /> ist der Rückgang der Ticketpreise, doch die Veranstalter erhalten davon nur <InlineMath math="90\%" />.
 
-Mit dieser Aufteilung sinken die Einnahmen der Veranstalter also um <InlineMath math="\text{Rp}3{.}600{.}000" />.
+# Antwort
+
+Die Einnahmen der Veranstalter **sinken um <InlineMath math="\text{Rp}3{.}600{.}000" />**.

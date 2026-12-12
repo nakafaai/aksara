@@ -4,9 +4,10 @@ import {
   CompileDocumentSourceSchema,
   compareContentHeads,
 } from "@nakafa/aksara-contracts/content";
-import { type ReleaseId, ReleaseIdSchema } from "@nakafa/aksara-contracts/ids";
+import type { ReleaseId } from "@nakafa/aksara-contracts/ids";
+import { ReleaseIdSchema } from "@nakafa/aksara-contracts/ids";
+import type { ContentChange } from "@nakafa/aksara-contracts/release";
 import {
-  type ContentChange,
   ContentChangeSchema,
   ContentReleaseItemSchema,
   ContentReleaseManifestSchema,
@@ -75,8 +76,9 @@ const items = makeItems(
   ])
 );
 
-const itemSummary = await Effect.runPromise(
-  digestItems(Stream.fromIterable(items))
+const itemSummary = await Stream.fromIterable(items).pipe(
+  digestItems,
+  Effect.runPromise
 );
 
 /** Current release manifest used by publication signer tests. */

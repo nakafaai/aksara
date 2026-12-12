@@ -1,8 +1,20 @@
-# Die Fläche als quadratische Funktion
+# Gegeben
 
-Gesucht ist die größte Fläche des Geheges. Zwei Dinge übersieht man leicht: **Die Toröffnung spart Draht**, und die Seite an der Mauer darf **nicht länger als <InlineMath math="20\text{ m}" />** sein.
+Ein rechteckiges Gehege liegt an einer geraden Mauer von <InlineMath math="20\text{ m}" /> Länge, also braucht die Seite an der Mauer keinen Zaun und **darf nicht länger als die Mauer sein**. Die anderen drei Seiten verbrauchen den ganzen Draht von <InlineMath math="46\text{ m}" />, bis auf eine Toröffnung von <InlineMath math="2\text{ m}" /> in der Seite parallel zur Mauer.
 
-Jede Seite senkrecht zur Mauer sei <InlineMath math="x" /> Meter lang, die Seite parallel zur Mauer <InlineMath math="y" /> Meter. Draht kommt an beide <InlineMath math="x" />-Seiten und an die <InlineMath math="y" />-Seite, außer an die Öffnung von <InlineMath math="2\text{ m}" />:
+# Gesucht
+
+Die größtmögliche Fläche des Geheges.
+
+# Lösung
+
+> Der Scheitel einer Parabel ist nur dann die Antwort, wenn er die Bedingungen erfüllt, also prüfe zuerst den erlaubten Bereich, bevor du den Scheitel nimmst.
+
+Zwei Dinge übersieht man hier leicht. **Die Toröffnung spart Draht**, und die Seite an der Mauer darf nicht länger als <InlineMath math="20\text{ m}" /> sein. Stelle die Fläche als Funktion einer Variablen auf und prüfe dann, ob ihr Scheitel noch im erlaubten Bereich liegt.
+
+## Die Fläche als quadratische Funktion
+
+Jede Seite senkrecht zur Mauer sei <InlineMath math="x" /> Meter lang, die Seite parallel zur Mauer <InlineMath math="y" /> Meter. Draht kommt an beide <InlineMath math="x" />-Seiten und an die <InlineMath math="y" />-Seite, **außer an die Öffnung von <InlineMath math="2\text{ m}" />**:
 
 <BlockMath math="\begin{aligned}
 2x+(y-2)&=46 \\
@@ -10,9 +22,9 @@ y&=48-2x \\
 L(x)&=x(48-2x)=-2x^2+48x=-2(x-12)^2+288
 \end{aligned}" />
 
-# Der Scheitel ist nicht erlaubt
+## Der Scheitel ist nicht erlaubt
 
-Die letzte Form zeigt den Scheitel bei <InlineMath math="x=12" /> mit der Fläche <InlineMath math="288" />. Für <InlineMath math="x=12" /> ist die Seite an der Mauer aber <InlineMath math="y=48-24=24\text{ m}" />, also länger als die Mauer. Dieser Scheitel **erfüllt die Bedingung nicht**.
+Die letzte Form zeigt den Scheitel bei <InlineMath math="x=12" /> mit der Fläche <InlineMath math="288" />. Für <InlineMath math="x=12" /> ist die Seite an der Mauer aber <InlineMath math="24\text{ m}" />, also länger als die Mauer. Dieser Scheitel **erfüllt die Bedingung nicht**.
 
 Die Mauer schränkt die Werte von <InlineMath math="x" /> ein:
 
@@ -58,13 +70,20 @@ Zeichne <InlineMath math="L(x)" /> und markiere den Teil, der die Mauerbedingung
   }}
 />
 
-Probe: Der Draht reicht genau, <InlineMath math="2\cdot14+(20-2)=46\text{ m}" />, und die Seite von <InlineMath math="20\text{ m}" /> passt genau an die Mauer. Zum Vergleich liefert <InlineMath math="x=15" /> nur <InlineMath math="15\cdot18=270" />.
+Probe mit <InlineMath math="x=14" />. **Der Draht ergibt genau <InlineMath math="46\text{ m}" />, und die Seite von <InlineMath math="20\text{ m}" /> passt genau an die Mauer**, während <InlineMath math="x=15" /> zum Vergleich eine kleinere Fläche liefert.
 
-Die größte Fläche des Geheges beträgt also <InlineMath math="280\text{ m}^2" />.
+<BlockMath math="\begin{aligned}
+2\cdot14+(20-2)&=46 \\
+15\cdot18&=270<280
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+## Fallen bei Scheitel und Toröffnung
 
 - <InlineMath math="288\text{ m}^2" /> ist die Fläche am Scheitel mit den Maßen <InlineMath math="12\times24" />. Aber **eine Seite von <InlineMath math="24\text{ m}" /> passt nicht an eine Mauer von <InlineMath math="20\text{ m}" />**.
 - <InlineMath math="264{,}5\text{ m}^2" /> vergisst die Öffnung und die Mauergrenze. Aus <InlineMath math="2x+y=46" /> liegt der Scheitel bei <InlineMath math="11{,}5\times23" />.
 - <InlineMath math="260\text{ m}^2" /> beachtet die Mauer, vergisst aber die Öffnung. Aus <InlineMath math="2x+20=46" /> folgt <InlineMath math="x=13" />, also die Fläche <InlineMath math="13\cdot20" />.
 - <InlineMath math="252\text{ m}^2" /> zieht die Öffnung von der Seitenlänge ab, sodass die Seite an der Mauer nur <InlineMath math="18\text{ m}" /> lang wird. Die Öffnung spart Draht, sie verkürzt die Seite des Geheges nicht.
+
+# Antwort
+
+**Die größte Fläche des Geheges beträgt <InlineMath math="280\text{ m}^2" />**, erreicht, wenn jede Seite senkrecht zur Mauer <InlineMath math="14\text{ m}" /> lang ist und die Seite parallel zur Mauer genau <InlineMath math="20\text{ m}" />.

@@ -1,0 +1,487 @@
+# Bahagian a
+
+## Diberi
+
+Diberikan **keluarga fungsi (_Funktionenschar_) <InlineMath math="f_a" />** dengan graf <InlineMath math="G_a" /> pada <InlineMath math="\mathbb{R}" />:
+
+<BlockMath math="f_a(x)=\left(x^2-a\right)e^{x},\quad a\in\mathbb{R}" />
+
+## Ditanya
+
+Tentukan kelakuan <InlineMath math="f_a(x)" /> apabila <InlineMath math="x\to+\infty" /> dan <InlineMath math="x\to-\infty" />, lalu terangkan dari arah mana <InlineMath math="G_a" /> menghampiri paksi-<InlineMath math="x" /> apabila <InlineMath math="x\to-\infty" />.
+
+## Penyelesaian
+
+Bayangkan pertandingan tarik tali: dua faktor menarik <InlineMath math="f_a(x)" />, dan hasil darabnya bergerak mengikut faktor yang lebih kuat.
+
+Ke kanan, kedua-duanya menarik ke atas serentak. Apabila <InlineMath math="x\to+\infty" />, kedua-dua <InlineMath math="x^2-a" /> dan <InlineMath math="e^{x}" /> bertambah tanpa had supaya hasil darabnya menuju <InlineMath math="+\infty" />.
+
+Ke kiri muncul bentuk infiniti darab sifar: <InlineMath math="x^2-a" /> membesar manakala <InlineMath math="e^{x}" /> mengecil ke <InlineMath math="0" />. **Fungsi eksponen yang menyusut sentiasa mengalahkan mana-mana polinomial**, maka <InlineMath math="f_a(x)\to 0" /> dan paksi-<InlineMath math="x" /> ialah asimptot mengufuk di kiri.
+
+> Fungsi eksponen yang menyusut selalu menekan polinomial ke sifar, namun tanda jauh di hujung luar tetap ditentukan oleh faktor polinomialnya.
+
+Untuk menentukan arah penghampiran, semak tandanya jauh di kiri. Sebaik sahaja <InlineMath math="x" /> berada di bawah <InlineMath math="-\sqrt{|a|}" />, berlaku:
+
+<BlockMath math="x^2>|a|\ge a \implies x^2-a>0" />
+
+Kerana <InlineMath math="e^{x}>0" /> di mana-mana, nilai <InlineMath math="f_a(x)" /> sentiasa positif jauh di kiri.
+
+## Jawapan
+
+Bagi setiap <InlineMath math="a\in\mathbb{R}" />, graf <InlineMath math="G_a" /> menghampiri paksi-<InlineMath math="x" /> apabila <InlineMath math="x\to-\infty" /> **sentiasa dari atas**, dengan had:
+
+<BlockMath math="\lim_{x\to+\infty} f_a(x)=+\infty,\qquad \lim_{x\to-\infty} f_a(x)=0" />
+
+# Bahagian b
+
+## Diberi
+
+Kita menyiasat **punca dan tanda fungsi** <InlineMath math="f_a" /> mengikut parameter nyata <InlineMath math="a" />.
+
+## Ditanya
+
+Tentukan bilangan dan kedudukan punca, semua nilai <InlineMath math="a" /> dengan <InlineMath math="f_a(x)\ge 0" /> bagi semua <InlineMath math="x" />, serta nilai <InlineMath math="a" /> apabila <InlineMath math="G_a" /> menyentuh paksi-<InlineMath math="x" />.
+
+## Penyelesaian
+
+Suatu hasil darab bernilai sifar hanya apabila salah satu faktornya sifar. **Faktor eksponen tidak pernah sifar** kerana <InlineMath math="e^{x}>0" /> bagi semua <InlineMath math="x" />. Maka hanya faktor kuasa dua yang menentukan:
+
+<BlockMath math="f_a(x)=0 \iff x^2-a=0 \iff x^2=a" />
+
+Bilangan punca nyata bergantung sepenuhnya pada tanda <InlineMath math="a" />:
+
+| Kes | Punca | Kelakuan graf |
+| --- | --- | --- |
+| <InlineMath math="a>0" /> | <InlineMath math="x=-\sqrt{a}" /> dan <InlineMath math="x=\sqrt{a}" /> | memotong paksi-<InlineMath math="x" /> dua kali |
+| <InlineMath math="a=0" /> | hanya <InlineMath math="x=0" /> | menyentuh paksi-<InlineMath math="x" /> di asalan |
+| <InlineMath math="a<0" /> | tiada | kekal di atas paksi |
+
+Bagi <InlineMath math="a=0" />, kita memperoleh <InlineMath math="f_0(x)=x^2 e^{x}" />, bentuk yang sentiasa bukan negatif. Punca <InlineMath math="x=0" /> ialah punca berganda dengan <InlineMath math="f_0'(0)=0" />, **maka <InlineMath math="G_0" /> menyentuh paksi-<InlineMath math="x" /> di asalan**.
+
+Bagi <InlineMath math="a<0" />, berlaku <InlineMath math="x^2-a>0" /> di seluruh <InlineMath math="\mathbb{R}" />, jadi tiada punca langsung. Bersama kes sentuhan <InlineMath math="a=0" />, <InlineMath math="f_a" /> kekal bukan negatif di mana-mana tepat bagi <InlineMath math="a\le 0" />.
+
+<MathVisual
+  title={<>Tiga graf, tiga kes</>}
+  description={<><InlineMath math="a=1" /> memotong paksi-<InlineMath math="x" /> di <InlineMath math="-1" /> dan <InlineMath math="1" />, <InlineMath math="a=0" /> menyentuhnya di asalan, <InlineMath math="a=-2" /> kekal di atasnya. Di sebelah kiri, setiap graf menghampiri paksi dari atas.</>}
+  labels={{
+    one: <><InlineMath math="a=1" /></>,
+    zero: <><InlineMath math="a=0" /></>,
+    neg: <><InlineMath math="a=-2" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 1.5 }, y: { min: -1.6, max: 2.4 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g1", kind: "function", appearance: "primary", formula: "(x^2 - 1) exp(x)" },
+      { id: "g0", kind: "function", appearance: "secondary", formula: "x^2 exp(x)" },
+      { id: "gm2", kind: "function", appearance: "highlight", formula: "(x^2 + 2) exp(x)" },
+      { id: "z1", kind: "point", appearance: "answer", at: { x: -1, y: 0 } },
+      { id: "z2", kind: "point", appearance: "answer", at: { x: 1, y: 0 } },
+      { id: "touch", kind: "point", appearance: "answer", at: { x: 0, y: 0 } },
+    ],
+    labels: [
+      { key: "one", objectId: "g1", at: { x: 0.5, y: -0.75 * Math.exp(0.5) }, placement: "right" },
+      { key: "zero", objectId: "g0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above" },
+      { key: "neg", objectId: "gm2", at: { x: 0, y: 2 }, placement: "left" },
+    ],
+  }}
+/>
+
+Perbandingan tiga graf ini menunjukkan batasnya dengan jelas: hanya bagi <InlineMath math="a>0" /> lengkung menyelam ke bawah paksi antara <InlineMath math="-\sqrt{a}" /> dengan <InlineMath math="\sqrt{a}" />.
+
+## Jawapan
+
+Terdapat **dua punca bagi <InlineMath math="a>0" />** (di <InlineMath math="-\sqrt{a}" /> dan <InlineMath math="\sqrt{a}" />), **satu punca berganda sentuhan <InlineMath math="x=0" /> bagi <InlineMath math="a=0" />** dan **tiada punca bagi <InlineMath math="a<0" />**. Fungsi <InlineMath math="f_a" /> kekal bukan negatif di mana-mana tepat bagi **<InlineMath math="a\le 0" />**.
+
+# Bahagian c
+
+## Diberi
+
+Kita mengkaji **titik ekstrem** keluarga fungsi <InlineMath math="f_a" /> bagi semua parameter nyata <InlineMath math="a" />.
+
+## Ditanya
+
+Tentukan koordinat-<InlineMath math="x" /> serta jenis semua titik ekstrem mengikut <InlineMath math="a" />, lalu buktikan bila tiada titik ekstrem wujud.
+
+## Penyelesaian
+
+Gunakan petua hasil darab untuk mendapatkan terbitan pertama:
+
+<BlockMath math="\begin{aligned}
+f_a'(x) &= 2x\cdot e^{x}+\left(x^2-a\right)e^{x} \\
+&= \left(x^2+2x-a\right)e^{x}
+\end{aligned}" />
+
+Oleh sebab <InlineMath math="e^{x}>0" />, **tanda <InlineMath math="f_a'" /> tepat mengikut parabola <InlineMath math="x^2+2x-a" />**. Menyelesaikan <InlineMath math="f_a'(x)=0" /> menyilangkan parabola <InlineMath math="y=x^2+2x" /> berbucu <InlineMath math="(-1\mid -1)" /> dengan garis mengufuk <InlineMath math="y=a" />.
+
+<MathVisual
+  title={<>Berapa kali paras <InlineMath math="a" /> bertemu parabola</>}
+  description={<>Terbitannya sifar apabila <InlineMath math="x^2+2x=a" />. Garis <InlineMath math="y=1" /> memotong parabola dua kali, <InlineMath math="y=-1" /> menyentuhnya di bucu <InlineMath math="(-1\mid-1)" />, <InlineMath math="y=-2" /> langsung tidak bertemu.</>}
+  labels={{
+    parabola: <><InlineMath math="y=x^2+2x" /></>,
+    one: <><InlineMath math="a=1" /></>,
+    saddle: <><InlineMath math="a=-1" /></>,
+    none: <><InlineMath math="a=-2" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4, max: 2 }, y: { min: -2.6, max: 3 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "p", kind: "function", appearance: "primary", formula: "x^2 + 2x" },
+      { id: "l1", kind: "line", appearance: "secondary", through: [{ x: 0, y: 1 }, { x: 1, y: 1 }] },
+      { id: "lm1", kind: "line", appearance: "warning", through: [{ x: 0, y: -1 }, { x: 1, y: -1 }] },
+      { id: "lm2", kind: "line", appearance: "construction", through: [{ x: 0, y: -2 }, { x: 1, y: -2 }] },
+      { id: "s1", kind: "point", appearance: "answer", at: { x: -1 - Math.SQRT2, y: 1 } },
+      { id: "s2", kind: "point", appearance: "answer", at: { x: Math.SQRT2 - 1, y: 1 } },
+      { id: "v", kind: "point", appearance: "warning", at: { x: -1, y: -1 } },
+    ],
+    labels: [
+      { key: "parabola", objectId: "p", at: { x: 0.5, y: 1.25 }, placement: "right" },
+      { key: "one", objectId: "l1", at: { x: -3.5, y: 1 }, placement: "above" },
+      { key: "saddle", objectId: "lm1", at: { x: -3.5, y: -1 }, placement: "above" },
+      { key: "none", objectId: "lm2", at: { x: -3.5, y: -2 }, placement: "above" },
+    ],
+  }}
+/>
+
+Dua titik potong memberi maksimum dan minimum, manakala satu sentuhan cuma memberi titik pelana (_Sattelpunkt_). Punca persamaan kuadratiknya ialah:
+
+<BlockMath math="x^2+2x-a=0 \iff x=-1\pm\sqrt{1+a}" />
+
+Bagi <InlineMath math="a>-1" />, wujud **dua titik ekstrem**. Kerana parabola terbuka ke atas, <InlineMath math="f_a'" /> bertukar daripada positif kepada negatif di punca kiri <InlineMath math="x_1" /> (maksimum) dan daripada negatif kepada positif di punca kanan <InlineMath math="x_2" /> (minimum).
+
+Bagi <InlineMath math="a=-1" />, diperoleh punca berganda tanpa pertukaran tanda:
+
+<BlockMath math="f_{-1}'(x)=(x+1)^2 e^{x}\ge 0" />
+
+Di <InlineMath math="x=-1" /> cuma terbentuk **titik pelana**.
+
+Bagi <InlineMath math="a<-1" />, penyempurnaan kuasa dua memastikan terbitan sentiasa positif di mana-mana:
+
+<BlockMath math="x^2+2x-a=(x+1)^2-(1+a)>0 \implies f_a'(x)>0" />
+
+Ini bermakna <InlineMath math="G_a" /> menaik di seluruh <InlineMath math="\mathbb{R}" /> dan tiada titik ekstrem.
+
+## Jawapan
+
+Bagi **<InlineMath math="a>-1" />**, <InlineMath math="G_a" /> mempunyai **maksimum di <InlineMath math="x_1" />** dan **minimum di <InlineMath math="x_2" />**:
+
+<BlockMath math="x_1=-1-\sqrt{1+a},\qquad x_2=-1+\sqrt{1+a}" />
+
+Bagi **<InlineMath math="a\le -1" />**, **tiada titik ekstrem** (pada <InlineMath math="a=-1" />, <InlineMath math="x=-1" /> ialah titik pelana).
+
+# Bahagian d
+
+## Diberi
+
+Kita mencari **parameter <InlineMath math="a\in\mathbb{R}" />** supaya satu titik lengkok balas <InlineMath math="G_a" /> duduk tepat pada paksi-<InlineMath math="x" />.
+
+## Ditanya
+
+Tentukan nilai <InlineMath math="a" />, buktikan pertukaran arah lengkungan, sahkan titik lengkok balas kedua tidak pada paksi dan bina persamaan tangen lengkok balas (_Wendetangente_) <InlineMath math="t(x)" />.
+
+## Penyelesaian
+
+Titik lengkok balas pada paksi-<InlineMath math="x" /> memenuhi dua syarat serentak pada nilai <InlineMath math="x" /> yang sama: nilai fungsi dan terbitan keduanya kedua-duanya sifar. Bezakan <InlineMath math="f_a'" /> sekali lagi dengan petua hasil darab:
+
+<BlockMath math="\begin{aligned}
+f_a''(x) &= (2x+2)e^{x}+\left(x^2+2x-a\right)e^{x} \\
+&= \left(x^2+4x+2-a\right)e^{x}
+\end{aligned}" />
+
+Bahagikan kedua-dua persamaan <InlineMath math="f_a(x)=0" /> dan <InlineMath math="f_a''(x)=0" /> dengan <InlineMath math="e^{x}>0" />, kemudian tolak satu daripada yang lain untuk menghapuskan <InlineMath math="a" />:
+
+<BlockMath math="\begin{aligned}
+x^2-a &= 0 \\
+x^2+4x+2-a &= 0 \\
+\Rightarrow\quad 4x+2 &= 0 \\
+x &= -\tfrac{1}{2},\quad a=x^2=\tfrac{1}{4}
+\end{aligned}" />
+
+Semak pertukaran tanda <InlineMath math="f_{1/4}''" /> serta kedudukan titik lengkok balas keduanya:
+
+<BlockMath math="f_{1/4}''(x)=\left(x+\tfrac{1}{2}\right)\left(x+\tfrac{7}{2}\right)e^{x},\qquad f_{1/4}\!\left(-\tfrac{7}{2}\right)=12\,e^{-7/2}>0" />
+
+Oleh sebab <InlineMath math="x=-\tfrac{1}{2}" /> ialah punca tunggal <InlineMath math="f_{1/4}''" />, **arah lengkungan benar-benar bertukar**, manakala titik lengkok balas kedua di <InlineMath math="x=-\tfrac{7}{2}" /> berada di atas paksi. Kecerunan di <InlineMath math="W\left(-\tfrac{1}{2}\mid 0\right)" /> memberi tangennya:
+
+<BlockMath math="f_{1/4}'\!\left(-\tfrac{1}{2}\right)=\left(\tfrac{1}{4}-1-\tfrac{1}{4}\right)e^{-1/2}=-e^{-1/2} \implies t(x)=-e^{-1/2}\left(x+\tfrac{1}{2}\right)" />
+
+<MathVisual
+  title={<>Tangen di titik lengkok balas untuk <InlineMath math="a=\tfrac14" /></>}
+  description={<><InlineMath math="G_{1/4}" /> bertukar arah lengkungan di <InlineMath math="W(-\tfrac12\mid0)" />, tepat pada paksi-<InlineMath math="x" />. Tangen di situ mempunyai kecerunan <InlineMath math="-e^{-1/2}\approx-0.61" />. Titik lengkok balas kedua di <InlineMath math="x=-\tfrac72" /> berada di atas paksi.</>}
+  labels={{
+    w: <><InlineMath math="W" /></>,
+    t: <><InlineMath math="t" /></>,
+    w2: <>titik lengkok balas kedua</>,
+    g: <><InlineMath math="G_{1/4}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.5, max: 1.5 }, y: { min: -1.6, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g", kind: "function", appearance: "primary", formula: "(x^2 - 0.25) exp(x)" },
+      { id: "t", kind: "line", appearance: "answer", through: [{ x: -0.5, y: 0 }, { x: 0.5, y: -Math.exp(-0.5) }] },
+      { id: "w", kind: "point", appearance: "highlight", at: { x: -0.5, y: 0 } },
+      { id: "w2", kind: "point", appearance: "reference", at: { x: -3.5, y: 12 * Math.exp(-3.5) } },
+    ],
+    labels: [
+      { key: "w", objectId: "w", at: { x: -0.5, y: 0 }, placement: "above-right" },
+      { key: "t", objectId: "t", at: { x: -1.5, y: Math.exp(-0.5) }, placement: "left" },
+      { key: "w2", objectId: "w2", at: { x: -3.5, y: 12 * Math.exp(-3.5) }, placement: "above" },
+      { key: "g", objectId: "g", at: { x: 0.75, y: 0.3125 * Math.exp(0.75) }, placement: "left" },
+    ],
+  }}
+/>
+
+Rajah menyatukan kedua-duanya: tangen memotong <InlineMath math="G_{1/4}" /> di <InlineMath math="W" /> tepat pada paksi, manakala titik lengkok balas kiri terletak jelas di atasnya.
+
+## Jawapan
+
+Nilai parameter tunggalnya ialah **<InlineMath math="a=\tfrac{1}{4}" />**, dengan titik lengkok balas <InlineMath math="W\left(-\tfrac{1}{2}\mid 0\right)" /> dan tangen lengkok balas **<InlineMath math="t(x)=-e^{-1/2}\left(x+\tfrac{1}{2}\right)" />**.
+
+# Bahagian e
+
+## Diberi
+
+Bagi **julat <InlineMath math="a>-1" />**, setiap titik ekstrem <InlineMath math="G_a" /> memenuhi syarat pegun daripada bahagian c:
+
+<BlockMath math="x^2+2x-a=0" />
+
+## Ditanya
+
+Tentukan lokus (_Ortskurve_) semua titik ekstrem, terangkan titik mana yang dikecualikan dan nyatakan bahagian lokus yang menempati titik maksimum.
+
+## Penyelesaian
+
+Bayangkan setiap ahli keluarga fungsi meletakkan lampu kecil pada titik maksimum dan minimumnya. Lokus ialah laluan semua lampu itu, diperoleh **dengan membuang parameter <InlineMath math="a" />**.
+
+Selesaikan syarat daripada bahagian c untuk <InlineMath math="a" /> lalu gantikan ke dalam <InlineMath math="y=f_a(x)" /> supaya sebutan <InlineMath math="x^2" /> terhapus kemas:
+
+<BlockMath math="\begin{aligned}
+a &= x^2+2x \\
+y &= \left(x^2-a\right)e^{x}=\left(x^2-x^2-2x\right)e^{x}=-2x\,e^{x}
+\end{aligned}" />
+
+Semak arah sebaliknya juga. Bagi setiap <InlineMath math="x\neq -1" />, parameter di atas <InlineMath math="-1" /> memberi graf <InlineMath math="G_a" /> yang benar-benar mempunyai titik ekstrem di <InlineMath math="x" />:
+
+<BlockMath math="a=(x+1)^2-1>-1" />
+
+**Hanya <InlineMath math="x=-1" /> yang terkeluar**. Titik ini milik <InlineMath math="a=-1" />, apabila <InlineMath math="G_{-1}" /> cuma ada titik pelana di <InlineMath math="\left(-1\mid\tfrac{2}{e}\right)" />. Kerana koordinat maksimum <InlineMath math="x_1" /> sentiasa kurang daripada <InlineMath math="-1" />, semua titik maksimum menduduki cabang kiri <InlineMath math="x<-1" />.
+
+<MathVisual
+  title={<>Semua titik ekstrem pada satu lengkung</>}
+  description={<>Lokus <InlineMath math="y=-2x\,e^{x}" /> membawa titik maksimum dan minimum <InlineMath math="G_0" /> dan <InlineMath math="G_1" />. Titik maksimum terletak di kiri <InlineMath math="x=-1" />, titik minimum di kanannya. Titik <InlineMath math="(-1\mid\tfrac{2}{e})" /> ialah titik pelana <InlineMath math="G_{-1}" />.</>}
+  labels={{
+    o: <>lokus</>,
+    h0: <><InlineMath math="H_0" /></>,
+    t0: <><InlineMath math="T_0" /></>,
+    h1: <><InlineMath math="H_1" /></>,
+    t1: <><InlineMath math="T_1" /></>,
+    s: <>titik pelana <InlineMath math="G_{-1}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 1 }, y: { min: -1.6, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "o", kind: "function", appearance: "answer", formula: "-2x exp(x)" },
+      { id: "g0", kind: "function", appearance: "construction", formula: "x^2 exp(x)" },
+      { id: "g1", kind: "function", appearance: "construction", formula: "(x^2 - 1) exp(x)" },
+      { id: "h0", kind: "point", appearance: "highlight", at: { x: -2, y: 4 * Math.exp(-2) } },
+      { id: "t0", kind: "point", appearance: "highlight", at: { x: 0, y: 0 } },
+      { id: "h1", kind: "point", appearance: "highlight", at: { x: -1 - Math.SQRT2, y: 2 * (1 + Math.SQRT2) * Math.exp(-1 - Math.SQRT2) } },
+      { id: "t1", kind: "point", appearance: "highlight", at: { x: Math.SQRT2 - 1, y: -2 * (Math.SQRT2 - 1) * Math.exp(Math.SQRT2 - 1) } },
+      { id: "s", kind: "point", appearance: "warning", at: { x: -1, y: 2 * Math.exp(-1) } },
+    ],
+    labels: [
+      { key: "o", objectId: "o", at: { x: 0.25, y: -0.5 * Math.exp(0.25) }, placement: "right" },
+      { key: "h0", objectId: "h0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above-left" },
+      { key: "t0", objectId: "t0", at: { x: 0, y: 0 }, placement: "above-right" },
+      { key: "h1", objectId: "h1", at: { x: -1 - Math.SQRT2, y: 2 * (1 + Math.SQRT2) * Math.exp(-1 - Math.SQRT2) }, placement: "below-left" },
+      { key: "t1", objectId: "t1", at: { x: Math.SQRT2 - 1, y: -2 * (Math.SQRT2 - 1) * Math.exp(Math.SQRT2 - 1) }, placement: "left" },
+      { key: "s", objectId: "s", at: { x: -1, y: 2 * Math.exp(-1) }, placement: "above" },
+    ],
+  }}
+/>
+
+Titik pelana yang tersisih di <InlineMath math="x=-1" /> itu memisahkan lokus dengan kemas kepada cabang maksimum di kiri dan cabang minimum di kanan.
+
+## Jawapan
+
+Semua titik ekstrem terletak pada lokus **<InlineMath math="y=-2x\,e^{x}" /> tanpa titik <InlineMath math="\left(-1\mid\tfrac{2}{e}\right)" />** (titik pelana <InlineMath math="G_{-1}" />). Semua titik maksimum menduduki cabang **<InlineMath math="x<-1" />**.
+
+# Bahagian f
+
+## Diberi
+
+Bagi **julat <InlineMath math="a>-1" />**, titik maksimum <InlineMath math="H_a" />, kaki serenjangnya <InlineMath math="L_a" /> pada paksi-<InlineMath math="x" /> dan asalan <InlineMath math="O" /> membentuk segi tiga bersudut tegak.
+
+## Ditanya
+
+Tentukan parameter <InlineMath math="a" /> yang memberi luas global maksimum bagi segi tiga ini beserta nilai luas tepatnya.
+
+## Penyelesaian
+
+Di sinilah bahagian e terus berguna. Namakan koordinat-<InlineMath math="x" /> bagi titik maksimum sebagai <InlineMath math="u" /> dengan <InlineMath math="u<-1" />, maka **tingginya dibaca terus daripada lokus**:
+
+<BlockMath math="u=-1-\sqrt{1+a},\qquad y=-2u\,e^{u}" />
+
+Oleh sebab <InlineMath math="u<0" />, panjang tapaknya ialah <InlineMath math="|u|=-u" />. Fungsi luas segi tiga dan terbitannya menjadi:
+
+<BlockMath math="\begin{aligned}
+D(u) &= \tfrac{1}{2}(-u)\left(-2u\,e^{u}\right)=u^2 e^{u},\quad u<-1 \\
+D'(u) &= \left(2u+u^2\right)e^{u}=u(u+2)e^{u}
+\end{aligned}" />
+
+Titik pegunnya ialah <InlineMath math="u=0" /> dan <InlineMath math="u=-2" />. Gugurkan <InlineMath math="u=0" /> **kerana titik maksimum hanya wujud pada <InlineMath math="u<-1" />**.
+
+Bagi <InlineMath math="u<-2" /> berlaku <InlineMath math="D'(u)>0" />, dan di antara <InlineMath math="-2" /> dengan <InlineMath math="-1" /> berlaku <InlineMath math="D'(u)<0" />, jadi <InlineMath math="u=-2" /> ialah maksimum setempat.
+
+Semak kedua-dua hujung dan bandingkan dengan <InlineMath math="D(-2)" /> untuk membuktikan maksimum global:
+
+<BlockMath math="\lim_{u\to-\infty} D(u)=0,\qquad \lim_{u\to -1} D(u)=\tfrac{1}{e}\approx 0.37,\qquad D(-2)=\tfrac{4}{e^2}\approx 0.54" />
+
+Kedua-dua nilai sempadan berada di bawah <InlineMath math="D(-2)" />, maka ini maksimum global.
+
+Tukarkan <InlineMath math="u=-2" /> kembali kepada parameter <InlineMath math="a" />:
+
+<BlockMath math="-1-\sqrt{1+a}=-2 \implies \sqrt{1+a}=1 \implies a=0" />
+
+<MathVisual
+  title={<>Segi tiga di bawah titik maksimum</>}
+  description={<>Untuk <InlineMath math="a=0" /> segi tiga <InlineMath math="O\,L_0\,H_0" /> mempunyai bucu <InlineMath math="(0\mid0)" />, <InlineMath math="(-2\mid0)" /> dan <InlineMath math="(-2\mid\tfrac{4}{e^2})" /> dengan luas <InlineMath math="\tfrac{4}{e^2}\approx0.54" />. Sebagai perbandingan, <InlineMath math="a=3" /> dengan <InlineMath math="H_3(-3\mid\tfrac{6}{e^3})" /> cuma <InlineMath math="\tfrac{9}{e^3}\approx0.45" />.</>}
+  labels={{
+    h0: <><InlineMath math="H_0" /></>,
+    h3: <><InlineMath math="H_3" /></>,
+    area: <><InlineMath math="\tfrac{4}{e^2}" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -4.2, max: 0.6 }, y: { min: -0.9, max: 1.6 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "g0", kind: "function", appearance: "primary", formula: "x^2 exp(x)" },
+      { id: "g3", kind: "function", appearance: "construction", formula: "(x^2 - 3) exp(x)" },
+      { id: "tri3", kind: "polygon", appearance: "secondary", vertices: [{ x: 0, y: 0 }, { x: -3, y: 0 }, { x: -3, y: 6 * Math.exp(-3) }] },
+      { id: "tri0", kind: "polygon", appearance: "answer", vertices: [{ x: 0, y: 0 }, { x: -2, y: 0 }, { x: -2, y: 4 * Math.exp(-2) }] },
+      { id: "h0", kind: "point", appearance: "answer", at: { x: -2, y: 4 * Math.exp(-2) } },
+      { id: "h3", kind: "point", appearance: "secondary", at: { x: -3, y: 6 * Math.exp(-3) } },
+    ],
+    labels: [
+      { key: "h0", objectId: "h0", at: { x: -2, y: 4 * Math.exp(-2) }, placement: "above" },
+      { key: "h3", objectId: "h3", at: { x: -3, y: 6 * Math.exp(-3) }, placement: "above-left" },
+      { key: "area", objectId: "tri0", at: { x: -4 / 3, y: 4 * Math.exp(-2) / 3 }, placement: "center" },
+    ],
+  }}
+/>
+
+Perbandingan dengan <InlineMath math="a=3" /> menunjukkan imbangan itu: semakin ke kiri tapaknya melebar, tetapi tingginya mengecut lebih cepat.
+
+## Jawapan
+
+Luas global maksimum segi tiga dicapai pada **<InlineMath math="a=0" />** dengan luas tepat **<InlineMath math="\tfrac{4}{e^2}" />** (kira-kira <InlineMath math="0.54" />).
+
+# Bahagian g
+
+## Diberi
+
+Bagi **nilai positif <InlineMath math="a>0" />**, graf <InlineMath math="G_a" /> dan paksi-<InlineMath math="x" /> mengepung suatu kawasan tertutup antara kedua-dua puncanya <InlineMath math="-\sqrt{a}" /> dengan <InlineMath math="\sqrt{a}" />.
+
+## Ditanya
+
+Kira luas tepat <InlineMath math="A(a)" /> bagi kawasan terkepung itu.
+
+## Penyelesaian
+
+Memandangkan terbitan hasil darab kuasa dua dengan <InlineMath math="e^{x}" /> kekal berbentuk kuasa dua darab <InlineMath math="e^{x}" />, gunakan bentuk percubaan kuasa dua darab eksponen lalu padankan pekalinya:
+
+<BlockMath math="\begin{aligned}
+F_a(x) &= \left(x^2+bx+c\right)e^{x} \\
+F_a'(x) &= \left(x^2+(b+2)x+b+c\right)e^{x}\overset{!}{=}\left(x^2-a\right)e^{x} \\
+b &= -2,\quad c=2-a \implies F_a(x)=\left(x^2-2x+2-a\right)e^{x}
+\end{aligned}" />
+
+Antara <InlineMath math="-\sqrt{a}" /> dengan <InlineMath math="\sqrt{a}" /> berlaku <InlineMath math="x^2<a" />, maka **kawasan itu terletak di bawah paksi-<InlineMath math="x" />**. Luas positifnya ialah negatif bagi kamiran tentu. Singkatkan <InlineMath math="\sqrt{a}" /> sebagai <InlineMath math="s" />:
+
+<BlockMath math="\begin{aligned}
+\int_{-s}^{s} f_a(x)\,dx &= F_a(s)-F_a(-s) \\
+&= (2-2s)\,e^{s}-(2+2s)\,e^{-s} \\
+A(a) &= -\int_{-s}^{s} f_a(x)\,dx=2\left(\sqrt{a}-1\right)e^{\sqrt{a}}+2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}
+\end{aligned}" />
+
+Semakan cepat pada <InlineMath math="a=1" /> memberi <InlineMath math="A(1)\approx 1.47" />, positif sebagai nilai luas.
+
+## Jawapan
+
+Luas kawasan terkepung antara dua punca ialah:
+
+<BlockMath math="A(a)=2\left(\sqrt{a}-1\right)e^{\sqrt{a}}+2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+# Bahagian h
+
+## Diberi
+
+Bagi **nilai positif <InlineMath math="a>0" />**, graf <InlineMath math="G_a" /> dan paksi-<InlineMath math="x" /> di kiri punca <InlineMath math="-\sqrt{a}" /> membatasi suatu kawasan tak terhad ke kiri dengan luas <InlineMath math="B(a)" />.
+
+## Ditanya
+
+Tunjukkan bahawa <InlineMath math="B(a)" /> terhingga, cari semua <InlineMath math="a>0" /> dengan <InlineMath math="B(a)=A(a)" /> dan tentukan julat <InlineMath math="a>0" /> apabila <InlineMath math="B(a)>A(a)" />.
+
+## Penyelesaian
+
+Kira luas kawasan tanpa hujung di kiri sebagai kamiran tak wajar dengan had kiri bergerak <InlineMath math="r" />. Di kiri <InlineMath math="-\sqrt{a}" />, <InlineMath math="G_a" /> berada di atas paksi, maka dengan <InlineMath math="F_a" /> daripada bahagian g:
+
+<BlockMath math="\begin{aligned}
+B(a) &= \lim_{r\to-\infty}\int_{r}^{-\sqrt{a}} f_a(x)\,dx \\
+&= \lim_{r\to-\infty}\left(F_a(-\sqrt{a})-F_a(r)\right)
+\end{aligned}" />
+
+Apabila <InlineMath math="r\to-\infty" />, faktor <InlineMath math="e^{r}" /> menekan polinomial kuadratiknya ke sifar supaya <InlineMath math="F_a(r)\to 0" />:
+
+<BlockMath math="B(a)=F_a(-\sqrt{a})=\left(a+2\sqrt{a}+2-a\right)e^{-\sqrt{a}}=2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+**Maka luasnya terhingga bagi setiap <InlineMath math="a>0" />**. Kini tolak <InlineMath math="A(a)" /> daripada <InlineMath math="B(a)" /> supaya sebutan sepunya terhapus:
+
+<BlockMath math="B(a)-A(a)=2\left(1-\sqrt{a}\right)e^{\sqrt{a}}" />
+
+Kerana <InlineMath math="e^{\sqrt{a}}" /> positif, beza ini sifar hanya pada <InlineMath math="a=1" />. Faktor <InlineMath math="1-\sqrt{a}" /> kekal positif tepat apabila <InlineMath math="a<1" />, yang bersama <InlineMath math="a>0" /> memberi <InlineMath math="0<a<1" />.
+
+<MathVisual
+  title={<>Dua kawasan sama luas untuk <InlineMath math="a=1" /></>}
+  description={<>Antara <InlineMath math="-1" /> dan <InlineMath math="1" /> kawasan itu di bawah paksi dengan luas <InlineMath math="A(1)=\tfrac{4}{e}" />. Di kiri <InlineMath math="-1" /> kawasan di atas paksi memanjang tanpa had, tetapi luasnya cuma <InlineMath math="B(1)=\tfrac{4}{e}\approx1.47" />.</>}
+  labels={{
+    a: <><InlineMath math="A(1)=\tfrac{4}{e}" /></>,
+    b: <><InlineMath math="B(1)=\tfrac{4}{e}" /></>,
+    z1: <><InlineMath math="-1" /></>,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -6, max: 1.6 }, y: { min: -2, max: 2 } },
+    view: { kind: "fit", padding: 0.1 },
+    objects: [
+      { id: "mid", kind: "region", appearance: "secondary", inequalities: ["y <= 0", "y >= (x^2 - 1) exp(x)"] },
+      { id: "left", kind: "region", appearance: "answer", inequalities: ["y >= 0", "y <= (x^2 - 1) exp(x)", "x <= -1"] },
+      { id: "g1", kind: "function", appearance: "primary", formula: "(x^2 - 1) exp(x)" },
+      { id: "z1", kind: "point", appearance: "reference", at: { x: -1, y: 0 } },
+      { id: "z2", kind: "point", appearance: "reference", at: { x: 1, y: 0 } },
+    ],
+    labels: [
+      { key: "a", objectId: "mid", at: { x: 0, y: -0.45 }, placement: "below" },
+      { key: "b", objectId: "left", at: { x: -2.5, y: 0.12 }, placement: "above" },
+      { key: "z1", objectId: "z1", at: { x: -1, y: 0 }, placement: "above-right" },
+    ],
+  }}
+/>
+
+Pada <InlineMath math="a=1" /> imbangan bertukar: bagi <InlineMath math="0<a<1" /> ekor kiri tanpa hujung menang, manakala bagi <InlineMath math="a>1" /> lekuk tengah yang terhad memintasnya.
+
+## Jawapan
+
+Luas kawasan tak terhad di kiri adalah terhingga sebesar:
+
+<BlockMath math="B(a)=2\left(\sqrt{a}+1\right)e^{-\sqrt{a}}" />
+
+Berlaku **<InlineMath math="B(a)=A(a)" /> hanya bagi <InlineMath math="a=1" />** (kedua-duanya <InlineMath math="\tfrac{4}{e}" />) dan **<InlineMath math="B(a)>A(a)" /> tepat bagi <InlineMath math="0<a<1" />**.

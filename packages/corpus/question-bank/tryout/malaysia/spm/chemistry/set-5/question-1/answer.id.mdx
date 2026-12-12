@@ -1,30 +1,61 @@
-# Ketidakpastian volume, bukan massa, yang menentukan kesimpulanmu
+# Diketahui
 
-Volume logam adalah kenaikan permukaan air, <InlineMath math="31{,}0-25{,}0=6{,}0\text{ cm}^3" />. Tiap pembacaan bisa meleset <InlineMath math="0{,}5\text{ cm}^3" />, jadi **kenaikan itu membawa dua kesalahan**, <InlineMath math="\pm 1{,}0\text{ cm}^3" />, yaitu <InlineMath math="16{,}7\%" /> darinya. Neraca hanya menambah <InlineMath math="0{,}02\%" />.
+Massa jenis satu balok logam diukur dua kali dengan cara pemindahan air, dan **setiap bacaan gelas ukur punya ketidakpastian <InlineMath math="\pm0{,}5\text{ cm}^3" />**.
+
+- Pengukuran I: <InlineMath math="54{,}32\pm0{,}01\text{ g}" />, permukaan air dari <InlineMath math="25{,}0" /> ke <InlineMath math="31{,}0\text{ cm}^3" />.
+- Pengukuran II: **<InlineMath math="135{,}8\pm0{,}5\text{ g}" /> pada timbangan dapur**, permukaan air dari <InlineMath math="50{,}0" /> ke <InlineMath math="65{,}0\text{ cm}^3" />.
+
+Grafik memberi seng <InlineMath math="7{,}14" />, besi <InlineMath math="7{,}87" />, nikel <InlineMath math="8{,}91" />, tembaga <InlineMath math="8{,}96" />, perak <InlineMath math="10{,}5" />, dan timbal <InlineMath math="11{,}3\text{ g cm}^{-3}" />.
+
+# Ditanyakan
+
+Persentase ketidakpastian massa jenis dari Pengukuran II, dan logam pada grafik yang masih mungkin menjadi bahan balok itu.
+
+# Penyelesaian
+
+Bayangkan kamu mengecek seberapa banyak seorang anak bertambah tinggi dengan dua garis pensil di kusen pintu. Setiap garis bisa sedikit meleset, dan **kedua kesalahan itu masuk ke jarak antara kedua garis**. Gelas ukur bekerja dengan cara yang sama, karena volume logam adalah jarak antara dua permukaan air.
+
+> Saat besaran dibagi, persentase ketidakpastiannya dijumlahkan, dan balok itu harus masuk ke setiap rentang hasil pengukurannya, jadi rentang tersempit yang menentukan.
+
+## Potongan kecil memberi rentang lebar
+
+Pada Pengukuran I volumenya hanya <InlineMath math="6{,}0\pm1{,}0\text{ cm}^3" />, jadi **volume yang kecil membawa ketidakpastian <InlineMath math="16{,}7\%" />**, sementara <InlineMath math="\pm0{,}01\text{ g}" /> pada massa nyaris tidak berpengaruh. Massa jenis <InlineMath math="9{,}05\text{ g cm}^{-3}" /> bisa berada di mana saja dari <InlineMath math="7{,}54" /> sampai <InlineMath math="10{,}56\text{ g cm}^{-3}" />, cukup lebar untuk besi, nikel, tembaga, dan perak.
+
+## Potongan besar unggul meski timbangannya kasar
+
+Pengukuran II memakai timbangan yang lebih kasar, tapi volumenya naik menjadi <InlineMath math="15{,}0\pm1{,}0\text{ cm}^3" />, hanya <InlineMath math="6{,}7\%" />. Ketidakpastian <InlineMath math="\pm0{,}5\text{ g}" /> pada <InlineMath math="135{,}8\text{ g}" /> cuma menambah <InlineMath math="0{,}37\%" />, jadi **suku volume tetap yang paling besar**. Jumlahkan kedua persentase itu lalu terapkan pada massa jenis:
+
+<BlockMath math="\begin{aligned}
+\rho&=\tfrac{135{,}8}{65{,}0-50{,}0}=9{,}05\text{ g cm}^{-3},\quad \tfrac{1{,}0}{15{,}0}\times100+\tfrac{0{,}5}{135{,}8}\times100=6{,}67\%+0{,}37\%=7{,}0\%\\
+\rho&=9{,}05\pm0{,}64\text{ g cm}^{-3}:\quad 8{,}42\le\rho\le9{,}69
+\end{aligned}" />
+
+Rentang baru, dari <InlineMath math="8{,}42" /> sampai <InlineMath math="9{,}69\text{ g cm}^{-3}" />, lebarnya kurang dari separuh rentang pertama.
+
+## Logam yang masuk ke rentang sempit
+
+Grafik berikut memplot massa jenis setiap logam pada satu garis, dengan massa jenis terendah dan tertinggi yang diizinkan sebagai dua garis datar. Cari logam yang titiknya berada di antara kedua garis datar itu.
 
 <Chart
-  title={<>Rentang terukur</>}
-  description={<>Massa jenis terukur berkisar dari <InlineMath math="7{,}54\text{ g cm}^{-3}" /> sampai <InlineMath math="10{,}56\text{ g cm}^{-3}" />. Besi, tembaga, dan perak ada di dalamnya, seng di bawahnya.</>}
-  bars="apart"
-  categories={["Seng", "Besi", "Tembaga", "Perak"]}
+  title={<>Massa jenis logam terhadap rentang kedua</>}
+  description={<>Dua garis datar menandai massa jenis terendah dan tertinggi yang diizinkan Pengukuran II. Hanya nikel dan tembaga yang berada di antaranya.</>}
+  categories={["Seng", "Besi", "Nikel", "Tembaga", "Perak", "Timbal"]}
   series={[
-    { label: "Massa jenis", mark: "bar", values: [7.14, 7.87, 8.96, 10.5] },
-    { label: "Terendah", mark: "line", values: [7.54, 7.54, 7.54, 7.54] },
-    { label: "Tertinggi", mark: "line", values: [10.56, 10.56, 10.56, 10.56] },
+    { label: "Massa jenis logam", mark: "line", values: [7.14, 7.87, 8.91, 8.96, 10.5, 11.3] },
+    { label: "Terendah yang diizinkan", mark: "line", values: [8.42, 8.42, 8.42, 8.42, 8.42, 8.42] },
+    { label: "Tertinggi yang diizinkan", mark: "line", values: [9.69, 9.69, 9.69, 9.69, 9.69, 9.69] },
   ]}
   valueLabel="Massa jenis (g cm⁻³)"
 />
 
-<BlockMath math="\begin{aligned}
-\rho&=\frac{54{,}32}{6{,}0}=9{,}05\text{ g cm}^{-3}\\
-\frac{1{,}0}{6{,}0}\times100\%&=16{,}7\%\\
-9{,}05\pm16{,}7\%&\Rightarrow 7{,}54\text{ sampai }10{,}56\text{ g cm}^{-3}
-\end{aligned}" />
+Hanya nikel di <InlineMath math="8{,}91" /> dan tembaga di <InlineMath math="8{,}96\text{ g cm}^{-3}" /> yang masuk. **Selisih massa jenis keduanya kurang dari sepersepuluh ketidakpastiannya**, jadi metode ini tidak bisa membedakan kedua logam itu.
 
-Jadi gelas ukur tidak bisa membedakan ketiga logam itu. Piknometer atau buret bisa.
+## Bacaan yang salah menilai rentang
 
-# Kenapa pilihan lain salah
+- <InlineMath math="3{,}7\%" /> hanya menghitung satu bacaan air, seolah permukaan awal itu pasti, sehingga **ketidakpastian volume tinggal separuh**.
+- Tembaga saja terlalu memercayai nilai tengah <InlineMath math="9{,}05" />, lebih dari yang diizinkan rentang <InlineMath math="\pm0{,}64\text{ g cm}^{-3}" />.
+- Besi, nikel, tembaga, atau perak mempertahankan rentang lebar Pengukuran I, padahal **balok itu harus cocok dengan kedua rentang sekaligus**.
 
-- <InlineMath math="8{,}3\%" /> hanya menghitung satu pembacaan gelas ukur, padahal kenaikan butuh dua.
-- Tembaga saja mengabaikan ketidakpastian. **Massa jenis berapa pun dari <InlineMath math="7{,}54" /> sampai <InlineMath math="10{,}56\text{ g cm}^{-3}" /> cocok dengan data**.
-- <InlineMath math="1{,}75\text{ g cm}^{-3}" /> membagi dengan pembacaan akhir, <InlineMath math="31{,}0\text{ cm}^3" />, yang ikut menghitung air.
+# Jawaban
+
+Massa jenis dari Pengukuran II punya persentase ketidakpastian **<InlineMath math="7{,}0\%" />**, jadi balok itu hanya bisa terbuat dari **nikel atau tembaga**.

@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Proteins and Polypeptide Folding in Cells",
+  description:
+    "Trace peptide bond formation, compare primary, secondary, tertiary, and quaternary structure, and separate denaturation from hydrolysis.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Chemical Composition in a Cell",
+};
+
+## Amino Acids and Peptide Bonds
+
+Picture a string of coloured beads folded into one particular shape, where the shape decides what it can do. That's a protein. The beads are **amino acids**. There are <InlineMath math="20" /> common kinds of amino acid in proteins. Each one has an amino group, a carboxyl group and an R group that's different for each kind.
+
+Two amino acids join by condensation: one carboxyl group reacts with the next amino group, releasing water and forming a **peptide bond**. That makes a dipeptide, and adding more makes a polypeptide. In digestion, enzymes like pepsin hydrolyse those peptide bonds again.
+
+<BlockMath math="\text{amino acid} + \text{amino acid} \rightleftharpoons \text{dipeptide} + \text{water}" />
+
+Every amino acid chain therefore starts as a linear sequence held together by strong covalent peptide bonds before any folding begins.
+
+## Four Levels of Folding
+
+A polypeptide chain doesn't stay straight. It folds on **four levels**, and a different set of bonds holds each level:
+
+| Level | What happens | Bonds that hold it |
+| :--- | :--- | :--- |
+| Primary | The order of amino acids in the chain | Peptide bonds |
+| Secondary | The chain coils into an alpha helix or folds into a beta pleated sheet | Hydrogen bonds |
+| Tertiary | The whole chain folds into a three-dimensional shape | Hydrogen bonds, ionic bonds, disulfide bonds and hydrophobic interactions between R groups |
+| Quaternary | Two or more chains join into one protein | The same bonds as at the tertiary level |
+
+Haemoglobin in your red blood cells goes all the way to the quaternary level. One haemoglobin molecule is two alpha chains and two beta chains, each about <InlineMath math="150" /> amino acids long. In the model, build haemoglobin one level at a time. Then boil it or add strong acid, and compare what's lost with what stays.
+
+<ProteinFoldLab
+  title={<>Haemoglobin Built Level by Level</>}
+  description={
+    <>
+      A chain of amino acids becomes helices, then a fold, then a molecule of
+      four chains. Change the conditions and watch the shape and the peptide
+      bonds.
+    </>
+  }
+  levels={["primary", "secondary", "tertiary", "quaternary"]}
+  conditions={["normal", "heated", "acid"]}
+  labels={{
+    level: "Level of structure",
+    levels: {
+      primary: "Primary",
+      secondary: "Secondary",
+      tertiary: "Tertiary",
+      quaternary: "Quaternary",
+    },
+    condition: "Conditions",
+    conditions: {
+      normal: "Body temperature",
+      heated: "Boiled",
+      acid: "Strong acid",
+    },
+    holds: <>Bonds holding this shape</>,
+    bonds: {
+      peptide: <>peptide bonds</>,
+      hydrogen: <>hydrogen bonds</>,
+      ionic: <>ionic bonds</>,
+      hydrophobic: <>hydrophobic interactions</>,
+    },
+    peptide: <>Peptide bonds still joined</>,
+    works: <>Still able to carry oxygen</>,
+    yes: <>yes</>,
+    no: <>no</>,
+    parts: {
+      chain: "Polypeptide chain",
+      helix: "Alpha helix",
+      sheet: "Beta pleated sheet",
+      haem: "Haem group",
+    },
+    view: "A haemoglobin molecule built level by level",
+  }}
+/>
+
+When haemoglobin is heated or exposed to strong acid, the four chains uncoil and lose their oxygen-binding pockets while every covalent peptide bond in the primary sequence remains intact.
+
+## Denaturation and Hydrolysis
+
+A protein's shape depends on weak bonds. When the temperature, the pH or the chemicals around it change, those bonds are disrupted and the protein loses its shape. The protein is **denatured**, and it can't do its job any more.
+
+Runny egg white turns white and firm in a hot pan because the albumin in it is denatured. That change can't be undone, although some other proteins do fold back into shape once conditions return to normal.
+
+People often mix up denaturation and hydrolysis. That's also why a boiled egg still gives you amino acids when you digest it.
+
+> Denaturation destroys a protein's three-dimensional fold without breaking a single peptide bond, whereas hydrolysis breaks those peptide bonds down to free amino acids.
+
+## Counting Bonds and Cell Roles
+
+Counting peptide bonds works the same way as counting glycosidic bonds, except each separate polypeptide chain ends without linking to the next chain. A protein made of <InlineMath math="n" /> amino acids split across <InlineMath math="c" /> separate chains therefore contains **<InlineMath math="n - c" /> peptide bonds**, and completely hydrolysing all chains uses that exact same number of water molecules.
+
+Other cross-links such as disulfide bonds stabilise tertiary and quaternary folds without adding to the peptide bond total, so tracking chains separately keeps both hydrolysis calculations and structure questions accurate.
+
+### Peptide Bonds in Insulin
+
+Work through one example. Insulin, the hormone that controls the glucose level in your blood, has two chains: chain A with <InlineMath math="21" /> amino acids and chain B with <InlineMath math="30" /> amino acids.
+
+Disulfide bonds hold the two chains together. How many peptide bonds does insulin have? A chain of <InlineMath math="n" /> amino acids has <InlineMath math="n - 1" /> peptide bonds:
+
+<BlockMath math="(21 - 1) + (30 - 1) = 20 + 29 = 49" />
+
+The disulfide bonds don't count, because they link the R groups of the two chains, not an amino group to a carboxyl group. Check another way: <InlineMath math="51" /> amino acids in <InlineMath math="2" /> chains give <InlineMath math="51 - 2 = 49" /> peptide bonds. So hydrolysing one insulin molecule completely takes **<InlineMath math="49" /> water molecules**.
+
+### Boiling Haemoglobin
+
+Now it's your turn. A human haemoglobin alpha chain has <InlineMath math="141" /> amino acids, and a beta chain has <InlineMath math="146" />. How many peptide bonds are there in one haemoglobin molecule? After the haemoglobin is boiled, how many peptide bonds are left?
+
+Haemoglobin has two alpha chains and two beta chains, so count each kind twice:
+
+<BlockMath math="2(141 - 1) + 2(146 - 1) = 280 + 290 = 570" />
+
+One haemoglobin molecule has <InlineMath math="570" /> peptide bonds. Boiling denatures the haemoglobin, but **the peptide bonds don't break**, so all <InlineMath math="570" /> are still there. What's lost is the folding and the joining of the four chains, so the haemoglobin can't carry oxygen any more.
+
+Check by counting the total amino acids across the four chains:
+
+<MathContainer>
+<BlockMath math="2(141) + 2(146) = 574" />
+<BlockMath math="574 - 4 = 570" />
+</MathContainer>
+
+Proteins do many jobs in your body. Enzymes speed up reactions, insulin controls blood glucose, haemoglobin carries oxygen, and antibodies fight pathogens. Keratin and collagen build structures, while actin and myosin contract muscles. Every job depends on **the protein having the right shape**.

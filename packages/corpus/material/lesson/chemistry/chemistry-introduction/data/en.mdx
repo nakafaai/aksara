@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Analysing Data and Drawing Conclusions",
+  description:
+    "Record results in clear tables, test a hypothesis with a magnesium and acid graph, write conclusions the data support, and read crystal yields from a solubility curve.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Introduction to Chemistry",
+};
+
+## Recording Results
+
+Raw readings become evidence only when they are **recorded clearly**. Put the manipulated variable in the first column of a table, the responding variable in the next, and write the quantity and its unit in every column heading.
+
+| Mass of magnesium (<InlineMath math="\text{mg}" />) | Volume of hydrogen (<InlineMath math="\text{cm}^3" />) |
+| :--- | :--- |
+| <InlineMath math="12" /> | <InlineMath math="12" /> |
+| <InlineMath math="24" /> | <InlineMath math="24" /> |
+| <InlineMath math="36" /> | <InlineMath math="36" /> |
+| <InlineMath math="48" /> | <InlineMath math="48" /> |
+
+On a graph, the manipulated variable goes on the horizontal axis and the responding variable on the vertical axis. Draw **one line of best fit** through the points instead of joining them dot to dot, because the line shows the trend while each point carries a little random error.
+
+Circle any **anomalous result** that sits far from the line, repeat that reading if you can, and leave it out when you calculate a mean.
+
+## Testing the Hypothesis
+
+Return to magnesium ribbon reacting with excess hydrochloric acid, where the hypothesis says **more magnesium gives more hydrogen**.
+
+A testable hypothesis predicts that a greater mass of magnesium yields a greater volume of hydrogen gas. From stoichiometry, <InlineMath math="24\ \text{mg}" /> of magnesium (<InlineMath math="0.001\ \text{mol}" />) produces <InlineMath math="0.001\ \text{mol}" /> of hydrogen, which fills <InlineMath math="24\ \text{cm}^3" /> at room conditions. Because the volume in <InlineMath math="\text{cm}^3" /> matches the mass in milligrams, move the slider below to check the prediction.
+
+<MathVisual
+  title={<>Volume of Hydrogen against Mass of Magnesium</>}
+  description={
+    <>
+      The horizontal axis is the mass of magnesium in milligrams. The vertical
+      axis is the volume of hydrogen in <InlineMath math="\text{cm}^3" /> at
+      room conditions. A straight line through the origin means the volume is
+      directly proportional to the mass.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 110 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0, max: 96, value: 24, step: 6, label: "m" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "x", domain: { min: 0, max: 96 } },
+      { id: "sample", kind: "marker", x: "m", y: "m", appearance: "answer" },
+      { id: "drop", kind: "path", appearance: "reference", points: [{ x: "m", y: "0" }, { x: "m", y: "m" }] },
+    ],
+    labels: [
+      { key: "sample", objectId: "sample", at: { x: "m", y: "m" }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "volume", formula: "m" },
+      { key: "moles", formula: "m / 24000" },
+    ],
+  }}
+  labels={{
+    m: <>Mass of magnesium <InlineMath math="m" /> in mg</>,
+    sample: <>Experiment reading</>,
+    volume: <>Volume of hydrogen in <InlineMath math="\text{cm}^3" /></>,
+    moles: <>Moles of hydrogen</>,
+  }}
+/>
+
+Sliding the marker from <InlineMath math="24\ \text{mg}" /> to <InlineMath math="48\ \text{mg}" /> moves the readout cleanly from <InlineMath math="24\ \text{cm}^3" /> to <InlineMath math="48\ \text{cm}^3" />. Every step stays pinned to the same straight line through the origin.
+
+## Writing Conclusions
+
+A conclusion reports only the relationship **the measured data actually show**. Because the magnesium plot forms a straight line through the origin, the volume of hydrogen gas is **directly proportional** to the mass of magnesium when acid is in excess. That excess-acid condition matters: if acid runs out first, gas volume flattens even as more magnesium enters the flask.
+
+Check that proportionality quantitatively for <InlineMath math="72\ \text{mg}" /> of magnesium with excess acid at room conditions.
+
+<MathContainer>
+<BlockMath math="n(\mathrm{Mg}) = \frac{0.072}{24} = 0.003\ \text{mol}" />
+<BlockMath math="V(\mathrm{H_2}) = 0.003 \times 24\,000 = 72\ \text{cm}^3" />
+</MathContainer>
+
+Moving the slider to <InlineMath math="m = 72" /> lands directly on <InlineMath math="72\ \text{cm}^3" />, confirming the calculation.
+
+> A conclusion may only claim what the data show. When the acid runs out, the straight line ends, and the conclusion ends with it.
+
+## Curved Solubility Data
+
+Real measurements often curve instead of following a ruler-straight line. The chart below records the maximum mass of potassium nitrate dissolving in <InlineMath math="100\ \text{g}" /> of water across temperature. Hover over each point and notice the slope turning steeper as the water warms up.
+
+<ScatterDiagram
+  title={<>Solubility of Potassium Nitrate in Water</>}
+  description={
+    <>
+      The mass of potassium nitrate that dissolves in{" "}
+      <InlineMath math="100\ \text{g}" /> of water, from{" "}
+      <InlineMath math="13.3\ \text{g}" /> at <InlineMath math="0^\circ\text{C}" />{" "}
+      to <InlineMath math="246\ \text{g}" /> at{" "}
+      <InlineMath math="100^\circ\text{C}" />.
+    </>
+  }
+  xAxisLabel="Temperature (°C)"
+  yAxisLabel="Mass dissolved in 100 g water (g)"
+  datasets={[
+    {
+      name: "Potassium nitrate",
+      color: "var(--chart-1)",
+      points: [
+        { x: 0, y: 13.3 },
+        { x: 20, y: 31.6 },
+        { x: 40, y: 63.9 },
+        { x: 60, y: 110 },
+        { x: 80, y: 169 },
+        { x: 100, y: 246 },
+      ],
+    },
+  ]}
+/>
+
+Here temperature is the manipulated variable, dissolved mass is the responding variable, and water mass stays fixed at <InlineMath math="100\ \text{g}" />. Because the curve rises **faster and faster** at high temperatures, cooling a hot saturated solution forces a large mass of solid crystals out of solution.
+
+### Crystal Yield
+
+The mass of crystals that forms equals **the drop in solubility** between the two temperatures.
+
+For a saturated solution in <InlineMath math="100\ \text{g}" /> of water cooled from <InlineMath math="60^\circ\text{C}" /> to <InlineMath math="20^\circ\text{C}" />, subtract the lower solubility from the higher one.
+
+<BlockMath math="110 - 31.6 = 78.4\ \text{g}" />
+
+### A Second Check
+
+Run **the same subtraction** for a hotter starting point.
+
+Cooling the same <InlineMath math="100\ \text{g}" /> water sample from <InlineMath math="80^\circ\text{C}" /> (<InlineMath math="169\ \text{g}" />) down to <InlineMath math="40^\circ\text{C}" /> (<InlineMath math="63.9\ \text{g}" />) yields even more solid crystals.
+
+<BlockMath math="169 - 63.9 = 105.1\ \text{g}" />
+
+Adding back the remaining dissolved salt restores the original saturated mass in both cases.

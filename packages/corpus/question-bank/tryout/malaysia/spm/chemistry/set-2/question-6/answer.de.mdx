@@ -1,28 +1,59 @@
-# Setze jeden Trend einen Schritt fort und prüfe, was ein Trend nicht ändern kann
+# Gegeben
 
-In Gruppe 1 kommt nach unten jeweils eine besetzte Schale hinzu, also wächst der Radius und das Valenzelektron wird schwächer gehalten. **Manche Eigenschaften folgen diesem Trend, der pH-Wert einer vollständig dissoziierten Lauge aber nicht**.
+**<InlineMath math="0{,}620\text{ g}" /> Natriumoxid** und **<InlineMath math="0{,}400\text{ g}" /> Schwefeltrioxid** kommen jeweils in Wasser und bilden Natriumhydroxid und Schwefelsäure. Beide Lösungen werden gemischt und **auf <InlineMath math="500\text{ cm}^3" /> aufgefüllt**. <InlineMath math="A_r" />: O <InlineMath math="16" />, Na <InlineMath math="23" />, S <InlineMath math="32" />, und <InlineMath math="\log2=0{,}30" />.
+
+# Gesucht
+
+Die Stoffmengen an Natriumhydroxid und Schwefelsäure, die entstehen, und der pH-Wert der fertigen Lösung.
+
+# Lösung
+
+Stell dir zwanzig hungrige Gäste und fünf Teller vor, von denen jeder zwei Leute satt macht. Zehn Gäste essen, zehn bleiben hungrig. Ein Schwefelsäuremolekül ist so ein Teller, denn **jedes Säuremolekül neutralisiert zwei Hydroxidionen**, und die hungrig gebliebenen Hydroxidionen bestimmen den pH-Wert.
+
+> Der pH-Wert kommt aus der Konzentration des Ions im Überschuss. Teile darum die übrigen Mol durch das Endvolumen, bevor du den Logarithmus nimmst.
+
+## Zwei Oxide mit gegensätzlichem Charakter
+
+Natriumoxid ist ein basisches Oxid und Schwefeltrioxid ein saures Oxid. **Jedes Natriumoxid liefert zwei Natriumhydroxid**, weil es zwei Natriumionen trägt, jedes Schwefeltrioxid dagegen eine Schwefelsäure:
+
+<BlockMath math="\begin{aligned}
+n(\text{NaOH})&=2\times\frac{0{,}620}{62}=0{,}0200\text{ mol}\\
+n(\text{H}_2\text{SO}_4)&=\frac{0{,}400}{80}=0{,}00500\text{ mol}
+\end{aligned}" />
+
+Die Lauge enthält <InlineMath math="0{,}0200\text{ mol}" /> Hydroxidionen, die Säure kann aber nur <InlineMath math="0{,}0100\text{ mol}" /> Wasserstoffionen liefern.
+
+## Was die Säure übrig lässt
+
+Das Diagramm verfolgt den pH-Wert, während die Schwefelsäure in vier gleichen Schritten zur Lauge kommt. Achte auf den letzten Punkt, an dem die ganze Säure zugegeben ist.
 
 <Chart
-  title={<>Eigenschaften der ersten drei Metalle der Gruppe 1</>}
-  bars="apart"
-  categories={["Lithium", "Natrium", "Kalium"]}
+  title={<>pH-Wert, während die Schwefelsäure zur Lauge kommt</>}
+  description={<>Jeder Schritt gibt ein Viertel der Säure zu den <InlineMath math="500\text{ cm}^3" /> Lauge. Der pH-Wert fällt von <InlineMath math="12{,}6" />, wird aber nie neutral, weil die Säure nur die Hälfte des Hydroxids aufnehmen kann.</>}
+  categories={["0 mmol", "1,25 mmol", "2,50 mmol", "3,75 mmol", "5,00 mmol"]}
   series={[
-    { label: "Schmelzpunkt (°C)", mark: "bar", values: [181, 98, 63] },
-    { label: "Atomradius (pm)", mark: "bar", values: [152, 186, 227] },
+    { label: "pH-Wert", mark: "line", values: [12.6, 12.54, 12.48, 12.4, 12.3] },
   ]}
-  valueLabel="Schmelzpunkt (°C) und Radius (pm)"
-  description={<>Lithium: Schmelzpunkt <InlineMath math="181^\circ\text{C}" />, Radius <InlineMath math="152" /> pm. Natrium: <InlineMath math="98^\circ\text{C}" />, <InlineMath math="186" /> pm. Kalium: <InlineMath math="63^\circ\text{C}" />, <InlineMath math="227" /> pm.</>}
+  valueLabel="pH-Wert"
 />
 
-- I stimmt: X ist größer als Kalium, gibt sein Valenzelektron also leichter ab und reagiert heftiger.
-- II ist falsch: Der Schmelzpunkt sinkt von <InlineMath math="181" /> über <InlineMath math="98" /> auf <InlineMath math="63^\circ\text{C}" />, also schmilzt X unter Kalium.
-- III ist falsch: XOH ist eine starke Lauge, die vollständig dissoziiert, also <InlineMath math="[\text{OH}^-] = 0{,}01\text{ mol dm}^{-3}" />, <InlineMath math="\text{pOH} = 2" /> und der pH-Wert <InlineMath math="14 - 2 = 12" />, nicht <InlineMath math="13" />. Ein reaktiveres Metall ergibt keine stärkere Lauge, wenn beide vollständig dissoziieren.
-- IV stimmt: X hat eine besetzte Schale mehr als Kalium.
+Der pH-Wert fällt von <InlineMath math="12{,}6" />, **erreicht aber nie den Neutralpunkt**, weil die Säure nur die Hälfte des Hydroxids entfernt. Rechne mit dem Rest in den vollen <InlineMath math="500\text{ cm}^3" />:
 
-Richtig sind also I und IV.
+<BlockMath math="\begin{aligned}
+n(\text{OH}^-)'&=0{,}0200-2\times0{,}00500=0{,}0100\text{ mol}\\
+[\text{OH}^-]&=\frac{0{,}0100}{0{,}500}=0{,}0200\text{ mol dm}^{-3}\\
+\text{pOH}&=-\log0{,}0200=2-\log2=1{,}70\\
+\text{pH}&=14-1{,}70=12{,}3
+\end{aligned}" />
 
-# Warum die anderen Antworten falsch sind
+Ein stark alkalischer Wert passt, denn es kam doppelt so viel Hydroxid hinein, wie die Säure aufheben konnte.
 
-- Nur I und II nimmt II auf und **setzt den Schmelzpunkttrend in die falsche Richtung fort**.
-- Nur II und III verwirft die beiden Aussagen, die aus dem größeren Radius folgen.
-- Nur I, III und IV nimmt III auf und verwendet den pH-Wert einer Lauge mit <InlineMath math="0{,}1\text{ mol dm}^{-3}" /> für eine zehnmal verdünntere Lösung.
+## Wo die Rechnung danebenliegt
+
+- <InlineMath math="0{,}0100\text{ mol}" /> mit pH <InlineMath math="7{,}0" /> gibt **ein Natriumhydroxid pro Natriumoxid**, sodass die Säure die Lauge genau aufheben würde.
+- pH <InlineMath math="12{,}6" /> **lässt die Säure weg** und ist der pH-Wert des Natriumhydroxids allein in <InlineMath math="500\text{ cm}^3" />.
+- pH <InlineMath math="12{,}5" /> lässt **jede Schwefelsäure nur ein Hydroxidion nehmen**, sodass scheinbar zu viel Lauge übrig bleibt.
+
+# Antwort
+
+Die Oxide liefern **<InlineMath math="0{,}0200\text{ mol}" /> Natriumhydroxid** und **<InlineMath math="0{,}00500\text{ mol}" /> Schwefelsäure**, und die fertige Lösung hat **den pH-Wert <InlineMath math="12{,}3" />**.

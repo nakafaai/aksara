@@ -1,26 +1,55 @@
-# The water runs out first, so it sets the heat, and only part of that heat reaches the soup
+# Given
 
-The equation uses the two in a one to one ratio. **There is less water than calcium oxide, so the water decides how much reacts**, and a quarter of the calcium oxide is left over. Of the heat from <InlineMath math="0.750\text{ mol}" />, seven tenths warms the soup.
+A self-heating can holds **<InlineMath math="56.0\text{ g}" /> of calcium oxide** and a pouch of **<InlineMath math="13.5\text{ g}" /> of water**, which react one to one with <InlineMath math="\Delta H=-65\text{ kJ mol}^{-1}" />. **Only <InlineMath math="70\%" /> of the heat** reaches the <InlineMath math="250\text{ g}" /> of soup, whose specific heat capacity is <InlineMath math="4.0\text{ J g}^{-1}\,^\circ\text{C}^{-1}" />. H, O and Ca are <InlineMath math="1" />, <InlineMath math="16" /> and <InlineMath math="40" />.
+
+# Asked
+
+The rise in temperature of the soup.
+
+# Solution
+
+Think of warming soup on a small camping stove. The fuel that runs out first decides **how much heat there is**, and some of that heat always escapes into the air. The can works the same way, with the water pouch as the fuel that runs out.
+
+> Find the limiting reactant before you multiply by the enthalpy change, then divide only the heat that reaches the soup by the soup's own mass and heat capacity.
+
+## The pouch runs out first
+
+The can holds <InlineMath math="1.00\text{ mol}" /> of calcium oxide but only <InlineMath math="0.750\text{ mol}" /> of water, and they react one to one. **The water is the limit**, so a quarter of the oxide stays behind as dry powder. The reaction releases <InlineMath math="65\text{ kJ}" /> for each mole of water, <InlineMath math="48.75\text{ kJ}" /> in all.
+
+## Seven tenths reaches the soup
+
+The chart splits the heat released between the soup and its surroundings. Compare the first two bars.
 
 <Chart
-  title={<>Amounts of the two reactants</>}
-  description={<>The can holds <InlineMath math="1.00\text{ mol}" /> of calcium oxide but only <InlineMath math="0.750\text{ mol}" /> of water.</>}
+  title={<>Where the heat in the can goes</>}
+  description={<>The reaction releases <InlineMath math="48.75\text{ kJ}" />. Seven tenths of it reaches the soup and the rest warms the can and the air.</>}
   bars="apart"
-  categories={["Calcium oxide", "Water"]}
+  categories={["Released", "Reaching the soup", "Lost to the can and air"]}
   series={[
-    { label: "Amount", mark: "bar", values: [1.00, 0.750] },
+    { label: "Heat", mark: "bar", values: [48.75, 34.13, 14.63] },
   ]}
-  valueLabel="Amount (mol)"
+  valueLabel="Heat (kJ)"
 />
 
+**Only <InlineMath math="34.1\text{ kJ}" /> warms the soup**, and the rest heats the can and the air around it.
+
+## Joules into degrees
+
+**Only the soup** goes into the denominator, with its own <InlineMath math="4.0\text{ J g}^{-1}\,^\circ\text{C}^{-1}" /> rather than the value for water. The working below collects the limit, the heat and the rise.
+
 <BlockMath math="\begin{aligned}
-n(\text{CaO})&=\tfrac{56.0}{56}=1.00\text{ mol},\quad n(\text{H}_2\text{O})=\tfrac{13.5}{18}=0.750\text{ mol}\\
-Q&=0.70\times0.750\times65\,000=34\,100\text{ J}\\
-\Delta\theta&=\tfrac{34\,100}{250\times4.0}=34.1^\circ\text{C}
+n(\text{H}_2\text{O})&=\tfrac{13.5}{18}=0.750\text{ mol}<n(\text{CaO})=\tfrac{56.0}{56}=1.00\text{ mol}\\
+Q&=0.70\times0.750\times65=34.1\text{ kJ},\quad \Delta T=\tfrac{34\,125}{250\times4.0}=34.1^\circ\text{C}
 \end{aligned}" />
 
-# Why the other options are wrong
+The heat that reaches the soup raises its temperature by <InlineMath math="34.1^\circ\text{C}" />.
 
-- <InlineMath math="45.5^\circ\text{C}" /> lets all <InlineMath math="1.00\text{ mol}" /> of calcium oxide react. **Only <InlineMath math="0.750\text{ mol}" /> of water is there to react with it**.
-- <InlineMath math="48.8^\circ\text{C}" /> uses the water correctly but puts all the heat into the soup instead of <InlineMath math="70\%" />.
-- <InlineMath math="65.0^\circ\text{C}" /> lets all the calcium oxide react and loses no heat.
+## Rows that skip the limit or the loss
+
+- The <InlineMath math="45.5^\circ\text{C}" /> row works from the oxide's <InlineMath math="1.00\text{ mol}" />, but **only <InlineMath math="0.750\text{ mol}" /> of water** can react.
+- The <InlineMath math="48.8^\circ\text{C}" /> row puts all the heat into the soup and skips the <InlineMath math="70\%" /> cut.
+- The <InlineMath math="65.0^\circ\text{C}" /> row makes both mistakes at once.
+
+# Answer
+
+The soup **warms by <InlineMath math="34.1^\circ\text{C}" />**.

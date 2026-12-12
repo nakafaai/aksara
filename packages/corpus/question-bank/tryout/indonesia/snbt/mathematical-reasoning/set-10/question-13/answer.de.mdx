@@ -1,6 +1,18 @@
-Du suchst die kleinste Menge Stammlösung A, mit der ein voller Tank in den passenden Bereich kommt. Der Plan: Rechne die Konzentration in eine Menge Stammlösung A um, bestimme die Menge, die schon im Tank ist, dann die Menge für **die untere Grenze des Bereichs**, und ziehe ab.
+# Gegeben
 
-# Von ppm zur Menge Stammlösung
+Der Salat ist in der fünften Woche mit **Zielwert <InlineMath math="1{.}200\text{ ppm}" /> (passender Bereich <InlineMath math="1{.}150" /> bis <InlineMath math="1{.}250\text{ ppm}" />, Grenzen eingeschlossen)**. Der <InlineMath math="200" />-Liter-Tank enthält derzeit <InlineMath math="120" /> Liter Lösung mit <InlineMath math="700\text{ ppm}" />.
+
+Herr Darto füllt mit sauberem Wasser auf <InlineMath math="200" /> Liter auf und gibt gleiche Mengen Stammlösung A und B hinzu, wobei <InlineMath math="1\text{ ml}" /> Stammlösung A pro Liter <InlineMath math="200\text{ ppm}" /> ergibt.
+
+# Gesucht
+
+Wie viele ml Stammlösung A müssen mindestens zugegeben werden, damit die Lösung im vollen Tank für die fünfte Woche passt?
+
+# Lösung
+
+> Rechne die Anfangskonzentration in die vorhandene Menge Stammlösung A um, bestimme die nötige Menge für die Untergrenze im vollen Tank und bilde die Differenz.
+
+## Von ppm zur Menge Stammlösung
 
 Nach Regel eins ergibt <InlineMath math="1\text{ ml}" /> Stammlösung A in jedem Liter <InlineMath math="200\text{ ppm}" />. Also ist **die Menge Stammlösung A pro Liter die Konzentration geteilt durch** <InlineMath math="200" />, und im ganzen Tank ist es dieser Wert mal das Volumen.
 
@@ -8,7 +20,7 @@ Nach Regel eins ergibt <InlineMath math="1\text{ ml}" /> Stammlösung A in jedem
 \text{Stammlösung A im Tank} &= \frac{700}{200}\cdot120=3{,}5\cdot120=420\text{ ml}
 \end{aligned}" />
 
-# Die untere Grenze für die fünfte Woche
+## Die untere Grenze für die fünfte Woche
 
 Das Ziel der fünften Woche ist <InlineMath math="1{.}200\text{ ppm}" />, also passt die Lösung von <InlineMath math="1{.}150\text{ ppm}" /> bis <InlineMath math="1{.}250\text{ ppm}" />. Gefragt ist die **kleinste** Menge, also reicht die untere Grenze von <InlineMath math="1{.}150\text{ ppm}" />, denn diese Grenze zählt mit. Nach dem Auffüllen beträgt das Volumen <InlineMath math="200" /> Liter.
 
@@ -17,7 +29,7 @@ Das Ziel der fünften Woche ist <InlineMath math="1{.}200\text{ ppm}" />, also p
 \text{zuzugebende Stammlösung A} &= 1{.}150-420=730\text{ ml}
 \end{aligned}" />
 
-Das Diagramm berechnet die Konzentration des vollen Tanks für mehrere zugegebene Mengen Stammlösung A. **Der Balken für <InlineMath math="729\text{ ml}" /> liegt noch knapp unter dem passenden Band**, und der Balken für <InlineMath math="730\text{ ml}" /> berührt seine Untergrenze genau.
+Das Diagramm vergleicht die Endkonzentration des vollen Tanks für verschiedene Zugaben von Stammlösung A mit dem passenden Bereich.
 
 <Chart
   title={<>Konzentration des <InlineMath math="200" />-Liter-Tanks nach zugegebener Stammlösung A</>}
@@ -33,11 +45,20 @@ Das Diagramm berechnet die Konzentration des vollen Tanks für mehrere zugegeben
   valueLabel="Konzentration (ppm)"
 />
 
-# Kontrolle
+Die Balken zeigen, dass **<InlineMath math="729\text{ ml}" /> noch knapp unter der <InlineMath math="1{.}150\text{ ppm}" />-Linie liegen**, während <InlineMath math="730\text{ ml}" /> die Untergrenze des passenden Bandes exakt berühren.
 
-Nach dem Auffüllen enthält der Tank <InlineMath math="420+730=1{.}150\text{ ml}" /> Stammlösung A in <InlineMath math="200" /> Litern, die Konzentration ist also <InlineMath math="\tfrac{1{.}150}{200}\cdot200=1{.}150\text{ ppm}" />. Das liegt **genau auf der unteren Grenze und passt noch**. Mit nur <InlineMath math="729\text{ ml}" /> wären es <InlineMath math="1{.}149\text{ ppm}" />, schon außerhalb des Bereichs.
+## Kontrolle
 
-# Die falschen Antworten
+Mit zusätzlichen <InlineMath math="730\text{ ml}" /> befinden sich im vollen <InlineMath math="200" />-Liter-Tank insgesamt <InlineMath math="1{.}150\text{ ml}" /> Stammlösung A, was zur folgenden Endkonzentration führt.
+
+<BlockMath math="\begin{aligned}
+\text{Stammlösung A gesamt} &= 420+730=1{.}150\text{ ml}\\
+\text{Endkonzentration} &= \frac{1{.}150}{200}\cdot200=1{.}150\text{ ppm}
+\end{aligned}" />
+
+Das liegt **genau auf der unteren Grenze und passt noch**. Mit nur <InlineMath math="729\text{ ml}" /> wären es <InlineMath math="1{.}149\text{ ppm}" />, schon außerhalb des Bereichs.
+
+## Die falschen Antworten
 
 Jede falsche Antwort **wählt das falsche Ziel oder zählt die Stammlösung falsch**.
 
@@ -46,4 +67,6 @@ Jede falsche Antwort **wählt das falsche Ziel oder zählt die Stammlösung fals
 - <InlineMath math="460\text{ ml}" /> rechnet nur für die <InlineMath math="80" /> Liter neues Wasser, <InlineMath math="\tfrac{1{.}150}{200}\cdot80" />, als hätte die alte Lösung schon <InlineMath math="1{.}150\text{ ppm}" />.
 - <InlineMath math="450\text{ ml}" /> hebt <InlineMath math="700" /> auf <InlineMath math="1{.}150\text{ ppm}" /> für <InlineMath math="200" /> Liter an, als hätten auch die <InlineMath math="80" /> Liter neues Wasser schon <InlineMath math="700\text{ ppm}" />.
 
-Herr Darto muss also mindestens <InlineMath math="730\text{ ml}" /> Stammlösung A (und <InlineMath math="730\text{ ml}" /> Stammlösung B) zugeben.
+# Antwort
+
+**Herr Darto muss mindestens <InlineMath math="730\text{ ml}" /> Stammlösung A zugeben**.

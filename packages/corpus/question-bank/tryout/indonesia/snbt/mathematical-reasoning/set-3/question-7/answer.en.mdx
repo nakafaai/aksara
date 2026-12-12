@@ -1,10 +1,26 @@
-Each book can be renewed or not, and the choice for one book doesn't affect any other book. So the plan: **compare the two choices for each book type**, take the cheaper one, then add up over all the books.
+# Given
 
-# Two possible delays
+- **Lina's loans**: <InlineMath math="4" /> regular books and <InlineMath math="2" /> reference books borrowed on the same date and returned together <InlineMath math="23" /> days after their original deadline.
+- **Renewal rule**: any subset of books may be renewed once for <InlineMath math="\text{Rp}3{,}000.00" /> per book, pushing that book's deadline back by <InlineMath math="7" /> days.
+- **Per-book fine rules**: <InlineMath math="3" />-day grace period, <InlineMath math="\text{Rp}1{,}000.00" /> per day capped at <InlineMath math="\text{Rp}20{,}000.00" /> for regular books, and <InlineMath math="\text{Rp}2{,}500.00" /> per day capped at <InlineMath math="\text{Rp}40{,}000.00" /> for reference books.
+
+# Asked
+
+What is the smallest total cost Lina can pay, combining renewal fees and fines?
+
+# Solution
+
+> Renewing only pays off when it trims more than three thousand rupiah off the fine, so a book that stays pinned at its fine cap is cheaper left unrenewed.
+
+Each book can be renewed or not, and the choice for one book doesn't affect any other book. So **compare the two choices for each book type**, take the cheaper one, then add up over all the books.
+
+## Two possible delays
 
 Without a renewal, every book is <InlineMath math="23" /> days late. With a renewal, the deadline moves <InlineMath math="7" /> days later, so that book is <InlineMath math="23-7=16" /> days late and there's **a renewal fee of <InlineMath math="\text{Rp}3{,}000" />**. Both delays are more than <InlineMath math="3" /> days, so the grace period doesn't help, and every late day is fined.
 
-# The choice for a regular book
+## The choice for a regular book
+
+Compare the cost of leaving one regular book <InlineMath math="23" /> days late with paying the renewal fee plus a <InlineMath math="16" />-day fine.
 
 <BlockMath math="\begin{aligned}
 \text{no renewal} &= \min(23\cdot1{,}000,\,20{,}000) = 20{,}000 \\
@@ -13,7 +29,9 @@ Without a renewal, every book is <InlineMath math="23" /> days late. With a rene
 
 Without a renewal, the fine of <InlineMath math="23{,}000" /> is cut by the cap to <InlineMath math="20{,}000" />. With a renewal it costs <InlineMath math="19{,}000" />, so **a regular book should be renewed**, saving <InlineMath math="\text{Rp}1{,}000" /> per book.
 
-# The choice for a reference book
+## The choice for a reference book
+
+Run the same comparison for one reference book, whose fine cap is <InlineMath math="\text{Rp}40{,}000" />.
 
 <BlockMath math="\begin{aligned}
 \text{no renewal} &= \min(23\cdot2{,}500,\,40{,}000) = 40{,}000 \\
@@ -36,7 +54,11 @@ The chart below puts both choices for each book type side by side. **The shorter
   valueLabel="Cost per book (rupiah)"
 />
 
-# The smallest total
+That contrast across the two bar pairs shows why the optimal plan splits by book type instead of treating every book identically.
+
+## The smallest total
+
+Combine the cheaper option for each type, renewing the <InlineMath math="4" /> regular books while leaving the <InlineMath math="2" /> reference books unrenewed.
 
 <BlockMath math="\begin{aligned}
 \text{total} &= 4\cdot19{,}000+2\cdot40{,}000 \\
@@ -44,9 +66,16 @@ The chart below puts both choices for each book type side by side. **The shorter
 &= 156{,}000\text{ rupiah}
 \end{aligned}" />
 
-Check it against the two all-or-nothing plans. Renewing every book gives <InlineMath math="4\cdot19{,}000+2\cdot43{,}000=162{,}000" />, and renewing nothing gives <InlineMath math="4\cdot20{,}000+2\cdot40{,}000=160{,}000" />. Both cost more, so **the mixed plan really is the cheapest**.
+Check it against the two all-or-nothing plans of renewing every book or renewing none.
 
-# Why the other options are wrong
+<BlockMath math="\begin{aligned}
+\text{renew all} &= 4\cdot19{,}000+2\cdot43{,}000 = 162{,}000 \\
+\text{renew none} &= 4\cdot20{,}000+2\cdot40{,}000 = 160{,}000
+\end{aligned}" />
+
+Both cost more, so **the mixed plan really is the cheapest**.
+
+## Why the other options are wrong
 
 Each other option **makes the same renewal choice for every book** or misreads one rule.
 
@@ -55,4 +84,6 @@ Each other option **makes the same renewal choice for every book** or misreads o
 - <InlineMath math="\text{Rp}162{,}000" /> is the cost if every book is renewed, including the reference books whose fine doesn't drop.
 - <InlineMath math="\text{Rp}207{,}000" /> comes from ignoring the cap per book and renewing nothing.
 
-So the smallest total Lina can pay is <InlineMath math="\text{Rp}156{,}000" />.
+# Answer
+
+**The smallest total cost Lina can pay is <InlineMath math="\text{Rp}156{,}000.00" />**.

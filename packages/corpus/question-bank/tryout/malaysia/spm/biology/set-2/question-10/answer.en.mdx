@@ -1,6 +1,31 @@
-# Name each blood group, then check it against the patient's antibody
+# Given
 
-A red blood cell clumps with anti-A serum when it carries antigen A, and with anti-B serum when it carries antigen B. So the table gives the groups:
+Blood from four donors is mixed with anti-A serum and with anti-B serum, and **a tick means the red blood cells clump**.
+
+W clumps with anti-A only, X clumps with both sera, Y clumps with neither, and Z clumps with anti-B only. **A patient with blood group B** needs red blood cells, and only the patient's antibodies need to be considered.
+
+# Asked
+
+Which donors can give red blood cells to the patient safely.
+
+# Solution
+
+A security guard who has been told to stop anyone wearing a red badge lets everyone else through, whatever else they wear. **The patient's antibody is the guard**, and the donor antigen it recognises is the red badge.
+
+> Name each donor's antigens from the clumping, then find the antibody in the patient's plasma. A donor is safe only if their red blood cells carry no antigen that this antibody attacks.
+
+## Naming each donor blood group
+
+A red blood cell clumps with anti-A serum when it carries **antigen A**, and with anti-B serum when it carries **antigen B**.
+
+- W carries antigen A only, so W is group A.
+- X carries antigens A and B, so X is group AB.
+- Y carries neither antigen, so Y is group O.
+- Z carries antigen B only, so Z is group B.
+
+## Checking against the patient antibody
+
+A group B patient has **anti-A antibody in the plasma**, so any donor cell with antigen A is clumped. The diagram checks each donor against this antibody.
 
 <Mermaid
   title={<>Checking Each Donor Against the Patient's Anti-A</>}
@@ -8,15 +33,14 @@ A red blood cell clumps with anti-A serum when it carries antigen A, and with an
   chart={"flowchart LR\n  P[Patient group B: anti-A in plasma] --> W[W, group A: antigen A, unsafe]\n  P --> X[X, group AB: antigen A, unsafe]\n  P --> Y[Y, group O: no antigen, safe]\n  P --> Z[Z, group B: antigen B only, safe]"}
 />
 
-- W carries antigen A only: group A.
-- X carries antigens A and B: group AB.
-- Y carries neither antigen: group O.
-- Z carries antigen B only: group B.
+W and X carry antigen A and are refused, so **only Y and Z are safe**.
 
-The patient has group B, so the plasma contains **anti-A** antibody. Donor red blood cells are safe only if they carry **no antigen A**, otherwise the patient's anti-A clumps them. W and X carry antigen A, so they are unsafe. Y and Z carry no antigen A, so they are safe. So the patient can receive blood from Y and Z only.
+## Donor sets that misjudge a blood group
 
-# Why the other options are wrong
+- Y only accepts the universal donor but rejects Z, although **group B cells carry no antigen A**.
+- X and Z accepts X, wrongly treating group AB as a universal donor, when **group AB is the universal recipient**.
+- W, Y and Z accepts W, whose **antigen A is clumped** by the patient's anti-A.
 
-- Y only accepts the universal donor but rejects Z, although group B cells carry no antigen A.
-- X and Z accepts X, wrongly treating group AB as a universal donor. Group AB is the universal **recipient**.
-- W, Y and Z accepts W, whose antigen A is clumped by the patient's anti-A.
+# Answer
+
+The patient can safely receive red blood cells from **donors Y and Z only**, because neither carries antigen A.

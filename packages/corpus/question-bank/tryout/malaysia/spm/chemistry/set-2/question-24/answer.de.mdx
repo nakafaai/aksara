@@ -1,34 +1,71 @@
-# Die Konzentration entscheidet, welches Ion an der Anode entladen wird
+# Gegeben
 
-An einer inerten Anode werden Hydroxidionen vor Chloridionen entladen, **außer die Chloridionen sind viel konzentrierter**. Durch beide Zellen in Reihe fließt derselbe Strom.
+**<InlineMath math="120\text{ cm}^3" /> Chlor** bei Raumbedingungen reagieren mit **<InlineMath math="50{,}0\text{ cm}^3" /> Kaliumbromidlösung der Konzentration <InlineMath math="0{,}300\text{ mol dm}^{-3}" />**, bis das Chlor verbraucht ist. Hexan nimmt das ganze Brom auf, danach wird die Hexanschicht mit überschüssigem Kaliumiodid geschüttelt. **Die erste Wasserschicht** wird mit Silbernitratlösung der Konzentration <InlineMath math="0{,}100\text{ mol dm}^{-3}" /> titriert, bis alle Halogenidionen ausgefallen sind. Es gilt Br <InlineMath math="=80" />, I <InlineMath math="=127" /> und das molare Volumen <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<ElectrolysisLab
-  title={<>Zwei Zellen in Reihe</>}
-  description={<>Zelle I enthält verdünnte, Zelle II konzentrierte Natriumchloridlösung, jeweils mit Kohleelektroden, an einer Batterie.</>}
-  cells={[{ electrode: "carbon", electrolyte: "sodium-chloride-dilute" }, { electrode: "carbon", electrolyte: "sodium-chloride-concentrated" }]}
-  electrons={0.04}
-  showProducts
-  labels={{
-    anode: "Anode",
-    atAnode: <>An der Anode</>,
-    atCathode: <>An der Kathode</>,
-    battery: "Batterie",
-    cathode: "Kathode",
-    cells: [<>Zelle I: verdünnte Natriumchloridlösung, Kohleelektroden</>, <>Zelle II: konzentrierte Natriumchloridlösung, Kohleelektroden</>],
-    electrons: <>Geflossene Elektronen</>,
-    ph: <>pH-Wert des Elektrolyten</>,
-    trends: { falls: <>sinkt</>, rises: <>steigt</>, steady: <>bleibt gleich</> },
-    view: "Zwei Elektrolysezellen in Reihe mit Kohleelektroden in verdünnter und konzentrierter Natriumchloridlösung",
-  }}
+# Gesucht
+
+Die Masse des Broms, das das Chlor freisetzt, die Masse des Iods, das das Brom freisetzt, und das Volumen Silbernitratlösung für die erste Wasserschicht.
+
+# Lösung
+
+Stell dir einen Staffellauf vor. Chlor übergibt den Stab an Brom, und Brom läuft in das Hexan hinüber, um ihn an Iod weiterzugeben. Die Läufer, die aussteigen, also die Chlorid- und Bromidionen, **bleiben in der Wasserschicht** und werden dort vom Silbernitrat gezählt.
+
+> Ein reaktiveres Halogen verdrängt ein weniger reaktives nur so weit, wie seine eigene Stoffmenge reicht, also legt das eingeleitete Gas und nicht das Salz im Kolben fest, wie viel Halogen frei wird.
+
+Folge im Diagramm unten jedem Pfeil vom ersten Zusammentreffen von Chlor und Bromid an. Achte darauf, welche Teilchen ins Wasser und welche ins Hexan gehen.
+
+<Mermaid
+  title={<>Wo jedes Halogen landet</>}
+  description={<>Chlor drängt das Brom aus dem Wasser in das Hexan. Die Wasserschicht behält alle Halogenidionen, und das Hexan trägt das Brom weiter zum Iodid.</>}
+  chart={`
+    flowchart TD
+      N0["5,00 mmol Cl₂ trifft 15,0 mmol Br⁻"]
+      N1["Wasserschicht: 10,0 mmol Cl⁻, 5,00 mmol Br⁻"]
+      N2["Hexanschicht: 5,00 mmol Br₂, 0,800 g"]
+      N3["Mit KI geschüttelt: 5,00 mmol I₂, 1,27 g"]
+      N4["AgNO₃ trifft 15,0 mmol Halogenid: 150 cm³"]
+      N0 --> N1
+      N0 --> N2
+      N2 --> N3
+      N1 --> N4
+  `}
 />
 
-- Zelle I, verdünnt: Hydroxidionen werden entladen, <InlineMath math="4\text{OH}^- \rightarrow \text{O}_2 + 2\text{H}_2\text{O} + 4e^-" />, es entsteht Sauerstoff.
-- Zelle II, konzentriert: Chloridionen werden entladen, <InlineMath math="2\text{Cl}^- \rightarrow \text{Cl}_2 + 2e^-" />, es entsteht Chlor.
-- In Zelle II liefern <InlineMath math="2" /> mol Elektronen <InlineMath math="1" /> mol <InlineMath math="\text{Cl}_2" />, also liefern <InlineMath math="0{,}04" /> mol Elektronen <InlineMath math="0{,}02" /> mol.
-- Volumen Chlor: <InlineMath math="0{,}02 \times 24 = 0{,}48\text{ dm}^3" />.
+Das Diagramm zeigt, dass sich der Lauf in zwei Wege teilt. **Das Hexan trägt <InlineMath math="5{,}00\text{ mmol}" /> Brom** zum Iodid weiter, während das Wasser <InlineMath math="10{,}0\text{ mmol}" /> Chlorid und <InlineMath math="5{,}00\text{ mmol}" /> Bromid für das Silbernitrat behält.
 
-# Warum die anderen Antworten falsch sind
+## Wie weit das Chlor reicht
 
-- Chlor in Zelle I und Sauerstoff in Zelle II vertauscht die Zellen, **als ob Verdünnen die Chloridionen begünstigen würde**.
-- <InlineMath math="0{,}96\text{ dm}^3" /> rechnet ein Mol Chlor pro Mol Elektronen und vergisst, dass jedes <InlineMath math="\text{Cl}_2" /> zwei braucht.
-- Chlor an beiden Anoden übersieht den Einfluss der Konzentration in der verdünnten Zelle.
+Das Chlor ist der Stoff, der ausgehen kann. Ein Chlormolekül verdrängt **zwei Bromidionen** und setzt ein Brommolekül mit <InlineMath math="M_r=160" /> frei:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cl}_2)&=\frac{120}{24\,000}=0{,}00500\text{ mol}\\
+n(\text{Br}^-)&=0{,}300\times\frac{50{,}0}{1000}=0{,}0150\text{ mol}>2\times0{,}00500\\
+m(\text{Br}_2)&=0{,}00500\times160=0{,}800\text{ g}
+\end{aligned}" />
+
+## Brom wandert weiter zum Iodid
+
+Brom ist unpolar, also **geht das ganze Brom mit <InlineMath math="0{,}00500\text{ mol}" /> ins Hexan**, und die Ionen bleiben im Wasser. Dort setzt jedes Brommolekül ein Iodmolekül mit <InlineMath math="M_r=254" /> frei:
+
+<BlockMath math="m(\text{I}_2)=0{,}00500\times254=1{,}27\text{ g}" />
+
+## Alle Halogenide der ersten Wasserschicht
+
+Diese Wasserschicht hat das Iodid nie getroffen. Sie enthält das Chlorid aus dem Chlor und **das Bromid, das das Chlor nicht erreicht hat**, und Silbernitrat fällt beide aus:
+
+<BlockMath math="\begin{aligned}
+n(\text{Cl}^-)+n(\text{Br}^-)&=0{,}0100+0{,}00500=0{,}0150\text{ mol}\\
+V(\text{AgNO}_3)&=\frac{0{,}0150}{0{,}100}=0{,}150\text{ dm}^3=150\text{ cm}^3
+\end{aligned}" />
+
+Die Summe der Halogenide entspricht den <InlineMath math="0{,}0150\text{ mol}" /> Bromid vom Anfang. Jedes Bromidion, das als Brom ging, wurde durch ein Chloridion ersetzt, also konnte sich die Zahl nicht ändern.
+
+## Wo die Halogenstaffel reißt
+
+- <InlineMath math="50{,}0\text{ cm}^3" /> Silbernitrat zählt nur das übrige Bromid und vergisst **die Chloridionen aus dem ersten Schritt**.
+- <InlineMath math="1{,}20\text{ g}" /> Brom macht aus jedem Bromidion Brom, wofür anderthalbmal so viel Chlor nötig wäre, wie eingeleitet wurde.
+- <InlineMath math="0{,}635\text{ g}" /> Iod wiegt das Iod als einzelne Atome, obwohl es als <InlineMath math="\text{I}_2" />-Moleküle entsteht.
+
+# Antwort
+
+Das Chlor setzt **<InlineMath math="0{,}800\text{ g}" /> Brom** frei, das Brom setzt **<InlineMath math="1{,}27\text{ g}" /> Iod** frei, und die erste Wasserschicht braucht **<InlineMath math="150\text{ cm}^3" /> Silbernitratlösung**.

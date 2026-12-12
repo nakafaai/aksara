@@ -1,6 +1,52 @@
+# Given
+
+The solid consists of **a cone and a hemisphere sharing the same base**, both with radius <InlineMath math="r" />, and the cone's height is also <InlineMath math="r" />.
+
+The solid is fully submerged in an **upright tube of radius <InlineMath math="2r" />** that holds water, and no water spills. Quantity <InlineMath math="P" /> is the rise of the water surface, and <InlineMath math="Q=\tfrac{r}{4}" />.
+
+# Asked
+
+The correct relationship between the water rise <InlineMath math="P" /> and <InlineMath math="Q=\tfrac{r}{4}" />.
+
+# Solution
+
+> The water rise depends only on the volume that goes in and on the base area of the tube. Because the solid's volume scales with <InlineMath math="r^3" /> and the base area with <InlineMath math="r^2" />, their quotient must be a fixed multiple of <InlineMath math="r" />.
+
 A solid that sinks pushes the water up. **The volume of water that rises equals the volume of the solid**, because the water has to make room for the solid. The plan is to find the volume of the solid and divide it by the base area of the tube to get the rise in height.
 
-# The volume of the solid
+## The volume of the solid
+
+Start from the figure in the question. The combined solid, <InlineMath math="2r" /> wide, sits at the bottom of a tube that is <InlineMath math="4r" /> wide, entirely below the water surface.
+
+<MathVisual
+  title={<>Cross-section of the water-filled tube and the combined solid</>}
+  description={<>An upright tube of radius <InlineMath math="2r" /> holds water. The combined solid is a cone of height <InlineMath math="r" /> on top of a hemisphere of radius <InlineMath math="r" />, sharing the same base, and it is fully under water.</>}
+  labels={{
+    tube: <InlineMath math="2r" />,
+    radius: <InlineMath math="r" />,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -5, max: 5 }, y: { min: -0.5, max: 8.5 } },
+    view: { kind: "fit", padding: 0.05 },
+    objects: [
+      { id: "wall-left", kind: "segment", appearance: "reference", from: { x: -4, y: 0 }, to: { x: -4, y: 8 } },
+      { id: "wall-right", kind: "segment", appearance: "reference", from: { x: 4, y: 0 }, to: { x: 4, y: 8 } },
+      { id: "floor", kind: "segment", appearance: "reference", from: { x: -4, y: 0 }, to: { x: 4, y: 0 } },
+      { id: "water", kind: "segment", appearance: "secondary", from: { x: -4, y: 6.5 }, to: { x: 4, y: 6.5 } },
+      { id: "cone", kind: "polygon", appearance: "primary", vertices: [{ x: -2, y: 2 }, { x: 2, y: 2 }, { x: 0, y: 4 }] },
+      { id: "bowl", kind: "arc", appearance: "primary", center: { x: 0, y: 2 }, radius: 2, startDegrees: 180, sweepDegrees: 180 },
+      { id: "tube-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "solid-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 2 }, to: { x: 2, y: 2 } },
+    ],
+    labels: [
+      { key: "tube", objectId: "tube-radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "radius", objectId: "solid-radius", at: { x: 1, y: 2 }, placement: "above" },
+    ],
+  }}
+/>
+
+The two measurements in that figure play different roles. The radius <InlineMath math="r" /> sets the volume of the solid, while the radius <InlineMath math="2r" /> sets the area of the water layer that gets lifted, so the two must not be swapped.
 
 The solid is **a cone joined to a hemisphere**. A cone's volume is one third of base area times height, and a hemisphere's volume is half the volume of a sphere, <InlineMath math="\tfrac{4}{3}\pi r^3" />.
 
@@ -10,7 +56,7 @@ V_{\text{hemisphere}} &= \tfrac{1}{2}\cdot\tfrac{4}{3}\pi r^3=\tfrac{2}{3}\pi r^
 V_{\text{solid}} &= \tfrac{1}{3}\pi r^3+\tfrac{2}{3}\pi r^3=\pi r^3
 \end{aligned}" />
 
-# The rise of the water
+## The rise of the water
 
 The water that rises forms a cylinder-shaped layer with radius <InlineMath math="2r" /> and height <InlineMath math="h" />, the rise you're looking for. Notice that **the tube's radius is <InlineMath math="2r" />, not <InlineMath math="r" />**, so its base area is <InlineMath math="4\pi r^2" />.
 
@@ -29,6 +75,7 @@ The cross-section of the tube below shows that comparison. The solid with volume
   description={<>The tube has radius <InlineMath math="2r" />, drawn with <InlineMath math="r=2" />. Inside sits the solid: a cone of height <InlineMath math="r" /> on top of a hemisphere of radius <InlineMath math="r" />. The layer of water that rises, <InlineMath math="\tfrac{r}{4}" /> thick, is marked near the surface.</>}
   labels={{
     tube: <InlineMath math="2r" />,
+    radius: <InlineMath math="r" />,
     rise: <InlineMath math="\tfrac{r}{4}" />,
   }}
   scene={{
@@ -42,20 +89,25 @@ The cross-section of the tube below shows that comparison. The solid with volume
       { id: "rise", kind: "polygon", appearance: "answer", vertices: [{ x: -4, y: 6 }, { x: 4, y: 6 }, { x: 4, y: 6.5 }, { x: -4, y: 6.5 }] },
       { id: "cone", kind: "polygon", appearance: "primary", vertices: [{ x: -2, y: 2 }, { x: 2, y: 2 }, { x: 0, y: 4 }] },
       { id: "bowl", kind: "arc", appearance: "primary", center: { x: 0, y: 2 }, radius: 2, startDegrees: 180, sweepDegrees: 180 },
-      { id: "radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "water", kind: "segment", appearance: "secondary", from: { x: -4, y: 6.5 }, to: { x: 4, y: 6.5 } },
+      { id: "tube-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 7.5 }, to: { x: 4, y: 7.5 } },
+      { id: "solid-radius", kind: "segment", appearance: "construction", from: { x: 0, y: 2 }, to: { x: 2, y: 2 } },
     ],
     labels: [
-      { key: "tube", objectId: "radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "tube", objectId: "tube-radius", at: { x: 2, y: 7.5 }, placement: "above" },
+      { key: "radius", objectId: "solid-radius", at: { x: 1, y: 2 }, placement: "above" },
       { key: "rise", objectId: "rise", at: { x: 4, y: 6.25 }, placement: "right" },
     ],
   }}
 />
 
-# Checking with numbers
+The marked layer in the figure stretches across the full width <InlineMath math="4r" /> of the tube, while the solid is only <InlineMath math="2r" /> wide. A base area four times the area of the solid's base circle is what keeps the water layer only a quarter of the radius thick.
+
+## Checking with numbers
 
 Take <InlineMath math="r=4\text{ cm}" />. The solid's volume is <InlineMath math="\pi\cdot 64=64\pi\text{ cm}^3" />, and the tube's base area is <InlineMath math="\pi\cdot 8^2=64\pi\text{ cm}^2" />. The rise is <InlineMath math="\tfrac{64\pi}{64\pi}=1\text{ cm}" />, and indeed <InlineMath math="\tfrac{4}{4}=1" />. The relation holds **for every <InlineMath math="r" />**, because both quantities are proportional to <InlineMath math="r" />.
 
-# The wrong options
+## The wrong options
 
 Each other option comes from **a mixed-up volume formula or radius**.
 
@@ -63,4 +115,6 @@ Each other option comes from **a mixed-up volume formula or radius**.
 - <InlineMath math="Q>P" /> shows up if the cone gets forgotten, so only the hemisphere counts and the rise is <InlineMath math="\tfrac{r}{6}" />.
 - The not-enough-information option shows up if you think you need the value of <InlineMath math="r" />. But <InlineMath math="P" /> and <InlineMath math="Q" /> both equal <InlineMath math="\tfrac{r}{4}" /> for every <InlineMath math="r" />.
 
-So the rise of the water <InlineMath math="P" /> equals <InlineMath math="Q=\tfrac{r}{4}" />.
+# Answer
+
+**The water rises by <InlineMath math="\tfrac{r}{4}" />, so quantity <InlineMath math="P" /> equals <InlineMath math="Q" />**.

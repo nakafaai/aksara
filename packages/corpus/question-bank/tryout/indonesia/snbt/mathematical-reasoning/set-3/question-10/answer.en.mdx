@@ -1,6 +1,20 @@
-Cells die because the tank is full only when **doubling gives more than <InlineMath math="960" /> million cells**. Exactly <InlineMath math="960" /> doesn't kill any cells yet. The plan: follow the population hour by hour, with a harvest right after the doubling at every <InlineMath math="t" /> that's a multiple of <InlineMath math="3" />.
+# Given
 
-# The first three cycles
+- **Starting population** at <InlineMath math="t=0" /> is <InlineMath math="30" /> million cells, doubling every hour.
+- **Tank capacity** is at most <InlineMath math="960" /> million cells, and any excess above <InlineMath math="960" /> million dies.
+- **Periodic harvest**: at every <InlineMath math="t=3, 6, 9, \ldots" /> right after doubling, <InlineMath math="200" /> million cells are harvested.
+
+# Asked
+
+At what time do bacteria first die because the tank is full?
+
+# Solution
+
+> Reaching exactly nine hundred sixty million cells kills nothing yet, so the first overflow happens one hour later when doubling crosses the tank limit.
+
+Cells die because the tank is full only when **doubling gives more than <InlineMath math="960" /> million cells**. Exactly <InlineMath math="960" /> doesn't kill any cells yet. Follow the population hour by hour, with a harvest right after the doubling at every <InlineMath math="t" /> that's a multiple of <InlineMath math="3" />.
+
+## The first three cycles
 
 Start from <InlineMath math="30" />. At a harvest hour, **the doubling comes first and then the harvest**.
 
@@ -12,7 +26,7 @@ t=7,8,9 &: \ 120\to240\to480\to960, \ 960-200=760
 
 Each harvest takes <InlineMath math="200" />, because there are more than <InlineMath math="200" /> cells at that moment, so the culture doesn't end.
 
-# When the tank first overflows
+## When the tank first overflows
 
 At <InlineMath math="t=9" />, the doubling <InlineMath math="480\to960" /> fills the tank exactly. **Exactly full isn't overflowing**, so no cells die yet, and then the harvest brings it down to <InlineMath math="760" />.
 
@@ -32,7 +46,9 @@ The chart below draws the result of each hour's doubling, before the capacity an
   valueLabel="Bacteria (million cells)"
 />
 
-# Why the other options are wrong
+The overshoot above the line at <InlineMath math="t=10" /> represents the <InlineMath math="560" /> million cells lost in that first overflow.
+
+## Why the other options are wrong
 
 Each other option **forgets the harvest, misreads the limit or flips the order**.
 
@@ -41,4 +57,6 @@ Each other option **forgets the harvest, misreads the limit or flips the order**
 - <InlineMath math="t=9" /> comes from treating an exactly full tank as overflowing.
 - The option saying no cells ever die comes from harvesting before the doubling. At <InlineMath math="t=3" /> there would still be <InlineMath math="120" />, which is at most <InlineMath math="200" />, so everything is taken and the culture ends right away.
 
-So cells first die because the tank is full at <InlineMath math="t=10" />.
+# Answer
+
+**Bacteria first die because the tank is full at <InlineMath math="t=10" />**.

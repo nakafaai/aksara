@@ -1,41 +1,66 @@
-# The same electrons, two different anodes
+# Given
 
-In series, both cells pass the same <InlineMath math="0.10\text{ mol}" /> of electrons. The cathodes behave alike, but the anodes do not: a copper anode dissolves and replaces every copper(II) ion it loses, while **a carbon anode only discharges hydroxide ions**.
+A zinc electrode sits in **<InlineMath math="200\text{ cm}^3" /> of <InlineMath math="0.250\text{ mol dm}^{-3}" /> zinc sulfate** and a copper electrode in **<InlineMath math="100\text{ cm}^3" /> of <InlineMath math="0.500\text{ mol dm}^{-3}" /> copper(II) sulfate**, joined by a salt bridge. After some time **the copper(II) ions have fallen to <InlineMath math="0.400\text{ mol dm}^{-3}" />**, and each volume stays the same. Take Zn as <InlineMath math="65" /> and the Avogadro constant as <InlineMath math="6.02\times10^{23}\text{ mol}^{-1}" />.
 
-Run both cells in the lab and compare the two solutions.
+# Asked
 
-<ElectrolysisLab
-  title={<>Both cells after <InlineMath math="0.10\text{ mol}" /> of electrons</>}
-  description={<>In P the copper anode dissolves as fast as copper deposits, so the solution stays blue. In Q copper deposits while oxygen forms, so the copper(II) ions run out.</>}
-  cells={[
-    { electrode: "copper", electrolyte: "copper-sulfate" },
-    { electrode: "carbon", electrolyte: "copper-sulfate" },
-  ]}
-  electrons={0.1}
+The number of electrons that flowed through the external circuit, the zinc ion concentration afterwards, and the mass the zinc electrode has lost.
+
+# Solution
+
+Think of the blue copper solution as a fuel gauge. Nothing in the stem weighs the zinc, but **the fall in copper(II) ions shows how much charge the cell has delivered**. Each copper(II) ion that turns into copper took two electrons, and the zinc had to supply every one of them.
+
+> In a cell the two half-cells trade the same electrons, but each half-cell has its own volume, so turn moles into concentration with the volume of the beaker the ions are in.
+
+Pass <InlineMath math="0.0200\text{ mol}" /> of electrons through the cell in the lab below. Watch what happens at the zinc and at the copper.
+
+<ChemicalCellLab
+  title={<>Two electrons per copper ion</>}
+  description={<>Every copper(II) ion that leaves the blue solution takes two electrons, and every zinc atom that dissolves supplies two. The count <InlineMath math="0.0200\text{ mol}" /> is shown as products at both electrodes.</>}
+  metals={["zinc", "copper"]}
+  electrons={0.02}
   showProducts
   labels={{
-    anode: "Anode",
-    atAnode: <>At the anode</>,
-    atCathode: <>At the cathode</>,
-    battery: "Battery",
-    cathode: "Cathode",
-    cells: [<>Cell P: copper electrodes</>, <>Cell Q: carbon electrodes</>],
+    atNegative: <>At the negative terminal</>,
+    atPositive: <>At the positive terminal</>,
     electrons: <>Electrons passed</>,
-    ph: <>pH of the electrolyte</>,
-    trends: { falls: <>falls</>, rises: <>rises</>, steady: <>stays the same</> },
-    view: "Two electrolysis cells of copper(II) sulfate in series",
+    halfCells: <>Half-cells</>,
+    view: "Chemical cell of zinc and copper",
+    voltage: <>Cell voltage</>,
+    voltmeter: "V",
   }}
 />
 
+The lab shows zinc atoms dissolving at the negative terminal while copper is deposited at the positive terminal. **Two electrons move for every zinc atom and for every copper(II) ion**, so the same count links the two beakers.
+
+## Electrons from the copper gauge
+
+The copper(II) ions fell by <InlineMath math="0.100\text{ mol dm}^{-3}" /> in <InlineMath math="0.100\text{ dm}^3" />. Each one **took two electrons** from the wire:
+
 <BlockMath math="\begin{aligned}
-n(\text{Cu})&=\frac{0.10}{2}=0.050\text{ mol}\Rightarrow m=0.050\times64=3.2\text{ g}\\
-n(\text{Cu}^{2+})\text{ in Q}&=0.50\times\frac{100}{1000}=0.050\text{ mol}
+n(\text{Cu}^{2+})_{\text{reduced}}&=(0.500-0.400)\times0.100=0.0100\text{ mol}\\
+n(e^-)&=2\times0.0100=0.0200\text{ mol}\\
+N(e^-)&=0.0200\times6.02\times10^{23}=1.20\times10^{22}
 \end{aligned}" />
 
-The <InlineMath math="0.050\text{ mol}" /> of copper deposited in Q is every copper(II) ion it held, and nothing replaces them, so the blue colour disappears. So the anode of P loses <InlineMath math="3.2\text{ g}" />, and the solution in Q turns colourless as oxygen forms at its anode.
+## Zinc that pays for the electrons
 
-# Why the other options are wrong
+Each zinc atom releases two electrons, so **half as many zinc atoms as electrons dissolve**. They join the zinc ions already in the <InlineMath math="200\text{ cm}^3" /> beaker:
 
-- The blue fading in P swaps the cells: in P the copper anode keeps the copper(II) ions at the same level.
-- <InlineMath math="6.4\text{ g}" /> takes the <InlineMath math="0.10\text{ mol}" /> of electrons as moles of copper. **Each copper(II) ion needs two electrons**.
-- Q staying blue treats the carbon anode like the copper one, though nothing in Q replaces the copper(II) ions that leave the solution.
+<BlockMath math="\begin{aligned}
+n(\text{Zn})&=\frac{0.0200}{2}=0.0100\text{ mol},\quad m(\text{Zn})=0.0100\times65=0.650\text{ g}\\
+n(\text{Zn}^{2+})&=0.250\times0.200+0.0100=0.0600\text{ mol}\\
+[\text{Zn}^{2+}]&=\frac{0.0600}{0.200}=0.300\text{ mol dm}^{-3}
+\end{aligned}" />
+
+The zinc ions rise by only <InlineMath math="0.0500\text{ mol dm}^{-3}" /> while the copper(II) ions fall by <InlineMath math="0.100\text{ mol dm}^{-3}" />. The moles changed equally, but the zinc beaker is twice as large.
+
+## Where the two beakers get mixed up
+
+- <InlineMath math="0.600\text{ mol dm}^{-3}" /> divides the zinc ions by the copper beaker's <InlineMath math="100\text{ cm}^3" />, while **the zinc ions sit in <InlineMath math="200\text{ cm}^3" />**.
+- <InlineMath math="6.02\times10^{21}" /> electrons gives each copper(II) ion a single electron, yet it needs two to become a copper atom.
+- <InlineMath math="1.30\text{ g}" /> of zinc lets every electron cost a whole zinc atom, although one zinc atom releases two.
+
+# Answer
+
+**<InlineMath math="1.20\times10^{22}" /> electrons** flowed, the zinc ions end at **<InlineMath math="0.300\text{ mol dm}^{-3}" />**, and the zinc electrode loses **<InlineMath math="0.650\text{ g}" />**.

@@ -1,6 +1,22 @@
+# Given
+
+Three real numbers <InlineMath math="a" />, <InlineMath math="b" />, and <InlineMath math="c" /> satisfy two logarithm equations.
+
+<BlockMath math="{}^{a}\log b+{}^{b}\log a=\frac{5}{2}\qquad {}^{b}\log c=4" />
+
+Their order is fixed by **the condition <InlineMath math="1<b<a" />**.
+
+# Asked
+
+The value of <InlineMath math="{}^{ab}\log (bc)" />.
+
+# Solution
+
+> The first equation gives two values for <InlineMath math="{}^{a}\log b" />, and only the condition <InlineMath math="b<a" /> decides which one you may use.
+
 The plan: find <InlineMath math="{}^{a}\log b" /> from the first equation, use the condition <InlineMath math="1<b<a" /> to **throw out one possibility**, chain the bases to get <InlineMath math="{}^{a}\log c" />, and then change the base <InlineMath math="ab" /> to base <InlineMath math="a" />.
 
-# Two possibilities for the first logarithm
+## Two possibilities for the first logarithm
 
 Let <InlineMath math="m={}^{a}\log b" />. Swapping the base and the argument **flips the logarithm upside down**, so <InlineMath math="{}^{b}\log a=\tfrac{1}{m}" />. Multiply the equation by <InlineMath math="2m" />.
 
@@ -12,19 +28,27 @@ m+\frac{1}{m}&=\frac{5}{2}\\
 
 So <InlineMath math="m=\tfrac{1}{2}" /> or <InlineMath math="m=2" />.
 
-# The condition that removes one possibility
+## The condition that removes one possibility
 
-The base <InlineMath math="a" /> is greater than <InlineMath math="1" />, so <InlineMath math="{}^{a}\log" /> is increasing. From <InlineMath math="1<b<a" /> you get <InlineMath math="{}^{a}\log 1<{}^{a}\log b<{}^{a}\log a" />, that is <InlineMath math="0<m<1" />. That's why **<InlineMath math="m=2" /> is thrown out** and <InlineMath math="m=\tfrac{1}{2}" />.
+The base <InlineMath math="a" /> is greater than <InlineMath math="1" />, so <InlineMath math="{}^{a}\log" /> is increasing and the order <InlineMath math="1<b<a" /> survives taking logarithms.
 
-# Chaining the bases
+<BlockMath math="{}^{a}\log 1<{}^{a}\log b<{}^{a}\log a\iff 0<m<1" />
 
-The chain rule <InlineMath math="{}^{a}\log b\cdot{}^{b}\log c={}^{a}\log c" /> works because the middle base <InlineMath math="b" /> cancels. It gives **the logarithm of <InlineMath math="c" /> with base <InlineMath math="a" />**.
+That's why **<InlineMath math="m=2" /> is thrown out**, and <InlineMath math="m=\tfrac{1}{2}" /> remains.
 
-<BlockMath math="{}^{a}\log c=\frac{1}{2}\cdot 4=2" />
+## Chaining the bases
 
-# Changing to base a
+Multiply the two known logarithms. The middle base <InlineMath math="b" /> cancels, and the result is **the logarithm of <InlineMath math="c" /> with base <InlineMath math="a" />**.
 
-By the change of base, <InlineMath math="{}^{ab}\log (bc)=\dfrac{{}^{a}\log (bc)}{{}^{a}\log (ab)}" />. The logarithm of a product is **the sum of the logarithms of its factors**, including <InlineMath math="{}^{a}\log a=1" /> in the denominator.
+<BlockMath math="{}^{a}\log c={}^{a}\log b\cdot{}^{b}\log c=\frac{1}{2}\cdot 4=2" />
+
+## Changing to base a
+
+The change of base moves everything to base <InlineMath math="a" />.
+
+<BlockMath math="{}^{ab}\log (bc)=\frac{{}^{a}\log (bc)}{{}^{a}\log (ab)}" />
+
+The logarithm of a product is **the sum of the logarithms of its factors**, including <InlineMath math="{}^{a}\log a=1" /> in the denominator.
 
 <BlockMath math="\begin{aligned}
 {}^{a}\log (bc)&=\frac{1}{2}+2=\frac{5}{2}\\
@@ -32,9 +56,11 @@ By the change of base, <InlineMath math="{}^{ab}\log (bc)=\dfrac{{}^{a}\log (bc)
 {}^{ab}\log (bc)&=\frac{5/2}{3/2}=\frac{5}{3}
 \end{aligned}" />
 
-# Checking with powers of a
+## Checking with powers of a
 
-From <InlineMath math="m=\tfrac{1}{2}" />, <InlineMath math="b=a^{1/2}" />, and from <InlineMath math="{}^{b}\log c=4" />, <InlineMath math="c=b^4=a^2" />. Then <InlineMath math="ab=a^{3/2}" /> and <InlineMath math="bc=a^{5/2}" />, so the logarithm is <InlineMath math="\tfrac{5/2}{3/2}=\tfrac{5}{3}" />. A real example: <InlineMath math="a=16" />, <InlineMath math="b=4" />, and <InlineMath math="c=256" /> meet every condition, and **the example agrees**, because <InlineMath math="64^{5/3}=1024=bc" />.
+From <InlineMath math="m=\tfrac{1}{2}" />, <InlineMath math="b=a^{1/2}" />, and from <InlineMath math="{}^{b}\log c=4" />, <InlineMath math="c=b^4" />, that is <InlineMath math="c=a^2" />. Then <InlineMath math="ab=a^{3/2}" /> and <InlineMath math="bc=a^{5/2}" />, so the logarithm is <InlineMath math="\tfrac{5/2}{3/2}=\tfrac{5}{3}" />.
+
+A real example: <InlineMath math="a=16" />, <InlineMath math="b=4" />, and <InlineMath math="c=256" /> meet every condition, and **the example agrees**, because <InlineMath math="64^{5/3}=1024" />, which is exactly <InlineMath math="bc" />.
 
 The figure below puts every number on a line of exponents with base <InlineMath math="a" />. The logarithm of <InlineMath math="bc" /> with base <InlineMath math="ab" /> is **the position of <InlineMath math="bc" /> divided by the position of <InlineMath math="ab" />**, which is <InlineMath math="\tfrac52" /> over <InlineMath math="\tfrac32" />.
 
@@ -70,8 +96,17 @@ The figure below puts every number on a line of exponents with base <InlineMath 
   }}
 />
 
-# Checking the other options
+The point <InlineMath math="ab" /> sits three half steps from zero and the point <InlineMath math="bc" /> five half steps, so the ratio is **five thirds**. Placing <InlineMath math="b" /> at <InlineMath math="2" /> instead would shift every position and change the result.
 
-The option <InlineMath math="\tfrac{10}{3}" /> uses <InlineMath math="m=2" />, which **forgets the condition <InlineMath math="b<a" />**. The option <InlineMath math="3" /> skips the chain and uses <InlineMath math="{}^{a}\log c=4" />. The option <InlineMath math="\tfrac{5}{2}" /> stops at <InlineMath math="{}^{a}\log (bc)" /> without changing the base. The option <InlineMath math="5" /> divides by <InlineMath math="{}^{a}\log b" /> only, but the denominator is <InlineMath math="{}^{a}\log (ab)" />.
+## Checking the other options
 
-So <InlineMath math="{}^{ab}\log (bc)=\tfrac{5}{3}" />.
+Each wrong option skips one of the four steps above.
+
+- The option <InlineMath math="\tfrac{10}{3}" /> uses <InlineMath math="m=2" />, which **forgets the condition <InlineMath math="b<a" />**, so the numerator becomes <InlineMath math="10" /> and the denominator <InlineMath math="3" />.
+- The option <InlineMath math="3" /> skips the chain and uses <InlineMath math="{}^{a}\log c=4" />, which makes the numerator <InlineMath math="\tfrac92" />.
+- The option <InlineMath math="\tfrac{5}{2}" /> stops at <InlineMath math="{}^{a}\log (bc)" /> without changing the base.
+- The option <InlineMath math="5" /> divides by <InlineMath math="{}^{a}\log b" /> only, but the denominator is <InlineMath math="{}^{a}\log (ab)" />.
+
+# Answer
+
+**The value of <InlineMath math="{}^{ab}\log (bc)" /> is <InlineMath math="\tfrac{5}{3}" />**.

@@ -1,34 +1,65 @@
-# Satu jembatan, dua atom belerang, dua unit terikat
+# Diketahui
 
-Ubah belerang menjadi jembatan dulu, lalu hitung unit yang disentuh jembatan itu. **Setiap jembatan memakai dua atom belerang tetapi mengikat dua unit**, satu di tiap rantai, jadi jumlah unit terikat sama dengan jumlah atom belerang.
+**Campuran <InlineMath math="9{,}05\text{ g}" /> polietena dan PVC** terbakar sempurna. Setiap unit polietena menghasilkan <InlineMath math="2\text{CO}_2+2\text{H}_2\text{O}" />, dan **setiap unit PVC menghasilkan <InlineMath math="2\text{CO}_2+\text{H}_2\text{O}+\text{HCl}" />**. Hidrogen klorida diencerkan menjadi <InlineMath math="250\text{ cm}^3" />, dan **sampel <InlineMath math="25{,}0\text{ cm}^3" /> butuh <InlineMath math="100\text{ cm}^3" /> natrium hidroksida <InlineMath math="0{,}100\text{ mol dm}^{-3}" />**. Ambil H <InlineMath math="=1" />, C <InlineMath math="=12" />, O <InlineMath math="=16" />, Cl <InlineMath math="=35{,}5" />, dan volume molar <InlineMath math="24\text{ dm}^3\text{ mol}^{-1}" />.
 
-<Mermaid
-  title={<>Jembatan belerang di antara dua rantai</>}
-  description={<>Dua atom belerang menghubungkan satu unit di rantai atas dengan satu unit di rantai bawah. Satu jembatan mengikat dua unit.</>}
-  chart={"flowchart LR\n  A1[\"unit isoprena\"] --- A2[\"unit terikat\"] --- A3[\"unit isoprena\"]\n  B1[\"unit isoprena\"] --- B2[\"unit terikat\"] --- B3[\"unit isoprena\"]\n  A2 --- S1((S)) --- S2((S)) --- B2"}
+# Ditanyakan
+
+Massa PVC dalam campuran, volume karbon dioksida yang terbentuk pada suhu ruang, dan massa air yang terbentuk.
+
+# Penyelesaian
+
+Bayangkan stadion yang hanya pendukung satu tim mengibarkan bendera. Dengan menghitung benderanya, kamu tahu jumlah pendukung tim itu, dan sisa penonton mendukung tim lain. Di sini **klorin adalah benderanya**: hanya PVC yang mengandung klorin, dan setiap unit PVC melepas tepat satu hidrogen klorida.
+
+> Kalau hanya satu bagian campuran yang memberi produk yang bisa dititrasi, produk itu menghitung bagian itu saja, dan selisih massa memberi bagian lainnya.
+
+Pilih setiap molekul di lab berikut. Bandingkan etena dengan kloroetena, dan lihat atom mana yang keluar bersama sebagai hidrogen klorida.
+
+<MoleculeShapeLab
+  title={<>Dua monomer dan hidrogen klorida</>}
+  description={<>Etena dan kloroetena adalah monomernya. Pembakaran unit PVC melepaskan klorinnya bersama satu hidrogen sebagai hidrogen klorida, molekul yang dititrasi oleh basa.</>}
+  molecules={[
+    { id: "ethene", name: "etena" },
+    { id: "chloroethene", name: "kloroetena" },
+    { id: "hydrogen-chloride", name: "hidrogen klorida" },
+  ]}
+  labels={{
+    atoms: <>Atom</>,
+    choose: "Pilih molekul",
+    fill: <>Model ruang terisi</>,
+    formula: <>Rumus</>,
+    mass: <>Massa molekul relatif</>,
+    shape: <>Sudut ikatan</>,
+    view: "Monomer dan hidrogen klorida",
+  }}
 />
+
+Lab itu menunjukkan kloroetena berbeda dari etena karena **satu atom klorin menggantikan satu hidrogen**. Saat dibakar, klorin itu keluar bersama satu hidrogen sebagai hidrogen klorida, jadi unit PVC punya satu hidrogen lebih sedikit untuk membentuk air.
+
+## Menghitung PVC lewat klorinnya
+
+Labu berisi sepuluh sampel, jadi kalikan basanya sepuluh dan **pasangkan satu unit PVC dengan setiap hidrogen klorida**, dengan <InlineMath math="M_r=62{,}5" /> per unit:
 
 <BlockMath math="\begin{aligned}
-n(\text{C}_5\text{H}_8)&=\frac{68}{68}=1{,}0\text{ mol},\quad n(\text{S})=\frac{3{,}2}{32}=0{,}10\text{ mol}\\
-n(\text{ikatan silang})&=\frac{0{,}10}{2}=0{,}050\text{ mol}\\
-n(\text{unit terikat})&=2\times0{,}050=0{,}10\text{ mol}\ \Rightarrow\ \frac{0{,}10}{1{,}0}\times100\%=10\%
+n(\text{HCl})&=10\times0{,}100\times\frac{100}{1000}=0{,}100\text{ mol}\\
+m(\text{PVC})&=0{,}100\times62{,}5=6{,}25\text{ g}\\
+n(\text{unit PE})&=\frac{9{,}05-6{,}25}{28}=\frac{2{,}80}{28}=0{,}100\text{ mol}
 \end{aligned}" />
 
-<Chart
-  title={<>Jumlah zat dalam karet tervulkanisasi</>}
-  description={<>Karet itu berisi <InlineMath math="1{,}0\text{ mol}" /> unit isoprena. Sebanyak <InlineMath math="0{,}10\text{ mol}" /> atom belerang membentuk <InlineMath math="0{,}050\text{ mol}" /> jembatan, yang mengikat <InlineMath math="0{,}10\text{ mol}" /> unit.</>}
-  bars="apart"
-  categories={["Unit isoprena", "Atom belerang", "Ikatan silang", "Unit terikat"]}
-  series={[
-    { label: "Jumlah zat", mark: "bar", values: [1.0, 0.10, 0.050, 0.10] },
-  ]}
-  valueLabel="Jumlah zat (mol)"
-/>
+## Karbon dan hidrogen dari dua jenis unit
 
-Jadi <InlineMath math="10\%" /> unit membawa ikatan silang. Jembatan itu menahan rantai di tempatnya, jadi karet yang diregangkan kembali ke bentuknya serta lebih keras dan kuat dari karet alam.
+**Kedua unit berisi dua atom karbon**, jadi masing-masing memberi dua karbon dioksida. Unit polietena membentuk dua molekul air, tetapi unit PVC hanya satu karena satu hidrogen keluar bersama klorin:
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned}
+n(\text{CO}_2)&=2\times0{,}100+2\times0{,}100=0{,}400\text{ mol},\quad V=0{,}400\times24=9{,}60\text{ dm}^3\\
+n(\text{H}_2\text{O})&=2\times0{,}100+1\times0{,}100=0{,}300\text{ mol},\quad m=0{,}300\times18=5{,}40\text{ g}
+\end{aligned}" />
 
-- <InlineMath math="5\%" /> menghitung satu unit untuk tiap jembatan dan lupa bahwa tiap jembatan punya dua ujung, satu di tiap rantai.
-- <InlineMath math="20\%" /> menganggap tiap atom belerang sebagai jembatan berujung dua. **Satu jembatan butuh sepasang atom belerang**, jadi jumlahnya hanya separuh.
-- Ikatan silang membuat karet lebih keras, bukan lebih lunak, dan sebagian besar ikatan rangkapnya masih ada. Persentasenya benar, tetapi efeknya terbalik.
+## Polimer yang tertukar di tiap kekeliruan
+
+- <InlineMath math="2{,}80\text{ g}" /> PVC **menukar kedua polimer**, karena <InlineMath math="2{,}80\text{ g}" /> adalah polietena yang tersisa setelah PVC dipisahkan.
+- <InlineMath math="4{,}80\text{ dm}^3" /> bersama <InlineMath math="1{,}80\text{ g}" /> memberi satu karbon dioksida per unit dan hanya menghitung air dari PVC.
+- <InlineMath math="6{,}30\text{ g}" /> air mengirim ketiga hidrogen PVC ke dalam air dan lupa hidrogen yang keluar sebagai hidrogen klorida.
+
+# Jawaban
+
+Campuran itu berisi **<InlineMath math="6{,}25\text{ g}" /> PVC**, dan pembakarannya membentuk **<InlineMath math="9{,}60\text{ dm}^3" /> karbon dioksida** dan **<InlineMath math="5{,}40\text{ g}" /> air**.

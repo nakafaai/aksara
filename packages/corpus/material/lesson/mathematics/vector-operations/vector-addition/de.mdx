@@ -1,27 +1,32 @@
-
-
 export const metadata = {
   title: "Vektoraddition",
-    description: "Addiere Vektoren mit Dreiecks-, Parallelogramm-, Polygon- und Komponentenverfahren und deute die Resultierende in einer physikalischen Situation.",
+  description:
+    "Addiere Vektoren mit Dreiecksverfahren, Parallelogrammverfahren, Polygonverfahren und Komponenten, und deute die Resultierende in einer physikalischen Situation.",
   authors: [{ name: "Nabil Akbarazzima Fatih" }],
   datePublished: "2026-08-22",
-  dateModified: "2026-09-12",
+  dateModified: "2026-12-03",
   subject: "Vektoren und ihre Operationen",
 };
 
-## Beim Addieren von Verschiebungen die Richtung berücksichtigen
+## Richtung beim Addieren
 
-Bei der Addition von Skalaren spielt nur ihr Zahlenwert eine Rolle. So ergeben <InlineMath math="2 \text{ kg}" /> Zucker und <InlineMath math="3 \text{ kg}" /> Zucker zusammen <InlineMath math="5 \text{ kg}" /> Zucker. Bei Vektoren müssen wir dagegen Betrag und Richtung berücksichtigen.
+Bei der Addition von Skalaren zählt allein ihr Zahlenwert, sodass <InlineMath math="2 \text{ kg}" /> Zucker und <InlineMath math="3 \text{ kg}" /> Zucker immer genau <InlineMath math="5 \text{ kg}" /> ergeben.
 
-Geht jemand zum Beispiel <InlineMath math="2 \text{ m}" /> nach Osten und anschließend <InlineMath math="3 \text{ m}" /> nach Westen, entsteht eine andere Verschiebung als bei <InlineMath math="2 \text{ m}" /> nach Osten und weiteren <InlineMath math="3 \text{ m}" /> nach Osten. Das Ergebnis einer Vektoraddition heißt **resultierender Vektor** oder kurz **Resultierende**.
+Bei Vektoren bestimmen Betrag und Richtung gemeinsam das Ergebnis. Gehst du <InlineMath math="2 \text{ m}" /> nach Osten und dann <InlineMath math="3 \text{ m}" /> nach Westen, landest du an einer ganz anderen Stelle als bei zweimaligem Gehen nach Osten. Der Summenvektor heißt **Resultierende**.
 
-## Vektoraddition mit der Dreiecksmethode
+> Beim Addieren von Vektoren fasst du die Gesamtwirkung mehrerer Schritte zusammen, sodass entgegengesetzte Pfeile einander teilweise aufheben statt ihre Längen einfach zu summieren.
 
-Bei der Dreiecksmethode werden die Vektorpfeile **hintereinander** angeordnet:
+## Grafische Additionsverfahren
 
-1. Zeichne den ersten Vektor <InlineMath math="\vec{a}" />
-2. Verschiebe den zweiten Vektor <InlineMath math="\vec{b}" /> parallel, bis sein Anfangspunkt an der Spitze des ersten liegt
-3. Die Resultierende verbindet den Anfangspunkt des ersten Vektors mit der Spitze des zweiten
+Noch vor jeder Rechnung mit Koordinaten lässt sich die Resultierende durch **drei grafische Verfahren** bestimmen. Alle drei liefern denselben Summenpfeil und passen zu unterschiedlichen Ausgangslagen der Pfeile.
+
+### Dreiecksmethode
+
+Bei der Dreiecksmethode setzt du beide Pfeile **Spitze an Fuß hintereinander**:
+
+1. Zeichne den ersten Vektor <InlineMath math="\vec{a}" />.
+2. Verschiebe den zweiten Vektor <InlineMath math="\vec{b}" /> parallel, bis sein Fuß an der Spitze von <InlineMath math="\vec{a}" /> ansetzt.
+3. Verbinde den ersten Anfangspunkt direkt mit der zweiten Spitze zur Resultierenden.
 
 <ContentBlock>
   <MathVisual
@@ -51,21 +56,20 @@ Bei der Dreiecksmethode werden die Vektorpfeile **hintereinander** angeordnet:
   />
 </ContentBlock>
 
-Für die aufeinanderfolgenden Vektoren <InlineMath math="\overrightarrow{AB}" /> und <InlineMath math="\overrightarrow{BC}" /> gilt:
+Der grüne Pfeil schließt das Dreieck vom Fuß von <InlineMath math="a" /> bis zur Spitze von <InlineMath math="b" />. Für aufeinanderfolgende Strecken <InlineMath math="\overrightarrow{AB}" /> und <InlineMath math="\overrightarrow{BC}" /> gilt zugleich das Kommutativgesetz:
 
-<BlockMath math="\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC} = \vec{a} + \vec{b}" />
+<MathContainer>
+  <BlockMath math="\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC} = \vec{a} + \vec{b}" />
+  <BlockMath math="\vec{a} + \vec{b} = \vec{b} + \vec{a}" />
+</MathContainer>
 
-Die Vektoraddition ist kommutativ:
+### Parallelogrammmethode
 
-<BlockMath math="\vec{a} + \vec{b} = \vec{b} + \vec{a}" />
+Greifen zwei Kräfte oder Geschwindigkeiten am selben Punkt an, bildet die Parallelogrammmethode ihre Summe ohne Verschieben der Fußpunkte:
 
-## Vektoraddition mit der Parallelogrammmethode
-
-Beim Parallelogrammverfahren beginnen beide Vektoren am selben Punkt:
-
-1. Zeichne beide Vektoren mit gemeinsamem Anfangspunkt
-2. Ergänze die beiden Vektoren zu einem Parallelogramm
-3. Die vom gemeinsamen Anfangspunkt ausgehende Diagonale ist die Resultierende
+1. Zeichne beide Vektoren von einem gemeinsamen Anfangspunkt aus.
+2. Ergänze die gegenüberliegenden parallelen Seiten zu einem Parallelogramm.
+3. Ziehe die Diagonale vom gemeinsamen Fußpunkt aus als Resultierende.
 
 <ContentBlock>
   <MathVisual
@@ -102,11 +106,11 @@ Beim Parallelogrammverfahren beginnen beide Vektoren am selben Punkt:
   />
 </ContentBlock>
 
-Die gemeinsame Diagonale zeigt auch die **Kommutativität**: Die Reihenfolge der beiden Summanden ändert das Ergebnis nicht.
+Beide Umwege oberhalb und unterhalb der Diagonale enden genau bei <InlineMath math="(7, 6)" /> und zeigen anschaulich die **Kommutativität**, dass Vertauschen von <InlineMath math="a" /> und <InlineMath math="b" /> dieselbe Summe liefert.
 
-## Addition mit der Polygonmethode
+### Polygonmethode
 
-Mit dem Polygonverfahren lassen sich mehr als zwei Vektoren addieren. Dabei beginnt jeder neue Vektor <Highlight>an der Spitze des vorherigen</Highlight>. Die Resultierende verbindet den Anfangspunkt des ersten mit der Spitze des letzten Vektors.
+Für drei oder mehr Vektoren kettest du jeden neuen Pfeil an, sodass er <Highlight>an der Spitze des vorherigen beginnt</Highlight>. Die Resultierende zieht direkt vom ersten Fußpunkt zur allerletzten Pfeilspitze.
 
 <MathVisual
   title={<>Drei Vektoren mit dem Polygonverfahren addieren</>}
@@ -143,16 +147,11 @@ Mit dem Polygonverfahren lassen sich mehr als zwei Vektoren addieren. Dabei begi
   }}
 />
 
-Die Vektoraddition ist außerdem assoziativ:
+Verkettetes Addieren erfüllt außerdem das **Assoziativgesetz**, sodass du zunächst zwei beliebige Vektoren zu einer Zwischenresultierenden <InlineMath math="R_1" /> zusammenfassen und danach den dritten addieren darfst:
 
 <BlockMath math="\vec{A} + (\vec{B} + \vec{C}) = (\vec{A} + \vec{B}) + \vec{C}" />
 
-Auch das Parallelogrammverfahren kann schrittweise auf drei Vektoren angewendet werden:
-
-1. Addiere zuerst zwei Vektoren zur Zwischenresultierenden <InlineMath math="R_1" />
-2. Addiere <InlineMath math="R_1" /> und den dritten Vektor zur endgültigen Resultierenden <InlineMath math="R_2" />
-
-Die beiden folgenden Darstellungen verwenden <InlineMath math="A=(3,1,0)" />, <InlineMath math="B=(1,3,0)" /> und <InlineMath math="C=(0,1,3)" />. Die Zwischenresultierenden sind <InlineMath math="B+C=(1,4,3)" /> und <InlineMath math="A+B=(4,4,0)" />. Beide Gruppierungen ergeben <InlineMath math="A+B+C=(4,5,3)" />.
+Prüfe diese Gruppierung an <InlineMath math="A=(3,1,0)" />, <InlineMath math="B=(1,3,0)" /> und <InlineMath math="C=(0,1,3)" />. Zuerst fasst du <InlineMath math="B+C=(1,4,3)" /> zusammen und hängst diese Summe an die Spitze von <InlineMath math="A" />.
 
 <ContentBlock>
   <MathVisual
@@ -181,6 +180,8 @@ Die beiden folgenden Darstellungen verwenden <InlineMath math="A=(3,1,0)" />, <I
     }}
   />
 </ContentBlock>
+
+Dieser erste Weg endet bei <InlineMath math="(4, 5, 3)" />. Vergleiche das mit der zweiten Gruppierung, die zuerst <InlineMath math="A+B=(4,4,0)" /> bildet und danach <InlineMath math="C" /> an dessen Spitze setzt.
 
 <ContentBlock>
   <MathVisual
@@ -211,9 +212,13 @@ Die beiden folgenden Darstellungen verwenden <InlineMath math="A=(3,1,0)" />, <I
   />
 </ContentBlock>
 
-## Vektoraddition mit Komponenten
+Beide Raumwege treffen am exakt selben Endpunkt ein und bestätigen die gemeinsame Resultierende:
 
-Addiere **Komponenten derselben Achse**. Waagerechte Komponenten gehören zusammen, ebenso die senkrechten.
+<BlockMath math="A + B + C = (4, 5, 3)" />
+
+## Rechnen mit Komponenten
+
+Mit Koordinaten addierst du einfach **Komponenten derselben Achse**. Waagerechte Einträge summierst du mit waagerechten, senkrechte mit senkrechten und im Raum entsprechend die dritte Koordinate.
 
 <MathVisual
   title={<>Vektoraddition mit Komponenten</>}
@@ -254,22 +259,21 @@ Addiere **Komponenten derselben Achse**. Waagerechte Komponenten gehören zusamm
   }}
 />
 
-Für <InlineMath math="\vec{a} = (a_x, a_y)" /> und <InlineMath math="\vec{b} = (b_x, b_y)" /> gilt:
+Für zwei ebene Vektoren <InlineMath math="\vec{a} = (a_x, a_y)" /> und <InlineMath math="\vec{b} = (b_x, b_y)" /> addierst du jedes Paar unmittelbar, etwa bei <InlineMath math="(-3, 3)" /> und <InlineMath math="(4, 2)" />:
 
-<BlockMath math="\vec{a} + \vec{b} = (a_x + b_x, a_y + b_y)" />
+<MathContainer>
+  <BlockMath math="\vec{a} + \vec{b} = (a_x + b_x, a_y + b_y)" />
+  <BlockMath math="\vec{a} + \vec{b} = (-3, 3) + (4, 2) = (1, 5)" />
+</MathContainer>
 
-Beispiel:
+Die komponentenweise Rechnung liefert stets genau denselben Summenpfeil wie das Dreiecksverfahren oder das Parallelogrammverfahren.
 
-<BlockMath math="\vec{a} + \vec{b} = (-3, 3) + (4, 2) = (1, 5)" />
+## Boot quer zur Strömung
 
-Die komponentenweise Rechnung liefert dieselbe Resultierende wie die grafischen Verfahren.
+Die Vektoraddition zeigt anschaulich, wie eine Flussströmung ein Boot ablenkt:
 
-## Ein Boot überquert einen Fluss
-
-Beim Überqueren eines Flusses überlagern sich die Fahrt des Bootes und die Strömung:
-
-1. Ist die Strömungsgeschwindigkeit null, entspricht die Geschwindigkeit des Bootes relativ zum Ufer seiner Geschwindigkeit relativ zum Wasser
-2. Ist die Strömungsgeschwindigkeit nicht null, ist die Geschwindigkeit des Bootes relativ zum Ufer die Vektorsumme aus seiner Geschwindigkeit relativ zum Wasser und der Strömungsgeschwindigkeit. Ob sich Richtung, Betrag oder beides ändern, hängt von der Strömungsrichtung ab
+1. Bei ruhendem Wasser stimmt die Bootsgeschwindigkeit gegenüber dem Ufer genau mit der Geschwindigkeit gegenüber dem Wasser überein.
+2. Bei fließender Strömung ergibt sich die Geschwindigkeit gegenüber dem Ufer als Vektorsumme beider Geschwindigkeiten, wodurch sich Richtung, Betrag oder beides ändern.
 
 <ContentBlock>
   <MathVisual
@@ -299,27 +303,28 @@ Beim Überqueren eines Flusses überlagern sich die Fahrt des Bootes und die Str
   />
 </ContentBlock>
 
-Im Diagramm zeigt die waagerechte Achse entlang der Strömung und die senkrechte Achse quer über den Fluss. Die Bootsgeschwindigkeit relativ zum Wasser sei <InlineMath math="(0,4)\,\text{m/s}" />, die Strömungsgeschwindigkeit <InlineMath math="(3,0)\,\text{m/s}" />. Durch Addition der Komponenten erhältst du die **Geschwindigkeit relativ zum Ufer**:
+Lege die waagerechte Achse in Strömungsrichtung und die senkrechte quer über den Fluss. Mit <InlineMath math="(0,4)\,\text{m/s}" /> für das Boot und <InlineMath math="(3,0)\,\text{m/s}" /> für die Strömung findest du die **Geschwindigkeit gegenüber dem Ufer**:
 
 <MathContainer>
   <BlockMath math="\vec v_R=(0+3,4+0)\,\text{m/s}=(3,4)\,\text{m/s}" />
   <BlockMath math="|\vec v_R|=\sqrt{3^2+4^2}\,\text{m/s}=\sqrt{25}\,\text{m/s}=5\,\text{m/s}" />
 </MathContainer>
 
-Das Boot fährt über den Fluss und wird gleichzeitig von der Strömung versetzt. Sein Geschwindigkeitsbetrag relativ zum Ufer ist <InlineMath math="5\,\text{m/s}" />, nicht <InlineMath math="4+3=7\,\text{m/s}" />, weil die beiden Geschwindigkeiten senkrecht aufeinander stehen.
+Das Boot fährt schräg mit <InlineMath math="5\,\text{m/s}" /> statt <InlineMath math="7\,\text{m/s}" />, weil beide Geschwindigkeiten im rechten Winkel zueinander stehen. Genauso addierst du einzelne Wegabschnitte zur gesamten Nettoverlagerung.
 
-Auch die Verschiebungen einer Reise lassen sich addieren. Ihre Resultierende gibt die Gesamtverschiebung an. Die Routenlänge und der kürzeste Weg müssen aus dem Reiseweg bestimmt werden.
+## Vergleich mit Skalaren
 
-## Unterschied zwischen Skalaraddition und Vektoraddition
+Skalaraddition und Vektoraddition liefern für feste Eingaben jeweils genau ein Ergebnis. Ein Skalar besteht jedoch nur aus einer Zahl, während ein **Vektor ungleich null zusätzlich eine Richtung trägt**, sodass eine gedrehte Richtung die Resultierende verändert.
 
-Sowohl die Skalaraddition als auch die Vektoraddition liefern für feste Eingaben genau ein Ergebnis. Skalare besitzen nur einen Zahlenwert, Vektoren ungleich null zusätzlich eine Richtung. Eine geänderte Richtung ist deshalb eine geänderte Eingabe und kann eine andere Resultierende ergeben.
+Bei reinen Zuckermassen addierst du einfach die Zahlenwerte:
 
-**Beispiel für Skalaraddition**:
+<BlockMath math="3 \text{ kg} + 4 \text{ kg} = 7 \text{ kg}" />
 
-Für Zucker gilt <InlineMath math="3 \text{ kg} + 4 \text{ kg} = 7 \text{ kg}" />.
+Bei Verschiebungsvektoren entscheidet dagegen, ob beide Schritte gleich oder entgegengesetzt verlaufen:
 
-**Beispiel für Vektoraddition**:
+<MathContainer>
+  <BlockMath math="3 \text{ m nach Osten} + 4 \text{ m nach Osten} = 7 \text{ m nach Osten}" />
+  <BlockMath math="3 \text{ m nach Osten} + 4 \text{ m nach Westen} = 1 \text{ m nach Westen}" />
+</MathContainer>
 
-Für gleichgerichtete Verschiebungen gilt <InlineMath math="3 \text{ m nach Osten} + 4 \text{ m nach Osten} = 7 \text{ m nach Osten}" />. Bei entgegengesetzten Richtungen ergibt sich <InlineMath math="3 \text{ m nach Osten} + 4 \text{ m nach Westen} = 1 \text{ m nach Westen}" />.
-
-Mit der Vektoraddition werden resultierende Verschiebungen, Geschwindigkeiten, Beschleunigungen und Kräfte berechnet.
+Genau diese Richtungsabhängigkeit macht die Vektoraddition zur Grundlage für resultierende Verschiebungen, Geschwindigkeiten, Beschleunigungen und Kräfte.

@@ -9,11 +9,13 @@ export const metadata = {
 
 ## Isi Sebuah Bilangan Kompleks
 
-Unit imajiner <InlineMath math="i" /> memenuhi <InlineMath math="i^2=-1" />. Sebuah bilangan kompleks menggabungkan koordinat real dan imajiner, sehingga satu skalar dapat menyatakan penskalaan sekaligus rotasi.
+Unit imajiner <InlineMath math="i" /> memenuhi <InlineMath math="i^2=-1" />. Sebuah bilangan kompleks menggabungkan koordinat real dan imajiner, sehingga satu skalar dapat menyatakan penskalaan sekaligus rotasi:
 
-Himpunan bilangan kompleks didefinisikan sebagai <InlineMath math="\mathbb{C} := \{z = x + iy : x, y \in \mathbb{R}\}" />. Dalam setiap bilangan kompleks <InlineMath math="z = x + iy" />, bagian <InlineMath math="x = \text{Re}(z)" /> disebut **bagian real** dan bagian <InlineMath math="y = \text{Im}(z)" /> disebut **bagian imajiner**.
+<BlockMath math="\mathbb{C} := \{z = x + iy : x, y \in \mathbb{R}\}" />
 
-Penjumlahan, pengurangan, perkalian, serta pembagian dengan bilangan tak nol tetap menghasilkan bilangan di dalam <InlineMath math="\mathbb C" />. Dengan operasi tersebut, <InlineMath math="(\mathbb{C}, +, \cdot)" /> membentuk **medan bilangan kompleks**. Medan bilangan adalah himpunan bilangan yang dapat dipakai sebagai skalar dan memenuhi aturan operasi tersebut.
+Dalam setiap bilangan kompleks <InlineMath math="z = x + iy" />, bagian <InlineMath math="x = \text{Re}(z)" /> disebut **bagian real** dan bagian <InlineMath math="y = \text{Im}(z)" /> disebut **bagian imajiner**.
+
+Penjumlahan, pengurangan, perkalian, serta pembagian dengan bilangan tak nol tetap menghasilkan bilangan di dalam <InlineMath math="\mathbb C" />. Dengan operasi ini, <InlineMath math="(\mathbb{C}, +, \cdot)" /> membentuk **medan bilangan kompleks**, yaitu himpunan bilangan yang bisa dipakai sebagai skalar dengan aturan aritmetika lengkap.
 
 Untuk <InlineMath math="z=x+iy" />, **konjugat kompleksnya** adalah <InlineMath math="\overline z=x-iy" />. Karena <InlineMath math="z\overline z=x^2+y^2" />, konjugasi dapat dipakai untuk menghitung besar dan invers, misalnya <InlineMath math="z^{-1}=\overline z/|z|^2" /> ketika <InlineMath math="z\neq0" />.
 
@@ -65,6 +67,8 @@ Untuk <InlineMath math="z=3+4i" />, konjugasi mengubah tanda koordinat imajiner 
   }}
 />
 
+Geser <InlineMath math="a" /> dan <InlineMath math="b" /> untuk melihat <InlineMath math="z" /> dan <InlineMath math="\bar z" /> selalu simetris terhadap sumbu real datar sambil menempel pada lingkaran abu-abu yang sama. Membalik tanda bagian imajiner hanya membalik sisi atas dan bawah tanpa pernah mengubah modulusnya.
+
 ## Teorema Fundamental Aljabar
 
 Teorema fundamental aljabar menyatakan bahwa setiap polinom tidak konstan dengan koefisien kompleks memiliki akar kompleks.
@@ -79,7 +83,7 @@ Penerapan teorema secara berulang menunjukkan bahwa polinom berderajat <InlineMa
 
 <BlockMath math="p(z)=a_n\prod_{j=1}^n(z-z_j)" />
 
-Jadi, polinom tersebut memiliki tepat <InlineMath math="n" /> akar kompleks jika **multiplisitas dihitung**. Syarat "tidak konstan" penting: polinom konstanta tak nol tidak memiliki akar.
+Jadi, polinom ini memiliki tepat <InlineMath math="n" /> akar kompleks jika **multiplisitas dihitung**. Syarat "tidak konstan" penting: polinom konstanta tak nol tidak memiliki akar.
 
 Polinomial <InlineMath math="p(z)=z^3-1" /> hanya memotong sumbu real di <InlineMath math="1" />, tetapi teorema menjamin akar di <InlineMath math="\mathbb C" />, dan dengan menghitung multiplisitas ada tepat tiga: <InlineMath math="1" /> dan <InlineMath math="-\tfrac12\pm\tfrac{\sqrt3}2i" />. Ketiganya terletak di lingkaran satuan dengan jarak sudut <InlineMath math="120^\circ" />.
 
@@ -110,51 +114,53 @@ Polinomial <InlineMath math="p(z)=z^3-1" /> hanya memotong sumbu real di <Inline
   }}
 />
 
-## Definisi dan Aksioma Ruang Vektor Kompleks
+Ketiga akar magenta membagi lingkaran satuan menjadi tiga busur sama besar sebesar <InlineMath math="120^\circ" /> dan membentuk segitiga ungu sama sisi. Hanya <InlineMath math="1" /> yang duduk di garis real, sedangkan perluasan ke <InlineMath math="\mathbb C" /> memunculkan pasangan konjugat yang melengkapi ketiga akar berderajat tiga.
 
-Ruang vektor kompleks memakai bilangan dari <InlineMath math="\mathbb C" /> sebagai skalar. Kedua operasinya harus tertutup pada himpunan yang dinyatakan dan mematuhi aturan kesesuaian aljabar yang sama seperti ruang vektor real.
+## Definisi dan Aksioma
 
-Operasi penjumlahan pada himpunan <InlineMath math="V" /> didefinisikan sebagai
+Ruang vektor kompleks memakai bilangan dari <InlineMath math="\mathbb C" /> sebagai skalar. Baik **penjumlahan vektor** maupun **perkalian skalar kompleks** harus tertutup di <InlineMath math="V" /> dan mematuhi aturan kesesuaian aljabar yang sama seperti ruang vektor real:
 
+<MathContainer>
 <BlockMath math="+ : V \times V \to V : (x, y) \mapsto x + y" />
-
-Perkalian skalar pada himpunan <InlineMath math="V" /> didefinisikan sebagai
-
 <BlockMath math="\cdot : \mathbb{C} \times V \to V : (\lambda, x) \mapsto \lambda \cdot x" />
+</MathContainer>
 
-Himpunan <InlineMath math="V" /> dengan kedua operasi tersebut disebut **ruang vektor kompleks** jika memenuhi aksioma berikut:
+> Setiap teorema yang dibuktikan murni dari delapan aksioma ini langsung berlaku dari ruang vektor real ke ruang vektor kompleks tanpa mengubah satu langkah aljabar pun.
 
-### Aksioma Penjumlahan Vektor
+Himpunan <InlineMath math="V" /> bersama kedua operasi ini disebut **ruang vektor kompleks** jika memenuhi ketiga kelompok aksioma berikut.
 
-Empat aksioma berikut menguji operasi penjumlahan saja, jadi setiap butir menyebut sifat yang harus dipenuhi penjumlahan untuk setiap pilihan vektor di <InlineMath math="V" />.
+### Aksioma Penjumlahan
 
-1. **Asosiatif**: <InlineMath math="(x + y) + z = x + (y + z)" /> untuk semua <InlineMath math="x, y, z \in V" />
+Keempat aksioma ini mengatur **penjumlahan vektor** saja untuk semua <InlineMath math="x, y, z \in V" />:
 
-2. **Komutatif**: <InlineMath math="x + y = y + x" /> untuk semua <InlineMath math="x, y \in V" />
+| Aksioma | Identitas | Syarat |
+| --- | --- | --- |
+| Asosiatif | <InlineMath math="(x + y) + z = x + (y + z)" /> | Pengelompokan penjumlahan tidak mengubah hasil. |
+| Komutatif | <InlineMath math="x + y = y + x" /> | Urutan penjumlahan bebas ditukar. |
+| Elemen netral | <InlineMath math="x + 0 = x = 0 + x" /> | Vektor nol <InlineMath math="0 \in V" /> tidak mengubah vektor mana pun. |
+| Elemen invers | <InlineMath math="x + (-x) = 0 = (-x) + x" /> | Setiap <InlineMath math="x \in V" /> memiliki lawan <InlineMath math="-x \in V" />. |
 
-3. **Elemen Netral**: Terdapat elemen <InlineMath math="0 \in V" /> sehingga <InlineMath math="x + 0 = x = 0 + x" /> untuk semua <InlineMath math="x \in V" />
+### Aksioma Skala
 
-4. **Elemen Invers**: Untuk setiap <InlineMath math="x \in V" /> terdapat elemen <InlineMath math="-x \in V" /> sehingga <InlineMath math="x + (-x) = 0 = (-x) + x" />
+Kedua aksioma ini menjaga **perkalian skalar kompleks** tetap konsisten untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}" /> dan <InlineMath math="x \in V" />:
 
-### Aksioma Perkalian Skalar
-
-Dua aksioma berikut membahas perkalian dengan skalar kompleks, jadi masing-masing menjaga peran skalar dan vektor tetap terpisah.
-
-5. **Asosiatif perkalian**: <InlineMath math="(\lambda \mu) \cdot x = \lambda \cdot (\mu \cdot x)" /> untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}, x \in V" />
-
-6. **Elemen satuan**: <InlineMath math="1 \cdot x = x" /> untuk semua <InlineMath math="x \in V" />
+| Aksioma | Identitas | Syarat |
+| --- | --- | --- |
+| Asosiatif perkalian | <InlineMath math="(\lambda \mu) \cdot x = \lambda \cdot (\mu \cdot x)" /> | Mengalikan skalar dulu sama dengan menskalakan dua tahap. |
+| Elemen satuan | <InlineMath math="1 \cdot x = x" /> | Skalar <InlineMath math="1" /> mempertahankan setiap vektor. |
 
 ### Aksioma Distributif
 
-Dua aksioma distributif menghubungkan penjumlahan dengan perkalian skalar, sehingga kamu boleh memecah jumlah sebelum atau sesudah dikalikan skalar. Tanpa keduanya, perkalian skalar hanya bekerja pada satu vektor dan tidak sejalan dengan penjumlahan vektor.
+Kedua **hukum distributif** ini menghubungkan perkalian skalar kompleks dengan penjumlahan vektor dan penjumlahan skalar untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}" /> dan <InlineMath math="x, y \in V" />:
 
-7. **Distributif terhadap penjumlahan vektor**: <InlineMath math="\lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y" /> untuk semua <InlineMath math="\lambda \in \mathbb{C}, x, y \in V" />
-
-8. **Distributif terhadap penjumlahan skalar**: <InlineMath math="(\lambda + \mu) \cdot x = \lambda \cdot x + \mu \cdot x" /> untuk semua <InlineMath math="\lambda, \mu \in \mathbb{C}, x \in V" />
+| Aksioma | Identitas | Syarat |
+| --- | --- | --- |
+| Terhadap penjumlahan vektor | <InlineMath math="\lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y" /> | Jumlah vektor boleh dipecah sebelum atau sesudah diskalakan. |
+| Terhadap penjumlahan skalar | <InlineMath math="(\lambda + \mu) \cdot x = \lambda \cdot x + \mu \cdot x" /> | Jumlah skalar menyebar ke satu vektor yang sama. |
 
 Elemen-elemen <InlineMath math="x \in V" /> disebut **vektor**, sementara elemen-elemen <InlineMath math="\lambda \in \mathbb{C}" /> disebut **skalar**.
 
-## Perkalian Skalar Kompleks dalam Dua Dimensi
+## Skala Vektor Kompleks
 
 Himpunan <InlineMath math="V=\mathbb C^2" /> adalah ruang vektor kompleks dengan operasi per komponen. Sebagai contoh,
 
@@ -203,7 +209,9 @@ Mengalikan dengan skalar kompleks <InlineMath math="c=\sqrt2\,e^{i\theta}" /> me
   }}
 />
 
-## Perbedaan dengan Ruang Vektor Real
+Saat kamu menggeser <InlineMath math="\arg c" />, ruas hijau toska dan ruas oranye tetap tegak lurus dengan panjang <InlineMath math="\sqrt2" /> sambil berputar serentak mengelilingi titik asal. Pada <InlineMath math="\theta=\tfrac\pi4" />, kedua bacaan bernilai <InlineMath math="1" /> sehingga cocok dengan <InlineMath math="c=1+i" /> dan hasil <InlineMath math="(1+i,\,1-i)" />.
+
+## Beda dengan Ruang Real
 
 Hasil aljabar yang hanya memakai aksioma ruang vektor berlaku pada <InlineMath math="\mathbb R" /> maupun <InlineMath math="\mathbb C" />. Hasil yang memakai urutan bilangan atau hasil kali dalam pada bilangan real perlu menyesuaikan asumsinya. Sebagai contoh, hasil kali dalam pada bilangan kompleks memerlukan konjugasi. Bilangan kompleks juga tidak memiliki urutan medan yang cocok dengan aritmetikanya.
 

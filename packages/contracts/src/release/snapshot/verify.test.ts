@@ -53,7 +53,7 @@ function interleaveRows(rows: readonly ContentSnapshotRow[]) {
   return MutableList.toArray(result);
 }
 
-/** Authenticates one test input through explicit replay factories. */
+/** Authenticates one test input. */
 function verify(input: {
   readonly manifests: readonly unknown[];
   readonly previousSnapshots?: Parameters<
@@ -70,7 +70,7 @@ function verify(input: {
 
 describe("structured snapshot verification", () => {
   it.effect(
-    "derives the fixed set and deliberately replays interleaved rows",
+    "derives the fixed set from one replay of interleaved rows",
     () =>
       Effect.gen(function* () {
         const snapshotData = yield* makeSnapshotTestData();
@@ -94,7 +94,7 @@ describe("structured snapshot verification", () => {
         ).toEqual(["replace", "replace", "replace"]);
         expect({ manifestReplays, rowReplays }).toEqual({
           manifestReplays: 1,
-          rowReplays: 5,
+          rowReplays: 1,
         });
       }),
     30_000
@@ -106,15 +106,15 @@ describe("structured snapshot verification", () => {
       const manifest = yield* Effect.fromNullishOr(snapshotData.manifests[0]);
       const row = yield* Effect.fromNullishOr(snapshotData.rows[0]);
       const [manifestError, rowError] = yield* Effect.all([
-        reject(
-          decodeContentSnapshotManifests(
-            Stream.make({ ...manifest, unexpected: "private value" })
-          ).pipe(Stream.runCollect)
+        Stream.make({ ...manifest, unexpected: "private value" }).pipe(
+          decodeContentSnapshotManifests,
+          Stream.runCollect,
+          reject
         ),
-        reject(
-          decodeContentSnapshotRows(
-            Stream.make({ ...row, unexpected: "private value" })
-          ).pipe(Stream.runCollect)
+        Stream.make({ ...row, unexpected: "private value" }).pipe(
+          decodeContentSnapshotRows,
+          Stream.runCollect,
+          reject
         ),
       ]);
 
@@ -138,15 +138,15 @@ describe("structured snapshot verification", () => {
       const program = yield* Effect.fromNullishOr(snapshotData.manifests[0]);
       const quran = yield* Effect.fromNullishOr(snapshotData.manifests[1]);
       const [duplicate, reversed] = yield* Effect.all([
-        reject(
-          decodeContentSnapshotManifests(Stream.make(program, program)).pipe(
-            Stream.runCollect
-          )
+        Stream.make(program, program).pipe(
+          decodeContentSnapshotManifests,
+          Stream.runCollect,
+          reject
         ),
-        reject(
-          decodeContentSnapshotManifests(Stream.make(quran, program)).pipe(
-            Stream.runCollect
-          )
+        Stream.make(quran, program).pipe(
+          decodeContentSnapshotManifests,
+          Stream.runCollect,
+          reject
         ),
       ]);
 

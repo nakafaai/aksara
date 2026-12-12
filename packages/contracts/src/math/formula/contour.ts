@@ -7,12 +7,8 @@ import {
   Result,
   Schema,
 } from "effect";
-
-import {
-  type SampleBox,
-  type SamplePoint,
-  SamplePointSchema,
-} from "#contracts/math/formula/box";
+import type { SampleBox, SamplePoint } from "#contracts/math/formula/box";
+import { SamplePointSchema } from "#contracts/math/formula/box";
 import type { SampleBranch } from "#contracts/math/formula/sample";
 
 /** A field over the plane: its value at one point, NaN where it is undefined. */
@@ -178,43 +174,63 @@ function cellSegments(
   });
 }
 
-/** Joins segments that share an edge crossing into continuous polylines. */
+/**
+ * Joins segments that share an edge crossing into continuous polylines. A
+ * line grows from its first segment in both directions: the grid lists cells
+ * column by column, so a segment found first may lie in the middle of its
+ * curve, and its two ends may point either way along it.
+ */
 function join(segments: readonly Segment[]) {
   const byKey = MutableHashMap.empty<string, readonly Segment[]>();
   Arr.forEach(segments, (segment) => {
     for (const key of [segment.from.key, segment.to.key]) {
-      const known = Option.getOrElse(MutableHashMap.get(byKey, key), () => []);
+      const known = byKey.pipe(
+        MutableHashMap.get(key),
+        Option.getOrElse(() => [])
+      );
       MutableHashMap.set(byKey, key, [...known, segment]);
     }
   });
   const used = MutableHashSet.empty<number>();
-  return Arr.filterMap(segments, (start) => {
-    if (MutableHashSet.has(used, start.index)) {
-      return Result.failVoid;
-    }
-    MutableHashSet.add(used, start.index);
-    const line = MutableList.make<SamplePoint>();
-    MutableList.append(line, start.from.point);
-    MutableList.append(line, start.to.point);
-    let { key } = start.to;
+  /** The points of the unused segments that continue a line from one crossing, in order. */
+  const follow = (from: string) => {
+    const points = MutableList.make<SamplePoint>();
+    let key = from;
     let next = Option.none<Segment>();
     do {
-      next = Arr.findFirst(
-        Arr.flatten(Option.toArray(MutableHashMap.get(byKey, key))),
-        (segment) => !MutableHashSet.has(used, segment.index)
+      next = byKey.pipe(
+        MutableHashMap.get(key),
+        Option.toArray,
+        Arr.flatten,
+        Arr.findFirst((segment) => !MutableHashSet.has(used, segment.index))
       );
       if (Option.isSome(next)) {
         const segment = next.value;
         MutableHashSet.add(used, segment.index);
         const forward = segment.from.key === key;
         MutableList.append(
-          line,
+          points,
           forward ? segment.to.point : segment.from.point
         );
         key = forward ? segment.to.key : segment.from.key;
       }
     } while (Option.isSome(next));
-    return Result.succeed<SampleBranch>(MutableList.toArray(line));
+    return MutableList.toArray(points);
+  };
+  return Arr.filterMap(segments, (start) => {
+    if (MutableHashSet.has(used, start.index)) {
+      return Result.failVoid;
+    }
+    MutableHashSet.add(used, start.index);
+    // A closed curve comes back to the start ahead, which leaves nothing behind it.
+    const ahead = follow(start.to.key);
+    const behind = follow(start.from.key);
+    return Result.succeed<SampleBranch>([
+      ...Arr.reverse(behind),
+      start.from.point,
+      start.to.point,
+      ...ahead,
+    ]);
   });
 }
 
@@ -242,7 +258,10 @@ function cutShape([a, b, c, d]: Square): Option.Option<SampleBranch> {
     ] as const,
     ([from, to]) => [
       ...(inside(from) ? [from.point] : []),
-      ...Option.toArray(Option.map(crossing(from, to), ({ point }) => point)),
+      ...crossing(from, to).pipe(
+        Option.map(({ point }) => point),
+        Option.toArray
+      ),
     ]
   );
   return outline.length >= 3 ? Option.some(outline) : Option.none();

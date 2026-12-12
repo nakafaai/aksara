@@ -13,14 +13,10 @@ const ControlStateSchema = Schema.Struct({
   revisionCalls: Schema.mutableKey(Schema.Finite),
   revisionChanged: Schema.mutableKey(Schema.Boolean),
   status: Schema.mutableKey(Schema.Literals(["approved", "blocked"])),
-  validation: Schema.mutableKey(
-    Schema.UndefinedOr(
-      Schema.Struct({
-        checkoutRoot: Schema.String,
-        rendererManifest: Schema.Struct({ hash: Schema.String }),
-      })
-    )
-  ),
+  validation: Schema.Struct({
+    checkoutRoot: Schema.String,
+    rendererManifest: Schema.Struct({ hash: Schema.String }),
+  }).pipe(Schema.UndefinedOr, Schema.mutableKey),
 });
 type ControlState = typeof ControlStateSchema.Type;
 const control = vi.hoisted(

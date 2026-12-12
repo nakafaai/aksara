@@ -1,0 +1,139 @@
+export const metadata = {
+  title: "Blood Vessels and Lymph",
+  description:
+    "Compare arteries, capillaries and veins, follow blood pressure along the way, see why a narrowed artery cuts flow so much, and track tissue fluid into lymph.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Transport in Humans and Animals",
+};
+
+## Three Kinds of Vessel
+
+Blood travels in a loop of tubes. **Arteries** carry blood away from the heart, **capillaries** pass it close to every cell, and **veins** bring it back. Each kind of vessel has a wall built for the pressure it faces.
+
+The pump that drives the blood is covered in [heart and circulation](/en/subjects/biology/circulatory-system/heart-and-circulation), and the blood itself in [blood and blood groups](/en/subjects/biology/circulatory-system/blood-and-blood-groups). Compare the three vessels side by side:
+
+| Vessel | Wall | Lumen | Valves | Pressure |
+| :--- | :--- | :--- | :--- | :--- |
+| Artery | Thick, muscular and elastic | Small | None | High and pulsing |
+| Capillary | One cell thick | Very small | None | Low |
+| Vein | Thin, less muscular | Large | Present | Lowest |
+
+An artery's thick muscular and elastic wall stretches with each beat and springs back, which you feel as a **pulse**. A capillary wall is one cell thick, so substances diffuse across it quickly. A vein's wall is thin, and valves stop blood flowing backwards on its way to the heart.
+
+> Arteries are named for carrying blood away from the heart and veins for carrying it back, so the pulmonary artery carries deoxygenated blood and the pulmonary vein carries oxygenated blood.
+
+## Pressure along the Way
+
+Blood pressure is highest where blood leaves the heart and falls along the way. The chart shows the **mean pressure** in each kind of vessel around the body.
+
+<BarChart
+  title={<>Mean Blood Pressure in Each Type of Vessel</>}
+  description={
+    <>
+      Mean pressure in mmHg from the aorta to large veins across systemic
+      circulation.
+    </>
+  }
+  yAxisLabel="Mean pressure (mmHg)"
+  data={[
+    { name: "Aorta", value: 100 },
+    { name: "Arteries", value: 95 },
+    { name: "Arterioles", value: 60 },
+    { name: "Capillaries", value: 25 },
+    { name: "Venules", value: 15 },
+    { name: "Large veins", value: 5 },
+  ]}
+  chartConfig={{ value: { label: "Mean pressure", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
+/>
+
+The steepest fall comes across the arterioles into the capillaries, which protects the thin capillary walls. By the large veins only about <InlineMath math="5\text{ mmHg}" /> is left, so veins rely on valves and on the squeeze of nearby muscles.
+
+A doctor measures blood pressure in an artery of the upper arm. A normal reading of <InlineMath math="120/80\text{ mmHg}" /> means <InlineMath math="120\text{ mmHg}" /> **when the ventricles contract** and <InlineMath math="80\text{ mmHg}" /> when they relax, about <InlineMath math="16.0/10.7\text{ kPa}" />.
+
+## Radius and Blood Flow
+
+The width of a vessel matters far more than you might expect. Blood flow rises with the **fourth power of the radius**, so a small narrowing cuts flow sharply. Slide the radius below and read the flow as a percentage of normal.
+
+<MathVisual
+  title={<>Blood Flow Proportional to the Fourth Power of Radius</>}
+  description={
+    <>
+      Relative flow <InlineMath math="\dfrac{r^4}{216}" /> against radius{" "}
+      <InlineMath math="r" /> relative to a normal radius of{" "}
+      <InlineMath math="4" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 1, max: 6, value: 4, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "flow", kind: "function", appearance: "primary", formula: "x^4/216", domain: { min: 0, max: 6 } },
+      { id: "normal", kind: "point", appearance: "answer", at: { x: 4, y: 1.185 } },
+      { id: "now", kind: "marker", x: "r", y: "r^4/216", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100(r/4)^4" },
+    ],
+  }}
+  labels={{
+    r: <>Vessel radius <InlineMath math="r" /></>,
+    percent: <>Flow compared with normal, in percent</>,
+  }}
+/>
+
+Narrowing an artery to <InlineMath math="0.8" /> of its radius leaves less than half of the normal flow:
+
+<BlockMath math="0.8^4 = 0.41 = 41\%" />
+
+That is why fatty plaques in **atherosclerosis** are so dangerous. A coronary artery narrowed by a fifth carries less than half its normal blood, and the heart muscle beyond it can run short of oxygen.
+
+## Tissue Fluid and Lymph
+
+Capillaries do more than carry blood past cells. Fluid leaks out of them to bathe the cells as **tissue fluid**, and most of that fluid has to find its way back.
+
+### Fluid Out and Back
+
+At the arterial end of a capillary, blood pressure pushes fluid out. Plasma proteins stay in the blood and pull water back by osmosis, the **oncotic pressure**. Change the pressures in the model and find where fluid starts to return.
+
+<CapillaryBedLab
+  title={<>Filtration and Reabsorption in a Capillary Bed</>}
+  description={
+    <>
+      Blood enters the arterial end at <InlineMath math="35\text{ mmHg}" /> and
+      leaves the venous end at <InlineMath math="18\text{ mmHg}" /> against an
+      oncotic pull of <InlineMath math="25\text{ mmHg}" />.
+    </>
+  }
+  labels={{
+    arterial: "Arterial pressure",
+    inward: <>Fluid reabsorbed</>,
+    lymph: <>Drained to lymph</>,
+    oncotic: "Plasma oncotic pressure",
+    outward: <>Fluid filtered out</>,
+    parts: {
+      arteriole: <>Arteriole</>,
+      capillary: <>Capillary</>,
+      cell: <>Tissue cell</>,
+      lymph: <>Lymph capillary</>,
+      venule: <>Venule</>,
+    },
+    turning: <>Where fluid starts to return</>,
+    view: "A capillary bed with arteriole, venule, tissue cells, and lymph vessel",
+  }}
+  oncotic={25}
+  pressure={{ arterial: 35, venous: 18 }}
+  tissue={{ oncotic: 0, pressure: 0 }}
+/>
+
+With <InlineMath math="35\text{ mmHg}" /> of blood pressure against an oncotic pull of <InlineMath math="25\text{ mmHg}" />, fluid filters out at the start of the capillary. By the venous end the pressure has fallen to <InlineMath math="18\text{ mmHg}" />, below the oncotic pull, so most fluid returns. Lower the oncotic pressure and the turning point moves towards the venous end.
+
+### Where Lymph Goes
+
+About a tenth of the fluid never returns to the capillaries. It drains into blind-ended **lymph capillaries** and is then called lymph. Lymph vessels carry it through lymph nodes, where white blood cells filter out pathogens, and empty it into the blood at the subclavian veins near the neck.
+
+Lymph has no pump of its own. It moves because nearby muscles squeeze the vessels, and valves stop it flowing back. When drainage fails or plasma proteins fall too low, fluid collects in the tissues as swelling called **oedema**.

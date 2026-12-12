@@ -1,6 +1,18 @@
+# Diketahui
+
+Bilangan <InlineMath math="n" /> adalah **bilangan bulat positif paling besar <InlineMath math="100" />**. Bentuk <InlineMath math="n^2+n+1" /> harus **habis dibagi <InlineMath math="7" />** tetapi **tidak habis dibagi <InlineMath math="49" />**. Jawabannya ditulis sebagai bilangan bulat.
+
+# Ditanyakan
+
+Banyak bilangan bulat positif <InlineMath math="n\le100" /> yang memenuhi kedua syarat keterbagian itu.
+
+# Penyelesaian
+
+> Syarat habis dibagi <InlineMath math="49" /> tidak cukup diuji dengan sisa pembagian oleh <InlineMath math="7" />, karena dua bilangan dengan sisa yang sama bisa berbeda nasib terhadap <InlineMath math="49" />.
+
 Kamu menghitung bilangan <InlineMath math="n" /> dari <InlineMath math="1" /> sampai <InlineMath math="100" /> yang membuat <InlineMath math="n^2+n+1" /> habis dibagi <InlineMath math="7" /> tetapi tidak habis dibagi <InlineMath math="49" />. Rencananya begini: cari sisa pembagian <InlineMath math="n" /> oleh <InlineMath math="7" /> yang cocok, hitung bilangannya sampai <InlineMath math="100" />, lalu **buang bilangan yang ternyata juga habis dibagi <InlineMath math="49" />**.
 
-# Sisa pembagian yang cocok
+## Sisa pembagian yang cocok
 
 Sisa pembagian <InlineMath math="n^2+n+1" /> oleh <InlineMath math="7" /> hanya bergantung pada sisa pembagian <InlineMath math="n" /> oleh <InlineMath math="7" />, karena penjumlahan dan perkalian menjaga sisa. Jadi, cukup coba sisa <InlineMath math="r" /> dari <InlineMath math="0" /> sampai <InlineMath math="6" />.
 
@@ -11,11 +23,11 @@ Sisa pembagian <InlineMath math="n^2+n+1" /> oleh <InlineMath math="7" /> hanya 
 
 Jadi, <InlineMath math="n^2+n+1" /> habis dibagi <InlineMath math="7" /> **tepat ketika <InlineMath math="n" /> bersisa <InlineMath math="2" /> atau <InlineMath math="4" />** jika dibagi <InlineMath math="7" />.
 
-# Menghitung sampai batasnya
+## Menghitung sampai batasnya
 
 Bilangan bersisa <InlineMath math="2" /> adalah <InlineMath math="n=7k+2" />. Syarat <InlineMath math="7k+2\le100" /> memberi <InlineMath math="k\le14" />, jadi ada <InlineMath math="15" /> bilangan, dari <InlineMath math="2" /> sampai <InlineMath math="100" />. Perhatikan bahwa **<InlineMath math="100=7\cdot14+2" /> ikut terhitung**. Bilangan bersisa <InlineMath math="4" /> adalah <InlineMath math="n=7k+4" />, dengan <InlineMath math="k\le13" />, jadi ada <InlineMath math="14" /> bilangan, dari <InlineMath math="4" /> sampai <InlineMath math="95" />. Totalnya <InlineMath math="15+14=29" />.
 
-# Membuang kasus yang dilarang
+## Membuang kasus yang dilarang
 
 Uraikan <InlineMath math="n^2+n+1" /> untuk setiap bentuk <InlineMath math="n" />. Faktor <InlineMath math="7" /> keluar, dan sisanya menentukan apakah faktor <InlineMath math="7" /> kedua muncul.
 
@@ -29,7 +41,16 @@ Bilangan <InlineMath math="n^2+n+1" /> habis dibagi <InlineMath math="49" /> tep
 - <InlineMath math="5k+1" /> habis dibagi <InlineMath math="7" /> untuk <InlineMath math="k=4" /> dan <InlineMath math="k=11" /> (dari <InlineMath math="0" /> sampai <InlineMath math="14" />), yaitu <InlineMath math="n=30" /> dan <InlineMath math="n=79" />.
 - <InlineMath math="9k+3" /> habis dibagi <InlineMath math="7" /> untuk <InlineMath math="k=2" /> dan <InlineMath math="k=9" /> (dari <InlineMath math="0" /> sampai <InlineMath math="13" />), yaitu <InlineMath math="n=18" /> dan <InlineMath math="n=67" />.
 
-Periksa langsung: <InlineMath math="18^2+18+1=343=7\cdot49" />, <InlineMath math="30^2+30+1=931=19\cdot49" />, <InlineMath math="67^2+67+1=4557=93\cdot49" />, dan <InlineMath math="79^2+79+1=6321=129\cdot49" />. Ada <InlineMath math="4" /> bilangan yang harus dibuang.
+Periksa langsung keempat bilangan itu dengan menghitung <InlineMath math="n^2+n+1" />.
+
+<BlockMath math="\begin{aligned}
+18^2+18+1&=343=7\cdot49\\
+30^2+30+1&=931=19\cdot49\\
+67^2+67+1&=4557=93\cdot49\\
+79^2+79+1&=6321=129\cdot49
+\end{aligned}" />
+
+Ada <InlineMath math="4" /> bilangan yang harus dibuang.
 
 Grafik berikut membagi <InlineMath math="29" /> bilangan yang bersisa <InlineMath math="2" /> atau <InlineMath math="4" /> menjadi dua bagian. **Hanya batang kecil yang dibuang**, yaitu empat bilangan yang membuat <InlineMath math="n^2+n+1" /> juga habis dibagi <InlineMath math="49" />.
 
@@ -45,8 +66,12 @@ Grafik berikut membagi <InlineMath math="29" /> bilangan yang bersisa <InlineMat
   valueLabel="Banyak bilangan"
 />
 
+Bagian yang dibuang pada kedua batang sama kecilnya, masing-masing hanya <InlineMath math="2" /> bilangan. Jadi yang tersisa adalah <InlineMath math="13" /> dan <InlineMath math="12" />, dan jumlahnya sama dengan pengurangan berikut.
+
 <BlockMath math="29-4=25" />
 
 Kesalahan yang sering terjadi adalah berhenti di <InlineMath math="29" />, yaitu lupa syarat tidak habis dibagi <InlineMath math="49" />, atau melewatkan <InlineMath math="n=100" /> sehingga mendapat <InlineMath math="24" />.
 
-Jadi, ada <InlineMath math="25" /> bilangan bulat positif <InlineMath math="n\le100" /> yang memenuhi syarat itu.
+# Jawaban
+
+**Ada <InlineMath math="25" /> bilangan bulat positif <InlineMath math="n\le100" /> yang membuat <InlineMath math="n^2+n+1" /> habis dibagi <InlineMath math="7" /> tetapi tidak habis dibagi <InlineMath math="49" />**.

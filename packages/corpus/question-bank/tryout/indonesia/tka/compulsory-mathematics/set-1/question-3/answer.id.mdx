@@ -1,4 +1,18 @@
-# Dua fungsi tarif
+# Diketahui
+
+Tarif buka pintu <InlineMath math="\text{Rp}10{.}000" /> mencakup <InlineMath math="2\text{ km}" /> pertama, lalu <InlineMath math="\text{Rp}4{.}500" /> per km sampai km ke-<InlineMath math="12" /> dan <InlineMath math="\text{Rp}3{.}500" /> per km sesudahnya. Pada jam sibuk **hanya bagian per km yang dikali <InlineMath math="1{,}2" />**, sedangkan tarif buka pintu tetap. Jarak tempuh boleh berupa **sebarang bilangan real positif**.
+
+# Ditanyakan
+
+Benar atau salah keempat pernyataan tentang fungsi tarif di luar jam sibuk dan fungsi tarif jam sibuk.
+
+# Penyelesaian
+
+> Tarif buka pintu yang tidak ikut naik membuat tarif jam sibuk bukan sekadar kelipatan tarif biasa, jadi setiap perbandingan harus memisahkan bagian tetap dari bagian per km.
+
+Bayangkan dua tangga yang berangkat dari lantai yang sama setinggi <InlineMath math="\text{Rp}10{.}000" />. Anak tangga jam sibuk <InlineMath math="1{,}2" /> kali lebih tinggi, tetapi lantainya tidak ikut ditinggikan. **Keempat pernyataan menguji apakah kamu memisahkan lantai itu dari anak tangganya**.
+
+## Dua fungsi tarif
 
 Keempat pernyataan membandingkan dua fungsi: tarif di luar jam sibuk <InlineMath math="F(d)" /> dan tarif jam sibuk <InlineMath math="P(d)" />, dengan <InlineMath math="d" /> jarak dalam km. Supaya rapi, sebut <InlineMath math="K(d)" /> sebagai bagian tarif yang dihitung per km di luar jam sibuk:
 
@@ -14,7 +28,7 @@ Gambar kedua grafik dulu, karena tiga pernyataan berikutnya terbaca langsung dar
 
 <MathVisual
   title={<>Tarif di luar jam sibuk dan pada jam sibuk</>}
-  description={<>Sumbu mendatar adalah jarak <InlineMath math="d" /> dalam km, sumbu tegak adalah tarif dalam puluhan ribu rupiah. Kedua grafik berimpit di <InlineMath math="1" /> untuk <InlineMath math="0<d\le2" />. Grafik <InlineMath math="F" /> naik <InlineMath math="0{,}45" /> per km sampai <InlineMath math="d=12" /> lalu <InlineMath math="0{,}35" /> per km. Grafik <InlineMath math="P" /> naik <InlineMath math="0{,}54" /> per km lalu <InlineMath math="0{,}42" /> per km. Ruas mendatar di ketinggian <InlineMath math="7{,}3" /> menghubungkan titik <InlineMath math="P" /> di <InlineMath math="d=\frac{99}{7}" /> dengan titik <InlineMath math="F" /> di <InlineMath math="d=\frac{120}{7}" />, tepat <InlineMath math="3\text{ km}" /> lebih jauh.</>}
+  description={<>Sumbu mendatar adalah jarak <InlineMath math="d" /> dalam km, sumbu tegak adalah tarif dalam rupiah. Kedua grafik berimpit di <InlineMath math="10{.}000" /> untuk <InlineMath math="0<d\le2" />. Grafik <InlineMath math="F" /> naik <InlineMath math="4{.}500" /> per km sampai <InlineMath math="d=12" /> lalu <InlineMath math="3{.}500" /> per km. Grafik <InlineMath math="P" /> naik <InlineMath math="5{.}400" /> per km lalu <InlineMath math="4{.}200" /> per km. Ruas mendatar di ketinggian <InlineMath math="73{.}000" /> menghubungkan titik <InlineMath math="P" /> di <InlineMath math="d=\frac{99}{7}" /> dengan titik <InlineMath math="F" /> di <InlineMath math="d=\frac{120}{7}" />, tepat <InlineMath math="3\text{ km}" /> lebih jauh.</>}
   labels={{
     door: <InlineMath math="F=P=\text{Rp}10{.}000" />,
     off: <InlineMath math="F" />,
@@ -26,29 +40,31 @@ Gambar kedua grafik dulu, karena tiga pernyataan berikutnya terbaca langsung dar
     frame: {
       kind: "cartesian",
       x: { min: -1, max: 20 },
-      y: { min: -0.5, max: 10 },
+      y: { min: -5000, max: 100000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "door", kind: "function", appearance: "reference", formula: "1", domain: { min: 0, max: 2 } },
-      { id: "off-middle", kind: "function", appearance: "secondary", formula: "1 + 0.45(x - 2)", domain: { min: 2, max: 12 } },
-      { id: "off", kind: "function", appearance: "secondary", formula: "5.5 + 0.35(x - 12)", domain: { min: 12, max: 18 } },
-      { id: "peak-middle", kind: "function", appearance: "primary", formula: "1 + 0.54(x - 2)", domain: { min: 2, max: 12 } },
-      { id: "peak", kind: "function", appearance: "primary", formula: "6.4 + 0.42(x - 12)", domain: { min: 12, max: 18 } },
-      { id: "shift", kind: "segment", appearance: "answer", from: { x: 99 / 7, y: 7.3 }, to: { x: 120 / 7, y: 7.3 } },
-      { id: "peak-meet", kind: "point", appearance: "answer", at: { x: 99 / 7, y: 7.3 } },
-      { id: "off-meet", kind: "point", appearance: "answer", at: { x: 120 / 7, y: 7.3 } },
+      { id: "door", kind: "function", appearance: "reference", formula: "10000", domain: { min: 0, max: 2 } },
+      { id: "off-middle", kind: "function", appearance: "secondary", formula: "10000 + 4500(x - 2)", domain: { min: 2, max: 12 } },
+      { id: "off", kind: "function", appearance: "secondary", formula: "55000 + 3500(x - 12)", domain: { min: 12, max: 18 } },
+      { id: "peak-middle", kind: "function", appearance: "primary", formula: "10000 + 5400(x - 2)", domain: { min: 2, max: 12 } },
+      { id: "peak", kind: "function", appearance: "primary", formula: "64000 + 4200(x - 12)", domain: { min: 12, max: 18 } },
+      { id: "shift", kind: "segment", appearance: "answer", from: { x: 99 / 7, y: 73000 }, to: { x: 120 / 7, y: 73000 } },
+      { id: "peak-meet", kind: "point", appearance: "answer", at: { x: 99 / 7, y: 73000 } },
+      { id: "off-meet", kind: "point", appearance: "answer", at: { x: 120 / 7, y: 73000 } },
     ],
     labels: [
-      { key: "door", objectId: "door", at: { x: 1, y: 1 }, placement: "above" },
-      { key: "off", objectId: "off", at: { x: 18, y: 7.6 }, placement: "right" },
-      { key: "peak", objectId: "peak", at: { x: 18, y: 8.92 }, placement: "right" },
-      { key: "shift", objectId: "shift", at: { x: 219 / 14, y: 7.3 }, placement: "below" },
+      { key: "door", objectId: "door", at: { x: 1, y: 10000 }, placement: "above" },
+      { key: "off", objectId: "off", at: { x: 18, y: 76000 }, placement: "right" },
+      { key: "peak", objectId: "peak", at: { x: 18, y: 89200 }, placement: "right" },
+      { key: "shift", objectId: "shift", at: { x: 219 / 14, y: 73000 }, placement: "below" },
     ],
   }}
 />
 
-# Pernyataan pertama
+Grafik ini menjawab tiga pernyataan sekaligus. **Ruas mendatar di awal** menunjukkan dua jarak yang tarifnya sama, **grafik <InlineMath math="P" /> setelah km ke-<InlineMath math="12" /> lebih landai** daripada grafik <InlineMath math="F" /> sebelum km ke-<InlineMath math="12" />, dan ruas mendatar setinggi <InlineMath math="\text{Rp}73{.}000" /> menyambungkan dua titik yang berjarak tepat <InlineMath math="3\text{ km}" />.
+
+## Pernyataan pertama
 
 Dari rumus <InlineMath math="F" />, bagian per km adalah <InlineMath math="K=F-10{.}000" />. Masukkan ke rumus <InlineMath math="P" />:
 
@@ -58,9 +74,13 @@ P&=10{.}000+1{,}2\,(F-10{.}000) \\
 &=1{,}2F-2{.}000
 \end{aligned}" />
 
-Langkah ini berlaku di setiap bagian jarak, termasuk <InlineMath math="d\le2" />. Di sana <InlineMath math="F=10{.}000" /> dan <InlineMath math="1{,}2\cdot10{.}000-2{.}000=10{.}000" />, sama dengan <InlineMath math="P" />. Jadi **tarif jam sibuk bukan <InlineMath math="1{,}2F" />, melainkan <InlineMath math="1{,}2F" /> dikurangi <InlineMath math="2{.}000" />**, karena tarif buka pintu tidak ikut naik. Pernyataan ini **Benar**.
+Langkah ini berlaku di setiap bagian jarak, termasuk <InlineMath math="d\le2" />. Di sana <InlineMath math="F=10{.}000" />, dan rumus barunya tetap memberi tarif buka pintu.
 
-# Pernyataan kedua
+<BlockMath math="1{,}2\cdot10{.}000-2{.}000=10{.}000=P" />
+
+Jadi **tarif jam sibuk bukan <InlineMath math="1{,}2F" />, melainkan <InlineMath math="1{,}2F" /> dikurangi <InlineMath math="2{.}000" />**, karena tarif buka pintu tidak ikut naik. Pernyataan ini **Benar**.
+
+## Pernyataan kedua
 
 Untuk jarak sampai <InlineMath math="2\text{ km}" />, penumpang hanya membayar tarif buka pintu. Contohnya perjalanan <InlineMath math="1\text{ km}" /> dan <InlineMath math="2\text{ km}" />:
 
@@ -68,7 +88,7 @@ Untuk jarak sampai <InlineMath math="2\text{ km}" />, penumpang hanya membayar t
 
 Dua jarak berbeda memberi tarif yang sama, jadi **fungsi <InlineMath math="F" /> tidak satu-satu** di awal perjalanan. Satu contoh penyangkal sudah cukup. Pernyataan ini **Salah**.
 
-# Pernyataan ketiga
+## Pernyataan ketiga
 
 Bandingkan tambahan tarif untuk setiap km. Pada jam sibuk setelah km ke-<InlineMath math="12" />, satu km tambahan dikenai <InlineMath math="1{,}2\cdot3{.}500" />. Di luar jam sibuk antara km ke-<InlineMath math="2" /> dan km ke-<InlineMath math="12" />, satu km tambahan dikenai <InlineMath math="4{.}500" />.
 
@@ -76,7 +96,7 @@ Bandingkan tambahan tarif untuk setiap km. Pada jam sibuk setelah km ke-<InlineM
 
 Jam sibuk memang lebih mahal untuk **jarak yang sama**, tetapi di sini yang dibandingkan adalah laju kenaikan pada dua bagian jarak yang berbeda. Tambahannya justru lebih kecil. Pernyataan ini **Salah**.
 
-# Pernyataan keempat
+## Pernyataan keempat
 
 Syarat <InlineMath math="P(d)=F(d+3)" /> sama dengan <InlineMath math="1{,}2\,K(d)=K(d+3)" />. Rumus <InlineMath math="K" /> berganti di km ke-<InlineMath math="2" /> dan km ke-<InlineMath math="12" />, jadi **periksa setiap kasus dan buang akar yang jatuh di luar kasusnya**.
 
@@ -96,6 +116,15 @@ Kasus terakhir dikerjakan begini:
 d&=\tfrac{99}{7}
 \end{aligned}" />
 
-Cek: bagian per km untuk <InlineMath math="\frac{99}{7}\text{ km}" /> adalah <InlineMath math="45{.}000+3{.}500\cdot\frac{15}{7}=52{.}500" />, jadi <InlineMath math="P=10{.}000+1{,}2\cdot52{.}500=73{.}000" />. Untuk <InlineMath math="\frac{120}{7}\text{ km}" />, bagian per km adalah <InlineMath math="45{.}000+3{.}500\cdot\frac{36}{7}=63{.}000" />, jadi <InlineMath math="F=73{.}000" />. Kalau kamu hanya mencoba rumus <InlineMath math="4{.}500" /> per km, kamu mendapat <InlineMath math="d=17" /> yang ditolak lalu mengira tidak ada jawaban. Pernyataan ini **Benar**.
+Cek kedua tarif di jarak yang ditemukan. Perjalanan <InlineMath math="\frac{99}{7}\text{ km}" /> melewati km ke-<InlineMath math="12" /> sejauh <InlineMath math="\frac{15}{7}\text{ km}" />, sedangkan perjalanan <InlineMath math="\frac{120}{7}\text{ km}" /> melewatinya sejauh <InlineMath math="\frac{36}{7}\text{ km}" />.
 
-Jadi, urutannya: Benar, Salah, Salah, Benar.
+<BlockMath math="\begin{aligned}
+P\left(\tfrac{99}{7}\right)&=10{.}000+1{,}2\left(45{.}000+3{.}500\cdot\tfrac{15}{7}\right)=10{.}000+1{,}2\cdot52{.}500=73{.}000 \\
+F\left(\tfrac{120}{7}\right)&=10{.}000+45{.}000+3{.}500\cdot\tfrac{36}{7}=10{.}000+63{.}000=73{.}000
+\end{aligned}" />
+
+Kalau kamu hanya mencoba rumus <InlineMath math="4{.}500" /> per km, kamu mendapat <InlineMath math="d=17" /> yang ditolak lalu mengira tidak ada jawaban. Pernyataan ini **Benar**.
+
+# Jawaban
+
+**Pernyataan pertama Benar, kedua Salah, ketiga Salah, dan keempat Benar**. Tarif jam sibuk sama dengan <InlineMath math="1{,}2F-2{.}000" />, fungsi <InlineMath math="F" /> tidak satu-satu di <InlineMath math="2\text{ km}" /> pertama, kenaikan per km jam sibuk setelah km ke-<InlineMath math="12" /> hanya <InlineMath math="\text{Rp}4{.}200" />, dan jarak <InlineMath math="\frac{99}{7}\text{ km}" /> memenuhi syarat pernyataan keempat.

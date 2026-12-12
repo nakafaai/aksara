@@ -1,6 +1,47 @@
-# Nur die Luft über der Reserve zählen, dann auf den Druck in der Tiefe umrechnen
+# Gegeben
 
-Nutzbar ist nur der Druck über der Reserve: <InlineMath math="12" /> L bei <InlineMath math="20 - 5{,}0 = 15" /> MPa. Bei <InlineMath math="100" /> kPa füllte diese Luft <InlineMath math="12 \times 15 \div 0{,}10 = 1800" /> L.
+Die Flasche eines Tauchers enthält <InlineMath math="12\text{ Liter}" /> Luft bei <InlineMath math="20\text{ MPa}" />, und der Taucher muss auftauchen, solange **noch <InlineMath math="5{,}0\text{ MPa}" /> übrig sind**. In <InlineMath math="20\text{ m}" /> Tiefe in Meerwasser der Dichte <InlineMath math="1030\text{ kg m}^{-3}" /> atmet er <InlineMath math="20\text{ Liter}" /> pro Minute, **gemessen beim Druck um ihn herum**. Der Luftdruck beträgt <InlineMath math="100\text{ kPa}" />, <InlineMath math="g=10\text{ m s}^{-2}" />, und die Temperatur bleibt konstant.
+
+# Gesucht
+
+Wie lange der Taucher in <InlineMath math="20\text{ m}" /> Tiefe bleiben kann.
+
+# Lösung
+
+Ein an der Oberfläche aufgeblasener Ballon schrumpft, wenn du ihn im Schwimmbecken nach unten trägst. Jeder Atemzug in der Tiefe gleicht diesem kleinen Ballon: Er misst <InlineMath math="20\text{ Liter}" />, ist aber **mit etwa dreimal so viel Luft gefüllt** wie an der Oberfläche. Je tiefer der Taucher ist, desto schneller leert sich die Flasche.
+
+> Vergleiche Luftmengen mit dem Gesetz von Boyle und Mariotte bei einem gemeinsamen Druck. Ein in der Tiefe gemessener Atemzug enthält mehr Luft als dasselbe Volumen an der Oberfläche.
+
+## Die nutzbare Luft in der Flasche
+
+Atmen lässt sich nur der Druck **über der Reserve**. Auf Atmosphärendruck entspannt, füllte diese Luft:
+
+<BlockMath math="\begin{aligned}
+p_1V_1 &= p_2V_2\\
+(20-5{,}0)\times10^3\times12 &= 100\times V_2\\
+V_2 &= 1800\text{ L bei }100\text{ kPa}
+\end{aligned}" />
+
+## Der Druck um den Taucher
+
+In <InlineMath math="20\text{ m}" /> Tiefe kommt der Wasserdruck **zum Luftdruck hinzu**:
+
+<BlockMath math="\begin{aligned}
+p &= p_{\text{atm}}+h\rho g\\
+&= 100\text{ kPa}+20\times1030\times10\text{ Pa}\\
+&= 100+206=306\text{ kPa}
+\end{aligned}" />
+
+## Die Luft in der Tiefe und die Zeit
+
+Bei <InlineMath math="306\text{ kPa}" /> wird dieselbe Luft **auf ein kleineres Volumen zusammengedrückt**, und der Taucher verbraucht davon <InlineMath math="20\text{ L}" /> pro Minute:
+
+<BlockMath math="\begin{aligned}
+V_{\text{Tiefe}} &= \frac{1800\times100}{306}=588\text{ L}\\
+t &= \frac{588}{20}=29{,}4\text{ min}\approx29\text{ min}
+\end{aligned}" />
+
+Das Flussdiagramm unten führt die beiden Zweige der Aufgabe zusammen. Verfolge die nutzbare Luft von oben und den Druck in der Tiefe von unten bis zu ihrem Treffpunkt.
 
 <Mermaid
   title={<>Nutzbare Luft in der Tiefe des Tauchers</>}
@@ -9,15 +50,19 @@ Nutzbar ist nur der Druck über der Reserve: <InlineMath math="12" /> L bei <Inl
     flowchart LR
       N0["Nutzbar: 12 L × (20 − 5,0) MPa"] --> N1["= 1800 L bei 100 kPa"]
       N1 --> N3["Volumen dort 1800 × 100 ÷ 306 = 588 L"]
-      N2["Bei 20 m: p = 100 + 1030 × 10 × 20 = 306 kPa"] --> N3
+      N2["Bei 20 m: p = 100 + 206 = 306 kPa"] --> N3
       N3 --> N4["588 ÷ 20 = 29 min"]
   `}
 />
 
-In <InlineMath math="20" /> m beträgt der Umgebungsdruck <InlineMath math="100 + 1030 \times 10 \times 20 \div 1000 = 306" /> kPa, die nutzbare Luft füllt dort also nur <InlineMath math="1800 \times 100 \div 306 = 588" /> L. Bei <InlineMath math="20" /> L pro Minute reicht sie <InlineMath math="29" /> Minuten, denn **jeder Atemzug in der Tiefe** enthält dreimal so viel Luft.
+Erst wenn **beide Zweige zusammenkommen**, passt das Volumen zur Atemrate des Tauchers.
 
-# Warum die anderen Antworten falsch sind
+## Antworten ohne Reserve oder ohne Tiefe
 
-- Etwa <InlineMath math="90" /> Minuten atmet beim **Oberflächendruck**, doch in <InlineMath math="20" /> m wird jeder Atemzug auf <InlineMath math="306" /> kPa verdichtet.
-- Etwa <InlineMath math="39" /> Minuten nimmt die ganzen <InlineMath math="20" /> MPa und vergisst die Reserve, die bleiben muss.
+- Etwa <InlineMath math="90" /> Minuten atmet beim **Oberflächendruck**, doch in <InlineMath math="20\text{ m}" /> wird jeder Atemzug auf <InlineMath math="306\text{ kPa}" /> verdichtet.
+- Etwa <InlineMath math="39" /> Minuten nimmt die ganzen <InlineMath math="20\text{ MPa}" /> und vergisst die Reserve, die bleiben muss.
 - Etwa <InlineMath math="120" /> Minuten vergisst Reserve und Tiefe zugleich.
+
+# Antwort
+
+Der Taucher kann **etwa <InlineMath math="29" /> Minuten** in <InlineMath math="20\text{ m}" /> Tiefe bleiben.

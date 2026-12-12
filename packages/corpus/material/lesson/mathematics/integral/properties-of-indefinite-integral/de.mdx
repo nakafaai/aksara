@@ -1,32 +1,32 @@
 export const metadata = {
     title: "Eigenschaften des unbestimmten Integrals",
-    description: "Wende Potenz-, Faktor-, Summen-, Differenz- und Substitutionsregel auf unbestimmte Integrale mit vollständigen Lösungen an.",
+    description: "Wende Regeln für Potenzen, konstante Faktoren, Summen, Differenzen und Substitution auf unbestimmte Integrale an.",
     authors: [{ name: "Nabil Akbarazzima Fatih" }],
     datePublished: "2026-08-22",
     dateModified: "2026-11-08",
     subject: "Integrale",
 };
 
-## Potenzregel
+## Potenzregel für Integrale
 
-Für eine Potenz der Integrationsvariablen gilt:
+Für eine Potenz der Integrationsvariablen gilt die Potenzregel:
 
 <BlockMath math="\begin{aligned} &amp;\int x^n \, dx = \frac{1}{n+1}x^{n+1} + C, \\ &amp;\text{für } n \neq -1 \end{aligned}" />
 
-Erhöhe den Exponenten um eins und dividiere durch den **neuen Exponenten**. Wende die Formel auf einem Intervall an, auf dem der Integrand definiert ist. Für beliebige reelle Exponenten eignet sich ein Intervall mit <InlineMath math="x>0" />.
+Erhöhe den Exponenten um eins und dividiere durch den **neuen Exponenten**. Wende diese Formel auf einem Intervall an, auf dem der Integrand definiert ist, etwa <InlineMath math="x > 0" /> für beliebige reelle Exponenten.
 
-Der Wert <InlineMath math="n=-1" /> ist ausgeschlossen, weil der Nenner sonst null wäre. Für diesen Fall gilt [die logarithmische Regel](/de/faecher/mathematik/potenzen-und-logarithmen/definition-des-logarithmus) <InlineMath math="\int x^{-1}\,dx=\ln|x|+C" />.
+Der Wert <InlineMath math="n=-1" /> bleibt ausgeschlossen, weil der Nenner sonst null würde. Dieser Sonderfall folgt [der logarithmischen Regel](/de/faecher/mathematik/potenzen-und-logarithmen/definition-des-logarithmus):
 
-Berechnen wir als Beispiel <InlineMath math="\int x^5 \, dx" />.
+<BlockMath math="\int x^{-1} \, dx = \ln|x| + C" />
 
-Hier ist <InlineMath math="n=5" />, also:
+Um zum Beispiel <InlineMath math="x^5" /> zu integrieren, setzt du <InlineMath math="n=5" /> direkt in die Regel ein:
 
 <MathContainer>
 <BlockMath math="\int x^5 \, dx = \frac{1}{5+1}x^{5+1} + C" />
 <BlockMath math="= \frac{1}{6}x^6 + C" />
 </MathContainer>
 
-Jede Stammfunktion von <InlineMath math="2x" /> hat die Form <InlineMath math="x^2 + C" />, und die Konstante schiebt die Parabel nur nach oben oder unten. Bei <InlineMath math="x = 1" /> sind alle drei Tangenten parallel mit Steigung <InlineMath math="2" />, weil jede Kurve dieselbe Ableitung <InlineMath math="2x" /> hat.
+Jede Stammfunktion von <InlineMath math="2x" /> hat die Form <InlineMath math="x^2 + C" />, und die Konstante verschiebt die Parabel nur senkrecht. Bei <InlineMath math="x = 1" /> verlaufen alle drei Tangenten parallel mit Steigung <InlineMath math="2" />.
 
 <MathVisual
   title={<>Die Schar x Quadrat plus C</>}
@@ -59,21 +59,25 @@ Jede Stammfunktion von <InlineMath math="2x" /> hat die Form <InlineMath math="x
   }}
 />
 
-## Regel für konstante Vielfache
+Die drei parallelen Tangentenabschnitte bei <InlineMath math="x = 1" /> zeigen, dass die Potenzregel immer eine ganze Kurvenschar statt eines einzelnen Graphen liefert, weshalb <InlineMath math="+ C" /> unverzichtbar bleibt.
 
-Ein <Highlight>konstanter Faktor kann vor das Integral gezogen werden</Highlight>:
+## Linearität von Stammfunktionen
 
-Ist <InlineMath math="F'(x)=f(x)" />, ergibt die Multiplikation der Stammfunktion mit einer Konstanten:
+Die **Linearität** gilt beim unbestimmten Integral genauso wie beim Ableiten und beim Grenzwert. Zieh konstante Faktoren vor das Integral, integriere Summen und Differenzen gliedweise und ergänze am Ende einmal <InlineMath math="C" />.
+
+### Faktor vor das Integral
+
+Gilt <InlineMath math="F'(x)=f(x)" />, skaliert die Multiplikation des Integranden mit einer **Konstanten** <InlineMath math="a" /> die Stammfunktion um genau denselben Faktor:
 
 <BlockMath math="\int a f(x)\,dx=aF(x)+C" />
 
-Die Integrationskonstante bleibt erhalten, auch wenn <InlineMath math="a=0" /> ist. Zum Beispiel bleibt der Faktor <InlineMath math="-3" /> aus <InlineMath math="-3x^2" /> beim Integrieren erhalten:
+Die Integrationskonstante bleibt erhalten, auch wenn <InlineMath math="a=0" /> gilt. Der Faktor <InlineMath math="-3" /> in <InlineMath math="-3x^2" /> wandert einfach vor das Integral, bevor die Potenzregel greift:
 
 <BlockMath math="\int -3x^2\,dx=-3\frac{x^3}{3}+C=-x^3+C" />
 
 > Dabei muss <InlineMath math="a" /> bezüglich der Integrationsvariablen konstant sein.
 
-Ein konstanter Faktor geht direkt durch das Integral hindurch. Wegen <InlineMath math="\int 2x\,dx = x^2 + C" /> ist das Integral der dreifachen Funktion die dreifache Stammfunktion: <InlineMath math="\int 6x\,dx = 3x^2 + C" />. Die violette Parabel ist die orange, um den Faktor <InlineMath math="3" /> gestreckt.
+Da eine Stammfunktion von <InlineMath math="2x" /> gleich <InlineMath math="x^2 + C" /> ist, verdreifacht der Übergang zu <InlineMath math="6x" /> auch die Stammfunktion direkt auf <InlineMath math="3x^2 + C" />.
 
 <MathVisual
   title={<>Dreifache Funktion, dreifache Stammfunktion</>}
@@ -98,13 +102,15 @@ Ein konstanter Faktor geht direkt durch das Integral hindurch. Wegen <InlineMath
   }}
 />
 
-## Summenregel und Differenzenregel
+Die senkrechte Hilfsstrecke bei <InlineMath math="x = 1" /> zeigt, wie die violette Parabel Höhe <InlineMath math="3" /> erreicht, genau dreimal so hoch wie <InlineMath math="1" /> auf der orangen Kurve. Einen Koeffizienten vorzuziehen verschiebt diese vertikale Streckung einfach ans Ende.
 
-Eine Summe oder Differenz kann **gliedweise integriert** werden.
+### Gliedweise integrieren
+
+Eine Summe oder Differenz zweier Funktionen integrierst du **gliedweise**:
 
 <BlockMath math="\begin{aligned} &amp;\int [f(x) \pm g(x)] \, dx = \int f(x) \, dx \\ &amp;\pm \int g(x) \, dx \end{aligned}" />
 
-Um beispielsweise <InlineMath math="\int (x^4 - x^3) \, dx" /> zu lösen, trennen wir sie zunächst:
+Bei der Differenz <InlineMath math="x^4 - x^3" /> trennst du zuerst beide Summanden und wendest anschließend jeweils die Potenzregel an:
 
 <MathContainer>
 <BlockMath math="\int (x^4 - x^3) \, dx = \int x^4 \, dx - \int x^3 \, dx" />
@@ -112,9 +118,9 @@ Um beispielsweise <InlineMath math="\int (x^4 - x^3) \, dx" /> zu lösen, trenne
 <BlockMath math="= \frac{1}{5}x^5 - \frac{1}{4}x^4 + C" />
 </MathContainer>
 
-Am Ende genügt eine Integrationskonstante <InlineMath math="C" />. Formal können die Konstanten der beiden Stammfunktionen als <InlineMath math="C_1" /> und <InlineMath math="C_2" /> bezeichnet werden. Ihre Summe oder Differenz ist wieder eine beliebige Konstante, die eine einzige <InlineMath math="C" /> vollständig erfasst.
+Am Ende genügt eine einzige Integrationskonstante <InlineMath math="C" />. Selbst wenn jeder Teil mit <InlineMath math="C_1" /> und <InlineMath math="C_2" /> beginnt, verschmelzen Summe oder Differenz wieder zu genau einer beliebigen Konstanten.
 
-Integrier eine einfachere Summe gliedweise, <InlineMath math="\int (2x + 1)\,dx" />. Eine Stammfunktion von <InlineMath math="2x" /> ist <InlineMath math="x^2" />, eine von <InlineMath math="1" /> ist <InlineMath math="x" />, also ist das Ergebnis <InlineMath math="x^2 + x + C" />. Mit <InlineMath math="C = 0" /> ist die türkise Kurve <InlineMath math="x^2 + x" /> an jeder Stelle die orange Kurve <InlineMath math="x^2" /> plus die violette Gerade <InlineMath math="x" />, zum Beispiel <InlineMath math="2{,}25 + 1{,}5 = 3{,}75" /> bei <InlineMath math="x = 1{,}5" />.
+Bei <InlineMath math="2x + 1" /> liefert <InlineMath math="2x" /> die Stammfunktion <InlineMath math="x^2" /> und <InlineMath math="1" /> die Stammfunktion <InlineMath math="x" />. Mit <InlineMath math="C = 0" /> addiert <InlineMath math="x^2 + x" /> beide Höhen an jeder Stelle, etwa <InlineMath math="2{,}25 + 1{,}5 = 3{,}75" /> bei <InlineMath math="x = 1{,}5" />.
 
 <MathVisual
   title={<>Eine Stammfunktion von <InlineMath math="2x + 1" /> als Summe</>}
@@ -144,80 +150,44 @@ Integrier eine einfachere Summe gliedweise, <InlineMath math="\int (2x + 1)\,dx"
   }}
 />
 
-## Substitutionsregel
+An jeder Stelle <InlineMath math="x" /> liegt die türkise Kurve exakt auf der vertikalen Summe der orangen Parabel und der violetten Geraden. Genau deshalb darfst du jedes Polynom Term für Term integrieren.
 
-Enthält der Integrand einen [verketteten Ausdruck](/de/faecher/mathematik/funktionskomposition-und-umkehrfunktion/funktionskomposition) zusammen mit dessen Ableitung oder einem konstanten Vielfachen davon, setzen wir den inneren Ausdruck als neue Variable, meist <InlineMath math="u=g(x)" />. Anschließend ersetzt <InlineMath math="du=g'(x)\,dx" /> den passenden Ableitungsfaktor.
+## Variablensubstitution
+
+Enthält der Integrand einen [verketteten Ausdruck](/de/faecher/mathematik/funktionskomposition-und-umkehrfunktion/funktionskomposition) zusammen mit dessen Ableitung oder einem konstanten Vielfachen davon, setzt du den inneren Ausdruck als neue Variable, meist <InlineMath math="u=g(x)" />. Anschließend ersetzt <InlineMath math="du=g'(x)\,dx" /> den passenden Ableitungsfaktor.
 
 <BlockMath math="\int f(g(x)) \cdot g'(x) \, dx = \int f(u) \, du" />
 
-Dieser Variablenwechsel heißt **u-Substitution**. Ist der passende Ableitungsfaktor vorhanden, wird aus dem verketteten Integranden <InlineMath math="f(u)" />.
+Dieser Variablenwechsel heißt **u-Substitution**. Sobald der passende Ableitungsfaktor vorliegt, vereinfacht sich der verschachtelte Integrand zu <InlineMath math="f(u)" /> für die Grundregeln.
 
-## Übungen
+## Stammfunktionen prüfen
 
-Die ersten beiden Aufgaben verwenden die **Linearität des Integrals** und die Potenzregel. In der dritten Aufgabe steht neben dem Ausdruck <InlineMath math="x^2+3" /> seine Ableitung <InlineMath math="2x" />. Das legt eine Substitution nahe.
+Die ersten beiden Aufgaben verbinden die **Linearität des Integrals** mit der Potenzregel, während die dritte zeigt, wie das Paar <InlineMath math="x^2 + 3" /> und seine Ableitung <InlineMath math="2x" /> eine Substitution ermöglicht.
 
-1.  Bestimme <InlineMath math="\int 6x^2 \, dx" />.
-2.  Bestimme <InlineMath math="\int (3x^2 + 2x - 5) \, dx" />.
-3.  Löse <InlineMath math="\int 2x(x^2 + 3)^4 \, dx" /> mit der Substitutionsregel.
-
-### Lösungen
-
-**Aufgabe 1**. Für <InlineMath math="\int 6x^2 \, dx" /> verwenden wir die **Faktorregel** und die **Potenzregel**.
-
-**Schritt 1**: Ziehe den konstanten Faktor <InlineMath math="6" /> vor das Integral.
-
-<BlockMath math="\int 6x^2 \, dx = 6 \int x^2 \, dx" />
-
-**Schritt 2**: Wende die Potenzregel auf <InlineMath math="\int x^2 \, dx" /> an, wobei <InlineMath math="n=2" />.
+**Aufgabe 1**. Ziehe bei <InlineMath math="6x^2" /> zuerst die Konstante <InlineMath math="6" /> vor das Integral und wende dann die Potenzregel mit <InlineMath math="n = 2" /> an.
 
 <MathContainer>
-<BlockMath math="\int 6x^2\,dx=6\left(\frac{x^{2+1}}{2+1}\right)+C" />
-<BlockMath math="= 6 \left( \frac{1}{3}x^3 \right) + C" />
+<BlockMath math="\int 6x^2 \, dx = 6 \int x^2 \, dx" />
+<BlockMath math="= 6 \left(\frac{x^{2+1}}{2+1}\right) + C = 6 \left(\frac{1}{3}x^3\right) + C" />
+<BlockMath math="= 2x^3 + C" />
 </MathContainer>
 
-**Schritt 3**: Multipliziere die konstanten Faktoren.
-
-<BlockMath math="\int 6x^2\,dx=2x^3+C" />
-
-**Aufgabe 2**. Für das Integral <InlineMath math="\int (3x^2 + 2x - 5) \, dx" /> verwenden wir die **Summen- und Differenzenregel**, um es in drei separate Integrale zu zerlegen.
-
-**Schritt 1**: Zerlege die Summe in einzelne Integrale.
-
-<BlockMath math="\int(3x^2+2x-5)\,dx=\int3x^2\,dx+\int2x\,dx-\int5\,dx" />
-
-**Schritt 2**: Integriere jeden Term mit der Potenz- beziehungsweise Faktorregel.
+**Aufgabe 2**. Zerlege das Polynom <InlineMath math="3x^2 + 2x - 5" /> in drei einzelne Integrale und bearbeite jeden Term mit Potenzregel und Faktorregel.
 
 <MathContainer>
-<BlockMath math="\int(3x^2+2x-5)\,dx=3\left(\frac{x^3}{3}\right)+2\left(\frac{x^2}{2}\right)-5x+C" />
+<BlockMath math="\int(3x^2+2x-5)\,dx=\int3x^2\,dx+\int2x\,dx-\int5\,dx" />
+<BlockMath math="= 3\left(\frac{x^3}{3}\right)+2\left(\frac{x^2}{2}\right)-5x+C" />
 <BlockMath math="= x^3 + x^2 - 5x + C" />
 </MathContainer>
 
-Die Antwort lautet also <InlineMath math="x^3 + x^2 - 5x + C" />.
+**Aufgabe 3**. Beim Integranden <InlineMath math="2x(x^2 + 3)^4" /> stimmt der Faktor <InlineMath math="2x" /> genau mit der Ableitung des Klammerausdrucks überein. Wähle <InlineMath math="u = x^2 + 3" /> mit <InlineMath math="du = 2x \, dx" />, integriere nach <InlineMath math="u" /> und ersetze <InlineMath math="u" /> am Ende zurück.
 
-**Aufgabe 3**. Das Integral <InlineMath math="\int 2x(x^2 + 3)^4 \, dx" /> lässt sich durch **Substitution** berechnen, weil der Faktor <InlineMath math="2x" /> die Ableitung des Klammerausdrucks ist.
+<MathContainer>
+<BlockMath math="\frac{du}{dx} = 2x \implies du = 2x \, dx" />
+<BlockMath math="\int (x^2 + 3)^4 (2x \, dx) = \int u^4 \, du = \frac{1}{5}u^5 + C" />
+<BlockMath math="\int 2x(x^2 + 3)^4 \, dx = \frac{1}{5}(x^2 + 3)^5 + C" />
+</MathContainer>
 
-**Schritt 1**: Wähle den Klammerausdruck als <InlineMath math="u" />.
-
-Sei: <InlineMath math="u = x^2 + 3" />.
-
-**Schritt 2**: Bestimme die Ableitung von <InlineMath math="u" /> nach <InlineMath math="x" />, also <InlineMath math="du/dx" />.
-
-<BlockMath math="\frac{du}{dx} = 2x" />
-
-Daraus können wir <InlineMath math="du = 2x \, dx" /> schreiben.
-
-**Schritt 3**: Ersetze <InlineMath math="x^2+3" /> durch <InlineMath math="u" /> und <InlineMath math="2x \, dx" /> durch <InlineMath math="du" />.
-
-<BlockMath math="\int (x^2 + 3)^4 (2x \, dx) = \int u^4 \, du" />
-
-**Schritt 4**: Integriere den vereinfachten Ausdruck mit der Potenzregel.
-
-<BlockMath math="\int u^4 \, du = \frac{1}{5}u^5 + C" />
-
-**Schritt 5**: Setze für <InlineMath math="u" /> wieder den ursprünglichen Ausdruck ein.
-
-<BlockMath math="\int2x(x^2+3)^4\,dx=\frac15(x^2+3)^5+C" />
-
-Prüfe das Ergebnis durch **erneutes Ableiten**. Mit der Kettenregel erhältst du den ursprünglichen Integranden:
+Prüfe das Ergebnis durch **erneutes Ableiten**. Die Kettenregel liefert den ursprünglichen Integranden genau zurück:
 
 <BlockMath math="\frac{d}{dx}\left[\frac15(x^2+3)^5+C\right]=\frac15\cdot5(x^2+3)^4\cdot2x=2x(x^2+3)^4" />

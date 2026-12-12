@@ -1,15 +1,28 @@
+# Given
+
+Tickets for the <InlineMath math="30" />-row stand (<InlineMath math="19" /> seats in row <InlineMath math="1" />, adding <InlineMath math="2" /> seats per row) sell **strictly from row <InlineMath math="1" /> backward** at <InlineMath math="\text{Rp}250{,}000.00" /> (A, rows <InlineMath math="1" /> to <InlineMath math="6" />), <InlineMath math="\text{Rp}150{,}000.00" /> (B, rows <InlineMath math="7" /> to <InlineMath math="16" />), and <InlineMath math="\text{Rp}100{,}000.00" /> (C, rows <InlineMath math="17" /> to <InlineMath math="30" />). The revenue target is **<InlineMath math="\text{Rp}100{,}000{,}000.00" />**.
+
+# Asked
+
+How many tickets have been sold at the exact moment total ticket revenue first reaches <InlineMath math="\text{Rp}100{,}000{,}000.00" />.
+
+# Solution
+
+> Selling strictly from the front fills one whole price tier after another, so tracking cumulative revenue by tier immediately shows which category crosses the target.
+
 Tickets are sold from the front to the back, so every category A seat sells first, then category B, then category C. The plan: find the revenue of each category once it's sold out, **find the category in which the total passes the target**, then count the tickets inside that category.
 
-# Seats in categories A and B
+## Seats in categories A and B
 
-Row <InlineMath math="n" /> has <InlineMath math="19+2(n-1)=17+2n" /> seats. The seats per row form an arithmetic sequence, so **a category's total is the number of rows times the average of its first and last rows**.
+Row <InlineMath math="n" /> has <InlineMath math="17+2n" /> seats because row <InlineMath math="1" /> holds <InlineMath math="19" /> seats and each row adds <InlineMath math="2" />. The seats per row form an arithmetic sequence, so **a category's total is the number of rows times the average of its first and last rows**.
 
 <BlockMath math="\begin{aligned}
+\text{seats in row }n &= 19+2(n-1)=17+2n\\
 \text{A, rows }1\text{ to }6 &: \tfrac{6(19+29)}{2}=144\text{ seats}\\
 \text{B, rows }7\text{ to }16 &: \tfrac{10(31+49)}{2}=400\text{ seats}
 \end{aligned}" />
 
-# Revenue once categories A and B are sold out
+## Revenue once categories A and B are sold out
 
 Multiply the seat count by the category's price, because **the ticket price depends on the row's category**.
 
@@ -34,22 +47,31 @@ The chart below shows the revenue so far each time a category sells out. **The t
   valueLabel="Revenue (rupiah)"
 />
 
-# The category C tickets needed
+The narrow gap between the second bar (<InlineMath math="\text{Rp}96{,}000{,}000" />) and the target line (<InlineMath math="\text{Rp}100{,}000{,}000" />) shows that the remaining <InlineMath math="\text{Rp}4{,}000{,}000" /> must be filled by the first category C tickets.
 
-**The rest of the target** is <InlineMath math="\text{Rp}100{,}000{,}000-\text{Rp}96{,}000{,}000=\text{Rp}4{,}000{,}000" />. Each category C ticket is worth <InlineMath math="\text{Rp}100{,}000" />.
+## The category C tickets needed
+
+**The rest of the target** is <InlineMath math="\text{Rp}4{,}000{,}000" />, covered by category C tickets priced at <InlineMath math="\text{Rp}100{,}000" /> each.
 
 <BlockMath math="\begin{aligned}
+\text{remaining target} &= 100{,}000{,}000-96{,}000{,}000=4{,}000{,}000\\
 \text{C tickets} &= \frac{4{,}000{,}000}{100{,}000}=40\\
 \text{total tickets} &= 144+400+40=584
 \end{aligned}" />
 
-# Checking the answer
+## Checking the answer
 
-After <InlineMath math="583" /> tickets the revenue is <InlineMath math="\text{Rp}96{,}000{,}000+39\cdot\text{Rp}100{,}000=\text{Rp}99{,}900{,}000" />, still **short of the target**. Ticket <InlineMath math="584" /> brings it to exactly <InlineMath math="\text{Rp}100{,}000{,}000" />. Row <InlineMath math="17" /> has <InlineMath math="51" /> seats, so those <InlineMath math="40" /> category C tickets are all in row <InlineMath math="17" />.
+After <InlineMath math="583" /> tickets the revenue is still **short of the target**, as shown below.
 
-# Common wrong answers
+<BlockMath math="\text{revenue after }583\text{ tickets} = \text{Rp}96{,}000{,}000+39\cdot\text{Rp}100{,}000=\text{Rp}99{,}900{,}000" />
+
+Ticket <InlineMath math="584" /> brings it to exactly <InlineMath math="\text{Rp}100{,}000{,}000" />. Row <InlineMath math="17" /> has <InlineMath math="51" /> seats, so those <InlineMath math="40" /> category C tickets are all in row <InlineMath math="17" />.
+
+## Common wrong answers
 
 - An answer of <InlineMath math="571" /> assumes the <InlineMath math="\text{Rp}64{,}000{,}000" /> left after category A comes from category B tickets, which would be <InlineMath math="427" /> tickets. But **category B has only** <InlineMath math="400" /> **seats**.
 - An answer of <InlineMath math="400" /> divides <InlineMath math="\text{Rp}100{,}000{,}000" /> by the category A price, as if every ticket cost <InlineMath math="\text{Rp}250{,}000" />.
 
-So the total revenue first reaches <InlineMath math="\text{Rp}100{,}000{,}000.00" /> when <InlineMath math="584" /> tickets have been sold.
+# Answer
+
+**Total ticket revenue first reaches <InlineMath math="\text{Rp}100{,}000{,}000.00" /> when <InlineMath math="584" /> tickets have been sold**.

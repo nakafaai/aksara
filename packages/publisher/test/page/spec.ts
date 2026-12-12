@@ -10,10 +10,8 @@ import {
 import { PageKeySchema } from "@nakafa/aksara-contracts/projection/page";
 import { PublicationScopeSchema } from "@nakafa/aksara-contracts/release/snapshot/scope";
 import { createRendererManifest } from "@nakafa/aksara-contracts/renderer/manifest";
-import {
-  decodePageRegistry,
-  type PageEntry,
-} from "@nakafa/aksara-corpus/pages/registry";
+import type { PageEntry } from "@nakafa/aksara-corpus/pages/registry";
+import { decodePageRegistry } from "@nakafa/aksara-corpus/pages/registry";
 import {
   Array as Arr,
   Context,
@@ -30,32 +28,6 @@ export const pageFamilyScope = PublicationScopeSchema.make({
   families: ["page"],
   snapshots: [],
 });
-export const pageFixtureIdentities = [
-  ["pages/data-processing-agreement", "de"],
-  ["pages/data-processing-agreement", "en"],
-  ["pages/data-processing-agreement", "id"],
-  ["pages/data-processing-agreement", "ms"],
-  ["pages/developers", "de"],
-  ["pages/developers", "en"],
-  ["pages/developers", "id"],
-  ["pages/developers", "ms"],
-  ["pages/imprint", "de"],
-  ["pages/imprint", "en"],
-  ["pages/imprint", "id"],
-  ["pages/imprint", "ms"],
-  ["pages/privacy-policy", "de"],
-  ["pages/privacy-policy", "en"],
-  ["pages/privacy-policy", "id"],
-  ["pages/privacy-policy", "ms"],
-  ["pages/security-policy", "de"],
-  ["pages/security-policy", "en"],
-  ["pages/security-policy", "id"],
-  ["pages/security-policy", "ms"],
-  ["pages/terms-of-service", "de"],
-  ["pages/terms-of-service", "en"],
-  ["pages/terms-of-service", "id"],
-  ["pages/terms-of-service", "ms"],
-] as const;
 
 /** Creates one exact test renderer while varying its compiler fingerprint. */
 export const pageManifest = Effect.fn("PageTest.manifest")(
@@ -153,11 +125,15 @@ export const changedSources = Effect.fn("PagePlanTest.changedSources")(
   ) =>
     Effect.gen(function* () {
       const sources = MutableHashMap.fromIterable(fixture.sources);
-      const absolutePath = yield* Effect.fromNullishOr(
-        Option.getOrUndefined(HashMap.get(fixture.absolutePaths, sourcePath))
+      const absolutePath = yield* fixture.absolutePaths.pipe(
+        HashMap.get(sourcePath),
+        Option.getOrUndefined,
+        Effect.fromNullishOr
       );
-      const source = yield* Effect.fromNullishOr(
-        Option.getOrUndefined(MutableHashMap.get(sources, absolutePath))
+      const source = yield* sources.pipe(
+        MutableHashMap.get(absolutePath),
+        Option.getOrUndefined,
+        Effect.fromNullishOr
       );
       MutableHashMap.set(sources, absolutePath, `${source}\n`);
       return Arr.fromIterable(sources);

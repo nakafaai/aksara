@@ -1,31 +1,70 @@
-# Finde, was in Versuch II zuerst verbraucht ist, und verteil seine Wärme auf die größere Lösung
+# Gegeben
 
-Versuch I verrät die Wärme pro Mol: <InlineMath math="0{,}010\text{ mol}" /> Kupfer(II)-Ionen liefern <InlineMath math="2100\text{ J}" />, also liefert die Reaktion <InlineMath math="210\text{ kJ}" /> pro Mol. In Versuch II **ist das Zink zuerst verbraucht**, denn nur <InlineMath math="0{,}010\text{ mol}" /> Zink treffen auf <InlineMath math="0{,}040\text{ mol}" /> Kupfer(II)-Ionen.
+**<InlineMath math="50{,}0\text{ cm}^3" /> Silbernitratlösung der Konzentration <InlineMath math="0{,}500\text{ mol dm}^{-3}" />** werden mit **<InlineMath math="50{,}0\text{ cm}^3" /> Natriumchloridlösung der Konzentration <InlineMath math="0{,}400\text{ mol dm}^{-3}" />** gemischt, und **die Temperatur steigt um <InlineMath math="3{,}12^\circ\text{C}" />**. Der Niederschlag wird abfiltriert, danach wird das Filtrat mit überschüssigem Kupferpulver gerührt. Es gilt Cl <InlineMath math="=35{,}5" />, Ag <InlineMath math="=108" />, die spezifische Wärmekapazität der Lösung <InlineMath math="4{,}2\text{ J g}^{-1}\,^\circ\text{C}^{-1}" /> und ihre Dichte <InlineMath math="1{,}0\text{ g cm}^{-3}" />.
+
+# Gesucht
+
+Die Masse des Silberchlorids beim Mischen, die Fällungsenthalpie und die Masse des Silbers, das das Kupfer verdrängt.
+
+# Lösung
+
+Stell dir einen Bus mit vierzig Sitzplätzen und fünfzig Leuten an der Haltestelle vor. Vierzig fahren mit, zehn warten auf den nächsten Bus. Hier **sind die Chloridionen die Sitzplätze**: Sie nehmen <InlineMath math="0{,}0200\text{ mol}" /> Silberionen in den Niederschlag mit, und der Rest bleibt für das Kupfer im Filtrat.
+
+> Eine Fällungsenthalpie gilt pro Mol tatsächlich gebildetem Niederschlag, also teilst du die Wärme durch das Ion, das ausgegangen ist, nie durch das Ion im Überschuss.
+
+## Welches Ion den Niederschlag bestimmt
+
+Silber- und Chloridionen reagieren eins zu eins. **Das Chlorid ist die kleinere Menge**, also legt es das Silberchlorid mit <InlineMath math="M_r=143{,}5" /> fest:
 
 <BlockMath math="\begin{aligned}
-\text{I}:\ n(\text{Cu}^{2+})&=\frac{50}{1000}\times0{,}20=0{,}010\text{ mol},\ Q=50\times4{,}2\times10{,}0=2100\text{ J}\\
-\text{II}:\ n(\text{Cu}^{2+})&=\frac{100}{1000}\times0{,}40=0{,}040\text{ mol},\ n(\text{Zn})=\frac{0{,}65}{65}=0{,}010\text{ mol}\\
-Q_{\text{II}}&=0{,}010\times210{.}000=2100\text{ J}\\
-\Delta\theta_{\text{II}}&=\frac{2100}{100\times4{,}2}=5{,}0^\circ\text{C}
+n(\text{Ag}^+)&=0{,}500\times\frac{50{,}0}{1000}=0{,}0250\text{ mol}\\
+n(\text{Cl}^-)&=0{,}400\times\frac{50{,}0}{1000}=0{,}0200\text{ mol}\\
+m(\text{AgCl})&=0{,}0200\times143{,}5=2{,}87\text{ g}
 \end{aligned}" />
 
-Das Diagramm zeigt den Anstieg, den jede Lesart von Versuch II ergäbe. Nur die letzte nutzt das Zink und die Lösung, die wirklich da sind.
+## Wärme pro Mol Niederschlag
 
-<Chart
-  title={<>Temperaturanstieg für jede Lesart von Versuch II</>}
-  description={<>Zink im Überschuss mit <InlineMath math="50\text{ g}" /> Lösung ergibt <InlineMath math="40^\circ\text{C}" />, Zink im Überschuss mit <InlineMath math="100\text{ g}" /> ergibt <InlineMath math="20^\circ\text{C}" />, Zink begrenzend mit <InlineMath math="50\text{ g}" /> ergibt <InlineMath math="10^\circ\text{C}" />, und Zink begrenzend mit <InlineMath math="100\text{ g}" /> ergibt <InlineMath math="5^\circ\text{C}" />, der echte Fall.</>}
-  bars="apart"
-  categories={["Zink im Überschuss, 50 g", "Zink im Überschuss, 100 g", "Zink begrenzend, 50 g", "Zink begrenzend, 100 g"]}
-  series={[
-    { label: "Temperaturanstieg", mark: "bar", values: [40, 20, 10, 5] },
-  ]}
-  valueLabel="Temperaturanstieg (°C)"
+Die <InlineMath math="100\text{ g}" /> Mischung erwärmten sich um <InlineMath math="3{,}12^\circ\text{C}" />. **Teil durch die <InlineMath math="0{,}0200\text{ mol}" />, die tatsächlich ausgefallen sind**:
+
+<BlockMath math="\begin{aligned}
+Q&=100\times4{,}2\times3{,}12=1310\text{ J}=1{,}31\text{ kJ}\\
+\Delta H&=-\frac{1{,}31}{0{,}0200}=-65{,}5\text{ kJ mol}^{-1}
+\end{aligned}" />
+
+## Kupfer trifft das restliche Silber im Filtrat
+
+Schick im Labor unten <InlineMath math="0{,}00500\text{ mol}" /> Elektronen durch die Zelle aus Kupfer und Silber. Sie führt denselben Austausch aus wie das Kupferpulver im Filtrat.
+
+<ChemicalCellLab
+  title={<>Kupfer gibt Elektronen an Silberionen ab</>}
+  description={<>Kupfer in Kupfer(II)-Ionenlösung und Silber in Silberionenlösung, verbunden durch eine Salzbrücke. Jedes Kupferatom, das sich löst, schickt zwei Elektronen hinüber, genug für zwei Silberatome.</>}
+  metals={["copper", "silver"]}
+  electrons={0.005}
+  showProducts
+  labels={{
+    atNegative: <>Am Minuspol</>,
+    atPositive: <>Am Pluspol</>,
+    electrons: <>Geflossene Elektronen</>,
+    halfCells: <>Halbzellen</>,
+    view: "Galvanische Zelle aus Kupfer und Silber",
+    voltage: <>Zellspannung</>,
+    voltmeter: "V",
+  }}
 />
 
-Die Temperatur steigt also um <InlineMath math="5^\circ\text{C}" />.
+Das Labor zeigt, dass jedes Kupferatom zwei Elektronen abgibt und **jedes Silberion nur eines aufnimmt**. Die <InlineMath math="0{,}00500\text{ mol}" /> Silberionen im Filtrat scheiden also gleich viele Silberatome ab, während sich nur halb so viel Kupfer löst:
 
-# Warum die anderen Antworten falsch sind
+<BlockMath math="\begin{aligned}
+n(\text{Ag}^+)_{\text{Rest}}&=0{,}0250-0{,}0200=0{,}00500\text{ mol}\\
+m(\text{Ag})&=0{,}00500\times108=0{,}540\text{ g}
+\end{aligned}" />
 
-- <InlineMath math="20^\circ\text{C}" /> lässt alle <InlineMath math="0{,}040\text{ mol}" /> Kupfer(II)-Ionen reagieren, als wäre Zink noch im Überschuss. **Hier sind <InlineMath math="0{,}65\text{ g}" /> Zink nur <InlineMath math="0{,}010\text{ mol}" />**.
-- <InlineMath math="40^\circ\text{C}" /> macht denselben Fehler und rechnet außerdem weiter mit <InlineMath math="50\text{ g}" /> Lösung, obwohl es jetzt <InlineMath math="100\text{ g}" /> sind.
-- <InlineMath math="10^\circ\text{C}" /> erkennt, dass das Zink die Wärme auf <InlineMath math="2100\text{ J}" /> begrenzt, verteilt sie aber auf <InlineMath math="50\text{ g}" /> statt auf <InlineMath math="100\text{ g}" />.
+## Wo sich das restliche Silber versteckt
+
+- <InlineMath math="3{,}59\text{ g}" /> mit <InlineMath math="-52{,}4\text{ kJ mol}^{-1}" /> und <InlineMath math="0\text{ g}" /> fällt jedes Silberion aus, wofür **mehr Chlorid nötig wäre, als hineingegossen wurde**.
+- <InlineMath math="0{,}270\text{ g}" /> Silber wendet das Verhältnis zwei zu eins verkehrt herum an und gibt dem Silber die Stoffmenge des Kupfers.
+- <InlineMath math="-1{,}31\text{ kJ mol}^{-1}" /> hört vor der Division durch die Stoffmenge auf und ist damit eine Wärme in Kilojoule mit falscher Einheit.
+
+# Antwort
+
+Beim Mischen entstehen **<InlineMath math="2{,}87\text{ g}" /> Silberchlorid**, die Fällungsenthalpie beträgt **<InlineMath math="-65{,}5\text{ kJ mol}^{-1}" />**, und das Kupfer verdrängt **<InlineMath math="0{,}540\text{ g}" /> Silber**.

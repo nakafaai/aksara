@@ -1,5 +1,5 @@
 import { Array as Arr, Schema } from "effect";
-
+import type { PlanePoint } from "#contracts/math/base";
 import {
   ArcStartDegreesSchema,
   ArcSweepDegreesSchema,
@@ -8,13 +8,14 @@ import {
   MathAxisRangeSchema,
   MathViewPaddingSchema,
   mathVisualIdentityIssues,
-  type PlanePoint,
   PlanePointSchema,
   PositiveMeasureSchema,
   samePlanePoint,
 } from "#contracts/math/base";
+import { strictBoundaryIssues } from "#contracts/math/boundary";
 import { planeBoundsIssues } from "#contracts/math/bounds";
 import { PlaneCurveObjectSchemas } from "#contracts/math/curve";
+import { inventedEdgeIssues } from "#contracts/math/edge";
 import {
   FormulaParameterSchema,
   FormulaReadoutSchema,
@@ -26,6 +27,7 @@ import {
   planeFormulaFields,
 } from "#contracts/math/formula/scope";
 import { sliderFormulaIssues } from "#contracts/math/formula/slider";
+import { graphAsParametricIssues } from "#contracts/math/graph";
 import {
   MATH_LINE_MESSAGE,
   MATH_POLYLINE_MESSAGE,
@@ -33,9 +35,11 @@ import {
   MATH_SEGMENT_MESSAGE,
   MATH_VECTOR_MESSAGE,
   MathObjectFields,
+  MathStrokeFields,
   mathLabelAnchorFields,
 } from "#contracts/math/object";
 import { planeResolutionIssues } from "#contracts/math/resolution";
+import { figureAspectIssues } from "#contracts/math/shape";
 
 /** Checks a plane polygon has non-zero signed area. */
 function hasPlaneArea(
@@ -102,6 +106,7 @@ const PlaneShapeSchema = Schema.TupleWithRest(
 
 const PlaneLineObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   kind: Schema.Literal("line"),
   through: Schema.Tuple([PlanePointSchema, PlanePointSchema]),
 }).pipe(
@@ -114,6 +119,7 @@ const PlaneLineObjectSchema = Schema.Struct({
 
 const PlaneRayObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   from: PlanePointSchema,
   kind: Schema.Literal("ray"),
   through: PlanePointSchema,
@@ -127,6 +133,7 @@ const PlaneRayObjectSchema = Schema.Struct({
 
 const PlaneSegmentObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   from: PlanePointSchema,
   kind: Schema.Literal("segment"),
   to: PlanePointSchema,
@@ -157,6 +164,7 @@ const PlaneVectorObjectSchema = Schema.Struct({
 
 const PlanePolylineObjectSchema = Schema.Struct({
   ...MathObjectFields,
+  ...MathStrokeFields,
   kind: Schema.Literal("polyline"),
   vertices: PlanePathSchema,
 }).pipe(
@@ -251,20 +259,19 @@ export type PlaneMathView = typeof PlaneMathViewSchema.Type;
  * One coordinate anchor resolved against a separate rich-label map. Its
  * position is exact, or placed by formulas of the sliders so it follows them.
  */
-export const PlaneLabelAnchorSchema = Schema.Struct(
-  mathLabelAnchorFields(
-    Schema.Union([PlanePointSchema, PlaneFormulaPointSchema])
-  )
-);
+export const PlaneLabelAnchorSchema = Schema.Union([
+  PlanePointSchema,
+  PlaneFormulaPointSchema,
+]).pipe(mathLabelAnchorFields, Schema.Struct);
 export type PlaneLabelAnchor = typeof PlaneLabelAnchorSchema.Type;
 
 /** Complete stable plane visual before rich labels are attached. */
 export const PlaneMathVisualSchema = Schema.Struct({
   frame: PlaneMathFrameSchema,
-  labels: Schema.optionalKey(Schema.Array(PlaneLabelAnchorSchema)),
+  labels: PlaneLabelAnchorSchema.pipe(Schema.Array, Schema.optionalKey),
   objects: Schema.NonEmptyArray(PlaneMathObjectSchema),
-  parameters: Schema.optionalKey(Schema.Array(FormulaParameterSchema)),
-  readouts: Schema.optionalKey(Schema.Array(FormulaReadoutSchema)),
+  parameters: FormulaParameterSchema.pipe(Schema.Array, Schema.optionalKey),
+  readouts: FormulaReadoutSchema.pipe(Schema.Array, Schema.optionalKey),
   space: Schema.Literal("plane"),
   view: PlaneMathViewSchema,
 }).pipe(
@@ -288,6 +295,10 @@ export const PlaneMathVisualSchema = Schema.Struct({
           parameterScope(parameters)
         ),
         ...planeResolutionIssues(frame, objects, labels, view),
+        ...strictBoundaryIssues(objects),
+        ...graphAsParametricIssues(objects),
+        ...inventedEdgeIssues(frame, objects),
+        ...figureAspectIssues(frame, objects, view),
       ]
     )
   )

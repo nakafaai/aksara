@@ -1,15 +1,32 @@
+# Gegeben
+
+Es gibt **<InlineMath math="5" /> verschiedene Bücher**, darunter ein Wörterbuch und einen Atlas, die vollständig an Ani, Budi und Cici verteilt werden. Zwei Bedingungen gelten gleichzeitig.
+
+- **Jede Person bekommt mindestens ein Buch**.
+- **Wörterbuch und Atlas dürfen nicht an dieselbe Person gehen**.
+
+# Gesucht
+
+Die Anzahl der Möglichkeiten, die fünf Bücher so zu verteilen, dass beide Bedingungen erfüllt sind.
+
+# Lösung
+
+> Die verbotenen Verteilungen zählst du, indem du Wörterbuch und Atlas als ein Paket behandelst. Auch dieses Paket muss die Regel erfüllen, dass jede Person etwas bekommt.
+
 Es gibt zwei Bedingungen: Jede Person bekommt etwas, und das Wörterbuch bleibt vom Atlas getrennt. Sauber geht es so: **Zähle alle Verteilungen, die die erste Bedingung erfüllen, und ziehe die ab, die die zweite verletzen**. Beide Zählungen verwenden das Prinzip von Inklusion und Exklusion.
 
-# Alle fairen Verteilungen
+## Alle fairen Verteilungen
 
-Ohne jede Bedingung kann jedes Buch an eine der <InlineMath math="3" /> Personen gehen, also gibt es <InlineMath math="3^5=243" /> Möglichkeiten. Davon streichst du die Verteilungen, bei denen jemand leer ausgeht. Es gibt <InlineMath math="2^5" /> Verteilungen, bei denen eine bestimmte Person leer ausgeht, und <InlineMath math="3" /> Möglichkeiten für diese Person. Verteilungen, bei denen zwei Personen leer ausgehen, wurden dabei doppelt gestrichen, also **zählst du sie einmal wieder dazu**.
+Ohne jede Bedingung kann jedes Buch an eine der <InlineMath math="3" /> Personen gehen, also gibt es <InlineMath math="3^5=243" /> Möglichkeiten.
+
+Davon streichst du die Verteilungen, bei denen jemand leer ausgeht. Es gibt <InlineMath math="2^5" /> Verteilungen, bei denen eine bestimmte Person leer ausgeht, und <InlineMath math="3" /> Möglichkeiten für diese Person. Verteilungen, bei denen zwei Personen leer ausgehen, wurden dabei doppelt gestrichen, also **zählst du sie einmal wieder dazu**.
 
 <BlockMath math="\begin{aligned}
 3^5-3\cdot2^5+3\cdot1^5 &= 243-96+3 \\
 &= 150
 \end{aligned}" />
 
-# Verteilungen mit Wörterbuch und Atlas zusammen
+## Verteilungen mit Wörterbuch und Atlas zusammen
 
 Gehen Wörterbuch und Atlas an dieselbe Person, **betrachtest du die beiden als ein Paket**. Dann gibt es <InlineMath math="4" /> verschiedene Dinge, das Paket und die anderen <InlineMath math="3" /> Bücher, die so verteilt werden, dass jede Person etwas bekommt.
 
@@ -18,7 +35,7 @@ Gehen Wörterbuch und Atlas an dieselbe Person, **betrachtest du die beiden als 
 &= 36
 \end{aligned}" />
 
-# Die verbotenen Verteilungen abziehen
+## Die verbotenen Verteilungen abziehen
 
 Gesucht sind die fairen Verteilungen, bei denen Wörterbuch und Atlas nicht zusammen landen.
 
@@ -35,6 +52,8 @@ Das Diagramm stellt alle Zählungen nacheinander dar. Von <InlineMath math="243"
   valueLabel="Anzahl der Möglichkeiten"
 />
 
+Beachte, dass der dritte und der vierte Balken zusammen genau so hoch sind wie der zweite. Die fairen Verteilungen zerfallen sauber in solche, die Wörterbuch und Atlas zusammenlegen, und solche, die sie trennen. Die Subtraktion <InlineMath math="150-36" /> lässt also nichts weg und zählt nichts doppelt.
+
 Prüfe das auf direktem Weg. Für das Wörterbuch gibt es <InlineMath math="3" /> mögliche Empfänger, für den Atlas <InlineMath math="2" />, zusammen <InlineMath math="6" /> Möglichkeiten. Die drei übrigen Bücher sind frei, solange **die dritte Person, die noch nichts hat, mindestens ein Buch bekommt**.
 
 <BlockMath math="\begin{aligned}
@@ -44,7 +63,7 @@ Prüfe das auf direktem Weg. Für das Wörterbuch gibt es <InlineMath math="3" /
 
 Beide Wege liefern dasselbe Ergebnis.
 
-# Warum die anderen Antworten nicht passen
+## Warum die anderen Antworten nicht passen
 
 Jede falsche Antwort **übergeht eine Bedingung** oder zählt den falschen Teil.
 
@@ -53,4 +72,6 @@ Jede falsche Antwort **übergeht eine Bedingung** oder zählt den falschen Teil.
 - <InlineMath math="150" /> sorgt dafür, dass jede Person etwas bekommt, vergisst aber die Bedingung für Wörterbuch und Atlas.
 - <InlineMath math="36" /> ist die Anzahl der verbotenen Verteilungen, also derjenigen mit Wörterbuch und Atlas bei derselben Person.
 
-Es gibt also <InlineMath math="114" /> Möglichkeiten, die Bücher zu verteilen.
+# Antwort
+
+**Es gibt <InlineMath math="114" /> Möglichkeiten, die fünf Bücher so zu verteilen, dass jede Person etwas bekommt und Wörterbuch und Atlas getrennt bleiben**.

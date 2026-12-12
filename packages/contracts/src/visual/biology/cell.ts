@@ -1,6 +1,6 @@
 import { Schema } from "effect";
-
-import { cardFields, type RichSlot, TextSchema } from "#contracts/visual/card";
+import type { RichSlot } from "#contracts/visual/card";
+import { cardFields, TextSchema } from "#contracts/visual/card";
 import { figure } from "#contracts/visual/entry";
 
 /** The facts the cell cutaway lab gives for one kind of cell. */
@@ -28,10 +28,10 @@ function cellCutawayLab<E>(rich: RichSlot<E>) {
         }),
         choose: TextSchema,
         facts: Schema.Struct({
-          animal: Schema.optionalKey(cellFacts(rich)),
-          bacterium: Schema.optionalKey(cellFacts(rich)),
-          plant: Schema.optionalKey(cellFacts(rich)),
-          yeast: Schema.optionalKey(cellFacts(rich)),
+          animal: rich.pipe(cellFacts, Schema.optionalKey),
+          bacterium: rich.pipe(cellFacts, Schema.optionalKey),
+          plant: rich.pipe(cellFacts, Schema.optionalKey),
+          yeast: rich.pipe(cellFacts, Schema.optionalKey),
         }),
         minutes: Schema.optionalKey(TextSchema),
         nucleus: rich,

@@ -1,6 +1,18 @@
-You know the final bill and have to work backwards to the total distance. The plan: for each package, find the distance that gives exactly <InlineMath math="\text{Rp}1{,}850{,}000" />. Then **throw out any candidate that isn't the cheapest package** for its distance, because Mr. Bima picked the cheapest one.
+# Given
 
-# The day charge after the discount
+Mr. Bima rents a car for **<InlineMath math="5" /> days** and pays **<InlineMath math="\text{Rp}1{,}850{,}000" />** after selecting the cheapest package for his whole-kilometre total distance. Because the rental reaches <InlineMath math="5" /> days, a **<InlineMath math="20\%" /> discount applies only to the daily rate** of every package, while distance fees stay undiscounted.
+
+# Asked
+
+The total distance in kilometres that Mr. Bima drove.
+
+# Solution
+
+> Matching the final bill is only half the test, because every candidate distance must still pass a second check showing that no rival package costs less there.
+
+Working backward from the final payment, find the distance that gives <InlineMath math="\text{Rp}1{,}850{,}000" /> under each package, then **reject any candidate beaten by a cheaper package**.
+
+## The day charge after the discount
 
 A <InlineMath math="5" />-day rental gets the <InlineMath math="20\%" /> discount, but **the discount only applies to the day rate**. The day charge of each package is:
 
@@ -12,7 +24,7 @@ A <InlineMath math="5" />-day rental gets the <InlineMath math="20\%" /> discoun
 
 Package C always costs <InlineMath math="\text{Rp}2{,}000{,}000" />, so it can't produce <InlineMath math="\text{Rp}1{,}850{,}000" />.
 
-# Finding candidate distances for Packages A and B
+## Finding candidate distances for Packages A and B
 
 For Package A, whatever is left of the bill after the day charge is the distance charge, at <InlineMath math="\text{Rp}1{,}500" /> per kilometre:
 
@@ -32,7 +44,7 @@ x &= 750+150=900
 
 That leaves two candidates: <InlineMath math="700\text{ km}" /> with Package A, or <InlineMath math="900\text{ km}" /> with Package B.
 
-# Throwing out the candidate that isn't cheapest
+## Ruling out the more expensive candidate
 
 Test <InlineMath math="700\text{ km}" />. That distance is still inside Package B's allowance, so Package B would cost only <InlineMath math="\text{Rp}1{,}400{,}000" />. That's **cheaper than Package A**, so Mr. Bima can't have chosen Package A for this distance.
 
@@ -61,13 +73,22 @@ The chart below draws the cost of all three packages for a <InlineMath math="5" 
   valueLabel="Cost (rupiah)"
 />
 
-# Why the other options are wrong
+On the graph, the <InlineMath math="\text{Rp}1{,}850{,}000" /> bill line meets Package A at <InlineMath math="700\text{ km}" />, yet Package B sits far below it at <InlineMath math="\text{Rp}1{,}400{,}000" />. Only at <InlineMath math="900\text{ km}" /> does the crossing on Package B sit beneath every competing line.
+
+## Why the other options are wrong
 
 Each wrong option comes from **one step skipped** in the chain above.
 
 - <InlineMath math="150\text{ km}" /> comes from counting the excess from zero, <InlineMath math="450{,}000\div3{,}000=150" />, without adding the <InlineMath math="750\text{ km}" /> allowance.
 - <InlineMath math="700\text{ km}" /> is the Package A candidate that never got tested. For that distance Package B is cheaper.
-- <InlineMath math="875\text{ km}" /> comes from applying the discount to the whole Package A bill: <InlineMath math="0.8(1{,}000{,}000+1{,}500x)=1{,}850{,}000" />.
-- <InlineMath math="1{,}050\text{ km}" /> comes from charging Package B's excess at <InlineMath math="\text{Rp}1{,}500" /> per kilometre: <InlineMath math="750+450{,}000\div1{,}500=1{,}050" />.
+- <InlineMath math="875\text{ km}" /> comes from discounting the entire Package A bill, including distance fees:
 
-So Mr. Bima drove a total of <InlineMath math="900\text{ km}" /> with Package B.
+  <BlockMath math="0.8(1{,}000{,}000+1{,}500x)=1{,}850{,}000" />
+
+- <InlineMath math="1{,}050\text{ km}" /> comes from charging Package B's excess distance at <InlineMath math="\text{Rp}1{,}500" /> per kilometre instead of <InlineMath math="\text{Rp}3{,}000" />:
+
+  <BlockMath math="750+450{,}000\div1{,}500=1{,}050" />
+
+# Answer
+
+Mr. Bima drove a total distance of **<InlineMath math="900\text{ km}" /> using Package B**.

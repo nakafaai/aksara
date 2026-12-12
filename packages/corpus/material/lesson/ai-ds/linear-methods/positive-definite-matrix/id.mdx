@@ -25,13 +25,17 @@ Versi kompleks menggunakan matriks Hermitian dan <InlineMath math="q(x)=x^HAx" /
 
 Untuk empat kelas definit atau semidefinit, pertidaksamaan harus berlaku bagi **setiap vektor tak nol**. Indefinit berarti ada vektor yang menghasilkan nilai positif dan ada vektor lain yang menghasilkan nilai negatif.
 
-**Kesimetrian** merupakan bagian dari definisi yang lazim. Untuk matriks real tak simetris,
+**Kesimetrian** adalah bagian dari definisi yang lazim. Untuk matriks real tak simetris,
 
 <BlockMath math="x^TAx=x^T\left(\frac{A+A^T}{2}\right)x" />
 
 Identitas ini menunjukkan bahwa bentuk kuadrat hanya bergantung pada bagian simetris matriks <InlineMath math="A" />.
 
-Bentuk kuadrat <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> milik <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" /> dengan nilai eigen <InlineMath math="1\pm b" />. Bentuk itu positif definit tepat saat <InlineMath math="|b|<1" />, dan himpunan level <InlineMath math="q=1" /> berupa elips. Pada <InlineMath math="|b|=1" /> elips itu merosot menjadi dua garis, dan setelahnya terbuka menjadi hiperbola.
+Perhatikan keluarga dua variabel yang dikendalikan oleh parameter luar diagonal <InlineMath math="b" />:
+
+<BlockMath math="A = \begin{pmatrix} 1 & b \\ b & 1 \end{pmatrix}, \qquad q(x) = x_1^2 + 2bx_1x_2 + x_2^2" />
+
+Nilai eigennya adalah <InlineMath math="1\pm b" />, sehingga bentuk ini positif definit tepat saat <InlineMath math="|b|<1" /> dan himpunan level <InlineMath math="q=1" /> berupa elips. Pada <InlineMath math="|b|=1" /> elips ini merosot menjadi dua garis, dan setelahnya terbuka menjadi hiperbola.
 
 <MathVisual
   title={<>Himpunan level <InlineMath math="q(x)=1" /> untuk <InlineMath math="A=\begin{pmatrix}1&b\\b&1\end{pmatrix}" /></>}
@@ -56,13 +60,15 @@ Bentuk kuadrat <InlineMath math="q(x)=x_1^2+2bx_1x_2+x_2^2" /> milik <InlineMath
   }}
 />
 
+Geser <InlineMath math="b" /> melewati <InlineMath math="1" /> atau <InlineMath math="-1" /> dan lihat nilai determinan melintasi nol tepat saat elips ungu tertutup terbelah terbuka menjadi hiperbola. Perubahan bentuk itulah batas hilangnya sifat positif definit.
+
 ## Kriteria Spektral
 
 Teorema spektral menulis matriks simetris real sebagai
 
 <BlockMath math="A=Q\Lambda Q^T" />
 
-Dalam dekomposisi ini, <InlineMath math="Q" /> ortogonal dan <InlineMath math="\Lambda=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)" /> diagonal real. Substitusi <InlineMath math="y=Q^Tx" /> memberikan
+Dalam dekomposisi ini, <InlineMath math="Q" /> ortogonal dan <InlineMath math="\Lambda" /> memuat nilai eigen real <InlineMath math="\lambda_1,\ldots,\lambda_n" /> pada diagonalnya. Substitusi <InlineMath math="y=Q^Tx" /> memberikan
 
 <BlockMath math="x^TAx=\sum_{i=1}^n\lambda_i y_i^2" />
 
@@ -78,7 +84,9 @@ Setiap entri diagonal matriks positif definit bernilai positif karena
 
 Sebuah matriks dapat memiliki entri diagonal positif tetapi tetap tidak positif definit karena **suku silang** juga memengaruhi <InlineMath math="x^TAx" />.
 
-## Geometri Elipsoid
+> Entri diagonal positif saja tidak pernah menjamin sifat positif definit. Suku silang besar di luar diagonal tetap bisa mendorong <InlineMath math="x^TAx" /> ke bawah nol, jadi selalu periksa semua nilai eigen, minor utama terdepan, atau keberhasilan Cholesky.
+
+### Geometri Elipsoid
 
 Jika <InlineMath math="A" /> positif definit, maka
 
@@ -91,9 +99,12 @@ Himpunan <InlineMath math="E" /> adalah elipsoid yang berpusat di titik asal. Da
 Persamaan ini menunjukkan bahwa **sumbu utama elipsoid** mengikuti arah vektor eigen dari <InlineMath math="A" />. Panjang semisumbu ke-<InlineMath math="i" /> adalah <InlineMath math="1/\sqrt{\lambda_i}" />. Nilai eigen yang lebih kecil menghasilkan semisumbu yang lebih panjang, sedangkan nilai eigen yang lebih besar menghasilkan semisumbu yang lebih pendek.
 
 
-Untuk <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" />, ketiga nilai eigen memberikan panjang semisumbu <InlineMath math="1,2,3" />. Putar model untuk membandingkan ketiga arah. Kurva-kurva pada model adalah penampang elipsoid yang sama.
+Ambil matriks diagonal berikut yang ketiga nilai eigennya memberi panjang semisumbu <InlineMath math="1,2,3" />. Putar model untuk membandingkan ketiga arah pada elipsoid yang sama:
 
+<MathContainer>
+<BlockMath math="A = \operatorname{diag}\!\left(1, \frac{1}{4}, \frac{1}{9}\right)" />
 <BlockMath math="x^2+\frac{y^2}{4}+\frac{z^2}{9}=1" />
+</MathContainer>
 
 <MathVisual
   title={<>Elipsoid <InlineMath math="x^2+\tfrac{y^2}4+\tfrac{z^2}9=1" /></>}
@@ -111,7 +122,9 @@ Untuk <InlineMath math="A=\operatorname{diag}(1,1/4,1/9)" />, ketiga nilai eigen
   }}
 />
 
-## Uji Minor Utama
+Putar permukaan 3D untuk membandingkan semisumbu ungu, oranye, dan magenta yang panjangnya <InlineMath math="1" />, <InlineMath math="2" />, dan <InlineMath math="3" />. Karena tiap panjang bernilai <InlineMath math="1/\sqrt{\lambda_i}" />, nilai eigen terkecil <InlineMath math="\tfrac19" /> menghasilkan sumbu terpanjang.
+
+### Uji Minor Utama
 
 Misalkan <InlineMath math="A_k" /> adalah blok kiri atas berukuran <InlineMath math="k\times k" /> dari matriks simetris real atau Hermitian kompleks. Kriteria Sylvester menyatakan
 
@@ -121,7 +134,7 @@ Matriks <InlineMath math="A" /> definit positif jika dan hanya jika setiap deter
 
 Uji minor utama terdepan ini tidak dapat diperluas hanya dengan mengganti <InlineMath math=">" /> menjadi <InlineMath math="\ge" />. Positif semidefinit mengharuskan **semua minor utama** bernilai tak negatif. Memeriksa minor utama terdepan saja belum cukup.
 
-## Pemeriksaan Matriks Dua Kali Dua
+### Pemeriksaan Matriks Dua Kali Dua
 
 Perhatikan
 
@@ -158,9 +171,9 @@ Dalam faktorisasi ini, <InlineMath math="L" /> adalah matriks segitiga bawah den
 
 <BlockMath math="\begin{aligned} &amp;x^TAx=x^TLL^Tx=\|L^Tx\|_2^2>0 \\ &amp;(x\ne0) \end{aligned}" />
 
-Untuk setiap matriks positif definit, algoritma Cholesky akan selesai tanpa menemukan pivot nol atau negatif. Untuk matriks simetris dalam aritmetika eksak, algoritma Cholesky berhasil tepat ketika matriks tersebut positif definit. Setelah memperoleh <InlineMath math="A=LL^T" />, selesaikan <InlineMath math="Ly=b" /> lalu <InlineMath math="L^Tx=y" />.
+Untuk setiap matriks positif definit, algoritma Cholesky akan selesai tanpa menemukan pivot nol atau negatif. Untuk matriks simetris dalam aritmetika eksak, algoritma Cholesky berhasil tepat ketika matriks itu positif definit. Setelah memperoleh <InlineMath math="A=LL^T" />, selesaikan <InlineMath math="Ly=b" /> lalu <InlineMath math="L^Tx=y" />.
 
-## Hasil Kali dengan Baris dan Kolom yang Ditukar
+### Hasil Kali dengan Baris dan Kolom yang Ditukar
 
 Untuk setiap matriks real <InlineMath math="M\in\mathbb{R}^{m\times n}" />,
 
@@ -172,9 +185,9 @@ Persamaan ini menunjukkan bahwa <InlineMath math="M^TM" /> selalu positif semide
 
 Kita tidak perlu menetapkan <InlineMath math="m\ge n" /> untuk menyimpulkan bahwa <InlineMath math="M^{\mathsf T}M" /> positif semidefinit. Syarat <InlineMath math="m\ge n" /> baru mengikuti ketika <InlineMath math="M" /> memiliki peringkat kolom penuh.
 
-Secara lebih umum, matriks Gram <InlineMath math="G_{ij}=\langle v_i,v_j\rangle" /> positif semidefinit dan menjadi positif definit tepat ketika vektor-vektor <InlineMath math="v_i" /> **saling bebas linear**.
+Secara lebih umum, matriks Gram <InlineMath math="G" /> dengan entri <InlineMath math="\langle v_i,v_j\rangle" /> positif semidefinit dan menjadi positif definit tepat ketika vektor-vektor <InlineMath math="v_i" /> **saling bebas linear**.
 
-## Peminimum Unik pada Fungsi Kuadrat
+### Peminimum Unik pada Fungsi Kuadrat
 
 Perhatikan fungsi objektif kuadrat
 
@@ -197,7 +210,14 @@ Kesulitan komputasi juga bergantung pada bilangan kondisi, yaitu rasio nilai eig
 
 Bilangan kondisi yang besar menghasilkan kontur fungsi objektif yang memanjang. Algoritma numerik kemudian dapat berjalan lambat atau peka terhadap galat pembulatan.
 
-Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dan <InlineMath math="b=(1,1)" />, fungsi objektif <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx=x_1^2+x_1x_2+x_2^2-x_1-x_2" /> punya peminimum tunggal <InlineMath math="x^*=A^{-1}b=(\tfrac13,\tfrac13)" />, dengan <InlineMath math="f(x^*)=-\tfrac13" />. Setiap himpunan level di sekitarnya berupa elips tertutup, karena <InlineMath math="A" /> positif definit.
+Ambil <InlineMath math="b=(1,1)" /> dan matriks positif definit <InlineMath math="A" /> berikut beserta fungsi objektif kuadrat dan peminimum tunggalnya:
+
+<MathContainer>
+<BlockMath math="A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}, \qquad f(x) = x_1^2 + x_1x_2 + x_2^2 - x_1 - x_2" />
+<BlockMath math="x^* = A^{-1}b = \left(\frac{1}{3}, \frac{1}{3}\right), \qquad f(x^*) = -\frac{1}{3}" />
+</MathContainer>
+
+Setiap himpunan level di sekitar <InlineMath math="x^*" /> berupa elips tertutup karena <InlineMath math="A" /> positif definit.
 
 <MathVisual
   title={<>Himpunan level <InlineMath math="f(x)=\tfrac12x^TAx-b^Tx" /></>}
@@ -220,6 +240,8 @@ Untuk <InlineMath math="A=\begin{pmatrix}2&1\\1&2\end{pmatrix}" /> dan <InlineMa
     "minimum": <InlineMath math="x^*" />,
   }}
 />
+
+Amati bagaimana elips hijau toska, ungu, dan oranye bersarang rapat mengelilingi titik magenta <InlineMath math="x^*" /> tanpa membuka ke tak hingga. Kontur tertutup inilah yang menjelaskan secara visual mengapa Hessian positif definit menjamin satu minimum global unik.
 
 ## Pergeseran Spektral dan Invers
 

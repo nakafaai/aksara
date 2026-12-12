@@ -1,6 +1,20 @@
-Gesucht ist die erste Rate, nach der Anis gesamte Zinsen **größer als**, nicht nur gleich, die Zinsen eines ganzen Jahres bei Rencana Tetap sind. Bestimm diese Grenze aus Rencana Tetap, schreib die monatlichen Zinsen von Rencana Menurun auf und addier sie, bis die Grenze überschritten ist.
+# Gegeben
 
-# Die Gesamtzinsen von Rencana Tetap
+- **Anis Darlehen** beträgt <InlineMath math="\text{Rp}12{.}000{.}000{,}00" /> über <InlineMath math="12" /> Monate ohne vorzeitige Tilgung, mit monatlicher Tilgung von <InlineMath math="\tfrac{1}{12}" /> des ursprünglichen Darlehens.
+- **Rencana Tetap** berechnet jeden Monat <InlineMath math="1\%" /> des ursprünglichen Darlehens über alle <InlineMath math="12" /> Monate.
+- **Rencana Menurun** berechnet <InlineMath math="2\%" /> der Restschuld vor Zahlung der jeweiligen Monatsrate.
+
+# Gesucht
+
+Nach welcher Monatsrate übersteigen Anis bisher gezahlte Zinsen bei Rencana Menurun erstmals die Jahreszinsen von Rencana Tetap?
+
+# Lösung
+
+> Die Monatszinsen von Rencana Menurun starten doppelt so hoch wie bei Rencana Tetap und fallen stetig, sodass die Summe im neunten Monat erst gleichzieht und sie danach übertrifft.
+
+Bestimm die erste Rate, nach der Anis gesamte Zinsen **größer als**, nicht nur gleich, die Zinsen eines ganzen Jahres bei Rencana Tetap sind. Berechne diese Grenze aus Rencana Tetap, schreib die monatlichen Zinsen von Rencana Menurun auf und addier sie, bis die Grenze überschritten ist.
+
+## Die Gesamtzinsen von Rencana Tetap
 
 Rencana Tetap verlangt immer <InlineMath math="1\%" /> des ursprünglichen Darlehens, also sind **die Zinsen jeden Monat gleich**.
 
@@ -9,15 +23,18 @@ Rencana Tetap verlangt immer <InlineMath math="1\%" /> des ursprünglichen Darle
 12\cdot 120{.}000&=1{.}440{.}000
 \end{aligned}" />
 
-# Die monatlichen Zinsen von Rencana Menurun
+## Die monatlichen Zinsen von Rencana Menurun
 
-Die Tilgung beträgt jeden Monat <InlineMath math="12{.}000{.}000 : 12=1{.}000{.}000" />. Bevor die Rate von Monat <InlineMath math="k" /> bezahlt wird, sind schon <InlineMath math="k-1" /> Tilgungen bezahlt, die Restschuld beträgt also <InlineMath math="13-k" /> Millionen Rupiah. **Die Zinsen werden auf den Rest vor der Zahlung berechnet**, im ersten Monat also auf <InlineMath math="12" /> Millionen.
+Die Tilgung beträgt jeden Monat <InlineMath math="1{.}000{.}000" /> Rupiah. Bevor die Rate von Monat <InlineMath math="k" /> bezahlt wird, sind schon <InlineMath math="k-1" /> Tilgungen bezahlt, die Restschuld beträgt also <InlineMath math="13-k" /> Millionen Rupiah. **Die Zinsen werden auf den Rest vor der Zahlung berechnet**, im ersten Monat also auf <InlineMath math="12" /> Millionen.
 
-<BlockMath math="\text{Zinsen in Monat }k=2\%\cdot (13-k)\cdot 1{.}000{.}000=20{.}000\,(13-k)" />
+<BlockMath math="\begin{aligned}
+\text{monatliche Tilgung}&=\frac{12{.}000{.}000}{12}=1{.}000{.}000 \\
+\text{Zinsen in Monat }k&=2\%\cdot (13-k)\cdot 1{.}000{.}000=20{.}000\,(13-k)
+\end{aligned}" />
 
 Die Zinsen betragen <InlineMath math="240{.}000" />, <InlineMath math="220{.}000" />, <InlineMath math="200{.}000" /> und so weiter, jeden Monat <InlineMath math="20{.}000" /> weniger.
 
-# Die Zinsen bis zu einem bestimmten Monat
+## Die Zinsen bis zu einem bestimmten Monat
 
 Diese Beträge bilden eine arithmetische Folge, die Summe der ersten <InlineMath math="k" /> Glieder ist also **die Anzahl der Glieder mal der Mittelwert aus erstem und letztem Glied**.
 
@@ -42,15 +59,25 @@ Das Diagramm stapelt die Zinsen der Rencana Menurun Monat für Monat. **Balken <
   valueLabel="Zinsen (Rupiah)"
 />
 
-# Größer heißt nicht gleich
+Die Balken wachsen von Monat zu Monat langsamer, weil die Zinsen sinken, sodass erst die zehnte Rate die Linie von <InlineMath math="1{.}440{.}000" /> Rupiah wirklich überschreitet.
+
+## Größer heißt nicht gleich
 
 Nach der neunten Rate hat Ani genau <InlineMath math="1{.}440{.}000" /> Zinsen bezahlt, also **gleich viel, aber noch nicht mehr** als bei Rencana Tetap. Nach der zehnten Rate sind es <InlineMath math="1{.}500{.}000" />, erst jetzt ist es mehr.
 
-# Kontrolle
+## Kontrolle
 
-Addier die Monate eins bis neun direkt: <InlineMath math="240+220+200+180+160+140+120+100+80" /> Tausend Rupiah. **Diese direkte Summe** ergibt <InlineMath math="1{.}440" /> Tausend Rupiah, genau wie die Formel. Die Zinsen des zehnten Monats von <InlineMath math="60" /> Tausend bringen die Summe auf <InlineMath math="1{.}500" /> Tausend.
+Addier die Zinsen der Monate eins bis neun direkt und rechne dann die <InlineMath math="60{.}000" /> Rupiah des zehnten Monats dazu.
 
-# Die falschen Optionen
+<BlockMath math="\begin{aligned}
+S_9&=240{.}000+220{.}000+200{.}000+180{.}000+160{.}000 \\
+&\quad +140{.}000+120{.}000+100{.}000+80{.}000=1{.}440{.}000 \\
+S_{10}&=1{.}440{.}000+60{.}000=1{.}500{.}000
+\end{aligned}" />
+
+**Diese direkte Summe** stimmt genau mit der Summenformel überein.
+
+## Die falschen Optionen
 
 Jede andere Option entsteht, wenn du **eine Bedingung falsch liest**.
 
@@ -59,4 +86,6 @@ Jede andere Option entsteht, wenn du **eine Bedingung falsch liest**.
 - Der zwölfte Monat entsteht, wenn du nur die Jahressummen <InlineMath math="1{.}560{.}000" /> und <InlineMath math="1{.}440{.}000" /> vergleichst.
 - "Nie" entsteht, wenn du die Zinsen auf die Restschuld nach der Zahlung berechnest, dann betragen die Zinsen eines Jahres nur <InlineMath math="1{.}320{.}000" />.
 
-Anis Gesamtzinsen sind also erstmals nach der zehnten Rate größer.
+# Antwort
+
+**Anis gesamte Zinsen sind erstmals nach der zehnten Rate größer als die Jahreszinsen von Rencana Tetap**.

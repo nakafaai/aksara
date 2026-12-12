@@ -7,41 +7,32 @@ export const metadata = {
   subject: "Vector and Operations",
 };
 
-## A Vector Whose Endpoints Coincide
+## Coinciding Endpoints
 
-The zero vector is a vector with magnitude zero and no defined direction. Its <Highlight>initial and terminal points coincide</Highlight>, so its arrow collapses to a single point in a geometric drawing.
+The zero vector is a vector with magnitude zero and no defined direction. Its <Highlight>initial and terminal points coincide</Highlight>, so its arrow collapses to a single point in a geometric drawing. It is denoted by <InlineMath math="\vec{0}" />, the number <InlineMath math="0" /> with an arrow above it.
 
-The zero vector is denoted by <InlineMath math="\vec{0}" />, the number <InlineMath math="0" /> with an arrow above it.
-
-## Properties of Zero Vector
-
-Zero vector has several special properties that distinguish it from other vectors:
-
-1. The zero vector is the identity element for vector addition. If <InlineMath math="\vec{a}" /> is any vector, then <InlineMath math="\vec{a} + \vec{0} = \vec{a}" />
-
-2. Its magnitude is zero: <InlineMath math="|\vec{0}| = 0" />
-
-3. It **cannot be normalized** because dividing by its zero magnitude is undefined.
-
-4. Every vector space has exactly one additive identity, so its zero vector is unique.
-
-5. For every vector <InlineMath math="\vec{v}" />, <InlineMath math="\vec{0} \cdot \vec{v} = 0" />, so the zero vector satisfies the algebraic dot-product condition for orthogonality. Because it has no direction, however, it should not be described as geometrically parallel to a direction.
-
-6. Multiplying it by any real scalar still gives the zero vector: <InlineMath math="k \cdot \vec{0} = \vec{0}" />
-
-## Representation of Zero Vector
-
-**Every Cartesian component** of the zero vector equals zero, so its length is zero and it has no direction. The list below shows the coordinates in one, two, and three dimensions.
+**Every Cartesian component** of the zero vector equals zero, giving its coordinates in one, two, and three dimensions:
 
 - In <InlineMath math="1" />-dimensional space: <InlineMath math="\vec{0} = (0)" />
 - In <InlineMath math="2" />-dimensional space: <InlineMath math="\vec{0} = (0, 0)" />
 - In <InlineMath math="3" />-dimensional space: <InlineMath math="\vec{0} = (0, 0, 0)" />
 
-## Returning to the Starting Point
+> Never divide by the zero vector's magnitude or assign it an angle, because a collapsed point carries no ray to measure against an axis.
 
-One example of a zero vector in daily life is the displacement of someone who returns to their starting position. For instance:
+## Core Zero Vector Rules
 
-If Andi walks <InlineMath math="100 \text{ m}" /> east and then <InlineMath math="100 \text{ m}" /> west, his total displacement is zero. Although Andi has traveled a total distance of <InlineMath math="200 \text{ m}" />, his displacement (the difference between final and initial positions) is zero.
+The zero vector has several special properties that distinguish it from other vectors:
+
+1. The zero vector is the identity element for vector addition. If <InlineMath math="\vec{a}" /> is any vector, then <InlineMath math="\vec{a} + \vec{0} = \vec{a}" />
+2. Its magnitude is zero: <InlineMath math="|\vec{0}| = 0" />
+3. It **cannot be normalized** because dividing by its zero magnitude is undefined.
+4. Every vector space has exactly one additive identity, so its zero vector is unique.
+5. For every vector <InlineMath math="\vec{v}" />, <InlineMath math="\vec{0} \cdot \vec{v} = 0" />, so the zero vector satisfies the algebraic dot-product condition for orthogonality. Because it has no direction, however, it should not be described as geometrically parallel to a direction.
+6. Multiplying it by any real scalar still gives the zero vector: <InlineMath math="k \cdot \vec{0} = \vec{0}" />
+
+## Returning to the Start
+
+One example of a zero vector in daily life is the displacement of someone who returns to their starting position. If Andi walks <InlineMath math="100 \text{ m}" /> east and then <InlineMath math="100 \text{ m}" /> west, his total displacement is zero. Although Andi covers a total distance of <InlineMath math="200 \text{ m}" />, the difference between his final and initial positions is still zero.
 
 Take east as positive and the starting position as <InlineMath math="0\text{ m}" />. **Distance traveled increases** on the return trip, while the position returns to its starting value.
 
@@ -53,11 +44,15 @@ Take east as positive and the starting position as <InlineMath math="0\text{ m}"
 
 <BlockMath math="\Delta x=100\text{ m}+(-100\text{ m})=0\text{ m}" />
 
-Walk from <InlineMath math="A" /> to <InlineMath math="B" />, then to <InlineMath math="C" />, then back to <InlineMath math="A" />. The three displacements <InlineMath math="\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA}" /> bring you to where you started, so their sum is the zero vector <InlineMath math="\vec 0" />: no change of position at all.
+Suppose you also walk from <InlineMath math="A" /> to <InlineMath math="B" />, then to <InlineMath math="C" />, and back to <InlineMath math="A" />. Those three consecutive legs return you exactly to where you began:
+
+<BlockMath math="\overrightarrow{AB} + \overrightarrow{BC} + \overrightarrow{CA} = \vec{0}" />
+
+Look at the closed triangle below to see how three nonzero displacements still sum to zero net change in position.
 
 <MathVisual
   title={<>A closed path adds up to the zero vector</>}
-  description={<>The triangle path from A to B to C and back to A, whose three displacement vectors add up to <InlineMath math="\vec 0" />.</>}
+  description={<>The triangle path from <InlineMath math="A" /> to <InlineMath math="B" /> to <InlineMath math="C" /> and back to <InlineMath math="A" />, whose three displacement vectors add up to <InlineMath math="\vec 0" />.</>}
   labels={{
     pa: <InlineMath math="A" />,
     pb: <InlineMath math="B" />,
@@ -83,30 +78,27 @@ Walk from <InlineMath math="A" /> to <InlineMath math="B" />, then to <InlineMat
   }}
 />
 
-## Zero Vector in Vector Operations
+The green closing leg from <InlineMath math="C" /> back to <InlineMath math="A" /> cancels every horizontal and vertical step from the first two legs, bringing the net displacement back to <InlineMath math="(0, 0)" />.
 
-Adding the zero vector and subtracting the zero vector both **preserve the original vector**. Subtraction order matters: subtracting a vector from the zero vector gives that vector's opposite.
+## Arithmetic with Zero
 
-### Addition with Zero Vector
+In algebraic work, the zero vector behaves like zero among real numbers. Adding or subtracting the zero vector **preserves the original vector**, reversing the subtraction order yields the opposite vector, and a zero scalar factor collapses any vector straight to the origin.
 
-If <InlineMath math="\vec{a}" /> is any vector, then:
+### Adding and Canceling
 
-<BlockMath math="\vec{a} + \vec{0} = \vec{a},\qquad (3,-2)+(0,0)=(3,-2)" />
-
-The zero vector is therefore the **identity element** for vector addition.
-
-### Subtraction with Zero Vector
-
-Subtracting the zero vector **preserves the original vector**. Reversing the subtraction gives the opposite of the original vector.
-
-For any vector <InlineMath math="\vec{a}" />:
+For any vector <InlineMath math="\vec{a}" />, adding or subtracting the zero vector leaves every coordinate intact, making it the **identity element** for addition. Subtracting <InlineMath math="\vec{a}" /> from <InlineMath math="\vec{0}" /> flips every sign instead:
 
 <MathContainer>
+  <BlockMath math="\vec{a} + \vec{0} = \vec{a},\qquad (3,-2)+(0,0)=(3,-2)" />
   <BlockMath math="\vec{a} - \vec{0} = \vec{a},\qquad (3,-2)-(0,0)=(3,-2)" />
   <BlockMath math="\vec{0} - \vec{a} = -\vec{a},\qquad (0,0)-(3,-2)=(-3,2)" />
 </MathContainer>
 
-A vector minus itself leaves nothing. <InlineMath math="\vec a = (3, 1)" /> and <InlineMath math="-\vec a = (-3, -1)" /> have the same length and opposite directions, so <InlineMath math="\vec a - \vec a = \vec a + (-\vec a) = \vec 0" />, a vector of length <InlineMath math="0" /> that sits at the origin.
+A vector minus itself leaves nothing behind. Take <InlineMath math="\vec a = (3, 1)" /> and its opposite <InlineMath math="-\vec a = (-3, -1)" />, which have equal length and point directly apart:
+
+<BlockMath math="\vec{a} - \vec{a} = \vec{a} + (-\vec{a}) = \vec{0}" />
+
+Watch in the diagram below how two opposite arrows drawn from the origin cancel each other right at the center.
 
 <MathVisual
   title={<>A vector and its opposite cancel</>}
@@ -133,15 +125,15 @@ A vector minus itself leaves nothing. <InlineMath math="\vec a = (3, 1)" /> and 
   }}
 />
 
-### Scalar Multiplication with Zero Vector
+The steps <InlineMath math="(3, 1)" /> and <InlineMath math="(-3, -1)" /> pull equally in opposite directions, so their sum collapses onto the single green point at <InlineMath math="(0, 0)" />.
 
-Every zero component remains zero after multiplication, so the result is **still the zero vector** for every scalar.
+### Scaling Down to Zero
 
-For any scalar <InlineMath math="k" />:
+Every zero component stays zero after multiplication by any scalar <InlineMath math="k" />, so the result is **still the zero vector**:
 
 <BlockMath math="k \cdot \vec{0} = \vec{0}" />
 
-Shrink a vector by smaller and smaller scalars and its tip slides toward the origin: <InlineMath math="2\vec a" />, <InlineMath math="\vec a" />, <InlineMath math="\tfrac12 \vec a" />. At the scalar <InlineMath math="0" /> the tip lands on the starting point, so <InlineMath math="0\vec a = \vec 0" /> for every vector.
+Conversely, shrinking any vector by smaller scalars slides its tip toward the origin, stepping from <InlineMath math="2\vec a" /> to <InlineMath math="\vec a" /> and <InlineMath math="\tfrac12 \vec a" />. Once the scalar reaches <InlineMath math="0" />, the tip lands right on the starting point, so <InlineMath math="0\vec a = \vec 0" /> for every vector.
 
 <MathVisual
   title={<>Scalar multiples shrinking to the zero vector</>}
@@ -172,7 +164,9 @@ Shrink a vector by smaller and smaller scalars and its tip slides toward the ori
   }}
 />
 
-## Applications of Zero Vector Concept
+The tip glides straight down the ray from <InlineMath math="(4, 2)" /> through <InlineMath math="(2, 1)" /> and <InlineMath math="(1, 0.5)" /> until it stops right at the origin <InlineMath math="(0, 0)" /> when the multiplier reaches zero.
+
+## Equilibrium and Graphics
 
 The zero vector appears in the following settings:
 
