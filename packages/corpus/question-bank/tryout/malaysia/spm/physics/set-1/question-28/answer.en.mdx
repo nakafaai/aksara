@@ -1,34 +1,48 @@
-# The e.m.f. and internal resistance first
+# Given
 
-The current in each trial comes from the terminal voltage and the external resistance, <InlineMath math="I=\dfrac VR" />. Then the two pairs of readings give two equations <InlineMath math="V=E-Ir" />. **The new current can only be found once <InlineMath math="E" /> and <InlineMath math="r" /> are known**, because the terminal voltage changes when the external resistor changes.
+A voltmeter across the terminals of a cell reads <InlineMath math="2.5\text{ V}" /> with a <InlineMath math="5.0\,\Omega" /> resistor. With a <InlineMath math="2.0\,\Omega" /> resistor **the reading falls to <InlineMath math="2.0\text{ V}" />**. The resistor is then replaced with **a <InlineMath math="1.0\,\Omega" /> resistor**.
 
-Change the resistor in the lab. The terminal voltage drops as the current grows, and the two readings fix the e.m.f. and the internal resistance.
+# Asked
 
-<InternalResistanceLab
-  title={<>The cell behind the two readings</>}
-  description={<>The voltmeter reads <InlineMath math="2.5\text{ V}" /> across <InlineMath math="5.0\,\Omega" /> and <InlineMath math="2.0\text{ V}" /> across <InlineMath math="2.0\,\Omega" />.</>}
-  labels={{
-    current: <>Current</>,
-    emf: <>e.m.f. <InlineMath math="E" /></>,
-    internal: <>Internal resistance <InlineMath math="r" /></>,
-    resistor: "External resistor",
-    terminal: <>Terminal voltage</>,
-    viewLabel: "A cell with a resistor and a voltmeter",
-  }}
-  readings={[
-    { resistance: 5, voltage: 2.5 },
-    { resistance: 2, voltage: 2 },
-  ]}
-  trial={1}
-/>
+The current in the circuit with the <InlineMath math="1.0\,\Omega" /> resistor.
+
+# Solution
+
+When a car starts, its headlights **dim for a moment**. The starter motor draws a large current, and part of the battery's voltage is used up inside the battery itself. A cell does the same, so the more current it gives, the less voltage reaches its terminals.
+
+> The terminal voltage of a real cell changes with the load, and only the e.m.f. and the internal resistance stay fixed.
+
+## The current in each trial
+
+The voltmeter reads the potential difference across the external resistor, so **Ohm's law gives each current**.
 
 <BlockMath math="\begin{aligned}
-I_1&=\frac{2.5}{5.0}=0.50\text{ A},\quad I_2=\frac{2.0}{2.0}=1.0\text{ A}\\
-2.5&=E-0.50r,\quad 2.0=E-1.0r\ \Rightarrow\ r=1.0\,\Omega,\ E=3.0\text{ V}\\
-I_3&=\frac{E}{R+r}=\frac{3.0}{1.0+1.0}=1.5\text{ A}
+I_1&=\frac{V_1}{R_1}=\frac{2.5}{5.0}=0.50\text{ A}\\
+I_2&=\frac{V_2}{R_2}=\frac{2.0}{2.0}=1.0\text{ A}
 \end{aligned}" />
 
-Plot the two readings as terminal voltage against current. They lie on the line <InlineMath math="V=E-Ir" />, which meets the voltage axis at <InlineMath math="E" /> and drops by <InlineMath math="r" /> for every ampere. The line <InlineMath math="V=(1.0)\,I" /> of the new resistor crosses it at the new current.
+Doubling the current lowered the terminal voltage by <InlineMath math="0.50\text{ V}" />. That missing voltage is used inside the cell.
+
+## Electromotive force and internal resistance
+
+Each reading fits <InlineMath math="E=V+Ir" />. Set the two expressions for <InlineMath math="E" /> equal to find **the internal resistance first**, then the e.m.f.
+
+<BlockMath math="\begin{aligned}
+E&=2.5+0.50r\\
+E&=2.0+1.0r\\
+2.5+0.50r&=2.0+1.0r\ \Rightarrow\ r=1.0\,\Omega\\
+E&=2.5+0.50(1.0)=3.0\text{ V}
+\end{aligned}" />
+
+The cell has an e.m.f. of <InlineMath math="3.0\text{ V}" /> and an internal resistance of <InlineMath math="1.0\,\Omega" />.
+
+## The current with the new resistor
+
+With the <InlineMath math="1.0\,\Omega" /> resistor, the e.m.f. drives the current through **the external and internal resistance together**.
+
+<BlockMath math="I_3=\frac{E}{R+r}=\frac{3.0}{1.0+1.0}=1.5\text{ A}" />
+
+The graph below plots terminal voltage against current. Look for the point where the line of the cell meets the line of the new resistor.
 
 <MathVisual
   title={<>Terminal voltage against current</>}
@@ -64,10 +78,36 @@ Plot the two readings as terminal voltage against current. They lie on the line 
   }}
 />
 
-So the current with the <InlineMath math="1.0\,\Omega" /> resistor is <InlineMath math="1.5\text{ A}" />.
+The two lines cross at <InlineMath math="1.5\text{ A}" />, where the terminal voltage is <InlineMath math="1.5\text{ V}" />.
 
-# Why the other options are wrong
+Swap between the three resistors in the lab below and watch the operating point slide along the line of the cell.
+
+<InternalResistanceLab
+  title={<>The cell behind the two readings</>}
+  description={<>The voltmeter reads <InlineMath math="2.5\text{ V}" /> across <InlineMath math="5.0\,\Omega" /> and <InlineMath math="2.0\text{ V}" /> across <InlineMath math="2.0\,\Omega" />.</>}
+  labels={{
+    current: <>Current</>,
+    emf: <>e.m.f. <InlineMath math="E" /></>,
+    internal: <>Internal resistance <InlineMath math="r" /></>,
+    resistor: "External resistor",
+    terminal: <>Terminal voltage</>,
+    viewLabel: "A cell with a resistor and a voltmeter",
+  }}
+  readings={[
+    { resistance: 5, voltage: 2.5 },
+    { resistance: 2, voltage: 2 },
+  ]}
+  trial={1}
+/>
+
+The terminal voltage falls as the resistance drops, while **the e.m.f. and the internal resistance stay the same** for every resistor.
+
+## Forgetting the resistance inside the cell
 
 - <InlineMath math="3.0\text{ A}" /> divides the e.m.f. by the external resistance only, but **the current also passes through the internal resistance**.
-- <InlineMath math="2.5\text{ A}" /> uses the first terminal voltage, <InlineMath math="2.5\text{ V}" />, as if the terminal voltage did not change.
-- <InlineMath math="2.0\text{ A}" /> uses the second terminal voltage, <InlineMath math="2.0\text{ V}" />, with the same assumption.
+- <InlineMath math="2.5\text{ A}" /> divides the first terminal voltage of <InlineMath math="2.5\text{ V}" /> by <InlineMath math="1.0\,\Omega" />, as if the terminal voltage never changed.
+- <InlineMath math="2.0\text{ A}" /> makes the same assumption with the second terminal voltage of <InlineMath math="2.0\text{ V}" />.
+
+# Answer
+
+With the <InlineMath math="1.0\,\Omega" /> resistor, **a current of <InlineMath math="1.5\text{ A}" /> flows in the circuit**.

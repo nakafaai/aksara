@@ -1,33 +1,32 @@
-# Yang tetap adalah hambatan
+# Diketahui
 
-Label <InlineMath math="240\text{ V},\ 1000\text{ W}" /> hanya berlaku pada tegangan <InlineMath math="240\text{ V}" />. Pada tegangan lain, **yang tetap adalah hambatan pemanas**, bukan dayanya. Jadi, hitung hambatan dari label, lalu daya pada <InlineMath math="120\text{ V}" />.
+Sebuah pemanas air **berlabel <InlineMath math="240\text{ V},\ 1000\text{ W}" />** keliru dihubungkan ke **sumber <InlineMath math="120\text{ V}" />** dan dipakai selama <InlineMath math="2{,}0\text{ jam}" />. Hambatannya tetap.
 
-Ubah tegangan sumber di lab. Hambatannya tetap, jadi daya mengikuti kuadrat tegangan, dan tegangan setengah memberi daya seperempat.
+# Ditanyakan
 
-<HeaterSupplyLab
-  title={<>Pemanas pada setengah tegangannya</>}
-  description={<>Pemanas <InlineMath math="240\text{ V},\ 1000\text{ W}" /> dipakai pada <InlineMath math="120\text{ V}" /> selama <InlineMath math="2{,}0\text{ jam}" />.</>}
-  labels={{
-    energy: <>Energi dalam <InlineMath math="2{,}0\text{ jam}" /></>,
-    power: <>Daya</>,
-    resistance: <>Hambatan</>,
-    supply: <>Tegangan sumber</>,
-    supplyName: "Tegangan sumber",
-    viewLabel: "Pemanas air pada sumber listrik",
-  }}
-  hours={2}
-  ratedPower={1000}
-  ratedVoltage={240}
-  supplyVoltage={120}
-/>
+Energi listrik yang dipakai pemanas, dalam kilowatt-jam.
 
-<BlockMath math="\begin{aligned}
-R&=\frac{V^2}{P}=\frac{240^2}{1000}=57{,}6\,\Omega\\
-P'&=\frac{120^2}{57{,}6}=250\text{ W}=0{,}25\text{ kW}\\
-E&=P't=(0{,}25)(2{,}0)=0{,}50\text{ kWh}
-\end{aligned}" />
+# Penyelesaian
 
-Plot daya terhadap tegangan untuk hambatan tetap ini. Daya bertambah sebanding kuadrat tegangan, jadi setengah tegangan memberi seperempat daya.
+Label daya ibarat resep yang ditulis untuk satu suhu oven, hanya berlaku pada tegangan yang tertulis. Colokkan pemanas ke setengah tegangan itu dan air **menjadi panas jauh lebih lambat**, karena dorongan pada muatan dan aliran muatan sama-sama lebih kecil.
+
+> Saat tegangan sumber berubah, pemanas mempertahankan hambatannya, bukan dayanya.
+
+## Hambatan dari label
+
+Label memberi daya pada <InlineMath math="240\text{ V}" />, jadi label itu menetapkan hambatan melalui **rumus daya dengan tegangan**.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{240^2}{1000}=57{,}6\,\Omega" />
+
+Hambatan <InlineMath math="57{,}6\,\Omega" /> ini tetap sama pada sumber apa pun.
+
+## Daya pada sumber yang lebih rendah
+
+Pakai hambatan yang sama dengan tegangan baru, yaitu <InlineMath math="120\text{ V}" />.
+
+<BlockMath math="P'=\frac{V'^2}{R}=\frac{120^2}{57{,}6}=250\text{ W}=0{,}25\text{ kW}" />
+
+Grafik di bawah memplot daya hambatan tetap ini terhadap tegangan sumber. Cari titik pada <InlineMath math="120\text{ V}" /> dan bandingkan dengan titik pengenalnya.
 
 <MathVisual
   title={<>Daya pemanas pada hambatan tetap</>}
@@ -56,10 +55,41 @@ Plot daya terhadap tegangan untuk hambatan tetap ini. Daya bertambah sebanding k
   }}
 />
 
-Tegangan setengahnya membuat arus juga setengahnya, jadi daya menjadi seperempatnya. Jadi, energi yang dipakai pemanas adalah <InlineMath math="0{,}50\text{ kWh}" />.
+Setengah tegangan memberi **seperempat daya**, karena setengah tegangan juga membuat arus tinggal setengah.
 
-# Mengapa pilihan lain salah
+## Energi dalam dua jam
+
+Energi dalam kilowatt-jam adalah daya dalam kilowatt dikali waktu dalam jam.
+
+<BlockMath math="E=P't=0{,}25\times2{,}0=0{,}50\text{ kWh}" />
+
+Ubah tegangan sumber di lab berikut dan perhatikan daya serta energi yang dipakai dalam dua jam.
+
+<HeaterSupplyLab
+  title={<>Pemanas pada setengah tegangannya</>}
+  description={<>Pemanas <InlineMath math="240\text{ V},\ 1000\text{ W}" /> dipakai pada <InlineMath math="120\text{ V}" /> selama <InlineMath math="2{,}0\text{ jam}" />.</>}
+  labels={{
+    energy: <>Energi dalam <InlineMath math="2{,}0\text{ jam}" /></>,
+    power: <>Daya</>,
+    resistance: <>Hambatan</>,
+    supply: <>Tegangan sumber</>,
+    supplyName: "Tegangan sumber",
+    viewLabel: "Pemanas air pada sumber listrik",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+Pada <InlineMath math="120\text{ V}" />, pemanas memakai **hanya <InlineMath math="0{,}50\text{ kWh}" />**, seperempat dari <InlineMath math="2{,}0\text{ kWh}" /> yang akan dipakai pada <InlineMath math="240\text{ V}" />.
+
+## Menganggap daya tidak berubah
 
 - <InlineMath math="1{,}0\text{ kWh}" /> menganggap daya hanya turun setengah, karena lupa bahwa **arus juga ikut turun** saat tegangan turun.
-- <InlineMath math="2{,}0\text{ kWh}" /> menganggap pemanas tetap bekerja pada <InlineMath math="1000\text{ W}" />.
-- <InlineMath math="8{,}0\text{ kWh}" /> menghitung hambatan dengan <InlineMath math="120\text{ V}" /> lalu memakai tegangan <InlineMath math="240\text{ V}" />, sehingga dayanya membesar empat kali.
+- <InlineMath math="2{,}0\text{ kWh}" /> menganggap pemanas tetap bekerja pada <InlineMath math="1000\text{ W}" />, seolah-olah label berlaku pada sumber apa pun.
+- <InlineMath math="8{,}0\text{ kWh}" /> menghitung hambatan dengan <InlineMath math="120\text{ V}" /> lalu memakai <InlineMath math="240\text{ V}" />, sehingga dayanya menjadi empat kali lipat, bukan seperempat.
+
+# Jawaban
+
+Pada sumber <InlineMath math="120\text{ V}" /> selama <InlineMath math="2{,}0\text{ jam}" />, pemanas memakai **<InlineMath math="0{,}50\text{ kWh}" /> energi listrik**.

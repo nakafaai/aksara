@@ -1,27 +1,32 @@
-# Constant flow rate, then Bernoulli's principle
+# Given
 
-Water is incompressible, so the volume passing each second is the same in both sections: <InlineMath math="A_1v_1=A_2v_2" />. Cross-sectional area is proportional to **the square of the diameter**, so half the diameter gives a quarter of the area.
+Water flows steadily through a **horizontal pipe** that narrows from a diameter of <InlineMath math="4.0\text{ cm}" /> to <InlineMath math="2.0\text{ cm}" />. The **speed in the wide section is <InlineMath math="0.50\text{ m s}^{-1}" />**, and an open vertical tube stands above each section.
 
-Change the flow speed in the lab. Half the diameter means a quarter of the area, so the water moves four times faster there and the column above it stands lower.
+# Asked
 
-<VenturiTubeLab
-  title={<>Water through the narrow part</>}
-  description={<>Water at <InlineMath math="0.50\text{ m s}^{-1}" /> in a <InlineMath math="4.0\text{ cm}" /> pipe that narrows to <InlineMath math="2.0\text{ cm}" />.</>}
-  labels={{
-    drop: <>Column lower by</>,
-    faster: <>Speed in the narrow part</>,
-    speed: <>Speed in the wide part</>,
-    speedName: "Speed in the wide part",
-    viewLabel: "Water flowing through a Venturi tube",
-  }}
-  narrow={2}
-  speed={0.5}
-  wide={4}
-/>
+The speed of the water in the narrow section, and whether the water level in the tube above it is higher or lower.
 
-<BlockMath math="v_2=v_1\cdot\frac{A_1}{A_2}=0.50\times\left(\frac{4.0}{2.0}\right)^2=0.50\times4=2.0\text{ m s}^{-1}" />
+# Solution
 
-Put both steps on the pipe. The narrow section carries the same flow at four times the speed, and the faster water has the lower pressure, so its tube holds the lower column.
+Press your thumb over the end of a garden hose and the water **shoots out faster**. The same amount of water must squeeze through a smaller opening every second, so it has to move quicker.
+
+> Where a horizontal pipe narrows, the water speeds up and its pressure drops.
+
+## The speed in the narrow section
+
+The volume of water passing each second is the same in both sections. Area depends on **the square of the diameter**, so halving the diameter leaves a quarter of the area.
+
+<BlockMath math="\begin{aligned}
+A_1v_1&=A_2v_2\\
+v_2&=v_1\left(\frac{d_1}{d_2}\right)^2\\
+&=0.50\times\left(\frac{4.0}{2.0}\right)^2=2.0\text{ m s}^{-1}
+\end{aligned}" />
+
+The water in the narrow section moves four times faster, at <InlineMath math="2.0\text{ m s}^{-1}" />.
+
+## Pressure and the water columns
+
+Bernoulli's principle says that in a horizontal pipe **faster water has lower pressure**. Each open tube fills until its column balances the pressure below it. The diagram below puts both steps on the pipe, so compare the heights of the two columns.
 
 <MathVisual
   title={<>Speed and pressure in the two sections</>}
@@ -61,10 +66,33 @@ Put both steps on the pipe. The narrow section carries the same flow at four tim
   }}
 />
 
-By Bernoulli's principle, in a horizontal pipe faster water has lower pressure. The pressure in the narrow section is lower, so the water in the tube above it rises less. So the speed in the narrow section is <InlineMath math="2.0\text{ m s}^{-1}" /> and the water level in the tube above it is lower.
+The narrow section carries the faster water at the lower pressure, so its tube holds **the lower column**.
 
-# Why the other options are wrong
+Change the flow speed in the lab below and watch how far the narrow column falls below the wide one.
 
-- <InlineMath math="1.0\text{ m s}^{-1}" /> uses the ratio of diameters, but **area goes with the square of the diameter**.
-- A higher level above the narrow section reverses Bernoulli's principle.
+<VenturiTubeLab
+  title={<>Water through the narrow part</>}
+  description={<>Water at <InlineMath math="0.50\text{ m s}^{-1}" /> in a <InlineMath math="4.0\text{ cm}" /> pipe that narrows to <InlineMath math="2.0\text{ cm}" />.</>}
+  labels={{
+    drop: <>Column lower by</>,
+    faster: <>Speed in the narrow part</>,
+    speed: <>Speed in the wide part</>,
+    speedName: "Speed in the wide part",
+    viewLabel: "Water flowing through a Venturi tube",
+  }}
+  narrow={2}
+  speed={0.5}
+  wide={4}
+/>
+
+A faster flow makes the gap between the columns larger, but **the column above the narrow section is always the lower one**.
+
+## Slips with area and pressure
+
+- <InlineMath math="1.0\text{ m s}^{-1}" /> uses the ratio of the diameters, but **area goes with the square of the diameter**.
+- A higher level above the narrow section reverses Bernoulli's principle, as if faster water pressed harder on the walls.
 - <InlineMath math="0.13\text{ m s}^{-1}" /> inverts the area ratio, as if the water slowed down in the narrow section.
+
+# Answer
+
+The water in the narrow section flows at **<InlineMath math="2.0\text{ m s}^{-1}" />, and the water level in the tube above it is lower**.

@@ -1,33 +1,32 @@
-# The resistance is what stays fixed
+# Given
 
-The label <InlineMath math="240\text{ V},\ 1000\text{ W}" /> applies only at <InlineMath math="240\text{ V}" />. At another voltage, **the resistance of the heater stays fixed**, not its power. So find the resistance from the label, then the power at <InlineMath math="120\text{ V}" />.
+A water heater **labelled <InlineMath math="240\text{ V},\ 1000\text{ W}" />** is wrongly connected to a **<InlineMath math="120\text{ V}" /> supply** and used for <InlineMath math="2.0\text{ hours}" />. Its resistance stays constant.
 
-Change the supply voltage in the lab. The resistance stays fixed, so the power follows the square of the voltage, and half the voltage gives a quarter of the power.
+# Asked
 
-<HeaterSupplyLab
-  title={<>The heater on half its voltage</>}
-  description={<>A <InlineMath math="240\text{ V},\ 1000\text{ W}" /> heater used on <InlineMath math="120\text{ V}" /> for <InlineMath math="2.0\text{ hours}" />.</>}
-  labels={{
-    energy: <>Energy in <InlineMath math="2.0\text{ hours}" /></>,
-    power: <>Power</>,
-    resistance: <>Resistance</>,
-    supply: <>Supply voltage</>,
-    supplyName: "Supply voltage",
-    viewLabel: "A water heater on a supply",
-  }}
-  hours={2}
-  ratedPower={1000}
-  ratedVoltage={240}
-  supplyVoltage={120}
-/>
+The electrical energy the heater uses, in kilowatt-hours.
 
-<BlockMath math="\begin{aligned}
-R&=\frac{V^2}{P}=\frac{240^2}{1000}=57.6\,\Omega\\
-P'&=\frac{120^2}{57.6}=250\text{ W}=0.25\text{ kW}\\
-E&=P't=(0.25)(2.0)=0.50\text{ kWh}
-\end{aligned}" />
+# Solution
 
-Plot the power against the voltage for this fixed resistance. It grows with the square of the voltage, so half the voltage lands on a quarter of the power.
+A rating label is like a recipe written for one oven temperature, true only at the stated voltage. Plug the heater into half the voltage and it **warms the water far more slowly**, because both the push on the charges and the flow of charge are smaller.
+
+> A heater keeps its resistance, not its power, when the supply voltage changes.
+
+## The resistance from the label
+
+The label gives the power at <InlineMath math="240\text{ V}" />, so it fixes the resistance through **the power formula with voltage**.
+
+<BlockMath math="R=\frac{V^2}{P}=\frac{240^2}{1000}=57.6\,\Omega" />
+
+This <InlineMath math="57.6\,\Omega" /> stays the same on any supply.
+
+## The power on the lower supply
+
+Use the same resistance with the new voltage of <InlineMath math="120\text{ V}" />.
+
+<BlockMath math="P'=\frac{V'^2}{R}=\frac{120^2}{57.6}=250\text{ W}=0.25\text{ kW}" />
+
+The graph below plots the power of this fixed resistance against the supply voltage. Find the point at <InlineMath math="120\text{ V}" /> and compare it with the rated point.
 
 <MathVisual
   title={<>Power of the heater at a fixed resistance</>}
@@ -56,10 +55,41 @@ Plot the power against the voltage for this fixed resistance. It grows with the 
   }}
 />
 
-Half the voltage also halves the current, so the power drops to a quarter. So the heater uses <InlineMath math="0.50\text{ kWh}" />.
+Half the voltage lands on **a quarter of the power**, because half the voltage also halves the current.
 
-# Why the other options are wrong
+## The energy in two hours
 
-- <InlineMath math="1.0\text{ kWh}" /> assumes the power only halves, forgetting that **the current falls too** when the voltage falls.
-- <InlineMath math="2.0\text{ kWh}" /> assumes the heater still runs at <InlineMath math="1000\text{ W}" />.
-- <InlineMath math="8.0\text{ kWh}" /> finds the resistance with <InlineMath math="120\text{ V}" /> and then uses <InlineMath math="240\text{ V}" />, which makes the power four times larger.
+Energy in kilowatt-hours is the power in kilowatts multiplied by the time in hours.
+
+<BlockMath math="E=P't=0.25\times2.0=0.50\text{ kWh}" />
+
+Change the supply voltage in the lab below and watch the power and the energy used in two hours.
+
+<HeaterSupplyLab
+  title={<>The heater on half its voltage</>}
+  description={<>A <InlineMath math="240\text{ V},\ 1000\text{ W}" /> heater used on <InlineMath math="120\text{ V}" /> for <InlineMath math="2.0\text{ hours}" />.</>}
+  labels={{
+    energy: <>Energy in <InlineMath math="2.0\text{ hours}" /></>,
+    power: <>Power</>,
+    resistance: <>Resistance</>,
+    supply: <>Supply voltage</>,
+    supplyName: "Supply voltage",
+    viewLabel: "A water heater on a supply",
+  }}
+  hours={2}
+  ratedPower={1000}
+  ratedVoltage={240}
+  supplyVoltage={120}
+/>
+
+On <InlineMath math="120\text{ V}" /> the heater uses **only <InlineMath math="0.50\text{ kWh}" />**, a quarter of the <InlineMath math="2.0\text{ kWh}" /> it would use on <InlineMath math="240\text{ V}" />.
+
+## Treating the power as fixed
+
+- <InlineMath math="1.0\text{ kWh}" /> assumes the power only halves, forgetting that **the current also falls** when the voltage falls.
+- <InlineMath math="2.0\text{ kWh}" /> assumes the heater still runs at <InlineMath math="1000\text{ W}" />, as if the label held on any supply.
+- <InlineMath math="8.0\text{ kWh}" /> finds the resistance with <InlineMath math="120\text{ V}" /> and then uses <InlineMath math="240\text{ V}" />, which makes the power four times larger instead of four times smaller.
+
+# Answer
+
+On the <InlineMath math="120\text{ V}" /> supply for <InlineMath math="2.0\text{ hours}" />, the heater uses **<InlineMath math="0.50\text{ kWh}" /> of electrical energy**.
