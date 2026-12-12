@@ -1,13 +1,35 @@
-# Split the cross into one gene at a time
+# Given
 
-The genes are on different chromosomes, so **they assort independently** and each gene can be crossed on its own. Then multiply the two probabilities.
+The allele <InlineMath math="T" /> for a tall stem is dominant over <InlineMath math="t" />, and the allele <InlineMath math="P" /> for purple flowers is dominant over <InlineMath math="p" />. **The two genes are on different chromosomes**. A <InlineMath math="TtPp" /> plant is crossed with a <InlineMath math="Ttpp" /> plant, giving <InlineMath math="320" /> offspring.
+
+# Asked
+
+How many offspring are expected to be tall with white flowers, and how many short with purple flowers.
+
+# Solution
+
+Picture tossing a coin and rolling a die at the same time. The coin never affects the die, so the chance of heads and a six is just **one chance multiplied by the other**. Genes on different chromosomes behave the same way.
+
+> Genes on different chromosomes assort independently during meiosis, so each gene can be crossed on its own and the probabilities multiplied.
+
+## One gene at a time
+
+The working below crosses the stem gene and the flower gene separately.
 
 <BlockMath math="\begin{aligned}
 Tt\times Tt&:\ P(\text{tall})=\tfrac{3}{4},\quad P(\text{short})=\tfrac{1}{4}\\
 Pp\times pp&:\ P(\text{purple})=\tfrac{1}{2},\quad P(\text{white})=\tfrac{1}{2}
 \end{aligned}" />
 
-So tall and white has probability <InlineMath math="\frac{3}{4}\times\frac{1}{2}=\frac{3}{8}" />, and short and purple <InlineMath math="\frac{1}{4}\times\frac{1}{2}=\frac{1}{8}" />. Out of <InlineMath math="320" /> offspring, that is <InlineMath math="\frac{3}{8}\times320=120" /> and <InlineMath math="\frac{1}{8}\times320=40" />. The chart shows the whole <InlineMath math="3:3:1:1" /> spread.
+Tall comes up three times as often as short, while **purple and white are equally likely**, because <InlineMath math="pp" /> can only pass on <InlineMath math="p" />.
+
+## Combining the two genes
+
+The chance of each combination is the product of its two separate chances, and multiplying by <InlineMath math="320" /> turns it into a number of plants.
+
+<BlockMath math="\begin{aligned} P(\text{tall, white}) &= \tfrac{3}{4}\times\tfrac{1}{2} = \tfrac{3}{8} \\ \tfrac{3}{8}\times320 &= 120 \\ P(\text{short, purple}) &= \tfrac{1}{4}\times\tfrac{1}{2} = \tfrac{1}{8} \\ \tfrac{1}{8}\times320 &= 40 \end{aligned}" />
+
+The chart below shows all four phenotypes from the same cross.
 
 <Chart
   title={<>Expected Offspring of <InlineMath math="TtPp\times Ttpp" /></>}
@@ -18,10 +40,14 @@ So tall and white has probability <InlineMath math="\frac{3}{4}\times\frac{1}{2}
   description={<>Of <InlineMath math="320" /> offspring, <InlineMath math="120" /> are expected tall and purple, <InlineMath math="120" /> tall and white, <InlineMath math="40" /> short and purple, and <InlineMath math="40" /> short and white.</>}
 />
 
-So <InlineMath math="120" /> offspring are expected tall with white flowers, and <InlineMath math="40" /> short with purple flowers.
+The offspring fall into a **<InlineMath math="3:3:1:1" /> ratio**, with <InlineMath math="120" /> tall and white and <InlineMath math="40" /> short and purple.
 
-# Why the other options are wrong
+## Slips with dihybrid crosses
 
-- <InlineMath math="60" /> and <InlineMath math="60" /> uses the <InlineMath math="9:3:3:1" /> ratio of <InlineMath math="TtPp\times TtPp" />, but **the second parent is** <InlineMath math="pp" />, not <InlineMath math="Pp" />.
-- <InlineMath math="80" /> and <InlineMath math="80" /> uses the <InlineMath math="1:1:1:1" /> ratio of a test cross, which would need the second parent to be <InlineMath math="ttpp" />.
-- <InlineMath math="40" /> and <InlineMath math="120" /> swaps the two answers.
+- <InlineMath math="60" /> and <InlineMath math="60" /> uses the <InlineMath math="9:3:3:1" /> ratio of <InlineMath math="TtPp\times TtPp" />, but **the second parent is** <InlineMath math="pp" /> for flower colour.
+- <InlineMath math="80" /> and <InlineMath math="80" /> uses the <InlineMath math="1:1:1:1" /> ratio of a test cross, which would need **the second parent to be** <InlineMath math="ttpp" />.
+- <InlineMath math="40" /> and <InlineMath math="120" /> has the right numbers but **swaps the two groups**, giving the rarer count to the tall plants.
+
+# Answer
+
+**<InlineMath math="120" /> offspring are expected to be tall with white flowers and <InlineMath math="40" /> short with purple flowers**.

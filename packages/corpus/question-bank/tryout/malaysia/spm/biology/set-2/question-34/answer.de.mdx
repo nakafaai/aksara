@@ -1,6 +1,20 @@
-# Die Banden der Mutter abziehen, dann den Rest zuordnen
+# Gegeben
 
-Jede Bande des Kindes stammt von der Mutter oder vom Vater. Streich also die Banden, die die Mutter erklärt, und der Vater muss **alle** übrigen tragen.
+Ein DNA-Profil zeigt die Banden <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="6" /> und <InlineMath math="7" /> beim Kind und <InlineMath math="1" />, <InlineMath math="4" />, <InlineMath math="5" /> und <InlineMath math="7" /> bei der Mutter. Mann P hat die Banden <InlineMath math="2" />, <InlineMath math="3" />, <InlineMath math="5" /> und <InlineMath math="8" />, Mann Q hat <InlineMath math="3" />, <InlineMath math="6" /> und <InlineMath math="8" />, und Mann R hat <InlineMath math="2" />, <InlineMath math="6" /> und <InlineMath math="7" />. **Jede Bande des Kindes stammt von einem seiner zwei biologischen Eltern**.
+
+# Gesucht
+
+Welcher der drei Männer der biologische Vater des Kindes sein kann.
+
+# Lösung
+
+Stell dir die Brotdose eines Kindes vor, die aus zwei Küchen gefüllt wird, aus Mamas und aus Papas. Streich alles, was Mama eingepackt hat, und **was übrig bleibt, muss aus Papas Küche stammen**. Ein Mann, der eines der übrigen Gerichte nie kocht, kann nicht die zweite Küche sein.
+
+> Ein Kind erbt die Hälfte seiner DNA von jedem biologischen Elternteil, also muss jede Bande, die die Mutter nicht erklärt, im Profil des Vaters auftauchen.
+
+## Die Banden der Mutter streichen
+
+Das Flussdiagramm unten teilt die Banden des Kindes in die, die die Mutter erklärt, und die, die der Vater liefern muss, und prüft dann jeden Mann.
 
 <Mermaid
   title={<>Die Banden des Kindes zuordnen</>}
@@ -8,10 +22,20 @@ Jede Bande des Kindes stammt von der Mutter oder vom Vater. Streich also die Ban
   chart={"flowchart TD\n  C[Kind: 1, 3, 4, 6, 7] --> M[Von der Mutter: 1, 4, 7]\n  C --> F[Muss vom Vater stammen: 3, 6]\n  F --> P[P: hat 3, nicht 6]\n  F --> Q[Q: hat 3 und 6]\n  F --> R[R: hat 6, nicht 3]"}
 />
 
-Das Kind hat die Banden <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="6" /> und <InlineMath math="7" />. Die Mutter hat <InlineMath math="1" />, <InlineMath math="4" /> und <InlineMath math="7" />, die Banden <InlineMath math="3" /> und <InlineMath math="6" /> müssen also vom Vater stammen. P hat Bande <InlineMath math="3" />, aber nicht <InlineMath math="6" />, R hat <InlineMath math="6" />, aber nicht <InlineMath math="3" />, und nur Q hat beide. Mann Q kann also der biologische Vater sein.
+Die Mutter erklärt die Banden <InlineMath math="1" />, <InlineMath math="4" /> und <InlineMath math="7" />, also **müssen die Banden <InlineMath math="3" /> und <InlineMath math="6" /> vom Vater stammen**.
 
-# Warum die anderen Antworten falsch sind
+## Jeden Mann prüfen
 
-- Mann P teilt Bande <InlineMath math="3" />, aber **ihm fehlt Bande** <InlineMath math="6" />, die auch die Mutter nicht erklärt.
-- Mann R teilt die Banden <InlineMath math="6" /> und <InlineMath math="7" />, doch Bande <InlineMath math="7" /> erklärt schon die Mutter, und ihm fehlt Bande <InlineMath math="3" />.
-- Die letzte Antwort vergisst, dass der Vater jede Bande erklären muss, die die Mutter nicht erklärt, und das schafft nur Q.
+- Mann P hat Bande <InlineMath math="3" />, aber **ihm fehlt Bande <InlineMath math="6" />**, also kann er nicht der Vater sein.
+- Mann Q hat **sowohl Bande <InlineMath math="3" /> als auch Bande <InlineMath math="6" />**, also kann er der Vater sein, und seine Bande <InlineMath math="8" /> wurde nur nicht weitergegeben.
+- Mann R hat Bande <InlineMath math="6" />, aber **ihm fehlt Bande <InlineMath math="3" />**, also kann er nicht der Vater sein.
+
+## Fehler beim Lesen von Bandenmustern
+
+- Mann P wird gewählt, weil **nur eine väterliche Bande** passt, während Bande <InlineMath math="6" /> unerklärt bleibt.
+- Mann R wird gewählt, weil Bande <InlineMath math="7" /> mitgezählt wird, obwohl **Bande <InlineMath math="7" /> schon von der Mutter stammt** und Bande <InlineMath math="3" /> unerklärt bleibt.
+- Keinen der Männer zu wählen wertet eine gemeinsame Bande als Grund, alle auszuschließen, obwohl der Test lautet, ob **ein Mann jede Bande trägt, die die Mutter nicht erklärt**, und Q das tut.
+
+# Antwort
+
+**Mann Q kann der biologische Vater sein**, weil nur er beide Banden <InlineMath math="3" /> und <InlineMath math="6" /> trägt, die die Mutter nicht erklärt.

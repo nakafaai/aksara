@@ -1,6 +1,24 @@
-# Biar anak pertama mendedahkan genotip ibu bapa
+# Diberi
 
-Kumpulan O ialah <InlineMath math="I^{O}I^{O}" /> (juga ditulis <InlineMath math="ii" />), jadi anak pertama menerima <InlineMath math="I^{O}" /> daripada **setiap** induk. Bapa berdarah kumpulan A yang membawa <InlineMath math="I^{O}" /> mesti <InlineMath math="I^{A}I^{O}" />, dan ibu mesti <InlineMath math="I^{B}I^{O}" />.
+Seorang bapa berdarah kumpulan A dan seorang ibu berdarah kumpulan B mendapat **anak pertama berdarah kumpulan O**.
+
+# Ditanya
+
+Berapakah kebarangkalian anak mereka yang seterusnya ialah perempuan berdarah kumpulan AB.
+
+# Penyelesaian
+
+Bayangkan dua beg yang setiap satunya berisi sebiji guli merah dan sebiji guli putih, dan seorang detektif yang melihat seorang kanak-kanak memegang dua guli putih. **Setiap beg mesti mengandungi guli putih**, dan satu petunjuk itu memberitahu kamu isi kedua-dua beg sebelum cabutan baharu dibuat.
+
+> Kumpulan darah O hanya boleh wujud sebagai <InlineMath math="I^{O}I^{O}" />, jadi anak berdarah O membuktikan bahawa kedua-dua induk membawa alel resesif <InlineMath math="I^{O}" />.
+
+## Menentukan genotip ibu bapa
+
+Anak pertama ialah <InlineMath math="I^{O}I^{O}" /> (juga ditulis <InlineMath math="ii" />), jadi anak itu menerima <InlineMath math="I^{O}" /> daripada **setiap induk**. Bapa berdarah kumpulan A yang membawa <InlineMath math="I^{O}" /> mesti <InlineMath math="I^{A}I^{O}" />, dan ibu berdarah kumpulan B yang membawanya mesti <InlineMath math="I^{B}I^{O}" />.
+
+## Mengacukkan dua genotip
+
+Carta alir di bawah mengacukkan <InlineMath math="I^{A}I^{O}" /> dengan <InlineMath math="I^{B}I^{O}" /> dan menunjukkan empat anak dengan peluang yang sama.
 
 <Mermaid
   title={<>Kacukan <InlineMath math="I^{A}I^{O}\times I^{B}I^{O}" /></>}
@@ -8,14 +26,22 @@ Kumpulan O ialah <InlineMath math="I^{O}I^{O}" /> (juga ditulis <InlineMath math
   chart={"flowchart TD\n  F[Bapa A: IA IO] --> AB[IA IB: AB, 1/4]\n  F --> AO[IA IO: A, 1/4]\n  M[Ibu B: IB IO] --> AB\n  M --> BO[IB IO: B, 1/4]\n  F --> OO[IO IO: O, 1/4]\n  M --> AO\n  M --> OO\n  F --> BO"}
 />
 
-Setiap induk mewariskan salah satu alel dengan peluang separuh, jadi <InlineMath math="P(I^{A}I^{B})=\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}" />. Jantina ditentukan secara bebas, dengan <InlineMath math="P(\text{perempuan})=\frac{1}{2}" />:
+Hanya satu daripada empat anak yang sama berkemungkinan ialah <InlineMath math="I^{A}I^{B}" />, jadi **peluang kumpulan AB ialah satu per empat**.
 
-<BlockMath math="P(\text{perempuan AB})=\frac{1}{4}\times\frac{1}{2}=\frac{1}{8}." />
+## Menambah peluang anak perempuan
 
-Anak pertama tidak mengubah peluang anak seterusnya. Anak itu hanya membuktikan genotip. Jadi, kebarangkaliannya ialah <InlineMath math="\frac{1}{8}" />.
+Jantina ditentukan secara bebas daripada kumpulan darah, jadi kedua-dua peluang itu didarabkan.
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned} P(I^{A}I^{B}) &= \tfrac{1}{2}\times\tfrac{1}{2} = \tfrac{1}{4} \\ P(\text{perempuan}) &= \tfrac{1}{2} \\ P(\text{perempuan AB}) &= \tfrac{1}{4}\times\tfrac{1}{2} = \tfrac{1}{8} \end{aligned}" />
+
+Anak pertama tidak mengubah peluang anak seterusnya, anak itu hanya **membuktikan genotip ibu bapa**.
+
+## Kesilapan dalam kacukan kumpulan darah
 
 - <InlineMath math="\frac{1}{4}" /> ialah peluang kumpulan AB sahaja dan **terlupa peluang anak perempuan**.
-- <InlineMath math="\frac{1}{2}" /> hanyalah peluang anak perempuan.
-- <InlineMath math="\frac{1}{32}" /> mengabaikan bukti daripada anak pertama dan menganggap setiap induk heterozigot dengan peluang separuh.
+- <InlineMath math="\frac{1}{2}" /> **hanyalah peluang anak perempuan** dan mengabaikan kumpulan darah.
+- <InlineMath math="\frac{1}{32}" /> mengabaikan bukti daripada anak pertama dan **menganggap setiap induk heterozigot** dengan peluang separuh sahaja.
+
+# Jawapan
+
+Kebarangkalian anak seterusnya ialah perempuan berdarah kumpulan AB ialah **<InlineMath math="\frac{1}{8}" />**.

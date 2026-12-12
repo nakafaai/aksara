@@ -1,6 +1,20 @@
-# Buang pita ibu, lalu cocokkan sisanya
+# Diketahui
 
-Setiap pita anak berasal dari ibu atau dari ayah. Jadi, buang pita yang bisa dijelaskan oleh ibu, dan ayah pasti membawa **semua** pita yang tersisa.
+Profil DNA menunjukkan pita <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="6" />, dan <InlineMath math="7" /> pada anak serta <InlineMath math="1" />, <InlineMath math="4" />, <InlineMath math="5" />, dan <InlineMath math="7" /> pada ibu. Laki-laki P punya pita <InlineMath math="2" />, <InlineMath math="3" />, <InlineMath math="5" />, dan <InlineMath math="8" />, laki-laki Q punya <InlineMath math="3" />, <InlineMath math="6" />, dan <InlineMath math="8" />, dan laki-laki R punya <InlineMath math="2" />, <InlineMath math="6" />, dan <InlineMath math="7" />. **Setiap pita anak berasal dari salah satu orang tua biologisnya**.
+
+# Ditanyakan
+
+Laki-laki mana yang mungkin ayah biologis anak itu.
+
+# Penyelesaian
+
+Bayangkan kotak bekal seorang anak yang diisi dari dua dapur, dapur ibu dan dapur ayah. Coret semua yang disiapkan ibu, dan **apa yang tersisa pasti berasal dari dapur ayah**. Seorang laki-laki yang tidak pernah memasak salah satu hidangan yang tersisa tidak mungkin menjadi dapur kedua.
+
+> Anak mewarisi separuh DNA dari tiap orang tua biologis, jadi setiap pita yang tidak bisa dijelaskan ibu harus muncul di profil ayah.
+
+## Membuang pita ibu
+
+Diagram alir di bawah membagi pita anak menjadi pita yang dijelaskan ibu dan pita yang harus disumbangkan ayah, lalu memeriksa tiap laki-laki.
 
 <Mermaid
   title={<>Memilah Pita Anak</>}
@@ -8,10 +22,20 @@ Setiap pita anak berasal dari ibu atau dari ayah. Jadi, buang pita yang bisa dij
   chart={"flowchart TD\n  C[Anak: 1, 3, 4, 6, 7] --> M[Dari ibu: 1, 4, 7]\n  C --> F[Pasti dari ayah: 3, 6]\n  F --> P[P: punya 3, tanpa 6]\n  F --> Q[Q: punya 3 dan 6]\n  F --> R[R: punya 6, tanpa 3]"}
 />
 
-Anak punya pita <InlineMath math="1" />, <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="6" />, dan <InlineMath math="7" />. Ibu punya <InlineMath math="1" />, <InlineMath math="4" />, dan <InlineMath math="7" />, jadi pita <InlineMath math="3" /> dan <InlineMath math="6" /> pasti berasal dari ayah. P punya pita <InlineMath math="3" /> tetapi tanpa <InlineMath math="6" />, R punya <InlineMath math="6" /> tetapi tanpa <InlineMath math="3" />, dan hanya Q yang punya keduanya. Jadi, laki-laki Q mungkin ayah biologis anak itu.
+Ibu menjelaskan pita <InlineMath math="1" />, <InlineMath math="4" />, dan <InlineMath math="7" />, jadi **pita <InlineMath math="3" /> dan <InlineMath math="6" /> pasti berasal dari ayah**.
 
-# Kenapa pilihan lain salah
+## Memeriksa ketiga calon ayah
 
-- Laki-laki P berbagi pita <InlineMath math="3" />, tetapi **dia tidak punya pita** <InlineMath math="6" />, yang juga tidak bisa dijelaskan oleh ibu.
-- Laki-laki R berbagi pita <InlineMath math="6" /> dan <InlineMath math="7" />, tetapi pita <InlineMath math="7" /> sudah milik ibu, dan dia tidak punya pita <InlineMath math="3" />.
-- Pilihan terakhir lupa bahwa ayah harus menjelaskan setiap pita yang tidak bisa dijelaskan ibu, dan hanya Q yang memenuhinya.
+- Laki-laki P punya pita <InlineMath math="3" /> tetapi **tidak punya pita <InlineMath math="6" />**, jadi ia tidak mungkin ayahnya.
+- Laki-laki Q punya **pita <InlineMath math="3" /> sekaligus pita <InlineMath math="6" />**, jadi ia mungkin ayahnya, dan pita <InlineMath math="8" /> miliknya hanya tidak diwariskan.
+- Laki-laki R punya pita <InlineMath math="6" /> tetapi **tidak punya pita <InlineMath math="3" />**, jadi ia tidak mungkin ayahnya.
+
+## Kekeliruan soal profil DNA
+
+- Laki-laki P dipilih karena mencocokkan **satu pita ayah saja**, padahal pita <InlineMath math="6" /> tetap tidak terjelaskan.
+- Laki-laki R dipilih karena menghitung pita <InlineMath math="7" />, padahal **pita <InlineMath math="7" /> sudah berasal dari ibu**, dan pita <InlineMath math="3" /> tetap tidak terjelaskan.
+- Memilih tidak satu pun menganggap pita yang sama sebagai alasan menolak semua laki-laki, padahal ujiannya adalah apakah **laki-laki itu membawa setiap pita yang tidak bisa dijelaskan ibu**, dan Q memenuhinya.
+
+# Jawaban
+
+**Laki-laki Q mungkin ayah biologis anak itu**, karena hanya ia yang membawa pita <InlineMath math="3" /> dan <InlineMath math="6" /> yang tidak bisa dijelaskan ibu.

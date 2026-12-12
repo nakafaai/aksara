@@ -1,6 +1,24 @@
-# Biarkan anak pertama membuka genotipe orang tua
+# Diketahui
 
-Golongan O adalah <InlineMath math="I^{O}I^{O}" /> (juga ditulis <InlineMath math="ii" />), jadi anak pertama menerima <InlineMath math="I^{O}" /> dari **setiap** orang tua. Ayah bergolongan darah A yang membawa <InlineMath math="I^{O}" /> pasti <InlineMath math="I^{A}I^{O}" />, dan ibu pasti <InlineMath math="I^{B}I^{O}" />.
+Seorang ayah bergolongan darah A dan seorang ibu bergolongan darah B memiliki **anak pertama bergolongan darah O**.
+
+# Ditanyakan
+
+Berapa peluang anak mereka berikutnya adalah perempuan bergolongan darah AB.
+
+# Penyelesaian
+
+Bayangkan dua kantong yang masing-masing berisi satu kelereng merah dan satu kelereng putih, dan seorang detektif yang melihat seorang anak memegang dua kelereng putih. **Setiap kantong pasti berisi kelereng putih**, dan satu petunjuk itu memberi tahu kamu isi kedua kantong sebelum pengambilan baru dilakukan.
+
+> Golongan darah O hanya mungkin sebagai <InlineMath math="I^{O}I^{O}" />, jadi anak bergolongan O membuktikan bahwa kedua orang tua membawa alel resesif <InlineMath math="I^{O}" />.
+
+## Menentukan genotipe orang tua
+
+Anak pertama adalah <InlineMath math="I^{O}I^{O}" /> (juga ditulis <InlineMath math="ii" />), jadi ia menerima <InlineMath math="I^{O}" /> dari **setiap orang tua**. Ayah bergolongan darah A yang membawa <InlineMath math="I^{O}" /> pasti <InlineMath math="I^{A}I^{O}" />, dan ibu bergolongan darah B yang membawanya pasti <InlineMath math="I^{B}I^{O}" />.
+
+## Menyilangkan dua genotipe
+
+Diagram alir di bawah menyilangkan <InlineMath math="I^{A}I^{O}" /> dengan <InlineMath math="I^{B}I^{O}" /> dan menunjukkan empat anak dengan peluang yang sama.
 
 <Mermaid
   title={<>Persilangan <InlineMath math="I^{A}I^{O}\times I^{B}I^{O}" /></>}
@@ -8,14 +26,22 @@ Golongan O adalah <InlineMath math="I^{O}I^{O}" /> (juga ditulis <InlineMath mat
   chart={"flowchart TD\n  F[Ayah A: IA IO] --> AB[IA IB: AB, 1/4]\n  F --> AO[IA IO: A, 1/4]\n  M[Ibu B: IB IO] --> AB\n  M --> BO[IB IO: B, 1/4]\n  F --> OO[IO IO: O, 1/4]\n  M --> AO\n  M --> OO\n  F --> BO"}
 />
 
-Setiap orang tua mewariskan salah satu alel dengan peluang setengah, jadi <InlineMath math="P(I^{A}I^{B})=\frac{1}{2}\times\frac{1}{2}=\frac{1}{4}" />. Jenis kelamin ditentukan secara bebas, dengan <InlineMath math="P(\text{perempuan})=\frac{1}{2}" />:
+Hanya satu dari empat anak yang sama besar peluangnya adalah <InlineMath math="I^{A}I^{B}" />, jadi **peluang golongan AB adalah satu per empat**.
 
-<BlockMath math="P(\text{perempuan AB})=\frac{1}{4}\times\frac{1}{2}=\frac{1}{8}." />
+## Menambahkan peluang anak perempuan
 
-Anak pertama tidak mengubah peluang anak berikutnya, ia hanya membuktikan genotipenya. Jadi, peluangnya adalah <InlineMath math="\frac{1}{8}" />.
+Jenis kelamin ditentukan secara bebas dari golongan darah, jadi kedua peluang itu dikalikan.
 
-# Kenapa pilihan lain salah
+<BlockMath math="\begin{aligned} P(I^{A}I^{B}) &= \tfrac{1}{2}\times\tfrac{1}{2} = \tfrac{1}{4} \\ P(\text{perempuan}) &= \tfrac{1}{2} \\ P(\text{perempuan AB}) &= \tfrac{1}{4}\times\tfrac{1}{2} = \tfrac{1}{8} \end{aligned}" />
+
+Anak pertama tidak mengubah peluang anak berikutnya, ia hanya **membuktikan genotipe orang tua**.
+
+## Kekeliruan soal persilangan golongan darah
 
 - <InlineMath math="\frac{1}{4}" /> adalah peluang golongan AB saja dan **melupakan peluang anak perempuan**.
-- <InlineMath math="\frac{1}{2}" /> hanya peluang anak perempuan.
-- <InlineMath math="\frac{1}{32}" /> mengabaikan bukti dari anak pertama dan menganggap setiap orang tua heterozigot dengan peluang setengah.
+- <InlineMath math="\frac{1}{2}" /> **hanya peluang anak perempuan** dan mengabaikan golongan darah.
+- <InlineMath math="\frac{1}{32}" /> mengabaikan bukti dari anak pertama dan **menganggap setiap orang tua heterozigot** dengan peluang hanya setengah.
+
+# Jawaban
+
+Peluang anak berikutnya adalah perempuan bergolongan darah AB sebesar **<InlineMath math="\frac{1}{8}" />**.
