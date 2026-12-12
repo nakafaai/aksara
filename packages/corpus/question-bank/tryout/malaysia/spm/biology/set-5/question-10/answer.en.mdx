@@ -1,13 +1,37 @@
-# Build oxygen use from three factors and multiply them
+# Given
 
-Oxygen used per minute is the blood pumped per minute times the oxygen **taken out of each litre**. Blood pumped per minute is heart rate times stroke volume, and heart rate comes from the gap between beats on the ECG.
+The ECG paper moves at **<InlineMath math="25\text{ mm}" /> per second**, and the R waves are <InlineMath math="20\text{ mm}" /> apart at rest and <InlineMath math="12\text{ mm}" /> apart in exercise. **Stroke volume rises from <InlineMath math="70" /> to <InlineMath math="100\text{ mL}" />**. Arterial blood carries <InlineMath math="200\text{ mL}" /> of oxygen per litre, and **venous blood falls from <InlineMath math="150" /> to <InlineMath math="80\text{ mL}" /> per litre**.
 
-<MathContainer>
-<BlockMath math="\text{rest}: \frac{20}{25}=0.8\text{ s per beat}\Rightarrow\frac{60}{0.8}=75\text{ beats/min},\qquad \text{exercise}: \frac{12}{25}=0.48\text{ s}\Rightarrow125\text{ beats/min}" />
-<BlockMath math="\text{rest}: 75\times0.070=5.25\text{ L/min},\ \ 5.25\times(200-150)\approx263\text{ mL/min}" />
-<BlockMath math="\text{exercise}: 125\times0.100=12.5\text{ L/min},\ \ 12.5\times(200-80)=1500\text{ mL/min}" />
-<BlockMath math="\frac{1500}{263}\approx5.7" />
-</MathContainer>
+# Asked
+
+By what factor the oxygen used by the body per minute rises from rest to exercise.
+
+# Solution
+
+A delivery van brings more goods per hour when it makes more trips, carries a bigger load and unloads more of it at each stop. **Three modest gains multiply into a large one**.
+
+> Oxygen used per minute is heart rate times stroke volume times the oxygen taken out of each litre of blood.
+
+## Heart rate from the ECG
+
+The gap between R waves is one beat, and **dividing it by the paper speed gives the time per beat**.
+
+<BlockMath math="\begin{aligned}
+\text{rest}&:\ \frac{20}{25}=0.8\text{ s per beat}\ \Rightarrow\ \frac{60}{0.8}=75\text{ beats/min}\\
+\text{exercise}&:\ \frac{12}{25}=0.48\text{ s per beat}\ \Rightarrow\ \frac{60}{0.48}=125\text{ beats/min}
+\end{aligned}" />
+
+## Blood pumped and oxygen taken out
+
+Blood pumped per minute is heart rate times stroke volume, and **each litre gives up the difference between arterial and venous oxygen**.
+
+<BlockMath math="\begin{aligned}
+\text{rest}&:\ 75\times0.070=5.25\text{ L/min},\quad 5.25\times(200-150)\approx263\text{ mL/min}\\
+\text{exercise}&:\ 125\times0.100=12.5\text{ L/min},\quad 12.5\times(200-80)=1500\text{ mL/min}\\
+\text{factor}&:\ \frac{1500}{263}\approx5.7
+\end{aligned}" />
+
+The chart below shows how many times each factor rises in exercise. Compare the three separate bars with the bar for oxygen used per minute.
 
 <Chart
   title={<>How Much Each Factor Rises During Exercise</>}
@@ -20,10 +44,14 @@ Oxygen used per minute is the blood pumped per minute times the oxygen **taken o
   description={<>Heart rate rises <InlineMath math="1.67" /> times, stroke volume <InlineMath math="1.43" /> times and the oxygen taken from each litre <InlineMath math="2.4" /> times. Multiplied together, oxygen used per minute rises <InlineMath math="5.7" /> times.</>}
 />
 
-Each factor rises a little, but because they multiply, oxygen use rises about <InlineMath math="5.7" /> times.
+None of the three factors even triples, yet **their product rises about <InlineMath math="5.7" /> times**, because the body raises heart rate, stroke volume and oxygen extraction together.
 
-# Why the other options are wrong
+## Options that stop at one or two factors
 
 - About <InlineMath math="1.7" /> times counts only the **faster heart rate**, <InlineMath math="\tfrac{125}{75}" />.
-- About <InlineMath math="2.4" /> times counts only the **rise in blood pumped**, <InlineMath math="\tfrac{12.5}{5.25}" />, or only the extra oxygen taken from each litre, and misses the other factor.
+- About <InlineMath math="2.4" /> times counts only the rise in blood pumped, <InlineMath math="\tfrac{12.5}{5.25}" />, or only the extra oxygen taken from each litre, and **misses the other factor**.
 - About <InlineMath math="4.0" /> times multiplies heart rate by oxygen taken per litre, <InlineMath math="1.67\times2.4" />, and **leaves out the larger stroke volume**.
+
+# Answer
+
+The oxygen used per minute rises **about <InlineMath math="5.7" /> times**, from about <InlineMath math="263" /> to <InlineMath math="1500\text{ mL/min}" />.

@@ -1,13 +1,37 @@
-# Den Sauerstoffverbrauch aus drei Faktoren aufbauen und multiplizieren
+# Gegeben
 
-Der Sauerstoffverbrauch je Minute ist das gepumpte Blut je Minute mal dem Sauerstoff, der **jedem Liter entnommen** wird. Das gepumpte Blut je Minute ist Herzfrequenz mal Schlagvolumen, und die Herzfrequenz folgt aus dem Abstand der Schläge im EKG.
+Das EKG-Papier läuft mit **<InlineMath math="25\text{ mm}" /> pro Sekunde**, und die R-Zacken liegen in Ruhe <InlineMath math="20\text{ mm}" />, bei Belastung <InlineMath math="12\text{ mm}" /> auseinander. **Das Schlagvolumen steigt von <InlineMath math="70" /> auf <InlineMath math="100\text{ mL}" />**. Arterielles Blut trägt <InlineMath math="200\text{ mL}" /> Sauerstoff pro Liter, und **venöses Blut sinkt von <InlineMath math="150" /> auf <InlineMath math="80\text{ mL}" /> pro Liter**.
 
-<MathContainer>
-<BlockMath math="\text{Ruhe}: \frac{20}{25}=0{,}8\text{ s je Schlag}\Rightarrow\frac{60}{0{,}8}=75\text{ Schläge/min},\qquad \text{Belastung}: \frac{12}{25}=0{,}48\text{ s}\Rightarrow125\text{ Schläge/min}" />
-<BlockMath math="\text{Ruhe}: 75\cdot0{,}070=5{,}25\text{ L/min},\ \ 5{,}25\cdot(200-150)\approx263\text{ mL/min}" />
-<BlockMath math="\text{Belastung}: 125\cdot0{,}100=12{,}5\text{ L/min},\ \ 12{,}5\cdot(200-80)=1500\text{ mL/min}" />
-<BlockMath math="\frac{1500}{263}\approx5{,}7" />
-</MathContainer>
+# Gesucht
+
+Um welchen Faktor der Sauerstoffverbrauch des Körpers pro Minute von Ruhe zu Belastung steigt.
+
+# Lösung
+
+Ein Lieferwagen bringt pro Stunde mehr Ware, wenn er öfter fährt, mehr lädt und an jedem Halt mehr ablädt. **Drei bescheidene Steigerungen multiplizieren sich zu einer großen**.
+
+> Der Sauerstoffverbrauch pro Minute ist Herzfrequenz mal Schlagvolumen mal dem Sauerstoff, der jedem Liter Blut entnommen wird.
+
+## Herzfrequenz aus dem EKG
+
+Der Abstand zwischen zwei R-Zacken ist ein Herzschlag, und **geteilt durch die Papiergeschwindigkeit ergibt er die Zeit pro Schlag**.
+
+<BlockMath math="\begin{aligned}
+\text{Ruhe}&:\ \frac{20}{25}=0{,}8\text{ s je Schlag}\ \Rightarrow\ \frac{60}{0{,}8}=75\text{ Schläge/min}\\
+\text{Belastung}&:\ \frac{12}{25}=0{,}48\text{ s je Schlag}\ \Rightarrow\ \frac{60}{0{,}48}=125\text{ Schläge/min}
+\end{aligned}" />
+
+## Gepumptes Blut und entnommener Sauerstoff
+
+Das Herzzeitvolumen ist Herzfrequenz mal Schlagvolumen, und **jeder Liter gibt die Differenz zwischen arteriellem und venösem Sauerstoff ab**.
+
+<BlockMath math="\begin{aligned}
+\text{Ruhe}&:\ 75\cdot0{,}070=5{,}25\text{ L/min},\quad 5{,}25\cdot(200-150)\approx263\text{ mL/min}\\
+\text{Belastung}&:\ 125\cdot0{,}100=12{,}5\text{ L/min},\quad 12{,}5\cdot(200-80)=1500\text{ mL/min}\\
+\text{Faktor}&:\ \frac{1500}{263}\approx5{,}7
+\end{aligned}" />
+
+Das Diagramm unten zeigt, um wie viel jeder Faktor bei Belastung steigt. Vergleiche die drei einzelnen Balken mit dem Balken für den Sauerstoffverbrauch pro Minute.
 
 <Chart
   title={<>Wie stark jeder Faktor bei Belastung steigt</>}
@@ -20,10 +44,14 @@ Der Sauerstoffverbrauch je Minute ist das gepumpte Blut je Minute mal dem Sauers
   description={<>Die Herzfrequenz steigt auf das <InlineMath math="1{,}67" />-Fache, das Schlagvolumen auf das <InlineMath math="1{,}43" />-Fache und der aus jedem Liter entnommene Sauerstoff auf das <InlineMath math="2{,}4" />-Fache. Zusammen steigt der Sauerstoffverbrauch je Minute auf das <InlineMath math="5{,}7" />-Fache.</>}
 />
 
-Jeder Faktor steigt nur mäßig, doch weil sie sich multiplizieren, steigt der Sauerstoffverbrauch etwa auf das <InlineMath math="5{,}7" />-Fache.
+Keiner der drei Faktoren verdreifacht sich auch nur, doch **ihr Produkt steigt etwa auf das <InlineMath math="5{,}7" />-Fache**, weil der Körper Herzfrequenz, Schlagvolumen und Sauerstoffausschöpfung gleichzeitig erhöht.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit nur einem oder zwei Faktoren
 
-- Etwa das <InlineMath math="1{,}7" />-Fache zählt nur die **höhere Herzfrequenz**, <InlineMath math="\tfrac{125}{75}" />.
-- Etwa das <InlineMath math="2{,}4" />-Fache zählt nur den **Anstieg des gepumpten Blutes**, <InlineMath math="\tfrac{12{,}5}{5{,}25}" />, oder nur den zusätzlich je Liter entnommenen Sauerstoff, und übersieht den anderen Faktor.
-- Etwa das <InlineMath math="4{,}0" />-Fache multipliziert Herzfrequenz und je Liter entnommenen Sauerstoff, <InlineMath math="1{,}67\cdot2{,}4" />, und **lässt das größere Schlagvolumen weg**.
+- Etwa <InlineMath math="1{,}7" />-mal berücksichtigt nur die **höhere Herzfrequenz**, <InlineMath math="\tfrac{125}{75}" />.
+- Etwa <InlineMath math="2{,}4" />-mal berücksichtigt nur das gestiegene Herzzeitvolumen, <InlineMath math="\tfrac{12{,}5}{5{,}25}" />, oder nur den zusätzlich entnommenen Sauerstoff pro Liter und **übersieht den anderen Faktor**.
+- Etwa <InlineMath math="4{,}0" />-mal multipliziert Herzfrequenz mit dem entnommenen Sauerstoff pro Liter, <InlineMath math="1{,}67\cdot2{,}4" />, und **lässt das größere Schlagvolumen weg**.
+
+# Antwort
+
+Der Sauerstoffverbrauch pro Minute steigt **etwa auf das <InlineMath math="5{,}7" />-Fache**, von etwa <InlineMath math="263" /> auf <InlineMath math="1500\text{ mL/min}" />.

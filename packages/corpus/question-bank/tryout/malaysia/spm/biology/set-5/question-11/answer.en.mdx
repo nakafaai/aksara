@@ -1,11 +1,28 @@
-# Work out each tube's dilution, then compare the last tubes that clump
+# Given
 
-Each tube halves the serum again, so moving **three tubes further** means the serum can be diluted <InlineMath math="2^3" /> times more and still work. That tells us how much more antibody it holds.
+Serum is diluted along a row of tubes, with **tube <InlineMath math="1" /> diluted <InlineMath math="10" /> times and each later tube twice as dilute** as the one before. The titre is the greatest dilution that still clumps the bacteria. **Serum from day <InlineMath math="2" /> clumps tubes <InlineMath math="1" /> to <InlineMath math="6" />**, and serum from day <InlineMath math="16" /> clumps tubes <InlineMath math="1" /> to <InlineMath math="9" />.
 
-<MathContainer>
-<BlockMath math="\text{tube }n: 10\times2^{\,n-1},\qquad \text{tube }6: 10\times2^5=320,\qquad \text{tube }9: 10\times2^8=2560" />
-<BlockMath math="\frac{2560}{320}=8" />
-</MathContainer>
+# Asked
+
+Which of the statements I to IV about the antibody titre of the patient are correct.
+
+# Solution
+
+A strong squash drink still tastes of orange after you add plenty of water, while a weak one goes bland quickly. **The more antibody a serum holds, the further it can be diluted** and still clump the bacteria.
+
+> Each extra tube halves the serum again, so a serum that works three tubes further holds about <InlineMath math="2^3=8" /> times as much antibody.
+
+## Working out the dilution of each tube
+
+Tube <InlineMath math="1" /> is diluted <InlineMath math="10" /> times and **every later tube doubles the dilution**, so tube <InlineMath math="n" /> holds serum diluted <InlineMath math="10\times2^{n-1}" /> times.
+
+<BlockMath math="\begin{aligned}
+\text{tube }6&:\ 10\times2^5=320\\
+\text{tube }9&:\ 10\times2^8=2560\\
+\text{ratio}&:\ \frac{2560}{320}=8
+\end{aligned}" />
+
+The chart below compares the titres of the two samples. Look at how many times higher the second bar stands.
 
 <Chart
   title={<>Antibody Titre in the Two Samples</>}
@@ -18,15 +35,21 @@ Each tube halves the serum again, so moving **three tubes further** means the se
   description={<>On day two the serum still clumps the bacteria at one part in <InlineMath math="320" />. On day sixteen it does so at one part in <InlineMath math="2560" />, eight times as dilute.</>}
 />
 
-- I: tube <InlineMath math="6" /> holds serum diluted <InlineMath math="320" /> times, so the titre is one part in <InlineMath math="320" />. Statement I is correct.
-- II: the second serum still works when diluted <InlineMath math="8" /> times further, so it holds about <InlineMath math="8" /> times as much antibody. Statement II is correct.
-- III: the antibody rose during the illness because the patient's own plasma cells made it, which is **active** immunity. Statement III is wrong.
-- IV: an antibody has two antigen-binding sites. Bound to two bacteria at once, antibodies link many bacteria into clumps. Statement IV is correct.
+The day <InlineMath math="16" /> serum still clumps the bacteria when it is eight times more dilute, so **the antibody concentration rose about eight times** while the patient's immune system responded.
 
-So statements I, II and IV are correct.
+## Judging each statement
 
-# Why the other options are wrong
+- I is correct. Tube <InlineMath math="6" /> holds serum diluted <InlineMath math="320" /> times, so **the titre is one part in <InlineMath math="320" />**.
+- II is correct. The second serum works <InlineMath math="8" /> times more dilute, so it holds **about eight times as much antibody**.
+- III is wrong. The patient's own lymphocytes made the antibody during the illness, which is **active immunity**, not received antibodies.
+- IV is correct. **Each antibody has two antigen-binding sites**, so it can hold two bacteria at once and link many into clumps.
+
+## Where the dilution count goes wrong
 
 - I and IV only rejects II, often after taking three more tubes as **three times as much antibody**, instead of <InlineMath math="2\times2\times2=8" /> times.
 - II and III only rejects the titre and the **two binding sites**, and calls the response passive.
 - I, II and III only accepts III, **although the patient's own cells made the antibody**.
+
+# Answer
+
+Statements **I, II and IV are correct**, because the titre rises from one part in <InlineMath math="320" /> to one part in <InlineMath math="2560" />, an eightfold rise made by the patient's own lymphocytes, and antibodies clump bacteria through their two binding sites.
