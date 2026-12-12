@@ -1,6 +1,27 @@
-# Koreksi kedua pembacaan, lalu hitung luas sampai massa
+# Diketahui
 
-Kesalahan nol positif **dikurangkan** dari setiap pembacaan: <InlineMath math="3{,}46 - 0{,}04 = 3{,}42" /> cm dan <InlineMath math="2{,}86 - 0{,}04 = 2{,}82" /> cm.
+Sebuah jangka sorong punya **kesalahan nol <InlineMath math="+0{,}04\text{ cm}" />**. Pembacaannya <InlineMath math="3{,}46\text{ cm}" /> pada sisi luar sebuah pipa aluminium dan <InlineMath math="2{,}86\text{ cm}" /> pada sisi dalam. Pipa itu panjangnya <InlineMath math="50{,}0\text{ cm}" />, massa jenis aluminium <InlineMath math="2{,}70\text{ g cm}^{-3}" />, dan luas penampang dindingnya <InlineMath math="\tfrac{\pi}{4}(D^2-d^2)" />.
+
+# Ditanyakan
+
+Massa pipa itu, dan pengaruh mengabaikan kesalahan nol terhadap hasilnya.
+
+# Penyelesaian
+
+Bayangkan timbangan dapur yang menunjukkan beberapa gram walau kosong. Kamu mengurangkan angka itu dari setiap penimbangan, dan **selisih dua penimbangan tetap benar** walau kamu lupa. Perhitungan yang menjumlahkan pembacaan tidak semudah itu.
+
+> Kesalahan nol positif dikurangkan dari setiap pembacaan, dan ia hanya saling meniadakan pada selisih biasa, tidak pada selisih kuadrat.
+
+## Mengoreksi kedua pembacaan
+
+Kesalahan nol dikurangkan dari tiap diameter sebelum **luas apa pun dihitung**:
+
+<BlockMath math="\begin{aligned}
+D&=3{,}46-0{,}04=3{,}42\text{ cm}\\
+d&=2{,}86-0{,}04=2{,}82\text{ cm}
+\end{aligned}" />
+
+Diagram alir berikut mengikuti pembacaan yang sudah dikoreksi sampai ke massa. Baca dari kiri ke kanan.
 
 <Mermaid
   title={<>Dari Dua Pembacaan ke Massa</>}
@@ -14,12 +35,37 @@ Kesalahan nol positif **dikurangkan** dari setiap pembacaan: <InlineMath math="3
   `}
 />
 
-Luas dinding <InlineMath math="\tfrac{\pi}{4}(3{,}42^2 - 2{,}82^2) = 2{,}94\text{ cm}^2" />, jadi volumenya <InlineMath math="2{,}94 \times 50{,}0 = 147\text{ cm}^3" /> dan massanya <InlineMath math="147 \times 2{,}70 = 397" /> g.
+**Tiap langkah mengalikan langkah sebelumnya**, jadi kesalahan pada luas langsung terbawa ke massa.
 
-Kesalahan nol saling meniadakan pada tebal dinding, <InlineMath math="D - d" />, tetapi tidak pada <InlineMath math="D^2 - d^2 = (D - d)(D + d)" />. Dengan pembacaan mentah, luasnya <InlineMath math="2{,}98\text{ cm}^2" /> dan massanya <InlineMath math="402" /> g, sekitar <InlineMath math="1{,}3\%" /> terlalu besar.
+## Massa pipa
 
-# Kenapa pilihan lain salah
+Luas dinding, volume, dan **massa didapat berurutan**:
 
-- Kesalahan itu **tidak saling meniadakan**, karena luas bergantung pada <InlineMath math="D + d" />, yang memuat dua kali kesalahan nol.
-- <InlineMath math="402\text{ g}" /> adalah massa tanpa koreksi, jadi tidak mungkin hasil dari kesalahan yang saling meniadakan.
-- <InlineMath math="1590\text{ g}" /> memakai diameter sebagai jari-jari, sehingga luasnya empat kali terlalu besar.
+<BlockMath math="\begin{aligned}
+A&=\tfrac{\pi}{4}(3{,}42^2-2{,}82^2)=2{,}941\text{ cm}^2\\
+V&=2{,}941\times50{,}0=147{,}0\text{ cm}^3\\
+m&=147{,}0\times2{,}70=397\text{ g}
+\end{aligned}" />
+
+## Mengabaikan kesalahan nol
+
+Tebal dinding <InlineMath math="D-d" /> sama saja dengan kedua cara, tetapi **luasnya juga bergantung pada <InlineMath math="D+d" />**, yang menyimpan dua kali kesalahan nol:
+
+<BlockMath math="D^2-d^2=(D-d)(D+d)" />
+
+Dengan pembacaan mentah, massanya jadi lebih besar:
+
+<BlockMath math="\begin{aligned}
+m'&=\tfrac{\pi}{4}(3{,}46^2-2{,}86^2)\times50{,}0\times2{,}70=402\text{ g}\\
+\tfrac{m'-m}{m}&=\tfrac{402{,}1-397{,}0}{397{,}0}\times100\%=1{,}3\%
+\end{aligned}" />
+
+## Klaim yang meleset
+
+- Menyebut kesalahannya saling meniadakan sama dengan memperlakukan luas seperti tebal, padahal **jumlah <InlineMath math="D+d" /> menyimpan kesalahan itu**.
+- <InlineMath math="402\text{ g}" /> adalah massa dari pembacaan mentah, padahal kesalahan nol harus dikurangkan dulu.
+- <InlineMath math="1590\text{ g}" /> memakai diameter sebagai jari-jari, padahal itu membuat luasnya empat kali terlalu besar.
+
+# Jawaban
+
+**Massa pipa itu <InlineMath math="397\text{ g}" />, dan mengabaikan kesalahan nol membuatnya sekitar <InlineMath math="1{,}3\%" /> terlalu besar**.
