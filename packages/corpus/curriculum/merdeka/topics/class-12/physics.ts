@@ -19,7 +19,7 @@ export const merdekaClass12PhysicsTopicNodes = [
             ...merdekaLearningOutcomes,
           },
           {
-            code: "Bab 2 Listrik Arus Searah, A sampai D dan F",
+            code: "Bab 2 Listrik Arus Searah, A sampai F",
             ...physicsBookXII,
           },
         ],

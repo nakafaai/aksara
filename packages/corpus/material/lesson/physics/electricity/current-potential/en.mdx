@@ -1,0 +1,103 @@
+export const metadata = {
+  title: "Electric Current and Potential Difference",
+  description:
+    "Find current as the charge passing each second, potential difference as energy per coulomb, and use Ohm's law to read a current against voltage graph.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electricity",
+};
+
+## Charge Flowing Each Second
+
+**Electric current** is the amount of charge that passes a point in a wire each second, and **potential difference** is the energy each coulomb of that charge transfers between two points. Together with Ohm's law they give three rules you'll use in every circuit:
+
+<BlockMath math="I = \frac{Q}{t}, \qquad V = \frac{W}{Q}, \qquad V = IR" />
+
+Here <InlineMath math="I" /> is current in amperes, <InlineMath math="Q" /> is charge in coulombs, <InlineMath math="t" /> is time in seconds, <InlineMath math="V" /> is potential difference in volts, <InlineMath math="W" /> is energy in joules, and <InlineMath math="R" /> is resistance in ohms. On the graph further down, you change <InlineMath math="V" /> and <InlineMath math="R" /> and read the current straight away.
+
+## Counting Charge in a Wire
+
+Picture the free electrons inside a copper wire as marbles packed into a tube. Push one marble in at one end and one pops out at the other almost at once. A battery does that pushing: its **electric field** reaches along the whole wire, so every free electron starts drifting together.
+
+An ammeter counts the charge that crosses one point. One ampere means **one coulomb of charge every second**, and each electron carries only <InlineMath math="1.60 \times 10^{-19}\text{ C}" />, so a single coulomb needs an enormous crowd of electrons.
+
+Suppose a lamp draws <InlineMath math="0.50\text{ A}" /> for <InlineMath math="2" /> minutes. First turn the time into seconds, <InlineMath math="t = 120\text{ s}" />, then rearrange <InlineMath math="I = Q/t" /> for the charge and divide by the charge on one electron:
+
+<MathContainer>
+<BlockMath math="Q = It = 0.50 \times 120 = 60\text{ C}" />
+<BlockMath math="N = \frac{Q}{e} = \frac{60}{1.60 \times 10^{-19}} = 3.75 \times 10^{20}" />
+</MathContainer>
+
+Check the size of the answer by working backwards: <InlineMath math="3.75 \times 10^{20}" /> electrons times <InlineMath math="1.60 \times 10^{-19}\text{ C}" /> gives back <InlineMath math="60\text{ C}" />, and <InlineMath math="60\text{ C}" /> over <InlineMath math="120\text{ s}" /> gives back <InlineMath math="0.50\text{ A}" />.
+
+> Current doesn't get used up in a lamp. Every electron that enters the filament leaves it again, so the current is the same on both sides of a component in series.
+
+Electrons in a metal drift from the negative terminal to the positive terminal. Circuit diagrams still draw **conventional current** from positive to negative, the direction a positive charge would move. Both describe the same flow, so pick the convention your diagram uses and stay with it.
+
+## Energy Carried per Coulomb
+
+Current tells you how much charge flows. Potential difference tells you how much energy each coulomb hands over on its way through a component. A <InlineMath math="6\text{ V}" /> lamp turns **six joules of electrical energy into light and heat for every coulomb** that passes through it.
+
+A voltmeter measures this by connecting across the two ends of the component, never in line with it. Rearranging <InlineMath math="V = W/Q" /> gives the energy transferred, and since <InlineMath math="Q = It" />, you can write the energy straight from meter readings:
+
+<BlockMath math="W = VQ = VIt" />
+
+Take that <InlineMath math="6\text{ V}" /> lamp carrying <InlineMath math="1.5\text{ A}" /> for <InlineMath math="10\text{ s}" />. The charge through it is <InlineMath math="15\text{ C}" />, and each coulomb transfers <InlineMath math="6\text{ J}" />:
+
+<BlockMath math="W = 6 \times 1.5 \times 10 = 90\text{ J}" />
+
+As a check, <InlineMath math="90\text{ J}" /> shared among <InlineMath math="15\text{ C}" /> is <InlineMath math="6\text{ J}" /> per coulomb, which is the <InlineMath math="6\text{ V}" /> you started with. A common slip is to use the battery's label instead of the voltmeter reading across the lamp. Only the potential difference across the component counts.
+
+## Ohm Law in a Graph
+
+When you raise the potential difference across a metal wire kept at a steady temperature, the current rises in step. Double the voltage and the current doubles. That straight-line rule is **Ohm's law**, and the constant ratio <InlineMath math="V/I" /> is the wire's resistance <InlineMath math="R" />.
+
+How does resistance change the line? Set a resistance, then slide the potential difference and watch the marked current on the graph.
+
+<MathVisual
+  title={<>Current against Potential Difference for an Ohmic Conductor</>}
+  description={
+    <>
+      Current <InlineMath math="I" /> scales linearly with voltage{" "}
+      <InlineMath math="V" />. Across <InlineMath math="4\ \Omega" />,{" "}
+      <InlineMath math="6\text{ V}" /> drives <InlineMath math="1.5\text{ A}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 12 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "r", min: 2, max: 12, value: 4, step: 0.5, label: "r" },
+      { name: "p", min: 0, max: 12, value: 6, step: 0.5, label: "p" },
+    ],
+    objects: [
+      { id: "ohm", kind: "function", appearance: "primary", formula: "x/r", domain: { min: 0, max: 12 } },
+      { id: "now", kind: "marker", x: "p", y: "p/r", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "p/r" },
+    ],
+  }}
+  labels={{
+    r: <>Resistance <InlineMath math="R" /> in <InlineMath math="\Omega" /></>,
+    p: <>Potential difference <InlineMath math="V" /> in <InlineMath math="\text{V}" /></>,
+    current: <>Current <InlineMath math="I" /> in <InlineMath math="\text{A}" /></>,
+  }}
+/>
+
+A larger resistance gives a **flatter line**, because the gradient of a current against voltage graph equals <InlineMath math="1/R" />. Every line still passes through the origin: no potential difference, no current.
+
+### Steady Metal Resistor
+
+For the default setting, <InlineMath math="R = 4\ \Omega" /> and <InlineMath math="V = 6\text{ V}" />. Ohm's law gives the current directly:
+
+<BlockMath math="I = \frac{V}{R} = \frac{6}{4} = 1.5\text{ A}" />
+
+The marker on the graph sits at <InlineMath math="1.5\text{ A}" />. Raise the voltage to <InlineMath math="12\text{ V}" /> and the current becomes <InlineMath math="3.0\text{ A}" />, so the ratio <InlineMath math="V/I" /> stays at <InlineMath math="4\ \Omega" />. That **constant ratio** is what makes the resistor ohmic.
+
+### Glowing Filament Lamp
+
+A filament lamp breaks the pattern. As the current grows, the filament heats up, its metal atoms vibrate harder, and electrons collide with them more often. So the **resistance rises with temperature**, and the graph bends toward the voltage axis instead of staying straight.
+
+You can still find the resistance at one point with <InlineMath math="R = V/I" />. A lamp reading <InlineMath math="2.0\text{ V}" /> and <InlineMath math="0.40\text{ A}" /> has <InlineMath math="5.0\ \Omega" />, while at <InlineMath math="6.0\text{ V}" /> and <InlineMath math="0.75\text{ A}" /> it has <InlineMath math="8.0\ \Omega" />. Ohm's law describes the ratio at each moment, but only an ohmic conductor keeps that ratio fixed.

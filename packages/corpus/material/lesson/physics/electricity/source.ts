@@ -11,7 +11,13 @@ const lesson: LessonModule = {
     de: "elektrizitaet",
     ms: "elektrik",
   },
-  sections: ["current-resistance"],
+  sections: [
+    "current-potential",
+    "resistivity",
+    "circuits",
+    "internal-resistance",
+    "electrical-power",
+  ],
   slug: "electricity",
   translations: {
     en: {

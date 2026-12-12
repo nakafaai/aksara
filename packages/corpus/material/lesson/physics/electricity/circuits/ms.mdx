@@ -1,0 +1,126 @@
+export const metadata = {
+  title: "Litar Bersiri dan Selari",
+  description:
+    "Gabungkan perintang secara bersiri dan selari, guna hukum simpang dan hukum gelung Kirchhoff, dan ramalkan kesannya apabila satu mentol dalam litar terputus.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektrik",
+};
+
+## Dua Cara Menyambung Perintang
+
+Perintang yang disambung **bersiri** tersusun satu selepas satu pada satu laluan, jadi arus yang sama melalui setiap perintang dan rintangannya dijumlahkan. Perintang yang disambung **selari** berada pada cabang berasingan antara dua titik yang sama, jadi setiap satu menerima beza keupayaan yang sama dan jumlah rintangan berkurang:
+
+<BlockMath math="R_{\text{bersiri}} = R_1 + R_2, \qquad \frac{1}{R_{\text{selari}}} = \frac{1}{R_1} + \frac{1}{R_2}" />
+
+Mengapakah menambah perintang secara selari mengurangkan jumlah rintangan? Cabang baharu membuka **laluan tambahan bagi cas**, seperti kaunter bayaran kedua yang dibuka di sebuah kedai. Lebih banyak arus mengalir untuk tolakan yang sama, dan arus yang lebih besar pada voltan yang sama bermaksud rintangan yang lebih kecil.
+
+Tetapkan <InlineMath math="R_1 = 6\ \Omega" /> dan ubah <InlineMath math="R_2" />. Jumlah yang manakah boleh melebihi <InlineMath math="6\ \Omega" />?
+
+<MathVisual
+  title={<>Rintangan Berkesan Susunan Bersiri dan Selari</>}
+  description={
+    <>
+      Dengan <InlineMath math="R_1 = 6\ \Omega" />, susunan bersiri terus naik
+      manakala lengkung selari tidak pernah melepasi{" "}
+      <InlineMath math="6\ \Omega" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 28 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 1, max: 20, value: 3, step: 1, label: "q" },
+    ],
+    objects: [
+      { id: "series", kind: "function", appearance: "secondary", formula: "6 + x", domain: { min: 0, max: 20 } },
+      { id: "parallel", kind: "function", appearance: "primary", formula: "6x/(6 + x)", domain: { min: 0, max: 20 } },
+      { id: "series-now", kind: "marker", x: "q", y: "6 + q", appearance: "warning" },
+      { id: "parallel-now", kind: "marker", x: "q", y: "6q/(6 + q)", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "series-total", formula: "6 + q" },
+      { key: "parallel-total", formula: "6q/(6 + q)" },
+    ],
+  }}
+  labels={{
+    q: <>Rintangan <InlineMath math="R_2" /> dalam <InlineMath math="\Omega" /></>,
+    "series-total": <>Rintangan bersiri dalam <InlineMath math="\Omega" /></>,
+    "parallel-total": <>Rintangan selari dalam <InlineMath math="\Omega" /></>,
+  }}
+/>
+
+Garis bersiri terus mendaki, tetapi lengkung selari mendatar di bawah <InlineMath math="6\ \Omega" />. Pasangan selari **sentiasa lebih kecil daripada cabang terkecilnya**, jadi jika jawapan selari kamu lebih besar daripada salah satu perintang, ada langkah yang silap.
+
+## Hukum Simpang dan Gelung
+
+Gustav Kirchhoff menukar dua hukum keabadian kepada peraturan yang boleh menyelesaikan apa-apa litar, serumit mana pun bentuknya. Kedua-dua peraturan itu wajar digunakan untuk menyemak setiap jawapan.
+
+**Hukum simpang** berasal daripada keabadian cas. Cas tidak boleh berkumpul di simpang, jadi jumlah arus yang masuk sama dengan jumlah arus yang keluar:
+
+<BlockMath math="\sum I_{\text{masuk}} = \sum I_{\text{keluar}}" />
+
+**Hukum gelung** berasal daripada keabadian tenaga. Kelilingi mana-mana gelung tertutup, dan tenaga yang diterima setiap coulomb daripada sel, iaitu d.g.e. <InlineMath math="E" />, sama dengan tenaga yang dilepaskannya merentasi perintang:
+
+<BlockMath math="\sum E = \sum IR" />
+
+Dari situlah rumus bersiri dan selari datang. Dalam litar bersiri, hukum gelung membahagikan voltan bekalan kepada setiap perintang, manakala dalam litar selari, hukum simpang membahagikan arus kepada setiap cabang.
+
+## Menyelesaikan Litar Gabungan
+
+Banyak litar sebenar menggabungkan kedua-dua jenis sambungan. Ambil perintang <InlineMath math="6\ \Omega" /> dan <InlineMath math="3\ \Omega" /> yang disambung selari, dengan pasangan itu disambung bersiri dengan perintang <InlineMath math="4\ \Omega" /> pada bekalan <InlineMath math="12\text{ V}" />. Kerjakan dalam dua peringkat: **ringkaskan litar** kepada satu rintangan, kemudian **kembangkan semula** untuk mencari setiap arus.
+
+### Meringkaskan Litar
+
+Gantikan pasangan selari dahulu, kemudian tambah perintang bersiri:
+
+<MathContainer>
+<BlockMath math="\frac{1}{R_{\text{selari}}} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2} \quad\Rightarrow\quad R_{\text{selari}} = 2\ \Omega" />
+<BlockMath math="R_{\text{jumlah}} = 2 + 4 = 6\ \Omega, \qquad I = \frac{12}{6} = 2.0\text{ A}" />
+</MathContainer>
+
+Seluruh arus <InlineMath math="2.0\text{ A}" /> melalui perintang <InlineMath math="4\ \Omega" />, yang mengambil <InlineMath math="8.0\text{ V}" />. Bakinya, <InlineMath math="4.0\text{ V}" />, berada merentasi **kedua-dua cabang selari serentak**.
+
+### Menyemak Arus Cabang
+
+Setiap cabang menerima <InlineMath math="4.0\text{ V}" /> yang sama, jadi hukum Ohm memberi arus setiap cabang:
+
+<BlockMath math="I_6 = \frac{4.0}{6} = 0.67\text{ A}, \qquad I_3 = \frac{4.0}{3} = 1.33\text{ A}" />
+
+Hukum simpang menyemak pembahagian itu, kerana <InlineMath math="0.67 + 1.33 = 2.0\text{ A}" /> sama dengan arus bekalan. Hukum gelung menyemak voltan, kerana <InlineMath math="8.0\text{ V}" /> ditambah <InlineMath math="4.0\text{ V}" /> ialah <InlineMath math="12\text{ V}" /> penuh. **Perintang yang lebih kecil menerima arus yang lebih besar**, tepat seperti gambaran laluan tambahan tadi.
+
+## Apabila Satu Mentol Terbakar
+
+Sekarang guna idea yang sama pada mentol. Mentol <InlineMath math="L_1" /> berintangan <InlineMath math="4.0\ \Omega" /> disambung bersiri dengan dua mentol selari, <InlineMath math="L_2" /> berintangan <InlineMath math="6.0\ \Omega" /> dan <InlineMath math="L_3" /> berintangan <InlineMath math="12\ \Omega" />, pada bateri <InlineMath math="6.0\text{ V}" />.
+
+Apabila ketiga-tiganya menyala, pasangan selari bernilai <InlineMath math="4.0\ \Omega" />, jumlahnya <InlineMath math="8.0\ \Omega" />, dan bateri mengalirkan <InlineMath math="0.75\text{ A}" />. Jadi <InlineMath math="L_1" /> dan pasangan selari berkongsi voltan bekalan sama rata, masing-masing <InlineMath math="3.0\text{ V}" />.
+
+Ramal dahulu: jika filamen <InlineMath math="L_3" /> terputus, adakah <InlineMath math="L_2" /> menjadi lebih cerah atau lebih malap? Putuskan filamen itu dalam makmal dan baca voltan baharunya.
+
+<BulbNetworkLab
+  title={<>Kesan Apabila Filamen Mentol Ketiga Terputus</>}
+  description={
+    <>
+      Mentol <InlineMath math="L_1" /> (<InlineMath math="4.0\ \Omega" />)
+      tersusun bersiri dengan mentol selari <InlineMath math="L_2" /> (
+      <InlineMath math="6.0\ \Omega" />) dan <InlineMath math="L_3" /> (
+      <InlineMath math="12\ \Omega" />) pada <InlineMath math="6.0\text{ V}" />.
+    </>
+  }
+  labels={{
+    broken: <><InlineMath math="L_3" /> terputus</>,
+    intact: <>Semua mentol menyala</>,
+    state: "Keadaan L3",
+    viewLabel: "Tiga mentol disambung pada satu bateri",
+  }}
+  emf={6}
+  group={[6, 12]}
+  series={4}
+/>
+
+Kehilangan <InlineMath math="L_3" /> membuang satu laluan, jadi jumlah rintangan naik kepada <InlineMath math="10\ \Omega" /> dan arus turun kepada <InlineMath math="0.60\text{ A}" />. Mentol <InlineMath math="L_1" /> jatuh kepada <InlineMath math="2.4\text{ V}" /> dan menjadi malap, manakala <InlineMath math="L_2" /> naik kepada <InlineMath math="3.6\text{ V}" /> dan **menyala lebih cerah**.
+
+> Apabila satu cabang selari terputus, jumlah rintangan meningkat, arus bateri berkurang, dan bahagian voltan bekalan yang lebih besar beralih kepada mentol yang tinggal dalam kumpulan selari itu.
+
+Semak dengan kuasa. Kuasa <InlineMath math="L_2" /> naik daripada <InlineMath math="1.5\text{ W}" /> kepada <InlineMath math="2.16\text{ W}" />, manakala kuasa <InlineMath math="L_1" /> turun daripada <InlineMath math="2.25\text{ W}" /> kepada <InlineMath math="1.44\text{ W}" />. Soket di rumah mengelakkan tarik-menarik seperti ini kerana disambung selari **terus pada voltan bekalan utama**, jadi setiap perkakas tetap menerima voltan penuh apabila perkakas lain dimatikan.
