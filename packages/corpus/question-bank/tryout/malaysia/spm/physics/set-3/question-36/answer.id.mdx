@@ -1,6 +1,20 @@
-# Resistor hanya mengambil sisa yang ditinggalkan LED, pada arus yang sama
+# Diketahui
 
-Resistor mendapat <InlineMath math="9{,}0 - 2{,}0 = 7{,}0" /> V dan dialiri <InlineMath math="0{,}020" /> A, jadi <InlineMath math="R = 7{,}0 \div 0{,}020 = 350\,\Omega" />. Dayanya <InlineMath math="P = 7{,}0 \times 0{,}020 = 0{,}14" /> W. Arus ditetapkan oleh LED, jadi **sisa tegangan** menentukan resistornya.
+Tiap LED merah memerlukan **tegangan <InlineMath math="2{,}0\text{ V}" /> dan arus <InlineMath math="20\text{ mA}" />**. Tiga LED dirangkai seri dengan satu resistor ke baterai <InlineMath math="9{,}0\text{ V}" /> yang punya **hambatan dalam <InlineMath math="5{,}0\,\Omega" />**. Kemudian GGL baterai turun menjadi <InlineMath math="8{,}0\text{ V}" />, sementara tiap LED tetap mengambil <InlineMath math="2{,}0\text{ V}" />.
+
+# Ditanyakan
+
+Hambatan resistor yang memberi tepat <InlineMath math="20\text{ mA}" /> ke tiga LED, dan arus yang melewati LED setelah GGL turun menjadi <InlineMath math="8{,}0\text{ V}" />.
+
+# Penyelesaian
+
+Anggap tegangan baterai sebagai anggaran belanja. Tiap LED mengambil **jatah tetapnya sendiri**, seperti sewa yang tidak pernah berubah, dan hanya sisanya yang membayar dorongan arus melalui hambatan. Saat anggaran mengecil, sewa tetap sama, jadi sisanya mengecil jauh lebih cepat.
+
+> Pada LED yang dirangkai seri, arus sama dengan tegangan yang tersisa setelah LED dibagi semua hambatan dalam rangkaian, termasuk hambatan dalam. Karena itu, penurunan kecil GGL bisa memotong arus dengan tajam.
+
+## Tegangan yang tersisa untuk hambatan
+
+Tiga LED seri mengambil <InlineMath math="3\times 2{,}0=6{,}0\text{ V}" />. Grafik di bawah membandingkan pembagian sumber <InlineMath math="9{,}0\text{ V}" /> dengan satu LED dan dengan tiga LED. Perhatikan betapa kecilnya jatah resistor.
 
 <Chart
   title={<>Pembagian <InlineMath math="9{,}0\text{ V}" /></>}
@@ -14,12 +28,34 @@ Resistor mendapat <InlineMath math="9{,}0 - 2{,}0 = 7{,}0" /> V dan dialiri <Inl
   description={<>Tegangan baterai terbagi antara LED dan resistor. Arus <InlineMath math="20\text{ mA}" /> yang sama mengalir lewat semuanya, jadi resistor mengambil sisa yang ditinggalkan LED.</>}
 />
 
-Tiga LED seri mengambil <InlineMath math="6{,}0" /> V, menyisakan <InlineMath math="3{,}0" /> V pada <InlineMath math="0{,}020" /> A yang sama, jadi resistornya harus <InlineMath math="3{,}0 \div 0{,}020 = 150\,\Omega" />.
+Dengan tiga LED hanya <InlineMath math="3{,}0\text{ V}" /> yang tersisa untuk hambatan, dan **hambatan dalam ikut mengambil sebagian** karena baterainya tidak ideal.
 
-**Hambatan dalam, lalu baterai yang melemah**: pada <InlineMath math="20" /> mA baterai sendiri kehilangan <InlineMath math="0{,}020 \times 5{,}0 = 0{,}10" /> V, jadi resistor mendapat <InlineMath math="9{,}0 - 6{,}0 - 0{,}10 = 2{,}9" /> V dan harus <InlineMath math="2{,}9 \div 0{,}020 = 145\,\Omega" />. Pada <InlineMath math="8{,}0" /> V LED tetap mengambil <InlineMath math="6{,}0" /> V, hanya menyisakan <InlineMath math="2{,}0" /> V pada <InlineMath math="145 + 5{,}0 = 150\,\Omega" />: <InlineMath math="I = 2{,}0 \div 150 = 0{,}013" /> A. Penurunan kecil GGL membuat penurunan besar arus, karena LED mempertahankan tegangannya.
+## Resistor untuk tepat dua puluh miliampere
 
-# Kenapa pilihan lain salah
+Sisa <InlineMath math="3{,}0\text{ V}" /> harus mendorong <InlineMath math="0{,}020\text{ A}" /> melalui resistor **dan hambatan dalam sekaligus**.
 
-- <InlineMath math="150\,\Omega" /> mengabaikan **hambatan dalam**, yang sudah mengambil <InlineMath math="0{,}10" /> V pada <InlineMath math="20" /> mA.
-- <InlineMath math="18\text{ mA}" /> menskalakan arus dengan GGL, padahal LED mempertahankan <InlineMath math="6{,}0" /> V, jadi hanya sisa <InlineMath math="2{,}0" /> V yang mendorong arus.
+<BlockMath math="\begin{aligned}
+R+r&=\frac{9{,}0-6{,}0}{0{,}020}=150\,\Omega\\
+R&=150-5{,}0=145\,\Omega
+\end{aligned}" />
+
+## Arus dari baterai yang melemah
+
+Pada <InlineMath math="8{,}0\text{ V}" /> LED tetap mengambil <InlineMath math="6{,}0\text{ V}" />, jadi **hanya <InlineMath math="2{,}0\text{ V}" /> yang tersisa** untuk mendorong arus melalui <InlineMath math="150\,\Omega" /> yang sama.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{8{,}0-6{,}0}{145+5{,}0}=\frac{2{,}0}{150}\\
+&=0{,}0133\text{ A}\approx 13\text{ mA}
+\end{aligned}" />
+
+GGL turun sekitar sepersembilan, tetapi arus turun sepertiga, karena **LED tetap mengambil seluruh <InlineMath math="6{,}0\text{ V}" />** dan seluruh kerugian diambil dari sisanya.
+
+## Jawaban yang membuang hambatan dalam atau menskalakan arus
+
+- <InlineMath math="150\,\Omega" /> mengabaikan **hambatan dalam**, yang sudah mengambil <InlineMath math="0{,}10\text{ V}" /> pada <InlineMath math="20\text{ mA}" />.
+- Sekitar <InlineMath math="18\text{ mA}" /> menskalakan arus sebanding dengan GGL, padahal hanya sisa <InlineMath math="2{,}0\text{ V}" /> yang mendorong arus.
 - <InlineMath math="155\,\Omega" /> menambahkan hambatan dalam ke resistor, bukan menguranginya.
+
+# Jawaban
+
+LED memerlukan **resistor <InlineMath math="145\,\Omega" />, dan saat GGL turun menjadi <InlineMath math="8{,}0\text{ V}" /> arusnya turun menjadi sekitar <InlineMath math="13\text{ mA}" />**.

@@ -1,6 +1,24 @@
-# Den Ausdruck Gatter für Gatter aufbauen, dann die Zeilen zählen
+# Gegeben
 
-Die Schaltung liefert <InlineMath math="X = (A \cdot \overline{B}) + C" />. Sobald <InlineMath math="C = 1" /> ist, gibt das ODER-Gatter <InlineMath math="1" /> aus, das deckt **vier Zeilen** ab.
+Eingang <InlineMath math="A" /> ist <InlineMath math="1" />, wenn eine Tür offen ist, <InlineMath math="B" />, wenn der Schlüssel im Zündschloss steckt, und <InlineMath math="C" />, wenn der Bewegungsmelder etwas erfasst. **<InlineMath math="B" /> läuft durch ein NICHT-Gatter**, dessen Ausgang und <InlineMath math="A" /> gehen in ein UND-Gatter, und der UND-Ausgang und <InlineMath math="C" /> gehen in ein ODER-Gatter mit Ausgang <InlineMath math="X" />. Bei <InlineMath math="X=1" /> liegen <InlineMath math="5{,}0\text{ V}" /> an, die Basis-Emitter-Spannung ist <InlineMath math="0{,}70\text{ V}" />, und der Transistor braucht einen **Basisstrom von mindestens <InlineMath math="0{,}50\text{ mA}" />**.
+
+# Gesucht
+
+Ob der Alarm bei offener Tür, steckendem Schlüssel und erfasster Bewegung auslöst, und welche Bedingung der Basiswiderstand erfüllen muss.
+
+# Lösung
+
+Der Alarm hat zwei getrennte Wege zum Auslösen. Der eine ist eine **ohne Schlüssel geöffnete Tür**, der andere eine Bewegung im Auto. Der Schlüssel sperrt nur den Türweg, also löst ein Dieb, der sich im Auto bewegt, den Alarm über den zweiten Weg trotzdem aus.
+
+> Verfolge die Signale Gatter für Gatter, bevor du entscheidest. Ein größerer Basiswiderstand gibt einen kleineren Basisstrom, also legt ein Mindeststrom einen Höchstwiderstand fest.
+
+## Die Signale durch die Gatter verfolgen
+
+Die drei Gatter verbinden die Eingänge zu einem **booleschen Ausdruck für den Alarm**.
+
+<BlockMath math="X=(A\cdot\overline{B})+C" />
+
+Das Flussdiagramm unten verfolgt jeden Eingang bis zum Ausgang. Achte darauf, wo das Schlüsselsignal umgekehrt wird und wo die Bewegung dazukommt.
 
 <Mermaid
   title={<>Die Alarmschaltung als Logik</>}
@@ -16,12 +34,36 @@ Die Schaltung liefert <InlineMath math="X = (A \cdot \overline{B}) + C" />. Soba
   `}
 />
 
-Bei <InlineMath math="C = 0" /> braucht der Alarm <InlineMath math="A = 1" /> und <InlineMath math="\overline{B} = 1" />, also kommt nur die Zeile <InlineMath math="A = 1, B = 0" /> hinzu. Das sind <InlineMath math="5" /> von <InlineMath math="8" />. Bei offener Tür und steckendem Schlüssel sperrt <InlineMath math="\overline{B} = 0" /> das UND-Gatter, nur Bewegung kann dann den Alarm auslösen.
+Die Bewegung erreicht das ODER-Gatter **direkt**, also löst <InlineMath math="C=1" /> den Alarm in allen vier zugehörigen Eingangszeilen aus. Ohne Bewegung kann ihn nur die Zeile mit offener Tür und ohne Schlüssel auslösen.
 
-**Dieser Fall, dann der Transistor**: Mit steckendem Schlüssel ist <InlineMath math="\overline{B} = 0" /> und das UND-Gatter gibt <InlineMath math="0" />, doch <InlineMath math="C = 1" /> macht den ODER-Ausgang <InlineMath math="1" />, die Sirene muss also heulen. Am Basiswiderstand liegen dann <InlineMath math="5{,}0 - 0{,}70 = 4{,}3" /> V, und der Basisstrom <InlineMath math="4{,}3 \div R" /> muss mindestens <InlineMath math="0{,}50" /> mA betragen, also <InlineMath math="R \le 4{,}3 \div 0{,}00050 = 8{,}6\text{ k}\Omega" />.
+## Dieser Fall mit steckendem Schlüssel
 
-# Warum die anderen Antworten falsch sind
+Setze <InlineMath math="A=1" />, <InlineMath math="B=1" /> und <InlineMath math="C=1" /> ein. Das NICHT-Gatter macht aus dem Schlüsselsignal eine <InlineMath math="0" />, die **den UND-Zweig schließt**, doch das ODER-Gatter bekommt vom Bewegungsmelder weiterhin eine <InlineMath math="1" />.
 
-- <InlineMath math="10\text{ k}\Omega" /> teilt die vollen <InlineMath math="5{,}0" /> V durch den Strom und vergisst den **Basis-Emitter-Abfall** von <InlineMath math="0{,}70" /> V.
-- Der steckende Schlüssel sperrt nur den UND-Zweig: Bewegung erreicht das ODER-Gatter direkt und löst den Alarm weiter aus.
-- Ein größerer Widerstand gibt einen **kleineren** Basisstrom, <InlineMath math="8{,}6\text{ k}\Omega" /> ist also der größte zulässige Wert, nicht der kleinste.
+<BlockMath math="\begin{aligned}
+\overline{B}&=0\\
+A\cdot\overline{B}&=1\cdot 0=0\\
+X&=0+1=1
+\end{aligned}" />
+
+## Größter Basiswiderstand
+
+Am Basiswiderstand liegt die Ausgangsspannung minus der **Basis-Emitter-Spannung**, und diese Spannung muss mindestens <InlineMath math="0{,}50\text{ mA}" /> treiben.
+
+<BlockMath math="\begin{aligned}
+V_R&=5{,}0-0{,}70=4{,}3\text{ V}\\
+I_B&=\frac{4{,}3}{R}\ge 0{,}50\times 10^{-3}\text{ A}\\
+R&\le\frac{4{,}3}{0{,}50\times 10^{-3}}=8600\,\Omega=8{,}6\text{ k}\Omega
+\end{aligned}" />
+
+Jeder Widerstand bis <InlineMath math="8{,}6\text{ k}\Omega" /> schaltet den Transistor voll durch. **Ein größerer lässt der Basis zu wenig Strom**.
+
+## Antworten mit falsch gelesenem Gatter oder falscher Ungleichung
+
+- Höchstens <InlineMath math="10\text{ k}\Omega" /> teilt die vollen <InlineMath math="5{,}0\text{ V}" /> durch den Strom und vergisst die **Basis-Emitter-Spannung von <InlineMath math="0{,}70\text{ V}" />**.
+- Ein stummer Alarm nimmt an, der Schlüssel sperre alles, obwohl er nur den UND-Zweig sperrt und die Bewegung das ODER-Gatter direkt erreicht.
+- Mindestens <InlineMath math="8{,}6\text{ k}\Omega" /> dreht die Ungleichung um, obwohl ein größerer Widerstand einen kleineren Basisstrom gibt.
+
+# Antwort
+
+Der **Alarm löst aus, und der Basiswiderstand darf höchstens <InlineMath math="8{,}6\text{ k}\Omega" /> betragen**, damit der Transistor voll durchschaltet.

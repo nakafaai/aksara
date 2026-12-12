@@ -1,8 +1,28 @@
-# Windungen aus dem Effektivwertverhältnis, Scheitel aus Wurzel zwei, Welligkeit aus der Brücke
+# Gegeben
 
-Die Windungen folgen dem Spannungsverhältnis: <InlineMath math="N_s = 1200 \times 12 \div 240 = 60" />. Beide Spannungen darin sind Effektivwerte, das Verhältnis braucht also <InlineMath math="12" /> V, nicht den Scheitelwert.
+Ein Transformator setzt die Netzspannung von <InlineMath math="240\text{ V}" />, <InlineMath math="50\text{ Hz}" /> auf **<InlineMath math="12\text{ V}" /> effektiv** herab und speist einen **Brückengleichrichter aus vier Dioden**, dessen Ausgang ein Kondensator glättet. Jede leitende Diode nimmt <InlineMath math="0{,}70\text{ V}" /> weg. Der geglättete Ausgang betreibt über einen Vorwiderstand eine Lampe mit <InlineMath math="12\text{ V}" />, <InlineMath math="6{,}0\text{ W}" /> und gilt als **konstant auf seinem Scheitelwert**.
 
-Der Kondensator lädt sich auf den **Scheitelwert** auf, nicht auf den Effektivwert, abzüglich der zwei Dioden, die in jeder Halbwelle leiten: <InlineMath math="12 \times \sqrt{2} - 2 \times 0{,}70 = 15{,}6" /> V.
+# Gesucht
+
+Die Scheitelspannung, auf die sich der Kondensator auflädt, und der Vorwiderstand, mit dem die Lampe bei ihren Nennwerten arbeitet.
+
+# Lösung
+
+Die <InlineMath math="12\text{ V}" /> auf dem Typenschild sind ein mittelwertähnlicher Wert, die Effektivspannung. Die Welle schwingt tatsächlich **höher, bis zu ihrem Scheitel**, und der Kondensator lädt sich bis dorthin auf. Unterwegs muss der Strom über zwei Dioden, und jede kostet ein wenig Spannung.
+
+> Ein Glättungskondensator lädt sich auf die Scheitelspannung auf, das <InlineMath math="\sqrt{2}" />-fache der Effektivspannung. Im Brückengleichrichter fließt der Strom immer durch zwei der vier Dioden.
+
+## Scheitelspannung nach der Brücke
+
+Die Windungszahl der Primärspule wird nicht gebraucht, denn die <InlineMath math="12\text{ V}" /> effektiv sind schon gegeben. Rechne sie in den Scheitelwert um und ziehe die **zwei Diodenspannungen** jeder Halbwelle ab.
+
+<BlockMath math="\begin{aligned}
+V_0&=12\times\sqrt{2}=16{,}97\text{ V}\\
+V_{\text{C}}&=16{,}97-2\times 0{,}70\\
+&=15{,}57\text{ V}\approx 15{,}6\text{ V}
+\end{aligned}" />
+
+Das Diagramm unten zeigt den Brückenausgang über eine Netzperiode von <InlineMath math="20\text{ ms}" />. Achte darauf, wie hoch jeder Bogen reicht und wie viele Bögen in eine Periode passen.
 
 <Chart
   title={<>Brückenausgang über eine Netzperiode</>}
@@ -14,12 +34,25 @@ Der Kondensator lädt sich auf den **Scheitelwert** auf, nicht auf den Effektivw
   description={<>In einer Netzperiode von <InlineMath math="20\text{ ms}" /> erreicht der Brückenausgang zweimal <InlineMath math="15{,}6\text{ V}" />, der Kondensator wird also <InlineMath math="100" />-mal pro Sekunde nachgeladen. Zeit in Millisekunden.</>}
 />
 
-Eine Brücke klappt jede negative Halbwelle nach oben, jede <InlineMath math="50" /> Hz-Periode gibt also zwei Pulse, und die Welligkeit hat <InlineMath math="100" /> Hz.
+Jeder Bogen erreicht <InlineMath math="15{,}6\text{ V}" />, und die Brücke **macht jede negative Halbwelle positiv**, also wird der Kondensator <InlineMath math="100" />-mal pro Sekunde nachgeladen.
 
-**Die Lampe betreiben**: Bei Nennwerten nimmt die Lampe <InlineMath math="6{,}0 \div 12 = 0{,}50" /> A auf. Der Widerstand muss den Rest der geglätteten Spannung, <InlineMath math="15{,}6 - 12 = 3{,}6" /> V, bei diesem Strom abfallen lassen, also <InlineMath math="R = 3{,}6 \div 0{,}50 = 7{,}2\,\Omega" />.
+## Vorwiderstand für die Lampe
 
-# Warum die anderen Antworten falsch sind
+Bei ihren Nennwerten zieht die Lampe <InlineMath math="6{,}0/12=0{,}50\text{ A}" /> bei <InlineMath math="12\text{ V}" />. Der Vorwiderstand muss **den Rest der <InlineMath math="15{,}6\text{ V}" />** bei diesem Strom aufnehmen.
 
-- <InlineMath math="16{,}3\text{ V}" /> zieht einen Diodenabfall ab, doch in einer Brücke fließt der Strom in jeder Halbwelle durch **zwei Dioden**.
-- <InlineMath math="17{,}0\text{ V}" /> übersieht die Diodenabfälle, die die Aufgabe mit je <InlineMath math="0{,}70" /> V angibt.
-- <InlineMath math="14{,}2\text{ V}" /> zieht alle vier Abfälle ab, doch es leiten immer nur zwei der vier Dioden.
+<BlockMath math="\begin{aligned}
+V_R&=15{,}6-12=3{,}6\text{ V}\\
+R&=\frac{V_R}{I}=\frac{3{,}6}{0{,}50}=7{,}2\,\Omega
+\end{aligned}" />
+
+Mit den ungerundeten <InlineMath math="15{,}57\text{ V}" /> ergeben sich etwa <InlineMath math="7{,}1\,\Omega" />, also **stammt der kleine Unterschied nur aus dem Runden** des Scheitelwerts, und <InlineMath math="7{,}2\,\Omega" /> ist der passende Wert.
+
+## Antworten mit falsch gezählten Dioden
+
+- <InlineMath math="16{,}3\text{ V}" /> mit <InlineMath math="8{,}6\,\Omega" /> zieht nur eine Diodenspannung ab, obwohl der Strom in der Brücke in jeder Halbwelle **durch zwei Dioden** fließt.
+- <InlineMath math="17{,}0\text{ V}" /> mit <InlineMath math="10\,\Omega" /> lässt die Diodenspannungen weg, die die Aufgabe mit je <InlineMath math="0{,}70\text{ V}" /> angibt.
+- <InlineMath math="14{,}2\text{ V}" /> mit <InlineMath math="4{,}4\,\Omega" /> zieht alle vier Diodenspannungen ab, obwohl immer nur zwei der vier Dioden leiten.
+
+# Antwort
+
+Der Kondensator lädt sich auf **einen Scheitelwert von <InlineMath math="15{,}6\text{ V}" /> auf, und ein Vorwiderstand von <InlineMath math="7{,}2\,\Omega" /> lässt die Lampe bei ihren Nennwerten arbeiten**.
