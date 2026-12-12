@@ -1,0 +1,132 @@
+export const metadata = {
+  title: "Standardelektrodenpotenziale",
+  description:
+    "Vergleiche, wie stark Halbzellen Elektronen anziehen, lies die Spannungsreihe, sag Zellspannungen voraus und entscheide, ob eine Verdrängungsreaktion abläuft.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Redoxgleichgewicht",
+};
+
+## Den Elektronenzug messen
+
+Das **Standardelektrodenpotenzial**, <InlineMath math="E^\circ" />, misst die Elektronenanziehung eines Stoffes im Vergleich zur Standardwasserstoffelektrode bei <InlineMath math="0{,}00\ \text{V}" />. Ein **negativeres** <InlineMath math="E^\circ" /> kennzeichnet ein unedleres Metall, das Elektronen leicht abgibt und als starkes Reduktionsmittel wirkt. Ordnet man die Metalle von stark negativ bis positiv, entsteht die **elektrochemische Spannungsreihe**.
+
+Ein positiver Wert bedeutet, dass die Halbzelle Elektronen **stärker anzieht als Wasserstoff**, ein negativer Wert dagegen, dass sie Elektronen zur Wasserstoffelektrode hin abgibt.
+
+Jeder Wert stammt aus einer Halbzelle unter **Standardbedingungen**: Lösungen mit <InlineMath math="1\text{ mol dm}^{-3}" />, Gase bei <InlineMath math="1\text{ atm}" /> und eine Temperatur von <InlineMath math="25\ {}^\circ\text{C}" />, über ein Voltmeter mit der Wasserstoffelektrode verbunden.
+
+## Die Spannungsreihe
+
+Das Diagramm unten ordnet häufige Metallhalbzellen vom negativsten bis zum positivsten Standardelektrodenpotenzial.
+
+<Chart
+  title={<>Standardpotenziale von fünf Metallen</>}
+  bars="apart"
+  categories={["Magnesium", "Zink", "Eisen", "Kupfer", "Silber"]}
+  series={[
+    {
+      label: "Standardelektrodenpotenzial",
+      mark: "bar",
+      values: [-2.38, -0.76, -0.44, 0.34, 0.8],
+    },
+  ]}
+  valueLabel="E° (V)"
+  valueRange={{ min: -2.5, max: 1 }}
+  description={
+    <>
+      Werte bei <InlineMath math="25\ ^\circ\text{C}" /> für{" "}
+      <InlineMath math="\mathrm{M^{n+}(aq)} + ne^- \rightleftharpoons \mathrm{M(s)}" />.
+      Magnesium <InlineMath math="-2{,}38\ \text{V}" />, Zink{" "}
+      <InlineMath math="-0{,}76\ \text{V}" />, Eisen <InlineMath math="-0{,}44\ \text{V}" />,
+      Kupfer <InlineMath math="+0{,}34\ \text{V}" />, Silber{" "}
+      <InlineMath math="+0{,}80\ \text{V}" />.
+    </>
+  }
+/>
+
+Lies das Balkendiagramm von links nach rechts als Leiter des Elektronendrangs. Magnesium bei <InlineMath math="-2{,}38\ \text{V}" /> gibt Elektronen bereitwillig ab, während Silber bei <InlineMath math="+0{,}80\ \text{V}" /> sie fest hält, was **Verdrängungsreaktionen** erklärt: Ein unedleres Metall verdrängt ein edleres Metall aus dessen Salzlösung, sodass Zink Kupfer verdrängt, Kupfer aber kein Zink.
+
+Liest du die Reihe von oben nach unten, **gibt jedes Metall leichter Elektronen ab** als alle Metalle darunter. Diese eine Reihenfolge erklärt, warum Kalium mit kaltem Wasser reagiert, warum Eisen an feuchter Luft rostet und warum Gold über Jahrhunderte glänzt.
+
+## Zellspannung vorhersagen
+
+Dieselbe Leiter sagt die exakte Zellspannung zweier Metalle voraus. Schieb das Minuspol-Potenzial <InlineMath math="a" /> unten über die Volt-Ebene und vergleich die Zellspannungen gegen Kupfer (<InlineMath math="+0{,}34\ \text{V}" />) und Silber (<InlineMath math="+0{,}80\ \text{V}" />).
+
+<MathVisual
+  title={<>Zellspannung gegen das Standardelektrodenpotenzial</>}
+  description={
+    <>
+      Die Zellspannung in Volt wächst linear, je negativer das
+      Minuspol-Potenzial wird, gezeigt gegen eine Kupfer-Halbzelle bei{" "}
+      <InlineMath math="+0{,}34\ \text{V}" /> und Silber bei{" "}
+      <InlineMath math="+0{,}80\ \text{V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -2.6, max: 0.9 }, y: { min: 0, max: 3.4 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      {
+        name: "a",
+        min: -2.38,
+        max: 0.34,
+        value: -1.2,
+        step: 0.02,
+        label: "anode-potential",
+      },
+    ],
+    objects: [
+      { id: "copper-cell", kind: "function", appearance: "primary", formula: "0.34 - x", domain: { min: -2.38, max: 0.34 } },
+      { id: "silver-cell", kind: "function", appearance: "secondary", formula: "0.80 - x", domain: { min: -2.38, max: 0.8 } },
+      { id: "mg-cu", kind: "point", appearance: "reference", at: { x: -2.38, y: 2.72 } },
+      { id: "zn-cu", kind: "point", appearance: "reference", at: { x: -0.76, y: 1.1 } },
+      { id: "fe-cu", kind: "point", appearance: "reference", at: { x: -0.44, y: 0.78 } },
+      { id: "now-cu", kind: "marker", x: "a", y: "0.34 - a", appearance: "warning" },
+      { id: "now-ag", kind: "marker", x: "a", y: "0.80 - a", appearance: "answer" },
+    ],
+    labels: [
+      { key: "mg-cu", objectId: "mg-cu", at: { x: -2.38, y: 2.72 }, placement: "below-right" },
+      { key: "zn-cu", objectId: "zn-cu", at: { x: -0.76, y: 1.1 }, placement: "below-left" },
+      { key: "fe-cu", objectId: "fe-cu", at: { x: -0.44, y: 0.78 }, placement: "above-right" },
+      { key: "copper-cell", objectId: "copper-cell", at: { x: -1.6, y: 1.94 }, placement: "below-left" },
+      { key: "silver-cell", objectId: "silver-cell", at: { x: -1.1, y: 1.9 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "voltage-cu", formula: "0.34 - a" },
+      { key: "voltage-ag", formula: "0.80 - a" },
+    ],
+  }}
+  labels={{
+    "anode-potential": <><InlineMath math="E^\circ" /> der Anode in <InlineMath math="\text{V}" /></>,
+    "copper-cell": <>mit <InlineMath math="\mathrm{Cu}" /></>,
+    "fe-cu": <InlineMath math="\mathrm{Fe\text{-}Cu}" />,
+    "mg-cu": <InlineMath math="\mathrm{Mg\text{-}Cu}" />,
+    "silver-cell": <>mit <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-ag": <><InlineMath math="E^\circ_{\text{Zelle}}" /> mit <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-cu": <><InlineMath math="E^\circ_{\text{Zelle}}" /> mit <InlineMath math="\mathrm{Cu}" /></>,
+    "zn-cu": <InlineMath math="\mathrm{Zn\text{-}Cu}" />,
+  }}
+/>
+
+Achte auf den konstanten Abstand von <InlineMath math="0{,}46\ \text{V}" /> zwischen der Silber-Geraden und der Kupfer-Geraden an jedem Reglerpunkt. Wanderst du an der Anode nach links von Eisen über Zink zu Magnesium, steigt die Spannung gegen Kupfer von <InlineMath math="0{,}78\ \text{V}" /> über <InlineMath math="1{,}10\ \text{V}" /> bis <InlineMath math="2{,}72\ \text{V}" />.
+
+Die Zellspannung ist **der Abstand der beiden Potenziale**. Metalle, die in der Reihe weit auseinanderstehen, liefern deshalb die größte Spannung.
+
+## Verdrängung vorhersagen
+
+Eine Verdrängung läuft nur ab, wenn **der Stoff, der Elektronen aufnimmt**, das positivere Elektrodenpotenzial hat. Vergleiche beide Werte, bevor du eine Gleichung aufschreibst, und notiere bei falscher Reihenfolge einfach, dass keine Reaktion abläuft.
+
+### Metalle in Salzlösungen
+
+Zink mit <InlineMath math="-0{,}76\text{ V}" /> **verdrängt Kupfer** aus Kupfer(II)-sulfat, weil Kupfer(II)-Ionen mit <InlineMath math="+0{,}34\text{ V}" /> Elektronen stärker anziehen. Ein Kupferblech in Zinksulfatlösung bleibt unverändert, denn Zinkionen können Kupfer keine Elektronen entreißen. Magnesiumband in Silbernitratlösung reagiert schnell und lässt Silberkristalle wachsen, weil die beiden Potenziale mehr als <InlineMath math="3\text{ V}" /> auseinanderliegen.
+
+### Halogene verdrängen
+
+Dieselbe Regel gilt für Nichtmetalle. Chlor mit <InlineMath math="E^\circ = +1{,}36\text{ V}" /> zieht Elektronen stärker an als Brom mit <InlineMath math="+1{,}07\text{ V}" />, deshalb **setzt Chlorwasser** aus einer Bromidlösung **Brom frei**:
+
+<BlockMath math="\mathrm{Cl_2} + 2\mathrm{Br^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{Br_2}" />
+
+Brom setzt seinerseits Iod aus Iodid mit <InlineMath math="+0{,}54\text{ V}" /> frei, Iod kann aber keines der Halogene darüber freisetzen.
+
+> Je negativer sein Elektrodenpotenzial ist, desto leichter gibt ein Metall Elektronen ab und desto höher steht es in der Reaktivitätsreihe.

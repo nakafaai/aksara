@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Electrolysis and Metal Extraction",
+  description:
+    "Force redox reactions with electricity, predict the products of aqueous electrolysis, calculate deposited masses from moles of electrons, and extract metals.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Redox Equilibrium",
+};
+
+## Forcing a Reaction
+
+**Electrolysis** runs the chemical cell in reverse by using an external battery to force a non-spontaneous redox change. The battery pushes electrons onto the **cathode**, where cations are reduced, and pulls electrons out of the **anode**, where anions are oxidised.
+
+In aqueous electrolytes, water supplies competing <InlineMath math="\mathrm{H^+}" /> and <InlineMath math="\mathrm{OH^-}" /> ions, and three factors decide the winner: **position in the electrochemical series**, **ion concentration**, and **electrode material**.
+
+## Aqueous Electrolytes
+
+Sodium chloride solution and copper(II) sulfate solution show how the outcome at each electrode can change. The first depends on **how concentrated the ions are**, the second on whether the anode itself can react.
+
+### Concentration Effects
+
+Compare dilute and concentrated sodium chloride solutions electrolysed with inert carbon electrodes. At both cathodes, **hydrogen ions** are reduced to hydrogen gas rather than sodium metal because sodium ions sit far too high in the electrochemical series to accept electrons in water.
+
+At the anode, however, high chloride concentration overrides the series position and switches the gas from oxygen to chlorine.
+
+<ElectrolysisLab
+  title={<>Dilute and Concentrated Sodium Chloride</>}
+  description={
+    <>
+      Two cells in series with carbon electrodes show the anode gas changing
+      from oxygen to chlorine as chloride concentration rises while both
+      cathodes evolve hydrogen.
+    </>
+  }
+  cells={[
+    { electrode: "carbon", electrolyte: "sodium-chloride-dilute" },
+    { electrode: "carbon", electrolyte: "sodium-chloride-concentrated" },
+  ]}
+  electrons={0.1}
+  showProducts
+  labels={{
+    anode: "Anode",
+    atAnode: <>At the anode</>,
+    atCathode: <>At the cathode</>,
+    battery: "Battery",
+    cathode: "Cathode",
+    cells: [<>Cell P: dilute sodium chloride</>, <>Cell Q: concentrated sodium chloride</>],
+    electrons: <>Electrons transferred</>,
+    ph: <>pH of the electrolyte</>,
+    trends: { falls: <>falls</>, rises: <>rises</>, steady: <>stays the same</> },
+    view: "Two sodium chloride electrolysis cells connected in series",
+  }}
+/>
+
+Look closely at Cell Q's two electrode half-equations for concentrated brine:
+
+<MathContainer>
+<BlockMath math="2\mathrm{Cl^-} \rightarrow \mathrm{Cl_2} + 2e^-" />
+<BlockMath math="2\mathrm{H^+} + 2e^- \rightarrow \mathrm{H_2}" />
+</MathContainer>
+
+Notice how the electrolyte pH rises as <InlineMath math="\mathrm{H^+}" /> ions leave as hydrogen gas, leaving excess <InlineMath math="\mathrm{OH^-}" /> ions behind.
+
+### Active Electrodes
+
+**Active electrodes** change the anode outcome just as dramatically. When copper(II) sulfate is electrolysed with a carbon anode, hydroxide ions discharge as oxygen and the blue solution fades. With a **copper anode**, the copper strip oxidises into <InlineMath math="\mathrm{Cu^{2+}}" /> ions as fast as copper plates onto the cathode, keeping the blue colour steady for electroplating and copper purification.
+
+## Electrons and Deposited Mass
+
+When two electrolytic cells are wired **in series**, the exact same **moles of electrons** pass through both cells, yet they do **not** deposit equal moles of metal unless their ion charges match. Suppose <InlineMath math="0.10\text{ mol}" /> of electrons flows through a copper(II) sulfate cell and a silver nitrate cell in series, with relative atomic masses <InlineMath math="64" /> for copper and <InlineMath math="108" /> for silver.
+
+Write the cathode half-equations first to read each electron-to-metal ratio:
+
+<MathContainer>
+<BlockMath math="\mathrm{Cu^{2+}} + 2e^- \rightarrow \mathrm{Cu}: \quad n(\mathrm{Cu}) = \frac{0.10}{2} = 0.050\text{ mol}, \quad m = 0.050 \times 64 = 3.2\text{ g}" />
+<BlockMath math="\mathrm{Ag^+} + e^- \rightarrow \mathrm{Ag}: \quad n(\mathrm{Ag}) = 0.10\text{ mol}, \quad m = 0.10 \times 108 = 10.8\text{ g}" />
+</MathContainer>
+
+Move the electron-mole slider below to compare how rapidly silver mass outpaces copper mass.
+
+<MathVisual
+  title={<>Mass of Copper and Silver against Moles of Electrons</>}
+  description={
+    <>
+      Deposited mass grows linearly with electron moles, reaching{" "}
+      <InlineMath math="3.2\text{ g}" /> of copper and{" "}
+      <InlineMath math="10.8\text{ g}" /> of silver at{" "}
+      <InlineMath math="0.10\text{ mol}" /> of electrons.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.5 }, y: { min: 0, max: 60 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "n", min: 0, max: 0.5, value: 0.1, step: 0.01, label: "n" },
+    ],
+    objects: [
+      { id: "copper", kind: "function", appearance: "primary", formula: "32x", domain: { min: 0, max: 0.5 } },
+      { id: "silver", kind: "function", appearance: "secondary", formula: "108x", domain: { min: 0, max: 0.5 } },
+      { id: "copper-now", kind: "marker", x: "n", y: "32n", appearance: "warning" },
+      { id: "silver-now", kind: "marker", x: "n", y: "108n", appearance: "answer" },
+    ],
+    labels: [
+      { key: "copper", objectId: "copper", at: { x: 0.5, y: 16 }, placement: "above-left" },
+      { key: "silver", objectId: "silver", at: { x: 0.45, y: 48.6 }, placement: "left" },
+    ],
+    readouts: [
+      { key: "copper-mass", formula: "32n" },
+      { key: "silver-mass", formula: "108n" },
+    ],
+  }}
+  labels={{
+    n: <>Moles of electrons <InlineMath math="n" /></>,
+    copper: <>Copper</>,
+    silver: <>Silver</>,
+    "copper-mass": <>Mass of copper in <InlineMath math="\text{g}" /></>,
+    "silver-mass": <>Mass of silver in <InlineMath math="\text{g}" /></>,
+  }}
+/>
+
+At every slider value, the silver line stays <InlineMath math="3.4" /> times steeper than the copper line, matching the ratio of <InlineMath math="108" /> to <InlineMath math="32" />. Because <InlineMath math="\mathrm{Cu^{2+}}" /> demands two electrons per atom while <InlineMath math="\mathrm{Ag^+}" /> needs just one, equal charge yields twice as many silver atoms and over triple the mass.
+
+## Extracting Metals
+
+The electrochemical series governs real-world metallurgy and corrosion control too. Metals less electropositive than carbon are extracted by **reduction with carbon**, as seen when carbon monoxide reduces iron(III) oxide inside a blast furnace.
+
+Metals more electropositive than carbon, such as aluminium, cling too tightly to oxygen for carbon to strip away, so they are extracted by **electrolysis of molten aluminium oxide**.
+
+Pure aluminium oxide melts above <InlineMath math="2000^\circ\text{C}" />, so it is **dissolved in molten cryolite**, which lowers the working temperature to about <InlineMath math="950^\circ\text{C}" />. Aluminium ions are reduced at the cathode, while oxygen forms at the carbon anodes and slowly burns them away:
+
+<BlockMath math="\mathrm{Al^{3+}} + 3e^- \rightarrow \mathrm{Al}" />
+
+> A chemical cell turns a spontaneous redox reaction into electricity, while electrolysis spends electricity to drive a redox reaction that would not happen on its own.

@@ -1,0 +1,132 @@
+export const metadata = {
+  title: "Keupayaan Elektrod Piawai",
+  description:
+    "Bandingkan kekuatan tarikan elektron setiap setengah sel, baca siri elektrokimia, ramal voltan sel, dan tentukan sama ada tindak balas penyesaran berlaku.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keseimbangan Redoks",
+};
+
+## Mengukur Tarikan Elektron
+
+**Keupayaan elektrod piawai**, <InlineMath math="E^\circ" />, mengukur kecenderungan sesuatu spesies menarik elektron berbanding elektrod hidrogen piawai pada <InlineMath math="0.00\text{ V}" />. Nilai <InlineMath math="E^\circ" /> yang **lebih negatif** menandakan logam yang lebih mudah melepaskan elektron serta agen penurunan lebih kuat. Menyusun logam daripada paling negatif ke paling positif membentuk **siri elektrokimia**.
+
+Nilai positif bermakna setengah sel menarik elektron **lebih kuat daripada hidrogen**, manakala nilai negatif bermakna setengah sel menolak elektron ke arah elektrod hidrogen.
+
+Setiap nilai diperoleh daripada setengah sel pada **keadaan piawai**: larutan <InlineMath math="1\text{ mol dm}^{-3}" />, gas pada <InlineMath math="1\text{ atm}" />, dan suhu <InlineMath math="25^\circ\text{C}" />, yang disambung kepada elektrod hidrogen melalui voltmeter.
+
+## Siri Elektrokimia
+
+Carta di bawah menyusun setengah sel logam yang biasa daripada keupayaan elektrod piawai paling negatif hingga paling positif.
+
+<Chart
+  title={<>Keupayaan Elektrod Piawai Lima Logam</>}
+  bars="apart"
+  categories={["Magnesium", "Zink", "Besi", "Kuprum", "Argentum"]}
+  series={[
+    {
+      label: "Keupayaan elektrod piawai",
+      mark: "bar",
+      values: [-2.38, -0.76, -0.44, 0.34, 0.8],
+    },
+  ]}
+  valueLabel="E° (V)"
+  valueRange={{ min: -2.5, max: 1 }}
+  description={
+    <>
+      Nilai pada <InlineMath math="25^\circ\text{C}" /> untuk{" "}
+      <InlineMath math="\mathrm{M^{n+}(aq)} + ne^- \rightleftharpoons \mathrm{M(s)}" />.
+      Magnesium <InlineMath math="-2.38\text{ V}" />, zink{" "}
+      <InlineMath math="-0.76\text{ V}" />, besi <InlineMath math="-0.44\text{ V}" />,
+      kuprum <InlineMath math="+0.34\text{ V}" />, argentum{" "}
+      <InlineMath math="+0.80\text{ V}" />.
+    </>
+  }
+/>
+
+Baca carta dari kiri ke kanan seperti tangga tarikan elektron. Magnesium pada <InlineMath math="-2.38\text{ V}" /> mudah melepaskan elektron manakala argentum pada <InlineMath math="+0.80\text{ V}" /> memegangnya ketat, menerangkan **tindak balas penyesaran**: logam lebih elektropositif menyesarkan logam kurang elektropositif daripada larutan garamnya, maka zink menyesarkan kuprum manakala kuprum tidak dapat menyesarkan zink.
+
+Jika siri dibaca dari atas ke bawah, setiap logam **lebih mudah melepaskan elektron** daripada semua logam di bawahnya. Susunan tunggal ini menerangkan mengapa kalium bertindak balas dengan air sejuk, mengapa ferum berkarat dalam udara lembap, dan mengapa emas kekal berkilat selama berabad abad.
+
+## Meramal Voltan Sel
+
+Tangga yang sama meramal voltan tepat apabila dua logam digandingkan dalam sel. Gerakkan gelangsar keupayaan terminal negatif <InlineMath math="a" /> pada satah volt sebenar di bawah untuk membandingkan voltan sel bersama kuprum (<InlineMath math="+0.34\text{ V}" />) dan argentum (<InlineMath math="+0.80\text{ V}" />).
+
+<MathVisual
+  title={<>Voltan Sel Melawan Keupayaan Elektrod Piawai</>}
+  description={
+    <>
+      Voltan sel dalam volt meningkat linear apabila keupayaan terminal negatif
+      semakin negatif, ditunjukkan bagi pasangan kuprum{" "}
+      <InlineMath math="+0.34\text{ V}" /> dan argentum{" "}
+      <InlineMath math="+0.80\text{ V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -2.6, max: 0.9 }, y: { min: 0, max: 3.4 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      {
+        name: "a",
+        min: -2.38,
+        max: 0.34,
+        value: -1.2,
+        step: 0.02,
+        label: "anode-potential",
+      },
+    ],
+    objects: [
+      { id: "copper-cell", kind: "function", appearance: "primary", formula: "0.34 - x", domain: { min: -2.38, max: 0.34 } },
+      { id: "silver-cell", kind: "function", appearance: "secondary", formula: "0.80 - x", domain: { min: -2.38, max: 0.8 } },
+      { id: "mg-cu", kind: "point", appearance: "reference", at: { x: -2.38, y: 2.72 } },
+      { id: "zn-cu", kind: "point", appearance: "reference", at: { x: -0.76, y: 1.1 } },
+      { id: "fe-cu", kind: "point", appearance: "reference", at: { x: -0.44, y: 0.78 } },
+      { id: "now-cu", kind: "marker", x: "a", y: "0.34 - a", appearance: "warning" },
+      { id: "now-ag", kind: "marker", x: "a", y: "0.80 - a", appearance: "answer" },
+    ],
+    labels: [
+      { key: "mg-cu", objectId: "mg-cu", at: { x: -2.38, y: 2.72 }, placement: "below-right" },
+      { key: "zn-cu", objectId: "zn-cu", at: { x: -0.76, y: 1.1 }, placement: "below-left" },
+      { key: "fe-cu", objectId: "fe-cu", at: { x: -0.44, y: 0.78 }, placement: "above-right" },
+      { key: "copper-cell", objectId: "copper-cell", at: { x: -1.6, y: 1.94 }, placement: "below-left" },
+      { key: "silver-cell", objectId: "silver-cell", at: { x: -1.1, y: 1.9 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "voltage-cu", formula: "0.34 - a" },
+      { key: "voltage-ag", formula: "0.80 - a" },
+    ],
+  }}
+  labels={{
+    "anode-potential": <><InlineMath math="E^\circ" /> anod dalam <InlineMath math="\text{V}" /></>,
+    "copper-cell": <>dengan <InlineMath math="\mathrm{Cu}" /></>,
+    "fe-cu": <InlineMath math="\mathrm{Fe\text{-}Cu}" />,
+    "mg-cu": <InlineMath math="\mathrm{Mg\text{-}Cu}" />,
+    "silver-cell": <>dengan <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-ag": <><InlineMath math="E^\circ_{\text{sel}}" /> bersama <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-cu": <><InlineMath math="E^\circ_{\text{sel}}" /> bersama <InlineMath math="\mathrm{Cu}" /></>,
+    "zn-cu": <InlineMath math="\mathrm{Zn\text{-}Cu}" />,
+  }}
+/>
+
+Perhatikan jurang tetap <InlineMath math="0.46\text{ V}" /> yang memisahkan garis argentum di atas garis kuprum pada setiap kedudukan gelangsar. Menggerakkan anod ke kiri daripada besi ke zink lalu ke magnesium membesarkan voltan bersama kuprum daripada <InlineMath math="0.78\text{ V}" /> kepada <InlineMath math="1.10\text{ V}" /> hingga <InlineMath math="2.72\text{ V}" />.
+
+Voltan sel ialah **jurang antara kedua-dua keupayaan**, maka memasangkan logam yang berjauhan dalam siri memberi voltan terbesar.
+
+## Meramal Penyesaran
+
+Penyesaran hanya berlaku jika **bahan yang menerima elektron** mempunyai keupayaan elektrod yang lebih positif. Bandingkan kedua-dua nilai sebelum menulis sebarang persamaan, dan jika susunannya salah, tulis sahaja bahawa tiada tindak balas berlaku.
+
+### Logam dan Larutan Garam
+
+Zink dengan <InlineMath math="-0.76\text{ V}" /> **menyesarkan kuprum** daripada kuprum(II) sulfat, kerana ion kuprum(II) dengan <InlineMath math="+0.34\text{ V}" /> menarik elektron dengan lebih kuat. Kepingan kuprum dalam larutan zink sulfat tidak berubah, kerana ion zink tidak dapat mengambil elektron daripada kuprum. Pita magnesium dalam larutan argentum nitrat bertindak balas dengan pantas dan menumbuhkan hablur argentum, kerana kedua-dua keupayaan berbeza lebih daripada <InlineMath math="3\text{ V}" />.
+
+### Penyesaran Halogen
+
+Peraturan yang sama berlaku bagi bukan logam. Klorin dengan <InlineMath math="E^\circ = +1.36\text{ V}" /> menarik elektron lebih kuat daripada bromin dengan <InlineMath math="+1.07\text{ V}" />, maka air klorin **membebaskan bromin** daripada larutan bromida:
+
+<BlockMath math="\mathrm{Cl_2} + 2\mathrm{Br^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{Br_2}" />
+
+Bromin pula membebaskan iodin daripada iodida dengan <InlineMath math="+0.54\text{ V}" />, tetapi iodin tidak dapat membebaskan mana-mana halogen di atasnya.
+
+> Semakin negatif keupayaan elektrodnya, semakin mudah logam melepaskan elektron dan semakin tinggi kedudukannya dalam siri kereaktifan.

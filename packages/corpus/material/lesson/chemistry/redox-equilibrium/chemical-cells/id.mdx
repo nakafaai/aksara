@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Sel Volta dan Perkaratan",
+  description:
+    "Rakit sel volta dari dua setengah sel, hitung potensialnya, jelaskan jembatan garam, dan pahami perkaratan sebagai sel kecil yang dapat dicegah seng korban.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kesetimbangan Redoks",
+};
+
+## Sel Volta
+
+**Sel volta** mengubah energi reaksi redoks spontan menjadi listrik mantap dengan memisahkan dua setengah reaksi ke dalam dua gelas kimia berbeda. Elektron dipaksa mengalir lewat kawat luar, sedangkan **jembatan garam** membiarkan ion berpindah supaya kedua gelas tetap netral secara listrik.
+
+## Potensial Sel
+
+Pada setiap pasangan logam, logam dengan <InlineMath math="E^\circ" /> **lebih negatif** melepas elektron dan menjadi **kutub negatif** (anode), tempat oksidasi berlangsung. Jangan mengira logam yang bertambah massa adalah kutub negatif: tembaga mengendap di **kutub positif** (katode) karena nilai <InlineMath math="E^\circ" />-nya lebih positif daripada seng. Amati sel Daniell berikut dan baca voltmeternya.
+
+<ChemicalCellLab
+  title={<>Sel Volta Seng dan Tembaga</>}
+  description={
+    <>
+      Seng dalam larutan seng sulfat dan tembaga dalam larutan tembaga(II)
+      sulfat dihubungkan jembatan garam. Seng larut di kutub negatif sementara
+      tembaga melapisi kutub positif.
+    </>
+  }
+  metals={["zinc", "copper"]}
+  electrons={0.02}
+  showProducts
+  labels={{
+    atNegative: <>Di kutub negatif</>,
+    atPositive: <>Di kutub positif</>,
+    electrons: <>Elektron yang mengalir</>,
+    halfCells: <>Setengah sel</>,
+    view: "Sel volta seng dan tembaga dengan jembatan garam",
+    voltage: <>Potensial sel</>,
+    voltmeter: "V",
+  }}
+/>
+
+Amati elektron mengalir keluar dari lempeng seng yang menipis melewati voltmeter menuju lempeng tembaga yang menebal. **Potensial sel standar** selalu berupa **selisih** dua nilai <InlineMath math="E^\circ" />, bukan jumlahnya:
+
+<MathContainer>
+<BlockMath math="E^\circ_{\text{sel}} = E^\circ_{\text{kutub positif}} - E^\circ_{\text{kutub negatif}}" />
+<BlockMath math="E^\circ_{\text{sel}} = 0{,}34 - (-0{,}76) = 1{,}10\text{ V}" />
+</MathContainer>
+
+Uji rumus ini pada sel besi dan tembaga. Besi memiliki <InlineMath math="E^\circ = -0{,}44\text{ V}" />, lebih negatif daripada tembaga di <InlineMath math="+0{,}34\text{ V}" />, jadi **besi menjadi kutub negatif** dan teroksidasi sementara tembaga tereduksi:
+
+<BlockMath math="E^\circ_{\text{sel}} = 0{,}34 - (-0{,}44) = 0{,}78\text{ V}" />
+
+Karena besi berada di antara seng dan tembaga dalam deret elektrokimia, voltasenya <InlineMath math="0{,}78\text{ V}" /> tepat berada di bawah <InlineMath math="1{,}10\text{ V}" /> milik sel seng dan tembaga.
+
+## Jembatan Garam
+
+Saat seng larut menjadi ion <InlineMath math="\mathrm{Zn^{2+}}" />, gelas anode menumpuk muatan positif, sementara gelas katode kehilangan muatan positif karena ion <InlineMath math="\mathrm{Cu^{2+}}" /> mengendap. Tanpa **jembatan garam**, penumpukan muatan itu menghentikan aliran elektron dalam sekejap. Ganti-ganti tiga sel volta berikut untuk melacak elektron di kawat dan migrasi ion di jembatan garam.
+
+<SaltBridgeIonFlowLab
+  title={<>Migrasi Ion dan Voltase pada Tiga Sel Volta</>}
+  description={
+    <>
+      Bandingkan sel Daniell, sel tembaga dan perak, serta sel magnesium dan
+      tembaga untuk melihat aliran elektron di kawat dan gerak ion penyeimbang
+      di jembatan garam.
+    </>
+  }
+  cells={["daniell", "copperSilver", "magnesiumCopper"]}
+  labels={{
+    cell: "Sel volta",
+    cells: {
+      copperSilver: {
+        emf: <InlineMath math="+0{,}46\ \mathrm{V}" />,
+        name: "Tembaga dan perak",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Cu(s)} + 2\mathrm{Ag^+(aq)} \rightarrow \mathrm{Cu^{2+}(aq)} + 2\mathrm{Ag(s)}" />
+        ),
+      },
+      daniell: {
+        emf: <InlineMath math="+1{,}10\ \mathrm{V}" />,
+        name: "Seng dan tembaga",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Zn(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Zn^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+      magnesiumCopper: {
+        emf: <InlineMath math="+2{,}72\ \mathrm{V}" />,
+        name: "Magnesium dan tembaga",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Mg(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Mg^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+    },
+    emf: <>GGL standar</>,
+    parts: {
+      anode: "Anode",
+      cathode: "Katode",
+      electrolyte: "Elektrolit",
+      electronWire: "Kawat elektron",
+      saltBridge: "Jembatan garam",
+      voltmeter: "Voltmeter",
+    },
+    redoxEquation: <>Reaksi total</>,
+    view: "Sel volta 3D interaktif menampilkan kawat elektron dan aliran ion jembatan garam",
+  }}
+/>
+
+Beralih dari sel seng-tembaga ke magnesium-tembaga langsung melompatkan angka voltmeter dari <InlineMath math="+1{,}10\text{ V}" /> ke <InlineMath math="+2{,}72\text{ V}" />, lalu berpindah ke tembaga-perak memperlihatkan tembaga bertukar peran menjadi **anode** pada <InlineMath math="+0{,}46\text{ V}" />. Setiap potensial positif menandakan reaksi spontan yang terus berjalan berkat aliran ion melintasi jembatan garam.
+
+## Perkaratan sebagai Sel
+
+Besi di udara lembap membentuk **sel volta kecil miliknya sendiri**. Sebagian permukaan logam berperan sebagai kutub negatif dan larut, sedangkan bagian lain, tempat oksigen mencapai air, berperan sebagai kutub positif.
+
+### Setengah Reaksi Karat
+
+**Perkaratan** adalah sel redoks mini yang digerakkan oksigen dan air di permukaan besi. Di bagian tengah tetesan air, besi teroksidasi menjadi <InlineMath math="\mathrm{Fe^{2+}}" />, sementara di tepi tetesan yang kaya udara, oksigen tereduksi menjadi ion hidroksida:
+
+<MathContainer>
+<BlockMath math="\mathrm{Fe} \rightarrow \mathrm{Fe^{2+}} + 2e^-" />
+<BlockMath math="\mathrm{O_2} + 2\mathrm{H_2O} + 4e^- \rightarrow 4\mathrm{OH^-}" />
+</MathContainer>
+
+Kedua ion bergabung menjadi besi(II) hidroksida yang teroksidasi lanjut menjadi karat cokelat rapuh, <InlineMath math="\mathrm{Fe_2O_3 \cdot xH_2O}" />. Insinyur melindungi lambung kapal dan pipa baja bawah tanah melalui **perlindungan katodik dengan anode korban**: memasang bongkahan logam **lebih elektropositif** seperti seng (<InlineMath math="-0{,}76\text{ V}" />) pada besi (<InlineMath math="-0{,}44\text{ V}" />).
+
+### Perlindungan Korban
+
+Seng berada **di atas besi** dalam deret elektrokimia, sehingga seng melepaskan elektron lebih mudah daripada besi.
+
+> Sekalipun cat kapal tergores sampai baja terbuka, bongkahan seng yang terpasang akan teroksidasi lebih dulu dan mengirim elektron pelindung ke besi sehingga lambung tidak berkarat.
+
+Saat air dan oksigen menyentuh logam yang tergores, seng melepas elektron lebih dulu:
+
+<BlockMath math="\mathrm{Zn} \rightarrow \mathrm{Zn^{2+}} + 2e^-" />
+
+Elektron itu mengalir ke besi dan mereduksi oksigen di permukaannya, sehingga atom besi tidak kehilangan elektron dan tidak berubah menjadi ion <InlineMath math="\mathrm{Fe^{2+}}" />. Lama-kelamaan bongkahan seng terkikis habis dan tinggal diganti berkala sementara lambung baja tetap awet.

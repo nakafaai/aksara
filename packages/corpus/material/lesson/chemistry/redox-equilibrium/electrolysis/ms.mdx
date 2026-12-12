@@ -1,0 +1,128 @@
+export const metadata = {
+  title: "Elektrolisis dan Pengekstrakan Logam",
+  description:
+    "Paksa tindak balas redoks dengan elektrik, ramal hasil elektrolisis akueus, kira jisim enapan daripada mol elektron, dan fahami cara logam diekstrak.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keseimbangan Redoks",
+};
+
+## Memaksa Tindak Balas
+
+**Elektrolisis** membalikkan sel kimia dengan menggunakan bateri luar untuk memaksa tindak balas redoks bukan spontan berlaku. Bateri menolak elektron ke **katod**, tempat kation diturunkan, dan menarik elektron dari **anod**, tempat anion dioksidakan. Dalam larutan akueus, ion <InlineMath math="\mathrm{H^+}" /> dan <InlineMath math="\mathrm{OH^-}" /> daripada air turut bersaing, dan tiga faktor menentukan pemenangnya: **kedudukan dalam siri elektrokimia**, **kepekatan ion**, dan **jenis elektrod**.
+
+## Elektrolit Akueus
+
+Larutan natrium klorida dan larutan kuprum(II) sulfat menunjukkan bagaimana hasil di setiap elektrod boleh berubah. Yang pertama bergantung pada **sepekat mana ionnya**, yang kedua pada sama ada anod itu sendiri boleh bertindak balas.
+
+### Kesan Kepekatan
+
+Bandingkan larutan natrium klorida cair dan pekat yang dielektrolisis dengan elektrod karbon lengai. Di kedua-dua katod, **ion hidrogen** diturunkan menjadi gas hidrogen, bukan logam natrium, kerana ion natrium terlalu sukar menerima elektron di dalam air. Di anod pula, kepekatan ion klorida yang tinggi mengatasi kedudukan siri lalu menukar gas keluaran daripada oksigen kepada klorin.
+
+<ElectrolysisLab
+  title={<>Natrium Klorida Cair dan Pekat</>}
+  description={
+    <>
+      Dua sel bersiri dengan elektrod karbon menunjukkan gas anod berubah
+      daripada oksigen kepada klorin apabila kepekatan klorida meningkat
+      manakala kedua-dua katod membebaskan hidrogen.
+    </>
+  }
+  cells={[
+    { electrode: "carbon", electrolyte: "sodium-chloride-dilute" },
+    { electrode: "carbon", electrolyte: "sodium-chloride-concentrated" },
+  ]}
+  electrons={0.1}
+  showProducts
+  labels={{
+    anode: "Anod",
+    atAnode: <>Di anod</>,
+    atCathode: <>Di katod</>,
+    battery: "Bateri",
+    cathode: "Katod",
+    cells: [<>Sel P: natrium klorida cair</>, <>Sel Q: natrium klorida pekat</>],
+    electrons: <>Elektron yang mengalir</>,
+    ph: <>pH elektrolit</>,
+    trends: { falls: <>berkurang</>, rises: <>bertambah</>, steady: <>tidak berubah</> },
+    view: "Dua sel elektrolisis natrium klorida yang disambung secara bersiri",
+  }}
+/>
+
+Teliti dua setengah persamaan bagi Sel Q yang mengandungi larutan garam pekat:
+
+<MathContainer>
+<BlockMath math="2\mathrm{Cl^-} \rightarrow \mathrm{Cl_2} + 2e^-" />
+<BlockMath math="2\mathrm{H^+} + 2e^- \rightarrow \mathrm{H_2}" />
+</MathContainer>
+
+Perhatikan pH elektrolit yang meningkat apabila ion <InlineMath math="\mathrm{H^+}" /> keluar sebagai gas hidrogen lalu meninggalkan lebihan ion <InlineMath math="\mathrm{OH^-}" />.
+
+### Elektrod Aktif
+
+**Elektrod aktif** turut mengubah hasil anod secara ketara. Semasa kuprum(II) sulfat dielektrolisis dengan anod karbon, ion hidroksida membebaskan oksigen dan warna biru pudar. Dengan **anod kuprum**, logam kuprum itu sendiri mengion menjadi <InlineMath math="\mathrm{Cu^{2+}}" /> sepantas kuprum terenap di katod sehingga warna biru kekal untuk penulenan kuprum dan penyaduran elektrik.
+
+## Elektron dan Jisim Enapan
+
+Apabila dua sel elektrolisis disambung **bersiri**, **bilangan mol elektron** yang melalui kedua-dua sel adalah sama tepat, namun bilangan mol logam terenap **tidak** sama jika cas ionnya berbeza. Katakan <InlineMath math="0.10\text{ mol}" /> elektron mengalir melalui sel kuprum(II) sulfat dan sel argentum nitrat bersiri, dengan jisim atom relatif kuprum <InlineMath math="64" /> dan argentum <InlineMath math="108" />.
+
+Tulis setengah persamaan setiap katod dahulu untuk membaca nisbah mol elektron kepada logam:
+
+<MathContainer>
+<BlockMath math="\mathrm{Cu^{2+}} + 2e^- \rightarrow \mathrm{Cu}: \quad n(\mathrm{Cu}) = \frac{0.10}{2} = 0.050\text{ mol}, \quad m = 0.050 \times 64 = 3.2\text{ g}" />
+<BlockMath math="\mathrm{Ag^+} + e^- \rightarrow \mathrm{Ag}: \quad n(\mathrm{Ag}) = 0.10\text{ mol}, \quad m = 0.10 \times 108 = 10.8\text{ g}" />
+</MathContainer>
+
+Gerakkan gelangsar mol elektron di bawah bagi membandingkan kepantasan jisim argentum mengatasi kuprum.
+
+<MathVisual
+  title={<>Jisim Kuprum dan Argentum Melawan Mol Elektron</>}
+  description={
+    <>
+      Jisim enapan meningkat linear mengikut mol elektron, mencapai{" "}
+      <InlineMath math="3.2\text{ g}" /> kuprum dan{" "}
+      <InlineMath math="10.8\text{ g}" /> argentum pada{" "}
+      <InlineMath math="0.10\text{ mol}" /> elektron.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.5 }, y: { min: 0, max: 60 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "n", min: 0, max: 0.5, value: 0.1, step: 0.01, label: "n" },
+    ],
+    objects: [
+      { id: "copper", kind: "function", appearance: "primary", formula: "32x", domain: { min: 0, max: 0.5 } },
+      { id: "silver", kind: "function", appearance: "secondary", formula: "108x", domain: { min: 0, max: 0.5 } },
+      { id: "copper-now", kind: "marker", x: "n", y: "32n", appearance: "warning" },
+      { id: "silver-now", kind: "marker", x: "n", y: "108n", appearance: "answer" },
+    ],
+    labels: [
+      { key: "copper", objectId: "copper", at: { x: 0.5, y: 16 }, placement: "above-left" },
+      { key: "silver", objectId: "silver", at: { x: 0.45, y: 48.6 }, placement: "left" },
+    ],
+    readouts: [
+      { key: "copper-mass", formula: "32n" },
+      { key: "silver-mass", formula: "108n" },
+    ],
+  }}
+  labels={{
+    n: <>Mol elektron <InlineMath math="n" /></>,
+    copper: <>Kuprum</>,
+    silver: <>Argentum</>,
+    "copper-mass": <>Jisim kuprum dalam <InlineMath math="\text{g}" /></>,
+    "silver-mass": <>Jisim argentum dalam <InlineMath math="\text{g}" /></>,
+  }}
+/>
+
+Pada setiap nilai gelangsar, garis argentum kekal <InlineMath math="3.4" /> kali lebih curam daripada garis kuprum, sepadan dengan nisbah <InlineMath math="108" /> kepada <InlineMath math="32" />. Oleh sebab ion <InlineMath math="\mathrm{Cu^{2+}}" /> memerlukan dua elektron bagi setiap atom manakala <InlineMath math="\mathrm{Ag^+}" /> hanya memerlukan satu, cas yang sama menghasilkan dua kali ganda bilangan atom argentum dan lebih tiga kali ganda jisimnya.
+
+## Mengekstrak Logam
+
+Siri elektrokimia turut mengawal pengekstrakan bijih logam dan pencegahan karat dalam industri. Logam yang kurang elektropositif daripada karbon diekstrak melalui **penurunan oleh karbon**, seperti karbon monoksida yang menurunkan besi(III) oksida dalam relau bagas. Logam yang lebih elektropositif daripada karbon, contohnya aluminium, memegang oksigen terlalu kuat untuk diturunkan oleh karbon, maka diekstrak melalui **elektrolisis aluminium oksida lebur**.
+
+Aluminium oksida tulen melebur melebihi <InlineMath math="2000^\circ\text{C}" />, maka bahan ini **dilarutkan dalam kriolit lebur**, yang merendahkan suhu kerja kepada kira-kira <InlineMath math="950^\circ\text{C}" />. Ion aluminium diturunkan di katod, manakala oksigen terbentuk di anod karbon dan perlahan-lahan membakarnya:
+
+<BlockMath math="\mathrm{Al^{3+}} + 3e^- \rightarrow \mathrm{Al}" />
+
+> Sel kimia menukarkan tindak balas redoks spontan kepada elektrik, manakala elektrolisis menggunakan elektrik untuk memacu tindak balas redoks yang tidak akan berlaku dengan sendirinya.

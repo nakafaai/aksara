@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Galvanische Zellen und Rosten",
+  description:
+    "Baue eine galvanische Zelle aus zwei Halbzellen, berechne ihre Spannung, erkläre die Salzbrücke und sieh Rosten als winzige Zelle, die Opferzink stoppt.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Redoxgleichgewicht",
+};
+
+## Galvanische Zellen
+
+Eine **galvanische Zelle** verwandelt eine freiwillige Redoxreaktion in nutzbaren Strom, indem sie beide Teilreaktionen auf zwei getrennte Bechergläser verteilt. Elektronen müssen durch den äußeren Draht fließen, während eine **Salzbrücke** Ionen wandern lässt, damit beide Halbzellen elektrisch neutral bleiben.
+
+## Zellspannung
+
+In jedem Metallpaar gibt das Metall mit dem **negativeren** <InlineMath math="E^\circ" /> Elektronen ab und bildet den **Minuspol** (Anode), an dem die Oxidation abläuft. Verwechsle das nie mit der Massenzunahme: Kupfer scheidet sich am **Pluspol** (Kathode) ab, weil sein <InlineMath math="E^\circ" /> positiver ist als das von Zink. Schau dir das Daniell-Element unten an und lies das Voltmeter ab.
+
+<ChemicalCellLab
+  title={<>Galvanische Zelle aus Zink und Kupfer</>}
+  description={
+    <>
+      Zink in Zinksulfat-Lösung und Kupfer in Kupfer(II)-sulfat-Lösung sind über
+      eine Salzbrücke verbunden. Zink löst sich am Minuspol, während sich Kupfer
+      am Pluspol abscheidet.
+    </>
+  }
+  metals={["zinc", "copper"]}
+  electrons={0.02}
+  showProducts
+  labels={{
+    atNegative: <>Am Minuspol</>,
+    atPositive: <>Am Pluspol</>,
+    electrons: <>Übertragene Elektronen</>,
+    halfCells: <>Halbzellen</>,
+    view: "Galvanische Zelle aus Zink und Kupfer mit Salzbrücke",
+    voltage: <>Zellspannung</>,
+    voltmeter: "V",
+  }}
+/>
+
+Verfolge die Elektronen, die vom dünner werdenden Zinkblech durch das Messgerät zum wachsenden Kupferblech fließen. Die **Standardzellspannung** ist stets die **Differenz** beider Potenziale, niemals ihre Summe:
+
+<MathContainer>
+<BlockMath math="E^\circ_{\text{Zelle}} = E^\circ_{\text{Pluspol}} - E^\circ_{\text{Minuspol}}" />
+<BlockMath math="E^\circ_{\text{Zelle}} = 0{,}34 - (-0{,}76) = 1{,}10\ \text{V}" />
+</MathContainer>
+
+Prüf die Formel an einer Eisen-Kupfer-Zelle. Eisen hat <InlineMath math="E^\circ = -0{,}44\ \text{V}" />, negativer als Kupfer mit <InlineMath math="+0{,}34\ \text{V}" />, also ist **Eisen der Minuspol** und wird oxidiert, während Kupfer reduziert wird:
+
+<BlockMath math="E^\circ_{\text{Zelle}} = 0{,}34 - (-0{,}44) = 0{,}78\ \text{V}" />
+
+Da Eisen in der Spannungsreihe zwischen Zink und Kupfer steht, fällt seine Spannung von <InlineMath math="0{,}78\ \text{V}" /> sauber kleiner aus als die <InlineMath math="1{,}10\ \text{V}" /> der Zink-Kupfer-Zelle.
+
+## Die Salzbrücke
+
+Löst sich Zink zu <InlineMath math="\mathrm{Zn^{2+}}" />-Ionen auf, staut sich im Anodenbecher positive Ladung an, während der Kathodenbecher durch abgeschiedene <InlineMath math="\mathrm{Cu^{2+}}" />-Ionen positive Ladung verliert. Ohne **Salzbrücke** stoppt dieses Ungleichgewicht den Elektronenfluss im Bruchteil einer Sekunde. Wechsle unten zwischen drei galvanischen Zellen und verfolge Elektronen im Draht sowie Ionen in der Salzbrücke.
+
+<SaltBridgeIonFlowLab
+  title={<>Ionenwanderung und Spannung in drei galvanischen Zellen</>}
+  description={
+    <>
+      Vergleich das Daniell-Element, eine Kupfer-Silber-Zelle und eine
+      Magnesium-Kupfer-Zelle, um Elektronenfluss im Draht und Gegenionen in der
+      Salzbrücke zu verfolgen.
+    </>
+  }
+  cells={["daniell", "copperSilver", "magnesiumCopper"]}
+  labels={{
+    cell: "Galvanische Zelle",
+    cells: {
+      copperSilver: {
+        emf: <InlineMath math="+0{,}46\ \mathrm{V}" />,
+        name: "Kupfer und Silber",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Cu(s)} + 2\mathrm{Ag^+(aq)} \rightarrow \mathrm{Cu^{2+}(aq)} + 2\mathrm{Ag(s)}" />
+        ),
+      },
+      daniell: {
+        emf: <InlineMath math="+1{,}10\ \mathrm{V}" />,
+        name: "Zink und Kupfer",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Zn(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Zn^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+      magnesiumCopper: {
+        emf: <InlineMath math="+2{,}72\ \mathrm{V}" />,
+        name: "Magnesium und Kupfer",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Mg(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Mg^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+    },
+    emf: <>Standardspannung</>,
+    parts: {
+      anode: "Anode",
+      cathode: "Kathode",
+      electrolyte: "Elektrolyt",
+      electronWire: "Elektronendraht",
+      saltBridge: "Salzbrücke",
+      voltmeter: "Voltmeter",
+    },
+    redoxEquation: <>Gesamtgleichung</>,
+    view: "Interaktive 3D-Zelle mit äußerem Draht und Ionenfluss in der Salzbrücke",
+  }}
+/>
+
+Wechselst du von Zink-Kupfer zu Magnesium-Kupfer, springt das Voltmeter von <InlineMath math="+1{,}10\ \text{V}" /> auf <InlineMath math="+2{,}72\ \text{V}" />, und bei Kupfer-Silber übernimmt Kupfer selbst die Rolle der **Anode** bei <InlineMath math="+0{,}46\ \text{V}" />. Jede positive Spannung zeigt eine freiwillige Zellreaktion, die der Ionenausgleich über die Brücke dauerhaft am Laufen hält.
+
+## Rosten als Zelle
+
+Eisen an feuchter Luft bildet **seine eigene winzige galvanische Zelle**. Ein Teil der Metalloberfläche wirkt als Minuspol und löst sich auf, während ein anderer Teil, an dem Sauerstoff das Wasser erreicht, als Pluspol wirkt.
+
+### Rosten im Detail
+
+**Rosten** wirkt wie eine winzige galvanische Zelle aus Sauerstoff und Wasser auf einer Eisenoberfläche. In der Mitte eines Wassertropfens wird Eisen zu <InlineMath math="\mathrm{Fe^{2+}}" /> oxidiert, während am luftreichen Rand gelöster Sauerstoff zu Hydroxid-Ionen reduziert wird:
+
+<MathContainer>
+<BlockMath math="\mathrm{Fe} \rightarrow \mathrm{Fe^{2+}} + 2e^-" />
+<BlockMath math="\mathrm{O_2} + 2\mathrm{H_2O} + 4e^- \rightarrow 4\mathrm{OH^-}" />
+</MathContainer>
+
+Beide Ionensorten bilden Eisen(II)-hydroxid, das weiter zu bröckelndem braunem Rost, <InlineMath math="\mathrm{Fe_2O_3 \cdot xH_2O}" />, oxidiert wird. Ingenieure schützen Schiffsrümpfe und vergrabene Stahlrohre durch eine **Opferanode**: Sie befestigen einen Block aus einem **unedleren Metall** wie Zink (<InlineMath math="-0{,}76\ \text{V}" />) direkt am Eisen (<InlineMath math="-0{,}44\ \text{V}" />).
+
+### Opferanode
+
+Zink steht in der Spannungsreihe **vor dem Eisen** und gibt deshalb leichter Elektronen ab als Eisen.
+
+> Selbst wenn der Lack bis auf den nackten Stahl zerkratzt wird, oxidiert der befestigte Zinkblock zuerst und schickt schützende Elektronen in das Eisen, sodass der Rumpf nicht rostet.
+
+Gelangen Wasser und Sauerstoff an die zerkratzte Stelle, gibt Zink bevorzugt Elektronen ab:
+
+<BlockMath math="\mathrm{Zn} \rightarrow \mathrm{Zn^{2+}} + 2e^-" />
+
+Diese Elektronen fließen in das Eisen und reduzieren Sauerstoff direkt an seiner Oberfläche, sodass Eisenatome keine Elektronen verlieren und keine <InlineMath math="\mathrm{Fe^{2+}}" />-Ionen bilden. Mit der Zeit löst sich der Zinkblock auf und wird einfach ersetzt, während der Stahlrumpf unversehrt bleibt.

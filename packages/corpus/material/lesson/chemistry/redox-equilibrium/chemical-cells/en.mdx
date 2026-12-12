@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Chemical Cells and Rusting",
+  description:
+    "Build a chemical cell from two half cells, calculate its voltage, explain the salt bridge, and treat rusting as a tiny cell that sacrificial zinc can stop.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Redox Equilibrium",
+};
+
+## Chemical Cells
+
+A **chemical cell**, or voltaic cell, turns a spontaneous redox reaction into steady electrical energy by placing the two half-reactions in separate beakers. Electrons must travel through an external wire, while a **salt bridge** lets ions migrate so neither beaker builds up an unbalanced electric charge.
+
+## Cell Voltage
+
+In any metal pair, the metal with the **more negative** <InlineMath math="E^\circ" /> releases electrons and becomes the **negative terminal** (anode), where oxidation happens. Never assume the metal that gains mass is the negative terminal: copper deposits at the **positive terminal** (cathode) because its <InlineMath math="E^\circ" /> is more positive than zinc's. Inspect the Daniell cell below and read the voltmeter.
+
+<ChemicalCellLab
+  title={<>Zinc and Copper Chemical Cell</>}
+  description={
+    <>
+      Zinc in zinc sulfate solution and copper in copper(II) sulfate solution
+      linked by a salt bridge. Zinc dissolves at the negative terminal while
+      copper plates onto the positive terminal.
+    </>
+  }
+  metals={["zinc", "copper"]}
+  electrons={0.02}
+  showProducts
+  labels={{
+    atNegative: <>At the negative terminal</>,
+    atPositive: <>At the positive terminal</>,
+    electrons: <>Electrons transferred</>,
+    halfCells: <>Half-cells</>,
+    view: "Zinc and copper chemical cell with a salt bridge",
+    voltage: <>Cell voltage</>,
+    voltmeter: "V",
+  }}
+/>
+
+Watch electrons flow out of the shrinking zinc strip through the meter into the growing copper strip. The **standard cell voltage** is always the **difference** between the two electrode potentials, never their sum:
+
+<MathContainer>
+<BlockMath math="E^\circ_{\text{cell}} = E^\circ_{\text{positive terminal}} - E^\circ_{\text{negative terminal}}" />
+<BlockMath math="E^\circ_{\text{cell}} = 0.34 - (-0.76) = 1.10\text{ V}" />
+</MathContainer>
+
+Test the formula on an iron and copper cell. Iron has <InlineMath math="E^\circ = -0.44\text{ V}" />, more negative than copper at <InlineMath math="+0.34\text{ V}" />, so **iron is the negative terminal** and oxidises while copper reduces:
+
+<BlockMath math="E^\circ_{\text{cell}} = 0.34 - (-0.44) = 0.78\text{ V}" />
+
+Because iron sits between zinc and copper in the electrochemical series, its voltage of <InlineMath math="0.78\text{ V}" /> lands cleanly below the <InlineMath math="1.10\text{ V}" /> of a zinc and copper cell.
+
+## The Salt Bridge
+
+As zinc dissolves into <InlineMath math="\mathrm{Zn^{2+}}" /> ions, the anode beaker gains positive charge, while the cathode beaker loses positive charge as <InlineMath math="\mathrm{Cu^{2+}}" /> ions plate out. Without a **salt bridge**, that charge imbalance halts electron flow within a fraction of a second. Switch between three galvanic cells below to trace both external electrons and internal ion migration.
+
+<SaltBridgeIonFlowLab
+  title={<>Ion Migration and Voltage in Three Galvanic Cells</>}
+  description={
+    <>
+      Compare the Daniell cell, a copper-silver cell, and a magnesium-copper
+      cell to follow electron flow in the wire and counter-ion drift through the
+      salt bridge.
+    </>
+  }
+  cells={["daniell", "copperSilver", "magnesiumCopper"]}
+  labels={{
+    cell: "Galvanic cell",
+    cells: {
+      copperSilver: {
+        emf: <InlineMath math="+0.46\ \mathrm{V}" />,
+        name: "Copper and silver",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Cu(s)} + 2\mathrm{Ag^+(aq)} \rightarrow \mathrm{Cu^{2+}(aq)} + 2\mathrm{Ag(s)}" />
+        ),
+      },
+      daniell: {
+        emf: <InlineMath math="+1.10\ \mathrm{V}" />,
+        name: "Zinc and copper",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Zn(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Zn^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+      magnesiumCopper: {
+        emf: <InlineMath math="+2.72\ \mathrm{V}" />,
+        name: "Magnesium and copper",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Mg(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Mg^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+    },
+    emf: <>Standard EMF</>,
+    parts: {
+      anode: "Anode",
+      cathode: "Cathode",
+      electrolyte: "Electrolyte",
+      electronWire: "Electron wire",
+      saltBridge: "Salt bridge",
+      voltmeter: "Voltmeter",
+    },
+    redoxEquation: <>Overall equation</>,
+    view: "Interactive 3D galvanic cell showing external electron wire and salt-bridge ion flow",
+  }}
+/>
+
+Switch from zinc-copper to magnesium-copper and watch the voltmeter jump from <InlineMath math="+1.10\text{ V}" /> to <InlineMath math="+2.72\text{ V}" />, then switch to copper-silver to see copper reverse roles and act as the **anode** at <InlineMath math="+0.46\text{ V}" />. Every positive voltage confirms a spontaneous cell reaction kept running by ions crossing the bridge.
+
+## Rusting as a Cell
+
+Iron in damp air forms **its own tiny chemical cell**. Part of the metal surface acts as the negative terminal and dissolves, while another part, where oxygen reaches the water, acts as the positive terminal.
+
+### Rust Half Equations
+
+**Rusting** is a miniature redox cell driven by oxygen and water on an iron surface. Beneath the centre of a water droplet, iron oxidises to <InlineMath math="\mathrm{Fe^{2+}}" />, while at the air-rich rim, dissolved oxygen reduces to hydroxide ions:
+
+<MathContainer>
+<BlockMath math="\mathrm{Fe} \rightarrow \mathrm{Fe^{2+}} + 2e^-" />
+<BlockMath math="\mathrm{O_2} + 2\mathrm{H_2O} + 4e^- \rightarrow 4\mathrm{OH^-}" />
+</MathContainer>
+
+Those ions combine into iron(II) hydroxide, which oxidises further into flaky brown rust, <InlineMath math="\mathrm{Fe_2O_3 \cdot xH_2O}" />. Engineers stop ships and buried steel pipes from rusting through **sacrificial protection**: bolting a block of a **more electropositive metal** such as zinc (<InlineMath math="-0.76\text{ V}" />) onto an iron hull (<InlineMath math="-0.44\text{ V}" />).
+
+### Sacrificial Protection
+
+Zinc sits **above iron** in the electrochemical series, so it gives up electrons more readily than iron does.
+
+> Even when paint scratches down to bare steel, a bolted zinc block oxidises first and sends protective electrons into the iron so the hull cannot rust.
+
+As water and oxygen touch the scratched metal, zinc surrenders electrons preferentially:
+
+<BlockMath math="\mathrm{Zn} \rightarrow \mathrm{Zn^{2+}} + 2e^-" />
+
+Those electrons travel into the iron and reduce oxygen on its surface, preventing iron atoms from losing electrons or forming <InlineMath math="\mathrm{Fe^{2+}}" /> ions. Over time the zinc block dissolves away and is simply replaced while the steel hull stays intact.

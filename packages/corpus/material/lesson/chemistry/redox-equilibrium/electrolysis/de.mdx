@@ -1,0 +1,130 @@
+export const metadata = {
+  title: "Elektrolyse und Metallgewinnung",
+  description:
+    "Erzwinge Redoxreaktionen mit Strom, sag die Produkte wässriger Elektrolysen voraus, berechne abgeschiedene Massen aus Elektronenmengen und gewinne Metalle.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Redoxgleichgewicht",
+};
+
+## Erzwungene Reaktionen
+
+Die **Elektrolyse** kehrt das Prinzip der galvanischen Zelle um, indem eine äußere Spannungsquelle eine nicht freiwillige Redoxreaktion erzwingt. Die Batterie drückt Elektronen auf die **Kathode**, wo Kationen reduziert werden, und zieht Elektronen von der **Anode** ab, wo Anionen oxidiert werden.
+
+In wässrigen Lösungen konkurrieren zusätzlich <InlineMath math="\mathrm{H^+}" />- und <InlineMath math="\mathrm{OH^-}" />-Ionen aus dem Wasser, und drei Faktoren entscheiden: **Stellung in der Spannungsreihe**, **Ionenkonzentration** und **Elektrodenmaterial**.
+
+## Wässrige Elektrolyte
+
+Natriumchloridlösung und Kupfer(II)-sulfatlösung zeigen, wie sich das Ergebnis an jeder Elektrode ändern kann. Beim ersten Beispiel hängt es davon ab, **wie konzentriert die Ionen sind**, beim zweiten davon, ob die Anode selbst reagieren kann.
+
+### Rolle der Konzentration
+
+Vergleich verdünnte und konzentrierte Natriumchlorid-Lösung an inerten Kohleelektroden. An beiden Kathoden werden **Wasserstoff-Ionen** zu Wasserstoffgas reduziert statt Natrium abzuscheiden, weil Natrium-Ionen in Wasser viel zu schwer Elektronen aufnehmen. An der Anode dagegen überstimmt eine hohe Chloridkonzentration die Spannungsreihe und schaltet das Gas von Sauerstoff auf Chlor um.
+
+<ElectrolysisLab
+  title={<>Verdünnte und konzentrierte Natriumchlorid-Lösung</>}
+  description={
+    <>
+      Zwei in Reihe geschaltete Zellen mit Kohleelektroden zeigen den Wechsel
+      von Sauerstoff zu Chlor an der Anode bei steigender Chloridkonzentration,
+      während beide Kathoden Wasserstoff liefern.
+    </>
+  }
+  cells={[
+    { electrode: "carbon", electrolyte: "sodium-chloride-dilute" },
+    { electrode: "carbon", electrolyte: "sodium-chloride-concentrated" },
+  ]}
+  electrons={0.1}
+  showProducts
+  labels={{
+    anode: "Anode",
+    atAnode: <>An der Anode</>,
+    atCathode: <>An der Kathode</>,
+    battery: "Batterie",
+    cathode: "Kathode",
+    cells: [<>Zelle P: verdünnte Natriumchlorid-Lösung</>, <>Zelle Q: konzentrierte Natriumchlorid-Lösung</>],
+    electrons: <>Übertragene Elektronen</>,
+    ph: <>pH-Wert des Elektrolyten</>,
+    trends: { falls: <>sinkt</>, rises: <>steigt</>, steady: <>bleibt gleich</> },
+    view: "Zwei in Reihe geschaltete Elektrolysezellen mit Natriumchlorid-Lösung",
+  }}
+/>
+
+Schau dir die beiden Teilgleichungen in Zelle Q für konzentrierte Kochsalzlösung an:
+
+<MathContainer>
+<BlockMath math="2\mathrm{Cl^-} \rightarrow \mathrm{Cl_2} + 2e^-" />
+<BlockMath math="2\mathrm{H^+} + 2e^- \rightarrow \mathrm{H_2}" />
+</MathContainer>
+
+Achte auf den steigenden pH-Wert des Elektrolyten, weil <InlineMath math="\mathrm{H^+}" />-Ionen als Wasserstoff entweichen und überschüssige <InlineMath math="\mathrm{OH^-}" />-Ionen zurückbleiben.
+
+### Aktive Elektroden
+
+Auch **aktive Elektroden** verändern die Anodenreaktion grundlegend. Mit einer Kohleanode entwickelt Kupfer(II)-sulfat-Lösung Sauerstoff und verblasst. Eine **Kupferanode** dagegen löst sich selbst ebenso schnell als <InlineMath math="\mathrm{Cu^{2+}}" />-Ionen, wie sich Kupfer an der Kathode abscheidet, sodass die blaue Farbe für Kupferraffination und Galvanisieren konstant bleibt.
+
+## Elektronen und Metallmasse
+
+Werden zwei Elektrolysezellen **in Reihe** geschaltet, fließt durch beide exakt dieselbe **Stoffmenge an Elektronen**, sie scheiden aber **nicht** dieselbe Stoffmenge Metall ab, wenn sich die Ionenladungen unterscheiden. Angenommen, <InlineMath math="0{,}10\ \text{mol}" /> Elektronen fließen durch eine Kupfer(II)-sulfat-Zelle und eine Silbernitrat-Zelle in Reihe, mit relativen Atommassen <InlineMath math="64" /> für Kupfer und <InlineMath math="108" /> für Silber.
+
+Schreib zuerst die beiden Kathoden-Teilgleichungen auf, um das Verhältnis von Elektronen zu Metall abzulesen:
+
+<MathContainer>
+<BlockMath math="\mathrm{Cu^{2+}} + 2e^- \rightarrow \mathrm{Cu}: \quad n(\mathrm{Cu}) = \frac{0{,}10}{2} = 0{,}050\ \text{mol}, \quad m = 0{,}050 \times 64 = 3{,}2\ \text{g}" />
+<BlockMath math="\mathrm{Ag^+} + e^- \rightarrow \mathrm{Ag}: \quad n(\mathrm{Ag}) = 0{,}10\ \text{mol}, \quad m = 0{,}10 \times 108 = 10{,}8\ \text{g}" />
+</MathContainer>
+
+Verschieb den Regler für die Elektronenstoffmenge unten und beobachte, wie rasch die Silbermasse der Kupfermasse davonläuft.
+
+<MathVisual
+  title={<>Masse von Kupfer und Silber gegen die Stoffmenge der Elektronen</>}
+  description={
+    <>
+      Die abgeschiedene Masse steigt linear mit der Elektronenstoffmenge und
+      erreicht bei <InlineMath math="0{,}10\ \text{mol}" /> Elektronen{" "}
+      <InlineMath math="3{,}2\ \text{g}" /> Kupfer sowie{" "}
+      <InlineMath math="10{,}8\ \text{g}" /> Silber.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 0.5 }, y: { min: 0, max: 60 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "n", min: 0, max: 0.5, value: 0.1, step: 0.01, label: "n" },
+    ],
+    objects: [
+      { id: "copper", kind: "function", appearance: "primary", formula: "32x", domain: { min: 0, max: 0.5 } },
+      { id: "silver", kind: "function", appearance: "secondary", formula: "108x", domain: { min: 0, max: 0.5 } },
+      { id: "copper-now", kind: "marker", x: "n", y: "32n", appearance: "warning" },
+      { id: "silver-now", kind: "marker", x: "n", y: "108n", appearance: "answer" },
+    ],
+    labels: [
+      { key: "copper", objectId: "copper", at: { x: 0.5, y: 16 }, placement: "above-left" },
+      { key: "silver", objectId: "silver", at: { x: 0.45, y: 48.6 }, placement: "left" },
+    ],
+    readouts: [
+      { key: "copper-mass", formula: "32n" },
+      { key: "silver-mass", formula: "108n" },
+    ],
+  }}
+  labels={{
+    n: <>Stoffmenge der Elektronen <InlineMath math="n" /></>,
+    copper: <>Kupfer</>,
+    silver: <>Silber</>,
+    "copper-mass": <>Masse Kupfer in <InlineMath math="\text{g}" /></>,
+    "silver-mass": <>Masse Silber in <InlineMath math="\text{g}" /></>,
+  }}
+/>
+
+An jeder Reglerstellung bleibt die Silbergerade um den Faktor <InlineMath math="3{,}4" /> steiler als die Kupfergerade, genau wie <InlineMath math="108" /> zu <InlineMath math="32" />. Weil jedes <InlineMath math="\mathrm{Cu^{2+}}" />-Ion zwei Elektronen verlangt und jedes <InlineMath math="\mathrm{Ag^+}" />-Ion nur eins, liefert dieselbe Ladung doppelt so viele Silberatome und mehr als die dreifache Masse.
+
+## Metalle gewinnen
+
+Die Spannungsreihe bestimmt auch die Metallgewinnung und den Korrosionsschutz im Alltag. Metalle, die edler als Kohlenstoff sind, gewinnt man durch **Reduktion mit Kohlenstoff**, etwa Eisen im Hochofen mithilfe von Kohlenstoffmonoxid. Unedlere Metalle wie Aluminium binden Sauerstoff zu stark für Kohlenstoff und werden daher durch **Schmelzflusselektrolyse von Aluminiumoxid** erzeugt.
+
+Reines Aluminiumoxid schmilzt erst oberhalb von <InlineMath math="2000\ {}^\circ\text{C}" />, deshalb **löst man es in geschmolzenem Kryolith**, was die Arbeitstemperatur auf etwa <InlineMath math="950\ {}^\circ\text{C}" /> senkt. Aluminiumionen werden an der Kathode reduziert, während an den Kohleanoden Sauerstoff entsteht, der sie langsam abbrennt:
+
+<BlockMath math="\mathrm{Al^{3+}} + 3e^- \rightarrow \mathrm{Al}" />
+
+> Eine galvanische Zelle macht aus einer freiwilligen Redoxreaktion Strom, die Elektrolyse dagegen verbraucht Strom, um eine Redoxreaktion zu erzwingen, die von selbst nicht abliefe.

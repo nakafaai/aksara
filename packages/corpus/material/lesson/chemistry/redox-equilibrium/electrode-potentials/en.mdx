@@ -1,0 +1,132 @@
+export const metadata = {
+  title: "Standard Electrode Potentials",
+  description:
+    "Compare how strongly half cells pull electrons, read the electrochemical series, predict cell voltages, and decide whether a metal or halogen displacement will happen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Redox Equilibrium",
+};
+
+## Measuring Electron Pull
+
+The **standard electrode potential**, <InlineMath math="E^\circ" />, measures how strongly a species pulls electrons compared with the standard hydrogen electrode fixed at <InlineMath math="0.00\text{ V}" />. A **more negative** <InlineMath math="E^\circ" /> marks a metal that gives up electrons eagerly, making it a stronger reducing agent. Ordering metals from most negative to most positive produces the **electrochemical series**.
+
+A positive value means the half cell pulls electrons **more strongly than hydrogen** does, while a negative value means it pushes electrons towards the hydrogen electrode instead.
+
+Each value comes from a half cell under **standard conditions**: solutions at <InlineMath math="1\text{ mol dm}^{-3}" />, gases at <InlineMath math="1\text{ atm}" />, and a temperature of <InlineMath math="25^\circ\text{C}" />, joined to the hydrogen electrode through a voltmeter.
+
+## The Electrochemical Series
+
+The chart below ranks common metal half cells from the most negative to the most positive standard electrode potential.
+
+<Chart
+  title={<>Standard Electrode Potentials of Five Metals</>}
+  bars="apart"
+  categories={["Magnesium", "Zinc", "Iron", "Copper", "Silver"]}
+  series={[
+    {
+      label: "Standard electrode potential",
+      mark: "bar",
+      values: [-2.38, -0.76, -0.44, 0.34, 0.8],
+    },
+  ]}
+  valueLabel="E° (V)"
+  valueRange={{ min: -2.5, max: 1 }}
+  description={
+    <>
+      Values at <InlineMath math="25^\circ\text{C}" /> for{" "}
+      <InlineMath math="\mathrm{M^{n+}(aq)} + ne^- \rightleftharpoons \mathrm{M(s)}" />.
+      Magnesium <InlineMath math="-2.38\text{ V}" />, zinc{" "}
+      <InlineMath math="-0.76\text{ V}" />, iron <InlineMath math="-0.44\text{ V}" />,
+      copper <InlineMath math="+0.34\text{ V}" />, silver{" "}
+      <InlineMath math="+0.80\text{ V}" />.
+    </>
+  }
+/>
+
+Read the chart from left to right as a ladder of electron hunger. Magnesium at <InlineMath math="-2.38\text{ V}" /> gives up electrons fiercely, whereas silver at <InlineMath math="+0.80\text{ V}" /> holds onto them tightly, which explains **displacement reactions**: a more electropositive metal displaces a less electropositive metal from its salt solution, so zinc displaces copper while copper cannot displace zinc.
+
+Reading the series from top to bottom, each metal **loses electrons more easily** than every metal listed below it. That single ordering explains why potassium reacts with cold water, why iron rusts in moist air, and why gold stays shiny for centuries.
+
+## Predicting Cell Voltage
+
+That same ladder predicts the exact voltage when two metals form a cell. Slide the negative-terminal potential <InlineMath math="a" /> across the true-volt plane below to compare cell voltages paired against copper (<InlineMath math="+0.34\text{ V}" />) and silver (<InlineMath math="+0.80\text{ V}" />).
+
+<MathVisual
+  title={<>Cell Voltage Against Standard Electrode Potential</>}
+  description={
+    <>
+      Cell voltage in volts rises linearly as the negative-terminal potential
+      becomes more negative, shown for cells paired with copper at{" "}
+      <InlineMath math="+0.34\text{ V}" /> and silver at{" "}
+      <InlineMath math="+0.80\text{ V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -2.6, max: 0.9 }, y: { min: 0, max: 3.4 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      {
+        name: "a",
+        min: -2.38,
+        max: 0.34,
+        value: -1.2,
+        step: 0.02,
+        label: "anode-potential",
+      },
+    ],
+    objects: [
+      { id: "copper-cell", kind: "function", appearance: "primary", formula: "0.34 - x", domain: { min: -2.38, max: 0.34 } },
+      { id: "silver-cell", kind: "function", appearance: "secondary", formula: "0.80 - x", domain: { min: -2.38, max: 0.8 } },
+      { id: "mg-cu", kind: "point", appearance: "reference", at: { x: -2.38, y: 2.72 } },
+      { id: "zn-cu", kind: "point", appearance: "reference", at: { x: -0.76, y: 1.1 } },
+      { id: "fe-cu", kind: "point", appearance: "reference", at: { x: -0.44, y: 0.78 } },
+      { id: "now-cu", kind: "marker", x: "a", y: "0.34 - a", appearance: "warning" },
+      { id: "now-ag", kind: "marker", x: "a", y: "0.80 - a", appearance: "answer" },
+    ],
+    labels: [
+      { key: "mg-cu", objectId: "mg-cu", at: { x: -2.38, y: 2.72 }, placement: "below-right" },
+      { key: "zn-cu", objectId: "zn-cu", at: { x: -0.76, y: 1.1 }, placement: "below-left" },
+      { key: "fe-cu", objectId: "fe-cu", at: { x: -0.44, y: 0.78 }, placement: "above-right" },
+      { key: "copper-cell", objectId: "copper-cell", at: { x: -1.6, y: 1.94 }, placement: "below-left" },
+      { key: "silver-cell", objectId: "silver-cell", at: { x: -1.1, y: 1.9 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "voltage-cu", formula: "0.34 - a" },
+      { key: "voltage-ag", formula: "0.80 - a" },
+    ],
+  }}
+  labels={{
+    "anode-potential": <>Anode <InlineMath math="E^\circ" /> in <InlineMath math="\text{V}" /></>,
+    "copper-cell": <>vs <InlineMath math="\mathrm{Cu}" /></>,
+    "fe-cu": <InlineMath math="\mathrm{Fe\text{-}Cu}" />,
+    "mg-cu": <InlineMath math="\mathrm{Mg\text{-}Cu}" />,
+    "silver-cell": <>vs <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-ag": <><InlineMath math="E^\circ_{\text{cell}}" /> with <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-cu": <><InlineMath math="E^\circ_{\text{cell}}" /> with <InlineMath math="\mathrm{Cu}" /></>,
+    "zn-cu": <InlineMath math="\mathrm{Zn\text{-}Cu}" />,
+  }}
+/>
+
+Notice the constant <InlineMath math="0.46\text{ V}" /> gap separating the silver line above the copper line at every slider position. Moving the anode leftward from iron to zinc to magnesium stretches the vertical drop to <InlineMath math="0.78\text{ V}" />, <InlineMath math="1.10\text{ V}" />, and <InlineMath math="2.72\text{ V}" /> against copper.
+
+The cell voltage is **the gap between the two potentials**, so pairing metals that sit far apart in the series gives the largest voltage.
+
+## Predicting Displacement
+
+A displacement happens only when **the species that gains electrons** has the more positive electrode potential. Compare the two values before writing any equation, and if the order is wrong, simply write that no reaction takes place.
+
+### Metals in Salt Solutions
+
+Zinc at <InlineMath math="-0.76\text{ V}" /> **displaces copper** from copper(II) sulfate, because copper(II) ions at <InlineMath math="+0.34\text{ V}" /> pull electrons more strongly. A copper strip in zinc sulfate solution stays unchanged, since zinc ions cannot take electrons from copper. Magnesium ribbon in silver nitrate solution reacts fast and grows silver crystals, because the two potentials lie more than <InlineMath math="3\text{ V}" /> apart.
+
+### Halogen Displacement
+
+The same rule works for non-metals. Chlorine, with <InlineMath math="E^\circ = +1.36\text{ V}" />, pulls electrons harder than bromine at <InlineMath math="+1.07\text{ V}" />, so chlorine water **frees bromine** from a bromide solution:
+
+<BlockMath math="\mathrm{Cl_2} + 2\mathrm{Br^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{Br_2}" />
+
+Bromine in turn frees iodine from iodide at <InlineMath math="+0.54\text{ V}" />, but iodine cannot free either of the halogens above it.
+
+> The more negative its electrode potential, the more readily a metal gives away electrons and the higher it sits in the reactivity series.
