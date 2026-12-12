@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Biological Drawing and Body Planes",
+  description:
+    "Draw specimens with clean single lines, calculate drawing magnification in both directions, and name body planes, direction terms and specimen sections.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Introduction to Biology",
+};
+
+## Drawing from the Microscope
+
+Cells under a microscope don't last long: the slide dries out and the specimen gets damaged. A **biological drawing** keeps what you saw so other people can read it later. The drawing has two jobs: its lines are clean and honest, and it states how many times bigger it is than the real specimen.
+
+Every line in a biological drawing stands for a real boundary on the specimen. So extra lines, shading or colour give false information. Draw with a sharp pencil and use **single, continuous lines**. Keep each part in proportion, so a small nucleus on the specimen stays small in your drawing.
+
+Draw straight label lines with a ruler, never adding arrowheads or crossings, and touch each part accurately. Align labels on one side, then write a title and magnification underneath. Play the cheek cell drawing below, switch to the faulty version, and check why each fault fails.
+
+<SpecimenDrawingLab
+  title={<>A Cheek Cell from the Microscope to the Page</>}
+  description={
+    <>
+      Cheek cells stained with methylene blue in the microscope's field of
+      view, and a pencil drawing that builds up line by line. Move the drawing
+      size slider and watch the magnification change.
+    </>
+  }
+  specimen="cheek"
+  actual={50}
+  drawing={{ min: 20, max: 80, value: 40 }}
+  labels={{
+    drawing: "Drawing size",
+    magnification: <>Magnification</>,
+    size: <>Actual cell size</>,
+    version: "Drawing version",
+    versions: { correct: "Correct", faulty: "Faulty" },
+    faults: {
+      shading: <>Shading hides the cell's boundary.</>,
+      sketchy: <>Doubled lines blur where the real boundary is.</>,
+      arrows: <>Label lines cross and end in arrowheads.</>,
+      title: <>No title and no magnification.</>,
+    },
+    parts: {
+      membrane: "Plasma membrane",
+      nucleus: "Nucleus",
+      cytoplasm: "Cytoplasm",
+    },
+    view: "A microscope's view of cheek cells next to a sheet of drawing paper",
+  }}
+/>
+
+Comparing both versions shows why each rule matters: shading or doubled lines hide the true membrane boundary, while crossed arrowheads obscure which label points where. Slide the drawing size and notice the real cell stays <InlineMath math="50\ \mu\text{m}" /> wide while only the magnification rises.
+
+## Finding Magnification
+
+Your drawing is much bigger than the real cell. **Magnification** tells you how many times bigger, and you find it by dividing the drawing size by the actual size:
+
+<BlockMath math="\text{Magnification} = \dfrac{\text{drawing size}}{\text{actual size}}" />
+
+> Drawing size and actual size must share one unit before you divide, because magnification is a pure number that says how many times bigger the drawing is.
+
+### Converting Units First
+
+Both sizes must be in **the same unit** before you divide, and one millimetre is a thousand micrometres: <InlineMath math="1\text{ mm} = 1{,}000\ \mu\text{m}" />. The cheek cell in the model is about <InlineMath math="50\ \mu\text{m}" /> across, the average measured for cheek cells from healthy adults. Suppose you draw that cell <InlineMath math="40\text{ mm}" /> long:
+
+<MathContainer>
+<BlockMath math="40\text{ mm} = 40 \times 1{,}000\ \mu\text{m} = 40{,}000\ \mu\text{m}" />
+<BlockMath math="\text{Magnification} = \dfrac{40{,}000\ \mu\text{m}}{50\ \mu\text{m}} = 800" />
+</MathContainer>
+
+Write it as <InlineMath math="\times 800" /> below the drawing. Check the calculation backward to make sure it returns exactly to <InlineMath math="40\text{ mm}" />.
+
+<BlockMath math="50\ \mu\text{m} \times 800 = 40{,}000\ \mu\text{m} = 40\text{ mm}" />
+
+If you forget to convert and divide <InlineMath math="40" /> by <InlineMath math="50" />, you get <InlineMath math="0.8" />. A magnification below <InlineMath math="1" /> would mean your drawing is smaller than the cell, warning you that the units don't match.
+
+Drawing magnification is also different from microscope magnification. [A microscope's magnification is the eyepiece lens multiplied by the objective lens](/en/subjects/biology/cell-and-organisation/cell-structure-and-specialised-cells), and it doesn't depend on how big you draw.
+
+### Finding the Real Size
+
+Now try it the other way round. A drawing of a cheek cell is <InlineMath math="54\text{ mm}" /> long, and its magnification is <InlineMath math="\times 1{,}200" />. What is the actual size of the cell in micrometres?
+
+Rearrange the formula so that **actual size is drawing size divided by magnification**, then convert millimetres to micrometres:
+
+<MathContainer>
+<BlockMath math="\text{Actual size} = \dfrac{54\text{ mm}}{1{,}200} = 0.045\text{ mm}" />
+<BlockMath math="0.045\text{ mm} = 0.045 \times 1{,}000\ \mu\text{m} = 45\ \mu\text{m}" />
+</MathContainer>
+
+Check the answer with the multiplication below. The value <InlineMath math="45\ \mu\text{m}" /> also makes sense because it sits close to a typical cheek cell width of <InlineMath math="50\ \mu\text{m}" />.
+
+<BlockMath math="45\ \mu\text{m} \times 1{,}200 = 54{,}000\ \mu\text{m} = 54\text{ mm}" />
+
+## Cutting along Body Planes
+
+Picture cutting a watermelon. Cut straight down through the middle and you get a left half and a right half. Cut across and you get a top part and a bottom part. Biologists cut bodies and organs the same way, and the flat surface the knife passes through is called a **plane**.
+
+Three planes map the body in the **anatomical position**: standing upright, face and palms forward. **The sagittal plane** splits left and right, the frontal or coronal plane splits front and back, and the horizontal or transverse plane splits upper and lower parts.
+
+<BodyPlanesLab
+  title={<>Three Planes through a Human Body and a Plant Stem</>}
+  description={
+    <>
+      Pick a plane and slide its cut through a body in the anatomical
+      position, or switch to a dicot stem to compare a transverse section
+      with a longitudinal section.
+    </>
+  }
+  subjects={["body", "stem"]}
+  labels={{
+    subject: "Specimen",
+    subjects: { body: "Human body", stem: "Dicot stem" },
+    plane: "Plane",
+    planes: {
+      sagittal: { name: "Sagittal plane", separates: <>Separates the left and right parts</> },
+      frontal: { name: "Frontal plane", separates: <>Separates the front and back parts</> },
+      transverse: { name: "Horizontal plane", separates: <>Separates the upper and lower parts</> },
+    },
+    section: "Section",
+    sections: { transverse: "Transverse section", longitudinal: "Longitudinal section" },
+    pair: "Direction pair",
+    pairs: {
+      vertical: { name: "Superior and inferior", meaning: <>Closer to the head, or closer to the feet</> },
+      front: { name: "Anterior and posterior", meaning: <>Towards the front of the body, or towards the back</> },
+      side: { name: "Medial and lateral", meaning: <>Closer to the midline of the body, or further from it</> },
+      limb: { name: "Proximal and distal", meaning: <>Closer to where a limb joins the body, or further from it</> },
+    },
+    position: "Cut position",
+    view: "A human body in the anatomical position with a cutting plane",
+  }}
+/>
+
+Direction terms come in opposites: superior means nearer the head while inferior means nearer the feet, anterior means toward the front while posterior means toward the back, and medial sits closer to the midline than lateral.
+
+On arms and legs, **proximal means closer to where a limb attaches to the trunk**, so your elbow is proximal to your wrist.
+
+## Sections of Small Specimens
+
+Small specimens like plant stems are sliced thin so microscope light passes through. A **transverse section** cuts across the long axis like cucumber slices, while a longitudinal section runs end to end. In a dicot stem, transverse cuts show vascular bundles in a ring whereas longitudinal cuts show long strands.
