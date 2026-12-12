@@ -1,10 +1,39 @@
-# Watch from the lorry's cab
+# Given
 
-Two friends walking side by side on a moving walkway stay side by side, however fast the walkway runs. Seen from the lorry, the car starts at rest and simply speeds up at <InlineMath math="2.0\text{ m s}^{-2}" />. It must gain <InlineMath math="8.0\text{ m}" /> to reach the lorry, <InlineMath math="16\text{ m}" /> to pass it, <InlineMath math="8.0\text{ m}" /> of clear space, and its own <InlineMath math="4.0\text{ m}" />, because its back has to clear too. **That is a gain of <InlineMath math="36\text{ m}" />, so <InlineMath math="\tfrac12\times2.0\times t^2=36" /> and <InlineMath math="t=6.0\text{ s}" />**. Counting only the lorry's <InlineMath math="16\text{ m}" /> gives <InlineMath math="4.0\text{ s}" /> and a car still level with the lorry.
+A <InlineMath math="4.0\text{ m}" /> car and a <InlineMath math="16\text{ m}" /> lorry both move at <InlineMath math="20\text{ m s}^{-1}" />, with the front of the car <InlineMath math="8.0\text{ m}" /> behind the lorry. The car **accelerates at <InlineMath math="2.0\text{ m s}^{-2}" /> until its back is <InlineMath math="8.0\text{ m}" /> ahead of the lorry**, while an oncoming car approaches at a steady <InlineMath math="20\text{ m s}^{-1}" />.
 
-# Back on the ground
+# Asked
 
-The <InlineMath math="36\text{ m}" /> is only what the car gains over the lorry, like counting the steps you take on the walkway and forgetting the walkway carried you too. **Along the road the car travels <InlineMath math="20\times6.0+\tfrac12\times2.0\times6.0^2=120+36=156\text{ m}" />**. Answering <InlineMath math="36\text{ m}" /> leaves out the <InlineMath math="120\text{ m}" /> that both vehicles cover at <InlineMath math="20\text{ m s}^{-1}" />.
+The time the overtaking takes, the distance the overtaking car travels along the road in that time, and the least starting distance between the fronts of the two cars.
+
+# Solution
+
+Two friends standing side by side on a moving walkway **stay side by side however fast the walkway runs**. Seen from the lorry, the car simply starts at rest and speeds up, so the overtaking becomes a short problem of uniform acceleration.
+
+> In the frame of the lorry only the extra motion of the car counts, but distances along the road must add back the motion that both vehicles share.
+
+## Watching from the lorry
+
+The car must gain <InlineMath math="8.0\text{ m}" /> to reach the lorry, <InlineMath math="16\text{ m}" /> to pass it, <InlineMath math="8.0\text{ m}" /> of clear space, and **its own <InlineMath math="4.0\text{ m}" />**, because its back has to clear too.
+
+<BlockMath math="\begin{aligned}
+\tfrac12\times2.0\times t^2&=8.0+16+8.0+4.0=36\\
+t&=6.0\text{ s}
+\end{aligned}" />
+
+## Back on the ground
+
+The <InlineMath math="36\text{ m}" /> is only the gain over the lorry. **Both vehicles also cover <InlineMath math="20\text{ m s}^{-1}" /> for the whole time**, so the road distance adds that shared part.
+
+<BlockMath math="s=20\times6.0+\tfrac12\times2.0\times6.0^2=120+36=156\text{ m}" />
+
+## Room for the oncoming car
+
+In the same <InlineMath math="6.0\text{ s}" /> the oncoming car **drives <InlineMath math="120\text{ m}" /> towards the overtaking car**, so the two road distances add.
+
+<BlockMath math="d\ge156+20\times6.0=276\text{ m}" />
+
+The chart below plots the positions of both cars along the road. Look for the moment the two lines meet.
 
 <Chart
   title={<>Positions of the two cars along the road</>}
@@ -17,12 +46,14 @@ The <InlineMath math="36\text{ m}" /> is only what the car gains over the lorry,
   valueLabel="Position (m)"
 />
 
-# Room for the oncoming car
+The lines touch exactly at <InlineMath math="6.0\text{ s}" />, the moment the overtaking car moves back. **Any smaller starting gap** would make them meet earlier, while the car is still in the wrong lane.
 
-Two people walking towards each other meet sooner than if one of them stood still. In those <InlineMath math="6.0\text{ s}" /> the oncoming car also drives <InlineMath math="20\times6.0=120\text{ m}" /> towards the overtaking car. **So the gap at the start must be at least <InlineMath math="156+120=276\text{ m}" />**. A gap of <InlineMath math="156\text{ m}" /> would be enough only if the other car were parked.
+## Gains mistaken for road distances
 
-<BlockMath math="\begin{aligned}
-\tfrac12\times2.0\times t^2&=8.0+16+8.0+4.0=36\ \Rightarrow\ t=6.0\text{ s}\\
-s&=20\times6.0+\tfrac12\times2.0\times6.0^2=156\text{ m}\\
-d&\ge156+20\times6.0=276\text{ m}
-\end{aligned}" />
+- The gap <InlineMath math="156\text{ m}" /> with <InlineMath math="6.0\text{ s}" /> **treats the oncoming car as parked**, so its <InlineMath math="120\text{ m}" /> of approach is left out.
+- The time <InlineMath math="4.0\text{ s}" /> counts only the length of the lorry, which leaves the car still level with it.
+- The distance <InlineMath math="36\text{ m}" /> takes the gain over the lorry as the distance along the road and forgets the <InlineMath math="120\text{ m}" /> both vehicles share.
+
+# Answer
+
+The overtaking takes **<InlineMath math="6.0\text{ s}" />, the car travels <InlineMath math="156\text{ m}" /> along the road, and the fronts of the two cars must start at least <InlineMath math="276\text{ m}" /> apart**.

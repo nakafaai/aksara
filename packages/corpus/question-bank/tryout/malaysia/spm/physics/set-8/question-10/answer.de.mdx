@@ -1,10 +1,43 @@
-# Eine Heizung mit eingebautem Ausschalter
+# Gegeben
 
-Ein Bügeleisen klickt von selbst aus, sobald es heiß genug ist. Der Handwärmer hat diesen Schalter in seiner Chemie: Über <InlineMath math="54\text{ °C}" /> schmelzen die Kristalle wieder, also kann die Kristallisation das Kissen nicht heißer machen. Das ganze Kissen von <InlineMath math="20" /> auf <InlineMath math="54\text{ °C}" /> zu erwärmen kostet <InlineMath math="mc\Delta\theta=0{,}10\times2600\times34=8840\text{ J}" />, und eine vollständige Kristallisation würde <InlineMath math="0{,}10\times2{,}6\times10^{5}=26000\text{ J}" /> freisetzen. **Also kristallisiert beim Klick nur <InlineMath math="8840/26000=0{,}34" /> des Kissens, das sind <InlineMath math="34\%" />**. Würde alles auf einmal kristallisieren, müsste das Kissen <InlineMath math="20+26000/260=120\text{ °C}" /> erreichen, was der eingebaute Schalter verbietet.
+Der Handwärmer enthält <InlineMath math="0{,}10\text{ kg}" /> Flüssigkeit bei <InlineMath math="20\text{ °C}" />, und **über <InlineMath math="54\text{ °C}" /> können sich keine Kristalle bilden**. Jedes Kilogramm, das kristallisiert, setzt <InlineMath math="2{,}6\times10^{5}\text{ J}" /> frei, und die spezifische Wärmekapazität des Kissens beträgt <InlineMath math="2600\text{ J kg}^{-1}\text{ °C}^{-1}" />. Bei <InlineMath math="54\text{ °C}" /> **gibt das Kissen gleichmäßig <InlineMath math="5{,}0\text{ W}" /> an die Hände ab** und kühlt später wieder auf <InlineMath math="20\text{ °C}" /> ab.
 
-# Lange auf gleicher Temperatur
+# Gesucht
 
-Ein Eiswürfel hält ein Getränk auf <InlineMath math="0\text{ °C}" />, bis sein letztes Stück geschmolzen ist. Hier hält die Kristallisation das Kissen auf <InlineMath math="54\text{ °C}" />, bis der letzte Tropfen Flüssigkeit fest geworden ist. **Die übrige Flüssigkeit, <InlineMath math="66\%" /> des Kissens, steckt noch <InlineMath math="0{,}66\times26000=17160\text{ J}" />**, und bei <InlineMath math="5{,}0\text{ W}" /> reicht das <InlineMath math="17160/5{,}0=3432\text{ s}" />, etwa <InlineMath math="57\text{ min}" />. Wer die vollen <InlineMath math="26000\text{ J}" /> durch <InlineMath math="5{,}0\text{ W}" /> teilt, kommt auf <InlineMath math="87\text{ min}" />, aber die ersten <InlineMath math="34\%" /> sind schon fürs Aufwärmen verbraucht.
+Der Anteil des Kissens, der beim Klick kristallisiert, die gesamte Wärme an die Hände, bis das Kissen wieder <InlineMath math="20\text{ °C}" /> hat, und die Dauer, die das Kissen bei <InlineMath math="54\text{ °C}" /> bleibt.
+
+# Lösung
+
+Ein Bügeleisen schaltet sich von selbst ab, sobald es heiß genug ist. Der Handwärmer hat diesen **Schalter in seine Chemie eingebaut**: Über <InlineMath math="54\text{ °C}" /> schmelzen Kristalle wieder, also kann die Kristallisation das Kissen nicht heißer machen.
+
+> Ein Stoff, der bei fester Temperatur seinen Zustand ändert, hält diese Temperatur, bis die Umwandlung abgeschlossen ist, egal wie viel Wärme abfließt.
+
+## Der erste Schub wärmt nur das Kissen
+
+Das ganze Kissen von <InlineMath math="20" /> auf <InlineMath math="54\text{ °C}" /> zu erwärmen, braucht eine feste Wärmemenge, und **die Kristallisation stoppt, sobald diese Wärme geliefert ist**.
+
+<BlockMath math="\begin{aligned}
+Q_{\text{warm}}&=mc\Delta\theta=0{,}10\times2600\times34=8840\text{ J}\\
+Q_{\text{ganz}}&=0{,}10\times2{,}6\times10^{5}=26000\text{ J}\\
+f&=\frac{8840}{26000}=0{,}34=34\%
+\end{aligned}" />
+
+## Ein langes ruhiges Plateau
+
+Die Kristallisation hält das Kissen bei <InlineMath math="54\text{ °C}" />, bis **der letzte Rest Flüssigkeit verbraucht ist**, so wie ein Eiswürfel ein Getränk bei <InlineMath math="0\text{ °C}" /> hält. Die übrigen <InlineMath math="66\%" /> tragen ihre Wärme noch in sich.
+
+<BlockMath math="\begin{aligned}
+Q_{\text{Plateau}}&=0{,}66\times26000=17160\text{ J}\\
+t&=\frac{17160}{5{,}0}=3432\text{ s}\approx57\text{ min}
+\end{aligned}" />
+
+## Was hinausgeht kommt bei den Händen an
+
+Das Kissen startet und endet bei <InlineMath math="20\text{ °C}" />, also **bleibt keine freigesetzte Wärme in ihm**. Die Aufwärmwärme kehrt beim Abkühlen zu den Händen zurück.
+
+<BlockMath math="Q_{\text{Hände}}=17160+8840=26000\text{ J}=26\text{ kJ}" />
+
+Das Diagramm unten verfolgt, wohin die Kristallisationswärme geht. Vergleiche den Balken des Aufwärmens mit dem des Abkühlens und den letzten Balken mit der vollen Kristallisationswärme.
 
 <Chart
   title={<>Wohin die Kristallisationswärme geht</>}
@@ -17,12 +50,14 @@ Ein Eiswürfel hält ein Getränk auf <InlineMath math="0\text{ °C}" />, bis se
   valueLabel="Energie (kJ)"
 />
 
-# Was hinausgeht, kommt zurück
+Aufwärm- und Abkühlbalken sind gleich hoch, und die Summe entspricht der Kristallisationswärme der ganzen <InlineMath math="0{,}10\text{ kg}" />. Also **erhalten die Hände genau <InlineMath math="26\text{ kJ}" />**.
 
-Geh aus der Haustür, steig auf einen Hügel, komm wieder herunter und geh hinein, und deine Höhe hat sich überhaupt nicht verändert. Das Kissen beginnt bei <InlineMath math="20\text{ °C}" /> und endet bei <InlineMath math="20\text{ °C}" />, also bleibt keine der freigesetzten Wärme darin. **Die Hände bekommen <InlineMath math="17160+8840=26000\text{ J}=26\text{ kJ}" />, genau die Kristallisationswärme der ganzen <InlineMath math="0{,}10\text{ kg}" />**. Wer nur die <InlineMath math="8{,}8\text{ kJ}" /> des Aufwärmens zählt, übersieht die lange mittlere Phase. Wer die vollen <InlineMath math="26\text{ kJ}" /> zu den <InlineMath math="8{,}8\text{ kJ}" /> des Abkühlens addiert, zählt das Aufwärmen doppelt und erhält <InlineMath math="35\text{ kJ}" />.
+## Wärme doppelt oder gar nicht gezählt
 
-<BlockMath math="\begin{aligned}
-f\times0{,}10\times2{,}6\times10^{5}&=0{,}10\times2600\times(54-20)=8840\text{ J}\ \Rightarrow\ f=0{,}34\\
-t&=\frac{0{,}66\times0{,}10\times2{,}6\times10^{5}}{5{,}0}=3432\text{ s}=57\text{ min}\\
-Q&=17160+8840=26000\text{ J}=0{,}10\times2{,}6\times10^{5}\text{ J}
-\end{aligned}" />
+- Die Antwort mit <InlineMath math="100\%" /> **lässt das ganze Kissen beim Klick kristallisieren**, was <InlineMath math="120\text{ °C}" /> verlangen würde, und zählt dann das Aufwärmen doppelt in <InlineMath math="35\text{ kJ}" />.
+- Das Paar <InlineMath math="8{,}8\text{ kJ}" /> und <InlineMath math="29\text{ min}" /> zählt nur die Aufwärmwärme und übersieht die lange Phase bei <InlineMath math="54\text{ °C}" />.
+- Die Zeit <InlineMath math="87\text{ min}" /> teilt die vollen <InlineMath math="26000\text{ J}" /> durch <InlineMath math="5{,}0\text{ W}" />, obwohl die ersten <InlineMath math="34\%" /> schon das Kissen erwärmt haben.
+
+# Antwort
+
+Beim Klick **kristallisieren <InlineMath math="34\%" /> des Kissens, die Hände erhalten insgesamt <InlineMath math="26\text{ kJ}" />, und das Kissen bleibt etwa <InlineMath math="57\text{ min}" /> lang bei <InlineMath math="54\text{ °C}" />**.

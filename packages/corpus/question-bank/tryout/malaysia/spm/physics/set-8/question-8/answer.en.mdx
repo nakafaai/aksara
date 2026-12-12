@@ -1,10 +1,43 @@
-# Gravity has a second job here
+# Given
 
-On a merry-go-round you have to hold on, because something must keep pulling you towards the middle to bend your path into a circle. At the equator the visitor rides a giant merry-go-round, and gravity does that pulling. The spin rate is <InlineMath math="\omega=2\pi/10800=5.81\times10^{-4}\text{ rad s}^{-1}" />, and the circle needs <InlineMath math="\omega^2R=1.69\text{ m s}^{-2}" /> of the <InlineMath math="8.0\text{ m s}^{-2}" />. **Only the rest presses the visitor onto the scale, so it reads <InlineMath math="60\times(8.0-1.69)=379\text{ N}" />, about <InlineMath math="380\text{ N}" />**. Adding the <InlineMath math="1.69" /> instead gives <InlineMath math="580\text{ N}" />, as if the spin pushed the visitor down, and ignoring the spin gives <InlineMath math="480\text{ N}" />.
+A spherical planet of radius <InlineMath math="5.0\times10^{6}\text{ m}" /> **spins once every <InlineMath math="3.0\text{ h}" />**, and its surface gravity before allowing for the spin is <InlineMath math="8.0\text{ m s}^{-2}" />. A <InlineMath math="60\text{ kg}" /> visitor stands on a scale **at the equator** beside a <InlineMath math="0.80\text{ m}" /> simple pendulum, with <InlineMath math="\pi=3.14" />.
 
-# The pendulum feels the same weaker pull
+# Asked
 
-When a lift starts to go down, you feel lighter for a moment, and a swing hanging in that lift would sway more slowly. The pendulum hangs in the same spinning place as the scale, so it swings under the same left-over pull, <InlineMath math="g'=8.0-1.69=6.31\text{ m s}^{-2}" />. **Its period is <InlineMath math="T=2\pi\sqrt{L/g'}=2\times3.14\times\sqrt{0.80/6.31}=2.2\text{ s}" />**. With the full <InlineMath math="8.0\text{ m s}^{-2}" /> it would be <InlineMath math="2.0\text{ s}" />, and with <InlineMath math="9.69\text{ m s}^{-2}" /> it would be <InlineMath math="1.8\text{ s}" />.
+The scale reading, the period of the pendulum, and the length of day at which the visitor would float at the equator.
+
+# Solution
+
+On a merry-go-round you have to hold on, because **something must keep pulling you towards the middle** to bend your path into a circle. At the equator the visitor rides a giant merry-go-round, and part of gravity is spent on that pull.
+
+> On a spinning planet the scale and the pendulum both feel only the part of gravity left over after the circular motion takes its share.
+
+## Gravity has a second job
+
+One turn in <InlineMath math="10800\text{ s}" /> sets the spin rate, and the circle needs <InlineMath math="\omega^2R" /> of the gravity. **Only the rest presses the visitor onto the scale**.
+
+<BlockMath math="\begin{aligned}
+\omega&=\frac{2\times3.14}{10800}=5.81\times10^{-4}\text{ rad s}^{-1}\\
+\omega^2R&=(5.81\times10^{-4})^2\times5.0\times10^{6}=1.69\text{ m s}^{-2}\\
+N&=60\times(8.0-1.69)=379\text{ N}\approx380\text{ N}
+\end{aligned}" />
+
+## The pendulum feels the weaker pull
+
+The pendulum hangs in the same spinning place as the scale, so it **swings under the same left-over pull** of <InlineMath math="6.31\text{ m s}^{-2}" />.
+
+<BlockMath math="T=2\pi\sqrt{\frac{L}{g'}}=2\times3.14\times\sqrt{\frac{0.80}{6.31}}=2.2\text{ s}" />
+
+## Spin fast enough to float
+
+The visitor floats when **all of gravity is needed for the circle**, so the scale then reads zero.
+
+<BlockMath math="\begin{aligned}
+\omega^2R&=g\ \Rightarrow\ \omega=\sqrt{\frac{8.0}{5.0\times10^{6}}}=1.265\times10^{-3}\text{ rad s}^{-1}\\
+T_{\text{day}}&=\frac{2\pi}{\omega}=\frac{2\times3.14}{1.265\times10^{-3}}=4.96\times10^{3}\text{ s}=1.4\text{ h}
+\end{aligned}" />
+
+The chart below shows the scale reading for different day lengths. Follow the line from a slow spin to the day at which it reaches zero.
 
 <Chart
   title={<>Scale reading at the equator against the length of the day</>}
@@ -16,12 +49,14 @@ When a lift starts to go down, you feel lighter for a moment, and a swing hangin
   valueLabel="Reading (N)"
 />
 
-# Spin fast enough to float
+A very slow spin leaves nearly the full <InlineMath math="480\text{ N}" />, the real <InlineMath math="3.0\text{ h}" /> day gives <InlineMath math="379\text{ N}" />, and **the reading reaches zero at a day of about <InlineMath math="1.4\text{ h}" />**.
 
-Swing a bucket of water fast enough and the water stays in even at the top, because gravity is used up bending its path. The visitor floats when all of gravity is needed for the circle, <InlineMath math="\omega^2R=g" />. **That gives <InlineMath math="\omega=\sqrt{8.0/(5.0\times10^{6})}=1.26\times10^{-3}\text{ rad s}^{-1}" /> and a day of <InlineMath math="2\pi/\omega=4.97\times10^{3}\text{ s}=1.4\text{ h}" />**. Stopping at <InlineMath math="1/\omega=791\text{ s}=0.22\text{ h}" /> forgets that one turn is <InlineMath math="2\pi" /> radians.
+## Which way the spin acts
 
-<BlockMath math="\begin{aligned}
-\omega^2R&=\left(\frac{2\times3.14}{10800}\right)^2\times5.0\times10^{6}=1.69\text{ m s}^{-2}\\
-N&=60\times(8.0-1.69)=3.8\times10^{2}\text{ N},\qquad T=2\pi\sqrt{\frac{0.80}{6.31}}=2.2\text{ s}\\
-\omega^2R&=g\ \Rightarrow\ \frac{2\pi}{\omega}=2\times3.14\times\sqrt{\frac{5.0\times10^{6}}{8.0}}=4.97\times10^{3}\text{ s}=1.4\text{ h}
-\end{aligned}" />
+- The pair <InlineMath math="580\text{ N}" /> and <InlineMath math="1.8\text{ s}" /> **adds the centripetal share to gravity**, as if the spin pressed the visitor down.
+- The pair <InlineMath math="480\text{ N}" /> and <InlineMath math="2.0\text{ s}" /> ignores the spin and uses the full <InlineMath math="8.0\text{ m s}^{-2}" />.
+- The day <InlineMath math="0.22\text{ h}" /> stops at <InlineMath math="1/\omega" /> and forgets that one turn is <InlineMath math="2\pi" /> radians.
+
+# Answer
+
+The scale reads **<InlineMath math="380\text{ N}" />, the pendulum has a period of <InlineMath math="2.2\text{ s}" />, and the visitor would float if the day were <InlineMath math="1.4\text{ h}" /> long**.
