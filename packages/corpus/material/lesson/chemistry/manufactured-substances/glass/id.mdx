@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Jenis Kaca",
+  description:
+    "Bandingkan kaca silika terlakur, soda kapur, borosilikat, dan kristal timbal, buat kaca dari pasir dan soda abu, dan hitung alasan kaca retak saat dipanaskan.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Bahan Buatan dalam Industri",
+};
+
+## Ragam Kaca
+
+Semua kaca komersial berbahan dasar **silika**, <InlineMath math="\mathrm{SiO_2}" />, yang ditambah oksida logam atau nonlogam untuk menyetel titik leleh, kejernihan, dan ketahanan panas:
+
+| Jenis kaca | Komposisi | Sifat utama | Kegunaan |
+| :--- | :--- | :--- | :--- |
+| Kaca silika lebur | Silika murni | Tahan panas ekstrem, bening | Lensa, serat optik |
+| Kaca soda-kapur | Silika, natrium karbonat, kalsium karbonat | Murah, mudah dicetak, retak saat dipanaskan mendadak | Jendela, botol |
+| Kaca borosilikat | Silika, boron oksida, sedikit natrium dan aluminium oksida | Tahan kejut termal | Gelas laboratorium, peralatan masak |
+| Kaca timbal | Silika, timbal(II) oksida, natrium oksida | Indeks bias tinggi, berkilau | Barang hiasan |
+
+Kristal timbal berkilau karena ion timbal membelokkan cahaya lebih kuat daripada ion natrium, sehingga tepi potongannya **memecah cahaya putih menjadi warna**.
+
+## Membuat Kaca Soda Kapur
+
+Silika murni meleleh di atas <InlineMath math="1{.}700^\circ\text{C}" />, terlalu panas untuk produksi yang murah. Penambahan soda abu, yaitu natrium karbonat, **menurunkan titik leleh**, sehingga pasir, soda abu, dan batu kapur meleleh bersama pada sekitar <InlineMath math="1{.}500^\circ\text{C}" />. Natrium karbonat bereaksi dengan silika dan melepaskan karbon dioksida:
+
+<BlockMath math="\mathrm{Na_2CO_3} + \mathrm{SiO_2} \rightarrow \mathrm{Na_2SiO_3} + \mathrm{CO_2}" />
+
+Setiap <InlineMath math="106\text{ g}" /> natrium karbonat melepaskan <InlineMath math="44\text{ g}" /> karbon dioksida, sehingga tungku kehilangan bagian massa soda abu ini sebagai gas:
+
+<BlockMath math="\frac{44}{106} \times 100\% \approx 41{,}5\%" />
+
+Setiap ton soda abu yang masuk ke tungku melepaskan sekitar <InlineMath math="415\text{ kg}" /> karbon dioksida.
+
+Batu kapur, yaitu kalsium karbonat, menambahkan **ion kalsium** yang membuat kaca tidak larut. Natrium silikat saja perlahan larut dalam air, karena itu zat ini dijual sebagai larutan yang disebut water glass.
+
+## Memanaskan Kaca dengan Aman
+
+Jangan pernah memanaskan kaca soda-kapur biasa langsung di atas nyala api. Pemanasan mendadak meretakkan kaca saat bagian panas memuai jauh lebih cepat daripada bagian dingin di sebelahnya. Dengan <InlineMath math="\Delta L = \alpha L \Delta T" />, geser penggeser <InlineMath math="d" /> di bawah ini untuk membandingkan pemuaian tiga batang kaca <InlineMath math="10\text{ cm}" />.
+
+<MathVisual
+  title={<>Pertambahan Panjang Batang Kaca <InlineMath math="10\text{ cm}" /></>}
+  description={
+    <>
+      Pertambahan panjang dalam mikrometer terhadap kenaikan suhu dalam kelvin
+      bagi kaca soda-kapur (<InlineMath math="9 \times 10^{-6}\text{ K}^{-1}" />),
+      borosilikat (<InlineMath math="3{,}25 \times 10^{-6}\text{ K}^{-1}" />),
+      dan silika lebur (<InlineMath math="0{,}55 \times 10^{-6}\text{ K}^{-1}" />).
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 100 }, y: { min: 0, max: 100 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 100, value: 60, step: 5, label: "d" },
+    ],
+    objects: [
+      { id: "soda-lime", kind: "function", appearance: "warning", formula: "0.9x", domain: { min: 0, max: 100 } },
+      { id: "borosilicate", kind: "function", appearance: "primary", formula: "0.325x", domain: { min: 0, max: 100 } },
+      { id: "silica", kind: "function", appearance: "secondary", formula: "0.055x", domain: { min: 0, max: 100 } },
+      { id: "now", kind: "path", appearance: "reference", points: [{ x: "d", y: "0" }, { x: "d", y: "0.9d" }] },
+    ],
+    labels: [
+      { key: "soda-lime", objectId: "soda-lime", at: { x: 100, y: 90 }, placement: "left" },
+      { key: "borosilicate", objectId: "borosilicate", at: { x: 100, y: 32.5 }, placement: "above-left" },
+      { key: "silica", objectId: "silica", at: { x: 100, y: 5.5 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "soda-reading", formula: "0.9d" },
+      { key: "boro-reading", formula: "0.325d" },
+      { key: "silica-reading", formula: "0.055d" },
+    ],
+  }}
+  labels={{
+    d: <>Kenaikan suhu <InlineMath math="d" /> (<InlineMath math="\text{K}" />)</>,
+    "soda-lime": <>Soda-kapur</>,
+    borosilicate: <>Borosilikat</>,
+    silica: <>Silika lebur</>,
+    "soda-reading": <>Soda-kapur (<InlineMath math="\mu\text{m}" />)</>,
+    "boro-reading": <>Borosilikat (<InlineMath math="\mu\text{m}" />)</>,
+    "silica-reading": <>Silika lebur (<InlineMath math="\mu\text{m}" />)</>,
+  }}
+/>
+
+Silika terlakur hampir tidak bergerak pada penggeser, karena itu **tabung untuk kerja bersuhu sangat tinggi** dibuat darinya walaupun harganya lebih mahal.
+
+### Batang Borosilikat
+
+Rumus pemuaian mengubah **risiko retak menjadi angka** yang bisa dibandingkan.
+
+Saat batang <InlineMath math="10\text{ cm}" /> dipanaskan sebesar <InlineMath math="80\text{ K}" />, bandingkan kaca soda-kapur dengan kaca borosilikat:
+
+<MathContainer>
+<BlockMath math="\Delta L_{\text{soda}} = (9 \times 10^{-6})(100\text{ mm})(80) = 0{,}072\text{ mm} = 72\ \mu\text{m}" />
+<BlockMath math="\Delta L_{\text{boro}} = (3{,}25 \times 10^{-6})(100\text{ mm})(80) = 0{,}026\text{ mm} = 26\ \mu\text{m}" />
+</MathContainer>
+
+Kaca soda-kapur memuai sekitar <InlineMath math="2{,}8" /> kali lebih panjang sehingga tegangan internalnya lebih tajam dan mudah memicu retakan.
+
+### Batang Silika Terlakur
+
+Sekarang panaskan batang silika terlakur <InlineMath math="10\text{ cm}" /> sebesar <InlineMath math="200\text{ K}" /> dan pakai **rumus pemuaian yang sama** dengan <InlineMath math="L = 100\text{ mm}" />:
+
+<MathContainer>
+<BlockMath math="\Delta L_{\text{silika}} = (0{,}55 \times 10^{-6})(100)(200) = 0{,}011\text{ mm} = 11\ \mu\text{m}" />
+<BlockMath math="\Delta L_{\text{soda}} = (9 \times 10^{-6})(100)(200) = 0{,}18\text{ mm} = 180\ \mu\text{m}" />
+</MathContainer>
+
+Kaca soda-kapur memuai sekitar <InlineMath math="16" /> kali lebih banyak, jadi kaca silika lebur jauh lebih tahan pemanasan mendadak.
+
+## Mendaur Ulang Kaca
+
+Pecahan kaca bekas yang disebut kulet meleleh pada suhu lebih rendah daripada pasir dan soda abu baru, sehingga menambahkannya ke tungku **menghemat energi** dan mengurangi karbon dioksida yang dilepaskan karbonat.
+
+Kaca bisa dilelehkan berulang kali tanpa turun mutunya, tetapi warnanya harus dipilah lebih dulu karena sedikit kaca berwarna dapat mewarnai seluruh adonan kaca bening. Pemilahan juga menyingkirkan keramik dan kaca tahan panas, yang titik lelehnya lebih tinggi sehingga meninggalkan gumpalan padat yang melemahkan botol baru.
+
+> Kaca retak di tempat bagian panas dan dingin bertemu, karena sisi panas memuai lebih cepat daripada yang bisa diikuti sisi dingin.

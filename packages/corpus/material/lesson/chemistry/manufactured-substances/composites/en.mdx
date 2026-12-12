@@ -1,0 +1,108 @@
+export const metadata = {
+  title: "Composite Materials and Sulfuric Acid",
+  description:
+    "Combine a matrix with reinforcement in composites such as reinforced concrete and fibreglass, then follow the Contact process that makes sulfuric acid for fertilisers.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Manufactured Substances in Industry",
+};
+
+## Composite Materials
+
+You encounter these materials daily in clay cookware (ceramic), soda-lime windows (glass), stainless steel cutlery (alloy), and reinforced concrete bridge piers (composite).
+
+A **composite material** combines two or more distinct substances so the finished product outperforms each ingredient alone. A continuous **matrix** surrounds and binds a **reinforcement**. Do not call reinforced concrete an alloy. An alloy mixes elements at the atomic level with a metal as the main element, whereas reinforced concrete pairs distinct macroscopic steel rods inside a concrete matrix.
+
+| Composite material | Components | Combined advantage |
+| :--- | :--- | :--- |
+| Reinforced concrete | Concrete and steel rods | Resists both compression and tension |
+| Fibreglass | Glass fibres and polyester plastic | Light, strong, rust-free |
+| Optical fibre | Glass core and lower-index glass cladding | Guides light over long distances with low loss |
+| Photochromic glass | Glass and silver chloride | Darkens reversibly in bright sunlight |
+| Superconductor | Metal oxide ceramic | Zero electrical resistance below critical temperature |
+
+> A composite keeps the strength of each ingredient because the ingredients stay separate, unlike an alloy, whose atoms mix.
+
+## Reinforced Concrete
+
+Concrete resists crushing under compression yet cracks under tension, whereas steel resists stretching under tension. Embedding steel rods inside concrete produces bridge decks and columns that withstand **both forces simultaneously**.
+
+Fibreglass works the same way. Thin glass fibres **carry the load**, while the plastic matrix holds them in shape and keeps water away from them, which is why boat hulls and helmets use it.
+
+## The Contact Process
+
+Manufacturing fertilisers, detergents, batteries, and metal treatments depends on industrial **sulfuric acid** produced through the **Contact process**. Follow all four stages in the plant tower below to track how sulfur dioxide is oxidised over vanadium(V) oxide and safely converted through oleum.
+
+<ContactSulfuricTowerLab
+  title={<>Contact Process Sulfuric Acid Plant</>}
+  description={
+    <>
+      Step through sulfur roasting, catalytic oxidation over vanadium(V) oxide,
+      oleum absorption, and controlled dilution to sulfuric acid.
+    </>
+  }
+  stages={["roasting", "catalyticOxidation", "oleumAbsorption", "dilution"]}
+  labels={{
+    stage: "Select a Contact process stage",
+    equation: <>Stage equation</>,
+    conditions: <>Operating conditions</>,
+    view: "Contact process converter and absorption tower",
+    stages: {
+      roasting: {
+        name: "Sulfur combustion",
+        equation: <><InlineMath math="\mathrm{S(s)} + \mathrm{O_2(g)} \rightarrow \mathrm{SO_2(g)}" /></>,
+        conditions: <>Dry air burns molten sulfur in a furnace burner.</>,
+      },
+      catalyticOxidation: {
+        name: "Catalytic oxidation",
+        equation: <><InlineMath math="2\mathrm{SO_2(g)} + \mathrm{O_2(g)} \rightleftharpoons 2\mathrm{SO_3(g)}" /></>,
+        conditions: <><InlineMath math="450^\circ\text{C}" />, <InlineMath math="1\text{ atm}" />, vanadium(V) oxide catalyst.</>,
+      },
+      oleumAbsorption: {
+        name: "Oleum formation",
+        equation: <><InlineMath math="\mathrm{SO_3(g)} + \mathrm{H_2SO_4(l)} \rightarrow \mathrm{H_2S_2O_7(l)}" /></>,
+        conditions: <>Dissolve <InlineMath math="\mathrm{SO_3}" /> in concentrated acid to prevent acid mist.</>,
+      },
+      dilution: {
+        name: "Controlled dilution",
+        equation: <><InlineMath math="\mathrm{H_2S_2O_7(l)} + \mathrm{H_2O(l)} \rightarrow 2\mathrm{H_2SO_4(l)}" /></>,
+        conditions: <>Add measured water safely to yield concentrated sulfuric acid.</>,
+      },
+    },
+    parts: {
+      burner: "Sulfur burner",
+      vanadiumBed: "Vanadium(V) oxide bed",
+      absorptionTower: "Absorption tower",
+      oleumTank: "Oleum holding tank",
+      acidPipe: "Sulfuric acid outlet",
+    },
+  }}
+/>
+
+Follow the gas through the tower: sulfur burns to sulfur dioxide, the catalyst turns it into **sulfur trioxide**, and the absorber turns that into concentrated acid.
+
+### The Converter
+
+In the converter, sulfur dioxide and oxygen combine over **a vanadium(V) oxide catalyst** at about <InlineMath math="450^\circ\text{C}" /> and <InlineMath math="1" /> to <InlineMath math="2\text{ atm}" />:
+
+<BlockMath math="2\mathrm{SO_2(g)} + \mathrm{O_2(g)} \rightleftharpoons 2\mathrm{SO_3(g)} \qquad \Delta H = -197\text{ kJ}" />
+
+The forward reaction is exothermic, so a lower temperature would favour more sulfur trioxide, but the catalyst works too slowly when cold. Passing the gas over several catalyst beds with cooling between them converts almost all of the sulfur dioxide.
+
+### Absorbing the Trioxide
+
+Sulfur trioxide is never bubbled directly into water because the reaction is intensely exothermic and creates dense, corrosive sulfuric acid mist. Absorbing <InlineMath math="\mathrm{SO_3}" /> into concentrated sulfuric acid forms liquid **oleum** (<InlineMath math="\mathrm{H_2S_2O_7}" />), which dilutes smoothly and safely.
+
+<BlockMath math="\mathrm{SO_3} + \mathrm{H_2SO_4} \rightarrow \mathrm{H_2S_2O_7}, \qquad \mathrm{H_2S_2O_7} + \mathrm{H_2O} \rightarrow 2\mathrm{H_2SO_4}" />
+
+## Uses of Sulfuric Acid
+
+Most sulfuric acid ends up in **fertilisers**. Ammonia neutralises it to form ammonium sulfate, which supplies nitrogen to crops:
+
+<BlockMath math="2\mathrm{NH_3} + \mathrm{H_2SO_4} \rightarrow (\mathrm{NH_4})_2\mathrm{SO_4}" />
+
+One mole of acid, <InlineMath math="98\text{ g}" />, gives one mole of ammonium sulfate, whose molar mass is:
+
+<BlockMath math="M = 2 \times 18 + 96 = 132\text{ g mol}^{-1}" />
+
+The rest of the acid goes into detergents, car batteries, and cleaning steel before it is painted. Because concentrated sulfuric acid also pulls water strongly out of other substances, it dries gases and turns sugar into black carbon.

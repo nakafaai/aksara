@@ -1,0 +1,190 @@
+export const metadata = {
+  title: "Legierungen und ihre Eigenschaften",
+  description:
+    "Erkläre, warum Fremdatome Metallschichten festhalten, vergleiche Bronze, Messing, Stahl und Duralumin, berechne Massenanteile und sieh, wie Chrom Rost verhindert.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Industriell hergestellte Stoffe",
+};
+
+## Gezielt hergestellte Stoffe
+
+Ein **industriell hergestellter Werkstoff** wird gezielt entwickelt, um Eigenschaften zu erhalten, die den Rohstoffen fehlen. Vier Hauptklassen stehen im Mittelpunkt: **Legierungen**, **Glas**, **Keramik** und **Verbundwerkstoffe**, gestützt durch Großchemikalien wie Schwefelsäure.
+
+> Jede Werkstoffeigenschaft beruht auf Teilchengröße, Bindungsstärke und Schichtanordnung.
+
+## Warum Legierungen härter sind
+
+Eine **Legierung** ist ein Gemisch aus zwei oder mehr Elementen mit einem Metall als Hauptbestandteil. In einem reinen Metall liegen gleich große Atome in geordneten Ebenen, die unter Kraft **glatt aneinander vorbeigleiten**, weshalb reine Metalle weich, dehnbar und schmiedbar sind.
+
+In einer Legierung **stören Fremdatome anderer Größe diese geordneten Ebenen**. Behaupte nicht, Legierungen seien nur härter, weil Fremdatome selbst stärker seien. Die Härte wächst, weil unterschiedliche Atomgrößen die Gleitebenen blockieren. Verschiebe <InlineMath math="s" /> und vergrößere das Fremdatom <InlineMath math="f" /> unten, um zu beobachten, wie sich die obere Schicht über das Hindernis hebt.
+
+<MathVisual
+  title={<>Atomschichten in einem reinen Metall und einer Legierung</>}
+  description={
+    <>
+      Kreise stellen Metallatome dar, mit einem Fremdatom vom Radius{" "}
+      <InlineMath math="f" /> in der unteren Reihe. Bei{" "}
+      <InlineMath math="f = 0{,}5" /> sind alle Atome gleich wie im reinen Metall.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 8.5 }, y: { min: -0.75, max: 3.75 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 0, max: 1, value: 0, step: 0.05, label: "s" },
+      { name: "f", min: 0.5, max: 0.8, value: 0.5, step: 0.05, label: "f" },
+    ],
+    objects: [
+      { id: "bottom-1", kind: "circle", appearance: "reference", center: { x: 0.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-2", kind: "circle", appearance: "reference", center: { x: 1.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-3", kind: "circle", appearance: "reference", center: { x: 2.5, y: 0.5 }, radius: 0.5 },
+      { id: "foreign", kind: "parametric", appearance: "warning", x: "3.5 + f cos(t)", y: "0.5 + f sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "bottom-5", kind: "circle", appearance: "reference", center: { x: 4.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-6", kind: "circle", appearance: "reference", center: { x: 5.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-7", kind: "circle", appearance: "reference", center: { x: 6.5, y: 0.5 }, radius: 0.5 },
+      { id: "bottom-8", kind: "circle", appearance: "reference", center: { x: 7.5, y: 0.5 }, radius: 0.5 },
+      { id: "top-1", kind: "parametric", appearance: "primary", x: "0.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-2", kind: "parametric", appearance: "primary", x: "1.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-3", kind: "parametric", appearance: "primary", x: "2.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s - 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-4", kind: "parametric", appearance: "primary", x: "3.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-s^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-5", kind: "parametric", appearance: "primary", x: "4.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 1)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-6", kind: "parametric", appearance: "primary", x: "5.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 2)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+      { id: "top-7", kind: "parametric", appearance: "primary", x: "6.5 + s + 0.5cos(t)", y: "1.5 + 2max(0, f - 0.5)exp(-(s + 3)^2/0.3) + 0.5sin(t)", parameter: { min: 0, max: 2 * Math.PI } },
+    ],
+    readouts: [
+      { key: "lift", formula: "2max(0, f - 0.5)" },
+    ],
+  }}
+  labels={{
+    s: <>Schichtversatz <InlineMath math="s" /></>,
+    f: <>Fremdatomradius <InlineMath math="f" /></>,
+    lift: <>Hubhöhe der oberen Schicht</>,
+  }}
+/>
+
+Vergleiche nun reines Eisen mit Stahl, Bronze und Messing in drei Dimensionen, indem du unten eine Scherkraft auf die Gleitebenen des Kristalls ausübst.
+
+<AlloySlipPlaneLab
+  title={<>Dreidimensionale Gleitebenen in Reinmetallen und Legierungen</>}
+  description={
+    <>
+      Wähle reines Eisen oder eine Legierung und erhöhe die Scherkraft, um zu
+      sehen, wie Kohlenstoff-, Zinn- oder Zinkatome Atomebenen blockieren.
+    </>
+  }
+  metals={["pureIron", "steel", "bronze", "brass"]}
+  shearForce={{ min: 0, max: 100, value: 45 }}
+  labels={{
+    metal: "Metall oder Legierung wählen",
+    shearForce: "Angelegte Scherkraft (%)",
+    structureNote: <>Gitteraufbau</>,
+    hardnessNote: <>Mechanische Härte</>,
+    view: "Dreidimensionales Gleitebenenmodell einer Legierung",
+    metals: {
+      pureIron: {
+        name: "Reines Eisen",
+        structureNote: <>Gleichmäßige <InlineMath math="\mathrm{Fe}" />-Atome auf glatten Gleitebenen.</>,
+        hardnessNote: <>Schichten gleiten bei geringer Scherkraft, das Metall bleibt weich.</>,
+      },
+      steel: {
+        name: "Kohlenstoffstahl",
+        structureNote: <>Kleine Kohlenstoffatome sitzen in Lücken zwischen Eisenschichten.</>,
+        hardnessNote: <>Verzerrte Eisenebenen hemmen Gleiten und steigern Zugfestigkeit.</>,
+      },
+      bronze: {
+        name: "Bronze",
+        structureNote: <>Größere Zinnatome ersetzen Kupferatome im Wirtsgitter.</>,
+        hardnessNote: <>Verkeilte Schichten machen Bronze hart und abriebfest.</>,
+      },
+      brass: {
+        name: "Messing",
+        structureNote: <>Zinkatome anderen Radius stören die Kupferreihen.</>,
+        hardnessNote: <>Härter als reines Kupfer und dennoch gut spanbar.</>,
+      },
+    },
+    parts: {
+      hostAtom: "Wirtsmetallatom",
+      foreignAtom: "Fremdatom der Legierung",
+      slipPlane: "Atomare Gleitebene",
+      shearArrow: "Richtung der Scherkraft",
+    },
+  }}
+/>
+
+Eine vollständige Erklärung zur Härte von Legierungen verbindet stets drei Punkte: **unterschiedlich große Atome**, eine **gestörte Kristallanordnung** und **Schichten, die kaum gleiten**.
+
+## Verbreitete Legierungen
+
+Technische Legierungen stellen **Festigkeit, Masse und Korrosionsschutz** ein, indem sie das Verhältnis von Hauptmetall und Zusatzelementen genau abstimmen.
+
+<Chart
+  title={<>Zusammensetzung von sechs Legierungen</>}
+  bars="apart"
+  categories={["Bronze", "Messing", "Stahl", "Edelstahl", "Duralumin", "Hartzinn"]}
+  series={[
+    { label: "Hauptmetall (%)", mark: "bar", values: [90, 70, 99, 74, 93, 96] },
+    { label: "Übrige Elemente (%)", mark: "bar", values: [10, 30, 1, 26, 7, 4] },
+  ]}
+  valueLabel="Massenanteil (%)"
+  valueRange={{ min: 0, max: 100 }}
+  description={
+    <>
+      Bronze: <InlineMath math="90\ \%" /> Kupfer und{" "}
+      <InlineMath math="10\ \%" /> Zinn. Messing: <InlineMath math="70\ \%" />{" "}
+      Kupfer und <InlineMath math="30\ \%" /> Zink. Stahl:{" "}
+      <InlineMath math="99\ \%" /> Eisen und <InlineMath math="1\ \%" />{" "}
+      Kohlenstoff. Edelstahl: <InlineMath math="74\ \%" /> Eisen,{" "}
+      <InlineMath math="18\ \%" /> Chrom und <InlineMath math="8\ \%" /> Nickel.
+      Duralumin: <InlineMath math="93\ \%" /> Aluminium mit Kupfer, Magnesium
+      und Mangan. Hartzinn: <InlineMath math="96\ \%" /> Zinn mit Kupfer und
+      Antimon.
+    </>
+  }
+/>
+
+Ordne jede Legierung ihrer verbesserten Eigenschaft und technischen Rolle zu:
+
+| Legierung | Verbesserte Eigenschaft | Verwendung |
+| :--- | :--- | :--- |
+| Bronze | Hart, korrosionsbeständig, glänzend | Medaillen, Denkmäler |
+| Messing | Hart, rostfrei | Musikinstrumente, Schlüssel |
+| Edelstahl | Rostfrei, fest | Besteck, chirurgische Werkzeuge |
+| Duralumin | Leicht und fest | Flugzeugrümpfe |
+| Hartzinn | Glänzend, korrosionsbeständig | Andenken |
+
+### Die Bronzemedaille
+
+Eine Bronzemedaille zeigt, wie aus **einer prozentualen Zusammensetzung** echte Massen werden.
+
+Berechne die Masse an Kupfer und Zinn in einer <InlineMath math="500\ \text{g}" /> schweren Bronzemedaille:
+
+<MathContainer>
+<BlockMath math="m(\mathrm{Cu}) = \frac{90}{100} \cdot 500 = 450\ \text{g}" />
+<BlockMath math="m(\mathrm{Sn}) = \frac{10}{100} \cdot 500 = 50\ \text{g}" />
+</MathContainer>
+
+Prüf die Summe: <InlineMath math="450 + 50 = 500\ \text{g}" />.
+
+Dieselben zwei Schritte gelten für jede Legierung der Tabelle: Multipliziere die Gesamtmasse mit jedem Anteil und prüfe dann, ob **die Teile zusammen** wieder die Gesamtmasse ergeben.
+
+### Aluminium im Duralumin
+
+Ein Flugzeugrahmen enthält <InlineMath math="2{,}0\ \text{kg}" /> Duralumin mit <InlineMath math="93\ \%" /> Aluminium. Multipliziere die Gesamtmasse mit **dem Aluminiumanteil**:
+
+<BlockMath math="m(\mathrm{Al}) = \frac{93}{100} \cdot 2{,}0 = 1{,}86\ \text{kg}" />
+
+Die übrigen <InlineMath math="0{,}14\ \text{kg}" /> (<InlineMath math="7\ \%" />) bestehen aus Kupfer, Magnesium und Mangan.
+
+## Nichtrostender Stahl
+
+Gewöhnlicher Stahl rostet rasch, sobald Eisen auf Sauerstoff und Wasser trifft. In **Edelstahl** bildet Chrom an der Luft eine unsichtbare, fest haftende Schicht aus Chrom(III)-oxid, die **das Eisen darunter abschirmt**. Legieren verbessert daher neben der Härte auch Korrosionsschutz, Dichte und Aussehen.
+
+Eine verbreitete Sorte nichtrostenden Stahls enthält etwa <InlineMath math="18\ \%" /> Chrom und <InlineMath math="8\ \%" /> Nickel, bezogen auf die Masse. Ein Löffel von <InlineMath math="250\ \text{g}" /> aus dieser Sorte enthält also:
+
+<BlockMath math="m(\mathrm{Cr}) = \frac{18}{100} \cdot 250 = 45\ \text{g}, \qquad m(\mathrm{Ni}) = \frac{8}{100} \cdot 250 = 20\ \text{g}" />
+
+Das Chrom für die schützende Oxidschicht macht **weniger als ein Fünftel des Löffels** aus und hält das übrige Eisen trotzdem jahrelang blank.
+
+Nickel hält den Stahl zäh und gut formbar. Das ist wichtig für Spülbecken und Kochtöpfe, die ohne Risse aus flachen Blechen gepresst werden.
