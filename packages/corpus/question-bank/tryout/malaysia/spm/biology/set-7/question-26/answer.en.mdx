@@ -1,13 +1,28 @@
-# Turn each flower's life into calendar days, then check the two ends of the spike
+# Given
 
-Flower <InlineMath math="k" /> opens on day <InlineMath math="k" />, so on day <InlineMath math="d" /> it's on day <InlineMath math="d-k+1" /> of its life. That gives each flower two calendar windows:
+Each spike has <InlineMath math="10" /> flowers that **open one a day from the bottom up**. Each flower **releases pollen on its first two days and has a receptive stigma on its third and fourth days**, then withers on its fifth. Bees work up each spike from the lowest open flower, and pollen germinates only on the day it is released.
+
+# Asked
+
+Which of the four statements about pollination within and between the spikes are correct.
+
+# Solution
+
+Ten guests arrive at a party one a day, and each one **talks for two days and then only listens for two**. The first guest talks when nobody is ready to listen yet, and the last guest listens after everyone else has stopped talking.
+
+> When the anthers and the stigma of a flower ripen at different times, the flower avoids pollinating itself, and the order of opening decides which flowers can share pollen.
+
+## The calendar of each flower
+
+Flower <InlineMath math="k" /> opens on day <InlineMath math="k" />, so its two windows fall on these calendar days:
 
 <BlockMath math="\text{flower }k\text{ releases pollen on days }k\text{ and }k+1,\qquad \text{its stigma is receptive on days }k+2\text{ and }k+3" />
 
-- I: flower <InlineMath math="10" /> withers on its fifth day, day <InlineMath math="14" />, so the spike has open flowers from day <InlineMath math="1" /> to day <InlineMath math="13" />, which is <InlineMath math="13" /> days. Pollen is released from day <InlineMath math="1" /> (flower <InlineMath math="1" />) to day <InlineMath math="11" /> (flower <InlineMath math="10" />). A stigma is receptive from day <InlineMath math="3" /> (flower <InlineMath math="1" />) to day <InlineMath math="13" /> (flower <InlineMath math="10" />). Both happen on days <InlineMath math="3" /> to <InlineMath math="11" />, which is <InlineMath math="11-3+1=9" /> days. Statement I is correct.
-- II: flower <InlineMath math="1" /> releases pollen on days <InlineMath math="1" /> and <InlineMath math="2" />, before any stigma on the spike is receptive. Flower <InlineMath math="10" /> is receptive on days <InlineMath math="12" /> and <InlineMath math="13" />, after the last pollen on the spike, on day <InlineMath math="11" />. **The bees' route doesn't matter here**, because the right flowers simply aren't open at the same time. Statement II is correct.
-- III: moving down, a bee picks up pollen at the top and then reaches the receptive flowers lower down. Flower <InlineMath math="k" /> gets pollen from its own spike if a flower above it is releasing pollen on day <InlineMath math="k+2" />, namely flower <InlineMath math="k+1" /> or <InlineMath math="k+2" />. That works up to flower <InlineMath math="9" />, but flower <InlineMath math="10" /> has no flower above it, and II already showed it can't get pollen from its own spike. Statement III is wrong.
-- IV: with a new flower every <InlineMath math="3" /> days, flowers open on days <InlineMath math="1, 4, 7, \ldots" />. On day <InlineMath math="4" />, flower <InlineMath math="1" /> is receptive and flower <InlineMath math="2" /> releases pollen. On day <InlineMath math="5" />, flower <InlineMath math="1" /> has withered. On day <InlineMath math="6" />, flower <InlineMath math="2" /> is receptive but flower <InlineMath math="3" /> hasn't opened. The overlap comes back only on day <InlineMath math="7" />, then day <InlineMath math="10" />, never two days running. Statement IV is correct.
+So **pollen is released from day <InlineMath math="1" /> to day <InlineMath math="11" />**, while receptive stigmas are present from day <InlineMath math="3" /> to day <InlineMath math="13" />.
+
+## When pollen and receptive stigmas overlap
+
+The chart below counts the flowers releasing pollen and the receptive flowers on each day of the spike.
 
 <Chart
   title={<>Flowers in Each State on a Spike of Ten</>}
@@ -20,10 +35,29 @@ Flower <InlineMath math="k" /> opens on day <InlineMath math="k" />, so on day <
   description={<>The days run along the bottom. Pollen is released from day <InlineMath math="1" /> to day <InlineMath math="11" />, and receptive stigmas are present from day <InlineMath math="3" /> to day <InlineMath math="13" />. Both lines are above zero together only from day <InlineMath math="3" /> to day <InlineMath math="11" />, which is <InlineMath math="9" /> days. On days <InlineMath math="12" /> and <InlineMath math="13" />, only flower <InlineMath math="10" /> is receptive and no flower releases pollen.</>}
 />
 
-So statements I, II and IV are correct.
+Both lines are above zero together **only from day <InlineMath math="3" /> to day <InlineMath math="11" />, which is <InlineMath math="9" /> days**, and on days <InlineMath math="12" /> and <InlineMath math="13" /> flower <InlineMath math="10" /> waits alone.
 
-# Why the other options are wrong
+## Bees moving down the spike
 
-- I and II only rejects IV, perhaps by counting days <InlineMath math="4" /> and <InlineMath math="5" /> together. **On day <InlineMath math="5" /> flower <InlineMath math="1" /> has already withered**, so the overlap lasts one day each time.
-- I, II, III and IV forgets the top of the spike. **Flower <InlineMath math="10" /> has no flower above it**, so even bees moving downwards can bring it pollen only from other plants.
-- II and IV only miscounts the days in I, for example taking the overlap as days <InlineMath math="3" /> to <InlineMath math="12" />. **The last pollen is released on day <InlineMath math="11" />**, the second day of flower <InlineMath math="10" />.
+Moving down, a bee carries pollen from the younger flowers above to the older receptive flowers below, which works for flowers <InlineMath math="1" /> to <InlineMath math="9" />. **Flower <InlineMath math="10" /> has no flower above it**, so it still needs pollen from other plants.
+
+## A new flower every three days
+
+With a new flower every <InlineMath math="3" /> days, the receptive days of one flower meet the pollen days of the next flower **on one day only**, such as day <InlineMath math="4" />, then again on day <InlineMath math="7" /> and day <InlineMath math="10" />. On day <InlineMath math="5" /> flower <InlineMath math="1" /> has withered, so the overlap never lasts two days in a row.
+
+## Checking the four statements
+
+- I: the spike is open for **<InlineMath math="13" /> days and holds both kinds of flower on <InlineMath math="9" /> of them**. Statement I is correct.
+- II: flower <InlineMath math="1" /> releases pollen before any stigma is receptive, and flower <InlineMath math="10" /> is receptive after the last pollen, so **the route of the bees does not matter**. Statement II is correct.
+- III: **flower <InlineMath math="10" /> has no flower above it**, so it cannot receive pollen from its own spike. Statement III is wrong.
+- IV: the overlap comes **only on single days**, three days apart. Statement IV is correct.
+
+## Answers that miscount the days
+
+- I and II only counts days <InlineMath math="4" /> and <InlineMath math="5" /> together, although **flower <InlineMath math="1" /> has withered by day <InlineMath math="5" />**.
+- I, II, III and IV forgets the top of the spike, although **flower <InlineMath math="10" /> has no flower above it**.
+- II and IV only takes the overlap as days <InlineMath math="3" /> to <InlineMath math="12" />, although **the last pollen is released on day <InlineMath math="11" />**.
+
+# Answer
+
+Statements **I, II and IV are correct**, because pollen and receptive stigmas share only days <InlineMath math="3" /> to <InlineMath math="11" />, the pollen of flower <InlineMath math="1" /> and the stigma of flower <InlineMath math="10" /> never meet a partner on their own spike, and a three day gap leaves only single days of overlap.

@@ -1,6 +1,23 @@
-# Find where the saturation jumps, then use the mixing in the right ventricle to compare the two circulations
+# Given
 
-Start by walking along the table in the order blood flows. The saturation stays at <InlineMath math="70\%" /> from the venae cavae into the right atrium, then **jumps to** <InlineMath math="84\%" /> **in the right ventricle**. Oxygen-rich blood must be entering the right ventricle, and the only extra way in is the hole. On the left side, the saturation stays at <InlineMath math="98\%" /> all the way from the pulmonary vein to the aorta, so nothing joins it there.
+- A child has **a hole in the septum** between the ventricles, and blood flows through it in one direction only.
+- Haemoglobin saturation is <InlineMath math="70\%" /> in the venae cavae and right atrium, <InlineMath math="84\%" /> in the right ventricle and pulmonary artery, and <InlineMath math="98\%" /> from the pulmonary vein to the aorta.
+- The highest pressure is <InlineMath math="14.0\text{ kPa}" /> in the left ventricle and <InlineMath math="4.0\text{ kPa}" /> in the right ventricle.
+- All the blood has the same haemoglobin concentration, and each chamber is **completely mixed**.
+
+# Asked
+
+Which of the four statements about the blood flow in the child's heart are correct.
+
+# Solution
+
+When hot water from a second tap joins a bath of cold water, the bath warms up exactly where the hot water enters. The saturation works the same way, because it **jumps where oxygen rich blood joins**, so the jump marks the side of the heart that the hole feeds.
+
+> In a double circulation, the right ventricle pumps blood to the lungs and the left ventricle pumps it to the body. Blood flows from a region of higher pressure to a region of lower pressure.
+
+## Finding where the blood mixes
+
+Walk along the circulation in the order the blood flows.
 
 <Chart
   title={<>Saturation Along the Child's Circulation</>}
@@ -10,8 +27,11 @@ Start by walking along the table in the order blood flows. The saturation stays 
   description={<>The saturation is <InlineMath math="70\%" /> in the venae cavae and right atrium, rises to <InlineMath math="84\%" /> in the right ventricle and pulmonary artery, and is <InlineMath math="98\%" /> from the pulmonary vein to the aorta.</>}
 />
 
-- III: the rise in the right ventricle, and no fall in the left ventricle, show that blood goes **from the left ventricle into the right ventricle**. The pressures agree: the left ventricle reaches <InlineMath math="14.0\text{ kPa}" /> and the right only <InlineMath math="4.0\text{ kPa}" />, and blood flows from high pressure to low. Statement III is wrong.
-- I: the right ventricle mixes two streams. Call the blood flow returning from the body <InlineMath math="Q_s" /> (it arrives at <InlineMath math="70\%" />) and the flow through the hole <InlineMath math="S" /> (it arrives at <InlineMath math="98\%" />). The mixture leaves at <InlineMath math="84\%" />.
+The saturation **jumps only in the right ventricle**, so blood from the left ventricle enters the right ventricle through the hole, from high pressure to low.
+
+## Comparing the two streams in the right ventricle
+
+Call the flow returning from the body <InlineMath math="Q_s" /> at <InlineMath math="70\%" /> and the flow through the hole <InlineMath math="S" /> at <InlineMath math="98\%" />. Together they leave at <InlineMath math="84\%" />.
 
 <BlockMath math="\begin{aligned}
 70Q_s + 98S &= 84(Q_s + S) \\
@@ -19,17 +39,27 @@ Start by walking along the table in the order blood flows. The saturation stays 
 S &= Q_s
 \end{aligned}" />
 
-Everything the right ventricle pumps goes to the lungs, so the flow through the lungs is
+The hole carries **as much blood as returns from the body**.
+
+## Finding the flow through the lungs
+
+Everything the right ventricle pumps goes to the lungs, so add the two streams.
 
 <BlockMath math="Q_p = Q_s + S = 2Q_s" />
 
-It's tempting to say that in a double circulation the lungs and the body must carry the same flow. That's only true when the septum is whole. Here **the extra blood goes round the lungs a second time** without visiting the body. Statement I is correct.
+The lungs carry **twice the flow of the body**, because the extra blood goes round the lungs a second time.
 
-- II: all the blood from the lungs returns through the left atrium to the left ventricle, so the left ventricle pumps <InlineMath math="Q_p" />. The aorta carries only the part that goes to the body, <InlineMath math="Q_s" />.
+## Finding what the left ventricle pumps
+
+All the blood from the lungs returns to the left ventricle, but only <InlineMath math="Q_s" /> goes into the aorta.
 
 <BlockMath math="Q_s = 3.0\text{ dm}^3/\text{min} \;\Rightarrow\; Q_p = 2 \times 3.0 = 6.0\text{ dm}^3/\text{min}" />
 
-So the left ventricle pumps <InlineMath math="6.0\text{ dm}^3" /> a minute: <InlineMath math="3.0" /> into the aorta and <InlineMath math="3.0" /> back through the hole. Statement II is correct.
+The left ventricle pumps **six cubic decimetres a minute**, half into the aorta and half back through the hole.
+
+## Drawing the flow per minute
+
+The diagram follows each stream through the heart at an aorta flow of <InlineMath math="3.0\text{ dm}^3" /> a minute.
 
 <Mermaid
   title={<>Blood Flow per Minute Through the Child's Heart</>}
@@ -37,12 +67,21 @@ So the left ventricle pumps <InlineMath math="6.0\text{ dm}^3" /> a minute: <Inl
   chart={"flowchart LR\n  B[Body] -->|3.0 at 70%| RV[Right ventricle]\n  RV -->|6.0 at 84%| L[Lungs]\n  L -->|6.0 at 98%| LV[Left ventricle]\n  LV -->|3.0 through hole| RV\n  LV -->|3.0 at 98%| B"}
 />
 
-- IV: the aorta and the pulmonary vein both hold blood at <InlineMath math="98\%" />, and the haemoglobin concentration is the same everywhere, so **each** <InlineMath math="100\text{ cm}^3" /> **carries the same oxygen**. No blood from the right side reaches the left side, because the hole only lets blood go from left to right. Statement IV is wrong.
+The left side **stays at ninety eight percent**, because no blood from the right side reaches it.
 
-So statements I and II are correct.
+## Judging each statement
 
-# Why the other options are wrong
+- I is correct. The hole adds as much blood as the body returns, so the lungs carry **twice the flow of the body**.
+- II is correct. With <InlineMath math="3.0\text{ dm}^3" /> a minute in the aorta, the left ventricle **pumps** <InlineMath math="6.0\text{ dm}^3" /> **a minute**.
+- III is wrong. The saturation rises in the right ventricle, and the left ventricle has the higher pressure, so blood flows **from left to right**.
+- IV is wrong. The aorta and the pulmonary vein both hold blood at <InlineMath math="98\%" />, so each <InlineMath math="100\text{ cm}^3" /> **carries the same oxygen**.
 
-- I and IV only accepts the mixing on the wrong side, **but the left side stays at** <InlineMath math="98\%" /> from the pulmonary vein to the aorta.
-- II and III only lets blood cross from right to left, **although the saturation rises in the right ventricle** and its pressure is the lower one.
+## Choices that send the blood the wrong way
+
+- I and IV only places the mixing on the left side, although **the left side stays at** <InlineMath math="98\%" /> from the pulmonary vein to the aorta.
+- II and III only lets blood cross from right to left, although **the saturation rises in the right ventricle**.
 - I, II and III only gets both flows right but still sends blood from right to left, **against the higher pressure in the left ventricle**.
+
+# Answer
+
+The correct statements are **I and II**, since the lungs carry twice the flow of the body and the left ventricle pumps <InlineMath math="6.0\text{ dm}^3" /> a minute when the aorta carries <InlineMath math="3.0\text{ dm}^3" />.

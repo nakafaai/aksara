@@ -1,8 +1,23 @@
-# Der Klon verdoppelt sich erst nach seiner Wartezeit und hört immer bei derselben Größe auf
+# Gegeben
 
-Die Wartezeit vor der Teilung kostet Tage, bringt aber **keine Verdopplung**. Alle <InlineMath math="12" /> Stunden Teilung verdoppeln den Klon, ein Tag Teilung sind also zwei Verdopplungen.
+- Sobald ein Klon sich zu teilen beginnt, **teilt sich jede Zelle alle** <InlineMath math="12" /> **Stunden**, solange das Antigen da ist.
+- Antikörper werden zuerst nachgewiesen, wenn der Klon <InlineMath math="20\,480" /> Zellen hat, und das Antigen wird <InlineMath math="2" /> Tage später beseitigt.
+- Bei der Beseitigung überlebt **eine von je** <InlineMath math="512" /> Zellen als Gedächtniszelle.
+- Der erste Kontakt beginnt mit <InlineMath math="20" /> Zellen nach <InlineMath math="2" /> Tagen Wartezeit, der zweite mit allen Gedächtniszellen nach <InlineMath math="1" /> Tag Wartezeit.
 
-## Der erste Kontakt
+# Gesucht
+
+Welche Aussagen über die zwei Kontakte richtig sind.
+
+# Lösung
+
+Ein Wasserkessel pfeift immer am Siedepunkt, ob er mit kaltem oder warmem Wasser startet, warmes Wasser kommt nur früher dort an. Der Klon funktioniert genauso, denn er wird **immer bei derselben Größe nachgewiesen** und teilt sich danach dieselben zwei Tage, egal womit er beginnt.
+
+> Bei der Primärantwort teilen sich wenige passende B-Lymphozyten durch Mitose zu einem Klon. Die zurückbleibenden Gedächtniszellen lassen die Sekundärantwort mit mehr Zellen und nach kürzerer Wartezeit beginnen.
+
+## Den ersten Kontakt verfolgen
+
+Die zwei Wartetage kosten Zeit, bringen aber keine Verdopplung, und jeder Teilungstag bringt zwei Verdopplungen.
 
 <BlockMath math="\begin{aligned}
 \text{bis zum Nachweis} &: \ \tfrac{20\,480}{20}=1024=2^{10}\ \Rightarrow\ 10\text{ Verdopplungen}=5\text{ Tage} \\
@@ -11,9 +26,11 @@ Die Wartezeit vor der Teilung kostet Tage, bringt aber **keine Verdopplung**. Al
 \text{Gedächtniszellen} &: \ \tfrac{327\,680}{512}=640
 \end{aligned}" />
 
-## Der zweite Kontakt
+Der erste Kontakt wird **an Tag sieben** nachgewiesen, das Antigen ist an Tag neun bei <InlineMath math="327\,680" /> Zellen beseitigt, und es bleiben <InlineMath math="640" /> Gedächtniszellen.
 
-Die <InlineMath math="640" /> Gedächtniszellen warten <InlineMath math="1" /> Tag und verdoppeln sich dann.
+## Den zweiten Kontakt verfolgen
+
+Die <InlineMath math="640" /> Gedächtniszellen warten einen Tag und verdoppeln sich dann.
 
 <BlockMath math="\begin{aligned}
 \text{bis zum Nachweis} &: \ \tfrac{20\,480}{640}=32=2^5\ \Rightarrow\ 5\text{ Verdopplungen}=2{,}5\text{ Tage} \\
@@ -21,7 +38,11 @@ Die <InlineMath math="640" /> Gedächtniszellen warten <InlineMath math="1" /> T
 \text{Antigen beseitigt} &: \ \text{Tag }5{,}5,\ \text{wieder }20\,480\times2^4=327\,680\text{ Zellen}
 \end{aligned}" />
 
-**Jeder Klon wird bei <InlineMath math="20\,480" /> Zellen nachgewiesen und teilt sich danach genau <InlineMath math="2" /> Tage lang**, er endet also immer bei <InlineMath math="327\,680" /> Zellen, egal womit er begann. Ein größerer Start erreicht das nur früher.
+Der zweite Klon **endet bei derselben Größe** wie der erste, weil er bei derselben Größe nachgewiesen wird und sich dieselben zwei Tage teilt.
+
+## Die zwei Zeitachsen vergleichen
+
+Das Diagramm stellt den Tag des Nachweises und den Tag der Beseitigung für beide Kontakte nebeneinander.
 
 <Chart
   title={<>Wann Antikörper auftreten und wann das Antigen beseitigt ist</>}
@@ -35,17 +56,21 @@ Die <InlineMath math="640" /> Gedächtniszellen warten <InlineMath math="1" /> T
   description={<>Beim ersten Kontakt sind Antikörper an Tag <InlineMath math="7" /> nachweisbar, und das Antigen ist an Tag <InlineMath math="9" /> beseitigt. Beim zweiten Kontakt geschieht das an Tag <InlineMath math="3{,}5" /> und Tag <InlineMath math="5{,}5" />, <InlineMath math="3{,}5" /> Tage früher. Beide Klone haben beim Beseitigen <InlineMath math="327\,680" /> Zellen.</>}
 />
 
-## Die Aussagen im Einzelnen
+Der zweite Kontakt beseitigt das Antigen **dreieinhalb Tage früher**.
 
-- I: Nachweis an Tag <InlineMath math="7" /> und <InlineMath math="327\,680" /> Zellen beim Beseitigen. Aussage I stimmt.
-- II: Der erste Kontakt hinterlässt <InlineMath math="\tfrac{327\,680}{512}=640" /> Gedächtniszellen, nicht <InlineMath math="10\,240" />. Aussage II ist falsch.
-- III: Auch die Gedächtniszellen warten <InlineMath math="1" /> Tag, bevor sie sich teilen. Antikörper erscheinen also an Tag <InlineMath math="3{,}5" />, nicht an Tag <InlineMath math="2{,}5" />. Aussage III ist falsch.
-- IV: **Beide Klone haben beim Beseitigen <InlineMath math="327\,680" /> Zellen**, und das Beseitigen fällt auf Tag <InlineMath math="5{,}5" /> statt Tag <InlineMath math="9" />, <InlineMath math="3{,}5" /> Tage früher. Aussage IV stimmt.
+## Jede Aussage prüfen
 
-Richtig sind also die Aussagen I und IV.
+- I stimmt. Antikörper erscheinen **an Tag** <InlineMath math="7" />, und der Klon hat bei der Beseitigung <InlineMath math="327\,680" /> Zellen.
+- II ist falsch. Der erste Kontakt hinterlässt <InlineMath math="640" /> Gedächtniszellen, **nicht** <InlineMath math="10\,240" />.
+- III ist falsch. Die Gedächtniszellen warten noch einen Tag, also erscheinen Antikörper **an Tag** <InlineMath math="3{,}5" />, nicht an Tag <InlineMath math="2{,}5" />.
+- IV stimmt. Beide Klone **haben** <InlineMath math="327\,680" /> **Zellen** bei der Beseitigung, die an Tag <InlineMath math="5{,}5" /> statt an Tag <InlineMath math="9" /> kommt.
 
-# Warum die anderen Antworten falsch sind
+## Antworten mit falsch gezählten Verdopplungen
 
-- Nur II lässt den Klon auch in den <InlineMath math="2" /> Wartetagen verdoppeln **und zählt so <InlineMath math="18" /> Verdopplungen in <InlineMath math="9" /> Tagen statt <InlineMath math="14" />**. Der Klon erreicht dann <InlineMath math="20\times2^{18}" /> Zellen, was <InlineMath math="10\,240" /> Gedächtniszellen ergibt und die anderen drei Aussagen verdirbt.
-- Nur I und III lässt den Wartetag beim zweiten Kontakt weg, **als würden Gedächtniszellen sofort teilen**. Das ergibt Nachweis an Tag <InlineMath math="2{,}5" /> und Beseitigung an Tag <InlineMath math="4{,}5" />, also <InlineMath math="4{,}5" /> Tage früher statt <InlineMath math="3{,}5" />.
-- Nur I erwartet, dass ein Klon, der mit <InlineMath math="32" />-mal so vielen Zellen startet, <InlineMath math="32" />-mal so groß endet. **Der Nachweis erfolgt immer bei derselben Größe**, und danach teilt sich der Klon dieselben <InlineMath math="2" /> Tage, also enden beide Klone gleich groß.
+- Nur II lässt den Klon auch in den Wartetagen verdoppeln, was **vier zusätzliche Verdopplungen bringt** und <InlineMath math="10\,240" /> Gedächtniszellen ergibt.
+- Nur I und III streicht den Wartetag beim zweiten Kontakt, **als würden sich Gedächtniszellen sofort teilen**.
+- Nur I erwartet, dass ein größerer Start einen größeren Klon ergibt, obwohl **der Nachweis immer bei derselben Größe erfolgt**.
+
+# Antwort
+
+Richtig sind **die Aussagen I und IV**, denn Antikörper erscheinen zuerst an Tag <InlineMath math="7" /> mit <InlineMath math="327\,680" /> Zellen bei der Beseitigung, und der zweite Klon endet bei derselben Größe <InlineMath math="3{,}5" /> Tage früher.

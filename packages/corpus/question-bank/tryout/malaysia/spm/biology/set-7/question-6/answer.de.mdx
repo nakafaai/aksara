@@ -1,16 +1,27 @@
-# Ein Stoff rettet einen Stamm nur, wenn er nach dem fehlenden Schritt liegt
+# Gegeben
 
-Ein Stamm wächst, wenn er einen Stoff bekommt, der **nach seinem blockierten Schritt** entsteht, denn seine übrigen Enzyme können diesen Stoff in Z umwandeln. Ein Stoff, der vor der Blockade entsteht, staut sich dort und erreicht Z nie.
+- Ein Pilz bildet die Aminosäure Z in vier Schritten aus einer Vorstufe, über die Zwischenstoffe P, Q und R in **unbekannter Reihenfolge**.
+- Den Stämmen X, Y und W fehlt jeweils **ein anderes Enzym** des Stoffwechselwegs.
+- X wächst mit P, Q oder Z, Y wächst mit Q oder Z, und W wächst nur mit Z.
+- Ein blockierter Stamm **häuft das Substrat** seines fehlenden Enzyms an.
 
-## Die Blockaden einordnen
+# Gesucht
 
-Je mehr Stoffe einen Stamm retten, **desto früher liegt seine Blockade**.
+Welche Aussagen über den Stoffwechselweg und die Stämme richtig sind.
 
-- X wird durch P, Q und Z gerettet, aber nicht durch R. Seine Blockade liegt nach R und vor P.
-- Y wird nur durch Q und Z gerettet. Seine Blockade liegt nach P und vor Q.
-- W wird nur durch Z gerettet. Seine Blockade ist der letzte Schritt, von Q zu Z.
+# Lösung
 
-Der Stoffwechselweg lautet also Vorstufe, R, P, Q, Z.
+Ein Auto vor einer gesperrten Brücke kommt nur weiter, wenn jemand es zuerst über die Brücke bringt. Ein blockierter Stamm funktioniert genauso, denn er wächst nur mit **einem Stoff, der nach seinem blockierten Schritt entsteht**, den seine übrigen Enzyme in Z umwandeln können.
+
+> Jeder Schritt eines Stoffwechselwegs wird von einem eigenen Enzym katalysiert. Fehlt ein Enzym, staut sich der Stoff, an dem es arbeiten würde, und kein späteres Produkt entsteht.
+
+## Jede Blockade einordnen
+
+Je mehr Stoffe einen Stamm retten, **desto früher liegt seine Blockade**. X wird von allem außer R gerettet, Y nur von Q und Z, und W nur von Z.
+
+## Den Stoffwechselweg zeichnen
+
+Die Blockaden bringen die Zwischenstoffe in eine Reihenfolge, in der jedem Stamm ein Schritt fehlt.
 
 <Mermaid
   title={<>Der Weg zu Z und der Schritt, der jedem Stamm fehlt</>}
@@ -18,23 +29,21 @@ Der Stoffwechselweg lautet also Vorstufe, R, P, Q, Z.
   chart={"flowchart LR\n  S[Vorstufe] --> R[R]\n  R -->|fehlt bei X| P[P]\n  P -->|fehlt bei Y| Q[Q]\n  Q -->|fehlt bei W| Z[Z]"}
 />
 
-## Was jeder Stamm anhäuft
+Der Weg verläuft **R, dann P, dann Q, dann Z**, also fehlt X der Schritt von R zu P, Y der Schritt von P zu Q und W der Schritt von Q zu Z.
 
-Ein Stamm häuft den Stoff an, **an dem das fehlende Enzym arbeiten würde**, also den Stoff direkt vor der Blockade.
+## Jede Aussage prüfen
 
-- X häuft R an, Y häuft P an und W häuft Q an.
+- I stimmt. Die Blockaden ordnen die Zwischenstoffe in der Reihenfolge **R, dann P, dann Q**.
+- II stimmt. Y fehlt das Enzym, das P in Q umwandelt, also **staut sich P** in Stamm Y.
+- III ist falsch. Ein an beiden Schritten blockierter Stamm kann P nicht in Q umwandeln, also rettet ihn nur ein Stoff nach **der späteren Blockade**.
+- IV stimmt. W häuft Q an, das **nach den Blockaden von X und Y** liegt, also wachsen beide damit.
 
-## Die Aussagen im Einzelnen
+## Antworten mit falsch gesetzter Blockade
 
-- I: Die Reihenfolge R, dann P, dann Q folgt aus den Blockaden. Aussage I stimmt.
-- II: Y fehlt das Enzym, das P in Q umwandelt, also staut sich P. Aussage II stimmt.
-- III: Ein Stamm, der an beiden Schritten blockiert ist, kann P nicht in Q umwandeln. Retten kann ihn nur ein Stoff nach der **späteren Blockade**, also Q oder Z. Aussage III ist falsch.
-- IV: W häuft Q an, und Q liegt nach den Blockaden von X und von Y. Darum wachsen beide, wenn Q zugegeben wird. Aussage IV stimmt.
+- I, II, III und IV schließt, dass P den Doppelstamm retten muss, weil es X rettet, und **vergisst, dass die zweite Blockade P aufhält**.
+- Nur I und IV hält den angestauten Stoff für das Produkt des fehlenden Enzyms, obwohl **ein blockiertes Enzym sein Substrat zurücklässt**.
+- Nur I und II setzt die Blockade von W an den ersten Schritt, obwohl eine solche Blockade **von jedem Zwischenstoff gerettet** würde.
 
-Richtig sind also die Aussagen I, II und IV.
+# Antwort
 
-# Warum die anderen Antworten falsch sind
-
-- I, II, III und IV schließt, dass P den Stamm X rettet und darum auch den doppelt blockierten Stamm retten muss, **und übersieht, dass die zweite Blockade P auf dem Weg zu Z aufhält**.
-- Nur I und IV hält den angehäuften Stoff für das Produkt des fehlenden Enzyms und sagt, Y häufe Q an, **doch ein fehlendes Enzym lässt sein Substrat zurück**, nicht sein Produkt.
-- Nur I und II setzt das fehlende Enzym von W an den ersten Schritt, weil kein Zwischenprodukt W rettet. Eine Blockade am ersten Schritt würde aber jedes Zwischenprodukt retten, also **muss W am letzten Schritt blockiert sein**, und das angehäufte Q versorgt X und Y.
+Richtig sind **die Aussagen I, II und IV**, denn der Weg verläuft R, P, Q, Z, Stamm Y häuft P an, und das Q, das Stamm W anhäuft, rettet X und Y.
