@@ -239,7 +239,7 @@ export const verifyNpmWorkflow = Effect.fn("AksaraScripts.verifyNpmWorkflow")(
         Arr.findFirst(job.steps, ({ uses }) => uses === SETUP_NODE_ACTION)
       );
       yield* ensure(
-        setup?.with?.["node-version"] === "26.14.0",
+        setup?.with?.["node-version"] === "26.15.0",
         `npm ${owner} must use the repository Node runtime`
       );
       yield* ensure(

@@ -78,7 +78,7 @@ layer(NodeServices.layer)("compiler config", (it) => {
       );
       assert.deepStrictEqual(versions, {
         "@mdx-js/mdx": "3.1.1",
-        "eslint-scope": "9.1.2",
+        "eslint-scope": "9.1.3",
         "estree-util-visit": "2.0.0",
         "mdast-util-to-string": "4.0.0",
         "remark-gfm": "4.0.1",

@@ -129,6 +129,7 @@ describe("newest stable release", () => {
         expect(releaseChannel("7.1.0-beta.tsrs3")).toEqual(
           Option.some("beta.tsrs")
         );
+        expect(releaseChannel("7.1.0-rc.3")).toEqual(Option.some("rc"));
         expect(
           Option.getOrUndefined(
             newestRelease(versions, undefined, Option.some("beta.tsrs"))

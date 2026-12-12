@@ -174,7 +174,7 @@ layer(workflowSourcesLayer)("contract provenance policy", (layered) => {
           mutateJob(
             source,
             "verify",
-            "          node-version: 26.14.0",
+            "          node-version: 26.15.0",
             "          node-version: 22.0.0"
           ),
           "npm verification must use the repository Node runtime",
