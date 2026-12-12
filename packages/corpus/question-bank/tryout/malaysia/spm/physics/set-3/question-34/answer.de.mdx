@@ -1,6 +1,27 @@
-# Schnelleres Drehen erhöht Spannung und Frequenz, und die Leistung geht mit dem Quadrat der Spannung
+# Gegeben
 
-Nach dem Induktionsgesetz hängt die EMK von der **Geschwindigkeit der Flussänderung** ab. Doppelte Drehzahl verdoppelt sie, der Scheitelwert wird also <InlineMath math="12" /> V. Eine Umdrehung ist eine Periode, doppelt so viele Umdrehungen pro Sekunde geben <InlineMath math="100" /> Hz.
+Ein einfacher Wechselstromgenerator lässt eine **Lampe mit <InlineMath math="12\,\Omega" />** bei einer Scheitelspannung von <InlineMath math="6{,}0\text{ V}" /> und <InlineMath math="50\text{ Hz}" /> leuchten. Dann wird die Spule **doppelt so schnell gedreht**, und der Widerstand der Lampe bleibt gleich. Später wird die Spule mit **halb so vielen Windungen** neu gewickelt, weiter doppelt so schnell gedreht und an zwei solche Lampen parallel angeschlossen.
+
+# Gesucht
+
+Scheitelspannung und Frequenz bei doppelter Drehzahl und die mittlere Leistung in jeder Lampe nach dem Neuwickeln.
+
+# Lösung
+
+Stell dir jemanden vor, der auf dem Fahrrad einen Dynamo antreibt. Tritt er doppelt so schnell, leuchtet die Lampe heller und **flackert doppelt so oft**, denn jede Radumdrehung ist eine Periode. Eine Spule mit weniger Windungen schneidet pro Umdrehung weniger Fluss, also liefert sie bei gleicher Drehzahl eine kleinere Spannung.
+
+> Die Scheitelspannung eines Generators ist proportional zur Windungszahl und zur Drehzahl, die Frequenz hängt nur von der Drehzahl ab. Bei Wechselspannung ist die mittlere Leistung <InlineMath math="V_{\text{eff}}^2/R" />, und die Effektivspannung ist die Scheitelspannung geteilt durch <InlineMath math="\sqrt{2}" />.
+
+## Doppelt so schnell gedreht
+
+Nach dem faradayschen Gesetz hängt die induzierte Spannung von der **Rate ab, mit der Fluss geschnitten wird**, und diese verdoppelt sich mit der Drehzahl. Jede Umdrehung ist eine Periode, also verdoppelt sich auch die Frequenz.
+
+<BlockMath math="\begin{aligned}
+V_0&=2\times 6{,}0=12\text{ V}\\
+f&=2\times 50=100\text{ Hz}
+\end{aligned}" />
+
+Das Flussdiagramm unten verfolgt eine einzige Änderung, die schnellere Drehung, bis zu ihren Folgen. Achte darauf, wie sich die eine Ursache in einen Spannungszweig und einen Frequenzzweig teilt.
 
 <Mermaid
   title={<>Eine Änderung, drei Folgen</>}
@@ -15,12 +36,26 @@ Nach dem Induktionsgesetz hängt die EMK von der **Geschwindigkeit der Flussänd
   `}
 />
 
-Mit <InlineMath math="P = V^2 \div R" /> und festem Widerstand wird die Leistung bei doppelter Spannung viermal so groß. Die mittlere Leistung steigt von <InlineMath math="(6{,}0 \div \sqrt{2})^2 \div 12 = 1{,}5" /> W auf <InlineMath math="6{,}0" /> W.
+Das Diagramm endet mit der Leistung der einzelnen Lampe, die von <InlineMath math="1{,}5" /> auf <InlineMath math="6{,}0\text{ W}" /> steigt. **Doppelte Spannung bedeutet vierfache Leistung** an einem festen Widerstand.
 
-**Weniger Windungen, zwei Lampen**: Halbe Windungszahl halbiert die EMK, die doppelte Drehzahl gibt nun also <InlineMath math="6{,}0" /> V Scheitelwert, während die Frequenz bei <InlineMath math="100" /> Hz bleibt, weil sie nur von der Drehzahl abhängt. Jede parallele Lampe erhält die vollen <InlineMath math="6{,}0" /> V Scheitelwert und nimmt <InlineMath math="(6{,}0 \div \sqrt{2})^2 \div 12 = 1{,}5" /> W auf, der Generator liefert also zusammen <InlineMath math="3{,}0" /> W.
+## Halbe Windungszahl und zwei Lampen
 
-# Warum die anderen Antworten falsch sind
+Halbe Windungszahl halbiert die induzierte Spannung, also liefert die doppelte Drehzahl jetzt einen Scheitelwert von <InlineMath math="6{,}0\text{ V}" />. Die Frequenz bleibt <InlineMath math="100\text{ Hz}" />, und jede parallele Lampe erhält die **volle Ausgangsspannung**.
 
-- <InlineMath math="0{,}38\text{ W}" /> halbiert die ursprünglichen <InlineMath math="6{,}0" /> V statt der neuen <InlineMath math="12" /> V, als zählte die schnellere Drehung nicht mehr.
-- Die Frequenz ist die Zahl der Umdrehungen pro Sekunde, sie kann also nicht bei <InlineMath math="50" /> Hz bleiben.
-- <InlineMath math="0{,}75\text{ W}" /> teilt die Leistung einer Lampe auf zwei auf, doch Lampen **parallel** erhalten jede die volle Spannung.
+<BlockMath math="\begin{aligned}
+V_0&=\tfrac{1}{2}\times 12=6{,}0\text{ V}\\
+V_{\text{eff}}&=\frac{6{,}0}{\sqrt{2}}=4{,}24\text{ V}\\
+P_{\text{je}}&=\frac{V_{\text{eff}}^2}{R}=\frac{4{,}24^2}{12}=1{,}5\text{ W}
+\end{aligned}" />
+
+Der Generator liefert jetzt insgesamt <InlineMath math="3{,}0\text{ W}" />, **<InlineMath math="1{,}5\text{ W}" /> an jede Lampe**, weil zwei parallele Lampen jede ihren eigenen Strom ziehen.
+
+## Antworten mit fehlendem Faktor oder geteilter Leistung
+
+- <InlineMath math="0{,}38\text{ W}" /> halbiert die ursprünglichen <InlineMath math="6{,}0\text{ V}" /> statt der neuen <InlineMath math="12\text{ V}" />, als zählte die **schnellere Drehung** nicht mehr.
+- <InlineMath math="50\text{ Hz}" /> behält die alte Frequenz, obwohl die Frequenz die Zahl der Umdrehungen pro Sekunde ist und sich mit der Drehzahl verdoppelt.
+- <InlineMath math="0{,}75\text{ W}" /> teilt die Leistung einer Lampe auf zwei auf, obwohl parallele Lampen jede die volle Spannung erhalten.
+
+# Antwort
+
+Doppelt so schnell gedreht liefert der Generator **einen Scheitelwert von <InlineMath math="12\text{ V}" /> bei <InlineMath math="100\text{ Hz}" />, und nach dem Neuwickeln nimmt jede der beiden Lampen im Mittel <InlineMath math="1{,}5\text{ W}" /> auf**.

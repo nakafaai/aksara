@@ -1,8 +1,37 @@
-# Milliseconds to seconds, then energy to time, then seconds to days
+# Given
 
-The time must be **in seconds**, <InlineMath math="0.50 \times 10^{-3}" /> s, so <InlineMath math="I = Q \div t = 20 \div 5.0 \times 10^{-4} = 4.0 \times 10^4" /> A.
+The flash carries <InlineMath math="20\text{ C}" /> of charge in **<InlineMath math="0.50\text{ ms}" />** through a potential difference of <InlineMath math="1.0\times 10^8\text{ V}" />. The heater is rated <InlineMath math="2.0\text{ kW}" />, and **only <InlineMath math="5.0\%" /> of the energy** goes into pond water at <InlineMath math="30^\circ\text{C}" />. Water has <InlineMath math="c=4200\text{ J kg}^{-1}\,^\circ\text{C}^{-1}" /> and <InlineMath math="l=2.26\times 10^6\text{ J kg}^{-1}" />.
 
-Energy: <InlineMath math="E = QV = 20 \times 1.0 \times 10^8 = 2.0 \times 10^9" /> J. A <InlineMath math="2000" /> W heater uses that in <InlineMath math="2.0 \times 10^9 \div 2000 = 1.0 \times 10^6" /> s.
+# Asked
+
+The average current in the flash, about how long its energy could run the heater, and the mass of pond water that its <InlineMath math="5.0\%" /> share could turn completely into steam.
+
+# Solution
+
+A lightning flash is like emptying a huge bucket of charge in a blink. Because the blink is so short, the **current is enormous**, yet the energy carried is something an ordinary heater would take days to use up. Turning water into steam then needs two payments, one to heat it and one to boil it away.
+
+> Convert every time into seconds before you use <InlineMath math="Q=It" />. Water below its boiling point must first be heated to <InlineMath math="100^\circ\text{C}" /> before its latent heat can turn it into steam.
+
+## Current in the flash
+
+Write <InlineMath math="0.50\text{ ms}" /> as <InlineMath math="5.0\times 10^{-4}\text{ s}" />, then **divide the charge by the time**.
+
+<BlockMath math="\begin{aligned}
+I&=\frac{Q}{t}=\frac{20}{5.0\times 10^{-4}}\\
+&=4.0\times 10^4\text{ A}
+\end{aligned}" />
+
+## Energy and heating time
+
+The charge falls through the whole potential difference, so the **energy is <InlineMath math="QV" />**. The heater uses <InlineMath math="2000\text{ J}" /> each second.
+
+<BlockMath math="\begin{aligned}
+E&=QV=20\times 1.0\times 10^8=2.0\times 10^9\text{ J}\\
+t&=\frac{E}{P}=\frac{2.0\times 10^9}{2000}=1.0\times 10^6\text{ s}\\
+&=\frac{1.0\times 10^6}{86\,400}\text{ days}=11.6\text{ days}\approx 12\text{ days}
+\end{aligned}" />
+
+The flowchart below follows both chains, from the charge to the current and from the energy to the heating time. Look at where each chain changes its unit.
 
 <Mermaid
   title={<>From One Flash to Days of Heating</>}
@@ -15,12 +44,26 @@ Energy: <InlineMath math="E = QV = 20 \times 1.0 \times 10^8 = 2.0 \times 10^9" 
   `}
 />
 
-A day is <InlineMath math="86\,400" /> s, so <InlineMath math="1.0 \times 10^6" /> s is about <InlineMath math="12" /> days.
+The flash lasts half a millisecond, yet its energy could keep a heater running for **almost two weeks**.
 
-**Boiling pond water**: only <InlineMath math="0.050 \times 2.0 \times 10^9 = 1.0 \times 10^8" /> J reaches the water. Each kilogram needs <InlineMath math="4200 \times 70 = 2.94 \times 10^5" /> J to reach <InlineMath math="100^\circ\text{C}" /> and <InlineMath math="2.26 \times 10^6" /> J to vaporise, <InlineMath math="2.55 \times 10^6" /> J in all. So <InlineMath math="1.0 \times 10^8 \div 2.55 \times 10^6 \approx 39" /> kg.
+## Water turned into steam
 
-# Why the other options are wrong
+Only <InlineMath math="5.0\%" /> of the energy reaches the pond. Each kilogram of water needs heat to **rise from <InlineMath math="30" /> to <InlineMath math="100^\circ\text{C}" />** and then latent heat to vaporise.
 
-- <InlineMath math="40\text{ A}" /> leaves the time in **milliseconds**.
-- <InlineMath math="44\text{ kg}" /> uses only the latent heat and forgets the water must first be heated from <InlineMath math="30^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" />.
-- About <InlineMath math="6" /> days and <InlineMath math="20\text{ kg}" /> use <InlineMath math="\tfrac{1}{2}QV" />, but the charge falls through the whole potential difference, so the energy is <InlineMath math="QV" />.
+<BlockMath math="\begin{aligned}
+E_{\text{water}}&=0.050\times 2.0\times 10^9=1.0\times 10^8\text{ J}\\
+\text{per kg}&=4200\times 70+2.26\times 10^6=2.554\times 10^6\text{ J}\\
+m&=\frac{1.0\times 10^8}{2.554\times 10^6}=39.2\text{ kg}\approx 39\text{ kg}
+\end{aligned}" />
+
+The heating part is small next to the latent heat, but leaving it out still **changes the mass by about five kilograms**.
+
+## Answers that skip a unit or a stage
+
+- <InlineMath math="40\text{ A}" /> leaves the time in **milliseconds** instead of seconds.
+- <InlineMath math="44\text{ kg}" /> uses only the latent heat and forgets that the water must first be heated from <InlineMath math="30^\circ\text{C}" /> to <InlineMath math="100^\circ\text{C}" />.
+- About <InlineMath math="6" /> days with <InlineMath math="20\text{ kg}" /> uses <InlineMath math="\tfrac{1}{2}QV" />, although each coulomb falls through the full potential difference, so the energy is <InlineMath math="QV" />.
+
+# Answer
+
+The flash carries an average current of **<InlineMath math="4.0\times 10^4\text{ A}" />, its energy could run the heater for about <InlineMath math="12" /> days, and its <InlineMath math="5.0\%" /> share could turn about <InlineMath math="39\text{ kg}" /> of water into steam**.
