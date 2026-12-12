@@ -1,6 +1,18 @@
-# Unfolding the box
+# Given
 
-The shortest path on the surface of a box is found by **unfolding the faces it crosses into one flat sheet** and drawing a straight line. On a flat sheet, a straight line is the shortest way.
+The box <InlineMath math="ABCD.EFGH" /> stands on the floor on its base <InlineMath math="ABCD" />, with <InlineMath math="AB=15\text{ cm}" />, <InlineMath math="BC=9\text{ cm}" /> and <InlineMath math="AE=7\text{ cm}" />. An ant walks on the surface of the box from <InlineMath math="A" /> to <InlineMath math="G" />. **It may not cross the top <InlineMath math="EFGH" />**, and it can't walk underneath the box.
+
+# Asked
+
+The length of the ant's shortest path from <InlineMath math="A" /> to <InlineMath math="G" />.
+
+# Solution
+
+> A shortest path on a surface is always found by unfolding the faces into a flat sheet. When a face is off limits, compare only the nets that avoid it, even if a forbidden route looks shorter.
+
+On the surface of a box, the shortest way becomes a straight line once **the faces it crosses are unfolded into one flat sheet**. Since the top and the bottom are off limits, the ant can only use the side faces.
+
+## Unfolding the box
 
 Point <InlineMath math="G" /> is on the top, but the top is wet. So the ant has to climb using the side faces only. The best route crosses two neighbouring side faces, for example <InlineMath math="ABFE" /> and then <InlineMath math="BCGF" />. Unfolded, they make a rectangle <InlineMath math="15+9=24" /> wide and <InlineMath math="7" /> tall, with <InlineMath math="A" /> in a bottom corner and <InlineMath math="G" /> in the opposite top corner.
 
@@ -48,13 +60,17 @@ Unfold faces <InlineMath math="ABFE" /> and <InlineMath math="BCGF" /> into one 
 
 The route over <InlineMath math="ADHE" /> and then <InlineMath math="DCGH" /> gives a rectangle of the same size, <InlineMath math="9+15" /> by <InlineMath math="7" />, so it's also <InlineMath math="25" /> long.
 
-# The forbidden routes
+## The forbidden routes
 
-Without the wet top, the ant could save distance by cutting across the top, for example <InlineMath math="\sqrt{(9+7)^2+15^2}=\sqrt{481}" />, which is shorter than <InlineMath math="25" />. But **that route crosses the wet top**, so it isn't allowed.
+Without the wet top, the ant could save distance by cutting across the top, for example over <InlineMath math="ABFE" /> and then the top, a route of length <InlineMath math="\sqrt{481}" />, which is shorter than <InlineMath math="25" />. But **that route crosses the wet top**, so it isn't allowed.
 
-So the shortest path for the ant is <InlineMath math="25\text{ cm}" />.
+The other options come from forbidden routes or from paths that don't stay on the surface.
 
 - <InlineMath math="\sqrt{481}\text{ cm}" /> is the shortest route if the top could be used.
 - <InlineMath math="\sqrt{565}\text{ cm}" /> also crosses the top, over a different side.
 - <InlineMath math="\sqrt{355}\text{ cm}" /> is the space diagonal through the inside of the box, not a path on the surface.
 - <InlineMath math="\sqrt{274}\text{ cm}" /> uses only the face <InlineMath math="ABFE" />, so it ends at <InlineMath math="F" />, not at <InlineMath math="G" />.
+
+# Answer
+
+**The ant's shortest path is <InlineMath math="25\text{ cm}" /> long**. Two neighbouring side faces unfold into a <InlineMath math="24\times7" /> rectangle, and its diagonal is <InlineMath math="25\text{ cm}" />. Every shorter route crosses the wet top.

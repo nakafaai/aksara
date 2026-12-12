@@ -1,8 +1,22 @@
-# The first statement
+# Given
 
-The key words are **pasti untung**, "certainly makes a profit". One customer who doesn't profit is enough to make the statement false. The May buyback price is higher than the February buy price, by <InlineMath math="1{,}300{,}000-1{,}200{,}000=100{,}000" /> per gram. But the <InlineMath math="\text{Rp}25{,}000" /> fee per transaction doesn't shrink when the amount of gold is small.
+The buy prices, buyback prices and rules of the gold savings app apply as in the table. **No customer in the statements makes any other transaction** besides those mentioned, and every sale costs the <InlineMath math="\text{Rp}25{,}000" /> fee.
 
-Take a customer who buys <InlineMath math="0.2" /> gram in February, which costs <InlineMath math="0.2\cdot1{,}200{,}000=240{,}000" />. This weight is a multiple of <InlineMath math="0.1" /> gram, so it can all be sold.
+# Asked
+
+Whether each of three statements about customers' profits and losses, including Sari's, is true or false.
+
+# Solution
+
+> A fixed fee per transaction can turn a profit into a loss for small amounts. Test any statement that says always or certainly on the smallest case first.
+
+All three statements depend on price differences and the <InlineMath math="\text{Rp}25{,}000" /> fee per sale. **Count money out and money in completely**, fee included, before deciding on a profit or loss.
+
+## Buying in February and selling in May
+
+The key words are **pasti untung**, "certainly makes a profit". One customer who doesn't profit is enough to make the statement false. The May buyback price is higher than the February buy price, by <InlineMath math="\text{Rp}100{,}000" /> per gram. But the <InlineMath math="\text{Rp}25{,}000" /> fee per transaction doesn't shrink when the amount of gold is small.
+
+Take a customer who buys <InlineMath math="0.2" /> gram in February, which costs <InlineMath math="\text{Rp}240{,}000" />. This weight is a multiple of <InlineMath math="0.1" /> gram, so it can all be sold.
 
 <BlockMath math="\begin{aligned}
 \text{money received in May}&=0.2\cdot1{,}300{,}000-25{,}000=235{,}000 \\
@@ -13,38 +27,38 @@ Draw the customer's profit as a function of the weight <InlineMath math="m" /> b
 
 <MathVisual
   title={<>Profit from buying in February and selling in May, by weight</>}
-  description={<>The horizontal axis is the weight <InlineMath math="m" /> in grams, and the vertical axis is the profit in thousands of rupiah, <InlineMath math="100m-25" />. The line crosses the horizontal axis at <InlineMath math="m=0.25" />. The points for <InlineMath math="m=0.1" /> and <InlineMath math="m=0.2" /> lie below zero, at <InlineMath math="-15" /> and <InlineMath math="-5" />, while the point for <InlineMath math="m=0.3" /> lies at <InlineMath math="5" />.</>}
+  description={<>The horizontal axis is the weight <InlineMath math="m" /> in grams, and the vertical axis is the profit in rupiah, <InlineMath math="100{,}000m-25{,}000" />. The line crosses the horizontal axis at <InlineMath math="m=0.25" />. The points for <InlineMath math="m=0.1" /> and <InlineMath math="m=0.2" /> lie below zero, at <InlineMath math="-15{,}000" /> and <InlineMath math="-5{,}000" />, while the point for <InlineMath math="m=0.3" /> lies at <InlineMath math="5{,}000" />.</>}
   labels={{
-    profit: <>profit <InlineMath math="100m-25" /></>,
-    even: <InlineMath math="m=0{,}25" />,
-    small: <InlineMath math="(0{,}2,\ -5)" />,
+    profit: <>profit <InlineMath math="100{,}000m-25{,}000" /></>,
+    even: <InlineMath math="m=0.25" />,
+    small: <InlineMath math="(0.2,\ -5{,}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: -0.05, max: 1.05 },
-      y: { min: -30, max: 80 },
+      y: { min: -30000, max: 80000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "profit", kind: "function", appearance: "primary", formula: "100x - 25", domain: { min: 0.1, max: 1 } },
+      { id: "profit", kind: "function", appearance: "primary", formula: "100000x - 25000", domain: { min: 0.1, max: 1 } },
       { id: "even", kind: "point", appearance: "construction", at: { x: 0.25, y: 0 } },
-      { id: "tenth", kind: "point", appearance: "warning", at: { x: 0.1, y: -15 } },
-      { id: "small", kind: "point", appearance: "warning", at: { x: 0.2, y: -5 } },
-      { id: "third", kind: "point", appearance: "answer", at: { x: 0.3, y: 5 } },
+      { id: "tenth", kind: "point", appearance: "warning", at: { x: 0.1, y: -15000 } },
+      { id: "small", kind: "point", appearance: "warning", at: { x: 0.2, y: -5000 } },
+      { id: "third", kind: "point", appearance: "answer", at: { x: 0.3, y: 5000 } },
     ],
     labels: [
-      { key: "profit", objectId: "profit", at: { x: 0.8, y: 55 }, placement: "above-left" },
+      { key: "profit", objectId: "profit", at: { x: 0.8, y: 55000 }, placement: "above-left" },
       { key: "even", objectId: "even", at: { x: 0.25, y: 0 }, placement: "below-right" },
-      { key: "small", objectId: "small", at: { x: 0.2, y: -5 }, placement: "below-right" },
+      { key: "small", objectId: "small", at: { x: 0.2, y: -5000 }, placement: "below-right" },
     ],
   }}
 />
 
 This customer loses <InlineMath math="\text{Rp}5{,}000" />. In general there's a profit only when <InlineMath math="100{,}000\,m>25{,}000" />, that is <InlineMath math="m>0.25" /> gram. At <InlineMath math="0.1" /> and <InlineMath math="0.2" /> gram the customer loses money. The statement is **False**.
 
-# The second statement
+## The first month Sari avoids a loss
 
 First, find Sari's gold and the money she paid.
 
@@ -63,7 +77,7 @@ Now work out what Sari would receive if she sold all <InlineMath math="4" /> gra
 
 April almost breaks even. Without the fee, April would bring <InlineMath math="4{,}920{,}000" /> and look like a profit, but the fee turns it into a loss. The first month without a loss really is May. The statement is **True**.
 
-# The third statement
+## Growth in money and growth in price
 
 Let the weight sold be <InlineMath math="m" /> grams, with <InlineMath math="m" /> at least <InlineMath math="0.1" />. Compare the two percent increases.
 
@@ -76,4 +90,6 @@ Let the weight sold be <InlineMath math="m" /> grams, with <InlineMath math="m" 
 
 Both fractions have the same numerator. The denominator for the money is smaller because <InlineMath math="25{,}000" /> is subtracted, and it's still positive, since for <InlineMath math="m\ge0.1" /> it's at least <InlineMath math="123{,}000-25{,}000=98{,}000" />. **A smaller positive denominator makes a bigger fraction**. For example, with <InlineMath math="1" /> gram the money goes from <InlineMath math="1{,}205{,}000" /> to <InlineMath math="1{,}275{,}000" />, about <InlineMath math="5.81\%" />, while the buyback price rises about <InlineMath math="5.69\%" />. The statement is **True**.
 
-So the answers are False, True, True.
+# Answer
+
+**The first statement is false, the second is true, and the third is true**. Buying <InlineMath math="0.2" /> grams in February and selling in May still loses <InlineMath math="\text{Rp}5{,}000" />, Sari first avoids a loss in May, and the fixed fee makes the growth in money larger than the growth in the buyback price.

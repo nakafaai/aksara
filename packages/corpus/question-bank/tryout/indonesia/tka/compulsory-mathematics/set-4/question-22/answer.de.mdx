@@ -1,4 +1,18 @@
-# Die korrigierten Daten
+# Gegeben
+
+Die Verkaufszahlen der <InlineMath math="10" /> Tage in der Tabelle haben den Mittelwert <InlineMath math="40" /> Gläser und die Standardabweichung <InlineMath math="6" /> Gläser. Es stellt sich heraus, dass **an jedem Tag mit weniger als <InlineMath math="40" /> Gläsern eigentlich <InlineMath math="5" /> Gläser mehr verkauft wurden**, die übrigen Tage stimmen.
+
+# Gesucht
+
+Alle richtigen Aussagen über Median, Mittelwert, Spannweite und Standardabweichung der korrigierten Daten.
+
+# Lösung
+
+> Wenn sich nur ein Teil der Daten ändert, berechne jedes Maß aus den neuen Daten neu, statt das alte nur zu verschieben. Median, Spannweite und Standardabweichung können sich anders ändern als der Mittelwert.
+
+Korrigiert werden nur die Tage mit weniger als <InlineMath math="40" /> Gläsern. **Stell zuerst die neuen Daten auf** und berechne daraus Mittelwert, Median, Spannweite und Standardabweichung, bevor du die Aussagen prüfst.
+
+## Die korrigierten Daten
 
 Nur Tage mit einem Verkauf von **weniger als** <InlineMath math="40" /> Gläsern ändern sich. Der Tag mit genau <InlineMath math="40" /> Gläsern wird nicht korrigiert. Vier Tage ändern sich: <InlineMath math="33, 38, 31, 32" /> werden zu <InlineMath math="38, 43, 36, 37" />.
 
@@ -9,7 +23,7 @@ Nur Tage mit einem Verkauf von **weniger als** <InlineMath math="40" /> Gläsern
 
 Neuer Mittelwert: Die Summe steigt um <InlineMath math="4\cdot5=20" />, der Mittelwert also um <InlineMath math="\tfrac{20}{10}=2" /> auf <InlineMath math="42" />.
 
-# Die neue Standardabweichung
+## Die neue Standardabweichung
 
 Bestimme für jeden neuen Wert **den Abstand zum neuen Mittelwert**, also zu <InlineMath math="42" />, quadriere und addiere.
 
@@ -35,7 +49,9 @@ Vergleiche alte und neue Daten Tag für Tag. **Nur vier Balken steigen um <Inlin
   valueRange={{ min: 25, max: 50 }}
 />
 
-# Jede Aussage prüfen
+Die vier Balken, die steigen, gehören zu den Tagen mit den niedrigsten Verkäufen, also **zieht die Korrektur die niedrigsten Werte zur Mitte**. Deshalb sinkt die Standardabweichung von <InlineMath math="6" /> auf <InlineMath math="4" />.
+
+## Jede Aussage prüfen
 
 1. **Falsch**. Der Median steigt von <InlineMath math="40{,}5" /> auf <InlineMath math="42" />, weil sich die beiden mittleren Werte ändern.
 2. **Richtig**. Der Mittelwert wird <InlineMath math="42" />.
@@ -43,4 +59,6 @@ Vergleiche alte und neue Daten Tag für Tag. **Nur vier Balken steigen um <Inlin
 4. **Richtig**. Die neue Standardabweichung ist <InlineMath math="4" />, nicht mehr <InlineMath math="6" />.
 5. **Richtig**. Der kleinste Verkauf ist jetzt <InlineMath math="36" />, also <InlineMath math="42-36=6" /> vom Mittelwert entfernt, und <InlineMath math="6>4" />. Mit der alten Standardabweichung <InlineMath math="6" /> wäre der Abstand nicht größer als eine Standardabweichung. Das ist die Falle.
 
-Richtig sind also die zweite, dritte, vierte und fünfte Aussage.
+# Antwort
+
+**Richtig sind die zweite, dritte, vierte und fünfte Aussage**. Nach der Korrektur ist der Mittelwert <InlineMath math="42" />, die Spannweite sinkt von <InlineMath math="17" /> auf <InlineMath math="12" /> und die Standardabweichung wird <InlineMath math="4" />, der Median steigt dagegen von <InlineMath math="40{,}5" /> auf <InlineMath math="42" />.

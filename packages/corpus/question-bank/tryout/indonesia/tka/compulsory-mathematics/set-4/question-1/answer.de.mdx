@@ -1,6 +1,27 @@
-# Gekauftes Gold
+# Gegeben
 
-Gefragt ist, wie viel Gold Rina nach zwei Käufen, einem Verkauf und einem weiteren Kauf noch hat. Beim Kauf ist das Gewicht der Geldbetrag geteilt durch den **Kaufpreis** des Monats, und das Ergebnis wird nicht gerundet.
+Rinas Goldbestand ist Anfang Januar <InlineMath math="0" /> Gramm. Ihre Transaktionen sind folgende.
+
+- Januar: kauft Gold für <InlineMath math="\text{Rp}2{.}950{.}000" />.
+- Februar: kauft Gold für <InlineMath math="\text{Rp}2{.}220{.}000" />.
+- März: verkauft Gold in einer Transaktion mit **dem kleinstmöglichen Gewicht**, sodass sie mindestens <InlineMath math="\text{Rp}3{.}540{.}000" /> bar erhält.
+- April: kauft Gold für <InlineMath math="\text{Rp}2{.}227{.}500" />.
+
+Kaufpreise, Rückkaufpreise, die Regel mit Vielfachen von <InlineMath math="0{,}1" /> Gramm beim Verkauf und die Gebühr von <InlineMath math="\text{Rp}25{.}000" /> pro Verkauf folgen der Tabelle und den Regeln der App.
+
+# Gesucht
+
+Rinas Goldbestand Ende April.
+
+# Lösung
+
+> Goldkäufe werden nie gerundet, ein Verkauf aber wird nach Abzug der Gebühr auf ein Vielfaches von <InlineMath math="0{,}1" /> Gramm aufgerundet. Diese zwei Regeln machen die Reihenfolge der Schritte wichtig.
+
+Verfolge Rinas Goldbestand Monat für Monat. **Käufe laufen über den Kaufpreis, ein Verkauf über den Rückkaufpreis abzüglich der Gebühr**.
+
+## Gekauftes Gold
+
+Beim Kauf ist das Gewicht der Geldbetrag geteilt durch den **Kaufpreis** des Monats, und das Ergebnis wird nicht gerundet.
 
 <BlockMath math="\begin{aligned}
 \text{Januar: } \frac{2{.}950{.}000}{1{.}250{.}000}&=2{,}36\text{ Gramm} \\
@@ -8,7 +29,7 @@ Gefragt ist, wie viel Gold Rina nach zwei Käufen, einem Verkauf und einem weite
 \text{Bestand Ende Februar}&=2{,}36+1{,}85=4{,}21\text{ Gramm}
 \end{aligned}" />
 
-# Der Verkauf im März
+## Der Verkauf im März
 
 Beim Verkauf bekommt Rina den **Rückkaufpreis**, nicht den Kaufpreis. Davon geht noch die Gebühr von <InlineMath math="\text{Rp}25{.}000" /> ab. Wenn sie also <InlineMath math="m" /> Gramm verkauft, muss sie mindestens <InlineMath math="\text{Rp}3{.}540{.}000" /> erhalten:
 
@@ -26,7 +47,7 @@ Verkauft werden darf nur ein Vielfaches von <InlineMath math="0{,}1" /> Gramm. D
 
 Mit <InlineMath math="3{,}0" /> Gramm fehlen genau <InlineMath math="\text{Rp}25{.}000" />, also die Gebühr. Rina **muss also <InlineMath math="3{,}1" /> Gramm verkaufen**, und ihr bleiben <InlineMath math="4{,}21-3{,}1=1{,}11" /> Gramm.
 
-# Der Kauf im April
+## Der Kauf im April
 
 Der Kauf im April läuft zum **Kaufpreis im April**. Das Ergebnis kommt zu dem Gold dazu, das nach dem Verkauf übrig war.
 
@@ -48,13 +69,17 @@ Verfolge Rinas Goldguthaben von Monat zu Monat. **Der Verkauf im März senkt das
   valueLabel="Gramm"
 />
 
-# Die verlockenden Antworten
+**Der Bestand steigt im Januar und Februar, fällt im März stark und steigt im April wieder**, der Balken für April endet bei <InlineMath math="2{,}76" /> Gramm.
+
+## Fallen bei Rundung und Gebühr
 
 Jede andere Antwort entsteht aus **genau einem falschen Schritt**.
 
 - <InlineMath math="1{,}11" /> Gramm ist der Bestand vor dem Kauf im April. Der letzte Schritt fehlt.
 - <InlineMath math="2{,}60" /> Gramm entsteht, wenn du jeden Kauf auf <InlineMath math="2{,}3" />, <InlineMath math="1{,}8" /> und <InlineMath math="1{,}6" /> abrundest. Die Regel mit dem Vielfachen von <InlineMath math="0{,}1" /> Gramm gilt nur für Verkäufe, Käufe werden nicht gerundet.
-- <InlineMath math="2{,}86" /> Gramm entsteht, wenn du die Gebühr vergisst, denn <InlineMath math="\frac{3{.}540{.}000}{1{.}180{.}000}=3" /> genau. Aber <InlineMath math="3" /> Gramm bringen nur <InlineMath math="\text{Rp}3{.}515{.}000" />. Derselbe Wert kommt heraus, wenn du <InlineMath math="3{,}021" /> abrundest.
-- <InlineMath math="3{,}06" /> Gramm entsteht, wenn du den Verkauf mit dem Kaufpreis im März rechnest, <InlineMath math="\frac{3{.}565{.}000}{1{.}280{.}000}\approx2{,}79" />, sodass nur <InlineMath math="2{,}8" /> Gramm verkauft würden.
+- <InlineMath math="2{,}86" /> Gramm entsteht, wenn du die Gebühr vergisst, denn <InlineMath math="\text{Rp}3{.}540{.}000" /> geteilt durch <InlineMath math="\text{Rp}1{.}180{.}000" /> ergibt genau <InlineMath math="3" />. Aber <InlineMath math="3" /> Gramm bringen nur <InlineMath math="\text{Rp}3{.}515{.}000" />. Derselbe Wert kommt heraus, wenn du <InlineMath math="3{,}021" /> abrundest.
+- <InlineMath math="3{,}06" /> Gramm entsteht, wenn du den Verkauf mit dem Kaufpreis im März rechnest, also <InlineMath math="\text{Rp}1{.}280{.}000" />. Der Bedarf sinkt dann auf etwa <InlineMath math="2{,}79" /> Gramm, sodass nur <InlineMath math="2{,}8" /> Gramm verkauft würden.
 
-Rinas Goldbestand Ende April beträgt also <InlineMath math="2{,}76" /> Gramm.
+# Antwort
+
+**Rinas Goldbestand Ende April beträgt <InlineMath math="2{,}76" /> Gramm**, also die <InlineMath math="1{,}11" /> Gramm nach dem Verkauf von <InlineMath math="3{,}1" /> Gramm im März plus <InlineMath math="1{,}65" /> Gramm aus dem Kauf im April.

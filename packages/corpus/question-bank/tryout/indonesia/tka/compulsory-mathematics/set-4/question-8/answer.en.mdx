@@ -1,30 +1,48 @@
-# The difference and the first term
+# Given
 
-Write the profit on day <InlineMath math="n" />, in thousands of rupiah, as <InlineMath math="U_n=a-(n-1)d" />, where <InlineMath math="a" /> is the first day's profit and <InlineMath math="d" /> is the drop per day. The question asks for the first day with <InlineMath math="U_n<0" />, **truly negative, not zero**.
+The stall's daily profit forms a **falling arithmetic sequence** with a constant difference. The profit on day <InlineMath math="4" /> is <InlineMath math="\text{Rp}60{,}000" /> more than on day <InlineMath math="9" />, and the profits on day <InlineMath math="3" /> and day <InlineMath math="11" /> add up to <InlineMath math="\text{Rp}432{,}000" />. A loss means a negative profit, while a zero profit means breaking even.
+
+# Asked
+
+The first day the stall makes a loss.
+
+# Solution
+
+> Count the steps between two days by subtracting the day numbers, not by counting the days. Then read the word loss carefully, because a zero profit is not a loss yet.
+
+The daily profit drops by the same amount every day. **First find the daily drop and the first day's profit** from the two facts in the question, then find the first day whose profit is truly negative.
+
+## The difference and the first term
+
+Write the profit on day <InlineMath math="n" /> in rupiah as <InlineMath math="U_n" />, where <InlineMath math="a" /> is the first day's profit and <InlineMath math="d" /> is the drop per day. The question asks for the first day with <InlineMath math="U_n<0" />, **truly negative, not zero**. The formula for term <InlineMath math="n" /> of a falling sequence is the one below.
+
+<BlockMath math="U_n=a-(n-1)d" />
 
 Start with the gap between day <InlineMath math="4" /> and day <InlineMath math="9" />. Going from day <InlineMath math="4" /> to day <InlineMath math="9" /> takes <InlineMath math="9-4=5" /> drops, not <InlineMath math="4" /> or <InlineMath math="6" />.
 
 <BlockMath math="\begin{aligned}
-U_4-U_9&=5d=60 \\
-d&=12
+U_4-U_9&=5d=60{,}000 \\
+d&=12{,}000
 \end{aligned}" />
 
 Day <InlineMath math="3" /> and day <InlineMath math="11" /> are equally far from day <InlineMath math="7" />, so their sum equals <InlineMath math="2U_7" />.
 
 <BlockMath math="\begin{aligned}
-U_3+U_{11}&=2U_7=432 \\
-U_7&=216 \\
-a=U_7+6d&=216+72=288
+U_3+U_{11}&=2U_7=432{,}000 \\
+U_7&=216{,}000 \\
+a=U_7+6d&=216{,}000+72{,}000=288{,}000
 \end{aligned}" />
 
-So <InlineMath math="U_n=288-12(n-1)=300-12n" />.
+So the daily profit formula tidies up as follows.
 
-# The first day with a loss
+<BlockMath math="U_n=288{,}000-12{,}000(n-1)=300{,}000-12{,}000n" />
+
+## The first day with a loss
 
 Now find the smallest <InlineMath math="n" /> with a negative profit.
 
 <BlockMath math="\begin{aligned}
-300-12n&<0 \\
+300{,}000-12{,}000n&<0 \\
 n&>25
 \end{aligned}" />
 
@@ -32,42 +50,44 @@ Draw the daily profit as a falling line. **The line touches zero exactly on day 
 
 <MathVisual
   title={<>Daily profit of the stall by day</>}
-  description={<>The horizontal axis is day <InlineMath math="n" />, and the vertical axis is the profit in thousands of rupiah. The line <InlineMath math="U_n=300-12n" /> falls <InlineMath math="12" /> each day from <InlineMath math="288" /> on day one. The point <InlineMath math="(25,\ 0)" /> marks the break-even day, and the point <InlineMath math="(26,\ -12)" /> marks the first day with a loss.</>}
+  description={<>The horizontal axis is day <InlineMath math="n" />, and the vertical axis is the profit in rupiah. The line <InlineMath math="U_n=300{,}000-12{,}000n" /> falls <InlineMath math="12{,}000" /> each day from <InlineMath math="288{,}000" /> on day one. The point <InlineMath math="(25,\ 0)" /> marks the break-even day, and the point <InlineMath math="(26,\ -12{,}000)" /> marks the first day with a loss.</>}
   labels={{
-    profit: <InlineMath math="U_n=300-12n" />,
+    profit: <InlineMath math="U_n=300{,}000-12{,}000n" />,
     even: <InlineMath math="(25,\ 0)" />,
-    loss: <InlineMath math="(26,\ -12)" />,
+    loss: <InlineMath math="(26,\ -12{,}000)" />,
   }}
   scene={{
     space: "plane",
     frame: {
       kind: "cartesian",
       x: { min: -1, max: 31 },
-      y: { min: -70, max: 310 },
+      y: { min: -70000, max: 310000 },
     },
     view: { kind: "fit", padding: 0.1 },
     objects: [
-      { id: "profit", kind: "function", appearance: "primary", formula: "300 - 12x", domain: { min: 1, max: 30 } },
+      { id: "profit", kind: "function", appearance: "primary", formula: "300000 - 12000x", domain: { min: 1, max: 30 } },
       { id: "even", kind: "point", appearance: "warning", at: { x: 25, y: 0 } },
-      { id: "loss", kind: "point", appearance: "answer", at: { x: 26, y: -12 } },
+      { id: "loss", kind: "point", appearance: "answer", at: { x: 26, y: -12000 } },
     ],
     labels: [
-      { key: "profit", objectId: "profit", at: { x: 8, y: 204 }, placement: "above-right" },
+      { key: "profit", objectId: "profit", at: { x: 8, y: 204000 }, placement: "above-right" },
       { key: "even", objectId: "even", at: { x: 25, y: 0 }, placement: "above-left" },
-      { key: "loss", objectId: "loss", at: { x: 26, y: -12 }, placement: "below-right" },
+      { key: "loss", objectId: "loss", at: { x: 26, y: -12000 }, placement: "below-right" },
     ],
   }}
 />
 
-On day <InlineMath math="25" /> the profit is <InlineMath math="300-300=0" />. That's **not a loss yet**, just breaking even. On day <InlineMath math="26" /> the profit is <InlineMath math="300-312=-12" />, a loss of <InlineMath math="\text{Rp}12{,}000" />. So the stall first makes a loss on day <InlineMath math="26" />.
+On day <InlineMath math="25" /> the profit is <InlineMath math="300{,}000-300{,}000=0" />. That's **not a loss yet**, just breaking even. On day <InlineMath math="26" /> the profit is <InlineMath math="300{,}000-312{,}000=-12{,}000" />, a loss of <InlineMath math="\text{Rp}12{,}000" />. So the stall first makes a loss on day <InlineMath math="26" />.
 
-# The tempting options
+## Traps with the steps and the total
 
 Each of the other options comes from **one step that's off**.
 
-- Day <InlineMath math="22" /> comes from counting <InlineMath math="4" /> drops from day <InlineMath math="4" /> to day <InlineMath math="9" />, which gives <InlineMath math="d=15" /> and <InlineMath math="U_n=321-15n" />.
+- Day <InlineMath math="22" /> comes from counting <InlineMath math="4" /> drops from day <InlineMath math="4" /> to day <InlineMath math="9" />, which gives <InlineMath math="d=15{,}000" /> and <InlineMath math="U_n=321{,}000-15{,}000n" />.
 - Day <InlineMath math="25" /> is the day the profit is exactly zero. A zero profit isn't a loss.
-- Day <InlineMath math="29" /> comes from counting <InlineMath math="6" /> drops because there are six days from day <InlineMath math="4" /> to day <InlineMath math="9" />, which gives <InlineMath math="d=10" /> and <InlineMath math="U_n=286-10n" />.
-- Day <InlineMath math="50" /> is the first day the **total** profit since day one turns negative. That total is <InlineMath math="S_n=n(294-6n)" />, which is exactly zero at <InlineMath math="n=49" />. The question is about the daily profit, not the total.
+- Day <InlineMath math="29" /> comes from counting <InlineMath math="6" /> drops because there are six days from day <InlineMath math="4" /> to day <InlineMath math="9" />, which gives <InlineMath math="d=10{,}000" /> and <InlineMath math="U_n=286{,}000-10{,}000n" />.
+- Day <InlineMath math="50" /> is the first day the **total** profit since day one turns negative. That total is <InlineMath math="S_n=n(294{,}000-6{,}000n)" />, which is exactly zero at <InlineMath math="n=49" />. The question is about the daily profit, not the total.
 
-So the stall first makes a loss on day <InlineMath math="26" />.
+# Answer
+
+**The stall first makes a loss on day <InlineMath math="26" />**. The profit drops by <InlineMath math="\text{Rp}12{,}000" /> a day from <InlineMath math="\text{Rp}288{,}000" />, so day <InlineMath math="25" /> breaks even exactly and day <InlineMath math="26" /> loses <InlineMath math="\text{Rp}12{,}000" />.

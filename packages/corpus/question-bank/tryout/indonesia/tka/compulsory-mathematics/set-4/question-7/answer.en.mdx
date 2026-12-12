@@ -1,8 +1,22 @@
-# Finding the quadratic
+# Given
 
-This question has two parts. First, find <InlineMath math="a" />, <InlineMath math="b" /> and <InlineMath math="c" /> from the three points. Second, find **every real <InlineMath math="x" />** that makes one of the factors zero, then multiply them.
+The graph of the quadratic function <InlineMath math="f" /> passes through <InlineMath math="(-1,19)" />, <InlineMath math="(1,-5)" /> and <InlineMath math="(4,-11)" />. The equation to solve is below, and **only real roots count**.
 
-Substitute the three points into <InlineMath math="f(x)=ax^2+bx+c" />.
+<BlockMath math="\big(f(x)+7\big)\big(f(x)+15\big)=0" />
+
+# Asked
+
+The product of all real numbers <InlineMath math="x" /> that satisfy that equation.
+
+# Solution
+
+> A zero product equation always splits into cases. Check that each case has real roots before you use Vieta, because Vieta still gives a number even when the roots are not real.
+
+This question has two stages. **First find the rule of <InlineMath math="f" /> from the three points**, then split the equation into two cases and multiply only the real roots.
+
+## Finding the quadratic
+
+Substitute the three points into the general form of <InlineMath math="f" />, which is <InlineMath math="ax^2+bx+c" />.
 
 <BlockMath math="\begin{aligned}
 f(-1)=19:&\quad a-b+c=19 \\
@@ -19,13 +33,17 @@ Subtract the first equation from the second to get <InlineMath math="2b=-24" />,
 15a=30,\quad a=2,\quad c&=5
 \end{aligned}" />
 
-So <InlineMath math="f(x)=2x^2-12x+5=2(x-3)^2-13" />. The smallest value of <InlineMath math="f" /> is <InlineMath math="-13" />, at <InlineMath math="x=3" />.
+So the function is the one below. Its completed square form **shows the smallest value of <InlineMath math="f" />**.
 
-# Two cases from a zero product
+<BlockMath math="f(x)=2x^2-12x+5=2(x-3)^2-13" />
+
+The smallest value of <InlineMath math="f" /> is <InlineMath math="-13" />, at <InlineMath math="x=3" />.
+
+## Two cases from a zero product
 
 A product of two factors is zero when one of the factors is zero. So there are **two cases**: <InlineMath math="f(x)=-7" /> or <InlineMath math="f(x)=-15" />.
 
-The case <InlineMath math="f(x)=-15" /> has no real solution, because the smallest value of <InlineMath math="f" /> is <InlineMath math="-13" />. Check it with the discriminant. For <InlineMath math="px^2+qx+r=0" /> the discriminant is <InlineMath math="D=q^2-4pr" />, and there are real roots only when <InlineMath math="D\ge0" />.
+The case <InlineMath math="f(x)=-15" /> has no real solution, because the smallest value of <InlineMath math="f" /> is <InlineMath math="-13" />. Check it with the discriminant. For a quadratic equation whose left side is <InlineMath math="px^2+qx+r" /> and whose right side is zero, the discriminant is <InlineMath math="D=q^2-4pr" />, and there are real roots only when <InlineMath math="D\ge0" />.
 
 <BlockMath math="\begin{aligned}
 2x^2-12x+20=0 &\iff x^2-6x+10=0 \\
@@ -77,9 +95,11 @@ Draw the parabola with both horizontal lines. **The line <InlineMath math="y=-15
   }}
 />
 
-There are two real roots, <InlineMath math="x=3\pm\sqrt3" />. By Vieta, the product of the roots of <InlineMath math="px^2+qx+r=0" /> is <InlineMath math="\frac{r}{p}" />, here <InlineMath math="\frac{6}{1}=6" />. Direct check: <InlineMath math="(3+\sqrt3)(3-\sqrt3)=9-3=6" />.
+There are two real roots, <InlineMath math="3-\sqrt3" /> and <InlineMath math="3+\sqrt3" />. By Vieta, the product of the roots of a quadratic equation is <InlineMath math="\frac{r}{p}" />, here <InlineMath math="6" /> divided by <InlineMath math="1" />, which is <InlineMath math="6" />. Multiplying the two roots directly gives the same result.
 
-# The tempting options
+<BlockMath math="(3+\sqrt3)(3-\sqrt3)=9-3=6" />
+
+## Traps with Vieta and the rootless case
 
 Each of the other options **slips on one Vieta step or one case**.
 
@@ -88,4 +108,6 @@ Each of the other options **slips on one Vieta step or one case**.
 - <InlineMath math="10" /> is the product from the case <InlineMath math="f(x)=-15" />, <InlineMath math="\frac{20}{2}" />. That case has no real roots at all.
 - <InlineMath math="60" /> multiplies the products of both cases, <InlineMath math="6\cdot10" />. The roots of the second case aren't real, so they can't be included.
 
-So the product of all real <InlineMath math="x" /> that satisfy the equation is <InlineMath math="6" />.
+# Answer
+
+**The product of all real <InlineMath math="x" /> that satisfy the equation is <InlineMath math="6" />**. The case <InlineMath math="f(x)=-15" /> has no real roots because the smallest value of <InlineMath math="f" /> is <InlineMath math="-13" />, while the case <InlineMath math="f(x)=-7" /> gives the roots <InlineMath math="3-\sqrt3" /> and <InlineMath math="3+\sqrt3" />, whose product is <InlineMath math="6" />.

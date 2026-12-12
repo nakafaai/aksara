@@ -1,4 +1,18 @@
-# Wann Andi gewinnen kann
+# Gegeben
+
+Andi und Budi werfen abwechselnd, Andi beginnt, und **das Spiel endet, sobald ein Wurf trifft**. Jeder wirft höchstens <InlineMath math="3" />-mal, und wenn alle sechs Würfe danebengehen, endet es unentschieden. Andi trifft zuerst mit Wahrscheinlichkeit <InlineMath math="\tfrac14" />, nach jedem Fehlwurf um <InlineMath math="\tfrac14" /> mehr, Budi trifft immer mit <InlineMath math="\tfrac13" />, und alle Würfe sind unabhängig.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass Andi das Spiel gewinnt.
+
+# Lösung
+
+> Bei einem Spiel mit abwechselnden Zügen führt jeder Weg zum Sieg durch alle Fehlwürfe des Gegners. Wenn ein Unentschieden möglich ist, ist die Gewinnchance nicht eins minus die Verlustchance.
+
+Andi gewinnt, wenn einer seiner Würfe trifft, bevor einer von Budis Würfen trifft. **Schreib jeden Weg zu einem Sieg von Andi auf**, multipliziere die Wahrscheinlichkeiten entlang des Weges und addiere sie, weil die Wege sich ausschließen.
+
+## Wann Andi gewinnen kann
 
 Andi gewinnt, wenn einer seiner Würfe trifft, **bevor einer von Budis Würfen trifft**. Andis Wahrscheinlichkeit ändert sich: <InlineMath math="\tfrac14" />, dann <InlineMath math="\tfrac12" />, dann <InlineMath math="\tfrac34" />. Budi verfehlt immer mit Wahrscheinlichkeit <InlineMath math="1-\tfrac13=\tfrac23" />.
 
@@ -32,13 +46,27 @@ Der Baum unten verfolgt das Spiel Wurf für Wurf. **Andi bekommt einen weiteren 
 
 <BlockMath math="P(\text{Andi gewinnt})=\tfrac14+\tfrac14+\tfrac18=\tfrac58" />
 
-# Kontrolle mit den anderen Ausgängen
+## Kontrolle mit den anderen Ausgängen
 
-Budi gewinnt mit Wahrscheinlichkeit <InlineMath math="\tfrac34\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac23\cdot\tfrac14\cdot\tfrac13=\tfrac{25}{72}" />, ein Unentschieden mit <InlineMath math="\tfrac{1}{36}" />. Zusammen ergibt das <InlineMath math="\tfrac{45}{72}+\tfrac{25}{72}+\tfrac{2}{72}=1" />, **die Rechnung passt also**.
+Budis Gewinnwahrscheinlichkeit und die Wahrscheinlichkeit für ein Unentschieden rechnest du genauso aus und addierst dann alle drei.
 
-Die Wahrscheinlichkeit, dass Andi gewinnt, ist also <InlineMath math="\tfrac58" />.
+<BlockMath math="\begin{aligned}
+P(\text{Budi gewinnt})&=\tfrac34\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac13+\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac23\cdot\tfrac14\cdot\tfrac13=\tfrac{25}{72} \\
+P(\text{Unentschieden})&=\tfrac34\cdot\tfrac23\cdot\tfrac12\cdot\tfrac23\cdot\tfrac14\cdot\tfrac23=\tfrac{2}{72} \\
+\tfrac{45}{72}+\tfrac{25}{72}+\tfrac{2}{72}&=1
+\end{aligned}" />
+
+Die drei Wahrscheinlichkeiten ergeben genau <InlineMath math="1" />, **die Rechnung passt also**.
+
+## Fallen bei Unentschieden und wechselnden Chancen
+
+Jede andere Antwort **vergisst eine Spielregel**.
 
 - <InlineMath math="\tfrac{47}{72}" /> rechnet <InlineMath math="1-\tfrac{25}{72}" /> und vergisst, dass das Spiel unentschieden enden kann.
 - <InlineMath math="\tfrac12" /> zählt nur die ersten beiden Runden.
 - <InlineMath math="\tfrac{7}{16}" /> lässt Andis Wahrscheinlichkeit bei jedem Wurf bei <InlineMath math="\tfrac14" />.
 - <InlineMath math="\tfrac{13}{32}" /> nimmt Budis Trefferwahrscheinlichkeit <InlineMath math="\tfrac13" />, obwohl Andi nur weiterwirft, wenn Budi daneben wirft.
+
+# Antwort
+
+**Andi gewinnt mit der Wahrscheinlichkeit <InlineMath math="\tfrac58" />**. Er trifft beim ersten, zweiten oder dritten Wurf mit den Wahrscheinlichkeiten <InlineMath math="\tfrac14" />, <InlineMath math="\tfrac14" /> und <InlineMath math="\tfrac18" />, zusammen <InlineMath math="\tfrac58" />.

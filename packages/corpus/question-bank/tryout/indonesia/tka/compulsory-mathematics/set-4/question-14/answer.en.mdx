@@ -1,6 +1,18 @@
-You're given the image <InlineMath math="P'(2,5)" /> and asked for the point <InlineMath math="P" /> it came from. That takes two moves: **work out the rule of <InlineMath math="T" /> from the picture first**, then run that rule backwards.
+# Given
 
-# The type of transformation
+One transformation <InlineMath math="T" /> maps the triangle with vertices <InlineMath math="A(1,1)" />, <InlineMath math="B(5,1)" />, <InlineMath math="C(1,4)" /> to the triangle with vertices <InlineMath math="A'(-1,3)" />, <InlineMath math="B'(-1,7)" />, <InlineMath math="C'(-4,3)" />, in that order. **The same transformation maps <InlineMath math="P" /> to <InlineMath math="P'(2,5)" />**.
+
+# Asked
+
+The coordinates of the point <InlineMath math="P" />.
+
+# Solution
+
+> Matching two points isn't enough to identify a transformation. Check the third point and the turning order of the vertices, then run the rule backwards when you're given the image.
+
+What you know is the image <InlineMath math="P'" />, not the point it came from. **First work out the rule of <InlineMath math="T" /> from the triangle in the picture**, then run that rule backwards for <InlineMath math="P'" />.
+
+## The type of transformation
 
 Compare the directions of the sides before and after the map. Side <InlineMath math="AB" /> has length <InlineMath math="4" /> and points right. Side <InlineMath math="A'B'" /> also has length <InlineMath math="4" />, but it points up. Side <InlineMath math="AC" /> has length <InlineMath math="3" /> and points up, while <InlineMath math="A'C'" /> has length <InlineMath math="3" /> and points left.
 
@@ -8,7 +20,7 @@ Right became up, and up became left. Both sides turned the same way, by <InlineM
 
 Watch out for a reflection here. Reflecting in the line <InlineMath math="y=x+2" /> does send <InlineMath math="A" /> to <InlineMath math="A'" /> and <InlineMath math="B" /> to <InlineMath math="B'" />. But it would send <InlineMath math="C(1,4)" /> to <InlineMath math="(2,3)" />, to the right of <InlineMath math="A'" />, while <InlineMath math="C'" /> sits at <InlineMath math="(-4,3)" />, to the left. A reflection reverses the turning order of the vertices, and in the picture that order stays the same. So matching just two points isn't enough.
 
-# The rule of T
+## The rule of T
 
 A <InlineMath math="90^\circ" /> counterclockwise rotation turns the direction <InlineMath math="(x,y)" /> into <InlineMath math="(-y,x)" />. The centre might not be <InlineMath math="O" />, so write the rule as that turn plus a shift, and find the shift with point <InlineMath math="A" />.
 
@@ -19,9 +31,13 @@ a&=0,\quad b=2 \\
 T(x,y)&=(-y,\;x+2)
 \end{aligned}" />
 
-Check the other two vertices: <InlineMath math="T(5,1)=(-1,7)=B'" /> and <InlineMath math="T(1,4)=(-4,3)=C'" />. Both fit. The point that doesn't move satisfies <InlineMath math="-y=x" /> and <InlineMath math="x+2=y" />, which gives <InlineMath math="K(-1,1)" />. So <InlineMath math="T" /> is a <InlineMath math="90^\circ" /> counterclockwise rotation with **centre <InlineMath math="K(-1,1)" />, not centre <InlineMath math="O" />**.
+Check the other two vertices.
 
-# Finding the original point P
+<BlockMath math="T(5,1)=(-1,7)=B',\qquad T(1,4)=(-4,3)=C'" />
+
+Both fit. The point that doesn't move satisfies <InlineMath math="-y=x" /> and <InlineMath math="x+2=y" />, which gives <InlineMath math="K(-1,1)" />. So <InlineMath math="T" /> is a <InlineMath math="90^\circ" /> counterclockwise rotation with **centre <InlineMath math="K(-1,1)" />, not centre <InlineMath math="O" />**.
+
+## Finding the original point P
 
 Let <InlineMath math="P=(x,y)" />. Its image has to be <InlineMath math="(2,5)" />, so match each coordinate:
 
@@ -30,7 +46,11 @@ Let <InlineMath math="P=(x,y)" />. Its image has to be <InlineMath math="(2,5)" 
 x+2&=5 &&\Rightarrow\; x=3
 \end{aligned}" />
 
-Check: <InlineMath math="T(3,-2)=(2,\;3+2)=(2,5)" />. The result is **exactly <InlineMath math="P'" />**, so the point you're after really is <InlineMath math="(3,-2)" />.
+Check by applying <InlineMath math="T" /> to that point.
+
+<BlockMath math="T(3,-2)=(2,\;3+2)=(2,5)" />
+
+The result is **exactly <InlineMath math="P'" />**, so the point you're after really is <InlineMath math="(3,-2)" />.
 
 <MathVisual
   title={<>Rotation about <InlineMath math="K" /></>}
@@ -74,11 +94,17 @@ Check: <InlineMath math="T(3,-2)=(2,\;3+2)=(2,5)" />. The result is **exactly <I
   }}
 />
 
-# Why the other options are wrong
+In the picture, **<InlineMath math="P" /> and <InlineMath math="P'" /> are the same distance from the centre <InlineMath math="K" />** and make a right angle at <InlineMath math="K" />, just like every vertex of the triangle and its image.
+
+## Traps with the direction and the centre
+
+Each other option **misreads the rule of <InlineMath math="T" />**, whether its direction, its type or its centre.
 
 - <InlineMath math="(-5,4)" /> is <InlineMath math="T(2,5)" />, the image of <InlineMath math="P'" />. The question asks for the point that **gets sent to** <InlineMath math="P'" />, so the rule has to run backwards.
 - <InlineMath math="(3,4)" /> comes from taking <InlineMath math="T" /> as the reflection in <InlineMath math="y=x+2" /> after checking only <InlineMath math="A" /> and <InlineMath math="B" />. Vertex <InlineMath math="C" /> shows it isn't a reflection.
-- <InlineMath math="(4,3)" /> treats <InlineMath math="T" /> as a translation by <InlineMath math="\overrightarrow{AA'}=(-2,2)" />. The triangle turns, so other points don't shift by that vector.
+- <InlineMath math="(4,3)" /> treats <InlineMath math="T" /> as a translation by the vector <InlineMath math="(-2,2)" /> from <InlineMath math="A" /> to <InlineMath math="A'" />. The triangle turns, so other points don't shift by that vector.
 - <InlineMath math="(5,-2)" /> assumes the rotation is centred at <InlineMath math="O" />. A rotation about <InlineMath math="O" /> takes <InlineMath math="A(1,1)" /> to <InlineMath math="(-1,1)" />, not to <InlineMath math="A'(-1,3)" />.
 
-So the coordinates of point <InlineMath math="P" /> are <InlineMath math="(3,-2)" />.
+# Answer
+
+**The point <InlineMath math="P" /> has coordinates <InlineMath math="(3,-2)" />**. <InlineMath math="T" /> is a <InlineMath math="90^\circ" /> counterclockwise rotation about <InlineMath math="K(-1,1)" />, and that rotation takes <InlineMath math="(3,-2)" /> exactly to <InlineMath math="P'(2,5)" />.
