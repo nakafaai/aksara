@@ -1,8 +1,28 @@
-# Verdopplungen zählen und dann in Zeit umrechnen
+# Gegeben
 
-Jede Verdopplung multipliziert die Zellen mit <InlineMath math="2" />, zehn Verdopplungen also etwa mit <InlineMath math="1000" />. Ein Tumor wächst **den größten Teil seines Lebens unbemerkt**, weil die frühen Verdopplungen nur wenige Zellen hinzufügen.
+Ein Tumor entsteht aus **einer Zelle, die sich unkontrolliert durch Mitose teilt**. Ein Tumor von etwa <InlineMath math="1\text{ cm}^3" />, rund <InlineMath math="10^9" /> Zellen, ist meist der kleinste, den ein Arzt finden kann. **In diesem Tumor verdoppeln sich die Zellen alle <InlineMath math="60" /> Tage**, und <InlineMath math="2^{30}\approx10^9" />.
 
-<BlockMath math="2^{30}\approx10^9,\qquad 30\cdot60=1800\text{ Tage}\approx4{,}9\text{ Jahre},\qquad 2^{10}\approx1000" />
+# Gesucht
+
+Welche der Aussagen I bis IV über Wachstum und Ursache dieses Tumors richtig sind.
+
+# Lösung
+
+Ein Tropfen Lebensmittelfarbe in einem Schwimmbecken bleibt lange unsichtbar, dann wirkt das Wasser plötzlich gefärbt. **Ein Tumor wächst den größten Teil seines Lebens unbemerkt**, weil die frühen Verdopplungen nur sehr wenige Zellen hinzufügen.
+
+> Jede Verdopplung multipliziert die Zellen mit <InlineMath math="2" />, zehn Verdopplungen also mit etwa <InlineMath math="1000" />, und die Dauer ist die Zahl der Verdopplungen mal der Verdopplungszeit.
+
+## Verdopplungen zählen und in Zeit umrechnen
+
+Dreißig Verdopplungen erreichen die Größe, die ein Arzt finden kann, und **jede Verdopplung dauert <InlineMath math="60" /> Tage**.
+
+<BlockMath math="\begin{aligned}
+2^{30}&\approx10^9\text{ Zellen}\\
+30\cdot60&=1800\text{ Tage}\approx4{,}9\text{ Jahre}\\
+2^{10}&\approx1000\text{-mal größer nach zehn weiteren}
+\end{aligned}" />
+
+Das Diagramm unten zeigt die Zellzahl nach je zehn Verdopplungen. Vergleiche den Schritt von dreißig auf vierzig mit dem von zehn auf zwanzig.
 
 <Chart
   title={<>Tumorzellen nach jeder Zahl von Verdopplungen</>}
@@ -15,15 +35,21 @@ Jede Verdopplung multipliziert die Zellen mit <InlineMath math="2" />, zehn Verd
   description={<>Zehn Verdopplungen ergeben tausend Zellen, zwanzig eine Million, dreißig eine Milliarde, die Größe, die ein Arzt zuerst findet, und vierzig eine Billion.</>}
 />
 
-- I: <InlineMath math="2^{30}\approx10^9" />, die Zellzahl eines gerade auffindbaren Tumors. Aussage I stimmt.
-- II: <InlineMath math="30" /> Verdopplungen zu je <InlineMath math="60" /> Tagen dauern <InlineMath math="1800" /> Tage, etwa <InlineMath math="5" /> Jahre. Aussage II stimmt.
-- III: Zehn Verdopplungen multiplizieren die Zellen mit <InlineMath math="2^{10}\approx1000" />, nicht mit zehn. Ein bei <InlineMath math="1\text{ cm}^3" /> gefundener Tumor erreichte etwa <InlineMath math="1" /> Liter. Aussage III ist falsch.
-- IV: Normale Zellen teilen sich nur auf Signal und hören auf Befehl auf. Mutationen in Genen, die den Zellzyklus steuern, entfernen diese Bremsen, die Mitose läuft also ungebremst weiter. Aussage IV stimmt.
+Je zehn Verdopplungen bringen denselben Faktor tausend, also **machen zehn weitere Verdopplungen nach dem Fund aus <InlineMath math="1\text{ cm}^3" /> etwa einen Liter**.
 
-Richtig sind also die Aussagen I, II und IV.
+## Jede Aussage prüfen
 
-# Warum die anderen Antworten falsch sind
+- I stimmt. <InlineMath math="2^{30}\approx10^9" />, also **ergeben etwa <InlineMath math="30" /> Verdopplungen** einen gerade auffindbaren Tumor.
+- II stimmt. <InlineMath math="30" /> Verdopplungen zu je <InlineMath math="60" /> Tagen dauern <InlineMath math="1800" /> Tage, **etwa <InlineMath math="5" /> Jahre**.
+- III ist falsch. Zehn Verdopplungen multiplizieren die Zellen mit <InlineMath math="2^{10}\approx1000" />, **nicht mit zehn**.
+- IV stimmt. Mutationen in Genen, die den Zellzyklus steuern, **entfernen die Bremsen der Teilung**, also läuft die Mitose ungebremst weiter.
 
-- Nur I und II verwirft IV, **den Verlust der Zellzykluskontrolle hinter jedem Tumor**.
+## Wo die Verdopplungszählung kippt
+
+- Nur I und II verwirft IV, **also den Verlust der Zellzykluskontrolle hinter jedem Tumor**.
 - Nur II, III und IV verwirft I und akzeptiert III und **multipliziert mit <InlineMath math="10" /> statt mit <InlineMath math="2" /> hoch <InlineMath math="10" />**.
-- Nur I, III und IV akzeptiert III und verwirft II, obwohl <InlineMath math="30\cdot60" /> Tage **etwa <InlineMath math="5" /> Jahre sind**.
+- Nur I, III und IV akzeptiert III und verwirft II, obwohl <InlineMath math="1800" /> Tage **etwa <InlineMath math="5" /> Jahre sind**.
+
+# Antwort
+
+Die Aussagen **I, II und IV sind richtig**, denn etwa <InlineMath math="30" /> Verdopplungen zu je <InlineMath math="60" /> Tagen, fast fünf Jahre, ergeben einen auffindbaren Tumor, sobald Mutationen die Kontrolle der Zellteilung entfernen.
