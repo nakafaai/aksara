@@ -1,6 +1,24 @@
-# Two things change between groups P and S, so split the gap by comparing groups that differ in one thing only
+# Given
 
-Groups of different sizes can't be compared by their totals, so first turn every total into a **mean score per student**:
+- Forty students drink either glucose or a sugar-free sweetener that looks and tastes the same, and **two of the four groups are told the wrong drink**.
+- Group P is told glucose and drinks glucose, with <InlineMath math="12" /> students and a total of <InlineMath math="456" />.
+- Group Q is told glucose but drinks sweetener, with <InlineMath math="10" /> students and a total of <InlineMath math="340" />.
+- Group R is told sweetener but drinks glucose, with <InlineMath math="8" /> students and a total of <InlineMath math="248" />.
+- Group S is told sweetener and drinks sweetener, with <InlineMath math="10" /> students and a total of <InlineMath math="270" />.
+
+# Asked
+
+Which statements about the effect of glucose and of being told glucose on the memory score are correct.
+
+# Solution
+
+A cake that tastes better might owe it to the sugar, or to a guest who was told it is homemade. **To know which one helped, change one thing while keeping the other fixed**. This design gives two such pairs for each factor.
+
+> Compare mean scores, not totals, and only between groups that differ in one thing.
+
+## Mean score of each group
+
+The groups differ in size, so **turn each total into a mean per student** first:
 
 <BlockMath math="\begin{aligned}
 \text{P}: \quad \tfrac{456}{12} &= 38\\
@@ -9,7 +27,9 @@ Groups of different sizes can't be compared by their totals, so first turn every
 \text{S}: \quad \tfrac{270}{10} &= 27
 \end{aligned}" />
 
-Two variables are mixed in this design: what the students **actually drink** and what they **are told** they drink. To see the effect of one, keep the other fixed.
+## Separating the two effects
+
+Pair up groups that are told the same thing to see the drink, and **groups that drink the same thing to see the belief**:
 
 <BlockMath math="\begin{aligned}
 \text{glucose, told glucose}: \quad \text{P}-\text{Q} &= 38-34 = 4\\
@@ -18,6 +38,8 @@ Two variables are mixed in this design: what the students **actually drink** and
 \text{being told glucose, drink sweetener}: \quad \text{Q}-\text{S} &= 34-27 = 7\\
 \text{P}-\text{S} &= 38-27 = 11 = 4+7
 \end{aligned}" />
+
+The bar chart below sets the four means side by side, grouped by what the students were told. Compare the bars inside each pair.
 
 <Chart
   title={<>Mean Memory Score in Each Group</>}
@@ -31,15 +53,21 @@ Two variables are mixed in this design: what the students **actually drink** and
   description={<>Students told glucose score <InlineMath math="38" /> after glucose and <InlineMath math="34" /> after sweetener. Students told sweetener score <InlineMath math="31" /> after glucose and <InlineMath math="27" /> after sweetener. Inside each pair, glucose adds <InlineMath math="4" /> marks, and being told glucose adds <InlineMath math="7" /> marks to either drink.</>}
 />
 
-- I: glucose adds <InlineMath math="4" /> marks in both pairs. The gap between P and S is <InlineMath math="11" /> marks, and half of it is <InlineMath math="5.5" />, so <InlineMath math="4" /> is less than half. Statement I is correct.
-- II: group P drinks glucose **and** is told glucose, while group S drinks sweetener **and** is told sweetener. Two variables change at once, and <InlineMath math="7" /> of the <InlineMath math="11" /> marks come from what the students were told. Statement II is wrong.
-- III: group R has only <InlineMath math="8" /> students, so its total is small. Its mean, <InlineMath math="31" />, is higher than the mean of group S, <InlineMath math="27" />. Glucose raises the score here too. Statement III is wrong.
-- IV: <InlineMath math="\text{P}-\text{R} = 7" /> for students who drink glucose and <InlineMath math="\text{Q}-\text{S} = 7" /> for students who drink sweetener. Statement IV is correct.
+**Inside each pair glucose adds <InlineMath math="4" /> marks, while being told glucose adds <InlineMath math="7" /> to either drink**.
 
-So statements I and IV are correct, and the results do support the hypothesis: glucose raises the mean score by <InlineMath math="4" /> marks whatever the students believe.
+## Testing each statement
 
-# Why the other options are wrong
+- **I is correct**. Glucose adds <InlineMath math="4" /> marks, and half the <InlineMath math="11" /> mark gap between P and S is <InlineMath math="5.5" />.
+- II is wrong. P and S differ in the drink and in what they are told, and <InlineMath math="7" /> of the <InlineMath math="11" /> marks come from the belief.
+- III is wrong. Group R has only <InlineMath math="8" /> students, and its mean of <InlineMath math="31" /> is higher than the <InlineMath math="27" /> of group S.
+- IV is correct. Being told glucose adds <InlineMath math="7" /> marks to students who drink glucose and to those who drink sweetener.
 
-- II and IV only takes groups P and S as a fair test because both were told the truth, and so gives all <InlineMath math="11" /> marks to glucose. **Being told glucose is a second variable that also differs between P and S**.
-- I only finds the effect of being told glucose from groups P and Q, which gives <InlineMath math="4" />. **P and Q are told the same thing and differ only in the drink**, so that gap is the glucose effect.
-- I, III and IV only compares the totals of groups R and S, <InlineMath math="248" /> against <InlineMath math="270" />, **without dividing by the different numbers of students**.
+## Answers that slip
+
+- II and IV only gives all <InlineMath math="11" /> marks to glucose, though **being told glucose also differs between P and S**.
+- I only reads the gap between P and Q as the effect of belief, though P and Q are told the same thing and differ only in the drink.
+- I, III and IV only compares the totals of R and S, though the groups have different numbers of students.
+
+# Answer
+
+**Statements I and IV are correct**, because glucose raises the mean by <InlineMath math="4" /> marks and the belief adds <InlineMath math="7" /> marks to either drink.
