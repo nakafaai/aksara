@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "Compton Effect and X Rays",
+  description:
+    "Give photons momentum, calculate the Compton shift for scattered X rays, and explain how an X ray tube produces its spectrum and minimum wavelength.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Quantum Physics",
+};
+
+## Photons Carry Momentum
+
+A photon has no mass, yet it carries **momentum**. The momentum depends on the wavelength:
+
+<BlockMath math="p = \frac{h}{\lambda}" />
+
+A single photon of visible light carries a tiny momentum, about <InlineMath math="10^{-27}\text{ kg m s}^{-1}" />. Large numbers of photons still push measurably, and **solar sails** on spacecraft use the pressure of sunlight to accelerate slowly without fuel. The same radiation pressure helps push the tails of comets away from the Sun.
+
+## The Compton Effect
+
+In <InlineMath math="1923" />, Arthur Compton fired X rays at a graphite block and measured the scattered rays. They had a **longer wavelength** than the incoming rays, and the change grew with the scattering angle. A wave model cannot explain such a shift, and Compton received the Nobel Prize in <InlineMath math="1927" /> for his particle explanation.
+
+### Photon Meets Electron
+
+Compton treated each X ray photon as a particle that collides with a free electron, like two billiard balls. The electron recoils and takes some energy and momentum, so the scattered photon has **less energy** and therefore a longer wavelength:
+
+<BlockMath math="\Delta\lambda = \frac{h}{m_e c}\left(1 - \cos\theta\right)" />
+
+The constant <InlineMath math="h/m_e c" /> equals <InlineMath math="2.43\text{ pm}" />, the Compton wavelength of the electron.
+
+### Shift with Angle
+
+The graph below shows the shift for every scattering angle. Move the marker to compare small and large angles.
+
+<MathVisual
+  title={<>Compton Shift against Scattering Angle</>}
+  description={
+    <>
+      Wavelength shift in picometres for an X ray photon scattered by a free
+      electron through an angle <InlineMath math="\theta" /> in degrees.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 185 }, y: { min: 0, max: 5.3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 180, value: 90, step: 5, label: "a" },
+    ],
+    objects: [
+      { id: "shift", kind: "function", appearance: "primary", formula: "2.43*(1 - cos(x*pi/180))", domain: { min: 0, max: 180 } },
+      { id: "now", kind: "marker", x: "a", y: "2.43*(1 - cos(a*pi/180))", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "compton", formula: "2.43*(1 - cos(a*pi/180))" },
+    ],
+  }}
+  labels={{
+    a: <>Scattering angle <InlineMath math="\theta" /> in degrees</>,
+    compton: <>Wavelength shift in pm</>,
+  }}
+/>
+
+At <InlineMath math="90^\circ" /> the shift is <InlineMath math="2.43\text{ pm}" />, and at <InlineMath math="180^\circ" /> it reaches its **maximum** of <InlineMath math="4.86\text{ pm}" />. The shift is only noticeable for X rays and gamma rays, whose wavelengths are just a few picometres.
+
+> The Compton effect shows that photons behave like particles with both energy and momentum.
+
+## Producing X Rays
+
+An **X ray tube** accelerates electrons through a high voltage and fires them at a metal target such as tungsten. As the electrons slow down suddenly in the target, they emit X rays with a **continuous spectrum**. Electrons that knock out inner electrons of the target atoms also produce sharp characteristic lines.
+
+About ninety nine percent of the electron energy becomes heat, so the target must be cooled and often rotates.
+
+The shortest wavelength comes from an electron that gives all its kinetic energy to one photon:
+
+<BlockMath math="\lambda_{\text{min}} = \frac{hc}{eV}" />
+
+A tube at <InlineMath math="25\text{ kV}" /> gives a minimum wavelength of about <InlineMath math="50\text{ pm}" />. Raising the voltage shortens it further and makes the X rays more penetrating.
+
+## Using X Rays Safely
+
+Wilhelm Röntgen discovered X rays in <InlineMath math="1895" />, and within months doctors used them to find bullets and broken bones.
+
+X rays pass easily through soft tissue but are absorbed by bone, so they produce shadow images of the skeleton. **CT scanners** combine many images into slices, and crystallographers use X ray diffraction to map atoms in crystals and proteins. X rays ionise cells, so radiographers keep doses low and stand behind lead screens.

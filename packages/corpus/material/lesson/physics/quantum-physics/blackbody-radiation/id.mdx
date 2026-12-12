@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Radiasi Benda Hitam dan Kuanta Planck",
+  description:
+    "Lihat cara benda panas berpijar, pakai hukum pergeseran Wien untuk panjang gelombang puncak, dan ikuti cara kuanta Planck mengatasi bencana ultraungu.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Kuantum",
+};
+
+## Benda Panas Berpijar
+
+Panaskan batang besi di tungku, maka cahayanya berubah dari merah redup menjadi jingga terang lalu putih. Setiap benda memancarkan gelombang elektromagnetik, dan makin panas benda itu, makin banyak radiasinya serta makin **pendek** panjang gelombang yang diutamakannya. Tubuh manusia yang hangat juga berpijar, tetapi hanya dalam inframerah. Pandai besi menilai suhu besi dari warna pijarnya, jauh sebelum termometer suhu tinggi ditemukan.
+
+Astronom memakai warna ini untuk mengukur suhu bintang. Bintang merah lebih dingin, sedangkan bintang putih kebiruan lebih panas.
+
+## Benda Hitam Ideal
+
+Fisikawan mempelajari pijaran ini dengan **benda hitam** ideal, yaitu benda yang menyerap semua panjang gelombang yang mengenainya. Lubang kecil pada oven berongga sangat mendekati benda hitam. Cahaya yang masuk ke lubang memantul di dalam sampai terserap, sehingga radiasi yang keluar dari lubang hanya bergantung pada **suhu oven**, bukan pada bahannya.
+
+Jelaga dan beludru hitam menyerap hampir semua cahaya, sehingga keduanya mendekati benda hitam ideal. Permukaan Matahari dan bintang juga berperilaku hampir seperti benda hitam, sehingga spektrumnya mengikuti kurva yang sama.
+
+> Benda hitam adalah penyerap sempurna, dan karena itu juga menjadi pemancar paling efektif pada setiap suhu.
+
+## Hukum Pergeseran Wien
+
+Spektrum benda hitam memiliki puncak, dan puncak itu bergeser ke panjang gelombang lebih pendek saat suhu naik. **Hukum pergeseran Wien** memberikan panjang gelombang puncaknya:
+
+<BlockMath math="\lambda_{\text{maks}}T = 2{,}90 \times 10^{-3}\text{ m K}" />
+
+Permukaan Matahari, sekitar <InlineMath math="5800\text{ K}" />, memuncak di dekat <InlineMath math="500\text{ nm}" /> dalam rentang cahaya tampak. Tubuh manusia, sekitar <InlineMath math="310\text{ K}" />, memuncak di dekat <InlineMath math="9{,}4\,\mu\text{m}" /> dalam inframerah, sehingga kamera termal dapat melihat orang dalam gelap. Bintang yang spektrumnya memuncak di <InlineMath math="290\text{ nm}" /> memiliki suhu permukaan sekitar <InlineMath math="10{.}000\text{ K}" />.
+
+## Krisis Fisika Klasik
+
+Fisika gelombang klasik menganggap radiasi di dalam oven sebagai gelombang dengan **semua frekuensi yang mungkin**, masing-masing berbagi energi termal secara merata. Makin banyak frekuensi yang dihitung model itu, makin besar energi yang diramalkannya. Fisikawan pada akhir abad kesembilan belas yakin teori ini lengkap, sehingga kegagalannya sangat mengejutkan.
+
+### Bencana Ultraungu
+
+Ramalan klasik yang disebut hukum Rayleigh-Jeans berarti benda hangat apa pun seharusnya memancarkan **energi tak terhingga** dalam ultraungu. Oven sungguhan sama sekali tidak begitu, dan spektrumnya kembali turun ke nol pada panjang gelombang pendek. Fisikawan menamai kegagalan ini **bencana ultraungu**, karena masalahnya paling parah pada frekuensi tinggi.
+
+### Kuanta Energi Planck
+
+Pada tahun <InlineMath math="1900" />, Max Planck mengusulkan bahwa dinding oven bertukar energi hanya dalam **paket diskret** atau kuanta. Getaran berfrekuensi <InlineMath math="f" /> hanya dapat menyimpan kelipatan bulat dari satu kuantum:
+
+<BlockMath math="E = nhf, \qquad n = 1, 2, 3, \ldots" />
+
+Di sini <InlineMath math="h" /> adalah **tetapan Planck**, <InlineMath math="6{,}63 \times 10^{-34}\text{ J s}" />. Bandingkan kurva terkuantisasi dengan kurva klasik yang melonjak di lab berikut.
+
+<PlanckBlackbodyLab
+  title={<>Spektrum Benda Hitam Planck melawan Teori Klasik</>}
+  description={
+    <>
+      Ganti antara kurva kuantum Planck dan ramalan klasik Rayleigh-Jeans sambil
+      menaikkan suhu rongga dari merah redup hingga putih pijar.
+    </>
+  }
+  models={["planck", "classical"]}
+  temperature={{ min: 2000, max: 8000, value: 5800 }}
+  labels={{
+    model: "Model radiasi",
+    models: {
+      planck: "Kuantum Planck",
+      classical: "Gelombang klasik",
+    },
+    temperature: "Suhu rongga",
+    spectrum: <>Pita dominan</>,
+    peakWavelength: <>Panjang gelombang puncak</>,
+    photonEnergy: <>Energi foton puncak</>,
+    parts: {
+      cavity: "Rongga panas",
+      planckCurve: "Kurva Planck",
+      classicalCurve: "Kurva klasik",
+      visibleBand: "Pita tampak",
+      peakMarker: "Puncak Wien",
+    },
+    view: "Rongga benda hitam 3D bersama kurva radiasi kuantum Planck dan klasik Rayleigh-Jeans",
+  }}
+/>
+
+Kurva terkuantisasi kembali turun pada panjang gelombang pendek, karena satu kuantum berfrekuensi tinggi membutuhkan **energi terlalu besar** untuk tereksitasi secara termal. Kurva ini cocok dengan spektrum bintang dan tungku pada setiap suhu, dan dari sinilah fisika kuantum lahir. Planck awalnya menganggap kuanta hanya trik matematika, dan baru kemudian Einstein menunjukkan bahwa kuanta itu nyata.

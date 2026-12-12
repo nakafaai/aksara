@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Foton dan Spektrum Garis",
+  description:
+    "Hitung energi foton dari frekuensi dan panjang gelombang, pakai elektronvolt, hitung foton dari laser, dan jelaskan spektrum garis dengan tingkat energi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Fisika Kuantum",
+};
+
+## Cahaya dalam Paket
+
+Planck hanya mengkuantisasi dinding oven. Pada tahun <InlineMath math="1905" />, Einstein melangkah lebih jauh dan mengusulkan bahwa cahaya sendiri merambat dalam paket diskret yang disebut **foton**. Setiap foton membawa energi yang ditentukan oleh frekuensinya <InlineMath math="f" />, atau berbanding terbalik dengan panjang gelombangnya <InlineMath math="\lambda" />:
+
+<BlockMath math="E = hf = \frac{hc}{\lambda}" />
+
+Di sini <InlineMath math="h" /> adalah tetapan Planck dan <InlineMath math="c" /> kelajuan cahaya, <InlineMath math="3{,}00 \times 10^8\text{ m/s}" />. Foton **tidak bermassa dan tidak bermuatan**, dan selalu bergerak dengan kelajuan cahaya. Banyak fisikawan saat itu menolak gagasan ini, karena interferensi sudah membuktikan bahwa cahaya adalah gelombang. Gagasan ini tetap menjelaskan hasil yang tidak dapat dijelaskan gelombang, seperti yang akan ditunjukkan efek fotolistrik.
+
+## Energi di Sepanjang Spektrum
+
+Panjang gelombang yang lebih pendek membawa energi lebih besar per foton. Cahaya ungu membawa hampir dua kali energi per foton cahaya merah, dan foton sinar X membawa ribuan kali lebih banyak. Energi foton sangat kecil, sehingga fisikawan sering memakai **elektronvolt**, dengan satu elektronvolt sama dengan <InlineMath math="1{,}60 \times 10^{-19}\text{ J}" />.
+
+Energi per foton menentukan apa yang dapat dilakukan cahaya pada materi. Foton radio terlalu lemah untuk memutus ikatan kimia, sedangkan foton ultraungu dapat merusak sel kulit, karena itu tabir surya penting saat hari cerah.
+
+Geser panjang gelombang di bawah untuk membaca energi foton dalam elektronvolt.
+
+<MathVisual
+  title={<>Energi Foton terhadap Panjang Gelombang</>}
+  description={
+    <>
+      Energi foton dalam <InlineMath math="\text{eV}" /> pada rentang tampak dan
+      ultraviolet dekat, memberi <InlineMath math="2{,}49\text{ eV}" /> bagi
+      cahaya hijau <InlineMath math="500\text{ nm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 300, max: 800 }, y: { min: 0, max: 5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "w", min: 300, max: 800, value: 500, step: 10, label: "w" },
+    ],
+    objects: [
+      { id: "photon", kind: "function", appearance: "primary", formula: "6.63*3*100/(1.6*x)", domain: { min: 300, max: 800 } },
+      { id: "now", kind: "marker", x: "w", y: "6.63*3*100/(1.6*w)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "energy", formula: "6.63*3*100/(1.6*w)" },
+    ],
+  }}
+  labels={{
+    w: <>Panjang gelombang <InlineMath math="\lambda" /> (<InlineMath math="\text{nm}" />)</>,
+    energy: <>Energi foton (<InlineMath math="\text{eV}" />)</>,
+  }}
+/>
+
+Cahaya hijau <InlineMath math="500\text{ nm}" /> membawa sekitar <InlineMath math="2{,}5\text{ eV}" /> per foton. Kurvanya **turun terus** seiring panjang gelombang, karena energi berbanding terbalik dengan panjang gelombang.
+
+## Menghitung Foton
+
+Berkas cahaya membawa foton dalam jumlah sangat besar. Dayanya sama dengan energi satu foton dikali jumlah foton per sekon. Laser penunjuk <InlineMath math="1{,}0\text{ mW}" /> yang memancarkan cahaya merah <InlineMath math="650\text{ nm}" /> mengirim:
+
+<MathContainer>
+<BlockMath math="E = \frac{(6{,}63 \times 10^{-34})(3{,}00 \times 10^8)}{6{,}50 \times 10^{-7}} = 3{,}06 \times 10^{-19}\text{ J}" />
+<BlockMath math="N = \frac{1{,}0 \times 10^{-3}}{3{,}06 \times 10^{-19}} = 3{,}27 \times 10^{15}\text{ foton per sekon}" />
+</MathContainer>
+
+Begitu banyak foton tiba setiap sekon sehingga cahaya **tampak kontinu** bagi mata kita, walaupun tersusun dari paket-paket terpisah. Mata yang sudah terbiasa dengan gelap bahkan dapat menanggapi beberapa foton saja.
+
+## Atom dan Spektrum Garis
+
+Cahaya dari zat padat panas memberi **spektrum kontinu**, tetapi cahaya dari gas yang berpijar hanya memberi beberapa garis terang. Setiap unsur memiliki pola garis sendiri, semacam sidik jari yang dipakai astronom untuk mengetahui penyusun bintang jauh. Garis serapan gelap muncul ketika gas yang lebih dingin menyerap panjang gelombang yang sama dari cahaya yang melewatinya.
+
+### Tingkat Energi
+
+Elektron dalam atom hanya dapat memiliki **energi tertentu**, yang disebut tingkat energi. Pada hidrogen, tingkatnya <InlineMath math="E_n = -13{,}6/n^2" /> elektronvolt. Elektron dapat naik satu tingkat dengan menyerap energi yang tepat, lalu turun kembali dengan memancarkannya. Tingkat terendah disebut keadaan dasar, dan elektron di sana membutuhkan <InlineMath math="13{,}6\text{ eV}" /> untuk lepas sepenuhnya.
+
+### Garis Pancaran
+
+Saat elektron turun dari satu tingkat ke tingkat yang lebih rendah, elektron memancarkan **satu foton** yang energinya sama dengan selisih kedua tingkat:
+
+<BlockMath math="hf = E_{\text{atas}} - E_{\text{bawah}}" />
+
+Pada hidrogen, turun dari tingkat 3 ke tingkat 2 melepaskan <InlineMath math="1{,}89\text{ eV}" />, yang menghasilkan garis merah pada <InlineMath math="656\text{ nm}" />. Karena selisihnya tetap, garis muncul pada **panjang gelombang yang pasti**, bukan sebagai pita kabur yang kontinu.
+
+> Spektrum garis menjadi bukti langsung bahwa cahaya maupun energi atom datang dalam jumlah tertentu.

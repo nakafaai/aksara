@@ -11,23 +11,29 @@ const lesson: LessonModule = {
     de: "quantenphysik",
     ms: "fizik-kuantum",
   },
-  sections: ["photoelectric-effect"],
+  sections: [
+    "blackbody-radiation",
+    "photons",
+    "photoelectric-emission",
+    "compton-x-rays",
+    "matter-waves",
+  ],
   slug: "quantum-physics",
   translations: {
     en: {
-      description: "Work out photon energies and the photoelectric effect.",
+      description: "Work out photons, photoemission and matter waves.",
       title: "Quantum Physics",
     },
     id: {
-      description: "Hitung energi foton dan jelaskan efek fotolistrik.",
+      description: "Hitung foton, efek fotolistrik, dan gelombang materi.",
       title: "Fisika Kuantum",
     },
     de: {
-      description: "Berechne Photonenenergien und erklär den Photoeffekt.",
+      description: "Berechne Photonen, Photoeffekt und Materiewellen.",
       title: "Quantenphysik",
     },
     ms: {
-      description: "Kira tenaga foton dan terangkan kesan fotoelektrik.",
+      description: "Kira foton, kesan fotoelektrik dan gelombang jirim.",
       title: "Fizik Kuantum",
     },
   },

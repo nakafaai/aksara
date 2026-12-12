@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Der Photoeffekt",
+  description:
+    "Erkläre Grenzfrequenz und Intensität beim Photoeffekt, wende die Einstein Gleichung mit der Austrittsarbeit an und bestimme die Gegenspannung.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Quantenphysik",
+};
+
+## Licht löst Elektronen
+
+Fällt geeignetes Licht auf eine saubere Metallplatte in einer Vakuumröhre, treten Elektronen aus der Oberfläche aus. Das ist der **photoelektrische Effekt**, und die austretenden Elektronen heißen **Photoelektronen**. Ein kleiner Strom fließt dann durch die Röhre zu einer Auffangelektrode.
+
+Heinrich Hertz bemerkte den Effekt im Jahr <InlineMath math="1887" />, als ultraviolettes Licht Funken über eine Lücke springen ließ. Auch eine negativ geladene Metallplatte verliert ihre Ladung schneller, wenn ultraviolettes Licht auf sie fällt.
+
+## Rätsel für die Wellentheorie
+
+Wäre Licht nur eine Welle, müsste helleres Licht jeder Farbe den Elektronen irgendwann genug Energie zum Austreten geben. Experimente zeigten aber **drei Ergebnisse**, die das Wellenmodell nicht erklären konnte. Jedes davon spricht dafür, dass Licht in einzelnen Paketen ankommt und nicht als gleichmäßige Welle.
+
+### Grenzfrequenz
+
+Jedes Metall hat eine **Grenzfrequenz** <InlineMath math="f_0" />. Darunter tritt kein Elektron aus, egal wie hell das Licht ist. Helles rotes Licht löst aus Zink keine Elektronen, schwaches ultraviolettes Licht dagegen sofort.
+
+### Intensität und Tempo
+
+Oberhalb der Grenze löst helleres Licht **mehr Elektronen** aus, aber keine schnelleren. Die maximale kinetische Energie der Elektronen hängt nur von der Frequenz ab. Die Emission beginnt außerdem sofort, ohne Wartezeit, in der sich Energie sammeln müsste.
+
+> Die Frequenz legt die Energie jedes Photons fest, die Intensität nur die Zahl der Photonen pro Sekunde.
+
+Prüfe diese Regel unten. Schiebe die Wellenlänge über die Grenze des Metalls und ändere dann die Intensität.
+
+<PhotoelectricLab
+  title={<>Photoemission an einer Metallplatte</>}
+  description={
+    <>
+      Licht trifft auf eine Platte mit Austrittsarbeit{" "}
+      <InlineMath math="2{,}3\text{ eV}" />. Vergleiche violettes Licht bei{" "}
+      <InlineMath math="400\text{ nm}" /> mit orangem Licht bei{" "}
+      <InlineMath math="600\text{ nm}" /> bei verschiedener Intensität.
+    </>
+  }
+  labels={{
+    energy: <>Photonenenergie</>,
+    intensity: <>Lichtintensität</>,
+    intensityName: "Intensität",
+    kinetic: <>Maximale kinetische Energie</>,
+    none: <>Keine Elektronen ausgelöst</>,
+    viewLabel: "Evakuierte Photozelle mit Licht auf einer Metallkathode und austretenden Photoelektronen",
+    wavelength: <>Wellenlänge</>,
+    wavelengthName: "Wellenlänge",
+  }}
+  charge={1.6e-19}
+  lightSpeed={3e8}
+  planck={6.63e-34}
+  wavelength={400}
+  workFunction={2.3}
+/>
+
+Bei <InlineMath math="400\text{ nm}" /> trägt jedes Photon <InlineMath math="3{,}1\text{ eV}" />, mehr als die nötigen <InlineMath math="2{,}3\text{ eV}" />. Bei <InlineMath math="600\text{ nm}" /> trägt jedes Photon nur <InlineMath math="2{,}1\text{ eV}" />, deshalb **tritt kein Elektron aus**, egal wie hell das Licht ist.
+
+## Einsteins Gleichung
+
+Einstein erklärte den Effekt mit der Energieerhaltung für **ein Photon**, das von **einem Elektron** absorbiert wird. Ein Teil der Photonenenergie bezahlt die **Austrittsarbeit** <InlineMath math="W" />, die kleinste Energie, um das Metall zu verlassen. Der Rest wird zur maximalen kinetischen Energie des Elektrons. Für diese Erklärung erhielt Einstein im Jahr <InlineMath math="1921" /> den Nobelpreis:
+
+<BlockMath math="hf = W + K_{\text{max}}" />
+
+An der Grenze ist die kinetische Energie null, also gilt <InlineMath math="W = hf_0" />. Ändere unten Frequenz und Austrittsarbeit und sieh dir die Gerade an, die die Achse bei <InlineMath math="f_0" /> schneidet.
+
+<MathVisual
+  title={<>Kinetische Energie der Photoelektronen über Frequenz</>}
+  description={
+    <>
+      Maximale kinetische Energie in <InlineMath math="\text{eV}" /> gegen die
+      Lichtfrequenz in Einheiten von <InlineMath math="10^{14}\text{ Hz}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 16 }, y: { min: -5, max: 5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "f", min: 0, max: 16, value: 7.5, step: 0.1, label: "f" },
+      { name: "w", min: 1.5, max: 5, value: 2.28, step: 0.01, label: "w" },
+    ],
+    objects: [
+      { id: "line", kind: "function", appearance: "primary", formula: "0.414x - w", domain: { min: 0, max: 16 } },
+      { id: "now", kind: "marker", x: "f", y: "0.414f - w", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "kinetic", formula: "0.414f - w" },
+      { key: "threshold", formula: "w/0.414" },
+    ],
+  }}
+  labels={{
+    f: <>Frequenz <InlineMath math="f" /> (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+    w: <>Austrittsarbeit <InlineMath math="W" /> (<InlineMath math="\text{eV}" />)</>,
+    kinetic: <>Kinetische Energie (<InlineMath math="\text{eV}" />)</>,
+    threshold: <>Grenzfrequenz (<InlineMath math="10^{14}\text{ Hz}" />)</>,
+  }}
+/>
+
+Die **Steigung der Geraden** ist für jedes Metall das Plancksche Wirkungsquantum, während der Achsenabschnitt vom Metall abhängt. Metalle mit kleiner Austrittsarbeit wie Cäsium setzen schon unter sichtbarem Licht Elektronen frei. Oberhalb der Grenze verdoppelt doppelte Intensität den Strom, aber <InlineMath math="K_{\text{max}}" /> bleibt gleich.
+
+## Die Gegenspannung
+
+Die kinetische Energie der schnellsten Photoelektronen lässt sich mit einer Gegenspannung messen. Die Spannung, die sie gerade noch stoppt, heißt **Gegenspannung** <InlineMath math="U_0" />:
+
+<BlockMath math="eU_0 = K_{\text{max}}" />
+
+Für Licht mit <InlineMath math="400\text{ nm}" /> auf einem Metall mit <InlineMath math="2{,}3\text{ eV}" /> Austrittsarbeit treten die Elektronen mit bis zu <InlineMath math="0{,}8\text{ eV}" /> aus, also stoppt eine Gegenspannung von <InlineMath math="0{,}8\text{ V}" /> den Strom. Andere Elektronen sind langsamer, weil sie im Metall schon Energie verlieren, bevor sie die Oberfläche erreichen.
+
+Trägst du die Gegenspannung für mehrere Farben gegen die Frequenz auf, erhältst du eine Gerade mit der Steigung <InlineMath math="h/e" />, ein klassischer Weg, das Plancksche Wirkungsquantum zu messen.
+
+## Photoelektrische Geräte
+
+Der Effekt kommt überall dort zum Einsatz, wo Licht zu einem elektrischen Signal werden soll. **Solarzellen** wandeln Sonnenlicht in Strom um, Kamerasensoren nehmen Bilder Pixel für Pixel auf, und Lichtsensoren schalten in der Dämmerung Straßenlampen ein oder öffnen automatische Türen. Photomultiplier weisen einzelne Photonen in medizinischen Scannern und in Experimenten der Teilchenphysik nach.
+
+In einer Solarzelle muss jedes Photon mehr Energie tragen als die Bandlücke des Halbleiters. Photonen unterhalb dieser Energie liefern nur Wärme, und das ist ein Grund, warum Solarzellen nur einen Teil des Sonnenlichts in Strom umwandeln.
