@@ -1,6 +1,24 @@
-# Zwischen den Gruppen P und S ändern sich zwei Dinge, also zerlegst du den Abstand mit Gruppen, die sich nur in einem Ding unterscheiden
+# Gegeben
 
-Gruppen verschiedener Größe kannst du nicht über ihre Summen vergleichen, also rechnest du zuerst jede Summe in eine **mittlere Punktzahl pro Person** um:
+- Vierzig Lernende trinken entweder Glukose oder einen zuckerfreien Süßstoff, der gleich aussieht und schmeckt, und **zwei der vier Gruppen wird das falsche Getränk genannt**.
+- Gruppe P hört Glukose und trinkt Glukose, mit <InlineMath math="12" /> Lernenden und zusammen <InlineMath math="456" /> Punkten.
+- Gruppe Q hört Glukose, trinkt aber Süßstoff, mit <InlineMath math="10" /> Lernenden und zusammen <InlineMath math="340" /> Punkten.
+- Gruppe R hört Süßstoff, trinkt aber Glukose, mit <InlineMath math="8" /> Lernenden und zusammen <InlineMath math="248" /> Punkten.
+- Gruppe S hört Süßstoff und trinkt Süßstoff, mit <InlineMath math="10" /> Lernenden und zusammen <InlineMath math="270" /> Punkten.
+
+# Gesucht
+
+Welche Aussagen über die Wirkung von Glukose und über die Wirkung der Ansage Glukose auf das Testergebnis stimmen.
+
+# Lösung
+
+Ein Kuchen, der besser schmeckt, verdankt das vielleicht dem Zucker oder dem Hinweis, er sei selbst gebacken. **Um zu wissen, was geholfen hat, ändere eines und halte das andere fest**. Dieser Versuch liefert für jeden Faktor zwei solche Paare.
+
+> Vergleiche Mittelwerte statt Summen, und nur zwischen Gruppen, die sich in einem Punkt unterscheiden.
+
+## Der Mittelwert jeder Gruppe
+
+Die Gruppen sind unterschiedlich groß, also **rechne jede Summe zuerst in einen Mittelwert pro Person um**:
 
 <BlockMath math="\begin{aligned}
 \text{P}: \quad \tfrac{456}{12} &= 38\\
@@ -9,7 +27,9 @@ Gruppen verschiedener Größe kannst du nicht über ihre Summen vergleichen, als
 \text{S}: \quad \tfrac{270}{10} &= 27
 \end{aligned}" />
 
-In diesem Versuch sind zwei Variablen vermischt: was die Schülerinnen und Schüler **tatsächlich trinken** und was ihnen **gesagt wird**. Um die Wirkung der einen zu sehen, hältst du die andere fest.
+## Die beiden Wirkungen trennen
+
+Paare Gruppen mit derselben Ansage, um das Getränk zu sehen, und **Gruppen mit demselben Getränk, um die Erwartung zu sehen**:
 
 <BlockMath math="\begin{aligned}
 \text{Glucose, Ansage Glucose}: \quad \text{P}-\text{Q} &= 38-34 = 4\\
@@ -18,6 +38,8 @@ In diesem Versuch sind zwei Variablen vermischt: was die Schülerinnen und Schü
 \text{Ansage Glucose, Getränk Süßstoff}: \quad \text{Q}-\text{S} &= 34-27 = 7\\
 \text{P}-\text{S} &= 38-27 = 11 = 4+7
 \end{aligned}" />
+
+Das Balkendiagramm unten stellt die vier Mittelwerte nebeneinander, geordnet nach der Ansage. Vergleiche die Balken innerhalb jedes Paares.
 
 <Chart
   title={<>Mittlere Punktzahl im Gedächtnistest je Gruppe</>}
@@ -31,15 +53,21 @@ In diesem Versuch sind zwei Variablen vermischt: was die Schülerinnen und Schü
   description={<>Wer Glucose angesagt bekommt, erreicht <InlineMath math="38" /> nach Glucose und <InlineMath math="34" /> nach Süßstoff. Wer Süßstoff angesagt bekommt, erreicht <InlineMath math="31" /> nach Glucose und <InlineMath math="27" /> nach Süßstoff. In jedem Paar bringt Glucose <InlineMath math="4" /> Punkte, und die Ansage Glucose bringt bei beiden Getränken <InlineMath math="7" /> Punkte.</>}
 />
 
-- I: Glucose bringt in beiden Paaren <InlineMath math="4" /> Punkte. Der Abstand zwischen P und S beträgt <InlineMath math="11" /> Punkte, die Hälfte davon <InlineMath math="5{,}5" />, also ist <InlineMath math="4" /> weniger als die Hälfte. Aussage I stimmt.
-- II: Gruppe P trinkt Glucose **und** bekommt Glucose angesagt, Gruppe S trinkt Süßstoff **und** bekommt Süßstoff angesagt. Zwei Variablen ändern sich gleichzeitig, und <InlineMath math="7" /> der <InlineMath math="11" /> Punkte stammen aus der Ansage. Aussage II ist falsch.
-- III: Gruppe R hat nur <InlineMath math="8" /> Personen, darum ist ihre Summe klein. Ihr Mittelwert <InlineMath math="31" /> liegt über dem Mittelwert von Gruppe S, <InlineMath math="27" />. Auch hier hebt Glucose die Punktzahl. Aussage III ist falsch.
-- IV: <InlineMath math="\text{P}-\text{R} = 7" /> bei Glucose im Becher und <InlineMath math="\text{Q}-\text{S} = 7" /> bei Süßstoff im Becher. Aussage IV stimmt.
+**In jedem Paar bringt Glukose <InlineMath math="4" /> Punkte, die Ansage Glukose dagegen <InlineMath math="7" /> Punkte bei beiden Getränken**.
 
-Richtig sind also die Aussagen I und IV, und die Ergebnisse stützen die Hypothese tatsächlich: Glucose hebt die mittlere Punktzahl um <InlineMath math="4" /> Punkte, egal was die Personen glauben.
+## Die Aussagen prüfen
 
-# Warum die anderen Antworten falsch sind
+- **I stimmt**. Glukose bringt <InlineMath math="4" /> Punkte, und die Hälfte des Abstands von <InlineMath math="11" /> Punkten zwischen P und S ist <InlineMath math="5{,}5" />.
+- II stimmt nicht. P und S unterscheiden sich im Getränk und in der Ansage, und <InlineMath math="7" /> der <InlineMath math="11" /> Punkte stammen aus der Erwartung.
+- III stimmt nicht. Gruppe R hat nur <InlineMath math="8" /> Personen, und ihr Mittelwert von <InlineMath math="31" /> liegt über den <InlineMath math="27" /> der Gruppe S.
+- IV stimmt. Die Ansage Glukose bringt <InlineMath math="7" /> Punkte, ob die Lernenden Glukose oder Süßstoff trinken.
 
-- Nur II und IV hält P und S für einen fairen Vergleich, weil beiden die Wahrheit gesagt wurde, und schreibt alle <InlineMath math="11" /> Punkte der Glucose zu. **Die Ansage ist eine zweite Variable, die sich zwischen P und S ebenfalls unterscheidet**.
-- Nur I bestimmt die Wirkung der Ansage aus den Gruppen P und Q und erhält <InlineMath math="4" />. **P und Q bekommen dasselbe angesagt und unterscheiden sich nur im Getränk**, also ist dieser Abstand die Wirkung der Glucose.
-- Nur I, III und IV vergleicht die Summen der Gruppen R und S, <InlineMath math="248" /> gegen <InlineMath math="270" />, **ohne durch die unterschiedlichen Gruppengrößen zu teilen**.
+## Antworten mit Fehlern
+
+- Nur II und IV schreibt alle <InlineMath math="11" /> Punkte der Glukose zu, doch **auch die Ansage unterscheidet sich zwischen P und S**.
+- Nur I liest den Abstand zwischen P und Q als Wirkung der Erwartung, obwohl P und Q dieselbe Ansage hören und sich nur im Getränk unterscheiden.
+- Nur I, III und IV vergleicht die Summen von R und S, obwohl die Gruppen verschieden groß sind.
+
+# Antwort
+
+**Die Aussagen I und IV stimmen**, denn Glukose hebt den Mittelwert um <InlineMath math="4" /> Punkte, und die Erwartung bringt bei beiden Getränken <InlineMath math="7" /> Punkte.
