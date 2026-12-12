@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Rumus Kimia dan Stoikiometri Reaksi",
+  description:
+    "Tentukan rumus empiris dan rumus molekul, pakai perbandingan mol dari persamaan setara untuk menghitung massa dan volume gas, serta cari pereaksi pembatas dan rendemen.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Konsep Mol, Rumus Kimia, dan Persamaan Reaksi",
+};
+
+## Rumus Empiris dan Molekul
+
+**Rumus empiris** menyatakan perbandingan bilangan bulat paling sederhana dari atom tiap unsur dalam senyawa, sedangkan **rumus molekul** menyatakan jumlah atom sebenarnya dalam satu molekul. Glukosa punya rumus molekul <InlineMath math="\mathrm{C_6H_{12}O_6}" /> dan rumus empiris <InlineMath math="\mathrm{CH_2O}" />.
+
+Untuk menentukan rumus empiris dari data percobaan, ubah massa setiap unsur ke mol lalu bagi dengan nilai mol terkecil. Dalam percobaan cawan porselen klasik, <InlineMath math="2{,}4\ \text{g}" /> pita magnesium dibakar di udara hingga membentuk <InlineMath math="4{,}0\ \text{g}" /> magnesium oksida. Mengurangkan massa pita menunjukkan ada <InlineMath math="1{,}6\ \text{g}" /> oksigen yang bergabung dengan magnesium:
+
+| Unsur | Magnesium | Oksigen |
+| :--- | :--- | :--- |
+| Massa (g) | <InlineMath math="2{,}4" /> | <InlineMath math="1{,}6" /> |
+| Jumlah mol | <InlineMath math="2{,}4 : 24 = 0{,}10" /> | <InlineMath math="1{,}6 : 16 = 0{,}10" /> |
+| Perbandingan paling sederhana | <InlineMath math="1" /> | <InlineMath math="1" /> |
+
+Perbandingan satu banding satu memberi rumus empiris <InlineMath math="\mathrm{MgO}" />. Dengan massa rumus <InlineMath math="40" />, mengalikan <InlineMath math="0{,}10\ \text{mol}" /> dengan <InlineMath math="40" /> mengembalikan tepat <InlineMath math="4{,}0\ \text{g}" /> oksida yang ditimbang.
+
+Tabel yang sama berlaku untuk data persen massa. Misalkan suatu senyawa mengandung <InlineMath math="40{,}0\%" /> karbon, <InlineMath math="6{,}7\%" /> hidrogen, dan <InlineMath math="53{,}3\%" /> oksigen menurut massa, dengan massa molekul relatif <InlineMath math="180" />. Anggap sampel bermassa <InlineMath math="100\ \text{g}" /> supaya tiap persen langsung menjadi gram:
+
+| Unsur | C | H | O |
+| :--- | :--- | :--- | :--- |
+| Jumlah mol | <InlineMath math="40{,}0 : 12 = 3{,}33" /> | <InlineMath math="6{,}7 : 1 = 6{,}7" /> | <InlineMath math="53{,}3 : 16 = 3{,}33" /> |
+| Perbandingan paling sederhana | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="1" /> |
+
+Hasilnya adalah rumus empiris <InlineMath math="\mathrm{CH_2O}" /> dengan massa satuan <InlineMath math="30" />. Membagi massa molekul dengan massa satuan empiris memberi faktor pengalinya:
+
+<BlockMath math="\frac{180}{30} = 6" />
+
+Mengalikan tiap angka indeks pada <InlineMath math="\mathrm{CH_2O}" /> dengan <InlineMath math="6" /> menghasilkan rumus molekul sebenarnya, <InlineMath math="\mathrm{C_6H_{12}O_6}" />, glukosa.
+
+## Koefisien sebagai Rasio Mol
+
+Persamaan reaksi setara menetapkan perbandingan zat dalam satuan mol, bukan gram. Angka koefisien di depan setiap rumus memberi **perbandingan mol** antara pereaksi dan hasil reaksi. Kesalahan paling sering dalam stoikiometri adalah memakai koefisien langsung sebagai perbandingan massa. **Selalu lewat jalur mol**: ubah data awal ke mol, pakai perbandingan mol persamaan, lalu ubah ke satuan tujuan.
+
+Pilih satu reaksi di bawah dan putar animasinya untuk melihat atom-atom menata ulang diri sementara jumlah molekul mengikuti koefisien setara.
+
+<ReactionBalanceLab
+  title={<>Molekul di Kedua Ruas Persamaan</>}
+  description={
+    <>
+      Pilih reaksi dan jalankan animasinya. Jumlah tiap jenis atom tetap sama di
+      kiri dan kanan, sementara koefisien menunjukkan perbandingan mol.
+    </>
+  }
+  reactions={[
+    { id: "methane-combustion", name: "Pembakaran metana", tab: <>Metana</> },
+    { id: "ammonia-synthesis", name: "Pembuatan amonia", tab: <>Amonia</> },
+    { id: "water-synthesis", name: "Pembentukan air", tab: <>Air</> },
+  ]}
+  reading="molecules"
+  labels={{
+    atoms: <>Atom setiap unsur</>,
+    choose: "Pilih reaksi",
+    equation: <>Persamaan setara</>,
+    mass: <>Massa total</>,
+    molecules: <>Jumlah molekul</>,
+    products: <>Hasil reaksi</>,
+    progress: "Kemajuan reaksi",
+    reactants: <>Pereaksi</>,
+    view: "Molekul dalam reaksi",
+  }}
+/>
+
+Amati hitungan atom tetap terkunci dari awal hingga akhir meskipun jumlah molekulnya berubah, membuktikan hukum kekekalan massa pada tiap reaksi.
+
+## Menghitung Zat Bereaksi
+
+Setiap soal zat bereaksi mengikuti **tiga langkah** yang sama: ubah besaran yang diketahui menjadi mol, pakai perbandingan mol dari persamaan setara, lalu ubah mol menjadi massa atau volume yang ditanyakan.
+
+### Massa Hasil Reaksi
+
+Hitung **massa karbon dioksida** yang terbentuk saat <InlineMath math="8{,}0\ \text{g}" /> metana terbakar sempurna dalam oksigen. Mulai dari persamaan setaranya:
+
+<BlockMath math="\mathrm{CH_4} + 2\mathrm{O_2} \rightarrow \mathrm{CO_2} + 2\mathrm{H_2O}" />
+
+Ikuti jembatan tiga langkah mol secara rapi dan tulis satuan di setiap baris:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{CH_4}) = \frac{8{,}0}{16} = 0{,}50\ \text{mol}" />
+<BlockMath math="n(\mathrm{CO_2}) = n(\mathrm{CH_4}) = 0{,}50\ \text{mol}" />
+<BlockMath math="m(\mathrm{CO_2}) = 0{,}50 \times 44 = 22\ \text{g}" />
+</MathContainer>
+
+Uji jawaban dengan kekekalan massa. Membakar <InlineMath math="0{,}50\ \text{mol}" /> metana memakai <InlineMath math="1{,}0\ \text{mol}" /> oksigen (<InlineMath math="32\ \text{g}" />) dan membentuk <InlineMath math="1{,}0\ \text{mol}" /> air (<InlineMath math="18\ \text{g}" />):
+
+<BlockMath math="8 + 32 = 40\ \text{g} = 22 + 18" />
+
+Massa pereaksi dan massa hasil cocok tepat sampai gramnya, memastikan seluruh langkah benar.
+
+### Volume Gas Hasil
+
+Sekarang hubungkan perbandingan persamaan dengan volume gas pada keadaan kamar (<InlineMath math="V_m = 24\ \text{L/mol}" />). Pertama, misalkan <InlineMath math="0{,}10\ \text{mol}" /> nitrogen bereaksi sempurna dengan hidrogen membentuk **gas amonia**:
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2} + 3\mathrm{H_2} \rightarrow 2\mathrm{NH_3}" />
+<BlockMath math="n(\mathrm{NH_3}) = 2 \times 0{,}10 = 0{,}20\ \text{mol}" />
+<BlockMath math="V(\mathrm{NH_3}) = 0{,}20 \times 24 = 4{,}8\ \text{L}" />
+</MathContainer>
+
+Hasil ini selaras dengan model reaksi: satu molekul nitrogen menghasilkan dua molekul amonia.
+
+Berikutnya, hubungkan massa logam dengan volume gas. Misalkan <InlineMath math="6{,}5\ \text{g}" /> keping seng (<InlineMath math="A_r = 65" />) larut sempurna dalam asam klorida berlebih, dan kamu mencari volume hidrogen yang dibebaskan pada suhu serta tekanan kamar. Tulis persamaan setara dan ikuti perbandingan mol <InlineMath math="1 : 1" /> antara seng dan hidrogen:
+
+<MathContainer>
+<BlockMath math="\mathrm{Zn} + 2\mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}" />
+<BlockMath math="n(\mathrm{Zn}) = \frac{6{,}5}{65} = 0{,}10\ \text{mol} = n(\mathrm{H_2})" />
+<BlockMath math="V(\mathrm{H_2}) = 0{,}10 \times 24 = 2{,}4\ \text{L}" />
+</MathContainer>
+
+Karena asam klorida tersedia berlebih, **massa pembatas seng menentukan tepat volume hidrogen yang terkumpul**.
+
+## Pereaksi Pembatas
+
+Jika tidak ada pereaksi yang berlebih, pereaksi yang habis lebih dulu, yaitu **pereaksi pembatas**, menentukan banyaknya hasil. Bakar <InlineMath math="4{,}0\ \text{g}" /> hidrogen dalam <InlineMath math="16\ \text{g}" /> oksigen:
+
+<MathContainer>
+<BlockMath math="2\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\mathrm{H_2O}" />
+<BlockMath math="n(\mathrm{H_2}) = \frac{4{,}0}{2} = 2{,}0\ \text{mol}" />
+<BlockMath math="n(\mathrm{O_2}) = \frac{16}{32} = 0{,}50\ \text{mol}" />
+</MathContainer>
+
+Dua mol hidrogen membutuhkan satu mol oksigen, tetapi hanya ada <InlineMath math="0{,}50\ \text{mol}" />. Oksigen menjadi pembatas, sehingga terbentuk <InlineMath math="1{,}0\ \text{mol}" /> air, hasil teoretis sebesar <InlineMath math="18\ \text{g}" />.
+
+Jika percobaan hanya mengumpulkan <InlineMath math="15{,}3\ \text{g}" /> air, **rendemennya** adalah:
+
+<BlockMath math="\frac{15{,}3}{18} \times 100\% = 85\%" />
+
+> Koefisien dalam persamaan membandingkan mol, bukan gram, sehingga setiap perhitungan zat bereaksi melewati mol.
