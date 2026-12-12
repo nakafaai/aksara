@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Gaya Gerak Listrik dan Hambatan Dalam",
+  description:
+    "Jelaskan kenapa tegangan jepit sel turun saat arus mengalir, lalu tentukan GGL dan hambatan dalamnya dari grafik atau dari dua bacaan voltmeter.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Listrik",
+};
+
+## Energi yang Diberikan Sel
+
+**Gaya gerak listrik**, atau GGL <InlineMath math="\varepsilon" />, adalah energi yang diberikan sel kepada setiap coulomb muatan yang melewatinya. Sel sungguhan juga punya **hambatan dalam** <InlineMath math="r" />, jadi sebagian energi itu sudah terpakai sebelum muatan keluar dari sel:
+
+<BlockMath math="V = \varepsilon - Ir, \qquad I = \frac{\varepsilon}{R + r}" />
+
+Di sini <InlineMath math="V" /> adalah **tegangan jepit** di antara kedua kutub sel dan <InlineMath math="R" /> adalah hambatan luar. Grafik dan lab sel nanti menunjukkan bagaimana tegangan jepit turun saat arus membesar, dan bagaimana dua bacaan cukup untuk mengungkap <InlineMath math="\varepsilon" /> sekaligus <InlineMath math="r" />.
+
+GGL dan beda potensial sama-sama bersatuan volt, tetapi tugasnya berlawanan. GGL adalah energi yang **diberikan kepada** setiap coulomb oleh sel. Beda potensial adalah energi yang **dilepas oleh** setiap coulomb di sebuah komponen.
+
+## Tegangan yang Hilang di Sel
+
+Zat kimia dan elektroda di dalam sel menahan arus seperti resistor kecil yang tersembunyi di dalam wadahnya. Setiap coulomb menghabiskan <InlineMath math="Ir" /> joule untuk melewatinya, energi yang memanaskan sel dan tidak sampai ke rangkaianmu. Itulah **tegangan yang hilang**.
+
+Saat sakelar terbuka, tidak ada arus, jadi tidak ada yang hilang dan voltmeter di kedua kutub membaca GGL penuh. Begitu arus mengalir, bacaannya turun di bawah <InlineMath math="\varepsilon" />. Ubah arus, GGL, dan hambatan dalam, lalu ikuti tegangan jepitnya.
+
+<MathVisual
+  title={<>Tegangan Jepit terhadap Arus</>}
+  description={
+    <>
+      Untuk sel <InlineMath math="\varepsilon = 3{,}0\text{ V}" /> dan{" "}
+      <InlineMath math="r = 0{,}5\ \Omega" />, arus{" "}
+      <InlineMath math="0{,}5\text{ A}" /> memberi tegangan jepit{" "}
+      <InlineMath math="2{,}75\text{ V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 4 }, y: { min: 0, max: 4.5 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "a", min: 1.5, max: 4.5, value: 3, step: 0.1, label: "a" },
+      { name: "b", min: 0.1, max: 2, value: 0.5, step: 0.1, label: "b" },
+      { name: "c", min: 0, max: 4, value: 0.5, step: 0.05, label: "c" },
+    ],
+    objects: [
+      { id: "terminal", kind: "function", appearance: "primary", formula: "a - b*x", domain: { min: 0, max: 4 } },
+      { id: "now", kind: "marker", x: "c", y: "a - b*c", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "voltage", formula: "a - b*c" },
+      { key: "lost", formula: "b*c" },
+    ],
+  }}
+  labels={{
+    a: <>GGL <InlineMath math="\varepsilon" /> dalam <InlineMath math="\text{V}" /></>,
+    b: <>Hambatan dalam <InlineMath math="r" /> dalam <InlineMath math="\Omega" /></>,
+    c: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    voltage: <>Tegangan jepit dalam <InlineMath math="\text{V}" /></>,
+    lost: <>Tegangan hilang <InlineMath math="Ir" /> dalam <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+Garis itu adalah <InlineMath math="V = \varepsilon - Ir" /> dalam bentuk grafik. Titik potongnya dengan sumbu tegangan adalah **GGL sel itu**, dan gradiennya <InlineMath math="-r" />. Pada <InlineMath math="0{,}5\text{ A}" />, sel kehilangan <InlineMath math="0{,}25\text{ V}" />, jadi tersisa <InlineMath math="2{,}75\text{ V}" />.
+
+## Dua Beban Mengungkap Sel
+
+Kamu tidak bisa membuka sel lalu mengukur <InlineMath math="r" /> dengan alat ukur, tetapi **dua bacaan voltmeter dengan resistor luar yang berbeda** sudah cukup. Setiap bacaan memberi satu persamaan dengan dua besaran yang belum diketahui, <InlineMath math="\varepsilon" /> dan <InlineMath math="r" />.
+
+### Dua Bacaan Voltmeter
+
+Di lab, voltmeter membaca <InlineMath math="2{,}5\text{ V}" /> pada resistor <InlineMath math="5{,}0\ \Omega" /> dan <InlineMath math="2{,}0\text{ V}" /> pada resistor <InlineMath math="2{,}0\ \Omega" />. Ganti-ganti kedua beban dan perhatikan arus serta tegangan jepit berubah bersamaan.
+
+<InternalResistanceLab
+  title={<>Menentukan GGL dan Hambatan Dalam dari Dua Beban</>}
+  description={
+    <>
+      Voltmeter mencatat <InlineMath math="2{,}5\text{ V}" /> pada{" "}
+      <InlineMath math="5{,}0\ \Omega" /> dan <InlineMath math="2{,}0\text{ V}" />{" "}
+      pada <InlineMath math="2{,}0\ \Omega" />.
+    </>
+  }
+  labels={{
+    current: <>Arus</>,
+    emf: <>GGL <InlineMath math="\varepsilon" /></>,
+    internal: <>Hambatan dalam <InlineMath math="r" /></>,
+    resistor: "Resistor luar",
+    terminal: <>Tegangan jepit</>,
+    viewLabel: "Sel kering dengan resistor luar dan voltmeter",
+  }}
+  readings={[
+    { resistance: 5, voltage: 2.5 },
+    { resistance: 2, voltage: 2 },
+  ]}
+  trial={1}
+/>
+
+Resistor yang lebih kecil menarik **arus lebih besar dan tegangan hilang lebih besar**, jadi bacaan tegangan jepitnya lebih rendah. Selisih bacaan itulah yang membawa informasi tentang <InlineMath math="r" />.
+
+### Mencari Kedua Besaran
+
+Cari dulu setiap arus dengan hukum Ohm pada resistor luar, <InlineMath math="I = V/R" />:
+
+<BlockMath math="I_1 = \frac{2{,}5}{5{,}0} = 0{,}50\text{ A}, \qquad I_2 = \frac{2{,}0}{2{,}0} = 1{,}0\text{ A}" />
+
+Tambahan arus <InlineMath math="0{,}50\text{ A}" /> menambah tegangan hilang sebesar <InlineMath math="0{,}50\text{ V}" />, jadi hambatan dalam lalu GGL bisa dihitung:
+
+<MathContainer>
+<BlockMath math="r = \frac{2{,}5 - 2{,}0}{1{,}0 - 0{,}50} = 1{,}0\ \Omega" />
+<BlockMath math="\varepsilon = V_1 + I_1 r = 2{,}5 + 0{,}50 \times 1{,}0 = 3{,}0\text{ V}" />
+</MathContainer>
+
+Cek dengan bacaan kedua: <InlineMath math="2{,}0 + 1{,}0 \times 1{,}0" /> juga memberi <InlineMath math="3{,}0\text{ V}" />. Kedua beban sepakat, jadi **GGL-nya <InlineMath math="3{,}0\text{ V}" /> dan hambatan dalamnya <InlineMath math="1{,}0\ \Omega" />**.
+
+> Selisih tegangan jepit dibagi selisih arus langsung memberi hambatan dalam, lalu menambahkan kembali tegangan yang hilang ke salah satu bacaan memberi GGL.
+
+## Korsleting dan Sel yang Panas
+
+Berapa arus terbesar yang bisa diberikan sel ini? Hubungkan kedua kutubnya dengan kawat tebal yang hambatannya hampir nol. Maka <InlineMath math="R = 0" />, dan hanya hambatan dalam yang membatasi arus:
+
+<BlockMath math="I_{\text{maks}} = \frac{\varepsilon}{r} = \frac{3{,}0}{1{,}0} = 3{,}0\text{ A}" />
+
+Seluruh energinya sekarang berubah menjadi kalor **di dalam sel**, itulah sebabnya baterai yang terhubung singkat cepat panas. Aki mobil butuh hambatan dalam yang sangat kecil, karena motor starter menarik ratusan ampere selama sesaat.
+
+Coba satu pasangan lagi sendiri. Sebuah sel membaca <InlineMath math="1{,}4\text{ V}" /> pada <InlineMath math="0{,}2\text{ A}" /> dan <InlineMath math="1{,}2\text{ V}" /> pada <InlineMath math="0{,}6\text{ A}" />. Penurunan <InlineMath math="0{,}2\text{ V}" /> untuk kenaikan <InlineMath math="0{,}4\text{ A}" /> memberi <InlineMath math="r = 0{,}5\ \Omega" />, dan menambahkan kembali <InlineMath math="0{,}1\text{ V}" /> tegangan hilang memberi <InlineMath math="\varepsilon = 1{,}5\text{ V}" />.

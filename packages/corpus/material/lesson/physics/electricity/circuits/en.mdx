@@ -1,0 +1,125 @@
+export const metadata = {
+  title: "Series and Parallel Circuits",
+  description:
+    "Combine resistors in series and parallel, apply Kirchhoff's junction and loop rules, and predict what happens when one bulb in a network fails.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electricity",
+};
+
+## Two Ways to Join Resistors
+
+Resistors joined **in series** sit one after another on a single path, so the same current passes through each and their resistances add. Resistors joined **in parallel** sit on separate branches between the same two points, so each gets the same potential difference and the total resistance falls:
+
+<BlockMath math="R_{\text{series}} = R_1 + R_2, \qquad \frac{1}{R_{\text{parallel}}} = \frac{1}{R_1} + \frac{1}{R_2}" />
+
+Why does adding a resistor in parallel lower the total? A new branch opens **an extra path for charge**, like opening a second checkout at a shop. More current flows for the same push, and a larger current for the same voltage means a smaller resistance.
+
+Keep <InlineMath math="R_1 = 6\ \Omega" /> and change <InlineMath math="R_2" />. Which total can ever rise above <InlineMath math="6\ \Omega" />?
+
+<MathVisual
+  title={<>Effective Resistance in Series and Parallel</>}
+  description={
+    <>
+      With <InlineMath math="R_1 = 6\ \Omega" />, series climbs steadily while
+      the parallel curve never exceeds <InlineMath math="6\ \Omega" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 28 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 1, max: 20, value: 3, step: 1, label: "q" },
+    ],
+    objects: [
+      { id: "series", kind: "function", appearance: "secondary", formula: "6 + x", domain: { min: 0, max: 20 } },
+      { id: "parallel", kind: "function", appearance: "primary", formula: "6x/(6 + x)", domain: { min: 0, max: 20 } },
+      { id: "series-now", kind: "marker", x: "q", y: "6 + q", appearance: "warning" },
+      { id: "parallel-now", kind: "marker", x: "q", y: "6q/(6 + q)", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "series-total", formula: "6 + q" },
+      { key: "parallel-total", formula: "6q/(6 + q)" },
+    ],
+  }}
+  labels={{
+    q: <>Resistance <InlineMath math="R_2" /> in <InlineMath math="\Omega" /></>,
+    "series-total": <>Series resistance in <InlineMath math="\Omega" /></>,
+    "parallel-total": <>Parallel resistance in <InlineMath math="\Omega" /></>,
+  }}
+/>
+
+The series line keeps climbing, but the parallel curve flattens below <InlineMath math="6\ \Omega" />. A parallel pair is **always smaller than its smallest branch**, so if your parallel answer comes out larger than one of the resistors, something has gone wrong.
+
+## Kirchhoff Junction and Loop
+
+Gustav Kirchhoff turned two conservation laws into rules that solve any network, however tangled. Both rules are worth checking on every answer.
+
+The **junction rule** comes from conservation of charge. Charge can't pile up at a junction, so the total current flowing in equals the total current flowing out:
+
+<BlockMath math="\sum I_{\text{in}} = \sum I_{\text{out}}" />
+
+The **loop rule** comes from conservation of energy. Go round any closed loop, and the energy each coulomb gains from the cells, their e.m.f. <InlineMath math="E" />, equals the energy it gives up across the resistors:
+
+<BlockMath math="\sum E = \sum IR" />
+
+That's where the series and parallel formulas come from. In series the loop rule shares the supply voltage between the resistors, and in parallel the junction rule shares the current between the branches.
+
+## Solving a Mixed Network
+
+Many real circuits mix both kinds of connection. Take a <InlineMath math="6\ \Omega" /> and a <InlineMath math="3\ \Omega" /> resistor in parallel, with that pair in series with a <InlineMath math="4\ \Omega" /> resistor across a <InlineMath math="12\text{ V}" /> supply. The work goes in two stages: **reduce the network** to one resistance, then **expand it back** to find each current.
+
+### Reducing the Network
+
+Replace the parallel pair first, then add the series resistor:
+
+<MathContainer>
+<BlockMath math="\frac{1}{R_{\text{p}}} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2} \quad\Rightarrow\quad R_{\text{p}} = 2\ \Omega" />
+<BlockMath math="R_{\text{total}} = 2 + 4 = 6\ \Omega, \qquad I = \frac{12}{6} = 2.0\text{ A}" />
+</MathContainer>
+
+The whole <InlineMath math="2.0\text{ A}" /> passes through the <InlineMath math="4\ \Omega" /> resistor, which takes <InlineMath math="8.0\text{ V}" />. That leaves <InlineMath math="4.0\text{ V}" /> across **both parallel branches**.
+
+### Checking the Branches
+
+Each branch gets the same <InlineMath math="4.0\text{ V}" />, so Ohm's law gives the branch currents:
+
+<BlockMath math="I_6 = \frac{4.0}{6} = 0.67\text{ A}, \qquad I_3 = \frac{4.0}{3} = 1.33\text{ A}" />
+
+The junction rule checks the split, because <InlineMath math="0.67 + 1.33 = 2.0\text{ A}" /> matches the supply current. The loop rule checks the voltages, since <InlineMath math="8.0\text{ V}" /> plus <InlineMath math="4.0\text{ V}" /> is the full <InlineMath math="12\text{ V}" />. The **smaller resistor takes the larger current**, exactly as the extra-path picture predicts.
+
+## When One Bulb Fails
+
+Now put the same ideas to work on lamps. Bulb <InlineMath math="L_1" /> of <InlineMath math="4.0\ \Omega" /> is in series with two parallel bulbs, <InlineMath math="L_2" /> of <InlineMath math="6.0\ \Omega" /> and <InlineMath math="L_3" /> of <InlineMath math="12\ \Omega" />, on a <InlineMath math="6.0\text{ V}" /> battery.
+
+With all three working, the parallel pair is <InlineMath math="4.0\ \Omega" />, the total is <InlineMath math="8.0\ \Omega" />, and the battery drives <InlineMath math="0.75\text{ A}" />. So <InlineMath math="L_1" /> and the pair share the supply equally, <InlineMath math="3.0\text{ V}" /> each.
+
+Predict first: if the filament of <InlineMath math="L_3" /> breaks, does <InlineMath math="L_2" /> get brighter or dimmer? Break it in the lab and read the new voltages.
+
+<BulbNetworkLab
+  title={<>When the Filament of Bulb Three Breaks</>}
+  description={
+    <>
+      Bulb <InlineMath math="L_1" /> (<InlineMath math="4.0\ \Omega" />) sits in
+      series with parallel bulbs <InlineMath math="L_2" /> (
+      <InlineMath math="6.0\ \Omega" />) and <InlineMath math="L_3" /> (
+      <InlineMath math="12\ \Omega" />) on <InlineMath math="6.0\text{ V}" />.
+    </>
+  }
+  labels={{
+    broken: <><InlineMath math="L_3" /> broken</>,
+    intact: <>All bulbs working</>,
+    state: "Bulb L3",
+    viewLabel: "Three bulbs on a battery",
+  }}
+  emf={6}
+  group={[6, 12]}
+  series={4}
+/>
+
+Losing <InlineMath math="L_3" /> removes a path, so the total rises to <InlineMath math="10\ \Omega" /> and the current falls to <InlineMath math="0.60\text{ A}" />. Bulb <InlineMath math="L_1" /> drops to <InlineMath math="2.4\text{ V}" /> and dims, while <InlineMath math="L_2" /> rises to <InlineMath math="3.6\text{ V}" /> and **glows brighter**.
+
+> When one parallel branch breaks, the total resistance rises, the battery current falls, and more of the supply voltage shifts onto the bulb left in that parallel group.
+
+Check with power. Bulb <InlineMath math="L_2" /> goes from <InlineMath math="1.5\text{ W}" /> to <InlineMath math="2.16\text{ W}" />, while <InlineMath math="L_1" /> falls from <InlineMath math="2.25\text{ W}" /> to <InlineMath math="1.44\text{ W}" />. House sockets avoid this tug of war by sitting in parallel **directly across the mains**, so each appliance keeps its full voltage when another is switched off.

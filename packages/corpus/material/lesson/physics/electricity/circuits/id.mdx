@@ -1,0 +1,125 @@
+export const metadata = {
+  title: "Rangkaian Seri dan Paralel",
+  description:
+    "Gabungkan resistor secara seri dan paralel, pakai hukum Kirchhoff untuk titik cabang dan loop, dan ramalkan akibatnya saat satu lampu dalam rangkaian putus.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Listrik",
+};
+
+## Dua Cara Merangkai Resistor
+
+Resistor yang dirangkai **seri** berjajar satu setelah yang lain pada satu jalur, jadi arus yang sama melewati masing-masing dan hambatannya dijumlahkan. Resistor yang dirangkai **paralel** berada di cabang terpisah di antara dua titik yang sama, jadi masing-masing mendapat beda potensial yang sama dan hambatan totalnya turun:
+
+<BlockMath math="R_{\text{seri}} = R_1 + R_2, \qquad \frac{1}{R_{\text{paralel}}} = \frac{1}{R_1} + \frac{1}{R_2}" />
+
+Kenapa menambah resistor paralel justru menurunkan total hambatan? Cabang baru membuka **jalur tambahan bagi muatan**, seperti kasir kedua yang dibuka di sebuah toko. Arus yang mengalir jadi lebih besar untuk dorongan yang sama, dan arus lebih besar pada tegangan yang sama berarti hambatannya lebih kecil.
+
+Tetapkan <InlineMath math="R_1 = 6\ \Omega" /> lalu ubah <InlineMath math="R_2" />. Total yang mana yang bisa melebihi <InlineMath math="6\ \Omega" />?
+
+<MathVisual
+  title={<>Hambatan Pengganti Susunan Seri dan Paralel</>}
+  description={
+    <>
+      Dengan <InlineMath math="R_1 = 6\ \Omega" />, susunan seri terus naik
+      sedangkan kurva paralel tidak pernah melampaui{" "}
+      <InlineMath math="6\ \Omega" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 28 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "q", min: 1, max: 20, value: 3, step: 1, label: "q" },
+    ],
+    objects: [
+      { id: "series", kind: "function", appearance: "secondary", formula: "6 + x", domain: { min: 0, max: 20 } },
+      { id: "parallel", kind: "function", appearance: "primary", formula: "6x/(6 + x)", domain: { min: 0, max: 20 } },
+      { id: "series-now", kind: "marker", x: "q", y: "6 + q", appearance: "warning" },
+      { id: "parallel-now", kind: "marker", x: "q", y: "6q/(6 + q)", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "series-total", formula: "6 + q" },
+      { key: "parallel-total", formula: "6q/(6 + q)" },
+    ],
+  }}
+  labels={{
+    q: <>Hambatan <InlineMath math="R_2" /> dalam <InlineMath math="\Omega" /></>,
+    "series-total": <>Hambatan seri dalam <InlineMath math="\Omega" /></>,
+    "parallel-total": <>Hambatan paralel dalam <InlineMath math="\Omega" /></>,
+  }}
+/>
+
+Garis seri terus naik, tetapi kurva paralel melandai di bawah <InlineMath math="6\ \Omega" />. Pasangan paralel **selalu lebih kecil daripada cabang terkecilnya**, jadi kalau jawaban paralelmu lebih besar daripada salah satu resistornya, pasti ada langkah yang keliru.
+
+## Titik Cabang dan Loop
+
+Gustav Kirchhoff mengubah dua hukum kekekalan menjadi aturan yang bisa menyelesaikan rangkaian apa pun, serumit apa pun bentuknya. Kedua aturan itu layak dipakai untuk mengecek setiap jawaban.
+
+**Hukum I Kirchhoff** berasal dari kekekalan muatan. Muatan tidak bisa menumpuk di titik cabang, jadi jumlah arus yang masuk sama dengan jumlah arus yang keluar:
+
+<BlockMath math="\sum I_{\text{masuk}} = \sum I_{\text{keluar}}" />
+
+**Hukum II Kirchhoff** berasal dari kekekalan energi. Kelilingi loop tertutup mana pun, maka energi yang didapat setiap coulomb dari sumber, yaitu GGL <InlineMath math="\varepsilon" />, sama dengan energi yang dilepasnya di resistor:
+
+<BlockMath math="\sum \varepsilon = \sum IR" />
+
+Dari situlah rumus seri dan paralel berasal. Pada rangkaian seri, hukum II membagi tegangan sumber ke setiap resistor, sedangkan pada rangkaian paralel, hukum I membagi arus ke setiap cabang.
+
+## Menghitung Rangkaian Campuran
+
+Banyak rangkaian nyata mencampur kedua jenis sambungan. Ambil resistor <InlineMath math="6\ \Omega" /> dan <InlineMath math="3\ \Omega" /> yang dirangkai paralel, lalu pasangan itu diseri dengan resistor <InlineMath math="4\ \Omega" /> pada sumber <InlineMath math="12\text{ V}" />. Kerjakan dalam dua tahap: **sederhanakan rangkaiannya** menjadi satu hambatan, lalu **uraikan kembali** untuk mencari setiap arus.
+
+### Meringkas Rangkaian
+
+Ganti dulu pasangan paralelnya, lalu tambahkan resistor seri:
+
+<MathContainer>
+<BlockMath math="\frac{1}{R_{\text{p}}} = \frac{1}{6} + \frac{1}{3} = \frac{1}{2} \quad\Rightarrow\quad R_{\text{p}} = 2\ \Omega" />
+<BlockMath math="R_{\text{total}} = 2 + 4 = 6\ \Omega, \qquad I = \frac{12}{6} = 2{,}0\text{ A}" />
+</MathContainer>
+
+Seluruh arus <InlineMath math="2{,}0\text{ A}" /> melewati resistor <InlineMath math="4\ \Omega" />, yang mengambil <InlineMath math="8{,}0\text{ V}" />. Sisanya, <InlineMath math="4{,}0\text{ V}" />, berada di **kedua cabang paralel sekaligus**.
+
+### Mengecek Arus Cabang
+
+Setiap cabang mendapat <InlineMath math="4{,}0\text{ V}" /> yang sama, jadi hukum Ohm memberi arus tiap cabang:
+
+<BlockMath math="I_6 = \frac{4{,}0}{6} = 0{,}67\text{ A}, \qquad I_3 = \frac{4{,}0}{3} = 1{,}33\text{ A}" />
+
+Hukum I Kirchhoff mengecek pembagiannya, karena <InlineMath math="0{,}67 + 1{,}33 = 2{,}0\text{ A}" /> sama dengan arus sumber. Hukum II mengecek tegangannya, sebab <InlineMath math="8{,}0\text{ V}" /> ditambah <InlineMath math="4{,}0\text{ V}" /> adalah <InlineMath math="12\text{ V}" /> penuh. **Resistor yang lebih kecil mendapat arus yang lebih besar**, persis seperti gambaran jalur tambahan tadi.
+
+## Saat Satu Lampu Putus
+
+Sekarang pakai gagasan yang sama pada lampu. Lampu <InlineMath math="L_1" /> berhambatan <InlineMath math="4{,}0\ \Omega" /> tersusun seri dengan dua lampu paralel, <InlineMath math="L_2" /> berhambatan <InlineMath math="6{,}0\ \Omega" /> dan <InlineMath math="L_3" /> berhambatan <InlineMath math="12\ \Omega" />, pada baterai <InlineMath math="6{,}0\text{ V}" />.
+
+Saat ketiganya menyala, pasangan paralelnya <InlineMath math="4{,}0\ \Omega" />, totalnya <InlineMath math="8{,}0\ \Omega" />, dan baterai mengalirkan <InlineMath math="0{,}75\text{ A}" />. Jadi <InlineMath math="L_1" /> dan pasangan paralel membagi tegangan sumber sama rata, masing-masing <InlineMath math="3{,}0\text{ V}" />.
+
+Tebak dulu: kalau filamen <InlineMath math="L_3" /> putus, apakah <InlineMath math="L_2" /> jadi lebih terang atau lebih redup? Putuskan filamennya di lab dan baca tegangan barunya.
+
+<BulbNetworkLab
+  title={<>Pengaruh Putusnya Filamen Lampu Ketiga</>}
+  description={
+    <>
+      Lampu pertama <InlineMath math="4{,}0\ \Omega" /> tersusun seri dengan
+      cabang paralel lampu kedua <InlineMath math="6{,}0\ \Omega" /> dan lampu
+      ketiga <InlineMath math="12\ \Omega" /> pada <InlineMath math="6{,}0\text{ V}" />.
+    </>
+  }
+  labels={{
+    broken: <><InlineMath math="L_3" /> putus</>,
+    intact: <>Semua lampu menyala</>,
+    state: "Keadaan L3",
+    viewLabel: "Tiga lampu pada papan rangkaian dengan baterai",
+  }}
+  emf={6}
+  group={[6, 12]}
+  series={4}
+/>
+
+Hilangnya <InlineMath math="L_3" /> menghapus satu jalur, jadi totalnya naik menjadi <InlineMath math="10\ \Omega" /> dan arusnya turun ke <InlineMath math="0{,}60\text{ A}" />. Lampu <InlineMath math="L_1" /> turun ke <InlineMath math="2{,}4\text{ V}" /> dan meredup, sedangkan <InlineMath math="L_2" /> naik ke <InlineMath math="3{,}6\text{ V}" /> dan **menyala lebih terang**.
+
+> Saat satu cabang paralel putus, hambatan total naik, arus baterai turun, dan bagian tegangan sumber yang lebih besar berpindah ke lampu yang tersisa di kelompok paralel itu.
+
+Cek dengan daya. Daya <InlineMath math="L_2" /> naik dari <InlineMath math="1{,}5\text{ W}" /> menjadi <InlineMath math="2{,}16\text{ W}" />, sedangkan daya <InlineMath math="L_1" /> turun dari <InlineMath math="2{,}25\text{ W}" /> menjadi <InlineMath math="1{,}44\text{ W}" />. Stopkontak di rumah menghindari tarik-menarik seperti ini karena dipasang paralel **langsung pada tegangan jaringan listrik rumah**, jadi setiap alat tetap mendapat tegangan penuh saat alat lain dimatikan.
