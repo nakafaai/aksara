@@ -1,8 +1,28 @@
-# Count doublings with powers of two, then turn a lifespan into a rate
+# Given
 
-Each round of mitosis doubles the cells, so <InlineMath math="n" /> rounds give <InlineMath math="2^n" />. Write the body's cells as <InlineMath math="35\times10^{12}" /> and use <InlineMath math="2^{10}\approx10^3" /> four times. A population that is fully replaced every <InlineMath math="120" /> days must be made at its **size divided by its lifespan**.
+An adult body holds about **<InlineMath math="3.5\times10^{13}" /> cells, all made from one fertilised egg by mitosis**. About <InlineMath math="2.5\times10^{13}" /> are red blood cells, which **have no nucleus and survive about <InlineMath math="120" /> days**. Take <InlineMath math="2^{10}\approx1000" />.
 
-<BlockMath math="3.5\times10^{13}=35\times10^{12}\approx2^5\times2^{40}=2^{45},\qquad \frac{2.5\times10^{13}}{120\times24\times3600}\approx\frac{2.5\times10^{13}}{1.04\times10^{7}}\approx2.4\times10^{6}" />
+# Asked
+
+Which of the statements I to IV about cell numbers, cell division and cell specialisation are correct.
+
+# Solution
+
+Fold a sheet of paper in half again and again, and the layers double each time until the stack is thicker than a book after only a few folds. **Doubling grows huge numbers in surprisingly few steps**.
+
+> Each round of mitosis doubles the cells, so <InlineMath math="n" /> rounds give <InlineMath math="2^n" />, and cells that live <InlineMath math="120" /> days must be replaced at their number divided by their lifespan.
+
+## Counting the rounds of doubling
+
+Write the cell number as <InlineMath math="35\times10^{12}" /> and **replace each factor of a thousand by <InlineMath math="2^{10}" />**.
+
+<BlockMath math="\begin{aligned}
+3.5\times10^{13}&=35\times10^{12}\\
+&\approx2^5\times\left(2^{10}\right)^4\\
+&=2^{45}
+\end{aligned}" />
+
+The chart below shows how the number of cells grows with each ten doublings. Compare the height of the last bar with the first.
 
 <Chart
   title={<>Cells After Each Number of Doublings</>}
@@ -15,15 +35,30 @@ Each round of mitosis doubles the cells, so <InlineMath math="n" /> rounds give 
   description={<>Ten doublings give about a thousand cells, twenty about a million, and forty-five about <InlineMath math="3.5\times10^{13}" />, the number in an adult body.</>}
 />
 
-- I: <InlineMath math="10^{12}\approx2^{40}" /> and <InlineMath math="35\approx2^5" />, so <InlineMath math="3.5\times10^{13}\approx2^{45}" />, about <InlineMath math="45" /> rounds of doubling. Statement I is correct.
-- II: <InlineMath math="120" /> days is about <InlineMath math="1.04\times10^7" /> seconds, and <InlineMath math="2.5\times10^{13}" /> divided by that is about <InlineMath math="2.4\times10^6" /> cells a second. Statement II is correct.
-- III: mitosis gives every cell the same genes. A nerve cell and a muscle cell differ because each switches on its own set of genes as it differentiates. Statement III is correct.
-- IV: a red blood cell has no nucleus, so it cannot divide. New red blood cells come from stem cells in the bone marrow, which divide by mitosis. Statement IV is wrong.
+Ten doublings give about a thousand cells and forty-five give about <InlineMath math="3.5\times10^{13}" />, so **only about <InlineMath math="45" /> rounds of mitosis** separate one fertilised egg from an adult body.
 
-So statements I, II and III are correct.
+## Turning a lifespan into a rate
 
-# Why the other options are wrong
+Every red blood cell is replaced within <InlineMath math="120" /> days, so **the body makes them at their number divided by their lifespan in seconds**.
+
+<BlockMath math="\begin{aligned}
+120\text{ days}&=120\times24\times3600\approx1.04\times10^7\text{ s}\\
+\text{rate}&=\frac{2.5\times10^{13}}{1.04\times10^7}\approx2.4\times10^6\text{ per second}
+\end{aligned}" />
+
+## Judging each statement
+
+- I is correct. <InlineMath math="3.5\times10^{13}\approx2^{45}" />, so **about <InlineMath math="45" /> rounds of doubling** are enough.
+- II is correct. The body must make **about <InlineMath math="2.4" /> million red blood cells every second**.
+- III is correct. Mitosis gives every cell the same genes, but **each cell type switches on its own set of genes** as it differentiates.
+- IV is wrong. A red blood cell has no nucleus and cannot divide, so **new ones come from stem cells in the bone marrow**.
+
+## Where the cell count goes wrong
 
 - I and III only rejects II, **the replacement rate set by a <InlineMath math="120" />-day life**.
 - II, III and IV only rejects I and **lets cells without a nucleus divide**.
 - I, II, III and IV accepts IV, **although red blood cells have no nucleus and come from bone marrow stem cells**.
+
+# Answer
+
+Statements **I, II and III are correct**, because about <InlineMath math="45" /> doublings make an adult body, about <InlineMath math="2.4" /> million red blood cells must be made each second, and specialised cells switch on different genes.
