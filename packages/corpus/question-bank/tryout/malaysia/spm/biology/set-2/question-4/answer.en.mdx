@@ -1,6 +1,29 @@
-# Count condensations to build, hydrolyses to cut
+# Given
 
-Each peptide bond forms by condensation, releasing one water molecule, and breaking one by hydrolysis **uses** one. A chain of <InlineMath math="n" /> amino acids has <InlineMath math="n-1" /> peptide bonds.
+A protein hormone is first made as **one polypeptide chain of <InlineMath math="86" /> amino acids**. Three disulfide bridges then form **without releasing water**. An enzyme cuts out a middle piece of <InlineMath math="35" /> amino acids by **hydrolysing the two peptide bonds** that join it to the rest, leaving chains of <InlineMath math="21" /> and <InlineMath math="30" /> amino acids.
+
+# Asked
+
+How many water molecules are released when the first chain is formed from free amino acids, and how many are used when the middle piece is cut out.
+
+# Solution
+
+Think of a paper chain. Every link between two rings is one joint, so a chain of ten rings has nine joints. **Water is counted per joint, not per ring**: one is released to make a peptide bond and one is used to break it.
+
+> Each peptide bond forms by condensation and releases one water molecule, and each bond broken by hydrolysis uses one. A chain of a given number of amino acids has one bond fewer than that number.
+
+## Water released when the chain forms
+
+Count the peptide bonds in the chain of <InlineMath math="86" /> amino acids. **The disulfide bridges add no water**, because they form without condensation.
+
+<BlockMath math="\begin{aligned}
+\text{peptide bonds} &= 86 - 1 = 85\\
+\text{water released} &= 85
+\end{aligned}" />
+
+## Water used when the middle piece is cut out
+
+Only the two bonds that hold the middle piece to the rest are broken, so **two hydrolyses take place**. The flowchart follows the hormone from free amino acids to the two final chains.
 
 <Mermaid
   title={<>From One Chain to Two</>}
@@ -8,12 +31,26 @@ Each peptide bond forms by condensation, releasing one water molecule, and break
   chart={"flowchart LR\n  A[86 free amino acids] -->|85 condensations: 85 water released| B[one chain of 86]\n  B -->|3 disulfide bridges, no water| C[folded chain]\n  C -->|2 hydrolyses: 2 water used| D[chain of 21 + chain of 30]\n  C --> E[middle piece of 35 removed]"}
 />
 
-<BlockMath math="\text{formed}: 86-1=85\ \text{bonds},\ 85\ \text{water released},\qquad \text{cut}: 2\ \text{bonds},\ 2\ \text{water used}" />
+The arrow into the two final chains carries **only two water molecules**, however long the removed piece is.
 
-Check: the two final chains have <InlineMath math="20+29=49" /> bonds and the piece removed has <InlineMath math="34" />, so <InlineMath math="49+34+2=85" />. So <InlineMath math="85" /> water molecules are released and <InlineMath math="2" /> are used.
+## Checking the bond count
 
-# Why the other options are wrong
+Add the bonds that remain to the bonds in the removed piece and the two that were cut. The total must match the bonds made at the start.
 
-- <InlineMath math="86" /> released gives one water molecule per amino acid instead of one per bond.
-- <InlineMath math="49" /> counts only the bonds of the final chains and **forgets the bonds of the piece that was removed**.
-- <InlineMath math="35" /> used gives a water molecule to every amino acid of the piece, but only the two bonds joining it are cut.
+<BlockMath math="\begin{aligned}
+\text{final chains} &= 20 + 29 = 49\\
+\text{removed piece} &= 35 - 1 = 34\\
+49 + 34 + 2 &= 85
+\end{aligned}" />
+
+The count closes, so **every bond made at the start is accounted for**.
+
+## Counts that use the wrong unit
+
+- <InlineMath math="86" /> released with <InlineMath math="2" /> used gives one water molecule per amino acid instead of **one per peptide bond**.
+- <InlineMath math="49" /> released with <InlineMath math="2" /> used counts only the bonds of the final chains and **forgets the bonds of the removed piece**.
+- <InlineMath math="85" /> released with <InlineMath math="35" /> used gives water to every amino acid of the piece, but **only two bonds are cut**.
+
+# Answer
+
+Forming the first chain **releases <InlineMath math="85" /> water molecules**, and cutting out the middle piece **uses <InlineMath math="2" /> water molecules**.

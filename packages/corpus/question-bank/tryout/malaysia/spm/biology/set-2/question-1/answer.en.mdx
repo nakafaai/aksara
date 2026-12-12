@@ -1,6 +1,20 @@
-# Keep everything fixed except temperature, then read the rate
+# Given
 
-Temperature must be the only variable that changes. The responding variable is a **rate per minute**, so a different counting time does not spoil a set-up: <InlineMath math="40" /> bubbles in <InlineMath math="5" /> minutes and <InlineMath math="80" /> in <InlineMath math="10" /> minutes are the same rate of <InlineMath math="8" /> per minute.
+A student tests the hypothesis that a higher temperature gives a higher rate of respiration in yeast. **The responding variable is the rate of gas production in bubbles per minute**. Set-ups P, Q, T and U all use <InlineMath math="2\text{ g}" /> of yeast and <InlineMath math="5\%" /> glucose, while **R uses <InlineMath math="4\text{ g}" /> of yeast**, **S uses <InlineMath math="10\%" /> glucose**, and T counts bubbles for <InlineMath math="5" /> minutes instead of <InlineMath math="10" />.
+
+# Asked
+
+The largest group of set-ups whose results can be compared to test the hypothesis.
+
+# Solution
+
+Two runners can be compared by metres per minute even if one ran for five minutes and the other for ten. The race only becomes unfair if one of them wears running spikes. Here too **a fair test changes only the manipulated variable**.
+
+> In a fair test only the manipulated variable changes, here the temperature. A result already given as a rate per minute does not depend on how long the counting lasted.
+
+## Setups that keep the fixed variables
+
+The flowchart starts from P and checks every other set-up for a second changed variable. Look for any branch that changes the yeast or the glucose.
 
 <Mermaid
   title={<>Which Set-ups Keep Everything but Temperature Fixed</>}
@@ -8,14 +22,22 @@ Temperature must be the only variable that changes. The responding variable is a
   chart={"flowchart LR\n  P[P: 25 °C] --> Q[Q: 35 °C: keep]\n  P --> T[T: 45 °C, 5 min, rate per minute: keep]\n  P --> U[U: 55 °C: keep]\n  P --> R[R: 4 g yeast: drop]\n  P --> S[S: 10% glucose: drop]"}
 />
 
-- Q and U change only the temperature, so they stay.
-- T counts for <InlineMath math="5" /> minutes, but its count is divided by <InlineMath math="5" /> to give bubbles per minute, so it stays too.
-- R doubles the yeast and S doubles the glucose, so each changes a second variable and must leave.
+R doubles the yeast and S doubles the glucose, so **both change a second variable** and must leave the group.
 
-So the largest valid group is P, Q, T and U, which covers four temperatures.
+## Why the shorter count still fits
 
-# Why the other options are wrong
+T counts for only <InlineMath math="5" /> minutes, but its count is turned into a rate, which **removes the counting time** from the comparison.
 
-- P, Q and U leaves out T, as if its shorter count spoiled it, but **a rate per minute already allows for the time**.
-- P, Q, S, T and U accepts S, which also doubles the glucose.
-- P, Q, R, T and U accepts R, which also doubles the yeast.
+<BlockMath math="\frac{40\text{ bubbles}}{5\text{ min}} = \frac{80\text{ bubbles}}{10\text{ min}} = 8\text{ bubbles per minute}" />
+
+The same rate comes out either way, so **T stays in the group**, and P, Q, T and U cover four different temperatures.
+
+## Groups that keep or drop the wrong setup
+
+- P, Q and U only drops T, as if its shorter count spoiled it, but **a rate per minute already allows for the time**.
+- P, Q, S, T and U accepts S, which also **doubles the glucose**.
+- P, Q, R, T and U accepts R, which also **doubles the yeast**.
+
+# Answer
+
+The largest group that can be compared is **set-ups P, Q, T and U**, which differ only in temperature.
