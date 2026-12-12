@@ -1,0 +1,141 @@
+export const metadata = {
+  title: "Peneutralan dan Pentitratan Asid",
+  description:
+    "Ikuti persamaan ion peneutralan, jalankan pentitratan hingga takat akhir, baca lonjakan pH yang curam, dan kira kepekatan yang tidak diketahui daripada nisbah mol.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Asid, Bes dan Garam",
+};
+
+## Hidrogen Bertemu Hidroksida
+
+**Peneutralan** ialah tindak balas antara asid dengan bes yang menghasilkan garam dan air sahaja. Dalam setiap pasangan asid dengan alkali, tindak balas ion sebenar sentiasa penggabungan ion hidrogen dengan ion hidroksida membentuk air:
+
+<BlockMath math="\mathrm{H^+} + \mathrm{OH^-} \rightarrow \mathrm{H_2O}" />
+
+Apabila asid hidroklorik meneutralkan natrium hidroksida, ion natrium dan ion klorida tidak terlibat. Kedua-duanya kekal terlarut sebagai **ion pemerhati** dan hanya menjadi pepejal natrium klorida selepas airnya disejatkan.
+
+> Setiap peneutralan asid oleh alkali dalam air ialah peristiwa kecil yang sama, satu ion hidrogen bertemu satu ion hidroksida untuk membentuk satu molekul air.
+
+## Pentitratan Titis demi Titis
+
+**Pentitratan** menentukan isi padu tepat alkali yang diperlukan untuk meneutralkan suatu isi padu asid. Alkali dititiskan dari buret ke dalam kelalang kon berisi asid dan penunjuk sehingga perubahan warna mendadak menandakan **takat akhir**.
+
+Pada titisan yang mana warna dalam kelalang akhirnya berubah? Jalankan pentitratan di bawah dan perhatikan warna fenolftalein.
+
+<TitrationLab
+  title={<>Pentitratan Asid Hidroklorik dengan Natrium Hidroksida</>}
+  description={
+    <>
+      Natrium hidroksida <InlineMath math="0.10\text{ mol dm}^{-3}" /> dititis
+      dari buret ke dalam <InlineMath math="10.0\text{ cm}^3" /> asid
+      hidroklorik <InlineMath math="0.10\text{ mol dm}^{-3}" /> bersama
+      fenolftalein.
+    </>
+  }
+  analyte={{ concentration: 0.1, solute: "hydrochloric-acid", volume: 10 }}
+  titrant={{ concentration: 0.1, solute: "sodium-hydroxide" }}
+  indicator="phenolphthalein"
+  showEndPoint
+  labels={{
+    added: "Isi padu ditambah",
+    analyte: <>Dalam kelalang</>,
+    endPoint: <>Takat akhir</>,
+    hue: <>Warna dalam kelalang</>,
+    hues: {
+      colourless: <>tidak berwarna</>,
+      green: <>hijau</>,
+      orange: <>jingga</>,
+      "pale-green": <>hijau pucat</>,
+      pink: <>merah jambu</>,
+      red: <>merah</>,
+      yellow: <>kuning</>,
+    },
+    ph: <>pH</>,
+    reaction: <>Tindak balas</>,
+    titrant: <>Dalam buret</>,
+    view: "Pentitratan asid hidroklorik dengan natrium hidroksida",
+  }}
+/>
+
+Sehingga <InlineMath math="9.9\text{ cm}^3" />, larutan dalam kelalang kekal tidak berwarna kerana lebihan asid masih menguasai. Satu titis yang melepasi <InlineMath math="10.0\text{ cm}^3" /> meninggalkan lebihan ion <InlineMath math="\mathrm{OH^-}" /> dan menukar larutan kepada merah jambu.
+
+## Lonjakan Takat Kesetaraan
+
+Mengapakah satu titis kecil mencetuskan perubahan warna yang begitu tajam? Jejak nilai pH dalam kelalang yang sama apabila alkali masuk, dan gerakkan gelangsar merentasi **takat kesetaraan** pada <InlineMath math="10.0\text{ cm}^3" />.
+
+<MathVisual
+  title={<>Lengkung pH Peneutralan Asid Kuat dengan Alkali Kuat</>}
+  description={
+    <>
+      Penambahan natrium hidroksida <InlineMath math="0.10\text{ mol dm}^{-3}" />{" "}
+      ke dalam <InlineMath math="10.0\text{ cm}^3" /> asid hidroklorik{" "}
+      <InlineMath math="0.10\text{ mol dm}^{-3}" /> menghasilkan lonjakan
+      menegak yang curam tepat di pH neutral.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 14 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 20, value: 5, step: 0.1, label: "a" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "-log_10(((1 - 0.1x)/(10 + x) + sqrt(((1 - 0.1x)/(10 + x))^2 + 4*10^(-14)))/2)", domain: { min: 0, max: 20 } },
+      { id: "equivalence", kind: "point", appearance: "answer", at: { x: 10, y: 7 } },
+      { id: "now", kind: "marker", x: "a", y: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)", appearance: "warning" },
+    ],
+    labels: [
+      { key: "equivalence", objectId: "equivalence", at: { x: 10, y: 7 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "ph", formula: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)" },
+    ],
+  }}
+  labels={{
+    a: <>Isi padu alkali <InlineMath math="a" /></>,
+    equivalence: <>Neutral, <InlineMath math="\mathrm{pH}\ 7" /></>,
+    ph: <>pH dalam kelalang</>,
+  }}
+/>
+
+Antara <InlineMath math="9.9\text{ cm}^3" /> hingga <InlineMath math="10.1\text{ cm}^3" />, lengkung melonjak menegak daripada kira-kira <InlineMath math="\mathrm{pH}\ 3" /> melepasi <InlineMath math="\mathrm{pH}\ 10" />. Oleh sebab fenolftalein berubah warna dalam tebing curam itu, takat akhirnya hampir serentak dengan takat kesetaraan sebenar.
+
+## Mencari Kepekatan
+
+Sebaik sahaja pentitratan memberi kamu satu isi padu, **persamaan kimia seimbang** menukarkannya kepada kepekatan. Jangan sekali-kali mengandaikan semua asid dan alkali bertindak balas pada nisbah <InlineMath math="1 : 1" />, kerana pekali mol <InlineMath math="a" /> dan <InlineMath math="b" /> datang terus daripada tindak balas:
+
+<BlockMath math="\frac{M_aV_a}{M_bV_b} = \frac{a}{b}" />
+
+### Nisbah Mol
+
+Katakan <InlineMath math="25.0\text{ cm}^3" /> natrium hidroksida <InlineMath math="0.10\text{ mol dm}^{-3}" /> dineutralkan tepat oleh <InlineMath math="12.50\text{ cm}^3" /> asid sulfurik. Asid sulfurik ialah **asid diprotik** yang menderma dua ion hidrogen bagi setiap molekul:
+
+<BlockMath math="\mathrm{H_2SO_4} + 2\mathrm{NaOH} \rightarrow \mathrm{Na_2SO_4} + 2\mathrm{H_2O}" />
+
+Pekalinya ialah <InlineMath math="a = 1" /> dan <InlineMath math="b = 2" />, maka kemolaran asid sulfurik diperoleh terus:
+
+<BlockMath math="M_a = \frac{1}{2} \times \frac{0.10 \times 25.0}{12.50} = 0.10\text{ mol dm}^{-3}" />
+
+Semak semula dengan bilangan mol setiap bahan untuk memastikan nisbah <InlineMath math="1 : 2" /> dipenuhi:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{NaOH}) = 0.10 \times 0.0250 = 0.0025\text{ mol}" />
+<BlockMath math="n(\mathrm{H_2SO_4}) = 0.10 \times 0.01250 = 0.00125\text{ mol}" />
+</MathContainer>
+
+Bandingkan dengan **asid monoprotik** seperti asid hidroklorik yang dititratkan dengan kalium hidroksida, apabila <InlineMath math="20.0\text{ cm}^3" /> asid <InlineMath math="0.50\text{ mol dm}^{-3}" /> meneutralkan <InlineMath math="25.0\text{ cm}^3" /> alkali. Persamaan seimbang menetapkan nisbah <InlineMath math="1 : 1" />:
+
+<MathContainer>
+<BlockMath math="\mathrm{HCl} + \mathrm{KOH} \rightarrow \mathrm{KCl} + \mathrm{H_2O}" />
+<BlockMath math="M_b = \frac{M_aV_a}{V_b} = \frac{0.50 \times 20.0}{25.0} = 0.40\text{ mol dm}^{-3}" />
+</MathContainer>
+
+Kedua-dua larutan mengandungi tepat <InlineMath math="0.010\text{ mol}" /> bahan pada takat neutral, menandakan peneutralan lengkap.
+
+### Isi Padu Alkali Sama
+
+Bayangkan dua kelalang berisi isi padu sama bagi asid hidroklorik <InlineMath math="0.1\text{ mol dm}^{-3}" /> dan asid etanoik <InlineMath math="0.1\text{ mol dm}^{-3}" />. Ramai pelajar meneka asid etanoik memerlukan kurang natrium hidroksida kerana pH awalnya lebih tinggi, sekitar <InlineMath math="2.9" /> berbanding <InlineMath math="1.0" />.
+
+Hakikatnya, kedua-dua kelalang memerlukan **isi padu alkali yang sama tepat**. Kedua-duanya ialah **asid monoprotik** dengan jumlah mol asid keseluruhan yang sama. Apabila ion <InlineMath math="\mathrm{OH^-}" /> menyingkirkan ion <InlineMath math="\mathrm{H^+}" /> bebas dalam asid etanoik, lebih banyak molekul <InlineMath math="\mathrm{CH_3COOH}" /> yang belum mengion akan terurai menggantikannya sehingga semua molekul asid selesai dineutralkan.

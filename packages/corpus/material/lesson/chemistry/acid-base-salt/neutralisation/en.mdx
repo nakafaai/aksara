@@ -1,0 +1,141 @@
+export const metadata = {
+  title: "Neutralisation and Titration of Acids",
+  description:
+    "Follow the ionic equation of neutralisation, run a titration to its end point, read the steep pH jump, and calculate an unknown concentration from mole ratios.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Acid, Base and Salt",
+};
+
+## Hydrogen Meets Hydroxide
+
+**Neutralisation** happens when an acid reacts with a base to produce a salt and water only. Across every acid and alkali pair, the core ionic event is always the same union of hydrogen and hydroxide ions into liquid water:
+
+<BlockMath math="\mathrm{H^+} + \mathrm{OH^-} \rightarrow \mathrm{H_2O}" />
+
+When hydrochloric acid neutralises sodium hydroxide, the sodium and chloride ions take no part. They stay dissolved as **spectator ions** and only become solid sodium chloride once the water is evaporated.
+
+> Every neutralisation of an acid by an alkali in water is the same tiny event, one hydrogen ion meeting one hydroxide ion to make one water molecule.
+
+## Titrating Drop by Drop
+
+A **titration** measures the exact volume of alkali needed to neutralise a fixed portion of acid. Alkali drips from a burette into a conical flask containing acid and indicator until the sudden colour flip marks the **end point**.
+
+At which drop does the flask finally change colour? Run the titration below and watch the phenolphthalein.
+
+<TitrationLab
+  title={<>Titrating Hydrochloric Acid with Sodium Hydroxide</>}
+  description={
+    <>
+      Sodium hydroxide at <InlineMath math="0.10\text{ mol dm}^{-3}" /> drips
+      from a burette into <InlineMath math="10.0\text{ cm}^3" /> of{" "}
+      <InlineMath math="0.10\text{ mol dm}^{-3}" /> hydrochloric acid with
+      phenolphthalein indicator.
+    </>
+  }
+  analyte={{ concentration: 0.1, solute: "hydrochloric-acid", volume: 10 }}
+  titrant={{ concentration: 0.1, solute: "sodium-hydroxide" }}
+  indicator="phenolphthalein"
+  showEndPoint
+  labels={{
+    added: "Volume added",
+    analyte: <>In the flask</>,
+    endPoint: <>End point</>,
+    hue: <>Colour in the flask</>,
+    hues: {
+      colourless: <>colourless</>,
+      green: <>green</>,
+      orange: <>orange</>,
+      "pale-green": <>pale green</>,
+      pink: <>pink</>,
+      red: <>red</>,
+      yellow: <>yellow</>,
+    },
+    ph: <>pH</>,
+    reaction: <>Reaction</>,
+    titrant: <>In the burette</>,
+    view: "Titration of hydrochloric acid with sodium hydroxide",
+  }}
+/>
+
+Right up until <InlineMath math="9.9\text{ cm}^3" />, the flask stays completely colourless because excess acid dominates. The single drop that crosses <InlineMath math="10.0\text{ cm}^3" /> leaves excess <InlineMath math="\mathrm{OH^-}" /> ions and snaps the indicator to pink.
+
+## The Jump at Equivalence
+
+Why does one tiny drop produce such a dramatic colour change? Track the exact pH inside that same flask as alkali runs in, and move the slider across the **equivalence point** at <InlineMath math="10.0\text{ cm}^3" />.
+
+<MathVisual
+  title={<>pH Curve for a Strong Acid and a Strong Alkali</>}
+  description={
+    <>
+      Adding <InlineMath math="0.10\text{ mol dm}^{-3}" /> sodium hydroxide to{" "}
+      <InlineMath math="10.0\text{ cm}^3" /> of{" "}
+      <InlineMath math="0.10\text{ mol dm}^{-3}" /> hydrochloric acid traces a
+      steep vertical jump right through neutral pH.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 20 }, y: { min: 0, max: 14 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0, max: 20, value: 5, step: 0.1, label: "a" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "-log_10(((1 - 0.1x)/(10 + x) + sqrt(((1 - 0.1x)/(10 + x))^2 + 4*10^(-14)))/2)", domain: { min: 0, max: 20 } },
+      { id: "equivalence", kind: "point", appearance: "answer", at: { x: 10, y: 7 } },
+      { id: "now", kind: "marker", x: "a", y: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)", appearance: "warning" },
+    ],
+    labels: [
+      { key: "equivalence", objectId: "equivalence", at: { x: 10, y: 7 }, placement: "right" },
+    ],
+    readouts: [
+      { key: "ph", formula: "-log_10(((1 - 0.1a)/(10 + a) + sqrt(((1 - 0.1a)/(10 + a))^2 + 4*10^(-14)))/2)" },
+    ],
+  }}
+  labels={{
+    a: <>Volume of alkali <InlineMath math="a" /></>,
+    equivalence: <>Neutral, <InlineMath math="\mathrm{pH}\ 7" /></>,
+    ph: <>pH in the flask</>,
+  }}
+/>
+
+Between <InlineMath math="9.9\text{ cm}^3" /> and <InlineMath math="10.1\text{ cm}^3" />, the curve rockets vertically from roughly <InlineMath math="\mathrm{pH}\ 3" /> past <InlineMath math="\mathrm{pH}\ 10" />. Because phenolphthalein flips inside that steep cliff, its end point matches the true equivalence point with minimal error.
+
+## Finding the Concentration
+
+Once the titration gives you a volume, the **balanced equation** turns it into a concentration. Never assume every acid and alkali react in a <InlineMath math="1 : 1" /> ratio, because the mole coefficients <InlineMath math="a" /> and <InlineMath math="b" /> come directly from the chemistry:
+
+<BlockMath math="\frac{M_aV_a}{M_bV_b} = \frac{a}{b}" />
+
+### Mole Ratios Matter
+
+Suppose <InlineMath math="25.0\text{ cm}^3" /> of <InlineMath math="0.10\text{ mol dm}^{-3}" /> sodium hydroxide is neutralised by <InlineMath math="12.50\text{ cm}^3" /> of sulfuric acid. Sulfuric acid is a **diprotic acid**, donating two hydrogen ions per molecule:
+
+<BlockMath math="\mathrm{H_2SO_4} + 2\mathrm{NaOH} \rightarrow \mathrm{Na_2SO_4} + 2\mathrm{H_2O}" />
+
+Here <InlineMath math="a = 1" /> and <InlineMath math="b = 2" />, so substituting into the titration ratio gives the sulfuric acid molarity:
+
+<BlockMath math="M_a = \frac{1}{2} \times \frac{0.10 \times 25.0}{12.50} = 0.10\text{ mol dm}^{-3}" />
+
+Check the result directly from moles to confirm the <InlineMath math="1 : 2" /> stoichiometry:
+
+<MathContainer>
+<BlockMath math="n(\mathrm{NaOH}) = 0.10 \times 0.0250 = 0.0025\text{ mol}" />
+<BlockMath math="n(\mathrm{H_2SO_4}) = 0.10 \times 0.01250 = 0.00125\text{ mol}" />
+</MathContainer>
+
+Contrast that with a **monoprotic acid** like hydrochloric acid titrated against potassium hydroxide, where <InlineMath math="20.0\text{ cm}^3" /> of <InlineMath math="0.50\text{ mol dm}^{-3}" /> acid neutralises <InlineMath math="25.0\text{ cm}^3" /> of alkali. The balanced equation fixes a <InlineMath math="1 : 1" /> ratio:
+
+<MathContainer>
+<BlockMath math="\mathrm{HCl} + \mathrm{KOH} \rightarrow \mathrm{KCl} + \mathrm{H_2O}" />
+<BlockMath math="M_b = \frac{M_aV_a}{V_b} = \frac{0.50 \times 20.0}{25.0} = 0.40\text{ mol dm}^{-3}" />
+</MathContainer>
+
+Both flasks hold <InlineMath math="0.010\text{ mol}" /> of reactant at neutralisation, confirming complete reaction.
+
+### Equal Alkali Volumes
+
+Picture two flasks holding equal volumes of <InlineMath math="0.1\text{ mol dm}^{-3}" /> hydrochloric acid and <InlineMath math="0.1\text{ mol dm}^{-3}" /> ethanoic acid. Students often guess that ethanoic acid needs less sodium hydroxide because its starting pH is higher, around <InlineMath math="2.9" /> instead of <InlineMath math="1.0" />.
+
+In reality, both flasks require the **exact same volume of alkali**. Both acids are **monoprotic** and both contain the same total number of acid moles. As incoming <InlineMath math="\mathrm{OH^-}" /> ions remove free <InlineMath math="\mathrm{H^+}" /> ions from ethanoic acid, more un-ionised <InlineMath math="\mathrm{CH_3COOH}" /> molecules split up to replace them until every molecule has reacted.

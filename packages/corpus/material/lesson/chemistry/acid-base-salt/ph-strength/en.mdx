@@ -1,0 +1,135 @@
+export const metadata = {
+  title: "pH Scale and Acid Strength",
+  description:
+    "Calculate pH and pOH from ion concentrations, see why one pH unit is a tenfold change, and tell strong acids and alkalis apart from concentrated ones.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Acid, Base and Salt",
+};
+
+## Counting Hydrogen Ions
+
+The pH of a solution is a number that counts its hydrogen ions. The more <InlineMath math="\mathrm{H^+}" /> ions in each cubic decimetre, the **lower** the pH. At <InlineMath math="25^\circ\text{C}" />, you get the exact value straight from the hydrogen ion concentration:
+
+<BlockMath math="\mathrm{pH} = -\log[\mathrm{H^+}]" />
+
+For an alkali, find the **pOH** from the hydroxide ion concentration first. Water keeps the product of its two ion concentrations fixed at <InlineMath math="1.0 \times 10^{-14}" /> at <InlineMath math="25^\circ\text{C}" />, so pH and pOH always add up to <InlineMath math="14" />:
+
+<MathContainer>
+<BlockMath math="\mathrm{pOH} = -\log[\mathrm{OH^-}]" />
+<BlockMath math="\mathrm{pH} + \mathrm{pOH} = 14" />
+</MathContainer>
+
+## One Step Means Tenfold
+
+Because the pH scale is **logarithmic**, each single step on the scale hides a big change in ions. Every time the <InlineMath math="\mathrm{H^+}" /> concentration drops **tenfold**, the pH rises by just **one unit**.
+
+So what happens to the pH as you keep diluting <InlineMath math="0.1\text{ mol dm}^{-3}" /> hydrochloric acid? Slide the dilution factor and watch how quickly the curve flattens.
+
+<MathVisual
+  title={<>pH of Hydrochloric Acid as It Is Diluted</>}
+  description={
+    <>
+      Hydrochloric acid at <InlineMath math="0.1\text{ mol dm}^{-3}" /> is
+      diluted <InlineMath math="d" /> times along the logarithmic curve, raising
+      the pH from <InlineMath math="1" /> to <InlineMath math="2" /> at tenfold
+      dilution.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 3 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "d", min: 1, max: 10, value: 4, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "1 + log_10(x)", domain: { min: 1, max: 10 } },
+      { id: "start", kind: "point", appearance: "secondary", at: { x: 1, y: 1 } },
+      { id: "tenfold", kind: "point", appearance: "answer", at: { x: 10, y: 2 } },
+      { id: "now", kind: "marker", x: "d", y: "1 + log_10(d)", appearance: "warning" },
+    ],
+    labels: [
+      { key: "start", objectId: "start", at: { x: 1, y: 1 }, placement: "below-right" },
+      { key: "tenfold", objectId: "tenfold", at: { x: 10, y: 2 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "concentration", formula: "0.1 / d" },
+      { key: "ph", formula: "1 + log_10(d)" },
+    ],
+  }}
+  labels={{
+    d: <>Dilution factor <InlineMath math="d" /></>,
+    start: <InlineMath math="\mathrm{pH}\ 1" />,
+    tenfold: <InlineMath math="\mathrm{pH}\ 2" />,
+    concentration: <><InlineMath math="[\mathrm{H^+}]" /> in <InlineMath math="\text{mol dm}^{-3}" /></>,
+    ph: <>pH value</>,
+  }}
+/>
+
+Watch the marker climb fast at the start and then crawl gently as <InlineMath math="d" /> approaches <InlineMath math="10" />. That is why a solution at <InlineMath math="\mathrm{pH}\ 2" /> is **not** twice as acidic as one at <InlineMath math="\mathrm{pH}\ 4" />. Two pH units equal a **hundred times** the hydrogen ion concentration:
+
+<BlockMath math="\frac{10^{-2}}{10^{-4}} = 100" />
+
+Check this rule with a quick calculation for <InlineMath math="0.01\text{ mol dm}^{-3}" /> hydrochloric acid. Because hydrochloric acid is a strong monoprotic acid, <InlineMath math="[\mathrm{H^+}]" /> equals <InlineMath math="0.01\text{ mol dm}^{-3}" />, which is ten times more dilute than <InlineMath math="0.1\text{ mol dm}^{-3}" /> acid:
+
+<BlockMath math="\mathrm{pH} = -\log(0.01) = -\log(10^{-2}) = 2" />
+
+The dilution intuition agrees right away. Lowering the concentration tenfold lifts the pH from <InlineMath math="1" /> by one exact unit to <InlineMath math="2" />.
+
+## Strong Versus Concentrated
+
+Two labels get mixed up more than any others in chemistry, **strong** and **concentrated**. **Strength** describes the **degree of ionisation** in water, whereas **concentration** counts how much solute sits inside one cubic decimetre of solution.
+
+> Strong or weak tells you how completely a substance ionises, while concentrated or dilute tells you how much of it is dissolved. Concentrated vinegar is packed with molecules, yet it stays a weak acid.
+
+### Degree of Ionisation
+
+A **strong acid** like hydrochloric acid ionises completely, so every dissolved molecule splits to release an <InlineMath math="\mathrm{H^+}" /> ion. A **weak acid** like ethanoic acid ionises only partially, leaving most molecules intact in reversible equilibrium:
+
+<BlockMath math="\mathrm{CH_3COOH} \rightleftharpoons \mathrm{CH_3COO^-} + \mathrm{H^+}" />
+
+In <InlineMath math="0.1\text{ mol dm}^{-3}" /> ethanoic acid, only about one molecule in <InlineMath math="75" /> has given up its proton at any moment. In the same way, sodium hydroxide is a **strong alkali** that ionises fully, whereas aqueous ammonia is a **weak alkali**.
+
+### Four Solutions Compared
+
+If four solutions share the exact same molarity, <InlineMath math="0.1\text{ mol dm}^{-3}" />, at <InlineMath math="25^\circ\text{C}" />, will their pH values match? Compare them below.
+
+<Chart
+  title={<>pH of Strong and Weak Acids and Alkalis</>}
+  bars="apart"
+  categories={["Hydrochloric acid", "Ethanoic acid", "Aqueous ammonia", "Sodium hydroxide"]}
+  series={[
+    {
+      label: "pH value",
+      mark: "bar",
+      values: [1, -Math.log10(Math.sqrt(1.8e-5 * 0.1)), 14 + Math.log10(Math.sqrt(1.8e-5 * 0.1)), 13],
+    },
+  ]}
+  valueLabel="pH"
+  valueRange={{ min: 0, max: 14 }}
+  description={
+    <>
+      Four solutions at identical <InlineMath math="0.1\text{ mol dm}^{-3}" />{" "}
+      concentration show very different pH values because their degrees of
+      ionisation differ.
+    </>
+  }
+/>
+
+Even with identical concentration, hydrochloric acid sits near <InlineMath math="\mathrm{pH}\ 1.0" /> while ethanoic acid sits near <InlineMath math="\mathrm{pH}\ 2.9" />. Sodium hydroxide reaches <InlineMath math="\mathrm{pH}\ 13.0" /> while aqueous ammonia stops near <InlineMath math="\mathrm{pH}\ 11.1" />, because **only the degree of ionisation differs**.
+
+## pH of an Alkali
+
+Alkalis need **one extra step**, because you know the hydroxide ions first. Take <InlineMath math="0.010\text{ mol dm}^{-3}" /> sodium hydroxide. It is a strong alkali, so <InlineMath math="[\mathrm{OH^-}]" /> equals <InlineMath math="0.010\text{ mol dm}^{-3}" />, and the pOH leads to the pH:
+
+<MathContainer>
+<BlockMath math="\mathrm{pOH} = -\log(0.010) = 2" />
+<BlockMath math="\mathrm{pH} = 14 - 2 = 12" />
+</MathContainer>
+
+Check the answer by rebuilding the ion product. A pH of <InlineMath math="12" /> means <InlineMath math="[\mathrm{H^+}] = 10^{-12}\text{ mol dm}^{-3}" />, and multiplying it by the hydroxide concentration gives the value water always keeps at <InlineMath math="25^\circ\text{C}" />:
+
+<BlockMath math="10^{-12} \times 10^{-2} = 10^{-14}" />
+
+A common slip is to stop at the pOH and report sodium hydroxide as <InlineMath math="\mathrm{pH}\ 2" />. An alkali always lands above <InlineMath math="7" />, so a pH below <InlineMath math="7" /> for an alkali tells you the last step was skipped.

@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Skala pH dan Kekuatan Asam",
+  description:
+    "Hitung pH dan pOH dari konsentrasi ion, pahami mengapa satu satuan pH berarti perubahan sepuluh kali, dan bedakan asam atau basa kuat dari larutan yang pekat.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-16",
+  subject: "Asam, Basa, dan Garam",
+};
+
+## Menghitung Ion Hidrogen
+
+Nilai pH sebuah larutan adalah angka yang menghitung ion hidrogennya. Makin banyak ion <InlineMath math="\mathrm{H^+}" /> dalam setiap liter larutan, makin **rendah** nilai pH-nya. Pada suhu <InlineMath math="25^\circ\text{C}" />, nilai tepatnya dihitung langsung dari konsentrasi ion hidrogen:
+
+<BlockMath math="\mathrm{pH} = -\log[\mathrm{H^+}]" />
+
+Untuk larutan basa, hitung **pOH** dari konsentrasi ion hidroksida lebih dulu. Air menjaga hasil kali kedua konsentrasi ionnya tetap <InlineMath math="1{,}0 \times 10^{-14}" /> pada <InlineMath math="25^\circ\text{C}" />, sehingga pH dan pOH selalu berjumlah <InlineMath math="14" />:
+
+<MathContainer>
+<BlockMath math="\mathrm{pOH} = -\log[\mathrm{OH^-}]" />
+<BlockMath math="\mathrm{pH} + \mathrm{pOH} = 14" />
+</MathContainer>
+
+## Satu Langkah Sepuluh Kali
+
+Karena skala pH bersifat **logaritmik**, satu langkah kecil pada skala menyembunyikan perubahan ion yang besar. Setiap kali konsentrasi <InlineMath math="\mathrm{H^+}" /> turun **sepuluh kali**, nilai pH hanya naik **satu satuan**.
+
+Lalu, apa yang terjadi pada pH saat asam klorida <InlineMath math="0{,}1\text{ M}" /> terus diencerkan? Geser faktor pengencerannya dan amati bagaimana kurvanya makin landai.
+
+<MathVisual
+  title={<>pH Asam Klorida Saat Diencerkan</>}
+  description={
+    <>
+      Asam klorida <InlineMath math="0{,}1\text{ M}" /> diencerkan{" "}
+      <InlineMath math="d" /> kali sepanjang kurva logaritma, menaikkan pH dari{" "}
+      <InlineMath math="1" /> ke <InlineMath math="2" /> saat pengenceran
+      sepuluh kali.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10.5 }, y: { min: 0, max: 3 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "d", min: 1, max: 10, value: 4, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "curve", kind: "function", appearance: "primary", formula: "1 + log_10(x)", domain: { min: 1, max: 10 } },
+      { id: "start", kind: "point", appearance: "secondary", at: { x: 1, y: 1 } },
+      { id: "tenfold", kind: "point", appearance: "answer", at: { x: 10, y: 2 } },
+      { id: "now", kind: "marker", x: "d", y: "1 + log_10(d)", appearance: "warning" },
+    ],
+    labels: [
+      { key: "start", objectId: "start", at: { x: 1, y: 1 }, placement: "below-right" },
+      { key: "tenfold", objectId: "tenfold", at: { x: 10, y: 2 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "concentration", formula: "0.1 / d" },
+      { key: "ph", formula: "1 + log_10(d)" },
+    ],
+  }}
+  labels={{
+    d: <>Faktor pengenceran <InlineMath math="d" /></>,
+    start: <InlineMath math="\mathrm{pH}\ 1" />,
+    tenfold: <InlineMath math="\mathrm{pH}\ 2" />,
+    concentration: <><InlineMath math="[\mathrm{H^+}]" /> dalam <InlineMath math="\text{M}" /></>,
+    ph: <>Nilai pH</>,
+  }}
+/>
+
+Amati penanda yang naik cepat di awal lalu merangkak pelan saat <InlineMath math="d" /> mendekati <InlineMath math="10" />. Itulah sebabnya larutan pada <InlineMath math="\mathrm{pH}\ 2" /> **bukan** dua kali lebih asam daripada <InlineMath math="\mathrm{pH}\ 4" />. Selisih dua satuan pH berarti konsentrasi ion hidrogen **seratus kali lipat**:
+
+<BlockMath math="\frac{10^{-2}}{10^{-4}} = 100" />
+
+Uji aturan ini pada asam klorida <InlineMath math="0{,}01\text{ M}" />. Karena asam klorida adalah asam kuat monoprotik, konsentrasi <InlineMath math="[\mathrm{H^+}]" /> tepat <InlineMath math="0{,}01\text{ M}" />, sepuluh kali lebih encer daripada larutan <InlineMath math="0{,}1\text{ M}" />:
+
+<BlockMath math="\mathrm{pH} = -\log(0{,}01) = -\log(10^{-2}) = 2" />
+
+Logika pengenceran langsung cocok. Menurunkan konsentrasi sepuluh kali menaikkan pH tepat satu satuan dari <InlineMath math="1" /> menjadi <InlineMath math="2" />.
+
+## Kuat Tidak Sama dengan Pekat
+
+Dua istilah yang paling sering tertukar dalam kimia adalah **kuat** dan **pekat**. **Kekuatan** menunjukkan **derajat ionisasi** di dalam air, sedangkan **konsentrasi** menghitung banyaknya zat terlarut dalam satu liter larutan.
+
+> Kuat atau lemah menjelaskan seberapa sempurna suatu zat terionisasi, sedangkan pekat atau encer menjelaskan seberapa banyak zat itu terlarut. Cuka pekat berisi banyak molekul asam, tetapi sifatnya tetap asam lemah.
+
+### Derajat Ionisasi
+
+**Asam kuat** seperti asam klorida terionisasi sempurna sehingga setiap molekul yang larut melepas ion <InlineMath math="\mathrm{H^+}" />. **Asam lemah** seperti asam asetat hanya terionisasi sebagian, sehingga sebagian besar molekulnya bertahan utuh dalam kesetimbangan bolak-balik:
+
+<BlockMath math="\mathrm{CH_3COOH} \rightleftharpoons \mathrm{CH_3COO^-} + \mathrm{H^+}" />
+
+Dalam asam asetat <InlineMath math="0{,}1\text{ M}" />, hanya sekitar satu dari <InlineMath math="75" /> molekul yang melepas protonnya pada satu waktu. Dengan cara yang sama, natrium hidroksida adalah **basa kuat** yang terionisasi penuh, sedangkan larutan amonia adalah **basa lemah**.
+
+### Membandingkan Empat pH
+
+Jika empat larutan punya molaritas yang sama persis, <InlineMath math="0{,}1\text{ M}" />, pada suhu <InlineMath math="25^\circ\text{C}" />, apakah nilai pH-nya juga sama? Bandingkan keempatnya di bawah.
+
+<Chart
+  title={<>pH Asam dan Basa Kuat serta Lemah</>}
+  bars="apart"
+  categories={["Asam klorida", "Asam asetat", "Larutan amonia", "Natrium hidroksida"]}
+  series={[
+    {
+      label: "Nilai pH",
+      mark: "bar",
+      values: [1, -Math.log10(Math.sqrt(1.8e-5 * 0.1)), 14 + Math.log10(Math.sqrt(1.8e-5 * 0.1)), 13],
+    },
+  ]}
+  valueLabel="pH"
+  valueRange={{ min: 0, max: 14 }}
+  description={
+    <>
+      Empat larutan dengan konsentrasi sama <InlineMath math="0{,}1\text{ M}" />{" "}
+      menghasilkan pH berbeda jauh karena derajat ionisasinya tidak sama.
+    </>
+  }
+/>
+
+Meskipun konsentrasinya identik, asam klorida berada di sekitar <InlineMath math="\mathrm{pH}\ 1{,}0" /> sedangkan asam asetat di <InlineMath math="\mathrm{pH}\ 2{,}9" />. Natrium hidroksida mencapai <InlineMath math="\mathrm{pH}\ 13{,}0" /> sementara amonia berhenti di <InlineMath math="\mathrm{pH}\ 11{,}1" />, karena **hanya derajat ionisasinya yang berbeda**.
+
+## pH Larutan Basa
+
+Larutan basa butuh **satu langkah tambahan**, karena yang kamu ketahui lebih dulu adalah ion hidroksidanya. Ambil natrium hidroksida <InlineMath math="0{,}010\text{ M}" />. Zat ini basa kuat, jadi <InlineMath math="[\mathrm{OH^-}]" /> sama dengan <InlineMath math="0{,}010\text{ M}" />, dan pOH membawamu ke pH:
+
+<MathContainer>
+<BlockMath math="\mathrm{pOH} = -\log(0{,}010) = 2" />
+<BlockMath math="\mathrm{pH} = 14 - 2 = 12" />
+</MathContainer>
+
+Cek jawabannya dengan menyusun ulang hasil kali ion. Nilai pH <InlineMath math="12" /> berarti <InlineMath math="[\mathrm{H^+}] = 10^{-12}\text{ M}" />, dan mengalikannya dengan konsentrasi hidroksida memberi nilai yang selalu dijaga air pada <InlineMath math="25^\circ\text{C}" />:
+
+<BlockMath math="10^{-12} \times 10^{-2} = 10^{-14}" />
+
+Kekeliruan yang sering muncul adalah berhenti di pOH lalu menulis pH natrium hidroksida sebagai <InlineMath math="2" />. Larutan basa selalu berada di atas <InlineMath math="7" />, jadi pH di bawah <InlineMath math="7" /> untuk larutan basa menandakan langkah terakhir terlewat.
