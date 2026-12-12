@@ -1,0 +1,182 @@
+export const metadata = {
+  title: "Dynamic Equilibrium in Reversible Reactions",
+  description:
+    "See reversible reactions such as hydrated copper sulfate, learn why equilibrium needs a closed system, and watch forward and reverse rates meet in a 3D reactor.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Chemical Equilibrium",
+};
+
+## Reversible Reactions
+
+Picture a bookshop with two doors. Every minute, <InlineMath math="5" /> people walk in through the front door and <InlineMath math="5" /> people walk out through the back. Nobody stops moving, yet the headcount inside stays steady.
+
+That's how **dynamic equilibrium** works in chemistry. In a reversible reaction, products can turn right back into reactants, so we write a double arrow.
+
+<BlockMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" />
+
+### Heating Copper Sulfate
+
+Hydrated copper(II) sulfate runs in both directions on the bench. Heating the **blue crystals** drives off water and leaves a white powder, and adding water to the white powder turns it blue again while releasing heat.
+
+<BlockMath math="\mathrm{CuSO_4{\cdot}5H_2O} \rightleftharpoons \mathrm{CuSO_4} + 5\mathrm{H_2O}" />
+
+The masses balance on both sides. One mole of the blue crystals has a mass of <InlineMath math="250\text{ g}" />, and it splits into <InlineMath math="160\text{ g}" /> of anhydrous copper(II) sulfate and five moles of water:
+
+<BlockMath math="160 + 5 \times 18 = 250" />
+
+### Closed Systems
+
+Equilibrium can only form in a **closed system**, where no substance can enter or leave. Heat limestone in an open crucible and the carbon dioxide escapes into the air, so the reverse reaction never gets its chance and the solid decomposes completely.
+
+<BlockMath math="\mathrm{CaCO_3}(s) \rightleftharpoons \mathrm{CaO}(s) + \mathrm{CO_2}(g)" />
+
+In a sealed vessel the carbon dioxide stays trapped. Its concentration rises until it recombines with calcium oxide as fast as fresh carbon dioxide forms, and the mixture settles at equilibrium.
+
+## Reaching Equilibrium
+
+At the start, the flask holds only <InlineMath math="\mathrm{A}" />, so the forward reaction runs fast. As <InlineMath math="\mathrm{B}" /> builds up, the reverse reaction speeds up too until **the forward rate equals the reverse rate**. Both reactions keep going, yet the concentrations of <InlineMath math="\mathrm{A}" /> and <InlineMath math="\mathrm{B}" /> stay constant.
+
+> Chemical equilibrium never means the reaction stops or that reactants and products reach equal amounts. Only the forward and reverse speeds become equal.
+
+Watch molecules react in both directions inside the 3D reactor below. Adjust the forward rate constant, reverse rate constant, and starting amount to see both rates converge while particles keep exchanging.
+
+<DynamicEquilibriumLab
+  title={<>Dynamic Equilibrium Particle Reactor</>}
+  description={
+    <>
+      Vary the forward rate constant <InlineMath math="k_f" />, reverse rate
+      constant <InlineMath math="k_r" />, and starting reactant concentration to
+      watch molecules collide both ways until <InlineMath math="r_f = r_r" />.
+    </>
+  }
+  systems={["generic", "nitrogenDioxide", "hydrogenIodide"]}
+  forwardRate={{ min: 0.1, max: 2, value: 0.6 }}
+  reverseRate={{ min: 0.1, max: 2, value: 0.2 }}
+  initialReactant={{ min: 0.2, max: 2, value: 1 }}
+  labels={{
+    equilibrium: <>Equilibrium ratio</>,
+    forwardRate: "Forward rate constant",
+    initial: "Initial concentration",
+    rateForward: <>Forward rate <InlineMath math="r_f" /></>,
+    rateReverse: <>Reverse rate <InlineMath math="r_r" /></>,
+    reverseRate: "Reverse rate constant",
+    state: <>System state</>,
+    states: {
+      approaching: "Approaching equilibrium",
+      balanced: "Dynamic equilibrium",
+    },
+    system: "Reaction system",
+    systems: {
+      generic: {
+        equation: <><InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" /></>,
+        name: "Reversible A and B",
+        product: "Product B",
+        reactant: "Reactant A",
+      },
+      nitrogenDioxide: {
+        equation: <><InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /></>,
+        name: "Dinitrogen tetroxide",
+        product: "Nitrogen dioxide gas",
+        reactant: "Dinitrogen tetroxide gas",
+      },
+      hydrogenIodide: {
+        equation: <><InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /></>,
+        name: "Hydrogen and iodine",
+        product: "HI gas",
+        reactant: "Hydrogen and iodine gas",
+      },
+    },
+    view: "3D dynamic equilibrium particle reactor",
+  }}
+/>
+
+Notice that the particle counts stop changing while **reactions keep happening in both directions**, which is exactly what the word dynamic means.
+
+## Concentrations Level Off
+
+Inside the vessel, collisions never halt even after the particle counts flatten out. Now slide the forward rate constant <InlineMath math="k_1" /> and reverse rate constant <InlineMath math="k_2" /> on the concentration graph below. Notice whether the curves for <InlineMath math="[\mathrm{A}]" /> and <InlineMath math="[\mathrm{B}]" /> level off at the same height.
+
+<MathVisual
+  title={<>Concentrations Approaching Equilibrium</>}
+  description={
+    <>
+      The reaction <InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" />{" "}
+      starts at <InlineMath math="[\mathrm{A}] = 1\text{ M}" />. With{" "}
+      <InlineMath math="k_1 = 0.6" /> and <InlineMath math="k_2 = 0.2" />, it
+      settles at <InlineMath math="[\mathrm{A}] = 0.25\text{ M}" /> and{" "}
+      <InlineMath math="[\mathrm{B}] = 0.75\text{ M}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "reactant", kind: "function", appearance: "secondary", formula: "b/(a + b) + (a/(a + b))*exp(-(a + b)*x)", domain: { min: 0, max: 10 } },
+      { id: "product", kind: "function", appearance: "primary", formula: "(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "reactant-end", formula: "b/(a + b)" },
+      { key: "product-end", formula: "a/(a + b)" },
+      { key: "constant", formula: "a/b" },
+    ],
+  }}
+  labels={{
+    a: <>Forward rate constant <InlineMath math="k_1" /></>,
+    b: <>Reverse rate constant <InlineMath math="k_2" /></>,
+    "reactant-end": <>Equilibrium <InlineMath math="[\mathrm{A}]" /> in <InlineMath math="\text{M}" /></>,
+    "product-end": <>Equilibrium <InlineMath math="[\mathrm{B}]" /> in <InlineMath math="\text{M}" /></>,
+    constant: <>Equilibrium constant <InlineMath math="K = \dfrac{k_1}{k_2}" /></>,
+  }}
+/>
+
+You see both curves flatten at different heights. Many learners think <InlineMath math="[\mathrm{A}]" /> must equal <InlineMath math="[\mathrm{B}]" /> at equilibrium, yet **equilibrium concentrations simply stop changing**, locked in the ratio of <InlineMath math="k_1" /> to <InlineMath math="k_2" />.
+
+## Forward and Reverse Rates
+
+Now compare the speeds on the rate graph below. Watch the forward rate <InlineMath math="k_1[\mathrm{A}]" /> and reverse rate <InlineMath math="k_2[\mathrm{B}]" /> converge into one shared line.
+
+<MathVisual
+  title={<>Forward and Reverse Rates</>}
+  description={
+    <>
+      For <InlineMath math="k_1 = 0.6" /> and <InlineMath math="k_2 = 0.2" />, the
+      forward rate falls and the reverse rate climbs until they meet at{" "}
+      <InlineMath math="0.15\text{ M s}^{-1}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "forward", kind: "function", appearance: "primary", formula: "a*(b/(a + b) + (a/(a + b))*exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+      { id: "reverse", kind: "function", appearance: "secondary", formula: "b*(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "equal-rate", formula: "a*b/(a + b)" },
+    ],
+  }}
+  labels={{
+    a: <>Forward rate constant <InlineMath math="k_1" /></>,
+    b: <>Reverse rate constant <InlineMath math="k_2" /></>,
+    "equal-rate": <>Rate at equilibrium in <InlineMath math="\text{M s}^{-1}" /></>,
+  }}
+/>
+
+Once the two curves merge, **product forms and breaks down at the exact same speed**. That's why the flask looks still from outside while molecules keep colliding in both directions every second.
+
+Equal rates also fix **the ratio of the two concentrations**. Setting the forward rate equal to the reverse rate gives:
+
+<BlockMath math="k_1[\mathrm{A}] = k_2[\mathrm{B}] \implies \frac{[\mathrm{B}]}{[\mathrm{A}]} = \frac{k_1}{k_2}" />
+
+If <InlineMath math="k_1" /> is twice <InlineMath math="k_2" /> and the flask starts with <InlineMath math="0.90\text{ M}" /> of <InlineMath math="\mathrm{A}" />, equilibrium holds twice as much <InlineMath math="\mathrm{B}" /> as <InlineMath math="\mathrm{A}" />, so <InlineMath math="[\mathrm{A}] = 0.30\text{ M}" /> and <InlineMath math="[\mathrm{B}] = 0.60\text{ M}" />. That fixed ratio is the [equilibrium constant](/en/subjects/chemistry/chemical-equilibrium/equilibrium-constants), and it stays the same whatever amount of <InlineMath math="\mathrm{A}" /> you start with.

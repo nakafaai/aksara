@@ -1,0 +1,182 @@
+export const metadata = {
+  title: "Keseimbangan Dinamik dalam Tindak Balas Berbalik",
+  description:
+    "Perhati tindak balas berbalik seperti kuprum sulfat terhidrat, terangkan sebab keseimbangan memerlukan sistem tertutup, dan lihat kadar hadapan dan songsang menjadi sama.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keseimbangan Kimia",
+};
+
+## Tindak Balas Berbalik
+
+Bayangkan sebuah kedai buku yang ada dua pintu. Setiap minit, <InlineMath math="5" /> orang masuk melalui pintu depan dan <InlineMath math="5" /> orang keluar melalui pintu belakang. Pengunjung tidak pernah berhenti bergerak, tetapi bilangan orang di dalam kedai kekal sama.
+
+Begitulah cara **keseimbangan dinamik** berlaku dalam kimia. Dalam tindak balas berbalik, hasil tindak balas boleh bertukar semula menjadi bahan tindak balas, jadi kita menulisnya dengan anak panah berganda.
+
+<BlockMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" />
+
+### Kuprum Sulfat Terhidrat
+
+Kuprum(II) sulfat terhidrat menunjukkan tindak balas berbalik yang boleh kamu lihat sendiri. Pemanasan **hablur biru** menyingkirkan air dan meninggalkan serbuk putih, manakala penambahan air kepada serbuk putih itu menjadikannya biru semula sambil membebaskan haba.
+
+<BlockMath math="\mathrm{CuSO_4{\cdot}5H_2O} \rightleftharpoons \mathrm{CuSO_4} + 5\mathrm{H_2O}" />
+
+Jisimnya seimbang pada kedua-dua belah. Satu mol hablur biru berjisim <InlineMath math="250\text{ g}" /> dan terurai kepada <InlineMath math="160\text{ g}" /> kuprum(II) sulfat kontang serta lima mol air:
+
+<BlockMath math="160 + 5 \times 18 = 250" />
+
+### Sistem Tertutup
+
+Keseimbangan hanya boleh terbentuk dalam **sistem tertutup**, iaitu tiada bahan yang boleh masuk atau keluar. Jika batu kapur dipanaskan dalam mangkuk pijar terbuka, karbon dioksida terlepas ke udara, maka tindak balas songsang tidak berpeluang berlaku dan pepejal itu terurai sepenuhnya.
+
+<BlockMath math="\mathrm{CaCO_3}(s) \rightleftharpoons \mathrm{CaO}(s) + \mathrm{CO_2}(g)" />
+
+Dalam bekas tertutup, karbon dioksida kekal terperangkap. Kepekatannya meningkat sehingga gas itu bergabung semula dengan kalsium oksida sepantas karbon dioksida baharu terbentuk, lalu campuran mencapai keseimbangan.
+
+## Mencapai Keseimbangan
+
+Pada awalnya, bekas hanya mengandungi <InlineMath math="\mathrm{A}" />, jadi tindak balas ke hadapan berjalan pantas. Semakin banyak <InlineMath math="\mathrm{B}" /> terbentuk, tindak balas songsang juga makin laju sehingga **kadar ke hadapan sama dengan kadar songsang**. Kedua-dua tindak balas terus berjalan, tetapi kepekatan <InlineMath math="\mathrm{A}" /> dan <InlineMath math="\mathrm{B}" /> kekal malar.
+
+> Keseimbangan kimia tidak bermaksud tindak balas sudah berhenti atau jumlah bahan dan hasil menjadi sama. Yang sama ialah kelajuan tindak balas ke hadapan dan songsang.
+
+Perhatikan perlanggaran zarah dua hala di dalam reaktor 3D di bawah. Laraskan pemalar kadar ke hadapan, kadar songsang, dan kepekatan awal untuk melihat kedua-dua kadar bertemu sambil zarah terus bertukar.
+
+<DynamicEquilibriumLab
+  title={<>Reaktor Zarah Keseimbangan Dinamik</>}
+  description={
+    <>
+      Ubah pemalar kadar ke hadapan <InlineMath math="k_f" />, kadar songsang{" "}
+      <InlineMath math="k_r" />, dan kepekatan awal bahan untuk menyaksikan zarah
+      bertindak balas dua hala hingga <InlineMath math="r_f = r_r" />.
+    </>
+  }
+  systems={["generic", "nitrogenDioxide", "hydrogenIodide"]}
+  forwardRate={{ min: 0.1, max: 2, value: 0.6 }}
+  reverseRate={{ min: 0.1, max: 2, value: 0.2 }}
+  initialReactant={{ min: 0.2, max: 2, value: 1 }}
+  labels={{
+    equilibrium: <>Nisbah keseimbangan</>,
+    forwardRate: "Pemalar kadar ke hadapan",
+    initial: "Kepekatan awal",
+    rateForward: <>Kadar ke hadapan <InlineMath math="r_f" /></>,
+    rateReverse: <>Kadar songsang <InlineMath math="r_r" /></>,
+    reverseRate: "Pemalar kadar songsang",
+    state: <>Status sistem</>,
+    states: {
+      approaching: "Menuju keseimbangan",
+      balanced: "Keseimbangan dinamik",
+    },
+    system: "Sistem tindak balas",
+    systems: {
+      generic: {
+        equation: <><InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" /></>,
+        name: "Reversible A and B",
+        product: "Hasil B",
+        reactant: "Bahan A",
+      },
+      nitrogenDioxide: {
+        equation: <><InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /></>,
+        name: "Dinitrogen tetroxide",
+        product: "Gas nitrogen dioksida",
+        reactant: "Gas dinitrogen tetraoksida",
+      },
+      hydrogenIodide: {
+        equation: <><InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /></>,
+        name: "Hydrogen and iodine",
+        product: "Gas HI",
+        reactant: "Gas hidrogen dan iodin",
+      },
+    },
+    view: "Reaktor zarah keseimbangan dinamik 3D",
+  }}
+/>
+
+Perhatikan bahawa bilangan zarah berhenti berubah sedangkan **tindak balas terus berlaku dalam kedua-dua arah**, dan itulah maksud perkataan dinamik.
+
+## Kepekatan Menjadi Tetap
+
+Di dalam reaktor itu, perlanggaran zarah terus berlaku walaupun bilangan zarah menjadi malar. Sekarang cuba ubah pemalar kadar ke hadapan <InlineMath math="k_1" /> dan pemalar kadar songsang <InlineMath math="k_2" /> pada graf kepekatan di bawah. Lihat sama ada lengkung <InlineMath math="[\mathrm{A}]" /> dan <InlineMath math="[\mathrm{B}]" /> sentiasa mendatar pada paras yang sama.
+
+<MathVisual
+  title={<>Kepekatan Menuju Keseimbangan</>}
+  description={
+    <>
+      Tindak balas <InlineMath math="\mathrm{A} \rightleftharpoons \mathrm{B}" />{" "}
+      bermula pada <InlineMath math="[\mathrm{A}] = 1\text{ M}" />. Dengan{" "}
+      <InlineMath math="k_1 = 0.6" /> dan <InlineMath math="k_2 = 0.2" />, sistem
+      seimbang pada <InlineMath math="[\mathrm{A}] = 0.25\text{ M}" /> dan{" "}
+      <InlineMath math="[\mathrm{B}] = 0.75\text{ M}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "reactant", kind: "function", appearance: "secondary", formula: "b/(a + b) + (a/(a + b))*exp(-(a + b)*x)", domain: { min: 0, max: 10 } },
+      { id: "product", kind: "function", appearance: "primary", formula: "(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "reactant-end", formula: "b/(a + b)" },
+      { key: "product-end", formula: "a/(a + b)" },
+      { key: "constant", formula: "a/b" },
+    ],
+  }}
+  labels={{
+    a: <>Pemalar kadar ke hadapan <InlineMath math="k_1" /></>,
+    b: <>Pemalar kadar songsang <InlineMath math="k_2" /></>,
+    "reactant-end": <><InlineMath math="[\mathrm{A}]" /> keseimbangan dalam <InlineMath math="\text{M}" /></>,
+    "product-end": <><InlineMath math="[\mathrm{B}]" /> keseimbangan dalam <InlineMath math="\text{M}" /></>,
+    constant: <>Pemalar keseimbangan <InlineMath math="K = \dfrac{k_1}{k_2}" /></>,
+  }}
+/>
+
+Kamu lihat kedua-dua lengkung mendatar pada aras berbeza. Ramai pelajar tersilap sangka <InlineMath math="[\mathrm{A}]" /> mesti sama dengan <InlineMath math="[\mathrm{B}]" /> semasa seimbang, padahal **kepekatan keseimbangan hanya berhenti berubah** mengikut nisbah <InlineMath math="k_1" /> kepada <InlineMath math="k_2" />.
+
+## Kadar Hadapan dan Songsang
+
+Sekarang bandingkan kelajuannya pada graf kadar di bawah. Perhatikan kadar ke hadapan <InlineMath math="k_1[\mathrm{A}]" /> dan kadar songsang <InlineMath math="k_2[\mathrm{B}]" /> bergerak hingga bertindih.
+
+<MathVisual
+  title={<>Kadar ke Hadapan dan Kadar Songsang</>}
+  description={
+    <>
+      Bagi <InlineMath math="k_1 = 0.6" /> dan <InlineMath math="k_2 = 0.2" />,
+      kadar ke hadapan turun dan kadar songsang naik hingga bertemu di{" "}
+      <InlineMath math="0.15\text{ M s}^{-1}" /> lalu kekal sama.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 1 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 0.1, max: 1, value: 0.6, step: 0.05, label: "a" },
+      { name: "b", min: 0.1, max: 1, value: 0.2, step: 0.05, label: "b" },
+    ],
+    objects: [
+      { id: "forward", kind: "function", appearance: "primary", formula: "a*(b/(a + b) + (a/(a + b))*exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+      { id: "reverse", kind: "function", appearance: "secondary", formula: "b*(a/(a + b))*(1 - exp(-(a + b)*x))", domain: { min: 0, max: 10 } },
+    ],
+    readouts: [
+      { key: "equal-rate", formula: "a*b/(a + b)" },
+    ],
+  }}
+  labels={{
+    a: <>Pemalar kadar ke hadapan <InlineMath math="k_1" /></>,
+    b: <>Pemalar kadar songsang <InlineMath math="k_2" /></>,
+    "equal-rate": <>Kadar semasa keseimbangan dalam <InlineMath math="\text{M s}^{-1}" /></>,
+  }}
+/>
+
+Sebaik kedua-dua lengkung bercantum, **kelajuan pembentukan dan penguraian hasil menjadi tepat sama**. Itulah sebabnya campuran kelihatan tenang dari luar walaupun molekul masih berlanggar dalam kedua-dua arah setiap saat.
+
+Kadar yang sama juga menetapkan **nisbah kedua-dua kepekatan**. Menyamakan kadar hadapan dengan kadar songsang memberikan:
+
+<BlockMath math="k_1[\mathrm{A}] = k_2[\mathrm{B}] \implies \frac{[\mathrm{B}]}{[\mathrm{A}]} = \frac{k_1}{k_2}" />
+
+Jika <InlineMath math="k_1" /> dua kali <InlineMath math="k_2" /> dan kelalang bermula dengan <InlineMath math="0.90\text{ M}" /> bahan <InlineMath math="\mathrm{A}" />, keseimbangan mengandungi dua kali lebih banyak <InlineMath math="\mathrm{B}" /> berbanding <InlineMath math="\mathrm{A}" />, maka <InlineMath math="[\mathrm{A}] = 0.30\text{ M}" /> dan <InlineMath math="[\mathrm{B}] = 0.60\text{ M}" />. Nisbah tetap inilah [pemalar keseimbangan](/ms/subjek/kimia/keseimbangan-kimia/pemalar-keseimbangan), dan nilainya kekal sama walau berapa pun jumlah awal <InlineMath math="\mathrm{A}" />.

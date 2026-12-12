@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "Tetapan Kesetimbangan Kc dan Kp",
+  description:
+    "Tulis rumus Kc dari persamaan setara, abaikan padatan dan cairan murni, ubah Kc menjadi Kp, dan baca arti besar kecilnya K bagi campuran setimbang.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kesetimbangan Kimia",
+};
+
+## Menulis Rumus Kc
+
+Setiap reaksi bolak-balik punya angka pengukur tetap pada suhu tertentu untuk menunjukkan apakah campuran setimbang lebih kaya produk atau pereaksi. Kita bisa menyatakannya lewat **tetapan konsentrasi <InlineMath math="K_c" />** untuk larutan dan gas, atau **tetapan tekanan <InlineMath math="K_p" />** khusus untuk reaksi gas.
+
+Anggap <InlineMath math="K_c" /> seperti skor pertandingan antara produk di atas pecahan dan pereaksi di bawah pecahan. Jika skor <InlineMath math="K_c" /> besar, produk jauh lebih banyak saat setimbang. Untuk persamaan umum berikut, setiap konsentrasi dipangkatkan koefisiennya.
+
+<MathContainer>
+<BlockMath math="a\mathrm{A} + b\mathrm{B} \rightleftharpoons c\mathrm{C} + d\mathrm{D}" />
+<BlockMath math="K_c = \frac{[\mathrm{C}]^c\,[\mathrm{D}]^d}{[\mathrm{A}]^a\,[\mathrm{B}]^b}" />
+</MathContainer>
+
+Cek cepat untuk menguji pemahamanmu: untuk oksidasi belerang dioksida berikut, semua zat berfase gas, sehingga pangkat di dalam <InlineMath math="K_c" /> langsung mengikuti koefisien <InlineMath math="2" />, <InlineMath math="1" />, dan <InlineMath math="2" />.
+
+<BlockMath math="2\mathrm{SO_2}(g) + \mathrm{O_2}(g) \rightleftharpoons 2\mathrm{SO_3}(g) \implies K_c = \frac{[\mathrm{SO_3}]^2}{[\mathrm{SO_2}]^2[\mathrm{O_2}]}" />
+
+> Nilai K hanya bergantung pada suhu. Jumlah awal yang berbeda mengubah komposisi akhir campuran, tetapi tidak pernah mengubah nilai K itu sendiri.
+
+## Padatan dan Cairan Murni
+
+Kesalahan yang sering muncul adalah memasukkan zat padat atau cairan murni ke dalam pecahan. Kerapatan zat padat dan cairan murni tidak berubah selama reaksi, jadi **hanya fase <InlineMath math="(g)" /> dan <InlineMath math="(aq)" /> yang masuk ke <InlineMath math="K_c" />**. Selalu setarakan persamaan dulu agar pangkatnya cocok dengan koefisien.
+
+Lihat perbedaannya pada sintesis amonia dan penguraian batu kapur berikut. Pada sintesis amonia semua zat berwujud gas, sedangkan pada penguraian kapur hanya <InlineMath math="\mathrm{CO_2}" /> yang berwujud gas.
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2}(g) + 3\mathrm{H_2}(g) \rightleftharpoons 2\mathrm{NH_3}(g) \implies K_c = \frac{[\mathrm{NH_3}]^2}{[\mathrm{N_2}][\mathrm{H_2}]^3}" />
+<BlockMath math="\mathrm{CaCO_3}(s) \rightleftharpoons \mathrm{CaO}(s) + \mathrm{CO_2}(g) \implies K_c = [\mathrm{CO_2}]" />
+</MathContainer>
+
+## Tetapan Tekanan Kp
+
+Untuk campuran gas, mengukur tekanan parsial tiap gas sering jauh lebih praktis daripada mengukur konsentrasinya. Karena tekanan gas ideal berbanding lurus dengan konsentrasinya lewat <InlineMath math="RT" />, kita menghubungkan **<InlineMath math="K_p" /> dan <InlineMath math="K_c" /> melalui selisih mol gas <InlineMath math="\Delta n" />**.
+
+<BlockMath math="K_p = K_c\,(RT)^{\Delta n}, \qquad R = 0{,}0821\ \text{L atm mol}^{-1}\,\text{K}^{-1}" />
+
+Hitung <InlineMath math="\Delta n" /> sebagai jumlah koefisien gas di sisi produk dikurangi jumlah koefisien gas di sisi pereaksi, dan pastikan suhu <InlineMath math="T" /> memakai satuan Kelvin.
+
+Sebagai contoh, perhatikan penguraian gas <InlineMath math="\mathrm{N_2O_4}" /> dengan <InlineMath math="K_c = 4{,}0 \times 10^{-3}" /> pada suhu <InlineMath math="298\text{ K}" />. Di sisi kanan ada <InlineMath math="2\text{ mol}" /> gas dan di sisi kiri ada <InlineMath math="1\text{ mol}" /> gas, sehingga selisihnya positif satu.
+
+<MathContainer>
+<BlockMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g), \qquad \Delta n = 2 - 1 = 1" />
+<BlockMath math="K_p = 4{,}0 \times 10^{-3} \times (0{,}0821 \times 298)^1 \approx 0{,}098" />
+</MathContainer>
+
+Kita bisa mengecek balik hasilnya dengan membagi <InlineMath math="0{,}098" /> oleh <InlineMath math="24{,}47" />, dan nilainya kembali tepat ke <InlineMath math="4{,}0 \times 10^{-3}" />.
+
+## Membaca Besarnya K
+
+Nilai K memberi tahu **letak kesetimbangan** bahkan sebelum kamu menghitung satu konsentrasi pun:
+
+| Nilai K | Campuran setimbang |
+| :--- | :--- |
+| Lebih besar dari sekitar <InlineMath math="10^3" /> | Sebagian besar produk |
+| Antara sekitar <InlineMath math="10^{-3}" /> dan <InlineMath math="10^3" /> | Keduanya hadir dalam jumlah berarti |
+| Lebih kecil dari sekitar <InlineMath math="10^{-3}" /> | Sebagian besar pereaksi |
+
+Contoh <InlineMath math="\mathrm{N_2O_4}" /> di atas memiliki <InlineMath math="K_c = 4{,}0 \times 10^{-3}" />, dekat batas bawah, sehingga pada konsentrasi biasa wadah sebagian besar berisi <InlineMath math="\mathrm{N_2O_4}" /> tak berwarna dan hanya sedikit <InlineMath math="\mathrm{NO_2}" /> cokelat.
+
+### Membalik Persamaan
+
+Menulis reaksi secara terbalik membalik pecahannya, sehingga **tetapan barunya adalah kebalikan** dari tetapan lama. Pembentukan hidrogen iodida memiliki <InlineMath math="K_c = 64" />, jadi penguraiannya memiliki:
+
+<BlockMath math="2\mathrm{HI}(g) \rightleftharpoons \mathrm{H_2}(g) + \mathrm{I_2}(g), \qquad K_c = \frac{1}{64} \approx 0{,}016" />
+
+Tetapan yang besar pada satu arah selalu berarti tetapan yang kecil pada arah sebaliknya, karena keduanya menggambarkan campuran setimbang yang sama.
+
+### Membagi Dua Koefisien
+
+Membagi setiap koefisien dengan dua membuat setiap pangkat ikut terbagi dua, sehingga **tetapan barunya adalah akar kuadrat** dari tetapan lama:
+
+<BlockMath math="\tfrac{1}{2}\mathrm{H_2}(g) + \tfrac{1}{2}\mathrm{I_2}(g) \rightleftharpoons \mathrm{HI}(g), \qquad K_c = \sqrt{64} = 8" />
+
+Cek dengan campuran setimbang nyata dari reaksi ini, saat <InlineMath math="[\mathrm{HI}] = 1{,}6\text{ M}" /> serta <InlineMath math="[\mathrm{H_2}]" /> dan <InlineMath math="[\mathrm{I_2}]" /> masing-masing <InlineMath math="0{,}2\text{ M}" />:
+
+<BlockMath math="\frac{1{,}6}{\sqrt{0{,}2}\,\sqrt{0{,}2}} = \frac{1{,}6}{0{,}2} = 8" />

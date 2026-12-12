@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Equilibrium Calculations with K and Q",
+  description:
+    "Fill an initial, change, and equilibrium table, solve for equilibrium concentrations, check the answer against Kc, and compare Q with K to predict the direction of shift.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Chemical Equilibrium",
+};
+
+## The Equilibrium Table
+
+Knowing <InlineMath math="K_c" /> unlocks two practical jobs in chemical equilibrium problems. You can calculate **final equilibrium concentrations** from starting amounts, or predict **which way a fresh mixture will shift** before equilibrium arrives.
+
+To track how much of each substance gets used and made, build an **initial, change, equilibrium table**. Think of it like a simple bank ledger: starting balance plus or minus each transaction gives the final balance.
+
+Suppose you place <InlineMath math="1\text{ mol}" /> of <InlineMath math="\mathrm{H_2}" /> and <InlineMath math="1\text{ mol}" /> of <InlineMath math="\mathrm{I_2}" /> into a <InlineMath math="1\text{ L}" /> vessel with <InlineMath math="K_c = 64" /> for the reaction below.
+
+<BlockMath math="\mathrm{H_2}(g) + \mathrm{I_2}(g) \rightleftharpoons 2\mathrm{HI}(g)" />
+
+Since the vessel volume is <InlineMath math="1\text{ L}" />, both <InlineMath math="\mathrm{H_2}" /> and <InlineMath math="\mathrm{I_2}" /> start at <InlineMath math="1\text{ M}" />. Let <InlineMath math="x" /> react, so <InlineMath math="\mathrm{HI}" /> grows by <InlineMath math="2x" /> to match its coefficient.
+
+| Substance | <InlineMath math="\mathrm{H_2}" /> | <InlineMath math="\mathrm{I_2}" /> | <InlineMath math="\mathrm{HI}" /> |
+| :--- | :--- | :--- | :--- |
+| Initial | <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
+| Change | <InlineMath math="-x" /> | <InlineMath math="-x" /> | <InlineMath math="+2x" /> |
+| Equilibrium | <InlineMath math="1 - x" /> | <InlineMath math="1 - x" /> | <InlineMath math="2x" /> |
+
+## Solving for x
+
+Once the table is filled, **only one unknown remains**, and the <InlineMath math="K_c" /> expression pins it down.
+
+Substitute the equilibrium row into <InlineMath math="K_c" />. Both sides are perfect squares and <InlineMath math="x" /> lies between <InlineMath math="0" /> and <InlineMath math="1" />, so you can take the positive square root directly.
+
+<MathContainer>
+<BlockMath math="\frac{(2x)^2}{(1 - x)^2} = 64 \implies \frac{2x}{1 - x} = 8" />
+<BlockMath math="2x = 8 - 8x \implies x = 0.8" />
+</MathContainer>
+
+At equilibrium, <InlineMath math="[\mathrm{H_2}]" /> and <InlineMath math="[\mathrm{I_2}]" /> are each <InlineMath math="0.2\text{ M}" />, while **<InlineMath math="[\mathrm{HI}] = 1.6\text{ M}" />**. Plug those numbers back into the expression to verify your algebra.
+
+<BlockMath math="K_c = \frac{1.6^2}{0.2 \times 0.2} = \frac{2.56}{0.04} = 64" />
+
+Compare the starting and equilibrium bars on the chart below to see the mole ratio in action.
+
+<Chart
+  title={<>Initial and Equilibrium Concentrations</>}
+  bars="apart"
+  categories={["Hydrogen", "Iodine", "Hydrogen iodide"]}
+  series={[
+    { label: "Initial (M)", mark: "bar", values: [1, 1, 0] },
+    { label: "Equilibrium (M)", mark: "bar", values: [0.2, 0.2, 1.6] },
+  ]}
+  valueLabel="Concentration (M)"
+  valueRange={{ min: 0, max: 1.8 }}
+  description={
+    <>
+      Each <InlineMath math="0.8\text{ M}" /> of hydrogen and iodine consumed
+      creates <InlineMath math="1.6\text{ M}" /> of hydrogen iodide, matching the{" "}
+      <InlineMath math="1 : 1 : 2" /> stoichiometric ratio.
+    </>
+  }
+/>
+
+Losing <InlineMath math="0.8\text{ M}" /> from hydrogen and iodine produces exactly double that gain, <InlineMath math="1.6\text{ M}" />, on the hydrogen iodide side.
+
+## A One to One Reaction
+
+When every coefficient is one, **the same square root shortcut** works even faster.
+
+Test the same method on the <InlineMath math="1 : 1" /> reaction below. Place <InlineMath math="1\text{ mol}" /> each of <InlineMath math="\mathrm{A}" /> and <InlineMath math="\mathrm{B}" /> into a <InlineMath math="1\text{ L}" /> vessel when <InlineMath math="K_c = 4" />.
+
+<MathContainer>
+<BlockMath math="\mathrm{A}(g) + \mathrm{B}(g) \rightleftharpoons \mathrm{C}(g) + \mathrm{D}(g)" />
+<BlockMath math="\frac{x^2}{(1 - x)^2} = 4 \implies \frac{x}{1 - x} = 2 \implies x = \frac{2}{3} \approx 0.67" />
+</MathContainer>
+
+That gives <InlineMath math="[\mathrm{C}]" /> and <InlineMath math="[\mathrm{D}]" /> at <InlineMath math="0.67\text{ M}" /> each, with <InlineMath math="[\mathrm{A}]" /> and <InlineMath math="[\mathrm{B}]" /> at <InlineMath math="0.33\text{ M}" /> each. Checking <InlineMath math="(2/3)^2 / (1/3)^2" /> confirms <InlineMath math="K_c = 4" />.
+
+## The Reaction Quotient
+
+When you start with any mixture that might not be at equilibrium yet, compute the **reaction quotient <InlineMath math="Q" />** with the same formula as <InlineMath math="K_c" />, then compare <InlineMath math="Q" /> against <InlineMath math="K_c" /> to find the direction of shift.
+
+| Situation | Meaning | Direction of shift |
+| :--- | :--- | :--- |
+| <InlineMath math="Q < K" /> | too little product so far | to the right, forming products |
+| <InlineMath math="Q = K" /> | mixture already at equilibrium | no shift |
+| <InlineMath math="Q > K" /> | too much product | to the left, forming reactants |
+
+> Q uses the concentrations you have right now, while K uses the concentrations at equilibrium. Comparing them tells you which way the reaction still has to go.
+
+### Tipping the Balance
+
+Picture <InlineMath math="Q" /> and <InlineMath math="K" /> as the two pans of a balance. The reaction always runs in the direction that **levels the beam again**.
+
+Test how <InlineMath math="Q_c" /> compares with <InlineMath math="K_c" /> directly inside the 3D reaction vessel below. Slide the reactant and product concentrations to watch the quotient scale tip in the direction of spontaneous shift.
+
+<EquilibriumQuotientLab
+  title={<>Reaction Quotient Balance against Kc</>}
+  description={
+    <>
+      Adjust initial reactant and product concentrations for{" "}
+      <InlineMath math="\mathrm{N_2O_4} \rightleftharpoons 2\mathrm{NO_2}" /> at{" "}
+      <InlineMath math="K_c = 4" /> to track the shift until{" "}
+      <InlineMath math="Q_c = K_c" />.
+    </>
+  }
+  kc={4}
+  stoichiometry="oneToTwo"
+  reactant={{ min: 0.1, max: 4, value: 1 }}
+  product={{ min: 0, max: 4, value: 1 }}
+  labels={{
+    direction: <>Shift direction</>,
+    directions: {
+      equilibrium: <>At equilibrium</>,
+      forward: <>Shifts right</>,
+      reverse: <>Shifts left</>,
+    },
+    equation: <><InlineMath math="\mathrm{N_2O_4}(g) \rightleftharpoons 2\mathrm{NO_2}(g)" /></>,
+    kc: <>Constant <InlineMath math="K_c" /></>,
+    product: "Product concentration",
+    quotient: <>Quotient <InlineMath math="Q_c" /></>,
+    reactant: "Reactant concentration",
+    view: "3D reaction vessel and quotient balance",
+  }}
+/>
+
+Push the product slider until <InlineMath math="Q_c" /> exceeds <InlineMath math="4" /> and the vessel drives the reverse reaction until the beam levels again. Take <InlineMath math="\mathrm{H_2} + \mathrm{I_2} \rightleftharpoons 2\mathrm{HI}" /> with <InlineMath math="K_c = 64" /> when <InlineMath math="[\mathrm{H_2}]" /> and <InlineMath math="[\mathrm{I_2}]" /> are each <InlineMath math="0.5\text{ M}" />. Slide <InlineMath math="[\mathrm{HI}]" /> below to see where <InlineMath math="Q" /> crosses the flat line at <InlineMath math="K_c = 64" />.
+
+<MathVisual
+  title={<>Reaction Quotient against Hydrogen Iodide Concentration</>}
+  description={
+    <>
+      With <InlineMath math="[\mathrm{H_2}] = [\mathrm{I_2}] = 0.5\text{ M}" />, the
+      quotient follows <InlineMath math="Q = 4[\mathrm{HI}]^2" />. At{" "}
+      <InlineMath math="[\mathrm{HI}] = 2\text{ M}" />, <InlineMath math="Q = 16" />{" "}
+      sits below <InlineMath math="64" />, so the reaction shifts right.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 150 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "d", min: 0, max: 6, value: 2, step: 0.1, label: "d" },
+    ],
+    objects: [
+      { id: "quotient", kind: "function", appearance: "primary", formula: "4*x^2", domain: { min: 0, max: 6 } },
+      { id: "constant", kind: "function", appearance: "reference", formula: "64", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "d", y: "4*d^2", appearance: "answer" },
+    ],
+    readouts: [
+      { key: "quotient-value", formula: "4*d^2" },
+    ],
+  }}
+  labels={{
+    d: <>Concentration <InlineMath math="[\mathrm{HI}]" /> in <InlineMath math="\text{M}" /></>,
+    "quotient-value": <>Reaction quotient <InlineMath math="Q" /></>,
+  }}
+/>
+
+When <InlineMath math="[\mathrm{HI}]" /> hits <InlineMath math="4\text{ M}" />, <InlineMath math="Q" /> reaches <InlineMath math="64" /> and the shift stops. Push <InlineMath math="[\mathrm{HI}]" /> past <InlineMath math="4\text{ M}" /> and the marker climbs above the line, sending the reaction back to the left.
+
+### Ammonia Check
+
+Apply the same check to ammonia synthesis with <InlineMath math="K_c = 0.5" /> when every gas starts at <InlineMath math="1\text{ M}" />.
+
+<BlockMath math="Q = \frac{[\mathrm{NH_3}]^2}{[\mathrm{N_2}][\mathrm{H_2}]^3} = \frac{1^2}{1 \times 1^3} = 1" />
+
+Because <InlineMath math="Q = 1" /> is larger than <InlineMath math="K_c = 0.5" />, ammonia is in excess, so **the reaction shifts left** and breaks some ammonia back down.
