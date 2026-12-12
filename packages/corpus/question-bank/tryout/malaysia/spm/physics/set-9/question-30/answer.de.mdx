@@ -1,0 +1,26 @@
+# Eine Reihe aufbauen, dann die Reihen parallel schalten
+
+Jede Reihe addiert ihre Zellen in Reihe: <InlineMath math="5000 \times 0{,}15 = 750" /> V mit <InlineMath math="5000 \times 0{,}25 = 1250\,\Omega" /> innen. Die <InlineMath math="140" /> gleichen Reihen parallel behalten die <InlineMath math="750" /> V, **teilen** sich aber den Strom, ihr Innenwiderstand ist also <InlineMath math="1250 \div 140 = 8{,}9\,\Omega" />.
+
+<Mermaid
+  title={<>Reihe für Spannung, parallel für Strom</>}
+  description={<>Zellen in Reihe addieren Spannungen und Innenwiderstände. Gleiche Reihen parallel behalten die Spannung, teilen aber den Innenwiderstand, so treibt das Organ fast ein Ampere durchs Wasser.</>}
+  chart={`
+    flowchart LR
+      N0["Eine Reihe: EMK 5000 × 0,15 = 750 V"] --> N2["140 gleiche Reihen parallel: EMK bleibt 750 V"]
+      N1["Eine Reihe: r = 5000 × 0,25 = 1250 Ω"] --> N3["r = 1250 ÷ 140 = 8,9 Ω"]
+      N2 --> N4["I = 750 ÷ (800 + 8,9) = 0,93 A"]
+      N3 --> N4
+      N4 --> N5["V = 0,93 × 800 = 742 V"]
+  `}
+/>
+
+Durch das Wasser fließen <InlineMath math="750 \div (800 + 8{,}9) = 0{,}93" /> A, und an ihm liegen <InlineMath math="0{,}93 \times 800 = 742" /> V.
+
+**Ein Fisch parallel**: Fisch und Wasser zusammen ergeben <InlineMath math="800 \times 200 \div 1000 = 160\,\Omega" />, das Organ treibt jetzt <InlineMath math="750 \div (160 + 8{,}9) = 4{,}4" /> A. Die Spannung an beiden sinkt auf <InlineMath math="4{,}4 \times 160 = 710" /> V, und durch den Fisch fließen <InlineMath math="710 \div 200 = 3{,}6" /> A, **mehr** als vorher durch das Wasser allein.
+
+# Warum die anderen Antworten falsch sind
+
+- <InlineMath math="0{,}94\text{ A}" /> und <InlineMath math="3{,}8\text{ A}" /> lassen den **Innenwiderstand** weg, der bei kleinerer Last stärker zählt.
+- <InlineMath math="6{,}6\text{ mA}" /> und <InlineMath math="26\text{ mA}" /> folgen nur **einer Reihe**, nicht dem ganzen Organ.
+- <InlineMath math="0{,}74\text{ A}" /> teilt die alten <InlineMath math="0{,}93" /> A auf Fisch und Wasser auf, doch die kleinere Last lässt das Organ **viel mehr** Strom treiben.

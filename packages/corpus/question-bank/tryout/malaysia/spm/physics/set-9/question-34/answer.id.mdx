@@ -1,0 +1,21 @@
+# Periksa tiap pernyataan terhadap apa yang menghasilkan GGL
+
+GGL mengikuti seberapa **cepat** fluks berubah. Pada setengah laju putaran, sisi kumparan memotong medan setengah cepat, jadi nilai puncak menjadi setengah, <InlineMath math="6{,}0" /> V, dan jumlah siklus juga setengah, <InlineMath math="25" /> Hz: pernyataan I benar. Saat garis terbanyak menembus kumparan, fluks **sesaat tidak berubah**, jadi GGL nol di sana, dan II salah.
+
+<Mermaid
+  title={<>Arti Angka-angka Generator</>}
+  description={<>Nilai puncak dan frekuensi sama-sama mengikuti laju putaran, pemanasan mengikuti nilai efektif, dan komutator hanya membalik setengah negatif tiap siklus.</>}
+  chart={`
+    flowchart LR
+      N0["Setengah laju: setengah laju pemotongan dan setengah siklus (I benar)"] --> N2["Pemanasan sama dengan DC pada nilai efektif: 12 ÷ √2 = 8,5 V (III benar)"]
+      N1["Fluks terbanyak: berubah paling lambat, GGL nol (II salah)"] --> N3["Komutator: satu arah, tetapi tetap naik turun (IV salah)"]
+  `}
+/>
+
+Keluaran bolak-balik memanaskan seperti sumber tetap pada nilai efektifnya, <InlineMath math="12 \div \sqrt{2} = 8{,}5" /> V, jadi III benar. Komutator hanya membalik setengah negatif tiap siklus, jadi keluaran selalu searah tetapi tetap **naik turun** antara nol dan <InlineMath math="12" /> V, dan IV salah.
+
+# Kenapa pilihan lain salah
+
+- I dan II saja menerima II, padahal fluks terbanyak adalah saat fluks berubah **paling lambat**.
+- II dan IV saja menerima kedua pernyataan salah dan menolak I dan III, yang mengikuti **laju** pemotongan dan nilai efektif.
+- I, III dan IV menerima IV, padahal komutator memberi keluaran searah yang **berdenyut**, bukan tetap.

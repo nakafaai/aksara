@@ -1,0 +1,25 @@
+# Die Gasgesetze verbinden, die Temperatur hängt am Druck
+
+Für die feste Heliummenge bleibt <InlineMath math="pV \div T" /> gleich. Bei <InlineMath math="50" /> kPa hat sich die Luft um <InlineMath math="5 \times 6{,}5 = 32{,}5" /> K auf <InlineMath math="267{,}5" /> K abgekühlt, also <InlineMath math="V = 5{,}0 \times (100 \div 50) \times (267{,}5 \div 300) = 8{,}9" /> L: Der halbe Druck verdoppelt das Volumen, die **Kälte** nimmt etwas zurück.
+
+<Mermaid
+  title={<>Auch die Temperatur hängt vom Druck ab</>}
+  description={<>Weil die Luft mit fallendem Druck abkühlt, lässt sich der Platzpunkt nicht direkt ablesen: Druck und Temperatur dort müssen zusammen das Gasgesetz erfüllen.</>}
+  chart={`
+    flowchart LR
+      N0["pV ÷ T fest: 100 × 5,0 ÷ 300"] --> N3["V = 5,0 × (100 ÷ 50) × (267,5 ÷ 300) = 8,9 L"]
+      N1["Bei p kPa: T = 300 − 0,65(100 − p)"] --> N2["Bei 50 kPa: T = 267,5 K"]
+      N2 --> N3
+      N0 --> N4["Platzen bei 10 L: 10p ÷ (235 + 0,65p) = 500 ÷ 300"]
+      N1 --> N4
+      N4 --> N5["p = 44 kPa, mit T = 264 K"]
+  `}
+/>
+
+Beim Platzen ist <InlineMath math="V = 10" /> L, doch die Temperatur dort **hängt vom** unbekannten Druck **ab**: <InlineMath math="T = 300 - 0{,}65(100 - p) = 235 + 0{,}65p" />. Also <InlineMath math="10p \div (235 + 0{,}65p) = 500 \div 300" />, das ergibt <InlineMath math="p = 44" /> kPa, bei einer Lufttemperatur von <InlineMath math="264" /> K.
+
+# Warum die anderen Antworten falsch sind
+
+- <InlineMath math="10\text{ L}" /> und <InlineMath math="50\text{ kPa}" /> nehmen nur das Gesetz von Boyle und übersehen die **kältere** Luft.
+- <InlineMath math="11\text{ L}" /> und <InlineMath math="55\text{ kPa}" /> **drehen** das Temperaturverhältnis **um**, als würde Abkühlen ein Gas ausdehnen.
+- <InlineMath math="50\text{ kPa}" /> beim Platzen halbiert den Druck für das doppelte Volumen, doch dort ist die Luft noch **kälter**.
