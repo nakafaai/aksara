@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "Zellatmung messen",
+  description:
+    "Lies ein Respirometer mit Kalilauge und Wasser ab, sag voraus, wie der Farbtropfen wandert, und rechne seine Strecke in eine Rate der Sauerstoffaufnahme um.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Zellatmung",
+};
+
+## Gasbilanz der Zellatmung
+
+Sauerstoff ist farblos, doch eine gefärbte Flüssigkeit bewegt sich sofort, sobald aus einem verschlossenen Glas Gas verschwindet. Ein Respirometer misst so die Rate der aeroben Atmung über das **aufgenommene Sauerstoffvolumen**.
+
+Die Messung beruht auf der **Gasbilanz** der aeroben Zellatmung: Jede Glucose verbraucht sechs Sauerstoffmoleküle und liefert sechs Kohlenstoffdioxidmoleküle. Woher dieses Verhältnis stammt, rechnest du bei [aerobe Zellatmung](/de/faecher/biologie/zellatmung/aerobe-zellatmung) nach.
+
+> Wird das Kohlenstoffdioxid gebunden, bewegt sich der Tropfen im Respirometer nur durch verbrauchten Sauerstoff, und seine Strecke misst die Atmungsrate.
+
+## Messung im Respirometer
+
+Das Modell zeigt zwei dicht verschlossene Reagenzgläser nebeneinander in einem Wasserbad, beide mit keimenden Samen auf einem Drahtnetz. Unter dem Netz im rechten Glas bindet **Kalilauge** (<InlineMath math="\mathrm{KOH}" />) das gesamte abgegebene Kohlenstoffdioxid.
+
+### Röhrchen nebeneinander
+
+Weil das Kohlenstoffdioxid sofort gebunden wird, schrumpft das Gas im rechten Glas **nur um den aufgenommenen Sauerstoff**. Der rote Tropfen in seiner Kapillare kriecht langsam auf die Samen zu.
+
+Unter dem Netz im linken Glas liegt Wasser, das kein Kohlenstoffdioxid bindet. Sein roter Tropfen wandert also nur um die Differenz aus aufgenommenem Sauerstoff und abgegebenem Kohlenstoffdioxid.
+
+Beide Gläser stehen im selben Wasserbad, damit sich warmes Gas nicht ausdehnt und den Tropfen fälschlich verschiebt. Im echten Versuch prüft ein Kontrollglas ohne Samen, ob Temperatur oder Luftdruck den Tropfen bewegen.
+
+### Tropfen vorhersagen
+
+Sag es erst voraus, bevor du das Modell abspielst oder die Zeit weiterschiebst. In <InlineMath math="20" /> Minuten verschieben Samen, die Glucose oxidieren, den Tropfen im Kalilauge-Glas um <InlineMath math="30\text{ mm}" />. **Wo steht der Tropfen im Glas mit Wasser** nach <InlineMath math="20" /> Minuten?
+
+<RespirometerLab
+  title={<>Zwei Respirometer mit keimenden Samen</>}
+  description={
+    <>
+      Dieselben Samen über Kalilauge und über Wasser, <InlineMath math="20" />{" "}
+      Minuten lang im selben Wasserbad. Schieb die Zeit weiter und prüf deine
+      Vorhersage an beiden Kapillaren.
+    </>
+  }
+  oxygen={30}
+  carbonDioxide={30}
+  minutes={20}
+  labels={{
+    potash: <>Tropfen im Glas mit Kalilauge</>,
+    water: <>Tropfen im Glas mit Wasser</>,
+    quotient: <>Respiratorischer Quotient</>,
+    substrate: <>Was die Samen abbauen</>,
+    substrates: {
+      fat: <>Fett</>,
+      protein: <>Protein</>,
+      carbohydrate: <>Kohlenhydrat</>,
+      anaerobic: <>Teilweise ohne Sauerstoff</>,
+    },
+    time: "Zeit",
+    view: "Zwei Respirometer mit Samen in einem Wasserbad",
+  }}
+/>
+
+Der Tropfen im Glas mit Wasser **bewegt sich nicht**. Bei Glucose ersetzen sechs abgegebene Kohlenstoffdioxid-Moleküle genau sechs aufgenommene Sauerstoffmoleküle.
+
+Gleich viele Gasmoleküle nehmen bei gleicher Temperatur und gleichem Druck das gleiche Volumen ein. Verlorenes und dazugekommenes Gas heben sich genau auf:
+
+<BlockMath math="\Delta d = 30 - 30 = 0\text{ mm}" />
+
+Abgegebenes Kohlenstoffdioxid geteilt durch aufgenommenen Sauerstoff heißt **respiratorischer Quotient** (<InlineMath math="\mathrm{RQ}" />). Der Wert im Modell zeigt <InlineMath math="1{,}0" />, die typische Zahl für Kohlenhydrate.
+
+## Rate aus der Kapillare
+
+Jetzt machst du aus dem Wert im Glas mit Kalilauge eine Rate. Das fehlende Gas füllt die Kapillare wie ein dünner Stab und bildet einen **Zylinder mit dem Radius der Kapillarbohrung**.
+
+Die Bohrung ist <InlineMath math="1\text{ mm}" /> breit, ihr Radius also <InlineMath math="0{,}5\text{ mm}" />. Der Zylinder ist <InlineMath math="30\text{ mm}" /> lang, genau so weit wie der Tropfen gewandert ist:
+
+<MathContainer>
+<BlockMath math="V = \pi r^2 h = \pi \cdot 0{,}5^2 \cdot 30 = 7{,}5\pi \approx 23{,}6\text{ mm}^3" />
+<BlockMath math="\text{Rate} = \frac{7{,}5\pi\text{ mm}^3}{20\text{ min}} = 0{,}375\pi \approx 1{,}18\text{ mm}^3\text{ min}^{-1}" />
+</MathContainer>
+
+Prüf sowohl die Einheiten als auch den Zahlenwert auf Stimmigkeit:
+
+<BlockMath math="\text{mm}^2 \cdot \text{mm} = \text{mm}^3, \quad 0{,}375\pi \cdot 20 = 7{,}5\pi" />
+
+Volumen geteilt durch Zeit ergibt <InlineMath math="\text{mm}^3\text{ min}^{-1}" />, und die Rückrechnung liefert wieder das genaue Ausgangsvolumen.
+
+## Respirometer mit Insekt
+
+Ein anderer gängiger Schulversuch nutzt dieselbe Idee mit einem kleinen lebenden Tier, etwa einer Schabe, auf einem Drahtnetz über Natronkalk in einem verschlossenen Reagenzglas. Eine Kapillare taucht senkrecht in gefärbtes Eosin.
+
+Da Natronkalk ebenfalls Kohlenstoffdioxid bindet, **steigt das Eosin in der Kapillare hoch**, sobald das Tier Sauerstoff aufnimmt. Ein zweites Glas mit Natronkalk ohne Tier bildet im selben Wasserbad die Kontrolle.
+
+Die Rate ergibt sich genauso. Steigt das Eosin in <InlineMath math="10" /> Minuten um <InlineMath math="12\text{ mm}" /> in einer Kapillare mit <InlineMath math="0{,}5\text{ mm}" /> Radius, gilt für den aufgenommenen Sauerstoff und die Rate:
+
+<MathContainer>
+<BlockMath math="V = \pi r^2 h = \pi \cdot 0{,}5^2 \cdot 12 = 3\pi \approx 9{,}4\text{ mm}^3" />
+<BlockMath math="\text{Rate} = \frac{3\pi\text{ mm}^3}{10\text{ min}} \approx 0{,}94\text{ mm}^3\text{ min}^{-1}" />
+</MathContainer>
+
+Das ist etwas langsamer als die <InlineMath math="1{,}18\text{ mm}^3\text{ min}^{-1}" /> der keimenden Samen. Ein paar Grad wärmeres Wasserbad würde beide beschleunigen, denn die Schritte der Zellatmung werden **von Enzymen gesteuert**.

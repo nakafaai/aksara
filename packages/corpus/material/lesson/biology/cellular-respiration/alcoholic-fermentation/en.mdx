@@ -1,0 +1,240 @@
+export const metadata = {
+  title: "Alcoholic Fermentation",
+  description:
+    "Test yeast for ethanol and carbon dioxide, see how rice roots survive waterlogged mud, and compare the glucose that respiration and fermentation use for the same ATP.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-20",
+  subject: "Cellular Respiration",
+};
+
+## Fermentation beyond Muscle
+
+Yeast, rice roots and *Lactobacillus* bacteria ferment too when oxygen is short or missing. Yeast and rice roots make **ethanol and carbon dioxide**, while *Lactobacillus* makes lactic acid just as your muscle fibres do.
+
+Each one runs short of oxygen in a different place: yeast in a tube sealed with oil, rice roots in waterlogged mud, and *Lactobacillus* in milk.
+
+Lactic acid fermentation in muscle and milk has its own page, [lactic acid fermentation](/en/subjects/biology/cellular-respiration/lactic-acid-fermentation). Yeast and rice roots take the other path and make ethanol.
+
+> Yeast and oxygen-starved roots turn pyruvic acid into ethanol and carbon dioxide, which keeps glycolysis running at just two ATP per glucose.
+
+## Yeast in a Sealed Tube
+
+Yeast is a tiny fungus, the one that makes bread dough rise. Without oxygen, it carries out **alcoholic fermentation**, turning one glucose into two molecules of ethanol and two of carbon dioxide:
+
+<MathContainer>
+<BlockMath math="\text{glucose} \rightarrow \text{ethanol} + \text{carbon dioxide} + \text{energy } (210\text{ kJ})" />
+<BlockMath math="\mathrm{C_6H_{12}O_6} \rightarrow 2\mathrm{C_2H_5OH} + 2\mathrm{CO_2}" />
+</MathContainer>
+
+A common school experiment tests for these products with two boiling tubes. Tube A holds <InlineMath math="15\text{ cm}^3" /> of <InlineMath math="5\%" /> glucose solution that was boiled and cooled, <InlineMath math="5\text{ cm}^3" /> of <InlineMath math="5\%" /> yeast suspension, and a **layer of paraffin oil** on top.
+
+A delivery tube carries the gas from tube A into limewater. Tube B, the control, is set up the same way without the yeast suspension:
+
+| Step | Reason |
+| :--- | :--- |
+| Boil the glucose solution | Drives out dissolved oxygen, so there's no oxygen left |
+| Cool it before adding yeast | Heat denatures yeast enzymes and kills the yeast |
+| Pour on paraffin oil | Stops oxygen from the air dissolving back in |
+| Bubble the gas into limewater | Limewater turns cloudy with carbon dioxide |
+
+In the model, run the experiment and compare the bubbles, the limewater and the thermometer in both tubes. Then change the water bath temperature and watch how fast tube A bubbles.
+
+<YeastFermentationLab
+  title={<>Yeast Fermenting Glucose under Paraffin Oil</>}
+  description={
+    <>
+      Tube A has <InlineMath math="5\%" /> glucose and yeast. Tube B has only
+      glucose. Both sit in a water bath. Set the bath anywhere from{" "}
+      <InlineMath math="10^\circ\text{C}" /> to{" "}
+      <InlineMath math="60^\circ\text{C}" /> and compare the limewater.
+    </>
+  }
+  glucose={5}
+  temperature={{ min: 10, max: 60, value: 30 }}
+  labels={{
+    temperature: "Water bath temperature",
+    rate: <>Bubbles per minute</>,
+    collected: <>Carbon dioxide collected</>,
+    limewater: <>Limewater</>,
+    clear: <>clear</>,
+    milky: <>cloudy</>,
+    time: "Time",
+    smell: <>What tube A smells of</>,
+    ethanol: <>alcohol (ethanol)</>,
+    none: <>nothing</>,
+    yeast: "Tube A, with yeast",
+    control: "Tube B, no yeast",
+    warmth: <>How warm each tube is</>,
+    parts: {
+      paraffin: "Paraffin oil",
+      limewater: "Limewater",
+      bath: "Water bath",
+      thermometer: "Thermometer",
+    },
+    view: "Two boiling tubes in a water bath with delivery tubes into limewater",
+  }}
+/>
+
+At the end, tube A's limewater turns cloudy, the mixture gets warmer, and it smells of alcohol, while tube B hasn't changed. Before you read on, decide **which observation proves fermentation** and what tube B rules out.
+
+Cloudy limewater shows carbon dioxide, but aerobic respiration gives off carbon dioxide too, so that alone isn't enough. The smell of alcohol shows ethanol, which only fermentation makes, so **the ethanol smell is the proof of fermentation**.
+
+The rise in temperature shows that some energy escapes as heat. Tube B's limewater stays clear, proving the carbon dioxide in tube A came from the yeast, not from the air or the glucose solution.
+
+## Rice Roots under Water
+
+Plants ferment too. Roots normally take their oxygen from the air in tiny spaces between soil grains.
+
+In a waterlogged paddy field, water fills those spaces and **oxygen diffuses through water about <InlineMath math="10{,}000" /> times more slowly** than through air. Mud oxygen runs out quickly, so root cells switch to alcoholic fermentation and make ethanol and carbon dioxide.
+
+How does rice survive in a paddy? Its roots have **aerenchyma**, large air spaces in the cortex of the root and stem that work like air pipes from the shoot all the way to the root tip.
+
+Rice roots form aerenchyma even in drained soil and build more when waterlogged. Older upper parts of rice roots also build a barrier layer that stops oxygen leaking out into the mud.
+
+Dryland crops such as maize, wheat and barley don't build that barrier, so waterlogging damages them. When fermentation lasts too long, roots get too little ATP and toxic ethanol builds up until root cells die.
+
+In the paddy model, flood the soil, then compare rice with a dryland crop on soil oxygen, fermentation share, and root ethanol.
+
+<PaddyRootLab
+  title={<>Rice and a Dryland Crop in Waterlogged Mud</>}
+  description={
+    <>
+      A paddy field with an X-ray view into the mud and a lens on one root.
+      Flood or drain the soil and follow the oxygen down the aerenchyma to the
+      root tip.
+    </>
+  }
+  atp={36}
+  plants={["rice", "dryland"]}
+  labels={{
+    water: "Field",
+    waters: { drained: "Drained", flooded: "Waterlogged" },
+    plant: "Plant",
+    plants: { rice: "Rice", dryland: "Dryland crop" },
+    oxygen: <>Soil oxygen at the roots</>,
+    fermentation: <>Root energy from fermentation</>,
+    ethanol: <>Ethanol in the root</>,
+    roots: <>How the roots are doing</>,
+    healthy: <>healthy</>,
+    damaged: <>damaged</>,
+    parts: {
+      water: "Floodwater",
+      mud: "Mud",
+      root: "Root",
+      aerenchyma: "Aerenchyma, the air spaces",
+    },
+    view: "A paddy field with an X-ray view of the rice roots in the mud",
+  }}
+/>
+
+When the soil drains again, air returns to the spaces between the soil grains. The root cells of both plants go back to aerobic respiration and get about <InlineMath math="36" /> ATP per glucose again.
+
+## Fermented Food and Fuel
+
+People have put fermenting microbes to work for thousands of years. Each product below relies on one fermentation product, and **the organism decides which one** you get:
+
+| Product | Organism | Fermentation product used |
+| :--- | :--- | :--- |
+| Yogurt and cheese | *Lactobacillus* | Lactic acid sets the milk proteins |
+| Bread | Yeast | Carbon dioxide makes the dough rise |
+| Tapai | Moulds and yeasts in ragi | Moulds turn starch into sugar, yeasts make a little alcohol |
+| Bioethanol | Yeast | Ethanol from sugarcane or maize starch becomes fuel |
+
+## One Glucose on Three Paths
+
+All three paths start the same way, with glycolysis in the cytoplasm. They split over one question: **what happens to pyruvic acid next decides how much energy is released**.
+
+| Feature | Aerobic respiration | Lactic acid fermentation | Alcoholic fermentation |
+| :--- | :--- | :--- | :--- |
+| Oxygen | Needed | Not needed | Not needed |
+| Where it happens | Cytoplasm and mitochondria | Cytoplasm | Cytoplasm |
+| Products | <InlineMath math="\mathrm{CO_2}" /> and water | Lactic acid | Ethanol and <InlineMath math="\mathrm{CO_2}" /> |
+| Energy per mole of glucose | <InlineMath math="2{,}898\text{ kJ}" /> | <InlineMath math="150\text{ kJ}" /> | <InlineMath math="210\text{ kJ}" /> |
+| ATP per glucose | About <InlineMath math="36" /> | <InlineMath math="2" /> | <InlineMath math="2" /> |
+| Examples | Most cells | Muscle cells, *Lactobacillus* | Yeast, rice roots |
+
+Fermentation leaves most of glucose's energy still trapped inside lactic acid or ethanol. Ethanol proves it because it still burns as bioethanol fuel.
+
+### Glucose for the Same ATP
+
+So **for the same ATP, a fermenting cell breaks down far more glucose**. In this graph, slide the amount of ATP needed and compare the heights of the two points.
+
+<MathVisual
+  title={<>How Much Glucose a Cell Needs for Its ATP</>}
+  description={
+    <>
+      Aerobic respiration makes about <InlineMath math="36" /> ATP per glucose.
+      Fermentation makes only <InlineMath math="2" />. Along the bottom is the
+      ATP the cell needs, and up the side is the number of glucose molecules
+      it uses.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 76 }, y: { min: 0, max: 38 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "a", min: 2, max: 72, value: 36, step: 2, label: "a" },
+    ],
+    objects: [
+      { id: "aerobic", kind: "function", appearance: "primary", formula: "x/36", domain: { min: 0, max: 72 } },
+      { id: "ferment", kind: "function", appearance: "warning", formula: "x/2", domain: { min: 0, max: 72 } },
+      { id: "aerobic-now", kind: "marker", x: "a", y: "a/36", appearance: "primary" },
+      { id: "ferment-now", kind: "marker", x: "a", y: "a/2", appearance: "warning" },
+    ],
+    labels: [
+      { key: "aer", objectId: "aerobic", at: { x: 60, y: 60 / 36 }, placement: "above" },
+      { key: "fer", objectId: "ferment", at: { x: 30, y: 15 }, placement: "above-left" },
+    ],
+    readouts: [
+      { key: "aerobic-glucose", formula: "a/36" },
+      { key: "ferment-glucose", formula: "a/2" },
+    ],
+  }}
+  labels={{
+    a: <>ATP needed</>,
+    aer: <>Aerobic respiration</>,
+    fer: <>Fermentation</>,
+    "aerobic-glucose": <>Glucose for aerobic respiration</>,
+    "ferment-glucose": <>Glucose for fermentation</>,
+  }}
+/>
+
+Say a muscle cell needs <InlineMath math="72" /> ATP. How many glucose molecules does each path use? **Divide the ATP needed by the ATP per glucose**:
+
+<MathContainer>
+<BlockMath math="\text{Aerobic respiration} = \frac{72}{36} = 2\text{ glucose}" />
+<BlockMath math="\text{Fermentation} = \frac{72}{2} = 36\text{ glucose}" />
+</MathContainer>
+
+Check by multiplying back and comparing the glucose ratio:
+
+<BlockMath math="2 \times 36 = 72, \quad 36 \times 2 = 72, \quad \frac{36}{2} = 18" />
+
+Fermentation uses **<InlineMath math="18" /> times as much glucose**, which is why a muscle's glucose store runs down so fast in a sprint. Set the slider to <InlineMath math="72" />, and the graph shows the same numbers.
+
+### Muscle against Yeast
+
+Now try one yourself before reading the working. A sprinter's leg muscle and a yeast culture each make <InlineMath math="0.6\text{ mol}" /> of ATP by fermentation.
+
+Find the mass of glucose each uses, name each one's products with their masses, and work out the glucose mass the muscle would need aerobically. The molar mass of lactic acid is <InlineMath math="90" /> and of ethanol <InlineMath math="46\text{ g mol}^{-1}" />.
+
+Both kinds of fermentation give <InlineMath math="2" /> ATP per glucose, so **the muscle and the yeast use the same amount of glucose**:
+
+<BlockMath math="\text{Glucose} = \frac{0.6}{2} = 0.3\text{ mol} = 0.3 \times 180 = 54\text{ g}" />
+
+Their products differ. The muscle turns each glucose into two lactic acid molecules, whereas the yeast turns it into two ethanol and two carbon dioxide molecules:
+
+<MathContainer>
+<BlockMath math="\text{Muscle: lactic acid} = 0.6\text{ mol} = 0.6 \times 90 = 54\text{ g}" />
+<BlockMath math="\text{Yeast: ethanol} = 0.6 \times 46 = 27.6\text{ g}, \quad \mathrm{CO_2} = 0.6 \times 44 = 26.4\text{ g}" />
+</MathContainer>
+
+Check the conservation of mass and compare with the aerobic glucose requirement:
+
+<MathContainer>
+<BlockMath math="27.6 + 26.4 = 54\text{ g}" />
+<BlockMath math="\text{Aerobic glucose} = \frac{0.6}{36} = \frac{1}{60}\text{ mol} = \frac{180}{60} = 3\text{ g}, \quad \frac{54}{3} = 18" />
+</MathContainer>
+
+In fermentation the products weigh exactly the same as the glucose (<InlineMath math="54\text{ g}" />) because no oxygen is added. Aerobically the muscle needs just <InlineMath math="3\text{ g}" /> of glucose, matching the <InlineMath math="18" />-fold ratio from the graph and the <InlineMath math="72" /> ATP example.
