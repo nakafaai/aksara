@@ -1,0 +1,157 @@
+export const metadata = {
+  title: "Reflexes and Reaction Time",
+  description:
+    "Sort voluntary from involuntary actions, trace two reflex arcs through the spinal cord, time your reactions with a falling ruler, and see how disease slows signals.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Coordination and Response in Humans",
+};
+
+## Voluntary or Involuntary
+
+Writing your name, kicking a ball and pressing a brake are **voluntary actions**. You decide to do them, and the decision starts in the cerebrum, the thinking part of the brain. Practice makes them smoother, but they always take time because the brain must process the stimulus first.
+
+**Involuntary actions** happen without a decision. Some are reflexes, like blinking when dust flies at your eye. Others keep you alive without you noticing, like your heartbeat, breathing and the movement of food along the gut, controlled by the medulla oblongata and the autonomic nervous system.
+
+Both kinds run on the impulses and synapses explained in [neurones and synapses](/en/subjects/biology/coordination/neurones-and-synapses).
+
+## Inside a Reflex Arc
+
+A **reflex action** is fast, automatic and the same every time. Its pathway is a **reflex arc**, and for many reflexes the coordination centre is the spinal cord, not the brain.
+
+> A reflex is quick because the impulse turns round in the spinal cord, so the muscle responds before the brain becomes aware of the stimulus.
+
+### The Withdrawal Reflex
+
+When your finger touches a hot pan, the impulse follows this path:
+
+1. Heat receptors in the skin detect the stimulus.
+2. An **afferent neurone** carries the impulse into the spinal cord through the dorsal root.
+3. An interneurone in the grey matter passes it on.
+4. An efferent neurone carries it out through the ventral root.
+5. The biceps contracts and the hand pulls away.
+
+At the same moment, the interneurone also sends impulses up the spinal cord to the brain. That is why **you feel the pain just after your hand has moved**.
+
+### Two Arcs Compared
+
+The **knee jerk** has a shorter arc. In the model below, switch between the withdrawal reflex and the knee jerk, then step through each pathway and count its neurones and synapses.
+
+<ReflexArcLab
+  title={<>Withdrawal Reflex and Knee-Jerk Reflex Arcs</>}
+  description={
+    <>
+      Explore a transverse spinal-cord cross-section comparing the three-neurone
+      withdrawal pathway from a hot object against the two-neurone knee-jerk
+      pathway.
+    </>
+  }
+  reflexes={["withdrawal", "kneeJerk"]}
+  labels={{
+    parts: {
+      dorsalRoot: "Dorsal root",
+      effector: "Effector muscle",
+      greyMatter: "Grey matter",
+      motorNeuron: "Efferent neurone",
+      receptor: "Stimulus receptor",
+      relayNeuron: "Interneurone",
+      sensoryNeuron: "Afferent neurone",
+      ventralRoot: "Ventral root",
+      whiteMatter: "White matter",
+    },
+    pathway: <>Impulse pathway</>,
+    reflex: "Reflex type",
+    reflexes: {
+      kneeJerk: {
+        name: "Knee-jerk reflex",
+        response: <>Lower leg kicks forward</>,
+        stimulus: <>Tap on patellar tendon</>,
+      },
+      withdrawal: {
+        name: "Withdrawal reflex",
+        response: <>Hand pulls rapidly from heat</>,
+        stimulus: <>Finger touches a hot pan</>,
+      },
+    },
+    step: "Impulse step",
+    synapses: <>Synapse count</>,
+    view: "Three-dimensional spinal cord cross-section and limb reflex arc",
+  }}
+/>
+
+The withdrawal reflex uses **three neurones and two synapses**, because an interneurone sits between the afferent and efferent neurones. The knee jerk uses only two neurones and one synapse, so the tap on the tendon reaches the thigh muscle even faster. Doctors tap the knee to check that this arc and the spinal cord work.
+
+## Timing Your Reactions
+
+**Reaction time** is the time from a stimulus to the response. The chart below compares three responses, from a spinal reflex to a decision made by the brain.
+
+<BarChart
+  title={<>Reaction Times for Several Responses</>}
+  description={
+    <>
+      Typical time in milliseconds from stimulus to response for the knee jerk,
+      catching a ruler, and braking a car.
+    </>
+  }
+  yAxisLabel="Reaction time (ms)"
+  data={[
+    { name: "Knee jerk", value: 50 },
+    { name: "Catching a ruler", value: 200 },
+    { name: "Pressing the brake", value: 700 },
+  ]}
+  chartConfig={{ value: { label: "Reaction time", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
+/>
+
+The knee jerk takes about <InlineMath math="50\text{ ms}" />, while pressing a brake takes about <InlineMath math="700\text{ ms}" />, fourteen times as long. To brake, light from the hazard must reach the eye, travel to the brain, be judged, and then travel down to the leg. **Every decision adds time**, and so does every extra synapse.
+
+## The Ruler Drop Test
+
+You can measure your own reaction time with a ruler. A partner holds it just above your open fingers and lets go without warning, and you **catch it as fast as you can**. The distance it fell gives the time, because a falling object speeds up at a known rate:
+
+<BlockMath math="t = \sqrt{\frac{2d}{g}}" />
+
+Here <InlineMath math="d" /> is the distance fallen in metres and <InlineMath math="g = 9.8\text{ m s}^{-2}" /> is the acceleration due to gravity. In the graph below, slide the fall distance and compare the reaction time for each catch.
+
+<MathVisual
+  title={<>Reaction Time from the Distance a Ruler Falls</>}
+  description={
+    <>
+      Reaction time (tenths of a second) against fall distance in units of{" "}
+      <InlineMath math="5\text{ cm}" /> with{" "}
+      <InlineMath math="g = 9.8\text{ m s}^{-2}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.2, max: 6, value: 4, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "time", kind: "function", appearance: "primary", formula: "10sqrt(x/98)", domain: { min: 0, max: 6.5 } },
+      { id: "now", kind: "marker", x: "c", y: "10sqrt(c/98)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "distance", formula: "5c" },
+      { key: "time", formula: "1000sqrt(c/98)" },
+    ],
+  }}
+  labels={{
+    c: <>Falling distance <InlineMath math="c" /> in units of five centimetres</>,
+    distance: <>Falling distance in centimetres</>,
+    time: <>Reaction time in milliseconds</>,
+  }}
+/>
+
+A catch after a drop of <InlineMath math="12\text{ cm}" /> gives:
+
+<BlockMath math="t = \sqrt{\frac{2 \times 0.12\text{ m}}{9.8\text{ m s}^{-2}}} \approx 0.16\text{ s}" />
+
+That is about **three times as long as a knee jerk**, because catching the ruler is a voluntary action. Repeat the test several times and take the mean, since a single catch can be lucky.
+
+## When Signals Go Wrong
+
+Anything that slows synapses slows reactions. **Alcohol** and many illegal drugs disrupt synaptic transmission, so a drunk driver reacts later and misjudges distances. That is why the law limits how much alcohol a driver may have in the blood.
+
+Some diseases damage the neurones themselves. In **Alzheimer's disease**, neurones in the brain die and memory fades. In **Parkinson's disease**, neurones that make the transmitter dopamine die, so movements become slow and shaky. In **multiple sclerosis**, the myelin sheath is damaged, so impulses slow down or stop along the affected nerves.

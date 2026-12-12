@@ -1,0 +1,157 @@
+export const metadata = {
+  title: "Refleks dan Waktu Reaksi",
+  description:
+    "Bedakan gerak sadar dan tak sadar, telusuri dua lengkung refleks di sumsum tulang belakang, ukur waktu reaksi dengan penggaris jatuh, dan kenali gangguan saraf.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Sistem Koordinasi dan Tanggapan pada Manusia",
+};
+
+## Gerak Sadar dan Tak Sadar
+
+Menulis nama, menendang bola, dan menginjak rem adalah **gerak sadar**. Kamu memutuskan untuk melakukannya, dan keputusan itu dimulai di otak besar, bagian otak yang berpikir. Latihan membuatnya lebih lancar, tetapi gerak sadar selalu butuh waktu karena otak harus mengolah rangsangan lebih dulu.
+
+**Gerak tak sadar** terjadi tanpa keputusan. Sebagian berupa refleks, seperti berkedip saat debu menuju matamu. Sebagian lagi menjaga tubuh tetap hidup tanpa kamu sadari, seperti detak jantung, pernapasan, dan gerakan makanan di saluran pencernaan, yang diatur oleh sumsum lanjutan dan sistem saraf otonom.
+
+Keduanya berjalan dengan impuls dan sinapsis yang dijelaskan di [neuron dan sinapsis](/id/materi/biologi/sistem-koordinasi/neuron-dan-sinapsis).
+
+## Jalur Lengkung Refleks
+
+**Gerak refleks** berlangsung cepat, otomatis, dan selalu sama. Jalurnya disebut **lengkung refleks**, dan pada banyak refleks pusat koordinasinya adalah sumsum tulang belakang, bukan otak.
+
+> Refleks berlangsung cepat karena impuls berbalik arah di sumsum tulang belakang, sehingga otot bereaksi sebelum otak menyadari rangsangannya.
+
+### Refleks Menarik Tangan
+
+Saat jarimu menyentuh panci panas, impuls mengikuti jalur ini:
+
+1. Reseptor panas di kulit mendeteksi rangsangan.
+2. **Neuron sensorik** membawa impuls ke sumsum tulang belakang melalui akar dorsal.
+3. Neuron penghubung di substansi kelabu meneruskannya.
+4. Neuron motorik membawanya keluar melalui akar ventral.
+5. Otot bisep berkontraksi dan tangan tertarik menjauh.
+
+Pada saat yang sama, neuron penghubung juga mengirim impuls naik melalui sumsum tulang belakang ke otak. Itulah sebabnya **rasa sakit baru terasa setelah tanganmu bergerak**.
+
+### Dua Lengkung Refleks
+
+**Refleks lutut** memiliki lengkung yang lebih pendek. Pada model berikut, beralihlah antara refleks menarik tangan dan refleks lutut, lalu telusuri setiap jalur dan hitung neuron serta sinapsisnya.
+
+<ReflexArcLab
+  title={<>Lengkung Refleks Penarikan Tangan dan Refleks Lutut</>}
+  description={
+    <>
+      Amati penampang melintang sumsum tulang belakang dan bandingkan jalur
+      refleks tiga neuron saat menyentuh benda panas dengan refleks dua neuron
+      pada ketukan tendon lutut.
+    </>
+  }
+  reflexes={["withdrawal", "kneeJerk"]}
+  labels={{
+    parts: {
+      dorsalRoot: "Akar dorsal",
+      effector: "Otot efektor",
+      greyMatter: "Substansi kelabu",
+      motorNeuron: "Neuron motorik",
+      receptor: "Reseptor rangsang",
+      relayNeuron: "Neuron penghubung",
+      sensoryNeuron: "Neuron sensorik",
+      ventralRoot: "Akar ventral",
+      whiteMatter: "Substansi putih",
+    },
+    pathway: <>Urutan lintasan impuls</>,
+    reflex: "Jenis refleks",
+    reflexes: {
+      kneeJerk: {
+        name: "Refleks lutut",
+        response: <>Tungkai bawah menendang ke depan</>,
+        stimulus: <>Ketukan pada tendon patela</>,
+      },
+      withdrawal: {
+        name: "Refleks menarik tangan",
+        response: <>Tangan ditarik cepat menjauhi panas</>,
+        stimulus: <>Jari menyentuh panci panas</>,
+      },
+    },
+    step: "Tahap perjalanan impuls",
+    synapses: <>Jumlah sinapsis</>,
+    view: "Penampang melintang sumsum tulang belakang dan lengkung refleks tiga dimensi",
+  }}
+/>
+
+Refleks menarik tangan memakai **tiga neuron dan dua sinapsis**, karena ada neuron penghubung di antara neuron sensorik dan neuron motorik. Refleks lutut hanya memakai dua neuron dan satu sinapsis, sehingga ketukan pada tendon lebih cepat sampai ke otot paha. Dokter mengetuk lutut untuk memeriksa apakah lengkung ini dan sumsum tulang belakang bekerja baik.
+
+## Mengukur Waktu Reaksi
+
+**Waktu reaksi** adalah waktu dari datangnya rangsangan hingga muncul tanggapan. Diagram berikut membandingkan tiga tanggapan, dari refleks spinal hingga keputusan yang diambil otak.
+
+<BarChart
+  title={<>Waktu Reaksi untuk Beberapa Tanggapan</>}
+  description={
+    <>
+      Waktu khas dalam milidetik dari rangsangan hingga tanggapan untuk refleks
+      lutut, menangkap penggaris, dan menginjak rem.
+    </>
+  }
+  yAxisLabel="Waktu reaksi (ms)"
+  data={[
+    { name: "Refleks lutut", value: 50 },
+    { name: "Menangkap penggaris", value: 200 },
+    { name: "Menginjak rem", value: 700 },
+  ]}
+  chartConfig={{ value: { label: "Waktu reaksi", colors: { light: ["var(--chart-2)"], dark: ["var(--chart-2)"] } } }}
+/>
+
+Refleks lutut butuh sekitar <InlineMath math="50\ \text{ms}" />, sedangkan menginjak rem butuh sekitar <InlineMath math="700\ \text{ms}" />, empat belas kali lebih lama. Untuk mengerem, cahaya dari bahaya harus sampai ke mata, diteruskan ke otak, dinilai, lalu dikirim turun ke kaki. **Setiap keputusan menambah waktu**, begitu pula setiap sinapsis tambahan.
+
+## Uji Penggaris Jatuh
+
+Kamu bisa mengukur waktu reaksimu sendiri dengan penggaris. Seorang teman memegang penggaris tepat di atas jarimu yang terbuka dan melepasnya tanpa aba-aba, lalu kamu **menangkapnya secepat mungkin**. Jarak jatuhnya menunjukkan waktu reaksi, karena benda jatuh bertambah cepat dengan laju yang sudah diketahui:
+
+<BlockMath math="t = \sqrt{\frac{2d}{g}}" />
+
+Di sini <InlineMath math="d" /> adalah jarak jatuh dalam meter dan <InlineMath math="g = 9{,}8\ \text{m/s}^2" /> adalah percepatan gravitasi. Pada grafik berikut, geser jarak jatuh dan bandingkan waktu reaksi untuk setiap tangkapan.
+
+<MathVisual
+  title={<>Waktu Reaksi dari Jarak Jatuh Penggaris</>}
+  description={
+    <>
+      Waktu reaksi (persepuluh detik) terhadap jarak jatuh dalam satuan{" "}
+      <InlineMath math="5\ \text{cm}" /> dengan{" "}
+      <InlineMath math="g = 9{,}8\ \text{m/s}^2" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6.5 }, y: { min: 0, max: 3 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "c", min: 0.2, max: 6, value: 4, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "time", kind: "function", appearance: "primary", formula: "10sqrt(x/98)", domain: { min: 0, max: 6.5 } },
+      { id: "now", kind: "marker", x: "c", y: "10sqrt(c/98)", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "distance", formula: "5c" },
+      { key: "time", formula: "1000sqrt(c/98)" },
+    ],
+  }}
+  labels={{
+    c: <>Jarak jatuh <InlineMath math="c" /> dalam satuan lima sentimeter</>,
+    distance: <>Jarak jatuh dalam sentimeter</>,
+    time: <>Waktu reaksi dalam milidetik</>,
+  }}
+/>
+
+Tangkapan setelah jatuh <InlineMath math="12\ \text{cm}" /> memberikan:
+
+<BlockMath math="t = \sqrt{\frac{2 \times 0{,}12\ \text{m}}{9{,}8\ \text{m/s}^2}} \approx 0{,}16\ \text{s}" />
+
+Waktu itu sekitar **tiga kali lebih lama dari refleks lutut**, karena menangkap penggaris adalah gerak sadar. Ulangi uji ini beberapa kali dan hitung rata-ratanya, sebab satu tangkapan saja bisa kebetulan.
+
+## Saat Sinyal Terganggu
+
+Apa pun yang memperlambat sinapsis juga memperlambat reaksi. **Alkohol** dan banyak narkoba mengganggu penghantaran di sinapsis, sehingga pengemudi yang mabuk bereaksi lebih lambat dan salah menilai jarak. Karena itu, hukum membatasi kadar alkohol dalam darah pengemudi.
+
+Beberapa penyakit merusak neuron itu sendiri. Pada **penyakit Alzheimer**, neuron di otak mati dan daya ingat memudar. Pada **penyakit Parkinson**, neuron penghasil neurotransmiter dopamin mati, sehingga gerakan menjadi lambat dan gemetar. Pada **sklerosis multipel**, selubung mielin rusak, sehingga impuls melambat atau terhenti di saraf yang terkena.
