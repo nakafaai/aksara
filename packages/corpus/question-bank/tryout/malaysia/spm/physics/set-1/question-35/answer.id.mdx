@@ -1,8 +1,58 @@
-# Mundur melewati gerbang NAND
+# Diketahui
 
-Gerbang NAND mengeluarkan <InlineMath math="0" /> hanya jika kedua masukannya <InlineMath math="1" />. Baris terakhir punya <InlineMath math="C=0" />, jadi <InlineMath math="Q=1" /> apa pun nilai <InlineMath math="X" />, dan **baris itu tidak memberi informasi tentang P**. Pakai empat baris dengan <InlineMath math="C=1" />: di sana <InlineMath math="Q=\overline{X}" />, jadi <InlineMath math="X" /> adalah kebalikan <InlineMath math="Q" />.
+Masukan <InlineMath math="A" /> dan <InlineMath math="B" /> masuk ke **gerbang logika P**, dan keluaran <InlineMath math="X" /> gerbang itu masuk ke **gerbang NAND bersama masukan <InlineMath math="C" />**. Gerbang NAND memberi keluaran <InlineMath math="Q" />, dan lima baris tabel kebenaran diketahui, empat dengan <InlineMath math="C=1" /> dan satu dengan <InlineMath math="C=0" />.
 
-Coba tiap gerbang untuk P di lab dan hitung baris yang cocok. Hanya satu gerbang yang cocok dengan kelima baris.
+# Ditanyakan
+
+Jenis gerbang logika P.
+
+# Penyelesaian
+
+Bayangkan teman yang selalu mengucapkan kebalikan dari apa yang kamu katakan. Dengar jawabannya dan kamu **tahu persis apa yang kamu katakan tadi**. Gerbang NAND yang satu masukannya ditahan pada <InlineMath math="1" /> adalah teman itu, jadi keluarannya membuka masukan yang lain.
+
+> Baris yang keluarannya tidak berubah apa pun nilai <InlineMath math="X" /> tidak memberi informasi tentang gerbang P, jadi tentukan P hanya dari baris yang keluarannya bergantung pada <InlineMath math="X" />.
+
+## Membaca gerbang NAND secara mundur
+
+Gerbang NAND mengeluarkan <InlineMath math="0" /> hanya jika kedua masukannya <InlineMath math="1" />. **Baris terakhir memiliki <InlineMath math="C=0" />**, jadi <InlineMath math="Q=1" /> apa pun nilai <InlineMath math="X" />, dan baris itu tidak memberi informasi tentang P. Pada empat baris lainnya, gerbang NAND hanya membalik <InlineMath math="X" />.
+
+<BlockMath math="\begin{aligned}
+C=1:\quad Q&=\overline{X\cdot1}=\overline{X}\\
+X&=\overline{Q}
+\end{aligned}" />
+
+Bagan di bawah menelusuri rangkaian secara mundur dari <InlineMath math="Q" />. Ikuti panah dari nilai <InlineMath math="Q" /> ke nilai <InlineMath math="X" /> yang dihasilkannya.
+
+<Mermaid
+  title={<>Mundur melalui gerbang NAND</>}
+  description={<>Rangkaian itu dengan baris yang memiliki <InlineMath math="C=1" />. Gerbang NAND lalu bekerja sebagai gerbang NOT, jadi nilai <InlineMath math="Q" /> yaitu <InlineMath math="1, 0, 0, 0" /> berasal dari nilai <InlineMath math="X" /> yaitu <InlineMath math="0, 1, 1, 1" /> untuk <InlineMath math="AB=00, 01, 10, 11" />, yaitu keluaran gerbang OR.</>}
+  chart={`
+flowchart LR
+  A["A"] --> P["Gerbang P"]
+  B["B"] --> P
+  P -->|"X = 0, 1, 1, 1"| N["NAND dengan C = 1 bekerja sebagai NOT"]
+  C["C = 1"] --> N
+  N --> Q["Q = 1, 0, 0, 0"]
+  P -.-> R["0 hanya saat A = B = 0: gerbang OR"]
+`}
+/>
+
+Tiap nilai <InlineMath math="X" /> adalah kebalikan <InlineMath math="Q" />, jadi empat baris itu langsung memberi tabel kebenaran gerbang P.
+
+## Tabel kebenaran gerbang P
+
+Balik tiap nilai <InlineMath math="Q" /> pada empat baris dengan <InlineMath math="C=1" /> untuk mendapat <InlineMath math="X" />.
+
+| <InlineMath math="A" /> | <InlineMath math="B" /> | <InlineMath math="Q" /> | <InlineMath math="X" /> |
+| --- | --- | --- | --- |
+| <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
+| <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+
+Gerbang P mengeluarkan <InlineMath math="0" /> hanya saat kedua masukan <InlineMath math="0" />, dan itulah **ciri gerbang OR**.
+
+Coba tiap gerbang untuk P di lab berikut dan hitung berapa dari lima baris yang dihasilkannya kembali.
 
 <LogicGateLab
   title={<>Cari gerbang P</>}
@@ -22,28 +72,14 @@ Coba tiap gerbang untuk P di lab dan hitung baris yang cocok. Hanya satu gerbang
   ]}
 />
 
-<BlockMath math="C=1:\quad Q=\overline{X\cdot1}=\overline{X}\ \Rightarrow\ X=\overline{Q}" />
+Hanya gerbang OR yang menghasilkan kembali kelima baris, termasuk baris dengan <InlineMath math="C=0" />.
 
-Baca rangkaian itu mundur dari <InlineMath math="Q" />. Dengan <InlineMath math="C=1" />, gerbang NAND hanya membalik, jadi tiap nilai <InlineMath math="X" /> adalah kebalikan <InlineMath math="Q" />, dan empat nilai <InlineMath math="X" /> itu menunjukkan gerbang P.
+## Gerbang yang gagal memenuhi tabel
 
-<Mermaid
-  title={<>Mundur melalui gerbang NAND</>}
-  description={<>Rangkaian itu dengan baris yang memiliki <InlineMath math="C=1" />. Gerbang NAND lalu bekerja sebagai gerbang NOT, jadi nilai <InlineMath math="Q" /> yaitu <InlineMath math="1, 0, 0, 0" /> berasal dari nilai <InlineMath math="X" /> yaitu <InlineMath math="0, 1, 1, 1" /> untuk <InlineMath math="AB=00, 01, 10, 11" />, yaitu keluaran gerbang OR.</>}
-  chart={`
-flowchart LR
-  A["A"] --> P["Gerbang P"]
-  B["B"] --> P
-  P -->|"X = 0, 1, 1, 1"| N["NAND dengan C = 1 bekerja sebagai NOT"]
-  C["C = 1"] --> N
-  N --> Q["Q = 1, 0, 0, 0"]
-  P -.-> R["0 hanya saat A = B = 0: gerbang OR"]
-`}
-/>
+- NOR muncul jika <InlineMath math="X" /> dianggap sama dengan <InlineMath math="Q" />, padahal **gerbang NAND membalik <InlineMath math="X" />** saat <InlineMath math="C=1" />.
+- AND memberi <InlineMath math="X=1" /> hanya saat <InlineMath math="A" /> dan <InlineMath math="B" /> sama-sama <InlineMath math="1" />, sehingga <InlineMath math="Q" /> bernilai <InlineMath math="1" /> pada tiga baris pertama, padahal tabel menunjukkan <InlineMath math="0" /> pada dua di antaranya.
+- NAND memberi <InlineMath math="X=0" /> hanya saat <InlineMath math="A" /> dan <InlineMath math="B" /> sama-sama <InlineMath math="1" />, sehingga <InlineMath math="Q" /> bernilai <InlineMath math="0" /> pada baris pertama, padahal tabel menunjukkan <InlineMath math="1" />.
 
-Untuk <InlineMath math="AB=00,01,10,11" />, nilai <InlineMath math="Q" /> adalah <InlineMath math="1,0,0,0" />, jadi <InlineMath math="X" /> adalah <InlineMath math="0,1,1,1" />. Keluaran <InlineMath math="0" /> hanya saat kedua masukan <InlineMath math="0" /> adalah ciri gerbang OR. Jadi, gerbang P adalah gerbang OR.
+# Jawaban
 
-# Mengapa pilihan lain salah
-
-- NOR muncul kalau <InlineMath math="X" /> dianggap sama dengan <InlineMath math="Q" />, padahal **gerbang NAND membalik** nilai <InlineMath math="X" /> saat <InlineMath math="C=1" />.
-- AND memberi <InlineMath math="X=0,0,0,1" />, sehingga <InlineMath math="Q=1,1,1,0" />, tidak cocok dengan tabel.
-- NAND memberi <InlineMath math="X=1,1,1,0" />, sehingga <InlineMath math="Q=0,0,0,1" />, juga tidak cocok.
+Gerbang logika P adalah **gerbang OR**, karena keluaran <InlineMath math="X" /> bernilai <InlineMath math="0" /> hanya saat <InlineMath math="A" /> dan <InlineMath math="B" /> sama-sama <InlineMath math="0" />.

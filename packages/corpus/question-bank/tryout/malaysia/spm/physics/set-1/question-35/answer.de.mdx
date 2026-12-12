@@ -1,8 +1,58 @@
-# Rückwärts durch das NAND-Gatter
+# Gegeben
 
-Ein NAND-Gatter liefert <InlineMath math="0" /> nur, wenn beide Eingänge <InlineMath math="1" /> sind. In der letzten Zeile ist <InlineMath math="C=0" />, also <InlineMath math="Q=1" />, egal welchen Wert <InlineMath math="X" /> hat, und **diese Zeile verrät nichts über P**. Nimm die vier Zeilen mit <InlineMath math="C=1" />: Dort gilt <InlineMath math="Q=\overline{X}" />, also ist <InlineMath math="X" /> das Gegenteil von <InlineMath math="Q" />.
+Die Eingänge <InlineMath math="A" /> und <InlineMath math="B" /> führen in **Logikgatter P**, dessen Ausgang <InlineMath math="X" /> zusammen mit **Eingang <InlineMath math="C" /> in ein NAND-Gatter** führt. Das NAND-Gatter liefert den Ausgang <InlineMath math="Q" />, und fünf Zeilen der Wahrheitstabelle sind bekannt, vier mit <InlineMath math="C=1" /> und eine mit <InlineMath math="C=0" />.
 
-Probiere im Labor jedes Gatter für P aus und zähle die Zeilen, die es nachbildet. Nur ein Gatter passt zu allen fünf.
+# Gesucht
+
+Welches Logikgatter P ist.
+
+# Lösung
+
+Stell dir einen Freund vor, der immer das Gegenteil von dem sagt, was du ihm sagst. Hörst du seine Antwort, **weißt du genau, was du gesagt hast**. Ein NAND-Gatter mit einem Eingang fest auf <InlineMath math="1" /> ist dieser Freund, sein Ausgang verrät also den anderen Eingang.
+
+> Eine Zeile, deren Ausgang für jedes <InlineMath math="X" /> gleich bleibt, verrät nichts über Gatter P, beurteile P also nur an Zeilen, in denen <InlineMath math="Q" /> von <InlineMath math="X" /> abhängt.
+
+## Rückwärts durch das letzte Gatter
+
+Ein NAND-Gatter liefert <InlineMath math="0" /> nur, wenn beide Eingänge <InlineMath math="1" /> sind. **In der letzten Zeile ist <InlineMath math="C=0" />**, also <InlineMath math="Q=1" /> für jedes <InlineMath math="X" />, und diese Zeile verrät nichts über P. In den anderen vier Zeilen kehrt das NAND-Gatter <InlineMath math="X" /> nur um.
+
+<BlockMath math="\begin{aligned}
+C=1:\quad Q&=\overline{X\cdot1}=\overline{X}\\
+X&=\overline{Q}
+\end{aligned}" />
+
+Das Diagramm unten verfolgt die Schaltung rückwärts von <InlineMath math="Q" /> aus. Folge den Pfeilen von den Werten von <InlineMath math="Q" /> zu den Werten von <InlineMath math="X" />, die daraus folgen.
+
+<Mermaid
+  title={<>Rückwärts durch das NAND-Gatter</>}
+  description={<>Die Schaltung für die Zeilen mit <InlineMath math="C=1" />. Das NAND-Gatter wirkt dann wie ein NOT-Gatter, also kommen die <InlineMath math="Q" />-Werte <InlineMath math="1, 0, 0, 0" /> von den <InlineMath math="X" />-Werten <InlineMath math="0, 1, 1, 1" /> für <InlineMath math="AB=00, 01, 10, 11" />, und das ist der Ausgang eines OR-Gatters.</>}
+  chart={`
+flowchart LR
+  A["A"] --> P["Gatter P"]
+  B["B"] --> P
+  P -->|"X = 0, 1, 1, 1"| N["NAND mit C = 1 wirkt als NOT"]
+  C["C = 1"] --> N
+  N --> Q["Q = 1, 0, 0, 0"]
+  P -.-> R["0 nur bei A = B = 0: ein OR-Gatter"]
+`}
+/>
+
+Jeder Wert von <InlineMath math="X" /> ist das Gegenteil von <InlineMath math="Q" />, die vier Zeilen liefern also direkt die Wahrheitstabelle von P.
+
+## Die Wahrheitstabelle von Gatter P
+
+Kehre jeden Wert von <InlineMath math="Q" /> in den vier Zeilen mit <InlineMath math="C=1" /> um, dann erhältst du <InlineMath math="X" />.
+
+| <InlineMath math="A" /> | <InlineMath math="B" /> | <InlineMath math="Q" /> | <InlineMath math="X" /> |
+| --- | --- | --- | --- |
+| <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
+| <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+| <InlineMath math="1" /> | <InlineMath math="1" /> | <InlineMath math="0" /> | <InlineMath math="1" /> |
+
+Gatter P liefert <InlineMath math="0" /> nur, wenn beide Eingänge <InlineMath math="0" /> sind, und das ist **das Kennzeichen eines OR-Gatters**.
+
+Probiere im Labor unten jedes Gatter für P aus und zähle, wie viele der fünf Zeilen es nachbildet.
 
 <LogicGateLab
   title={<>Finde das Gatter P</>}
@@ -22,28 +72,14 @@ Probiere im Labor jedes Gatter für P aus und zähle die Zeilen, die es nachbild
   ]}
 />
 
-<BlockMath math="C=1:\quad Q=\overline{X\cdot1}=\overline{X}\ \Rightarrow\ X=\overline{Q}" />
+Nur das OR-Gatter bildet alle fünf Zeilen nach, auch die Zeile mit <InlineMath math="C=0" />.
 
-Lies die Schaltung rückwärts von <InlineMath math="Q" /> aus. Bei <InlineMath math="C=1" /> kehrt das NAND-Gatter nur um, also ist jeder Wert von <InlineMath math="X" /> das Gegenteil von <InlineMath math="Q" />, und die vier Werte von <InlineMath math="X" /> verraten Gatter P.
+## Gatter ohne passende Tabelle
 
-<Mermaid
-  title={<>Rückwärts durch das NAND-Gatter</>}
-  description={<>Die Schaltung für die Zeilen mit <InlineMath math="C=1" />. Das NAND-Gatter wirkt dann wie ein NOT-Gatter, also kommen die <InlineMath math="Q" />-Werte <InlineMath math="1, 0, 0, 0" /> von den <InlineMath math="X" />-Werten <InlineMath math="0, 1, 1, 1" /> für <InlineMath math="AB=00, 01, 10, 11" />, und das ist der Ausgang eines OR-Gatters.</>}
-  chart={`
-flowchart LR
-  A["A"] --> P["Gatter P"]
-  B["B"] --> P
-  P -->|"X = 0, 1, 1, 1"| N["NAND mit C = 1 wirkt als NOT"]
-  C["C = 1"] --> N
-  N --> Q["Q = 1, 0, 0, 0"]
-  P -.-> R["0 nur bei A = B = 0: ein OR-Gatter"]
-`}
-/>
+- NOR entsteht, wenn man <InlineMath math="X" /> gleich <InlineMath math="Q" /> setzt, doch **das NAND-Gatter kehrt <InlineMath math="X" /> um**, wenn <InlineMath math="C=1" /> ist.
+- AND liefert <InlineMath math="X=1" /> nur, wenn <InlineMath math="A" /> und <InlineMath math="B" /> beide <InlineMath math="1" /> sind, dann wäre <InlineMath math="Q" /> in den ersten drei Zeilen <InlineMath math="1" />, doch die Tabelle zeigt in zwei davon <InlineMath math="0" />.
+- NAND liefert <InlineMath math="X=0" /> nur, wenn <InlineMath math="A" /> und <InlineMath math="B" /> beide <InlineMath math="1" /> sind, dann wäre <InlineMath math="Q" /> in der ersten Zeile <InlineMath math="0" />, doch die Tabelle zeigt <InlineMath math="1" />.
 
-Für <InlineMath math="AB=00,01,10,11" /> ist <InlineMath math="Q" /> gleich <InlineMath math="1,0,0,0" />, also ist <InlineMath math="X" /> gleich <InlineMath math="0,1,1,1" />. Ausgang <InlineMath math="0" /> nur, wenn beide Eingänge <InlineMath math="0" /> sind, ist das Kennzeichen eines OR-Gatters. Gatter P ist also ein OR-Gatter.
+# Antwort
 
-# Warum die anderen Antworten falsch sind
-
-- NOR entsteht, wenn <InlineMath math="X" /> gleich <InlineMath math="Q" /> gesetzt wird, doch **das NAND-Gatter kehrt <InlineMath math="X" /> um**, wenn <InlineMath math="C=1" /> ist.
-- AND ergibt <InlineMath math="X=0,0,0,1" />, also <InlineMath math="Q=1,1,1,0" />, das passt nicht zur Tabelle.
-- NAND ergibt <InlineMath math="X=1,1,1,0" />, also <InlineMath math="Q=0,0,0,1" />, das passt ebenfalls nicht.
+Logikgatter P ist **ein OR-Gatter**, denn sein Ausgang <InlineMath math="X" /> ist nur dann <InlineMath math="0" />, wenn <InlineMath math="A" /> und <InlineMath math="B" /> beide <InlineMath math="0" /> sind.
