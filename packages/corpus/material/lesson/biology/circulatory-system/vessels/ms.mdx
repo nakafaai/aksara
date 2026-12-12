@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Salur Darah dan Limfa",
+  description:
+    "Bandingkan arteri, kapilari dan vena, ikuti tekanan darah sepanjang laluan, lihat sebab arteri yang sempit mengurangkan aliran, dan jejaki cecair tisu ke limfa.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Pengangkutan dalam Manusia dan Haiwan",
+};
+
+## Tiga Jenis Salur Darah
+
+Darah bergerak dalam gelung tiub. **Arteri** membawa darah keluar dari jantung, **kapilari** mengalirkannya dekat setiap sel, dan **vena** membawanya kembali. Setiap jenis salur mempunyai dinding yang sesuai dengan tekanan yang dihadapinya.
+
+Pam yang menggerakkan darah dibincangkan dalam [jantung dan peredaran darah](/ms/subjek/biologi/sistem-peredaran-darah/jantung-dan-peredaran-darah), manakala darahnya dalam [darah dan kumpulan darah](/ms/subjek/biologi/sistem-peredaran-darah/darah-dan-kumpulan-darah). Bandingkan ketiga-tiga salur secara bersebelahan:
+
+| Salur | Dinding | Lumen | Injap | Tekanan |
+| :--- | :--- | :--- | :--- | :--- |
+| Arteri | Tebal, berotot dan kenyal | Kecil | Tiada | Tinggi dan berdenyut |
+| Kapilari | Setebal satu sel | Sangat kecil | Tiada | Rendah |
+| Vena | Nipis, kurang berotot | Besar | Ada | Paling rendah |
+
+Dinding arteri yang tebal, berotot dan kenyal meregang pada setiap degupan lalu kembali, dan itulah yang kamu rasa sebagai **nadi**. Dinding kapilari setebal satu sel, jadi bahan meresap melaluinya dengan cepat. Dinding vena nipis, dan injap menghalang darah mengalir balik dalam perjalanan ke jantung.
+
+> Arteri dinamakan kerana membawa darah keluar dari jantung dan vena kerana membawanya kembali, jadi arteri pulmonari membawa darah terdeoksigen dan vena pulmonari membawa darah beroksigen.
+
+## Tekanan Sepanjang Laluan
+
+Tekanan darah paling tinggi di tempat darah meninggalkan jantung dan menurun sepanjang perjalanan. Carta ini menunjukkan **tekanan purata** dalam setiap jenis salur di seluruh badan.
+
+<BarChart
+  title={<>Tekanan Darah Purata dalam Setiap Jenis Salur</>}
+  description={
+    <>
+      Tekanan purata dalam mmHg dari aorta ke vena besar dalam peredaran
+      sistemik.
+    </>
+  }
+  yAxisLabel="Tekanan purata (mmHg)"
+  data={[
+    { name: "Aorta", value: 100 },
+    { name: "Arteri", value: 95 },
+    { name: "Arteriol", value: 60 },
+    { name: "Kapilari", value: 25 },
+    { name: "Venul", value: 15 },
+    { name: "Vena besar", value: 5 },
+  ]}
+  chartConfig={{ value: { label: "Tekanan purata", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
+/>
+
+Penurunan paling curam berlaku merentasi arteriol ke kapilari, dan ini melindungi dinding kapilari yang nipis. Di vena besar hanya tinggal kira-kira <InlineMath math="5\text{ mmHg}" />, jadi vena bergantung pada injap dan picitan otot berdekatan.
+
+Doktor mengukur tekanan darah dalam arteri lengan atas. Bacaan normal <InlineMath math="120/80\text{ mmHg}" /> bermaksud <InlineMath math="120\text{ mmHg}" /> **semasa ventrikel mengecut** dan <InlineMath math="80\text{ mmHg}" /> semasa ventrikel mengendur, kira-kira <InlineMath math="16.0/10.7\text{ kPa}" />.
+
+## Jejari dan Aliran Darah
+
+Kelebaran salur jauh lebih penting daripada yang kamu sangka. Aliran darah meningkat mengikut **kuasa empat jejari**, jadi penyempitan kecil sahaja mengurangkan aliran dengan mendadak. Gerakkan jejari di bawah dan baca aliran sebagai peratus daripada normal.
+
+<MathVisual
+  title={<>Aliran Darah Berkadar dengan Kuasa Empat Jejari</>}
+  description={
+    <>
+      Aliran relatif <InlineMath math="\dfrac{r^4}{216}" /> terhadap jejari{" "}
+      <InlineMath math="r" /> berbanding jejari normal <InlineMath math="4" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 1, max: 6, value: 4, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "flow", kind: "function", appearance: "primary", formula: "x^4/216", domain: { min: 0, max: 6 } },
+      { id: "normal", kind: "point", appearance: "answer", at: { x: 4, y: 1.185 } },
+      { id: "now", kind: "marker", x: "r", y: "r^4/216", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100(r/4)^4" },
+    ],
+  }}
+  labels={{
+    r: <>Jejari salur <InlineMath math="r" /></>,
+    percent: <>Aliran berbanding normal dalam peratus</>,
+  }}
+/>
+
+Menyempitkan arteri kepada <InlineMath math="0.8" /> daripada jejarinya meninggalkan kurang daripada separuh aliran normal:
+
+<BlockMath math="0.8^4 = 0.41 = 41\%" />
+
+Sebab itulah plak lemak dalam **aterosklerosis** sangat berbahaya. Arteri koronari yang menyempit seperlima hanya membawa kurang daripada separuh darah normalnya, dan otot jantung di hujungnya boleh kekurangan oksigen.
+
+## Cecair Tisu dan Limfa
+
+Kapilari bukan sekadar membawa darah melalui sel. Cecair meresap keluar daripadanya untuk membasahi sel sebagai **cecair tisu**, dan kebanyakan cecair itu perlu kembali semula.
+
+### Cecair Keluar dan Masuk
+
+Di hujung arteri kapilari, tekanan darah menolak cecair keluar. Protein plasma kekal dalam darah dan menarik air kembali secara osmosis, iaitu **tekanan onkotik**. Ubah tekanan dalam model dan cari titik cecair mula kembali.
+
+<CapillaryBedLab
+  title={<>Penurasan dan Penyerapan Semula dalam Jaringan Kapilari</>}
+  description={
+    <>
+      Darah masuk hujung arteriol pada <InlineMath math="35\text{ mmHg}" /> dan
+      keluar hujung venul pada <InlineMath math="18\text{ mmHg}" /> melawan
+      tarikan onkotik <InlineMath math="25\text{ mmHg}" />.
+    </>
+  }
+  labels={{
+    arterial: "Tekanan hujung arteriol",
+    inward: <>Penyerapan semula</>,
+    lymph: <>Ke kapilari limfa</>,
+    oncotic: "Tekanan onkotik plasma",
+    outward: <>Penurasan keluar</>,
+    parts: {
+      arteriole: <>Arteriol</>,
+      capillary: <>Kapilari darah</>,
+      cell: <>Sel tisu</>,
+      lymph: <>Kapilari limfa</>,
+      venule: <>Venul</>,
+    },
+    turning: <>Titik balik aliran bendalir</>,
+    view: "Jaringan kapilari dengan arteriol, venul, sel tisu, dan kapilari limfa",
+  }}
+  oncotic={25}
+  pressure={{ arterial: 35, venous: 18 }}
+  tissue={{ oncotic: 0, pressure: 0 }}
+/>
+
+Dengan tekanan darah <InlineMath math="35\text{ mmHg}" /> melawan tarikan onkotik <InlineMath math="25\text{ mmHg}" />, cecair ditapis keluar di permulaan kapilari. Di hujung vena tekanan sudah jatuh kepada <InlineMath math="18\text{ mmHg}" />, di bawah tarikan onkotik, jadi kebanyakan cecair kembali. Turunkan tekanan onkotik dan titik perubahan beralih ke hujung vena.
+
+### Ke Mana Limfa Mengalir
+
+Kira-kira satu persepuluh cecair tidak pernah kembali ke kapilari. Cecair itu mengalir ke dalam **kapilari limfa** yang hujungnya buntu dan kemudian dipanggil limfa. Salur limfa membawanya melalui nodus limfa, tempat sel darah putih menapis patogen, lalu mengalirkannya ke dalam darah di vena subklavia berhampiran leher.
+
+Limfa tiada pam sendiri. Limfa bergerak kerana otot berdekatan memicit salur, dan injap menghalangnya mengalir balik. Apabila saliran gagal atau protein plasma terlalu rendah, cecair berkumpul dalam tisu sebagai bengkak yang dipanggil **edema**.

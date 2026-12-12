@@ -1,0 +1,139 @@
+export const metadata = {
+  title: "Blutgefäße und Lymphe",
+  description:
+    "Vergleiche Arterien, Kapillaren und Venen, verfolge den Blutdruck entlang des Weges, sieh, warum eine verengte Arterie den Fluss stark senkt, und folge der Lymphe.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Stofftransport bei Mensch und Tier",
+};
+
+## Drei Arten von Gefäßen
+
+Blut fließt in einem Kreis aus Röhren. **Arterien** führen es vom Herzen weg, **Kapillaren** bringen es nah an jede Zelle, und **Venen** führen es zurück. Jede Gefäßart hat eine Wand, die zu ihrem Druck passt.
+
+Die Pumpe, die das Blut antreibt, behandelt [Herz und Kreislauf](/de/faecher/biologie/blutkreislauf/herz-und-kreislauf), das Blut selbst [Blut und Blutgruppen](/de/faecher/biologie/blutkreislauf/blut-und-blutgruppen). Vergleiche die drei Gefäße nebeneinander:
+
+| Gefäß | Wand | Lumen | Klappen | Druck |
+| :--- | :--- | :--- | :--- | :--- |
+| Arterie | Dick, muskulös und elastisch | Klein | Keine | Hoch und pulsierend |
+| Kapillare | Nur eine Zelle dick | Sehr klein | Keine | Niedrig |
+| Vene | Dünn, wenig Muskeln | Groß | Vorhanden | Am niedrigsten |
+
+Die dicke, muskulöse und elastische Wand einer Arterie dehnt sich bei jedem Schlag und federt zurück, das spürst du als **Puls**. Eine Kapillarwand ist nur eine Zelle dick, deshalb diffundieren Stoffe schnell hindurch. Die Venenwand ist dünn, und Klappen verhindern, dass das Blut auf dem Weg zum Herzen zurückfließt.
+
+> Arterien heißen so, weil sie Blut vom Herzen wegführen, Venen, weil sie es zurückbringen, deshalb führt die Lungenarterie sauerstoffarmes und die Lungenvene sauerstoffreiches Blut.
+
+## Druck entlang des Weges
+
+Der Blutdruck ist dort am höchsten, wo das Blut das Herz verlässt, und sinkt auf dem Weg. Das Diagramm zeigt den **mittleren Druck** in jeder Gefäßart im Körperkreislauf.
+
+<BarChart
+  title={<>Mittlerer Blutdruck in jeder Gefäßart</>}
+  description={
+    <>
+      Mittlerer Druck in mmHg von der Aorta bis zu den großen Venen im
+      Körperkreislauf.
+    </>
+  }
+  yAxisLabel="Mittlerer Druck (mmHg)"
+  data={[
+    { name: "Aorta", value: 100 },
+    { name: "Arterien", value: 95 },
+    { name: "Arteriolen", value: 60 },
+    { name: "Kapillaren", value: 25 },
+    { name: "Venolen", value: 15 },
+    { name: "Große Venen", value: 5 },
+  ]}
+  chartConfig={{ value: { label: "Mittlerer Druck", colors: { light: ["var(--chart-1)"], dark: ["var(--chart-1)"] } } }}
+/>
+
+Der steilste Abfall liegt in den Arteriolen vor den Kapillaren und schützt so die dünnen Kapillarwände. In den großen Venen bleiben nur etwa <InlineMath math="5\ \text{mmHg}" /> übrig, deshalb brauchen Venen Klappen und den Druck der umliegenden Muskeln.
+
+Ärzte messen den Blutdruck in einer Arterie des Oberarms. Ein normaler Wert von <InlineMath math="120/80\ \text{mmHg}" /> bedeutet <InlineMath math="120\ \text{mmHg}" /> **bei der Kontraktion der Kammern** und <InlineMath math="80\ \text{mmHg}" /> in der Erschlaffung, etwa <InlineMath math="16{,}0/10{,}7\ \text{kPa}" />.
+
+## Radius und Blutfluss
+
+Die Weite eines Gefäßes zählt viel mehr, als man denkt. Der Blutfluss wächst mit der **vierten Potenz des Radius**, deshalb senkt schon eine kleine Verengung den Fluss stark. Verschiebe unten den Radius und lies den Fluss in Prozent des Normalwerts ab.
+
+<MathVisual
+  title={<>Blutfluss proportional zur vierten Potenz des Radius</>}
+  description={
+    <>
+      Relativer Fluss <InlineMath math="\dfrac{r^4}{216}" /> gegen den Radius{" "}
+      <InlineMath math="r" /> bei einem normalen Radius von{" "}
+      <InlineMath math="4" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 6 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "r", min: 1, max: 6, value: 4, step: 0.1, label: "r" },
+    ],
+    objects: [
+      { id: "flow", kind: "function", appearance: "primary", formula: "x^4/216", domain: { min: 0, max: 6 } },
+      { id: "normal", kind: "point", appearance: "answer", at: { x: 4, y: 1.185 } },
+      { id: "now", kind: "marker", x: "r", y: "r^4/216", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "percent", formula: "100(r/4)^4" },
+    ],
+  }}
+  labels={{
+    r: <>Gefäßradius <InlineMath math="r" /></>,
+    percent: <>Fluss im Vergleich zu normal in Prozent</>,
+  }}
+/>
+
+Verengt sich eine Arterie auf das <InlineMath math="0{,}8" />-Fache ihres Radius, bleibt weniger als die Hälfte des normalen Flusses:
+
+<BlockMath math="0{,}8^4 = 0{,}41 = 41\ \%" />
+
+Deshalb sind Fettablagerungen bei der **Arteriosklerose** so gefährlich. Eine Herzkranzarterie, die um ein Fünftel verengt ist, führt weniger als die Hälfte ihres normalen Blutes, und der Herzmuskel dahinter kann Sauerstoffmangel bekommen.
+
+## Gewebeflüssigkeit und Lymphe
+
+Kapillaren leiten Blut nicht nur an Zellen vorbei. Aus ihnen tritt Flüssigkeit aus, umspült die Zellen als **Gewebeflüssigkeit**, und der größte Teil davon muss wieder zurück.
+
+### Filtern und Zurückholen
+
+Am arteriellen Ende einer Kapillare drückt der Blutdruck Flüssigkeit hinaus. Plasmaproteine bleiben im Blut und ziehen Wasser durch Osmose zurück, das ist der **onkotische Druck**. Ändere im Modell die Drücke und finde, wo die Flüssigkeit zurückströmt.
+
+<CapillaryBedLab
+  title={<>Filtration und Rückaufnahme im Kapillarbett</>}
+  description={
+    <>
+      Blut tritt am arteriellen Ende mit <InlineMath math="35\ \text{mmHg}" />{" "}
+      ein und verlässt das venöse Ende mit <InlineMath math="18\ \text{mmHg}" />{" "}
+      gegen <InlineMath math="25\ \text{mmHg}" /> onkotischen Druck.
+    </>
+  }
+  labels={{
+    arterial: "Arterieller Druck",
+    inward: <>Rückaufnahme</>,
+    lymph: <>Abfluss in die Lymphe</>,
+    oncotic: "Onkotischer Plasmadruck",
+    outward: <>Filtration nach außen</>,
+    parts: {
+      arteriole: <>Arteriole</>,
+      capillary: <>Blutkapillare</>,
+      cell: <>Gewebezelle</>,
+      lymph: <>Lymphkapillare</>,
+      venule: <>Venole</>,
+    },
+    turning: <>Umkehrpunkt der Strömung</>,
+    view: "Kapillarbett mit Arteriole, Venole, Gewebezellen und Lymphkapillare",
+  }}
+  oncotic={25}
+  pressure={{ arterial: 35, venous: 18 }}
+  tissue={{ oncotic: 0, pressure: 0 }}
+/>
+
+Bei <InlineMath math="35\ \text{mmHg}" /> Blutdruck gegen einen onkotischen Sog von <InlineMath math="25\ \text{mmHg}" /> wird am Anfang der Kapillare Flüssigkeit abgepresst. Am venösen Ende ist der Druck auf <InlineMath math="18\ \text{mmHg}" /> gefallen, unter den onkotischen Sog, also strömt das meiste zurück. Senkst du den onkotischen Druck, wandert der Umkehrpunkt zum venösen Ende.
+
+### Der Weg der Lymphe
+
+Etwa ein Zehntel der Flüssigkeit kehrt nie in die Kapillaren zurück. Sie sammelt sich in blind endenden **Lymphkapillaren** und heißt dann Lymphe. Lymphgefäße führen sie durch Lymphknoten, in denen weiße Blutkörperchen Erreger herausfiltern, und leiten sie an den Schlüsselbeinvenen nahe dem Hals ins Blut.
+
+Die Lymphe hat keine eigene Pumpe. Sie fließt, weil Muskeln die Gefäße zusammendrücken und Klappen den Rückfluss verhindern. Staut sich der Abfluss oder sinken die Plasmaproteine zu stark, sammelt sich Flüssigkeit im Gewebe als Schwellung, das **Ödem**.
