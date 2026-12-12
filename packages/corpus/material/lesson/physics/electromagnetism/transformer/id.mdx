@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Transformator dan Transmisi Daya Listrik",
+  description:
+    "Pakai perbandingan lilitan untuk menaikkan atau menurunkan tegangan, hitung efisiensi dan arus primer transformator, dan pahami kenapa kabel transmisi bertegangan tinggi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektromagnetisme",
+};
+
+## Dua Kumparan pada Satu Inti
+
+**Transformator** adalah dua kumparan yang dililitkan pada inti besi lunak yang sama. Arus bolak-balik di kumparan primer membuat fluks yang berubah-ubah di inti, dan fluks itu menginduksi tegangan bolak-balik di kumparan sekunder. Tegangannya mengikuti jumlah lilitan:
+
+<BlockMath math="\frac{V_s}{V_p} = \frac{N_s}{N_p}" />
+
+Di sini <InlineMath math="V_p" /> dan <InlineMath math="N_p" /> milik kumparan primer, sedangkan <InlineMath math="V_s" /> dan <InlineMath math="N_s" /> milik kumparan sekunder. Grafik dan lab lampu nanti menunjukkan tegangan yang mengikuti lilitan serta daya yang hilang di perjalanan.
+
+Transformator **hanya bekerja dengan arus bolak-balik**. Arus searah yang tetap membuat fluks yang tetap, dan fluks tetap tidak menginduksi apa pun, jadi kumparan sekunder diam saja. Inti besi lunak menuntun hampir seluruh fluks dari satu kumparan ke kumparan lainnya.
+
+## Lilitan Menentukan Tegangan
+
+Lilitan sekunder yang lebih banyak daripada primer menghasilkan **transformator penaik tegangan**, sedangkan lilitan lebih sedikit menghasilkan **transformator penurun tegangan**. Berapa lilitan sekunder yang memberi <InlineMath math="12\text{ V}" /> dari sumber <InlineMath math="240\text{ V}" /> dengan <InlineMath math="1200" /> lilitan primer? Geser jumlah lilitan sekunder dan baca keluarannya.
+
+<MathVisual
+  title={<>Tegangan Sekunder Transformator terhadap Jumlah Lilitan</>}
+  description={
+    <>
+      Dengan primer <InlineMath math="1200" /> lilitan pada{" "}
+      <InlineMath math="240\ \text{V}" />, kumparan sekunder{" "}
+      <InlineMath math="60" /> lilitan menghasilkan{" "}
+      <InlineMath math="12\ \text{V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2400 }, y: { min: 0, max: 500 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 20, max: 2400, value: 60, step: 20, label: "n" },
+    ],
+    objects: [
+      { id: "secondary", kind: "function", appearance: "primary", formula: "240x/1200", domain: { min: 0, max: 2400 } },
+      { id: "now", kind: "marker", x: "n", y: "240n/1200", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "volt", formula: "240n/1200" },
+    ],
+  }}
+  labels={{
+    n: <>Jumlah lilitan sekunder <InlineMath math="N_s" /></>,
+    volt: <>Tegangan sekunder <InlineMath math="V_s" /> dalam <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+Keluarannya berupa garis lurus melalui titik asal, karena setiap lilitan sekunder menambah <InlineMath math="0{,}20\text{ V}" /> yang sama. Pada <InlineMath math="60" /> lilitan, keluarannya <InlineMath math="12\text{ V}" />, dan perbandingan lilitan <InlineMath math="1200 : 60" /> sama dengan perbandingan tegangan <InlineMath math="240 : 12" />, keduanya <InlineMath math="20 : 1" />.
+
+Untuk menurunkan <InlineMath math="240\text{ V}" /> menjadi <InlineMath math="6\text{ V}" /> dengan <InlineMath math="2000" /> lilitan primer, susun ulang rumusnya untuk <InlineMath math="N_s" /> dan cek perbandingannya:
+
+<BlockMath math="N_s = N_p \frac{V_s}{V_p} = 2000 \times \frac{6}{240} = 50" />
+
+Kedua perbandingan sama-sama <InlineMath math="40 : 1" />, jadi jawabannya benar. Hati-hati dengan jebakan ini: transformator penaik tegangan memang menaikkan tegangan, tetapi **tidak pernah menaikkan daya**. Kalau tegangannya naik, arusnya turun.
+
+## Energi yang Hilang di Inti
+
+Transformator ideal meneruskan seluruh daya yang diterimanya, jadi <InlineMath math="V_p I_p = V_s I_s" />. Transformator sungguhan menjadi hangat, artinya sebagian daya masukan tidak pernah sampai ke sekunder. **Efisiensi** mengukur bagian yang sampai:
+
+<BlockMath math="\eta = \frac{V_s I_s}{V_p I_p} \times 100\%" />
+
+### Sumber Kalor yang Hilang
+
+Kumparan tembaga punya hambatan, jadi arus memanaskannya. Fluks yang berubah juga menggerakkan arus pusar di inti besi, efek yang sama yang mengerem magnet di pipa tembaga. Pembuatnya **melapis-lapis inti besinya**, menumpuk lembaran besi tipis yang berisolasi, sehingga arus pusar hanya punya lingkaran kecil dan energi yang terbuang jauh lebih sedikit.
+
+Sebagian fluks juga bocor keluar dari inti dan tidak melewati kumparan sekunder. Transformator yang dirancang baik tetap bisa mencapai efisiensi di atas <InlineMath math="90\%" />.
+
+### Arus Primer dari Daya
+
+Sebuah transformator penurun tegangan menyalakan lampu <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> dari <InlineMath math="240\text{ V}" /> dengan efisiensi <InlineMath math="80\%" />. Berapa arus di kumparan primer? Tebak dulu, lalu baca di lab.
+
+<TransformerLab
+  title={<>Transformator Penurun Tegangan dan Rugi Kalor</>}
+  description={
+    <>
+      Masukan <InlineMath math="240\ \text{V}" /> diturunkan menjadi{" "}
+      <InlineMath math="12\ \text{V}" /> untuk menyalakan lampu{" "}
+      <InlineMath math="24\ \text{W}" /> pada efisiensi <InlineMath math="80\%" />.
+    </>
+  }
+  labels={{
+    input: <>Daya masukan</>,
+    lost: <>Hilang sebagai kalor</>,
+    primaryCurrent: <>Arus primer</>,
+    ratio: <>Rasio lilitan <InlineMath math="N_p : N_s" /></>,
+    viewLabel: "Transformator step-down menyalakan sebuah lampu",
+  }}
+  efficiency={0.8}
+  outputPower={24}
+  primaryVoltage={240}
+  secondaryVoltage={12}
+/>
+
+Kumparan primer harus memasok **daya lampu dan kalor sekaligus**, jadi hitung dari efisiensinya:
+
+<BlockMath math="P_{\text{masuk}} = \frac{24}{0{,}80} = 30\text{ W}, \qquad I_p = \frac{30}{240} = 0{,}125\text{ A}" />
+
+Dari <InlineMath math="30\text{ W}" /> itu, <InlineMath math="6\text{ W}" /> berubah menjadi kalor. Memakai <InlineMath math="24\text{ W}" /> sebagai pengganti <InlineMath math="30\text{ W}" /> akan memberi arus primer yang terlalu kecil.
+
+> Perbandingan tegangan menentukan perbandingan lilitan, sedangkan arus primer harus membawa seluruh daya masukan, yaitu daya beban ditambah kalor yang hilang.
+
+## Transmisi Tegangan Tinggi
+
+Pembangkit listrik mengirim listrik lewat kabel panjang yang punya hambatan, dan kabel itu membuang <InlineMath math="I^2R" /> sebagai kalor. Untuk daya yang tetap, menaikkan tegangan menurunkan arus, dan rugi dayanya turun sebanding dengan **kuadrat arus**. Karena itu jaringan listrik menaikkan tegangan untuk perjalanan jauh lalu menurunkannya lagi di dekat rumahmu.
+
+Kirim <InlineMath math="100\text{ kW}" /> lewat kabel <InlineMath math="2\ \Omega" />. Berapa yang hilang pada setiap tegangan transmisi? Geser tegangannya dan lihat rugi dayanya anjlok.
+
+<MathVisual
+  title={<>Daya yang Hilang di Kabel terhadap Tegangan Transmisi</>}
+  description={
+    <>
+      Untuk daya <InlineMath math="100\ \text{kW}" /> lewat kabel{" "}
+      <InlineMath math="2\ \Omega" />, kerugian turun dari{" "}
+      <InlineMath math="20\ \text{kW}" /> di <InlineMath math="1\ \text{kV}" />{" "}
+      menjadi <InlineMath math="0{,}2\ \text{kW}" /> di{" "}
+      <InlineMath math="10\ \text{kV}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 20 }, y: { min: 0, max: 22 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 20, value: 1, step: 0.5, label: "k" },
+    ],
+    objects: [
+      { id: "loss", kind: "function", appearance: "primary", formula: "20/x^2", domain: { min: 1, max: 20 } },
+      { id: "now", kind: "marker", x: "k", y: "20/k^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "100/k" },
+      { key: "lost", formula: "20/k^2" },
+    ],
+  }}
+  labels={{
+    k: <>Tegangan transmisi dalam <InlineMath math="\text{kV}" /></>,
+    current: <>Arus di kabel dalam <InlineMath math="\text{A}" /></>,
+    lost: <>Daya yang hilang dalam <InlineMath math="\text{kW}" /></>,
+  }}
+/>
+
+Pada <InlineMath math="1\text{ kV}" />, kabel membawa <InlineMath math="100\text{ A}" /> dan membuang <InlineMath math="20\text{ kW}" />, seperlima dari seluruh daya yang dikirim. Pada <InlineMath math="10\text{ kV}" />, arusnya <InlineMath math="10\text{ A}" /> dan rugi dayanya hanya <InlineMath math="0{,}2\text{ kW}" />. Tegangan sepuluh kali lipat memangkas rugi dayanya **seratus kali**.
+
+Satu cek lagi untuk dicoba. Sebuah transformator menerima <InlineMath math="120\text{ W}" /> dan memberikan <InlineMath math="108\text{ W}" />. Efisiensinya <InlineMath math="108/120" />, yaitu <InlineMath math="90\%" />, dan <InlineMath math="12\text{ W}" /> yang hilang menghangatkan kumparan serta intinya.

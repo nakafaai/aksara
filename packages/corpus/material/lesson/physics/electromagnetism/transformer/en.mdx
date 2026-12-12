@@ -1,0 +1,149 @@
+export const metadata = {
+  title: "Transformers and Power Transmission",
+  description:
+    "Use the turns ratio to step voltage up or down, find a real transformer's efficiency and primary current, and see why power lines run at high voltage.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Electromagnetism",
+};
+
+## Two Coils on One Core
+
+A **transformer** is two coils wound on the same soft iron core. An alternating current in the primary coil makes a changing flux in the core, and that changing flux induces an alternating voltage in the secondary coil. The voltages follow the turns:
+
+<BlockMath math="\frac{V_s}{V_p} = \frac{N_s}{N_p}" />
+
+Here <InlineMath math="V_p" /> and <InlineMath math="N_p" /> belong to the primary coil, and <InlineMath math="V_s" /> and <InlineMath math="N_s" /> to the secondary. The graph and the lamp lab further down show the voltage following the turns and the power lost on the way.
+
+A transformer **works only with alternating current**. A steady direct current makes a steady flux, and a steady flux induces nothing, so the secondary stays dead. The soft iron core guides almost all the flux from one coil through the other.
+
+## Turns Ratio Sets the Voltage
+
+More turns on the secondary than on the primary gives a **step-up transformer**, and fewer turns gives a **step-down transformer**. How many secondary turns give <InlineMath math="12\text{ V}" /> from a <InlineMath math="240\text{ V}" /> supply with <InlineMath math="1200" /> primary turns? Slide the number of secondary turns and read the output.
+
+<MathVisual
+  title={<>Secondary Voltage of a Transformer against Number of Turns</>}
+  description={
+    <>
+      With <InlineMath math="1200" /> primary turns on{" "}
+      <InlineMath math="240\text{ V}" />, a <InlineMath math="60" />-turn
+      secondary outputs <InlineMath math="12\text{ V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2400 }, y: { min: 0, max: 500 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 20, max: 2400, value: 60, step: 20, label: "n" },
+    ],
+    objects: [
+      { id: "secondary", kind: "function", appearance: "primary", formula: "240x/1200", domain: { min: 0, max: 2400 } },
+      { id: "now", kind: "marker", x: "n", y: "240n/1200", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "volt", formula: "240n/1200" },
+    ],
+  }}
+  labels={{
+    n: <>Number of secondary turns <InlineMath math="N_s" /></>,
+    volt: <>Secondary voltage <InlineMath math="V_s" /> in <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+The output is a straight line through the origin, because each secondary turn adds the same <InlineMath math="0.20\text{ V}" />. At <InlineMath math="60" /> turns the output is <InlineMath math="12\text{ V}" />, and the turns ratio <InlineMath math="1200 : 60" /> equals the voltage ratio <InlineMath math="240 : 12" />, both <InlineMath math="20 : 1" />.
+
+To step <InlineMath math="240\text{ V}" /> down to <InlineMath math="6\text{ V}" /> with <InlineMath math="2000" /> primary turns, rearrange for <InlineMath math="N_s" /> and check the ratio:
+
+<BlockMath math="N_s = N_p \frac{V_s}{V_p} = 2000 \times \frac{6}{240} = 50" />
+
+Both ratios come out at <InlineMath math="40 : 1" />, so the answer holds. Watch the trap here: a step-up transformer raises voltage but **never raises power**. If the voltage goes up, the current goes down.
+
+## Energy Lost in the Core
+
+An ideal transformer would pass on all the power it takes in, so <InlineMath math="V_p I_p = V_s I_s" />. Real ones get warm, which means some input power never reaches the secondary. **Efficiency** measures the share that does:
+
+<BlockMath math="\eta = \frac{V_s I_s}{V_p I_p} \times 100\%" />
+
+### Sources of Core Heat
+
+The copper coils have resistance, so current heats them. The changing flux also drives eddy currents round the iron core, the same effect that braked a magnet in a copper pipe. Builders **laminate the core**, stacking thin insulated iron sheets, so the eddy currents have only tiny loops and waste far less energy.
+
+Some flux also leaks out of the core and misses the secondary coil. A well-designed transformer still reaches efficiencies above <InlineMath math="90\%" />.
+
+### Finding Primary Current
+
+A step-down transformer runs a <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> bulb from <InlineMath math="240\text{ V}" /> at <InlineMath math="80\%" /> efficiency. Which current flows in the primary coil? Predict it, then read it in the lab.
+
+<TransformerLab
+  title={<>Step-Down Transformer with Real Heat Loss</>}
+  description={
+    <>
+      An input of <InlineMath math="240\text{ V}" /> steps down to{" "}
+      <InlineMath math="12\text{ V}" /> supplying <InlineMath math="24\text{ W}" />{" "}
+      to a bulb at <InlineMath math="80\%" /> efficiency.
+    </>
+  }
+  labels={{
+    input: <>Input power</>,
+    lost: <>Lost as heat</>,
+    primaryCurrent: <>Primary current</>,
+    ratio: <>Turns ratio <InlineMath math="N_p : N_s" /></>,
+    viewLabel: "A step-down transformer lighting a bulb",
+  }}
+  efficiency={0.8}
+  outputPower={24}
+  primaryVoltage={240}
+  secondaryVoltage={12}
+/>
+
+The primary has to supply **the bulb's power and the heat together**, so work from the efficiency:
+
+<BlockMath math="P_{\text{in}} = \frac{24}{0.80} = 30\text{ W}, \qquad I_p = \frac{30}{240} = 0.125\text{ A}" />
+
+Of that <InlineMath math="30\text{ W}" />, <InlineMath math="6\text{ W}" /> becomes heat. Using <InlineMath math="24\text{ W}" /> in place of <InlineMath math="30\text{ W}" /> would give a primary current that's too small.
+
+> The voltage ratio fixes the turns ratio, while the primary current must carry the full input power, covering both the load and the heat losses.
+
+## High Voltage Power Lines
+
+Power stations send electricity across long cables that have resistance, and the cables waste <InlineMath math="I^2R" /> as heat. For a fixed power, raising the voltage lowers the current, and the loss falls with the **square of the current**. So grids step the voltage up for the journey and down again near your home.
+
+Send <InlineMath math="100\text{ kW}" /> through a <InlineMath math="2\ \Omega" /> cable. How much is lost at each transmission voltage? Slide the voltage and watch the loss collapse.
+
+<MathVisual
+  title={<>Power Lost in a Cable against Transmission Voltage</>}
+  description={
+    <>
+      Sending <InlineMath math="100\text{ kW}" /> over a{" "}
+      <InlineMath math="2\ \Omega" /> cable drops losses from{" "}
+      <InlineMath math="20\text{ kW}" /> at <InlineMath math="1\text{ kV}" />{" "}
+      to <InlineMath math="0.2\text{ kW}" /> at <InlineMath math="10\text{ kV}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 20 }, y: { min: 0, max: 22 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 20, value: 1, step: 0.5, label: "k" },
+    ],
+    objects: [
+      { id: "loss", kind: "function", appearance: "primary", formula: "20/x^2", domain: { min: 1, max: 20 } },
+      { id: "now", kind: "marker", x: "k", y: "20/k^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "100/k" },
+      { key: "lost", formula: "20/k^2" },
+    ],
+  }}
+  labels={{
+    k: <>Transmission voltage in <InlineMath math="\text{kV}" /></>,
+    current: <>Current in the cable in <InlineMath math="\text{A}" /></>,
+    lost: <>Power lost in <InlineMath math="\text{kW}" /></>,
+  }}
+/>
+
+At <InlineMath math="1\text{ kV}" /> the cable carries <InlineMath math="100\text{ A}" /> and wastes <InlineMath math="20\text{ kW}" />, a fifth of everything sent. At <InlineMath math="10\text{ kV}" /> the current is <InlineMath math="10\text{ A}" /> and the loss is only <InlineMath math="0.2\text{ kW}" />. Ten times the voltage cuts the loss **a hundredfold**.
+
+One more check to try. A transformer takes in <InlineMath math="120\text{ W}" /> and delivers <InlineMath math="108\text{ W}" />. Its efficiency is <InlineMath math="108/120" />, which is <InlineMath math="90\%" />, and the missing <InlineMath math="12\text{ W}" /> warms its coils and core.

@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Induksi Elektromagnetik dan Generator",
+  description:
+    "Pakai hukum Faraday untuk mencari GGL induksi, terapkan hukum Lenz pada magnet yang jatuh di pipa tembaga, dan lihat cara generator AC membuat tegangan bolak-balik.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektromagnetisme",
+};
+
+## Fluks Berubah Memberi Tegangan
+
+**Induksi elektromagnetik** adalah munculnya tegangan pada penghantar setiap kali medan magnet yang menembusnya berubah. Gerakkan magnet ke dalam kumparan, gerakkan kawat memotong medan, atau nyalakan arus di dekatnya, maka muncul **GGL induksi pada penghantar itu**. Hukum Faraday memberi besarnya:
+
+<BlockMath math="\varepsilon = -N\frac{\Delta \Phi}{\Delta t}, \qquad \Phi = BA" />
+
+Di sini <InlineMath math="N" /> adalah jumlah lilitan, <InlineMath math="\Phi" /> adalah **fluks magnet** dalam weber, <InlineMath math="B" /> kuat medan, dan <InlineMath math="A" /> luas yang ditembusnya. Tanda minus adalah hukum Lenz, yang nanti bisa kamu amati langsung di lab pipa tembaga.
+
+Fluks mengukur seberapa banyak medan yang menembus sebuah lingkaran kawat. Medan kuat yang menembus lingkaran besar berarti fluksnya besar. Selama fluksnya tetap, tidak ada yang diinduksi, bahkan di medan yang sangat kuat. Hanya **perubahan fluks** yang menginduksi tegangan, dan makin cepat perubahannya, makin besar tegangannya.
+
+## Hukum Faraday dalam Angka
+
+Sebuah kumparan <InlineMath math="200" /> lilitan memiliki luas <InlineMath math="0{,}010\text{ m}^2" /> dan berada di medan <InlineMath math="0{,}50\text{ T}" />. Magnetnya ditarik menjauh sehingga medannya turun ke nol dalam <InlineMath math="0{,}10\text{ s}" />. Cari dulu perubahan fluks pada satu lilitan, lalu GGL-nya:
+
+<MathContainer>
+<BlockMath math="\Delta \Phi = \Delta B \cdot A = (0 - 0{,}50)(0{,}010) = -5{,}0 \times 10^{-3}\text{ Wb}" />
+<BlockMath math="\varepsilon = -N\frac{\Delta \Phi}{\Delta t} = -200 \times \frac{-5{,}0 \times 10^{-3}}{0{,}10} = 10\text{ V}" />
+</MathContainer>
+
+Tarik magnetnya dua kali lebih cepat, dalam <InlineMath math="0{,}050\text{ s}" />, maka GGL-nya menjadi dua kali lipat, <InlineMath math="20\text{ V}" />. **Perubahan lebih cepat, lilitan lebih banyak, atau magnet lebih kuat** sama-sama menaikkan tegangan induksi, dan itulah cara dinamo sepeda serta generator pembangkit listrik diatur.
+
+## Hukum Lenz Melawan Perubahan
+
+Hukum Faraday memberi besarnya. **Hukum Lenz** memberi arahnya: arus induksi selalu mengalir sedemikian rupa sehingga medan magnetnya sendiri **melawan perubahan yang menimbulkannya**. Energi harus datang dari suatu tempat, jadi kamu selalu melakukan usaha melawan gaya penentang itu.
+
+### Magnet Masuk ke Kumparan
+
+Dorong kutub utara magnet ke arah kumparan. Arus induksi membuat ujung kumparan yang terdekat menjadi **kutub utara juga**, jadi kumparan mendorong balik magnetnya. Tarik magnetnya menjauh, maka ujung terdekat menjadi kutub selatan, yang menarik magnet dan menahannya pergi.
+
+Seandainya arus induksi justru membantu gerakan, magnet akan makin cepat dengan sendirinya dan menciptakan energi dari ketiadaan. Itulah sebabnya aturannya tidak mungkin berlaku sebaliknya.
+
+### Pipa Tembaga Pengerem
+
+Jatuhkan magnet kuat ke dalam tiga tabung berukuran sama: plastik, tembaga utuh, dan tembaga dengan belahan memanjang. Tembaga bukan bahan magnetik, jadi tebak dulu: apakah tembaga memperlambat magnetnya? Lepaskan ketiganya dan bandingkan.
+
+<MagnetPipeLab
+  title={<>Satu Magnet Dijatuhkan di Tiga Pipa</>}
+  description={
+    <>
+      Magnet kuat yang sama dijatuhkan serentak lewat pipa tembaga utuh, pipa
+      tembaga berbelah, dan pipa plastik.
+    </>
+  }
+  labels={{
+    copper: <>Tembaga utuh</>,
+    plastic: <>Plastik</>,
+    slit: <>Tembaga berbelah</>,
+    viewLabel: "Magnet jatuh bersamaan melalui tiga pipa",
+  }}
+/>
+
+Magnet merayap pelan di pipa tembaga utuh, karena perubahan fluks menggerakkan **arus pusar melingkar di dinding tembaga**, dan medannya melawan jatuhnya magnet. Di plastik tidak ada arus yang bisa mengalir, jadi magnet jatuh bebas. Belahan memutus setiap jalur melingkar, sehingga arus pusar dan pengeremannya jauh lebih lemah.
+
+> Arus pusar yang diinduksi di sekeliling pipa tembaga utuh membentuk medan magnet penentang yang mengerem magnet yang jatuh dan mengubah energinya menjadi kalor di tembaga.
+
+## Generator Kumparan Berputar
+
+**Generator AC** memutar kumparan di dalam medan magnet. Saat kumparan berputar, fluks yang menembusnya naik dan turun, sehingga GGL induksi berayun positif dan negatif seperti gelombang sinus. Cincin geser dan sikat mengalirkan tegangan bolak-balik itu keluar ke rangkaian.
+
+Bagaimana putaran yang lebih cepat mengubah keluarannya? Atur kelajuan putar dan bandingkan nilai puncak serta jumlah siklus tiap detik.
+
+<MathVisual
+  title={<>Keluaran Generator AC pada Kelajuan Putar Berbeda</>}
+  description={
+    <>
+      GGL induksi <InlineMath math="\varepsilon = 2s \sin(2\pi s t)" /> dengan{" "}
+      <InlineMath math="s" /> putaran per detik. Putaran lebih cepat menaikkan
+      puncak dan frekuensi bersamaan.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 1 }, y: { min: -10, max: 10 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "s", min: 1, max: 5, value: 2, step: 1, label: "s" },
+    ],
+    objects: [
+      { id: "output", kind: "function", appearance: "primary", formula: "2s*sin(2*pi*s*x)", domain: { min: 0, max: 1 } },
+    ],
+    readouts: [
+      { key: "peak", formula: "2s" },
+      { key: "frequency", formula: "s" },
+    ],
+  }}
+  labels={{
+    s: <>Kelajuan putar dalam putaran per detik</>,
+    peak: <>GGL puncak dalam <InlineMath math="\text{V}" /></>,
+    frequency: <>Frekuensi dalam <InlineMath math="\text{Hz}" /></>,
+  }}
+/>
+
+Putaran lebih cepat mengubah fluks lebih cepat, jadi **GGL puncak dan frekuensinya naik bersamaan**. Pada <InlineMath math="2" /> putaran per detik, puncaknya <InlineMath math="4\text{ V}" /> dengan <InlineMath math="2\text{ Hz}" />, dan pada <InlineMath math="4" /> putaran per detik, puncaknya <InlineMath math="8\text{ V}" /> dengan <InlineMath math="4\text{ Hz}" />.
+
+Ganti cincin geser dengan komutator cincin belah, maka generatornya memberi **arus searah**, karena komutator membalik sambungannya setiap setengah putaran, sama seperti pada motor. Untuk mencari arah arus pada kawat yang bergerak, pakai **kaidah tangan kanan Fleming**: jari telunjuk searah medan, ibu jari searah gerak, jari tengah searah arus induksi.

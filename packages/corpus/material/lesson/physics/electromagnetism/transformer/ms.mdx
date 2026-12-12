@@ -1,0 +1,151 @@
+export const metadata = {
+  title: "Transformer dan Penghantaran Tenaga Elektrik",
+  description:
+    "Guna nisbah lilitan untuk menaikkan atau menurunkan voltan, kira kecekapan dan arus primer transformer, dan fahami mengapa talian penghantaran bervoltan tinggi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keelektromagnetan",
+};
+
+## Dua Gegelung pada Satu Teras
+
+**Transformer** ialah dua gegelung yang dililit pada teras besi lembut yang sama. Arus ulang-alik dalam gegelung primer menghasilkan fluks yang berubah dalam teras, dan fluks itu mengaruhkan voltan ulang-alik dalam gegelung sekunder. Voltan mengikut bilangan lilitan:
+
+<BlockMath math="\frac{V_s}{V_p} = \frac{N_s}{N_p}" />
+
+Di sini <InlineMath math="V_p" /> dan <InlineMath math="N_p" /> milik gegelung primer, manakala <InlineMath math="V_s" /> dan <InlineMath math="N_s" /> milik gegelung sekunder. Graf dan makmal mentol nanti menunjukkan voltan yang mengikut lilitan serta kuasa yang hilang di sepanjang jalan.
+
+Transformer **hanya berfungsi dengan arus ulang-alik**. Arus terus yang tetap menghasilkan fluks yang tetap, dan fluks yang tetap tidak mengaruhkan apa-apa, jadi gegelung sekunder tidak menghasilkan voltan. Teras besi lembut membimbing hampir semua fluks dari satu gegelung ke gegelung yang lain.
+
+## Lilitan Menentukan Voltan
+
+Lilitan sekunder yang lebih banyak daripada primer menghasilkan **transformer injak naik**, dan lilitan yang lebih sedikit menghasilkan **transformer injak turun**. Berapa lilitan sekunder yang memberi <InlineMath math="12\text{ V}" /> daripada bekalan <InlineMath math="240\text{ V}" /> dengan <InlineMath math="1200" /> lilitan primer? Gerakkan bilangan lilitan sekunder dan baca outputnya.
+
+<MathVisual
+  title={<>Voltan Sekunder Transformer melawan Bilangan Lilitan</>}
+  description={
+    <>
+      Dengan primer <InlineMath math="1200" /> lilitan pada{" "}
+      <InlineMath math="240\text{ V}" />, gegelung sekunder{" "}
+      <InlineMath math="60" /> lilitan memberi <InlineMath math="12\text{ V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 2400 }, y: { min: 0, max: 500 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "n", min: 20, max: 2400, value: 60, step: 20, label: "n" },
+    ],
+    objects: [
+      { id: "secondary", kind: "function", appearance: "primary", formula: "240x/1200", domain: { min: 0, max: 2400 } },
+      { id: "now", kind: "marker", x: "n", y: "240n/1200", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "volt", formula: "240n/1200" },
+    ],
+  }}
+  labels={{
+    n: <>Bilangan lilitan sekunder <InlineMath math="N_s" /></>,
+    volt: <>Voltan sekunder <InlineMath math="V_s" /> dalam <InlineMath math="\text{V}" /></>,
+  }}
+/>
+
+Output itu berbentuk garis lurus melalui asalan, kerana setiap lilitan sekunder menambah <InlineMath math="0.20\text{ V}" /> yang sama. Pada <InlineMath math="60" /> lilitan, outputnya <InlineMath math="12\text{ V}" />, dan nisbah lilitan <InlineMath math="1200 : 60" /> sama dengan nisbah voltan <InlineMath math="240 : 12" />, kedua-duanya <InlineMath math="20 : 1" />.
+
+Untuk menurunkan <InlineMath math="240\text{ V}" /> kepada <InlineMath math="6\text{ V}" /> dengan <InlineMath math="2000" /> lilitan primer, susun semula rumus untuk <InlineMath math="N_s" /> dan semak nisbahnya:
+
+<BlockMath math="N_s = N_p \frac{V_s}{V_p} = 2000 \times \frac{6}{240} = 50" />
+
+Kedua-dua nisbah ialah <InlineMath math="40 : 1" />, jadi jawapan itu betul. Awas perangkap ini: transformer injak naik memang menaikkan voltan, tetapi **tidak pernah menaikkan kuasa**. Jika voltan naik, arus turun.
+
+## Tenaga Hilang dalam Teras
+
+Transformer unggul memindahkan semua kuasa yang diterimanya, jadi <InlineMath math="V_p I_p = V_s I_s" />. Transformer sebenar menjadi panas, bermakna sebahagian kuasa input tidak pernah sampai ke sekunder. **Kecekapan** menyukat bahagian yang sampai:
+
+<BlockMath math="\eta = \frac{V_s I_s}{V_p I_p} \times 100\%" />
+
+### Punca Haba yang Hilang
+
+Gegelung kuprum mempunyai rintangan, jadi arus memanaskannya. Fluks yang berubah juga menghasilkan arus pusar dalam teras besi, kesan yang sama yang membrek magnet dalam paip kuprum. Pembuat **melaminakan teras**, menyusun kepingan besi nipis yang bertebat, jadi arus pusar hanya mempunyai gelung kecil dan tenaga yang terbazir jauh berkurang.
+
+Sebahagian fluks juga bocor keluar dari teras dan tidak melalui gegelung sekunder. Transformer yang direka dengan baik masih boleh mencapai kecekapan melebihi <InlineMath math="90\%" />.
+
+### Mengira Arus Primer
+
+Sebuah transformer injak turun menyalakan mentol <InlineMath math="12\text{ V}" />, <InlineMath math="24\text{ W}" /> daripada <InlineMath math="240\text{ V}" /> pada kecekapan <InlineMath math="80\%" />. Berapakah arus dalam gegelung primer? Ramal dahulu, kemudian baca dalam makmal.
+
+<TransformerLab
+  title={<>Transformer Injak Turun dengan Haba Hilang</>}
+  description={
+    <>
+      Input <InlineMath math="240\text{ V}" /> diturunkan kepada{" "}
+      <InlineMath math="12\text{ V}" /> untuk menyalakan mentol{" "}
+      <InlineMath math="24\text{ W}" /> pada kecekapan{" "}
+      <InlineMath math="80\%" />.
+    </>
+  }
+  labels={{
+    input: <>Kuasa input</>,
+    lost: <>Hilang sebagai haba</>,
+    primaryCurrent: <>Arus primer</>,
+    ratio: <>Nisbah lilitan <InlineMath math="N_p : N_s" /></>,
+    viewLabel: "Transformer injak turun menyalakan mentol",
+  }}
+  efficiency={0.8}
+  outputPower={24}
+  primaryVoltage={240}
+  secondaryVoltage={12}
+/>
+
+Gegelung primer mesti membekalkan **kuasa mentol dan haba sekali gus**, jadi kira daripada kecekapan:
+
+<BlockMath math="P_{\text{input}} = \frac{24}{0.80} = 30\text{ W}, \qquad I_p = \frac{30}{240} = 0.125\text{ A}" />
+
+Daripada <InlineMath math="30\text{ W}" /> itu, <InlineMath math="6\text{ W}" /> menjadi haba. Menggunakan <InlineMath math="24\text{ W}" /> sebagai ganti <InlineMath math="30\text{ W}" /> akan memberi arus primer yang terlalu kecil.
+
+> Nisbah voltan menetapkan nisbah lilitan, manakala arus primer mesti membawa seluruh kuasa input, iaitu kuasa beban ditambah haba yang hilang.
+
+## Penghantaran Voltan Tinggi
+
+Stesen janakuasa menghantar elektrik melalui kabel panjang yang mempunyai rintangan, dan kabel itu membazirkan <InlineMath math="I^2R" /> sebagai haba. Bagi kuasa yang tetap, menaikkan voltan menurunkan arus, dan kehilangan kuasa berkurang mengikut **kuasa dua arus**. Sebab itulah grid menaikkan voltan untuk perjalanan jauh dan menurunkannya semula berhampiran rumah kamu.
+
+Hantar <InlineMath math="100\text{ kW}" /> melalui kabel <InlineMath math="2\ \Omega" />. Berapakah yang hilang pada setiap voltan penghantaran? Gerakkan voltan dan lihat kehilangan kuasa menjunam.
+
+<MathVisual
+  title={<>Kehilangan Kuasa dalam Kabel melawan Voltan Penghantaran</>}
+  description={
+    <>
+      Menghantar <InlineMath math="100\text{ kW}" /> melalui kabel{" "}
+      <InlineMath math="2\ \Omega" /> mengurangkan kehilangan daripada{" "}
+      <InlineMath math="20\text{ kW}" /> pada <InlineMath math="1\text{ kV}" />{" "}
+      kepada <InlineMath math="0.2\text{ kW}" /> pada{" "}
+      <InlineMath math="10\text{ kV}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 1, max: 20 }, y: { min: 0, max: 22 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "k", min: 1, max: 20, value: 1, step: 0.5, label: "k" },
+    ],
+    objects: [
+      { id: "loss", kind: "function", appearance: "primary", formula: "20/x^2", domain: { min: 1, max: 20 } },
+      { id: "now", kind: "marker", x: "k", y: "20/k^2", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "current", formula: "100/k" },
+      { key: "lost", formula: "20/k^2" },
+    ],
+  }}
+  labels={{
+    k: <>Voltan penghantaran dalam <InlineMath math="\text{kV}" /></>,
+    current: <>Arus dalam kabel dalam <InlineMath math="\text{A}" /></>,
+    lost: <>Kuasa hilang dalam <InlineMath math="\text{kW}" /></>,
+  }}
+/>
+
+Pada <InlineMath math="1\text{ kV}" />, kabel membawa <InlineMath math="100\text{ A}" /> dan membazirkan <InlineMath math="20\text{ kW}" />, satu perlima daripada semua kuasa yang dihantar. Pada <InlineMath math="10\text{ kV}" />, arusnya <InlineMath math="10\text{ A}" /> dan kehilangannya hanya <InlineMath math="0.2\text{ kW}" />. Voltan sepuluh kali ganda mengurangkan kehilangan **seratus kali ganda**.
+
+Satu semakan lagi untuk dicuba. Sebuah transformer menerima <InlineMath math="120\text{ W}" /> dan memberikan <InlineMath math="108\text{ W}" />. Kecekapannya <InlineMath math="108/120" />, iaitu <InlineMath math="90\%" />, dan <InlineMath math="12\text{ W}" /> yang hilang memanaskan gegelung serta terasnya.

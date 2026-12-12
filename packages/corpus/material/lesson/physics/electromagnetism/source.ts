@@ -11,7 +11,7 @@ const lesson: LessonModule = {
     de: "elektromagnetismus",
     ms: "keelektromagnetan",
   },
-  sections: ["induction-transformer"],
+  sections: ["magnetic-force", "induction", "transformer"],
   slug: "electromagnetism",
   translations: {
     en: {

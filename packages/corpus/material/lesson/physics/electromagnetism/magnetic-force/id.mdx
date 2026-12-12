@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Medan Magnet dan Gaya pada Arus",
+  description:
+    "Petakan medan magnet di sekitar kawat dan solenoida, lalu pakai F sama dengan BIL dan kaidah tangan kiri Fleming untuk melayangkan kawat dan memutar motor.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Elektromagnetisme",
+};
+
+## Magnet dan Garis Medan
+
+**Medan magnet** adalah daerah di sekitar magnet atau arus listrik tempat gaya magnet bekerja. Setiap arus listrik menghasilkan medan magnet, dan arus yang berada di medan lain akan merasakan gaya. Untuk kawat lurus yang tegak lurus medan, besar gayanya:
+
+<BlockMath math="F = BIL" />
+
+Di sini <InlineMath math="B" /> adalah kuat medan dalam tesla, <InlineMath math="I" /> arus dalam ampere, dan <InlineMath math="L" /> panjang kawat di dalam medan dalam meter. Grafik dan lab kawat melayang nanti menunjukkan gaya ini membesar seiring arus sampai mampu mengangkat kawat.
+
+Garis medan keluar dari kutub utara dan masuk ke kutub selatan, dan tidak pernah berpotongan. **Kutub sejenis tolak-menolak, sedangkan kutub berlainan tarik-menarik**, dan di tempat garisnya rapat medannya paling kuat. Serbuk besi yang ditaburkan di sekitar magnet batang menggambar pola persis seperti itu.
+
+## Medan di Sekitar Kawat Lurus
+
+Hans Christian Ørsted memperhatikan pada 1820 bahwa jarum kompas berbelok saat arus mengalir di kawat di dekatnya. Garis medannya membentuk **lingkaran di sekeliling kawat**. Genggam kawat dengan tangan kanan, ibu jari searah arus, maka jari-jari yang melingkar menunjukkan arah medan.
+
+Medan makin lemah saat kamu menjauh dari kawat dan makin kuat saat arus membesar:
+
+<BlockMath math="B = \frac{\mu_0 I}{2\pi r}" />
+
+Di sini <InlineMath math="r" /> adalah jarak dari kawat, dan <InlineMath math="\mu_0" /> adalah permeabilitas ruang hampa, <InlineMath math="4\pi \times 10^{-7}\text{ T m/A}" />. Seberapa cepat medan melemah saat kamu menjauh dari kawat? Ubah arus dan jaraknya, lalu baca medannya dalam mikrotesla.
+
+<MathVisual
+  title={<>Medan Magnet di Sekitar Kawat Lurus Panjang</>}
+  description={
+    <>
+      <InlineMath math="B = \mu_0 I / (2\pi r)" /> dalam mikrotesla untuk jarak{" "}
+      <InlineMath math="r" /> dalam sentimeter. Arus{" "}
+      <InlineMath math="5\text{ A}" /> menghasilkan{" "}
+      <InlineMath math="50\ \mu\text{T}" /> pada <InlineMath math="2\text{ cm}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 10 }, y: { min: 0, max: 200 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "i", min: 1, max: 10, value: 5, step: 0.5, label: "i" },
+      { name: "d", min: 1, max: 10, value: 2, step: 0.5, label: "d" },
+    ],
+    objects: [
+      { id: "field", kind: "function", appearance: "primary", formula: "20*i/x", domain: { min: 1, max: 10 } },
+      { id: "now", kind: "marker", x: "d", y: "20*i/d", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "tesla", formula: "20*i/d" },
+    ],
+  }}
+  labels={{
+    i: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    d: <>Jarak <InlineMath math="r" /> dalam <InlineMath math="\text{cm}" /></>,
+    tesla: <>Medan <InlineMath math="B" /> dalam <InlineMath math="\mu\text{T}" /></>,
+  }}
+/>
+
+Jarak dua kali lipat **membuat medannya setengah**, karena <InlineMath math="B" /> turun sebanding dengan <InlineMath math="1/r" />. Cek titik awalnya dengan tangan, memakai <InlineMath math="I = 5{,}0\text{ A}" /> dan <InlineMath math="r = 0{,}020\text{ m}" />:
+
+<BlockMath math="B = \frac{(4\pi \times 10^{-7})(5{,}0)}{2\pi (0{,}020)} = 5{,}0 \times 10^{-5}\text{ T}" />
+
+Nilai itu sama dengan <InlineMath math="50\ \mu\text{T}" />, kira-kira sebesar medan magnet Bumi sendiri, itulah sebabnya kompas di dekat kabel berarus bisa menunjuk arah yang salah.
+
+## Kumparan dan Elektromagnet
+
+Lengkungkan kawat menjadi lingkaran, maka setiap bagian lingkaran menambahkan medannya di pusat, jadi satu lilitan memusatkan medan. Gulung banyak lilitan menjadi kumparan panjang, yaitu **solenoida**, maka medan di dalamnya menjadi kuat dan seragam, dengan kutub utara di salah satu ujungnya seperti magnet batang.
+
+Di dalam solenoida panjang dengan <InlineMath math="N" /> lilitan sepanjang <InlineMath math="L" />, medannya hanya bergantung pada **jumlah lilitan tiap meter dan arusnya**:
+
+<BlockMath math="B = \frac{\mu_0 N I}{L}" />
+
+Ambil <InlineMath math="500" /> lilitan pada tabung <InlineMath math="0{,}25\text{ m}" /> yang dialiri <InlineMath math="2{,}0\text{ A}" />:
+
+<BlockMath math="B = \frac{(4\pi \times 10^{-7})(500)(2{,}0)}{0{,}25} = 5{,}0 \times 10^{-3}\text{ T}" />
+
+Itu seratus kali medan kawat tunggal tadi. Masukkan inti besi lunak ke dalamnya, maka medannya jauh lebih kuat lagi. Matikan arusnya, dan besi lunak kehilangan kemagnetannya. Dengan cara itu **elektromagnet** pada derek tempat rongsokan melepaskan muatannya.
+
+## Gaya pada Kawat di Medan
+
+Arus adalah aliran muatan yang bergerak, dan muatan <InlineMath math="q" /> yang bergerak dengan kelajuan <InlineMath math="v" /> memotong medan merasakan gaya <InlineMath math="F = qvB" />. Jumlahkan gaya itu pada setiap muatan di sepotong kawat, maka kamu mendapat <InlineMath math="F = BIL" />.
+
+Bayangkan medan melingkar milik kawat bertemu medan lurus milik magnet. Di satu sisi keduanya saling menguatkan dan di sisi lain saling melemahkan, membentuk **medan ketapel** yang mendorong kawat ke sisi yang lebih lemah. Tentukan arahnya dengan **kaidah tangan kiri Fleming**: jari telunjuk searah medan, jari tengah searah arus, ibu jari searah gaya.
+
+Naikkan kuat medan atau arusnya, lalu perhatikan gaya pada kawat sepanjang <InlineMath math="0{,}050\text{ m}" />.
+
+<MathVisual
+  title={<>Gaya pada Kawat Berarus terhadap Arus</>}
+  description={
+    <>
+      <InlineMath math="F = BIL" /> untuk panjang kawat{" "}
+      <InlineMath math="L = 0{,}050\ \text{m}" />. Pada{" "}
+      <InlineMath math="B = 0{,}20\ \text{T}" /> dan{" "}
+      <InlineMath math="I = 3{,}0\ \text{A}" />, gayanya{" "}
+      <InlineMath math="0{,}030\ \text{N}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 6 }, y: { min: 0, max: 0.15 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      { name: "b", min: 0.05, max: 0.5, value: 0.2, step: 0.01, label: "b" },
+      { name: "c", min: 0, max: 6, value: 3, step: 0.1, label: "c" },
+    ],
+    objects: [
+      { id: "force", kind: "function", appearance: "primary", formula: "b*x*0.05", domain: { min: 0, max: 6 } },
+      { id: "now", kind: "marker", x: "c", y: "b*c*0.05", appearance: "warning" },
+    ],
+    readouts: [
+      { key: "newton", formula: "b*c*0.05" },
+    ],
+  }}
+  labels={{
+    b: <>Kuat medan <InlineMath math="B" /> dalam <InlineMath math="\text{T}" /></>,
+    c: <>Arus <InlineMath math="I" /> dalam <InlineMath math="\text{A}" /></>,
+    newton: <>Gaya <InlineMath math="F" /> dalam <InlineMath math="\text{N}" /></>,
+  }}
+/>
+
+Gayanya berupa garis lurus melalui titik asal, jadi menggandakan <InlineMath math="B" /> atau <InlineMath math="I" /> **menggandakan dorongan** pada kawat.
+
+### Melayangkan Kawat
+
+Bisakah dorongan itu menahan kawat melawan gravitasi? Kawat melayang saat **gaya magnet ke atas sama dengan beratnya**:
+
+<BlockMath math="BIL = mg \quad \Longrightarrow \quad I = \frac{mg}{BL}" />
+
+Ambil kawat <InlineMath math="6{,}0\text{ g}" /> dengan <InlineMath math="20\text{ cm}" /> berada di medan <InlineMath math="0{,}15\text{ T}" /> yang mengarah ke utara, dengan <InlineMath math="g = 10\text{ N/kg}" />. Naikkan arus ke timur di lab dan cari saat kawatnya melayang.
+
+<CurrentBalanceLab
+  title={<>Melayangkan Kawat dalam Medan Magnet</>}
+  description={
+    <>
+      Kawat <InlineMath math="6{,}0\ \text{g}" /> membentang timur-barat dengan{" "}
+      <InlineMath math="20\ \text{cm}" /> di dalam medan{" "}
+      <InlineMath math="0{,}15\ \text{T}" /> ke utara.
+    </>
+  }
+  labels={{
+    current: <>Arus menuju timur</>,
+    currentName: "Arus menuju timur",
+    force: <>Gaya magnet</>,
+    needed: <>Arus untuk melayangkan kawat</>,
+    viewLabel: "Kawat berarus melayang di celah magnet",
+    weight: <>Berat kawat</>,
+  }}
+  field={0.15}
+  length={20}
+  mass={6}
+/>
+
+Ubah dulu ke kilogram dan meter: <InlineMath math="0{,}0060\text{ kg}" /> dan <InlineMath math="0{,}20\text{ m}" />. Arus yang dibutuhkan adalah
+
+<BlockMath math="I = \frac{0{,}0060 \times 10}{0{,}15 \times 0{,}20} = 2{,}0\text{ A}" />
+
+Pada <InlineMath math="2{,}0\text{ A}" />, gaya magnetnya <InlineMath math="0{,}060\text{ N}" />, persis sama dengan berat kawat. Lupa mengubah gram adalah kesalahan yang paling sering, dan hasilnya arus seribu kali terlalu besar.
+
+> Dengan medan mengarah ke utara, arus yang mengalir ke timur mengangkat kawat lurus ke atas sampai gaya magnet mengimbangi beratnya.
+
+### Memutar Kumparan Motor
+
+Pada **motor listrik arus searah**, dua sisi panjang kumparan dialiri arus dengan arah berlawanan, jadi medan mendorong satu sisi ke atas dan sisi lain ke bawah sehingga kumparan berputar. **Komutator** membalik arus setiap setengah putaran, jadi dorongannya membuat kumparan terus berputar ke arah yang sama.
+
+Motor berputar lebih cepat dengan arus lebih besar, magnet lebih kuat, atau lilitan kumparan lebih banyak, karena masing-masing menambah gaya pada setiap sisi kumparan.
