@@ -1,6 +1,18 @@
+# Given
+
+The robot starts at <InlineMath math="O(0,0,0)" /> and heads to <InlineMath math="T(3,3,2)" />, and each step **raises exactly one coordinate by <InlineMath math="1" />**. The path **must pass through <InlineMath math="A(1,2,1)" />** and **must avoid both <InlineMath math="B(0,1,1)" /> and <InlineMath math="C(2,3,1)" />**.
+
+# Asked
+
+The number of different paths from <InlineMath math="O" /> to <InlineMath math="T" /> that meet all of these conditions.
+
+# Solution
+
+> Because the robot's coordinates never go down, the point <InlineMath math="B" />, which sits below <InlineMath math="A" />, can only come before <InlineMath math="A" />, and the higher point <InlineMath math="C" /> only after it. The two bans never interfere.
+
 Every path of the robot from <InlineMath math="O" /> to <InlineMath math="T" /> is made of exactly <InlineMath math="3" /> steps in <InlineMath math="x" />, <InlineMath math="3" /> steps in <InlineMath math="y" />, and <InlineMath math="2" /> steps in <InlineMath math="z" />, because the coordinates can only go up. Here's the plan: cut each path at the required point <InlineMath math="A" />, work out **which forbidden point can spoil which part**, remove the forbidden paths in each part, then multiply.
 
-# Counting paths as arrangements of letters
+## Counting paths as arrangements of letters
 
 A path from one point to another is the same as an arrangement of letters. For example, from <InlineMath math="O" /> to <InlineMath math="A(1,2,1)" /> the robot needs one letter <InlineMath math="x" />, two letters <InlineMath math="y" />, and one letter <InlineMath math="z" />. The number of paths is **the number of arrangements of letters with repeats**.
 
@@ -11,14 +23,14 @@ A\to T&: \frac{4!}{2!\,1!\,1!}=12
 
 From <InlineMath math="A" /> to <InlineMath math="T(3,3,2)" /> the robot needs two <InlineMath math="x" />, one <InlineMath math="y" />, and one <InlineMath math="z" />. Without any ban, there are <InlineMath math="12\times12=144" /> paths through <InlineMath math="A" />.
 
-# Placing the forbidden points
+## Placing the forbidden points
 
 The key fact is that **the robot's coordinates never go down**. So before it reaches <InlineMath math="A" />, every coordinate is at most the matching coordinate of <InlineMath math="A" />, and after <InlineMath math="A" />, every coordinate is at least the matching coordinate of <InlineMath math="A" />.
 
 - The point <InlineMath math="B(0,1,1)" /> has every coordinate no bigger than those of <InlineMath math="A" />, so <InlineMath math="B" /> can only be visited before <InlineMath math="A" />.
 - The point <InlineMath math="C(2,3,1)" /> has every coordinate no smaller than those of <InlineMath math="A" />, so <InlineMath math="C" /> can only be visited after <InlineMath math="A" />.
 
-# Removing the forbidden paths in each part
+## Removing the forbidden paths in each part
 
 Each part only has to be cleaned of one forbidden point, so **you subtract the paths through that point from its own part**. A path <InlineMath math="O\to A" /> through <InlineMath math="B" /> is made of <InlineMath math="O\to B" /> (one <InlineMath math="y" /> and one <InlineMath math="z" />) and then <InlineMath math="B\to A" /> (one <InlineMath math="x" /> and one <InlineMath math="y" />). A path <InlineMath math="A\to T" /> through <InlineMath math="C" /> is made of <InlineMath math="A\to C" /> (one <InlineMath math="x" /> and one <InlineMath math="y" />) and then <InlineMath math="C\to T" /> (one <InlineMath math="x" /> and one <InlineMath math="z" />).
 
@@ -38,7 +50,9 @@ The diagram below shows the two parts of each path. The point <InlineMath math="
     T --> R["8 x 8 = 64"]`}
 />
 
-# Joining the two parts
+Follow the diagram from left to right. Each arrow carries one number <InlineMath math="8" /> already cleared of its forbidden point, and **the two numbers meet in the last box as a product**, not a sum.
+
+## Joining the two parts
 
 Every safe first part can be paired with every safe second part, so use **the multiplication rule**.
 
@@ -50,4 +64,6 @@ A check with inclusion-exclusion on all <InlineMath math="144" /> paths gives th
 
 If you forget to add back the <InlineMath math="16" /> paths that pass both <InlineMath math="B" /> and <InlineMath math="C" />, you get <InlineMath math="48" />, because those paths were thrown out twice.
 
-So the robot can take <InlineMath math="64" /> different paths.
+# Answer
+
+**The robot can take <InlineMath math="64" /> different paths from <InlineMath math="O" /> to <InlineMath math="T" /> through <InlineMath math="A" /> without touching <InlineMath math="B" /> or <InlineMath math="C" />**.

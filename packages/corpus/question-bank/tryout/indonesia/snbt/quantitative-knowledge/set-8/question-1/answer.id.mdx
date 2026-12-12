@@ -1,6 +1,18 @@
+# Diketahui
+
+Bilangan yang dibagi adalah **jumlah dua perpangkatan raksasa**, yaitu <InlineMath math="2^{2026}" /> dan <InlineMath math="11^{2027}" />. Pembaginya adalah **<InlineMath math="13" />**, dan bilangan <InlineMath math="11" /> hanya kurang <InlineMath math="2" /> dari pembagi itu.
+
+# Ditanyakan
+
+Sisa yang tertinggal ketika <InlineMath math="2^{2026}+11^{2027}" /> dibagi <InlineMath math="13" />.
+
+# Penyelesaian
+
+> Pangkat sebesar apa pun bisa dijinakkan begitu kamu menemukan pangkat yang bersisa <InlineMath math="1" />, karena sejak titik itu sisanya berputar dalam siklus yang sama.
+
 Kamu mencari sisa pembagian <InlineMath math="2^{2026}+11^{2027}" /> oleh <InlineMath math="13" />. Pangkatnya terlalu besar untuk dihitung langsung, jadi rencananya begini: cari **pola sisa yang berulang** pada perpangkatan <InlineMath math="2" />, ubah <InlineMath math="11" /> menjadi bilangan negatif yang sisanya sama, lalu jumlahkan kedua sisa.
 
-# Pola sisa perpangkatan dua
+## Pola sisa perpangkatan dua
 
 Sisa sebuah hasil kali hanya bergantung pada sisa faktor-faktornya. Jadi, sisa <InlineMath math="2^{k+1}" /> didapat dengan mengalikan sisa <InlineMath math="2^{k}" /> dengan <InlineMath math="2" />, lalu mengambil sisanya lagi. Tanda <InlineMath math="a\equiv b\pmod{13}" /> artinya <InlineMath math="a" /> dan <InlineMath math="b" /> bersisa sama jika dibagi <InlineMath math="13" />. Sisa <InlineMath math="2^{1}" /> sampai <InlineMath math="2^{12}" /> berturut-turut adalah
 
@@ -27,7 +39,9 @@ Grafik berikut memperlihatkan satu putaran pola sisa. Batang terakhir, pangkat <
   valueLabel="Sisa"
 />
 
-# Mengubah sebelas menjadi bilangan negatif
+Batang pangkat <InlineMath math="10" /> setinggi <InlineMath math="10" />, jadi itulah sisa <InlineMath math="2^{2026}" />. Batang pangkat <InlineMath math="11" /> setinggi <InlineMath math="7" /> belum terpakai sekarang, tetapi nilainya akan dibutuhkan untuk <InlineMath math="11^{2027}" /> pada langkah berikutnya.
+
+## Mengubah sebelas menjadi bilangan negatif
 
 Bilangan <InlineMath math="11" /> sama dengan <InlineMath math="13-2" />, jadi <InlineMath math="11\equiv-2\pmod{13}" />. Mengganti bilangan pokok dengan bilangan yang sisanya sama tidak mengubah sisa perpangkatannya. Pangkat <InlineMath math="2027" /> ganjil, dan **pangkat ganjil mempertahankan tanda negatif**.
 
@@ -38,19 +52,28 @@ Bilangan <InlineMath math="11" /> sama dengan <InlineMath math="13-2" />, jadi <
 11^{2027}&\equiv-7\equiv-7+13=6\pmod{13}
 \end{aligned}" />
 
-# Menjumlahkan dan memeriksa
+## Menjumlahkan dan memeriksa
 
 Jumlahkan kedua sisa, lalu kurangi dengan <InlineMath math="13" /> karena **sisa pembagian oleh <InlineMath math="13" /> harus di antara <InlineMath math="0" /> dan <InlineMath math="12" />**.
 
 <BlockMath math="2^{2026}+11^{2027}\equiv10+6=16\equiv16-13=3\pmod{13}" />
 
-Periksa sisa <InlineMath math="11^{2027}" /> lewat jalan lain. Karena <InlineMath math="11^{12}\equiv(-2)^{12}=2^{12}\equiv1" />, kamu dapat <InlineMath math="11^{2027}\equiv11^{11}" />. Lalu <InlineMath math="11^{11}\cdot11=11^{12}\equiv1" />, dan <InlineMath math="6\cdot11=66=5\cdot13+1" />. Jadi, <InlineMath math="11^{11}" /> memang bersisa <InlineMath math="6" />.
+Periksa sisa <InlineMath math="11^{2027}" /> lewat jalan lain. Karena <InlineMath math="(-2)^{12}=2^{12}" />, perpangkatan sebelas juga berulang setiap <InlineMath math="12" /> pangkat, sehingga <InlineMath math="11^{2027}\equiv11^{11}" />. Kalikan <InlineMath math="11^{11}" /> dan calon sisanya, <InlineMath math="6" />, masing-masing dengan <InlineMath math="11" />.
 
-# Pilihan yang keliru
+<BlockMath math="\begin{aligned}
+11^{11}\cdot11&=11^{12}\equiv(-2)^{12}=2^{12}\equiv1\pmod{13}\\
+6\cdot11&=66=5\cdot13+1\equiv1\pmod{13}
+\end{aligned}" />
+
+Kedua hasil kali bersisa <InlineMath math="1" />, jadi <InlineMath math="11^{11}" /> memang bersisa <InlineMath math="6" />.
+
+## Pilihan yang keliru
 
 - <InlineMath math="4" /> muncul jika **tanda negatif hilang**, yaitu <InlineMath math="11" /> dianggap bersisa sama dengan <InlineMath math="2" />: <InlineMath math="10+7=17\equiv4" />.
 - <InlineMath math="6" /> muncul jika pola dibaca satu langkah terlalu jauh, yaitu memakai <InlineMath math="2^{11}\equiv7" /> dan <InlineMath math="2^{12}\equiv1" />: <InlineMath math="7-1=6" />.
 - <InlineMath math="8" /> muncul jika pola dibaca satu langkah terlalu awal, yaitu memakai <InlineMath math="2^{9}\equiv5" /> dan <InlineMath math="2^{10}\equiv10" />: <InlineMath math="5-10=-5\equiv8" />.
-- <InlineMath math="10" /> muncul jika pola dikira berulang setiap <InlineMath math="6" /> pangkat, padahal <InlineMath math="2^{6}" /> bersisa <InlineMath math="12" />, bukan <InlineMath math="1" />: <InlineMath math="2^{4}-2^{5}\equiv3-6=-3\equiv10" />.
+- <InlineMath math="10" /> muncul jika pola dikira berulang setiap <InlineMath math="6" /> pangkat, padahal <InlineMath math="2^{6}" /> bersisa <InlineMath math="12" />, bukan <InlineMath math="1" />. Cara itu memakai <InlineMath math="2^{4}-2^{5}" />, yang bersisa <InlineMath math="3-6=-3" />, yaitu <InlineMath math="10" />.
 
-Jadi, sisa pembagian <InlineMath math="2^{2026}+11^{2027}" /> oleh <InlineMath math="13" /> adalah <InlineMath math="3" />.
+# Jawaban
+
+**Sisa pembagian <InlineMath math="2^{2026}+11^{2027}" /> oleh <InlineMath math="13" /> adalah <InlineMath math="3" />**.

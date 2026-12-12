@@ -1,10 +1,26 @@
+# Diketahui
+
+Skor pemain dimulai dari <InlineMath math="0" /> dan setiap kemenangan **hanya menambah <InlineMath math="10" /> atau <InlineMath math="14" />**, dengan banyak kemenangan tiap jenis tidak dibatasi. Skor tidak pernah berkurang.
+
+# Ditanyakan
+
+Banyak bilangan bulat dari <InlineMath math="1" /> sampai <InlineMath math="100" /> yang tidak mungkin menjadi skor seorang pemain.
+
+# Penyelesaian
+
+> Pola bilangan gagal untuk <InlineMath math="5" /> dan <InlineMath math="7" /> hanya menghitung skor genap yang gagal, jadi <InlineMath math="50" /> bilangan ganjil harus ditambahkan sendiri.
+
 Kita menghitung bilangan dari <InlineMath math="1" /> sampai <InlineMath math="100" /> yang tidak bisa ditulis sebagai <InlineMath math="10a+14b" />, dengan <InlineMath math="a" /> dan <InlineMath math="b" /> bilangan cacah. Kuncinya, <InlineMath math="10" /> dan <InlineMath math="14" /> **sama-sama genap**. Rencananya: pisahkan skor ganjil dan genap, lalu ubah skor genap menjadi soal yang lebih kecil dengan <InlineMath math="5" /> dan <InlineMath math="7" />.
 
-# Skor ganjil
+## Skor ganjil
 
-Setiap skor berbentuk <InlineMath math="10a+14b=2(5a+7b)" />, jadi **setiap skor pasti genap**. Akibatnya, semua bilangan ganjil dari <InlineMath math="1" /> sampai <InlineMath math="100" /> tidak mungkin menjadi skor. Banyaknya ada <InlineMath math="50" />.
+Faktor <InlineMath math="2" /> bisa dikeluarkan dari setiap skor.
 
-# Skor genap
+<BlockMath math="10a+14b=2(5a+7b)" />
+
+Jadi **setiap skor pasti genap**. Akibatnya, semua bilangan ganjil dari <InlineMath math="1" /> sampai <InlineMath math="100" /> tidak mungkin menjadi skor. Banyaknya ada <InlineMath math="50" />.
+
+## Skor genap
 
 Bilangan genap <InlineMath math="2m" />, dengan <InlineMath math="1\le m\le50" />, bisa menjadi skor tepat ketika <InlineMath math="m=5a+7b" />. Jadi kamu tinggal mencari nilai <InlineMath math="m" /> yang **tidak bisa dibentuk dari <InlineMath math="5" /> dan <InlineMath math="7" />**.
 
@@ -18,9 +34,9 @@ Kelompokkan <InlineMath math="m" /> menurut sisa pembagiannya oleh <InlineMath m
 | <InlineMath math="3" /> | <InlineMath math="28" /> | <InlineMath math="3,\ 8,\ 13,\ 18,\ 23" /> |
 | <InlineMath math="4" /> | <InlineMath math="14" /> | <InlineMath math="4,\ 9" /> |
 
-Ada <InlineMath math="4+1+5+2=12" /> nilai <InlineMath math="m" /> yang gagal. Nilai terbesarnya <InlineMath math="23" />, masih tidak lebih dari <InlineMath math="50" />, jadi **kedua belas nilai itu masuk rentang soal**. Mereka sesuai dengan skor genap <InlineMath math="2,4,6,8,12,16,18,22,26,32,36,46" />.
+Kolom terakhir memuat <InlineMath math="4" />, <InlineMath math="1" />, <InlineMath math="5" />, dan <InlineMath math="2" /> nilai, jadi ada <InlineMath math="12" /> nilai <InlineMath math="m" /> yang gagal. Nilai terbesarnya <InlineMath math="23" />, masih tidak lebih dari <InlineMath math="50" />, jadi **kedua belas nilai itu masuk rentang soal**. Mereka sesuai dengan skor genap <InlineMath math="2,4,6,8,12,16,18,22,26,32,36,46" />.
 
-Grafik berikut membagi bilangan <InlineMath math="1" /> sampai <InlineMath math="100" /> menjadi tiga kelompok. Dua batang pertama adalah skor yang mustahil: **semua bilangan ganjil** dan <InlineMath math="12" /> bilangan genap yang setengahnya tidak bisa dibentuk dari <InlineMath math="5" /> dan <InlineMath math="7" />.
+Grafik berikut membagi bilangan <InlineMath math="1" /> sampai <InlineMath math="100" /> menjadi tiga kelompok.
 
 <Chart
   title={<>Bilangan <InlineMath math="1" /> sampai <InlineMath math="100" /> menurut bisa tidaknya menjadi skor</>}
@@ -31,12 +47,20 @@ Grafik berikut membagi bilangan <InlineMath math="1" /> sampai <InlineMath math=
   valueLabel="Banyak bilangan"
 />
 
-# Menjumlahkan dan memeriksa
+Dua batang pertama adalah skor yang mustahil, yaitu **semua bilangan ganjil** dan <InlineMath math="12" /> bilangan genap yang setengahnya tidak bisa dibentuk dari <InlineMath math="5" /> dan <InlineMath math="7" />. Batang ketiga, <InlineMath math="38" /> skor genap yang tercapai, tidak ikut dihitung.
+
+## Menjumlahkan dan memeriksa
+
+Bilangan yang mustahil menjadi skor adalah semua bilangan ganjil ditambah skor genap yang gagal.
 
 <BlockMath math="50+12=62" />
 
-Cek skor <InlineMath math="46" />. Kurangkan <InlineMath math="14b" /> untuk <InlineMath math="b=0,1,2,3" />: sisanya <InlineMath math="46" />, <InlineMath math="32" />, <InlineMath math="18" />, dan <InlineMath math="4" />, tidak ada yang kelipatan <InlineMath math="10" />. Jadi <InlineMath math="46" /> memang gagal. Sebaliknya <InlineMath math="48=2\cdot10+2\cdot14" /> berhasil. Banyaknya nilai <InlineMath math="m" /> yang gagal juga cocok dengan rumus untuk dua bilangan yang saling prima, <InlineMath math="\frac{(5-1)(7-1)}{2}=12" />.
+Cek skor <InlineMath math="46" />. Kurangkan <InlineMath math="14b" /> untuk <InlineMath math="b=0,1,2,3" />: sisanya <InlineMath math="46" />, <InlineMath math="32" />, <InlineMath math="18" />, dan <InlineMath math="4" />, tidak ada yang kelipatan <InlineMath math="10" />. Jadi <InlineMath math="46" /> memang gagal. Sebaliknya <InlineMath math="48=2\cdot10+2\cdot14" /> berhasil. Banyaknya nilai <InlineMath math="m" /> yang gagal juga cocok dengan rumus untuk dua bilangan yang saling prima.
+
+<BlockMath math="\frac{(5-1)(7-1)}{2}=\frac{4\cdot6}{2}=12" />
 
 Jawaban <InlineMath math="12" /> muncul kalau kamu **lupa semua skor ganjil**. Jawaban <InlineMath math="50" /> muncul kalau kamu hanya menghitung skor ganjil dan menganggap semua skor genap pasti tercapai.
 
-Jadi, ada <InlineMath math="62" /> bilangan bulat dari <InlineMath math="1" /> sampai <InlineMath math="100" /> yang tidak mungkin menjadi skor.
+# Jawaban
+
+**Ada <InlineMath math="62" /> bilangan bulat dari <InlineMath math="1" /> sampai <InlineMath math="100" /> yang tidak mungkin menjadi skor seorang pemain**.

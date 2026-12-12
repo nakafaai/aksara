@@ -1,6 +1,20 @@
+# Gegeben
+
+Das heutige Alter von Ani, Budi und Cici ist positiv. Die Frage verlangt nur ja oder nein, nämlich ob Ani älter als Cici ist.
+
+Aussage (1) besagt, dass **Anis und Budis Alter zusammen doppelt so groß sind wie Cicis Alter**. Aussage (2) besagt, dass **Budi vor <InlineMath math="6" /> Jahren dreimal so alt war wie Cici**, also müssen beide damals schon geboren sein.
+
+# Gesucht
+
+Ob Aussage (1), Aussage (2) oder beide zusammen ausreichen, um zu entscheiden, ob Ani älter als Cici ist.
+
+# Lösung
+
+> Ein Satz über das Alter in der Vergangenheit garantiert stillschweigend, dass die Person damals schon geboren war, und eine solche versteckte Schranke kann eine scheinbar offene Antwort eindeutig machen.
+
 Schreibe das heutige Alter von Ani, Budi und Cici als <InlineMath math="A" />, <InlineMath math="B" /> und <InlineMath math="C" />. Eine Angabe reicht aus, wenn **jede erlaubte Situation dieselbe Antwort ja oder nein liefert**. Du gehst so vor: Prüfe Aussage (1) allein, Aussage (2) allein und dann beide zusammen, und achte darauf, was Aussage (2) stillschweigend über das Alter verrät.
 
-# Aussage eins allein
+## Aussage eins allein
 
 Aussage (1) bedeutet <InlineMath math="A+B=2C" />, also ist <InlineMath math="C" /> der Mittelwert von <InlineMath math="A" /> und <InlineMath math="B" />. Der Mittelwert zweier Zahlen liegt zwischen ihnen, also ist **Ani genau dann älter als Cici, wenn Ani älter als Budi ist**, und das steht nicht fest.
 
@@ -9,16 +23,20 @@ Aussage (1) bedeutet <InlineMath math="A+B=2C" />, also ist <InlineMath math="C"
 
 Aussage (1) allein reicht nicht.
 
-# Aussage zwei allein
+## Aussage zwei allein
 
-Aussage (2) bedeutet <InlineMath math="B-6=3(C-6)" />, also <InlineMath math="B=3C-12" />. Diese Gleichung **sagt überhaupt nichts über Anis Alter**.
+Aussage (2) vergleicht Budis und Cicis Alter, indem sie <InlineMath math="6" /> Jahre zurückgeht.
+
+<BlockMath math="B-6=3(C-6)\quad\Longrightarrow\quad B=3C-12" />
+
+Diese Gleichung **sagt überhaupt nichts über Anis Alter**.
 
 - Antwort ja: <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=20" />.
 - Antwort nein: <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=5" />.
 
 Aussage (2) allein reicht nicht.
 
-# Beide Aussagen zusammen
+## Beide Aussagen zusammen
 
 Setze <InlineMath math="B=3C-12" /> in <InlineMath math="A=2C-B" /> ein.
 
@@ -29,15 +47,16 @@ A>C&\iff12-C>C\iff C<6
 
 Jetzt kommt die versteckte Bedingung. Aussage (2) spricht über Cicis Alter vor <InlineMath math="6" /> Jahren, also **war Cici damals schon geboren**, das heißt <InlineMath math="C-6\ge0" /> oder <InlineMath math="C\ge6" />. Damit ist <InlineMath math="C<6" /> unmöglich, und Ani ist nie älter als Cici. Die Antwort lautet immer nein.
 
-Ein Beispiel, das beide Aussagen erfüllt, ist <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=4" />. Probe: <InlineMath math="4+12=16=2\cdot8" /> und <InlineMath math="12-6=6=3(8-6)" />. Ani ist tatsächlich jünger als Cici.
+Ein Beispiel, das beide Aussagen erfüllt, ist <InlineMath math="C=8" />, <InlineMath math="B=12" />, <InlineMath math="A=4" />. Setze es zur Probe in beide Aussagen ein.
+
+<BlockMath math="\begin{aligned}
+A+B&=4+12=16=2\cdot8\\
+B-6&=12-6=6=3(8-6)
+\end{aligned}" />
+
+Ani ist tatsächlich jünger als Cici.
 
 Verlangst du nur ein positives heutiges Alter, nimmst du vielleicht <InlineMath math="C=5" />, <InlineMath math="B=3" />, <InlineMath math="A=7" />, und Ani wäre älter. Vor <InlineMath math="6" /> Jahren wären Budi und Cici aber <InlineMath math="-3" /> und <InlineMath math="-1" /> Jahre alt gewesen, also noch nicht geboren. Diese Situation ist nicht erlaubt und kann kein Beispiel für ja sein.
-
-# Das Urteil über jede Antwort
-
-Aussage (1) allein und Aussage (2) allein reichen jeweils nicht, weil es jeweils ein Beispiel für ja und eines für nein gibt. **Zusammen reichen sie aus**, weil die Bedingung <InlineMath math="C\ge6" /> die Antwort nein erzwingt. Die Antwort, keine der beiden Aussagen reiche, entsteht, wenn du die versteckte Bedingung übersiehst.
-
-Beide Aussagen zusammen reichen also aus, um die Frage zu beantworten, eine allein aber nicht.
 
 Die Abbildung trägt Cicis Alter <InlineMath math="C" /> waagrecht und Anis Alter <InlineMath math="A" /> senkrecht ab. Beide Aussagen erzwingen <InlineMath math="A=12-C" />, und die Bedingung <InlineMath math="C\ge6" /> lässt **nur den Teil dieser Geraden unter der Geraden <InlineMath math="A=C" />** übrig, wo Ani jünger ist.
 
@@ -69,3 +88,13 @@ Die Abbildung trägt Cicis Alter <InlineMath math="C" /> waagrecht und Anis Alte
     ],
   }}
 />
+
+Das erlaubte Stück der Geraden beginnt genau bei <InlineMath math="(6,6)" /> und fällt nach rechts ab, also liegt kein einziger Punkt über der Geraden <InlineMath math="A=C" />. Das durchgestrichene linke Stück ist der einzige Bereich, in dem Ani älter wäre, und genau dort wäre Cici noch nicht geboren.
+
+## Das Urteil über jede Antwort
+
+Aussage (1) allein und Aussage (2) allein reichen jeweils nicht, weil es jeweils ein Beispiel für ja und eines für nein gibt. **Zusammen reichen sie aus**, weil die Bedingung <InlineMath math="C\ge6" /> die Antwort nein erzwingt. Die Antwort, keine der beiden Aussagen reiche, entsteht, wenn du die versteckte Bedingung übersiehst.
+
+# Antwort
+
+**Beide Aussagen zusammen reichen aus, um zu zeigen, dass Ani nicht älter als Cici ist, doch weder Aussage (1) allein noch Aussage (2) allein reicht dafür**.

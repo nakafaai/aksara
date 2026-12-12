@@ -1,19 +1,33 @@
+# Gegeben
+
+Alle betrachteten Dreiecke haben **ganzzahlige Seitenlängen in Zentimetern** und einen **Umfang von <InlineMath math="24\text{ cm}" />**.
+
+Kongruente Dreiecke **zählen nur einmal**, eine andere Reihenfolge der Seiten ergibt also kein neues Dreieck. Die vier Aussagen betreffen die Anzahl der Dreiecke, eine mögliche längste Seite von <InlineMath math="12\text{ cm}" />, die Zahl der stumpfwinkligen Dreiecke und die Dreiecke mit längster Seite <InlineMath math="11\text{ cm}" />.
+
+# Gesucht
+
+Ob jede Aussage über diese Sammlung von Dreiecken wahr oder falsch ist.
+
+# Lösung
+
+> Die Art des größten Winkels hängt vom Vergleich des Quadrats der längsten Seite mit der Summe der Quadrate der beiden anderen ab. Dieselbe längste Seite garantiert also nicht dieselbe Dreiecksart.
+
 Du musst alle Dreiecke mit ganzzahligen Seiten und dem Umfang <InlineMath math="24\text{ cm}" /> auflisten und sie nach ihrem größten Winkel einordnen. Der Plan: Begrenz die längste Seite mit **der strengen Dreiecksungleichung**, schreib alle Dreiecke auf und prüf jede Aussage an dieser Liste.
 
-# Die längste Seite begrenzen
+## Die längste Seite begrenzen
 
-Schreib die Seiten als <InlineMath math="a\le b\le c" /> mit <InlineMath math="a+b+c=24" />. Drei Strecken bilden nur dann ein Dreieck, wenn die beiden kürzeren zusammen **länger** sind als die längste. Sind sie genau gleich lang, fallen die drei Strecken zu einer geraden Linie zusammen.
+Schreib die Seiten als <InlineMath math="a\le b\le c" /> mit der Summe <InlineMath math="24" />. Drei Strecken bilden nur dann ein Dreieck, wenn die beiden kürzeren zusammen **länger** sind als die längste. Sind sie genau gleich lang, fallen die drei Strecken zu einer geraden Linie zusammen.
 
 <BlockMath math="\begin{aligned}
 a+b>c\quad&\Rightarrow\quad24-c>c\quad\Rightarrow\quad c<12\\
 3c\ge a+b+c=24\quad&\Rightarrow\quad c\ge8
 \end{aligned}" />
 
-Also kann <InlineMath math="c" /> nur <InlineMath math="8, 9, 10, 11" /> sein. Die zweite Aussage ist falsch: Bei <InlineMath math="c=12" /> bleibt <InlineMath math="a+b=12=c" />, die Figur ist flach und kein Dreieck.
+Also kann <InlineMath math="c" /> nur <InlineMath math="8, 9, 10, 11" /> sein. Die zweite Aussage ist falsch: Bei <InlineMath math="c=12" /> bleibt <InlineMath math="a+b=c" />, die Figur ist flach und kein Dreieck.
 
-# Alle Dreiecke auflisten
+## Alle Dreiecke auflisten
 
-Such für jedes <InlineMath math="c" /> die Paare <InlineMath math="a\le b\le c" /> mit <InlineMath math="a+b=24-c" />. Der größte Winkel liegt der längsten Seite gegenüber, also **vergleich <InlineMath math="c^2" /> mit <InlineMath math="a^2+b^2" />**: größer heißt stumpfwinklig, gleich heißt rechtwinklig, kleiner heißt spitzwinklig.
+Such für jedes <InlineMath math="c" /> die Paare <InlineMath math="a\le b\le c" /> mit der Summe <InlineMath math="24-c" />. Der größte Winkel liegt der längsten Seite gegenüber, also **vergleich <InlineMath math="c^2" /> mit <InlineMath math="a^2+b^2" />**: größer heißt stumpfwinklig, gleich heißt rechtwinklig, kleiner heißt spitzwinklig.
 
 | Seiten | <InlineMath math="c^2" /> | <InlineMath math="a^2+b^2" /> | Art |
 | :---: | :---: | :---: | :---: |
@@ -45,9 +59,11 @@ Das Diagramm fasst die Tabelle nach der längsten Seite zusammen. Insgesamt sind
   valueLabel="Anzahl der Dreiecke"
 />
 
-# Jede Aussage beurteilen
+Stumpfwinklige Balken gibt es nur in den Spalten <InlineMath math="c=10" /> und <InlineMath math="c=11" />, weil ein stumpfer Winkel eine längste Seite braucht, die im Vergleich zu den anderen beiden groß genug ist. **Diese fünf stumpfwinkligen Balken beantworten direkt die dritte Aussage**, der spitzwinklige Balken in der Spalte <InlineMath math="c=11" /> entscheidet die vierte.
 
-Die erste Aussage ist wahr: Die Liste enthält <InlineMath math="5+4+2+1=12" /> Dreiecke für <InlineMath math="c=11, 10, 9, 8" />. Würdest du <InlineMath math="c=12" /> mitzählen, kämen falsche Dreiecke wie <InlineMath math="6, 6, 12" /> dazu.
+## Jede Aussage beurteilen
+
+Die erste Aussage ist wahr: Die Liste enthält <InlineMath math="12" /> Dreiecke, nämlich <InlineMath math="5" />, <InlineMath math="4" />, <InlineMath math="2" /> und <InlineMath math="1" /> für <InlineMath math="c=11, 10, 9, 8" />. Würdest du <InlineMath math="c=12" /> mitzählen, kämen falsche Dreiecke wie <InlineMath math="6, 6, 12" /> dazu.
 
 Die zweite Aussage ist falsch, wie die Bedingung <InlineMath math="c<12" /> schon gezeigt hat.
 
@@ -55,4 +71,6 @@ Die dritte Aussage ist wahr. Die stumpfwinkligen Dreiecke sind <InlineMath math=
 
 Die vierte Aussage ist falsch. Das Dreieck <InlineMath math="(2, 11, 11)" /> hat die längste Seite <InlineMath math="11\text{ cm}" />, aber <InlineMath math="121<4+121" />, also ist es spitzwinklig. Ein Gegenbeispiel reicht, um eine Behauptung über jedes Dreieck zu widerlegen.
 
-Die erste Aussage ist also wahr, die zweite falsch, die dritte wahr und die vierte falsch.
+# Antwort
+
+**Es gibt <InlineMath math="12" /> Dreiecke (wahr), die längste Seite kann nicht <InlineMath math="12\text{ cm}" /> sein (falsch), genau <InlineMath math="5" /> Dreiecke sind stumpfwinklig (wahr), und nicht jedes Dreieck mit längster Seite <InlineMath math="11\text{ cm}" /> ist stumpfwinklig, weil <InlineMath math="2, 11, 11" /> spitzwinklig ist (falsch)**.

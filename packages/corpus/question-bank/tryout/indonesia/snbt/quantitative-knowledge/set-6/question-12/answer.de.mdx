@@ -1,6 +1,20 @@
+# Gegeben
+
+Ein Passwort besteht aus **<InlineMath math="4" /> Ziffern** von <InlineMath math="0" /> bis <InlineMath math="9" />, Ziffern dürfen sich wiederholen. Ein Passwort ist **sicher**, wenn keine zwei gleichen Ziffern nebeneinanderstehen **und die erste Ziffer sich von der letzten unterscheidet**.
+
+Zum Beispiel ist <InlineMath math="1213" /> sicher, <InlineMath math="1223" /> und <InlineMath math="1231" /> dagegen nicht.
+
+# Gesucht
+
+Ob jede der vier Aussagen über die Anzahl sicherer Passwörter wahr oder falsch ist, insgesamt und nach Anzahl verschiedener Ziffern.
+
+# Lösung
+
+> Weil die erste Ziffer sich von der letzten unterscheiden muss, sind die vier Stellen wie im Kreis benachbart. Die Möglichkeiten für die letzte Ziffer hängen deshalb davon ab, ob die dritte Ziffer die erste wiederholt.
+
 Schreibe das Passwort als <InlineMath math="d_1d_2d_3d_4" />. Die Regeln lauten <InlineMath math="d_1\ne d_2" />, <InlineMath math="d_2\ne d_3" />, <InlineMath math="d_3\ne d_4" /> und <InlineMath math="d_4\ne d_1" />. Stell dir die vier Ziffern im Kreis sitzend vor, denn **die letzte Ziffer ist auch Nachbarin der ersten**. Zähle für jede Aussage einzeln und prüfe die Ergebnisse dann gegeneinander.
 
-# Erste Aussage
+## Erste Aussage
 
 Die Ziffer <InlineMath math="d_1" /> hat <InlineMath math="10" /> Möglichkeiten, <InlineMath math="d_2" /> hat <InlineMath math="9" /> und <InlineMath math="d_3" /> hat <InlineMath math="9" />. Wie viele Möglichkeiten <InlineMath math="d_4" /> hat, **hängt davon ab, ob <InlineMath math="d_3" /> gleich <InlineMath math="d_1" /> ist**, also teilst du in zwei Fälle.
 
@@ -10,17 +24,27 @@ d_3\ne d_1:\quad & 10\times9\times8\times8=5{.}760 \\
 \text{insgesamt}:\quad & 810+5{.}760=6{.}570
 \end{aligned}" />
 
-Im ersten Fall muss <InlineMath math="d_4" /> nur eine Ziffer meiden und hat <InlineMath math="9" /> Möglichkeiten. Im zweiten Fall muss <InlineMath math="d_3" /> sich von <InlineMath math="d_1" /> und <InlineMath math="d_2" /> unterscheiden (<InlineMath math="8" /> Möglichkeiten), und danach muss <InlineMath math="d_4" /> zwei verschiedene Ziffern meiden (<InlineMath math="8" /> Möglichkeiten). Die Zahl <InlineMath math="6{.}480=10\times9\times9\times8" /> entsteht, wenn du für <InlineMath math="d_4" /> immer <InlineMath math="8" /> Möglichkeiten annimmst. Die erste Aussage ist **falsch**.
+Im ersten Fall muss <InlineMath math="d_4" /> nur eine Ziffer meiden und hat <InlineMath math="9" /> Möglichkeiten. Im zweiten Fall muss <InlineMath math="d_3" /> sich von <InlineMath math="d_1" /> und <InlineMath math="d_2" /> unterscheiden (<InlineMath math="8" /> Möglichkeiten), und danach muss <InlineMath math="d_4" /> zwei verschiedene Ziffern meiden (<InlineMath math="8" /> Möglichkeiten).
 
-# Zweite Aussage
+Die Zahl <InlineMath math="6{.}480" /> entsteht, wenn du für <InlineMath math="d_4" /> immer <InlineMath math="8" /> Möglichkeiten annimmst.
+
+<BlockMath math="10\times9\times9\times8=6{.}480" />
+
+Die erste Aussage ist **falsch**.
+
+## Zweite Aussage
 
 Gibt es nur zwei verschiedene Ziffern und müssen Nachbarn verschieden sein, dann **wechseln sich die Ziffern ab**, nach dem Muster <InlineMath math="abab" />. Die Ziffer <InlineMath math="a" /> hat <InlineMath math="10" /> Möglichkeiten und <InlineMath math="b" /> hat <InlineMath math="9" />, das ergibt <InlineMath math="10\times9=90" /> Passwörter. Die erste Ziffer <InlineMath math="a" /> und die letzte Ziffer <InlineMath math="b" /> sind verschieden, also sind alle sicher. Die zweite Aussage ist **wahr**.
 
-# Dritte Aussage
+## Dritte Aussage
 
-Sind alle vier Ziffern verschieden, stimmen nirgends zwei Ziffern überein, also ist **jedes solche Passwort automatisch sicher**. Es gibt <InlineMath math="10\times9\times8\times7=5{.}040" /> davon. Die dritte Aussage ist **wahr**.
+Sind alle vier Ziffern verschieden, stimmen nirgends zwei Ziffern überein, also ist **jedes solche Passwort automatisch sicher**. Zähle sie mit der Produktregel.
 
-# Vierte Aussage
+<BlockMath math="10\times9\times8\times7=5{.}040" />
+
+Die dritte Aussage ist **wahr**.
+
+## Vierte Aussage
 
 Bei genau drei verschiedenen Ziffern kommt eine Ziffer doppelt vor. Die beiden dürfen im Kreis nicht benachbart sein, also **steht die doppelte Ziffer an den Stellen eins und drei oder an den Stellen zwei und vier**.
 
@@ -40,6 +64,12 @@ Das Diagramm teilt alle sicheren Passwörter danach auf, wie viele verschiedene 
   valueLabel="Anzahl der Passwörter"
 />
 
-Gegenprobe mit den drei Aussagen davor. Ein sicheres Passwort kann nicht nur aus einer Ziffer bestehen, also hat jedes sichere Passwort zwei, drei oder vier verschiedene Ziffern: <InlineMath math="90+1{.}440+5{.}040=6{.}570" />, genau die Gesamtzahl von oben. Die vierte Aussage ist **wahr**.
+Der Balken für vier verschiedene Ziffern überragt alles, der Balken für zwei verschiedene Ziffern ist kaum zu sehen. Ein sicheres Passwort kann nicht nur aus einer Ziffer bestehen, also decken diese drei Balken alle sicheren Passwörter ab und müssen zusammen die Gesamtzahl aus der ersten Aussage ergeben.
 
-Die erste Aussage ist also falsch, die zweite, dritte und vierte Aussage sind wahr.
+<BlockMath math="90+1{.}440+5{.}040=6{.}570" />
+
+Die Zahlen stimmen überein, also ist die vierte Aussage **wahr**.
+
+# Antwort
+
+**Die Gesamtzahl <InlineMath math="6{.}480" /> ist falsch, denn es sind <InlineMath math="6{.}570" />, während <InlineMath math="90" /> Passwörter mit zwei verschiedenen Ziffern, <InlineMath math="5{.}040" /> mit vier verschiedenen Ziffern und <InlineMath math="1{.}440" /> mit drei verschiedenen Ziffern alle stimmen**.

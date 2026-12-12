@@ -1,10 +1,24 @@
-Kamu mencari peluang jarak dua titik kisi merupakan bilangan bulat. Rencananya begini: hitung ruang sampel, cari **selisih koordinat mana saja yang menghasilkan jarak bulat**, lalu hitung pasangan titik untuk setiap selisih itu.
+# Diketahui
 
-# Ruang sampel
+Ada <InlineMath math="25" /> titik kisi <InlineMath math="(x,y)" /> dengan koordinat bulat dari <InlineMath math="0" /> sampai <InlineMath math="4" />, membentuk kisi <InlineMath math="5\times5" />. **Dua titik berbeda** dipilih secara acak, dan **setiap pasangan berpeluang sama**.
 
-Dua titik dipilih sekaligus, jadi urutannya tidak penting. Banyak pasangan dari <InlineMath math="25" /> titik adalah <InlineMath math="\binom{25}{2}=\tfrac{25\cdot24}{2}=300" />, dan **semua pasangan berpeluang sama**.
+# Ditanyakan
 
-# Kapan jaraknya bulat
+Peluang jarak antara kedua titik yang terpilih berupa bilangan bulat.
+
+# Penyelesaian
+
+> Pada kisi sekecil ini, jarak miring yang bulat hanya bisa datang dari tripel Pythagoras <InlineMath math="3" />, <InlineMath math="4" />, <InlineMath math="5" />, jadi semua jarak bulat lainnya pasti mendatar atau tegak.
+
+Kamu mencari peluang jarak dua titik kisi berupa bilangan bulat. Rencananya begini: hitung ruang sampel, cari **selisih koordinat mana saja yang menghasilkan jarak bulat**, lalu hitung pasangan titik untuk setiap selisih itu.
+
+## Ruang sampel
+
+Dua titik dipilih sekaligus, jadi urutannya tidak penting. Banyak pasangan dari <InlineMath math="25" /> titik dihitung dengan kombinasi, dan **semua pasangan berpeluang sama**.
+
+<BlockMath math="\binom{25}{2}=\frac{25\cdot24}{2}=300" />
+
+## Kapan jaraknya bulat
 
 Misalkan selisih mutlak koordinat kedua titik adalah <InlineMath math="a=|x_1-x_2|" /> dan <InlineMath math="b=|y_1-y_2|" />, dengan <InlineMath math="a" /> dan <InlineMath math="b" /> masing-masing dari <InlineMath math="0" /> sampai <InlineMath math="4" />. Menurut teorema Pythagoras, jaraknya <InlineMath math="\sqrt{a^2+b^2}" />. Jarak itu bulat tepat ketika <InlineMath math="a^2+b^2" /> adalah bilangan kuadrat.
 
@@ -17,7 +31,7 @@ Jika salah satu selisih nol, jaraknya sama dengan selisih yang lain, jadi pasti 
 
 Hanya <InlineMath math="9+16=25" /> yang kuadrat. Jadi, selain pasangan sebaris atau sekolom, **pasangan dengan selisih <InlineMath math="3" /> dan <InlineMath math="4" /> juga berjarak bulat**, yaitu <InlineMath math="5" />.
 
-# Menghitung pasangan yang baik
+## Menghitung pasangan yang baik
 
 Setiap baris memuat <InlineMath math="5" /> titik, dan **setiap pasangan sebaris pasti berjarak bulat**, jadi ada <InlineMath math="\binom52=10" /> pasangan sebaris per baris dan <InlineMath math="5\cdot10=50" /> pasangan sebaris seluruhnya. Dengan alasan yang sama ada <InlineMath math="50" /> pasangan sekolom.
 
@@ -52,20 +66,28 @@ Gambar kisi berikut memperlihatkan kedelapan pasangan berjarak <InlineMath math=
   }}
 />
 
+Tiap ruas pada gambar menghubungkan satu sisi kisi dengan sisi seberangnya, sehingga posisinya sangat terbatas. Ada empat ruas dengan selisih mendatar <InlineMath math="3" /> dan empat dengan selisih mendatar <InlineMath math="4" />, jadi delapan pasangan miring ini ditambahkan ke <InlineMath math="100" /> pasangan sebaris dan sekolom.
+
 <BlockMath math="\begin{aligned}
 \text{pasangan baik}&=50+50+4+4=108\\
 P&=\frac{108}{300}=\frac{9}{25}
 \end{aligned}" />
 
-# Pemeriksaan jumlah semua pasangan
+## Pemeriksaan jumlah semua pasangan
 
-Banyak pasangan dengan selisih <InlineMath math="a>0" /> dan <InlineMath math="b>0" /> adalah <InlineMath math="2(5-a)(5-b)" />, karena ada <InlineMath math="5-a" /> posisi mendatar, <InlineMath math="5-b" /> posisi tegak, dan <InlineMath math="2" /> arah. Rumus ini memberi <InlineMath math="2\cdot2\cdot1=4" /> untuk selisih <InlineMath math="3" /> dan <InlineMath math="4" />, sesuai hitungan tadi. Jumlahnya untuk semua <InlineMath math="a,b" /> positif adalah <InlineMath math="2(4+3+2+1)^2=200" />. Ditambah <InlineMath math="100" /> pasangan sebaris atau sekolom, **totalnya <InlineMath math="300" />**, sama dengan ruang sampel.
+Banyak pasangan dengan selisih <InlineMath math="a>0" /> dan <InlineMath math="b>0" /> adalah <InlineMath math="2(5-a)(5-b)" />, karena ada <InlineMath math="5-a" /> posisi mendatar, <InlineMath math="5-b" /> posisi tegak, dan <InlineMath math="2" /> arah. Rumus ini memberi <InlineMath math="2\cdot2\cdot1=4" /> untuk selisih <InlineMath math="3" /> dan <InlineMath math="4" />, sesuai hitungan tadi. Jumlahkan rumus itu untuk semua <InlineMath math="a" /> dan <InlineMath math="b" /> positif.
 
-# Pilihan yang keliru
+<BlockMath math="\sum_{a=1}^{4}\sum_{b=1}^{4}2(5-a)(5-b)=2(4+3+2+1)^2=200" />
+
+Ditambah <InlineMath math="100" /> pasangan sebaris atau sekolom, **totalnya <InlineMath math="300" />**, sama dengan ruang sampel.
+
+## Pilihan yang keliru
 
 - <InlineMath math="\tfrac{9}{50}" /> muncul jika penyebutnya pasangan berurutan <InlineMath math="25\cdot24=600" />, sedangkan pembilangnya tetap pasangan tak berurutan.
 - <InlineMath math="\tfrac13" /> muncul jika **pasangan berjarak <InlineMath math="5" /> terlupakan**: <InlineMath math="\tfrac{100}{300}" />.
 - <InlineMath math="\tfrac{26}{75}" /> muncul jika pasangan berjarak <InlineMath math="5" /> hanya dihitung untuk satu arah: <InlineMath math="\tfrac{104}{300}" />.
 - <InlineMath math="\tfrac{29}{75}" /> muncul jika setiap pasangan berjarak <InlineMath math="5" /> dihitung dua kali: <InlineMath math="\tfrac{116}{300}" />.
 
-Jadi, peluang jarak kedua titik merupakan bilangan bulat adalah <InlineMath math="\tfrac{9}{25}" />.
+# Jawaban
+
+**Peluang jarak kedua titik terpilih berupa bilangan bulat adalah <InlineMath math="\tfrac{9}{25}" />**.

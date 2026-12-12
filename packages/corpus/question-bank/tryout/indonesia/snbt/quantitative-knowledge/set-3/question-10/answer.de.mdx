@@ -1,6 +1,20 @@
+# Gegeben
+
+Die Punkte <InlineMath math="A" /> bis <InlineMath math="F" /> sind die Ecken eines regelmäßigen Sechsecks, und <InlineMath math="O" /> ist sein Mittelpunkt. Aus diesen sieben Punkten werden drei verschiedene gewählt, und **jede Auswahl von drei Punkten ist gleich wahrscheinlich**.
+
+Gesucht ist eine Auswahl, die ein Dreieck mit **<InlineMath math="O" /> echt im Inneren** bildet, also weder auf einer Seite noch als Ecke.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass die drei gewählten Punkte ein Dreieck bilden, das <InlineMath math="O" /> im Inneren enthält.
+
+# Lösung
+
+> Auswahlen auf einer Geraden und Auswahlen mit <InlineMath math="O" /> auf einer Seite gehören trotzdem zum Ergebnisraum. Lass sie im Nenner stehen, auch wenn sie im Zähler nie mitzählen.
+
 Der Ergebnisraum besteht aus allen Auswahlen von drei der sieben Punkte, auch aus denen, die **kein Dreieck bilden**. Der Plan: den Ergebnisraum zählen und dann jede Auswahl danach einordnen, wo <InlineMath math="O" /> im Verhältnis zu ihrem Dreieck liegt.
 
-# Die Größe des Ergebnisraums
+## Die Größe des Ergebnisraums
 
 Die Reihenfolge der Auswahl spielt keine Rolle, also ist die Anzahl eine Kombination.
 
@@ -8,11 +22,11 @@ Die Reihenfolge der Auswahl spielt keine Rolle, also ist die Anzahl eine Kombina
 
 Diese <InlineMath math="35" /> Auswahlen sind gleich wahrscheinlich, die Wahrscheinlichkeit ist also **die Anzahl der passenden Auswahlen geteilt durch <InlineMath math="35" />**.
 
-# Auswahlen mit dem Mittelpunkt
+## Auswahlen mit dem Mittelpunkt
 
 Es gibt <InlineMath math="\binom{6}{2}=15" /> Auswahlen mit <InlineMath math="O" /> und zwei Ecken. Drei davon liegen auf einer Geraden, nämlich <InlineMath math="O" /> mit einem gegenüberliegenden Paar <InlineMath math="A" /> und <InlineMath math="D" />, <InlineMath math="B" /> und <InlineMath math="E" /> oder <InlineMath math="C" /> und <InlineMath math="F" />, und bilden kein Dreieck. Die übrigen <InlineMath math="12" /> sind Dreiecke, die **<InlineMath math="O" /> zu einer Ecke machen**, nicht zu einem inneren Punkt. Keine dieser <InlineMath math="15" /> Auswahlen passt.
 
-# Auswahlen aus drei Ecken
+## Auswahlen aus drei Ecken
 
 Es gibt <InlineMath math="\binom{6}{3}=20" /> Dreiecke, deren Ecken aus dem Sechseck stammen. Ordne sie nach ihren Seiten.
 
@@ -61,14 +75,27 @@ Das Sechseck unten zeigt alle drei Arten. Die lange Diagonale <InlineMath math="
   }}
 />
 
-# Die Wahrscheinlichkeit und eine Probe
+In der Abbildung sitzt <InlineMath math="O" /> in der Mitte des Sterns, umschlossen von den Dreiecken <InlineMath math="ACE" /> und <InlineMath math="BDF" />, liegt aber genau auf der Strecke <InlineMath math="AD" />. Von den <InlineMath math="20" /> Dreiecken aus Ecken **passen also nur <InlineMath math="2" />**.
+
+## Die Wahrscheinlichkeit und eine Probe
+
+Von den <InlineMath math="35" /> gleich wahrscheinlichen Auswahlen passen <InlineMath math="2" />.
 
 <BlockMath math="P=\frac{2}{35}" />
 
-Prüfe, dass jede Auswahl gezählt ist: <InlineMath math="3" /> Auswahlen auf einer Geraden, <InlineMath math="12" /> mit <InlineMath math="O" /> als Ecke, <InlineMath math="12" /> mit <InlineMath math="O" /> auf einer Seite, <InlineMath math="6" /> mit <InlineMath math="O" /> außerhalb und <InlineMath math="2" /> mit <InlineMath math="O" /> innen. Zusammen sind das <InlineMath math="3+12+12+6+2=35" />, **genau der Ergebnisraum**.
+Prüfe, dass jede Auswahl gezählt ist: <InlineMath math="3" /> Auswahlen auf einer Geraden, <InlineMath math="12" /> mit <InlineMath math="O" /> als Ecke, <InlineMath math="12" /> mit <InlineMath math="O" /> auf einer Seite, <InlineMath math="6" /> mit <InlineMath math="O" /> außerhalb und <InlineMath math="2" /> mit <InlineMath math="O" /> innen. Die fünf Gruppen ergeben zusammen **genau den Ergebnisraum**.
 
-# Die anderen Antworten prüfen
+<BlockMath math="3+12+12+6+2=35" />
 
-Die Antwort <InlineMath math="\tfrac{1}{10}=\tfrac{2}{20}" /> nutzt nur die <InlineMath math="20" /> Dreiecke aus Ecken und **vergisst, dass auch <InlineMath math="O" /> gewählt werden kann**. Die Antwort <InlineMath math="\tfrac{1}{16}=\tfrac{2}{32}" /> streicht die <InlineMath math="3" /> Auswahlen auf einer Geraden aus dem Ergebnisraum, obwohl sie trotzdem eintreten können. Die Antwort <InlineMath math="\tfrac{2}{5}=\tfrac{14}{35}" /> zählt die <InlineMath math="12" /> Dreiecke mit <InlineMath math="O" /> auf einer Seite mit. Die Antwort <InlineMath math="\tfrac{26}{35}" /> zählt jedes Dreieck, das <InlineMath math="O" /> berührt, also <InlineMath math="2+12+12" />.
+## Die anderen Antworten prüfen
 
-Die Wahrscheinlichkeit, dass das Dreieck <InlineMath math="O" /> im Inneren enthält, ist also <InlineMath math="\tfrac{2}{35}" />.
+Der Zähler <InlineMath math="2" /> geht selten schief, die meisten falschen Antworten kommen von einem falschen Nenner oder von einem aufgeweichten "im Inneren".
+
+- Die Antwort <InlineMath math="\tfrac{1}{10}=\tfrac{2}{20}" /> nutzt nur die <InlineMath math="20" /> Dreiecke aus Ecken und **vergisst, dass auch <InlineMath math="O" /> gewählt werden kann**.
+- Die Antwort <InlineMath math="\tfrac{1}{16}=\tfrac{2}{32}" /> streicht die <InlineMath math="3" /> Auswahlen auf einer Geraden aus dem Ergebnisraum, obwohl sie trotzdem eintreten können.
+- Die Antwort <InlineMath math="\tfrac{2}{5}=\tfrac{14}{35}" /> zählt die <InlineMath math="12" /> Dreiecke mit <InlineMath math="O" /> auf einer Seite mit.
+- Die Antwort <InlineMath math="\tfrac{26}{35}" /> zählt jedes Dreieck, das <InlineMath math="O" /> berührt, also <InlineMath math="2+12+12" />.
+
+# Antwort
+
+**Die Wahrscheinlichkeit, dass die drei gewählten Punkte ein Dreieck mit <InlineMath math="O" /> im Inneren bilden, ist <InlineMath math="\tfrac{2}{35}" />**.

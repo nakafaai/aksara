@@ -1,6 +1,22 @@
+# Gegeben
+
+Drei reelle Zahlen <InlineMath math="a" />, <InlineMath math="b" /> und <InlineMath math="c" /> erfüllen zwei Logarithmusgleichungen.
+
+<BlockMath math="{}^{a}\log b+{}^{b}\log a=\frac{5}{2}\qquad {}^{b}\log c=4" />
+
+Ihre Reihenfolge ist durch **die Bedingung <InlineMath math="1<b<a" />** festgelegt.
+
+# Gesucht
+
+Der Wert von <InlineMath math="{}^{ab}\log (bc)" />.
+
+# Lösung
+
+> Die erste Gleichung liefert zwei Werte für <InlineMath math="{}^{a}\log b" />, und erst die Bedingung <InlineMath math="b<a" /> entscheidet, welcher davon gilt.
+
 Der Plan: <InlineMath math="{}^{a}\log b" /> aus der ersten Gleichung bestimmen, mit der Bedingung <InlineMath math="1<b<a" /> **eine Möglichkeit streichen**, die Basen zu <InlineMath math="{}^{a}\log c" /> verketten und dann die Basis <InlineMath math="ab" /> in die Basis <InlineMath math="a" /> umrechnen.
 
-# Zwei Möglichkeiten für den ersten Logarithmus
+## Zwei Möglichkeiten für den ersten Logarithmus
 
 Setze <InlineMath math="m={}^{a}\log b" />. Vertauschst du Basis und Argument, **kehrt sich der Logarithmus um**, also <InlineMath math="{}^{b}\log a=\tfrac{1}{m}" />. Multipliziere die Gleichung mit <InlineMath math="2m" />.
 
@@ -12,19 +28,27 @@ m+\frac{1}{m}&=\frac{5}{2}\\
 
 Also ist <InlineMath math="m=\tfrac{1}{2}" /> oder <InlineMath math="m=2" />.
 
-# Die Bedingung, die eine Möglichkeit streicht
+## Eine Möglichkeit fällt weg
 
-Die Basis <InlineMath math="a" /> ist größer als <InlineMath math="1" />, also ist <InlineMath math="{}^{a}\log" /> steigend. Aus <InlineMath math="1<b<a" /> folgt <InlineMath math="{}^{a}\log 1<{}^{a}\log b<{}^{a}\log a" />, also <InlineMath math="0<m<1" />. Deshalb **fällt <InlineMath math="m=2" /> weg**, und es gilt <InlineMath math="m=\tfrac{1}{2}" />.
+Die Basis <InlineMath math="a" /> ist größer als <InlineMath math="1" />, also ist <InlineMath math="{}^{a}\log" /> steigend, und die Reihenfolge <InlineMath math="1<b<a" /> bleibt beim Logarithmieren erhalten.
 
-# Die Basen verketten
+<BlockMath math="{}^{a}\log 1<{}^{a}\log b<{}^{a}\log a\iff 0<m<1" />
 
-Die Kettenregel <InlineMath math="{}^{a}\log b\cdot{}^{b}\log c={}^{a}\log c" /> gilt, weil sich die mittlere Basis <InlineMath math="b" /> herauskürzt. Sie liefert **den Logarithmus von <InlineMath math="c" /> zur Basis <InlineMath math="a" />**.
+Deshalb **fällt <InlineMath math="m=2" /> weg**, und es gilt <InlineMath math="m=\tfrac{1}{2}" />.
 
-<BlockMath math="{}^{a}\log c=\frac{1}{2}\cdot 4=2" />
+## Die Basen verketten
 
-# Wechsel zur Basis a
+Multipliziere die beiden bekannten Logarithmen. Die mittlere Basis <InlineMath math="b" /> kürzt sich heraus, und es bleibt **der Logarithmus von <InlineMath math="c" /> zur Basis <InlineMath math="a" />**.
 
-Nach dem Basiswechsel ist <InlineMath math="{}^{ab}\log (bc)=\dfrac{{}^{a}\log (bc)}{{}^{a}\log (ab)}" />. Der Logarithmus eines Produkts ist **die Summe der Logarithmen seiner Faktoren**, im Nenner also auch <InlineMath math="{}^{a}\log a=1" />.
+<BlockMath math="{}^{a}\log c={}^{a}\log b\cdot{}^{b}\log c=\frac{1}{2}\cdot 4=2" />
+
+## Wechsel zur Basis a
+
+Der Basiswechsel bringt alles auf die Basis <InlineMath math="a" />.
+
+<BlockMath math="{}^{ab}\log (bc)=\frac{{}^{a}\log (bc)}{{}^{a}\log (ab)}" />
+
+Der Logarithmus eines Produkts ist **die Summe der Logarithmen seiner Faktoren**, im Nenner also auch <InlineMath math="{}^{a}\log a=1" />.
 
 <BlockMath math="\begin{aligned}
 {}^{a}\log (bc)&=\frac{1}{2}+2=\frac{5}{2}\\
@@ -32,9 +56,11 @@ Nach dem Basiswechsel ist <InlineMath math="{}^{ab}\log (bc)=\dfrac{{}^{a}\log (
 {}^{ab}\log (bc)&=\frac{5/2}{3/2}=\frac{5}{3}
 \end{aligned}" />
 
-# Probe mit Potenzen von a
+## Probe mit Potenzen von a
 
-Aus <InlineMath math="m=\tfrac{1}{2}" /> folgt <InlineMath math="b=a^{1/2}" />, und aus <InlineMath math="{}^{b}\log c=4" /> folgt <InlineMath math="c=b^4=a^2" />. Dann ist <InlineMath math="ab=a^{3/2}" /> und <InlineMath math="bc=a^{5/2}" />, der Logarithmus also <InlineMath math="\tfrac{5/2}{3/2}=\tfrac{5}{3}" />. Ein konkretes Beispiel: <InlineMath math="a=16" />, <InlineMath math="b=4" /> und <InlineMath math="c=256" /> erfüllen alle Bedingungen, und **das Beispiel passt**, denn <InlineMath math="64^{5/3}=1024=bc" />.
+Aus <InlineMath math="m=\tfrac{1}{2}" /> folgt <InlineMath math="b=a^{1/2}" />, und aus <InlineMath math="{}^{b}\log c=4" /> folgt <InlineMath math="c=b^4" />, also <InlineMath math="c=a^2" />. Dann ist <InlineMath math="ab=a^{3/2}" /> und <InlineMath math="bc=a^{5/2}" />, der Logarithmus also <InlineMath math="\tfrac{5/2}{3/2}=\tfrac{5}{3}" />.
+
+Ein konkretes Beispiel: <InlineMath math="a=16" />, <InlineMath math="b=4" /> und <InlineMath math="c=256" /> erfüllen alle Bedingungen, und **das Beispiel passt**, denn <InlineMath math="64^{5/3}=1024" />, und das ist genau <InlineMath math="bc" />.
 
 Die Abbildung setzt jede Zahl auf eine Exponentenachse zur Basis <InlineMath math="a" />. Der Logarithmus von <InlineMath math="bc" /> zur Basis <InlineMath math="ab" /> ist **die Position von <InlineMath math="bc" /> geteilt durch die Position von <InlineMath math="ab" />**, also <InlineMath math="\tfrac52" /> durch <InlineMath math="\tfrac32" />.
 
@@ -70,8 +96,17 @@ Die Abbildung setzt jede Zahl auf eine Exponentenachse zur Basis <InlineMath mat
   }}
 />
 
-# Die anderen Antworten prüfen
+Der Punkt <InlineMath math="ab" /> liegt drei halbe Schritte von null entfernt, der Punkt <InlineMath math="bc" /> fünf halbe Schritte, das Verhältnis ist also **fünf Drittel**. Läge <InlineMath math="b" /> bei <InlineMath math="2" />, würden sich alle Positionen verschieben und das Ergebnis ändern.
 
-Die Antwort <InlineMath math="\tfrac{10}{3}" /> nutzt <InlineMath math="m=2" /> und **übersieht die Bedingung <InlineMath math="b<a" />**. Die Antwort <InlineMath math="3" /> überspringt die Verkettung und nimmt <InlineMath math="{}^{a}\log c=4" />. Die Antwort <InlineMath math="\tfrac{5}{2}" /> bleibt bei <InlineMath math="{}^{a}\log (bc)" /> stehen, ohne die Basis zu wechseln. Die Antwort <InlineMath math="5" /> teilt nur durch <InlineMath math="{}^{a}\log b" />, obwohl der Nenner <InlineMath math="{}^{a}\log (ab)" /> ist.
+## Die anderen Antworten prüfen
 
-Also ist <InlineMath math="{}^{ab}\log (bc)=\tfrac{5}{3}" />.
+Jede falsche Antwort lässt einen der vier Schritte oben aus.
+
+- Die Antwort <InlineMath math="\tfrac{10}{3}" /> nutzt <InlineMath math="m=2" /> und **übersieht die Bedingung <InlineMath math="b<a" />**, dadurch wird der Zähler <InlineMath math="10" /> und der Nenner <InlineMath math="3" />.
+- Die Antwort <InlineMath math="3" /> überspringt die Verkettung und nimmt <InlineMath math="{}^{a}\log c=4" />, wodurch der Zähler <InlineMath math="\tfrac92" /> wird.
+- Die Antwort <InlineMath math="\tfrac{5}{2}" /> bleibt bei <InlineMath math="{}^{a}\log (bc)" /> stehen, ohne die Basis zu wechseln.
+- Die Antwort <InlineMath math="5" /> teilt nur durch <InlineMath math="{}^{a}\log b" />, obwohl der Nenner <InlineMath math="{}^{a}\log (ab)" /> ist.
+
+# Antwort
+
+**Der Wert von <InlineMath math="{}^{ab}\log (bc)" /> ist <InlineMath math="\tfrac{5}{3}" />**.

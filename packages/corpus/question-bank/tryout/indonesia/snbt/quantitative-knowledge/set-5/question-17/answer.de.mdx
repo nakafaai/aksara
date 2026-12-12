@@ -1,6 +1,18 @@
+# Gegeben
+
+Die Zahlen <InlineMath math="x" /> und <InlineMath math="y" /> sind reell und **beide ungleich null**. Gefragt ist, ob <InlineMath math="|x+y|" /> kleiner als <InlineMath math="|x-y|" /> ist. Aussage (1) lautet <InlineMath math="|x|>|y|" />, Aussage (2) lautet <InlineMath math="x^3>y^3" />.
+
+# Gesucht
+
+Welche Aussagen, allein oder zusammen, ausreichen, um zu entscheiden, ob <InlineMath math="|x+y|" /> kleiner als <InlineMath math="|x-y|" /> ist.
+
+# Lösung
+
+> Der Vergleich von <InlineMath math="|x+y|" /> mit <InlineMath math="|x-y|" /> fragt in Wahrheit nach dem Vorzeichen von <InlineMath math="xy" />, Angaben nur über Größe oder Reihenfolge beantworten ihn also nicht.
+
 Die Frage vergleicht zwei Beträge, also formst du sie zuerst um. Der Plan: Quadriere beide Seiten, um eine einfache Bedingung für <InlineMath math="x" /> und <InlineMath math="y" /> zu bekommen, und prüfe dann jede Aussage mit **einem Beispiel für Ja und einem Beispiel für Nein**.
 
-# Die Frage umformen
+## Die Frage umformen
 
 Beide Seiten sind nicht negativ, und von zwei nicht negativen Zahlen hat die kleinere auch das kleinere Quadrat. Du darfst also die Quadrate vergleichen.
 
@@ -12,15 +24,15 @@ Beide Seiten sind nicht negativ, und von zwei nicht negativen Zahlen hat die kle
 
 Die Frage lautet also, **ob <InlineMath math="x" /> und <InlineMath math="y" /> verschiedene Vorzeichen haben**.
 
-# Die erste Aussage allein
+## Die erste Aussage allein
 
 Aussage (1) vergleicht nur die Größe von <InlineMath math="x" /> und <InlineMath math="y" />, nicht ihre Vorzeichen. Das Paar <InlineMath math="x=3" /> und <InlineMath math="y=1" /> erfüllt (1) und hat gleiche Vorzeichen, also lautet die Antwort Nein. Das Paar <InlineMath math="x=3" /> und <InlineMath math="y=-1" /> erfüllt (1) ebenfalls, hat aber verschiedene Vorzeichen, also Ja. **Aussage (1) allein reicht nicht aus**.
 
-# Die zweite Aussage allein
+## Die zweite Aussage allein
 
 Hoch drei zu nehmen erhält immer die Reihenfolge, also ist <InlineMath math="x^3>y^3" /> dasselbe wie <InlineMath math="x>y" />. Das Paar <InlineMath math="x=3" /> und <InlineMath math="y=1" /> liefert Nein, das Paar <InlineMath math="x=1" /> und <InlineMath math="y=-3" /> liefert Ja. **Aussage (2) allein reicht nicht aus**.
 
-# Beide Aussagen zusammen
+## Beide Aussagen zusammen
 
 Jetzt gilt <InlineMath math="x>y" /> und <InlineMath math="|x|>|y|" />. Aus <InlineMath math="|x|>|y|" /> folgt <InlineMath math="x^2-y^2>0" />.
 
@@ -29,7 +41,9 @@ Jetzt gilt <InlineMath math="x>y" /> und <InlineMath math="|x|>|y|" />. Aus <Inl
 x-y>0\quad&\Rightarrow\quad x+y>0
 \end{aligned}" />
 
-Also gilt <InlineMath math="x>y" /> und <InlineMath math="x>-y" />, das heißt, <InlineMath math="x" /> ist größer als <InlineMath math="|y|" /> und sicher positiv. Aber **das Vorzeichen von <InlineMath math="y" /> bleibt unbekannt**. Das Paar <InlineMath math="x=3" /> und <InlineMath math="y=1" /> erfüllt beide Aussagen und liefert <InlineMath math="|4|<|2|" />, was falsch ist, also Nein. Das Paar <InlineMath math="x=3" /> und <InlineMath math="y=-1" /> erfüllt ebenfalls beide und liefert <InlineMath math="|2|<|4|" />, was stimmt, also Ja. Auch zusammen reichen die Aussagen nicht aus.
+Also gilt <InlineMath math="x>y" /> und <InlineMath math="x>-y" />, das heißt, <InlineMath math="x" /> ist größer als <InlineMath math="|y|" /> und sicher positiv. Aber **das Vorzeichen von <InlineMath math="y" /> bleibt unbekannt**.
+
+Das Paar <InlineMath math="x=3" /> und <InlineMath math="y=1" /> erfüllt beide Aussagen und liefert <InlineMath math="|4|<|2|" />, was falsch ist, also Nein. Das Paar <InlineMath math="x=3" /> und <InlineMath math="y=-1" /> erfüllt ebenfalls beide und liefert <InlineMath math="|2|<|4|" />, was stimmt, also Ja. Auch zusammen reichen die Aussagen nicht aus.
 
 Die Abbildung markiert alle Paare, die beide Aussagen erfüllen: den Bereich <InlineMath math="x>|y|" /> zwischen den Geraden <InlineMath math="y=x" /> und <InlineMath math="y=-x" />. Dieser Bereich **reicht über und unter die <InlineMath math="x" />-Achse**, also kann <InlineMath math="y" /> positiv oder negativ sein.
 
@@ -58,6 +72,10 @@ Die Abbildung markiert alle Paare, die beide Aussagen erfüllen: den Bereich <In
   }}
 />
 
+Der Antwortpunkt <InlineMath math="(3,-1)" /> und der Warnpunkt <InlineMath math="(3,1)" /> liegen beide im Keil, liefern aber entgegengesetzte Antworten. Solange ein Bereich zwei solche Punkte enthält, **reichen auch beide Aussagen zusammen nicht**.
+
 Die Antwort, dass beide Aussagen zusammen ausreichen, ist eine Falle für alle, die aufhören, sobald sie wissen, dass <InlineMath math="x" /> positiv ist, und das Vorzeichen von <InlineMath math="y" /> nicht mehr prüfen.
 
-Aussage (1) und Aussage (2) reichen also weder allein noch zusammen aus, um die Frage zu beantworten.
+# Antwort
+
+**Die Aussagen (1) und (2) reichen weder allein noch zusammen, denn sie sichern nur <InlineMath math="x>|y|" /> und lassen das Vorzeichen von <InlineMath math="y" /> offen**.

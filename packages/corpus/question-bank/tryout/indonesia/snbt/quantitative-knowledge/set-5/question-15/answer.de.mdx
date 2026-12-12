@@ -1,6 +1,18 @@
+# Gegeben
+
+Die Größe <InlineMath math="P" /> zählt Anordnungen der Buchstaben von SEPATU, die **mit einem Konsonanten beginnen** und deren **Vokale in der Reihenfolge A, E, U** von links nach rechts vorkommen, nicht unbedingt nebeneinander. Die Größe <InlineMath math="Q" /> zählt Anordnungen von PERMATA, deren **erster und letzter Buchstabe gleich sind**. Gleiche Buchstaben sind nicht unterscheidbar.
+
+# Gesucht
+
+Die richtige Beziehung zwischen der Anzahl der Anordnungen <InlineMath math="P" /> und der Anzahl <InlineMath math="Q" />.
+
+# Lösung
+
+> Die Reihenfolge einiger Buchstaben festzulegen ist dasselbe, wie diese Buchstaben als gleich zu behandeln, also teilt sich die Anzahl durch die Zahl der möglichen Reihenfolgen der festgelegten Buchstaben.
+
 Beide Größen zählen Anordnungen von Buchstaben unter einer Bedingung. Rechne also jede vollständig aus und vergleiche dann. Entscheidend ist, **wie jede Bedingung verändert, welche Buchstaben frei verteilt werden können**, und jede Größe hat eine Bedingung, die man leicht übersieht.
 
-# P zählen
+## P zählen
 
 Das Wort SEPATU hat <InlineMath math="6" /> verschiedene Buchstaben: die Vokale A, E, U und die Konsonanten S, P, T. Der erste Buchstabe muss ein Konsonant sein, dafür gibt es <InlineMath math="3" /> Möglichkeiten. Auf den übrigen <InlineMath math="5" /> Plätzen stehen <InlineMath math="2" /> Konsonanten und <InlineMath math="3" /> Vokale. Wähle <InlineMath math="3" /> Plätze für die Vokale, besetze sie auf nur <InlineMath math="1" /> Weise in der Reihenfolge A, E, U und ordne dann die <InlineMath math="2" /> übrigen Konsonanten an.
 
@@ -8,13 +20,13 @@ Das Wort SEPATU hat <InlineMath math="6" /> verschiedene Buchstaben: die Vokale 
 
 Prüfe das auf einem zweiten Weg. Ohne den Konsonanten vorn **wirkt eine festgelegte Vokalreihenfolge so, als wären die drei Vokale gleich**, also gibt es <InlineMath math="\tfrac{6!}{3!}=120" /> Anordnungen. Der erste Buchstabe kann nur dann ein Vokal sein, wenn er A ist, denn A muss vor E und U stehen. Mit A beginnen <InlineMath math="\tfrac{5!}{2!}=60" /> Anordnungen, also beginnen <InlineMath math="120-60=60" /> mit einem Konsonanten.
 
-# Q zählen
+## Q zählen
 
 Das Wort PERMATA besteht aus P, E, R, M, A, T, A. Erster und letzter Buchstabe können nur gleich sein, wenn dieser Buchstabe mindestens <InlineMath math="2" />-mal vorkommt. **Nur der Buchstabe A kommt mehr als einmal vor**, also müssen beide Enden A sein. Die <InlineMath math="5" /> mittleren Buchstaben sind P, E, R, M, T, alle verschieden.
 
 <BlockMath math="Q=1\times5!\times1=120" />
 
-# Der Vergleich
+## Der Vergleich
 
 Es gilt <InlineMath math="Q=120" /> und <InlineMath math="P=60" />, also **ist <InlineMath math="Q" /> doppelt so groß wie <InlineMath math="P" />**, und die richtige Beziehung ist <InlineMath math="Q>P" />.
 
@@ -34,10 +46,14 @@ Das Diagramm stellt beide Zählungen nebeneinander. Bei <InlineMath math="P" /> 
     Q2 --> Q3["Q = 120"]`}
 />
 
-# Warum die anderen Antworten falsch sind
+Die beiden Wege im Diagramm unterscheiden sich in einem Schritt. Der Weg zu <InlineMath math="P" /> enthält den Schritt der Vokalreihenfolge mit nur <InlineMath math="1" /> Möglichkeit, der Weg zu <InlineMath math="Q" /> teilt durch nichts, weil beide A schon an den Enden verbraucht sind. **Dieser Schritt der Vokalreihenfolge lässt <InlineMath math="P" /> zurückfallen**.
+
+## Warum die anderen Antworten falsch sind
 
 - <InlineMath math="P=Q" /> entsteht, wenn du bei <InlineMath math="P" /> den Konsonanten vorn vergisst und <InlineMath math="P=120" /> erhältst, oder wenn du <InlineMath math="Q" /> noch durch <InlineMath math="2!" /> teilst und <InlineMath math="Q=60" /> erhältst, obwohl beide A schon an den Enden stehen.
-- <InlineMath math="P>Q" /> entsteht, wenn du die Vokalreihenfolge bei <InlineMath math="P" /> übersiehst und <InlineMath math="P=3\times5!=360" /> erhältst.
+- <InlineMath math="P>Q" /> entsteht, wenn du die Vokalreihenfolge bei <InlineMath math="P" /> übersiehst und für <InlineMath math="P" /> den Wert <InlineMath math="3\times5!=360" /> erhältst.
 - Die Antwort, dass die Angaben nicht ausreichen, ist falsch, weil beide Größen **feste Zahlen** sind, die sich vollständig abzählen lassen.
 
-Bei <InlineMath math="Q" /> gibt es also mehr Anordnungen: <InlineMath math="Q=120" /> und <InlineMath math="P=60" />, also gilt <InlineMath math="Q>P" />.
+# Antwort
+
+**Die Anzahl der Anordnungen von PERMATA mit gleichen Enden, <InlineMath math="Q=120" />, ist größer als die Anzahl der passenden Anordnungen von SEPATU, <InlineMath math="P=60" />, also gilt <InlineMath math="Q>P" />**.

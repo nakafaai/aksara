@@ -1,17 +1,33 @@
+# Gegeben
+
+Die Daten sind die <InlineMath math="n" /> Zahlen <InlineMath math="1,2,3,\ldots,n" />, wobei **<InlineMath math="n" /> eine unbekannte positive ganze Zahl ist**.
+
+Die Größe <InlineMath math="P" /> ist der Mittelwert der Quadrate aller Daten, die Größe <InlineMath math="Q" /> das Quadrat des Mittelwerts **plus <InlineMath math="\tfrac{n^2}{12}" />**.
+
+# Gesucht
+
+Die sichere Beziehung zwischen <InlineMath math="P" /> und <InlineMath math="Q" /> oder die Feststellung, dass die Angaben nicht ausreichen.
+
+# Lösung
+
+> Der Mittelwert der Quadrate von <InlineMath math="1" /> bis <InlineMath math="n" /> liegt um <InlineMath math="\tfrac{n^2-1}{12}" /> über dem Quadrat des Mittelwerts, also immer um <InlineMath math="\tfrac{1}{12}" /> unter dem Zuschlag <InlineMath math="\tfrac{n^2}{12}" /> in <InlineMath math="Q" />.
+
 Der Wert von <InlineMath math="n" /> ist unbekannt. Du musst also <InlineMath math="P" /> und <InlineMath math="Q" /> als Formeln in <InlineMath math="n" /> schreiben und das Vorzeichen ihrer Differenz für **alle <InlineMath math="n" /> gleichzeitig** prüfen. Ist das Vorzeichen für jedes <InlineMath math="n" /> gleich, steht die Beziehung fest. Kann es wechseln, reichen die Angaben nicht.
 
-# Mittelwert und Mittelwert der Quadrate
+## Mittelwert und Mittelwert der Quadrate
 
-Nutze zwei bekannte Summenformeln: die Summe <InlineMath math="1+2+\cdots+n" /> und die Summe <InlineMath math="1^2+2^2+\cdots+n^2" />. Ein Mittelwert ist **die Summe geteilt durch die Anzahl der Werte**, du teilst also durch <InlineMath math="n" />.
+Nutze zwei bekannte Summenformeln, nämlich die Summe der ersten <InlineMath math="n" /> natürlichen Zahlen und die Summe ihrer Quadrate. Ein Mittelwert ist **die Summe geteilt durch die Anzahl der Werte**, du teilst also durch <InlineMath math="n" />.
 
 <BlockMath math="\begin{aligned}
 \bar{x} &= \frac{1}{n}\cdot\frac{n(n+1)}{2}=\frac{n+1}{2} \\
 P &= \frac{1}{n}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{(n+1)(2n+1)}{6}
 \end{aligned}" />
 
-Daraus folgt <InlineMath math="Q=\left(\dfrac{n+1}{2}\right)^2+\dfrac{n^2}{12}" />.
+Mit diesem Mittelwert lässt sich <InlineMath math="Q" /> so schreiben.
 
-# Vergleich mit gleichem Nenner
+<BlockMath math="Q=\left(\frac{n+1}{2}\right)^2+\frac{n^2}{12}" />
+
+## Vergleich mit gleichem Nenner
 
 Multipliziere beide Größen mit <InlineMath math="12" />, damit die Brüche verschwinden. Das Multiplizieren mit einer positiven Zahl **ändert die Richtung eines Vergleichs nicht**.
 
@@ -20,7 +36,7 @@ Multipliziere beide Größen mit <InlineMath math="12" />, damit die Brüche ver
 12Q &= 3(n+1)^2+n^2=4n^2+6n+3
 \end{aligned}" />
 
-Die Differenz ist <InlineMath math="12Q-12P=1" />, also <InlineMath math="Q-P=\dfrac{1}{12}" />. **Diese Differenz hängt nicht von <InlineMath math="n" /> ab** und ist immer positiv, also gilt <InlineMath math="Q>P" /> für jede positive ganze Zahl <InlineMath math="n" />.
+Die Differenz ist <InlineMath math="12Q-12P=1" />, also <InlineMath math="Q-P=\tfrac{1}{12}" />. **Diese Differenz hängt nicht von <InlineMath math="n" /> ab** und ist immer positiv, also gilt <InlineMath math="Q>P" /> für jede positive ganze Zahl <InlineMath math="n" />.
 
 Ein Diagramm der Differenz <InlineMath math="Q-P" /> für die ersten acht Werte von <InlineMath math="n" /> zeigt das Ergebnis. **Alle Balken sind gleich hoch**, nämlich <InlineMath math="\tfrac{1}{12}" />, also hängt die Differenz nicht von <InlineMath math="n" /> ab und ist immer positiv.
 
@@ -33,7 +49,9 @@ Ein Diagramm der Differenz <InlineMath math="Q-P" /> für die ersten acht Werte 
   valueLabel="Differenz"
 />
 
-# Probe mit einem Beispiel
+Acht gleich hohe Balken schließen aus, dass sich die Beziehung für ein bestimmtes <InlineMath math="n" /> umdreht. Damit fällt die Antwort „Angaben reichen nicht“ weg, und übrig bleibt nur <InlineMath math="Q>P" />.
+
+## Probe mit einem Beispiel
 
 Für <InlineMath math="n=3" /> lauten die Daten <InlineMath math="1,2,3" />.
 
@@ -45,7 +63,7 @@ Q-P &= \frac{57-56}{12}=\frac{1}{12}
 
 Das Beispiel **passt zur allgemeinen Formel**. Auch <InlineMath math="n=1" /> liefert dasselbe Bild: <InlineMath math="P=1" /> und <InlineMath math="Q=1+\tfrac{1}{12}" />.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einer Formel, die nicht bis zum Ende gerechnet wurde**.
 
@@ -53,4 +71,6 @@ Jede andere Antwort entsteht aus **einer Formel, die nicht bis zum Ende gerechne
 - <InlineMath math="P>Q" /> entsteht, wenn du dich nur daran erinnerst, dass der Mittelwert der Quadrate größer ist als das Quadrat des Mittelwerts, und vergisst, dass zu <InlineMath math="Q" /> noch <InlineMath math="\tfrac{n^2}{12}" /> addiert wird.
 - Die Antwort „Angaben reichen nicht“ entsteht, wenn du meinst, die Beziehung ändere sich mit <InlineMath math="n" />. Die Differenz bleibt aber <InlineMath math="\tfrac{1}{12}" />.
 
-Die Größe <InlineMath math="Q" /> ist also immer größer als <InlineMath math="P" />.
+# Antwort
+
+**Für jede positive ganze Zahl <InlineMath math="n" /> ist <InlineMath math="Q" /> um genau <InlineMath math="\tfrac{1}{12}" /> größer als <InlineMath math="P" />**.

@@ -1,15 +1,31 @@
+# Gegeben
+
+Die folgende quadratische Gleichung hat die Lösungen <InlineMath math="\alpha" /> und <InlineMath math="\beta" />, während der Wert von <InlineMath math="m" /> unbekannt ist.
+
+<BlockMath math="x^2-(m+1)x+12-3m=0" />
+
+Zwei Bedingungen gelten gleichzeitig, **die Lösung <InlineMath math="\alpha" /> ist das Dreifache der Lösung <InlineMath math="\beta" />** und **die Lösung <InlineMath math="\alpha" /> ist größer als <InlineMath math="\beta" />**.
+
+# Gesucht
+
+Der Wert von <InlineMath math="\alpha^2+\beta^2" /> für die Lösungen, die beide Bedingungen erfüllen.
+
+# Lösung
+
+> Aus <InlineMath math="\alpha=3\beta" /> folgt ein Abstand von <InlineMath math="2\beta" />, also ist <InlineMath math="\alpha" /> nur dann größer, wenn <InlineMath math="\beta" /> positiv ist. Eine negative Lösung wird durch Verdreifachen kleiner.
+
 Die Bedingung <InlineMath math="\alpha=3\beta" /> allein passt zu zwei Werten von <InlineMath math="m" />, und **erst die Bedingung <InlineMath math="\alpha>\beta" /> wählt einen davon aus**. Der Plan: Schreib beide Lösungen mit einem Buchstaben, nutze Summe und Produkt der Lösungen, finde alle Möglichkeiten und streich dann die, die gegen die Reihenfolge verstößt.
 
-# Beide Lösungen mit einem Buchstaben schreiben
+## Beide Lösungen mit einem Buchstaben schreiben
 
-Setze <InlineMath math="\beta=r" />, also <InlineMath math="\alpha=3r" />. Für eine Gleichung <InlineMath math="x^2+px+q=0" /> besagt der **Satz von Vieta**, dass die Summe der Lösungen <InlineMath math="-p" /> und ihr Produkt <InlineMath math="q" /> ist. Hier ist die Summe <InlineMath math="m+1" /> und das Produkt <InlineMath math="12-3m" />.
+Setze <InlineMath math="\beta=r" />, also <InlineMath math="\alpha=3r" />. Für eine Gleichung, in der <InlineMath math="x^2+px+q" /> gleich null ist, besagt der **Satz von Vieta**, dass die Summe der Lösungen <InlineMath math="-p" /> und ihr Produkt <InlineMath math="q" /> ist. Hier ist die Summe <InlineMath math="m+1" /> und das Produkt <InlineMath math="12-3m" />.
 
 <BlockMath math="\begin{aligned}
 \alpha+\beta&=r+3r=4r=m+1\\
 \alpha\beta&=r\times3r=3r^2=12-3m
 \end{aligned}" />
 
-# Alle Möglichkeiten finden
+## Alle Möglichkeiten finden
 
 Aus der ersten Gleichung folgt <InlineMath math="m=4r-1" />. Setz das in die zweite Gleichung ein, damit nur noch der Buchstabe <InlineMath math="r" /> übrig bleibt.
 
@@ -27,9 +43,13 @@ Also ist <InlineMath math="r=1" /> oder <InlineMath math="r=-5" />. **Beide Wert
 | <InlineMath math="1" /> | <InlineMath math="3" /> | <InlineMath math="x^2-4x+3=0" /> | <InlineMath math="\alpha=3,\ \beta=1" /> |
 | <InlineMath math="-5" /> | <InlineMath math="-21" /> | <InlineMath math="x^2+20x+75=0" /> | <InlineMath math="\alpha=-15,\ \beta=-5" /> |
 
-# Die Bedingung an die Reihenfolge anwenden
+## Die Bedingung an die Reihenfolge anwenden
 
-Schau dir die zweite Zeile an. Wenn du eine negative Zahl mit <InlineMath math="3" /> multiplizierst, wird sie **kleiner**, also gilt <InlineMath math="-15<-5" /> und damit <InlineMath math="\alpha<\beta" />. Allgemein ist <InlineMath math="\alpha-\beta=3\beta-\beta=2\beta" />, deshalb **zwingt die Bedingung <InlineMath math="\alpha>\beta" /> die Lösung <InlineMath math="\beta" /> ins Positive**. Nur <InlineMath math="r=1" /> bleibt übrig, also <InlineMath math="m=3" />, <InlineMath math="\alpha=3" /> und <InlineMath math="\beta=1" />.
+Schau dir die zweite Zeile an. Wenn du eine negative Zahl mit <InlineMath math="3" /> multiplizierst, wird sie **kleiner**, also gilt <InlineMath math="-15<-5" /> und damit <InlineMath math="\alpha<\beta" />. Allgemein ist <InlineMath math="\alpha-\beta=2\beta" />, deshalb **zwingt die Bedingung <InlineMath math="\alpha>\beta" /> die Lösung <InlineMath math="\beta" /> ins Positive**.
+
+<BlockMath math="\alpha-\beta=3\beta-\beta=2\beta" />
+
+Nur <InlineMath math="r=1" /> bleibt übrig, also <InlineMath math="m=3" />, <InlineMath math="\alpha=3" /> und <InlineMath math="\beta=1" />.
 
 Die Graphen beider Gleichungen zeigen den Unterschied. Für <InlineMath math="m=3" /> liegt die Nullstelle <InlineMath math="\alpha=3" /> **rechts von** <InlineMath math="\beta=1" />. Für <InlineMath math="m=-21" /> liegt <InlineMath math="\alpha=-15" /> links von <InlineMath math="\beta=-5" />, also <InlineMath math="\alpha<\beta" />.
 
@@ -67,17 +87,21 @@ Die Graphen beider Gleichungen zeigen den Unterschied. Für <InlineMath math="m=
   }}
 />
 
+Nur die Parabel für <InlineMath math="m=3" /> bleibt übrig, weil ihr Punkt <InlineMath math="\alpha" /> rechts von ihrem Punkt <InlineMath math="\beta" /> liegt. **Nimm die Lösungen <InlineMath math="3" /> und <InlineMath math="1" /> dieser Parabel** und addiere ihre Quadrate.
+
 <BlockMath math="\alpha^2+\beta^2=3^2+1^2=10" />
 
 Eine Probe mit der Identität für die Quadratsumme liefert dasselbe Ergebnis.
 
 <BlockMath math="\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=4^2-2(3)=10" />
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 - <InlineMath math="13" /> kommt von <InlineMath math="(\alpha+\beta)^2-\alpha\beta" />, wobei der Faktor <InlineMath math="2" /> in <InlineMath math="2\alpha\beta" /> verloren geht.
 - <InlineMath math="16" /> ist <InlineMath math="(\alpha+\beta)^2" />, du hörst also auf, bevor du <InlineMath math="2\alpha\beta" /> abziehst.
 - <InlineMath math="250" /> stammt aus dem Fall <InlineMath math="m=-21" />, also <InlineMath math="(-15)^2+(-5)^2" />, aber **dieser Fall verletzt die geforderte Reihenfolge** <InlineMath math="\alpha>\beta" />.
 - <InlineMath math="260" /> addiert die Ergebnisse beider Fälle, als wären beide erlaubt.
 
-Der Wert von <InlineMath math="\alpha^2+\beta^2" /> ist also <InlineMath math="10" />.
+# Antwort
+
+**Für <InlineMath math="m=3" /> mit den Lösungen <InlineMath math="3" /> und <InlineMath math="1" /> ist <InlineMath math="\alpha^2+\beta^2" /> gleich <InlineMath math="10" />**.

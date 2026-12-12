@@ -1,14 +1,36 @@
+# Gegeben
+
+Ein positiver Teiler <InlineMath math="d" /> von <InlineMath math="2160" /> wird zufällig gewählt, und **jeder Teiler ist gleich wahrscheinlich**.
+
+Das Ereignis verlangt, dass **<InlineMath math="d" /> und sein Partner <InlineMath math="\tfrac{2160}{d}" /> beide durch <InlineMath math="6" /> teilbar sind**.
+
+# Gesucht
+
+Die Wahrscheinlichkeit, dass <InlineMath math="d" /> und <InlineMath math="\tfrac{2160}{d}" /> beide durch <InlineMath math="6" /> teilbar sind.
+
+# Lösung
+
+> Jeder Faktor <InlineMath math="2" /> oder <InlineMath math="3" />, den <InlineMath math="d" /> nimmt, fehlt seinem Partner. Deshalb muss jeder dieser Exponenten mindestens einen Faktor für <InlineMath math="d" /> und mindestens einen für <InlineMath math="\tfrac{2160}{d}" /> übrig lassen.
+
 Der Ergebnisraum besteht aus allen positiven Teilern von <InlineMath math="2160" />, und alle sind gleich wahrscheinlich. Die Wahrscheinlichkeit ist also die Anzahl der passenden Teiler geteilt durch die Anzahl aller Teiler. Der Knackpunkt: Die Bedingung an <InlineMath math="\tfrac{2160}{d}" /> **begrenzt die Exponenten von <InlineMath math="d" /> nach oben**.
 
-# Die Anzahl aller Teiler
+## Die Anzahl aller Teiler
 
-Zerlege zuerst: <InlineMath math="2160=216\cdot 10=2^3\cdot 3^3\cdot 2\cdot 5=2^4\cdot 3^3\cdot 5" />. Jeder Teiler hat die Form <InlineMath math="d=2^x3^y5^z" /> mit <InlineMath math="x" /> von <InlineMath math="0" /> bis <InlineMath math="4" />, <InlineMath math="y" /> von <InlineMath math="0" /> bis <InlineMath math="3" /> und <InlineMath math="z" /> von <InlineMath math="0" /> bis <InlineMath math="1" />. Jede Wahl der Exponenten ergibt **einen anderen Teiler**, also zählst du mit der Produktregel.
+Zerlege <InlineMath math="2160" /> zuerst in Primfaktoren.
+
+<BlockMath math="2160=216\cdot 10=2^3\cdot 3^3\cdot 2\cdot 5=2^4\cdot 3^3\cdot 5" />
+
+Jeder Teiler hat die Form <InlineMath math="d=2^x3^y5^z" /> mit <InlineMath math="x" /> von <InlineMath math="0" /> bis <InlineMath math="4" />, <InlineMath math="y" /> von <InlineMath math="0" /> bis <InlineMath math="3" /> und <InlineMath math="z" /> von <InlineMath math="0" /> bis <InlineMath math="1" />. Jede Wahl der Exponenten ergibt **einen anderen Teiler**, also zählst du mit der Produktregel.
 
 <BlockMath math="5\cdot 4\cdot 2=40" />
 
-# Die Bedingung an beide Zahlen
+## Die Bedingung an beide Zahlen
 
-Der Partner von <InlineMath math="d" /> ist <InlineMath math="\tfrac{2160}{d}=2^{4-x}3^{3-y}5^{1-z}" />. Eine Zahl ist genau dann durch <InlineMath math="6=2\cdot 3" /> teilbar, wenn ihre Exponenten von <InlineMath math="2" /> und <InlineMath math="3" /> beide mindestens <InlineMath math="1" /> sind.
+Der Partner von <InlineMath math="d" /> bekommt die Exponenten, die von <InlineMath math="2160" /> übrig bleiben.
+
+<BlockMath math="\frac{2160}{d}=2^{4-x}\,3^{3-y}\,5^{1-z}" />
+
+Eine Zahl ist genau dann durch <InlineMath math="6=2\cdot 3" /> teilbar, wenn ihre Exponenten von <InlineMath math="2" /> und <InlineMath math="3" /> beide mindestens <InlineMath math="1" /> sind.
 
 <BlockMath math="\begin{aligned}
 6\mid d &\;\Longleftrightarrow\; x\ge 1 \text{ und } y\ge 1 \\
@@ -33,17 +55,21 @@ Das Diagramm siebt die Teiler von <InlineMath math="2160" /> schrittweise aus. D
   valueLabel="Anzahl der Teiler"
 />
 
-# Probe auf einem zweiten Weg
+Der Abstieg vom mittleren zum rechten Balken ist der Schritt, der am häufigsten fehlt. Wer bei <InlineMath math="24" /> stehen bleibt, erhält <InlineMath math="\tfrac{3}{5}" />, obwohl auch der Partner von <InlineMath math="d" /> noch einen Faktor <InlineMath math="6" /> behalten muss.
 
-Ist <InlineMath math="d=6e" /> und <InlineMath math="\tfrac{2160}{d}=6f" />, dann gilt <InlineMath math="36ef=2160" />, also <InlineMath math="ef=60" />. Jeder Teiler <InlineMath math="e" /> von <InlineMath math="60=2^2\cdot 3\cdot 5" /> liefert genau ein passendes <InlineMath math="d" />, und **<InlineMath math="60" /> hat <InlineMath math="3\cdot 2\cdot 2=12" /> Teiler**. Du bekommst wieder <InlineMath math="12" /> von <InlineMath math="40" />.
+## Probe auf einem zweiten Weg
 
-# Die falschen Antworten
+Ist <InlineMath math="d=6e" /> und <InlineMath math="\tfrac{2160}{d}=6f" />, dann gilt <InlineMath math="36ef=2160" />, also <InlineMath math="ef=60" />. Jeder Teiler <InlineMath math="e" /> von <InlineMath math="60" />, also von <InlineMath math="2^2\cdot 3\cdot 5" />, liefert genau ein passendes <InlineMath math="d" />, und **<InlineMath math="60" /> hat <InlineMath math="12" /> Teiler**, das Produkt <InlineMath math="3\cdot 2\cdot 2" />. Du bekommst wieder <InlineMath math="12" /> von <InlineMath math="40" />.
+
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einer nur halb angewendeten Bedingung** oder einem falschen Ergebnisraum.
 
-- <InlineMath math="\tfrac{3}{5}" /> verlangt nur <InlineMath math="6\mid d" /> und zählt damit <InlineMath math="4\cdot 3\cdot 2=24" /> von <InlineMath math="40" /> Teilern.
+- <InlineMath math="\tfrac{3}{5}" /> verlangt nur <InlineMath math="6\mid d" /> und zählt damit <InlineMath math="24" /> von <InlineMath math="40" /> Teilern, das Produkt <InlineMath math="4\cdot 3\cdot 2" />.
 - <InlineMath math="\tfrac{9}{25}" /> quadriert <InlineMath math="\tfrac{3}{5}" />, als wären die beiden Ereignisse unabhängig. Dabei legt <InlineMath math="d" /> seinen Partner vollständig fest.
-- <InlineMath math="\tfrac{9}{20}" /> begrenzt den Exponenten von <InlineMath math="2" />, vergisst aber die Grenze für den Exponenten von <InlineMath math="3" /> und zählt so <InlineMath math="3\cdot 3\cdot 2=18" /> Teiler.
+- <InlineMath math="\tfrac{9}{20}" /> begrenzt den Exponenten von <InlineMath math="2" />, vergisst aber die Grenze für den Exponenten von <InlineMath math="3" /> und zählt so <InlineMath math="18" /> Teiler, das Produkt <InlineMath math="3\cdot 3\cdot 2" />.
 - <InlineMath math="\tfrac{1}{2}" /> teilt <InlineMath math="12" /> durch <InlineMath math="24" />, nimmt also die durch <InlineMath math="6" /> teilbaren Teiler als Ergebnisraum.
 
-Die Wahrscheinlichkeit, dass <InlineMath math="d" /> und <InlineMath math="\tfrac{2160}{d}" /> beide durch <InlineMath math="6" /> teilbar sind, ist also <InlineMath math="\tfrac{3}{10}" />.
+# Antwort
+
+**Die Wahrscheinlichkeit, dass <InlineMath math="d" /> und <InlineMath math="\tfrac{2160}{d}" /> beide durch <InlineMath math="6" /> teilbar sind, beträgt <InlineMath math="\tfrac{12}{40}=\tfrac{3}{10}" />**.

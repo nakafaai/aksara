@@ -1,8 +1,28 @@
+# Gegeben
+
+Vier reelle Zahlen <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" /> und <InlineMath math="d" /> sind **alle von null verschieden** und liefern dieselbe Potenz.
+
+<BlockMath math="2^a=3^b=6^c=12^d" />
+
+Die Basen <InlineMath math="6" /> und <InlineMath math="12" /> sind **aus den Faktoren <InlineMath math="2" /> und <InlineMath math="3" /> aufgebaut**, deshalb hängen die vier Exponenten zusammen.
+
+# Gesucht
+
+Der Wert von <InlineMath math="b" />, ausgedrückt nur durch <InlineMath math="c" /> und <InlineMath math="d" />.
+
+# Lösung
+
+> Der Kehrwert jedes Exponenten verhält sich wie ein Logarithmus seiner Basis, deshalb wird die Zerlegung <InlineMath math="12=2\cdot2\cdot3" /> direkt zu einer Summe von Kehrwerten, in der der Faktor <InlineMath math="2" /> doppelt zählt.
+
 Du musst <InlineMath math="a" /> loswerden und eine Beziehung zwischen <InlineMath math="b" />, <InlineMath math="c" /> und <InlineMath math="d" /> übrig behalten. Der Plan: Nenn den gemeinsamen Wert der vier Potenzen <InlineMath math="k" />, schreib jeden Exponenten als Logarithmus zur Basis <InlineMath math="k" /> und nutze dann, dass **<InlineMath math="6" /> und <InlineMath math="12" /> aus den Faktoren <InlineMath math="2" /> und <InlineMath math="3" /> bestehen**.
 
-# Exponenten als Logarithmen schreiben
+## Exponenten als Logarithmen schreiben
 
-Setze <InlineMath math="2^a=3^b=6^c=12^d=k" />. Die Zahl <InlineMath math="k" /> ist positiv, weil jede Potenz einer positiven Zahl positiv ist. Außerdem gilt <InlineMath math="k\ne 1" />, denn <InlineMath math="2^a=1" /> gilt nur für <InlineMath math="a=0" />, und <InlineMath math="a" /> ist nicht null. Deshalb **darfst du Logarithmen zur Basis <InlineMath math="k" /> benutzen**.
+Nenne den gemeinsamen Wert der vier Potenzen <InlineMath math="k" />.
+
+<BlockMath math="2^a=3^b=6^c=12^d=k" />
+
+Die Zahl <InlineMath math="k" /> ist positiv, weil jede Potenz einer positiven Zahl positiv ist. Außerdem gilt <InlineMath math="k\ne 1" />, denn <InlineMath math="2^a=1" /> gilt nur für <InlineMath math="a=0" />, und <InlineMath math="a" /> ist nicht null. Deshalb **darfst du Logarithmen zur Basis <InlineMath math="k" /> benutzen**.
 
 Aus <InlineMath math="2^a=k" /> folgt <InlineMath math="a=\log_2 k" />. Die Regel <InlineMath math="\log_p q\cdot\log_q p=1" /> dreht die Basis um.
 
@@ -11,16 +31,16 @@ Aus <InlineMath math="2^a=k" /> folgt <InlineMath math="a=\log_2 k" />. Die Rege
 \frac{1}{c} &= \log_k 6, & \frac{1}{d} &= \log_k 12
 \end{aligned}" />
 
-# Zwei neue Gleichungen
+## Zwei neue Gleichungen
 
-Der Logarithmus eines Produkts ist die Summe der Logarithmen. Nutze <InlineMath math="6=2\cdot 3" /> und <InlineMath math="12=2\cdot 2\cdot 3" />. Achte darauf, dass **der Faktor <InlineMath math="2" /> in <InlineMath math="12" /> zweimal vorkommt**.
+Der Logarithmus eines Produkts ist die Summe der Logarithmen. Nutze <InlineMath math="6=2\cdot 3" /> und <InlineMath math="12=2^2\cdot 3" />. Achte darauf, dass **der Faktor <InlineMath math="2" /> in <InlineMath math="12" /> zweimal vorkommt**.
 
 <BlockMath math="\begin{aligned}
 \frac{1}{c} &= \log_k 2+\log_k 3=\frac{1}{a}+\frac{1}{b} \\
 \frac{1}{d} &= 2\log_k 2+\log_k 3=\frac{2}{a}+\frac{1}{b}
 \end{aligned}" />
 
-# Eine Variable entfernen
+## Eine Variable entfernen
 
 Multipliziere die erste Gleichung mit <InlineMath math="2" /> und zieh dann die zweite Gleichung ab. So **heben sich die Terme <InlineMath math="\tfrac{2}{a}" /> auf**.
 
@@ -42,7 +62,9 @@ Das Diagramm fasst die Elimination zusammen. Der Schlüssel ist der Faktor <Inli
     D --> E["b = cd/(2d - c)"]`}
 />
 
-# Probe
+Verfolge die beiden Äste des Diagramms, bis sie sich treffen. Der obere Ast muss zuerst verdoppelt werden, damit beide Äste gleich viel <InlineMath math="\tfrac1a" /> enthalten, und erst dann lässt die Subtraktion nur <InlineMath math="\tfrac1b" /> übrig.
+
+## Probe
 
 Rechne die linke Seite noch einmal direkt mit Logarithmen aus. Es kommt tatsächlich <InlineMath math="\log_k 3" /> heraus, also <InlineMath math="\tfrac{1}{b}" />.
 
@@ -50,13 +72,15 @@ Rechne die linke Seite noch einmal direkt mit Logarithmen aus. Es kommt tatsäch
 
 Der Nenner <InlineMath math="2d-c" /> kann auch nicht null sein, weil **<InlineMath math="\tfrac{1}{b}=\log_k 3" /> nicht null ist**, solange <InlineMath math="k\ne 1" /> gilt.
 
-# Die falschen Antworten
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einem Eliminationsschritt in die falsche Richtung**.
 
-- <InlineMath math="\dfrac{cd}{c-d}" /> ist der Wert von <InlineMath math="a" />. Er entsteht, wenn du die beiden Gleichungen direkt voneinander abziehst und damit <InlineMath math="b" /> entfernst.
-- <InlineMath math="\dfrac{cd}{d-c}" /> stammt aus derselben Subtraktion mit vertauschtem Vorzeichen.
-- <InlineMath math="\dfrac{cd}{2c-d}" /> vertauscht die Rollen von <InlineMath math="c" /> und <InlineMath math="d" />, als ob <InlineMath math="\tfrac{1}{b}=\tfrac{2}{d}-\tfrac{1}{c}" /> gälte.
-- <InlineMath math="\dfrac{cd}{c+d}" /> überträgt das Muster <InlineMath math="\tfrac{1}{c}=\tfrac{1}{a}+\tfrac{1}{b}" /> auf <InlineMath math="b" />, <InlineMath math="c" /> und <InlineMath math="d" />, obwohl dieses Muster nur wegen <InlineMath math="6=2\cdot 3" /> gilt.
+- <InlineMath math="\tfrac{cd}{c-d}" /> ist der Wert von <InlineMath math="a" />. Er entsteht, wenn du die beiden Gleichungen direkt voneinander abziehst und damit <InlineMath math="b" /> entfernst.
+- <InlineMath math="\tfrac{cd}{d-c}" /> stammt aus derselben Subtraktion mit vertauschtem Vorzeichen.
+- <InlineMath math="\tfrac{cd}{2c-d}" /> vertauscht die Rollen von <InlineMath math="c" /> und <InlineMath math="d" />, als ob <InlineMath math="\tfrac{1}{b}" /> gleich <InlineMath math="\tfrac{2}{d}-\tfrac{1}{c}" /> wäre.
+- <InlineMath math="\tfrac{cd}{c+d}" /> überträgt das Muster der Kehrwertsumme auf <InlineMath math="b" />, <InlineMath math="c" /> und <InlineMath math="d" />, als ob <InlineMath math="\tfrac{1}{b}" /> gleich <InlineMath math="\tfrac{1}{c}+\tfrac{1}{d}" /> wäre, obwohl dieses Muster nur wegen <InlineMath math="6=2\cdot 3" /> gilt.
 
-Also ist <InlineMath math="b=\dfrac{cd}{2d-c}" />.
+# Antwort
+
+**Ausgedrückt durch <InlineMath math="c" /> und <InlineMath math="d" /> ist <InlineMath math="b=\tfrac{cd}{2d-c}" />**.

@@ -1,21 +1,38 @@
+# Given
+
+The integer <InlineMath math="N=\left(10^{20}-9\right)^2" /> is written out in full in base ten. It **has <InlineMath math="40" /> digits**.
+
+# Asked
+
+The sum of all digits in the decimal form of <InlineMath math="N" />.
+
+# Solution
+
+> The term <InlineMath math="-18\cdot10^{20}" /> is what creates the run of nines, while <InlineMath math="81" /> lands exactly on the last two zeros without any carry.
+
 The number <InlineMath math="N" /> has dozens of digits, so you can't multiply it out by hand. The plan: expand the square, write each part as a string of digits, then combine the parts while watching **whether any borrowing or carrying happens** between digits.
 
-# Expanding the square
+## Expanding the square
 
-Use <InlineMath math="(a-b)^2=a^2-2ab+b^2" /> with <InlineMath math="a=10^{20}" /> and <InlineMath math="b=9" />. **The middle term <InlineMath math="-2ab" /> can't disappear**, because the square of a difference isn't the difference of the squares.
+Use the square of a difference with <InlineMath math="a=10^{20}" /> and <InlineMath math="b=9" />. **The middle term <InlineMath math="-2ab" /> can't disappear**, because the square of a difference isn't the difference of the squares.
 
 <BlockMath math="\begin{aligned}
+(a-b)^2&=a^2-2ab+b^2\\
 N&=\left(10^{20}\right)^2-2\cdot9\cdot10^{20}+9^2\\
 &=10^{40}-18\cdot10^{20}+81
 \end{aligned}" />
 
-# Writing the first two terms
+## Writing the first two terms
 
-Factor <InlineMath math="10^{20}" /> out of the first two terms: <InlineMath math="10^{40}-18\cdot10^{20}=10^{20}\left(10^{20}-18\right)" />. The number <InlineMath math="10^{20}" /> is a <InlineMath math="1" /> followed by <InlineMath math="20" /> zeros. Subtract <InlineMath math="18" /> and you get a <InlineMath math="20" />-digit number: **<InlineMath math="18" /> nines, then an eight and a two**. A small example is <InlineMath math="10^4-18=9982" />, two nines and then an eight and a two.
+Factor <InlineMath math="10^{20}" /> out of the first two terms.
+
+<BlockMath math="10^{40}-18\cdot10^{20}=10^{20}\left(10^{20}-18\right)" />
+
+The number <InlineMath math="10^{20}" /> is a <InlineMath math="1" /> followed by <InlineMath math="20" /> zeros. Subtract <InlineMath math="18" /> and you get a <InlineMath math="20" />-digit number: **<InlineMath math="18" /> nines, then an eight and a two**. A small example is <InlineMath math="10^4-18=9982" />, two nines and then an eight and a two.
 
 Multiplying by <InlineMath math="10^{20}" /> just adds <InlineMath math="20" /> zeros at the end. So <InlineMath math="10^{40}-18\cdot10^{20}" /> is <InlineMath math="18" /> nines, an eight, a two, and then <InlineMath math="20" /> zeros.
 
-# Adding the last term
+## Adding the last term
 
 The last two digits of that number are zeros, so adding <InlineMath math="81" /> just turns those two zeros into an eight and a one. **Nothing carries** into any other digit. The result is <InlineMath math="18" /> nines, an eight and a two, <InlineMath math="18" /> zeros, then an eight and a one.
 
@@ -25,11 +42,11 @@ Check the pattern with a small number of the same shape.
 
 The pattern fits: one nine, an eight and a two, one zero, then an eight and a one.
 
-# Adding the digits
+## Adding the digits
 
 **Zeros add nothing**, so you only need the nonzero digits.
 
-The chart below separates what each part of <InlineMath math="N" /> adds. **The eighteen nines** contribute almost everything, while the eighteen zeros add nothing.
+The chart below separates what each part of <InlineMath math="N" /> adds.
 
 <Chart
   title={<>What each part of <InlineMath math="N" /> adds to its digit sum</>}
@@ -40,6 +57,8 @@ The chart below separates what each part of <InlineMath math="N" /> adds. **The 
   valueLabel="Digit sum"
 />
 
+The first bar, **the eighteen nines**, contributes <InlineMath math="162" /> and nearly matches the total, while the bar for the zeros is empty. What remains are the four nonzero digits at the two ends.
+
 <BlockMath math="\begin{aligned}
 18\cdot9+8+2+8+1&=162+19\\
 &=181
@@ -47,11 +66,13 @@ The chart below separates what each part of <InlineMath math="N" /> adds. **The 
 
 A quick check: a number and its digit sum leave the same remainder when divided by <InlineMath math="9" />. Since <InlineMath math="10^{20}" /> leaves remainder <InlineMath math="1" />, the number <InlineMath math="N" /> leaves <InlineMath math="(1-0)^2=1" />, and <InlineMath math="181" /> leaves <InlineMath math="1" /> too. All five options pass this check, so it can't replace the work above.
 
-# The tempting wrong options
+## The tempting wrong options
 
 - <InlineMath math="172" /> **forgets to add the final <InlineMath math="81" />**, so it only counts <InlineMath math="162+8+2" />.
 - <InlineMath math="190" /> thinks <InlineMath math="10^{20}-18" /> has <InlineMath math="19" /> nines, but its last two places hold the eight and the two.
 - <InlineMath math="343" /> has a sign error and uses <InlineMath math="10^{40}-18\cdot10^{20}-81" />. That subtraction borrows from the two, which creates <InlineMath math="18" /> new nines and inflates the sum.
-- <InlineMath math="352" /> uses <InlineMath math="(a-b)^2=a^2-b^2" />, that is <InlineMath math="10^{40}-81" />, which is <InlineMath math="38" /> nines followed by a one and a nine.
+- <InlineMath math="352" /> treats the square of a difference as the difference of squares, that is <InlineMath math="10^{40}-81" />, which is <InlineMath math="38" /> nines followed by a one and a nine.
 
-So the sum of all the digits of <InlineMath math="N" /> is <InlineMath math="181" />.
+# Answer
+
+**The sum of all digits in the decimal form of <InlineMath math="N" /> is <InlineMath math="181" />**.

@@ -1,8 +1,26 @@
-Eine Teilmenge heißt *renggang*, also locker, wenn sie keine zwei Zahlen enthält, die auf dem Kreis Nachbarn sind. Auf dem Kreis sind auch <InlineMath math="10" /> und <InlineMath math="1" /> Nachbarn, und das ist der einzige Unterschied zu einer geraden Reihe. Der Plan: Zähl zuerst die lockeren Teilmengen in einer geraden Reihe und **unterscheide dann Fälle nach der Zahl <InlineMath math="1" />**, damit das Paar <InlineMath math="10" /> und <InlineMath math="1" /> berücksichtigt wird.
+# Gegeben
 
-# Zählen in einer geraden Reihe
+Die Zahlen <InlineMath math="1" /> bis <InlineMath math="10" /> stehen im Kreis wie auf einem Zifferblatt, also **ist <InlineMath math="10" /> der Nachbar von <InlineMath math="1" />**. Eine Teilmenge heißt locker, wenn sie keine zwei benachbarten Zahlen enthält, und **die leere Menge zählt mit**.
 
-Sei <InlineMath math="L(n)" /> die Anzahl der lockeren Teilmengen von <InlineMath math="1,2,\dots,n" /> in einer geraden Reihe. Schau auf die letzte Zahl <InlineMath math="n" />. Wird <InlineMath math="n" /> nicht gewählt, bleibt eine lockere Teilmenge der ersten <InlineMath math="n-1" /> Zahlen. Wird <InlineMath math="n" /> gewählt, darf <InlineMath math="n-1" /> nicht gewählt werden, also bleibt eine lockere Teilmenge der ersten <InlineMath math="n-2" /> Zahlen. **Die beiden Fälle überschneiden sich nicht**, also gilt <InlineMath math="L(n)=L(n-1)+L(n-2)" />.
+# Gesucht
+
+Wie viele Teilmengen von <InlineMath math="\{1,2,3,\dots,10\}" /> locker sind.
+
+# Lösung
+
+> Die Zählung in einer geraden Reihe wächst wie die Fibonacci-Folge, denn die letzte Zahl wird entweder gewählt oder übersprungen, und beide Wege lassen eine kürzere Reihe übrig.
+
+Eine Teilmenge heißt *renggang*, also locker, wenn sie keine zwei Zahlen enthält, die auf dem Kreis Nachbarn sind. Auf dem Kreis sind auch <InlineMath math="10" /> und <InlineMath math="1" /> Nachbarn, und das ist der einzige Unterschied zu einer geraden Reihe.
+
+Der Plan: Zähl zuerst die lockeren Teilmengen in einer geraden Reihe und **unterscheide dann Fälle nach der Zahl <InlineMath math="1" />**, damit das Paar <InlineMath math="10" /> und <InlineMath math="1" /> berücksichtigt wird.
+
+## Zählen in einer geraden Reihe
+
+Sei <InlineMath math="L(n)" /> die Anzahl der lockeren Teilmengen von <InlineMath math="1,2,\dots,n" /> in einer geraden Reihe. Schau auf die letzte Zahl <InlineMath math="n" />.
+
+Wird <InlineMath math="n" /> nicht gewählt, bleibt eine lockere Teilmenge der ersten <InlineMath math="n-1" /> Zahlen. Wird <InlineMath math="n" /> gewählt, darf <InlineMath math="n-1" /> nicht gewählt werden, also bleibt eine lockere Teilmenge der ersten <InlineMath math="n-2" /> Zahlen. **Die beiden Fälle überschneiden sich nicht**, also erfüllen die Anzahlen diese Beziehung.
+
+<BlockMath math="L(n)=L(n-1)+L(n-2)" />
 
 Beginne mit <InlineMath math="L(1)=2" />, der leeren Menge und <InlineMath math="\{1\}" />, und <InlineMath math="L(2)=3" />.
 
@@ -10,23 +28,9 @@ Beginne mit <InlineMath math="L(1)=2" />, der leeren Menge und <InlineMath math=
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | <InlineMath math="L(n)" /> | <InlineMath math="2" /> | <InlineMath math="3" /> | <InlineMath math="5" /> | <InlineMath math="8" /> | <InlineMath math="13" /> | <InlineMath math="21" /> | <InlineMath math="34" /> | <InlineMath math="55" /> | <InlineMath math="89" /> | <InlineMath math="144" /> |
 
-# Fallunterscheidung nach der Eins
+## Fallunterscheidung nach der Eins
 
-Wird <InlineMath math="1" /> nicht gewählt, stehen die Zahlen <InlineMath math="2" /> bis <InlineMath math="10" /> in einer geraden Reihe, denn nur die <InlineMath math="1" /> hat ihre Enden verbunden. Das ergibt <InlineMath math="L(9)=89" />.
-
-Wird <InlineMath math="1" /> gewählt, **sind beide Nachbarn, <InlineMath math="2" /> und <InlineMath math="10" />, gesperrt**. Übrig bleiben <InlineMath math="3" /> bis <InlineMath math="9" />, sieben Zahlen in einer geraden Reihe, also <InlineMath math="L(7)=34" />.
-
-<BlockMath math="89+34=123" />
-
-# Probe auf einem zweiten Weg
-
-Die Zählung in der geraden Reihe, <InlineMath math="L(10)=144" />, enthält auch Teilmengen mit <InlineMath math="1" /> und <InlineMath math="10" /> zugleich, **die auf dem Kreis verboten sind**. In so einer Teilmenge sind <InlineMath math="2" /> und <InlineMath math="9" /> gesperrt, und die Zahlen <InlineMath math="3" /> bis <InlineMath math="8" /> sind frei, solange sie locker bleiben, also gibt es <InlineMath math="L(6)=21" /> davon.
-
-<BlockMath math="144-21=123" />
-
-Das Ergebnis stimmt überein.
-
-Das Diagramm fasst die Fallunterscheidung bei der Zahl <InlineMath math="1" /> zusammen. Jeder Zweig **schneidet den Kreis zu einer geraden Reihe auf**, also lässt sich die Zählung für gerade Reihen direkt nutzen.
+Das Diagramm fasst die Fallunterscheidung bei der Zahl <InlineMath math="1" /> zusammen.
 
 <Mermaid
   title={<>Die lockeren Teilmengen des Kreises nach der Zahl <InlineMath math="1" /> aufteilen</>}
@@ -38,11 +42,29 @@ Das Diagramm fasst die Fallunterscheidung bei der Zahl <InlineMath math="1" /> z
     B --> T`}
 />
 
-# Die verlockenden falschen Antworten
+Jeder Zweig **schneidet den Kreis zu einer geraden Reihe auf**. Der Zweig ohne <InlineMath math="1" /> lässt neun Zahlen übrig, der Zweig mit <InlineMath math="1" /> sieben, also lässt sich die Tabelle für <InlineMath math="L(n)" /> oben für beide direkt nutzen.
+
+Wird <InlineMath math="1" /> nicht gewählt, stehen die Zahlen <InlineMath math="2" /> bis <InlineMath math="10" /> in einer geraden Reihe, denn nur die <InlineMath math="1" /> hat ihre Enden verbunden. Das ergibt <InlineMath math="L(9)=89" />.
+
+Wird <InlineMath math="1" /> gewählt, **sind beide Nachbarn, <InlineMath math="2" /> und <InlineMath math="10" />, gesperrt**. Übrig bleiben <InlineMath math="3" /> bis <InlineMath math="9" />, sieben Zahlen in einer geraden Reihe, also <InlineMath math="L(7)=34" />.
+
+<BlockMath math="89+34=123" />
+
+## Probe auf einem zweiten Weg
+
+Die Zählung in der geraden Reihe, <InlineMath math="L(10)=144" />, enthält auch Teilmengen mit <InlineMath math="1" /> und <InlineMath math="10" /> zugleich, **die auf dem Kreis verboten sind**. In so einer Teilmenge sind <InlineMath math="2" /> und <InlineMath math="9" /> gesperrt, und die Zahlen <InlineMath math="3" /> bis <InlineMath math="8" /> sind frei, solange sie locker bleiben, also gibt es <InlineMath math="L(6)=21" /> davon.
+
+<BlockMath math="144-21=123" />
+
+Das Ergebnis stimmt überein.
+
+## Die verlockenden falschen Antworten
 
 - <InlineMath math="144" /> zählt, als stünden die Zahlen in einer geraden Reihe, und **vergisst, dass <InlineMath math="10" /> und <InlineMath math="1" /> Nachbarn sind**.
 - <InlineMath math="89" /> zählt nur den Fall, in dem <InlineMath math="1" /> nicht gewählt wird. Dieselbe Zahl entsteht auch aus <InlineMath math="144-55" />, wenn man vergisst, dass auch <InlineMath math="2" /> und <InlineMath math="9" /> gesperrt sind.
 - <InlineMath math="80" /> zieht alle <InlineMath math="2^6=64" /> Teilmengen von <InlineMath math="3" /> bis <InlineMath math="8" /> ab, aber diese Teilmengen müssen ebenfalls locker sein.
 - <InlineMath math="68" /> sperrt <InlineMath math="2" /> und <InlineMath math="10" /> auch in dem Fall, in dem <InlineMath math="1" /> nicht gewählt wird, und zählt so <InlineMath math="34+34" />.
 
-Es gibt also <InlineMath math="123" /> lockere Teilmengen.
+# Antwort
+
+**Die Anzahl der lockeren Teilmengen von <InlineMath math="\{1,2,3,\dots,10\}" /> ist <InlineMath math="123" />**.

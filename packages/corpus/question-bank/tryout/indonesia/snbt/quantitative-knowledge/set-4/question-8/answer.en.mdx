@@ -1,10 +1,24 @@
+# Given
+
+In class X, the numbers of boys and girls are **in the ratio <InlineMath math="4:3" />**.
+
+Statement (1) gives two conditions: with <InlineMath math="5" /> extra girls, the girls **outnumber** the boys, but with only <InlineMath math="4" /> extra girls, they **don't yet exceed** the boys. Statement (2) says that after <InlineMath math="4" /> boys and <InlineMath math="3" /> girls leave, the ratio is still <InlineMath math="4:3" />.
+
+# Asked
+
+Whether statement (1), statement (2), or both together are sufficient to determine the number of girls in class X.
+
+# Solution
+
+> Inequalities can also pin down a single answer. If the interval they produce contains only one integer, that value is already certain.
+
 You need to decide whether each statement pins down **exactly one value** for the number of girls. Here's the plan: write the class sizes with one integer <InlineMath math="k" />, turn each statement into a condition on <InlineMath math="k" />, then see whether <InlineMath math="k" /> is unique.
 
-# Writing the class with one number
+## Writing the class with one number
 
 The ratio <InlineMath math="4:3" /> is already in lowest terms, because <InlineMath math="4" /> and <InlineMath math="3" /> share no factor other than <InlineMath math="1" />. So **there are <InlineMath math="4k" /> boys and <InlineMath math="3k" /> girls** for some natural number <InlineMath math="k" />. The question asks for <InlineMath math="3k" />.
 
-# The first statement alone
+## The first statement alone
 
 Statement (1) holds two conditions. With <InlineMath math="5" /> girls added, the girls outnumber the boys. With <InlineMath math="4" /> added, the girls **don't exceed** the boys yet, so they're at most equal.
 
@@ -13,13 +27,7 @@ Statement (1) holds two conditions. With <InlineMath math="5" /> girls added, th
 3k+4&\le4k\quad\Rightarrow\quad k\ge4
 \end{aligned}" />
 
-The only integer that meets both is <InlineMath math="k=4" />, so there are <InlineMath math="16" /> boys and <InlineMath math="12" /> girls. Check it: <InlineMath math="12+5=17>16" />, while <InlineMath math="12+4=16" /> doesn't exceed <InlineMath math="16" />. Statement (1) alone is sufficient.
-
-# The second statement alone
-
-After <InlineMath math="4" /> boys and <InlineMath math="3" /> girls leave, <InlineMath math="4k-4" /> boys and <InlineMath math="3k-3" /> girls remain.
-
-<BlockMath math="\frac{4k-4}{3k-3}=\frac{4(k-1)}{3(k-1)}=\frac43\quad\text{for every }k\ge2" />
+The only integer that meets both is <InlineMath math="k=4" />, so there are <InlineMath math="16" /> boys and <InlineMath math="12" /> girls. Check it: <InlineMath math="12+5>16" />, while <InlineMath math="12+4=16" /> doesn't exceed <InlineMath math="16" />. Statement (1) alone is sufficient.
 
 The figure below puts both conditions on a number line for <InlineMath math="k" />. Their overlap is just the short piece from <InlineMath math="4" /> up to just before <InlineMath math="5" />, and **the only integer there is <InlineMath math="k=4" />**.
 
@@ -52,10 +60,25 @@ The figure below puts both conditions on a number line for <InlineMath math="k" 
   }}
 />
 
+The two segments squeeze <InlineMath math="k" /> from both sides, and the gap between them is shorter than one unit. Since the point <InlineMath math="4" /> is included and the point <InlineMath math="5" /> is not, **the number of girls must be <InlineMath math="3\cdot4=12" />**.
+
+## The second statement alone
+
+After <InlineMath math="4" /> boys and <InlineMath math="3" /> girls leave, <InlineMath math="4k-4" /> boys and <InlineMath math="3k-3" /> girls remain.
+
+<BlockMath math="\frac{4k-4}{3k-3}=\frac{4(k-1)}{3(k-1)}=\frac43\quad\text{for every }k\ge2" />
+
 The ratio **always stays <InlineMath math="4:3" />**, because the students who leave are also in the ratio <InlineMath math="4:3" />. So statement (2) tells you nothing new about <InlineMath math="k" />. A class with <InlineMath math="8" /> boys and <InlineMath math="6" /> girls fits statement (2), and so does a class with <InlineMath math="16" /> boys and <InlineMath math="12" /> girls. The number of girls could be <InlineMath math="6" /> or <InlineMath math="12" />, so statement (2) alone isn't sufficient.
 
-# Both statements together
+## Both statements together
 
-Together they give <InlineMath math="k=4" />, of course, but **statement (1) already fixed that value alone**. If you read statement (2) as an equation for <InlineMath math="k" />, you'd think both are needed or that each one is enough. If you think inequalities only give a range, you'd miss that this range holds just one integer.
+Together they give <InlineMath math="k=4" />, of course, but **statement (1) already fixed that value alone**.
 
-So **statement (1) alone is sufficient**, but statement (2) alone isn't.
+- The option that statement (2) alone is sufficient treats the factor <InlineMath math="k-1" /> as if it produced an equation, but it cancels for every <InlineMath math="k\ge2" />.
+- The option that both statements together are needed assumes the inequalities in statement (1) only give a range, but that range holds a single integer.
+- The option that each statement alone is sufficient assumes statement (2) also fixes <InlineMath math="k" />, but classes with <InlineMath math="6" /> girls and with <InlineMath math="12" /> girls both satisfy it.
+- The option that neither is sufficient forgets that <InlineMath math="k" /> must be an integer, so the short interval from statement (1) already locks in <InlineMath math="k=4" />.
+
+# Answer
+
+**Statement (1) alone is sufficient because it fixes <InlineMath math="12" /> girls, while statement (2) alone is not, because the ratio stays <InlineMath math="4:3" /> for a class of any size**.

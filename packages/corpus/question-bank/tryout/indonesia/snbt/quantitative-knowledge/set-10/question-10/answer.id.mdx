@@ -1,14 +1,36 @@
+# Diketahui
+
+Sebuah pembagi positif <InlineMath math="d" /> dari <InlineMath math="2160" /> dipilih acak, dan **setiap pembagi berpeluang sama** untuk terpilih.
+
+Kejadian yang diamati menuntut **<InlineMath math="d" /> dan pasangannya <InlineMath math="\tfrac{2160}{d}" /> sama-sama habis dibagi <InlineMath math="6" />**.
+
+# Ditanyakan
+
+Peluang bahwa <InlineMath math="d" /> dan <InlineMath math="\tfrac{2160}{d}" /> keduanya habis dibagi <InlineMath math="6" />.
+
+# Penyelesaian
+
+> Setiap faktor <InlineMath math="2" /> atau <InlineMath math="3" /> yang diambil <InlineMath math="d" /> hilang dari pasangannya. Karena itu pangkat pada <InlineMath math="d" /> harus disisakan paling sedikit satu untuk <InlineMath math="d" /> dan paling sedikit satu untuk <InlineMath math="\tfrac{2160}{d}" />.
+
 Ruang sampelnya adalah semua pembagi positif <InlineMath math="2160" />, dan semuanya berpeluang sama. Jadi peluangnya adalah banyak pembagi yang cocok dibagi banyak semua pembagi. Kuncinya, syarat untuk <InlineMath math="\tfrac{2160}{d}" /> juga **membatasi pangkat pada <InlineMath math="d" /> dari atas**.
 
-# Banyak semua pembagi
+## Banyak semua pembagi
 
-Faktorkan dulu: <InlineMath math="2160=216\cdot 10=2^3\cdot 3^3\cdot 2\cdot 5=2^4\cdot 3^3\cdot 5" />. Setiap pembagi berbentuk <InlineMath math="d=2^x3^y5^z" />, dengan <InlineMath math="x" /> dari <InlineMath math="0" /> sampai <InlineMath math="4" />, <InlineMath math="y" /> dari <InlineMath math="0" /> sampai <InlineMath math="3" />, dan <InlineMath math="z" /> dari <InlineMath math="0" /> sampai <InlineMath math="1" />. Setiap pilihan pangkat memberi **pembagi yang berbeda**, jadi banyaknya dihitung dengan aturan perkalian.
+Faktorkan dulu <InlineMath math="2160" /> menjadi faktor prima.
+
+<BlockMath math="2160=216\cdot 10=2^3\cdot 3^3\cdot 2\cdot 5=2^4\cdot 3^3\cdot 5" />
+
+Setiap pembagi berbentuk <InlineMath math="d=2^x3^y5^z" />, dengan <InlineMath math="x" /> dari <InlineMath math="0" /> sampai <InlineMath math="4" />, <InlineMath math="y" /> dari <InlineMath math="0" /> sampai <InlineMath math="3" />, dan <InlineMath math="z" /> dari <InlineMath math="0" /> sampai <InlineMath math="1" />. Setiap pilihan pangkat memberi **pembagi yang berbeda**, jadi banyaknya dihitung dengan aturan perkalian.
 
 <BlockMath math="5\cdot 4\cdot 2=40" />
 
-# Syarat untuk kedua bilangan
+## Syarat untuk kedua bilangan
 
-Pasangan dari <InlineMath math="d" /> adalah <InlineMath math="\tfrac{2160}{d}=2^{4-x}3^{3-y}5^{1-z}" />. Sebuah bilangan habis dibagi <InlineMath math="6=2\cdot 3" /> tepat ketika pangkat <InlineMath math="2" /> dan pangkat <InlineMath math="3" />-nya paling sedikit <InlineMath math="1" />.
+Pasangan dari <InlineMath math="d" /> memakai sisa pangkat dari <InlineMath math="2160" />.
+
+<BlockMath math="\frac{2160}{d}=2^{4-x}\,3^{3-y}\,5^{1-z}" />
+
+Sebuah bilangan habis dibagi <InlineMath math="6=2\cdot 3" /> tepat ketika pangkat <InlineMath math="2" /> dan pangkat <InlineMath math="3" />-nya paling sedikit <InlineMath math="1" />.
 
 <BlockMath math="\begin{aligned}
 6\mid d &\;\Longleftrightarrow\; x\ge 1 \text{ dan } y\ge 1 \\
@@ -33,17 +55,21 @@ Grafik berikut menyaring pembagi <InlineMath math="2160" /> bertahap. Syarat <In
   valueLabel="Banyak pembagi"
 />
 
-# Pemeriksaan dengan cara lain
+Penurunan dari batang tengah ke batang kanan adalah langkah yang paling sering terlewat. Kalau berhenti di <InlineMath math="24" />, peluangnya menjadi <InlineMath math="\tfrac{3}{5}" />, padahal pasangan <InlineMath math="d" /> juga harus menyisakan faktor <InlineMath math="6" />.
 
-Kalau <InlineMath math="d=6e" /> dan <InlineMath math="\tfrac{2160}{d}=6f" />, maka <InlineMath math="36ef=2160" />, jadi <InlineMath math="ef=60" />. Setiap pembagi <InlineMath math="e" /> dari <InlineMath math="60=2^2\cdot 3\cdot 5" /> memberi tepat satu <InlineMath math="d" /> yang cocok, dan **<InlineMath math="60" /> punya <InlineMath math="3\cdot 2\cdot 2=12" /> pembagi**. Hasilnya sama, yaitu <InlineMath math="12" /> dari <InlineMath math="40" />.
+## Pemeriksaan dengan cara lain
 
-# Pilihan yang keliru
+Kalau <InlineMath math="d=6e" /> dan <InlineMath math="\tfrac{2160}{d}=6f" />, maka <InlineMath math="36ef=2160" />, jadi <InlineMath math="ef=60" />. Setiap pembagi <InlineMath math="e" /> dari <InlineMath math="60" />, yaitu <InlineMath math="2^2\cdot 3\cdot 5" />, memberi tepat satu <InlineMath math="d" /> yang cocok, dan **<InlineMath math="60" /> punya <InlineMath math="12" /> pembagi**, hasil kali <InlineMath math="3\cdot 2\cdot 2" />. Hasilnya sama, yaitu <InlineMath math="12" /> dari <InlineMath math="40" />.
+
+## Pilihan yang keliru
 
 Setiap pilihan lain muncul dari **syarat yang dipakai setengah jalan** atau ruang sampel yang salah.
 
-- <InlineMath math="\tfrac{3}{5}" /> hanya mensyaratkan <InlineMath math="6\mid d" />, sehingga ada <InlineMath math="4\cdot 3\cdot 2=24" /> pembagi dari <InlineMath math="40" />.
+- <InlineMath math="\tfrac{3}{5}" /> hanya mensyaratkan <InlineMath math="6\mid d" />, sehingga ada <InlineMath math="24" /> pembagi dari <InlineMath math="40" />, hasil kali <InlineMath math="4\cdot 3\cdot 2" />.
 - <InlineMath math="\tfrac{9}{25}" /> mengkuadratkan <InlineMath math="\tfrac{3}{5}" />, seolah-olah kedua kejadian saling bebas. Padahal <InlineMath math="d" /> menentukan pasangannya.
-- <InlineMath math="\tfrac{9}{20}" /> memotong pangkat <InlineMath math="2" /> dari atas tetapi lupa memotong pangkat <InlineMath math="3" />, sehingga terhitung <InlineMath math="3\cdot 3\cdot 2=18" /> pembagi.
+- <InlineMath math="\tfrac{9}{20}" /> memotong pangkat <InlineMath math="2" /> dari atas tetapi lupa memotong pangkat <InlineMath math="3" />, sehingga terhitung <InlineMath math="18" /> pembagi, hasil kali <InlineMath math="3\cdot 3\cdot 2" />.
 - <InlineMath math="\tfrac{1}{2}" /> membagi <InlineMath math="12" /> dengan <InlineMath math="24" />, yaitu memakai pembagi yang habis dibagi <InlineMath math="6" /> sebagai ruang sampel.
 
-Jadi, peluang bahwa <InlineMath math="d" /> dan <InlineMath math="\tfrac{2160}{d}" /> keduanya habis dibagi <InlineMath math="6" /> adalah <InlineMath math="\tfrac{3}{10}" />.
+# Jawaban
+
+**Peluang bahwa <InlineMath math="d" /> dan <InlineMath math="\tfrac{2160}{d}" /> keduanya habis dibagi <InlineMath math="6" /> adalah <InlineMath math="\tfrac{12}{40}=\tfrac{3}{10}" />**.

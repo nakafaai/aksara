@@ -1,6 +1,20 @@
+# Gegeben
+
+Die Zahl <InlineMath math="n" /> ist **eine beliebige positive ganze Zahl**. Die gewählte Beziehung muss also für jedes <InlineMath math="n" /> gelten, nicht nur für einige Beispiele.
+
+<BlockMath math="P=\sqrt{n+1}-\sqrt{n}\qquad Q=\frac{1}{\sqrt{4n+2}}" />
+
+# Gesucht
+
+Die richtige Beziehung zwischen den Größen <InlineMath math="P" /> und <InlineMath math="Q" />.
+
+# Lösung
+
+> Eine Differenz zweier Wurzeln lässt sich schlecht direkt vergleichen, nach dem Rationalmachen wird sie aber ein Bruch mit Zähler <InlineMath math="1" />, und dann genügt der Vergleich der Nenner.
+
 <InlineMath math="P" /> und <InlineMath math="Q" /> werden beide kleiner, wenn <InlineMath math="n" /> wächst, und für <InlineMath math="n=1" /> liegen sie sehr nah beieinander. Ein paar Testwerte reichen also nicht: Du brauchst **einen Vergleich, der für jedes <InlineMath math="n" /> gilt**. Der Plan: <InlineMath math="P" /> als Bruch mit Zähler <InlineMath math="1" /> schreiben und dann die Nenner vergleichen.
 
-# Die erste Größe rational machen
+## Die erste Größe rational machen
 
 Erweitere <InlineMath math="P" /> mit dem konjugierten Ausdruck <InlineMath math="\sqrt{n+1}+\sqrt{n}" /> in Zähler und Nenner.
 
@@ -11,7 +25,7 @@ P&=\frac{\left(\sqrt{n+1}-\sqrt{n}\right)\left(\sqrt{n+1}+\sqrt{n}\right)}{\sqrt
 
 Jetzt haben <InlineMath math="P" /> und <InlineMath math="Q" /> beide den Zähler <InlineMath math="1" /> und einen positiven Nenner. Bei solchen Brüchen gilt: **Der kleinere Nenner liefert den größeren Wert**. Du musst also nur <InlineMath math="\sqrt{n+1}+\sqrt{n}" /> mit <InlineMath math="\sqrt{4n+2}" /> vergleichen.
 
-# Die beiden Nenner vergleichen
+## Die beiden Nenner vergleichen
 
 Beide Nenner sind positiv, sie haben also dieselbe Reihenfolge wie ihre Quadrate. Das Quadrat des Nenners von <InlineMath math="P" /> enthält <InlineMath math="2\sqrt{n^2+n}" />, und dieser Term ist **immer kleiner als <InlineMath math="2n+1" />**, weil sein Quadrat kleiner ist.
 
@@ -20,7 +34,7 @@ Beide Nenner sind positiv, sie haben also dieselbe Reihenfolge wie ihre Quadrate
 \left(\sqrt{n+1}+\sqrt{n}\right)^2=2n+1+2\sqrt{n^2+n}&<2n+1+(2n+1)=4n+2
 \end{aligned}" />
 
-Die Graphen beider Vergleichsseiten zeigen die Beziehung für jedes <InlineMath math="n" />. Die Gerade <InlineMath math="y=2x+1" /> **liegt immer ein Stück über** der Kurve <InlineMath math="y=2\sqrt{x^2+x}" />. Die Lücke wird kleiner, schließt sich aber nie, also dreht sich die Ungleichung nie um.
+Die Graphen beider Vergleichsseiten zeigen die Beziehung für jedes <InlineMath math="n" />. Die Gerade <InlineMath math="y=2x+1" /> **liegt immer ein Stück über** der Kurve <InlineMath math="2\sqrt{x^2+x}" />. Die Lücke wird kleiner, schließt sich aber nie, also dreht sich die Ungleichung nie um.
 
 <MathVisual
   title={<>Der Term <InlineMath math="2\sqrt{n^2+n}" /> im Vergleich mit <InlineMath math="2n+1" /></>}
@@ -44,14 +58,24 @@ Die Graphen beider Vergleichsseiten zeigen die Beziehung für jedes <InlineMath 
   }}
 />
 
-Also gilt <InlineMath math="\sqrt{n+1}+\sqrt{n}<\sqrt{4n+2}" />. Der Nenner von <InlineMath math="P" /> ist kleiner, daher ist <InlineMath math="P>Q" /> für jede positive ganze Zahl <InlineMath math="n" />.
+Weil die Gerade für jedes positive <InlineMath math="x" /> über der Kurve bleibt, gilt die zweite Zeile der Rechnung für alle <InlineMath math="n" />. Das Quadrat des Nenners von <InlineMath math="P" /> bleibt also immer unter <InlineMath math="4n+2" />. Der Nenner von <InlineMath math="P" /> ist kleiner, daher ist <InlineMath math="P>Q" /> für jede positive ganze Zahl <InlineMath math="n" />.
 
-# Probe an einem Beispiel
+## Probe an einem Beispiel
 
-Für <InlineMath math="n=1" /> ist <InlineMath math="P=\sqrt{2}-1\approx 0{,}414" /> und <InlineMath math="Q=\tfrac{1}{\sqrt{6}}\approx 0{,}408" />. Tatsächlich gilt <InlineMath math="P>Q" />, aber der Abstand beträgt nur etwa <InlineMath math="0{,}006" />. **Eine grobe Schätzung kann dich leicht täuschen**, deshalb entscheidet die Rechnung oben.
+Nimm <InlineMath math="n=1" />, wo die beiden Größen am nächsten beieinander liegen.
 
-# Die anderen Antworten prüfen
+<BlockMath math="P=\sqrt{2}-1\approx 0{,}414\qquad Q=\frac{1}{\sqrt{6}}\approx 0{,}408" />
 
-Die Antwort <InlineMath math="Q>P" /> entsteht, wenn du **<InlineMath math="Q" /> mit der bekannten oberen Schranke verwechselst**, also mit <InlineMath math="\tfrac{1}{2\sqrt{n}}" /> für <InlineMath math="\sqrt{n+1}-\sqrt{n}" />. Dabei ist <InlineMath math="Q=\tfrac{1}{2\sqrt{n+\frac{1}{2}}}" /> kleiner als diese Schranke. Die Antwort <InlineMath math="P=Q" /> entsteht, wenn du <InlineMath math="\sqrt{n+1}+\sqrt{n}" /> mit <InlineMath math="2\sqrt{n+\tfrac{1}{2}}" /> gleichsetzt, als wäre die Wurzel eines Mittelwerts der Mittelwert der Wurzeln. Die Antwort, die Angaben reichten nicht aus, entsteht aus der Vermutung, die Reihenfolge könne sich für große <InlineMath math="n" /> umdrehen, doch die Ungleichung oben gilt für jedes <InlineMath math="n" />.
+Tatsächlich gilt <InlineMath math="P>Q" />, aber der Abstand beträgt nur etwa <InlineMath math="0{,}006" />. **Eine grobe Schätzung kann dich leicht täuschen**, deshalb entscheidet die Rechnung oben.
 
-Für jede positive ganze Zahl <InlineMath math="n" /> ist <InlineMath math="P" /> also größer als <InlineMath math="Q" />.
+## Die anderen Antworten prüfen
+
+Die drei anderen Antworten entstehen, wenn du zwei fast gleich große Wurzelausdrücke zu schnell schätzt.
+
+- Die Antwort <InlineMath math="Q>P" /> entsteht, wenn du **<InlineMath math="Q" /> mit der bekannten oberen Schranke** <InlineMath math="\tfrac{1}{2\sqrt{n}}" /> für <InlineMath math="\sqrt{n+1}-\sqrt{n}" /> verwechselst, obwohl <InlineMath math="Q" />, also <InlineMath math="\tfrac{1}{2\sqrt{n+1/2}}" />, kleiner als diese Schranke ist.
+- Die Antwort <InlineMath math="P=Q" /> entsteht, wenn du <InlineMath math="\sqrt{n+1}+\sqrt{n}" /> mit <InlineMath math="2\sqrt{n+\tfrac{1}{2}}" /> gleichsetzt, als wäre die Wurzel eines Mittelwerts der Mittelwert der Wurzeln.
+- Die Antwort, die Angaben reichten nicht aus, entsteht aus der Vermutung, die Reihenfolge könne sich für große <InlineMath math="n" /> umdrehen, doch die Ungleichung oben gilt für jedes <InlineMath math="n" />.
+
+# Antwort
+
+**Für jede positive ganze Zahl <InlineMath math="n" /> ist <InlineMath math="P" /> größer als <InlineMath math="Q" />**.

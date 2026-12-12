@@ -1,15 +1,32 @@
+# Given
+
+There are **<InlineMath math="5" /> different books**, including a dictionary and an atlas, all handed out to Ani, Budi, and Cici. Two conditions hold at once.
+
+- **Every student gets at least one book**.
+- **The dictionary and the atlas may not go to the same student**.
+
+# Asked
+
+The number of ways to hand out the five books so that both conditions hold.
+
+# Solution
+
+> Count the forbidden handouts by treating the dictionary and the atlas as one bundle, and that bundle still has to obey the rule that every student gets something.
+
 There are two conditions: every student gets a book, and the dictionary stays apart from the atlas. A clean way is to **count every distribution that meets the first condition, then subtract the ones that break the second**. Both counts use the inclusion-exclusion principle.
 
-# All fair distributions
+## All fair distributions
 
-With no conditions at all, each book can go to any of the <InlineMath math="3" /> students, so there are <InlineMath math="3^5=243" /> ways. From that, remove the distributions that leave someone empty-handed. There are <InlineMath math="2^5" /> ways that leave one particular student empty, and <InlineMath math="3" /> choices for that student. Distributions that leave two students empty got removed twice, so **add them back once**.
+With no conditions at all, each book can go to any of the <InlineMath math="3" /> students, so there are <InlineMath math="3^5=243" /> ways.
+
+From that, remove the distributions that leave someone empty-handed. There are <InlineMath math="2^5" /> ways that leave one particular student empty, and <InlineMath math="3" /> choices for that student. Distributions that leave two students empty got removed twice, so **add them back once**.
 
 <BlockMath math="\begin{aligned}
 3^5-3\cdot2^5+3\cdot1^5 &= 243-96+3 \\
 &= 150
 \end{aligned}" />
 
-# Distributions that keep the dictionary and atlas together
+## Distributions that keep the dictionary and atlas together
 
 If the dictionary and the atlas go to the same student, **treat them as one bundle**. Now there are <InlineMath math="4" /> different items, the bundle and the other <InlineMath math="3" /> books, handed out so that every student gets something.
 
@@ -18,7 +35,7 @@ If the dictionary and the atlas go to the same student, **treat them as one bund
 &= 36
 \end{aligned}" />
 
-# Subtracting the forbidden distributions
+## Subtracting the forbidden distributions
 
 The distributions you want are the fair ones that don't put the dictionary and atlas together.
 
@@ -35,6 +52,8 @@ The chart below lines up every count. Out of <InlineMath math="243" /> free ways
   valueLabel="Number of ways"
 />
 
+Notice that the third and fourth bars together are exactly as tall as the second bar. The fair handouts split cleanly into those that put the dictionary and atlas together and those that keep them apart, so the subtraction <InlineMath math="150-36" /> neither drops nor double counts anything.
+
 Check it by a direct route. The dictionary has <InlineMath math="3" /> possible receivers and the atlas has <InlineMath math="2" />, giving <InlineMath math="6" /> ways. The remaining three books are free, as long as **the third student, who has no book yet, gets at least one**.
 
 <BlockMath math="\begin{aligned}
@@ -44,7 +63,7 @@ Check it by a direct route. The dictionary has <InlineMath math="3" /> possible 
 
 Both routes give the same result.
 
-# Why the other options fail
+## Why the other options fail
 
 Each wrong option **ignores one of the conditions** or counts the wrong part.
 
@@ -53,4 +72,6 @@ Each wrong option **ignores one of the conditions** or counts the wrong part.
 - <InlineMath math="150" /> makes sure everyone gets a book but forgets the dictionary and atlas condition.
 - <InlineMath math="36" /> is the number of forbidden distributions, the ones that put the dictionary and atlas together.
 
-So the number of ways to hand out the books is <InlineMath math="114" />.
+# Answer
+
+**There are <InlineMath math="114" /> ways to hand out the five books so that every student gets one and the dictionary is apart from the atlas**.

@@ -1,6 +1,20 @@
+# Gegeben
+
+Eine Kiste enthält <InlineMath math="10" /> rote oder weiße Kugeln, wobei es **mehr rote als weiße Kugeln gibt**. Die Wahrscheinlichkeit, dass zwei gleichzeitig gezogene Kugeln verschiedene Farben haben, ist <InlineMath math="\tfrac{7}{15}" />.
+
+Dann werden drei Kugeln nacheinander gezogen. Die Größe <InlineMath math="P" /> ist die Wahrscheinlichkeit für genau zwei rote **mit Zurücklegen**, <InlineMath math="Q" /> dieselbe Wahrscheinlichkeit **ohne Zurücklegen**.
+
+# Gesucht
+
+Die richtige Beziehung zwischen den Größen <InlineMath math="P" /> und <InlineMath math="Q" />.
+
+# Lösung
+
+> Ziehen ohne Zurücklegen senkt eine Wahrscheinlichkeit nicht immer. Beim Ereignis "genau zwei rote" hängt die Richtung des Vergleichs davon ab, welche Farbe in der Kiste häufiger ist.
+
 Beide Größen fragen nach demselben Ereignis bei zwei Arten des Ziehens. Der Plan: den Inhalt der Kiste aus der gegebenen Wahrscheinlichkeit bestimmen, <InlineMath math="P" /> und <InlineMath math="Q" /> berechnen und vergleichen. Vorsicht: **Die Richtung des Vergleichs hängt vom Inhalt der Kiste ab**, die Bedingung, welche Farbe häufiger ist, entscheidet also mit.
 
-# Der Inhalt der Kiste
+## Der Inhalt der Kiste
 
 Es seien <InlineMath math="r" /> rote und <InlineMath math="10-r" /> weiße Kugeln. Zwei Kugeln haben verschiedene Farben, wenn eine rot und eine weiß ist, und es gibt <InlineMath math="\binom{10}{2}=45" /> gleich wahrscheinliche Paare.
 
@@ -12,27 +26,40 @@ r^2-10r+21&=0\\
 
 Beide Lösungen sind als Anzahl von Kugeln sinnvoll, also **entscheidet die Bedingung, dass es mehr rote Kugeln gibt**: <InlineMath math="r=7" />. In der Kiste liegen <InlineMath math="7" /> rote und <InlineMath math="3" /> weiße Kugeln.
 
-# Die Wahrscheinlichkeit mit Zurücklegen
+## Die Wahrscheinlichkeit mit Zurücklegen
 
 Jeder Zug nutzt dieselbe Kiste, Rot hat also immer die Wahrscheinlichkeit <InlineMath math="\tfrac{7}{10}" /> und Weiß <InlineMath math="\tfrac{3}{10}" />. Die eine weiße Kugel kann **an jeder der drei Stellen** kommen.
 
 <BlockMath math="P=3\cdot\left(\frac{7}{10}\right)^2\cdot\frac{3}{10}=\frac{441}{1000}" />
 
-# Die Wahrscheinlichkeit ohne Zurücklegen
+## Die Wahrscheinlichkeit ohne Zurücklegen
 
-Ohne Zurücklegen ändert die Reihenfolge nichts daran, welche Kugeln am Ende gezogen sind. Du kannst also **so rechnen, als ziehst du drei Kugeln auf einmal**: <InlineMath math="2" /> der <InlineMath math="7" /> roten und <InlineMath math="1" /> der <InlineMath math="3" /> weißen Kugeln.
+Ohne Zurücklegen ändert die Reihenfolge nichts daran, welche Kugeln am Ende gezogen sind. Du kannst also **so rechnen, als würdest du drei Kugeln auf einmal ziehen**: <InlineMath math="2" /> der <InlineMath math="7" /> roten und <InlineMath math="1" /> der <InlineMath math="3" /> weißen Kugeln.
 
 <BlockMath math="Q=\frac{\binom{7}{2}\binom{3}{1}}{\binom{10}{3}}=\frac{21\cdot 3}{120}=\frac{21}{40}" />
 
-Probe mit einem Baum: Jede Reihenfolge RRW, RWR und WRR (R für rot, W für weiß) hat die Wahrscheinlichkeit <InlineMath math="\tfrac{7\cdot 6\cdot 3}{720}=\tfrac{126}{720}" />, zusammen also <InlineMath math="\tfrac{378}{720}=\tfrac{21}{40}" />.
+Probe mit einem Baum. Die drei Reihenfolgen rot-rot-weiß, rot-weiß-rot und weiß-rot-rot sind gleich wahrscheinlich, weil jeder Zähler immer <InlineMath math="7" />, <InlineMath math="6" /> und <InlineMath math="3" /> enthält.
 
-# Die beiden Wahrscheinlichkeiten vergleichen
+<BlockMath math="3\cdot\frac{7\cdot 6\cdot 3}{10\cdot 9\cdot 8}=3\cdot\frac{126}{720}=\frac{378}{720}=\frac{21}{40}" />
 
-Bringe beide auf denselben Nenner: <InlineMath math="Q=\tfrac{21}{40}=\tfrac{525}{1000}" /> und <InlineMath math="P=\tfrac{441}{1000}" />. Also ist **<InlineMath math="Q" /> größer als <InlineMath math="P" />**.
+## Die beiden Wahrscheinlichkeiten vergleichen
 
-Jetzt siehst du, warum die Farbbedingung zählt. Für <InlineMath math="r=3" /> ergäbe sich <InlineMath math="P=3\cdot\left(\tfrac{3}{10}\right)^2\cdot\tfrac{7}{10}=\tfrac{189}{1000}" /> und <InlineMath math="Q=\tfrac{\binom{3}{2}\binom{7}{1}}{120}=\tfrac{175}{1000}" />, also <InlineMath math="P>Q" />. Ohne die Bedingung, dass es mehr rote Kugeln gibt, ließe sich die Frage nicht entscheiden.
+Bringe beide auf den Nenner <InlineMath math="1000" />.
 
-Das Diagramm vergleicht beide Größen für beide möglichen Kästen. Bei <InlineMath math="7" /> roten Kugeln ist der Balken von <InlineMath math="Q" /> höher. Bei <InlineMath math="3" /> roten Kugeln **dreht sich die Reihenfolge um**, also entscheidet die Bedingung mit mehr roten Kugeln wirklich die Antwort.
+<BlockMath math="Q=\frac{21}{40}=\frac{525}{1000}>\frac{441}{1000}=P" />
+
+Also ist **<InlineMath math="Q" /> größer als <InlineMath math="P" />**.
+
+Jetzt siehst du, warum die Farbbedingung zählt. Enthielte die Kiste <InlineMath math="3" /> rote Kugeln, lieferten dieselben Schritte Folgendes.
+
+<BlockMath math="\begin{aligned}
+P&=3\cdot\left(\frac{3}{10}\right)^2\cdot\frac{7}{10}=\frac{189}{1000}\\
+Q&=\frac{\binom{3}{2}\binom{7}{1}}{120}=\frac{21}{120}=\frac{175}{1000}
+\end{aligned}" />
+
+Diesmal gilt <InlineMath math="P>Q" />. Ohne die Bedingung, dass es mehr rote Kugeln gibt, ließe sich die Frage nicht entscheiden.
+
+Das Diagramm vergleicht beide Größen für beide möglichen Kisten. Bei <InlineMath math="7" /> roten Kugeln ist der Balken von <InlineMath math="Q" /> höher. Bei <InlineMath math="3" /> roten Kugeln **dreht sich die Reihenfolge um**, also entscheidet die Bedingung mit mehr roten Kugeln wirklich die Antwort.
 
 <Chart
   title={<>Wahrscheinlichkeit für genau zwei rote bei drei Zügen</>}
@@ -46,8 +73,16 @@ Das Diagramm vergleicht beide Größen für beide möglichen Kästen. Bei <Inlin
   valueLabel="Wahrscheinlichkeit"
 />
 
-# Die anderen Antworten prüfen
+Im linken Balkenpaar ist der Balken ohne Zurücklegen höher, weil die Kiste nach einer gezogenen roten Kugel immer noch überwiegend rot ist. Im rechten Paar sind rote Kugeln selten, deshalb **sind zwei rote ohne Zurücklegen sogar schwerer zu ziehen**.
 
-Die Antwort <InlineMath math="P>Q" /> entsteht, wenn du <InlineMath math="r=3" /> nimmst oder vermutest, dass Ziehen ohne Zurücklegen **die Wahrscheinlichkeit immer senkt**. Die Antwort <InlineMath math="P=Q" /> entsteht, weil ein einzelner Zug bei beiden Arten mit der Wahrscheinlichkeit <InlineMath math="\tfrac{7}{10}" /> rot ist und du diese Gleichheit auf das gemeinsame Ereignis aus drei Zügen überträgst. Die Antwort, die Angaben reichten nicht aus, entsteht, wenn du die Bedingung mit den roten Kugeln nicht nutzt, um <InlineMath math="r=3" /> zu streichen.
+## Die anderen Antworten prüfen
 
-Es gilt also <InlineMath math="Q>P" />, weil <InlineMath math="\tfrac{21}{40}" /> größer ist als <InlineMath math="\tfrac{441}{1000}" />.
+Die drei anderen Antworten kommen von allgemeinen Vermutungen über das Zurücklegen, die an dieser Kiste nie geprüft wurden.
+
+- Die Antwort <InlineMath math="P>Q" /> entsteht, wenn du <InlineMath math="r=3" /> nimmst oder vermutest, dass Ziehen ohne Zurücklegen **die Wahrscheinlichkeit immer senkt**.
+- Die Antwort <InlineMath math="P=Q" /> entsteht, weil ein einzelner Zug bei beiden Arten mit der Wahrscheinlichkeit <InlineMath math="\tfrac{7}{10}" /> rot ist und du diese Gleichheit auf das gemeinsame Ereignis aus drei Zügen überträgst.
+- Die Antwort, die Angaben reichten nicht aus, entsteht, wenn du die Bedingung mit den roten Kugeln nicht nutzt, um <InlineMath math="r=3" /> zu streichen.
+
+# Antwort
+
+**Die Größe <InlineMath math="Q" /> ist größer als <InlineMath math="P" />, denn ohne Zurücklegen beträgt die Wahrscheinlichkeit <InlineMath math="\tfrac{21}{40}" />, mit Zurücklegen nur <InlineMath math="\tfrac{441}{1000}" />**.

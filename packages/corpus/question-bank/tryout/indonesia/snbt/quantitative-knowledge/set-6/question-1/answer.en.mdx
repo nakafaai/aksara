@@ -1,6 +1,24 @@
-You're looking for the largest difference between two repeating decimals. The plan: turn each repeating decimal into a fraction, use the sum equation to get <InlineMath math="a+b" />, then pick the pair of digits that makes the difference as large as possible. The last step hides a condition that's easy to miss: **<InlineMath math="a" /> and <InlineMath math="b" /> are single digits**, so neither can be more than <InlineMath math="9" />.
+# Given
 
-# Turning repeating decimals into fractions
+The letters <InlineMath math="a" /> and <InlineMath math="b" /> are **single digits** with **<InlineMath math="a>b" />**. The decimal <InlineMath math="0.\overline{ab}" /> repeats the two-digit block <InlineMath math="a" /> then <InlineMath math="b" />, while <InlineMath math="0.\overline{ba}" /> repeats the same block in reverse order.
+
+The sum of the two decimals is known.
+
+<BlockMath math="0.\overline{ab}+0.\overline{ba}=1.\overline{3}" />
+
+# Asked
+
+The largest possible value of the difference <InlineMath math="0.\overline{ab}-0.\overline{ba}" />.
+
+# Solution
+
+> The sum equation only fixes <InlineMath math="a+b" />, so what caps the difference is the single-digit limit, not the algebra.
+
+You're looking for the largest difference between two repeating decimals. The plan: turn each repeating decimal into a fraction, use the sum equation to get <InlineMath math="a+b" />, then pick the pair of digits that makes the difference as large as possible.
+
+The last step hides a condition that's easy to miss: **<InlineMath math="a" /> and <InlineMath math="b" /> are single digits**, so neither can be more than <InlineMath math="9" />.
+
+## Turning repeating decimals into fractions
 
 Let <InlineMath math="x=0.\overline{ab}" />. The repeating block is two digits long, so multiply <InlineMath math="x" /> by <InlineMath math="100" />. That shifts one block to the left of the decimal point, and the tail after the point stays exactly the same. Because the tails match, **the tail cancels when you subtract <InlineMath math="x" /> from <InlineMath math="100x" />**.
 
@@ -10,7 +28,11 @@ Let <InlineMath math="x=0.\overline{ab}" />. The repeating block is two digits l
 x &= \dfrac{10a+b}{99}
 \end{aligned}" />
 
-Here <InlineMath math="10a+b" /> is the two-digit number with tens digit <InlineMath math="a" /> and units digit <InlineMath math="b" />. In the same way, <InlineMath math="0.\overline{ba}=\dfrac{10b+a}{99}" />. The number <InlineMath math="1.\overline{3}" /> repeats only one digit, so multiplying by <InlineMath math="10" /> is enough.
+Here <InlineMath math="10a+b" /> is the two-digit number with tens digit <InlineMath math="a" /> and units digit <InlineMath math="b" />. In the same way, the second decimal becomes this fraction.
+
+<BlockMath math="0.\overline{ba}=\dfrac{10b+a}{99}" />
+
+The number <InlineMath math="1.\overline{3}" /> repeats only one digit, so multiplying by <InlineMath math="10" /> is enough.
 
 <BlockMath math="\begin{aligned}
 y &= 1.\overline{3} \\
@@ -19,9 +41,9 @@ y &= 1.\overline{3} \\
 y &= \dfrac{12}{9}=\dfrac{4}{3}
 \end{aligned}" />
 
-# Finding the sum of the digits
+## Finding the sum of the digits
 
-Now add the two fractions. The numerator factors, because <InlineMath math="10a+b+10b+a=11a+11b" />.
+Now add the two fractions. The numerators <InlineMath math="10a+b" /> and <InlineMath math="10b+a" /> add up to <InlineMath math="11a+11b" />, so they factor.
 
 <BlockMath math="\begin{aligned}
 \dfrac{10a+b}{99}+\dfrac{10b+a}{99} &= \dfrac{11(a+b)}{99}=\dfrac{a+b}{9} \\
@@ -31,16 +53,18 @@ a+b &= 12
 
 So **the two digits must add up to <InlineMath math="12" />**.
 
-# Making the difference as large as possible
+## Making the difference as large as possible
 
-Work out the difference the same way. This time the numerator is <InlineMath math="10a+b-10b-a=9a-9b" />.
+Work out the difference the same way. This time the numerator is <InlineMath math="10a+b" /> minus <InlineMath math="10b+a" />, which is <InlineMath math="9a-9b" />.
 
 <BlockMath math="\begin{aligned}
 0.\overline{ab}-0.\overline{ba} &= \dfrac{9(a-b)}{99} \\
 &= \dfrac{a-b}{11}
 \end{aligned}" />
 
-This difference grows as <InlineMath math="a-b" /> grows. From <InlineMath math="a+b=12" /> you get <InlineMath math="a-b=12-2b" />, so <InlineMath math="b" /> should be as small as possible. But **<InlineMath math="a=12-b" /> can't be more than <InlineMath math="9" />**, which forces <InlineMath math="b\ge3" />. The only possible pairs are <InlineMath math="(9,3)" />, <InlineMath math="(8,4)" />, and <InlineMath math="(7,5)" />. The largest <InlineMath math="a-b" /> is <InlineMath math="9-3=6" />, so the largest value is <InlineMath math="\dfrac{6}{11}" />.
+This difference grows as <InlineMath math="a-b" /> grows. From <InlineMath math="a+b=12" /> you get <InlineMath math="a=12-b" />, so <InlineMath math="a-b" /> equals <InlineMath math="12-2b" />. That means <InlineMath math="b" /> should be as small as possible. But **<InlineMath math="a=12-b" /> can't be more than <InlineMath math="9" />**, which forces <InlineMath math="b\ge3" />.
+
+The only possible pairs are <InlineMath math="(9,3)" />, <InlineMath math="(8,4)" />, and <InlineMath math="(7,5)" />. The largest <InlineMath math="a-b" /> is <InlineMath math="9-3=6" />, so the largest value is <InlineMath math="\dfrac{6}{11}" />.
 
 The chart below compares the three possible pairs of digits. The difference is <InlineMath math="\tfrac{a-b}{11}" />, so **the tallest bar belongs to the pair whose digits are furthest apart**, namely <InlineMath math="a=9" /> and <InlineMath math="b=3" />.
 
@@ -53,22 +77,24 @@ The chart below compares the three possible pairs of digits. The difference is <
   valueLabel="Difference"
 />
 
-Check it with <InlineMath math="a=9" /> and <InlineMath math="b=3" />.
+The first bar is clearly the tallest, so the pair <InlineMath math="a=9" /> and <InlineMath math="b=3" /> is the one to use. Put that pair back into the problem to confirm the sum.
 
 <BlockMath math="\begin{aligned}
 0.\overline{93}+0.\overline{39} &= \dfrac{93+39}{99}=\dfrac{132}{99}=\dfrac{4}{3} \\
 0.\overline{93}-0.\overline{39} &= \dfrac{93-39}{99}=\dfrac{54}{99}=\dfrac{6}{11}
 \end{aligned}" />
 
-The sum really is <InlineMath math="1.\overline{3}" />, and the difference is <InlineMath math="\dfrac{6}{11}=0.\overline{54}" />.
+The sum really is <InlineMath math="1.\overline{3}" />, and the difference is <InlineMath math="\tfrac{6}{11}=0.\overline{54}" />.
 
-# Why the other options fail
+## Why the other options fail
 
 Each wrong option comes from **one step that's skipped or mixed up**.
 
 - <InlineMath math="\dfrac{10}{11}" /> comes from taking <InlineMath math="a=11" /> and <InlineMath math="b=1" /> to make the gap large, but <InlineMath math="11" /> isn't a single digit.
-- <InlineMath math="\dfrac{2}{3}" /> comes from writing the difference as <InlineMath math="\dfrac{a-b}{9}" />, as if the repeating block had only one digit.
-- <InlineMath math="\dfrac{2}{33}" /> comes from writing the numerator of the difference as <InlineMath math="a-b" />, when <InlineMath math="(10a+b)-(10b+a)=9(a-b)" />.
+- <InlineMath math="\dfrac{2}{3}" /> comes from writing the difference as <InlineMath math="\tfrac{a-b}{9}" />, as if the repeating block had only one digit.
+- <InlineMath math="\dfrac{2}{33}" /> comes from writing the numerator of the difference as <InlineMath math="a-b" />, when the two-digit numbers actually differ by <InlineMath math="9(a-b)" />.
 - <InlineMath math="\dfrac{31}{33}" /> is just the value of <InlineMath math="0.\overline{93}" />, so it stops before subtracting <InlineMath math="0.\overline{39}" />.
 
-So the largest possible value of <InlineMath math="0.\overline{ab}-0.\overline{ba}" /> is <InlineMath math="\dfrac{6}{11}" />.
+# Answer
+
+**The largest possible difference <InlineMath math="0.\overline{ab}-0.\overline{ba}" /> is <InlineMath math="\dfrac{6}{11}" />, reached by <InlineMath math="0.\overline{93}-0.\overline{39}" />**.

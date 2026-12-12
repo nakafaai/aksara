@@ -1,6 +1,18 @@
+# Given
+
+A wooden cube with edge <InlineMath math="9\text{ cm}" /> is drilled right through by a cylinder whose **axis passes through the centres of two opposite faces**. After drilling, **the surface area including the hole's wall grows by <InlineMath math="40\pi\text{ cm}^2" />**, while the radius of the hole isn't given.
+
+# Asked
+
+The volume of the wooden solid after drilling.
+
+# Solution
+
+> The quadratic for the radius gives two roots, but only the root that lets the hole fit inside a face of the cube can be used. The rejected root still gives a positive volume, so the size check can't be skipped.
+
 The volume depends on the radius of the hole, and that radius is hidden in the surface area information. Here's the plan: write the change in surface area as an equation in <InlineMath math="r" />, solve it, **throw out the radius that makes the hole too wide for the cube**, then compute the volume.
 
-# The change in surface area
+## The change in surface area
 
 Let the radius of the hole be <InlineMath math="r" /> centimetres. Drilling changes the surface in two ways. **Two circles disappear** from two faces of the cube, each with area <InlineMath math="\pi r^2" />, and **the wall of the hole appears**, which is the curved surface of a cylinder as tall as the cube's edge, with area <InlineMath math="2\pi r\times9" />.
 
@@ -12,11 +24,15 @@ r^2-9r+20&=0\\
 
 The second line comes from dividing both sides by <InlineMath math="-2\pi" />. So <InlineMath math="r=4" /> or <InlineMath math="r=5" />.
 
-# Choosing the possible radius
+## Choosing the possible radius
 
 The hole has to fit inside a face of the cube, a <InlineMath math="9\text{ cm}" /> by <InlineMath math="9\text{ cm}" /> square, so **the diameter of the hole must be less than <InlineMath math="9\text{ cm}" />**, that is <InlineMath math="r<4.5" />. The radius <InlineMath math="r=5" /> gives a diameter of <InlineMath math="10\text{ cm}" />, wider than the cube itself, so it's rejected. Only <InlineMath math="r=4" /> is left.
 
-Notice that the rejected radius doesn't give a negative volume: <InlineMath math="729-225\pi" /> is still positive, because <InlineMath math="225\pi<225\times3.2=720" />. So this mistake **only shows up if you check whether the hole fits**.
+Notice that the rejected radius doesn't give a negative volume: <InlineMath math="729-225\pi" /> is still positive, because <InlineMath math="225\pi<720" />.
+
+<BlockMath math="225\pi<225\times3.2=720" />
+
+So this mistake **only shows up if you check whether the hole fits**.
 
 The cube face below shows why. The circle with radius <InlineMath math="4" /> **fits inside the <InlineMath math="9" /> by <InlineMath math="9" /> square**, while the circle with radius <InlineMath math="5" /> spills past all four sides.
 
@@ -43,7 +59,9 @@ The cube face below shows why. The circle with radius <InlineMath math="4" /> **
   }}
 />
 
-# Computing the volume
+The circle <InlineMath math="r=5" /> spills out of the square on all four sides, which means a hole that wide would cut through the edges of the cube and no longer be a whole cylinder. **Only the circle <InlineMath math="r=4" /> is left**, and that radius goes into the volume formula.
+
+## Computing the volume
 
 The volume is **the cube's volume minus the volume of the cylinder that was removed**. The cylinder is as tall as the cube's edge, <InlineMath math="9\text{ cm}" />.
 
@@ -52,13 +70,17 @@ V&=9^3-\pi(4)^2(9)\\
 &=729-144\pi
 \end{aligned}" />
 
-Check: for <InlineMath math="r=4" />, the change in area is <InlineMath math="-2\pi(16)+18\pi(4)=-32\pi+72\pi=40\pi" />, as given.
+Check: for <InlineMath math="r=4" />, the change in area matches the problem.
 
-# The wrong options
+<BlockMath math="-2\pi(16)+18\pi(4)=-32\pi+72\pi=40\pi" />
+
+## The wrong options
 
 - <InlineMath math="(729-16\pi)\text{ cm}^3" /> comes from writing the cylinder's volume as just <InlineMath math="\pi r^2" />, **forgetting to multiply by the height** <InlineMath math="9\text{ cm}" />.
 - <InlineMath math="(729-36\pi)\text{ cm}^3" /> comes from treating <InlineMath math="4" /> as the diameter, so the radius becomes <InlineMath math="2" /> and the cylinder's volume <InlineMath math="\pi(2)^2(9)" />.
 - <InlineMath math="(729-72\pi)\text{ cm}^3" /> comes from subtracting the wall area <InlineMath math="2\pi(4)(9)" /> instead of the cylinder's volume.
 - <InlineMath math="(729-225\pi)\text{ cm}^3" /> uses <InlineMath math="r=5" />, but a hole <InlineMath math="10\text{ cm}" /> wide doesn't fit inside the cube.
 
-So the volume of the solid after drilling is <InlineMath math="(729-144\pi)\text{ cm}^3" />.
+# Answer
+
+**With a hole of radius <InlineMath math="4\text{ cm}" />, the volume of the solid after drilling is <InlineMath math="(729-144\pi)\text{ cm}^3" />**.

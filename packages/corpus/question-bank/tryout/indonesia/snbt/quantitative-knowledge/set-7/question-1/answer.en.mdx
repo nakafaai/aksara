@@ -1,10 +1,23 @@
+# Given
+
+The number <InlineMath math="P" /> is the product of **all even numbers from <InlineMath math="22" /> to <InlineMath math="60" />**, which is <InlineMath math="20" /> factors. The divisor has the form <InlineMath math="8^n" /> with **<InlineMath math="n" /> a positive integer**.
+
+# Asked
+
+The largest <InlineMath math="n" /> for which <InlineMath math="8^n" /> still divides <InlineMath math="P" /> exactly.
+
+# Solution
+
+> One factor of <InlineMath math="8" /> uses up three factors of <InlineMath math="2" />, so what decides the answer is the total number of twos in <InlineMath math="P" />, divided by three and rounded down.
+
 You're looking for the largest power of <InlineMath math="8" /> that divides <InlineMath math="P" />. Since <InlineMath math="8=2^3" />, here's the plan: **count the factors <InlineMath math="2" /> inside <InlineMath math="P" /> first**, then divide that count by <InlineMath math="3" /> and keep the whole-number part.
 
-# Pulling one factor two out of every term
+## Pulling one factor two out of every term
 
-Every term of <InlineMath math="P" /> is even, so **each term can be written as two times a whole number**: <InlineMath math="22=2\times11" />, <InlineMath math="24=2\times12" />, and so on up to <InlineMath math="60=2\times30" />. The number of terms from <InlineMath math="22" /> to <InlineMath math="60" /> in steps of <InlineMath math="2" /> is <InlineMath math="\frac{60-22}{2}+1=20" />.
+Every term of <InlineMath math="P" /> is even, so **each term can be written as two times a whole number**: <InlineMath math="22=2\times11" />, <InlineMath math="24=2\times12" />, and so on up to <InlineMath math="60=2\times30" />. The number of terms from <InlineMath math="22" /> to <InlineMath math="60" /> in steps of <InlineMath math="2" /> is <InlineMath math="20" />.
 
 <BlockMath math="\begin{aligned}
+\frac{60-22}{2}+1&=20\\
 P&=(2\times11)(2\times12)\cdots(2\times30)\\
 &=2^{20}\times(11\times12\times\cdots\times30)\\
 &=2^{20}\times\frac{30!}{10!}
@@ -12,7 +25,7 @@ P&=(2\times11)(2\times12)\cdots(2\times30)\\
 
 This form shows that the factors <InlineMath math="2" /> come from two places: the <InlineMath math="20" /> factors you just pulled out, and the factors <InlineMath math="2" /> still hidden inside <InlineMath math="\frac{30!}{10!}" />.
 
-# Counting the factors two inside the factorials
+## Counting the factors two inside the factorials
 
 Write <InlineMath math="v_2(N)" /> for the number of factors <InlineMath math="2" /> in a number <InlineMath math="N" />. For a factorial, use **Legendre's formula**: add the number of multiples of <InlineMath math="2" />, of <InlineMath math="4" />, of <InlineMath math="8" />, and so on. It works because every multiple of <InlineMath math="2" /> gives one factor <InlineMath math="2" />, every multiple of <InlineMath math="4" /> gives one more, and so on.
 
@@ -24,7 +37,7 @@ v_2(P)&=20+(26-8)=38
 
 Dividing by <InlineMath math="10!" /> removes <InlineMath math="8" /> factors <InlineMath math="2" />, because the numbers <InlineMath math="1" /> to <InlineMath math="10" /> aren't part of <InlineMath math="11\times12\times\cdots\times30" />.
 
-# Checking by counting directly
+## Checking by counting directly
 
 Now count again straight from the terms of <InlineMath math="P" />. A term that is a multiple of <InlineMath math="2^j" /> **gives one extra factor** for each level <InlineMath math="2, 4, 8, \ldots, 2^j" /> that divides it.
 
@@ -36,7 +49,9 @@ Now count again straight from the terms of <InlineMath math="P" />. A term that 
 | <InlineMath math="16" /> | <InlineMath math="32, 48" /> | <InlineMath math="2" /> |
 | <InlineMath math="32" /> | <InlineMath math="32" /> | <InlineMath math="1" /> |
 
-The total is <InlineMath math="20+10+5+2+1=38" />, the same as Legendre's formula gave.
+The total is <InlineMath math="38" />, the same as Legendre's formula gave.
+
+<BlockMath math="20+10+5+2+1=38" />
 
 The chart below shows how many factors <InlineMath math="2" /> each term of <InlineMath math="P" /> contributes. Most terms give only <InlineMath math="1" /> or <InlineMath math="2" />, but **<InlineMath math="32" /> gives <InlineMath math="5" /> at once**, and all the bars add up to <InlineMath math="38" />.
 
@@ -49,7 +64,9 @@ The chart below shows how many factors <InlineMath math="2" /> each term of <Inl
   valueLabel="Factors of 2"
 />
 
-# Turning it into a power of eight
+Notice that bars of height <InlineMath math="1" /> are the most common, yet the tall bars at <InlineMath math="24" />, <InlineMath math="32" />, <InlineMath math="40" />, <InlineMath math="48" />, and <InlineMath math="56" /> supply <InlineMath math="18" /> factors on their own. **This total of <InlineMath math="38" /> is what gets divided by three** in the next step.
+
+## Turning it into a power of eight
 
 Since <InlineMath math="8^n=2^{3n}" />, <InlineMath math="P" /> is divisible by <InlineMath math="8^n" /> exactly when <InlineMath math="3n\le38" />. **The value of <InlineMath math="n" /> has to be a whole number, so you drop the fraction** instead of rounding up.
 
@@ -61,11 +78,13 @@ n_{\text{max}}&=12
 
 Check: <InlineMath math="8^{12}=2^{36}" /> divides <InlineMath math="P" /> because <InlineMath math="36\le38" />, while <InlineMath math="8^{13}=2^{39}" /> doesn't because <InlineMath math="39>38" />.
 
-# The wrong options
+## The wrong options
 
 - <InlineMath math="6" /> comes from **forgetting the factors pulled out of the terms**, those <InlineMath math="20" /> factors <InlineMath math="2" />, so only <InlineMath math="18" /> factors are used.
 - <InlineMath math="10" /> comes from counting only the multiples of <InlineMath math="2" /> and of <InlineMath math="4" />, which gives <InlineMath math="30" /> factors.
 - <InlineMath math="15" /> comes from forgetting to divide by <InlineMath math="10!" />, which gives <InlineMath math="20+26=46" /> factors.
 - <InlineMath math="38" /> is the largest power of <InlineMath math="2" />, not yet turned into a power of <InlineMath math="8" />.
 
-So the largest positive integer <InlineMath math="n" /> for which <InlineMath math="8^n" /> divides <InlineMath math="P" /> is <InlineMath math="12" />.
+# Answer
+
+**The largest power <InlineMath math="n" /> for which <InlineMath math="8^n" /> divides <InlineMath math="P" /> is <InlineMath math="12" />**.

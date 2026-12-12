@@ -1,6 +1,20 @@
-Gefragt ist der mit der Formel für klassierte Daten geschätzte Modus, das Ergebnis darf also eine Dezimalzahl sein, obwohl jede Punktzahl ganzzahlig ist. Diese Schätzung ergibt sich aus der Klasse mit der größten Häufigkeit, aber eine Häufigkeit ist noch unbekannt. Der Plan: Bestimme <InlineMath math="x" /> aus dem Mittelwert, **leg die Modalklasse erst fest, wenn <InlineMath math="x" /> bekannt ist**, und benutze dann die Modusformel.
+# Gegeben
 
-# Die fehlende Häufigkeit
+Die Quizpunkte sind ganze Zahlen in fünf Klassen der Breite <InlineMath math="5" />, von <InlineMath math="1" /> bis <InlineMath math="25" />, mit den Häufigkeiten <InlineMath math="3" />, <InlineMath math="2" />, <InlineMath math="7" />, <InlineMath math="x" /> und <InlineMath math="5" />. **Der Mittelwert aus den Klassenmitten ist <InlineMath math="15" />**, und **jede Klassengrenze liegt <InlineMath math="0{,}5" /> jenseits der Klassenschranke**.
+
+# Gesucht
+
+Der Schätzwert für den Modus der Punkte nach der Modusformel für klassierte Daten.
+
+# Lösung
+
+> Die Modalklasse darfst du erst wählen, wenn die fehlende Häufigkeit bekannt ist, denn die unbekannte Zahl kann der höchste Balken sein.
+
+Gefragt ist der mit der Formel für klassierte Daten geschätzte Modus, das Ergebnis darf also eine Dezimalzahl sein, obwohl jede Punktzahl ganzzahlig ist. Diese Schätzung ergibt sich aus der Klasse mit der größten Häufigkeit, aber eine Häufigkeit ist noch unbekannt.
+
+Der Plan: Bestimme <InlineMath math="x" /> aus dem Mittelwert, **leg die Modalklasse erst fest, wenn <InlineMath math="x" /> bekannt ist**, und benutze dann die Modusformel.
+
+## Die fehlende Häufigkeit
 
 Die Klassenmitten sind <InlineMath math="3" />, <InlineMath math="8" />, <InlineMath math="13" />, <InlineMath math="18" /> und <InlineMath math="23" />. Der Mittelwert ist **die Summe aus Häufigkeit mal Klassenmitte, geteilt durch die Gesamthäufigkeit**.
 
@@ -12,7 +26,7 @@ Die Klassenmitten sind <InlineMath math="3" />, <InlineMath math="8" />, <Inline
 x&=8
 \end{aligned}" />
 
-# Die Modalklasse festlegen
+## Die Modalklasse festlegen
 
 Die Häufigkeiten sind jetzt <InlineMath math="3" />, <InlineMath math="2" />, <InlineMath math="7" />, <InlineMath math="8" /> und <InlineMath math="5" />. Die größte ist <InlineMath math="8" />, und sie gehört zur Klasse <InlineMath math="16" /> bis <InlineMath math="20" />. Also **ist die Modalklasse nicht die Klasse mit der Häufigkeit <InlineMath math="7" />**, die vor der Berechnung von <InlineMath math="x" /> am größten aussah.
 
@@ -27,9 +41,15 @@ Das Histogramm nutzt <InlineMath math="x=8" />. Der höchste Balken **wandert zu
   valueLabel="Häufigkeit"
 />
 
-# Den Modus berechnen
+Lies die beiden Höhenunterschiede neben dem höchsten Balken ab. Der linke Nachbar ist nur um <InlineMath math="1" /> kürzer, der rechte um <InlineMath math="3" />. Also **rückt der Modus zum dichter besetzten linken Nachbarn**, nahe an die untere Grenze der Klasse <InlineMath math="16" /> bis <InlineMath math="20" />.
 
-Die Modusformel für klassierte Daten lautet <InlineMath math="Mo=L+\tfrac{d_1}{d_1+d_2}\cdot p" />. Dabei ist <InlineMath math="L" /> die untere Klassengrenze der Modalklasse, <InlineMath math="d_1" /> der Unterschied ihrer Häufigkeit zur Klasse davor, <InlineMath math="d_2" /> der Unterschied zur Klasse danach und <InlineMath math="p" /> die Klassenbreite. Die Punktzahlen sind ganze Zahlen, also **ist die untere Klassengrenze der Klasse <InlineMath math="16" /> bis <InlineMath math="20" /> gleich <InlineMath math="15{,}5" />** und nicht <InlineMath math="16" />.
+## Den Modus berechnen
+
+Die Schätzung benutzt die Modusformel für klassierte Daten.
+
+<BlockMath math="Mo=L+\frac{d_1}{d_1+d_2}\cdot p" />
+
+Dabei ist <InlineMath math="L" /> die untere Klassengrenze der Modalklasse, <InlineMath math="d_1" /> der Unterschied ihrer Häufigkeit zur Klasse davor, <InlineMath math="d_2" /> der Unterschied zur Klasse danach und <InlineMath math="p" /> die Klassenbreite. Die Punktzahlen sind ganze Zahlen, also **ist die untere Klassengrenze der Klasse <InlineMath math="16" /> bis <InlineMath math="20" /> gleich <InlineMath math="15{,}5" />** und nicht <InlineMath math="16" />.
 
 <BlockMath math="\begin{aligned}
 d_1&=8-7=1,\qquad d_2=8-5=3\\
@@ -38,11 +58,13 @@ Mo&=15{,}5+\frac{1}{1+3}\cdot5=15{,}5+1{,}25=16{,}75
 
 Prüfe, ob das passt: Der Modus liegt in der Klasse von <InlineMath math="15{,}5" /> bis <InlineMath math="20{,}5" />, näher am unteren Rand. Das passt, denn die Klasse davor (Häufigkeit <InlineMath math="7" />) ist dichter besetzt als die Klasse danach (Häufigkeit <InlineMath math="5" />).
 
-# Warum die anderen Antworten falsch sind
+## Warum die anderen Antworten falsch sind
 
 - <InlineMath math="19{,}25" /> vertauscht <InlineMath math="d_1" /> und <InlineMath math="d_2" /> und erhält so <InlineMath math="15{,}5+\tfrac34\cdot5" />.
 - <InlineMath math="18" /> nimmt nur die Mitte der Modalklasse, ohne die Modusformel.
 - <InlineMath math="17{,}25" /> benutzt die Klassenangabe <InlineMath math="16" /> statt der unteren Klassengrenze <InlineMath math="15{,}5" />.
 - <InlineMath math="15" /> ist **der gegebene Mittelwert, nicht der Modus**.
 
-Der Modus der Quizpunkte ist also <InlineMath math="16{,}75" />.
+# Antwort
+
+**Der geschätzte Modus der Quizpunkte ist <InlineMath math="16{,}75" />**.

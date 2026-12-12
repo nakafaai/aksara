@@ -1,6 +1,22 @@
+# Given
+
+The pairs <InlineMath math="(x,y)" /> are made of **positive integers with <InlineMath math="x<y" />** that satisfy the equation below.
+
+<BlockMath math="\frac1x+\frac1y=\frac{1}{24}" />
+
+The condition <InlineMath math="x<y" /> means that pairs which only swap places count once, and a pair with <InlineMath math="x=y" /> doesn't count.
+
+# Asked
+
+The number of pairs <InlineMath math="(x,y)" /> that satisfy the equation.
+
+# Solution
+
+> A sum-of-reciprocals equation can always be completed into a product of two factors with a fixed value, which turns counting solutions into counting divisors.
+
 This fraction equation is hard to count directly, so the plan is to turn it into **a product of two factors with a fixed value**. After that, each factor pair gives one solution, and you just count the pairs with <InlineMath math="x<y" />.
 
-# Turning it into a product
+## Turning it into a product
 
 Multiply both sides by <InlineMath math="24xy" />, then **add <InlineMath math="576=24^2" /> to both sides** so the left side factors.
 
@@ -11,17 +27,23 @@ xy-24x-24y+576&=576\\
 (x-24)(y-24)&=576
 \end{aligned}" />
 
-# Both factors are positive
+## Both factors are positive
 
 Since <InlineMath math="\tfrac1y" /> is positive, <InlineMath math="\tfrac1x" /> is smaller than <InlineMath math="\tfrac{1}{24}" />, so <InlineMath math="x>24" />. For the same reason, <InlineMath math="y>24" />. So **both factors <InlineMath math="x-24" /> and <InlineMath math="y-24" /> are positive**, and you don't need to check negative factor pairs.
 
-# Counting the pairs
+## Counting the pairs
 
-The prime factorisation is <InlineMath math="576=2^6\cdot3^2" />, so it has <InlineMath math="(6+1)(2+1)=21" /> positive divisors. Each divisor <InlineMath math="d" /> gives one ordered pair <InlineMath math="(x,y)=\left(24+d,\ 24+\tfrac{576}{d}\right)" />. The divisor <InlineMath math="d=24" /> gives <InlineMath math="x=y=48" />, which doesn't satisfy <InlineMath math="x<y" />. The other <InlineMath math="20" /> ordered pairs come in swapped twins, and **exactly half of them** have <InlineMath math="x<y" />.
+The prime factorisation <InlineMath math="576=2^6\cdot3^2" /> fixes how many positive divisors there are, and each divisor <InlineMath math="d" /> gives one ordered pair.
+
+<BlockMath math="\begin{aligned}\text{divisors}&=(6+1)(2+1)=21\\(x,y)&=\left(24+d,\ 24+\frac{576}{d}\right)\end{aligned}" />
+
+The divisor <InlineMath math="d=24" /> gives <InlineMath math="(48,48)" />, which doesn't satisfy <InlineMath math="x<y" />. The other <InlineMath math="20" /> ordered pairs come in swapped twins, and **exactly half of them** have <InlineMath math="x<y" />.
 
 <BlockMath math="\frac{21-1}{2}=10" />
 
-Check with the list: <InlineMath math="x<y" /> happens exactly when <InlineMath math="d<24" />, which means <InlineMath math="d=1,2,3,4,6,8,9,12,16,18" />, so <InlineMath math="10" /> values. For example, <InlineMath math="d=1" /> gives <InlineMath math="(25,600)" />, and <InlineMath math="\tfrac{1}{25}+\tfrac{1}{600}=\tfrac{24+1}{600}=\tfrac{1}{24}" />.
+Check with the list: <InlineMath math="x<y" /> happens exactly when <InlineMath math="d<24" />, which means <InlineMath math="d=1,2,3,4,6,8,9,12,16,18" />, so <InlineMath math="10" /> values. For example, <InlineMath math="d=1" /> gives <InlineMath math="(25,600)" />, and that pair really satisfies the equation.
+
+<BlockMath math="\frac{1}{25}+\frac{1}{600}=\frac{24+1}{600}=\frac{1}{24}" />
 
 The chart below puts the ten pairs side by side. For every divisor <InlineMath math="d<24" />, **the <InlineMath math="x" /> bar is always shorter than the <InlineMath math="y" /> bar**, and the two get closer until they meet at <InlineMath math="48" /> when <InlineMath math="d=24" />, which isn't counted.
 
@@ -37,8 +59,12 @@ The chart below puts the ten pairs side by side. For every divisor <InlineMath m
   valueLabel="Value"
 />
 
-# Common mistakes
+Count the bar groups, ten of them from <InlineMath math="d=1" /> to <InlineMath math="d=18" />. The divisor <InlineMath math="d=24" /> isn't shown because its two bars would be equal, so **the number of bar groups is the number of pairs with <InlineMath math="x<y" />**.
+
+## Common mistakes
 
 **The pair with <InlineMath math="x=y" /> has to be removed before you halve**. If you don't, you get <InlineMath math="11" />. The answer <InlineMath math="21" /> counts ordered pairs without the condition <InlineMath math="x<y" />, and the answer <InlineMath math="4" /> comes from counting the divisors of <InlineMath math="24" /> instead of the divisors of <InlineMath math="24^2" />.
 
-So the number of positive integer pairs <InlineMath math="(x,y)" /> with <InlineMath math="x<y" /> that satisfy the equation is <InlineMath math="10" />.
+# Answer
+
+**There are <InlineMath math="10" /> pairs of positive integers <InlineMath math="(x,y)" /> with <InlineMath math="x<y" /> that satisfy the equation**.

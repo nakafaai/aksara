@@ -1,18 +1,36 @@
+# Gegeben
+
+Die natürliche Zahl <InlineMath math="d" /> ist ein **positiver Teiler von <InlineMath math="3600" />**.
+
+Zwei Bedingungen müssen zugleich gelten: **<InlineMath math="d" /> ist durch <InlineMath math="6" /> teilbar**, aber **<InlineMath math="\tfrac{3600}{d}" /> ist nicht durch <InlineMath math="6" /> teilbar**. Die Antwort ist eine ganze Zahl.
+
+# Gesucht
+
+Wie viele Zahlen <InlineMath math="d" /> beide Bedingungen erfüllen.
+
+# Lösung
+
+> Ein Teiler <InlineMath math="d" /> und sein Partner <InlineMath math="\tfrac{3600}{d}" /> teilen sich dieselben Exponenten, die Potenzen von <InlineMath math="2" /> ergeben zusammen also immer <InlineMath math="4" /> und die Potenzen von <InlineMath math="3" /> immer <InlineMath math="2" />.
+
 Du zählst die Teiler <InlineMath math="d" /> von <InlineMath math="3600" />, die zwei Bedingungen gleichzeitig erfüllen: <InlineMath math="d" /> ist durch <InlineMath math="6" /> teilbar, sein Partner <InlineMath math="\frac{3600}{d}" /> dagegen nicht. Der Plan: Zerleg <InlineMath math="3600" /> in Primfaktoren, mach aus beiden Bedingungen Grenzen für die Exponenten und zähl dann. Am häufigsten geht schief, **was nicht durch <InlineMath math="6" /> teilbar bedeutet**.
 
-# Primfaktorzerlegung
+## Primfaktorzerlegung
+
+Zerleg <InlineMath math="3600" /> über <InlineMath math="36" /> und <InlineMath math="100" /> in Primfaktoren und fass dann die Potenzen mit gleicher Basis zusammen.
 
 <BlockMath math="3600=36\cdot100=2^2\cdot3^2\cdot2^2\cdot5^2=2^4\cdot3^2\cdot5^2" />
 
-Jeder positive Teiler von <InlineMath math="3600" /> hat die Form <InlineMath math="d=2^a\cdot3^b\cdot5^c" /> mit <InlineMath math="0\le a\le4" />, <InlineMath math="0\le b\le2" /> und <InlineMath math="0\le c\le2" />. Sein Partner **bekommt die restlichen Exponenten**: <InlineMath math="\frac{3600}{d}=2^{4-a}\cdot3^{2-b}\cdot5^{2-c}" />.
+Jeder positive Teiler von <InlineMath math="3600" /> hat die Form <InlineMath math="d=2^a\cdot3^b\cdot5^c" /> mit <InlineMath math="0\le a\le4" />, <InlineMath math="0\le b\le2" /> und <InlineMath math="0\le c\le2" />. Sein Partner **bekommt die restlichen Exponenten**.
 
-# Beide Bedingungen übersetzen
+<BlockMath math="\frac{3600}{d}=2^{4-a}\cdot3^{2-b}\cdot5^{2-c}" />
+
+## Beide Bedingungen übersetzen
 
 Eine Zahl ist durch <InlineMath math="6" /> teilbar, wenn sie einen Faktor <InlineMath math="2" /> und einen Faktor <InlineMath math="3" /> enthält. Die erste Bedingung heißt also <InlineMath math="a\ge1" /> und <InlineMath math="b\ge1" />.
 
 Die zweite Bedingung ist das Gegenteil: Dem Partner von <InlineMath math="d" /> **fehlt der Faktor <InlineMath math="2" /> oder es fehlt der Faktor <InlineMath math="3" />**. Ein fehlender Faktor reicht schon. Das bedeutet <InlineMath math="4-a=0" /> oder <InlineMath math="2-b=0" />, also <InlineMath math="a=4" /> oder <InlineMath math="b=2" />.
 
-# Mit dem Gegenereignis zählen
+## Mit dem Gegenereignis zählen
 
 **Über das Gegenereignis zu zählen** geht schneller, als alles einzeln aufzulisten. Zähl zuerst alle <InlineMath math="d" />, die durch <InlineMath math="6" /> teilbar sind, und nimm dann die heraus, deren Partner ebenfalls durch <InlineMath math="6" /> teilbar ist, also die mit <InlineMath math="a\le3" /> und <InlineMath math="b\le1" />.
 
@@ -58,10 +76,14 @@ Die Abbildung zeigt jedes Exponentenpaar <InlineMath math="(a,b)" />, das <Inlin
   }}
 />
 
-Prüf das durch direktes Zählen. Für <InlineMath math="a=4" /> gibt es <InlineMath math="2\cdot3=6" /> Möglichkeiten für <InlineMath math="b" /> und <InlineMath math="c" />. Für <InlineMath math="a\le3" /> und <InlineMath math="b=2" /> gibt es <InlineMath math="3\cdot3=9" /> Möglichkeiten. Zusammen sind das <InlineMath math="6+9=15" />. Zum Beispiel hat <InlineMath math="d=48=2^4\cdot3" /> den Partner <InlineMath math="75" />, und der ist tatsächlich nicht durch <InlineMath math="6" /> teilbar.
+In der Abbildung enthält die Zeile <InlineMath math="b=2" /> vier passende Punkte, und die Spalte <InlineMath math="a=4" /> fügt einen weiteren hinzu, nämlich <InlineMath math="(4,1)" />. **Fünf passende Punkte mal drei Möglichkeiten für <InlineMath math="c" />** ergeben <InlineMath math="15" />, wie beim Zählen über das Gegenereignis.
 
-# Fallen, die du vermeiden solltest
+Prüf das durch direktes Zählen. Für <InlineMath math="a=4" /> gibt es <InlineMath math="2\cdot3=6" /> Möglichkeiten für <InlineMath math="b" /> und <InlineMath math="c" />. Für <InlineMath math="a\le3" /> und <InlineMath math="b=2" /> gibt es <InlineMath math="3\cdot3=9" /> Möglichkeiten. Zusammen sind das <InlineMath math="6+9=15" />. Zum Beispiel hat <InlineMath math="d=48" /> den Partner <InlineMath math="75" />, und der ist tatsächlich nicht durch <InlineMath math="6" /> teilbar.
+
+## Typische Fallen bei dieser Aufgabe
 
 **Der häufigste Fehler** ist, nicht durch <InlineMath math="6" /> teilbar als ohne Faktor <InlineMath math="2" /> und ohne Faktor <InlineMath math="3" /> zu lesen. Dann zählst du nur <InlineMath math="a=4" /> zusammen mit <InlineMath math="b=2" /> und kommst auf <InlineMath math="3" />. Ein anderer Fehler ist, die zweite Bedingung zu vergessen und bei <InlineMath math="24" /> aufzuhören.
 
-Die Anzahl der passenden Zahlen <InlineMath math="d" /> ist also <InlineMath math="15" />.
+# Antwort
+
+**Es gibt <InlineMath math="15" /> Teiler <InlineMath math="d" /> von <InlineMath math="3600" />, die durch <InlineMath math="6" /> teilbar sind, während ihr Partner es nicht ist**.

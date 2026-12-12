@@ -1,17 +1,35 @@
+# Gegeben
+
+Der Garten ist ein rechtwinkliges Dreieck mit den Katheten <InlineMath math="12\text{ m}" /> und <InlineMath math="9\text{ m}" />. Ein rechteckiger Teich liegt an beiden Katheten an, und **die Teichecke gegenüber dem rechten Winkel muss auf der Hypotenuse liegen**. Zusätzlich gilt, dass **die Teichseite an der Kathete <InlineMath math="9\text{ m}" /> mindestens <InlineMath math="6\text{ m}" /> lang ist**.
+
+# Gesucht
+
+Die größtmögliche Fläche des Teichs unter all diesen Bedingungen.
+
+# Lösung
+
+> Der Scheitel einer Parabel ist nur dann die Antwort, wenn du ihn verwenden darfst. Schneidet eine Bedingung den Bereich vor dem Scheitel ab, wandert die größte Fläche an das Ende des noch erlaubten Bereichs.
+
 Die Fläche des Teichs hängt von seinen beiden Seiten ab, aber die Seiten sind über die Hypotenuse des Dreiecks aneinander gebunden. Der Plan: Drück eine Seite durch die andere aus, finde die größte Fläche ohne Zusatzbedingung und **prüf dann, ob die Regel "mindestens <InlineMath math="6\text{ m}" />" die Antwort verschiebt**.
 
-# Wie die beiden Seiten zusammenhängen
+## Wie die beiden Seiten zusammenhängen
 
-Die Teichseite auf der Kathete mit <InlineMath math="12\text{ m}" /> sei <InlineMath math="x" /> Meter lang, die Seite auf der Kathete mit <InlineMath math="9\text{ m}" /> sei <InlineMath math="y" /> Meter lang. Über dem Teich bleibt ein kleines rechtwinkliges Dreieck mit der Grundseite <InlineMath math="x" /> und der Höhe <InlineMath math="9-y" />. Dieses kleine Dreieck ist **ähnlich zum Gartendreieck**, weil seine Hypotenuse auf derselben Geraden liegt und beide einen rechten Winkel haben, also ist das Verhältnis von Höhe zu Grundseite gleich.
+Die Teichseite auf der Kathete mit <InlineMath math="12\text{ m}" /> sei <InlineMath math="x" /> Meter lang, die Seite auf der Kathete mit <InlineMath math="9\text{ m}" /> sei <InlineMath math="y" /> Meter lang. Über dem Teich bleibt ein kleines rechtwinkliges Dreieck mit der Grundseite <InlineMath math="x" /> und der Höhe <InlineMath math="9-y" />.
+
+Dieses kleine Dreieck ist **ähnlich zum Gartendreieck**, weil seine Hypotenuse auf derselben Geraden liegt und beide einen rechten Winkel haben, also ist das Verhältnis von Höhe zu Grundseite gleich.
 
 <BlockMath math="\begin{aligned}
 \frac{9-y}{x}&=\frac{9}{12}\\
 y&=9-\tfrac34x
 \end{aligned}" />
 
-# Die Fläche ohne Zusatzbedingung
+## Die Fläche ohne Zusatzbedingung
 
-Die Fläche des Teichs ist <InlineMath math="L(x)=x\left(9-\tfrac34x\right)=9x-\tfrac34x^2" />. Das ist eine nach unten geöffnete Parabel, ihr größter Wert liegt also am Scheitel.
+Die Fläche des Teichs ist das Produkt seiner beiden Seiten.
+
+<BlockMath math="L(x)=x\left(9-\tfrac34x\right)=9x-\tfrac34x^2" />
+
+Das ist eine nach unten geöffnete Parabel, ihr größter Wert liegt also am Scheitel.
 
 <BlockMath math="\begin{aligned}
 x_{\text{Scheitel}}&=\frac{-9}{2\left(-\tfrac34\right)}=6\\
@@ -21,7 +39,7 @@ L&=6\times4{,}5=27
 
 Die Seite <InlineMath math="y=4{,}5\text{ m}" /> ist aber kürzer als <InlineMath math="6\text{ m}" />, also **verletzt der Teich am Scheitel die Regel**.
 
-# Die Bedingung an die Seite anwenden
+## Die Bedingung an die Seite anwenden
 
 Die Bedingung <InlineMath math="y\ge6" /> schränkt <InlineMath math="x" /> ein.
 
@@ -31,7 +49,7 @@ Die Bedingung <InlineMath math="y\ge6" /> schränkt <InlineMath math="x" /> ein.
 x&\le4
 \end{aligned}" />
 
-Für <InlineMath math="0<x\le4" /> liegt jeder Wert von <InlineMath math="x" /> links vom Scheitel <InlineMath math="x=6" />, wo die Parabel noch steigt. Deshalb **liegt die größte Fläche am Rand <InlineMath math="x=4" />**, mit <InlineMath math="y=9-3=6" /> und <InlineMath math="L=4\times6=24" />.
+Für <InlineMath math="0<x\le4" /> liegt jeder Wert von <InlineMath math="x" /> links vom Scheitel <InlineMath math="x=6" />, wo die Parabel noch steigt. Deshalb **liegt die größte Fläche am Rand <InlineMath math="x=4" />**, mit <InlineMath math="y=6" /> und <InlineMath math="L=24" />.
 
 Der Garten zeigt beide Teiche. Der Teich am Scheitel, <InlineMath math="6\times4{,}5" />, ist größer, aber seine senkrechte Seite **erreicht die Linie <InlineMath math="y=6" /> nicht**. Der größte Teich, der die Regel einhält, ist <InlineMath math="4\times6" />, dessen Ecke genau auf der Hypotenuse liegt.
 
@@ -39,6 +57,8 @@ Der Garten zeigt beide Teiche. Der Teich am Scheitel, <InlineMath math="6\times4
   title={<>Ein rechteckiger Teich im dreieckigen Garten</>}
   description={<>Ein rechtwinkliges Dreieck mit einer waagrechten Kathete von <InlineMath math="12" /> und einer senkrechten von <InlineMath math="9" />. Der Teich <InlineMath math="6\times4{,}5" /> hat die Fläche <InlineMath math="27" />, seine senkrechte Seite ist aber nur <InlineMath math="4{,}5" />. Der Teich <InlineMath math="4\times6" /> hat die Fläche <InlineMath math="24" />, und seine senkrechte Seite ist genau <InlineMath math="6" />. Die obere Ecke jedes Teichs liegt auf der Hypotenuse.</>}
   labels={{
+    long: <InlineMath math="12\text{ m}" />,
+    short: <InlineMath math="9\text{ m}" />,
     best: <InlineMath math="4\times6" />,
     vertex: <InlineMath math="6\times4{,}5" />,
     limit: <InlineMath math="y=6" />,
@@ -54,6 +74,8 @@ Der Garten zeigt beide Teiche. Der Teich am Scheitel, <InlineMath math="6\times4
       { id: "limit", kind: "segment", appearance: "construction", from: { x: 0, y: 6 }, to: { x: 4, y: 6 } },
     ],
     labels: [
+      { key: "long", objectId: "garden", at: { x: 6, y: 0 }, placement: "below" },
+      { key: "short", objectId: "garden", at: { x: 0, y: 4.5 }, placement: "left" },
       { key: "best", objectId: "best", at: { x: 2, y: 3 }, placement: "center" },
       { key: "vertex", objectId: "vertex", at: { x: 5, y: 1 }, placement: "center" },
       { key: "limit", objectId: "limit", at: { x: 0, y: 6 }, placement: "left" },
@@ -61,13 +83,21 @@ Der Garten zeigt beide Teiche. Der Teich am Scheitel, <InlineMath math="6\times4
   }}
 />
 
-Probe: Der Zusammenhang der Seiten lässt sich auch als <InlineMath math="\frac{x}{12}+\frac{y}{9}=1" /> schreiben, und das Paar <InlineMath math="x=4" />, <InlineMath math="y=6" /> erfüllt ihn, denn <InlineMath math="\frac{4}{12}+\frac{6}{9}=\frac13+\frac23=1" />. Ein kleinerer Wert, etwa <InlineMath math="x=3" />, liefert <InlineMath math="y=6{,}75" /> und die Fläche <InlineMath math="20{,}25" />, also weniger als <InlineMath math="24" />.
+Im Bild reicht der Teich <InlineMath math="6\times4{,}5" /> weiter nach rechts als der Teich <InlineMath math="4\times6" />, bleibt aber unter der Linie <InlineMath math="y=6" />. **Erlaubt ist nur ein Teich, dessen Oberkante diese Linie erreicht oder überragt**, und unter den erlaubten Teichen ist der Teich <InlineMath math="4\times6" /> der größte.
 
-# Die falschen Antworten
+Probe: Der Zusammenhang der Seiten lässt sich auch als Gleichung der Hypotenusengeraden schreiben, und das Paar <InlineMath math="x=4" />, <InlineMath math="y=6" /> erfüllt sie.
+
+<BlockMath math="\frac{x}{12}+\frac{y}{9}=1,\qquad \frac{4}{12}+\frac{6}{9}=\frac13+\frac23=1" />
+
+Ein kleinerer Wert, etwa <InlineMath math="x=3" />, liefert <InlineMath math="y=6{,}75" /> und die Fläche <InlineMath math="20{,}25" />, also weniger als <InlineMath math="24" />.
+
+## Die falschen Antworten
 
 - <InlineMath math="27\text{ m}^2" /> ist die Fläche am Scheitel und **übergeht die Regel von mindestens <InlineMath math="6\text{ m}" />**.
 - <InlineMath math="20{,}25\text{ m}^2" /> entsteht, wenn du die Schranke falsch als <InlineMath math="x\le9-6=3" /> berechnest, also an der falschen Kathete abziehst, und dann <InlineMath math="y=6{,}75" /> richtig bestimmst.
 - <InlineMath math="18\text{ m}^2" /> entsteht aus demselben Fehler, <InlineMath math="x=3" />, wobei die andere Seite direkt als <InlineMath math="6" /> genommen wird.
-- <InlineMath math="13{,}5\text{ m}^2" /> entsteht, wenn du die Katheten im Verhältnis vertauschst, <InlineMath math="\frac{9-y}{12}=\frac{x}{9}" />, was <InlineMath math="x=2{,}25" /> ergibt.
+- <InlineMath math="13{,}5\text{ m}^2" /> entsteht, wenn du die Katheten im Verhältnis vertauschst, <InlineMath math="\tfrac{9-y}{12}=\tfrac{x}{9}" />, was <InlineMath math="x=2{,}25" /> ergibt.
 
-Die größte mögliche Fläche des Teichs ist also <InlineMath math="24\text{ m}^2" />.
+# Antwort
+
+**Die größte Teichfläche mit einer senkrechten Seite von mindestens <InlineMath math="6\text{ m}" /> ist <InlineMath math="24\text{ m}^2" />, bei einem Teich von <InlineMath math="4\text{ m}\times6\text{ m}" />**.

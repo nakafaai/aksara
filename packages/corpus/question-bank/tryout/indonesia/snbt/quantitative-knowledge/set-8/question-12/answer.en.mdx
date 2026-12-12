@@ -1,6 +1,20 @@
+# Given
+
+A box with dimensions <InlineMath math="p" />, <InlineMath math="\ell" />, <InlineMath math="t" /> is changed by **multiplying the length and width by <InlineMath math="2" />** and **multiplying the height by <InlineMath math="\tfrac14" />**.
+
+A closed cylinder with radius <InlineMath math="r" /> and height <InlineMath math="h" /> is changed by **multiplying the radius by <InlineMath math="2" />** and **multiplying the height by <InlineMath math="\tfrac12" />**. The starting sizes of both solids are unknown.
+
+# Asked
+
+Whether each of four statements is true or false: the new box volume, the new box surface area when the box starts as a cube, the new box surface area for any starting size, and whether the cylinder's surface area can become exactly double.
+
+# Solution
+
+> A scaling factor on a product of dimensions is always fixed, but the factor on a sum of face areas depends on the starting shape, because each face grows or shrinks by its own factor.
+
 The starting sizes aren't known, so here's the plan: write the new volume and surface area in terms of the old sizes, then compare. Keep the difference in mind: **a claim about every size must hold for all sizes, while a claim that some size exists only needs one example**.
 
-# The volume of the box
+## The volume of the box
 
 The volume of a box is the product of its three sizes, so **the scale factors multiply too**.
 
@@ -8,7 +22,7 @@ The volume of a box is the product of its three sizes, so **the scale factors mu
 
 The volume doesn't change, whatever the starting sizes. The first statement is true.
 
-# The surface area of the box
+## The surface area of the box
 
 The surface area of a box is the total area of its <InlineMath math="6" /> faces, <InlineMath math="2(p\ell+pt+\ell t)" />. Each pair of faces changes by a different factor.
 
@@ -19,9 +33,16 @@ L_{\text{new}}&=2\left((2p)(2\ell)+(2p)\left(\tfrac14t\right)+(2\ell)\left(\tfra
 
 The top and bottom faces become <InlineMath math="4" /> times as big, but the <InlineMath math="4" /> side faces shrink to half. So **the result depends on the shape of the original box**.
 
-For a cube with edge <InlineMath math="s" />, you get <InlineMath math="L_{\text{old}}=6s^2" /> and <InlineMath math="L_{\text{new}}=2\left(4s^2+\tfrac12s^2+\tfrac12s^2\right)=10s^2" />. Since <InlineMath math="10s^2>6s^2" />, the second statement is true.
+For a cube with edge <InlineMath math="s" />, the two surface areas are as follows.
 
-The third statement says every size, so one counterexample is enough to knock it down. Take a tall box with <InlineMath math="p=\ell=1" /> and <InlineMath math="t=100" />.
+<BlockMath math="\begin{aligned}
+L_{\text{old}}&=6s^2\\
+L_{\text{new}}&=2\left(4s^2+\tfrac12s^2+\tfrac12s^2\right)=10s^2
+\end{aligned}" />
+
+Since <InlineMath math="10s^2>6s^2" />, the second statement is true.
+
+The third statement says every size, so one counterexample is enough to knock it down. Take a tall box with length and width <InlineMath math="1" /> and <InlineMath math="t=100" />.
 
 <BlockMath math="\begin{aligned}
 L_{\text{old}}&=2(1+100+100)=402\\
@@ -44,9 +65,15 @@ The chart below puts both example boxes side by side. For the cube, **the new ba
   valueLabel="Surface area"
 />
 
-# The surface area of the cylinder
+The two groups of bars move in opposite directions even though the scaling rule is exactly the same. That is why a cube is enough to prove the second statement, while a slender box knocks out the third.
 
-The surface area of a closed cylinder is <InlineMath math="2" /> bases plus the curved side, <InlineMath math="2\pi r^2+2\pi rh" />. The bases become <InlineMath math="4" /> times as big, while the curved side stays the same, because <InlineMath math="2\pi(2r)\left(\tfrac12h\right)=2\pi rh" />.
+## The surface area of the cylinder
+
+The surface area of a closed cylinder is <InlineMath math="2" /> bases plus the curved side, <InlineMath math="2\pi r^2+2\pi rh" />. The bases become <InlineMath math="4" /> times as big, while the curved side stays the same, because the base circumference times the height does not change.
+
+<BlockMath math="2\pi(2r)\left(\tfrac12h\right)=2\pi rh" />
+
+Now set the new area equal to twice the old area to find which cylinders work.
 
 <BlockMath math="\begin{aligned}
 L_{\text{new}}&=8\pi r^2+2\pi rh\\
@@ -55,6 +82,15 @@ L_{\text{new}}=2L_{\text{old}}&\iff8\pi r^2+2\pi rh=4\pi r^2+4\pi rh\\
 &\iff h=2r
 \end{aligned}" />
 
-The fourth statement only asks for **one starting size that works**. A cylinder with <InlineMath math="r=1" /> and <InlineMath math="h=2" /> gives <InlineMath math="L_{\text{old}}=2\pi+4\pi=6\pi" /> and <InlineMath math="L_{\text{new}}=8\pi+4\pi=12\pi" />, exactly <InlineMath math="2" /> times as much. The fourth statement is true.
+The fourth statement only asks for **one starting size that works**. A cylinder with <InlineMath math="r=1" /> and <InlineMath math="h=2" /> meets the condition <InlineMath math="h=2r" />.
 
-So the first statement is **true**, the second is **true**, the third is **false**, and the fourth is **true**.
+<BlockMath math="\begin{aligned}
+L_{\text{old}}&=2\pi+4\pi=6\pi\\
+L_{\text{new}}&=8\pi+4\pi=12\pi
+\end{aligned}" />
+
+The new area is exactly <InlineMath math="2" /> times the old one. The fourth statement is true.
+
+# Answer
+
+**The box volume statement is true, the cube surface area statement is true, the statement that the box surface always grows is false because the <InlineMath math="1\times1\times100" /> box shrinks, and the cylinder doubling statement is true for <InlineMath math="h=2r" />**.

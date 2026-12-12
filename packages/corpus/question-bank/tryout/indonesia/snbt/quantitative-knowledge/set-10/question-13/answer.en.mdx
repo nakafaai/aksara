@@ -1,10 +1,57 @@
+# Given
+
+Square <InlineMath math="ABCD" /> has side <InlineMath math="(2+\sqrt2)\text{ cm}" />. A circle **touches sides <InlineMath math="AB" /> and <InlineMath math="AD" /> at points on those sides** and **passes through <InlineMath math="C" />**.
+
+The circle meets side <InlineMath math="BC" /> at <InlineMath math="C" /> and at one other point, <InlineMath math="P" />.
+
+# Asked
+
+The length of segment <InlineMath math="CP" /> in centimetres.
+
+# Solution
+
+> The condition that the tangent points lie on the sides of the square is not decoration. It is what removes the giant circle with radius <InlineMath math="6+4\sqrt2" />, which also satisfies the radius equation.
+
 You need to find the circle first, meaning its center and radius, and only then find where it meets side <InlineMath math="BC" /> again. There's one trap: the equation for the radius has two solutions, and **only one of them really touches the sides of the square**.
 
-# Where the center is
+## Where the center is
 
-Set up coordinates with <InlineMath math="A=(0,0)" />, <InlineMath math="B=(s,0)" />, <InlineMath math="C=(s,s)" /> and <InlineMath math="D=(0,s)" />, where <InlineMath math="s=2+\sqrt{2}" />. A circle that touches a line is exactly <InlineMath math="r" /> away from that line. This circle touches <InlineMath math="AB" /> and <InlineMath math="AD" /> inside the corner at <InlineMath math="A" />, so its center is <InlineMath math="O=(r,r)" />. That means **the center lies on the diagonal <InlineMath math="AC" />**.
+Start from the figure in the question. The circle hugs the bottom side and the left side near corner <InlineMath math="A" />, then curves all the way to the opposite corner <InlineMath math="C" />.
 
-# The radius
+<MathVisual
+  title={<>Square <InlineMath math="ABCD" /> and the circle through <InlineMath math="C" /></>}
+  description={<>Square <InlineMath math="ABCD" /> has side <InlineMath math="(2+\sqrt2)\text{ cm}" />. The circle touches sides <InlineMath math="AB" /> and <InlineMath math="AD" />, passes through <InlineMath math="C" />, and meets side <InlineMath math="BC" /> again at <InlineMath math="P" />.</>}
+  labels={{
+    a: <InlineMath math="A" />,
+    b: <InlineMath math="B" />,
+    c: <InlineMath math="C" />,
+    d: <InlineMath math="D" />,
+    p: <InlineMath math="P" />,
+  }}
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -0.6, max: 4.2 }, y: { min: -0.6, max: 4.2 } },
+    view: { kind: "fit", padding: 0.05 },
+    objects: [
+      { id: "square", kind: "polygon", appearance: "primary", vertices: [{ x: 0, y: 0 }, { x: 2 + Math.SQRT2, y: 0 }, { x: 2 + Math.SQRT2, y: 2 + Math.SQRT2 }, { x: 0, y: 2 + Math.SQRT2 }] },
+      { id: "circle", kind: "circle", appearance: "secondary", center: { x: 2, y: 2 }, radius: 2 },
+      { id: "point-p", kind: "point", appearance: "reference", at: { x: 2 + Math.SQRT2, y: 2 - Math.SQRT2 } },
+    ],
+    labels: [
+      { key: "a", objectId: "square", at: { x: 0, y: 0 }, placement: "below-left" },
+      { key: "b", objectId: "square", at: { x: 2 + Math.SQRT2, y: 0 }, placement: "below-right" },
+      { key: "c", objectId: "square", at: { x: 2 + Math.SQRT2, y: 2 + Math.SQRT2 }, placement: "above-right" },
+      { key: "d", objectId: "square", at: { x: 0, y: 2 + Math.SQRT2 }, placement: "above-left" },
+      { key: "p", objectId: "point-p", at: { x: 2 + Math.SQRT2, y: 2 - Math.SQRT2 }, placement: "right" },
+    ],
+  }}
+/>
+
+Because the circle touches two sides that meet at <InlineMath math="A" />, its center must be equally far from both. That property puts the center on the diagonal and lets point <InlineMath math="C" /> alone fix the radius.
+
+Set up coordinates with <InlineMath math="A=(0,0)" />, <InlineMath math="B=(s,0)" />, <InlineMath math="C=(s,s)" /> and <InlineMath math="D=(0,s)" />, where the side length <InlineMath math="s" /> is <InlineMath math="2+\sqrt{2}" />. A circle that touches a line is exactly <InlineMath math="r" /> away from that line. This circle touches <InlineMath math="AB" /> and <InlineMath math="AD" /> inside the corner at <InlineMath math="A" />, so its center is <InlineMath math="O=(r,r)" />. That means **the center lies on the diagonal <InlineMath math="AC" />**.
+
+## The radius
 
 Point <InlineMath math="C" /> is on the circle, so its distance to <InlineMath math="O" /> equals <InlineMath math="r" />.
 
@@ -19,9 +66,9 @@ r-s=\tfrac{r}{\sqrt{2}} &\;\Longrightarrow\; r=\frac{\sqrt{2}\,s}{\sqrt{2}-1}=s(
 
 The second circle touches the line <InlineMath math="AB" /> at <InlineMath math="(6+4\sqrt{2},0)" />, far beyond side <InlineMath math="AB" />, which is only <InlineMath math="2+\sqrt{2}" /> long. The problem asks for **touching points on the sides**, so you drop the second circle. The radius is <InlineMath math="r=2" /> and the center is <InlineMath math="O=(2,2)" />.
 
-# The second intersection point
+## The second intersection point
 
-Side <InlineMath math="BC" /> lies on the line <InlineMath math="x=s" />. The distance from <InlineMath math="O" /> to that line is <InlineMath math="s-2=\sqrt{2}" />. The perpendicular from the center to a chord **cuts the chord into two equal halves**, so find half of chord <InlineMath math="CP" /> with the Pythagorean theorem.
+Side <InlineMath math="BC" /> lies on the line <InlineMath math="x=s" />. The distance from <InlineMath math="O" /> to that line is <InlineMath math="s-2" />, which is <InlineMath math="\sqrt{2}" />. The perpendicular from the center to a chord **cuts the chord into two equal halves**, so find half of chord <InlineMath math="CP" /> with the Pythagorean theorem.
 
 <BlockMath math="\begin{aligned}
 \tfrac{1}{2}CP &= \sqrt{r^2-(\sqrt{2})^2}=\sqrt{4-2}=\sqrt{2} \\
@@ -65,9 +112,11 @@ The figure below shows the circle that's used. The circle with radius <InlineMat
   }}
 />
 
-# Checking with the power of a point
+In this figure, segment <InlineMath math="CP" /> stands upright on the right side and is cut in half by the horizontal line through <InlineMath math="O" /> at height <InlineMath math="2" />. That is why the half chord <InlineMath math="\sqrt2" /> only needs doubling, and why <InlineMath math="P" /> lands above <InlineMath math="B" /> rather than on it.
 
-The circle touches <InlineMath math="AB" /> at <InlineMath math="T=(2,0)" />, so <InlineMath math="BT=s-2=\sqrt{2}" />. From point <InlineMath math="B" />, **the tangent length squared equals the product of the two pieces of a line** that cuts through the circle, here <InlineMath math="BP" /> and <InlineMath math="BC" />.
+## Checking with the power of a point
+
+The circle touches <InlineMath math="AB" /> at <InlineMath math="T=(2,0)" />, so <InlineMath math="BT" /> has length <InlineMath math="s-2" />, which is <InlineMath math="\sqrt{2}" />. From point <InlineMath math="B" />, **the tangent length squared equals the product of the two pieces of a line** that cuts through the circle, here <InlineMath math="BP" /> and <InlineMath math="BC" />.
 
 <BlockMath math="\begin{aligned}
 BT^2 &= BP\cdot BC \\
@@ -78,13 +127,15 @@ CP &= (2+\sqrt{2})-(2-\sqrt{2})=2\sqrt{2}
 
 It matches the first method.
 
-# The wrong options
+## The wrong options
 
 Each other option comes from **a swapped segment or the wrong circle**.
 
 - <InlineMath math="(2-\sqrt{2})\text{ cm}" /> is the length <InlineMath math="BP" />, not <InlineMath math="CP" />.
 - <InlineMath math="\sqrt{2}\text{ cm}" /> is only half the chord, because it wasn't doubled.
 - <InlineMath math="(2+\sqrt{2})\text{ cm}" /> assumes the circle also passes through <InlineMath math="B" />, so that <InlineMath math="P=B" />.
-- <InlineMath math="(8+6\sqrt{2})\text{ cm}" /> uses the second circle with <InlineMath math="r=6+4\sqrt{2}" />, whose touching points lie outside the sides of the square.
+- <InlineMath math="(8+6\sqrt{2})\text{ cm}" /> uses the second circle with radius <InlineMath math="6+4\sqrt{2}" />, whose touching points lie outside the sides of the square.
 
-So the length of <InlineMath math="CP" /> is <InlineMath math="2\sqrt{2}\text{ cm}" />.
+# Answer
+
+**The length of <InlineMath math="CP" /> is <InlineMath math="2\sqrt2\text{ cm}" />**.

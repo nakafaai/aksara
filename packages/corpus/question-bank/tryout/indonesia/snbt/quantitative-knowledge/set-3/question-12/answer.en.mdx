@@ -1,15 +1,29 @@
+# Given
+
+There are **eleven integer data values**, already sorted. The lower quartile is the median of the five smallest values, and the upper quartile is the median of the five largest.
+
+The five-number summary is a minimum of <InlineMath math="2" />, a lower quartile of <InlineMath math="5" />, a median of <InlineMath math="8" />, an upper quartile of <InlineMath math="10" />, and a maximum of <InlineMath math="15" />. The statements use the words **must** or **can**.
+
+# Asked
+
+Whether each of four statements about the mean, the mode, and the count of values above <InlineMath math="10" /> is true or false for data that fit this summary.
+
+# Solution
+
+> A five-number summary locks only five positions, so a "must" claim is tested with the most extreme arrangements, while a "can" claim needs just one real arrangement of whole numbers.
+
 A box plot doesn't show every value, so many data sets fit it. A statement with **must** has to hold for every data set that fits, while a statement with **can** only needs one data set that fits. Start from the values that are already fixed.
 
-# The values that are fixed
+## The values that are fixed
 
-Write the sorted data as <InlineMath math="x_1\le x_2\le\cdots\le x_{11}" />. The median is the middle value <InlineMath math="x_6" />, the lower quartile is the median of <InlineMath math="x_1" /> to <InlineMath math="x_5" />, which is <InlineMath math="x_3" />, and the upper quartile is the median of <InlineMath math="x_7" /> to <InlineMath math="x_{11}" />, which is <InlineMath math="x_9" />. So **five values are fixed** and the other six are only bounded.
+Call the sorted values <InlineMath math="x_1" /> to <InlineMath math="x_{11}" />, from smallest to largest. The median is the middle value <InlineMath math="x_6" />, the lower quartile is the median of <InlineMath math="x_1" /> to <InlineMath math="x_5" />, which is <InlineMath math="x_3" />, and the upper quartile is the median of <InlineMath math="x_7" /> to <InlineMath math="x_{11}" />, which is <InlineMath math="x_9" />. So **five values are fixed** and the other six are only bounded.
 
 <BlockMath math="\begin{aligned}
 x_1&=2,\quad x_3=5,\quad x_6=8,\quad x_9=10,\quad x_{11}=15\\
 2&\le x_2\le 5,\quad 5\le x_4\le x_5\le 8,\quad 8\le x_7\le x_8\le 10,\quad 10\le x_{10}\le 15
 \end{aligned}" />
 
-# Statement one
+## Statement one
 
 The mean is smallest when every free value is as small as possible.
 
@@ -20,9 +34,11 @@ The mean is smallest when every free value is as small as possible.
 
 **Even the smallest possible data set** gives a mean above <InlineMath math="7" />, so the mean must be greater than <InlineMath math="7" />. Statement one is true.
 
-# Statement two
+## Statement two
 
-The value <InlineMath math="15" /> can appear at most twice, as <InlineMath math="x_{10}" /> and <InlineMath math="x_{11}" />, because <InlineMath math="x_9=10" />. Now look at the four values <InlineMath math="x_6" />, <InlineMath math="x_7" />, <InlineMath math="x_8" />, <InlineMath math="x_9" />. All four are integers from <InlineMath math="8" /> to <InlineMath math="10" />, but there are only three such integers, so **some value must appear at least twice**. That value ties with or beats the number of times <InlineMath math="15" /> appears, so <InlineMath math="15" /> can't be the only mode. Statement two is false.
+The value <InlineMath math="15" /> can appear at most twice, as <InlineMath math="x_{10}" /> and <InlineMath math="x_{11}" />, because <InlineMath math="x_9=10" />.
+
+Now look at the four values <InlineMath math="x_6" />, <InlineMath math="x_7" />, <InlineMath math="x_8" />, <InlineMath math="x_9" />. All four are integers from <InlineMath math="8" /> to <InlineMath math="10" />, but there are only three such integers, so **some value must appear at least twice**. That value ties with or beats the number of times <InlineMath math="15" /> appears, so <InlineMath math="15" /> can't be the only mode. Statement two is false.
 
 The chart below shows the smallest and the largest data sets that fit the box plot. The bars <InlineMath math="x_1" />, <InlineMath math="x_3" />, <InlineMath math="x_6" />, <InlineMath math="x_9" />, and <InlineMath math="x_{11}" /> **have the same height in both**, because those values are fixed. Every other fitting data set has a sum between <InlineMath math="78" /> and <InlineMath math="96" />.
 
@@ -38,12 +54,18 @@ The chart below shows the smallest and the largest data sets that fit the box pl
   valueLabel="Value"
 />
 
-# Statement three
+The bars differ in height only at the free positions, and those differences shift the total from <InlineMath math="78" /> up to <InlineMath math="96" />. **This range of totals** is what statement four tests the mean against.
+
+## Statement three
 
 One example is enough. Take the data <InlineMath math="2,3,5,6,7,8,9,9,10,10,15" />. Its smallest value is <InlineMath math="2" />, <InlineMath math="x_3=5" />, <InlineMath math="x_6=8" />, <InlineMath math="x_9=10" />, and its largest value is <InlineMath math="15" />, so the summary fits. Here **only <InlineMath math="15" /> is greater than <InlineMath math="10" />**, because <InlineMath math="x_{10}=10" />. Statement three is true.
 
-# Statement four
+## Statement four
 
-A mean of <InlineMath math="8.5" /> means a total of <InlineMath math="11\cdot 8.5=93.5" />. But a sum of integers is always an integer, so **a total of <InlineMath math="93.5" /> is impossible**. The value <InlineMath math="8.5" /> does lie between the smallest mean <InlineMath math="\tfrac{78}{11}" /> and the largest mean <InlineMath math="\tfrac{96}{11}" /> (from <InlineMath math="x_2=5" />, <InlineMath math="x_4=x_5=8" />, <InlineMath math="x_7=x_8=10" />, and <InlineMath math="x_{10}=15" />), but that isn't enough. Statement four is false.
+A mean of <InlineMath math="8.5" /> means a total of <InlineMath math="11\cdot 8.5=93.5" />. But a sum of integers is always an integer, so **a total of <InlineMath math="93.5" /> is impossible**. The value <InlineMath math="8.5" /> does lie between the smallest mean <InlineMath math="\tfrac{78}{11}" /> and the largest mean <InlineMath math="\tfrac{96}{11}" />, but being inside that range isn't enough.
 
-So statement one is true, statement two is false, statement three is true, and statement four is false.
+That largest mean comes from making every free value as large as possible, with <InlineMath math="x_2" /> at <InlineMath math="5" />, <InlineMath math="x_4" /> and <InlineMath math="x_5" /> at <InlineMath math="8" />, <InlineMath math="x_7" /> and <InlineMath math="x_8" /> at <InlineMath math="10" />, and <InlineMath math="x_{10}" /> at <InlineMath math="15" />. Statement four is false.
+
+# Answer
+
+**A mean that must exceed <InlineMath math="7" /> is true, a single mode of <InlineMath math="15" /> is false, only one value above <InlineMath math="10" /> is true, and a mean of <InlineMath math="8.5" /> is false**.

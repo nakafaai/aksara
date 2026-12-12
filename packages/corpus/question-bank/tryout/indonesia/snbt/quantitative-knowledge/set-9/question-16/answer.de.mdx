@@ -1,6 +1,22 @@
+# Gegeben
+
+Die Funktion <InlineMath math="f" /> ist **linear** und erfüllt die folgende Verkettung für **jede** reelle Zahl <InlineMath math="x" />.
+
+<BlockMath math="f\big(f(x)\big)=4x+9" />
+
+Die Funktionsvorschrift von <InlineMath math="f" /> selbst ist nicht gegeben.
+
+# Gesucht
+
+Die Summe aller möglichen Werte von <InlineMath math="f(3)" />.
+
+# Lösung
+
+> Der Koeffizient <InlineMath math="a" /> stammt aus <InlineMath math="a^2=4" />, und die negative Lösung fällt oft unter den Tisch, obwohl sie ebenfalls eine gültige Funktion liefert.
+
 Die Worte "alle möglichen Werte" zeigen an, dass **mehr als eine Funktion** die Bedingung erfüllen kann. Der Plan: Schreib <InlineMath math="f(x)=ax+b" />, bilde die Verkettung, vergleiche die Koeffizienten, finde jede mögliche Funktion und addiere dann die Werte von <InlineMath math="f(3)" /> aller dieser Funktionen.
 
-# Die Verkettung bilden
+## Die Verkettung bilden
 
 Diese Verkettung heißt: **Die Ausgabe <InlineMath math="f(x)" /> wird wieder in <InlineMath math="f" /> eingesetzt**.
 
@@ -9,16 +25,22 @@ f\big(f(x)\big)&=a(ax+b)+b\\
 &=a^2x+ab+b
 \end{aligned}" />
 
-# Koeffizienten vergleichen
+## Koeffizienten vergleichen
 
-Zwei lineare Terme sind für jedes <InlineMath math="x" /> gleich, **wenn ihre Koeffizienten von <InlineMath math="x" /> und ihre Konstanten übereinstimmen**. Also gilt <InlineMath math="a^2=4" /> und <InlineMath math="ab+b=b(a+1)=9" />. Die Gleichung <InlineMath math="a^2=4" /> hat zwei Lösungen, <InlineMath math="a=2" /> und <InlineMath math="a=-2" />, und **du musst beide prüfen**.
+Zwei lineare Terme sind für jedes <InlineMath math="x" /> gleich, **wenn ihre Koeffizienten von <InlineMath math="x" /> und ihre Konstanten übereinstimmen**. Also müssen beide Bedingungen gelten.
+
+<BlockMath math="a^2=4\qquad b(a+1)=9" />
+
+Die Gleichung <InlineMath math="a^2=4" /> hat zwei Lösungen, <InlineMath math="a=2" /> und <InlineMath math="a=-2" />, und **du musst beide prüfen**.
 
 <BlockMath math="\begin{aligned}
 a=2&\;\Longrightarrow\;3b=9,\ b=3,\ f(x)=2x+3\\
 a=-2&\;\Longrightarrow\;-b=9,\ b=-9,\ f(x)=-2x-9
 \end{aligned}" />
 
-# Beide Funktionen prüfen
+## Beide Funktionen prüfen
+
+Setz jede Funktion in sich selbst ein und prüf, ob wieder <InlineMath math="4x+9" /> herauskommt.
 
 <BlockMath math="\begin{aligned}
 2(2x+3)+3&=4x+9\\
@@ -27,14 +49,16 @@ a=-2&\;\Longrightarrow\;-b=9,\ b=-9,\ f(x)=-2x-9
 
 **Beide passen**, also zählen beide.
 
-# Die Werte von f an der Stelle drei addieren
+## Die Werte von f an der Stelle drei addieren
+
+Setz <InlineMath math="x=3" /> in beide Funktionen ein und addiere die beiden Ergebnisse.
 
 <BlockMath math="\begin{aligned}
 f(3)&=2\cdot3+3=9\quad\text{oder}\quad f(3)=-2\cdot3-9=-15\\
 9+(-15)&=-6
 \end{aligned}" />
 
-Die Graphen beider Funktionen zeigen die zwei Werte. Beide Geraden erfüllen <InlineMath math="f\big(f(x)\big)=4x+9" />, und **die senkrechte Gerade <InlineMath math="x=3" />** schneidet sie in zwei verschiedenen Höhen, <InlineMath math="9" /> und <InlineMath math="-15" />.
+Die Graphen beider Funktionen zeigen die zwei Werte.
 
 <MathVisual
   title={<>Zwei lineare Funktionen mit <InlineMath math="f\big(f(x)\big)=4x+9" /></>}
@@ -65,11 +89,15 @@ Die Graphen beider Funktionen zeigen die zwei Werte. Beide Geraden erfüllen <In
   }}
 />
 
-# Die verlockenden falschen Antworten
+Beide Geraden erfüllen <InlineMath math="f\big(f(x)\big)=4x+9" />, und **die senkrechte Gerade <InlineMath math="x=3" />** schneidet sie in zwei verschiedenen Höhen, <InlineMath math="9" /> und <InlineMath math="-15" />. Genau diese beiden Schnittpunkte werden addiert.
+
+## Die verlockenden falschen Antworten
 
 - <InlineMath math="9" /> verwendet nur <InlineMath math="a=2" /> und **verliert den Fall <InlineMath math="a=-2" />**.
-- <InlineMath math="6" /> übernimmt <InlineMath math="b=3" /> auch für <InlineMath math="a=-2" />, also <InlineMath math="f(3)=-3" />. Aber <InlineMath math="-2(-2x+3)+3=4x-3" /> ist nicht <InlineMath math="4x+9" />.
-- <InlineMath math="12" /> hat einen Vorzeichenfehler bei <InlineMath math="b" /> und verwendet <InlineMath math="f(x)=-2x+9" /> mit <InlineMath math="f(3)=3" />. Diese Funktion liefert <InlineMath math="-2(-2x+9)+9=4x-9" />.
-- <InlineMath math="21" /> berechnet <InlineMath math="f\big(f(3)\big)=4\cdot3+9" /> statt <InlineMath math="f(3)" />.
+- <InlineMath math="6" /> übernimmt <InlineMath math="b=3" /> auch für <InlineMath math="a=-2" />, also <InlineMath math="f(3)=-3" />. Aber die Funktion <InlineMath math="-2x+3" /> ergibt verkettet <InlineMath math="4x-3" /> und nicht <InlineMath math="4x+9" />.
+- <InlineMath math="12" /> hat einen Vorzeichenfehler bei <InlineMath math="b" /> und verwendet <InlineMath math="f(x)=-2x+9" /> mit <InlineMath math="f(3)=3" />. Diese Funktion ergibt verkettet <InlineMath math="4x-9" />.
+- <InlineMath math="21" /> berechnet <InlineMath math="f\big(f(3)\big)" />, also <InlineMath math="4\cdot3+9=21" />, statt <InlineMath math="f(3)" />.
 
-Die Summe aller möglichen Werte von <InlineMath math="f(3)" /> ist also <InlineMath math="-6" />.
+# Antwort
+
+**Die beiden möglichen Funktionen liefern <InlineMath math="f(3)=9" /> und <InlineMath math="f(3)=-15" />, also ist die Summe aller möglichen Werte von <InlineMath math="f(3)" /> gleich <InlineMath math="-6" />**.

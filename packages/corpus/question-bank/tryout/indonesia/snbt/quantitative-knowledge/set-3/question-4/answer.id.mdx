@@ -1,6 +1,22 @@
+# Diketahui
+
+Tiga bilangan real <InlineMath math="a" />, <InlineMath math="b" />, dan <InlineMath math="c" /> memenuhi dua persamaan logaritma.
+
+<BlockMath math="{}^{a}\log b+{}^{b}\log a=\frac{5}{2}\qquad {}^{b}\log c=4" />
+
+Urutan bilangannya dibatasi oleh **syarat <InlineMath math="1<b<a" />**.
+
+# Ditanyakan
+
+Nilai <InlineMath math="{}^{ab}\log (bc)" />.
+
+# Penyelesaian
+
+> Persamaan pertama memberi dua nilai untuk <InlineMath math="{}^{a}\log b" />, dan hanya syarat <InlineMath math="b<a" /> yang menentukan nilai mana yang boleh dipakai.
+
 Rencananya: cari <InlineMath math="{}^{a}\log b" /> dari persamaan pertama, pakai syarat <InlineMath math="1<b<a" /> untuk **membuang satu kemungkinan**, rantai basisnya untuk mendapat <InlineMath math="{}^{a}\log c" />, lalu ganti basis <InlineMath math="ab" /> menjadi basis <InlineMath math="a" />.
 
-# Dua kemungkinan logaritma pertama
+## Dua kemungkinan logaritma pertama
 
 Misalkan <InlineMath math="m={}^{a}\log b" />. Menukar basis dan numerus **membalik nilai logaritma**, jadi <InlineMath math="{}^{b}\log a=\tfrac{1}{m}" />. Kalikan persamaannya dengan <InlineMath math="2m" />.
 
@@ -12,19 +28,27 @@ m+\frac{1}{m}&=\frac{5}{2}\\
 
 Jadi <InlineMath math="m=\tfrac{1}{2}" /> atau <InlineMath math="m=2" />.
 
-# Syarat yang membuang satu kemungkinan
+## Syarat yang membuang satu kemungkinan
 
-Basis <InlineMath math="a" /> lebih dari <InlineMath math="1" />, jadi <InlineMath math="{}^{a}\log" /> naik. Dari <InlineMath math="1<b<a" /> diperoleh <InlineMath math="{}^{a}\log 1<{}^{a}\log b<{}^{a}\log a" />, yaitu <InlineMath math="0<m<1" />. Karena itu **<InlineMath math="m=2" /> dibuang** dan <InlineMath math="m=\tfrac{1}{2}" />.
+Basis <InlineMath math="a" /> lebih dari <InlineMath math="1" />, jadi <InlineMath math="{}^{a}\log" /> naik dan urutan <InlineMath math="1<b<a" /> tetap terjaga setelah diambil logaritmanya.
 
-# Merantai basis
+<BlockMath math="{}^{a}\log 1<{}^{a}\log b<{}^{a}\log a\iff 0<m<1" />
 
-Aturan rantai <InlineMath math="{}^{a}\log b\cdot{}^{b}\log c={}^{a}\log c" /> berlaku karena basis tengah <InlineMath math="b" /> saling menghapus. Hasilnya **logaritma <InlineMath math="c" /> berbasis <InlineMath math="a" />**.
+Karena itu **<InlineMath math="m=2" /> dibuang**, sehingga yang tersisa adalah <InlineMath math="m=\tfrac{1}{2}" />.
 
-<BlockMath math="{}^{a}\log c=\frac{1}{2}\cdot 4=2" />
+## Merantai basis
 
-# Mengganti basis ke a
+Kalikan kedua logaritma yang sudah diketahui. Basis tengah <InlineMath math="b" /> saling menghapus, dan hasilnya **logaritma <InlineMath math="c" /> berbasis <InlineMath math="a" />**.
 
-Dengan rumus ganti basis, <InlineMath math="{}^{ab}\log (bc)=\dfrac{{}^{a}\log (bc)}{{}^{a}\log (ab)}" />. Logaritma hasil kali adalah **jumlah logaritma faktornya**, termasuk <InlineMath math="{}^{a}\log a=1" /> di penyebut.
+<BlockMath math="{}^{a}\log c={}^{a}\log b\cdot{}^{b}\log c=\frac{1}{2}\cdot 4=2" />
+
+## Mengganti basis ke a
+
+Rumus ganti basis memindahkan semuanya ke basis <InlineMath math="a" />.
+
+<BlockMath math="{}^{ab}\log (bc)=\frac{{}^{a}\log (bc)}{{}^{a}\log (ab)}" />
+
+Logaritma hasil kali adalah **jumlah logaritma faktornya**, termasuk <InlineMath math="{}^{a}\log a=1" /> di penyebut.
 
 <BlockMath math="\begin{aligned}
 {}^{a}\log (bc)&=\frac{1}{2}+2=\frac{5}{2}\\
@@ -32,9 +56,11 @@ Dengan rumus ganti basis, <InlineMath math="{}^{ab}\log (bc)=\dfrac{{}^{a}\log (
 {}^{ab}\log (bc)&=\frac{5/2}{3/2}=\frac{5}{3}
 \end{aligned}" />
 
-# Memeriksa dengan pangkat dari a
+## Memeriksa dengan pangkat dari a
 
-Dari <InlineMath math="m=\tfrac{1}{2}" />, <InlineMath math="b=a^{1/2}" />, dan dari <InlineMath math="{}^{b}\log c=4" />, <InlineMath math="c=b^4=a^2" />. Maka <InlineMath math="ab=a^{3/2}" /> dan <InlineMath math="bc=a^{5/2}" />, sehingga logaritmanya <InlineMath math="\tfrac{5/2}{3/2}=\tfrac{5}{3}" />. Contoh nyata: <InlineMath math="a=16" />, <InlineMath math="b=4" />, dan <InlineMath math="c=256" /> memenuhi semua syarat, dan **contoh itu cocok**, karena <InlineMath math="64^{5/3}=1024=bc" />.
+Dari <InlineMath math="m=\tfrac{1}{2}" />, <InlineMath math="b=a^{1/2}" />, dan dari <InlineMath math="{}^{b}\log c=4" />, <InlineMath math="c=b^4" />, yaitu <InlineMath math="c=a^2" />. Maka <InlineMath math="ab=a^{3/2}" /> dan <InlineMath math="bc=a^{5/2}" />, sehingga logaritmanya <InlineMath math="\tfrac{5/2}{3/2}=\tfrac{5}{3}" />.
+
+Contoh nyata: <InlineMath math="a=16" />, <InlineMath math="b=4" />, dan <InlineMath math="c=256" /> memenuhi semua syarat, dan **contoh itu cocok**, karena <InlineMath math="64^{5/3}=1024" />, tepat sama dengan <InlineMath math="bc" />.
 
 Gambar berikut menaruh setiap bilangan pada garis pangkat basis <InlineMath math="a" />. Logaritma basis <InlineMath math="ab" /> dari <InlineMath math="bc" /> adalah **perbandingan posisi <InlineMath math="bc" /> terhadap posisi <InlineMath math="ab" />**, yaitu <InlineMath math="\tfrac52" /> banding <InlineMath math="\tfrac32" />.
 
@@ -70,8 +96,17 @@ Gambar berikut menaruh setiap bilangan pada garis pangkat basis <InlineMath math
   }}
 />
 
-# Memeriksa pilihan lain
+Titik <InlineMath math="ab" /> berada tiga langkah setengah dari nol dan titik <InlineMath math="bc" /> lima langkah setengah, jadi pembagiannya **lima per tiga**. Kalau <InlineMath math="b" /> diletakkan di <InlineMath math="2" />, semua posisi bergeser dan hasilnya berubah.
 
-Pilihan <InlineMath math="\tfrac{10}{3}" /> memakai <InlineMath math="m=2" />, yaitu **lupa syarat <InlineMath math="b<a" />**. Pilihan <InlineMath math="3" /> melompati rantai basis dan memakai <InlineMath math="{}^{a}\log c=4" />. Pilihan <InlineMath math="\tfrac{5}{2}" /> berhenti di <InlineMath math="{}^{a}\log (bc)" /> tanpa mengganti basis. Pilihan <InlineMath math="5" /> membagi dengan <InlineMath math="{}^{a}\log b" /> saja, padahal penyebutnya <InlineMath math="{}^{a}\log (ab)" />.
+## Memeriksa pilihan lain
 
-Jadi, <InlineMath math="{}^{ab}\log (bc)=\tfrac{5}{3}" />.
+Setiap pilihan yang salah melewatkan satu dari empat langkah di atas.
+
+- Pilihan <InlineMath math="\tfrac{10}{3}" /> memakai <InlineMath math="m=2" />, yaitu **lupa syarat <InlineMath math="b<a" />**, sehingga pembilangnya <InlineMath math="10" /> dan penyebutnya <InlineMath math="3" />.
+- Pilihan <InlineMath math="3" /> melompati rantai basis dan memakai <InlineMath math="{}^{a}\log c=4" />, sehingga pembilangnya menjadi <InlineMath math="\tfrac92" />.
+- Pilihan <InlineMath math="\tfrac{5}{2}" /> berhenti di <InlineMath math="{}^{a}\log (bc)" /> tanpa mengganti basis.
+- Pilihan <InlineMath math="5" /> membagi dengan <InlineMath math="{}^{a}\log b" /> saja, padahal penyebutnya <InlineMath math="{}^{a}\log (ab)" />.
+
+# Jawaban
+
+**Nilai <InlineMath math="{}^{ab}\log (bc)" /> adalah <InlineMath math="\tfrac{5}{3}" />**.

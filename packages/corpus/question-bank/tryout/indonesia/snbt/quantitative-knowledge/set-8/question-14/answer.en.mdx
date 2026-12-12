@@ -1,8 +1,24 @@
+# Given
+
+The raw score <InlineMath math="x" /> is **the number of mistakes**, with mean <InlineMath math="20" /> and standard deviation <InlineMath math="4" /> over <InlineMath math="40" /> participants. The final score <InlineMath math="y=ax+b" /> must have mean <InlineMath math="60" /> and standard deviation <InlineMath math="10" />.
+
+One extra condition holds: **a participant with fewer mistakes must get a higher final score**.
+
+# Asked
+
+The final score of a participant whose raw score is <InlineMath math="26" />.
+
+# Solution
+
+> The standard deviation fixes only the size of the multiplier, not its sign. The sign has to come from the meaning of the problem, here from the fact that more mistakes mean a lower score.
+
 You need the final score for a raw score of <InlineMath math="26" />. Here's the plan: use the rules for how the mean and the standard deviation change to get the size of <InlineMath math="a" />, use the ordering condition to **decide the sign of <InlineMath math="a" />**, find <InlineMath math="b" /> from the mean, then compute the score.
 
-# How the mean and the standard deviation change
+## How the mean and the standard deviation change
 
-Every value goes through the same formula, so the mean goes through it too: <InlineMath math="\bar y=a\bar x+b" />. The standard deviation measures how far the values sit from their mean. Adding <InlineMath math="b" /> shifts every value by the same amount, so those distances don't change. Multiplying by <InlineMath math="a" /> stretches every distance to <InlineMath math="|a|" /> times as much, because a distance is never negative. So **the standard deviation only sees the absolute value of <InlineMath math="a" />**.
+Every value goes through the same formula, so the mean goes through it too: <InlineMath math="\bar y=a\bar x+b" />.
+
+The standard deviation measures how far the values sit from their mean. Adding <InlineMath math="b" /> shifts every value by the same amount, so those distances don't change. Multiplying by <InlineMath math="a" /> stretches every distance to <InlineMath math="|a|" /> times as much, because a distance is never negative. So **the standard deviation only sees the absolute value of <InlineMath math="a" />**.
 
 <BlockMath math="\begin{aligned}
 s_y&=|a|\,s_x\\
@@ -10,7 +26,7 @@ s_y&=|a|\,s_x\\
 |a|&=\tfrac52
 \end{aligned}" />
 
-# Fixing the sign and the constant
+## Fixing the sign and the constant
 
 A participant with fewer errors, meaning a smaller <InlineMath math="x" />, must get a bigger <InlineMath math="y" />. So <InlineMath math="y" /> goes down when <InlineMath math="x" /> goes up, and **the ordering condition forces <InlineMath math="a" /> to be negative**: <InlineMath math="a=-\tfrac52" />. Find <InlineMath math="b" /> from the mean, then compute the final score for <InlineMath math="x=26" />.
 
@@ -27,6 +43,8 @@ The chart below compares the two possible signs of <InlineMath math="a" />. Both
   valueLabel="Final score"
 />
 
+At <InlineMath math="x=26" /> the falling line sits below the level <InlineMath math="60" />, while the rising line sits above it. So the answer must be less than <InlineMath math="60" />, and the calculation below finds the exact value on the falling line.
+
 <BlockMath math="\begin{aligned}
 60&=-\tfrac52\cdot20+b\\
 b&=60+50=110\\
@@ -35,11 +53,13 @@ y&=-\tfrac52\cdot26+110=-65+110=45
 
 Check it another way. The raw score <InlineMath math="26" /> is <InlineMath math="6" /> above the mean, which is <InlineMath math="1.5" /> standard deviations. Because the direction is reversed, the final score sits <InlineMath math="1.5\cdot10=15" /> below <InlineMath math="60" />, which is <InlineMath math="45" />.
 
-# The wrong options
+## The wrong options
 
 - <InlineMath math="22.5" /> comes from using the ratio of variances <InlineMath math="\tfrac{100}{16}" /> as <InlineMath math="|a|" />: <InlineMath math="60-\tfrac{25}{4}\cdot6" />.
 - <InlineMath math="54" /> comes from reversing the direction without stretching the distance: <InlineMath math="60-6" />.
 - <InlineMath math="57.6" /> comes from turning the ratio upside down, <InlineMath math="|a|=\tfrac{4}{10}" />: <InlineMath math="60-0.4\cdot6" />.
 - <InlineMath math="75" /> comes from **taking <InlineMath math="a" /> positive**, which breaks the ordering condition: <InlineMath math="60+15" />.
 
-So the final score of a participant with a raw score of <InlineMath math="26" /> is <InlineMath math="45" />.
+# Answer
+
+**A participant with a raw score of <InlineMath math="26" /> gets a final score of <InlineMath math="45" />**.

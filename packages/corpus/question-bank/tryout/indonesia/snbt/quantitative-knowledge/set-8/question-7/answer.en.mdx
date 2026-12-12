@@ -1,6 +1,22 @@
+# Given
+
+Four lines in the coordinate plane bound **exactly one quadrilateral region**.
+
+<BlockMath math="x+y=12,\qquad x-4y=-3,\qquad 4x-y=3,\qquad x-4y=-18" />
+
+Two of them, <InlineMath math="x-4y=-3" /> and <InlineMath math="x-4y=-18" />, share the same left side, so **they are parallel**.
+
+# Asked
+
+The area of the quadrilateral region bounded by the four lines.
+
+# Solution
+
+> Five intersection points do not automatically make five corners. An intersection point is a corner only if it lies in the strip between the two parallel lines.
+
 You need the area of the quadrilateral bounded by four lines. Here's the plan: find every intersection point, spot the parallel pair, **decide which intersection points really are corners**, then compute the area with the coordinate formula.
 
-# Where the four lines meet
+## Where the four lines meet
 
 The lines <InlineMath math="x-4y=-3" /> and <InlineMath math="x-4y=-18" /> have the same left side but different right sides, so they're **parallel and never meet**. The other <InlineMath math="5" /> pairs do meet. Solve each pair by elimination.
 
@@ -14,7 +30,7 @@ x-4y=-18\ \text{and}\ x+y=12&\ \Longrightarrow\ (6,6)\\
 
 You can check each point by substituting it into both of its lines. For example, <InlineMath math="(6,6)" /> gives <InlineMath math="6-24=-18" /> and <InlineMath math="6+6=12" />.
 
-# Picking the right corners
+## Picking the right corners
 
 There are <InlineMath math="5" /> intersection points, but a quadrilateral has only <InlineMath math="4" /> corners. Work out <InlineMath math="x-4y" /> at each point to see where it sits relative to the two parallel lines.
 
@@ -58,9 +74,11 @@ The four lines below show both closed regions. The trapezoid between the two par
   }}
 />
 
-# The area from the coordinates
+Notice that the line <InlineMath math="x+y=12" /> and the steep line <InlineMath math="4x-y=3" /> keep going past the upper parallel line and meet at <InlineMath math="(3,9)" />. The piece above that parallel line is a separate triangle, so the corners of the trapezoid are only the four points that sit on the two parallel lines.
 
-The coordinate formula, often called the shoelace formula, gives the area of a polygon from its corners. The one condition is that **the corners are listed in order around the boundary**: <InlineMath math="(1,1)\to(9,3)\to(6,6)\to(2,5)" />.
+## The area from the coordinates
+
+The coordinate formula, often called the shoelace formula, gives the area of a polygon from its corners. The one condition is that **the corners are listed in order around the boundary**: <InlineMath math="(1,1)" />, <InlineMath math="(9,3)" />, <InlineMath math="(6,6)" />, then <InlineMath math="(2,5)" />.
 
 <BlockMath math="\begin{aligned}
 A&=\tfrac12\left|(1\cdot3-9\cdot1)+(9\cdot6-6\cdot3)+(6\cdot5-2\cdot6)+(2\cdot1-1\cdot5)\right|\\
@@ -68,13 +86,23 @@ A&=\tfrac12\left|(1\cdot3-9\cdot1)+(9\cdot6-6\cdot3)+(6\cdot5-2\cdot6)+(2\cdot1-
 &=\tfrac12\cdot45=22.5
 \end{aligned}" />
 
-Check it another way. The big triangle <InlineMath math="(1,1)" />, <InlineMath math="(9,3)" />, <InlineMath math="(3,9)" /> has area <InlineMath math="\tfrac12\left|8\cdot8-2\cdot2\right|=30" />. The small triangle <InlineMath math="(2,5)" />, <InlineMath math="(6,6)" />, <InlineMath math="(3,9)" /> has area <InlineMath math="\tfrac12\left|4\cdot4-1\cdot1\right|=7.5" />. Their difference is <InlineMath math="30-7.5=22.5" />, the same result.
+Check it another way: the area of the big triangle <InlineMath math="(1,1)" />, <InlineMath math="(9,3)" />, <InlineMath math="(3,9)" /> minus the area of the small triangle <InlineMath math="(2,5)" />, <InlineMath math="(6,6)" />, <InlineMath math="(3,9)" />.
 
-# The wrong options
+<BlockMath math="\begin{aligned}
+L_{\text{big}}&=\tfrac12\left|8\cdot8-2\cdot2\right|=30\\
+L_{\text{small}}&=\tfrac12\left|4\cdot4-1\cdot1\right|=7.5\\
+L&=30-7.5=22.5
+\end{aligned}" />
+
+This matches the shoelace result.
+
+## The wrong options
 
 - <InlineMath math="30" /> square units comes from using <InlineMath math="(3,9)" /> as a corner, so **the line <InlineMath math="x-4y=-18" /> is forgotten** and you get the big triangle.
 - <InlineMath math="37.5" /> square units comes from adding the small triangle instead of subtracting it: <InlineMath math="30+7.5" />.
 - <InlineMath math="45" /> square units comes from forgetting the factor <InlineMath math="\tfrac12" /> in the coordinate formula.
 - <InlineMath math="60" /> square units comes from the big triangle without the factor <InlineMath math="\tfrac12" />.
 
-So the area of the quadrilateral is <InlineMath math="22.5" /> square units.
+# Answer
+
+**The quadrilateral bounded by the four lines has an area of <InlineMath math="22.5" /> square units**.

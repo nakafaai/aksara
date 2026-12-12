@@ -1,6 +1,18 @@
+# Diketahui
+
+Robot berangkat dari <InlineMath math="O(0,0,0)" /> ke <InlineMath math="T(3,3,2)" />, dan setiap langkah **menaikkan tepat satu koordinat sebesar <InlineMath math="1" />**. Lintasannya **wajib melewati <InlineMath math="A(1,2,1)" />** dan **tidak boleh melewati <InlineMath math="B(0,1,1)" /> maupun <InlineMath math="C(2,3,1)" />**.
+
+# Ditanyakan
+
+Banyak lintasan berbeda dari <InlineMath math="O" /> ke <InlineMath math="T" /> yang memenuhi semua syarat itu.
+
+# Penyelesaian
+
+> Karena koordinat robot tidak pernah turun, titik <InlineMath math="B" /> yang lebih rendah dari <InlineMath math="A" /> hanya bisa muncul sebelum <InlineMath math="A" />, dan titik <InlineMath math="C" /> yang lebih tinggi hanya sesudahnya. Larangan itu tidak saling mengganggu.
+
 Setiap lintasan robot dari <InlineMath math="O" /> ke <InlineMath math="T" /> terdiri atas tepat <InlineMath math="3" /> langkah <InlineMath math="x" />, <InlineMath math="3" /> langkah <InlineMath math="y" />, dan <InlineMath math="2" /> langkah <InlineMath math="z" />, karena koordinat hanya bisa naik. Rencananya: potong lintasan di titik wajib <InlineMath math="A" />, cari tahu **titik terlarang mana yang mengganggu bagian mana**, buang lintasan terlarang di setiap bagian, lalu kalikan.
 
-# Menghitung lintasan sebagai susunan huruf
+## Menghitung lintasan sebagai susunan huruf
 
 Sebuah lintasan dari satu titik ke titik lain sama dengan sebuah susunan huruf. Misalnya, dari <InlineMath math="O" /> ke <InlineMath math="A(1,2,1)" /> robot butuh satu huruf <InlineMath math="x" />, dua huruf <InlineMath math="y" />, dan satu huruf <InlineMath math="z" />. Banyak lintasannya adalah **banyak susunan huruf dengan huruf yang berulang**.
 
@@ -11,14 +23,14 @@ A\to T&: \frac{4!}{2!\,1!\,1!}=12
 
 Dari <InlineMath math="A" /> ke <InlineMath math="T(3,3,2)" /> robot butuh dua <InlineMath math="x" />, satu <InlineMath math="y" />, dan satu <InlineMath math="z" />. Tanpa larangan, ada <InlineMath math="12\times12=144" /> lintasan melalui <InlineMath math="A" />.
 
-# Menempatkan titik terlarang
+## Menempatkan titik terlarang
 
 Kuncinya, **koordinat robot tidak pernah turun**. Jadi sebelum tiba di <InlineMath math="A" />, setiap koordinat robot paling besar sama dengan koordinat <InlineMath math="A" />, dan sesudah <InlineMath math="A" />, setiap koordinatnya paling kecil sama dengan koordinat <InlineMath math="A" />.
 
 - Titik <InlineMath math="B(0,1,1)" /> punya koordinat yang semuanya tidak lebih dari koordinat <InlineMath math="A" />, jadi <InlineMath math="B" /> hanya bisa dilewati sebelum <InlineMath math="A" />.
 - Titik <InlineMath math="C(2,3,1)" /> punya koordinat yang semuanya tidak kurang dari koordinat <InlineMath math="A" />, jadi <InlineMath math="C" /> hanya bisa dilewati sesudah <InlineMath math="A" />.
 
-# Membuang lintasan terlarang di setiap bagian
+## Membuang lintasan terlarang di setiap bagian
 
 Setiap bagian cukup dibersihkan dari satu titik terlarang saja, yaitu **lintasan yang melewati titik terlarang dikurangkan dari bagiannya sendiri**. Lintasan <InlineMath math="O\to A" /> yang melewati <InlineMath math="B" /> terdiri atas <InlineMath math="O\to B" /> (satu <InlineMath math="y" /> dan satu <InlineMath math="z" />) lalu <InlineMath math="B\to A" /> (satu <InlineMath math="x" /> dan satu <InlineMath math="y" />). Lintasan <InlineMath math="A\to T" /> yang melewati <InlineMath math="C" /> terdiri atas <InlineMath math="A\to C" /> (satu <InlineMath math="x" /> dan satu <InlineMath math="y" />) lalu <InlineMath math="C\to T" /> (satu <InlineMath math="x" /> dan satu <InlineMath math="z" />).
 
@@ -38,7 +50,9 @@ Diagram berikut memperlihatkan kedua bagian lintasan. Titik <InlineMath math="B"
     T --> R["8 x 8 = 64"]`}
 />
 
-# Menggabungkan kedua bagian
+Ikuti diagram dari kiri ke kanan. Setiap panah membawa satu angka <InlineMath math="8" /> yang sudah bersih dari titik terlarangnya, dan **kedua angka itu bertemu di kotak terakhir sebagai perkalian**, bukan penjumlahan.
+
+## Menggabungkan kedua bagian
 
 Setiap bagian pertama yang aman bisa dipasangkan dengan setiap bagian kedua yang aman, jadi pakai **aturan perkalian**.
 
@@ -50,4 +64,6 @@ Pemeriksaan dengan prinsip inklusi-eksklusi pada seluruh <InlineMath math="144" 
 
 Jika kamu lupa menambahkan kembali <InlineMath math="16" /> lintasan yang melewati <InlineMath math="B" /> dan <InlineMath math="C" /> sekaligus, kamu mendapat <InlineMath math="48" />, karena lintasan itu terbuang dua kali.
 
-Jadi, banyak lintasan berbeda yang dapat ditempuh robot adalah <InlineMath math="64" /> lintasan.
+# Jawaban
+
+**Robot dapat menempuh <InlineMath math="64" /> lintasan berbeda dari <InlineMath math="O" /> ke <InlineMath math="T" /> lewat <InlineMath math="A" /> tanpa menyentuh <InlineMath math="B" /> atau <InlineMath math="C" />**.

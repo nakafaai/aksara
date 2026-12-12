@@ -1,6 +1,21 @@
+# Gegeben
+
+Das Polynom <InlineMath math="P(x)" /> hat reelle Koeffizienten, und gefragt ist der Wert <InlineMath math="P(2)" />.
+
+- Aussage (1) **der Rest von <InlineMath math="P(x)" /> bei Division durch <InlineMath math="(x-1)(x-3)" /> ist <InlineMath math="2x+1" />**.
+- Aussage (2) **<InlineMath math="P(x)" /> hat den Grad <InlineMath math="2" />, und sein Graph ist symmetrisch zur Geraden <InlineMath math="x=1" />**.
+
+# Gesucht
+
+Welche Aussagen ausreichen, um den Wert <InlineMath math="P(2)" /> eindeutig zu bestimmen.
+
+# Lösung
+
+> Ein Divisionsrest legt das Polynom nur an den Nullstellen des Divisors fest, hier bei <InlineMath math="x=1" /> und <InlineMath math="x=3" />. Der Wert bei <InlineMath math="x=2" /> steht erst fest, wenn auch die Form des Polynoms eingeschränkt ist.
+
 Eine Aussage reicht, wenn **jedes Polynom, das sie erfüllt, denselben Wert <InlineMath math="P(2)" /> liefert**. Der Plan: Übersetze jede Aussage in eine allgemeine Form von <InlineMath math="P(x)" />, such zwei Beispiele mit verschiedenen Werten von <InlineMath math="P(2)" />, wenn eine Aussage nicht reicht, und kombiniere dann beide.
 
-# Aussage eins allein
+## Aussage eins allein
 
 Eine Polynomdivision lässt sich immer als Divisor mal Quotient plus Rest schreiben.
 
@@ -9,20 +24,24 @@ Eine Polynomdivision lässt sich immer als Divisor mal Quotient plus Rest schrei
 Setz <InlineMath math="x=1" /> und <InlineMath math="x=3" /> ein, weil der erste Teil dort null ist. Du bekommst <InlineMath math="P(1)=3" /> und <InlineMath math="P(3)=7" />. Aber <InlineMath math="x=2" /> **ist keine Nullstelle des Divisors**, also hängt <InlineMath math="P(2)=-H(2)+5" /> noch von <InlineMath math="H" /> ab.
 
 - Für <InlineMath math="H(x)=0" /> ist <InlineMath math="P(x)=2x+1" /> und <InlineMath math="P(2)=5" />.
-- Für <InlineMath math="H(x)=1" /> ist <InlineMath math="P(x)=x^2-2x+4" /> und <InlineMath math="P(2)=4" />.
+- Für <InlineMath math="H(x)=1" /> wird <InlineMath math="P(x)" /> zu <InlineMath math="x^2-2x+4" />, und es gilt <InlineMath math="P(2)=4" />.
 
 Zwei verschiedene Antworten, also reicht Aussage (1) allein nicht.
 
-# Aussage zwei allein
+## Aussage zwei allein
 
-Eine Parabel, die zur Geraden <InlineMath math="x=1" /> symmetrisch ist, hat ihren Scheitel bei <InlineMath math="x=1" />, sie hat also die Form <InlineMath math="P(x)=a(x-1)^2+c" /> mit <InlineMath math="a\ne 0" />. Damit ist <InlineMath math="P(2)=a+c" />, und **die Werte von <InlineMath math="a" /> und <InlineMath math="c" /> sind noch unbekannt**.
+Eine Parabel, die zur Geraden <InlineMath math="x=1" /> symmetrisch ist, hat ihren Scheitel bei <InlineMath math="x=1" />, sie hat also die folgende Form.
+
+<BlockMath math="P(x)=a(x-1)^2+c,\qquad a\ne 0" />
+
+Damit ist <InlineMath math="P(2)=a+c" />, und **die Werte von <InlineMath math="a" /> und <InlineMath math="c" /> sind noch unbekannt**.
 
 - Für <InlineMath math="a=1" /> und <InlineMath math="c=0" /> ist <InlineMath math="P(2)=1" />.
 - Für <InlineMath math="a=1" /> und <InlineMath math="c=1" /> ist <InlineMath math="P(2)=2" />.
 
 Zwei verschiedene Antworten, also reicht auch Aussage (2) allein nicht.
 
-# Beide Aussagen zusammen
+## Beide Aussagen zusammen
 
 Nimm die Form aus Aussage (2) und setz die beiden Werte aus Aussage (1) ein. **Zwei Bedingungen reichen für zwei Unbekannte**, nämlich <InlineMath math="a" /> und <InlineMath math="c" />.
 
@@ -32,7 +51,9 @@ P(3) &= 4a+c=7 &&\Longrightarrow\; a=1 \\
 P(2) &= a+c=1+3=4
 \end{aligned}" />
 
-Das Polynom ist also sicher <InlineMath math="P(x)=(x-1)^2+3=x^2-2x+4" />, und <InlineMath math="P(2)=4" />.
+Das Polynom ist also sicher das folgende, und <InlineMath math="P(2)=4" />.
+
+<BlockMath math="P(x)=(x-1)^2+3=x^2-2x+4" />
 
 Der Graph zeigt, warum Aussage (1) nicht reicht und warum beide zusammen reichen. Beide Kurven gehen durch <InlineMath math="(1,3)" /> und <InlineMath math="(3,7)" />, unterscheiden sich aber bei <InlineMath math="x=2" />. **Nur die Parabel ist symmetrisch zur Geraden <InlineMath math="x=1" />**, also wählt Aussage (2) sie aus.
 
@@ -68,11 +89,20 @@ Der Graph zeigt, warum Aussage (1) nicht reicht und warum beide zusammen reichen
   }}
 />
 
-# Probe
+Der Abstand zwischen dem Punkt <InlineMath math="5" /> und dem Punkt <InlineMath math="4" /> auf der Senkrechten <InlineMath math="x=2" /> beweist, dass Aussage (1) allein <InlineMath math="P(2)" /> offenlässt. Sobald die Symmetrie dazukommt, bleibt nur die Kurve mit dem Scheitel bei <InlineMath math="x=1" />, und der Punkt <InlineMath math="4" /> wird zur einzigen Antwort.
 
-Teile <InlineMath math="x^2-2x+4" /> durch <InlineMath math="(x-1)(x-3)=x^2-4x+3" />. Der Quotient ist <InlineMath math="1" />, der Rest <InlineMath math="(x^2-2x+4)-(x^2-4x+3)=2x+1" />, wie Aussage (1) verlangt. Der Graph hat seinen Scheitel bei <InlineMath math="x=1" />, wie Aussage (2) verlangt. **Dieses Polynom erfüllt also beide Bedingungen**.
+## Probe
 
-# Die falschen Antworten
+Teile <InlineMath math="x^2-2x+4" /> durch <InlineMath math="(x-1)(x-3)" />. Der Quotient ist <InlineMath math="1" />, und den Rest erhältst du so.
+
+<BlockMath math="\begin{aligned}
+(x-1)(x-3) &= x^2-4x+3 \\
+(x^2-2x+4)-1\cdot(x^2-4x+3) &= 2x+1
+\end{aligned}" />
+
+Dieser Rest passt zu Aussage (1). Der Graph hat seinen Scheitel bei <InlineMath math="x=1" />, wie Aussage (2) verlangt. **Dieses Polynom erfüllt also beide Bedingungen**.
+
+## Die falschen Antworten
 
 Jede andere Antwort entsteht aus **einer unzulässigen Abkürzung** oder aus zu wenig gezählten Bedingungen.
 
@@ -81,4 +111,6 @@ Jede andere Antwort entsteht aus **einer unzulässigen Abkürzung** oder aus zu 
 - Die Antwort „jede allein reicht“ verbindet beide Fehler.
 - Die Antwort „reichen nicht“ übersieht, dass Grad <InlineMath math="2" /> und Symmetrie nur zwei Unbekannte übrig lassen und Aussage (1) genau zwei Bedingungen liefert.
 
-Beide Aussagen zusammen reichen also, mit <InlineMath math="P(2)=4" />, während keine Aussage allein reicht.
+# Antwort
+
+**Beide Aussagen zusammen reichen und liefern <InlineMath math="P(2)=4" />, aber weder Aussage (1) allein noch Aussage (2) allein reicht**.

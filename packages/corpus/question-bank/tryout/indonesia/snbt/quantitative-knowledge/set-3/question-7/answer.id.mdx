@@ -1,8 +1,24 @@
+# Diketahui
+
+Sudut <InlineMath math="XAY" /> besarnya **<InlineMath math="12^\circ" />**. Titik <InlineMath math="P_1" /> ada di sinar <InlineMath math="AY" /> dengan <InlineMath math="AP_1=1" /> satuan, lalu titik <InlineMath math="P_2" />, <InlineMath math="P_3" />, dan seterusnya dibuat bergantian di sinar <InlineMath math="AX" /> dan <InlineMath math="AY" />.
+
+Setiap ruas <InlineMath math="P_kP_{k+1}" /> juga **panjangnya <InlineMath math="1" /> satuan**, dan setiap titik baru **harus lebih jauh dari <InlineMath math="A" />** daripada titik sebelumnya di sinar yang sama. Proses berhenti ketika titik baru tidak dapat dibuat lagi.
+
+# Ditanyakan
+
+Banyak ruas garis sepanjang <InlineMath math="1" /> satuan yang dapat dibuat, termasuk <InlineMath math="AP_1" />.
+
+# Penyelesaian
+
+> Sudut alas segitiga sama kaki di sepanjang zigzag bertambah <InlineMath math="12^\circ" /> setiap langkah, dan zigzag terhenti tepat sebelum sudut alas itu mencapai <InlineMath math="90^\circ" />.
+
 Setiap ruas baru membentuk segitiga sama kaki dengan ruas sebelumnya. Rencananya: cari pola sudut alas segitiga-segitiga itu, tentukan **kapan titik baru tidak dapat dibuat lagi**, lalu hitung ruasnya.
 
-# Pola sudut alas
+## Pola sudut alas
 
-Segitiga <InlineMath math="AP_1P_2" /> sama kaki karena <InlineMath math="AP_1=P_1P_2" />, dengan puncak <InlineMath math="P_1" />. Jadi kedua sudut alasnya <InlineMath math="12^\circ" />. Segitiga berikutnya, <InlineMath math="P_1P_2P_3" />, berpuncak di <InlineMath math="P_2" />, dan sudut alasnya di <InlineMath math="P_1" /> adalah sudut luar segitiga <InlineMath math="AP_1P_2" />. Aturannya: **sudut luar segitiga sama dengan jumlah dua sudut dalam yang tidak bersisian dengannya**.
+Segitiga <InlineMath math="AP_1P_2" /> sama kaki karena <InlineMath math="AP_1=P_1P_2" />, dengan puncak <InlineMath math="P_1" />. Jadi kedua sudut alasnya <InlineMath math="12^\circ" />.
+
+Segitiga berikutnya, <InlineMath math="P_1P_2P_3" />, berpuncak di <InlineMath math="P_2" />, dan sudut alasnya di <InlineMath math="P_1" /> adalah sudut luar segitiga <InlineMath math="AP_1P_2" />. Aturannya: **sudut luar segitiga sama dengan jumlah dua sudut dalam yang tidak bersisian dengannya**.
 
 <BlockMath math="\begin{aligned}
 \text{sudut alas segitiga } P_1P_2P_3&=12^\circ+12^\circ=24^\circ\\
@@ -11,9 +27,11 @@ Segitiga <InlineMath math="AP_1P_2" /> sama kaki karena <InlineMath math="AP_1=P
 
 Baris kedua memakai segitiga <InlineMath math="AP_2P_3" />, yang sudutnya di <InlineMath math="A" /> adalah <InlineMath math="12^\circ" /> dan di <InlineMath math="P_3" /> adalah <InlineMath math="24^\circ" />. Setiap langkah menambah <InlineMath math="12^\circ" />, jadi segitiga ke-<InlineMath math="k" />, yang berpuncak di <InlineMath math="P_k" />, mempunyai sudut alas <InlineMath math="12k^\circ" />.
 
-# Kapan titik baru masih bisa dibuat
+## Kapan titik baru masih bisa dibuat
 
-Titik baru adalah titik kedua tempat lingkaran berpusat di puncak dengan jari-jari <InlineMath math="1" /> memotong sinar. Titik itu lebih jauh dari <InlineMath math="A" /> daripada titik lama hanya jika **sudut alas segitiganya lancip**. Kalau sudut alasnya <InlineMath math="90^\circ" /> atau lebih, titik potong kedua jatuh di titik lama atau lebih dekat ke <InlineMath math="A" />. Hal yang sama terlihat dari jumlah sudut: dua sudut alas yang masing-masing <InlineMath math="90^\circ" /> atau lebih sudah tidak muat dalam <InlineMath math="180^\circ" />.
+Titik baru adalah titik kedua tempat lingkaran berpusat di puncak dengan jari-jari <InlineMath math="1" /> memotong sinar. Titik itu lebih jauh dari <InlineMath math="A" /> daripada titik lama hanya jika **sudut alas segitiganya lancip**. Kalau sudut alasnya <InlineMath math="90^\circ" /> atau lebih, titik potong kedua jatuh di titik lama atau lebih dekat ke <InlineMath math="A" />.
+
+Hal yang sama terlihat dari jumlah sudut: dua sudut alas yang masing-masing <InlineMath math="90^\circ" /> atau lebih sudah tidak muat dalam <InlineMath math="180^\circ" />.
 
 <BlockMath math="\begin{aligned}
 12k&<90\\
@@ -21,7 +39,11 @@ k&<7{,}5\\
 k&\le 7
 \end{aligned}" />
 
-Segitiga ketujuh bersudut alas <InlineMath math="84^\circ" /> dan sudut puncaknya <InlineMath math="180^\circ-2\cdot 84^\circ=12^\circ" />, jadi masih ada. Segitiga kedelapan memerlukan sudut alas <InlineMath math="96^\circ" />, jadi tidak mungkin.
+Segitiga ketujuh bersudut alas <InlineMath math="84^\circ" />, jadi sudut puncaknya masih positif dan segitiga itu ada.
+
+<BlockMath math="180^\circ-2\cdot 84^\circ=12^\circ" />
+
+Segitiga kedelapan memerlukan sudut alas <InlineMath math="96^\circ" />, jadi tidak mungkin.
 
 Gambar berikut menggambar semua ruas dengan ukuran sebenarnya. Setiap ruas baru **makin tegak terhadap sinar tempatnya berpijak**. Ruas terakhir, <InlineMath math="P_7P_8" />, sudah hampir tegak lurus terhadap <InlineMath math="AX" />, karena sudut alasnya <InlineMath math="84^\circ" />, sehingga tidak ada ruang untuk segitiga kedelapan.
 
@@ -64,12 +86,21 @@ Gambar berikut menggambar semua ruas dengan ukuran sebenarnya. Setiap ruas baru 
   }}
 />
 
-# Menghitung ruas garis
+Perhatikan titik balik zigzag di sinar <InlineMath math="AX" />. Jaraknya ke <InlineMath math="A" /> terus bertambah, tetapi tambahannya makin kecil karena ruas makin tegak. Setelah <InlineMath math="P_8" />, ruas berikutnya harus miring ke belakang, sehingga **tidak ada titik baru yang lebih jauh**.
+
+## Menghitung ruas garis
 
 Ruas pertama <InlineMath math="AP_1" /> tidak membentuk segitiga baru. Setelah itu, **setiap segitiga menambah tepat satu ruas**, yaitu <InlineMath math="P_1P_2" /> sampai <InlineMath math="P_7P_8" />. Banyak ruasnya <InlineMath math="1+7=8" />.
 
-# Memeriksa pilihan lain
+## Memeriksa pilihan lain
 
-Pilihan <InlineMath math="7" /> hanya menghitung segitiganya dan **lupa ruas pertama** <InlineMath math="AP_1" />. Pilihan <InlineMath math="9" /> menghitung titik <InlineMath math="A,P_1,\ldots,P_8" />, bukan ruas garis. Pilihan <InlineMath math="15" /> hanya mensyaratkan sudut alas kurang dari <InlineMath math="180^\circ" />, sehingga <InlineMath math="12k<180" /> memberi <InlineMath math="14" /> segitiga. Pilihan <InlineMath math="4" /> menganggap sudut alasnya berlipat dua, yaitu <InlineMath math="12^\circ" />, <InlineMath math="24^\circ" />, <InlineMath math="48^\circ" />, lalu <InlineMath math="96^\circ" />, padahal setiap langkah hanya menambah <InlineMath math="12^\circ" />.
+Pilihan yang salah muncul dari salah hitung di ujung zigzag atau dari pola sudut yang keliru.
 
-Jadi, ada <InlineMath math="8" /> ruas garis sepanjang <InlineMath math="1\text{ satuan}" /> yang dapat dibuat.
+- Pilihan <InlineMath math="7" /> hanya menghitung segitiganya dan **lupa ruas pertama** <InlineMath math="AP_1" />.
+- Pilihan <InlineMath math="9" /> menghitung titik <InlineMath math="A,P_1,\ldots,P_8" />, bukan ruas garis.
+- Pilihan <InlineMath math="15" /> hanya mensyaratkan sudut alas kurang dari <InlineMath math="180^\circ" />, sehingga <InlineMath math="12k<180" /> memberi <InlineMath math="14" /> segitiga dan <InlineMath math="15" /> ruas.
+- Pilihan <InlineMath math="4" /> menganggap sudut alasnya berlipat dua, yaitu <InlineMath math="12^\circ" />, <InlineMath math="24^\circ" />, <InlineMath math="48^\circ" />, lalu <InlineMath math="96^\circ" />, padahal setiap langkah hanya menambah <InlineMath math="12^\circ" />.
+
+# Jawaban
+
+**Ada <InlineMath math="8" /> ruas garis sepanjang <InlineMath math="1" /> satuan, yaitu <InlineMath math="AP_1" /> ditambah tujuh ruas dari <InlineMath math="P_1P_2" /> sampai <InlineMath math="P_7P_8" />**.

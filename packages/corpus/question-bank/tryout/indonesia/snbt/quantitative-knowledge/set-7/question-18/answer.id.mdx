@@ -1,13 +1,27 @@
-Ada dua syarat yang saling memengaruhi. Angka ribuan dibatasi oleh <InlineMath math="3{.}400" />, dan angka satuan harus genap serta belum dipakai di tempat lain. Rencananya: bagi kasus menurut angka ribuan (dan angka ratusan jika ribuannya <InlineMath math="3" />), lalu **isi tempat yang paling dibatasi lebih dulu**, yaitu angka satuan, baru sisanya.
+# Diketahui
 
-# Angka ribuan tiga
+Bilangan empat angka disusun dari angka <InlineMath math="0, 1, 2, 3, 4, 5" /> **tanpa pengulangan**. Bilangan itu harus **genap** dan **lebih besar dari <InlineMath math="3{.}400" />**, dan angka ribuannya tentu tidak boleh <InlineMath math="0" />.
+
+# Ditanyakan
+
+Banyak bilangan empat angka yang memenuhi ketiga syarat itu.
+
+# Penyelesaian
+
+> Banyak pilihan untuk angka satuan bergantung pada angka genap mana yang sudah dipakai di depan. Jika angka <InlineMath math="4" /> sudah duduk di ribuan atau ratusan, angka genap untuk satuan tinggal dua.
+
+Ada dua syarat yang saling memengaruhi. Angka ribuan dibatasi oleh <InlineMath math="3{.}400" />, dan angka satuan harus genap serta belum dipakai di tempat lain.
+
+Rencananya: bagi kasus menurut angka ribuan (dan angka ratusan jika ribuannya <InlineMath math="3" />), lalu **isi tempat yang paling dibatasi lebih dulu**, yaitu angka satuan, baru sisanya.
+
+## Angka ribuan tiga
 
 Bilangan berawalan <InlineMath math="3" /> harus lebih dari <InlineMath math="3{.}400" />, jadi **angka ratusannya harus <InlineMath math="4" /> atau <InlineMath math="5" />**. Semua bilangan berawalan <InlineMath math="34" /> sudah lebih dari <InlineMath math="3{.}400" />, karena <InlineMath math="3{.}400" /> sendiri memakai angka <InlineMath math="0" /> dua kali.
 
 - Berawalan <InlineMath math="34" />: angka satuan genap yang belum dipakai hanya <InlineMath math="0" /> atau <InlineMath math="2" />, jadi ada <InlineMath math="2" /> pilihan. Angka puluhan dipilih dari <InlineMath math="3" /> angka sisa. Banyaknya <InlineMath math="2\times3=6" />.
 - Berawalan <InlineMath math="35" />: angka satuan bisa <InlineMath math="0" />, <InlineMath math="2" />, atau <InlineMath math="4" />, jadi ada <InlineMath math="3" /> pilihan. Angka puluhan dipilih dari <InlineMath math="3" /> angka sisa. Banyaknya <InlineMath math="3\times3=9" />.
 
-# Angka ribuan empat atau lima
+## Angka ribuan empat atau lima
 
 Jika angka ribuannya <InlineMath math="4" />, angka <InlineMath math="4" /> sudah terpakai, jadi **angka satuan genap tinggal <InlineMath math="0" /> atau <InlineMath math="2" />**. Jika angka ribuannya <InlineMath math="5" />, angka satuan bisa <InlineMath math="0" />, <InlineMath math="2" />, atau <InlineMath math="4" />. Dalam kedua kasus, angka ratusan dan puluhan diisi berurutan dari <InlineMath math="4" /> angka sisa, yaitu <InlineMath math="4\times3=12" /> cara.
 
@@ -28,17 +42,25 @@ Grafik berikut membandingkan keempat kasus. Kasus yang angka ribuannya <InlineMa
   valueLabel="Banyak bilangan"
 />
 
-# Memeriksa dengan komplemen
+Batang awalan <InlineMath math="34" /> dan ribuan <InlineMath math="4" /> sama-sama memakai angka <InlineMath math="4" />, jadi tingginya hanya dua pertiga dari batang pasangannya. **Keempat batang dijumlahkan menjadi <InlineMath math="75" />**, karena kasus-kasus itu tidak saling tumpang tindih.
+
+<BlockMath math="6+9+24+36=75" />
+
+## Memeriksa dengan komplemen
 
 Jalan kedua: hitung dulu semua bilangan genap yang lebih dari <InlineMath math="3{.}000" />, lalu **buang yang berada di bawah batas**, yaitu yang berada di antara <InlineMath math="3{.}000" /> dan <InlineMath math="3{.}400" />. Bilangan berawalan <InlineMath math="3" /> punya <InlineMath math="3" /> pilihan satuan dan <InlineMath math="4\times3=12" /> cara mengisi tengah, jadi ada <InlineMath math="36" />. Ditambah <InlineMath math="24+36" />, totalnya <InlineMath math="96" />.
 
-Yang dibuang adalah bilangan berawalan <InlineMath math="30" />, <InlineMath math="31" />, dan <InlineMath math="32" />. Berawalan <InlineMath math="30" /> ada <InlineMath math="2\times3=6" /> (satuan <InlineMath math="2" /> atau <InlineMath math="4" />), berawalan <InlineMath math="31" /> ada <InlineMath math="3\times3=9" />, dan berawalan <InlineMath math="32" /> ada <InlineMath math="2\times3=6" /> (satuan <InlineMath math="0" /> atau <InlineMath math="4" />). Hasilnya <InlineMath math="96-(6+9+6)=75" />, sama.
+Yang dibuang adalah bilangan berawalan <InlineMath math="30" />, <InlineMath math="31" />, dan <InlineMath math="32" />. Berawalan <InlineMath math="30" /> ada <InlineMath math="2\times3=6" /> (satuan <InlineMath math="2" /> atau <InlineMath math="4" />), berawalan <InlineMath math="31" /> ada <InlineMath math="3\times3=9" />, dan berawalan <InlineMath math="32" /> ada <InlineMath math="2\times3=6" /> (satuan <InlineMath math="0" /> atau <InlineMath math="4" />). Hasilnya <InlineMath math="75" />, sama.
 
-# Pilihan yang keliru
+<BlockMath math="96-(6+9+6)=75" />
+
+## Pilihan yang keliru
 
 - <InlineMath math="69" /> muncul jika bilangan berawalan <InlineMath math="34" /> ikut dibuang, seolah-olah angka ratusan harus lebih dari <InlineMath math="4" />.
 - <InlineMath math="90" /> muncul jika angka satuan selalu diberi <InlineMath math="3" /> pilihan, **lupa bahwa angka <InlineMath math="4" /> mungkin sudah terpakai**.
 - <InlineMath math="96" /> menghitung semua bilangan genap yang lebih dari <InlineMath math="3{.}000" />, bukan <InlineMath math="3{.}400" />.
 - <InlineMath math="108" /> menggabungkan kedua kesalahan itu, yaitu <InlineMath math="3\times3\times4\times3" />.
 
-Jadi, banyak bilangan genap yang dapat disusun dan lebih besar dari <InlineMath math="3{.}400" /> adalah <InlineMath math="75" />.
+# Jawaban
+
+**Ada <InlineMath math="75" /> bilangan genap empat angka tanpa angka berulang yang lebih besar dari <InlineMath math="3{.}400" />**.

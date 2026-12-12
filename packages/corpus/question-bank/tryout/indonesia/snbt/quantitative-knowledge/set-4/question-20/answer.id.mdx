@@ -1,14 +1,32 @@
+# Diketahui
+
+Bilangan yang dihitung adalah **bilangan asli tiga angka** yang **jumlah angka-angkanya <InlineMath math="15" />**.
+
+Syarat kedua, **angka ratusan lebih besar daripada angka satuan**. Contohnya <InlineMath math="942" /> memenuhi, sedangkan <InlineMath math="249" /> tidak. Jawabannya berupa bilangan bulat.
+
+# Ditanyakan
+
+Banyak bilangan tiga angka yang memenuhi kedua syarat itu.
+
+# Penyelesaian
+
+> Pertukaran angka ratusan dan satuan hanya membagi rata jika kedua kelompok dihitung dari kumpulan yang sama. Karena itu izinkan dulu angka ratusan nol, lalu bagi dua.
+
 Kamu menghitung bilangan tiga angka dengan dua syarat: jumlah angkanya <InlineMath math="15" />, dan angka ratusan lebih besar dari angka satuan. Rencananya: hitung semua susunan angka yang jumlahnya <InlineMath math="15" />, lalu pakai **pertukaran angka ratusan dan satuan** untuk membagi hasilnya menjadi dua kelompok yang sama besar.
 
-# Semua susunan angka berjumlah lima belas
+## Semua susunan angka berjumlah lima belas
 
-Tulis angka ratusan, puluhan, dan satuan sebagai <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" />. Untuk sementara, izinkan <InlineMath math="a=0" />, jadi setiap angka boleh <InlineMath math="0" /> sampai <InlineMath math="9" />. Tanpa batas atas, banyak penyelesaian <InlineMath math="a+b+c=15" /> dengan bilangan cacah adalah <InlineMath math="\binom{17}{2}" /> (cara bintang dan sekat). Lalu **buang susunan yang memuat angka <InlineMath math="10" /> atau lebih**, karena itu bukan angka.
+Tulis angka ratusan, puluhan, dan satuan sebagai <InlineMath math="a" />, <InlineMath math="b" />, <InlineMath math="c" />. Untuk sementara, izinkan <InlineMath math="a=0" />, jadi setiap angka boleh <InlineMath math="0" /> sampai <InlineMath math="9" />. Ketiga angka itu harus memenuhi persamaan berikut.
+
+<BlockMath math="a+b+c=15" />
+
+Tanpa batas atas, banyak penyelesaian bilangan cacah persamaan itu adalah <InlineMath math="\binom{17}{2}" /> (cara bintang dan sekat). Lalu **buang susunan yang memuat angka <InlineMath math="10" /> atau lebih**, karena itu bukan angka.
 
 Jika <InlineMath math="a\ge10" />, tulis <InlineMath math="a=10+a'" />, sehingga <InlineMath math="a'+b+c=5" /> dengan <InlineMath math="\binom{7}{2}=21" /> penyelesaian. Hal yang sama berlaku untuk <InlineMath math="b" /> dan <InlineMath math="c" />. Dua angka tidak mungkin sama-sama paling sedikit <InlineMath math="10" />, karena jumlahnya hanya <InlineMath math="15" />.
 
 <BlockMath math="\binom{17}{2}-3\binom{7}{2}=136-63=73" />
 
-# Memakai pertukaran ratusan dan satuan
+## Memakai pertukaran ratusan dan satuan
 
 Menukar <InlineMath math="a" /> dan <InlineMath math="c" /> tidak mengubah jumlah angka. Pertukaran ini memasangkan setiap susunan dengan <InlineMath math="a>c" /> dengan tepat satu susunan dengan <InlineMath math="a<c" />, jadi **kedua kelompok itu sama banyak**. Yang tidak punya pasangan hanyalah susunan dengan <InlineMath math="a=c" />.
 
@@ -27,20 +45,26 @@ Grafik berikut membagi <InlineMath math="73" /> susunan angka menjadi tiga kelom
   valueLabel="Banyak susunan"
 />
 
+Batang kiri setinggi <InlineMath math="34" /> adalah kelompok yang diminta soal. **Batang tengah tidak ikut dibagi dua**, karena kelima susunannya tidak punya pasangan, jadi batang itu dikurangkan dulu sebelum <InlineMath math="68" /> susunan sisanya dibelah rata.
+
 Syarat <InlineMath math="a>c\ge0" /> otomatis membuat <InlineMath math="a\ge1" />, jadi semua susunan ini memang bilangan tiga angka.
 
-# Pemeriksaan dengan cara lain
+## Pemeriksaan dengan cara lain
 
-Hitung **langsung menurut angka satuan** <InlineMath math="c" />. Untuk setiap <InlineMath math="c" />, pilih <InlineMath math="a>c" /> dengan <InlineMath math="b=15-a-c" /> di antara <InlineMath math="0" /> dan <InlineMath math="9" />.
+Hitung **langsung menurut angka satuan** <InlineMath math="c" />. Untuk setiap <InlineMath math="c" />, pilih <InlineMath math="a>c" /> sehingga sisa untuk angka puluhan, <InlineMath math="b" />, berada di antara <InlineMath math="0" /> dan <InlineMath math="9" />.
 
 | <InlineMath math="c" /> | <InlineMath math="0" /> | <InlineMath math="1" /> | <InlineMath math="2" /> | <InlineMath math="3" /> | <InlineMath math="4" /> | <InlineMath math="5" /> | <InlineMath math="6" /> | <InlineMath math="7" /> | <InlineMath math="8" /> |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Banyak <InlineMath math="a" /> | <InlineMath math="4" /> | <InlineMath math="5" /> | <InlineMath math="6" /> | <InlineMath math="6" /> | <InlineMath math="5" /> | <InlineMath math="4" /> | <InlineMath math="3" /> | <InlineMath math="1" /> | <InlineMath math="0" /> |
 
-Jumlahnya <InlineMath math="4+5+6+6+5+4+3+1=34" />, sama dengan hasil tadi.
+Jumlah baris kedua tabel itu sama dengan hasil tadi.
 
-# Jebakan yang perlu dihindari
+<BlockMath math="4+5+6+6+5+4+3+1=34" />
 
-**Kesalahan yang paling licin** adalah mulai dari <InlineMath math="69" /> bilangan tiga angka berjumlah angka <InlineMath math="15" />, lalu menghitung <InlineMath math="\frac{69-5}{2}=32" />. Cara itu keliru, karena <InlineMath math="4" /> susunan dengan <InlineMath math="a=0" /> sudah dibuang dari kelompok <InlineMath math="a<c" /> saja, sehingga kedua kelompok tidak lagi sama banyak. Kesalahan lain adalah lupa membuang angka <InlineMath math="10" /> atau lebih, sehingga mulai dari <InlineMath math="136" />.
+## Jebakan yang perlu dihindari
 
-Jadi, banyak bilangan tiga angka yang memenuhi kedua syarat adalah <InlineMath math="34" />.
+**Kesalahan yang paling licin** adalah mulai dari <InlineMath math="69" /> bilangan tiga angka berjumlah angka <InlineMath math="15" />, lalu menghitung <InlineMath math="\tfrac{69-5}{2}=32" />. Cara itu keliru, karena <InlineMath math="4" /> susunan dengan <InlineMath math="a=0" /> sudah dibuang dari kelompok <InlineMath math="a<c" /> saja, sehingga kedua kelompok tidak lagi sama banyak. Kesalahan lain adalah lupa membuang angka <InlineMath math="10" /> atau lebih, sehingga mulai dari <InlineMath math="136" />.
+
+# Jawaban
+
+**Ada <InlineMath math="34" /> bilangan tiga angka yang jumlah angkanya <InlineMath math="15" /> dan angka ratusannya lebih besar daripada angka satuannya**.

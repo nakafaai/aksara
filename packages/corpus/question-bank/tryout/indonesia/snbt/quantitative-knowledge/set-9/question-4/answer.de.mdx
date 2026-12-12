@@ -1,21 +1,38 @@
+# Gegeben
+
+Die ganze Zahl <InlineMath math="N=\left(10^{20}-9\right)^2" /> wird vollständig im Zehnersystem ausgeschrieben. Sie **hat <InlineMath math="40" /> Ziffern**.
+
+# Gesucht
+
+Die Summe aller Ziffern in der Dezimaldarstellung von <InlineMath math="N" />.
+
+# Lösung
+
+> Das Glied <InlineMath math="-18\cdot10^{20}" /> erzeugt die Kette der Neunen, und <InlineMath math="81" /> landet genau auf den letzten beiden Nullen, ganz ohne Übertrag.
+
 Die Zahl <InlineMath math="N" /> hat Dutzende Ziffern, also kannst du sie nicht direkt ausrechnen. Der Plan: Multipliziere das Quadrat aus, schreib jeden Teil als Ziffernfolge und setz die Teile zusammen. Achte dabei darauf, **ob zwischen den Ziffern geborgt oder übertragen wird**.
 
-# Das Quadrat ausmultiplizieren
+## Das Quadrat ausmultiplizieren
 
-Verwende <InlineMath math="(a-b)^2=a^2-2ab+b^2" /> mit <InlineMath math="a=10^{20}" /> und <InlineMath math="b=9" />. **Das mittlere Glied <InlineMath math="-2ab" /> darf nicht fehlen**, denn das Quadrat einer Differenz ist nicht die Differenz der Quadrate.
+Verwende das Quadrat einer Differenz mit <InlineMath math="a=10^{20}" /> und <InlineMath math="b=9" />. **Das mittlere Glied <InlineMath math="-2ab" /> darf nicht fehlen**, denn das Quadrat einer Differenz ist nicht die Differenz der Quadrate.
 
 <BlockMath math="\begin{aligned}
+(a-b)^2&=a^2-2ab+b^2\\
 N&=\left(10^{20}\right)^2-2\cdot9\cdot10^{20}+9^2\\
 &=10^{40}-18\cdot10^{20}+81
 \end{aligned}" />
 
-# Die ersten beiden Glieder schreiben
+## Die ersten beiden Glieder schreiben
 
-Klammere <InlineMath math="10^{20}" /> aus den ersten beiden Gliedern aus: <InlineMath math="10^{40}-18\cdot10^{20}=10^{20}\left(10^{20}-18\right)" />. Die Zahl <InlineMath math="10^{20}" /> ist eine <InlineMath math="1" /> mit <InlineMath math="20" /> Nullen dahinter. Ziehst du <InlineMath math="18" /> ab, entsteht eine Zahl mit <InlineMath math="20" /> Ziffern: **<InlineMath math="18" /> Neunen und danach eine Acht und eine Zwei**. Ein kleines Beispiel ist <InlineMath math="10^4-18=9982" />, also zwei Neunen, dann eine Acht und eine Zwei.
+Klammere <InlineMath math="10^{20}" /> aus den ersten beiden Gliedern aus.
+
+<BlockMath math="10^{40}-18\cdot10^{20}=10^{20}\left(10^{20}-18\right)" />
+
+Die Zahl <InlineMath math="10^{20}" /> ist eine <InlineMath math="1" /> mit <InlineMath math="20" /> Nullen dahinter. Ziehst du <InlineMath math="18" /> ab, entsteht eine Zahl mit <InlineMath math="20" /> Ziffern: **<InlineMath math="18" /> Neunen und danach eine Acht und eine Zwei**. Ein kleines Beispiel ist <InlineMath math="10^4-18=9982" />, also zwei Neunen, dann eine Acht und eine Zwei.
 
 Die Multiplikation mit <InlineMath math="10^{20}" /> hängt nur <InlineMath math="20" /> Nullen an. Also besteht <InlineMath math="10^{40}-18\cdot10^{20}" /> aus <InlineMath math="18" /> Neunen, einer Acht, einer Zwei und dann <InlineMath math="20" /> Nullen.
 
-# Das letzte Glied addieren
+## Das letzte Glied addieren
 
 Die letzten beiden Ziffern dieser Zahl sind Nullen, also macht die Addition von <InlineMath math="81" /> nur aus diesen beiden Nullen eine Acht und eine Eins. **Es gibt keinen Übertrag** auf andere Ziffern. Das Ergebnis lautet: <InlineMath math="18" /> Neunen, eine Acht und eine Zwei, <InlineMath math="18" /> Nullen, dann eine Acht und eine Eins.
 
@@ -25,11 +42,11 @@ Prüf das Muster an einer kleinen Zahl gleicher Bauart.
 
 Das Muster passt: eine Neun, eine Acht und eine Zwei, eine Null, dann eine Acht und eine Eins.
 
-# Die Ziffern addieren
+## Die Ziffern addieren
 
 **Nullen tragen nichts bei**, also reichen die Ziffern ungleich null.
 
-Das Diagramm trennt, was jeder Teil von <InlineMath math="N" /> beiträgt. **Die achtzehn Neunen** liefern fast alles, die achtzehn Nullen gar nichts.
+Das Diagramm trennt, was jeder Teil von <InlineMath math="N" /> beiträgt.
 
 <Chart
   title={<>Beitrag jedes Teils von <InlineMath math="N" /> zur Quersumme</>}
@@ -40,6 +57,8 @@ Das Diagramm trennt, was jeder Teil von <InlineMath math="N" /> beiträgt. **Die
   valueLabel="Quersumme"
 />
 
+Der erste Balken, **die achtzehn Neunen**, liefert <InlineMath math="162" /> und fast die ganze Summe, der Balken der Nullen bleibt leer. Übrig sind nur die vier Ziffern ungleich null an den beiden Enden.
+
 <BlockMath math="\begin{aligned}
 18\cdot9+8+2+8+1&=162+19\\
 &=181
@@ -47,11 +66,13 @@ Das Diagramm trennt, was jeder Teil von <InlineMath math="N" /> beiträgt. **Die
 
 Eine schnelle Probe: Eine Zahl und ihre Quersumme lassen beim Teilen durch <InlineMath math="9" /> denselben Rest. Weil <InlineMath math="10^{20}" /> den Rest <InlineMath math="1" /> lässt, lässt <InlineMath math="N" /> den Rest <InlineMath math="(1-0)^2=1" />, und auch <InlineMath math="181" /> lässt den Rest <InlineMath math="1" />. Alle fünf Antworten bestehen diese Probe, sie ersetzt also die Rechnung oben nicht.
 
-# Die verlockenden falschen Antworten
+## Die verlockenden falschen Antworten
 
 - <InlineMath math="172" /> **vergisst das Glied <InlineMath math="81" />** am Ende und zählt nur <InlineMath math="162+8+2" />.
 - <InlineMath math="190" /> glaubt, <InlineMath math="10^{20}-18" /> habe <InlineMath math="19" /> Neunen, aber die letzten beiden Stellen tragen die Acht und die Zwei.
 - <InlineMath math="343" /> hat einen Vorzeichenfehler und rechnet mit <InlineMath math="10^{40}-18\cdot10^{20}-81" />. Diese Subtraktion borgt bei der Zwei, dadurch entstehen <InlineMath math="18" /> neue Neunen, und die Summe wird viel zu groß.
-- <InlineMath math="352" /> verwendet <InlineMath math="(a-b)^2=a^2-b^2" />, also <InlineMath math="10^{40}-81" />, und das sind <InlineMath math="38" /> Neunen, gefolgt von einer Eins und einer Neun.
+- <InlineMath math="352" /> hält das Quadrat einer Differenz für die Differenz der Quadrate, also <InlineMath math="10^{40}-81" />, und das sind <InlineMath math="38" /> Neunen, gefolgt von einer Eins und einer Neun.
 
-Die Summe aller Ziffern von <InlineMath math="N" /> ist also <InlineMath math="181" />.
+# Antwort
+
+**Die Summe aller Ziffern in der Dezimaldarstellung von <InlineMath math="N" /> ist <InlineMath math="181" />**.

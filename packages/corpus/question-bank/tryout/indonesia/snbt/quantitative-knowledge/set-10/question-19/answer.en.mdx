@@ -1,6 +1,24 @@
-All four statements rest on the corner points of region <InlineMath math="D" />. The plan is to find the corners first and then use the main fact of linear programming: **the maximum of a linear function on a polygon region is always reached at a corner**. After that, check what this fact doesn't cover: whole-number conditions, an edge parallel to the function, and a constraint that changes.
+# Given
 
-# The corners of the region
+Region <InlineMath math="D" /> is bounded by the following four inequalities.
+
+<BlockMath math="x\ge 0,\qquad y\ge 0,\qquad 2x+y\le 10,\qquad x+3y\le 14" />
+
+Four statements discuss the maximum of <InlineMath math="3x+4y" /> and of <InlineMath math="2x+y" />, including the cases where **<InlineMath math="x" /> and <InlineMath math="y" /> must be whole numbers** and where **the constraint <InlineMath math="x+3y\le14" /> is relaxed to <InlineMath math="x+3y\le17" />**.
+
+# Asked
+
+Whether each of four statements about the maximum of a linear function on region <InlineMath math="D" /> is true or false.
+
+# Solution
+
+> A corner with fractional coordinates only gives an upper bound for the whole-number problem. The best whole-number point has to be found on its own, and rounding the corner can throw the point outside the region.
+
+All four statements rest on the corner points of region <InlineMath math="D" />. The plan is to find the corners first and then use the main fact of linear programming: **the maximum of a linear function on a polygon region is always reached at a corner**.
+
+After that, check what this fact doesn't cover: whole-number conditions, an edge parallel to the function, and a constraint that changes.
+
+## The corners of the region
 
 Find where the two slanted lines meet by elimination. Multiply <InlineMath math="2x+y=10" /> by <InlineMath math="3" />, then subtract <InlineMath math="x+3y=14" />.
 
@@ -12,7 +30,7 @@ x=\tfrac{16}{5},\quad y &= 10-\tfrac{32}{5}=\tfrac{18}{5}
 
 The line <InlineMath math="2x+y=10" /> meets the <InlineMath math="x" />-axis at <InlineMath math="(5,0)" />, and the line <InlineMath math="x+3y=14" /> meets the <InlineMath math="y" />-axis at <InlineMath math="\left(0,\tfrac{14}{3}\right)" />. The other intercepts, <InlineMath math="(0,10)" /> and <InlineMath math="(14,0)" />, **break the other inequality**. So the corners of <InlineMath math="D" /> are <InlineMath math="(0,0)" />, <InlineMath math="(5,0)" />, <InlineMath math="\left(\tfrac{16}{5},\tfrac{18}{5}\right)" /> and <InlineMath math="\left(0,\tfrac{14}{3}\right)" />.
 
-# The first statement
+## The first statement
 
 Work out <InlineMath math="3x+4y" /> at every corner.
 
@@ -23,7 +41,7 @@ Work out <InlineMath math="3x+4y" /> at every corner.
 
 The largest value is <InlineMath math="24" />, and **that corner counts** because <InlineMath math="x" /> and <InlineMath math="y" /> are real numbers here. This statement is true.
 
-# The second statement
+## The second statement
 
 The value <InlineMath math="24" /> happens at a point with fractional coordinates. For whole numbers the value is at most <InlineMath math="24" />, so you only need to check every whole-number point that gives <InlineMath math="24" /> or <InlineMath math="23" />.
 
@@ -32,7 +50,17 @@ The value <InlineMath math="24" /> happens at a point with fractional coordinate
 3x+4y=23&:\ (1,5),\ (5,2)
 \end{aligned}" />
 
-Every one of them breaks a constraint: <InlineMath math="(0,6)" /> and <InlineMath math="(1,5)" /> push <InlineMath math="x+3y" /> above <InlineMath math="14" />, while <InlineMath math="(4,3)" />, <InlineMath math="(8,0)" /> and <InlineMath math="(5,2)" /> push <InlineMath math="2x+y" /> above <InlineMath math="10" />. The point <InlineMath math="(2,4)" /> meets <InlineMath math="2\cdot 2+4=8\le 10" /> and <InlineMath math="2+12=14\le 14" />, with value <InlineMath math="6+16=22" />. So **the whole-number maximum is <InlineMath math="22" />**, not <InlineMath math="23" />. Rounding the corner to <InlineMath math="(3,4)" /> fails too, because <InlineMath math="3+12=15>14" />. This statement is false.
+Every one of them breaks a constraint: <InlineMath math="(0,6)" /> and <InlineMath math="(1,5)" /> push <InlineMath math="x+3y" /> above <InlineMath math="14" />, while <InlineMath math="(4,3)" />, <InlineMath math="(8,0)" /> and <InlineMath math="(5,2)" /> push <InlineMath math="2x+y" /> above <InlineMath math="10" />.
+
+The best whole-number point that still meets both constraints is <InlineMath math="(2,4)" />.
+
+<BlockMath math="\begin{aligned}
+2x+y &= 2\cdot 2+4=8\le 10 \\
+x+3y &= 2+3\cdot 4=14\le 14 \\
+3x+4y &= 6+16=22
+\end{aligned}" />
+
+So **the whole-number maximum is <InlineMath math="22" />**, not <InlineMath math="23" />. Rounding the corner to <InlineMath math="(3,4)" /> fails too, because <InlineMath math="x+3y" /> becomes <InlineMath math="15" />, which is more than <InlineMath math="14" />. This statement is false.
 
 The region <InlineMath math="D" /> below shows both maximum values. The line <InlineMath math="3x+4y=24" /> **only touches the region at one corner**, which has fractional coordinates, while the best whole-number point inside the region is <InlineMath math="(2,4)" />, a little below that line.
 
@@ -62,11 +90,13 @@ The region <InlineMath math="D" /> below shows both maximum values. The line <In
   }}
 />
 
-# The third statement
+Picture the level line shifted down one step to <InlineMath math="3x+4y=23" />. It passes through <InlineMath math="(1,5)" /> and <InlineMath math="(5,2)" />, both outside the shaded region, so the first whole-number point inside <InlineMath math="D" /> that the sliding line reaches is <InlineMath math="(2,4)" />, with value <InlineMath math="22" />.
+
+## The third statement
 
 The constraint <InlineMath math="2x+y\le 10" /> already makes sure <InlineMath math="2x+y" /> is at most <InlineMath math="10" />. The value <InlineMath math="10" /> is reached along the whole edge from <InlineMath math="(5,0)" /> to <InlineMath math="\left(\tfrac{16}{5},\tfrac{18}{5}\right)" />, for example at <InlineMath math="(5,0)" /> and at <InlineMath math="(4,2)" />. Because **the function runs parallel to one edge of the region**, the maximum is reached at infinitely many points. This statement is false.
 
-# The fourth statement
+## The fourth statement
 
 The new constraint moves the meeting point of the two slanted lines.
 
@@ -76,6 +106,10 @@ x=\tfrac{13}{5},\quad y &= 10-\tfrac{26}{5}=\tfrac{24}{5} \\
 3x+4y &= \tfrac{39}{5}+\tfrac{96}{5}=27
 \end{aligned}" />
 
-The other corners give <InlineMath math="15" /> at <InlineMath math="(5,0)" /> and <InlineMath math="\tfrac{68}{3}" /> at <InlineMath math="\left(0,\tfrac{17}{3}\right)" />, both less than <InlineMath math="27" />. So the maximum rises from <InlineMath math="24" /> to <InlineMath math="27" />, which is <InlineMath math="3" />. The number <InlineMath math="4" /> shows up if you think <InlineMath math="y" /> rises by <InlineMath math="1" /> while <InlineMath math="x" /> stays put, but **the corner slides along the line <InlineMath math="2x+y=10" />**: <InlineMath math="x" /> drops by <InlineMath math="\tfrac{3}{5}" /> and <InlineMath math="y" /> rises by <InlineMath math="\tfrac{6}{5}" />. This statement is false.
+The other corners give <InlineMath math="15" /> at <InlineMath math="(5,0)" /> and <InlineMath math="\tfrac{68}{3}" /> at <InlineMath math="\left(0,\tfrac{17}{3}\right)" />, both less than <InlineMath math="27" />. So the maximum rises from <InlineMath math="24" /> to <InlineMath math="27" />, which is <InlineMath math="3" />.
 
-So only the first statement is true, and the second, third and fourth statements are false.
+The number <InlineMath math="4" /> shows up if you think <InlineMath math="y" /> rises by <InlineMath math="1" /> while <InlineMath math="x" /> stays put, but **the corner slides along the line <InlineMath math="2x+y=10" />**: <InlineMath math="x" /> drops by <InlineMath math="\tfrac{3}{5}" /> and <InlineMath math="y" /> rises by <InlineMath math="\tfrac{6}{5}" />. This statement is false.
+
+# Answer
+
+**The maximum <InlineMath math="24" /> of <InlineMath math="3x+4y" /> is true, the whole-number maximum <InlineMath math="23" /> is false because it is <InlineMath math="22" />, the maximum of <InlineMath math="2x+y" /> at a single point is false because it holds along a whole side, and the rise of <InlineMath math="4" /> is false because the rise is <InlineMath math="3" />**.

@@ -1,6 +1,20 @@
+# Diketahui
+
+Lambang <InlineMath math="n!" /> adalah hasil kali semua bilangan asli dari <InlineMath math="1" /> sampai <InlineMath math="n" />.
+
+Pembaginya adalah <InlineMath math="6^{12}\cdot 10^{6}" />, dan yang dicari adalah **<InlineMath math="n" /> terkecil** sehingga <InlineMath math="n!" /> **habis dibagi** bilangan itu.
+
+# Ditanyakan
+
+Bilangan asli terkecil <InlineMath math="n" /> yang membuat <InlineMath math="n!" /> habis dibagi <InlineMath math="6^{12}\cdot 10^{6}" />.
+
+# Penyelesaian
+
+> Kelipatan <InlineMath math="9" /> dan <InlineMath math="27" /> menyumbang lebih dari satu faktor <InlineMath math="3" />, jadi banyak faktor prima dalam <InlineMath math="n!" /> bisa melompat, dan lompatan itulah yang menentukan <InlineMath math="n" /> terkecil.
+
 Pembaginya tersusun dari beberapa bilangan prima, jadi uraikan dulu menjadi pangkat-pangkat prima. Lalu hitung berapa kali setiap prima muncul di dalam <InlineMath math="n!" />. Yang menentukan jawaban adalah **prima yang paling lambat terpenuhi**, belum tentu prima yang terbesar.
 
-# Faktorisasi prima pembagi
+## Faktorisasi prima pembagi
 
 Gunakan <InlineMath math="6=2\cdot 3" /> dan <InlineMath math="10=2\cdot 5" />.
 
@@ -8,7 +22,7 @@ Gunakan <InlineMath math="6=2\cdot 3" /> dan <InlineMath math="10=2\cdot 5" />.
 
 Jadi <InlineMath math="n!" /> harus memuat **paling sedikit <InlineMath math="18" /> faktor <InlineMath math="2" />, <InlineMath math="12" /> faktor <InlineMath math="3" />, dan <InlineMath math="6" /> faktor <InlineMath math="5" />**.
 
-# Cara menghitung faktor prima dalam n faktorial
+## Cara menghitung faktor prima dalam n faktorial
 
 Setiap kelipatan <InlineMath math="p" /> di antara <InlineMath math="1" /> sampai <InlineMath math="n" /> menyumbang satu faktor <InlineMath math="p" />. Kelipatan <InlineMath math="p^2" /> menyumbang satu faktor tambahan, kelipatan <InlineMath math="p^3" /> satu lagi, dan seterusnya. Lambang <InlineMath math="\lfloor y\rfloor" /> menyatakan bilangan bulat terbesar yang tidak melebihi <InlineMath math="y" />. Dengan lambang itu, banyak faktor <InlineMath math="p" /> dalam <InlineMath math="n!" /> adalah
 
@@ -16,7 +30,7 @@ Setiap kelipatan <InlineMath math="p" /> di antara <InlineMath math="1" /> sampa
 
 Akibatnya, bilangan seperti <InlineMath math="9" /> atau <InlineMath math="27" /> **menyumbang lebih dari satu faktor <InlineMath math="3" />**.
 
-# Syarat untuk setiap prima
+## Syarat untuk setiap prima
 
 Cari <InlineMath math="n" /> terkecil yang memenuhi setiap prima secara terpisah.
 
@@ -44,10 +58,26 @@ Grafik berikut menghitung faktor <InlineMath math="3" /> dan <InlineMath math="5
   valueLabel="Banyak faktor"
 />
 
-# Memeriksa hasilnya
+Pada <InlineMath math="n=25" /> dan <InlineMath math="n=26" />, batang faktor <InlineMath math="5" /> sudah cukup, tetapi batang faktor <InlineMath math="3" /> masih di bawah garis <InlineMath math="12" />. Jadi **faktor <InlineMath math="3" /> adalah syarat yang terakhir terpenuhi**, dan dialah yang menentukan jawaban.
 
-Untuk <InlineMath math="n=27" />, banyak faktor <InlineMath math="2" /> adalah <InlineMath math="13+6+3+1=23\ge 18" />, faktor <InlineMath math="3" /> ada <InlineMath math="13\ge 12" />, dan faktor <InlineMath math="5" /> ada <InlineMath math="5+1=6" />. Untuk <InlineMath math="n=26" />, faktor <InlineMath math="3" /> **hanya <InlineMath math="10" />**, jadi <InlineMath math="26!" /> belum habis dibagi.
+## Memeriksa hasilnya
 
-Jebakan yang sering muncul: menjawab <InlineMath math="25" /> karena mengira prima terbesar <InlineMath math="5" /> yang menentukan, menjawab <InlineMath math="20" /> karena melihat pangkat terbesar <InlineMath math="2^{18}" />, atau menjawab <InlineMath math="36" /> karena mengira perlu <InlineMath math="12" /> kelipatan <InlineMath math="3" /> dan lupa bahwa <InlineMath math="9" />, <InlineMath math="18" />, dan <InlineMath math="27" /> menyumbang faktor tambahan.
+Untuk <InlineMath math="n=27" />, ketiga kebutuhan prima terpenuhi.
 
-Jadi, bilangan asli terkecil itu adalah <InlineMath math="n=27" />.
+<BlockMath math="\begin{aligned}
+\text{faktor } 2&:\ 13+6+3+1=23\ge 18\\
+\text{faktor } 3&:\ 9+3+1=13\ge 12\\
+\text{faktor } 5&:\ 5+1=6\ge 6
+\end{aligned}" />
+
+Untuk <InlineMath math="n=26" />, faktor <InlineMath math="3" /> **hanya <InlineMath math="10" />**, jadi <InlineMath math="26!" /> belum habis dibagi.
+
+Tiga jawaban keliru sering muncul karena syarat yang dipilih untuk menentukan <InlineMath math="n" /> salah.
+
+- Jawaban <InlineMath math="25" /> muncul karena mengira prima terbesar <InlineMath math="5" /> yang menentukan.
+- Jawaban <InlineMath math="20" /> muncul karena hanya melihat pangkat terbesar, yaitu <InlineMath math="2^{18}" />.
+- Jawaban <InlineMath math="36" /> muncul karena mengira perlu <InlineMath math="12" /> kelipatan <InlineMath math="3" /> dan lupa bahwa <InlineMath math="9" />, <InlineMath math="18" />, dan <InlineMath math="27" /> menyumbang faktor tambahan.
+
+# Jawaban
+
+**Bilangan asli terkecil <InlineMath math="n" /> yang membuat <InlineMath math="n!" /> habis dibagi <InlineMath math="6^{12}\cdot 10^{6}" /> adalah <InlineMath math="27" />**.

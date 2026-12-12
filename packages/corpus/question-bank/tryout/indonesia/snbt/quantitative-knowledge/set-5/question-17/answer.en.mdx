@@ -1,6 +1,18 @@
+# Given
+
+The numbers <InlineMath math="x" /> and <InlineMath math="y" /> are real and **both nonzero**. The question asks whether <InlineMath math="|x+y|" /> is smaller than <InlineMath math="|x-y|" />. Statement (1) is <InlineMath math="|x|>|y|" />, and statement (2) is <InlineMath math="x^3>y^3" />.
+
+# Asked
+
+Which statements, alone or together, are enough to settle whether <InlineMath math="|x+y|" /> is smaller than <InlineMath math="|x-y|" />.
+
+# Solution
+
+> Comparing <InlineMath math="|x+y|" /> with <InlineMath math="|x-y|" /> really asks about the sign of <InlineMath math="xy" />, so information about size or order alone doesn't answer it.
+
 The question compares two absolute values, so first rewrite it in an easier form. The plan: square both sides to get a simple condition on <InlineMath math="x" /> and <InlineMath math="y" />, then test each statement with **one example that answers yes and one that answers no**.
 
-# Rewriting the question
+## Rewriting the question
 
 Both sides are non-negative, and for two non-negative numbers, the smaller one also has the smaller square. So you can compare the squares.
 
@@ -12,15 +24,15 @@ Both sides are non-negative, and for two non-negative numbers, the smaller one a
 
 So the question is the same as **whether <InlineMath math="x" /> and <InlineMath math="y" /> have opposite signs**.
 
-# The first statement alone
+## The first statement alone
 
 Statement (1) only compares the sizes of <InlineMath math="x" /> and <InlineMath math="y" />, not their signs. The pair <InlineMath math="x=3" /> and <InlineMath math="y=1" /> satisfies (1) and has the same signs, so the answer is no. The pair <InlineMath math="x=3" /> and <InlineMath math="y=-1" /> also satisfies (1) but has opposite signs, so the answer is yes. **Statement (1) alone isn't sufficient**.
 
-# The second statement alone
+## The second statement alone
 
 Cubing always preserves order, so <InlineMath math="x^3>y^3" /> is the same as <InlineMath math="x>y" />. The pair <InlineMath math="x=3" /> and <InlineMath math="y=1" /> gives no, while <InlineMath math="x=1" /> and <InlineMath math="y=-3" /> gives yes. **Statement (2) alone isn't sufficient**.
 
-# Both statements together
+## Both statements together
 
 Now <InlineMath math="x>y" /> and <InlineMath math="|x|>|y|" />. From <InlineMath math="|x|>|y|" /> you get <InlineMath math="x^2-y^2>0" />.
 
@@ -29,7 +41,9 @@ Now <InlineMath math="x>y" /> and <InlineMath math="|x|>|y|" />. From <InlineMat
 x-y>0\quad&\Rightarrow\quad x+y>0
 \end{aligned}" />
 
-So <InlineMath math="x>y" /> and <InlineMath math="x>-y" />, which means <InlineMath math="x" /> is bigger than <InlineMath math="|y|" /> and must be positive. But **the sign of <InlineMath math="y" /> is still unknown**. The pair <InlineMath math="x=3" /> and <InlineMath math="y=1" /> satisfies both statements and gives <InlineMath math="|4|<|2|" />, which is false, so the answer is no. The pair <InlineMath math="x=3" /> and <InlineMath math="y=-1" /> also satisfies both and gives <InlineMath math="|2|<|4|" />, which is true, so the answer is yes. Even together, they aren't sufficient.
+So <InlineMath math="x>y" /> and <InlineMath math="x>-y" />, which means <InlineMath math="x" /> is bigger than <InlineMath math="|y|" /> and must be positive. But **the sign of <InlineMath math="y" /> is still unknown**.
+
+The pair <InlineMath math="x=3" /> and <InlineMath math="y=1" /> satisfies both statements and gives <InlineMath math="|4|<|2|" />, which is false, so the answer is no. The pair <InlineMath math="x=3" /> and <InlineMath math="y=-1" /> also satisfies both and gives <InlineMath math="|2|<|4|" />, which is true, so the answer is yes. Even together, they aren't sufficient.
 
 The figure below marks every pair that satisfies both statements: the region <InlineMath math="x>|y|" /> between the lines <InlineMath math="y=x" /> and <InlineMath math="y=-x" />. That region **stretches above and below the <InlineMath math="x" />-axis**, so <InlineMath math="y" /> can be positive or negative.
 
@@ -58,6 +72,10 @@ The figure below marks every pair that satisfies both statements: the region <In
   }}
 />
 
+The answer point <InlineMath math="(3,-1)" /> and the warning point <InlineMath math="(3,1)" /> both lie inside the wedge, yet they give opposite answers. As long as one region holds two points like that, **the two statements together still aren't enough**.
+
 The option that says both statements together are sufficient traps anyone who stops once they know <InlineMath math="x" /> is positive and forgets to check the sign of <InlineMath math="y" />.
 
-So statements (1) and (2) aren't sufficient to answer the question, either alone or together.
+# Answer
+
+**Statements (1) and (2) aren't enough, alone or together, because they only guarantee <InlineMath math="x>|y|" /> and leave the sign of <InlineMath math="y" /> open**.

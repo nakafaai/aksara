@@ -1,12 +1,31 @@
+# Diketahui
+
+Skor tercatat tujuh peserta adalah <InlineMath math="2,5,6,7,9,10,10" />. **Tepat satu skor salah catat**. Setelah skor itu dibetulkan, **rata-rata naik <InlineMath math="1" />**, sedangkan **median dan modus tidak berubah**.
+
+# Ditanyakan
+
+Nilai yang benar dari skor yang salah catat itu.
+
+# Penyelesaian
+
+> Skor yang tidak lebih dari median akan melompati median bila dinaikkan, dan skor yang ikut membentuk modus tidak boleh disentuh, jadi hanya satu skor yang aman untuk dikoreksi.
+
 Kita cari skor mana yang salah catat dan berapa nilai benarnya. Kenaikan rata-rata memberi **besar koreksinya**, lalu syarat median dan syarat modus menyaring skor mana yang mungkin. Kedua syarat itu harus dicek, karena satu syarat saja masih menyisakan lebih dari satu kandidat.
 
-# Menghitung besar koreksi
+## Menghitung besar koreksi
 
-Data awal punya jumlah <InlineMath math="2+5+6+7+9+10+10=49" />, jadi rata-ratanya <InlineMath math="\tfrac{49}{7}=7" />. Median adalah data keempat setelah diurutkan, yaitu <InlineMath math="7" />, dan modusnya <InlineMath math="10" />. Rata-rata tujuh data naik <InlineMath math="1" /> berarti **jumlahnya naik <InlineMath math="7\times1=7" />**.
+Hitung dulu jumlah dan rata-rata data awal.
+
+<BlockMath math="\begin{aligned}
+2+5+6+7+9+10+10 &= 49 \\
+\bar{x} &= \tfrac{49}{7}=7
+\end{aligned}" />
+
+Median adalah data keempat setelah diurutkan, yaitu <InlineMath math="7" />, dan modusnya <InlineMath math="10" />. Rata-rata tujuh data naik <InlineMath math="1" /> berarti **jumlahnya naik <InlineMath math="7\times1=7" />**.
 
 <BlockMath math="\text{nilai benar}=\text{skor tercatat}+7" />
 
-# Menguji syarat median
+## Menguji syarat median
 
 Median tetap data keempat. Kalau skor yang dikoreksi adalah <InlineMath math="2" />, <InlineMath math="5" />, <InlineMath math="6" />, atau <InlineMath math="7" />, skor itu melompat ke atas <InlineMath math="7" />, sehingga **data keempat yang baru menjadi <InlineMath math="9" />**. Contohnya untuk <InlineMath math="7" /> yang dikoreksi menjadi <InlineMath math="14" />.
 
@@ -14,7 +33,7 @@ Median tetap data keempat. Kalau skor yang dikoreksi adalah <InlineMath math="2"
 
 Jadi skor yang salah harus salah satu skor di atas median, yaitu <InlineMath math="9" /> atau <InlineMath math="10" />.
 
-# Menguji syarat modus
+## Menguji syarat modus
 
 Kalau satu skor <InlineMath math="10" /> dikoreksi menjadi <InlineMath math="17" />, nilai <InlineMath math="10" /> tinggal muncul sekali. Semua nilai lalu muncul sekali, jadi **modus <InlineMath math="10" /> hilang**. Tinggal skor <InlineMath math="9" /> yang dikoreksi menjadi <InlineMath math="16" />.
 
@@ -40,7 +59,9 @@ Grafik berikut membandingkan data sebelum dan sesudah koreksi, keduanya diurutka
   valueLabel="Skor"
 />
 
-# Mengapa pilihan lain keliru
+Pada grafik, enam batang pertama kedua data berpasangan dengan tinggi yang hampir sama, dan hanya batang terakhir yang melonjak menjadi <InlineMath math="16" />. Karena lonjakan itu terjadi di ujung kanan, urutan data keempat dan pasangan skor <InlineMath math="10" /> tidak terganggu.
+
+## Mengapa pilihan lain keliru
 
 Setiap pilihan yang salah adalah kandidat yang **lolos satu syarat tetapi gagal di syarat lain**.
 
@@ -48,4 +69,6 @@ Setiap pilihan yang salah adalah kandidat yang **lolos satu syarat tetapi gagal 
 - <InlineMath math="14" /> berasal dari skor <InlineMath math="7" />, dan <InlineMath math="12" /> dari skor <InlineMath math="5" />. Modusnya tetap <InlineMath math="10" />, tetapi mediannya berubah menjadi <InlineMath math="9" />.
 - <InlineMath math="9" /> berasal dari skor <InlineMath math="2" />. Mediannya menjadi <InlineMath math="9" />, dan modusnya menjadi dua, yaitu <InlineMath math="9" /> dan <InlineMath math="10" />.
 
-Jadi, nilai yang benar dari skor yang salah catat itu adalah <InlineMath math="16" />.
+# Jawaban
+
+**Skor yang salah catat adalah <InlineMath math="9" />, dan nilai benarnya <InlineMath math="16" />**.

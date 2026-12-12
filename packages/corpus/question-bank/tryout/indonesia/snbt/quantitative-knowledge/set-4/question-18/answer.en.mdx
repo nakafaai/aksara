@@ -1,21 +1,37 @@
+# Given
+
+The matrix <InlineMath math="A" /> contains a real parameter <InlineMath math="k" />, while <InlineMath math="B" /> is fixed.
+
+<BlockMath math="A=\begin{pmatrix} k & 3 \\ 2 & k-1 \end{pmatrix},\qquad B=\begin{pmatrix} 1 & 3 \\ 2 & 0 \end{pmatrix}" />
+
+The two matrices **differ only on the main diagonal**, and their off-diagonal entries are equal. The four statements concern the inverse of <InlineMath math="A" />, the property <InlineMath math="AB=BA" />, the determinant of a sum, and the inverse of the product for <InlineMath math="k=4" />.
+
+# Asked
+
+Whether each statement about the inverses, determinants, and products of the two matrices is true or false.
+
+# Solution
+
+> Reversing the order of the inverses is always correct, but when two matrices commute, the unreversed order is correct as well. Check for that property before rejecting <InlineMath math="A^{-1}B^{-1}" />.
+
 You need to judge four statements about matrices with a parameter <InlineMath math="k" />. Before calculating, compare the two matrices, because there's **a hidden link between <InlineMath math="A" /> and <InlineMath math="B" />** that settles two statements at once.
 
-# The link between the two matrices
+## The link between the two matrices
 
 Subtract <InlineMath math="B" /> from <InlineMath math="A" />.
 
 <BlockMath math="A-B=\begin{pmatrix} k-1 & 0 \\ 0 & k-1 \end{pmatrix}=(k-1)I" />
 
-So <InlineMath math="A=B+(k-1)I" />, where <InlineMath math="I" /> is the identity matrix. The identity matrix commutes with every matrix, so **<InlineMath math="A" /> always commutes with <InlineMath math="B" />**.
+So <InlineMath math="A" /> is <InlineMath math="B" /> plus a multiple of the identity matrix <InlineMath math="I" />. The identity matrix commutes with every matrix, so **<InlineMath math="A" /> always commutes with <InlineMath math="B" />**.
 
 <BlockMath math="\begin{aligned}
 AB&=\bigl(B+(k-1)I\bigr)B=B^2+(k-1)B\\
 BA&=B\bigl(B+(k-1)I\bigr)=B^2+(k-1)B
 \end{aligned}" />
 
-The results match for every <InlineMath math="k" />. Check with <InlineMath math="k=0" />: <InlineMath math="AB" /> and <InlineMath math="BA" /> both equal <InlineMath math="\begin{pmatrix} 6 & 0 \\ 0 & 6 \end{pmatrix}" />.
+The results match for every <InlineMath math="k" />. Check with <InlineMath math="k=0" />: <InlineMath math="AB" /> and <InlineMath math="BA" /> both equal <InlineMath math="6I" />.
 
-# The first and second statements
+## The first and second statements
 
 A matrix has no inverse when its determinant is <InlineMath math="0" />.
 
@@ -48,13 +64,13 @@ Graphing the determinant as a function of <InlineMath math="k" /> shows that res
   }}
 />
 
-The determinant is zero for <InlineMath math="k=3" /> and <InlineMath math="k=-2" />, so there are **two values, not one**. The first statement is false.
+The two crossings in the figure show that the determinant is zero for <InlineMath math="k=3" /> and <InlineMath math="k=-2" />, so there are **two values, not one**. The first statement is false.
 
 The second statement is false too. The relation <InlineMath math="AB=BA" /> holds for every <InlineMath math="k" />, not only when <InlineMath math="k=1" /> (where <InlineMath math="A=B" />). The case <InlineMath math="k=0" /> above is an example.
 
-# The third statement
+## The third statement
 
-Work out both sides as functions of <InlineMath math="k" />, using <InlineMath math="\det B=1\cdot0-3\cdot2=-6" />.
+Work out both sides as functions of <InlineMath math="k" />, using <InlineMath math="\det B=-6" />.
 
 <BlockMath math="\begin{aligned}
 \det(A+B)&=(k+1)(k-1)-6\cdot4=k^2-25\\
@@ -63,12 +79,14 @@ Work out both sides as functions of <InlineMath math="k" />, using <InlineMath m
 
 The two sides match only when <InlineMath math="-25=-k-12" />, which means <InlineMath math="k=13" />. For <InlineMath math="k=0" />, the left side is <InlineMath math="-25" /> but the right side is <InlineMath math="-12" />. **The determinant doesn't add up over sums**, so the third statement is false.
 
-# The fourth statement
+## The fourth statement
 
-For <InlineMath math="k=4" />, <InlineMath math="\det A=16-4-6=6" /> and <InlineMath math="\det B=-6" />, so both inverses exist. The general rule is <InlineMath math="(AB)^{-1}=B^{-1}A^{-1}" />, with the order reversed. Meanwhile, <InlineMath math="A^{-1}B^{-1}" /> is the inverse of <InlineMath math="BA" />.
+For <InlineMath math="k=4" />, <InlineMath math="\det A=6" /> and <InlineMath math="\det B=-6" />, so both inverses exist. The general rule is <InlineMath math="(AB)^{-1}=B^{-1}A^{-1}" />, with the order reversed. Meanwhile, <InlineMath math="A^{-1}B^{-1}" /> is the inverse of <InlineMath math="BA" />.
 
 <BlockMath math="A^{-1}B^{-1}=(BA)^{-1}=(AB)^{-1}" />
 
 The last step works because <InlineMath math="BA=AB" />. So **in this problem the order of the inverses doesn't matter**, and the fourth statement is true. If you only remember that the order has to be reversed, you'd call it false.
 
-So the first statement is false, the second is false, the third is false, and the fourth is true.
+# Answer
+
+**There are two values of <InlineMath math="k" /> that make <InlineMath math="A" /> non-invertible (false), <InlineMath math="AB=BA" /> holds for every <InlineMath math="k" /> (false), the determinant of the sum equals the sum of determinants only at <InlineMath math="k=13" /> (false), and for <InlineMath math="k=4" /> we do have <InlineMath math="(AB)^{-1}=A^{-1}B^{-1}" /> (true)**.

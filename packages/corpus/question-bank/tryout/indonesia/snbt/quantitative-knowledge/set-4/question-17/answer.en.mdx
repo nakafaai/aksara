@@ -1,12 +1,26 @@
+# Given
+
+Three **positive numbers** form an arithmetic sequence with a **sum of <InlineMath math="15" />**.
+
+The first and second terms each get <InlineMath math="1" /> added, and the third term gets <InlineMath math="4" /> added. The three new numbers **form a geometric sequence**.
+
+# Asked
+
+The sum of the first five terms of the resulting geometric sequence.
+
+# Solution
+
+> The quadratic from the geometric condition can give two common differences, and both really do produce a geometric sequence. What decides between them is the requirement that the original arithmetic terms are positive.
+
 You're looking for the sum of the first five terms of the geometric sequence that forms. Here's the plan: write the arithmetic sequence with one unknown, use the geometric condition to get a quadratic, then **throw out the root that makes an original number non-positive**.
 
-# Writing the arithmetic sequence
+## Writing the arithmetic sequence
 
-The sum of three terms of an arithmetic sequence is three times the middle term, because the first and third terms sit equally far from the middle. So the middle term is <InlineMath math="\frac{15}{3}=5" />, and **the three numbers can be written as <InlineMath math="5-d" />, <InlineMath math="5" />, <InlineMath math="5+d" />** with common difference <InlineMath math="d" />.
+The sum of three terms of an arithmetic sequence is three times the middle term, because the first and third terms sit equally far from the middle. So the middle term is <InlineMath math="\tfrac{15}{3}=5" />, and **the three numbers can be written as <InlineMath math="5-d" />, <InlineMath math="5" />, <InlineMath math="5+d" />** with common difference <InlineMath math="d" />.
 
 After the additions, the new numbers are <InlineMath math="6-d" />, <InlineMath math="6" />, and <InlineMath math="9+d" />.
 
-# The geometric condition
+## The geometric condition
 
 In a geometric sequence, the middle term divided by the first equals the third divided by the middle. So **the square of the middle term equals the product of its two neighbors**.
 
@@ -19,7 +33,7 @@ d^2+3d-18&=0\\
 
 So <InlineMath math="d=3" /> or <InlineMath math="d=-6" />.
 
-# Picking the valid root
+## Picking the valid root
 
 For <InlineMath math="d=-6" />, the original numbers are <InlineMath math="11" />, <InlineMath math="5" />, <InlineMath math="-1" />. The number <InlineMath math="-1" /> isn't positive, so **this root breaks the condition in the prompt** and has to go, even though <InlineMath math="12" />, <InlineMath math="6" />, <InlineMath math="3" /> really is a geometric sequence.
 
@@ -41,9 +55,11 @@ The chart below compares the geometric sequences from both roots. The root <Inli
   valueLabel="Value of the term"
 />
 
-Check by adding directly: <InlineMath math="3+6+12+24+48=93" />.
+In the chart, the bars for <InlineMath math="d=3" /> double at every step up to <InlineMath math="48" />, while the discarded bars shrink down to <InlineMath math="\tfrac34" />. **Adding the five bars that are kept** checks the formula's result directly.
 
-# The tempting wrong options
+<BlockMath math="3+6+12+24+48=93" />
+
+## The tempting wrong options
 
 The other options come from **a root that wasn't checked** or from stopping at the wrong term.
 
@@ -52,4 +68,6 @@ The other options come from **a root that wasn't checked** or from stopping at t
 - <InlineMath math="45" /> is the sum of the first four terms.
 - <InlineMath math="48" /> is the fifth term, not the sum of five terms.
 
-So the sum of the first five terms of the geometric sequence is <InlineMath math="93" />.
+# Answer
+
+**The geometric sequence is <InlineMath math="3, 6, 12, \ldots" /> with ratio <InlineMath math="2" />, and the sum of its first five terms is <InlineMath math="93" />**.
