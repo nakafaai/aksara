@@ -1,8 +1,28 @@
-# The collision first, then friction
+# Given
 
-This problem has two stages with different laws. When the bullet embeds, **momentum is conserved but kinetic energy is not**, because most of the energy turns into heat and deformation of the wood. After that, friction slows the block to rest.
+A bullet of mass <InlineMath math="20\text{ g}" /> moving at <InlineMath math="300\text{ m s}^{-1}" /> **embeds itself in a block** of mass <InlineMath math="1.98\text{ kg}" /> at rest. The block and bullet then slide together against a **frictional force of <InlineMath math="4.0\text{ N}" />** until they stop.
 
-Play the lab. The collision only sets the shared speed, and after that friction alone slows the block down.
+# Asked
+
+How far the block slides before it stops.
+
+# Solution
+
+Think of a tiny dart that sticks into a heavy shopping trolley. The trolley only creeps forward, because the dart's momentum is now shared by **a mass a hundred times bigger**. Most of the dart's energy is spent tearing into the trolley, not moving it.
+
+> Momentum is conserved when the bullet embeds, but kinetic energy is not. Use momentum for the collision and friction only for the slide afterwards, with the combined mass in both.
+
+## Speed just after the collision
+
+The bullet and block move off together, so set the momentum before equal to the momentum after.
+
+<BlockMath math="\begin{aligned}
+m_1u_1 &= (m_1+m_2)\,v\\
+(0.020)(300) &= (0.020+1.98)\,v\\
+v &= \frac{6.0}{2.0} = 3.0\text{ m s}^{-1}
+\end{aligned}" />
+
+Play the lab and compare the speed after the collision with the energy lost in it.
 
 <BulletBlockLab
   title={<>A bullet stops in a block</>}
@@ -20,13 +40,18 @@ Play the lab. The collision only sets the shared speed, and after that friction 
   speed={300}
 />
 
+The block leaves at only <InlineMath math="3.0\text{ m s}^{-1}" />. Its kinetic energy is <InlineMath math="9.0\text{ J}" />, while the bullet brought <InlineMath math="900\text{ J}" />, so **almost all of the energy turns into heat and deformation** of the wood.
+
+## Sliding to rest against friction
+
+Friction acts on the **combined mass** of <InlineMath math="2.0\text{ kg}" />, because the bullet moves with the block. Find the deceleration and then the sliding distance.
+
 <BlockMath math="\begin{aligned}
-(0.020)(300)&=(0.020+1.98)\,v\ \Rightarrow\ v=\frac{6.0}{2.0}=3.0\text{ m s}^{-1}\\
-a&=\frac{F}{m}=\frac{4.0}{2.0}=2.0\text{ m s}^{-2}\\
-s&=\frac{v^2}{2a}=\frac{3.0^2}{2(2.0)}=2.25\text{ m}
+a &= \frac{F}{m} = \frac{4.0}{2.0} = 2.0\text{ m s}^{-2}\\
+s &= \frac{v^2}{2a} = \frac{3.0^2}{2(2.0)} = 2.25\text{ m}
 \end{aligned}" />
 
-The velocity-time graph of the block after the collision gives the same answer. It starts at <InlineMath math="3.0\text{ m s}^{-1}" />, falls steadily to zero at <InlineMath math="t=1.5\text{ s}" />, and the area under it is the sliding distance.
+The velocity-time graph below checks the result. Look at the triangle under the line, since its area is the distance the block slides.
 
 <MathVisual
   title={<>The block slows down after the collision</>}
@@ -52,10 +77,14 @@ The velocity-time graph of the block after the collision gives the same answer. 
   }}
 />
 
-The deceleration uses the combined mass of <InlineMath math="2.0\text{ kg}" />, because the bullet moves with the block. So the block slides <InlineMath math="2.25\text{ m}" /> before it stops.
+The speed falls steadily from <InlineMath math="3.0\text{ m s}^{-1}" /> to zero at <InlineMath math="t=1.5\text{ s}" />, and the triangle has an area of **<InlineMath math="2.25\text{ m}" />**, which agrees with the equation of motion.
 
-# Why the other options are wrong
+## Choices that skip a stage
 
-- <InlineMath math="225\text{ m}" /> comes from turning all of the bullet's kinetic energy, <InlineMath math="900\text{ J}" />, into work against friction. **Kinetic energy is not conserved** in an inelastic collision.
-- <InlineMath math="4.50\text{ m}" /> comes from dropping the factor <InlineMath math="2" /> in <InlineMath math="v^2=2as" />.
-- <InlineMath math="1.50\text{ m}" /> is the stopping time <InlineMath math="v/a=1.5\text{ s}" /> mistaken for a distance.
+- <InlineMath math="225\text{ m}" /> turns all <InlineMath math="900\text{ J}" /> of the bullet's kinetic energy into work against friction, but **kinetic energy is not conserved** when the bullet embeds.
+- <InlineMath math="4.50\text{ m}" /> drops the factor <InlineMath math="2" /> in the equation <InlineMath math="v^2=2as" />.
+- <InlineMath math="1.50\text{ m}" /> is the stopping time of <InlineMath math="1.5\text{ s}" /> mistaken for a distance.
+
+# Answer
+
+The block with the bullet inside slides **<InlineMath math="2.25\text{ m}" /> before it stops**.
