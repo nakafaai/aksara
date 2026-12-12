@@ -1,0 +1,140 @@
+export const metadata = {
+  title: "Momentum dan Perlanggaran",
+  description:
+    "Takrifkan momentum sebagai jisim darab halaju, guna keabadiannya dalam perlanggaran kenyal dan tak kenyal, lalu selesaikan soalan peluru dan senapang.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Daya dan Gerakan I",
+};
+
+## Momentum Objek Bergerak
+
+Lori yang perlahan dan bola tenis yang laju sama-sama sukar dihentikan, tetapi atas sebab yang berbeza. **Momentum** menggabungkan kedua-dua faktor itu sebagai hasil darab jisim dan halaju:
+
+<BlockMath math="p = mv" />
+
+Unitnya <InlineMath math="\text{kg m s}^{-1}" />. Momentum ialah **kuantiti vektor**, jadi arahnya sama dengan arah halaju. Kereta <InlineMath math="1200\text{ kg}" /> yang bergerak pada <InlineMath math="15\text{ m s}^{-1}" /> membawa momentum <InlineMath math="18{,}000\text{ kg m s}^{-1}" />, manakala kereta yang sama semasa berundur pada laju itu membawa nilai negatifnya.
+
+## Prinsip Keabadian Momentum
+
+**Prinsip keabadian momentum** menyatakan bahawa jumlah momentum suatu sistem kekal malar selagi tiada daya paduan luar bertindak. Dalam perlanggaran atau letupan, daya antara objek sama magnitud dan bertentangan arah menurut hukum ketiga, jadi momentum yang hilang daripada satu objek diterima oleh objek yang lain.
+
+<BlockMath math="m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2" />
+
+Di sini <InlineMath math="u" /> mewakili halaju sebelum peristiwa dan <InlineMath math="v" /> halaju selepasnya. Pilih satu **arah positif** sebelum menggantikan nilai, dan beri tanda negatif kepada halaju yang bertentangan arah.
+
+## Dua Jenis Perlanggaran
+
+Momentum diabadikan dalam setiap perlanggaran, tetapi tenaga kinetik tidak semestinya. Dalam **perlanggaran kenyal**, objek melantun berpisah dan jumlah tenaga kinetik juga diabadikan. Apabila dua troli yang sama jisim berlanggar secara kenyal, troli yang bergerak berhenti dan troli yang pegun bergerak dengan seluruh halajunya.
+
+Dalam **perlanggaran tak kenyal**, sebahagian tenaga kinetik berubah menjadi haba, bunyi dan perubahan bentuk. Kes paling ekstrem berlaku apabila objek bercantum dan bergerak dengan satu **halaju sepunya**. Graf di bawah menunjukkan troli A melanggar troli B lalu bercantum dengannya.
+
+<MathVisual
+  title={<>Halaju Dua Troli dalam Perlanggaran Tak Kenyal</>}
+  description={
+    <>
+      Troli A (<InlineMath math="1\text{ kg}" />,{" "}
+      <InlineMath math="2\text{ m s}^{-1}" />) melanggar troli B pegun berjisim{" "}
+      <InlineMath math="m" /> pada <InlineMath math="t = 2\text{ s}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: 0, max: 5 }, y: { min: -0.3, max: 2.5 } },
+    view: { kind: "fit", padding: 0.06 },
+    parameters: [
+      { name: "m", min: 0.5, max: 3, value: 1, step: 0.1, label: "m" },
+    ],
+    objects: [
+      { id: "trolley-b", kind: "path", appearance: "secondary", points: [{ x: "0", y: "0" }, { x: "2", y: "0" }, { x: "2", y: "2/(1 + m)" }, { x: "5", y: "2/(1 + m)" }] },
+      { id: "trolley-a", kind: "path", appearance: "primary", points: [{ x: "0", y: "2" }, { x: "2", y: "2" }, { x: "2", y: "2/(1 + m)" }, { x: "5", y: "2/(1 + m)" }] },
+    ],
+    labels: [
+      { key: "trolley-a", objectId: "trolley-a", at: { x: 1, y: 2 }, placement: "above" },
+      { key: "trolley-b", objectId: "trolley-b", at: { x: 1, y: 0 }, placement: "above" },
+    ],
+    readouts: [
+      { key: "common", formula: "2/(1 + m)" },
+      { key: "before", formula: "1 * 2" },
+      { key: "after", formula: "(1 + m) * 2/(1 + m)" },
+    ],
+  }}
+  labels={{
+    m: <>Jisim troli B dalam kg</>,
+    "trolley-a": <>Troli A</>,
+    "trolley-b": <>Troli B</>,
+    common: <>Halaju sepunya dalam <InlineMath math="\text{m s}^{-1}" /></>,
+    before: <>Jumlah momentum sebelum</>,
+    after: <>Jumlah momentum selepas</>,
+  }}
+/>
+
+Halaju sepunya berkurang apabila troli B semakin berat, tetapi **jumlah momentum kekal** <InlineMath math="2\text{ kg m s}^{-1}" />. Peraturan yang sama berlaku untuk kereta. Kereta <InlineMath math="1200\text{ kg}" /> pada <InlineMath math="15\text{ m s}^{-1}" /> yang bercantum dengan kereta pegun <InlineMath math="800\text{ kg}" /> menghasilkan:
+
+<BlockMath math="v = \frac{1200 \times 15}{1200 + 800} = 9.0\text{ m s}^{-1}" />
+
+Tenaga kinetiknya turun daripada <InlineMath math="135{,}000\text{ J}" /> kepada <InlineMath math="81{,}000\text{ J}" />, jadi <InlineMath math="54{,}000\text{ J}" /> bertukar menjadi logam kemek, haba dan bunyi.
+
+## Perlanggaran dan Letupan
+
+Prinsip yang sama menyelesaikan dua kes klasik di makmal. Dalam kes pertama, peluru melanggar bongkah dan kedua-duanya bergerak bersama. Dalam kes kedua, senapang dan pelurunya pada mulanya pegun lalu berpisah dalam satu **letupan** kecil, yang berlaku seperti perlanggaran yang diputar ke belakang.
+
+### Peluru dalam Bongkah
+
+Apabila peluru terbenam dalam bongkah kayu, **momentum diabadikan semasa hentaman** walaupun kebanyakan tenaga kinetik bertukar menjadi haba dan bunyi. Geseran lantai kemudian memperlahankan bongkah sehingga berhenti.
+
+> Guna keabadian momentum untuk halaju sepunya sejurus selepas hentaman, kemudian guna geseran untuk nyahpecutan dan jarak gelongsor.
+
+<BulletBlockLab
+  title={<>Peluru Terbenam dalam Bongkah Kayu Lalu Menggelongsor</>}
+  description={
+    <>
+      Peluru <InlineMath math="20\text{ g}" /> pada{" "}
+      <InlineMath math="300\text{ m s}^{-1}" /> terbenam dalam bongkah pegun{" "}
+      <InlineMath math="1.98\text{ kg}" /> yang menggelongsor melawan geseran{" "}
+      <InlineMath math="4.0\text{ N}" />.
+    </>
+  }
+  blockMass={1.98}
+  bulletMass={20}
+  friction={4}
+  labels={{
+    deceleration: <>Nyahpecutan</>,
+    distance: <>Jarak gelongsor</>,
+    lost: <>Tenaga hilang semasa hentaman</>,
+    velocity: <>Laju selepas hentaman</>,
+    viewLabel: "Peluru menghentam bongkah kayu di atas lantai",
+  }}
+  speed={300}
+/>
+
+Tukar jisim peluru kepada <InlineMath math="0.020\text{ kg}" /> dahulu. Jumlah jisimnya <InlineMath math="2.0\text{ kg}" />, halaju sepunya <InlineMath math="3.0\text{ m s}^{-1}" />, nyahpecutan <InlineMath math="2.0\text{ m s}^{-2}" />, dan bongkah **menggelongsor sejauh** <InlineMath math="2.25\text{ m}" />.
+
+### Sentakan Senapang
+
+Sebelum tembakan, jumlah momentum ialah sifar. Selepas itu, **momentum peluru ke hadapan dan momentum senapang ke belakang** sama magnitud dan bertentangan arah, jadi jumlahnya kekal sifar. Jalankan makmal untuk membandingkan kedua-dua momentum itu.
+
+<RecoilLab
+  title={<>Sentakan Senapang dan Daya Penahan Bahu</>}
+  description={
+    <>
+      Senapang <InlineMath math="4.0\text{ kg}" /> menembak peluru{" "}
+      <InlineMath math="20\text{ g}" /> pada{" "}
+      <InlineMath math="400\text{ m s}^{-1}" />, dan bahu menghentikannya dalam{" "}
+      <InlineMath math="4.0\text{ cm}" />.
+    </>
+  }
+  bulletMass={20}
+  labels={{
+    energy: <>Tenaga kinetik senapang</>,
+    force: <>Daya daripada bahu</>,
+    momentum: <>Momentum setiap satu</>,
+    velocity: <>Laju sentakan</>,
+    viewLabel: "Senapang menembak peluru dan tersentak ke belakang",
+  }}
+  rifleMass={4}
+  speed={400}
+  stop={4}
+/>
+
+Kedua-duanya membawa <InlineMath math="8.0\text{ kg m s}^{-1}" />, tetapi senapang yang jauh lebih berat hanya tersentak pada <InlineMath math="2.0\text{ m s}^{-1}" />. Oleh itu senapang membawa **tenaga kinetik yang jauh lebih kecil** daripada peluru, jadi pegangan yang kukuh pada bahu sudah cukup untuk menghentikannya.
