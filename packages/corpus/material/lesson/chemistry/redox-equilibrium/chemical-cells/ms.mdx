@@ -1,0 +1,134 @@
+export const metadata = {
+  title: "Sel Kimia dan Pengaratan",
+  description:
+    "Bina sel kimia daripada dua setengah sel, kira voltannya, terangkan titian garam, dan lihat pengaratan sebagai sel kecil yang boleh dihalang oleh zink korban.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Keseimbangan Redoks",
+};
+
+## Sel Kimia
+
+**Sel kimia**, atau sel volta, menukarkan tenaga tindak balas redoks spontan kepada arus elektrik mantap dengan memisahkan dua setengah tindak balas dalam dua bikar berasingan. Elektron terpaksa mengalir melalui wayar luar, manakala **titian garam** melalukan ion supaya kedua-dua bikar kekal neutral.
+
+## Voltan Sel
+
+Dalam mana-mana pasangan logam, logam yang nilai <InlineMath math="E^\circ" /> **lebih negatif** melepaskan elektron lalu menjadi **terminal negatif** (anod), tempat pengoksidaan berlaku. Jangan sangka logam yang bertambah jisim ialah terminal negatif: kuprum terenap di **terminal positif** (katod) kerana nilai <InlineMath math="E^\circ" /> kuprum lebih positif daripada zink. Perhatikan sel Daniell di bawah dan baca voltmeter.
+
+<ChemicalCellLab
+  title={<>Sel Kimia Zink dan Kuprum</>}
+  description={
+    <>
+      Zink dalam larutan zink sulfat dan kuprum dalam larutan kuprum(II) sulfat
+      dihubungkan titian garam. Zink melarut di terminal negatif manakala kuprum
+      terenap di terminal positif.
+    </>
+  }
+  metals={["zinc", "copper"]}
+  electrons={0.02}
+  showProducts
+  labels={{
+    atNegative: <>Di terminal negatif</>,
+    atPositive: <>Di terminal positif</>,
+    electrons: <>Elektron yang mengalir</>,
+    halfCells: <>Sel setengah</>,
+    view: "Sel kimia zink dan kuprum dengan titian garam",
+    voltage: <>Voltan sel</>,
+    voltmeter: "V",
+  }}
+/>
+
+Lihat elektron keluar daripada kepingan zink yang semakin nipis melalui meter menuju kepingan kuprum yang semakin tebal. **Voltan sel piawai** sentiasa ialah **beza** dua nilai <InlineMath math="E^\circ" />, bukan hasil tambahnya:
+
+<MathContainer>
+<BlockMath math="E^\circ_{\text{sel}} = E^\circ_{\text{terminal positif}} - E^\circ_{\text{terminal negatif}}" />
+<BlockMath math="E^\circ_{\text{sel}} = 0.34 - (-0.76) = 1.10\text{ V}" />
+</MathContainer>
+
+Uji formula ini pada sel besi dan kuprum. Besi mempunyai <InlineMath math="E^\circ = -0.44\text{ V}" />, lebih negatif daripada kuprum pada <InlineMath math="+0.34\text{ V}" />, maka **besi menjadi terminal negatif** dan dioksidakan manakala kuprum diturunkan:
+
+<BlockMath math="E^\circ_{\text{sel}} = 0.34 - (-0.44) = 0.78\text{ V}" />
+
+Oleh sebab besi terletak antara zink dengan kuprum dalam siri elektrokimia, voltannya <InlineMath math="0.78\text{ V}" /> jatuh kemas di bawah <InlineMath math="1.10\text{ V}" /> bagi sel zink dan kuprum.
+
+## Titian Garam
+
+Apabila zink melarut menjadi ion <InlineMath math="\mathrm{Zn^{2+}}" />, bikar anod menimbun cas positif, manakala bikar katod kehilangan cas positif apabila ion <InlineMath math="\mathrm{Cu^{2+}}" /> terenap. Tanpa **titian garam**, ketidakseimbangan cas itu menghentikan arus elektron serta-merta. Tukar antara tiga sel galvani di bawah untuk menjejak elektron pada wayar dan penghijrahan ion dalam titian garam.
+
+<SaltBridgeIonFlowLab
+  title={<>Penghijrahan Ion dan Voltan Tiga Sel Galvani</>}
+  description={
+    <>
+      Bandingkan sel Daniell, sel kuprum dan argentum, serta sel magnesium dan
+      kuprum bagi mengikuti aliran elektron di wayar dan gerak ion dalam titian
+      garam.
+    </>
+  }
+  cells={["daniell", "copperSilver", "magnesiumCopper"]}
+  labels={{
+    cell: "Sel galvani",
+    cells: {
+      copperSilver: {
+        emf: <InlineMath math="+0.46\ \mathrm{V}" />,
+        name: "Kuprum dan argentum",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Cu(s)} + 2\mathrm{Ag^+(aq)} \rightarrow \mathrm{Cu^{2+}(aq)} + 2\mathrm{Ag(s)}" />
+        ),
+      },
+      daniell: {
+        emf: <InlineMath math="+1.10\ \mathrm{V}" />,
+        name: "Zink dan kuprum",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Zn(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Zn^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+      magnesiumCopper: {
+        emf: <InlineMath math="+2.72\ \mathrm{V}" />,
+        name: "Magnesium dan kuprum",
+        redoxEquation: (
+          <InlineMath math="\mathrm{Mg(s)} + \mathrm{Cu^{2+}(aq)} \rightarrow \mathrm{Mg^{2+}(aq)} + \mathrm{Cu(s)}" />
+        ),
+      },
+    },
+    emf: <>DGE piawai</>,
+    parts: {
+      anode: "Anod",
+      cathode: "Katod",
+      electrolyte: "Elektrolit",
+      electronWire: "Wayar elektron",
+      saltBridge: "Titian garam",
+      voltmeter: "Voltmeter",
+    },
+    redoxEquation: <>Persamaan keseluruhan</>,
+    view: "Sel galvani 3D interaktif memaparkan wayar elektron dan aliran ion titian garam",
+  }}
+/>
+
+Bertukar daripada zink-kuprum kepada magnesium-kuprum melonjakkan bacaan voltmeter daripada <InlineMath math="+1.10\text{ V}" /> kepada <InlineMath math="+2.72\text{ V}" />, manakala bertukar kepada kuprum-argentum membalikkan peranan kuprum sebagai **anod** pada <InlineMath math="+0.46\text{ V}" />. Setiap voltan positif mengesahkan tindak balas sel spontan yang kekal berjalan berkat ion merentasi titian.
+
+## Pengaratan sebagai Sel
+
+Besi dalam udara lembap membentuk **sel kimia kecilnya sendiri**. Sebahagian permukaan logam bertindak sebagai terminal negatif dan melarut, manakala bahagian lain, tempat oksigen sampai ke air, bertindak sebagai terminal positif.
+
+### Setengah Persamaan Karat
+
+**Pengaratan** ialah sel redoks kecil yang dipacu oleh oksigen dan air pada permukaan besi. Di tengah titisan air, besi dioksidakan menjadi <InlineMath math="\mathrm{Fe^{2+}}" />, manakala di tepi titisan yang kaya udara, oksigen diturunkan menjadi ion hidroksida:
+
+<MathContainer>
+<BlockMath math="\mathrm{Fe} \rightarrow \mathrm{Fe^{2+}} + 2e^-" />
+<BlockMath math="\mathrm{O_2} + 2\mathrm{H_2O} + 4e^- \rightarrow 4\mathrm{OH^-}" />
+</MathContainer>
+
+Kedua-dua ion bergabung menjadi besi(II) hidroksida yang dioksidakan lagi kepada karat perang rapuh, <InlineMath math="\mathrm{Fe_2O_3 \cdot xH_2O}" />. Jurutera melindungi badan kapal dan paip keluli bawah tanah menggunakan **perlindungan korban**: mengikat ketulan logam **lebih elektropositif** seperti zink (<InlineMath math="-0.76\text{ V}" />) pada besi (<InlineMath math="-0.44\text{ V}" />).
+
+### Perlindungan Korban
+
+Zink terletak **di atas ferum** dalam siri elektrokimia, maka zink melepaskan elektron dengan lebih mudah daripada ferum.
+
+> Walaupun cat kapal tercalar hingga keluli terdedah, ketulan zink yang diikat akan dioksidakan dahulu dan menghantar elektron pelindung kepada besi supaya badan kapal tidak berkarat.
+
+Apabila air dan oksigen menyentuh logam tercalar itu, zink melepaskan elektron dahulu:
+
+<BlockMath math="\mathrm{Zn} \rightarrow \mathrm{Zn^{2+}} + 2e^-" />
+
+Elektron itu mengalir ke besi lalu menurunkan oksigen pada permukaannya, jadi atom besi tidak kehilangan elektron dan tidak membentuk ion <InlineMath math="\mathrm{Fe^{2+}}" />. Lama-kelamaan ketulan zink semakin terhakis lalu diganti dari semasa ke semasa sementara badan kapal keluli kekal selamat.

@@ -11,7 +11,12 @@ const lesson: LessonModule = {
     de: "redoxgleichgewicht",
     ms: "keseimbangan-redoks",
   },
-  sections: ["redox-cell"],
+  sections: [
+    "redox-reactions",
+    "electrode-potentials",
+    "chemical-cells",
+    "electrolysis",
+  ],
   slug: "redox-equilibrium",
   translations: {
     en: {

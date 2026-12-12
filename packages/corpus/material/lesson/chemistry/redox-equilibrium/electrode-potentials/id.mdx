@@ -1,0 +1,132 @@
+export const metadata = {
+  title: "Potensial Elektrode Standar",
+  description:
+    "Bandingkan kuat tarikan elektron tiap setengah sel, baca deret elektrokimia, ramalkan potensial sel, dan tentukan apakah reaksi pendesakan logam atau halogen terjadi.",
+  authors: [{ name: "Nabil Akbarazzima Fatih" }],
+  datePublished: "2026-11-17",
+  subject: "Kesetimbangan Redoks",
+};
+
+## Mengukur Tarikan Elektron
+
+**Potensial elektrode standar**, <InlineMath math="E^\circ" />, mengukur seberapa kuat suatu spesi menarik elektron dibanding elektrode hidrogen standar yang ditetapkan pada <InlineMath math="0{,}00\text{ V}" />. Nilai <InlineMath math="E^\circ" /> yang **lebih negatif** menandai logam yang lebih mudah melepas elektron sekaligus reduktor lebih kuat. Mengurutkan logam dari paling negatif ke paling positif membentuk **deret elektrokimia**.
+
+Nilai positif berarti setengah sel menarik elektron **lebih kuat daripada hidrogen**, sedangkan nilai negatif berarti setengah sel justru mendorong elektron ke arah elektrode hidrogen.
+
+Setiap nilai berasal dari setengah sel pada **keadaan standar**: larutan <InlineMath math="1\text{ mol dm}^{-3}" />, gas pada <InlineMath math="1\text{ atm}" />, dan suhu <InlineMath math="25^\circ\text{C}" />, yang dihubungkan ke elektrode hidrogen melalui voltmeter.
+
+## Deret Elektrokimia
+
+Diagram di bawah mengurutkan setengah sel logam yang umum dari potensial elektrode standar paling negatif sampai paling positif.
+
+<Chart
+  title={<>Potensial Elektrode Standar Lima Logam</>}
+  bars="apart"
+  categories={["Magnesium", "Seng", "Besi", "Tembaga", "Perak"]}
+  series={[
+    {
+      label: "Potensial elektrode standar",
+      mark: "bar",
+      values: [-2.38, -0.76, -0.44, 0.34, 0.8],
+    },
+  ]}
+  valueLabel="E° (V)"
+  valueRange={{ min: -2.5, max: 1 }}
+  description={
+    <>
+      Nilai pada <InlineMath math="25^\circ\text{C}" /> untuk{" "}
+      <InlineMath math="\mathrm{M^{n+}(aq)} + ne^- \rightleftharpoons \mathrm{M(s)}" />.
+      Magnesium <InlineMath math="-2{,}38\text{ V}" />, seng{" "}
+      <InlineMath math="-0{,}76\text{ V}" />, besi <InlineMath math="-0{,}44\text{ V}" />,
+      tembaga <InlineMath math="+0{,}34\text{ V}" />, perak{" "}
+      <InlineMath math="+0{,}80\text{ V}" />.
+    </>
+  }
+/>
+
+Baca diagram dari kiri ke kanan bagai tangga daya tarik elektron. Magnesium pada <InlineMath math="-2{,}38\text{ V}" /> sangat mudah melepas elektron, sedangkan perak pada <InlineMath math="+0{,}80\text{ V}" /> menahannya erat, yang menjelaskan **reaksi pendesakan**: logam lebih elektropositif mendesak logam kurang elektropositif dari larutan garamnya, sehingga seng mendesak tembaga sementara tembaga tidak bisa mendesak seng.
+
+Jika deret dibaca dari atas ke bawah, setiap logam **lebih mudah melepaskan elektron** daripada semua logam di bawahnya. Urutan tunggal ini menjelaskan mengapa kalium bereaksi dengan air dingin, mengapa besi berkarat di udara lembap, dan mengapa emas tetap mengilap selama berabad abad.
+
+## Meramalkan Potensial Sel
+
+Tangga yang sama langsung meramalkan voltase ketika dua logam dipasangkan menjadi sel. Geser potensial kutub negatif <InlineMath math="a" /> pada bidang volt asli berikut untuk membandingkan potensial sel saat dipasangkan dengan tembaga (<InlineMath math="+0{,}34\text{ V}" />) dan perak (<InlineMath math="+0{,}80\text{ V}" />).
+
+<MathVisual
+  title={<>Potensial Sel Terhadap Potensial Elektrode Standar</>}
+  description={
+    <>
+      Potensial sel dalam volt naik linear saat potensial kutub negatif makin
+      negatif, dibandingkan untuk pasangan katode tembaga{" "}
+      <InlineMath math="+0{,}34\text{ V}" /> dan perak{" "}
+      <InlineMath math="+0{,}80\text{ V}" />.
+    </>
+  }
+  scene={{
+    space: "plane",
+    frame: { kind: "cartesian", x: { min: -2.6, max: 0.9 }, y: { min: 0, max: 3.4 } },
+    view: { kind: "fit", padding: 0.08 },
+    parameters: [
+      {
+        name: "a",
+        min: -2.38,
+        max: 0.34,
+        value: -1.2,
+        step: 0.02,
+        label: "anode-potential",
+      },
+    ],
+    objects: [
+      { id: "copper-cell", kind: "function", appearance: "primary", formula: "0.34 - x", domain: { min: -2.38, max: 0.34 } },
+      { id: "silver-cell", kind: "function", appearance: "secondary", formula: "0.80 - x", domain: { min: -2.38, max: 0.8 } },
+      { id: "mg-cu", kind: "point", appearance: "reference", at: { x: -2.38, y: 2.72 } },
+      { id: "zn-cu", kind: "point", appearance: "reference", at: { x: -0.76, y: 1.1 } },
+      { id: "fe-cu", kind: "point", appearance: "reference", at: { x: -0.44, y: 0.78 } },
+      { id: "now-cu", kind: "marker", x: "a", y: "0.34 - a", appearance: "warning" },
+      { id: "now-ag", kind: "marker", x: "a", y: "0.80 - a", appearance: "answer" },
+    ],
+    labels: [
+      { key: "mg-cu", objectId: "mg-cu", at: { x: -2.38, y: 2.72 }, placement: "below-right" },
+      { key: "zn-cu", objectId: "zn-cu", at: { x: -0.76, y: 1.1 }, placement: "below-left" },
+      { key: "fe-cu", objectId: "fe-cu", at: { x: -0.44, y: 0.78 }, placement: "above-right" },
+      { key: "copper-cell", objectId: "copper-cell", at: { x: -1.6, y: 1.94 }, placement: "below-left" },
+      { key: "silver-cell", objectId: "silver-cell", at: { x: -1.1, y: 1.9 }, placement: "above-right" },
+    ],
+    readouts: [
+      { key: "voltage-cu", formula: "0.34 - a" },
+      { key: "voltage-ag", formula: "0.80 - a" },
+    ],
+  }}
+  labels={{
+    "anode-potential": <><InlineMath math="E^\circ" /> anode dalam <InlineMath math="\text{V}" /></>,
+    "copper-cell": <>dengan <InlineMath math="\mathrm{Cu}" /></>,
+    "fe-cu": <InlineMath math="\mathrm{Fe\text{-}Cu}" />,
+    "mg-cu": <InlineMath math="\mathrm{Mg\text{-}Cu}" />,
+    "silver-cell": <>dengan <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-ag": <><InlineMath math="E^\circ_{\text{sel}}" /> bersama <InlineMath math="\mathrm{Ag}" /></>,
+    "voltage-cu": <><InlineMath math="E^\circ_{\text{sel}}" /> bersama <InlineMath math="\mathrm{Cu}" /></>,
+    "zn-cu": <InlineMath math="\mathrm{Zn\text{-}Cu}" />,
+  }}
+/>
+
+Perhatikan jarak tetap <InlineMath math="0{,}46\text{ V}" /> yang memisahkan garis perak di atas garis tembaga pada setiap posisi penggeser. Menggeser anode ke kiri dari besi ke seng lalu ke magnesium memperlebar voltase terhadap tembaga dari <InlineMath math="0{,}78\text{ V}" /> menjadi <InlineMath math="1{,}10\text{ V}" /> hingga <InlineMath math="2{,}72\text{ V}" />.
+
+Potensial sel adalah **selisih kedua potensial**, sehingga memasangkan logam yang letaknya berjauhan dalam deret memberi potensial terbesar.
+
+## Meramalkan Pendesakan
+
+Pendesakan hanya terjadi jika **zat yang menerima elektron** memiliki potensial elektrode yang lebih positif. Bandingkan kedua nilai sebelum menulis persamaan apa pun, dan jika urutannya salah, tulis saja bahwa tidak terjadi reaksi.
+
+### Logam dan Larutan Garam
+
+Seng dengan <InlineMath math="-0{,}76\text{ V}" /> **mendesak tembaga** dari tembaga(II) sulfat, karena ion tembaga(II) dengan <InlineMath math="+0{,}34\text{ V}" /> menarik elektron lebih kuat. Lempeng tembaga dalam larutan seng sulfat tidak berubah, sebab ion seng tidak dapat mengambil elektron dari tembaga. Pita magnesium dalam larutan perak nitrat bereaksi cepat dan menumbuhkan kristal perak, karena kedua potensialnya terpaut lebih dari <InlineMath math="3\text{ V}" />.
+
+### Pendesakan Halogen
+
+Aturan yang sama berlaku untuk nonlogam. Klorin dengan <InlineMath math="E^\circ = +1{,}36\text{ V}" /> menarik elektron lebih kuat daripada bromin dengan <InlineMath math="+1{,}07\text{ V}" />, sehingga air klorin **membebaskan bromin** dari larutan bromida:
+
+<BlockMath math="\mathrm{Cl_2} + 2\mathrm{Br^-} \rightarrow 2\mathrm{Cl^-} + \mathrm{Br_2}" />
+
+Bromin pada gilirannya membebaskan iodin dari iodida dengan <InlineMath math="+0{,}54\text{ V}" />, tetapi iodin tidak dapat membebaskan halogen mana pun di atasnya.
+
+> Makin negatif potensial elektrodenya, makin mudah logam melepaskan elektron dan makin tinggi kedudukannya dalam deret kereaktifan.
