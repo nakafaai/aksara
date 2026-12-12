@@ -1,6 +1,40 @@
-# Hitung elektronnya, ambil seperempat sebagai foton, lalu kalikan dengan energi foton
+# Diketahui
 
-Arus membawa <InlineMath math="0{,}020 \div 1{,}6 \times 10^{-19} = 1{,}25 \times 10^{17}" /> elektron per detik, dan **satu dari empat** menghasilkan foton: <InlineMath math="3{,}1 \times 10^{16}" /> foton per detik.
+LED merah itu dialiri arus <InlineMath math="20\text{ mA}" /> pada tegangan maju <InlineMath math="1{,}9\text{ V}" /> dan memancarkan cahaya dengan panjang gelombang <InlineMath math="650\text{ nm}" />. **Hanya satu dari tiap empat elektron yang menghasilkan foton**.
+
+Seluruh cahaya jatuh pada fotodioda yang **melepaskan satu elektron untuk tiap dua foton** yang diserapnya. Gunakan <InlineMath math="h=6{,}63\times10^{-34}\text{ J s}" />, <InlineMath math="c=3{,}0\times10^{8}\text{ m s}^{-1}" />, dan <InlineMath math="e=1{,}6\times10^{-19}\text{ C}" />.
+
+# Ditanyakan
+
+Daya cahaya dari LED, dan arus yang diberikan fotodioda.
+
+# Penyelesaian
+
+Bayangkan pintu putar yang hanya meloloskan satu dari empat orang ke kereta, lalu sebuah stasiun tempat hanya satu dari dua penumpang itu turun. **Menghitung orang di tiap langkah** memberi tahu kamu berapa banyak yang sampai. Elektron dan foton melewati LED dan fotodioda dengan cara yang sama.
+
+> Daya cahaya adalah banyaknya foton per detik dikali energi satu foton, dan arus adalah banyaknya elektron per detik dikali muatan satu elektron.
+
+## Foton yang keluar dari LED tiap detik
+
+Ubah dulu arus menjadi **banyaknya elektron per detik**, lalu ambil satu dari empat sebagai foton.
+
+<BlockMath math="\begin{aligned}
+n_e&=\frac{I}{e}=\frac{0{,}020}{1{,}6\times10^{-19}}=1{,}25\times10^{17}\text{ s}^{-1}\\
+n_\gamma&=\frac{1{,}25\times10^{17}}{4}=3{,}125\times10^{16}\text{ s}^{-1}
+\end{aligned}" />
+
+Sekitar <InlineMath math="3{,}1\times10^{16}" /> foton keluar dari LED **tiap detik**.
+
+## Daya cahaya
+
+Tiap foton membawa <InlineMath math="hc/\lambda" />, dengan panjang gelombang dalam meter. **Kalikan dengan banyaknya foton per detik**.
+
+<BlockMath math="\begin{aligned}
+E_\gamma&=\frac{hc}{\lambda}=\frac{(6{,}63\times10^{-34})(3{,}0\times10^{8})}{650\times10^{-9}}=3{,}06\times10^{-19}\text{ J}\\
+P&=n_\gamma E_\gamma=(3{,}125\times10^{16})(3{,}06\times10^{-19})=9{,}56\times10^{-3}\text{ W}\approx9{,}6\text{ mW}
+\end{aligned}" />
+
+Grafik di bawah membandingkan daya cahaya ini dengan daya listrik <InlineMath math="38\text{ mW}" /> yang diterima LED, yaitu <InlineMath math="1{,}9\text{ V}" /> dikali <InlineMath math="20\text{ mA}" />. Perhatikan betapa pendeknya batang cahaya.
 
 <Chart
   title={<>Seperempat Elektron Menghasilkan Cahaya</>}
@@ -13,12 +47,25 @@ Arus membawa <InlineMath math="0{,}020 \div 1{,}6 \times 10^{-19} = 1{,}25 \time
   description={<>Tiap foton membawa hampir tepat energi yang diperoleh satu elektron melintasi LED, jadi dengan satu foton untuk tiap empat elektron, cahayanya sekitar seperempat daya listrik.</>}
 />
 
-Tiap foton membawa <InlineMath math="hc \div \lambda = 6{,}63 \times 10^{-34} \times 3{,}0 \times 10^8 \div 650 \times 10^{-9} = 3{,}06 \times 10^{-19}" /> J, jadi daya cahayanya <InlineMath math="3{,}1 \times 10^{16} \times 3{,}06 \times 10^{-19} = 9{,}6" /> mW, seperempat dari **masukan listrik** <InlineMath math="38" /> mW.
+Tiap foton membawa energi yang hampir tepat sama dengan energi yang diperoleh satu elektron melewati <InlineMath math="1{,}9\text{ V}" />, jadi **satu foton untuk tiap empat elektron** memberi sekitar seperempat masukan listrik.
 
-**Arus fotodioda**: <InlineMath math="3{,}1 \times 10^{16}" /> foton tiap detik membebaskan <InlineMath math="1{,}56 \times 10^{16}" /> elektron, yang membawa <InlineMath math="1{,}56 \times 10^{16} \times 1{,}6 \times 10^{-19} = 2{,}5 \times 10^{-3}" /> A. Hanya **satu dari delapan elektron** arus LED yang kembali keluar.
+## Arus dari fotodioda
 
-# Kenapa pilihan lain salah
+Fotodioda mengubah tiap dua foton menjadi satu elektron. **Bagi dua laju foton**, lalu kalikan dengan muatan elektron.
 
-- <InlineMath math="38\text{ mW}" /> dan <InlineMath math="10\text{ mA}" /> menganggap **tiap elektron** di LED menghasilkan foton.
-- <InlineMath math="5{,}0\text{ mA}" /> memberi satu elektron per foton, padahal fotodioda perlu **dua foton** untuk tiap elektron.
-- <InlineMath math="2{,}4\text{ mW}" /> memakai hasil satu dari empat LED **dua kali**.
+<BlockMath math="\begin{aligned}
+n&=\frac{3{,}125\times10^{16}}{2}=1{,}5625\times10^{16}\text{ s}^{-1}\\
+I&=ne=(1{,}5625\times10^{16})(1{,}6\times10^{-19})=2{,}5\times10^{-3}\text{ A}
+\end{aligned}" />
+
+Fotodioda memberi <InlineMath math="2{,}5\text{ mA}" />, jadi **hanya satu dari delapan elektron** arus LED yang kembali keluar.
+
+## Keliru soal perbandingan hitungan
+
+- <InlineMath math="38\text{ mW}" /> dengan <InlineMath math="10\text{ mA}" /> menganggap **tiap elektron** di LED menghasilkan foton, sehingga seluruh masukan listrik menjadi cahaya.
+- <InlineMath math="9{,}6\text{ mW}" /> dengan <InlineMath math="5{,}0\text{ mA}" /> memberi satu elektron per foton, padahal fotodioda perlu **dua foton untuk tiap elektron**.
+- <InlineMath math="2{,}4\text{ mW}" /> dengan <InlineMath math="0{,}63\text{ mA}" /> memakai hasil satu dari empat LED **dua kali**.
+
+# Jawaban
+
+LED memancarkan cahaya dengan daya **sekitar <InlineMath math="9{,}6\text{ mW}" />, dan fotodioda memberi arus <InlineMath math="2{,}5\text{ mA}" />**.
