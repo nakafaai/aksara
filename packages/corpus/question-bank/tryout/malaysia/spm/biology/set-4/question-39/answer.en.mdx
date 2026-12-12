@@ -1,6 +1,20 @@
-# Count the cuts on a circle and the doublings in a culture
+# Given
 
-A restriction enzyme cuts wherever its **recognition sequence** appears. On a circular plasmid every cut is between two pieces, so the number of fragments equals the number of cuts. After that, the bacteria copy the gene each time they divide.
+The insulin gene is cut out of human DNA, placed into a plasmid and taken up by a bacterium. The restriction enzyme **recognises one sequence of <InlineMath math="6" /> bases, found about once in every <InlineMath math="4096" /> bases**, and the **bacteria divide by binary fission every <InlineMath math="20" /> minutes**.
+
+# Asked
+
+Which of the four statements about making human insulin in bacteria are correct.
+
+# Solution
+
+Cutting a paragraph out of one book and pasting it into another works only if **both cuts have matching edges**. Once the page is pasted, a photocopier that doubles it every twenty minutes soon fills a warehouse.
+
+> A restriction enzyme cuts wherever its recognition sequence appears, and on a circular plasmid the number of fragments equals the number of cuts.
+
+## The steps from human gene to insulin
+
+The flowchart below follows the insulin gene from human DNA into the dividing bacteria.
 
 <Mermaid
   title={<>Steps in Making Human Insulin in Bacteria</>}
@@ -8,17 +22,29 @@ A restriction enzyme cuts wherever its **recognition sequence** appears. On a ci
   chart={"flowchart LR\n  H[Human DNA] -- restriction enzyme --> G[Insulin gene with sticky ends]\n  P[Plasmid] -- same restriction enzyme --> O[Open plasmid with matching ends]\n  G --> J[DNA ligase joins them]\n  O --> J\n  J --> R[Recombinant plasmid taken up by a bacterium]\n  R --> C[Bacterium divides every 20 minutes, copying the plasmid]\n  C --> I[Bacteria read the gene and make insulin]"}
 />
 
+**The same restriction enzyme** opens both DNAs, so the gene and the plasmid carry matching sticky ends that DNA ligase can join.
+
+## Counting the cuts and the copies
+
+The expected cuts in the plasmid and the copies after ten hours follow from the numbers given:
+
 <BlockMath math="\text{expected sites}=\frac{12\,288}{4096}=3,\qquad \text{divisions in }10\text{ hours}=\frac{600}{20}=30,\qquad 2^{30}=1\,073\,741\,824" />
+
+So **one bacterium becomes just over a thousand million**, each carrying the gene.
+
+## Checking the four statements
 
 - I: one restriction enzyme cuts both DNAs at the same sequence and leaves **sticky ends** that pair. Statement I is correct.
 - II: <InlineMath math="12\,288" /> bases hold about <InlineMath math="3" /> sites. A circle cut in <InlineMath math="3" /> places falls into <InlineMath math="3" /> fragments, not <InlineMath math="4" />. Statement II is correct.
 - III: <InlineMath math="30" /> doublings turn one bacterium into <InlineMath math="2^{30}" />, just over a thousand million cells, each carrying the gene. Statement III is correct.
 - IV: the bacteria keep their own DNA and read the one added gene, because all living things share the same genetic code. Statement IV is wrong.
 
-So statements I, II and III are correct.
-
-# Why the other options are wrong
+## Answers that miscount or overstate the change
 
 - I and II only rejects III, often after multiplying <InlineMath math="30\times2" /> **instead of raising** <InlineMath math="2" /> **to the power** <InlineMath math="30" />.
 - II and III only rejects I, missing that **matching sticky ends** need the same restriction enzyme.
 - I, II and IV only claims the bacteria become human, **although only one gene was added**.
+
+# Answer
+
+Statements **I, II and III are correct**, because one enzyme gives matching sticky ends, the plasmid holds about three sites, and thirty doublings pass a thousand million copies.
